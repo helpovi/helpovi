@@ -5,25 +5,25 @@ export const auth: Translated = {
   signOut: "Cerrar sesión",
   welcomeBack: "Hola de nuevo",
   signInHint:
-    "¿Es tu primera vez aquí? Pide un enlace de invitación a la persona que instaló Novogent.",
-  ownerTitle: "Configura Novogent",
+    "¿Es tu primera vez aquí? Pide un enlace de invitación a la persona que instaló Helpovi.",
+  ownerTitle: "Configura Helpovi",
   ownerIntro:
     "Eres la primera persona aquí. Puedes administrar este espacio de trabajo e invitar a más gente.",
   dataMissing:
-    "Si este Novogent ya tenía una empresa, detente aquí: sus datos no están conectados a este servidor.",
+    "Si este Helpovi ya tenía una empresa, detente aquí: sus datos no están conectados a este servidor.",
   dataMissingCheck:
-    "Entonces no crees una cuenta aquí. Vuelve a conectar en /opt/data el volumen o la carpeta que guardaba la empresa y reinicia Novogent. Tu empresa vuelve tal como estaba. Si este es un Novogent nuevo, continúa abajo.",
+    "Entonces no crees una cuenta aquí. Vuelve a conectar en /opt/data el volumen o la carpeta que guardaba la empresa y reinicia Helpovi. Tu empresa vuelve tal como estaba. Si este es un Helpovi nuevo, continúa abajo.",
   dataLost:
     "Este servidor no conserva sus datos. Todo lo que contiene se pierde cuando el servidor se actualiza o se reemplaza. Conecta un volumen con nombre o una carpeta en /opt/data antes de crear la cuenta.",
   ownerCode: "Código de configuración",
   ownerCodeHint:
-    "El código que aparece al final de la instalación o, en un contenedor, NOVOGENT_OWNER_CODE.",
+    "El código que aparece al final de la instalación o, en un contenedor, HELPOVI_OWNER_CODE.",
   ownerCodeMissing: "Escribe el código de configuración",
   invitedTitle: "Tienes una invitación",
   invitedIntro: "Crea una cuenta para trabajar con los Bots de este espacio de trabajo.",
   createAccount: "Crear cuenta",
   toSignIn: "Ir a iniciar sesión",
-  unreachable: "Ahora no hay conexión con Novogent.",
+  unreachable: "Ahora no hay conexión con Helpovi.",
   name: "Nombre",
   email: "Correo electrónico",
   password: "Contraseña",

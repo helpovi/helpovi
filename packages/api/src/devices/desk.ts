@@ -1,17 +1,17 @@
 import { createHash, randomBytes } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 
-import { followAccess } from "@novogent/auth/bot-access";
-import { readConversationsWith } from "@novogent/auth/conversations";
-import type { Database } from "@novogent/db";
-import { hermesInstallation } from "@novogent/db/schema/installations";
+import { followAccess } from "@helpovi/auth/bot-access";
+import { readConversationsWith } from "@helpovi/auth/conversations";
+import type { Database } from "@helpovi/db";
+import { hermesInstallation } from "@helpovi/db/schema/installations";
 import {
   DeviceRefused,
   installIdSchema,
   type BotConnection,
   type DeviceConnection,
   type DeviceRequest,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";

@@ -234,7 +234,7 @@ export const shell: Translated = {
     account: "Konto und Workspace",
     lost: "Verbindung verloren",
     lostHint:
-      "Der Server von Novogent antwortet nicht. Diese Seite verbindet sich von selbst wieder.",
+      "Der Server von Helpovi antwortet nicht. Diese Seite verbindet sich von selbst wieder.",
     offline: "Du bist offline",
     offlineHint:
       "Dieses Gerät hat keine Verbindung. Die Seite läuft weiter, sobald sie zurück ist.",

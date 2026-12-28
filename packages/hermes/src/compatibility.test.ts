@@ -36,7 +36,7 @@ test("every Hermes call written in this package is in the list a newer Hermes is
     );
     const calls = [
       ...[...methods].map(([, method = ""]) => method),
-      // The plugin's health answers for the routes Novogent's own plugin serves.
+      // The plugin's health answers for the routes Helpovi's own plugin serves.
       ...[...routes]
         .filter(([, , path = ""]) => !path.startsWith("/api/plugins/"))
         .map(([, verb, path = ""]) => `${verb} ${path.replace(/\$\{[^}]*\}/g, "{}")}`),
@@ -48,13 +48,13 @@ test("every Hermes call written in this package is in the list a newer Hermes is
   assert.deepEqual(unlisted, []);
 });
 
-test("a call the new Hermes dropped names the part of Novogent that needs it", async (t) => {
+test("a call the new Hermes dropped names the part of Helpovi that needs it", async (t) => {
   assert.deepEqual(missingCalls(new Set(listed)), {});
   assert.deepEqual(missingCalls(new Set(listed.filter((call) => call !== "groups.send"))), {
     groups: ["groups.send"],
   });
 
-  const agentDir = mkdtempSync(join(tmpdir(), "novogent-compatibility-"));
+  const agentDir = mkdtempSync(join(tmpdir(), "helpovi-compatibility-"));
   t.after(() => rmSync(agentDir, { recursive: true, force: true }));
   const put = (path: string, text: string) => {
     mkdirSync(dirname(join(agentDir, path)), { recursive: true });
@@ -72,7 +72,7 @@ test("a call the new Hermes dropped names the part of Novogent that needs it", a
   ) =>
     Promise.resolve(
       options.schema.parse(
-        path === "/openapi.json" ? { paths } : { ok: true, plugin: "novogent", version: "1.0.0" },
+        path === "/openapi.json" ? { paths } : { ok: true, plugin: "helpovi", version: "1.0.0" },
       ),
     );
   const hub = { install: { bin: "", agentDir }, api: { request } } as unknown as HermesHub;

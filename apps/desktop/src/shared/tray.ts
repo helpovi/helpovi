@@ -2,13 +2,13 @@
  * What the menu bar's panel and the main process say to each other. Only the panel's preload knows
  * these channels; no page of a workspace has them.
  */
-import type { AvatarLook } from "@novogent/avatar";
+import type { AvatarLook } from "@helpovi/avatar";
 
 export const TRAY_CHANNELS = {
-  state: "novogent-tray:state",
-  changed: "novogent-tray:changed",
-  drawn: "novogent-tray:drawn",
-  press: "novogent-tray:press",
+  state: "helpovi-tray:state",
+  changed: "helpovi-tray:changed",
+  drawn: "helpovi-tray:drawn",
+  press: "helpovi-tray:press",
 } as const;
 
 /** What a press in the panel asks for; the main process looks up everything else itself. */

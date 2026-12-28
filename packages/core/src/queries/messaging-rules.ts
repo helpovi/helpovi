@@ -2,9 +2,9 @@ import type {
   ChannelRules,
   ChannelRulesInput,
   MessagingOverview,
-} from "@novogent/api/schemas/messaging";
-import { writtenOut } from "@novogent/api/schemas/written-out";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/messaging";
+import { writtenOut } from "@helpovi/api/schemas/written-out";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 

@@ -39,14 +39,14 @@ class HeldMember(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
-        (self.root / "novogent").mkdir()
+        (self.root / "helpovi").mkdir()
         for name, value in (("_root", self.root), ("_profile", "ada"), ("_group_title", "Group: g-1")):
             patch = mock.patch.object(group.company, name, return_value=value)
             patch.start()
             self.addCleanup(patch.stop)
 
     def hold(self, **kinds):
-        path = self.root / "novogent" / group.HOLDS_FILE
+        path = self.root / "helpovi" / group.HOLDS_FILE
         path.write_text(json.dumps({"rooms": {"g-1": {"ada": kinds}}}))
 
     def test_a_quiet_member_passes_and_a_stopped_one_asks_nothing_more(self):

@@ -1,4 +1,4 @@
-"""The tools a Bot reads and changes Novogent with: their schemas and the calls they make."""
+"""The tools a Bot reads and changes Helpovi with: their schemas and the calls they make."""
 
 import importlib.util
 import unittest
@@ -8,7 +8,7 @@ PLUGIN_DIR = Path(__file__).resolve().parent.parent
 
 
 def load(name):
-    spec = importlib.util.spec_from_file_location(f"novogent_plugin_{name}", PLUGIN_DIR / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(f"helpovi_plugin_{name}", PLUGIN_DIR / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -19,7 +19,7 @@ api = load("api")
 
 class ApiToolsTest(unittest.TestCase):
     def test_a_run_needs_the_action_and_takes_only_its_input(self):
-        parameters = api.RUN_NOVOGENT_ACTION["parameters"]
+        parameters = api.RUN_HELPOVI_ACTION["parameters"]
         self.assertEqual(parameters["required"], ["action"])
         self.assertEqual(set(parameters["properties"]), {"action", "input", "key_files"})
         self.assertFalse(parameters["additionalProperties"])
@@ -35,7 +35,7 @@ class ApiToolsTest(unittest.TestCase):
         answer = api.run(Path("/nowhere"), "ada", args, "s1", call)
         self.assertEqual(answer["result"]["as"], "asked by Ayla")
         tool, profile, sent, options = calls[0]
-        self.assertEqual((tool, profile, sent, options["session"]), ("run_novogent_action", "ada", args, "s1"))
+        self.assertEqual((tool, profile, sent, options["session"]), ("run_helpovi_action", "ada", args, "s1"))
         self.assertGreater(options["timeout"], 5 * 60)
         self.assertLess(options["timeout"], 420)
 
@@ -47,7 +47,7 @@ class ApiToolsTest(unittest.TestCase):
             return {"ok": True, "result": {"actions": []}}
 
         api.find(Path("/nowhere"), "ada", {"words": "backup"}, call)
-        self.assertEqual(calls, [("find_novogent_action", {})])
+        self.assertEqual(calls, [("find_helpovi_action", {})])
 
 
 if __name__ == "__main__":

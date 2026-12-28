@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "为所有 Bot 保存一台模型服务器",
       },
       backups: {
-        restore: "用备份替换这个 Novogent 中的所有内容，然后重启",
+        restore: "用备份替换这个 Helpovi 中的所有内容，然后重启",
         setS3: "设置上传备份的存储空间",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "解锁密码管理器",
       },
       remoteAccess: {
-        change: "更改从外部访问 Novogent 的方式",
+        change: "更改从外部访问 Helpovi 的方式",
       },
       routines: {
         saveHook: "设置定时任务的 Webhook 及其密钥",
@@ -98,7 +98,7 @@ export const asks: Translated = {
     answered: "已提供",
     answeredLine: "{{name}} 需要的内容已经提供了。",
     forbidden: "仅所有者可以提供",
-    forbiddenLine: "这会更改整个 Novogent 的设置，请让所有者打开这个聊天。",
+    forbiddenLine: "这会更改整个 Helpovi 的设置，请让所有者打开这个聊天。",
     failed: "发送失败，请重试。",
   },
   scan: {

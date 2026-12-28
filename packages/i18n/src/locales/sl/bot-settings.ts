@@ -48,7 +48,7 @@ export const botSettings: Translated = {
       "Velja, ko se sporočanje znova zažene. Tak prikaz podpirajo samo nekatere aplikacije.",
     interim: "Sprotna sporočila o delu",
     interimNote:
-      "Kratka sporočila, ki jih Bot pošilja med delom, pred končnim odgovorom. Tudi v Novogentu.",
+      "Kratka sporočila, ki jih Bot pošilja med delom, pred končnim odgovorom. Tudi v Helpoviju.",
     footer: "Podrobnosti pod odgovori",
     footerNote: "Vrstica z imenom modela in zasedenostjo njegovega pomnilnika.",
   },
@@ -106,7 +106,7 @@ export const botSettings: Translated = {
     save: "Shrani",
     openPage: "Odpri tisto stran",
     held: {
-      action: "Ta nastavitev ima v Novogentu svoje mesto, zato jo spremenite tam.",
+      action: "Ta nastavitev ima v Helpoviju svoje mesto, zato jo spremenite tam.",
       secret:
         "Tu je shranjeno geslo ali ključ, zato vrednost ni nikoli prikazana. Gesla dodate na strani »Gesla« tega Bota.",
       shape: "Ta nastavitev je sestavljena iz več vrednosti, zato je tukaj ni mogoče spremeniti.",
@@ -117,11 +117,11 @@ export const botSettings: Translated = {
       allowedCommands:
         "Ukaz s tega seznama se zažene brez vprašanja. Dodate ga, ko odgovorite na zahtevo Bota.",
       container: "S tem bi ukazi Bota lahko ušli iz zaprtega prostora, v katerem se izvajajo.",
-      suggestions: "Novogent ne prikazuje predlaganih sporočil, zato bi zanje plačevali zaman.",
-      apiHost: "Ta del Hermesa uporablja Novogent sam.",
+      suggestions: "Helpovi ne prikazuje predlaganih sporočil, zato bi zanje plačevali zaman.",
+      apiHost: "Ta del Hermesa uporablja Helpovi sam.",
       remoteAccess:
         "S tem bi odprli še eno pot do računalnika. Kdo ima dostop, določa oddaljeni dostop v nastavitvah.",
-      skillWords: "Novogent tu pušča dovolj prostora, da Bot ve, kdaj uporabiti katero veščino.",
+      skillWords: "Helpovi tu pušča dovolj prostora, da Bot ve, kdaj uporabiti katero veščino.",
     },
   },
 };

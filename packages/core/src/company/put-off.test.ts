@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { putOffItemSchema } from "@novogent/api/schemas/put-off";
+import { putOffItemSchema } from "@helpovi/api/schemas/put-off";
 
 import {
   cardStanding,

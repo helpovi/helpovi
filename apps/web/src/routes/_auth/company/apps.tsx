@@ -1,7 +1,7 @@
-import type { AppSummary } from "@novogent/api/schemas/apps";
-import { useCompanyApps, useRemoveApp } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants, IconButton } from "@novogent/ui/components/button";
+import type { AppSummary } from "@helpovi/api/schemas/apps";
+import { useCompanyApps, useRemoveApp } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants, IconButton } from "@helpovi/ui/components/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Trash2 } from "lucide-react";
 

@@ -1,6 +1,6 @@
-import { followAccess } from "@novogent/auth/bot-access";
-import type { Database } from "@novogent/db";
-import { session } from "@novogent/db/schema/auth";
+import { followAccess } from "@helpovi/auth/bot-access";
+import type { Database } from "@helpovi/db";
+import { session } from "@helpovi/db/schema/auth";
 import { ORPCError } from "@orpc/server";
 import { and, eq, gt } from "drizzle-orm";
 

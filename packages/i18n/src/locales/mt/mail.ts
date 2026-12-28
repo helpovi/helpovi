@@ -185,9 +185,9 @@ export const mail: Translated = {
     files: "Magħha: {{files}}",
   },
   letter: {
-    answer: "Il-Bot {{name}} wieġeb dan f’Novogent. Il-konversazzjoni kollha: {{url}}",
-    confirmSubject: "Ikkonferma l-indirizz tal-email tiegħek għal Novogent",
+    answer: "Il-Bot {{name}} wieġeb dan f’Helpovi. Il-konversazzjoni kollha: {{url}}",
+    confirmSubject: "Ikkonferma l-indirizz tal-email tiegħek għal Helpovi",
     confirm:
-      "Hello,\n\njekk tikkonferma {{address}}, tkun tista’ tgħaddi emails lil {{name}} minnu u tirċievi r-risposta hawn.\n\nIftaħ dan il-link wara li tidħol fil-kont tiegħek ta’ Novogent. Jaħdem għal ġurnata:\n{{url}}\n\nJekk ma tafx dwar xiex inhu dan, tagħmel xejn.",
+      "Hello,\n\njekk tikkonferma {{address}}, tkun tista’ tgħaddi emails lil {{name}} minnu u tirċievi r-risposta hawn.\n\nIftaħ dan il-link wara li tidħol fil-kont tiegħek ta’ Helpovi. Jaħdem għal ġurnata:\n{{url}}\n\nJekk ma tafx dwar xiex inhu dan, tagħmel xejn.",
   },
 };

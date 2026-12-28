@@ -24,7 +24,7 @@ import { MEMORY_TYPES, type MemoryType } from "./memory/store";
 import type { ChangeSource } from "./query/impact";
 import { HIT_KINDS, type HitKind } from "./query/search";
 
-const USAGE = `ctx: Novogent repository knowledge
+const USAGE = `ctx: Helpovi repository knowledge
 
   ctx find <words> [--kind symbol,table,…] [--limit n]  ranked search over names, doc summaries and paths
   ctx table <name|symbol>             columns, types, defaults, indexes, foreign keys, writers, readers

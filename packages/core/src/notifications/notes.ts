@@ -1,8 +1,8 @@
-import type { Ask } from "@novogent/api/schemas/chat";
-import type { LaterProblem } from "@novogent/api/schemas/later";
-import type { NoteFact } from "@novogent/api/schemas/notifications";
+import type { Ask } from "@helpovi/api/schemas/chat";
+import type { LaterProblem } from "@helpovi/api/schemas/later";
+import type { NoteFact } from "@helpovi/api/schemas/notifications";
 
-import { joinList } from "@novogent/i18n/languages";
+import { joinList } from "@helpovi/i18n/languages";
 
 import { readableText } from "../chat/markdown.ts";
 import { type RepairKey, repairTitle, repairWaits } from "../company/repair-words.ts";

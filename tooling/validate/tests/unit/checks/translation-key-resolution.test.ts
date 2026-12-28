@@ -35,7 +35,7 @@ describe("translation-key-resolution", () => {
 
   it("allows keys the English catalog holds, plurals, prefixes and template heads", () => {
     const violations = check(`
-      import { useTranslation, type TFunction } from "@novogent/i18n";
+      import { useTranslation, type TFunction } from "@helpovi/i18n";
       function stateLabel(t: TFunction, state: string) {
         return t(\`botState.\${state}\`);
       }
@@ -59,7 +59,7 @@ describe("translation-key-resolution", () => {
 
   it("refuses a missing key, a group and a template head nothing starts with", () => {
     const violations = check(`
-      import { useTranslation } from "@novogent/i18n";
+      import { useTranslation } from "@helpovi/i18n";
       export function Page({ state }: { state: string }) {
         const { t } = useTranslation();
         return (

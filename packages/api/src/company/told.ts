@@ -1,4 +1,4 @@
-import { answerStyles } from "@novogent/hermes";
+import { answerStyles } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { storedAnswerStyle } from "../answer-style";

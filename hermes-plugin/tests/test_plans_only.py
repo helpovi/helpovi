@@ -14,14 +14,14 @@ class PlansOnlyTest(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
-        (self.root / "novogent").mkdir()
+        (self.root / "helpovi").mkdir()
         patch = mock.patch("hermes_constants.get_default_hermes_root", return_value=self.root)
         patch.start()
         self.addCleanup(patch.stop)
         self.plans = module("plans_only")
 
     def allow(self, value):
-        (self.root / "novogent" / self.plans.PLANS_FILE).write_text(json.dumps(value))
+        (self.root / "helpovi" / self.plans.PLANS_FILE).write_text(json.dumps(value))
 
     def test_only_a_service_a_plan_covers_is_asked(self):
         from hermes_cli.middleware import RequestBlocked

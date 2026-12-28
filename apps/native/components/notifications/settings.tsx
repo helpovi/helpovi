@@ -1,17 +1,17 @@
-import type { NotificationsOverview } from "@novogent/api/schemas/notifications";
+import type { NotificationsOverview } from "@helpovi/api/schemas/notifications";
 import {
   DEFAULT_QUIET,
   useApi,
   useDeviceState,
   useMinutesClock,
   useNoteBots,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Bell, BellOff, BellRing, Bot as BotIcon, EyeOff, Moon } from "lucide-react-native";
 import { useState } from "react";

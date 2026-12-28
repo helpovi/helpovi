@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { botBinding } from "@novogent/db/schema/installations";
+import type { Database } from "@helpovi/db";
+import { botBinding } from "@helpovi/db/schema/installations";
 import { and, eq, isNull } from "drizzle-orm";
 
 import { accessFor } from "../access/access";

@@ -108,7 +108,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Klucze",
-    note: "Są tu klucze, które {{name}} ma z połączeń i usług, oraz te, które dodasz do używanych poleceń. Novogent nigdy nie pokazuje wartości klucza.",
+    note: "Są tu klucze, które {{name}} ma z połączeń i usług, oraz te, które dodasz do używanych poleceń. Helpovi nigdy nie pokazuje wartości klucza.",
     empty:
       "Nie ma jeszcze kluczy. Gdy {{name}} doda połączenie, które wymaga klucza, pojawi się on tutaj. Klucz do skryptu lub polecenia dodaj samodzielnie.",
     add: "Dodaj klucz",

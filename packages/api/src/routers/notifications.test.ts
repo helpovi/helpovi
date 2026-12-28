@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createAuth } from "@novogent/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { createAuth } from "@helpovi/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import { call, ORPCError } from "@orpc/server";
 
 import type { Context } from "../context";
@@ -102,7 +102,7 @@ test("a browser's notifications end with its sign-in: closing that device forget
     db: store.db,
     hermes: () => Promise.reject(new Error("The watcher is a stand-in here")),
     compose: (fact) => ({ title: fact.botName, body: fact.kind }),
-    subject: "https://novogent.test",
+    subject: "https://helpovi.test",
     deliver: async () => ({ status: 201, gone: false }),
     watch: async () => ({ stop() {} }),
   });

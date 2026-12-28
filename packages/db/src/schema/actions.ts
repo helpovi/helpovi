@@ -7,7 +7,7 @@ const now = sql`(cast(unixepoch('subsecond') * 1000 as integer))`;
 export const BOT_ACTION_OUTCOMES = ["ok", "error", "blocked"] as const;
 
 /**
- * One tool call a Bot made, recorded by Novogent's Hermes plugin after Hermes ran it, and kept for
+ * One tool call a Bot made, recorded by Helpovi's Hermes plugin after Hermes ran it, and kept for
  * BOT_ACTION_DAYS (packages/api/src/schemas/actions.ts). The record keeps the tool, how it ended, how
  * long it took and a short summary of its arguments with secrets hidden, with why a refused call was
  * refused and the link or number of what a finished one made; never the full arguments or the

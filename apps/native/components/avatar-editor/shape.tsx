@@ -5,11 +5,11 @@ import {
   type AvatarShape,
   type ShapeSettingId,
   withShape,
-} from "@novogent/avatar";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Slider } from "@novogent/ui-native/components/slider";
+} from "@helpovi/avatar";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Slider } from "@helpovi/ui-native/components/slider";
 import { View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";

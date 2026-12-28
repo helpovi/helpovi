@@ -6,7 +6,7 @@ import {
   type NoteTranslate,
   RosterNews,
   type RosterState,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   NAMELESS_BOT,
   useBudgetNews,
@@ -16,8 +16,8 @@ import {
   useLaterNews,
   useNoteRules,
   useReminderNews,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { Platform } from "react-native";
 

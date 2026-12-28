@@ -56,7 +56,7 @@ test("the prompts name the person and keep what they know out", () => {
     offered: [],
     irrelevant: [],
   });
-  assert.match(check, /^\[Novogent lookout check\]/);
+  assert.match(check, /^\[Helpovi lookout check\]/);
   assert.match(check, /in Turkish/);
   assert.match(check, /at most 100 words after the title/);
   assert.match(check, /Deniz said they already know these[^\n]*\n- Refunds post a day late\./);

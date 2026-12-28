@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} kan ikke være med i opkald her",
-    body: "Computeren eller versionen af Google Meet-tilføjelsen på den virker ikke med dette. En opdatering af Novogent kan måske løse det.",
+    body: "Computeren eller versionen af Google Meet-tilføjelsen på den virker ikke med dette. En opdatering af Helpovi kan måske løse det.",
   },
   away: "Computeren hos {{name}} svarer ikke lige nu, så den kan ikke være med i et opkald.",
   noRight:

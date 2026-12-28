@@ -1,6 +1,6 @@
-import { sentMarkFile, type FileMark, type SentMark, type TimelineEntry } from "@novogent/core";
-import { usePlaceText } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { sentMarkFile, type FileMark, type SentMark, type TimelineEntry } from "@helpovi/core";
+import { usePlaceText } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { useCallback, useContext, useEffect, useRef } from "react";
 import { toast } from "sonner";
 

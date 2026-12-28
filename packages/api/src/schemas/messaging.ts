@@ -3,7 +3,7 @@ import { z } from "zod";
 import { botIdSchema } from "./bots.ts";
 import { ownKey, secret, secretValues } from "./secret.ts";
 
-// A Bot's messaging channels (Telegram, WhatsApp) and who may message it there, in Novogent's own
+// A Bot's messaging channels (Telegram, WhatsApp) and who may message it there, in Helpovi's own
 // terms: no Hermes field names, no credentials, no codes.
 
 export const channelIdSchema = z.enum(["telegram", "whatsapp"]);
@@ -19,7 +19,7 @@ export const channelSchema = z.object({
   problem: z.enum(["gateway_off", "startup_failed", "not_answering", "unlinked"]).nullable(),
   /** Reached through Hermes's shared bot; set up where that Hermes is managed. */
   shared: z.boolean(),
-  /** Telegram: the bot's @username, when Novogent saw it at setup. */
+  /** Telegram: the bot's @username, when Helpovi saw it at setup. */
   username: z.string().nullable(),
   /** WhatsApp: which kind of number, and the linked account when known. */
   mode: whatsAppModeSchema.nullable(),

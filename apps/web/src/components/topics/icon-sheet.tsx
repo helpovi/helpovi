@@ -1,10 +1,10 @@
-import { maskOf, type IconList } from "@novogent/api/schemas/icons";
-import { useTopicIcons, useTopicName } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { SearchField } from "@novogent/ui/components/search-field";
-import { Select } from "@novogent/ui/components/select";
-import { Skeleton, SkeletonGroup } from "@novogent/ui/components/skeleton";
+import { maskOf, type IconList } from "@helpovi/api/schemas/icons";
+import { useTopicIcons, useTopicName } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { SearchField } from "@helpovi/ui/components/search-field";
+import { Select } from "@helpovi/ui/components/select";
+import { Skeleton, SkeletonGroup } from "@helpovi/ui/components/skeleton";
 import { memo, useState, type KeyboardEvent } from "react";
 
 import { AppIcon } from "@/components/apps/app-icon";

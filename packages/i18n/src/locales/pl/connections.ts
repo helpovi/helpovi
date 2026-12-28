@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Połączenia",
   intro: "Usługi, z których {{name}} może korzystać w twoim imieniu. Do każdej logujesz się raz.",
   insecure:
-    "W większości połączeń zalogujesz się tylko przez https albo na tym komputerze. Żeby je dodać, otwórz Novogent przez https.",
+    "W większości połączeń zalogujesz się tylko przez https albo na tym komputerze. Żeby je dodać, otwórz Helpovi przez https.",
   search: "Szukaj połączeń",
   noMatch: "Brak wyników dla „{{query}}”.",
   onBot: "Używa ich {{name}}",
@@ -40,7 +40,7 @@ export const connections: Translated = {
   detail: {
     opening: "Otwieranie: {{service}}…",
     signInNote:
-      "Logujesz się na stronie usługi {{service}}. Novogent nigdy nie widzi twojego hasła.",
+      "Logujesz się na stronie usługi {{service}}. Helpovi nigdy nie widzi twojego hasła.",
     openNote: "{{service}} działa od razu po dodaniu, bez logowania.",
     signingIn: "Zaloguj się na stronie usługi {{service}}, a potem wróć tutaj.",
     openAgain: "Otwórz logowanie ponownie",
@@ -75,7 +75,7 @@ export const connections: Translated = {
     partner:
       "Aplikacja {{app}} łączy się przez Nous Research, twórców Hermesa. To, co Bot tam czyta lub zmienia, przechodzi przez ich serwery. Połączenie jest bezpłatne.",
     asked:
-      "Gdy konto jest połączone, Novogent mniej więcej raz na godzinę, a także krótko przed rutyną, która go używa, pyta Nous Research, czy nadal jest zalogowane. Nie czyta twojej poczty, kalendarza ani wiadomości.",
+      "Gdy konto jest połączone, Helpovi mniej więcej raz na godzinę, a także krótko przed rutyną, która go używa, pyta Nous Research, czy nadal jest zalogowane. Nie czyta twojej poczty, kalendarza ani wiadomości.",
     signInWith: "Zaloguj się przez {{service}}",
     asking: "Pobieranie strony logowania…",
     waiting:
@@ -177,8 +177,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Ta usługa nie pozwala jeszcze Hermesowi się logować.",
     insecure:
-      "Ta usługa pozwala się zalogować tylko pod bezpiecznym adresem. Żeby ją połączyć, otwórz Novogent przez https.",
-    returnRefused: "Ta usługa nie przyjęła adresu Novogent.",
+      "Ta usługa pozwala się zalogować tylko pod bezpiecznym adresem. Żeby ją połączyć, otwórz Helpovi przez https.",
+    returnRefused: "Ta usługa nie przyjęła adresu Helpovi.",
     expired: "Logowanie trwało zbyt długo. Spróbuj ponownie.",
     rejected: "Logowanie anulowano na stronie usługi.",
     failed: "Nie udało się połączyć. Spróbuj ponownie za chwilę.",
@@ -213,16 +213,16 @@ export const connections: Translated = {
     title: "Logowanie",
     finishing: "Kończenie logowania…",
     received:
-      "Zalogowano do usługi {{service}}. Możesz zamknąć tę kartę i wrócić do aplikacji Novogent.",
+      "Zalogowano do usługi {{service}}. Możesz zamknąć tę kartę i wrócić do aplikacji Helpovi.",
     expired:
-      "To logowanie wygasło. Wróć do aplikacji Novogent i ponownie połącz usługę {{service}}.",
+      "To logowanie wygasło. Wróć do aplikacji Helpovi i ponownie połącz usługę {{service}}.",
     used: "To logowanie jest już zakończone. Możesz zamknąć tę kartę.",
     refused: "To logowanie zaczął ktoś inny. Połącz usługę {{service}} ze swojego konta.",
     signedOut:
-      "Zaloguj się w tej przeglądarce do aplikacji Novogent, a potem ponownie połącz usługę {{service}}.",
-    failed: "Nie udało się dokończyć logowania. Wróć do aplikacji Novogent i spróbuj ponownie.",
+      "Zaloguj się w tej przeglądarce do aplikacji Helpovi, a potem ponownie połącz usługę {{service}}.",
+    failed: "Nie udało się dokończyć logowania. Wróć do aplikacji Helpovi i spróbuj ponownie.",
     denied: "Logowanie anulowano na stronie usługi {{service}}.",
-    goBack: "Wróć do aplikacji Novogent",
+    goBack: "Wróć do aplikacji Helpovi",
   },
   card: {
     title_one: "{{name}} chce dodać połączenie",

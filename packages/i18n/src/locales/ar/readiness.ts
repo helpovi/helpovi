@@ -1,13 +1,12 @@
 import type { Translated } from "../../translation";
 
 export const readiness: Translated = {
-  intro:
-    "ما يتوفر في نسخة Novogent هذه وما ينقصها. يُعدّ البوت {{main}} ما يمكنه إعداده في المحادثة.",
-  introMember: "ما يتوفر في نسخة Novogent هذه وما ينقصها. يُكمل أحد المالكين ما ينقص.",
+  intro: "ما يتوفر في نسخة Helpovi هذه وما ينقصها. يُعدّ البوت {{main}} ما يمكنه إعداده في المحادثة.",
+  introMember: "ما يتوفر في نسخة Helpovi هذه وما ينقصها. يُكمل أحد المالكين ما ينقص.",
   ask: "إكمال الإعداد مع {{main}}",
   draft:
-    "أكمل إعداد Novogent: تحقّق من مدى جاهزيته، وأعدّ ما يمكنك إعداده، وأخبرني بما لا يمكن لأحد غيري فعله.",
-  failed: "يتعذّر التحقق من مدى جاهزية Novogent حاليًا.",
+    "أكمل إعداد Helpovi: تحقّق من مدى جاهزيته، وأعدّ ما يمكنك إعداده، وأخبرني بما لا يمكن لأحد غيري فعله.",
+  failed: "يتعذّر التحقق من مدى جاهزية Helpovi حاليًا.",
   allSet: "اكتمل إعداد كل ما يلزم.",
   todo_zero: "لا شيء مطلوب",
   todo_one: "أمر واحد مطلوب",
@@ -33,7 +32,7 @@ export const readiness: Translated = {
     start: "بدء الإعداد في المحادثة",
     again: "بدء الإعداد من جديد",
     startLine: "يبدأ البوت {{main}} بعمل لك ويطرح البقية حين يحين وقتها.",
-    draft: "لنتابع إعداد Novogent.",
+    draft: "لنتابع إعداد Helpovi.",
     failed: "تعذّر تغيير حالة الإعداد. حاول مرة أخرى.",
   },
   groups: {
@@ -94,9 +93,9 @@ export const readiness: Translated = {
     memoryOutside: "غير مفعّلة. يتصل هذا الخادم بخدمة ذاكرة تعمل في مكان آخر.",
     memorySettingUp: "جارٍ إعدادها على هذا الخادم.",
     memorySetupFailed: "تعذّر إعدادها على هذا الخادم.",
-    remoteReady: "الوصول إلى Novogent متاح من أي مكان.",
+    remoteReady: "الوصول إلى Helpovi متاح من أي مكان.",
     remoteLan: "على هذه الشبكة فقط.",
-    remoteLocal: "الوصول إلى Novogent متاح من هذا الكمبيوتر فقط.",
+    remoteLocal: "الوصول إلى Helpovi متاح من هذا الكمبيوتر فقط.",
     remoteNotInstalled: "يُضبط في المكان الذي يعمل فيه هذا الخادم.",
     backupsReady: "مفعّل، مع نسخة خارج هذا الكمبيوتر.",
     backupsNoKey: "غير مفعّل حتى إنشاء مفتاح الاسترداد.",
@@ -121,8 +120,8 @@ export const readiness: Translated = {
     hermesUpdating: "جارٍ التحديث الآن.",
     hermesOutlived: "تم التحديث، لكن الإصدار الأقدم ما زال يعمل. يعاد تشغيله حين لا يعمل أي بوت.",
     hermesUpdateElsewhere: "صدر إصدار أحدث، ويُحدَّث Hermes من المكان الذي يشغّله.",
-    hermesUntested: "محدَّث لإصدار Novogent هذا. صدر إصدار أحدث لكنه لم يُختبر بعد.",
-    hermesAffects: "الإصدار المثبّت يعطّل أجزاء من Novogent.",
+    hermesUntested: "محدَّث لإصدار Helpovi هذا. صدر إصدار أحدث لكنه لم يُختبر بعد.",
+    hermesAffects: "الإصدار المثبّت يعطّل أجزاء من Helpovi.",
     messagingNone: "لا تطبيقات مرتبطة.",
     messagingConnected_zero: "لا تطبيقات مرتبطة.",
     messagingConnected_one: "تطبيق واحد مرتبط.",

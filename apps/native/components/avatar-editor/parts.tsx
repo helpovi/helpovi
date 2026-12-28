@@ -1,10 +1,10 @@
-import type { BotAvatar } from "@novogent/api/schemas/bots";
-import { SHAPE_SETTINGS, shapeDefaults, type ShapeSettingId, withSetting } from "@novogent/avatar";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Slider } from "@novogent/ui-native/components/slider";
-import { Switch } from "@novogent/ui-native/components/switch";
+import type { BotAvatar } from "@helpovi/api/schemas/bots";
+import { SHAPE_SETTINGS, shapeDefaults, type ShapeSettingId, withSetting } from "@helpovi/avatar";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Slider } from "@helpovi/ui-native/components/slider";
+import { Switch } from "@helpovi/ui-native/components/switch";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 

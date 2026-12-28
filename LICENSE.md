@@ -1,6 +1,6 @@
-Required Notice: Copyright 2026 Novogent (https://github.com/novogent/novogent)
+Required Notice: Copyright 2026 Helpovi (https://github.com/helpovi/helpovi)
 
-Novogent is licensed under the PolyForm Noncommercial License 1.0.0 below. Using Novogent for a commercial purpose, including running or serving a business with it, needs a separate commercial license from Novogent.
+Helpovi is licensed under the PolyForm Noncommercial License 1.0.0 below. Using Helpovi for a commercial purpose, including running or serving a business with it, needs a separate commercial license from Helpovi.
 
 # PolyForm Noncommercial License 1.0.0
 

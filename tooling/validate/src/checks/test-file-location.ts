@@ -10,7 +10,7 @@ import { isRecord, readJson } from "../workspace";
 /**
  * Check: Test file location
  *
- * A test runs only where its package's `test` script looks. Novogent packages keep tests beside
+ * A test runs only where its package's `test` script looks. Helpovi packages keep tests beside
  * their source and run them with `node --test src/*.test.ts`, which does not descend into
  * subdirectories; tooling packages keep them under `tests/` and run vitest or `node --test`. A test
  * file outside those globs passes every review and never executes, because `turbo run test` only

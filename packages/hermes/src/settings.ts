@@ -14,7 +14,7 @@ import { assertProfileName } from "./profile-name";
 // key with a type, a description and a category, `GET /api/config?profile=` holds the values with
 // Hermes's defaults filled in, and `PUT /api/config?profile=` deep-merges a partial config into the
 // profile's file, replacing a list whole. Hermes builds the schema from its own defaults, so a
-// setting a later Hermes adds is listed here with no change to Novogent.
+// setting a later Hermes adds is listed here with no change to Helpovi.
 
 const fieldSchema = z.object({
   type: z.string().min(1),
@@ -155,7 +155,7 @@ const OPTIONS_NAMED = 12;
 
 /**
  * Why `value` does not fit the setting's type in Hermes's schema, in words a Bot reads; null when
- * it fits, or when the schema names no type Novogent knows and Hermes's own write decides.
+ * it fits, or when the schema names no type Helpovi knows and Hermes's own write decides.
  */
 export function valueProblem(setting: HermesSetting, value: unknown): string | null {
   switch (setting.type) {

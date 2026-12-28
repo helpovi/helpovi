@@ -481,7 +481,7 @@ export const chat: Translated = {
   picture: "O imagine de la {{name}}",
   pictureFailed: "Imaginea nu poate fi afișată",
   pictureElsewhere:
-    "{{name}} se află pe computerul pe care rulează Novogent și nu se poate afișa aici. Se vede în aplicația Novogent de pe acel computer.",
+    "{{name}} se află pe computerul pe care rulează Helpovi și nu se poate afișa aici. Se vede în aplicația Helpovi de pe acel computer.",
   pictureGone: "{{name}} nu mai este pe acest computer.",
   replyFile: {
     download: "Descarcă",
@@ -965,7 +965,7 @@ export const chat: Translated = {
       paused: "Spațiul de lucru era pe pauză.",
       budget: "Botul își atinsese bugetul.",
       unreachable: "Botul nu a putut fi contactat.",
-      missed: "Novogent era oprit la ora aceea și încă o zi după.",
+      missed: "Helpovi era oprit la ora aceea și încă o zi după.",
       refused: "Conversația nu a primit mesajul.",
       unknown:
         "Conexiunea s-a întrerupt în timpul trimiterii. Verifică în conversație înainte să trimiți din nou.",

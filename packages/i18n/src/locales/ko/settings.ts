@@ -10,13 +10,13 @@ export const settings: Translated = {
     start: "연결 복구",
     running: "복구 중…",
     reason: "Hermes 메시지",
-    done: "복구했어요. 이제 Novogent가 Hermes에 다시 연결돼요.",
-    restarting: "복구했어요. 적용하려고 Novogent를 다시 시작하는 중…",
+    done: "복구했어요. 이제 Helpovi가 Hermes에 다시 연결돼요.",
+    restarting: "복구했어요. 적용하려고 Helpovi를 다시 시작하는 중…",
     notDone: "아직 Hermes에 연결할 수 없어요. 위의 마지막 단계에서 이유를 확인하세요.",
     failed: "복구가 도중에 중단됐어요. 다시 시도해 주세요.",
-    notInstalled: "이 서버는 Novogent가 복구할 수 있는 방식으로 설치되지 않았어요.",
+    notInstalled: "이 서버는 Helpovi가 복구할 수 있는 방식으로 설치되지 않았어요.",
   },
-  readOnly: "Novogent를 설치한 사람만 변경할 수 있어요.",
+  readOnly: "Helpovi를 설치한 사람만 변경할 수 있어요.",
   mainBot: {
     fallback: "메인 봇",
   },
@@ -161,25 +161,25 @@ export const settings: Translated = {
     intro:
       "정한 일정에 맞춰 워크스페이스의 기록, 계정, 작업 폴더와 메모리를 백업해요. 연결된 컴퓨터마다 봇, 대화와 루틴도 함께 백업해요.",
     unavailable:
-      "이 서버는 설치 폴더 없이 실행돼 백업을 만들지 않아요. Novogent를 중지하고 데이터 폴더를 직접 복사하세요.",
+      "이 서버는 설치 폴더 없이 실행돼 백업을 만들지 않아요. Helpovi를 중지하고 데이터 폴더를 직접 복사하세요.",
     unavailableRestore:
-      "이전 상태로 돌아가려면 Novogent를 중지하고 직접 보관한 사본으로 데이터 폴더를 되돌린 다음 다시 시작하세요.",
+      "이전 상태로 돌아가려면 Helpovi를 중지하고 직접 보관한 사본으로 데이터 폴더를 되돌린 다음 다시 시작하세요.",
     off: {
       title: "워크스페이스를 정기적으로 백업하기",
-      body: "모든 백업은 나만 가지고 있는 복구 키로 암호화돼요. 키가 없으면 Novogent를 포함해 누구도 백업을 열 수 없어요.",
+      body: "모든 백업은 나만 가지고 있는 복구 키로 암호화돼요. 키가 없으면 Helpovi를 포함해 누구도 백업을 열 수 없어요.",
       start: "백업 켜기",
     },
     key: {
       title: "내 복구 키",
-      body: "비밀번호 관리 앱에 저장하거나 인쇄해서 안전한 곳에 두세요. 앞으로 만드는 모든 백업을 이 키로 열어요. Novogent는 키를 보관하지 않아서 다시 보여 줄 수 없어요.",
+      body: "비밀번호 관리 앱에 저장하거나 인쇄해서 안전한 곳에 두세요. 앞으로 만드는 모든 백업을 이 키로 열어요. Helpovi는 키를 보관하지 않아서 다시 보여 줄 수 없어요.",
       replacing:
         "이전에 만든 백업은 계속 예전 키로만 열려요. 그 백업이 모두 사라질 때까지 예전 키도 보관하세요.",
       copy: "복사",
       copied: "복사됨",
       save: "파일로 저장",
-      fileName: "novogent-recovery-key.txt",
+      fileName: "helpovi-recovery-key.txt",
       fileText:
-        "# Novogent 복구 키\n# 이 키로 만든 백업을 열 때 써요: novogent restore --key-file <이 파일> 또는 age -d -i <이 파일>\n{{key}}\n",
+        "# Helpovi 복구 키\n# 이 키로 만든 백업을 열 때 써요: helpovi restore --key-file <이 파일> 또는 age -d -i <이 파일>\n{{key}}\n",
       saved: "복구 키를 저장했어요",
       turnOn: "백업 켜기",
       useNew: "새 키 사용",
@@ -197,7 +197,7 @@ export const settings: Translated = {
     },
     steps: {
       hermes: "봇 백업 중",
-      database: "Novogent 기록 백업 중",
+      database: "Helpovi 기록 백업 중",
       memory: "메모리 백업 중",
       archive: "백업 암호화 중",
       folder: "폴더로 복사 중",
@@ -210,7 +210,7 @@ export const settings: Translated = {
       changed:
         "백업하는 동안 봇이 작업 중이어서 백업을 남기지 않았어요. 끝난 뒤에 다시 시도해 주세요.",
       hermes: "Hermes를 백업하지 못했어요. 실행 중인지 확인하고 다시 시도해 주세요.",
-      database: "Novogent 기록을 읽지 못했어요.",
+      database: "Helpovi 기록을 읽지 못했어요.",
       archive: "백업을 저장하지 못했어요. 서버 디스크에 남은 공간을 확인해 주세요.",
     },
     missingMachines:
@@ -220,15 +220,15 @@ export const settings: Translated = {
     missingHermesFiles:
       "Hermes가 마지막 백업에서 파일 몇 개를 제외했어요. 나머지는 모두 들어 있어요.",
     missingMemoryElsewhere:
-      "메모리는 Novogent가 여기에서 백업할 수 없는 별도 서비스로 실행돼서 데이터베이스가 백업에 없어요. 실행되는 곳에서 백업하세요. 복원해도 그대로예요.",
+      "메모리는 Helpovi가 여기에서 백업할 수 없는 별도 서비스로 실행돼서 데이터베이스가 백업에 없어요. 실행되는 곳에서 백업하세요. 복원해도 그대로예요.",
     sameVolume:
-      "Novogent는 컨테이너에서 실행되며 이 백업은 워크스페이스와 같은 볼륨에 있어요. 볼륨을 잃으면 백업도 사라져요. 아래에서 S3 저장소 복사를 설정하거나 백업을 다운로드해 다른 곳에 보관하세요.",
+      "Helpovi는 컨테이너에서 실행되며 이 백업은 워크스페이스와 같은 볼륨에 있어요. 볼륨을 잃으면 백업도 사라져요. 아래에서 S3 저장소 복사를 설정하거나 백업을 다운로드해 다른 곳에 보관하세요.",
     leftOut: {
       title: "백업에 없는 것",
       signIns: "봇이 브라우저에서 로그인한 사이트. 복원 후에 다시 로그인하세요.",
       downloads:
         "로컬 모델, 프로그램, 캐시처럼 봇의 도구가 다시 받을 수 있는 것. 복원 후 첫 사용은 더 오래 걸려요.",
-      memory: "Novogent가 직접 실행하지 않는 메모리 서비스의 데이터베이스.",
+      memory: "Helpovi가 직접 실행하지 않는 메모리 서비스의 데이터베이스.",
     },
     folderFailed: "마지막 백업을 폴더로 복사하지 못했어요.",
     s3Failed: "마지막 백업을 저장소에 업로드하지 못했어요.",
@@ -274,7 +274,7 @@ export const settings: Translated = {
       footer:
         "다른 디스크나 동기화 앱이 업로드하는 폴더처럼 서버 컴퓨터에 있는 폴더예요. 백업할 때마다 이곳에도 복사돼요.",
       label: "폴더",
-      hint: "이미 있는 폴더의 전체 경로, 예: /mnt/backup/novogent",
+      hint: "이미 있는 폴더의 전체 경로, 예: /mnt/backup/helpovi",
       none: "없음",
       save: "저장",
       remove: "복사 중지",
@@ -292,7 +292,7 @@ export const settings: Translated = {
       regionHint: "Cloudflare R2는 auto",
       bucket: "버킷",
       prefix: "버킷 안의 폴더",
-      prefixHint: "선택 사항, /로 끝나야 해요. 예: novogent/",
+      prefixHint: "선택 사항, /로 끝나야 해요. 예: helpovi/",
       accessKeyId: "액세스 키 ID",
       secretAccessKey: "시크릿 액세스 키",
       secretKept: "저장된 키를 그대로 쓰려면 비워 두세요",
@@ -313,29 +313,29 @@ export const settings: Translated = {
       footer:
         "복원을 되돌릴 수 있도록 먼저 이 서버를 백업해요. 복원하면 워크스페이스 데이터가 바뀌고 모두 로그아웃돼요. 백업한 뒤에 누군가의 접근 권한에서 뺀 봇은 복원해도 그 사람에게 돌아가지 않아요. 새 컴퓨터에서는 처음에 소유자만 자기 봇을 그대로 쓸 수 있어요. 조직도 페이지의 “조직도 최근 변경”에서 “실행 취소”를 누르면 모두가 자기 봇을 한 번에 돌려받아요.",
       pairing:
-        "페어링된 컴퓨터마다 Novogent 데스크톱 앱을 여세요. 복원한 백업에 있는 그 컴퓨터의 아카이브와, 워크스페이스에서 새로 받은 페어링 코드를 쓰세요.",
+        "페어링된 컴퓨터마다 Helpovi 데스크톱 앱을 여세요. 복원한 백업에 있는 그 컴퓨터의 아카이브와, 워크스페이스에서 새로 받은 페어링 코드를 쓰세요.",
       start: "백업 복원",
       startHint: "서버, 폴더, 저장소나 이 기기의 파일에서",
       container:
-        "여기에서는 Novogent가 컨테이너에서 실행돼요. 복원하면 컨테이너를 중지하고 다시 시작할 때 백업을 적용해요. Docker와 Coolify는 재시작 정책이 꺼져 있지 않으면 자동으로 시작해요. 꺼져 있으면 직접 시작하세요.",
+        "여기에서는 Helpovi가 컨테이너에서 실행돼요. 복원하면 컨테이너를 중지하고 다시 시작할 때 백업을 적용해요. Docker와 Coolify는 재시작 정책이 꺼져 있지 않으면 자동으로 시작해요. 꺼져 있으면 직접 시작하세요.",
       noService: {
         title: "이 서버는 스스로 다시 시작할 수 없어요",
-        body: "백업을 복원하려면 Novogent를 멈춰야 하는데, 여기에는 다시 시작해 줄 서비스가 없어요. 서버 컴퓨터에서 백업 파일로 novogent restore 명령어를 실행하세요.",
+        body: "백업을 복원하려면 Helpovi를 멈춰야 하는데, 여기에는 다시 시작해 줄 서비스가 없어요. 서버 컴퓨터에서 백업 파일로 helpovi restore 명령어를 실행하세요.",
       },
       last: "마지막 복원",
       stages: {
         fetching: "저장소에서 백업 다운로드 중",
         opening: "백업 여는 중",
         undoPoint: "복원을 되돌릴 수 있도록 현재 상태 백업 중",
-        stopping: "Novogent와 봇 중지 중",
+        stopping: "Helpovi와 봇 중지 중",
         hermes: "봇 복원 중",
-        database: "Novogent 기록 복원 중",
+        database: "Helpovi 기록 복원 중",
         workspace: "작업 폴더 복원 중",
         memory: "메모리 복원 중",
-        starting: "Novogent 다시 시작 중",
+        starting: "Helpovi 다시 시작 중",
       },
       restarting:
-        "백업을 복원하는 동안 Novogent가 멈춰요. 다시 켜지면 이 페이지가 자동으로 이어져요.",
+        "백업을 복원하는 동안 Helpovi가 멈춰요. 다시 켜지면 이 페이지가 자동으로 이어져요.",
       done: "{{date}} 백업으로 이 서버를 복원했어요.",
       undo: "되돌리려면 복원 직전에 만든 백업({{backup}})을 같은 복구 키로 복원하세요.",
       changedUndo:
@@ -345,14 +345,14 @@ export const settings: Translated = {
       workspaceAside: "원래 있던 작업 폴더는 서버의 {{folder}}에 옮겨 두었어요.",
       memoryFailed: "메모리를 복원하지 못했어요. 필요한 조치는 설정 > 메모리에서 확인하세요.",
       signIn:
-        "Novogent가 백업에 있던 계정으로 다시 켜졌어요. 복원 결과를 보려면 백업 당시의 계정으로 로그인하세요.",
+        "Helpovi가 백업에 있던 계정으로 다시 켜졌어요. 복원 결과를 보려면 백업 당시의 계정으로 로그인하세요.",
       signInAction: "로그인",
       notBack:
-        "Novogent가 아직 돌아오지 않았어요. 몇 분 뒤에 이 페이지를 새로고침하세요. 계속 안 되면 서버 컴퓨터에서 Novogent 또는 Novogent를 실행하는 컨테이너를 시작하세요.",
+        "Helpovi가 아직 돌아오지 않았어요. 몇 분 뒤에 이 페이지를 새로고침하세요. 계속 안 되면 서버 컴퓨터에서 Helpovi 또는 Helpovi를 실행하는 컨테이너를 시작하세요.",
       problems: {
         notInstalled: "이 서버는 복원할 수 있는 방식으로 설치되지 않았어요.",
         noService:
-          "복원한 뒤 이 서버를 다시 시작해 줄 서비스가 없어요. 서버 컴퓨터에서 novogent restore 명령어를 실행하세요.",
+          "복원한 뒤 이 서버를 다시 시작해 줄 서비스가 없어요. 서버 컴퓨터에서 helpovi restore 명령어를 실행하세요.",
         busy: "백업이나 다른 복원이 진행 중이에요. 끝나면 다시 시도해 주세요.",
         updating: "Hermes를 업데이트하는 중이에요. 업데이트가 끝나면 복원하세요.",
         noFile: "백업이 원래 있던 곳에 없어요. 다시 골라 주세요.",
@@ -361,12 +361,12 @@ export const settings: Translated = {
         wrongKey: "이 복구 키로는 백업을 열 수 없어요.",
         notABackup: "올바른 백업인지 확인하지 못했어요. 온전한 다른 백업을 골라 주세요.",
         otherVersion:
-          "다른 버전의 Novogent 또는 Hermes로 만든 백업이라 아무것도 바꾸지 않았어요. 백업을 만든 버전으로 복원한 다음 업데이트하세요.",
+          "다른 버전의 Helpovi 또는 Hermes로 만든 백업이라 아무것도 바꾸지 않았어요. 백업을 만든 버전으로 복원한 다음 업데이트하세요.",
         otherAccess:
-          "이 백업 이후 여기의 계정이나 권한이 바뀌었거나 다른 워크스페이스의 백업이라 아무것도 바꾸지 않았어요. 계정을 만들기 전의 새 빈 Novogent에 복원하세요.",
+          "이 백업 이후 여기의 계정이나 권한이 바뀌었거나 다른 워크스페이스의 백업이라 아무것도 바꾸지 않았어요. 계정을 만들기 전의 새 빈 Helpovi에 복원하세요.",
         undoPoint: "현재 상태를 먼저 백업하지 못해서 아무것도 복원하지 않았어요.",
         hermesRefused:
-          "Hermes가 백업을 거부해서 아무것도 복원하지 않았어요. 이 Novogent는 그대로예요.",
+          "Hermes가 백업을 거부해서 아무것도 복원하지 않았어요. 이 Helpovi는 그대로예요.",
         failed: "복원이 도중에 중단됐어요.",
         lost: "복원이 끝났지만 결과를 확인할 수 없어요.",
       },
@@ -407,12 +407,12 @@ export const settings: Translated = {
     moving: {
       title: "다른 컴퓨터로 옮기기",
       steps:
-        "전체 백업을 만들고 봇이 한곳에서만 실행되도록 이전 서버를 끄세요. 새 컴퓨터에 같은 버전의 Novogent를 설치하세요. 거기에서 계정을 만들기 전에 백업 파일과 복구 키로 novogent restore를 실행하세요.",
+        "전체 백업을 만들고 봇이 한곳에서만 실행되도록 이전 서버를 끄세요. 새 컴퓨터에 같은 버전의 Helpovi를 설치하세요. 거기에서 계정을 만들기 전에 백업 파일과 복구 키로 helpovi restore를 실행하세요.",
     },
   },
   remoteAccess: {
     title: "원격 접속",
-    intro: "집, 사무실이나 밖에서 휴대폰과 다른 컴퓨터로 이 Novogent에 접속하는 방법이에요.",
+    intro: "집, 사무실이나 밖에서 휴대폰과 다른 컴퓨터로 이 Helpovi에 접속하는 방법이에요.",
     now: "현재",
     alsoAt: "다른 접속 주소: {{addresses}}.",
     choose: "변경할 방식",
@@ -440,7 +440,7 @@ export const settings: Translated = {
     },
     hostname: "내 도메인의 주소",
     hostnameHint:
-      "예: novogent.example.com. https://는 빼고 입력하세요. 도메인이 내 Cloudflare 계정에 있어야 해요.",
+      "예: helpovi.example.com. https://는 빼고 입력하세요. 도메인이 내 Cloudflare 계정에 있어야 해요.",
     signedIn: "이 컴퓨터는 Cloudflare에 로그인돼 있어요.",
     signInFirst:
       "먼저 Cloudflare에 로그인해야 해요. 여기에 표시되는 링크를 열어 도메인을 고르고 승인하세요.",
@@ -449,14 +449,14 @@ export const settings: Translated = {
     tokenStepsSocket:
       "Cloudflare 대시보드에서 Zero Trust, Networks, Tunnels를 차례로 열고 터널(Cloudflared)을 만드세요. 서비스가 unix:{{socket}}인 public hostname을 추가한 다음, 화면에 나오는 설치 명령어에서 --token 뒤에 있는 긴 문자열을 복사하세요. 그 문자열이 토큰이에요.",
     token: "터널 토큰",
-    tokenHint: "이 컴퓨터에만 저장되고 Novogent만 읽을 수 있어요.",
+    tokenHint: "이 컴퓨터에만 저장되고 Helpovi만 읽을 수 있어요.",
     proxyUrl: "접속할 때 쓸 주소",
-    proxyUrlHint: "예: https://novogent.example.com",
+    proxyUrlHint: "예: https://helpovi.example.com",
     remoteProxy: "프록시가 다른 컴퓨터에서 실행됨",
-    remoteProxyHint: "켜면 Novogent가 이 컴퓨터뿐 아니라 네트워크에서 들어오는 연결도 받아요.",
+    remoteProxyHint: "켜면 Helpovi가 이 컴퓨터뿐 아니라 네트워크에서 들어오는 연결도 받아요.",
     proxyAddress: "프록시 컴퓨터의 IP 주소",
     proxyAddressHint:
-      "예: 192.168.1.10. Novogent는 방문자별로 로그인 시도 횟수를 제한하고, 이 주소에서 온 정보로만 방문자를 구분해요.",
+      "예: 192.168.1.10. Helpovi는 방문자별로 로그인 시도 횟수를 제한하고, 이 주소에서 온 정보로만 방문자를 구분해요.",
     leaving:
       "변경하면 이 페이지의 주소({{address}})는 더 이상 열리지 않아요. 그 뒤에는 {{next}} 주소로 여세요. 이 컴퓨터에서는 언제나 http://localhost:{{port}} 주소로 열 수 있어요.",
     passkeys:
@@ -477,26 +477,26 @@ export const settings: Translated = {
     signInBody:
       "로그인 페이지를 열어 도메인을 고르고 승인하세요. 승인하면 이 페이지가 자동으로 이어져요. 링크는 어느 기기에서나 열 수 있어요.",
     signInOpen: "Cloudflare 로그인 열기",
-    restarting: "저장했어요. 새 주소로 Novogent를 다시 시작하는 중…",
+    restarting: "저장했어요. 새 주소로 Helpovi를 다시 시작하는 중…",
     back: "원격 접속을 변경했어요. 이제 {{address}} 주소로 접속할 수 있어요.",
-    elsewhere: "저장했어요. 이 주소는 이제 열리지 않으니 새 주소로 Novogent를 여세요.",
+    elsewhere: "저장했어요. 이 주소는 이제 열리지 않으니 새 주소로 Helpovi를 여세요.",
     openNew: "{{address}} 열기",
-    later: "저장했어요. 다음에 Novogent를 시작할 때 적용돼요.",
-    timeout: "Novogent가 아직 켜지지 않았어요. 잠시 기다렸다가 이 페이지를 새로고침하세요.",
+    later: "저장했어요. 다음에 Helpovi를 시작할 때 적용돼요.",
+    timeout: "Helpovi가 아직 켜지지 않았어요. 잠시 기다렸다가 이 페이지를 새로고침하세요.",
     proxySettings: "이 설정을 프록시에 넣으세요. {{folder}} 폴더에도 저장돼 있어요.",
     done: "완료",
     tryAgain: "다시 시도",
     replaceRecord: "여기로 연결",
     notInstalled:
-      "이 Novogent는 컨테이너 등에서 설치 프로그램 없이 실행되기 때문에, 주소도 실행하는 곳에서 설정해요.",
+      "이 Helpovi는 컨테이너 등에서 설치 프로그램 없이 실행되기 때문에, 주소도 실행하는 곳에서 설정해요.",
     answersAt: "접속 주소: {{addresses}}.",
     problems: {
       busy: "다른 변경이 진행 중이에요. 끝나면 다시 시도해 주세요.",
       notInstalled:
-        "이 Novogent는 설치 프로그램 없이 실행되기 때문에, 주소도 실행하는 곳에서 설정해요.",
-      hostname: "novogent.example.com처럼 https:// 없이 주소를 입력하세요.",
+        "이 Helpovi는 설치 프로그램 없이 실행되기 때문에, 주소도 실행하는 곳에서 설정해요.",
+      hostname: "helpovi.example.com처럼 https:// 없이 주소를 입력하세요.",
       token: "터널 토큰이 아닌 것 같아요.",
-      proxyUrl: "https://novogent.example.com처럼 전체 주소를 입력하세요.",
+      proxyUrl: "https://helpovi.example.com처럼 전체 주소를 입력하세요.",
       proxyAddress: "192.168.1.10처럼 IP 주소를 입력하세요.",
       noLanAddress: "이 컴퓨터에는 로컬 네트워크 주소가 없어요.",
       download:
@@ -524,12 +524,12 @@ export const settings: Translated = {
     working: "봇이 일하는 동안",
     workingHint: "이 컴퓨터에서 봇이 하나라도 일하고 있으면 절전 모드로 들어가지 않아요.",
     always: "항상",
-    alwaysHint: "Novogent가 실행되는 동안에는 절전 모드로 들어가지 않아요.",
+    alwaysHint: "Helpovi가 실행되는 동안에는 절전 모드로 들어가지 않아요.",
     holding: "지금은 절전을 막고 있어요.",
     resting: "지금은 절전을 막고 있지 않아요.",
     lid: "그래도 노트북 덮개를 닫으면 절전 모드로 들어가요.",
     notHere:
-      "여기서는 Novogent가 컨테이너에서 실행되어 컴퓨터의 절전을 막을 수 없어요. 컨테이너를 실행하는 컴퓨터에서 절전 설정을 바꾸세요.",
+      "여기서는 Helpovi가 컨테이너에서 실행되어 컴퓨터의 절전을 막을 수 없어요. 컨테이너를 실행하는 컴퓨터에서 절전 설정을 바꾸세요.",
     failed: "변경하지 못했어요. 다시 시도해 주세요.",
   },
   health: {
@@ -542,7 +542,7 @@ export const settings: Translated = {
     issuesCount_other: "문제 {{count}}개",
     issuesFailed: "설정 문제를 불러오지 못했어요.",
     codex:
-      "OpenAI 모델을 쓰면 Hermes 대신 Codex가 이 봇의 답변을 만들어요. Novogent는 이 방식을 지원하지 않아서, 봇이 메모리와 Novogent 도구를 쓸 수 없어요.",
+      "OpenAI 모델을 쓰면 Hermes 대신 Codex가 이 봇의 답변을 만들어요. Helpovi는 이 방식을 지원하지 않아서, 봇이 메모리와 Helpovi 도구를 쓸 수 없어요.",
     codexLeave: "Hermes 사용",
     codexLeaveFor: "{{name}} 봇에 Hermes 사용",
     codexLeft: "{{name}} 봇은 다음 답장부터 Hermes로 답해요",
@@ -622,7 +622,7 @@ export const settings: Translated = {
       gateway: "게이트웨이",
       mcp: "연결",
       update: "Hermes 업데이트",
-      server: "Novogent 서버",
+      server: "Helpovi 서버",
     },
     levels: {
       all: "전체",
@@ -632,7 +632,7 @@ export const settings: Translated = {
     },
     lines: "로그 내용",
     empty: "조건에 맞는 줄이 없어요.",
-    noServerLog: "이 서버는 서비스로 설치되지 않아서, 로그는 Novogent를 시작한 곳에 있어요.",
+    noServerLog: "이 서버는 서비스로 설치되지 않아서, 로그는 Helpovi를 시작한 곳에 있어요.",
     failed: "로그를 읽지 못했어요.",
   },
   server: {
@@ -642,10 +642,10 @@ export const settings: Translated = {
     healthy: "정상 작동 중",
     degraded: "점검 필요",
     hermes: "Hermes",
-    plugin: "Novogent 플러그인",
+    plugin: "Helpovi 플러그인",
     pluginOff: "꺼짐",
     pluginStopped:
-      "플러그인을 켤 때까지 워크스페이스 기능이 표시되지 않아요. 채팅에서 {{name}}에게 Hermes의 novogent 플러그인을 켜 달라고 하세요.",
+      "플러그인을 켤 때까지 워크스페이스 기능이 표시되지 않아요. 채팅에서 {{name}}에게 Hermes의 helpovi 플러그인을 켜 달라고 하세요.",
     background: "메신저와 루틴",
     running: "실행 중",
     stopped: "중지됨",
@@ -687,7 +687,7 @@ export const settings: Translated = {
       "1분 정도 걸릴 수 있으며, 끝나면 저절로 열립니다. 이 페이지를 떠나도 준비는 계속되고 설정에서 워크스페이스를 열 수 있습니다.",
     steps: {
       hermes: "Hermes 안의 전용 공간",
-      plugin: "Hermes와 Novogent의 연결",
+      plugin: "Hermes와 Helpovi의 연결",
       start: "데이터베이스와 첫 시작",
     },
     createFailed:
@@ -722,7 +722,7 @@ export const settings: Translated = {
     seen: "마지막 연결",
     never: "연결한 적 없음",
     capabilities: "지원 기능",
-    pluginFailed: "Novogent 플러그인을 확인하지 못했어요.",
+    pluginFailed: "Helpovi 플러그인을 확인하지 못했어요.",
     noModules: "모듈 없음",
     roster: "봇 목록",
     busyInput: "봇이 일하는 동안 메시지 보내기",
@@ -757,7 +757,7 @@ export const settings: Translated = {
     "업데이트나 복구를 하는 동안 다음 컴퓨터에서 하던 일도 중단될 수 있어요: {{names}}. 오프라인 컴퓨터는 다시 연결하고, 같은 Hermes를 쓰는 컴퓨터끼리는 시간을 맞추세요.",
   unknownMachine: "확인되지 않은 컴퓨터",
   updates: {
-    title: "Novogent 업데이트",
+    title: "Helpovi 업데이트",
     notSetUp:
       "이 버전에는 자동 업데이트가 설정되어 있지 않아요. 새 버전이 나와도 자동으로 확인하지 않아요.",
     neverChecked: "아직 확인하지 않음",
@@ -766,22 +766,22 @@ export const settings: Translated = {
     check: "지금 확인",
     checking: "확인 중…",
     checkFailed: "확인하지 못했어요. 다시 시도해 주세요.",
-    loadFailed: "Novogent 업데이트 정보를 불러오지 못했어요.",
+    loadFailed: "Helpovi 업데이트 정보를 불러오지 못했어요.",
     problem: {
-      unreachable: "마지막으로 확인할 때 응답이 없었어요. 1시간쯤 안에 Novogent가 다시 시도해요.",
+      unreachable: "마지막으로 확인할 때 응답이 없었어요. 1시간쯤 안에 Helpovi가 다시 시도해요.",
       refused:
-        "마지막으로 확인할 때 Novogent 개발사의 서명이 없는 파일이 발견됐어요. 그 파일은 쓰지 않았고 지금 버전이 계속 실행돼요.",
+        "마지막으로 확인할 때 Helpovi 개발사의 서명이 없는 파일이 발견됐어요. 그 파일은 쓰지 않았고 지금 버전이 계속 실행돼요.",
       tooNew:
-        "지금 버전이 읽을 수 없는 새 버전이 나왔어요. 서버에서 novogent update 명령어를 실행하거나 최신 데스크톱 앱을 설치하세요.",
+        "지금 버전이 읽을 수 없는 새 버전이 나왔어요. 서버에서 helpovi update 명령어를 실행하거나 최신 데스크톱 앱을 설치하세요.",
       older:
         "마지막으로 확인할 때 전에 확인한 것보다 오래된 버전이 발견됐어요. 그 버전은 쓰지 않았어요.",
     },
     quiet: {
       unreached:
-        "Novogent가 2주째 업데이트 주소에 연결하지 못해서 보안 업데이트를 놓치고 있을 수 있어요. 서버의 인터넷 연결을 확인하세요.",
+        "Helpovi가 2주째 업데이트 주소에 연결하지 못해서 보안 업데이트를 놓치고 있을 수 있어요. 서버의 인터넷 연결을 확인하세요.",
       old: "몇 달째 새로 나온 버전을 찾지 못했어요. 더 최신 버전이 있다면 이 서버가 확인하지 못하고 있는 것일 수 있어요.",
     },
-    waitingTitle: "Novogent {{version}}",
+    waitingTitle: "Helpovi {{version}}",
     urgency: {
       urgent: "긴급 보안 업데이트",
       security: "보안 업데이트",
@@ -793,18 +793,18 @@ export const settings: Translated = {
     hold: {
       ordinary: "원할 때 직접 설치하면 돼요.",
       hermes:
-        "Hermes {{hermes}} 이상이 필요해요. 먼저 아래에서 Hermes를 업데이트하세요. Hermes 업데이트는 되돌릴 수 없어서 Novogent가 자동으로 하지 않아요.",
+        "Hermes {{hermes}} 이상이 필요해요. 먼저 아래에서 Hermes를 업데이트하세요. Hermes 업데이트는 되돌릴 수 없어서 Helpovi가 자동으로 하지 않아요.",
       shared:
-        "서버 컴퓨터의 다른 Novogent도 같은 Hermes를 쓰고 있어서 자동으로 설치되지 않아요. 편한 때에 여기에서 설치하세요.",
+        "서버 컴퓨터의 다른 Helpovi도 같은 Hermes를 쓰고 있어서 자동으로 설치되지 않아요. 편한 때에 여기에서 설치하세요.",
       off: "자동 설치가 꺼져 있어서 직접 설치해야 해요.",
       takenBack: "누군가 이전 버전으로 되돌려서 자동으로 설치되지 않아요.",
       failed: "설치가 여러 번 실패해서 더 이상 자동으로 시도하지 않아요.",
     },
     way: {
       container:
-        "이 Novogent는 Docker 이미지로 실행돼요. 업데이트하기 전에 백업을 만들어 다운로드하거나 S3 저장소에 복사하세요. 그런 다음 호스팅하는 곳에서 이미지를 업데이트하세요.",
+        "이 Helpovi는 Docker 이미지로 실행돼요. 업데이트하기 전에 백업을 만들어 다운로드하거나 S3 저장소에 복사하세요. 그런 다음 호스팅하는 곳에서 이미지를 업데이트하세요.",
       noService:
-        "이 서버에는 백그라운드 서비스가 없어서 스스로 다시 시작할 수 없어요. 새 버전을 쓰려면 서버에서 novogent update 명령어를 실행하세요.",
+        "이 서버에는 백그라운드 서비스가 없어서 스스로 다시 시작할 수 없어요. 새 버전을 쓰려면 서버에서 helpovi update 명령어를 실행하세요.",
       development: "개발용 사본이에요. 코드를 업데이트하면 새 버전이 돼요.",
       workspace:
         "이 서버의 업데이트는 첫 번째 워크스페이스에서 한꺼번에 관리해요. 업데이트를 보려면 그 워크스페이스의 설정을 여세요.",
@@ -813,18 +813,18 @@ export const settings: Translated = {
     notes: "달라지는 점",
     install: "지금 설치",
     postpone: "하루 미루기",
-    installHint: "설치하는 1~2분 동안 Novogent를 쓸 수 없어요. 봇은 하던 일을 계속해요.",
+    installHint: "설치하는 1~2분 동안 Helpovi를 쓸 수 없어요. 봇은 하던 일을 계속해요.",
     failedAction: "처리하지 못했어요. 지금 상태를 페이지에 다시 표시했어요.",
     running: {
-      starting: "Novogent {{version}} 설치 중. 준비하고 있어요…",
-      downloading: "Novogent {{version}} 설치 중. 다운로드하고 있어요…",
-      checking: "Novogent {{version}} 설치 중. 다운로드한 파일을 확인하고 있어요…",
-      installing: "Novogent {{version}} 설치 중. 1~2분 동안 Novogent를 쓸 수 없어요…",
+      starting: "Helpovi {{version}} 설치 중. 준비하고 있어요…",
+      downloading: "Helpovi {{version}} 설치 중. 다운로드하고 있어요…",
+      checking: "Helpovi {{version}} 설치 중. 다운로드한 파일을 확인하고 있어요…",
+      installing: "Helpovi {{version}} 설치 중. 1~2분 동안 Helpovi를 쓸 수 없어요…",
     },
-    lastDone: "Novogent {{version}} 버전을 설치했어요: {{time}}.",
-    lastFailed: "Novogent {{version}} 버전을 설치하지 못했어요: {{time}}. {{why}}",
+    lastDone: "Helpovi {{version}} 버전을 설치했어요: {{time}}.",
+    lastFailed: "Helpovi {{version}} 버전을 설치하지 못했어요: {{time}}. {{why}}",
     why: {
-      busy: "백업이나 다른 변경이 진행 중이었어요. Novogent가 다시 시도해요.",
+      busy: "백업이나 다른 변경이 진행 중이었어요. Helpovi가 다시 시도해요.",
       download: "다운로드가 끝나지 않았어요.",
       refused: "다운로드한 파일이 서명된 버전이 아니어서 쓰지 않았어요.",
       hermes: "Hermes가 필요한 버전보다 오래됐어요.",
@@ -836,30 +836,30 @@ export const settings: Translated = {
       "설치하기 전과 후에 메시지로 알려 줘요. 다른 업데이트는 직접 설치할 때까지 기다려요.",
     automaticFailed: "변경하지 못했어요. 다시 시도해 주세요.",
     tell: {
-      willTitle: "보안 문제를 해결한 Novogent {{version}} 업데이트가 나왔어요",
+      willTitle: "보안 문제를 해결한 Helpovi {{version}} 업데이트가 나왔어요",
       willBody:
         "{{from}} 이후에 봇이 하던 일을 마치면 자동으로 설치돼요. 늦어도 {{latest}}까지는 설치돼요. 설정 > 서버에서 미룰 수 있어요.\n\n{{notes}}",
-      newTitle: "Novogent {{version}} 버전이 나왔어요",
+      newTitle: "Helpovi {{version}} 버전이 나왔어요",
       newBody: "편한 때에 설정 > 서버에서 설치하세요.\n\n{{notes}}",
-      needsTitle: "Novogent {{version}} 보안 업데이트를 직접 설치해 주세요",
+      needsTitle: "Helpovi {{version}} 보안 업데이트를 직접 설치해 주세요",
       needs: {
         hermes:
-          "Hermes {{hermes}} 이상이 필요해요. Hermes 업데이트는 되돌릴 수 없으니 설정 > 서버에서 먼저 Hermes를 직접 업데이트한 다음 Novogent를 설치하세요.",
+          "Hermes {{hermes}} 이상이 필요해요. Hermes 업데이트는 되돌릴 수 없으니 설정 > 서버에서 먼저 Hermes를 직접 업데이트한 다음 Helpovi를 설치하세요.",
         shared:
-          "서버 컴퓨터의 다른 Novogent도 같은 Hermes를 쓰고 있어서 자동으로 설치되지 않아요. 편한 때에 설정 > 서버에서 설치하세요.",
+          "서버 컴퓨터의 다른 Helpovi도 같은 Hermes를 쓰고 있어서 자동으로 설치되지 않아요. 편한 때에 설정 > 서버에서 설치하세요.",
         off: "자동 설치가 꺼져 있어요. 설정 > 서버에서 설치하세요.",
         container:
-          "이 Novogent는 Docker 이미지로 실행돼요. 먼저 설정 > 백업에서 백업을 만들어 다운로드하세요. 그런 다음 호스팅하는 곳에서 이미지를 업데이트하세요.",
-        noService: "설치하려면 서버에서 novogent update 명령어를 실행하세요.",
+          "이 Helpovi는 Docker 이미지로 실행돼요. 먼저 설정 > 백업에서 백업을 만들어 다운로드하세요. 그런 다음 호스팅하는 곳에서 이미지를 업데이트하세요.",
+        noService: "설치하려면 서버에서 helpovi update 명령어를 실행하세요.",
       },
-      doneTitle: "Novogent {{version}} 버전을 설치했어요",
+      doneTitle: "Helpovi {{version}} 버전을 설치했어요",
       doneBody: "{{from}} 버전에서 업데이트했어요. 모두 다시 정상적으로 실행되고 있어요.",
-      failedTitle: "Novogent {{version}} 버전을 설치하지 못했어요",
+      failedTitle: "Helpovi {{version}} 버전을 설치하지 못했어요",
       failedBody:
-        "{{from}} 버전이 계속 실행되고 있고, Novogent가 자동으로 다시 시도하지 않아요. 무슨 일이 있었는지 설정 > 서버에서 확인하세요.",
+        "{{from}} 버전이 계속 실행되고 있고, Helpovi가 자동으로 다시 시도하지 않아요. 무슨 일이 있었는지 설정 > 서버에서 확인하세요.",
       failedAgain:
-        "{{from}} 버전이 계속 실행되고 있어요. Novogent가 자동으로 다시 시도해요. 무슨 일이 있었는지 설정 > 서버에서 확인하세요.",
-      quietTitle: "Novogent가 업데이트를 놓치고 있을 수 있어요",
+        "{{from}} 버전이 계속 실행되고 있어요. Helpovi가 자동으로 다시 시도해요. 무슨 일이 있었는지 설정 > 서버에서 확인하세요.",
+      quietTitle: "Helpovi가 업데이트를 놓치고 있을 수 있어요",
       quietBody:
         "이 서버가 오랫동안 새 업데이트 소식을 받지 못했어요. 설정 > 서버에서 이유를 확인하세요.",
     },
@@ -867,19 +867,19 @@ export const settings: Translated = {
   hermesUpdate: {
     start: "업데이트",
     startUntested: "그래도 업데이트",
-    untested: "Hermes {{version}} 버전이 나왔지만 아직 이 Novogent와 함께 테스트하지 않았어요",
-    untestedAny: "새 Hermes가 나왔지만 아직 이 Novogent와 함께 테스트하지 않았어요",
+    untested: "Hermes {{version}} 버전이 나왔지만 아직 이 Helpovi와 함께 테스트하지 않았어요",
+    untestedAny: "새 Hermes가 나왔지만 아직 이 Helpovi와 함께 테스트하지 않았어요",
     untestedHint:
-      "테스트를 마친 버전은 Novogent 업데이트와 함께 제공돼요. 지금 Hermes를 업데이트하면 Novogent의 일부 기능이 작동하지 않을 수 있고, Novogent에서 Hermes를 이전 버전으로 되돌릴 수 없어요.",
-    ahead: "Hermes {{version}} 버전은 이 Novogent와 함께 테스트한 버전보다 새로워요",
+      "테스트를 마친 버전은 Helpovi 업데이트와 함께 제공돼요. 지금 Hermes를 업데이트하면 Helpovi의 일부 기능이 작동하지 않을 수 있고, Helpovi에서 Hermes를 이전 버전으로 되돌릴 수 없어요.",
+    ahead: "Hermes {{version}} 버전은 이 Helpovi와 함께 테스트한 버전보다 새로워요",
     aheadFine:
-      "Novogent가 쓰는 Hermes 기능은 모두 그대로 있어요. 다만 Hermes의 동작이 달라졌더라도 여기에는 나타나지 않아요.",
-    aheadUnknown: "Novogent가 쓰는 Hermes 기능이 모두 그대로 있는지 확인하지 못했어요.",
+      "Helpovi가 쓰는 Hermes 기능은 모두 그대로 있어요. 다만 Hermes의 동작이 달라졌더라도 여기에는 나타나지 않아요.",
+    aheadUnknown: "Helpovi가 쓰는 Hermes 기능이 모두 그대로 있는지 확인하지 못했어요.",
     aheadAffected:
-      "Novogent를 업데이트할 때까지 다음 기능이 작동하지 않을 수 있어요: {{parts}}. 이 기능에 필요한 것을 Hermes가 더 이상 제공하지 않아요.",
+      "Helpovi를 업데이트할 때까지 다음 기능이 작동하지 않을 수 있어요: {{parts}}. 이 기능에 필요한 것을 Hermes가 더 이상 제공하지 않아요.",
     part: {
       connection: "Hermes 연결",
-      plugin: "Hermes의 Novogent 플러그인",
+      plugin: "Hermes의 Helpovi 플러그인",
       chat: "채팅",
       bots: "봇",
       groups: "그룹",
@@ -908,12 +908,12 @@ export const settings: Translated = {
     cancel: "업데이트 취소",
     cancelling: "업데이트 취소 중…",
     updating: "Hermes 업데이트 중…",
-    fitting: "Hermes를 업데이트했어요. Novogent에서 쓸 준비를 하는 중…",
+    fitting: "Hermes를 업데이트했어요. Helpovi에서 쓸 준비를 하는 중…",
     steps: "Hermes 진행 단계",
     passed: "이제 고를 수 없는 선택지예요.",
-    restarting: "새 Hermes를 설치했어요. 적용하려고 Novogent를 다시 시작하는 중…",
+    restarting: "새 Hermes를 설치했어요. 적용하려고 Helpovi를 다시 시작하는 중…",
     restartingVersion:
-      "Hermes {{version}} 버전을 설치했어요. 적용하려고 Novogent를 다시 시작하는 중…",
+      "Hermes {{version}} 버전을 설치했어요. 적용하려고 Helpovi를 다시 시작하는 중…",
     done: "새 Hermes가 준비됐어요. 이제 봇과 다시 대화할 수 있어요.",
     doneVersion: "Hermes {{version}} 버전이 준비됐어요. 이제 봇과 다시 대화할 수 있어요.",
     note: "직접 해야 할 일이 하나 남았어요. Hermes 메시지:",
@@ -923,17 +923,17 @@ export const settings: Translated = {
     lost: "업데이트 진행 상황을 확인할 수 없게 됐어요. 잠시 후 다시 확인하고, 봇이 답하지 않으면 연결을 복구하세요.",
     cancelled: "업데이트를 취소했어요. 바뀐 것은 없어요.",
     notInstalled:
-      "이 서버는 Novogent가 업데이트할 수 있는 방식으로 설치되지 않았어요. Hermes를 설치한 곳에서 업데이트하세요.",
+      "이 서버는 Helpovi가 업데이트할 수 있는 방식으로 설치되지 않았어요. Hermes를 설치한 곳에서 업데이트하세요.",
     elsewhere:
       "이 Hermes는 여기서 업데이트할 수 없어요. 컨테이너 이미지처럼 Hermes를 실행하는 쪽을 업데이트하세요.",
     hermesSays: "Hermes 메시지",
   },
   whatsNew: {
     title: "새 기능",
-    heading: "Novogent {{version}} 새 기능",
-    intro: "Novogent를 업데이트했어요. 이런 점이 새로워졌어요.",
+    heading: "Helpovi {{version}} 새 기능",
+    intro: "Helpovi를 업데이트했어요. 이런 점이 새로워졌어요.",
     row: "새 기능",
-    rowHint: "이 Novogent 버전에서 새로워진 점",
+    rowHint: "이 Helpovi 버전에서 새로워진 점",
     done: "확인",
     open: "열기",
     notes: {
@@ -1003,11 +1003,11 @@ export const settings: Translated = {
       },
       securityUpdates: {
         title: "자동으로 설치되는 보안 업데이트",
-        body: "이제 Novogent가 보안 업데이트를 스스로 설치하고 소유자에게 알려요. Docker처럼 자동으로 설치할 수 없는 환경에서는 소유자에게 필요한 조치를 안내해요. 소유자는 설정 > 서버에서 자동 설치를 끌 수 있어요.",
+        body: "이제 Helpovi가 보안 업데이트를 스스로 설치하고 소유자에게 알려요. Docker처럼 자동으로 설치할 수 없는 환경에서는 소유자에게 필요한 조치를 안내해요. 소유자는 설정 > 서버에서 자동 설치를 끌 수 있어요.",
       },
       botsCall: {
         title: "봇이 걸어 주는 전화",
-        body: "전화해 달라고 요청했거나 중요한 일이 있으면 봇이 Novogent로 전화해요. 어떤 봇이 언제 전화해도 되는지 직접 정할 수 있어요.",
+        body: "전화해 달라고 요청했거나 중요한 일이 있으면 봇이 Helpovi로 전화해요. 어떤 봇이 언제 전화해도 되는지 직접 정할 수 있어요.",
       },
       setupInChat: {
         title: "봇과 대화하며 하는 초기 설정",
@@ -1019,7 +1019,7 @@ export const settings: Translated = {
       },
       cardsEverywhere: {
         title: "외부 사이트를 기다리지 않는 카드",
-        body: "봇이 그린 카드는 이제 다른 사이트의 글꼴이나 스타일을 기다리지 않아요. https가 아닌 주소로 Novogent를 열어도 표시돼요.",
+        body: "봇이 그린 카드는 이제 다른 사이트의 글꼴이나 스타일을 기다리지 않아요. https가 아닌 주소로 Helpovi를 열어도 표시돼요.",
       },
       repliesStay: {
         title: "제자리에 그대로 있는 답장",
@@ -1114,7 +1114,7 @@ export const settings: Translated = {
     chatsLine: "이 서버의 Hermes에 저장돼요.",
     license: "라이선스",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. 상업적으로 쓰려면 Novogent의 상업용 라이선스가 필요해요.",
+      "PolyForm Noncommercial 1.0.0. 상업적으로 쓰려면 Helpovi의 상업용 라이선스가 필요해요.",
     diagnostics: "진단 파일 다운로드",
     diagnosticsPreparing: "준비 중…",
     diagnosticsFooter:

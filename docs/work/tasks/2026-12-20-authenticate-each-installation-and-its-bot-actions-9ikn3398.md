@@ -50,7 +50,7 @@ history:
 
 ## Objective
 
-Let a Bot on any approved host use Novogent actions with exactly the authority of its actual turn. Preserve the source of every recorded effect.
+Let a Bot on any approved host use Helpovi actions with exactly the authority of its actual turn. Preserve the source of every recorded effect.
 
 ## Scope
 

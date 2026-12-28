@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Vajag Google kalendāru",
     signInMail: "Gmail kontā jāpierakstās vēlreiz",
     signInCalendar: "Google kalendārā jāpierakstās vēlreiz",
-    askOwner: "Palūdziet šī Novogent īpašniekam to savienot.",
+    askOwner: "Palūdziet šī Helpovi īpašniekam to savienot.",
     unread: "Neizdevās pārbaudīt kontus",
     done: "Jau iestatīts: {{bots}}",
   },
@@ -97,7 +97,7 @@ export const readyJobs: Translated = {
       "Vai šim Botam laiku pa laikam pārskatīt savienotos kontus un pateikt, kas gaida jūs?",
     does: "Tas lasa savienoto e-pastu un kalendāru un katru reizi izveido ne vairāk kā vienu kartīti, tikai jums.",
     never:
-      "Apskates laikā Novogent atsaka visu pārējo: tas neko nesūta, nemaina un neatver vietnes. Tas var atstāt melnrakstu pastkastē.",
+      "Apskates laikā Helpovi atsaka visu pārējo: tas neko nesūta, nemaina un neatver vietnes. Tas var atstāt melnrakstu pastkastē.",
     cost: "Katra apskate katru dienu mazliet izmanto jūsu MI kontu.",
     often: "Cik reižu dienā?",
     times_zero: "{{count}} reižu",
@@ -145,13 +145,13 @@ export const readyJobs: Translated = {
     learn: {
       title: "Mācīties no nosūtītajām vēstulēm",
       text_zero:
-        "Novogent izlasa {{count}} sarakstes, kurās atbildējāt, apstājas un parāda, ko iemācījās. Katru daļu paturat, maināt vai dzēšat. Boti neizmanto neko, ko neesat paturējuši.",
+        "Helpovi izlasa {{count}} sarakstes, kurās atbildējāt, apstājas un parāda, ko iemācījās. Katru daļu paturat, maināt vai dzēšat. Boti neizmanto neko, ko neesat paturējuši.",
       text_one:
-        "Novogent izlasa {{count}} saraksti, kurā atbildējāt, apstājas un parāda, ko iemācījās. Katru daļu paturat, maināt vai dzēšat. Boti neizmanto neko, ko neesat paturējuši.",
+        "Helpovi izlasa {{count}} saraksti, kurā atbildējāt, apstājas un parāda, ko iemācījās. Katru daļu paturat, maināt vai dzēšat. Boti neizmanto neko, ko neesat paturējuši.",
       text_other:
-        "Novogent izlasa {{count}} sarakstes, kurās atbildējāt, apstājas un parāda, ko iemācījās. Katru daļu paturat, maināt vai dzēšat. Boti neizmanto neko, ko neesat paturējuši.",
+        "Helpovi izlasa {{count}} sarakstes, kurās atbildējāt, apstājas un parāda, ko iemācījās. Katru daļu paturat, maināt vai dzēšat. Boti neizmanto neko, ko neesat paturējuši.",
       privacy:
-        "Šīs vēstules lasa MI pakalpojums, ko izmanto {{bot}}. Novogent vispirms paslēpj adreses, garus skaitļus un atpazītus vārdus un nepatur nevienu vēstuli.",
+        "Šīs vēstules lasa MI pakalpojums, ko izmanto {{bot}}. Helpovi vispirms paslēpj adreses, garus skaitļus un atpazītus vārdus un nepatur nevienu vēstuli.",
       mailbox: "Pastkaste",
       by: "Kuras sarakstes?",
       byLabel: "Etiķete",
@@ -174,7 +174,7 @@ export const readyJobs: Translated = {
       ask: "Nevienam no jūsu Botiem vēl nav pastkastes. Palūdziet šīs darbvietas īpašniekam to savienot.",
       open: "Atvērt savienojumus",
       notOwn:
-        "Novogent nevar noteikt, ka {{mailbox}} ir jūsu, un tikai cilvēks, kas pierakstījās pastkastē, drīkst ļaut to lasīt. Ja tā ir jūsu, noņemiet to sadaļā „Savienojumi” un pierakstieties vēlreiz paši.",
+        "Helpovi nevar noteikt, ka {{mailbox}} ir jūsu, un tikai cilvēks, kas pierakstījās pastkastē, drīkst ļaut to lasīt. Ja tā ir jūsu, noņemiet to sadaļā „Savienojumi” un pierakstieties vēlreiz paši.",
       notOwnAsk:
         "Pastkastē, ko izmanto jūsu Boti, pierakstījās kāds cits, un tikai tas cilvēks drīkst ļaut to lasīt. Pastkastes savieno šīs darbvietas īpašnieki.",
       nameless:
@@ -220,7 +220,7 @@ export const readyJobs: Translated = {
     forgotten: "Viss, kas iemācīts no jūsu e-pasta, ir izdzēsts.",
     offer: {
       title: "Iemācīties, kā atbildat?",
-      text: "Novogent var izlasīt 30 sarakstes, kurās atbildējāt, lai melnraksti skanētu kā jūs. Jūs izvēlaties, kuras, un pārbaudāt iemācīto. Vēstules lasa Bota MI pakalpojums.",
+      text: "Helpovi var izlasīt 30 sarakstes, kurās atbildējāt, lai melnraksti skanētu kā jūs. Jūs izvēlaties, kuras, un pārbaudāt iemācīto. Vēstules lasa Bota MI pakalpojums.",
       open: "Apskatīt, kā tas darbojas",
       notNow: "Ne tagad",
     },
@@ -228,9 +228,9 @@ export const readyJobs: Translated = {
       signIn:
         "Pierakstīšanās šajā pastkastē ir beigusies. Pierakstieties vēlreiz Bota sadaļā „Savienojumi”.",
       unreadable:
-        "E-pasta pakalpojums nedeva atbildi, ko Novogent varētu nolasīt. Mēģiniet vēlreiz.",
+        "E-pasta pakalpojums nedeva atbildi, ko Helpovi varētu nolasīt. Mēģiniet vēlreiz.",
       account:
-        "Atbildēja cita pastkaste, nevis izvēlētā, tāpēc Novogent apstājās un neko nepaturēja.",
+        "Atbildēja cita pastkaste, nevis izvēlētā, tāpēc Helpovi apstājās un neko nepaturēja.",
       signedOut:
         "Šī Bota MI kontā nav pierakstīts. Pierakstieties vēlreiz sadaļā Iestatījumi > Modeļi.",
       model: "Bota MI pakalpojums nedeva izmantojamu atbildi. Mēģiniet vēlreiz.",

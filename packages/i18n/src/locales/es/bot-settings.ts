@@ -50,7 +50,7 @@ export const botSettings: Translated = {
       "Se aplica cuando se reinicia la mensajería. Solo algunas apps pueden mostrarlo.",
     interim: "Contar qué está haciendo",
     interimNote:
-      "Mensajes cortos mientras el Bot trabaja, antes de su respuesta final. También en Novogent.",
+      "Mensajes cortos mientras el Bot trabaja, antes de su respuesta final. También en Helpovi.",
     footer: "Agregar detalles bajo las respuestas",
     footerNote: "Una línea con el modelo y lo llena que está su memoria.",
   },
@@ -105,7 +105,7 @@ export const botSettings: Translated = {
     save: "Guardar",
     openPage: "Abrir esa página",
     held: {
-      action: "Este ajuste tiene su propio lugar en Novogent y se cambia ahí.",
+      action: "Este ajuste tiene su propio lugar en Helpovi y se cambia ahí.",
       secret:
         "Contiene una contraseña o una clave, así que nunca se muestra. Las contraseñas se agregan en la página Contraseñas del Bot.",
       shape: "Este ajuste se compone de varios valores, así que no se puede cambiar aquí.",
@@ -118,12 +118,12 @@ export const botSettings: Translated = {
         "Los comandos de esta lista se ejecutan sin preguntar. Los agregas tú al responder a lo que pide el Bot.",
       container:
         "Con esto, los comandos del Bot podrían salir del espacio cerrado donde se ejecutan.",
-      suggestions: "Novogent no muestra mensajes sugeridos, así que cada uno solo costaría dinero.",
-      apiHost: "Esta parte de Hermes la usa el propio Novogent.",
+      suggestions: "Helpovi no muestra mensajes sugeridos, así que cada uno solo costaría dinero.",
+      apiHost: "Esta parte de Hermes la usa el propio Helpovi.",
       remoteAccess:
         "Esto abriría otra entrada a la computadora. Quién puede entrar se decide en Ajustes > Acceso remoto.",
       skillWords:
-        "Novogent mantiene este valor lo bastante amplio para que el Bot sepa cuándo usar cada habilidad.",
+        "Helpovi mantiene este valor lo bastante amplio para que el Bot sepa cuándo usar cada habilidad.",
     },
   },
 };

@@ -57,7 +57,7 @@ export const asks: Translated = {
       },
       backups: {
         restore:
-          "Remplace tout le contenu de cette installation de Novogent par une sauvegarde, puis la redémarre",
+          "Remplace tout le contenu de cette installation de Helpovi par une sauvegarde, puis la redémarre",
         setS3: "Configure le stockage où les sauvegardes sont envoyées",
       },
       computer: {
@@ -84,7 +84,7 @@ export const asks: Translated = {
         unlock: "Déverrouille un gestionnaire de mots de passe",
       },
       remoteAccess: {
-        change: "Modifie l’accès à distance à Novogent",
+        change: "Modifie l’accès à distance à Helpovi",
       },
       routines: {
         saveHook: "Configure le webhook d’une routine et son secret",

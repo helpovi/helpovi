@@ -1,5 +1,5 @@
-import type { DecisionView } from "@novogent/api/schemas/company";
-import { useTranslation } from "@novogent/i18n";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { takeoverState } from "../index.ts";

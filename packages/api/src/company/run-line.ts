@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { orgMember } from "@novogent/db/schema/organization";
-import { routines } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { orgMember } from "@helpovi/db/schema/organization";
+import { routines } from "@helpovi/hermes";
 import { eq } from "drizzle-orm";
 
 import { currentPerson, type Access } from "../access/access";
@@ -112,7 +112,7 @@ async function requestOf(
   ]);
   const set = own
     ? ` It was last set or turned on in their name at ${own.toISOString()}.`
-    : ` Novogent schedules it for them, since they chose you for its reviews${review ? ` at ${review.toISOString()}` : ""}.`;
+    : ` Helpovi schedules it for them, since they chose you for its reviews${review ? ` at ${review.toISOString()}` : ""}.`;
   const ready = setting?.ready === true;
   return {
     lines: [

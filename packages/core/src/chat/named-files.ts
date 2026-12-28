@@ -1,5 +1,5 @@
-import { fileRefKey, readFileRef } from "@novogent/api/schemas/file-ref";
-import { isFolderPath } from "@novogent/api/schemas/folder-path";
+import { fileRefKey, readFileRef } from "@helpovi/api/schemas/file-ref";
+import { isFolderPath } from "@helpovi/api/schemas/folder-path";
 
 import type { ChatFileDoor } from "../files/chat-files.ts";
 import type { FileMark, SentMark } from "./file-marks.ts";

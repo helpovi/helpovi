@@ -5,7 +5,7 @@ export const connections: Translated = {
   intro:
     "Koneksi yang bisa dipakai {{name}} untuk Anda. Cukup masuk sekali di masing-masing layanan.",
   insecure:
-    "Kebanyakan koneksi hanya bisa masuk lewat https atau di komputer ini. Buka Novogent lewat https untuk menghubungkannya.",
+    "Kebanyakan koneksi hanya bisa masuk lewat https atau di komputer ini. Buka Helpovi lewat https untuk menghubungkannya.",
   search: "Cari koneksi",
   noMatch: "Tidak ada koneksi yang cocok dengan “{{query}}”.",
   onBot: "Dipakai {{name}}",
@@ -38,7 +38,7 @@ export const connections: Translated = {
   detail: {
     opening: "Membuka {{service}}…",
     signInNote:
-      "Anda masuk di halaman {{service}} sendiri. Novogent tidak pernah melihat kata sandinya.",
+      "Anda masuk di halaman {{service}} sendiri. Helpovi tidak pernah melihat kata sandinya.",
     openNote: "{{service}} langsung berfungsi begitu ditambahkan, tanpa perlu masuk.",
     signingIn: "Masuk di halaman {{service}}, lalu kembali ke sini.",
     openAgain: "Buka lagi halaman login",
@@ -70,7 +70,7 @@ export const connections: Translated = {
     partner:
       "{{app}} terhubung lewat Nous Research, pembuat Hermes. Yang dibaca atau diubah Bot di sana melewati server mereka. Menghubungkan tidak dipungut biaya.",
     asked:
-      "Selama sebuah akun terhubung, Novogent menanyakan kepada Nous Research kira-kira sekali sejam, dan sesaat sebelum rutinitas yang memakainya, apakah akun itu masih masuk. Novogent tidak membaca email, kalender, atau pesan Anda.",
+      "Selama sebuah akun terhubung, Helpovi menanyakan kepada Nous Research kira-kira sekali sejam, dan sesaat sebelum rutinitas yang memakainya, apakah akun itu masih masuk. Helpovi tidak membaca email, kalender, atau pesan Anda.",
     signInWith: "Masuk dengan {{service}}",
     asking: "Meminta halaman login…",
     waiting:
@@ -166,8 +166,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Layanan ini belum mengizinkan Hermes masuk.",
     insecure:
-      "Layanan ini hanya menerima login dari alamat yang aman. Buka Novogent lewat https untuk menghubungkannya.",
-    returnRefused: "Layanan ini tidak menerima alamat Novogent.",
+      "Layanan ini hanya menerima login dari alamat yang aman. Buka Helpovi lewat https untuk menghubungkannya.",
+    returnRefused: "Layanan ini tidak menerima alamat Helpovi.",
     expired: "Login terlalu lama. Coba lagi.",
     rejected: "Login dibatalkan di halaman layanan.",
     failed: "Gagal menghubungkan. Tunggu sebentar, lalu coba lagi.",
@@ -201,14 +201,14 @@ export const connections: Translated = {
   return: {
     title: "Masuk",
     finishing: "Menyelesaikan login…",
-    received: "Anda sudah masuk ke {{service}}. Tab ini bisa ditutup, lalu kembali ke Novogent.",
-    expired: "Login ini sudah berakhir. Kembali ke Novogent dan hubungkan {{service}} lagi.",
+    received: "Anda sudah masuk ke {{service}}. Tab ini bisa ditutup, lalu kembali ke Helpovi.",
+    expired: "Login ini sudah berakhir. Kembali ke Helpovi dan hubungkan {{service}} lagi.",
     used: "Login ini sudah selesai. Tab ini bisa ditutup.",
     refused: "Login ini dimulai orang lain. Hubungkan {{service}} dari akun Anda sendiri.",
-    signedOut: "Masuk ke Novogent di browser ini, lalu hubungkan {{service}} lagi.",
-    failed: "Gagal menyelesaikan login. Kembali ke Novogent dan coba lagi.",
+    signedOut: "Masuk ke Helpovi di browser ini, lalu hubungkan {{service}} lagi.",
+    failed: "Gagal menyelesaikan login. Kembali ke Helpovi dan coba lagi.",
     denied: "Login dibatalkan di halaman {{service}}.",
-    goBack: "Kembali ke Novogent",
+    goBack: "Kembali ke Helpovi",
   },
   card: {
     title_other: "{{name}} ingin menambahkan {{count}} koneksi",

@@ -1,9 +1,9 @@
-import type { BotChoices, BotNotifyLevel } from "@novogent/api/schemas/notifications";
-import { useNoteBots } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { ListSkeleton } from "@novogent/ui-native/components/states";
+import type { BotChoices, BotNotifyLevel } from "@helpovi/api/schemas/notifications";
+import { useNoteBots } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { ListSkeleton } from "@helpovi/ui-native/components/states";
 import { Bot as BotIcon } from "lucide-react-native";
 
 import { BotFace } from "@/components/bot-face";

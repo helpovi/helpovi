@@ -5,10 +5,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { openSharedIn } from "@novogent/auth/shared-conversations";
-import { botReach } from "@novogent/db/schema/access";
-import { botBinding } from "@novogent/db/schema/installations";
-import { HermesHub } from "@novogent/hermes";
+import { openSharedIn } from "@helpovi/auth/shared-conversations";
+import { botReach } from "@helpovi/db/schema/access";
+import { botBinding } from "@helpovi/db/schema/installations";
+import { HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 import { eq } from "drizzle-orm";
 
@@ -40,7 +40,7 @@ test("the Files list separates namesakes, serves only grants from the issuing ho
     await testGrant(db, owner.user.id, botId, "message");
     await testConversation(db, owner.user.id, botId);
   }
-  const root = await mkdtemp(join(tmpdir(), "novogent-files-"));
+  const root = await mkdtemp(join(tmpdir(), "helpovi-files-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   const content = "2".repeat(CHUNK_BYTES * 4 + 9);
   for (const [index, hub] of [primary, second].entries()) {
@@ -159,7 +159,7 @@ test("a workspace-relative attachment stays on the companion and expires when re
   };
   const [, other] = await roster();
   assert.ok(other);
-  const workspace = await mkdtemp(join(tmpdir(), "novogent-relative-"));
+  const workspace = await mkdtemp(join(tmpdir(), "helpovi-relative-"));
   t.after(() => rm(workspace, { recursive: true, force: true }));
   const root = join(workspace, ".hermes", "attachments");
   await mkdir(root, { recursive: true });
@@ -188,7 +188,7 @@ test("a file opens only for the people of the conversation that named it, while 
   const [bot] = await roster();
   assert.ok(bot);
   const botId = bot.id;
-  const folder = await mkdtemp(join(tmpdir(), "novogent-private-"));
+  const folder = await mkdtemp(join(tmpdir(), "helpovi-private-"));
   t.after(() => rm(folder, { recursive: true, force: true }));
   const hub = await installations.resolve();
   Object.assign(hub.install, { home: folder });
@@ -256,7 +256,7 @@ test("a file opens only for the people of the conversation that named it, while 
 });
 
 test("reopening chat grants only its own attachments, recordings, cards and step images", async (t) => {
-  const home = await mkdtemp(join(tmpdir(), "novogent-chat-files-"));
+  const home = await mkdtemp(join(tmpdir(), "helpovi-chat-files-"));
   t.after(() => rm(home, { recursive: true, force: true }));
   const cwd = join(home, "work");
   const hub = new HermesHub({ install: { home, agentDir: "unused", bin: "unused" }, cwd });

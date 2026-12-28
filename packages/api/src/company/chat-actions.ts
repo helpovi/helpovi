@@ -2,7 +2,7 @@ import { answerAction, answerResult, executeAnswer } from "./answer-actions";
 
 import { historyAction, historyResult, executeHistory } from "./history-actions";
 import { voiceAction, voiceResult, executeVoice } from "./voice-actions";
-import type { HermesHub } from "@novogent/hermes";
+import type { HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import type { TurnComputer } from "../devices/desk";

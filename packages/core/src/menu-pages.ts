@@ -1,6 +1,6 @@
-import type { AppSummary } from "@novogent/api/schemas/apps";
-import { MENU_PAGES, type MenuPage, type MenuLayout } from "@novogent/api/schemas/menu";
-import type { ViewSummary } from "@novogent/api/schemas/views";
+import type { AppSummary } from "@helpovi/api/schemas/apps";
+import { MENU_PAGES, type MenuPage, type MenuLayout } from "@helpovi/api/schemas/menu";
+import type { ViewSummary } from "@helpovi/api/schemas/views";
 
 /** What a page is for, in the order More lists them. */
 const PAGE_SECTIONS = ["daily", "manage", "guide", "build"] as const;

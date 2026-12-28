@@ -11,11 +11,11 @@ import { runChatAt, runMessage } from "../company/chat-dispatch";
 import { claimsDesk } from "../claims/desk";
 import { missingPartsDesk } from "../company/missing-parts";
 import { locateProfile } from "../company/profile-dispatch";
-import { BotConnection, folder, NoSuchTopic, profiles, type HermesHub } from "@novogent/hermes";
+import { BotConnection, folder, NoSuchTopic, profiles, type HermesHub } from "@helpovi/hermes";
 import { ORPCError, eventIterator } from "@orpc/server";
 import { z } from "zod";
 
-import { readSharedOne } from "@novogent/auth/shared-conversations";
+import { readSharedOne } from "@helpovi/auth/shared-conversations";
 import { accessAfterRoster } from "../access/access";
 import { askFor } from "../access/filters";
 import { AUDIENCE_ERROR, sameAudience } from "../company/shared";

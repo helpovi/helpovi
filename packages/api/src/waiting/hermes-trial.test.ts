@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import type { CheckOutcome, CheckPart } from "../company/health-actions";
 import { HermesTrialDesk, trialWork, type HermesFailure } from "./hermes-trial";

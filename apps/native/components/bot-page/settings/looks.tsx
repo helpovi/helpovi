@@ -1,8 +1,8 @@
-import { useLooking } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+import { useLooking } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 /** Whether the Bot looks at its finished documents before it hands them over. */

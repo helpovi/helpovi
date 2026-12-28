@@ -15,7 +15,7 @@ export const GROUP_TEXT_MAX = 60_000;
 /** The messages a Bot that joins is given to read; what came before them it never sees. */
 export const GROUP_NEWCOMER_READS = 24;
 
-/** A group's id: Hermes's room identifier, which Novogent mints as `g-…` for the groups it makes. */
+/** A group's id: Hermes's room identifier, which Helpovi mints as `g-…` for the groups it makes. */
 export const groupIdSchema = z.string().regex(GROUP_ID_PATTERN, "A group id is a room identifier");
 
 /** One Bot in a group: who it is, and the handle the group's messages mention it by. */
@@ -273,7 +273,7 @@ export const groupNotesSchema = z.object({
   /** What the text takes of `max`, in bytes. */
   size: z.number(),
   max: z.number(),
-  /** The last change; null while nobody changed them in Novogent. */
+  /** The last change; null while nobody changed them in Helpovi. */
   change: z
     .object({
       kind: z.enum(["person", "bot", "system"]),

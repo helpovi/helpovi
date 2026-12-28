@@ -1,16 +1,16 @@
-import { START_APPS } from "@novogent/api/schemas/routine-starts";
+import { START_APPS } from "@helpovi/api/schemas/routine-starts";
 import {
   LEARNED_QUESTION_MAX,
   LEARNED_TEXT_MAX,
   STYLE_LINE_MAX,
   type Learned,
-} from "@novogent/api/schemas/writing-style";
-import { useMailboxChoice, type useWritingPage } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Select } from "@novogent/ui/components/select";
+} from "@helpovi/api/schemas/writing-style";
+import { useMailboxChoice, type useWritingPage } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Select } from "@helpovi/ui/components/select";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 

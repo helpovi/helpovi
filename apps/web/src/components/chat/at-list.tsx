@@ -5,10 +5,10 @@ import {
   mentionWord,
   type AtThing,
   type SentThing,
-} from "@novogent/core";
-import { useNamedThings } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import { useNamedThings } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { FileText, ListTodo, MessagesSquare } from "lucide-react";
 import { useEffect, useMemo, useState, type KeyboardEvent } from "react";

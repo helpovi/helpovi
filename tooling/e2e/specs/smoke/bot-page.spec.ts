@@ -152,7 +152,7 @@ test("the model picker lists the connected models with ada's in use, and Esc clo
   await openModels(page);
   const dialog = sheet(page);
   await expect(
-    dialog.getByRole("radio", { name: "Novogent Fake 1" }),
+    dialog.getByRole("radio", { name: "Helpovi Fake 1" }),
     "ada's model has the tick",
   ).toHaveAttribute("aria-checked", "true");
   await expect(
@@ -208,7 +208,7 @@ test("a model Hermes warns of is used only after the person read every reason an
       });
     });
     await openModels(each);
-    await sheet(each).getByRole("radio", { name: "Novogent Fake 2" }).click();
+    await sheet(each).getByRole("radio", { name: "Helpovi Fake 2" }).click();
     await expect(sheet(each).getByRole("alert")).toContainText("Runs in one region.", {
       timeout: 30_000,
     });
@@ -250,15 +250,15 @@ test("an owner gives a Bot's helpers their own model and the Bot's own again", a
       helpers.locator("#helpers-carry-on").getByRole("switch"),
       "helpers go on by themselves only when an owner says so",
     ).toHaveAttribute("aria-checked", "false");
-    await helpers.getByRole("radio", { name: "Novogent Fake 2" }).click();
+    await helpers.getByRole("radio", { name: "Helpovi Fake 2" }).click();
     await expect(sheet(page), "the choice closes its own sheet only").toHaveCount(1);
-    await expect(row(page)).toContainText("Novogent Fake 2");
+    await expect(row(page)).toContainText("Helpovi Fake 2");
     await capture("helpers-model", openHelpers);
 
     await row(page).click();
     await sheet(page).last().locator("[data-model-option]").first().click();
     await expect(sheet(page)).toHaveCount(1);
-    await expect(row(page)).not.toContainText("Novogent Fake 2");
+    await expect(row(page)).not.toContainText("Helpovi Fake 2");
   } finally {
     await rpc(stack, "models/setHelpers", { botId: fixtures.ada, pick: null }, cookies);
   }
@@ -417,7 +417,7 @@ test("a Bot's name, colour, title, look and model change on its page, stay after
     // Another model, chosen in the picker, is the one Hermes keeps for this Bot.
     await openPage(page, id);
     await modelPill(page).click();
-    const other = sheet(page).getByRole("radio", { name: "Novogent Fake 2" });
+    const other = sheet(page).getByRole("radio", { name: "Helpovi Fake 2" });
     await expect(other, "the fake model's second model is offered").toBeVisible({
       timeout: 60_000,
     });
@@ -427,10 +427,10 @@ test("a Bot's name, colour, title, look and model change on its page, stay after
       .poll(() => readFileSync(join(profile, "config.yaml"), "utf8"), {
         message: "Hermes keeps the new model",
       })
-      .toMatch(/default: novogent-fake-2|model: novogent-fake-2/);
+      .toMatch(/default: helpovi-fake-2|model: helpovi-fake-2/);
     await page.reload();
     await expect(modelPill(page), "the page names it after a reload").toContainText(
-      "Novogent Fake 2",
+      "Helpovi Fake 2",
       { timeout: 60_000 },
     );
 

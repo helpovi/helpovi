@@ -1,5 +1,5 @@
-import { useConnectWays, useServiceConnected } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useConnectWays, useServiceConnected } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, ChevronRight, Cpu, KeyRound, Server, UserRound } from "lucide-react";
 import { useState, type ReactNode } from "react";

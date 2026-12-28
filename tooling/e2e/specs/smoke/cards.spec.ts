@@ -8,7 +8,7 @@ import { devHermesHome } from "../../src/paths.ts";
 import type { StackUrls } from "../../src/stack/stack.ts";
 import { expect, test } from "../../src/test.ts";
 
-// A card a Bot raises with Novogent's plugin tool raise_card, handled on the Company Hub: rated
+// A card a Bot raises with Helpovi's plugin tool raise_card, handled on the Company Hub: rated
 // helpful, which reaches the Bot's prompt file, postponed and brought back with Undo, marked done and
 // brought back, then answered with the reply it offers, which opens a topic with the Bot. The run's own Bot raises it through the fake model's card scenario.
 
@@ -45,7 +45,7 @@ async function raised(stack: StackUrls, cookies: readonly StateCookie[]): Promis
 const botSection = () => {
   try {
     const sections: unknown = JSON.parse(
-      readFileSync(join(devHermesHome, "novogent", "card-ratings.json"), "utf8"),
+      readFileSync(join(devHermesHome, "helpovi", "card-ratings.json"), "utf8"),
     );
     if (typeof sections !== "object" || sections === null) return "";
     const entry = Object.entries(sections).find(([bot]) => bot === testBotId);

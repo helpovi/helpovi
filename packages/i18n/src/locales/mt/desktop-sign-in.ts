@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Idħol fl-app",
     signInFirst: "L-ewwel idħol hawn. Imbagħad approva l-kodiċi li turik l-app.",
-    body: "L-app ta’ Novogent trid tidħol bħala {{name}}. Approva biss jekk l-app tiegħek qed turi dan l-istess kodiċi bħalissa.",
+    body: "L-app ta’ Helpovi trid tidħol bħala {{name}}. Approva biss jekk l-app tiegħek qed turi dan l-istess kodiċi bħalissa.",
     approve: "Approva",
     deny: "Irrifjuta",
     working: "Qed jissejvja…",

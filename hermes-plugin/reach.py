@@ -1,11 +1,11 @@
 """What a Bot may use in a conversation when an owner turned parts of it off (ADR-029).
 
 A Bot's computer, its signed-in accounts and the working folder are the same for everyone who works
-with it. The Novogent server writes the owner's choice to the profile's config
+with it. The Helpovi server writes the owner's choice to the profile's config
 (`packages/hermes/src/reach.ts`) and confirms it before a turn starts. Routines and board cards keep
 all three, because someone with the right to give the Bot work set what they do; for the same reason
 a conversation with a part off gives no work, to this Bot or another, and adds no words to any. A
-tool or a Novogent action this file does not name may reach anything, so it needs all three.
+tool or a Helpovi action this file does not name may reach anything, so it needs all three.
 """
 
 import os
@@ -43,7 +43,7 @@ WORK = frozenset({
     "kanban_link", "kanban_unblock", "kanban_schedule", "kanban_request_changes",
     "kanban_request_review", "kanban_complete",
 })
-RUN = "run_novogent_action"
+RUN = "run_helpovi_action"
 ROUTINES = "cronjob_manage"
 # These reach none of the three. A helper's own calls and the call a bridge carries pass this gate too.
 FREE = frozenset({
@@ -54,7 +54,7 @@ FREE = frozenset({
     "kanban_show", "kanban_list", "kanban_attachments", "kanban_block", "kanban_heartbeat",
     "set_up_bot", "record_decision", "escalate", "ask_review", "find_precedent", "report_metric",
     "publish_report", "ask_to_take_over", "ask_teammate", "raise_card",
-    "update_directory", "find_novogent_action", "request_secret", "request_scan", "offer_settings",
+    "update_directory", "find_helpovi_action", "request_secret", "request_scan", "offer_settings",
     "react_with_emoji", "check_reply", "keep_notes",
     "memory_search", "memory_save", "memory_share", "memory_update", "memory_forget", "memory_ask",
     "memory_sessions", "memory_read_session", "memory_consolidate",
@@ -63,7 +63,7 @@ FREE = frozenset({
 # An action's name as the server's router spells it. The server trims characters Python's `strip`
 # leaves, so any other spelling is refused here instead of being read as an action nobody placed.
 ACTION = re.compile(r"[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z][A-Za-z0-9]*)*")
-# Novogent's own actions that need one part, by their whole name or their area.
+# Helpovi's own actions that need one part, by their whole name or their area.
 ACTIONS = {
     "files": "files", "checkpoints": "files", "apps.publish": "files", "apps.files.copy": "files",
     "plans": "files", "plans.apply": "work",
@@ -205,7 +205,7 @@ def _carried(args: dict) -> list:
 
 
 def _action_needs(args: dict) -> str | None:
-    """The part a Novogent action needs."""
+    """The part a Helpovi action needs."""
     name, given = args.get("action"), args.get("input")
     if not isinstance(name, str) or not ACTION.fullmatch(name):
         return "computer"

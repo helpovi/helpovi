@@ -1,14 +1,14 @@
-import { useWelcomeMoment } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { useWelcomeMoment } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import type { CSSProperties } from "react";
 
 import { BotFace } from "@/components/bot-face";
 import { useMedia } from "@/components/bot-editor/hooks";
-import { NovogentMark } from "@/components/novogent-mark";
+import { HelpoviMark } from "@/components/helpovi-mark";
 
 /**
- * A company of Bots gathering around the Novogent mark: each face comes in from its own point
+ * A company of Bots gathering around the Helpovi mark: each face comes in from its own point
  * further out and settles in a loose ring, then the words rise. Positions are px from the centre
  * of an 18 rem stage, so the ring fits a 375 px phone.
  */
@@ -32,7 +32,7 @@ const WORDS_MS = 1100;
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
 /**
- * The first screen of a new installation: the mark, the gathering, "Meet Novogent" and Get started.
+ * The first screen of a new installation: the mark, the gathering, "Meet Helpovi" and Get started.
  * A tap anywhere settles the moment at once; under reduced motion everything is in place.
  */
 export function WelcomeScene({ onStart }: { onStart: () => void }) {
@@ -72,7 +72,7 @@ export function WelcomeScene({ onStart }: { onStart: () => void }) {
             className="ng-onboarding-land relative grid size-22 place-items-center rounded-3xl bg-elevated shadow-float"
             style={delay(500)}
           >
-            <NovogentMark className="size-14 text-ink" />
+            <HelpoviMark className="size-14 text-ink" />
           </span>
         </div>
 

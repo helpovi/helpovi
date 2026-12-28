@@ -2,7 +2,7 @@
  * The app's own page for "Show the screen", one on every screen: the person takes a part of the
  * still picture or a window, marks or blurs it, and only the finished picture leaves this page.
  */
-import { directionOf } from "@novogent/i18n/languages";
+import { directionOf } from "@helpovi/i18n/languages";
 
 import { element, make } from "../shared/page.ts";
 import type { ScreenPicture, ScreenState, ScreenWindow } from "../shared/screen.ts";
@@ -30,7 +30,7 @@ interface ScreenBridge {
 
 declare global {
   interface Window {
-    novogentScreen?: ScreenBridge;
+    helpoviScreen?: ScreenBridge;
   }
 }
 
@@ -411,4 +411,4 @@ async function start(bridge: ScreenBridge): Promise<void> {
   bridge.ready();
 }
 
-if (window.novogentScreen) void start(window.novogentScreen);
+if (window.helpoviScreen) void start(window.helpoviScreen);

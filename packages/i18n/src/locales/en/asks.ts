@@ -60,7 +60,7 @@ export const asks = {
         saveServer: "Saves a model server for every Bot",
       },
       backups: {
-        restore: "Replaces everything in this Novogent with a backup and restarts it",
+        restore: "Replaces everything in this Helpovi with a backup and restarts it",
         setS3: "Sets the storage backups are uploaded to",
       },
       computer: { answerSetup: "Gives the server’s password to the computer setup" },
@@ -80,7 +80,7 @@ export const asks = {
         replaceKey: "Replaces a key a Bot holds",
         unlock: "Unlocks a password manager",
       },
-      remoteAccess: { change: "Changes how Novogent is reached from outside" },
+      remoteAccess: { change: "Changes how Helpovi is reached from outside" },
       routines: { saveHook: "Sets a routine’s webhook and its secret" },
       voice: { choose: "Sets the voice service of every Bot" },
     },

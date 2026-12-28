@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { decision } from "@novogent/db/schema/company";
-import { createTestDatabase } from "@novogent/db/testing";
-import { ChatNotExported, HermesHub, NoSuchTopic } from "@novogent/hermes";
+import { decision } from "@helpovi/db/schema/company";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { ChatNotExported, HermesHub, NoSuchTopic } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { testConversation, testPerson } from "../access/access.fixtures";

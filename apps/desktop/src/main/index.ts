@@ -1,10 +1,10 @@
 /**
- * Novogent for macOS, Windows and Linux: a window onto each company's Novogent. The shell carries
+ * Helpovi for macOS, Windows and Linux: a window onto each company's Helpovi. The shell carries
  * no running server. Each workspace has an address the person can add
  * on the address page and the shell keeps one window per company, each on a session of its own.
  * The pages run sandboxed and isolated; the preload is all they reach. Around them the shell adds
  * what a browser tab cannot: the tray with what waits for the person in every company, the Dock
- * or taskbar badge, native notifications, a global quick-chat shortcut, `novogent://` links and
+ * or taskbar badge, native notifications, a global quick-chat shortcut, `helpovi://` links and
  * opening when the person signs in to the computer.
  */
 import { randomUUID } from "node:crypto";
@@ -37,7 +37,7 @@ import {
   type WebContents,
 } from "electron";
 
-import type { Language } from "@novogent/i18n";
+import type { Language } from "@helpovi/i18n";
 import {
   createTranslate,
   layoutOf,
@@ -51,8 +51,8 @@ import {
   waitForServer,
   waitsForOwner,
   type InstallState,
-} from "@novogent/installer";
-import { trustSystemCertificates } from "@novogent/installer/certificates";
+} from "@helpovi/installer";
+import { trustSystemCertificates } from "@helpovi/installer/certificates";
 
 import { autoUpdater, type AppUpdater } from "electron-updater";
 
@@ -156,7 +156,7 @@ import { handOver } from "./newest-copy.ts";
 import { copiesRoot, openFile, removeOldCopies } from "./open-file.ts";
 import { PICTURE_PRIVILEGES, servePictures } from "./pictures.ts";
 import { probeServer } from "./probe.ts";
-import { hostOf, parseServerAddress } from "@novogent/core/server-address";
+import { hostOf, parseServerAddress } from "@helpovi/core/server-address";
 import { Screens } from "./screen/index.ts";
 import { CANCELLED } from "./screen/step.ts";
 import { serveSetupPage, SETUP_PRIVILEGES } from "./setup-page.ts";
@@ -188,7 +188,7 @@ import { AppUpdates, updateOffered } from "./updates.ts";
 const APP_ID = manifest.build.appId;
 const isMac = process.platform === "darwin";
 const isWindows = process.platform === "win32";
-/** "Novogent", or "Novogent Dev" for a development run beside an installed app (identity.ts). */
+/** "Helpovi", or "Helpovi Dev" for a development run beside an installed app (identity.ts). */
 const APP_NAME = appName(app.isPackaged);
 /** The global shortcut that opens a quick chat with the main Bot, or steps back from it. */
 const QUICK_CHAT = quickChatShortcut(app.isPackaged);
@@ -204,7 +204,7 @@ const IDLE_CHECK_MS = 15_000;
  * A development run may name another time.
  */
 const REST_AFTER_MS =
-  (app.isPackaged ? 0 : Number(app.commandLine.getSwitchValue("novogent-rest-after"))) ||
+  (app.isPackaged ? 0 : Number(app.commandLine.getSwitchValue("helpovi-rest-after"))) ||
   10 * 60_000;
 /** Chromium's code for a navigation the shell itself cancelled, which is not a failure. */
 const ABORTED = -3;
@@ -267,7 +267,7 @@ let quitting = false;
 let ready = false;
 let pendingLink: string | null = null;
 let setupDirectory = "";
-/** Sign-in windows a company's Novogent opened, for their own navigation rule. */
+/** Sign-in windows a company's Helpovi opened, for their own navigation rule. */
 const signInWindows = new WeakSet<WebContents>();
 /** The windows that a company's page or a frame in it is about to open for a press. */
 const newWindows = new NewWindows();
@@ -406,7 +406,7 @@ const originsOf = (holder: Pick<Holder, "server"> | null): Origins => ({
 const inView = ({ window }: Pick<Holder, "window">): boolean =>
   !window.isDestroyed() && window.isVisible() && !window.isMinimized();
 
-/** Whether a company is a Novogent installed on this computer, or a workspace beside it. */
+/** Whether a company is a Helpovi installed on this computer, or a workspace beside it. */
 const onThisComputer = (id: string): boolean =>
   companyOf(id)?.local === true || localFiles(id) !== null;
 
@@ -473,7 +473,7 @@ function recoverPage(window: BrowserWindow, say: () => void): void {
   const contents = window.webContents;
   contents.on("render-process-gone", (_event, { reason, exitCode }) => {
     if (quitting || reason === "clean-exit") return;
-    console.warn(`Novogent: a page ended (${reason}, ${exitCode}).`);
+    console.warn(`Helpovi: a page ended (${reason}, ${exitCode}).`);
     const next = crashes.next(Date.now(), originOf(contents.getURL()) === SETUP_ORIGIN);
     // Outside the event, in which Chromium still takes the old process down.
     setImmediate(() => {
@@ -689,7 +689,7 @@ const asides = new Asides({
     contents.on("did-create-window", (child) =>
       guardSignInWindow(child, hostOf(companyOf(id)?.server ?? "")),
     );
-    // As with a company's window, Linux may show no tray icon to bring a hidden Novogent back.
+    // As with a company's window, Linux may show no tray icon to bring a hidden Helpovi back.
     const leave = () => {
       const open = BrowserWindow.getAllWindows().some(
         (each) => !each.isDestroyed() && (each.isVisible() || each.isMinimized()),
@@ -746,7 +746,7 @@ function cover(window: BrowserWindow): void {
 
 /**
  * Asks the Mac who is there. Where Touch ID does not answer (a closed lid, too many tries), the way
- * out is to sign in to Novogent again, which nobody can do for the person either.
+ * out is to sign in to Helpovi again, which nobody can do for the person either.
  */
 async function verifyPerson(): Promise<boolean> {
   const { t } = strings;
@@ -1223,10 +1223,10 @@ function localFiles(id: string) {
   };
 }
 
-/** The `novogent` package the app carries, which its installer puts on this computer. */
+/** The `helpovi` package the app carries, which its installer puts on this computer. */
 const bundledPackage = (): string =>
   app.isPackaged
-    ? join(process.resourcesPath, "novogent")
+    ? join(process.resourcesPath, "helpovi")
     : join(app.getAppPath(), "..", "cli", "dist", "package");
 
 /**
@@ -1257,8 +1257,8 @@ async function startInstall(slot: Slot, flow: InstallFlow): Promise<void> {
 }
 
 /**
- * The menu's "This computer's Novogent": the flow runs on the installer page of the window of the
- * company that is this computer's Novogent, else of the address page for a new company.
+ * The menu's "This computer's Helpovi": the flow runs on the installer page of the window of the
+ * company that is this computer's Helpovi, else of the address page for a new company.
  */
 function runOnComputer(flow: InstallFlow): void {
   const state = localInstall();
@@ -1276,7 +1276,7 @@ function runOnComputer(flow: InstallFlow): void {
   showSetup(slot, mode, "", true, flow);
 }
 
-/** The company of the app that is this computer's Novogent, or null while the app has none. */
+/** The company of the app that is this computer's Helpovi, or null while the app has none. */
 const localCompany = (): Company | null => companies().find((company) => company.local) ?? null;
 
 /** The web app's page that names, creates and opens a new workspace. */
@@ -1296,14 +1296,14 @@ function showWorkspaces(
   loadCompany(slot, origin + page);
 }
 
-/** The origin this computer opens its own Novogent at: its HTTPS address, else localhost. */
+/** The origin this computer opens its own Helpovi at: its HTTPS address, else localhost. */
 function localAddress(state: InstallState): string {
   const url = planOf(state).url;
   return url.startsWith("https://") ? new URL(url).origin : `http://localhost:${state.port}`;
 }
 
 /**
- * Opens the Novogent on this computer in the window, as a company of the app: with the owner code
+ * Opens the Helpovi on this computer in the window, as a company of the app: with the owner code
  * in the link while the installation waits for its first account, so the owner signs up at once.
  */
 async function openLocal(slot: Slot, startup: boolean | null): Promise<ConnectResult> {
@@ -1324,7 +1324,7 @@ async function openLocal(slot: Slot, startup: boolean | null): Promise<ConnectRe
 }
 
 /**
- * Moves the company that is this computer's Novogent to where its installation answers now, since
+ * Moves the company that is this computer's Helpovi to where its installation answers now, since
  * a reinstall can move its port; its window, when open, loads the new address.
  */
 function followLocalInstall(): void {
@@ -1357,7 +1357,7 @@ const menuUpdateOf = (status: UpdateStatus): "check" | "install" | null =>
   updateOffered(status) ? "install" : status.supported ? "check" : null;
 
 /**
- * Tells one company's page, or every one, where the update stands. This computer's Novogent is
+ * Tells one company's page, or every one, where the update stands. This computer's Helpovi is
  * its own page's matter, so no other company hears of it, offers its update or starts it.
  */
 function tellUpdate(to?: Slot): void {
@@ -1371,7 +1371,7 @@ function tellUpdate(to?: Slot): void {
 
 /**
  * The person's one click. A downloaded version of the app restarts into itself, and the new app
- * updates this computer's Novogent as it starts; with the app current, this computer's Novogent
+ * updates this computer's Helpovi as it starts; with the app current, this computer's Helpovi
  * updates now, on its window's installer page. `from` is the page that asks, null for the menu: a
  * company elsewhere restarts the app and nothing more.
  */
@@ -1388,7 +1388,7 @@ function installUpdate(from: Slot | null): boolean {
   return action.local;
 }
 
-/** What Novogent this is, and the way back to normal drawing while the slower one is on. */
+/** What Helpovi this is, and the way back to normal drawing while the slower one is on. */
 async function showAbout(): Promise<void> {
   if (!graphics.slow) return app.showAboutPanel();
   const { t } = strings;
@@ -1436,7 +1436,7 @@ async function askForUpdates(): Promise<void> {
 /**
  * Makes `origin` the window's company and opens it, at `link` when one is given. A company the app
  * has already comes forward in its own window instead of a second one. `local` marks it as the
- * Novogent on this computer.
+ * Helpovi on this computer.
  */
 function connectTo(
   slot: Slot,
@@ -1499,7 +1499,7 @@ function openIn(id: string, path: string): void {
 }
 
 /**
- * Opens a page of a company's Novogent: through the page's own router when it is already up, so
+ * Opens a page of a company's Helpovi: through the page's own router when it is already up, so
  * nothing reloads, or by loading it. `focus` puts the cursor in the chat's composer.
  */
 function openPath(slot: Slot, path: string, focus = false): void {
@@ -1526,7 +1526,7 @@ function quickChat(): void {
   if (now - lastQuickChat < 400) return;
   lastQuickChat = now;
   const front = frontCompany(settings.read());
-  // Before the company has said which Bot quick chat opens, it just brings Novogent forward.
+  // Before the company has said which Bot quick chat opens, it just brings Helpovi forward.
   const bot = front && attentionOf(front.id).quickChat;
   if (!bot) return openPath(frontSlot(), "/");
   asides.quick(front.id, botChatPath(bot.id));
@@ -1686,7 +1686,7 @@ function spellIn(ses: Session, language: Language): void {
 /**
  * A session the shell's pages use: it serves the address page, a company's session (`id`) serves
  * that company's pictures from this computer while it is this computer's, and it grants permissions
- * only to a company window's own Novogent, the microphone and the camera once the person allowed
+ * only to a company window's own Helpovi, the microphone and the camera once the person allowed
  * that company. Sign-in windows share their company's session and get none: the picture scheme
  * answers only the company's own origin.
  */
@@ -2153,7 +2153,7 @@ function listen(): void {
     if (frontCompany(settings.read())?.id === sender.slot.id) speak(raw);
   });
 
-  // A page of the sender's Novogent in the person's browser, such as the desktop sign-in's
+  // A page of the sender's Helpovi in the person's browser, such as the desktop sign-in's
   // approval page, where passkeys work; never another site.
   ipcMain.on(CHANNELS.openInBrowser, (event, raw: unknown) => {
     const actor = anyActorOf(event);
@@ -2354,7 +2354,7 @@ function showMenus(): void {
       ...(isMac ? {} : { icon: windowIcon() }),
     }),
     changed: showAttention,
-    novogentHomes: [localHome(true), localHome(false)],
+    helpoviHomes: [localHome(true), localHome(false)],
   });
   menuUpdate = menuUpdateOf(updates.read());
   Menu.setApplicationMenu(
@@ -2614,7 +2614,7 @@ async function start(): Promise<void> {
   settings = settingsStore(join(userData, "desktop.json"), (message) => console.warn(message));
   loginItem = systemLoginItem(app, APP_ID);
   loginItem?.refresh();
-  // A reinstall from a terminal may have moved this computer's Novogent while the app was closed.
+  // A reinstall from a terminal may have moved this computer's Helpovi while the app was closed.
   followLocalInstall();
   const stored = settings.read();
   removeStrayPartitions(
@@ -2640,10 +2640,10 @@ async function start(): Promise<void> {
   createTray();
   showMenus();
   if (!globalShortcut.register(QUICK_CHAT, behindLock(quickChat))) {
-    console.warn(`Novogent: ${QUICK_CHAT} is taken; quick chat stays in the menus.`);
+    console.warn(`Helpovi: ${QUICK_CHAT} is taken; quick chat stays in the menus.`);
   }
   if (globalShortcut.register(SHOW_SCREEN, behindLock(showScreen))) screenKeys = SHOW_SCREEN;
-  else console.warn(`Novogent: ${SHOW_SCREEN} is taken; the button and the menu show the screen.`);
+  else console.warn(`Helpovi: ${SHOW_SCREEN} is taken; the button and the menu show the screen.`);
   // The company in front opens and shows. The others are followed without a page, so the tray count
   // and the notes of every company arrive from the start; one whose page never said what that needs
   // loads hidden until it has.
@@ -2678,7 +2678,7 @@ async function start(): Promise<void> {
   pendingLink = null;
   if (link) handleLink(link);
   else if (!front) addCompany();
-  // The app restarted into the update the person asked for: this computer's Novogent follows it.
+  // The app restarted into the update the person asked for: this computer's Helpovi follows it.
   if (stored.updateLocal) {
     settings.update({ updateLocal: undefined });
     if (updates.read().local) runOnComputer("update");

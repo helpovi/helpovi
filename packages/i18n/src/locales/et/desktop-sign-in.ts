@@ -17,7 +17,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Rakendusse sisselogimine",
     signInFirst: "Logi enne siia sisse. Seejärel kiida heaks kood, mida rakendus näitab.",
-    body: "Novogenti rakendus soovib sisse logida kasutajana {{name}}. Kiida heaks ainult siis, kui sinu rakendus näitab praegu sedasama koodi.",
+    body: "Helpovi rakendus soovib sisse logida kasutajana {{name}}. Kiida heaks ainult siis, kui sinu rakendus näitab praegu sedasama koodi.",
     approve: "Kiida heaks",
     deny: "Lükka tagasi",
     working: "Salvestamine…",

@@ -1,15 +1,15 @@
-import type { MaintenanceRisk } from "@novogent/api/schemas/settings";
+import type { MaintenanceRisk } from "@helpovi/api/schemas/settings";
 import {
   type RepairLine,
   useHermesOffline,
   useRepairOffer,
   useRiskText,
   type useRepair,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Card } from "@novogent/ui-native/components/list";
-import { Text, type TextTone } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Text, type TextTone } from "@helpovi/ui-native/components/text";
 import { ScrollView, View } from "react-native";
 
 import { MONO } from "@/components/chat/markdown";
@@ -17,7 +17,7 @@ import { go } from "@/lib/go";
 
 import { Folded } from "./server-parts";
 
-export { useRepair } from "@novogent/core/queries";
+export { useRepair } from "@helpovi/core/queries";
 
 const TONE: Record<Extract<RepairLine, { type: "line" }>["tone"], TextTone> = {
   step: "ink",

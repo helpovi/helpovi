@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Jù ú sílẹ̀ síbí",
   cardMenu: "Àṣàyàn fún {{title}}",
   loadError: "Pátákó kò ṣeé kà.",
-  unreachable: "Pátákó kò ṣeé kàn sí báyìí. Novogent ṣì ń gbìyànjú.",
+  unreachable: "Pátákó kò ṣeé kàn sí báyìí. Helpovi ṣì ń gbìyànjú.",
   offline: "Àwọn pátákó kan kò ṣeé kàn sí. Àtòjọ iṣẹ́ lè má pé.",
   tasksUnavailable: "Iṣẹ́ kò ṣeé kàn sí",
   unknownBot: "Bot tí a kò mọ̀",
@@ -286,7 +286,7 @@ export const board: Translated = {
       "Ó ti padà fún àtúnṣe. “Dá padà” máa dá àwọn iṣẹ́ náà padà sí ibi tí wọ́n wà, àmọ́ kò ní tẹ̀síwájú pẹ̀lú iṣẹ́ tó ti dúró.",
     undone: "Àwọn iṣẹ́ náà ti padà sí ibi tí wọ́n wà",
     undoUnread:
-      "Iṣẹ́ yìí tún wà ní Ó ti parí. Novogent kò rí iṣẹ́ tó tẹ̀lé e tó tún bẹ̀rẹ̀, nítorí náà wo pátákó.",
+      "Iṣẹ́ yìí tún wà ní Ó ti parí. Helpovi kò rí iṣẹ́ tó tẹ̀lé e tó tún bẹ̀rẹ̀, nítorí náà wo pátákó.",
     undoPart_other: "Iṣẹ́ {{count}} kò ṣeé dá padà sáyè rẹ̀. Wò ó lórí pátákó.",
   },
   check: {

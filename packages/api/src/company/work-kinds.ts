@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 
-import type { Actor } from "@novogent/db/audit";
-import { project } from "@novogent/db/schema/goals";
-import { workKind } from "@novogent/db/schema/work-plans";
+import type { Actor } from "@helpovi/db/audit";
+import { project } from "@helpovi/db/schema/goals";
+import { workKind } from "@helpovi/db/schema/work-plans";
 import { and, asc, eq, inArray, isNull } from "drizzle-orm";
 import type { z } from "zod";
 

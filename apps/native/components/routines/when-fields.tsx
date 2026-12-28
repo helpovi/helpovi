@@ -1,4 +1,4 @@
-import type { Routine, RoutineChoices } from "@novogent/api/schemas/routines";
+import type { Routine, RoutineChoices } from "@helpovi/api/schemas/routines";
 import {
   dayKey,
   draftZone,
@@ -6,13 +6,13 @@ import {
   type RoutineDraft,
   type WhenKind,
   withKind,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Row } from "@novogent/ui-native/components/list";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Select } from "@novogent/ui-native/components/select";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Row } from "@helpovi/ui-native/components/list";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { ChoiceList } from "@/components/choice-list";

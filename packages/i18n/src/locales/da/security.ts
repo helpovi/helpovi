@@ -42,7 +42,7 @@ export const security: Translated = {
   authenticator: {
     title: "Godkendelsesapp",
     footer:
-      "Efter din adgangskode beder Novogent om den kode, en app på din telefon viser. En adgangsnøgle kræver ingen kode.",
+      "Efter din adgangskode beder Helpovi om den kode, en app på din telefon viser. En adgangsnøgle kræver ingen kode.",
     on: "Til",
     off: "Fra",
     needsPassword: "Indstil først en adgangskode. En adgangsnøgle kræver ingen kode.",
@@ -61,11 +61,11 @@ export const security: Translated = {
     download: "Download",
     share: "Gem eller del",
     saved: "Jeg har gemt dem",
-    fileName: "novogent-reservekoder",
-    appTitle: "Føj Novogent til din app",
+    fileName: "helpovi-reservekoder",
+    appTitle: "Føj Helpovi til din app",
     appBody: "Scan denne med din godkendelsesapp, og skriv så de seks cifre, den viser.",
     appHere:
-      "Føj Novogent til godkendelsesappen på denne telefon, og skriv så de seks cifre, den viser.",
+      "Føj Helpovi til godkendelsesappen på denne telefon, og skriv så de seks cifre, den viser.",
     openApp: "Åbn i appen",
     noApp: "Ingen app på telefonen tager imod nøglen. Kopiér den, og tilføj den i hånden.",
     key: "Eller skriv denne nøgle",
@@ -82,16 +82,16 @@ export const security: Translated = {
     scan: "Scan koden med din telefon. Den virker én gang, i fem minutter, og logger telefonen ind som dig, så vis den ikke til andre.",
     done: "Din telefon er logget ind.",
     unreachable:
-      "En telefon kan ikke nå denne Novogent endnu, fordi den kun svarer på sin egen computer. Ejeren kan ændre det under Indstillinger, Fjernadgang.",
+      "En telefon kan ikke nå denne Helpovi endnu, fordi den kun svarer på sin egen computer. Ejeren kan ændre det under Indstillinger, Fjernadgang.",
     failed: "Koden kunne ikke laves. Tjek forbindelsen, og prøv igen.",
   },
   devices: {
-    phoneApp: "Novogent-telefonapp",
+    phoneApp: "Helpovi-telefonapp",
     title: "Enheder",
     footer: "Når du logger en enhed ud, skal der logges ind på den igen, før den kan bruges.",
     thisDevice: "Denne enhed",
     lastActive: "Sidst aktiv: {{time}}",
-    desktop: "Novogents desktopapp",
+    desktop: "Helpovis desktopapp",
     unknown: "Ukendt enhed",
     signOut: "Log ud",
     signOutOthers: "Log ud på alle andre enheder",

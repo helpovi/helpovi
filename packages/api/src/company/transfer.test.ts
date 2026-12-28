@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { checkInvitation, createInvitation } from "@novogent/auth/invitations";
-import { user } from "@novogent/db/schema/auth";
-import { templateShare } from "@novogent/db/schema/templates";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import type { HermesHub } from "@novogent/hermes";
+import { checkInvitation, createInvitation } from "@helpovi/auth/invitations";
+import { user } from "@helpovi/db/schema/auth";
+import { templateShare } from "@helpovi/db/schema/templates";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import type { HermesHub } from "@helpovi/hermes";
 import { eq } from "drizzle-orm";
 
 import { settingsFileSchema, type SettingsMapping } from "../schemas/transfer";
@@ -16,7 +16,7 @@ import { botIdOf } from "./identity";
 import { bindTestProfiles } from "./identity.fixtures";
 import { organizationDesk, ReportingCycle } from "./organization";
 import { LastOwner, OwnerNotFound, OwnerUnchanged, writeOwnerIn } from "./owner";
-import { type Actor } from "@novogent/db/audit";
+import { type Actor } from "@helpovi/db/audit";
 import { changePolicy, readPolicy } from "./policy";
 import {
   exportSettings,

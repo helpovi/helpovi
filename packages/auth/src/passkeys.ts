@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 
 import type { GenericEndpointContext } from "@better-auth/core";
 import { getAuthenticatorName, passkey } from "@better-auth/passkey";
-import type { Database } from "@novogent/db";
+import type { Database } from "@helpovi/db";
 import { generateId, type BetterAuthPlugin } from "better-auth";
 import {
   APIError,
@@ -19,7 +19,7 @@ import { requireRecentSignIn } from "./recent-sign-in";
 /** How long a passkey sign-up may take from the form to the finished passkey prompt. */
 const SIGN_UP_TICKET_LIFETIME_MS = 10 * 60 * 1000;
 
-const ticketKey = (ticket: string) => `novogent-passkey-sign-up:${ticket}`;
+const ticketKey = (ticket: string) => `helpovi-passkey-sign-up:${ticket}`;
 
 const TICKET_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 
@@ -79,7 +79,7 @@ export function passkeys(
   };
 
   const signUp: BetterAuthPlugin = {
-    id: "novogent-passkey-sign-up",
+    id: "helpovi-passkey-sign-up",
     endpoints: {
       startPasskeySignUp: createAuthEndpoint(
         "/sign-up/passkey",
@@ -143,10 +143,10 @@ export function passkeys(
   };
 
   // No fixed site: better-auth takes the relying party from the request's base URL, the trusted
-  // address Novogent was opened at, and accepts a ceremony only from that origin or one the trusted
+  // address Helpovi was opened at, and accepts a ceremony only from that origin or one the trusted
   // origins list exactly. A passkey made on any other page is refused.
   const plugin = passkey({
-    rpName: "Novogent",
+    rpName: "Helpovi",
     authenticatorSelection: { residentKey: "required", userVerification: "preferred" },
     registration: {
       requireSession: false,

@@ -2,11 +2,11 @@ import { memberEventAllowed } from "../company/room-copy-actions";
 import type { CompanySource } from "../company/installations";
 import { locateProfile } from "../company/profile-dispatch";
 import { runRoomCopyAction } from "../company/ability-dispatch";
-import { groups, PROFILE_NAME, unlabelled, type BotEvent, type HermesHub } from "@novogent/hermes";
+import { groups, PROFILE_NAME, unlabelled, type BotEvent, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
-import { readAuthors, readSharedOne } from "@novogent/auth/shared-conversations";
-import type { Database } from "@novogent/db";
+import { readAuthors, readSharedOne } from "@helpovi/auth/shared-conversations";
+import type { Database } from "@helpovi/db";
 import { readHolds, settleHolds } from "../company/group-holds";
 import { inOrder, linesIn, newestSaid, withoutHeld } from "../company/group-lines";
 import { companyBot, discoverBots } from "../company/identity";

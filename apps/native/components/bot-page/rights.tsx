@@ -1,7 +1,7 @@
-import type { RosterRow } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { EmptyState } from "@novogent/ui-native/components/states";
+import type { RosterRow } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { EmptyState } from "@helpovi/ui-native/components/states";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 
@@ -33,7 +33,7 @@ export function MakerGate({ owner = false, children }: { owner?: boolean; childr
   return (
     <View testID="not-given" className="flex-1 justify-center gap-3 bg-bg px-5">
       <EmptyState
-        art={<BotFace botId="novogent" size={64} />}
+        art={<BotFace botId="helpovi" size={64} />}
         title={t("botEditor.ownerOnly.title")}
         body={t("botEditor.ownerOnly.body")}
         action={

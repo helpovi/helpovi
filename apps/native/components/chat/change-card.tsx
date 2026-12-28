@@ -1,8 +1,8 @@
-import type { FileChanges } from "@novogent/api/schemas/chat";
-import { changedFileName } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+import type { FileChanges } from "@helpovi/api/schemas/chat";
+import { changedFileName } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import { FileDiff } from "lucide-react-native";
 import { memo } from "react";
 import { View } from "react-native";

@@ -4,9 +4,9 @@ import { speechLanguageSchema, type SpeechLanguage } from "./appearance.ts";
 import { botIdSchema } from "./bots.ts";
 import { ownKey, secret } from "./secret.ts";
 
-// How Bots hear and speak: Hermes's own speech settings per Bot, the voices Novogent offers to pick
+// How Bots hear and speak: Hermes's own speech settings per Bot, the voices Helpovi offers to pick
 // from, the audio of one turn, and the voice socket a call hears and speaks through. Hermes's
-// provider names stay on the server; a client sees Novogent's choices and the services' own names
+// provider names stay on the server; a client sees Helpovi's choices and the services' own names
 // for the details line.
 
 /** Hermes takes recordings up to this size; a longer one is refused before it is sent. */
@@ -125,7 +125,7 @@ export const VOICE_CLOSE = { signedOut: 4401 } as const;
 export const warmInputSchema = z.object({
   botId: botIdSchema,
   /** Names the call holding the engines warm, so ending it lets go of its hold only. */
-  lease: z.string().regex(/^novogent-[a-z]+-[a-z0-9]{4,16}$/),
+  lease: z.string().regex(/^helpovi-[a-z]+-[a-z0-9]{4,16}$/),
   active: z.boolean(),
 });
 

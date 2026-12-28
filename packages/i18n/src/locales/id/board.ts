@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Lepaskan di sini",
   cardMenu: "Opsi untuk {{title}}",
   loadError: "Gagal membaca papan.",
-  unreachable: "Papan saat ini tidak bisa dijangkau. Novogent terus mencoba.",
+  unreachable: "Papan saat ini tidak bisa dijangkau. Helpovi terus mencoba.",
   offline: "Sebagian papan tidak tersedia. Daftar tugas mungkin tidak lengkap.",
   tasksUnavailable: "Tugas tidak tersedia",
   unknownBot: "Bot tidak dikenal",
@@ -290,7 +290,7 @@ export const board: Translated = {
       "Dikembalikan. Urungkan menaruh kembali tugas di tempat semula, tetapi tidak melanjutkan pekerjaan yang dihentikan.",
     undone: "Tugas sudah kembali ke tempat semula",
     undoUnread:
-      "Tugas ini sudah selesai lagi. Novogent tidak bisa melihat tugas lanjutan mana yang mulai dari awal, jadi periksa papan.",
+      "Tugas ini sudah selesai lagi. Helpovi tidak bisa melihat tugas lanjutan mana yang mulai dari awal, jadi periksa papan.",
     undoPart_other: "{{count}} tugas gagal dikembalikan. Periksa di papan.",
   },
   check: {

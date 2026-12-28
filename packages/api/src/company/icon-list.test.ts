@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { iconCategories } from "@novogent/i18n/icon-categories";
+import { iconCategories } from "@helpovi/i18n/icon-categories";
 
 import { iconListSchema } from "../schemas/icons";
 import { iconList } from "./icon-list";

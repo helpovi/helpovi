@@ -230,7 +230,7 @@ export const shell: Translated = {
     apps: "Alkalmazások",
     account: "Fiók és munkaterület",
     lost: "Megszakadt a kapcsolat",
-    lostHint: "A Novogent szervere nem válaszol. Ez az oldal magától újracsatlakozik.",
+    lostHint: "A Helpovi szervere nem válaszol. Ez az oldal magától újracsatlakozik.",
     offline: "Nincs internetkapcsolat",
     offlineHint: "Ennek az eszköznek nincs kapcsolata. Az oldal folytatódik, ha visszatér.",
     fold: "Menü összecsukása",

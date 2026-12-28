@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "kumbuka honcho kumbukumbu sahau",
       server: "hermes hali ya mfumo hifadhi diski sasisha",
       deleted: "tupio takataka tendua rudisha rejesha",
-      about: "novogent toleo leseni mapya",
+      about: "helpovi toleo leseni mapya",
     },
     home: "mwanzo nyumbani anza orodha magumzo gumzo chat home",
     settings: "mapendeleo machaguo mwonekano lugha akaunti settings",

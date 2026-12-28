@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Paleiskite čia",
   cardMenu: "Užduoties „{{title}}“ veiksmai",
   loadError: "Nepavyko įkelti lentos.",
-  unreachable: "Lenta šiuo metu nepasiekiama. „Novogent“ toliau bando ją pasiekti.",
+  unreachable: "Lenta šiuo metu nepasiekiama. „Helpovi“ toliau bando ją pasiekti.",
   offline: "Kai kurios lentos nepasiekiamos. Užduočių sąrašas gali būti neišsamus.",
   tasksUnavailable: "Užduotys nepasiekiamos",
   unknownBot: "Nežinomas Botas",
@@ -343,7 +343,7 @@ export const board: Translated = {
       "Grąžinta. Anuliavus užduotys grįš į savo vietas, bet sustabdytas darbas nebus tęsiamas.",
     undone: "Užduotys grįžo į savo vietas",
     undoUnread:
-      "Ši užduotis vėl atlikta. „Novogent“ nepamatė, kurios vėlesnės užduotys prasidėjo iš naujo, todėl patikrinkite lentą.",
+      "Ši užduotis vėl atlikta. „Helpovi“ nepamatė, kurios vėlesnės užduotys prasidėjo iš naujo, todėl patikrinkite lentą.",
     undoPart_one: "{{count}} užduoties grąžinti nepavyko. Patikrinkite ją lentoje.",
     undoPart_few: "{{count}} užduočių grąžinti nepavyko. Patikrinkite jas lentoje.",
     undoPart_many: "{{count}} užduoties grąžinti nepavyko. Patikrinkite jas lentoje.",

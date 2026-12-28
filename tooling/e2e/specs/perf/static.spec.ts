@@ -234,9 +234,9 @@ test("a capture's stamp is carried inside its PNG", () => {
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
     "base64",
   );
-  const stamped = stampPng(pixel, "novogent-evidence", '{"head":"abc1234","dirtyPaths":3}');
+  const stamped = stampPng(pixel, "helpovi-evidence", '{"head":"abc1234","dirtyPaths":3}');
   expect(readPngText(stamped)).toEqual({
-    "novogent-evidence": '{"head":"abc1234","dirtyPaths":3}',
+    "helpovi-evidence": '{"head":"abc1234","dirtyPaths":3}',
   });
   expect(stamped.subarray(stamped.length - 12).toString("latin1", 4, 8)).toBe("IEND");
 });

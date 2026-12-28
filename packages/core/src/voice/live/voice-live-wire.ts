@@ -1,4 +1,4 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
 /**
  * GPT-Live's two data-channel dialects. The API key's Live API (`POST /v1/live/sessions`) speaks
  * `session.*` events; the ChatGPT sign-in's call (`chatgpt.com/backend-api/codex/realtime/calls`,

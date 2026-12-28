@@ -1,6 +1,6 @@
 # Notifications: the offer after a Bot's first reply, and the answer to it. An iPhone turns them on.
 # Android says no, because a yes signs the emulator up with Google and the server would send to it.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true

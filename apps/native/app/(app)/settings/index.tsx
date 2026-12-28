@@ -9,10 +9,10 @@ import {
   useRemoteAccessDetail,
   useServerHealth,
   useSetupDetail,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
 import {
   Archive,
   Bell,
@@ -69,7 +69,7 @@ export default function SettingsScreen() {
   );
 }
 
-/** The signed-in person, opening their account, and the theme they see Novogent in. */
+/** The signed-in person, opening their account, and the theme they see Helpovi in. */
 function AccountCard() {
   const { t } = useTranslation();
   const { person, picture } = useSession();

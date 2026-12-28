@@ -153,7 +153,7 @@ export const memory: Translated = {
       undated: "{{who}} eemaldas viimase päeva",
       forgot: "{{who}} unustas",
       undid: "{{who}} võttis muudatuse tagasi",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Tagasi võetud",
     },
   },
@@ -198,13 +198,13 @@ export const memory: Translated = {
     offSteps:
       "Sisselülitamiseks vali mälu mudelid ja seadista siis mälu selles arvutis või kasuta Honchot, mis sul juba töötab.",
     ownHoncho: "Kasuta oma töötavat Honchot",
-    offNotAdmin: "Mälu on väljas. Novogenti seadistaja saab selle siin sisse lülitada.",
+    offNotAdmin: "Mälu on väljas. Helpovi seadistaja saab selle siin sisse lülitada.",
     connect: "Lülita sisse",
     address: "Honcho aadress",
     addressHint: "Aadress, kus sinu Honcho vastab, näiteks https://honcho.example.com.",
     companyWorkspace: "Jagatud Honcho tööruum",
     companyWorkspaceHint:
-      "Honcho tööruum, mida jagavad kõik selle Novogenti serveriga ühendatud arvutid.",
+      "Honcho tööruum, mida jagavad kõik selle Helpovi serveriga ühendatud arvutid.",
     companyKey: "Jagatud tööruumi võti",
     privateWorkspace: "Selle arvuti tööruum",
     privateWorkspaceHint:
@@ -222,7 +222,7 @@ export const memory: Translated = {
     conflict: "Neid tööruume ei saa koos kasutada. Iga mäluosa vajab omaette tööruumi.",
     notReachable: "Sellel aadressil ei vastanud ükski Honcho.",
     ownAddress:
-      "See on Novogenti aadress, mis antakse Honchole. Sisesta aadress, kus vastab Honcho ise.",
+      "See on Helpovi aadress, mis antakse Honchole. Sisesta aadress, kus vastab Honcho ise.",
     failed: "Mälu ei õnnestunud sisse lülitada. Proovi uuesti.",
     linked: {
       title: "Teised arvutid",
@@ -317,7 +317,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Mälu selles arvutis",
-    body: "Novogent seadistab Honcho Dockeris samas arvutis, kus see ise töötab, ühendab selle ja lülitab mälu sisse. Väljastpoolt Honchole ligi ei pääse.",
+    body: "Helpovi seadistab Honcho Dockeris samas arvutis, kus see ise töötab, ühendab selle ja lülitab mälu sisse. Väljastpoolt Honchole ligi ei pääse.",
     action: "Seadista mälu",
     again: "Proovi uuesti",
     needsModels: "Vali enne ülalt mälu mõtlemismudel ja otsingumudel.",
@@ -333,27 +333,27 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "See Novogent töötab ilma paigalduskaustata ega saa seetõttu Honchot ise seadistada. Kasuta allpool oma töötavat Honchot.",
+        "See Helpovi töötab ilma paigalduskaustata ega saa seetõttu Honchot ise seadistada. Kasuta allpool oma töötavat Honchot.",
       unsupported:
-        "Linuxis ja macOS-is seadistab Novogent Honcho ise. Selles arvutis kasuta allpool oma töötavat Honchot.",
+        "Linuxis ja macOS-is seadistab Helpovi Honcho ise. Selles arvutis kasuta allpool oma töötavat Honchot.",
       noDocker:
         "Mälu töötab Dockeris oleva Honchoga, aga selles arvutis pole Dockerit koos Compose’iga. Palu põhibotil mälu seadistada või installi Docker ise ja kontrolli siis uuesti.",
       dockerStopped: "Docker on installitud, aga ei tööta. Käivita see ja kontrolli siis uuesti.",
       dockerDenied:
-        "Docker ei luba ligi kasutajat, kellena Novogent töötab. Lisa see kasutaja gruppi docker, taaskäivita Novogent ja kontrolli siis uuesti.",
+        "Docker ei luba ligi kasutajat, kellena Helpovi töötab. Lisa see kasutaja gruppi docker, taaskäivita Helpovi ja kontrolli siis uuesti.",
     },
     problems: {
-      notInstalled: "See Novogent töötab ilma paigalduskaustata.",
-      unsupported: "Novogent seadistab Honcho ise ainult Linuxis ja macOS-is.",
+      notInstalled: "See Helpovi töötab ilma paigalduskaustata.",
+      unsupported: "Helpovi seadistab Honcho ise ainult Linuxis ja macOS-is.",
       noDocker: "Selles arvutis pole Dockerit koos Compose’iga.",
       dockerStopped: "Docker ei tööta. Käivita see ja proovi uuesti.",
-      dockerDenied: "Docker ei luba ligi kasutajat, kellena Novogent töötab.",
+      dockerDenied: "Docker ei luba ligi kasutajat, kellena Helpovi töötab.",
       memoryOn: "Mälu on juba sees.",
       noModels: "Vali enne mälu mõtlemismudel ja otsingumudel.",
       portsBusy:
         "Honchole vajalikud pordid on selles arvutis teise programmi käes. Vabasta need ja proovi uuesti.",
       download: "Honchot ei õnnestunud alla laadida. Kontrolli internetiühendust ja proovi uuesti.",
-      start: "Honcho ei käivitunud. Proovi uuesti. Põhjuse leiad Novogenti logist.",
+      start: "Honcho ei käivitunud. Proovi uuesti. Põhjuse leiad Helpovi logist.",
       timeout: "Honcho ei vastanud õigel ajal. Proovi uuesti.",
       connect: "Honcho töötab, aga mälu ei õnnestunud sisse lülitada. Proovi uuesti.",
       failed: "Seadistamine katkes. Proovi uuesti.",
@@ -385,7 +385,7 @@ export const memory: Translated = {
     perMillion: "{{price}} miljoni tokeni kohta",
     reads: "loeb kuni {{tokens}} tokenit",
     sizeNote:
-      "Mälu otsib {{dimensions}} arvust koosnevate vektoritega. Novogent proovib valitud mudeli enne läbi ja jätab selle alles ainult siis, kui see vastab õiges suuruses.",
+      "Mälu otsib {{dimensions}} arvust koosnevate vektoritega. Helpovi proovib valitud mudeli enne läbi ja jätab selle alles ainult siis, kui see vastab õiges suuruses.",
     typeOne: "Kasuta mudelit, mida loendis pole",
     embeddingNote:
       "Vali see üks kord: senised märkmed on indekseeritud eelmise mudeliga ja uus leiab neid halvemini.",

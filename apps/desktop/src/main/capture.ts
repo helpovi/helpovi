@@ -10,7 +10,7 @@ export function capturesOf(mediaTypes: readonly string[] | undefined): Capture[]
 
 /** `W` is the window that asks: a company may have several. */
 export interface CaptureHost<W> {
-  /** The company is a Novogent on this computer, which needs no question. */
+  /** The company is a Helpovi on this computer, which needs no question. */
   onThisComputer(id: string): boolean;
   /** The window is open in front of the person, neither hidden nor minimized. */
   inView(window: W): boolean;

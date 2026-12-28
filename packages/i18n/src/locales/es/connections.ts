@@ -5,7 +5,7 @@ export const connections: Translated = {
   intro:
     "Conexiones que {{name}} puede usar para ti. Basta con iniciar sesión una vez en cada una.",
   insecure:
-    "La mayoría de las conexiones solo permiten iniciar sesión por https o en esta computadora. Abre Novogent por https para conectarlas.",
+    "La mayoría de las conexiones solo permiten iniciar sesión por https o en esta computadora. Abre Helpovi por https para conectarlas.",
   search: "Buscar conexiones",
   noMatch: "Ninguna conexión coincide con “{{query}}”.",
   onBot: "Conexiones de {{name}}",
@@ -40,7 +40,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "Abriendo {{service}}…",
-    signInNote: "Inicias sesión en la página de {{service}}. Novogent nunca ve tu contraseña.",
+    signInNote: "Inicias sesión en la página de {{service}}. Helpovi nunca ve tu contraseña.",
     openNote: "{{service}} funciona en cuanto se agrega, sin iniciar sesión.",
     signingIn: "Inicia sesión en la página de {{service}} y luego vuelve aquí.",
     openAgain: "Volver a abrir el inicio de sesión",
@@ -74,7 +74,7 @@ export const connections: Translated = {
     partner:
       "{{app}} se conecta a través de Nous Research, los creadores de Hermes. Lo que un Bot lee o cambia ahí pasa por sus servidores. Conectar es gratis.",
     asked:
-      "Mientras haya una cuenta conectada, Novogent pregunta a Nous Research más o menos cada hora, y poco antes de una rutina que la use, si la sesión sigue iniciada. No lee tu correo, tu calendario ni tus mensajes.",
+      "Mientras haya una cuenta conectada, Helpovi pregunta a Nous Research más o menos cada hora, y poco antes de una rutina que la use, si la sesión sigue iniciada. No lee tu correo, tu calendario ni tus mensajes.",
     signInWith: "Iniciar sesión con {{service}}",
     asking: "Pidiendo la página de inicio de sesión…",
     waiting:
@@ -174,8 +174,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Este servicio aún no permite que Hermes inicie sesión.",
     insecure:
-      "Este servicio solo permite iniciar sesión en una dirección segura. Abre Novogent por https para conectarlo.",
-    returnRefused: "Este servicio no aceptó la dirección de Novogent.",
+      "Este servicio solo permite iniciar sesión en una dirección segura. Abre Helpovi por https para conectarlo.",
+    returnRefused: "Este servicio no aceptó la dirección de Helpovi.",
     expired: "El inicio de sesión tardó demasiado. Inténtalo de nuevo.",
     rejected: "El inicio de sesión se canceló en la página del servicio.",
     failed: "No se pudo conectar. Inténtalo de nuevo en un momento.",
@@ -209,15 +209,15 @@ export const connections: Translated = {
   return: {
     title: "Inicio de sesión",
     finishing: "Completando el inicio de sesión…",
-    received: "Iniciaste sesión en {{service}}. Puedes cerrar esta pestaña y volver a Novogent.",
-    expired: "Este inicio de sesión ya terminó. Vuelve a Novogent y conecta {{service}} otra vez.",
+    received: "Iniciaste sesión en {{service}}. Puedes cerrar esta pestaña y volver a Helpovi.",
+    expired: "Este inicio de sesión ya terminó. Vuelve a Helpovi y conecta {{service}} otra vez.",
     used: "Este inicio de sesión ya se completó. Puedes cerrar esta pestaña.",
     refused:
       "Otra persona empezó este inicio de sesión. Conecta {{service}} desde tu propia cuenta.",
-    signedOut: "Inicia sesión en Novogent en este navegador y conecta {{service}} otra vez.",
-    failed: "No se pudo completar el inicio de sesión. Vuelve a Novogent e inténtalo de nuevo.",
+    signedOut: "Inicia sesión en Helpovi en este navegador y conecta {{service}} otra vez.",
+    failed: "No se pudo completar el inicio de sesión. Vuelve a Helpovi e inténtalo de nuevo.",
     denied: "El inicio de sesión se canceló en la página de {{service}}.",
-    goBack: "Volver a Novogent",
+    goBack: "Volver a Helpovi",
   },
   card: {
     title_one: "{{name}} quiere agregar una conexión",

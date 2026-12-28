@@ -78,6 +78,6 @@ Exercise real socket routes, development audio, and screen takeover on a support
 
 ## Notes
 
-Only Novogent's authorized relays reach clients. Keep the product free of a user terminal. Retain the current host and container restrictions for the Bot's computer.
+Only Helpovi's authorized relays reach clients. Keep the product free of a user terminal. Retain the current host and container restrictions for the Bot's computer.
 
 The device checks used a synthetic microphone and local command voices. One Electron run showed the window early. The rerun passed with the original visibility assertion and diagnostics. No paid voice provider, physical microphone, separate physical host, iOS or Android was exercised.

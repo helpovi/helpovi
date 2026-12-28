@@ -1,4 +1,4 @@
-import type { PanelItem } from "@novogent/core/queries";
+import type { PanelItem } from "@helpovi/core/queries";
 import type { MouseEvent } from "react";
 
 export {
@@ -9,7 +9,7 @@ export {
   type PanelApp,
   type PanelFile,
   type PanelItem,
-} from "@novogent/core/queries";
+} from "@helpovi/core/queries";
 
 /**
  * A plain click on a file's or an app's link opens it beside the chat; a modified or middle click keeps the

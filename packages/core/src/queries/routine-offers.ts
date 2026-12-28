@@ -1,5 +1,5 @@
-import type { RoutineOffer } from "@novogent/api/schemas/routine-offers";
-import { useTranslation } from "@novogent/i18n";
+import type { RoutineOffer } from "@helpovi/api/schemas/routine-offers";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 

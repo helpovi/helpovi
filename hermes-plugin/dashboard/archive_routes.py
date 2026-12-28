@@ -25,7 +25,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 _spec = importlib.util.spec_from_file_location(
-    "novogent_plugin_archive_files", Path(__file__).with_name("files_routes.py")
+    "helpovi_plugin_archive_files", Path(__file__).with_name("files_routes.py")
 )
 files = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(files)

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { HermesApiError, learning } from "@novogent/hermes";
+import { HermesApiError, learning } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { memoryRouter } from "../routers/memory";
@@ -116,7 +116,7 @@ test("a companion's built-in notes, learning and pending write decisions belong 
     primaryRequests++;
     throw new Error("Wrong home");
   };
-  const root = await mkdtemp(join(tmpdir(), "novogent-memory-"));
+  const root = await mkdtemp(join(tmpdir(), "helpovi-memory-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   second.install.home = root;
   const folder = join(root, "pending", "memory");

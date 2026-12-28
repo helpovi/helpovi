@@ -1,5 +1,5 @@
-import type { WhoWorked, Worked, WorkedDays } from "@novogent/api/schemas/worked";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { WhoWorked, Worked, WorkedDays } from "@helpovi/api/schemas/worked";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 

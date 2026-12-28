@@ -24,7 +24,7 @@ snapshots:
   util@2.0.0: {}
 `;
 const manifest = {
-  name: "novogent",
+  name: "helpovi",
   version: "1.0.0",
   license: "x",
   bin: {},

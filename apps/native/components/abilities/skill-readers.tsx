@@ -1,11 +1,11 @@
-import type { SkillPlace } from "@novogent/api/schemas/abilities";
-import { readableName } from "@novogent/core";
-import { useSkillReaders, useSayBot } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { ListSkeleton } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
+import type { SkillPlace } from "@helpovi/api/schemas/abilities";
+import { readableName } from "@helpovi/core";
+import { useSkillReaders, useSayBot } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { ListSkeleton } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
 
 import { BotFace } from "@/components/bot-face";
 import { useBotOf } from "@/components/connections/bot-subpage";

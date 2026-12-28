@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "mäletamine honcho meelde unustamine",
       server: "hermes seisund ketas salvestusruum uuendus",
       deleted: "prügikast võta tagasi too tagasi taastamine",
-      about: "novogent versioon litsents uudised",
+      about: "helpovi versioon litsents uudised",
     },
     home: "avaleht algus nimekiri vestlused",
     settings: "eelistus valik välimus",

@@ -256,7 +256,7 @@ export const messaging: Translated = {
     tokenOpen: "Έχετε ήδη bot από το BotFather;",
     tokenLabel: "Token του bot",
     tokenHint:
-      "Σας το δίνει το BotFather όταν φτιάχνετε ένα bot. Το Novogent δεν θα το δείξει ξανά.",
+      "Σας το δίνει το BotFather όταν φτιάχνετε ένα bot. Το Helpovi δεν θα το δείξει ξανά.",
     tokenInvalid: "Αυτό δεν μοιάζει με token bot. Αντιγράψτε το ξανά από το BotFather.",
     tokenRefused: "Το Hermes δεν δέχτηκε το token. Αντιγράψτε το ξανά από το BotFather.",
     tokenSave: "Σύνδεση του bot",
@@ -281,7 +281,7 @@ export const messaging: Translated = {
     stepLinked: "Πατήστε «Συνδεδεμένες συσκευές» και μετά «Σύνδεση συσκευής».",
     stepScan: "Στρέψτε την κάμερα σε αυτόν τον κωδικό.",
     ownPhone:
-      "Το Novogent είναι ανοιχτό σε αυτό το τηλέφωνο; Ανοίξτε το σε έναν υπολογιστή και σαρώστε από εκεί.",
+      "Το Helpovi είναι ανοιχτό σε αυτό το τηλέφωνο; Ανοίξτε το σε έναν υπολογιστή και σαρώστε από εκεί.",
     waiting: "Αναμονή για το WhatsApp",
     saving: "Σύνδεση του Bot {{name}}",
     savingAs: "Έλεγχος σύνδεσης με τον λογαριασμό {{account}}…",

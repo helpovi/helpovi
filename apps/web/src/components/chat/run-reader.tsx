@@ -1,5 +1,5 @@
-import { previewPaths } from "@novogent/core";
-import { iconButtonVariants } from "@novogent/ui/components/button";
+import { previewPaths } from "@helpovi/core";
+import { iconButtonVariants } from "@helpovi/ui/components/button";
 import { ChevronLeft } from "lucide-react";
 import { useEffect, useRef } from "react";
 

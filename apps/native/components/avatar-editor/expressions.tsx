@@ -4,13 +4,13 @@ import {
   EXPRESSION_GROUPS,
   type ExpressionGroup,
   MOMENT_EXPRESSIONS,
-} from "@novogent/avatar";
-import { useTranslation } from "@novogent/i18n";
-import { BOT_STATES, type BotFaceState } from "@novogent/tokens";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Select } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/avatar";
+import { useTranslation } from "@helpovi/i18n";
+import { BOT_STATES, type BotFaceState } from "@helpovi/tokens";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useMemo } from "react";
 import { View } from "react-native";
 

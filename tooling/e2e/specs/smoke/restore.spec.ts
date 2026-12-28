@@ -13,7 +13,7 @@ import { expect, test } from "../../src/test.ts";
 // A reply that changed a file is read and put back from under it, live and read back from the
 // history (whose rows keep no difference, so there the reply's snapshot alone offers it), on a Bot
 // this run makes:
-// Novogent turns file snapshots on for every Bot it makes and its plugin makes the working folder
+// Helpovi turns file snapshots on for every Bot it makes and its plugin makes the working folder
 // the one Hermes snapshots, so the rewrite of a file in the Bot's own folder is snapshotted by the
 // development Hermes, and the difference and the restores are Hermes's own. Only the states a real
 // run cannot reach on demand (snapshots off, a chat another app holds) are answered here.

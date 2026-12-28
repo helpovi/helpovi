@@ -13,7 +13,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Irid Google Calendar",
     signInMail: "Il-kont ta’ Gmail għandu bżonn dħul ġdid",
     signInCalendar: "Google Calendar għandu bżonn dħul ġdid",
-    askOwner: "Itlob lil wieħed mis-sidien ta’ dan Novogent jikkonnettjah.",
+    askOwner: "Itlob lil wieħed mis-sidien ta’ dan Helpovi jikkonnettjah.",
     unread: "Il-kontijiet ma ġewx iċċekkjati",
     done: "Diġà ssettjat ma’ {{bots}}",
   },
@@ -104,7 +104,7 @@ export const readyJobs: Translated = {
       "Trid li dan il-Bot jara minn żmien għal żmien il-kontijiet konnessi tiegħek u jgħidlek x’għandu bżonnok?",
     does: "Jaqra l-emails u l-kalendarju konnessi u kull darba joħroġ mhux iktar minn karta waħda, għalik biss.",
     never:
-      "F’din il-ħarsa Novogent jirrifjuta kull ħaġa oħra: ma jintbagħat xejn, ma jinbidel xejn u ma jinfetaħ l-ebda sit web. Jista’ jħalli abbozz fil-kaxxa tal-email tiegħek.",
+      "F’din il-ħarsa Helpovi jirrifjuta kull ħaġa oħra: ma jintbagħat xejn, ma jinbidel xejn u ma jinfetaħ l-ebda sit web. Jista’ jħalli abbozz fil-kaxxa tal-email tiegħek.",
     cost: "Kull ħarsa tuża ftit mill-kont tal-AI tiegħek, kuljum.",
     often: "Kemm-il darba kuljum?",
     times_one: "Darba",
@@ -155,9 +155,9 @@ export const readyJobs: Translated = {
     loadError: "Bħalissa din il-paġna ma tistax tillowdja. Erġa’ pprova.",
     learn: {
       title: "Tgħallem mill-emails li bgħatt",
-      text: "Novogent jaqra {{count}} konversazzjonijiet li wiġibt, jieqaf u jurik x’tgħallem. Int iżżomm, tibdel jew tħassar kull parti. L-ebda Bot ma juża xi ħaġa li ma żammejtx.",
+      text: "Helpovi jaqra {{count}} konversazzjonijiet li wiġibt, jieqaf u jurik x’tgħallem. Int iżżomm, tibdel jew tħassar kull parti. L-ebda Bot ma juża xi ħaġa li ma żammejtx.",
       privacy:
-        "Dawn l-emails jaqrahom is-servizz tal-AI li juża l-Bot {{bot}}. L-ewwel Novogent jaħbi l-indirizzi, in-numri twal u l-ismijiet li jagħraf, u ma jżomm l-ebda email.",
+        "Dawn l-emails jaqrahom is-servizz tal-AI li juża l-Bot {{bot}}. L-ewwel Helpovi jaħbi l-indirizzi, in-numri twal u l-ismijiet li jagħraf, u ma jżomm l-ebda email.",
       mailbox: "Kaxxa tal-email",
       by: "Liema konversazzjonijiet?",
       byLabel: "Tikketta",
@@ -179,7 +179,7 @@ export const readyJobs: Translated = {
       ask: "L-ebda Bot tiegħek għad m’għandu kaxxa tal-email. Itlob lil wieħed mis-sidien ta’ dan l-ispazju tax-xogħol jikkonnettja waħda.",
       open: "Iftaħ il-konnessjonijiet",
       notOwn:
-        "Novogent ma jistax ikun jaf li {{mailbox}} hi tiegħek, u jista’ jħalliha tinqara biss min daħal fiha. Jekk hi tiegħek, neħħiha minn Konnessjonijiet u erġa’ idħol int.",
+        "Helpovi ma jistax ikun jaf li {{mailbox}} hi tiegħek, u jista’ jħalliha tinqara biss min daħal fiha. Jekk hi tiegħek, neħħiha minn Konnessjonijiet u erġa’ idħol int.",
       notOwnAsk:
         "Fil-kaxxa tal-email li jużaw il-Bots tiegħek daħal xi ħadd ieħor, u dik il-persuna biss tista’ tħalliha tinqara. Il-kaxxi tal-email jikkonnettjawhom is-sidien ta’ dan l-ispazju tax-xogħol.",
       nameless:
@@ -227,15 +227,15 @@ export const readyJobs: Translated = {
     forgotten: "Tħassar kull ma ntgħallem mill-emails tiegħek.",
     offer: {
       title: "Trid li jitgħallem kif twieġeb?",
-      text: "Novogent jista’ jaqra 30 konversazzjoni li wiġibt, biex l-abbozzi jinstemgħu bħalek. Tagħżel int liema, u tara x’tgħallem. Dawk l-emails jaqrahom is-servizz tal-AI tal-Bot.",
+      text: "Helpovi jista’ jaqra 30 konversazzjoni li wiġibt, biex l-abbozzi jinstemgħu bħalek. Tagħżel int liema, u tara x’tgħallem. Dawk l-emails jaqrahom is-servizz tal-AI tal-Bot.",
       open: "Ara kif jaħdem",
       notNow: "Mhux issa",
     },
     trouble: {
       signIn: "Id-dħul għal din il-kaxxa tal-email skada. Erġa’ idħol f’Konnessjonijiet tal-Bot.",
-      unreadable: "Is-servizz tal-email ma tax risposta li Novogent jista’ jaqra. Erġa’ pprova.",
+      unreadable: "Is-servizz tal-email ma tax risposta li Helpovi jista’ jaqra. Erġa’ pprova.",
       account:
-        "Irrispondiet kaxxa tal-email oħra minn dik li għażilt, għalhekk Novogent waqaf u ma żamm xejn.",
+        "Irrispondiet kaxxa tal-email oħra minn dik li għażilt, għalhekk Helpovi waqaf u ma żamm xejn.",
       signedOut:
         "Il-kont tal-AI ta’ dan il-Bot għandu bżonn dħul. Erġa’ idħol f’Settings > Mudelli.",
       model: "Is-servizz tal-AI tal-Bot ma tax risposta tajba. Erġa’ pprova.",

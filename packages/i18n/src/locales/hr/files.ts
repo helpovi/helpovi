@@ -304,7 +304,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF i slajdovi",
     intro:
-      "Novogent tada prikazuje slajdove u aplikaciji i sprema izvješća kao Wordove i PDF datoteke, a Botovi pregledaju svoje dokumente prije nego što ih predaju.",
+      "Helpovi tada prikazuje slajdove u aplikaciji i sprema izvješća kao Wordove i PDF datoteke, a Botovi pregledaju svoje dokumente prije nego što ih predaju.",
     open: "Postavi",
     size: "Na poslužitelj se preuzima oko {{size}} i ondje je potrebno 3 GB slobodnog prostora. Ništa ne stoji.",
     small: "Na poslužitelj se preuzima nekoliko malih programa. Ništa ne stoji.",
@@ -328,10 +328,10 @@ export const files: Translated = {
       try: "Postavljen je, ali probom nije nastao dokument.",
     },
     byBot:
-      "Za slajdove i PDF datoteke treba LibreOffice, besplatan program koji Novogent ne može sam donijeti na ovaj poslužitelj. {{main}} to može provjeriti.",
+      "Za slajdove i PDF datoteke treba LibreOffice, besplatan program koji Helpovi ne može sam donijeti na ovaj poslužitelj. {{main}} to može provjeriti.",
     ask: "Pitaj Bota {{main}}",
     draft:
-      "Instaliraj LibreOffice na ovaj poslužitelj kako bi Novogent mogao prikazivati slajdove i spremati PDF datoteke. Njegov se program zove soffice.",
+      "Instaliraj LibreOffice na ovaj poslužitelj kako bi Helpovi mogao prikazivati slajdove i spremati PDF datoteke. Njegov se program zove soffice.",
   },
   archive: {
     counting: "Brojanje datoteka…",
@@ -359,7 +359,7 @@ export const files: Translated = {
       locked:
         "Arhiva {{name}} zaključana je lozinkom. Raspakirajte je na svom računalu i prenesite datoteke.",
       broken:
-        "Arhiva {{name}} oštećena je ili nije zip koji Novogent može pročitati. Ništa nije zadržano.",
+        "Arhiva {{name}} oštećena je ili nije zip koji Helpovi može pročitati. Ništa nije zadržano.",
       failed: "Arhiva {{name}} nije raspakirana. Ništa nije zadržano.",
     },
   },
@@ -489,8 +489,8 @@ export const files: Translated = {
     back: "{{name}} vraća datoteku na verziju: {{when}}",
     backUnnamed: "Vraćeno na verziju: {{when}}",
     tooLarge: "prevelika za čuvanje, pa je samo navedena",
-    onlyListed: "Datoteka s {{size}} prevelika je da bi Novogent čuvao njezinu kopiju.",
-    note: "Novogent čuva posljednjih {{max}} verzija {{days}} dana, i nakon brisanja same datoteke, a sigurnosne kopije ih sadržavaju. Otvoriti ih mogu samo ljudi iz ovog razgovora.",
+    onlyListed: "Datoteka s {{size}} prevelika je da bi Helpovi čuvao njezinu kopiju.",
+    note: "Helpovi čuva posljednjih {{max}} verzija {{days}} dana, i nakon brisanja same datoteke, a sigurnosne kopije ih sadržavaju. Otvoriti ih mogu samo ljudi iz ovog razgovora.",
     others: "Također predano",
     othersNote: "Datoteke gotovo istog naziva koje je Bot spremio na drugo mjesto.",
     use: "Upotrijebi ovu verziju",
@@ -500,11 +500,11 @@ export const files: Translated = {
     forget: "Izbriši verzije",
     forgotten: "Verzije su izbrisane.",
     forgetFailed: "Verzije nisu izbrisane.",
-    missing: "Novogent više ne čuva verzije ove datoteke ili ne možete otvoriti njezin razgovor.",
+    missing: "Helpovi više ne čuva verzije ove datoteke ili ne možete otvoriti njezin razgovor.",
     loadError: "Verzije ove datoteke nisu pročitane.",
     confirm: {
       title: "Izbrisati verzije datoteke {{name}}?",
-      text: "Sve verzije koje je Novogent sačuvao trajno se brišu. Sama datoteka ostaje ondje gdje ju je Bot spremio. Ranije izrađene sigurnosne kopije i dalje sadržavaju verzije.",
+      text: "Sve verzije koje je Helpovi sačuvao trajno se brišu. Sama datoteka ostaje ondje gdje ju je Bot spremio. Ranije izrađene sigurnosne kopije i dalje sadržavaju verzije.",
       cancel: "Zadrži ih",
       confirm: "Izbriši verzije",
     },
@@ -518,7 +518,7 @@ export const files: Translated = {
     },
     space: {
       title: "Prostor za verzije datoteka",
-      note: "Novogent čuva verzije datoteka koje Botovi predaju. Sada iskorišteno: {{used}}. Kad se popuni, najprije se brišu najstarije.",
+      note: "Helpovi čuva verzije datoteka koje Botovi predaju. Sada iskorišteno: {{used}}. Kad se popuni, najprije se brišu najstarije.",
       nothing: "ništa",
       failed: "Prostor nije promijenjen.",
     },

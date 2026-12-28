@@ -18,7 +18,7 @@ import { expect, test } from "../../src/test.ts";
 
 // A Bot's request for a person to take its computer over for a login step (the Computer module),
 // with a Bot this spec makes on the development Hermes: the fake model's takeover scenario calls
-// Novogent's plugin tool ask_to_take_over. The request reaches the person as a push and as a card in
+// Helpovi's plugin tool ask_to_take_over. The request reaches the person as a push and as a card in
 // the chat and the Hub; the person turns the computer on and takes it over from the card, sees the
 // step on the screen, hands it back, and the Bot's next turn carries on. A second request is
 // declined with Not now. States the run cannot hold still (someone else has it, none on this
@@ -152,7 +152,7 @@ test("a Bot's login step reaches the person, who takes the computer over, does i
         () => {
           for (const push of service.received.slice(before)) {
             const opened = keys.open(push.body);
-            if (isRecord(opened) && opened.tag === `novogent-decision-${id}`) {
+            if (isRecord(opened) && opened.tag === `helpovi-decision-${id}`) {
               note = opened;
               return true;
             }

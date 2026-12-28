@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Die Modelle können gerade nicht geladen werden. Prüfe, ob Hermes läuft, und versuch es noch einmal.",
-  readOnly: "Nur die Person, die Novogent eingerichtet hat, kann Modelle und Dienste ändern.",
+  readOnly: "Nur die Person, die Helpovi eingerichtet hat, kann Modelle und Dienste ändern.",
   defaultTitle: "Standardmodell",
   defaultNone: "Noch keins",
   defaultFooter:
@@ -147,7 +147,7 @@ export const accounts: Translated = {
     credentialsTitle: "Schlüssel und Konten",
     credentialsFooter:
       "Hermes nutzt sie für {{name}}. Ist ein Zugang am Limit, wechselt Hermes von selbst zum nächsten.",
-    credentialsNone: "Außerhalb von Novogent eingerichtet und wird auch dort verwaltet.",
+    credentialsNone: "Außerhalb von Helpovi eingerichtet und wird auch dort verwaltet.",
     account: "Angemeldetes Konto",
     credentialState: {
       ok: "Bereit",
@@ -210,7 +210,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Bots auf diesem Computer können die Modelle dieses Dienstes dann erst wieder nutzen, wenn du ihn neu verbindest.",
   disconnectBodyCurrent:
-    "{{bot}} nutzt den Dienst gerade. Novogent stellt {{bot}} auf einen anderen Dienst um, den du verbunden hast.",
+    "{{bot}} nutzt den Dienst gerade. Helpovi stellt {{bot}} auf einen anderen Dienst um, den du verbunden hast.",
   disconnectFailed: "{{name}} konnte nicht getrennt werden. Versuch es noch einmal.",
   disconnected: "{{name}} getrennt",
   pictures: "Bots Bilder erstellen lassen",
@@ -282,7 +282,7 @@ export const accounts: Translated = {
     hide: "Schlüssel ausblenden",
     getAt: "Schlüssel bei {{host}} holen",
     privacy:
-      "Der Schlüssel geht an Hermes auf dem Computer, den du einrichtest. Novogent zeigt ihn nie wieder an.",
+      "Der Schlüssel geht an Hermes auf dem Computer, den du einrichtest. Helpovi zeigt ihn nie wieder an.",
     connect: "Verbinden",
     checking: "Schlüssel wird geprüft…",
     rejected: "Dieser Schlüssel hat nicht funktioniert. Prüfe ihn und versuch es noch einmal.",

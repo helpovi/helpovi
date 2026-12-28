@@ -5,19 +5,19 @@ export const phone: Translated = {
     signedIn: "Bejelentkezve: {{name}}",
     workspaces: "A munkaterületeid",
     remove: "Eltávolítás erről a telefonról",
-    connected: "Novogent itt: {{host}}.",
+    connected: "Helpovi itt: {{host}}.",
     offline:
       "{{host}} nem válaszolt. Ellenőrizd a kapcsolatodat, és hogy a szerver be van-e kapcsolva.",
     serverTooOld: {
       title: "Ezt a munkaterületet frissíteni kell",
-      body: "{{host}} régebbi Novogentet futtat, mint amivel ez az alkalmazás működik. A tulajdonosa a weben, a Beállítások, Szerver oldalon frissítheti.",
+      body: "{{host}} régebbi Helpovit futtat, mint amivel ez az alkalmazás működik. A tulajdonosa a weben, a Beállítások, Szerver oldalon frissítheti.",
     },
     appTooOld: {
       title: "Ezt az alkalmazást frissíteni kell",
       reopen:
-        "{{host}} újabb Novogentet futtat, és a frissítés már megvan. Zárd be az alkalmazást, majd nyisd meg újra.",
+        "{{host}} újabb Helpovit futtat, és a frissítés már megvan. Zárd be az alkalmazást, majd nyisd meg újra.",
       install:
-        "{{host}} újabb Novogentet futtat, mint amivel ez az alkalmazás működik. Telepítsd a legújabb alkalmazást, majd nyisd meg újra.",
+        "{{host}} újabb Helpovit futtat, mint amivel ez az alkalmazás működik. Telepítsd a legújabb alkalmazást, majd nyisd meg újra.",
     },
   },
   signIn: {
@@ -33,7 +33,7 @@ export const phone: Translated = {
     scan: "Kód beolvasása",
     where:
       "Egy számítógépen, ahol be vagy jelentkezve, nyisd meg a Beállítások, Bejelentkezés és biztonság oldalt, és jeleníts meg egy kódot.",
-    body: "Csak akkor folytasd, ha az imént a saját Novogentedről olvastál be kódot.",
+    body: "Csak akkor folytasd, ha az imént a saját Helpovidról olvastál be kódot.",
     noCamera:
       "Az alkalmazás nem használhatja a kamerát. Engedélyezd a telefon beállításaiban, vagy írd be a címet.",
     unreachable: "{{host}} nem válaszolt. Ellenőrizd, hogy a telefonod online van-e, és eléri-e.",
@@ -48,9 +48,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Amikor visszatérsz az alkalmazáshoz, arcot, ujjlenyomatot vagy képernyőzárat kér. Az alkalmazásváltóban elrejti a tartalmát, és az alkalmazásról nem készíthető képernyőkép.",
     noPasscode: "Előbb állíts be képernyőzárat a telefon beállításaiban.",
-    locked: "A Novogent zárolva van",
+    locked: "A Helpovi zárolva van",
     unlock: "Feloldás",
-    ask: "A Novogent feloldása",
+    ask: "A Helpovi feloldása",
   },
   files: {
     from: "Honnan?",
@@ -73,12 +73,12 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "A telefonod letiltja a Novogent értesítéseit. Engedélyezd őket a telefon beállításaiban, majd kapcsold be itt.",
+      "A telefonod letiltja a Helpovi értesítéseit. Engedélyezd őket a telefon beállításaiban, majd kapcsold be itt.",
     noPush:
       "Ez a telefon nem tudott feliratkozni az értesítésekre a Google Play-nél. Próbáld újra később.",
-    general: "Újdonságod van. Nyisd meg a Novogentet, hogy lásd.",
+    general: "Újdonságod van. Nyisd meg a Helpovit, hogy lásd.",
     sending: "A válaszod küldése",
-    failed: "A válaszodat nem fogadták el. A válaszhoz nyisd meg a Novogentet.",
+    failed: "A válaszodat nem fogadták el. A válaszhoz nyisd meg a Helpovit.",
     gone: "Amiről az értesítés szólt, már nincs itt.",
     channel: {
       requests: "Kérések és döntések",
@@ -91,7 +91,7 @@ export const phone: Translated = {
   progress: {
     channel: "Dolgozó Botok",
     stopping: "Leállítás",
-    failed: "Nem sikerült leállítani. Nyisd meg a Novogentet",
+    failed: "Nem sikerült leállítani. Nyisd meg a Helpovit",
   },
   board: {
     choose: "Választás",
@@ -133,9 +133,9 @@ export const phone: Translated = {
     sendLink: "Link küldése",
     openPhoneSettings: "Telefon beállításainak megnyitása",
     notifyAlways:
-      "A Novogent értesít, amikor egy Bot végez, szüksége van rád, vagy egy rutinból újdonság érkezik, akkor is, ha be van zárva.",
+      "A Helpovi értesít, amikor egy Bot végez, szüksége van rád, vagy egy rutinból újdonság érkezik, akkor is, ha be van zárva.",
     notifyWhileOpen:
-      "A Novogent értesít, amikor egy Bot végez, szüksége van rád, vagy egy rutinból újdonság érkezik, amíg az alkalmazás nyitva van. Bezárás után ide semmi sem érkezik.",
+      "A Helpovi értesít, amikor egy Bot végez, szüksége van rád, vagy egy rutinból újdonság érkezik, amíg az alkalmazás nyitva van. Bezárás után ide semmi sem érkezik.",
     notifyUnsupported:
       "Ezen a telefonon nincs Google Play-szolgáltatás, amely az értesítéseket hozná, ezért ide nem érkeznek.",
     menuHint:
@@ -177,9 +177,9 @@ export const phone: Translated = {
       "Ez a telefon elveszíti a munkaterületet ezen a címen: {{address}}. Utána itt ezen a címen nyisd meg: {{next}}.",
     leavingPhoneThere:
       "Ez a telefon elveszíti a munkaterületet. Utána csak a szerver saját számítógépén nyílik meg, a http://localhost:{{port}} címen.",
-    elsewhere: "A Novogent új címre költözik. Kicsit később ott nyisd meg.",
+    elsewhere: "A Helpovi új címre költözik. Kicsit később ott nyisd meg.",
     onlyThere:
-      "A Novogent mostantól csak a szerver saját számítógépén nyílik meg. Ott ezt a címet használd.",
+      "A Helpovi mostantól csak a szerver saját számítógépén nyílik meg. Ott ezt a címet használd.",
     notThereYet: "Erről a telefonról az új cím még nem válaszol. Próbáld újra kicsit később.",
   },
   notFound: {

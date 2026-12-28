@@ -1,6 +1,6 @@
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui/components/button";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui/components/button";
 import { useId, useState } from "react";
 
 import { BotFace } from "@/components/bot-face";

@@ -1,4 +1,4 @@
-import { NoSuchBot, routineHooks } from "@novogent/hermes";
+import { NoSuchBot, routineHooks } from "@helpovi/hermes";
 
 import { runHookAction } from "../company/ability-dispatch";
 import { BindingError } from "../company/bindings";

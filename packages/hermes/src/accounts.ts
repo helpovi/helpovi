@@ -638,7 +638,7 @@ export async function setPoolStrategy(
 // ── Backup models ──────────────────────────────────────────────────────────
 
 /**
- * One step of Hermes's fallback chain (`fallback_providers`). Entries written outside Novogent may
+ * One step of Hermes's fallback chain (`fallback_providers`). Entries written outside Helpovi may
  * carry `base_url` or `key_env`; they ride along unchanged when the chain is reordered.
  */
 const backupEntrySchema = z
@@ -746,13 +746,13 @@ async function followMainModels(hub: HermesHub, profile: string): Promise<void> 
  */
 export const CLAUDE_PLAN = "claude-subscription-directsdk-experimental";
 
-/** Names Novogent shows in place of a technical one: product names, the same in every language. */
+/** Names Helpovi shows in place of a technical one: product names, the same in every language. */
 const SERVICE_NAMES: Record<string, string> = {
   [CLAUDE_PLAN]: "Claude Pro/Max",
   "openai-codex": "ChatGPT",
 };
 
-/** The name Novogent shows for a service Hermes names `name`. */
+/** The name Helpovi shows for a service Hermes names `name`. */
 export const serviceName = (id: string, name: string): string => SERVICE_NAMES[id] ?? name;
 
 /** What a Bot on a Claude plan does once the plan is used up: stop, or go on into paid extra usage. */
@@ -842,7 +842,7 @@ const ownLoginsSchema = z.object({
   auth: z.object({ adopt_external_logins: z.boolean().nullish() }).nullish(),
 });
 
-/** Keeps one Bot on the accounts connected in Novogent. */
+/** Keeps one Bot on the accounts connected in Helpovi. */
 export async function ownLoginsOnly(hub: HermesHub, profile: string): Promise<void> {
   const config = await hub.api.request("GET", "/api/config", { profile, schema: ownLoginsSchema });
   if (config.auth?.adopt_external_logins === false) return;
@@ -853,7 +853,7 @@ export async function ownLoginsOnly(hub: HermesHub, profile: string): Promise<vo
   });
 }
 
-/** Keeps every Bot on the accounts connected in Novogent. Returns the Bots it did not reach. */
+/** Keeps every Bot on the accounts connected in Helpovi. Returns the Bots it did not reach. */
 export async function keepOwnLogins(hub: HermesHub): Promise<string[]> {
   const failed: string[] = [];
   for (const profile of await everyBot(hub)) {
@@ -1058,7 +1058,7 @@ export const setMainModel = (
 
 // ── Helper models ──────────────────────────────────────────────────────────
 
-/** The small jobs Hermes runs on a helper model that Novogent offers a choice for. */
+/** The small jobs Hermes runs on a helper model that Helpovi offers a choice for. */
 export const HELPER_TASKS = ["title_generation", "compression", "vision"] as const;
 export type HelperTask = (typeof HELPER_TASKS)[number];
 
@@ -1206,7 +1206,7 @@ export async function setPictures(hub: HermesHub, profile: string, on: boolean):
 
 /**
  * Gives a new Bot the choices Settings makes for every Bot at once: pictures, backup and helper
- * models, how each service's keys take turns, and only the logins connected in Novogent. One that
+ * models, how each service's keys take turns, and only the logins connected in Helpovi. One that
  * fails leaves the others made.
  */
 export async function followMain(hub: HermesHub, profile: string): Promise<void> {

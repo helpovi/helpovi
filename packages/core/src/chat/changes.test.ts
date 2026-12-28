@@ -25,7 +25,7 @@ test("a changed file reads by its folder in the Bot's or the company's folder, o
   const home = "/srv/data/workspace/bots/b~0a1b";
   assert.deepEqual(changedFileName(`${home}/plan.md`), { name: "plan.md", folder: "" });
   assert.deepEqual(changedFileName(`${home}/site/a.css`), { name: "a.css", folder: "site" });
-  assert.deepEqual(changedFileName("/home/x/Novogent/reports/q1/a.md"), {
+  assert.deepEqual(changedFileName("/home/x/Helpovi/reports/q1/a.md"), {
     name: "a.md",
     folder: "reports/q1",
   });

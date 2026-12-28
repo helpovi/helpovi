@@ -1,4 +1,4 @@
-import { accounts, budget, cardFailures, kanban, routines, type HermesHub } from "@novogent/hermes";
+import { accounts, budget, cardFailures, kanban, routines, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { planOf } from "./account-actions";

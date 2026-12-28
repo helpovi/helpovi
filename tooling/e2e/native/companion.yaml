@@ -1,6 +1,6 @@
 # A conversation of two people and two Bots: the phone's person reads who wrote, and loses the open
 # conversation once its host takes them out of it.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -33,7 +33,7 @@ appId: com.novogent.bot
     env:
       DO: group
       TEXT: ${output.room}
-- openLink: novogent://groups/${output.group}
+- openLink: helpovi://groups/${output.group}
 - tapOn:
     text: "Open|Aç"
     optional: true

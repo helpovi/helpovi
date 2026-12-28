@@ -1,6 +1,6 @@
 import { resolve } from "node:path";
 
-import { company, type HermesHub } from "@novogent/hermes";
+import { company, type HermesHub } from "@helpovi/hermes";
 
 import { COMPANY_BOT_ID, PROFILE_NAME_PATTERN } from "../schemas/bot-id";
 import type { BoundProfile } from "./bindings";

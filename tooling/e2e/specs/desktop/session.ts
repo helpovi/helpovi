@@ -72,10 +72,10 @@ const notes = Gio.DBusExportedObject.wrapJSObject(notifications, {
   },
   CloseNotification() {},
   GetCapabilities() { return ["body", "actions"]; },
-  GetServerInformation() { return ["novogent-e2e", "Novogent", "1", "1.2"]; },
+  GetServerInformation() { return ["helpovi-e2e", "Helpovi", "1", "1.2"]; },
 });
 // The spec's own button: it makes the notification server say a note's action was invoked.
-const control = Gio.DBusExportedObject.wrapJSObject('<node><interface name="org.novogent.E2E">' +
+const control = Gio.DBusExportedObject.wrapJSObject('<node><interface name="org.helpovi.E2E">' +
   '<method name="Press"><arg type="u" direction="in"/><arg type="s" direction="in"/></method>' +
   '</interface></node>', {
   Press(id, key) { notes.emit_signal("ActionInvoked", new GLib.Variant("(us)", [id, key])); },
@@ -98,7 +98,7 @@ const own = (name, object, path) => Gio.bus_own_name(Gio.BusType.SESSION, name, 
 Gio.bus_own_name(Gio.BusType.SESSION, "org.freedesktop.Notifications", Gio.BusNameOwnerFlags.NONE,
   (connection) => {
     notes.export(connection, "/org/freedesktop/Notifications");
-    control.export(connection, "/org/novogent/E2E");
+    control.export(connection, "/org/helpovi/E2E");
   },
   () => say({ kind: "owned", name: "org.freedesktop.Notifications" }), null);
 own("org.kde.StatusNotifierWatcher", tray, "/StatusNotifierWatcher");
@@ -175,8 +175,8 @@ export async function openDesktopSession(): Promise<DesktopSession> {
   if (!headless) return hostSession();
 
   const runtime = process.env.XDG_RUNTIME_DIR ?? tmpdir();
-  const display = `novogent-e2e-${process.pid}`;
-  const scratch = mkdtempSync(join(tmpdir(), "novogent-desktop-session-"));
+  const display = `helpovi-e2e-${process.pid}`;
+  const scratch = mkdtempSync(join(tmpdir(), "helpovi-desktop-session-"));
   const children: ChildProcess[] = [];
 
   // No service directories: the stock session config would start the machine's own portal,
@@ -280,8 +280,8 @@ export async function openDesktopSession(): Promise<DesktopSession> {
     press: (id, key) => {
       call(
         "org.freedesktop.Notifications",
-        "/org/novogent/E2E",
-        "org.novogent.E2E.Press",
+        "/org/helpovi/E2E",
+        "org.helpovi.E2E.Press",
         String(id),
         JSON.stringify(key),
       );

@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Kør en model på den computer, du er ved at sætte op. Det er privat og gratis, men langsommere end de fleste onlinetjenester.",
   loadError: "Der er ingen forbindelse til Hermes lige nu. Tjek, at Hermes kører, og prøv igen.",
   unsupported: "Denne version af Hermes kan ikke køre modeller på computeren.",
-  readOnly: "Kun den, der har installeret Novogent, kan ændre disse modeller.",
+  readOnly: "Kun den, der har installeret Helpovi, kan ændre disse modeller.",
   empty: "Hermes har ingen modeller til denne computer.",
   machine: "Denne computer",
   graphics: "Grafik",

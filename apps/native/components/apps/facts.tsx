@@ -1,5 +1,5 @@
-import { Card } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Children, type ReactNode } from "react";
 import { View } from "react-native";
 

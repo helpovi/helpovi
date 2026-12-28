@@ -1,12 +1,12 @@
 """The tool a Bot made by chat uses to become the Bot the person asked for.
 
-Novogent makes such a Bot with setup instructions as its SOUL. Once the person agrees to what it
+Helpovi makes such a Bot with setup instructions as its SOUL. Once the person agrees to what it
 proposes, it calls `set_up_bot`, which gives the profile its name, title, instructions, way of
 answering and the ways to start a chat with it; the rest of its setup (tools, routines, its
 directory entry) follows references/setup.md of
-Novogent's guide.
+Helpovi's guide.
 
-A Bot's instructions steer everyone's conversations with it, so the Novogent server makes this change
+A Bot's instructions steer everyone's conversations with it, so the Helpovi server makes this change
 as it makes one from the Bot's page: only for a person who may manage the Bot, with the earlier texts
 in the change log, where a person puts them back.
 """
@@ -22,16 +22,16 @@ INSTRUCTIONS_MAX = 20_000
 STARTERS_MAX = 3
 STARTER_LABEL_MAX = 60
 STARTER_MESSAGE_MAX = 1000
-MAIN_BOT = "The main Bot changes on its page in Novogent, not with this tool."
+MAIN_BOT = "The main Bot changes on its page in Helpovi, not with this tool."
 UNCHANGED = "You were not set up and nothing about you changed. {reason}"
-UNREACHABLE = "Novogent's server cannot be reached right now, so try again later."
+UNREACHABLE = "Helpovi's server cannot be reached right now, so try again later."
 UNREAD = (
-    "Novogent could not read what you are now. Change yourself with botAdmin.setInstructions and "
-    "botAdmin.setAnswerStyle in run_novogent_action."
+    "Helpovi could not read what you are now. Change yourself with botAdmin.setInstructions and "
+    "botAdmin.setAnswerStyle in run_helpovi_action."
 )
 UNNAMED = (
     "Your instructions are saved, but your name and title could not be. Ask the person to set them on "
-    "your page in Novogent."
+    "your page in Helpovi."
 )
 
 SET_UP_BOT = {

@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { BOT_RIGHTS, claimAsOwner, readAccess, type BotRight } from "@novogent/auth/bot-access";
-import { user } from "@novogent/db/schema/auth";
-import { goal, goalMeasurement, workLink } from "@novogent/db/schema/goals";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { BOT_RIGHTS, claimAsOwner, readAccess, type BotRight } from "@helpovi/auth/bot-access";
+import { user } from "@helpovi/db/schema/auth";
+import { goal, goalMeasurement, workLink } from "@helpovi/db/schema/goals";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";

@@ -1,10 +1,10 @@
-import type { ChatPin } from "@novogent/api/schemas/pins";
-import { dateFormat } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { EmptyState } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { ChatPin } from "@helpovi/api/schemas/pins";
+import { dateFormat } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { EmptyState } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Pin, PinOff } from "lucide-react-native";
 import { View } from "react-native";
 

@@ -1,4 +1,4 @@
-import { keptDraftSchema, type DraftQuote } from "@novogent/api/schemas/drafts";
+import { keptDraftSchema, type DraftQuote } from "@helpovi/api/schemas/drafts";
 
 /** What stands unsent in a message box: the words, and the passages quoted above them. */
 export interface DraftContent {
@@ -18,10 +18,10 @@ export interface DraftStorage {
   removeItem(key: string): void;
 }
 
-const key = (chat: string) => `novogent:draft:${chat}`;
+const key = (chat: string) => `helpovi:draft:${chat}`;
 
 /** What a device knows of a draft in the account: the version it last had, and whether its text is newer. */
-const syncKey = (chat: string) => `novogent:draft:~${chat}`;
+const syncKey = (chat: string) => `helpovi:draft:~${chat}`;
 
 /** Where a group's unsent message is kept, apart from every Bot's and topic's. */
 export const groupDraftKey = (groupId: string) => `group/${groupId}`;

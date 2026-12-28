@@ -4,7 +4,7 @@ export const actions = {
   openNote_other: "The last {{count}} days",
   title: "What {{name}} did",
   intro:
-    "Each tool {{name}} used and when, newest first. Novogent keeps only a short summary, for {{count}} days.",
+    "Each tool {{name}} used and when, newest first. Helpovi keeps only a short summary, for {{count}} days.",
   empty_one: "{{name}} has used no tools in the last day.",
   empty_other: "{{name}} has used no tools in the last {{count}} days.",
   loadFailed: "Can’t load what {{name}} did right now.",

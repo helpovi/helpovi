@@ -2,15 +2,15 @@ import type { CompanySource } from "../company/installations";
 import { requireRoom, roomFor } from "../company/rooms";
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
 import {
   memoryModel as memoryModelTable,
   memoryService as memoryServiceTable,
   memorySpace as memorySpaceTable,
-} from "@novogent/db/schema/memory";
-import { HermesApiError, memoryModel } from "@novogent/hermes";
-import { HONCHO_DIMENSIONS } from "@novogent/installer/honcho";
+} from "@helpovi/db/schema/memory";
+import { HermesApiError, memoryModel } from "@helpovi/hermes";
+import { HONCHO_DIMENSIONS } from "@helpovi/installer/honcho";
 import {
   DEFAULT_RECALL_TOKENS,
   DEFAULT_TEAM_LEARNING,
@@ -25,7 +25,7 @@ import {
   type MemoryFact,
   type MemoryRef,
   type MemoryService,
-} from "@novogent/memory";
+} from "@helpovi/memory";
 import { eventIterator, ORPCError } from "@orpc/server";
 import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
@@ -429,7 +429,7 @@ export const memoryServiceProcedures = {
    * memory Bot, named and described in the person's language by the screen. Returns the Bots that
    * kept their built-in memory because Hermes refused the change.
    */
-  /** Whether Novogent can run memory's Honcho on its own machine, and the setup that runs. */
+  /** Whether Helpovi can run memory's Honcho on its own machine, and the setup that runs. */
   host: superadminProcedure.output(memoryHostSchema).handler(({ context }) => memoryHost(context)),
 
   /**
@@ -591,7 +591,7 @@ export const memoryServiceProcedures = {
 
   /**
    * The embedding models a connected service offers, to pick memory's search model from, with the
-   * one Novogent suggests for it. A service no model catalog describes answers an empty list.
+   * one Helpovi suggests for it. A service no model catalog describes answers an empty list.
    */
   embeddingModels: superadminProcedure
     .input(embeddingModelsInputSchema)

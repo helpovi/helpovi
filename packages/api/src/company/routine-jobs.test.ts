@@ -18,8 +18,8 @@ test("an edit keeps a ready job's mark, and nobody reads the mark", () => {
 });
 
 test("a mark nobody writes is no job", () => {
-  assert.equal(jobOf("[novogent:job:send-all]\nSend."), null);
-  assert.equal(jobOf("Read [novogent:job:look]"), null);
+  assert.equal(jobOf("[helpovi:job:send-all]\nSend."), null);
+  assert.equal(jobOf("Read [helpovi:job:look]"), null);
   assert.equal(withJob(null, "Plain."), "Plain.");
 });
 
@@ -27,6 +27,6 @@ test("the plugin's fence names the marks and the brief as the server writes them
   const fence = await readFile(FENCE, "utf8");
   for (const job of ["look", "mail-answers", "mail-follow-up", "mail-sort"])
     assert.ok(fence.includes(`"${job}"`), job);
-  assert.ok(fence.includes(String.raw`\[novogent:job:`));
-  assert.ok(fence.includes('BRIEF = "Novogent morning brief."'));
+  assert.ok(fence.includes(String.raw`\[helpovi:job:`));
+  assert.ok(fence.includes('BRIEF = "Helpovi morning brief."'));
 });

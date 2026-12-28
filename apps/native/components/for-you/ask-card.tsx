@@ -1,7 +1,7 @@
-import { useAskerOf, type AskKind } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Text } from "@novogent/ui-native/components/text";
-import { useLargeText } from "@novogent/ui-native/large-text";
+import { useAskerOf, type AskKind } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Text } from "@helpovi/ui-native/components/text";
+import { useLargeText } from "@helpovi/ui-native/large-text";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import Animated, { FadeInDown, useReducedMotion } from "react-native-reanimated";

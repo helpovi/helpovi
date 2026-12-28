@@ -9,7 +9,7 @@ import { writeHermesEnv } from "./server-env.ts";
 import { readEnvFile, writeEnvFile, type InstallState } from "./state.ts";
 
 test("the server's Hermes settings are rewritten only when they change", (t) => {
-  const home = mkdtempSync(join(tmpdir(), "novogent-env-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-env-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const layout = layoutOf(home);
   writeEnvFile(layout.env, { PORT: "5731" });

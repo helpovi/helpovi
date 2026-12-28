@@ -1,4 +1,4 @@
-import { useNoteChoices } from "@novogent/core/queries";
+import { useNoteChoices } from "@helpovi/core/queries";
 
 import { usePhonePush } from "@/lib/push";
 import { useKeptPush } from "@/lib/push-store";

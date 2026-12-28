@@ -33,7 +33,7 @@ export const files: Translated = {
   missing: "Wannan foldar ba ta nan yanzu.",
   notGiven:
     "Mai mallaka, ko wanda mai mallaka ya ba izini, ne kaɗai ke buɗe foldar aiki. Abin da Bot ya yi muku yana cikin hirarku da shi.",
-  noFolder: "Wannan Novogent ba shi da foldar aiki, don haka babu fayilolin da za a nuna.",
+  noFolder: "Wannan Helpovi ba shi da foldar aiki, don haka babu fayilolin da za a nuna.",
   folder: "Folda",
   changed: "An canza {{when}}",
   items_one: "Abu ɗaya",
@@ -281,7 +281,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF da gabatarwa",
     intro:
-      "Sai Novogent ya riƙa nuna gabatarwa a manhajar, ya ajiye rahotanni a matsayin fayilolin Word da PDF, kuma Bots su riƙa duba takardunsu kafin su miƙa su.",
+      "Sai Helpovi ya riƙa nuna gabatarwa a manhajar, ya ajiye rahotanni a matsayin fayilolin Word da PDF, kuma Bots su riƙa duba takardunsu kafin su miƙa su.",
     open: "Kafa",
     size: "Wannan zai sauke kusan {{size}} zuwa server kuma yana buƙatar 3 GB da babu komai a can. Ba ya cin kuɗi.",
     small: "Wannan zai sauke ’yan ƙananan manhajoji zuwa server. Ba ya cin kuɗi.",
@@ -304,10 +304,10 @@ export const files: Translated = {
       try: "Tana can, amma gwajin bai ba da takarda ba.",
     },
     byBot:
-      "Gabatarwa da fayilolin PDF na buƙatar LibreOffice, manhaja ta kyauta da Novogent ba zai iya kawowa wannan server da kansa ba. {{main}} na iya duba batun.",
+      "Gabatarwa da fayilolin PDF na buƙatar LibreOffice, manhaja ta kyauta da Helpovi ba zai iya kawowa wannan server da kansa ba. {{main}} na iya duba batun.",
     ask: "Tambayi {{main}}",
     draft:
-      "Girka LibreOffice a wannan server, don Novogent ya iya nuna gabatarwa ya kuma ajiye fayilolin PDF. Sunan manhajar soffice.",
+      "Girka LibreOffice a wannan server, don Helpovi ya iya nuna gabatarwa ya kuma ajiye fayilolin PDF. Sunan manhajar soffice.",
   },
   archive: {
     counting: "Ana ƙirga fayilolin…",
@@ -333,7 +333,7 @@ export const files: Translated = {
       outside: "{{name}} na ƙoƙarin rubutu a wajen foldarsa, don haka ba a buɗe shi ba.",
       locked: "An kulle {{name}} da kalmar sirri. Ku buɗe shi a kwamfutarku ku ɗora fayilolin.",
       broken:
-        "{{name}} ya lalace ko ba zip da Novogent ke iya karantawa ba ne. Ba a ajiye komai ba.",
+        "{{name}} ya lalace ko ba zip da Helpovi ke iya karantawa ba ne. Ba a ajiye komai ba.",
       failed: "An kasa buɗe {{name}}. Ba a ajiye komai ba.",
     },
   },
@@ -460,8 +460,8 @@ export const files: Translated = {
     back: "{{name}}: an koma sigar {{when}}",
     backUnnamed: "An koma sigar {{when}}",
     tooLarge: "ya yi girma, ba za a iya riƙe shi ba, an jera shi kawai",
-    onlyListed: "A {{size}} wannan fayil ɗin ya yi girma, Novogent ba zai iya riƙe kwafinsa ba.",
-    note: "Novogent na riƙe sigogi {{max}} na ƙarshe har kwana {{days}}, ko da bayan an goge fayil ɗin, kuma kwafin ajiya na ɗauke da su. Mutanen wannan hirar ne kaɗai ke iya buɗe su.",
+    onlyListed: "A {{size}} wannan fayil ɗin ya yi girma, Helpovi ba zai iya riƙe kwafinsa ba.",
+    note: "Helpovi na riƙe sigogi {{max}} na ƙarshe har kwana {{days}}, ko da bayan an goge fayil ɗin, kuma kwafin ajiya na ɗauke da su. Mutanen wannan hirar ne kaɗai ke iya buɗe su.",
     others: "An miƙa waɗannan ma",
     othersNote: "Fayiloli masu kusan suna ɗaya da Bot ɗin ya ajiye a wani wuri.",
     use: "Yi amfani da wannan sigar",
@@ -472,11 +472,11 @@ export const files: Translated = {
     forgotten: "An goge sigogin.",
     forgetFailed: "An kasa goge sigogin.",
     missing:
-      "Novogent ba ya riƙe da sigogin wannan fayil ɗin yanzu, ko ba za ku iya buɗe hirarsa ba.",
+      "Helpovi ba ya riƙe da sigogin wannan fayil ɗin yanzu, ko ba za ku iya buɗe hirarsa ba.",
     loadError: "An kasa karanta sigogin wannan fayil ɗin.",
     confirm: {
       title: "A goge sigogin {{name}}?",
-      text: "Za a goge kowace siga da Novogent ya riƙe har abada. Fayil ɗin kansa zai tsaya inda Bot ya ajiye shi. Kwafin ajiya da aka yi a baya na ɗauke da sigogin har yanzu.",
+      text: "Za a goge kowace siga da Helpovi ya riƙe har abada. Fayil ɗin kansa zai tsaya inda Bot ya ajiye shi. Kwafin ajiya da aka yi a baya na ɗauke da sigogin har yanzu.",
       cancel: "Bar su",
       confirm: "Goge sigogi",
     },
@@ -490,7 +490,7 @@ export const files: Translated = {
     },
     space: {
       title: "Sarari don sigogin fayiloli",
-      note: "Novogent na riƙe sigogin fayilolin da Bots ke miƙawa. Ana amfani da: {{used}}. Idan ya cika, tsofaffi za su fara tafiya.",
+      note: "Helpovi na riƙe sigogin fayilolin da Bots ke miƙawa. Ana amfani da: {{used}}. Idan ya cika, tsofaffi za su fara tafiya.",
       nothing: "babu komai",
       failed: "An kasa canza sararin.",
     },

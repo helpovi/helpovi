@@ -1,12 +1,12 @@
-import type { AskFirstState, ChatInfo } from "@novogent/api/schemas/chat";
-import type { ChatPin } from "@novogent/api/schemas/pins";
-import type { OlderMessages, TimelineEntry } from "@novogent/core";
-import { type PanelTab, useAccessStatus } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+import type { AskFirstState, ChatInfo } from "@helpovi/api/schemas/chat";
+import type { ChatPin } from "@helpovi/api/schemas/pins";
+import type { OlderMessages, TimelineEntry } from "@helpovi/core";
+import { type PanelTab, useAccessStatus } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useFocusEffect } from "expo-router";
 import {
   Activity,

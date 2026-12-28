@@ -10,7 +10,7 @@ import {
 import { dirname, join } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 
-import { HERMES_MIN_VERSION, resolveHermesInstall } from "@novogent/hermes/install";
+import { HERMES_MIN_VERSION, resolveHermesInstall } from "@helpovi/hermes/install";
 import { z } from "zod";
 
 import { alive } from "./backup/running";
@@ -35,7 +35,7 @@ import {
   readPackage,
   type Build,
 } from "./steps/app";
-import { installPlugin, reloadNovogentPlugin, stopOwnGateway } from "./steps/hermes";
+import { installPlugin, reloadHelpoviPlugin, stopOwnGateway } from "./steps/hermes";
 import { writeLauncher } from "./steps/node";
 import { servicesFor, type Services } from "./steps/service";
 import { Stop, type Ui } from "./ui";
@@ -222,7 +222,7 @@ async function changeCompanion(
   const refresh = async (build: Build) => {
     activate(layout, installedRoot(layout, build.folder));
     await installPlugin(choice, source, workspace);
-    const reloaded = await reloadNovogentPlugin(layout.hermesHome);
+    const reloaded = await reloadHelpoviPlugin(layout.hermesHome);
     if (reloaded.failed.length) {
       // The control socket is unavailable on Windows. Only an idle, verified home may restart.
       if (!(await probe(peer, build, "--idle")) || !(await stopOwnGateway(choice))?.ok)
@@ -255,7 +255,7 @@ async function changeCompanion(
       const after = await services.status("server", layout);
       if (after.running || after.installed) throw new Stop(t("companion.maintenanceFailed"));
       rmSync(pending, { force: true });
-      const plugin = join(layout.hermesHome, "plugins", "novogent");
+      const plugin = join(layout.hermesHome, "plugins", "helpovi");
       if (lstatSync(plugin, { throwIfNoEntry: false })?.isSymbolicLink()) rmSync(plugin);
       rmSync(connectionFile(layout), { force: true });
       rmSync(layout.current, { force: true });

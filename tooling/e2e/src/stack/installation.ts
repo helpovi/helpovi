@@ -2,7 +2,7 @@ import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * A scratch installation folder for the stack's server (`NOVOGENT_HOME`), as `novogent onboard
+ * A scratch installation folder for the stack's server (`HELPOVI_HOME`), as `helpovi onboard
  * --no-service` leaves one: Settings, Remote access changes its files and nothing else, and with
  * no service the server never restarts itself.
  */
@@ -35,6 +35,6 @@ export function scratchInstallation(folder: string, port: number): string {
     }),
     { mode: 0o600 },
   );
-  writeFileSync(join(folder, "novogent.env"), `PORT=${port}\nHOST=127.0.0.1\n`, { mode: 0o600 });
+  writeFileSync(join(folder, "helpovi.env"), `PORT=${port}\nHOST=127.0.0.1\n`, { mode: 0o600 });
   return folder;
 }

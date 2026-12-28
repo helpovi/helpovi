@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Runs another company's Novogent on this machine for development, beside the one apps/server/.env
+// Runs another company's Helpovi on this machine for development, beside the one apps/server/.env
 // configures, so the apps can be tried against two companies at once (ADR-005). The company gets its
 // own development Hermes home with the Bots ada and bora (setup-hermes.mjs --company), its own
 // database and sign-in secret in .dev/companies/<name>, and its own server and web app at
@@ -80,7 +80,7 @@ const secret = readFileSync(secretFile, "utf8").trim();
 const base = { ...process.env, NODE_ENV: "development" };
 // Only the server gets a Hermes home, and only this company's.
 delete base.HERMES_HOME;
-const databaseUrl = `file:${join(dir, "novogent.db")}`;
+const databaseUrl = `file:${join(dir, "helpovi.db")}`;
 execFileSync(bin("packages/db", "drizzle-kit"), ["push", "--force"], {
   cwd: join(root, "packages/db"),
   env: { ...base, DATABASE_URL: databaseUrl },
@@ -90,7 +90,7 @@ const companyEnv = {
   DATABASE_URL: databaseUrl,
   HERMES_HOME: join(dir, "hermes"),
   HERMES_GATEWAY_LOCK_DIR: join(dir, "locks"),
-  NOVOGENT_WORKSPACE: realpathSync(join(dir, "workspace")),
+  HELPOVI_WORKSPACE: realpathSync(join(dir, "workspace")),
 };
 
 let stopping = false;
@@ -134,7 +134,7 @@ children.push(
     ...base,
     ...companyEnv,
     PORT: String(serverPort),
-    NOVOGENT_HOOK_PORT: String(hookPort),
+    HELPOVI_HOOK_PORT: String(hookPort),
     BETTER_AUTH_SECRET: secret,
     BETTER_AUTH_URL: server,
     CORS_ORIGIN: web,
@@ -155,7 +155,7 @@ children.push(
     {
       ...base,
       VITE_SERVER_URL: server,
-      NOVOGENT_VITE_CACHE: join(root, ".cache", "companies", name),
+      HELPOVI_VITE_CACHE: join(root, ".cache", "companies", name),
       // Vite refuses a host it was not told about; this is its own variable for naming more.
       ...(publicHosts.length > 0
         ? { __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: publicHosts.join(",") }

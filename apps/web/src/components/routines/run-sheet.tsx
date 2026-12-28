@@ -1,6 +1,6 @@
-import type { ListedRun } from "@novogent/api/schemas/routines";
-import { previewPaths } from "@novogent/core";
-import { runAt } from "@novogent/core/queries";
+import type { ListedRun } from "@helpovi/api/schemas/routines";
+import { previewPaths } from "@helpovi/core";
+import { runAt } from "@helpovi/core/queries";
 
 import { Sheet } from "@/components/bot-page/sheet";
 import { PreviewProvider } from "@/components/chat/preview-card";

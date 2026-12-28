@@ -1,12 +1,12 @@
-import { aloneUntil, solePerson } from "@novogent/auth/conversations";
+import { aloneUntil, solePerson } from "@helpovi/auth/conversations";
 import {
   readShared,
   readSharedOne,
   type SharedConversation,
-} from "@novogent/auth/shared-conversations";
-import type { Database } from "@novogent/db";
-import { botBinding } from "@novogent/db/schema/installations";
-import { groups, type HermesHub } from "@novogent/hermes";
+} from "@helpovi/auth/shared-conversations";
+import type { Database } from "@helpovi/db";
+import { botBinding } from "@helpovi/db/schema/installations";
+import { groups, type HermesHub } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { and, inArray, isNull } from "drizzle-orm";
 
@@ -50,7 +50,7 @@ export interface Room {
 
 /**
  * The rooms among `rooms` the caller takes part in, with the record of who else does. A room nobody
- * recorded, which Hermes or an earlier Novogent made, has no record (null) and opens only for
+ * recorded, which Hermes or an earlier Helpovi made, has no record (null) and opens only for
  * somebody who was alone with every Bot in it when it was made.
  */
 export async function openRooms(

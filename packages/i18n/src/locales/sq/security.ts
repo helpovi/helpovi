@@ -44,7 +44,7 @@ export const security: Translated = {
   authenticator: {
     title: "Aplikacioni autentifikues",
     footer:
-      "Pas fjalëkalimit, Novogent kërkon kodin që shfaq një aplikacion në telefonin tënd. Një çelës kalimi nuk do kod.",
+      "Pas fjalëkalimit, Helpovi kërkon kodin që shfaq një aplikacion në telefonin tënd. Një çelës kalimi nuk do kod.",
     on: "Aktiv",
     off: "Joaktiv",
     needsPassword: "Më parë vendos një fjalëkalim. Një çelës kalimi nuk do kod.",
@@ -63,11 +63,11 @@ export const security: Translated = {
     download: "Shkarko",
     share: "Ruaj ose ndaj",
     saved: "I ruajta",
-    fileName: "novogent-kode-rezerve",
-    appTitle: "Shto Novogent në aplikacionin tënd",
+    fileName: "helpovi-kode-rezerve",
+    appTitle: "Shto Helpovi në aplikacionin tënd",
     appBody: "Skanoje këtë me aplikacionin autentifikues, pastaj shkruaj gjashtë shifrat që shfaq.",
     appHere:
-      "Shto Novogent te aplikacioni autentifikues në këtë telefon, pastaj shkruaj gjashtë shifrat që shfaq.",
+      "Shto Helpovi te aplikacioni autentifikues në këtë telefon, pastaj shkruaj gjashtë shifrat që shfaq.",
     openApp: "Hape në aplikacion",
     noApp: "Asnjë aplikacion në këtë telefon nuk e merr çelësin. Kopjoje dhe shtoje me dorë.",
     key: "Ose shkruaj këtë çelës",
@@ -84,17 +84,17 @@ export const security: Translated = {
     scan: "Skanoje këtë kod me telefonin. Vlen një herë, për pesë minuta, dhe telefoni hyn me llogarinë tënde, prandaj mos ia trego askujt tjetër.",
     done: "Hyrja në telefon u krye.",
     unreachable:
-      "Një telefon nuk lidhet dot ende me këtë Novogent, sepse ai përgjigjet vetëm në kompjuterin e vet. Pronari mund ta ndryshojë te Cilësimet > Qasja në distancë.",
+      "Një telefon nuk lidhet dot ende me këtë Helpovi, sepse ai përgjigjet vetëm në kompjuterin e vet. Pronari mund ta ndryshojë te Cilësimet > Qasja në distancë.",
     failed: "Kodi nuk u krijua. Kontrollo lidhjen dhe provo përsëri.",
   },
   devices: {
-    phoneApp: "Aplikacioni Novogent për telefon",
+    phoneApp: "Aplikacioni Helpovi për telefon",
     title: "Pajisjet",
     footer:
       "Kur del nga llogaria në një pajisje, sesioni atje mbyllet. Mund të hysh përsëri prej saj.",
     thisDevice: "Kjo pajisje",
     lastActive: "Përdorur së fundi: {{time}}",
-    desktop: "Aplikacioni Novogent për kompjuter",
+    desktop: "Aplikacioni Helpovi për kompjuter",
     unknown: "Pajisje e panjohur",
     signOut: "Dil",
     signOutOthers: "Dil nga të gjitha pajisjet e tjera",

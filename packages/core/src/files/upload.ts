@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { FolderEntry } from "@novogent/api/schemas/files";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { FolderEntry } from "@helpovi/api/schemas/files";
 
 /** Pauses after a dropped connection, one per attempt in a row; past the last the upload fails. */
 const RETRY_MS = [1_000, 2_000, 4_000, 8_000, 15_000, 15_000, 15_000, 15_000];

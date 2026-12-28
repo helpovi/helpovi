@@ -7,13 +7,13 @@ import { join } from "node:path";
 import { createServer } from "node:tls";
 
 const dir = process.env.TRIAL_DIR;
-if (!dir || !process.env.NOVOGENT_WEB_DIR)
-  throw new Error("TRIAL_DIR and NOVOGENT_WEB_DIR are needed");
+if (!dir || !process.env.HELPOVI_WEB_DIR)
+  throw new Error("TRIAL_DIR and HELPOVI_WEB_DIR are needed");
 const PORT = 8443;
 const LIMIT_MS = 25 * 60_000;
-const origin = `https://novogent.test:${PORT}`;
+const origin = `https://helpovi.test:${PORT}`;
 process.env.TRUSTED_ORIGINS = origin;
-process.env.NOVOGENT_SMOKE_HERMES = "smoke-1";
+process.env.HELPOVI_SMOKE_HERMES = "smoke-1";
 
 // The paths and the workspace are chosen as the modules load, so they load after the settings.
 const { prepareWorkspace } = await import("../src/workspaces.ts");

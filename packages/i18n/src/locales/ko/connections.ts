@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "연결",
   intro: "{{name}} 봇이 쓸 수 있는 연결이에요. 서비스마다 한 번만 로그인하면 돼요.",
   insecure:
-    "대부분의 서비스는 https나 이 컴퓨터에서만 로그인할 수 있어요. 연결하려면 Novogent를 https로 여세요.",
+    "대부분의 서비스는 https나 이 컴퓨터에서만 로그인할 수 있어요. 연결하려면 Helpovi를 https로 여세요.",
   search: "연결 검색",
   noMatch: "“{{query}}” 검색 결과가 없어요.",
   onBot: "{{name}}의 연결",
@@ -36,7 +36,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "{{service}} 여는 중…",
-    signInNote: "로그인은 {{service}} 페이지에서 해요. Novogent는 비밀번호를 볼 수 없어요.",
+    signInNote: "로그인은 {{service}} 페이지에서 해요. Helpovi는 비밀번호를 볼 수 없어요.",
     openNote: "{{service}} 연결은 추가하면 바로 쓸 수 있어요. 로그인할 필요가 없어요.",
     signingIn: "{{service}} 페이지에서 로그인한 뒤 여기로 돌아오세요.",
     openAgain: "로그인 페이지 다시 열기",
@@ -68,7 +68,7 @@ export const connections: Translated = {
     partner:
       "{{app}} 연결은 Hermes를 만든 Nous Research를 거쳐요. 봇이 거기에서 읽거나 바꾸는 내용은 그쪽 서버를 지나가요. 연결은 무료예요.",
     asked:
-      "계정이 연결돼 있는 동안 Novogent는 약 1시간마다, 그리고 이 계정을 쓰는 루틴 직전에 아직 로그인 상태인지 Nous Research에 물어봐요. 메일, 캘린더, 메시지는 읽지 않아요.",
+      "계정이 연결돼 있는 동안 Helpovi는 약 1시간마다, 그리고 이 계정을 쓰는 루틴 직전에 아직 로그인 상태인지 Nous Research에 물어봐요. 메일, 캘린더, 메시지는 읽지 않아요.",
     signInWith: "{{service}} 계정으로 로그인",
     asking: "로그인 페이지를 요청하는 중…",
     waiting:
@@ -161,8 +161,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "이 서비스는 아직 Hermes의 로그인을 허용하지 않아요.",
     insecure:
-      "이 서비스는 보안 주소에서만 로그인할 수 있어요. 연결하려면 Novogent를 https로 여세요.",
-    returnRefused: "이 서비스가 Novogent 주소를 받아들이지 않았어요.",
+      "이 서비스는 보안 주소에서만 로그인할 수 있어요. 연결하려면 Helpovi를 https로 여세요.",
+    returnRefused: "이 서비스가 Helpovi 주소를 받아들이지 않았어요.",
     expired: "로그인 시간이 초과됐어요. 다시 시도해 주세요.",
     rejected: "서비스 페이지에서 로그인이 취소됐어요.",
     failed: "연결하지 못했어요. 잠시 후 다시 시도해 주세요.",
@@ -196,14 +196,14 @@ export const connections: Translated = {
   return: {
     title: "로그인",
     finishing: "로그인을 마무리하는 중…",
-    received: "{{service}}에 로그인했어요. 이 탭을 닫고 Novogent로 돌아가세요.",
-    expired: "이 로그인은 만료됐어요. Novogent로 돌아가서 {{service}} 연결을 다시 시도해 주세요.",
+    received: "{{service}}에 로그인했어요. 이 탭을 닫고 Helpovi로 돌아가세요.",
+    expired: "이 로그인은 만료됐어요. Helpovi로 돌아가서 {{service}} 연결을 다시 시도해 주세요.",
     used: "이미 완료된 로그인이에요. 이 탭을 닫아도 돼요.",
     refused: "다른 사람이 시작한 로그인이에요. 내 계정에서 {{service}} 서비스를 연결하세요.",
-    signedOut: "이 브라우저에서 Novogent에 로그인한 뒤 {{service}} 연결을 다시 시도해 주세요.",
-    failed: "로그인을 마치지 못했어요. Novogent로 돌아가서 다시 시도해 주세요.",
+    signedOut: "이 브라우저에서 Helpovi에 로그인한 뒤 {{service}} 연결을 다시 시도해 주세요.",
+    failed: "로그인을 마치지 못했어요. Helpovi로 돌아가서 다시 시도해 주세요.",
     denied: "{{service}} 페이지에서 로그인이 취소됐어요.",
-    goBack: "Novogent로 돌아가기",
+    goBack: "Helpovi로 돌아가기",
   },
   card: {
     title_other: "{{name}} 봇이 연결 {{count}}개를 추가하려고 해요",

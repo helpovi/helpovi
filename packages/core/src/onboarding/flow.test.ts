@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { SetupState } from "@novogent/api/schemas/setup";
-import { plainLook } from "@novogent/avatar";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { SetupState } from "@helpovi/api/schemas/setup";
+import { plainLook } from "@helpovi/avatar";
 
 import {
   canShow,

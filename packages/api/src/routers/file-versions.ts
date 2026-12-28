@@ -47,7 +47,7 @@ export const fileVersionsRouter = {
     .input(version)
     .output(z.object({ before: z.uuid().nullable() }))
     .errors({
-      /** The Bot works on another computer, where Novogent writes no file. */
+      /** The Bot works on another computer, where Helpovi writes no file. */
       ELSEWHERE: { status: 409 },
       /** Somebody changed the file since the Bot handed it over. */
       CHANGED: { status: 409 },

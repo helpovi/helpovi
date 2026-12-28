@@ -44,7 +44,7 @@ export const security: Translated = {
   authenticator: {
     title: "Aplikacija za potvrdu identiteta",
     footer:
-      "Posle lozinke Novogent traži kôd koji prikazuje aplikacija na telefonu. Za pristupni ključ kôd nije potreban.",
+      "Posle lozinke Helpovi traži kôd koji prikazuje aplikacija na telefonu. Za pristupni ključ kôd nije potreban.",
     on: "Uključeno",
     off: "Isključeno",
     needsPassword: "Prvo postavite lozinku. Za pristupni ključ kôd nije potreban.",
@@ -63,12 +63,12 @@ export const security: Translated = {
     download: "Preuzmi",
     share: "Sačuvaj ili podeli",
     saved: "Sačuvano",
-    fileName: "novogent-rezervni-kodovi",
-    appTitle: "Dodajte Novogent u aplikaciju",
+    fileName: "helpovi-rezervni-kodovi",
+    appTitle: "Dodajte Helpovi u aplikaciju",
     appBody:
       "Skenirajte ovo aplikacijom za potvrdu identiteta, pa unesite šest cifara koje prikazuje.",
     appHere:
-      "Dodajte Novogent u aplikaciju za potvrdu identiteta na ovom telefonu, pa unesite šest cifara koje prikazuje.",
+      "Dodajte Helpovi u aplikaciju za potvrdu identiteta na ovom telefonu, pa unesite šest cifara koje prikazuje.",
     openApp: "Otvori u aplikaciji",
     noApp: "Nijedna aplikacija na ovom telefonu ne prihvata ključ. Kopirajte ga i dodajte ručno.",
     key: "Ili unesite ovaj ključ",
@@ -85,17 +85,17 @@ export const security: Translated = {
     scan: "Skenirajte ovaj kôd telefonom. Važi jednom, pet minuta, i prijavljuje telefon kao vas, zato ga nikome ne pokazujte.",
     done: "Telefon je prijavljen.",
     unreachable:
-      "Telefon još ne može da dopre do ovog Novogenta, jer odgovara samo na svom računaru. Vlasnik to može da promeni u „Podešavanja“, „Daljinski pristup“.",
+      "Telefon još ne može da dopre do ovog Helpovija, jer odgovara samo na svom računaru. Vlasnik to može da promeni u „Podešavanja“, „Daljinski pristup“.",
     failed: "Kôd nije napravljen. Proverite vezu i pokušajte ponovo.",
   },
   devices: {
-    phoneApp: "Aplikacija Novogent za telefon",
+    phoneApp: "Aplikacija Helpovi za telefon",
     title: "Uređaji",
     footer:
       "Kad odjavite uređaj, prijava na njemu prestaje da važi. Na njemu možete ponovo da se prijavite.",
     thisDevice: "Ovaj uređaj",
     lastActive: "Poslednja aktivnost: {{time}}",
-    desktop: "Aplikacija Novogent za računar",
+    desktop: "Aplikacija Helpovi za računar",
     unknown: "Nepoznat uređaj",
     signOut: "Odjavi",
     signOutOthers: "Odjavi sve ostale uređaje",

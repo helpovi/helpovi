@@ -5,11 +5,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test, type TestContext } from "node:test";
 
-import { botBinding, hermesInstallation } from "@novogent/db/schema/installations";
-import { memoryService, memorySpace } from "@novogent/db/schema/memory";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesApiError, HermesHub, type HermesApiRequest } from "@novogent/hermes";
-import { HERMES_MIN_VERSION } from "@novogent/hermes/install";
+import { botBinding, hermesInstallation } from "@helpovi/db/schema/installations";
+import { memoryService, memorySpace } from "@helpovi/db/schema/memory";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesApiError, HermesHub, type HermesApiRequest } from "@helpovi/hermes";
+import { HERMES_MIN_VERSION } from "@helpovi/hermes/install";
 import { call } from "@orpc/server";
 import { eq } from "drizzle-orm";
 
@@ -43,7 +43,7 @@ let jobs: Record<string, unknown>[];
 
 beforeEach(async () => {
   store = createTestDatabase();
-  home = mkdtempSync(join(tmpdir(), "novogent-memory-"));
+  home = mkdtempSync(join(tmpdir(), "helpovi-memory-"));
   hub = new HermesHub({
     install: { home, agentDir: "unused", bin: "unused", version: HERMES_MIN_VERSION },
   });
@@ -246,7 +246,7 @@ test("a conversation from a messaging app saves nothing at a company of one", as
     await assert.rejects(save("own", turn()), /messaging app/);
     await assert.rejects(save("company", turn()), /messaging app/);
   }
-  // A turn nobody asked for in a conversation of Novogent's own keeps to the Bot's memory.
+  // A turn nobody asked for in a conversation of Helpovi's own keeps to the Bot's memory.
   sessions = [{ id: "s1", source: "desktop" }];
   await assert.rejects(save("company", turn()), /does not write company/);
   assert.equal((await save("own", turn())).saved, true);

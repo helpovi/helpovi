@@ -1,17 +1,17 @@
-import type { MessagingOverview } from "@novogent/api/schemas/messaging";
-import type { BotFaceState } from "@novogent/tokens";
-import { channelStatus, countdown, linkSteps, type ChannelSetupsState } from "@novogent/core";
-import { useChannelCheck, useMessagingWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
+import type { MessagingOverview } from "@helpovi/api/schemas/messaging";
+import type { BotFaceState } from "@helpovi/tokens";
+import { channelStatus, countdown, linkSteps, type ChannelSetupsState } from "@helpovi/core";
+import { useChannelCheck, useMessagingWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
 import { useSyncExternalStore, type ReactNode } from "react";
 
 import { BotFace } from "@/components/bot-face";
 
 import { PlatformBadge } from "./glyph";
 
-export { CHANNEL_NAMES, channelIssue } from "@novogent/core";
-export { useMessagingWords, useNow } from "@novogent/core/queries";
+export { CHANNEL_NAMES, channelIssue } from "@helpovi/core";
+export { useMessagingWords, useNow } from "@helpovi/core/queries";
 
 /** The Bot a setup screen is about. */
 export interface ScreenBot {

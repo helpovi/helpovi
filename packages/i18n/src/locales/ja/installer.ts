@@ -7,7 +7,7 @@ export const installer: Translated = {
     cancelled:
       "停止しました。完了した手順はそのまま残ります。続けるには、もう一度コマンドを実行してください。",
     needsAnswer:
-      "「{{question}}」への回答がありません。コマンドをターミナルで実行するか、回答をオプションで指定してください（novogent help）。",
+      "「{{question}}」への回答がありません。コマンドをターミナルで実行するか、回答をオプションで指定してください（helpovi help）。",
   },
   companion: {
     title: "既存のワークスペースにHermesを接続",
@@ -39,7 +39,7 @@ export const installer: Translated = {
     foreign: "この名前は別のワークスペースで使われています。新しい名前を選んでください。",
     busy: "このHermesはペアリング中かメンテナンス中です。終わるまでお待ちください。",
     protected:
-      "このフォルダには別のHermesも入っています。データを残したままNovogentを削除してください。",
+      "このフォルダには別のHermesも入っています。データを残したままHelpoviを削除してください。",
     options:
       "この接続のメンテナンスでは、Hermesのアップデートもデータの削除も必要ありません。--hermesと--purgeを外してください。",
     missing:
@@ -51,7 +51,7 @@ export const installer: Translated = {
     older:
       "このパッケージは、インストール済みのバージョンより古いものです。前のバージョンに戻すには、同じ名前を指定してrollbackを実行してください。",
     affected: "この変更は{{name}}の{{bots}}に影響します。",
-    maintained: "{{name}}がNovogent {{version}}でワークスペースに再接続しました。",
+    maintained: "{{name}}がHelpovi {{version}}でワークスペースに再接続しました。",
     removed:
       "接続用のサービスとインストール済みのバージョンを削除しました。Hermesホーム、ペアリング、ワークスペースはそのまま残っています。",
     maintenanceFailed:
@@ -68,10 +68,10 @@ export const installer: Translated = {
   },
   help: {
     companion: "別のHermesを既存のワークスペースに接続",
-    usage: "使い方: novogent <command> [オプション]",
-    onboard: "このコンピューターにNovogentをインストール、またはインストールをやり直す",
+    usage: "使い方: helpovi <command> [オプション]",
+    onboard: "このコンピューターにHelpoviをインストール、またはインストールをやり直す",
     doctor: "このコンピューター、Hermes、インストール状態を確認（何も変更しません）",
-    repair: "Hermesを探し直し、Novogentが接続できない原因を修復",
+    repair: "Hermesを探し直し、Helpoviが接続できない原因を修復",
     status: "インストール状態と、応答があるかどうかを表示",
     control: "サーバー（とトンネル）を起動、停止、再起動",
     logs: "サーバーの出力を表示。-fで表示を続け、--tunnelでトンネルの出力を表示",
@@ -80,17 +80,17 @@ export const installer: Translated = {
     updateCheck:
       "データのコピーでアップデートを試し、何が行われるかを表示（実行中のバージョンは変更しません）",
     rollback: "1つ前にインストールしたバージョンに戻す",
-    connect: "Novogentへのアクセス方法を変更",
+    connect: "Helpoviへのアクセス方法を変更",
     quick: "Cloudflareのアカウントなしで一時的な公開アドレスを開く（Ctrl+Cで終了）",
     serve: "このターミナルでサーバーを実行（サービスが使うコマンド）",
     uninstall: "サービスとインストール済みのバージョンを削除。--purgeでデータも削除",
     backup: "スケジュールされたバックアップと同じ内容で、全体を今すぐバックアップ",
     restore: "現在のデータをバックアップの内容に置き換える（復旧キーの入力が必要）",
     options: "オプション:",
-    home: "インストール先のフォルダ（デフォルトは~/.novogent）",
+    home: "インストール先のフォルダ（デフォルトは~/.helpovi）",
     lang: "表示する言語",
     yes: "質問せず、すべてデフォルトの回答で進める",
-    access: "Novogentへのアクセス方法を質問なしで指定",
+    access: "Helpoviへのアクセス方法を質問なしで指定",
     memory: "メモリ用のHonchoをDockerに用意するかどうかを質問なしで指定",
   },
   system: {
@@ -101,10 +101,10 @@ export const installer: Translated = {
       "このコンピューターのRAMは2GB未満です。ボットの動作が遅くなったり、止まったりすることがあります。",
     lowDisk: "ディスクの空き容量が5GB未満です。",
     inContainer:
-      "コンテナの中で実行しているようです。コンテナでは、Novogentのイメージ（deploy/docker）を使うほうが簡単です。",
+      "コンテナの中で実行しているようです。コンテナでは、Helpoviのイメージ（deploy/docker）を使うほうが簡単です。",
   },
   node: {
-    looking: "Novogentのサーバーを動かすNodeを検索中",
+    looking: "Helpoviのサーバーを動かすNodeを検索中",
     hermes: "Hermesに含まれるNode {{version}}",
     system: "このコンピューターのNode {{version}}（{{path}}）",
     installing: "HermesにNodeのインストールを依頼中",
@@ -118,18 +118,18 @@ export const installer: Translated = {
     disk: "ディスク: {{free}}GBの空き",
     service: "バックグラウンドサービス: {{manager}}",
     serviceNone:
-      "バックグラウンドサービスを管理する仕組みがありません。Novogentはターミナルを開いている間だけ動きます",
+      "バックグラウンドサービスを管理する仕組みがありません。Helpoviはターミナルを開いている間だけ動きます",
     linger:
-      "{{user}}のサービスは、ログアウトすると停止します。Novogentを動かし続けるには、次のコマンドを1回実行してください: sudo loginctl enable-linger {{user}}",
+      "{{user}}のサービスは、ログアウトすると停止します。Helpoviを動かし続けるには、次のコマンドを1回実行してください: sudo loginctl enable-linger {{user}}",
     container: "コンテナの中で実行中",
     root: "rootで実行中です。ボットには通常のユーザーアカウントのほうが安全です。",
     tools: "見つかったもの: {{tools}}",
     hermesNone: "このコンピューターにHermesはありません",
     hermesWsl:
-      "このコンピューターのLinux（WSL）にHermesがインストールされています: {{path}}。NovogentにはWindows上のHermesが必要です。エージェントを移すには、Linuxでhermes backupを実行し、WindowsにHermesをインストールしてから、作成されたファイルを使ってhermes importを実行してください。",
+      "このコンピューターのLinux（WSL）にHermesがインストールされています: {{path}}。HelpoviにはWindows上のHermesが必要です。エージェントを移すには、Linuxでhermes backupを実行し、WindowsにHermesをインストールしてから、作成されたファイルを使ってhermes importを実行してください。",
     hermesBroken: "起動できません: {{error}}",
     hermesMethod: "{{method}}で{{dir}}にインストール済み",
-    hermesOld: "Novogentが対応する最も古いHermes {{min}}より前のバージョンです",
+    hermesOld: "Helpoviが対応する最も古いHermes {{min}}より前のバージョンです",
     hermesNoClient:
       "このHermesにはNode用のゲートウェイクライアントがありません。アップデートしてください",
     hermesDesktop: "Hermesのデスクトップアプリがインストールされています: {{path}}",
@@ -141,9 +141,9 @@ export const installer: Translated = {
     homeNoModel: "モデルはまだ選ばれていません",
     homeGatewayUp: "ゲートウェイは動作中（v{{version}}）",
     homeGatewayDown: "ゲートウェイは停止中",
-    homePluginOn: "Novogentのプラグインはオン（{{target}}）",
-    homePluginOff: "Novogentのプラグインはリンク済みですがオフです（{{target}}）",
-    homeBotMode: "Novogentのボットがすでに入っています",
+    homePluginOn: "Helpoviのプラグインはオン（{{target}}）",
+    homePluginOff: "Helpoviのプラグインはリンク済みですがオフです（{{target}}）",
+    homeBotMode: "Helpoviのボットがすでに入っています",
   },
   hermes: {
     title: "Hermes",
@@ -160,35 +160,35 @@ export const installer: Translated = {
     folderEmpty:
       "このフォルダにHermesはありません。Hermesのconfig.yamlがあるフォルダを選んでください。",
     folderTaken:
-      "このフォルダは、このコンピューターにインストールされたNovogentのものです。別のフォルダを選んでください。",
+      "このフォルダは、このコンピューターにインストールされたHelpoviのものです。別のフォルダを選んでください。",
     folderNoProgram:
       "このフォルダにはHermesのエージェントはありますが、実行するプログラムがありません。別のフォルダを選んでください。このエージェントを残すには、いったんキャンセルして最初からやり直し、新しいHermesをインストールして、ボットの保存先を聞かれたらこのフォルダを指定してください。",
     stop: "ここで停止",
     stopHint: "自分でHermesをインストールしてから、もう一度実行",
     missingQuestion:
-      "このコンピューターには、Novogentで使えるHermesがありません。今すぐインストールしますか？",
+      "このコンピューターには、Helpoviで使えるHermesがありません。今すぐインストールしますか？",
     namedBroken:
-      "Novogent用に選んだHermesを起動できません（{{bin}}: {{problem}}）。何も変更していません。このHermesを修復するか別のものを選んで、もう一度実行してください。",
+      "Helpovi用に選んだHermesを起動できません（{{bin}}: {{problem}}）。何も変更していません。このHermesを修復するか別のものを選んで、もう一度実行してください。",
     namedNoClient:
-      "Novogent用に選んだHermes（{{bin}}）には、Novogentが使うゲートウェイクライアントがありません。何も変更していません。このHermesをアップデートするか別のものを選んで、もう一度実行してください。",
+      "Helpovi用に選んだHermes（{{bin}}）には、Helpoviが使うゲートウェイクライアントがありません。何も変更していません。このHermesをアップデートするか別のものを選んで、もう一度実行してください。",
     stopped:
-      "停止しました。Hermesをインストールしてから（{{url}}）、もう一度novogent onboardを実行してください。",
+      "停止しました。Hermesをインストールしてから（{{url}}）、もう一度helpovi onboardを実行してください。",
     stopped_app:
-      "停止しました。Hermesをインストールしてから（{{url}}）、もう一度このコンピューターにNovogentをインストールしてください。",
+      "停止しました。Hermesをインストールしてから（{{url}}）、もう一度このコンピューターにHelpoviをインストールしてください。",
     updating: "Hermesの更新機能でアップデート中",
     updateFailed: "Hermesのアップデートがコード{{code}}で終了しました。",
     installing: "Hermesのインストーラーを実行中（{{url}}）",
     installFailed: "Hermesのインストーラーがコード{{code}}で終了しました。",
     installerChanged:
-      "ダウンロードしたHermesのインストーラーがNovogentの想定と異なります（{{url}}）。何も実行していません。",
+      "ダウンロードしたHermesのインストーラーがHelpoviの想定と異なります（{{url}}）。何も実行していません。",
     installerUnreachable:
       "Hermesのインストーラーをダウンロードできませんでした（{{url}}）。何も実行していません。このコンピューターのインターネット接続を確認してください。",
     retry: "再試行",
     installed: "Hermesをインストールしました",
     notSettled:
-      "インストールとアップデートをしても、Novogentで使えるHermesがありません。novogent doctorで確認してください。",
+      "インストールとアップデートをしても、Helpoviで使えるHermesがありません。helpovi doctorで確認してください。",
     notSettled_app:
-      "インストールとアップデートをしても、Novogentで使えるHermesがありません。メニューの「このコンピューターのNovogent」にある「このコンピューターを確認」を開いてください。",
+      "インストールとアップデートをしても、Helpoviで使えるHermesがありません。メニューの「このコンピューターのHelpovi」にある「このコンピューターを確認」を開いてください。",
     preparing: "ワークスペースのHermesを準備中",
     prepared: "Hermesの準備完了",
   },
@@ -202,7 +202,7 @@ export const installer: Translated = {
     existingNew: "{{path}}（新しく作成）",
     folder: "別のフォルダのHermes内",
     sharedGateway:
-      "今使っているHermesのゲートウェイが動作中です。Novogentも同じゲートウェイを使います。",
+      "今使っているHermesのゲートウェイが動作中です。Helpoviも同じゲートウェイを使います。",
   },
   workspace: {
     question: "ボットのファイルとプロジェクトを置くフォルダ",
@@ -212,18 +212,18 @@ export const installer: Translated = {
   },
   port: {
     invalid: "{{port}}はポート番号ではありません（1〜65535）。",
-    moved: "ポート{{from}}は使用中のため、Novogentは{{to}}を使います。",
+    moved: "ポート{{from}}は使用中のため、Helpoviは{{to}}を使います。",
     busy: "ポート{{port}}は別のプログラムが使用中です。",
   },
   access: {
-    question: "Novogentにどうやってアクセスしますか？",
+    question: "Helpoviにどうやってアクセスしますか？",
     addressUsed: "このアドレスは別のワークスペースで使われています。別のホスト名を選んでください。",
-    invalidHostname: "novogent.example.comのように、https://を付けずに入力してください。",
+    invalidHostname: "helpovi.example.comのように、https://を付けずに入力してください。",
     local: {
       label: "このコンピューターのみ",
-      hint: "http://localhost。ほかの場所からのアクセスは、設定 > リモートアクセス かnovogent connectでいつでも追加できます",
+      hint: "http://localhost。ほかの場所からのアクセスは、設定 > リモートアクセス かhelpovi connectでいつでも追加できます",
       hint_app:
-        "http://localhost。ほかの場所からのアクセスは、メニューの「このコンピューターのNovogent」でいつでも追加できます",
+        "http://localhost。ほかの場所からのアクセスは、メニューの「このコンピューターのHelpovi」でいつでも追加できます",
     },
     lan: {
       label: "ローカルネットワーク",
@@ -239,7 +239,7 @@ export const installer: Translated = {
       downloading: "cloudflaredをダウンロード中",
       downloaded: "cloudflaredをダウンロードしました",
       needsLogin:
-        "Cloudflareへのログインにはブラウザが必要です。ターミナルでnovogent connectを実行するか、トークンを使う方法（cloudflare-token）を選んでください。",
+        "Cloudflareへのログインにはブラウザが必要です。ターミナルでhelpovi connectを実行するか、トークンを使う方法（cloudflare-token）を選んでください。",
       loginNote:
         "ブラウザでCloudflareのページが開きます。ログインしてドメインを選び、承認してください。ブラウザが開かないときは、cloudflaredが表示するリンクを開いてください。",
       loginFailed: "Cloudflareへのログインが完了しませんでした。",
@@ -275,22 +275,22 @@ export const installer: Translated = {
       label: "独自ドメインとリバースプロキシ",
       hint: "このコンピューターの手前に置いたCaddy、nginx、Traefikなどのプロキシ",
       url: "アクセス用のアドレス",
-      invalid: "https://novogent.example.comのように、アドレス全体を入力してください。",
+      invalid: "https://helpovi.example.comのように、アドレス全体を入力してください。",
       remote:
-        "プロキシは別のコンピューターで動いていますか？その場合、Novogentはこのコンピューターの中だけでなく、ネットワークからの接続も受け付けます。",
+        "プロキシは別のコンピューターで動いていますか？その場合、Helpoviはこのコンピューターの中だけでなく、ネットワークからの接続も受け付けます。",
       snippet: "プロキシの設定（{{folder}}にも保存しました）",
     },
   },
   app: {
-    installing: "Novogentをインストール中",
-    installed: "Novogent {{folder}}をインストールしました",
+    installing: "Helpoviをインストール中",
+    installed: "Helpovi {{folder}}をインストールしました",
   },
   plugin: {
-    enabling: "NovogentのHermesプラグインをオンにしています",
+    enabling: "HelpoviのHermesプラグインをオンにしています",
     enabled: "プラグインはオンです",
     keptFolder: "プラグインのフォルダはそのまま残しました",
     keptFolderNote:
-      "Hermesに別のplugins/novogentフォルダがすでにあるため、そのまま残しました。このバージョンのプラグインを使うには、フォルダを削除してもう一度実行してください。",
+      "Hermesに別のplugins/helpoviフォルダがすでにあるため、そのまま残しました。このバージョンのプラグインを使うには、フォルダを削除してもう一度実行してください。",
     reloading: "新しいプラグインをHermesに読み込み中",
     reloaded_other: "{{count}}体のボットで新しいプラグインが動いています",
     noGateway: "Hermesのゲートウェイは停止中です。新しいプラグインは次の起動時に読み込まれます",
@@ -304,60 +304,60 @@ export const installer: Translated = {
     installing: "Hermesのゲートウェイをサービスとしてセットアップ中",
     installed: "Hermesのゲートウェイサービスの準備完了",
     failed:
-      "Hermesのゲートウェイサービスをセットアップできませんでした。必要なときにNovogentのサーバーがゲートウェイを起動します",
-    stopping: "Novogentのボットが使うHermesのゲートウェイを停止中",
+      "Hermesのゲートウェイサービスをセットアップできませんでした。必要なときにHelpoviのサーバーがゲートウェイを起動します",
+    stopping: "Helpoviのボットが使うHermesのゲートウェイを停止中",
     stopped: "Hermesのゲートウェイを停止しました",
     notStopped: "Hermesのゲートウェイが停止しませんでした。終了するまでボットは動き続けます",
-    checking: "NovogentからHermesへの接続を確認中",
-    reachable: "NovogentからHermesに接続できます",
-    unreachable: "NovogentからHermesに接続できません",
+    checking: "HelpoviからHermesへの接続を確認中",
+    reachable: "HelpoviからHermesに接続できます",
+    unreachable: "HelpoviからHermesに接続できません",
     reasonTitle: "Hermesからのメッセージ",
     repairLater:
-      "NovogentがHermesに接続できるまで、ボットは返信できません。上の原因を解決したら、novogent repairで接続を確認して修復できます。",
+      "HelpoviがHermesに接続できるまで、ボットは返信できません。上の原因を解決したら、helpovi repairで接続を確認して修復できます。",
     repairLater_app:
-      "NovogentがHermesに接続できるまで、ボットは返信できません。上の原因を解決したら、メニューの「このコンピューターのNovogent」にある「Hermesとの接続を修復」で確認と修復ができます。",
+      "HelpoviがHermesに接続できるまで、ボットは返信できません。上の原因を解決したら、メニューの「このコンピューターのHelpovi」にある「Hermesとの接続を修復」で確認と修復ができます。",
   },
   service: {
     installing: "バックグラウンドサービスをセットアップ中",
     installed: "サービスの準備完了（{{manager}}）",
-    starting: "Novogentを起動中",
-    started: "Novogentを起動しました",
+    starting: "Helpoviを起動中",
+    started: "Helpoviを起動しました",
     unavailable:
-      "このコンピューターにはバックグラウンドサービスを管理する仕組みがありません。Novogentは手動で起動してください。",
+      "このコンピューターにはバックグラウンドサービスを管理する仕組みがありません。Helpoviは手動で起動してください。",
     linger:
-      "{{user}}のサービスは、ログアウトすると停止します。Novogentを動かし続けるには、次のコマンドを1回実行してください: sudo loginctl enable-linger {{user}}",
-    lingerOn: "ログアウトしてもNovogentは動き続けます",
-    runYourself: "Novogentを起動するコマンド",
+      "{{user}}のサービスは、ログアウトすると停止します。Helpoviを動かし続けるには、次のコマンドを1回実行してください: sudo loginctl enable-linger {{user}}",
+    lingerOn: "ログアウトしてもHelpoviは動き続けます",
+    runYourself: "Helpoviを起動するコマンド",
   },
   health: {
     waiting: "サーバーの応答を待っています",
     up: "サーバーが応答しました（v{{version}}）",
     timeout: "サーバーが90秒以内に応答しませんでした",
-    failed: "Novogentが起動しませんでした。",
+    failed: "Helpoviが起動しませんでした。",
     logsTitle: "原因を確認するコマンド",
   },
   done: {
-    title: "Novogentの準備ができました",
+    title: "Helpoviの準備ができました",
     open: "{{url}}を開く",
     addresses: "次のアドレスでも開けます:",
     ownerLink:
       "次のリンクで、ワークスペースのオーナーのアカウントを作成してください。セットアップコードはリンクに含まれています:",
     ownerCode: "アドレスを自分で入力する場合のセットアップコード: {{code}}",
     model: "続いて、アプリでモデルのアカウントを追加すると、最初のボットとチャットを始められます。",
-    connectLater: "スマートフォンやほかの場所からアクセスするには: novogent connect",
+    connectLater: "スマートフォンやほかの場所からアクセスするには: helpovi connect",
     outro: "完了しました。",
   },
   onboard: {
-    title: "Novogent {{version}}",
+    title: "Helpovi {{version}}",
     again:
-      "{{home}}にはNovogent {{version}}がすでにインストールされています。ワークスペースのデータは残り、選んだ項目だけが変わります。",
+      "{{home}}にはHelpovi {{version}}がすでにインストールされています。ワークスペースのデータは残り、選んだ項目だけが変わります。",
     applying: "インストール中",
     stopped: "インストールを停止しました。",
   },
   doctor: {
-    title: "Novogentの確認",
-    noInstall: "{{home}}にはまだNovogentがインストールされていません（novogent onboard）。",
-    noInstall_app: "{{home}}にはまだNovogentがインストールされていません。",
+    title: "Helpoviの確認",
+    noInstall: "{{home}}にはまだHelpoviがインストールされていません（helpovi onboard）。",
+    noInstall_app: "{{home}}にはまだHelpoviがインストールされていません。",
     done: "確認が終わりました。何も変更していません。",
   },
   status: {
@@ -387,17 +387,17 @@ export const installer: Translated = {
     },
   },
   manage: {
-    notInstalled: "{{home}}にNovogentはインストールされていません（novogent onboard）。",
-    notInstalled_app: "{{home}}にNovogentはインストールされていません。",
-    noService: "バックグラウンドサービスがありません。novogent serveで実行してください。",
+    notInstalled: "{{home}}にHelpoviはインストールされていません（helpovi onboard）。",
+    notInstalled_app: "{{home}}にHelpoviはインストールされていません。",
+    noService: "バックグラウンドサービスがありません。helpovi serveで実行してください。",
     noService_app:
-      "このNovogentはバックグラウンドサービスなしで動いているため、アプリから起動や停止ができません。",
+      "このHelpoviはバックグラウンドサービスなしで動いているため、アプリから起動や停止ができません。",
     started: "起動しました",
     stopped: "停止しました",
     restarted: "再起動しました",
-    restartYourself: "新しいバージョンを使うには、実行中のnovogent serveを再起動してください。",
+    restartYourself: "新しいバージョンを使うには、実行中のhelpovi serveを再起動してください。",
     restartYourself_app:
-      "新しいバージョンを使うには、Novogentを実行している場所で再起動してください。",
+      "新しいバージョンを使うには、Helpoviを実行している場所で再起動してください。",
   },
   memory: {
     ask: "このコンピューターにメモリをセットアップしますか？メモリ用のサービスHonchoを今Dockerにダウンロードし、アプリでメモリのモデルを選ぶと起動します。",
@@ -406,7 +406,7 @@ export const installer: Translated = {
     turnOn:
       "メモリをオンにするには、アプリの 設定 > メモリ でメモリのモデルを選び、「メモリをセットアップ」を押してください。",
     elsewhere:
-      "メモリはHonchoで動きます。Novogentが自動でセットアップできるのは、LinuxとmacOSです。このコンピューターでは、自分で動かしているHonchoをアプリの 設定 > メモリ で接続してください。",
+      "メモリはHonchoで動きます。Helpoviが自動でセットアップできるのは、LinuxとmacOSです。このコンピューターでは、自分で動かしているHonchoをアプリの 設定 > メモリ で接続してください。",
     docker: {
       missing:
         "メモリはDocker上のHonchoで動きますが、このコンピューターにはDockerがありません。DockerとComposeをインストールしてから、アプリの 設定 > メモリ でメモリをセットアップしてください。",
@@ -417,7 +417,7 @@ export const installer: Translated = {
     },
     problems: {
       unsupported:
-        "Novogentがメモリ用のHonchoを自動でセットアップできるのは、LinuxとmacOSだけです。",
+        "Helpoviがメモリ用のHonchoを自動でセットアップできるのは、LinuxとmacOSだけです。",
       noDocker: "DockerとComposeがありません。",
       dockerStopped: "Dockerが起動していません。",
       dockerDenied: "このユーザーにはDockerを使う権限がありません。",
@@ -436,35 +436,35 @@ export const installer: Translated = {
       "メモリ用のHonchoは以前のバージョンのまま動いています。Dockerが起動しているか確認して、もう一度アップデートしてください。",
   },
   update: {
-    title: "Novogentをアップデート中",
+    title: "Helpoviをアップデート中",
     done: "アップデートしました。",
-    same: "Novogent {{version}}は、すでにこのビルドで動いています。",
+    same: "Helpovi {{version}}は、すでにこのビルドで動いています。",
     older:
-      "このパッケージのバージョンは{{version}}で、インストール済みの{{installed}}より古いものです。前のバージョンに戻すには、novogent rollbackを使ってください。",
+      "このパッケージのバージョンは{{version}}で、インストール済みの{{installed}}より古いものです。前のバージョンに戻すには、helpovi rollbackを使ってください。",
     older_app:
-      "このアプリに含まれるバージョンは{{version}}で、インストール済みの{{installed}}より古いものです。前のバージョンに戻すには、メニューの「このコンピューターのNovogent」にある「前のバージョンに戻す」を使ってください。",
+      "このアプリに含まれるバージョンは{{version}}で、インストール済みの{{installed}}より古いものです。前のバージョンに戻すには、メニューの「このコンピューターのHelpovi」にある「前のバージョンに戻す」を使ってください。",
     busy: "バックアップか復元の実行中です。終わってからアップデートしてください。",
-    checkTitle: "Novogent {{version}}へのアップデートを確認中",
+    checkTitle: "Helpovi {{version}}へのアップデートを確認中",
     checkInstalled: "新しいバージョンのパッケージをインストールできます",
     checkBefore: "アップデートの前に",
     checkOneWay:
-      "このアップデートではボットに新しいIDが付きます。成功したあとは、novogent rollbackでも元に戻せません。先にこのコンピューターのディスクのコピーを取ってください。",
+      "このアップデートではボットに新しいIDが付きます。成功したあとは、helpovi rollbackでも元に戻せません。先にこのコンピューターのディスクのコピーを取ってください。",
     checkHermes: "Hermesも最新バージョンになります。これは元に戻せません。",
     checkUntried:
       "新しいバージョンが起動するかどうかは、この確認では試せません。起動しなければ、自動で現在のバージョンに戻ります。",
     checkDone:
-      "データのコピーでは、アップデートに問題はありませんでした。何も変更しておらず、Novogent {{version}}は動作を続けています。インストールするには、novogent updateを実行してください。",
+      "データのコピーでは、アップデートに問題はありませんでした。何も変更しておらず、Helpovi {{version}}は動作を続けています。インストールするには、helpovi updateを実行してください。",
     checkFailed:
-      "アップデートはここで止まります。何も変更しておらず、Novogent {{version}}は動作を続けています。",
+      "アップデートはここで止まります。何も変更しておらず、Helpovi {{version}}は動作を続けています。",
     diskFilled:
       "メモリのデータベースを保存している間に、ディスクの空き容量がなくなりました。空き容量を増やしてから、もう一度アップデートしてください。",
     noRoom: "アップデートにはこのディスクに{{needed}}の空き容量が必要ですが、残りは{{free}}です。",
     hermesNeeded:
       "このバージョンにはHermes {{min}}以降が必要です。今は{{version}}なので、新しいバージョンをデータのコピーで試したあとに、Hermesをアップデートします。",
     hermesOld:
-      "Hermesは{{version}}のままですが、このバージョンのNovogentには{{min}}以降が必要です。Novogentは変更していません。Hermesをアップデートしてから、もう一度Novogentをアップデートしてください。",
+      "Hermesは{{version}}のままですが、このバージョンのHelpoviには{{min}}以降が必要です。Helpoviは変更していません。Hermesをアップデートしてから、もう一度Helpoviをアップデートしてください。",
     hermesUntested:
-      "このバージョンのNovogentは、Hermes {{version}}ではまだテストされていません。テスト済みの最新バージョンは{{tested}}です。影響を受ける機能があるかどうかは、設定 > サーバー で確認できます。",
+      "このバージョンのHelpoviは、Hermes {{version}}ではまだテストされていません。テスト済みの最新バージョンは{{tested}}です。影響を受ける機能があるかどうかは、設定 > サーバー で確認できます。",
     stopping: "サーバーを停止中",
     stopped: "サーバーを停止しました",
     saving: "現在のデータベースを保存中",
@@ -497,7 +497,7 @@ export const installer: Translated = {
         "ボット{{subject}}の操作の記録が別のボットの履歴にあるため、そのボットのものかもしれません。",
       folder:
         "{{subject}}はリンクです。フォルダそのものを置いてから、もう一度アップデートしてください。",
-      database: "このデータベースは、公開版のNovogentが作成したものではありません（{{subject}}）。",
+      database: "このデータベースは、公開版のHelpoviが作成したものではありません（{{subject}}）。",
       record: "このデータを読み込めませんでした: {{subject}}。",
       changed: "アップデート中に{{subject}}が変更されました。もう一度アップデートしてください。",
     },
@@ -508,45 +508,45 @@ export const installer: Translated = {
       "設定した人がわからないルーティンとカードが{{count}}件あり、今は読み取りしかできません。自分の権限で実行させるには、それぞれを開いて保存してください。",
     trialFailed: "新しいバージョンのデータベース変更をコピーに適用できませんでした",
     stoppedBy: "アップデートが止まった原因",
-    unchanged: "何も変更していません。Novogent {{version}}が、データもそのままで再び動いています。",
+    unchanged: "何も変更していません。Helpovi {{version}}が、データもそのままで再び動いています。",
     stillDown:
-      "何も変更していませんが、Novogent {{version}}を起動し直しても応答がありませんでした。原因はnovogent logsで確認できます。",
+      "何も変更していませんが、Helpovi {{version}}を起動し直しても応答がありませんでした。原因はhelpovi logsで確認できます。",
     stillDown_app:
-      "何も変更していませんが、Novogent {{version}}を起動し直しても応答がありませんでした。原因は、メニューの「このコンピューターのNovogent」にある「サーバーの出力」で確認できます。",
-    waiting: "Novogent {{version}}の応答を待っています",
-    noAnswer: "Novogent {{version}}が応答しませんでした",
-    didNotStart: "Novogent {{version}}が起動しませんでした。",
+      "何も変更していませんが、Helpovi {{version}}を起動し直しても応答がありませんでした。原因は、メニューの「このコンピューターのHelpovi」にある「サーバーの出力」で確認できます。",
+    waiting: "Helpovi {{version}}の応答を待っています",
+    noAnswer: "Helpovi {{version}}が応答しませんでした",
+    didNotStart: "Helpovi {{version}}が起動しませんでした。",
     serverOutput: "サーバーの最後の出力:",
     reverting: "データベースをアップデート前の状態にして、{{version}}に戻しています",
     reverted:
-      "Novogent {{version}}が、アップデート前のデータで再び動いています。アップデートは適用していません。",
+      "Helpovi {{version}}が、アップデート前のデータで再び動いています。アップデートは適用していません。",
     revertFailed:
-      "Novogent {{version}}も起動しませんでした。アップデート前のデータベースは{{file}}にあります。原因はnovogent logsで確認できます。",
+      "Helpovi {{version}}も起動しませんでした。アップデート前のデータベースは{{file}}にあります。原因はhelpovi logsで確認できます。",
     revertFailed_app:
-      "Novogent {{version}}も起動しませんでした。アップデート前のデータベースは{{file}}にあります。原因は、メニューの「このコンピューターのNovogent」にある「サーバーの出力」で確認できます。",
-    cannotRevert: "戻せる前のバージョンがありません。原因はnovogent logsで確認できます。",
+      "Helpovi {{version}}も起動しませんでした。アップデート前のデータベースは{{file}}にあります。原因は、メニューの「このコンピューターのHelpovi」にある「サーバーの出力」で確認できます。",
+    cannotRevert: "戻せる前のバージョンがありません。原因はhelpovi logsで確認できます。",
     cannotRevert_app:
-      "戻せる前のバージョンがありません。原因は、メニューの「このコンピューターのNovogent」にある「サーバーの出力」で確認できます。",
+      "戻せる前のバージョンがありません。原因は、メニューの「このコンピューターのHelpovi」にある「サーバーの出力」で確認できます。",
   },
   connect: {
-    title: "Novogentへのアクセス方法",
+    title: "Helpoviへのアクセス方法",
     address: "新しいアドレス",
-    done: "Novogentには{{url}}でアクセスできます。",
+    done: "Helpoviには{{url}}でアクセスできます。",
   },
   quick: {
     starting: "一時的なアドレスを準備中",
     ready: "一時的なアドレス（Ctrl+Cで終了）",
     temporary:
-      "このアドレスを知っている人は誰でもログインページを開けます。アドレスは実行するたびに変わります。固定のアドレスを使うには、novogent connectを実行してください。",
+      "このアドレスを知っている人は誰でもログインページを開けます。アドレスは実行するたびに変わります。固定のアドレスを使うには、helpovi connectを実行してください。",
     closed: "一時的なアドレスを閉じました。",
   },
   backup: {
-    title: "Novogentをバックアップ中",
+    title: "Helpoviをバックアップ中",
     off: "バックアップの復旧キーがまだありません。アプリの 設定 > バックアップ でオンにしてください。キーが表示されるのは1回だけです。",
     steps: {
       hermes:
         "Hermesをバックアップ中: すべてのボットと、その会話、メモリ、スキル、ルーティン、ログイン情報",
-      database: "Novogentのデータベースと機密情報をバックアップ中",
+      database: "Helpoviのデータベースと機密情報をバックアップ中",
       memory: "メモリのデータベースをバックアップ中",
       archive: "作業フォルダも含めて、バックアップを復旧キーで暗号化中",
       folder: "バックアップ用のフォルダにコピー中",
@@ -554,12 +554,12 @@ export const installer: Translated = {
     },
     problems: {
       off: "バックアップの復旧キーがまだありません。",
-      notInstalled: "ここにはNovogentがインストールされていません。",
+      notInstalled: "ここにはHelpoviがインストールされていません。",
       busy: "別のバックアップか復元が実行中です。",
       changed:
         "バックアップの作成中にボットが作業していました。作業が終わってから、もう一度お試しください。",
       hermes: "Hermesをバックアップできませんでした。",
-      database: "Novogentのデータベースを読み込めませんでした。",
+      database: "Helpoviのデータベースを読み込めませんでした。",
       archive: "バックアップファイルを書き込めませんでした。ディスクの空き容量を確認してください。",
     },
     done: "バックアップしました: {{file}}（{{size}}）",
@@ -570,9 +570,9 @@ export const installer: Translated = {
     missingHermesFiles:
       "Hermesのファイルの一部は含まれていません。残りはすべてバックアップに入っています。",
     missingMemoryElsewhere:
-      "メモリのデータベースはこのバックアップに含まれていません。そのサービスはNovogentとは別に動いています。動いている場所でバックアップしてください。",
+      "メモリのデータベースはこのバックアップに含まれていません。そのサービスはHelpoviとは別に動いています。動いている場所でバックアップしてください。",
     otherUser:
-      "このコマンドはNovogentを実行するユーザーで実行してください。そうしないと、Novogentが読めないファイルが残ります。コンテナでは、docker execまたはdocker compose execの直後に--user hermesを追加してください。",
+      "このコマンドはHelpoviを実行するユーザーで実行してください。そうしないと、Helpoviが読めないファイルが残ります。コンテナでは、docker execまたはdocker compose execの直後に--user hermesを追加してください。",
     folderFailed: "バックアップ用のフォルダにコピーできませんでした。",
     s3Failed: "ストレージにアップロードできませんでした。",
   },
@@ -585,32 +585,32 @@ export const installer: Translated = {
     opening: "バックアップを開いています",
     opened: "バックアップを開きました（作成日: {{date}}）",
     wrongKey: "この復旧キーではバックアップを開けません。",
-    notABackup: "このファイルはNovogentのバックアップではないか、壊れています。",
+    notABackup: "このファイルはHelpoviのバックアップではないか、壊れています。",
     otherVersion:
-      "このバックアップは別のバージョンのNovogentまたはHermesで作成されたため、何も変更していません。作成したバージョンで復元してから、アップデートしてください。",
+      "このバックアップは別のバージョンのHelpoviまたはHermesで作成されたため、何も変更していません。作成したバージョンで復元してから、アップデートしてください。",
     otherAccess:
-      "このNovogentにはすでにアカウントがあり、バックアップ内のものと異なるため、何も変更していません。誰かがアカウントを作成する前に、新しい空のNovogentに復元してください。",
+      "このHelpoviにはすでにアカウントがあり、バックアップ内のものと異なるため、何も変更していません。誰かがアカウントを作成する前に、新しい空のHelpoviに復元してください。",
     nextStart:
-      "バックアップを確認し、準備できました。Novogentは今停止し、コンテナが再び起動するときに反映します。1分たっても自動で起動しない場合は、コンテナを起動してください。復元の完了はログに表示されます。",
+      "バックアップを確認し、準備できました。Helpoviは今停止し、コンテナが再び起動するときに反映します。1分たっても自動で起動しない場合は、コンテナを起動してください。復元の完了はログに表示されます。",
     nextStartUndo: "あとで元に戻すには、同じ復旧キーを使って{{file}}を復元してください。",
     summaryTitle: "バックアップの内容",
-    summary: "作成日: {{date}}、Novogent {{novogent}}、Hermes {{hermes}}。",
+    summary: "作成日: {{date}}、Helpovi {{helpovi}}、Hermes {{hermes}}。",
     summaryMemory: "メモリのデータベースも入っています。",
     summaryNoMemory: "メモリのデータベースは入っていません。",
     undoPoint: "復元を元に戻せるように、先に現在の状態をバックアップ中",
     undoPointMade: "現在の状態を{{file}}にバックアップしました",
-    stopping: "Novogentとボットを停止中",
+    stopping: "Helpoviとボットを停止中",
     steps: {
       hermes: "Hermesを復元中: すべてのボットと、その会話、メモリ、ログイン情報",
-      database: "Novogentのデータベースと機密情報を復元中",
+      database: "Helpoviのデータベースと機密情報を復元中",
       workspace: "作業フォルダを復元中",
       memory: "メモリのデータベースを復元し、Honchoを起動中",
     },
     hermesNote: "Hermesが復元しなかったファイル:",
     hermesRefused:
       "Hermesがバックアップを受け付けず、何も復元されませんでした。現在の状態は変わっていません。",
-    unchanged: "Novogentは元の状態で再び動いています。",
-    startYourself: "Novogentをもう一度起動してください。自動で起動するサービスはありません。",
+    unchanged: "Helpoviは元の状態で再び動いています。",
+    startYourself: "Helpoviをもう一度起動してください。自動で起動するサービスはありません。",
     workspaceAside: "元の作業フォルダは{{folder}}に移しました。",
     memoryFailed:
       "メモリ用のHonchoを復元できませんでした: {{problem}} Honchoが再び動くまで、ボットはメモリを使えません。",
@@ -624,34 +624,34 @@ export const installer: Translated = {
     newerData:
       "何も変更していません。現在のバージョンがデータベースを変更したため、以前のバージョンでは開けません。",
     savedData:
-      "そのアップデート前のデータベースは{{saved}}にあります。戻すには、novogent stopを実行し、{{file}}と、その横にある-wal、-shm、-journalで終わるファイルを別のフォルダに移動して、保存されたデータベースを{{file}}にコピーし、もう一度novogent rollbackを実行してください。アップデート以降にNovogentに記録した内容は失われます。",
+      "そのアップデート前のデータベースは{{saved}}にあります。戻すには、helpovi stopを実行し、{{file}}と、その横にある-wal、-shm、-journalで終わるファイルを別のフォルダに移動して、保存されたデータベースを{{file}}にコピーし、もう一度helpovi rollbackを実行してください。アップデート以降にHelpoviに記録した内容は失われます。",
     none: "戻せる前のバージョンがありません。",
     done: "{{folder}}に戻しました。",
   },
   repair: {
-    title: "NovogentとHermesの接続を修復中",
+    title: "HelpoviとHermesの接続を修復中",
     noVersion:
-      "修復できるバージョンが見つかりません。novogent onboardを実行して、もう一度インストールしてください。",
+      "修復できるバージョンが見つかりません。helpovi onboardを実行して、もう一度インストールしてください。",
     noVersion_app:
-      "修復できるバージョンが見つかりません。メニューの「このコンピューターのNovogent」にある「インストールをやり直す」で、もう一度インストールしてください。",
-    moved: "Novogentが使うHermesを{{to}}に変更しました（以前は{{from}}）",
+      "修復できるバージョンが見つかりません。メニューの「このコンピューターのHelpovi」にある「インストールをやり直す」で、もう一度インストールしてください。",
+    moved: "Helpoviが使うHermesを{{to}}に変更しました（以前は{{from}}）",
     gateway: "Hermesのゲートウェイサービスを更新中",
     gatewayStarted: "Hermesのゲートウェイサービスは最新の状態で動いています",
     gatewayFailed: "Hermesのゲートウェイサービスが起動しませんでした",
     noGatewayService:
-      "このHermesホームにはゲートウェイサービスがありません。Novogentのサーバーがゲートウェイを起動します",
-    done: "修復しました。NovogentからHermesに接続できます。",
+      "このHermesホームにはゲートウェイサービスがありません。Helpoviのサーバーがゲートウェイを起動します",
+    done: "修復しました。HelpoviからHermesに接続できます。",
     notDone:
-      "まだNovogentからHermesに接続できません。原因は、上のHermesからのメッセージを確認してください。",
+      "まだHelpoviからHermesに接続できません。原因は、上のHermesからのメッセージを確認してください。",
     stopped: "修復を停止しました。",
   },
   uninstall: {
     purgeQuestion:
-      "{{home}}を、ワークスペースのデータベース、機密情報、Novogent用のHermesホームごと削除しますか？この操作は取り消せません。",
+      "{{home}}を、ワークスペースのデータベース、機密情報、Helpovi用のHermesホームごと削除しますか？この操作は取り消せません。",
     keptData:
-      "削除しました。ワークスペースのデータは{{home}}に残っています。novogent onboardを実行すると、また使えます。",
+      "削除しました。ワークスペースのデータは{{home}}に残っています。helpovi onboardを実行すると、また使えます。",
     keptData_app:
-      "削除しました。ワークスペースのデータは{{home}}に残っています。このコンピューターにもう一度Novogentをインストールすると、また使えます。",
+      "削除しました。ワークスペースのデータは{{home}}に残っています。このコンピューターにもう一度Helpoviをインストールすると、また使えます。",
     purged: "すべてのデータとともに削除しました。",
   },
 };

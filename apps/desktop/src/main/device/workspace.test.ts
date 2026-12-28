@@ -22,7 +22,7 @@ async function computer(
   t: TestContext,
   { button = 1 as number | null, server = SERVER, development = false } = {},
 ) {
-  const folder = realpathSync(mkdtempSync(join(tmpdir(), "novogent-workspace-")));
+  const folder = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-workspace-")));
   const home = join(folder, "home");
   const state = {
     now: 1_000_000,

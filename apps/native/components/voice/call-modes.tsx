@@ -1,7 +1,7 @@
-import { CALL_MODES } from "@novogent/api/schemas/voice";
-import { blockedEngine, useCallModes, type useCallModeChoice } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
+import { CALL_MODES } from "@helpovi/api/schemas/voice";
+import { blockedEngine, useCallModes, type useCallModeChoice } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
 import { ActivityIndicator } from "react-native";
 
 /** Availability and the current mode always describe the named Bot, even when applying to all. */

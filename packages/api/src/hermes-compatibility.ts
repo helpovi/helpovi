@@ -1,10 +1,10 @@
-import { compatibility, type HermesHub } from "@novogent/hermes";
-import { HERMES_TESTED_VERSION } from "@novogent/hermes/install";
-import { compareVersions } from "@novogent/installer";
+import { compatibility, type HermesHub } from "@helpovi/hermes";
+import { HERMES_TESTED_VERSION } from "@helpovi/hermes/install";
+import { compareVersions } from "@helpovi/installer";
 
 import type { HermesUpdateInfo } from "./schemas/settings";
 
-/** Whether this Novogent was tested with that Hermes; a version nobody names was not. */
+/** Whether this Helpovi was tested with that Hermes; a version nobody names was not. */
 export const isTested = (version: string | null | undefined): boolean =>
   Boolean(version) && compareVersions(version ?? "", HERMES_TESTED_VERSION) <= 0;
 
@@ -15,8 +15,8 @@ const checks = new WeakMap<
 >();
 
 /**
- * What the Hermes at `version` breaks in Novogent when it is newer than any this Novogent was tested
- * with (it can be updated outside Novogent), else null.
+ * What the Hermes at `version` breaks in Helpovi when it is newer than any this Helpovi was tested
+ * with (it can be updated outside Helpovi), else null.
  */
 export async function untestedHermes(
   hub: HermesHub,
@@ -51,11 +51,11 @@ export async function logUntested(hub: HermesHub): Promise<void> {
   const affected = found.affected.map(({ part, calls }) => `${part} (${calls.join(", ")})`);
   // @allow-console
   console.warn(
-    `Hermes ${version} is newer than ${HERMES_TESTED_VERSION}, the newest this Novogent was tested with: ${
+    `Hermes ${version} is newer than ${HERMES_TESTED_VERSION}, the newest this Helpovi was tested with: ${
       affected.length
         ? `it no longer serves ${affected.join("; ")}`
         : found.checked
-          ? "it serves every call Novogent makes"
+          ? "it serves every call Helpovi makes"
           : "what it serves could not be read"
     }.`,
   );

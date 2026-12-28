@@ -1,4 +1,4 @@
-import { appBackends, folder } from "@novogent/hermes";
+import { appBackends, folder } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -244,7 +244,7 @@ export const appsRouter = {
 
   /**
    * Publishes an app from the working folder as its next version: a folder that holds
-   * `novogent-app.json` and its built pages, or one HTML file with the files beside it that it names.
+   * `helpovi-app.json` and its built pages, or one HTML file with the files beside it that it names.
    * A new app is open to the person who asked for it and nobody else. What the build gets wrong
    * without stopping it comes back as `problems`. A new or changed server part is published only
    * while an owner's own message asks for it, and only once Hermes runs it. Whoever may not read the
@@ -320,8 +320,8 @@ export const appsRouter = {
     }),
 
   /**
-   * Calls the app's server part, as the person the call is made for (`X-Novogent-Person`, with the
-   * calling Bot as `X-Novogent-Bot`); its answer comes back with its status, whatever it is. An
+   * Calls the app's server part, as the person the call is made for (`X-Helpovi-Person`, with the
+   * calling Bot as `X-Helpovi-Bot`); its answer comes back with its status, whatever it is. An
    * answer of 500 or more is kept among the app's problems.
    */
   backend: protectedProcedure

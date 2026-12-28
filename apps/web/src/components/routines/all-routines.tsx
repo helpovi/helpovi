@@ -1,10 +1,10 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { dayKey, groupRoutines, routineKey } from "@novogent/core";
-import { useRoutineWords, useEveryRoutine } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { IconButton, iconButtonVariants, MainAction } from "@novogent/ui/components/button";
-import { Segmented } from "@novogent/ui/components/segmented";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { dayKey, groupRoutines, routineKey } from "@helpovi/core";
+import { useRoutineWords, useEveryRoutine } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { IconButton, iconButtonVariants, MainAction } from "@helpovi/ui/components/button";
+import { Segmented } from "@helpovi/ui/components/segmented";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { CalendarDays, ChevronRight, Plus } from "lucide-react";

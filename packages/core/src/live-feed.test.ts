@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { LiveEvent } from "@novogent/api/schemas/live";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { LiveEvent } from "@helpovi/api/schemas/live";
 
 import { followLive, restartLive, type LiveSignal } from "./live-feed.ts";
 

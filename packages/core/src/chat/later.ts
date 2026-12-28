@@ -1,4 +1,4 @@
-import type { LaterMessage } from "@novogent/api/schemas/later";
+import type { LaterMessage } from "@helpovi/api/schemas/later";
 
 import { postponeChoices } from "../company/cards.ts";
 

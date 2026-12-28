@@ -14,7 +14,7 @@ type Api = Pick<HermesApi, "request">;
 export interface HermesToolset {
   /** The toolset key (`web`, `terminal`, a plugin's own key). */
   name: string;
-  /** Hermes's English title and description, for a toolset Novogent has no words of its own for. */
+  /** Hermes's English title and description, for a toolset Helpovi has no words of its own for. */
   label: string;
   description: string;
   enabled: boolean;
@@ -162,7 +162,7 @@ const passwordsSchema = z.record(z.string(), z.object({ is_password: z.boolean()
 
 /**
  * Where a service stands: `ready` to use, `values` waiting for its keys or settings, `install`
- * waiting for Hermes's one-time install, `elsewhere` waiting for a sign-in or step Novogent does
+ * waiting for Hermes's one-time install, `elsewhere` waiting for a sign-in or step Helpovi does
  * not make (a subscription's account, a vendor's browser login).
  */
 export type ServiceState = "ready" | "values" | "install" | "elsewhere";
@@ -217,7 +217,7 @@ const webAddress = (text: string | null | undefined): string | null => {
 
 function stateOf(row: z.infer<typeof providerSchema>): ServiceState {
   const state = STATES[row.status] ?? "elsewhere";
-  // A step Hermes cannot start from its routes (a plugin's own engine) is not Novogent's to make.
+  // A step Hermes cannot start from its routes (a plugin's own engine) is not Helpovi's to make.
   return state === "install" && !row.post_setup ? "elsewhere" : state;
 }
 
@@ -322,10 +322,10 @@ export class ServiceUnknown extends Error {
   }
 }
 
-/** The service needs a sign-in or step Novogent does not make. */
+/** The service needs a sign-in or step Helpovi does not make. */
 export class ServiceElsewhere extends Error {
   constructor() {
-    super("This service is set up outside Novogent");
+    super("This service is set up outside Helpovi");
     this.name = "ServiceElsewhere";
   }
 }

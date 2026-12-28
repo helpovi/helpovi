@@ -21,7 +21,7 @@ export const data: Translated = {
     place: "Ibi tó wà",
     file: "{{file}} ní Fáìlì",
     app: "Àkọsílẹ̀ áàpù {{app}}",
-    outside: "Kò sí nínú Novogent",
+    outside: "Kò sí nínú Helpovi",
     source: "Ibi tó ti wá",
     freshAt: "Ìgbà tó péye kẹ́yìn",
     keeper: "Bot tó ń tọ́jú rẹ̀",

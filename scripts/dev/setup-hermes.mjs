@@ -21,7 +21,7 @@ import {
 } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { developmentPaths, inspectDevelopmentHome } from "@novogent/scripts/src/dev-hermes.mjs";
+import { developmentPaths, inspectDevelopmentHome } from "@helpovi/scripts/src/dev-hermes.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const company = companyName();
@@ -45,13 +45,13 @@ if (!existsSync(config)) {
     config,
     [
       "model:",
-      "  provider: novogent-fake",
-      "  default: novogent-fake-1",
+      "  provider: helpovi-fake",
+      "  default: helpovi-fake-1",
       "providers:",
-      "  novogent-fake:",
+      "  helpovi-fake:",
       `    api: http://127.0.0.1:${port}/v1`,
       "    api_key: fake-key",
-      "    model: novogent-fake-1",
+      "    model: helpovi-fake-1",
       "",
     ].join("\n"),
   );
@@ -99,7 +99,7 @@ const authFile = join(home, "auth.json");
 if (existsSync(authFile)) {
   const auth = JSON.parse(readFileSync(authFile, "utf8"));
   let changed = false;
-  for (const entry of auth.credential_pool?.["custom:novogent-fake"] ?? []) {
+  for (const entry of auth.credential_pool?.["custom:helpovi-fake"] ?? []) {
     if (typeof entry.base_url !== "string") continue;
     const next = entry.base_url.replace(fakeApiPattern, fakeApi);
     if (next !== entry.base_url) {
@@ -110,11 +110,11 @@ if (existsSync(authFile)) {
   if (changed) writeFileSync(authFile, JSON.stringify(auth, null, 2));
 }
 
-// Novogent's Hermes plugin: the home runs the repository's copy through a link, so an edit needs only a
+// Helpovi's Hermes plugin: the home runs the repository's copy through a link, so an edit needs only a
 // new API host (the server's restart), and the plugin is enabled for the installation's own profile
-// and both test Bots, as Novogent gives it to every Bot. A companion must enforce the company policy
+// and both test Bots, as Helpovi gives it to every Bot. A companion must enforce the company policy
 // on every profile before the first turn.
-const pluginLink = join(home, "plugins", "novogent");
+const pluginLink = join(home, "plugins", "helpovi");
 const pluginSource = join(root, "hermes-plugin");
 function enablePlugin(link, source, profile) {
   if (!lstatSync(link, { throwIfNoEntry: false })) {
@@ -122,12 +122,12 @@ function enablePlugin(link, source, profile) {
     if (process.platform === "win32") symlinkSync(source, link, "junction");
     else symlinkSync(relative(dirname(link), source), link, "dir");
   }
-  if (profile) hermes("-p", profile, "plugins", "enable", "novogent", "--no-allow-tool-override");
-  else hermes("plugins", "enable", "novogent");
+  if (profile) hermes("-p", profile, "plugins", "enable", "helpovi", "--no-allow-tool-override");
+  else hermes("plugins", "enable", "helpovi");
 }
 enablePlugin(pluginLink, pluginSource);
 for (const name of bots)
-  enablePlugin(join(profilesDir, name, "plugins", "novogent"), pluginLink, name);
+  enablePlugin(join(profilesDir, name, "plugins", "helpovi"), pluginLink, name);
 
 // Hermes 1.0 has no connection catalog: a Bot installs a connection from the address and key
 // names its manage_connections call carries. A home set up earlier still holds the catalog this
@@ -154,7 +154,7 @@ console.log(`dev Hermes home: ${home}`);
 console.log(`lock directory:  ${locks}`);
 console.log(`fake model:      ${fakeApi}`);
 console.log(`dev workspace:   ${workspace} -> ${realpathSync(workspace)}`);
-console.log(`novogent plugin:  ${pluginLink} -> ${pluginSource}`);
+console.log(`helpovi plugin:  ${pluginLink} -> ${pluginSource}`);
 if (second) {
   console.log("Use this home only through pnpm hermes:contract:multi");
 } else if (company) {
@@ -163,7 +163,7 @@ if (second) {
   console.log("Set in apps/server/.env:");
   console.log(`  HERMES_HOME=${home}`);
   console.log(`  HERMES_GATEWAY_LOCK_DIR=${locks}`);
-  console.log(`  NOVOGENT_WORKSPACE=${realpathSync(workspace)}`);
+  console.log(`  HELPOVI_WORKSPACE=${realpathSync(workspace)}`);
 }
 
 /** The company named by `--company`, or null for the first one in .dev/hermes. */
@@ -182,7 +182,7 @@ function companyName() {
  * `.dev/workspace` links to a folder outside every git repository. Hermes walks up from a session's
  * real working directory to the nearest `.git` and gives the Bot that repository as its project (its
  * status, its AGENTS.md, the coding posture), so a workspace inside this checkout would hand every
- * development Bot the Novogent repository, which a company's working folder never is. A repository
+ * development Bot the Helpovi repository, which a company's working folder never is. A repository
  * the company keeps in the workspace itself is its own, so the search starts at the parent.
  */
 function linkWorkspace() {

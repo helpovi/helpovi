@@ -7,7 +7,7 @@ import {
   routines,
   type BotConnection,
   type HermesHub,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { z } from "zod";
 
 import {

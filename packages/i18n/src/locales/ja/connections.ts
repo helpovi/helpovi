@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "連携",
   intro: "{{name}}が使えるサービスです。ログインはサービスごとに1回だけです。",
   insecure:
-    "ほとんどのサービスは、HTTPS経由かこのコンピューターからでないとログインできません。連携するには、NovogentをHTTPSで開いてください。",
+    "ほとんどのサービスは、HTTPS経由かこのコンピューターからでないとログインできません。連携するには、HelpoviをHTTPSで開いてください。",
   search: "連携を検索",
   noMatch: "「{{query}}」に一致する連携はありません。",
   onBot: "{{name}}が使用中",
@@ -37,7 +37,7 @@ export const connections: Translated = {
   detail: {
     opening: "{{service}}を開いています…",
     signInNote:
-      "ログインは{{service}}のページで行います。Novogentにパスワードが伝わることはありません。",
+      "ログインは{{service}}のページで行います。Helpoviにパスワードが伝わることはありません。",
     openNote: "{{service}}は追加するとすぐに使えます。ログインは不要です。",
     signingIn: "{{service}}のページでログインしてから、ここに戻ってください。",
     openAgain: "ログインページをもう一度開く",
@@ -69,7 +69,7 @@ export const connections: Translated = {
     partner:
       "{{app}}はHermesの開発元であるNous Researchを通じて接続します。ボットがそこで読んだり変更したりする内容は、同社のサーバーを経由します。接続は無料です。",
     asked:
-      "アカウントを接続している間、Novogentは約1時間ごとと、それを使うルーティンの直前に、ログイン中かどうかをNous Researchに確認します。メール、カレンダー、メッセージは一切読みません。",
+      "アカウントを接続している間、Helpoviは約1時間ごとと、それを使うルーティンの直前に、ログイン中かどうかをNous Researchに確認します。メール、カレンダー、メッセージは一切読みません。",
     signInWith: "{{service}}でログイン",
     asking: "ログインページを要求中…",
     waiting:
@@ -165,8 +165,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "このサービスは、Hermesからのログインにまだ対応していません。",
     insecure:
-      "このサービスには、安全なアドレスからしかログインできません。連携するには、NovogentをHTTPSで開いてください。",
-    returnRefused: "このサービスがNovogentのアドレスを受け付けませんでした。",
+      "このサービスには、安全なアドレスからしかログインできません。連携するには、HelpoviをHTTPSで開いてください。",
+    returnRefused: "このサービスがHelpoviのアドレスを受け付けませんでした。",
     expired: "ログインの制限時間が過ぎました。もう一度お試しください。",
     rejected: "サービスのページでログインがキャンセルされました。",
     failed: "連携できませんでした。少し待ってから、もう一度お試しください。",
@@ -200,15 +200,15 @@ export const connections: Translated = {
   return: {
     title: "ログイン",
     finishing: "ログインを完了しています…",
-    received: "{{service}}にログインしました。このタブを閉じて、Novogentに戻ってください。",
-    expired: "このログインは終了しました。Novogentに戻り、もう一度{{service}}と連携してください。",
+    received: "{{service}}にログインしました。このタブを閉じて、Helpoviに戻ってください。",
+    expired: "このログインは終了しました。Helpoviに戻り、もう一度{{service}}と連携してください。",
     used: "このログインはすでに完了しています。このタブは閉じてかまいません。",
     refused:
       "このログインはほかの人が始めたものです。自分のアカウントから{{service}}と連携してください。",
-    signedOut: "このブラウザでNovogentにログインしてから、もう一度{{service}}と連携してください。",
-    failed: "ログインを完了できませんでした。Novogentに戻って、もう一度お試しください。",
+    signedOut: "このブラウザでHelpoviにログインしてから、もう一度{{service}}と連携してください。",
+    failed: "ログインを完了できませんでした。Helpoviに戻って、もう一度お試しください。",
     denied: "{{service}}のページでログインがキャンセルされました。",
-    goBack: "Novogentに戻る",
+    goBack: "Helpoviに戻る",
   },
   card: {
     title_other: "{{name}}が{{count}}件の連携を追加しようとしています",

@@ -71,7 +71,7 @@ class MailRoutesTest(unittest.TestCase):
         home = self.enterContext(tempfile.TemporaryDirectory())
         Path(home, "config.yaml").write_text("platforms:\n  email:\n    enabled: false\n")
         self.enterContext(mock.patch.dict(os.environ, {"HERMES_HOME": home, **ACCOUNT}))
-        spec = importlib.util.spec_from_file_location("novogent_plugin_mail", ROUTES)
+        spec = importlib.util.spec_from_file_location("helpovi_plugin_mail", ROUTES)
         self.routes = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.routes)
         app = FastAPI()
@@ -233,12 +233,12 @@ class MailRoutesTest(unittest.TestCase):
                     "to": "me@ece.test",
                     "subject": "Re: Offer",
                     "text": "Done.",
-                    "key": "novogent-0123456789",
+                    "key": "helpovi-0123456789",
                     "answers": "<m1@ece.test>",
                     "thread": ["<m0@ece.test>"],
                 },
             ).json()
-        self.assertEqual((answer["sent"], answer["id"]), (True, "<novogent-0123456789@office.test>"))
+        self.assertEqual((answer["sent"], answer["id"]), (True, "<helpovi-0123456789@office.test>"))
         sent = smtp.send_message.call_args.args[0]
         self.assertEqual((sent["To"], sent["Cc"], sent["Reply-To"]), ("me@ece.test", None, ADDRESS))
         self.assertEqual((sent["In-Reply-To"], sent["References"]), ("<m1@ece.test>", "<m0@ece.test> <m1@ece.test>"))

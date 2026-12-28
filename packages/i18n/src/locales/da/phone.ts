@@ -5,17 +5,17 @@ export const phone: Translated = {
     signedIn: "Logget ind som {{name}}",
     workspaces: "Dine arbejdsområder",
     remove: "Fjern fra denne telefon",
-    connected: "{{host}} er Novogent.",
+    connected: "{{host}} er Helpovi.",
     offline: "{{host}} svarede ikke. Tjek din forbindelse, eller om serveren er tændt.",
     serverTooOld: {
       title: "Arbejdsområdet skal opdateres",
-      body: "{{host}} kører en ældre Novogent, end appen virker med. Ejeren kan opdatere det på nettet under Indstillinger, Server.",
+      body: "{{host}} kører en ældre Helpovi, end appen virker med. Ejeren kan opdatere det på nettet under Indstillinger, Server.",
     },
     appTooOld: {
       title: "Appen skal opdateres",
-      reopen: "{{host}} kører en nyere Novogent og har opdateringen. Luk appen, og åbn den igen.",
+      reopen: "{{host}} kører en nyere Helpovi og har opdateringen. Luk appen, og åbn den igen.",
       install:
-        "{{host}} kører en nyere Novogent, end appen virker med. Installer den nyeste app, og åbn den så igen.",
+        "{{host}} kører en nyere Helpovi, end appen virker med. Installer den nyeste app, og åbn den så igen.",
     },
   },
   signIn: {
@@ -31,7 +31,7 @@ export const phone: Translated = {
     scan: "Scan en kode",
     where:
       "Åbn på en computer, hvor du er logget ind, Indstillinger, Login og sikkerhed, og vis en kode.",
-    body: "Fortsæt kun, hvis du lige har scannet en kode fra din egen Novogent.",
+    body: "Fortsæt kun, hvis du lige har scannet en kode fra din egen Helpovi.",
     noCamera:
       "Appen må ikke bruge kameraet. Tillad det i telefonens indstillinger, eller skriv adressen.",
     unreachable: "{{host}} svarede ikke. Tjek, at telefonen er online og kan nå adressen.",
@@ -46,9 +46,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Appen beder om dit ansigt, fingeraftryk eller din skærmlås, når du vender tilbage til den. Appskifteren skjuler indholdet, og der kan ikke tages skærmbilleder af appen.",
     noPasscode: "Indstil først en skærmlås i telefonens indstillinger.",
-    locked: "Novogent er låst",
+    locked: "Helpovi er låst",
     unlock: "Lås op",
-    ask: "Lås Novogent op",
+    ask: "Lås Helpovi op",
   },
   files: {
     from: "Hvorfra?",
@@ -71,11 +71,11 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Telefonen blokerer Novogents notifikationer. Tillad dem i telefonens indstillinger, og slå så dette til.",
+      "Telefonen blokerer Helpovis notifikationer. Tillad dem i telefonens indstillinger, og slå så dette til.",
     noPush: "Telefonen kunne ikke tilmelde sig notifikationer hos Google Play. Prøv igen senere.",
-    general: "Der er nyt. Åbn Novogent for at se det.",
+    general: "Der er nyt. Åbn Helpovi for at se det.",
     sending: "Sender dit svar",
-    failed: "Dit svar blev ikke modtaget. Åbn Novogent for at svare.",
+    failed: "Dit svar blev ikke modtaget. Åbn Helpovi for at svare.",
     gone: "Det, notifikationen handlede om, er her ikke længere.",
     channel: {
       requests: "Anmodninger og beslutninger",
@@ -88,7 +88,7 @@ export const phone: Translated = {
   progress: {
     channel: "Bots i arbejde",
     stopping: "Stopper",
-    failed: "Kunne ikke stoppe. Åbn Novogent",
+    failed: "Kunne ikke stoppe. Åbn Helpovi",
   },
   board: {
     choose: "Vælg",
@@ -130,9 +130,9 @@ export const phone: Translated = {
     sendLink: "Send linket",
     openPhoneSettings: "Åbn telefonens indstillinger",
     notifyAlways:
-      "Novogent giver dig besked, når en Bot er færdig, har brug for dig eller har nyt fra en rutine, også når appen er lukket.",
+      "Helpovi giver dig besked, når en Bot er færdig, har brug for dig eller har nyt fra en rutine, også når appen er lukket.",
     notifyWhileOpen:
-      "Novogent giver dig besked, når en Bot er færdig, har brug for dig eller har nyt fra en rutine, mens appen er åben. Når den er lukket, kommer der intet her.",
+      "Helpovi giver dig besked, når en Bot er færdig, har brug for dig eller har nyt fra en rutine, mens appen er åben. Når den er lukket, kommer der intet her.",
     notifyUnsupported:
       "Telefonen har ingen Google Play-tjenester, som bærer notifikationer, så der kommer ingen her.",
     menuHint:
@@ -174,8 +174,8 @@ export const phone: Translated = {
       "Telefonen mister arbejdsområdet på {{address}}. Bagefter skal du åbne det her på {{next}}.",
     leavingPhoneThere:
       "Telefonen mister arbejdsområdet. Bagefter åbner det kun på serverens egen computer, på http://localhost:{{port}}.",
-    elsewhere: "Novogent flytter til en ny adresse. Åbn det dér om lidt.",
-    onlyThere: "Novogent åbner nu kun på serverens egen computer. Brug denne adresse dér.",
+    elsewhere: "Helpovi flytter til en ny adresse. Åbn det dér om lidt.",
+    onlyThere: "Helpovi åbner nu kun på serverens egen computer. Brug denne adresse dér.",
     notThereYet: "Intet svarer endnu på den nye adresse fra telefonen. Prøv igen om lidt.",
   },
   notFound: {

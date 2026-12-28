@@ -1,5 +1,5 @@
-import type { DecisionView } from "@novogent/api/schemas/company";
-import type { ComputerStatus } from "@novogent/api/schemas/computer";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import type { ComputerStatus } from "@helpovi/api/schemas/computer";
 
 import { isYours } from "./state.ts";
 

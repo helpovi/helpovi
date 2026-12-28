@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "ここにドロップ",
   cardMenu: "「{{title}}」のその他の操作",
   loadError: "ボードを読み込めませんでした。",
-  unreachable: "現在、ボードに接続できません。Novogentが再接続を試みています。",
+  unreachable: "現在、ボードに接続できません。Helpoviが再接続を試みています。",
   offline: "一部のボードに接続できません。タスク一覧に抜けがある可能性があります。",
   tasksUnavailable: "タスクを表示できません",
   unknownBot: "不明なボット",

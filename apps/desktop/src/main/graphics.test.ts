@@ -11,7 +11,7 @@ const CRASH = { type: "GPU", reason: "crashed", exitCode: 1 };
 
 /** One computer whose app starts several times; `start` is one start of it. */
 function computer(t: TestContext, platform: NodeJS.Platform = "win32") {
-  const root = mkdtempSync(join(tmpdir(), "novogent-graphics-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-graphics-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const place = { folder: join(root, "data"), now: 1_000 * HOUR };
   const mark = () => existsSync(join(place.folder, "slow-drawing"));
@@ -37,12 +37,12 @@ function computer(t: TestContext, platform: NodeJS.Platform = "win32") {
 
 test("a crash before the first window restarts the app once with the slower drawing", (t) => {
   const { mark, start } = computer(t);
-  const first = start([".", "novogent://bots/x"]);
+  const first = start([".", "helpovi://bots/x"]);
   assert.equal(first.graphics.slow, false);
   first.graphics.processGone(CRASH);
   first.graphics.processGone(CRASH);
   const [args = []] = first.seen.restarts;
-  assert.deepEqual(first.seen.restarts, [[".", "novogent://bots/x", SLOW_DRAWING_ARGUMENT]]);
+  assert.deepEqual(first.seen.restarts, [[".", "helpovi://bots/x", SLOW_DRAWING_ARGUMENT]]);
   assert.ok(mark());
 
   const second = start(args);

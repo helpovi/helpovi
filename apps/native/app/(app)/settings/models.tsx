@@ -5,9 +5,9 @@ import {
   MAX_BACKUPS,
   type ModelChoice,
   type Service,
-} from "@novogent/api/schemas/accounts";
-import { serviceIdSchema } from "@novogent/api/schemas/service-id";
-import { planSummary, prettyModel } from "@novogent/core";
+} from "@helpovi/api/schemas/accounts";
+import { serviceIdSchema } from "@helpovi/api/schemas/service-id";
+import { planSummary, prettyModel } from "@helpovi/core";
 import {
   useAccountsOverview,
   useBackupModels,
@@ -18,15 +18,15 @@ import {
   usePicturesSwitch,
   useResetText,
   useServiceWords,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Menu } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { EmptyState, ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Menu } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { EmptyState, ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
   ArrowDown,

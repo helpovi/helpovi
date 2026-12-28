@@ -1,14 +1,14 @@
-import { writtenOut } from "@novogent/api/schemas/written-out";
+import { writtenOut } from "@helpovi/api/schemas/written-out";
 import {
   skillUseSchema,
   type Skill,
   type SkillDetail as SkillDocumentRead,
-} from "@novogent/api/schemas/abilities";
-import { readableName, splitSkillDocument } from "@novogent/core";
-import { useRemoveSkill, useSkillPage } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Segmented } from "@novogent/ui/components/segmented";
+} from "@helpovi/api/schemas/abilities";
+import { readableName, splitSkillDocument } from "@helpovi/core";
+import { useRemoveSkill, useSkillPage } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Segmented } from "@helpovi/ui/components/segmented";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { PenLine, Trash2 } from "lucide-react";

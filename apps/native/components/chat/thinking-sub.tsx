@@ -1,9 +1,9 @@
-import { THINKING_LEVELS, type Thinking } from "@novogent/api/schemas/models";
-import { useChatThinking } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Row } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
+import { THINKING_LEVELS, type Thinking } from "@helpovi/api/schemas/models";
+import { useChatThinking } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Row } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
 import { Sparkles } from "lucide-react-native";
 import { useRef } from "react";
 import { View } from "react-native";

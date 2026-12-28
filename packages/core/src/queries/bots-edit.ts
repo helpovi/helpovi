@@ -1,7 +1,7 @@
-import type { BotDetails } from "@novogent/api/schemas/bots";
-import type { AvatarExpression } from "@novogent/avatar";
-import { useTranslation } from "@novogent/i18n";
-import { type BotFaceState, hueForBot } from "@novogent/tokens";
+import type { BotDetails } from "@helpovi/api/schemas/bots";
+import type { AvatarExpression } from "@helpovi/avatar";
+import { useTranslation } from "@helpovi/i18n";
+import { type BotFaceState, hueForBot } from "@helpovi/tokens";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 

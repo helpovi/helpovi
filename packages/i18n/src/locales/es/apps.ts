@@ -89,9 +89,9 @@ export const apps: Translated = {
     preview: "La foto que tomaste",
     limit: "Una grabación dura 10 minutos como máximo.",
     refused:
-      "Este dispositivo no le da permiso a Novogent. Dáselo en los ajustes del navegador o del dispositivo e inténtalo de nuevo.",
-    missing: "Este dispositivo no tiene nada que Novogent pueda usar para esto.",
-    insecure: "Solo funciona cuando Novogent está abierto en una dirección https.",
+      "Este dispositivo no le da permiso a Helpovi. Dáselo en los ajustes del navegador o del dispositivo e inténtalo de nuevo.",
+    missing: "Este dispositivo no tiene nada que Helpovi pueda usar para esto.",
+    insecure: "Solo funciona cuando Helpovi está abierto en una dirección https.",
     failed: "No se pudo iniciar. Quizá otra app lo está usando.",
     retry: "Reintentar",
   },

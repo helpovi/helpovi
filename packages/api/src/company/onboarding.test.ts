@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import type { Session } from "@novogent/auth";
-import { createInvitation } from "@novogent/auth/invitations";
-import { user } from "@novogent/db/schema/auth";
-import { invitation } from "@novogent/db/schema/invitations";
-import { onboarding } from "@novogent/db/schema/onboarding";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import type { Session } from "@helpovi/auth";
+import { createInvitation } from "@helpovi/auth/invitations";
+import { user } from "@helpovi/db/schema/auth";
+import { invitation } from "@helpovi/db/schema/invitations";
+import { onboarding } from "@helpovi/db/schema/onboarding";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 import { eq } from "drizzle-orm";
 
@@ -19,7 +19,7 @@ import { onboardingNote } from "./onboarding";
 import { firstWorkOf } from "./starters";
 
 // Which turns are told where the owner's setup stands, and how its steps settle, through the setup's
-// own procedures. The server runs without Novogent's installer, so of the last step only the phone
+// own procedures. The server runs without Helpovi's installer, so of the last step only the phone
 // is open.
 
 let store: TestDatabase;

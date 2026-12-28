@@ -1,12 +1,12 @@
-import type { Skill } from "@novogent/api/schemas/abilities";
-import { countUsed, groupSkills, readableName } from "@novogent/core";
-import { useBotSkills } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { SearchField } from "@novogent/ui-native/components/search-field";
-import { ListSkeleton } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Skill } from "@helpovi/api/schemas/abilities";
+import { countUsed, groupSkills, readableName } from "@helpovi/core";
+import { useBotSkills } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
+import { ListSkeleton } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { PenLine, Plus } from "lucide-react-native";
 import { useState } from "react";
 

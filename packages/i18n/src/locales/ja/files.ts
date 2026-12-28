@@ -266,7 +266,7 @@ export const files: Translated = {
   documents: {
     title: "Word、PDF、スライド",
     intro:
-      "セットアップすると、Novogentはアプリでスライドを表示し、レポートをWordやPDFで保存し、ボットは渡す前に文書を確認します。",
+      "セットアップすると、Helpoviはアプリでスライドを表示し、レポートをWordやPDFで保存し、ボットは渡す前に文書を確認します。",
     open: "セットアップ",
     size: "約{{size}}をサーバーにダウンロードします。3GBの空き容量が必要です。費用はかかりません。",
     small: "いくつかの小さなプログラムをサーバーにダウンロードします。費用はかかりません。",
@@ -290,10 +290,10 @@ export const files: Translated = {
       try: "プログラムはありますが、試しに文書を作成できませんでした。",
     },
     byBot:
-      "スライドとPDFには、Novogentが自分でこのサーバーに入れられない無料のプログラムLibreOfficeが必要です。{{main}}が調べられます。",
+      "スライドとPDFには、Helpoviが自分でこのサーバーに入れられない無料のプログラムLibreOfficeが必要です。{{main}}が調べられます。",
     ask: "{{main}}に依頼",
     draft:
-      "このサーバーにLibreOfficeをインストールして、Novogentがスライドを表示し、PDFを保存できるようにして。プログラム名はsofficeです。",
+      "このサーバーにLibreOfficeをインストールして、Helpoviがスライドを表示し、PDFを保存できるようにして。プログラム名はsofficeです。",
   },
   archive: {
     counting: "ファイルを数えています…",
@@ -316,7 +316,7 @@ export const files: Translated = {
       outside: "{{name}}は自分のフォルダの外に書き込もうとするため、展開されませんでした。",
       locked:
         "{{name}}はパスワードで保護されています。自分のコンピューターで展開して、ファイルをアップロードしてください。",
-      broken: "{{name}}は壊れているか、Novogentが読めるzipではありません。何も保存されていません。",
+      broken: "{{name}}は壊れているか、Helpoviが読めるzipではありません。何も保存されていません。",
       failed: "{{name}}を展開できませんでした。何も保存されていません。",
     },
   },
@@ -438,8 +438,8 @@ export const files: Translated = {
     back: "{{name}}が{{when}}のバージョンに戻しました",
     backUnnamed: "{{when}}のバージョンに戻りました",
     tooLarge: "大きすぎて保存できないため、一覧表示のみ",
-    onlyListed: "このファイルは{{size}}あり、大きすぎてNovogentはコピーを保存できません。",
-    note: "Novogentは直近{{max}}個のバージョンを{{days}}日間保存します。ファイル自体を削除したあとも残り、バックアップにも含まれます。このチャットの参加者だけが開けます。",
+    onlyListed: "このファイルは{{size}}あり、大きすぎてHelpoviはコピーを保存できません。",
+    note: "Helpoviは直近{{max}}個のバージョンを{{days}}日間保存します。ファイル自体を削除したあとも残り、バックアップにも含まれます。このチャットの参加者だけが開けます。",
     others: "ほかに渡されたもの",
     othersNote: "ボットが別の場所に保存した、ほぼ同じ名前のファイルです。",
     use: "このバージョンを使う",
@@ -449,11 +449,11 @@ export const files: Translated = {
     forget: "バージョンを削除",
     forgotten: "バージョンを削除しました。",
     forgetFailed: "バージョンを削除できませんでした。",
-    missing: "Novogentはこのファイルのバージョンをもう保存していないか、そのチャットを開けません。",
+    missing: "Helpoviはこのファイルのバージョンをもう保存していないか、そのチャットを開けません。",
     loadError: "このファイルのバージョンを読み取れませんでした。",
     confirm: {
       title: "{{name}}のバージョンを削除しますか？",
-      text: "Novogentが保存したすべてのバージョンが完全に削除されます。ファイル自体はボットが保存した場所に残ります。以前のバックアップにはバージョンが残ります。",
+      text: "Helpoviが保存したすべてのバージョンが完全に削除されます。ファイル自体はボットが保存した場所に残ります。以前のバックアップにはバージョンが残ります。",
       cancel: "残す",
       confirm: "バージョンを削除",
     },
@@ -467,7 +467,7 @@ export const files: Translated = {
     },
     space: {
       title: "ファイルのバージョン用の容量",
-      note: "Novogentはボットが渡すファイルのバージョンを保存します。現在の使用量: {{used}}。いっぱいになると、古いものから削除されます。",
+      note: "Helpoviはボットが渡すファイルのバージョンを保存します。現在の使用量: {{used}}。いっぱいになると、古いものから削除されます。",
       nothing: "なし",
       failed: "容量を変更できませんでした。",
     },

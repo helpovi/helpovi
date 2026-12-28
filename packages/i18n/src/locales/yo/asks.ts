@@ -56,8 +56,7 @@ export const asks: Translated = {
         saveServer: "Ó máa fi sáfà módẹ́lì kan pamọ́ fún gbogbo Bot",
       },
       backups: {
-        restore:
-          "Ó máa fi ẹ̀dà ìpamọ́ kan rọ́pò gbogbo ohun tó wà nínú Novogent yìí, á sì tún un bẹ̀rẹ̀",
+        restore: "Ó máa fi ẹ̀dà ìpamọ́ kan rọ́pò gbogbo ohun tó wà nínú Helpovi yìí, á sì tún un bẹ̀rẹ̀",
         setS3: "Ó máa ṣètò ibi ìpamọ́ tí ẹ̀dà ìpamọ́ ń lọ",
       },
       computer: {
@@ -84,7 +83,7 @@ export const asks: Translated = {
         unlock: "Ó máa ṣí áàpù ọ̀rọ̀ aṣínà kan",
       },
       remoteAccess: {
-        change: "Ó máa yí ọ̀nà tí a ń gbà wọ Novogent láti ìta padà",
+        change: "Ó máa yí ọ̀nà tí a ń gbà wọ Helpovi láti ìta padà",
       },
       routines: {
         saveHook: "Ó máa ṣètò webhook iṣẹ́ déédéé kan àti ohun àṣírí rẹ̀",
@@ -100,7 +99,7 @@ export const asks: Translated = {
     answeredLine: "{{name}} ti rí ohun tó béèrè níbí gbà.",
     forbidden: "Olùdarí nìkan ló lè fún un ní èyí",
     forbiddenLine:
-      "Ó máa yí ààtò kan padà fún gbogbo Novogent yìí. Ní kí olùdarí kan ṣí ìtàkùrọ̀sọ yìí.",
+      "Ó máa yí ààtò kan padà fún gbogbo Helpovi yìí. Ní kí olùdarí kan ṣí ìtàkùrọ̀sọ yìí.",
     failed: "Kò lọ. Tún gbìyànjú.",
   },
   scan: {

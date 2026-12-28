@@ -244,7 +244,7 @@ test("programs are looked for in the XDG folders, the person's own first", () =>
 });
 
 test("a remote file is read once into a read-only copy, and a refused one leaves nothing", async () => {
-  const temp = mkdtempSync(join(tmpdir(), "novogent-open-file-"));
+  const temp = mkdtempSync(join(tmpdir(), "helpovi-open-file-"));
   const root = copiesRoot(temp);
   const asked: { url: string; credentials: unknown }[] = [];
   const serve = (status: number) => (url: string, init: RequestInit) => {
@@ -277,7 +277,7 @@ test("a remote file is read once into a read-only copy, and a refused one leaves
 });
 
 test("a copy carries the system's download mark, and only a document is kept without one", async () => {
-  const temp = mkdtempSync(join(tmpdir(), "novogent-open-file-"));
+  const temp = mkdtempSync(join(tmpdir(), "helpovi-open-file-"));
   const root = copiesRoot(temp);
   const copyOf = (path: string, mark: (file: string) => Promise<boolean>) =>
     fetchCopy(
@@ -299,7 +299,7 @@ test("a copy carries the system's download mark, and only a document is kept wit
       const mark = execFileSync("/usr/bin/xattr", ["-p", "com.apple.quarantine", copy], {
         encoding: "utf8",
       });
-      assert.match(mark, /^0081;[0-9a-f]+;Novogent;/);
+      assert.match(mark, /^0081;[0-9a-f]+;Helpovi;/);
     }
     if (process.platform === "win32")
       assert.match(readFileSync(`${copy}:Zone.Identifier`, "utf8"), /ZoneId=3/);
@@ -310,7 +310,7 @@ test("a copy carries the system's download mark, and only a document is kept wit
 
 test("a file of this computer opens by what a link leads to, never by the link's name", async () => {
   if (process.platform === "win32") return;
-  const workspace = realpathSync(mkdtempSync(join(tmpdir(), "novogent-open-file-")));
+  const workspace = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-open-file-")));
   const opened: string[] = [];
   const host = {
     platform: process.platform,
@@ -345,7 +345,7 @@ test("opening refuses a bad request and a program before anything is read or sta
     platform: process.platform,
     env: {},
     server: "https://n.example.com",
-    temp: join(tmpdir(), "novogent-open-file-unused"),
+    temp: join(tmpdir(), "helpovi-open-file-unused"),
     language: "en",
     t: (key) => key,
     fetch: (url) => {

@@ -1,4 +1,4 @@
-import { CommandRefused, type CommandsCatalog, type HermesHub } from "@novogent/hermes";
+import { CommandRefused, type CommandsCatalog, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { connectionLive, endHelper } from "../live/bot-live";

@@ -1,5 +1,5 @@
-import { useColleagues, useSentRequests } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useColleagues, useSentRequests } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { HandHelping } from "lucide-react";
 
 import { LinkRow, ListGroup, Tile } from "@/components/settings/list";

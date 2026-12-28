@@ -1,6 +1,6 @@
-import { useTextScale } from "@novogent/ui-native/large-text";
-import { PREVIEW_PROMPT_MAX } from "@novogent/api/schemas/chat";
-import type { DrawnPage, PageFindings } from "@novogent/api/schemas/pages";
+import { useTextScale } from "@helpovi/ui-native/large-text";
+import { PREVIEW_PROMPT_MAX } from "@helpovi/api/schemas/chat";
+import type { DrawnPage, PageFindings } from "@helpovi/api/schemas/pages";
 import {
   deliverPrompt,
   frameAck,
@@ -16,13 +16,13 @@ import {
   type Pointing,
   usePointing,
   useShownPart,
-} from "@novogent/core";
-import { useApi } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { FRAME_COLORS, PAGE_FONTS, pageFonts, type PageFontFamily } from "@novogent/tokens/page";
-import { Button } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
-import { loadFrameFonts } from "@novogent/ui-native/frame-code";
+} from "@helpovi/core";
+import { useApi } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { FRAME_COLORS, PAGE_FONTS, pageFonts, type PageFontFamily } from "@helpovi/tokens/page";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
+import { loadFrameFonts } from "@helpovi/ui-native/frame-code";
 import { Maximize2 } from "lucide-react-native";
 import {
   type ReactNode,
@@ -99,7 +99,7 @@ export function IsolatedFrame({
   /** The page itself, or `uri` for one the workspace's server serves. */
   html?: string;
   /**
-   * The origin `html` is drawn as, for a page of Novogent's own that holds a sandboxed frame (a
+   * The origin `html` is drawn as, for a page of Helpovi's own that holds a sandboxed frame (a
    * company app's, `appCarrier`). That page's policy says what its frame may show.
    */
   origin?: string;
@@ -394,24 +394,24 @@ export function LiveFrame({
     const message = readFrameMessage(text);
     if (!message || message.token !== token) return;
     switch (message.type) {
-      case "novogent:ready":
+      case "helpovi:ready":
         loaded.current = true;
         link();
         void pageFontFaces(pageFonts(page)).then((fonts) =>
           frame.current?.post(frameFonts(token, fonts)),
         );
         return;
-      case "novogent:height":
+      case "helpovi:height":
         onHeight?.(Math.ceil(message.height));
         return;
-      case "novogent:check":
+      case "helpovi:check":
         onFindings?.(message.findings);
         return;
-      case "novogent:pointing":
-      case "novogent:pointed":
+      case "helpovi:pointing":
+      case "helpovi:pointed":
         pointing?.hear(message);
         return;
-      case "novogent:send":
+      case "helpovi:send":
         void deliver(message.id, message.prompt.trim());
     }
   };
@@ -435,7 +435,7 @@ const MAX_WIDTH = 960;
 
 /**
  * A Bot's page drawn live in a reply: a card that follows the app's theme and its content's
- * height, no wider than the page asks, with `window.novogent.data`, under a caption with the way to
+ * height, no wider than the page asks, with `window.helpovi.data`, under a caption with the way to
  * full screen. Without `onSend` (outside a Bot's chat) its prompts answer undelivered.
  */
 export function LiveFramePage({

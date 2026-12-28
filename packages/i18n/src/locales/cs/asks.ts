@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Uloží server s modely pro všechny Boty",
       },
       backups: {
-        restore: "Nahradí všechno v tomto Novogentu zálohou a restartuje ho",
+        restore: "Nahradí všechno v tomto Helpovi zálohou a restartuje ho",
         setS3: "Nastaví úložiště, kam se nahrávají zálohy",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Odemkne správce hesel",
       },
       remoteAccess: {
-        change: "Změní, jak se k Novogentu připojuje zvenku",
+        change: "Změní, jak se k Helpovi připojuje zvenku",
       },
       routines: {
         saveHook: "Nastaví webhook rutiny a jeho tajný klíč",

@@ -2,17 +2,17 @@ import assert from "node:assert/strict";
 import { createHash, randomBytes } from "node:crypto";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { user } from "@novogent/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { user } from "@helpovi/db/schema/auth";
 
-import { createAuth, type AuthConfig } from "@novogent/auth";
-import { admit, FIRST_CLAIM_MS } from "@novogent/auth/access";
+import { createAuth, type AuthConfig } from "@helpovi/auth";
+import { admit, FIRST_CLAIM_MS } from "@helpovi/auth/access";
 import {
   AccessTargetNotFound,
   choosePrimary,
   readGrants,
   readPrimary,
-} from "@novogent/auth/bot-access";
+} from "@helpovi/auth/bot-access";
 import {
   checkInvitation,
   claimInvitation,
@@ -20,11 +20,11 @@ import {
   listInvitations,
   recordInvitee,
   revokeInvitation,
-} from "@novogent/auth/invitations";
-import { newOwnerCode } from "@novogent/auth/owner-code";
-import { botAccess } from "@novogent/db/schema/access";
-import { botBinding } from "@novogent/db/schema/installations";
-import { HermesHub, labelled } from "@novogent/hermes";
+} from "@helpovi/auth/invitations";
+import { newOwnerCode } from "@helpovi/auth/owner-code";
+import { botAccess } from "@helpovi/db/schema/access";
+import { botBinding } from "@helpovi/db/schema/installations";
+import { HermesHub, labelled } from "@helpovi/hermes";
 import { eq } from "drizzle-orm";
 
 import { botIdOf } from "./company/identity";
@@ -131,7 +131,7 @@ test("two first sign-ups that both find no account admit one; a failed one frees
 
 test("with an owner code, the first sign-up needs it and accepts it however it is typed", async () => {
   const code = newOwnerCode();
-  auth = createAuth({ ...env, NOVOGENT_OWNER_CODE: code }, store.db);
+  auth = createAuth({ ...env, HELPOVI_OWNER_CODE: code }, store.db);
   const missing = await signUp(person());
   assert.deepEqual([missing.status, missing.code], [403, "OWNER_CODE_INVALID"]);
   const wrong = await signUp({ ...person(), ownerCode: newOwnerCode() });
@@ -307,11 +307,11 @@ test("an invitation gives what still stands when it is used", async () => {
 
 test("a name that a chat shows as one of the server's own notes is no name for an account", async () => {
   for (const name of [
-    "Novogent decision",
-    "novogent SECRET 4",
-    "[Novogent answer",
-    "Novogent carry",
-    "Novogent wait 7",
+    "Helpovi decision",
+    "helpovi SECRET 4",
+    "[Helpovi answer",
+    "Helpovi carry",
+    "Helpovi wait 7",
     "User message",
     "User sent audio",
     "The user sent a file",
@@ -321,7 +321,7 @@ test("a name that a chat shows as one of the server's own notes is no name for a
     const refused = await signUp({ ...person(), name });
     assert.deepEqual([refused.status, refused.code], [400, "NAME_INVALID"], name);
   }
-  const name = "Novogent Decisive";
+  const name = "Helpovi Decisive";
   assert.equal(labelled({ id: "", name }, ""), `[${name}]`);
   assert.equal((await signUp({ ...person(), name })).status, 200);
 });

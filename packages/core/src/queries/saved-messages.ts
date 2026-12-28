@@ -4,8 +4,8 @@ import {
   type NewSavedMessage,
   type SavedChange,
   type SavedMessage,
-} from "@novogent/api/schemas/saved-messages";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/saved-messages";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
 

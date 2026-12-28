@@ -1,6 +1,6 @@
-import { UPLOAD_CHUNK_BYTES } from "@novogent/api/schemas/files";
-import { createUploads, nameOf } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import { UPLOAD_CHUNK_BYTES } from "@helpovi/api/schemas/files";
+import { createUploads, nameOf } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation } from "@tanstack/react-query";
 import { useSyncExternalStore } from "react";
 import { toast } from "sonner";

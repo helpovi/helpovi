@@ -1,12 +1,12 @@
 import { inArray } from "drizzle-orm";
-import { teammateReceipt } from "@novogent/db/schema/installations";
+import { teammateReceipt } from "@helpovi/db/schema/installations";
 import { relayDigest, teammateMessage } from "./teammate-message";
 import { COMPANY_BOT_ID } from "../schemas/bot-id";
 import type { HistoryItem } from "../schemas/chat";
 
 import { workspaceFile, writePromptFile } from "./files";
-import type { Database } from "@novogent/db";
-import { NoSuchBot, type HermesHub } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { NoSuchBot, type HermesHub } from "@helpovi/hermes";
 
 import { BotDirectory, type BoundProfile } from "./bindings";
 

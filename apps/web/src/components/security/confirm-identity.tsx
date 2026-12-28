@@ -1,7 +1,7 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { errorCodeOf, errorKey, useCodeStep, useRefreshAuth } from "@novogent/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { errorCodeOf, errorKey, useCodeStep, useRefreshAuth } from "@helpovi/core/queries";
 import { KeyRound } from "lucide-react";
 import { useState } from "react";
 

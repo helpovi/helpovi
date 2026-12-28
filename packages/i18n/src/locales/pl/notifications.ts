@@ -170,24 +170,24 @@ export const notifications: Translated = {
     title: "Powiadomienia",
     toggle: "Powiadomienia",
     about:
-      "Novogent da ci znać, gdy Bot skończy pracę lub będzie cię potrzebować albo gdy rutyna przyniesie coś nowego, nawet jeśli aplikacja jest zamknięta.",
+      "Helpovi da ci znać, gdy Bot skończy pracę lub będzie cię potrzebować albo gdy rutyna przyniesie coś nowego, nawet jeśli aplikacja jest zamknięta.",
     android:
       "Żeby przychodziły od razu, w ustawieniach Androida zmień użycie baterii przez przeglądarkę na „Bez ograniczeń”.",
     blocked:
-      "Powiadomienia z Novogent są zablokowane. Zezwól na nie w ustawieniach przeglądarki dla tej strony, a potem włącz je tutaj.",
+      "Powiadomienia z Helpovi są zablokowane. Zezwól na nie w ustawieniach przeglądarki dla tej strony, a potem włącz je tutaj.",
     insecure:
-      "Powiadomienia wymagają bezpiecznego adresu. Żeby je włączyć, otwórz Novogent pod adresem https.",
+      "Powiadomienia wymagają bezpiecznego adresu. Żeby je włączyć, otwórz Helpovi pod adresem https.",
     desktop:
       "Gdy aplikacja na komputer działa, sama pokazuje powiadomienia zgodnie z tymi ustawieniami.",
-    unsupported: "Ta przeglądarka nie może odbierać powiadomień z Novogent.",
-    homeScreenPhone: "Żeby dostawać je na tym iPhonie, dodaj Novogent do ekranu początkowego.",
-    homeScreenPad: "Żeby dostawać je na tym iPadzie, dodaj Novogent do ekranu początkowego.",
+    unsupported: "Ta przeglądarka nie może odbierać powiadomień z Helpovi.",
+    homeScreenPhone: "Żeby dostawać je na tym iPhonie, dodaj Helpovi do ekranu początkowego.",
+    homeScreenPad: "Żeby dostawać je na tym iPadzie, dodaj Helpovi do ekranu początkowego.",
     homeScreenSteps:
-      "Dotknij Udostępnij, a potem Do ekranu początkowego. Otwórz Novogent z ekranu początkowego i włącz tutaj powiadomienia.",
+      "Dotknij Udostępnij, a potem Do ekranu początkowego. Otwórz Helpovi z ekranu początkowego i włącz tutaj powiadomienia.",
     noPush:
       "Tej przeglądarki nie udało się zarejestrować do powiadomień. Jeśli to okno prywatne, spróbuj w zwykłym.",
     unreachable:
-      "Nie udało się włączyć powiadomień, bo nie ma połączenia z Novogent. Sprawdź połączenie i spróbuj ponownie.",
+      "Nie udało się włączyć powiadomień, bo nie ma połączenia z Helpovi. Sprawdź połączenie i spróbuj ponownie.",
     loadError: "Nie udało się wczytać ustawień powiadomień.",
     test: "Wyślij próbne powiadomienie",
     testNote: "Na to urządzenie, żeby sprawdzić, czy dochodzą.",
@@ -247,9 +247,9 @@ export const notifications: Translated = {
       title: "Rozmowy głosowe",
       toggle: "Boty mogą do mnie dzwonić",
       off: "Żaden Bot do ciebie nie zadzwoni.",
-      on: "Boty dzwonią tam, gdzie masz otwarty Novogent, ale nigdy w godzinach ciszy.",
+      on: "Boty dzwonią tam, gdzie masz otwarty Helpovi, ale nigdy w godzinach ciszy.",
       onOwnQuiet:
-        "Boty dzwonią tam, gdzie masz otwarty Novogent. W godzinach ciszy tylko w ważnej sprawie.",
+        "Boty dzwonią tam, gdzie masz otwarty Helpovi. W godzinach ciszy tylko w ważnej sprawie.",
       asked: "Gdy o to poproszę",
       askedNote: "Na przykład „zadzwoń, gdy skończysz”.",
       notAskedBots: "Boty, które już nie dzwonią na twoją prośbę",

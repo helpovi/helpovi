@@ -144,7 +144,7 @@ export async function requestDesktopCode(urls: StackUrls): Promise<DesktopCode> 
   const response = await fetch(`${urls.server}/api/auth/device/code`, {
     method: "POST",
     headers: { "content-type": "application/json", origin: urls.web },
-    body: JSON.stringify({ client_id: "novogent-desktop" }),
+    body: JSON.stringify({ client_id: "helpovi-desktop" }),
   });
   const body: unknown = await response.json().catch(() => null);
   if (
@@ -473,7 +473,7 @@ export function createOwner(urls: StackUrls, credentials: Credentials): Owner {
     }
     await rpc(urls, "bots/list", undefined, cookies, 120_000);
     // "Not now" to the app's notification offer, which otherwise lands over a later test's page.
-    const answered = { name: "novogent:notifications:v2", value: "off" };
+    const answered = { name: "helpovi:notifications:v2", value: "off" };
     return { cookies, origins: [{ origin: urls.web, localStorage: [answered] }] };
   };
   const owner = {

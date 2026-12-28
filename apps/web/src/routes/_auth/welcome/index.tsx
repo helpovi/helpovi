@@ -1,4 +1,4 @@
-import { useWelcomeStart } from "@novogent/core/queries";
+import { useWelcomeStart } from "@helpovi/core/queries";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { SetupWait } from "@/components/onboarding/getting-ready";
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_auth/welcome/")({
 });
 
 /**
- * "Meet Novogent", once per browser. Get started goes to the first step still missing; someone who
+ * "Meet Helpovi", once per browser. Get started goes to the first step still missing; someone who
  * has seen it here goes there straight away. While Hermes has not answered yet, the wait shows.
  */
 function WelcomeScreen() {

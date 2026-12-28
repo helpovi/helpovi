@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { botAction } from "@novogent/db/schema/actions";
-import { decision } from "@novogent/db/schema/company";
-import { kanban } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { botAction } from "@helpovi/db/schema/actions";
+import { decision } from "@helpovi/db/schema/company";
+import { kanban } from "@helpovi/hermes";
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 

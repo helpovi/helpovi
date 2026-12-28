@@ -5,12 +5,12 @@ import {
   nameOf,
   NOTE_BARS,
   voiceNoteBars,
-} from "@novogent/core";
-import { useApi } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui-native/components/button";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core";
+import { useApi } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui-native/components/button";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Pause, Play } from "lucide-react-native";
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, View } from "react-native";

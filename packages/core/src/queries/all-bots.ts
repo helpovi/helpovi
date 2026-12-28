@@ -1,5 +1,5 @@
-import type { RosterWork } from "@novogent/api/schemas/roster";
-import { useTranslation } from "@novogent/i18n";
+import type { RosterWork } from "@helpovi/api/schemas/roster";
+import { useTranslation } from "@helpovi/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 

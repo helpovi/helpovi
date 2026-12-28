@@ -1,12 +1,12 @@
-import type { UsageHistory, UsageWindow } from "@novogent/api/schemas/budget";
+import type { UsageHistory, UsageWindow } from "@helpovi/api/schemas/budget";
 import type {
   CostlyWork,
   WorkCost,
   WorkCostInput,
   WorkLine,
   WorkUsage,
-} from "@novogent/api/schemas/work-cost";
-import { joinList, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/work-cost";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { useApi } from "./api.ts";

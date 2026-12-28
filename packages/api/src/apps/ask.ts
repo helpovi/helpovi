@@ -1,4 +1,4 @@
-import type { Database } from "@novogent/db";
+import type { Database } from "@helpovi/db";
 
 import { runAppAskAction } from "../company/ability-dispatch";
 import { budgetDesk } from "../company/budget";

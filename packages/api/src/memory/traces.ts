@@ -1,10 +1,10 @@
 import { randomBytes } from "node:crypto";
 
-import { severalPeople } from "@novogent/auth/bot-access";
-import { BOT_CHAT, readConversationsWith } from "@novogent/auth/conversations";
-import type { Database } from "@novogent/db";
-import { memoryTrace } from "@novogent/db/schema/memory-notes";
-import { groupOfTitle, type CallSession, type RecalledFact } from "@novogent/memory";
+import { severalPeople } from "@helpovi/auth/bot-access";
+import { BOT_CHAT, readConversationsWith } from "@helpovi/auth/conversations";
+import type { Database } from "@helpovi/db";
+import { memoryTrace } from "@helpovi/db/schema/memory-notes";
+import { groupOfTitle, type CallSession, type RecalledFact } from "@helpovi/memory";
 import { and, desc, eq, gte, inArray, isNull } from "drizzle-orm";
 import { z } from "zod";
 

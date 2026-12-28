@@ -4,11 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { goal, goalMeasurement } from "@novogent/db/schema/goals";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub, type kanban } from "@novogent/hermes";
-import { HERMES_MIN_VERSION } from "@novogent/hermes/install";
+import { user } from "@helpovi/db/schema/auth";
+import { goal, goalMeasurement } from "@helpovi/db/schema/goals";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub, type kanban } from "@helpovi/hermes";
+import { HERMES_MIN_VERSION } from "@helpovi/hermes/install";
 import { z } from "zod";
 
 import { accessFor } from "../access/access";
@@ -24,7 +24,7 @@ const HOUR = 60 * 60_000;
 /** A Hermes with a board, a working folder on disk and a clock that the looks go by. */
 async function setup(t: TestContext) {
   const { db, close } = createTestDatabase();
-  const home = mkdtempSync(join(tmpdir(), "novogent-data-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-data-"));
   t.after(() => {
     close();
     rmSync(home, { recursive: true, force: true });

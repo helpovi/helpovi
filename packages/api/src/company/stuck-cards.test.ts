@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { botCard } from "@novogent/db/schema/cards";
-import { orgMember } from "@novogent/db/schema/organization";
+import { botCard } from "@helpovi/db/schema/cards";
+import { orgMember } from "@helpovi/db/schema/organization";
 
 import { testPerson } from "../access/access.fixtures";
 import { companyBoard, createCompanyCard } from "./company-board";

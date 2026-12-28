@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "Dħalt bħala {{name}}",
     workspaces: "L-ispazji tax-xogħol tiegħek",
     remove: "Neħħi minn dan il-mowbajl",
-    connected: "{{host}} hu Novogent.",
+    connected: "{{host}} hu Helpovi.",
     offline: "{{host}} ma rrispondiex. Ara l-konnessjoni tiegħek, jew jekk is-server hux mixgħul.",
     serverTooOld: {
       title: "Dan l-ispazju tax-xogħol għandu bżonn aġġornament",
-      body: "{{host}} iħaddem Novogent eqdem minn dak li taħdem miegħu din l-app. Is-sid jista’ jaġġornah fuq il-web, f’Settings > Server.",
+      body: "{{host}} iħaddem Helpovi eqdem minn dak li taħdem miegħu din l-app. Is-sid jista’ jaġġornah fuq il-web, f’Settings > Server.",
     },
     appTooOld: {
       title: "Din l-app għandha bżonn aġġornament",
       reopen:
-        "{{host}} iħaddem Novogent iktar ġdid u għandu l-aġġornament. Agħlaq l-app u erġa’ iftaħha.",
+        "{{host}} iħaddem Helpovi iktar ġdid u għandu l-aġġornament. Agħlaq l-app u erġa’ iftaħha.",
       install:
-        "{{host}} iħaddem Novogent iktar ġdid minn dak li taħdem miegħu din l-app. Installa l-iktar app ġdida, imbagħad erġa’ iftaħha.",
+        "{{host}} iħaddem Helpovi iktar ġdid minn dak li taħdem miegħu din l-app. Installa l-iktar app ġdida, imbagħad erġa’ iftaħha.",
     },
   },
   signIn: {
@@ -31,7 +31,7 @@ export const phone: Translated = {
   pair: {
     scan: "Skennja kodiċi",
     where: "Fuq kompjuter fejn diġà dħalt fil-kont, iftaħ Settings > Dħul u sigurtà, u uri kodiċi.",
-    body: "Kompli biss jekk għadek kemm skennjajt kodiċi minn Novogent tiegħek.",
+    body: "Kompli biss jekk għadek kemm skennjajt kodiċi minn Helpovi tiegħek.",
     noCamera:
       "L-app ma tistax tuża l-kamera. Ħalliha fis-settings tal-mowbajl, jew daħħal l-indirizz.",
     unreachable:
@@ -47,9 +47,9 @@ export const phone: Translated = {
     bodyAndroid:
       "L-app titlob wiċċek, il-marka ta’ subgħajk jew il-lock tal-iskrin meta terġa’ lura għaliha. Il-kontenut tagħha ma jidhirx meta taqleb bejn l-apps, u l-iscreenshots tal-app huma mitfijin.",
     noPasscode: "L-ewwel iffissa lock tal-iskrin fis-settings tal-mowbajl.",
-    locked: "Novogent imsakkar",
+    locked: "Helpovi imsakkar",
     unlock: "Iftaħ",
-    ask: "Iftaħ Novogent",
+    ask: "Iftaħ Helpovi",
   },
   files: {
     from: "Minn fejn?",
@@ -72,12 +72,12 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Il-mowbajl tiegħek jimblokka n-notifiki ta’ Novogent. Ħallihom fis-settings tal-mowbajl, imbagħad ixgħel dan.",
+      "Il-mowbajl tiegħek jimblokka n-notifiki ta’ Helpovi. Ħallihom fis-settings tal-mowbajl, imbagħad ixgħel dan.",
     noPush:
       "Dan il-mowbajl ma rnexxilux jirreġistra għan-notifiki ma’ Google Play. Erġa’ pprova iktar tard.",
-    general: "Għandek aħbarijiet. Iftaħ Novogent biex tarahom.",
+    general: "Għandek aħbarijiet. Iftaħ Helpovi biex tarahom.",
     sending: "Qed tintbagħat ir-risposta tiegħek",
-    failed: "Ir-risposta tiegħek ma waslitx. Iftaħ Novogent biex twieġeb.",
+    failed: "Ir-risposta tiegħek ma waslitx. Iftaħ Helpovi biex twieġeb.",
     gone: "Dak li kienet dwaru din in-notifika m’għadux hawn.",
     channel: {
       requests: "Talbiet u deċiżjonijiet",
@@ -90,7 +90,7 @@ export const phone: Translated = {
   progress: {
     channel: "Bots qed jaħdmu",
     stopping: "Qed jieqaf",
-    failed: "Ma waqafx. Iftaħ Novogent",
+    failed: "Ma waqafx. Iftaħ Helpovi",
   },
   board: {
     choose: "Agħżel",
@@ -132,9 +132,9 @@ export const phone: Translated = {
     sendLink: "Ibgħat il-link",
     openPhoneSettings: "Iftaħ is-settings tal-mowbajl",
     notifyAlways:
-      "Novogent jgħarrfek meta Bot ilesti, ikollu bżonnok jew ikollu aħbarijiet minn rutina, anki meta jkun magħluq.",
+      "Helpovi jgħarrfek meta Bot ilesti, ikollu bżonnok jew ikollu aħbarijiet minn rutina, anki meta jkun magħluq.",
     notifyWhileOpen:
-      "Novogent jgħarrfek meta Bot ilesti, ikollu bżonnok jew ikollu aħbarijiet minn rutina, waqt li l-app tkun miftuħa. Meta tkun magħluqa, hawn ma jasal xejn.",
+      "Helpovi jgħarrfek meta Bot ilesti, ikollu bżonnok jew ikollu aħbarijiet minn rutina, waqt li l-app tkun miftuħa. Meta tkun magħluqa, hawn ma jasal xejn.",
     notifyUnsupported:
       "Dan il-mowbajl m’għandux Google Play services, li jġorru n-notifiki, għalhekk hawn ma jaslu l-ebda notifiki.",
     menuHint:
@@ -176,9 +176,9 @@ export const phone: Translated = {
       "Dan il-mowbajl jitlef l-ispazju tax-xogħol f’{{address}}. Wara, iftħu hawn f’{{next}}.",
     leavingPhoneThere:
       "Dan il-mowbajl jitlef l-ispazju tax-xogħol. Wara jinfetaħ biss fuq il-kompjuter tas-server innifsu, f’http://localhost:{{port}}.",
-    elsewhere: "Novogent sejjer f’indirizz ġdid. Iftħu hemm ftit ieħor.",
+    elsewhere: "Helpovi sejjer f’indirizz ġdid. Iftħu hemm ftit ieħor.",
     onlyThere:
-      "Issa Novogent jinfetaħ biss fuq il-kompjuter tas-server innifsu. Uża dan l-indirizz hemm.",
+      "Issa Helpovi jinfetaħ biss fuq il-kompjuter tas-server innifsu. Uża dan l-indirizz hemm.",
     notThereYet:
       "Fl-indirizz il-ġdid għad ma jirrispondi xejn minn dan il-mowbajl. Erġa’ pprova ftit ieħor.",
   },

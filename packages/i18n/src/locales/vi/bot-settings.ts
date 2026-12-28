@@ -47,7 +47,7 @@ export const botSettings: Translated = {
       "Có hiệu lực khi tính năng nhắn tin khởi động lại. Chỉ một số ứng dụng hiện được.",
     interim: "Cho biết Bot đang làm gì",
     interimNote:
-      "Các tin nhắn ngắn trong lúc Bot làm việc, trước câu trả lời cuối cùng. Áp dụng cả trong Novogent.",
+      "Các tin nhắn ngắn trong lúc Bot làm việc, trước câu trả lời cuối cùng. Áp dụng cả trong Helpovi.",
     footer: "Thêm chi tiết dưới câu trả lời",
     footerNote: "Một dòng cho biết mô hình và ngữ cảnh đã đầy bao nhiêu.",
   },
@@ -99,7 +99,7 @@ export const botSettings: Translated = {
     save: "Lưu",
     openPage: "Mở trang đó",
     held: {
-      action: "Cài đặt này có chỗ riêng trong Novogent, hãy thay đổi ở đó.",
+      action: "Cài đặt này có chỗ riêng trong Helpovi, hãy thay đổi ở đó.",
       secret:
         "Mục này chứa mật khẩu hoặc khóa nên không bao giờ được hiện. Bạn thêm mật khẩu trong trang Mật khẩu của Bot.",
       shape: "Cài đặt này gồm nhiều giá trị nên không thay đổi được ở đây.",
@@ -111,11 +111,11 @@ export const botSettings: Translated = {
       allowedCommands:
         "Lệnh trong danh sách này được chạy mà không cần hỏi. Bạn thêm lệnh khi trả lời yêu cầu của Bot.",
       container: "Mục này sẽ cho lệnh của Bot thoát ra khỏi không gian khép kín nơi chúng chạy.",
-      suggestions: "Novogent không hiện tin nhắn gợi ý nên mỗi gợi ý chỉ tốn thêm tiền.",
-      apiHost: "Novogent tự dùng phần này của Hermes.",
+      suggestions: "Helpovi không hiện tin nhắn gợi ý nên mỗi gợi ý chỉ tốn thêm tiền.",
+      apiHost: "Helpovi tự dùng phần này của Hermes.",
       remoteAccess:
         "Mục này sẽ mở thêm một lối vào máy tính. Phần Truy cập từ xa trong Cài đặt quyết định ai được vào.",
-      skillWords: "Novogent giữ mục này đủ rộng để Bot biết khi nào cần dùng từng kỹ năng.",
+      skillWords: "Helpovi giữ mục này đủ rộng để Bot biết khi nào cần dùng từng kỹ năng.",
     },
   },
 };

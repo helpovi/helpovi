@@ -176,9 +176,9 @@ export const mail: Translated = {
     files: "Fylgiskjöl: {{files}}",
   },
   letter: {
-    answer: "{{name}} svaraði þessu í Novogent. Allt samtalið: {{url}}",
-    confirmSubject: "Staðfestu netfangið þitt fyrir Novogent",
+    answer: "{{name}} svaraði þessu í Helpovi. Allt samtalið: {{url}}",
+    confirmSubject: "Staðfestu netfangið þitt fyrir Helpovi",
     confirm:
-      "Halló,\n\nef þú staðfestir {{address}} getur þú áframsent póst þaðan til Bottans {{name}} og fengið svarið hér.\n\nOpnaðu þennan tengil með þinni innskráningu í Novogent. Hann gildir í einn sólarhring:\n{{url}}\n\nEf þú veist ekki um hvað þetta snýst skaltu ekki gera neitt.",
+      "Halló,\n\nef þú staðfestir {{address}} getur þú áframsent póst þaðan til Bottans {{name}} og fengið svarið hér.\n\nOpnaðu þennan tengil með þinni innskráningu í Helpovi. Hann gildir í einn sólarhring:\n{{url}}\n\nEf þú veist ekki um hvað þetta snýst skaltu ekki gera neitt.",
   },
 };

@@ -1,8 +1,8 @@
-import { fileCategory } from "@novogent/api/schemas/file-kinds";
-import { dateFormat, type FoundLink } from "@novogent/core";
-import { useChatFinds } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
+import { fileCategory } from "@helpovi/api/schemas/file-kinds";
+import { dateFormat, type FoundLink } from "@helpovi/core";
+import { useChatFinds } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
 import { FileX2, Globe, Link2, MessageSquareQuote } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 

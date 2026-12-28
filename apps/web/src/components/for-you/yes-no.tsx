@@ -1,6 +1,6 @@
-import { Button } from "@novogent/ui/components/button";
+import { Button } from "@helpovi/ui/components/button";
 
-/** The two answers to something Novogent offers: the yes that takes it up and the plain no. */
+/** The two answers to something Helpovi offers: the yes that takes it up and the plain no. */
 export function YesNo({
   yes,
   no,

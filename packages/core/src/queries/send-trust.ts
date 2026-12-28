@@ -4,8 +4,8 @@ import {
   type SendCount,
   type SendSuggestion,
   type SendTrust,
-} from "@novogent/api/schemas/send-trust";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/send-trust";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 

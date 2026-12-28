@@ -45,7 +45,7 @@ export const botSettings: Translated = {
     streamingNote:
       "Počinje važiti kad se aplikacije za poruke ponovo pokrenu. To mogu prikazati samo neke od njih.",
     interim: "Usput javljaj šta radi",
-    interimNote: "Kratke poruke dok Bot radi, prije konačnog odgovora. Važi i u Novogentu.",
+    interimNote: "Kratke poruke dok Bot radi, prije konačnog odgovora. Važi i u Helpoviju.",
     footer: "Prikazuj detalje ispod odgovora",
     footerNote: "Red s nazivom modela i podatkom koliko mu je memorija popunjena.",
   },
@@ -100,7 +100,7 @@ export const botSettings: Translated = {
     save: "Sačuvaj",
     openPage: "Otvori tu stranicu",
     held: {
-      action: "Ova postavka ima svoje mjesto u Novogentu i mijenja se tamo.",
+      action: "Ova postavka ima svoje mjesto u Helpoviju i mijenja se tamo.",
       secret:
         "Ovdje stoji lozinka ili ključ, pa se vrijednost nikad ne prikazuje. Lozinke se dodaju na stranici „Lozinke” ovog Bota.",
       shape: "Ova postavka se sastoji od više vrijednosti, pa se ne može mijenjati ovdje.",
@@ -112,11 +112,11 @@ export const botSettings: Translated = {
       allowedCommands:
         "Komanda s ove liste izvršava se bez pitanja. Dodajete je kad odgovarate na zahtjev Bota.",
       container: "Ovim bi komande Bota mogle izaći iz zatvorenog prostora u kojem se izvršavaju.",
-      suggestions: "Novogent ne prikazuje predložene poruke, pa bi svaka samo trošila novac.",
-      apiHost: "Ovaj dio Hermesa koristi sam Novogent.",
+      suggestions: "Helpovi ne prikazuje predložene poruke, pa bi svaka samo trošila novac.",
+      apiHost: "Ovaj dio Hermesa koristi sam Helpovi.",
       remoteAccess:
         "Ovim bi se otvorio još jedan ulaz u računar. Ko smije ući, određuje daljinski pristup u postavkama.",
-      skillWords: "Novogent ovdje ostavlja dovoljno mjesta da Bot zna kad koristiti koju vještinu.",
+      skillWords: "Helpovi ovdje ostavlja dovoljno mjesta da Bot zna kad koristiti koju vještinu.",
     },
   },
 };

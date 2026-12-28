@@ -1,4 +1,4 @@
-import { folderSearch } from "@novogent/core";
+import { folderSearch } from "@helpovi/core";
 import { useLocalSearchParams } from "expo-router";
 
 import { FileView } from "@/components/files/file-view";

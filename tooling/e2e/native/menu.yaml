@@ -1,5 +1,5 @@
 # The menu follows a finger from the start edge of a page that has its button, and only there.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -39,7 +39,7 @@ appId: com.novogent.bot
     timeout: 5000
 
 # Beside the tabs, where iOS would otherwise go back.
-- openLink: novogent://routines
+- openLink: helpovi://routines
 - tapOn:
     text: "Open|Aç"
     optional: true

@@ -1,9 +1,9 @@
-import { CHAT_WIDTHS, type ChatWidth } from "@novogent/api/schemas/appearance";
-import { TEXT_SIZES, interfaceLanguageChoices, type TextSize, type Theme } from "@novogent/core";
-import { isBeta, useTranslation } from "@novogent/i18n";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Select } from "@novogent/ui/components/select";
-import { Slider } from "@novogent/ui/components/slider";
+import { CHAT_WIDTHS, type ChatWidth } from "@helpovi/api/schemas/appearance";
+import { TEXT_SIZES, interfaceLanguageChoices, type TextSize, type Theme } from "@helpovi/core";
+import { isBeta, useTranslation } from "@helpovi/i18n";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Select } from "@helpovi/ui/components/select";
+import { Slider } from "@helpovi/ui/components/slider";
 import {
   Monitor,
   Moon,

@@ -35,10 +35,10 @@ const heights: Record<Width, number> = { 1280: 800, 768: 1024, 390: 844 };
 const locales: Record<Language, string> = { tr: "tr-TR", en: "en-US" };
 
 /** The PNG text keyword the stamp is stored under. */
-export const STAMP_KEYWORD = "novogent-evidence";
+export const STAMP_KEYWORD = "helpovi-evidence";
 
 /** Set by `pnpm smoke --evidence`: every state is captured at each width, theme and language. */
-export const evidenceRun = process.env.NOVOGENT_SMOKE_EVIDENCE === "1";
+export const evidenceRun = process.env.HELPOVI_SMOKE_EVIDENCE === "1";
 
 /** What an ordinary run checks a state at: a phone, in Turkish, still in both themes. */
 const checkWidths: readonly Width[] = [390];

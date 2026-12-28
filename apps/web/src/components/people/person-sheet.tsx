@@ -1,18 +1,18 @@
-import type { AccessState } from "@novogent/api/schemas/bot-access";
-import type { OrgMember } from "@novogent/api/schemas/organization";
-import { type CompanyPerson, PERMISSIONS } from "@novogent/api/schemas/people";
+import type { AccessState } from "@helpovi/api/schemas/bot-access";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
+import { type CompanyPerson, PERMISSIONS } from "@helpovi/api/schemas/people";
 import {
   accessOthers,
   useAccessState,
   useAccountOpen,
   useOwnerSwitch,
   usePersonPermissions,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { SearchField } from "@novogent/ui/components/search-field";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Switch } from "@novogent/ui/components/switch";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { SearchField } from "@helpovi/ui/components/search-field";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Switch } from "@helpovi/ui/components/switch";
 import { useState } from "react";
 
 import { Sheet } from "@/components/bot-page/sheet";

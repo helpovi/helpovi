@@ -3,11 +3,11 @@ import type { Translated } from "../../translation";
 export const transfer: Translated = {
   title: "De werkruimte verhuizen",
   intro:
-    "Neem de instellingen en Bots mee naar een andere Novogent, of haal ze uit een andere binnen.",
+    "Neem de instellingen en Bots mee naar een andere Helpovi, of haal ze uit een andere binnen.",
   settings: {
     title: "Instellingen van de werkruimte",
     explain:
-      "Het beleid, de doelen en projecten, de budgetten en van elke Bot de plek in het organogram en wat die beheert, samen in één bestand. Een andere Novogent neemt dit over als wijzigingen van de eigenaar. Elke wijziging komt daar in het logboek, waar je die ongedaan kunt maken. Mensen, functies en geschiedenis blijven hier.",
+      "Het beleid, de doelen en projecten, de budgetten en van elke Bot de plek in het organogram en wat die beheert, samen in één bestand. Een andere Helpovi neemt dit over als wijzigingen van de eigenaar. Elke wijziging komt daar in het logboek, waar je die ongedaan kunt maken. Mensen, functies en geschiedenis blijven hier.",
     export: "Instellingen exporteren",
     exporting: "Exporteren…",
     exportFailed: "De instellingen exporteren is niet gelukt. Probeer het opnieuw.",
@@ -15,7 +15,7 @@ export const transfer: Translated = {
     importing: "Importeren…",
     ownerOnly:
       "Alleen een eigenaar haalt de instellingen en Bots uit deze werkruimte of brengt ze binnen.",
-    notSettings: "Dit is geen bestand met Novogent-instellingen.",
+    notSettings: "Dit is geen bestand met Helpovi-instellingen.",
     tooLong: "Het beleid in dat bestand is te lang voor de instructies van de Bots.",
     unreachable:
       "De Bots zijn nu niet bereikbaar, dus er is niets geïmporteerd. Probeer het zo opnieuw.",

@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Hopp over",
   welcome: {
-    title: "Bli kjent med Novogent",
+    title: "Bli kjent med Helpovi",
     body: "Boter som jobber for deg på din egen datamaskin.",
     start: "Kom i gang",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Gjør det til ditt",
     body: "Velg språk og utseende. Du kan endre dem når som helst i Innstillinger.",
     detected: "Hentet fra språket på denne enheten.",
-    fallback: "Novogent finnes ikke på enhetens språk ennå, så det starter på engelsk.",
+    fallback: "Helpovi finnes ikke på enhetens språk ennå, så det starter på engelsk.",
     continue: "Fortsett",
   },
   ready: {
     title: "Gjør klar",
-    body: "Novogent kobler til Hermes.",
+    body: "Helpovi kobler til Hermes.",
     slow: "Holder fortsatt på. Første oppstart kan ta et minutt eller to.",
     failedTitle: "Fikk ikke kontakt med Hermes",
     failedBody:
-      "Novogent-serveren får ikke kontakt med Hermes. Sjekk at Hermes kjører, og prøv igjen.",
+      "Helpovi-serveren får ikke kontakt med Hermes. Sjekk at Hermes kjører, og prøv igjen.",
     retry: "Prøv igjen",
     later: "Hopp over inntil videre",
   },
@@ -44,7 +44,7 @@ export const onboarding: Translated = {
     body: "Dette er den første Boten du snakker med. Du kan endre navnet når som helst.",
   },
   purpose: {
-    title: "Hva vil du bruke Novogent til?",
+    title: "Hva vil du bruke Helpovi til?",
     body: "Valget former menyen og den første chatten med Boten din. Du kan bruke alle funksjoner uansett.",
     personal: {
       title: "Personlig assistent",
@@ -97,7 +97,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Arbeidsområdet ditt er ikke helt klart ennå",
-    body: "Den som satte opp Novogent, er ikke ferdig ennå. Når alt er klart, går denne siden videre av seg selv.",
+    body: "Den som satte opp Helpovi, er ikke ferdig ennå. Når alt er klart, går denne siden videre av seg selv.",
     model: "Dette gjenstår: en modell Botene kan tenke med.",
     bot: "Hovedboten gjør seg fortsatt klar.",
     lookAround: "Se deg rundt likevel",

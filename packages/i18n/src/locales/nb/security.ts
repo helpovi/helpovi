@@ -43,7 +43,7 @@ export const security: Translated = {
   authenticator: {
     title: "Autentiseringsapp",
     footer:
-      "Etter passordet ber Novogent om koden en app på telefonen din viser. En passnøkkel trenger ingen kode.",
+      "Etter passordet ber Helpovi om koden en app på telefonen din viser. En passnøkkel trenger ingen kode.",
     on: "På",
     off: "Av",
     needsPassword: "Angi et passord først. En passnøkkel trenger ingen kode.",
@@ -62,11 +62,11 @@ export const security: Translated = {
     download: "Last ned",
     share: "Lagre eller del",
     saved: "Jeg har lagret dem",
-    fileName: "novogent-reservekoder",
-    appTitle: "Legg til Novogent i appen din",
+    fileName: "helpovi-reservekoder",
+    appTitle: "Legg til Helpovi i appen din",
     appBody: "Skann denne med autentiseringsappen, og skriv inn de seks sifrene den viser.",
     appHere:
-      "Legg til Novogent i autentiseringsappen på denne telefonen, og skriv inn de seks sifrene den viser.",
+      "Legg til Helpovi i autentiseringsappen på denne telefonen, og skriv inn de seks sifrene den viser.",
     openApp: "Åpne i appen",
     noApp: "Ingen app på denne telefonen tar imot nøkkelen. Kopier den og legg den til for hånd.",
     key: "Eller skriv inn denne nøkkelen",
@@ -83,16 +83,16 @@ export const security: Translated = {
     scan: "Skann denne koden med telefonen. Den virker én gang, i fem minutter, og logger inn telefonen som deg, så ikke vis den til noen andre.",
     done: "Telefonen din er logget inn.",
     unreachable:
-      "En telefon kan ikke nå denne Novogent ennå, fordi den bare svarer på sin egen datamaskin. Eieren kan endre det under Innstillinger, Fjerntilgang.",
+      "En telefon kan ikke nå denne Helpovi ennå, fordi den bare svarer på sin egen datamaskin. Eieren kan endre det under Innstillinger, Fjerntilgang.",
     failed: "Koden kunne ikke lages. Sjekk nettforbindelsen og prøv igjen.",
   },
   devices: {
-    phoneApp: "Novogent-telefonapp",
+    phoneApp: "Helpovi-telefonapp",
     title: "Enheter",
     footer: "Når du logger ut en enhet, avsluttes innloggingen der. Enheten kan logge inn igjen.",
     thisDevice: "Denne enheten",
     lastActive: "Sist aktiv: {{time}}",
-    desktop: "Novogents skrivebordsapp",
+    desktop: "Helpovis skrivebordsapp",
     unknown: "Ukjent enhet",
     signOut: "Logg ut",
     signOutOthers: "Logg ut av alle andre enheter",

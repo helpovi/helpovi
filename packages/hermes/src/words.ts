@@ -60,11 +60,11 @@ const FOLDER_REFERENCE = new RegExp(
 /** Whether Hermes would read a file, a listing or the history of the working folder into the text. */
 export const namesFolderFiles = (text: string): boolean => FOLDER_REFERENCE.test(settled(text));
 
-// The words Hermes and Novogent put around what is not the person's own; `company/decision-mark.ts`,
+// The words Hermes and Helpovi put around what is not the person's own; `company/decision-mark.ts`,
 // `lookout/mark.ts` and `voice-note.ts` in `packages/api` read theirs back.
 const SERVER_MARK =
-  /\[(?=Novogent (?:decision|answer|secret|scan|settings|carry|wait|plan|mail) |User message\]|Internal notification, not user input\]|The user sent an image~)/gi;
-const COMPOSED_MARK = /\[(?=Novogent note |User sent audio:)/gi;
+  /\[(?=Helpovi (?:decision|answer|secret|scan|settings|carry|wait|plan|mail) |User message\]|Internal notification, not user input\]|The user sent an image~)/gi;
+const COMPOSED_MARK = /\[(?=Helpovi note |User sent audio:)/gi;
 const FILE_CONTEXT = /--- (?=Attached Context ---)/gi;
 
 const withoutServerMarks = (text: string) =>
@@ -96,7 +96,7 @@ export const quotedWords = (text: string): string => withoutMarks(inert(text));
 export function unsignedWords(text: string, hidden = false): string {
   const own = inert(text);
   const words =
-    hidden || !own.startsWith("[Novogent ")
+    hidden || !own.startsWith("[Helpovi ")
       ? withoutMarks(own)
       : own.charAt(0) + withoutMarks(own.slice(1));
   return OPENS_COMMAND.test(words) ? `[Message] ${words}` : words;

@@ -74,7 +74,7 @@ export const routines: Translated = {
     unread: "Kryhet më rrallë, sepse nuk e ka lexuar askush që nga {{date}}",
     unreadPaused: "Në pauzë, sepse nuk e ka lexuar askush që nga {{date}}",
     unreadHelp:
-      "Kryhet përsëri në oraret e zakonshme sapo dikush të hapë një rezultat a bisedën e Botit, dhe pastaj një herë menjëherë për atë që u la jashtë. Novogent ruan vetëm që dikush lexoi, kurrë kush.",
+      "Kryhet përsëri në oraret e zakonshme sapo dikush të hapë një rezultat a bisedën e Botit, dhe pastaj një herë menjëherë për atë që u la jashtë. Helpovi ruan vetëm që dikush lexoi, kurrë kush.",
     asBefore: "Kryeje si më parë",
     skip: "Kapërce këtë ekzekutim",
     skipFor: "Kapërce këtë ekzekutim të rutinës {{routine}}",
@@ -334,7 +334,7 @@ export const routines: Translated = {
     watches: "Vëzhgon",
     watchesPage: "{{page}}. Një ekzekutim e zgjon Botin vetëm kur kjo faqe ka ndryshuar.",
     runsFirst: "Ekzekutohet më parë",
-    runsFirstOutside: "{{file}} (caktuar jashtë Novogent)",
+    runsFirstOutside: "{{file}} (caktuar jashtë Helpovi)",
     runsFirstChanged:
       "Skedari, ose një pranë tij, ndryshoi pasi u caktua, ndaj nuk ekzekutohet derisa ta ruajë përsëri një pronar.",
     afterChanges: {

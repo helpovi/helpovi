@@ -1,4 +1,4 @@
-// Builds the `novogent` package: the `novogent` command, the server, the web app, Novogent's Hermes
+// Builds the `helpovi` package: the `helpovi` command, the server, the web app, Helpovi's Hermes
 // plugin, the database migrations and the ready-made templates, laid out as `src/layout.ts` reads
 // them, then packs it with pnpm. The package's dependencies are exactly the bare imports the server
 // bundle kept, at the versions the workspace resolved, and its shrinkwrap pins everything under
@@ -19,7 +19,7 @@ import { builtinModules } from "node:module";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { shrinkwrap } from "@novogent/installer/shrinkwrap";
+import { shrinkwrap } from "@helpovi/installer/shrinkwrap";
 
 const cli = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const root = resolve(cli, "../..");
@@ -43,7 +43,7 @@ const read = (command, commandArgs) =>
 if (!args.has("--no-build")) {
   sh("pnpm", ["--filter", "server", "build"]);
   sh("pnpm", ["--filter", "web", "build"]);
-  sh("pnpm", ["--filter", "@novogent/cli", "build"]);
+  sh("pnpm", ["--filter", "@helpovi/cli", "build"]);
 }
 
 rmSync(out, { recursive: true, force: true });
@@ -112,10 +112,10 @@ for (const file of [...files(join(out, "server")), ...files(join(out, "bin"))]) 
   }
 }
 
-const version = /NOVOGENT_VERSION = "([^"]+)"/.exec(
+const version = /HELPOVI_VERSION = "([^"]+)"/.exec(
   readFileSync(join(root, "packages", "api", "src", "version.ts"), "utf8"),
 )?.[1];
-if (!version) throw new Error("packages/api/src/version.ts names no NOVOGENT_VERSION");
+if (!version) throw new Error("packages/api/src/version.ts names no HELPOVI_VERSION");
 const minNode = /MIN_NODE = "([^"]+)"/.exec(
   readFileSync(join(root, "packages", "installer", "src", "detect", "system.ts"), "utf8"),
 )?.[1];
@@ -132,13 +132,13 @@ if (!commit)
   }
 
 const manifest = {
-  name: "novogent",
+  name: "helpovi",
   version,
   description: "Run a company with AI employees, called Bots, on your own machine.",
   license,
-  homepage: "https://github.com/novogent/novogent",
+  homepage: "https://github.com/helpovi/helpovi",
   type: "module",
-  bin: { novogent: "bin/novogent.mjs" },
+  bin: { helpovi: "bin/helpovi.mjs" },
   files: [
     "bin",
     "server",
@@ -153,7 +153,7 @@ const manifest = {
   ],
   engines: { node: `>=${minNode}` },
   dependencies,
-  novogent: { workspaces: 1, commit, builtAt: new Date().toISOString() },
+  helpovi: { workspaces: 1, commit, builtAt: new Date().toISOString() },
 };
 // pnpm keeps each package it installed under `<name>@<version>`, with its peers behind a `_`.
 const store = join(root, "node_modules", ".pnpm");
@@ -175,7 +175,7 @@ const write = (name, data) => writeFileSync(join(out, name), `${JSON.stringify(d
 write("package.json", manifest);
 write("npm-shrinkwrap.json", pinned);
 console.log(
-  `novogent ${version}: ${Object.keys(dependencies).length} dependencies, ${Object.keys(pinned.packages).length - 1} packages pinned`,
+  `helpovi ${version}: ${Object.keys(dependencies).length} dependencies, ${Object.keys(pinned.packages).length - 1} packages pinned`,
 );
 for (const [name, at] of Object.entries(dependencies)) console.log(`  ${name} ${at}`);
 

@@ -19,7 +19,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} 在这里无法加入通话",
-    body: "它所在的电脑，或上面的 Google Meet 插件版本不支持此功能。Novogent 更新后可能恢复。",
+    body: "它所在的电脑，或上面的 Google Meet 插件版本不支持此功能。Helpovi 更新后可能恢复。",
   },
   away: "{{name}} 所在的电脑暂时没有响应，因此无法加入通话。",
   noRight: "你可以在这里阅读自己的记录。要让 {{name}} 加入通话，需要有给它布置任务的权限。",

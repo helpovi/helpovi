@@ -1,5 +1,5 @@
-import { useAccessStatus, useCompanyContents, useCompanySpending } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useAccessStatus, useCompanyContents, useCompanySpending } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeftRight, Bot as BotIcon, ChartPie, Network, Users, Wallet } from "lucide-react";
 
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_auth/settings/company")({
 
 /**
  * The company as everyone in it sees it: its name, colour and logo, which the owner picks, who and
- * what is in it, its budget this month, and moving it to another Novogent.
+ * what is in it, its budget this month, and moving it to another Helpovi.
  */
 function CompanySettingsScreen() {
   const { t } = useTranslation();

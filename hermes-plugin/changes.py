@@ -1,6 +1,6 @@
 """Whether anything happened here since a routine's last completed run.
 
-A routine that runs only after changes has a small script Novogent writes into the Bot's `scripts/`.
+A routine that runs only after changes has a small script Helpovi writes into the Bot's `scripts/`.
 Hermes runs it before the Bot, outside this package, and it loads this file by its path: nothing at
 the top may import from the plugin. `check` compares the board, the working folder and the goals
 with the last completed run, and ends the run without the Bot when all three stand as they did.
@@ -17,7 +17,7 @@ import time
 from hashlib import sha256
 from pathlib import Path
 
-NAME = re.compile(r"^novogent-changes-[0-9a-f]{16}\.py$")
+NAME = re.compile(r"^helpovi-changes-[0-9a-f]{16}\.py$")
 # What the board writes while nothing about the work itself changes.
 NOISE = ("heartbeat", "claim_rejected", "respawn_guarded", "skipped_nonspawnable", "worker_registered")
 SKIPPED = frozenset({"node_modules", "__pycache__"})
@@ -87,7 +87,7 @@ def _files(folder: str, since: float, own: list) -> bool:
 def _goals_file() -> Path:
     from hermes_constants import get_default_hermes_root
 
-    return get_default_hermes_root() / "novogent" / "goals.md"
+    return get_default_hermes_root() / "helpovi" / "goals.md"
 
 
 def _goals() -> str:

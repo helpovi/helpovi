@@ -5,14 +5,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { TestContext } from "node:test";
 
-import type { Session } from "@novogent/auth";
-import { session, user } from "@novogent/db/schema/auth";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
-import { HERMES_MIN_VERSION } from "@novogent/hermes/install";
+import type { Session } from "@helpovi/auth";
+import { session, user } from "@helpovi/db/schema/auth";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
+import { HERMES_MIN_VERSION } from "@helpovi/hermes/install";
 import { createRouterClient } from "@orpc/server";
 
-import { NOVOGENT_VERSION } from "../version";
+import { HELPOVI_VERSION } from "../version";
 import { enrolledKey, pairingKeys, type MachineEntry } from "./handshake";
 import { bindTestProfiles } from "./identity.fixtures";
 import { CompanyHermes, companyBots } from "./installations";
@@ -50,7 +50,7 @@ export async function enrollmentFixture(t: TestContext) {
   assert.ok(account);
   const owner: Session = { user: { ...person, superadmin: true }, session: account };
   // A company writes files into its Hermes home, so each home is a folder of its own.
-  const folder = mkdtempSync(join(tmpdir(), "novogent-enrollment-"));
+  const folder = mkdtempSync(join(tmpdir(), "helpovi-enrollment-"));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
   const hub = (name: string) =>
     new HermesHub({
@@ -105,7 +105,7 @@ export async function enrollmentFixture(t: TestContext) {
       company: root,
       installation,
       connection: randomUUID(),
-      version: NOVOGENT_VERSION,
+      version: HELPOVI_VERSION,
       hermes: HERMES_MIN_VERSION,
     };
     const lifetime = new AbortController();

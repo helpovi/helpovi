@@ -1,11 +1,11 @@
-import type { SetupState } from "@novogent/api/schemas/setup";
-import { useWaitingFor } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Card } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+import type { SetupState } from "@helpovi/api/schemas/setup";
+import { useWaitingFor } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Circle } from "lucide-react-native";
 import { View } from "react-native";
 

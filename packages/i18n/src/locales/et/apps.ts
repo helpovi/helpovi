@@ -86,9 +86,9 @@ export const apps: Translated = {
     preview: "Sinu tehtud foto",
     limit: "Üks salvestis võib kesta kuni 10 minutit.",
     refused:
-      "See seade ei luba Novogentil seda kasutada. Anna luba brauseri või seadme seadetes ja proovi uuesti.",
+      "See seade ei luba Helpovil seda kasutada. Anna luba brauseri või seadme seadetes ja proovi uuesti.",
     missing: "Selles seadmes pole selleks sobivat kaamerat või mikrofoni.",
-    insecure: "See töötab ainult siis, kui Novogent on avatud https-aadressil.",
+    insecure: "See töötab ainult siis, kui Helpovi on avatud https-aadressil.",
     failed: "Käivitada ei õnnestunud. Võib-olla kasutab seda mõni teine rakendus.",
     retry: "Proovi uuesti",
   },

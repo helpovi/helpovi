@@ -17,7 +17,7 @@ class RoutineRoutesTest(unittest.TestCase):
     def client(self):
         home = self.enterContext(tempfile.TemporaryDirectory())
         self.enterContext(mock.patch.dict(os.environ, {"HERMES_HOME": home}))
-        spec = importlib.util.spec_from_file_location("novogent_plugin_routines", ROUTES)
+        spec = importlib.util.spec_from_file_location("helpovi_plugin_routines", ROUTES)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         app = FastAPI()

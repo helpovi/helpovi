@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { personalLook } from "@novogent/db/schema/routine-help";
-import { createTestDatabase } from "@novogent/db/testing";
+import { user } from "@helpovi/db/schema/auth";
+import { personalLook } from "@helpovi/db/schema/routine-help";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import { actionArgs } from "./actions";
 import { RepeatDesk } from "./repeats";

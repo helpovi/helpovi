@@ -1,6 +1,6 @@
 # Work seen through: a goal with the task that serves it, a routine that ran at its own time, and a
 # move the board refuses because the task is gone.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -18,7 +18,7 @@ appId: com.novogent.bot
       DO: handOver
       BOT: ada
       TEXT: List the harbours
-- openLink: novogent://company/goals
+- openLink: helpovi://company/goals
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -57,7 +57,7 @@ appId: com.novogent.bot
       DO: often
       BOT: ada
       TEXT: Phone minute
-- openLink: novogent://routines
+- openLink: helpovi://routines
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -114,7 +114,7 @@ appId: com.novogent.bot
     env:
       DO: card
       TEXT: Paint the pier
-- openLink: novogent://board/${output.card}
+- openLink: helpovi://board/${output.card}
 - tapOn:
     text: "Open|Aç"
     optional: true

@@ -1,5 +1,5 @@
-import type { HostedAccount } from "@novogent/api/schemas/hosted-apps";
-import { useTranslation } from "@novogent/i18n";
+import type { HostedAccount } from "@helpovi/api/schemas/hosted-apps";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useApi } from "./api.ts";

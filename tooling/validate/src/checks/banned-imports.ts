@@ -14,7 +14,7 @@ import { isManifest, manifestDependencies } from "../workspace";
  *     anywhere but `packages/hermes`: AGENTS.md "The protocol comes from the installed Hermes" makes
  *     `packages/hermes` the one place that loads Hermes code, at runtime, from the installed version;
  *   - the Hermes dashboard's own frontend or web server, everywhere: AGENTS.md "The interface is
- *     Novogent" forbids using or embedding the dashboard as an interface.
+ *     Helpovi" forbids using or embedding the dashboard as an interface.
  */
 
 const CHECK_ID = "banned-imports";
@@ -65,16 +65,16 @@ const judge = (specifier: string, relativePath: string): Finding | null => {
   }
   if (isHermesDashboard(specifier)) {
     return {
-      message: `"${specifier}" is the Hermes dashboard's interface; Novogent never uses or embeds it.`,
+      message: `"${specifier}" is the Hermes dashboard's interface; Helpovi never uses or embeds it.`,
       suggestion:
-        "Build the screen in Novogent (packages/ui, apps/web, apps/native); the dashboard is only an API host behind the server.",
+        "Build the screen in Helpovi (packages/ui, apps/web, apps/native); the dashboard is only an API host behind the server.",
     };
   }
   if (isHermesPath(specifier) && !relativePath.startsWith(HERMES_OWNER)) {
     return {
       message: `"${specifier}" reaches into a Hermes install; only packages/hermes loads Hermes code.`,
       suggestion:
-        "Use the Novogent API on a client, or @novogent/hermes on the server, which loads the installed Hermes at runtime.",
+        "Use the Helpovi API on a client, or @helpovi/hermes on the server, which loads the installed Hermes at runtime.",
     };
   }
   return null;

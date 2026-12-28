@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "pamiętaj honcho przypomnij zapomnij",
       server: "hermes stan dysk magazyn aktualizacja",
       deleted: "kosz usunięte cofnij przywróć",
-      about: "novogent wersja licencja co nowego",
+      about: "helpovi wersja licencja co nowego",
     },
     home: "strona główna początek start lista czaty rozmowy",
     settings: "preferencje opcje wygląd",

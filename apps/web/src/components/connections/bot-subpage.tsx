@@ -1,5 +1,5 @@
-import { useBotOf } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useBotOf } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import type { LinkProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
@@ -7,7 +7,7 @@ import { BackButton } from "@/components/back-button";
 import { BotFace } from "@/components/bot-face";
 import { Page } from "@/components/page";
 
-export { useBotOf } from "@novogent/core/queries";
+export { useBotOf } from "@helpovi/core/queries";
 
 /**
  * A page of one Bot (its connections, its passwords): the shared page frame under the Bot's hue, with Back

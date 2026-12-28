@@ -1,4 +1,4 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
 /**
  * Does a GPT-Live reply promise work only Hermes can do ("Sure, I'll check that.")?
  *

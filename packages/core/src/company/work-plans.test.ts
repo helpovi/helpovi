@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { PlanPart } from "@novogent/api/schemas/work-plans";
+import type { PlanPart } from "@helpovi/api/schemas/work-plans";
 
 import { canResumePlan, canStopPlan, planDone, planGroups } from "./work-plans.ts";
 

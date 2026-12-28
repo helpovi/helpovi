@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { afterEach, test } from "node:test";
 
-import { userAppearance } from "@novogent/db/schema/appearance";
-import { session, user } from "@novogent/db/schema/auth";
-import { botBinding, hermesInstallation } from "@novogent/db/schema/installations";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { userAppearance } from "@helpovi/db/schema/appearance";
+import { session, user } from "@helpovi/db/schema/auth";
+import { botBinding, hermesInstallation } from "@helpovi/db/schema/installations";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import { testConversation, testGrant } from "../access/access.fixtures";
 import type { Moment } from "../live/watch";
@@ -42,7 +42,7 @@ async function setup() {
         title: fact.botName,
         body: fact.kind === "call" ? `${fact.rang ? "called" : "held"}: ${fact.text}` : fact.kind,
       }),
-      subject: "https://novogent.test",
+      subject: "https://helpovi.test",
       allowLoopback: false,
       now: () => clock.now,
       later: (run, ms) => {

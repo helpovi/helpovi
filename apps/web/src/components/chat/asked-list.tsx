@@ -1,10 +1,10 @@
-import type { AskedMessage } from "@novogent/api/schemas/chat-finds";
-import { dayKey, messageClock, readableLine } from "@novogent/core";
-import { useAskedMessages, useTimeHeader } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { cn } from "@novogent/ui/lib/utils";
+import type { AskedMessage } from "@helpovi/api/schemas/chat-finds";
+import { dayKey, messageClock, readableLine } from "@helpovi/core";
+import { useAskedMessages, useTimeHeader } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ChevronDown, MessageSquareText } from "lucide-react";
 import { useId, useState } from "react";
 

@@ -2,10 +2,10 @@ import { randomBytes } from "node:crypto";
 import { lstat, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { appRecord } from "@novogent/db/schema/apps";
-import { dataset } from "@novogent/db/schema/data";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { appRecord } from "@helpovi/db/schema/apps";
+import { dataset } from "@helpovi/db/schema/data";
 import { and, asc, desc, eq, isNull, ne, not, type SQL } from "drizzle-orm";
 
 import type { Access } from "../access/access";

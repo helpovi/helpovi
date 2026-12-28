@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { ReceivedRequest, SentRequest } from "@novogent/api/schemas/colleagues";
+import type { ReceivedRequest, SentRequest } from "@helpovi/api/schemas/colleagues";
 
 import { ColleagueNews, UNREAD_CHOICES } from "./desktop.ts";
 

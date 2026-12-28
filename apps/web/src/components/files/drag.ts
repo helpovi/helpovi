@@ -4,7 +4,7 @@ import { createContext, useContext, useState, type DragEvent } from "react";
  * The drag's own data type. A drag of files from the computer never carries it, and the page's
  * upload overlay reads only those, so moving an entry never offers to upload it.
  */
-const ENTRIES = "application/x-novogent-entries";
+const ENTRIES = "application/x-helpovi-entries";
 
 // What the drag that started on this page carries. A dragover cannot read a drag's data, only its
 // types, so a folder checks against this whether it may take the drop.

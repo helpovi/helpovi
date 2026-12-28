@@ -32,14 +32,14 @@ const LINK_LEASE_MS = 45_000;
 const SAVE_WAIT_MS = 60_000;
 /** Finished setups are forgotten after this, when nobody put them away. */
 const KEEP_MS = 24 * 60 * 60_000;
-/** Novogent's own record on the profile: the bot's @username and the linked WhatsApp account. */
-const META_KEY = "novogent-messaging";
+/** Helpovi's own record on the profile: the bot's @username and the linked WhatsApp account. */
+const META_KEY = "helpovi-messaging";
 
-/** The messaging apps a person can set up from Novogent without a developer account. */
+/** The messaging apps a person can set up from Helpovi without a developer account. */
 export const CHANNELS = ["telegram", "whatsapp"] as const;
 export type ChannelId = (typeof CHANNELS)[number];
 
-/** Settings Novogent clears when a channel is turned off (each must be on Hermes's card for it). */
+/** Settings Helpovi clears when a channel is turned off (each must be on Hermes's card for it). */
 const CHANNEL_ENV: Record<ChannelId, readonly string[]> = {
   telegram: ["TELEGRAM_BOT_TOKEN", "TELEGRAM_ALLOWED_USERS"],
   whatsapp: ["WHATSAPP_ENABLED", "WHATSAPP_MODE", "WHATSAPP_ALLOWED_USERS", "WHATSAPP_DM_POLICY"],
@@ -416,7 +416,7 @@ export async function limitSenders(
   removed?: string,
 ): Promise<OwnerChange[]> {
   if (!PLATFORM_ID.test(platform)) throw new Error(`Not a messaging platform id: ${platform}`);
-  // Hermes checks the commands of Novogent's own chats under this name.
+  // Hermes checks the commands of Helpovi's own chats under this name.
   if (platform === "local") return [];
   const config = await hub.api.request("GET", "/api/config", { profile, schema: accessConfig });
   const kept = listsOf(config, platform);
@@ -625,7 +625,7 @@ export interface ChannelMemory {
   whatsappAccount: { name: string | null; phone: string | null } | null;
 }
 
-/** What Novogent noted on the profile when a channel was set up; empty when Hermes has none. */
+/** What Helpovi noted on the profile when a channel was set up; empty when Hermes has none. */
 export async function readChannelMemory(hub: HermesHub, profile: string): Promise<ChannelMemory> {
   const row = await readProfileRow(hub, profile).catch(() => null);
   const meta = metaSchema.safeParse(row?.ui_meta?.[META_KEY]);
@@ -1057,7 +1057,7 @@ const whatsappSchema = z.object({
 
 const whatsappPath = (id: string) => `/api/messaging/whatsapp/onboarding/${encodeURIComponent(id)}`;
 
-/** Hermes's reason for a failed link, in Novogent's terms. */
+/** Hermes's reason for a failed link, in Helpovi's terms. */
 export function whatsappFailure(error: string | null | undefined): WhatsAppFailure {
   const text = error ?? "";
   if (/passkey/i.test(text)) return "passkey";

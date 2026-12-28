@@ -1,10 +1,10 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { templateInstall, type StoredInstallProblem } from "@novogent/db/schema/templates";
+import type { Database } from "@helpovi/db";
+import { templateInstall, type StoredInstallProblem } from "@helpovi/db/schema/templates";
 import { desc, eq } from "drizzle-orm";
 
-import type { Actor } from "@novogent/db/audit";
+import type { Actor } from "@helpovi/db/audit";
 import { applyPlan, type ApplyContext, type ApplyListener } from "./apply";
 import type { TemplateCatalog } from "./catalog";
 

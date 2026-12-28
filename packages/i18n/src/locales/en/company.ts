@@ -250,7 +250,7 @@ export const company = {
       "Can’t load the decisions right now. Check that the server is running, then try again.",
     search: "Find a decision",
     searchHint: "Bots look here for similar cases before they bring one to you.",
-    forOwner: "Only an owner of this Novogent can answer this one.",
+    forOwner: "Only an owner of this Helpovi can answer this one.",
     waiting: "Waiting for you",
     waitingEmpty:
       "Nothing waits for you. When a Bot needs your decision, it shows here and as a notification.",
@@ -526,7 +526,7 @@ export const company = {
     intro: "Every Bot works by these rules; a change reaches a Bot from its next message.",
     introShort: "Every Bot works by these rules.",
     loadError: "Can’t load the policy right now. Check that the server is running, then try again.",
-    neverChanged: "Novogent’s defaults. Nobody has changed them yet.",
+    neverChanged: "Helpovi’s defaults. Nobody has changed them yet.",
     changedBy: "Changed by {{name}}, {{when}}",
     changedBySomeone: "Changed {{when}}",
     changes: "See every change",
@@ -557,8 +557,8 @@ export const company = {
       personDetail:
         "Everything that always goes to a person, below. The Bot finishes the rest of the work first, then brings you the options, its recommendation, what waiting costs and what it does if you don’t answer.",
       ownWords: "Your words",
-      novogentWords: "Novogent’s wording",
-      footer: "Leave a level empty to keep Novogent’s wording.",
+      helpoviWords: "Helpovi’s wording",
+      footer: "Leave a level empty to keep Helpovi’s wording.",
     },
     spend: {
       title: "Spending",
@@ -661,7 +661,7 @@ export const company = {
         people: "Anywhere",
         peopleName: "Anywhere, also on people’s own computers",
         peopleFooter:
-          "In the desktop app, a person can let a Bot work on their own computer. Novogent asks them once for each Bot.",
+          "In the desktop app, a person can let a Bot work on their own computer. Helpovi asks them once for each Bot.",
         workspace: "Workspace",
         workspaceName: "Only on the workspace’s computers",
         workspaceFooter:
@@ -673,7 +673,7 @@ export const company = {
       },
       lead: "See what stops before you turn it on.",
       promise:
-        "Novogent gives Bots no other computer, no remote sandbox and no cloud browser. Search services, connected services and a proxy use their own addresses, and a command can still connect elsewhere.",
+        "Helpovi gives Bots no other computer, no remote sandbox and no cloud browser. Search services, connected services and a proxy use their own addresses, and a command can still connect elsewhere.",
       container:
         "Uses this computer’s internet address, but has its own browser and looks like another device.",
       stops: "What stops now",
@@ -691,35 +691,35 @@ export const company = {
       cards_other: "{{count}} open cards wait.",
       machine: "No Bot can reach this saved computer.",
       unguarded:
-        "Novogent’s plugin is off for {{names}}, so the rule can’t hold back their commands and browser.",
+        "Helpovi’s plugin is off for {{names}}, so the rule can’t hold back their commands and browser.",
       unchecked:
-        "Couldn’t check the commands and browser of {{names}}. Where Novogent’s plugin can’t tell the place, it refuses the call.",
+        "Couldn’t check the commands and browser of {{names}}. Where Helpovi’s plugin can’t tell the place, it refuses the call.",
       proxy: "What leaves this computer goes through a proxy. The rule does not change that.",
       turnOn: "Turn on",
       on: "Bots now work only on their own computer.",
       onWorkspace: "Bots no longer work on people’s own computers.",
       off: "The rule is off. Nothing was moved or restarted.",
       offLater:
-        "The rule is off, but Hermes didn’t take the change. Your Bots keep refusing until Novogent reaches it again.",
+        "The rule is off, but Hermes didn’t take the change. Your Bots keep refusing until Helpovi reaches it again.",
       changed: "What would stop has changed. Look at the new list, then turn it on.",
       failed: "Couldn’t change the rule. Nothing changed. Try again.",
       loadFailed: "Couldn’t read what would stop.",
       inForce: "Bots work only on their own computer in this workspace.",
       open: "See the rule",
-      held: "Your Bots still work only on their own computer. This workspace’s rule allows more, but their Hermes still has one from another Novogent, or one whose origin can’t be told.",
+      held: "Your Bots still work only on their own computer. This workspace’s rule allows more, but their Hermes still has one from another Helpovi, or one whose origin can’t be told.",
       heldWorkspace:
-        "Your Bots still can’t work on people’s own computers. This workspace’s rule is off, but their Hermes still has one from another Novogent, or one whose origin can’t be told.",
+        "Your Bots still can’t work on people’s own computers. This workspace’s rule is off, but their Hermes still has one from another Helpovi, or one whose origin can’t be told.",
       heldAdvice:
-        "Remove it only if no other workspace needs it. A Novogent that still uses this Hermes sets its rule again when it next starts.",
+        "Remove it only if no other workspace needs it. A Helpovi that still uses this Hermes sets its rule again when it next starts.",
       lift: "Remove that rule",
       missing:
         "This workspace’s rule is on, but the Hermes of your Bots doesn’t have it, so it doesn’t hold back their commands and browser.",
       missingOthers:
-        "This workspace’s rule is on, but the Hermes of your Bots doesn’t have it. Only a rule from another Novogent, or one whose origin can’t be told, holds them back now.",
+        "This workspace’s rule is on, but the Hermes of your Bots doesn’t have it. Only a rule from another Helpovi, or one whose origin can’t be told, holds them back now.",
       missingAdvice:
-        "Novogent puts it back within a minute while it runs these Bots. If this notice stays, another Novogent runs them now: stop that one, or turn the rule on there too.",
+        "Helpovi puts it back within a minute while it runs these Bots. If this notice stays, another Helpovi runs them now: stop that one, or turn the rule on there too.",
       unseen:
-        "This workspace’s rule is on, but Novogent can’t reach the Hermes of your Bots to see whether it has the rule.",
+        "This workspace’s rule is on, but Helpovi can’t reach the Hermes of your Bots to see whether it has the rule.",
       unseenAdvice: "Check that Hermes is installed and running on the server.",
       lifted: "That rule is gone. Your Bots may work on other computers again.",
     },
@@ -741,10 +741,10 @@ export const company = {
       remove: "Remove “{{rule}}”",
       removed: "Removed. Bots may do this again.",
       removedLater:
-        "Removed here. It still holds where Hermes cannot be reached, until Novogent reaches it again.",
+        "Removed here. It still holds where Hermes cannot be reached, until Helpovi reaches it again.",
       added: "Added. It holds from the next call on.",
       later:
-        "Added here. It does not hold everywhere yet: a computer your Bots work on cannot be reached. It holds there once Novogent reaches it.",
+        "Added here. It does not hold everywhere yet: a computer your Bots work on cannot be reached. It holds there once Helpovi reaches it.",
       failed: "That could not be saved. Try again.",
       full: "There are 100 rules already. Remove one first.",
       save: "Save the rule",
@@ -812,7 +812,7 @@ export const company = {
         goes: "This would go through. No rule stops it.",
         refused: "This would be refused by “{{rule}}”.",
         unread:
-          "This would be refused, because the rules cannot be read on the Bots’ computer. Novogent writes them again when it next connects.",
+          "This would be refused, because the rules cannot be read on the Bots’ computer. Helpovi writes them again when it next connects.",
         failed: "Hermes did not answer. Try again.",
       },
     },
@@ -979,7 +979,7 @@ export const company = {
     by: "Paused by {{name}}.",
     at: "Paused on the server · {{time}}.",
     onServer: "Paused on the server.",
-    holds: "Novogent blocks new work. Work already running may finish.",
+    holds: "Helpovi blocks new work. Work already running may finish.",
     paused: "Workspace pause requested.",
     resumed: "Workspace pause lifted.",
     requested: "Pause requested",
@@ -1020,7 +1020,7 @@ export const company = {
     stoppedCount_other: "{{count}} Bots stopped because a budget ran out",
     lastFooter: "Each limit is the budget as it stood when {{month}} ended.",
     notRecordedTitle: "Last month wasn’t recorded",
-    notRecorded: "Novogent keeps a month’s spend from the month it first read the Bots’ spend.",
+    notRecorded: "Helpovi keeps a month’s spend from the month it first read the Bots’ spend.",
     loadError: "Can’t load the budget right now. Check that the server is running, then try again.",
     month: "{{month}}, so far",
     companyMonth: "Workspace budget · {{month}}",
@@ -1060,7 +1060,7 @@ export const company = {
     unpriced: "Its model runs on a subscription or has no price, so this budget can’t stop it.",
     onPlan: "{{service}} plan:",
     footer:
-      "Spend is Hermes’s estimate from each model’s prices, counted from when Novogent first read it. Only the owner changes budgets and lets a stopped Bot work again.",
+      "Spend is Hermes’s estimate from each model’s prices, counted from when Helpovi first read it. Only the owner changes budgets and lets a stopped Bot work again.",
     set: "Set",
     change: "Change",
     resume: "Resume",
@@ -1792,13 +1792,13 @@ export const company = {
       turnedOff: "{{name}} stopped {{bot}} from working on their own computer",
       used: "{{bot}} used the computer of {{name}} for a message",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} turned on automatic security updates of Novogent",
-      automaticOff: "{{name}} turned off automatic security updates of Novogent",
-      postponed: "{{name}} put off Novogent {{version}}",
-      asked: "{{name}} started installing Novogent {{version}}",
-      installed: "Novogent {{version}} was installed in place of {{from}}",
-      failed: "Novogent {{version}} couldn’t be installed, {{from}} still runs",
+    helpoviUpdate: {
+      automaticOn: "{{name}} turned on automatic security updates of Helpovi",
+      automaticOff: "{{name}} turned off automatic security updates of Helpovi",
+      postponed: "{{name}} put off Helpovi {{version}}",
+      asked: "{{name}} started installing Helpovi {{version}}",
+      installed: "Helpovi {{version}} was installed in place of {{from}}",
+      failed: "Helpovi {{version}} couldn’t be installed, {{from}} still runs",
     },
     undoneOwnComputerToast: "Undone. This workspace’s rule is off.",
     undoneChannelOwnerToast: "Undone. The people who decide there are as they were.",
@@ -1814,7 +1814,7 @@ export const company = {
     undoneHandoverLeft_other:
       "{{count}} parts changed since or couldn’t be reached, so they stayed as they are.",
     someone: "Someone",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "who decides",
       spendLimitCents: "spending limit",

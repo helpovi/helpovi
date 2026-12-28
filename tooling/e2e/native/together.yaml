@@ -1,6 +1,6 @@
 # The phone beside another device: messages that wait for a running reply, one changed and one taken
 # back, a reply stopped, and a decision answered elsewhere. Both devices end with the same chat.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true

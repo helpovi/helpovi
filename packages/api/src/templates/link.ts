@@ -1,8 +1,8 @@
-import { templates } from "@novogent/hermes";
+import { templates } from "@helpovi/hermes";
 
 import { templateLinkPayloadSchema, type PrivateCount } from "../schemas/templates";
 
-/** Where another Novogent reads a shared template, without a session: the token is the key. */
+/** Where another Helpovi reads a shared template, without a session: the token is the key. */
 export const TEMPLATE_ROUTE = "/api/templates/:token";
 export const TEMPLATE_TOKEN = /^[\w-]{43}$/;
 
@@ -74,12 +74,12 @@ async function fetchShared(
 }
 
 /**
- * The files behind a template link: another Novogent's shared template, or a Hermes distribution's
+ * The files behind a template link: another Helpovi's shared template, or a Hermes distribution's
  * git repository (https only), with the names of what else the repository ships and what the
  * template's owner says they replaced.
  */
 export async function readLink(link: string): Promise<{
-  source: "novogent" | "hermes";
+  source: "helpovi" | "hermes";
   files: templates.TemplateFile[];
   others: string[];
   replaced: PrivateCount[];
@@ -89,7 +89,7 @@ export async function readLink(link: string): Promise<{
     throw new templates.TemplateError("unreachable", "Not a web address");
   }
   if (LINK_PATH.test(url.pathname)) {
-    return { source: "novogent", ...(await fetchShared(url)), others: [] };
+    return { source: "helpovi", ...(await fetchShared(url)), others: [] };
   }
   return { source: "hermes", ...(await templates.cloneDistribution(url.href)), replaced: [] };
 }

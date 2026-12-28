@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-import { isSourceLanguage } from "@novogent/i18n/languages";
+import { isSourceLanguage } from "@helpovi/i18n/languages";
 import type { z } from "zod";
 
 import {

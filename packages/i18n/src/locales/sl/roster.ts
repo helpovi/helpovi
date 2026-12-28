@@ -157,7 +157,7 @@ export const roster: Translated = {
     unreachableTitle: "Hermes ni dosegljiv",
     unreachableText: "Preverite, ali deluje, in poskusite znova.",
     offlineTitle: "Niste povezani z internetom",
-    offlineText: "Novogent se vrne, ko bo povezava spet na voljo.",
+    offlineText: "Helpovi se vrne, ko bo povezava spet na voljo.",
     noneTitle: "Nimate še dostopa do nobenega Bota",
     noneText: "Prosite lastnika, naj vam ga dodeli. Prikaže se takoj.",
     noneAction: "Poglej, kdo so lastniki",

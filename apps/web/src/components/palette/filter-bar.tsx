@@ -4,11 +4,11 @@ import {
   type PaletteFilter,
   type PalettePeriod,
   type RosterRow,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { FilterPills } from "@novogent/ui/components/filter-pills";
-import { Select, type SelectOption } from "@novogent/ui/components/select";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { FilterPills } from "@helpovi/ui/components/filter-pills";
+import { Select, type SelectOption } from "@helpovi/ui/components/select";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ChevronDown } from "lucide-react";
 import { useId } from "react";
 

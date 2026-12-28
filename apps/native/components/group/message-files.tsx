@@ -1,5 +1,5 @@
-import type { GroupFile } from "@novogent/api/schemas/groups";
-import type { PendingGroupFile } from "@novogent/core";
+import type { GroupFile } from "@helpovi/api/schemas/groups";
+import type { PendingGroupFile } from "@helpovi/core";
 import { Image, View } from "react-native";
 
 import { FileCard } from "@/components/files/file-card";

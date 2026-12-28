@@ -43,9 +43,9 @@ const READY: Status = { ...IDLE, phase: "ready", next: "9.9.9", percent: 100 };
 async function asDesktop(page: Page, status: Status): Promise<void> {
   await page.addInitScript((update) => {
     const calls = { install: 0, check: 0 };
-    Object.defineProperty(window, "novogentUpdateCalls", { value: calls });
+    Object.defineProperty(window, "helpoviUpdateCalls", { value: calls });
     const none = () => () => {};
-    Object.defineProperty(window, "novogentDesktop", {
+    Object.defineProperty(window, "helpoviDesktop", {
       value: Object.freeze({
         platform: "linux",
         version: update.version,
@@ -97,7 +97,7 @@ async function asDesktop(page: Page, status: Status): Promise<void> {
 
 const calls = (page: Page, which: "install" | "check") =>
   page.evaluate((key) => {
-    const counted: unknown = Reflect.get(window, "novogentUpdateCalls");
+    const counted: unknown = Reflect.get(window, "helpoviUpdateCalls");
     return typeof counted === "object" && counted !== null ? Reflect.get(counted, key) : null;
   }, which);
 

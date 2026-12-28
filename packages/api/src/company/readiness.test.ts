@@ -4,9 +4,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, afterEach, beforeEach, test } from "node:test";
 
-import type { Session } from "@novogent/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import type { HermesHub, HermesProfile } from "@novogent/hermes";
+import type { Session } from "@helpovi/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import type { HermesHub, HermesProfile } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 import type { z } from "zod";
 
@@ -21,7 +21,7 @@ import { bindTestProfiles } from "./identity.fixtures";
 // `setup.readiness` through the real procedure and every owner read it calls, with a stand-in hub
 // that answers as the development Hermes (1.0.5) does for a company with only its main Bot, a
 // database of a new installation and, where an item needs one, an installation folder as
-// `novogent onboard --no-service` leaves it. A gateway method the stand-in does not serve is
+// `helpovi onboard --no-service` leaves it. A gateway method the stand-in does not serve is
 // refused as Hermes refuses an unknown one.
 
 let store: TestDatabase;
@@ -35,7 +35,7 @@ beforeEach(() => {
     db: store.db,
     hermes: () => Promise.reject(new Error("The watcher is a stand-in here")),
     compose: () => null,
-    subject: "https://novogent.test",
+    subject: "https://helpovi.test",
     watch: async () => ({ stop() {} }),
   });
 });
@@ -48,7 +48,7 @@ const BUCKET = "acme-private-backups";
 
 /** An installation on local access whose backups are on, copied to S3, with none run yet. */
 function installation(): string {
-  const folder = mkdtempSync(join(tmpdir(), "novogent-readiness-"));
+  const folder = mkdtempSync(join(tmpdir(), "helpovi-readiness-"));
   folders.push(folder);
   mkdirSync(join(folder, "versions", "v1"), { recursive: true });
   symlinkSync(join(folder, "versions", "v1"), join(folder, "current"));
@@ -77,7 +77,7 @@ function installation(): string {
       updatedAt: at,
     }),
   );
-  writeFileSync(join(folder, "novogent.env"), "PORT=5841\nHOST=127.0.0.1\n");
+  writeFileSync(join(folder, "helpovi.env"), "PORT=5841\nHOST=127.0.0.1\n");
   writeFileSync(
     join(folder, "backup.json"),
     JSON.stringify({
@@ -231,7 +231,7 @@ test("a container whose backups stay in its own volume is told to copy them out"
   const place = { folder: null, s3: null, on: true, recipient: "age1testrecipient" };
   const last = {
     at,
-    name: "novogent-backup-2026-12-02-030000.age",
+    name: "helpovi-backup-2026-12-02-030000.age",
     size: 1,
     missing: [],
     folder: null,
@@ -242,8 +242,8 @@ test("a container whose backups stay in its own volume is told to copy them out"
     join(home, "backup.json"),
     JSON.stringify({ ...place, schedule: "0 3 * * *", keep: 7, last }),
   );
-  const before = { NOVOGENT_HOME: process.env.NOVOGENT_HOME, HERMES_HOME: process.env.HERMES_HOME };
-  Object.assign(process.env, { NOVOGENT_HOME: home, HERMES_HOME: join(home, "hermes") });
+  const before = { HELPOVI_HOME: process.env.HELPOVI_HOME, HERMES_HOME: process.env.HERMES_HOME };
+  Object.assign(process.env, { HELPOVI_HOME: home, HERMES_HOME: join(home, "hermes") });
   t.after(() => {
     for (const [name, value] of Object.entries(before))
       if (value === undefined) delete process.env[name];

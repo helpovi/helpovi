@@ -5,6 +5,6 @@
     "appDelegateSubscribers": ["UpdateAddressSubscriber"]
   },
   "android": {
-    "modules": ["com.novogent.updateaddress.UpdateAddressModule"]
+    "modules": ["com.helpovi.updateaddress.UpdateAddressModule"]
   }
 }

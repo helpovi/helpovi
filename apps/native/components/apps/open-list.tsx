@@ -1,6 +1,6 @@
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Card } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronLeft, ChevronRight } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { I18nManager, Pressable, View } from "react-native";

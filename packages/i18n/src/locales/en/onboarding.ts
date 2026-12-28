@@ -1,7 +1,7 @@
 export const onboarding = {
   skip: "Skip",
   welcome: {
-    title: "Meet Novogent",
+    title: "Meet Helpovi",
     body: "Bots that work for you on your own machine.",
     start: "Get started",
   },
@@ -9,16 +9,16 @@ export const onboarding = {
     title: "Make it yours",
     body: "Pick a language and a look. You can change them anytime in Settings.",
     detected: "Taken from this device’s language.",
-    fallback: "This device’s language isn’t one Novogent speaks yet, so it starts in English.",
+    fallback: "This device’s language isn’t one Helpovi speaks yet, so it starts in English.",
     continue: "Continue",
   },
   ready: {
     title: "Getting ready",
-    body: "Novogent is connecting to Hermes.",
+    body: "Helpovi is connecting to Hermes.",
     slow: "Still going. The first start can take a minute or two.",
     failedTitle: "Couldn’t reach Hermes",
     failedBody:
-      "The Novogent server can’t reach Hermes. Check that Hermes is running, then try again.",
+      "The Helpovi server can’t reach Hermes. Check that Hermes is running, then try again.",
     retry: "Try again",
     later: "Skip for now",
   },
@@ -40,7 +40,7 @@ export const onboarding = {
     body: "This is the Bot you talk to first. You can change its name anytime.",
   },
   purpose: {
-    title: "What would you like to use Novogent for?",
+    title: "What would you like to use Helpovi for?",
     body: "Your choice shapes the menu and the first chat with your Bot. You can use every feature.",
     personal: { title: "Personal assistant", body: "Plan my day and keep track of errands." },
     study: { title: "Study and research", body: "Organize my reading and track what I learn." },
@@ -77,7 +77,7 @@ export const onboarding = {
   },
   waiting: {
     title: "Your workspace is still being set up",
-    body: "The person who set up Novogent hasn’t finished yet. This page moves on by itself once they’re done.",
+    body: "The person who set up Helpovi hasn’t finished yet. This page moves on by itself once they’re done.",
     model: "Still to come: a model for the Bots to think with.",
     bot: "The main Bot is still getting ready.",
     lookAround: "Look around anyway",

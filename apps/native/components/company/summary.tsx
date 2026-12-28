@@ -1,9 +1,9 @@
-import { useCompanySummary } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
+import { useCompanySummary } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronLeft, ChevronRight } from "lucide-react-native";
 import { I18nManager, View } from "react-native";
 

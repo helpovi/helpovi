@@ -1,5 +1,5 @@
-import type { Ask, AskQuestion } from "@novogent/api/schemas/chat";
-import { writtenOut } from "@novogent/api/schemas/written-out";
+import type { Ask, AskQuestion } from "@helpovi/api/schemas/chat";
+import { writtenOut } from "@helpovi/api/schemas/written-out";
 import {
   answeredCard,
   approvalPreview,
@@ -13,7 +13,7 @@ import {
   toggleChoice,
   type Receipt,
   withFiles,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   answeredHere,
   answeredQuestion,
@@ -35,14 +35,14 @@ import {
   type RespondToAsk,
   type ValueAsk,
   type Written,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Icon, type IconTone } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Menu, type MenuAction } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Icon, type IconTone } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Menu, type MenuAction } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   Check,
   CircleSlash,

@@ -8,7 +8,7 @@ import {
   type PaletteTarget,
   type Ranked,
   readPaletteRecents,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   type PaletteRow,
   paletteSource,
@@ -16,14 +16,14 @@ import {
   paletteVisit,
   usePaletteEntries,
   usePaletteView,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { SearchField } from "@novogent/ui-native/components/search-field";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Check, RotateCw } from "lucide-react-native";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, ActivityIndicator, ScrollView, View } from "react-native";

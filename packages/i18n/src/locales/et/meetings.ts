@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} ei saa siin kõnedega liituda",
-    body: "Selle arvuti või seal oleva Google Meeti lisandmooduli versioon ei tööta sellega. Novogenti uuendus võib selle tagasi tuua.",
+    body: "Selle arvuti või seal oleva Google Meeti lisandmooduli versioon ei tööta sellega. Helpovi uuendus võib selle tagasi tuua.",
   },
   away: "Boti {{name}} arvuti praegu ei vasta, seega ta ei saa kõnega liituda.",
   noRight:

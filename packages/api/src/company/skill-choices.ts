@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { skillReader } from "@novogent/db/schema/knowledge";
-import type { skillCache } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { skillReader } from "@helpovi/db/schema/knowledge";
+import type { skillCache } from "@helpovi/hermes";
 import { and, eq, inArray } from "drizzle-orm";
 import type { SkillUse } from "../schemas/abilities";
 import type { BoundProfile } from "./bindings";

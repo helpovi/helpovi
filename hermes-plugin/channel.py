@@ -1,6 +1,6 @@
-"""The loopback channel to the Novogent server, used by the company tools and the memory provider.
+"""The loopback channel to the Helpovi server, used by the company tools and the memory provider.
 
-The server writes `server.json` to `novogent/` in the Hermes root that every profile shares: its
+The server writes `server.json` to `helpovi/` in the Hermes root that every profile shares: its
 loopback address and token. This module has no package-relative imports, because the memory
 provider loads it by file path from the synthetic namespace Hermes loads providers under.
 """
@@ -23,14 +23,14 @@ import psutil
 CHANNEL_FILE = "server.json"
 TIMEOUT_S = 15
 _DECISIONS = frozenset({"record_decision", "escalate", "ask_review"})
-_decision = ContextVar("novogent_decision", default=None)
+_decision = ContextVar("helpovi_decision", default=None)
 # The session, turn and routine or card of the tool call that runs (turns.py sets it). The memory
 # provider has its own copy of this module, so the variable lives where every copy finds the same one.
-_shared = sys.modules.setdefault("novogent_shared", types.ModuleType("novogent_shared"))
-CALL = vars(_shared).setdefault("CALL", ContextVar("novogent_call", default=(None, None, None)))
+_shared = sys.modules.setdefault("helpovi_shared", types.ModuleType("helpovi_shared"))
+CALL = vars(_shared).setdefault("CALL", ContextVar("helpovi_call", default=(None, None, None)))
 
 UNREACHABLE = (
-    "Novogent's server cannot be reached right now, so nothing was recorded. Carry on with the "
+    "Helpovi's server cannot be reached right now, so nothing was recorded. Carry on with the "
     "rest of your work and say in your reply that the record is missing."
 )
 
@@ -155,9 +155,9 @@ def current_sender() -> dict | None:
 
 
 def is_open(root: Path) -> bool:
-    """Whether a Novogent server runs beside this Hermes; it takes its address away as it stops.
+    """Whether a Helpovi server runs beside this Hermes; it takes its address away as it stops.
     One that was killed leaves it, and its Bots' work stays guarded until a server runs again."""
-    return (root / "novogent" / CHANNEL_FILE).exists()
+    return (root / "helpovi" / CHANNEL_FILE).exists()
 
 
 def call_server(
@@ -180,7 +180,7 @@ def call_server(
     ``turn`` and ``run`` are Hermes's ID of the turn and the routine or card it was started for. A
     tool's own call has all three from the middleware."""
     try:
-        channel = json.loads((root / "novogent" / CHANNEL_FILE).read_text(encoding="utf-8"))
+        channel = json.loads((root / "helpovi" / CHANNEL_FILE).read_text(encoding="utf-8"))
         url, token, pid = channel["url"], channel["token"], channel["pid"]
     except (OSError, ValueError, KeyError, TypeError):
         return {"ok": False, "error": UNREACHABLE}
@@ -225,6 +225,6 @@ def call_server(
                     return {"ok": False, "error": answer["error"]}
             except ValueError:
                 pass
-            return {"ok": False, "error": f"Novogent refused the call ({error.code})."}
+            return {"ok": False, "error": f"Helpovi refused the call ({error.code})."}
     except (urllib.error.URLError, OSError, ValueError):
         return {"ok": False, "error": UNREACHABLE}

@@ -4,7 +4,7 @@ import { testFileLocation } from "../../../src/checks/test-file-location";
 import { filterAccepts, messages, runCheckInTree, withTree } from "../../helpers/run-check";
 
 const manifest = (scripts: Record<string, string>) =>
-  JSON.stringify({ name: "@novogent/x", scripts });
+  JSON.stringify({ name: "@helpovi/x", scripts });
 
 describe("test-file-location", () => {
   it("reads test files in apps, packages and tooling", () => {

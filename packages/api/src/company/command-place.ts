@@ -1,4 +1,4 @@
-import { terminalBackends } from "@novogent/hermes";
+import { terminalBackends } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 
 import type { Context } from "../context";

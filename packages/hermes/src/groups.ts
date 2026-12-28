@@ -21,7 +21,7 @@ import { ROOM_SOURCE } from "./session-source";
 import { quotedWords } from "./words";
 
 // Group chats are Hermes's hosted rooms (`groups.*` on the shared gateway, served at 1.0.7). A room
-// lives in the store of the profile whose connection created it; Novogent makes every room on the
+// lives in the store of the profile whose connection created it; Helpovi makes every room on the
 // main Bot's connection, so one `groups.list` there lists them all. A connection bound to one
 // profile seats only that profile and the ones its `hosted_rooms.profiles` config names, so a
 // room's local members get an entry there before the room is made (`seatMembers`). A remote member
@@ -29,9 +29,9 @@ import { quotedWords } from "./words";
 // its own hidden session titled `Group: <room id>` in its own profile (its own memory and tools);
 // the room's log holds only what was said, and that copy holds each turn's steps.
 
-/** The profile whose store keeps every room Novogent makes. */
+/** The profile whose store keeps every room Helpovi makes. */
 export const ROOM_OWNER = "default";
-/** Novogent shows a room as one conversation, held in this thread; see {@link threadFor}. */
+/** Helpovi shows a room as one conversation, held in this thread; see {@link threadFor}. */
 export const ROOM_THREAD = "main";
 /** How Hermes reads a mention in a room message (`_MENTION_RE` in its room discussion). */
 const MENTION = /@([A-Za-z0-9][A-Za-z0-9._:-]*)/g;
@@ -678,7 +678,7 @@ export async function postRoutineResult(
   hub: HermesHub,
   said: { room: string; routine: string; run: string; name: string; text: string },
 ): Promise<boolean> {
-  const { error } = await hub.api.request("POST", "/api/plugins/novogent/routines/post", {
+  const { error } = await hub.api.request("POST", "/api/plugins/helpovi/routines/post", {
     body: said,
     schema: postedSchema,
   });

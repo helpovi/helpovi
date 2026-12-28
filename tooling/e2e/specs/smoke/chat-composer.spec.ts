@@ -564,7 +564,7 @@ test("a draft stays on the device per Bot, a link can bring one, and the last me
   await page.reload();
   await expectWritten(composer(page), draft, { timeout: 60_000 });
 
-  // What a `novogent://bots/<id>?text=` link opens: the text waits unsent and leaves the address.
+  // What a `helpovi://bots/<id>?text=` link opens: the text waits unsent and leaves the address.
   const brought = `From a link ${tag()}`;
   await page.goto(`/bots/${fixtures.bora}?text=${encodeURIComponent(brought)}`);
   await expectWritten(composer(page), brought, { timeout: 60_000 });
@@ -869,7 +869,7 @@ test("a reply draws maths, a diagram and a live page whose button prompts the Bo
 }) => {
   // The page tries to read the app's cookie (its frame has no origin of the app's) and has a button
   // that prompts the Bot the way Hermes teaches widgets to.
-  const dir = join(workingFolder(), "novogent-scratch");
+  const dir = join(workingFolder(), "helpovi-scratch");
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     join(dir, "smoke-card.html"),
@@ -881,7 +881,7 @@ test("a reply draws maths, a diagram and a live page whose button prompts the Bo
   await settleChat(page, fixtures.bora);
   const asked = `rich ${tag()}`;
   await composer(page).fill(
-    `${asked} $E=mc^2$\n\n\`\`\`mermaid\ngraph TD; A-->B\n\`\`\`\n\n::preview{file="novogent-scratch/smoke-card.html"}`,
+    `${asked} $E=mc^2$\n\n\`\`\`mermaid\ngraph TD; A-->B\n\`\`\`\n\n::preview{file="helpovi-scratch/smoke-card.html"}`,
   );
   await composer(page).press("Enter");
   const reply = log(page).locator("article", { hasText: `Fake reply: ${asked}` });
@@ -1045,7 +1045,7 @@ test("the chat exports as a file named after it with secrets hidden unless turne
   await page.locator('[data-item="info"]').click();
   const panel = page.locator('aside[data-chat-panel="info"]');
   await expect(panel).toBeVisible();
-  await expect(panel).toContainText(/novogent/i);
+  await expect(panel).toContainText(/helpovi/i);
   // The fake model declares a price, so Hermes estimates the chat's cost in dollars.
   await expect(panel).toContainText(/\$\s?\d/);
   await expect(panel).toContainText(/Saniyede [\d.,]+ token|[\d.,]+ tokens a second/);

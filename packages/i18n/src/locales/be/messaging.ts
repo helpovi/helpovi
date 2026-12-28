@@ -248,7 +248,7 @@ export const messaging: Translated = {
     note: "{{name}} адказвае там з той самай памяццю.",
     tokenOpen: "Ужо маеце бота ад BotFather?",
     tokenLabel: "Токен бота",
-    tokenHint: "Гэты токен дае BotFather, калі вы ствараеце бота. Novogent больш яго не пакажа.",
+    tokenHint: "Гэты токен дае BotFather, калі вы ствараеце бота. Helpovi больш яго не пакажа.",
     tokenInvalid: "Гэта не падобна да токена бота. Скапіюйце яго з BotFather яшчэ раз.",
     tokenRefused: "Hermes не прыняў гэты токен. Скапіюйце яго з BotFather яшчэ раз.",
     tokenSave: "Падключыць гэтага бота",
@@ -275,7 +275,7 @@ export const messaging: Translated = {
       "Націсніце «Звязаныя прылады» (Linked devices), потым «Звязаць прыладу» (Link a device).",
     stepScan: "Навядзіце камеру на гэты код.",
     ownPhone:
-      "WhatsApp на гэтым жа тэлефоне? Адкрыйце Novogent на камп’ютары і адскануйце код адтуль.",
+      "WhatsApp на гэтым жа тэлефоне? Адкрыйце Helpovi на камп’ютары і адскануйце код адтуль.",
     waiting: "Чаканне WhatsApp",
     saving: "Падключаецца {{name}}",
     savingAs: "Праверка злучэння з {{account}}…",

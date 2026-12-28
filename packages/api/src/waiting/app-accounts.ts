@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { botAction } from "@novogent/db/schema/actions";
-import { hostedAccount, hostedRead } from "@novogent/db/schema/waiting";
+import type { Database } from "@helpovi/db";
+import { botAction } from "@helpovi/db/schema/actions";
+import { hostedAccount, hostedRead } from "@helpovi/db/schema/waiting";
 import { and, eq, gt, inArray, max, sql } from "drizzle-orm";
 
 import type { HostedAccount } from "../schemas/hosted-apps";

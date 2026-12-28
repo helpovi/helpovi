@@ -1,5 +1,5 @@
-import { screenPictureName } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import { screenPictureName } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 

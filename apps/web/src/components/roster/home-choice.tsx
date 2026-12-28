@@ -1,14 +1,14 @@
-import { type HomeChoiceState, useHomeChoiceOf } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Select } from "@novogent/ui/components/select";
-import { cn } from "@novogent/ui/lib/utils";
+import { type HomeChoiceState, useHomeChoiceOf } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Select } from "@helpovi/ui/components/select";
+import { cn } from "@helpovi/ui/lib/utils";
 
 import { useBotMachines } from "@/components/roster/machines";
 import { useShell } from "@/components/shell/shell-context";
 import { ListSkeleton, LoadError, Notice } from "@/components/states";
 
-export { homeOf } from "@novogent/core/queries";
+export { homeOf } from "@helpovi/core/queries";
 
 /** Checks profile names and connection status against the same live roster. */
 export const useHomeChoice = (home: string): HomeChoiceState =>

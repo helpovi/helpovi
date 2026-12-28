@@ -1,4 +1,4 @@
-import type { MemoryServiceStatus } from "@novogent/api/schemas/memory";
+import type { MemoryServiceStatus } from "@helpovi/api/schemas/memory";
 import {
   useAccessStatus,
   useApi,
@@ -8,15 +8,15 @@ import {
   useMemoryService,
   useMemorySettings,
   useMemoryTurnOn,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { EmptyState, Loaded } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { EmptyState, Loaded } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Brain, ChevronDown, ChevronUp, Link2, MessagesSquare } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
@@ -36,7 +36,7 @@ import { go } from "@/lib/go";
 import { useSession } from "@/lib/session";
 
 /**
- * The company's memory (ADR-026): an owner picks its models, has Novogent set Honcho up or connects
+ * The company's memory (ADR-026): an owner picks its models, has Helpovi set Honcho up or connects
  * one the company runs, sets how it is used and turns it off; everyone sees what Bots remember
  * about them.
  */
@@ -109,7 +109,7 @@ const Aside = ({ children }: { children: string }) => (
 );
 
 /**
- * Memory on a Honcho the company runs itself. Open from the start where Novogent cannot run Honcho,
+ * Memory on a Honcho the company runs itself. Open from the start where Helpovi cannot run Honcho,
  * or when memory was on with such a Honcho before.
  */
 function OwnHoncho({ saved }: { saved: MemoryServiceStatus }) {
@@ -141,7 +141,7 @@ function OwnHoncho({ saved }: { saved: MemoryServiceStatus }) {
   );
 }
 
-/** The model address and key for a Honcho Novogent did not set up on the server's computer. */
+/** The model address and key for a Honcho Helpovi did not set up on the server's computer. */
 function OutsideConnection({ saved }: { saved: MemoryServiceStatus }) {
   return useMemoryHostState(saved).outside ? <ModelConnection /> : null;
 }

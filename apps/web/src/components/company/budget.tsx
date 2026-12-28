@@ -1,4 +1,4 @@
-import type { BudgetScope, BudgetState } from "@novogent/api/schemas/budget";
+import type { BudgetScope, BudgetState } from "@helpovi/api/schemas/budget";
 import {
   AMOUNT_STEP_CENTS,
   useBudgetEditor,
@@ -11,11 +11,11 @@ import {
   useSpentPercent,
   WARN_STEP,
   type SpendDay,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton, MainAction } from "@novogent/ui/components/button";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton, MainAction } from "@helpovi/ui/components/button";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import {
   useEffect,

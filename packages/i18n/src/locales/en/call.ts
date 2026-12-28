@@ -44,7 +44,7 @@ export const call = {
     notAskedDone:
       "{{name}} won’t ring for calls you asked for. You can allow it again in Settings.",
     over: "That call is already over.",
-    failed: "That didn’t reach Novogent. Try again.",
+    failed: "That didn’t reach Helpovi. Try again.",
   },
   why: {
     question: "I need your answer to go on.",

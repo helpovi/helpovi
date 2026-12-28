@@ -74,10 +74,10 @@ export function homeLines(t: Translate, home: HermesHomeReport): string[] {
         : t("report.homeGatewayDown")
     }`,
   ];
-  if (home.novogentPlugin.linked)
+  if (home.helpoviPlugin.linked)
     lines.push(
-      `    ${t(home.novogentPlugin.enabled ? "report.homePluginOn" : "report.homePluginOff", {
-        target: home.novogentPlugin.target ?? "?",
+      `    ${t(home.helpoviPlugin.enabled ? "report.homePluginOn" : "report.homePluginOff", {
+        target: home.helpoviPlugin.target ?? "?",
       })}`,
     );
   if (home.botMode) lines.push(`    ${t("report.homeBotMode")}`);

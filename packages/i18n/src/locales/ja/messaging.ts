@@ -250,7 +250,7 @@ export const messaging: Translated = {
     tokenOpen: "BotFatherで作成したボットがある場合",
     tokenLabel: "ボットのトークン",
     tokenHint:
-      "ボットを作成するとBotFatherから届くトークンです。Novogentでもう一度表示されることはありません。",
+      "ボットを作成するとBotFatherから届くトークンです。Helpoviでもう一度表示されることはありません。",
     tokenInvalid: "ボットのトークンではないようです。BotFatherからもう一度コピーしてください。",
     tokenRefused:
       "Hermesがこのトークンを受け付けませんでした。BotFatherからもう一度コピーしてください。",
@@ -277,7 +277,7 @@ export const messaging: Translated = {
     stepLinked: "「リンク済みデバイス」、「デバイスをリンク」の順にタップします。",
     stepScan: "カメラをこのコードに向けます。",
     ownPhone:
-      "このスマートフォンのWhatsAppを使う場合は、コンピューターでNovogentを開いて、そのコードを読み取ってください。",
+      "このスマートフォンのWhatsAppを使う場合は、コンピューターでHelpoviを開いて、そのコードを読み取ってください。",
     waiting: "WhatsAppでの操作を待っています",
     saving: "{{name}}を連携中",
     savingAs: "{{account}}との接続を確認中…",

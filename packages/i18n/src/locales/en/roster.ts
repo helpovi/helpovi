@@ -151,7 +151,7 @@ export const roster = {
     unreachableTitle: "Can’t reach Hermes",
     unreachableText: "Check that it’s running, then try again.",
     offlineTitle: "You’re offline",
-    offlineText: "Novogent will be back when you are.",
+    offlineText: "Helpovi will be back when you are.",
     noneTitle: "No Bot is open to you yet",
     noneText: "Ask an owner to give you one. It appears here right away.",
     noneAction: "See who the owners are",

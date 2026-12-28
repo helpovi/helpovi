@@ -49,7 +49,7 @@ export const botSettings: Translated = {
     streamingNote: "Börjar gälla när meddelandeapparna startar om. Bara vissa appar kan visa det.",
     interim: "Berätta vad som pågår",
     interimNote:
-      "Korta meddelanden medan Boten jobbar, före det färdiga svaret. Gäller också i Novogent.",
+      "Korta meddelanden medan Boten jobbar, före det färdiga svaret. Gäller också i Helpovi.",
     footer: "Visa detaljer under svaren",
     footerNote: "En rad med modellen och hur fullt minnet är.",
   },
@@ -101,7 +101,7 @@ export const botSettings: Translated = {
     save: "Spara",
     openPage: "Öppna den sidan",
     held: {
-      action: "Den här inställningen har en egen plats i Novogent och ändras där.",
+      action: "Den här inställningen har en egen plats i Helpovi och ändras där.",
       secret:
         "Här finns ett lösenord eller en nyckel, så värdet visas aldrig. Lösenord lägger du till på Botens sida Lösenord.",
       shape: "Den här inställningen består av flera värden och går därför inte att ändra här.",
@@ -112,12 +112,12 @@ export const botSettings: Translated = {
       allowedCommands:
         "Kommandon i den här listan körs utan att Boten frågar. Du lägger till ett när du svarar på en fråga från Boten.",
       container: "Det skulle låta Botens kommandon ta sig ut ur den avskilda miljö de körs i.",
-      suggestions: "Novogent visar inte föreslagna meddelanden, så de skulle bara kosta pengar.",
-      apiHost: "Den här delen av Hermes använder Novogent självt.",
+      suggestions: "Helpovi visar inte föreslagna meddelanden, så de skulle bara kosta pengar.",
+      apiHost: "Den här delen av Hermes använder Helpovi självt.",
       remoteAccess:
         "Det skulle öppna ännu en väg in i datorn. Vem som kommer in bestäms under Fjärråtkomst i Inställningar.",
       skillWords:
-        "Novogent håller den här gränsen så hög att Boten vet när varje färdighet ska användas.",
+        "Helpovi håller den här gränsen så hög att Boten vet när varje färdighet ska användas.",
     },
   },
 };

@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Du skal have en invitation for at oprette en konto. Bed den, der har installeret Novogent, om et link.",
+    "Du skal have en invitation for at oprette en konto. Bed den, der har installeret Helpovi, om et link.",
   invitationInvalid:
     "Invitationslinket virker ikke. Tjek, at du har kopieret det hele, eller bed om et nyt.",
   invitationExpired: "Invitationen er udløbet. Bed om et nyt link.",
@@ -19,7 +19,7 @@ export const errors: Translated = {
   passwordAlreadySet: "Kontoen har allerede en adgangskode. Genindlæs siden for at ændre den.",
   passkeyCancelled: "Vinduet til adgangsnøglen blev lukket. Prøv igen, når du er klar.",
   passkeyWrongAddress:
-    "Adgangsnøgler virker kun på arbejdsområdets hovedadresse. Åbn Novogent der, eller brug din adgangskode.",
+    "Adgangsnøgler virker kun på arbejdsområdets hovedadresse. Åbn Helpovi der, eller brug din adgangskode.",
   passkeyExists: "Enheden har allerede en adgangsnøgle til denne konto.",
   passkeyNotRecognized:
     "Adgangsnøglen er ikke længere registreret her. Log ind med din adgangskode, og tilføj en ny.",
@@ -35,7 +35,7 @@ export const errors: Translated = {
   forbidden: "Din konto må ikke gøre det. Spørg en ejer.",
   unknown: "Noget gik galt. Prøv igen.",
   page: "Siden kunne ikke åbnes.",
-  pageUpdated: "Novogent er opdateret. Indlæser den nye version…",
+  pageUpdated: "Helpovi er opdateret. Indlæser den nye version…",
   pageRetry: "Genindlæs",
   noPage: "Der er ikke noget på denne adresse.",
   noPageBody: "Linket kan være gammelt, eller der mangler noget af det.",

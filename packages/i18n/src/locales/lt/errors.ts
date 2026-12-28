@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Naujai paskyrai reikia kvietimo. Nuorodos paprašykite žmogaus, kuris įdiegė „Novogent“.",
+    "Naujai paskyrai reikia kvietimo. Nuorodos paprašykite žmogaus, kuris įdiegė „Helpovi“.",
   invitationInvalid:
     "Ši kvietimo nuoroda neveikia. Patikrinkite, ar nukopijavote ją visą, arba paprašykite naujos.",
   invitationExpired: "Šis kvietimas nebegalioja. Paprašykite naujos nuorodos.",
@@ -21,7 +21,7 @@ export const errors: Translated = {
     "Ši paskyra jau turi slaptažodį. Jei norite jį pakeisti, įkelkite puslapį iš naujo.",
   passkeyCancelled: "Prieigos rakto langas uždarytas. Kai būsite pasiruošę, bandykite dar kartą.",
   passkeyWrongAddress:
-    "Prieigos raktai veikia pagrindiniu šios darbo erdvės adresu. Atidarykite „Novogent“ tuo adresu arba įveskite slaptažodį.",
+    "Prieigos raktai veikia pagrindiniu šios darbo erdvės adresu. Atidarykite „Helpovi“ tuo adresu arba įveskite slaptažodį.",
   passkeyExists: "Šiame įrenginyje šios paskyros prieigos raktas jau yra.",
   passkeyNotRecognized:
     "Šis prieigos raktas čia nebeužregistruotas. Prisijunkite su slaptažodžiu ir pridėkite naują.",
@@ -37,7 +37,7 @@ export const errors: Translated = {
   forbidden: "Jūsų paskyrai to daryti negalima. Kreipkitės į savininką.",
   unknown: "Įvyko klaida. Bandykite dar kartą.",
   page: "Šio puslapio atidaryti nepavyko.",
-  pageUpdated: "„Novogent“ atnaujintas. Įkeliama nauja versija…",
+  pageUpdated: "„Helpovi“ atnaujintas. Įkeliama nauja versija…",
   pageRetry: "Įkelti iš naujo",
   noPage: "Šiuo adresu nieko nėra.",
   noPageBody: "Nuoroda gali būti sena arba jai trūksta dalies.",

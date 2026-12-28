@@ -5,10 +5,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, afterEach, beforeEach, test } from "node:test";
 
-import { createAuth, type Session } from "@novogent/auth";
-import { createInvitation } from "@novogent/auth/invitations";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { createAuth, type Session } from "@helpovi/auth";
+import { createInvitation } from "@helpovi/auth/invitations";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -84,7 +84,7 @@ process.on("SIGTERM", () => process.exit(0));
 
 const loggedSchema = z.object({ key: z.string(), profile: z.string().nullable() });
 
-const dir = mkdtempSync(join(tmpdir(), "novogent-hermes-settings-"));
+const dir = mkdtempSync(join(tmpdir(), "helpovi-hermes-settings-"));
 const bin = join(dir, "hermes.mjs");
 writeFileSync(bin, FAKE_HERMES);
 chmodSync(bin, 0o755);

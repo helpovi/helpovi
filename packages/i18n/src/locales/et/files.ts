@@ -278,7 +278,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF ja slaidid",
     intro:
-      "Siis näitab Novogent rakenduses slaide ja salvestab aruanded Wordi ja PDF-failidena ning Botid vaatavad oma dokumendid enne üleandmist üle.",
+      "Siis näitab Helpovi rakenduses slaide ja salvestab aruanded Wordi ja PDF-failidena ning Botid vaatavad oma dokumendid enne üleandmist üle.",
     open: "Seadista",
     size: "See laadib serverisse umbes {{size}} ja vajab seal 3 GB vaba ruumi. See ei maksa midagi.",
     small: "See laadib serverisse mõne väikese programmi. See ei maksa midagi.",
@@ -301,10 +301,10 @@ export const files: Translated = {
       try: "See on olemas, kuid katsetamine dokumenti ei andnud.",
     },
     byBot:
-      "Slaidid ja PDF-failid vajavad LibreOffice’it, tasuta programmi, mida Novogent ei saa ise sellesse serverisse tuua. {{main}} saab seda uurida.",
+      "Slaidid ja PDF-failid vajavad LibreOffice’it, tasuta programmi, mida Helpovi ei saa ise sellesse serverisse tuua. {{main}} saab seda uurida.",
     ask: "Küsi Botilt {{main}}",
     draft:
-      "Installi sellesse serverisse LibreOffice, et Novogent saaks näidata slaide ja salvestada PDF-faile. Selle programmi nimi on soffice.",
+      "Installi sellesse serverisse LibreOffice, et Helpovi saaks näidata slaide ja salvestada PDF-faile. Selle programmi nimi on soffice.",
   },
   archive: {
     counting: "Failide loendamine…",
@@ -329,7 +329,7 @@ export const files: Translated = {
       outside: "{{name}} proovib kirjutada väljapoole oma kausta, seega seda lahti ei pakitud.",
       locked: "{{name}} on parooliga lukus. Paki see oma arvutis lahti ja laadi failid üles.",
       broken:
-        "{{name}} on kahjustatud või pole zip-fail, mida Novogent oskab lugeda. Midagi ei jäetud alles.",
+        "{{name}} on kahjustatud või pole zip-fail, mida Helpovi oskab lugeda. Midagi ei jäetud alles.",
       failed: "Faili {{name}} ei õnnestunud lahti pakkida. Midagi ei jäetud alles.",
     },
   },
@@ -455,8 +455,8 @@ export const files: Translated = {
     back: "{{name}} läks tagasi versioonile: {{when}}",
     backUnnamed: "Mindi tagasi versioonile: {{when}}",
     tooLarge: "säilitamiseks liiga suur, seega ainult loetletud",
-    onlyListed: "Fail on {{size}} ja Novogenti jaoks koopia hoidmiseks liiga suur.",
-    note: "Novogent hoiab viimased {{max}} versiooni {{days}} päeva, ka pärast faili kustutamist, ja varukoopiad sisaldavad neid. Neid saavad avada ainult selle vestluse inimesed.",
+    onlyListed: "Fail on {{size}} ja Helpovi jaoks koopia hoidmiseks liiga suur.",
+    note: "Helpovi hoiab viimased {{max}} versiooni {{days}} päeva, ka pärast faili kustutamist, ja varukoopiad sisaldavad neid. Neid saavad avada ainult selle vestluse inimesed.",
     others: "Ka üle antud",
     othersNote: "Peaaegu sama nimega failid, mille Bot salvestas teise kohta.",
     use: "Kasuta seda versiooni",
@@ -466,11 +466,11 @@ export const files: Translated = {
     forget: "Kustuta versioonid",
     forgotten: "Versioonid on kustutatud.",
     forgetFailed: "Versioone ei õnnestunud kustutada.",
-    missing: "Novogent ei hoia selle faili versioone enam või sa ei saa selle vestlust avada.",
+    missing: "Helpovi ei hoia selle faili versioone enam või sa ei saa selle vestlust avada.",
     loadError: "Faili versioone ei õnnestunud lugeda.",
     confirm: {
       title: "Kas kustutada faili {{name}} versioonid?",
-      text: "Kõik Novogenti hoitud versioonid kustutatakse jäädavalt. Fail ise jääb sinna, kuhu Bot selle salvestas. Varem tehtud varukoopiates on versioonid alles.",
+      text: "Kõik Helpovi hoitud versioonid kustutatakse jäädavalt. Fail ise jääb sinna, kuhu Bot selle salvestas. Varem tehtud varukoopiates on versioonid alles.",
       cancel: "Jäta alles",
       confirm: "Kustuta versioonid",
     },
@@ -484,7 +484,7 @@ export const files: Translated = {
     },
     space: {
       title: "Ruum failiversioonidele",
-      note: "Novogent hoiab Botide üle antud failide versioone. Praegu kasutusel: {{used}}. Kui ruum saab täis, kaovad vanemad enne.",
+      note: "Helpovi hoiab Botide üle antud failide versioone. Praegu kasutusel: {{used}}. Kui ruum saab täis, kaovad vanemad enne.",
       nothing: "mitte midagi",
       failed: "Ruumi suurust ei õnnestunud muuta.",
     },

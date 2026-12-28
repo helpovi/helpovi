@@ -1,10 +1,10 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 import {
   appearanceSchema,
   DEFAULT_APPEARANCE,
   type Appearance,
   type AppearancePatch,
-} from "@novogent/api/schemas/appearance";
+} from "@helpovi/api/schemas/appearance";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 /** Where a device keeps the last appearance it saw; the web passes localStorage. */
@@ -13,7 +13,7 @@ export interface AppearanceStorage {
   setItem(key: string, value: string): void;
 }
 
-const CACHE_KEY = "novogent:appearance";
+const CACHE_KEY = "helpovi:appearance";
 
 /** A kept appearance, or the defaults when nothing or something broken is kept. */
 export function readAppearance(raw: string | null): Appearance {
@@ -72,7 +72,7 @@ export interface AppearanceState {
 }
 
 /**
- * How Novogent looks to the signed-in person, kept in their account and on this device. It is read
+ * How Helpovi looks to the signed-in person, kept in their account and on this device. It is read
  * again whenever the app comes back to the front, since another device may have changed it. A
  * change shows at once; a read that answers before the change was saved keeps the change, and a
  * change the server refuses gives way to what the account holds.

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { ANSWER_RULES_MAX, BOT_SOUL_MAX, type BotDetails } from "@novogent/api/schemas/bots";
-import { AS_INSTRUCTED } from "@novogent/api/schemas/instructions";
-import { plainLook } from "@novogent/avatar";
+import { ANSWER_RULES_MAX, BOT_SOUL_MAX, type BotDetails } from "@helpovi/api/schemas/bots";
+import { AS_INSTRUCTED } from "@helpovi/api/schemas/instructions";
+import { plainLook } from "@helpovi/avatar";
 
 import {
   answerRulesTooLong,
@@ -67,7 +67,7 @@ test("choosing how a Bot answers never touches its instructions", () => {
   assert.deepEqual(input.answerStyle, { tone: "direct", length: "short", rules: "No tables." });
 });
 
-test("a new name or purpose rewrites only the opening Novogent wrote", () => {
+test("a new name or purpose rewrites only the opening Helpovi wrote", () => {
   const original = botDraftFromDetails(details(`${OPENING}\n\n${OWN}\n`), 265);
   const renamed = editBotDraft(original, { name: "Nora" });
   assert.equal(

@@ -43,7 +43,7 @@ export const security: Translated = {
   authenticator: {
     title: "Aplikacja uwierzytelniająca",
     footer:
-      "Po haśle Novogent prosi o kod, który pokazuje aplikacja na twoim telefonie. Klucz dostępu nie wymaga kodu.",
+      "Po haśle Helpovi prosi o kod, który pokazuje aplikacja na twoim telefonie. Klucz dostępu nie wymaga kodu.",
     on: "Włączona",
     off: "Wyłączona",
     needsPassword: "Najpierw ustaw hasło. Klucz dostępu nie wymaga kodu.",
@@ -62,11 +62,11 @@ export const security: Translated = {
     download: "Pobierz",
     share: "Zapisz lub udostępnij",
     saved: "Kody zapisane",
-    fileName: "novogent-kody-zapasowe",
-    appTitle: "Dodaj Novogent do swojej aplikacji",
+    fileName: "helpovi-kody-zapasowe",
+    appTitle: "Dodaj Helpovi do swojej aplikacji",
     appBody: "Zeskanuj to aplikacją uwierzytelniającą i wpisz sześć cyfr, które pokaże.",
     appHere:
-      "Dodaj Novogent do aplikacji uwierzytelniającej na tym telefonie i wpisz sześć cyfr, które pokaże.",
+      "Dodaj Helpovi do aplikacji uwierzytelniającej na tym telefonie i wpisz sześć cyfr, które pokaże.",
     openApp: "Otwórz w aplikacji",
     noApp: "Żadna aplikacja na tym telefonie nie przyjmuje klucza. Skopiuj go i dodaj ręcznie.",
     key: "Albo wpisz ten klucz",
@@ -83,16 +83,16 @@ export const security: Translated = {
     scan: "Zeskanuj ten kod telefonem. Działa raz, przez pięć minut, i loguje telefon na twoje konto, więc nie pokazuj go nikomu innemu.",
     done: "Telefon jest zalogowany.",
     unreachable:
-      "Telefon nie może jeszcze połączyć się z tym Novogent, bo odpowiada on tylko na swoim komputerze. Właściciel może to zmienić w Ustawieniach, Dostęp zdalny.",
+      "Telefon nie może jeszcze połączyć się z tym Helpovi, bo odpowiada on tylko na swoim komputerze. Właściciel może to zmienić w Ustawieniach, Dostęp zdalny.",
     failed: "Nie udało się utworzyć kodu. Sprawdź połączenie i spróbuj ponownie.",
   },
   devices: {
-    phoneApp: "Aplikacja Novogent na telefon",
+    phoneApp: "Aplikacja Helpovi na telefon",
     title: "Urządzenia",
     footer: "Wylogowanie urządzenia kończy na nim sesję. Można się na nim zalogować ponownie.",
     thisDevice: "To urządzenie",
     lastActive: "Ostatnia aktywność: {{time}}",
-    desktop: "Aplikacja Novogent na komputer",
+    desktop: "Aplikacja Helpovi na komputer",
     unknown: "Nieznane urządzenie",
     signOut: "Wyloguj",
     signOutOthers: "Wyloguj wszystkie inne urządzenia",

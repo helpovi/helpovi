@@ -1,6 +1,6 @@
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui/components/button";
-import { Spinner } from "@novogent/ui/components/spinner";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui/components/button";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { GitBranch } from "lucide-react";
 import { createContext, useContext, useState } from "react";
 

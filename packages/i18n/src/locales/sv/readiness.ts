@@ -5,7 +5,7 @@ export const readiness: Translated = {
   introMember: "Det här har installationen, och det här saknas. En ägare ordnar resten.",
   ask: "Be {{main}} göra klart allt",
   draft:
-    "Gör klart Novogent: kontrollera hur långt installationen har kommit, ställ in det du kan och berätta vad bara jag kan göra.",
+    "Gör klart Helpovi: kontrollera hur långt installationen har kommit, ställ in det du kan och berätta vad bara jag kan göra.",
   failed: "Det går inte att se hur långt installationen har kommit just nu.",
   allSet: "Allt som behövde ställas in är klart.",
   todo_one: "{{count}} sak att göra",
@@ -28,7 +28,7 @@ export const readiness: Translated = {
     start: "Starta guiden i chatten",
     again: "Starta guiden igen",
     startLine: "{{main}} börjar med en uppgift åt dig och tar upp resten när det spelar roll.",
-    draft: "Nu fortsätter vi att ställa in Novogent.",
+    draft: "Nu fortsätter vi att ställa in Helpovi.",
     failed: "Det gick inte att starta eller avsluta guiden. Försök igen.",
   },
   groups: {
@@ -82,9 +82,9 @@ export const readiness: Translated = {
     memoryOutside: "Av. Den här servern ansluter till en minnestjänst som körs någon annanstans.",
     memorySettingUp: "Installeras på servern.",
     memorySetupFailed: "Det gick inte att installera på servern.",
-    remoteReady: "Novogent går att nå var du än är.",
+    remoteReady: "Helpovi går att nå var du än är.",
     remoteLan: "Bara på det här nätverket.",
-    remoteLocal: "Novogent går bara att nå från den här datorn.",
+    remoteLocal: "Helpovi går bara att nå från den här datorn.",
     remoteNotInstalled: "Ställs in där servern körs.",
     backupsReady: "På, med en kopia utanför den här datorn.",
     backupsNoKey: "Av tills återställningsnyckeln har skapats.",
@@ -106,9 +106,8 @@ export const readiness: Translated = {
     hermesOutlived:
       "Uppdaterad, men den äldre versionen körs fortfarande. Den startar om när ingen Bot jobbar.",
     hermesUpdateElsewhere: "Det finns en nyare version. Hermes uppdateras där det körs.",
-    hermesUntested:
-      "Rätt version för ditt Novogent. Det finns en nyare, men den är inte testad än.",
-    hermesAffects: "Vissa delar av Novogent fungerar inte med den installerade versionen.",
+    hermesUntested: "Rätt version för ditt Helpovi. Det finns en nyare, men den är inte testad än.",
+    hermesAffects: "Vissa delar av Helpovi fungerar inte med den installerade versionen.",
     messagingNone: "Ingen app är kopplad.",
     messagingConnected_one: "{{count}} app är kopplad.",
     messagingConnected_other: "{{count}} appar är kopplade.",

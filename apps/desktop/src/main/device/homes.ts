@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join } from "node:path";
 
-import { layoutOf, readInstallation } from "@novogent/installer";
+import { layoutOf, readInstallation } from "@helpovi/installer";
 
 const INSTALL_ID = /^[a-f0-9]{32}$/;
 
@@ -15,8 +15,8 @@ const foldersIn = (folder: string): string[] => {
   }
 };
 
-/** Every Hermes home known on this computer: the person's own, and those of `novogent` folders. */
-export function hermesHomes(novogent: readonly string[], env = process.env): string[] {
+/** Every Hermes home known on this computer: the person's own, and those of `helpovi` folders. */
+export function hermesHomes(helpovi: readonly string[], env = process.env): string[] {
   const named = env.HERMES_HOME;
   const own = [
     join(homedir(), ".hermes"),
@@ -24,7 +24,7 @@ export function hermesHomes(novogent: readonly string[], env = process.env): str
     // A profile's folder may be named, two levels below its home.
     ...(named ? [basename(dirname(named)) === "profiles" ? dirname(dirname(named)) : named] : []),
   ];
-  const installed = novogent.flatMap((home) => {
+  const installed = helpovi.flatMap((home) => {
     let settled: string | null | undefined;
     try {
       settled = readInstallation(layoutOf(home))?.hermes.home;

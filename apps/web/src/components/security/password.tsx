@@ -1,7 +1,7 @@
-import { usePasswordForm } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+import { usePasswordForm } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 import { LockKeyhole } from "lucide-react";
 
 import { ButtonRow, ListGroup, Row, Tile } from "@/components/settings/list";

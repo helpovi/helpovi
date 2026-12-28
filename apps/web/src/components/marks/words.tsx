@@ -5,8 +5,8 @@ import {
   wordsAround,
   type MarkPlace,
   type WordsAround,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { Copy, MessageSquarePlus } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 

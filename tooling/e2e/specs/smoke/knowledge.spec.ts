@@ -735,7 +735,7 @@ test("a skill in the working folder's skills folder is the company's know-how on
   }
 });
 
-// The main Bot carries Novogent's plugin, whose hook records each tool call; bora never joined.
+// The main Bot carries Helpovi's plugin, whose hook records each tool call; bora never joined.
 test("a tool the main Bot uses in chat shows on the page of what it did, opened from its page", async ({
   page,
   capture,

@@ -4,26 +4,25 @@ export const auth: Translated = {
   signIn: "Anmelden",
   signOut: "Abmelden",
   welcomeBack: "Willkommen zurück",
-  signInHint:
-    "Neu hier? Frag die Person, die Novogent eingerichtet hat, nach einem Einladungslink.",
-  ownerTitle: "Novogent einrichten",
+  signInHint: "Neu hier? Frag die Person, die Helpovi eingerichtet hat, nach einem Einladungslink.",
+  ownerTitle: "Helpovi einrichten",
   ownerIntro:
     "Du bist die erste Person hier. Du kannst diesen Workspace verwalten und andere einladen.",
   dataMissing:
-    "Wenn dieses Novogent schon ein Unternehmen hatte, hör hier auf: Dessen Daten sind nicht mit diesem Server verbunden.",
+    "Wenn dieses Helpovi schon ein Unternehmen hatte, hör hier auf: Dessen Daten sind nicht mit diesem Server verbunden.",
   dataMissingCheck:
-    "Erstelle dann hier kein Konto. Verbinde das Volume oder den Ordner, in dem das Unternehmen lag, wieder unter /opt/data und starte Novogent neu. Dein Unternehmen ist dann wie vorher. Ist dies ein neues Novogent, mach unten weiter.",
+    "Erstelle dann hier kein Konto. Verbinde das Volume oder den Ordner, in dem das Unternehmen lag, wieder unter /opt/data und starte Helpovi neu. Dein Unternehmen ist dann wie vorher. Ist dies ein neues Helpovi, mach unten weiter.",
   dataLost:
     "Dieser Server behält seine Daten nicht. Alles darauf geht verloren, wenn der Server aktualisiert oder ersetzt wird. Verbinde ein benanntes Volume oder einen Ordner unter /opt/data, bevor du das Konto erstellst.",
   ownerCode: "Einrichtungscode",
   ownerCodeHint:
-    "Der Code vom Ende der Installation, in einem Container der Wert von NOVOGENT_OWNER_CODE.",
+    "Der Code vom Ende der Installation, in einem Container der Wert von HELPOVI_OWNER_CODE.",
   ownerCodeMissing: "Gib den Einrichtungscode ein",
   invitedTitle: "Du bist eingeladen",
   invitedIntro: "Erstelle ein Konto, um mit den Bots in diesem Workspace zu arbeiten.",
   createAccount: "Konto erstellen",
   toSignIn: "Zur Anmeldung",
-  unreachable: "Novogent ist gerade nicht erreichbar.",
+  unreachable: "Helpovi ist gerade nicht erreichbar.",
   name: "Name",
   email: "E-Mail",
   password: "Passwort",

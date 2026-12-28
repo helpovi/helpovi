@@ -6,8 +6,8 @@ import type {
   Service,
   SignInOption,
   TerminalSignIn,
-} from "@novogent/api/schemas/accounts";
-import { prettyModel, signInEndsSoon } from "@novogent/core";
+} from "@helpovi/api/schemas/accounts";
+import { prettyModel, signInEndsSoon } from "@helpovi/core";
 import {
   useBackAt,
   useCredentials,
@@ -16,13 +16,13 @@ import {
   usePlanOverage,
   useServiceDetail,
   useServiceUsage,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Card, ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Card, ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { KeyRound, Plus, UserRound } from "lucide-react-native";
 import { type ReactNode, useRef, useState } from "react";
 import { View } from "react-native";
@@ -37,7 +37,7 @@ import { SignInPanel, TerminalSignIns } from "./sign-in-panel";
 
 /**
  * One service up close: what is left of its plan, what it cost lately, its keys and accounts and
- * how they take turns. Everyone reads it; the person who set up Novogent also changes it.
+ * how they take turns. Everyone reads it; the person who set up Helpovi also changes it.
  */
 export function ServiceSheet({
   service,

@@ -1,4 +1,4 @@
-import type { SpeechLanguage } from "@novogent/api/schemas/appearance";
+import type { SpeechLanguage } from "@helpovi/api/schemas/appearance";
 
 /**
  * The languages a person can speak to Bots: the ones Hermes's speech-to-text services (Whisper,

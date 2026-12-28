@@ -7,15 +7,15 @@ import type {
   RoutineHook,
   RoutineResult,
   UpdateRoutineInput,
-} from "@novogent/api/schemas/routines";
+} from "@helpovi/api/schemas/routines";
 import {
   HOOK_RULES_MAX,
   HOOK_VALUES_MAX,
   hookRuleSchema,
   RUNS_PER_HOUR_MAX,
   sampleOf,
-} from "@novogent/api/schemas/routines";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/routines";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
@@ -368,7 +368,7 @@ export function useNewRoutine({
       start(next, next.page === "preset" ? presets?.find((p) => p.key === next.key) : undefined);
       setView(next);
     },
-    /** The ready-made ones to show; every one Novogent knows until Hermes's catalog arrives. */
+    /** The ready-made ones to show; every one Helpovi knows until Hermes's catalog arrives. */
     keys: (presets
       ? presets.map((p) => p.key)
       : choices.isError

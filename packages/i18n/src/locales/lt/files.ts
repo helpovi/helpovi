@@ -320,7 +320,7 @@ export const files: Translated = {
   documents: {
     title: "„Word“, PDF ir skaidrės",
     intro:
-      "„Novogent“ tada rodo skaidres programėlėje ir įrašo ataskaitas kaip „Word“ ir PDF failus, o Botai peržiūri savo dokumentus prieš perduodami.",
+      "„Helpovi“ tada rodo skaidres programėlėje ir įrašo ataskaitas kaip „Word“ ir PDF failus, o Botai peržiūri savo dokumentus prieš perduodami.",
     open: "Įdiegti",
     size: "Į serverį atsisiunčiama apie {{size}}, o jame reikia 3 GB laisvos vietos. Tai nieko nekainuoja.",
     small: "Į serverį atsisiunčiamos kelios mažos programos. Tai nieko nekainuoja.",
@@ -344,10 +344,10 @@ export const files: Translated = {
       try: "Įdiegta, bet bandant dokumento nebuvo.",
     },
     byBot:
-      "Skaidrėms ir PDF failams reikia „LibreOffice“, nemokamos programos, kurios „Novogent“ pats į šį serverį atsisiųsti negali. {{main}} gali tuo pasirūpinti.",
+      "Skaidrėms ir PDF failams reikia „LibreOffice“, nemokamos programos, kurios „Helpovi“ pats į šį serverį atsisiųsti negali. {{main}} gali tuo pasirūpinti.",
     ask: "Paprašyti {{main}}",
     draft:
-      "Įdiek šiame serveryje „LibreOffice“, kad „Novogent“ galėtų rodyti skaidres ir įrašyti PDF failus. Jos programa vadinasi soffice.",
+      "Įdiek šiame serveryje „LibreOffice“, kad „Helpovi“ galėtų rodyti skaidres ir įrašyti PDF failus. Jos programa vadinasi soffice.",
   },
   archive: {
     counting: "Skaičiuojami failai…",
@@ -377,7 +377,7 @@ export const files: Translated = {
       outside: "Archyvas {{name}} bando rašyti už savo aplanko ribų, todėl neišpakuotas.",
       locked:
         "Archyvas {{name}} užrakintas slaptažodžiu. Išpakuokite jį savo kompiuteryje ir įkelkite failus.",
-      broken: "Archyvas {{name}} sugadintas arba tai nėra „Novogent“ skaitomas zip. Nieko neliko.",
+      broken: "Archyvas {{name}} sugadintas arba tai nėra „Helpovi“ skaitomas zip. Nieko neliko.",
       failed: "Nepavyko išpakuoti: {{name}}. Nieko neliko.",
     },
   },
@@ -511,8 +511,8 @@ export const files: Translated = {
     back: "{{name}} grįžo prie versijos, kurios laikas: {{when}}",
     backUnnamed: "Grįžta prie versijos, kurios laikas: {{when}}",
     tooLarge: "per didelis saugoti, todėl tik sąraše",
-    onlyListed: "Šis failas užima {{size}} ir yra per didelis, kad „Novogent“ saugotų jo kopiją.",
-    note: "„Novogent“ saugo paskutines {{max}} versijas {{days}} dienų, net ištrynus patį failą, ir jos patenka į atsargines kopijas. Atidaryti jas gali tik šio pokalbio žmonės.",
+    onlyListed: "Šis failas užima {{size}} ir yra per didelis, kad „Helpovi“ saugotų jo kopiją.",
+    note: "„Helpovi“ saugo paskutines {{max}} versijas {{days}} dienų, net ištrynus patį failą, ir jos patenka į atsargines kopijas. Atidaryti jas gali tik šio pokalbio žmonės.",
     others: "Taip pat perduota",
     othersNote: "Beveik tokiu pat pavadinimu Boto kitur įrašyti failai.",
     use: "Naudoti šią versiją",
@@ -522,11 +522,11 @@ export const files: Translated = {
     forget: "Ištrinti versijas",
     forgotten: "Versijos ištrintos.",
     forgetFailed: "Nepavyko ištrinti versijų.",
-    missing: "„Novogent“ šio failo versijų nebesaugo arba negalite atidaryti jo pokalbio.",
+    missing: "„Helpovi“ šio failo versijų nebesaugo arba negalite atidaryti jo pokalbio.",
     loadError: "Nepavyko perskaityti šio failo versijų.",
     confirm: {
       title: "Ištrinti failo {{name}} versijas?",
-      text: "Visos „Novogent“ saugotos versijos ištrinamos visam laikui. Pats failas lieka ten, kur jį įrašė Botas. Anksčiau sukurtose atsarginėse kopijose versijos tebėra.",
+      text: "Visos „Helpovi“ saugotos versijos ištrinamos visam laikui. Pats failas lieka ten, kur jį įrašė Botas. Anksčiau sukurtose atsarginėse kopijose versijos tebėra.",
       cancel: "Palikti",
       confirm: "Ištrinti versijas",
     },
@@ -540,7 +540,7 @@ export const files: Translated = {
     },
     space: {
       title: "Vieta failų versijoms",
-      note: "„Novogent“ saugo Botų perduodamų failų versijas. Dabar užimta: {{used}}. Vietai pasibaigus, pirmiausia dingsta seniausios.",
+      note: "„Helpovi“ saugo Botų perduodamų failų versijas. Dabar užimta: {{used}}. Vietai pasibaigus, pirmiausia dingsta seniausios.",
       nothing: "nieko",
       failed: "Nepavyko pakeisti skirtos vietos.",
     },

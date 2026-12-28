@@ -1,4 +1,4 @@
-import type { Routine } from "@novogent/api/schemas/routines";
+import type { Routine } from "@helpovi/api/schemas/routines";
 import {
   dateFormat,
   draftClock,
@@ -7,10 +7,10 @@ import {
   messageClock,
   type RoutineDraft,
   zoneLabel,
-} from "@novogent/core";
-import { useCompanyZone } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core";
+import { useCompanyZone } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { Choices } from "./controls";

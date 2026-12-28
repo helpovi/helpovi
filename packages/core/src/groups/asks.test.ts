@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { Group } from "@novogent/api/schemas/groups";
-import { plainLook } from "@novogent/avatar";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { Group } from "@helpovi/api/schemas/groups";
+import { plainLook } from "@helpovi/avatar";
 
 import { askStanding } from "../company/put-off.ts";
 import { GroupNews, UNREAD_CHOICES } from "../notifications/desktop.ts";

@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import type { KeptQuestion, WaitCondition } from "@novogent/db/schema/chat-waits";
-import { decision } from "@novogent/db/schema/company";
-import { pages, teammates } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import type { KeptQuestion, WaitCondition } from "@helpovi/db/schema/chat-waits";
+import { decision } from "@helpovi/db/schema/company";
+import { pages, teammates } from "@helpovi/hermes";
 import { eq } from "drizzle-orm";
 
 import { accessFor } from "../access/access";

@@ -6,7 +6,7 @@ export const installer: Translated = {
     no: "ei",
     cancelled: "Peatatud. Juba tehtud sammud jäävad kehtima. Jätkamiseks käivita käsk uuesti.",
     needsAnswer:
-      "Küsimusele „{{question}}“ pole vastust. Käivita käsk terminalis või anna vastus valikuna (novogent help).",
+      "Küsimusele „{{question}}“ pole vastust. Käivita käsk terminalis või anna vastus valikuna (helpovi help).",
   },
   companion: {
     title: "Hermese ühendamine olemasoleva tööruumiga",
@@ -35,7 +35,7 @@ export const installer: Translated = {
     foreign: "See nimi kuulub teisele tööruumile. Vali uus nimi.",
     busy: "Seda Hermest juba seotakse või hooldatakse. Oota, kuni see lõpeb.",
     protected:
-      "Selles kaustas on eraldi Hermese paigaldused. Eemalda Novogent ilma andmeid kustutamata.",
+      "Selles kaustas on eraldi Hermese paigaldused. Eemalda Helpovi ilma andmeid kustutamata.",
     options:
       "Seda ühendust saab hooldada ilma Hermest uuendamata ja andmeid kustutamata. Jäta --hermes ja --purge ära.",
     missing: "Selle nimega seotud paigaldust ei leitud. Kontrolli nime või seo Hermes uuesti.",
@@ -46,7 +46,7 @@ export const installer: Translated = {
     older:
       "See pakett on installitud versioonist vanem. Kasuta käsku rollback sama paigalduse nimega.",
     affected: "Muudatus puudutab paigalduse {{name}} Botte: {{bots}}.",
-    maintained: "{{name}} on tööruumiga taas ühendatud, versioon Novogent {{version}}.",
+    maintained: "{{name}} on tööruumiga taas ühendatud, versioon Helpovi {{version}}.",
     removed:
       "Ühendusteenus ja installitud versioonid on eemaldatud. Hermese kodukaust, sidumine ja tööruum jäid alles.",
     maintenanceFailed:
@@ -62,10 +62,10 @@ export const installer: Translated = {
   },
   help: {
     companion: "Ühendab eraldi Hermese olemasoleva tööruumiga",
-    usage: "Kasutamine: novogent <command> [valikud]",
-    onboard: "Installib Novogenti sellesse arvutisse või käivitab installimise uuesti",
+    usage: "Kasutamine: helpovi <command> [valikud]",
+    onboard: "Installib Helpovi sellesse arvutisse või käivitab installimise uuesti",
     doctor: "Kontrollib arvutit, Hermest ja paigaldust, ilma et midagi muutuks",
-    repair: "Otsib Hermese uuesti üles ja parandab selle, mis Novogenti ühendust takistab",
+    repair: "Otsib Hermese uuesti üles ja parandab selle, mis Helpovi ühendust takistab",
     status: "Näitab paigalduse andmeid ja seda, kas see vastab",
     control: "Käivitab, peatab või taaskäivitab serveri (ja selle tunneli)",
     logs: "Näitab serveri väljundit; -f jääb seda jälgima, --tunnel näitab tunneli oma",
@@ -74,17 +74,17 @@ export const installer: Translated = {
     updateCheck:
       "Proovib uuendust andmete koopial ja ütleb, mida see teeks; töötav versioon jääb samaks",
     rollback: "Läheb tagasi eelmisele installitud versioonile",
-    connect: "Muudab seda, kuidas Novogentile juurde pääseb",
+    connect: "Muudab seda, kuidas Helpovile juurde pääseb",
     quick: "Avab ilma Cloudflare’i kontota ajutise avaliku aadressi, mis kehtib kuni Ctrl+C",
     serve: "Käitab serverit selles terminalis (teenus käivitab sama käsu)",
     uninstall: "Eemaldab teenused ja installitud versioonid; --purge kustutab ka andmed",
     backup: "Varundab kohe kogu paigalduse, nagu ajastatud varundus",
     restore: "Asendab paigalduse andmed varukoopiaga ja küsib selle taastevõtit",
     options: "Valikud:",
-    home: "Paigalduse kaust (vaikimisi ~/.novogent)",
+    home: "Paigalduse kaust (vaikimisi ~/.helpovi)",
     lang: "Nende teadete keel",
     yes: "Ei küsi midagi, vaid kasutab iga küsimuse vaikevastust",
-    access: "Määrab küsimata, kuidas Novogentile juurde pääseb",
+    access: "Määrab küsimata, kuidas Helpovile juurde pääseb",
     memory: "Määrab küsimata, kas mäluteenus Honcho Dockeris ette valmistada",
   },
   system: {
@@ -94,10 +94,10 @@ export const installer: Translated = {
     lowMemory: "Selles arvutis on alla 2 GB mälu. Botid võivad töötada aeglaselt või seisma jääda.",
     lowDisk: "Kettal on alla 5 GB vaba ruumi.",
     inContainer:
-      "Paistab, et see on konteiner. Konteineris on lihtsam kasutada Novogenti tõmmist (deploy/docker).",
+      "Paistab, et see on konteiner. Konteineris on lihtsam kasutada Helpovi tõmmist (deploy/docker).",
   },
   node: {
-    looking: "Novogenti serverile sobiva Node’i otsimine",
+    looking: "Helpovi serverile sobiva Node’i otsimine",
     hermes: "Hermese Node {{version}}",
     system: "Selle arvuti Node {{version}} ({{path}})",
     installing: "Node’i installimine Hermese kaudu",
@@ -111,18 +111,18 @@ export const installer: Translated = {
     disk: "Ketas: vaba {{free}} GB",
     service: "Taustateenused: {{manager}}",
     serviceNone:
-      "Taustateenuste haldur puudub; Novogent töötab ainult seni, kuni terminal on avatud",
+      "Taustateenuste haldur puudub; Helpovi töötab ainult seni, kuni terminal on avatud",
     linger:
-      "Kasutaja {{user}} teenused peatuvad väljalogimisel. Et Novogent tööle jääks, käivita üks kord: sudo loginctl enable-linger {{user}}",
+      "Kasutaja {{user}} teenused peatuvad väljalogimisel. Et Helpovi tööle jääks, käivita üks kord: sudo loginctl enable-linger {{user}}",
     container: "Töötab konteineris",
     root: "Töötab juurkasutajana (root). Bottide jaoks on tavaline kasutajakonto turvalisem.",
     tools: "Leitud: {{tools}}",
     hermesNone: "Selles arvutis pole Hermest",
     hermesWsl:
-      "Selles arvutis on Hermes installitud Linuxi sisse (WSL): {{path}}. Novogent vajab Hermest Windowsis endas. Selle agentide ületoomiseks käivita Linuxis hermes backup ja kui Hermes on Windowsisse installitud, käivita seal hermes import saadud failiga.",
+      "Selles arvutis on Hermes installitud Linuxi sisse (WSL): {{path}}. Helpovi vajab Hermest Windowsis endas. Selle agentide ületoomiseks käivita Linuxis hermes backup ja kui Hermes on Windowsisse installitud, käivita seal hermes import saadud failiga.",
     hermesBroken: "ei käivitu: {{error}}",
     hermesMethod: "installiviis: {{method}}, kaust: {{dir}}",
-    hermesOld: "vanem kui {{min}}, vanim Hermes, millega Novogent töötab",
+    hermesOld: "vanem kui {{min}}, vanim Hermes, millega Helpovi töötab",
     hermesNoClient: "sellel Hermesel pole Node’i jaoks lüüsiklienti; uuenda Hermest",
     hermesDesktop: "Hermese töölauarakendus on installitud: {{path}}",
     hermesContainer: "Töötab Hermese konteiner: {{name}}",
@@ -134,9 +134,9 @@ export const installer: Translated = {
     homeNoModel: "Mudel on veel valimata",
     homeGatewayUp: "Lüüs töötab (v{{version}})",
     homeGatewayDown: "Lüüs ei tööta",
-    homePluginOn: "Novogenti lisandmoodul on sees ({{target}})",
-    homePluginOff: "Novogenti lisandmoodul on lingitud, aga väljas ({{target}})",
-    homeBotMode: "Siin on juba Novogenti Botid",
+    homePluginOn: "Helpovi lisandmoodul on sees ({{target}})",
+    homePluginOff: "Helpovi lisandmoodul on lingitud, aga väljas ({{target}})",
+    homeBotMode: "Siin on juba Helpovi Botid",
   },
   hermes: {
     title: "Hermes",
@@ -152,34 +152,34 @@ export const installer: Translated = {
     folder: "See on teises kaustas",
     folderQuestion: "Millises kaustas sinu Hermes on?",
     folderEmpty: "Selles kaustas pole Hermest. Vali see, kus on Hermese config.yaml.",
-    folderTaken: "See kaust kuulub sellesse arvutisse installitud Novogentile. Vali teine kaust.",
+    folderTaken: "See kaust kuulub sellesse arvutisse installitud Helpovile. Vali teine kaust.",
     folderNoProgram:
       "Selles kaustas on Hermese agendid, kuid mitte neid käitav programm. Vali teine kaust. Nende agentide säilitamiseks loobu, alusta uuesti, installi uus Hermes ja nimeta see kaust, kui küsitakse, kus Botid elavad.",
     stop: "Peatu siin",
     stopHint: "Installi ise Hermes ja käivita siis see käsk uuesti",
     missingQuestion:
-      "Selles arvutis pole Hermest, mida Novogent saaks kasutada. Kas installida see kohe?",
+      "Selles arvutis pole Hermest, mida Helpovi saaks kasutada. Kas installida see kohe?",
     namedBroken:
-      "Novogenti jaoks valitud Hermes ei käivitu ({{bin}}: {{problem}}). Midagi ei muudetud. Paranda see Hermes või vali teine ja käivita siis uuesti.",
+      "Helpovi jaoks valitud Hermes ei käivitu ({{bin}}: {{problem}}). Midagi ei muudetud. Paranda see Hermes või vali teine ja käivita siis uuesti.",
     namedNoClient:
-      "Novogenti jaoks valitud Hermesel ({{bin}}) pole Novogentile vajalikku lüüsiklienti. Midagi ei muudetud. Uuenda seda Hermest või vali teine ja käivita siis uuesti.",
-    stopped: "Peatatud. Installi Hermes ({{url}}) ja käivita uuesti novogent onboard.",
+      "Helpovi jaoks valitud Hermesel ({{bin}}) pole Helpovile vajalikku lüüsiklienti. Midagi ei muudetud. Uuenda seda Hermest või vali teine ja käivita siis uuesti.",
+    stopped: "Peatatud. Installi Hermes ({{url}}) ja käivita uuesti helpovi onboard.",
     stopped_app:
-      "Peatatud. Installi Hermes ({{url}}) ja seejärel Novogent uuesti sellesse arvutisse.",
+      "Peatatud. Installi Hermes ({{url}}) ja seejärel Helpovi uuesti sellesse arvutisse.",
     updating: "Hermese uuendamine selle enda uuendajaga",
     updateFailed: "Hermese uuendamine lõppes koodiga {{code}}.",
     installing: "Hermese installiprogrammi käitamine ({{url}})",
     installFailed: "Hermese installiprogramm lõpetas koodiga {{code}}.",
     installerChanged:
-      "Hermese installiprogrammi allalaadimine pole see, mida Novogent ootab ({{url}}). Midagi ei käivitatud.",
+      "Hermese installiprogrammi allalaadimine pole see, mida Helpovi ootab ({{url}}). Midagi ei käivitatud.",
     installerUnreachable:
       "Hermese installiprogrammi ei õnnestunud alla laadida ({{url}}). Midagi ei käivitatud. Kontrolli selle arvuti internetiühendust.",
     retry: "Proovi uuesti",
     installed: "Hermes installitud",
     notSettled:
-      "Ka pärast installimist ja uuendamist pole Hermest, mida Novogent saaks kasutada. Vaata põhjust käsuga novogent doctor.",
+      "Ka pärast installimist ja uuendamist pole Hermest, mida Helpovi saaks kasutada. Vaata põhjust käsuga helpovi doctor.",
     notSettled_app:
-      "Ka pärast installimist ja uuendamist pole Hermest, mida Novogent saaks kasutada. Vaata menüüst: Novogent selles arvutis > Kontrolli seda arvutit.",
+      "Ka pärast installimist ja uuendamist pole Hermest, mida Helpovi saaks kasutada. Vaata menüüst: Helpovi selles arvutis > Kontrolli seda arvutit.",
     preparing: "Tööruumi Hermese ettevalmistamine",
     prepared: "Hermes on valmis",
   },
@@ -193,7 +193,7 @@ export const installer: Translated = {
     existingHint_other: "{{path}}; seal olevast {{count}} agendist saavad Botid",
     existingNew: "{{path}}, luuakse kohe",
     folder: "Hermeses teises kaustas",
-    sharedGateway: "Sinu Hermese lüüs töötab ja Novogent kasutab sama lüüsi.",
+    sharedGateway: "Sinu Hermese lüüs töötab ja Helpovi kasutab sama lüüsi.",
   },
   workspace: {
     question: "Kaust Bottide failide ja projektide jaoks",
@@ -203,18 +203,18 @@ export const installer: Translated = {
   },
   port: {
     invalid: "{{port}} ei ole pordi number (1–65535).",
-    moved: "Port {{from}} on hõivatud. Novogent kasutab porti {{to}}.",
+    moved: "Port {{from}} on hõivatud. Helpovi kasutab porti {{to}}.",
     busy: "Porti {{port}} kasutab teine programm.",
   },
   access: {
-    question: "Kuidas inimesed Novogentile juurde pääsevad?",
+    question: "Kuidas inimesed Helpovile juurde pääsevad?",
     addressUsed: "Seda aadressi kasutab teine tööruum. Vali muu hostinimi.",
-    invalidHostname: "Sisesta hostinimi ilma https:// alguseta, näiteks novogent.example.com.",
+    invalidHostname: "Sisesta hostinimi ilma https:// alguseta, näiteks helpovi.example.com.",
     local: {
       label: "Ainult see arvuti",
-      hint: "http://localhost; mujalt juurdepääsu saad lisada igal ajal: Seaded > Kaugjuurdepääs või käsk novogent connect",
+      hint: "http://localhost; mujalt juurdepääsu saad lisada igal ajal: Seaded > Kaugjuurdepääs või käsk helpovi connect",
       hint_app:
-        "http://localhost; mujalt juurdepääsu saad lisada igal ajal menüüst Novogent selles arvutis",
+        "http://localhost; mujalt juurdepääsu saad lisada igal ajal menüüst Helpovi selles arvutis",
     },
     lan: {
       label: "Kohtvõrk",
@@ -230,7 +230,7 @@ export const installer: Translated = {
       downloading: "cloudflaredi allalaadimine",
       downloaded: "cloudflared alla laaditud",
       needsLogin:
-        "Cloudflare’i sisselogimiseks on vaja brauserit. Käivita terminalis novogent connect või vali tokeniga variant (cloudflare-token).",
+        "Cloudflare’i sisselogimiseks on vaja brauserit. Käivita terminalis helpovi connect või vali tokeniga variant (cloudflare-token).",
       loginNote:
         "Brauseris avaneb Cloudflare’i leht: logi sisse, vali domeen ja kiida heaks. Kui brauser ei avane, ava link, mille cloudflared väljastab.",
       loginFailed: "Cloudflare’i sisselogimine jäi pooleli.",
@@ -260,27 +260,27 @@ export const installer: Translated = {
     },
     proxy: {
       address:
-        "Puhverserveri IP-aadress (külastajate andmeid usaldab Novogent ainult sellelt aadressilt)",
+        "Puhverserveri IP-aadress (külastajate andmeid usaldab Helpovi ainult sellelt aadressilt)",
       invalidAddress: "Sisesta IP-aadress, näiteks 192.168.1.10.",
       label: "Oma domeen ja pöördpuhverserver",
       hint: "Caddy, nginx, Traefik või muu puhverserver selle arvuti ees",
       url: "Aadress, mida inimesed avavad",
-      invalid: "Sisesta täielik aadress, näiteks https://novogent.example.com.",
+      invalid: "Sisesta täielik aadress, näiteks https://helpovi.example.com.",
       remote:
-        "Kas puhverserver töötab teises arvutis? Siis võtab Novogent ühendusi vastu kogu võrgust, mitte ainult sellest arvutist.",
+        "Kas puhverserver töötab teises arvutis? Siis võtab Helpovi ühendusi vastu kogu võrgust, mitte ainult sellest arvutist.",
       snippet: "Puhverserveri seaded (salvestatud ka kausta {{folder}})",
     },
   },
   app: {
-    installing: "Novogenti installimine",
-    installed: "Novogent {{folder}} installitud",
+    installing: "Helpovi installimine",
+    installed: "Helpovi {{folder}} installitud",
   },
   plugin: {
-    enabling: "Novogenti Hermese lisandmooduli sisselülitamine",
+    enabling: "Helpovi Hermese lisandmooduli sisselülitamine",
     enabled: "Lisandmoodul on sees",
     keptFolder: "Lisandmooduli kaust jäi puutumata",
     keptFolderNote:
-      "Hermesel on juba oma kaust plugins/novogent, nii et see jäi puutumata. Selle versiooni lisandmooduli kasutamiseks eemalda kaust ja käivita uuesti.",
+      "Hermesel on juba oma kaust plugins/helpovi, nii et see jäi puutumata. Selle versiooni lisandmooduli kasutamiseks eemalda kaust ja käivita uuesti.",
     reloading: "Uue lisandmooduli laadimine Hermesesse",
     reloaded_one: "Hermes kasutab uut lisandmoodulit {{count}} Boti jaoks",
     reloaded_other: "Hermes kasutab uut lisandmoodulit {{count}} Boti jaoks",
@@ -295,58 +295,58 @@ export const installer: Translated = {
     installing: "Hermese lüüsi seadistamine teenusena",
     installed: "Hermese lüüsi teenus on valmis",
     failed:
-      "Hermese lüüsi teenust ei õnnestunud seadistada; Novogenti server käivitab lüüsi siis, kui seda vajab",
-    stopping: "Novogenti Bottide Hermese lüüsi peatamine",
+      "Hermese lüüsi teenust ei õnnestunud seadistada; Helpovi server käivitab lüüsi siis, kui seda vajab",
+    stopping: "Helpovi Bottide Hermese lüüsi peatamine",
     stopped: "Hermese lüüs peatatud",
     notStopped: "Hermese lüüs ei peatunud; selle Botid töötavad edasi, kuni lüüs lõpetab",
-    checking: "Novogenti ja Hermese ühenduse kontrollimine",
-    reachable: "Novogentil on Hermesega ühendus",
-    unreachable: "Novogent ei saa Hermesega ühendust",
+    checking: "Helpovi ja Hermese ühenduse kontrollimine",
+    reachable: "Helpovil on Hermesega ühendus",
+    unreachable: "Helpovi ei saa Hermesega ühendust",
     reasonTitle: "Hermese teade",
     repairLater:
-      "Botid ei saa vastata, kuni Novogentil pole Hermesega ühendust. Kui ülaltoodud põhjus on kõrvaldatud, kontrollib ja parandab ühenduse käsk novogent repair.",
+      "Botid ei saa vastata, kuni Helpovil pole Hermesega ühendust. Kui ülaltoodud põhjus on kõrvaldatud, kontrollib ja parandab ühenduse käsk helpovi repair.",
     repairLater_app:
-      "Botid ei saa vastata, kuni Novogentil pole Hermesega ühendust. Kui ülaltoodud põhjus on kõrvaldatud, vali menüüst Novogent selles arvutis > Paranda ühendus Hermesega.",
+      "Botid ei saa vastata, kuni Helpovil pole Hermesega ühendust. Kui ülaltoodud põhjus on kõrvaldatud, vali menüüst Helpovi selles arvutis > Paranda ühendus Hermesega.",
   },
   service: {
     installing: "Taustateenuse seadistamine",
     installed: "Teenus on valmis ({{manager}})",
-    starting: "Novogenti käivitamine",
-    started: "Novogent käivitatud",
-    unavailable: "Selles arvutis pole taustateenuste haldurit. Käivita Novogent ise.",
+    starting: "Helpovi käivitamine",
+    started: "Helpovi käivitatud",
+    unavailable: "Selles arvutis pole taustateenuste haldurit. Käivita Helpovi ise.",
     linger:
-      "Kasutaja {{user}} teenused peatuvad väljalogimisel. Et Novogent tööle jääks, käivita üks kord: sudo loginctl enable-linger {{user}}",
-    lingerOn: "Novogent töötab edasi ka pärast väljalogimist",
-    runYourself: "Käivita Novogent käsuga",
+      "Kasutaja {{user}} teenused peatuvad väljalogimisel. Et Helpovi tööle jääks, käivita üks kord: sudo loginctl enable-linger {{user}}",
+    lingerOn: "Helpovi töötab edasi ka pärast väljalogimist",
+    runYourself: "Käivita Helpovi käsuga",
   },
   health: {
     waiting: "Serveri vastuse ootamine",
     up: "Server vastab (v{{version}})",
     timeout: "Server ei vastanud 90 sekundi jooksul",
-    failed: "Novogent ei käivitunud.",
+    failed: "Helpovi ei käivitunud.",
     logsTitle: "Põhjust näed käsuga",
   },
   done: {
-    title: "Novogent on valmis",
+    title: "Helpovi on valmis",
     open: "Ava {{url}}",
     addresses: "Vastab ka neil aadressidel:",
     ownerLink: "Loo tööruumi omaniku konto sellel lingil, seadistuskood on juba sees:",
     ownerCode: "Seadistuskood, kui sisestad aadressi ise: {{code}}",
     model: "Seejärel küsib rakendus mudeli kontot ja esimene Bot ootab sind vestluses.",
-    connectLater: "Telefonist või mujalt kasutamiseks: novogent connect",
+    connectLater: "Telefonist või mujalt kasutamiseks: helpovi connect",
     outro: "Valmis.",
   },
   onboard: {
-    title: "Novogent {{version}}",
+    title: "Helpovi {{version}}",
     again:
-      "Novogent {{version}} on juba installitud kausta {{home}}. Tööruumi andmed jäävad alles ja muutub ainult see, mille sa valid.",
+      "Helpovi {{version}} on juba installitud kausta {{home}}. Tööruumi andmed jäävad alles ja muutub ainult see, mille sa valid.",
     applying: "Installimine",
     stopped: "Installimine peatatud.",
   },
   doctor: {
-    title: "Novogenti kontroll",
-    noInstall: "Novogent pole veel kausta {{home}} installitud (novogent onboard).",
-    noInstall_app: "Novogent pole veel kausta {{home}} installitud.",
+    title: "Helpovi kontroll",
+    noInstall: "Helpovi pole veel kausta {{home}} installitud (helpovi onboard).",
+    noInstall_app: "Helpovi pole veel kausta {{home}} installitud.",
     done: "Kontroll lõpetatud, midagi ei muudetud.",
   },
   status: {
@@ -376,25 +376,25 @@ export const installer: Translated = {
     },
   },
   manage: {
-    notInstalled: "Novogent pole kausta {{home}} installitud (novogent onboard).",
-    notInstalled_app: "Novogent pole kausta {{home}} installitud.",
-    noService: "Sellel paigaldusel pole taustateenust. Käivita see käsuga novogent serve.",
+    notInstalled: "Helpovi pole kausta {{home}} installitud (helpovi onboard).",
+    notInstalled_app: "Helpovi pole kausta {{home}} installitud.",
+    noService: "Sellel paigaldusel pole taustateenust. Käivita see käsuga helpovi serve.",
     noService_app:
       "See paigaldus töötab ilma taustateenuseta, nii et rakendus ei saa seda käivitada ega peatada.",
     started: "Käivitatud",
     stopped: "Peatatud",
     restarted: "Taaskäivitatud",
-    restartYourself: "Uue versiooni kasutamiseks taaskäivita töötav novogent serve.",
-    restartYourself_app: "Uue versiooni kasutamiseks taaskäivita Novogent seal, kus see töötab.",
+    restartYourself: "Uue versiooni kasutamiseks taaskäivita töötav helpovi serve.",
+    restartYourself_app: "Uue versiooni kasutamiseks taaskäivita Helpovi seal, kus see töötab.",
   },
   memory: {
-    ask: "Kas seadistada mälu selles arvutis? Novogent laadib mäluteenuse Honcho kohe Dockerisse alla ja käivitab selle, kui oled rakenduses mälu mudelid valinud.",
+    ask: "Kas seadistada mälu selles arvutis? Helpovi laadib mäluteenuse Honcho kohe Dockerisse alla ja käivitab selle, kui oled rakenduses mälu mudelid valinud.",
     preparing: "Mäluteenuse Honcho allalaadimine (esimesel korral mõni minut)",
     prepared: "Mäluteenus Honcho alla laaditud",
     turnOn:
       "Mälu sisselülitamiseks vali rakenduses mälu mudelid (Seaded > Mälu) ja siis „Seadista mälu“.",
     elsewhere:
-      "Mälu töötab Honchoga. Linuxis ja macOS-is seadistab Novogent selle ise. Siin ühenda rakenduses enda käitatav Honcho: Seaded > Mälu.",
+      "Mälu töötab Honchoga. Linuxis ja macOS-is seadistab Helpovi selle ise. Siin ühenda rakenduses enda käitatav Honcho: Seaded > Mälu.",
     docker: {
       missing:
         "Mälu töötab Dockeris oleva Honchoga, aga selles arvutis pole Dockerit. Installi Docker koos Compose’iga ja seadista siis rakenduses mälu: Seaded > Mälu.",
@@ -404,7 +404,7 @@ export const installer: Translated = {
         "Mälu töötab Dockeris oleva Honchoga, aga Docker ei luba seda kasutajat. Lisa kasutaja gruppi docker ja seadista siis rakenduses mälu: Seaded > Mälu.",
     },
     problems: {
-      unsupported: "Novogent seadistab mäluteenuse Honcho ise ainult Linuxis ja macOS-is.",
+      unsupported: "Helpovi seadistab mäluteenuse Honcho ise ainult Linuxis ja macOS-is.",
       noDocker: "Docker koos Compose’iga puudub.",
       dockerStopped: "Docker ei tööta.",
       dockerDenied: "Docker ei luba seda kasutajat.",
@@ -424,35 +424,35 @@ export const installer: Translated = {
       "Mäluteenus Honcho töötab edasi varasema versiooniga. Kontrolli, kas Docker töötab, ja uuenda siis uuesti.",
   },
   update: {
-    title: "Novogenti uuendamine",
+    title: "Helpovi uuendamine",
     done: "Uuendatud.",
-    same: "Novogent {{version}} töötab juba selle järguga.",
+    same: "Helpovi {{version}} töötab juba selle järguga.",
     older:
-      "Selles paketis on {{version}}, mis on vanem kui installitud {{installed}}. Varasemale versioonile saad tagasi minna käsuga novogent rollback.",
+      "Selles paketis on {{version}}, mis on vanem kui installitud {{installed}}. Varasemale versioonile saad tagasi minna käsuga helpovi rollback.",
     older_app:
-      "Selles rakenduses on {{version}}, mis on vanem kui installitud {{installed}}. Varasema versiooni jaoks vali menüüst Novogent selles arvutis > Mine tagasi eelmisele versioonile.",
+      "Selles rakenduses on {{version}}, mis on vanem kui installitud {{installed}}. Varasema versiooni jaoks vali menüüst Helpovi selles arvutis > Mine tagasi eelmisele versioonile.",
     busy: "Varundamine või taastamine käib. Uuenda siis, kui see on lõppenud.",
-    checkTitle: "Novogenti versioonile {{version}} uuendamise kontroll",
+    checkTitle: "Helpovi versioonile {{version}} uuendamise kontroll",
     checkInstalled: "Uue versiooni paketid installiti edukalt",
     checkBefore: "Enne uuendamist",
     checkOneWay:
-      "See uuendus annab Bottidele uued identiteedid. Kui see on õnnestunud, ei saa novogent rollback seda enam tagasi võtta. Tee enne selle arvuti kettast koopia.",
+      "See uuendus annab Bottidele uued identiteedid. Kui see on õnnestunud, ei saa helpovi rollback seda enam tagasi võtta. Tee enne selle arvuti kettast koopia.",
     checkHermes: "Koos sellega uueneb ka Hermes uusimale versioonile ja seda ei saa tagasi võtta.",
     checkUntried:
       "Uue versiooni käivitumist ei saa ette kontrollida. Kui see ei käivitu, taastab uuendus praeguse versiooni.",
     checkDone:
-      "Uuendus õnnestus sinu andmete koopial. Midagi ei muutunud: Novogent {{version}} töötas kogu aeg edasi. Installimiseks käivita novogent update.",
+      "Uuendus õnnestus sinu andmete koopial. Midagi ei muutunud: Helpovi {{version}} töötas kogu aeg edasi. Installimiseks käivita helpovi update.",
     checkFailed:
-      "Uuendus jääks siin seisma. Midagi ei muutunud: Novogent {{version}} töötas kogu aeg edasi.",
+      "Uuendus jääks siin seisma. Midagi ei muutunud: Helpovi {{version}} töötas kogu aeg edasi.",
     diskFilled:
       "Ketas sai mälu andmebaasi salvestamise ajal täis. Vabasta ruumi ja uuenda siis uuesti.",
     noRoom: "Uuendus vajab sellel kettal {{needed}} vaba ruumi, praegu on {{free}}.",
     hermesNeeded:
       "See versioon vajab Hermest {{min}} või uuemat, installitud on {{version}}. Hermest uuendatakse siis, kui uus versioon on sinu andmete koopial läbi proovitud.",
     hermesOld:
-      "Hermes on endiselt versioonil {{version}}, aga see Novogent vajab versiooni {{min}} või uuemat. Novogenti ei muudetud. Uuenda Hermest ja siis uuesti Novogenti.",
+      "Hermes on endiselt versioonil {{version}}, aga see Helpovi vajab versiooni {{min}} või uuemat. Helpovi ei muudetud. Uuenda Hermest ja siis uuesti Helpovi.",
     hermesUntested:
-      "Seda Novogenti versiooni pole veel katsetatud Hermesega {{version}}; uusim katsetatud versioon on {{tested}}. Kas see mõjutab mõnda Novogenti osa, näed siit: Seaded > Server.",
+      "Seda Helpovi versiooni pole veel katsetatud Hermesega {{version}}; uusim katsetatud versioon on {{tested}}. Kas see mõjutab mõnda Helpovi osa, näed siit: Seaded > Server.",
     stopping: "Serveri peatamine",
     stopped: "Server peatatud",
     saving: "Andmebaasi praeguse seisu salvestamine",
@@ -499,45 +499,45 @@ export const installer: Translated = {
       "{{count}} rutiini ja kaardi puhul pole teada, kes need lõi, nii et praegu saavad need ainult andmeid lugeda. Ava igaüks neist ja salvesta, siis tegutsevad need sinu nimel.",
     trialFailed: "Uue versiooni andmebaasimuudatuste proovimine koopial ei õnnestunud",
     stoppedBy: "Mis uuenduse peatas",
-    unchanged: "Midagi ei muutunud: Novogent {{version}} töötab taas samade andmetega.",
+    unchanged: "Midagi ei muutunud: Helpovi {{version}} töötab taas samade andmetega.",
     stillDown:
-      "Midagi ei muutunud, aga Novogent {{version}} ei vastanud pärast taaskäivitamist. Põhjust näed käsuga novogent logs.",
+      "Midagi ei muutunud, aga Helpovi {{version}} ei vastanud pärast taaskäivitamist. Põhjust näed käsuga helpovi logs.",
     stillDown_app:
-      "Midagi ei muutunud, aga Novogent {{version}} ei vastanud pärast taaskäivitamist. Põhjust näed menüüst: Novogent selles arvutis > Serveri väljund.",
-    waiting: "Novogenti {{version}} vastuse ootamine",
-    noAnswer: "Novogent {{version}} ei vastanud",
-    didNotStart: "Novogent {{version}} ei käivitunud.",
+      "Midagi ei muutunud, aga Helpovi {{version}} ei vastanud pärast taaskäivitamist. Põhjust näed menüüst: Helpovi selles arvutis > Serveri väljund.",
+    waiting: "Helpovi {{version}} vastuse ootamine",
+    noAnswer: "Helpovi {{version}} ei vastanud",
+    didNotStart: "Helpovi {{version}} ei käivitunud.",
     serverOutput: "Serveri viimane väljund:",
     reverting: "Tagasiminek versioonile {{version}} koos uuenduseelse andmebaasiga",
-    reverted: "Novogent {{version}} töötab taas uuenduseelsete andmetega. Uuendust ei tehtud.",
+    reverted: "Helpovi {{version}} töötab taas uuenduseelsete andmetega. Uuendust ei tehtud.",
     revertFailed:
-      "Ka Novogent {{version}} ei käivitunud. Uuenduseelne andmebaas on failis {{file}}. Põhjust näed käsuga novogent logs.",
+      "Ka Helpovi {{version}} ei käivitunud. Uuenduseelne andmebaas on failis {{file}}. Põhjust näed käsuga helpovi logs.",
     revertFailed_app:
-      "Ka Novogent {{version}} ei käivitunud. Uuenduseelne andmebaas on failis {{file}}. Põhjust näed menüüst: Novogent selles arvutis > Serveri väljund.",
+      "Ka Helpovi {{version}} ei käivitunud. Uuenduseelne andmebaas on failis {{file}}. Põhjust näed menüüst: Helpovi selles arvutis > Serveri väljund.",
     cannotRevert:
-      "Varasemat versiooni, mille juurde tagasi minna, pole. Põhjust näed käsuga novogent logs.",
+      "Varasemat versiooni, mille juurde tagasi minna, pole. Põhjust näed käsuga helpovi logs.",
     cannotRevert_app:
-      "Varasemat versiooni, mille juurde tagasi minna, pole. Põhjust näed menüüst: Novogent selles arvutis > Serveri väljund.",
+      "Varasemat versiooni, mille juurde tagasi minna, pole. Põhjust näed menüüst: Helpovi selles arvutis > Serveri väljund.",
   },
   connect: {
-    title: "Juurdepääs Novogentile",
+    title: "Juurdepääs Helpovile",
     address: "Uus aadress",
-    done: "Novogenti saab avada aadressil {{url}}.",
+    done: "Helpovi saab avada aadressil {{url}}.",
   },
   quick: {
     starting: "Ajutise aadressi avamine",
     ready: "Ajutine aadress (kuni Ctrl+C)",
     temporary:
-      "Igaüks, kes seda aadressi teab, pääseb sisselogimislehele. Aadress muutub iga käivitusega. Püsiva aadressi saad käsuga novogent connect.",
+      "Igaüks, kes seda aadressi teab, pääseb sisselogimislehele. Aadress muutub iga käivitusega. Püsiva aadressi saad käsuga helpovi connect.",
     closed: "Ajutine aadress on suletud.",
   },
   backup: {
-    title: "Novogenti varundamine",
+    title: "Helpovi varundamine",
     off: "Varukoopiatel pole veel taastevõtit. Lülita varundamine rakenduses sisse: Seaded > Varundamine. Võtit näidatakse seal üks kord.",
     steps: {
       hermes:
         "Hermese varundamine: kõik Botid, nende vestlused, mälu, oskused, rutiinid ja sisselogimised",
-      database: "Novogenti andmebaasi ja salajaste andmete varundamine",
+      database: "Helpovi andmebaasi ja salajaste andmete varundamine",
       memory: "Mälu andmebaasi varundamine",
       archive: "Varukoopia ja töökausta krüptimine taastevõtmega",
       folder: "Kopeerimine varukoopiate kausta",
@@ -545,11 +545,11 @@ export const installer: Translated = {
     },
     problems: {
       off: "Varukoopiatel pole veel taastevõtit.",
-      notInstalled: "Novogent pole siia installitud.",
+      notInstalled: "Helpovi pole siia installitud.",
       busy: "Teine varundamine või taastamine juba käib.",
       changed: "Botid töötasid varukoopia tegemise ajal. Proovi uuesti, kui nad on lõpetanud.",
       hermes: "Hermes ei suutnud end varundada.",
-      database: "Novogenti andmebaasi ei õnnestunud lugeda.",
+      database: "Helpovi andmebaasi ei õnnestunud lugeda.",
       archive: "Varukoopiafaili ei õnnestunud kirjutada. Kontrolli vaba kettaruumi.",
     },
     done: "Varundatud: {{file}} ({{size}})",
@@ -558,9 +558,9 @@ export const installer: Translated = {
     missingMemory: "Mälu andmebaasi selles varukoopias pole: Honcho ei töötanud.",
     missingHermesFiles: "Hermes jättis oma osast mõned failid välja, ülejäänu on varukoopias.",
     missingMemoryElsewhere:
-      "Mälu andmebaas pole selles varukoopias: selle teenus töötab Novogentist eraldi. Varunda see seal, kus see töötab.",
+      "Mälu andmebaas pole selles varukoopias: selle teenus töötab Helpovist eraldi. Varunda see seal, kus see töötab.",
     otherUser:
-      "See käsk tuleb käivitada kasutajana, kellena Novogent töötab, muidu jäävad maha failid, mida Novogent lugeda ei saa. Konteineris lisa --user hermes kohe pärast docker exec või docker compose exec.",
+      "See käsk tuleb käivitada kasutajana, kellena Helpovi töötab, muidu jäävad maha failid, mida Helpovi lugeda ei saa. Konteineris lisa --user hermes kohe pärast docker exec või docker compose exec.",
     folderFailed: "Varukoopiate kausta kopeerimine ebaõnnestus.",
     s3Failed: "Salvestusruumi üleslaadimine ebaõnnestus.",
   },
@@ -573,32 +573,32 @@ export const installer: Translated = {
     opening: "Varukoopia avamine",
     opened: "Varukoopia avatud, tehtud: {{date}}",
     wrongKey: "See taastevõti ei ava varukoopiat.",
-    notABackup: "See fail pole Novogenti varukoopia või on rikutud.",
+    notABackup: "See fail pole Helpovi varukoopia või on rikutud.",
     otherVersion:
-      "Selle varukoopia tegi teine Novogenti või Hermese versioon, seega midagi ei muudetud. Taasta see versiooniga, mis selle tegi, ja uuenda alles pärast seda.",
+      "Selle varukoopia tegi teine Helpovi või Hermese versioon, seega midagi ei muudetud. Taasta see versiooniga, mis selle tegi, ja uuenda alles pärast seda.",
     otherAccess:
-      "Selles Novogentis on juba kontod ja need erinevad varukoopias olevatest, seega midagi ei muudetud. Taasta varukoopia uude tühja Novogenti, enne kui keegi seal konto loob.",
+      "Selles Helpovis on juba kontod ja need erinevad varukoopias olevatest, seega midagi ei muudetud. Taasta varukoopia uude tühja Helpovi, enne kui keegi seal konto loob.",
     nextStart:
-      "Varukoopia on kontrollitud ja valmis. Novogent peatub nüüd ja paneb selle paika, kui tema konteiner uuesti käivitub. Kui konteiner minuti jooksul ise ei käivitu, käivita see. Logi ütleb, millal taastamine on tehtud.",
+      "Varukoopia on kontrollitud ja valmis. Helpovi peatub nüüd ja paneb selle paika, kui tema konteiner uuesti käivitub. Kui konteiner minuti jooksul ise ei käivitu, käivita see. Logi ütleb, millal taastamine on tehtud.",
     nextStartUndo: "Hiljem tagasivõtmiseks taasta {{file}} sama taastevõtmega.",
     summaryTitle: "Varukoopias",
-    summary: "Tehtud: {{date}}, Novogent {{novogent}}, Hermes {{hermes}}.",
+    summary: "Tehtud: {{date}}, Helpovi {{helpovi}}, Hermes {{hermes}}.",
     summaryMemory: "Mälu andmebaas on kaasas.",
     summaryNoMemory: "Mälu andmebaasi kaasas pole.",
     undoPoint: "Selle paigalduse varundamine, et taastamist saaks tagasi võtta",
     undoPointMade: "See paigaldus on varundatud faili {{file}}",
-    stopping: "Novogenti ja selle Bottide peatamine",
+    stopping: "Helpovi ja selle Bottide peatamine",
     steps: {
       hermes: "Hermese taastamine: kõik Botid, nende vestlused, mälu ja sisselogimised",
-      database: "Novogenti andmebaasi ja salajaste andmete taastamine",
+      database: "Helpovi andmebaasi ja salajaste andmete taastamine",
       workspace: "Töökausta taastamine",
       memory: "Mälu andmebaasi taastamine ja Honcho käivitamine",
     },
     hermesNote: "Hermes jättis mõned failid välja:",
     hermesRefused:
       "Hermes ei võtnud varukoopiat vastu ega taastanud midagi. See paigaldus jäi samaks.",
-    unchanged: "Novogent töötab taas nagu enne.",
-    startYourself: "Käivita Novogent uuesti: sellel paigaldusel pole teenust, mis seda teeks.",
+    unchanged: "Helpovi töötab taas nagu enne.",
+    startYourself: "Käivita Helpovi uuesti: sellel paigaldusel pole teenust, mis seda teeks.",
     workspaceAside: "Siin olnud töökaust on nüüd {{folder}}.",
     memoryFailed:
       "Mäluteenust Honcho ei õnnestunud taastada: {{problem}} Botid ei pääse mälule ligi enne, kui see jälle töötab.",
@@ -612,33 +612,33 @@ export const installer: Translated = {
     newerData:
       "Midagi ei muudetud. Praegu töötav versioon on andmebaasi muutnud, seega varasem versioon seda avada ei saa.",
     savedData:
-      "Andmebaas, nagu see oli enne seda uuendust, on siin: {{saved}}. Selle juurde naasmiseks käivita novogent stop, teisalda {{file}} ja selle kõrval olevad failid lõpuga -wal, -shm ja -journal teise kausta, kopeeri salvestatud andmebaas asukohta {{file}} ja käivita uuesti novogent rollback. See, mis Novogentisse pärast uuendust kirja pandi, on siis puudu.",
+      "Andmebaas, nagu see oli enne seda uuendust, on siin: {{saved}}. Selle juurde naasmiseks käivita helpovi stop, teisalda {{file}} ja selle kõrval olevad failid lõpuga -wal, -shm ja -journal teise kausta, kopeeri salvestatud andmebaas asukohta {{file}} ja käivita uuesti helpovi rollback. See, mis Helpovisse pärast uuendust kirja pandi, on siis puudu.",
     none: "Varasemat versiooni, mille juurde tagasi minna, pole.",
     done: "Tagasi versioonil {{folder}}.",
   },
   repair: {
-    title: "Novogenti ja Hermese ühenduse parandamine",
+    title: "Helpovi ja Hermese ühenduse parandamine",
     noVersion:
-      "Selles paigalduses pole versiooni, mida parandada. Installi see uuesti käsuga novogent onboard.",
+      "Selles paigalduses pole versiooni, mida parandada. Installi see uuesti käsuga helpovi onboard.",
     noVersion_app:
-      "Selles paigalduses pole versiooni, mida parandada. Installi see uuesti menüüst: Novogent selles arvutis > Käivita installimine uuesti.",
-    moved: "Novogent käivitab Hermese nüüd asukohast {{to}} (enne {{from}})",
+      "Selles paigalduses pole versiooni, mida parandada. Installi see uuesti menüüst: Helpovi selles arvutis > Käivita installimine uuesti.",
+    moved: "Helpovi käivitab Hermese nüüd asukohast {{to}} (enne {{from}})",
     gateway: "Hermese lüüsi teenuse uuendamine",
     gatewayStarted: "Hermese lüüsi teenus on ajakohane ja töötab",
     gatewayFailed: "Hermese lüüsi teenus ei käivitunud",
     noGatewayService:
-      "Selles Hermese kodukaustas pole lüüsi teenust; lüüsi käivitab Novogenti server",
-    done: "Parandatud: Novogentil on Hermesega ühendus.",
-    notDone: "Novogent ei saa ikka Hermesega ühendust. Põhjuse leiad ülalt Hermese teatest.",
+      "Selles Hermese kodukaustas pole lüüsi teenust; lüüsi käivitab Helpovi server",
+    done: "Parandatud: Helpovil on Hermesega ühendus.",
+    notDone: "Helpovi ei saa ikka Hermesega ühendust. Põhjuse leiad ülalt Hermese teatest.",
     stopped: "Parandamine peatatud.",
   },
   uninstall: {
     purgeQuestion:
-      "Kas kustutada {{home}} koos tööruumi andmebaasi, salajaste andmete ja Novogenti Hermese kodukaustaga? Seda ei saa tagasi võtta.",
+      "Kas kustutada {{home}} koos tööruumi andmebaasi, salajaste andmete ja Helpovi Hermese kodukaustaga? Seda ei saa tagasi võtta.",
     keptData:
-      "Eemaldatud. Tööruumi andmed jäävad kausta {{home}} ja novogent onboard leiab need uuesti üles.",
+      "Eemaldatud. Tööruumi andmed jäävad kausta {{home}} ja helpovi onboard leiab need uuesti üles.",
     keptData_app:
-      "Eemaldatud. Tööruumi andmed jäävad kausta {{home}}. Kui installid Novogenti sellesse arvutisse uuesti, leiab see need üles.",
+      "Eemaldatud. Tööruumi andmed jäävad kausta {{home}}. Kui installid Helpovi sellesse arvutisse uuesti, leiab see need üles.",
     purged: "Eemaldatud koos kõigi andmetega.",
   },
 };

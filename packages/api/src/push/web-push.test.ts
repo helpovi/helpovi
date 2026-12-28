@@ -49,13 +49,13 @@ test("the VAPID token is signed for the push service's origin and verifies with 
   const header = vapidHeader(
     "https://fcm.googleapis.com/fcm/send/abc",
     keys,
-    "https://novogent.example",
+    "https://helpovi.example",
     now,
   );
   const { claims, publicKey } = readVapid(header);
   assert.equal(publicKey, keys.publicKey);
   assert.equal(claims.aud, "https://fcm.googleapis.com");
-  assert.equal(claims.sub, "https://novogent.example");
+  assert.equal(claims.sub, "https://helpovi.example");
   assert.equal(claims.exp, now / 1000 + 12 * 60 * 60);
 });
 

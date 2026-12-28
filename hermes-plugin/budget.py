@@ -1,10 +1,10 @@
 """The budget stop in every turn of a stopped Bot.
 
-The Novogent server writes `novogent/budget-stop.json` in a Bot's home when the Bot reaches its
+The Helpovi server writes `helpovi/budget-stop.json` in a Bot's home when the Bot reaches its
 budget or its subscription is down to the share the company keeps back, and removes it when the
 budget is raised, the Bot is resumed, or a new month or the subscription's next period starts.
 Hermes's own stop, the ESTOP sentinel, holds a home's cron and messaging turns but not a turn
-submitted through the gateway, which is how Novogent's chat and other Bots reach a Bot, and the
+submitted through the gateway, which is how Helpovi's chat and other Bots reach a Bot, and the
 main profile's home is the root every profile shares. This `pre_llm_call` hook refuses the turn
 before any model call, whatever started it: a chat, a routine, a Kanban worker or another Bot.
 """
@@ -16,7 +16,7 @@ STOP_FILE = "budget-stop.json"
 
 REFUSAL = (
     "This Bot is stopped because it reached a limit on its model use. A person can change the "
-    "limit or resume the Bot in Novogent's Budget screen."
+    "limit or resume the Bot in Helpovi's Budget screen."
 )
 
 
@@ -28,7 +28,7 @@ def _home() -> Path:
 
 def stop_reason(home: Path) -> str | None:
     """The stop's reason when the home holds the stop file, else None."""
-    path = home / "novogent" / STOP_FILE
+    path = home / "helpovi" / STOP_FILE
     if not path.is_file():
         return None
     try:

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { memoryTrace } from "@novogent/db/schema/memory-notes";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { user } from "@helpovi/db/schema/auth";
+import { memoryTrace } from "@helpovi/db/schema/memory-notes";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import { testAccess } from "../access/access.fixtures";
 import { factsOfNotes, readReplyNotes } from "./traces";

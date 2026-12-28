@@ -1,8 +1,8 @@
-import type { BackupReply } from "@novogent/api/schemas/backup-replies";
-import { prettyModel } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+import type { BackupReply } from "@helpovi/api/schemas/backup-replies";
+import { prettyModel } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Shuffle } from "lucide-react-native";
 import { useState } from "react";
 

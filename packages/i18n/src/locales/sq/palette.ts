@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "mbaj mend honcho kujtoj harroj",
       server: "hermes gjendje hapësirë disk përditësim",
       deleted: "kosh plehra zhbëj rikthe restauro",
-      about: "novogent version licencë çfarë ka të re",
+      about: "helpovi version licencë çfarë ka të re",
     },
     home: "kreu fillimi botët lista bisedat home",
     settings: "preferencat dukja opsionet",

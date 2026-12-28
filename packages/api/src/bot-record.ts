@@ -1,10 +1,10 @@
-import { BOT_MODE_KEY, NOVOGENT_KEY } from "./company/presentation";
+import { BOT_MODE_KEY, HELPOVI_KEY } from "./company/presentation";
 import type { BoundProfile } from "./company/bindings";
 import { discoverBots } from "./company/identity";
-import type { HermesHub, HermesProfile } from "@novogent/hermes";
+import type { HermesHub, HermesProfile } from "@helpovi/hermes";
 
-import { defaultAvatar } from "@novogent/avatar";
-import { hexHue, oklchHex } from "@novogent/tokens";
+import { defaultAvatar } from "@helpovi/avatar";
+import { hexHue, oklchHex } from "@helpovi/tokens";
 
 import { botImagePath } from "./bot-image";
 import {
@@ -17,15 +17,15 @@ import {
 } from "./schemas/bots";
 import { wholeStarters, type Starter } from "./schemas/starters";
 
-// What Novogent adds to a Hermes profile lives where Hermes Bot Mode keeps it, so every app that
+// What Helpovi adds to a Hermes profile lives where Hermes Bot Mode keeps it, so every app that
 // reads Bot Mode sees the same Bot: the name and colour in ui_meta['hermes-bots'] ({title, color}),
-// and the exact hue, the template it came from and its look in ui_meta['novogent']
+// and the exact hue, the template it came from and its look in ui_meta['helpovi']
 // ({hue, template, avatar}), beside the ways to start a chat it was given ({starters}; a Bot without
 // the key shows its template's). What a Bot is for is the
 // profile's description, which Hermes also uses to route board tasks. A Bot made by chat carries
 // `setup: "chat"` there until its next edit; its own `set_up_bot` call is such an edit. That edit leaves
 // `provisional: true` until the profile, made as "new-bot", is renamed after the Bot. The picture a Bot
-// wears is the profile's own avatar asset; ui_meta['novogent'].image stamps when Novogent last set it,
+// wears is the profile's own avatar asset; ui_meta['helpovi'].image stamps when Helpovi last set it,
 // so the address clients load it from changes with it.
 
 const record = (value: unknown): Record<string, unknown> | null =>
@@ -48,7 +48,7 @@ export function toBot({
 }: Pick<BoundProfile, "botId" | "profile" | "main">): Bot {
   const meta = record(profile.ui_meta);
   const look = record(meta?.[BOT_MODE_KEY]);
-  const own = record(meta?.[NOVOGENT_KEY]);
+  const own = record(meta?.[HELPOVI_KEY]);
   const given = text(look?.title) || profile.display_name || profile.name;
   // Another computer names its own Bots, and Bots read these names inside texts of the server.
   const name =
@@ -104,27 +104,27 @@ export async function botNames(
 /** The name the Bot's profile still has to take: it chose one in chat after the profile was made. */
 export function nameToTake(profile: Pick<HermesProfile, "name" | "ui_meta">): string | null {
   const meta = record(profile.ui_meta);
-  if (record(meta?.[NOVOGENT_KEY])?.provisional !== true) return null;
+  if (record(meta?.[HELPOVI_KEY])?.provisional !== true) return null;
   const name = text(record(meta?.[BOT_MODE_KEY])?.title);
   return plainName(name, 1) && !isNamedAfter(profile.name, name) ? name : null;
 }
 
 /** The record without the mark `nameToTake` reads, once the profile has its name. */
 export function namedRecords(profile: HermesProfile | null) {
-  const { provisional: _done, ...own } = record(record(profile?.ui_meta)?.[NOVOGENT_KEY]) ?? {};
-  return { [NOVOGENT_KEY]: own };
+  const { provisional: _done, ...own } = record(record(profile?.ui_meta)?.[HELPOVI_KEY]) ?? {};
+  return { [HELPOVI_KEY]: own };
 }
 
 /** The starters the Bot was given; null when it was given none, so its template's show. */
 export function botStarters(profile: Pick<HermesProfile, "ui_meta"> | null): Starter[] | null {
-  const held = record(record(profile?.ui_meta)?.[NOVOGENT_KEY])?.starters;
+  const held = record(record(profile?.ui_meta)?.[HELPOVI_KEY])?.starters;
   return Array.isArray(held) ? wholeStarters(held) : null;
 }
 
 /** The record with other starters; null goes back to those of its template. */
 export function starterRecords(profile: HermesProfile | null, starters: Starter[] | null) {
-  const { starters: _held, ...own } = record(record(profile?.ui_meta)?.[NOVOGENT_KEY]) ?? {};
-  return { [NOVOGENT_KEY]: { ...own, ...(starters ? { starters } : {}) } };
+  const { starters: _held, ...own } = record(record(profile?.ui_meta)?.[HELPOVI_KEY]) ?? {};
+  return { [HELPOVI_KEY]: { ...own, ...(starters ? { starters } : {}) } };
 }
 
 /** The look the Bot wears, or the one its id picks when nobody chose one. */
@@ -142,7 +142,7 @@ export function setupRecords(
   look: { name: string; hue: number; avatar?: BotAvatar },
 ): Record<string, Record<string, unknown>> {
   const records = lookRecords(profile, { ...look, template: null });
-  return { ...records, [NOVOGENT_KEY]: { ...records[NOVOGENT_KEY], setup: "chat" } };
+  return { ...records, [HELPOVI_KEY]: { ...records[HELPOVI_KEY], setup: "chat" } };
 }
 
 /**
@@ -164,7 +164,7 @@ export function lookRecords(
 ): Record<string, Record<string, unknown>> {
   const meta = record(profile?.ui_meta);
   const botMode = record(meta?.[BOT_MODE_KEY]) ?? {};
-  const own = record(meta?.[NOVOGENT_KEY]) ?? {};
+  const own = record(meta?.[HELPOVI_KEY]) ?? {};
   // An edit names the Bot here, so a name it gave itself in chat no longer wins.
   const { template: _template, setup, image: stamp, starters: held, ...ownRest } = own;
   const starters = look.starters === undefined ? held : look.starters;
@@ -177,7 +177,7 @@ export function lookRecords(
       title: look.name,
       color: avatar?.color ?? hueHex(look.hue),
     },
-    [NOVOGENT_KEY]: {
+    [HELPOVI_KEY]: {
       ...ownRest,
       ...(setup === "chat" ? { provisional: true } : {}),
       hue: look.hue,
@@ -189,7 +189,7 @@ export function lookRecords(
   };
 }
 
-// The colour Bot Mode stores is a CSS hex; Novogent draws in OKLCH. Without a colour of its own the
+// The colour Bot Mode stores is a CSS hex; Helpovi draws in OKLCH. Without a colour of its own the
 // hex is the avatar's middle tone, oklch(0.66 0.17 hue), and a hex written by another app reads back as its hue.
 
 /** A Bot hue as the sRGB hex Bot Mode keeps in `color`. */

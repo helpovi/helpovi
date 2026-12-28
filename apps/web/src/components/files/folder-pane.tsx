@@ -1,10 +1,10 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { BOTS_FOLDER, botFolder } from "@novogent/api/schemas/files";
-import { type FilesSearch, placeOf } from "@novogent/core";
-import { type BotPlaces, useCollator } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { BOTS_FOLDER, botFolder } from "@helpovi/api/schemas/files";
+import { type FilesSearch, placeOf } from "@helpovi/core";
+import { type BotPlaces, useCollator } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, Clock, Folder, Inbox, type LucideIcon } from "lucide-react";

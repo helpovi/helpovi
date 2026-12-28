@@ -5,9 +5,9 @@ import {
   VOICE_COLORS,
   type AvatarHabits,
   type AvatarVoiceLook,
-} from "@novogent/avatar";
-import { useTranslation } from "@novogent/i18n";
-import { Segmented } from "@novogent/ui/components/segmented";
+} from "@helpovi/avatar";
+import { useTranslation } from "@helpovi/i18n";
+import { Segmented } from "@helpovi/ui/components/segmented";
 
 import { RadioGrid } from "@/components/radio-grid";
 

@@ -1,5 +1,5 @@
-import type { ChannelPage, ChannelPeer } from "@novogent/api/schemas/channel-chats";
-import { useTranslation } from "@novogent/i18n";
+import type { ChannelPage, ChannelPeer } from "@helpovi/api/schemas/channel-chats";
+import { useTranslation } from "@helpovi/i18n";
 import {
   type InfiniteData,
   type UseInfiniteQueryResult,

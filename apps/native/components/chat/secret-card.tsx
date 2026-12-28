@@ -1,9 +1,9 @@
-import type { SecretAnswer } from "@novogent/api/schemas/chat";
-import { useSecretRequest } from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Text } from "@novogent/ui-native/components/text";
+import type { SecretAnswer } from "@helpovi/api/schemas/chat";
+import { useSecretRequest } from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Text } from "@helpovi/ui-native/components/text";
 import { KeyRound } from "lucide-react-native";
 import { View } from "react-native";
 

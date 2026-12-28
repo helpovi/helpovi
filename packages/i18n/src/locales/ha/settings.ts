@@ -12,14 +12,14 @@ export const settings: Translated = {
     start: "Gyara matsalar haɗi",
     running: "Ana gyarawa…",
     reason: "Saƙon Hermes",
-    done: "An gyara. Novogent ya sake haɗuwa da Hermes.",
-    restarting: "An gyara. Ana sake kunna Novogent don ya fara amfani da shi…",
+    done: "An gyara. Helpovi ya sake haɗuwa da Hermes.",
+    restarting: "An gyara. Ana sake kunna Helpovi don ya fara amfani da shi…",
     notDone:
-      "Har yanzu Novogent ya kasa haɗuwa da Hermes. Matakan ƙarshe da ke sama sun nuna dalili.",
+      "Har yanzu Helpovi ya kasa haɗuwa da Hermes. Matakan ƙarshe da ke sama sun nuna dalili.",
     failed: "Gyaran ya tsaya kafin ya ƙare. Ku sake gwadawa.",
-    notInstalled: "Ba a girka wannan server ta hanyar da Novogent zai iya gyara shi ba.",
+    notInstalled: "Ba a girka wannan server ta hanyar da Helpovi zai iya gyara shi ba.",
   },
-  readOnly: "Wanda ya kafa Novogent ne kaɗai zai iya canza wannan.",
+  readOnly: "Wanda ya kafa Helpovi ne kaɗai zai iya canza wannan.",
   mainBot: {
     fallback: "Babban Bot ɗinku",
   },
@@ -36,7 +36,7 @@ export const settings: Translated = {
     memory: "Ƙwaƙwalwa",
     server: "Server",
     deleted: "Abin da aka goge",
-    about: "Game da Novogent",
+    about: "Game da Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -92,7 +92,7 @@ export const settings: Translated = {
     backupsOff: "A kashe",
     security: "Shiga da tsaro",
     changes: "Tarihin canje-canje",
-    about: "Game da Novogent",
+    about: "Game da Helpovi",
   },
   chat: {
     title: "Hira",
@@ -134,7 +134,7 @@ export const settings: Translated = {
     change: "Canza",
     remove: "Cire",
     unreadable:
-      "Novogent ya kasa karanta wannan fayil ɗin a matsayin hoto. Ku zaɓi PNG, JPEG, WebP ko SVG.",
+      "Helpovi ya kasa karanta wannan fayil ɗin a matsayin hoto. Ku zaɓi PNG, JPEG, WebP ko SVG.",
   },
   profile: {
     title: "Bayananku",
@@ -165,27 +165,27 @@ export const settings: Translated = {
   backups: {
     title: "Kwafin ajiya",
     intro:
-      "Novogent na yin kwafin ajiya na bayanan wurin aiki, asusai, foldar aiki da ƙwaƙwalwa bisa jadawalinku. Yana kuma haɗawa da Bots, tattaunawa da ayyukan kullum na kowace kwamfuta da aka haɗa.",
+      "Helpovi na yin kwafin ajiya na bayanan wurin aiki, asusai, foldar aiki da ƙwaƙwalwa bisa jadawalinku. Yana kuma haɗawa da Bots, tattaunawa da ayyukan kullum na kowace kwamfuta da aka haɗa.",
     unavailable:
-      "Wannan server na aiki ba tare da foldar girkawa ba, don haka ba ya yin kwafin ajiya. Ku tsayar da Novogent ku kwafa foldar bayanansa da kanku.",
+      "Wannan server na aiki ba tare da foldar girkawa ba, don haka ba ya yin kwafin ajiya. Ku tsayar da Helpovi ku kwafa foldar bayanansa da kanku.",
     unavailableRestore:
-      "Don komawa yanayin baya, ku tsayar da Novogent, ku dawo da foldar bayanai daga kwafinku, sannan ku sake kunna shi.",
+      "Don komawa yanayin baya, ku tsayar da Helpovi, ku dawo da foldar bayanai daga kwafinku, sannan ku sake kunna shi.",
     off: {
       title: "Yi kwafin ajiya na wurin aiki bisa jadawali",
-      body: "Ana ɓoye kowane kwafi da sirri ta mabuɗin dawo da bayanai da ku kaɗai kuke riƙe da shi. Idan babu mabuɗin, ba wanda zai iya buɗe kwafin, har da Novogent.",
+      body: "Ana ɓoye kowane kwafi da sirri ta mabuɗin dawo da bayanai da ku kaɗai kuke riƙe da shi. Idan babu mabuɗin, ba wanda zai iya buɗe kwafin, har da Helpovi.",
       start: "Kunna kwafin ajiya",
     },
     key: {
       title: "Mabuɗinku na dawo da bayanai",
-      body: "Ku ajiye shi a manhajar kalmomin sirri, ko ku buga shi a takarda ku ajiye a wuri mai tsaro. Yana buɗe duk kwafin ajiyar da za a yi daga yanzu. Novogent ba ya ajiye shi, kuma ba zai iya sake nuna shi ba.",
+      body: "Ku ajiye shi a manhajar kalmomin sirri, ko ku buga shi a takarda ku ajiye a wuri mai tsaro. Yana buɗe duk kwafin ajiyar da za a yi daga yanzu. Helpovi ba ya ajiye shi, kuma ba zai iya sake nuna shi ba.",
       replacing:
         "Tsohon mabuɗi ne kaɗai zai ci gaba da buɗe kwafin da aka yi a baya. Ku riƙe shi har sai an goge su duka.",
       copy: "Kwafa",
       copied: "An kwafa",
       save: "Ajiye a fayil",
-      fileName: "novogent-mabudin-dawo-da-bayanai.txt",
+      fileName: "helpovi-mabudin-dawo-da-bayanai.txt",
       fileText:
-        "# Mabuɗin dawo da bayanai na Novogent\n# Yana buɗe kwafin ajiyar da aka yi da shi: novogent restore --key-file <wannan fayil>, ko age -d -i <wannan fayil>.\n{{key}}\n",
+        "# Mabuɗin dawo da bayanai na Helpovi\n# Yana buɗe kwafin ajiyar da aka yi da shi: helpovi restore --key-file <wannan fayil>, ko age -d -i <wannan fayil>.\n{{key}}\n",
       saved: "Na ajiye mabuɗin dawo da bayanai",
       turnOn: "Kunna kwafin ajiya",
       useNew: "Yi amfani da sabon mabuɗi",
@@ -203,7 +203,7 @@ export const settings: Translated = {
     },
     steps: {
       hermes: "Ana yin kwafin Bots",
-      database: "Ana yin kwafin bayanan Novogent",
+      database: "Ana yin kwafin bayanan Helpovi",
       memory: "Ana yin kwafin ƙwaƙwalwa",
       archive: "Ana ɓoye kwafin da sirri",
       folder: "Ana kwafa zuwa folda",
@@ -216,7 +216,7 @@ export const settings: Translated = {
       changed:
         "Bots na aiki yayin da ake yin kwafin ajiya, don haka ba a riƙe kwafin ajiya ba. Ku sake gwadawa idan sun gama.",
       hermes: "Hermes ya kasa yin kwafin ajiyarsa. Ku tabbatar yana aiki, sannan ku sake gwadawa.",
-      database: "An kasa karanta bayanan Novogent.",
+      database: "An kasa karanta bayanan Helpovi.",
       archive: "An kasa rubuta kwafin. Ku duba sararin faifai da ya rage a server.",
     },
     missingMachines:
@@ -226,16 +226,16 @@ export const settings: Translated = {
     missingHermesFiles:
       "Hermes ya bar ’yan fayiloli a wajen kwafi na ƙarshe. Sauran duk suna ciki.",
     missingMemoryElsewhere:
-      "Ƙwaƙwalwa na aiki a matsayin sabis na kanta da Novogent ba zai iya yi wa kwafin ajiya daga nan ba, don haka rumbun bayananta ba ya cikin kwafin ajiya. Ku yi kwafin ajiyarsa a inda yake aiki. Dawo da kwafin ajiya na barin sa yadda yake.",
+      "Ƙwaƙwalwa na aiki a matsayin sabis na kanta da Helpovi ba zai iya yi wa kwafin ajiya daga nan ba, don haka rumbun bayananta ba ya cikin kwafin ajiya. Ku yi kwafin ajiyarsa a inda yake aiki. Dawo da kwafin ajiya na barin sa yadda yake.",
     sameVolume:
-      "Novogent na aiki a cikin container, kuma waɗannan kwafin ajiya na cikin volume ɗaya da wurin aiki. Idan volume ɗin ya ɓace, su ma sun ɓace. Ku kafa “Kwafa zuwa ma’ajiyar S3” a ƙasa, ko ku sauke kwafin ajiya ku ajiye shi a wani wuri.",
+      "Helpovi na aiki a cikin container, kuma waɗannan kwafin ajiya na cikin volume ɗaya da wurin aiki. Idan volume ɗin ya ɓace, su ma sun ɓace. Ku kafa “Kwafa zuwa ma’ajiyar S3” a ƙasa, ko ku sauke kwafin ajiya ku ajiye shi a wani wuri.",
     leftOut: {
       title: "Abin da ba ya cikin kwafin ajiya",
       signIns:
         "Shafukan intanet da Bots suka shiga a burauzarsu. Bayan dawo da kwafin ajiya, ku sake shigar da su.",
       downloads:
         "Abin da kayan aikin Bots za su iya sake saukewa, kamar models na kwamfuta, manhajoji da cache. Amfani na farko bayan dawo da kwafin ajiya zai ɗauki lokaci mai tsawo.",
-      memory: "Rumbun bayanai na sabis ɗin ƙwaƙwalwa da Novogent ba ya gudanarwa da kansa.",
+      memory: "Rumbun bayanai na sabis ɗin ƙwaƙwalwa da Helpovi ba ya gudanarwa da kansa.",
     },
     folderFailed: "Kwafi na ƙarshe bai shiga foldar ba.",
     s3Failed: "Kwafi na ƙarshe bai shiga ma’ajiyar ba.",
@@ -281,12 +281,12 @@ export const settings: Translated = {
       footer:
         "Folda ce a kwamfutar server, misali a wani faifai dabam ko wadda wata manhaja ke ɗorawa zuwa intanet. Ana kwafa kowane kwafin ajiya zuwa can ma.",
       label: "Folda",
-      hint: "Cikakkiyar hanyar foldar da ke akwai, misali /mnt/backup/novogent",
+      hint: "Cikakkiyar hanyar foldar da ke akwai, misali /mnt/backup/helpovi",
       none: "Babu",
       save: "Ajiye",
       remove: "Daina kwafawa",
       unwritable:
-        "Novogent ba ya iya rubutu a wannan foldar. Ku tabbatar tana nan, kuma server na da izinin rubutu a cikinta.",
+        "Helpovi ba ya iya rubutu a wannan foldar. Ku tabbatar tana nan, kuma server na da izinin rubutu a cikinta.",
     },
     s3: {
       title: "Kwafa zuwa ma’ajiyar S3",
@@ -299,7 +299,7 @@ export const settings: Translated = {
       regionHint: "auto idan Cloudflare R2 ne",
       bucket: "Bucket",
       prefix: "Folda a cikin bucket",
-      prefixHint: "Ba dole ba, tana ƙarewa da /, misali novogent/",
+      prefixHint: "Ba dole ba, tana ƙarewa da /, misali helpovi/",
       accessKeyId: "Access key ID",
       secretAccessKey: "Secret access key",
       secretKept: "Ku bar shi babu komai don riƙe wanda aka ajiye",
@@ -318,31 +318,31 @@ export const settings: Translated = {
     restore: {
       title: "Dawo da bayanai",
       footer:
-        "Da farko Novogent zai yi kwafin ajiya na wannan server, don ku iya warware aikin. Dawo da kwafi na maye gurbin bayanan wurin aiki kuma yana fitar da kowa. Bot da aka karɓe daga hannun wani bayan kwafin ba zai koma hannunsa ba. A sabuwar kwamfuta, da farko masu mallaka ne kaɗai za su riƙe Bots ɗinsu. Idan kuka danna “Warware” a ƙarƙashin “Canje-canjen tsarin na baya-bayan nan” a shafin Tsarin tawaga, kowa zai sake samun nasa a lokaci ɗaya.",
+        "Da farko Helpovi zai yi kwafin ajiya na wannan server, don ku iya warware aikin. Dawo da kwafi na maye gurbin bayanan wurin aiki kuma yana fitar da kowa. Bot da aka karɓe daga hannun wani bayan kwafin ba zai koma hannunsa ba. A sabuwar kwamfuta, da farko masu mallaka ne kaɗai za su riƙe Bots ɗinsu. Idan kuka danna “Warware” a ƙarƙashin “Canje-canjen tsarin na baya-bayan nan” a shafin Tsarin tawaga, kowa zai sake samun nasa a lokaci ɗaya.",
       pairing:
-        "A kowace kwamfuta da aka haɗa, ku buɗe manhajar Novogent ta kwamfuta. Ku yi amfani da fayil ɗin wannan kwamfutar daga kwafin da aka dawo da shi, tare da sabuwar lambar haɗawa daga wurin aikin.",
+        "A kowace kwamfuta da aka haɗa, ku buɗe manhajar Helpovi ta kwamfuta. Ku yi amfani da fayil ɗin wannan kwamfutar daga kwafin da aka dawo da shi, tare da sabuwar lambar haɗawa daga wurin aikin.",
       start: "Dawo da kwafin ajiya",
       startHint: "Daga server, folda, ma’ajiya ko fayil a wannan na’urar",
       container:
-        "Novogent na aiki a cikin container a nan. Dawo da kwafin ajiya na tsayar da container ya saka kwafin ajiya a wurinsa idan ya sake farawa. Docker da Coolify na fara shi da kansu, sai dai idan an kashe restart policy ɗinsa. A wannan yanayin, ku fara shi da kanku.",
+        "Helpovi na aiki a cikin container a nan. Dawo da kwafin ajiya na tsayar da container ya saka kwafin ajiya a wurinsa idan ya sake farawa. Docker da Coolify na fara shi da kansu, sai dai idan an kashe restart policy ɗinsa. A wannan yanayin, ku fara shi da kanku.",
       noService: {
         title: "Wannan server ba ya iya sake kunna kansa",
-        body: "Novogent na tsayawa kafin a dawo da kwafi, amma a nan babu sabis da zai sake kunna shi. Ku gudanar da novogent restore tare da fayil ɗin kwafin a kwamfutar server.",
+        body: "Helpovi na tsayawa kafin a dawo da kwafi, amma a nan babu sabis da zai sake kunna shi. Ku gudanar da helpovi restore tare da fayil ɗin kwafin a kwamfutar server.",
       },
       last: "An dawo da bayanai",
       stages: {
         fetching: "Ana sauke kwafin daga ma’ajiya",
         opening: "Ana buɗe kwafin",
         undoPoint: "Ana yin kwafin abin da ke nan yanzu, don a iya warware aikin",
-        stopping: "Ana tsayar da Novogent da Bots ɗinsa",
+        stopping: "Ana tsayar da Helpovi da Bots ɗinsa",
         hermes: "Ana dawo da Bots",
-        database: "Ana dawo da bayanan Novogent",
+        database: "Ana dawo da bayanan Helpovi",
         workspace: "Ana dawo da foldar aiki",
         memory: "Ana dawo da ƙwaƙwalwa",
-        starting: "Ana sake kunna Novogent",
+        starting: "Ana sake kunna Helpovi",
       },
       restarting:
-        "An tsayar da Novogent yayin da ake dawo da kwafin. Wannan shafin zai ci gaba da kansa idan ya dawo.",
+        "An tsayar da Helpovi yayin da ake dawo da kwafin. Wannan shafin zai ci gaba da kansa idan ya dawo.",
       done: "An dawo da wannan server daga kwafin ajiya na {{date}}.",
       undo: "Don warwarewa, ku dawo da kwafin da aka yi kafin wannan ({{backup}}) da mabuɗin dawo da bayanai da kuka yi amfani da shi.",
       changedUndo:
@@ -352,28 +352,28 @@ export const settings: Translated = {
       workspaceAside: "Foldar aiki da take nan a da tana {{folder}} a server yanzu.",
       memoryFailed: "An kasa dawo da ƙwaƙwalwa. Saituna > Ƙwaƙwalwa na nuna abin da ake buƙata.",
       signIn:
-        "Novogent ya dawo, tare da asusan da ke cikin kwafin. Ku shiga da ɗayansu, da bayanan shigarsa na lokacin, don ganin yadda aikin ya ƙare.",
+        "Helpovi ya dawo, tare da asusan da ke cikin kwafin. Ku shiga da ɗayansu, da bayanan shigarsa na lokacin, don ganin yadda aikin ya ƙare.",
       signInAction: "Shiga",
       notBack:
-        "Novogent bai dawo ba tukuna. Ku sake loda wannan shafin nan da ’yan mintuna. Idan bai dawo ba, ku kunna Novogent, ko container da yake aiki a ciki, a kwamfutar server.",
+        "Helpovi bai dawo ba tukuna. Ku sake loda wannan shafin nan da ’yan mintuna. Idan bai dawo ba, ku kunna Helpovi, ko container da yake aiki a ciki, a kwamfutar server.",
       problems: {
-        notInstalled: "Babu Novogent da aka girka a wannan server da za a dawo da shi.",
+        notInstalled: "Babu Helpovi da aka girka a wannan server da za a dawo da shi.",
         noService:
-          "Babu sabis da zai sake kunna wannan server bayan dawo da bayanai. Ku gudanar da novogent restore a kwamfutar server.",
+          "Babu sabis da zai sake kunna wannan server bayan dawo da bayanai. Ku gudanar da helpovi restore a kwamfutar server.",
         busy: "Ana cikin yin kwafin ajiya ko dawo da wani kwafi. Ku sake gwadawa idan an gama.",
         updating: "Ana sabunta Hermes. Ku dawo da kwafin idan an gama sabuntawar.",
         noFile: "Kwafin ba ya inda yake a da. Ku sake zaɓar shi.",
         fetch:
           "An kasa sauke kwafin daga ma’ajiya. Ku duba “Kwafa zuwa ma’ajiyar S3”, sannan ku sake gwadawa.",
         wrongKey: "Wannan mabuɗin dawo da bayanai bai buɗe kwafin ba.",
-        notABackup: "Novogent ya kasa tantance wannan kwafin. Ku zaɓi wani cikakken kwafi.",
+        notABackup: "Helpovi ya kasa tantance wannan kwafin. Ku zaɓi wani cikakken kwafi.",
         otherVersion:
-          "Wata sigar Novogent ko Hermes ce ta yi wannan kwafin ajiya, don haka ba a canza komai ba. Ku dawo da shi da sigar da ta yi shi, ku sabunta bayan haka.",
+          "Wata sigar Helpovi ko Hermes ce ta yi wannan kwafin ajiya, don haka ba a canza komai ba. Ku dawo da shi da sigar da ta yi shi, ku sabunta bayan haka.",
         otherAccess:
-          "Asusai ko izini na nan sun canza tun wannan kwafin ajiya, ko na wani wurin aiki ne, don haka ba a canza komai ba. Ku dawo da shi a sabon Novogent da babu komai a ciki kafin kowa ya ƙirƙiri asusu a can.",
+          "Asusai ko izini na nan sun canza tun wannan kwafin ajiya, ko na wani wurin aiki ne, don haka ba a canza komai ba. Ku dawo da shi a sabon Helpovi da babu komai a ciki kafin kowa ya ƙirƙiri asusu a can.",
         undoPoint: "An kasa yin kwafin abin da ke nan yanzu, don haka ba a dawo da komai ba.",
         hermesRefused:
-          "Hermes ya ƙi kwafin kuma bai dawo da komai ba. Wannan Novogent bai canza ba.",
+          "Hermes ya ƙi kwafin kuma bai dawo da komai ba. Wannan Helpovi bai canza ba.",
         failed: "Aikin dawo da bayanai ya tsaya kafin ya ƙare.",
         lost: "Aikin dawo da bayanai ya ƙare ba tare da bayanin yadda ya kasance ba.",
       },
@@ -388,7 +388,7 @@ export const settings: Translated = {
           "Ana buƙatar cikakken kwafi don dawo da wurin aiki. Ku zaɓi wani kwafi ko ku ɗora fayil.",
         unverified: "Ba a tantance ba",
         checkOnOpen:
-          "Ba a tantance wannan fayil ɗin ba tukuna. Novogent zai duba shi da mabuɗinku na dawo da bayanai kafin ya canza komai.",
+          "Ba a tantance wannan fayil ɗin ba tukuna. Helpovi zai duba shi da mabuɗinku na dawo da bayanai kafin ya canza komai.",
         places: {
           here: "A server",
           folder: "A folda",
@@ -409,19 +409,19 @@ export const settings: Translated = {
         keyHint:
           "Mabuɗin da kuka ajiye lokacin da aka kunna kwafin ajiya. Yana farawa da AGE-SECRET-KEY-PQ-1.",
         warning:
-          "Novogent zai yi kwafin bayanan yanzu, ya maye gurbinsu, ya kuma fitar da kowa. Idan aka sake kunna shi, ku shiga da asusun da ke cikin kwafin.",
+          "Helpovi zai yi kwafin bayanan yanzu, ya maye gurbinsu, ya kuma fitar da kowa. Idan aka sake kunna shi, ku shiga da asusun da ke cikin kwafin.",
         run: "Dawo da shi",
       },
     },
     moving: {
       title: "Ƙaura zuwa wata kwamfuta",
       steps:
-        "Ku yi cikakken kwafin ajiya ku kashe tsohon server, don Bots su yi aiki a wuri ɗaya kawai. Ku girka sigar Novogent iri ɗaya a sabuwar kwamfutar. Kafin kowa ya ƙirƙiri asusu a can, ku gudanar da novogent restore da fayil na kwafin ajiya da mabuɗinku na dawo da bayanai.",
+        "Ku yi cikakken kwafin ajiya ku kashe tsohon server, don Bots su yi aiki a wuri ɗaya kawai. Ku girka sigar Helpovi iri ɗaya a sabuwar kwamfutar. Kafin kowa ya ƙirƙiri asusu a can, ku gudanar da helpovi restore da fayil na kwafin ajiya da mabuɗinku na dawo da bayanai.",
     },
   },
   remoteAccess: {
     title: "Shiga daga nesa",
-    intro: "Yadda wayoyi da sauran kwamfutoci ke shiga wannan Novogent, daga gida, ofis ko ko’ina.",
+    intro: "Yadda wayoyi da sauran kwamfutoci ke shiga wannan Helpovi, daga gida, ofis ko ko’ina.",
     now: "Yanzu",
     alsoAt: "Yana kuma buɗewa a {{addresses}}.",
     choose: "Canza zuwa",
@@ -449,7 +449,7 @@ export const settings: Translated = {
     },
     hostname: "Adireshi a domain ɗinku",
     hostnameHint:
-      "Misali novogent.example.com, ba tare da https:// ba. Dole domain ɗin ya kasance a asusunku na Cloudflare.",
+      "Misali helpovi.example.com, ba tare da https:// ba. Dole domain ɗin ya kasance a asusunku na Cloudflare.",
     signedIn: "Wannan kwamfutar ta riga ta shiga Cloudflare.",
     signInFirst:
       "Cloudflare zai nemi ku shiga da farko: link zai bayyana a nan, sai ku zaɓi domain ku amince.",
@@ -458,15 +458,15 @@ export const settings: Translated = {
     tokenStepsSocket:
       "A shafin gudanarwa na Cloudflare, ku buɗe Zero Trust > Networks > Tunnels ku ƙirƙiri tunnel (Cloudflared). Ku ƙara public hostname wanda service ɗinsa shi ne unix:{{socket}}, sannan ku kwafa token daga umarnin girkawa da aka nuna a can: dogon rubutun da ke bayan --token.",
     token: "Token na tunnel",
-    tokenHint: "Yana zama a wannan kwamfutar, kuma Novogent kaɗai ke iya karanta shi.",
+    tokenHint: "Yana zama a wannan kwamfutar, kuma Helpovi kaɗai ke iya karanta shi.",
     proxyUrl: "Adireshin da mutane za su buɗe",
-    proxyUrlHint: "Misali https://novogent.example.com.",
+    proxyUrlHint: "Misali https://helpovi.example.com.",
     remoteProxy: "Proxy ɗin na aiki a wata kwamfuta",
     remoteProxyHint:
-      "Idan haka ne, Novogent zai karɓi haɗi daga hanyar sadarwa, ba daga wannan kwamfutar kaɗai ba.",
+      "Idan haka ne, Helpovi zai karɓi haɗi daga hanyar sadarwa, ba daga wannan kwamfutar kaɗai ba.",
     proxyAddress: "Adireshin IP na kwamfutar proxy",
     proxyAddressHint:
-      "Misali 192.168.1.10. Novogent na iyakance yawan gwajin shiga na kowane mai ziyara, kuma daga wannan adireshin kaɗai yake sanin wanda ke ziyara.",
+      "Misali 192.168.1.10. Helpovi na iyakance yawan gwajin shiga na kowane mai ziyara, kuma daga wannan adireshin kaɗai yake sanin wanda ke ziyara.",
     leaving:
       "Adireshin wannan shafin, {{address}}, zai daina aiki bayan canjin. Ku buɗe {{next}} daga baya. Wannan kwamfutar na iya buɗe http://localhost:{{port}} a kowane lokaci.",
     passkeys:
@@ -487,27 +487,27 @@ export const settings: Translated = {
     signInBody:
       "Ku buɗe shafin shiga, ku zaɓi domain ku amince. Wannan shafin zai ci gaba da kansa idan kun amince. Link ɗin na aiki a kowace na’ura.",
     signInOpen: "Buɗe shafin shiga Cloudflare",
-    restarting: "An ajiye. Ana sake kunna Novogent da sabon adireshi…",
-    back: "An canza shiga daga nesa. Novogent na buɗewa a {{address}}.",
+    restarting: "An ajiye. Ana sake kunna Helpovi da sabon adireshi…",
+    back: "An canza shiga daga nesa. Helpovi na buɗewa a {{address}}.",
     elsewhere:
-      "An ajiye. Wannan adireshin ya daina aiki yanzu. Ku buɗe Novogent a sabon adireshinsa.",
+      "An ajiye. Wannan adireshin ya daina aiki yanzu. Ku buɗe Helpovi a sabon adireshinsa.",
     openNew: "Buɗe {{address}}",
-    later: "An ajiye. Zai fara aiki idan aka sake kunna Novogent.",
-    timeout: "Novogent bai dawo ba tukuna. Ku ɗan jira, sannan ku sake loda wannan shafin.",
+    later: "An ajiye. Zai fara aiki idan aka sake kunna Helpovi.",
+    timeout: "Helpovi bai dawo ba tukuna. Ku ɗan jira, sannan ku sake loda wannan shafin.",
     proxySettings: "Ku sa waɗannan saitunan a proxy ɗinku. An kuma ajiye su a {{folder}}.",
     done: "Gama",
     tryAgain: "Sake gwadawa",
     replaceRecord: "Mayar da shi nan",
     notInstalled:
-      "Wannan Novogent na aiki ba tare da an girka shi da mai girkawa ba, misali a container, don haka a inda yake aiki ake saita adireshinsa.",
+      "Wannan Helpovi na aiki ba tare da an girka shi da mai girkawa ba, misali a container, don haka a inda yake aiki ake saita adireshinsa.",
     answersAt: "Yana buɗewa a {{addresses}}.",
     problems: {
       busy: "Ana cikin yin wani canji. Ku sake gwadawa idan an gama.",
       notInstalled:
-        "Wannan Novogent na aiki ba tare da an girka shi da mai girkawa ba, don haka a inda yake aiki ake saita adireshinsa.",
-      hostname: "Ku ba da adireshi kamar novogent.example.com, ba tare da https:// ba.",
+        "Wannan Helpovi na aiki ba tare da an girka shi da mai girkawa ba, don haka a inda yake aiki ake saita adireshinsa.",
+      hostname: "Ku ba da adireshi kamar helpovi.example.com, ba tare da https:// ba.",
       token: "Wannan bai yi kama da token na tunnel ba.",
-      proxyUrl: "Ku ba da cikakken adireshi, kamar https://novogent.example.com.",
+      proxyUrl: "Ku ba da cikakken adireshi, kamar https://helpovi.example.com.",
       proxyAddress: "Ku ba da adireshin IP, kamar 192.168.1.10.",
       noLanAddress: "Wannan kwamfutar ba ta da adireshi a hanyar sadarwa ta gida.",
       download:
@@ -534,12 +534,12 @@ export const settings: Translated = {
     working: "Yayin da Bots ke aiki",
     workingHint: "Kwamfutar ba za ta yi barci ba muddin wani Bot na aiki a kanta.",
     always: "Koyaushe",
-    alwaysHint: "Kwamfutar ba za ta yi barci ba muddin Novogent na aiki.",
+    alwaysHint: "Kwamfutar ba za ta yi barci ba muddin Helpovi na aiki.",
     holding: "An hana ta barci yanzu.",
     resting: "Ba a hana ta barci yanzu ba.",
     lid: "Idan aka rufe murfin laptop, za ta yi barci duk da haka.",
     notHere:
-      "Novogent na aiki a container a nan, don haka ba zai iya hana kwamfutar barci ba. Ku saita barci a kwamfutar da ke gudanar da container ɗin.",
+      "Helpovi na aiki a container a nan, don haka ba zai iya hana kwamfutar barci ba. Ku saita barci a kwamfutar da ke gudanar da container ɗin.",
     failed: "An kasa canza shi. Ku sake gwadawa.",
   },
   health: {
@@ -553,7 +553,7 @@ export const settings: Translated = {
     issuesCount_other: "Matsaloli {{count}}",
     issuesFailed: "An kasa karanta matsalolin saituna.",
     codex:
-      "Idan Bot ɗin na amfani da model na OpenAI, Codex ne ke amsawa a madadinsa, ba Hermes ba. Novogent ba ya goyon bayan hakan: a can Bot ɗin ba zai iya amfani da ƙwaƙwalwarsa ko kayan aikin Novogent ba.",
+      "Idan Bot ɗin na amfani da model na OpenAI, Codex ne ke amsawa a madadinsa, ba Hermes ba. Helpovi ba ya goyon bayan hakan: a can Bot ɗin ba zai iya amfani da ƙwaƙwalwarsa ko kayan aikin Helpovi ba.",
     codexLeave: "Yi amfani da Hermes",
     codexLeaveFor: "Yi amfani da Hermes don {{name}}",
     codexLeft: "Daga amsa ta gaba, {{name}} na amfani da Hermes",
@@ -637,7 +637,7 @@ export const settings: Translated = {
       gateway: "Gateway",
       mcp: "Haɗe-haɗe",
       update: "Sabuntawar Hermes",
-      server: "Server na Novogent",
+      server: "Server na Helpovi",
     },
     levels: {
       all: "Duka",
@@ -648,7 +648,7 @@ export const settings: Translated = {
     lines: "Layukan log",
     empty: "Babu layin da ya dace.",
     noServerLog:
-      "Ba a girka wannan server a matsayin sabis a nan ba, don haka log ɗinsa na inda aka fara Novogent.",
+      "Ba a girka wannan server a matsayin sabis a nan ba, don haka log ɗinsa na inda aka fara Helpovi.",
     failed: "An kasa karanta log ɗin.",
   },
   server: {
@@ -658,10 +658,10 @@ export const settings: Translated = {
     healthy: "Komai lafiya",
     degraded: "Ana buƙatar dubawa",
     hermes: "Hermes",
-    plugin: "Plugin na Novogent",
+    plugin: "Plugin na Helpovi",
     pluginOff: "Ba a kunna ba",
     pluginStopped:
-      "Abubuwan wurin aiki ba za su bayyana ba sai an kunna plugin ɗin. A hira, ku nemi {{name}} don a kunna plugin na novogent a Hermes.",
+      "Abubuwan wurin aiki ba za su bayyana ba sai an kunna plugin ɗin. A hira, ku nemi {{name}} don a kunna plugin na helpovi a Hermes.",
     background: "Saƙonni da ayyukan kullum",
     running: "Na aiki",
     stopped: "Ya tsaya",
@@ -705,7 +705,7 @@ export const settings: Translated = {
       "Wannan zai iya ɗaukar kusan minti ɗaya, sannan ya buɗe da kansa. Idan ka bar wannan shafin, shiryawa za ta ci gaba, kuma za ka iya buɗe wurin aikin daga Saituna.",
     steps: {
       hermes: "Wurinsa a cikin Hermes",
-      plugin: "Haɗin da ke tsakanin Hermes da Novogent",
+      plugin: "Haɗin da ke tsakanin Hermes da Helpovi",
       start: "Rumbun bayanansa da farawa ta farko",
     },
     createFailed:
@@ -731,7 +731,7 @@ export const settings: Translated = {
       unpaired: "Sai an haɗa",
     },
     pending:
-      "Ba za a fara aiki ba sai Novogent ya duba ƙa’idojin wurin aiki, kasafin kuɗi, plugins da damar shiga fayiloli.",
+      "Ba za a fara aiki ba sai Helpovi ya duba ƙa’idojin wurin aiki, kasafin kuɗi, plugins da damar shiga fayiloli.",
     paused: "Ku sake haɗawa don wannan kwamfutar ta sake samun damar shiga wurin aikin.",
     unpaired: "Ku ƙirƙiri sabuwar lambar haɗawa don sake haɗa wannan kwamfutar.",
     address: "Adireshin kwamfuta",
@@ -740,7 +740,7 @@ export const settings: Translated = {
     seen: "Haɗi na ƙarshe",
     never: "Ba a taɓa ba",
     capabilities: "Abubuwan da ta ce tana da su",
-    pluginFailed: "An kasa duba plugin na Novogent.",
+    pluginFailed: "An kasa duba plugin na Helpovi.",
     noModules: "Babu modules",
     roster: "Jerin Bots",
     busyInput: "Aika saƙo yayin da Bot ke aiki",
@@ -750,7 +750,7 @@ export const settings: Translated = {
       "Ku yi amfani da haruffa 1 zuwa 64. An yarda da haruffa, lambobi, sarari, ɗigo, alamar _, alamar - da baka biyu ().",
     create: "Karɓi lambar haɗawa",
     pairHelp:
-      "Ku buɗe mai girka manhajar haɗi ta Novogent a ɗayar kwamfutar. Ku shigar da adireshin HTTPS na wurin aikinku da wannan lambar. Sau ɗaya kawai take aiki.",
+      "Ku buɗe mai girka manhajar haɗi ta Helpovi a ɗayar kwamfutar. Ku shigar da adireshin HTTPS na wurin aikinku da wannan lambar. Sau ɗaya kawai take aiki.",
     expires:
       "Lokacin wannan lambar zai ƙare da ƙarfe {{time}}, kuma za ta ɓace idan kuka rufe wannan tagar.",
     expired: "Lokacin lambar ya ƙare. Ku rufe wannan tagar ku nemi sabuwa.",
@@ -777,7 +777,7 @@ export const settings: Translated = {
     "Wannan aikin na iya katse {{names}} su ma. Ku sake haɗa duk kwamfutar da ba ta da haɗi, kuma ku tsara sabuntawa ko gyaran tare a kwamfutocin da ke amfani da Hermes ɗaya.",
   unknownMachine: "kwamfutar da ba a gane ba",
   updates: {
-    title: "Sabuntawar Novogent",
+    title: "Sabuntawar Helpovi",
     notSetUp:
       "Ba a kafa sabuntawa ta atomatik a wannan sigar ba. Ba ta neman sababbin sigogi da kanta.",
     neverChecked: "Ba a duba ba tukuna",
@@ -786,46 +786,46 @@ export const settings: Translated = {
     check: "Duba yanzu",
     checking: "Ana dubawa…",
     checkFailed: "An kasa dubawa. Ku sake gwadawa.",
-    loadFailed: "An kasa loda bayanan sabunta Novogent.",
+    loadFailed: "An kasa loda bayanan sabunta Helpovi.",
     problem: {
       unreachable:
-        "Ba a sami amsa a dubawar ƙarshe ba. Novogent zai sake gwadawa cikin kusan awa ɗaya.",
+        "Ba a sami amsa a dubawar ƙarshe ba. Helpovi zai sake gwadawa cikin kusan awa ɗaya.",
       refused:
-        "Dubawar ƙarshe ta gano wani abu da masu yin Novogent ba su sa wa hannu ba. Ba a yi amfani da shi ba, kuma wannan sigar na ci gaba da aiki.",
+        "Dubawar ƙarshe ta gano wani abu da masu yin Helpovi ba su sa wa hannu ba. Ba a yi amfani da shi ba, kuma wannan sigar na ci gaba da aiki.",
       tooNew:
-        "Akwai sabuwar sigar da wannan ba ta iya karantawa. Ku gudanar da novogent update a server, ko ku girka sabuwar manhajar kwamfuta.",
+        "Akwai sabuwar sigar da wannan ba ta iya karantawa. Ku gudanar da helpovi update a server, ko ku girka sabuwar manhajar kwamfuta.",
       older:
         "Dubawar ƙarshe ta gano sigar da ta fi wadda aka riga aka gani tsufa. Ba a yi amfani da ita ba.",
     },
     quiet: {
       unreached:
-        "Mako biyu ke nan Novogent na kasa haɗuwa da adireshin sabuntawarsa, don haka ƙila ba ya samun sabuntawar tsaro. Ku duba intanet ɗin server.",
-      old: "Watanni ke nan Novogent bai ga wani sabon abu ba. Idan kun san akwai sabuwar siga, ƙila wannan server ba ya iya kaiwa gare ta.",
+        "Mako biyu ke nan Helpovi na kasa haɗuwa da adireshin sabuntawarsa, don haka ƙila ba ya samun sabuntawar tsaro. Ku duba intanet ɗin server.",
+      old: "Watanni ke nan Helpovi bai ga wani sabon abu ba. Idan kun san akwai sabuwar siga, ƙila wannan server ba ya iya kaiwa gare ta.",
     },
-    waitingTitle: "Novogent {{version}}",
+    waitingTitle: "Helpovi {{version}}",
     urgency: {
       urgent: "Sabuntawar tsaro ta gaggawa",
       security: "Sabuntawar tsaro",
       ordinary: "Sabuwar siga",
     },
-    when: "Novogent zai girka ta da kansa bayan {{from}}, da zarar Bots ɗinku sun gama abin da suke yi. Ba zai wuce {{latest}} ba.",
+    when: "Helpovi zai girka ta da kansa bayan {{from}}, da zarar Bots ɗinku sun gama abin da suke yi. Ba zai wuce {{latest}} ba.",
     postponed:
-      "An jinkirta ta zuwa {{from}}. Bayan nan Novogent zai girka ta da kansa, kuma ba zai wuce {{latest}} ba.",
+      "An jinkirta ta zuwa {{from}}. Bayan nan Helpovi zai girka ta da kansa, kuma ba zai wuce {{latest}} ba.",
     hold: {
       ordinary: "Za a girka ta ne lokacin da kuka zaɓa.",
       hermes:
-        "Tana buƙatar Hermes {{hermes}} zuwa sama. Ku fara sabunta Hermes a ƙasa. Ba za a iya warware sabuntawar Hermes ba, don haka Novogent ba ya yin ta da kansa.",
+        "Tana buƙatar Hermes {{hermes}} zuwa sama. Ku fara sabunta Hermes a ƙasa. Ba za a iya warware sabuntawar Hermes ba, don haka Helpovi ba ya yin ta da kansa.",
       shared:
-        "Wani Novogent a wannan kwamfutar na amfani da wannan Hermes ma, don haka ba za a girka ta kai tsaye ba. Ku zaɓi lokacin da ya dace, ku girka ta a nan.",
+        "Wani Helpovi a wannan kwamfutar na amfani da wannan Hermes ma, don haka ba za a girka ta kai tsaye ba. Ku zaɓi lokacin da ya dace, ku girka ta a nan.",
       off: "Girkawa ta atomatik a kashe take, don haka sabuwar sigar na jiranku.",
-      takenBack: "An koma sigar da ke kafin wannan, don haka Novogent ba zai girka ta da kansa ba.",
-      failed: "An kasa girka ta sau da dama, don haka Novogent ba zai sake gwadawa da kansa ba.",
+      takenBack: "An koma sigar da ke kafin wannan, don haka Helpovi ba zai girka ta da kansa ba.",
+      failed: "An kasa girka ta sau da dama, don haka Helpovi ba zai sake gwadawa da kansa ba.",
     },
     way: {
       container:
-        "Wannan Novogent na aiki ne daga Docker image. Kafin ku sabunta shi, ku yi kwafin ajiya ku sauke shi ko ku kwafa shi zuwa ma’ajiyar S3. Sannan ku sabunta image ɗin a inda kuke gudanar da shi.",
+        "Wannan Helpovi na aiki ne daga Docker image. Kafin ku sabunta shi, ku yi kwafin ajiya ku sauke shi ko ku kwafa shi zuwa ma’ajiyar S3. Sannan ku sabunta image ɗin a inda kuke gudanar da shi.",
       noService:
-        "Wannan server ba shi da sabis na bayan fage, don haka ba zai iya sake kunna kansa ba. Ku gudanar da novogent update a server don samun sababbin sigogi.",
+        "Wannan server ba shi da sabis na bayan fage, don haka ba zai iya sake kunna kansa ba. Ku gudanar da helpovi update a server don samun sababbin sigogi.",
       development:
         "Wannan kwafi ne na masu haɓakawa. Sababbin sigoginsa na zuwa tare da code ɗinsa.",
       workspace:
@@ -836,18 +836,18 @@ export const settings: Translated = {
     install: "Girka yanzu",
     postpone: "Jinkirta kwana ɗaya",
     installHint:
-      "Novogent zai ɗan tsaya na minti ɗaya ko biyu yayin girkawa. Bots ɗinku za su ci gaba da aiki.",
+      "Helpovi zai ɗan tsaya na minti ɗaya ko biyu yayin girkawa. Bots ɗinku za su ci gaba da aiki.",
     failedAction: "Hakan bai yiwu ba. Yanzu shafin na nuna halin da ake ciki.",
     running: {
-      starting: "Ana girka Novogent {{version}}. Ana shiryawa…",
-      downloading: "Ana girka Novogent {{version}}. Ana saukewa…",
-      checking: "Ana girka Novogent {{version}}. Ana tantance abin da aka sauke…",
-      installing: "Ana girka Novogent {{version}}. Novogent zai ɗan tsaya na minti ɗaya ko biyu…",
+      starting: "Ana girka Helpovi {{version}}. Ana shiryawa…",
+      downloading: "Ana girka Helpovi {{version}}. Ana saukewa…",
+      checking: "Ana girka Helpovi {{version}}. Ana tantance abin da aka sauke…",
+      installing: "Ana girka Helpovi {{version}}. Helpovi zai ɗan tsaya na minti ɗaya ko biyu…",
     },
-    lastDone: "An girka Novogent {{version}} a ranar {{time}}.",
-    lastFailed: "An kasa girka Novogent {{version}} a ranar {{time}}. {{why}}",
+    lastDone: "An girka Helpovi {{version}} a ranar {{time}}.",
+    lastFailed: "An kasa girka Helpovi {{version}} a ranar {{time}}. {{why}}",
     why: {
-      busy: "A lokacin ana yin kwafin ajiya ko wani canji. Novogent zai sake gwadawa.",
+      busy: "A lokacin ana yin kwafin ajiya ko wani canji. Helpovi zai sake gwadawa.",
       download: "Ba a gama saukewa ba.",
       refused:
         "Abin da aka sauke ba sigar da aka sa wa hannu ba ce, don haka ba a yi amfani da shi ba.",
@@ -860,30 +860,30 @@ export const settings: Translated = {
       "Za ku sami saƙo kafin kowace sabuntawa da bayanta. Sauran sigogi za su jira sai kun girka su.",
     automaticFailed: "An kasa canza wannan. Ku sake gwadawa.",
     tell: {
-      willTitle: "Novogent {{version}} na gyara wata matsalar tsaro",
+      willTitle: "Helpovi {{version}} na gyara wata matsalar tsaro",
       willBody:
-        "Novogent zai girka wannan sigar da kansa bayan {{from}}, da zarar Bots ɗinku sun gama abin da suke yi. Ba zai wuce {{latest}} ba. Kuna iya jinkirta ta a Saituna > Server.\n\n{{notes}}",
-      newTitle: "Novogent {{version}} ya fito",
+        "Helpovi zai girka wannan sigar da kansa bayan {{from}}, da zarar Bots ɗinku sun gama abin da suke yi. Ba zai wuce {{latest}} ba. Kuna iya jinkirta ta a Saituna > Server.\n\n{{notes}}",
+      newTitle: "Helpovi {{version}} ya fito",
       newBody: "Ku girka shi a Saituna > Server lokacin da ya dace da ku.\n\n{{notes}}",
-      needsTitle: "Novogent {{version}} na gyara wata matsalar tsaro, kuma yana jiranku",
+      needsTitle: "Helpovi {{version}} na gyara wata matsalar tsaro, kuma yana jiranku",
       needs: {
         hermes:
-          "Yana buƙatar Hermes {{hermes}} zuwa sama. Ba za a iya warware sabuntawar Hermes ba, don haka ku fara sabunta Hermes a Saituna > Server, sannan ku girka Novogent a can.",
+          "Yana buƙatar Hermes {{hermes}} zuwa sama. Ba za a iya warware sabuntawar Hermes ba, don haka ku fara sabunta Hermes a Saituna > Server, sannan ku girka Helpovi a can.",
         shared:
-          "Wani Novogent a wannan kwamfutar na amfani da wannan Hermes ma, don haka ba za a girka shi kai tsaye ba. Ku zaɓi lokacin da ya dace, ku girka shi a Saituna > Server.",
+          "Wani Helpovi a wannan kwamfutar na amfani da wannan Hermes ma, don haka ba za a girka shi kai tsaye ba. Ku zaɓi lokacin da ya dace, ku girka shi a Saituna > Server.",
         off: "Girkawa ta atomatik a kashe take. Ku girka shi a Saituna > Server.",
         container:
-          "Wannan Novogent na aiki ne daga Docker image. Ku fara yin kwafin ajiya a Saituna > Kwafin ajiya ku sauke shi. Sannan ku sabunta image ɗin a inda kuke gudanar da shi.",
-        noService: "Ku gudanar da novogent update a server don girka shi.",
+          "Wannan Helpovi na aiki ne daga Docker image. Ku fara yin kwafin ajiya a Saituna > Kwafin ajiya ku sauke shi. Sannan ku sabunta image ɗin a inda kuke gudanar da shi.",
+        noService: "Ku gudanar da helpovi update a server don girka shi.",
       },
-      doneTitle: "An girka Novogent {{version}}",
+      doneTitle: "An girka Helpovi {{version}}",
       doneBody: "Ya maye gurbin siga {{from}}. Komai ya koma aiki.",
-      failedTitle: "An kasa girka Novogent {{version}}",
+      failedTitle: "An kasa girka Helpovi {{version}}",
       failedBody:
-        "Siga {{from}} na ci gaba da aiki, kuma Novogent ba zai sake gwadawa da kansa ba. Ku duba Saituna > Server don ganin abin da ya faru.",
+        "Siga {{from}} na ci gaba da aiki, kuma Helpovi ba zai sake gwadawa da kansa ba. Ku duba Saituna > Server don ganin abin da ya faru.",
       failedAgain:
-        "Siga {{from}} na ci gaba da aiki. Novogent zai sake gwadawa da kansa. Ku duba Saituna > Server don ganin abin da ya faru.",
-      quietTitle: "Ƙila Novogent ba ya samun sabuntawa",
+        "Siga {{from}} na ci gaba da aiki. Helpovi zai sake gwadawa da kansa. Ku duba Saituna > Server don ganin abin da ya faru.",
+      quietTitle: "Ƙila Helpovi ba ya samun sabuntawa",
       quietBody:
         "An daɗe wannan server bai ga sabuwar sanarwar sabuntawa ba. Ku duba Saituna > Server don ganin dalili.",
     },
@@ -891,19 +891,19 @@ export const settings: Translated = {
   hermesUpdate: {
     start: "Sabunta",
     startUntested: "Sabunta duk da haka",
-    untested: "Hermes {{version}} ya fito, amma ba a gwada shi da wannan Novogent ba tukuna",
-    untestedAny: "Sabon Hermes ya fito, amma ba a gwada shi da wannan Novogent ba tukuna",
+    untested: "Hermes {{version}} ya fito, amma ba a gwada shi da wannan Helpovi ba tukuna",
+    untestedAny: "Sabon Hermes ya fito, amma ba a gwada shi da wannan Helpovi ba tukuna",
     untestedHint:
-      "Sabuntawar Novogent za ta zo da sigar da aka gwada. Idan kun sabunta Hermes yanzu, wasu sassan Novogent na iya daina aiki, kuma Novogent ba zai iya mayar da Hermes sigar baya ba.",
-    ahead: "Hermes {{version}} ya fito bayan sigogin da aka gwada da wannan Novogent",
+      "Sabuntawar Helpovi za ta zo da sigar da aka gwada. Idan kun sabunta Hermes yanzu, wasu sassan Helpovi na iya daina aiki, kuma Helpovi ba zai iya mayar da Hermes sigar baya ba.",
+    ahead: "Hermes {{version}} ya fito bayan sigogin da aka gwada da wannan Helpovi",
     aheadFine:
-      "Duk abin da Novogent ke kira a Hermes yana nan. Idan yadda Hermes ke aiki ya canza, ba zai bayyana a nan ba.",
-    aheadUnknown: "Novogent ya kasa duba ko duk abin da yake kira a Hermes yana nan.",
+      "Duk abin da Helpovi ke kira a Hermes yana nan. Idan yadda Hermes ke aiki ya canza, ba zai bayyana a nan ba.",
+    aheadUnknown: "Helpovi ya kasa duba ko duk abin da yake kira a Hermes yana nan.",
     aheadAffected:
-      "Waɗannan sassan na iya ƙin aiki sai an sabunta Novogent: {{parts}}. Hermes ya daina bayar da wani abu da suke kira.",
+      "Waɗannan sassan na iya ƙin aiki sai an sabunta Helpovi: {{parts}}. Hermes ya daina bayar da wani abu da suke kira.",
     part: {
       connection: "haɗi da Hermes",
-      plugin: "plugin na Novogent a Hermes",
+      plugin: "plugin na Helpovi a Hermes",
       chat: "hira",
       bots: "Bots",
       groups: "rukunoni",
@@ -932,33 +932,33 @@ export const settings: Translated = {
     cancel: "Soke sabuntawa",
     cancelling: "Ana soke sabuntawa…",
     updating: "Ana sabunta Hermes…",
-    fitting: "An sabunta Hermes. Novogent na shirin fara amfani da shi…",
+    fitting: "An sabunta Hermes. Helpovi na shirin fara amfani da shi…",
     steps: "Matakan Hermes",
     passed: "Wannan zaɓin ba ya nan yanzu.",
-    restarting: "An girka sabon Hermes. Ana sake kunna Novogent don ya fara amfani da shi…",
+    restarting: "An girka sabon Hermes. Ana sake kunna Helpovi don ya fara amfani da shi…",
     restartingVersion:
-      "An girka Hermes {{version}}. Ana sake kunna Novogent don ya fara amfani da shi…",
+      "An girka Hermes {{version}}. Ana sake kunna Helpovi don ya fara amfani da shi…",
     done: "Sabon Hermes na shirye, kuma Bots ɗinku sun dawo.",
     doneVersion: "Hermes {{version}} na shirye, kuma Bots ɗinku sun dawo.",
     note: "Hermes ya bar muku abu ɗaya da za ku yi:",
     notReached:
-      "An sabunta Hermes, amma Novogent bai iya haɗuwa da shi ba tukuna. Gyara matsalar haɗi zai dawo da shi.",
+      "An sabunta Hermes, amma Helpovi bai iya haɗuwa da shi ba tukuna. Gyara matsalar haɗi zai dawo da shi.",
     failed: "Ba a kammala sabuntawar ba. Idan wani Bot bai amsa ba, ku gyara matsalar haɗi.",
     refused: "Hermes bai fara sabuntawar ba.",
-    lost: "Novogent ya rasa inda sabuntawar ta kai. Ku sake dubawa nan da ɗan lokaci, kuma idan wani Bot bai amsa ba, ku gyara matsalar haɗi.",
+    lost: "Helpovi ya rasa inda sabuntawar ta kai. Ku sake dubawa nan da ɗan lokaci, kuma idan wani Bot bai amsa ba, ku gyara matsalar haɗi.",
     cancelled: "An soke sabuntawar. Babu abin da ya canza.",
     notInstalled:
-      "Ba a girka wannan server ta hanyar da Novogent zai iya sabunta shi ba, don haka ana sabunta Hermes a inda aka girka shi.",
+      "Ba a girka wannan server ta hanyar da Helpovi zai iya sabunta shi ba, don haka ana sabunta Hermes a inda aka girka shi.",
     elsewhere:
       "Ana sabunta wannan Hermes tare da abin da ke gudanar da shi, misali container image, ba daga nan ba.",
     hermesSays: "Saƙon Hermes",
   },
   whatsNew: {
     title: "Sababbin abubuwa",
-    heading: "Sababbin abubuwa a Novogent {{version}}",
-    intro: "An sabunta Novogent. Ga abin da ya zo da shi.",
+    heading: "Sababbin abubuwa a Helpovi {{version}}",
+    intro: "An sabunta Helpovi. Ga abin da ya zo da shi.",
     row: "Sababbin abubuwa",
-    rowHint: "Abin da wannan sigar Novogent ta zo da shi",
+    rowHint: "Abin da wannan sigar Helpovi ta zo da shi",
     done: "Na gane",
     open: "Buɗe",
     notes: {
@@ -1028,15 +1028,15 @@ export const settings: Translated = {
       },
       securityUpdates: {
         title: "Ana girka sabuntawar tsaro ta atomatik",
-        body: "Yanzu Novogent na girka sabuntawar tsaronsa da kansa, kuma yana sanar da mai mallaka. Inda ba zai iya yin haka ba, misali a Docker, mai mallaka zai ga sanarwa mai bayanin abin da za a yi. Mai mallaka na iya kashe wannan a Saituna > Server.",
+        body: "Yanzu Helpovi na girka sabuntawar tsaronsa da kansa, kuma yana sanar da mai mallaka. Inda ba zai iya yin haka ba, misali a Docker, mai mallaka zai ga sanarwa mai bayanin abin da za a yi. Mai mallaka na iya kashe wannan a Saituna > Server.",
       },
       botsCall: {
         title: "Bots na iya kiranku",
-        body: "Bot na iya kiranku a Novogent idan kun nema ko idan akwai abu mai muhimmanci. Ku ne za ku zaɓi Bots da za su iya kira, da lokacin da za su iya kira.",
+        body: "Bot na iya kiranku a Helpovi idan kun nema ko idan akwai abu mai muhimmanci. Ku ne za ku zaɓi Bots da za su iya kira, da lokacin da za su iya kira.",
       },
       setupInChat: {
-        title: "Ku kafa Novogent kuna hira da Bot",
-        body: "Babban Bot na yi wa mai mallaka jagora a hira wajen kafa Novogent. Da zarar an amince, yana yin yawancin aikin da kansa.",
+        title: "Ku kafa Helpovi kuna hira da Bot",
+        body: "Babban Bot na yi wa mai mallaka jagora a hira wajen kafa Helpovi. Da zarar an amince, yana yin yawancin aikin da kansa.",
       },
       designedCards: {
         title: "Katuna masu kyau daga Bots ɗinku",
@@ -1044,7 +1044,7 @@ export const settings: Translated = {
       },
       cardsEverywhere: {
         title: "Katunan Bots ba sa jiran komai daga waje",
-        body: "Katin da Bot ya zana ba ya jiran salon rubutu ko tsari daga wani shafin intanet yanzu. Yana kuma bayyana idan kun buɗe Novogent a adireshin da ba na https ba.",
+        body: "Katin da Bot ya zana ba ya jiran salon rubutu ko tsari daga wani shafin intanet yanzu. Yana kuma bayyana idan kun buɗe Helpovi a adireshin da ba na https ba.",
       },
       repliesStay: {
         title: "Amsoshi suna zama inda suke",
@@ -1052,7 +1052,7 @@ export const settings: Translated = {
       },
       onAMac: {
         title: "An gwada a Mac",
-        body: "An gwada Novogent a Mac mai Apple silicon: manhajar kwamfuta, server da ke aiki a bayan fage, sabuntawarsa da Cloudflare Tunnel.",
+        body: "An gwada Helpovi a Mac mai Apple silicon: manhajar kwamfuta, server da ke aiki a bayan fage, sabuntawarsa da Cloudflare Tunnel.",
       },
       pullToRefresh: {
         title: "Ja ƙasa don sabuntawa a waya",
@@ -1129,7 +1129,7 @@ export const settings: Translated = {
     },
   },
   about: {
-    title: "Game da Novogent",
+    title: "Game da Helpovi",
     versionRow: "Siga",
     hermes: "Hermes",
     connection: "Haɗi",
@@ -1139,7 +1139,7 @@ export const settings: Translated = {
     chatsLine: "A Hermes na wannan server.",
     license: "Lasisi",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Amfani don kasuwanci na buƙatar lasisin kasuwanci daga Novogent.",
+      "PolyForm Noncommercial 1.0.0. Amfani don kasuwanci na buƙatar lasisin kasuwanci daga Helpovi.",
     diagnostics: "Sauke fayil na gano matsala",
     diagnosticsPreparing: "Ana shiryawa…",
     diagnosticsFooter:

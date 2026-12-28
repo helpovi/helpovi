@@ -1,10 +1,10 @@
-import type { WorthItem } from "@novogent/api/schemas/worth";
-import { useWorthALook, useWorthItem } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
+import type { WorthItem } from "@helpovi/api/schemas/worth";
+import { useWorthALook, useWorthItem } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";

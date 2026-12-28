@@ -1,6 +1,6 @@
-import { botButtonName } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
+import { botButtonName } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
 
 /**
  * The new Bot screen's one action, named after the Bot. Once pressed, the screen gives way to the

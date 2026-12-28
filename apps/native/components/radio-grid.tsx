@@ -1,4 +1,4 @@
-import { Pressable } from "@novogent/ui-native/components/pressable";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 

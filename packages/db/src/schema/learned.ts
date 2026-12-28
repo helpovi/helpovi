@@ -2,7 +2,7 @@ import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 /**
  * What a Bot learned from a chat in Hermes's review after a reply. Hermes tells it once, to whoever
- * has the chat open, and keeps no record of it in the chat, so this is Novogent's own.
+ * has the chat open, and keeps no record of it in the chat, so this is Helpovi's own.
  */
 export const chatLearned = sqliteTable(
   "chat_learned",

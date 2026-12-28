@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "muistaa honcho muisti unohtaa",
       server: "hermes tila tallennustila levy päivitys",
       deleted: "roskakori kumoa palauta",
-      about: "novogent versio lisenssi mitä uutta",
+      about: "helpovi versio lisenssi mitä uutta",
     },
     home: "koti aloitus etusivu keskustelut",
     settings: "valinnat vaihtoehdot ulkoasu",

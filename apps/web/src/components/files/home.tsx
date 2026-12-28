@@ -1,14 +1,9 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { BOTS_FOLDER, type FolderEntry } from "@novogent/api/schemas/files";
-import {
-  type BotPlaces,
-  RECENT_SHOWN,
-  useFilesOverview,
-  useFileTime,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { BOTS_FOLDER, type FolderEntry } from "@helpovi/api/schemas/files";
+import { type BotPlaces, RECENT_SHOWN, useFilesOverview, useFileTime } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Folder, FolderPlus } from "lucide-react";
 

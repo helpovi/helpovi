@@ -246,7 +246,7 @@ export const shell: Translated = {
     apps: "Programėlės",
     account: "Paskyra ir darbo erdvė",
     lost: "Ryšys nutrūko",
-    lostHint: "„Novogent“ serveris neatsako. Šis puslapis prisijungs pats.",
+    lostHint: "„Helpovi“ serveris neatsako. Šis puslapis prisijungs pats.",
     offline: "Esate neprisijungę",
     offlineHint: "Šis įrenginys neturi ryšio. Jam atsiradus, puslapis tęs darbą.",
     fold: "Suskleisti meniu",

@@ -193,7 +193,7 @@ export const toolNameSchema = z.string().min(1).max(128).refine(printable, "A to
 
 export const toolFamilySchema = z.object({
   name: toolNameSchema,
-  /** Hermes's English title and description, shown only for a family Novogent has no words for. */
+  /** Hermes's English title and description, shown only for a family Helpovi has no words for. */
   label: z.string(),
   description: z.string(),
   on: z.boolean(),
@@ -239,7 +239,7 @@ export type ToolServiceField = z.infer<typeof toolServiceFieldSchema>;
 /**
  * A service a family's tools can call. `state`: `ready` to use, `values` waiting for its keys or
  * settings, `install` waiting for a one-time install on the server that choosing it starts,
- * `elsewhere` waiting for a sign-in Novogent does not make here.
+ * `elsewhere` waiting for a sign-in Helpovi does not make here.
  */
 export const toolServiceSchema = z.object({
   name: toolServiceNameSchema,

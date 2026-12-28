@@ -1,12 +1,12 @@
-import type { BoardCard } from "@novogent/api/schemas/board";
-import type { Bot } from "@novogent/api/schemas/bots";
-import { MANY_MOVES } from "@novogent/api/schemas/many-cards";
-import type { ManyCards } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Menu, Select } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
+import type { BoardCard } from "@helpovi/api/schemas/board";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { MANY_MOVES } from "@helpovi/api/schemas/many-cards";
+import type { ManyCards } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Menu, Select } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   Archive,
   ArrowRight,

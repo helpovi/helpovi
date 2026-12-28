@@ -23,7 +23,7 @@ const fixtures = useDevelopmentBots();
 const REST_AFTER_MS = 2_000;
 /** A page rests only once Hermes has told what waits there, which a busy machine takes over a minute for. */
 const RESTS_WITHIN_MS = 150_000;
-const scratch = mkdtempSync(join(tmpdir(), "novogent-desktop-rest-"));
+const scratch = mkdtempSync(join(tmpdir(), "helpovi-desktop-rest-"));
 let session: DesktopSession;
 let app: ElectronApplication | null = null;
 
@@ -85,7 +85,7 @@ test("a hidden company gives up its page and still counts, notifies, answers and
     response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
     response.end(`<!doctype html><html lang="en"><meta charset="utf-8"><title>North</title>
 <h1>North</h1><script>
-window.novogentDesktop?.onCompanies((list) => { document.body.dataset.companies = JSON.stringify(list); });
+window.helpoviDesktop?.onCompanies((list) => { document.body.dataset.companies = JSON.stringify(list); });
 </script></html>`);
   });
   await new Promise<void>((done) => other.listen(0, done));
@@ -95,7 +95,7 @@ window.novogentDesktop?.onCompanies((list) => { document.body.dataset.companies 
   const company = { id: randomUUID(), server: new URL(stack.web).origin };
   const file = join(scratch, "desktop.json");
   const launch = desktopLauncher(session, scratch);
-  const switches = [`--novogent-rest-after=${REST_AFTER_MS}`];
+  const switches = [`--helpovi-rest-after=${REST_AFTER_MS}`];
   const stored = (): { id: string; follow?: { seen: Record<string, number> } }[] =>
     JSON.parse(readFileSync(file, "utf8")).companies;
   let bot: string | null = null;

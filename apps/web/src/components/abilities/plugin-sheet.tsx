@@ -1,13 +1,13 @@
-import type { BotPlugin, PluginKey } from "@novogent/api/schemas/abilities";
-import { readableName } from "@novogent/core";
+import type { BotPlugin, PluginKey } from "@helpovi/api/schemas/abilities";
+import { readableName } from "@helpovi/core";
 import {
   useOnePluginUpdate,
   usePluginKeyField,
   usePluginKeys,
   useRemovePlugin,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Check, TriangleAlert } from "lucide-react";
 import { useRef, useState } from "react";
 

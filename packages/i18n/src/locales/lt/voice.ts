@@ -6,7 +6,7 @@ export const voice: Translated = {
   language: {
     title: "Kalba, kuria kalbu",
     note: "Šia kalba Botai atpažįsta jūsų įrašus ir skambučius, o atsako ta, kuria kalbate. Per skambutį ją galite bet kada pakeisti patys arba paprašyti Boto.",
-    app: "Kaip „Novogent“ ({{language}})",
+    app: "Kaip „Helpovi“ ({{language}})",
     auto: "Atpažinti kaskart",
     autoShort: "Automatiškai",
     call: "Kalba, kuria kalbate: {{language}}",
@@ -56,11 +56,11 @@ export const voice: Translated = {
   listenTo: "Klausytis: {{name}}",
   problems: {
     micDenied:
-      "„Novogent“ negali naudoti mikrofono. Leiskite jį šiai svetainei naršyklės nustatymuose ir bandykite dar kartą.",
+      "„Helpovi“ negali naudoti mikrofono. Leiskite jį šiai svetainei naršyklės nustatymuose ir bandykite dar kartą.",
     micMissing: "Mikrofono nerasta. Prijunkite mikrofoną ir bandykite dar kartą.",
     micBusy: "Mikrofoną naudoja kita programa. Uždarykite ją ir bandykite dar kartą.",
     micInsecure:
-      "Naršyklės leidžia mikrofoną naudoti tik saugiuose puslapiuose. Atidarykite „Novogent“ https adresu ir bandykite dar kartą.",
+      "Naršyklės leidžia mikrofoną naudoti tik saugiuose puslapiuose. Atidarykite „Helpovi“ https adresu ir bandykite dar kartą.",
     micFailed: "Nepavyko įjungti mikrofono. Bandykite dar kartą.",
     notSetUp: "Diktavimas dar nenustatytas. Galite rašyti.",
     nothingHeard: "Nieko nesigirdėjo. Bandykite dar kartą, arčiau mikrofono.",
@@ -139,9 +139,9 @@ export const voice: Translated = {
     useKey: "Naudoti šį raktą",
     useKeyAll: "Naudoti visiems Botams",
     checking: "Tikrinama…",
-    keyPrivacy: "„Hermes“ išsaugos šį raktą tik Botui {{name}}. „Novogent“ jo daugiau nerodys.",
+    keyPrivacy: "„Hermes“ išsaugos šį raktą tik Botui {{name}}. „Helpovi“ jo daugiau nerodys.",
     keyPrivacyAll:
-      "„Hermes“ išsaugos šį raktą visiems Botams visuose kompiuteriuose. „Novogent“ jo daugiau nerodys.",
+      "„Hermes“ išsaugos šį raktą visiems Botams visuose kompiuteriuose. „Helpovi“ jo daugiau nerodys.",
     keyRejected: "Šis raktas netiko. Patikrinkite jį ir įklijuokite dar kartą.",
     keyNeeded: "Pirma įklijuokite šio balso raktą.",
     failed: "Nepavyko pakeisti balso. Bandykite dar kartą.",
@@ -150,7 +150,7 @@ export const voice: Translated = {
     saved: "Balsas išsaugotas · {{name}} · {{voice}}",
     savedAll: "Balsas išsaugotas visiems Botams · {{voice}}",
     hello: "Sveiki, aš {{name}}. Štai toks mano balsas.",
-    member: "Balsą renkasi „Novogent“ įdiegęs žmogus.",
+    member: "Balsą renkasi „Helpovi“ įdiegęs žmogus.",
     loadError:
       "Nepavyksta įkelti balso nustatymų. Patikrinkite, ar „Hermes“ veikia, ir bandykite dar kartą.",
   },

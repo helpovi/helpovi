@@ -13,8 +13,8 @@
     - "packages/api/src/routers/**"
   exemplar: { file: packages/api/src/routers/bots.ts, symbol: botsRouter }
   companions:
-    - "Client-facing zod schemas and their inferred types in packages/api/src/schemas/ (bots.ts, chat.ts); clients import the types from @novogent/api/schemas/*"
-    - "Mount the router under a key of appRouter in packages/api/src/routers/index.ts; ctx unit @novogent/api shows the resulting client paths"
+    - "Client-facing zod schemas and their inferred types in packages/api/src/schemas/ (bots.ts, chat.ts); clients import the types from @helpovi/api/schemas/*"
+    - "Mount the router under a key of appRouter in packages/api/src/routers/index.ts; ctx unit @helpovi/api shows the resulting client paths"
     - "Every client call site of a renamed or reshaped procedure: ctx consumers <path> lists them (apps/web/src/utils/orpc.ts, packages/core/src/react/use-bot-chat.ts)"
   decisions: [ADR-010]
   reference: api
@@ -61,13 +61,13 @@
     - "packages/core/src/**"
   exemplar: { file: packages/core/src/chat.ts, symbol: chatReducer }
   companions:
-    - "A node:test case per action and event in packages/core/src/chat.test.ts (pnpm --filter @novogent/core test)"
+    - "A node:test case per action and event in packages/core/src/chat.test.ts (pnpm --filter @helpovi/core test)"
     - "The React binding in packages/core/src/react/use-bot-chat.ts dispatches the actions; platform code (web, native, desktop) only renders the state"
   decisions: [ADR-010]
   reference: api
   notes: >-
     packages/core imports no platform module (validator core-platform-free); events arrive typed
-    from @novogent/api/schemas/chat; the reducer returns a new state and never performs I/O.
+    from @helpovi/api/schemas/chat; the reducer returns a new state and never performs I/O.
 
 - id: shared-client-query
   title: A query or change every client shares, read through useApi
@@ -75,7 +75,7 @@
     - "packages/core/src/queries/**"
   exemplar: { file: packages/core/src/queries/section-actions.ts, symbol: useSectionChanges }
   companions:
-    - "Its export in packages/core/src/queries/index.ts; clients import from @novogent/core/queries, never from the core index"
+    - "Its export in packages/core/src/queries/index.ts; clients import from @helpovi/core/queries, never from the core index"
     - "The web and native call sites, which add only what the platform owns: a gesture, a route, a page's own state"
   decisions: [ADR-010]
   reference: api
@@ -93,7 +93,7 @@
   exemplar: { file: packages/i18n/src/locales/en/chat.ts, symbol: chat }
   companions:
     - "The same key in the same group file under packages/i18n/src/locales/tr/; the Catalog type makes a missing or extra key a type error, and each language's index.ts joins the group"
-    - 'Call sites use t("chat.placeholder", { name }) through useTranslation from @novogent/i18n; never a literal user-facing string'
+    - 'Call sites use t("chat.placeholder", { name }) through useTranslation from @helpovi/i18n; never a literal user-facing string'
   decisions: [ADR-016]
   reference: web-ui
   notes: >-

@@ -1,4 +1,4 @@
-import type { RosterStorage } from "@novogent/core";
+import type { RosterStorage } from "@helpovi/core";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { isOnline, onNetworkChange } from "@/lib/network";

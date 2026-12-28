@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui-native/components/button";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui-native/components/button";
 import { ArrowLeft, ArrowRight } from "lucide-react-native";
 import { I18nManager } from "react-native";
 

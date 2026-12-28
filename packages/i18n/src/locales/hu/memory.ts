@@ -152,7 +152,7 @@ export const memory: Translated = {
       undated: "{{who}} törölte az utolsó napot",
       forgot: "{{who}} elfelejtette",
       undid: "{{who}} visszavont egy módosítást",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Visszavonva",
     },
   },
@@ -198,13 +198,13 @@ export const memory: Translated = {
     offSteps:
       "A bekapcsoláshoz válaszd ki a memória modelljeit, aztán állítsd be a memóriát ezen a számítógépen, vagy használj egy már futó Honchót.",
     ownHoncho: "Már futó Honcho használata",
-    offNotAdmin: "A memória ki van kapcsolva. Aki a Novogentet telepítette, itt bekapcsolhatja.",
+    offNotAdmin: "A memória ki van kapcsolva. Aki a Helpovit telepítette, itt bekapcsolhatja.",
     connect: "Bekapcsolás",
     address: "Honcho címe",
     addressHint: "Ahol a Honchód elérhető, például https://honcho.example.com.",
     companyWorkspace: "Közös Honcho-munkaterület",
     companyWorkspaceHint:
-      "Az a Honcho-munkaterület, amelyet az ehhez a Novogent-szerverhez csatlakozó összes számítógép közösen használ.",
+      "Az a Honcho-munkaterület, amelyet az ehhez a Helpovi-szerverhez csatlakozó összes számítógép közösen használ.",
     companyKey: "Közös munkaterület kulcsa",
     privateWorkspace: "Ennek a számítógépnek a munkaterülete",
     privateWorkspaceHint:
@@ -223,7 +223,7 @@ export const memory: Translated = {
       "Ezek a munkaterületek együtt nem használhatók. Minden memóriaterülethez külön munkaterület kell.",
     notReachable: "Ezen a címen nem válaszol Honcho.",
     ownAddress:
-      "Ez a Novogent címe, amelyet a Honchónak kell megadni. Azt a címet írd be, ahol maga a Honcho válaszol.",
+      "Ez a Helpovi címe, amelyet a Honchónak kell megadni. Azt a címet írd be, ahol maga a Honcho válaszol.",
     failed: "Nem sikerült bekapcsolni a memóriát. Próbáld újra.",
     linked: {
       title: "Más számítógépek",
@@ -322,7 +322,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Memória ezen a számítógépen",
-    body: "A Novogent beállítja a Honchót a Dockerben azon a számítógépen, amelyen fut, csatlakoztatja, és bekapcsolja a memóriát. Kívülről semmi sem érhető el belőle.",
+    body: "A Helpovi beállítja a Honchót a Dockerben azon a számítógépen, amelyen fut, csatlakoztatja, és bekapcsolja a memóriát. Kívülről semmi sem érhető el belőle.",
     action: "Memória beállítása",
     again: "Újra",
     needsModels: "Előbb válaszd ki fent a memória gondolkodó és kereső modelljét.",
@@ -338,28 +338,28 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Ez a Novogent telepítési mappa nélkül fut, ezért maga nem tudja beállítani a Honchót. Használd lent a saját Honchódat.",
+        "Ez a Helpovi telepítési mappa nélkül fut, ezért maga nem tudja beállítani a Honchót. Használd lent a saját Honchódat.",
       unsupported:
-        "Linuxon és macOS-en a Novogent maga állítja be a Honchót. Ezen a számítógépen használd lent a saját Honchódat.",
+        "Linuxon és macOS-en a Helpovi maga állítja be a Honchót. Ezen a számítógépen használd lent a saját Honchódat.",
       noDocker:
         "A memória a Dockerben futó Honchót használja, de ezen a számítógépen nincs Compose-t tartalmazó Docker. Kérd meg a fő Botodat, hogy állítsa be a memóriát, vagy telepítsd te a Dockert, majd ellenőrizd újra.",
       dockerStopped: "A Docker telepítve van, de nem fut. Indítsd el, majd ellenőrizd újra.",
       dockerDenied:
-        "A Docker nem engedi be azt a felhasználót, akinek a nevében a Novogent fut. Add hozzá a docker csoporthoz, indítsd újra a Novogentet, majd ellenőrizd újra.",
+        "A Docker nem engedi be azt a felhasználót, akinek a nevében a Helpovi fut. Add hozzá a docker csoporthoz, indítsd újra a Helpovit, majd ellenőrizd újra.",
     },
     problems: {
-      notInstalled: "Ez a Novogent telepítési mappa nélkül fut.",
-      unsupported: "A Novogent csak Linuxon és macOS-en állítja be maga a Honchót.",
+      notInstalled: "Ez a Helpovi telepítési mappa nélkül fut.",
+      unsupported: "A Helpovi csak Linuxon és macOS-en állítja be maga a Honchót.",
       noDocker: "Ezen a számítógépen nincs Compose-t tartalmazó Docker.",
       dockerStopped: "A Docker nem fut. Indítsd el, és próbáld újra.",
-      dockerDenied: "A Docker nem engedi be azt a felhasználót, akinek a nevében a Novogent fut.",
+      dockerDenied: "A Docker nem engedi be azt a felhasználót, akinek a nevében a Helpovi fut.",
       memoryOn: "A memória már be van kapcsolva.",
       noModels: "Előbb válaszd ki a memória gondolkodó és kereső modelljét.",
       portsBusy:
         "Egy másik program foglalja a Honcho portjait ezen a számítógépen. Szabadítsd fel őket, és próbáld újra.",
       download:
         "Nem sikerült letölteni a Honchót. Ellenőrizd az internetkapcsolatot, és próbáld újra.",
-      start: "A Honcho nem indult el. Próbáld újra, az okát a Novogent naplójában találod.",
+      start: "A Honcho nem indult el. Próbáld újra, az okát a Helpovi naplójában találod.",
       timeout: "A Honcho nem válaszolt időben. Próbáld újra.",
       connect: "A Honcho fut, de a memóriát nem sikerült bekapcsolni. Próbáld újra.",
       failed: "A beállítás megszakadt. Próbáld újra.",
@@ -391,7 +391,7 @@ export const memory: Translated = {
     perMillion: "{{price}} egymillió tokenenként",
     reads: "legfeljebb {{tokens}} tokent olvas",
     sizeNote:
-      "A memória {{dimensions}} számból álló vektorokkal keres. A Novogent előbb kipróbálja a választott modellt, és csak akkor tartja meg, ha ilyen méretben válaszol.",
+      "A memória {{dimensions}} számból álló vektorokkal keres. A Helpovi előbb kipróbálja a választott modellt, és csak akkor tartja meg, ha ilyen méretben válaszol.",
     typeOne: "A listában nem szereplő modell használata",
     embeddingNote:
       "Egyszer válaszd ki: amit a memória eddig megőrzött, azt az előző modell indexelte, és egy új nehezebben találja meg.",
@@ -405,7 +405,7 @@ export const memory: Translated = {
     saveFailed: "Nem sikerült menteni. Próbáld újra.",
     setup: "A Honcho beállításaihoz",
     setupNote:
-      "Add meg ezt a címet és kulcsot a Honchódnak, hogy a fenti modellekkel dolgozzon: a címet LLM_OPENAI_BASE_URL és EMBEDDING_MODEL_CONFIG__OVERRIDES__BASE_URL néven, a kulcsot LLM_OPENAI_API_KEY néven. Az EMBEDDING_VECTOR_DIMENSIONS értéke legyen 1536, ebben a méretben próbálja ki a Novogent a kereső modellt. Csak az ezen a számítógépen futó Honcho érheti el.",
+      "Add meg ezt a címet és kulcsot a Honchódnak, hogy a fenti modellekkel dolgozzon: a címet LLM_OPENAI_BASE_URL és EMBEDDING_MODEL_CONFIG__OVERRIDES__BASE_URL néven, a kulcsot LLM_OPENAI_API_KEY néven. Az EMBEDDING_VECTOR_DIMENSIONS értéke legyen 1536, ebben a méretben próbálja ki a Helpovi a kereső modellt. Csak az ezen a számítógépen futó Honcho érheti el.",
     address: "Modellcím",
     key: "Modellkulcs",
     keyHidden: "Rejtve. Másold ki, hogy megadhasd a Honchónak.",

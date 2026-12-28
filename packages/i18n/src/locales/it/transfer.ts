@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Sposta lo spazio di lavoro",
-  intro: "Porta impostazioni e Bot in un altro Novogent, o importali da lì.",
+  intro: "Porta impostazioni e Bot in un altro Helpovi, o importali da lì.",
   settings: {
     title: "Impostazioni dello spazio di lavoro",
     explain:
-      "In un unico file: la policy operativa, gli obiettivi e i progetti, i budget e, per ogni Bot, a chi fa capo e di cosa si occupa. In un altro Novogent diventano modifiche del suo proprietario, ognuna annullabile dalla cronologia delle modifiche. Persone, ruoli e cronologia restano qui.",
+      "In un unico file: la policy operativa, gli obiettivi e i progetti, i budget e, per ogni Bot, a chi fa capo e di cosa si occupa. In un altro Helpovi diventano modifiche del suo proprietario, ognuna annullabile dalla cronologia delle modifiche. Persone, ruoli e cronologia restano qui.",
     export: "Esporta impostazioni",
     exporting: "Esportazione…",
     exportFailed: "Impossibile esportare le impostazioni. Riprova.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Importazione…",
     ownerOnly:
       "Solo un proprietario porta impostazioni e Bot fuori da questo spazio di lavoro o li importa.",
-    notSettings: "Questo non è un file di impostazioni di Novogent.",
+    notSettings: "Questo non è un file di impostazioni di Helpovi.",
     tooLong: "La policy operativa di questo file è troppo lunga per le istruzioni dei Bot.",
     unreachable:
       "Al momento i Bot non sono raggiungibili, quindi non è stato importato nulla. Riprova tra poco.",

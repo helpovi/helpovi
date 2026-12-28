@@ -1,7 +1,7 @@
-import type { PasswordItem } from "@novogent/api/schemas/passwords";
-import { usePasswordDetails, usePasswordGroups } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, iconButtonVariants } from "@novogent/ui/components/button";
+import type { PasswordItem } from "@helpovi/api/schemas/passwords";
+import { usePasswordDetails, usePasswordGroups } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, iconButtonVariants } from "@helpovi/ui/components/button";
 import { CreditCard, KeyRound, MapPin, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 

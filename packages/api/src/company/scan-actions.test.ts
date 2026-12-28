@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { test } from "node:test";
 
-import type { HermesHub } from "@novogent/hermes";
+import type { HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { testPerson } from "../access/access.fixtures";

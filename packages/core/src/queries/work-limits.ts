@@ -1,11 +1,11 @@
-import type { BudgetScope, BudgetState } from "@novogent/api/schemas/budget";
-import { latinDigits } from "@novogent/api/schemas/fold-text";
+import type { BudgetScope, BudgetState } from "@helpovi/api/schemas/budget";
+import { latinDigits } from "@helpovi/api/schemas/fold-text";
 import type {
   SetLimitInput,
   WorkLimits,
   WorkLimitStanding,
-} from "@novogent/api/schemas/work-limits";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/work-limits";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 

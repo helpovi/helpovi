@@ -1,7 +1,7 @@
-import type { IconList } from "@novogent/api/schemas/icons";
-import type { Audience } from "@novogent/api/schemas/shared";
-import type { Topic } from "@novogent/api/schemas/topics";
-import { useLanguage, useTranslation } from "@novogent/i18n";
+import type { IconList } from "@helpovi/api/schemas/icons";
+import type { Audience } from "@helpovi/api/schemas/shared";
+import type { Topic } from "@helpovi/api/schemas/topics";
+import { useLanguage, useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useIsMutating, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useDeferredValue, useMemo, useState } from "react";

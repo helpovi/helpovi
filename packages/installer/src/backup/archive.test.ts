@@ -20,7 +20,7 @@ import { dumpLeavingRoom, KEEP_FREE_BYTES, openArchive, sealArchive } from "./ar
 import { makeRecoveryKey } from "./keys.ts";
 
 async function folders(t: TestContext) {
-  const root = mkdtempSync(join(tmpdir(), "novogent-archive-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-archive-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const staging = join(root, "staging");
   const workspace = join(root, "workspace");

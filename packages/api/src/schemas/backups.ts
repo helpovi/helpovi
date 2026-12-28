@@ -6,14 +6,14 @@ import {
   restoreStageSchema,
   s3TargetSchema,
   UPLOAD_ID,
-} from "@novogent/installer/backup/schemas";
+} from "@helpovi/installer/backup/schemas";
 import { z } from "zod";
 
 import { UPLOAD_CHUNK_BYTES } from "./files.ts";
 import { secret } from "./secret.ts";
 
 // The installation's backups (Settings, Backups): every client reads these, so they hold only zod;
-// the installer's backup settings (`@novogent/installer/backup`) are the server's side of them.
+// the installer's backup settings (`@helpovi/installer/backup`) are the server's side of them.
 
 export {
   backupMissingSchema,
@@ -28,7 +28,7 @@ export {
   type RestoreProblem,
   type RestoreSource,
   type RestoreStage,
-} from "@novogent/installer/backup/schemas";
+} from "@helpovi/installer/backup/schemas";
 
 /** What a backup is doing. */
 export const backupStepSchema = z.enum(["hermes", "database", "memory", "archive", "folder", "s3"]);
@@ -62,7 +62,7 @@ export type S3Summary = z.infer<typeof s3SummarySchema>;
  * Restoring from the app. `way` is `here` where a service starts the server again after the
  * restore stopped it; `restart` in a container, where the server ends and its next start carries the
  * restore out, so the container has to start again; `noService` where nothing does, so a restore
- * runs with `novogent restore` on the server's computer. `last` is how the last restore ended,
+ * runs with `helpovi restore` on the server's computer. `last` is how the last restore ended,
  * read after the server's restart.
  */
 export const restoreStatusSchema = z.object({

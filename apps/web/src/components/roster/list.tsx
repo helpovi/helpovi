@@ -7,10 +7,10 @@ import {
   type RosterFilter,
   type RosterLine,
   type RosterRow,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link, useParams } from "@tanstack/react-router";
 import {
   useContext,

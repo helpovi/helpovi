@@ -1,6 +1,6 @@
-import { DESKTOP_CLIENT_ID } from "@novogent/api/schemas/access";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { DESKTOP_CLIENT_ID } from "@helpovi/api/schemas/access";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Globe } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -36,7 +36,7 @@ const oauthError = (error: object | null): string | undefined => {
 const wait = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
 /**
- * The desktop app's way in: passkeys do not work in its window, so it opens this Novogent's
+ * The desktop app's way in: passkeys do not work in its window, so it opens this Helpovi's
  * approval page in the person's browser, shows the code to compare, and waits for the approval.
  */
 export function BrowserSignIn({

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 
 import { uploadFile } from "./upload.ts";
 import { createUploads } from "./uploads.ts";

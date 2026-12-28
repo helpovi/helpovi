@@ -7,11 +7,11 @@ import {
   UPDATES_IN_PLACE,
   viewerOf,
   type TimelineEntry,
-} from "@novogent/core";
-import { useOpenVersion, useFirstVersion } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton, iconButtonVariants } from "@novogent/ui/components/button";
-import { Spinner } from "@novogent/ui/components/spinner";
+} from "@helpovi/core";
+import { useOpenVersion, useFirstVersion } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton, iconButtonVariants } from "@helpovi/ui/components/button";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowDownToLine, ChevronLeft, Maximize2 } from "lucide-react";

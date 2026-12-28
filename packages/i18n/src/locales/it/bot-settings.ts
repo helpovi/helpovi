@@ -50,7 +50,7 @@ export const botSettings: Translated = {
       "Vale dal prossimo riavvio della messaggistica. Solo alcune app possono mostrarle così.",
     interim: "Racconta cosa sta facendo",
     interimNote:
-      "Brevi messaggi mentre il Bot lavora, prima della risposta finale. Anche in Novogent.",
+      "Brevi messaggi mentre il Bot lavora, prima della risposta finale. Anche in Helpovi.",
     footer: "Aggiungi dettagli sotto le risposte",
     footerNote: "Una riga con il modello e quanto è pieno il suo contesto.",
   },
@@ -105,7 +105,7 @@ export const botSettings: Translated = {
     save: "Salva",
     openPage: "Apri quella pagina",
     held: {
-      action: "Questa impostazione ha un posto tutto suo in Novogent e si cambia lì.",
+      action: "Questa impostazione ha un posto tutto suo in Helpovi e si cambia lì.",
       secret:
         "Contiene una password o una chiave, quindi non viene mai mostrata. Le password si aggiungono nella pagina Password del Bot.",
       shape: "Questa impostazione è composta da più valori, quindi non si può modificare qui.",
@@ -118,12 +118,12 @@ export const botSettings: Translated = {
         "I comandi elencati qui vengono eseguiti senza chiedere. Ne aggiungi uno quando rispondi alla richiesta del Bot.",
       container:
         "Permetterebbe ai comandi del Bot di uscire dallo spazio chiuso in cui vengono eseguiti.",
-      suggestions: "Novogent non mostra messaggi suggeriti, quindi ognuno sarebbe solo un costo.",
-      apiHost: "Questa parte di Hermes la usa direttamente Novogent.",
+      suggestions: "Helpovi non mostra messaggi suggeriti, quindi ognuno sarebbe solo un costo.",
+      apiHost: "Questa parte di Hermes la usa direttamente Helpovi.",
       remoteAccess:
         "Aprirebbe un altro accesso al computer. Chi può entrare si decide in Impostazioni, alla voce Accesso remoto.",
       skillWords:
-        "Novogent tiene questo valore abbastanza alto perché il Bot sappia quando usare ogni competenza.",
+        "Helpovi tiene questo valore abbastanza alto perché il Bot sappia quando usare ogni competenza.",
     },
   },
 };

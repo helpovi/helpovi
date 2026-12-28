@@ -1,4 +1,4 @@
-import type { botModels } from "@novogent/hermes";
+import type { botModels } from "@helpovi/hermes";
 import { z } from "zod";
 
 // What a Bot spent this month, from Hermes's own accounting. Hermes keys a session's whole cost to

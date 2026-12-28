@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import type { Session } from "@novogent/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import type { Session } from "@helpovi/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 
 import { runAction } from "../bot-calls";
@@ -73,7 +73,7 @@ test("a Bot in an owner's turn is refused with the page where the owner does it"
       (error: unknown) =>
         error instanceof ToolRefusal &&
         error.message.startsWith(`${action}: NEEDS_OWN_DEVICE:`) &&
-        error.message.includes(`open ${page} in Novogent`),
+        error.message.includes(`open ${page} in Helpovi`),
       action,
     );
   }

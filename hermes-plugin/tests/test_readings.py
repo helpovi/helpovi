@@ -10,19 +10,19 @@ notes = module("notes")
 readings = module("readings")
 
 FILE = "references/live-pages.md"
-ARGS = {"name": "novogent:guide", "file_path": FILE}
+ARGS = {"name": "helpovi:guide", "file_path": FILE}
 START = {"role": "user", "content": "Make a calculator page"}
 
 
 def told(text: str) -> bool:
-    return f"{FILE} of novogent:guide" in text
+    return f"{FILE} of helpovi:guide" in text
 
 
 class ReadingsTest(unittest.TestCase):
     def setUp(self):
         notes._turns.clear()
         readings._read.clear()
-        text = {"success": True, "name": "novogent:guide", "file": FILE, "content": "# Live pages\n" + "Use it. " * 900}
+        text = {"success": True, "name": "helpovi:guide", "file": FILE, "content": "# Live pages\n" + "Use it. " * 900}
         self.result = json.dumps(text, ensure_ascii=False)
         self.read = [
             {
@@ -74,7 +74,7 @@ class ReadingsTest(unittest.TestCase):
     def test_a_read_that_gave_no_text_is_not_kept(self):
         readings._read.clear()
         readings.remember("skill_view", ARGS, '{"success": false, "error": "No such file"}', "error", "s1")
-        readings.remember("skill_view", {"name": "novogent:guide"}, self.result, "ok", "s1")
+        readings.remember("skill_view", {"name": "helpovi:guide"}, self.result, "ok", "s1")
         readings.remember("skill_view", ARGS, '{"success": true, "content_returned": false}', "ok", "s1")
         self.assertIsNone(readings.tell(session_id="s1", conversation_history=[START]))
 

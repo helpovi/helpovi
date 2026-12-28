@@ -23,7 +23,7 @@ export class NewWindows {
   private readonly announced = new WeakMap<object, Announced[]>();
 
   announce(page: object, by: Opener, url: string | null, now = Date.now()): string {
-    const name = `novogent-${randomUUID()}`;
+    const name = `helpovi-${randomUUID()}`;
     this.announced.set(page, [...this.fresh(page, now), { name, url, by, at: now }]);
     return name;
   }

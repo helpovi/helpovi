@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "すべてのボットで使うモデルサーバーを保存します",
       },
       backups: {
-        restore: "このNovogentの内容をすべてバックアップに置き換えて再起動します",
+        restore: "このHelpoviの内容をすべてバックアップに置き換えて再起動します",
         setS3: "バックアップのアップロード先ストレージを設定します",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "パスワードマネージャーのロックを解除します",
       },
       remoteAccess: {
-        change: "外部からNovogentにアクセスする方法を変更します",
+        change: "外部からHelpoviにアクセスする方法を変更します",
       },
       routines: {
         saveHook: "ルーティンのWebhookとシークレットを設定します",
@@ -99,7 +99,7 @@ export const asks: Translated = {
     answeredLine: "{{name}}は必要なものをすでに受け取っています。",
     forbidden: "入力できるのはオーナーだけです",
     forbiddenLine:
-      "Novogent全体の設定が変わります。オーナーにこのチャットを開いてもらってください。",
+      "Helpovi全体の設定が変わります。オーナーにこのチャットを開いてもらってください。",
     failed: "送信できませんでした。もう一度お試しください。",
   },
   scan: {

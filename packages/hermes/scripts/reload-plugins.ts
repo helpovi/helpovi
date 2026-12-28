@@ -1,4 +1,4 @@
-// Has a running development gateway load Novogent's plugin again for every Bot that has it. The
+// Has a running development gateway load Helpovi's plugin again for every Bot that has it. The
 // gateway outlives a smoke run, so without this the next run would test the plugin as it was when
 // the gateway started. One that runs an older Hermes than the installed one is stopped instead, as
 // Hermes asks of its clients: its workers run the new code and it refuses what they send. The server
@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import { z } from "zod";
 
-import { developmentHome, isSmokeWorkspace } from "@novogent/scripts/src/dev-hermes.mjs";
+import { developmentHome, isSmokeWorkspace } from "@helpovi/scripts/src/dev-hermes.mjs";
 
 import { reloadPlugins } from "../src/control";
 import { hermesProcessEnv, resolveHermesInstall } from "../src/install";
@@ -67,7 +67,7 @@ async function stopOlderGateway(home: string, locks: string): Promise<void> {
 
 const { home, locks } = developmentHome(variant);
 const bots = readdirSync(join(home, "profiles")).filter((name) =>
-  existsSync(join(home, "profiles", name, "plugins", "novogent")),
+  existsSync(join(home, "profiles", name, "plugins", "helpovi")),
 );
 await stopOlderGateway(home, locks);
 const failed: string[] = [];

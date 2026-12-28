@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { BudgetMonth, BudgetScope, BudgetStopper } from "@novogent/api/schemas/budget";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { BudgetMonth, BudgetScope, BudgetStopper } from "@helpovi/api/schemas/budget";
 
 import { useCompanyTicks } from "./ticks.ts";
 

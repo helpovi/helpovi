@@ -3,7 +3,7 @@ import { copyFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test, type TestContext } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import { closeEndedAccess } from "./restored-access.ts";
 

@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} sẽ không còn gọi với lý do bạn đã yêu cầu. Bạn có thể cho phép lại trong Cài đặt.",
     over: "Cuộc gọi đó đã kết thúc.",
-    failed: "Chưa gửi được đến Novogent. Hãy thử lại.",
+    failed: "Chưa gửi được đến Helpovi. Hãy thử lại.",
   },
   why: {
     question: "Mình cần bạn trả lời để làm tiếp.",

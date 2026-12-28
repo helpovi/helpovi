@@ -15,18 +15,18 @@ import {
 } from "./workspaces.ts";
 
 // `pnpm smoke [--evidence] [spec…]`: the smoke specs on their isolated stack. `--evidence` is
-// Novogent's own flag, which Playwright would refuse, so it becomes `NOVOGENT_SMOKE_EVIDENCE` for
+// Helpovi's own flag, which Playwright would refuse, so it becomes `HELPOVI_SMOKE_EVIDENCE` for
 // the workers (src/capture.ts) and every other argument goes to `playwright test`.
 // The web and desktop specs are divided over workspaces that run at the same time
-// (src/workspaces.ts); `NOVOGENT_SMOKE_PARTS` says how many. The other configs run as one in the
+// (src/workspaces.ts); `HELPOVI_SMOKE_PARTS` says how many. The other configs run as one in the
 // first workspace, except the evaluation, whose real model is set up in the development home.
-const PARTS = Number(process.env.NOVOGENT_SMOKE_PARTS ?? 2);
+const PARTS = Number(process.env.HELPOVI_SMOKE_PARTS ?? 2);
 const IN_DEVELOPMENT_HOME = "eval.config.ts";
 
 const args = process.argv.slice(2).filter((arg) => arg !== "--evidence");
 const env: NodeJS.ProcessEnv = { ...process.env };
-delete env.NOVOGENT_SMOKE_EVIDENCE;
-if (process.argv.includes("--evidence")) env.NOVOGENT_SMOKE_EVIDENCE = "1";
+delete env.HELPOVI_SMOKE_EVIDENCE;
+if (process.argv.includes("--evidence")) env.HELPOVI_SMOKE_EVIDENCE = "1";
 
 const { config, options, filters } = readArguments(args);
 
@@ -85,7 +85,7 @@ async function divided(): Promise<number> {
         : part.map((file) => `/${file.replace(/[.\\/]/g, String.raw`\$&`)}$`);
       const code = await playwright(
         [...options, ...only],
-        { NOVOGENT_SMOKE_HERMES: workspace, E2E_RUN_ID: id },
+        { HELPOVI_SMOKE_HERMES: workspace, E2E_RUN_ID: id },
         parts.length > 1 ? `[${index + 1}]` : undefined,
       );
       return { code, report: resolve(cacheDir, "runs", id, "report.json") };

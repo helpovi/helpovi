@@ -1,5 +1,5 @@
-import type { SendSuggestion } from "@novogent/api/schemas/send-trust";
-import { useSendSuggestion } from "@novogent/core/queries";
+import type { SendSuggestion } from "@helpovi/api/schemas/send-trust";
+import { useSendSuggestion } from "@helpovi/core/queries";
 import { Send } from "lucide-react";
 
 import { Notice } from "@/components/states";

@@ -4,18 +4,18 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeEach, afterEach, test } from "node:test";
 
-import { boardRoute, goal } from "@novogent/db/schema/goals";
-import { botBinding } from "@novogent/db/schema/installations";
-import { userAppearance } from "@novogent/db/schema/appearance";
-import { memoryService } from "@novogent/db/schema/memory";
-import { trash } from "@novogent/db/schema/trash";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub, routineHooks } from "@novogent/hermes";
+import { boardRoute, goal } from "@helpovi/db/schema/goals";
+import { botBinding } from "@helpovi/db/schema/installations";
+import { userAppearance } from "@helpovi/db/schema/appearance";
+import { memoryService } from "@helpovi/db/schema/memory";
+import { trash } from "@helpovi/db/schema/trash";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub, routineHooks } from "@helpovi/hermes";
 import { z } from "zod";
 
-import { writeLinkIn } from "@novogent/auth/bot-access";
-import { BOT_CHAT } from "@novogent/auth/conversations";
-import { openSharedIn } from "@novogent/auth/shared-conversations";
+import { writeLinkIn } from "@helpovi/auth/bot-access";
+import { BOT_CHAT } from "@helpovi/auth/conversations";
+import { openSharedIn } from "@helpovi/auth/shared-conversations";
 
 import { testConversation, testGrant, testPerson } from "../access/access.fixtures";
 import { authorityOf, recordAuthority } from "../access/authority";
@@ -51,7 +51,7 @@ let running: Map<string, string>;
 
 beforeEach(async () => {
   store = createTestDatabase();
-  home = mkdtempSync(join(tmpdir(), "novogent-origin-"));
+  home = mkdtempSync(join(tmpdir(), "helpovi-origin-"));
   hub = new HermesHub({ install: { home, bin: "unused", agentDir: "unused" } });
   await bindTestProfiles(store.db, hub, ["default", "ada", "bora"]);
   [ada, bora] = [botIdOf(hub, "ada"), botIdOf(hub, "bora")];
@@ -109,7 +109,7 @@ const tool = (name: string, args: Record<string, unknown>, at: At) =>
     { route: { kind: "tool", name }, args, ...at },
   );
 /**
- * What comes before the first tool of a person's turn: Novogent records a conversation nobody holds
+ * What comes before the first tool of a person's turn: Helpovi records a conversation nobody holds
  * as the writer's before it sends their message, and the plugin's gate ties the turn to it.
  */
 const begin = async (session: string, turn: string) => {
@@ -119,7 +119,7 @@ const begin = async (session: string, turn: string) => {
   assert.deepEqual(answer, { ok: true, body: { result: { allowed: true } } });
 };
 const run = (action: string, input: unknown, at: At) =>
-  tool("run_novogent_action", { action, input }, at);
+  tool("run_helpovi_action", { action, input }, at);
 
 const openShared = (id: string, kind: "group" | "topic", createdBy: string, ...people: string[]) =>
   store.db.transaction((tx) =>
@@ -226,7 +226,7 @@ test("search names no action the person may not run as one that runs", async () 
           ),
         }),
       })
-      .parse(((await tool("find_novogent_action", { words }, at)) as { body: unknown }).body).result
+      .parse(((await tool("find_helpovi_action", { words }, at)) as { body: unknown }).body).result
       .actions;
   const backups = (await found("backup schedule")).find(
     ({ name }) => name === "backups.setSchedule",
@@ -436,7 +436,7 @@ test("a Bot writes only over its own link and only for a person who may talk wit
   const kept = {
     memory: { memory_enabled: false, user_profile_enabled: false },
     auxiliary: { background_review: { enabled: false } },
-    plugins: { entries: { novogent: { settings: { kept_apart: "on" } } } },
+    plugins: { entries: { helpovi: { settings: { kept_apart: "on" } } } },
   };
   hub.api.request = async (_method, _path, { schema }) => schema.parse(kept);
   const theirs = await tool("note_message", { to: ["bora"] }, mert);
@@ -590,7 +590,7 @@ test("a person's own messaging account works for them, and no other sender or ch
   assert.equal(await goals(), 1);
 });
 
-test("a skill every Bot reads changes only for an owner and in Novogent's own review", async () => {
+test("a skill every Bot reads changes only for an owner and in Helpovi's own review", async () => {
   running.set("s-olga", "person:olga/1").set("s-mert", "person:mert/1");
   await Promise.all([begin("s-olga", "t1"), begin("s-mert", "t2")]);
   const teach = async (company: boolean, at: At) =>
@@ -634,7 +634,7 @@ test("a skill every Bot reads changes only for an owner and in Novogent's own re
   answers["/api/cron/jobs"] = [job];
   // A webhook that is off starts nothing, but the last report may still hold what a call sent.
   const name = routineHooks.hookName("ada", ROUTINE.id);
-  const description = `Starts routine ${ROUTINE.id} of ada (Novogent)`;
+  const description = `Starts routine ${ROUTINE.id} of ada (Helpovi)`;
   const hook = { name, description, secret_set: true, signature: "github", enabled: false };
   answers["/api/webhooks"] = { subscriptions: [hook] };
   assert.equal(await teach(true, review), "");

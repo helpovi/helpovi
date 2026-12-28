@@ -2,10 +2,10 @@ import { activeBinding } from "./bindings";
 import { randomBytes } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { decision, operatingPolicy } from "@novogent/db/schema/company";
-import { company, plansOnly, type HermesHub } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { decision, operatingPolicy } from "@helpovi/db/schema/company";
+import { company, plansOnly, type HermesHub } from "@helpovi/hermes";
 import { eq } from "drizzle-orm";
 
 import {
@@ -176,7 +176,7 @@ const ADVICE_TEXT: Record<Advice, string> = {
 const dollars = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
 /**
- * The policy as every Bot reads it in its system prompt (Novogent's Hermes plugin adds it to each
+ * The policy as every Bot reads it in its system prompt (Helpovi's Hermes plugin adds it to each
  * new session). It must stay within Hermes's limit for a plugin section.
  */
 export function renderPolicy(policy: OperatingPolicy): string {

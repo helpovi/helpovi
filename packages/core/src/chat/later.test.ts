@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { LaterMessage } from "@novogent/api/schemas/later";
+import type { LaterMessage } from "@helpovi/api/schemas/later";
 
 import { LaterNews, UNREAD_CHOICES } from "../notifications/desktop.ts";
 import type { NoteTranslate } from "../notifications/notes.ts";

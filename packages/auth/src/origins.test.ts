@@ -5,15 +5,15 @@ import { signInOriginsFor, trustedOriginsFor, type AuthConfig } from "./origins.
 
 const base: AuthConfig = {
   NODE_ENV: "production",
-  BETTER_AUTH_URL: "https://novogent.example",
+  BETTER_AUTH_URL: "https://helpovi.example",
   BETTER_AUTH_SECRET: "x".repeat(32),
-  CORS_ORIGIN: "https://app.novogent.example",
+  CORS_ORIGIN: "https://app.helpovi.example",
 };
 
 test("a real installation trusts its web app, its extra origins and the app scheme only", () => {
   assert.deepEqual(
     trustedOriginsFor({ ...base, TRUSTED_ORIGINS: " https://tunnel.example , app://desktop " }),
-    ["https://app.novogent.example", "https://tunnel.example", "app://desktop", "novogent://"],
+    ["https://app.helpovi.example", "https://tunnel.example", "app://desktop", "helpovi://"],
   );
 });
 
@@ -26,7 +26,7 @@ test("the Expo development origins are trusted in development only", () => {
 test("sign-in answers at the server's own address and the trusted web origins, never an app scheme", () => {
   assert.deepEqual(
     signInOriginsFor({ ...base, TRUSTED_ORIGINS: " https://tunnel.example , app://desktop " }),
-    ["https://novogent.example", "https://app.novogent.example", "https://tunnel.example"],
+    ["https://helpovi.example", "https://app.helpovi.example", "https://tunnel.example"],
   );
 });
 

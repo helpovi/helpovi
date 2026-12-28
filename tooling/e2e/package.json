@@ -1,5 +1,5 @@
 {
-  "name": "@novogent/e2e",
+  "name": "@helpovi/e2e",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -15,9 +15,9 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "catalog:",
-    "@novogent/avatar": "workspace:*",
-    "@novogent/config": "workspace:*",
-    "@novogent/scripts": "workspace:*",
+    "@helpovi/avatar": "workspace:*",
+    "@helpovi/config": "workspace:*",
+    "@helpovi/scripts": "workspace:*",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "typescript": "catalog:",

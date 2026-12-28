@@ -1,6 +1,6 @@
-import type { LearnedFact, MemoryChange } from "@novogent/api/schemas/memory";
-import { dayStart } from "@novogent/api/schemas/time-zone";
-import { useTranslation } from "@novogent/i18n";
+import type { LearnedFact, MemoryChange } from "@helpovi/api/schemas/memory";
+import { dayStart } from "@helpovi/api/schemas/time-zone";
+import { useTranslation } from "@helpovi/i18n";
 import {
   type InfiniteData,
   type QueryClient,

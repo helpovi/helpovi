@@ -1,8 +1,8 @@
-import { AVATAR_SKIN_SERIES, seriesOf, type AvatarSkinSeriesId } from "@novogent/avatar";
-import { hueName } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { BOT_HUES, hexHue, hueHex } from "@novogent/tokens";
-import { Select } from "@novogent/ui/components/select";
+import { AVATAR_SKIN_SERIES, seriesOf, type AvatarSkinSeriesId } from "@helpovi/avatar";
+import { hueName } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { BOT_HUES, hexHue, hueHex } from "@helpovi/tokens";
+import { Select } from "@helpovi/ui/components/select";
 import { useEffect, useMemo, useState } from "react";
 
 import { BotFace } from "@/components/bot-face";

@@ -1,15 +1,15 @@
-import type { AppSummary } from "@novogent/api/schemas/apps";
-import { fileSize } from "@novogent/core";
+import type { AppSummary } from "@helpovi/api/schemas/apps";
+import { fileSize } from "@helpovi/core";
 import {
   useAppHistory,
   useAppMaker,
   useAppProblems,
   useCollectionName,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Lock, TriangleAlert } from "lucide-react-native";
 import { View } from "react-native";
 

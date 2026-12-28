@@ -3,7 +3,7 @@ import {
   QUOTE_CHARS,
   QUOTE_NOTE_CHARS,
   type DraftQuote,
-} from "@novogent/api/schemas/drafts";
+} from "@helpovi/api/schemas/drafts";
 
 import { asQuote, marksBlock, type MarkSending, type WordsAround } from "./file-marks.ts";
 import { parseMarkdown, plainText, type Block, type Inline } from "./markdown.ts";

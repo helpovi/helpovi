@@ -1,4 +1,4 @@
-import { useArrivals } from "@novogent/core/queries";
+import { useArrivals } from "@helpovi/core/queries";
 import { Redirect } from "expo-router";
 
 import { ArrivedScene } from "@/components/onboarding/arrived-scene";

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
-import { accounts, type HermesHub, type localModels } from "@novogent/hermes";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { accounts, type HermesHub, type localModels } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { testPerson } from "../access/access.fixtures";
 import { enrollmentFixture } from "../company/enrollment.fixtures";
@@ -32,18 +32,18 @@ import { jobErrorOf, toLocalJob, toLocalOverview } from "../company/engine-actio
 
 const found = (over: Partial<accounts.HermesAccounts> = {}): accounts.HermesAccounts => ({
   options: {
-    model: "novogent-fake-1",
-    provider: "novogent-fake",
+    model: "helpovi-fake-1",
+    provider: "helpovi-fake",
     providers: [
       { slug: "anthropic", name: "Anthropic", authenticated: true, models: ["claude-sonnet-5"] },
       {
-        slug: "novogent-fake",
-        name: "novogent-fake",
+        slug: "helpovi-fake",
+        name: "helpovi-fake",
         is_current: true,
         is_user_defined: true,
         authenticated: true,
-        models: ["novogent-fake-1"],
-        aliases: ["custom:novogent-fake", "novogent-fake"],
+        models: ["helpovi-fake-1"],
+        aliases: ["custom:helpovi-fake", "helpovi-fake"],
       },
       {
         slug: "openai-codex",
@@ -186,10 +186,10 @@ const found = (over: Partial<accounts.HermesAccounts> = {}): accounts.HermesAcco
   },
   endpoints: [
     {
-      id: "novogent-fake",
+      id: "helpovi-fake",
       name: "Fake model",
       base_url: "http://127.0.0.1:5734/v1",
-      model: "novogent-fake-1",
+      model: "helpovi-fake-1",
     },
   ],
   ...over,
@@ -200,7 +200,7 @@ test("connected services say how each was connected, the main Bot's first", () =
   assert.deepEqual(
     services.map((s) => [s.id, s.kind, s.current, s.removable]),
     [
-      ["novogent-fake", "server", true, true],
+      ["helpovi-fake", "server", true, true],
       ["anthropic", "other", false, false],
       ["openai-codex", "account", false, true],
       ["openrouter", "key", false, true],
@@ -227,8 +227,8 @@ test("connected services say how each was connected, the main Bot's first", () =
 
 test("the default model is only one a connected service still offers", () => {
   assert.deepEqual(defaultModelOf(found().options), {
-    service: "novogent-fake",
-    model: "novogent-fake-1",
+    service: "helpovi-fake",
+    model: "helpovi-fake-1",
   });
   const gone = found().options;
   assert.equal(defaultModelOf({ ...gone, model: "retired-model" }), null);
@@ -659,7 +659,7 @@ test("backup models are ready only while a connected service offers them", () =>
     {
       entries: [
         { provider: "openrouter", model: "x/y" },
-        { provider: "custom:novogent-fake", model: "novogent-fake-1" },
+        { provider: "custom:helpovi-fake", model: "helpovi-fake-1" },
         { provider: "nous", model: "h" },
         { provider: "custom", model: "m", base_url: "http://10.0.0.2:8000/v1" },
       ],
@@ -671,7 +671,7 @@ test("backup models are ready only while a connected service offers them", () =>
     backups.models.map((m) => [m.service, m.ready]),
     [
       ["openrouter", true],
-      ["novogent-fake", true],
+      ["helpovi-fake", true],
       ["nous", false],
       ["custom", true],
     ],

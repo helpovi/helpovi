@@ -53,11 +53,11 @@ export const voice: Translated = {
   listenTo: "{{name}}の声で聞く",
   problems: {
     micDenied:
-      "Novogentでマイクを使えません。ブラウザの設定でこのサイトに許可して、もう一度お試しください。",
+      "Helpoviでマイクを使えません。ブラウザの設定でこのサイトに許可して、もう一度お試しください。",
     micMissing: "マイクが見つかりません。マイクを接続して、もう一度お試しください。",
     micBusy: "別のアプリがマイクを使用中です。そのアプリを閉じて、もう一度お試しください。",
     micInsecure:
-      "マイクは安全なページでしか使えません。Novogentをhttpsで開いて、もう一度お試しください。",
+      "マイクは安全なページでしか使えません。Helpoviをhttpsで開いて、もう一度お試しください。",
     micFailed: "マイクを起動できませんでした。もう一度お試しください。",
     notSetUp: "音声入力はまだセットアップされていません。文字での入力はできます。",
     nothingHeard: "何も聞き取れませんでした。マイクに少し近づいて、もう一度お試しください。",
@@ -134,9 +134,9 @@ export const voice: Translated = {
     useKeyAll: "すべてのボットで使う",
     checking: "確認中…",
     keyPrivacy:
-      "Hermesはこのキーを{{name}}専用に保存します。Novogentでキーがもう一度表示されることはありません。",
+      "Hermesはこのキーを{{name}}専用に保存します。Helpoviでキーがもう一度表示されることはありません。",
     keyPrivacyAll:
-      "Hermesはこのキーをすべてのコンピューターの全ボット用に保存します。Novogentでキーがもう一度表示されることはありません。",
+      "Hermesはこのキーをすべてのコンピューターの全ボット用に保存します。Helpoviでキーがもう一度表示されることはありません。",
     keyRejected: "このキーは使えませんでした。確認して、もう一度貼り付けてください。",
     keyNeeded: "先にこの声のキーを貼り付けてください。",
     failed: "声を切り替えられませんでした。もう一度お試しください。",
@@ -146,7 +146,7 @@ export const voice: Translated = {
     saved: "{{name}}の声を保存しました · {{voice}}",
     savedAll: "すべてのボットの声を保存しました · {{voice}}",
     hello: "こんにちは、{{name}}です。こんな声で話します。",
-    member: "声を選べるのは、Novogentをセットアップした人です。",
+    member: "声を選べるのは、Helpoviをセットアップした人です。",
     loadError: "声の設定を読み込めません。Hermesが起動しているか確認して、もう一度お試しください。",
   },
 };

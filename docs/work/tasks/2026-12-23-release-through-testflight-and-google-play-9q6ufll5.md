@@ -27,7 +27,7 @@ history:
 
 ## Objective
 
-People install Novogent from the App Store and Google Play.
+People install Helpovi from the App Store and Google Play.
 
 ## Scope
 

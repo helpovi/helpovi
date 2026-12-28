@@ -1,6 +1,6 @@
-import type { Ask } from "@novogent/api/schemas/chat";
-import type { KeptAnswer } from "@novogent/api/schemas/drafts";
-import type { OpenQuestion } from "@novogent/api/schemas/open-questions";
+import type { Ask } from "@helpovi/api/schemas/chat";
+import type { KeptAnswer } from "@helpovi/api/schemas/drafts";
+import type { OpenQuestion } from "@helpovi/api/schemas/open-questions";
 
 import { askNeed, type RosterRow, type WaitingCard } from "../roster.ts";
 

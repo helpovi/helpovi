@@ -83,7 +83,7 @@ export async function ownerElsewhere(
       gate.open(stack.server, stack.restartServer);
       await reach(gate.url);
       const { code } = await post("/phone/pairing-code");
-      return `novogent://pair?${new URLSearchParams({ at: gate.url, code: String(code) })}`;
+      return `helpovi://pair?${new URLSearchParams({ at: gate.url, code: String(code) })}`;
     }
     if (url.pathname === "/shut") {
       gate.shut();
@@ -102,7 +102,7 @@ export async function ownerElsewhere(
     if (url.pathname === "/pair" || url.pathname in members) {
       const member = await members[url.pathname]?.();
       const { code } = await post("/phone/pairing-code", member);
-      return `novogent://pair?${new URLSearchParams({ at: stack.server, code: String(code) })}`;
+      return `helpovi://pair?${new URLSearchParams({ at: stack.server, code: String(code) })}`;
     }
     if (url.pathname === "/approve") {
       const code = (url.searchParams.get("code") ?? "").replace("-", "");

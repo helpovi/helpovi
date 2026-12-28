@@ -1,6 +1,6 @@
-import { readAloud, sentencesOf, stopReading, useIsReading } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { iconButtonVariants, MainAction } from "@novogent/ui/components/button";
+import { readAloud, sentencesOf, stopReading, useIsReading } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { iconButtonVariants, MainAction } from "@helpovi/ui/components/button";
 import { Square, Volume2 } from "lucide-react";
 import { useCallback } from "react";
 import { toast } from "sonner";

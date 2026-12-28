@@ -1,7 +1,7 @@
-import { groupRoutines, routineKey } from "@novogent/core";
-import { useRoutineWords, useBotRoutines } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton, MainAction } from "@novogent/ui/components/button";
+import { groupRoutines, routineKey } from "@helpovi/core";
+import { useRoutineWords, useBotRoutines } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton, MainAction } from "@helpovi/ui/components/button";
 import { useNavigate } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 

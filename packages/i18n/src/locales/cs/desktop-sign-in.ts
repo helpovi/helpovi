@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Přihlášení do aplikace",
     signInFirst: "Nejdřív se přihlaste tady. Potom schvalte kód, který ukazuje aplikace.",
-    body: "Aplikace Novogent se chce přihlásit k účtu {{name}}. Schvalte to jen tehdy, když vaše aplikace právě teď ukazuje stejný kód.",
+    body: "Aplikace Helpovi se chce přihlásit k účtu {{name}}. Schvalte to jen tehdy, když vaše aplikace právě teď ukazuje stejný kód.",
     approve: "Schválit",
     deny: "Odmítnout",
     working: "Ukládání…",

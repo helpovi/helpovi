@@ -28,7 +28,7 @@ import { certificate } from "./certificate.mts";
 import { type System, SYSTEMS } from "./fingerprint.mts";
 
 const app = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const KEY_ID = "novogent";
+const KEY_ID = "helpovi";
 
 interface Exported {
   fileMetadata: Record<System, { bundle: string; assets: { path: string; ext: string }[] }>;
@@ -102,8 +102,8 @@ function main(): void {
     JSON.parse(readFileSync(join(app, "native-version.json"), "utf8")) as { version: number }
   ).version;
   const source = readFileSync(join(app, "../../packages/api/src/version.ts"), "utf8");
-  const version = /NOVOGENT_VERSION = "([^"]+)"/.exec(source)?.[1];
-  if (!version) throw new Error("packages/api/src/version.ts names no NOVOGENT_VERSION");
+  const version = /HELPOVI_VERSION = "([^"]+)"/.exec(source)?.[1];
+  if (!version) throw new Error("packages/api/src/version.ts names no HELPOVI_VERSION");
 
   const expo = join(app, "node_modules/.bin/expo");
   const env = { ...process.env, EXPO_NO_TELEMETRY: "1" };
@@ -115,7 +115,7 @@ function main(): void {
   if (told.status !== 0) throw new Error(`expo config failed (${told.status}): ${told.stderr}`);
   const config = JSON.parse(told.stdout) as object;
 
-  const exported = mkdtempSync(join(tmpdir(), "novogent-phone-"));
+  const exported = mkdtempSync(join(tmpdir(), "helpovi-phone-"));
   try {
     const wanted = SYSTEMS.flatMap((system) => ["--platform", system]);
     const { status } = spawnSync(expo, ["export", ...wanted, "--output-dir", exported], {

@@ -1,7 +1,7 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import { PushUnreachable, signUpDevice } from "@novogent/core";
-import { useApi } from "@novogent/core/queries";
-import { pickLanguage, useTranslation } from "@novogent/i18n";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import { PushUnreachable, signUpDevice } from "@helpovi/core";
+import { useApi } from "@helpovi/core/queries";
+import { pickLanguage, useTranslation } from "@helpovi/i18n";
 import Constants from "expo-constants";
 import * as Notifications from "expo-notifications";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
@@ -97,7 +97,7 @@ async function signUp({ client, workspace, language, words }: Here, enable: bool
       enable,
       language: pickLanguage([language]),
       label:
-        `Novogent · ${Constants.deviceName ?? (Platform.OS === "ios" ? "iPhone" : "Android")}`.slice(
+        `Helpovi · ${Constants.deviceName ?? (Platform.OS === "ios" ? "iPhone" : "Android")}`.slice(
           0,
           80,
         ),

@@ -1,5 +1,5 @@
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { workKind } from "@novogent/db/schema/work-plans";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { workKind } from "@helpovi/db/schema/work-plans";
 import { eq } from "drizzle-orm";
 
 import type { KindValues } from "../schemas/kind-values";

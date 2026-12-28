@@ -1,4 +1,4 @@
-import type { Database } from "@novogent/db";
+import type { Database } from "@helpovi/db";
 import { planTargets, previewPlacement } from "../templates/placement";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
@@ -46,7 +46,7 @@ import { partName, planTexts, planView } from "../templates/view";
 
 // The company's plan (templates/README.md): the main Bot writes it from a template in the working
 // folder, the owner agrees to it once, and the server brings it in. Hermes has no notion of a
-// company, so this is Novogent's own (rung 4); every part goes through the owner of its kind.
+// company, so this is Helpovi's own (rung 4); every part goes through the owner of its kind.
 
 const PLAN_ERRORS = {
   NO_PLAN: { status: 404 },
@@ -60,7 +60,7 @@ type Reads = Pick<Context, "db" | "hermes" | "installations" | "templatesDir">;
 /** The run that brings the plan in, one a company; it goes on when the person leaves. */
 const runs = new WeakMap<Database, { steps: ApplyStep[] }>();
 
-/** The company's Hermes and working folder (null without one), with this Novogent's templates. */
+/** The company's Hermes and working folder (null without one), with this Helpovi's templates. */
 async function placeOf(context: Pick<Reads, "hermes" | "templatesDir">) {
   const hub = await context.hermes();
   return { hub, workspace: hub.workspace ?? null, catalog: templateCatalog(context.templatesDir) };
@@ -112,7 +112,7 @@ export function appliedPrompt(
   );
   const list = (lines: readonly string[]) => lines.map((line) => `- ${line}`).join("\n");
   return [
-    `Novogent finished applying the workspace plan (${PLAN_FOLDER}).`,
+    `Helpovi finished applying the workspace plan (${PLAN_FOLDER}).`,
     made.length > 0 ? `New Bots: ${made.join(", ")}.` : "",
     problems.length > 0
       ? `These parts did not arrive:\n${list(problems.map(({ part, message }) => `${part}: ${message}`))}\nFix what you can with your own tools. The rest is tried again when the owner asks you to apply the plan once more, or does it on the plan's page.`

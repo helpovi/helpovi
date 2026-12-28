@@ -6,15 +6,15 @@ import { BindingError, type BoundProfile } from "./bindings";
 import type { CompanySource } from "./installations";
 import { locateProfile } from "./profile-dispatch";
 import { changeKnowledge } from "./delivery";
-import type { Database } from "@novogent/db";
-import { auditEntry } from "@novogent/db/schema/company";
-import { HermesApiError, NoSuchBot, skills, skillWriting, type HermesHub } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { HermesApiError, NoSuchBot, skills, skillWriting, type HermesHub } from "@helpovi/hermes";
 import { and, desc, eq, like, or } from "drizzle-orm";
 
 import type { SkillChange } from "../schemas/abilities";
 import { EntryNotFound, latestOf, NotUndoable } from "./audit";
 import { botIdOf, profileName } from "./identity";
-import { entryMoment, recordChange, type Actor } from "@novogent/db/audit";
+import { entryMoment, recordChange, type Actor } from "@helpovi/db/audit";
 import {
   SKILL,
   skillKind,
@@ -25,7 +25,7 @@ import {
   skillTextSchema,
 } from "./skill-records";
 
-// What people and Bots change in skills through Novogent. Hermes keeps the files and its own ledger
+// What people and Bots change in skills through Helpovi. Hermes keeps the files and its own ledger
 // of what a Bot learned; a text written over HTTP gets no ledger entry, so the company's change log
 // keeps every change with the texts before and after it, which its undo puts back.
 
@@ -152,7 +152,7 @@ const BY = { agent: "bot", curator: "review", user: "person" } as const;
 
 /**
  * The newest changes to the skills a Bot has: what it and its background review learned, from
- * Hermes's ledger, and what was written through Novogent, its own skills' and the company's.
+ * Hermes's ledger, and what was written through Helpovi, its own skills' and the company's.
  * `company` says whether the caller may undo the company's.
  */
 export async function recentSkillChanges(
@@ -183,7 +183,7 @@ export async function recentSkillChanges(
   const present = new Set(list.skills.map((item) => item.name));
   const learned = ledger.changes.map((row) => ({ ...row, at: new Date(row.at) }));
   const latest = await latestOf(db, written);
-  // A removal Novogent made stands in Hermes's ledger too, and so does its undo.
+  // A removal Helpovi made stands in Hermes's ledger too, and so does its undo.
   const ledgered = new Set(
     written.flatMap(({ before }) => {
       const back = skillTextSchema.safeParse(before).data?.back;

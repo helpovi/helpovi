@@ -1,5 +1,5 @@
-import { channelOwner } from "@novogent/db/schema/routines";
-import { botMailbox } from "@novogent/db/schema/mail";
+import { channelOwner } from "@helpovi/db/schema/routines";
+import { botMailbox } from "@helpovi/db/schema/mail";
 import { eq } from "drizzle-orm";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";

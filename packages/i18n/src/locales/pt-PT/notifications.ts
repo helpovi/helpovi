@@ -153,24 +153,24 @@ export const notifications: Translated = {
     title: "Notificações",
     toggle: "Notificações",
     about:
-      "O Novogent avisa-te quando um Bot termina, precisa de ti ou traz novidades de uma rotina, mesmo com a app fechada.",
+      "O Helpovi avisa-te quando um Bot termina, precisa de ti ou traz novidades de uma rotina, mesmo com a app fechada.",
     android:
       "Para as receberes na hora, define a utilização da bateria do browser como Sem restrições nas definições do Android.",
     blocked:
-      "As notificações do Novogent estão bloqueadas. Permite-as nas definições do browser para este site e depois ativa esta opção.",
+      "As notificações do Helpovi estão bloqueadas. Permite-as nas definições do browser para este site e depois ativa esta opção.",
     insecure:
-      "As notificações precisam de um endereço seguro. Abre o Novogent no endereço https para as ativares.",
+      "As notificações precisam de um endereço seguro. Abre o Helpovi no endereço https para as ativares.",
     desktop:
       "Enquanto estiver aberta, é a app para computador que mostra as notificações, de acordo com o que escolheres aqui.",
-    unsupported: "Este browser não consegue receber notificações do Novogent.",
-    homeScreenPhone: "Para as receberes neste iPhone, adiciona o Novogent ao ecrã principal.",
-    homeScreenPad: "Para as receberes neste iPad, adiciona o Novogent ao ecrã principal.",
+    unsupported: "Este browser não consegue receber notificações do Helpovi.",
+    homeScreenPhone: "Para as receberes neste iPhone, adiciona o Helpovi ao ecrã principal.",
+    homeScreenPad: "Para as receberes neste iPad, adiciona o Helpovi ao ecrã principal.",
     homeScreenSteps:
-      "Toca em Partilhar e depois em Adicionar ao ecrã principal. Abre o Novogent a partir do ecrã principal e ativa aqui as notificações.",
+      "Toca em Partilhar e depois em Adicionar ao ecrã principal. Abre o Helpovi a partir do ecrã principal e ativa aqui as notificações.",
     noPush:
       "Este browser não conseguiu ativar as notificações. Se estás numa janela privada, experimenta uma normal.",
     unreachable:
-      "Não foi possível ativá-las porque o Novogent não responde. Verifica a ligação e tenta novamente.",
+      "Não foi possível ativá-las porque o Helpovi não responde. Verifica a ligação e tenta novamente.",
     loadError: "Não foi possível carregar as tuas definições de notificações.",
     test: "Enviar notificação de teste",
     testNote: "Para este dispositivo, para veres se chegam.",
@@ -229,9 +229,9 @@ export const notifications: Translated = {
       title: "Chamadas",
       toggle: "Permitir que os Bots me liguem",
       off: "Nenhum Bot te liga aqui.",
-      on: "As chamadas tocam onde o Novogent estiver aberto, mas nunca no horário silencioso.",
+      on: "As chamadas tocam onde o Helpovi estiver aberto, mas nunca no horário silencioso.",
       onOwnQuiet:
-        "As chamadas tocam onde o Novogent estiver aberto. No horário silencioso, só por algo importante.",
+        "As chamadas tocam onde o Helpovi estiver aberto. No horário silencioso, só por algo importante.",
       asked: "Quando eu pedir uma chamada",
       askedNote: "Por exemplo, “liga-me quando acabares”.",
       notAskedBots: "Bots que já não te ligam a pedido",

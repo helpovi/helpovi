@@ -179,9 +179,9 @@ export const mail: Translated = {
     files: "Kartu: {{files}}",
   },
   letter: {
-    answer: "Į tai {{name}} atsakė „Novogent“. Visas pokalbis: {{url}}",
-    confirmSubject: "Patvirtinkite savo el. pašto adresą „Novogent“",
+    answer: "Į tai {{name}} atsakė „Helpovi“. Visas pokalbis: {{url}}",
+    confirmSubject: "Patvirtinkite savo el. pašto adresą „Helpovi“",
     confirm:
-      "Sveiki,\n\nPatvirtinę adresą {{address}} galėsite iš jo persiųsti laiškus Botui {{name}} ir atsakymą gauti čia.\n\nAtidarykite šią nuorodą prisijungę prie savo „Novogent“ paskyros. Ji galioja parą:\n{{url}}\n\nJei nežinote, apie ką kalbama, nieko nedarykite.",
+      "Sveiki,\n\nPatvirtinę adresą {{address}} galėsite iš jo persiųsti laiškus Botui {{name}} ir atsakymą gauti čia.\n\nAtidarykite šią nuorodą prisijungę prie savo „Helpovi“ paskyros. Ji galioja parą:\n{{url}}\n\nJei nežinote, apie ką kalbama, nieko nedarykite.",
   },
 };

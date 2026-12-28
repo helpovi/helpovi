@@ -1,6 +1,6 @@
-import { readFileRef } from "@novogent/api/schemas/file-ref";
-import { chatImageCopies, chatImageKey } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import { readFileRef } from "@helpovi/api/schemas/file-ref";
+import { chatImageCopies, chatImageKey } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useQuery } from "@tanstack/react-query";
 import { ImageOff } from "lucide-react";

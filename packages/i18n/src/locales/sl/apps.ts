@@ -93,9 +93,9 @@ export const apps: Translated = {
     preview: "Vaša fotografija",
     limit: "Posnetek lahko traja največ 10 minut.",
     refused:
-      "Novogent v tej napravi nima dovoljenja. Dovolite dostop v nastavitvah brskalnika ali naprave in poskusite znova.",
-    missing: "V tej napravi ni ustrezne kamere ali mikrofona za Novogent.",
-    insecure: "Deluje samo, če je Novogent odprt na naslovu https.",
+      "Helpovi v tej napravi nima dovoljenja. Dovolite dostop v nastavitvah brskalnika ali naprave in poskusite znova.",
+    missing: "V tej napravi ni ustrezne kamere ali mikrofona za Helpovi.",
+    insecure: "Deluje samo, če je Helpovi odprt na naslovu https.",
     failed: "Zagon ni uspel. Morda napravo uporablja druga aplikacija.",
     retry: "Poskusi znova",
   },

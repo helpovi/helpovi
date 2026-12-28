@@ -7,7 +7,7 @@ export const localModels: Translated = {
   loadError:
     "Yanzu ba za a iya haɗuwa da Hermes ba. Ku tabbatar yana aiki, sannan ku sake gwadawa.",
   unsupported: "Wannan sigar Hermes ba ta iya gudanar da models a wannan kwamfutar.",
-  readOnly: "Wanda ya kafa Novogent ne kaɗai zai iya canza waɗannan models.",
+  readOnly: "Wanda ya kafa Helpovi ne kaɗai zai iya canza waɗannan models.",
   empty: "Hermes ba shi da model ɗin da ya dace da wannan kwamfutar.",
   machine: "Wannan kwamfutar",
   graphics: "GPU",

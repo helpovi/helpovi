@@ -1,4 +1,4 @@
-import type { BotFaceState } from "@novogent/tokens";
+import type { BotFaceState } from "@helpovi/tokens";
 
 import type { AvatarExpression } from "../expressions.ts";
 import type { AvatarLook } from "../look.ts";

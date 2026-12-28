@@ -1,14 +1,14 @@
-import type { RosterWork } from "@novogent/api/schemas/roster";
-import type { RosterFace, RosterRow } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import type { RosterWork } from "@helpovi/api/schemas/roster";
+import type { RosterFace, RosterRow } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import {
   Popover,
   PopoverClose,
   PopoverContent,
   PopoverTitle,
   PopoverTrigger,
-} from "@novogent/ui/components/popover";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/ui/components/popover";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import {
   AlarmClock,

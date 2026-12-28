@@ -57,11 +57,11 @@ export const voice: Translated = {
   listenTo: "Éist leis an mBot {{name}}",
   problems: {
     micDenied:
-      "Ní féidir le Novogent an micreafón a úsáid. Ceadaigh é don suíomh seo i socruithe an bhrabhsálaí agus bain triail eile as.",
+      "Ní féidir le Helpovi an micreafón a úsáid. Ceadaigh é don suíomh seo i socruithe an bhrabhsálaí agus bain triail eile as.",
     micMissing: "Níor aimsíodh micreafón. Ceangail ceann agus bain triail eile as.",
     micBusy: "Tá aip eile ag úsáid an mhicreafóin. Dún í agus bain triail eile as.",
     micInsecure:
-      "Ní thugann brabhsálaithe an micreafón ach do leathanaigh shlána. Oscail Novogent le https agus bain triail eile as.",
+      "Ní thugann brabhsálaithe an micreafón ach do leathanaigh shlána. Oscail Helpovi le https agus bain triail eile as.",
     micFailed: "Níorbh fhéidir an micreafón a thosú. Bain triail eile as.",
     notSetUp: "Níl an deachtú socraithe fós. Is féidir leat scríobh mar is gnách.",
     nothingHeard: "Níor chualathas aon rud. Bain triail eile as, beagán níos gaire don mhicreafón.",
@@ -141,9 +141,9 @@ export const voice: Translated = {
     useKeyAll: "Úsáid do gach Bot",
     checking: "Á seiceáil…",
     keyPrivacy:
-      "Sábhálann Hermes an eochair seo don Bhot {{name}} amháin. Ní thaispeánfaidh Novogent arís í.",
+      "Sábhálann Hermes an eochair seo don Bhot {{name}} amháin. Ní thaispeánfaidh Helpovi arís í.",
     keyPrivacyAll:
-      "Sábhálann Hermes an eochair seo do gach Bot ar gach ríomhaire. Ní thaispeánfaidh Novogent arís í.",
+      "Sábhálann Hermes an eochair seo do gach Bot ar gach ríomhaire. Ní thaispeánfaidh Helpovi arís í.",
     keyRejected: "Níor oibrigh an eochair sin. Seiceáil í agus greamaigh arís í.",
     keyNeeded: "Greamaigh eochair don ghuth seo ar dtús.",
     failed: "Níorbh fhéidir an guth a athrú. Bain triail eile as.",
@@ -153,7 +153,7 @@ export const voice: Translated = {
     saved: "Sábháladh an guth: {{name}} · {{voice}}",
     savedAll: "Sábháladh an guth do gach Bot · {{voice}}",
     hello: "Haigh, is mise {{name}}. Seo é mo ghuth.",
-    member: "Is é an duine a shuiteáil Novogent a roghnaíonn an guth.",
+    member: "Is é an duine a shuiteáil Helpovi a roghnaíonn an guth.",
     loadError:
       "Ní féidir na socruithe gutha a léamh. Féach an bhfuil Hermes ag rith agus bain triail eile as.",
   },

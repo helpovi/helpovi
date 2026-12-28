@@ -1,5 +1,5 @@
-import { entryOfRow, type TimelineEntry } from "@novogent/core";
-import { useRowTarget } from "@novogent/core/queries";
+import { entryOfRow, type TimelineEntry } from "@helpovi/core";
+import { useRowTarget } from "@helpovi/core/queries";
 import { useCallback, useEffect, useRef, type RefObject } from "react";
 
 /** Entries drawn above a message brought into view, so it reads with what led to it. */

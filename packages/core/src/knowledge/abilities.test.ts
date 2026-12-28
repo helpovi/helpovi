@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Skill, ToolFamily, ToolService } from "@novogent/api/schemas/abilities";
+import type { Skill, ToolFamily, ToolService } from "@helpovi/api/schemas/abilities";
 
 import {
   countOn,
@@ -41,7 +41,7 @@ const skill = (name: string, origin: Skill["origin"], extra: Partial<Skill> = {}
   ...extra,
 });
 
-test("known toolsets get Novogent's words in their group; unknown ones go under outside services", () => {
+test("known toolsets get Helpovi's words in their group; unknown ones go under outside services", () => {
   assert.equal(toolFamilyKey("code_execution"), "code_execution");
   assert.equal(toolFamilyKey("mcp-github"), null);
   assert.equal(toolFamilyKey("toString"), null, "only the table's own keys count");

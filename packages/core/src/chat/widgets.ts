@@ -1,5 +1,5 @@
-import { COMPANY_BOT_ID } from "@novogent/api/schemas/bot-id";
-import { GOAL_ID_PATTERN } from "@novogent/api/schemas/goal-id";
+import { COMPANY_BOT_ID } from "@helpovi/api/schemas/bot-id";
+import { GOAL_ID_PATTERN } from "@helpovi/api/schemas/goal-id";
 
 import { type CalendarEvent, eventText, readEvent } from "./calendar-event.ts";
 

@@ -83,7 +83,7 @@ export const abilities: Translated = {
     installFailed: "Installazione non riuscita. Riprova.",
     blocked: "Hermes ha trovato qualcosa di pericoloso, quindi non si può installare.",
     ownerOnly:
-      "Può installare competenze solo chi ha installato Novogent, perché aggiungono file scritti da altri.",
+      "Può installare competenze solo chi ha installato Helpovi, perché aggiungono file scritti da altri.",
     trust: {
       builtin: "Inclusa in Hermes",
       trusted: "Da una fonte attendibile",
@@ -108,7 +108,7 @@ export const abilities: Translated = {
       "Non ci sono ancora plugin. Quelli del catalogo di Hermes danno a {{name}} nuovi strumenti.",
     open: "Trova plugin",
     ownerOnly:
-      "Può attivare o disattivare i plugin solo chi ha installato Novogent, perché eseguono il proprio codice sul server.",
+      "Può attivare o disattivare i plugin solo chi ha installato Helpovi, perché eseguono il proprio codice sul server.",
     changeFailed: "Impossibile modificare {{plugin}}. Riprova.",
     removed: "Tolto dal catalogo di Hermes dopo l’installazione",
     fromGit: "Installato dal suo indirizzo, non dal catalogo",
@@ -180,7 +180,7 @@ export const abilities: Translated = {
         "Installazione non riuscita. Forse Hermes ha rifiutato il plugin dopo il controllo, o il download non è andato a buon fine.",
       tooNew: "Richiede una versione di Hermes più recente di quella su questo server.",
       ownerOnly:
-        "Può installare plugin solo chi ha installato Novogent, perché eseguono codice scritto da altri.",
+        "Può installare plugin solo chi ha installato Helpovi, perché eseguono codice scritto da altri.",
       tier: {
         official: "Creato da Hermes",
         verified: "Controllato da Hermes",
@@ -244,7 +244,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Il testo è unico per tutti i Bot che la usano, quindi può modificarlo solo un proprietario dello spazio di lavoro. Puoi comunque attivarla o disattivarla per i tuoi Bot.",
     ownerOnly:
-      "Può attivarla per altri Bot solo chi ha installato Novogent, perché è stata scritta da altri.",
+      "Può attivarla per altri Bot solo chi ha installato Helpovi, perché è stata scritta da altri.",
   },
   skill: {
     content: "Cosa dice",
@@ -282,7 +282,7 @@ export const abilities: Translated = {
     setUp: "Configura",
     setUpInModels: "Configura in Modelli",
     ownerOnly:
-      "Può attivarlo solo chi ha installato Novogent, perché installa un programma sul server.",
+      "Può attivarlo solo chi ha installato Helpovi, perché installa un programma sul server.",
     settingUp: "{{name}} sta preparando {{tool}}. Può richiedere qualche minuto.",
     changeFailed: "Impossibile modificare {{tool}}. Riprova.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -301,8 +301,8 @@ export const abilities: Translated = {
     loadFailed: "Impossibile caricare i servizi al momento.",
     none: "Non ci sono servizi da scegliere per questo strumento.",
     onlyElsewhere:
-      "Tutti i servizi disponibili richiedono un accesso che Novogent non può fare qui: {{services}}.",
-    elsewhere: "Disponibili anche, ma con un accesso che Novogent non può fare qui: {{services}}.",
+      "Tutti i servizi disponibili richiedono un accesso che Helpovi non può fare qui: {{services}}.",
+    elsewhere: "Disponibili anche, ma con un accesso che Helpovi non può fare qui: {{services}}.",
     state: {
       ready: "Pronto all’uso.",
       values: "Servono le sue chiavi.",
@@ -317,7 +317,7 @@ export const abilities: Translated = {
     save: "Salva",
     saving: "Salvataggio…",
     ownerOnly:
-      "Può collegare un servizio solo chi ha installato Novogent, perché l’uso delle chiavi può avere un costo.",
+      "Può collegare un servizio solo chi ha installato Helpovi, perché l’uso delle chiavi può avere un costo.",
     refused: "Hermes non ha accettato uno dei valori. Controllalo e riprova.",
     failed: "Configurazione non riuscita. Riprova.",
     stillNeeds: "A {{service}} mancano ancora le chiavi.",

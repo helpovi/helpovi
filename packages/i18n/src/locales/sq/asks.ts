@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Ruan një server modelesh për të gjithë Botët",
       },
       backups: {
-        restore: "Zëvendëson gjithçka në këtë Novogent me një kopje rezervë dhe e rinis",
+        restore: "Zëvendëson gjithçka në këtë Helpovi me një kopje rezervë dhe e rinis",
         setS3: "Cakton hapësirën ku ngarkohen kopjet rezervë",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Shkyç një menaxher fjalëkalimesh",
       },
       remoteAccess: {
-        change: "Ndryshon mënyrën si hapet Novogent nga jashtë",
+        change: "Ndryshon mënyrën si hapet Helpovi nga jashtë",
       },
       routines: {
         saveHook: "Cakton webhookun e një rutine dhe sekretin e tij",

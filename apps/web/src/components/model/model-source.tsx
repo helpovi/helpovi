@@ -1,5 +1,5 @@
-import { useModelSourceLine } from "@novogent/core/queries";
-import { cn } from "@novogent/ui/lib/utils";
+import { useModelSourceLine } from "@helpovi/core/queries";
+import { cn } from "@helpovi/ui/lib/utils";
 
 const LINE = "mt-1.5 max-w-80 text-footnote text-pretty text-ink-2";
 

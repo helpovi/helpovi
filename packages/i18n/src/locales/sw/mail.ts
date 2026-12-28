@@ -173,9 +173,9 @@ export const mail: Translated = {
     files: "Pamoja nayo: {{files}}",
   },
   letter: {
-    answer: "{{name}} amejibu hii kwenye Novogent. Mazungumzo yote: {{url}}",
-    confirmSubject: "Thibitisha anwani yako ya barua pepe kwa Novogent",
+    answer: "{{name}} amejibu hii kwenye Helpovi. Mazungumzo yote: {{url}}",
+    confirmSubject: "Thibitisha anwani yako ya barua pepe kwa Helpovi",
     confirm:
-      "Hujambo,\n\nukithibitisha {{address}}, unaweza kumtumia {{name}} barua pepe kutoka anwani hiyo na kupata jibu hapa.\n\nFungua kiungo hiki ukiwa umeingia kwenye akaunti yako mwenyewe ya Novogent. Kinafanya kazi kwa siku moja:\n{{url}}\n\nKama hujui hii inahusu nini, usifanye chochote.",
+      "Hujambo,\n\nukithibitisha {{address}}, unaweza kumtumia {{name}} barua pepe kutoka anwani hiyo na kupata jibu hapa.\n\nFungua kiungo hiki ukiwa umeingia kwenye akaunti yako mwenyewe ya Helpovi. Kinafanya kazi kwa siku moja:\n{{url}}\n\nKama hujui hii inahusu nini, usifanye chochote.",
   },
 };

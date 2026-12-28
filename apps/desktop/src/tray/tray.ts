@@ -10,9 +10,9 @@ import {
   MARK_PATHS,
   stillFace,
   type StillEyes,
-} from "@novogent/avatar";
-import { directionOf } from "@novogent/i18n/languages";
-import { botHue } from "@novogent/tokens";
+} from "@helpovi/avatar";
+import { directionOf } from "@helpovi/i18n/languages";
+import { botHue } from "@helpovi/tokens";
 
 import { element, keepingFocus, make } from "../shared/page.ts";
 import { workspaceTile } from "../shared/tile.ts";
@@ -28,7 +28,7 @@ interface TrayBridge {
 
 declare global {
   interface Window {
-    novogentTray?: TrayBridge;
+    helpoviTray?: TrayBridge;
   }
 }
 
@@ -264,4 +264,4 @@ async function start(bridge: TrayBridge): Promise<void> {
   await refresh();
 }
 
-if (window.novogentTray) void start(window.novogentTray);
+if (window.helpoviTray) void start(window.helpoviTray);

@@ -7,16 +7,16 @@ import {
   useOpenedTopic,
   useRoster,
   useRosterLayout,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   type GiveStart,
   type Naming,
   useCompanyLive,
   useCompanyZone,
   useWaitingRequests,
-} from "@novogent/core/queries";
-import { type Language, useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
+} from "@helpovi/core/queries";
+import { type Language, useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
 import { useGlobalSearchParams, usePathname } from "expo-router";
 import { type ReactNode, useCallback, useMemo, useState } from "react";
 import { View } from "react-native";

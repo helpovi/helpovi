@@ -31,7 +31,7 @@ export const files: Translated = {
   missing: "Fódà yìí kò sí níbí mọ́.",
   notGiven:
     "Olùdarí kan, tàbí ẹni tí olùdarí gbà láàyè láti lò ó, nìkan ló lè ṣí fódà iṣẹ́. Ohun tí Bot bá ṣe fún ọ wà nínú ìtàkùrọ̀sọ rẹ pẹ̀lú rẹ̀.",
-  noFolder: "Novogent yìí kò ní fódà iṣẹ́, nítorí náà kò sí fáìlì láti fi hàn.",
+  noFolder: "Helpovi yìí kò ní fódà iṣẹ́, nítorí náà kò sí fáìlì láti fi hàn.",
   folder: "Fódà",
   changed: "Ó yí padà {{when}}",
   items_other: "Nǹkan {{count, number}}",
@@ -261,7 +261,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF àti sláìdì",
     intro:
-      "Nígbà náà Novogent máa ń fi sláìdì hàn nínú áàpù, á sì máa fi ìjábọ̀ pamọ́ bíi fáìlì Word àti PDF, àwọn Bot á sì máa wo ìwé wọn kí wọ́n tó fi lé ẹnikẹ́ni lọ́wọ́.",
+      "Nígbà náà Helpovi máa ń fi sláìdì hàn nínú áàpù, á sì máa fi ìjábọ̀ pamọ́ bíi fáìlì Word àti PDF, àwọn Bot á sì máa wo ìwé wọn kí wọ́n tó fi lé ẹnikẹ́ni lọ́wọ́.",
     open: "Ṣètò",
     size: "Èyí máa gba nǹkan bíi {{size}} sílẹ̀ sórí sáfà, ó sì nílò àyè dísìkì 3 GB níbẹ̀. Ọ̀fẹ́ ni.",
     small: "Èyí máa gba àwọn áàpù kéékèèké mélòó kan sílẹ̀ sórí sáfà. Ọ̀fẹ́ ni.",
@@ -284,10 +284,10 @@ export const files: Translated = {
       try: "Ó wà níbẹ̀, àmọ́ ìdánwò kan kò mú ìwé kankan jáde.",
     },
     byBot:
-      "Sláìdì àti fáìlì PDF nílò LibreOffice, áàpù ọ̀fẹ́ tí Novogent kò lè gbé wá sórí sáfà yìí fúnra rẹ̀. {{main}} lè wo ọ̀rọ̀ náà.",
+      "Sláìdì àti fáìlì PDF nílò LibreOffice, áàpù ọ̀fẹ́ tí Helpovi kò lè gbé wá sórí sáfà yìí fúnra rẹ̀. {{main}} lè wo ọ̀rọ̀ náà.",
     ask: "Sọ fún {{main}}",
     draft:
-      "Fi LibreOffice sórí sáfà yìí, kí Novogent lè máa fi sláìdì hàn, kó sì máa fi fáìlì PDF pamọ́. Orúkọ ètò rẹ̀ ni soffice.",
+      "Fi LibreOffice sórí sáfà yìí, kí Helpovi lè máa fi sláìdì hàn, kó sì máa fi fáìlì PDF pamọ́. Orúkọ ètò rẹ̀ ni soffice.",
   },
   archive: {
     counting: "Ń ka iye fáìlì…",
@@ -311,7 +311,7 @@ export const files: Translated = {
       outside: "{{name}} fẹ́ kọ nǹkan sí ibi tí kì í ṣe fódà tirẹ̀, nítorí náà kò tú sílẹ̀.",
       locked:
         "Ọ̀rọ̀ aṣínà ló ti {{name}} pa. Tú u sílẹ̀ lórí kọ̀ǹpútà rẹ, kí o sì gbé àwọn fáìlì náà sókè.",
-      broken: "{{name}} ti bàjẹ́ tàbí kì í ṣe zip tí Novogent lè kà. Kò sí ohun tó wọ ìpamọ́.",
+      broken: "{{name}} ti bàjẹ́ tàbí kì í ṣe zip tí Helpovi lè kà. Kò sí ohun tó wọ ìpamọ́.",
       failed: "{{name}} kò ṣeé tú sílẹ̀. Kò sí ohun tó wọ ìpamọ́.",
     },
   },
@@ -432,8 +432,8 @@ export const files: Translated = {
     back: "{{name}} padà sí ẹ̀yà {{when}}",
     backUnnamed: "Ó padà sí ẹ̀yà {{when}}",
     tooLarge: "ó tóbi jù láti tọ́jú, nítorí náà inú àtòjọ nìkan ló wà",
-    onlyListed: "Fáìlì yìí jẹ́ {{size}}, ó tóbi jù kí Novogent tó tọ́jú ẹ̀dà rẹ̀.",
-    note: "Novogent ń tọ́jú ẹ̀yà {{max}} tó kẹ́yìn fún ọjọ́ {{days}}, kódà lẹ́yìn tí fáìlì náà fúnra rẹ̀ bá ti parẹ́, ẹ̀dà ìpamọ́ sì ń ní wọn nínú. Àwọn èèyàn inú ìtàkùrọ̀sọ yìí nìkan ló lè ṣí wọn.",
+    onlyListed: "Fáìlì yìí jẹ́ {{size}}, ó tóbi jù kí Helpovi tó tọ́jú ẹ̀dà rẹ̀.",
+    note: "Helpovi ń tọ́jú ẹ̀yà {{max}} tó kẹ́yìn fún ọjọ́ {{days}}, kódà lẹ́yìn tí fáìlì náà fúnra rẹ̀ bá ti parẹ́, ẹ̀dà ìpamọ́ sì ń ní wọn nínú. Àwọn èèyàn inú ìtàkùrọ̀sọ yìí nìkan ló lè ṣí wọn.",
     others: "Ó tún fi ìwọ̀nyí lé ọ lọ́wọ́",
     othersNote: "Fáìlì tí orúkọ wọn fẹ́rẹ̀ẹ́ jẹ́ ọ̀kan náà, tí Bot fi pamọ́ sí ibòmíràn.",
     use: "Lo ẹ̀yà yìí",
@@ -443,11 +443,11 @@ export const files: Translated = {
     forget: "Pa àwọn ẹ̀yà rẹ́",
     forgotten: "Àwọn ẹ̀yà náà ti parẹ́.",
     forgetFailed: "Àwọn ẹ̀yà náà kò ṣeé pa rẹ́.",
-    missing: "Novogent kò tọ́jú ẹ̀yà fáìlì yìí mọ́, tàbí o kò lè ṣí ìtàkùrọ̀sọ rẹ̀.",
+    missing: "Helpovi kò tọ́jú ẹ̀yà fáìlì yìí mọ́, tàbí o kò lè ṣí ìtàkùrọ̀sọ rẹ̀.",
     loadError: "Àwọn ẹ̀yà fáìlì yìí kò ṣeé kà.",
     confirm: {
       title: "Ṣé o fẹ́ pa àwọn ẹ̀yà {{name}} rẹ́?",
-      text: "Gbogbo ẹ̀yà tí Novogent tọ́jú máa parẹ́ pátápátá. Fáìlì náà fúnra rẹ̀ máa wà níbi tí Bot fi pamọ́ sí. Ẹ̀dà ìpamọ́ tí o ṣe tẹ́lẹ̀ ṣì ní àwọn ẹ̀yà náà.",
+      text: "Gbogbo ẹ̀yà tí Helpovi tọ́jú máa parẹ́ pátápátá. Fáìlì náà fúnra rẹ̀ máa wà níbi tí Bot fi pamọ́ sí. Ẹ̀dà ìpamọ́ tí o ṣe tẹ́lẹ̀ ṣì ní àwọn ẹ̀yà náà.",
       cancel: "Fi wọ́n sílẹ̀",
       confirm: "Pa àwọn ẹ̀yà rẹ́",
     },
@@ -461,7 +461,7 @@ export const files: Translated = {
     },
     space: {
       title: "Àyè fún ẹ̀yà fáìlì",
-      note: "Novogent ń tọ́jú ẹ̀yà fáìlì tí àwọn Bot fi lé èèyàn lọ́wọ́. Ohun tó ti gbà báyìí: {{used}}. Tó bá kún, èyí tó pẹ́ jù ló máa kọ́kọ́ lọ.",
+      note: "Helpovi ń tọ́jú ẹ̀yà fáìlì tí àwọn Bot fi lé èèyàn lọ́wọ́. Ohun tó ti gbà báyìí: {{used}}. Tó bá kún, èyí tó pẹ́ jù ló máa kọ́kọ́ lọ.",
       nothing: "kò sí",
       failed: "Àyè náà kò ṣeé yí padà.",
     },

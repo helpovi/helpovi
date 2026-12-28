@@ -1,6 +1,6 @@
 """Whether a Bot stopped at the announcement of its next step, as a small model reads its last words.
 
-Hermes's own stall guard (`agent/turn_final_response.py`) knows a few English endings. The Novogent
+Hermes's own stall guard (`agent/turn_final_response.py`) knows a few English endings. The Helpovi
 server asks here instead, for any language and only when the text is short or steps of the Bot's plan
 are open (packages/api/src/carry-on/). It rules out itself what still runs or waits.
 """
@@ -35,7 +35,7 @@ INSTRUCTION = (
 
 def _load_claims():
     # Hermes loads each route file by its path, so a neighbour is loaded the same way.
-    spec = importlib.util.spec_from_file_location("novogent_plugin_claims_terms", Path(__file__).with_name("claims_routes.py"))
+    spec = importlib.util.spec_from_file_location("helpovi_plugin_claims_terms", Path(__file__).with_name("claims_routes.py"))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

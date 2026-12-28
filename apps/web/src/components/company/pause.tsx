@@ -1,6 +1,6 @@
-import { usePause, usePauseNotice } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
+import { usePause, usePauseNotice } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
 import { CirclePause } from "lucide-react";
 import type { ReactNode } from "react";
 

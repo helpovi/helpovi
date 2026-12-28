@@ -1,5 +1,5 @@
 # Somebody who is no owner and may only write to one Bot: no page offers what the server refuses.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -42,7 +42,7 @@ appId: com.novogent.bot
     id: "bar-routines"
 
 # The files are those the person was handed.
-- openLink: novogent://files
+- openLink: helpovi://files
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -58,7 +58,7 @@ appId: com.novogent.bot
     env:
       DO: publish
       TEXT: closed
-- openLink: novogent://apps/phone-tool
+- openLink: helpovi://apps/phone-tool
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -75,7 +75,7 @@ appId: com.novogent.bot
     file: elsewhere.js
     env:
       DO: room
-- openLink: novogent://groups/${output.room}
+- openLink: helpovi://groups/${output.room}
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -89,7 +89,7 @@ appId: com.novogent.bot
       DO: raise
       BOT: ada
       TEXT: Owner only plan
-- openLink: novogent://company/decisions/${output.decision}
+- openLink: helpovi://company/decisions/${output.decision}
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -103,7 +103,7 @@ appId: com.novogent.bot
       DO: decide
       TEXT: Owner only plan
 
-- openLink: novogent://bots/new
+- openLink: helpovi://bots/new
 - extendedWaitUntil:
     visible:
       id: "not-given"
@@ -111,7 +111,7 @@ appId: com.novogent.bot
 - takeScreenshot: member-new-bot
 
 # Settings list what is theirs: the server's health for everybody, its care for an owner.
-- openLink: novogent://settings
+- openLink: helpovi://settings
 - extendedWaitUntil:
     visible:
       id: "settings-security"
@@ -119,31 +119,31 @@ appId: com.novogent.bot
 - assertNotVisible:
     id: "settings-remote-access|settings-backups"
 - takeScreenshot: member-settings
-- openLink: novogent://settings/backups
+- openLink: helpovi://settings/backups
 - extendedWaitUntil:
     visible:
       text: "Only an owner can open this.*|Bunu yalnızca bir sahip açabilir.*"
     timeout: 20000
-- openLink: novogent://settings/logs
+- openLink: helpovi://settings/logs
 - extendedWaitUntil:
     visible:
       text: "Only an owner can open this.*|Bunu yalnızca bir sahip açabilir.*"
     timeout: 20000
-- openLink: novogent://settings/remote-access
+- openLink: helpovi://settings/remote-access
 - extendedWaitUntil:
     visible:
       text: "Only an owner can open this.*|Bunu yalnızca bir sahip açabilir.*"
     timeout: 20000
-- openLink: novogent://settings/server
+- openLink: helpovi://settings/server
 - extendedWaitUntil:
     visible:
       id: "server-hermes"
     timeout: 20000
 - assertNotVisible:
-    id: "novogent-update"
+    id: "helpovi-update"
 - takeScreenshot: member-server
 
-- openLink: novogent://settings/transfer
+- openLink: helpovi://settings/transfer
 - extendedWaitUntil:
     visible:
       text: "Only an owner takes.*|Ayarları ve Bot.*"
@@ -151,7 +151,7 @@ appId: com.novogent.bot
 - assertNotVisible:
     id: "export-settings"
 
-- openLink: novogent://company/budget
+- openLink: helpovi://company/budget
 - waitForAnimationToEnd
 - assertNotVisible:
     id: "pause-all"

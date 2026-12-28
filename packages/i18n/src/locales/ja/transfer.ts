@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "ワークスペースの移行",
-  intro: "設定とボットを別のNovogentに持っていくか、別のNovogentから読み込みます。",
+  intro: "設定とボットを別のHelpoviに持っていくか、別のHelpoviから読み込みます。",
   settings: {
     title: "ワークスペースの設定",
     explain:
-      "運用ポリシー、目標とプロジェクト、各ボットの報告先と担当、予算を1つのファイルにまとめます。別のNovogentで読み込むと、そのオーナーによる変更として反映されます。変更は1件ずつ変更履歴に残り、元に戻せます。人、役割、履歴は含まれません。",
+      "運用ポリシー、目標とプロジェクト、各ボットの報告先と担当、予算を1つのファイルにまとめます。別のHelpoviで読み込むと、そのオーナーによる変更として反映されます。変更は1件ずつ変更履歴に残り、元に戻せます。人、役割、履歴は含まれません。",
     export: "設定を書き出す",
     exporting: "書き出し中…",
     exportFailed: "設定を書き出せませんでした。もう一度お試しください。",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "読み込み中…",
     ownerOnly:
       "このワークスペースの設定とボットを書き出したり読み込んだりできるのはオーナーだけです。",
-    notSettings: "Novogentの設定ファイルではありません。",
+    notSettings: "Helpoviの設定ファイルではありません。",
     tooLong: "ファイル内の運用ポリシーが長すぎて、ボットの指示に入りません。",
     unreachable:
       "現在ボットの情報を取得できないため、何も読み込みませんでした。少し待ってから、もう一度お試しください。",

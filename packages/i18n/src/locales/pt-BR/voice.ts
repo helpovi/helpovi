@@ -55,11 +55,11 @@ export const voice: Translated = {
   listenTo: "Ouvir {{name}}",
   problems: {
     micDenied:
-      "O Novogent não tem acesso ao microfone. Permita o uso neste site nas configurações do navegador e tente de novo.",
+      "O Helpovi não tem acesso ao microfone. Permita o uso neste site nas configurações do navegador e tente de novo.",
     micMissing: "Nenhum microfone encontrado. Conecte um e tente de novo.",
     micBusy: "Outro app está usando o microfone. Feche esse app e tente de novo.",
     micInsecure:
-      "Os navegadores só liberam o microfone em páginas seguras. Abra o Novogent por https e tente de novo.",
+      "Os navegadores só liberam o microfone em páginas seguras. Abra o Helpovi por https e tente de novo.",
     micFailed: "Não foi possível ligar o microfone. Tente de novo.",
     notSetUp: "A digitação por voz ainda não foi configurada. Enquanto isso, digite normalmente.",
     nothingHeard: "Não deu para ouvir nada. Tente de novo, um pouco mais perto do microfone.",
@@ -138,9 +138,9 @@ export const voice: Translated = {
     useKey: "Usar esta chave",
     useKeyAll: "Usar para todos os Bots",
     checking: "Verificando…",
-    keyPrivacy: "O Hermes salva esta chave só para {{name}}. Ela não aparece de novo no Novogent.",
+    keyPrivacy: "O Hermes salva esta chave só para {{name}}. Ela não aparece de novo no Helpovi.",
     keyPrivacyAll:
-      "O Hermes salva esta chave para todos os Bots, em todos os computadores. Ela não aparece de novo no Novogent.",
+      "O Hermes salva esta chave para todos os Bots, em todos os computadores. Ela não aparece de novo no Helpovi.",
     keyRejected: "Essa chave não funcionou. Confira e cole de novo.",
     keyNeeded: "Primeiro, cole uma chave para esta voz.",
     failed: "Não foi possível trocar a voz. Tente de novo.",
@@ -150,7 +150,7 @@ export const voice: Translated = {
     saved: "Voz salva para {{name}} · {{voice}}",
     savedAll: "Voz salva para todos os Bots · {{voice}}",
     hello: "Oi, meu nome é {{name}}. Esta é a minha voz.",
-    member: "Quem instalou o Novogent escolhe a voz.",
+    member: "Quem instalou o Helpovi escolhe a voz.",
     loadError:
       "Não é possível ler as configurações de voz. Confira se o Hermes está em execução e tente de novo.",
   },

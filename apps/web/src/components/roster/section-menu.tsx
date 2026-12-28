@@ -1,5 +1,5 @@
-import type { RosterBlock } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import type { RosterBlock } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { ArrowDown, ArrowUp, PencilLine, Trash2 } from "lucide-react";
 
 import type { DeferredPopupProps } from "@/components/deferred-popup";

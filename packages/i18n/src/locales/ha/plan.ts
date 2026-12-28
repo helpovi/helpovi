@@ -14,7 +14,7 @@ export const plan: Translated = {
     title: "Samfuran wurin aiki",
     intro:
       "Ku zaɓi wurin farawa. Bot {{bot}} zai daidaita shi da buƙatunku, ya nuna muku tsarin kafin a kafa komai.",
-    empty: "Babu samfuran wurin aiki a wannan Novogent.",
+    empty: "Babu samfuran wurin aiki a wannan Helpovi.",
     loadError: "An kasa loda samfuran. Ku tabbatar server na aiki, sannan ku sake gwadawa.",
     fits: "Waɗanda ya dace da su",
     use: "Kafa tare da {{bot}}",

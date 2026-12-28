@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "ڈیفالٹ بوٹ",
   },
   loadError: "ابھی ماڈلز لوڈ نہیں ہو پا رہے۔ دیکھ لیں کہ Hermes چل رہا ہے، پھر دوبارہ کوشش کریں۔",
-  readOnly: "ماڈلز اور سروسز صرف وہی شخص بدل سکتا ہے جس نے Novogent سیٹ اپ کیا۔",
+  readOnly: "ماڈلز اور سروسز صرف وہی شخص بدل سکتا ہے جس نے Helpovi سیٹ اپ کیا۔",
   defaultTitle: "ڈیفالٹ ماڈل",
   defaultNone: "ابھی کوئی نہیں",
   defaultFooter:
@@ -147,7 +147,7 @@ export const accounts: Translated = {
     credentialsTitle: "کلیدیں اور اکاؤنٹس",
     credentialsFooter:
       "Hermes ان کے ذریعے {{name}} استعمال کرتا ہے۔ ایک کی حد پوری ہو تو خود بخود اگلے پر چلا جاتا ہے۔",
-    credentialsNone: "یہ Novogent سے باہر سیٹ اپ کی گئی تھی، اس لیے وہیں سے سنبھالی جاتی ہے۔",
+    credentialsNone: "یہ Helpovi سے باہر سیٹ اپ کی گئی تھی، اس لیے وہیں سے سنبھالی جاتی ہے۔",
     account: "سائن ان کیا ہوا اکاؤنٹ",
     credentialState: {
       ok: "تیار",
@@ -209,7 +209,7 @@ export const accounts: Translated = {
   disconnectBody:
     "جب تک آپ اسے دوبارہ کنیکٹ نہ کریں، اس کمپیوٹر کے بوٹس اس کے ماڈلز استعمال نہیں کر سکیں گے۔",
   disconnectBodyCurrent:
-    "بوٹ {{bot}} ابھی یہی سروس استعمال کر رہا ہے۔ Novogent اسے آپ کی کنیکٹ کی ہوئی کسی دوسری سروس پر لے جائے گا۔",
+    "بوٹ {{bot}} ابھی یہی سروس استعمال کر رہا ہے۔ Helpovi اسے آپ کی کنیکٹ کی ہوئی کسی دوسری سروس پر لے جائے گا۔",
   disconnectFailed: "{{name}} کو ڈس کنیکٹ نہیں کیا جا سکا۔ دوبارہ کوشش کریں۔",
   disconnected: "{{name}} سروس ڈس کنیکٹ ہو گئی",
   pictures: "بوٹس کو تصویریں بنانے دیں",
@@ -280,7 +280,7 @@ export const accounts: Translated = {
     hide: "کلید چھپائیں",
     getAt: "کلید {{host}} سے لیں",
     privacy:
-      "کلید اس کمپیوٹر کے Hermes کو جاتی ہے جسے آپ سیٹ اپ کر رہے ہیں۔ Novogent اسے دوبارہ کبھی نہیں دکھاتا۔",
+      "کلید اس کمپیوٹر کے Hermes کو جاتی ہے جسے آپ سیٹ اپ کر رہے ہیں۔ Helpovi اسے دوبارہ کبھی نہیں دکھاتا۔",
     connect: "کنیکٹ کریں",
     checking: "کلید چیک ہو رہی ہے…",
     rejected: "یہ کلید نہیں چلی۔ اسے دیکھ کر دوبارہ کوشش کریں۔",

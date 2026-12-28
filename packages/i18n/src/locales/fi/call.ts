@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} ei enää soita sillä perusteella, että olisit pyytänyt puhelua. Voit sallia sen taas asetuksissa.",
     over: "Puhelu ehti jo päättyä.",
-    failed: "Valintasi ei mennyt perille Novogentiin. Yritä uudelleen.",
+    failed: "Valintasi ei mennyt perille Helpoviin. Yritä uudelleen.",
   },
   why: {
     question: "Tarvitsen vastauksesi, jotta voin jatkaa.",

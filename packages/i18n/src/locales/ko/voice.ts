@@ -53,11 +53,11 @@ export const voice: Translated = {
   listenTo: "{{name}} 듣기",
   problems: {
     micDenied:
-      "Novogent가 마이크를 쓸 수 없어요. 브라우저 설정에서 이 사이트의 마이크 사용을 허용하고 다시 시도해 주세요.",
+      "Helpovi가 마이크를 쓸 수 없어요. 브라우저 설정에서 이 사이트의 마이크 사용을 허용하고 다시 시도해 주세요.",
     micMissing: "마이크를 찾지 못했어요. 마이크를 연결하고 다시 시도해 주세요.",
     micBusy: "다른 앱이 마이크를 쓰고 있어요. 그 앱을 닫고 다시 시도해 주세요.",
     micInsecure:
-      "브라우저는 보안 페이지에서만 마이크를 허용해요. Novogent를 https 주소로 열고 다시 시도해 주세요.",
+      "브라우저는 보안 페이지에서만 마이크를 허용해요. Helpovi를 https 주소로 열고 다시 시도해 주세요.",
     micFailed: "마이크를 켜지 못했어요. 다시 시도해 주세요.",
     notSetUp: "음성 입력이 아직 설정되지 않았어요. 글로는 입력할 수 있어요.",
     nothingHeard: "아무 소리도 들리지 않았어요. 마이크에 조금 더 가까이서 다시 말해 주세요.",
@@ -133,9 +133,9 @@ export const voice: Translated = {
     useKey: "이 키 사용",
     useKeyAll: "모든 봇에 사용",
     checking: "확인 중…",
-    keyPrivacy: "Hermes가 {{name}} 봇에만 이 키를 저장해요. Novogent에서는 다시 볼 수 없어요.",
+    keyPrivacy: "Hermes가 {{name}} 봇에만 이 키를 저장해요. Helpovi에서는 다시 볼 수 없어요.",
     keyPrivacyAll:
-      "Hermes가 모든 컴퓨터의 모든 봇에 이 키를 저장해요. Novogent에서는 다시 볼 수 없어요.",
+      "Hermes가 모든 컴퓨터의 모든 봇에 이 키를 저장해요. Helpovi에서는 다시 볼 수 없어요.",
     keyRejected: "이 키로는 연결되지 않아요. 키를 확인하고 다시 붙여넣어 주세요.",
     keyNeeded: "먼저 이 음성에 쓸 키를 붙여넣으세요.",
     failed: "음성을 바꾸지 못했어요. 다시 시도해 주세요.",
@@ -144,7 +144,7 @@ export const voice: Translated = {
     saved: "{{name}} 봇의 음성을 저장했어요 · {{voice}}",
     savedAll: "모든 봇의 음성을 저장했어요 · {{voice}}",
     hello: "안녕하세요, {{name}}입니다. 제 목소리는 이래요.",
-    member: "음성은 Novogent를 설치한 사람이 골라요.",
+    member: "음성은 Helpovi를 설치한 사람이 골라요.",
     loadError: "음성 설정을 읽을 수 없어요. Hermes가 실행 중인지 확인하고 다시 시도해 주세요.",
   },
 };

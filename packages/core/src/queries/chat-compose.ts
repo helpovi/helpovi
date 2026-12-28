@@ -1,7 +1,7 @@
-import type { BusyInput } from "@novogent/api/schemas/bots";
-import { UNAVAILABLE_COMMANDS, type Command } from "@novogent/api/schemas/chat";
-import { splitNoteQuote } from "@novogent/api/schemas/lookout";
-import { useTranslation } from "@novogent/i18n";
+import type { BusyInput } from "@helpovi/api/schemas/bots";
+import { UNAVAILABLE_COMMANDS, type Command } from "@helpovi/api/schemas/chat";
+import { splitNoteQuote } from "@helpovi/api/schemas/lookout";
+import { useTranslation } from "@helpovi/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {

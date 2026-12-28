@@ -32,8 +32,7 @@ const standIn = (app: ElectronApplication) =>
 
 /** The app's page over a screen; with several screens, any of them. */
 async function sheet(app: ElectronApplication): Promise<Page> {
-  const find = () =>
-    app.windows().find((page) => page.url().startsWith("novogent-shell://screen/"));
+  const find = () => app.windows().find((page) => page.url().startsWith("helpovi-shell://screen/"));
   await expect.poll(() => find() !== undefined, { timeout: 30_000 }).toBe(true);
   const page = find();
   if (!page) throw new Error("No page over the screen");

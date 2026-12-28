@@ -1,8 +1,8 @@
-import { CompanyHermes } from "@novogent/api/company/installations";
-import { NOVOGENT_VERSION } from "@novogent/api/version";
-import { createSignIn } from "@novogent/auth";
-import { createDb } from "@novogent/db";
-import { HermesHub } from "@novogent/hermes";
+import { CompanyHermes } from "@helpovi/api/company/installations";
+import { HELPOVI_VERSION } from "@helpovi/api/version";
+import { createSignIn } from "@helpovi/auth";
+import { createDb } from "@helpovi/db";
+import { HermesHub } from "@helpovi/hermes";
 
 import type { CoercedEnvSchema } from "./env";
 
@@ -23,8 +23,8 @@ export function createServices(
 
   const installations = new CompanyHermes(db, () =>
     HermesHub.fromEnv(env, {
-      client: { name: "novogent", version: NOVOGENT_VERSION },
-      cwd: env.NOVOGENT_WORKSPACE || undefined,
+      client: { name: "helpovi", version: HELPOVI_VERSION },
+      cwd: env.HELPOVI_WORKSPACE || undefined,
       log,
     }),
   );

@@ -256,7 +256,7 @@ export const messaging: Translated = {
     note: "{{name}} vastaa siellä saman muistin varassa.",
     tokenOpen: "Onko sinulla jo BotFatherin botti?",
     tokenLabel: "Botin token",
-    tokenHint: "Saat tokenin BotFatherilta, kun luot botin. Novogent ei näytä sitä enää uudelleen.",
+    tokenHint: "Saat tokenin BotFatherilta, kun luot botin. Helpovi ei näytä sitä enää uudelleen.",
     tokenInvalid: "Tämä ei näytä botin tokenilta. Kopioi se uudelleen BotFatherista.",
     tokenRefused: "Hermes ei hyväksynyt tokenia. Kopioi se uudelleen BotFatherista.",
     tokenSave: "Yhdistä tämä botti",
@@ -282,7 +282,7 @@ export const messaging: Translated = {
     stepLinked:
       "Napauta ”Linkitetyt laitteet” (Linked devices) ja sitten ”Linkitä laite” (Link a device).",
     stepScan: "Suuntaa kamera tähän koodiin.",
-    ownPhone: "Oletko tällä puhelimella? Avaa Novogent tietokoneella ja skannaa siitä.",
+    ownPhone: "Oletko tällä puhelimella? Avaa Helpovi tietokoneella ja skannaa siitä.",
     waiting: "Odotetaan WhatsAppia",
     saving: "{{name}} yhdistetään",
     savingAs: "Tarkistetaan yhteyttä tiliin {{account}}…",

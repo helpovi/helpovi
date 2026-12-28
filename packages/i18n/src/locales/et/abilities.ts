@@ -81,7 +81,7 @@ export const abilities: Translated = {
     installFailed: "Installida ei õnnestunud. Proovi uuesti.",
     blocked: "Hermes leidis sellest midagi ohtlikku, seega ei saa seda installida.",
     ownerOnly:
-      "Oskusi saab installida ainult Novogenti seadistaja, sest nendega lisanduvad teiste kirjutatud failid.",
+      "Oskusi saab installida ainult Helpovi seadistaja, sest nendega lisanduvad teiste kirjutatud failid.",
     trust: {
       builtin: "Hermesega kaasas",
       trusted: "Usaldusväärsest allikast",
@@ -106,7 +106,7 @@ export const abilities: Translated = {
       "Lisandmooduleid veel pole. Hermese kataloogi lisandmoodulitega saab {{name}} uusi tööriistu.",
     open: "Leia lisandmooduleid",
     ownerOnly:
-      "Lisandmooduleid saab sisse ja välja lülitada ainult Novogenti seadistaja, sest need käivitavad serveris oma koodi.",
+      "Lisandmooduleid saab sisse ja välja lülitada ainult Helpovi seadistaja, sest need käivitavad serveris oma koodi.",
     changeFailed: "Lisandmoodulit {{plugin}} ei õnnestunud muuta. Proovi uuesti.",
     removed: "Pärast installimist Hermese kataloogist eemaldatud",
     fromGit: "Installitud oma aadressilt, mitte kataloogist",
@@ -176,7 +176,7 @@ export const abilities: Translated = {
         "Installida ei õnnestunud. Hermes võis selle pärast kontrolli tagasi lükata või jäi allalaadimine pooleli.",
       tooNew: "See vajab uuemat Hermest, kui selles serveris on.",
       ownerOnly:
-        "Lisandmooduleid saab installida ainult Novogenti seadistaja, sest need käivitavad teiste kirjutatud koodi.",
+        "Lisandmooduleid saab installida ainult Helpovi seadistaja, sest need käivitavad teiste kirjutatud koodi.",
       tier: {
         official: "Hermese tehtud",
         verified: "Hermese kontrollitud",
@@ -238,7 +238,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Tekst on kõigile seda kasutavatele Bottidele ühine, seega saab seda muuta ainult selle tööruumi omanik. Oma Bottidele saad selle ikka sisse või välja lülitada.",
     ownerOnly:
-      "Rohkematele Bottidele saab selle sisse lülitada ainult Novogenti seadistaja, sest selle on kirjutanud teised.",
+      "Rohkematele Bottidele saab selle sisse lülitada ainult Helpovi seadistaja, sest selle on kirjutanud teised.",
   },
   skill: {
     content: "Sisu",
@@ -274,7 +274,7 @@ export const abilities: Translated = {
     setUp: "Seadista",
     setUpInModels: "Seadista mudelite lehel",
     ownerOnly:
-      "Seda saab sisse lülitada ainult Novogenti seadistaja, sest see installib serverisse programmi.",
+      "Seda saab sisse lülitada ainult Helpovi seadistaja, sest see installib serverisse programmi.",
     settingUp: "{{name}} valmistab ette: {{tool}}. See võib võtta mõne minuti.",
     changeFailed: "Tööriista „{{tool}}“ ei õnnestunud muuta. Proovi uuesti.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -293,9 +293,9 @@ export const abilities: Translated = {
     loadFailed: "Teenuseid ei saa praegu laadida.",
     none: "Selle tööriista jaoks pole teenuseid, mille vahel valida.",
     onlyElsewhere:
-      "Kõik selle jaoks sobivad teenused nõuavad sisselogimist, mida Novogent siin teha ei saa: {{services}}.",
+      "Kõik selle jaoks sobivad teenused nõuavad sisselogimist, mida Helpovi siin teha ei saa: {{services}}.",
     elsewhere:
-      "Lisaks on olemas teenused, mille sisselogimist Novogent siin teha ei saa: {{services}}.",
+      "Lisaks on olemas teenused, mille sisselogimist Helpovi siin teha ei saa: {{services}}.",
     state: {
       ready: "Kasutamiseks valmis.",
       values: "Vajab võtmeid.",
@@ -309,7 +309,7 @@ export const abilities: Translated = {
     save: "Salvesta",
     saving: "Salvestamine…",
     ownerOnly:
-      "Teenust saab ühendada ainult Novogenti seadistaja, sest selle võtmete kasutamine võib raha maksta.",
+      "Teenust saab ühendada ainult Helpovi seadistaja, sest selle võtmete kasutamine võib raha maksta.",
     refused: "Hermes ei võtnud üht väärtust vastu. Kontrolli seda ja proovi uuesti.",
     failed: "Seadistada ei õnnestunud. Proovi uuesti.",
     stillNeeds: "{{service}} vajab veel võtmeid.",

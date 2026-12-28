@@ -1,5 +1,5 @@
-import type { CardView, Restarts } from "@novogent/api/schemas/board";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { CardView, Restarts } from "@helpovi/api/schemas/board";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { useApi } from "./api.ts";
@@ -65,7 +65,7 @@ export function useSendBack(card: Pick<CardView, "id" | "title">, onSent: () => 
         : null,
     /** The list could not be read, so the person sends without knowing which cards start over. */
     unread: later.isError,
-    /** That messages may have gone out already, when Novogent saw any. */
+    /** That messages may have gone out already, when Helpovi saw any. */
     sent: sentLine(later.data?.sends ?? 0),
     reading: later.isPending,
     pending: send.isPending,

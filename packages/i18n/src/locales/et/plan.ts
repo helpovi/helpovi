@@ -14,7 +14,7 @@ export const plan: Translated = {
     title: "Tööruumi mallid",
     intro:
       "Vali lähtekoht. {{bot}} kohandab selle sinu vajadustele ja näitab plaani, enne kui midagi seadistab.",
-    empty: "Selles Novogentis pole tööruumi malle.",
+    empty: "Selles Helpovis pole tööruumi malle.",
     loadError: "Malle ei saa laadida. Kontrolli, kas server töötab, ja proovi uuesti.",
     fits: "Kellele sobib",
     use: "Seadista Botiga {{bot}}",

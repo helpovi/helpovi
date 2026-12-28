@@ -1,6 +1,6 @@
-import { useSourceWords, useTaught } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { useSourceWords, useTaught } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useNavigate } from "@tanstack/react-router";
 import { RefreshCw } from "lucide-react";
 

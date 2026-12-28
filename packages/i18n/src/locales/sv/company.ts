@@ -529,7 +529,7 @@ export const company: Translated = {
     introShort: "Alla Botar jobbar efter de här reglerna.",
     loadError:
       "Det går inte att ladda policyn just nu. Kontrollera att servern är igång och försök igen.",
-    neverChanged: "Novogents standardvärden. Ingen har ändrat dem än.",
+    neverChanged: "Helpovis standardvärden. Ingen har ändrat dem än.",
     changedBy: "Ändrad av {{name}}, {{when}}",
     changedBySomeone: "Ändrad {{when}}",
     changes: "Visa alla ändringar",
@@ -560,8 +560,8 @@ export const company: Translated = {
       personDetail:
         "Allt nedan som alltid går till en människa. Boten gör först klart resten av arbetet. Därefter får du alternativen, en rekommendation, vad det kostar att vänta och vad Boten gör om du inte svarar.",
       ownWords: "Dina ord",
-      novogentWords: "Novogents formulering",
-      footer: "Lämna en nivå tom för att behålla Novogents formulering.",
+      helpoviWords: "Helpovis formulering",
+      footer: "Lämna en nivå tom för att behålla Helpovis formulering.",
     },
     spend: {
       title: "Utgifter",
@@ -669,7 +669,7 @@ export const company: Translated = {
         people: "Alla",
         peopleName: "Alla, också personers egna datorer",
         peopleFooter:
-          "I datorappen kan en person låta en Bot jobba på personens egen dator. Novogent frågar en gång för varje Bot.",
+          "I datorappen kan en person låta en Bot jobba på personens egen dator. Helpovi frågar en gång för varje Bot.",
         workspace: "Arbetsytans",
         workspaceName: "Bara arbetsytans datorer",
         workspaceFooter:
@@ -681,7 +681,7 @@ export const company: Translated = {
       },
       lead: "Se vad som slutar fungera innan du slår på regeln.",
       promise:
-        "Novogent ger inte Botarna en annan dator, en sandbox på annat håll eller en webbläsare i molnet. Söktjänster, anslutna tjänster och en proxy använder sina egna adresser, och ett kommando kan fortfarande ansluta någon annanstans.",
+        "Helpovi ger inte Botarna en annan dator, en sandbox på annat håll eller en webbläsare i molnet. Söktjänster, anslutna tjänster och en proxy använder sina egna adresser, och ett kommando kan fortfarande ansluta någon annanstans.",
       container:
         "Använder den här datorns internetadress men har en egen webbläsare och ser ut som en annan enhet.",
       stops: "Det här slutar fungera",
@@ -699,36 +699,36 @@ export const company: Translated = {
       cards_other: "{{count}} öppna kort blir väntande.",
       machine: "Ingen Bot kan nå den här sparade datorn.",
       unguarded:
-        "Novogents tillägg är avstängt, så regeln kan inte stoppa kommandon och webbläsare för: {{names}}.",
+        "Helpovis tillägg är avstängt, så regeln kan inte stoppa kommandon och webbläsare för: {{names}}.",
       unchecked:
-        "Det gick inte att kontrollera var kommandon och webbläsare körs för: {{names}}. När Novogents tillägg inte kan avgöra platsen nekas anropet.",
+        "Det gick inte att kontrollera var kommandon och webbläsare körs för: {{names}}. När Helpovis tillägg inte kan avgöra platsen nekas anropet.",
       proxy: "Trafiken från den här datorn går via en proxy. Det ändras inte av regeln.",
       turnOn: "Slå på",
       on: "Botarna jobbar nu bara på sin egen dator.",
       onWorkspace: "Botarna jobbar inte längre på personers egna datorer.",
       off: "Regeln är av. Inget har flyttats eller startats om.",
       offLater:
-        "Regeln är av, men ändringen nådde inte Hermes. Botarna fortsätter att neka tills Novogent når Hermes igen.",
+        "Regeln är av, men ändringen nådde inte Hermes. Botarna fortsätter att neka tills Helpovi når Hermes igen.",
       changed:
         "Det som slutar fungera har ändrats. Titta på den nya listan och slå på regeln igen.",
       failed: "Det gick inte att ändra regeln. Allt är som förut. Försök igen.",
       loadFailed: "Det gick inte att läsa vad som slutar fungera.",
       inForce: "I den här arbetsytan jobbar Botar bara på sin egen dator.",
       open: "Visa regeln",
-      held: "Dina Botar jobbar fortfarande bara på sin egen dator. Den här arbetsytans regel tillåter mer, men i Botarnas Hermes finns det kvar en regel från ett annat Novogent eller en regel med okänt ursprung.",
+      held: "Dina Botar jobbar fortfarande bara på sin egen dator. Den här arbetsytans regel tillåter mer, men i Botarnas Hermes finns det kvar en regel från ett annat Helpovi eller en regel med okänt ursprung.",
       heldWorkspace:
-        "Dina Botar kan fortfarande inte jobba på personers egna datorer. Den här arbetsytans regel är av, men i Botarnas Hermes finns det kvar en regel från ett annat Novogent eller en regel med okänt ursprung.",
+        "Dina Botar kan fortfarande inte jobba på personers egna datorer. Den här arbetsytans regel är av, men i Botarnas Hermes finns det kvar en regel från ett annat Helpovi eller en regel med okänt ursprung.",
       heldAdvice:
-        "Ta bort den bara om ingen annan arbetsyta behöver den. Ett Novogent som fortfarande använder samma Hermes lägger in sin regel igen nästa gång det startar.",
+        "Ta bort den bara om ingen annan arbetsyta behöver den. Ett Helpovi som fortfarande använder samma Hermes lägger in sin regel igen nästa gång det startar.",
       lift: "Ta bort den regeln",
       missing:
         "Den här arbetsytans regel är på, men den finns inte i Botarnas Hermes och stoppar därför inte deras kommandon och webbläsare.",
       missingOthers:
-        "Den här arbetsytans regel är på, men den finns inte i Botarnas Hermes. Just nu begränsas de bara av en regel från ett annat Novogent eller en regel med okänt ursprung.",
+        "Den här arbetsytans regel är på, men den finns inte i Botarnas Hermes. Just nu begränsas de bara av en regel från ett annat Helpovi eller en regel med okänt ursprung.",
       missingAdvice:
-        "Så länge Botarna körs härifrån lägger Novogent tillbaka regeln inom en minut. Om varningen ligger kvar körs de nu av ett annat Novogent: stoppa det eller slå på regeln där också.",
+        "Så länge Botarna körs härifrån lägger Helpovi tillbaka regeln inom en minut. Om varningen ligger kvar körs de nu av ett annat Helpovi: stoppa det eller slå på regeln där också.",
       unseen:
-        "Den här arbetsytans regel är på, men Novogent når inte Botarnas Hermes och kan inte se om regeln finns där.",
+        "Den här arbetsytans regel är på, men Helpovi når inte Botarnas Hermes och kan inte se om regeln finns där.",
       unseenAdvice: "Kontrollera att Hermes är installerat och igång på servern.",
       lifted: "Den regeln är borta. Dina Botar får jobba på andra datorer igen.",
     },
@@ -750,10 +750,10 @@ export const company: Translated = {
       remove: "Ta bort ”{{rule}}”",
       removed: "Borttagen. Botar får göra det igen.",
       removedLater:
-        "Borttagen här. Den gäller fortfarande där Hermes inte går att nå, tills Novogent når dit igen.",
+        "Borttagen här. Den gäller fortfarande där Hermes inte går att nå, tills Helpovi når dit igen.",
       added: "Tillagd. Den gäller från nästa anrop.",
       later:
-        "Tillagd här. Den gäller inte överallt än: en dator som dina Botar jobbar på går inte att nå. Den gäller där när Novogent når den.",
+        "Tillagd här. Den gäller inte överallt än: en dator som dina Botar jobbar på går inte att nå. Den gäller där när Helpovi når den.",
       failed: "Det gick inte att spara. Försök igen.",
       full: "Det finns redan 100 regler. Ta bort en först.",
       save: "Spara regeln",
@@ -821,7 +821,7 @@ export const company: Translated = {
         goes: "Det här skulle gå igenom. Ingen regel stoppar det.",
         refused: "Det här skulle nekas av ”{{rule}}”.",
         unread:
-          "Det här skulle nekas, eftersom reglerna inte går att läsa på Botarnas dator. Novogent skriver dem igen vid nästa anslutning.",
+          "Det här skulle nekas, eftersom reglerna inte går att läsa på Botarnas dator. Helpovi skriver dem igen vid nästa anslutning.",
         failed: "Hermes svarade inte. Försök igen.",
       },
     },
@@ -990,7 +990,7 @@ export const company: Translated = {
     by: "Pausat av {{name}}.",
     at: "Pausat på servern · {{time}}.",
     onServer: "Pausat på servern.",
-    holds: "Novogent släpper inte igenom nytt arbete. Det som redan pågår kan bli klart.",
+    holds: "Helpovi släpper inte igenom nytt arbete. Det som redan pågår kan bli klart.",
     paused: "Paus av arbetsytan har begärts.",
     resumed: "Arbetsytan är inte längre pausad.",
     requested: "Paus begärd",
@@ -1033,7 +1033,7 @@ export const company: Translated = {
     lastFooter: "Varje gräns är budgeten som gällde när {{month}} tog slut.",
     notRecordedTitle: "Förra månaden finns inte sparad",
     notRecorded:
-      "Novogent sparar utgifterna för varje månad, räknat från den månad då de först lästes in.",
+      "Helpovi sparar utgifterna för varje månad, räknat från den månad då de först lästes in.",
     loadError:
       "Det går inte att ladda budgeten just nu. Kontrollera att servern är igång och försök igen.",
     month: "Hittills i {{month}}",
@@ -1076,7 +1076,7 @@ export const company: Translated = {
       "Modellen ingår i ett abonnemang eller saknar pris, så budgeten kan inte stoppa Boten.",
     onPlan: "Abonnemang hos {{service}}:",
     footer:
-      "Utgifterna är Hermes uppskattning från varje modells priser, räknat från att Novogent först läste in dem. Bara ägaren kan ändra budgetar och låta en stoppad Bot jobba igen.",
+      "Utgifterna är Hermes uppskattning från varje modells priser, räknat från att Helpovi först läste in dem. Bara ägaren kan ändra budgetar och låta en stoppad Bot jobba igen.",
     set: "Ange",
     change: "Ändra",
     resume: "Återuppta",
@@ -1818,13 +1818,13 @@ export const company: Translated = {
       turnedOff: "{{name}} tog bort åtkomsten till sin egen dator för {{bot}}",
       used: "{{bot}} använde datorn som tillhör {{name}} för att svara på ett meddelande",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} slog på automatiska säkerhetsuppdateringar av Novogent",
-      automaticOff: "{{name}} stängde av automatiska säkerhetsuppdateringar av Novogent",
-      postponed: "{{name}} sköt upp uppdateringen till Novogent {{version}}",
-      asked: "{{name}} startade installationen av Novogent {{version}}",
-      installed: "Novogent {{version}} installerades och ersatte {{from}}",
-      failed: "Novogent {{version}} gick inte att installera, {{from}} är fortfarande igång",
+    helpoviUpdate: {
+      automaticOn: "{{name}} slog på automatiska säkerhetsuppdateringar av Helpovi",
+      automaticOff: "{{name}} stängde av automatiska säkerhetsuppdateringar av Helpovi",
+      postponed: "{{name}} sköt upp uppdateringen till Helpovi {{version}}",
+      asked: "{{name}} startade installationen av Helpovi {{version}}",
+      installed: "Helpovi {{version}} installerades och ersatte {{from}}",
+      failed: "Helpovi {{version}} gick inte att installera, {{from}} är fortfarande igång",
     },
     undoneOwnComputerToast: "Ångrat. Den här arbetsytans regel är av.",
     undoneChannelOwnerToast: "Ångrat. Samma personer som förut bestämmer där.",
@@ -1841,7 +1841,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} delar har ändrats sedan dess eller gick inte att nå och är därför kvar som de är.",
     someone: "Någon",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "vem som bestämmer",
       spendLimitCents: "utgiftsgräns",

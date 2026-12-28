@@ -1,10 +1,10 @@
-import type { HermesSettingView } from "@novogent/api/schemas/hermes-settings";
-import type { KnownSetting, SETTING_GROUPS } from "@novogent/core";
-import { shownSettings, useKnownSetting } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Select } from "@novogent/ui/components/select";
-import { Switch } from "@novogent/ui/components/switch";
+import type { HermesSettingView } from "@helpovi/api/schemas/hermes-settings";
+import type { KnownSetting, SETTING_GROUPS } from "@helpovi/core";
+import { shownSettings, useKnownSetting } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Select } from "@helpovi/ui/components/select";
+import { Switch } from "@helpovi/ui/components/switch";
 import { useId } from "react";
 
 import { ListGroup } from "@/components/settings/list";

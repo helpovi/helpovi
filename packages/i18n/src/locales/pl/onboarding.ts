@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Pomiń",
   welcome: {
-    title: "Poznaj Novogent",
+    title: "Poznaj Helpovi",
     body: "Boty, które pracują dla ciebie na twoim komputerze.",
     start: "Zaczynamy",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Ustaw po swojemu",
     body: "Wybierz język i wygląd. W ustawieniach zmienisz je w każdej chwili.",
     detected: "Wybrany na podstawie języka tego urządzenia.",
-    fallback: "Novogent nie zna jeszcze języka tego urządzenia, więc zaczyna po angielsku.",
+    fallback: "Helpovi nie zna jeszcze języka tego urządzenia, więc zaczyna po angielsku.",
     continue: "Dalej",
   },
   ready: {
     title: "Przygotowywanie",
-    body: "Novogent łączy się z Hermesem.",
+    body: "Helpovi łączy się z Hermesem.",
     slow: "To jeszcze trwa. Pierwsze uruchomienie może zająć minutę lub dwie.",
     failedTitle: "Brak połączenia z Hermesem",
     failedBody:
-      "Serwer Novogent nie może połączyć się z Hermesem. Sprawdź, czy Hermes działa, i spróbuj ponownie.",
+      "Serwer Helpovi nie może połączyć się z Hermesem. Sprawdź, czy Hermes działa, i spróbuj ponownie.",
     retry: "Spróbuj ponownie",
     later: "Na razie pomiń",
   },
@@ -43,7 +43,7 @@ export const onboarding: Translated = {
     body: "To pierwszy Bot, z którym porozmawiasz. Jego nazwę zmienisz w każdej chwili.",
   },
   purpose: {
-    title: "Do czego chcesz używać Novogent?",
+    title: "Do czego chcesz używać Helpovi?",
     body: "Od wyboru zależą menu i pierwsza rozmowa z Botem. Wszystkie funkcje i tak są dostępne.",
     personal: {
       title: "Osobisty asystent",
@@ -107,7 +107,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Twój obszar roboczy jeszcze się przygotowuje",
-    body: "Osoba, która instaluje Novogent, jeszcze nie skończyła. Ta strona sama przejdzie dalej, gdy wszystko będzie gotowe.",
+    body: "Osoba, która instaluje Helpovi, jeszcze nie skończyła. Ta strona sama przejdzie dalej, gdy wszystko będzie gotowe.",
     model: "Brakuje jeszcze modelu, dzięki któremu Boty myślą.",
     bot: "Główny Bot jeszcze się przygotowuje.",
     lookAround: "Rozejrzyj się mimo to",

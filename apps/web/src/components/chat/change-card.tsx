@@ -1,6 +1,6 @@
-import type { FileChanges } from "@novogent/api/schemas/chat";
-import { changedFileName } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import type { FileChanges } from "@helpovi/api/schemas/chat";
+import { changedFileName } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { FileDiff } from "lucide-react";
 import { memo } from "react";
 

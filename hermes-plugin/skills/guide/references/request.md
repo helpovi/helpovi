@@ -52,9 +52,9 @@ Most real requests take two or three of them. "I never know which invoices are o
 
 Data somebody relies on has one home. Before you make a list, look whether one exists with `data.list`, and trust none that says `stale` without reading its source again. Then settle where it comes from, which Bot keeps it, how often it is read again, and from what age it is wrong, and record that with `data.save`. Set the routine that refreshes it in the same turn, and show its date wherever you show the data.
 
-- Novogent reads the age from the file or the app itself. Past `validHours` the keeper gets a card, then the Bot above it. Leave `validHours` out only for what never ages.
+- Helpovi reads the age from the file or the app itself. Past `validHours` the keeper gets a card, then the Bot above it. Leave `validHours` out only for what never ages.
 - `wakes` gives the keeper a card within minutes of a change. It is for places others write to, such as an inbox folder or an app's form, and not for a file its own routine writes.
-- When you compared the data with its source and nothing had to change, or it lives outside Novogent, run `data.checked`.
+- When you compared the data with its source and nothing had to change, or it lives outside Helpovi, run `data.checked`.
 
 ## Do it
 

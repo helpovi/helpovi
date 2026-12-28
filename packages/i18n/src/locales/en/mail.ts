@@ -167,9 +167,9 @@ export const mail = {
     files: "With it: {{files}}",
   },
   letter: {
-    answer: "{{name}} answered this in Novogent. The whole conversation: {{url}}",
-    confirmSubject: "Confirm your mail address for Novogent",
+    answer: "{{name}} answered this in Helpovi. The whole conversation: {{url}}",
+    confirmSubject: "Confirm your mail address for Helpovi",
     confirm:
-      "Hello,\n\nif you confirm {{address}}, you can forward mail to {{name}} from it and get the answer here.\n\nOpen this link, signed in to your own Novogent account. It works for a day:\n{{url}}\n\nIf you don’t know what this is about, do nothing.",
+      "Hello,\n\nif you confirm {{address}}, you can forward mail to {{name}} from it and get the answer here.\n\nOpen this link, signed in to your own Helpovi account. It works for a day:\n{{url}}\n\nIf you don’t know what this is about, do nothing.",
   },
 };

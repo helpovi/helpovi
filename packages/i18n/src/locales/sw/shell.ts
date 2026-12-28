@@ -230,7 +230,7 @@ export const shell: Translated = {
     apps: "Programu",
     account: "Akaunti na eneo la kazi",
     lost: "Muunganisho umepotea",
-    lostHint: "Seva ya Novogent haijibu. Ukurasa huu utaunganishwa tena wenyewe.",
+    lostHint: "Seva ya Helpovi haijibu. Ukurasa huu utaunganishwa tena wenyewe.",
     offline: "Huna intaneti",
     offlineHint: "Kifaa hiki hakina intaneti. Ukurasa utaendelea ikirudi.",
     fold: "Kunja menyu",

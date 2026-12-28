@@ -1,7 +1,7 @@
-import { appPagePathSchema } from "@novogent/api/schemas/apps";
-import { usePointing } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { iconButtonVariants } from "@novogent/ui/components/button";
+import { appPagePathSchema } from "@helpovi/api/schemas/apps";
+import { usePointing } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { iconButtonVariants } from "@helpovi/ui/components/button";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate, useParams } from "@tanstack/react-router";
 import { Info } from "lucide-react";

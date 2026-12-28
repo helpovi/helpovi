@@ -1,7 +1,7 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import { accessStatusSchema } from "@novogent/api/schemas/access";
-import { NOVOGENT_VERSION } from "@novogent/api/version";
-import { type AppFit, appFit } from "@novogent/core/app-fit";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import { accessStatusSchema } from "@helpovi/api/schemas/access";
+import { HELPOVI_VERSION } from "@helpovi/api/version";
+import { type AppFit, appFit } from "@helpovi/core/app-fit";
 import { createORPCClient } from "@orpc/client";
 import { RPCLink } from "@orpc/client/fetch";
 import { fetch as expoFetch } from "expo/fetch";
@@ -13,7 +13,7 @@ const PROBE_TIMEOUT_MS = 8_000;
 
 export type Found =
   | { ok: true; origin: string }
-  | { ok: false; problem: "unreachable" | "notNovogent" };
+  | { ok: false; problem: "unreachable" | "notHelpovi" };
 
 type Answer = Awaited<ReturnType<typeof expoFetch>>;
 
@@ -45,10 +45,10 @@ export function requestLink(
   });
 }
 
-/** What every Novogent has told a stranger since its first release, the versions apart. */
-const novogentSchema = accessStatusSchema.partial({ version: true, oldestApp: true });
+/** What every Helpovi has told a stranger since its first release, the versions apart. */
+const helpoviSchema = accessStatusSchema.partial({ version: true, oldestApp: true });
 
-/** Asks for the one thing every Novogent tells a stranger. */
+/** Asks for the one thing every Helpovi tells a stranger. */
 async function ask(origin: string) {
   let answered = false;
   const abort = new AbortController();
@@ -57,7 +57,7 @@ async function ask(origin: string) {
     const client: AppRouterClient = createORPCClient(
       requestLink(origin, { onAnswer: () => (answered = true) }),
     );
-    const told = novogentSchema.safeParse(
+    const told = helpoviSchema.safeParse(
       await client.access.status(undefined, { signal: abort.signal }),
     );
     return { answered, status: told.success ? told.data : null };
@@ -68,7 +68,7 @@ async function ask(origin: string) {
   }
 }
 
-/** Takes the first candidate where Novogent answers, of whatever version. */
+/** Takes the first candidate where Helpovi answers, of whatever version. */
 export async function findServer(candidates: readonly string[]): Promise<Found> {
   let answered = false;
   for (const origin of candidates) {
@@ -76,7 +76,7 @@ export async function findServer(candidates: readonly string[]): Promise<Found> 
     if (told.status) return { ok: true, origin };
     answered ||= told.answered;
   }
-  return { ok: false, problem: answered ? "notNovogent" : "unreachable" };
+  return { ok: false, problem: answered ? "notHelpovi" : "unreachable" };
 }
 
 export interface Read {
@@ -89,6 +89,6 @@ export interface Read {
 export async function readFit(origin: string): Promise<Read> {
   const { status } = await ask(origin);
   if (!status) return { fit: "unreachable", way: "install" };
-  const fit = appFit(NOVOGENT_VERSION, status);
+  const fit = appFit(HELPOVI_VERSION, status);
   return { fit, way: await followCode(origin, status, fit) };
 }

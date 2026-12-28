@@ -12,7 +12,7 @@ export const thinkingSchema = z.enum(THINKING_LEVELS);
 export type Thinking = z.infer<typeof thinkingSchema>;
 
 /**
- * Hermes's effort words read as Novogent's levels; its default (medium) and any word it adds later
+ * Hermes's effort words read as Helpovi's levels; its default (medium) and any word it adds later
  * are Auto. `persistent` (1.0.7) asks for the most and keeps asking, so it reads as Max.
  */
 export function thinkingOf(effort: string): Thinking {

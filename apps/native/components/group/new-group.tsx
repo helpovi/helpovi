@@ -1,13 +1,13 @@
-import { GROUP_MAX_MEMBERS, GROUP_NAME_MAX } from "@novogent/api/schemas/groups";
-import { useNewGroup } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
-import { EmptyState, ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import { GROUP_MAX_MEMBERS, GROUP_NAME_MAX } from "@helpovi/api/schemas/groups";
+import { useNewGroup } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
+import { EmptyState, ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { CircleAlert } from "lucide-react-native";
 import { View } from "react-native";
 

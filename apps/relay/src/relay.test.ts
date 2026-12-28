@@ -4,7 +4,7 @@ import { createServer, type ServerHttp2Stream } from "node:http2";
 import { type AddressInfo, connect, createServer as createTcpServer, type Socket } from "node:net";
 import { test } from "node:test";
 
-import { encryptPayload, generateVapidKeys, vapidHeader } from "@novogent/api/push/web-push";
+import { encryptPayload, generateVapidKeys, vapidHeader } from "@helpovi/api/push/web-push";
 
 import { Addresses } from "./address.ts";
 import { Alarms } from "./alarms.ts";
@@ -98,7 +98,7 @@ test("a note goes to Apple as the server encrypted it, with a general text aroun
   assert.ok(Buffer.from(payload.note, "base64").equals(body));
   assert.ok(!note?.payload.includes("harbour"));
   assert.deepEqual(payload.aps, {
-    alert: { title: "Novogent", "loc-key": "You have news. Open Novogent to see it." },
+    alert: { title: "Helpovi", "loc-key": "You have news. Open Helpovi to see it." },
     "mutable-content": 1,
   });
 });
@@ -204,7 +204,7 @@ test("a note after a quiet time goes out though the network dropped the connecti
   const { privateKey } = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
   const key = privateKey.export({ type: "pkcs8", format: "pem" }).toString();
   const apple = new Apple(
-    { key, keyId: "KEY1234567", teamId: "TEAM123456", topic: "com.novogent.bot" },
+    { key, keyId: "KEY1234567", teamId: "TEAM123456", topic: "com.helpovi.bot" },
     { development: host, production: host },
     0,
   );
@@ -246,7 +246,7 @@ test("Apple gets the phone's address, the app and a signed token over one connec
       key: privateKey.export({ type: "pkcs8", format: "pem" }).toString(),
       keyId: "KEY1234567",
       teamId: "TEAM123456",
-      topic: "com.novogent.bot",
+      topic: "com.helpovi.bot",
     },
     { development: host, production: host },
   );
@@ -260,7 +260,7 @@ test("Apple gets the phone's address, the app and a signed token over one connec
   assert.deepEqual(await apple.send(note("dead")), { status: 410, reason: "Unregistered" });
   assert.equal(connections, 1);
   assert.equal(seen[0]?.[":path"], "/3/device/live");
-  assert.equal(seen[0]?.["apns-topic"], "com.novogent.bot");
+  assert.equal(seen[0]?.["apns-topic"], "com.helpovi.bot");
   assert.match(String(seen[0]?.authorization), /^bearer [\w-]+\.[\w-]+\.[\w-]+$/);
   apple.close();
   server.close();
@@ -270,7 +270,7 @@ test("Apple gets the phone's address, the app and a signed token over one connec
         key: privateKey.export({ type: "pkcs8", format: "pem" }).toString(),
         keyId: "KEY1234567",
         teamId: "TEAM123456",
-        topic: "com.novogent.bot",
+        topic: "com.helpovi.bot",
       },
       { development: "http://127.0.0.1:9", production: host },
     ).send(note("live")),

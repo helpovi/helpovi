@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Treba Google kalendar",
     signInMail: "Gmail račun traži novu prijavu",
     signInCalendar: "Google kalendar traži novu prijavu",
-    askOwner: "Zamolite vlasnika ovog Novogenta da ga poveže.",
+    askOwner: "Zamolite vlasnika ovog Helpovija da ga poveže.",
     unread: "Računi se nisu mogli provjeriti",
     done: "Već postavljeno: {{bots}}",
   },
@@ -98,7 +98,7 @@ export const readyJobs: Translated = {
       "Da ovaj Bot s vremena na vrijeme pregleda vaše povezane račune i kaže vam šta vas čeka?",
     does: "Čita povezanu poštu i kalendar i svaki put otvori najviše jednu karticu, samo za vas.",
     never:
-      "Novogent pri pregledu odbija sve ostalo: ništa ne šalje, ništa ne mijenja i ne otvara nijednu web stranicu. Može ostaviti nacrt u vašem sandučetu.",
+      "Helpovi pri pregledu odbija sve ostalo: ništa ne šalje, ništa ne mijenja i ne otvara nijednu web stranicu. Može ostaviti nacrt u vašem sandučetu.",
     cost: "Svaki pregled troši malo vašeg AI računa, svaki dan.",
     often: "Koliko puta dnevno?",
     times_one: "Jednom",
@@ -146,13 +146,13 @@ export const readyJobs: Translated = {
     learn: {
       title: "Učenje iz poslane pošte",
       text_one:
-        "Novogent pročita {{count}} prepisku na koju ste odgovorili, stane i pokaže šta je naučio. Svaki dio zadržite, promijenite ili izbrišite. Nijedan Bot ne koristi ono što niste zadržali.",
+        "Helpovi pročita {{count}} prepisku na koju ste odgovorili, stane i pokaže šta je naučio. Svaki dio zadržite, promijenite ili izbrišite. Nijedan Bot ne koristi ono što niste zadržali.",
       text_few:
-        "Novogent pročita {{count}} prepiske na koje ste odgovorili, stane i pokaže šta je naučio. Svaki dio zadržite, promijenite ili izbrišite. Nijedan Bot ne koristi ono što niste zadržali.",
+        "Helpovi pročita {{count}} prepiske na koje ste odgovorili, stane i pokaže šta je naučio. Svaki dio zadržite, promijenite ili izbrišite. Nijedan Bot ne koristi ono što niste zadržali.",
       text_other:
-        "Novogent pročita {{count}} prepiski na koje ste odgovorili, stane i pokaže šta je naučio. Svaki dio zadržite, promijenite ili izbrišite. Nijedan Bot ne koristi ono što niste zadržali.",
+        "Helpovi pročita {{count}} prepiski na koje ste odgovorili, stane i pokaže šta je naučio. Svaki dio zadržite, promijenite ili izbrišite. Nijedan Bot ne koristi ono što niste zadržali.",
       privacy:
-        "Ove e-mailove čita AI usluga koju koristi {{bot}}. Novogent prvo sakrije adrese, duge brojeve i imena koja prepozna i ne zadržava nijedan e-mail.",
+        "Ove e-mailove čita AI usluga koju koristi {{bot}}. Helpovi prvo sakrije adrese, duge brojeve i imena koja prepozna i ne zadržava nijedan e-mail.",
       mailbox: "Poštansko sanduče",
       by: "Koje prepiske?",
       byLabel: "Etiketa",
@@ -176,7 +176,7 @@ export const readyJobs: Translated = {
       ask: "Nijedan vaš Bot još nema sanduče. Zamolite vlasnika ovog radnog prostora da ga poveže.",
       open: "Otvori integracije",
       notOwn:
-        "Novogent ne može utvrditi da je {{mailbox}} vaše sanduče, a samo osoba koja se u sanduče prijavila smije dozvoliti da se čita. Ako je vaše, uklonite ga u odjeljku „Integracije” i sami se ponovo prijavite.",
+        "Helpovi ne može utvrditi da je {{mailbox}} vaše sanduče, a samo osoba koja se u sanduče prijavila smije dozvoliti da se čita. Ako je vaše, uklonite ga u odjeljku „Integracije” i sami se ponovo prijavite.",
       notOwnAsk:
         "U sanduče koje vaši Botovi koriste prijavio se neko drugi i samo ta osoba smije dozvoliti da se čita. Sandučad povezuju vlasnici ovog radnog prostora.",
       nameless:
@@ -223,17 +223,16 @@ export const readyJobs: Translated = {
     forgotten: "Sve naučeno iz vaše pošte je izbrisano.",
     offer: {
       title: "Naučiti kako odgovarate?",
-      text: "Novogent može pročitati 30 prepiski na koje ste odgovorili, da bi nacrti zvučali kao vi. Vi birate koje i provjeravate šta je naučio. Te e-mailove čita AI usluga tog Bota.",
+      text: "Helpovi može pročitati 30 prepiski na koje ste odgovorili, da bi nacrti zvučali kao vi. Vi birate koje i provjeravate šta je naučio. Te e-mailove čita AI usluga tog Bota.",
       open: "Pogledaj kako radi",
       notNow: "Ne sada",
     },
     trouble: {
       signIn:
         "Prijava u ovo sanduče je istekla. Prijavite se ponovo na stranici „Integracije” tog Bota.",
-      unreadable:
-        "Usluga e-maila nije dala odgovor koji Novogent može pročitati. Pokušajte ponovo.",
+      unreadable: "Usluga e-maila nije dala odgovor koji Helpovi može pročitati. Pokušajte ponovo.",
       account:
-        "Odgovorilo je drugo sanduče, a ne ono koje ste odabrali, pa je Novogent stao i ništa nije zadržao.",
+        "Odgovorilo je drugo sanduče, a ne ono koje ste odabrali, pa je Helpovi stao i ništa nije zadržao.",
       signedOut: "AI račun ovog Bota nije prijavljen. Prijavite se ponovo u „Postavke”, „Modeli”.",
       model: "AI usluga Bota nije dala upotrebljiv odgovor. Pokušajte ponovo.",
       interrupted: "Čitanje je prekinuto. Pokušajte ponovo.",

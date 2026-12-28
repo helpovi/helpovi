@@ -54,11 +54,11 @@ export const voice: Translated = {
   listenTo: "Dëgjo si flet {{name}}",
   problems: {
     micDenied:
-      "Novogent nuk e përdor dot mikrofonin. Lejoje për këtë sajt te cilësimet e shfletuesit, pastaj provo përsëri.",
+      "Helpovi nuk e përdor dot mikrofonin. Lejoje për këtë sajt te cilësimet e shfletuesit, pastaj provo përsëri.",
     micMissing: "Nuk u gjet asnjë mikrofon. Lidh një, pastaj provo përsëri.",
     micBusy: "Mikrofonin po e përdor një aplikacion tjetër. Mbylle, pastaj provo përsëri.",
     micInsecure:
-      "Shfletuesit e japin mikrofonin vetëm në faqe të sigurta. Hape Novogent me https, pastaj provo përsëri.",
+      "Shfletuesit e japin mikrofonin vetëm në faqe të sigurta. Hape Helpovi me https, pastaj provo përsëri.",
     micFailed: "Mikrofoni nuk u ndez. Provo përsëri.",
     notSetUp: "Diktimi nuk është konfiguruar ende. Mund të vazhdosh me shkrim.",
     nothingHeard: "Nuk u dëgjua asgjë. Provo përsëri, pak më afër mikrofonit.",
@@ -136,9 +136,9 @@ export const voice: Translated = {
     useKey: "Përdor këtë çelës",
     useKeyAll: "Përdore për të gjithë Botët",
     checking: "Po kontrollohet…",
-    keyPrivacy: "Hermes e ruan këtë çelës vetëm për {{name}}. Novogent nuk do ta shfaqë më.",
+    keyPrivacy: "Hermes e ruan këtë çelës vetëm për {{name}}. Helpovi nuk do ta shfaqë më.",
     keyPrivacyAll:
-      "Hermes e ruan këtë çelës për të gjithë Botët në çdo kompjuter. Novogent nuk do ta shfaqë më.",
+      "Hermes e ruan këtë çelës për të gjithë Botët në çdo kompjuter. Helpovi nuk do ta shfaqë më.",
     keyRejected: "Ky çelës nuk funksionoi. Kontrolloje dhe ngjite përsëri.",
     keyNeeded: "Ngjit më parë një çelës për këtë zë.",
     failed: "Zëri nuk u ndryshua. Provo përsëri.",
@@ -147,7 +147,7 @@ export const voice: Translated = {
     saved: "Zëri për {{name}} u ruajt · {{voice}}",
     savedAll: "Zëri për të gjithë Botët u ruajt · {{voice}}",
     hello: "Përshëndetje, unë jam {{name}}. Ky është zëri im.",
-    member: "Zërin e zgjedh personi që instaloi Novogent.",
+    member: "Zërin e zgjedh personi që instaloi Helpovi.",
     loadError:
       "Cilësimet e zërit nuk lexohen dot. Kontrollo nëse Hermes po punon, pastaj provo përsëri.",
   },

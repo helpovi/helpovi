@@ -1,21 +1,21 @@
 # The company on a phone: the hub, a member of the chart moved and put back, the policy changed and
 # undone, how far Bots decide alone, the data the company relies on, and the budget, reports and
 # templates pages.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
     clearKeychain: true
 - runFlow: parts/pair.yaml
 
-- openLink: novogent://company
+- openLink: helpovi://company
 - extendedWaitUntil:
     visible: "Workspace|Çalışma alanı"
     timeout: 20000
 - takeScreenshot: company-hub
 
 # A Bot moves under nobody or somebody by its own list, and Undo puts it back.
-- openLink: novogent://company/organization
+- openLink: helpovi://company/organization
 - extendedWaitUntil:
     visible:
       id: "organization-chart"
@@ -66,7 +66,7 @@ appId: com.novogent.bot
 - takeScreenshot: company-organization-undone
 
 # The policy saves from its foot and one press puts it back.
-- openLink: novogent://company/policy
+- openLink: helpovi://company/policy
 - scrollUntilVisible:
     element:
       id: "edit-spend"
@@ -117,7 +117,7 @@ appId: com.novogent.bot
       DO: dataset
       BOT: ada
       TEXT: Suppliers
-- openLink: novogent://company/data
+- openLink: helpovi://company/data
 - extendedWaitUntil:
     visible:
       id: "${output.dataset}"
@@ -157,19 +157,19 @@ appId: com.novogent.bot
       id: "${output.dataset}"
     timeout: 20000
 
-- openLink: novogent://company/budget
+- openLink: helpovi://company/budget
 - extendedWaitUntil:
     visible: "Budget|Bütçe"
     timeout: 20000
 - takeScreenshot: company-budget
 
-- openLink: novogent://company/reports
+- openLink: helpovi://company/reports
 - extendedWaitUntil:
     visible: "Reports|Raporlar"
     timeout: 20000
 - takeScreenshot: company-reports
 
-- openLink: novogent://company/templates
+- openLink: helpovi://company/templates
 - extendedWaitUntil:
     visible: "Workspace templates|Çalışma alanı şablonları"
     timeout: 20000

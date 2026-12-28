@@ -6,7 +6,7 @@ import {
   sectionPlacement,
   searchChats,
   type HermesHub,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { z } from "zod";
 
 import { foldText } from "../schemas/fold-text";

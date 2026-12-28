@@ -7,7 +7,7 @@ const phoneSchema = z.strictObject({
   token: z.string().regex(/^[0-9a-f]{64,200}$/),
   /** Apple keeps the addresses of apps signed for development apart from those of its stores. */
   environment: z.enum(["development", "production"]),
-  /** The public key of the one Novogent that may send to it, a raw P-256 point, base64url. */
+  /** The public key of the one Helpovi that may send to it, a raw P-256 point, base64url. */
   sender: z.string().regex(/^[A-Za-z0-9_-]{87}$/),
 });
 export type Phone = z.infer<typeof phoneSchema>;
@@ -29,8 +29,8 @@ export class Addresses {
   /** `secret` also names every address given out: another secret ends all of them. */
   constructor(secret: string | Buffer) {
     const derive = (info: string) => Buffer.from(hkdfSync("sha256", secret, "", info, 32));
-    this.sealKey = derive("novogent relay address");
-    this.nonceKey = derive("novogent relay nonce");
+    this.sealKey = derive("helpovi relay address");
+    this.nonceKey = derive("helpovi relay nonce");
   }
 
   seal({ token, environment, sender }: Phone): string {

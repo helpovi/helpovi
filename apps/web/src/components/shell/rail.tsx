@@ -10,10 +10,10 @@ import {
   railPageAt,
   viewPath,
   useLostConnection,
-} from "@novogent/core";
-import { useMenuChanges, useRailMenu } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import { useMenuChanges, useRailMenu } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {

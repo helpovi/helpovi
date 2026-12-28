@@ -1,4 +1,4 @@
-import type { AvatarLook } from "@novogent/avatar";
+import type { AvatarLook } from "@helpovi/avatar";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { View } from "react-native";
 import { WebView } from "react-native-webview";

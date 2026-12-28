@@ -1,4 +1,4 @@
-import type { Preset, Routine } from "@novogent/api/schemas/routines";
+import type { Preset, Routine } from "@helpovi/api/schemas/routines";
 import {
   FIELD_WORDS,
   IDEAS,
@@ -6,12 +6,12 @@ import {
   WHEN_KINDS,
   type GalleryKey,
   type RoutineDraft,
-} from "@novogent/core";
-import { useNewRoutine, type NewRoutineView } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Input, Textarea } from "@novogent/ui/components/field";
-import { Skeleton, SkeletonGroup } from "@novogent/ui/components/skeleton";
+} from "@helpovi/core";
+import { useNewRoutine, type NewRoutineView } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Input, Textarea } from "@helpovi/ui/components/field";
+import { Skeleton, SkeletonGroup } from "@helpovi/ui/components/skeleton";
 import { useNavigate } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
@@ -343,7 +343,7 @@ function PageForm({
   );
 }
 
-/** One of a ready-made routine's own fields, in Novogent's words when it has them. */
+/** One of a ready-made routine's own fields, in Helpovi's words when it has them. */
 function PresetInput({
   preset,
   field,

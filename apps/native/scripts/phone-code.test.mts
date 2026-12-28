@@ -13,14 +13,14 @@ const release = {
   nativeVersion: 3,
   version: "1.2.3",
   createdAt: new Date(0),
-  config: { scheme: "novogent" },
+  config: { scheme: "helpovi" },
 };
 const code = (text: string) =>
   signedCode(exported, (path) => Buffer.from(`${text} ${path}`), release, privateKey);
 
 test("the signature proves the manifest, and the manifest every file", () => {
   const { manifest, signature, files } = code("one");
-  const proof = /^sig="([^"]+)", keyid="novogent"$/.exec(signature)?.[1] ?? "";
+  const proof = /^sig="([^"]+)", keyid="helpovi"$/.exec(signature)?.[1] ?? "";
   const holds = (text: string) =>
     verify("RSA-SHA256", Buffer.from(text), publicKey, Buffer.from(proof, "base64"));
   assert.ok(holds(manifest));

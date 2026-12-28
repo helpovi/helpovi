@@ -1,4 +1,4 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Commands on a person's computer".
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Commands on a person's computer".
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 
@@ -106,7 +106,7 @@ export function runCommand(command: Command): RunningCommand {
   const output = new Tail(OUTPUT_BYTES);
   // Its name is new each time, not only its value: Hermes carries exported variables from one
   // command into the next, where an old value would take the place of the new one.
-  const marker = `NOVOGENT_COMMAND_${randomBytes(16).toString("hex")}`;
+  const marker = `HELPOVI_COMMAND_${randomBytes(16).toString("hex")}`;
   const failed = (text: string): RunningCommand => ({
     done: Promise.resolve({ output: text, exit_code: NOT_STARTED, truncated: false }),
     cancel: () => undefined,

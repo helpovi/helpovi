@@ -1,4 +1,4 @@
-import { extensionOf } from "@novogent/api/schemas/file-kinds";
+import { extensionOf } from "@helpovi/api/schemas/file-kinds";
 
 /** How the Files page shows a file in place. */
 export type FileViewer =

@@ -38,7 +38,7 @@ describe("command layer", () => {
   });
 
   it("resolves a unit by package name, short name and directory", () => {
-    expect(unitCommand(ctx, "@novogent/widgets").data).toBe(unit);
+    expect(unitCommand(ctx, "@helpovi/widgets").data).toBe(unit);
     expect(unitCommand(ctx, "widgets").data).toBe(unit);
     expect(unitCommand(ctx, "packages/widgets").data).toBe(unit);
     expect(unitCommand(ctx, "widgets").text).toContain("widgets.list");

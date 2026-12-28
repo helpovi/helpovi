@@ -1,5 +1,5 @@
 # Every shared control on one page: a press, a choice, a sheet with its search, a menu and a message.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -8,7 +8,7 @@ appId: com.novogent.bot
     visible:
       id: "address"
     timeout: 20000
-- openLink: novogent://controls
+- openLink: helpovi://controls
 # iOS asks first, in the phone's language.
 - tapOn:
     text: "Open|Aç"

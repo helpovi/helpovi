@@ -5,9 +5,9 @@ import {
   SIGN_IN_OUTCOME_KEYS,
   signInAnswer,
   type SignInOutcome,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { buttonVariants } from "@novogent/ui/components/button";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants } from "@helpovi/ui/components/button";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
@@ -20,7 +20,7 @@ const onPhone = () =>
 
 /**
  * Where a connection's service sends the browser back after its sign-in. The page hands the answer
- * to Novogent's server, which forwards it to Hermes only for a sign-in this signed-in person
+ * to Helpovi's server, which forwards it to Hermes only for a sign-in this signed-in person
  * started, then says how it went and closes the tab it was opened in.
  */
 export const Route = createFileRoute("/connection-return/$connection")({

@@ -5,7 +5,7 @@ import {
   type BotConnection,
   type TranscriptPage,
   type TranscriptRow,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { z } from "zod";
 
 import type { Asker } from "../access/authority";

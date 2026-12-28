@@ -1,6 +1,6 @@
-import { useVoiceStatus } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { DropdownMenuCheckboxItem } from "@novogent/ui/components/dropdown-menu";
+import { useVoiceStatus } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { DropdownMenuCheckboxItem } from "@helpovi/ui/components/dropdown-menu";
 
 import { useReadsReplies } from "@/lib/use-reads-replies";
 

@@ -1,4 +1,4 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 import type {
   Learning,
   LearningSettings,
@@ -6,8 +6,8 @@ import type {
   MemoryKind,
   MemoryOverview,
   PendingWrite,
-} from "@novogent/api/schemas/memory";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/memory";
+import { useTranslation } from "@helpovi/i18n";
 import { type QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 

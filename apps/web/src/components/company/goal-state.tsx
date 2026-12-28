@@ -1,7 +1,7 @@
-import type { GoalStanding } from "@novogent/api/schemas/goal-state";
-import { useGoalWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import type { GoalStanding } from "@helpovi/api/schemas/goal-state";
+import { useGoalWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 
 const DOT = {
   onTrack: "bg-success",

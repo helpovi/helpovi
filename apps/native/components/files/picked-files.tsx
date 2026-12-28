@@ -1,8 +1,8 @@
-import { isImageType } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Menu } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
+import { isImageType } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Menu } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Camera, ClipboardPaste, FileUp, ImagePlus, RotateCw, X } from "lucide-react-native";
 import { useCallback, useState } from "react";
 import { Image, Pressable, ScrollView, View } from "react-native";

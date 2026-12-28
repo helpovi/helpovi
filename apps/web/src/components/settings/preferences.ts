@@ -5,7 +5,7 @@ import {
   parseTheme,
   rootFontPercent,
   type TextSize,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   changeLanguage,
   directionOf,
@@ -13,7 +13,7 @@ import {
   languages,
   useTranslation,
   type Language,
-} from "@novogent/i18n";
+} from "@helpovi/i18n";
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 import "./preferences.css";

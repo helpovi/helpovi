@@ -1,13 +1,13 @@
 import { BindingError } from "./company/bindings";
 import { recheckMain } from "./company/conversations";
-import { NoSuchBot, NoSuchTopic } from "@novogent/hermes";
+import { NoSuchBot, NoSuchTopic } from "@helpovi/hermes";
 import { ORPCError, os } from "@orpc/server";
 
 import type { Access } from "./access/access";
 import { enforceAccess, type Decided } from "./access/enforce";
 import { whileAllowed } from "./live/while-allowed";
 
-import type { Actor } from "@novogent/db/audit";
+import type { Actor } from "@helpovi/db/audit";
 import type { Context, Person } from "./context";
 
 export const o = os.$context<Context>();

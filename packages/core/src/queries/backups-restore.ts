@@ -1,4 +1,4 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 import {
   BACKUP_UPLOAD_CHUNK_BYTES,
   type BackupStatus,
@@ -7,8 +7,8 @@ import {
   type RestoreProblem,
   type RestoreSource,
   type RestoreStage,
-} from "@novogent/api/schemas/backups";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/backups";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -54,7 +54,7 @@ const pause = (ms: number, signal: AbortSignal) =>
 
 /**
  * Starts a restore, or follows the one running, through the server's stop and start: the stream
- * ends or breaks when the restore stops Novogent, and the page reads how it ended once the server
+ * ends or breaks when the restore stops Helpovi, and the page reads how it ended once the server
  * answers again. A restore that replaced the accounts signs the person out, which `away` says.
  */
 function useRestoreRun() {

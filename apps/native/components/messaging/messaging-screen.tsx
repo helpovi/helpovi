@@ -1,8 +1,8 @@
-import type { ChannelId } from "@novogent/api/schemas/messaging";
-import { useBotMessaging } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { ChannelId } from "@helpovi/api/schemas/messaging";
+import { useBotMessaging } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { TriangleAlert } from "lucide-react-native";
 import { View } from "react-native";
 

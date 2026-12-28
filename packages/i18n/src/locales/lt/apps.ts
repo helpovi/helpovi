@@ -94,9 +94,9 @@ export const apps: Translated = {
     preview: "Jūsų padaryta nuotrauka",
     limit: "Įrašas gali trukti iki 10 minučių.",
     refused:
-      "Šis įrenginys neleidžia „Novogent“ to naudoti. Suteikite leidimą naršyklės arba įrenginio nustatymuose ir bandykite dar kartą.",
-    missing: "Šiame įrenginyje „Novogent“ nerado tinkamos kameros ar mikrofono.",
-    insecure: "Tai veikia tik tada, kai „Novogent“ atidarytas https adresu.",
+      "Šis įrenginys neleidžia „Helpovi“ to naudoti. Suteikite leidimą naršyklės arba įrenginio nustatymuose ir bandykite dar kartą.",
+    missing: "Šiame įrenginyje „Helpovi“ nerado tinkamos kameros ar mikrofono.",
+    insecure: "Tai veikia tik tada, kai „Helpovi“ atidarytas https adresu.",
     failed: "Nepavyko įjungti. Galbūt kamerą ar mikrofoną naudoja kita programa.",
     retry: "Bandyti dar kartą",
   },

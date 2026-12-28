@@ -1,5 +1,5 @@
-import type { Context } from "@novogent/api/context";
-import { LIVE_SOCKET_PATH } from "@novogent/api/schemas/live-socket";
+import type { Context } from "@helpovi/api/context";
+import { LIVE_SOCKET_PATH } from "@helpovi/api/schemas/live-socket";
 import type { RPCHandler } from "@orpc/server/ws";
 
 import { socketRoute, watchSocket } from "./sockets";

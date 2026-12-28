@@ -1,15 +1,15 @@
-import { TEXT_SIZES, THEMES, type TextSize, type Theme } from "@novogent/api/schemas/appearance";
-import { languages, type Language } from "@novogent/i18n/languages";
+import { TEXT_SIZES, THEMES, type TextSize, type Theme } from "@helpovi/api/schemas/appearance";
+import { languages, type Language } from "@helpovi/i18n/languages";
 
 import { languageName } from "../voice/speech-language.ts";
 
-// How Novogent looks on a device: the theme, the text size and the language. Each person's choice
+// How Helpovi looks on a device: the theme, the text size and the language. Each person's choice
 // lives in their account (`useAppearance`); each device also keeps the last value it applied (the
 // browser's storage, the phone's), so its first frame and the sign-in page already wear it.
 // Platforms read and write that stored copy; this module owns the defaults and the storage keys
 // every platform shares.
 
-export { TEXT_SIZES, THEMES, type TextSize, type Theme } from "@novogent/api/schemas/appearance";
+export { TEXT_SIZES, THEMES, type TextSize, type Theme } from "@helpovi/api/schemas/appearance";
 
 /** How much each text size scales the root font size; every size and space follows it. */
 export const TEXT_SCALE: Readonly<Record<TextSize, number>> = {
@@ -22,9 +22,9 @@ export const TEXT_SCALE: Readonly<Record<TextSize, number>> = {
 
 /** Storage keys, the same on every platform. The web theme key is also next-themes' own. */
 export const PREFERENCE_KEYS = {
-  theme: "novogent-theme",
-  textSize: "novogent-text-size",
-  language: "novogent-language",
+  theme: "helpovi-theme",
+  textSize: "helpovi-text-size",
+  language: "helpovi-language",
 } as const;
 
 const isOneOf = <T extends string>(values: readonly T[], raw: unknown): raw is T =>

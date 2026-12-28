@@ -1,7 +1,7 @@
-import { filterCounts, groupRosterRow } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { FilterPills } from "@novogent/ui/components/filter-pills";
-import { cn } from "@novogent/ui/lib/utils";
+import { filterCounts, groupRosterRow } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { FilterPills } from "@helpovi/ui/components/filter-pills";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useMemo } from "react";
 
 import { useShell } from "@/components/shell/shell-context";

@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Tsallake",
   welcome: {
-    title: "Ga Novogent",
+    title: "Ga Helpovi",
     body: "Bots da ke yi muku aiki a kwamfutarku.",
     start: "Fara",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Ku mayar da shi naku",
     body: "Ku zaɓi harshe da kamanni. Kuna iya canza su a kowane lokaci a Saituna.",
     detected: "An ɗauko daga harshen wannan na’urar.",
-    fallback: "Novogent ba ya jin harshen wannan na’urar tukuna, don haka an fara da Turanci.",
+    fallback: "Helpovi ba ya jin harshen wannan na’urar tukuna, don haka an fara da Turanci.",
     continue: "Ci gaba",
   },
   ready: {
     title: "Ana shiryawa",
-    body: "Novogent na haɗuwa da Hermes.",
+    body: "Helpovi na haɗuwa da Hermes.",
     slow: "Ana ci gaba. Farawar farko na iya ɗaukar minti ɗaya ko biyu.",
     failedTitle: "An kasa haɗuwa da Hermes",
     failedBody:
-      "Server na Novogent ya kasa haɗuwa da Hermes. Ku tabbatar Hermes na aiki, sannan ku sake gwadawa.",
+      "Server na Helpovi ya kasa haɗuwa da Hermes. Ku tabbatar Hermes na aiki, sannan ku sake gwadawa.",
     retry: "Sake gwadawa",
     later: "Tsallake tukuna",
   },
@@ -44,7 +44,7 @@ export const onboarding: Translated = {
     body: "Da wannan Bot za ku fara hira. Kuna iya canza sunansa a kowane lokaci.",
   },
   purpose: {
-    title: "Me kuke son yi da Novogent?",
+    title: "Me kuke son yi da Helpovi?",
     body: "Zaɓinku zai tsara menu da hirarku ta farko da Bot. Kuna iya amfani da komai duk abin da kuka zaɓa.",
     personal: {
       title: "Mataimaki na kaina",
@@ -97,7 +97,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Ana kan kafa wurin aikinku",
-    body: "Wanda ya kafa Novogent bai gama ba tukuna. Wannan shafin zai ci gaba da kansa idan ya gama.",
+    body: "Wanda ya kafa Helpovi bai gama ba tukuna. Wannan shafin zai ci gaba da kansa idan ya gama.",
     model: "Abin da ya rage: model ɗin da Bots za su yi tunani da shi.",
     bot: "Ana kan shirya babban Bot.",
     lookAround: "Zagaya duk da haka",

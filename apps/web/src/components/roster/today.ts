@@ -1,5 +1,5 @@
-import { dateFormat } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import { dateFormat } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 
 /** Today's weekday and date in the person's language ("Thursday, 17 December"), over the Bots. */
 export function useToday(): string {

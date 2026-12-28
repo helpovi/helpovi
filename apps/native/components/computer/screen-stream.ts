@@ -3,7 +3,7 @@ import {
   type screenPagePainter,
   screenPath,
   type ScreenStream,
-} from "@novogent/core";
+} from "@helpovi/core";
 
 /**
  * This app's key for its live views; the server ties a take over to it. It names a view and opens

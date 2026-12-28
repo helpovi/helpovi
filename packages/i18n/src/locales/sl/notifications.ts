@@ -159,23 +159,23 @@ export const notifications: Translated = {
     title: "Obvestila",
     toggle: "Obvestila",
     about:
-      "Novogent vas obvesti, ko Bot konča, vas potrebuje ali ima novice iz rutine, tudi ko je aplikacija zaprta.",
+      "Helpovi vas obvesti, ko Bot konča, vas potrebuje ali ima novice iz rutine, tudi ko je aplikacija zaprta.",
     android:
       "Če jih želite dobiti takoj, v nastavitvah Androida porabo baterije za svoj brskalnik nastavite na »Neomejeno«.",
     blocked:
-      "Obvestila so za Novogent blokirana. Dovolite jih v nastavitvah brskalnika za to spletno mesto, nato jih vklopite tukaj.",
+      "Obvestila so za Helpovi blokirana. Dovolite jih v nastavitvah brskalnika za to spletno mesto, nato jih vklopite tukaj.",
     insecure:
-      "Obvestila potrebujejo varen naslov. Če jih želite vklopiti, odprite Novogent na naslovu https.",
+      "Obvestila potrebujejo varen naslov. Če jih želite vklopiti, odprite Helpovi na naslovu https.",
     desktop: "Namizna aplikacija med delovanjem sama prikazuje obvestila po teh nastavitvah.",
-    unsupported: "Ta brskalnik ne more prejemati obvestil iz Novogenta.",
-    homeScreenPhone: "Če jih želite prejemati na tem iPhonu, dodajte Novogent na začetni zaslon.",
-    homeScreenPad: "Če jih želite prejemati na tem iPadu, dodajte Novogent na začetni zaslon.",
+    unsupported: "Ta brskalnik ne more prejemati obvestil iz Helpovija.",
+    homeScreenPhone: "Če jih želite prejemati na tem iPhonu, dodajte Helpovi na začetni zaslon.",
+    homeScreenPad: "Če jih želite prejemati na tem iPadu, dodajte Helpovi na začetni zaslon.",
     homeScreenSteps:
-      "Tapnite »Deli«, nato »Dodaj na začetni zaslon«. Odprite Novogent z začetnega zaslona in tukaj vklopite obvestila.",
+      "Tapnite »Deli«, nato »Dodaj na začetni zaslon«. Odprite Helpovi z začetnega zaslona in tukaj vklopite obvestila.",
     noPush:
       "Tega brskalnika ni bilo mogoče prijaviti na obvestila. Če uporabljate zasebno okno, poskusite v običajnem.",
     unreachable:
-      "Obvestil ni bilo mogoče vklopiti, ker Novogent ni dosegljiv. Preverite povezavo in poskusite znova.",
+      "Obvestil ni bilo mogoče vklopiti, ker Helpovi ni dosegljiv. Preverite povezavo in poskusite znova.",
     loadError: "Nastavitev obvestil ni bilo mogoče naložiti.",
     test: "Pošlji preizkusno obvestilo",
     testNote: "V to napravo, da vidite, ali obvestila prihajajo.",
@@ -234,8 +234,8 @@ export const notifications: Translated = {
       title: "Klici",
       toggle: "Klici Botov",
       off: "Noben Bot vas tukaj ne kliče.",
-      on: "Zvoni tam, kjer je Novogent odprt, v tihih urah pa nikoli.",
-      onOwnQuiet: "Zvoni tam, kjer je Novogent odprt, v tihih urah pa samo ob pomembni zadevi.",
+      on: "Zvoni tam, kjer je Helpovi odprt, v tihih urah pa nikoli.",
+      onOwnQuiet: "Zvoni tam, kjer je Helpovi odprt, v tihih urah pa samo ob pomembni zadevi.",
       asked: "Ko prosite za klic",
       askedNote: "Na primer »pokliči me, ko končaš«.",
       notAskedBots: "Boti, ki vas ne kličejo več »na vašo željo«",

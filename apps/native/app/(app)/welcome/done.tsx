@@ -1,6 +1,6 @@
-import { useMeetMainBot } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { LoadError } from "@novogent/ui-native/components/states";
+import { useMeetMainBot } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { LoadError } from "@helpovi/ui-native/components/states";
 
 import { DoneScene } from "@/components/onboarding/done-scene";
 import { SetupWait } from "@/components/onboarding/getting-ready";

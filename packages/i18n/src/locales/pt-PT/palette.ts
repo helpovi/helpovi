@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "lembrar honcho recordar esquecer memória",
       server: "hermes diagnóstico armazenamento disco atualizar servidor",
       deleted: "lixo reciclagem anular repor restaurar eliminados",
-      about: "novogent versão licença novidades acerca",
+      about: "helpovi versão licença novidades acerca",
     },
     home: "início inicio começo principal lista conversas chats home",
     settings: "preferências opções aspeto configurações definições",

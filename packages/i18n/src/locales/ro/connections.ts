@@ -5,7 +5,7 @@ export const connections: Translated = {
   intro:
     "Conexiuni pe care {{name}} le poate folosi pentru tine. Te conectezi la fiecare o singură dată.",
   insecure:
-    "La cele mai multe conexiuni te poți conecta doar prin https sau de pe acest computer. Deschide Novogent prin https ca să le adaugi.",
+    "La cele mai multe conexiuni te poți conecta doar prin https sau de pe acest computer. Deschide Helpovi prin https ca să le adaugi.",
   search: "Caută conexiuni",
   noMatch: "Niciun rezultat pentru „{{query}}”.",
   onBot: "Folosite de {{name}}",
@@ -40,7 +40,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "Se deschide {{service}}…",
-    signInNote: "Te conectezi chiar pe pagina {{service}}. Novogent nu îți vede niciodată parola.",
+    signInNote: "Te conectezi chiar pe pagina {{service}}. Helpovi nu îți vede niciodată parola.",
     openNote:
       "{{service}} funcționează imediat ce adaugi conexiunea, fără să te conectezi cu un cont.",
     signingIn: "Conectează-te pe pagina {{service}}, apoi revino aici.",
@@ -75,7 +75,7 @@ export const connections: Translated = {
     partner:
       "{{app}} se conectează prin Nous Research, creatorii Hermes. Ce citește sau schimbă un Bot acolo trece prin serverele lor. Conectarea este gratuită.",
     asked:
-      "Cât timp un cont este conectat, Novogent întreabă Nous Research cam o dată pe oră, și cu puțin înainte de o rutină care îl folosește, dacă mai este conectat. Nu citește nimic din e-mailul, calendarul sau mesajele tale.",
+      "Cât timp un cont este conectat, Helpovi întreabă Nous Research cam o dată pe oră, și cu puțin înainte de o rutină care îl folosește, dacă mai este conectat. Nu citește nimic din e-mailul, calendarul sau mesajele tale.",
     signInWith: "Conectează-te cu {{service}}",
     asking: "Se cere pagina de conectare…",
     waiting:
@@ -174,8 +174,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Serviciul nu permite încă o conectare prin Hermes.",
     insecure:
-      "Serviciul acceptă conectarea doar de la o adresă securizată. Deschide Novogent prin https ca să îl conectezi.",
-    returnRefused: "Serviciul nu a acceptat adresa Novogent.",
+      "Serviciul acceptă conectarea doar de la o adresă securizată. Deschide Helpovi prin https ca să îl conectezi.",
+    returnRefused: "Serviciul nu a acceptat adresa Helpovi.",
     expired: "Conectarea a durat prea mult. Încearcă din nou.",
     rejected: "Conectarea a fost anulată pe pagina serviciului.",
     failed: "Nu s-a putut conecta. Încearcă din nou peste puțin timp.",
@@ -209,14 +209,14 @@ export const connections: Translated = {
   return: {
     title: "Conectare",
     finishing: "Se finalizează conectarea…",
-    received: "Te-ai conectat la {{service}}. Poți închide fila și reveni la Novogent.",
-    expired: "Conectarea a expirat. Revino la Novogent și conectează din nou {{service}}.",
+    received: "Te-ai conectat la {{service}}. Poți închide fila și reveni la Helpovi.",
+    expired: "Conectarea a expirat. Revino la Helpovi și conectează din nou {{service}}.",
     used: "Conectarea era deja finalizată. Poți închide fila.",
     refused: "Conectarea a fost începută de altcineva. Conectează {{service}} din contul tău.",
-    signedOut: "Conectează-te la Novogent în acest browser, apoi conectează din nou {{service}}.",
-    failed: "Nu s-a putut finaliza conectarea. Revino la Novogent și încearcă din nou.",
+    signedOut: "Conectează-te la Helpovi în acest browser, apoi conectează din nou {{service}}.",
+    failed: "Nu s-a putut finaliza conectarea. Revino la Helpovi și încearcă din nou.",
     denied: "Conectarea a fost anulată pe pagina {{service}}.",
-    goBack: "Înapoi la Novogent",
+    goBack: "Înapoi la Helpovi",
   },
   card: {
     title_one: "{{name}} vrea să adauge o conexiune",

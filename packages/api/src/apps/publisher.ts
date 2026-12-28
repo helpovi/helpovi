@@ -1,7 +1,7 @@
-import type { BotRights } from "@novogent/auth/bot-access";
-import { readReach } from "@novogent/auth/bot-reach";
-import type { appVersion } from "@novogent/db/schema/apps";
-import { botBinding, hermesInstallation } from "@novogent/db/schema/installations";
+import type { BotRights } from "@helpovi/auth/bot-access";
+import { readReach } from "@helpovi/auth/bot-reach";
+import type { appVersion } from "@helpovi/db/schema/apps";
+import { botBinding, hermesInstallation } from "@helpovi/db/schema/installations";
 import { ORPCError } from "@orpc/server";
 import { and, eq, isNull } from "drizzle-orm";
 

@@ -148,7 +148,7 @@ export type PluginReload = "reloaded" | "absent" | "failed";
 
 /**
  * Asks the gateway that serves the profile to load its plugins again, so a plugin whose files
- * changed (the Novogent plugin after an update) serves its new hooks at once and its new tools and
+ * changed (the Helpovi plugin after an update) serves its new hooks at once and its new tools and
  * prompt sections from the Bot's next session.
  */
 export async function reloadPlugins(

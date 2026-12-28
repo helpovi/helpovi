@@ -2,7 +2,7 @@
  * The app's own page about Bots on this computer (ADR-031): the Bots the person answered about with
  * their switch, what ran since the app started, and the one press that ends all of it.
  */
-import { directionOf } from "@novogent/i18n/languages";
+import { directionOf } from "@helpovi/i18n/languages";
 
 import type { ComputerRun, ComputerState, ComputerWorkspace } from "../shared/computer.ts";
 import { element, keepingFocus, make } from "../shared/page.ts";
@@ -16,7 +16,7 @@ interface ComputerBridge {
 
 declare global {
   interface Window {
-    novogentComputer?: ComputerBridge;
+    helpoviComputer?: ComputerBridge;
   }
 }
 
@@ -180,4 +180,4 @@ async function start(bridge: ComputerBridge): Promise<void> {
   await refresh();
 }
 
-if (window.novogentComputer) void start(window.novogentComputer);
+if (window.helpoviComputer) void start(window.helpoviComputer);

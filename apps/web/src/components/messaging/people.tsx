@@ -1,8 +1,8 @@
-import type { AllowedPerson } from "@novogent/api/schemas/messaging";
-import type { AccessRequestsState } from "@novogent/core";
-import { useAllowedPerson } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { AllowedPerson } from "@helpovi/api/schemas/messaging";
+import type { AccessRequestsState } from "@helpovi/core";
+import { useAllowedPerson } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useId } from "react";
 
 import { RequestCard } from "@/components/access/request-card";

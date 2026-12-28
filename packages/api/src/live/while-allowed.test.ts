@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { session } from "@novogent/db/schema/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { session } from "@helpovi/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import { ORPCError } from "@orpc/server";
 import { eq } from "drizzle-orm";
 

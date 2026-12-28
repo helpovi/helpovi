@@ -1,6 +1,6 @@
-import { accessChanged, claimAsOwnerIn } from "@novogent/auth/bot-access";
-import { addPeopleIn, endPartIn, readSharedOne } from "@novogent/auth/shared-conversations";
-import type { Tx } from "@novogent/db/audit";
+import { accessChanged, claimAsOwnerIn } from "@helpovi/auth/bot-access";
+import { addPeopleIn, endPartIn, readSharedOne } from "@helpovi/auth/shared-conversations";
+import type { Tx } from "@helpovi/db/audit";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 

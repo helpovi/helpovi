@@ -307,7 +307,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF și diapozitive",
     intro:
-      "Novogent arată atunci diapozitivele în aplicație și salvează rapoartele ca fișiere Word și PDF, iar Boții își verifică documentele înainte de livrare.",
+      "Helpovi arată atunci diapozitivele în aplicație și salvează rapoartele ca fișiere Word și PDF, iar Boții își verifică documentele înainte de livrare.",
     open: "Configurează",
     size: "Descarcă pe server cam {{size}} și are nevoie de 3 GB de spațiu liber acolo. Nu costă nimic.",
     small: "Descarcă pe server câteva programe mici. Nu costă nimic.",
@@ -331,10 +331,10 @@ export const files: Translated = {
       try: "Este acolo, dar o probă nu a dat un document.",
     },
     byBot:
-      "Diapozitivele și fișierele PDF au nevoie de LibreOffice, un program gratuit pe care Novogent nu îl poate aduce pe acest server. {{main}} poate să se ocupe.",
+      "Diapozitivele și fișierele PDF au nevoie de LibreOffice, un program gratuit pe care Helpovi nu îl poate aduce pe acest server. {{main}} poate să se ocupe.",
     ask: "Întreabă {{main}}",
     draft:
-      "Instalează LibreOffice pe acest server, ca Novogent să poată arăta diapozitive și salva fișiere PDF. Programul lui se numește soffice.",
+      "Instalează LibreOffice pe acest server, ca Helpovi să poată arăta diapozitive și salva fișiere PDF. Programul lui se numește soffice.",
   },
   archive: {
     counting: "Se numără fișierele…",
@@ -364,7 +364,7 @@ export const files: Translated = {
       locked:
         "{{name}} este protejat cu parolă. Dezarhivează-l pe computerul tău și încarcă fișierele.",
       broken:
-        "{{name}} este deteriorat sau nu este un zip pe care Novogent îl poate citi. Nu s-a păstrat nimic.",
+        "{{name}} este deteriorat sau nu este un zip pe care Helpovi îl poate citi. Nu s-a păstrat nimic.",
       failed: "Nu s-a putut dezarhiva {{name}}. Nu s-a păstrat nimic.",
     },
   },
@@ -493,8 +493,8 @@ export const files: Translated = {
     back: "{{name}} a revenit la versiunea din {{when}}",
     backUnnamed: "A revenit la versiunea din {{when}}",
     tooLarge: "prea mare ca să fie păstrat, deci doar trecut în listă",
-    onlyListed: "La {{size}}, fișierul este prea mare ca Novogent să păstreze o copie.",
-    note: "Novogent păstrează ultimele {{max}} versiuni timp de {{days}} zile, și după ștergerea fișierului, iar backupurile le includ. Doar oamenii din această conversație le pot deschide.",
+    onlyListed: "La {{size}}, fișierul este prea mare ca Helpovi să păstreze o copie.",
+    note: "Helpovi păstrează ultimele {{max}} versiuni timp de {{days}} zile, și după ștergerea fișierului, iar backupurile le includ. Doar oamenii din această conversație le pot deschide.",
     others: "Livrate și acestea",
     othersNote: "Fișiere cu nume aproape identice, salvate de Bot în alt loc.",
     use: "Folosește această versiune",
@@ -505,11 +505,11 @@ export const files: Translated = {
     forgotten: "Versiunile s-au șters.",
     forgetFailed: "Nu s-au putut șterge versiunile.",
     missing:
-      "Novogent nu mai păstrează versiuni ale acestui fișier sau nu poți deschide conversația lui.",
+      "Helpovi nu mai păstrează versiuni ale acestui fișier sau nu poți deschide conversația lui.",
     loadError: "Nu s-au putut citi versiunile fișierului.",
     confirm: {
       title: "Ștergi versiunile fișierului {{name}}?",
-      text: "Fiecare versiune păstrată de Novogent se șterge definitiv. Fișierul rămâne unde l-a salvat Botul. Backupurile mai vechi conțin în continuare versiunile.",
+      text: "Fiecare versiune păstrată de Helpovi se șterge definitiv. Fișierul rămâne unde l-a salvat Botul. Backupurile mai vechi conțin în continuare versiunile.",
       cancel: "Păstrează-le",
       confirm: "Șterge versiunile",
     },
@@ -523,7 +523,7 @@ export const files: Translated = {
     },
     space: {
       title: "Spațiu pentru versiunile fișierelor",
-      note: "Novogent păstrează versiuni ale fișierelor livrate de Boți. Folosit acum: {{used}}. Când se umple, cele mai vechi dispar primele.",
+      note: "Helpovi păstrează versiuni ale fișierelor livrate de Boți. Folosit acum: {{used}}. Când se umple, cele mai vechi dispar primele.",
       nothing: "nimic",
       failed: "Nu s-a putut schimba spațiul.",
     },

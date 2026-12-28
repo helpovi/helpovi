@@ -122,7 +122,7 @@ export const callPersonInputSchema = z
       ),
   ])
   .describe(
-    "Rings Novogent on the open apps of the person this turn is for; it calls no phone number and " +
+    "Rings Helpovi on the open apps of the person this turn is for; it calls no phone number and " +
       "nobody else. Read `ringing` in the result: when it is false, `message` says why, and the " +
       "person got a note instead, so do not try again.",
   );

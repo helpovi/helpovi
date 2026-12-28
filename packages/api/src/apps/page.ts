@@ -3,18 +3,18 @@ import { APP_TITLE_MAX } from "../schemas/apps";
 import { tagsOf, textElements } from "./markup";
 
 // An app of one page (ADR-028): an HTML file a Bot wrote, published as it stands. What the app is
-// comes from an optional `novogent-app` block in the page, else from the file's name and its title;
+// comes from an optional `helpovi-app` block in the page, else from the file's name and its title;
 // the files the page names beside itself are published with it.
 
 /** The stylesheet a publish compiles for the page's Tailwind classes and icons; only such an app has it. */
-export const PAGE_STYLES = "novogent-page.css";
+export const PAGE_STYLES = "helpovi-page.css";
 
 /** The page's own room and ground where it opens as a screen; the page's own rules win over it. */
 export const PAGE_BASE =
   "body{box-sizing:border-box;margin:0;min-height:100dvh;padding:20px;}" +
   'body[data-surface="bleed"],body:has(>[data-surface="bleed"]){padding:0;}';
 
-const BLOCK_ID = /\bid\s*=\s*["']?novogent-app\b/i;
+const BLOCK_ID = /\bid\s*=\s*["']?helpovi-app\b/i;
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" };
 
 const titleIn = (page: string): string =>
@@ -124,7 +124,7 @@ export function pageProblems(
   return [
     ...(origins.size > 0
       ? [
-          `It loads from ${[...origins].slice(0, 5).join(", ")}, which the app may not reach. Add each to "network" in the page's novogent-app block, or leave it out.`,
+          `It loads from ${[...origins].slice(0, 5).join(", ")}, which the app may not reach. Add each to "network" in the page's helpovi-app block, or leave it out.`,
         ]
       : []),
     ...(lost.length > 0

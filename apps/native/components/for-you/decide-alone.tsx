@@ -1,6 +1,6 @@
-import type { DecideAloneOffer } from "@novogent/api/schemas/decide-alone";
-import { useDecideAloneOffer } from "@novogent/core/queries";
-import { Text } from "@novogent/ui-native/components/text";
+import type { DecideAloneOffer } from "@helpovi/api/schemas/decide-alone";
+import { useDecideAloneOffer } from "@helpovi/core/queries";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Signpost } from "lucide-react-native";
 import { View } from "react-native";
 

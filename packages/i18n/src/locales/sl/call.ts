@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "Klici »na vašo željo« so za Bota {{name}} izklopljeni. Znova jih lahko dovolite v nastavitvah.",
     over: "Ta klic je že končan.",
-    failed: "To ni prišlo do Novogenta. Poskusite znova.",
+    failed: "To ni prišlo do Helpovija. Poskusite znova.",
   },
   why: {
     question: "Za nadaljevanje potrebujem vaš odgovor.",

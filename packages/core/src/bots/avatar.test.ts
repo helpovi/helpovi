@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { BotAvatar } from "@novogent/api/schemas/bots";
-import { defaultAvatar, plainLook } from "@novogent/avatar";
+import type { BotAvatar } from "@helpovi/api/schemas/bots";
+import { defaultAvatar, plainLook } from "@helpovi/avatar";
 
 import { draftAvatar, sameAvatar } from "./avatar.ts";
 

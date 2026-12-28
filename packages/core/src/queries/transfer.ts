@@ -1,10 +1,10 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 import {
   type SettingsChoices,
   settingsChoicesSchema,
   type SettingsImport,
-} from "@novogent/api/schemas/transfer";
-import { joinList, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/transfer";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -12,7 +12,7 @@ import { useState } from "react";
 import type { RosterState } from "../react/use-roster.ts";
 import { useApi } from "./api.ts";
 
-// Moving a company to another Novogent and handing it over to other owners.
+// Moving a company to another Helpovi and handing it over to other owners.
 
 const quietly = { meta: { ownErrorState: true } } as const;
 

@@ -1,4 +1,4 @@
-import { setup } from "@novogent/hermes";
+import { setup } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 

@@ -11,9 +11,9 @@ import { z } from "zod";
 import { HermesHub } from "./hub";
 import { arrivingProfile, exportProfile, importProfile, ProfileRefused } from "./profiles";
 
-// Hermes 1.0.7 exports links, including each Bot's link to the local Novogent plugin.
+// Hermes 1.0.7 exports links, including each Bot's link to the local Helpovi plugin.
 
-const work = await mkdtemp(join(tmpdir(), "novogent-export-test-"));
+const work = await mkdtemp(join(tmpdir(), "helpovi-export-test-"));
 after(() => rm(work, { recursive: true, force: true }));
 
 const LONG = "a-skill-whose-folder-name-is-long-enough-to-need-an-extended-header-in-a-tar-archive";
@@ -28,9 +28,9 @@ const LOCAL = [
   "gateway-connections.json",
   "config.yaml.bak",
   "bot-desktop/browser-profile/Cookies",
-  "novogent/authority.json",
-  "novogent/server.json",
-  "plugins/novogent-memory/plugin.yaml",
+  "helpovi/authority.json",
+  "helpovi/server.json",
+  "plugins/helpovi-memory/plugin.yaml",
   "state.db",
   "state.db-wal",
   "state.db-shm",
@@ -52,11 +52,11 @@ const style = { tone: "direct", length: "short", rules: "Use tables." };
 const model = { provider: "local", default: "ledger" };
 const appearance = { hue: 31, avatar: { shape: "original" } };
 
-/** A profile folder as Novogent leaves one: its own files, the plugin linked in, a link outside. */
+/** A profile folder as Helpovi leaves one: its own files, the plugin linked in, a link outside. */
 async function profileFolder(): Promise<string> {
-  const plugin = join(work, "root", "plugins", "novogent");
+  const plugin = join(work, "root", "plugins", "helpovi");
   await mkdir(plugin, { recursive: true });
-  await writeFile(join(plugin, "plugin.yaml"), "name: novogent\n");
+  await writeFile(join(plugin, "plugin.yaml"), "name: helpovi\n");
   const profile = join(work, "root", "profiles", "ledger");
   await mkdir(join(profile, "plugins"), { recursive: true });
   await mkdir(join(profile, "skills", LONG), { recursive: true });
@@ -81,7 +81,7 @@ async function profileFolder(): Promise<string> {
       skills: { auto_load: [LONG] },
       plugins: {
         entries: {
-          novogent: {
+          helpovi: {
             settings: {
               answer_style: { ...style, secret: "fixture" },
               authority: "fixture",
@@ -98,12 +98,12 @@ async function profileFolder(): Promise<string> {
       previous_names: ["source"],
       ui_meta: {
         "hermes-bots": { title: "Ledger", session_id: "fixture" },
-        novogent: { ...appearance, botId: "fixture" },
+        helpovi: { ...appearance, botId: "fixture" },
         conversations: { history: "fixture" },
       },
     }),
   );
-  await symlink(plugin, join(profile, "plugins", "novogent"), "dir");
+  await symlink(plugin, join(profile, "plugins", "helpovi"), "dir");
   await symlink(join(work, "elsewhere.txt"), join(profile, "notes.txt"));
   return profile;
 }
@@ -118,11 +118,11 @@ async function checkPortable(profile: string, duplicate: boolean) {
     model,
     display: { busy_input_mode: "queue" },
     skills: { auto_load: [LONG] },
-    plugins: { entries: { novogent: { settings: { answer_style: style } } } },
+    plugins: { entries: { helpovi: { settings: { answer_style: style } } } },
   });
   assert.deepEqual(parseYaml(await readFile(join(profile, "profile.yaml"), "utf8")), {
     description: "Bookkeeper",
-    ui_meta: { "hermes-bots": { title: "Ledger" }, novogent: appearance },
+    ui_meta: { "hermes-bots": { title: "Ledger" }, helpovi: appearance },
   });
   assert.equal(await readFile(join(profile, "SOUL.md"), "utf8"), "You keep the books.\n");
   assert.equal(
@@ -161,7 +161,7 @@ test("an exported Bot keeps its portable files and leaves links, runtime identit
     [],
   );
   const paths = entries.map((entry) => entry.path.replace(/\/$/, ""));
-  assert.ok(!paths.includes("ledger/plugins/novogent"), "the plugin link is left out");
+  assert.ok(!paths.includes("ledger/plugins/helpovi"), "the plugin link is left out");
   assert.ok(!paths.includes("ledger/notes.txt"), "a link out of the profile is left out");
   assert.ok(paths.includes("ledger/cron/jobs.json"));
   assert.ok(paths.includes("ledger/memories/MEMORY.md"));

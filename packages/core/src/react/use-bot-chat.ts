@@ -1,6 +1,6 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { BusyInput } from "@novogent/api/schemas/bots";
-import type { SentFrom } from "@novogent/api/schemas/devices";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { BusyInput } from "@helpovi/api/schemas/bots";
+import type { SentFrom } from "@helpovi/api/schemas/devices";
 import type {
   Ask,
   AskAnswer,
@@ -9,12 +9,12 @@ import type {
   ControlTarget,
   HistoryItem,
   Upload,
-} from "@novogent/api/schemas/chat";
+} from "@helpovi/api/schemas/chat";
 import {
   splitNoteQuote,
   type LookoutAnswer,
   type LookoutDepth,
-} from "@novogent/api/schemas/lookout";
+} from "@helpovi/api/schemas/lookout";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 
 import {

@@ -4,7 +4,7 @@ import { languageOf } from "../lookout/prompts";
 // answer is read. Text sent to Bots stays English; the suggestion is in the person's language.
 
 /** The first line of the question; the development model answers by it. */
-export const SUGGEST_HEADER = "[Novogent next message]";
+export const SUGGEST_HEADER = "[Helpovi next message]";
 
 const MAX_CHARS = 120;
 const MAX_WORDS = 14;
@@ -12,7 +12,7 @@ const MAX_WORDS = 14;
 export function suggestPrompt(to: { name: string; language: string | null }): string {
   const name = to.name.replace(/\s+/g, " ").trim() || "the person";
   return `${SUGGEST_HEADER}
-This side question comes from Novogent, not from ${name}. Novogent offers ${name} one likely next message in the empty message box, which they may use or ignore.
+This side question comes from Helpovi, not from ${name}. Helpovi offers ${name} one likely next message in the empty message box, which they may use or ignore.
 
 Write the message ${name} would most likely send you next, given your last reply: one line of 2 to 12 words, in their voice, in ${languageOf(to.language)}. It is a request or an answer that moves this work on, never thanks, praise or a question you would ask them. Name the thing it is about, so that it stands on its own.
 

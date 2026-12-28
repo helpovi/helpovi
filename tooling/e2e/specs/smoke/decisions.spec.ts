@@ -18,7 +18,7 @@ import type { StackUrls } from "../../src/stack/stack.ts";
 import { expect, test } from "../../src/test.ts";
 
 // Decisions and escalations (ADR-024) on the development Hermes with the fake model. A spec Bot
-// escalates through Novogent's Hermes plugin; the person answers in the chat, on the Decisions
+// escalates through Helpovi's Hermes plugin; the person answers in the chat, on the Decisions
 // screen and from a notification button, and nobody answers one so its silence default applies, or
 // so it stays open where it would spend.
 // Each answer reaches the Bot's chat as a turn and a linked Kanban card as a comment and a move
@@ -54,7 +54,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 /** An unassigned card on the development board, for an escalation to block. */
 function makeCard(title: string): string {
   const made: unknown = JSON.parse(
-    execFileSync("hermes", ["kanban", "create", title, "--created-by", "novogent-e2e", "--json"], {
+    execFileSync("hermes", ["kanban", "create", title, "--created-by", "helpovi-e2e", "--json"], {
       env: hermesEnv,
       encoding: "utf8",
       timeout: 60_000,
@@ -451,7 +451,7 @@ test("a notification button answers the escalation without opening the app", asy
     expect(payload).toMatchObject({
       decision: id,
       href: `/company/decisions/${id}`,
-      tag: `novogent-decision-${id}`,
+      tag: `helpovi-decision-${id}`,
       actions: [
         { action: "1", title: "Renew for a year" },
         { action: "2", title: "Move to a cheaper host" },
@@ -497,7 +497,7 @@ test("a notification button answers the escalation without opening the app", asy
     }, payload);
     expect(shown).toEqual([
       expect.objectContaining({
-        tag: `novogent-decision-${id}`,
+        tag: `helpovi-decision-${id}`,
         requireInteraction: true,
         actions: [
           { action: "1", title: "Renew for a year" },
@@ -527,7 +527,7 @@ test("a notification button answers the escalation without opening the app", asy
       scope.dispatchEvent(event);
       await Promise.all(waits);
       return (await scope.registration.getNotifications({ tag: tagged })).length;
-    }, `novogent-decision-${id}`);
+    }, `helpovi-decision-${id}`);
     expect(answered, "the pressed note closes").toBe(0);
     const after = await decisionNow(stack, cookies, id);
     expect([after.status, after.choice]).toEqual(["settled", "2"]);

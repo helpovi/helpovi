@@ -254,7 +254,7 @@ export const messaging: Translated = {
     note: "{{name}} ten atsako su ta pačia atmintimi.",
     tokenOpen: "Jau turite „BotFather“ sukurtą botą?",
     tokenLabel: "Boto tokenas",
-    tokenHint: "„BotFather“ jį pateikia sukūrus botą. „Novogent“ jo daugiau nerodys.",
+    tokenHint: "„BotFather“ jį pateikia sukūrus botą. „Helpovi“ jo daugiau nerodys.",
     tokenInvalid: "Tai nepanašu į boto tokeną. Dar kartą nukopijuokite jį iš „BotFather“.",
     tokenRefused: "„Hermes“ šio tokeno nepriėmė. Dar kartą nukopijuokite jį iš „BotFather“.",
     tokenSave: "Prijungti šį botą",
@@ -281,7 +281,7 @@ export const messaging: Translated = {
       "Palieskite „Susieti įrenginiai“ (Linked devices), tada „Susieti įrenginį“ (Link a device).",
     stepScan: "Nukreipkite kamerą į šį kodą.",
     ownPhone:
-      "„WhatsApp“ yra šiame telefone? Atidarykite „Novogent“ kompiuteryje ir nuskaitykite kodą iš ten.",
+      "„WhatsApp“ yra šiame telefone? Atidarykite „Helpovi“ kompiuteryje ir nuskaitykite kodą iš ten.",
     waiting: "Laukiama „WhatsApp“",
     saving: "Susiejamas Botas {{name}}",
     savingAs: "Tikrinamas ryšys su {{account}}…",

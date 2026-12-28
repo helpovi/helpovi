@@ -1,7 +1,7 @@
-import type { ComputerSignIn } from "@novogent/api/schemas/computer";
-import { useSignIns } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { ComputerSignIn } from "@helpovi/api/schemas/computer";
+import { useSignIns } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Globe } from "lucide-react";
 import { useRef, useState } from "react";
 

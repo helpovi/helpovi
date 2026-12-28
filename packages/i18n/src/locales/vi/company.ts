@@ -249,7 +249,7 @@ export const company: Translated = {
       "Hiện không tải được các quyết định. Kiểm tra xem máy chủ có đang chạy không rồi thử lại.",
     search: "Tìm quyết định",
     searchHint: "Bot tìm những trường hợp tương tự ở đây trước khi hỏi bạn.",
-    forOwner: "Chỉ chủ sở hữu của Novogent này mới trả lời được.",
+    forOwner: "Chỉ chủ sở hữu của Helpovi này mới trả lời được.",
     waiting: "Đang chờ bạn",
     waitingEmpty:
       "Không có việc nào đang chờ bạn. Khi có Bot cần bạn quyết định, bạn sẽ thấy ở đây và nhận được thông báo.",
@@ -527,7 +527,7 @@ export const company: Translated = {
     introShort: "Mọi Bot đều làm việc theo những quy tắc này.",
     loadError:
       "Hiện không tải được chính sách. Kiểm tra xem máy chủ có đang chạy không rồi thử lại.",
-    neverChanged: "Đang dùng mặc định của Novogent. Chưa có ai thay đổi.",
+    neverChanged: "Đang dùng mặc định của Helpovi. Chưa có ai thay đổi.",
     changedBy: "{{name}} đã thay đổi, {{when}}",
     changedBySomeone: "Thay đổi lần cuối {{when}}",
     changes: "Xem mọi thay đổi",
@@ -558,8 +558,8 @@ export const company: Translated = {
       personDetail:
         "Tất cả những gì luôn cần con người quyết định, liệt kê bên dưới. Bot làm xong phần việc còn lại trước, rồi trình bày các lựa chọn, đề xuất của mình, thiệt hại nếu chờ thêm và việc Bot sẽ làm nếu bạn không trả lời.",
       ownWords: "Nội dung của bạn",
-      novogentWords: "Nội dung của Novogent",
-      footer: "Để trống mức nào thì mức đó giữ nguyên nội dung của Novogent.",
+      helpoviWords: "Nội dung của Helpovi",
+      footer: "Để trống mức nào thì mức đó giữ nguyên nội dung của Helpovi.",
     },
     spend: {
       title: "Chi tiêu",
@@ -664,7 +664,7 @@ export const company: Translated = {
         people: "Mọi nơi",
         peopleName: "Mọi nơi, cả trên máy tính cá nhân của mọi người",
         peopleFooter:
-          "Trong ứng dụng máy tính, mỗi người có thể cho Bot làm việc trên máy tính cá nhân của mình. Novogent hỏi người đó một lần cho mỗi Bot.",
+          "Trong ứng dụng máy tính, mỗi người có thể cho Bot làm việc trên máy tính cá nhân của mình. Helpovi hỏi người đó một lần cho mỗi Bot.",
         workspace: "Không gian",
         workspaceName: "Chỉ trên máy tính của không gian làm việc",
         workspaceFooter:
@@ -676,7 +676,7 @@ export const company: Translated = {
       },
       lead: "Xem những gì sẽ dừng trước khi bật.",
       promise:
-        "Novogent không cho Bot dùng máy tính khác, sandbox từ xa hay trình duyệt trên đám mây. Dịch vụ tìm kiếm, dịch vụ đã kết nối và proxy vẫn dùng địa chỉ riêng, và một lệnh vẫn có thể kết nối đến nơi khác.",
+        "Helpovi không cho Bot dùng máy tính khác, sandbox từ xa hay trình duyệt trên đám mây. Dịch vụ tìm kiếm, dịch vụ đã kết nối và proxy vẫn dùng địa chỉ riêng, và một lệnh vẫn có thể kết nối đến nơi khác.",
       container:
         "Dùng địa chỉ internet của máy tính này, nhưng có trình duyệt riêng và trông như một thiết bị khác.",
       stops: "Những gì sẽ dừng ngay",
@@ -694,9 +694,9 @@ export const company: Translated = {
       cards_other: "{{count}} thẻ đang mở sẽ phải chờ.",
       machine: "Không Bot nào kết nối được với máy tính đã lưu này.",
       unguarded:
-        "Plugin của Novogent đang tắt cho {{names}} nên quy tắc này không chặn được lệnh và trình duyệt ở đó.",
+        "Plugin của Helpovi đang tắt cho {{names}} nên quy tắc này không chặn được lệnh và trình duyệt ở đó.",
       unchecked:
-        "Không kiểm tra được lệnh và trình duyệt của {{names}}. Khi không xác định được nơi chạy, plugin của Novogent sẽ từ chối.",
+        "Không kiểm tra được lệnh và trình duyệt của {{names}}. Khi không xác định được nơi chạy, plugin của Helpovi sẽ từ chối.",
       proxy:
         "Kết nối ra ngoài từ máy tính này đi qua một proxy. Quy tắc này không thay đổi điều đó.",
       turnOn: "Bật",
@@ -704,26 +704,26 @@ export const company: Translated = {
       onWorkspace: "Giờ Bot không còn làm việc trên máy tính cá nhân của mọi người.",
       off: "Đã tắt quy tắc. Không có gì được chuyển đi hay khởi động lại.",
       offLater:
-        "Đã tắt quy tắc nhưng Hermes chưa nhận thay đổi. Các Bot vẫn từ chối cho đến khi Novogent kết nối lại được với Hermes.",
+        "Đã tắt quy tắc nhưng Hermes chưa nhận thay đổi. Các Bot vẫn từ chối cho đến khi Helpovi kết nối lại được với Hermes.",
       changed: "Những gì sẽ dừng đã thay đổi. Hãy xem danh sách mới rồi bật.",
       failed: "Không thay đổi được quy tắc. Mọi thứ vẫn như cũ. Hãy thử lại.",
       loadFailed: "Không đọc được những gì sẽ dừng.",
       inForce: "Trong không gian làm việc này, Bot chỉ làm việc trên máy tính của mình.",
       open: "Xem quy tắc",
-      held: "Bot vẫn chỉ làm việc trên máy tính của mình. Quy tắc của không gian làm việc này cho phép nhiều hơn, nhưng Hermes của các Bot vẫn còn một quy tắc do một Novogent khác đặt hoặc không rõ nguồn gốc.",
+      held: "Bot vẫn chỉ làm việc trên máy tính của mình. Quy tắc của không gian làm việc này cho phép nhiều hơn, nhưng Hermes của các Bot vẫn còn một quy tắc do một Helpovi khác đặt hoặc không rõ nguồn gốc.",
       heldWorkspace:
-        "Bot vẫn không làm việc được trên máy tính cá nhân của mọi người. Quy tắc của không gian làm việc này đang tắt, nhưng Hermes của các Bot vẫn còn một quy tắc do một Novogent khác đặt hoặc không rõ nguồn gốc.",
+        "Bot vẫn không làm việc được trên máy tính cá nhân của mọi người. Quy tắc của không gian làm việc này đang tắt, nhưng Hermes của các Bot vẫn còn một quy tắc do một Helpovi khác đặt hoặc không rõ nguồn gốc.",
       heldAdvice:
-        "Chỉ gỡ nếu không có không gian làm việc nào khác cần quy tắc đó. Novogent nào còn dùng Hermes này sẽ đặt lại quy tắc của mình vào lần khởi động tới.",
+        "Chỉ gỡ nếu không có không gian làm việc nào khác cần quy tắc đó. Helpovi nào còn dùng Hermes này sẽ đặt lại quy tắc của mình vào lần khởi động tới.",
       lift: "Gỡ quy tắc đó",
       missing:
         "Quy tắc của không gian làm việc này đang bật, nhưng Hermes của các Bot không có quy tắc đó nên lệnh và trình duyệt của Bot không bị chặn.",
       missingOthers:
-        "Quy tắc của không gian làm việc này đang bật, nhưng Hermes của các Bot không có quy tắc đó. Hiện chỉ còn một quy tắc do một Novogent khác đặt hoặc không rõ nguồn gốc đang chặn các Bot.",
+        "Quy tắc của không gian làm việc này đang bật, nhưng Hermes của các Bot không có quy tắc đó. Hiện chỉ còn một quy tắc do một Helpovi khác đặt hoặc không rõ nguồn gốc đang chặn các Bot.",
       missingAdvice:
-        "Nếu các Bot này đang chạy trên Novogent này, quy tắc sẽ được đặt lại trong vòng một phút. Nếu thông báo này vẫn còn, các Bot đang chạy trên một Novogent khác: hãy dừng Novogent đó hoặc bật quy tắc ở cả hai nơi.",
+        "Nếu các Bot này đang chạy trên Helpovi này, quy tắc sẽ được đặt lại trong vòng một phút. Nếu thông báo này vẫn còn, các Bot đang chạy trên một Helpovi khác: hãy dừng Helpovi đó hoặc bật quy tắc ở cả hai nơi.",
       unseen:
-        "Quy tắc của không gian làm việc này đang bật, nhưng Novogent không kết nối được với Hermes của các Bot để xem quy tắc đã có ở đó chưa.",
+        "Quy tắc của không gian làm việc này đang bật, nhưng Helpovi không kết nối được với Hermes của các Bot để xem quy tắc đã có ở đó chưa.",
       unseenAdvice: "Kiểm tra xem Hermes đã được cài đặt và đang chạy trên máy chủ không.",
       lifted: "Đã gỡ quy tắc đó. Bot lại làm việc được trên máy tính khác.",
     },
@@ -745,10 +745,10 @@ export const company: Translated = {
       remove: "Gỡ “{{rule}}”",
       removed: "Đã gỡ. Bot được làm điều này trở lại.",
       removedLater:
-        "Đã gỡ ở đây. Quy tắc vẫn có hiệu lực ở nơi không kết nối được với Hermes, cho đến khi Novogent kết nối lại.",
+        "Đã gỡ ở đây. Quy tắc vẫn có hiệu lực ở nơi không kết nối được với Hermes, cho đến khi Helpovi kết nối lại.",
       added: "Đã thêm. Có hiệu lực từ lượt gọi tiếp theo.",
       later:
-        "Đã thêm ở đây. Quy tắc chưa có hiệu lực ở mọi nơi: không kết nối được với một máy tính mà Bot làm việc. Quy tắc sẽ có hiệu lực ở đó khi Novogent kết nối được.",
+        "Đã thêm ở đây. Quy tắc chưa có hiệu lực ở mọi nơi: không kết nối được với một máy tính mà Bot làm việc. Quy tắc sẽ có hiệu lực ở đó khi Helpovi kết nối được.",
       failed: "Không lưu được. Hãy thử lại.",
       full: "Đã có 100 quy tắc. Hãy gỡ bớt một quy tắc trước.",
       save: "Lưu quy tắc",
@@ -817,7 +817,7 @@ export const company: Translated = {
         goes: "Lượt này sẽ đi qua. Không quy tắc nào chặn.",
         refused: "Lượt này sẽ bị từ chối bởi “{{rule}}”.",
         unread:
-          "Lượt này sẽ bị từ chối, vì không đọc được quy tắc trên máy tính của Bot. Novogent sẽ ghi lại quy tắc khi kết nối lần sau.",
+          "Lượt này sẽ bị từ chối, vì không đọc được quy tắc trên máy tính của Bot. Helpovi sẽ ghi lại quy tắc khi kết nối lần sau.",
         failed: "Hermes không phản hồi. Hãy thử lại.",
       },
     },
@@ -984,7 +984,7 @@ export const company: Translated = {
     by: "{{name}} đã tạm dừng.",
     at: "Đã tạm dừng trên máy chủ · {{time}}.",
     onServer: "Đã tạm dừng trên máy chủ.",
-    holds: "Novogent không nhận việc mới. Việc đang chạy có thể vẫn chạy đến khi xong.",
+    holds: "Helpovi không nhận việc mới. Việc đang chạy có thể vẫn chạy đến khi xong.",
     paused: "Đã yêu cầu tạm dừng không gian làm việc.",
     resumed: "Không gian làm việc đã hoạt động trở lại.",
     requested: "Đã yêu cầu tạm dừng",
@@ -1026,7 +1026,7 @@ export const company: Translated = {
     lastFooter: "Mỗi hạn mức là ngân sách tại thời điểm kết thúc {{month}}.",
     notRecordedTitle: "Tháng trước chưa được ghi lại",
     notRecorded:
-      "Novogent lưu chi tiêu theo tháng, kể từ tháng đầu tiên đọc được chi tiêu của các Bot.",
+      "Helpovi lưu chi tiêu theo tháng, kể từ tháng đầu tiên đọc được chi tiêu của các Bot.",
     loadError:
       "Hiện không tải được ngân sách. Kiểm tra xem máy chủ có đang chạy không rồi thử lại.",
     month: "{{month}}, tính đến nay",
@@ -1069,7 +1069,7 @@ export const company: Translated = {
       "Mô hình của Bot dùng gói đăng ký hoặc không có giá nên ngân sách này không dừng được Bot.",
     onPlan: "Gói {{service}}:",
     footer:
-      "Chi tiêu do Hermes ước tính theo giá của từng mô hình, tính từ lần đầu Novogent đọc được. Chỉ chủ sở hữu mới đổi được ngân sách và cho Bot đã dừng làm tiếp.",
+      "Chi tiêu do Hermes ước tính theo giá của từng mô hình, tính từ lần đầu Helpovi đọc được. Chỉ chủ sở hữu mới đổi được ngân sách và cho Bot đã dừng làm tiếp.",
     set: "Đặt",
     change: "Thay đổi",
     resume: "Tiếp tục",
@@ -1807,13 +1807,13 @@ export const company: Translated = {
       turnedOff: "{{name}} đã ngừng cho {{bot}} làm việc trên máy tính cá nhân của mình",
       used: "{{bot}} đã dùng máy tính cá nhân của {{name}} để xử lý một tin nhắn",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} đã bật tự động cập nhật bảo mật cho Novogent",
-      automaticOff: "{{name}} đã tắt tự động cập nhật bảo mật cho Novogent",
-      postponed: "{{name}} đã hoãn cài đặt Novogent {{version}}",
-      asked: "{{name}} đã bắt đầu cài đặt Novogent {{version}}",
-      installed: "Đã cài đặt Novogent {{version}} thay cho phiên bản {{from}}",
-      failed: "Không cài đặt được Novogent {{version}}, phiên bản {{from}} vẫn đang chạy",
+    helpoviUpdate: {
+      automaticOn: "{{name}} đã bật tự động cập nhật bảo mật cho Helpovi",
+      automaticOff: "{{name}} đã tắt tự động cập nhật bảo mật cho Helpovi",
+      postponed: "{{name}} đã hoãn cài đặt Helpovi {{version}}",
+      asked: "{{name}} đã bắt đầu cài đặt Helpovi {{version}}",
+      installed: "Đã cài đặt Helpovi {{version}} thay cho phiên bản {{from}}",
+      failed: "Không cài đặt được Helpovi {{version}}, phiên bản {{from}} vẫn đang chạy",
     },
     undoneOwnComputerToast: "Đã hoàn tác. Quy tắc của không gian làm việc này đang tắt.",
     undoneChannelOwnerToast: "Đã hoàn tác. Những người được quyết định ở đó trở lại như trước.",
@@ -1830,7 +1830,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} phần đã thay đổi từ lúc đó hoặc không kết nối được nên giữ nguyên.",
     someone: "Ai đó",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "ai quyết định",
       spendLimitCents: "hạn mức chi tiêu",

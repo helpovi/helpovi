@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { ReplyNote } from "@novogent/api/schemas/memory";
+import type { ReplyNote } from "@helpovi/api/schemas/memory";
 
 import { answerableAgain, chatReplies, leavesSomething, notesByReply } from "./reply-notes.ts";
 import type { TimelineEntry } from "./timeline.ts";

@@ -1,9 +1,9 @@
-import type { ChannelMessage } from "@novogent/api/schemas/channel-chats";
-import { platformName, timeHeader } from "@novogent/core";
-import { useChannelChat } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import type { ChannelMessage } from "@helpovi/api/schemas/channel-chats";
+import { platformName, timeHeader } from "@helpovi/core";
+import { useChannelChat } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ArrowUpRight, Paperclip } from "lucide-react";
 import { useRef } from "react";
 

@@ -7,7 +7,7 @@ const code = "a_-4".repeat(10) + "xyz";
 
 test("a pairing link gives back its addresses in order and its code", () => {
   const pairing = {
-    addresses: ["https://novogent.example.com", "http://192.168.1.5:5732"],
+    addresses: ["https://helpovi.example.com", "http://192.168.1.5:5732"],
     code,
   };
   assert.deepEqual(readPairingLink(pairingLink(pairing)), pairing);
@@ -15,7 +15,7 @@ test("a pairing link gives back its addresses in order and its code", () => {
 
 test("a link with no usable address, no code or another purpose is refused", () => {
   assert.equal(
-    readPairingLink(pairingLink({ addresses: ["http://novogent.example.com"], code })),
+    readPairingLink(pairingLink({ addresses: ["http://helpovi.example.com"], code })),
     null,
   );
   assert.equal(

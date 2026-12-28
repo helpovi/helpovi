@@ -1,4 +1,4 @@
-import { addDays, type CalendarEvent, calendarFile } from "@novogent/core";
+import { addDays, type CalendarEvent, calendarFile } from "@helpovi/core";
 import { shareAsync } from "expo-sharing";
 import { Platform } from "react-native";
 
@@ -22,7 +22,7 @@ function formOf({ title, when, place, note, remind }: CalendarEvent): FormEvent 
 }
 
 /**
- * Opens the calendar's own form with the event filled in. The person saves it, and Novogent learns
+ * Opens the calendar's own form with the event filled in. The person saves it, and Helpovi learns
  * nothing of it. A phone without such a form gets the event as a file for the app they choose.
  */
 export async function addEvent(event: CalendarEvent): Promise<void> {

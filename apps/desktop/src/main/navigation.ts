@@ -1,12 +1,12 @@
 /**
- * Where the shell's pages may go. The main window shows only the company's Novogent (the
+ * Where the shell's pages may go. The main window shows only the company's Helpovi (the
  * configured origin) and the shell's own address page; every other link opens in the system
  * browser. These are pure decisions; `index.ts` applies them to Electron's events.
  */
 import type { Opener } from "./new-windows.ts";
 
 export interface Origins {
-  /** The configured Novogent origin, or null before the first address is chosen. */
+  /** The configured Helpovi origin, or null before the first address is chosen. */
   server: string | null;
   /** The origin of the shell's local address page. */
   setup: string;
@@ -17,7 +17,7 @@ const EXTERNAL_PROTOCOLS: ReadonlySet<string> = new Set(["http:", "https:", "mai
 const FRAME_DOCUMENTS: ReadonlySet<string> = new Set(["about:", "data:", "blob:"]);
 
 /** The scheme of the shell's local address page, registered with Chromium as a standard scheme. */
-export const SETUP_SCHEME = "novogent-shell";
+export const SETUP_SCHEME = "helpovi-shell";
 export const SETUP_ORIGIN = `${SETUP_SCHEME}://setup`;
 export const SETUP_URL = `${SETUP_ORIGIN}/index.html`;
 
@@ -56,7 +56,7 @@ function pageOrigin(url: string): string | null {
 /**
  * What the server answers itself on the company's origin (`SERVER_PATHS` in the server's
  * web-app.ts): files, frames and calls, never a page of the web app. As the window's own page one
- * would be an untrusted document standing where the company's Novogent does.
+ * would be an untrusted document standing where the company's Helpovi does.
  */
 const SERVER_PATHS = [
   "/rpc",
@@ -115,7 +115,7 @@ export function frameNavigation(url: string, origins: Origins): boolean {
 
 /**
  * What a page's `window.open` or `target="_blank"` link becomes. An empty window opened by the
- * company's Novogent is the tab a connection's sign-in moves into (the web opens it first, inside the
+ * company's Helpovi is the tab a connection's sign-in moves into (the web opens it first, inside the
  * click, and then sends it to the sign-in), so it opens as a sign-in window of the shell.
  */
 export type WindowOpenVerdict = "sign-in" | "in-app" | "external" | "block";

@@ -1,5 +1,5 @@
-import { withSkipped } from "@novogent/core";
-import { rememberWelcome } from "@novogent/core/queries";
+import { withSkipped } from "@helpovi/core";
+import { rememberWelcome } from "@helpovi/core/queries";
 
 import { SetupWait } from "@/components/onboarding/getting-ready";
 import { useStep, welcomeGo } from "@/components/onboarding/setup";

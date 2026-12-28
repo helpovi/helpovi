@@ -51,7 +51,7 @@ export const botSettings: Translated = {
       "Prend effet au redémarrage de la messagerie. Seules certaines applis le permettent.",
     interim: "Annoncer ce que fait le Bot",
     interimNote:
-      "De courts messages pendant que le Bot travaille, avant sa réponse finale. Vaut aussi dans Novogent.",
+      "De courts messages pendant que le Bot travaille, avant sa réponse finale. Vaut aussi dans Helpovi.",
     footer: "Ajouter des détails sous les réponses",
     footerNote: "Une ligne qui indique le modèle et le remplissage de sa mémoire.",
   },
@@ -107,7 +107,7 @@ export const botSettings: Translated = {
     save: "Enregistrer",
     openPage: "Ouvrir cette page",
     held: {
-      action: "Ce paramètre a sa propre place dans Novogent : c’est là qu’il se modifie.",
+      action: "Ce paramètre a sa propre place dans Helpovi : c’est là qu’il se modifie.",
       secret:
         "Ce paramètre contient un mot de passe ou une clé et ne s’affiche donc jamais. Les mots de passe s’ajoutent sur la page Mots de passe du Bot.",
       shape: "Ce paramètre réunit plusieurs valeurs et ne peut donc pas être modifié ici.",
@@ -121,12 +121,12 @@ export const botSettings: Translated = {
       container:
         "Les commandes du Bot pourraient alors sortir de l’espace fermé où elles s’exécutent.",
       suggestions:
-        "Novogent n’affiche pas les messages suggérés : ils ne feraient que coûter de l’argent.",
-      apiHost: "Novogent utilise lui-même cette partie d’Hermes.",
+        "Helpovi n’affiche pas les messages suggérés : ils ne feraient que coûter de l’argent.",
+      apiHost: "Helpovi utilise lui-même cette partie d’Hermes.",
       remoteAccess:
         "Cela ouvrirait un autre accès à l’ordinateur. C’est l’accès à distance, dans Paramètres, qui détermine qui peut entrer.",
       skillWords:
-        "Novogent garde cette valeur assez large pour que le Bot sache quand utiliser chaque compétence.",
+        "Helpovi garde cette valeur assez large pour que le Bot sache quand utiliser chaque compétence.",
     },
   },
 };

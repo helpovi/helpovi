@@ -1,4 +1,4 @@
-import { parseMemoryKey, peerOf, PERSON_PEER, type MemoryRef } from "@novogent/memory";
+import { parseMemoryKey, peerOf, PERSON_PEER, type MemoryRef } from "@helpovi/memory";
 
 import type { Access } from "../access/access";
 import { parseMember } from "../company/organization";

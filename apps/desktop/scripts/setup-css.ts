@@ -1,5 +1,5 @@
 /**
- * Builds the stylesheets of the shell's own pages with Tailwind and Novogent's tokens, the way the
+ * Builds the stylesheets of the shell's own pages with Tailwind and Helpovi's tokens, the way the
  * web app's Vite build does, so they use the same type, spacing, radii and colours. Runs after tsdown.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";

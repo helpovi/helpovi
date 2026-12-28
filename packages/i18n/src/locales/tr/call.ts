@@ -46,7 +46,7 @@ export const call: Catalog["call"] = {
     notAskedDone:
       "{{name}} artık “aramamı istedin” diyerek aramaz. Ayarlar’dan yeniden izin verebilirsin.",
     over: "Bu arama çoktan bitti.",
-    failed: "Bu, Novogent’e ulaşmadı. Tekrar dene.",
+    failed: "Bu, Helpovi’ye ulaşmadı. Tekrar dene.",
   },
   why: {
     question: "Devam etmek için yanıtını bekliyorum.",

@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Ohita",
   welcome: {
-    title: "Tutustu Novogentiin",
+    title: "Tutustu Helpoviin",
     body: "Botit tekevät töitä puolestasi, omalla koneellasi.",
     start: "Aloita",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Tee siitä omannäköisesi",
     body: "Valitse kieli ja ulkoasu. Voit vaihtaa ne milloin vain asetuksissa.",
     detected: "Valittu tämän laitteen kielen mukaan.",
-    fallback: "Novogent ei osaa vielä tämän laitteen kieltä, joten aluksi kielenä on englanti.",
+    fallback: "Helpovi ei osaa vielä tämän laitteen kieltä, joten aluksi kielenä on englanti.",
     continue: "Jatka",
   },
   ready: {
     title: "Valmistellaan",
-    body: "Novogent yhdistää Hermekseen.",
+    body: "Helpovi yhdistää Hermekseen.",
     slow: "Vielä hetki. Ensimmäinen käynnistys voi kestää minuutin tai pari.",
     failedTitle: "Hermekseen ei saatu yhteyttä",
     failedBody:
-      "Novogent-palvelin ei saa yhteyttä Hermekseen. Tarkista, että Hermes on käynnissä, ja yritä uudelleen.",
+      "Helpovi-palvelin ei saa yhteyttä Hermekseen. Tarkista, että Hermes on käynnissä, ja yritä uudelleen.",
     retry: "Yritä uudelleen",
     later: "Ohita toistaiseksi",
   },
@@ -43,7 +43,7 @@ export const onboarding: Translated = {
     body: "Tämän Botin kanssa keskustelet ensimmäiseksi. Voit vaihtaa sen nimen milloin vain.",
   },
   purpose: {
-    title: "Mihin haluat käyttää Novogentia?",
+    title: "Mihin haluat käyttää Helpovia?",
     body: "Valintasi muokkaa valikkoa ja ensimmäistä keskustelua Bottisi kanssa. Kaikki ominaisuudet ovat silti käytössäsi.",
     personal: {
       title: "Henkilökohtainen avustaja",
@@ -96,7 +96,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Työtilaasi otetaan vielä käyttöön",
-    body: "Novogentin asentaja ei ole vielä valmis. Tämä sivu jatkaa itsestään, kun kaikki on kunnossa.",
+    body: "Helpovin asentaja ei ole vielä valmis. Tämä sivu jatkaa itsestään, kun kaikki on kunnossa.",
     model: "Vielä puuttuu malli, jolla Botit ajattelevat.",
     bot: "Pääbottia valmistellaan vielä.",
     lookAround: "Katsele silti ympärillesi",

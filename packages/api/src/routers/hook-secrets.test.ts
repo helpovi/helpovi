@@ -6,10 +6,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import type { Session } from "@novogent/auth";
-import { auditEntry } from "@novogent/db/schema/company";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import type { Session } from "@helpovi/auth";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 import { desc, eq, sql } from "drizzle-orm";
 
@@ -23,7 +23,7 @@ import { transferRouter } from "./transfer";
 
 test("an owner made a member again leaves the webhooks whose secret they know, until each has a new one", async (t) => {
   const store = createTestDatabase();
-  const root = await mkdtemp(join(tmpdir(), "novogent-hook-secrets-"));
+  const root = await mkdtemp(join(tmpdir(), "helpovi-hook-secrets-"));
   const listener = createServer((_, answer) =>
     answer.end(JSON.stringify({ status: "ok", platform: "webhook" })),
   );
@@ -36,7 +36,7 @@ test("an owner made a member again leaves the webhooks whose secret they know, u
     store.close();
     await rm(root, { recursive: true, force: true });
   });
-  const hook = { name: "ada-job1", description: "Starts routine job1 of ada (Novogent)" };
+  const hook = { name: "ada-job1", description: "Starts routine job1 of ada (Helpovi)" };
   await writeFile(
     join(root, "webhook_subscriptions.json"),
     JSON.stringify({ [hook.name]: { ...hook, profile: "ada", cron_job: "job1", secret: "none" } }),

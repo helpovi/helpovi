@@ -1,4 +1,4 @@
-import { HermesApiError, NoSuchBot, type HermesHub } from "@novogent/hermes";
+import { HermesApiError, NoSuchBot, type HermesHub } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 

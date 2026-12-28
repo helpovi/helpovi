@@ -1,6 +1,6 @@
-import { errorCode, nameOf } from "@novogent/core";
-import { useApi } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { errorCode, nameOf } from "@helpovi/core";
+import { useApi } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation } from "@tanstack/react-query";
 import { File } from "expo-file-system";
 import { shareAsync } from "expo-sharing";

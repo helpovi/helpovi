@@ -7,7 +7,7 @@ export const readiness: Translated = {
     "Ce que cette installation a déjà et ce qui lui manque. Un propriétaire s’occupe du reste.",
   ask: "Confier la suite à {{main}}",
   draft:
-    "Termine la configuration de Novogent : regarde où en est l’installation, configure ce que tu peux et dis-moi ce qui ne dépend que de moi.",
+    "Termine la configuration de Helpovi : regarde où en est l’installation, configure ce que tu peux et dis-moi ce qui ne dépend que de moi.",
   failed: "Impossible de savoir où en est l’installation pour le moment.",
   allSet: "Tout ce qui devait être configuré l’est.",
   todo_one: "{{count}} à faire",
@@ -31,7 +31,7 @@ export const readiness: Translated = {
     start: "Lancer la configuration dans la discussion",
     again: "Relancer la configuration",
     startLine: "{{main}} commence par un travail pour vous et aborde le reste au moment utile.",
-    draft: "Continuons la configuration de Novogent.",
+    draft: "Continuons la configuration de Helpovi.",
     failed: "La configuration n’a pas changé. Réessayez.",
   },
   groups: {
@@ -87,9 +87,9 @@ export const readiness: Translated = {
     memoryOutside: "Désactivée. Ce serveur utilise un service de mémoire installé ailleurs.",
     memorySettingUp: "En cours de configuration sur ce serveur.",
     memorySetupFailed: "Sa configuration sur ce serveur a échoué.",
-    remoteReady: "Novogent est accessible de partout.",
+    remoteReady: "Helpovi est accessible de partout.",
     remoteLan: "Uniquement sur ce réseau.",
-    remoteLocal: "Novogent n’est accessible que depuis cet ordinateur.",
+    remoteLocal: "Helpovi n’est accessible que depuis cet ordinateur.",
     remoteNotInstalled: "Se règle là où fonctionne ce serveur.",
     backupsReady: "Activées, avec une copie hors de cet ordinateur.",
     backupsNoKey: "Désactivées tant que la clé de récupération n’est pas créée.",
@@ -114,8 +114,8 @@ export const readiness: Translated = {
     hermesUpdateElsewhere:
       "Une nouvelle version est disponible. Elle s’installe là où Hermes est géré.",
     hermesUntested:
-      "À jour pour cette version de Novogent. Une version d’Hermes plus récente existe, mais n’a pas encore été testée.",
-    hermesAffects: "La version installée empêche certaines parties de Novogent de fonctionner.",
+      "À jour pour cette version de Helpovi. Une version d’Hermes plus récente existe, mais n’a pas encore été testée.",
+    hermesAffects: "La version installée empêche certaines parties de Helpovi de fonctionner.",
     messagingNone: "Aucune appli connectée.",
     messagingConnected_one: "{{count}} appli connectée.",
     messagingConnected_many: "{{count}} d’applis connectées.",

@@ -115,7 +115,7 @@ test("an update leaves a page a person is typing in alone until they open the ap
     () =>
       new Promise<void>((resolve) =>
         navigator.serviceWorker.addEventListener("message", (event) => {
-          if (event.data?.type === "novogent:new-page") resolve();
+          if (event.data?.type === "helpovi:new-page") resolve();
         }),
       ),
   );

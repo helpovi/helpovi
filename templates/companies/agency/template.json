@@ -1,7 +1,7 @@
 {
   "format": 1,
   "kind": "company",
-  "publisher": "novogent",
+  "publisher": "helpovi",
   "id": "agency",
   "version": "1.4.0",
   "needs": "0.0.8",
@@ -525,7 +525,7 @@
         "days": [1]
       },
       "result": "card",
-      "instruction": "A new month began. Read `references/review.md` of your guide (`novogent:guide`) and review how the company is set up as it says. Compare each Bot of `company/plan/template.json` that is still added later with what is true now: when its `when` line came true, propose adding it and name the numbers that show it.",
+      "instruction": "A new month began. Read `references/review.md` of your guide (`helpovi:guide`) and review how the company is set up as it says. Compare each Bot of `company/plan/template.json` that is still added later with what is true now: when its `when` line came true, propose adding it and name the numbers that show it.",
       "check": {
         "file": "company/bin/records.mjs",
         "args": ["month", "--check"]

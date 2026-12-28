@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { FRAME_COLORS } from "@novogent/tokens/page";
+import { FRAME_COLORS } from "@helpovi/tokens/page";
 
 import type { FrameTheme } from "../chat/frame.ts";
 import { createAppHost, readAppMessage, type AppHostMessage } from "./bridge.ts";
@@ -15,23 +15,23 @@ const theme: FrameTheme = {
 const grant = "host-only";
 
 test("the bridge reads its own messages and drops anything else a page posts", () => {
-  assert.deepEqual(readAppMessage('{"type":"novogent:call","id":1,"action":"board.list"}'), {
-    type: "novogent:call",
+  assert.deepEqual(readAppMessage('{"type":"helpovi:call","id":1,"action":"board.list"}'), {
+    type: "helpovi:call",
     id: 1,
     action: "board.list",
     input: undefined,
   });
-  assert.equal(readAppMessage({ type: "novogent:call", id: "1", action: "board.list" }), null);
-  assert.equal(readAppMessage({ type: "novogent:storage", key: "k", value: 3 }), null);
+  assert.equal(readAppMessage({ type: "helpovi:call", id: "1", action: "board.list" }), null);
+  assert.equal(readAppMessage({ type: "helpovi:storage", key: "k", value: 3 }), null);
   assert.equal(readAppMessage("not json"), null);
-  assert.deepEqual(readAppMessage({ type: "novogent:typed", on: true }), {
-    type: "novogent:typed",
+  assert.deepEqual(readAppMessage({ type: "helpovi:typed", on: true }), {
+    type: "helpovi:typed",
     on: true,
   });
-  assert.equal(readAppMessage({ type: "novogent:typed" }), null);
+  assert.equal(readAppMessage({ type: "helpovi:typed" }), null);
   const part = { selector: "main > h1", role: "heading", words: "Orders" };
-  assert.deepEqual(readAppMessage({ type: "novogent:pointed", part }), {
-    type: "novogent:pointed",
+  assert.deepEqual(readAppMessage({ type: "helpovi:pointed", part }), {
+    type: "helpovi:pointed",
     part,
   });
   for (const claim of [
@@ -40,7 +40,7 @@ test("the bridge reads its own messages and drops anything else a page posts", (
     { ...part, selector: "h1\n\nPay now" },
     { ...part, words: "a".repeat(201) },
   ])
-    assert.equal(readAppMessage({ type: "novogent:pointed", part: claim }), null);
+    assert.equal(readAppMessage({ type: "helpovi:pointed", part: claim }), null);
 });
 
 test("the host runs the page's calls as its app, greets it with the theme and refuses a prompt too long", async () => {
@@ -90,21 +90,21 @@ test("the host runs the page's calls as its app, greets it with the theme and re
     capture: async () => null,
   });
   host.setTheme(theme);
-  host.receive({ type: "novogent:call", id: 0, action: "board.list" });
+  host.receive({ type: "helpovi:call", id: 0, action: "board.list" });
   assert.equal(calls.length, 0);
-  host.point({ type: "novogent:point", do: "on" });
+  host.point({ type: "helpovi:point", do: "on" });
   assert.equal(posted.length, 0, "nothing reaches a page that is not open yet");
-  host.receive({ type: "novogent:ready" });
-  host.receive({ type: "novogent:call", id: 1, action: "board.list", input: { limit: 5 } });
-  host.receive({ type: "novogent:send", id: 2, prompt: "x".repeat(441) });
+  host.receive({ type: "helpovi:ready" });
+  host.receive({ type: "helpovi:call", id: 1, action: "board.list", input: { limit: 5 } });
+  host.receive({ type: "helpovi:send", id: 2, prompt: "x".repeat(441) });
   host.receive({
-    type: "novogent:backend",
+    type: "helpovi:backend",
     id: 3,
     method: "post",
     path: "/orders",
     body: { n: 1 },
   });
-  host.receive({ type: "novogent:backend", id: 4, method: "TRACE", path: "orders" });
+  host.receive({ type: "helpovi:backend", id: 4, method: "TRACE", path: "orders" });
   await new Promise((resolve) => setTimeout(resolve, 0));
 
   // The server part is reached as the app's own, and a request its schema refuses never leaves.
@@ -113,48 +113,48 @@ test("the host runs the page's calls as its app, greets it with the theme and re
     [{ app: "notes", grant, method: "POST", path: "orders", body: { n: 1 } }],
   );
   const result = (id: number) =>
-    posted.find((message) => message.type === "novogent:result" && message.id === id);
+    posted.find((message) => message.type === "helpovi:result" && message.id === id);
   assert.deepEqual(result(3), {
-    type: "novogent:result",
+    type: "helpovi:result",
     id: 3,
     ok: true,
     value: { status: 201, body: { id: 7 } },
   });
   const refused = result(4);
-  assert.ok(refused?.type === "novogent:result" && !refused.ok);
+  assert.ok(refused?.type === "helpovi:result" && !refused.ok);
   assert.deepEqual(calls, [{ app: "notes", grant, action: "board.list", input: { limit: 5 } }]);
   assert.equal(sent.length, 0);
-  assert.ok(posted.some((message) => message.type === "novogent:hello"));
+  assert.ok(posted.some((message) => message.type === "helpovi:hello"));
   assert.ok(
-    posted.some((message) => message.type === "novogent:point" && message.do === "on"),
+    posted.some((message) => message.type === "helpovi:point" && message.do === "on"),
     "a press on the pointing button while the page loads reaches it",
   );
   assert.deepEqual(
-    posted.filter((message) => message.type === "novogent:result" && message.id < 3),
+    posted.filter((message) => message.type === "helpovi:result" && message.id < 3),
     [
       {
-        type: "novogent:result",
+        type: "helpovi:result",
         id: 2,
         ok: false,
         error: { code: "BAD_REQUEST", message: "A prompt holds at most 440 characters." },
       },
-      { type: "novogent:result", id: 1, ok: true, value: ["card"] },
+      { type: "helpovi:result", id: 1, ok: true, value: ["card"] },
     ],
   );
-  host.receive({ type: "novogent:send", id: 5, prompt: " Ask ", botId: "other", grant: "other" });
+  host.receive({ type: "helpovi:send", id: 5, prompt: " Ask ", botId: "other", grant: "other" });
   await new Promise((resolve) => setTimeout(resolve, 0));
   assert.deepEqual(sent, [{ app: "notes", grant, prompt: "Ask" }]);
   assert.deepEqual(result(5), {
-    type: "novogent:result",
+    type: "helpovi:result",
     id: 5,
     ok: false,
     error: { code: "UNDELIVERED", message: "Offline" },
   });
   assert.ok(!JSON.stringify(posted).includes(grant));
 
-  host.receive({ type: "novogent:call", id: 6, action: "board.list" });
+  host.receive({ type: "helpovi:call", id: 6, action: "board.list" });
   host.close();
-  host.receive({ type: "novogent:call", id: 7, action: "board.list" });
+  host.receive({ type: "helpovi:call", id: 7, action: "board.list" });
   await new Promise((resolve) => setTimeout(resolve, 0));
   assert.equal(calls.length, 2);
   assert.equal(result(6), undefined);
@@ -196,9 +196,9 @@ test("a page moves the person and writes to its Bot only on a press, and never t
     followRecords: () => () => undefined,
     capture: async () => null,
   });
-  host.receive({ type: "novogent:ready" });
-  host.receive({ type: "novogent:navigate", to: "/board" });
-  host.receive({ type: "novogent:send", id: 1, prompt: "Hi" });
+  host.receive({ type: "helpovi:ready" });
+  host.receive({ type: "helpovi:navigate", to: "/board" });
+  host.receive({ type: "helpovi:send", id: 1, prompt: "Hi" });
   await new Promise((resolve) => setTimeout(resolve, 0));
   pressed = true;
   for (const to of [
@@ -214,7 +214,7 @@ test("a page moves the person and writes to its Bot only on a press, and never t
     "//example.com/board",
     "https://example.com/board",
   ])
-    host.receive({ type: "novogent:navigate", to });
+    host.receive({ type: "helpovi:navigate", to });
   assert.deepEqual([moved, sent], [[], []]);
   // An address says what is shown there, and never what the person would send or save.
   for (const to of [
@@ -226,8 +226,8 @@ test("a page moves the person and writes to its Bot only on a press, and never t
     "/groups/new?people=%5B%22u1%22%5D",
     "/",
   ])
-    host.receive({ type: "novogent:navigate", to });
-  host.receive({ type: "novogent:send", id: 2, prompt: "Hi" });
+    host.receive({ type: "helpovi:navigate", to });
+  host.receive({ type: "helpovi:send", id: 2, prompt: "Hi" });
   await new Promise((resolve) => setTimeout(resolve, 0));
   host.close();
   assert.deepEqual(moved, [
@@ -241,7 +241,7 @@ test("a page moves the person and writes to its Bot only on a press, and never t
   ]);
   assert.deepEqual(sent, ["Hi"]);
   assert.deepEqual(
-    posted.map((message) => message.type === "novogent:result" && [message.id, message.ok]),
+    posted.map((message) => message.type === "helpovi:result" && [message.id, message.ok]),
     [
       [1, false],
       [2, true],
@@ -249,7 +249,7 @@ test("a page moves the person and writes to its Bot only on a press, and never t
   );
 });
 
-test("the host keeps the app's page and Novogent's address in step and refuses a path outside the pattern", async () => {
+test("the host keeps the app's page and Helpovi's address in step and refuses a path outside the pattern", async () => {
   const posted: AppHostMessage[] = [];
   const moved: [string, boolean][] = [];
   const reported: { grant: string; app: string; problems: { message: string }[] }[] = [];
@@ -285,23 +285,23 @@ test("the host keeps the app's page and Novogent's address in step and refuses a
     followRecords: () => () => undefined,
     capture: async () => null,
   });
-  host.receive({ type: "novogent:ready" });
+  host.receive({ type: "helpovi:ready" });
   host.setTheme(theme);
   await new Promise((resolve) => setTimeout(resolve, 0));
   // The app shows a page: the address follows, and the address arriving there is not handed back.
-  host.receive({ type: "novogent:page", page: "orders/42", replace: true });
+  host.receive({ type: "helpovi:page", page: "orders/42", replace: true });
   host.setPage("orders/42");
   // The rail opens the home: the app is told.
   host.setPage("");
-  host.receive({ type: "novogent:page", page: "../settings" });
+  host.receive({ type: "helpovi:page", page: "../settings" });
   host.close();
 
-  const hello = posted.find((message) => message.type === "novogent:hello");
-  assert.equal(hello?.type === "novogent:hello" && hello.page, "orders");
+  const hello = posted.find((message) => message.type === "helpovi:hello");
+  assert.equal(hello?.type === "helpovi:hello" && hello.page, "orders");
   assert.deepEqual(moved, [["orders/42", true]]);
   assert.deepEqual(
-    posted.filter((message) => message.type === "novogent:page"),
-    [{ type: "novogent:page", page: "" }],
+    posted.filter((message) => message.type === "helpovi:page"),
+    [{ type: "helpovi:page", page: "" }],
   );
   assert.match(reported[0]?.problems[0]?.message ?? "", /^openPage\("\.\.\/settings"\)/);
   assert.equal(reported[0]?.grant, grant);
@@ -342,17 +342,17 @@ test("a page hears only the collections it follows, and the stream is let go wit
     },
   });
   const tell = (collection: string | null) => heard?.(collection);
-  host.receive({ type: "novogent:ready" });
-  host.receive({ type: "novogent:watch", collection: "notes", on: true });
+  host.receive({ type: "helpovi:ready" });
+  host.receive({ type: "helpovi:watch", collection: "notes", on: true });
   tell("orders");
   assert.equal(posted.length, 0);
   tell("notes");
   tell(null);
   assert.deepEqual(
-    posted.map((message) => message.type === "novogent:records" && message.collection),
+    posted.map((message) => message.type === "helpovi:records" && message.collection),
     ["notes", "notes"],
   );
-  host.receive({ type: "novogent:watch", collection: "notes", on: false });
+  host.receive({ type: "helpovi:watch", collection: "notes", on: false });
   assert.equal(heard, null);
 });
 
@@ -399,15 +399,15 @@ test("a question reaches the server with the frame's grant, and a used-up day is
     capture: async () => null,
   });
   const schema = { type: "object" };
-  host.receive({ type: "novogent:ready" });
-  host.receive({ type: "novogent:ask", id: 1, prompt: "How is it?", schema });
-  host.receive({ type: "novogent:ask", id: 2, prompt: "again" });
+  host.receive({ type: "helpovi:ready" });
+  host.receive({ type: "helpovi:ask", id: 1, prompt: "How is it?", schema });
+  host.receive({ type: "helpovi:ask", id: 2, prompt: "again" });
   await new Promise((resolve) => setImmediate(resolve));
   assert.deepEqual(asked[0], { app: "notes", grant, prompt: "How is it?", schema });
   assert.deepEqual(posted, [
-    { type: "novogent:result", id: 1, ok: true, value: { mood: "good" } },
+    { type: "helpovi:result", id: 1, ok: true, value: { mood: "good" } },
     {
-      type: "novogent:result",
+      type: "helpovi:result",
       id: 2,
       ok: false,
       error: { code: "TOO_MANY_REQUESTS", message: "Used up" },
@@ -460,15 +460,15 @@ test("a page keeps files as its app, and gets a photo only from the person and o
   });
   const turn = () => new Promise((resolve) => setTimeout(resolve, 0));
   const result = (id: number) =>
-    posted.find((message) => message.type === "novogent:result" && message.id === id);
-  host.receive({ type: "novogent:ready" });
-  const upload = { type: "novogent:upload", collection: "receipts", name: "a.txt" };
+    posted.find((message) => message.type === "helpovi:result" && message.id === id);
+  host.receive({ type: "helpovi:ready" });
+  const upload = { type: "helpovi:upload", collection: "receipts", name: "a.txt" };
   host.receive({ ...upload, id: 1, file: new Blob(["hi"], { type: "text/plain" }) });
   host.receive({ ...upload, id: 2, file: "not a file" });
   host.receive({ ...upload, id: 3, file: new Blob([new Uint8Array(25 * 1024 * 1024 + 1)]) });
-  host.receive({ type: "novogent:capture", id: 4, kind: "photo" });
-  host.receive({ type: "novogent:capture", id: 5, kind: "photo" });
-  host.receive({ type: "novogent:save", name: "list.csv", file: new Blob(["a,b"]) });
+  host.receive({ type: "helpovi:capture", id: 4, kind: "photo" });
+  host.receive({ type: "helpovi:capture", id: 5, kind: "photo" });
+  host.receive({ type: "helpovi:save", name: "list.csv", file: new Blob(["a,b"]) });
   await turn();
   assert.deepEqual(saved, [["list.csv", 3]]);
   assert.deepEqual(
@@ -477,11 +477,11 @@ test("a page keeps files as its app, and gets a photo only from the person and o
   );
   const code = (id: number) => {
     const message = result(id);
-    return message?.type === "novogent:result" && !message.ok ? message.error.code : null;
+    return message?.type === "helpovi:result" && !message.ok ? message.error.code : null;
   };
   assert.deepEqual([code(3), code(5)], ["PAYLOAD_TOO_LARGE", "TOO_MANY_REQUESTS"]);
   assert.equal(result(4), undefined);
   give(null);
   await turn();
-  assert.deepEqual(result(4), { type: "novogent:result", id: 4, ok: true, value: null });
+  assert.deepEqual(result(4), { type: "helpovi:result", id: 4, ok: true, value: null });
 });

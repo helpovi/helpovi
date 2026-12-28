@@ -1,11 +1,11 @@
-import type { LocalJob, LocalModel, LocalModelsOverview } from "@novogent/api/schemas/local-models";
-import { type Fit, fitOf, offerOf } from "@novogent/core";
-import { useJobWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Menu, type MenuAction } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
+import type { LocalJob, LocalModel, LocalModelsOverview } from "@helpovi/api/schemas/local-models";
+import { type Fit, fitOf, offerOf } from "@helpovi/core";
+import { useJobWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Menu, type MenuAction } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   Check,
   CircleAlert,

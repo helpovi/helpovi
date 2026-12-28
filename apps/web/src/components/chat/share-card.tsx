@@ -1,6 +1,6 @@
-import { useDayName, useShareAsk, useTeamOfShare } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { useDayName, useShareAsk, useTeamOfShare } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 
 import { BotFace } from "@/components/bot-face";
 import { AskDone, AskFrame, useAsker } from "@/components/for-you/ask-card";

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { test, type TestContext } from "node:test";
 
-import { HermesHub, type TranscriptRow } from "@novogent/hermes";
+import { HermesHub, type TranscriptRow } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 
 import { executeMessage } from "./message-actions";

@@ -1,5 +1,5 @@
-import type { Service } from "@novogent/api/schemas/accounts";
-import type { Bot } from "@novogent/api/schemas/bots";
+import type { Service } from "@helpovi/api/schemas/accounts";
+import type { Bot } from "@helpovi/api/schemas/bots";
 import type {
   BotSpend as BotSpent,
   BudgetMonth,
@@ -8,9 +8,9 @@ import type {
   UsageHistory,
   UsageLine,
   UsageWindow,
-} from "@novogent/api/schemas/budget";
-import { latinDigits } from "@novogent/api/schemas/fold-text";
-import { joinList, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/budget";
+import { latinDigits } from "@helpovi/api/schemas/fold-text";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 

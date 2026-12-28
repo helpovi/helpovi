@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "דילוג",
   welcome: {
-    title: "נעים להכיר, Novogent",
+    title: "נעים להכיר, Helpovi",
     body: "בוטים שעובדים בשבילכם, על המחשב שלכם.",
     start: "מתחילים",
   },
@@ -11,15 +11,15 @@ export const onboarding: Translated = {
     title: "התאמה אישית",
     body: "בחרו שפה ומראה. אפשר לשנות אותם בכל רגע בהגדרות.",
     detected: "לפי השפה של המכשיר הזה.",
-    fallback: "Novogent עדיין לא זמין בשפה של המכשיר הזה, ולכן הוא מתחיל באנגלית.",
+    fallback: "Helpovi עדיין לא זמין בשפה של המכשיר הזה, ולכן הוא מתחיל באנגלית.",
     continue: "המשך",
   },
   ready: {
     title: "בהכנה",
-    body: "Novogent מתחבר ל-Hermes.",
+    body: "Helpovi מתחבר ל-Hermes.",
     slow: "עוד רגע. ההפעלה הראשונה יכולה לקחת דקה או שתיים.",
     failedTitle: "אין חיבור ל-Hermes",
-    failedBody: "לשרת של Novogent אין חיבור ל-Hermes. ודאו ש-Hermes פועל ונסו שוב.",
+    failedBody: "לשרת של Helpovi אין חיבור ל-Hermes. ודאו ש-Hermes פועל ונסו שוב.",
     retry: "ניסיון נוסף",
     later: "דילוג בינתיים",
   },
@@ -41,7 +41,7 @@ export const onboarding: Translated = {
     body: "הצ׳אט הראשון שלכם יהיה עם הבוט הזה. את השם אפשר לשנות בכל רגע.",
   },
   purpose: {
-    title: "במה תרצו ש-Novogent יעזור לכם?",
+    title: "במה תרצו ש-Helpovi יעזור לכם?",
     body: "הבחירה משפיעה על התפריט ועל הצ׳אט הראשון עם הבוט. כל התכונות זמינות בכל מקרה.",
     personal: {
       title: "עוזר אישי",
@@ -98,7 +98,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "סביבת העבודה שלכם עדיין בהכנה",
-    body: "ההתקנה של Novogent עדיין לא הסתיימה. הדף הזה ימשיך מעצמו כשהיא תושלם.",
+    body: "ההתקנה של Helpovi עדיין לא הסתיימה. הדף הזה ימשיך מעצמו כשהיא תושלם.",
     model: "עוד חסר: מודל שהבוטים יחשבו בעזרתו.",
     bot: "הבוט הראשי עדיין בהכנה.",
     lookAround: "הצצה פנימה בינתיים",

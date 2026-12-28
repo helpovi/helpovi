@@ -84,7 +84,7 @@ export const routines: Translated = {
     unread: "Executa com menos frequência, porque ninguém a lê desde {{date}}",
     unreadPaused: "Em pausa, porque ninguém a lê desde {{date}}",
     unreadHelp:
-      "Ela volta aos horários de sempre quando alguém abrir um resultado ou a conversa do Bot, e então executa uma vez na hora pelo que ficou de fora. O Novogent guarda que alguém leu, nunca quem.",
+      "Ela volta aos horários de sempre quando alguém abrir um resultado ou a conversa do Bot, e então executa uma vez na hora pelo que ficou de fora. O Helpovi guarda que alguém leu, nunca quem.",
     asBefore: "Executar como antes",
     skip: "Pular esta execução",
     skipFor: "Pular esta execução da rotina {{routine}}",
@@ -355,7 +355,7 @@ export const routines: Translated = {
     watches: "Página observada",
     watchesPage: "{{page}}. Uma execução só acorda o Bot quando esta página muda.",
     runsFirst: "Executado antes",
-    runsFirstOutside: "{{file}} (definido fora do Novogent)",
+    runsFirstOutside: "{{file}} (definido fora do Helpovi)",
     runsFirstChanged:
       "O arquivo, ou outro ao lado dele, mudou depois de definido e só volta a ser executado quando um proprietário salvar de novo.",
     afterChanges: {

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { CommandRefused, HermesHub } from "@novogent/hermes";
+import { CommandRefused, HermesHub } from "@helpovi/hermes";
 
 import { connectionLive } from "../live/bot-live";
 import { commandKind, controlAction, controlResult, executeControl } from "./chat-controls";

@@ -175,9 +175,9 @@ export const mail: Translated = {
     files: "Mukana: {{files}}",
   },
   letter: {
-    answer: "{{name}} vastasi tähän Novogentissa. Koko keskustelu: {{url}}",
-    confirmSubject: "Vahvista sähköpostiosoitteesi Novogentia varten",
+    answer: "{{name}} vastasi tähän Helpovissa. Koko keskustelu: {{url}}",
+    confirmSubject: "Vahvista sähköpostiosoitteesi Helpovia varten",
     confirm:
-      "Hei,\n\njos vahvistat osoitteen {{address}}, voit välittää siitä postia Botille {{name}} ja saada vastauksen tänne.\n\nAvaa tämä linkki kirjautuneena omalle Novogent-tilillesi. Se toimii päivän:\n{{url}}\n\nJos et tiedä, mistä on kyse, älä tee mitään.",
+      "Hei,\n\njos vahvistat osoitteen {{address}}, voit välittää siitä postia Botille {{name}} ja saada vastauksen tänne.\n\nAvaa tämä linkki kirjautuneena omalle Helpovi-tilillesi. Se toimii päivän:\n{{url}}\n\nJos et tiedä, mistä on kyse, älä tee mitään.",
   },
 };

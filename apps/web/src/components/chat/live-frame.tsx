@@ -1,7 +1,7 @@
-import type { DrawnPage, PageFindings } from "@novogent/api/schemas/pages";
-import { pageWidth, usePointing, type FrameSend, useShownPart } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { DrawnPage, PageFindings } from "@helpovi/api/schemas/pages";
+import { pageWidth, usePointing, type FrameSend, useShownPart } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Maximize2 } from "lucide-react";
 import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 
@@ -18,7 +18,7 @@ const MAX_WIDTH = 960;
 
 /**
  * A Bot's page drawn live in a reply: a card that follows the chat's theme and its content's
- * height, no wider than the page asks, with `window.novogent.data`, under a caption with the way to
+ * height, no wider than the page asks, with `window.helpovi.data`, under a caption with the way to
  * full screen. Without `onSend` (outside a Bot's chat) its prompts answer undelivered.
  */
 export function LiveFramePage({

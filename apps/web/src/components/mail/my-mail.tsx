@@ -1,6 +1,6 @@
-import { useMyMail } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { useMyMail } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useId, useState } from "react";
 
 import { TextField } from "@/components/connections/fields";

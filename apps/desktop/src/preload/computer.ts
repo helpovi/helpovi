@@ -7,7 +7,7 @@ import { contextBridge, ipcRenderer } from "electron";
 import { COMPUTER_CHANNELS } from "../shared/computer.ts";
 
 contextBridge.exposeInMainWorld(
-  "novogentComputer",
+  "helpoviComputer",
   Object.freeze({
     state: () => ipcRenderer.invoke(COMPUTER_CHANNELS.state),
     allow: (workspace: string, bot: string, allowed: boolean) =>

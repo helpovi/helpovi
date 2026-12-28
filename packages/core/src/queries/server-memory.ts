@@ -1,11 +1,11 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 import type {
   MemoryChange,
   MemoryServiceStatus,
   MemoryTally,
   TeamLearningChoice,
-} from "@novogent/api/schemas/memory";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/memory";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useQuery, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
 import { useState } from "react";
@@ -122,7 +122,7 @@ export function useMemorySettings(data: MemoryServiceStatus, keptNote: MemoryTur
 export function useMemoryHostState(saved: MemoryServiceStatus) {
   const host = useMemoryHost();
   return {
-    /** Novogent did not set Honcho up here, so it needs the model's address and key. */
+    /** Helpovi did not set Honcho up here, so it needs the model's address and key. */
     outside: host.data ? !host.data.installed : false,
     ownFirst:
       host.data?.blocked === "notInstalled" ||

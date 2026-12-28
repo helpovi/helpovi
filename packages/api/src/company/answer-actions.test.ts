@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { test, type TestContext } from "node:test";
 
-import { HermesHub, type Ask } from "@novogent/hermes";
+import { HermesHub, type Ask } from "@helpovi/hermes";
 
 import { answerAction, answerResult, executeAnswer } from "./answer-actions";
 

@@ -3,10 +3,10 @@ import type {
   LookoutDepth,
   LookoutNote,
   LookoutTag,
-} from "@novogent/api/schemas/lookout";
-import { useLookoutRewrite } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+} from "@helpovi/api/schemas/lookout";
+import { useLookoutRewrite } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Lightbulb, TriangleAlert } from "lucide-react";
 
 import { Markdown } from "./markdown";

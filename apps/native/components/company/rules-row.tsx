@@ -1,7 +1,7 @@
-import type { RuleView } from "@novogent/api/schemas/rules";
-import { useBotRules, useRuleLine } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Row, Tile } from "@novogent/ui-native/components/list";
+import type { RuleView } from "@helpovi/api/schemas/rules";
+import { useBotRules, useRuleLine } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Row, Tile } from "@helpovi/ui-native/components/list";
 import { NotebookPen } from "lucide-react-native";
 
 import { go } from "@/lib/go";

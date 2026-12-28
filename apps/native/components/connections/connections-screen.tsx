@@ -1,7 +1,7 @@
-import { connectionName } from "@novogent/core";
-import { isSecureOrigin, useBotConnections, useHostedApps } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
+import { connectionName } from "@helpovi/core";
+import { isSecureOrigin, useBotConnections, useHostedApps } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
 import { router } from "expo-router";
 import { Plug, Search, TriangleAlert } from "lucide-react-native";
 

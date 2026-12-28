@@ -4,20 +4,20 @@
     "LICENSE.md",
     "packages/db/src/migrations/**",
     "packages/tokens/src/native.css",
-    "hermes-plugin/skills/guide/assets/app/src/novogent/**",
+    "hermes-plugin/skills/guide/assets/app/src/helpovi/**",
     ".agents/skills/mcp-builder/**",
-    ".agents/skills/novogent/references/writing/technical-writing.md",
-    ".agents/skills/novogent/references/writing/unslop.md",
+    ".agents/skills/helpovi/references/writing/technical-writing.md",
+    ".agents/skills/helpovi/references/writing/unslop.md",
     ".agents/skills/turborepo/**",
     ".agents/skills/vercel-react-best-practices/**",
     ".claude/skills/**"
   ],
   "overrides": [
     {
-      "files": [".agents/README.md", ".agents/skills/novogent/**/*.md"],
+      "files": [".agents/README.md", ".agents/skills/helpovi/**/*.md"],
       "excludeFiles": [
-        ".agents/skills/novogent/decisions/**",
-        ".agents/skills/novogent/references/architecture/decision-template.md"
+        ".agents/skills/helpovi/decisions/**",
+        ".agents/skills/helpovi/references/architecture/decision-template.md"
       ],
       "options": { "proseWrap": "never" }
     }

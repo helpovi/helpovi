@@ -1,7 +1,7 @@
 import { workerCardId } from "../company/company-board";
 import { sectionCatalog } from "../company/filing";
-import type { Database } from "@novogent/db";
-import { sectionPlacement, type HermesHub } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { sectionPlacement, type HermesHub } from "@helpovi/hermes";
 
 import { toBot } from "../bot-record";
 import { savedRoster, type BoundProfile } from "../company/bindings";

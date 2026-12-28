@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Ühendused",
   intro: "Ühendused, mida {{name}} saab sinu heaks kasutada. Igasse logid sisse ühe korra.",
   insecure:
-    "Enamikku ühendustest saab sisse logida ainult https-i kaudu või selles arvutis. Ühendamiseks ava Novogent https-aadressil.",
+    "Enamikku ühendustest saab sisse logida ainult https-i kaudu või selles arvutis. Ühendamiseks ava Helpovi https-aadressil.",
   search: "Otsi ühendusi",
   noMatch: "Otsingule „{{query}}“ ei leitud vasteid.",
   onBot: "Kasutab {{name}}",
@@ -37,7 +37,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "{{service}} avaneb…",
-    signInNote: "Logid sisse teenuse {{service}} enda lehel. Novogent ei näe sinu parooli kunagi.",
+    signInNote: "Logid sisse teenuse {{service}} enda lehel. Helpovi ei näe sinu parooli kunagi.",
     openNote: "{{service}} töötab kohe, kui selle lisad. Sisse logida pole vaja.",
     signingIn: "Logi sisse teenuse {{service}} lehel ja tule siis siia tagasi.",
     openAgain: "Ava sisselogimine uuesti",
@@ -70,7 +70,7 @@ export const connections: Translated = {
     partner:
       "{{app}} ühendub Nous Researchi kaudu, kes on Hermese tegija. See, mida Bot seal loeb või muudab, läheb läbi nende serverite. Ühendamine on tasuta.",
     asked:
-      "Kui konto on ühendatud, küsib Novogent Nous Researchilt umbes kord tunnis ja veidi enne seda kontot kasutavat rutiini, kas see on veel sisse logitud. Ta ei loe sinu kirju, kalendrit ega sõnumeid.",
+      "Kui konto on ühendatud, küsib Helpovi Nous Researchilt umbes kord tunnis ja veidi enne seda kontot kasutavat rutiini, kas see on veel sisse logitud. Ta ei loe sinu kirju, kalendrit ega sõnumeid.",
     signInWith: "Logi sisse teenusega {{service}}",
     asking: "Sisselogimislehe küsimine…",
     waiting: "Lõpeta sisselogimine avanenud lehel ja tule siis siia tagasi. See leht uueneb ise.",
@@ -167,8 +167,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "See teenus ei lase Hermesel veel sisse logida.",
     insecure:
-      "Sellesse teenusesse saab sisse logida ainult turvaliselt aadressilt. Ühendamiseks ava Novogent https-aadressil.",
-    returnRefused: "See teenus ei võtnud Novogenti aadressi vastu.",
+      "Sellesse teenusesse saab sisse logida ainult turvaliselt aadressilt. Ühendamiseks ava Helpovi https-aadressil.",
+    returnRefused: "See teenus ei võtnud Helpovi aadressi vastu.",
     expired: "Sisselogimine võttis liiga kaua aega. Proovi uuesti.",
     rejected: "Sisselogimine katkestati teenuse lehel.",
     failed: "Ühendada ei õnnestunud. Proovi hetke pärast uuesti.",
@@ -203,14 +203,14 @@ export const connections: Translated = {
     title: "Sisselogimine",
     finishing: "Sisselogimise lõpetamine…",
     received:
-      "Oled teenusesse {{service}} sisse logitud. Võid selle vahekaardi sulgeda ja Novogenti tagasi minna.",
-    expired: "See sisselogimine on lõppenud. Mine tagasi Novogenti ja ühenda {{service}} uuesti.",
+      "Oled teenusesse {{service}} sisse logitud. Võid selle vahekaardi sulgeda ja Helpovi tagasi minna.",
+    expired: "See sisselogimine on lõppenud. Mine tagasi Helpovi ja ühenda {{service}} uuesti.",
     used: "See sisselogimine on juba lõpetatud. Võid vahekaardi sulgeda.",
     refused: "Seda sisselogimist alustas keegi teine. Ühenda {{service}} oma kontolt.",
-    signedOut: "Logi selles brauseris Novogenti sisse ja ühenda siis {{service}} uuesti.",
-    failed: "Sisselogimist ei õnnestunud lõpetada. Mine tagasi Novogenti ja proovi uuesti.",
+    signedOut: "Logi selles brauseris Helpovi sisse ja ühenda siis {{service}} uuesti.",
+    failed: "Sisselogimist ei õnnestunud lõpetada. Mine tagasi Helpovi ja proovi uuesti.",
     denied: "Sisselogimine katkestati teenuse {{service}} lehel.",
-    goBack: "Tagasi Novogenti",
+    goBack: "Tagasi Helpovi",
   },
   card: {
     title_one: "{{name}} tahab lisada ühenduse",

@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { auditEntry } from "@novogent/db/schema/company";
-import { isHealthFact, memoryKey, type MemoryService } from "@novogent/memory";
+import type { Database } from "@helpovi/db";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { isHealthFact, memoryKey, type MemoryService } from "@helpovi/memory";
 import { and, count, eq, gte, isNull } from "drizzle-orm";
 
 import { ToolRefusal } from "../company/desk";

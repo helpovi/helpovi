@@ -44,7 +44,7 @@ export const security: Translated = {
   authenticator: {
     title: "Appli d’authentification",
     footer:
-      "Après votre mot de passe, Novogent demande le code affiché par une appli de votre téléphone. Une clé d’accès n’a pas besoin de code.",
+      "Après votre mot de passe, Helpovi demande le code affiché par une appli de votre téléphone. Une clé d’accès n’a pas besoin de code.",
     on: "Activée",
     off: "Désactivée",
     needsPassword: "Définissez d’abord un mot de passe. Une clé d’accès n’a pas besoin de code.",
@@ -63,12 +63,12 @@ export const security: Translated = {
     download: "Télécharger",
     share: "Enregistrer ou partager",
     saved: "Je les ai enregistrés",
-    fileName: "novogent-codes-de-secours",
-    appTitle: "Ajoutez Novogent à votre appli",
+    fileName: "helpovi-codes-de-secours",
+    appTitle: "Ajoutez Helpovi à votre appli",
     appBody:
       "Scannez ceci avec votre appli d’authentification, puis saisissez les six chiffres qu’elle affiche.",
     appHere:
-      "Ajoutez Novogent à l’appli d’authentification de ce téléphone, puis saisissez les six chiffres qu’elle affiche.",
+      "Ajoutez Helpovi à l’appli d’authentification de ce téléphone, puis saisissez les six chiffres qu’elle affiche.",
     openApp: "Ouvrir dans l’appli",
     noApp: "Aucune appli de ce téléphone ne prend la clé. Copiez-la et ajoutez-la à la main.",
     key: "Ou saisissez cette clé",
@@ -86,17 +86,17 @@ export const security: Translated = {
     scan: "Scannez ce code avec votre téléphone. Il fonctionne une fois, pendant cinq minutes, et connecte le téléphone à votre compte : ne le montrez à personne d’autre.",
     done: "Votre téléphone est connecté.",
     unreachable:
-      "Un téléphone ne peut pas encore atteindre ce Novogent, car il ne répond que sur son propre ordinateur. Le propriétaire peut le changer dans Paramètres, Accès à distance.",
+      "Un téléphone ne peut pas encore atteindre ce Helpovi, car il ne répond que sur son propre ordinateur. Le propriétaire peut le changer dans Paramètres, Accès à distance.",
     failed: "Impossible de créer le code. Vérifiez la connexion, puis réessayez.",
   },
   devices: {
-    phoneApp: "Appli mobile Novogent",
+    phoneApp: "Appli mobile Helpovi",
     title: "Appareils",
     footer:
       "Déconnecter un appareil met fin à la session ouverte dessus. Il pourra se reconnecter.",
     thisDevice: "Cet appareil",
     lastActive: "Dernière activité : {{time}}",
-    desktop: "Appli de bureau Novogent",
+    desktop: "Appli de bureau Helpovi",
     unknown: "Appareil inconnu",
     signOut: "Déconnecter",
     signOutOthers: "Déconnecter tous les autres appareils",

@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { wentOn } from "@novogent/db/schema/carry-on";
+import type { Database } from "@helpovi/db";
+import { wentOn } from "@helpovi/db/schema/carry-on";
 import { and, desc, eq, gt, inArray, isNull, or } from "drizzle-orm";
 
 import { openSteps } from "./note";

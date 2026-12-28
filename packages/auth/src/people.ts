@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { personPermission } from "@novogent/db/schema/access";
-import { user } from "@novogent/db/schema/auth";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { personPermission } from "@helpovi/db/schema/access";
+import { user } from "@helpovi/db/schema/auth";
 import { and, eq, isNull } from "drizzle-orm";
 
 import { AccessConflict, AccessTargetNotFound } from "./bot-access";

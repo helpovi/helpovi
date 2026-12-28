@@ -1,8 +1,8 @@
-import { readRights } from "@novogent/auth/bot-access";
-import { readShared, readSharedOne } from "@novogent/auth/shared-conversations";
-import type { Database } from "@novogent/db";
-import { routineSetting } from "@novogent/db/schema/routines";
-import { groups, routines as hermesRoutines, type HermesHub } from "@novogent/hermes";
+import { readRights } from "@helpovi/auth/bot-access";
+import { readShared, readSharedOne } from "@helpovi/auth/shared-conversations";
+import type { Database } from "@helpovi/db";
+import { routineSetting } from "@helpovi/db/schema/routines";
+import { groups, routines as hermesRoutines, type HermesHub } from "@helpovi/hermes";
 import { and, eq, isNotNull } from "drizzle-orm";
 
 import type { Access } from "../access/access";

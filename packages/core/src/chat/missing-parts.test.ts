@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { HistoryItem } from "@novogent/api/schemas/chat";
+import type { HistoryItem } from "@helpovi/api/schemas/chat";
 
 import { chatReducer, initialChatState } from "../chat.ts";
 import { missingGroups } from "./missing-parts.ts";

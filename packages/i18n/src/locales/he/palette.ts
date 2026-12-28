@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "זיכרון honcho שליפה שכחה",
       server: "hermes תקינות אחסון דיסק עדכון שרת",
       deleted: "פח אשפה ביטול החזרה שחזור",
-      about: "novogent גרסה רישיון חדש",
+      about: "helpovi גרסה רישיון חדש",
     },
     home: "בית התחלה ראשי צוות צ׳אט צאט שיחה",
     settings: "העדפה אפשרות מראה שפה חשבון",

@@ -17,13 +17,13 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { appFrameUrl, frameKeyOf } from "@novogent/api/apps/frame";
-import { layoutOf, readWorkspaces, workspaceOrigin } from "@novogent/installer";
+import { appFrameUrl, frameKeyOf } from "@helpovi/api/apps/frame";
+import { layoutOf, readWorkspaces, workspaceOrigin } from "@helpovi/installer";
 import { WebSocket } from "ws";
 import { z } from "zod";
 
-import { LIVE_SOCKET_PATH } from "@novogent/api/schemas/live-socket";
-import { workspaceMakeEventSchema } from "@novogent/api/schemas/workspaces";
+import { LIVE_SOCKET_PATH } from "@helpovi/api/schemas/live-socket";
+import { workspaceMakeEventSchema } from "@helpovi/api/schemas/workspaces";
 import { startWorkspaceServer } from "./workspace-server";
 
 async function freePort() {
@@ -136,7 +136,7 @@ async function malformedFrame(port: number, host: string, cookie: string) {
 }
 
 test("an installed company keeps its address, records and sessions beside a new workspace", async (t) => {
-  const home = mkdtempSync(join(tmpdir(), "novogent-workspaces-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-workspaces-"));
   const layout = layoutOf(home);
   const port = await freePort();
   const host = "localhost:" + port;
@@ -150,7 +150,7 @@ test("an installed company keeps its address, records and sessions beside a new 
   writeFileSync(
     bin,
     `#!/usr/bin/env node
-if (!["profile list","plugins enable novogent"].includes(process.argv.slice(2).join(" "))) process.exit(1);
+if (!["profile list","plugins enable helpovi"].includes(process.argv.slice(2).join(" "))) process.exit(1);
 `,
     { mode: 0o700 },
   );
@@ -160,15 +160,15 @@ if (!["profile list","plugins enable novogent"].includes(process.argv.slice(2).j
     BETTER_AUTH_URL: root,
     CORS_ORIGIN: root,
     BETTER_AUTH_SECRET: randomBytes(32).toString("hex"),
-    NOVOGENT_OWNER_CODE: randomBytes(10).toString("hex"),
+    HELPOVI_OWNER_CODE: randomBytes(10).toString("hex"),
     DATABASE_URL: "file:" + layout.database,
     HERMES_BIN: bin,
     HERMES_AGENT_DIR: home,
     HERMES_HOME: layout.hermesHome,
     HERMES_GATEWAY_LOCK_DIR: layout.hermesLocks,
-    NOVOGENT_WORKSPACE: join(home, "workspace"),
-    NOVOGENT_HOME: home,
-    NOVOGENT_MIGRATIONS_DIR: fileURLToPath(
+    HELPOVI_WORKSPACE: join(home, "workspace"),
+    HELPOVI_HOME: home,
+    HELPOVI_MIGRATIONS_DIR: fileURLToPath(
       new URL("../../../packages/db/src/migrations/", import.meta.url),
     ),
   };
@@ -186,7 +186,7 @@ if (!["profile list","plugins enable novogent"].includes(process.argv.slice(2).j
   });
   const mark = join(home, "company-started");
   assert.equal(existsSync(mark), false);
-  const primary = await signUp(host, env.NOVOGENT_OWNER_CODE);
+  const primary = await signUp(host, env.HELPOVI_OWNER_CODE);
   assert.equal(primary.status, 200);
   assert.ok(existsSync(mark), "the first account marks the installation as a company's");
   assert.ok(primary.cookie);
@@ -266,7 +266,7 @@ if (!["profile list","plugins enable novogent"].includes(process.argv.slice(2).j
   assert.ok(existsSync(childLayout.database));
   assert.notEqual(statSync(childLayout.database).ino, before);
   assert.ok(existsSync(childLayout.hermesLocks));
-  assert.ok(existsSync(join(childLayout.hermesHome, "plugins", "novogent")));
+  assert.ok(existsSync(join(childLayout.hermesHome, "plugins", "helpovi")));
   assert.equal((await post(port, child, list, primary.cookie)).status, 401);
   assert.equal((await post(port, host, status, primary.cookie)).status, 200);
   assert.equal(await socketStatus(port, child, primary.cookie), 401);
@@ -275,7 +275,7 @@ if (!["profile list","plugins enable novogent"].includes(process.argv.slice(2).j
   const link = new URL(z.object({ url: z.url() }).parse(setup.body).url);
   assert.equal(link.host, child);
   const code = new URLSearchParams(link.hash.slice(1)).get("owner");
-  assert.ok(code && code !== env.NOVOGENT_OWNER_CODE);
+  assert.ok(code && code !== env.HELPOVI_OWNER_CODE);
   const record = readWorkspaces(home, port)[0];
   assert.ok(record);
   const internal = "http://127.0.0.1:" + record.port;

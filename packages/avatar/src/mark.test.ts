@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { APP_ICON, NOVOGENT_MARK, oklchHex } from "@novogent/tokens";
+import { APP_ICON, HELPOVI_MARK, oklchHex } from "@helpovi/tokens";
 
 import { MARK_PATHS } from "./mark.ts";
 
@@ -30,17 +30,17 @@ test("the web app's icon files draw the mark", () => {
     for (const d of paths) assert.ok(svg.includes(`d="${d}"`), `${name} draws ${d.slice(0, 16)}`);
   }
   const logo = read("logo.svg");
-  assert.ok(logo.includes(hex(NOVOGENT_MARK.limeOnLight)), "the logo's ball on a light ground");
-  assert.ok(logo.includes(hex(NOVOGENT_MARK.lime)), "the logo's ball on a dark ground");
+  assert.ok(logo.includes(hex(HELPOVI_MARK.limeOnLight)), "the logo's ball on a light ground");
+  assert.ok(logo.includes(hex(HELPOVI_MARK.lime)), "the logo's ball on a dark ground");
   const icon = read("app-icon.svg");
   const round = (n: number) => Math.round(n * 1e4) / 1e4;
   const radius = round(APP_ICON.radius * 64);
-  assert.ok(icon.includes(`rx="${radius}" fill="${hex(NOVOGENT_MARK.lime)}"`), "the lime tile");
+  assert.ok(icon.includes(`rx="${radius}" fill="${hex(HELPOVI_MARK.lime)}"`), "the lime tile");
   const inset = round(APP_ICON.inset * 64);
   const scale = round(1 - 2 * APP_ICON.inset);
   assert.ok(
     icon.includes(
-      `translate(${inset} ${inset}) scale(${scale})" fill="${hex(NOVOGENT_MARK.tileInk)}"`,
+      `translate(${inset} ${inset}) scale(${scale})" fill="${hex(HELPOVI_MARK.tileInk)}"`,
     ),
     "the mark in the tile's ink",
   );

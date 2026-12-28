@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { groupHold } from "@novogent/db/schema/shared";
-import { company, groups, type HermesHub } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { groupHold } from "@helpovi/db/schema/shared";
+import { company, groups, type HermesHub } from "@helpovi/hermes";
 import { and, asc, eq, inArray, lt, ne } from "drizzle-orm";
 import { z } from "zod";
 
@@ -8,7 +8,7 @@ import type { GroupHold } from "../schemas/groups";
 import { addLine } from "./group-lines";
 
 // What keeps one Bot out of its turns in a group. Hermes stops a whole room and nothing smaller, so
-// the holds stand in `novogent/group-holds.json` under the Hermes root, where Novogent's plugin
+// the holds stand in `helpovi/group-holds.json` under the Hermes root, where Helpovi's plugin
 // (`hermes-plugin/group.py`) ends a held member's turn before a model is asked, as a pass.
 
 /** A stop or a skip is for one turn; one that met none by then no longer waits for it. */

@@ -1,4 +1,4 @@
-import type { WhoWorked, Worked } from "@novogent/api/schemas/worked";
+import type { WhoWorked, Worked } from "@helpovi/api/schemas/worked";
 
 import { dayKey, wallClock } from "../reader-clock.ts";
 

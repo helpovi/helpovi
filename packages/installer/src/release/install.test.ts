@@ -31,7 +31,7 @@ import {
 } from "./store";
 
 // The updating process on an installation in a temporary folder without a service. The release's
-// own `novogent update` is a stand-in that switches `current`; update.test.ts covers the real one.
+// own `helpovi update` is a stand-in that switches `current`; update.test.ts covers the real one.
 
 const skip = process.platform === "win32";
 const OLD = { version: "0.0.7", builtAt: "2026-12-01T00:00:00.000Z" };
@@ -53,10 +53,10 @@ console.log(process.argv.slice(2).join(" "));
 const FAILS = `console.error("the database changes failed"); process.exit(1);`;
 
 const manifestOf = ({ version, builtAt }: typeof OLD) =>
-  JSON.stringify({ name: "novogent", version, novogent: { commit: COMMIT, builtAt } });
+  JSON.stringify({ name: "helpovi", version, helpovi: { commit: COMMIT, builtAt } });
 
 async function installation(t: TestContext, bin: string) {
-  const home = mkdtempSync(join(realpathSync(tmpdir()), "novogent-install-"));
+  const home = mkdtempSync(join(realpathSync(tmpdir()), "helpovi-install-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const layout = layoutOf(home);
   const old = join(layout.versions, "old");
@@ -89,8 +89,8 @@ async function installation(t: TestContext, bin: string) {
   const build = join(home, "build");
   mkdirSync(join(build, "package", "bin"), { recursive: true });
   writeFileSync(join(build, "package", "package.json"), manifestOf(NEW));
-  writeFileSync(join(build, "package", "bin", "novogent.mjs"), bin);
-  const file = join(build, "novogent.tgz");
+  writeFileSync(join(build, "package", "bin", "helpovi.mjs"), bin);
+  const file = join(build, "helpovi.tgz");
   await create({ file, cwd: build, gzip: true }, ["package"]);
 
   const key = testKey();

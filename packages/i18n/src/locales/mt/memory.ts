@@ -168,7 +168,7 @@ export const memory: Translated = {
       undated: "L-aħħar ġurnata mneħħija minn {{who}}",
       forgot: "Minsija minn {{who}}",
       undid: "Bidla mreġġgħa lura minn {{who}}",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Imreġġgħa lura",
     },
   },
@@ -214,13 +214,13 @@ export const memory: Translated = {
     offSteps:
       "Biex tixgħelha, agħżel il-mudelli tal-memorja, imbagħad issettjaha fuq dan il-kompjuter, jew uża Honcho li diġà għandek.",
     ownHoncho: "Uża Honcho li diġà għandek",
-    offNotAdmin: "Il-memorja mitfija. Jista’ jixgħelha minn hawn min installa Novogent.",
+    offNotAdmin: "Il-memorja mitfija. Jista’ jixgħelha minn hawn min installa Helpovi.",
     connect: "Ixgħel",
     address: "Indirizz ta’ Honcho",
     addressHint: "Fejn jirrispondi Honcho tiegħek, bħal https://honcho.example.com.",
     companyWorkspace: "Workspace komuni ta’ Honcho",
     companyWorkspaceHint:
-      "Il-workspace ta’ Honcho li jaqsmu l-kompjuters kollha konnessi ma’ dan is-server ta’ Novogent.",
+      "Il-workspace ta’ Honcho li jaqsmu l-kompjuters kollha konnessi ma’ dan is-server ta’ Helpovi.",
     companyKey: "Ċavetta tal-workspace komuni",
     privateWorkspace: "Workspace ta’ dan il-kompjuter",
     privateWorkspaceHint:
@@ -239,7 +239,7 @@ export const memory: Translated = {
       "Dawk il-workspaces ma jistgħux jintużaw flimkien. Kull parti tal-memorja teħtieġ workspace tagħha.",
     notReachable: "L-ebda Honcho ma wieġeb f’dak l-indirizz.",
     ownAddress:
-      "Dak hu l-indirizz ta’ Novogent, li jingħata lil Honcho. Daħħal l-indirizz fejn jirrispondi Honcho nnifsu.",
+      "Dak hu l-indirizz ta’ Helpovi, li jingħata lil Honcho. Daħħal l-indirizz fejn jirrispondi Honcho nnifsu.",
     failed: "Il-memorja ma nxtegħlitx. Erġa’ pprova.",
     linked: {
       title: "Kompjuters oħra",
@@ -353,7 +353,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Memorja fuq dan il-kompjuter",
-    body: "Novogent jissettja Honcho f’Docker fuq il-kompjuter li jaħdem fuqu, jikkonnettjah u jixgħel il-memorja. Minn barra ma jistax jaċċessah ħadd.",
+    body: "Helpovi jissettja Honcho f’Docker fuq il-kompjuter li jaħdem fuqu, jikkonnettjah u jixgħel il-memorja. Minn barra ma jistax jaċċessah ħadd.",
     action: "Issettja l-memorja",
     again: "Erġa’ pprova",
     needsModels: "L-ewwel agħżel il-mudell tal-ħsieb u dak tat-tiftix hawn fuq.",
@@ -364,32 +364,32 @@ export const memory: Translated = {
       check: "Qed jiġi ċċekkjat Docker",
       download: "Qed jitniżżel Honcho. L-ewwel darba tieħu ftit minuti.",
       start: "Qed jibda Honcho",
-      wait: "Novogent qed jistenna risposta minn Honcho",
+      wait: "Helpovi qed jistenna risposta minn Honcho",
       connect: "Qed tinxtegħel il-memorja",
     },
     blocked: {
       notInstalled:
-        "Dan Novogent jaħdem mingħajr folder tal-installazzjoni, għalhekk ma jistax jissettja Honcho waħdu. Uża Honcho tiegħek, hawn taħt.",
+        "Dan Helpovi jaħdem mingħajr folder tal-installazzjoni, għalhekk ma jistax jissettja Honcho waħdu. Uża Honcho tiegħek, hawn taħt.",
       unsupported:
-        "Novogent jissettja Honcho waħdu fuq Linux u macOS. Fuq dan il-kompjuter, uża Honcho li tħaddem int, hawn taħt.",
+        "Helpovi jissettja Honcho waħdu fuq Linux u macOS. Fuq dan il-kompjuter, uża Honcho li tħaddem int, hawn taħt.",
       noDocker:
         "Il-memorja taħdem fuq Honcho f’Docker, u dan il-kompjuter m’għandux Docker b’Compose. Għid lill-Bot prinċipali jissettja l-memorja, jew installa Docker int u erġa’ ċċekkja.",
       dockerStopped: "Docker installat imma mhux qed jaħdem. Ixgħlu, imbagħad erġa’ ċċekkja.",
       dockerDenied:
-        "Docker ma jaċċettax l-utent li bih jaħdem Novogent. Żid lil dak l-utent mal-grupp docker, irristartja Novogent, imbagħad erġa’ ċċekkja.",
+        "Docker ma jaċċettax l-utent li bih jaħdem Helpovi. Żid lil dak l-utent mal-grupp docker, irristartja Helpovi, imbagħad erġa’ ċċekkja.",
     },
     problems: {
-      notInstalled: "Dan Novogent jaħdem mingħajr folder tal-installazzjoni.",
-      unsupported: "Novogent jissettja Honcho waħdu fuq Linux u macOS biss.",
+      notInstalled: "Dan Helpovi jaħdem mingħajr folder tal-installazzjoni.",
+      unsupported: "Helpovi jissettja Honcho waħdu fuq Linux u macOS biss.",
       noDocker: "Dan il-kompjuter m’għandux Docker b’Compose.",
       dockerStopped: "Docker mhux qed jaħdem. Ixgħlu u erġa’ pprova.",
-      dockerDenied: "Docker ma jaċċettax l-utent li bih jaħdem Novogent.",
+      dockerDenied: "Docker ma jaċċettax l-utent li bih jaħdem Helpovi.",
       memoryOn: "Il-memorja diġà mixgħula.",
       noModels: "L-ewwel agħżel il-mudell tal-ħsieb u dak tat-tiftix.",
       portsBusy:
         "Programm ieħor qed juża l-ports li jeħtieġ Honcho fuq dan il-kompjuter. Illiberahom u erġa’ pprova.",
       download: "Honcho ma tniżżilx. Ara l-konnessjoni tal-internet u erġa’ pprova.",
-      start: "Honcho ma bediex. Erġa’ pprova; il-log ta’ Novogent jgħid għaliex.",
+      start: "Honcho ma bediex. Erġa’ pprova; il-log ta’ Helpovi jgħid għaliex.",
       timeout: "Honcho ma weġibx fil-ħin. Erġa’ pprova.",
       connect: "Honcho qed jaħdem, imma l-memorja ma nxtegħlitx. Erġa’ pprova.",
       failed: "L-issettjar waqaf. Erġa’ pprova.",
@@ -421,7 +421,7 @@ export const memory: Translated = {
     perMillion: "{{price}} għal kull miljun token",
     reads: "jaqra sa {{tokens}} token",
     sizeNote:
-      "Il-memorja tfittex b’vetturi ta’ {{dimensions}} numru. Novogent l-ewwel jipprova l-mudell li tagħżel, u jżommu biss jekk iwieġeb b’dak id-daqs.",
+      "Il-memorja tfittex b’vetturi ta’ {{dimensions}} numru. Helpovi l-ewwel jipprova l-mudell li tagħżel, u jżommu biss jekk iwieġeb b’dak id-daqs.",
     typeOne: "Uża mudell li mhux fil-lista",
     embeddingNote:
       "Agħżlu darba biss: dak li l-memorja diġà żammet ġie indiċjat bil-mudell ta’ qabel, u wieħed ġdid isibu inqas tajjeb.",

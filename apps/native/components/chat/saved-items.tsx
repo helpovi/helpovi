@@ -1,6 +1,6 @@
-import { useSaveMessages } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import type { MenuAction } from "@novogent/ui-native/components/select";
+import { useSaveMessages } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import type { MenuAction } from "@helpovi/ui-native/components/select";
 import { Bookmark, BookmarkPlus } from "lucide-react-native";
 
 /** The "+" menu's saved messages: the list, and keeping what stands in the box to use again. */

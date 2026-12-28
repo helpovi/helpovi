@@ -12,12 +12,12 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 PLUGIN_DIR = Path(__file__).resolve().parent.parent
-PREFIX = "/api/plugins/novogent"
+PREFIX = "/api/plugins/helpovi"
 
 
 def load_routes():
     spec = importlib.util.spec_from_file_location(
-        "novogent_plugin_api", PLUGIN_DIR / "dashboard" / "plugin_api.py"
+        "helpovi_plugin_api", PLUGIN_DIR / "dashboard" / "plugin_api.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

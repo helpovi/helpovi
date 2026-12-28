@@ -1,4 +1,4 @@
-import type { Database } from "@novogent/db";
+import type { Database } from "@helpovi/db";
 import type { LiveEvent } from "../schemas/live";
 import type { CompanySource } from "./installations";
 

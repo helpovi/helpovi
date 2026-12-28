@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { speechWords } from "@novogent/db/schema/speech";
+import type { Database } from "@helpovi/db";
+import { speechWords } from "@helpovi/db/schema/speech";
 import { eq } from "drizzle-orm";
 
 import { speechWordsSchema, type SpeechWord } from "../schemas/voice";

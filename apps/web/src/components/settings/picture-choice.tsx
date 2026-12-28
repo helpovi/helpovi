@@ -1,7 +1,7 @@
-import { MARK_PICTURE, type PictureSize } from "@novogent/api/schemas/picture";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { MARK_PICTURE, type PictureSize } from "@helpovi/api/schemas/picture";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useId, useRef, useState, type ReactNode } from "react";
 
 import { pictureFrom } from "@/lib/picture";

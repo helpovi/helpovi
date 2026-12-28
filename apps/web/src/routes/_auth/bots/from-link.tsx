@@ -1,11 +1,11 @@
-import { writtenOut } from "@novogent/api/schemas/written-out";
-import type { TemplatePreview } from "@novogent/api/schemas/templates";
-import { TEMPLATE_NAME_MAX } from "@novogent/core";
-import { useReplacedWords, useTemplateInstall, useTemplateRead } from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { Switch } from "@novogent/ui/components/switch";
+import { writtenOut } from "@helpovi/api/schemas/written-out";
+import type { TemplatePreview } from "@helpovi/api/schemas/templates";
+import { TEMPLATE_NAME_MAX } from "@helpovi/core";
+import { useReplacedWords, useTemplateInstall, useTemplateRead } from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { Switch } from "@helpovi/ui/components/switch";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -126,8 +126,8 @@ function Review({ link, template }: { link: string; template: TemplatePreview })
           <p className="mt-0.5 text-footnote text-pretty text-ink-2">{template.description}</p>
         ) : null}
         <p className="mt-1 text-caption text-ink-2">
-          {template.source === "novogent"
-            ? t("botEditor.fromLink.sourceNovogent")
+          {template.source === "helpovi"
+            ? t("botEditor.fromLink.sourceHelpovi")
             : t("botEditor.fromLink.sourceHermes")}
         </p>
       </div>

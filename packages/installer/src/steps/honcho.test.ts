@@ -45,7 +45,7 @@ test("on a Mac only Honcho's port is published, on loopback, and it calls the mo
   assert.match(mac, /BASE_URL: .*http:\/\/host\.docker\.internal:5831/);
 });
 
-test("Novogent runs Honcho with the compose file deploy/honcho ships", () => {
+test("Helpovi runs Honcho with the compose file deploy/honcho ships", () => {
   assert.equal(LINUX, readFileSync(join(repository, "deploy/honcho/compose.yaml"), "utf8"));
   assert.ok(LINUX.includes(`\${HONCHO_EMBEDDING_DIMENSIONS:-${HONCHO_DIMENSIONS}}`));
 });
@@ -58,7 +58,7 @@ test("Honcho's database asks every program on the machine for its password", () 
 });
 
 test("preparing Honcho keeps its secrets owner-only and the same on every run, and needs Docker", async (t) => {
-  const scratch = mkdtempSync(join(tmpdir(), "novogent-honcho-"));
+  const scratch = mkdtempSync(join(tmpdir(), "helpovi-honcho-"));
   const path = process.env.PATH;
   t.after(() => {
     process.env.PATH = path;
@@ -191,7 +191,7 @@ function restoreFixture(t: TestContext) {
         HONCHO_DB_PORT: "15837",
         HONCHO_DB_PASSWORD: randomBytes(24).toString("base64url"),
         HONCHO_JWT_SECRET: randomBytes(32).toString("base64url"),
-        NOVOGENT_MODEL_ADDRESS: "http://127.0.0.1:5831/memory-model/v1",
+        HELPOVI_MODEL_ADDRESS: "http://127.0.0.1:5831/memory-model/v1",
       },
     },
   };
@@ -303,7 +303,7 @@ test("a healthy project is selected only at commit, retaining the previous gener
   assert.notEqual(selected, f.project);
   assert.equal(honchoAddress(f.home), prepared.url);
   assert.equal(
-    readEnvFile(files.env).NOVOGENT_MODEL_ADDRESS,
+    readEnvFile(files.env).HELPOVI_MODEL_ADDRESS,
     "http://127.0.0.1:15831/memory-model/v1",
   );
   assert.equal(statSync(files.env).mode & 0o777, 0o600);

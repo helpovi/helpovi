@@ -1,4 +1,4 @@
-import { pauseVoiceNotes, stopReading } from "@novogent/core";
+import { pauseVoiceNotes, stopReading } from "@helpovi/core";
 import { useSyncExternalStore } from "react";
 import { Platform } from "react-native";
 import { AudioManager, type SystemOptions } from "react-native-audio-api";

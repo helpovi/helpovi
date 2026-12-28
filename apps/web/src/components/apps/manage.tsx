@@ -1,13 +1,13 @@
-import type { AppSummary } from "@novogent/api/schemas/apps";
-import { fileSize } from "@novogent/core";
+import type { AppSummary } from "@helpovi/api/schemas/apps";
+import { fileSize } from "@helpovi/core";
 import {
   useAppHistory,
   useAppMaker,
   useAppProblems,
   useCollectionName,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, Lock, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";

@@ -1,8 +1,8 @@
 import { useBotNames } from "@/lib/use-bot-names";
-import type { Bot } from "@novogent/api/schemas/bots";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import type { SelectOption } from "@novogent/ui/components/select";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import type { SelectOption } from "@helpovi/ui/components/select";
 import { useCallback, useMemo } from "react";
 
 import { BotFace } from "@/components/bot-face";

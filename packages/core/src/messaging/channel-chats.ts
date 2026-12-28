@@ -1,4 +1,4 @@
-import type { ChannelChats, ChannelMessage } from "@novogent/api/schemas/channel-chats";
+import type { ChannelChats, ChannelMessage } from "@helpovi/api/schemas/channel-chats";
 
 import { needsTimeHeader } from "../chat/times.ts";
 

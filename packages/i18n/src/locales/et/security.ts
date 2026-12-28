@@ -42,7 +42,7 @@ export const security: Translated = {
   authenticator: {
     title: "Autentimisrakendus",
     footer:
-      "Pärast parooli küsib Novogent koodi, mida näitab telefonis olev rakendus. Pääsuvõti koodi ei vaja.",
+      "Pärast parooli küsib Helpovi koodi, mida näitab telefonis olev rakendus. Pääsuvõti koodi ei vaja.",
     on: "Sees",
     off: "Väljas",
     needsPassword: "Määra enne parool. Pääsuvõti koodi ei vaja.",
@@ -61,11 +61,11 @@ export const security: Translated = {
     download: "Laadi alla",
     share: "Salvesta või jaga",
     saved: "Salvestasin need",
-    fileName: "novogent-varukoodid",
-    appTitle: "Lisa Novogent oma rakendusse",
+    fileName: "helpovi-varukoodid",
+    appTitle: "Lisa Helpovi oma rakendusse",
     appBody: "Skanni see autentimisrakendusega ja sisesta siis kuus numbrit, mida see näitab.",
     appHere:
-      "Lisa Novogent selle telefoni autentimisrakendusse ja sisesta siis kuus numbrit, mida see näitab.",
+      "Lisa Helpovi selle telefoni autentimisrakendusse ja sisesta siis kuus numbrit, mida see näitab.",
     openApp: "Ava rakenduses",
     noApp: "Ükski rakendus selles telefonis ei võta võtit vastu. Kopeeri see ja lisa käsitsi.",
     key: "Või kirjuta see võti",
@@ -82,17 +82,17 @@ export const security: Translated = {
     scan: "Skanni see kood telefoniga. See töötab ühe korra, viis minutit, ja logib telefoni sinuna sisse, seega ära näita seda kellelegi teisele.",
     done: "Sinu telefon on sisse logitud.",
     unreachable:
-      "Telefon ei jõua veel selle Novogentini, sest see vastab ainult oma arvutis. Omanik saab seda muuta: Seaded, Kaugjuurdepääs.",
+      "Telefon ei jõua veel selle Helpovini, sest see vastab ainult oma arvutis. Omanik saab seda muuta: Seaded, Kaugjuurdepääs.",
     failed: "Koodi ei õnnestunud luua. Kontrolli ühendust ja proovi uuesti.",
   },
   devices: {
-    phoneApp: "Novogenti telefonirakendus",
+    phoneApp: "Helpovi telefonirakendus",
     title: "Seadmed",
     footer:
       "Kui logid seadme välja, ei pääse sealt enam tööruumi enne, kui seal uuesti sisse logitakse.",
     thisDevice: "See seade",
     lastActive: "Viimati kasutusel: {{time}}",
-    desktop: "Novogenti töölauarakendus",
+    desktop: "Helpovi töölauarakendus",
     unknown: "Tundmatu seade",
     signOut: "Logi välja",
     signOutOthers: "Logi kõik teised seadmed välja",

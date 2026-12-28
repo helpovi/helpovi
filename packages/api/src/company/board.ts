@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { kanban, refusalOf, type HermesHub } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { kanban, refusalOf, type HermesHub } from "@helpovi/hermes";
 
 import {
   BOARD_COLUMNS,

@@ -153,7 +153,7 @@ export function toSessionWork(session: Session): SessionWork {
 /**
  * What each session of the profile used, helpers, continuations and hidden ones included, with the
  * routine, card, group or conversation it was for. Hermes's own list leaves those sessions out and
- * its analytics name no session, so Novogent's plugin serves this.
+ * its analytics name no session, so Helpovi's plugin serves this.
  */
 export async function readWorkPage(
   hub: { api: Pick<HermesApi, "request"> },
@@ -161,7 +161,7 @@ export async function readWorkPage(
   { since, offset }: WorkPageQuery,
 ): Promise<WorkPage> {
   assertProfileName(profile);
-  const page = await hub.api.request("POST", "/api/plugins/novogent/usage/work", {
+  const page = await hub.api.request("POST", "/api/plugins/helpovi/usage/work", {
     body: { profile, since: since / 1000, offset, limit: WORK_PAGE },
     schema: pageSchema,
   });
@@ -187,7 +187,7 @@ export async function readReplyTimes(
   { sessions, since }: { sessions: readonly string[]; since: number },
 ): Promise<SessionTimes[]> {
   assertProfileName(profile);
-  const { times } = await hub.api.request("POST", "/api/plugins/novogent/usage/times", {
+  const { times } = await hub.api.request("POST", "/api/plugins/helpovi/usage/times", {
     body: { profile, sessions, since: since / 1000 },
     schema: z.object({
       times: z.array(z.object({ session: id, spans: z.array(z.tuple([z.number(), z.number()])) })),

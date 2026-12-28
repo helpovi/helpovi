@@ -55,12 +55,12 @@ import {
 import { detectDocker, HonchoError, honchoSupported, setUpHoncho } from "./steps/honcho";
 import { settleNode } from "./steps/node";
 import { serverService, servicesFor, type Services } from "./steps/service";
-import type { Language } from "@novogent/i18n/catalog";
+import type { Language } from "@helpovi/i18n/catalog";
 import { Stop, type Ui } from "./ui";
 
 export interface OnboardFlags extends AccessFlags {
   home: string;
-  /** The `novogent` package to install: the command's own, or the one the desktop app carries. */
+  /** The `helpovi` package to install: the command's own, or the one the desktop app carries. */
   source: string;
   language: Language;
   hermes?: string;
@@ -122,8 +122,8 @@ const sameFile = (a: string, b: string) => {
   }
 };
 
-/** Whether `home` is the separate Hermes home of a Novogent installation, which nothing else may take. */
-function heldByNovogent(home: string): boolean {
+/** Whether `home` is the separate Hermes home of a Helpovi installation, which nothing else may take. */
+function heldByHelpovi(home: string): boolean {
   if (existsSync(join(dirname(home), "install.json"))) return true;
   try {
     assertCompanyPath(home);
@@ -144,7 +144,7 @@ async function askHermesFolder(ui: Ui, options: { program: boolean }): Promise<s
       if (!isAbsolute(folder)) return t("workspace.absolute");
       const home = hermesHomeIn(folder);
       if (!home) return t("hermes.folderEmpty");
-      if (heldByNovogent(home)) return t("hermes.folderTaken");
+      if (heldByHelpovi(home)) return t("hermes.folderTaken");
       return options.program && !programIn(home) ? t("hermes.folderNoProgram") : undefined;
     },
   });
@@ -290,7 +290,7 @@ function ownHome(hermes: HermesCandidate, previous: HermesChoice | undefined): s
   const envRoot = hermesHomeRoot();
   if (envRoot) return envRoot;
   if (previous?.mode === "existing") return previous.home;
-  if (isHermesHome(defaultHermesHome()) || !hermes.home || heldByNovogent(hermes.home)) return null;
+  if (isHermesHome(defaultHermesHome()) || !hermes.home || heldByHelpovi(hermes.home)) return null;
   return hermes.home;
 }
 
@@ -392,7 +392,7 @@ async function chooseWorkspace(ui: Ui, flags: OnboardFlags, previous?: string): 
   return folder;
 }
 
-/** Whether this installation's server holds `port`: its service runs and the port answers as Novogent. */
+/** Whether this installation's server holds `port`: its service runs and the port answers as Helpovi. */
 async function ownServerOn(
   port: number,
   layout: Layout,
@@ -489,7 +489,7 @@ async function installServices(
 }
 
 /**
- * Installs or reinstalls Novogent on this machine, step by step (`novogent onboard`, the desktop
+ * Installs or reinstalls Helpovi on this machine, step by step (`helpovi onboard`, the desktop
  * app's "Install on this computer"). Null when it stopped; it has told the person why.
  */
 export async function onboard(ui: Ui, flags: OnboardFlags): Promise<OnboardResult | null> {
@@ -587,12 +587,12 @@ export async function onboard(ui: Ui, flags: OnboardFlags): Promise<OnboardResul
       );
       if (version === null) {
         ui.fail(t("health.failed"));
-        ui.note(`novogent logs --home ${layout.home}`, t("health.logsTitle"));
+        ui.note(`helpovi logs --home ${layout.home}`, t("health.logsTitle"));
         return null;
       }
     } else {
       ui.note(
-        `${layout.node} ${join(layout.current, "bin", "novogent.mjs")} serve --home ${layout.home}`,
+        `${layout.node} ${join(layout.current, "bin", "helpovi.mjs")} serve --home ${layout.home}`,
         t("service.runYourself"),
       );
     }

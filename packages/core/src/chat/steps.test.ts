@@ -18,9 +18,9 @@ test("a step is on the person's computer only when a tool that takes a device na
   assert.equal(onPersonsComputer({ tool: "web_search", args: { device: "user" } }), false);
 });
 
-test("a Novogent action that changed a company page shows as a line opening that page", () => {
+test("a Helpovi action that changed a company page shows as a line opening that page", () => {
   const action = (name: string, status = "done") =>
-    stepEvent({ tool: "run_novogent_action", status, args: { action: name } });
+    stepEvent({ tool: "run_helpovi_action", status, args: { action: name } });
   assert.deepEqual(action("goals.save"), {
     event: "goal",
     title: null,
@@ -28,7 +28,7 @@ test("a Novogent action that changed a company page shows as a line opening that
   });
   assert.deepEqual(
     stepEvent({
-      tool: "run_novogent_action",
+      tool: "run_helpovi_action",
       status: "done",
       args: { action: "routines.create", name: "Morning report" },
     }),
@@ -41,7 +41,7 @@ test("a Novogent action that changed a company page shows as a line opening that
   const lesson = "lesson-0123456789abcdef";
   assert.deepEqual(
     stepEvent({
-      tool: "run_novogent_action",
+      tool: "run_helpovi_action",
       status: "done",
       args: { action: "lessons.finish", lesson },
     }),
@@ -69,7 +69,7 @@ test("tools map to families the person reads, never to the tool's own name", () 
   assert.equal(stepFamily("todo_list"), "plan");
   assert.equal(stepFamily("delegate_task"), "helpers");
   assert.equal(stepFamily("ask_teammate"), "message");
-  assert.equal(stepFamily("run_novogent_action"), "workspace");
+  assert.equal(stepFamily("run_helpovi_action"), "workspace");
   assert.equal(stepFamily("mcp_github_create_issue"), "other");
 });
 

@@ -146,22 +146,22 @@ export const notifications: Translated = {
     title: "Thông báo",
     toggle: "Thông báo",
     about:
-      "Novogent báo cho bạn khi có Bot làm xong, cần bạn hoặc có tin từ việc định kỳ, kể cả khi ứng dụng đang đóng.",
+      "Helpovi báo cho bạn khi có Bot làm xong, cần bạn hoặc có tin từ việc định kỳ, kể cả khi ứng dụng đang đóng.",
     android:
       "Để nhận thông báo ngay lập tức, đặt mức dùng pin của trình duyệt thành “Không hạn chế” trong phần cài đặt của Android.",
     blocked:
-      "Thông báo của Novogent đang bị chặn. Cho phép thông báo của trang này trong cài đặt trình duyệt rồi bật ở đây.",
-    insecure: "Thông báo cần địa chỉ bảo mật. Mở Novogent bằng địa chỉ https để bật.",
+      "Thông báo của Helpovi đang bị chặn. Cho phép thông báo của trang này trong cài đặt trình duyệt rồi bật ở đây.",
+    insecure: "Thông báo cần địa chỉ bảo mật. Mở Helpovi bằng địa chỉ https để bật.",
     desktop: "Khi đang chạy, ứng dụng máy tính tự hiện thông báo theo lựa chọn của bạn ở đây.",
-    unsupported: "Trình duyệt này không nhận được thông báo từ Novogent.",
-    homeScreenPhone: "Để nhận thông báo trên iPhone này, thêm Novogent vào Màn hình chính.",
-    homeScreenPad: "Để nhận thông báo trên iPad này, thêm Novogent vào Màn hình chính.",
+    unsupported: "Trình duyệt này không nhận được thông báo từ Helpovi.",
+    homeScreenPhone: "Để nhận thông báo trên iPhone này, thêm Helpovi vào Màn hình chính.",
+    homeScreenPad: "Để nhận thông báo trên iPad này, thêm Helpovi vào Màn hình chính.",
     homeScreenSteps:
-      "Nhấn Chia sẻ rồi chọn Thêm vào MH chính. Mở Novogent từ Màn hình chính và bật thông báo ở đây.",
+      "Nhấn Chia sẻ rồi chọn Thêm vào MH chính. Mở Helpovi từ Màn hình chính và bật thông báo ở đây.",
     noPush:
       "Trình duyệt này không bật được thông báo. Nếu đang ở cửa sổ ẩn danh, hãy thử cửa sổ thường.",
     unreachable:
-      "Không kết nối được với Novogent để bật thông báo. Hãy kiểm tra kết nối rồi thử lại.",
+      "Không kết nối được với Helpovi để bật thông báo. Hãy kiểm tra kết nối rồi thử lại.",
     loadError: "Không tải được cài đặt thông báo.",
     test: "Gửi thông báo thử",
     testNote: "Gửi đến thiết bị này để xem thông báo có đến không.",
@@ -216,9 +216,9 @@ export const notifications: Translated = {
       title: "Cuộc gọi",
       toggle: "Cho phép Bot gọi cho tôi",
       off: "Không Bot nào gọi cho bạn ở đây.",
-      on: "Đổ chuông ở nơi đang mở Novogent, trừ trong giờ yên tĩnh.",
+      on: "Đổ chuông ở nơi đang mở Helpovi, trừ trong giờ yên tĩnh.",
       onOwnQuiet:
-        "Đổ chuông ở nơi đang mở Novogent. Trong giờ yên tĩnh, chỉ đổ chuông khi có việc quan trọng.",
+        "Đổ chuông ở nơi đang mở Helpovi. Trong giờ yên tĩnh, chỉ đổ chuông khi có việc quan trọng.",
       asked: "Khi tôi yêu cầu gọi",
       askedNote: "Ví dụ: “xong thì gọi cho tôi”.",
       notAskedBots: "Bot không còn được phép gọi theo yêu cầu",

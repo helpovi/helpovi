@@ -63,7 +63,7 @@ export class ScreenStep<Shot> {
       return signal.aborted ? CANCELLED : answer;
     } catch (error) {
       if (signal.aborted) return CANCELLED;
-      host.warn(`Novogent could not show the screen: ${String(error)}`);
+      host.warn(`Helpovi could not show the screen: ${String(error)}`);
       return FAILED;
     } finally {
       try {

@@ -14,7 +14,7 @@ import { hermesRoot, type HermesInstall } from "./install";
 const recordSchema = z.object({ owner: z.number().int() });
 
 const folder = (install: Pick<HermesInstall, "home">) =>
-  join(hermesRoot(install), "novogent", "api-hosts");
+  join(hermesRoot(install), "helpovi", "api-hosts");
 
 function alive(pid: number): boolean {
   try {

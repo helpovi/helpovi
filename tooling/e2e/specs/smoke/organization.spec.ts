@@ -26,7 +26,7 @@ const fixtures = useDevelopmentBots();
 // a sheet, by keyboard too, a line that would close a loop is not offered and is refused, a Bot's
 // title stays its description, and each change is undone from the change log. A member opens
 // over the chart in the wide frame and in a sheet on a phone, which hold the owner's Change and
-// Hand over team. A Bot writes what it keeps with Novogent's plugin tool update_directory; the
+// Hand over team. A Bot writes what it keeps with Helpovi's plugin tool update_directory; the
 // chart and the directory every Bot's sessions read follow, the superadmin edits the entry and the
 // change log undoes it. A team is handed to another lead and undone as one change. A member reads
 // the chart and cannot change it. Elements are found by id, name, value and data attributes, never
@@ -57,7 +57,7 @@ interface Member {
 /** The directory the plugin reads into every Bot's new sessions; empty while nobody keeps anything. */
 const directory = () => {
   try {
-    return readFileSync(join(devHermesHome, "novogent", "directory.md"), "utf8");
+    return readFileSync(join(devHermesHome, "helpovi", "directory.md"), "utf8");
   } catch {
     return "";
   }

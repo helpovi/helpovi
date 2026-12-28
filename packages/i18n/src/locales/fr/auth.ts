@@ -5,25 +5,25 @@ export const auth: Translated = {
   signOut: "Se déconnecter",
   welcomeBack: "Bon retour",
   signInHint:
-    "Première visite ? Demandez un lien d’invitation à la personne qui a installé Novogent.",
-  ownerTitle: "Configurer Novogent",
+    "Première visite ? Demandez un lien d’invitation à la personne qui a installé Helpovi.",
+  ownerTitle: "Configurer Helpovi",
   ownerIntro:
     "Vous êtes la première personne ici. Vous pouvez gérer cet espace de travail et inviter d’autres personnes.",
   dataMissing:
-    "Si cette installation de Novogent avait déjà une entreprise, arrêtez-vous ici : ses données ne sont pas connectées à ce serveur.",
+    "Si cette installation de Helpovi avait déjà une entreprise, arrêtez-vous ici : ses données ne sont pas connectées à ce serveur.",
   dataMissingCheck:
-    "Ne créez alors pas de compte ici. Reconnectez à /opt/data le volume ou le dossier qui contenait l’entreprise, puis redémarrez Novogent. L’entreprise revient telle qu’elle était. S’il s’agit d’une nouvelle installation de Novogent, continuez ci-dessous.",
+    "Ne créez alors pas de compte ici. Reconnectez à /opt/data le volume ou le dossier qui contenait l’entreprise, puis redémarrez Helpovi. L’entreprise revient telle qu’elle était. S’il s’agit d’une nouvelle installation de Helpovi, continuez ci-dessous.",
   dataLost:
     "Ce serveur ne conserve pas ses données. Tout son contenu est perdu quand le serveur est mis à jour ou remplacé. Connectez un volume nommé ou un dossier à /opt/data avant de créer le compte.",
   ownerCode: "Code de configuration",
   ownerCodeHint:
-    "Le code affiché à la fin de l’installation, ou NOVOGENT_OWNER_CODE dans un conteneur.",
+    "Le code affiché à la fin de l’installation, ou HELPOVI_OWNER_CODE dans un conteneur.",
   ownerCodeMissing: "Saisissez le code de configuration",
   invitedTitle: "Vous avez reçu une invitation",
   invitedIntro: "Créez un compte pour travailler avec les Bots de cet espace de travail.",
   createAccount: "Créer un compte",
   toSignIn: "Aller à la page de connexion",
-  unreachable: "Novogent est injoignable pour le moment.",
+  unreachable: "Helpovi est injoignable pour le moment.",
   name: "Nom",
   email: "Adresse e-mail",
   password: "Mot de passe",

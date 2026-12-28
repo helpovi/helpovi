@@ -1,14 +1,14 @@
-import { useTranslation } from "@novogent/i18n";
+import { useTranslation } from "@helpovi/i18n";
 import { Menu } from "lucide-react";
 
 import { CompanyLogoMark, useCompanyLook } from "@/components/company/appearance";
-import { NovogentMark } from "@/components/novogent-mark";
+import { HelpoviMark } from "@/components/helpovi-mark";
 
 import { setMenuOpen, useMenuOpen } from "./menu-state";
 
 /**
  * Opens the phone's menu from the start of a tab page's bar: the company's round tile (its logo on
- * its colour, else Novogent's mark on a white disc), with the menu's mark in the ink at its corner.
+ * its colour, else Helpovi's mark on a white disc), with the menu's mark in the ink at its corner.
  */
 export function MenuButton() {
   const { t } = useTranslation();
@@ -28,11 +28,11 @@ export function MenuButton() {
         <CompanyLogoMark
           look={look}
           className="size-11 rounded-full"
-          empty={<NovogentMark className="size-6" />}
+          empty={<HelpoviMark className="size-6" />}
         />
       ) : (
         <span aria-hidden className="grid size-11 place-items-center rounded-full bg-elevated">
-          <NovogentMark className="size-6 text-ink" />
+          <HelpoviMark className="size-6 text-ink" />
         </span>
       )}
       <span

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// Novogent's own updates (Settings, Server): what runs, what waits, when it installs and how the
+// Helpovi's own updates (Settings, Server): what runs, what waits, when it installs and how the
 // last one went. The installer's release module owns the facts; every client reads them here.
 
 export const updateHoldSchema = z.enum([
@@ -29,7 +29,7 @@ export const updateWaySchema = z.enum([
   "workspace",
 ]);
 
-export const novogentUpdatesSchema = z.object({
+export const helpoviUpdatesSchema = z.object({
   /** False while this version carries no release key: it asks nothing and installs nothing. */
   setUp: z.boolean(),
   way: updateWaySchema,
@@ -75,12 +75,12 @@ export const novogentUpdatesSchema = z.object({
     })
     .nullable(),
 });
-export type NovogentUpdates = z.infer<typeof novogentUpdatesSchema>;
+export type HelpoviUpdates = z.infer<typeof helpoviUpdatesSchema>;
 
-/** The change log's subject of what happened to Novogent's own version. */
-export const NOVOGENT_UPDATE = "novogentUpdate";
+/** The change log's subject of what happened to Helpovi's own version. */
+export const HELPOVI_UPDATE = "helpoviUpdate";
 
-/** What the change log keeps of Novogent's own updates. */
+/** What the change log keeps of Helpovi's own updates. */
 export const updateChangeSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("automatic"), on: z.boolean() }),
   z.object({ kind: z.literal("postponed"), version: z.string(), until: z.number() }),

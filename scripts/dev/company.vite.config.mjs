@@ -11,5 +11,5 @@ const repository = fileURLToPath(new URL("../..", import.meta.url));
 export default {
   ...web,
   root: resolve(repository, "apps/web"),
-  cacheDir: process.env.NOVOGENT_VITE_CACHE ?? resolve(repository, ".cache/companies/vite"),
+  cacheDir: process.env.HELPOVI_VITE_CACHE ?? resolve(repository, ".cache/companies/vite"),
 };

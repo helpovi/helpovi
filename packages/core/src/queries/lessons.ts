@@ -1,14 +1,14 @@
-import type { Upload } from "@novogent/api/schemas/chat";
-import { maskSecrets } from "@novogent/api/schemas/bring-over";
-import { fileCategory } from "@novogent/api/schemas/file-kinds";
+import type { Upload } from "@helpovi/api/schemas/chat";
+import { maskSecrets } from "@helpovi/api/schemas/bring-over";
+import { fileCategory } from "@helpovi/api/schemas/file-kinds";
 import {
   LESSON_NOTE_MAX,
   LESSON_TEXT_MAX,
   type Lesson,
   type LessonSource,
-} from "@novogent/api/schemas/lessons";
-import type { RuleScope } from "@novogent/api/schemas/rules";
-import { joinList, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/lessons";
+import type { RuleScope } from "@helpovi/api/schemas/rules";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";

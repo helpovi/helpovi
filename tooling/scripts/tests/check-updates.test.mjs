@@ -13,7 +13,7 @@ import {
 } from "../src/check-updates.mjs";
 
 function workspace(t) {
-  const root = mkdtempSync(join(tmpdir(), "novogent-updates-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-updates-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const put = (path, value) => {
     mkdirSync(dirname(join(root, path)), { recursive: true });

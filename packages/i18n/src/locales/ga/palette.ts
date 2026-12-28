@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "cuimhnigh honcho meabhraigh dearmad",
       server: "hermes sláinte stóráil diosca nuashonrú",
       deleted: "bruscar bosca cuir ar ceal tabhair ar ais athchóirigh",
-      about: "novogent leagan ceadúnas cad atá nua",
+      about: "helpovi leagan ceadúnas cad atá nua",
     },
     home: "baile tús home liosta comhráite",
     settings: "roghanna socruithe cuma settings",

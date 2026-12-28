@@ -24,7 +24,7 @@ function outline(file, text) {
     code,
     blocks: [...prose.matchAll(/^(#+ |- |\d+\. |<details>|```)/gm)].map(([, mark]) => mark),
     images: local(file, text).filter((path) => path.endsWith(".webp")),
-    downloads: targets(text).filter((target) => target.includes("novogent.ai/download/")),
+    downloads: targets(text).filter((target) => target.includes("helpovi.ai/download/")),
   };
 }
 

@@ -3,8 +3,8 @@
 Hermes hands every member the notes at each turn, without saying which group they belong to or that a
 Bot may write them; the server takes a member's change from its own seat (`groups.saveNotes`).
 
-Hermes stops a whole room and never one member. So the Novogent server names the members a person
-holds back in `novogent/group-holds.json` under the Hermes root, and a held member's turn ends here
+Hermes stops a whole room and never one member. So the Helpovi server names the members a person
+holds back in `helpovi/group-holds.json` under the Hermes root, and a held member's turn ends here
 as a pass, before a model is asked: a quiet or skipped one as it starts, a stopped one at its next
 request. The room goes on with the others.
 """
@@ -17,7 +17,7 @@ from pathlib import Path
 
 from . import company, notes
 
-TAG = "novogent-group"
+TAG = "helpovi-group"
 
 # `GROUP_ID_PATTERN` in packages/api: a title nobody's server wrote names no group.
 _ROOM = re.compile(r"Group: ([A-Za-z0-9][A-Za-z0-9._:-]{0,127})")
@@ -79,7 +79,7 @@ def _holds(platform, session_id, turn_id="") -> set[str]:
     if str(platform or "") != "bot_room":
         return set()
     try:
-        path = Path(company._root()) / "novogent" / HOLDS_FILE
+        path = Path(company._root()) / "helpovi" / HOLDS_FILE
         rooms = json.loads(path.read_text(encoding="utf-8"))["rooms"]
         if not rooms:
             return set()

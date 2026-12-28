@@ -1,6 +1,6 @@
-import { useAskerOf, type AskKind } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { useAskerOf, type AskKind } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import type { ReactNode } from "react";
 
 import { BotFace } from "@/components/bot-face";

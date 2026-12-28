@@ -1,9 +1,9 @@
-import type { AccessState } from "@novogent/api/schemas/bot-access";
-import type { OrgMember } from "@novogent/api/schemas/organization";
-import { useJoinNames, useOpenBrowsers, useOpenBrowserWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Notice } from "@novogent/ui-native/components/states";
+import type { AccessState } from "@helpovi/api/schemas/bot-access";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
+import { useJoinNames, useOpenBrowsers, useOpenBrowserWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Notice } from "@helpovi/ui-native/components/states";
 import { CircleAlert } from "lucide-react-native";
 import { View } from "react-native";
 

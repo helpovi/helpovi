@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { botCard } from "@novogent/db/schema/cards";
-import { botInitiative } from "@novogent/db/schema/initiative";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { botCard } from "@helpovi/db/schema/cards";
+import { botInitiative } from "@helpovi/db/schema/initiative";
 import { and, eq, gt, isNotNull } from "drizzle-orm";
 import { z } from "zod";
 

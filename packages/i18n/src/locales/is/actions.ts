@@ -6,9 +6,9 @@ export const actions: Translated = {
   openNote_other: "Tímabil: {{count}} dagar",
   title: "Það sem {{name}} gerði",
   intro_one:
-    "Öll verkfæri sem {{name}} notaði og hvenær, það nýjasta efst. Novogent geymir aðeins stutta samantekt í {{count}} dag.",
+    "Öll verkfæri sem {{name}} notaði og hvenær, það nýjasta efst. Helpovi geymir aðeins stutta samantekt í {{count}} dag.",
   intro_other:
-    "Öll verkfæri sem {{name}} notaði og hvenær, það nýjasta efst. Novogent geymir aðeins stutta samantekt í {{count}} daga.",
+    "Öll verkfæri sem {{name}} notaði og hvenær, það nýjasta efst. Helpovi geymir aðeins stutta samantekt í {{count}} daga.",
   empty_one: "{{name}} hefur ekki notað nein verkfæri. Tímabil: {{count}} dagur.",
   empty_other: "{{name}} hefur ekki notað nein verkfæri. Tímabil: {{count}} dagar.",
   loadFailed: "Ekki er hægt að sækja það sem {{name}} gerði núna.",

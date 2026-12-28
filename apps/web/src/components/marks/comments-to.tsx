@@ -1,7 +1,7 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { markedFileKey, type FileMark, type MarkedFile } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { buttonVariants } from "@novogent/ui/components/button";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { markedFileKey, type FileMark, type MarkedFile } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants } from "@helpovi/ui/components/button";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useCallback, type ReactNode } from "react";
 

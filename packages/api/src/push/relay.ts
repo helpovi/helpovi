@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import type { AlarmService } from "../schemas/server-alarm";
 
-// The one push service that also keeps a note for later: Novogent's relay for iPhones (apps/relay).
+// The one push service that also keeps a note for later: Helpovi's relay for iPhones (apps/relay).
 // Its addresses hold the whole phone sealed, which no browser maker's address looks like.
 
 const ADDRESS = /^\/push\/([\w-]{200,})$/;

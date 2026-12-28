@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { readEnvFile } from "@novogent/installer";
+import type { Database } from "@helpovi/db";
+import { readEnvFile } from "@helpovi/installer";
 import {
   detectDocker,
   HonchoError,
@@ -8,7 +8,7 @@ import {
   honchoSupported,
   setUpHoncho,
   type DockerState,
-} from "@novogent/installer/honcho";
+} from "@helpovi/installer/honcho";
 
 import type { Context } from "../context";
 import type {
@@ -21,8 +21,8 @@ import { streamFrom } from "../live/stream";
 import { ensureModelRow, modelAddress, routeOf } from "./model";
 import { ownSpaces, readMemoryRow, readMemorySpaces } from "./runtime";
 
-// Memory's Honcho run by Novogent itself, in Docker on the server's machine: the server's side of
-// the installer's Honcho step (`@novogent/installer/honcho`), as `novogent onboard` runs it too.
+// Memory's Honcho run by Helpovi itself, in Docker on the server's machine: the server's side of
+// the installer's Honcho step (`@helpovi/installer/honcho`), as `helpovi onboard` runs it too.
 
 const BLOCKED: Record<Exclude<DockerState, "ready">, MemoryHostBlocked> = {
   missing: "noDocker",
@@ -39,7 +39,7 @@ interface Host {
 /** Each workspace's setup outlives the page that started it. */
 const hosts = new WeakMap<Database, Host>();
 
-/** Why Novogent cannot run Honcho here now, or null when it can. */
+/** Why Helpovi cannot run Honcho here now, or null when it can. */
 async function blockedNow(home: string | undefined): Promise<MemoryHostBlocked | null> {
   if (!home) return "notInstalled";
   if (!honchoSupported()) return "unsupported";
@@ -47,7 +47,7 @@ async function blockedNow(home: string | undefined): Promise<MemoryHostBlocked |
   return docker === "ready" ? null : BLOCKED[docker];
 }
 
-/** Whether Novogent can run Honcho on this machine, and the setup that runs or last failed. */
+/** Whether Helpovi can run Honcho on this machine, and the setup that runs or last failed. */
 export async function memoryHost(
   context: Pick<Context, "db" | "installation">,
 ): Promise<MemoryHost> {

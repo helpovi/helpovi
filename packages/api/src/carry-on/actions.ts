@@ -1,4 +1,4 @@
-import { replyEnd, type HermesHub } from "@novogent/hermes";
+import { replyEnd, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 /** A text up to this long may be only an announcement; a longer one says something by itself. */

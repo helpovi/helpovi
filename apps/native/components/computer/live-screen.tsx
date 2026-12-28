@@ -8,7 +8,7 @@ import {
   SCROLL_STEP,
   type LiveState,
   type ScreenStream,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   type ReactNode,
   type Ref,

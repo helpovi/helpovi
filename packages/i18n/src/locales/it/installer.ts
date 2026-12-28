@@ -7,7 +7,7 @@ export const installer: Translated = {
     cancelled:
       "Operazione interrotta. I passaggi già completati restano validi: esegui di nuovo il comando per continuare.",
     needsAnswer:
-      "Manca la risposta a “{{question}}”. Esegui il comando in un terminale oppure passa la risposta come opzione (novogent help).",
+      "Manca la risposta a “{{question}}”. Esegui il comando in un terminale oppure passa la risposta come opzione (helpovi help).",
   },
   companion: {
     title: "Collega Hermes a uno spazio di lavoro esistente",
@@ -41,7 +41,7 @@ export const installer: Translated = {
     foreign: "Questo nome appartiene a un altro spazio di lavoro. Scegline uno nuovo.",
     busy: "È già in corso l’abbinamento o la manutenzione di questa installazione di Hermes. Aspetta che finisca.",
     protected:
-      "Questa cartella contiene altre installazioni di Hermes. Rimuovi Novogent senza eliminarne i dati.",
+      "Questa cartella contiene altre installazioni di Hermes. Rimuovi Helpovi senza eliminarne i dati.",
     options:
       "La manutenzione di questa connessione non richiede di aggiornare Hermes né di eliminarne i dati. Togli --hermes e --purge.",
     missing:
@@ -54,7 +54,7 @@ export const installer: Translated = {
       "Questo pacchetto è meno recente della versione installata. Usa rollback con lo stesso nome dell’installazione.",
     affected: "Bot interessati da questa modifica su {{name}}: {{bots}}.",
     maintained:
-      "Connessione di {{name}} allo spazio di lavoro ripristinata, con Novogent {{version}}.",
+      "Connessione di {{name}} allo spazio di lavoro ripristinata, con Helpovi {{version}}.",
     removed:
       "Servizio di connessione e versioni installate rimossi. La cartella di Hermes, l’abbinamento e lo spazio di lavoro sono intatti.",
     maintenanceFailed:
@@ -71,10 +71,10 @@ export const installer: Translated = {
   },
   help: {
     companion: "Collega un’installazione separata di Hermes a uno spazio di lavoro esistente",
-    usage: "Uso: novogent <command> [opzioni]",
-    onboard: "Installa Novogent su questo computer o ripete l’installazione",
+    usage: "Uso: helpovi <command> [opzioni]",
+    onboard: "Installa Helpovi su questo computer o ripete l’installazione",
     doctor: "Controlla il computer, Hermes e l’installazione senza cambiare nulla",
-    repair: "Ritrova Hermes e risolve ciò che impedisce a Novogent di raggiungerlo",
+    repair: "Ritrova Hermes e risolve ciò che impedisce a Helpovi di raggiungerlo",
     status: "Mostra l’installazione e se risponde",
     control: "Avvia, arresta o riavvia il server (e il suo tunnel)",
     logs: "Mostra l’output del server; -f continua a seguirlo, --tunnel mostra quello del tunnel",
@@ -83,7 +83,7 @@ export const installer: Translated = {
     updateCheck:
       "Prova l’aggiornamento su una copia dei dati e dice cosa farebbe; la versione in esecuzione resta com’è",
     rollback: "Torna alla versione installata prima di questa",
-    connect: "Cambia il modo in cui le persone raggiungono Novogent",
+    connect: "Cambia il modo in cui le persone raggiungono Helpovi",
     quick: "Apre un indirizzo pubblico temporaneo senza account Cloudflare, fino a Ctrl+C",
     serve: "Esegue il server in questo terminale (è il comando usato dal servizio)",
     uninstall: "Rimuove i servizi e le versioni installate; --purge elimina anche i dati",
@@ -91,10 +91,10 @@ export const installer: Translated = {
     restore:
       "Sostituisce i dati di questa installazione con un backup; chiede la chiave di recupero",
     options: "Opzioni:",
-    home: "La cartella dell’installazione (predefinita: ~/.novogent)",
+    home: "La cartella dell’installazione (predefinita: ~/.helpovi)",
     lang: "La lingua di questi messaggi",
     yes: "Non chiede nulla e usa le risposte predefinite",
-    access: "Come si raggiunge Novogent, senza chiederlo",
+    access: "Come si raggiunge Helpovi, senza chiederlo",
     memory: "Prepara o meno Honcho in Docker per la memoria, senza chiederlo",
   },
   system: {
@@ -104,10 +104,10 @@ export const installer: Translated = {
     lowMemory: "Questo computer ha meno di 2 GB di RAM. I Bot potrebbero essere lenti o fermarsi.",
     lowDisk: "Restano meno di 5 GB liberi su disco.",
     inContainer:
-      "Questo sembra un container. In tal caso è più semplice usare l’immagine di Novogent (deploy/docker).",
+      "Questo sembra un container. In tal caso è più semplice usare l’immagine di Helpovi (deploy/docker).",
   },
   node: {
-    looking: "Ricerca del Node che eseguirà il server di Novogent",
+    looking: "Ricerca del Node che eseguirà il server di Helpovi",
     hermes: "Node {{version}} di Hermes",
     system: "Node {{version}} di questo computer ({{path}})",
     installing: "Installazione di Node tramite Hermes",
@@ -121,18 +121,18 @@ export const installer: Translated = {
     disk: "Disco: {{free}} GB liberi",
     service: "Servizi in background: {{manager}}",
     serviceNone:
-      "Nessun gestore di servizi in background: Novogent resta attivo solo finché un terminale lo tiene aperto",
+      "Nessun gestore di servizi in background: Helpovi resta attivo solo finché un terminale lo tiene aperto",
     linger:
-      "I servizi dell’account {{user}} si fermano alla chiusura della sessione. Per tenere attivo Novogent, esegui una volta: sudo loginctl enable-linger {{user}}",
+      "I servizi dell’account {{user}} si fermano alla chiusura della sessione. Per tenere attivo Helpovi, esegui una volta: sudo loginctl enable-linger {{user}}",
     container: "In esecuzione dentro un container",
     root: "In esecuzione come root. Per i Bot è più sicuro un normale account utente.",
     tools: "Trovati: {{tools}}",
     hermesNone: "Hermes non è presente su questo computer",
     hermesWsl:
-      "Su questo computer c’è un Hermes installato dentro Linux (WSL): {{path}}. A Novogent ne serve uno su Windows. Per portare i suoi agenti, esegui hermes backup in Linux e, una volta installato Hermes su Windows, esegui lì hermes import con il file creato.",
+      "Su questo computer c’è un Hermes installato dentro Linux (WSL): {{path}}. A Helpovi ne serve uno su Windows. Per portare i suoi agenti, esegui hermes backup in Linux e, una volta installato Hermes su Windows, esegui lì hermes import con il file creato.",
     hermesBroken: "non si avvia: {{error}}",
     hermesMethod: "installato con {{method}} in {{dir}}",
-    hermesOld: "meno recente della {{min}}, la prima versione di Hermes compatibile con Novogent",
+    hermesOld: "meno recente della {{min}}, la prima versione di Hermes compatibile con Helpovi",
     hermesNoClient: "questo Hermes non ha il client per il gateway in Node: aggiornalo",
     hermesDesktop: "L’app desktop di Hermes è installata: {{path}}",
     hermesContainer: "C’è un container di Hermes in esecuzione: {{name}}",
@@ -145,9 +145,9 @@ export const installer: Translated = {
     homeNoModel: "Nessun modello ancora scelto",
     homeGatewayUp: "Gateway in esecuzione (v{{version}})",
     homeGatewayDown: "Gateway non in esecuzione",
-    homePluginOn: "Il plugin di Novogent è attivo ({{target}})",
-    homePluginOff: "Il plugin di Novogent è collegato ma non attivo ({{target}})",
-    homeBotMode: "Contiene già i Bot di Novogent",
+    homePluginOn: "Il plugin di Helpovi è attivo ({{target}})",
+    homePluginOff: "Il plugin di Helpovi è collegato ma non attivo ({{target}})",
+    homeBotMode: "Contiene già i Bot di Helpovi",
   },
   hermes: {
     title: "Hermes",
@@ -166,35 +166,35 @@ export const installer: Translated = {
     folderEmpty:
       "Questa cartella non contiene un Hermes. Scegli quella con il file config.yaml di Hermes.",
     folderTaken:
-      "Questa cartella appartiene a un Novogent installato su questo computer. Scegli un’altra cartella.",
+      "Questa cartella appartiene a un Helpovi installato su questo computer. Scegli un’altra cartella.",
     folderNoProgram:
       "Questa cartella contiene gli agenti di un Hermes, ma non il programma che li esegue. Scegli un’altra cartella. Per tenere questi agenti, annulla, ricomincia, installa un nuovo Hermes e indica questa cartella quando viene chiesto dove vivono i Bot.",
     stop: "Fermati qui",
     stopHint: "Installa Hermes per conto tuo, poi esegui di nuovo questo comando",
     missingQuestion:
-      "Su questo computer non c’è un Hermes che Novogent possa usare. Vuoi installarlo ora?",
+      "Su questo computer non c’è un Hermes che Helpovi possa usare. Vuoi installarlo ora?",
     namedBroken:
-      "L’Hermes scelto per Novogent non si avvia ({{bin}}: {{problem}}). Non è cambiato nulla. Riparalo o scegline un altro, poi riprova.",
+      "L’Hermes scelto per Helpovi non si avvia ({{bin}}: {{problem}}). Non è cambiato nulla. Riparalo o scegline un altro, poi riprova.",
     namedNoClient:
-      "L’Hermes scelto per Novogent ({{bin}}) non ha il client per il gateway che serve a Novogent. Non è cambiato nulla. Aggiornalo o scegline un altro, poi riprova.",
+      "L’Hermes scelto per Helpovi ({{bin}}) non ha il client per il gateway che serve a Helpovi. Non è cambiato nulla. Aggiornalo o scegline un altro, poi riprova.",
     stopped:
-      "Installazione interrotta. Installa Hermes ({{url}}), poi esegui di nuovo novogent onboard.",
+      "Installazione interrotta. Installa Hermes ({{url}}), poi esegui di nuovo helpovi onboard.",
     stopped_app:
-      "Installazione interrotta. Installa Hermes ({{url}}), poi installa di nuovo Novogent su questo computer.",
+      "Installazione interrotta. Installa Hermes ({{url}}), poi installa di nuovo Helpovi su questo computer.",
     updating: "Aggiornamento di Hermes con il suo programma di aggiornamento",
     updateFailed: "L’aggiornamento di Hermes è terminato con il codice {{code}}.",
     installing: "Esecuzione del programma di installazione di Hermes ({{url}})",
     installFailed: "Il programma di installazione di Hermes è terminato con il codice {{code}}.",
     installerChanged:
-      "Il download del programma di installazione di Hermes non è quello che Novogent si aspetta ({{url}}). Non è stato eseguito nulla.",
+      "Il download del programma di installazione di Hermes non è quello che Helpovi si aspetta ({{url}}). Non è stato eseguito nulla.",
     installerUnreachable:
       "Impossibile scaricare il programma di installazione di Hermes ({{url}}). Non è stato eseguito nulla. Controlla la connessione internet di questo computer.",
     retry: "Riprova",
     installed: "Hermes installato",
     notSettled:
-      "Anche dopo l’installazione e l’aggiornamento non c’è un Hermes che Novogent possa usare. Prova novogent doctor.",
+      "Anche dopo l’installazione e l’aggiornamento non c’è un Hermes che Helpovi possa usare. Prova helpovi doctor.",
     notSettled_app:
-      "Anche dopo l’installazione e l’aggiornamento non c’è un Hermes che Novogent possa usare. Nel menu scegli Novogent su questo computer > Controlla questo computer.",
+      "Anche dopo l’installazione e l’aggiornamento non c’è un Hermes che Helpovi possa usare. Nel menu scegli Helpovi su questo computer > Controlla questo computer.",
     preparing: "Preparazione di Hermes per lo spazio di lavoro",
     prepared: "Hermes pronto",
   },
@@ -209,7 +209,7 @@ export const installer: Translated = {
     existingHint_other: "{{path}}; i suoi {{count}} agenti diventano Bot",
     existingNew: "{{path}}, da creare ora",
     folder: "In un Hermes in un’altra cartella",
-    sharedGateway: "Il gateway del tuo Hermes è in esecuzione: lo userà anche Novogent.",
+    sharedGateway: "Il gateway del tuo Hermes è in esecuzione: lo userà anche Helpovi.",
   },
   workspace: {
     question: "Cartella per i file e i progetti dei Bot",
@@ -220,18 +220,18 @@ export const installer: Translated = {
   },
   port: {
     invalid: "{{port}} non è un numero di porta (da 1 a 65535).",
-    moved: "La porta {{from}} è occupata: Novogent usa la {{to}}.",
+    moved: "La porta {{from}} è occupata: Helpovi usa la {{to}}.",
     busy: "Un altro programma sta usando la porta {{port}}.",
   },
   access: {
-    question: "Come si raggiungerà Novogent?",
+    question: "Come si raggiungerà Helpovi?",
     addressUsed: "Un altro spazio di lavoro usa questo indirizzo. Scegli un altro nome host.",
-    invalidHostname: "Indica un nome host come novogent.example.com, senza https://.",
+    invalidHostname: "Indica un nome host come helpovi.example.com, senza https://.",
     local: {
       label: "Solo da questo computer",
-      hint: "http://localhost; per l’accesso da fuori c’è sempre Impostazioni > Accesso remoto, oppure novogent connect",
+      hint: "http://localhost; per l’accesso da fuori c’è sempre Impostazioni > Accesso remoto, oppure helpovi connect",
       hint_app:
-        "http://localhost; puoi aggiungere l’accesso da fuori quando vuoi, nel menu Novogent su questo computer",
+        "http://localhost; puoi aggiungere l’accesso da fuori quando vuoi, nel menu Helpovi su questo computer",
     },
     lan: {
       label: "Rete locale",
@@ -247,7 +247,7 @@ export const installer: Translated = {
       downloading: "Download di cloudflared",
       downloaded: "cloudflared scaricato",
       needsLogin:
-        "Per accedere a Cloudflare serve un browser. Esegui novogent connect in un terminale oppure scegli l’opzione con il token (cloudflare-token).",
+        "Per accedere a Cloudflare serve un browser. Esegui helpovi connect in un terminale oppure scegli l’opzione con il token (cloudflare-token).",
       loginNote:
         "Nel browser si apre una pagina di Cloudflare: accedi, scegli il dominio e approva. Se non si apre nulla, usa il link mostrato da cloudflared.",
       loginFailed: "Accesso a Cloudflare non completato.",
@@ -277,27 +277,27 @@ export const installer: Translated = {
     },
     proxy: {
       address:
-        "L’indirizzo IP del computer che fa da proxy (Novogent si fida solo di questo indirizzo per sapere chi si collega)",
+        "L’indirizzo IP del computer che fa da proxy (Helpovi si fida solo di questo indirizzo per sapere chi si collega)",
       invalidAddress: "Inserisci un indirizzo IP, per esempio 192.168.1.10.",
       label: "Il mio dominio con un reverse proxy",
       hint: "Caddy, nginx, Traefik o un altro proxy davanti a questo computer",
       url: "L’indirizzo da aprire nel browser",
-      invalid: "Inserisci un indirizzo completo, per esempio https://novogent.example.com.",
+      invalid: "Inserisci un indirizzo completo, per esempio https://helpovi.example.com.",
       remote:
-        "Il proxy è su un altro computer? In quel caso Novogent accetta connessioni dalla rete, non solo da questo computer.",
+        "Il proxy è su un altro computer? In quel caso Helpovi accetta connessioni dalla rete, non solo da questo computer.",
       snippet: "Impostazioni del proxy (salvate anche in {{folder}})",
     },
   },
   app: {
-    installing: "Installazione di Novogent",
-    installed: "Novogent {{folder}} installato",
+    installing: "Installazione di Helpovi",
+    installed: "Helpovi {{folder}} installato",
   },
   plugin: {
-    enabling: "Attivazione del plugin di Novogent per Hermes",
+    enabling: "Attivazione del plugin di Helpovi per Hermes",
     enabled: "Plugin attivo",
     keptFolder: "Cartella del plugin lasciata com’è",
     keptFolderNote:
-      "Hermes ha già una sua cartella plugins/novogent, che è rimasta com’era. Per usare il plugin di questa versione, rimuovila e riprova.",
+      "Hermes ha già una sua cartella plugins/helpovi, che è rimasta com’era. Per usare il plugin di questa versione, rimuovila e riprova.",
     reloading: "Caricamento del nuovo plugin in Hermes",
     reloaded_one: "Hermes usa il nuovo plugin per {{count}} Bot",
     reloaded_many: "Hermes usa il nuovo plugin per {{count}} di Bot",
@@ -313,61 +313,61 @@ export const installer: Translated = {
     installing: "Configurazione del gateway di Hermes come servizio",
     installed: "Servizio del gateway di Hermes pronto",
     failed:
-      "Impossibile configurare il servizio del gateway di Hermes: se serve, lo avvia il server di Novogent",
-    stopping: "Arresto del gateway di Hermes per i Bot di Novogent",
+      "Impossibile configurare il servizio del gateway di Hermes: se serve, lo avvia il server di Helpovi",
+    stopping: "Arresto del gateway di Hermes per i Bot di Helpovi",
     stopped: "Gateway di Hermes arrestato",
     notStopped:
       "Il gateway di Hermes non si è arrestato: i suoi Bot continuano a lavorare finché resta attivo",
-    checking: "Controllo della connessione tra Novogent e Hermes",
-    reachable: "Novogent raggiunge Hermes",
-    unreachable: "Novogent non riesce a raggiungere Hermes",
+    checking: "Controllo della connessione tra Helpovi e Hermes",
+    reachable: "Helpovi raggiunge Hermes",
+    unreachable: "Helpovi non riesce a raggiungere Hermes",
     reasonTitle: "Messaggio di Hermes",
     repairLater:
-      "I Bot non possono rispondere finché Novogent non raggiunge Hermes. Una volta risolta la causa indicata sopra, novogent repair controlla e ripara la connessione.",
+      "I Bot non possono rispondere finché Helpovi non raggiunge Hermes. Una volta risolta la causa indicata sopra, helpovi repair controlla e ripara la connessione.",
     repairLater_app:
-      "I Bot non possono rispondere finché Novogent non raggiunge Hermes. Una volta risolta la causa indicata sopra, nel menu scegli Novogent su questo computer > Ripara la connessione a Hermes.",
+      "I Bot non possono rispondere finché Helpovi non raggiunge Hermes. Una volta risolta la causa indicata sopra, nel menu scegli Helpovi su questo computer > Ripara la connessione a Hermes.",
   },
   service: {
     installing: "Configurazione del servizio in background",
     installed: "Servizio pronto ({{manager}})",
-    starting: "Avvio di Novogent",
-    started: "Novogent avviato",
+    starting: "Avvio di Helpovi",
+    started: "Helpovi avviato",
     unavailable:
-      "Questo computer non ha un gestore di servizi in background: dovrai avviare Novogent a mano.",
+      "Questo computer non ha un gestore di servizi in background: dovrai avviare Helpovi a mano.",
     linger:
-      "I servizi dell’account {{user}} si fermano alla chiusura della sessione. Per tenere attivo Novogent, esegui una volta: sudo loginctl enable-linger {{user}}",
-    lingerOn: "Novogent resta attivo anche dopo la chiusura della sessione",
-    runYourself: "Avvia Novogent con",
+      "I servizi dell’account {{user}} si fermano alla chiusura della sessione. Per tenere attivo Helpovi, esegui una volta: sudo loginctl enable-linger {{user}}",
+    lingerOn: "Helpovi resta attivo anche dopo la chiusura della sessione",
+    runYourself: "Avvia Helpovi con",
   },
   health: {
     waiting: "In attesa di una risposta dal server",
     up: "Il server risponde (v{{version}})",
     timeout: "Il server non ha risposto entro 90 secondi",
-    failed: "Novogent non si è avviato.",
+    failed: "Helpovi non si è avviato.",
     logsTitle: "Per capire perché, esegui",
   },
   done: {
-    title: "Novogent è pronto",
+    title: "Helpovi è pronto",
     open: "Apri {{url}}",
     addresses: "Risponde anche a questi indirizzi:",
     ownerLink:
       "Crea l’account proprietario dello spazio di lavoro da questo link, che contiene già il codice di configurazione:",
     ownerCode: "Codice di configurazione, se scrivi l’indirizzo a mano: {{code}}",
     model: "Poi l’app ti chiede un account per i modelli e il primo Bot ti aspetta nella sua chat.",
-    connectLater: "Per raggiungerlo dal telefono o da fuori: novogent connect",
+    connectLater: "Per raggiungerlo dal telefono o da fuori: helpovi connect",
     outro: "Fatto.",
   },
   onboard: {
-    title: "Novogent {{version}}",
+    title: "Helpovi {{version}}",
     again:
-      "Novogent {{version}} è già installato in {{home}}. I dati dello spazio di lavoro non si toccano: cambia solo quello che scegli tu.",
+      "Helpovi {{version}} è già installato in {{home}}. I dati dello spazio di lavoro non si toccano: cambia solo quello che scegli tu.",
     applying: "Installazione",
     stopped: "Installazione interrotta.",
   },
   doctor: {
-    title: "Controllo di Novogent",
-    noInstall: "Novogent non è ancora installato in {{home}} (novogent onboard).",
-    noInstall_app: "Novogent non è ancora installato in {{home}}.",
+    title: "Controllo di Helpovi",
+    noInstall: "Helpovi non è ancora installato in {{home}} (helpovi onboard).",
+    noInstall_app: "Helpovi non è ancora installato in {{home}}.",
     done: "Controllo completato: non è cambiato nulla.",
   },
   status: {
@@ -397,26 +397,25 @@ export const installer: Translated = {
     },
   },
   manage: {
-    notInstalled: "Novogent non è installato in {{home}} (novogent onboard).",
-    notInstalled_app: "Novogent non è installato in {{home}}.",
-    noService: "Questa installazione non ha un servizio in background: avviala con novogent serve.",
+    notInstalled: "Helpovi non è installato in {{home}} (helpovi onboard).",
+    notInstalled_app: "Helpovi non è installato in {{home}}.",
+    noService: "Questa installazione non ha un servizio in background: avviala con helpovi serve.",
     noService_app:
       "Questa installazione funziona senza un servizio in background, quindi l’app non può avviarla né arrestarla.",
     started: "Avviato",
     stopped: "Arrestato",
     restarted: "Riavviato",
-    restartYourself:
-      "Per usare la nuova versione, riavvia il comando novogent serve in esecuzione.",
-    restartYourself_app: "Per usare la nuova versione, riavvia Novogent dove è in esecuzione.",
+    restartYourself: "Per usare la nuova versione, riavvia il comando helpovi serve in esecuzione.",
+    restartYourself_app: "Per usare la nuova versione, riavvia Helpovi dove è in esecuzione.",
   },
   memory: {
-    ask: "Vuoi configurare la memoria su questo computer? Novogent scarica subito Honcho, il servizio di memoria, in Docker e lo avvia quando scegli i modelli per la memoria nell’app.",
+    ask: "Vuoi configurare la memoria su questo computer? Helpovi scarica subito Honcho, il servizio di memoria, in Docker e lo avvia quando scegli i modelli per la memoria nell’app.",
     preparing: "Download di Honcho per la memoria (la prima volta richiede qualche minuto)",
     prepared: "Honcho per la memoria scaricato",
     turnOn:
       "Per attivare la memoria, apri nell’app Impostazioni > Memoria, scegli i modelli e poi Configura memoria.",
     elsewhere:
-      "La memoria funziona con Honcho. Novogent lo configura da solo su Linux e macOS; qui, collega un Honcho gestito da te in Impostazioni > Memoria nell’app.",
+      "La memoria funziona con Honcho. Helpovi lo configura da solo su Linux e macOS; qui, collega un Honcho gestito da te in Impostazioni > Memoria nell’app.",
     docker: {
       missing:
         "La memoria funziona con Honcho in Docker, che su questo computer non c’è. Installa Docker con Compose, poi configura la memoria in Impostazioni > Memoria nell’app.",
@@ -426,7 +425,7 @@ export const installer: Translated = {
         "La memoria funziona con Honcho in Docker, che non accetta questo utente. Aggiungi l’utente al gruppo docker, poi configura la memoria in Impostazioni > Memoria nell’app.",
     },
     problems: {
-      unsupported: "Novogent configura da solo Honcho per la memoria soltanto su Linux e macOS.",
+      unsupported: "Helpovi configura da solo Honcho per la memoria soltanto su Linux e macOS.",
       noDocker: "Manca Docker con Compose.",
       dockerStopped: "Docker non è in esecuzione.",
       dockerDenied: "Docker non accetta questo utente.",
@@ -447,36 +446,36 @@ export const installer: Translated = {
       "Honcho continua a gestire la memoria con la versione precedente. Controlla che Docker sia in esecuzione, poi ripeti l’aggiornamento.",
   },
   update: {
-    title: "Aggiornamento di Novogent",
+    title: "Aggiornamento di Helpovi",
     done: "Aggiornamento completato.",
-    same: "Novogent {{version}} usa già questa build.",
+    same: "Helpovi {{version}} usa già questa build.",
     older:
-      "Questo pacchetto contiene la versione {{version}}, meno recente della {{installed}} installata. Per tornare a una versione precedente usa novogent rollback.",
+      "Questo pacchetto contiene la versione {{version}}, meno recente della {{installed}} installata. Per tornare a una versione precedente usa helpovi rollback.",
     older_app:
-      "Questa app contiene la versione {{version}}, meno recente della {{installed}} installata. Per tornare indietro, nel menu scegli Novogent su questo computer > Torna alla versione precedente.",
+      "Questa app contiene la versione {{version}}, meno recente della {{installed}} installata. Per tornare indietro, nel menu scegli Helpovi su questo computer > Torna alla versione precedente.",
     busy: "È in corso un backup o un ripristino. Aggiorna quando finisce.",
-    checkTitle: "Prova dell’aggiornamento a Novogent {{version}}",
+    checkTitle: "Prova dell’aggiornamento a Helpovi {{version}}",
     checkInstalled: "I pacchetti della nuova versione si installano",
     checkBefore: "Prima di aggiornare",
     checkOneWay:
-      "Questo aggiornamento dà ai Bot nuove identità e, una volta riuscito, novogent rollback non può annullarlo. Prima fai una copia del disco di questo computer.",
+      "Questo aggiornamento dà ai Bot nuove identità e, una volta riuscito, helpovi rollback non può annullarlo. Prima fai una copia del disco di questo computer.",
     checkHermes:
       "L’aggiornamento porta anche Hermes alla versione più recente, e da lì non si può tornare indietro.",
     checkUntried:
       "La prova non può controllare l’avvio della nuova versione. Se non si avvia, l’aggiornamento ripristina quella attuale.",
     checkDone:
-      "L’aggiornamento funziona su una copia dei tuoi dati. Non è cambiato nulla: Novogent {{version}} è rimasto in esecuzione. Per installarlo esegui novogent update.",
+      "L’aggiornamento funziona su una copia dei tuoi dati. Non è cambiato nulla: Helpovi {{version}} è rimasto in esecuzione. Per installarlo esegui helpovi update.",
     checkFailed:
-      "L’aggiornamento si fermerebbe qui. Non è cambiato nulla: Novogent {{version}} è rimasto in esecuzione.",
+      "L’aggiornamento si fermerebbe qui. Non è cambiato nulla: Helpovi {{version}} è rimasto in esecuzione.",
     diskFilled:
       "Il disco si è riempito durante il salvataggio del database della memoria. Libera un po’ di spazio, poi ripeti l’aggiornamento.",
     noRoom: "L’aggiornamento richiede {{needed}} liberi su questo disco, ma ce ne sono {{free}}.",
     hermesNeeded:
       "Questa versione richiede Hermes {{min}} o successivo, ma è installata la {{version}}. Hermes si aggiorna dopo che la nuova versione è stata provata su una copia dei tuoi dati.",
     hermesOld:
-      "Hermes è ancora alla versione {{version}}, ma questa versione di Novogent richiede la {{min}} o successiva. Novogent non è stato modificato. Aggiorna Hermes, poi di nuovo Novogent.",
+      "Hermes è ancora alla versione {{version}}, ma questa versione di Helpovi richiede la {{min}} o successiva. Helpovi non è stato modificato. Aggiorna Hermes, poi di nuovo Helpovi.",
     hermesUntested:
-      "Questa versione di Novogent non è ancora stata provata con Hermes {{version}}; la più recente provata è la {{tested}}. In Impostazioni > Server vedi se qualche parte di Novogent ne risente.",
+      "Questa versione di Helpovi non è ancora stata provata con Hermes {{version}}; la più recente provata è la {{tested}}. In Impostazioni > Server vedi se qualche parte di Helpovi ne risente.",
     stopping: "Arresto del server",
     stopped: "Server arrestato",
     saving: "Salvataggio del database così com’è",
@@ -529,46 +528,46 @@ export const installer: Translated = {
     trialFailed: "Le modifiche al database della nuova versione non sono riuscite sulla copia",
     stoppedBy: "Cosa ha fermato l’aggiornamento",
     unchanged:
-      "Non è cambiato nulla: Novogent {{version}} è di nuovo in esecuzione, con i dati di prima.",
+      "Non è cambiato nulla: Helpovi {{version}} è di nuovo in esecuzione, con i dati di prima.",
     stillDown:
-      "Non è cambiato nulla, ma Novogent {{version}} non ha risposto al riavvio. Per capire perché usa novogent logs.",
+      "Non è cambiato nulla, ma Helpovi {{version}} non ha risposto al riavvio. Per capire perché usa helpovi logs.",
     stillDown_app:
-      "Non è cambiato nulla, ma Novogent {{version}} non ha risposto al riavvio. Per capire perché, nel menu scegli Novogent su questo computer > Output del server.",
-    waiting: "In attesa di una risposta da Novogent {{version}}",
-    noAnswer: "Novogent {{version}} non ha risposto",
-    didNotStart: "Novogent {{version}} non si è avviato.",
+      "Non è cambiato nulla, ma Helpovi {{version}} non ha risposto al riavvio. Per capire perché, nel menu scegli Helpovi su questo computer > Output del server.",
+    waiting: "In attesa di una risposta da Helpovi {{version}}",
+    noAnswer: "Helpovi {{version}} non ha risposto",
+    didNotStart: "Helpovi {{version}} non si è avviato.",
     serverOutput: "Ultimo output del server:",
     reverting: "Ritorno alla versione {{version}}, con il database di prima dell’aggiornamento",
     reverted:
-      "Novogent {{version}} è di nuovo in esecuzione, con i dati di prima dell’aggiornamento. L’aggiornamento non è stato applicato.",
+      "Helpovi {{version}} è di nuovo in esecuzione, con i dati di prima dell’aggiornamento. L’aggiornamento non è stato applicato.",
     revertFailed:
-      "Neanche Novogent {{version}} si è avviato. Il database di prima dell’aggiornamento è in {{file}}. Per capire perché usa novogent logs.",
+      "Neanche Helpovi {{version}} si è avviato. Il database di prima dell’aggiornamento è in {{file}}. Per capire perché usa helpovi logs.",
     revertFailed_app:
-      "Neanche Novogent {{version}} si è avviato. Il database di prima dell’aggiornamento è in {{file}}. Per capire perché, nel menu scegli Novogent su questo computer > Output del server.",
+      "Neanche Helpovi {{version}} si è avviato. Il database di prima dell’aggiornamento è in {{file}}. Per capire perché, nel menu scegli Helpovi su questo computer > Output del server.",
     cannotRevert:
-      "Non c’è una versione precedente a cui tornare. Per capire perché usa novogent logs.",
+      "Non c’è una versione precedente a cui tornare. Per capire perché usa helpovi logs.",
     cannotRevert_app:
-      "Non c’è una versione precedente a cui tornare. Per capire perché, nel menu scegli Novogent su questo computer > Output del server.",
+      "Non c’è una versione precedente a cui tornare. Per capire perché, nel menu scegli Helpovi su questo computer > Output del server.",
   },
   connect: {
-    title: "Come si raggiunge Novogent",
+    title: "Come si raggiunge Helpovi",
     address: "Il nuovo indirizzo",
-    done: "Ora Novogent si raggiunge all’indirizzo {{url}}.",
+    done: "Ora Helpovi si raggiunge all’indirizzo {{url}}.",
   },
   quick: {
     starting: "Apertura di un indirizzo temporaneo",
     ready: "Indirizzo temporaneo (fino a Ctrl+C)",
     temporary:
-      "Chiunque abbia questo indirizzo arriva alla pagina di accesso. Cambia a ogni esecuzione: per averne uno fisso usa novogent connect.",
+      "Chiunque abbia questo indirizzo arriva alla pagina di accesso. Cambia a ogni esecuzione: per averne uno fisso usa helpovi connect.",
     closed: "L’indirizzo temporaneo è chiuso.",
   },
   backup: {
-    title: "Backup di Novogent",
+    title: "Backup di Helpovi",
     off: "I backup non hanno ancora una chiave di recupero. Attivali nell’app da Impostazioni > Backup: la chiave compare una volta sola.",
     steps: {
       hermes:
         "Backup di Hermes: tutti i Bot con conversazioni, memoria, competenze, routine e accessi",
-      database: "Backup del database e delle chiavi segrete di Novogent",
+      database: "Backup del database e delle chiavi segrete di Helpovi",
       memory: "Backup del database della memoria",
       archive: "Cifratura del backup con la chiave di recupero, cartella di lavoro compresa",
       folder: "Copia nella cartella dei backup",
@@ -576,11 +575,11 @@ export const installer: Translated = {
     },
     problems: {
       off: "I backup non hanno ancora una chiave di recupero.",
-      notInstalled: "Qui Novogent non è installato.",
+      notInstalled: "Qui Helpovi non è installato.",
       busy: "È in corso un altro backup o ripristino.",
       changed: "Mentre si eseguiva il backup i Bot stavano lavorando. Riprova quando hanno finito.",
       hermes: "Hermes non è riuscito a eseguire il proprio backup.",
-      database: "Impossibile leggere il database di Novogent.",
+      database: "Impossibile leggere il database di Helpovi.",
       archive: "Impossibile scrivere il file di backup. Controlla lo spazio libero su disco.",
     },
     done: "Backup completato: {{file}} ({{size}})",
@@ -590,9 +589,9 @@ export const installer: Translated = {
       "In questo backup manca il database della memoria: Honcho non era in esecuzione.",
     missingHermesFiles: "Hermes ha escluso alcuni file dalla sua parte; il resto è nel backup.",
     missingMemoryElsewhere:
-      "Il database della memoria non è in questo backup: il suo servizio gira separato da Novogent. Eseguine il backup dove gira.",
+      "Il database della memoria non è in questo backup: il suo servizio gira separato da Helpovi. Eseguine il backup dove gira.",
     otherUser:
-      "Questo comando va eseguito con l’utente con cui gira Novogent, altrimenti lascia file che Novogent non può leggere. In un container, aggiungi --user hermes subito dopo docker exec o docker compose exec.",
+      "Questo comando va eseguito con l’utente con cui gira Helpovi, altrimenti lascia file che Helpovi non può leggere. In un container, aggiungi --user hermes subito dopo docker exec o docker compose exec.",
     folderFailed: "Copia nella cartella dei backup non riuscita.",
     s3Failed: "Caricamento nell’archivio S3 non riuscito.",
   },
@@ -605,34 +604,33 @@ export const installer: Translated = {
     opening: "Apertura del backup",
     opened: "Backup aperto, data di creazione: {{date}}",
     wrongKey: "Questa chiave di recupero non apre il backup.",
-    notABackup: "Questo file non è un backup di Novogent oppure è danneggiato.",
+    notABackup: "Questo file non è un backup di Helpovi oppure è danneggiato.",
     otherVersion:
-      "Questo backup è stato fatto da un’altra versione di Novogent o di Hermes, quindi non è stato modificato nulla. Ripristinalo con la versione che l’ha fatto, poi aggiorna.",
+      "Questo backup è stato fatto da un’altra versione di Helpovi o di Hermes, quindi non è stato modificato nulla. Ripristinalo con la versione che l’ha fatto, poi aggiorna.",
     otherAccess:
-      "Questo Novogent ha già degli account, diversi da quelli del backup, quindi non è stato modificato nulla. Ripristina il backup in un nuovo Novogent vuoto, prima che qualcuno vi crei un account.",
+      "Questo Helpovi ha già degli account, diversi da quelli del backup, quindi non è stato modificato nulla. Ripristina il backup in un nuovo Helpovi vuoto, prima che qualcuno vi crei un account.",
     nextStart:
-      "Il backup è controllato e pronto. Novogent si arresta ora e lo mette al suo posto quando il suo container riparte. Se il container non riparte da solo entro un minuto, avvialo tu. Il suo log dice quando il ripristino è finito.",
+      "Il backup è controllato e pronto. Helpovi si arresta ora e lo mette al suo posto quando il suo container riparte. Se il container non riparte da solo entro un minuto, avvialo tu. Il suo log dice quando il ripristino è finito.",
     nextStartUndo:
       "Per annullarlo in seguito, ripristina {{file}} con la stessa chiave di recupero.",
     summaryTitle: "Nel backup",
-    summary: "Creato con Novogent {{novogent}} e Hermes {{hermes}}. Data: {{date}}.",
+    summary: "Creato con Helpovi {{helpovi}} e Hermes {{hermes}}. Data: {{date}}.",
     summaryMemory: "Contiene il database della memoria.",
     summaryNoMemory: "Non contiene il database della memoria.",
     undoPoint: "Backup di questa installazione, per poter annullare il ripristino",
     undoPointMade: "Il backup di questa installazione è in {{file}}",
-    stopping: "Arresto di Novogent e dei suoi Bot",
+    stopping: "Arresto di Helpovi e dei suoi Bot",
     steps: {
       hermes: "Ripristino di Hermes: tutti i Bot con conversazioni, memoria e accessi",
-      database: "Ripristino del database e della chiave segreta di Novogent",
+      database: "Ripristino del database e della chiave segreta di Helpovi",
       workspace: "Ripristino della cartella di lavoro",
       memory: "Ripristino del database della memoria e avvio di Honcho",
     },
     hermesNote: "Hermes ha escluso alcuni file:",
     hermesRefused:
       "Hermes ha rifiutato il backup e non ha ripristinato nulla. Questa installazione è rimasta com’era.",
-    unchanged: "Novogent è di nuovo in esecuzione come prima.",
-    startYourself:
-      "Riavvia Novogent a mano: questa installazione non ha un servizio che lo faccia.",
+    unchanged: "Helpovi è di nuovo in esecuzione come prima.",
+    startYourself: "Riavvia Helpovi a mano: questa installazione non ha un servizio che lo faccia.",
     workspaceAside: "La cartella di lavoro che si trovava qui ora è {{folder}}.",
     memoryFailed:
       "Impossibile ripristinare Honcho per la memoria: {{problem}} I Bot non possono usare la memoria finché non torna in esecuzione.",
@@ -646,34 +644,34 @@ export const installer: Translated = {
     newerData:
       "Non è stato modificato nulla. La versione che usi ora ha cambiato il database, quindi la versione precedente non può aprirlo.",
     savedData:
-      "Il database com’era prima di quell’aggiornamento è in {{saved}}. Per tornarci, esegui novogent stop, sposta {{file}} e i file accanto che finiscono in -wal, -shm e -journal in un’altra cartella, copia il database salvato in {{file}} ed esegui di nuovo novogent rollback. Ciò che è stato registrato in Novogent dopo l’aggiornamento andrà poi perso.",
+      "Il database com’era prima di quell’aggiornamento è in {{saved}}. Per tornarci, esegui helpovi stop, sposta {{file}} e i file accanto che finiscono in -wal, -shm e -journal in un’altra cartella, copia il database salvato in {{file}} ed esegui di nuovo helpovi rollback. Ciò che è stato registrato in Helpovi dopo l’aggiornamento andrà poi perso.",
     none: "Non c’è una versione precedente a cui tornare.",
     done: "Versione {{folder}} di nuovo in uso.",
   },
   repair: {
-    title: "Riparazione della connessione tra Novogent e Hermes",
+    title: "Riparazione della connessione tra Helpovi e Hermes",
     noVersion:
-      "In questa installazione non c’è una versione da riparare: esegui novogent onboard per reinstallarla.",
+      "In questa installazione non c’è una versione da riparare: esegui helpovi onboard per reinstallarla.",
     noVersion_app:
-      "In questa installazione non c’è una versione da riparare. Per reinstallarla, nel menu scegli Novogent su questo computer > Ripeti l’installazione.",
-    moved: "Ora Novogent esegue Hermes da {{to}} (prima era {{from}})",
+      "In questa installazione non c’è una versione da riparare. Per reinstallarla, nel menu scegli Helpovi su questo computer > Ripeti l’installazione.",
+    moved: "Ora Helpovi esegue Hermes da {{to}} (prima era {{from}})",
     gateway: "Aggiornamento del servizio del gateway di Hermes",
     gatewayStarted: "Il servizio del gateway di Hermes è aggiornato e in esecuzione",
     gatewayFailed: "Il servizio del gateway di Hermes non si è avviato",
     noGatewayService:
-      "In questa cartella di Hermes non c’è un servizio del gateway: lo avvia il server di Novogent",
-    done: "Riparazione completata: Novogent raggiunge Hermes.",
+      "In questa cartella di Hermes non c’è un servizio del gateway: lo avvia il server di Helpovi",
+    done: "Riparazione completata: Helpovi raggiunge Hermes.",
     notDone:
-      "Novogent non riesce ancora a raggiungere Hermes: la causa è nel messaggio di Hermes qui sopra.",
+      "Helpovi non riesce ancora a raggiungere Hermes: la causa è nel messaggio di Hermes qui sopra.",
     stopped: "Riparazione interrotta.",
   },
   uninstall: {
     purgeQuestion:
-      "Eliminare {{home}} con il database dello spazio di lavoro, la sua chiave segreta e la cartella di Hermes usata da Novogent? L’operazione non si può annullare.",
+      "Eliminare {{home}} con il database dello spazio di lavoro, la sua chiave segreta e la cartella di Hermes usata da Helpovi? L’operazione non si può annullare.",
     keptData:
-      "Novogent rimosso. I dati dello spazio di lavoro restano in {{home}}: novogent onboard li ritroverà.",
+      "Helpovi rimosso. I dati dello spazio di lavoro restano in {{home}}: helpovi onboard li ritroverà.",
     keptData_app:
-      "Novogent rimosso. I dati dello spazio di lavoro restano in {{home}}: se reinstalli Novogent su questo computer, li ritroverà.",
-    purged: "Novogent rimosso con tutti i dati.",
+      "Helpovi rimosso. I dati dello spazio di lavoro restano in {{home}}: se reinstalli Helpovi su questo computer, li ritroverà.",
+    purged: "Helpovi rimosso con tutti i dati.",
   },
 };

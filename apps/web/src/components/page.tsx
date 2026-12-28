@@ -1,4 +1,4 @@
-import { cn } from "@novogent/ui/lib/utils";
+import { cn } from "@helpovi/ui/lib/utils";
 import type { LinkProps } from "@tanstack/react-router";
 import { createContext, useContext, useId, type ComponentProps, type ReactNode } from "react";
 
@@ -8,7 +8,7 @@ import { Settled } from "@/components/settled";
 import { useWide } from "@/components/shell/browser";
 import { MenuButton } from "@/components/shell/menu-button";
 import { useShownPath } from "@/components/shell/shown-path";
-import { isRailTop } from "@novogent/core";
+import { isRailTop } from "@helpovi/core";
 import { useTabPage } from "@/components/shell/tab-bar";
 import { TitleSpace } from "@/components/shell/title-bar";
 import { useScrolled } from "@/lib/use-scrolled";

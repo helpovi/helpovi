@@ -2,8 +2,8 @@ import {
   useCompanyAreas as useAreas,
   type CompanyArea as SharedArea,
   type CompanyAreaPath,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { Link } from "@tanstack/react-router";
 import {
   Activity,

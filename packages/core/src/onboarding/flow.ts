@@ -1,5 +1,5 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { SetupState } from "@novogent/api/schemas/setup";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { SetupState } from "@helpovi/api/schemas/setup";
 
 // Which welcome step a person sees, from what the company Hermes says now and what this device
 // remembers. Everyone the welcome greets first picks this device's language and look; then the
@@ -28,7 +28,7 @@ export interface WelcomeMemory {
 export const NO_WELCOME_MEMORY: WelcomeMemory = { seen: false, looked: false, skipped: [] };
 
 /**
- * Someone shaped the Bot already: Novogent or another Bot Mode app gave it a colour, a template, a
+ * Someone shaped the Bot already: Helpovi or another Bot Mode app gave it a colour, a template, a
  * purpose or a name of its own.
  */
 export const isShaped = (
@@ -108,7 +108,7 @@ export function withSkipped(memory: WelcomeMemory, step: SkippableStep): Welcome
 }
 
 /** The storage key of `WelcomeMemory` on a device. */
-export const WELCOME_MEMORY_KEY = "novogent:welcome";
+export const WELCOME_MEMORY_KEY = "helpovi:welcome";
 
 const SKIPPABLE: readonly SkippableStep[] = ["connect", "waiting"];
 const isSkippable = (value: unknown): value is SkippableStep =>

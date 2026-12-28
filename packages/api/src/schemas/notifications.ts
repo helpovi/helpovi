@@ -1,4 +1,4 @@
-import { languages } from "@novogent/i18n/languages";
+import { languages } from "@helpovi/i18n/languages";
 import { z } from "zod";
 
 import { botIdSchema } from "./bots.ts";

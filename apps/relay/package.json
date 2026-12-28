@@ -14,9 +14,9 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@novogent/api": "workspace:*",
-    "@novogent/config": "workspace:*",
-    "@novogent/scripts": "workspace:*",
+    "@helpovi/api": "workspace:*",
+    "@helpovi/config": "workspace:*",
+    "@helpovi/scripts": "workspace:*",
     "@types/node": "catalog:",
     "tsdown": "catalog:",
     "tsx": "catalog:",

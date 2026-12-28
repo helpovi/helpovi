@@ -37,7 +37,7 @@ interface PageVitals {
 
 declare global {
   interface Window {
-    __novogentVitals?: PageVitals;
+    __helpoviVitals?: PageVitals;
   }
 }
 
@@ -58,7 +58,7 @@ const webVitalsSource = readFileSync(createRequire(import.meta.url).resolve("web
 const collector = () => {
   if (window !== window.top) return;
   const state: PageVitals = { longTasks: [] };
-  window.__novogentVitals = state;
+  window.__helpoviVitals = state;
   new PerformanceObserver((list) => {
     for (const entry of list.getEntries())
       state.longTasks.push({ start: entry.startTime, duration: entry.duration });
@@ -183,7 +183,7 @@ export async function measureVitals(
       });
       document.dispatchEvent(new Event("visibilitychange"));
       return {
-        vitals: window.__novogentVitals,
+        vitals: window.__helpoviVitals,
         // Only a Vite dev server serves modules under /@vite/ and /@id/.
         development: performance
           .getEntriesByType("resource")

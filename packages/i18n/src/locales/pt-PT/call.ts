@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} deixa de te ligar a dizer que pediste a chamada. Podes voltar a permitir isso nas Definições.",
     over: "Esta chamada já terminou.",
-    failed: "A tua resposta não chegou ao Novogent. Tenta novamente.",
+    failed: "A tua resposta não chegou ao Helpovi. Tenta novamente.",
   },
   why: {
     question: "Preciso da tua resposta para continuar.",

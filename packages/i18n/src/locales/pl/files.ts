@@ -324,7 +324,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF i slajdy",
     intro:
-      "Novogent pokaże wtedy slajdy w aplikacji i zapisze raporty jako pliki Word i PDF, a Boty będą oglądać swoje dokumenty, zanim je oddadzą.",
+      "Helpovi pokaże wtedy slajdy w aplikacji i zapisze raporty jako pliki Word i PDF, a Boty będą oglądać swoje dokumenty, zanim je oddadzą.",
     open: "Skonfiguruj",
     size: "Na serwer zostanie pobrane około {{size}} i potrzeba tam 3 GB wolnego miejsca. To nic nie kosztuje.",
     small: "Na serwer zostanie pobranych kilka małych programów. To nic nie kosztuje.",
@@ -348,10 +348,10 @@ export const files: Translated = {
       try: "Jest na miejscu, ale próba nie dała dokumentu.",
     },
     byBot:
-      "Slajdy i pliki PDF wymagają LibreOffice, darmowego programu, którego Novogent nie może sam zainstalować na tym serwerze. {{main}} może się tym zająć.",
+      "Slajdy i pliki PDF wymagają LibreOffice, darmowego programu, którego Helpovi nie może sam zainstalować na tym serwerze. {{main}} może się tym zająć.",
     ask: "Poproś Bota {{main}}",
     draft:
-      "Zainstaluj LibreOffice na tym serwerze, żeby Novogent mógł pokazywać slajdy i zapisywać pliki PDF. Jego program nazywa się soffice.",
+      "Zainstaluj LibreOffice na tym serwerze, żeby Helpovi mógł pokazywać slajdy i zapisywać pliki PDF. Jego program nazywa się soffice.",
   },
   archive: {
     counting: "Liczenie plików…",
@@ -382,7 +382,7 @@ export const files: Translated = {
       locked:
         "Plik {{name}} jest zabezpieczony hasłem. Rozpakuj go na swoim komputerze i prześlij pliki.",
       broken:
-        "Plik {{name}} jest uszkodzony albo to nie jest zip, który Novogent potrafi odczytać. Nic nie zachowano.",
+        "Plik {{name}} jest uszkodzony albo to nie jest zip, który Helpovi potrafi odczytać. Nic nie zachowano.",
       failed: "Nie udało się rozpakować pliku {{name}}. Nic nie zachowano.",
     },
   },
@@ -516,8 +516,8 @@ export const files: Translated = {
     back: "{{name}}: przywrócono wersję z: {{when}}",
     backUnnamed: "Przywrócono wersję z: {{when}}",
     tooLarge: "za duża, żeby ją zachować, więc jest tylko na liście",
-    onlyListed: "Ten plik ma {{size}} i jest za duży, żeby Novogent zachował kopię.",
-    note: "Novogent przechowuje ostatnie wersje ({{max}}) przez {{days}} dni, także po usunięciu samego pliku, i są one w kopiach zapasowych. Otworzyć je mogą tylko osoby z tego czatu.",
+    onlyListed: "Ten plik ma {{size}} i jest za duży, żeby Helpovi zachował kopię.",
+    note: "Helpovi przechowuje ostatnie wersje ({{max}}) przez {{days}} dni, także po usunięciu samego pliku, i są one w kopiach zapasowych. Otworzyć je mogą tylko osoby z tego czatu.",
     others: "Też przekazane",
     othersNote: "Pliki o prawie takiej samej nazwie, które Bot zapisał w innym miejscu.",
     use: "Użyj tej wersji",
@@ -527,11 +527,11 @@ export const files: Translated = {
     forget: "Usuń wersje",
     forgotten: "Usunięto wersje.",
     forgetFailed: "Nie udało się usunąć wersji.",
-    missing: "Novogent nie ma już żadnych wersji tego pliku albo nie możesz otworzyć jego czatu.",
+    missing: "Helpovi nie ma już żadnych wersji tego pliku albo nie możesz otworzyć jego czatu.",
     loadError: "Nie udało się odczytać wersji tego pliku.",
     confirm: {
       title: "Usunąć wersje pliku {{name}}?",
-      text: "Każda wersja zachowana przez Novogent zostanie usunięta na zawsze. Sam plik zostaje tam, gdzie zapisał go Bot. Wcześniejsze kopie zapasowe nadal mają te wersje.",
+      text: "Każda wersja zachowana przez Helpovi zostanie usunięta na zawsze. Sam plik zostaje tam, gdzie zapisał go Bot. Wcześniejsze kopie zapasowe nadal mają te wersje.",
       cancel: "Zachowaj",
       confirm: "Usuń wersje",
     },
@@ -545,7 +545,7 @@ export const files: Translated = {
     },
     space: {
       title: "Miejsce na wersje plików",
-      note: "Novogent przechowuje wersje plików, które przekazują Boty. Teraz zajęte: {{used}}. Gdy miejsce się skończy, najstarsze znikają pierwsze.",
+      note: "Helpovi przechowuje wersje plików, które przekazują Boty. Teraz zajęte: {{used}}. Gdy miejsce się skończy, najstarsze znikają pierwsze.",
       nothing: "nic",
       failed: "Nie udało się zmienić ilości miejsca.",
     },

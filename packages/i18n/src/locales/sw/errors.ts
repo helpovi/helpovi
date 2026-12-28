@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Ili kufungua akaunti mpya unahitaji mwaliko. Mwombe mtu aliyesakinisha Novogent akupe kiungo.",
+    "Ili kufungua akaunti mpya unahitaji mwaliko. Mwombe mtu aliyesakinisha Helpovi akupe kiungo.",
   invitationInvalid:
     "Kiungo hiki cha mwaliko hakifanyi kazi. Hakikisha umekinakili chote, au omba kingine.",
   invitationExpired: "Muda wa mwaliko huu umekwisha. Omba kiungo kipya.",
@@ -20,7 +20,7 @@ export const errors: Translated = {
   passwordAlreadySet: "Akaunti hii tayari ina nenosiri. Pakia ukurasa upya ili kulibadilisha.",
   passkeyCancelled: "Dirisha la ufunguo wa siri limefungwa. Jaribu tena ukiwa tayari.",
   passkeyWrongAddress:
-    "Funguo za siri hufanya kazi kwenye anwani kuu ya eneo hili la kazi. Fungua Novogent huko, au tumia nenosiri.",
+    "Funguo za siri hufanya kazi kwenye anwani kuu ya eneo hili la kazi. Fungua Helpovi huko, au tumia nenosiri.",
   passkeyExists: "Kifaa hiki tayari kina ufunguo wa siri wa akaunti hii.",
   passkeyNotRecognized:
     "Ufunguo huu wa siri hautambuliki tena hapa. Ingia kwa nenosiri, kisha uongeze mpya.",
@@ -36,7 +36,7 @@ export const errors: Translated = {
   forbidden: "Akaunti yako hairuhusiwi kufanya hivi. Mwombe mmiliki.",
   unknown: "Kuna hitilafu imetokea. Jaribu tena.",
   page: "Ukurasa huu umeshindwa kufunguka.",
-  pageUpdated: "Novogent imesasishwa. Inapakia toleo jipya…",
+  pageUpdated: "Helpovi imesasishwa. Inapakia toleo jipya…",
   pageRetry: "Pakia upya",
   noPage: "Hakuna kitu kwenye anwani hii.",
   noPageBody: "Huenda kiungo ni cha zamani, au sehemu yake inakosekana.",

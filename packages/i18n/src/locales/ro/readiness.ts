@@ -6,7 +6,7 @@ export const readiness: Translated = {
   introMember: "Ce are această instalare și ce îi mai lipsește. Un proprietar completează restul.",
   ask: "Termină configurarea cu {{main}}",
   draft:
-    "Termină configurarea Novogent: verifică în ce stadiu este instalarea, configurează ce poți și spune-mi ce pot face doar eu.",
+    "Termină configurarea Helpovi: verifică în ce stadiu este instalarea, configurează ce poți și spune-mi ce pot face doar eu.",
   failed: "Stadiul instalării nu poate fi citit momentan.",
   allSet: "Tot ce era de configurat este configurat.",
   todo_one: "{{count}} de făcut",
@@ -31,7 +31,7 @@ export const readiness: Translated = {
     again: "Începe din nou configurarea",
     startLine:
       "{{main}} începe cu o lucrare pentru tine și aduce restul în discuție când contează.",
-    draft: "Hai să continuăm configurarea Novogent.",
+    draft: "Hai să continuăm configurarea Helpovi.",
     failed: "Configurarea nu s-a schimbat. Încearcă din nou.",
   },
   groups: {
@@ -89,9 +89,9 @@ export const readiness: Translated = {
       "Dezactivată. Acest server se conectează la un serviciu de memorie care rulează în altă parte.",
     memorySettingUp: "Se configurează pe acest server.",
     memorySetupFailed: "Configurarea pe acest server nu a reușit.",
-    remoteReady: "Novogent se poate deschide de oriunde.",
+    remoteReady: "Helpovi se poate deschide de oriunde.",
     remoteLan: "Doar în această rețea.",
-    remoteLocal: "Novogent se deschide doar pe acest computer.",
+    remoteLocal: "Helpovi se deschide doar pe acest computer.",
     remoteNotInstalled: "Se configurează acolo unde rulează serverul.",
     backupsReady: "Activate, cu o copie în afara acestui computer.",
     backupsNoKey: "Dezactivate până când se creează cheia de recuperare.",
@@ -116,8 +116,8 @@ export const readiness: Translated = {
     hermesUpdateElsewhere:
       "A apărut o versiune mai nouă. Actualizarea se face acolo unde rulează Hermes.",
     hermesUntested:
-      "La zi pentru acest Novogent. A apărut o versiune mai nouă, dar încă nu a fost testată.",
-    hermesAffects: "Din cauza versiunii instalate, unele părți din Novogent nu funcționează.",
+      "La zi pentru acest Helpovi. A apărut o versiune mai nouă, dar încă nu a fost testată.",
+    hermesAffects: "Din cauza versiunii instalate, unele părți din Helpovi nu funcționează.",
     messagingNone: "Nicio aplicație conectată.",
     messagingConnected_one: "O aplicație conectată.",
     messagingConnected_few: "{{count}} aplicații conectate.",

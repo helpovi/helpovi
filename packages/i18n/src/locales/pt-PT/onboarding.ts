@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Saltar",
   welcome: {
-    title: "Conhece o Novogent",
+    title: "Conhece o Helpovi",
     body: "Bots que trabalham para ti, no teu próprio computador.",
     start: "Começar",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Põe tudo ao teu gosto",
     body: "Escolhe um idioma e um tema. Podes alterá-los quando quiseres nas Definições.",
     detected: "Igual ao idioma deste dispositivo.",
-    fallback: "O Novogent ainda não fala o idioma deste dispositivo, por isso começa em inglês.",
+    fallback: "O Helpovi ainda não fala o idioma deste dispositivo, por isso começa em inglês.",
     continue: "Continuar",
   },
   ready: {
     title: "A preparar tudo",
-    body: "O Novogent está a ligar-se ao Hermes.",
+    body: "O Helpovi está a ligar-se ao Hermes.",
     slow: "Ainda está a arrancar. A primeira vez pode demorar um ou dois minutos.",
     failedTitle: "O Hermes não responde",
     failedBody:
-      "O servidor do Novogent não consegue comunicar com o Hermes. Confirma que o Hermes está a funcionar e tenta novamente.",
+      "O servidor do Helpovi não consegue comunicar com o Hermes. Confirma que o Hermes está a funcionar e tenta novamente.",
     retry: "Tentar novamente",
     later: "Saltar por agora",
   },
@@ -44,7 +44,7 @@ export const onboarding: Translated = {
     body: "É com este Bot que vais conversar primeiro. Podes mudar-lhe o nome quando quiseres.",
   },
   purpose: {
-    title: "Para que queres usar o Novogent?",
+    title: "Para que queres usar o Helpovi?",
     body: "A tua escolha define o menu e a primeira conversa com o teu Bot. Podes usar todas as funcionalidades.",
     personal: {
       title: "Assistente pessoal",
@@ -103,7 +103,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "O teu espaço de trabalho ainda está a ser configurado",
-    body: "Quem instalou o Novogent ainda não terminou. Assim que terminar, esta página avança automaticamente.",
+    body: "Quem instalou o Helpovi ainda não terminou. Assim que terminar, esta página avança automaticamente.",
     model: "Ainda falta um modelo para os Bots pensarem.",
     bot: "O Bot principal ainda está a preparar-se.",
     lookAround: "Explorar mesmo assim",

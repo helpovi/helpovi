@@ -1,12 +1,12 @@
 import type { CompanySource } from "./installations";
 import { runProfile } from "./profile-dispatch";
 import { BindingError } from "./bindings";
-import type { Database } from "@novogent/db";
-import { auditEntry } from "@novogent/db/schema/company";
+import type { Database } from "@helpovi/db";
+import { auditEntry } from "@helpovi/db/schema/company";
 import { and, desc, eq, sql } from "drizzle-orm";
 
 import { EntryNotFound, NotUndoable } from "./audit";
-import { entryMoment, recordChange, type Actor } from "@novogent/db/audit";
+import { entryMoment, recordChange, type Actor } from "@helpovi/db/audit";
 import { toldDifference, toldParts, toldSchema, type Told } from "./told";
 
 /** The audit subject of a change to what a Bot is told; the record id is the Bot. */

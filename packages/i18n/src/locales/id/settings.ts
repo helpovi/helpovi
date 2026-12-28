@@ -11,14 +11,14 @@ export const settings: Translated = {
     start: "Perbaiki koneksi",
     running: "Memperbaiki…",
     reason: "Pesan dari Hermes",
-    done: "Sudah diperbaiki. Novogent kembali terhubung ke Hermes.",
-    restarting: "Sudah diperbaiki. Novogent sedang dimulai ulang agar perbaikannya berlaku…",
+    done: "Sudah diperbaiki. Helpovi kembali terhubung ke Hermes.",
+    restarting: "Sudah diperbaiki. Helpovi sedang dimulai ulang agar perbaikannya berlaku…",
     notDone:
-      "Novogent masih belum bisa terhubung ke Hermes. Penyebabnya ada di langkah-langkah terakhir di atas.",
+      "Helpovi masih belum bisa terhubung ke Hermes. Penyebabnya ada di langkah-langkah terakhir di atas.",
     failed: "Perbaikan berhenti sebelum selesai. Coba lagi.",
-    notInstalled: "Server ini tidak berjalan dari instalasi yang bisa diperbaiki Novogent.",
+    notInstalled: "Server ini tidak berjalan dari instalasi yang bisa diperbaiki Helpovi.",
   },
-  readOnly: "Hanya orang yang menyiapkan Novogent yang bisa mengubah ini.",
+  readOnly: "Hanya orang yang menyiapkan Helpovi yang bisa mengubah ini.",
   mainBot: {
     fallback: "Bot utama Anda",
   },
@@ -131,7 +131,7 @@ export const settings: Translated = {
     change: "Ubah",
     remove: "Hapus",
     unreadable:
-      "Novogent tidak bisa membaca file itu sebagai gambar. Pilih file PNG, JPEG, WebP, atau SVG.",
+      "Helpovi tidak bisa membaca file itu sebagai gambar. Pilih file PNG, JPEG, WebP, atau SVG.",
   },
   profile: {
     title: "Profil",
@@ -162,27 +162,27 @@ export const settings: Translated = {
   backups: {
     title: "Cadangan",
     intro:
-      "Sesuai jadwal Anda, Novogent mencadangkan data, akun, folder kerja, dan memori ruang kerja. Bot, percakapan, dan rutinitas di setiap komputer yang terhubung juga ikut dicadangkan.",
+      "Sesuai jadwal Anda, Helpovi mencadangkan data, akun, folder kerja, dan memori ruang kerja. Bot, percakapan, dan rutinitas di setiap komputer yang terhubung juga ikut dicadangkan.",
     unavailable:
-      "Server ini berjalan tanpa folder instalasi, jadi tidak membuat cadangan. Hentikan Novogent lalu salin folder datanya sendiri.",
+      "Server ini berjalan tanpa folder instalasi, jadi tidak membuat cadangan. Hentikan Helpovi lalu salin folder datanya sendiri.",
     unavailableRestore:
-      "Untuk kembali ke keadaan sebelumnya, hentikan Novogent, kembalikan folder data dari salinan Anda sendiri, lalu jalankan lagi.",
+      "Untuk kembali ke keadaan sebelumnya, hentikan Helpovi, kembalikan folder data dari salinan Anda sendiri, lalu jalankan lagi.",
     off: {
       title: "Cadangkan ruang kerja secara terjadwal",
-      body: "Setiap cadangan dienkripsi dengan kunci pemulihan yang hanya Anda simpan. Tanpa kunci itu, tidak ada yang bisa membukanya, termasuk Novogent.",
+      body: "Setiap cadangan dienkripsi dengan kunci pemulihan yang hanya Anda simpan. Tanpa kunci itu, tidak ada yang bisa membukanya, termasuk Helpovi.",
       start: "Aktifkan cadangan",
     },
     key: {
       title: "Kunci pemulihan Anda",
-      body: "Simpan di pengelola kata sandi, atau cetak dan simpan di tempat aman. Kunci ini membuka semua cadangan yang dibuat mulai sekarang. Novogent tidak menyimpannya dan tidak bisa menampilkannya lagi.",
+      body: "Simpan di pengelola kata sandi, atau cetak dan simpan di tempat aman. Kunci ini membuka semua cadangan yang dibuat mulai sekarang. Helpovi tidak menyimpannya dan tidak bisa menampilkannya lagi.",
       replacing:
         "Cadangan yang dibuat sebelumnya tetap hanya bisa dibuka dengan kunci lama. Simpan kunci lama sampai semua cadangan itu terhapus.",
       copy: "Salin",
       copied: "Disalin",
       save: "Simpan sebagai file",
-      fileName: "novogent-kunci-pemulihan.txt",
+      fileName: "helpovi-kunci-pemulihan.txt",
       fileText:
-        "# Kunci pemulihan Novogent\n# Membuka cadangan yang dibuat dengannya: novogent restore --key-file <file ini>, atau age -d -i <file ini>.\n{{key}}\n",
+        "# Kunci pemulihan Helpovi\n# Membuka cadangan yang dibuat dengannya: helpovi restore --key-file <file ini>, atau age -d -i <file ini>.\n{{key}}\n",
       saved: "Kunci pemulihan sudah saya simpan",
       turnOn: "Aktifkan cadangan",
       useNew: "Pakai kunci baru",
@@ -200,7 +200,7 @@ export const settings: Translated = {
     },
     steps: {
       hermes: "Mencadangkan Bot",
-      database: "Mencadangkan data Novogent",
+      database: "Mencadangkan data Helpovi",
       memory: "Mencadangkan memori",
       archive: "Mengenkripsi cadangan",
       folder: "Menyalin ke folder",
@@ -213,7 +213,7 @@ export const settings: Translated = {
       changed:
         "Bot sedang bekerja saat cadangan dibuat, jadi tidak ada cadangan yang disimpan. Coba lagi setelah selesai.",
       hermes: "Hermes gagal mencadangkan datanya. Pastikan Hermes berjalan, lalu coba lagi.",
-      database: "Data Novogent tidak bisa dibaca.",
+      database: "Data Helpovi tidak bisa dibaca.",
       archive: "Gagal menulis cadangan. Periksa sisa ruang disk di server.",
     },
     missingMachines:
@@ -223,15 +223,15 @@ export const settings: Translated = {
     missingHermesFiles:
       "Hermes melewatkan beberapa file dari cadangan terakhir. Selebihnya sudah masuk.",
     missingMemoryElsewhere:
-      "Memori berjalan sebagai layanan tersendiri yang tidak bisa dicadangkan Novogent dari sini, jadi basis datanya tidak ada di cadangan. Cadangkan di tempat layanan itu berjalan. Pemulihan membiarkannya seperti adanya.",
+      "Memori berjalan sebagai layanan tersendiri yang tidak bisa dicadangkan Helpovi dari sini, jadi basis datanya tidak ada di cadangan. Cadangkan di tempat layanan itu berjalan. Pemulihan membiarkannya seperti adanya.",
     sameVolume:
-      "Novogent berjalan di container, dan cadangan ini ada di volume yang sama dengan ruang kerja. Jika volume itu hilang, cadangan ikut hilang. Siapkan Salin ke penyimpanan S3 di bawah, atau unduh cadangan dan simpan di tempat lain.",
+      "Helpovi berjalan di container, dan cadangan ini ada di volume yang sama dengan ruang kerja. Jika volume itu hilang, cadangan ikut hilang. Siapkan Salin ke penyimpanan S3 di bawah, atau unduh cadangan dan simpan di tempat lain.",
     leftOut: {
       title: "Tidak ada di cadangan",
       signIns: "Situs tempat Bot masuk di browsernya. Setelah pemulihan, masukkan lagi.",
       downloads:
         "Yang bisa diunduh lagi oleh alat Bot, seperti model lokal, program, dan cache. Pemakaian pertama setelah pemulihan lebih lama.",
-      memory: "Basis data layanan memori yang tidak dijalankan Novogent sendiri.",
+      memory: "Basis data layanan memori yang tidak dijalankan Helpovi sendiri.",
     },
     folderFailed: "Cadangan terakhir gagal disalin ke folder.",
     s3Failed: "Cadangan terakhir gagal diunggah ke penyimpanan.",
@@ -276,12 +276,12 @@ export const settings: Translated = {
       footer:
         "Folder di komputer server, misalnya di disk lain atau folder yang diunggah aplikasi sinkronisasi. Setiap cadangan juga disalin ke sana.",
       label: "Folder",
-      hint: "Path lengkap folder yang sudah ada, misalnya /mnt/backup/novogent",
+      hint: "Path lengkap folder yang sudah ada, misalnya /mnt/backup/helpovi",
       none: "Tidak ada",
       save: "Simpan",
       remove: "Berhenti menyalin",
       unwritable:
-        "Novogent tidak bisa menulis ke folder ini. Pastikan foldernya ada dan server punya izin menulis di sana.",
+        "Helpovi tidak bisa menulis ke folder ini. Pastikan foldernya ada dan server punya izin menulis di sana.",
     },
     s3: {
       title: "Salin ke penyimpanan S3",
@@ -294,7 +294,7 @@ export const settings: Translated = {
       regionHint: "auto untuk Cloudflare R2",
       bucket: "Bucket",
       prefix: "Folder di bucket",
-      prefixHint: "Opsional, diakhiri dengan /, misalnya novogent/",
+      prefixHint: "Opsional, diakhiri dengan /, misalnya helpovi/",
       accessKeyId: "ID kunci akses",
       secretAccessKey: "Kunci akses rahasia",
       secretKept: "Kosongkan untuk tetap memakai yang tersimpan",
@@ -313,31 +313,31 @@ export const settings: Translated = {
     restore: {
       title: "Pemulihan",
       footer:
-        "Novogent mencadangkan server ini lebih dulu agar pemulihan bisa diurungkan. Pemulihan mengganti data ruang kerja dan mengeluarkan semua orang dari akunnya. Akses ke Bot yang dicabut dari seseorang setelah cadangan dibuat tetap dicabut. Di komputer baru, awalnya hanya pemilik yang masih punya akses ke Bot mereka. Pilih “Urungkan” di bawah “Perubahan terbaru pada struktur tim” di Struktur tim untuk mengembalikan akses semua orang sekaligus.",
+        "Helpovi mencadangkan server ini lebih dulu agar pemulihan bisa diurungkan. Pemulihan mengganti data ruang kerja dan mengeluarkan semua orang dari akunnya. Akses ke Bot yang dicabut dari seseorang setelah cadangan dibuat tetap dicabut. Di komputer baru, awalnya hanya pemilik yang masih punya akses ke Bot mereka. Pilih “Urungkan” di bawah “Perubahan terbaru pada struktur tim” di Struktur tim untuk mengembalikan akses semua orang sekaligus.",
       pairing:
-        "Di setiap komputer yang ditautkan, buka aplikasi desktop Novogent. Pakai arsip komputer itu dari cadangan yang dipulihkan dan kode penautan baru dari ruang kerja.",
+        "Di setiap komputer yang ditautkan, buka aplikasi desktop Helpovi. Pakai arsip komputer itu dari cadangan yang dipulihkan dan kode penautan baru dari ruang kerja.",
       start: "Pulihkan cadangan",
       startHint: "Dari server, folder, penyimpanan, atau file di perangkat ini",
       container:
-        "Novogent berjalan di container di sini. Pemulihan menghentikan container dan memasang cadangan saat dijalankan lagi. Docker dan Coolify menjalankannya sendiri, kecuali kebijakan restart-nya nonaktif. Kalau begitu, jalankan sendiri.",
+        "Helpovi berjalan di container di sini. Pemulihan menghentikan container dan memasang cadangan saat dijalankan lagi. Docker dan Coolify menjalankannya sendiri, kecuali kebijakan restart-nya nonaktif. Kalau begitu, jalankan sendiri.",
       noService: {
         title: "Server ini tidak bisa memulai ulang sendiri",
-        body: "Novogent berhenti dulu untuk memasukkan cadangan, sedangkan di sini tidak ada layanan yang menjalankannya lagi. Jalankan novogent restore dengan file cadangannya di komputer server.",
+        body: "Helpovi berhenti dulu untuk memasukkan cadangan, sedangkan di sini tidak ada layanan yang menjalankannya lagi. Jalankan helpovi restore dengan file cadangannya di komputer server.",
       },
       last: "Pemulihan terakhir",
       stages: {
         fetching: "Mengunduh cadangan dari penyimpanan",
         opening: "Membuka cadangan",
         undoPoint: "Mencadangkan data saat ini agar pemulihan bisa diurungkan",
-        stopping: "Menghentikan Novogent beserta semua Bot",
+        stopping: "Menghentikan Helpovi beserta semua Bot",
         hermes: "Memulihkan Bot",
-        database: "Memulihkan data Novogent",
+        database: "Memulihkan data Helpovi",
         workspace: "Memulihkan folder kerja",
         memory: "Memulihkan memori",
-        starting: "Menjalankan Novogent lagi",
+        starting: "Menjalankan Helpovi lagi",
       },
       restarting:
-        "Novogent berhenti selama cadangan dimasukkan. Halaman ini lanjut sendiri setelah Novogent kembali.",
+        "Helpovi berhenti selama cadangan dimasukkan. Halaman ini lanjut sendiri setelah Helpovi kembali.",
       done: "Server ini dipulihkan dari cadangan {{date}}.",
       undo: "Untuk mengurungkannya, pulihkan cadangan yang dibuat sebelumnya ({{backup}}) dengan kunci pemulihan yang sama.",
       changedUndo:
@@ -347,14 +347,14 @@ export const settings: Translated = {
       workspaceAside: "Folder kerja yang tadinya di sini sekarang ada di {{folder}} di server.",
       memoryFailed: "Memori gagal dipulihkan. Lihat yang diperlukan di Pengaturan > Memori.",
       signIn:
-        "Novogent sudah kembali dengan akun-akun dari cadangan. Masuk dengan salah satunya, dengan info login saat itu, untuk melihat hasil pemulihan.",
+        "Helpovi sudah kembali dengan akun-akun dari cadangan. Masuk dengan salah satunya, dengan info login saat itu, untuk melihat hasil pemulihan.",
       signInAction: "Masuk",
       notBack:
-        "Novogent belum kembali. Muat ulang halaman ini beberapa menit lagi. Jika tetap tidak kembali, jalankan Novogent, atau container tempatnya berjalan, di komputer server.",
+        "Helpovi belum kembali. Muat ulang halaman ini beberapa menit lagi. Jika tetap tidak kembali, jalankan Helpovi, atau container tempatnya berjalan, di komputer server.",
       problems: {
         notInstalled: "Tidak ada instalasi yang bisa dipulihkan di server ini.",
         noService:
-          "Tidak ada layanan yang menjalankan server ini lagi setelah pemulihan. Jalankan novogent restore di komputer server.",
+          "Tidak ada layanan yang menjalankan server ini lagi setelah pemulihan. Jalankan helpovi restore di komputer server.",
         busy: "Pencadangan atau pemulihan lain sedang berjalan. Coba lagi setelah selesai.",
         updating: "Hermes sedang diperbarui. Pulihkan setelah pembaruan selesai.",
         noFile: "Cadangan itu sudah tidak ada di tempatnya. Pilih lagi.",
@@ -362,14 +362,14 @@ export const settings: Translated = {
           "Cadangan gagal diunduh dari penyimpanan. Periksa bagian “Salin ke penyimpanan S3”, lalu coba lagi.",
         wrongKey: "Kunci pemulihan ini tidak cocok dengan cadangannya.",
         notABackup:
-          "Novogent tidak bisa memverifikasi cadangan ini. Pilih cadangan lengkap yang lain.",
+          "Helpovi tidak bisa memverifikasi cadangan ini. Pilih cadangan lengkap yang lain.",
         otherVersion:
-          "Cadangan ini dibuat oleh versi Novogent atau Hermes yang lain, jadi tidak ada yang diubah. Pulihkan dengan versi yang membuatnya, lalu perbarui setelah itu.",
+          "Cadangan ini dibuat oleh versi Helpovi atau Hermes yang lain, jadi tidak ada yang diubah. Pulihkan dengan versi yang membuatnya, lalu perbarui setelah itu.",
         otherAccess:
-          "Akun atau izin di sini sudah berubah sejak cadangan ini, atau cadangan ini dari ruang kerja lain, jadi tidak ada yang diubah. Pulihkan ke Novogent baru yang kosong sebelum ada yang membuat akun di sana.",
+          "Akun atau izin di sini sudah berubah sejak cadangan ini, atau cadangan ini dari ruang kerja lain, jadi tidak ada yang diubah. Pulihkan ke Helpovi baru yang kosong sebelum ada yang membuat akun di sana.",
         undoPoint: "Data saat ini gagal dicadangkan lebih dulu, jadi tidak ada yang dipulihkan.",
         hermesRefused:
-          "Hermes menolak cadangan ini dan tidak memulihkan apa pun. Novogent ini tidak berubah.",
+          "Hermes menolak cadangan ini dan tidak memulihkan apa pun. Helpovi ini tidak berubah.",
         failed: "Pemulihan berhenti sebelum selesai.",
         lost: "Pemulihan berakhir tanpa keterangan hasilnya.",
       },
@@ -384,7 +384,7 @@ export const settings: Translated = {
           "Ruang kerja hanya bisa dipulihkan dari cadangan lengkap. Pilih cadangan lain atau unggah file.",
         unverified: "Belum diverifikasi",
         checkOnOpen:
-          "File ini belum diverifikasi. Novogent memeriksanya dengan kunci pemulihan Anda sebelum mengganti data apa pun.",
+          "File ini belum diverifikasi. Helpovi memeriksanya dengan kunci pemulihan Anda sebelum mengganti data apa pun.",
         places: {
           here: "Di server",
           folder: "Di folder",
@@ -406,20 +406,20 @@ export const settings: Translated = {
         keyHint:
           "Kunci yang Anda simpan saat mengaktifkan cadangan. Awalannya AGE-SECRET-KEY-PQ-1.",
         warning:
-          "Novogent mencadangkan data saat ini, menggantinya, lalu mengeluarkan semua orang dari akunnya. Setelah dimulai ulang, masuk dengan akun dari cadangan.",
+          "Helpovi mencadangkan data saat ini, menggantinya, lalu mengeluarkan semua orang dari akunnya. Setelah dimulai ulang, masuk dengan akun dari cadangan.",
         run: "Pulihkan",
       },
     },
     moving: {
       title: "Pindah ke komputer lain",
       steps:
-        "Buat cadangan lengkap dan matikan server lama agar Bot hanya berjalan di satu tempat. Instal versi Novogent yang sama di komputer baru. Sebelum ada yang membuat akun di sana, jalankan novogent restore dengan file cadangan dan kunci pemulihan Anda.",
+        "Buat cadangan lengkap dan matikan server lama agar Bot hanya berjalan di satu tempat. Instal versi Helpovi yang sama di komputer baru. Sebelum ada yang membuat akun di sana, jalankan helpovi restore dengan file cadangan dan kunci pemulihan Anda.",
     },
   },
   remoteAccess: {
     title: "Akses jarak jauh",
     intro:
-      "Cara ponsel dan komputer lain terhubung ke Novogent ini, dari rumah, kantor, atau mana saja.",
+      "Cara ponsel dan komputer lain terhubung ke Helpovi ini, dari rumah, kantor, atau mana saja.",
     now: "Saat ini",
     alsoAt: "Bisa juga dibuka di {{addresses}}.",
     choose: "Ganti ke",
@@ -445,7 +445,7 @@ export const settings: Translated = {
     },
     hostname: "Alamat di domain Anda",
     hostnameHint:
-      "Misalnya novogent.example.com, tanpa https://. Domainnya harus ada di akun Cloudflare Anda.",
+      "Misalnya helpovi.example.com, tanpa https://. Domainnya harus ada di akun Cloudflare Anda.",
     signedIn: "Komputer ini sudah masuk ke Cloudflare.",
     signInFirst:
       "Anda perlu masuk ke Cloudflare dulu: tautannya muncul di sini, lalu pilih domain dan setujui.",
@@ -454,14 +454,14 @@ export const settings: Translated = {
     tokenStepsSocket:
       "Di dasbor Cloudflare, buka Zero Trust, Networks, Tunnels, lalu buat tunnel (Cloudflared). Tambahkan public hostname dengan service unix:{{socket}}, lalu salin token dari perintah instalasi yang ditampilkan di sana: teks panjang setelah --token.",
     token: "Token tunnel",
-    tokenHint: "Tetap di komputer ini dan hanya bisa dibaca Novogent.",
+    tokenHint: "Tetap di komputer ini dan hanya bisa dibaca Helpovi.",
     proxyUrl: "Alamat yang dibuka orang",
-    proxyUrlHint: "Misalnya https://novogent.example.com.",
+    proxyUrlHint: "Misalnya https://helpovi.example.com.",
     remoteProxy: "Proxy berjalan di komputer lain",
-    remoteProxyHint: "Novogent akan menerima koneksi dari jaringan, tidak hanya dari komputer ini.",
+    remoteProxyHint: "Helpovi akan menerima koneksi dari jaringan, tidak hanya dari komputer ini.",
     proxyAddress: "Alamat IP komputer proxy",
     proxyAddressHint:
-      "Misalnya 192.168.1.10. Novogent membatasi percobaan masuk per pengunjung dan hanya memercayai alamat ini untuk mengenali pengunjungnya.",
+      "Misalnya 192.168.1.10. Helpovi membatasi percobaan masuk per pengunjung dan hanya memercayai alamat ini untuk mengenali pengunjungnya.",
     leaving:
       "Alamat halaman ini, {{address}}, tidak berfungsi lagi setelah perubahan. Setelah itu, buka {{next}}. Komputer ini selalu bisa membuka http://localhost:{{port}}.",
     passkeys:
@@ -482,27 +482,27 @@ export const settings: Translated = {
     signInBody:
       "Buka halaman login, pilih domain, lalu setujui. Halaman ini lanjut sendiri setelah Anda setujui. Tautannya bisa dibuka di perangkat apa pun.",
     signInOpen: "Buka login Cloudflare",
-    restarting: "Tersimpan. Novogent sedang dimulai ulang dengan alamat baru…",
-    back: "Akses jarak jauh diubah. Novogent kini bisa dibuka di {{address}}.",
-    elsewhere: "Tersimpan. Alamat ini tidak berfungsi lagi. Buka Novogent di alamat barunya.",
+    restarting: "Tersimpan. Helpovi sedang dimulai ulang dengan alamat baru…",
+    back: "Akses jarak jauh diubah. Helpovi kini bisa dibuka di {{address}}.",
+    elsewhere: "Tersimpan. Alamat ini tidak berfungsi lagi. Buka Helpovi di alamat barunya.",
     openNew: "Buka {{address}}",
-    later: "Tersimpan. Berlaku saat Novogent dijalankan lagi.",
-    timeout: "Novogent belum kembali. Tunggu sebentar, lalu muat ulang halaman ini.",
+    later: "Tersimpan. Berlaku saat Helpovi dijalankan lagi.",
+    timeout: "Helpovi belum kembali. Tunggu sebentar, lalu muat ulang halaman ini.",
     proxySettings:
       "Masukkan pengaturan ini ke proxy Anda. Salinannya juga tersimpan di {{folder}}.",
     done: "Selesai",
     tryAgain: "Coba lagi",
     replaceRecord: "Arahkan ke sini",
     notInstalled:
-      "Novogent ini berjalan tanpa penginstal, misalnya di dalam container, jadi alamatnya diatur di tempat Novogent berjalan.",
+      "Helpovi ini berjalan tanpa penginstal, misalnya di dalam container, jadi alamatnya diatur di tempat Helpovi berjalan.",
     answersAt: "Bisa dibuka di {{addresses}}.",
     problems: {
       busy: "Perubahan lain sedang berlangsung. Coba lagi setelah selesai.",
       notInstalled:
-        "Novogent ini berjalan tanpa penginstal, jadi alamatnya diatur di tempat Novogent berjalan.",
-      hostname: "Masukkan alamat seperti novogent.example.com, tanpa https://.",
+        "Helpovi ini berjalan tanpa penginstal, jadi alamatnya diatur di tempat Helpovi berjalan.",
+      hostname: "Masukkan alamat seperti helpovi.example.com, tanpa https://.",
       token: "Ini sepertinya bukan token tunnel.",
-      proxyUrl: "Masukkan alamat lengkap, misalnya https://novogent.example.com.",
+      proxyUrl: "Masukkan alamat lengkap, misalnya https://helpovi.example.com.",
       proxyAddress: "Masukkan alamat IP, misalnya 192.168.1.10.",
       noLanAddress: "Komputer ini tidak punya alamat jaringan lokal.",
       download:
@@ -528,12 +528,12 @@ export const settings: Translated = {
     working: "Saat Bot bekerja",
     workingHint: "Komputer tetap menyala selama ada Bot yang bekerja di komputer ini.",
     always: "Selalu",
-    alwaysHint: "Komputer tetap menyala selama Novogent berjalan.",
+    alwaysHint: "Komputer tetap menyala selama Helpovi berjalan.",
     holding: "Sekarang dijaga tetap menyala.",
     resting: "Sekarang bisa masuk mode tidur.",
     lid: "Laptop tetap masuk mode tidur jika layarnya ditutup.",
     notHere:
-      "Di sini Novogent berjalan di dalam container, jadi tidak bisa menjaga komputer tetap menyala. Atur mode tidur di komputer yang menjalankan container itu.",
+      "Di sini Helpovi berjalan di dalam container, jadi tidak bisa menjaga komputer tetap menyala. Atur mode tidur di komputer yang menjalankan container itu.",
     failed: "Gagal mengubahnya. Coba lagi.",
   },
   health: {
@@ -546,7 +546,7 @@ export const settings: Translated = {
     issuesCount_other: "{{count}} masalah",
     issuesFailed: "Gagal membaca masalah pengaturan.",
     codex:
-      "Pada model OpenAI, Codex yang menjawab untuk Bot ini, bukan Hermes. Novogent tidak mendukungnya: di sana Bot tidak bisa memakai memorinya atau alat Novogent.",
+      "Pada model OpenAI, Codex yang menjawab untuk Bot ini, bukan Hermes. Helpovi tidak mendukungnya: di sana Bot tidak bisa memakai memorinya atau alat Helpovi.",
     codexLeave: "Pakai Hermes",
     codexLeaveFor: "Pakai Hermes untuk {{name}}",
     codexLeft: "Hermes menjawab untuk {{name}} mulai balasan berikutnya",
@@ -628,7 +628,7 @@ export const settings: Translated = {
       gateway: "Gateway",
       mcp: "Koneksi",
       update: "Pembaruan Hermes",
-      server: "Server Novogent",
+      server: "Server Helpovi",
     },
     levels: {
       all: "Semua",
@@ -639,7 +639,7 @@ export const settings: Translated = {
     lines: "Baris log",
     empty: "Tidak ada baris yang cocok.",
     noServerLog:
-      "Server ini tidak diinstal sebagai layanan di sini, jadi lognya ada di tempat Novogent dijalankan.",
+      "Server ini tidak diinstal sebagai layanan di sini, jadi lognya ada di tempat Helpovi dijalankan.",
     failed: "Gagal membaca log.",
   },
   server: {
@@ -649,10 +649,10 @@ export const settings: Translated = {
     healthy: "Berjalan lancar",
     degraded: "Perlu perhatian",
     hermes: "Hermes",
-    plugin: "Plugin Novogent",
+    plugin: "Plugin Helpovi",
     pluginOff: "Belum aktif",
     pluginStopped:
-      "Fitur ruang kerja tetap tersembunyi sampai plugin aktif. Di chat, minta {{name}} mengaktifkan plugin novogent di Hermes.",
+      "Fitur ruang kerja tetap tersembunyi sampai plugin aktif. Di chat, minta {{name}} mengaktifkan plugin helpovi di Hermes.",
     background: "Aplikasi pesan dan rutinitas",
     running: "Berjalan",
     stopped: "Berhenti",
@@ -694,7 +694,7 @@ export const settings: Translated = {
       "Ini bisa memakan waktu sekitar satu menit, lalu terbuka sendiri. Jika kamu meninggalkan halaman ini, penyiapan tetap berjalan dan ruang kerja bisa dibuka dari Pengaturan.",
     steps: {
       hermes: "Tempatnya sendiri di Hermes",
-      plugin: "Koneksi antara Hermes dan Novogent",
+      plugin: "Koneksi antara Hermes dan Helpovi",
       start: "Basis data dan awal pertama",
     },
     createFailed:
@@ -720,7 +720,7 @@ export const settings: Translated = {
       unpaired: "Perlu ditautkan",
     },
     pending:
-      "Pekerjaan ditahan sampai Novogent memeriksa aturan, anggaran, plugin, dan akses file ruang kerja.",
+      "Pekerjaan ditahan sampai Helpovi memeriksa aturan, anggaran, plugin, dan akses file ruang kerja.",
     paused: "Hubungkan lagi agar komputer ini bisa mengakses ruang kerja.",
     unpaired: "Buat kode penautan baru untuk menghubungkan komputer ini lagi.",
     address: "Alamat komputer",
@@ -729,7 +729,7 @@ export const settings: Translated = {
     seen: "Terakhir terhubung",
     never: "Belum pernah",
     capabilities: "Fitur yang dilaporkan",
-    pluginFailed: "Gagal memeriksa plugin Novogent.",
+    pluginFailed: "Gagal memeriksa plugin Helpovi.",
     noModules: "Tidak ada modul",
     roster: "Daftar Bot",
     busyInput: "Pesan saat Bot sedang bekerja",
@@ -766,32 +766,32 @@ export const settings: Translated = {
     "Pemeliharaan juga bisa mengganggu {{names}}. Hubungkan lagi komputer yang offline, dan koordinasikan pembaruan atau perbaikan di komputer yang memakai Hermes yang sama.",
   unknownMachine: "komputer tidak dikenal",
   updates: {
-    title: "Pembaruan Novogent",
+    title: "Pembaruan Helpovi",
     notSetUp:
-      "Pembaruan otomatis belum disiapkan di versi ini, jadi Novogent tidak mencari versi baru sendiri.",
+      "Pembaruan otomatis belum disiapkan di versi ini, jadi Helpovi tidak mencari versi baru sendiri.",
     neverChecked: "Belum diperiksa",
     checked: "Sudah versi terbaru. Terakhir diperiksa {{time}}.",
     checkedWaiting: "Terakhir diperiksa {{time}}",
     check: "Periksa sekarang",
     checking: "Memeriksa…",
     checkFailed: "Gagal memeriksa pembaruan. Coba lagi.",
-    loadFailed: "Gagal memuat pembaruan Novogent.",
+    loadFailed: "Gagal memuat pembaruan Helpovi.",
     problem: {
       unreachable:
-        "Tidak ada respons saat pemeriksaan terakhir. Novogent mencoba lagi dalam waktu sekitar satu jam.",
+        "Tidak ada respons saat pemeriksaan terakhir. Helpovi mencoba lagi dalam waktu sekitar satu jam.",
       refused:
-        "Pemeriksaan terakhir menemukan versi yang tidak ditandatangani pembuat Novogent. Versi itu tidak dipakai, dan versi ini tetap berjalan.",
+        "Pemeriksaan terakhir menemukan versi yang tidak ditandatangani pembuat Helpovi. Versi itu tidak dipakai, dan versi ini tetap berjalan.",
       tooNew:
-        "Ada versi baru yang tidak bisa dibaca versi ini. Jalankan novogent update di server, atau instal aplikasi desktop terbaru.",
+        "Ada versi baru yang tidak bisa dibaca versi ini. Jalankan helpovi update di server, atau instal aplikasi desktop terbaru.",
       older:
         "Pemeriksaan terakhir menemukan versi yang lebih lama daripada yang pernah ditemukan sebelumnya. Versi itu tidak dipakai.",
     },
     quiet: {
       unreached:
-        "Sudah dua minggu Novogent tidak bisa menjangkau alamat pembaruannya, jadi mungkin ada pembaruan keamanan yang terlewat. Periksa koneksi internet server.",
-      old: "Sudah berbulan-bulan Novogent tidak menemukan versi baru. Jika Anda tahu ada versi yang lebih baru, mungkin server ini tidak bisa menjangkaunya.",
+        "Sudah dua minggu Helpovi tidak bisa menjangkau alamat pembaruannya, jadi mungkin ada pembaruan keamanan yang terlewat. Periksa koneksi internet server.",
+      old: "Sudah berbulan-bulan Helpovi tidak menemukan versi baru. Jika Anda tahu ada versi yang lebih baru, mungkin server ini tidak bisa menjangkaunya.",
     },
-    waitingTitle: "Novogent {{version}}",
+    waitingTitle: "Helpovi {{version}}",
     urgency: {
       urgent: "Pembaruan keamanan mendesak",
       security: "Pembaruan keamanan",
@@ -802,20 +802,20 @@ export const settings: Translated = {
     hold: {
       ordinary: "Baru diinstal saat Anda memilih untuk menginstalnya.",
       hermes:
-        "Perlu Hermes {{hermes}} atau yang lebih baru. Perbarui dulu Hermes di bawah. Pembaruan Hermes tidak bisa diurungkan, jadi Novogent tidak melakukannya secara otomatis.",
+        "Perlu Hermes {{hermes}} atau yang lebih baru. Perbarui dulu Hermes di bawah. Pembaruan Hermes tidak bisa diurungkan, jadi Helpovi tidak melakukannya secara otomatis.",
       shared:
-        "Novogent lain di komputer ini memakai Hermes yang sama, jadi versi ini tidak diinstal otomatis. Pilih waktu yang tepat, lalu instal di sini.",
+        "Helpovi lain di komputer ini memakai Hermes yang sama, jadi versi ini tidak diinstal otomatis. Pilih waktu yang tepat, lalu instal di sini.",
       off: "Instalasi otomatis nonaktif, jadi versi ini menunggu Anda.",
       takenBack:
-        "Seseorang mengembalikan Novogent ke versi sebelumnya, jadi versi ini tidak diinstal otomatis.",
+        "Seseorang mengembalikan Helpovi ke versi sebelumnya, jadi versi ini tidak diinstal otomatis.",
       failed:
         "Versi ini sudah beberapa kali gagal diinstal, jadi tidak dicoba lagi secara otomatis.",
     },
     way: {
       container:
-        "Novogent ini berjalan dari image Docker. Sebelum memperbaruinya, buat cadangan lalu unduh atau salin ke penyimpanan S3. Setelah itu perbarui image-nya di tempat Anda menjalankannya.",
+        "Helpovi ini berjalan dari image Docker. Sebelum memperbaruinya, buat cadangan lalu unduh atau salin ke penyimpanan S3. Setelah itu perbarui image-nya di tempat Anda menjalankannya.",
       noService:
-        "Server ini tidak punya layanan latar belakang, jadi tidak bisa memulai ulang sendiri. Jalankan novogent update di server untuk mendapatkan versi baru.",
+        "Server ini tidak punya layanan latar belakang, jadi tidak bisa memulai ulang sendiri. Jalankan helpovi update di server untuk mendapatkan versi baru.",
       development: "Ini salinan pengembangan. Versi barunya datang bersama kodenya.",
       workspace:
         "Ruang kerja pertama di server ini mengurus pembaruan untuk semua ruang kerja. Buka pengaturan ruang kerja itu untuk melihatnya.",
@@ -825,19 +825,19 @@ export const settings: Translated = {
     install: "Instal sekarang",
     postpone: "Tunda sehari",
     installHint:
-      "Novogent tidak bisa dibuka selama satu atau dua menit saat diinstal. Bot Anda tetap bekerja.",
+      "Helpovi tidak bisa dibuka selama satu atau dua menit saat diinstal. Bot Anda tetap bekerja.",
     failedAction: "Tidak berhasil. Halaman ini sekarang menampilkan keadaan terbaru.",
     running: {
-      starting: "Menginstal Novogent {{version}}. Bersiap…",
-      downloading: "Menginstal Novogent {{version}}. Mengunduh…",
-      checking: "Menginstal Novogent {{version}}. Memeriksa hasil unduhan…",
+      starting: "Menginstal Helpovi {{version}}. Bersiap…",
+      downloading: "Menginstal Helpovi {{version}}. Mengunduh…",
+      checking: "Menginstal Helpovi {{version}}. Memeriksa hasil unduhan…",
       installing:
-        "Menginstal Novogent {{version}}. Novogent tidak bisa dibuka selama satu atau dua menit…",
+        "Menginstal Helpovi {{version}}. Helpovi tidak bisa dibuka selama satu atau dua menit…",
     },
-    lastDone: "Novogent {{version}} sudah diinstal pada {{time}}.",
-    lastFailed: "Novogent {{version}} gagal diinstal pada {{time}}. {{why}}",
+    lastDone: "Helpovi {{version}} sudah diinstal pada {{time}}.",
+    lastFailed: "Helpovi {{version}} gagal diinstal pada {{time}}. {{why}}",
     why: {
-      busy: "Pencadangan atau perubahan lain sedang berjalan saat itu. Novogent akan mencoba lagi.",
+      busy: "Pencadangan atau perubahan lain sedang berjalan saat itu. Helpovi akan mencoba lagi.",
       download: "Unduhan tidak selesai.",
       refused: "Hasil unduhan bukan versi yang ditandatangani, jadi tidak dipakai.",
       hermes: "Versi Hermes lebih lama daripada yang diperlukan.",
@@ -849,30 +849,30 @@ export const settings: Translated = {
       "Anda mendapat pesan sebelum dan sesudah setiap instalasi. Pembaruan lain menunggu sampai Anda menginstalnya.",
     automaticFailed: "Gagal mengubah pengaturan ini. Coba lagi.",
     tell: {
-      willTitle: "Novogent {{version}} memperbaiki masalah keamanan",
+      willTitle: "Helpovi {{version}} memperbaiki masalah keamanan",
       willBody:
         "Versi ini diinstal otomatis setelah {{from}}, begitu Bot Anda menyelesaikan pekerjaannya, dan paling lambat {{latest}}. Anda bisa menundanya di Pengaturan > Server.\n\n{{notes}}",
-      newTitle: "Novogent {{version}} sudah dirilis",
+      newTitle: "Helpovi {{version}} sudah dirilis",
       newBody: "Instal di Pengaturan > Server kapan pun Anda sempat.\n\n{{notes}}",
-      needsTitle: "Novogent {{version}} memperbaiki masalah keamanan dan menunggu Anda",
+      needsTitle: "Helpovi {{version}} memperbaiki masalah keamanan dan menunggu Anda",
       needs: {
         hermes:
-          "Perlu Hermes {{hermes}} atau yang lebih baru. Pembaruan Hermes tidak bisa diurungkan, jadi perbarui dulu Hermes di Pengaturan > Server, lalu instal Novogent di sana.",
+          "Perlu Hermes {{hermes}} atau yang lebih baru. Pembaruan Hermes tidak bisa diurungkan, jadi perbarui dulu Hermes di Pengaturan > Server, lalu instal Helpovi di sana.",
         shared:
-          "Novogent lain di komputer ini memakai Hermes yang sama, jadi versi ini tidak diinstal otomatis. Pilih waktu yang tepat, lalu instal di Pengaturan > Server.",
+          "Helpovi lain di komputer ini memakai Hermes yang sama, jadi versi ini tidak diinstal otomatis. Pilih waktu yang tepat, lalu instal di Pengaturan > Server.",
         off: "Instalasi otomatis nonaktif. Instal versi ini di Pengaturan > Server.",
         container:
-          "Novogent ini berjalan dari image Docker. Buat dulu cadangan di Pengaturan, Cadangan lalu unduh. Setelah itu perbarui image-nya di tempat Anda menjalankannya.",
-        noService: "Jalankan novogent update di server untuk menginstalnya.",
+          "Helpovi ini berjalan dari image Docker. Buat dulu cadangan di Pengaturan, Cadangan lalu unduh. Setelah itu perbarui image-nya di tempat Anda menjalankannya.",
+        noService: "Jalankan helpovi update di server untuk menginstalnya.",
       },
-      doneTitle: "Novogent {{version}} sudah terinstal",
+      doneTitle: "Helpovi {{version}} sudah terinstal",
       doneBody: "Versi ini menggantikan versi {{from}}. Semuanya sudah berjalan lagi.",
-      failedTitle: "Novogent {{version}} gagal diinstal",
+      failedTitle: "Helpovi {{version}} gagal diinstal",
       failedBody:
-        "Versi {{from}} tetap berjalan, dan Novogent tidak mencoba lagi secara otomatis. Lihat apa yang terjadi di Pengaturan > Server.",
+        "Versi {{from}} tetap berjalan, dan Helpovi tidak mencoba lagi secara otomatis. Lihat apa yang terjadi di Pengaturan > Server.",
       failedAgain:
-        "Versi {{from}} tetap berjalan. Novogent akan mencoba lagi secara otomatis. Lihat apa yang terjadi di Pengaturan > Server.",
-      quietTitle: "Mungkin ada pembaruan Novogent yang terlewat",
+        "Versi {{from}} tetap berjalan. Helpovi akan mencoba lagi secara otomatis. Lihat apa yang terjadi di Pengaturan > Server.",
+      quietTitle: "Mungkin ada pembaruan Helpovi yang terlewat",
       quietBody:
         "Sudah lama server ini tidak menerima kabar pembaruan. Lihat penyebabnya di Pengaturan > Server.",
     },
@@ -880,20 +880,20 @@ export const settings: Translated = {
   hermesUpdate: {
     start: "Perbarui",
     startUntested: "Tetap perbarui",
-    untested: "Hermes {{version}} sudah dirilis, tetapi belum diuji dengan Novogent ini",
-    untestedAny: "Hermes versi baru sudah dirilis, tetapi belum diuji dengan Novogent ini",
+    untested: "Hermes {{version}} sudah dirilis, tetapi belum diuji dengan Helpovi ini",
+    untestedAny: "Hermes versi baru sudah dirilis, tetapi belum diuji dengan Helpovi ini",
     untestedHint:
-      "Versi yang sudah diuji akan datang bersama pembaruan Novogent. Jika Hermes diperbarui sekarang, sebagian fitur Novogent bisa berhenti berfungsi, dan Novogent tidak bisa mengembalikan Hermes ke versi lama.",
-    ahead: "Hermes {{version}} lebih baru daripada versi yang diuji dengan Novogent ini",
+      "Versi yang sudah diuji akan datang bersama pembaruan Helpovi. Jika Hermes diperbarui sekarang, sebagian fitur Helpovi bisa berhenti berfungsi, dan Helpovi tidak bisa mengembalikan Hermes ke versi lama.",
+    ahead: "Hermes {{version}} lebih baru daripada versi yang diuji dengan Helpovi ini",
     aheadFine:
-      "Semua fungsi yang dipakai Novogent masih tersedia. Perubahan pada perilaku Hermes tidak akan terlihat di sini.",
+      "Semua fungsi yang dipakai Helpovi masih tersedia. Perubahan pada perilaku Hermes tidak akan terlihat di sini.",
     aheadUnknown:
-      "Novogent tidak bisa memeriksa apakah semua fungsi yang dipakainya masih tersedia.",
+      "Helpovi tidak bisa memeriksa apakah semua fungsi yang dipakainya masih tersedia.",
     aheadAffected:
-      "Bagian berikut mungkin tidak berfungsi sampai Novogent diperbarui: {{parts}}. Hermes tidak lagi menyediakan fungsi yang diperlukan bagian itu.",
+      "Bagian berikut mungkin tidak berfungsi sampai Helpovi diperbarui: {{parts}}. Hermes tidak lagi menyediakan fungsi yang diperlukan bagian itu.",
     part: {
       connection: "koneksi ke Hermes",
-      plugin: "plugin Novogent di Hermes",
+      plugin: "plugin Helpovi di Hermes",
       chat: "chat",
       bots: "Bot",
       groups: "grup",
@@ -922,33 +922,33 @@ export const settings: Translated = {
     cancel: "Batalkan pembaruan",
     cancelling: "Membatalkan pembaruan…",
     updating: "Memperbarui Hermes…",
-    fitting: "Hermes sudah diperbarui. Novogent sedang bersiap memakainya…",
+    fitting: "Hermes sudah diperbarui. Helpovi sedang bersiap memakainya…",
     steps: "Langkah-langkah Hermes",
     passed: "Pilihan itu sudah tidak tersedia.",
-    restarting: "Hermes yang baru sudah terinstal. Novogent sedang dimulai ulang untuk memakainya…",
+    restarting: "Hermes yang baru sudah terinstal. Helpovi sedang dimulai ulang untuk memakainya…",
     restartingVersion:
-      "Hermes {{version}} sudah terinstal. Novogent sedang dimulai ulang untuk memakainya…",
+      "Hermes {{version}} sudah terinstal. Helpovi sedang dimulai ulang untuk memakainya…",
     done: "Hermes yang baru sudah siap, dan Bot Anda bisa dihubungi lagi.",
     doneVersion: "Hermes {{version}} sudah siap, dan Bot Anda bisa dihubungi lagi.",
     note: "Ada satu hal dari Hermes yang perlu Anda lakukan:",
     notReached:
-      "Hermes sudah diperbarui, tetapi Novogent belum bisa terhubung. Perbaiki koneksi untuk menyambungkannya lagi.",
+      "Hermes sudah diperbarui, tetapi Helpovi belum bisa terhubung. Perbaiki koneksi untuk menyambungkannya lagi.",
     failed: "Pembaruan tidak selesai. Jika ada Bot yang tidak menjawab, perbaiki koneksi.",
     refused: "Hermes tidak memulai pembaruan.",
-    lost: "Novogent kehilangan jejak pembaruan ini. Tunggu sebentar, lalu periksa lagi, dan perbaiki koneksi jika ada Bot yang tidak menjawab.",
+    lost: "Helpovi kehilangan jejak pembaruan ini. Tunggu sebentar, lalu periksa lagi, dan perbaiki koneksi jika ada Bot yang tidak menjawab.",
     cancelled: "Pembaruan dibatalkan. Tidak ada yang berubah.",
     notInstalled:
-      "Server ini tidak berjalan dari instalasi yang bisa diperbarui Novogent, jadi Hermes diperbarui di tempat Hermes diinstal.",
+      "Server ini tidak berjalan dari instalasi yang bisa diperbarui Helpovi, jadi Hermes diperbarui di tempat Hermes diinstal.",
     elsewhere:
       "Hermes ini diperbarui lewat sistem yang menjalankannya, misalnya image container-nya, bukan dari sini.",
     hermesSays: "Pesan dari Hermes",
   },
   whatsNew: {
     title: "Yang baru",
-    heading: "Yang baru di Novogent {{version}}",
-    intro: "Novogent sudah diperbarui. Ini yang baru.",
+    heading: "Yang baru di Helpovi {{version}}",
+    intro: "Helpovi sudah diperbarui. Ini yang baru.",
     row: "Yang baru",
-    rowHint: "Hal baru di versi Novogent ini",
+    rowHint: "Hal baru di versi Helpovi ini",
     done: "Mengerti",
     open: "Buka",
     notes: {
@@ -1018,14 +1018,14 @@ export const settings: Translated = {
       },
       securityUpdates: {
         title: "Pembaruan keamanan diinstal otomatis",
-        body: "Novogent kini menginstal sendiri pembaruan keamanannya dan memberi tahu pemilik. Jika tidak bisa, misalnya di Docker, pemilik mendapat pesan tentang apa yang perlu dilakukan. Pemilik bisa menonaktifkan instalasi otomatis ini di Pengaturan > Server.",
+        body: "Helpovi kini menginstal sendiri pembaruan keamanannya dan memberi tahu pemilik. Jika tidak bisa, misalnya di Docker, pemilik mendapat pesan tentang apa yang perlu dilakukan. Pemilik bisa menonaktifkan instalasi otomatis ini di Pengaturan > Server.",
       },
       botsCall: {
         title: "Bot bisa menelepon Anda",
-        body: "Bot bisa menelepon Anda di Novogent saat Anda memintanya atau saat ada hal penting. Anda yang menentukan Bot mana yang boleh menelepon, dan kapan.",
+        body: "Bot bisa menelepon Anda di Helpovi saat Anda memintanya atau saat ada hal penting. Anda yang menentukan Bot mana yang boleh menelepon, dan kapan.",
       },
       setupInChat: {
-        title: "Siapkan Novogent lewat chat dengan Bot",
+        title: "Siapkan Helpovi lewat chat dengan Bot",
         body: "Bot utama memandu pemilik selama penyiapan di chat. Setelah disetujui, Bot ini mengerjakan sebagian besarnya sendiri.",
       },
       designedCards: {
@@ -1034,7 +1034,7 @@ export const settings: Translated = {
       },
       cardsEverywhere: {
         title: "Kartu buatan Bot tampil tanpa menunggu situs lain",
-        body: "Kartu buatan Bot tidak lagi menunggu font atau gaya dari situs lain, dan tetap tampil saat Anda membuka Novogent di alamat tanpa https.",
+        body: "Kartu buatan Bot tidak lagi menunggu font atau gaya dari situs lain, dan tetap tampil saat Anda membuka Helpovi di alamat tanpa https.",
       },
       repliesStay: {
         title: "Balasan tetap di tempatnya",
@@ -1042,7 +1042,7 @@ export const settings: Translated = {
       },
       onAMac: {
         title: "Sudah diuji di Mac",
-        body: "Novogent kini sudah dijalankan di Mac dengan Apple silicon: aplikasi desktop, server di latar belakang, pembaruannya, dan Cloudflare Tunnel.",
+        body: "Helpovi kini sudah dijalankan di Mac dengan Apple silicon: aplikasi desktop, server di latar belakang, pembaruannya, dan Cloudflare Tunnel.",
       },
       pullToRefresh: {
         title: "Tarik untuk memuat ulang di ponsel",
@@ -1129,7 +1129,7 @@ export const settings: Translated = {
     chatsLine: "Di Hermes pada server ini.",
     license: "Lisensi",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Penggunaan komersial memerlukan lisensi komersial dari Novogent.",
+      "PolyForm Noncommercial 1.0.0. Penggunaan komersial memerlukan lisensi komersial dari Helpovi.",
     diagnostics: "Unduh file diagnostik",
     diagnosticsPreparing: "Menyiapkan…",
     diagnosticsFooter:

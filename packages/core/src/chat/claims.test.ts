@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { HistoryItem } from "@novogent/api/schemas/chat";
-import type { Claim } from "@novogent/api/schemas/claims";
+import type { HistoryItem } from "@helpovi/api/schemas/chat";
+import type { Claim } from "@helpovi/api/schemas/claims";
 
 import { initialChatState } from "../chat.ts";
 import { weakestClaim } from "./claims.ts";

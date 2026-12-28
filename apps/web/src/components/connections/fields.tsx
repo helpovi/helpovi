@@ -1,7 +1,7 @@
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Eye, EyeOff } from "lucide-react";
 import { useState, type InputHTMLAttributes, type ReactNode } from "react";
 

@@ -1,5 +1,5 @@
-import { APP_RETURN } from "@novogent/core";
-import { closeSheets } from "@novogent/ui-native/open-sheets";
+import { APP_RETURN } from "@helpovi/core";
+import { closeSheets } from "@helpovi/ui-native/open-sheets";
 
 import { pathOfLink } from "@/lib/links";
 

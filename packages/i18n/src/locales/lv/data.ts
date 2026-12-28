@@ -25,7 +25,7 @@ export const data: Translated = {
     place: "Kur tas ir",
     file: "{{file}} sadaļā „Faili”",
     app: "Lietotnes {{app}} ieraksti",
-    outside: "Ārpus Novogent",
+    outside: "Ārpus Helpovi",
     source: "No kurienes tas nāk",
     freshAt: "Pēdējo reizi pareizi",
     keeper: "Uztur",

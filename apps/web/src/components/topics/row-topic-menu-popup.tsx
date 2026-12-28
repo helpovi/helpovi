@@ -1,4 +1,4 @@
-import type { Topic } from "@novogent/api/schemas/topics";
+import type { Topic } from "@helpovi/api/schemas/topics";
 
 import type { DeferredPopupProps } from "@/components/deferred-popup";
 import { Menu, MenuContent, MenuTrigger } from "@/components/shell/menu";

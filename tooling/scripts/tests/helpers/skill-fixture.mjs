@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
-export const SKILL = ".agents/skills/novogent";
+export const SKILL = ".agents/skills/helpovi";
 
 const decisions = [
   { area: "values", name: "001-values.md", title: "Values", status: "Accepted" },
@@ -27,7 +27,7 @@ function catalog() {
   const rows = decisions
     .map(
       ({ area, name, title, status }) =>
-        `| [ADR-${name.slice(0, 3)}](skills/novogent/decisions/${name}) | ${title} | ${status} | [${area}](skills/novogent/references/${area}.md) |`,
+        `| [ADR-${name.slice(0, 3)}](skills/helpovi/decisions/${name}) | ${title} | ${status} | [${area}](skills/helpovi/references/${area}.md) |`,
     )
     .join("\n");
   return `# Agent procedures\n\n## Architecture decisions\n\n<!-- decision-catalog:start -->\n\n| ID | Decision | Status | Area |\n| --- | --- | --- | --- |\n${rows}\n\n<!-- decision-catalog:end -->\n`;
@@ -60,9 +60,9 @@ const cases = (area) => [
   },
 ];
 
-/** A repository with the Novogent skill of two references, each with a topic, a record and cases. */
+/** A repository with the Helpovi skill of two references, each with a topic, a record and cases. */
 export function skillFixture(t) {
-  const root = mkdtempSync(join(tmpdir(), "novogent-skill-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-skill-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const put = (path, content) => {
     const target = join(root, path);
@@ -74,7 +74,7 @@ export function skillFixture(t) {
   put(".agents/README.md", catalog());
   put(
     `${SKILL}/SKILL.md`,
-    `---\nname: novogent\ndescription: "Fixture procedures."\n---\n\n# Procedures\n\n| Work | Read |\n| --- | --- |\n${decisions
+    `---\nname: helpovi\ndescription: "Fixture procedures."\n---\n\n# Procedures\n\n| Work | Read |\n| --- | --- |\n${decisions
       .map(({ area }) => `| Reviewing ${area} | [${area}](references/${area}.md) |\n`)
       .join("")}`,
   );

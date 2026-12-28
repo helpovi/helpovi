@@ -104,7 +104,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Çelësat",
-    note: "Këtu ruhen çelësat që {{name}} mori nga lidhjet dhe shërbimet, bashkë me ata që shton ti për komandat. Novogent nuk e shfaq kurrë vlerën e një çelësi.",
+    note: "Këtu ruhen çelësat që {{name}} mori nga lidhjet dhe shërbimet, bashkë me ata që shton ti për komandat. Helpovi nuk e shfaq kurrë vlerën e një çelësi.",
     empty:
       "Nuk ka ende çelësa. Kur {{name}} shton një lidhje që kërkon çelës, ai shfaqet këtu. Për një skript ose një komandë, shtoje vetë çelësin.",
     add: "Shto një çelës",

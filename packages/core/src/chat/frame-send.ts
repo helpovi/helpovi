@@ -1,4 +1,4 @@
-import { PREVIEW_PROMPT_MAX } from "@novogent/api/schemas/chat";
+import { PREVIEW_PROMPT_MAX } from "@helpovi/api/schemas/chat";
 
 import type { FrameAck } from "./frame.ts";
 

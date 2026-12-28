@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 
-import type { Worked } from "@novogent/api/schemas/worked";
+import type { Worked } from "@helpovi/api/schemas/worked";
 
 import { setReaderZone } from "../reader-clock.ts";
 import { workedDays, workedMarks, workedOrder, workLanes } from "./worked.ts";

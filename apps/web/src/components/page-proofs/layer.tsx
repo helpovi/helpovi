@@ -1,5 +1,5 @@
-import type { PageFindings } from "@novogent/api/schemas/pages";
-import { type TakenProof, usePageProofs } from "@novogent/core/queries";
+import type { PageFindings } from "@helpovi/api/schemas/pages";
+import { type TakenProof, usePageProofs } from "@helpovi/core/queries";
 import { useCallback } from "react";
 
 import { deferred } from "@/lib/deferred";

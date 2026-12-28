@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "기억 honcho 떠올리기 지우기",
       server: "hermes 상태 저장 공간 디스크 업데이트",
       deleted: "휴지통 실행 취소 되돌리기 복원",
-      about: "novogent 버전 라이선스 새로운 소식",
+      about: "helpovi 버전 라이선스 새로운 소식",
     },
     home: "홈 시작 목록 채팅 대화 메인",
     settings: "환경설정 옵션 디스플레이",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Database } from "@novogent/db";
+import type { Database } from "@helpovi/db";
 
 import { signInLimits } from "./rate-limit.ts";
 

@@ -1,5 +1,5 @@
-import type { RoutineRun } from "@novogent/api/schemas/routines";
-import { useTranslation } from "@novogent/i18n";
+import type { RoutineRun } from "@helpovi/api/schemas/routines";
+import { useTranslation } from "@helpovi/i18n";
 
 import { connectionName } from "../connections/catalog.ts";
 import { useRoutineWords } from "./routines.ts";

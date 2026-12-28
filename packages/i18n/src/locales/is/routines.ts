@@ -75,7 +75,7 @@ export const routines: Translated = {
     unread: "Keyrir sjaldnar af því að enginn hefur lesið þetta síðan {{date}}",
     unreadPaused: "Í hléi af því að enginn hefur lesið þetta síðan {{date}}",
     unreadHelp:
-      "Rútínan keyrir aftur á venjulegum tímum þegar einhver opnar niðurstöðu eða spjall Bottans og keyrir þá strax einu sinni fyrir það sem var sleppt. Novogent geymir að einhver hafi lesið, aldrei hver.",
+      "Rútínan keyrir aftur á venjulegum tímum þegar einhver opnar niðurstöðu eða spjall Bottans og keyrir þá strax einu sinni fyrir það sem var sleppt. Helpovi geymir að einhver hafi lesið, aldrei hver.",
     asBefore: "Keyra eins og áður",
     skip: "Sleppa þessari keyrslu",
     skipFor: "Sleppa þessari keyrslu: {{routine}}",
@@ -338,7 +338,7 @@ export const routines: Translated = {
     watches: "Fylgist með",
     watchesPage: "{{page}}. Keyrsla vekur Bottann aðeins þegar þessi síða hefur breyst.",
     runsFirst: "Keyrt á undan",
-    runsFirstOutside: "{{file}} (stillt utan Novogent)",
+    runsFirstOutside: "{{file}} (stillt utan Helpovi)",
     runsFirstChanged:
       "Skráin, eða önnur við hlið hennar, breyttist eftir að hún var stillt. Hún keyrir því ekki fyrr en eigandi vistar hana aftur.",
     afterChanges: {

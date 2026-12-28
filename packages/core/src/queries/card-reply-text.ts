@@ -1,5 +1,5 @@
-import type { BotCard } from "@novogent/api/schemas/cards";
-import type { DraftSource } from "@novogent/api/schemas/draft-basis";
+import type { BotCard } from "@helpovi/api/schemas/cards";
+import type { DraftSource } from "@helpovi/api/schemas/draft-basis";
 
 import { asQuote } from "../chat/file-marks.ts";
 

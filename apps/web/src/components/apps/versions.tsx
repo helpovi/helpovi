@@ -1,7 +1,7 @@
-import type { AppSummary } from "@novogent/api/schemas/apps";
-import { useAppChange, useAppVersions, useRestoreApp } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton, iconButtonVariants } from "@novogent/ui/components/button";
+import type { AppSummary } from "@helpovi/api/schemas/apps";
+import { useAppChange, useAppVersions, useRestoreApp } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton, iconButtonVariants } from "@helpovi/ui/components/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,13 +9,13 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from "@novogent/ui/components/dropdown-menu";
+} from "@helpovi/ui/components/dropdown-menu";
 import { History, X } from "lucide-react";
 
 import { Notice } from "@/components/states";
 import { useBotNames } from "@/lib/use-bot-names";
 
-export { useShownVersion } from "@novogent/core/queries";
+export { useShownVersion } from "@helpovi/core/queries";
 
 /** The app's versions by when they were published and by whom, the newest first. */
 export function AppVersions({

@@ -1,19 +1,19 @@
-import type { RosterRow } from "@novogent/core";
+import type { RosterRow } from "@helpovi/core";
 import {
   type ShownStarter,
   type StarterPicture,
   useTopicName,
   useTopics,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { EmptyState } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { EmptyState } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   CalendarClock,
   CalendarDays,

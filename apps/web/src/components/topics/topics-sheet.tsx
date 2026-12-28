@@ -1,8 +1,8 @@
-import type { Topic } from "@novogent/api/schemas/topics";
-import { topicsWaiting } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Topic } from "@helpovi/api/schemas/topics";
+import { topicsWaiting } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Archive, ArchiveRestore, ChevronDown, Ellipsis, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
@@ -20,7 +20,7 @@ import { TopicFilter } from "./filter";
 import { PinMark, RailStop, SharedMark, stopOf, UnreadMark } from "./rail";
 import { TopicRenameField } from "./rename-field";
 import { TopicMenuItems } from "./topic-menu";
-import { useTopicFilter, useTopicName, useTopics } from "@novogent/core/queries";
+import { useTopicFilter, useTopicName, useTopics } from "@helpovi/core/queries";
 import { useKeeps, useTopicActions } from "./use-topics";
 
 const ROW = "relative flex h-15.5 items-center";

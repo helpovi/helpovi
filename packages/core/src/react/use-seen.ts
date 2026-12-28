@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import { MARKED_UNREAD, type SeenMarks } from "@novogent/api/schemas/seen";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import { MARKED_UNREAD, type SeenMarks } from "@helpovi/api/schemas/seen";
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 
 import { SeenStore } from "../seen.ts";

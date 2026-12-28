@@ -48,7 +48,7 @@ export const botSettings: Translated = {
       "Tas i bruk når meldingstjenesten starter på nytt. Bare noen apper kan vise det.",
     interim: "Fortell underveis hva Boten gjør",
     interimNote:
-      "Korte meldinger mens Boten jobber, før det endelige svaret. Gjelder også i Novogent.",
+      "Korte meldinger mens Boten jobber, før det endelige svaret. Gjelder også i Helpovi.",
     footer: "Vis detaljer under svarene",
     footerNote: "En linje med modellen og hvor fullt minnet er.",
   },
@@ -101,7 +101,7 @@ export const botSettings: Translated = {
     save: "Lagre",
     openPage: "Åpne den siden",
     held: {
-      action: "Denne innstillingen har sin egen plass i Novogent og endres der.",
+      action: "Denne innstillingen har sin egen plass i Helpovi og endres der.",
       secret:
         "Her ligger det et passord eller en nøkkel, så innholdet vises aldri. Passord legger du til på siden Passord for Boten.",
       shape: "Denne innstillingen består av flere verdier, så den kan ikke endres her.",
@@ -113,11 +113,11 @@ export const botSettings: Translated = {
       allowedCommands:
         "En kommando som står her, kjører uten at Boten spør. Du legger til en når du svarer på en forespørsel fra Boten.",
       container: "Dette ville latt Botens kommandoer slippe ut av det lukkede området de kjører i.",
-      suggestions: "Novogent viser ikke forslag til meldinger, så de ville bare kostet penger.",
-      apiHost: "Novogent bruker denne delen av Hermes selv.",
+      suggestions: "Helpovi viser ikke forslag til meldinger, så de ville bare kostet penger.",
+      apiHost: "Helpovi bruker denne delen av Hermes selv.",
       remoteAccess:
         "Dette ville åpnet enda en vei inn til datamaskinen. Fjerntilgang i Innstillinger avgjør hvem som slipper inn.",
-      skillWords: "Novogent gir dette nok plass til at Boten vet når hver ferdighet skal brukes.",
+      skillWords: "Helpovi gir dette nok plass til at Boten vet når hver ferdighet skal brukes.",
     },
   },
 };

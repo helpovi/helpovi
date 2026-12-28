@@ -6,11 +6,11 @@ import { fileURLToPath } from "node:url";
 
 /**
  * Repository root, derived from this file's location rather than the cwd.
- * `NOVOGENT_CTX_ROOT` points the index at another tree; the tests use it to
+ * `HELPOVI_CTX_ROOT` points the index at another tree; the tests use it to
  * build fixture workspaces, and the schema worker inherits it.
  */
-export const ROOT_DIR = process.env.NOVOGENT_CTX_ROOT
-  ? resolve(process.env.NOVOGENT_CTX_ROOT)
+export const ROOT_DIR = process.env.HELPOVI_CTX_ROOT
+  ? resolve(process.env.HELPOVI_CTX_ROOT)
   : resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 
 export const CACHE_DIR = join(ROOT_DIR, ".cache/context");

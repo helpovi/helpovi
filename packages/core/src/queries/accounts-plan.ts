@@ -1,5 +1,5 @@
-import type { AccountsOverview, PlanWindow, Service } from "@novogent/api/schemas/accounts";
-import { useTranslation } from "@novogent/i18n";
+import type { AccountsOverview, PlanWindow, Service } from "@helpovi/api/schemas/accounts";
+import { useTranslation } from "@helpovi/i18n";
 import { useQueries, useQueryClient } from "@tanstack/react-query";
 
 import {

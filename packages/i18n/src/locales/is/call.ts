@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} hringir ekki framar á þeim forsendum að þú hafir beðið um símtal. Þú getur leyft það aftur í stillingum.",
     over: "Þessu símtali er þegar lokið.",
-    failed: "Þetta barst ekki til Novogent. Reyndu aftur.",
+    failed: "Þetta barst ekki til Helpovi. Reyndu aftur.",
   },
   why: {
     question: "Ég þarf svar frá þér til að geta haldið áfram.",

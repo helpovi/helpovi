@@ -81,7 +81,7 @@ export const abilities: Translated = {
     installFailed: "Kunne ikke installere den. Prøv igjen.",
     blocked: "Hermes fant noe farlig i den, så den kan ikke installeres.",
     ownerOnly:
-      "Bare den som satte opp Novogent, kan installere ferdigheter, fordi de legger til filer andre har skrevet.",
+      "Bare den som satte opp Helpovi, kan installere ferdigheter, fordi de legger til filer andre har skrevet.",
     trust: {
       builtin: "Følger med Hermes",
       trusted: "Fra en pålitelig kilde",
@@ -105,7 +105,7 @@ export const abilities: Translated = {
     empty: "Ingen pluginer ennå. Pluginer fra Hermes’ katalog gir {{name}} nye verktøy.",
     open: "Finn pluginer",
     ownerOnly:
-      "Bare den som satte opp Novogent, kan slå pluginer på eller av, fordi de kjører sin egen kode på serveren.",
+      "Bare den som satte opp Helpovi, kan slå pluginer på eller av, fordi de kjører sin egen kode på serveren.",
     changeFailed: "Kunne ikke endre {{plugin}}. Prøv igjen.",
     removed: "Fjernet fra Hermes’ katalog etter at den ble installert",
     fromGit: "Installert fra sin egen adresse, ikke fra katalogen",
@@ -175,7 +175,7 @@ export const abilities: Translated = {
         "Kunne ikke installere den. Hermes kan ha avvist den etter sjekken, eller nedlastingen mislyktes.",
       tooNew: "Den trenger en nyere Hermes enn den som kjører på serveren.",
       ownerOnly:
-        "Bare den som satte opp Novogent, kan installere pluginer, fordi de kjører kode andre har skrevet.",
+        "Bare den som satte opp Helpovi, kan installere pluginer, fordi de kjører kode andre har skrevet.",
       tier: {
         official: "Laget av Hermes",
         verified: "Sjekket av Hermes",
@@ -237,7 +237,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Teksten er felles for alle Boter som bruker den, så bare en eier av arbeidsområdet kan endre den. Du kan fortsatt slå den på eller av for Botene dine.",
     ownerOnly:
-      "Bare den som satte opp Novogent, kan slå denne på for flere Boter, fordi andre har skrevet den.",
+      "Bare den som satte opp Helpovi, kan slå denne på for flere Boter, fordi andre har skrevet den.",
   },
   skill: {
     content: "Innhold",
@@ -273,7 +273,7 @@ export const abilities: Translated = {
     setUp: "Sett opp",
     setUpInModels: "Sett opp under Modeller",
     ownerOnly:
-      "Bare den som satte opp Novogent, kan slå på dette, fordi det installerer et program på serveren.",
+      "Bare den som satte opp Helpovi, kan slå på dette, fordi det installerer et program på serveren.",
     settingUp: "{{name}} setter opp {{tool}}. Det kan ta noen minutter.",
     changeFailed: "Kunne ikke endre {{tool}}. Prøv igjen.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -292,8 +292,8 @@ export const abilities: Translated = {
     loadFailed: "Kan ikke laste inn tjenestene akkurat nå.",
     none: "Dette verktøyet har ingen tjenester å velge mellom.",
     onlyElsewhere:
-      "Alle tjenestene for dette krever en innlogging Novogent ikke kan gjøre her: {{services}}.",
-    elsewhere: "Finnes også, men krever en innlogging Novogent ikke kan gjøre her: {{services}}.",
+      "Alle tjenestene for dette krever en innlogging Helpovi ikke kan gjøre her: {{services}}.",
+    elsewhere: "Finnes også, men krever en innlogging Helpovi ikke kan gjøre her: {{services}}.",
     state: {
       ready: "Klar til bruk.",
       values: "Trenger nøklene sine.",
@@ -307,7 +307,7 @@ export const abilities: Translated = {
     save: "Lagre",
     saving: "Lagrer…",
     ownerOnly:
-      "Bare den som satte opp Novogent, kan koble til en tjeneste, fordi det kan koste penger å bruke nøklene.",
+      "Bare den som satte opp Helpovi, kan koble til en tjeneste, fordi det kan koste penger å bruke nøklene.",
     refused: "Hermes godtok ikke en av verdiene. Sjekk den og prøv igjen.",
     failed: "Kunne ikke sette det opp. Prøv igjen.",
     stillNeeds: "{{service}} trenger fortsatt nøklene sine.",

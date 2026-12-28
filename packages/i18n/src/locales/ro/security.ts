@@ -44,7 +44,7 @@ export const security: Translated = {
   authenticator: {
     title: "Aplicație de autentificare",
     footer:
-      "După parolă, Novogent cere codul pe care îl arată o aplicație de pe telefon. O cheie de acces nu cere cod.",
+      "După parolă, Helpovi cere codul pe care îl arată o aplicație de pe telefon. O cheie de acces nu cere cod.",
     on: "Activată",
     off: "Dezactivată",
     needsPassword: "Setează mai întâi o parolă. O cheie de acces nu cere cod.",
@@ -63,11 +63,11 @@ export const security: Translated = {
     download: "Descarcă",
     share: "Salvează sau distribuie",
     saved: "Le-am salvat",
-    fileName: "coduri-rezerva-novogent",
-    appTitle: "Adaugă Novogent în aplicație",
+    fileName: "coduri-rezerva-helpovi",
+    appTitle: "Adaugă Helpovi în aplicație",
     appBody: "Scanează codul cu aplicația de autentificare, apoi introdu cele șase cifre afișate.",
     appHere:
-      "Adaugă Novogent în aplicația de autentificare de pe acest telefon, apoi introdu cele șase cifre afișate.",
+      "Adaugă Helpovi în aplicația de autentificare de pe acest telefon, apoi introdu cele șase cifre afișate.",
     openApp: "Deschide în aplicație",
     noApp: "Nicio aplicație de pe acest telefon nu primește cheia. Copiaz-o și adaug-o manual.",
     key: "Sau scrie această cheie",
@@ -84,16 +84,16 @@ export const security: Translated = {
     scan: "Scanează codul cu telefonul. Funcționează o singură dată, timp de cinci minute, și conectează telefonul cu contul tău, deci nu îl arăta nimănui.",
     done: "Telefonul tău este conectat.",
     unreachable:
-      "Un telefon nu poate contacta încă acest Novogent, pentru că răspunde doar pe propriul computer. Proprietarul poate schimba asta în Setări, Acces la distanță.",
+      "Un telefon nu poate contacta încă acest Helpovi, pentru că răspunde doar pe propriul computer. Proprietarul poate schimba asta în Setări, Acces la distanță.",
     failed: "Nu s-a putut face codul. Verifică conexiunea și încearcă din nou.",
   },
   devices: {
-    phoneApp: "Aplicația de telefon Novogent",
+    phoneApp: "Aplicația de telefon Helpovi",
     title: "Dispozitive",
     footer: "Un dispozitiv deconectat nu mai are acces la cont până la o nouă conectare.",
     thisDevice: "Acest dispozitiv",
     lastActive: "Ultima activitate: {{time}}",
-    desktop: "Aplicația desktop Novogent",
+    desktop: "Aplicația desktop Helpovi",
     unknown: "Dispozitiv necunoscut",
     signOut: "Deconectează",
     signOutOthers: "Deconectează toate celelalte dispozitive",

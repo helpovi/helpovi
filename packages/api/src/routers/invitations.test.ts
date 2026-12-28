@@ -2,14 +2,14 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createAuth, type Session } from "@novogent/auth";
-import { createInvitation } from "@novogent/auth/invitations";
-import { ALL_PERMISSIONS, NO_PERMISSIONS } from "@novogent/auth/people";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { createAuth, type Session } from "@helpovi/auth";
+import { createInvitation } from "@helpovi/auth/invitations";
+import { ALL_PERMISSIONS, NO_PERMISSIONS } from "@helpovi/auth/people";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import { call, ORPCError } from "@orpc/server";
 
 import type { Context } from "../context";
-import { NOVOGENT_VERSION, OLDEST_APP } from "../version";
+import { HELPOVI_VERSION, OLDEST_APP } from "../version";
 import { appRouter } from "./index";
 
 // The access and invitation procedures with the context the server builds per request: the
@@ -69,7 +69,7 @@ const refusedWith = (code: string) => (error: unknown) =>
 
 test("access.status offers the owner sign-up only until the first account exists", async () => {
   const versions = {
-    version: NOVOGENT_VERSION,
+    version: HELPOVI_VERSION,
     oldestApp: OLDEST_APP,
     permissions: NO_PERMISSIONS,
   };

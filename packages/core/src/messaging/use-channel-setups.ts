@@ -1,10 +1,10 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 import type {
   ChannelSetups,
   TELEGRAM_START_ERRORS,
   WhatsAppLink,
   WhatsAppMode,
-} from "@novogent/api/schemas/messaging";
+} from "@helpovi/api/schemas/messaging";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { effectiveTelegram, effectiveWhatsApp, telegramActive, whatsAppActive } from "./words.ts";

@@ -1,8 +1,8 @@
-import type { PlacedWait } from "@novogent/api/schemas/waits";
-import { useBotOf, useEveryWait, usePlacedWait } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { PlacedWait } from "@helpovi/api/schemas/waits";
+import { useBotOf, useEveryWait, usePlacedWait } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 
-import { Button } from "@novogent/ui/components/button";
+import { Button } from "@helpovi/ui/components/button";
 import { useId } from "react";
 
 import { BotFace } from "@/components/bot-face";

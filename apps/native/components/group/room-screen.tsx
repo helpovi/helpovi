@@ -1,5 +1,5 @@
-import { readFileRef } from "@novogent/api/schemas/file-ref";
-import { groupView } from "@novogent/api/schemas/group-id";
+import { readFileRef } from "@helpovi/api/schemas/file-ref";
+import { groupView } from "@helpovi/api/schemas/group-id";
 import {
   type FileMark,
   groupDraftKey,
@@ -9,7 +9,7 @@ import {
   takeableInRoom,
   toNames,
   withoutMentions,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   type MarksSending,
   useMarkedSend,
@@ -17,8 +17,8 @@ import {
   useApi,
   useReplyNotes,
   useRoom,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";

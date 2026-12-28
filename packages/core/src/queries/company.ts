@@ -1,6 +1,6 @@
-import type { DecisionView } from "@novogent/api/schemas/company";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 

@@ -18,7 +18,7 @@ ROUTES = Path(__file__).resolve().parent.parent / "dashboard" / "claims_routes.p
 class ClaimsRoutesTest(unittest.TestCase):
     def setUp(self):
         self.enterContext(mock.patch.dict(os.environ, {"HERMES_HOME": self.enterContext(tempfile.TemporaryDirectory())}))
-        spec = importlib.util.spec_from_file_location("novogent_plugin_claims", ROUTES)
+        spec = importlib.util.spec_from_file_location("helpovi_plugin_claims", ROUTES)
         routes = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(routes)
         app = FastAPI()

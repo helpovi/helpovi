@@ -22,7 +22,7 @@ export const data: Translated = {
     place: "ያለበት ቦታ",
     file: "{{file}} በ«ፋይሎች» ውስጥ",
     app: "የ{{app}} መተግበሪያ መዝገቦች",
-    outside: "ከNovogent ውጭ",
+    outside: "ከHelpovi ውጭ",
     source: "የሚመጣበት ምንጭ",
     freshAt: "ለመጨረሻ ጊዜ ትክክል የነበረው",
     keeper: "የሚይዘው",

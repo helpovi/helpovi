@@ -86,9 +86,9 @@ export const apps: Translated = {
     preview: "Hoton da kuka ɗauka",
     limit: "Kada naɗin murya ya wuce minti 10.",
     refused:
-      "Wannan na’urar ba ta ba Novogent izini ba. Ku ba da izini a saitunan burauza ko na na’urar, sannan ku sake gwadawa.",
-    missing: "Babu wadda Novogent zai iya amfani da ita a wannan na’urar.",
-    insecure: "Yana aiki ne kawai idan an buɗe Novogent a adireshin https.",
+      "Wannan na’urar ba ta ba Helpovi izini ba. Ku ba da izini a saitunan burauza ko na na’urar, sannan ku sake gwadawa.",
+    missing: "Babu wadda Helpovi zai iya amfani da ita a wannan na’urar.",
+    insecure: "Yana aiki ne kawai idan an buɗe Helpovi a adireshin https.",
     failed: "An kasa farawa. Wataƙila wata manhaja na amfani da ita.",
     retry: "Sake gwadawa",
   },

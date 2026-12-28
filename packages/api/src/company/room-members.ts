@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 
-import type { Actor } from "@novogent/db/audit";
-import { groups, type HermesHub } from "@novogent/hermes";
+import type { Actor } from "@helpovi/db/audit";
+import { groups, type HermesHub } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 
 import type { Access } from "../access/access";

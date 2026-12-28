@@ -1,6 +1,6 @@
-import type { Repair, RoutineWait } from "@novogent/api/schemas/repairs";
-import type { Routine } from "@novogent/api/schemas/routines";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { Repair, RoutineWait } from "@helpovi/api/schemas/repairs";
+import type { Routine } from "@helpovi/api/schemas/routines";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import {

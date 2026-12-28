@@ -1,4 +1,4 @@
-import type { MissingPart } from "@novogent/api/schemas/missing-parts";
+import type { MissingPart } from "@helpovi/api/schemas/missing-parts";
 
 import { connectionName } from "../connections/catalog.ts";
 

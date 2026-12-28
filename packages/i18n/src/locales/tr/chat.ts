@@ -474,7 +474,7 @@ export const chat: Catalog["chat"] = {
   picture: "{{name}} adlı Bot’tan bir resim",
   pictureFailed: "Bu resim gösterilemiyor",
   pictureElsewhere:
-    "{{name}} Novogent’in çalıştığı bilgisayarda duruyor ve burada gösterilemiyor; o bilgisayardaki Novogent uygulamasında görünür.",
+    "{{name}} Helpovi’nin çalıştığı bilgisayarda duruyor ve burada gösterilemiyor; o bilgisayardaki Helpovi uygulamasında görünür.",
   pictureGone: "{{name}} artık bu bilgisayarda yok.",
   replyFile: {
     download: "İndir",
@@ -934,7 +934,7 @@ export const chat: Catalog["chat"] = {
       paused: "Çalışma alanı duraklatılmıştı.",
       budget: "Bot bütçesinin sonuna gelmişti.",
       unreachable: "Bot’a ulaşılamadı.",
-      missed: "Novogent o saatte ve sonraki bir gün boyunca kapalıydı.",
+      missed: "Helpovi o saatte ve sonraki bir gün boyunca kapalıydı.",
       refused: "Sohbet mesajı almadı.",
       unknown: "Mesaj giderken bağlantı koptu. Yeniden göndermeden önce sohbete bak.",
       old: "Bot yeniden çalışıyor ama mesajın üzerinden bir günden fazla geçti.",

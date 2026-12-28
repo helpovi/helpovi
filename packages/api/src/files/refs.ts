@@ -1,11 +1,11 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { posix, win32 } from "node:path";
 
-import { solePerson } from "@novogent/auth/conversations";
-import { FULL_REACH, readReach } from "@novogent/auth/bot-reach";
-import type { Database } from "@novogent/db";
-import { fileVersion, handedFile } from "@novogent/db/schema/file-versions";
-import { BotConnection } from "@novogent/hermes";
+import { solePerson } from "@helpovi/auth/conversations";
+import { FULL_REACH, readReach } from "@helpovi/auth/bot-reach";
+import type { Database } from "@helpovi/db";
+import { fileVersion, handedFile } from "@helpovi/db/schema/file-versions";
+import { BotConnection } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { and, eq, isNotNull, max } from "drizzle-orm";
 
@@ -43,7 +43,7 @@ interface Keyed {
 type SignedFor = "named" | "staged";
 
 const macOf = (source: Keyed, words: string, use: SignedFor) => {
-  const key = createHmac("sha256", workspaceFrameKey(source)).update(`novogent ${use} files`);
+  const key = createHmac("sha256", workspaceFrameKey(source)).update(`helpovi ${use} files`);
   return createHmac("sha256", key.digest()).update(words).digest("base64url").slice(0, 32);
 };
 

@@ -446,7 +446,7 @@ export const chat: Translated = {
   picture: "{{name}} 봇이 보낸 이미지",
   pictureFailed: "이미지를 표시할 수 없어요",
   pictureElsewhere:
-    "{{name}} 파일은 Novogent가 실행되는 컴퓨터에 있어서 여기서는 볼 수 없어요. 그 컴퓨터의 Novogent 앱에서 볼 수 있어요.",
+    "{{name}} 파일은 Helpovi가 실행되는 컴퓨터에 있어서 여기서는 볼 수 없어요. 그 컴퓨터의 Helpovi 앱에서 볼 수 있어요.",
   pictureGone: "{{name}} 파일은 더 이상 이 컴퓨터에 없어요.",
   replyFile: {
     download: "다운로드",
@@ -891,7 +891,7 @@ export const chat: Translated = {
       paused: "워크스페이스가 일시 중지돼 있었어요.",
       budget: "봇이 예산 한도에 도달해 있었어요.",
       unreachable: "봇에 연결할 수 없었어요.",
-      missed: "그 시각과 그 후 하루 동안 Novogent가 꺼져 있었어요.",
+      missed: "그 시각과 그 후 하루 동안 Helpovi가 꺼져 있었어요.",
       refused: "채팅이 메시지를 받지 않았어요.",
       unknown: "전송 중에 연결이 끊겼어요. 다시 보내기 전에 채팅을 확인하세요.",
       old: "봇은 다시 일하지만 메시지가 하루가 넘었어요.",

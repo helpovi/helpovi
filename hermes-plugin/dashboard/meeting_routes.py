@@ -1,4 +1,4 @@
-"""The notes of a video call, for the Novogent server: how the call stands, its words, and the notes.
+"""The notes of a video call, for the Helpovi server: how the call stands, its words, and the notes.
 
 `../meetings.py` runs the call in a process of its own and leaves what it hears in a folder of the Bot's
 profile. These routes read that folder, end the call, and delete the folder once the server has its
@@ -47,7 +47,7 @@ EVENTS = 50
 
 
 def _load(name: str, path: Path):
-    spec = importlib.util.spec_from_file_location(f"novogent_plugin_{name}", path)
+    spec = importlib.util.spec_from_file_location(f"helpovi_plugin_{name}", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -388,7 +388,7 @@ async def write(asked: Write) -> dict:
         if len(_writings) >= JOBS:
             return {"started": False}
         writing = _writings[asked.job] = Writing(asked)
-    threading.Thread(target=_run, args=(writing, asked), name="novogent-meeting", daemon=True).start()
+    threading.Thread(target=_run, args=(writing, asked), name="helpovi-meeting", daemon=True).start()
     return {"started": True}
 
 

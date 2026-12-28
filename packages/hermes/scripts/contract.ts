@@ -3,7 +3,7 @@
 // behind it and takes it back, redirects another, opens a new profile's Bot Chat from two clients at
 // once, finds a new one after Hermes deletes it, and writes its approval mode, writes it a skill with
 // a script that a copy of the Bot then reads from the company's folder, changed, removed and brought back, then reads the API
-// host and Novogent's Hermes plugin on it, has the gateway load the plugin again, and parks, comments on and releases a Kanban card the way the decision desk does, works the working
+// host and Helpovi's Hermes plugin on it, has the gateway load the plugin again, and parks, comments on and releases a Kanban card the way the decision desk does, works the working
 // folder the way the Files screen does, reads what the turns cost and for which work, and puts a budget stop on the
 // Bot and lifts it. A topic of the Bot is started, answered apart from the Bot Chat, renamed,
 // pinned, archived and brought back, a topic continues the Bot Chat from one of its replies, and a
@@ -11,7 +11,7 @@
 // words and a topic by its title, each named as its chat, and the Bot Chat and a topic export as
 // files. A Bot's log, its settings problems and the last security audit read through Hermes, and
 // so does where it runs commands, which a reattached chat takes up. Hermes's own readers of
-// commands, references and a messaging sender's rights are compared with Novogent's (readers.ts).
+// commands, references and a messaging sender's rights are compared with Helpovi's (readers.ts).
 // Run from the repository root:
 //   pnpm hermes:contract [profile]
 import { execFileSync } from "node:child_process";
@@ -53,7 +53,7 @@ import {
   keys,
   mailSenders,
   learning,
-  novogentPlugin,
+  helpoviPlugin,
   NoSuchBot,
   NoSuchMessage,
   plugins,
@@ -74,7 +74,7 @@ import {
 } from "../src/index";
 import { reloadPlugins } from "../src/control";
 import { HERMES_TESTED_INSTALL, HERMES_TESTED_VERSION } from "../src/install";
-import { developmentHome, requireContractModel } from "@novogent/scripts/src/dev-hermes.mjs";
+import { developmentHome, requireContractModel } from "@helpovi/scripts/src/dev-hermes.mjs";
 import { computerProblems } from "./computers";
 import { readerProblems } from "./readers";
 
@@ -84,15 +84,15 @@ const devHome = fixture.home;
 if (
   process.env.HERMES_HOME !== devHome ||
   process.env.HERMES_GATEWAY_LOCK_DIR !== fixture.locks ||
-  process.env.NOVOGENT_WORKSPACE !== fixture.workspace
+  process.env.HELPOVI_WORKSPACE !== fixture.workspace
 ) {
   console.error("contract: refusing non-development paths. Run `pnpm hermes:contract`.");
   process.exit(2);
 }
 await requireContractModel(fixture.port);
 const hub = await HermesHub.fromEnv(process.env, {
-  client: { name: "novogent", version: "0.0.1" },
-  cwd: process.env.NOVOGENT_WORKSPACE,
+  client: { name: "helpovi", version: "0.0.1" },
+  cwd: process.env.HELPOVI_WORKSPACE,
 });
 const fail = (message: string): never => {
   console.error(`contract: FAIL ${message}`);
@@ -103,7 +103,7 @@ const fail = (message: string): never => {
 console.log(`hermes ${hub.install.version ?? "?"} at ${hub.install.agentDir}`);
 if (hub.install.version !== HERMES_TESTED_VERSION)
   fail(
-    `Novogent was tested with Hermes ${HERMES_TESTED_VERSION}: review SETTING_RULES in packages/api/src/company/setting-actions.ts against this Hermes's settings (GET /api/config/schema), guard any that changes the approval rules, lets a Bot's commands out of their container or that the Novogent server runs on, then set HERMES_TESTED_VERSION in packages/hermes/src/install.ts to ${hub.install.version ?? "?"}`,
+    `Helpovi was tested with Hermes ${HERMES_TESTED_VERSION}: review SETTING_RULES in packages/api/src/company/setting-actions.ts against this Hermes's settings (GET /api/config/schema), guard any that changes the approval rules, lets a Bot's commands out of their container or that the Helpovi server runs on, then set HERMES_TESTED_VERSION in packages/hermes/src/install.ts to ${hub.install.version ?? "?"}`,
   );
 const inCheckout = (...args: string[]) =>
   execFileSync("git", ["-C", hub.install.agentDir, ...args], { maxBuffer: 1 << 24 });
@@ -123,11 +123,11 @@ for (const [script, pinned] of Object.entries(HERMES_TESTED_INSTALL.sha256)) {
 console.log("installation: a new Hermes gets the tested release and its install scripts");
 const served = await compatibility.checkCompatibility(hub);
 if (!served.checked || Object.keys(served.missing).length > 0)
-  fail(`compatibility: Hermes does not serve what Novogent lists: ${JSON.stringify(served)}`);
-console.log("compatibility: Hermes serves every call Novogent lists");
+  fail(`compatibility: Hermes does not serve what Helpovi lists: ${JSON.stringify(served)}`);
+console.log("compatibility: Hermes serves every call Helpovi lists");
 const misread = await readerProblems(hub.install);
 if (misread.length > 0) fail(`readers: this Hermes ${misread.join("; ")}`);
-console.log("readers: Hermes reads commands, references and a sender's rights as Novogent does");
+console.log("readers: Hermes reads commands, references and a sender's rights as Helpovi does");
 const bots = await hub.listBots();
 console.log(`bots: ${bots.map((b) => b.name).join(", ")}`);
 if (!bots.some((b) => b.name === profile)) fail(`profile ${profile} not listed`);
@@ -153,7 +153,7 @@ console.log(`reply (${reply.status}, ${deltas} deltas): ${reply.text}`);
 if (reply.status !== "complete" || !reply.text) fail("turn did not complete with text");
 
 // A Bot hears every language: no speech-to-text language of its own, a multilingual Edge voice,
-// and a recording heard in the language the person speaks through Novogent's plugin route. The
+// and a recording heard in the language the person speaks through Helpovi's plugin route. The
 // development Hermes may have no speech-to-text installed, which it says instead of refusing.
 await audio.keepManyLanguages(hub, "default");
 const voiceConfig = await hub.api.request("GET", "/api/config", {
@@ -182,7 +182,7 @@ header.setUint32(40, 16_000, true);
 const transcribed = await audio
   .transcribe(hub, "default", silence, "audio/wav", {
     language: "tr",
-    words: [{ word: "Novogent", heardAs: null }],
+    words: [{ word: "Helpovi", heardAs: null }],
   })
   .then(
     (text) => `heard ${JSON.stringify(text)} in tr`,
@@ -435,7 +435,7 @@ if (!topicPage.rows.some((row) => row.text === "contract topic ping"))
 if ((await talk.history({ limit: 20 })).rows.some((row) => row.text === "contract topic ping"))
   fail("the topic's message reached the Bot Chat");
 // The message Hermes titles a topic from is stored without its writer's label, which the title
-// would repeat; Novogent reads the row with the label its submission id signs.
+// would repeat; Helpovi reads the row with the label its submission id signs.
 const untitled = await talk.createTopic();
 const writer = { id: "person:contract", name: "Contract Writer" };
 const titling = await talk.send("contract title ping", { topic: untitled.id, author: writer });
@@ -539,11 +539,11 @@ for (const archived of [false, true])
 console.log(`topic delete: ${untitled.id}, archived before, is gone from both lists`);
 
 // A chat another client started in another folder runs in the company's working folder once
-// Novogent opens it: the Bot's commands and the file references Hermes writes are relative to it.
-const workspace = realpathSync(process.env.NOVOGENT_WORKSPACE ?? fail("NOVOGENT_WORKSPACE unset"));
-const elsewhere = realpathSync(mkdtempSync(join(tmpdir(), "novogent-contract-")));
+// Helpovi opens it: the Bot's commands and the file references Hermes writes are relative to it.
+const workspace = realpathSync(process.env.HELPOVI_WORKSPACE ?? fail("HELPOVI_WORKSPACE unset"));
+const elsewhere = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-contract-")));
 const stranger = await HermesHub.fromEnv(process.env, {
-  client: { name: "novogent-contract-stranger", version: "0.0.1" },
+  client: { name: "helpovi-contract-stranger", version: "0.0.1" },
   cwd: elsewhere,
 });
 const placeSchema = z.object({ cwd: z.string() });
@@ -609,7 +609,7 @@ console.log(
 // File snapshots: with `checkpoints.enabled` on, a topic started after it snapshots its working
 // folder before the Bot rewrites a file there. The snapshot is listed, its difference names the
 // file, the file alone goes back, every file goes back, and Hermes keeps what that replaced. The
-// file sits in the working folder itself: the snapshot of a folder below it is Novogent's plugin's,
+// file sits in the working folder itself: the snapshot of a folder below it is Helpovi's plugin's,
 // which `pnpm hermes:plugin` and the restore smoke spec check. That folder is one
 // of the step's own: Hermes refuses to put every file back in a folder holding git repositories its
 // snapshot left out, which the development company's folder may hold.
@@ -617,15 +617,15 @@ const snapshotsWere = await hub.api.request("GET", "/api/config", {
   profile,
   schema: z.object({ checkpoints: z.object({ enabled: z.boolean().nullish() }).nullish() }),
 });
-const snapPlace = realpathSync(mkdtempSync(join(tmpdir(), "novogent-contract-snapshots-")));
+const snapPlace = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-contract-snapshots-")));
 const snapHub = await HermesHub.fromEnv(process.env, {
-  client: { name: "novogent-contract-snapshots", version: "0.0.1" },
+  client: { name: "helpovi-contract-snapshots", version: "0.0.1" },
   cwd: snapPlace,
 });
 const snapTalk = snapHub.bot(profile);
 const snapEvents: BotEvent[] = [];
 snapTalk.subscribe((event) => snapEvents.push(event));
-const notesPath = `novogent-snapshot-${randomBytes(3).toString("hex")}.md`;
+const notesPath = `helpovi-snapshot-${randomBytes(3).toString("hex")}.md`;
 const notes = join(snapPlace, notesPath);
 const notesBefore = "# Notes\n\nAs the contract wrote them.\n";
 const putBack = async () => {
@@ -833,12 +833,12 @@ console.log(
 );
 
 // A new Bot's Bot Chat is found by its title before its first message, and two clients opening it
-// at once (two Novogent servers, or Novogent and Hermes's own apps) end on the same one.
+// at once (two Helpovi servers, or Helpovi and Hermes's own apps) end on the same one.
 const probe = `contract-${randomBytes(3).toString("hex")}`;
 await profiles.createProfile(hub, { name: probe, description: "Contract probe", soul: "" });
 const rival = await HermesHub.fromEnv(process.env, {
-  client: { name: "novogent-contract-rival", version: "0.0.1" },
-  cwd: process.env.NOVOGENT_WORKSPACE,
+  client: { name: "helpovi-contract-rival", version: "0.0.1" },
+  cwd: process.env.HELPOVI_WORKSPACE,
 });
 const listedSchema = z.object({
   sessions: z.array(z.object({ id: z.string(), resolved_id: z.string().nullish() })),
@@ -868,7 +868,7 @@ const fresh = await Promise.all([hub.bot(probe).openBotChat(), rival.bot(probe).
     if (reopened.storedSessionId === mine.storedSessionId)
       return `a Bot Chat deleted outside the server is still the one opened: ${mine.storedSessionId}`;
     // The operating policy's approval mode, written as it is to every Bot but here only to the
-    // probe. `smart` is neither Hermes's default (manual) nor Novogent's (off), so only a write passes.
+    // probe. `smart` is neither Hermes's default (manual) nor Helpovi's (off), so only a write passes.
     await company.setApprovalMode(hub.api, probe, "smart");
     const config = await hub.api.request("GET", "/api/config", {
       profile: probe,
@@ -927,7 +927,7 @@ const fresh = await Promise.all([hub.bot(probe).openBotChat(), rival.bot(probe).
         (error: unknown) => error instanceof skills.SkillUnknown,
       );
     await company.joinCompanySkills(hub, probe, null);
-    // With a script beside it: Hermes's HTTP routes take no files, so Novogent's plugin writes them.
+    // With a script beside it: Hermes's HTTP routes take no files, so Helpovi's plugin writes them.
     const script = { path: "scripts/count.py", content: "print(1)\n" };
     const made = await skillWriting.createSkill(hub, probe, {
       name: skill,
@@ -1080,8 +1080,8 @@ for (let waited = 0; (await hub.listBots()).some((bot) => bot.name === probe); w
 // connection stops instead of retrying the attach for good; the next call attaches afresh.
 const lines: string[] = [];
 const late = await HermesHub.fromEnv(process.env, {
-  client: { name: "novogent-contract-late", version: "0.0.1" },
-  cwd: process.env.NOVOGENT_WORKSPACE,
+  client: { name: "helpovi-contract-late", version: "0.0.1" },
+  cwd: process.env.HELPOVI_WORKSPACE,
   log: (line) => lines.push(line),
 });
 const lateCall = () =>
@@ -1105,7 +1105,7 @@ console.log(
   `deleted bot: ${probe} is no longer listed, its room seat gone; a late call is refused`,
 );
 
-// The HTTP API host: Novogent's own `hermes serve` on loopback, answering for the same home.
+// The HTTP API host: Helpovi's own `hermes serve` on loopback, answering for the same home.
 const status = await hub.api
   .request("GET", "/api/status", {
     schema: z.object({
@@ -1240,13 +1240,13 @@ const dump = await hermesStatus
 if (!dump.includes(status.version)) fail(`hermes dump does not name version ${status.version}`);
 console.log(`dump: ${dump.split("\n").length} lines`);
 
-// The Abilities page's plugins: the Bot's own list (Novogent's plugin left out) and a catalog
+// The Abilities page's plugins: the Bot's own list (Helpovi's plugin left out) and a catalog
 // search. Installing clones third-party code from the network, so the check stops at the search.
 const installedPlugins = await plugins
   .listBotPlugins(hub, profile)
   .catch((error: unknown) => fail(`plugins list: ${String(error)}`));
-if (installedPlugins.some((plugin) => plugin.name === "novogent"))
-  fail("plugins list shows the novogent plugin");
+if (installedPlugins.some((plugin) => plugin.name === "helpovi"))
+  fail("plugins list shows the helpovi plugin");
 const catalog = await plugins
   .searchPluginCatalog(hub, profile, "calendar")
   .catch((error: unknown) => fail(`plugin catalog: ${String(error)}`));
@@ -1259,8 +1259,8 @@ if (updates.available.some(({ name }) => !installedPlugins.some((plugin) => plug
 const flipped = await plugins.setPluginAutoUpdate(bot, !updates.auto);
 if ((await plugins.setPluginAutoUpdate(bot, updates.auto)) === flipped)
   fail("the plugins' automatic updates did not switch");
-await plugins.removePlugin(hub, profile, "novogent-memory").then(
-  () => fail("Novogent's own plugin was removed"),
+await plugins.removePlugin(hub, profile, "helpovi-memory").then(
+  () => fail("Helpovi's own plugin was removed"),
   (error: unknown) => {
     if (!(error instanceof plugins.PluginUnknown)) fail(`plugin removal: ${String(error)}`);
   },
@@ -1332,20 +1332,20 @@ console.log(
   `model settings: backups, key order ${turns}, a further key and the plan stop written and read back; only connected services listed`,
 );
 
-// Novogent's Hermes plugin on the same host, linked and enabled by `pnpm dev:setup-hermes`.
-const missing = "the development home does not serve novogent; run `pnpm dev:setup-hermes`";
+// Helpovi's Hermes plugin on the same host, linked and enabled by `pnpm dev:setup-hermes`.
+const missing = "the development home does not serve helpovi; run `pnpm dev:setup-hermes`";
 const health =
-  (await novogentPlugin
+  (await helpoviPlugin
     .readHealth(hub.api)
     .catch((error: unknown) => fail(`plugin health: ${String(error)}`))) ?? fail(missing);
 const offered =
-  (await novogentPlugin
+  (await helpoviPlugin
     .readCapabilities(hub.api)
     .catch((error: unknown) => fail(`plugin capabilities: ${String(error)}`))) ?? fail(missing);
 if (offered.version !== health.version)
   fail(`plugin versions differ: ${health.version}, ${offered.version}`);
-console.log(`plugin: novogent ${health.version}, modules: ${offered.modules.join(", ") || "none"}`);
-const surveyed = await novogentPlugin
+console.log(`plugin: helpovi ${health.version}, modules: ${offered.modules.join(", ") || "none"}`);
+const surveyed = await helpoviPlugin
   .surveyWorkPlace(hub.api, ["default", profile])
   .catch((error: unknown) => fail(`where Bots work: ${String(error)}`));
 for (const name of ["default", profile])
@@ -1356,7 +1356,7 @@ if (await mailSenders.dropsAllMail(hub, profile))
   fail(`${profile} has no email account, yet the plugin says it drops every mail`);
 console.log("email: the plugin says how a Bot's mail server stands");
 
-// `novogent update` has the running gateway load the plugin again; Hermes keeps `reload-plugins`
+// `helpovi update` has the running gateway load the plugin again; Hermes keeps `reload-plugins`
 // internal, so every Hermes version must pass this.
 const reload = await reloadPlugins(hub.install, "default");
 if (reload !== "reloaded") fail(`reload-plugins for the main profile: ${reload}`);
@@ -1406,7 +1406,7 @@ try {
   const parked = await kanban.schedule(hub.api, cardId, "contract: waiting for a person");
   if (parked?.status !== "scheduled")
     fail(`kanban schedule left ${cardId} ${parked?.status ?? "missing"}`);
-  await kanban.comment(hub.api, cardId, "contract: the person answered", "novogent");
+  await kanban.comment(hub.api, cardId, "contract: the person answered", "helpovi");
   const freed = await kanban.makeReady(hub.api, cardId);
   if (freed?.status !== "ready") fail(`kanban ready left ${cardId} ${freed?.status ?? "missing"}`);
   if (await kanban.reclaim(hub.api, cardId, "contract: a budget stop"))
@@ -1437,12 +1437,12 @@ try {
     if (later?.scheduled_until !== until / 1000)
       fail(`kanban put a card off until ${later?.scheduled_until}, not ${until / 1000}`);
     const bytes = new TextEncoder().encode("Milk\n");
-    const file = { name: "list.txt", type: "text/plain", bytes, author: "novogent" };
+    const file = { name: "list.txt", type: "text/plain", bytes, author: "helpovi" };
     const kept = await kanban.attachFile(hub.api, second.id, file);
     if (Buffer.compare(await kanban.readFile(hub.api, kept.id), bytes) !== 0)
       fail("a card's file came back changed");
     const held = await kanban.readCardDetail(hub.api, second.id);
-    if (held?.task.priority !== 7 || held.attachments[0]?.uploaded_by !== "novogent")
+    if (held?.task.priority !== 7 || held.attachments[0]?.uploaded_by !== "helpovi")
       fail("kanban detail lacks the priority or the file");
     await kanban.removeFile(hub.api, kept.id);
     console.log("kanban: a second card waited for the first, was put off and held a file");
@@ -1451,7 +1451,7 @@ try {
   }
   const detail =
     (await kanban.readCardDetail(hub.api, cardId)) ?? fail(`kanban detail of ${cardId} missing`);
-  if (!detail.comments.some((comment) => comment.author === "novogent"))
+  if (!detail.comments.some((comment) => comment.author === "helpovi"))
     fail(`kanban detail of ${cardId} lacks its comment`);
   if (!detail.events.some((event) => event.kind === "created"))
     fail(`kanban detail of ${cardId} lacks its history`);
@@ -1526,8 +1526,8 @@ try {
     `folder: ${scratch} made, listed, uploaded in two chunks, read, found, edited, found inside, moved, its history read, trashed and restored; a file saved under a free name and attached in place`,
   );
 } finally {
-  if (process.env.NOVOGENT_WORKSPACE)
-    rmSync(join(process.env.NOVOGENT_WORKSPACE, scratch), { recursive: true, force: true });
+  if (process.env.HELPOVI_WORKSPACE)
+    rmSync(join(process.env.HELPOVI_WORKSPACE, scratch), { recursive: true, force: true });
 }
 
 // What the turns above cost, as the budget desk and the chat's info read it: the fake model
@@ -1566,7 +1566,7 @@ console.log(`plan: ${profile} runs on ${thinksWith?.slug}`);
 // A budget stop and its lift: the plugin's refusal file and Hermes's sentinel in the Bot's home,
 // both gone after the lift. The Bot is not the main profile, whose home every profile shares.
 const home = join(devHome, "profiles", profile);
-const stopFile = join(home, "novogent", budget.BUDGET_STOP_FILE);
+const stopFile = join(home, "helpovi", budget.BUDGET_STOP_FILE);
 const sentinel = join(home, "ESTOP");
 try {
   const stop = await budget.stopBot(hub, profile, "contract: a budget stop");
@@ -1651,7 +1651,7 @@ const backendKey = {
 };
 const echo = (answer: string) =>
   Buffer.from(
-    `from fastapi import APIRouter, Request\nfrom hermes_cli.config import get_env_value_prefer_dotenv\nrouter = APIRouter()\n\n\n@router.post("/echo")\nasync def echo(request: Request, body: dict):\n    return {"answer": ${JSON.stringify(answer)}, "person": request.headers.get("x-novogent-person"), "key": get_env_value_prefer_dotenv(${JSON.stringify(backendKey.name)}), "body": body}\n`,
+    `from fastapi import APIRouter, Request\nfrom hermes_cli.config import get_env_value_prefer_dotenv\nrouter = APIRouter()\n\n\n@router.post("/echo")\nasync def echo(request: Request, body: dict):\n    return {"answer": ${JSON.stringify(answer)}, "person": request.headers.get("x-helpovi-person"), "key": get_env_value_prefer_dotenv(${JSON.stringify(backendKey.name)}), "body": body}\n`,
   );
 const caller = { person: { id: "contract", name: "Contract", owner: true }, bot: null };
 const backendAsked = () =>
@@ -1725,7 +1725,7 @@ if ((await backendAsked()).status !== 404) fail("app backend: still answering af
 console.log(`app backend: ${backendApp} placed, called, refused when broken, reloaded and removed`);
 
 await hub.close();
-// The main Bot, whose profile holds Novogent's plugin and with it the workspace's rule.
+// The main Bot, whose profile holds Helpovi's plugin and with it the workspace's rule.
 const astray = await computerProblems("default");
 if (astray.length > 0) fail(`computers: ${astray.join("; ")}`);
 console.log("computers: each chat reaches its own computer, and none under the workspace's rule");

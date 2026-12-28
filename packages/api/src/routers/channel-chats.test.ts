@@ -4,11 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, afterEach, beforeEach, test } from "node:test";
 
-import type { Session } from "@novogent/auth";
-import { channelReader } from "@novogent/db/schema/access";
-import { messagingAccount } from "@novogent/db/schema/messaging";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import type { Session } from "@helpovi/auth";
+import { channelReader } from "@helpovi/db/schema/access";
+import { messagingAccount } from "@helpovi/db/schema/messaging";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 
 import { testPerson } from "../access/access.fixtures";
@@ -33,9 +33,9 @@ const server = createServer((request, response) => {
   request.on("end", () => {
     const { session } = body ? JSON.parse(body) : {};
     const answers = {
-      "/api/plugins/novogent/channels/chats": { chats, next: null },
-      "/api/plugins/novogent/channels/chat": { chat: chats.find((chat) => chat.id === session) ?? null },
-      "/api/plugins/novogent/channels/words": {
+      "/api/plugins/helpovi/channels/chats": { chats, next: null },
+      "/api/plugins/helpovi/channels/chat": { chat: chats.find((chat) => chat.id === session) ?? null },
+      "/api/plugins/helpovi/channels/words": {
         found: chats.map((chat) => ({ chat, role: "user", snippet: ">>>secret<<< of " + chat.id, at: 10 })),
       },
     };
@@ -63,7 +63,7 @@ const stored = (id: string, account: string) => ({
   recent: [{ role: "user", text: `secret of ${id}`, at: 20, kind: null }],
 });
 
-const dir = mkdtempSync(join(tmpdir(), "novogent-channel-chats-"));
+const dir = mkdtempSync(join(tmpdir(), "helpovi-channel-chats-"));
 const bin = join(dir, "hermes.mjs");
 writeFileSync(bin, FAKE_HERMES);
 chmodSync(bin, 0o755);

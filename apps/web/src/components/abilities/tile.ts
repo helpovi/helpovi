@@ -1,5 +1,5 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { useAbilitiesNote } from "@novogent/core/queries";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { useAbilitiesNote } from "@helpovi/core/queries";
 
 import type { BotTileView } from "@/components/bot-page/tiles";
 

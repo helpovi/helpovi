@@ -1,8 +1,8 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { SpeechLanguage } from "@novogent/api/schemas/appearance";
-import type { RingingCall, SettleCallInput } from "@novogent/api/schemas/calls";
-import type { LiveEngine } from "@novogent/api/schemas/voice";
-import { useTranslation } from "@novogent/i18n";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { SpeechLanguage } from "@helpovi/api/schemas/appearance";
+import type { RingingCall, SettleCallInput } from "@helpovi/api/schemas/calls";
+import type { LiveEngine } from "@helpovi/api/schemas/voice";
+import { useTranslation } from "@helpovi/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 

@@ -12,13 +12,13 @@ export const settings: Translated = {
     start: "Deisigh an ceangal",
     running: "Á dheisiú…",
     reason: "Teachtaireacht ó Hermes",
-    done: "Deisithe. Tá Novogent ceangailte le Hermes arís.",
-    restarting: "Deisithe. Tá Novogent ag atosú chun é a úsáid…",
-    notDone: "Níl Hermes ag freagairt Novogent fós. Tá an chúis sna céimeanna deireanacha thuas.",
+    done: "Deisithe. Tá Helpovi ceangailte le Hermes arís.",
+    restarting: "Deisithe. Tá Helpovi ag atosú chun é a úsáid…",
+    notDone: "Níl Hermes ag freagairt Helpovi fós. Tá an chúis sna céimeanna deireanacha thuas.",
     failed: "Stop an deisiú sular críochnaíodh é. Bain triail eile as.",
-    notInstalled: "Níl an freastalaí seo ag rith ó shuiteáil ar féidir le Novogent í a dheisiú.",
+    notInstalled: "Níl an freastalaí seo ag rith ó shuiteáil ar féidir le Helpovi í a dheisiú.",
   },
-  readOnly: "Ní féidir ach leis an duine a shuiteáil Novogent é seo a athrú.",
+  readOnly: "Ní féidir ach leis an duine a shuiteáil Helpovi é seo a athrú.",
   mainBot: {
     fallback: "An príomh-Bhot",
   },
@@ -141,7 +141,7 @@ export const settings: Translated = {
     change: "Athraigh",
     remove: "Bain",
     unreadable:
-      "Ní féidir le Novogent an comhad sin a léamh mar phictiúr. Roghnaigh PNG, JPEG, WebP nó SVG.",
+      "Ní féidir le Helpovi an comhad sin a léamh mar phictiúr. Roghnaigh PNG, JPEG, WebP nó SVG.",
   },
   profile: {
     title: "Próifíl",
@@ -173,27 +173,27 @@ export const settings: Translated = {
   backups: {
     title: "Cúltacaí",
     intro:
-      "De réir an sceidil a shocraíonn tú, déanann Novogent cúltaca de thaifid, de chuntais, d’fhillteán oibre agus de chuimhne an spáis oibre. Déanann sé cúltaca freisin de na Botanna, na comhráite agus na gnáthaimh ar gach ríomhaire ceangailte.",
+      "De réir an sceidil a shocraíonn tú, déanann Helpovi cúltaca de thaifid, de chuntais, d’fhillteán oibre agus de chuimhne an spáis oibre. Déanann sé cúltaca freisin de na Botanna, na comhráite agus na gnáthaimh ar gach ríomhaire ceangailte.",
     unavailable:
-      "Tá an freastalaí seo ag rith gan fillteán suiteála, mar sin ní dhéanann sé cúltacaí. Stop Novogent agus cóipeáil fillteán na sonraí tú féin.",
+      "Tá an freastalaí seo ag rith gan fillteán suiteála, mar sin ní dhéanann sé cúltacaí. Stop Helpovi agus cóipeáil fillteán na sonraí tú féin.",
     unavailableRestore:
-      "Chun filleadh ar staid níos luaithe, stop Novogent, cuir fillteán na sonraí ar ais ó do chóip féin, agus tosaigh arís é.",
+      "Chun filleadh ar staid níos luaithe, stop Helpovi, cuir fillteán na sonraí ar ais ó do chóip féin, agus tosaigh arís é.",
     off: {
       title: "Déan cúltaca den spás oibre de réir sceidil",
-      body: "Criptítear gach cúltaca le heochair athshlánaithe nach bhfuil ag aon duine ach tusa. Gan an eochair, ní féidir le haon duine cúltaca a oscailt, Novogent san áireamh.",
+      body: "Criptítear gach cúltaca le heochair athshlánaithe nach bhfuil ag aon duine ach tusa. Gan an eochair, ní féidir le haon duine cúltaca a oscailt, Helpovi san áireamh.",
       start: "Cuir cúltacaí ar siúl",
     },
     key: {
       title: "D’eochair athshlánaithe",
-      body: "Coinnigh i mbainisteoir pasfhocal í, nó priontáil í agus cuir in áit shábháilte í. Osclaíonn sí gach cúltaca a dhéanfar as seo amach. Ní choinníonn Novogent í agus ní féidir leis í a thaispeáint arís.",
+      body: "Coinnigh i mbainisteoir pasfhocal í, nó priontáil í agus cuir in áit shábháilte í. Osclaíonn sí gach cúltaca a dhéanfar as seo amach. Ní choinníonn Helpovi í agus ní féidir leis í a thaispeáint arís.",
       replacing:
         "Ní osclóidh ach an tseaneochair na cúltacaí a rinneadh roimhe seo. Coinnigh í go dtí go mbeidh siad imithe.",
       copy: "Cóipeáil",
       copied: "Cóipeáilte",
       save: "Sábháil mar chomhad",
-      fileName: "novogent-eochair-athshlanaithe.txt",
+      fileName: "helpovi-eochair-athshlanaithe.txt",
       fileText:
-        "# Eochair athshlánaithe Novogent\n# Osclaíonn sí na cúltacaí a rinneadh léi: novogent restore --key-file <an comhad seo>, nó age -d -i <an comhad seo>.\n{{key}}\n",
+        "# Eochair athshlánaithe Helpovi\n# Osclaíonn sí na cúltacaí a rinneadh léi: helpovi restore --key-file <an comhad seo>, nó age -d -i <an comhad seo>.\n{{key}}\n",
       saved: "Shábháil mé an eochair athshlánaithe",
       turnOn: "Cuir cúltacaí ar siúl",
       useNew: "Úsáid an eochair nua",
@@ -211,7 +211,7 @@ export const settings: Translated = {
     },
     steps: {
       hermes: "Cúltaca de na Botanna á dhéanamh",
-      database: "Cúltaca de thaifid Novogent á dhéanamh",
+      database: "Cúltaca de thaifid Helpovi á dhéanamh",
       memory: "Cúltaca den chuimhne á dhéanamh",
       archive: "An cúltaca á chriptiú",
       folder: "Á chóipeáil go dtí an fillteán",
@@ -225,7 +225,7 @@ export const settings: Translated = {
         "Bhí Botanna ag obair fad a bhí an cúltaca á dhéanamh, mar sin níor coinníodh aon chúltaca. Bain triail eile as nuair a bheidh siad críochnaithe.",
       hermes:
         "Níorbh fhéidir le Hermes cúltaca de féin a dhéanamh. Féach an bhfuil sé ag rith agus bain triail eile as.",
-      database: "Níorbh fhéidir taifid Novogent a léamh.",
+      database: "Níorbh fhéidir taifid Helpovi a léamh.",
       archive:
         "Níorbh fhéidir an cúltaca a scríobh. Seiceáil an spás saor ar dhiosca an fhreastalaí.",
     },
@@ -236,16 +236,16 @@ export const settings: Translated = {
     missingHermesFiles:
       "D’fhág Hermes cúpla comhad as an gcúltaca deireanach. Tá an chuid eile ann.",
     missingMemoryElsewhere:
-      "Ritheann an chuimhne mar sheirbhís ar leith nach féidir le Novogent cúltaca a dhéanamh di anseo, mar sin níl a bunachar sonraí sa chúltaca. Déan cúltaca di san áit a bhfuil sí ag rith. Fágann athchóiriú mar atá sí í.",
+      "Ritheann an chuimhne mar sheirbhís ar leith nach féidir le Helpovi cúltaca a dhéanamh di anseo, mar sin níl a bunachar sonraí sa chúltaca. Déan cúltaca di san áit a bhfuil sí ag rith. Fágann athchóiriú mar atá sí í.",
     sameVolume:
-      "Tá Novogent ag rith i gcoimeádán, agus tá na cúltacaí seo san imleabhar céanna leis an spás oibre. Má chailltear an t-imleabhar sin, cailltear iad freisin. Socraigh “Cóipeáil go stóras S3” thíos, nó íoslódáil cúltaca agus coinnigh in áit eile é.",
+      "Tá Helpovi ag rith i gcoimeádán, agus tá na cúltacaí seo san imleabhar céanna leis an spás oibre. Má chailltear an t-imleabhar sin, cailltear iad freisin. Socraigh “Cóipeáil go stóras S3” thíos, nó íoslódáil cúltaca agus coinnigh in áit eile é.",
     leftOut: {
       title: "Ní bhíonn siad seo i gcúltaca",
       signIns:
         "Na suíomhanna a bhfuil Botanna logáilte isteach orthu ina mbrabhsálaí. Tar éis athchóirithe, logáil isteach arís iad.",
       downloads:
         "An méid is féidir le huirlisí na mBotanna a íoslódáil arís, mar shampla samhlacha logánta, ríomhchláir agus taisceadáin. Tógann an chéad úsáid tar éis athchóirithe níos mó ama.",
-      memory: "Bunachar sonraí seirbhíse cuimhne nach ritheann Novogent féin.",
+      memory: "Bunachar sonraí seirbhíse cuimhne nach ritheann Helpovi féin.",
     },
     folderFailed: "Níorbh fhéidir an cúltaca deireanach a chóipeáil go dtí an fillteán.",
     s3Failed: "Níorbh fhéidir an cúltaca deireanach a uaslódáil go dtí an stóras.",
@@ -299,12 +299,12 @@ export const settings: Translated = {
       footer:
         "Fillteán ar ríomhaire an fhreastalaí, mar shampla ar dhiosca eile, nó fillteán a uaslódálann aip sioncronaithe. Cóipeáiltear gach cúltaca ansin freisin.",
       label: "Fillteán",
-      hint: "Cosán iomlán fillteáin atá ann cheana, mar shampla /mnt/backup/novogent",
+      hint: "Cosán iomlán fillteáin atá ann cheana, mar shampla /mnt/backup/helpovi",
       none: "Gan fillteán",
       save: "Sábháil",
       remove: "Stop an chóipeáil",
       unwritable:
-        "Ní féidir le Novogent scríobh san fhillteán seo. Féach an bhfuil sé ann agus an bhfuil cead ag an bhfreastalaí scríobh ann.",
+        "Ní féidir le Helpovi scríobh san fhillteán seo. Féach an bhfuil sé ann agus an bhfuil cead ag an bhfreastalaí scríobh ann.",
     },
     s3: {
       title: "Cóipeáil go stóras S3",
@@ -317,7 +317,7 @@ export const settings: Translated = {
       regionHint: "auto do Cloudflare R2",
       bucket: "Bucket",
       prefix: "Fillteán sa bucket",
-      prefixHint: "Roghnach. Críochnaíonn sé le /, mar shampla novogent/",
+      prefixHint: "Roghnach. Críochnaíonn sé le /, mar shampla helpovi/",
       accessKeyId: "ID na heochrach rochtana",
       secretAccessKey: "Eochair rochtana rúnda",
       secretKept: "Fág folamh é chun an ceann sábháilte a choinneáil",
@@ -337,16 +337,16 @@ export const settings: Translated = {
     restore: {
       title: "Athchóiriú",
       footer:
-        "Déanann Novogent cúltaca den fhreastalaí seo ar dtús ionas gur féidir an t-athchóiriú a chur ar ceal. Cuireann an t-athchóiriú sonraí an chúltaca in áit shonraí an spáis oibre agus logálann sé gach duine amach. Má baineadh Bot de dhuine tar éis an chúltaca, ní thabharfar ar ais é. Ar ríomhaire nua, is ag úinéirí amháin a bhíonn a gcuid Botanna ar dtús. Le “Cuir ar ceal” faoi “Athruithe le déanaí ar an gcairt” ar an leathanach Cairt na foirne, faigheann gach duine a gcuid féin ar ais in éineacht.",
+        "Déanann Helpovi cúltaca den fhreastalaí seo ar dtús ionas gur féidir an t-athchóiriú a chur ar ceal. Cuireann an t-athchóiriú sonraí an chúltaca in áit shonraí an spáis oibre agus logálann sé gach duine amach. Má baineadh Bot de dhuine tar éis an chúltaca, ní thabharfar ar ais é. Ar ríomhaire nua, is ag úinéirí amháin a bhíonn a gcuid Botanna ar dtús. Le “Cuir ar ceal” faoi “Athruithe le déanaí ar an gcairt” ar an leathanach Cairt na foirne, faigheann gach duine a gcuid féin ar ais in éineacht.",
       pairing:
-        "Oscail aip deisce Novogent ar gach ríomhaire péireáilte. Úsáid cartlann an ríomhaire sin féin ón gcúltaca athchóirithe agus cód péireála nua ón spás oibre.",
+        "Oscail aip deisce Helpovi ar gach ríomhaire péireáilte. Úsáid cartlann an ríomhaire sin féin ón gcúltaca athchóirithe agus cód péireála nua ón spás oibre.",
       start: "Athchóirigh cúltaca",
       startHint: "Ón bhfreastalaí, ón bhfillteán, ón stóras nó ó chomhad ar an ngléas seo",
       container:
-        "Tá Novogent ag rith i gcoimeádán anseo. Stopann athchóiriú an coimeádán agus cuireann sé an cúltaca ina áit nuair a thosaíonn sé arís. Tosaíonn Docker agus Coolify uathu féin é, mura bhfuil a pholasaí atosaithe múchta. Sa chás sin, tosaigh tú féin é.",
+        "Tá Helpovi ag rith i gcoimeádán anseo. Stopann athchóiriú an coimeádán agus cuireann sé an cúltaca ina áit nuair a thosaíonn sé arís. Tosaíonn Docker agus Coolify uathu féin é, mura bhfuil a pholasaí atosaithe múchta. Sa chás sin, tosaigh tú féin é.",
       noService: {
         title: "Ní féidir leis an bhfreastalaí seo é féin a atosú",
-        body: "Stopann Novogent chun cúltaca a chur ina áit, agus níl aon seirbhís anseo a thosódh arís é. Rith novogent restore le comhad an chúltaca ar ríomhaire an fhreastalaí.",
+        body: "Stopann Helpovi chun cúltaca a chur ina áit, agus níl aon seirbhís anseo a thosódh arís é. Rith helpovi restore le comhad an chúltaca ar ríomhaire an fhreastalaí.",
       },
       last: "An t-athchóiriú deireanach",
       stages: {
@@ -354,15 +354,15 @@ export const settings: Translated = {
         opening: "An cúltaca á oscailt",
         undoPoint:
           "Cúltaca á dhéanamh dá bhfuil anseo anois, ionas gur féidir an t-athchóiriú a chur ar ceal",
-        stopping: "Novogent agus a chuid Botanna á stopadh",
+        stopping: "Helpovi agus a chuid Botanna á stopadh",
         hermes: "Na Botanna á gcur ar ais",
-        database: "Taifid Novogent á gcur ar ais",
+        database: "Taifid Helpovi á gcur ar ais",
         workspace: "An fillteán oibre á chur ar ais",
         memory: "An chuimhne á cur ar ais",
-        starting: "Novogent á thosú arís",
+        starting: "Helpovi á thosú arís",
       },
       restarting:
-        "Tá Novogent stoptha fad atá an cúltaca á chur isteach. Leanfaidh an leathanach seo ar aghaidh uaidh féin nuair a bheidh sé ar ais.",
+        "Tá Helpovi stoptha fad atá an cúltaca á chur isteach. Leanfaidh an leathanach seo ar aghaidh uaidh féin nuair a bheidh sé ar ais.",
       done: "Athchóiríodh an freastalaí seo. Dáta an chúltaca: {{date}}.",
       undo: "Chun é a chur ar ceal, athchóirigh an cúltaca a rinneadh roimhe ({{backup}}) leis an eochair athshlánaithe chéanna.",
       changedUndo:
@@ -374,14 +374,14 @@ export const settings: Translated = {
       memoryFailed:
         "Níorbh fhéidir an chuimhne a chur ar ais. Tá a bhfuil ag teastáil uaithi le feiceáil in Socruithe > Cuimhne.",
       signIn:
-        "Tá Novogent ar ais leis na cuntais a bhí sa chúltaca. Logáil isteach le ceann acu, mar a bhí sé an uair sin, chun toradh an athchóirithe a fheiceáil.",
+        "Tá Helpovi ar ais leis na cuntais a bhí sa chúltaca. Logáil isteach le ceann acu, mar a bhí sé an uair sin, chun toradh an athchóirithe a fheiceáil.",
       signInAction: "Logáil isteach",
       notBack:
-        "Níl Novogent ar ais fós. Athlódáil an leathanach seo i gceann cúpla nóiméad. Mura bhfuil sé ar ais faoin am sin, tosaigh Novogent, nó an coimeádán ina ritheann sé, ar ríomhaire an fhreastalaí.",
+        "Níl Helpovi ar ais fós. Athlódáil an leathanach seo i gceann cúpla nóiméad. Mura bhfuil sé ar ais faoin am sin, tosaigh Helpovi, nó an coimeádán ina ritheann sé, ar ríomhaire an fhreastalaí.",
       problems: {
         notInstalled: "Níl aon suiteáil le hathchóiriú ar an bhfreastalaí seo.",
         noService:
-          "Níl aon seirbhís ann a thosódh an freastalaí seo arís tar éis athchóirithe. Rith novogent restore ar ríomhaire an fhreastalaí.",
+          "Níl aon seirbhís ann a thosódh an freastalaí seo arís tar éis athchóirithe. Rith helpovi restore ar ríomhaire an fhreastalaí.",
         busy: "Tá cúltaca nó athchóiriú eile idir lámha. Bain triail eile as nuair a bheidh sé críochnaithe.",
         updating:
           "Tá Hermes á nuashonrú. Déan an t-athchóiriú nuair a bheidh an nuashonrú críochnaithe.",
@@ -390,15 +390,15 @@ export const settings: Translated = {
           "Níorbh fhéidir an cúltaca a íoslódáil ón stóras. Seiceáil “Cóipeáil go stóras S3” agus bain triail eile as.",
         wrongKey: "Ní osclaíonn an eochair athshlánaithe seo an cúltaca.",
         notABackup:
-          "Níorbh fhéidir le Novogent an cúltaca seo a fhíorú. Roghnaigh cúltaca iomlán eile.",
+          "Níorbh fhéidir le Helpovi an cúltaca seo a fhíorú. Roghnaigh cúltaca iomlán eile.",
         otherVersion:
-          "Is le leagan eile de Novogent nó de Hermes a rinneadh an cúltaca seo, mar sin níor athraíodh aon rud. Athchóirigh é leis an leagan a rinne é, agus nuashonraigh ina dhiaidh sin.",
+          "Is le leagan eile de Helpovi nó de Hermes a rinneadh an cúltaca seo, mar sin níor athraíodh aon rud. Athchóirigh é leis an leagan a rinne é, agus nuashonraigh ina dhiaidh sin.",
         otherAccess:
-          "Tá athrú ar na cuntais nó ar na ceadanna anseo ó rinneadh an cúltaca seo, nó is ó spás oibre eile é, mar sin níor athraíodh aon rud. Athchóirigh i Novogent nua folamh é sula gcruthaíonn aon duine cuntas ann.",
+          "Tá athrú ar na cuntais nó ar na ceadanna anseo ó rinneadh an cúltaca seo, nó is ó spás oibre eile é, mar sin níor athraíodh aon rud. Athchóirigh i Helpovi nua folamh é sula gcruthaíonn aon duine cuntas ann.",
         undoPoint:
           "Níorbh fhéidir cúltaca a dhéanamh ar dtús dá bhfuil anseo anois, mar sin níor athchóiríodh aon rud.",
         hermesRefused:
-          "Dhiúltaigh Hermes don chúltaca agus níor athchóirigh sé aon rud. Níor athraíodh an Novogent seo.",
+          "Dhiúltaigh Hermes don chúltaca agus níor athchóirigh sé aon rud. Níor athraíodh an Helpovi seo.",
         failed: "Stop an t-athchóiriú sular críochnaíodh é.",
         lost: "Tháinig deireadh leis an athchóiriú, ach ní fios conas a d’éirigh leis.",
       },
@@ -414,7 +414,7 @@ export const settings: Translated = {
           "Teastaíonn cúltaca iomlán chun an spás oibre a athchóiriú. Roghnaigh cúltaca eile nó uaslódáil comhad.",
         unverified: "Gan fíorú",
         checkOnOpen:
-          "Níor fíoraíodh an comhad seo. Seiceálfaidh Novogent é le d’eochair athshlánaithe sula n-athrófar sonraí ar bith.",
+          "Níor fíoraíodh an comhad seo. Seiceálfaidh Helpovi é le d’eochair athshlánaithe sula n-athrófar sonraí ar bith.",
         places: {
           here: "Ar an bhfreastalaí",
           folder: "San fhillteán",
@@ -436,20 +436,20 @@ export const settings: Translated = {
         keyHint:
           "An eochair a shábháil tú nuair a cuireadh cúltacaí ar siúl. Tosaíonn sí le AGE-SECRET-KEY-PQ-1.",
         warning:
-          "Déanann Novogent cúltaca de na sonraí reatha, cuireann sé sonraí an chúltaca ina n-áit agus logálann sé gach duine amach. Tar éis an atosaithe, logáil isteach le cuntas ón gcúltaca.",
+          "Déanann Helpovi cúltaca de na sonraí reatha, cuireann sé sonraí an chúltaca ina n-áit agus logálann sé gach duine amach. Tar éis an atosaithe, logáil isteach le cuntas ón gcúltaca.",
         run: "Athchóirigh",
       },
     },
     moving: {
       title: "Bogadh go ríomhaire eile",
       steps:
-        "Déan cúltaca iomlán agus múch an seanfhreastalaí, ionas nach mbeidh na Botanna ag rith ach in áit amháin. Suiteáil an leagan céanna de Novogent ar an ríomhaire nua. Sula gcruthaíonn aon duine cuntas ansin, rith novogent restore le comhad an chúltaca agus d’eochair athshlánaithe.",
+        "Déan cúltaca iomlán agus múch an seanfhreastalaí, ionas nach mbeidh na Botanna ag rith ach in áit amháin. Suiteáil an leagan céanna de Helpovi ar an ríomhaire nua. Sula gcruthaíonn aon duine cuntas ansin, rith helpovi restore le comhad an chúltaca agus d’eochair athshlánaithe.",
     },
   },
   remoteAccess: {
     title: "Cianrochtain",
     intro:
-      "An chaoi a gceanglaíonn gutháin agus ríomhairí eile leis an Novogent seo, sa bhaile, san oifig nó áit ar bith.",
+      "An chaoi a gceanglaíonn gutháin agus ríomhairí eile leis an Helpovi seo, sa bhaile, san oifig nó áit ar bith.",
     now: "Anois",
     alsoAt: "Freagraíonn sé anseo freisin: {{addresses}}.",
     choose: "Athraigh go",
@@ -476,7 +476,7 @@ export const settings: Translated = {
     },
     hostname: "Seoladh ar d’fhearann",
     hostnameHint:
-      "Mar shampla novogent.example.com, gan https://. Caithfidh an fearann a bheith i do chuntas Cloudflare.",
+      "Mar shampla helpovi.example.com, gan https://. Caithfidh an fearann a bheith i do chuntas Cloudflare.",
     signedIn: "Tá an ríomhaire seo logáilte isteach ar Cloudflare.",
     signInFirst:
       "Iarrann Cloudflare ort logáil isteach ar dtús: feicfidh tú nasc anseo, roghnóidh tú an fearann agus faomhfaidh tú é.",
@@ -485,14 +485,14 @@ export const settings: Translated = {
     tokenStepsSocket:
       "I ndeais Cloudflare, oscail Zero Trust, Networks, Tunnels agus cruthaigh tollán (Cloudflared). Cuir public hostname leis agus unix:{{socket}} mar sheirbhís aige, ansin cóipeáil an token ón ordú suiteála a thaispeántar ann: an téacs fada i ndiaidh --token.",
     token: "Token an tolláin",
-    tokenHint: "Fanann sé ar an ríomhaire seo, agus is é Novogent amháin atá in ann é a léamh.",
+    tokenHint: "Fanann sé ar an ríomhaire seo, agus is é Helpovi amháin atá in ann é a léamh.",
     proxyUrl: "An seoladh a osclaíonn daoine",
-    proxyUrlHint: "Mar shampla https://novogent.example.com.",
+    proxyUrlHint: "Mar shampla https://helpovi.example.com.",
     remoteProxy: "Tá an seachfhreastalaí ag rith ar ríomhaire eile",
-    remoteProxyHint: "Sa chás sin éisteann Novogent ar an líonra, ní ar an ríomhaire seo amháin.",
+    remoteProxyHint: "Sa chás sin éisteann Helpovi ar an líonra, ní ar an ríomhaire seo amháin.",
     proxyAddress: "Seoladh IP ríomhaire an tseachfhreastalaí",
     proxyAddressHint:
-      "Mar shampla 192.168.1.10. Cuireann Novogent teorainn le hiarrachtaí logála isteach gach cuairteora, agus is ón seoladh seo amháin a fhaigheann sé amach cé atá ar cuairt.",
+      "Mar shampla 192.168.1.10. Cuireann Helpovi teorainn le hiarrachtaí logála isteach gach cuairteora, agus is ón seoladh seo amháin a fhaigheann sé amach cé atá ar cuairt.",
     leaving:
       "Ní oibreoidh seoladh an leathanaigh seo, {{address}}, tar éis an athraithe. Oscail {{next}} ina dhiaidh sin. Osclaíonn an ríomhaire seo http://localhost:{{port}} i gcónaí.",
     passkeys:
@@ -513,28 +513,28 @@ export const settings: Translated = {
     signInBody:
       "Oscail an logáil isteach, roghnaigh an fearann agus faomh é. Leanfaidh an leathanach seo ar aghaidh uaidh féin ansin. Oibríonn an nasc ar ghléas ar bith.",
     signInOpen: "Oscail logáil isteach Cloudflare",
-    restarting: "Sábháilte. Tá Novogent ag atosú leis an seoladh nua…",
-    back: "Athraíodh an chianrochtain. Freagraíonn Novogent ag {{address}}.",
+    restarting: "Sábháilte. Tá Helpovi ag atosú leis an seoladh nua…",
+    back: "Athraíodh an chianrochtain. Freagraíonn Helpovi ag {{address}}.",
     elsewhere:
-      "Sábháilte. Ní oibreoidh an seoladh seo as seo amach: oscail Novogent ag a sheoladh nua.",
+      "Sábháilte. Ní oibreoidh an seoladh seo as seo amach: oscail Helpovi ag a sheoladh nua.",
     openNew: "Oscail {{address}}",
-    later: "Sábháilte. Beidh feidhm leis an chéad uair eile a thosóidh Novogent.",
-    timeout: "Níl Novogent ar ais fós. Fan nóiméad agus athlódáil an leathanach seo.",
+    later: "Sábháilte. Beidh feidhm leis an chéad uair eile a thosóidh Helpovi.",
+    timeout: "Níl Helpovi ar ais fós. Fan nóiméad agus athlódáil an leathanach seo.",
     proxySettings:
       "Cuir na socruithe seo i do sheachfhreastalaí. Tá siad sábháilte anseo freisin: {{folder}}.",
     done: "Déanta",
     tryAgain: "Bain triail eile as",
     replaceRecord: "Dírigh anseo é",
     notInstalled:
-      "Tá an Novogent seo ag rith gan an suiteálaí, i gcoimeádán mar shampla, mar sin socraítear a sheoladh san áit a bhfuil sé ag rith.",
+      "Tá an Helpovi seo ag rith gan an suiteálaí, i gcoimeádán mar shampla, mar sin socraítear a sheoladh san áit a bhfuil sé ag rith.",
     answersAt: "Freagraíonn sé anseo: {{addresses}}.",
     problems: {
       busy: "Tá athrú eile idir lámha. Bain triail eile as nuair a bheidh sé críochnaithe.",
       notInstalled:
-        "Tá an Novogent seo ag rith gan an suiteálaí, mar sin socraítear a sheoladh san áit a bhfuil sé ag rith.",
-      hostname: "Scríobh seoladh, mar shampla novogent.example.com, gan https://.",
+        "Tá an Helpovi seo ag rith gan an suiteálaí, mar sin socraítear a sheoladh san áit a bhfuil sé ag rith.",
+      hostname: "Scríobh seoladh, mar shampla helpovi.example.com, gan https://.",
       token: "Níl cuma token tolláin air sin.",
-      proxyUrl: "Scríobh seoladh iomlán, mar shampla https://novogent.example.com.",
+      proxyUrl: "Scríobh seoladh iomlán, mar shampla https://helpovi.example.com.",
       proxyAddress: "Scríobh seoladh IP, mar shampla 192.168.1.10.",
       noLanAddress: "Níl aon seoladh líonra áitiúil ag an ríomhaire seo.",
       download:
@@ -563,12 +563,12 @@ export const settings: Translated = {
     working: "Fad atá Botanna ag obair",
     workingHint: "Fanann an ríomhaire ina dhúiseacht fad atá Bot ar bith air ag obair.",
     always: "I gcónaí",
-    alwaysHint: "Fanann an ríomhaire ina dhúiseacht fad atá Novogent ag rith.",
+    alwaysHint: "Fanann an ríomhaire ina dhúiseacht fad atá Helpovi ag rith.",
     holding: "Á choinneáil ina dhúiseacht anois.",
     resting: "Níl sé á choinneáil ina dhúiseacht anois.",
     lid: "Téann ríomhaire glúine a chodladh fós nuair a dhúntar an clúdach.",
     notHere:
-      "Tá Novogent ag rith i gcoimeádán anseo, mar sin níl sé in ann an ríomhaire a choinneáil ina dhúiseacht. Socraigh an codladh ar an ríomhaire a ritheann an coimeádán.",
+      "Tá Helpovi ag rith i gcoimeádán anseo, mar sin níl sé in ann an ríomhaire a choinneáil ina dhúiseacht. Socraigh an codladh ar an ríomhaire a ritheann an coimeádán.",
     failed: "Níorbh fhéidir é a athrú. Bain triail eile as.",
   },
   health: {
@@ -585,7 +585,7 @@ export const settings: Translated = {
     issuesCount_other: "{{count}} fadhb",
     issuesFailed: "Níorbh fhéidir na fadhbanna sna socruithe a léamh.",
     codex:
-      "Ar shamhlacha OpenAI, freagraíonn Codex don Bhot seo in áit Hermes. Ní thacaíonn Novogent leis sin: ní féidir leis an mBot a chuimhne ná uirlisí Novogent a úsáid ansin.",
+      "Ar shamhlacha OpenAI, freagraíonn Codex don Bhot seo in áit Hermes. Ní thacaíonn Helpovi leis sin: ní féidir leis an mBot a chuimhne ná uirlisí Helpovi a úsáid ansin.",
     codexLeave: "Úsáid Hermes",
     codexLeaveFor: "Úsáid Hermes don Bhot {{name}}",
     codexLeft: "Is é Hermes a fhreagróidh don Bhot {{name}} ón gcéad fhreagra eile",
@@ -676,7 +676,7 @@ export const settings: Translated = {
       gateway: "Geata",
       mcp: "Ceangail",
       update: "Nuashonruithe Hermes",
-      server: "Freastalaí Novogent",
+      server: "Freastalaí Helpovi",
     },
     levels: {
       all: "Gach leibhéal",
@@ -687,7 +687,7 @@ export const settings: Translated = {
     lines: "Línte an loga",
     empty: "Níl aon líne mar sin ann.",
     noServerLog:
-      "Níl an freastalaí seo suiteáilte mar sheirbhís anseo, mar sin tá a loga san áit ar tosaíodh Novogent.",
+      "Níl an freastalaí seo suiteáilte mar sheirbhís anseo, mar sin tá a loga san áit ar tosaíodh Helpovi.",
     failed: "Níorbh fhéidir an loga a léamh.",
   },
   server: {
@@ -697,10 +697,10 @@ export const settings: Translated = {
     healthy: "Ag obair mar is ceart",
     degraded: "Is fiú féachaint air",
     hermes: "Hermes",
-    plugin: "Breiseán Novogent",
+    plugin: "Breiseán Helpovi",
     pluginOff: "Níl sé ar siúl",
     pluginStopped:
-      "Fanann gnéithe an spáis oibre i bhfolach go dtí go gcuirtear an breiseán ar siúl. Scríobh chuig {{name}} sa chomhrá agus iarr go gcuirfí an breiseán novogent ar siúl in Hermes.",
+      "Fanann gnéithe an spáis oibre i bhfolach go dtí go gcuirtear an breiseán ar siúl. Scríobh chuig {{name}} sa chomhrá agus iarr go gcuirfí an breiseán helpovi ar siúl in Hermes.",
     background: "Aipeanna teachtaireachtaí agus gnáthaimh",
     running: "Ag rith",
     stopped: "Stoptha",
@@ -748,7 +748,7 @@ export const settings: Translated = {
       "D’fhéadfadh sé seo thart ar nóiméad a thógáil, agus ansin osclaíonn sé uaidh féin. Má fhágann tú an leathanach seo, leanann an socrú ar aghaidh agus is féidir leat an spás oibre a oscailt ó na Socruithe.",
     steps: {
       hermes: "A áit féin in Hermes",
-      plugin: "An nasc idir Hermes agus Novogent",
+      plugin: "An nasc idir Hermes agus Helpovi",
       start: "A bhunachar sonraí agus an chéad tosú",
     },
     createFailed:
@@ -774,7 +774,7 @@ export const settings: Translated = {
       unpaired: "Le péireáil",
     },
     pending:
-      "Tá an obair ar feitheamh go dtí go seiceálfaidh Novogent rialacha, buiséid, breiseáin agus rochtain ar chomhaid an spáis oibre.",
+      "Tá an obair ar feitheamh go dtí go seiceálfaidh Helpovi rialacha, buiséid, breiseáin agus rochtain ar chomhaid an spáis oibre.",
     paused: "Ceangail arís é chun rochtain ar an spás oibre a thabhairt don ríomhaire seo.",
     unpaired: "Cruthaigh cód péireála nua chun an ríomhaire seo a cheangal arís.",
     address: "Seoladh an ríomhaire",
@@ -783,7 +783,7 @@ export const settings: Translated = {
     seen: "An ceangal deireanach",
     never: "Níor ceanglaíodh riamh é",
     capabilities: "Gnéithe tuairiscithe",
-    pluginFailed: "Níorbh fhéidir breiseán Novogent a sheiceáil.",
+    pluginFailed: "Níorbh fhéidir breiseán Helpovi a sheiceáil.",
     noModules: "Gan mhodúil",
     roster: "Liosta na mBotanna",
     busyInput: "Teachtaireachtaí fad atá Bot ag obair",
@@ -823,7 +823,7 @@ export const settings: Translated = {
     "D’fhéadfadh an obair chothabhála cur isteach orthu seo freisin: {{names}}. Ceangail arís aon ríomhaire atá as líne, agus déan an nuashonrú nó an deisiú in éineacht ar na ríomhairí a bhfuil Hermes i bpáirt acu.",
   unknownMachine: "ríomhaire anaithnid",
   updates: {
-    title: "Nuashonruithe Novogent",
+    title: "Nuashonruithe Helpovi",
     notSetUp:
       "Níl nuashonruithe uathoibríocha socraithe sa leagan seo. Ní lorgaíonn sé leaganacha nua uaidh féin.",
     neverChecked: "Níor seiceáladh fós",
@@ -832,23 +832,23 @@ export const settings: Translated = {
     check: "Seiceáil anois",
     checking: "Á sheiceáil…",
     checkFailed: "Níorbh fhéidir nuashonruithe a lorg. Bain triail eile as.",
-    loadFailed: "Níorbh fhéidir nuashonruithe Novogent a lódáil.",
+    loadFailed: "Níorbh fhéidir nuashonruithe Helpovi a lódáil.",
     problem: {
       unreachable:
-        "Ní bhfuarthas freagra ar an tseiceáil dheireanach. Bainfidh Novogent triail eile as laistigh d’uair an chloig nó mar sin.",
+        "Ní bhfuarthas freagra ar an tseiceáil dheireanach. Bainfidh Helpovi triail eile as laistigh d’uair an chloig nó mar sin.",
       refused:
-        "Sa tseiceáil dheireanach fuarthas rud nár shínigh lucht déanta Novogent. Níor úsáideadh é, agus tá an leagan seo fós ag rith.",
+        "Sa tseiceáil dheireanach fuarthas rud nár shínigh lucht déanta Helpovi. Níor úsáideadh é, agus tá an leagan seo fós ag rith.",
       tooNew:
-        "Tá leagan nua ann nach féidir leis an gceann seo a léamh. Rith novogent update ar an bhfreastalaí, nó suiteáil an aip deisce is nuaí.",
+        "Tá leagan nua ann nach féidir leis an gceann seo a léamh. Rith helpovi update ar an bhfreastalaí, nó suiteáil an aip deisce is nuaí.",
       older:
         "Sa tseiceáil dheireanach fuarthas leagan níos sine ná ceann a chonacthas cheana. Níor úsáideadh é.",
     },
     quiet: {
       unreached:
-        "Níor éirigh le Novogent a sheoladh nuashonruithe a shroicheadh le coicís anuas, agus mar sin seans go bhfuil nuashonruithe slándála in easnamh air. Seiceáil ceangal idirlín an fhreastalaí.",
-      old: "Ní fhaca Novogent aon rud nua le míonna. Má tá a fhios agat go bhfuil leagan níos nuaí ann, seans nach bhfuil an freastalaí seo in ann teacht air.",
+        "Níor éirigh le Helpovi a sheoladh nuashonruithe a shroicheadh le coicís anuas, agus mar sin seans go bhfuil nuashonruithe slándála in easnamh air. Seiceáil ceangal idirlín an fhreastalaí.",
+      old: "Ní fhaca Helpovi aon rud nua le míonna. Má tá a fhios agat go bhfuil leagan níos nuaí ann, seans nach bhfuil an freastalaí seo in ann teacht air.",
     },
-    waitingTitle: "Novogent {{version}}",
+    waitingTitle: "Helpovi {{version}}",
     urgency: {
       urgent: "Nuashonrú slándála práinneach",
       security: "Nuashonrú slándála",
@@ -860,9 +860,9 @@ export const settings: Translated = {
     hold: {
       ordinary: "Suiteálfar é nuair a iarrfaidh tú é.",
       hermes:
-        "Teastaíonn Hermes {{hermes}} nó leagan níos nuaí uaidh. Nuashonraigh Hermes thíos ar dtús. Ní féidir nuashonrú Hermes a chur ar ceal, agus mar sin ní dhéanann Novogent uaidh féin é.",
+        "Teastaíonn Hermes {{hermes}} nó leagan níos nuaí uaidh. Nuashonraigh Hermes thíos ar dtús. Ní féidir nuashonrú Hermes a chur ar ceal, agus mar sin ní dhéanann Helpovi uaidh féin é.",
       shared:
-        "Tá Novogent eile ar an ríomhaire seo ag úsáid an Hermes chéanna, agus mar sin ní shuiteálfar é seo go huathoibríoch. Roghnaigh am a oireann duit agus suiteáil anseo é.",
+        "Tá Helpovi eile ar an ríomhaire seo ag úsáid an Hermes chéanna, agus mar sin ní shuiteálfar é seo go huathoibríoch. Roghnaigh am a oireann duit agus suiteáil anseo é.",
       off: "Tá an tsuiteáil uathoibríoch múchta, agus mar sin tá sé ag fanacht leat.",
       takenBack:
         "D’fhill duine éigin ar an leagan roimhe, agus mar sin ní shuiteálfar é seo go huathoibríoch.",
@@ -871,9 +871,9 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Tá an Novogent seo ag rith ó íomhá Docker. Sula nuashonraíonn tú é, déan cúltaca agus íoslódáil é nó cóipeáil go stóras S3 é. Ansin nuashonraigh an íomhá san áit a bhfuil sí á hóstáil agat.",
+        "Tá an Helpovi seo ag rith ó íomhá Docker. Sula nuashonraíonn tú é, déan cúltaca agus íoslódáil é nó cóipeáil go stóras S3 é. Ansin nuashonraigh an íomhá san áit a bhfuil sí á hóstáil agat.",
       noService:
-        "Níl seirbhís chúlra ag an bhfreastalaí seo, agus mar sin ní féidir leis atosú uaidh féin. Rith novogent update ar an bhfreastalaí chun leaganacha nua a fháil.",
+        "Níl seirbhís chúlra ag an bhfreastalaí seo, agus mar sin ní féidir leis atosú uaidh féin. Rith helpovi update ar an bhfreastalaí chun leaganacha nua a fháil.",
       development: "Cóip forbartha í seo. Tagann leaganacha nua in éineacht lena cód.",
       workspace:
         "Is sa chéad spás oibre ar an bhfreastalaí seo a dhéantar na nuashonruithe do na spásanna oibre ar fad. Oscail na socruithe ansin chun iad a fheiceáil.",
@@ -883,19 +883,18 @@ export const settings: Translated = {
     install: "Suiteáil anois",
     postpone: "Cuir siar lá amháin",
     installHint:
-      "Beidh Novogent as líne ar feadh nóiméid nó dhó le linn na suiteála. Leanfaidh do chuid Botanna lena gcuid oibre.",
+      "Beidh Helpovi as líne ar feadh nóiméid nó dhó le linn na suiteála. Leanfaidh do chuid Botanna lena gcuid oibre.",
     failedAction: "Níor oibrigh sé sin. Taispeánann an leathanach anois mar atá an scéal.",
     running: {
-      starting: "Novogent {{version}} á shuiteáil. Á ullmhú…",
-      downloading: "Novogent {{version}} á shuiteáil. Á íoslódáil…",
-      checking: "Novogent {{version}} á shuiteáil. An íoslódáil á seiceáil…",
-      installing:
-        "Novogent {{version}} á shuiteáil. Beidh Novogent as líne ar feadh nóiméid nó dhó…",
+      starting: "Helpovi {{version}} á shuiteáil. Á ullmhú…",
+      downloading: "Helpovi {{version}} á shuiteáil. Á íoslódáil…",
+      checking: "Helpovi {{version}} á shuiteáil. An íoslódáil á seiceáil…",
+      installing: "Helpovi {{version}} á shuiteáil. Beidh Helpovi as líne ar feadh nóiméid nó dhó…",
     },
-    lastDone: "Suiteáladh Novogent {{version}} ({{time}}).",
-    lastFailed: "Níorbh fhéidir Novogent {{version}} a shuiteáil ({{time}}). {{why}}",
+    lastDone: "Suiteáladh Helpovi {{version}} ({{time}}).",
+    lastFailed: "Níorbh fhéidir Helpovi {{version}} a shuiteáil ({{time}}). {{why}}",
     why: {
-      busy: "Bhí cúltaca nó athrú eile idir lámha. Bainfidh Novogent triail eile as.",
+      busy: "Bhí cúltaca nó athrú eile idir lámha. Bainfidh Helpovi triail eile as.",
       download: "Níor críochnaíodh an íoslódáil.",
       refused: "Níorbh é an leagan sínithe a íoslódáladh, agus mar sin níor úsáideadh é.",
       hermes: "Tá Hermes róshean don leagan nua.",
@@ -908,30 +907,30 @@ export const settings: Translated = {
       "Gheobhaidh tú teachtaireacht roimh gach ceann agus ina dhiaidh. Fanfaidh nuashonruithe eile go dtí go suiteálfaidh tú iad.",
     automaticFailed: "Níorbh fhéidir é seo a athrú. Bain triail eile as.",
     tell: {
-      willTitle: "Réitíonn Novogent {{version}} fadhb shlándála",
+      willTitle: "Réitíonn Helpovi {{version}} fadhb shlándála",
       willBody:
         "Suiteálfar go huathoibríoch é nuair a bheidh do chuid Botanna críochnaithe lena bhfuil idir lámha acu. Ní roimh: {{from}}. Ar a dhéanaí: {{latest}}. Is féidir leat é a chur siar in Socruithe > Freastalaí.\n\n{{notes}}",
-      newTitle: "Tá Novogent {{version}} amuigh",
+      newTitle: "Tá Helpovi {{version}} amuigh",
       newBody: "Suiteáil é in Socruithe > Freastalaí nuair a oireann sé duit.\n\n{{notes}}",
-      needsTitle: "Réitíonn Novogent {{version}} fadhb shlándála agus tá sé ag fanacht leat",
+      needsTitle: "Réitíonn Helpovi {{version}} fadhb shlándála agus tá sé ag fanacht leat",
       needs: {
         hermes:
-          "Teastaíonn Hermes {{hermes}} nó leagan níos nuaí uaidh. Ní féidir nuashonrú Hermes a chur ar ceal, agus mar sin is fútsa atá sé: nuashonraigh Hermes in Socruithe > Freastalaí ar dtús, agus suiteáil Novogent ansin.",
+          "Teastaíonn Hermes {{hermes}} nó leagan níos nuaí uaidh. Ní féidir nuashonrú Hermes a chur ar ceal, agus mar sin is fútsa atá sé: nuashonraigh Hermes in Socruithe > Freastalaí ar dtús, agus suiteáil Helpovi ansin.",
         shared:
-          "Tá Novogent eile ar an ríomhaire seo ag úsáid an Hermes chéanna, agus mar sin ní shuiteálfar é seo go huathoibríoch. Roghnaigh am a oireann duit agus suiteáil é in Socruithe > Freastalaí.",
+          "Tá Helpovi eile ar an ríomhaire seo ag úsáid an Hermes chéanna, agus mar sin ní shuiteálfar é seo go huathoibríoch. Roghnaigh am a oireann duit agus suiteáil é in Socruithe > Freastalaí.",
         off: "Tá an tsuiteáil uathoibríoch múchta. Suiteáil é in Socruithe > Freastalaí.",
         container:
-          "Tá an Novogent seo ag rith ó íomhá Docker. Déan cúltaca faoi Socruithe > Cúltacaí ar dtús agus íoslódáil é. Ansin nuashonraigh an íomhá san áit a bhfuil sí á hóstáil agat.",
-        noService: "Rith novogent update ar an bhfreastalaí chun é a shuiteáil.",
+          "Tá an Helpovi seo ag rith ó íomhá Docker. Déan cúltaca faoi Socruithe > Cúltacaí ar dtús agus íoslódáil é. Ansin nuashonraigh an íomhá san áit a bhfuil sí á hóstáil agat.",
+        noService: "Rith helpovi update ar an bhfreastalaí chun é a shuiteáil.",
       },
-      doneTitle: "Tá Novogent {{version}} suiteáilte",
+      doneTitle: "Tá Helpovi {{version}} suiteáilte",
       doneBody: "Tháinig sé in áit {{from}}. Tá gach rud ag rith arís.",
-      failedTitle: "Níorbh fhéidir Novogent {{version}} a shuiteáil",
+      failedTitle: "Níorbh fhéidir Helpovi {{version}} a shuiteáil",
       failedBody:
-        "Tá leagan {{from}} fós ag rith, agus ní bhainfidh Novogent triail eile as uaidh féin. Féach cad a tharla in Socruithe > Freastalaí.",
+        "Tá leagan {{from}} fós ag rith, agus ní bhainfidh Helpovi triail eile as uaidh féin. Féach cad a tharla in Socruithe > Freastalaí.",
       failedAgain:
-        "Tá leagan {{from}} fós ag rith. Bainfidh Novogent triail eile as uaidh féin. Féach cad a tharla in Socruithe > Freastalaí.",
-      quietTitle: "Seans go bhfuil nuashonruithe in easnamh ar Novogent",
+        "Tá leagan {{from}} fós ag rith. Bainfidh Helpovi triail eile as uaidh féin. Féach cad a tharla in Socruithe > Freastalaí.",
+      quietTitle: "Seans go bhfuil nuashonruithe in easnamh ar Helpovi",
       quietBody:
         "Ní bhfuair an freastalaí seo fógra nua faoi nuashonruithe le fada. Tá an chúis le feiceáil in Socruithe > Freastalaí.",
     },
@@ -939,21 +938,21 @@ export const settings: Translated = {
   hermesUpdate: {
     start: "Nuashonraigh",
     startUntested: "Nuashonraigh mar sin féin",
-    untested: "Tá Hermes {{version}} amuigh, ach níor tástáladh leis an Novogent seo fós é",
+    untested: "Tá Hermes {{version}} amuigh, ach níor tástáladh leis an Helpovi seo fós é",
     untestedAny:
-      "Tá leagan níos nuaí de Hermes amuigh, ach níor tástáladh leis an Novogent seo fós é",
+      "Tá leagan níos nuaí de Hermes amuigh, ach níor tástáladh leis an Helpovi seo fós é",
     untestedHint:
-      "Tiocfaidh an leagan tástáilte le nuashonrú ar Novogent. Má nuashonraíonn tú Hermes anois, d’fhéadfadh codanna de Novogent stopadh ag obair, agus ní féidir le Novogent dul ar ais go dtí an sean-Hermes.",
-    ahead: "Tá Hermes {{version}} níos nuaí ná an leagan ar tástáladh an Novogent seo leis",
+      "Tiocfaidh an leagan tástáilte le nuashonrú ar Helpovi. Má nuashonraíonn tú Hermes anois, d’fhéadfadh codanna de Helpovi stopadh ag obair, agus ní féidir le Helpovi dul ar ais go dtí an sean-Hermes.",
+    ahead: "Tá Hermes {{version}} níos nuaí ná an leagan ar tástáladh an Helpovi seo leis",
     aheadFine:
-      "Tá gach rud a úsáideann Novogent ann fós. Ní fheicfí anseo athrú ar an gcaoi a n-oibríonn Hermes.",
+      "Tá gach rud a úsáideann Helpovi ann fós. Ní fheicfí anseo athrú ar an gcaoi a n-oibríonn Hermes.",
     aheadUnknown:
-      "Níorbh fhéidir le Novogent a sheiceáil an bhfuil gach rud a úsáideann sé ann fós.",
+      "Níorbh fhéidir le Helpovi a sheiceáil an bhfuil gach rud a úsáideann sé ann fós.",
     aheadAffected:
-      "B’fhéidir nach n-oibreoidh na codanna seo go dtí go nuashonrófar Novogent: {{parts}}. Níl rud éigin a úsáideann siad ar fáil ó Hermes a thuilleadh.",
+      "B’fhéidir nach n-oibreoidh na codanna seo go dtí go nuashonrófar Helpovi: {{parts}}. Níl rud éigin a úsáideann siad ar fáil ó Hermes a thuilleadh.",
     part: {
       connection: "an ceangal le Hermes",
-      plugin: "breiseán Novogent in Hermes",
+      plugin: "breiseán Helpovi in Hermes",
       chat: "comhrá",
       bots: "Botanna",
       groups: "grúpaí",
@@ -990,32 +989,32 @@ export const settings: Translated = {
     cancel: "Cealaigh an nuashonrú",
     cancelling: "Nuashonrú á chealú…",
     updating: "Hermes á nuashonrú…",
-    fitting: "Tá Hermes nuashonraithe. Tá Novogent á ullmhú féin chun é a úsáid…",
+    fitting: "Tá Hermes nuashonraithe. Tá Helpovi á ullmhú féin chun é a úsáid…",
     steps: "Céimeanna Hermes",
     passed: "Níl an rogha sin ar fáil a thuilleadh.",
-    restarting: "Tá an Hermes nua suiteáilte. Tá Novogent ag atosú chun é a úsáid…",
-    restartingVersion: "Tá Hermes {{version}} suiteáilte. Tá Novogent ag atosú chun é a úsáid…",
+    restarting: "Tá an Hermes nua suiteáilte. Tá Helpovi ag atosú chun é a úsáid…",
+    restartingVersion: "Tá Hermes {{version}} suiteáilte. Tá Helpovi ag atosú chun é a úsáid…",
     done: "Tá an Hermes nua réidh, agus tá do chuid Botanna ar fáil arís.",
     doneVersion: "Tá Hermes {{version}} réidh, agus tá do chuid Botanna ar fáil arís.",
     note: "D’fhág Hermes rud amháin le déanamh agat:",
     notReached:
-      "Nuashonraíodh Hermes, ach níl sé ag freagairt Novogent fós. Deisigh an ceangal chun é a thabhairt ar ais.",
+      "Nuashonraíodh Hermes, ach níl sé ag freagairt Helpovi fós. Deisigh an ceangal chun é a thabhairt ar ais.",
     failed: "Níor críochnaíodh an nuashonrú. Mura bhfreagraíonn Bot, deisigh an ceangal.",
     refused: "Níor thosaigh Hermes an nuashonrú.",
-    lost: "Níl a fhios ag Novogent cá bhfuil an nuashonrú anois. Seiceáil arís i gceann nóiméid, agus deisigh an ceangal mura bhfreagraíonn Bot.",
+    lost: "Níl a fhios ag Helpovi cá bhfuil an nuashonrú anois. Seiceáil arís i gceann nóiméid, agus deisigh an ceangal mura bhfreagraíonn Bot.",
     cancelled: "Cealaíodh an nuashonrú. Níor athraíodh aon rud.",
     notInstalled:
-      "Níl an freastalaí seo ag rith ó shuiteáil ar féidir le Novogent í a nuashonrú, mar sin nuashonraítear Hermes san áit ar suiteáladh é.",
+      "Níl an freastalaí seo ag rith ó shuiteáil ar féidir le Helpovi í a nuashonrú, mar sin nuashonraítear Hermes san áit ar suiteáladh é.",
     elsewhere:
       "Ní anseo a nuashonraítear an Hermes seo, ach leis an rud a ritheann é, mar shampla íomhá an choimeádáin.",
     hermesSays: "Teachtaireacht ó Hermes",
   },
   whatsNew: {
     title: "Cad atá nua",
-    heading: "Nua in Novogent {{version}}",
-    intro: "Nuashonraíodh Novogent. Seo a bhfuil nua ann.",
+    heading: "Nua in Helpovi {{version}}",
+    intro: "Nuashonraíodh Helpovi. Seo a bhfuil nua ann.",
     row: "Cad atá nua",
-    rowHint: "A bhfuil nua sa leagan seo de Novogent",
+    rowHint: "A bhfuil nua sa leagan seo de Helpovi",
     done: "Tuigim",
     open: "Oscail",
     notes: {
@@ -1085,14 +1084,14 @@ export const settings: Translated = {
       },
       securityUpdates: {
         title: "Suiteáiltear nuashonruithe slándála go huathoibríoch",
-        body: "Suiteálann Novogent a chuid nuashonruithe slándála féin anois agus cuireann sé an t-úinéir ar an eolas. Nuair nach féidir leis é sin a dhéanamh, in Docker mar shampla, feiceann an t-úinéir fógra a deir cad atá le déanamh. Is féidir leis an úinéir é seo a mhúchadh in Socruithe > Freastalaí.",
+        body: "Suiteálann Helpovi a chuid nuashonruithe slándála féin anois agus cuireann sé an t-úinéir ar an eolas. Nuair nach féidir leis é sin a dhéanamh, in Docker mar shampla, feiceann an t-úinéir fógra a deir cad atá le déanamh. Is féidir leis an úinéir é seo a mhúchadh in Socruithe > Freastalaí.",
       },
       botsCall: {
         title: "Is féidir le Botanna glaoch ort",
-        body: "Is féidir le Bot glaoch ort in Novogent nuair a iarrann tú air é nó nuair a bhíonn rud éigin tábhachtach ann. Is tusa a roghnaíonn cé na Botanna a bhfuil cead glaoch acu, agus cathain.",
+        body: "Is féidir le Bot glaoch ort in Helpovi nuair a iarrann tú air é nó nuair a bhíonn rud éigin tábhachtach ann. Is tusa a roghnaíonn cé na Botanna a bhfuil cead glaoch acu, agus cathain.",
       },
       setupInChat: {
-        title: "Socraigh Novogent trí chomhrá le Bot",
+        title: "Socraigh Helpovi trí chomhrá le Bot",
         body: "Treoraíonn an príomh-Bhot an t-úinéir tríd an socrú sa chomhrá, agus déanann sé féin an chuid is mó de nuair a thugann an t-úinéir cead dó.",
       },
       designedCards: {
@@ -1101,7 +1100,7 @@ export const settings: Translated = {
       },
       cardsEverywhere: {
         title: "Ní fhanann cártaí le haon rud ón taobh amuigh",
-        body: "Ní fhanann cárta a tharraingíonn Bot le clónna ná stíleanna ó shuíomh eile a thuilleadh, agus feictear é freisin nuair a osclaíonn tú Novogent ag seoladh gan https.",
+        body: "Ní fhanann cárta a tharraingíonn Bot le clónna ná stíleanna ó shuíomh eile a thuilleadh, agus feictear é freisin nuair a osclaíonn tú Helpovi ag seoladh gan https.",
       },
       repliesStay: {
         title: "Fanann freagraí san áit a bhfuil siad",
@@ -1109,7 +1108,7 @@ export const settings: Translated = {
       },
       onAMac: {
         title: "Tástáilte ar Mac",
-        body: "Tá Novogent tástáilte anois ar Mac le Apple silicon: an aip deisce, an freastalaí sa chúlra, a chuid nuashonruithe agus Cloudflare Tunnel.",
+        body: "Tá Helpovi tástáilte anois ar Mac le Apple silicon: an aip deisce, an freastalaí sa chúlra, a chuid nuashonruithe agus Cloudflare Tunnel.",
       },
       pullToRefresh: {
         title: "Tarraing anuas le hathnuachan ar ghuthán",
@@ -1196,7 +1195,7 @@ export const settings: Translated = {
     chatsLine: "In Hermes ar an bhfreastalaí seo.",
     license: "Ceadúnas",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Teastaíonn ceadúnas tráchtála ó Novogent d’úsáid tráchtála.",
+      "PolyForm Noncommercial 1.0.0. Teastaíonn ceadúnas tráchtála ó Helpovi d’úsáid tráchtála.",
     diagnostics: "Íoslódáil comhad diagnóisice",
     diagnosticsPreparing: "Á ullmhú…",
     diagnosticsFooter:

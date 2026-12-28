@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 
-import { session, user } from "@novogent/db/schema/auth";
-import { notificationDevice, notificationProgress } from "@novogent/db/schema/notifications";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { session, user } from "@helpovi/db/schema/auth";
+import { notificationDevice, notificationProgress } from "@helpovi/db/schema/notifications";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import type { RunningReply } from "../live/running-reply";
 import type { NoteFact } from "../schemas/notifications";
@@ -84,7 +84,7 @@ async function setup() {
             actions: [{ id: "stop", label: "Stop" }],
           }
         : null,
-    placeOf: () => ({ tag: "novogent-working-ada", href: "/bots/ada" }),
+    placeOf: () => ({ tag: "helpovi-working-ada", href: "/bots/ada" }),
     send: async (device, text, { urgency }) => {
       const payload = JSON.parse(text);
       sent.push({ device: device.id, urgency, progress: payload.progress, payload });
@@ -207,7 +207,7 @@ test("a person who stops hearing the Bot loses the line", async () => {
   await s.pass(CHANGE_MS);
   assert.deepEqual(s.sent.at(-1)?.progress, {
     device: "phone",
-    job: "novogent-working-ada",
+    job: "helpovi-working-ada",
     seq: s.sent.at(-1)?.progress.seq,
     ended: true,
   });

@@ -317,7 +317,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF in diapozitivi",
     intro:
-      "Novogent potem diapozitive pokaže v aplikaciji in poročila shranjuje kot datoteke Word in PDF, Boti pa svoje dokumente pregledajo, preden jih predajo.",
+      "Helpovi potem diapozitive pokaže v aplikaciji in poročila shranjuje kot datoteke Word in PDF, Boti pa svoje dokumente pregledajo, preden jih predajo.",
     open: "Nastavi",
     size: "Na strežnik se prenese približno {{size}}, tam pa morajo biti prosti 3 GB prostora. Ne stane nič.",
     small: "Na strežnik se prenese nekaj majhnih programov. Ne stane nič.",
@@ -342,10 +342,10 @@ export const files: Translated = {
       try: "Je tam, vendar preizkus ni dal dokumenta.",
     },
     byBot:
-      "Diapozitivi in datoteke PDF potrebujejo LibreOffice, brezplačen program, ki ga Novogent ne more sam prinesti na ta strežnik. {{main}} lahko to preveri.",
+      "Diapozitivi in datoteke PDF potrebujejo LibreOffice, brezplačen program, ki ga Helpovi ne more sam prinesti na ta strežnik. {{main}} lahko to preveri.",
     ask: "Vprašaj Bota {{main}}",
     draft:
-      "Namesti LibreOffice na ta strežnik, da bo Novogent lahko prikazoval diapozitive in shranjeval datoteke PDF. Njegov program se imenuje soffice.",
+      "Namesti LibreOffice na ta strežnik, da bo Helpovi lahko prikazoval diapozitive in shranjeval datoteke PDF. Njegov program se imenuje soffice.",
   },
   archive: {
     counting: "Štetje datotek…",
@@ -374,8 +374,7 @@ export const files: Translated = {
       outside: "Arhiv {{name}} skuša pisati zunaj svoje mape, zato ni bil razpakiran.",
       locked:
         "Arhiv {{name}} je zaklenjen z geslom. Razpakirajte ga v svojem računalniku in naložite datoteke.",
-      broken:
-        "Arhiv {{name}} je poškodovan ali ni zip, ki ga Novogent zna prebrati. Nič ni ostalo.",
+      broken: "Arhiv {{name}} je poškodovan ali ni zip, ki ga Helpovi zna prebrati. Nič ni ostalo.",
       failed: "Arhiva {{name}} ni bilo mogoče razpakirati. Nič ni ostalo.",
     },
   },
@@ -506,8 +505,8 @@ export const files: Translated = {
     back: "{{name}}: vrnjena različica: {{when}}",
     backUnnamed: "Vrnjena različica: {{when}}",
     tooLarge: "prevelika za hrambo, zato le navedena",
-    onlyListed: "Ta datoteka je s {{size}} prevelika, da bi Novogent hranil kopijo.",
-    note: "Novogent hrani zadnje različice ({{max}}) toliko dni: {{days}}, tudi ko je sama datoteka izbrisana, in varnostne kopije jih vključujejo. Odprejo jih lahko samo ljudje tega klepeta.",
+    onlyListed: "Ta datoteka je s {{size}} prevelika, da bi Helpovi hranil kopijo.",
+    note: "Helpovi hrani zadnje različice ({{max}}) toliko dni: {{days}}, tudi ko je sama datoteka izbrisana, in varnostne kopije jih vključujejo. Odprejo jih lahko samo ljudje tega klepeta.",
     others: "Predano tudi",
     othersNote: "Datoteke s skoraj enakim imenom, ki jih je Bot shranil drugam.",
     use: "Uporabi to različico",
@@ -517,11 +516,11 @@ export const files: Translated = {
     forget: "Izbriši različice",
     forgotten: "Različice so izbrisane.",
     forgetFailed: "Različic ni bilo mogoče izbrisati.",
-    missing: "Novogent ne hrani več različic te datoteke ali pa njenega klepeta ne morete odpreti.",
+    missing: "Helpovi ne hrani več različic te datoteke ali pa njenega klepeta ne morete odpreti.",
     loadError: "Različic te datoteke ni bilo mogoče prebrati.",
     confirm: {
       title: "Želite izbrisati različice datoteke {{name}}?",
-      text: "Vse različice, ki jih je hranil Novogent, se trajno izbrišejo. Sama datoteka ostane, kjer jo je shranil Bot. V prej ustvarjenih varnostnih kopijah so različice še vedno.",
+      text: "Vse različice, ki jih je hranil Helpovi, se trajno izbrišejo. Sama datoteka ostane, kjer jo je shranil Bot. V prej ustvarjenih varnostnih kopijah so različice še vedno.",
       cancel: "Obdrži jih",
       confirm: "Izbriši različice",
     },
@@ -535,7 +534,7 @@ export const files: Translated = {
     },
     space: {
       title: "Prostor za različice datotek",
-      note: "Novogent hrani različice datotek, ki jih predajo Boti. Trenutno v uporabi: {{used}}. Ko je prostor poln, gredo najstarejše prve.",
+      note: "Helpovi hrani različice datotek, ki jih predajo Boti. Trenutno v uporabi: {{used}}. Ko je prostor poln, gredo najstarejše prve.",
       nothing: "nič",
       failed: "Prostora ni bilo mogoče spremeniti.",
     },

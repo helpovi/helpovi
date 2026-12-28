@@ -1,12 +1,12 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
-import type { LiveGrant, LiveGrantBody } from "@novogent/api/schemas/voice";
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+import type { LiveGrant, LiveGrantBody } from "@helpovi/api/schemas/voice";
 
 import type { LiveLine } from "./line.ts";
 import type { LiveEngineMode, LiveHistoryMessage } from "./voice-live.ts";
 
 /**
  * Session grants for the WebSocket live engines (Grok Voice, Gemini Live, ElevenLabs):
- * the short-lived token + server-built setup Hermes mints through the Novogent server.
+ * the short-lived token + server-built setup Hermes mints through the Helpovi server.
  * Minting is the one network round trip a call start waits on besides the vendor
  * handshake, and it bills nothing, so the chat prewarms it when its call button shows
  * and the call takes the ready grant. A grant is single-use and is dropped once it is

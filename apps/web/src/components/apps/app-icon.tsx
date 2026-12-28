@@ -1,4 +1,4 @@
-import { cn } from "@novogent/ui/lib/utils";
+import { cn } from "@helpovi/ui/lib/utils";
 
 /**
  * A Lucide icon a person or a Bot chose, for a company app or a topic, drawn from the SVG the server sends as a mask over a rect of the

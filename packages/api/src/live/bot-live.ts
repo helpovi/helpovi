@@ -8,7 +8,7 @@ import {
   type HermesHub,
   type LostPrompt,
   type PendingAdmissions,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 
 import { PreviewLines } from "../files/previews";
 import type { BackupReply } from "../schemas/backup-replies";

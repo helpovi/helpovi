@@ -2,18 +2,18 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "迁移工作区",
-  intro: "把设置和 Bot 带到另一个 Novogent，或从别处导入。",
+  intro: "把设置和 Bot 带到另一个 Helpovi，或从别处导入。",
   settings: {
     title: "工作区设置",
     explain:
-      "授权范围、目标和项目、每个 Bot 的汇报对象和负责事项，以及预算，都在一个文件里。在另一个 Novogent 导入后，这些会记为其所有者的更改，逐项列入变更记录，都可以撤销。成员、职位和历史记录留在这里。",
+      "授权范围、目标和项目、每个 Bot 的汇报对象和负责事项，以及预算，都在一个文件里。在另一个 Helpovi 导入后，这些会记为其所有者的更改，逐项列入变更记录，都可以撤销。成员、职位和历史记录留在这里。",
     export: "导出设置",
     exporting: "正在导出…",
     exportFailed: "设置导出失败，请重试。",
     import: "导入设置",
     importing: "正在导入…",
     ownerOnly: "只有所有者可以导出或导入工作区的设置和 Bot。",
-    notSettings: "这不是 Novogent 设置文件。",
+    notSettings: "这不是 Helpovi 设置文件。",
     tooLong: "文件中的授权范围太长，放不进 Bot 的指令。",
     unreachable: "暂时无法读取 Bot，因此没有导入任何内容。请稍后重试。",
     importFailed: "设置导入失败，请重试。",

@@ -1,4 +1,4 @@
-import { chatDraft } from "@novogent/db/schema/drafts";
+import { chatDraft } from "@helpovi/db/schema/drafts";
 import { and, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 

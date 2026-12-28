@@ -1,8 +1,8 @@
-import { SCALE_STEPS } from "@novogent/tokens";
+import { SCALE_STEPS } from "@helpovi/tokens";
 import { createCn } from "cn/config";
 
 /**
- * Class-name merging that knows Novogent's own scale steps. Without them `text-footnote` reads as a
+ * Class-name merging that knows Helpovi's own scale steps. Without them `text-footnote` reads as a
  * text colour, so `cn("text-ink-2", "text-footnote")` would drop the colour, and `rounded-face`,
  * `shadow-float` or `tracking-code` would not replace the step they override.
  */

@@ -1,4 +1,4 @@
-import { fileSize } from "@novogent/core";
+import { fileSize } from "@helpovi/core";
 import {
   handedVersionKey,
   useFileBots,
@@ -6,15 +6,15 @@ import {
   useHandedFile,
   useSayBot,
   type VersionRow,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
-import { Menu } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
+import { Menu } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Ellipsis, FileText, RotateCcw, Share, Trash2 } from "lucide-react-native";
 import { useRef, useState } from "react";
 import { View } from "react-native";

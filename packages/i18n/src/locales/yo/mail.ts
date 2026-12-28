@@ -171,9 +171,9 @@ export const mail: Translated = {
     files: "Pẹ̀lú rẹ̀: {{files}}",
   },
   letter: {
-    answer: "{{name}} dáhùn èyí nínú Novogent. Gbogbo ìtàkùrọ̀sọ náà: {{url}}",
-    confirmSubject: "Jẹ́rìí sí àdírẹ́sì ímeèlì rẹ fún Novogent",
+    answer: "{{name}} dáhùn èyí nínú Helpovi. Gbogbo ìtàkùrọ̀sọ náà: {{url}}",
+    confirmSubject: "Jẹ́rìí sí àdírẹ́sì ímeèlì rẹ fún Helpovi",
     confirm:
-      "Ẹ ǹlẹ́ o,\n\ntí o bá jẹ́rìí sí {{address}}, o lè máa fi ímeèlì ránṣẹ́ sí {{name}} láti ibẹ̀, kí o sì rí ìdáhùn gbà níbí.\n\nṢí líǹkì yìí nígbà tí o ti wọlé sínú àkáǹtì Novogent tìrẹ. Ó ń ṣiṣẹ́ fún ọjọ́ kan:\n{{url}}\n\nTí o kò bá mọ ohun tí èyí dá lé, má ṣe nǹkan kan.",
+      "Ẹ ǹlẹ́ o,\n\ntí o bá jẹ́rìí sí {{address}}, o lè máa fi ímeèlì ránṣẹ́ sí {{name}} láti ibẹ̀, kí o sì rí ìdáhùn gbà níbí.\n\nṢí líǹkì yìí nígbà tí o ti wọlé sínú àkáǹtì Helpovi tìrẹ. Ó ń ṣiṣẹ́ fún ọjọ́ kan:\n{{url}}\n\nTí o kò bá mọ ohun tí èyí dá lé, má ṣe nǹkan kan.",
   },
 };

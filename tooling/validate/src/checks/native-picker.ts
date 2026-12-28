@@ -8,7 +8,7 @@ import { isTestPath } from "../utils";
 /**
  * Check: Native picker
  *
- * web-ui.md "Use Novogent's own controls": a choice, a date or a time is picked through Novogent's
+ * web-ui.md "Use Helpovi's own controls": a choice, a date or a time is picked through Helpovi's
  * components, never through a control whose list or calendar the browser and the system draw.
  * Those popups ignore the theme, the tokens and the type scale (a white list with near-white
  * options in dark mode) and look different in every browser. In web markup (`apps/web/src`,
@@ -22,17 +22,17 @@ const CHECK_ID = "native-picker";
 
 const ELEMENTS: Record<string, string> = {
   select:
-    "Use Select from @novogent/ui/components/select, or a DropdownMenu when the choice runs an action.",
-  option: "Give the choices to Select from @novogent/ui/components/select as its options.",
+    "Use Select from @helpovi/ui/components/select, or a DropdownMenu when the choice runs an action.",
+  option: "Give the choices to Select from @helpovi/ui/components/select as its options.",
   datalist:
-    "Use Select from @novogent/ui/components/select, or a Base UI Combobox in packages/ui when free text is allowed.",
+    "Use Select from @helpovi/ui/components/select, or a Base UI Combobox in packages/ui when free text is allowed.",
 };
 
 const INPUT_TYPES: Record<string, string> = {
   date: "Use DateField from @/components/date-field.",
   time: "Use TimeField from @/components/time-field.",
   "datetime-local": "Use DateField and TimeField from @/components side by side.",
-  month: "Use Select from @novogent/ui/components/select for the month and the year.",
+  month: "Use Select from @helpovi/ui/components/select for the month and the year.",
   week: "Use DateField from @/components/date-field.",
 };
 

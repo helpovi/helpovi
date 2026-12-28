@@ -1,5 +1,5 @@
-import type { CheckedLine } from "@novogent/db/schema/checks";
-import { kanban } from "@novogent/hermes";
+import type { CheckedLine } from "@helpovi/db/schema/checks";
+import { kanban } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { CHECK_ROUNDS, type CardView } from "../schemas/board";
@@ -116,7 +116,7 @@ const openPoints = (lines: readonly CheckedLine[]) =>
     .join("\n");
 
 const howToReport = (card: CardView) =>
-  `Call run_novogent_action with action "board.reportCheck" and the input {"id": "${card.id}", "lines": [{"met": true or false, "proof": "the file, link or sentence that shows it, or what is missing"}], "left": "what stays open once it is done, if anything"}, with one entry for each of these ${card.doneWhen.length} lines in this order:\n${numbered(card.doneWhen)}\nWrite proof and left in the language of the card. The answer says what to do next.`;
+  `Call run_helpovi_action with action "board.reportCheck" and the input {"id": "${card.id}", "lines": [{"met": true or false, "proof": "the file, link or sentence that shows it, or what is missing"}], "left": "what stays open once it is done, if anything"}, with one entry for each of these ${card.doneWhen.length} lines in this order:\n${numbered(card.doneWhen)}\nWrite proof and left in the language of the card. The answer says what to do next.`;
 
 /** What the checker does with its verdict, in Hermes's own tools. */
 function nextStep({ passed, round }: Pick<VerdictRow, "passed" | "round">): string {

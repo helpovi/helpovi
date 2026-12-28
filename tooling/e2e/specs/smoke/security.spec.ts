@@ -209,7 +209,7 @@ test("a code on this page signs a phone in, and the phone appears among the devi
 
   // The phone: a client with no cookie of this browser.
   const phone = await playwright.request.newContext({
-    userAgent: "Novogent/0.0.0 (iPhone)",
+    userAgent: "Helpovi/0.0.0 (iPhone)",
     extraHTTPHeaders: { origin: stack.web },
   });
   const pair = () => phone.post(`${stack.web}/api/auth/phone/pair`, { data: { code } });

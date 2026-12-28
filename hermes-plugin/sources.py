@@ -1,6 +1,6 @@
 """Links, email addresses and numbers a Bot sends without having read them, held once.
 
-While the operating policy says so (`novogent/check-sends.json`, written by the Novogent server), the
+While the operating policy says so (`helpovi/check-sends.json`, written by the Helpovi server), the
 `llm_request` middleware notes what each conversation holds: tools' and helpers' answers, the person's
 words and the company's facts, never what the Bot wrote itself. A send, or a document a connection
 shares, that names something else is held once with the names, so the Bot looks again or removes them;
@@ -20,7 +20,7 @@ from . import notes, sends
 CHECK_FILE = "check-sends.json"
 
 # The words `packages/hermes/src/events.ts` knows a held step by; no text that holds them is a source.
-MARK = "[Novogent check]"
+MARK = "[Helpovi check]"
 MESSAGE = (
     MARK + " Not sent yet. Nothing you read in this conversation holds: {items}. Look each one up again, "
     "or correct or remove it. Then make the call again: it is not held for these a second time."
@@ -64,7 +64,7 @@ _conversations: OrderedDict[str, _Conversation] = OrderedDict()
 def on(root: Path) -> bool:
     """Whether the policy has sends checked; a file that is missing or broken checks none."""
     try:
-        stored = json.loads((root / "novogent" / CHECK_FILE).read_text(encoding="utf-8"))
+        stored = json.loads((root / "helpovi" / CHECK_FILE).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return False
     return isinstance(stored, dict) and stored.get("check") is True

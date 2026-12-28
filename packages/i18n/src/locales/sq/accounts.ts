@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Modelet nuk ngarkohen dot tani. Kontrollo nëse Hermes po punon, pastaj provo përsëri.",
-  readOnly: "Modelet dhe shërbimet i ndryshon vetëm personi që instaloi Novogent.",
+  readOnly: "Modelet dhe shërbimet i ndryshon vetëm personi që instaloi Helpovi.",
   defaultTitle: "Modeli i parazgjedhur",
   defaultNone: "Ende asnjë",
   defaultFooter:
@@ -147,7 +147,7 @@ export const accounts: Translated = {
     credentialsTitle: "Çelësat dhe llogaritë",
     credentialsFooter:
       "Hermes i përdor këto për {{name}}. Kur njëra arrin kufirin, kalon vetë te tjetra.",
-    credentialsNone: "U konfigurua jashtë Novogent, ndaj administrohet atje.",
+    credentialsNone: "U konfigurua jashtë Helpovi, ndaj administrohet atje.",
     account: "Llogaria e lidhur",
     credentialState: {
       ok: "Gati",
@@ -209,7 +209,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Botët në këtë kompjuter nuk do t’i përdorin dot modelet e tij derisa ta lidhësh përsëri.",
   disconnectBodyCurrent:
-    "{{bot}} po e përdor tani. Novogent do ta kalojë këtë Bot te një shërbim tjetër që ke lidhur.",
+    "{{bot}} po e përdor tani. Helpovi do ta kalojë këtë Bot te një shërbim tjetër që ke lidhur.",
   disconnectFailed: "{{name}} nuk u shkëput. Provo përsëri.",
   disconnected: "{{name}} u shkëput",
   pictures: "Lejo Botët të krijojnë imazhe",
@@ -278,7 +278,7 @@ export const accounts: Translated = {
     hide: "Fshih çelësin",
     getAt: "Merr një çelës te {{host}}",
     privacy:
-      "Çelësi shkon te Hermes në kompjuterin që po konfiguron. Novogent nuk e shfaq më kurrë.",
+      "Çelësi shkon te Hermes në kompjuterin që po konfiguron. Helpovi nuk e shfaq më kurrë.",
     connect: "Lidh",
     checking: "Po kontrollohet çelësi…",
     rejected: "Ky çelës nuk funksionoi. Kontrolloje dhe provo përsëri.",

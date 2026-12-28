@@ -251,8 +251,7 @@ export const messaging: Translated = {
     note: "{{name}} responde lá com a mesma memória.",
     tokenOpen: "Já tens um bot do BotFather?",
     tokenLabel: "Token do bot",
-    tokenHint:
-      "O BotFather dá-te este token quando crias um bot. O Novogent não volta a mostrá-lo.",
+    tokenHint: "O BotFather dá-te este token quando crias um bot. O Helpovi não volta a mostrá-lo.",
     tokenInvalid: "Isso não parece o token de um bot. Volta a copiá-lo do BotFather.",
     tokenRefused: "O Hermes não aceitou esse token. Volta a copiá-lo do BotFather.",
     tokenSave: "Ligar este bot",
@@ -278,7 +277,7 @@ export const messaging: Translated = {
     stepLinked: "Toca em Dispositivos associados e depois em Associar um dispositivo.",
     stepScan: "Aponta a câmara para este código.",
     ownPhone:
-      "Estás a usar este telemóvel? Abre o Novogent num computador e lê o código a partir daí.",
+      "Estás a usar este telemóvel? Abre o Helpovi num computador e lê o código a partir daí.",
     waiting: "À espera do WhatsApp",
     saving: "A associar {{name}}…",
     savingAs: "A verificar a ligação a {{account}}…",

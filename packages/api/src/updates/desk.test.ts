@@ -5,9 +5,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { auditEntry } from "@novogent/db/schema/company";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { layoutOf } from "@novogent/installer";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { layoutOf } from "@helpovi/installer";
 import {
   keyLine,
   packageUrl,
@@ -16,13 +16,13 @@ import {
   writeRun,
   type ReleaseManifest,
   type ReleaseRun,
-} from "@novogent/installer/release";
+} from "@helpovi/installer/release";
 
 import { updateChangeSchema } from "../schemas/updates";
 import { UpdateDesk, UpdateRefused, type UpdateParts } from "./desk";
 import type { UpdateNews } from "./tell";
 
-// Novogent's own updates on an installation in a temporary folder: what the timer does with a
+// Helpovi's own updates on an installation in a temporary folder: what the timer does with a
 // signed release, what owners are told and how often, and what their presses change. The channel
 // and the updating process are stand-ins; the keys are made for each run.
 
@@ -46,7 +46,7 @@ const seal = (version: string, fields: Partial<ReleaseManifest> = {}) =>
   sealRelease(
     {
       schema: 1,
-      product: "novogent",
+      product: "helpovi",
       version,
       builtAt: `2026-12-${version.endsWith("9") ? 12 : 10}T00:00:00.000Z`,
       commit: "a".repeat(40),
@@ -112,7 +112,7 @@ function runNow(build: typeof OLD): void {
   const { version, builtAt } = build;
   writeFileSync(
     join(root, "package.json"),
-    JSON.stringify({ name: "novogent", version, novogent: { commit: null, builtAt } }),
+    JSON.stringify({ name: "helpovi", version, helpovi: { commit: null, builtAt } }),
   );
   rmSync(layout.current, { force: true });
   symlinkSync(root, layout.current);
@@ -136,7 +136,7 @@ const records = async () =>
 
 beforeEach(() => {
   store = createTestDatabase();
-  home = mkdtempSync(join(realpathSync(tmpdir()), "novogent-desk-"));
+  home = mkdtempSync(join(realpathSync(tmpdir()), "helpovi-desk-"));
   now = Date.now();
   told = [];
   withdrawn = [];

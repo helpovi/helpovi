@@ -1,4 +1,4 @@
-import type { Routine, Schedule, Weekday, When } from "@novogent/api/schemas/routines";
+import type { Routine, Schedule, Weekday, When } from "@helpovi/api/schemas/routines";
 
 import { dateFormat, dayKey, daysApart, isZone, readerZone, wallClock } from "../reader-clock.ts";
 import { firingOf, isClocked, type Clocked } from "./clocked.ts";

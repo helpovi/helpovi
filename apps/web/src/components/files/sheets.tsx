@@ -1,10 +1,10 @@
-import { entryNameSchema, type FolderEntry } from "@novogent/api/schemas/files";
-import { parentOf } from "@novogent/core";
-import { useMoveFolders } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, fieldClass } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+import { entryNameSchema, type FolderEntry } from "@helpovi/api/schemas/files";
+import { parentOf } from "@helpovi/core";
+import { useMoveFolders } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, fieldClass } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ChevronRight, CornerLeftUp, Folder } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 

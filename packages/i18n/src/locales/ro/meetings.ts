@@ -22,7 +22,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} nu poate intra în apeluri aici",
-    body: "Computerul lui, sau versiunea extensiei Google Meet de pe el, nu funcționează cu asta. O actualizare Novogent o poate readuce.",
+    body: "Computerul lui, sau versiunea extensiei Google Meet de pe el, nu funcționează cu asta. O actualizare Helpovi o poate readuce.",
   },
   away: "Computerul Botului {{name}} nu răspunde momentan, deci nu poate intra într-un apel.",
   noRight:

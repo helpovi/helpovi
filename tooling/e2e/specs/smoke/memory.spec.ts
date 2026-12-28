@@ -19,7 +19,7 @@ const fixtures = useDevelopmentBots();
 
 // The company's memory (ADR-026) on the development Honcho that `pnpm dev:honcho` runs: turned on
 // from Settings, a company fact added, found, forgotten and brought back from its history, recalled
-// by a Bot's turn through Novogent's memory provider, and the Bot memory page showing what the Bot
+// by a Bot's turn through Helpovi's memory provider, and the Bot memory page showing what the Bot
 // learned; a team of the chart with its own memory page and the setting for which teams learn.
 // Turning memory on makes the memory Bot on the development Hermes; the run turns memory
 // off and deletes that Bot before it ends, so the development Hermes keeps only ada and bora on
@@ -38,7 +38,7 @@ function devHoncho(): { url: string; key: string } | null {
   try {
     const parsed: unknown = JSON.parse(
       readFileSync(
-        process.env.NOVOGENT_SMOKE_HONCHO_FILE ?? join(repository, ".dev/honcho/connection.json"),
+        process.env.HELPOVI_SMOKE_HONCHO_FILE ?? join(repository, ".dev/honcho/connection.json"),
         "utf8",
       ),
     );
@@ -59,7 +59,7 @@ const company = (page: Page) => page.locator('[data-learned="company"]');
 const facts = (page: Page) => company(page).locator("li", { has: page.locator("[data-fact]") });
 
 /**
- * Opens "Use a Honcho you already run", which starts closed where Novogent can set Honcho up on its
+ * Opens "Use a Honcho you already run", which starts closed where Helpovi can set Honcho up on its
  * own computer, and waits for the form that turns memory on with such a Honcho.
  */
 async function showTurnOn(page: Page): Promise<void> {
@@ -171,12 +171,12 @@ test("memory starts off, and an address where no Honcho answers is refused", asy
   await expect(turnOnForm(page).locator('input[aria-invalid="true"]')).toHaveCount(1);
   const unreachable = await alert.innerText();
 
-  // The model address on the same page is Novogent's, the one Honcho is given, and is named so.
+  // The model address on the same page is Helpovi's, the one Honcho is given, and is named so.
   const own = /http\S+/.exec(await page.locator("#memory-model-address").innerText())?.[0] ?? "";
   expect(own, "the page shows the model address").toContain("/memory-model/v1");
   await fillTurnOn(page, own, unreachableCompany, unreachablePrivate);
   await expect(alert).toBeVisible({ timeout: 60_000 });
-  await expect(alert, "Novogent's own address is refused as such").not.toHaveText(unreachable);
+  await expect(alert, "Helpovi's own address is refused as such").not.toHaveText(unreachable);
 });
 
 test("memory's models are picked in Settings, and Honcho's calls run on them through Hermes", async ({
@@ -235,7 +235,7 @@ test("memory's models are picked in Settings, and Honcho's calls run on them thr
   await page.getByRole("option", { name: /fake/i }).click(ACT);
   const typed = sheet.getByRole("textbox");
   await expect(typed).toBeVisible({ timeout: 60_000 });
-  await typed.fill("novogent-fake-embedding", ACT);
+  await typed.fill("helpovi-fake-embedding", ACT);
   await sheet.locator('button[type="submit"]').click(ACT);
   await expect(sheet.getByRole("alert"), "a model that makes no embeddings is refused").toBeVisible(
     {

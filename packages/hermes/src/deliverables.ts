@@ -10,7 +10,7 @@ import { withPictures } from "./page-pictures";
 // A Bot hands a file over by naming it in its reply: a `MEDIA:<path>` line, or a bare absolute or
 // `~/` path with a deliverable extension (Hermes's deliverable mode, user-guide/features/
 // deliverable-mode.md). Hermes's messaging gateways turn those into attachments; its socket clients
-// read the reply text, so Novogent finds them the same way. The extension list and the patterns
+// read the reply text, so Helpovi finds them the same way. The extension list and the patterns
 // follow `MEDIA_DELIVERY_EXTS`, `MEDIA_TAG_CLEANUP_RE` and `extract_local_files` in
 // gateway/platforms/base.py at 0.23.4. Every person in the company sees a Bot's chat, so only
 // Hermes's strict roots are served: its caches and the company's working folder.

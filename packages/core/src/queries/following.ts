@@ -1,5 +1,5 @@
-import { FOLLOWING_DAYS, type Matter, type MatterEntry } from "@novogent/api/schemas/following";
-import { useTranslation } from "@novogent/i18n";
+import { FOLLOWING_DAYS, type Matter, type MatterEntry } from "@helpovi/api/schemas/following";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import {

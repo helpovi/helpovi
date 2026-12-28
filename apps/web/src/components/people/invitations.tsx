@@ -1,4 +1,4 @@
-import type { Invitation } from "@novogent/api/schemas/access";
+import type { Invitation } from "@helpovi/api/schemas/access";
 import {
   invitationLink,
   type InvitationInput,
@@ -6,12 +6,12 @@ import {
   useInvitations,
   useInvitationTime,
   useInvitationWords,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
 import { useId, useRef, useState } from "react";
 
 import { BotFace } from "@/components/bot-face";

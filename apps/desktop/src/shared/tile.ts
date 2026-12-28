@@ -1,4 +1,4 @@
-import { hueHex, inkOn } from "@novogent/tokens";
+import { hueHex, inkOn } from "@helpovi/tokens";
 
 import { make } from "./page.ts";
 

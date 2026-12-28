@@ -8,10 +8,10 @@ import { changePlatform } from "./messaging";
 import { BindingError } from "../company/bindings";
 import { publishCompany } from "../company/delivery";
 import { runProfile } from "../company/profile-dispatch";
-import { accessChanged } from "@novogent/auth/bot-access";
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { hermesSettings } from "@novogent/hermes";
+import { accessChanged } from "@helpovi/auth/bot-access";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { hermesSettings } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
@@ -261,7 +261,7 @@ export const companyRouter = {
     .handler(({ context, input }) => writeName(context.db, context.person.id, input.name)),
 
   /**
-   * The owner picks the company's time zone. Novogent's own reviews move with it, unless a person
+   * The owner picks the company's time zone. Helpovi's own reviews move with it, unless a person
    * put them on another clock; every other routine keeps the zone it was set in. The reviews move
    * first, so a Bot out of reach leaves the zone as it was.
    */
@@ -891,7 +891,7 @@ export const companyRouter = {
 
   /**
    * Whether the Bot's sessions carry the operating policy and the company tools, and whether the
-   * server tried to give a Bot made outside Novogent both and could not.
+   * server tried to give a Bot made outside Helpovi both and could not.
    */
   botTools: protectedProcedure
     .input(z.object({ botId: botIdSchema }))
@@ -902,7 +902,7 @@ export const companyRouter = {
       return { on: result.on, failed: !result.on && joinFailed(context.db, input.botId) };
     }),
 
-  /** Gives a Bot the company tools and policy, as every Bot Novogent makes gets them. */
+  /** Gives a Bot the company tools and policy, as every Bot Helpovi makes gets them. */
   joinBot: superadminProcedure
     .input(z.object({ botId: botIdSchema }))
     .output(z.object({ on: z.boolean(), failed: z.boolean() }))

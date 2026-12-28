@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Ìsopọ̀",
   intro: "Ìsopọ̀ tí {{name}} lè lò fún ọ. Ẹ̀ẹ̀kan péré ni wàá wọlé sí ọ̀kọ̀ọ̀kan.",
   insecure:
-    "Orí https tàbí kọ̀ǹpútà yìí nìkan ni ọ̀pọ̀ ìsopọ̀ ti ń jẹ́ kí o wọlé. Ṣí Novogent lórí https láti so wọ́n pọ̀.",
+    "Orí https tàbí kọ̀ǹpútà yìí nìkan ni ọ̀pọ̀ ìsopọ̀ ti ń jẹ́ kí o wọlé. Ṣí Helpovi lórí https láti so wọ́n pọ̀.",
   search: "Wá ìsopọ̀",
   noMatch: "Kò sí ìsopọ̀ tó bá “{{query}}” mu.",
   onBot: "Èyí tí {{name}} ń lò",
@@ -36,7 +36,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "Ń ṣí {{service}}…",
-    signInNote: "Ojú ìwé {{service}} fúnra rẹ̀ ni wàá ti wọlé. Novogent kì í rí ọ̀rọ̀ aṣínà rẹ láé.",
+    signInNote: "Ojú ìwé {{service}} fúnra rẹ̀ ni wàá ti wọlé. Helpovi kì í rí ọ̀rọ̀ aṣínà rẹ láé.",
     openNote: "{{service}} máa bẹ̀rẹ̀ iṣẹ́ ní kété tí o bá ti fi kún un. Kò nílò ìwọlé kankan.",
     signingIn: "Wọlé lójú ìwé {{service}}, kí o sì padà síbí.",
     openAgain: "Tún ojú ìwé ìwọlé ṣí",
@@ -67,7 +67,7 @@ export const connections: Translated = {
     partner:
       "{{app}} ń so pọ̀ nípasẹ̀ Nous Research, àwọn tó ṣe Hermes. Ohun tí Bot kà tàbí yí padà níbẹ̀ ń gba inú sáfà wọn kọjá. Ọ̀fẹ́ ni ìsopọ̀ náà.",
     asked:
-      "Nígbà tí àkáǹtì kan bá wà ní ìsopọ̀, Novogent ń bi Nous Research ní nǹkan bí ẹ̀ẹ̀kan ní wákàtí kan, àti díẹ̀ ṣáájú iṣẹ́ déédéé tó ń lò ó, bóyá ìwọlé rẹ̀ ṣì ń ṣiṣẹ́. Kì í ka ímeèlì, kàlẹ́ńdà tàbí àtẹ̀jíṣẹ́ rẹ.",
+      "Nígbà tí àkáǹtì kan bá wà ní ìsopọ̀, Helpovi ń bi Nous Research ní nǹkan bí ẹ̀ẹ̀kan ní wákàtí kan, àti díẹ̀ ṣáájú iṣẹ́ déédéé tó ń lò ó, bóyá ìwọlé rẹ̀ ṣì ń ṣiṣẹ́. Kì í ka ímeèlì, kàlẹ́ńdà tàbí àtẹ̀jíṣẹ́ rẹ.",
     signInWith: "Fi {{service}} wọlé",
     asking: "Ń béèrè ojú ìwé ìwọlé…",
     waiting:
@@ -163,8 +163,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Olùpèsè yìí kò tíì gba Hermes láàyè láti wọlé.",
     insecure:
-      "Orí àdírẹ́sì tó ní ààbò nìkan ni olùpèsè yìí ti ń jẹ́ kí o wọlé. Ṣí Novogent lórí https láti so ó pọ̀.",
-    returnRefused: "Olùpèsè yìí kò gba àdírẹ́sì Novogent.",
+      "Orí àdírẹ́sì tó ní ààbò nìkan ni olùpèsè yìí ti ń jẹ́ kí o wọlé. Ṣí Helpovi lórí https láti so ó pọ̀.",
+    returnRefused: "Olùpèsè yìí kò gba àdírẹ́sì Helpovi.",
     expired: "Ìwọlé náà pẹ́ jù. Tún gbìyànjú.",
     rejected: "Ìwọlé náà kò parí: a fagi lé e ní ojú ìwé olùpèsè náà.",
     failed: "Kò so pọ̀. Tún gbìyànjú láìpẹ́.",
@@ -198,14 +198,14 @@ export const connections: Translated = {
   return: {
     title: "Ìwọlé",
     finishing: "Ń parí ìwọlé…",
-    received: "O ti wọlé sí {{service}}. O lè pa táàbù yìí dé, kí o sì padà sí Novogent.",
-    expired: "Ìwọlé yìí ti parí. Padà sí Novogent, kí o sì tún {{service}} so pọ̀.",
+    received: "O ti wọlé sí {{service}}. O lè pa táàbù yìí dé, kí o sì padà sí Helpovi.",
+    expired: "Ìwọlé yìí ti parí. Padà sí Helpovi, kí o sì tún {{service}} so pọ̀.",
     used: "Ìwọlé yìí ti parí tẹ́lẹ̀. O lè pa táàbù yìí dé.",
     refused: "Ẹlòmíràn ló bẹ̀rẹ̀ ìwọlé yìí. So {{service}} pọ̀ láti inú àkáǹtì tìrẹ.",
-    signedOut: "Wọlé sí Novogent nínú aṣàwákiri yìí, kí o sì tún {{service}} so pọ̀.",
-    failed: "Ìwọlé náà kò parí. Padà sí Novogent, kí o sì tún gbìyànjú.",
+    signedOut: "Wọlé sí Helpovi nínú aṣàwákiri yìí, kí o sì tún {{service}} so pọ̀.",
+    failed: "Ìwọlé náà kò parí. Padà sí Helpovi, kí o sì tún gbìyànjú.",
     denied: "Ìwọlé náà kò parí: a fagi lé e ní ojú ìwé {{service}}.",
-    goBack: "Padà sí Novogent",
+    goBack: "Padà sí Helpovi",
   },
   card: {
     title_other: "{{name}} fẹ́ fi ìsopọ̀ {{count}} kún un",

@@ -1,6 +1,6 @@
-import { bySomeoneElse, timeHeader, type Reader, type TimelineEntry } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { bySomeoneElse, timeHeader, type Reader, type TimelineEntry } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import {
   AlarmClock,
   Brain,

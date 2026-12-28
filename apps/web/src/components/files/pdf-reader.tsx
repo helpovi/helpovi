@@ -1,6 +1,6 @@
-import { wordsAround, type MarkPlace } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui/components/button";
+import { wordsAround, type MarkPlace } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui/components/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getDocument, GlobalWorkerOptions, TextLayer, type PDFDocumentProxy } from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";

@@ -1,5 +1,5 @@
-import { maskSecrets } from "@novogent/api/schemas/bring-over";
-import { conversationPlace } from "@novogent/api/schemas/conversation";
+import { maskSecrets } from "@helpovi/api/schemas/bring-over";
+import { conversationPlace } from "@helpovi/api/schemas/conversation";
 
 import type { ChatFileDoor } from "../files/chat-files.ts";
 import type { RoomEntry } from "../groups/room.ts";

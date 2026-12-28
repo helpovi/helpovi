@@ -1,10 +1,10 @@
 import EXUpdates
 import ExpoModulesCore
 
-private let addressKey = "com.novogent.update.address"
-private let settledKey = "com.novogent.update.settled"
+private let addressKey = "com.helpovi.update.address"
+private let settledKey = "com.helpovi.update.settled"
 /// One name for every server, so that the app finds the code it has whichever server it follows.
-private let scopeKey = "com.novogent.bot"
+private let scopeKey = "com.helpovi.bot"
 private let firstWaitMs = 8_000
 
 public final class UpdateAddressModule: Module {

@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { LocalJob, LocalModel, LocalModelsOverview } from "@novogent/api/schemas/local-models";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { LocalJob, LocalModel, LocalModelsOverview } from "@helpovi/api/schemas/local-models";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";

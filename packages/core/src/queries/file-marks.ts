@@ -1,9 +1,9 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { AppSummary } from "@novogent/api/schemas/apps";
-import type { DraftQuote } from "@novogent/api/schemas/drafts";
-import type { FileMark, MarkPlace, PartRole } from "@novogent/api/schemas/file-marks";
-import type { FolderEntry } from "@novogent/api/schemas/files";
-import { useTranslation } from "@novogent/i18n";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { AppSummary } from "@helpovi/api/schemas/apps";
+import type { DraftQuote } from "@helpovi/api/schemas/drafts";
+import type { FileMark, MarkPlace, PartRole } from "@helpovi/api/schemas/file-marks";
+import type { FolderEntry } from "@helpovi/api/schemas/files";
+import { useTranslation } from "@helpovi/i18n";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 

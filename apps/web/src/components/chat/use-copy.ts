@@ -1,4 +1,4 @@
-import { useCopied } from "@novogent/core/queries";
+import { useCopied } from "@helpovi/core/queries";
 
 /** Puts text on the clipboard; `copied` is true for a moment after it worked, a failure is said. */
 export const useCopy = (failed?: string) => useCopied(copyText, failed);

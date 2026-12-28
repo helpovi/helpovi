@@ -22,7 +22,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "Il-Bot {{name}} ma jistax jidħol f’telefonati hawn",
-    body: "Il-kompjuter tiegħu, jew il-verżjoni tal-add-on ta’ Google Meet li hemm fuqu, ma jaħdmux ma’ dan. Aġġornament ta’ Novogent jista’ jirranġah.",
+    body: "Il-kompjuter tiegħu, jew il-verżjoni tal-add-on ta’ Google Meet li hemm fuqu, ma jaħdmux ma’ dan. Aġġornament ta’ Helpovi jista’ jirranġah.",
   },
   away: "Il-kompjuter ta’ {{name}} bħalissa mhux qed jirrispondi, għalhekk il-Bot ma jistax jidħol f’telefonata.",
   noRight:

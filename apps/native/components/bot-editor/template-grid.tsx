@@ -1,11 +1,11 @@
-import type { RoleSummary } from "@novogent/api/schemas/plans";
-import { profileNameFor, suggestName } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { RoleSummary } from "@helpovi/api/schemas/plans";
+import { profileNameFor, suggestName } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Import, Link2, MessageCircle, MessagesSquare, Plus } from "lucide-react-native";
 import { View } from "react-native";
 

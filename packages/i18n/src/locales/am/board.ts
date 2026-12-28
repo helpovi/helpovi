@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "እዚህ ጣል",
   cardMenu: "የ{{title}} አማራጮች",
   loadError: "ሰሌዳውን ማንበብ አልተቻለም።",
-  unreachable: "አሁን ከሰሌዳው ጋር መገናኘት አልተቻለም። Novogent መሞከሩን ይቀጥላል።",
+  unreachable: "አሁን ከሰሌዳው ጋር መገናኘት አልተቻለም። Helpovi መሞከሩን ይቀጥላል።",
   offline: "አንዳንድ ሰሌዳዎች ሊገኙ አልቻሉም። የተግባራቱ ዝርዝር ላይሟላ ይችላል።",
   tasksUnavailable: "ተግባራቱ ሊገኙ አልቻሉም",
   unknownBot: "ያልታወቀ ቦት",
@@ -300,8 +300,7 @@ export const board: Translated = {
     sent: "ተመልሶ ተልኳል",
     sentWithLater: "ተመልሶ ተልኳል። «ቀልብስ» ተግባራቱን ወደነበሩበት ይመልሳል፤ የቆመውን ሥራ ግን አያስቀጥልም።",
     undone: "ተግባራቱ ወደነበሩበት ተመልሰዋል",
-    undoUnread:
-      "ይህ ተግባር እንደገና ተጠናቋል። የትኞቹ ተከታይ ተግባራት እንደ አዲስ እንደጀመሩ Novogent ማየት ስላልቻለ ሰሌዳውን ይፈትሹ።",
+    undoUnread: "ይህ ተግባር እንደገና ተጠናቋል። የትኞቹ ተከታይ ተግባራት እንደ አዲስ እንደጀመሩ Helpovi ማየት ስላልቻለ ሰሌዳውን ይፈትሹ።",
     undoPart_one: "{{count}} ተግባር ወደ ቦታው መመለስ አልተቻለም። ሰሌዳው ላይ ይፈትሹት።",
     undoPart_other: "{{count}} ተግባራትን ወደ ቦታቸው መመለስ አልተቻለም። ሰሌዳው ላይ ይፈትሿቸው።",
   },

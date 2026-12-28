@@ -5,7 +5,7 @@ export const connections: Translated = {
   intro:
     "Ceangail atá {{name}} in ann a úsáid duit. Logálann tú isteach ar gach ceann uair amháin.",
   insecure:
-    "Ní logálann formhór na gceangal isteach ach thar https nó ar an ríomhaire seo. Oscail Novogent thar https chun iad a cheangal.",
+    "Ní logálann formhór na gceangal isteach ach thar https nó ar an ríomhaire seo. Oscail Helpovi thar https chun iad a cheangal.",
   search: "Cuardaigh ceangail",
   noMatch: "Níl aon toradh ar “{{query}}”.",
   onBot: "Ag {{name}}",
@@ -43,7 +43,7 @@ export const connections: Translated = {
   detail: {
     opening: "{{service}} á oscailt…",
     signInNote:
-      "Logálann tú isteach ar leathanach {{service}} féin. Ní fheiceann Novogent do phasfhocal riamh.",
+      "Logálann tú isteach ar leathanach {{service}} féin. Ní fheiceann Helpovi do phasfhocal riamh.",
     openNote:
       "Oibríonn {{service}} chomh luath agus a chuireann tú leis é; níl aon logáil isteach ann.",
     signingIn: "Logáil isteach ar leathanach {{service}}, agus tar ar ais anseo ansin.",
@@ -80,7 +80,7 @@ export const connections: Translated = {
     partner:
       "Ceanglaítear {{app}} trí Nous Research, an dream a rinne Hermes. Téann gach rud a léann nó a athraíonn Bot ann trína gcuid freastalaithe. Tá an ceangal saor in aisce.",
     asked:
-      "Fad atá cuntas ceangailte, fiafraíonn Novogent de Nous Research thart ar gach uair an chloig, agus go gairid roimh ghnáthamh a úsáideann é, an bhfuil sé logáilte isteach fós. Ní léann sé do phost, d’fhéilire ná do theachtaireachtaí.",
+      "Fad atá cuntas ceangailte, fiafraíonn Helpovi de Nous Research thart ar gach uair an chloig, agus go gairid roimh ghnáthamh a úsáideann é, an bhfuil sé logáilte isteach fós. Ní léann sé do phost, d’fhéilire ná do theachtaireachtaí.",
     signInWith: "Logáil isteach: {{service}}",
     asking: "Leathanach na logála isteach á iarraidh…",
     waiting:
@@ -184,8 +184,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Ní cheadaíonn an tseirbhís seo do Hermes logáil isteach uirthi fós.",
     insecure:
-      "Ní cheadaíonn an tseirbhís seo logáil isteach ach ó sheoladh slán. Oscail Novogent thar https chun í a cheangal.",
-    returnRefused: "Níor ghlac an tseirbhís seo le seoladh Novogent.",
+      "Ní cheadaíonn an tseirbhís seo logáil isteach ach ó sheoladh slán. Oscail Helpovi thar https chun í a cheangal.",
+    returnRefused: "Níor ghlac an tseirbhís seo le seoladh Helpovi.",
     expired: "Thóg an logáil isteach rófhada. Bain triail eile as.",
     rejected: "Cealaíodh an logáil isteach ar leathanach na seirbhíse.",
     failed: "Níorbh fhéidir é a cheangal. Bain triail eile as i gceann nóiméid.",
@@ -221,17 +221,17 @@ export const connections: Translated = {
     title: "Ag logáil isteach",
     finishing: "An logáil isteach á críochnú…",
     received:
-      "Tá tú logáilte isteach ar {{service}}. Is féidir leat an cluaisín seo a dhúnadh agus filleadh ar Novogent.",
+      "Tá tú logáilte isteach ar {{service}}. Is féidir leat an cluaisín seo a dhúnadh agus filleadh ar Helpovi.",
     expired:
-      "Tá deireadh leis an logáil isteach seo. Fill ar Novogent agus ceangail {{service}} arís.",
+      "Tá deireadh leis an logáil isteach seo. Fill ar Helpovi agus ceangail {{service}} arís.",
     used: "Críochnaíodh an logáil isteach seo cheana. Is féidir leat an cluaisín seo a dhúnadh.",
     refused: "Duine eile a thosaigh an logáil isteach seo. Ceangail {{service}} ó do chuntas féin.",
     signedOut:
-      "Logáil isteach ar Novogent sa bhrabhsálaí seo, agus ceangail {{service}} arís ansin.",
+      "Logáil isteach ar Helpovi sa bhrabhsálaí seo, agus ceangail {{service}} arís ansin.",
     failed:
-      "Níorbh fhéidir an logáil isteach a chríochnú. Fill ar Novogent agus bain triail eile as.",
+      "Níorbh fhéidir an logáil isteach a chríochnú. Fill ar Helpovi agus bain triail eile as.",
     denied: "Cealaíodh an logáil isteach ar leathanach {{service}}.",
-    goBack: "Fill ar Novogent",
+    goBack: "Fill ar Helpovi",
   },
   card: {
     title_one: "Tá {{name}} ag iarraidh ceangal a chur leis",

@@ -30,7 +30,7 @@ afterEach(() => {
 
 /** Temporary repository so the drift check never reads the shared checkout. */
 const repositoryFixture = (files = {}) => {
-  const root = mkdtempSync(join(tmpdir(), "novogent-hooks-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-hooks-"));
   roots.push(root);
   spawnSync("git", ["init", "-q"], { cwd: root });
   for (const [path, contents] of Object.entries(files)) {

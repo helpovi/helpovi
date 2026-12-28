@@ -13,7 +13,7 @@ export const plan: Translated = {
     title: "워크스페이스 템플릿",
     intro:
       "어디서 시작할지 고르세요. {{bot}}에게 맡기면 필요에 맞게 다듬고, 설정하기 전에 계획을 먼저 보여 줘요.",
-    empty: "이 Novogent에는 워크스페이스 템플릿이 없어요.",
+    empty: "이 Helpovi에는 워크스페이스 템플릿이 없어요.",
     loadError: "템플릿을 불러올 수 없어요. 서버가 실행 중인지 확인하고 다시 시도해 주세요.",
     fits: "이런 경우에 좋아요",
     use: "{{bot}} 봇과 설정하기",

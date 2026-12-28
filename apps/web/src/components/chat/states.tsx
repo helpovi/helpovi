@@ -1,8 +1,8 @@
-import type { RosterRow } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Skeleton, SkeletonGroup } from "@novogent/ui/components/skeleton";
+import type { RosterRow } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Skeleton, SkeletonGroup } from "@helpovi/ui/components/skeleton";
 import { Link } from "@tanstack/react-router";
 import {
   CalendarClock,
@@ -17,7 +17,7 @@ import {
 import { BotFace } from "@/components/bot-face";
 import { LinkRow, ListGroup } from "@/components/settings/list";
 import { EmptyState } from "@/components/states";
-import { useTopics, type ShownStarter, type StarterPicture } from "@novogent/core/queries";
+import { useTopics, type ShownStarter, type StarterPicture } from "@helpovi/core/queries";
 import { useTopicName } from "@/components/topics/use-topics";
 
 import { usePaneId } from "./pane";

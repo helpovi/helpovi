@@ -1,4 +1,4 @@
-import { templates } from "@novogent/hermes";
+import { templates } from "@helpovi/hermes";
 
 // Keys and passwords in a template's text. A real one never enters or leaves with a template; what
 // only looks like one ("password: ask Ayla") is a question for the owner who shares it.

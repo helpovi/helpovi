@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Sparar en modellserver för alla Botar",
       },
       backups: {
-        restore: "Ersätter allt i Novogent med en säkerhetskopia och startar om",
+        restore: "Ersätter allt i Helpovi med en säkerhetskopia och startar om",
         setS3: "Ställer in lagringen som säkerhetskopior laddas upp till",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Låser upp en lösenordshanterare",
       },
       remoteAccess: {
-        change: "Ändrar hur Novogent nås utifrån",
+        change: "Ändrar hur Helpovi nås utifrån",
       },
       routines: {
         saveHook: "Ställer in webhook och hemlighet för en rutin",

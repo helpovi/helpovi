@@ -1,4 +1,4 @@
-import { fileSize } from "@novogent/core";
+import { fileSize } from "@helpovi/core";
 import {
   handedVersionKey,
   useFileBots,
@@ -6,10 +6,10 @@ import {
   useHandedFile,
   useSayBot,
   type VersionRow,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants, IconButton } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants, IconButton } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useMutation } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowDownToLine, Ellipsis, FileText, RotateCcw, Trash2 } from "lucide-react";

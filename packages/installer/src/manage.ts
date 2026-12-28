@@ -32,7 +32,7 @@ import {
 } from "./state";
 import { activate, activeVersion, currentRoot, readPackage } from "./steps/app";
 import { downloadCloudflared, findCloudflared, startQuickTunnel } from "./steps/cloudflare";
-import { isOwnHome, reloadNovogentPlugin, stopOwnGateway } from "./steps/hermes";
+import { isOwnHome, reloadHelpoviPlugin, stopOwnGateway } from "./steps/hermes";
 import { honchoAddress, honchoRunning, refreshHoncho, removeHoncho } from "./steps/honcho";
 import { serverService, servicesFor, type Part } from "./steps/service";
 import type { InstallerKey } from "./strings";
@@ -50,7 +50,7 @@ export function installed(ui: Ui, home: string): { layout: Layout; state: Instal
   return { layout, state };
 }
 
-/** `novogent doctor`: what this machine has for Novogent, read only. */
+/** `helpovi doctor`: what this machine has for Helpovi, read only. */
 export async function doctor(ui: Ui, home: string): Promise<number> {
   const { t } = ui;
   ui.intro(t("doctor.title"));
@@ -120,7 +120,7 @@ async function reportInstall(ui: Ui, layout: Layout, state: InstallState) {
   ui.note(lines.join("\n"), t("status.title"));
 }
 
-/** `novogent status`: the installation, its services and whether the server answers. */
+/** `helpovi status`: the installation, its services and whether the server answers. */
 export async function status(ui: Ui, home: string): Promise<number> {
   const found = installed(ui, home);
   if (!found) return 1;
@@ -129,7 +129,7 @@ export async function status(ui: Ui, home: string): Promise<number> {
 }
 
 /**
- * `novogent start|stop|restart`: the server's service, and the tunnel's when it has one. A tunnel
+ * `helpovi start|stop|restart`: the server's service, and the tunnel's when it has one. A tunnel
  * that needs the server's port is started by the server itself, once it holds the port.
  */
 export async function control(
@@ -161,7 +161,7 @@ export async function control(
   return 0;
 }
 
-/** `novogent logs [--follow] [--tunnel]`. */
+/** `helpovi logs [--follow] [--tunnel]`. */
 export async function logs(ui: Ui, home: string, follow: boolean, part: Part): Promise<number> {
   const found = installed(ui, home);
   if (!found) return 1;
@@ -204,7 +204,7 @@ async function restartAndWait(
   return version === null ? 1 : 0;
 }
 
-/** Stops the gateway of Novogent's own Hermes home after its server stopped; see `stopOwnGateway`. */
+/** Stops the gateway of Helpovi's own Hermes home after its server stopped; see `stopOwnGateway`. */
 async function stopGateway(ui: Ui, state: InstallState): Promise<void> {
   const { t } = ui;
   if (!isOwnHome(state.hermes)) return;
@@ -217,7 +217,7 @@ async function stopGateway(ui: Ui, state: InstallState): Promise<void> {
     ui.warn((result.stderr || result.stdout).trim().split("\n").slice(-3).join("\n"));
 }
 
-/** Brings the Honcho Novogent set up here to this version's compose file and images. */
+/** Brings the Honcho Helpovi set up here to this version's compose file and images. */
 export async function refreshMemory(ui: Ui, layout: Layout, state: InstallState): Promise<void> {
   const { t } = ui;
   if (!honchoAddress(layout.home)) return;
@@ -237,7 +237,7 @@ export async function reloadPlugin(ui: Ui, state: InstallState): Promise<void> {
   const { t } = ui;
   const result = await ui.task(
     t("plugin.reloading"),
-    () => reloadNovogentPlugin(state.hermes.home, state.hermes.lockDir),
+    () => reloadHelpoviPlugin(state.hermes.home, state.hermes.lockDir),
     ({ reloaded, failed }) =>
       reloaded.length > 0
         ? t("plugin.reloaded", { count: reloaded.length })
@@ -249,7 +249,7 @@ export async function reloadPlugin(ui: Ui, state: InstallState): Promise<void> {
     ui.warn(t("plugin.reloadFailed", { bots: result.failed.join(", ") }));
 }
 
-/** `novogent connect`: changes how people reach the installation and restarts what it needs. */
+/** `helpovi connect`: changes how people reach the installation and restarts what it needs. */
 export async function connect(ui: Ui, home: string, flags: AccessFlags): Promise<number> {
   const { t } = ui;
   const found = installed(ui, home);
@@ -269,7 +269,7 @@ export async function connect(ui: Ui, home: string, flags: AccessFlags): Promise
 }
 
 /**
- * `novogent tunnel --quick`: a temporary Cloudflare address with no account, for a first try. The
+ * `helpovi tunnel --quick`: a temporary Cloudflare address with no account, for a first try. The
  * server trusts it until `until` settles (Ctrl+C in a terminal), when the address goes away again.
  * cloudflared reaches the server through a port this process holds, never one the server can leave.
  */
@@ -321,7 +321,7 @@ export async function quickTunnel(ui: Ui, home: string, until: Promise<void>): P
   return 0;
 }
 
-/** `novogent rollback`: back to the version installed before the current one. */
+/** `helpovi rollback`: back to the version installed before the current one. */
 export async function rollback(ui: Ui, home: string): Promise<number> {
   const found = installed(ui, home);
   if (!found) return 1;
@@ -336,7 +336,7 @@ export async function rollback(ui: Ui, home: string): Promise<number> {
     ui.fail(ui.t("rollback.none"));
     return 1;
   }
-  const root = join(older, "node_modules", "novogent");
+  const root = join(older, "node_modules", "helpovi");
   const registry = "20261221001404_hermes_installations";
   if (
     existsSync(join(layout.current, "migrations", registry)) &&
@@ -349,10 +349,10 @@ export async function rollback(ui: Ui, home: string): Promise<number> {
   // The older version refuses a database a newer one changed, so say it while this one still runs.
   const undo = join(layout.home, "updates", active ?? "");
   const changed = [
-    { file: databaseOf(layout), saved: join(undo, "novogent.db") },
+    { file: databaseOf(layout), saved: join(undo, "helpovi.db") },
     ...children.map((child) => ({
       file: child.layout.database,
-      saved: join(undo, "workspaces", child.record.id, "novogent.db"),
+      saved: join(undo, "workspaces", child.record.id, "helpovi.db"),
     })),
   ].filter(({ file }) => newerMigrations(file, join(root, "migrations")).length > 0);
   if (changed.length > 0) {
@@ -375,8 +375,8 @@ export async function rollback(ui: Ui, home: string): Promise<number> {
 }
 
 /**
- * `novogent uninstall`: removes the services and the installed versions. The data (database,
- * secret, Novogent's own Hermes home, the workspace) stays unless `--purge` names it, so a
+ * `helpovi uninstall`: removes the services and the installed versions. The data (database,
+ * secret, Helpovi's own Hermes home, the workspace) stays unless `--purge` names it, so a
  * reinstall finds the company again.
  */
 export async function uninstall(ui: Ui, home: string, purge: boolean): Promise<number> {
@@ -434,7 +434,7 @@ export const sizeOf = (bytes: number) =>
     : `${Math.round(bytes / (1 << 20))} MB`;
 
 /**
- * What a backup and a restore need to know of the Novogent at `home`, or null after saying why it
+ * What a backup and a restore need to know of the Helpovi at `home`, or null after saying why it
  * cannot be: none is there, or another user runs the command (root in a container), whose files the
  * server could not read afterwards.
  */
@@ -452,7 +452,7 @@ function recoverable(ui: Ui, home: string): RecoveryState | null {
   return state;
 }
 
-/** `novogent backup`: a backup now, with the settings Settings, Backups keeps. */
+/** `helpovi backup`: a backup now, with the settings Settings, Backups keeps. */
 export async function backupNow(ui: Ui, home: string): Promise<number> {
   const { t } = ui;
   if (!recoverable(ui, home)) return 1;
@@ -488,8 +488,8 @@ export async function backupNow(ui: Ui, home: string): Promise<number> {
 }
 
 /**
- * `novogent restore <file>`: puts a backup in place of this installation's data, here or on another
- * computer after `novogent onboard`, through the restore Settings, Backups runs too (`runRestore`);
+ * `helpovi restore <file>`: puts a backup in place of this installation's data, here or on another
+ * computer after `helpovi onboard`, through the restore Settings, Backups runs too (`runRestore`);
  * the undo is restoring the backup it takes of this installation first. In a container it leaves the
  * opened backup for the next start and ends the server.
  */
@@ -518,7 +518,7 @@ export async function restore(ui: Ui, home: string, file: string, key?: string):
         [
           t("restore.summary", {
             date: date(manifest.createdAt),
-            novogent: manifest.novogent,
+            helpovi: manifest.helpovi,
             hermes: manifest.hermes.version ?? "?",
           }),
           t(manifest.honcho ? "restore.summaryMemory" : "restore.summaryNoMemory"),

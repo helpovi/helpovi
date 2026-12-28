@@ -1,13 +1,13 @@
-import type { BackupReply } from "@novogent/api/schemas/backup-replies";
-import { prettyModel } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import type { BackupReply } from "@helpovi/api/schemas/backup-replies";
+import { prettyModel } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import {
   Popover,
   PopoverContent,
   PopoverTitle,
   PopoverTrigger,
-} from "@novogent/ui/components/popover";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/ui/components/popover";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Shuffle } from "lucide-react";
 
 const line = "flex min-h-11 max-w-full items-center gap-2 text-start text-footnote text-ink-2";

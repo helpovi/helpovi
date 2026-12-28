@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 
-import { readSharedOne } from "@novogent/auth/shared-conversations";
-import type { Database } from "@novogent/db";
-import { memoryShare } from "@novogent/db/schema/memory-shares";
-import { MemoryRefusal, memoryKey, type CallSession, type MemoryService } from "@novogent/memory";
+import { readSharedOne } from "@helpovi/auth/shared-conversations";
+import type { Database } from "@helpovi/db";
+import { memoryShare } from "@helpovi/db/schema/memory-shares";
+import { MemoryRefusal, memoryKey, type CallSession, type MemoryService } from "@helpovi/memory";
 import { ORPCError } from "@orpc/server";
 import { eq } from "drizzle-orm";
 

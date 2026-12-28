@@ -1,8 +1,8 @@
-import type { SetupState } from "@novogent/api/schemas/setup";
-import { useTranslation } from "@novogent/i18n";
-import { DEFAULT_BOT_HUE } from "@novogent/tokens";
-import { Button } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
+import type { SetupState } from "@helpovi/api/schemas/setup";
+import { useTranslation } from "@helpovi/i18n";
+import { DEFAULT_BOT_HUE } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 

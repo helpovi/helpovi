@@ -1,7 +1,7 @@
-import { useTranslation } from "@novogent/i18n";
-import { IconButton, iconButtonVariants } from "@novogent/ui/components/button";
-import { Spinner } from "@novogent/ui/components/spinner";
-import { cn } from "@novogent/ui/lib/utils";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton, iconButtonVariants } from "@helpovi/ui/components/button";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ArrowDownToLine, X } from "lucide-react";
 import { useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";

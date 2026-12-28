@@ -1,6 +1,6 @@
 # More of a Bot's chat: a message kept to use again and put back in the box, one that waits for its
 # time and is taken back, and messages selected to go elsewhere from a reply's menu.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true

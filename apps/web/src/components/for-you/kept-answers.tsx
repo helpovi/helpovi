@@ -1,7 +1,7 @@
-import { readableAnswer, type KeptAnswer } from "@novogent/core";
-import { useKeptAnswer, useSettledWaits } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
+import { readableAnswer, type KeptAnswer } from "@helpovi/core";
+import { useKeptAnswer, useSettledWaits } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
 import { X } from "lucide-react";
 
 import { useCopy } from "@/components/chat/use-copy";

@@ -1,7 +1,7 @@
-import type { Routine } from "@novogent/api/schemas/routines";
-import type { useRoutineTrial } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { Routine } from "@helpovi/api/schemas/routines";
+import type { useRoutineTrial } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useId, type ReactNode } from "react";
 
 import { Markdown } from "@/components/chat/markdown";

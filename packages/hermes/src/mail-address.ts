@@ -7,7 +7,7 @@ import { readPlatforms, savePlatform } from "./messaging";
 import { PLUGIN } from "./plugin-links";
 
 // The mailbox behind a Bot's own mail address. Its account lies in the Bot's profile under Hermes's
-// names for its email channel, which stays off: Novogent's plugin reads the mailbox, because the
+// names for its email channel, which stays off: Helpovi's plugin reads the mailbox, because the
 // channel knows no person of the company, drops strangers without a trace and says nothing of
 // automated mail. What a mail says is another person's word to the server, so every answer is read
 // with a limit of its own.

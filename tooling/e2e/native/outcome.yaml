@@ -1,6 +1,6 @@
 # A decision from its first count to its reversal: the tab counts what the server counts, the answer
 # is kept with who gave it and when, and it can be reversed from the phone.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -28,7 +28,7 @@ appId: com.novogent.bot
             text: "(?s).*[ ,]${output.count} .*"
           timeout: 20000
 - takeScreenshot: outcome-count
-- openLink: novogent://company/decisions/${output.decision}
+- openLink: helpovi://company/decisions/${output.decision}
 - tapOn:
     text: "Open|Aç"
     optional: true

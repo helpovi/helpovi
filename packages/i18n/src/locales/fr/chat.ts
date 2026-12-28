@@ -487,7 +487,7 @@ export const chat: Translated = {
   picture: "Une image envoyée par {{name}}",
   pictureFailed: "Impossible d’afficher cette image",
   pictureElsewhere:
-    "{{name}} se trouve sur l’ordinateur où fonctionne Novogent et ne peut pas s’afficher ici. Ouvrez l’appli Novogent sur cet ordinateur pour voir l’image.",
+    "{{name}} se trouve sur l’ordinateur où fonctionne Helpovi et ne peut pas s’afficher ici. Ouvrez l’appli Helpovi sur cet ordinateur pour voir l’image.",
   pictureGone: "{{name}} n’est plus sur cet ordinateur.",
   replyFile: {
     download: "Télécharger",
@@ -966,7 +966,7 @@ export const chat: Translated = {
       paused: "L’espace de travail était en pause.",
       budget: "Le Bot avait atteint son budget.",
       unreachable: "Le Bot était injoignable.",
-      missed: "Novogent était éteint à ce moment-là et pendant une journée ensuite.",
+      missed: "Helpovi était éteint à ce moment-là et pendant une journée ensuite.",
       refused: "La discussion n’a pas accepté le message.",
       unknown:
         "La connexion s’est coupée pendant l’envoi. Regardez dans la discussion avant de renvoyer.",

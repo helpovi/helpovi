@@ -284,7 +284,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF ja diat",
     intro:
-      "Silloin Novogent näyttää diat sovelluksessa ja tallentaa raportit Word- ja PDF-tiedostoina, ja Botit katsovat asiakirjansa läpi ennen luovutusta.",
+      "Silloin Helpovi näyttää diat sovelluksessa ja tallentaa raportit Word- ja PDF-tiedostoina, ja Botit katsovat asiakirjansa läpi ennen luovutusta.",
     open: "Ota käyttöön",
     size: "Palvelimelle ladataan noin {{size}}, ja siellä tarvitaan 3 Gt vapaata tilaa. Tämä on maksutonta.",
     small: "Palvelimelle ladataan muutama pieni ohjelma. Tämä on maksutonta.",
@@ -307,10 +307,10 @@ export const files: Translated = {
       try: "Se on paikallaan, mutta kokeilu ei tuottanut asiakirjaa.",
     },
     byBot:
-      "Diat ja PDF-tiedostot vaativat LibreOfficen. Se on maksuton ohjelma, jota Novogent ei pysty itse tuomaan tälle palvelimelle. Botti {{main}} voi selvittää asian.",
+      "Diat ja PDF-tiedostot vaativat LibreOfficen. Se on maksuton ohjelma, jota Helpovi ei pysty itse tuomaan tälle palvelimelle. Botti {{main}} voi selvittää asian.",
     ask: "Selvittäjä: {{main}}",
     draft:
-      "Asenna LibreOffice tälle palvelimelle, jotta Novogent voi näyttää dioja ja tallentaa PDF-tiedostoja. Sen ohjelman nimi on soffice.",
+      "Asenna LibreOffice tälle palvelimelle, jotta Helpovi voi näyttää dioja ja tallentaa PDF-tiedostoja. Sen ohjelman nimi on soffice.",
   },
   archive: {
     counting: "Lasketaan tiedostoja…",
@@ -338,7 +338,7 @@ export const files: Translated = {
       locked:
         "Paketti {{name}} on lukittu salasanalla. Pura se tietokoneellasi ja lähetä tiedostot.",
       broken:
-        "Paketti {{name}} on vioittunut tai se ei ole zip-tiedosto, jonka Novogent osaa lukea. Mitään ei säilytetty.",
+        "Paketti {{name}} on vioittunut tai se ei ole zip-tiedosto, jonka Helpovi osaa lukea. Mitään ei säilytetty.",
       failed: "Pakettia {{name}} ei voitu purkaa. Mitään ei säilytetty.",
     },
   },
@@ -466,8 +466,8 @@ export const files: Translated = {
     backUnnamed: "Palattiin versioon: {{when}}",
     tooLarge: "liian suuri säilytettäväksi, joten vain luettelossa",
     onlyListed:
-      "Tiedoston koko on {{size}}, joten se on liian suuri, jotta Novogent säilyttäisi siitä kopion.",
-    note: "Novogent säilyttää viimeisimmät {{max}} versiota {{days}} päivän ajan, myös kun itse tiedosto on poistettu, ja ne ovat mukana varmuuskopioissa. Vain tämän keskustelun ihmiset voivat avata ne.",
+      "Tiedoston koko on {{size}}, joten se on liian suuri, jotta Helpovi säilyttäisi siitä kopion.",
+    note: "Helpovi säilyttää viimeisimmät {{max}} versiota {{days}} päivän ajan, myös kun itse tiedosto on poistettu, ja ne ovat mukana varmuuskopioissa. Vain tämän keskustelun ihmiset voivat avata ne.",
     others: "Myös luovutettu",
     othersNote: "Lähes samannimisiä tiedostoja, jotka Botti tallensi muualle.",
     use: "Käytä tätä versiota",
@@ -477,12 +477,11 @@ export const files: Translated = {
     forget: "Poista versiot",
     forgotten: "Versiot poistettu.",
     forgetFailed: "Versioita ei voitu poistaa.",
-    missing:
-      "Novogent ei enää säilytä tämän tiedoston versioita, tai et voi avata sen keskustelua.",
+    missing: "Helpovi ei enää säilytä tämän tiedoston versioita, tai et voi avata sen keskustelua.",
     loadError: "Tämän tiedoston versioita ei voitu lukea.",
     confirm: {
       title: "Poistetaanko tiedoston {{name}} versiot?",
-      text: "Kaikki Novogentin säilyttämät versiot poistetaan lopullisesti. Itse tiedosto pysyy siellä, minne Botti sen tallensi. Aiemmin tehdyissä varmuuskopioissa versiot ovat yhä.",
+      text: "Kaikki Helpovin säilyttämät versiot poistetaan lopullisesti. Itse tiedosto pysyy siellä, minne Botti sen tallensi. Aiemmin tehdyissä varmuuskopioissa versiot ovat yhä.",
       cancel: "Säilytä",
       confirm: "Poista versiot",
     },
@@ -496,7 +495,7 @@ export const files: Translated = {
     },
     space: {
       title: "Tila tiedostoversioille",
-      note: "Novogent säilyttää Bottien luovuttamien tiedostojen versiot. Nyt käytössä: {{used}}. Kun tila täyttyy, vanhimmat poistuvat ensin.",
+      note: "Helpovi säilyttää Bottien luovuttamien tiedostojen versiot. Nyt käytössä: {{used}}. Kun tila täyttyy, vanhimmat poistuvat ensin.",
       nothing: "ei mitään",
       failed: "Tilaa ei voitu muuttaa.",
     },

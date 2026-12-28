@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Matter } from "@novogent/api/schemas/following";
+import type { Matter } from "@helpovi/api/schemas/following";
 
 import { endMatter, pauseMatter, resumeMatter } from "./following.ts";
 

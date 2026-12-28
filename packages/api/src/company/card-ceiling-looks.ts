@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { workLink } from "@novogent/db/schema/goals";
-import { workUsage } from "@novogent/db/schema/work-usage";
+import type { Database } from "@helpovi/db";
+import { workLink } from "@helpovi/db/schema/goals";
+import { workUsage } from "@helpovi/db/schema/work-usage";
 import { and, eq, gte } from "drizzle-orm";
 
 import { standingBehind } from "../access/authority";

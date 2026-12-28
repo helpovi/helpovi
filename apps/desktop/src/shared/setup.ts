@@ -22,23 +22,23 @@ export interface SetupState {
    * `change`) or the one this page is about (`offline`, `crashed`); null when there is none.
    */
   host: string | null;
-  /** An address to start the field with, from a `novogent://connect` link. */
+  /** An address to start the field with, from a `helpovi://connect` link. */
   prefill: string;
   /**
-   * The first run asks whether Novogent opens when the person signs in to this computer, checked
+   * The first run asks whether Helpovi opens when the person signs in to this computer, checked
    * to start with, and applies the answer once the company connects; null where it does not ask.
    */
   openAtLogin: boolean | null;
-  /** An installer flow the page runs as it opens, from the menu's "This computer's Novogent". */
+  /** An installer flow the page runs as it opens, from the menu's "This computer's Helpovi". */
   flow: InstallFlow | null;
-  /** Novogent is installed on this computer, so the page offers to open it rather than install it. */
+  /** Helpovi is installed on this computer, so the page offers to open it rather than install it. */
   installedHere: boolean;
   /**
-   * The app already has the Novogent on this computer, so the page for another workspace offers to
+   * The app already has the Helpovi on this computer, so the page for another workspace offers to
    * create one there in place of opening it.
    */
   createHere: boolean;
-  /** The window's company is the Novogent on this computer, so the offline page offers its repair. */
+  /** The window's company is the Helpovi on this computer, so the offline page offers its repair. */
   localHere: boolean;
   /** The app's workspaces but this window's own. */
   workspaces: SetupWorkspace[];
@@ -52,6 +52,6 @@ export interface SetupState {
  */
 export const retryDelay = (attempt: number): number => Math.min(1_000 * 2 ** attempt, 10_000);
 
-export type ConnectProblem = "empty" | "invalid" | "insecure" | "unreachable" | "not-novogent";
+export type ConnectProblem = "empty" | "invalid" | "insecure" | "unreachable" | "not-helpovi";
 
 export type ConnectResult = { ok: true } | { ok: false; problem: ConnectProblem; host: string };

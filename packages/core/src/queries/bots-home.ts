@@ -1,5 +1,5 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { useTranslation } from "@novogent/i18n";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useRef } from "react";
 

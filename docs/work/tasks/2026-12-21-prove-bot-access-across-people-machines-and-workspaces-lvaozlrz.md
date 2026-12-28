@@ -32,7 +32,7 @@ history:
 
 ## Objective
 
-Demonstrate the full access boundary with real Novogent clients and development Hermes gateways before a company invites people who need different access.
+Demonstrate the full access boundary with real Helpovi clients and development Hermes gateways before a company invites people who need different access.
 
 ## Scope
 

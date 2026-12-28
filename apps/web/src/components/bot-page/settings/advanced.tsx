@@ -1,12 +1,12 @@
-import type { HermesSettingView, SettingHeld } from "@novogent/api/schemas/hermes-settings";
-import { heldPage } from "@novogent/core";
-import { useSettingForm, useSettingSearch, useValueWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
-import { SearchField } from "@novogent/ui/components/search-field";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Select } from "@novogent/ui/components/select";
+import type { HermesSettingView, SettingHeld } from "@helpovi/api/schemas/hermes-settings";
+import { heldPage } from "@helpovi/core";
+import { useSettingForm, useSettingSearch, useValueWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
+import { SearchField } from "@helpovi/ui/components/search-field";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Select } from "@helpovi/ui/components/select";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 

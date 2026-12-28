@@ -33,8 +33,8 @@ class WorkPlaceTest(unittest.TestCase):
         self.rule('{"value": "one"}')
 
     def rule(self, text: str):
-        (self.root / "novogent").mkdir(exist_ok=True)
-        (self.root / "novogent" / work_place.RULE_FILE).write_text(text, encoding="utf-8")
+        (self.root / "helpovi").mkdir(exist_ok=True)
+        (self.root / "helpovi" / work_place.RULE_FILE).write_text(text, encoding="utf-8")
 
     def configure(self, config: dict, env: str = ""):
         # JSON is YAML, and Hermes reads its own keys from the profile's .env.
@@ -54,7 +54,7 @@ class WorkPlaceTest(unittest.TestCase):
 
     def test_without_the_rule_nothing_is_refused_and_what_cannot_be_read_is(self):
         for off in ('{"value": "people"}', None):
-            self.rule(off) if off else (self.root / "novogent" / work_place.RULE_FILE).unlink()
+            self.rule(off) if off else (self.root / "helpovi" / work_place.RULE_FILE).unlink()
             self.assertIsNone(self.refusal("terminal", {"command": "ls", "device": "build-box"}, "ssh"))
             self.assertIsNone(self.refusal("terminal", {"command": "ls", "device": "user"}))
             kept = {"command": "serve", "device": "user", "background": True}
@@ -198,14 +198,14 @@ class SurveyTest(unittest.TestCase):
         away = root / "profiles" / "away"
         away.mkdir(parents=True)
         (away / "config.yaml").write_text(
-            '{"terminal": {"backend": "ssh"}, "plugins": {"enabled": ["novogent"]}}', encoding="utf-8"
+            '{"terminal": {"backend": "ssh"}, "plugins": {"enabled": ["helpovi"]}}', encoding="utf-8"
         )
         (away / ".env").write_text("BROWSER_USE_API_KEY=not-a-key\n", encoding="utf-8")
         (root / "gateway-connections.json").write_text(json.dumps({"connections": [
             {"kind": "ssh", "id": "build-box", "host": "ssh.example", "user": "someone", "label": "Build box", "agentExec": True},
         ]}), encoding="utf-8")
         routes = Path(work_place.__file__).with_name("dashboard") / "work_place_routes.py"
-        spec = importlib.util.spec_from_file_location("novogent_plugin_work_place_routes", routes)
+        spec = importlib.util.spec_from_file_location("helpovi_plugin_work_place_routes", routes)
         loaded = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(loaded)
         app = FastAPI()

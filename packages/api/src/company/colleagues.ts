@@ -1,9 +1,9 @@
 import { randomBytes } from "node:crypto";
 
-import { openAccount } from "@novogent/auth/people";
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { colleagueAnswer, colleagueRequest } from "@novogent/db/schema/colleague-requests";
+import { openAccount } from "@helpovi/auth/people";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { colleagueAnswer, colleagueRequest } from "@helpovi/db/schema/colleague-requests";
 import {
   and,
   asc,

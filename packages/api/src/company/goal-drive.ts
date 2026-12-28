@@ -1,7 +1,7 @@
-import { openAccount } from "@novogent/auth/people";
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { goal, goalDrive, type GoalLeft } from "@novogent/db/schema/goals";
+import { openAccount } from "@helpovi/auth/people";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { goal, goalDrive, type GoalLeft } from "@helpovi/db/schema/goals";
 import { and, asc, eq, inArray, isNotNull, isNull, or } from "drizzle-orm";
 
 import type { GoalDriveView, StalledGoal } from "../schemas/goals";

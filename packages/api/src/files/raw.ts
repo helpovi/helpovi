@@ -1,4 +1,4 @@
-import { folder, HermesApiError, type HermesHub } from "@novogent/hermes";
+import { folder, HermesApiError, type HermesHub } from "@helpovi/hermes";
 
 import type { Access } from "../access/access";
 import { folderPathSchema } from "../schemas/files";

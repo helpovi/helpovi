@@ -1,6 +1,6 @@
-import { installationChoiceSchema } from "@novogent/api/schemas/enrollment";
-import type { ModelScope } from "@novogent/core/queries";
-import { useToast } from "@novogent/ui-native/components/toast";
+import { installationChoiceSchema } from "@helpovi/api/schemas/enrollment";
+import type { ModelScope } from "@helpovi/core/queries";
+import { useToast } from "@helpovi/ui-native/components/toast";
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef } from "react";
 
 import { HomeChoice, homeOf, useHomeChoice } from "@/components/roster/home-choice";

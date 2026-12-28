@@ -2,9 +2,9 @@ import {
   type HermesSettingView,
   type SettingValue,
   settingValueSchema,
-} from "@novogent/api/schemas/hermes-settings";
-import { channelRuleOf } from "@novogent/api/schemas/messaging";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/hermes-settings";
+import { channelRuleOf } from "@helpovi/api/schemas/messaging";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useDeferredValue, useMemo, useState } from "react";

@@ -176,7 +176,7 @@ const loadInChild = (requests: SchemaRequest[]): Promise<Map<string, SchemaResul
     const child = fork(WORKER, [JSON.stringify(requests)], {
       cwd: PACKAGE_DIR,
       execArgv: ["--import", "tsx"],
-      env: { ...process.env, NOVOGENT_CTX_ROOT: ROOT_DIR },
+      env: { ...process.env, HELPOVI_CTX_ROOT: ROOT_DIR },
       stdio: ["ignore", "ignore", "inherit", "ipc"],
     });
     child.once("message", (results) => settle(new Map(results as [string, SchemaResult][])));

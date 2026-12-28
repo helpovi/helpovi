@@ -9,17 +9,17 @@ import { isManifest, manifestDependencies } from "../workspace";
  *
  * AGENTS.md "Only the server talks to Hermes": `packages/hermes` is imported only by the server
  * (`apps/server`), the API routers it hosts (`packages/api`), the installer (`packages/installer`)
- * and the `novogent` command (`apps/cli`), which run on the server's machine to find, set up and run
- * the company's Hermes; clients talk only to the Novogent API. Any other import of `@novogent/hermes`, including a type-only one and a relative path into
+ * and the `helpovi` command (`apps/cli`), which run on the server's machine to find, set up and run
+ * the company's Hermes; clients talk only to the Helpovi API. Any other import of `@helpovi/hermes`, including a type-only one and a relative path into
  * `packages/hermes`, is refused. A client that needs a Hermes shape takes it from the API's zod
  * schemas, which are the contract clients see.
  *
- * Manifests are read too: a `@novogent/hermes` dependency outside the owners is the same leak
+ * Manifests are read too: a `@helpovi/hermes` dependency outside the owners is the same leak
  * waiting for its first import.
  */
 
 const CHECK_ID = "hermes-server-only";
-const HERMES_PACKAGE = "@novogent/hermes";
+const HERMES_PACKAGE = "@helpovi/hermes";
 const HERMES_DIR = "packages/hermes";
 const OWNERS = [
   "apps/server/",
@@ -32,7 +32,7 @@ const isOwner = (relativePath: string): boolean =>
   OWNERS.some((owner) => relativePath.startsWith(owner));
 
 const SUGGESTION =
-  "Call the Novogent API (packages/api) instead, and take shared shapes from its zod schemas; only apps/server, packages/api, the installer (packages/installer, apps/cli) and packages/hermes import Hermes.";
+  "Call the Helpovi API (packages/api) instead, and take shared shapes from its zod schemas; only apps/server, packages/api, the installer (packages/installer, apps/cli) and packages/hermes import Hermes.";
 
 export const hermesServerOnly: CheckDefinition = {
   id: CHECK_ID,
@@ -78,7 +78,7 @@ export const hermesServerOnly: CheckDefinition = {
         file: ctx.relativePath,
         line,
         column,
-        message: `${reference.typeOnly ? "Type import" : "Import"} of "${specifier}" outside the server; Hermes is reached only through the Novogent API.`,
+        message: `${reference.typeOnly ? "Type import" : "Import"} of "${specifier}" outside the server; Hermes is reached only through the Helpovi API.`,
         suggestion: SUGGESTION,
       });
     }

@@ -1,5 +1,5 @@
-import type { KeptClaim } from "@novogent/db/schema/claims";
-import type { claimCheck } from "@novogent/hermes";
+import type { KeptClaim } from "@helpovi/db/schema/claims";
+import type { claimCheck } from "@helpovi/hermes";
 
 import { CALLS_MAX, SENTENCES_MAX } from "./actions";
 import { effectOf, type CallRow, type Effect } from "./effects";

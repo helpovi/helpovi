@@ -13,9 +13,9 @@ import { tmpdir } from "node:os";
 import { basename, dirname, sep, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
-import { PROFILE_NAME, profileDirectory, type HermesHub } from "@novogent/hermes";
-import { profileFolder } from "@novogent/hermes/install";
-import { MEMORY_PROVIDER, PLUGIN } from "@novogent/hermes/plugin-links";
+import { PROFILE_NAME, profileDirectory, type HermesHub } from "@helpovi/hermes";
+import { profileFolder } from "@helpovi/hermes/install";
+import { MEMORY_PROVIDER, PLUGIN } from "@helpovi/hermes/plugin-links";
 import { z } from "zod";
 
 import { inspectHome } from "../detect/hermes";
@@ -53,7 +53,7 @@ export function invalidBackup(): never {
   throw new Error("The backup does not match the company recovery point");
 }
 
-/** Which Bots link Novogent's plugin and memory provider; a zip cannot hold the links. */
+/** Which Bots link Helpovi's plugin and memory provider; a zip cannot hold the links. */
 export function pluginLinks(home: string): z.infer<typeof linksSchema> {
   const links: z.infer<typeof linksSchema> = {};
   for (const profile of inspectHome(home).profiles) {
@@ -167,9 +167,9 @@ async function treeDigest(root: string, hermes: boolean, leftOut: readonly strin
               "runtimes",
               "node",
               "runtime",
-              join("novogent", "server.json"),
-              join("novogent", "api-hosts"),
-              // Hermes touches it while a client is connected, and Novogent's server is one.
+              join("helpovi", "server.json"),
+              join("helpovi", "api-hosts"),
+              // Hermes touches it while a client is connected, and Helpovi's server is one.
               join("state", "dashboard_clients.heartbeat"),
             ].includes(file) ||
             (relative.endsWith("cron") &&
@@ -298,7 +298,7 @@ export async function* captureCompanion(
   if (home.primary || home.version !== hub.install.version) invalidBackup();
   signal.throwIfAborted();
   await directoryProofs(source, home);
-  const staging = await mkdtemp(join(tmpdir(), "novogent-snapshot-"));
+  const staging = await mkdtemp(join(tmpdir(), "helpovi-snapshot-"));
   try {
     const archive = join(staging, "hermes.zip");
     const result = await stageHermes(

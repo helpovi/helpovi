@@ -1,5 +1,5 @@
-import { iconButtonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { iconButtonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 
 /**
  * A round button of the chat header: grey on the wide frame's white panel, white on a phone's grey

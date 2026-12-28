@@ -36,7 +36,7 @@ import { installTemplate } from "./templates";
 // Sharing moves real folders, so these run on a Hermes home in a temporary folder. `pnpm
 // hermes:contract` runs the whole life of a skill against Hermes itself.
 
-const root = await realpath(await mkdtemp(join(tmpdir(), "novogent-skills-test-")));
+const root = await realpath(await mkdtemp(join(tmpdir(), "helpovi-skills-test-")));
 after(() => rm(root, { recursive: true, force: true }));
 
 const BOTS = ["ada", "bora", "cem"];
@@ -84,7 +84,7 @@ const api = {
       body,
     }: { profile?: string; query?: { name: string }; body?: Partial<Sent> },
   ) {
-    // Novogent's plugin takes the profile in the body, as Hermes's own skill routes do.
+    // Helpovi's plugin takes the profile in the body, as Hermes's own skill routes do.
     const profile = given ?? body?.profile ?? "";
     const route = `${method} ${path}`;
     if (route === "GET /api/config") return { skills: { disabled: disabled[profile] } };
@@ -121,8 +121,8 @@ const api = {
       await writeFile(found.path, body?.content ?? "");
       return { success: true };
     }
-    // Novogent's plugin, writing as Hermes's skill writer does.
-    if (route === "POST /api/plugins/novogent/skills/write") {
+    // Helpovi's plugin, writing as Hermes's skill writer does.
+    if (route === "POST /api/plugins/helpovi/skills/write") {
       if (body?.content) await writeFile(found.path, body.content);
       for (const file of body?.write ?? []) {
         await mkdir(dirname(join(dirname(found.path), file.path)), { recursive: true });

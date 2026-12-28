@@ -49,7 +49,7 @@ test("storage that refuses or holds something else reads as nothing spoken", () 
   log.add("ada", "Hello", 1);
   assert.equal(log.spokenIn("ada", [message("a", "Hello", 1)]).size, 0);
   const odd = memory();
-  odd.map.set("novogent:spoken:ada", '{"not":"a list"}');
+  odd.map.set("helpovi:spoken:ada", '{"not":"a list"}');
   assert.equal(spokenLog(odd).spokenIn("ada", [message("a", "Hello", 1)]).size, 0);
   assert.equal(spokenLog(null).spokenIn("ada", [message("a", "Hello", 1)]).size, 0);
 });
@@ -58,6 +58,6 @@ test("the log keeps the newest marks only", () => {
   const store = memory();
   const log = spokenLog(store);
   for (let i = 0; i < 250; i++) log.add("ada", `turn ${i}`, i);
-  const kept: unknown = JSON.parse(store.map.get("novogent:spoken:ada") ?? "[]");
+  const kept: unknown = JSON.parse(store.map.get("helpovi:spoken:ada") ?? "[]");
   assert.ok(Array.isArray(kept) && kept.length === 200);
 });

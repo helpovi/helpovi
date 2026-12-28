@@ -6,15 +6,15 @@ import { join } from "node:path";
 import { afterEach, beforeEach, mock, test } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
 
-import type { Session } from "@novogent/auth";
-import { accessChanged } from "@novogent/auth/bot-access";
-import { audienceOf, openSharedIn } from "@novogent/auth/shared-conversations";
-import { session as sessions, user } from "@novogent/db/schema/auth";
-import { botConversation } from "@novogent/db/schema/conversations";
-import { auditEntry, workPlace } from "@novogent/db/schema/company";
-import { channelOwner } from "@novogent/db/schema/routines";
-import { hermesInstallation } from "@novogent/db/schema/installations";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import type { Session } from "@helpovi/auth";
+import { accessChanged } from "@helpovi/auth/bot-access";
+import { audienceOf, openSharedIn } from "@helpovi/auth/shared-conversations";
+import { session as sessions, user } from "@helpovi/db/schema/auth";
+import { botConversation } from "@helpovi/db/schema/conversations";
+import { auditEntry, workPlace } from "@helpovi/db/schema/company";
+import { channelOwner } from "@helpovi/db/schema/routines";
+import { hermesInstallation } from "@helpovi/db/schema/installations";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import {
   authoredSubmission,
   DeviceRefused,
@@ -23,7 +23,7 @@ import {
   type Computer,
   type DeviceRequest,
   type TranscriptRow,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { call } from "@orpc/server";
 import { eq } from "drizzle-orm";
 
@@ -299,7 +299,7 @@ async function signIn(person: Session): Promise<Session> {
 }
 
 beforeEach(async () => {
-  home = await mkdtemp(join(tmpdir(), "novogent-devices-"));
+  home = await mkdtemp(join(tmpdir(), "helpovi-devices-"));
   store = createTestDatabase();
   hub = new HermesHub({ install: { home, bin: "unused", agentDir: "unused" } });
   Object.assign(hub.api, {

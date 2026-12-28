@@ -1,5 +1,5 @@
 // Adapted code; its license notice is in THIRD_PARTY_NOTICES.md under "Bot avatar engine".
-// Writes lib/NovogentEyes/src/NovogentEyesMotion.h: where both eyes are every 20 ms while the
+// Writes lib/HelpoviEyes/src/HelpoviEyesMotion.h: where both eyes are every 20 ms while the
 // browser engine plays an expression. The device moves between these shapes; it holds no pictures.
 // Run it after an expression in ../src/engine changes; --check compares and writes nothing.
 import { readFile, writeFile } from "node:fs/promises";
@@ -8,11 +8,11 @@ import { playedInBrowser } from "./sample-in-browser.mjs";
 import { drawnWithoutHead } from "./sample-without-head.mjs";
 
 const HEADER = fileURLToPath(
-  new URL("../lib/NovogentEyes/src/NovogentEyesMotion.h", import.meta.url),
+  new URL("../lib/HelpoviEyes/src/HelpoviEyesMotion.h", import.meta.url),
 );
 
 // The C++ Action enum in its order: [name, where its movement comes from]. "computed" actions
-// have their formulas in NovogentEyes.cpp.
+// have their formulas in HelpoviEyes.cpp.
 const ACTIONS = [
   ["idle", "drawn"],
   ["bored", "drawn"],
@@ -71,7 +71,7 @@ const lines = [
   "// Written by tools/sample-motion.mjs from the browser engine; do not edit it by hand.",
   "#pragma once",
   "#include <stdint.h>",
-  "namespace novogent { namespace motion {",
+  "namespace helpovi { namespace motion {",
   "struct Clip { const int16_t* values; uint16_t count; };",
 ];
 ACTIONS.forEach(([name], index) => {

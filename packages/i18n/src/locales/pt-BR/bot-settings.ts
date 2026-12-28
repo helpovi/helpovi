@@ -49,7 +49,7 @@ export const botSettings: Translated = {
       "Vale quando o serviço de mensagens reiniciar. Só alguns apps conseguem mostrar.",
     interim: "Contar o que está fazendo",
     interimNote:
-      "Mensagens curtas enquanto o Bot trabalha, antes da resposta final. Vale também no Novogent.",
+      "Mensagens curtas enquanto o Bot trabalha, antes da resposta final. Vale também no Helpovi.",
     footer: "Adicionar detalhes abaixo das respostas",
     footerNote: "Uma linha com o modelo e o espaço já ocupado na conversa.",
   },
@@ -104,7 +104,7 @@ export const botSettings: Translated = {
     save: "Salvar",
     openPage: "Abrir essa página",
     held: {
-      action: "Esta configuração tem um lugar próprio no Novogent e é alterada por lá.",
+      action: "Esta configuração tem um lugar próprio no Helpovi e é alterada por lá.",
       secret:
         "Aqui fica uma senha ou uma chave, por isso o valor nunca aparece. As senhas são adicionadas na página Senhas do Bot.",
       shape: "Esta configuração reúne vários valores, por isso não pode ser alterada aqui.",
@@ -116,12 +116,12 @@ export const botSettings: Translated = {
       allowedCommands:
         "Os comandos desta lista são executados sem perguntar. Você adiciona um ao responder a um pedido do Bot.",
       container: "Isto deixaria os comandos do Bot saírem do espaço isolado em que são executados.",
-      suggestions: "O Novogent não mostra sugestões de mensagem, então cada uma só geraria custo.",
-      apiHost: "O próprio Novogent usa esta parte do Hermes.",
+      suggestions: "O Helpovi não mostra sugestões de mensagem, então cada uma só geraria custo.",
+      apiHost: "O próprio Helpovi usa esta parte do Hermes.",
       remoteAccess:
         "Isto abriria outra entrada para o computador. Quem pode entrar é definido em Configurações > Acesso remoto.",
       skillWords:
-        "O Novogent mantém este valor alto o bastante para o Bot saber quando usar cada habilidade.",
+        "O Helpovi mantém este valor alto o bastante para o Bot saber quando usar cada habilidade.",
     },
   },
 };

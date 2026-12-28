@@ -1,11 +1,11 @@
-import { SKILL_BODY_MAX, SKILL_NEW_NAME_MAX } from "@novogent/api/schemas/abilities";
-import { readableName } from "@novogent/core";
-import { type SavedSkill, useSkillForm } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+import { SKILL_BODY_MAX, SKILL_NEW_NAME_MAX } from "@helpovi/api/schemas/abilities";
+import { readableName } from "@helpovi/core";
+import { type SavedSkill, useSkillForm } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 /**

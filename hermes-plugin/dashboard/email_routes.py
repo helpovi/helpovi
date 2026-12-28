@@ -1,7 +1,7 @@
 """Finds the name a Bot's mail server signs its sender checks with.
 
 Hermes believes who wrote a mail only from the `Authentication-Results` header of the server that
-received it, and drops every mail until `EMAIL_AUTHSERV_ID` names that server. The Novogent server
+received it, and drops every mail until `EMAIL_AUTHSERV_ID` names that server. The Helpovi server
 asks here for the name after an email account is saved. This route changes nothing in the mailbox.
 """
 

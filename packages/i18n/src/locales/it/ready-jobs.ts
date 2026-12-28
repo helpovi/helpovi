@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Serve un calendario Google",
     signInMail: "L’account Gmail richiede un nuovo accesso",
     signInCalendar: "Il calendario Google richiede un nuovo accesso",
-    askOwner: "Chiedi a un proprietario di questo Novogent di collegarlo.",
+    askOwner: "Chiedi a un proprietario di questo Helpovi di collegarlo.",
     unread: "Impossibile controllare gli account",
     done: "Già configurato con: {{bots}}",
   },
@@ -99,7 +99,7 @@ export const readyJobs: Translated = {
       "Vuoi che questo Bot guardi ogni tanto i tuoi account collegati e ti dica cosa richiede la tua attenzione?",
     does: "Legge l’email e il calendario collegati e propone al massimo una scheda per volta, solo per te.",
     never:
-      "In un controllo Novogent rifiuta tutto il resto: non invia nulla, non cambia nulla e non apre siti web. Può lasciare una bozza nella tua casella.",
+      "In un controllo Helpovi rifiuta tutto il resto: non invia nulla, non cambia nulla e non apre siti web. Può lasciare una bozza nella tua casella.",
     cost: "Ogni controllo usa un po’ del tuo account IA, ogni giorno.",
     often: "Quante volte al giorno?",
     times_one: "Una volta",
@@ -147,9 +147,9 @@ export const readyJobs: Translated = {
     loadError: "Impossibile caricare la pagina al momento. Riprova.",
     learn: {
       title: "Impara dalle email che hai inviato",
-      text: "Novogent legge {{count}} conversazioni a cui hai risposto, si ferma e ti mostra cosa ha imparato. Tieni, modifichi o elimini ogni parte. Nessun Bot usa ciò che non hai tenuto.",
+      text: "Helpovi legge {{count}} conversazioni a cui hai risposto, si ferma e ti mostra cosa ha imparato. Tieni, modifichi o elimini ogni parte. Nessun Bot usa ciò che non hai tenuto.",
       privacy:
-        "Il servizio IA usato da {{bot}} legge queste email. Novogent nasconde prima gli indirizzi, i numeri lunghi e i nomi che riconosce, e non conserva nessuna email.",
+        "Il servizio IA usato da {{bot}} legge queste email. Helpovi nasconde prima gli indirizzi, i numeri lunghi e i nomi che riconosce, e non conserva nessuna email.",
       mailbox: "Casella email",
       by: "Quali conversazioni?",
       byLabel: "Un’etichetta",
@@ -170,7 +170,7 @@ export const readyJobs: Translated = {
       ask: "Nessuno dei tuoi Bot ha ancora una casella email. Chiedi a un proprietario di questo spazio di lavoro di collegarne una.",
       open: "Apri le connessioni",
       notOwn:
-        "Novogent non può sapere se la casella {{mailbox}} è tua, e solo chi ha effettuato l’accesso a una casella può permetterne la lettura. Se è tua, rimuovila in Connessioni e accedi di nuovo.",
+        "Helpovi non può sapere se la casella {{mailbox}} è tua, e solo chi ha effettuato l’accesso a una casella può permetterne la lettura. Se è tua, rimuovila in Connessioni e accedi di nuovo.",
       notOwnAsk:
         "Un’altra persona ha effettuato l’accesso alla casella usata dai tuoi Bot, e solo lei può permetterne la lettura. Le caselle le collegano i proprietari di questo spazio di lavoro.",
       nameless:
@@ -214,16 +214,15 @@ export const readyJobs: Translated = {
     forgotten: "Tutto ciò che è stato imparato dalle tue email è stato eliminato.",
     offer: {
       title: "Imparare come rispondi?",
-      text: "Novogent può leggere 30 conversazioni a cui hai risposto, così le bozze suonano come te. Scegli quali e controlli cosa ha imparato. Il servizio IA del Bot legge quelle email.",
+      text: "Helpovi può leggere 30 conversazioni a cui hai risposto, così le bozze suonano come te. Scegli quali e controlli cosa ha imparato. Il servizio IA del Bot legge quelle email.",
       open: "Vedi come funziona",
       notNow: "Non ora",
     },
     trouble: {
       signIn: "L’accesso a questa casella è terminato. Accedi di nuovo nelle connessioni del Bot.",
-      unreadable:
-        "Il servizio email non ha dato una risposta che Novogent sappia leggere. Riprova.",
+      unreadable: "Il servizio email non ha dato una risposta che Helpovi sappia leggere. Riprova.",
       account:
-        "Ha risposto una casella diversa da quella scelta, quindi Novogent si è fermato e non ha conservato nulla.",
+        "Ha risposto una casella diversa da quella scelta, quindi Helpovi si è fermato e non ha conservato nulla.",
       signedOut:
         "L’account IA di questo Bot non ha l’accesso. Accedi di nuovo in Impostazioni > Modelli.",
       model: "Il servizio IA del Bot non ha dato una risposta utilizzabile. Riprova.",

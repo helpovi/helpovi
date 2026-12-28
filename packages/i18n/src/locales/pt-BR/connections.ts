@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Conexões",
   intro: "Conexões que {{name}} pode usar para você. Você entra em cada uma só uma vez.",
   insecure:
-    "A maioria das conexões só faz login por https ou neste computador. Abra o Novogent por https para conectar.",
+    "A maioria das conexões só faz login por https ou neste computador. Abra o Helpovi por https para conectar.",
   search: "Buscar conexões",
   noMatch: "Nenhuma conexão para “{{query}}”.",
   onBot: "Em uso por {{name}}",
@@ -40,7 +40,7 @@ export const connections: Translated = {
   detail: {
     opening: "Abrindo {{service}}…",
     signInNote:
-      "O login é feito na página do próprio serviço ({{service}}). O Novogent nunca vê sua senha.",
+      "O login é feito na página do próprio serviço ({{service}}). O Helpovi nunca vê sua senha.",
     openNote: "{{service}} funciona assim que você adiciona. Não é preciso fazer login.",
     signingIn: "Faça login na página de {{service}} e volte para cá.",
     openAgain: "Abrir o login de novo",
@@ -74,7 +74,7 @@ export const connections: Translated = {
     partner:
       "O app {{app}} se conecta pela Nous Research, criadora do Hermes. O que um Bot lê ou altera nele passa pelos servidores dela. Conectar é grátis.",
     asked:
-      "Enquanto uma conta está conectada, o Novogent pergunta à Nous Research cerca de uma vez por hora, e pouco antes de uma rotina que a usa, se o login continua válido. Ele não lê seus e-mails, sua agenda nem suas mensagens.",
+      "Enquanto uma conta está conectada, o Helpovi pergunta à Nous Research cerca de uma vez por hora, e pouco antes de uma rotina que a usa, se o login continua válido. Ele não lê seus e-mails, sua agenda nem suas mensagens.",
     signInWith: "Entrar com {{service}}",
     asking: "Pedindo a página de login…",
     waiting: "Termine o login na página que abriu e volte aqui. Esta página se atualiza sozinha.",
@@ -173,8 +173,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Este serviço ainda não permite o login do Hermes.",
     insecure:
-      "Este serviço só faz login em um endereço seguro. Abra o Novogent por https para conectar.",
-    returnRefused: "Este serviço não aceitou o endereço do Novogent.",
+      "Este serviço só faz login em um endereço seguro. Abra o Helpovi por https para conectar.",
+    returnRefused: "Este serviço não aceitou o endereço do Helpovi.",
     expired: "O login demorou demais. Tente de novo.",
     rejected: "O login foi cancelado na página do serviço.",
     failed: "Não foi possível conectar. Tente de novo daqui a pouco.",
@@ -208,14 +208,14 @@ export const connections: Translated = {
   return: {
     title: "Login",
     finishing: "Concluindo o login…",
-    received: "Login em {{service}} concluído. Você pode fechar esta aba e voltar para o Novogent.",
-    expired: "Este login expirou. Volte para o Novogent e conecte {{service}} de novo.",
+    received: "Login em {{service}} concluído. Você pode fechar esta aba e voltar para o Helpovi.",
+    expired: "Este login expirou. Volte para o Helpovi e conecte {{service}} de novo.",
     used: "Este login já foi concluído. Você pode fechar esta aba.",
     refused: "Outra pessoa começou este login. Conecte {{service}} pela sua própria conta.",
-    signedOut: "Entre no Novogent neste navegador e conecte {{service}} de novo.",
-    failed: "Não foi possível concluir o login. Volte para o Novogent e tente de novo.",
+    signedOut: "Entre no Helpovi neste navegador e conecte {{service}} de novo.",
+    failed: "Não foi possível concluir o login. Volte para o Helpovi e tente de novo.",
     denied: "O login foi cancelado na página de {{service}}.",
-    goBack: "Voltar para o Novogent",
+    goBack: "Voltar para o Helpovi",
   },
   card: {
     title_one: "{{name}} quer adicionar {{count}} conexão",

@@ -5,7 +5,7 @@ import {
   skillWriting,
   skillCache,
   type HermesHub,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { z } from "zod";
 
 import { digest } from "../files/attachments";

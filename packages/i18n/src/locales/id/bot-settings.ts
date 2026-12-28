@@ -49,7 +49,7 @@ export const botSettings: Translated = {
       "Berlaku setelah aplikasi pesan dimulai ulang. Hanya sebagian aplikasi yang bisa menampilkannya.",
     interim: "Beri tahu apa yang sedang dikerjakan",
     interimNote:
-      "Pesan singkat selama Bot bekerja, sebelum jawaban akhirnya. Berlaku juga di Novogent.",
+      "Pesan singkat selama Bot bekerja, sebelum jawaban akhirnya. Berlaku juga di Helpovi.",
     footer: "Tambahkan detail di bawah balasan",
     footerNote: "Satu baris berisi nama model dan seberapa penuh memorinya.",
   },
@@ -98,7 +98,7 @@ export const botSettings: Translated = {
     save: "Simpan",
     openPage: "Buka halaman itu",
     held: {
-      action: "Pengaturan ini punya tempat sendiri di Novogent, jadi diubah di sana.",
+      action: "Pengaturan ini punya tempat sendiri di Helpovi, jadi diubah di sana.",
       secret:
         "Isinya kata sandi atau kunci, jadi tidak pernah ditampilkan. Kata sandi ditambahkan di halaman Kata sandi Bot ini.",
       shape: "Pengaturan ini terdiri dari beberapa nilai, jadi tidak bisa diubah di sini.",
@@ -112,12 +112,12 @@ export const botSettings: Translated = {
       container:
         "Ini akan membuat perintah Bot bisa keluar dari ruang tertutup tempatnya berjalan.",
       suggestions:
-        "Novogent tidak menampilkan saran pesan, jadi setiap saran hanya akan menambah biaya.",
-      apiHost: "Bagian Hermes ini dipakai oleh Novogent sendiri.",
+        "Helpovi tidak menampilkan saran pesan, jadi setiap saran hanya akan menambah biaya.",
+      apiHost: "Bagian Hermes ini dipakai oleh Helpovi sendiri.",
       remoteAccess:
         "Ini akan membuka jalan masuk lain ke komputer. Siapa yang bisa masuk ditentukan akses jarak jauh di Pengaturan.",
       skillWords:
-        "Novogent menjaga nilai ini cukup besar agar Bot tahu kapan memakai setiap keahlian.",
+        "Helpovi menjaga nilai ini cukup besar agar Bot tahu kapan memakai setiap keahlian.",
     },
   },
 };

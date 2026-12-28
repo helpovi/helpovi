@@ -1,7 +1,7 @@
-import { DESKTOP_CLIENT_ID, PHONE_CLIENT_ID } from "@novogent/api/schemas/access";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
+import { DESKTOP_CLIENT_ID, PHONE_CLIENT_ID } from "@helpovi/api/schemas/access";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useState } from "react";
@@ -12,7 +12,7 @@ import Loader from "@/components/loader";
 import { ConfirmIdentity } from "@/components/security/confirm-identity";
 import { SignInFrame } from "@/components/sign-in-frame";
 import { authClient } from "@/lib/auth-client";
-import { errorCodeOf } from "@novogent/core/queries";
+import { errorCodeOf } from "@helpovi/core/queries";
 
 /** An app's sign-in code with its dash and spaces taken out, or nothing usable. */
 const normalizeCode = (raw: string): string | null => {

@@ -1,10 +1,10 @@
-import { accessChanged, claimAsOwnerIn, readRights } from "@novogent/auth/bot-access";
+import { accessChanged, claimAsOwnerIn, readRights } from "@helpovi/auth/bot-access";
 import {
   BOT_CHAT,
   deletedTopics,
   isInConversation,
   readConversationsWith,
-} from "@novogent/auth/conversations";
+} from "@helpovi/auth/conversations";
 import {
   audienceOf,
   botsEverIn,
@@ -14,11 +14,11 @@ import {
   sharedTopicsOf,
   type SharedConversation,
   type SharedKind,
-} from "@novogent/auth/shared-conversations";
-import type { Database } from "@novogent/db";
-import type { Actor } from "@novogent/db/audit";
-import { openAccount } from "@novogent/auth/people";
-import { user } from "@novogent/db/schema/auth";
+} from "@helpovi/auth/shared-conversations";
+import type { Database } from "@helpovi/db";
+import type { Actor } from "@helpovi/db/audit";
+import { openAccount } from "@helpovi/auth/people";
+import { user } from "@helpovi/db/schema/auth";
 
 import type { Access } from "../access/access";
 import type { Audience } from "../schemas/shared";

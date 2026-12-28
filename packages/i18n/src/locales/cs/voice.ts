@@ -56,11 +56,11 @@ export const voice: Translated = {
   listenTo: "Poslechnout: {{name}}",
   problems: {
     micDenied:
-      "Novogent nemá přístup k mikrofonu. Povolte ho pro tento web v nastavení prohlížeče a zkuste to znovu.",
+      "Helpovi nemá přístup k mikrofonu. Povolte ho pro tento web v nastavení prohlížeče a zkuste to znovu.",
     micMissing: "Žádný mikrofon se nenašel. Připojte ho a zkuste to znovu.",
     micBusy: "Mikrofon používá jiná aplikace. Zavřete ji a zkuste to znovu.",
     micInsecure:
-      "Prohlížeče dovolují mikrofon jen na zabezpečených stránkách. Otevřete Novogent přes https a zkuste to znovu.",
+      "Prohlížeče dovolují mikrofon jen na zabezpečených stránkách. Otevřete Helpovi přes https a zkuste to znovu.",
     micFailed: "Mikrofon se nepodařilo zapnout. Zkuste to znovu.",
     notSetUp: "Diktování ještě není nastavené. Zatím můžete psát.",
     nothingHeard: "Nic nebylo slyšet. Zkuste to znovu, o něco blíž k mikrofonu.",
@@ -135,9 +135,9 @@ export const voice: Translated = {
     useKey: "Použít tento klíč",
     useKeyAll: "Použít pro všechny Boty",
     checking: "Kontrola…",
-    keyPrivacy: "Hermes uloží klíč jen pro Bota {{name}}. Novogent už ho znovu neukáže.",
+    keyPrivacy: "Hermes uloží klíč jen pro Bota {{name}}. Helpovi už ho znovu neukáže.",
     keyPrivacyAll:
-      "Hermes uloží klíč pro všechny Boty na všech počítačích. Novogent už ho znovu neukáže.",
+      "Hermes uloží klíč pro všechny Boty na všech počítačích. Helpovi už ho znovu neukáže.",
     keyRejected: "Klíč nefunguje. Zkontrolujte ho a vložte znovu.",
     keyNeeded: "Nejdřív vložte klíč pro tento hlas.",
     failed: "Hlas se nepodařilo změnit. Zkuste to znovu.",
@@ -146,7 +146,7 @@ export const voice: Translated = {
     saved: "Hlas uložen: {{name}} · {{voice}}",
     savedAll: "Hlas uložen pro všechny Boty · {{voice}}",
     hello: "Dobrý den, já jsem {{name}}. Takto zní můj hlas.",
-    member: "Hlas vybírá ten, kdo nainstaloval Novogent.",
+    member: "Hlas vybírá ten, kdo nainstaloval Helpovi.",
     loadError:
       "Nastavení hlasu teď nejde načíst. Zkontrolujte, jestli Hermes běží, a zkuste to znovu.",
   },

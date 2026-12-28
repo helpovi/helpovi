@@ -1,6 +1,6 @@
 import { activeBinding } from "../company/bindings";
-import { user } from "@novogent/db/schema/auth";
-import { chatPin } from "@novogent/db/schema/pins";
+import { user } from "@helpovi/db/schema/auth";
+import { chatPin } from "@helpovi/db/schema/pins";
 import { and, desc, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
@@ -10,7 +10,7 @@ import { chatPinSchema, PIN_TEXT_MAX, pinChatSchema, pinInputSchema } from "../s
 
 /**
  * Messages pinned in a Bot's chats, each listed in its own chat (the Bot Chat or a topic). Hermes
- * keeps no pins, so they are Novogent's records and belong to the person whose chat it is; the newest pin
+ * keeps no pins, so they are Helpovi's records and belong to the person whose chat it is; the newest pin
  * comes first.
  */
 const inChat = (input: z.infer<typeof pinChatSchema>) =>

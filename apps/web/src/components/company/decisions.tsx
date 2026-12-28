@@ -1,5 +1,5 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { FROM_NOW_ON, OWN_ANSWER, type DecisionView } from "@novogent/api/schemas/company";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { FROM_NOW_ON, OWN_ANSWER, type DecisionView } from "@helpovi/api/schemas/company";
 import {
   allowsFromNowOn,
   answeredInOwnWords,
@@ -7,7 +7,7 @@ import {
   reversalOptions,
   sentUnasked,
   allowedBy,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   canReverse,
   holdsAction,
@@ -22,14 +22,14 @@ import {
   useReverseDecision,
   useStandingChoice,
   type DecisionRead,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
-import { FilterPills } from "@novogent/ui/components/filter-pills";
-import { SearchField } from "@novogent/ui/components/search-field";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
+import { FilterPills } from "@helpovi/ui/components/filter-pills";
+import { SearchField } from "@helpovi/ui/components/search-field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import {

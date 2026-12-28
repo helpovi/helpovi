@@ -7,7 +7,7 @@ import { packageParts } from "../layout";
 import { readPackage } from "../steps/app";
 import { ReleaseRefused, type ReleaseManifest } from "./manifest";
 
-/** Far more than a Novogent package unpacks to, and little enough not to fill a disk. */
+/** Far more than a Helpovi package unpacks to, and little enough not to fill a disk. */
 const MAX_UNPACKED = 1024 ** 3;
 const MAX_ENTRIES = 50_000;
 

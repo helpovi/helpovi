@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
 import {
   budgetEvent,
   budgetReading,
@@ -10,11 +10,11 @@ import {
   PLAN_RESERVE,
   type PlanStop,
   type StoredUsage,
-} from "@novogent/db/schema/budget";
-import { botBinding } from "@novogent/db/schema/installations";
-import { auditEntry, decision } from "@novogent/db/schema/company";
-import { workHold } from "@novogent/db/schema/waiting";
-import type { botModels, cardFailures } from "@novogent/hermes";
+} from "@helpovi/db/schema/budget";
+import { botBinding } from "@helpovi/db/schema/installations";
+import { auditEntry, decision } from "@helpovi/db/schema/company";
+import { workHold } from "@helpovi/db/schema/waiting";
+import type { botModels, cardFailures } from "@helpovi/hermes";
 import { and, asc, desc, eq, gte, inArray, isNotNull, ne } from "drizzle-orm";
 
 import { activeBinding, BindingError } from "./bindings";
@@ -60,7 +60,7 @@ import { heldByPlan } from "./plan-marks";
 import { cardStands } from "./standing-work";
 import { profileName } from "./identity";
 import { leadsOf, parseMember, reportingLines } from "./organization";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
 import {
   baselineFor,
   monthBefore,

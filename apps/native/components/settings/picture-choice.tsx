@@ -1,9 +1,9 @@
-import { MARK_PICTURE, type PictureSize } from "@novogent/api/schemas/picture";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Menu } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
+import { MARK_PICTURE, type PictureSize } from "@helpovi/api/schemas/picture";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Menu } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
 import { getDocumentAsync } from "expo-document-picker";
 import { File } from "expo-file-system";
 import {

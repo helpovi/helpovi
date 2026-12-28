@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { workHold } from "@novogent/db/schema/waiting";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesApiError, HermesHub } from "@novogent/hermes";
+import { workHold } from "@helpovi/db/schema/waiting";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesApiError, HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { testAccess, testGrant, testPerson } from "../access/access.fixtures";

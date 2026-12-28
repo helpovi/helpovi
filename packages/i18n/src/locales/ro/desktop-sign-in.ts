@@ -17,7 +17,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Conectare în aplicație",
     signInFirst: "Conectează-te mai întâi aici. Apoi aprobă codul afișat de aplicație.",
-    body: "Aplicația Novogent cere să se conecteze ca {{name}}. Aprobă doar dacă aplicația ta afișează chiar acum același cod.",
+    body: "Aplicația Helpovi cere să se conecteze ca {{name}}. Aprobă doar dacă aplicația ta afișează chiar acum același cod.",
     approve: "Aprobă",
     deny: "Refuză",
     working: "Se salvează…",

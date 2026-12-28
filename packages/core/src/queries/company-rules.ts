@@ -1,5 +1,5 @@
-import type { Rules, RuleView } from "@novogent/api/schemas/rules";
-import { useTranslation } from "@novogent/i18n";
+import type { Rules, RuleView } from "@helpovi/api/schemas/rules";
+import { useTranslation } from "@helpovi/i18n";
 
 /**
  * The working rules by whom they are for, in the order in which they hold when two conflict, which

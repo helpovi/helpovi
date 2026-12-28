@@ -229,7 +229,7 @@ export const shell: Translated = {
     apps: "Apps",
     account: "Konto og arbejdsområde",
     lost: "Forbindelsen blev afbrudt",
-    lostHint: "Novogents server svarer ikke. Siden forbinder selv igen.",
+    lostHint: "Helpovis server svarer ikke. Siden forbinder selv igen.",
     offline: "Du er offline",
     offlineHint: "Enheden har ingen forbindelse. Siden fortsætter, når den er tilbage.",
     fold: "Fold menuen sammen",

@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { routineReport } from "@novogent/db/schema/routines";
+import type { Database } from "@helpovi/db";
+import { routineReport } from "@helpovi/db/schema/routines";
 import { and, eq, inArray } from "drizzle-orm";
 
 import { standingBehind, type Asker } from "../access/authority";
@@ -143,7 +143,7 @@ export function reportCard(
     last
       ? `Do not correct it again. Bring it to a person with escalate: what fails, what was tried and what you recommend. Then run ${settle} with verdict escalate.`
       : `Find the cause and act on it yourself: change the routine or the Bot's instructions, run it again, give the work to the right Bot, or do the missing part. Compare a result with every part of what was asked; one that leaves a part out is not accepted. Then run ${settle} with your verdict (accept, correct, rerun, hand_over or escalate) and a note of what you found and did.`,
-    "Novogent watches the next run and comes back to you if it goes wrong again, so do not wait for it here. Finish the card with the same note.",
+    "Helpovi watches the next run and comes back to you if it goes wrong again, so do not wait for it here. Finish the card with the same note.",
   ]
     .filter((part) => part !== null)
     .join("\n\n");

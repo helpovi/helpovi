@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "onthouden honcho herinneren vergeten",
       server: "hermes status opslag schijf update",
       deleted: "prullenbak ongedaan maken terughalen herstellen",
-      about: "novogent versie licentie wat is nieuw",
+      about: "helpovi versie licentie wat is nieuw",
     },
     home: "home start startpagina begin overzicht chats",
     settings: "voorkeuren opties uiterlijk",

@@ -24,7 +24,7 @@ export const data: Translated = {
     place: "Sijainti",
     file: "{{file}} Tiedostoissa",
     app: "Sovelluksen {{app}} tietueet",
-    outside: "Novogentin ulkopuolella",
+    outside: "Helpovin ulkopuolella",
     source: "Mistä se tulee",
     freshAt: "Viimeksi ajan tasalla",
     keeper: "Ylläpitäjä",

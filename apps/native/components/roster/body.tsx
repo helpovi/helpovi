@@ -6,16 +6,16 @@ import {
   type RosterFilter,
   type RosterSuggestion,
   suggestionFor,
-} from "@novogent/core";
-import { useApi, useTodaysWork } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { FilterPills } from "@novogent/ui-native/components/filter-pills";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Card } from "@novogent/ui-native/components/list";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core";
+import { useApi, useTodaysWork } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { FilterPills } from "@helpovi/ui-native/components/filter-pills";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarCheck, X } from "lucide-react-native";
 import { useEffect, useMemo, useState } from "react";
@@ -75,7 +75,7 @@ export function ListFilter() {
   );
 }
 
-const NO_WORK_KEY = "novogent:roster:no-work";
+const NO_WORK_KEY = "helpovi:roster:no-work";
 
 /**
  * Today's open tasks by name and how many are done, opening the board. Its place is kept while it
@@ -180,7 +180,7 @@ export function RosterBody() {
     if (problem)
       return (
         <LoadError
-          art={<BotFace botId="novogent" size={52} state="offline" />}
+          art={<BotFace botId="helpovi" size={52} state="offline" />}
           message={t(
             problem === "offline" ? "roster.state.offlineText" : "roster.state.unreachableText",
           )}
@@ -190,7 +190,7 @@ export function RosterBody() {
       );
     return (
       <EmptyState
-        art={<BotFace botId="novogent" size={96} />}
+        art={<BotFace botId="helpovi" size={96} />}
         title={t(roster.canMake ? "roster.state.emptyTitle" : "roster.state.noneTitle")}
         body={t(roster.canMake ? "roster.state.emptyText" : "roster.state.noneText")}
         action={<FirstBotAction />}
@@ -221,7 +221,7 @@ export function RosterBody() {
   );
 }
 
-const DISMISSED_KEY = "novogent:roster:dismissed";
+const DISMISSED_KEY = "helpovi:roster:dismissed";
 
 /** One next step under the roster: another Bot, or sections once there are many. */
 export function Suggestion() {

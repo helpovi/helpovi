@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} nu te mai sună spunând că ai cerut tu apelul. Îi poți permite din nou în Setări.",
     over: "Apelul s-a încheiat deja.",
-    failed: "Alegerea ta nu a ajuns la Novogent. Încearcă din nou.",
+    failed: "Alegerea ta nu a ajuns la Helpovi. Încearcă din nou.",
   },
   why: {
     question: "Am nevoie de răspunsul tău ca să continui.",

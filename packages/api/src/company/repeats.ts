@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { botRepeat } from "@novogent/db/schema/worth";
+import type { Database } from "@helpovi/db";
+import { botRepeat } from "@helpovi/db/schema/worth";
 import { and, desc, eq, gte, isNull, lt, ne } from "drizzle-orm";
 
 import type { Access } from "../access/access";

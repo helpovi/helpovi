@@ -1,6 +1,6 @@
-import type { HeldCall } from "@novogent/api/schemas/routine-trials";
-import type { Routine } from "@novogent/api/schemas/routines";
-import { useTranslation } from "@novogent/i18n";
+import type { HeldCall } from "@helpovi/api/schemas/routine-trials";
+import type { Routine } from "@helpovi/api/schemas/routines";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { readableName, stepLabel, stepFamily } from "../index.ts";

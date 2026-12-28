@@ -1,5 +1,5 @@
-import type { BudgetMonth, BudgetState } from "@novogent/api/schemas/budget";
-import { type BudgetStanding, COMPANY_SCOPE } from "@novogent/core";
+import type { BudgetMonth, BudgetState } from "@helpovi/api/schemas/budget";
+import { type BudgetStanding, COMPANY_SCOPE } from "@helpovi/core";
 import {
   type BotBudgetLine,
   type TeamBudgetLine,
@@ -12,16 +12,16 @@ import {
   useServerDaysNote,
   NAMELESS_BOT,
   type GoneBudgetLine,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Page } from "@novogent/ui-native/components/page";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { EmptyState, Loaded } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Page } from "@helpovi/ui-native/components/page";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { EmptyState, Loaded } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useQuery } from "@tanstack/react-query";
 import { Bot, Building2, ChartColumn } from "lucide-react-native";
 import { type ReactNode, useState } from "react";

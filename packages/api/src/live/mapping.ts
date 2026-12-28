@@ -26,7 +26,7 @@ import {
   isRestartNotice,
   isStopNotice,
   storedFailure,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { z } from "zod";
 
 import {
@@ -95,7 +95,7 @@ function toAsked(clarify: { outcome: string; answers: Asked["answers"] }): Asked
   };
 }
 
-/** One Bot event in Novogent's chat vocabulary; null for events the chat does not show. */
+/** One Bot event in Helpovi's chat vocabulary; null for events the chat does not show. */
 export function toChatEvent(event: BotEvent, at: number): ChatEvent | null {
   switch (event.type) {
     case "turn.start": {

@@ -1,6 +1,6 @@
-import type { Bot, BusyInput } from "@novogent/api/schemas/bots";
-import { useLanguage, useTranslation } from "@novogent/i18n";
-import { type BotFaceState, hueForBot } from "@novogent/tokens";
+import type { Bot, BusyInput } from "@helpovi/api/schemas/bots";
+import { useLanguage, useTranslation } from "@helpovi/i18n";
+import { type BotFaceState, hueForBot } from "@helpovi/tokens";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 

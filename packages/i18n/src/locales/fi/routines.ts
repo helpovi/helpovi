@@ -75,7 +75,7 @@ export const routines: Translated = {
     unread: "Toimii harvemmin, koska kukaan ei ole lukenut sitä tämän jälkeen: {{date}}",
     unreadPaused: "Keskeytetty, koska kukaan ei ole lukenut sitä tämän jälkeen: {{date}}",
     unreadHelp:
-      "Se toimii taas tavallisina aikoinaan, kun joku avaa tuloksen tai Botin keskustelun, ja heti kerran väliin jääneen vuoksi. Novogent tallentaa, että joku luki, ei koskaan kuka.",
+      "Se toimii taas tavallisina aikoinaan, kun joku avaa tuloksen tai Botin keskustelun, ja heti kerran väliin jääneen vuoksi. Helpovi tallentaa, että joku luki, ei koskaan kuka.",
     asBefore: "Toimi kuten ennen",
     skip: "Ohita tämä suoritus",
     skipFor: "Ohita rutiinin {{routine}} tämä suoritus",
@@ -340,7 +340,7 @@ export const routines: Translated = {
     watches: "Seuraa",
     watchesPage: "{{page}}. Suoritus herättää Botin vain, kun tämä sivu on muuttunut.",
     runsFirst: "Suoritetaan ensin",
-    runsFirstOutside: "{{file}} (määritetty Novogentin ulkopuolella)",
+    runsFirstOutside: "{{file}} (määritetty Helpovin ulkopuolella)",
     runsFirstChanged:
       "Tiedosto tai toinen samassa kansiossa on muuttunut käyttöönoton jälkeen, joten sitä ei suoriteta, ennen kuin omistaja tallentaa sen uudelleen.",
     afterChanges: {

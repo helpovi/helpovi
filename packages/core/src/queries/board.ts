@@ -9,9 +9,9 @@ import type {
   CardPriority,
   CardStatus,
   CardView,
-} from "@novogent/api/schemas/board";
-import type { Bot } from "@novogent/api/schemas/bots";
-import { joinList, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/board";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo } from "react";
 

@@ -1,8 +1,8 @@
-import { lastLine, type GroupRosterRow } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { IconButton, iconButtonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { lastLine, type GroupRosterRow } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { IconButton, iconButtonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { AtSign, Ellipsis, Trash2 } from "lucide-react";

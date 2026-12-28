@@ -1,6 +1,6 @@
 """Whether something a routine waits for came in at a connected app since it last looked.
 
-A routine that starts by itself has a small script Novogent writes into the Bot's `scripts/`. Hermes
+A routine that starts by itself has a small script Helpovi writes into the Bot's `scripts/`. Hermes
 runs it before the Bot, outside this package, and it loads this file by its path: nothing at the top
 may import from the plugin. `check` reads the app with Hermes's own read-only connector call and ends
 the run without the Bot when nothing came. What was there when the start was set counts as seen.
@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
 
-NAME = re.compile(r"^novogent-events-[0-9a-f]{16}\.py$")
+NAME = re.compile(r"^helpovi-events-[0-9a-f]{16}\.py$")
 HOUR_S = 3600
 WEEK_S = 7 * 24 * HOUR_S
 # One run takes this many; the rest waits for the next look.

@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Modelele nu se pot încărca momentan. Verifică dacă Hermes rulează, apoi încearcă din nou.",
-  readOnly: "Doar persoana care a instalat Novogent poate modifica modelele și serviciile.",
+  readOnly: "Doar persoana care a instalat Helpovi poate modifica modelele și serviciile.",
   defaultTitle: "Model implicit",
   defaultNone: "Încă niciunul",
   defaultFooter:
@@ -150,7 +150,7 @@ export const accounts: Translated = {
     credentialsTitle: "Chei și conturi",
     credentialsFooter:
       "Hermes le folosește pentru {{name}}. Când o cheie sau un cont atinge o limită, trece automat la următorul.",
-    credentialsNone: "Configurat în afara Novogent, așa că se administrează acolo.",
+    credentialsNone: "Configurat în afara Helpovi, așa că se administrează acolo.",
     account: "Cont conectat",
     credentialState: {
       ok: "Gata",
@@ -215,7 +215,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Boții de pe acest computer nu îi mai pot folosi modelele până nu îl conectezi din nou.",
   disconnectBodyCurrent:
-    "{{bot}} îl folosește chiar acum. Novogent va alege pentru {{bot}} alt serviciu conectat.",
+    "{{bot}} îl folosește chiar acum. Helpovi va alege pentru {{bot}} alt serviciu conectat.",
   disconnectFailed: "{{name}} nu s-a putut deconecta. Încearcă din nou.",
   disconnected: "{{name}} s-a deconectat",
   pictures: "Permite Boților să creeze imagini",
@@ -286,7 +286,7 @@ export const accounts: Translated = {
     hide: "Ascunde cheia",
     getAt: "Obține o cheie de la {{host}}",
     privacy:
-      "Cheia ajunge la Hermes, pe computerul pe care îl configurezi. Novogent nu o mai afișează niciodată.",
+      "Cheia ajunge la Hermes, pe computerul pe care îl configurezi. Helpovi nu o mai afișează niciodată.",
     connect: "Conectează",
     checking: "Se verifică cheia…",
     rejected: "Cheia nu a funcționat. Verific-o și încearcă din nou.",

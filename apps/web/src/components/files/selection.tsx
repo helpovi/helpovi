@@ -1,6 +1,6 @@
-import type { FolderEntry } from "@novogent/api/schemas/files";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { FolderEntry } from "@helpovi/api/schemas/files";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { ArrowDownToLine, FolderInput, Trash2 } from "lucide-react";
 
 import { SelectionToolbar } from "@/components/selection-toolbar";

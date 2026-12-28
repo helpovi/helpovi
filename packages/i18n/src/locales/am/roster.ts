@@ -152,7 +152,7 @@ export const roster: Translated = {
     unreachableTitle: "ከHermes ጋር መገናኘት አልተቻለም",
     unreachableText: "እየሠራ መሆኑን ያረጋግጡና እንደገና ይሞክሩ።",
     offlineTitle: "ከመስመር ውጭ ነዎት",
-    offlineText: "ግንኙነትዎ ሲመለስ Novogentም ይመለሳል።",
+    offlineText: "ግንኙነትዎ ሲመለስ Helpoviም ይመለሳል።",
     noneTitle: "እስካሁን ለእርስዎ ክፍት የሆነ ቦት የለም",
     noneText: "ባለቤቶች አንድ ቦት እንዲሰጡዎ ይጠይቁ። ወዲያውኑ እዚህ ይታያል።",
     noneAction: "ባለቤቶቹን አሳይ",

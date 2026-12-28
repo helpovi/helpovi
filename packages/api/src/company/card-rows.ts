@@ -1,4 +1,4 @@
-import { storedToolCall, type TranscriptPage } from "@novogent/hermes";
+import { storedToolCall, type TranscriptPage } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { offerAnswerOf, scanEndOf, secretAnswerOf } from "../live/mapping";

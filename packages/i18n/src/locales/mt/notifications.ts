@@ -166,24 +166,24 @@ export const notifications: Translated = {
     title: "Notifiki",
     toggle: "Notifiki",
     about:
-      "Novogent jgħarrfek meta Bot ilesti, ikollu bżonnok jew ikollu xi ħaġa ġdida minn rutina, anki meta jkun magħluq.",
+      "Helpovi jgħarrfek meta Bot ilesti, ikollu bżonnok jew ikollu xi ħaġa ġdida minn rutina, anki meta jkun magħluq.",
     android:
       "Biex jaslulek dak il-ħin stess, issettja l-użu tal-batterija tal-browser għal Unrestricted fis-settings ta’ Android.",
     blocked:
-      "In-notifiki ta’ Novogent huma mblukkati. Ħallihom fis-settings tal-browser għal dan is-sit, u mbagħad ixgħel din.",
+      "In-notifiki ta’ Helpovi huma mblukkati. Ħallihom fis-settings tal-browser għal dan is-sit, u mbagħad ixgħel din.",
     insecure:
-      "In-notifiki jridu indirizz sigur. Iftaħ Novogent mill-indirizz https tiegħu biex tixgħelhom.",
+      "In-notifiki jridu indirizz sigur. Iftaħ Helpovi mill-indirizz https tiegħu biex tixgħelhom.",
     desktop:
       "L-app tad-desktop turi n-notifiki hi stess waqt li tkun miftuħa, skont l-għażliet tiegħek hawn.",
-    unsupported: "Dan il-browser ma jistax jirċievi notifiki minn Novogent.",
-    homeScreenPhone: "Biex jaslulek fuq dan l-iPhone, żid Novogent mal-Home Screen.",
-    homeScreenPad: "Biex jaslulek fuq dan l-iPad, żid Novogent mal-Home Screen.",
+    unsupported: "Dan il-browser ma jistax jirċievi notifiki minn Helpovi.",
+    homeScreenPhone: "Biex jaslulek fuq dan l-iPhone, żid Helpovi mal-Home Screen.",
+    homeScreenPad: "Biex jaslulek fuq dan l-iPad, żid Helpovi mal-Home Screen.",
     homeScreenSteps:
-      "Agħfas Share, imbagħad Add to Home Screen. Iftaħ Novogent mill-Home Screen u ixgħel in-notifiki minn hawn.",
+      "Agħfas Share, imbagħad Add to Home Screen. Iftaħ Helpovi mill-Home Screen u ixgħel in-notifiki minn hawn.",
     noPush:
       "Dan il-browser ma setax jirreġistra għan-notifiki. Jekk it-tieqa hi privata, ipprova waħda normali.",
     unreachable:
-      "In-notifiki ma nxtegħlux, għax Novogent mhux qed jirrispondi. Ara l-konnessjoni u erġa’ pprova.",
+      "In-notifiki ma nxtegħlux, għax Helpovi mhux qed jirrispondi. Ara l-konnessjoni u erġa’ pprova.",
     loadError: "Is-settings tan-notifiki ma llowdjawx.",
     test: "Ibgħat notifika ta’ prova",
     testNote: "Tintbagħat lil dan l-apparat, biex tara li n-notifiki jaslu.",
@@ -241,9 +241,9 @@ export const notifications: Translated = {
       title: "Telefonati",
       toggle: "Il-Bots jistgħu jċempluli",
       off: "L-ebda Bot ma jċempillek hawn.",
-      on: "Iċemplu fejn ikollok Novogent miftuħ, u qatt ma jċemplu f’ħin il-kwiet.",
+      on: "Iċemplu fejn ikollok Helpovi miftuħ, u qatt ma jċemplu f’ħin il-kwiet.",
       onOwnQuiet:
-        "Iċemplu fejn ikollok Novogent miftuħ. F’ħin il-kwiet, għal xi ħaġa importanti biss.",
+        "Iċemplu fejn ikollok Helpovi miftuħ. F’ħin il-kwiet, għal xi ħaġa importanti biss.",
       asked: "Meta nitlob telefonata",
       askedNote: "Pereżempju, “ċempilli meta tlesti”.",
       notAskedBots: "Bots li ma jċemplulekx iktar fuq talba tiegħek",

@@ -7,11 +7,11 @@ import {
   useHermesProgressWords,
   useHermesUpdatePanel,
   useRepair,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 import { RefreshCw } from "lucide-react-native";
 import { View } from "react-native";
 
@@ -113,7 +113,7 @@ function UpdateEnding({ ending }: { ending: HermesEnding }) {
   );
 }
 
-/** An installed Hermes newer than this Novogent was tested with, and the parts it affects. */
+/** An installed Hermes newer than this Helpovi was tested with, and the parts it affects. */
 function AheadOfTested({
   version,
   found,
@@ -139,8 +139,8 @@ function CheckAfterUpdate() {
 
 /**
  * Settings, Server: whether a newer Hermes exists and, for the company's owner, its update from
- * here, which waits for the Bots' work or stops it on request, then restarts Novogent on it. A
- * version this Novogent was not tested with says so and is no ordinary update.
+ * here, which waits for the Bots' work or stops it on request, then restarts Helpovi on it. A
+ * version this Helpovi was not tested with says so and is no ordinary update.
  */
 export function HermesUpdatePanel() {
   const { t } = useTranslation();

@@ -1,11 +1,11 @@
-import type { PluginServices } from "@novogent/api/company/channel";
-import { startCompanion } from "@novogent/api/company/start";
+import type { PluginServices } from "@helpovi/api/company/channel";
+import { startCompanion } from "@helpovi/api/company/start";
 import type { IncomingMessage } from "node:http";
 import { isIPv6 } from "node:net";
 import type { Duplex } from "node:stream";
 
-import { greetingSchema, welcomeMachine, type LinkFrames } from "@novogent/api/company/handshake";
-import { RemoteHome } from "@novogent/api/company/remote";
+import { greetingSchema, welcomeMachine, type LinkFrames } from "@helpovi/api/company/handshake";
+import { RemoteHome } from "@helpovi/api/company/remote";
 import { WebSocket, WebSocketServer } from "ws";
 
 import { clientAddress, trustedProxies, type TrustedProxies } from "./client-address";

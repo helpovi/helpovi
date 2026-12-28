@@ -4,10 +4,10 @@ import {
   useAuthenticator,
   useCodeStep,
   useCompanyLook,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 import { Check, Copy, Download, ShieldCheck } from "lucide-react";
 import { type ReactNode, useEffect, useRef } from "react";
 

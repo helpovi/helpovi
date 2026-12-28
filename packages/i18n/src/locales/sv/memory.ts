@@ -151,7 +151,7 @@ export const memory: Translated = {
       undated: "{{who}} tog bort sista dagen",
       forgot: "{{who}} glömde",
       undid: "{{who}} ångrade en ändring",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Ångrat",
     },
   },
@@ -197,13 +197,13 @@ export const memory: Translated = {
     offSteps:
       "Så här slår du på det: välj minnets modeller och ställ in minnet på den här datorn, eller använd en Honcho som du redan kör.",
     ownHoncho: "Använd en Honcho som du redan kör",
-    offNotAdmin: "Minnet är av. Den som installerade Novogent kan slå på det här.",
+    offNotAdmin: "Minnet är av. Den som installerade Helpovi kan slå på det här.",
     connect: "Slå på",
     address: "Honcho-adress",
     addressHint: "Adressen där din Honcho svarar, till exempel https://honcho.example.com.",
     companyWorkspace: "Delad Honcho-arbetsyta",
     companyWorkspaceHint:
-      "Arbetsytan i Honcho som delas av alla datorer som är anslutna till den här Novogent-servern.",
+      "Arbetsytan i Honcho som delas av alla datorer som är anslutna till den här Helpovi-servern.",
     companyKey: "Nyckel till delad arbetsyta",
     privateWorkspace: "Den här datorns arbetsyta",
     privateWorkspaceHint:
@@ -221,7 +221,7 @@ export const memory: Translated = {
     conflict: "De arbetsytorna kan inte användas tillsammans. Varje minnesområde behöver en egen.",
     notReachable: "Ingen Honcho svarade på den adressen.",
     ownAddress:
-      "Det är Novogents adress, den som Honcho får. Skriv adressen där Honcho själv svarar.",
+      "Det är Helpovis adress, den som Honcho får. Skriv adressen där Honcho själv svarar.",
     failed: "Det gick inte att slå på minnet. Försök igen.",
     linked: {
       title: "Andra datorer",
@@ -317,7 +317,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Minne på den här datorn",
-    body: "Novogent installerar Honcho i Docker på datorn där Novogent körs, ansluter Honcho och slår på minnet. Inget av det går att nå utifrån.",
+    body: "Helpovi installerar Honcho i Docker på datorn där Helpovi körs, ansluter Honcho och slår på minnet. Inget av det går att nå utifrån.",
     action: "Ställ in minnet",
     again: "Försök igen",
     needsModels: "Välj minnets modeller för tänkande och sökning ovan först.",
@@ -333,27 +333,27 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Novogent körs här utan installationsmapp och kan därför inte installera Honcho själv. Använd en Honcho som du kör, längre ner.",
+        "Helpovi körs här utan installationsmapp och kan därför inte installera Honcho själv. Använd en Honcho som du kör, längre ner.",
       unsupported:
-        "Novogent kan bara installera Honcho själv på Linux och macOS. På den här datorn använder du en Honcho som du kör, längre ner.",
+        "Helpovi kan bara installera Honcho själv på Linux och macOS. På den här datorn använder du en Honcho som du kör, längre ner.",
       noDocker:
         "Minnet körs på Honcho i Docker, och Docker med Compose finns inte på den här datorn. Be din huvudbot ställa in minnet, eller installera Docker själv och kontrollera igen.",
       dockerStopped: "Docker är installerat men inte igång. Starta Docker och kontrollera igen.",
       dockerDenied:
-        "Docker nekar kontot som Novogent körs med. Lägg till kontot i gruppen docker, starta om Novogent och kontrollera igen.",
+        "Docker nekar kontot som Helpovi körs med. Lägg till kontot i gruppen docker, starta om Helpovi och kontrollera igen.",
     },
     problems: {
-      notInstalled: "Novogent körs här utan installationsmapp.",
-      unsupported: "Novogent kan bara installera Honcho själv på Linux och macOS.",
+      notInstalled: "Helpovi körs här utan installationsmapp.",
+      unsupported: "Helpovi kan bara installera Honcho själv på Linux och macOS.",
       noDocker: "Docker med Compose finns inte på den här datorn.",
       dockerStopped: "Docker är inte igång. Starta Docker och försök igen.",
-      dockerDenied: "Docker nekar kontot som Novogent körs med.",
+      dockerDenied: "Docker nekar kontot som Helpovi körs med.",
       memoryOn: "Minnet är redan på.",
       noModels: "Välj minnets modeller för tänkande och sökning först.",
       portsBusy:
         "Ett annat program använder portarna som Honcho behöver på den här datorn. Frigör dem och försök igen.",
       download: "Det gick inte att ladda ner Honcho. Kontrollera uppkopplingen och försök igen.",
-      start: "Honcho startade inte. Försök igen. Orsaken står i Novogents logg.",
+      start: "Honcho startade inte. Försök igen. Orsaken står i Helpovis logg.",
       timeout: "Honcho svarade inte i tid. Försök igen.",
       connect: "Honcho är igång, men det gick inte att slå på minnet. Försök igen.",
       failed: "Installationen avbröts. Försök igen.",
@@ -385,7 +385,7 @@ export const memory: Translated = {
     perMillion: "{{price}} per miljon tokens",
     reads: "läser upp till {{tokens}} tokens",
     sizeNote:
-      "Minnet söker med vektorer på {{dimensions}} tal. Novogent testar modellen du väljer och behåller den bara om den svarar i den storleken.",
+      "Minnet söker med vektorer på {{dimensions}} tal. Helpovi testar modellen du väljer och behåller den bara om den svarar i den storleken.",
     typeOne: "Använd en modell som inte finns i listan",
     embeddingNote:
       "Välj en gång för alla: det som redan finns i minnet är indexerat med den förra modellen, och en ny hittar sämre i det.",

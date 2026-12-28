@@ -1,8 +1,8 @@
-import type { LocalModel } from "@novogent/api/schemas/local-models";
-import { useLocalModels } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Switch } from "@novogent/ui/components/switch";
+import type { LocalModel } from "@helpovi/api/schemas/local-models";
+import { useLocalModels } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Switch } from "@helpovi/ui/components/switch";
 import { createFileRoute } from "@tanstack/react-router";
 import { Cpu, MemoryStick, Power, Wrench } from "lucide-react";
 import { useState } from "react";

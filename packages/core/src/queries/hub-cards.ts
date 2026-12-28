@@ -1,6 +1,6 @@
-import type { BotCard, CardRating, CardReason, RateCardInput } from "@novogent/api/schemas/cards";
-import { RULE_TITLE_MAX } from "@novogent/api/schemas/rules";
-import { useTranslation } from "@novogent/i18n";
+import type { BotCard, CardRating, CardReason, RateCardInput } from "@helpovi/api/schemas/cards";
+import { RULE_TITLE_MAX } from "@helpovi/api/schemas/rules";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 

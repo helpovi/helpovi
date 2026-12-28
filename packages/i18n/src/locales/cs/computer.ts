@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Nastavte Botům počítače",
     body: "Každý Bot dostane na serveru vlastní malou plochu, asi 200 MB, instaluje se jen jednou. Pak můžete sledovat, jak Boti pracují, a převzít ovládání, když vás potřebují.",
     member:
-      "{{name}} zatím počítač nemá. Přidat ho na této stránce může ten, kdo nainstaloval Novogent.",
+      "{{name}} zatím počítač nemá. Přidat ho na této stránce může ten, kdo nainstaloval Helpovi.",
     whatTitle: "Co se nainstaluje",
     what: "Virtuální obrazovka a lehká plocha (TigerVNC a Xfce) ze správce balíčků serveru. Dokud počítač některého Bota nezapnete, nic neběží.",
     start: "Nastavit",
@@ -184,7 +184,7 @@ export const computer: Translated = {
     needs: {
       docker: "Na serveru musí být nainstalovaný a spuštěný Docker nebo Podman.",
       dockerUnreachable:
-        "Z místa, kde Novogent běží, není Docker dostupný. Stává se to třeba v kontejneru, který vlastní Docker nemá.",
+        "Z místa, kde Helpovi běží, není Docker dostupný. Stává se to třeba v kontejneru, který vlastní Docker nemá.",
       ssh: "Potřebuje adresu druhého počítače a účet, pod kterým se přihlásí.",
       modal: "Na serveru musí být klíč k účtu Modal.",
       daytona: "Na serveru musí být klíč k účtu Daytona.",

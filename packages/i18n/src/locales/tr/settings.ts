@@ -10,13 +10,13 @@ export const settings: Catalog["settings"] = {
     start: "Bağlantıyı onar",
     running: "Onarılıyor…",
     reason: "Hermes’in söylediği",
-    done: "Onarıldı. Novogent yeniden Hermes’e ulaşıyor.",
-    restarting: "Onarıldı. Novogent bunu kullanmak için yeniden başlıyor…",
-    notDone: "Novogent hâlâ Hermes’e ulaşamıyor. Nedeni yukarıdaki son adımlarda.",
+    done: "Onarıldı. Helpovi yeniden Hermes’e ulaşıyor.",
+    restarting: "Onarıldı. Helpovi bunu kullanmak için yeniden başlıyor…",
+    notDone: "Helpovi hâlâ Hermes’e ulaşamıyor. Nedeni yukarıdaki son adımlarda.",
     failed: "Onarım bitmeden durdu. Yeniden dene.",
-    notInstalled: "Bu sunucu Novogent’in onarabileceği bir kurulumdan çalışmıyor.",
+    notInstalled: "Bu sunucu Helpovi’nin onarabileceği bir kurulumdan çalışmıyor.",
   },
-  readOnly: "Bunu yalnız Novogent’i kuran kişi değiştirebilir.",
+  readOnly: "Bunu yalnız Helpovi’yi kuran kişi değiştirebilir.",
   mainBot: {
     fallback: "Ana Bot’un",
   },
@@ -130,7 +130,7 @@ export const settings: Catalog["settings"] = {
     choose: "Resim seç",
     change: "Değiştir",
     remove: "Kaldır",
-    unreadable: "Novogent bu dosyayı resim olarak okuyamıyor. PNG, JPEG, WebP ya da SVG seç.",
+    unreadable: "Helpovi bu dosyayı resim olarak okuyamıyor. PNG, JPEG, WebP ya da SVG seç.",
   },
   profile: {
     title: "Profil",
@@ -161,27 +161,27 @@ export const settings: Catalog["settings"] = {
   backups: {
     title: "Yedekler",
     intro:
-      "Novogent belirlediğin zamanlarda çalışma alanındaki kayıtları, hesapları, çalışma klasörünü ve belleği yedekler. Bağlı bilgisayarlardaki Bot’ları da konuşmaları ve rutinleriyle birlikte yedeğe alır.",
+      "Helpovi belirlediğin zamanlarda çalışma alanındaki kayıtları, hesapları, çalışma klasörünü ve belleği yedekler. Bağlı bilgisayarlardaki Bot’ları da konuşmaları ve rutinleriyle birlikte yedeğe alır.",
     unavailable:
-      "Bu sunucu bir kurulum klasörü olmadan çalışıyor, bu yüzden yedek almıyor. Novogent’i durdurup veri klasörünü kendin kopyala.",
+      "Bu sunucu bir kurulum klasörü olmadan çalışıyor, bu yüzden yedek almıyor. Helpovi’yi durdurup veri klasörünü kendin kopyala.",
     unavailableRestore:
-      "Önceki bir duruma dönmek için Novogent’i durdur, veri klasörünü kendi kopyandan geri koy ve yeniden başlat.",
+      "Önceki bir duruma dönmek için Helpovi’yi durdur, veri klasörünü kendi kopyandan geri koy ve yeniden başlat.",
     off: {
       title: "Çalışma alanını düzenli olarak yedekle",
-      body: "Her yedek yalnızca senin tuttuğun bir kurtarma anahtarıyla şifrelenir. Anahtar olmadan, Novogent dahil kimse yedeği açamaz.",
+      body: "Her yedek yalnızca senin tuttuğun bir kurtarma anahtarıyla şifrelenir. Anahtar olmadan, Helpovi dahil kimse yedeği açamaz.",
       start: "Yedekleri aç",
     },
     key: {
       title: "Kurtarma anahtarın",
-      body: "Bir parola yöneticisinde sakla ya da yazdırıp güvenli bir yerde tut. Bundan sonra alınan her yedeği açar. Novogent onu saklamaz ve bir daha gösteremez.",
+      body: "Bir parola yöneticisinde sakla ya da yazdırıp güvenli bir yerde tut. Bundan sonra alınan her yedeği açar. Helpovi onu saklamaz ve bir daha gösteremez.",
       replacing:
         "Daha önce alınan yedekler yalnızca eski anahtarla açılmaya devam eder. Onlar silinene kadar eski anahtarı da sakla.",
       copy: "Kopyala",
       copied: "Kopyalandı",
       save: "Dosya olarak kaydet",
-      fileName: "novogent-kurtarma-anahtari.txt",
+      fileName: "helpovi-kurtarma-anahtari.txt",
       fileText:
-        "# Novogent kurtarma anahtarı\n# Bu anahtarla alınan yedekleri açar: novogent restore --key-file <bu dosya> ya da age -d -i <bu dosya>.\n{{key}}\n",
+        "# Helpovi kurtarma anahtarı\n# Bu anahtarla alınan yedekleri açar: helpovi restore --key-file <bu dosya> ya da age -d -i <bu dosya>.\n{{key}}\n",
       saved: "Kurtarma anahtarını kaydettim",
       turnOn: "Yedekleri aç",
       useNew: "Yeni anahtarı kullan",
@@ -199,7 +199,7 @@ export const settings: Catalog["settings"] = {
     },
     steps: {
       hermes: "Bot’lar yedekleniyor",
-      database: "Novogent’in kayıtları yedekleniyor",
+      database: "Helpovi’nin kayıtları yedekleniyor",
       memory: "Bellek yedekleniyor",
       archive: "Yedek şifreleniyor",
       folder: "Klasöre kopyalanıyor",
@@ -212,7 +212,7 @@ export const settings: Catalog["settings"] = {
       changed:
         "Yedek alınırken Bot’lar çalışıyordu, bu yüzden yedek saklanmadı. İşleri bitince yeniden dene.",
       hermes: "Hermes kendini yedekleyemedi. Çalıştığını kontrol et, sonra yeniden dene.",
-      database: "Novogent’in kayıtları okunamadı.",
+      database: "Helpovi’nin kayıtları okunamadı.",
       archive: "Yedek yazılamadı. Sunucudaki boş disk alanını kontrol et.",
     },
     missingMachines:
@@ -221,16 +221,16 @@ export const settings: Catalog["settings"] = {
       "Belleğin servisi çalışmadığı için belleğin veritabanı son yedekte yok. Ayarlar, Bellek durumunu gösterir.",
     missingHermesFiles: "Hermes son yedekte birkaç dosyayı dışarıda bıraktı; geri kalanı yedekte.",
     missingMemoryElsewhere:
-      "Bellek, Novogent’in buradan yedekleyemediği ayrı bir serviste çalışıyor; bu yüzden veritabanı yedekte yok. Onu çalıştığı yerde yedekle. Geri yükleme ona dokunmaz.",
+      "Bellek, Helpovi’nin buradan yedekleyemediği ayrı bir serviste çalışıyor; bu yüzden veritabanı yedekte yok. Onu çalıştığı yerde yedekle. Geri yükleme ona dokunmaz.",
     sameVolume:
-      "Novogent bir konteynerde çalışıyor ve bu yedekler çalışma alanıyla aynı birimde duruyor. O birim kaybolursa yedekler de kaybolur. Aşağıdan S3 depolamaya kopyala bölümünü ayarla ya da bir yedeği indirip başka bir yerde sakla.",
+      "Helpovi bir konteynerde çalışıyor ve bu yedekler çalışma alanıyla aynı birimde duruyor. O birim kaybolursa yedekler de kaybolur. Aşağıdan S3 depolamaya kopyala bölümünü ayarla ya da bir yedeği indirip başka bir yerde sakla.",
     leftOut: {
       title: "Yedekte olmayanlar",
       signIns:
         "Bot’ların tarayıcılarında açtığı site oturumları. Geri yüklemeden sonra yeniden giriş yapmak gerekir.",
       downloads:
         "Yerel modeller, programlar ve önbellekler gibi araçların yeniden indirebildikleri. Geri yüklemeden sonraki ilk kullanım daha uzun sürer.",
-      memory: "Novogent’in kendisinin çalıştırmadığı bir bellek servisinin veritabanı.",
+      memory: "Helpovi’nin kendisinin çalıştırmadığı bir bellek servisinin veritabanı.",
     },
     folderFailed: "Son yedek klasöre kopyalanamadı.",
     s3Failed: "Son yedek depoya yüklenemedi.",
@@ -274,12 +274,12 @@ export const settings: Catalog["settings"] = {
       footer:
         "Sunucunun bilgisayarında bir klasör: başka bir disk ya da bir eşitleme uygulamasının yüklediği bir klasör. Her yedek oraya da kopyalanır.",
       label: "Klasör",
-      hint: "Var olan bir klasörün tam yolu, örneğin /mnt/yedek/novogent",
+      hint: "Var olan bir klasörün tam yolu, örneğin /mnt/yedek/helpovi",
       none: "Yok",
       save: "Kaydet",
       remove: "Kopyalamayı durdur",
       unwritable:
-        "Novogent bu klasöre yazamıyor. Klasörün var olduğunu ve sunucunun yazabildiğini kontrol et.",
+        "Helpovi bu klasöre yazamıyor. Klasörün var olduğunu ve sunucunun yazabildiğini kontrol et.",
     },
     s3: {
       title: "S3 depolamaya kopyala",
@@ -292,7 +292,7 @@ export const settings: Catalog["settings"] = {
       regionHint: "Cloudflare R2 için auto",
       bucket: "Kova",
       prefix: "Kovadaki klasör",
-      prefixHint: "İsteğe bağlı, / ile biter, örneğin novogent/",
+      prefixHint: "İsteğe bağlı, / ile biter, örneğin helpovi/",
       accessKeyId: "Erişim anahtarı kimliği",
       secretAccessKey: "Gizli erişim anahtarı",
       secretKept: "Kayıtlı olanı korumak için boş bırak",
@@ -311,31 +311,31 @@ export const settings: Catalog["settings"] = {
     restore: {
       title: "Geri yükleme",
       footer:
-        "İşlemi geri alabilmen için Novogent önce bu sunucuyu yedekler. Geri yükleme çalışma alanındaki verileri değiştirir ve herkesin oturumunu kapatır. Yedekten sonra birinden alınan bir Bot ona geri dönmez. Yeni bir bilgisayarda başta yalnızca sahipler Bot’larını korur. Organizasyon sayfasındaki “Şemadaki son değişiklikler” altında geri alırsan herkesinki tek seferde döner.",
+        "İşlemi geri alabilmen için Helpovi önce bu sunucuyu yedekler. Geri yükleme çalışma alanındaki verileri değiştirir ve herkesin oturumunu kapatır. Yedekten sonra birinden alınan bir Bot ona geri dönmez. Yeni bir bilgisayarda başta yalnızca sahipler Bot’larını korur. Organizasyon sayfasındaki “Şemadaki son değişiklikler” altında geri alırsan herkesinki tek seferde döner.",
       pairing:
-        "Eşleştirilmiş her bilgisayarda Novogent masaüstü uygulamasını aç. Geri yüklenen yedekten o bilgisayara ait arşivi ve çalışma alanından alacağın yeni bir eşleştirme kodunu kullan.",
+        "Eşleştirilmiş her bilgisayarda Helpovi masaüstü uygulamasını aç. Geri yüklenen yedekten o bilgisayara ait arşivi ve çalışma alanından alacağın yeni bir eşleştirme kodunu kullan.",
       start: "Bir yedeği geri yükle",
       startHint: "Sunucudan, klasörden, depolamadan ya da bu cihazdaki bir dosyadan",
       container:
-        "Novogent burada bir konteynerde çalışıyor. Geri yükleme konteyneri durdurur ve yedeği konteyner yeniden başlarken yerine koyar. Yeniden başlatma ayarı kapalı değilse Docker ve Coolify onu kendiliğinden başlatır. Kapalıysa sen başlat.",
+        "Helpovi burada bir konteynerde çalışıyor. Geri yükleme konteyneri durdurur ve yedeği konteyner yeniden başlarken yerine koyar. Yeniden başlatma ayarı kapalı değilse Docker ve Coolify onu kendiliğinden başlatır. Kapalıysa sen başlat.",
       noService: {
         title: "Bu sunucu kendini yeniden başlatamıyor",
-        body: "Novogent bir yedeği yerine koymak için durur ve burada onu yeniden başlatan bir servis yok. Sunucunun bilgisayarında yedeğin dosyasıyla novogent restore komutunu çalıştır.",
+        body: "Helpovi bir yedeği yerine koymak için durur ve burada onu yeniden başlatan bir servis yok. Sunucunun bilgisayarında yedeğin dosyasıyla helpovi restore komutunu çalıştır.",
       },
       last: "Son geri yükleme",
       stages: {
         fetching: "Yedek depolamadan indiriliyor",
         opening: "Yedek açılıyor",
         undoPoint: "Geri alınabilsin diye şimdiki durum yedekleniyor",
-        stopping: "Novogent ve Bot’ları durduruluyor",
+        stopping: "Helpovi ve Bot’ları durduruluyor",
         hermes: "Bot’lar geri yükleniyor",
-        database: "Novogent’in kayıtları geri yükleniyor",
+        database: "Helpovi’nin kayıtları geri yükleniyor",
         workspace: "Çalışma klasörü geri yükleniyor",
         memory: "Bellek geri yükleniyor",
-        starting: "Novogent yeniden başlatılıyor",
+        starting: "Helpovi yeniden başlatılıyor",
       },
       restarting:
-        "Yedek yerine konurken Novogent durdu. Geri geldiğinde bu sayfa kendiliğinden devam eder.",
+        "Yedek yerine konurken Helpovi durdu. Geri geldiğinde bu sayfa kendiliğinden devam eder.",
       done: "{{date}} tarihli yedek bu sunucuya geri yüklendi.",
       undo: "Geri almak için, ondan önce alınan yedeği ({{backup}}) aynı kurtarma anahtarıyla geri yükle.",
       changedUndo:
@@ -345,28 +345,28 @@ export const settings: Catalog["settings"] = {
       workspaceAside: "Burada olan çalışma klasörü artık sunucuda {{folder}} konumunda.",
       memoryFailed: "Bellek geri yüklenemedi. Ne gerektiğini Ayarlar, Bellek gösterir.",
       signIn:
-        "Novogent, yedekteki hesaplarla geri geldi. Geri yüklemenin nasıl bittiğini görmek için o zamanki hâliyle bir hesapla giriş yap.",
+        "Helpovi, yedekteki hesaplarla geri geldi. Geri yüklemenin nasıl bittiğini görmek için o zamanki hâliyle bir hesapla giriş yap.",
       signInAction: "Giriş yap",
       notBack:
-        "Novogent henüz geri gelmedi. Birkaç dakika sonra bu sayfayı yenile. Gelmezse Novogent’i ya da çalıştığı konteyneri sunucunun bilgisayarında başlat.",
+        "Helpovi henüz geri gelmedi. Birkaç dakika sonra bu sayfayı yenile. Gelmezse Helpovi’yi ya da çalıştığı konteyneri sunucunun bilgisayarında başlat.",
       problems: {
         notInstalled: "Bu sunucuda geri yüklenecek bir kurulum yok.",
         noService:
-          "Geri yüklemeden sonra bu sunucuyu yeniden başlatan bir servis yok. Sunucunun bilgisayarında novogent restore komutunu çalıştır.",
+          "Geri yüklemeden sonra bu sunucuyu yeniden başlatan bir servis yok. Sunucunun bilgisayarında helpovi restore komutunu çalıştır.",
         busy: "Bir yedekleme ya da başka bir geri yükleme sürüyor. Bitince tekrar dene.",
         updating: "Hermes güncelleniyor. Güncelleme bitince geri yükle.",
         noFile: "Yedek olduğu yerde değil. Yeniden seç.",
         fetch:
           "Yedek depolamadan indirilemedi. S3 depolamaya kopyala bölümünü kontrol edip tekrar dene.",
         wrongKey: "Bu kurtarma anahtarı yedeği açmıyor.",
-        notABackup: "Novogent bu yedeği doğrulayamadı. Başka bir tam yedek seç.",
+        notABackup: "Helpovi bu yedeği doğrulayamadı. Başka bir tam yedek seç.",
         otherVersion:
-          "Bu yedeği Novogent’in ya da Hermes’in başka bir sürümü almış, bu yüzden hiçbir şey değiştirilmedi. Yedeği onu alan sürümle geri yükle, sonra güncelle.",
+          "Bu yedeği Helpovi’nin ya da Hermes’in başka bir sürümü almış, bu yüzden hiçbir şey değiştirilmedi. Yedeği onu alan sürümle geri yükle, sonra güncelle.",
         otherAccess:
-          "Buradaki hesaplar ya da izinler bu yedekten sonra değişmiş ya da yedek başka bir çalışma alanından; bu yüzden hiçbir şey değiştirilmedi. Yedeği yeni ve boş bir Novogent’e, orada kimse hesap oluşturmadan geri yükle.",
+          "Buradaki hesaplar ya da izinler bu yedekten sonra değişmiş ya da yedek başka bir çalışma alanından; bu yüzden hiçbir şey değiştirilmedi. Yedeği yeni ve boş bir Helpovi’ye, orada kimse hesap oluşturmadan geri yükle.",
         undoPoint: "Buradakiler önce yedeklenemedi, bu yüzden hiçbir şey geri yüklenmedi.",
         hermesRefused:
-          "Hermes yedeği reddetti ve hiçbir şeyi geri yüklemedi. Bu Novogent değişmedi.",
+          "Hermes yedeği reddetti ve hiçbir şeyi geri yüklemedi. Bu Helpovi değişmedi.",
         failed: "Geri yükleme bitmeden durdu.",
         lost: "Geri yükleme, nasıl bittiğini bildirmeden sona erdi.",
       },
@@ -381,7 +381,7 @@ export const settings: Catalog["settings"] = {
           "Çalışma alanını geri yüklemek için eksiksiz bir yedek gerekli. Başka bir yedek seç ya da dosya yükle.",
         unverified: "Doğrulanmadı",
         checkOnOpen:
-          "Bu dosya henüz doğrulanmadı. Novogent verileri değiştirmeden önce dosyayı kurtarma anahtarınla kontrol eder.",
+          "Bu dosya henüz doğrulanmadı. Helpovi verileri değiştirmeden önce dosyayı kurtarma anahtarınla kontrol eder.",
         places: {
           here: "Sunucuda",
           folder: "Klasörde",
@@ -400,20 +400,20 @@ export const settings: Catalog["settings"] = {
         key: "Kurtarma anahtarı",
         keyHint: "Yedekleri açarken kaydettiğin anahtar. AGE-SECRET-KEY-PQ-1 ile başlar.",
         warning:
-          "Novogent önce mevcut verileri yedekler, sonra değiştirir ve herkesin oturumunu kapatır. Yeniden başladığında yedekteki bir hesapla giriş yap.",
+          "Helpovi önce mevcut verileri yedekler, sonra değiştirir ve herkesin oturumunu kapatır. Yeniden başladığında yedekteki bir hesapla giriş yap.",
         run: "Geri yükle",
       },
     },
     moving: {
       title: "Başka bir bilgisayara taşıma",
       steps:
-        "Tam bir yedek al. Bot’ların iki yerde birden çalışmaması için eski sunucuyu kapat. Yeni bilgisayara Novogent’in aynı sürümünü kur. Orada kimse hesap oluşturmadan önce, yedeğin dosyası ve kurtarma anahtarınla novogent restore komutunu çalıştır.",
+        "Tam bir yedek al. Bot’ların iki yerde birden çalışmaması için eski sunucuyu kapat. Yeni bilgisayara Helpovi’nin aynı sürümünü kur. Orada kimse hesap oluşturmadan önce, yedeğin dosyası ve kurtarma anahtarınla helpovi restore komutunu çalıştır.",
     },
   },
   remoteAccess: {
     title: "Uzaktan erişim",
     intro:
-      "Telefonların ve başka bilgisayarların bu Novogent’e evden, ofisten ya da her yerden nasıl ulaşacağı.",
+      "Telefonların ve başka bilgisayarların bu Helpovi’ye evden, ofisten ya da her yerden nasıl ulaşacağı.",
     now: "Şu an",
     alsoAt: "Şu adreslerden de açılır: {{addresses}}.",
     choose: "Şuna geçir",
@@ -439,8 +439,7 @@ export const settings: Catalog["settings"] = {
       proxy: "Bu bilgisayarın önünde çalıştırdığın Caddy, nginx ya da başka bir ters proxy.",
     },
     hostname: "Alan adındaki adres",
-    hostnameHint:
-      "novogent.ornek.com gibi, https:// olmadan. Alan adı Cloudflare hesabında olmalı.",
+    hostnameHint: "helpovi.ornek.com gibi, https:// olmadan. Alan adı Cloudflare hesabında olmalı.",
     signedIn: "Bu bilgisayar Cloudflare’e bağlı.",
     signInFirst:
       "Cloudflare önce giriş ister: burada bir bağlantı çıkar, alan adını seçip onaylarsın.",
@@ -449,14 +448,14 @@ export const settings: Catalog["settings"] = {
     tokenStepsSocket:
       "Cloudflare panelinde Zero Trust, Networks, Tunnels altından bir tünel oluştur (Cloudflared). Servisi unix:{{socket}} olan bir public hostname ekle, sonra orada gösterilen kurulum komutundaki token’ı kopyala: --token’dan sonraki uzun metin.",
     token: "Tünel token’ı",
-    tokenHint: "Bu bilgisayarda kalır, yalnız Novogent okuyabilir.",
+    tokenHint: "Bu bilgisayarda kalır, yalnız Helpovi okuyabilir.",
     proxyUrl: "İnsanların açacağı adres",
-    proxyUrlHint: "https://novogent.ornek.com gibi.",
+    proxyUrlHint: "https://helpovi.ornek.com gibi.",
     remoteProxy: "Proxy başka bir bilgisayarda çalışıyor",
-    remoteProxyHint: "O zaman Novogent yalnız bu bilgisayarda değil, ağda dinler.",
+    remoteProxyHint: "O zaman Helpovi yalnız bu bilgisayarda değil, ağda dinler.",
     proxyAddress: "Proxy bilgisayarının IP adresi",
     proxyAddressHint:
-      "192.168.1.10 gibi. Novogent giriş denemelerini ziyaretçi başına sınırlar ve ziyaretçinin kim olduğunu yalnız bu adresten öğrenir.",
+      "192.168.1.10 gibi. Helpovi giriş denemelerini ziyaretçi başına sınırlar ve ziyaretçinin kim olduğunu yalnız bu adresten öğrenir.",
     leaving:
       "Bu sayfanın adresi olan {{address}} değişiklikten sonra çalışmaz. Sonra {{next}} adresini aç; bu bilgisayar http://localhost:{{port}} adresini her zaman açar.",
     passkeys:
@@ -477,26 +476,26 @@ export const settings: Catalog["settings"] = {
     signInBody:
       "Girişi aç, alan adını seç ve onayla. Onayladığında bu sayfa kendiliğinden devam eder; bağlantı her cihazda açılır.",
     signInOpen: "Cloudflare girişini aç",
-    restarting: "Kaydedildi. Novogent yeni adresle yeniden başlıyor…",
-    back: "Uzaktan erişim değişti. Novogent {{address}} adresinde açılıyor.",
-    elsewhere: "Kaydedildi. Bu adres artık çalışmıyor: Novogent’i yeni adresinden aç.",
+    restarting: "Kaydedildi. Helpovi yeni adresle yeniden başlıyor…",
+    back: "Uzaktan erişim değişti. Helpovi {{address}} adresinde açılıyor.",
+    elsewhere: "Kaydedildi. Bu adres artık çalışmıyor: Helpovi’yi yeni adresinden aç.",
     openNew: "{{address}} adresini aç",
-    later: "Kaydedildi. Novogent bir sonraki açılışında geçerli olur.",
-    timeout: "Novogent henüz geri gelmedi. Biraz bekle, sonra bu sayfayı yenile.",
+    later: "Kaydedildi. Helpovi bir sonraki açılışında geçerli olur.",
+    timeout: "Helpovi henüz geri gelmedi. Biraz bekle, sonra bu sayfayı yenile.",
     proxySettings: "Bu ayarları proxy’ne ekle. {{folder}} klasörüne de kaydedildi.",
     done: "Tamam",
     tryAgain: "Tekrar dene",
     replaceRecord: "Buraya yönlendir",
     notInstalled:
-      "Bu Novogent kurulum programı olmadan çalışıyor, örneğin bir konteynerde. Adresi çalıştığı yerde ayarlanır.",
+      "Bu Helpovi kurulum programı olmadan çalışıyor, örneğin bir konteynerde. Adresi çalıştığı yerde ayarlanır.",
     answersAt: "Şu adreslerde açılıyor: {{addresses}}.",
     problems: {
       busy: "Başka bir değişiklik sürüyor. O bitince tekrar dene.",
       notInstalled:
-        "Bu Novogent kurulum programı olmadan çalışıyor; adresi çalıştığı yerde ayarlanır.",
-      hostname: "novogent.ornek.com gibi bir adres ver, https:// olmadan.",
+        "Bu Helpovi kurulum programı olmadan çalışıyor; adresi çalıştığı yerde ayarlanır.",
+      hostname: "helpovi.ornek.com gibi bir adres ver, https:// olmadan.",
       token: "Bu bir tünel token’ına benzemiyor.",
-      proxyUrl: "https://novogent.ornek.com gibi tam bir adres ver.",
+      proxyUrl: "https://helpovi.ornek.com gibi tam bir adres ver.",
       proxyAddress: "192.168.1.10 gibi bir IP adresi ver.",
       noLanAddress: "Bu bilgisayarın yerel ağ adresi yok.",
       download:
@@ -523,12 +522,12 @@ export const settings: Catalog["settings"] = {
     working: "Bot’lar çalışırken",
     workingHint: "Bilgisayar, üzerindeki Bot’lardan en az biri çalıştığı sürece uyanık kalır.",
     always: "Her zaman",
-    alwaysHint: "Bilgisayar, Novogent çalıştığı sürece uyanık kalır.",
+    alwaysHint: "Bilgisayar, Helpovi çalıştığı sürece uyanık kalır.",
     holding: "Şu an uyanık tutuluyor.",
     resting: "Şu an uyanık tutulmuyor.",
     lid: "Dizüstü bilgisayarın kapağını kapatmak onu yine de uyutur.",
     notHere:
-      "Novogent burada bir kapsayıcıda çalışıyor, bu yüzden bilgisayarı uyanık tutamaz. Uyku ayarını kapsayıcıyı çalıştıran bilgisayarda yap.",
+      "Helpovi burada bir kapsayıcıda çalışıyor, bu yüzden bilgisayarı uyanık tutamaz. Uyku ayarını kapsayıcıyı çalıştıran bilgisayarda yap.",
     failed: "Değiştirilemedi. Tekrar dene.",
   },
   health: {
@@ -542,7 +541,7 @@ export const settings: Catalog["settings"] = {
     issuesCount_other: "{{count}} sorun",
     issuesFailed: "Ayar sorunları okunamadı.",
     codex:
-      "OpenAI modellerinde bu Bot adına Hermes değil Codex yanıt veriyor. Novogent bunu desteklemiyor: Bot orada hafızasını ve Novogent’in araçlarını kullanamıyor.",
+      "OpenAI modellerinde bu Bot adına Hermes değil Codex yanıt veriyor. Helpovi bunu desteklemiyor: Bot orada hafızasını ve Helpovi’nin araçlarını kullanamıyor.",
     codexLeave: "Hermes’i kullan",
     codexLeaveFor: "{{name}} için Hermes’i kullan",
     codexLeft: "{{name}} bir sonraki yanıtından itibaren Hermes ile çalışacak",
@@ -626,7 +625,7 @@ export const settings: Catalog["settings"] = {
       gateway: "Ağ geçidi",
       mcp: "Bağlantılar",
       update: "Hermes güncellemeleri",
-      server: "Novogent sunucusu",
+      server: "Helpovi sunucusu",
     },
     levels: {
       all: "Tümü",
@@ -637,7 +636,7 @@ export const settings: Catalog["settings"] = {
     lines: "Günlük satırları",
     empty: "Eşleşen satır yok.",
     noServerLog:
-      "Bu sunucu burada bir hizmet olarak kurulu değil; günlüğü Novogent’in başlatıldığı yerde.",
+      "Bu sunucu burada bir hizmet olarak kurulu değil; günlüğü Helpovi’nin başlatıldığı yerde.",
     failed: "Günlük okunamadı.",
   },
   server: {
@@ -647,10 +646,10 @@ export const settings: Catalog["settings"] = {
     healthy: "Sorunsuz çalışıyor",
     degraded: "İlgilenmen gerekiyor",
     hermes: "Hermes",
-    plugin: "Novogent eklentisi",
+    plugin: "Helpovi eklentisi",
     pluginOff: "Açık değil",
     pluginStopped:
-      "Eklenti açılana kadar çalışma alanı özellikleri gizli kalır. Sohbette {{name}} adlı Bot’tan Hermes’teki novogent eklentisini açmasını iste.",
+      "Eklenti açılana kadar çalışma alanı özellikleri gizli kalır. Sohbette {{name}} adlı Bot’tan Hermes’teki helpovi eklentisini açmasını iste.",
     background: "Mesajlaşma ve Rutinler",
     running: "Çalışıyor",
     stopped: "Durdu",
@@ -693,7 +692,7 @@ export const settings: Catalog["settings"] = {
       "Bu bir dakika kadar sürebilir, sonra kendiliğinden açılır. Bu sayfadan çıkarsan kurulum sürer; çalışma alanını Ayarlar’dan açabilirsin.",
     steps: {
       hermes: "Hermes’teki kendi yeri",
-      plugin: "Hermes ile Novogent arasındaki bağlantı",
+      plugin: "Hermes ile Helpovi arasındaki bağlantı",
       start: "Veritabanı ve ilk açılış",
     },
     createFailed:
@@ -719,7 +718,7 @@ export const settings: Catalog["settings"] = {
       unpaired: "Eşleştirme gerekiyor",
     },
     pending:
-      "Novogent çalışma alanının kurallarını, bütçeleri, eklentileri ve dosya erişimini kontrol edene kadar bu bilgisayarda iş başlamaz.",
+      "Helpovi çalışma alanının kurallarını, bütçeleri, eklentileri ve dosya erişimini kontrol edene kadar bu bilgisayarda iş başlamaz.",
     paused: "Bu bilgisayarın çalışma alanına tekrar erişmesi için yeniden bağlan.",
     unpaired: "Bu bilgisayarı tekrar bağlamak için yeni bir eşleştirme kodu oluştur.",
     address: "Bilgisayar adresi",
@@ -728,7 +727,7 @@ export const settings: Catalog["settings"] = {
     seen: "Son bağlantı",
     never: "Hiç bağlanmadı",
     capabilities: "Bildirilen özellikler",
-    pluginFailed: "Novogent eklentisi kontrol edilemedi.",
+    pluginFailed: "Helpovi eklentisi kontrol edilemedi.",
     noModules: "Modül yok",
     roster: "Bot listesi",
     busyInput: "Bot çalışırken mesaj gönderme",
@@ -738,7 +737,7 @@ export const settings: Catalog["settings"] = {
       "1 ile 64 karakter arasında bir ad yaz. Harf, sayı, boşluk, nokta, alt çizgi, kısa çizgi ve parantez kullanabilirsin.",
     create: "Eşleştirme kodu al",
     pairHelp:
-      "Diğer bilgisayarda Novogent yardımcı uygulamasının kurulumunu aç. Çalışma alanının HTTPS adresini ve bu tek kullanımlık kodu gir.",
+      "Diğer bilgisayarda Helpovi yardımcı uygulamasının kurulumunu aç. Çalışma alanının HTTPS adresini ve bu tek kullanımlık kodu gir.",
     expires: "Kodun son kullanım saati {{time}}. Pencereyi kapattığında kod kaybolur.",
     expired: "Kodun süresi doldu. Pencereyi kapatıp yeni bir kod al.",
     pairFailed: "Kod alınamadı. Tekrar denemeden önce bilgisayar listesini kontrol et.",
@@ -765,30 +764,30 @@ export const settings: Catalog["settings"] = {
     "Bakım şu makinelerdeki çalışmaları da durdurabilir ({{names}}). Çevrimdışı makineleri bağla. Hermes’i paylaşan makinelerde güncellemeyi veya onarımı birlikte yap.",
   unknownMachine: "tanımlanamayan makine",
   updates: {
-    title: "Novogent güncellemeleri",
+    title: "Helpovi güncellemeleri",
     notSetUp:
-      "Bu sürümde otomatik güncelleme kurulu değil. Novogent yeni sürümlere kendiliğinden bakmaz.",
+      "Bu sürümde otomatik güncelleme kurulu değil. Helpovi yeni sürümlere kendiliğinden bakmaz.",
     neverChecked: "Henüz bakılmadı",
     checked: "Güncel. Son bakış: {{time}}.",
     checkedWaiting: "Son bakış: {{time}}",
     check: "Şimdi bak",
     checking: "Bakılıyor…",
     checkFailed: "Bakılamadı. Tekrar dene.",
-    loadFailed: "Novogent güncellemeleri yüklenemedi.",
+    loadFailed: "Helpovi güncellemeleri yüklenemedi.",
     problem: {
-      unreachable: "Son bakışta yanıt gelmedi. Novogent yaklaşık bir saat içinde yeniden dener.",
+      unreachable: "Son bakışta yanıt gelmedi. Helpovi yaklaşık bir saat içinde yeniden dener.",
       refused:
-        "Son bakışta Novogent’i yapanların imzalamadığı bir şey bulundu. Kullanılmadı, bu sürüm çalışmaya devam ediyor.",
+        "Son bakışta Helpovi’yi yapanların imzalamadığı bir şey bulundu. Kullanılmadı, bu sürüm çalışmaya devam ediyor.",
       tooNew:
-        "Bu sürümün okuyamadığı yeni bir sürüm var. Sunucuda novogent update komutunu çalıştır veya en yeni masaüstü uygulamasını kur.",
+        "Bu sürümün okuyamadığı yeni bir sürüm var. Sunucuda helpovi update komutunu çalıştır veya en yeni masaüstü uygulamasını kur.",
       older: "Son bakışta daha önce görülenden eski bir sürüm bulundu. Kullanılmadı.",
     },
     quiet: {
       unreached:
-        "Novogent iki haftadır güncelleme adresine ulaşamıyor, güvenlik güncellemelerini kaçırıyor olabilir. Sunucunun internet bağlantısına bak.",
-      old: "Novogent aylardır yeni bir şey görmedi. Daha yeni bir sürüm olduğunu biliyorsan bu sunucu ona ulaşamıyor olabilir.",
+        "Helpovi iki haftadır güncelleme adresine ulaşamıyor, güvenlik güncellemelerini kaçırıyor olabilir. Sunucunun internet bağlantısına bak.",
+      old: "Helpovi aylardır yeni bir şey görmedi. Daha yeni bir sürüm olduğunu biliyorsan bu sunucu ona ulaşamıyor olabilir.",
     },
-    waitingTitle: "Novogent {{version}}",
+    waitingTitle: "Helpovi {{version}}",
     urgency: {
       urgent: "Acil güvenlik güncellemesi",
       security: "Güvenlik güncellemesi",
@@ -799,18 +798,18 @@ export const settings: Catalog["settings"] = {
     hold: {
       ordinary: "Sen istediğinde kurulur.",
       hermes:
-        "Hermes {{hermes}} veya daha yenisi gerekiyor. Önce aşağıdan Hermes’i güncelle. Hermes güncellemesi geri alınamadığı için Novogent bunu kendiliğinden yapmaz.",
+        "Hermes {{hermes}} veya daha yenisi gerekiyor. Önce aşağıdan Hermes’i güncelle. Hermes güncellemesi geri alınamadığı için Helpovi bunu kendiliğinden yapmaz.",
       shared:
-        "Bu bilgisayardaki başka bir Novogent aynı Hermes’i kullandığı için kendiliğinden kurulmaz. Uygun bir zamanda buradan kur.",
+        "Bu bilgisayardaki başka bir Helpovi aynı Hermes’i kullandığı için kendiliğinden kurulmaz. Uygun bir zamanda buradan kur.",
       off: "Otomatik kurulum kapalı, seni bekliyor.",
       takenBack: "Biri önceki sürüme döndüğü için kendiliğinden kurulmaz.",
       failed: "Birkaç kez kurulamadığı için kendiliğinden yeniden denenmez.",
     },
     way: {
       container:
-        "Bu Novogent bir Docker imajından çalışıyor. Güncellemeden önce bir yedek al ve onu indir ya da S3 depolamaya kopyala. Sonra barındırdığın yerde imajı güncelle.",
+        "Bu Helpovi bir Docker imajından çalışıyor. Güncellemeden önce bir yedek al ve onu indir ya da S3 depolamaya kopyala. Sonra barındırdığın yerde imajı güncelle.",
       noService:
-        "Bu sunucunun arka plan hizmeti olmadığı için kendini yeniden başlatamaz. Yeni sürümler için sunucuda novogent update komutunu çalıştır.",
+        "Bu sunucunun arka plan hizmeti olmadığı için kendini yeniden başlatamaz. Yeni sürümler için sunucuda helpovi update komutunu çalıştır.",
       development: "Bu bir geliştirme kopyası. Yeni sürümler koduyla birlikte gelir.",
       workspace:
         "Bu sunucudaki güncellemelerle bütün çalışma alanları için ilk çalışma alanı ilgilenir. Görmek için onun ayarlarını aç.",
@@ -819,18 +818,18 @@ export const settings: Catalog["settings"] = {
     notes: "Neler değişiyor",
     install: "Şimdi kur",
     postpone: "Bir gün ertele",
-    installHint: "Kurulurken Novogent’e bir iki dakika ulaşılamaz. Bot’ların çalışmaya devam eder.",
+    installHint: "Kurulurken Helpovi’ye bir iki dakika ulaşılamaz. Bot’ların çalışmaya devam eder.",
     failedAction: "Olmadı. Sayfa şimdiki durumu gösteriyor.",
     running: {
-      starting: "Novogent {{version}} kuruluyor. Hazırlanıyor…",
-      downloading: "Novogent {{version}} kuruluyor. İndiriliyor…",
-      checking: "Novogent {{version}} kuruluyor. İndirilen dosya denetleniyor…",
-      installing: "Novogent {{version}} kuruluyor. Novogent’e bir iki dakika ulaşılamayacak…",
+      starting: "Helpovi {{version}} kuruluyor. Hazırlanıyor…",
+      downloading: "Helpovi {{version}} kuruluyor. İndiriliyor…",
+      checking: "Helpovi {{version}} kuruluyor. İndirilen dosya denetleniyor…",
+      installing: "Helpovi {{version}} kuruluyor. Helpovi’ye bir iki dakika ulaşılamayacak…",
     },
-    lastDone: "Novogent {{version}} kuruldu: {{time}}.",
-    lastFailed: "Novogent {{version}} kurulamadı: {{time}}. {{why}}",
+    lastDone: "Helpovi {{version}} kuruldu: {{time}}.",
+    lastFailed: "Helpovi {{version}} kurulamadı: {{time}}. {{why}}",
     why: {
-      busy: "Bir yedekleme veya başka bir değişiklik sürüyordu. Novogent yeniden dener.",
+      busy: "Bir yedekleme veya başka bir değişiklik sürüyordu. Helpovi yeniden dener.",
       download: "İndirme tamamlanmadı.",
       refused: "İndirilen dosya imzalı sürüm değildi, kullanılmadı.",
       hermes: "Hermes gerekenden eski.",
@@ -842,30 +841,30 @@ export const settings: Catalog["settings"] = {
       "Her birinden önce ve sonra bir mesaj alırsın. Diğer güncellemeler sen kurana kadar bekler.",
     automaticFailed: "Değiştirilemedi. Tekrar dene.",
     tell: {
-      willTitle: "Novogent {{version}} bir güvenlik sorununu gideriyor",
+      willTitle: "Helpovi {{version}} bir güvenlik sorununu gideriyor",
       willBody:
         "Şu zamandan sonra, Bot’ların işlerini bitirince kendiliğinden kurulur: {{from}}. En geç: {{latest}}. Ayarlar, Sunucu sayfasından erteleyebilirsin.\n\n{{notes}}",
-      newTitle: "Novogent {{version}} çıktı",
+      newTitle: "Helpovi {{version}} çıktı",
       newBody: "Sana uygun olduğunda Ayarlar, Sunucu sayfasından kur.\n\n{{notes}}",
-      needsTitle: "Novogent {{version}} bir güvenlik sorununu gideriyor ve seni bekliyor",
+      needsTitle: "Helpovi {{version}} bir güvenlik sorununu gideriyor ve seni bekliyor",
       needs: {
         hermes:
-          "Hermes {{hermes}} veya daha yenisi gerekiyor. Hermes güncellemesi geri alınamaz. Ayarlar, Sunucu sayfasında önce Hermes’i güncelle, sonra Novogent’i kur.",
+          "Hermes {{hermes}} veya daha yenisi gerekiyor. Hermes güncellemesi geri alınamaz. Ayarlar, Sunucu sayfasında önce Hermes’i güncelle, sonra Helpovi’yi kur.",
         shared:
-          "Bu bilgisayardaki başka bir Novogent aynı Hermes’i kullandığı için kendiliğinden kurulmaz. Uygun bir zamanda Ayarlar, Sunucu sayfasından kur.",
+          "Bu bilgisayardaki başka bir Helpovi aynı Hermes’i kullandığı için kendiliğinden kurulmaz. Uygun bir zamanda Ayarlar, Sunucu sayfasından kur.",
         off: "Otomatik kurulum kapalı. Ayarlar, Sunucu sayfasından kur.",
         container:
-          "Bu Novogent bir Docker imajından çalışıyor. Önce Ayarlar, Yedekler sayfasında bir yedek alıp indir. Sonra barındırdığın yerde imajı güncelle.",
-        noService: "Kurmak için sunucuda novogent update komutunu çalıştır.",
+          "Bu Helpovi bir Docker imajından çalışıyor. Önce Ayarlar, Yedekler sayfasında bir yedek alıp indir. Sonra barındırdığın yerde imajı güncelle.",
+        noService: "Kurmak için sunucuda helpovi update komutunu çalıştır.",
       },
-      doneTitle: "Novogent {{version}} kuruldu",
+      doneTitle: "Helpovi {{version}} kuruldu",
       doneBody: "{{from}} sürümünün yerini aldı. Her şey yeniden çalışıyor.",
-      failedTitle: "Novogent {{version}} kurulamadı",
+      failedTitle: "Helpovi {{version}} kurulamadı",
       failedBody:
-        "{{from}} sürümü çalışmaya devam ediyor ve Novogent kendiliğinden yeniden denemeyecek. Ne olduğunu Ayarlar, Sunucu sayfasında görebilirsin.",
+        "{{from}} sürümü çalışmaya devam ediyor ve Helpovi kendiliğinden yeniden denemeyecek. Ne olduğunu Ayarlar, Sunucu sayfasında görebilirsin.",
       failedAgain:
-        "{{from}} sürümü çalışmaya devam ediyor. Novogent kendiliğinden yeniden dener. Ne olduğunu Ayarlar, Sunucu sayfasında görebilirsin.",
-      quietTitle: "Novogent güncellemeleri kaçırıyor olabilir",
+        "{{from}} sürümü çalışmaya devam ediyor. Helpovi kendiliğinden yeniden dener. Ne olduğunu Ayarlar, Sunucu sayfasında görebilirsin.",
+      quietTitle: "Helpovi güncellemeleri kaçırıyor olabilir",
       quietBody:
         "Bu sunucu uzun süredir yeni bir güncelleme bildirimi görmedi. Nedeni Ayarlar, Sunucu sayfasında yazıyor.",
     },
@@ -888,19 +887,19 @@ export const settings: Catalog["settings"] = {
   hermesUpdate: {
     start: "Güncelle",
     startUntested: "Yine de güncelle",
-    untested: "Hermes {{version}} çıktı, bu Novogent ile henüz denenmedi",
-    untestedAny: "Yeni bir Hermes çıktı, bu Novogent ile henüz denenmedi",
+    untested: "Hermes {{version}} çıktı, bu Helpovi ile henüz denenmedi",
+    untestedAny: "Yeni bir Hermes çıktı, bu Helpovi ile henüz denenmedi",
     untestedHint:
-      "Denenmiş sürüm bir Novogent güncellemesiyle gelir. Hermes şimdi güncellenirse Novogent’in bazı bölümleri çalışmayabilir ve Novogent, Hermes’i eski sürümüne döndüremez.",
-    ahead: "Hermes {{version}}, bu Novogent’in denendiği sürümlerden yeni",
+      "Denenmiş sürüm bir Helpovi güncellemesiyle gelir. Hermes şimdi güncellenirse Helpovi’nin bazı bölümleri çalışmayabilir ve Helpovi, Hermes’i eski sürümüne döndüremez.",
+    ahead: "Hermes {{version}}, bu Helpovi’nin denendiği sürümlerden yeni",
     aheadFine:
-      "Novogent’in kullandığı her çağrı yerinde. Hermes’in davranışındaki bir değişiklik burada görünmez.",
-    aheadUnknown: "Novogent, kullandığı çağrıların yerinde olup olmadığına bakamadı.",
+      "Helpovi’nin kullandığı her çağrı yerinde. Hermes’in davranışındaki bir değişiklik burada görünmez.",
+    aheadUnknown: "Helpovi, kullandığı çağrıların yerinde olup olmadığına bakamadı.",
     aheadAffected:
-      "Novogent güncellenene kadar şu bölümler çalışmayabilir: {{parts}}. Hermes, bunların kullandığı bir çağrıyı artık sunmuyor.",
+      "Helpovi güncellenene kadar şu bölümler çalışmayabilir: {{parts}}. Hermes, bunların kullandığı bir çağrıyı artık sunmuyor.",
     part: {
       connection: "Hermes bağlantısı",
-      plugin: "Novogent’in Hermes’teki eklentisi",
+      plugin: "Helpovi’nin Hermes’teki eklentisi",
       chat: "sohbet",
       bots: "Bot’lar",
       groups: "gruplar",
@@ -930,32 +929,32 @@ export const settings: Catalog["settings"] = {
     cancel: "Güncellemeyi iptal et",
     cancelling: "Güncelleme iptal ediliyor…",
     updating: "Hermes güncelleniyor…",
-    fitting: "Hermes güncellendi. Novogent onu kullanmaya hazırlanıyor…",
+    fitting: "Hermes güncellendi. Helpovi onu kullanmaya hazırlanıyor…",
     steps: "Hermes’in adımları",
     passed: "Bu seçenek artık yok.",
-    restarting: "Yeni Hermes kuruldu. Novogent onu kullanmak için yeniden başlıyor…",
-    restartingVersion: "Hermes {{version}} kuruldu. Novogent onu kullanmak için yeniden başlıyor…",
+    restarting: "Yeni Hermes kuruldu. Helpovi onu kullanmak için yeniden başlıyor…",
+    restartingVersion: "Hermes {{version}} kuruldu. Helpovi onu kullanmak için yeniden başlıyor…",
     done: "Yeni Hermes hazır ve Bot’larına yeniden ulaşılıyor.",
     doneVersion: "Hermes {{version}} hazır ve Bot’larına yeniden ulaşılıyor.",
     note: "Hermes sana yapılacak bir iş bıraktı:",
     notReached:
-      "Hermes güncellendi ama Novogent ona henüz ulaşamıyor. Bağlantıyı onarmak onu geri getirir.",
+      "Hermes güncellendi ama Helpovi ona henüz ulaşamıyor. Bağlantıyı onarmak onu geri getirir.",
     failed: "Güncelleme tamamlanmadı. Bir Bot yanıt vermezse bağlantıyı onar.",
     refused: "Hermes güncellemeyi başlatmadı.",
-    lost: "Novogent güncellemeyi izleyemez oldu. Biraz sonra yeniden bak; bir Bot yanıt vermezse bağlantıyı onar.",
+    lost: "Helpovi güncellemeyi izleyemez oldu. Biraz sonra yeniden bak; bir Bot yanıt vermezse bağlantıyı onar.",
     cancelled: "Güncelleme iptal edildi. Hiçbir şey değişmedi.",
     notInstalled:
-      "Bu sunucu Novogent’in güncelleyebileceği bir kurulumdan çalışmıyor; Hermes kurulduğu yerde güncellenir.",
+      "Bu sunucu Helpovi’nin güncelleyebileceği bir kurulumdan çalışmıyor; Hermes kurulduğu yerde güncellenir.",
     elsewhere:
       "Bu Hermes, onu çalıştıran şeyle (örneğin kapsayıcı imajıyla) güncellenir, buradan değil.",
     hermesSays: "Hermes’in söyledikleri",
   },
   whatsNew: {
     title: "Yenilikler",
-    heading: "Novogent {{version}} ile gelenler",
-    intro: "Novogent güncellendi. Getirdikleri şunlar.",
+    heading: "Helpovi {{version}} ile gelenler",
+    intro: "Helpovi güncellendi. Getirdikleri şunlar.",
     row: "Yenilikler",
-    rowHint: "Novogent’in bu sürümüyle gelenler",
+    rowHint: "Helpovi’nin bu sürümüyle gelenler",
     done: "Tamam",
     open: "Aç",
     notes: {
@@ -1025,11 +1024,11 @@ export const settings: Catalog["settings"] = {
       },
       securityUpdates: {
         title: "Güvenlik güncellemeleri kendiliğinden kurulur",
-        body: "Novogent artık kendi güvenlik güncellemelerini kurar ve sahibine haber verir. Kuramadığı yerde, örneğin Docker’da, sahibi ne yapacağını anlatan bir uyarı görür. Sahibi bunu Ayarlar, Sunucu bölümünden kapatabilir.",
+        body: "Helpovi artık kendi güvenlik güncellemelerini kurar ve sahibine haber verir. Kuramadığı yerde, örneğin Docker’da, sahibi ne yapacağını anlatan bir uyarı görür. Sahibi bunu Ayarlar, Sunucu bölümünden kapatabilir.",
       },
       botsCall: {
         title: "Bot’lar seni arayabilir",
-        body: "Bir Bot, sen istediğinde ya da önemli bir şey olduğunda seni Novogent’te arayabilir. Hangi Bot’ların ne zaman arayabileceğini sen seçersin.",
+        body: "Bir Bot, sen istediğinde ya da önemli bir şey olduğunda seni Helpovi’de arayabilir. Hangi Bot’ların ne zaman arayabileceğini sen seçersin.",
       },
       setupInChat: {
         title: "Kurulumu bir Botla konuşarak yap",
@@ -1041,7 +1040,7 @@ export const settings: Catalog["settings"] = {
       },
       cardsEverywhere: {
         title: "Çizilen kartlar dışarıyı beklemez",
-        body: "Bir Bot’un çizdiği kart artık başka bir siteden gelecek yazı tipini ya da stili beklemez. Novogent’i https olmayan bir adresten açtığında da görünür.",
+        body: "Bir Bot’un çizdiği kart artık başka bir siteden gelecek yazı tipini ya da stili beklemez. Helpovi’yi https olmayan bir adresten açtığında da görünür.",
       },
       repliesStay: {
         title: "Yanıtlar yerinde kalır",
@@ -1049,7 +1048,7 @@ export const settings: Catalog["settings"] = {
       },
       onAMac: {
         title: "Mac’te denendi",
-        body: "Novogent artık Apple silikonlu bir Mac’te de denendi: masaüstü uygulaması, arka planda çalışan sunucu, güncellemesi ve Cloudflare Tunnel.",
+        body: "Helpovi artık Apple silikonlu bir Mac’te de denendi: masaüstü uygulaması, arka planda çalışan sunucu, güncellemesi ve Cloudflare Tunnel.",
       },
       pullToRefresh: {
         title: "Telefonda çekip yenile",
@@ -1136,7 +1135,7 @@ export const settings: Catalog["settings"] = {
     chatsLine: "Bu sunucudaki Hermes’te.",
     license: "Lisans",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Ticari kullanım için Novogent’ten ticari lisans gerekir.",
+      "PolyForm Noncommercial 1.0.0. Ticari kullanım için Helpovi’den ticari lisans gerekir.",
     diagnostics: "Tanı dosyasını indir",
     diagnosticsPreparing: "Hazırlanıyor…",
     diagnosticsFooter:

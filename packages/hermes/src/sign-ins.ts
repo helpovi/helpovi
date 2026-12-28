@@ -2,10 +2,10 @@ import { z } from "zod";
 
 import type { HermesHub } from "./hub";
 
-// Hermes keeps a Bot's browser profile and no list of the websites it is signed in to, so Novogent's
+// Hermes keeps a Bot's browser profile and no list of the websites it is signed in to, so Helpovi's
 // plugin keeps the list and clears one site over the browser's own protocol (`hermes-plugin/sign_ins.py`).
 
-const PATH = "/api/plugins/novogent/sign-ins";
+const PATH = "/api/plugins/helpovi/sign-ins";
 
 const listSchema = z.object({
   /** False when this Bot's browser forgets everything between two sessions, or is not on this machine. */

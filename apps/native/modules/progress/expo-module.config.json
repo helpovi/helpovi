@@ -1,6 +1,6 @@
 {
   "platforms": ["android"],
   "android": {
-    "modules": ["com.novogent.progress.ProgressModule"]
+    "modules": ["com.helpovi.progress.ProgressModule"]
   }
 }

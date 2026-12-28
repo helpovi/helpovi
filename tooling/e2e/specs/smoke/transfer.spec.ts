@@ -49,10 +49,10 @@ test("the owner exports the settings and imports a file, which names a Bot it la
   const saved = page.waitForEvent("download");
   await page.locator("#export-settings").click();
   const download = await saved;
-  expect(download.suggestedFilename()).toBe("novogent-settings.json");
+  expect(download.suggestedFilename()).toBe("helpovi-settings.json");
   const exported: unknown = JSON.parse(await readFile(await download.path(), "utf8"));
   if (!isRecord(exported) || !Array.isArray(exported.goals)) throw new Error("No settings file.");
-  expect(exported.kind).toBe("novogent-settings");
+  expect(exported.kind).toBe("helpovi-settings");
 
   const file = {
     ...exported,
@@ -65,7 +65,7 @@ test("the owner exports the settings and imports a file, which names a Bot it la
   };
   try {
     await page.locator('input[name="settings-file"]').setInputFiles({
-      name: "novogent-settings.json",
+      name: "helpovi-settings.json",
       mimeType: "application/json",
       buffer: Buffer.from(JSON.stringify(file)),
     });

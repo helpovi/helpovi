@@ -1,7 +1,7 @@
-import type { OnboardingStep } from "@novogent/api/schemas/setup";
-import { useOnboardingProgress } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { OnboardingStep } from "@helpovi/api/schemas/setup";
+import { useOnboardingProgress } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useNavigate } from "@tanstack/react-router";
 import {
   Brain,

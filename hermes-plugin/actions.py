@@ -1,4 +1,4 @@
-"""What each Bot did: every tool call Hermes ran, sent to the Novogent server in batches.
+"""What each Bot did: every tool call Hermes ran, sent to the Helpovi server in batches.
 
 The `post_tool_call` hook runs on the Bot's turn, so it only queues a short record (the tool, how
 it ended, how long it took, its arguments in short with secrets hidden) and returns; one worker
@@ -186,7 +186,7 @@ class Recorder:
             with self._lock:
                 if not self._started:
                     self._started = True
-                    threading.Thread(target=self._run, name="novogent-actions", daemon=True).start()
+                    threading.Thread(target=self._run, name="helpovi-actions", daemon=True).start()
                     atexit.register(self.flush, FLUSH_AT_EXIT_S)
 
     def _take(self, first) -> list:

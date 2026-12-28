@@ -5,7 +5,7 @@ export const connections: Translated = {
   intro:
     "Tengingar sem {{name}} getur notað fyrir þig. Þú skráir þig einu sinni inn á hverja þeirra.",
   insecure:
-    "Flestar tengingar leyfa aðeins innskráningu yfir https eða á þessari tölvu. Opnaðu Novogent yfir https til að tengja þær.",
+    "Flestar tengingar leyfa aðeins innskráningu yfir https eða á þessari tölvu. Opnaðu Helpovi yfir https til að tengja þær.",
   search: "Leita að tengingu",
   noMatch: "Ekkert fannst fyrir „{{query}}“.",
   onBot: "Hjá Bottanum {{name}}",
@@ -39,7 +39,7 @@ export const connections: Translated = {
   detail: {
     opening: "Opnar {{service}}…",
     signInNote:
-      "Þú skráir þig inn á síðu þjónustunnar sjálfrar. {{service}} fær lykilorðið, en Novogent sér það aldrei.",
+      "Þú skráir þig inn á síðu þjónustunnar sjálfrar. {{service}} fær lykilorðið, en Helpovi sér það aldrei.",
     openNote: "{{service}} virkar um leið og þú bætir því við. Þú þarft ekki að skrá þig inn.",
     signingIn: "Skráðu þig inn hjá þjónustunni {{service}} og komdu svo aftur hingað.",
     openAgain: "Opna innskráningu aftur",
@@ -71,7 +71,7 @@ export const connections: Translated = {
     partner:
       "{{app}} tengist í gegnum Nous Research sem býr til Hermes. Það sem Botti les eða breytir þar fer um netþjóna þeirra. Tengingin er ókeypis.",
     asked:
-      "Meðan reikningur er tengdur spyr Novogent Nous Research um það bil einu sinni á klukkustund og skömmu fyrir rútínu sem notar hann hvort innskráningin gildi enn. Novogent les hvorki póst, dagatal né skilaboð.",
+      "Meðan reikningur er tengdur spyr Helpovi Nous Research um það bil einu sinni á klukkustund og skömmu fyrir rútínu sem notar hann hvort innskráningin gildi enn. Helpovi les hvorki póst, dagatal né skilaboð.",
     signInWith: "Skrá inn með {{service}}",
     asking: "Biður um innskráningarsíðuna…",
     waiting:
@@ -169,8 +169,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Þessi þjónusta leyfir Hermes ekki að skrá sig inn enn.",
     insecure:
-      "Þessi þjónusta leyfir aðeins innskráningu á öruggu veffangi. Opnaðu Novogent yfir https til að tengja hana.",
-    returnRefused: "Þjónustan samþykkti ekki veffang Novogent.",
+      "Þessi þjónusta leyfir aðeins innskráningu á öruggu veffangi. Opnaðu Helpovi yfir https til að tengja hana.",
+    returnRefused: "Þjónustan samþykkti ekki veffang Helpovi.",
     expired: "Innskráningin tók of langan tíma. Reyndu aftur.",
     rejected: "Hætt var við innskráninguna á síðu þjónustunnar.",
     failed: "Ekki tókst að tengja. Reyndu aftur eftir smástund.",
@@ -205,15 +205,15 @@ export const connections: Translated = {
     title: "Innskráning",
     finishing: "Lýkur innskráningu…",
     received:
-      "Innskráning tókst: {{service}}. Þú getur lokað þessum flipa og farið aftur í Novogent.",
-    expired: "Þessi innskráning er útrunnin. Farðu aftur í Novogent og tengdu {{service}} á ný.",
+      "Innskráning tókst: {{service}}. Þú getur lokað þessum flipa og farið aftur í Helpovi.",
+    expired: "Þessi innskráning er útrunnin. Farðu aftur í Helpovi og tengdu {{service}} á ný.",
     used: "Þessari innskráningu er þegar lokið. Þú getur lokað flipanum.",
     refused:
       "Einhver annar byrjaði á þessari innskráningu. Tengdu {{service}} af þínum eigin reikningi.",
-    signedOut: "Skráðu þig inn í Novogent í þessum vafra og tengdu {{service}} aftur.",
-    failed: "Ekki tókst að ljúka innskráningunni. Farðu aftur í Novogent og reyndu á ný.",
+    signedOut: "Skráðu þig inn í Helpovi í þessum vafra og tengdu {{service}} aftur.",
+    failed: "Ekki tókst að ljúka innskráningunni. Farðu aftur í Helpovi og reyndu á ný.",
     denied: "Hætt var við innskráninguna hjá þjónustunni {{service}}.",
-    goBack: "Aftur í Novogent",
+    goBack: "Aftur í Helpovi",
   },
   card: {
     title_one: "{{name}} vill bæta við {{count}} tengingu",

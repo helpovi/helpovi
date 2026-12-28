@@ -1,10 +1,10 @@
-import type { WelcomeMemory, WelcomeStep, WelcomeTarget } from "@novogent/core";
+import type { WelcomeMemory, WelcomeStep, WelcomeTarget } from "@helpovi/core";
 import {
   rememberWelcome as remember,
   useSetupStep,
   WELCOME_PATHS,
   type WelcomeDevice,
-} from "@novogent/core/queries";
+} from "@helpovi/core/queries";
 import { useNavigate } from "@tanstack/react-router";
 import { useCallback } from "react";
 

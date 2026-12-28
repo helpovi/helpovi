@@ -1,4 +1,4 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
 // Whether words a person said on a live call can be a request of their own, or are a reaction, a
 // bare stop phrase or a question about how the work is going. Whole utterances only, so "stop the
 // container" is a request and "stop" is not. The phrase lists are English, as Hermes's are.

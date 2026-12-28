@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Fò ó",
   welcome: {
-    title: "Novogent rèé",
+    title: "Helpovi rèé",
     body: "Àwọn Bot tó ń ṣiṣẹ́ fún ọ lórí kọ̀ǹpútà tìrẹ.",
     start: "Bẹ̀rẹ̀",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Ṣe é bó ṣe wù ọ́",
     body: "Yan èdè àti ìrísí. O lè yí wọn padà nígbàkígbà nínú Ààtò.",
     detected: "Èdè ẹ̀rọ yìí ni.",
-    fallback: "Novogent kò tíì gbọ́ èdè ẹ̀rọ yìí, nítorí náà Gẹ̀ẹ́sì ló fi bẹ̀rẹ̀.",
+    fallback: "Helpovi kò tíì gbọ́ èdè ẹ̀rọ yìí, nítorí náà Gẹ̀ẹ́sì ló fi bẹ̀rẹ̀.",
     continue: "Tẹ̀síwájú",
   },
   ready: {
     title: "Ń múra sílẹ̀",
-    body: "Novogent ń so pọ̀ mọ́ Hermes.",
+    body: "Helpovi ń so pọ̀ mọ́ Hermes.",
     slow: "Ó ṣì ń lọ. Ìbẹ̀rẹ̀ àkọ́kọ́ lè gba ìṣẹ́jú 1 tàbí 2.",
     failedTitle: "Hermes kò ṣeé kàn sí",
     failedBody:
-      "Sáfà Novogent kò lè kàn sí Hermes. Rí i dájú pé Hermes ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
+      "Sáfà Helpovi kò lè kàn sí Hermes. Rí i dájú pé Hermes ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
     retry: "Tún gbìyànjú",
     later: "Fò ó ná",
   },
@@ -43,7 +43,7 @@ export const onboarding: Translated = {
     body: "Bot yìí lo máa kọ́kọ́ bá sọ̀rọ̀. O lè yí orúkọ rẹ̀ padà nígbàkígbà.",
   },
   purpose: {
-    title: "Kí lo fẹ́ fi Novogent ṣe?",
+    title: "Kí lo fẹ́ fi Helpovi ṣe?",
     body: "Ohun tí o bá yàn ló máa pinnu bí mẹ́nù àti ìtàkùrọ̀sọ àkọ́kọ́ pẹ̀lú Bot rẹ ṣe máa rí. O ṣì lè lo gbogbo nǹkan tó wà níbẹ̀.",
     personal: {
       title: "Olùrànlọ́wọ́ ara ẹni",
@@ -90,7 +90,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Ìṣètò ibi iṣẹ́ rẹ kò tíì parí",
-    body: "Ẹni tó ń ṣètò Novogent kò tíì parí. Ojú ìwé yìí máa tẹ̀síwájú fúnra rẹ̀ tó bá ti parí.",
+    body: "Ẹni tó ń ṣètò Helpovi kò tíì parí. Ojú ìwé yìí máa tẹ̀síwájú fúnra rẹ̀ tó bá ti parí.",
     model: "Ó ku módẹ́lì tí àwọn Bot máa fi ronú.",
     bot: "Bot gbòógì ṣì ń múra sílẹ̀.",
     lookAround: "Wo inú rẹ̀ ná",

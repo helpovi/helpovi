@@ -55,7 +55,7 @@ test("storage that refuses or holds something else reads as no recent reactions"
   assert.deepEqual(reactionRecents(refusing).remember(defaults[0] ?? ""), [defaults[0]]);
   assert.deepEqual(reactionRecents(refusing).read(), []);
   const odd = memory();
-  odd.values.set("novogent:reaction-recent", JSON.stringify(["love", 4, "x".repeat(40)]));
+  odd.values.set("helpovi:reaction-recent", JSON.stringify(["love", 4, "x".repeat(40)]));
   assert.deepEqual(reactionRecents(odd).read(), []);
 });
 

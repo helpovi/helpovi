@@ -24,7 +24,7 @@ An unclear outcome of something that sends, pays or creates: read the state befo
 The work needs a tool you do not have, such as the browser, commands, watching a video or a screen. An owner's request for the work is the yes to turn it on. For anybody else, ask the owners as "The owner's actions" in `references/extend.md` says.
 
 1. Look for the family in `abilities.tools`. Nothing there does it: "Choose the smallest thing that works" in `references/extend.md`.
-2. Turn it on with `abilities.setTool` and read the answer. What works depends on the computer Novogent runs on: Windows, a Mac, a server and a container differ.
+2. Turn it on with `abilities.setTool` and read the answer. What works depends on the computer Helpovi runs on: Windows, a Mac, a server and a container differ.
    - `ready`: go on with the work now, in this conversation. If the tool is not among yours yet, it is from the next message: say that it is on and ask them to write once more.
    - `settingUp`: its program installs. Do the other parts, then run `abilities.setTool` again every minute or so until the answer changes. After ten minutes, say so and stop waiting.
    - `why`: what is missing. Read `abilities.toolSetup`, set up what you can, and ask the person only for what is theirs: a key, a sign-in, a permission on their Mac.
@@ -40,7 +40,7 @@ The work needs a tool you do not have, such as the browser, commands, watching a
 | "The routine was paused by itself"           | its `waits` in `routines.list`                   | It failed five times for one cause. Fix the cause, then `routines.runNow`: a good run switches it on again       |
 | "The routine runs less often"                | its `waits` in `routines.list`                   | `unread`: nobody opens its results. Opening one, or `routines.setOn` with `on: true`, brings its times back      |
 | "The routine ran and said nothing"           | `routines.runs`                                  | Nothing to report (a quiet run), its source could not be read (`unchecked`), or its result goes only to the list |
-| "I get no notifications"                     | `notifications.overview`                         | Off on that device, quiet hours, the Bot's level, no HTTPS, or an iPhone without Novogent on the home screen     |
+| "I get no notifications"                     | `notifications.overview`                         | Off on that device, quiet hours, the Bot's level, no HTTPS, or an iPhone without Helpovi on the home screen      |
 | "The connection stopped"                     | `connections.health`                             | Its sign-in ran out: the owner signs in again at `/bots/<id>/connections`                                        |
 | "It does not answer on Telegram or WhatsApp" | `messaging.overview`, `messaging.check`          | Messaging is stopped, the phone unlinked it, or that person was never let in                                     |
 | "It forgot everything"                       | `memory_search`, the notes you were told         | It was never saved, or this is a new conversation, a group or a messaging app where your notes do not come along |

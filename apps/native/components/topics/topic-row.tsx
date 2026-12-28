@@ -1,8 +1,8 @@
-import type { Topic } from "@novogent/api/schemas/topics";
-import { topicsWaiting } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Topic } from "@helpovi/api/schemas/topics";
+import { topicsWaiting } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Pin, Plus, Users } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { Pressable, View } from "react-native";

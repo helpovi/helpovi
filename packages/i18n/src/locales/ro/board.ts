@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Plasează aici",
   cardMenu: "Opțiuni pentru {{title}}",
   loadError: "Nu s-a putut încărca panoul.",
-  unreachable: "Panoul nu răspunde momentan. Novogent încearcă în continuare.",
+  unreachable: "Panoul nu răspunde momentan. Helpovi încearcă în continuare.",
   offline: "Unele panouri nu sunt disponibile. Lista de sarcini poate fi incompletă.",
   tasksUnavailable: "Sarcini indisponibile",
   unknownBot: "Bot necunoscut",
@@ -326,7 +326,7 @@ export const board: Translated = {
     sentWithLater: "Trimisă înapoi. Anularea pune sarcinile unde erau, dar nu reia munca oprită.",
     undone: "Sarcinile sunt din nou unde erau",
     undoUnread:
-      "Sarcina este din nou gata. Novogent nu a putut vedea care sarcini ulterioare au luat-o de la capăt, așa că verifică panoul.",
+      "Sarcina este din nou gata. Helpovi nu a putut vedea care sarcini ulterioare au luat-o de la capăt, așa că verifică panoul.",
     undoPart_one: "O sarcină nu s-a putut pune la loc. Verific-o pe panou.",
     undoPart_few: "{{count}} sarcini nu s-au putut pune la loc. Verifică-le pe panou.",
     undoPart_other: "{{count}} de sarcini nu s-au putut pune la loc. Verifică-le pe panou.",

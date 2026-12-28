@@ -75,7 +75,7 @@ export const routines: Translated = {
     unread: "Huendeshwa mara chache zaidi, kwa sababu hakuna aliyeusoma tangu {{date}}",
     unreadPaused: "Umesitishwa, kwa sababu hakuna aliyeusoma tangu {{date}}",
     unreadHelp:
-      "Utaendeshwa tena kwa saa zake za kawaida mtu akifungua matokeo au gumzo la Bot, kisha mara moja papo hapo kwa zile zilizorukwa. Novogent huhifadhi kwamba kuna mtu aliyesoma, kamwe si nani.",
+      "Utaendeshwa tena kwa saa zake za kawaida mtu akifungua matokeo au gumzo la Bot, kisha mara moja papo hapo kwa zile zilizorukwa. Helpovi huhifadhi kwamba kuna mtu aliyesoma, kamwe si nani.",
     asBefore: "Endesha kama awali",
     skip: "Ruka mara hii",
     skipFor: "Ruka mara hii ya {{routine}}",
@@ -342,7 +342,7 @@ export const routines: Translated = {
     watches: "Hufuatilia",
     watchesPage: "{{page}}. Mara huendesha Bot tu ukurasa huu ukiwa umebadilika.",
     runsFirst: "Huendeshwa kwanza",
-    runsFirstOutside: "{{file}} (iliwekwa nje ya Novogent)",
+    runsFirstOutside: "{{file}} (iliwekwa nje ya Helpovi)",
     runsFirstChanged:
       "Faili hii, au iliyo kando yake, ilibadilika baada ya kuwekwa, kwa hiyo haitaendeshwa hadi mmiliki aihifadhi tena.",
     afterChanges: {

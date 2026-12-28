@@ -1,11 +1,11 @@
-import { writtenOut } from "@novogent/api/schemas/written-out";
-import { readableName, splitSkillDocument } from "@novogent/core";
-import { useSkillPage } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Card } from "@novogent/ui-native/components/list";
-import { ListSkeleton } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import { writtenOut } from "@helpovi/api/schemas/written-out";
+import { readableName, splitSkillDocument } from "@helpovi/core";
+import { useSkillPage } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Card } from "@helpovi/ui-native/components/list";
+import { ListSkeleton } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { useBotRights } from "@/components/bot-page/rights";

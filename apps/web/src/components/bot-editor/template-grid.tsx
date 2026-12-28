@@ -1,8 +1,8 @@
-import type { RoleSummary } from "@novogent/api/schemas/plans";
-import { profileNameFor, suggestName } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Skeleton, SkeletonGroup } from "@novogent/ui/components/skeleton";
+import type { RoleSummary } from "@helpovi/api/schemas/plans";
+import { profileNameFor, suggestName } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Skeleton, SkeletonGroup } from "@helpovi/ui/components/skeleton";
 import { Link } from "@tanstack/react-router";
 import { Import, Link2, MessageCircle, MessagesSquare, Plus } from "lucide-react";
 

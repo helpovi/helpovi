@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { ChannelSetups } from "@novogent/api/schemas/messaging";
-import type { ScanRequest } from "@novogent/api/schemas/scan-requests";
+import type { ChannelSetups } from "@helpovi/api/schemas/messaging";
+import type { ScanRequest } from "@helpovi/api/schemas/scan-requests";
 
 import { scanCardView, scanFailureKey } from "./scans.ts";
 

@@ -31,7 +31,7 @@ const heading = (app: ElectronApplication) =>
 
 test("a crashed page loads again, and the second crash in a minute says so", async () => {
   test.setTimeout(180_000);
-  const scratch = mkdtempSync(join(tmpdir(), "novogent-desktop-e2e-"));
+  const scratch = mkdtempSync(join(tmpdir(), "helpovi-desktop-e2e-"));
   let loads = 0;
   const server = createServer((request, response) => {
     if (serveCompanyManifest(request, response)) return;

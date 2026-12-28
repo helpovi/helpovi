@@ -1,8 +1,8 @@
-import type { BotNotifyLevel } from "@novogent/api/schemas/notifications";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Select } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
+import type { BotNotifyLevel } from "@helpovi/api/schemas/notifications";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronDown } from "lucide-react-native";
 import { Pressable } from "react-native";
 

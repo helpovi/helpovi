@@ -1,7 +1,7 @@
-import type { PlanWindow } from "@novogent/api/schemas/accounts";
-import { PLAN_LOW_BELOW, resetWhen } from "@novogent/core";
-import { useBackAt, usePlanWords, useResetText, useWindowName } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { PlanWindow } from "@helpovi/api/schemas/accounts";
+import { PLAN_LOW_BELOW, resetWhen } from "@helpovi/core";
+import { useBackAt, usePlanWords, useResetText, useWindowName } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 
 /** The chat and the company pages read it from here. */
 export { useBackAt };

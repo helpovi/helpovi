@@ -1,6 +1,6 @@
-import { followAccess, readPrimary } from "@novogent/auth/bot-access";
-import { readConversations, solePerson } from "@novogent/auth/conversations";
-import { readShared } from "@novogent/auth/shared-conversations";
+import { followAccess, readPrimary } from "@helpovi/auth/bot-access";
+import { readConversations, solePerson } from "@helpovi/auth/conversations";
+import { readShared } from "@helpovi/auth/shared-conversations";
 
 import { accessFor, type Access } from "../access/access";
 import { groupsFor, rosterFor, type Held } from "../access/filters";

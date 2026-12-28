@@ -16,8 +16,8 @@ import {
   update,
   type Translate,
   type Ui,
-} from "@novogent/installer";
-import type { Language } from "@novogent/i18n";
+} from "@helpovi/installer";
+import type { Language } from "@helpovi/i18n";
 import { z } from "zod";
 
 import type {
@@ -228,9 +228,9 @@ export class InstallSession {
 }
 
 export interface FlowContext {
-  /** The installation's folder (`NOVOGENT_HOME`). */
+  /** The installation's folder (`HELPOVI_HOME`). */
   home: string;
-  /** The `novogent` package the app carries. */
+  /** The `helpovi` package the app carries. */
   source: string;
   language: Language;
 }

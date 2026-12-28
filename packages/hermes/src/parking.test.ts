@@ -8,7 +8,7 @@ import { HermesHub } from "./hub";
 import { parkProfile, unparkProfile } from "./parking";
 
 async function profile(t: TestContext, name: string) {
-  const home = await mkdtemp(join(tmpdir(), "novogent-parking-"));
+  const home = await mkdtemp(join(tmpdir(), "helpovi-parking-"));
   const hub = new HermesHub({ install: { home, bin: "unused", agentDir: "unused" } });
   Object.assign(hub.api, {
     request: async (_: string, path: string) => {
@@ -34,7 +34,7 @@ test("a parked profile keeps its folder and the mark goes when it returns withou
 });
 
 test("a parked profile's attach is refused at once, without a Hermes process", async (t) => {
-  const home = await realpath(await mkdtemp(join(tmpdir(), "novogent-parking-")));
+  const home = await realpath(await mkdtemp(join(tmpdir(), "helpovi-parking-")));
   const hub = new HermesHub({ install: { home, bin: "unused", agentDir: "unused" } });
   t.after(async () => {
     await hub.close();

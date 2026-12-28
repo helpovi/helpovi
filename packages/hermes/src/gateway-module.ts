@@ -29,7 +29,7 @@ export interface GatewayGrant {
   instance_id: string;
 }
 
-/** The part of Hermes' `GatewayClientOptions` Novogent uses. */
+/** The part of Hermes' `GatewayClientOptions` Helpovi uses. */
 export interface GatewayClientOptions {
   connect: (start: boolean, recover: boolean) => Promise<GatewayGrant>;
   terminalConnectFailure?: (error: Error) => string | undefined;
@@ -39,7 +39,7 @@ export interface GatewayClientOptions {
   client?: { name: string; version?: string };
 }
 
-/** The part of Hermes' `GatewayClient` Novogent uses. Checked structurally at load time. */
+/** The part of Hermes' `GatewayClient` Helpovi uses. Checked structurally at load time. */
 export interface GatewayClient {
   readonly attached: boolean;
   start(): void;
@@ -58,7 +58,7 @@ export interface GatewayClient {
 
 export type GatewayClientConstructor = new (options: GatewayClientOptions) => GatewayClient;
 
-/** The part of Hermes' `JsonRpcRequestChannel` Novogent uses: the protocol without a socket. */
+/** The part of Hermes' `JsonRpcRequestChannel` Helpovi uses: the protocol without a socket. */
 export interface RequestChannel {
   attach(transport: { send(text: string): void }): void;
   detach(error: Error): void;
@@ -95,7 +95,7 @@ export async function loadRequestChannel(agentDir: string): Promise<RequestChann
 
 /**
  * Loads Hermes' own Node gateway client from the installed Hermes, so the protocol always matches the
- * Hermes version Novogent talks to. The module is TypeScript source; tsx compiles it on load.
+ * Hermes version Helpovi talks to. The module is TypeScript source; tsx compiles it on load.
  */
 export function loadGatewayClient(agentDir: string): Promise<GatewayClientConstructor> {
   let pending = loaded.get(agentDir);

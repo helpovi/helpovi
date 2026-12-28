@@ -1,4 +1,4 @@
-import type { LiveEngine } from "@novogent/api/schemas/voice";
+import type { LiveEngine } from "@helpovi/api/schemas/voice";
 import type { TimelineEntry } from "../chat/timeline.ts";
 import type { CallProblem } from "./call.ts";
 import { spokenLines, type SpokenLine } from "./context.ts";

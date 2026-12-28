@@ -1,4 +1,4 @@
-import { useWorkingWeeks } from "@novogent/core/queries";
+import { useWorkingWeeks } from "@helpovi/core/queries";
 
 import { SpendBars } from "@/components/company/budget";
 import { ListGroup, Row } from "@/components/settings/list";

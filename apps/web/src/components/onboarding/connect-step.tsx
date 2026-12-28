@@ -1,7 +1,7 @@
-import type { SetupState } from "@novogent/api/schemas/setup";
-import { useConnectCheck, useConnectWays, useLocalSupport } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Spinner } from "@novogent/ui/components/spinner";
+import type { SetupState } from "@helpovi/api/schemas/setup";
+import { useConnectCheck, useConnectWays, useLocalSupport } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { Cpu, KeyRound, Server, UserRound } from "lucide-react";
 import { useState, type ReactNode } from "react";
 

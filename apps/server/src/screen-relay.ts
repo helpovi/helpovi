@@ -1,5 +1,5 @@
-import { botIdSchema } from "@novogent/api/schemas/bots";
-import { viewerKeySchema } from "@novogent/api/schemas/computer";
+import { botIdSchema } from "@helpovi/api/schemas/bots";
+import { viewerKeySchema } from "@helpovi/api/schemas/computer";
 import { relayMedia } from "./media-relay";
 import { socketRoute } from "./sockets";
 

@@ -1,4 +1,4 @@
-/* Third-party code under the Apache License 2.0, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Words over a PDF page". */
+/* Third-party code under the Apache License 2.0, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Words over a PDF page". */
 /* The words of a page over its picture, laid out by the PDF library: there to be selected, never seen. */
 .pdf-words {
   position: absolute;

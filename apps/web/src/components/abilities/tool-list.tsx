@@ -1,11 +1,11 @@
 import { useBotModelSearch } from "@/components/settings/model-home";
-import type { ToolFamily } from "@novogent/api/schemas/abilities";
-import { canSetUp, countOn, groupToolFamilies } from "@novogent/core";
-import { useToolFamilies } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Switch } from "@novogent/ui/components/switch";
-import { cn } from "@novogent/ui/lib/utils";
+import type { ToolFamily } from "@helpovi/api/schemas/abilities";
+import { canSetUp, countOn, groupToolFamilies } from "@helpovi/core";
+import { useToolFamilies } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Switch } from "@helpovi/ui/components/switch";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { TriangleAlert } from "lucide-react";
 import { lazy, Suspense, useState } from "react";

@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Shiga manhajar",
     signInFirst: "Ku fara shiga a nan. Sannan ku amince da lambar da manhajar ke nunawa.",
-    body: "Manhajar Novogent na neman shiga a matsayin {{name}}. Ku amince ne kawai idan manhajarku na nuna wannan lambar a yanzu.",
+    body: "Manhajar Helpovi na neman shiga a matsayin {{name}}. Ku amince ne kawai idan manhajarku na nuna wannan lambar a yanzu.",
     approve: "Amince",
     deny: "Ƙi",
     working: "Ana ajiyewa…",

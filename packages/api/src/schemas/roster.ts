@@ -61,7 +61,7 @@ export const rosterWorkSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("routine"),
     ...workFields,
-    /** Which of Novogent's reviews the routine runs; null for any other routine. */
+    /** Which of Helpovi's reviews the routine runs; null for any other routine. */
     review: reviewKindSchema.nullable(),
   }),
   z.object({ kind: z.literal("group"), ...workFields }),

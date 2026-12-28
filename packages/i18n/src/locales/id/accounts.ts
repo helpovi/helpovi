@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "Bot default",
   },
   loadError: "Saat ini tidak bisa memuat model. Pastikan Hermes berjalan, lalu coba lagi.",
-  readOnly: "Hanya orang yang menyiapkan Novogent yang bisa mengubah model dan layanan.",
+  readOnly: "Hanya orang yang menyiapkan Helpovi yang bisa mengubah model dan layanan.",
   defaultTitle: "Model default",
   defaultNone: "Belum ada",
   defaultFooter:
@@ -143,7 +143,7 @@ export const accounts: Translated = {
     credentialsTitle: "Kunci dan akun",
     credentialsFooter:
       "Hermes memakai ini untuk {{name}}. Saat salah satunya mencapai batas, Hermes otomatis beralih ke yang berikutnya.",
-    credentialsNone: "Disiapkan di luar Novogent, jadi dikelola di sana.",
+    credentialsNone: "Disiapkan di luar Helpovi, jadi dikelola di sana.",
     account: "Akun yang masuk",
     credentialState: {
       ok: "Siap",
@@ -206,7 +206,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Bot di komputer ini tidak bisa memakai modelnya sampai Anda menghubungkannya lagi.",
   disconnectBodyCurrent:
-    "{{bot}} sedang memakainya. Novogent akan mengalihkan {{bot}} ke layanan lain yang sudah Anda hubungkan.",
+    "{{bot}} sedang memakainya. Helpovi akan mengalihkan {{bot}} ke layanan lain yang sudah Anda hubungkan.",
   disconnectFailed: "Gagal memutuskan koneksi {{name}}. Coba lagi.",
   disconnected: "Koneksi {{name}} diputuskan",
   pictures: "Izinkan Bot membuat gambar",
@@ -275,7 +275,7 @@ export const accounts: Translated = {
     hide: "Sembunyikan kunci",
     getAt: "Dapatkan kunci di {{host}}",
     privacy:
-      "Kunci dikirim ke Hermes di komputer yang sedang Anda siapkan. Novogent tidak akan menampilkannya lagi.",
+      "Kunci dikirim ke Hermes di komputer yang sedang Anda siapkan. Helpovi tidak akan menampilkannya lagi.",
     connect: "Hubungkan",
     checking: "Memeriksa kunci…",
     rejected: "Kunci itu tidak berfungsi. Periksa, lalu coba lagi.",

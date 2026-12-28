@@ -152,7 +152,7 @@ export const roster: Catalog["roster"] = {
     unreachableTitle: "Hermes’e ulaşılamıyor",
     unreachableText: "Çalıştığından emin ol, sonra tekrar dene.",
     offlineTitle: "Çevrimdışısın",
-    offlineText: "Bağlantın gelince Novogent de gelecek.",
+    offlineText: "Bağlantın gelince Helpovi de gelecek.",
     noneTitle: "Sana açık bir Bot yok",
     noneText: "Bir sahipten sana Bot vermesini iste. Verince hemen burada görünür.",
     noneAction: "Sahipler kim, gör",

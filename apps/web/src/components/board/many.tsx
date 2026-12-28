@@ -1,10 +1,10 @@
-import type { BoardCard } from "@novogent/api/schemas/board";
-import type { Bot } from "@novogent/api/schemas/bots";
-import { MANY_MOVES } from "@novogent/api/schemas/many-cards";
-import type { ManyCards } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, buttonVariants, iconButtonVariants } from "@novogent/ui/components/button";
+import type { BoardCard } from "@helpovi/api/schemas/board";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { MANY_MOVES } from "@helpovi/api/schemas/many-cards";
+import type { ManyCards } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, buttonVariants, iconButtonVariants } from "@helpovi/ui/components/button";
 import { Archive, ArrowRight, Ellipsis, ListChecks, ListTree } from "lucide-react";
 
 import { BotFace } from "@/components/bot-face";

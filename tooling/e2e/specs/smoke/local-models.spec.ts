@@ -7,7 +7,7 @@ import { expect, test, useDevelopmentBots } from "../../src/test.ts";
 // are answered at the network level.
 
 const fixtures = useDevelopmentBots();
-const MODEL = "novogent-fake-1";
+const MODEL = "helpovi-fake-1";
 
 test.describe.configure({ timeout: 600_000 });
 

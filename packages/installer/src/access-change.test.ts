@@ -10,7 +10,7 @@ import { readEnvFile, readState, writeState, type InstallState } from "./state.t
 
 /** An installation without a service: a change is saved and applies at the server's next start. */
 function installation() {
-  const home = mkdtempSync(join(tmpdir(), "novogent-access-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-access-"));
   const layout = layoutOf(home);
   mkdirSync(join(home, "versions", "v1"), { recursive: true });
   symlinkSync(join(home, "versions", "v1"), layout.current);
@@ -50,19 +50,19 @@ test("a change to an own domain is saved and keeps the rest of the server's sett
   try {
     const { plan, addresses, restarts } = await changeAccess(
       home,
-      { kind: "proxy", url: "https://novogent.example.test/", remote: null },
+      { kind: "proxy", url: "https://helpovi.example.test/", remote: null },
       quiet,
     );
-    assert.equal(plan.url, "https://novogent.example.test");
+    assert.equal(plan.url, "https://helpovi.example.test");
     assert.deepEqual(addresses, [
-      "https://novogent.example.test",
+      "https://helpovi.example.test",
       "http://localhost:5841",
       "http://127.0.0.1:5841",
     ]);
     assert.equal(restarts, false);
     const env = readEnvFile(layout.env);
     assert.equal(env.PATH, "/opt/node/bin:/usr/bin");
-    assert.equal(env.NOVOGENT_URL, "https://novogent.example.test");
+    assert.equal(env.HELPOVI_URL, "https://helpovi.example.test");
     assert.equal(readState(layout)?.access.kind, "proxy");
     assert.match(
       readFileSync(join(home, "proxy", "Caddyfile"), "utf8"),
@@ -76,7 +76,7 @@ test("a change to an own domain is saved and keeps the rest of the server's sett
 test("a proxy on another machine is the one the server believes, until access changes", async () => {
   const { home, layout } = installation();
   try {
-    const url = "https://novogent.example.test";
+    const url = "https://helpovi.example.test";
     await assert.rejects(
       changeAccess(home, { kind: "proxy", url, remote: "proxy.example.test" }, quiet),
       (error: unknown) => error instanceof AccessError && error.problem === "proxyAddress",
@@ -99,7 +99,7 @@ test("a malformed answer changes nothing", async () => {
     await assert.rejects(
       changeAccess(
         home,
-        { kind: "cloudflare-token", hostname: "novogent.example.test", token: "short" },
+        { kind: "cloudflare-token", hostname: "helpovi.example.test", token: "short" },
         quiet,
       ),
       (error: unknown) => error instanceof AccessError && error.problem === "token",

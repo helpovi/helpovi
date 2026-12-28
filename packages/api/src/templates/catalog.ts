@@ -8,7 +8,7 @@ import {
   type RoleManifest,
   type TemplateLanguage,
 } from "../schemas/template-format";
-import { NOVOGENT_VERSION } from "../version";
+import { HELPOVI_VERSION } from "../version";
 import {
   filesUnder,
   jsonAt,
@@ -25,7 +25,7 @@ import {
 import { readPlan, type Plan } from "./plan";
 import { recordsPartSchema, type RecordsPart } from "./records";
 
-// The one way a template is read (templates/README.md): from the folder this Novogent was packaged
+// The one way a template is read (templates/README.md): from the folder this Helpovi was packaged
 // with. Screens, Bots and the install engine ask here, so another source later changes this file
 // alone.
 
@@ -69,7 +69,7 @@ const byTitle = <Each>(
   title: (each: Each) => string,
 ): Each[] => list.toSorted((a, b) => title(a).localeCompare(title(b), language));
 
-/** Whether this Novogent reads the template in `folder`: its format, and the version it needs. */
+/** Whether this Helpovi reads the template in `folder`: its format, and the version it needs. */
 function readable(folder: string, file: string): boolean {
   const head = jsonAt(folder, file);
   if (typeof head !== "object" || head === null) return false;
@@ -77,7 +77,7 @@ function readable(folder: string, file: string): boolean {
   return (
     typeof format === "number" &&
     format <= TEMPLATE_FORMAT &&
-    (typeof needs !== "string" || atLeast(NOVOGENT_VERSION, needs))
+    (typeof needs !== "string" || atLeast(HELPOVI_VERSION, needs))
   );
 }
 

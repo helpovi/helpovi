@@ -1,4 +1,4 @@
-import { trustSystemCertificates } from "@novogent/installer/certificates";
+import { trustSystemCertificates } from "@helpovi/installer/certificates";
 
 import { ENV } from "./env.server";
 import { failureText } from "./request-gate";

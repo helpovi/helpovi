@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import { followSetup, memoryHost, type HostSetupInput } from "./host";
 

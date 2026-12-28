@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { HandedOver as HandedFiles } from "@novogent/api/schemas/files";
-import { errorCode, fileSize } from "@novogent/core";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { HandedOver as HandedFiles } from "@helpovi/api/schemas/files";
+import { errorCode, fileSize } from "@helpovi/core";
 import {
   useApi,
   useFileBots,
@@ -8,14 +8,14 @@ import {
   useSayBot,
   useVersionsLine,
   useVersionSpace,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
-import { Select } from "@novogent/ui-native/components/select";
-import { EmptyState, ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
+import { Select } from "@helpovi/ui-native/components/select";
+import { EmptyState, ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
 import { useQuery } from "@tanstack/react-query";
 import { CircleAlert, Share } from "lucide-react-native";
 import { useState } from "react";
@@ -34,7 +34,7 @@ type HandedFile = HandedFiles["files"][number];
 
 /**
  * A file a Bot handed over in its chat: the file with the Bot's face at its corner, who sent it,
- * when and its size, how many versions Novogent kept of it, and the share sheet. One in the working
+ * when and its size, how many versions Helpovi kept of it, and the share sheet. One in the working
  * folder opens there; any other opens on its versions.
  */
 export function HandedRow({ file, bot }: { file: HandedFile; bot: Bot | undefined }) {

@@ -122,7 +122,7 @@ export const companySummarySchema = z.object({
 });
 export type CompanySummary = z.infer<typeof companySummarySchema>;
 
-/** Every ready-made template this Novogent can install, in one language. */
+/** Every ready-made template this Helpovi can install, in one language. */
 export const templateCatalogSchema = z.object({
   roles: z.array(roleSummarySchema),
   companies: z.array(companySummarySchema),

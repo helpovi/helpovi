@@ -81,7 +81,7 @@ export const abilities: Translated = {
     installFailed: "Asennus ei onnistunut. Yritä uudelleen.",
     blocked: "Hermes löysi tästä jotain vaarallista, joten sitä ei voi asentaa.",
     ownerOnly:
-      "Vain Novogentin asentaja voi asentaa taitoja, koska ne tuovat mukanaan muiden kirjoittamia tiedostoja.",
+      "Vain Helpovin asentaja voi asentaa taitoja, koska ne tuovat mukanaan muiden kirjoittamia tiedostoja.",
     trust: {
       builtin: "Tulee Hermeksen mukana",
       trusted: "Luotetusta lähteestä",
@@ -105,7 +105,7 @@ export const abilities: Translated = {
     empty: "Ei vielä lisäosia. Hermeksen luettelon lisäosista {{name}} saa uusia työkaluja.",
     open: "Etsi lisäosia",
     ownerOnly:
-      "Vain Novogentin asentaja voi ottaa lisäosia käyttöön tai poistaa niitä käytöstä, koska ne suorittavat omaa koodiaan palvelimella.",
+      "Vain Helpovin asentaja voi ottaa lisäosia käyttöön tai poistaa niitä käytöstä, koska ne suorittavat omaa koodiaan palvelimella.",
     changeFailed: "Lisäosaa {{plugin}} ei voitu muuttaa. Yritä uudelleen.",
     removed: "Poistettu Hermeksen luettelosta asennuksen jälkeen",
     fromGit: "Asennettu omasta osoitteestaan, ei luettelosta",
@@ -174,7 +174,7 @@ export const abilities: Translated = {
         "Asennus ei onnistunut. Hermes on voinut torjua lisäosan tarkistuksessa, tai lataus epäonnistui.",
       tooNew: "Se vaatii uudemman Hermeksen kuin tällä palvelimella on.",
       ownerOnly:
-        "Vain Novogentin asentaja voi asentaa lisäosia, koska ne suorittavat muiden kirjoittamaa koodia.",
+        "Vain Helpovin asentaja voi asentaa lisäosia, koska ne suorittavat muiden kirjoittamaa koodia.",
       tier: {
         official: "Hermeksen tekemä",
         verified: "Hermeksen tarkistama",
@@ -237,7 +237,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Teksti on yhteinen kaikille sitä käyttäville Boteille, joten vain työtilan omistaja voi muuttaa sitä. Voit silti ottaa sen käyttöön tai poistaa sen käytöstä omilla Boteillasi.",
     ownerOnly:
-      "Vain Novogentin asentaja voi ottaa tämän käyttöön muilla Boteilla, koska sen ovat kirjoittaneet muut.",
+      "Vain Helpovin asentaja voi ottaa tämän käyttöön muilla Boteilla, koska sen ovat kirjoittaneet muut.",
   },
   skill: {
     content: "Mitä siinä lukee",
@@ -274,7 +274,7 @@ export const abilities: Translated = {
     setUp: "Ota käyttöön",
     setUpInModels: "Määritä sivulla ”Mallit”",
     ownerOnly:
-      "Vain Novogentin asentaja voi ottaa tämän käyttöön, koska se asentaa ohjelman palvelimelle.",
+      "Vain Helpovin asentaja voi ottaa tämän käyttöön, koska se asentaa ohjelman palvelimelle.",
     settingUp: "{{name}} valmistelee työkalua {{tool}}. Tähän voi mennä muutama minuutti.",
     changeFailed: "Työkalua {{tool}} ei voitu muuttaa. Yritä uudelleen.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -293,9 +293,9 @@ export const abilities: Translated = {
     loadFailed: "Palveluja ei voi ladata juuri nyt.",
     none: "Tälle työkalulle ei ole valittavia palveluja.",
     onlyElsewhere:
-      "Kaikki tähän sopivat palvelut vaativat kirjautumisen, jota Novogent ei voi tehdä täällä: {{services}}.",
+      "Kaikki tähän sopivat palvelut vaativat kirjautumisen, jota Helpovi ei voi tehdä täällä: {{services}}.",
     elsewhere:
-      "Tarjolla on myös palveluja, jotka vaativat kirjautumisen, jota Novogent ei voi tehdä täällä: {{services}}.",
+      "Tarjolla on myös palveluja, jotka vaativat kirjautumisen, jota Helpovi ei voi tehdä täällä: {{services}}.",
     state: {
       ready: "Valmis käyttöön.",
       values: "Avaimet puuttuvat.",
@@ -310,7 +310,7 @@ export const abilities: Translated = {
     save: "Tallenna",
     saving: "Tallennetaan…",
     ownerOnly:
-      "Vain Novogentin asentaja voi yhdistää palvelun, koska sen avainten käyttö voi maksaa.",
+      "Vain Helpovin asentaja voi yhdistää palvelun, koska sen avainten käyttö voi maksaa.",
     refused: "Hermes ei hyväksynyt yhtä arvoista. Tarkista se ja yritä uudelleen.",
     failed: "Käyttöönotto ei onnistunut. Yritä uudelleen.",
     stillNeeds: "{{service}} tarvitsee vielä avaimet.",

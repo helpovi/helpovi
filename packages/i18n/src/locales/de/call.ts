@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} ruft nicht mehr mit der Begründung an, du hättest darum gebeten. In den Einstellungen kannst du es wieder erlauben.",
     over: "Dieser Anruf ist schon vorbei.",
-    failed: "Das ist nicht bei Novogent angekommen. Versuch es noch einmal.",
+    failed: "Das ist nicht bei Helpovi angekommen. Versuch es noch einmal.",
   },
   why: {
     question: "Ich brauche deine Antwort, um weiterzumachen.",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { maskSecrets } from "@novogent/api/schemas/bring-over";
+import { maskSecrets } from "@helpovi/api/schemas/bring-over";
 
 import {
   BRING_OVER_ASK,

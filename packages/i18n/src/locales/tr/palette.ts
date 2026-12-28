@@ -58,7 +58,7 @@ export const palette: Catalog["palette"] = {
       memory: "hafıza hatırla honcho unut",
       server: "hermes sağlık depolama disk güncelleme",
       deleted: "çöp kutusu geri al geri getir",
-      about: "novogent sürüm lisans yenilikler",
+      about: "helpovi sürüm lisans yenilikler",
     },
     home: "ana sayfa başlangıç kadro sohbetler",
     settings: "tercihler seçenekler görünüm",

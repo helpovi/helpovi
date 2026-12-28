@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { botAction } from "@novogent/db/schema/actions";
-import { connectionState, hostedAccount } from "@novogent/db/schema/waiting";
-import { createTestDatabase } from "@novogent/db/testing";
+import { botAction } from "@helpovi/db/schema/actions";
+import { connectionState, hostedAccount } from "@helpovi/db/schema/waiting";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import type { RoutineRun } from "../schemas/routines";
 import { accountCause, failedService, failureCause } from "./causes";

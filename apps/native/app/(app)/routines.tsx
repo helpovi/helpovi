@@ -1,4 +1,4 @@
-import { COMPANY_BOT_ID } from "@novogent/api/schemas/bot-id";
+import { COMPANY_BOT_ID } from "@helpovi/api/schemas/bot-id";
 import { router, useLocalSearchParams } from "expo-router";
 
 import { AllRoutines, type RoutinesSearch } from "@/components/routines/all-routines";

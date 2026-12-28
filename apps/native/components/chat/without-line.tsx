@@ -1,6 +1,6 @@
-import type { MissingPart } from "@novogent/api/schemas/missing-parts";
-import { missingGroups, type MissingGroup } from "@novogent/core";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { MissingPart } from "@helpovi/api/schemas/missing-parts";
+import { missingGroups, type MissingGroup } from "@helpovi/core";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { Unplug } from "lucide-react-native";
 import { View } from "react-native";
 

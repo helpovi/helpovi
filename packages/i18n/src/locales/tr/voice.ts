@@ -54,11 +54,11 @@ export const voice: Catalog["voice"] = {
   listenTo: "{{name}} okusun",
   problems: {
     micDenied:
-      "Novogent mikrofonu kullanamıyor. Tarayıcı ayarlarından bu siteye izin ver, sonra tekrar dene.",
+      "Helpovi mikrofonu kullanamıyor. Tarayıcı ayarlarından bu siteye izin ver, sonra tekrar dene.",
     micMissing: "Mikrofon bulunamadı. Bir mikrofon tak, sonra tekrar dene.",
     micBusy: "Mikrofonu başka bir uygulama kullanıyor. Onu kapat, sonra tekrar dene.",
     micInsecure:
-      "Tarayıcılar mikrofonu yalnız güvenli sayfalara açar. Novogent’i https ile aç, sonra tekrar dene.",
+      "Tarayıcılar mikrofonu yalnız güvenli sayfalara açar. Helpovi’yi https ile aç, sonra tekrar dene.",
     micFailed: "Mikrofon açılamadı. Tekrar dene.",
     notSetUp: "Sesle yazma henüz kurulmadı. Yazarak devam edebilirsin.",
     nothingHeard: "Hiçbir şey duyulmadı. Mikrofona biraz daha yakın konuşup tekrar dene.",
@@ -135,9 +135,9 @@ export const voice: Catalog["voice"] = {
     useKeyAll: "Tüm Bot’lar için kullan",
     checking: "Deneniyor…",
     keyPrivacy:
-      "Hermes bu anahtarı yalnızca {{name}} için kaydeder. Novogent anahtarı bir daha göstermez.",
+      "Hermes bu anahtarı yalnızca {{name}} için kaydeder. Helpovi anahtarı bir daha göstermez.",
     keyPrivacyAll:
-      "Hermes bu anahtarı tüm bilgisayarlarda her Bot için kaydeder. Novogent anahtarı bir daha göstermez.",
+      "Hermes bu anahtarı tüm bilgisayarlarda her Bot için kaydeder. Helpovi anahtarı bir daha göstermez.",
     keyRejected: "Bu anahtar çalışmadı. Kontrol edip tekrar yapıştır.",
     keyNeeded: "Önce bu ses için bir anahtar yapıştır.",
     failed: "Ses değiştirilemedi. Tekrar dene.",
@@ -146,7 +146,7 @@ export const voice: Catalog["voice"] = {
     saved: "{{name}} için ses kaydedildi · {{voice}}",
     savedAll: "Tüm Bot’lar için ses kaydedildi · {{voice}}",
     hello: "Merhaba, ben {{name}}. Sesim böyle.",
-    member: "Sesi, Novogent’i kuran kişi seçer.",
+    member: "Sesi, Helpovi’yi kuran kişi seçer.",
     loadError: "Ses ayarları okunamıyor. Hermes’in çalıştığından emin ol, sonra tekrar dene.",
   },
 };

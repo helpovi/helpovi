@@ -1,4 +1,4 @@
-import { noteQuote } from "@novogent/api/schemas/lookout";
+import { noteQuote } from "@helpovi/api/schemas/lookout";
 import {
   bySomeoneElse,
   type DraftQuote,
@@ -18,7 +18,7 @@ import {
   viewerOf,
   withQuotes,
   withStarter,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   type MarksSending,
   useMarkedSend,
@@ -43,10 +43,10 @@ import {
   useTranscript,
   useWarmPickerOptions,
   useChatReplyNotes,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import type { MenuAction } from "@novogent/ui-native/components/select";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import type { MenuAction } from "@helpovi/ui-native/components/select";
 import { useQuery } from "@tanstack/react-query";
 import { setStringAsync } from "expo-clipboard";
 import { GraduationCap, LayoutGrid, ShieldCheck, ShieldOff, Sparkles } from "lucide-react-native";

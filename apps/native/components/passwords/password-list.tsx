@@ -1,8 +1,8 @@
-import type { PasswordItem } from "@novogent/api/schemas/passwords";
-import { usePasswordDetails, usePasswordGroups } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui-native/components/button";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
+import type { PasswordItem } from "@helpovi/api/schemas/passwords";
+import { usePasswordDetails, usePasswordGroups } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
 import { CreditCard, KeyRound, MapPin, Trash2 } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";

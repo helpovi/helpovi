@@ -162,7 +162,7 @@ export const memory: Translated = {
       undated: "{{who}}: odstránenie posledného dňa",
       forgot: "{{who}}: zabudnutý poznatok",
       undid: "{{who}}: vrátená zmena",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Vrátené späť",
     },
   },
@@ -208,13 +208,13 @@ export const memory: Translated = {
     offSteps:
       "Najprv vyberte modely pre pamäť. Potom ju nastavte na tomto počítači alebo použite Honcho, ktoré vám už beží.",
     ownHoncho: "Použiť Honcho, ktoré už beží",
-    offNotAdmin: "Pamäť je vypnutá. Zapnúť ju tu môže ten, kto nainštaloval Novogent.",
+    offNotAdmin: "Pamäť je vypnutá. Zapnúť ju tu môže ten, kto nainštaloval Helpovi.",
     connect: "Zapnúť",
     address: "Adresa služby Honcho",
     addressHint: "Kde vaše Honcho odpovedá, napríklad https://honcho.example.com.",
     companyWorkspace: "Spoločný priestor v Honcho",
     companyWorkspaceHint:
-      "Priestor v Honcho, ktorý používajú všetky počítače pripojené k tomuto serveru Novogentu.",
+      "Priestor v Honcho, ktorý používajú všetky počítače pripojené k tomuto serveru Helpovi.",
     companyKey: "Kľúč spoločného priestoru",
     privateWorkspace: "Priestor tohto počítača",
     privateWorkspaceHint:
@@ -233,7 +233,7 @@ export const memory: Translated = {
       "Tieto priestory sa nedajú použiť spolu. Každá časť pamäti potrebuje vlastný priestor.",
     notReachable: "Na tejto adrese neodpovedá žiadne Honcho.",
     ownAddress:
-      "Toto je adresa Novogentu, ktorú dostáva Honcho. Zadajte adresu, na ktorej odpovedá samotné Honcho.",
+      "Toto je adresa Helpovi, ktorú dostáva Honcho. Zadajte adresu, na ktorej odpovedá samotné Honcho.",
     failed: "Nepodarilo sa zapnúť pamäť. Skúste to znova.",
     linked: {
       title: "Iné počítače",
@@ -340,7 +340,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Pamäť na tomto počítači",
-    body: "Novogent nainštaluje Honcho do Dockera na počítači, na ktorom beží, pripojí ho a zapne pamäť. Zvonka sa k ničomu z toho nedá dostať.",
+    body: "Helpovi nainštaluje Honcho do Dockera na počítači, na ktorom beží, pripojí ho a zapne pamäť. Zvonka sa k ničomu z toho nedá dostať.",
     action: "Nastaviť pamäť",
     again: "Skúsiť znova",
     needsModels: "Najprv vyššie vyberte pre pamäť model na premýšľanie a model na vyhľadávanie.",
@@ -356,28 +356,28 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Tento Novogent beží bez inštalačného priečinka, takže Honcho sám nenastaví. Nižšie môžete pripojiť Honcho, ktoré prevádzkujete.",
+        "Tento Helpovi beží bez inštalačného priečinka, takže Honcho sám nenastaví. Nižšie môžete pripojiť Honcho, ktoré prevádzkujete.",
       unsupported:
-        "Novogent vie sám nastaviť Honcho v systémoch Linux a macOS. Na tomto počítači môžete nižšie pripojiť Honcho, ktoré prevádzkujete.",
+        "Helpovi vie sám nastaviť Honcho v systémoch Linux a macOS. Na tomto počítači môžete nižšie pripojiť Honcho, ktoré prevádzkujete.",
       noDocker:
         "Pamäť beží na službe Honcho v Dockeri a na tomto počítači nie je Docker s Compose. Požiadajte hlavného Bota, aby pamäť nastavil, alebo si Docker nainštalujte a skontrolujte to znova.",
       dockerStopped: "Docker je nainštalovaný, ale nebeží. Spustite ho a skontrolujte to znova.",
       dockerDenied:
-        "Docker nepustí používateľa, pod ktorým beží Novogent. Pridajte ho do skupiny docker, reštartujte Novogent a skontrolujte to znova.",
+        "Docker nepustí používateľa, pod ktorým beží Helpovi. Pridajte ho do skupiny docker, reštartujte Helpovi a skontrolujte to znova.",
     },
     problems: {
-      notInstalled: "Tento Novogent beží bez inštalačného priečinka.",
-      unsupported: "Novogent vie sám nastaviť Honcho iba v systémoch Linux a macOS.",
+      notInstalled: "Tento Helpovi beží bez inštalačného priečinka.",
+      unsupported: "Helpovi vie sám nastaviť Honcho iba v systémoch Linux a macOS.",
       noDocker: "Na tomto počítači nie je Docker s Compose.",
       dockerStopped: "Docker nebeží. Spustite ho a skúste to znova.",
-      dockerDenied: "Docker nepustí používateľa, pod ktorým beží Novogent.",
+      dockerDenied: "Docker nepustí používateľa, pod ktorým beží Helpovi.",
       memoryOn: "Pamäť je už zapnutá.",
       noModels: "Najprv vyberte pre pamäť model na premýšľanie a model na vyhľadávanie.",
       portsBusy:
         "Porty, ktoré Honcho na tomto počítači potrebuje, používa iný program. Uvoľnite ich a skúste to znova.",
       download:
         "Honcho sa nepodarilo stiahnuť. Skontrolujte pripojenie na internet a skúste to znova.",
-      start: "Honcho sa nespustilo. Skúste to znova. Dôvod nájdete v logu Novogentu.",
+      start: "Honcho sa nespustilo. Skúste to znova. Dôvod nájdete v logu Helpovi.",
       timeout: "Honcho neodpovedalo načas. Skúste to znova.",
       connect: "Honcho beží, ale pamäť sa nepodarilo zapnúť. Skúste to znova.",
       failed: "Nastavenie sa zastavilo. Skúste to znova.",
@@ -409,7 +409,7 @@ export const memory: Translated = {
     perMillion: "{{price}} za milión tokenov",
     reads: "prečíta najviac {{tokens}} tokenov",
     sizeNote:
-      "Pamäť hľadá pomocou vektorov s veľkosťou {{dimensions}}. Novogent vybraný model najprv vyskúša a nechá si ho, iba ak odpovie v tejto veľkosti.",
+      "Pamäť hľadá pomocou vektorov s veľkosťou {{dimensions}}. Helpovi vybraný model najprv vyskúša a nechá si ho, iba ak odpovie v tejto veľkosti.",
     typeOne: "Použiť model mimo zoznamu",
     embeddingNote:
       "Vyberte ho raz a natrvalo: čo už v pamäti je, to je indexované predchádzajúcim modelom a nový to nájde horšie.",

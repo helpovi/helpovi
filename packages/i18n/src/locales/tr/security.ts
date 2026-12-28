@@ -44,7 +44,7 @@ export const security: Catalog["security"] = {
   authenticator: {
     title: "Doğrulama uygulaması",
     footer:
-      "Novogent, parolandan sonra telefonundaki uygulamanın gösterdiği kodu ister. Geçiş anahtarıyla girişte kod gerekmez.",
+      "Helpovi, parolandan sonra telefonundaki uygulamanın gösterdiği kodu ister. Geçiş anahtarıyla girişte kod gerekmez.",
     on: "Açık",
     off: "Kapalı",
     needsPassword: "Önce bir parola belirle. Geçiş anahtarıyla girişte kod gerekmez.",
@@ -63,11 +63,11 @@ export const security: Catalog["security"] = {
     download: "İndir",
     share: "Kaydet ya da paylaş",
     saved: "Kaydettim",
-    fileName: "novogent-yedek-kodlar",
-    appTitle: "Novogent’i uygulamana ekle",
+    fileName: "helpovi-yedek-kodlar",
+    appTitle: "Helpovi’yi uygulamana ekle",
     appBody: "Bunu doğrulama uygulamanla tara, sonra gösterdiği altı rakamı gir.",
     appHere:
-      "Novogent’i bu telefondaki doğrulama uygulamasına ekle, sonra gösterdiği altı rakamı gir.",
+      "Helpovi’yi bu telefondaki doğrulama uygulamasına ekle, sonra gösterdiği altı rakamı gir.",
     openApp: "Uygulamada aç",
     noApp: "Bu telefonda anahtarı alan bir uygulama yok. Anahtarı kopyalayıp elle ekle.",
     key: "Ya da bu anahtarı yaz",
@@ -84,16 +84,16 @@ export const security: Catalog["security"] = {
     scan: "Bu kodu telefonunla tara. Kod beş dakika içinde bir kez çalışır ve telefonda senin adına giriş yapar, bu yüzden kimseye gösterme.",
     done: "Telefonunda giriş yapıldı.",
     unreachable:
-      "Telefon bu Novogent’e henüz ulaşamıyor, çünkü yalnızca kendi bilgisayarında açılıyor. Sahibi bunu Ayarlar, Uzaktan erişim bölümünden değiştirebilir.",
+      "Telefon bu Helpovi’ye henüz ulaşamıyor, çünkü yalnızca kendi bilgisayarında açılıyor. Sahibi bunu Ayarlar, Uzaktan erişim bölümünden değiştirebilir.",
     failed: "Kod oluşturulamadı. Bağlantıyı kontrol edip tekrar dene.",
   },
   devices: {
-    phoneApp: "Novogent telefon uygulaması",
+    phoneApp: "Helpovi telefon uygulaması",
     title: "Cihazlar",
     footer: "Bir cihazdan çıkış yapınca oradaki giriş sona erer. O cihaz yeniden giriş yapabilir.",
     thisDevice: "Bu cihaz",
     lastActive: "Son kullanım: {{time}}",
-    desktop: "Novogent masaüstü uygulaması",
+    desktop: "Helpovi masaüstü uygulaması",
     unknown: "Bilinmeyen cihaz",
     signOut: "Çıkış yap",
     signOutOthers: "Diğer tüm cihazlardan çıkış yap",

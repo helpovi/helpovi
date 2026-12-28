@@ -51,7 +51,7 @@ export const botSettings: Translated = {
       "Gilt, sobald die Messenger neu gestartet sind. Nur manche Apps können das anzeigen.",
     interim: "Zwischendurch sagen, was gerade passiert",
     interimNote:
-      "Kurze Nachrichten, während der Bot arbeitet, noch vor der fertigen Antwort. Auch in Novogent.",
+      "Kurze Nachrichten, während der Bot arbeitet, noch vor der fertigen Antwort. Auch in Helpovi.",
     footer: "Details unter Antworten anzeigen",
     footerNote: "Eine Zeile mit dem Modell und wie voll sein Kontext ist.",
   },
@@ -103,7 +103,7 @@ export const botSettings: Translated = {
     save: "Speichern",
     openPage: "Diese Seite öffnen",
     held: {
-      action: "Diese Einstellung hat in Novogent einen eigenen Platz und wird dort geändert.",
+      action: "Diese Einstellung hat in Helpovi einen eigenen Platz und wird dort geändert.",
       secret:
         "Hier steht ein Passwort oder ein Schlüssel, deshalb wird der Wert nie angezeigt. Passwörter fügst du auf der Seite „Passwörter“ des Bots hinzu.",
       shape: "Diese Einstellung besteht aus mehreren Werten und lässt sich hier nicht ändern.",
@@ -117,12 +117,12 @@ export const botSettings: Translated = {
       container:
         "Damit könnten die Befehle des Bots den abgeschotteten Bereich verlassen, in dem sie laufen.",
       suggestions:
-        "Novogent zeigt keine Nachrichtenvorschläge an. Jeder davon würde also nur Geld kosten.",
-      apiHost: "Diesen Teil von Hermes nutzt Novogent selbst.",
+        "Helpovi zeigt keine Nachrichtenvorschläge an. Jeder davon würde also nur Geld kosten.",
+      apiHost: "Diesen Teil von Hermes nutzt Helpovi selbst.",
       remoteAccess:
         "Das würde einen weiteren Zugang zum Computer öffnen. Wer hineinkommt, legst du in den Einstellungen unter „Fernzugriff“ fest.",
       skillWords:
-        "Novogent lässt hier genug Platz, damit der Bot weiß, wann er welchen Skill nutzt.",
+        "Helpovi lässt hier genug Platz, damit der Bot weiß, wann er welchen Skill nutzt.",
     },
   },
 };

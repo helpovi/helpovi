@@ -22,7 +22,7 @@ let template: string | undefined;
  */
 function schemaTemplate(): string {
   if (template) return template;
-  const dir = mkdtempSync(join(tmpdir(), "novogent-db-template-"));
+  const dir = mkdtempSync(join(tmpdir(), "helpovi-db-template-"));
   process.once("exit", () => rmSync(dir, { recursive: true, force: true }));
   const file = join(dir, "template.db");
   const result = spawnSync(join(packageDir, "node_modules/.bin/drizzle-kit"), ["push", "--force"], {
@@ -41,8 +41,8 @@ function schemaTemplate(): string {
 /** A fresh SQLite database with the current schema in a temporary directory. */
 export function createTestDatabase(): TestDatabase {
   const source = schemaTemplate();
-  const dir = mkdtempSync(join(tmpdir(), "novogent-db-test-"));
-  const file = join(dir, "novogent.db");
+  const dir = mkdtempSync(join(tmpdir(), "helpovi-db-test-"));
+  const file = join(dir, "helpovi.db");
   copyFileSync(source, file);
   const url = `file:${file}`;
   const db = createDb({ DATABASE_URL: url });

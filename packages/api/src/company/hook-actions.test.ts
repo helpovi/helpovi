@@ -81,7 +81,7 @@ test("a static route or a foreign subscription cannot take over a routine's addr
             enabled,
             secret_set: true,
             description: owned
-              ? "Starts routine shared of default (Novogent)"
+              ? "Starts routine shared of default (Helpovi)"
               : "Another subscription",
           },
         ],

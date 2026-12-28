@@ -1,8 +1,8 @@
-import type { Database } from "@novogent/db";
-import { budgetRule } from "@novogent/db/schema/budget";
-import { auditEntry } from "@novogent/db/schema/company";
-import { orgMember } from "@novogent/db/schema/organization";
-import { MemoryUnavailable } from "@novogent/memory";
+import type { Database } from "@helpovi/db";
+import { budgetRule } from "@helpovi/db/schema/budget";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { orgMember } from "@helpovi/db/schema/organization";
+import { MemoryUnavailable } from "@helpovi/memory";
 import { asc, eq, sql } from "drizzle-orm";
 
 import { memoryOf } from "../memory/runtime";
@@ -20,8 +20,8 @@ import {
   ReportingCycle,
   writeMemberIn,
 } from "./organization";
-import { entryMoment, recordChange, type Actor } from "@novogent/db/audit";
-import { workRule } from "@novogent/db/schema/rules";
+import { entryMoment, recordChange, type Actor } from "@helpovi/db/audit";
+import { workRule } from "@helpovi/db/schema/rules";
 import { TEAM_MODEL, teamModel, teamModelValues, writeTeamModelIn } from "./team-models";
 import { pausedTeams, TEAM_PAUSE, teamPauseValues, writeTeamPauseIn } from "./team-pause";
 import { decisionDesk } from "./decisions";

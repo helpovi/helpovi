@@ -1,7 +1,7 @@
 """Which local folder belongs to a Bot and where to edit shared files.
 
 Each Bot keeps its work in `bots/<company Bot ID>/`, even when its profile changes names. The
-server writes the current profile bindings and the working folder to `novogent/workspace.json`
+server writes the current profile bindings and the working folder to `helpovi/workspace.json`
 in each Hermes root. A routine or a board task can start elsewhere, so use an absolute path.
 """
 
@@ -24,7 +24,7 @@ TEXT = """## Your files
 Save every file you make for people (reports, documents, sheets, slides, pictures, charts, exports) in your own folder, {folder}, and make it first if it is missing. Each Bot keeps its work in {bots}/<its company Bot ID>/ inside the company's working folder, {root}, so people find files by the Bot that made them.
 
 - Give one piece of work a subfolder of its own when it has several files, and name files plainly, such as q3-revenue-report.pdf.
-- Edit shared text through run_novogent_action. Use files.readText, then files.writeText with the version you read. On conflict, read again and reconcile both edits. Write only in your own Bot folder or an authorized shared file.
+- Edit shared text through run_helpovi_action. Use files.readText, then files.writeText with the version you read. On conflict, read again and reconcile both edits. Write only in your own Bot folder or an authorized shared file.
 - Scratch files nobody will read go in a temporary folder, not in the working folder."""
 
 
@@ -32,7 +32,7 @@ LOCAL_TEXT = """## Your files
 
 Keep local output in {folder}. Create it if missing. This machine's working folder is local. A file with the same name on another machine can have different contents.
 
-- Use run_novogent_action with files.list or files.search to find shared company files by relative path. Use files.readText, then files.writeText with the version you read. If the read is incomplete, do not overwrite the file. On conflict, read again and reconcile both edits.
+- Use run_helpovi_action with files.list or files.search to find shared company files by relative path. Use files.readText, then files.writeText with the version you read. If the read is incomplete, do not overwrite the file. On conflict, read again and reconcile both edits.
 - Work for people outside follows the shared file company/brand.md where the company has one. Look for it with files.readText before you start, and go on as usual when it is not there.
 - Share local output only when asked. Give the person a MEDIA: line for the intended file. Never send machine configuration, credentials or other local files."""
 
@@ -42,7 +42,7 @@ def workspace_for(hermes_root: Path, profile: str) -> tuple[str, str]:
     if not isinstance(profile, str) or not _PROFILE.fullmatch(profile):
         return "", ""
     try:
-        data = json.loads((hermes_root / "novogent" / WORKSPACE_FILE).read_text(encoding="utf-8"))
+        data = json.loads((hermes_root / "helpovi" / WORKSPACE_FILE).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return "", ""
     if not isinstance(data, dict) or not isinstance(data.get("botIds"), dict):

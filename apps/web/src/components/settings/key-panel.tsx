@@ -1,9 +1,9 @@
-import type { KeyOption } from "@novogent/api/schemas/accounts";
-import { useServiceKey } from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
+import type { KeyOption } from "@helpovi/api/schemas/accounts";
+import { useServiceKey } from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 

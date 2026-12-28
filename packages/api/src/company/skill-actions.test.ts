@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { HermesApiError, HermesHub, skillWriting } from "@novogent/hermes";
+import { HermesApiError, HermesHub, skillWriting } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { executeSkill, skillAction, skillResult, type SkillAction } from "./skill-actions";
@@ -14,7 +14,7 @@ const description = "When an invoice arrives";
 const actor = "person";
 
 async function home(t: TestContext) {
-  const root = await realpath(await mkdtemp(join(tmpdir(), "novogent-skill-actions-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "helpovi-skill-actions-")));
   const cwd = join(root, "workspace");
   const hub = new HermesHub({ cwd, install: { home: root, agentDir: root, bin: "/usr/bin/true" } });
   t.after(async () => {

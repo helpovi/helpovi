@@ -1,8 +1,8 @@
-import { useCodeStep } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { Switch } from "@novogent/ui/components/switch";
+import { useCodeStep } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { Switch } from "@helpovi/ui/components/switch";
 import { useEffect, useRef } from "react";
 
 type CodeStep = ReturnType<typeof useCodeStep>;

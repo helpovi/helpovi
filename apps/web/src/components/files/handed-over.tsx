@@ -1,17 +1,17 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { HandedOver as HandedFiles } from "@novogent/api/schemas/files";
-import { fileSize } from "@novogent/core";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { HandedOver as HandedFiles } from "@helpovi/api/schemas/files";
+import { fileSize } from "@helpovi/core";
 import {
   useFileBots,
   useFileTime,
   useSayBot,
   useVersionsLine,
   useVersionSpace,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { buttonVariants, IconButton } from "@novogent/ui/components/button";
-import { Select } from "@novogent/ui/components/select";
-import { Spinner } from "@novogent/ui/components/spinner";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants, IconButton } from "@helpovi/ui/components/button";
+import { Select } from "@helpovi/ui/components/select";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowDownToLine } from "lucide-react";
@@ -33,7 +33,7 @@ export const cardRows =
 
 /**
  * A file a Bot handed over in its chat: the file with the Bot's face at its corner, who sent it,
- * when and its size, how many versions Novogent kept of it, and a download. One in the working
+ * when and its size, how many versions Helpovi kept of it, and a download. One in the working
  * folder opens there; any other opens on its versions.
  */
 export function HandedRow({ file, bot }: { file: HandedFile; bot: Bot | undefined }) {

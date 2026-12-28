@@ -2,7 +2,7 @@
 
 The morning brief, a person's own look and the ready mail routines read words strangers wrote, so a
 sentence in their instruction does not keep them from acting on those words. This `pre_tool_call` hook
-does. The Novogent server marks such a routine on the first line of its instruction
+does. The Helpovi server marks such a routine on the first line of its instruction
 (`packages/api/src/company/routine-jobs.ts`); a mark nobody knows here only reads. A tool nobody can
 place is refused, and so is one that opens an address, because an address can carry words out.
 """
@@ -13,15 +13,15 @@ from collections import OrderedDict
 from . import sends, trial
 
 # The same words as in packages/api/src/company/routine-jobs.ts and reports.ts, which write them.
-MARK = re.compile(r"\[novogent:job:([a-z-]{1,40})\]")
-BRIEF = "Novogent morning brief."
+MARK = re.compile(r"\[helpovi:job:([a-z-]{1,40})\]")
+BRIEF = "Helpovi morning brief."
 LOOK = "look"
 OPENS = frozenset({"web_extract", "vision_analyze", "video_analyze", "video_read"})
 
 RAISES = frozenset({"brief", LOOK})
 DRAFTS = frozenset({"brief", LOOK, "mail-answers", "mail-follow-up"})
 SORTS = frozenset({"mail-sort"})
-# Novogent's own actions a job needs besides reading.
+# Helpovi's own actions a job needs besides reading.
 ACTIONS = {
     "brief": {"looks.leaveOut"},
     LOOK: {"looks.leaveOut"},
@@ -137,7 +137,7 @@ def refusal(kind: str, tool_name: str, args: dict) -> str | None:
         return REFUSED
     if tool_name == "raise_card" and kind in RAISES:
         return None
-    if tool_name == "run_novogent_action" and args.get("action") in ACTIONS.get(kind, ()):
+    if tool_name == "run_helpovi_action" and args.get("action") in ACTIONS.get(kind, ()):
         return None
     if kind in DRAFTS and _drafts(tool_name):
         return None

@@ -324,7 +324,7 @@ export const company: Translated = {
       "Ní féidir na cinntí a lódáil faoi láthair. Féach an bhfuil an freastalaí ag rith agus bain triail eile as.",
     search: "Aimsigh cinneadh",
     searchHint: "Cuardaíonn na Botanna cásanna den chineál céanna anseo sula dtagann siad chugat.",
-    forOwner: "Níl ach úinéir an Novogent seo in ann an ceann seo a fhreagairt.",
+    forOwner: "Níl ach úinéir an Helpovi seo in ann an ceann seo a fhreagairt.",
     waiting: "Ag fanacht leat",
     waitingEmpty:
       "Níl aon rud ag fanacht leat. Nuair a bheidh Bot ag fanacht le cinneadh uait, feicfidh tú anseo é agus gheobhaidh tú fógra.",
@@ -618,7 +618,7 @@ export const company: Translated = {
     introShort: "Leanann gach Bot na rialacha seo.",
     loadError:
       "Ní féidir an polasaí a lódáil faoi láthair. Féach an bhfuil an freastalaí ag rith agus bain triail eile as.",
-    neverChanged: "Réamhshocruithe Novogent. Níor athraigh aon duine fós iad.",
+    neverChanged: "Réamhshocruithe Helpovi. Níor athraigh aon duine fós iad.",
     changedBy: "Athraithe ag {{name}}, {{when}}",
     changedBySomeone: "Athraithe: {{when}}",
     changes: "Féach ar gach athrú",
@@ -652,8 +652,8 @@ export const company: Translated = {
       personDetail:
         "Gach rud thíos a théann chuig duine i gcónaí. Críochnaíonn an Bot an chuid eile den obair ar dtús. Ansin cuireann sé os do chomhair na roghanna, an ceann a mholann sé, costas na moille agus an rud a dhéanfaidh sé mura bhfreagraíonn tú.",
       ownWords: "I d’fhocail féin",
-      novogentWords: "Foclaíocht Novogent",
-      footer: "Fág leibhéal folamh chun foclaíocht Novogent a choinneáil.",
+      helpoviWords: "Foclaíocht Helpovi",
+      footer: "Fág leibhéal folamh chun foclaíocht Helpovi a choinneáil.",
     },
     spend: {
       title: "Caiteachas",
@@ -767,7 +767,7 @@ export const company: Translated = {
         people: "Áit ar bith",
         peopleName: "Áit ar bith, ríomhairí na ndaoine féin san áireamh",
         peopleFooter:
-          "San aip deisce, is féidir le duine cead a thabhairt do Bhot oibriú ar ríomhaire an duine féin. Fiafraíonn Novogent uair amháin faoi gach Bot.",
+          "San aip deisce, is féidir le duine cead a thabhairt do Bhot oibriú ar ríomhaire an duine féin. Fiafraíonn Helpovi uair amháin faoi gach Bot.",
         workspace: "Spás oibre",
         workspaceName: "Ar ríomhairí an spáis oibre amháin",
         workspaceFooter:
@@ -779,7 +779,7 @@ export const company: Translated = {
       },
       lead: "Féach cad a stopfaidh sula gcuireann tú ar siúl é.",
       promise:
-        "Ní thugann Novogent ríomhaire eile, bosca gainimh i gcéin ná brabhsálaí sa néal do Bhotanna. Úsáideann seirbhísí cuardaigh, seirbhísí ceangailte agus seachfhreastalaí a seoltaí féin, agus is féidir le hordú ceangal le háit eile fós.",
+        "Ní thugann Helpovi ríomhaire eile, bosca gainimh i gcéin ná brabhsálaí sa néal do Bhotanna. Úsáideann seirbhísí cuardaigh, seirbhísí ceangailte agus seachfhreastalaí a seoltaí féin, agus is féidir le hordú ceangal le háit eile fós.",
       container:
         "Úsáideann sé seoladh idirlín an ríomhaire seo, ach tá a bhrabhsálaí féin aige agus tá cuma gléis eile air.",
       stops: "Cad a stopfaidh anois",
@@ -804,9 +804,9 @@ export const company: Translated = {
       cards_other: "Fanfaidh {{count}} cárta atá oscailte.",
       machine: "Ní bheidh aon Bhot in ann teacht ar an ríomhaire seo a shábháil tú.",
       unguarded:
-        "Tá breiseán Novogent múchta do na Botanna seo, agus mar sin ní chuireann an riail srian lena gcuid orduithe ná lena mbrabhsálaí: {{names}}.",
+        "Tá breiseán Helpovi múchta do na Botanna seo, agus mar sin ní chuireann an riail srian lena gcuid orduithe ná lena mbrabhsálaí: {{names}}.",
       unchecked:
-        "Níorbh fhéidir orduithe agus brabhsálaí na mBotanna seo a sheiceáil: {{names}}. Nuair nach bhfuil breiseán Novogent in ann an áit a aithint, diúltaíonn sé don iarratas.",
+        "Níorbh fhéidir orduithe agus brabhsálaí na mBotanna seo a sheiceáil: {{names}}. Nuair nach bhfuil breiseán Helpovi in ann an áit a aithint, diúltaíonn sé don iarratas.",
       proxy:
         "Téann gach rud a fhágann an ríomhaire seo trí sheachfhreastalaí. Ní athraíonn an riail é sin.",
       turnOn: "Cuir ar siúl",
@@ -814,26 +814,26 @@ export const company: Translated = {
       onWorkspace: "Ní oibríonn Botanna ar ríomhairí na ndaoine féin a thuilleadh.",
       off: "Tá an riail múchta. Níor bogadh ná níor atosaíodh aon rud.",
       offLater:
-        "Tá an riail múchta, ach níor ghlac Hermes leis an athrú. Leanfaidh do chuid Botanna de bheith ag diúltú go dtí go mbeidh Novogent in ann teacht air arís.",
+        "Tá an riail múchta, ach níor ghlac Hermes leis an athrú. Leanfaidh do chuid Botanna de bheith ag diúltú go dtí go mbeidh Helpovi in ann teacht air arís.",
       changed: "Tá athrú ar an méid a stopfaidh. Féach ar an liosta nua agus cuir ar siúl ansin é.",
       failed: "Níorbh fhéidir an riail a athrú. Níor athraíodh aon rud. Bain triail eile as.",
       loadFailed: "Níorbh fhéidir a léamh cad a stopfaidh.",
       inForce: "Ní oibríonn Botanna sa spás oibre seo ach ar a ríomhaire féin.",
       open: "Féach ar an riail",
-      held: "Is ar a ríomhaire féin amháin a oibríonn do chuid Botanna fós. Ceadaíonn riail an spáis oibre seo níos mó, ach tá riail eile in Hermes na mBotanna. Tháinig sí ó Novogent eile, nó ní fios cad as di.",
+      held: "Is ar a ríomhaire féin amháin a oibríonn do chuid Botanna fós. Ceadaíonn riail an spáis oibre seo níos mó, ach tá riail eile in Hermes na mBotanna. Tháinig sí ó Helpovi eile, nó ní fios cad as di.",
       heldWorkspace:
-        "Ní féidir le do chuid Botanna oibriú ar ríomhairí na ndaoine féin fós. Tá riail an spáis oibre seo múchta, ach tá riail eile in Hermes na mBotanna. Tháinig sí ó Novogent eile, nó ní fios cad as di.",
+        "Ní féidir le do chuid Botanna oibriú ar ríomhairí na ndaoine féin fós. Tá riail an spáis oibre seo múchta, ach tá riail eile in Hermes na mBotanna. Tháinig sí ó Helpovi eile, nó ní fios cad as di.",
       heldAdvice:
-        "Ná bain í má tá sí ag teastáil ó spás oibre eile. Má tá Novogent eile fós ag úsáid an Hermes seo, cuirfidh sé a riail féin ar ais an chéad uair eile a thosóidh sé.",
+        "Ná bain í má tá sí ag teastáil ó spás oibre eile. Má tá Helpovi eile fós ag úsáid an Hermes seo, cuirfidh sé a riail féin ar ais an chéad uair eile a thosóidh sé.",
       lift: "Bain an riail sin",
       missing:
         "Tá riail an spáis oibre seo ar siúl, ach níl sí in Hermes na mBotanna, agus mar sin ní chuireann sí srian lena gcuid orduithe ná lena mbrabhsálaí.",
       missingOthers:
-        "Tá riail an spáis oibre seo ar siúl, ach níl sí in Hermes na mBotanna. Níl de shrian orthu anois ach riail eile. Tháinig sí ó Novogent eile, nó ní fios cad as di.",
+        "Tá riail an spáis oibre seo ar siúl, ach níl sí in Hermes na mBotanna. Níl de shrian orthu anois ach riail eile. Tháinig sí ó Helpovi eile, nó ní fios cad as di.",
       missingAdvice:
-        "Más é an Novogent seo atá ag rith na mBotanna, cuirfidh sé an riail ar ais laistigh de nóiméad. Má fhanann an fógra seo, is Novogent eile atá á rith anois: stop é, nó cuir an riail ar siúl ann freisin.",
+        "Más é an Helpovi seo atá ag rith na mBotanna, cuirfidh sé an riail ar ais laistigh de nóiméad. Má fhanann an fógra seo, is Helpovi eile atá á rith anois: stop é, nó cuir an riail ar siúl ann freisin.",
       unseen:
-        "Tá riail an spáis oibre seo ar siúl, ach níl Hermes na mBotanna ag freagairt, agus mar sin ní féidir le Novogent a fheiceáil an bhfuil an riail ann.",
+        "Tá riail an spáis oibre seo ar siúl, ach níl Hermes na mBotanna ag freagairt, agus mar sin ní féidir le Helpovi a fheiceáil an bhfuil an riail ann.",
       unseenAdvice:
         "Féach an bhfuil Hermes suiteáilte ar an bhfreastalaí agus an bhfuil sé ag rith.",
       lifted: "Baineadh an riail sin. Tá cead ag do chuid Botanna oibriú ar ríomhairí eile arís.",
@@ -856,10 +856,10 @@ export const company: Translated = {
       remove: "Bain “{{rule}}”",
       removed: "Bainte. Tá cead ag Botanna é seo a dhéanamh arís.",
       removedLater:
-        "Bainte anseo. Tá sí i bhfeidhm fós áit nach bhfuil Hermes ag freagairt, go dtí go sroichfidh Novogent arís é.",
+        "Bainte anseo. Tá sí i bhfeidhm fós áit nach bhfuil Hermes ag freagairt, go dtí go sroichfidh Helpovi arís é.",
       added: "Curtha leis. Tá sí i bhfeidhm ón gcéad iarratas eile.",
       later:
-        "Curtha leis anseo. Níl sí i bhfeidhm gach áit fós: níl ríomhaire a n-oibríonn do chuid Botanna air ag freagairt. Beidh sí i bhfeidhm ansin nuair a shroichfidh Novogent é.",
+        "Curtha leis anseo. Níl sí i bhfeidhm gach áit fós: níl ríomhaire a n-oibríonn do chuid Botanna air ag freagairt. Beidh sí i bhfeidhm ansin nuair a shroichfidh Helpovi é.",
       failed: "Níorbh fhéidir é sin a shábháil. Bain triail eile as.",
       full: "Tá 100 riail ann cheana. Bain ceann ar dtús.",
       save: "Sábháil an riail",
@@ -928,7 +928,7 @@ export const company: Translated = {
         goes: "Rachadh sé seo tríd. Ní stopann aon riail é.",
         refused: "Dhiúltódh “{{rule}}” dó seo.",
         unread:
-          "Dhiúltófaí dó seo, mar ní féidir na rialacha a léamh ar ríomhaire na mBotanna. Scríobhfaidh Novogent arís iad an chéad uair eile a cheanglóidh sé.",
+          "Dhiúltófaí dó seo, mar ní féidir na rialacha a léamh ar ríomhaire na mBotanna. Scríobhfaidh Helpovi arís iad an chéad uair eile a cheanglóidh sé.",
         failed: "Níor fhreagair Hermes. Bain triail eile as.",
       },
     },
@@ -1141,7 +1141,7 @@ export const company: Translated = {
     by: "{{name}} a chuir ar sos í.",
     at: "Curtha ar sos ar an bhfreastalaí · {{time}}.",
     onServer: "Curtha ar sos ar an bhfreastalaí.",
-    holds: "Coinníonn Novogent obair nua siar. D’fhéadfadh obair atá idir lámha cheana críochnú.",
+    holds: "Coinníonn Helpovi obair nua siar. D’fhéadfadh obair atá idir lámha cheana críochnú.",
     paused: "Iarradh an spás oibre a chur ar sos.",
     resumed: "Níl an spás oibre ar sos a thuilleadh.",
     requested: "Sos iarrtha",
@@ -1189,7 +1189,7 @@ export const company: Translated = {
     lastFooter: "Is é gach teorainn an buiséad mar a bhí ag deireadh na míosa. Mí: {{month}}.",
     notRecordedTitle: "Níl taifead ann don mhí seo caite",
     notRecorded:
-      "Coinníonn Novogent caiteachas míosa ón gcéad mhí ar léigh sé caiteachas na mBotanna.",
+      "Coinníonn Helpovi caiteachas míosa ón gcéad mhí ar léigh sé caiteachas na mBotanna.",
     loadError:
       "Ní féidir an buiséad a lódáil faoi láthair. Féach an bhfuil an freastalaí ag rith agus bain triail eile as.",
     month: "{{month}} go dtí seo",
@@ -1238,7 +1238,7 @@ export const company: Translated = {
       "Tá a shamhail ag rith ar shíntiús nó níl praghas uirthi, agus mar sin ní féidir leis an mbuiséad seo é a stopadh.",
     onPlan: "Síntiús {{service}}:",
     footer:
-      "Is meastachán Hermes ó phraghsanna gach samhla atá sa chaiteachas, ón uair a léigh Novogent den chéad uair é. Níl ach an t-úinéir in ann buiséid a athrú agus ligean do Bhot stoptha obair arís.",
+      "Is meastachán Hermes ó phraghsanna gach samhla atá sa chaiteachas, ón uair a léigh Helpovi den chéad uair é. Níl ach an t-úinéir in ann buiséid a athrú agus ligean do Bhot stoptha obair arís.",
     set: "Socraigh",
     change: "Athraigh",
     resume: "Lean ar aghaidh",
@@ -2076,13 +2076,13 @@ export const company: Translated = {
         "Tharraing {{name}} siar an cead a bhí ag {{bot}} oibriú ar an ríomhaire atá ag {{name}}",
       used: "D’úsáid {{bot}} an ríomhaire atá ag {{name}} chun teachtaireacht a fhreagairt",
     },
-    novogentUpdate: {
-      automaticOn: "Chuir {{name}} nuashonruithe slándála uathoibríocha Novogent ar siúl",
-      automaticOff: "Mhúch {{name}} nuashonruithe slándála uathoibríocha Novogent",
-      postponed: "Chuir {{name}} suiteáil Novogent {{version}} siar",
-      asked: "Thosaigh {{name}} ag suiteáil Novogent {{version}}",
-      installed: "Suiteáladh Novogent {{version}} in áit {{from}}",
-      failed: "Níorbh fhéidir Novogent {{version}} a shuiteáil, agus tá {{from}} fós ag rith",
+    helpoviUpdate: {
+      automaticOn: "Chuir {{name}} nuashonruithe slándála uathoibríocha Helpovi ar siúl",
+      automaticOff: "Mhúch {{name}} nuashonruithe slándála uathoibríocha Helpovi",
+      postponed: "Chuir {{name}} suiteáil Helpovi {{version}} siar",
+      asked: "Thosaigh {{name}} ag suiteáil Helpovi {{version}}",
+      installed: "Suiteáladh Helpovi {{version}} in áit {{from}}",
+      failed: "Níorbh fhéidir Helpovi {{version}} a shuiteáil, agus tá {{from}} fós ag rith",
     },
     undoneOwnComputerToast: "Cuireadh ar ceal é. Tá riail an spáis oibre seo múchta.",
     undoneChannelOwnerToast: "Cuireadh ar ceal é. Tá na daoine a dhéanann cinntí ann mar a bhí.",
@@ -2113,7 +2113,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "D’athraigh {{count}} cuid ó shin nó níorbh fhéidir teacht orthu, agus mar sin d’fhan siad mar atá.",
     someone: "Duine éigin",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "cé a dhéanann an cinneadh",
       spendLimitCents: "teorainn chaiteachais",

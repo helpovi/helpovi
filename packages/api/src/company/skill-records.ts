@@ -1,5 +1,5 @@
-import type { auditEntry } from "@novogent/db/schema/company";
-import type { skillWriting } from "@novogent/hermes";
+import type { auditEntry } from "@helpovi/db/schema/company";
+import type { skillWriting } from "@helpovi/hermes";
 import { z } from "zod";
 
 /** The audit subject of a change to a skill. */

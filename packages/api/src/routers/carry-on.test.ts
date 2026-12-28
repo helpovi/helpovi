@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { carryOn } from "@novogent/db/schema/carry-on";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { carryOn } from "@helpovi/db/schema/carry-on";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { testGrant, testPerson } from "../access/access.fixtures";

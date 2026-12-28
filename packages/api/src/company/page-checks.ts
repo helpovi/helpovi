@@ -1,4 +1,4 @@
-import type { Database } from "@novogent/db";
+import type { Database } from "@helpovi/db";
 
 import type { DrawnPage, PageFindings, PageProblem } from "../schemas/pages";
 

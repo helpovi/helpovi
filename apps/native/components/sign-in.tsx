@@ -1,9 +1,9 @@
-import { type errorKey, useCodeStep } from "@novogent/core/queries";
-import { hostOf } from "@novogent/core/server-address";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Text } from "@novogent/ui-native/components/text";
+import { type errorKey, useCodeStep } from "@helpovi/core/queries";
+import { hostOf } from "@helpovi/core/server-address";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Text } from "@helpovi/ui-native/components/text";
 import { KeyRound } from "lucide-react-native";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { TextInput } from "react-native";

@@ -224,7 +224,7 @@ export const company: Translated = {
     loadError: "Ìpinnu kò ṣí báyìí. Rí i dájú pé sáfà ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
     search: "Wá ìpinnu",
     searchHint: "Àwọn Bot máa ń wá ọ̀rọ̀ tó jọra níbí kí wọ́n tó gbé èyíkéyìí wá bá ọ.",
-    forOwner: "Olùdarí Novogent yìí nìkan ló lè dáhùn èyí.",
+    forOwner: "Olùdarí Helpovi yìí nìkan ló lè dáhùn èyí.",
     waiting: "Ń dúró dè ọ́",
     waitingEmpty:
       "Kò sí ohun tó ń dúró dè ọ́. Tí Bot kan bá nílò ìpinnu rẹ, ó máa hàn níbí, wàá sì gba ìfitónilétí.",
@@ -497,7 +497,7 @@ export const company: Translated = {
     intro: "Òfin yìí ni gbogbo Bot fi ń ṣiṣẹ́. Àyípadà máa ń dé ọ̀dọ̀ Bot láti àtẹ̀jíṣẹ́ rẹ̀ tó kàn.",
     introShort: "Òfin yìí ni gbogbo Bot fi ń ṣiṣẹ́.",
     loadError: "Ìlànà ìṣàkóso kò ṣí báyìí. Rí i dájú pé sáfà ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
-    neverChanged: "Àtilẹ̀wá Novogent ni wọ́n. Kò tíì sí ẹni tó yí wọn padà.",
+    neverChanged: "Àtilẹ̀wá Helpovi ni wọ́n. Kò tíì sí ẹni tó yí wọn padà.",
     changedBy: "{{name}} yí i padà, {{when}}",
     changedBySomeone: "Ó yí padà {{when}}",
     changes: "Wo gbogbo àyípadà",
@@ -526,8 +526,8 @@ export const company: Translated = {
       personDetail:
         "Gbogbo ohun tó gbọ́dọ̀ dé ọ̀dọ̀ èèyàn, bó ṣe wà nísàlẹ̀. Bot máa kọ́kọ́ parí ìyókù iṣẹ́ náà. Lẹ́yìn náà, á gbé àwọn àṣàyàn wá bá ọ, pẹ̀lú àbá rẹ̀, ohun tí ìdúró máa fà àti ohun tó máa ṣe tí o kò bá dáhùn.",
       ownWords: "Ọ̀rọ̀ tìrẹ",
-      novogentWords: "Ọ̀rọ̀ Novogent",
-      footer: "Fi ìpele kan sílẹ̀ lófìfo tí o bá fẹ́ máa lo ọ̀rọ̀ Novogent.",
+      helpoviWords: "Ọ̀rọ̀ Helpovi",
+      footer: "Fi ìpele kan sílẹ̀ lófìfo tí o bá fẹ́ máa lo ọ̀rọ̀ Helpovi.",
     },
     spend: {
       title: "Ìnáwó",
@@ -631,7 +631,7 @@ export const company: Translated = {
         people: "Níbikíbi",
         peopleName: "Níbikíbi, títí kan orí kọ̀ǹpútà àdáni èèyàn",
         peopleFooter:
-          "Nínú áàpù kọ̀ǹpútà, ẹnì kọ̀ọ̀kan lè gba Bot láàyè láti máa ṣiṣẹ́ lórí kọ̀ǹpútà àdáni rẹ̀. Ẹ̀ẹ̀kan péré ni Novogent máa béèrè lọ́wọ́ ẹni náà fún Bot kọ̀ọ̀kan.",
+          "Nínú áàpù kọ̀ǹpútà, ẹnì kọ̀ọ̀kan lè gba Bot láàyè láti máa ṣiṣẹ́ lórí kọ̀ǹpútà àdáni rẹ̀. Ẹ̀ẹ̀kan péré ni Helpovi máa béèrè lọ́wọ́ ẹni náà fún Bot kọ̀ọ̀kan.",
         workspace: "Ibi iṣẹ́",
         workspaceName: "Orí kọ̀ǹpútà ibi iṣẹ́ nìkan",
         workspaceFooter:
@@ -643,7 +643,7 @@ export const company: Translated = {
       },
       lead: "Wo ohun tó máa dúró kí o tó tan án.",
       promise:
-        "Novogent kò ní fún Bot ní kọ̀ǹpútà mìíràn, sandbox òkèèrè tàbí aṣàwákiri orí sáfà ẹlòmíràn. Olùpèsè àwárí, àwọn olùpèsè tó so pọ̀ àti proxy ń lo àdírẹ́sì tiwọn, àṣẹ kan sì ṣì lè kàn sí ibòmíràn.",
+        "Helpovi kò ní fún Bot ní kọ̀ǹpútà mìíràn, sandbox òkèèrè tàbí aṣàwákiri orí sáfà ẹlòmíràn. Olùpèsè àwárí, àwọn olùpèsè tó so pọ̀ àti proxy ń lo àdírẹ́sì tiwọn, àṣẹ kan sì ṣì lè kàn sí ibòmíràn.",
       container:
         "Ó ń lo àdírẹ́sì ayélujára kọ̀ǹpútà yìí, àmọ́ ó ní aṣàwákiri tirẹ̀, ó sì dà bí ẹ̀rọ mìíràn.",
       stops: "Ohun tó máa dúró báyìí",
@@ -659,35 +659,35 @@ export const company: Translated = {
       cards_other: "Káàdì {{count}} tí kò tíì parí máa dúró ná.",
       machine: "Kò sí Bot tó máa lè kàn sí kọ̀ǹpútà yìí tó wà ní ìpamọ́.",
       unguarded:
-        "Plugin Novogent wà ní pípa fún {{names}}, nítorí náà òfin yìí kò lè dá àṣẹ àti aṣàwákiri wọn dúró.",
+        "Plugin Helpovi wà ní pípa fún {{names}}, nítorí náà òfin yìí kò lè dá àṣẹ àti aṣàwákiri wọn dúró.",
       unchecked:
-        "Àṣẹ àti aṣàwákiri {{names}} kò ṣeé yẹ̀ wò. Níbi tí plugin Novogent kò bá ti mọ ibi tí wọ́n ti ń ṣiṣẹ́, kò ní gbà wọ́n láàyè.",
+        "Àṣẹ àti aṣàwákiri {{names}} kò ṣeé yẹ̀ wò. Níbi tí plugin Helpovi kò bá ti mọ ibi tí wọ́n ti ń ṣiṣẹ́, kò ní gbà wọ́n láàyè.",
       proxy: "Ohun tó ń jáde láti orí kọ̀ǹpútà yìí ń gba inú proxy kọjá. Òfin yìí kò yí ìyẹn padà.",
       turnOn: "Tan án",
       on: "Orí kọ̀ǹpútà tiwọn nìkan ni àwọn Bot ti ń ṣiṣẹ́ báyìí.",
       onWorkspace: "Àwọn Bot kì í ṣiṣẹ́ lórí kọ̀ǹpútà àdáni èèyàn mọ́.",
       off: "Òfin náà ti wà ní pípa. Kò sí ohun tó kúrò níbi tó wà tàbí tó tún bẹ̀rẹ̀.",
       offLater:
-        "Òfin náà ti wà ní pípa, àmọ́ àyípadà náà kò tíì dé ọ̀dọ̀ Hermes. Àwọn Bot rẹ kò ní gba irú iṣẹ́ bẹ́ẹ̀ títí Novogent á fi tún kàn sí i.",
+        "Òfin náà ti wà ní pípa, àmọ́ àyípadà náà kò tíì dé ọ̀dọ̀ Hermes. Àwọn Bot rẹ kò ní gba irú iṣẹ́ bẹ́ẹ̀ títí Helpovi á fi tún kàn sí i.",
       changed: "Ohun tó máa dúró ti yí padà. Wo àtòjọ tuntun, kí o sì tan án.",
       failed: "Òfin náà kò yí padà, kò sì sí ohun mìíràn tó yí padà. Tún gbìyànjú.",
       loadFailed: "Ohun tó máa dúró kò ṣeé kà.",
       inForce: "Ní ibi iṣẹ́ yìí, orí kọ̀ǹpútà tiwọn nìkan ni Bot ti ń ṣiṣẹ́.",
       open: "Wo òfin náà",
-      held: "Orí kọ̀ǹpútà tiwọn nìkan ni àwọn Bot rẹ ṣì ti ń ṣiṣẹ́. Òfin ibi iṣẹ́ yìí gbà wọ́n láàyè ju bẹ́ẹ̀ lọ, àmọ́ Hermes wọn ṣì ní òfin kan tó wá láti Novogent mìíràn, tàbí tí a kò mọ ibi tó ti wá.",
+      held: "Orí kọ̀ǹpútà tiwọn nìkan ni àwọn Bot rẹ ṣì ti ń ṣiṣẹ́. Òfin ibi iṣẹ́ yìí gbà wọ́n láàyè ju bẹ́ẹ̀ lọ, àmọ́ Hermes wọn ṣì ní òfin kan tó wá láti Helpovi mìíràn, tàbí tí a kò mọ ibi tó ti wá.",
       heldWorkspace:
-        "Àwọn Bot rẹ kò tíì lè ṣiṣẹ́ lórí kọ̀ǹpútà àdáni èèyàn. Òfin ibi iṣẹ́ yìí wà ní pípa, àmọ́ Hermes wọn ṣì ní òfin kan tó wá láti Novogent mìíràn, tàbí tí a kò mọ ibi tó ti wá.",
+        "Àwọn Bot rẹ kò tíì lè ṣiṣẹ́ lórí kọ̀ǹpútà àdáni èèyàn. Òfin ibi iṣẹ́ yìí wà ní pípa, àmọ́ Hermes wọn ṣì ní òfin kan tó wá láti Helpovi mìíràn, tàbí tí a kò mọ ibi tó ti wá.",
       heldAdvice:
-        "Má yọ ọ́ kúrò àfi tí kò bá sí ibi iṣẹ́ mìíràn tó nílò rẹ̀. Tí Novogent mìíràn bá ṣì ń lo Hermes yìí, ó máa tún fi òfin tirẹ̀ síbẹ̀ nígbà tó bá tún bẹ̀rẹ̀.",
+        "Má yọ ọ́ kúrò àfi tí kò bá sí ibi iṣẹ́ mìíràn tó nílò rẹ̀. Tí Helpovi mìíràn bá ṣì ń lo Hermes yìí, ó máa tún fi òfin tirẹ̀ síbẹ̀ nígbà tó bá tún bẹ̀rẹ̀.",
       lift: "Yọ òfin yẹn kúrò",
       missing:
         "Òfin ibi iṣẹ́ yìí wà ní títàn, àmọ́ kò sí nínú Hermes àwọn Bot rẹ, nítorí náà kò lè dá àṣẹ àti aṣàwákiri wọn dúró.",
       missingOthers:
-        "Òfin ibi iṣẹ́ yìí wà ní títàn, àmọ́ kò sí nínú Hermes àwọn Bot rẹ. Òfin tó wá láti Novogent mìíràn, tàbí tí a kò mọ ibi tó ti wá, nìkan ló ń ká wọn lọ́wọ́ kò báyìí.",
+        "Òfin ibi iṣẹ́ yìí wà ní títàn, àmọ́ kò sí nínú Hermes àwọn Bot rẹ. Òfin tó wá láti Helpovi mìíràn, tàbí tí a kò mọ ibi tó ti wá, nìkan ló ń ká wọn lọ́wọ́ kò báyìí.",
       missingAdvice:
-        "Tó bá jẹ́ Novogent yìí ló ń mú àwọn Bot yìí ṣiṣẹ́, ó máa tún fi òfin náà síbẹ̀ láàárín ìṣẹ́jú kan. Tí ìkìlọ̀ yìí kò bá kúrò, Novogent mìíràn ló ń mú wọn ṣiṣẹ́ báyìí: dá a dúró, tàbí kí o tan òfin náà níbẹ̀ pẹ̀lú.",
+        "Tó bá jẹ́ Helpovi yìí ló ń mú àwọn Bot yìí ṣiṣẹ́, ó máa tún fi òfin náà síbẹ̀ láàárín ìṣẹ́jú kan. Tí ìkìlọ̀ yìí kò bá kúrò, Helpovi mìíràn ló ń mú wọn ṣiṣẹ́ báyìí: dá a dúró, tàbí kí o tan òfin náà níbẹ̀ pẹ̀lú.",
       unseen:
-        "Òfin ibi iṣẹ́ yìí wà ní títàn, àmọ́ Novogent kò lè kàn sí Hermes àwọn Bot rẹ láti mọ̀ bóyá òfin náà wà níbẹ̀.",
+        "Òfin ibi iṣẹ́ yìí wà ní títàn, àmọ́ Helpovi kò lè kàn sí Hermes àwọn Bot rẹ láti mọ̀ bóyá òfin náà wà níbẹ̀.",
       unseenAdvice: "Rí i dájú pé Hermes ti wà lórí sáfà, ó sì ń ṣiṣẹ́.",
       lifted: "Òfin yẹn ti kúrò. Àwọn Bot rẹ tún lè máa ṣiṣẹ́ lórí kọ̀ǹpútà mìíràn.",
     },
@@ -709,10 +709,10 @@ export const company: Translated = {
       remove: "Yọ “{{rule}}” kúrò",
       removed: "Ó ti kúrò. Àwọn Bot tún lè ṣe èyí.",
       removedLater:
-        "Ó ti kúrò níbí. Ó ṣì ń ṣiṣẹ́ níbi tí Hermes kò ti ṣeé kàn sí, títí Novogent á fi tún kàn sí i.",
+        "Ó ti kúrò níbí. Ó ṣì ń ṣiṣẹ́ níbi tí Hermes kò ti ṣeé kàn sí, títí Helpovi á fi tún kàn sí i.",
       added: "Ó ti wọlé. Ó máa ṣiṣẹ́ láti ìgbà tí Bot bá tún pe irinṣẹ́.",
       later:
-        "Ó ti wọlé níbí. Kò tíì ṣiṣẹ́ níbi gbogbo: kọ̀ǹpútà kan tí àwọn Bot rẹ ti ń ṣiṣẹ́ kò ṣeé kàn sí. Ó máa ṣiṣẹ́ níbẹ̀ tí Novogent bá ti kàn sí i.",
+        "Ó ti wọlé níbí. Kò tíì ṣiṣẹ́ níbi gbogbo: kọ̀ǹpútà kan tí àwọn Bot rẹ ti ń ṣiṣẹ́ kò ṣeé kàn sí. Ó máa ṣiṣẹ́ níbẹ̀ tí Helpovi bá ti kàn sí i.",
       failed: "Kò ṣeé fi pamọ́. Tún gbìyànjú.",
       full: "Òfin 100 ti wà tẹ́lẹ̀. Kọ́kọ́ yọ ọ̀kan kúrò.",
       save: "Fi òfin náà pamọ́",
@@ -780,7 +780,7 @@ export const company: Translated = {
         goes: "Èyí máa kọjá. Kò sí òfin tó dá a dúró.",
         refused: "“{{rule}}” máa dá èyí dúró.",
         unread:
-          "Èyí kò ní kọjá, nítorí àwọn òfin náà kò ṣeé kà lórí kọ̀ǹpútà àwọn Bot. Novogent máa tún wọn kọ nígbà tó bá tún so pọ̀.",
+          "Èyí kò ní kọjá, nítorí àwọn òfin náà kò ṣeé kà lórí kọ̀ǹpútà àwọn Bot. Helpovi máa tún wọn kọ nígbà tó bá tún so pọ̀.",
         failed: "Hermes kò dáhùn. Tún gbìyànjú.",
       },
     },
@@ -937,7 +937,7 @@ export const company: Translated = {
     by: "{{name}} ló dá a dúró.",
     at: "Láti orí sáfà ló ti dúró · {{time}}.",
     onServer: "Láti orí sáfà ló ti dúró.",
-    holds: "Novogent kò gba iṣẹ́ tuntun. Iṣẹ́ tó ti ń lọ lè parí.",
+    holds: "Helpovi kò gba iṣẹ́ tuntun. Iṣẹ́ tó ti ń lọ lè parí.",
     paused: "Àṣẹ láti dá ibi iṣẹ́ dúró ná ti lọ.",
     resumed: "Ibi iṣẹ́ ti ń tẹ̀síwájú.",
     requested: "Àṣẹ ìdádúró ti lọ",
@@ -976,7 +976,7 @@ export const company: Translated = {
     stoppedCount_other: "Bot {{count}} dúró nítorí pé ìṣúná tán",
     lastFooter: "Ààlà kọ̀ọ̀kan ni ìṣúná bó ṣe wà nígbà tí {{month}} parí.",
     notRecordedTitle: "Kò sí àkọsílẹ̀ oṣù tó kọjá",
-    notRecorded: "Novogent ń tọ́jú ìnáwó oṣù kọ̀ọ̀kan láti oṣù tó kọ́kọ́ ka ìnáwó àwọn Bot.",
+    notRecorded: "Helpovi ń tọ́jú ìnáwó oṣù kọ̀ọ̀kan láti oṣù tó kọ́kọ́ ka ìnáwó àwọn Bot.",
     loadError: "Ìṣúná kò ṣí báyìí. Rí i dájú pé sáfà ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
     month: "{{month}}, títí di báyìí",
     companyMonth: "Ìṣúná ibi iṣẹ́ · {{month}}",
@@ -1015,7 +1015,7 @@ export const company: Translated = {
       "Módẹ́lì rẹ̀ ń lo ìṣàlábàápín tàbí kò ní iye owó, nítorí náà ìṣúná yìí kò lè dá a dúró.",
     onPlan: "Ètò ìsanwó {{service}}:",
     footer:
-      "Ìnáwó yìí jẹ́ ìṣirò Hermes láti inú iye owó módẹ́lì kọ̀ọ̀kan, láti ìgbà tí Novogent ti kọ́kọ́ kà á. Olùdarí nìkan ló lè yí ìṣúná padà, òun náà ló sì lè jẹ́ kí Bot tó dúró tẹ̀síwájú.",
+      "Ìnáwó yìí jẹ́ ìṣirò Hermes láti inú iye owó módẹ́lì kọ̀ọ̀kan, láti ìgbà tí Helpovi ti kọ́kọ́ kà á. Olùdarí nìkan ló lè yí ìṣúná padà, òun náà ló sì lè jẹ́ kí Bot tó dúró tẹ̀síwájú.",
     set: "Yàn án",
     change: "Yí i padà",
     resume: "Tẹ̀síwájú",
@@ -1720,13 +1720,13 @@ export const company: Translated = {
       turnedOff: "{{name}} kò jẹ́ kí {{bot}} máa ṣiṣẹ́ lórí kọ̀ǹpútà àdáni rẹ̀ mọ́",
       used: "{{bot}} lo kọ̀ǹpútà {{name}} fún àtẹ̀jíṣẹ́ kan",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} ní kí ìmúdójúìwọ̀n ààbò Novogent máa wọ ẹ̀rọ fúnra rẹ̀",
-      automaticOff: "{{name}} kò jẹ́ kí ìmúdójúìwọ̀n ààbò Novogent máa wọ ẹ̀rọ fúnra rẹ̀ mọ́",
-      postponed: "{{name}} sún Novogent {{version}} síwájú",
-      asked: "{{name}} bẹ̀rẹ̀ sí í fi Novogent {{version}} sórí ẹ̀rọ",
-      installed: "Novogent {{version}} ti rọ́pò {{from}}",
-      failed: "Novogent {{version}} kò wọ ẹ̀rọ, {{from}} ṣì ń ṣiṣẹ́",
+    helpoviUpdate: {
+      automaticOn: "{{name}} ní kí ìmúdójúìwọ̀n ààbò Helpovi máa wọ ẹ̀rọ fúnra rẹ̀",
+      automaticOff: "{{name}} kò jẹ́ kí ìmúdójúìwọ̀n ààbò Helpovi máa wọ ẹ̀rọ fúnra rẹ̀ mọ́",
+      postponed: "{{name}} sún Helpovi {{version}} síwájú",
+      asked: "{{name}} bẹ̀rẹ̀ sí í fi Helpovi {{version}} sórí ẹ̀rọ",
+      installed: "Helpovi {{version}} ti rọ́pò {{from}}",
+      failed: "Helpovi {{version}} kò wọ ẹ̀rọ, {{from}} ṣì ń ṣiṣẹ́",
     },
     undoneOwnComputerToast: "Ó ti padà. Òfin ibi iṣẹ́ yìí wà ní pípa.",
     undoneChannelOwnerToast: "Ó ti padà. Àwọn tó ń pinnu níbẹ̀ ti wà bí wọ́n ṣe wà tẹ́lẹ̀.",
@@ -1739,7 +1739,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "Apá {{count}} ti yí padà lẹ́yìn ìgbà náà tàbí kò ṣeé kàn sí, nítorí náà ó wà bó ṣe wà.",
     someone: "Ẹnì kan",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "ẹni tó ń ṣe ìpinnu",
       spendLimitCents: "ààlà ìnáwó",

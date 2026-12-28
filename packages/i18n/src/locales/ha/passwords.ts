@@ -105,7 +105,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Mabuɗai",
-    note: "A nan ake ajiye mabuɗan da haɗe-haɗe da sabis suka ba {{name}}, tare da waɗanda kuka ƙara don umarnansa. Novogent ba ya taɓa nuna abin da ke cikin mabuɗi.",
+    note: "A nan ake ajiye mabuɗan da haɗe-haɗe da sabis suka ba {{name}}, tare da waɗanda kuka ƙara don umarnansa. Helpovi ba ya taɓa nuna abin da ke cikin mabuɗi.",
     empty:
       "Babu mabuɗai tukuna. Idan Bot {{name}} ya ƙara haɗin da ke buƙatar mabuɗi, mabuɗin zai bayyana a nan. Kuna iya ƙara mabuɗi da kanku don wani script ko umarni.",
     add: "Ƙara mabuɗi",

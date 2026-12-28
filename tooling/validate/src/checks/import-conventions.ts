@@ -18,7 +18,7 @@ import { isRecord, readJson } from "../workspace";
  * Check: Import conventions
  *
  *   1. A relative import never reaches into another workspace package: a package is imported by
- *      its `@novogent/*` name through its exports map, so the dependency is declared in the
+ *      its `@helpovi/*` name through its exports map, so the dependency is declared in the
  *      manifest, resolved the same way by every bundler and visible to `pnpm deadcode` and
  *      `pnpm ctx consumers`.
  *   2. Only tooling reaches into an app. An app has no package name to import, and its code is
@@ -39,7 +39,7 @@ const packageNameOf = (repoRoot: string, unitDir: string): string | null => {
     const name = isRecord(manifest) ? manifest.name : undefined;
     packageNameCache.set(
       path,
-      typeof name === "string" && name.startsWith("@novogent/") ? name : null,
+      typeof name === "string" && name.startsWith("@helpovi/") ? name : null,
     );
   }
   return packageNameCache.get(path) ?? null;
@@ -76,7 +76,7 @@ export const importConventions: CheckDefinition = {
           push(
             node,
             `Relative import "${specifier}" reaches into the app ${targetUnit}.`,
-            "Move the shared code into a package and import it by its @novogent/* name.",
+            "Move the shared code into a package and import it by its @helpovi/* name.",
           );
         }
       } else if (
@@ -86,7 +86,7 @@ export const importConventions: CheckDefinition = {
         push(
           node,
           `App alias "${specifier}" in package code resolves only inside one app.`,
-          "Use a relative import within the package, or the package's own @novogent/* name.",
+          "Use a relative import within the package, or the package's own @helpovi/* name.",
         );
       }
     }

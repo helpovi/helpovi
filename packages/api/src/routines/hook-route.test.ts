@@ -4,8 +4,8 @@ import { once } from "node:events";
 import { createServer, type IncomingHttpHeaders } from "node:http";
 import { test, type TestContext } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 
 import { enrollmentFixture } from "../company/enrollment.fixtures";
 import { botIdOf } from "../company/identity";
@@ -68,7 +68,7 @@ function routeOn(hub: HermesHub, profile: string, port: number) {
           name: `${profile}-${id}`,
           signature: "github",
           secret_set: true,
-          description: `Starts routine ${id} of ${profile} (Novogent)`,
+          description: `Starts routine ${id} of ${profile} (Helpovi)`,
         })),
       });
     if (path === "/api/status")

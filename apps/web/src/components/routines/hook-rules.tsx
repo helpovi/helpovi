@@ -1,8 +1,8 @@
-import type { useHookForm } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
+import type { useHookForm } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
 import { Plus, X } from "lucide-react";
 import { useId } from "react";
 

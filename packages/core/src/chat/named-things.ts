@@ -1,4 +1,4 @@
-import type { DraftQuote, NamedThing } from "@novogent/api/schemas/drafts";
+import type { DraftQuote, NamedThing } from "@helpovi/api/schemas/drafts";
 
 import { foldName } from "../groups/mentions.ts";
 
@@ -13,8 +13,8 @@ export type SentThing = NamedThing & { label: string };
  */
 const OPENING = "Named in this message:";
 const WAYS = {
-  topic: "Read it with the Novogent action `bots.history`.",
-  card: "Read it with the Novogent action `board.card`.",
+  topic: "Read it with the Helpovi action `bots.history`.",
+  card: "Read it with the Helpovi action `board.card`.",
   file: "It is in the working folder.",
 } as const;
 

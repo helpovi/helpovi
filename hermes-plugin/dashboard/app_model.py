@@ -1,7 +1,7 @@
 """A question an app's page asks a model (ADR-028), answered by the model of the app's Bot.
 
 The call has no tools, no memory and none of the Bot's conversations: the model reads the question
-and nothing else, so a text the page put in it can change the answer and do no more. The Novogent
+and nothing else, so a text the page put in it can change the answer and do no more. The Helpovi
 server decides who may ask and how much a day costs; no key leaves Hermes.
 """
 
@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 
 def _load_calls():
     spec = importlib.util.spec_from_file_location(
-        "novogent_plugin_model_calls", Path(__file__).with_name("memory_model.py"))
+        "helpovi_plugin_model_calls", Path(__file__).with_name("memory_model.py"))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

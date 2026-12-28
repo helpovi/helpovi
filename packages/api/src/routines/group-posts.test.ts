@@ -4,10 +4,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { endPartIn, openSharedIn } from "@novogent/auth/shared-conversations";
-import { routineSetting } from "@novogent/db/schema/routines";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { endPartIn, openSharedIn } from "@helpovi/auth/shared-conversations";
+import { routineSetting } from "@helpovi/db/schema/routines";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 import { eq } from "drizzle-orm";
 
@@ -22,13 +22,13 @@ const SYSTEM = { kind: "system", id: null } as const;
 
 async function company(t: TestContext) {
   const store = createTestDatabase();
-  const root = await mkdtemp(join(tmpdir(), "novogent-group-posts-"));
+  const root = await mkdtemp(join(tmpdir(), "helpovi-group-posts-"));
   const hub = new HermesHub({ install: { home: root, agentDir: "unused", bin: "unused" } });
   const notifier = startNotifications({
     db: store.db,
     hermes: () => Promise.reject(new Error("The watcher is a stand-in here")),
     compose: () => null,
-    subject: "https://novogent.test",
+    subject: "https://helpovi.test",
     watch: async () => ({ stop() {} }),
   });
   t.after(async () => {
@@ -45,11 +45,11 @@ async function company(t: TestContext) {
     const answer = () => {
       if (path === "/api/profiles")
         return { profiles: ["ada", "bora"].map((name) => ({ name, path: join(root, name) })) };
-      if (path === "/api/plugins/novogent/routines/post") {
+      if (path === "/api/plugins/helpovi/routines/post") {
         posted.push(input.body);
         return { error: null };
       }
-      if (path === "/api/plugins/novogent/routines/due") return { runs: [] };
+      if (path === "/api/plugins/helpovi/routines/due") return { runs: [] };
       if (path === "/api/cron/jobs/job1/runs") return { runs };
       if (path.endsWith("/messages"))
         return { messages: [{ role: "assistant", content: "@bora the numbers are in." }] };

@@ -1,4 +1,4 @@
-import { wakeLiveStreams } from "@novogent/core";
+import { wakeLiveStreams } from "@helpovi/core";
 
 import { onNetworkBack } from "./network";
 
@@ -31,7 +31,7 @@ export function startLiveWake(): void {
     hiddenAt = null;
     wakeLiveStreams(away >= LONG_AWAY_MS);
   });
-  window.novogentDesktop?.onWake((wake) =>
+  window.helpoviDesktop?.onWake((wake) =>
     wakeLiveStreams(wake.reason === "resumed" || wake.awayMs >= LONG_AWAY_MS),
   );
 }

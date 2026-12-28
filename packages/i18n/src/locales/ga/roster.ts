@@ -159,7 +159,7 @@ export const roster: Translated = {
     unreachableTitle: "Níl Hermes ag freagairt",
     unreachableText: "Féach an bhfuil sé ag rith agus bain triail eile as.",
     offlineTitle: "Tá tú as líne",
-    offlineText: "Beidh Novogent ar ais nuair a bheidh tusa.",
+    offlineText: "Beidh Helpovi ar ais nuair a bheidh tusa.",
     noneTitle: "Níl rochtain agat ar aon Bhot fós",
     noneText: "Iarr ceann ar úinéir. Feicfidh tú anseo láithreach é.",
     noneAction: "Féach cé hiad na húinéirí",

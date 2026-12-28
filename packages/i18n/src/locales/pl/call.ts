@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} nie będzie już dzwonić, powołując się na twoją prośbę. W ustawieniach możesz znów na to pozwolić.",
     over: "Ten Bot już nie dzwoni.",
-    failed: "To nie dotarło do Novogent. Spróbuj ponownie.",
+    failed: "To nie dotarło do Helpovi. Spróbuj ponownie.",
   },
   why: {
     question: "Potrzebuję twojej odpowiedzi, żeby pracować dalej.",

@@ -1,1 +1,1 @@
-export { PinsProvider, useChatPins, usePin, type PinTarget } from "@novogent/core/queries";
+export { PinsProvider, useChatPins, usePin, type PinTarget } from "@helpovi/core/queries";

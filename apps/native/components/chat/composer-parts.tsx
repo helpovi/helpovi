@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui-native/components/button";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui-native/components/button";
 import { ArrowUp, Square } from "lucide-react-native";
 
 /** A phone has one form of composer: a white pill over the thread. */

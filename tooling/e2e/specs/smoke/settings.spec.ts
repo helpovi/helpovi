@@ -270,7 +270,7 @@ test("the models screen lists the services; the default model, a backup, a disco
   capture,
 }, info) => {
   await openModels(page);
-  const fake = page.locator("#service-novogent-fake");
+  const fake = page.locator("#service-helpovi-fake");
   await expect(fake, "the development Hermes's model server is listed").toBeVisible();
   await capture("models", openModels);
 
@@ -317,7 +317,7 @@ test("the models screen lists the services; the default model, a backup, a disco
 
   const openService = async (each: Page) => {
     await openModels(each);
-    await each.locator("#service-novogent-fake").click();
+    await each.locator("#service-helpovi-fake").click();
     await expect(dialog(each).locator("#service-disconnect")).toBeVisible({ timeout: 30_000 });
   };
   await openService(page);
@@ -391,7 +391,7 @@ const onSubscription = (each: Page) =>
     const body: unknown = await response.json();
     const overview = isRecord(body) && isRecord(body.json) ? body.json : null;
     const services = Array.isArray(overview?.services) ? overview.services : [];
-    const at = services.findIndex((each) => isRecord(each) && each.id === "novogent-fake");
+    const at = services.findIndex((each) => isRecord(each) && each.id === "helpovi-fake");
     const service: unknown = services[at];
     if (!isRecord(service)) return route.fulfill({ response });
     const window = (period: string, left: number, hours: number) => ({
@@ -418,7 +418,7 @@ test("a plan's used and remaining limits show in Models, in Usage and in the wor
   stack,
 }) => {
   const meter = (within: Page | ReturnType<Page["locator"]>) =>
-    within.locator('[data-plan-limits] [data-plan-service="novogent-fake"]');
+    within.locator('[data-plan-limits] [data-plan-service="helpovi-fake"]');
   const scan = async () => {
     for (const colorScheme of ["light", "dark"] as const) {
       await page.emulateMedia({ colorScheme });
@@ -440,7 +440,7 @@ test("a plan's used and remaining limits show in Models, in Usage and in the wor
   await scan();
   await meter(panel).locator("a").focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/settings\/models\?service=novogent-fake$/);
+  await expect(page).toHaveURL(/\/settings\/models\?service=helpovi-fake$/);
   await expect(panel).toHaveCount(0);
   await expect(dialog(page).locator("#service-disconnect")).toBeVisible({ timeout: 30_000 });
   await page.keyboard.press("Escape");
@@ -724,8 +724,8 @@ test("the server and about screens read Hermes's status, and members see models 
     await fixedUpdate(each);
     await each.goto("/settings/server");
     await expect(each.locator("#hermes-update-start")).toBeVisible({ timeout: 60_000 });
-    // `pnpm dev:setup-hermes` links Novogent's Hermes plugin into the development home and enables it.
-    await expect(each.locator("#novogent-plugin [data-plugin-version]")).toHaveText(
+    // `pnpm dev:setup-hermes` links Helpovi's Hermes plugin into the development home and enables it.
+    await expect(each.locator("#helpovi-plugin [data-plugin-version]")).toHaveText(
       /^\d+\.\d+\.\d+$/,
       {
         timeout: 30_000,
@@ -752,7 +752,7 @@ test("the server and about screens read Hermes's status, and members see models 
 
   const openAbout = async (each: Page) => {
     await each.goto("/settings/about");
-    await expect(each.locator("main svg").first(), "Novogent's mark").toBeVisible();
+    await expect(each.locator("main svg").first(), "Helpovi's mark").toBeVisible();
     await expect(each.locator("main li span.bg-success")).toBeVisible({ timeout: 60_000 });
   };
   await openAbout(page);
@@ -765,7 +765,7 @@ test("the server and about screens read Hermes's status, and members see models 
   unreached(
     info,
     "server-plugin-off",
-    "the development home always runs Novogent's Hermes plugin; a Hermes without it is covered by packages/hermes/src/novogent-plugin.test.ts",
+    "the development home always runs Helpovi's Hermes plugin; a Hermes without it is covered by packages/hermes/src/helpovi-plugin.test.ts",
   );
 
   const { cookies } = await owner.session();
@@ -784,17 +784,17 @@ test("the server and about screens read Hermes's status, and members see models 
       "a member is not offered People",
     ).toHaveCount(0);
     await view.goto("/settings/server");
-    await expect(view.locator("#novogent-plugin")).toBeVisible({ timeout: 60_000 });
+    await expect(view.locator("#helpovi-plugin")).toBeVisible({ timeout: 60_000 });
     await expect(view.locator("#hermes-machines")).toHaveCount(0);
     await view.goto("/settings/models");
-    await expect(view.locator("#service-novogent-fake")).toBeVisible({ timeout: 60_000 });
+    await expect(view.locator("#service-helpovi-fake")).toBeVisible({ timeout: 60_000 });
     await expect(
       view.locator("#default-model"),
       "a member cannot pick the default model",
     ).toHaveCount(0);
     await expect(view.locator("#add-service"), "a member cannot add a service").toHaveCount(0);
     await expect(view.locator("#add-backup"), "a member cannot add a backup").toHaveCount(0);
-    await view.locator("#service-novogent-fake").click();
+    await view.locator("#service-helpovi-fake").click();
     await expect(
       view.locator("dialog[open] section h3").first(),
       "a member reads a service's details",
@@ -1053,7 +1053,7 @@ test("an owner whose server can't reach Hermes goes from the home to its repair,
   const card = page.locator("#hermes-offline");
   await expect(card.locator("details summary")).toBeVisible({ timeout: 60_000 });
   // The real repair runs on the stack's scratch installation, whose separate Hermes home lies in
-  // the run's folder; that installation carries no Novogent plugin, so it stops and says why.
+  // the run's folder; that installation carries no Helpovi plugin, so it stops and says why.
   await card.locator("#hermes-repair").click();
   await expect(card.locator('[data-ending="failed"]')).toBeVisible({ timeout: 120_000 });
   await expect(card.locator('li[data-tone="step"]').first()).toBeVisible();
@@ -1160,7 +1160,7 @@ test("the owner updates Hermes from Settings: it waits for the Bots' work, which
   const done = panel.locator('[data-update-ending="done"]');
   await expect(
     done,
-    "the page waits out Novogent's restart and names the new version",
+    "the page waits out Helpovi's restart and names the new version",
   ).toContainText("1.0.6", { timeout: 60_000 });
   await expect(page.locator("#hermes-update-start")).toHaveCount(0);
 
@@ -1194,7 +1194,7 @@ test("the owner updates Hermes from Settings: it waits for the Bots' work, which
   await capture("server-hermes-update-failed", openFailed);
 });
 
-test("a Hermes this Novogent was not tested with is no ordinary update, and one already installed names what it affects", async ({
+test("a Hermes this Helpovi was not tested with is no ordinary update, and one already installed names what it affects", async ({
   page,
   capture,
 }) => {
@@ -1415,7 +1415,7 @@ test("the owner gives the company a logo that marks the rail and the tab for eve
     ).toHaveAttribute("href", RASTER);
     await expect(
       page.locator('head link[rel~="icon"]:not([data-company-favicon])'),
-      "Novogent's own icons step aside",
+      "Helpovi's own icons step aside",
     ).toHaveCount(0);
     await page.reload();
     await expect(railLogo, "it holds after a reload").toHaveAttribute("src", RASTER, {
@@ -1450,8 +1450,8 @@ test("the owner gives the company a logo that marks the rail and the tab for eve
     }
 
     await choice.locator('[data-action="company-logo-remove"]').click();
-    await expect(railLogo, "taken away, Novogent's mark comes back").toHaveCount(0);
-    await expect(page.locator("[data-rail] [data-novogent-mark]")).toBeVisible();
+    await expect(railLogo, "taken away, Helpovi's mark comes back").toHaveCount(0);
+    await expect(page.locator("[data-rail] [data-helpovi-mark]")).toBeVisible();
     await expect(page.locator("head link[data-company-favicon]")).toHaveCount(0);
   } finally {
     await rpc(stack, "company/setLogo", { logo: null }, cookies).catch(() => undefined);

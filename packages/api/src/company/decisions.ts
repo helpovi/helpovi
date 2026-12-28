@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { session, user } from "@novogent/db/schema/auth";
-import { notificationDevice } from "@novogent/db/schema/notifications";
+import type { Database } from "@helpovi/db";
+import { session, user } from "@helpovi/db/schema/auth";
+import { notificationDevice } from "@helpovi/db/schema/notifications";
 import { ORPCError } from "@orpc/server";
-import { decision, type DecisionOption } from "@novogent/db/schema/company";
-import { goal, workLink } from "@novogent/db/schema/goals";
-import { kanban, NoSuchTopic, type Author } from "@novogent/hermes";
+import { decision, type DecisionOption } from "@helpovi/db/schema/company";
+import { goal, workLink } from "@helpovi/db/schema/goals";
+import { kanban, NoSuchTopic, type Author } from "@helpovi/hermes";
 import {
   and,
   asc,
@@ -49,9 +49,9 @@ import {
   type DecisionsPage,
   type WaitingDecisions,
 } from "../schemas/company";
-import type { BotRight } from "@novogent/auth/bot-access";
-import { BOT_CHAT, holderOf } from "@novogent/auth/conversations";
-import { readSharedOne } from "@novogent/auth/shared-conversations";
+import type { BotRight } from "@helpovi/auth/bot-access";
+import { BOT_CHAT, holderOf } from "@helpovi/auth/conversations";
+import { readSharedOne } from "@helpovi/auth/shared-conversations";
 import { accessFor, type Access } from "../access/access";
 import { authorityOf, keepingMark } from "../access/authority";
 import type { ServerContext } from "../context";
@@ -94,7 +94,7 @@ import type { SendSuggestion } from "../schemas/send-trust";
 import { writtenOut } from "../schemas/written-out";
 import { ruleChangeSchema } from "../schemas/rules";
 import { answerRuleIn, ruleDesk, type RuleEffects } from "./rules";
-import type { Actor, Tx } from "@novogent/db/audit";
+import type { Actor, Tx } from "@helpovi/db/audit";
 
 // Decisions and escalations (ADR-024): a Bot's escalation waits for a person without a timeout,
 // an answer from a notification, the Decisions screen or the chat reaches the Bot's work. One nobody
@@ -138,7 +138,7 @@ export const escalationArgs = z
   .object({
     title: z.string().trim().min(1).max(200),
     detail: z.string().trim().max(4000).optional(),
-    /** Left out with an `action`, whose choices and default are Novogent's own. */
+    /** Left out with an `action`, whose choices and default are Helpovi's own. */
     options: z.array(z.string().trim().min(1).max(120)).min(2).max(6).optional(),
     recommendation: z.string().trim().min(1).max(120).optional(),
     cost_of_waiting: z.string().trim().min(1).max(500),
@@ -155,7 +155,7 @@ export const escalationArgs = z
     amount: decisionAmountSchema.optional(),
     /** Only an owner of the installation answers it; the answer gives the Bot none of their rights. */
     for_owner: z.boolean().optional(),
-    /** One of Novogent's actions with its input, which runs once as the owner who allows it. */
+    /** One of Helpovi's actions with its input, which runs once as the owner who allows it. */
     action: actionNameSchema.optional(),
     input: z.record(z.string(), z.unknown()).optional(),
     /** The kind of decision a person may leave to the Bot from now on, in the same answer. */
@@ -208,7 +208,7 @@ export type RecordArgs = z.infer<typeof recordArgs>;
 
 export const precedentArgs = z.object({ query: z.string().trim().min(2).max(200) });
 
-/** A send Novogent's plugin held: the tool, its arguments and the fingerprint the plugin made of both. */
+/** A send Helpovi's plugin held: the tool, its arguments and the fingerprint the plugin made of both. */
 export const heldSendArgs = z.object({
   // A connector's tool name is longer than the 64 characters a model provider allows.
   tool: z.string().min(1).max(256),
@@ -370,7 +370,7 @@ export const forOwner = (row: { data?: unknown }): boolean =>
     : false;
 /**
  * The option an unanswered escalation takes at its deadline; null where it stays open. An owner's
- * action always has one, since Novogent's own default there is not to allow it.
+ * action always has one, since Helpovi's own default there is not to allow it.
  */
 export function silenceOf(row: Pick<Row, "silenceDefault" | "amount" | "data">): string | null {
   if (ownerActionOf(row)) return row.silenceDefault;
@@ -1004,7 +1004,7 @@ function lastingText(row: Row): string {
       ? `Each may spend up to ${lasting.each.value} ${lasting.each.currency}.`
       : "It covers no spending.",
     more.length > 0
-      ? `They also allowed you these actions for it: ${more.join(", ")}. Run them yourself with run_novogent_action.`
+      ? `They also allowed you these actions for it: ${more.join(", ")}. Run them yourself with run_helpovi_action.`
       : "",
     `Record each such decision with record_decision and under ${row.id}. It ends on ${new Date(until).toISOString()}.`,
     LASTS,
@@ -1099,9 +1099,9 @@ function turnText(
     return `${mark}\n${who} took what you recommended on ${title} and on the questions like it before, so you now decide them, whether you would escalate them or ask them in a chat.${lastingText(row)} Nothing has to be done now.`;
   const action = outcome && ownerActionOf(row);
   if (action && gaveStanding(row))
-    return `${mark}\n${who} allowed your escalation ${title}, and Novogent made the call ${action.name} once with the input you recorded.${said} ${outcome} Do not make that call again. They also allowed you the action ${action.name} from now on: run it yourself with run_novogent_action, without escalating.${lastingText(row) || ` ${LASTS}`} Carry on with the work on that basis.`;
+    return `${mark}\n${who} allowed your escalation ${title}, and Helpovi made the call ${action.name} once with the input you recorded.${said} ${outcome} Do not make that call again. They also allowed you the action ${action.name} from now on: run it yourself with run_helpovi_action, without escalating.${lastingText(row) || ` ${LASTS}`} Carry on with the work on that basis.`;
   if (action)
-    return `${mark}\n${who} allowed your escalation ${title}, and Novogent made the call ${action.name} once with the input you recorded.${said} ${outcome} You have no owner's rights in this turn, so do not call it yourself. Carry on with the work on that basis.`;
+    return `${mark}\n${who} allowed your escalation ${title}, and Helpovi made the call ${action.name} once with the input you recorded.${said} ${outcome} You have no owner's rights in this turn, so do not call it yourself. Carry on with the work on that basis.`;
   return `${mark}\n${who} answered your escalation ${title}: ${label ?? ""}.${said}${lastingText(row)} Carry on with the work on that basis.`;
 }
 
@@ -1526,7 +1526,7 @@ export class DecisionDesk extends CompanyDesk {
       deadline: deadline.toISOString(),
       message: [
         action
-          ? `Recorded for the owners. They read the call ${action.name} with its whole input and allow it or not, in Novogent's words instead of your options. If one allows it by ${deadline.toISOString()}, Novogent makes exactly that call once and tells you what it answered; do not make it yourself.${checked?.standing ? " An owner may also allow you this action from now on, and the answer then says so." : ""}`
+          ? `Recorded for the owners. They read the call ${action.name} with its whole input and allow it or not, in Helpovi's words instead of your options. If one allows it by ${deadline.toISOString()}, Helpovi makes exactly that call once and tells you what it answered; do not make it yourself.${checked?.standing ? " An owner may also allow you this action from now on, and the answer then says so." : ""}`
           : `Recorded as a decision for ${ownersOnly ? "an owner" : "a person"}. They are asked to answer by ${deadline.toISOString()}. ${
               fallback
                 ? `If nobody does, "${fallback}" applies.`
@@ -1536,7 +1536,7 @@ export class DecisionDesk extends CompanyDesk {
           ? "They may also leave this kind of decision to you from now on; the answer says so when they do. Until then, escalate each one."
           : "",
         args.for_owner && !action
-          ? "Their answer gives you none of their rights. To have one of Novogent's actions run for you, escalate with that action and its input."
+          ? "Their answer gives you none of their rights. To have one of Helpovi's actions run for you, escalate with that action and its input."
           : "",
         parked === true
           ? `The card ${args.card_id ?? ""} waits, parked, until the answer arrives.`
@@ -1679,9 +1679,9 @@ export class DecisionDesk extends CompanyDesk {
       id: result.id,
       message: `Held as a draft for a person: it goes out only when they send it. Do not send it another way.${
         result.fresh
-          ? ` Now give the person what they judge it by: call run_novogent_action with action "company.explainDraft" and the input {"id": "${result.id}", "basedOn": [{"title": "what its facts come from", "link": "its address, if it has one"}], "unsure": ["each fact in it you have no source for"]}, in the message's language. Leave unsure empty when there is none.`
+          ? ` Now give the person what they judge it by: call run_helpovi_action with action "company.explainDraft" and the input {"id": "${result.id}", "basedOn": [{"title": "what its facts come from", "link": "its address, if it has one"}], "unsure": ["each fact in it you have no source for"]}, in the message's language. Leave unsure empty when there is none.`
           : ""
-      } Carry on with the rest of the work; you are told in your Bot Chat what they chose. [Novogent draft ${result.id}]`,
+      } Carry on with the rest of the work; you are told in your Bot Chat what they chose. [Helpovi draft ${result.id}]`,
     };
   }
 
@@ -2099,7 +2099,7 @@ export class DecisionDesk extends CompanyDesk {
         const shown = input.callShown === true && input.via !== "notification" && !registration;
         if (input.choice === FROM_NOW_ON && (actor.kind !== "person" || !shown))
           throw new ORPCError("FORBIDDEN", {
-            message: "A person allows this in Novogent, where all of it is shown.",
+            message: "A person allows this in Helpovi, where all of it is shown.",
           });
         // It lets the Bot send or decide in everybody's turns, so it is for whoever manages the Bot.
         if (
@@ -2113,7 +2113,7 @@ export class DecisionDesk extends CompanyDesk {
         if (ownerActionOf(row) && (input.choice === ALLOW || input.choice === FROM_NOW_ON)) {
           if (actor.kind !== "person" || !shown)
             throw new ORPCError("FORBIDDEN", {
-              message: "An owner allows this in Novogent, where the whole call is shown.",
+              message: "An owner allows this in Helpovi, where the whole call is shown.",
             });
           // The call runs through the Bot, which acts for nobody who may not talk with it.
           if (!row.botId || !(await accessFor({ db: this.db }, actor.id)).may(row.botId, "talk"))
@@ -2281,7 +2281,7 @@ export class DecisionDesk extends CompanyDesk {
         eventId: `decision-reminder:${row.id}`,
         fact: {
           ...(await this.waitingFact(view, view.bot)),
-          // An owner's action has Novogent's own words, which read in the server's language only.
+          // An owner's action has Helpovi's own words, which read in the server's language only.
           reminder: { silence: ownerActionOf(view) ? null : labelOf(view, view.silenceDefault) },
         },
       });
@@ -2723,8 +2723,8 @@ export class DecisionDesk extends CompanyDesk {
         if (detail.task.assignee && detail.task.assignee !== profile) return false;
         if (speaker && ownWords(row)) await hub.worded(botId, card, id, speaker);
         const body = decisionMark(row.id) + "\n" + cardText(row, original ?? null, who, outcome);
-        if (!detail.comments.some((c) => c.author === "novogent" && c.body === body)) {
-          const comment = await applyToCard(call, { op: "comment", id, body, author: "novogent" });
+        if (!detail.comments.some((c) => c.author === "helpovi" && c.body === body)) {
+          const comment = await applyToCard(call, { op: "comment", id, body, author: "helpovi" });
           if (comment.op !== "comment") throw new BindingError("mismatch");
           boardValue(comment.outcome);
         }

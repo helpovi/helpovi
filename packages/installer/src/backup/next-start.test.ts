@@ -17,7 +17,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { test, type TestContext } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import { layoutOf } from "../layout.ts";
 import { BackupError } from "./errors.ts";
@@ -30,7 +30,7 @@ import { restoreWay, runRestore } from "./restore-run.ts";
 import { holdRunning, markAlive, processMark } from "./running.ts";
 import { backupFiles } from "./settings.ts";
 
-// A Novogent as its image runs it: no installer's record, everything in one volume that is the
+// A Helpovi as its image runs it: no installer's record, everything in one volume that is the
 // Hermes home itself, and only the environment to say where things are. The stand-in for `hermes`
 // backs up the home's config.yaml and notes each gateway command beside the volume.
 const FAKE_HERMES = `#!/bin/sh
@@ -44,9 +44,9 @@ esac
 `;
 
 function container(t: TestContext, name: string) {
-  const root = mkdtempSync(join(tmpdir(), `novogent-volume-${name}-`));
+  const root = mkdtempSync(join(tmpdir(), `helpovi-volume-${name}-`));
   const volume = join(root, "data");
-  const home = join(volume, ".novogent");
+  const home = join(volume, ".helpovi");
   const workspace = join(volume, "workspace");
   const layout = layoutOf(home);
   mkdirSync(join(home, "data"), { recursive: true });
@@ -55,7 +55,7 @@ function container(t: TestContext, name: string) {
   const bin = join(root, "hermes-bin");
   writeFileSync(bin, FAKE_HERMES);
   chmodSync(bin, 0o755);
-  symlinkSync(join(root, "package", "hermes-plugin"), join(volume, "plugins", "novogent"));
+  symlinkSync(join(root, "package", "hermes-plugin"), join(volume, "plugins", "helpovi"));
   writeFileSync(join(volume, "config.yaml"), `company: ${name}\n`);
   writeFileSync(join(workspace, "plan.md"), `plan of ${name}`);
   writeFileSync(join(home, "server.lock"), "held");
@@ -69,8 +69,8 @@ function container(t: TestContext, name: string) {
   query(layout.database, "create table company (name text)");
   query(layout.database, `insert into company values ('${name}')`);
   const env = {
-    NOVOGENT_HOME: home,
-    NOVOGENT_WORKSPACE: workspace,
+    HELPOVI_HOME: home,
+    HELPOVI_WORKSPACE: workspace,
     HERMES_HOME: volume,
     HERMES_BIN: bin,
   };
@@ -203,7 +203,7 @@ test("a container killed while the parts change goes back to the old ones, and t
 test("a restore the next start cannot carry out leaves the data as it was and says so", async (t) => {
   const company = await asked(t);
   const files = backupFiles(company.home);
-  rmSync(join(files.folder, readWaitingRestore(company.home).folder, "novogent", "secret"));
+  rmSync(join(files.folder, readWaitingRestore(company.home).folder, "helpovi", "secret"));
 
   await recoverInstalledRestore(company.home);
 
@@ -221,7 +221,7 @@ test("a server whose environment names another folder keeps no backups there", (
   assert.equal(canBackUp(join(company.root, "elsewhere")), false);
 });
 
-test("memory on a service Novogent does not run is named as missing, and the backup still restores", async (t) => {
+test("memory on a service Helpovi does not run is named as missing, and the backup still restores", async (t) => {
   const company = container(t, "first");
   const { key, recipient } = await makeRecoveryKey();
   query(
@@ -257,7 +257,7 @@ test("a backup with migrations this version does not ship is refused before anyt
 });
 
 test("a mark holds while its process runs, and not for a later process with the same id", (t) => {
-  const folder = mkdtempSync(join(tmpdir(), "novogent-mark-"));
+  const folder = mkdtempSync(join(tmpdir(), "helpovi-mark-"));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
   const file = join(folder, "mark");
   assert.equal(markAlive(processMark()), true);

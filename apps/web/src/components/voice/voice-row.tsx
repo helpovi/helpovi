@@ -1,5 +1,5 @@
-import { useVoiceName, useVoiceStatus } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useVoiceName, useVoiceStatus } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { AudioLines } from "lucide-react";
 import { useState } from "react";
 import { createPortal } from "react-dom";

@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Andaa kompyuta za Bot wako",
     body: "Kila Bot anapata kompyuta yake ndogo kwenye seva, takriban MB 200, inayosakinishwa mara moja tu. Kisha unaweza kuwatazama wakifanya kazi na kuchukua udhibiti wakikuhitaji.",
     member:
-      "{{name}} bado hana kompyuta. Mtu aliyesakinisha Novogent anaweza kuiongeza kwenye ukurasa huu.",
+      "{{name}} bado hana kompyuta. Mtu aliyesakinisha Helpovi anaweza kuiongeza kwenye ukurasa huu.",
     whatTitle: "Kinachosakinishwa",
     what: "Skrini pepe na mazingira mepesi ya kompyuta (TigerVNC na Xfce) kutoka kwenye kidhibiti cha vifurushi cha seva yenyewe. Hakuna kinachoendeshwa hadi kompyuta ya Bot iwashwe.",
     start: "Andaa",
@@ -186,7 +186,7 @@ export const computer: Translated = {
     needs: {
       docker: "Inahitaji Docker au Podman iliyosakinishwa na inayofanya kazi kwenye seva.",
       dockerUnreachable:
-        "Docker haifikiki kutoka mahali Novogent inapoendeshwa hapa, kwa mfano ndani ya container isiyo na Docker yake.",
+        "Docker haifikiki kutoka mahali Helpovi inapoendeshwa hapa, kwa mfano ndani ya container isiyo na Docker yake.",
       ssh: "Inahitaji anwani ya kompyuta hiyo nyingine na jina la mtumiaji la kuingilia.",
       modal: "Inahitaji ufunguo wa akaunti ya Modal kwenye seva.",
       daytona: "Inahitaji ufunguo wa akaunti ya Daytona kwenye seva.",

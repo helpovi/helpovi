@@ -1,11 +1,11 @@
-import type { BudgetScope, BudgetState } from "@novogent/api/schemas/budget";
-import type { WorkLimits } from "@novogent/api/schemas/work-limits";
-import { STARTS_STEP, useStartsLimit, useUseLimit, useWorkLimits } from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button, IconButton, MainAction } from "@novogent/ui/components/button";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Switch } from "@novogent/ui/components/switch";
-import { cn } from "@novogent/ui/lib/utils";
+import type { BudgetScope, BudgetState } from "@helpovi/api/schemas/budget";
+import type { WorkLimits } from "@helpovi/api/schemas/work-limits";
+import { STARTS_STEP, useStartsLimit, useUseLimit, useWorkLimits } from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button, IconButton, MainAction } from "@helpovi/ui/components/button";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Switch } from "@helpovi/ui/components/switch";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import { useId, type FormEvent, type ReactNode } from "react";
 

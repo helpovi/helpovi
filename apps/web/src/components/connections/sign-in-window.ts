@@ -1,4 +1,4 @@
-import type { SignInWindow } from "@novogent/core";
+import type { SignInWindow } from "@helpovi/core";
 
 /**
  * Opens an empty tab inside the tap, because browsers block a tab opened after an await, and moves

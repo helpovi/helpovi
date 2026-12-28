@@ -56,7 +56,7 @@ Prove which operations Hermes can perform across independent homes, and give lat
 
 Extend `scripts/dev/`, `packages/hermes/scripts/contract.ts`, and the isolated harness under `tooling/e2e/`. Follow the amended ADR-009. Use explicit allowlisted development roots, independent workspaces, lock registries, ports, API hosts, plugin channels, and a fake model. Keep the existing one-home contract. Give both homes a `default` and an identically named Bot with distinguishable files and scripted replies.
 
-Check the installed release stamp, served methods, and source for each side. Probe per-home discovery, the installed Node client, HTTP and CLI operations, files, plugin callbacks, peer messaging and long runs, and gateway-owned group membership. Distinguish remote transport from desktop-only features and same-host processes. Follow ADR-006 through catalog plugins before assigning missing capabilities to Novogent.
+Check the installed release stamp, served methods, and source for each side. Probe per-home discovery, the installed Node client, HTTP and CLI operations, files, plugin callbacks, peer messaging and long runs, and gateway-owned group membership. Distinguish remote transport from desktop-only features and same-host processes. Follow ADR-006 through catalog plugins before assigning missing capabilities to Helpovi.
 
 ## Acceptance criteria
 
@@ -76,6 +76,6 @@ Run `pnpm hermes:contract` against the development setup and exercise the new tw
 
 ## Notes
 
-Hermes 1.0.7 documents direct peers in `user-guide/bot-mode.md` and the client roster in `user-guide/multi-connection-desktop.md`. Neither proves which methods a Novogent server can call. Do not change the installed Hermes or start a real gateway.
+Hermes 1.0.7 documents direct peers in `user-guide/bot-mode.md` and the client roster in `user-guide/multi-connection-desktop.md`. Neither proves which methods a Helpovi server can call. Do not change the installed Hermes or start a real gateway.
 
 The installed peer methods and Bot Mode docs describe paired messaging. The desktop roster and the catalog search did not establish remote management. Both exercised processes ran on one machine. Remote pairing belongs to d5qi6dvp, transport to 9vwa5slu, authenticated callbacks to 9ikn3398 and peer long runs and gateway membership to 1i1ic9ri. No cross-machine result is claimed.

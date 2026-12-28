@@ -7,7 +7,7 @@ import {
   type BotConnection,
   type HermesHub,
   type TranscriptRow,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 

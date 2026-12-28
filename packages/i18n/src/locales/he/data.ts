@@ -25,7 +25,7 @@ export const data: Translated = {
     place: "איפה זה",
     file: "{{file}} בדף הקבצים",
     app: "רשומות האפליקציה {{app}}",
-    outside: "מחוץ ל-Novogent",
+    outside: "מחוץ ל-Helpovi",
     source: "מאיפה זה מגיע",
     freshAt: "נכון לאחרונה",
     keeper: "באחריות",

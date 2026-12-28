@@ -1,7 +1,7 @@
 import "@/global.css";
-import { I18nextProvider } from "@novogent/i18n";
-import { FacePainter } from "@novogent/ui-native/components/face-painter";
-import { ToastProvider } from "@novogent/ui-native/components/toast";
+import { I18nextProvider } from "@helpovi/i18n";
+import { FacePainter } from "@helpovi/ui-native/components/face-painter";
+import { ToastProvider } from "@helpovi/ui-native/components/toast";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import * as SystemUI from "expo-system-ui";

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { botAction } from "@novogent/db/schema/actions";
-import { personalLook } from "@novogent/db/schema/routine-help";
-import { workUsage } from "@novogent/db/schema/work-usage";
+import { botAction } from "@helpovi/db/schema/actions";
+import { personalLook } from "@helpovi/db/schema/routine-help";
+import { workUsage } from "@helpovi/db/schema/work-usage";
 import { z } from "zod";
 
 import { testAccess, testPerson } from "../access/access.fixtures";
@@ -84,7 +84,7 @@ async function setup(t: TestContext) {
   const hub = await source.hermes();
   const board1 = hub.api.request.bind(hub.api);
   hub.api.request = async (method, path, input) => {
-    if (path !== "/api/plugins/novogent/talk/asked") return board1(method, path, input);
+    if (path !== "/api/plugins/helpovi/talk/asked") return board1(method, path, input);
     const { sessions } = z
       .object({
         sessions: z.array(z.object({ id: z.string(), calls: z.array(z.string()).nullable() })),

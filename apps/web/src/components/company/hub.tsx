@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { BlockedCard } from "@novogent/api/schemas/hub";
-import { askStanding, countsUp, goalsOnTrack, goalTrend, type RosterRow } from "@novogent/core";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { BlockedCard } from "@helpovi/api/schemas/hub";
+import { askStanding, countsUp, goalsOnTrack, goalTrend, type RosterRow } from "@helpovi/core";
 import {
   atWork,
   botsAtWork,
@@ -17,11 +17,11 @@ import {
   workingCards,
   type HubTally as Tally,
   type useHubBoard,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { buttonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { buttonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronRight, KanbanSquare, Plus, Scale } from "lucide-react";
 import type { ReactNode } from "react";

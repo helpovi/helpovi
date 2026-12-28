@@ -13,7 +13,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Ó nílò Google Calendar",
     signInMail: "Àkáǹtì Gmail náà nílò ìwọlé tuntun",
     signInCalendar: "Google Calendar náà nílò ìwọlé tuntun",
-    askOwner: "Sọ fún olùdarí Novogent yìí kan kó so ó pọ̀.",
+    askOwner: "Sọ fún olùdarí Helpovi yìí kan kó so ó pọ̀.",
     unread: "Àwọn àkáǹtì náà kò ṣeé yẹ̀ wò",
     done: "{{bots}} ti ní ìṣètò yìí tẹ́lẹ̀",
   },
@@ -92,7 +92,7 @@ export const readyJobs: Translated = {
       "Ṣé kí Bot yìí máa wo àwọn àkáǹtì rẹ tó so pọ̀ lẹ́ẹ̀kọ̀ọ̀kan, kó sì máa sọ ohun tó nílò rẹ fún ọ?",
     does: "Ó ń ka ímeèlì àti kàlẹ́ńdà tó so pọ̀, ó sì ń gbé káàdì kan dìde, ó pọ̀ jù, nígbà kọ̀ọ̀kan, fún ìwọ nìkan.",
     never:
-      "Novogent kì í gba ohun mìíràn láàyè nígbà tó bá ń wò ó: kì í fi nǹkan kan ránṣẹ́, kì í yí nǹkan kan padà, kì í sì ṣí wẹ́ẹ̀bùsáìtì kankan. Ó lè fi àkọpamọ́ sínú àpótí ímeèlì rẹ.",
+      "Helpovi kì í gba ohun mìíràn láàyè nígbà tó bá ń wò ó: kì í fi nǹkan kan ránṣẹ́, kì í yí nǹkan kan padà, kì í sì ṣí wẹ́ẹ̀bùsáìtì kankan. Ó lè fi àkọpamọ́ sínú àpótí ímeèlì rẹ.",
     cost: "Ìgbà kọ̀ọ̀kan tó bá wò ó ń lo díẹ̀ nínú àkáǹtì AI rẹ, lójoojúmọ́.",
     often: "Ẹ̀ẹ̀melòó lójúmọ́?",
     times_other: "Ìgbà {{count}}",
@@ -135,9 +135,9 @@ export const readyJobs: Translated = {
     loadError: "Ojú ìwé yìí kò ṣeé ṣí báyìí. Tún gbìyànjú.",
     learn: {
       title: "Kẹ́kọ̀ọ́ láti inú ímeèlì tí o fi ránṣẹ́",
-      text: "Novogent máa ka ìfọ̀rọ̀wérọ̀ {{count}} tí o dáhùn, á dúró, á sì fi ohun tó kọ́ hàn ọ́. O lè tọ́jú apá kọ̀ọ̀kan, yí i padà tàbí pa á rẹ́. Kò sí Bot tó máa lo ohun tí o kò tọ́jú.",
+      text: "Helpovi máa ka ìfọ̀rọ̀wérọ̀ {{count}} tí o dáhùn, á dúró, á sì fi ohun tó kọ́ hàn ọ́. O lè tọ́jú apá kọ̀ọ̀kan, yí i padà tàbí pa á rẹ́. Kò sí Bot tó máa lo ohun tí o kò tọ́jú.",
       privacy:
-        "Olùpèsè AI tí {{bot}} ń lò ló máa ka ímeèlì yìí. Novogent máa kọ́kọ́ bo àdírẹ́sì, nọ́ńbà gígùn àti orúkọ tó bá dá mọ̀ mọ́lẹ̀, kì í sì tọ́jú ímeèlì kankan.",
+        "Olùpèsè AI tí {{bot}} ń lò ló máa ka ímeèlì yìí. Helpovi máa kọ́kọ́ bo àdírẹ́sì, nọ́ńbà gígùn àti orúkọ tó bá dá mọ̀ mọ́lẹ̀, kì í sì tọ́jú ímeèlì kankan.",
       mailbox: "Àpótí ímeèlì",
       by: "Ìfọ̀rọ̀wérọ̀ wo?",
       byLabel: "Àmì kan",
@@ -158,7 +158,7 @@ export const readyJobs: Translated = {
       ask: "Kò tíì sí Bot rẹ tó ní àpótí ímeèlì. Sọ fún olùdarí ibi iṣẹ́ yìí kan kó so ọ̀kan pọ̀.",
       open: "Ṣí ìsopọ̀",
       notOwn:
-        "Novogent kò lè mọ̀ bóyá {{mailbox}} jẹ́ tìrẹ, ẹni tó wọlé sínú àpótí ímeèlì nìkan ló sì lè gbà kó di kíkà. Tó bá jẹ́ tìrẹ, yọ ọ́ kúrò ní Ìsopọ̀, kí ìwọ fúnra rẹ sì tún wọlé.",
+        "Helpovi kò lè mọ̀ bóyá {{mailbox}} jẹ́ tìrẹ, ẹni tó wọlé sínú àpótí ímeèlì nìkan ló sì lè gbà kó di kíkà. Tó bá jẹ́ tìrẹ, yọ ọ́ kúrò ní Ìsopọ̀, kí ìwọ fúnra rẹ sì tún wọlé.",
       notOwnAsk:
         "Ẹlòmíràn ló wọlé sínú àpótí ímeèlì tí àwọn Bot rẹ ń lò, ẹni náà nìkan ló sì lè gbà kó di kíkà. Àwọn olùdarí ibi iṣẹ́ yìí ló ń so àpótí ímeèlì pọ̀.",
       nameless:
@@ -196,15 +196,15 @@ export const readyJobs: Translated = {
     forgotten: "Gbogbo ohun tó kọ́ láti inú ímeèlì rẹ ti parẹ́.",
     offer: {
       title: "Ṣé kó kọ́ bí o ṣe ń fèsì?",
-      text: "Novogent lè ka ìfọ̀rọ̀wérọ̀ 30 tí o dáhùn, kí àkọpamọ́ lè dà bí ọ̀rọ̀ rẹ. Ìwọ lo máa yan èyí tó máa kà, kí o sì yẹ ohun tó kọ́ wò. Olùpèsè AI Bot náà ló máa ka ímeèlì yẹn.",
+      text: "Helpovi lè ka ìfọ̀rọ̀wérọ̀ 30 tí o dáhùn, kí àkọpamọ́ lè dà bí ọ̀rọ̀ rẹ. Ìwọ lo máa yan èyí tó máa kà, kí o sì yẹ ohun tó kọ́ wò. Olùpèsè AI Bot náà ló máa ka ímeèlì yẹn.",
       open: "Wo bó ṣe ń ṣiṣẹ́",
       notNow: "Kì í ṣe báyìí",
     },
     trouble: {
       signIn: "Ìwọlé sí àpótí ímeèlì yìí ti parí. Tún wọlé ní Ìsopọ̀ Bot náà.",
-      unreadable: "Olùpèsè ímeèlì náà kò mú ìdáhùn tí Novogent lè kà wá. Tún gbìyànjú.",
+      unreadable: "Olùpèsè ímeèlì náà kò mú ìdáhùn tí Helpovi lè kà wá. Tún gbìyànjú.",
       account:
-        "Àpótí ímeèlì mìíràn ló dáhùn, kì í ṣe èyí tí o yàn, nítorí náà Novogent dúró, kò sì tọ́jú nǹkan kan.",
+        "Àpótí ímeèlì mìíràn ló dáhùn, kì í ṣe èyí tí o yàn, nítorí náà Helpovi dúró, kò sì tọ́jú nǹkan kan.",
       signedOut: "Àkáǹtì AI Bot yìí kò tíì wọlé. Tún wọlé ní Ààtò > Módẹ́lì.",
       model: "Olùpèsè AI Bot náà kò mú ìdáhùn tó wúlò wá. Tún gbìyànjú.",
       interrupted: "Nǹkan kan dá kíkà náà dúró. Tún gbìyànjú.",

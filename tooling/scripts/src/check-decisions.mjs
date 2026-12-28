@@ -63,7 +63,7 @@ export function inspectRecord(name, source) {
 }
 
 /**
- * Reads every record under the Novogent skill's `decisions/` and checks it against the catalog in
+ * Reads every record under the Helpovi skill's `decisions/` and checks it against the catalog in
  * `.agents/README.md`. `area` is the reference the catalog names as the record's owner.
  */
 export function checkDecisions(root) {
@@ -79,8 +79,8 @@ export function checkDecisions(root) {
     } catch {
       continue;
     }
-    if (skill !== "novogent") {
-      fail(directory, "Only the novogent skill holds decisions");
+    if (skill !== "helpovi") {
+      fail(directory, "Only the helpovi skill holds decisions");
       continue;
     }
     for (const entry of entries) {
@@ -116,10 +116,10 @@ export function checkDecisions(root) {
     if (
       !record ||
       listed.includes(id) ||
-      target !== `skills/novogent/decisions/${record.name}` ||
+      target !== `skills/helpovi/decisions/${record.name}` ||
       title !== record.title ||
       status !== record.status ||
-      areaTarget !== `skills/novogent/references/${area}.md`
+      areaTarget !== `skills/helpovi/references/${area}.md`
     )
       fail(indexPath, `Catalog row disagrees with record: ${id}`);
     else record.area = area;

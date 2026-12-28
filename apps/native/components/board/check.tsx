@@ -1,14 +1,14 @@
-import type { CardVerdict, CardView } from "@novogent/api/schemas/board";
-import type { Bot } from "@novogent/api/schemas/bots";
-import { type CheckDraft, checkStory, doneLines, doneProblem } from "@novogent/core";
-import { useProposedChecker, useWhen } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Field } from "@novogent/ui-native/components/field";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Select } from "@novogent/ui-native/components/select";
-import { Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { CardVerdict, CardView } from "@helpovi/api/schemas/board";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { type CheckDraft, checkStory, doneLines, doneProblem } from "@helpovi/core";
+import { useProposedChecker, useWhen } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Check, TriangleAlert, X } from "lucide-react-native";
 import { View } from "react-native";
 

@@ -1,5 +1,5 @@
-import type { FolderEntry } from "@novogent/api/schemas/files";
-import { fileSize, nameOf, parentOf, TEXT_EDITABLE, viewerOf } from "@novogent/core";
+import type { FolderEntry } from "@helpovi/api/schemas/files";
+import { fileSize, nameOf, parentOf, TEXT_EDITABLE, viewerOf } from "@helpovi/core";
 import {
   EDIT_LIMIT,
   type SavedText,
@@ -10,14 +10,14 @@ import {
   useEditing,
   useTextEdit,
   useKeptEntry,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
-import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
+import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronUp, History, PencilLine } from "lucide-react-native";
 import { type ReactNode, useState } from "react";

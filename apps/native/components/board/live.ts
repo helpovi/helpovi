@@ -1,4 +1,4 @@
-import { useNamedBots } from "@novogent/core/queries";
+import { useNamedBots } from "@helpovi/core/queries";
 
 import { useBotMachines } from "@/components/roster/machines";
 

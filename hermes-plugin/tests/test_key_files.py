@@ -34,7 +34,7 @@ class KeyFilesTest(unittest.TestCase):
 
     def run_with(self, name):
         args = {"action": ACTION, "input": {"service": "openrouter"}, "key_files": {"value": name}}
-        return api.run_novogent_action(args, session_id="s1")
+        return api.run_helpovi_action(args, session_id="s1")
 
     def test_the_value_goes_to_the_server_alone_and_its_file_is_deleted(self):
         file = key_files.folder(self.home) / "openrouter"
@@ -66,10 +66,10 @@ class KeyFilesTest(unittest.TestCase):
 
     def test_a_search_names_the_folder_when_an_action_takes_a_made_key(self):
         self.server.return_value = {"ok": True, "result": {"actions": [{"name": ACTION, "ownKeys": ["value"]}]}}
-        found = json.loads(api.find_novogent_action({"words": "add key"}))
+        found = json.loads(api.find_helpovi_action({"words": "add key"}))
         self.assertEqual(found["result"]["key_folder"], str(self.home / key_files.FOLDER))
         self.server.return_value = {"ok": True, "result": {"actions": [{"name": "backups.run"}]}}
-        self.assertNotIn("key_folder", json.loads(api.find_novogent_action({}))["result"])
+        self.assertNotIn("key_folder", json.loads(api.find_helpovi_action({}))["result"])
 
 
 if __name__ == "__main__":

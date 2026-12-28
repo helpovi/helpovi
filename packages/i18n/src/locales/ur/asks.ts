@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "تمام بوٹس کے لیے ایک ماڈل سرور محفوظ ہو گا",
       },
       backups: {
-        restore: "اس Novogent کی ہر چیز کی جگہ بیک اپ لے لے گا اور Novogent ری اسٹارٹ ہو گا",
+        restore: "اس Helpovi کی ہر چیز کی جگہ بیک اپ لے لے گا اور Helpovi ری اسٹارٹ ہو گا",
         setS3: "وہ اسٹوریج سیٹ ہو گی جہاں بیک اپ اپ لوڈ ہوتے ہیں",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "ایک پاس ورڈ مینیجر کھل جائے گا",
       },
       remoteAccess: {
-        change: "باہر سے Novogent تک پہنچنے کا طریقہ بدل جائے گا",
+        change: "باہر سے Helpovi تک پہنچنے کا طریقہ بدل جائے گا",
       },
       routines: {
         saveHook: "روٹین کا ویب ہک اور اس کا سیکرٹ سیٹ ہو گا",

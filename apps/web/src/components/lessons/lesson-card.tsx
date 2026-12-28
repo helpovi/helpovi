@@ -1,4 +1,4 @@
-import type { Lesson } from "@novogent/api/schemas/lessons";
+import type { Lesson } from "@helpovi/api/schemas/lessons";
 import {
   differenceParts,
   lessonItemTitle,
@@ -6,11 +6,11 @@ import {
   useLesson,
   useLessonDifference,
   useSourceWords,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Check, GraduationCap, Lightbulb, NotebookPen, type LucideIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";

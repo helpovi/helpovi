@@ -12,13 +12,13 @@ export const settings: Translated = {
     start: "Korjaa yhteys",
     running: "Korjataan…",
     reason: "Hermeksen viesti",
-    done: "Korjattu. Novogent saa taas yhteyden Hermekseen.",
-    restarting: "Korjattu. Novogent käynnistyy uudelleen ja ottaa korjauksen käyttöön…",
-    notDone: "Novogent ei vieläkään saa yhteyttä Hermekseen. Syy näkyy yllä viimeisissä vaiheissa.",
+    done: "Korjattu. Helpovi saa taas yhteyden Hermekseen.",
+    restarting: "Korjattu. Helpovi käynnistyy uudelleen ja ottaa korjauksen käyttöön…",
+    notDone: "Helpovi ei vieläkään saa yhteyttä Hermekseen. Syy näkyy yllä viimeisissä vaiheissa.",
     failed: "Korjaus jäi kesken. Yritä uudelleen.",
-    notInstalled: "Tätä palvelinta ei ole asennettu niin, että Novogent voisi korjata sen.",
+    notInstalled: "Tätä palvelinta ei ole asennettu niin, että Helpovi voisi korjata sen.",
   },
-  readOnly: "Vain Novogentin asentaja voi muuttaa tätä.",
+  readOnly: "Vain Helpovin asentaja voi muuttaa tätä.",
   mainBot: {
     fallback: "Pääbottisi",
   },
@@ -133,7 +133,7 @@ export const settings: Translated = {
     choose: "Valitse kuva",
     change: "Vaihda",
     remove: "Poista",
-    unreadable: "Novogent ei pysty avaamaan tiedostoa kuvana. Valitse PNG, JPEG, WebP tai SVG.",
+    unreadable: "Helpovi ei pysty avaamaan tiedostoa kuvana. Valitse PNG, JPEG, WebP tai SVG.",
   },
   profile: {
     title: "Profiili",
@@ -164,27 +164,27 @@ export const settings: Translated = {
   backups: {
     title: "Varmuuskopiointi",
     intro:
-      "Novogent varmuuskopioi aikataulusi mukaan työtilan tiedot, tilit, työkansion ja muistin. Mukaan tulevat myös jokaisen yhdistetyn tietokoneen Botit, keskustelut ja rutiinit.",
+      "Helpovi varmuuskopioi aikataulusi mukaan työtilan tiedot, tilit, työkansion ja muistin. Mukaan tulevat myös jokaisen yhdistetyn tietokoneen Botit, keskustelut ja rutiinit.",
     unavailable:
-      "Tämä palvelin toimii ilman asennuskansiota, joten se ei tee varmuuskopioita. Pysäytä Novogent ja kopioi sen datakansio itse.",
+      "Tämä palvelin toimii ilman asennuskansiota, joten se ei tee varmuuskopioita. Pysäytä Helpovi ja kopioi sen datakansio itse.",
     unavailableRestore:
-      "Palaa aiempaan tilaan pysäyttämällä Novogent, palauttamalla datakansio omasta kopiostasi ja käynnistämällä se uudelleen.",
+      "Palaa aiempaan tilaan pysäyttämällä Helpovi, palauttamalla datakansio omasta kopiostasi ja käynnistämällä se uudelleen.",
     off: {
       title: "Varmuuskopioi työtila säännöllisesti",
-      body: "Jokainen varmuuskopio salataan palautusavaimella, joka on vain sinulla. Ilman avainta varmuuskopiota ei avaa kukaan, ei edes Novogent.",
+      body: "Jokainen varmuuskopio salataan palautusavaimella, joka on vain sinulla. Ilman avainta varmuuskopiota ei avaa kukaan, ei edes Helpovi.",
       start: "Ota varmuuskopiointi käyttöön",
     },
     key: {
       title: "Palautusavaimesi",
-      body: "Säilytä avain salasananhallinnassa tai tulosta se ja pane varmaan talteen. Se avaa kaikki tästä eteenpäin tehdyt varmuuskopiot. Novogent ei säilytä avainta eikä voi näyttää sitä uudelleen.",
+      body: "Säilytä avain salasananhallinnassa tai tulosta se ja pane varmaan talteen. Se avaa kaikki tästä eteenpäin tehdyt varmuuskopiot. Helpovi ei säilytä avainta eikä voi näyttää sitä uudelleen.",
       replacing:
         "Aiemmat varmuuskopiot avautuvat edelleen vain vanhalla avaimella. Säilytä se, kunnes ne on poistettu.",
       copy: "Kopioi",
       copied: "Kopioitu",
       save: "Tallenna tiedostona",
-      fileName: "novogent-palautusavain.txt",
+      fileName: "helpovi-palautusavain.txt",
       fileText:
-        "# Novogentin palautusavain\n# Avaa tällä avaimella tehdyt varmuuskopiot: novogent restore --key-file <tämä tiedosto> tai age -d -i <tämä tiedosto>.\n{{key}}\n",
+        "# Helpovin palautusavain\n# Avaa tällä avaimella tehdyt varmuuskopiot: helpovi restore --key-file <tämä tiedosto> tai age -d -i <tämä tiedosto>.\n{{key}}\n",
       saved: "Tallensin palautusavaimen",
       turnOn: "Ota varmuuskopiointi käyttöön",
       useNew: "Käytä uutta avainta",
@@ -202,7 +202,7 @@ export const settings: Translated = {
     },
     steps: {
       hermes: "Varmuuskopioidaan Botteja",
-      database: "Varmuuskopioidaan Novogentin tietoja",
+      database: "Varmuuskopioidaan Helpovin tietoja",
       memory: "Varmuuskopioidaan muistia",
       archive: "Salataan varmuuskopiota",
       folder: "Kopioidaan kansioon",
@@ -216,7 +216,7 @@ export const settings: Translated = {
         "Botit työskentelivät, kun varmuuskopiota tehtiin, joten kopiota ei säilytetty. Yritä uudelleen, kun ne ovat valmiit.",
       hermes:
         "Hermes ei pystynyt varmuuskopioimaan tietojaan. Tarkista, että se on käynnissä, ja yritä uudelleen.",
-      database: "Novogentin tietoja ei voitu lukea.",
+      database: "Helpovin tietoja ei voitu lukea.",
       archive: "Varmuuskopiota ei voitu kirjoittaa. Tarkista palvelimen vapaa levytila.",
     },
     missingMachines:
@@ -226,16 +226,16 @@ export const settings: Translated = {
     missingHermesFiles:
       "Hermes jätti viimeisimmästä varmuuskopiosta pois muutaman tiedoston. Kaikki muu on mukana.",
     missingMemoryElsewhere:
-      "Muisti toimii omana palvelunaan, jota Novogent ei voi varmuuskopioida täältä, joten sen tietokanta ei ole varmuuskopiossa. Varmuuskopioi se siellä, missä se toimii. Palautus jättää sen ennalleen.",
+      "Muisti toimii omana palvelunaan, jota Helpovi ei voi varmuuskopioida täältä, joten sen tietokanta ei ole varmuuskopiossa. Varmuuskopioi se siellä, missä se toimii. Palautus jättää sen ennalleen.",
     sameVolume:
-      "Novogent toimii kontissa, ja nämä varmuuskopiot ovat samalla levyllä kuin työtila. Jos levy menetetään, ne häviävät mukana. Ota alta käyttöön ”Kopioi S3-tallennustilaan” tai lataa varmuuskopio ja säilytä se muualla.",
+      "Helpovi toimii kontissa, ja nämä varmuuskopiot ovat samalla levyllä kuin työtila. Jos levy menetetään, ne häviävät mukana. Ota alta käyttöön ”Kopioi S3-tallennustilaan” tai lataa varmuuskopio ja säilytä se muualla.",
     leftOut: {
       title: "Ei varmuuskopiossa",
       signIns:
         "Sivustot, joille Botit ovat kirjautuneet selaimessaan. Kirjaa ne uudelleen palautuksen jälkeen.",
       downloads:
         "Se, minkä Bottien työkalut voivat ladata uudelleen, kuten paikalliset mallit, ohjelmat ja välimuistit. Ensimmäinen käyttö palautuksen jälkeen kestää kauemmin.",
-      memory: "Muistipalvelun tietokanta, jota Novogent ei itse ylläpidä.",
+      memory: "Muistipalvelun tietokanta, jota Helpovi ei itse ylläpidä.",
     },
     folderFailed: "Viimeisintä varmuuskopiota ei voitu kopioida kansioon.",
     s3Failed: "Viimeisintä varmuuskopiota ei voitu lähettää tallennustilaan.",
@@ -282,12 +282,12 @@ export const settings: Translated = {
       footer:
         "Kansio palvelimen tietokoneella, esimerkiksi toisella levyllä tai synkronointisovelluksen kansiossa. Jokainen varmuuskopio kopioidaan myös sinne.",
       label: "Kansio",
-      hint: "Olemassa olevan kansion koko polku, esimerkiksi /mnt/backup/novogent",
+      hint: "Olemassa olevan kansion koko polku, esimerkiksi /mnt/backup/helpovi",
       none: "Ei kansiota",
       save: "Tallenna",
       remove: "Lopeta kopiointi",
       unwritable:
-        "Novogent ei voi kirjoittaa tähän kansioon. Tarkista, että kansio on olemassa ja että palvelimella on siihen kirjoitusoikeus.",
+        "Helpovi ei voi kirjoittaa tähän kansioon. Tarkista, että kansio on olemassa ja että palvelimella on siihen kirjoitusoikeus.",
     },
     s3: {
       title: "Kopioi S3-tallennustilaan",
@@ -300,7 +300,7 @@ export const settings: Translated = {
       regionHint: "Cloudflare R2: auto",
       bucket: "Säilö",
       prefix: "Kansio säilössä",
-      prefixHint: "Valinnainen, loppuun /, esimerkiksi novogent/",
+      prefixHint: "Valinnainen, loppuun /, esimerkiksi helpovi/",
       accessKeyId: "Käyttöavaimen tunnus",
       secretAccessKey: "Salainen käyttöavain",
       secretKept: "Jätä tyhjäksi, jos haluat säilyttää tallennetun avaimen",
@@ -320,32 +320,32 @@ export const settings: Translated = {
     restore: {
       title: "Palautus",
       footer:
-        "Novogent varmuuskopioi ensin tämän palvelimen, jotta voit kumota palautuksen. Palautus korvaa työtilan tiedot ja kirjaa kaikki ulos. Jos joltakulta on otettu Botti pois varmuuskopion jälkeen, hän ei saa sitä takaisin. Uudella tietokoneella vain omistajat pitävät aluksi Bottinsa. Kun painat ”Kumoa” tiimikaavion kohdassa ”Kaavion viimeisimmät muutokset”, kaikki saavat omansa takaisin kerralla.",
+        "Helpovi varmuuskopioi ensin tämän palvelimen, jotta voit kumota palautuksen. Palautus korvaa työtilan tiedot ja kirjaa kaikki ulos. Jos joltakulta on otettu Botti pois varmuuskopion jälkeen, hän ei saa sitä takaisin. Uudella tietokoneella vain omistajat pitävät aluksi Bottinsa. Kun painat ”Kumoa” tiimikaavion kohdassa ”Kaavion viimeisimmät muutokset”, kaikki saavat omansa takaisin kerralla.",
       pairing:
-        "Avaa Novogentin työpöytäsovellus jokaisella pariliitetyllä tietokoneella. Käytä palautetusta varmuuskopiosta sen tietokoneen omaa arkistoa ja työtilasta saatavaa uutta pariliitoskoodia.",
+        "Avaa Helpovin työpöytäsovellus jokaisella pariliitetyllä tietokoneella. Käytä palautetusta varmuuskopiosta sen tietokoneen omaa arkistoa ja työtilasta saatavaa uutta pariliitoskoodia.",
       start: "Palauta varmuuskopio",
       startHint:
         "Palvelimelta, kansiosta, tallennustilasta tai tällä laitteella olevasta tiedostosta",
       container:
-        "Novogent toimii tässä kontissa. Palautus pysäyttää kontin ja asettaa varmuuskopion paikalleen, kun se käynnistyy uudelleen. Docker ja Coolify käynnistävät sen itsestään, ellei uudelleenkäynnistys ole pois käytöstä. Silloin käynnistä se itse.",
+        "Helpovi toimii tässä kontissa. Palautus pysäyttää kontin ja asettaa varmuuskopion paikalleen, kun se käynnistyy uudelleen. Docker ja Coolify käynnistävät sen itsestään, ellei uudelleenkäynnistys ole pois käytöstä. Silloin käynnistä se itse.",
       noService: {
         title: "Tämä palvelin ei voi käynnistää itseään uudelleen",
-        body: "Novogent pysähtyy palautuksen ajaksi, eikä täällä ole palvelua, joka käynnistäisi sen uudelleen. Suorita palvelimen tietokoneella komento novogent restore ja anna sille varmuuskopion tiedosto.",
+        body: "Helpovi pysähtyy palautuksen ajaksi, eikä täällä ole palvelua, joka käynnistäisi sen uudelleen. Suorita palvelimen tietokoneella komento helpovi restore ja anna sille varmuuskopion tiedosto.",
       },
       last: "Viimeisin palautus",
       stages: {
         fetching: "Ladataan varmuuskopiota tallennustilasta",
         opening: "Avataan varmuuskopiota",
         undoPoint: "Varmuuskopioidaan nykyinen tilanne, jotta palautuksen voi kumota",
-        stopping: "Pysäytetään Novogent ja sen Botit",
+        stopping: "Pysäytetään Helpovi ja sen Botit",
         hermes: "Palautetaan Botteja",
-        database: "Palautetaan Novogentin tietoja",
+        database: "Palautetaan Helpovin tietoja",
         workspace: "Palautetaan työkansiota",
         memory: "Palautetaan muistia",
-        starting: "Käynnistetään Novogent uudelleen",
+        starting: "Käynnistetään Helpovi uudelleen",
       },
       restarting:
-        "Novogent on pysäytetty palautuksen ajaksi. Tämä sivu jatkaa itsestään, kun se on taas käynnissä.",
+        "Helpovi on pysäytetty palautuksen ajaksi. Tämä sivu jatkaa itsestään, kun se on taas käynnissä.",
       done: "Palvelin palautettiin varmuuskopiosta: {{date}}.",
       undo: "Jos haluat kumota palautuksen, palauta sitä ennen tehty varmuuskopio ({{backup}}) samalla palautusavaimella.",
       changedUndo:
@@ -356,14 +356,14 @@ export const settings: Translated = {
       memoryFailed:
         "Muistia ei voitu palauttaa. Kohdassa Asetukset > Muisti näkyy, mitä se tarvitsee.",
       signIn:
-        "Novogent on taas käynnissä, ja siinä ovat varmuuskopion tilit. Kirjaudu jollakin niistä varmuuskopion aikaisilla kirjautumistiedoilla, niin näet, miten palautus päättyi.",
+        "Helpovi on taas käynnissä, ja siinä ovat varmuuskopion tilit. Kirjaudu jollakin niistä varmuuskopion aikaisilla kirjautumistiedoilla, niin näet, miten palautus päättyi.",
       signInAction: "Kirjaudu sisään",
       notBack:
-        "Novogent ei ole vielä palannut. Lataa tämä sivu uudelleen muutaman minuutin kuluttua. Jos se ei palaa, käynnistä Novogent tai sen kontti palvelimen tietokoneella.",
+        "Helpovi ei ole vielä palannut. Lataa tämä sivu uudelleen muutaman minuutin kuluttua. Jos se ei palaa, käynnistä Helpovi tai sen kontti palvelimen tietokoneella.",
       problems: {
         notInstalled: "Tällä palvelimella ei ole asennusta, jonka voisi palauttaa.",
         noService:
-          "Mikään palvelu ei käynnistä tätä palvelinta uudelleen palautuksen jälkeen. Suorita palvelimen tietokoneella komento novogent restore.",
+          "Mikään palvelu ei käynnistä tätä palvelinta uudelleen palautuksen jälkeen. Suorita palvelimen tietokoneella komento helpovi restore.",
         busy: "Varmuuskopiointi tai toinen palautus on käynnissä. Yritä uudelleen, kun se on valmis.",
         updating: "Hermestä päivitetään. Palauta varmuuskopio, kun päivitys on valmis.",
         noFile: "Varmuuskopio ei ole enää paikallaan. Valitse se uudelleen.",
@@ -371,15 +371,15 @@ export const settings: Translated = {
           "Varmuuskopiota ei voitu ladata tallennustilasta. Tarkista kohta ”Kopioi S3-tallennustilaan” ja yritä uudelleen.",
         wrongKey: "Tämä palautusavain ei avaa varmuuskopiota.",
         notABackup:
-          "Novogent ei pystynyt vahvistamaan tätä varmuuskopiota. Valitse toinen, täydellinen varmuuskopio.",
+          "Helpovi ei pystynyt vahvistamaan tätä varmuuskopiota. Valitse toinen, täydellinen varmuuskopio.",
         otherVersion:
-          "Varmuuskopion on tehnyt toinen Novogentin tai Hermeksen versio, joten mitään ei muutettu. Palauta se sillä versiolla, joka sen teki, ja päivitä vasta sen jälkeen.",
+          "Varmuuskopion on tehnyt toinen Helpovin tai Hermeksen versio, joten mitään ei muutettu. Palauta se sillä versiolla, joka sen teki, ja päivitä vasta sen jälkeen.",
         otherAccess:
-          "Täkäläiset tilit tai oikeudet ovat muuttuneet tämän varmuuskopion jälkeen, tai se on toisesta työtilasta, joten mitään ei muutettu. Palauta se uuteen, tyhjään Novogentiin ennen kuin kukaan luo siellä tilin.",
+          "Täkäläiset tilit tai oikeudet ovat muuttuneet tämän varmuuskopion jälkeen, tai se on toisesta työtilasta, joten mitään ei muutettu. Palauta se uuteen, tyhjään Helpoviin ennen kuin kukaan luo siellä tilin.",
         undoPoint:
           "Nykyistä tilannetta ei voitu varmuuskopioida ensin, joten mitään ei palautettu.",
         hermesRefused:
-          "Hermes ei hyväksynyt varmuuskopiota eikä palauttanut mitään. Tämä Novogent on ennallaan.",
+          "Hermes ei hyväksynyt varmuuskopiota eikä palauttanut mitään. Tämä Helpovi on ennallaan.",
         failed: "Palautus jäi kesken.",
         lost: "Palautus päättyi, mutta lopputuloksesta ei ole tietoa.",
       },
@@ -394,7 +394,7 @@ export const settings: Translated = {
           "Työtilan palautukseen tarvitaan täydellinen varmuuskopio. Valitse toinen varmuuskopio tai lähetä tiedosto.",
         unverified: "Vahvistamaton",
         checkOnOpen:
-          "Tätä tiedostoa ei ole vahvistettu. Novogent tarkistaa sen palautusavaimellasi, ennen kuin mitään korvataan.",
+          "Tätä tiedostoa ei ole vahvistettu. Helpovi tarkistaa sen palautusavaimellasi, ennen kuin mitään korvataan.",
         places: {
           here: "Palvelimella",
           folder: "Kansiossa",
@@ -415,20 +415,20 @@ export const settings: Translated = {
         keyHint:
           "Avain, jonka tallensit, kun varmuuskopiointi otettiin käyttöön. Sen alussa on AGE-SECRET-KEY-PQ-1.",
         warning:
-          "Novogent varmuuskopioi nykyiset tiedot, korvaa ne ja kirjaa kaikki ulos. Kirjaudu uudelleenkäynnistyksen jälkeen jollakin varmuuskopion tileistä.",
+          "Helpovi varmuuskopioi nykyiset tiedot, korvaa ne ja kirjaa kaikki ulos. Kirjaudu uudelleenkäynnistyksen jälkeen jollakin varmuuskopion tileistä.",
         run: "Palauta",
       },
     },
     moving: {
       title: "Siirtyminen toiselle tietokoneelle",
       steps:
-        "Tee täydellinen varmuuskopio ja sammuta vanha palvelin, jotta Botit toimivat vain yhdessä paikassa. Asenna sama Novogentin versio uudelle tietokoneelle. Suorita ennen kuin kukaan luo siellä tilin komento novogent restore varmuuskopiotiedostolla ja palautusavaimellasi.",
+        "Tee täydellinen varmuuskopio ja sammuta vanha palvelin, jotta Botit toimivat vain yhdessä paikassa. Asenna sama Helpovin versio uudelle tietokoneelle. Suorita ennen kuin kukaan luo siellä tilin komento helpovi restore varmuuskopiotiedostolla ja palautusavaimellasi.",
     },
   },
   remoteAccess: {
     title: "Etäkäyttö",
     intro:
-      "Miten puhelimet ja muut tietokoneet saavat yhteyden tähän Novogentiin kotona, toimistolla ja missä vain.",
+      "Miten puhelimet ja muut tietokoneet saavat yhteyden tähän Helpoviin kotona, toimistolla ja missä vain.",
     now: "Nyt",
     alsoAt: "Toimii myös näissä osoitteissa: {{addresses}}.",
     choose: "Vaihda tapaa",
@@ -456,7 +456,7 @@ export const settings: Translated = {
     },
     hostname: "Osoite verkkotunnuksessasi",
     hostnameHint:
-      "Esimerkiksi novogent.example.com, ilman alkua https://. Verkkotunnuksen täytyy olla Cloudflare-tililläsi.",
+      "Esimerkiksi helpovi.example.com, ilman alkua https://. Verkkotunnuksen täytyy olla Cloudflare-tililläsi.",
     signedIn: "Tämä tietokone on kirjautunut Cloudflareen.",
     signInFirst:
       "Cloudflare pyytää ensin kirjautumaan: tähän ilmestyy linkki, josta valitset verkkotunnuksen ja hyväksyt yhteyden.",
@@ -465,14 +465,14 @@ export const settings: Translated = {
     tokenStepsSocket:
       "Avaa Cloudflaren hallintapaneelissa Zero Trust > Networks > Tunnels ja luo tunneli (Cloudflared). Lisää public hostname, jonka palvelu on unix:{{socket}}. Kopioi sitten token siellä näkyvästä asennuskomennosta: se on pitkä teksti kohdan --token jälkeen.",
     token: "Tunnelin token",
-    tokenHint: "Pysyy tällä tietokoneella, ja vain Novogent voi lukea sen.",
+    tokenHint: "Pysyy tällä tietokoneella, ja vain Helpovi voi lukea sen.",
     proxyUrl: "Osoite, jonka ihmiset avaavat",
-    proxyUrlHint: "Esimerkiksi https://novogent.example.com.",
+    proxyUrlHint: "Esimerkiksi https://helpovi.example.com.",
     remoteProxy: "Välityspalvelin on toisella tietokoneella",
-    remoteProxyHint: "Silloin Novogent kuuntelee koko verkkoa eikä vain tätä tietokonetta.",
+    remoteProxyHint: "Silloin Helpovi kuuntelee koko verkkoa eikä vain tätä tietokonetta.",
     proxyAddress: "Välityspalvelimen IP-osoite",
     proxyAddressHint:
-      "Esimerkiksi 192.168.1.10. Novogent rajoittaa kirjautumisyrityksiä kävijää kohti ja hyväksyy tiedon kävijästä vain tästä osoitteesta.",
+      "Esimerkiksi 192.168.1.10. Helpovi rajoittaa kirjautumisyrityksiä kävijää kohti ja hyväksyy tiedon kävijästä vain tästä osoitteesta.",
     leaving:
       "Tämän sivun osoite {{address}} lakkaa toimimasta muutoksen jälkeen. Avaa sen jälkeen {{next}}. Tällä tietokoneella toimii aina http://localhost:{{port}}.",
     passkeys:
@@ -493,28 +493,28 @@ export const settings: Translated = {
     signInBody:
       "Avaa kirjautuminen, valitse verkkotunnus ja hyväksy. Tämä sivu jatkaa itsestään, kun olet hyväksynyt. Linkki toimii millä tahansa laitteella.",
     signInOpen: "Avaa Cloudflaren kirjautuminen",
-    restarting: "Tallennettu. Novogent käynnistyy uudelleen uudessa osoitteessa…",
-    back: "Etäkäyttö on muutettu. Novogent on nyt osoitteessa {{address}}.",
+    restarting: "Tallennettu. Helpovi käynnistyy uudelleen uudessa osoitteessa…",
+    back: "Etäkäyttö on muutettu. Helpovi on nyt osoitteessa {{address}}.",
     elsewhere:
-      "Tallennettu. Tämä osoite lakkaa nyt toimimasta. Avaa Novogent sen uudessa osoitteessa.",
+      "Tallennettu. Tämä osoite lakkaa nyt toimimasta. Avaa Helpovi sen uudessa osoitteessa.",
     openNew: "Avaa {{address}}",
-    later: "Tallennettu. Tulee voimaan, kun Novogent käynnistyy seuraavan kerran.",
-    timeout: "Novogent ei ole vielä käynnissä. Odota hetki ja lataa sivu uudelleen.",
+    later: "Tallennettu. Tulee voimaan, kun Helpovi käynnistyy seuraavan kerran.",
+    timeout: "Helpovi ei ole vielä käynnissä. Odota hetki ja lataa sivu uudelleen.",
     proxySettings:
       "Lisää nämä asetukset välityspalvelimeesi. Ne on tallennettu myös kansioon {{folder}}.",
     done: "Valmis",
     tryAgain: "Yritä uudelleen",
     replaceRecord: "Ohjaa tänne",
     notInstalled:
-      "Tätä Novogentia ei ole asennettu asennusohjelmalla, vaan se toimii esimerkiksi kontissa. Sen osoite asetetaan siellä, missä se toimii.",
+      "Tätä Helpovia ei ole asennettu asennusohjelmalla, vaan se toimii esimerkiksi kontissa. Sen osoite asetetaan siellä, missä se toimii.",
     answersAt: "Osoitteet: {{addresses}}.",
     problems: {
       busy: "Toinen muutos on kesken. Yritä uudelleen, kun se on valmis.",
       notInstalled:
-        "Tätä Novogentia ei ole asennettu asennusohjelmalla, joten sen osoite asetetaan siellä, missä se toimii.",
-      hostname: "Anna osoite, esimerkiksi novogent.example.com, ilman alkua https://.",
+        "Tätä Helpovia ei ole asennettu asennusohjelmalla, joten sen osoite asetetaan siellä, missä se toimii.",
+      hostname: "Anna osoite, esimerkiksi helpovi.example.com, ilman alkua https://.",
       token: "Tämä ei näytä tunnelin tokenilta.",
-      proxyUrl: "Anna koko osoite, esimerkiksi https://novogent.example.com.",
+      proxyUrl: "Anna koko osoite, esimerkiksi https://helpovi.example.com.",
       proxyAddress: "Anna IP-osoite, esimerkiksi 192.168.1.10.",
       noLanAddress: "Tällä tietokoneella ei ole osoitetta lähiverkossa.",
       download:
@@ -543,12 +543,12 @@ export const settings: Translated = {
     working: "Kun Botit työskentelevät",
     workingHint: "Tietokone pysyy hereillä niin kauan kuin yksikin sen Boteista työskentelee.",
     always: "Aina",
-    alwaysHint: "Tietokone pysyy hereillä niin kauan kuin Novogent on käynnissä.",
+    alwaysHint: "Tietokone pysyy hereillä niin kauan kuin Helpovi on käynnissä.",
     holding: "Pidetään nyt hereillä.",
     resting: "Ei pidetä nyt hereillä.",
     lid: "Kannettava siirtyy silti lepotilaan, kun sen kansi suljetaan.",
     notHere:
-      "Novogent toimii täällä kontissa, joten se ei voi pitää tietokonetta hereillä. Muuta lepotilan asetuksia tietokoneella, jolla kontti toimii.",
+      "Helpovi toimii täällä kontissa, joten se ei voi pitää tietokonetta hereillä. Muuta lepotilan asetuksia tietokoneella, jolla kontti toimii.",
     failed: "Asetusta ei voitu muuttaa. Yritä uudelleen.",
   },
   health: {
@@ -562,7 +562,7 @@ export const settings: Translated = {
     issuesCount_other: "{{count}} ongelmaa",
     issuesFailed: "Asetusten ongelmia ei voitu lukea.",
     codex:
-      "OpenAI:n malleilla tämän Botin vastaukset tekee Codex eikä Hermes. Novogent ei tue tätä: Botti ei voi silloin käyttää muistiaan eikä Novogentin työkaluja.",
+      "OpenAI:n malleilla tämän Botin vastaukset tekee Codex eikä Hermes. Helpovi ei tue tätä: Botti ei voi silloin käyttää muistiaan eikä Helpovin työkaluja.",
     codexLeave: "Käytä Hermestä",
     codexLeaveFor: "{{name}}: käytä Hermestä",
     codexLeft: "{{name}} vastaa seuraavasta viestistä alkaen Hermeksen kautta",
@@ -646,7 +646,7 @@ export const settings: Translated = {
       gateway: "Yhdyskäytävä",
       mcp: "Yhteydet",
       update: "Hermeksen päivitykset",
-      server: "Novogent-palvelin",
+      server: "Helpovi-palvelin",
     },
     levels: {
       all: "Kaikki",
@@ -657,7 +657,7 @@ export const settings: Translated = {
     lines: "Lokirivit",
     empty: "Ei osuvia rivejä.",
     noServerLog:
-      "Tätä palvelinta ei ole asennettu palveluksi, joten sen loki on siellä, missä Novogent käynnistettiin.",
+      "Tätä palvelinta ei ole asennettu palveluksi, joten sen loki on siellä, missä Helpovi käynnistettiin.",
     failed: "Lokia ei voitu lukea.",
   },
   server: {
@@ -667,10 +667,10 @@ export const settings: Translated = {
     healthy: "Toimii hyvin",
     degraded: "Vaatii huomiota",
     hermes: "Hermes",
-    plugin: "Novogent-lisäosa",
+    plugin: "Helpovi-lisäosa",
     pluginOff: "Pois käytöstä",
     pluginStopped:
-      "Työtilan toiminnot pysyvät piilossa, kunnes lisäosa on käytössä. Pyydä keskustelussa, että {{name}} ottaa novogent-lisäosan käyttöön Hermeksessä.",
+      "Työtilan toiminnot pysyvät piilossa, kunnes lisäosa on käytössä. Pyydä keskustelussa, että {{name}} ottaa helpovi-lisäosan käyttöön Hermeksessä.",
     background: "Viestisovellukset ja rutiinit",
     running: "Käynnissä",
     stopped: "Pysäytetty",
@@ -713,7 +713,7 @@ export const settings: Translated = {
       "Tämä voi kestää noin minuutin, minkä jälkeen työtila avautuu itsestään. Jos poistut sivulta, valmistelu jatkuu ja voit avata työtilan Asetuksista.",
     steps: {
       hermes: "Oma paikka Hermeksessä",
-      plugin: "Hermeksen ja Novogentin välinen yhteys",
+      plugin: "Hermeksen ja Helpovin välinen yhteys",
       start: "Tietokanta ja ensimmäinen käynnistys",
     },
     createFailed:
@@ -739,7 +739,7 @@ export const settings: Translated = {
       unpaired: "Vaatii pariliitoksen",
     },
     pending:
-      "Työt odottavat, kunnes Novogent on tarkistanut työtilan säännöt, budjetit, lisäosat ja tiedostojen käyttöoikeudet.",
+      "Työt odottavat, kunnes Helpovi on tarkistanut työtilan säännöt, budjetit, lisäosat ja tiedostojen käyttöoikeudet.",
     paused: "Yhdistä uudelleen, niin tietokone pääsee taas työtilaan.",
     unpaired: "Yhdistä tämä tietokone uudelleen luomalla uusi pariliitoskoodi.",
     address: "Tietokoneen osoite",
@@ -748,7 +748,7 @@ export const settings: Translated = {
     seen: "Viimeksi yhdistetty",
     never: "Ei koskaan",
     capabilities: "Ilmoitetut ominaisuudet",
-    pluginFailed: "Novogent-lisäosaa ei voitu tarkistaa.",
+    pluginFailed: "Helpovi-lisäosaa ei voitu tarkistaa.",
     noModules: "Ei moduuleja",
     roster: "Bottiluettelo",
     busyInput: "Viestit, kun Botti työskentelee",
@@ -785,7 +785,7 @@ export const settings: Translated = {
     "Huolto voi keskeyttää työt myös näillä koneilla: {{names}}. Yhdistä offline-tilassa olevat koneet uudelleen ja tee päivitys tai korjaus samalla kertaa kaikilla koneilla, jotka käyttävät samaa Hermestä.",
   unknownMachine: "tunnistamaton kone",
   updates: {
-    title: "Novogentin päivitykset",
+    title: "Helpovin päivitykset",
     notSetUp:
       "Tässä versiossa ei ole automaattisia päivityksiä. Se ei etsi uusia versioita itsestään.",
     neverChecked: "Ei vielä tarkistettu",
@@ -794,23 +794,23 @@ export const settings: Translated = {
     check: "Tarkista nyt",
     checking: "Tarkistetaan…",
     checkFailed: "Päivityksiä ei voitu tarkistaa. Yritä uudelleen.",
-    loadFailed: "Novogentin päivitystietoja ei voitu ladata.",
+    loadFailed: "Helpovin päivitystietoja ei voitu ladata.",
     problem: {
       unreachable:
-        "Viime tarkistuksessa ei saatu vastausta. Novogent yrittää uudelleen noin tunnin sisällä.",
+        "Viime tarkistuksessa ei saatu vastausta. Helpovi yrittää uudelleen noin tunnin sisällä.",
       refused:
-        "Viime tarkistuksessa löytyi jotain, mitä Novogentin tekijät eivät ole allekirjoittaneet. Sitä ei käytetty, ja tämä versio on yhä käytössä.",
+        "Viime tarkistuksessa löytyi jotain, mitä Helpovin tekijät eivät ole allekirjoittaneet. Sitä ei käytetty, ja tämä versio on yhä käytössä.",
       tooNew:
-        "Saatavilla on uusi versio, jota tämä versio ei osaa lukea. Suorita palvelimella komento novogent update tai asenna uusin työpöytäsovellus.",
+        "Saatavilla on uusi versio, jota tämä versio ei osaa lukea. Suorita palvelimella komento helpovi update tai asenna uusin työpöytäsovellus.",
       older:
         "Viime tarkistuksessa löytyi versio, joka on vanhempi kuin jo aiemmin löytynyt. Sitä ei käytetty.",
     },
     quiet: {
       unreached:
-        "Novogent ei ole saanut kahteen viikkoon yhteyttä päivitysosoitteeseensa, joten siltä saattaa puuttua tietoturvapäivityksiä. Tarkista palvelimen internetyhteys.",
-      old: "Novogent ei ole löytänyt kuukausiin mitään uutta. Jos tiedät, että uudempi versio on olemassa, tämä palvelin ei ehkä saa siihen yhteyttä.",
+        "Helpovi ei ole saanut kahteen viikkoon yhteyttä päivitysosoitteeseensa, joten siltä saattaa puuttua tietoturvapäivityksiä. Tarkista palvelimen internetyhteys.",
+      old: "Helpovi ei ole löytänyt kuukausiin mitään uutta. Jos tiedät, että uudempi versio on olemassa, tämä palvelin ei ehkä saa siihen yhteyttä.",
     },
-    waitingTitle: "Novogent {{version}}",
+    waitingTitle: "Helpovi {{version}}",
     urgency: {
       urgent: "Kiireellinen tietoturvapäivitys",
       security: "Tietoturvapäivitys",
@@ -822,19 +822,19 @@ export const settings: Translated = {
     hold: {
       ordinary: "Voit asentaa sen, kun sinulle sopii.",
       hermes:
-        "Tarvitaan Hermeksen versio {{hermes}} tai uudempi. Päivitä ensin Hermes alempana. Hermeksen päivitystä ei voi kumota, joten Novogent ei tee sitä itsestään.",
+        "Tarvitaan Hermeksen versio {{hermes}} tai uudempi. Päivitä ensin Hermes alempana. Hermeksen päivitystä ei voi kumota, joten Helpovi ei tee sitä itsestään.",
       shared:
-        "Toinen Novogent tällä tietokoneella käyttää samaa Hermestä, joten päivitys ei asennu itsestään. Valitse sopiva hetki ja asenna se tästä.",
+        "Toinen Helpovi tällä tietokoneella käyttää samaa Hermestä, joten päivitys ei asennu itsestään. Valitse sopiva hetki ja asenna se tästä.",
       off: "Automaattinen asennus on pois käytöstä, joten päivitys odottaa sinua.",
       takenBack: "Joku palasi tätä edeltävään versioon, joten päivitys ei asennu itsestään.",
       failed:
-        "Asennus on epäonnistunut useita kertoja, joten Novogent ei yritä sitä enää itsestään.",
+        "Asennus on epäonnistunut useita kertoja, joten Helpovi ei yritä sitä enää itsestään.",
     },
     way: {
       container:
-        "Tämä Novogent toimii Docker-levykuvasta. Ennen kuin päivität, tee varmuuskopio ja lataa se tai kopioi S3-tallennustilaan. Päivitä sitten levykuva siellä, missä ylläpidät sitä.",
+        "Tämä Helpovi toimii Docker-levykuvasta. Ennen kuin päivität, tee varmuuskopio ja lataa se tai kopioi S3-tallennustilaan. Päivitä sitten levykuva siellä, missä ylläpidät sitä.",
       noService:
-        "Tällä palvelimella ei ole taustapalvelua, joten se ei voi käynnistää itseään uudelleen. Saat uudet versiot suorittamalla palvelimella komennon novogent update.",
+        "Tällä palvelimella ei ole taustapalvelua, joten se ei voi käynnistää itseään uudelleen. Saat uudet versiot suorittamalla palvelimella komennon helpovi update.",
       development: "Tämä on kehitysversio. Se saa uudet versiot koodinsa mukana.",
       workspace:
         "Tämän palvelimen ensimmäinen työtila huolehtii kaikkien työtilojen päivityksistä. Näet ne sen asetuksissa.",
@@ -844,18 +844,18 @@ export const settings: Translated = {
     install: "Asenna nyt",
     postpone: "Lykkää päivällä",
     installHint:
-      "Novogent on asennuksen ajan poissa käytöstä minuutin tai pari. Bottisi jatkavat töitään.",
+      "Helpovi on asennuksen ajan poissa käytöstä minuutin tai pari. Bottisi jatkavat töitään.",
     failedAction: "Toiminto ei onnistunut. Sivu näyttää nyt ajantasaisen tilanteen.",
     running: {
-      starting: "Asennetaan Novogent {{version}}. Valmistellaan…",
-      downloading: "Asennetaan Novogent {{version}}. Ladataan…",
-      checking: "Asennetaan Novogent {{version}}. Tarkistetaan ladattua tiedostoa…",
-      installing: "Asennetaan Novogent {{version}}. Novogent on poissa käytöstä minuutin tai pari…",
+      starting: "Asennetaan Helpovi {{version}}. Valmistellaan…",
+      downloading: "Asennetaan Helpovi {{version}}. Ladataan…",
+      checking: "Asennetaan Helpovi {{version}}. Tarkistetaan ladattua tiedostoa…",
+      installing: "Asennetaan Helpovi {{version}}. Helpovi on poissa käytöstä minuutin tai pari…",
     },
-    lastDone: "Novogent {{version}} asennettiin {{time}}.",
-    lastFailed: "Novogentin version {{version}} asennus epäonnistui {{time}}. {{why}}",
+    lastDone: "Helpovi {{version}} asennettiin {{time}}.",
+    lastFailed: "Helpovin version {{version}} asennus epäonnistui {{time}}. {{why}}",
     why: {
-      busy: "Varmuuskopiointi tai jokin muu muutos oli kesken. Novogent yrittää uudelleen.",
+      busy: "Varmuuskopiointi tai jokin muu muutos oli kesken. Helpovi yrittää uudelleen.",
       download: "Lataus jäi kesken.",
       refused: "Ladattu tiedosto ei ollut allekirjoitettu versio, joten sitä ei käytetty.",
       hermes: "Hermes on liian vanha tälle versiolle.",
@@ -867,30 +867,30 @@ export const settings: Translated = {
       "Saat viestin ennen jokaista asennusta ja sen jälkeen. Muut päivitykset odottavat, kunnes asennat ne.",
     automaticFailed: "Muutos ei tallentunut. Yritä uudelleen.",
     tell: {
-      willTitle: "Novogent {{version}} korjaa tietoturvaongelman",
+      willTitle: "Helpovi {{version}} korjaa tietoturvaongelman",
       willBody:
         "Se asentuu itsestään, kun Bottisi ovat saaneet työnsä valmiiksi. Aikaisintaan: {{from}}. Viimeistään: {{latest}}. Voit lykätä asennusta kohdassa Asetukset > Palvelin.\n\n{{notes}}",
-      newTitle: "Novogent {{version}} on julkaistu",
+      newTitle: "Helpovi {{version}} on julkaistu",
       newBody: "Asenna se kohdassa Asetukset > Palvelin, kun sinulle sopii.\n\n{{notes}}",
-      needsTitle: "Novogent {{version}} korjaa tietoturvaongelman ja tarvitsee sinua",
+      needsTitle: "Helpovi {{version}} korjaa tietoturvaongelman ja tarvitsee sinua",
       needs: {
         hermes:
-          "Tarvitaan Hermeksen versio {{hermes}} tai uudempi. Hermeksen päivitystä ei voi kumota. Avaa Asetukset > Palvelin, päivitä ensin Hermes ja asenna sitten Novogent.",
+          "Tarvitaan Hermeksen versio {{hermes}} tai uudempi. Hermeksen päivitystä ei voi kumota. Avaa Asetukset > Palvelin, päivitä ensin Hermes ja asenna sitten Helpovi.",
         shared:
-          "Toinen Novogent tällä tietokoneella käyttää samaa Hermestä, joten päivitys ei asennu itsestään. Valitse sopiva hetki ja asenna se kohdassa Asetukset > Palvelin.",
+          "Toinen Helpovi tällä tietokoneella käyttää samaa Hermestä, joten päivitys ei asennu itsestään. Valitse sopiva hetki ja asenna se kohdassa Asetukset > Palvelin.",
         off: "Automaattinen asennus on pois käytöstä. Asenna päivitys kohdassa Asetukset > Palvelin.",
         container:
-          "Tämä Novogent toimii Docker-levykuvasta. Tee ensin varmuuskopio kohdassa Asetukset > Varmuuskopiointi ja lataa se. Päivitä sitten levykuva siellä, missä ylläpidät sitä.",
-        noService: "Asenna päivitys suorittamalla palvelimella komento novogent update.",
+          "Tämä Helpovi toimii Docker-levykuvasta. Tee ensin varmuuskopio kohdassa Asetukset > Varmuuskopiointi ja lataa se. Päivitä sitten levykuva siellä, missä ylläpidät sitä.",
+        noService: "Asenna päivitys suorittamalla palvelimella komento helpovi update.",
       },
-      doneTitle: "Novogent {{version}} on asennettu",
+      doneTitle: "Helpovi {{version}} on asennettu",
       doneBody: "Se korvasi version {{from}}. Kaikki toimii taas.",
-      failedTitle: "Novogentin versiota {{version}} ei voitu asentaa",
+      failedTitle: "Helpovin versiota {{version}} ei voitu asentaa",
       failedBody:
-        "Versio {{from}} on yhä käytössä, eikä Novogent yritä asennusta enää itsestään. Kohdassa Asetukset > Palvelin näkyy, mitä tapahtui.",
+        "Versio {{from}} on yhä käytössä, eikä Helpovi yritä asennusta enää itsestään. Kohdassa Asetukset > Palvelin näkyy, mitä tapahtui.",
       failedAgain:
-        "Versio {{from}} on yhä käytössä. Novogent yrittää asennusta uudelleen itsestään. Kohdassa Asetukset > Palvelin näkyy, mitä tapahtui.",
-      quietTitle: "Novogentilta saattaa puuttua päivityksiä",
+        "Versio {{from}} on yhä käytössä. Helpovi yrittää asennusta uudelleen itsestään. Kohdassa Asetukset > Palvelin näkyy, mitä tapahtui.",
+      quietTitle: "Helpovilta saattaa puuttua päivityksiä",
       quietBody:
         "Tämä palvelin ei ole saanut pitkään aikaan uutta tietoa päivityksistä. Syy näkyy kohdassa Asetukset > Palvelin.",
     },
@@ -899,21 +899,21 @@ export const settings: Translated = {
     start: "Päivitä",
     startUntested: "Päivitä silti",
     untested:
-      "Hermes {{version}} on julkaistu, mutta sitä ei ole vielä testattu tämän Novogentin kanssa",
+      "Hermes {{version}} on julkaistu, mutta sitä ei ole vielä testattu tämän Helpovin kanssa",
     untestedAny:
-      "Uudempi Hermes on julkaistu, mutta sitä ei ole vielä testattu tämän Novogentin kanssa",
+      "Uudempi Hermes on julkaistu, mutta sitä ei ole vielä testattu tämän Helpovin kanssa",
     untestedHint:
-      "Testattu versio tulee Novogentin päivityksen mukana. Jos päivität Hermeksen nyt, osa Novogentista voi lakata toimimasta, eikä Novogent voi palauttaa vanhaa Hermestä.",
-    ahead: "Hermes {{version}} on uudempi kuin versio, jonka kanssa tämä Novogent on testattu",
+      "Testattu versio tulee Helpovin päivityksen mukana. Jos päivität Hermeksen nyt, osa Helpovista voi lakata toimimasta, eikä Helpovi voi palauttaa vanhaa Hermestä.",
+    ahead: "Hermes {{version}} on uudempi kuin versio, jonka kanssa tämä Helpovi on testattu",
     aheadFine:
-      "Kaikki Novogentin käyttämät toiminnot ovat edelleen tallella. Jos Hermeksen toimintatapa on muuttunut, se ei näy tässä.",
+      "Kaikki Helpovin käyttämät toiminnot ovat edelleen tallella. Jos Hermeksen toimintatapa on muuttunut, se ei näy tässä.",
     aheadUnknown:
-      "Novogent ei voinut tarkistaa, ovatko kaikki sen käyttämät toiminnot edelleen tallella.",
+      "Helpovi ei voinut tarkistaa, ovatko kaikki sen käyttämät toiminnot edelleen tallella.",
     aheadAffected:
-      "Nämä eivät ehkä toimi, ennen kuin Novogent päivitetään: {{parts}}. Hermes ei enää tarjoa jotakin, mitä ne tarvitsevat.",
+      "Nämä eivät ehkä toimi, ennen kuin Helpovi päivitetään: {{parts}}. Hermes ei enää tarjoa jotakin, mitä ne tarvitsevat.",
     part: {
       connection: "yhteys Hermekseen",
-      plugin: "Novogentin lisäosa Hermeksessä",
+      plugin: "Helpovin lisäosa Hermeksessä",
       chat: "keskustelu",
       bots: "Botit",
       groups: "ryhmät",
@@ -941,33 +941,33 @@ export const settings: Translated = {
     cancel: "Peruuta päivitys",
     cancelling: "Peruutetaan päivitystä…",
     updating: "Päivitetään Hermestä…",
-    fitting: "Hermes on päivitetty. Novogent valmistautuu käyttämään sitä…",
+    fitting: "Hermes on päivitetty. Helpovi valmistautuu käyttämään sitä…",
     steps: "Hermeksen vaiheet",
     passed: "Tämä vaihtoehto ei ole enää käytettävissä.",
-    restarting: "Uusi Hermes on asennettu. Novogent käynnistyy uudelleen ja ottaa sen käyttöön…",
+    restarting: "Uusi Hermes on asennettu. Helpovi käynnistyy uudelleen ja ottaa sen käyttöön…",
     restartingVersion:
-      "Hermes {{version}} on asennettu. Novogent käynnistyy uudelleen ja ottaa sen käyttöön…",
+      "Hermes {{version}} on asennettu. Helpovi käynnistyy uudelleen ja ottaa sen käyttöön…",
     done: "Uusi Hermes on valmis, ja Bottisi ovat taas tavoitettavissa.",
     doneVersion: "Hermes {{version}} on valmis, ja Bottisi ovat taas tavoitettavissa.",
     note: "Hermes jätti sinulle yhden asian tehtäväksi:",
     notReached:
-      "Hermes päivitettiin, mutta Novogent ei saa siihen vielä yhteyttä. Yhteyden korjaaminen auttaa.",
+      "Hermes päivitettiin, mutta Helpovi ei saa siihen vielä yhteyttä. Yhteyden korjaaminen auttaa.",
     failed: "Päivitys jäi kesken. Jos jokin Botti ei vastaa, korjaa yhteys.",
     refused: "Hermes ei aloittanut päivitystä.",
-    lost: "Novogent ei enää tiedä, missä vaiheessa päivitys on. Tarkista hetken päästä uudelleen, ja jos jokin Botti ei vastaa, korjaa yhteys.",
+    lost: "Helpovi ei enää tiedä, missä vaiheessa päivitys on. Tarkista hetken päästä uudelleen, ja jos jokin Botti ei vastaa, korjaa yhteys.",
     cancelled: "Päivitys peruutettiin. Mikään ei muuttunut.",
     notInstalled:
-      "Tätä palvelinta ei ole asennettu niin, että Novogent voisi päivittää sen, joten Hermes päivitetään siellä, minne se on asennettu.",
+      "Tätä palvelinta ei ole asennettu niin, että Helpovi voisi päivittää sen, joten Hermes päivitetään siellä, minne se on asennettu.",
     elsewhere:
       "Tämä Hermes päivittyy ympäristönsä mukana, esimerkiksi kontin levykuvan päivityksessä, ei täältä.",
     hermesSays: "Hermeksen viesti",
   },
   whatsNew: {
     title: "Mitä uutta",
-    heading: "Uutta: Novogent {{version}}",
-    intro: "Novogent on päivitetty. Tässä uudistukset.",
+    heading: "Uutta: Helpovi {{version}}",
+    intro: "Helpovi on päivitetty. Tässä uudistukset.",
     row: "Mitä uutta",
-    rowHint: "Mitä tämä Novogentin versio toi tullessaan",
+    rowHint: "Mitä tämä Helpovin versio toi tullessaan",
     done: "Selvä",
     open: "Avaa",
     notes: {
@@ -1037,11 +1037,11 @@ export const settings: Translated = {
       },
       securityUpdates: {
         title: "Tietoturvapäivitykset asentuvat itsestään",
-        body: "Novogent asentaa nyt tietoturvapäivityksensä itse ja kertoo niistä omistajalle. Jos se ei onnistu, esimerkiksi Dockerissa, omistaja saa ilmoituksen, jossa on ohjeet. Omistaja voi poistaa toiminnon käytöstä kohdassa Asetukset > Palvelin.",
+        body: "Helpovi asentaa nyt tietoturvapäivityksensä itse ja kertoo niistä omistajalle. Jos se ei onnistu, esimerkiksi Dockerissa, omistaja saa ilmoituksen, jossa on ohjeet. Omistaja voi poistaa toiminnon käytöstä kohdassa Asetukset > Palvelin.",
       },
       botsCall: {
         title: "Botit voivat soittaa sinulle",
-        body: "Botti voi soittaa sinulle Novogentissa, kun olet pyytänyt sitä tai kun asia on tärkeä. Sinä valitset, mitkä Botit saavat soittaa ja milloin.",
+        body: "Botti voi soittaa sinulle Helpovissa, kun olet pyytänyt sitä tai kun asia on tärkeä. Sinä valitset, mitkä Botit saavat soittaa ja milloin.",
       },
       setupInChat: {
         title: "Käyttöönotto Botin kanssa keskustellen",
@@ -1053,7 +1053,7 @@ export const settings: Translated = {
       },
       cardsEverywhere: {
         title: "Piirretyt kortit näkyvät heti",
-        body: "Botin piirtämä kortti ei enää odota fontteja tai tyylejä muilta sivustoilta, ja se näkyy myös, kun avaat Novogentin osoitteessa ilman https-yhteyttä.",
+        body: "Botin piirtämä kortti ei enää odota fontteja tai tyylejä muilta sivustoilta, ja se näkyy myös, kun avaat Helpovin osoitteessa ilman https-yhteyttä.",
       },
       repliesStay: {
         title: "Vastaukset pysyvät paikoillaan",
@@ -1061,7 +1061,7 @@ export const settings: Translated = {
       },
       onAMac: {
         title: "Testattu Macilla",
-        body: "Novogentia on nyt käytetty Macilla, jossa on Applen siru: työpöytäsovellusta, taustalla toimivaa palvelinta, sen päivityksiä ja Cloudflare Tunnelia.",
+        body: "Helpovia on nyt käytetty Macilla, jossa on Applen siru: työpöytäsovellusta, taustalla toimivaa palvelinta, sen päivityksiä ja Cloudflare Tunnelia.",
       },
       pullToRefresh: {
         title: "Lataa sivu uudelleen vetämällä",
@@ -1148,7 +1148,7 @@ export const settings: Translated = {
     chatsLine: "Hermeksessä tällä palvelimella.",
     license: "Lisenssi",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Kaupalliseen käyttöön tarvitaan Novogentin kaupallinen lisenssi.",
+      "PolyForm Noncommercial 1.0.0. Kaupalliseen käyttöön tarvitaan Helpovin kaupallinen lisenssi.",
     diagnostics: "Lataa diagnostiikkatiedosto",
     diagnosticsPreparing: "Valmistellaan…",
     diagnosticsFooter:

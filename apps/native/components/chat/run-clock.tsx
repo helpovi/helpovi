@@ -1,4 +1,4 @@
-import { runFace } from "@novogent/core";
+import { runFace } from "@helpovi/core";
 import Svg, { Circle, Path } from "react-native-svg";
 import { useCSSVariable } from "uniwind";
 

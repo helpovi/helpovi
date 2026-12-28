@@ -1,7 +1,7 @@
-import { twelveHourClock } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Select } from "@novogent/ui/components/select";
-import { cn } from "@novogent/ui/lib/utils";
+import { twelveHourClock } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Select } from "@helpovi/ui/components/select";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useMemo } from "react";
 
 const pad = (n: number) => String(n).padStart(2, "0");

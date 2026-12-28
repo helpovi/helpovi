@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Cere un calendar Google",
     signInMail: "Contul Gmail cere o conectare nouă",
     signInCalendar: "Calendarul Google cere o conectare nouă",
-    askOwner: "Cere unui proprietar al acestui Novogent să îl conecteze.",
+    askOwner: "Cere unui proprietar al acestui Helpovi să îl conecteze.",
     unread: "Nu s-au putut verifica conturile",
     done: "Deja configurată cu {{bots}}",
   },
@@ -99,7 +99,7 @@ export const readyJobs: Translated = {
       "Să se uite acest Bot din când în când prin conturile conectate și să îți spună ce cere atenția ta?",
     does: "Citește e-mailul și calendarul conectate și ridică cel mult un card de fiecare dată, doar pentru tine.",
     never:
-      "Novogent refuză orice altceva la o verificare: nu trimite nimic, nu schimbă nimic și nu deschide niciun site. Poate lăsa o ciornă în căsuța ta poștală.",
+      "Helpovi refuză orice altceva la o verificare: nu trimite nimic, nu schimbă nimic și nu deschide niciun site. Poate lăsa o ciornă în căsuța ta poștală.",
     cost: "Fiecare verificare folosește puțin din contul tău AI, în fiecare zi.",
     often: "De câte ori pe zi?",
     times_one: "O dată",
@@ -147,13 +147,13 @@ export const readyJobs: Translated = {
     learn: {
       title: "Învață din e-mailurile trimise de tine",
       text_one:
-        "Novogent citește {{count}} conversație la care ai răspuns, se oprește și îți arată ce a învățat. Păstrezi, modifici sau ștergi fiecare parte. Niciun Bot nu folosește nimic ce nu ai păstrat.",
+        "Helpovi citește {{count}} conversație la care ai răspuns, se oprește și îți arată ce a învățat. Păstrezi, modifici sau ștergi fiecare parte. Niciun Bot nu folosește nimic ce nu ai păstrat.",
       text_few:
-        "Novogent citește {{count}} conversații la care ai răspuns, se oprește și îți arată ce a învățat. Păstrezi, modifici sau ștergi fiecare parte. Niciun Bot nu folosește nimic ce nu ai păstrat.",
+        "Helpovi citește {{count}} conversații la care ai răspuns, se oprește și îți arată ce a învățat. Păstrezi, modifici sau ștergi fiecare parte. Niciun Bot nu folosește nimic ce nu ai păstrat.",
       text_other:
-        "Novogent citește {{count}} de conversații la care ai răspuns, se oprește și îți arată ce a învățat. Păstrezi, modifici sau ștergi fiecare parte. Niciun Bot nu folosește nimic ce nu ai păstrat.",
+        "Helpovi citește {{count}} de conversații la care ai răspuns, se oprește și îți arată ce a învățat. Păstrezi, modifici sau ștergi fiecare parte. Niciun Bot nu folosește nimic ce nu ai păstrat.",
       privacy:
-        "Serviciul AI folosit de {{bot}} citește aceste e-mailuri. Novogent ascunde mai întâi adresele, numerele lungi și numele pe care le recunoaște și nu păstrează niciun e-mail.",
+        "Serviciul AI folosit de {{bot}} citește aceste e-mailuri. Helpovi ascunde mai întâi adresele, numerele lungi și numele pe care le recunoaște și nu păstrează niciun e-mail.",
       mailbox: "Căsuța poștală",
       by: "Ce conversații?",
       byLabel: "O etichetă",
@@ -176,7 +176,7 @@ export const readyJobs: Translated = {
       ask: "Niciun Bot de-al tău nu are încă o căsuță poștală. Cere unui proprietar al acestui spațiu de lucru să conecteze una.",
       open: "Deschide conexiunile",
       notOwn:
-        "Novogent nu poate spune că {{mailbox}} este a ta, iar doar persoana care s-a conectat la o căsuță poate permite citirea ei. Dacă este a ta, elimin-o din Conexiuni și conectează-te din nou tu.",
+        "Helpovi nu poate spune că {{mailbox}} este a ta, iar doar persoana care s-a conectat la o căsuță poate permite citirea ei. Dacă este a ta, elimin-o din Conexiuni și conectează-te din nou tu.",
       notOwnAsk:
         "Altcineva s-a conectat la căsuța folosită de Boții tăi și doar acea persoană poate permite citirea ei. Căsuțele sunt conectate de proprietarii acestui spațiu de lucru.",
       nameless:
@@ -222,7 +222,7 @@ export const readyJobs: Translated = {
     forgotten: "Tot ce s-a învățat din e-mailul tău s-a șters.",
     offer: {
       title: "Să învețe cum răspunzi?",
-      text: "Novogent poate citi 30 de conversații la care ai răspuns, ca ciornele să sune ca tine. Alegi tu care și verifici ce a învățat. Serviciul AI al Botului citește acele e-mailuri.",
+      text: "Helpovi poate citi 30 de conversații la care ai răspuns, ca ciornele să sune ca tine. Alegi tu care și verifici ce a învățat. Serviciul AI al Botului citește acele e-mailuri.",
       open: "Vezi cum funcționează",
       notNow: "Nu acum",
     },
@@ -230,9 +230,9 @@ export const readyJobs: Translated = {
       signIn:
         "Conectarea la această căsuță s-a încheiat. Conectează-te din nou din Conexiunile Botului.",
       unreadable:
-        "Serviciul de e-mail nu a dat un răspuns pe care Novogent să îl poată citi. Încearcă din nou.",
+        "Serviciul de e-mail nu a dat un răspuns pe care Helpovi să îl poată citi. Încearcă din nou.",
       account:
-        "A răspuns altă căsuță decât cea aleasă, așa că Novogent s-a oprit și nu a păstrat nimic.",
+        "A răspuns altă căsuță decât cea aleasă, așa că Helpovi s-a oprit și nu a păstrat nimic.",
       signedOut:
         "Contul AI al acestui Bot nu este conectat. Conectează-te din nou în Setări, Modele.",
       model: "Serviciul AI al Botului nu a dat un răspuns folosibil. Încearcă din nou.",

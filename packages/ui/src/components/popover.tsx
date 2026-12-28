@@ -1,8 +1,8 @@
 "use client";
 
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
-import { usePopupLayer } from "@novogent/ui/hooks/use-popup-layer";
-import { cn } from "@novogent/ui/lib/utils";
+import { usePopupLayer } from "@helpovi/ui/hooks/use-popup-layer";
+import { cn } from "@helpovi/ui/lib/utils";
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />;
@@ -13,7 +13,7 @@ function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
 }
 
 /**
- * The floating panel on Novogent's elevated surface, anchored to its trigger or to `anchor`. Inside a sheet, pass
+ * The floating panel on Helpovi's elevated surface, anchored to its trigger or to `anchor`. Inside a sheet, pass
  * the `container` from `useDialogContainer` so the panel is not inert under the modal dialog; a
  * layer that provides `PopupLayer` (the phone's menu) needs none. `collisionBoundary` keeps the
  * panel inside an element (a chat's log) instead of the window; `collisionAvoidance` says which

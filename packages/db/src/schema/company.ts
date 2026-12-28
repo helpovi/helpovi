@@ -19,7 +19,7 @@ export interface ClosedListItem {
 
 /**
  * What a Bot decides and does alone (level 1) and what it decides and records (level 2), in the
- * company's words; empty keeps Novogent's wording. Level 3, a person's, is the closed list.
+ * company's words; empty keeps Helpovi's wording. Level 3, a person's, is the closed list.
  */
 export interface DecisionLevels {
   act: string | null;
@@ -34,7 +34,7 @@ const ADVICE_LEVELS = ["asked", "matters", "always"] as const;
 
 /**
  * The company's operating policy (plan 5.4), one row with the id `company`; a missing row means the
- * defaults. Every Bot reads it in its system prompt through Novogent's Hermes plugin.
+ * defaults. Every Bot reads it in its system prompt through Helpovi's Hermes plugin.
  */
 export const operatingPolicy = sqliteTable("operating_policy", {
   id: text("id").primaryKey(),
@@ -42,7 +42,7 @@ export const operatingPolicy = sqliteTable("operating_policy", {
   /** What a Bot may spend on one decision without a person, in US cents (Hermes counts dollars). */
   spendLimitCents: integer("spend_limit_cents").notNull(),
   closedList: text("closed_list", { mode: "json" }).$type<ClosedListItem[]>().notNull(),
-  /** Written to every Bot's Hermes setting when it changes, and to each Bot Novogent makes. */
+  /** Written to every Bot's Hermes setting when it changes, and to each Bot Helpovi makes. */
   approvalMode: text("approval_mode", { enum: APPROVAL_MODES }).notNull(),
   /** A Bot's message to someone outside the company waits as a draft a person sends or cancels. */
   holdSends: integer("hold_sends", { mode: "boolean" }).notNull().default(false),

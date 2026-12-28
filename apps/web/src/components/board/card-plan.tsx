@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { CardView } from "@novogent/api/schemas/board";
-import { isImageType, wallClock, dayKey } from "@novogent/core";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { CardView } from "@helpovi/api/schemas/board";
+import { isImageType, wallClock, dayKey } from "@helpovi/core";
 import {
   instantOf,
   startable,
@@ -13,11 +13,11 @@ import {
   useNewWait,
   useWhen,
   type Moment,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Switch } from "@novogent/ui/components/switch";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Switch } from "@helpovi/ui/components/switch";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Paperclip, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
 

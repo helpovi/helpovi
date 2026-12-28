@@ -27,7 +27,7 @@ const urls = { web: origin, server: origin, ownerCode: "" };
 const passed = (what: string) => console.log(`trial: ${what}`);
 
 // Commands start in the person's own folder. The names are the trial's own and go at its end.
-const tag = `novogent-trial-${Date.now().toString(36)}`;
+const tag = `helpovi-trial-${Date.now().toString(36)}`;
 const file = (name: string) => join(homedir(), `${tag}-${name}.txt`);
 const files = ["ran", "started", "late", "shared"];
 /** A length no other program on the computer sleeps for. */
@@ -45,7 +45,7 @@ const sleeping = (): number => {
   }
 };
 
-const data = mkdtempSync(join(tmpdir(), "novogent-trial-"));
+const data = mkdtempSync(join(tmpdir(), "helpovi-trial-"));
 writeFileSync(
   join(data, "desktop.json"),
   JSON.stringify({

@@ -9,7 +9,7 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 
-import { HERMES_MIN_VERSION, HERMES_TESTED_VERSION } from "@novogent/hermes/install";
+import { HERMES_MIN_VERSION, HERMES_TESTED_VERSION } from "@helpovi/hermes/install";
 import { z } from "zod";
 
 import { dumpLeavingRoom, freeBytes, KEEP_FREE_BYTES } from "./backup/archive";
@@ -83,7 +83,7 @@ function undoFiles(layout: Layout, folder: string) {
   const root = join(layout.home, "updates", folder);
   return {
     root,
-    database: join(root, "novogent.db"),
+    database: join(root, "helpovi.db"),
     trial: join(root, "trial.db"),
     memory: join(root, "honcho.dump"),
   };
@@ -293,15 +293,15 @@ async function startAndCheck(
 }
 
 /**
- * `novogent update`: installs the `novogent` package at `source` (the command's own, or the one the
+ * `helpovi update`: installs the `helpovi` package at `source` (the command's own, or the one the
  * desktop app carries) and switches the installation to it without risking its data. The server
  * keeps running while the version installs; then it stops, the database is saved as it is (and
- * memory's, when Novogent runs Honcho here), and the new version's migrations run on a copy first.
+ * memory's, when Helpovi runs Honcho here), and the new version's migrations run on a copy first.
  * Only a clean trial switches versions, and a version that does not answer puts the saved database
  * and the previous version back by itself. Hermes's own update cannot be taken back, so it runs after
  * the trial, `withHermes` or when the new version needs a newer Hermes than the installed one; one
- * that stays too old stops the update before it changes Novogent. The previous version stays for
- * `novogent rollback`.
+ * that stays too old stops the update before it changes Helpovi. The previous version stays for
+ * `helpovi rollback`.
  */
 export const update = (
   ui: Ui,
@@ -407,7 +407,7 @@ const isOld = (version: string | null): version is string =>
 /**
  * The installed Hermes, and whether this update brings it up too; false when it has to and another
  * installation shares it. A Hermes that does not run at all (null) does not hold the update back:
- * `novogent repair` finds it.
+ * `helpovi repair` finds it.
  */
 async function planHermes(
   ui: Ui,

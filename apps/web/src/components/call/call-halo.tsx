@@ -7,7 +7,7 @@ import {
   haloReach,
   haloRing,
   type CallPhase,
-} from "@novogent/core";
+} from "@helpovi/core";
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**

@@ -48,7 +48,7 @@ An owner away from the computer can see whether the server is healthy and act on
 
 ## Scope
 
-Build server health, Hermes and Novogent updates, connected machines, backups, logs, changes, local models, the memory service, remote access and moving a workspace. A step that needs the server's own computer says so and sends the link there. Changing remote access warns when it will cut off this phone, and the app finds the new address by itself where it can.
+Build server health, Hermes and Helpovi updates, connected machines, backups, logs, changes, local models, the memory service, remote access and moving a workspace. A step that needs the server's own computer says so and sends the link there. Changing remote access warns when it will cut off this phone, and the app finds the new address by itself where it can.
 
 ## Acceptance criteria
 

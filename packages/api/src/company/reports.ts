@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { report } from "@novogent/db/schema/reports";
-import { kanban, routines, type HermesHub } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { report } from "@helpovi/db/schema/reports";
+import { kanban, routines, type HermesHub } from "@helpovi/hermes";
 import { desc, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
@@ -17,7 +17,7 @@ import { BindingError } from "./bindings";
 import { CompanyDesk } from "./desk";
 import { EVERY_DAY, executeRoutine } from "./routine-actions";
 
-// Reports (ADR-024): what Bots publish with `publish_report`, and the two reviews Novogent sets up
+// Reports (ADR-024): what Bots publish with `publish_report`, and the two reviews Helpovi sets up
 // as Hermes cron jobs on the Bot the company picks (plan 5.4's learning loop). The weekly
 // scorecard is the goal desk's, composed from measurements when read.
 
@@ -31,15 +31,15 @@ export const publishArgs = z.object({
 });
 export type PublishArgs = z.infer<typeof publishArgs>;
 
-// The first line marks a job as Novogent's review, whatever a person renames it to or schedules it at.
+// The first line marks a job as Helpovi's review, whatever a person renames it to or schedules it at.
 const MARK: Record<ReviewKind, string> = {
-  weekly_review: "Novogent weekly review.",
-  nightly_review: "Novogent nightly review.",
-  morning_brief: "Novogent morning brief.",
+  weekly_review: "Helpovi weekly review.",
+  nightly_review: "Helpovi nightly review.",
+  morning_brief: "Helpovi morning brief.",
 };
 
 /**
- * The routines Novogent keeps on the review Bot, as Hermes cron jobs: the reviews, whose results
+ * The routines Helpovi keeps on the review Bot, as Hermes cron jobs: the reviews, whose results
  * arrive as reports, and the morning brief, which arrives as cards on the Hub.
  */
 export const REVIEWS: readonly {
@@ -101,14 +101,14 @@ export const REVIEWS: readonly {
   },
 ];
 
-/** Which of Novogent's reviews a cron job runs, by the mark on its instruction's first line. */
+/** Which of Helpovi's reviews a cron job runs, by the mark on its instruction's first line. */
 export function reviewOf(job: { prompt?: string | null }): ReviewKind | null {
   const first = (job.prompt ?? "").split("\n", 1)[0]?.trim();
   for (const review of REVIEWS) if (first === MARK[review.kind]) return review.kind;
   return null;
 }
 
-/** The review a routine runs while it keeps Novogent's name for it; null once a person renames it. */
+/** The review a routine runs while it keeps Helpovi's name for it; null once a person renames it. */
 export function namedReview(job: { prompt?: string | null; name?: string | null }, name: string) {
   const kind = reviewOf(job);
   return kind && REVIEWS.some((review) => review.kind === kind && review.name === name)

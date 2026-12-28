@@ -1,10 +1,10 @@
-import type { AnswerStyle } from "@novogent/api/schemas/bots";
+import type { AnswerStyle } from "@helpovi/api/schemas/bots";
 
-// A Bot's instructions are its SOUL.md, which a person reads and edits whole. Novogent writes only
-// their opening, who the Bot is (`@novogent/api/schemas/instructions`), and rewrites it when the
+// A Bot's instructions are its SOUL.md, which a person reads and edits whole. Helpovi writes only
+// their opening, who the Bot is (`@helpovi/api/schemas/instructions`), and rewrites it when the
 // name or the purpose changes, as long as the person left it as it was.
 
-/** Whether `soul` starts with `opening` as Novogent writes it, on lines of its own. */
+/** Whether `soul` starts with `opening` as Helpovi writes it, on lines of its own. */
 export function opensWith(soul: string, opening: string): boolean {
   if (!opening || !soul.startsWith(opening)) return false;
   const rest = soul.slice(opening.length);

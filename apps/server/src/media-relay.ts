@@ -1,18 +1,18 @@
-import { followAccess } from "@novogent/auth/bot-access";
-import { accessFor } from "@novogent/api/access/access";
-import { requireScreen } from "@novogent/api/access/reach";
-import { screenOwner } from "@novogent/api/company/computer-actions";
+import { followAccess } from "@helpovi/auth/bot-access";
+import { accessFor } from "@helpovi/api/access/access";
+import { requireScreen } from "@helpovi/api/access/reach";
+import { screenOwner } from "@helpovi/api/company/computer-actions";
 import {
   MEDIA_BACKLOG,
   type MediaPort,
   type MediaView,
   type MediaSink,
-} from "@novogent/api/company/media";
-import { mediaPort } from "@novogent/api/company/media-host";
-import { locateProfile } from "@novogent/api/company/profile-dispatch";
-import { speechWordsOf } from "@novogent/api/company/speech-words";
-import { LIVE_CLOSE as CLOSE } from "@novogent/api/schemas/computer";
-import { voiceSocketInSchema, type VoiceSocketIn } from "@novogent/api/schemas/voice";
+} from "@helpovi/api/company/media";
+import { mediaPort } from "@helpovi/api/company/media-host";
+import { locateProfile } from "@helpovi/api/company/profile-dispatch";
+import { speechWordsOf } from "@helpovi/api/company/speech-words";
+import { LIVE_CLOSE as CLOSE } from "@helpovi/api/schemas/computer";
+import { voiceSocketInSchema, type VoiceSocketIn } from "@helpovi/api/schemas/voice";
 import type { WebSocket } from "ws";
 
 import { watchSocket, type SocketPerson } from "./sockets";

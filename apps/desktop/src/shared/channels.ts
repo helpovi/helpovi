@@ -4,73 +4,73 @@
  * sender of every other message again, so a page never gains more by calling a channel directly.
  */
 export const CHANNELS = {
-  role: "novogent:role",
-  attention: "novogent:attention",
-  notify: "novogent:notify",
-  rest: "novogent:rest",
-  language: "novogent:language",
-  theme: "novogent:theme",
-  open: "novogent:open",
-  answer: "novogent:answer",
+  role: "helpovi:role",
+  attention: "helpovi:attention",
+  notify: "helpovi:notify",
+  rest: "helpovi:rest",
+  language: "helpovi:language",
+  theme: "helpovi:theme",
+  open: "helpovi:open",
+  answer: "helpovi:answer",
   /** A Bot's ringing call from the page, or null; and back, Decline pressed on its note. */
-  ring: "novogent:ring",
-  decline: "novogent:decline",
+  ring: "helpovi:ring",
+  decline: "helpovi:decline",
   /** "I didn't ask for this call" pressed on the note a Bot's call left. */
-  notAsked: "novogent:not-asked",
-  wake: "novogent:wake",
+  notAsked: "helpovi:not-asked",
+  wake: "helpovi:wake",
   /** Each press of the person in a document of the window, a frame's included. */
-  press: "novogent:press",
+  press: "helpovi:press",
   /** Synchronous, once before each window a document opens for a press (`main/new-windows.ts`). */
-  newWindow: "novogent:new-window",
-  openInBrowser: "novogent:open-in-browser",
-  menu: "novogent:menu",
-  openFile: "novogent:open-file",
-  companies: "novogent:companies",
-  companyLook: "novogent:company-look",
-  switchCompany: "novogent:switch-company",
-  openCompanyWindow: "novogent:open-company-window",
-  moveCompany: "novogent:move-company",
-  addCompany: "novogent:add-company",
+  newWindow: "helpovi:new-window",
+  openInBrowser: "helpovi:open-in-browser",
+  menu: "helpovi:menu",
+  openFile: "helpovi:open-file",
+  companies: "helpovi:companies",
+  companyLook: "helpovi:company-look",
+  switchCompany: "helpovi:switch-company",
+  openCompanyWindow: "helpovi:open-company-window",
+  moveCompany: "helpovi:move-company",
+  addCompany: "helpovi:add-company",
   /** A chat in a small window of its own, and what that window's title bar does. */
-  openAside: "novogent:open-aside",
-  asideOnTop: "novogent:aside-on-top",
-  asideToMain: "novogent:aside-to-main",
-  asideClose: "novogent:aside-close",
-  lockState: "novogent:lock-state",
-  setLock: "novogent:set-lock",
-  openWorkspace: "novogent:open-workspace",
-  manageWorkspaces: "novogent:manage-workspaces",
-  openAtLogin: "novogent:open-at-login",
-  setOpenAtLogin: "novogent:set-open-at-login",
-  setupState: "novogent:setup-state",
-  setupConnect: "novogent:setup-connect",
-  setupBack: "novogent:setup-back",
-  setupSwitch: "novogent:setup-switch",
-  setupCreateWorkspace: "novogent:setup-create-workspace",
-  setupCheck: "novogent:setup-check",
-  setupOpenLocal: "novogent:setup-open-local",
-  installStart: "novogent:install-start",
-  installEvent: "novogent:install-event",
-  installAnswer: "novogent:install-answer",
-  installCancel: "novogent:install-cancel",
-  installPickFolder: "novogent:install-pick-folder",
-  installLink: "novogent:install-link",
-  update: "novogent:update",
-  updateCheck: "novogent:update-check",
-  updateInstall: "novogent:update-install",
+  openAside: "helpovi:open-aside",
+  asideOnTop: "helpovi:aside-on-top",
+  asideToMain: "helpovi:aside-to-main",
+  asideClose: "helpovi:aside-close",
+  lockState: "helpovi:lock-state",
+  setLock: "helpovi:set-lock",
+  openWorkspace: "helpovi:open-workspace",
+  manageWorkspaces: "helpovi:manage-workspaces",
+  openAtLogin: "helpovi:open-at-login",
+  setOpenAtLogin: "helpovi:set-open-at-login",
+  setupState: "helpovi:setup-state",
+  setupConnect: "helpovi:setup-connect",
+  setupBack: "helpovi:setup-back",
+  setupSwitch: "helpovi:setup-switch",
+  setupCreateWorkspace: "helpovi:setup-create-workspace",
+  setupCheck: "helpovi:setup-check",
+  setupOpenLocal: "helpovi:setup-open-local",
+  installStart: "helpovi:install-start",
+  installEvent: "helpovi:install-event",
+  installAnswer: "helpovi:install-answer",
+  installCancel: "helpovi:install-cancel",
+  installPickFolder: "helpovi:install-pick-folder",
+  installLink: "helpovi:install-link",
+  update: "helpovi:update",
+  updateCheck: "helpovi:update-check",
+  updateInstall: "helpovi:update-install",
   /** Asks for the mark of one message to one Bot and conversation (`main/device/index.ts`). */
-  deviceMark: "novogent:device-mark",
+  deviceMark: "helpovi:device-mark",
   /** Asks for the app's own window about Bots on this computer, whose answers no page can read. */
-  openComputer: "novogent:open-computer",
+  openComputer: "helpovi:open-computer",
   /** "Show the screen" from the page's button; the shell answers with the finished picture. */
-  showScreen: "novogent:show-screen",
+  showScreen: "helpovi:show-screen",
   /** A picture the system shortcut took waits for this page, which asks for it with the second. */
-  picture: "novogent:picture",
-  takePicture: "novogent:take-picture",
+  picture: "helpovi:picture",
+  takePicture: "helpovi:take-picture",
 } as const;
 
 /**
- * `app`: the company's Novogent in the main window; `aside`: the same in a small chat window, whose
+ * `app`: the company's Helpovi in the main window; `aside`: the same in a small chat window, whose
  * page reports nothing for the company; `setup`: the local address page; `frame`: a frame inside any
  * of them, which gets no API; else nothing.
  */
@@ -97,7 +97,7 @@ export const isLockAfter = (value: unknown): value is LockAfter =>
 export interface RoleAnswer {
   role: PageRole;
   version: string;
-  /** The app page shows this computer's Novogent, so a picture its chat names can be read here. */
+  /** The app page shows this computer's Helpovi, so a picture its chat names can be read here. */
   pictures: boolean;
   installation: boolean;
   aside: AsideWindow | null;
@@ -111,10 +111,10 @@ export type ScreenAnswer = { ok: true; png: Uint8Array } | { ok: false; problem:
 
 /**
  * The scheme on which the shell shows a picture from this computer to the page of this computer's
- * Novogent: the page draws it but cannot read its bytes (no fetch, no CORS), so it can show what a
+ * Helpovi: the page draws it but cannot read its bytes (no fetch, no CORS), so it can show what a
  * Bot's step names on this computer without the page holding the file.
  */
-export const PICTURE_SCHEME = "novogent-picture";
+export const PICTURE_SCHEME = "helpovi-picture";
 
 /** The address of the picture at `path` on this computer, for an `<img>` of the app page. */
 export const pictureAddress = (path: string): string =>
@@ -186,7 +186,7 @@ export type UpdatePhase = "idle" | "checking" | "downloading" | "ready" | "faile
 
 /**
  * What the app tells every company's page about updates, once the page loads and on each change.
- * `local` is this computer's Novogent when it runs an older build than the one the app carries, as
+ * `local` is this computer's Helpovi when it runs an older build than the one the app carries, as
  * after the app updated and before the installation followed; the page offers the update when the
  * app's own is `ready` or `local` is set.
  */
@@ -202,7 +202,7 @@ export interface UpdateStatus {
   percent: number | null;
   /** When the last check ended, in milliseconds since the epoch. */
   checkedAt: number | null;
-  /** Whether a Novogent is installed on this computer, which an update of the app updates next. */
+  /** Whether a Helpovi is installed on this computer, which an update of the app updates next. */
   installed: boolean;
   local: { from: string; to: string } | null;
 }

@@ -9,7 +9,7 @@ import {
   fakeModelAt,
   fakeModelScript,
   fakeModelSource,
-} from "@novogent/scripts/src/dev-hermes.mjs";
+} from "@helpovi/scripts/src/dev-hermes.mjs";
 import { devHermesHome, devHermesLocks, devHermesVariant, repository } from "../paths.ts";
 import { hookPort } from "../workspaces.ts";
 import { restoreMemory } from "./bots.ts";
@@ -69,7 +69,7 @@ export function requireDevHermes(): number {
 
 /** A running web app does not prove that the plugin answers to this test server. */
 export function requireBotChannel(stack: StackUrls): void {
-  const path = join(devHermesHome, "novogent", "server.json");
+  const path = join(devHermesHome, "helpovi", "server.json");
   try {
     if (realpathSync(path) === path) {
       const channel: unknown = JSON.parse(readFileSync(path, "utf8"));
@@ -154,7 +154,7 @@ export async function startStack(options: StackOptions): Promise<Stack> {
   const { port: modelPort } = developmentHome(devHermesVariant);
   mkdirSync(devHermesLocks, { recursive: true, mode: 0o700 });
   const started: StartedProcess[] = [];
-  const temp = mkdtempSync(join(tmpdir(), "novogent-smoke-"));
+  const temp = mkdtempSync(join(tmpdir(), "helpovi-smoke-"));
   const onExit = () => killNow(started);
   process.once("exit", onExit);
 
@@ -181,7 +181,7 @@ export async function startStack(options: StackOptions): Promise<Stack> {
 
     // A run that was killed left them as they were.
     await restoreMemory();
-    const databaseUrl = `file:${join(temp, "novogent.db")}`;
+    const databaseUrl = `file:${join(temp, "helpovi.db")}`;
     await runToCompletion({
       name: "db-push",
       command: bin("packages/db", "drizzle-kit"),
@@ -219,16 +219,16 @@ export async function startStack(options: StackOptions): Promise<Stack> {
         DATABASE_URL: databaseUrl,
         // Per run and never written down: sessions die with the stack.
         BETTER_AUTH_SECRET: randomBytes(32).toString("hex"),
-        NOVOGENT_OWNER_CODE: ownerCode,
+        HELPOVI_OWNER_CODE: ownerCode,
         BETTER_AUTH_URL: server,
         CORS_ORIGIN: web,
         ...(options.alsoAt ? { TRUSTED_ORIGINS: options.alsoAt } : {}),
         HERMES_HOME: devHermesHome,
         HERMES_GATEWAY_LOCK_DIR: devHermesLocks,
-        NOVOGENT_WORKSPACE: workspace,
+        HELPOVI_WORKSPACE: workspace,
         ...hookPort(devHermesVariant),
-        NOVOGENT_HOME: scratchInstallation(join(temp, "installation"), serverPort),
-        NOVOGENT_TAKE_CHANNEL: "true",
+        HELPOVI_HOME: scratchInstallation(join(temp, "installation"), serverPort),
+        HELPOVI_TAKE_CHANNEL: "true",
       },
       logDir: options.logDir,
     };

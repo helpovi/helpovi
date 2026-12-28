@@ -7,7 +7,7 @@ export const readiness: Translated = {
     "Yang sudah ada di instalasi ini dan yang masih kurang. Pemilik yang akan melengkapinya.",
   ask: "Minta {{main}} menyelesaikan penyiapan",
   draft:
-    "Selesaikan penyiapan Novogent: periksa seberapa siap instalasinya, siapkan semua yang bisa kamu siapkan, lalu beri tahu saya apa saja yang hanya bisa saya lakukan.",
+    "Selesaikan penyiapan Helpovi: periksa seberapa siap instalasinya, siapkan semua yang bisa kamu siapkan, lalu beri tahu saya apa saja yang hanya bisa saya lakukan.",
   failed: "Saat ini kesiapan instalasi tidak bisa dibaca.",
   allSet: "Semua yang perlu disiapkan sudah siap.",
   todo_other: "{{count}} perlu dikerjakan",
@@ -30,7 +30,7 @@ export const readiness: Translated = {
     again: "Mulai penyiapan lagi",
     startLine:
       "{{main}} mulai dengan sebuah pekerjaan untuk Anda dan mengangkat sisanya saat diperlukan.",
-    draft: "Ayo lanjutkan penyiapan Novogent.",
+    draft: "Ayo lanjutkan penyiapan Helpovi.",
     failed: "Penyiapan tidak berubah. Coba lagi.",
   },
   groups: {
@@ -83,9 +83,9 @@ export const readiness: Translated = {
       "Nonaktif. Server ini perlu dihubungkan ke layanan memori yang berjalan di tempat lain.",
     memorySettingUp: "Sedang disiapkan di server ini.",
     memorySetupFailed: "Gagal disiapkan di server ini.",
-    remoteReady: "Novogent bisa dibuka dari mana saja.",
+    remoteReady: "Helpovi bisa dibuka dari mana saja.",
     remoteLan: "Hanya di jaringan ini.",
-    remoteLocal: "Novogent hanya bisa dibuka di komputer ini.",
+    remoteLocal: "Helpovi hanya bisa dibuka di komputer ini.",
     remoteNotInstalled: "Diatur di tempat server ini berjalan.",
     backupsReady: "Aktif, dengan salinan di luar komputer ini.",
     backupsNoKey: "Nonaktif sampai kunci pemulihan dibuat.",
@@ -108,8 +108,8 @@ export const readiness: Translated = {
     hermesUpdateElsewhere:
       "Ada versi yang lebih baru; pembaruannya dilakukan di tempat Hermes dijalankan.",
     hermesUntested:
-      "Sudah versi terbaru untuk Novogent ini. Ada versi yang lebih baru, tetapi belum diuji.",
-    hermesAffects: "Versi yang terinstal membuat beberapa bagian Novogent tidak berfungsi.",
+      "Sudah versi terbaru untuk Helpovi ini. Ada versi yang lebih baru, tetapi belum diuji.",
+    hermesAffects: "Versi yang terinstal membuat beberapa bagian Helpovi tidak berfungsi.",
     messagingNone: "Belum ada yang terhubung.",
     messagingConnected_other: "{{count}} aplikasi terhubung.",
     messagingProblem_other: "{{count}} aplikasi perlu perhatian.",

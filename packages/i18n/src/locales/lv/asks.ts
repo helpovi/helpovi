@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Saglabā modeļu serveri visiem Botiem",
       },
       backups: {
-        restore: "Ar rezerves kopiju aizstāj visu šajā Novogent un pēc tam to restartē",
+        restore: "Ar rezerves kopiju aizstāj visu šajā Helpovi un pēc tam to restartē",
         setS3: "Iestata krātuvi, kurā augšupielādēt rezerves kopijas",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Atbloķē paroļu pārvaldnieku",
       },
       remoteAccess: {
-        change: "Maina to, kā Novogent sasniedzams no ārpuses",
+        change: "Maina to, kā Helpovi sasniedzams no ārpuses",
       },
       routines: {
         saveHook: "Iestata rutīnas webhook un tā slepeno atslēgu",

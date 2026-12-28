@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Ask } from "@novogent/api/schemas/chat";
-import type { CallerRosterBot, RosterWork } from "@novogent/api/schemas/roster";
-import { MARKED_UNREAD } from "@novogent/api/schemas/seen";
-import { plainLook } from "@novogent/avatar";
+import type { Ask } from "@helpovi/api/schemas/chat";
+import type { CallerRosterBot, RosterWork } from "@helpovi/api/schemas/roster";
+import { MARKED_UNREAD } from "@helpovi/api/schemas/seen";
+import { plainLook } from "@helpovi/avatar";
 
 import {
   blockRows,

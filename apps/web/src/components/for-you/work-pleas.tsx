@@ -1,8 +1,8 @@
-import type { MissedRoutines, WorkPlea } from "@novogent/api/schemas/pleas";
-import { pleaStanding } from "@novogent/core";
-import { useMissed, useRoutineWords, useWorkPlea } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
+import type { MissedRoutines, WorkPlea } from "@helpovi/api/schemas/pleas";
+import { pleaStanding } from "@helpovi/core";
+import { useMissed, useRoutineWords, useWorkPlea } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { AlarmClockOff, CirclePause } from "lucide-react";
 

@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import type { HermesHub } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import type { HermesHub } from "@helpovi/hermes";
 
 import { bindPrimary } from "./identity";
 

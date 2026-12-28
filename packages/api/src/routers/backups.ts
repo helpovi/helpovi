@@ -17,7 +17,7 @@ import {
   restoreWay,
   S3Error,
   scheduleRuns,
-} from "@novogent/installer/backup";
+} from "@helpovi/installer/backup";
 import { eventIterator, ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -56,7 +56,7 @@ import {
 
 // The installation's backups (Settings, Backups): only the superadmin sees, changes and restores
 // them, as a backup holds every secret of the company. The settings live in the installation's
-// folder beside its database, where `novogent backup` and `novogent restore` read them too.
+// folder beside its database, where `helpovi backup` and `helpovi restore` read them too.
 
 const notInstalled = () =>
   new ORPCError("PRECONDITION_FAILED", { message: "This server keeps no backups." });
@@ -203,7 +203,7 @@ export const backupsRouter = {
         // Asynchronous, as a folder on a slow or special file system can take long to answer.
         try {
           if (!(await stat(folder)).isDirectory()) throw new Error("not a folder");
-          const probe = join(folder, `.novogent-check-${process.pid}`);
+          const probe = join(folder, `.helpovi-check-${process.pid}`);
           await writeFile(probe, "");
           await rm(probe);
         } catch {
@@ -281,8 +281,8 @@ export const backupsRouter = {
    * Puts a backup in place of everything this installation holds: the Bots, their conversations,
    * the people and their sign-ins, the working folder and memory. It backs the installation up
    * first with the same recovery key (the `undo` its end names, restored the same way), then stops
-   * Novogent, restores and starts it again. The stream ends with `started` once the key opened the
-   * backup: Novogent is away for the minutes that follow, and `status` says how the restore ended
+   * Helpovi, restores and starts it again. The stream ends with `started` once the key opened the
+   * backup: Helpovi is away for the minutes that follow, and `status` says how the restore ended
    * once it is back. A restore already running is followed instead. A key that does not open the
    * backup is refused before anything stops.
    */

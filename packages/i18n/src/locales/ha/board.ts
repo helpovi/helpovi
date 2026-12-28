@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Saki a nan",
   cardMenu: "Zaɓuɓɓukan {{title}}",
   loadError: "An kasa karanta allon.",
-  unreachable: "Yanzu ba za a iya haɗuwa da allon ba. Novogent na ci gaba da gwadawa.",
+  unreachable: "Yanzu ba za a iya haɗuwa da allon ba. Helpovi na ci gaba da gwadawa.",
   offline: "Ba za a iya haɗuwa da wasu alluna ba. Wataƙila jerin ayyukan bai cika ba.",
   tasksUnavailable: "Ba za a iya ganin ayyuka ba",
   unknownBot: "Bot da ba a sani ba",
@@ -307,7 +307,7 @@ export const board: Translated = {
       "An mayar baya. Warware na mayar da ayyukan inda suke, amma ba ya ci gaba da aikin da aka tsayar.",
     undone: "Ayyukan sun koma inda suke",
     undoUnread:
-      "An sake mayar da wannan aikin a matsayin wanda aka gama. Novogent ya kasa gane ayyukan gaba da suka sake farawa, don haka ku duba allon.",
+      "An sake mayar da wannan aikin a matsayin wanda aka gama. Helpovi ya kasa gane ayyukan gaba da suka sake farawa, don haka ku duba allon.",
     undoPart_one: "An kasa mayar da aiki ɗaya. Ku duba shi a kan allon.",
     undoPart_other: "An kasa mayar da ayyuka {{count}}. Ku duba su a kan allon.",
   },

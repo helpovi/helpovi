@@ -67,7 +67,7 @@ export const routines: Translated = {
     unread: "从 {{date}} 起没人看过，运行频率已降低",
     unreadPaused: "从 {{date}} 起没人看过，已暂停",
     unreadHelp:
-      "有人打开某个结果或 Bot 的聊天后，它恢复原来的运行时间，并立即补跑一次遗漏的内容。Novogent 只记录有人看过，不记录是谁。",
+      "有人打开某个结果或 Bot 的聊天后，它恢复原来的运行时间，并立即补跑一次遗漏的内容。Helpovi 只记录有人看过，不记录是谁。",
     asBefore: "按原来运行",
     skip: "跳过本次",
     skipFor: "跳过 {{routine}} 的本次运行",
@@ -307,7 +307,7 @@ export const routines: Translated = {
     watches: "监看",
     watchesPage: "{{page}}。只有这个网页变化时才叫醒 Bot。",
     runsFirst: "先运行的文件",
-    runsFirstOutside: "{{file}}（在 Novogent 之外设置）",
+    runsFirstOutside: "{{file}}（在 Helpovi 之外设置）",
     runsFirstChanged:
       "这个文件或同一文件夹中的其他文件在设置后有改动，需要由所有者重新保存才会继续运行。",
     afterChanges: {

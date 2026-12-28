@@ -30,7 +30,7 @@ export class ShellPage {
 
   /** What a window needs to hold the page. */
   preferences(): WebPreferences {
-    const ses = session.fromPartition(`novogent-${this.host}`);
+    const ses = session.fromPartition(`helpovi-${this.host}`);
     if (!ses.protocol.isProtocolHandled(SETUP_SCHEME)) {
       const { dataImages } = this;
       servePage(join(this.directory, this.host), this.host, ses, { dataImages });

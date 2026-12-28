@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Akun baru perlu undangan. Minta tautannya kepada orang yang menyiapkan Novogent.",
+  signUpClosed: "Akun baru perlu undangan. Minta tautannya kepada orang yang menyiapkan Helpovi.",
   invitationInvalid:
     "Tautan undangan ini tidak berfungsi. Pastikan tautannya tersalin utuh, atau minta yang baru.",
   invitationExpired: "Undangan ini sudah kedaluwarsa. Minta tautan baru.",
@@ -18,7 +18,7 @@ export const errors: Translated = {
   passwordAlreadySet: "Akun ini sudah punya kata sandi. Muat ulang halaman untuk mengubahnya.",
   passkeyCancelled: "Permintaan kunci sandi ditutup. Coba lagi saat Anda siap.",
   passkeyWrongAddress:
-    "Kunci sandi berfungsi di alamat utama ruang kerja ini. Buka Novogent di sana atau pakai kata sandi.",
+    "Kunci sandi berfungsi di alamat utama ruang kerja ini. Buka Helpovi di sana atau pakai kata sandi.",
   passkeyExists: "Perangkat ini sudah punya kunci sandi untuk akun ini.",
   passkeyNotRecognized:
     "Kunci sandi ini sudah tidak terdaftar di sini. Masuk dengan kata sandi, lalu tambahkan yang baru.",
@@ -34,7 +34,7 @@ export const errors: Translated = {
   forbidden: "Akun Anda tidak boleh melakukan ini. Minta kepada pemilik.",
   unknown: "Terjadi kesalahan. Coba lagi.",
   page: "Halaman ini tidak bisa dibuka.",
-  pageUpdated: "Novogent sudah diperbarui. Memuat versi baru…",
+  pageUpdated: "Helpovi sudah diperbarui. Memuat versi baru…",
   pageRetry: "Muat ulang",
   noPage: "Tidak ada apa pun di alamat ini.",
   noPageBody: "Tautannya mungkin sudah lama, atau ada bagian yang hilang.",

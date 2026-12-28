@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Salta",
   welcome: {
-    title: "Ti presentiamo Novogent",
+    title: "Ti presentiamo Helpovi",
     body: "Bot che lavorano per te, sul tuo computer.",
     start: "Inizia",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Personalizzalo",
     body: "Scegli una lingua e un aspetto. Puoi cambiarli quando vuoi in Impostazioni.",
     detected: "È la lingua di questo dispositivo.",
-    fallback: "Novogent non parla ancora la lingua di questo dispositivo, quindi parte in inglese.",
+    fallback: "Helpovi non parla ancora la lingua di questo dispositivo, quindi parte in inglese.",
     continue: "Continua",
   },
   ready: {
     title: "Ci siamo quasi",
-    body: "Novogent si sta collegando a Hermes.",
+    body: "Helpovi si sta collegando a Hermes.",
     slow: "Ci vuole ancora un attimo. Il primo avvio può durare un paio di minuti.",
     failedTitle: "Hermes non risponde",
     failedBody:
-      "Il server di Novogent non riesce a comunicare con Hermes. Controlla che Hermes sia in esecuzione e riprova.",
+      "Il server di Helpovi non riesce a comunicare con Hermes. Controlla che Hermes sia in esecuzione e riprova.",
     retry: "Riprova",
     later: "Salta per ora",
   },
@@ -44,7 +44,7 @@ export const onboarding: Translated = {
     body: "È il primo Bot con cui parlerai. Puoi cambiargli nome quando vuoi.",
   },
   purpose: {
-    title: "Per cosa vuoi usare Novogent?",
+    title: "Per cosa vuoi usare Helpovi?",
     body: "La scelta cambia il menu e la prima chat con il tuo Bot. Tutte le funzioni restano disponibili.",
     personal: {
       title: "Assistente personale",
@@ -103,7 +103,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Il tuo spazio di lavoro è quasi pronto",
-    body: "Chi ha installato Novogent non ha ancora finito la configurazione. Appena finisce, questa pagina va avanti da sola.",
+    body: "Chi ha installato Helpovi non ha ancora finito la configurazione. Appena finisce, questa pagina va avanti da sola.",
     model: "Manca ancora un modello con cui far ragionare i Bot.",
     bot: "Il Bot principale si sta ancora preparando.",
     lookAround: "Dai comunque un’occhiata",

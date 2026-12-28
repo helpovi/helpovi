@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "ወደ መተግበሪያው መግባት",
     signInFirst: "መጀመሪያ እዚህ ይግቡ። ከዚያ መተግበሪያው የሚያሳየውን ኮድ ያጽድቁ።",
-    body: "የNovogent መተግበሪያ እንደ {{name}} ለመግባት እየጠየቀ ነው። የሚያጸድቁት መተግበሪያዎ አሁን ይህንኑ ኮድ ካሳየ ብቻ ነው።",
+    body: "የHelpovi መተግበሪያ እንደ {{name}} ለመግባት እየጠየቀ ነው። የሚያጸድቁት መተግበሪያዎ አሁን ይህንኑ ኮድ ካሳየ ብቻ ነው።",
     approve: "አጽድቅ",
     deny: "ውድቅ አድርግ",
     working: "በማስቀመጥ ላይ…",

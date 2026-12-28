@@ -1,4 +1,4 @@
-import { useKeptWords } from "@novogent/core/queries";
+import { useKeptWords } from "@helpovi/core/queries";
 import { toast } from "sonner";
 
 import { useBotNames } from "@/lib/use-bot-names";

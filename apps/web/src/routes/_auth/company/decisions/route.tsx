@@ -4,9 +4,9 @@ import {
   useBrowse,
   useDecisionBrowse,
   useDecisionGroups,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { createFileRoute, Outlet, useParams } from "@tanstack/react-router";
 
 import { DecisionFilters, DecisionPaneRow, DecisionSearch } from "@/components/company/decisions";

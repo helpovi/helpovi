@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
 import { View } from "react-native";
 
 /** How many rows a page draws at once: it scrolls as a whole, so each one costs from the start. */

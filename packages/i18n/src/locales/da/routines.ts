@@ -73,7 +73,7 @@ export const routines: Translated = {
     unread: "Kører sjældnere, fordi ingen har læst den siden {{date}}",
     unreadPaused: "Sat på pause, fordi ingen har læst den siden {{date}}",
     unreadHelp:
-      "Den kører igen til de sædvanlige tider, når nogen åbner et resultat eller Bottens chat, og så én gang med det samme for det udeladte. Novogent gemmer, at nogen har læst, aldrig hvem.",
+      "Den kører igen til de sædvanlige tider, når nogen åbner et resultat eller Bottens chat, og så én gang med det samme for det udeladte. Helpovi gemmer, at nogen har læst, aldrig hvem.",
     asBefore: "Kør som før",
     skip: "Spring denne kørsel over",
     skipFor: "Spring denne kørsel af {{routine}} over",
@@ -330,7 +330,7 @@ export const routines: Translated = {
     watches: "Holder øje med",
     watchesPage: "{{page}}. En kørsel vækker kun Botten, når siden er ændret.",
     runsFirst: "Kører først",
-    runsFirstOutside: "{{file}} (sat uden for Novogent)",
+    runsFirstOutside: "{{file}} (sat uden for Helpovi)",
     runsFirstChanged:
       "Filen, eller en ved siden af den, er ændret, siden den blev valgt. Den kører ikke, før en ejer gemmer den igen.",
     afterChanges: {

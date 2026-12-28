@@ -285,7 +285,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF dhe prezantime",
     intro:
-      "Pastaj Novogent i shfaq prezantimet në aplikacion dhe i ruan raportet si skedarë Word dhe PDF, dhe Botët i shikojnë dokumentet para se t’i dorëzojnë.",
+      "Pastaj Helpovi i shfaq prezantimet në aplikacion dhe i ruan raportet si skedarë Word dhe PDF, dhe Botët i shikojnë dokumentet para se t’i dorëzojnë.",
     open: "Konfiguro",
     size: "Kjo shkarkon rreth {{size}} në server dhe kërkon 3 GB hapësirë të lirë në diskun e tij. Nuk kushton asgjë.",
     small: "Kjo shkarkon disa programe të vogla në server. Nuk kushton asgjë.",
@@ -309,10 +309,10 @@ export const files: Translated = {
       try: "Është aty, por prova nuk dha asnjë dokument.",
     },
     byBot:
-      "Prezantimet dhe skedarët PDF kërkojnë LibreOffice, një program falas që Novogent nuk e sjell dot vetë në këtë server. Me këtë mund të merret {{main}}.",
+      "Prezantimet dhe skedarët PDF kërkojnë LibreOffice, një program falas që Helpovi nuk e sjell dot vetë në këtë server. Me këtë mund të merret {{main}}.",
     ask: "Pyet Botin {{main}}",
     draft:
-      "Instalo LibreOffice në këtë server, që Novogent të shfaqë prezantime dhe të ruajë skedarë PDF. Programi i tij quhet soffice.",
+      "Instalo LibreOffice në këtë server, që Helpovi të shfaqë prezantime dhe të ruajë skedarë PDF. Programi i tij quhet soffice.",
   },
   archive: {
     counting: "Po numërohen skedarët…",
@@ -337,8 +337,7 @@ export const files: Translated = {
         "{{name}} mban më shumë se 2000 skedarë ose 500 MB, prandaj nuk u shpaketua. Nuk u ruajt asgjë.",
       outside: "{{name}} përpiqet të shkruajë jashtë dosjes së vet, prandaj nuk u shpaketua.",
       locked: "{{name}} është me fjalëkalim. Shpaketoje në kompjuterin tënd dhe ngarko skedarët.",
-      broken:
-        "{{name}} ka dëmtime ose nuk është zip që Novogent mund ta lexojë. Nuk u ruajt asgjë.",
+      broken: "{{name}} ka dëmtime ose nuk është zip që Helpovi mund ta lexojë. Nuk u ruajt asgjë.",
       failed: "{{name}} nuk u shpaketua. Nuk u ruajt asgjë.",
     },
   },
@@ -462,8 +461,8 @@ export const files: Translated = {
     back: "{{name}} u kthye te ky version: {{when}}",
     backUnnamed: "U kthye versioni: {{when}}",
     tooLarge: "tepër i madh për t’u ruajtur, prandaj vetëm i renditur",
-    onlyListed: "Me {{size}} ky skedar është tepër i madh që Novogent të ruajë një kopje.",
-    note: "Novogent i ruan {{max}} versionet e fundit për {{days}} ditë, edhe pasi fshihet vetë skedari, dhe kopjet rezervë i përfshijnë. I hapin vetëm njerëzit e kësaj bisede.",
+    onlyListed: "Me {{size}} ky skedar është tepër i madh që Helpovi të ruajë një kopje.",
+    note: "Helpovi i ruan {{max}} versionet e fundit për {{days}} ditë, edhe pasi fshihet vetë skedari, dhe kopjet rezervë i përfshijnë. I hapin vetëm njerëzit e kësaj bisede.",
     others: "Të dorëzuar gjithashtu",
     othersNote: "Skedarë me emër gati të njëjtë, që Boti i ruajti në një vend tjetër.",
     use: "Përdore këtë version",
@@ -474,11 +473,11 @@ export const files: Translated = {
     forgotten: "Versionet u fshinë.",
     forgetFailed: "Versionet nuk u fshinë.",
     missing:
-      "Novogent nuk ruan më asnjë version të këtij skedari, ose ti nuk e hap dot bisedën e tij.",
+      "Helpovi nuk ruan më asnjë version të këtij skedari, ose ti nuk e hap dot bisedën e tij.",
     loadError: "Versionet e këtij skedari nuk u lexuan.",
     confirm: {
       title: "Të fshihen versionet e skedarit {{name}}?",
-      text: "Çdo version që ka ruajtur Novogent fshihet përgjithmonë. Vetë skedari mbetet ku e ruajti Boti. Kopjet rezervë të bëra më parë i kanë ende versionet.",
+      text: "Çdo version që ka ruajtur Helpovi fshihet përgjithmonë. Vetë skedari mbetet ku e ruajti Boti. Kopjet rezervë të bëra më parë i kanë ende versionet.",
       cancel: "Mbaji",
       confirm: "Fshi versionet",
     },
@@ -492,7 +491,7 @@ export const files: Translated = {
     },
     space: {
       title: "Hapësira për versionet e skedarëve",
-      note: "Novogent ruan versione të skedarëve që dorëzojnë Botët. Tani në përdorim: {{used}}. Kur mbushet, ikin të parët më të vjetrit.",
+      note: "Helpovi ruan versione të skedarëve që dorëzojnë Botët. Tani në përdorim: {{used}}. Kur mbushet, ikin të parët më të vjetrit.",
       nothing: "asgjë",
       failed: "Hapësira nuk u ndryshua.",
     },

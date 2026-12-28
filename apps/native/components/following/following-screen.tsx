@@ -1,17 +1,17 @@
-import type { Matter } from "@novogent/api/schemas/following";
+import type { Matter } from "@helpovi/api/schemas/following";
 import {
   useFollowing,
   useMatterActions,
   useMatterHistory,
   useMatterWords,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { EmptyState, ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { EmptyState, ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronDown, ChevronUp, Info, Pause, Play, X } from "lucide-react-native";
 import { type ReactNode, useState } from "react";
 import { View } from "react-native";

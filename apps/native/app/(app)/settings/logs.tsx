@@ -1,12 +1,12 @@
-import { isErrorLine, useAccessStatus, useServerLog } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Card } from "@novogent/ui-native/components/list";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Select } from "@novogent/ui-native/components/select";
-import { EmptyState, ListSkeleton } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import { isErrorLine, useAccessStatus, useServerLog } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Select } from "@helpovi/ui-native/components/select";
+import { EmptyState, ListSkeleton } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { RefreshCw } from "lucide-react-native";
 import { useRef } from "react";
@@ -21,7 +21,7 @@ import { useServerHome } from "@/components/settings/server-health";
 import { SettingsPage } from "@/components/settings/settings-page";
 
 /**
- * The owner reads the newest lines of Hermes's logs, each Bot's, and of Novogent's own server where
+ * The owner reads the newest lines of Hermes's logs, each Bot's, and of Helpovi's own server where
  * its installation keeps one: the log, the Bot, the lowest level and words to look for narrow them.
  */
 export default function LogsScreen() {

@@ -1,12 +1,12 @@
-import type { ModelChoice } from "@novogent/api/schemas/accounts";
-import type { EmbeddingModel, EmbeddingModels } from "@novogent/api/schemas/memory";
-import { searchEmbeddings, useEmbeddingFacts, useEmbeddingPick } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Select } from "@novogent/ui-native/components/select";
-import { ListSkeleton } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { ModelChoice } from "@helpovi/api/schemas/accounts";
+import type { EmbeddingModel, EmbeddingModels } from "@helpovi/api/schemas/memory";
+import { searchEmbeddings, useEmbeddingFacts, useEmbeddingPick } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Select } from "@helpovi/ui-native/components/select";
+import { ListSkeleton } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronDown, ChevronUp } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
@@ -20,7 +20,7 @@ const SEARCH_FROM = 8;
 
 /**
  * Memory's search model: a connected service, then one of the embedding models it offers with its
- * price, the one Novogent suggests first, or a model typed by name. Picking one tries it at the
+ * price, the one Helpovi suggests first, or a model typed by name. Picking one tries it at the
  * vector size memory uses before it is kept. It stands in a sheet.
  */
 export function EmbeddingPicker({
@@ -193,7 +193,7 @@ function Choices({
   );
 }
 
-/** A model named by hand, for a service whose list Novogent cannot read or a model it leaves out. */
+/** A model named by hand, for a service whose list Helpovi cannot read or a model it leaves out. */
 function TypedModel({
   initial,
   busy,

@@ -252,7 +252,7 @@ export const company: Translated = {
       "A döntések most nem tölthetők be. Ellenőrizd, hogy fut-e a szerver, majd próbáld újra.",
     search: "Döntés keresése",
     searchHint: "A Botok itt keresnek hasonló eseteket, mielőtt eléd hoznának egyet.",
-    forOwner: "Erre csak ennek a Novogentnek egy tulajdonosa válaszolhat.",
+    forOwner: "Erre csak ennek a Helpovinak egy tulajdonosa válaszolhat.",
     waiting: "Rád vár",
     waitingEmpty:
       "Semmi sem vár rád. Ha egy Botnak a döntésedre van szüksége, itt látod, és értesítést is kapsz.",
@@ -532,7 +532,7 @@ export const company: Translated = {
     introShort: "Minden Bot e szabályok szerint dolgozik.",
     loadError:
       "A működési szabályzat most nem tölthető be. Ellenőrizd, hogy fut-e a szerver, majd próbáld újra.",
-    neverChanged: "A Novogent alapértelmezései. Még senki sem módosította őket.",
+    neverChanged: "A Helpovi alapértelmezései. Még senki sem módosította őket.",
     changedBy: "{{name}} módosította, {{when}}",
     changedBySomeone: "Módosítva: {{when}}",
     changes: "Összes módosítás megtekintése",
@@ -563,8 +563,8 @@ export const company: Translated = {
       personDetail:
         "Minden, ami lent mindig emberhez kerül. A Bot előbb befejezi a munka többi részét, aztán eléd hozza a lehetőségeket, a javaslatát, a várakozás árát, és azt, hogy mit tesz, ha nem válaszolsz.",
       ownWords: "A te szavaiddal",
-      novogentWords: "A Novogent szövege",
-      footer: "Ha egy szintet üresen hagysz, a Novogent szövege marad érvényben.",
+      helpoviWords: "A Helpovi szövege",
+      footer: "Ha egy szintet üresen hagysz, a Helpovi szövege marad érvényben.",
     },
     spend: {
       title: "Költés",
@@ -672,7 +672,7 @@ export const company: Translated = {
         people: "Bárhol",
         peopleName: "Bárhol, az emberek saját számítógépén is",
         peopleFooter:
-          "Az asztali alkalmazásban bárki megengedheti egy Botnak, hogy az ő számítógépén dolgozzon. A Novogent ezt minden Botnál egyszer kérdezi meg.",
+          "Az asztali alkalmazásban bárki megengedheti egy Botnak, hogy az ő számítógépén dolgozzon. A Helpovi ezt minden Botnál egyszer kérdezi meg.",
         workspace: "Munkaterület",
         workspaceName: "Csak a munkaterület számítógépein",
         workspaceFooter:
@@ -684,7 +684,7 @@ export const company: Translated = {
       },
       lead: "Bekapcsolás előtt nézd meg, mi áll le.",
       promise:
-        "A Novogent nem ad a Botoknak sem másik számítógépet, sem távoli homokozót, sem felhős böngészőt. A keresőszolgáltatások, a csatlakoztatott szolgáltatások és a proxyk a saját címüket használják, és egy parancs továbbra is csatlakozhat máshová.",
+        "A Helpovi nem ad a Botoknak sem másik számítógépet, sem távoli homokozót, sem felhős böngészőt. A keresőszolgáltatások, a csatlakoztatott szolgáltatások és a proxyk a saját címüket használják, és egy parancs továbbra is csatlakozhat máshová.",
       container:
         "Ennek a számítógépnek az internetcímét használja, de saját böngészője van, és másik készüléknek látszik.",
       stops: "Ami most leáll",
@@ -703,9 +703,9 @@ export const company: Translated = {
       cards_other: "{{count}} nyitott kártyája várakozik.",
       machine: "Ezt a mentett számítógépet egy Bot sem éri el.",
       unguarded:
-        "Náluk ki van kapcsolva a Novogent bővítménye, ezért a szabály nem tudja visszatartani a parancsaikat és a böngészőjüket: {{names}}.",
+        "Náluk ki van kapcsolva a Helpovi bővítménye, ezért a szabály nem tudja visszatartani a parancsaikat és a böngészőjüket: {{names}}.",
       unchecked:
-        "Nem sikerült ellenőrizni, hol futnak a parancsaik és a böngészőjük: {{names}}. Ha a Novogent bővítménye nem tudja megállapítani a helyet, elutasítja a hívást.",
+        "Nem sikerült ellenőrizni, hol futnak a parancsaik és a böngészőjük: {{names}}. Ha a Helpovi bővítménye nem tudja megállapítani a helyet, elutasítja a hívást.",
       proxy:
         "Ennek a számítógépnek a kimenő forgalma proxyn megy át. Ezen a szabály nem változtat.",
       turnOn: "Bekapcsolás",
@@ -713,26 +713,26 @@ export const company: Translated = {
       onWorkspace: "A Botok mostantól nem dolgoznak az emberek saját számítógépén.",
       off: "A szabály kikapcsolva. Semmi sem került át máshová, és semmi sem indult újra.",
       offLater:
-        "A szabály ki van kapcsolva, de a Hermes nem vette át a módosítást. A Botjaid továbbra is elutasítják a munkát, amíg a Novogent újra el nem éri a Hermest.",
+        "A szabály ki van kapcsolva, de a Hermes nem vette át a módosítást. A Botjaid továbbra is elutasítják a munkát, amíg a Helpovi újra el nem éri a Hermest.",
       changed: "Közben megváltozott, mi állna le. Nézd át az új listát, majd kapcsold be.",
       failed: "Nem sikerült módosítani a szabályt. Semmi sem változott. Próbáld újra.",
       loadFailed: "Nem sikerült beolvasni, mi állna le.",
       inForce: "Ezen a munkaterületen a Botok csak a saját számítógépükön dolgoznak.",
       open: "Szabály megtekintése",
-      held: "A Botjaid továbbra is csak a saját számítógépükön dolgoznak. Ennek a munkaterületnek a szabálya többet is megengedne, de a Hermesükben még érvényben van egy olyan szabály, amely egy másik Novogenttől vagy ismeretlen helyről származik.",
+      held: "A Botjaid továbbra is csak a saját számítógépükön dolgoznak. Ennek a munkaterületnek a szabálya többet is megengedne, de a Hermesükben még érvényben van egy olyan szabály, amely egy másik Helpovitól vagy ismeretlen helyről származik.",
       heldWorkspace:
-        "A Botjaid továbbra sem dolgozhatnak az emberek saját számítógépén. Ennek a munkaterületnek a szabálya ki van kapcsolva, de a Hermesükben még érvényben van egy olyan, amely egy másik Novogenttől vagy ismeretlen helyről származik.",
+        "A Botjaid továbbra sem dolgozhatnak az emberek saját számítógépén. Ennek a munkaterületnek a szabálya ki van kapcsolva, de a Hermesükben még érvényben van egy olyan, amely egy másik Helpovitól vagy ismeretlen helyről származik.",
       heldAdvice:
-        "Csak akkor távolítsd el, ha egyetlen másik munkaterületnek sincs rá szüksége. Ha egy másik Novogent még használja ezt a Hermest, a következő indulásakor újra beállítja a szabályát.",
+        "Csak akkor távolítsd el, ha egyetlen másik munkaterületnek sincs rá szüksége. Ha egy másik Helpovi még használja ezt a Hermest, a következő indulásakor újra beállítja a szabályát.",
       lift: "Szabály eltávolítása",
       missing:
         "Ennek a munkaterületnek a szabálya be van kapcsolva, de a Botjaid Hermesében nincs meg, ezért nem tartja vissza a parancsaikat és a böngészőjüket.",
       missingOthers:
-        "Ennek a munkaterületnek a szabálya be van kapcsolva, de a Botjaid Hermesében nincs meg. Most csak egy másik Novogenttől vagy ismeretlen helyről származó szabály tartja vissza őket.",
+        "Ennek a munkaterületnek a szabálya be van kapcsolva, de a Botjaid Hermesében nincs meg. Most csak egy másik Helpovitól vagy ismeretlen helyről származó szabály tartja vissza őket.",
       missingAdvice:
-        "Ha ezeket a Botokat ez a Novogent futtatja, egy percen belül visszateszi a szabályt. Ha a figyelmeztetés nem tűnik el, már egy másik Novogent futtatja őket: állítsd le azt, vagy kapcsold be ott is a szabályt.",
+        "Ha ezeket a Botokat ez a Helpovi futtatja, egy percen belül visszateszi a szabályt. Ha a figyelmeztetés nem tűnik el, már egy másik Helpovi futtatja őket: állítsd le azt, vagy kapcsold be ott is a szabályt.",
       unseen:
-        "Ennek a munkaterületnek a szabálya be van kapcsolva, de a Novogent nem éri el a Botjaid Hermesét, ezért nem látja, hogy ott megvan-e a szabály.",
+        "Ennek a munkaterületnek a szabálya be van kapcsolva, de a Helpovi nem éri el a Botjaid Hermesét, ezért nem látja, hogy ott megvan-e a szabály.",
       unseenAdvice: "Ellenőrizd, hogy a Hermes telepítve van-e a szerveren, és hogy fut-e.",
       lifted: "Szabály eltávolítva. A Botjaid újra dolgozhatnak más számítógépeken is.",
     },
@@ -754,10 +754,10 @@ export const company: Translated = {
       remove: "„{{rule}}” szabály eltávolítása",
       removed: "Eltávolítva. A Botok ezt ismét megtehetik.",
       removedLater:
-        "Itt eltávolítva. Ahol a Hermes nem érhető el, ott addig érvényben marad, amíg a Novogent újra el nem éri.",
+        "Itt eltávolítva. Ahol a Hermes nem érhető el, ott addig érvényben marad, amíg a Helpovi újra el nem éri.",
       added: "Hozzáadva. A következő hívástól érvényes.",
       later:
-        "Itt hozzáadva. Még nem érvényes mindenhol: az egyik számítógép, amelyen a Botjaid dolgoznak, nem érhető el. Ott akkor lesz érvényes, amikor a Novogent eléri.",
+        "Itt hozzáadva. Még nem érvényes mindenhol: az egyik számítógép, amelyen a Botjaid dolgoznak, nem érhető el. Ott akkor lesz érvényes, amikor a Helpovi eléri.",
       failed: "Nem sikerült menteni. Próbáld újra.",
       full: "Már 100 szabály van. Előbb távolíts el egyet.",
       save: "Szabály mentése",
@@ -826,7 +826,7 @@ export const company: Translated = {
         goes: "Ez átmenne. Egyik szabály sem állítja meg.",
         refused: "Ezt elutasítaná ez a szabály: „{{rule}}”.",
         unread:
-          "Ezt elutasítanánk, mert a Botok számítógépén nem olvashatók a szabályok. A Novogent a következő csatlakozáskor újra beírja őket.",
+          "Ezt elutasítanánk, mert a Botok számítógépén nem olvashatók a szabályok. A Helpovi a következő csatlakozáskor újra beírja őket.",
         failed: "A Hermes nem válaszolt. Próbáld újra.",
       },
     },
@@ -993,7 +993,7 @@ export const company: Translated = {
     by: "{{name}} szüneteltette.",
     at: "A szerveren szüneteltették · {{time}}.",
     onServer: "A szerveren szüneteltették.",
-    holds: "A Novogent nem enged új munkát indítani. Ami már fut, még befejeződhet.",
+    holds: "A Helpovi nem enged új munkát indítani. Ami már fut, még befejeződhet.",
     paused: "Szüneteltetés kérve a teljes munkaterületre.",
     resumed: "A munkaterület szüneteltetése feloldva.",
     requested: "Szüneteltetés kérve",
@@ -1034,7 +1034,7 @@ export const company: Translated = {
     stoppedCount_other: "{{count}} Bot leállt, mert kimerült egy keret",
     lastFooter: "Minden limit a hónap végén érvényes keretet mutatja: {{month}}.",
     notRecordedTitle: "A múlt hónapról nincs adat",
-    notRecorded: "A Novogent attól a hónaptól őrzi a költést, amikor először olvasta ki a Botokét.",
+    notRecorded: "A Helpovi attól a hónaptól őrzi a költést, amikor először olvasta ki a Botokét.",
     loadError:
       "A költségkeret most nem tölthető be. Ellenőrizd, hogy fut-e a szerver, majd próbáld újra.",
     month: "{{month}}, eddig",
@@ -1077,7 +1077,7 @@ export const company: Translated = {
       "A modellje előfizetéssel fut, vagy nincs ára, ezért ez a keret nem tudja leállítani.",
     onPlan: "{{service}}-csomag:",
     footer:
-      "A költés a Hermes becslése a modellek ára alapján, attól kezdve, hogy a Novogent először kiolvasta. Csak a tulajdonos módosíthatja a kereteket, és csak ő állíthat újra munkába egy leállt Botot.",
+      "A költés a Hermes becslése a modellek ára alapján, attól kezdve, hogy a Helpovi először kiolvasta. Csak a tulajdonos módosíthatja a kereteket, és csak ő állíthat újra munkába egy leállt Botot.",
     set: "Megadás",
     change: "Módosítás",
     resume: "Folytatás",
@@ -1820,13 +1820,13 @@ export const company: Translated = {
       turnedOff: "{{name}} megtiltotta {{bot}} Botnak a munkát a saját számítógépén",
       used: "{{bot}} egy üzenethez {{name}} számítógépét használta",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} bekapcsolta a Novogent automatikus biztonsági frissítéseit",
-      automaticOff: "{{name}} kikapcsolta a Novogent automatikus biztonsági frissítéseit",
-      postponed: "{{name}} elhalasztotta a Novogent {{version}} telepítését",
-      asked: "{{name}} elindította a Novogent {{version}} telepítését",
-      installed: "A Novogent frissült: {{from}} helyett {{version}}",
-      failed: "A Novogent {{version}} telepítése nem sikerült, továbbra is {{from}} fut",
+    helpoviUpdate: {
+      automaticOn: "{{name}} bekapcsolta a Helpovi automatikus biztonsági frissítéseit",
+      automaticOff: "{{name}} kikapcsolta a Helpovi automatikus biztonsági frissítéseit",
+      postponed: "{{name}} elhalasztotta a Helpovi {{version}} telepítését",
+      asked: "{{name}} elindította a Helpovi {{version}} telepítését",
+      installed: "A Helpovi frissült: {{from}} helyett {{version}}",
+      failed: "A Helpovi {{version}} telepítése nem sikerült, továbbra is {{from}} fut",
     },
     undoneOwnComputerToast: "Visszavonva. Ennek a munkaterületnek a szabálya ki van kapcsolva.",
     undoneChannelOwnerToast: "Visszavonva. Ott újra a korábbi emberek döntenek.",
@@ -1844,7 +1844,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} rész azóta megváltozott vagy nem volt elérhető, ezért úgy maradt, ahogy van.",
     someone: "Valaki",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "ki dönt",
       spendLimitCents: "költési limit",

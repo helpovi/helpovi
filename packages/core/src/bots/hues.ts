@@ -1,4 +1,4 @@
-import { BOT_HUES, DEFAULT_BOT_HUE } from "@novogent/tokens";
+import { BOT_HUES, DEFAULT_BOT_HUE } from "@helpovi/tokens";
 
 /** A colour of the palette that none of these Bots wears yet. */
 export function freeHue(bots: Iterable<{ hue: number | null }>): number {

@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Dodaje server modela za sve Botove",
       },
       backups: {
-        restore: "Zamjenjuje sve u ovom Novogentu sigurnosnom kopijom i ponovo ga pokreće",
+        restore: "Zamjenjuje sve u ovom Helpoviju sigurnosnom kopijom i ponovo ga pokreće",
         setS3: "Postavlja pohranu na koju se otpremaju sigurnosne kopije",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Otključava upravitelj lozinki",
       },
       remoteAccess: {
-        change: "Mijenja način daljinskog pristupa Novogentu",
+        change: "Mijenja način daljinskog pristupa Helpoviju",
       },
       routines: {
         saveHook: "Postavlja webhook rutine i njegov tajni ključ",

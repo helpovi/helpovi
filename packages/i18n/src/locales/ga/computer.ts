@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Socraigh ríomhairí do do chuid Botanna",
     body: "Faigheann gach Bot deasc bheag dá chuid féin ar an bhfreastalaí, thart ar 200 MB, a shuiteáiltear uair amháin. Beidh tú in ann féachaint orthu ag obair ansin, agus an stiúir a ghlacadh nuair a bheidh tú ag teastáil.",
     member:
-      "Níl ríomhaire ag {{name}} fós. Tá an duine a shuiteáil Novogent in ann ceann a chur leis ón leathanach seo.",
+      "Níl ríomhaire ag {{name}} fós. Tá an duine a shuiteáil Helpovi in ann ceann a chur leis ón leathanach seo.",
     whatTitle: "Cad a shuiteáiltear",
     what: "Scáileán fíorúil agus deasc éadrom (TigerVNC agus Xfce) ó bhainisteoir pacáistí an fhreastalaí féin. Ní ritheann aon rud go dtí go gcuirtear ríomhaire Bot ar siúl.",
     start: "Socraigh",
@@ -188,7 +188,7 @@ export const computer: Translated = {
     needs: {
       docker: "Ní mór Docker nó Podman a bheith suiteáilte agus ag rith ar an bhfreastalaí.",
       dockerUnreachable:
-        "Ní féidir teacht ar Docker ón áit a bhfuil Novogent ag rith anseo, mar shampla ó choimeádán nach bhfuil Docker dá chuid féin aige.",
+        "Ní féidir teacht ar Docker ón áit a bhfuil Helpovi ag rith anseo, mar shampla ó choimeádán nach bhfuil Docker dá chuid féin aige.",
       ssh: "Teastaíonn seoladh an ríomhaire eile agus an t-ainm úsáideora le haghaidh logáil isteach.",
       modal: "Teastaíonn eochair cuntais Modal ar an bhfreastalaí.",
       daytona: "Teastaíonn eochair cuntais Daytona ar an bhfreastalaí.",

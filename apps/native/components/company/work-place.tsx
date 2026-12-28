@@ -1,17 +1,17 @@
-import type { WorkPlaceStops } from "@novogent/api/schemas/work-place";
+import type { WorkPlaceStops } from "@helpovi/api/schemas/work-place";
 import {
   useApi,
   useWorkPlaceEffect,
   useWorkPlaceNotice,
   useWorkPlaceRule,
   useWorkPlaceStops,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Info, TriangleAlert } from "lucide-react-native";
 import { View } from "react-native";
 

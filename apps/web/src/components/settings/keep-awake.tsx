@@ -1,5 +1,5 @@
-import { useKeepAwake } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useKeepAwake } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 
 import { ChoiceList } from "@/components/choice-list";
 import { ListSkeleton, LoadError } from "@/components/states";

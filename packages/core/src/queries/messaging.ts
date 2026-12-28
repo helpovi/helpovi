@@ -4,8 +4,8 @@ import {
   type ChannelSetups,
   type MessagingOverview,
   telegramTokenSchema,
-} from "@novogent/api/schemas/messaging";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/messaging";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 

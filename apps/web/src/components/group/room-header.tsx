@@ -1,7 +1,7 @@
-import type { MemberView } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import type { BotFaceState } from "@novogent/tokens";
-import { IconButton } from "@novogent/ui/components/button";
+import type { MemberView } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import type { BotFaceState } from "@helpovi/tokens";
+import { IconButton } from "@helpovi/ui/components/button";
 import { Ellipsis, PictureInPicture2 } from "lucide-react";
 import type { ReactNode } from "react";
 

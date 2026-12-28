@@ -7,54 +7,54 @@ import {
   appBackendInputSchema,
   appPagePathSchema,
   type OpenApp,
-} from "@novogent/api/schemas/apps";
-import type { AppRouterClient } from "@novogent/api/routers/index";
+} from "@helpovi/api/schemas/apps";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 
 import type { FrameTheme, PageFontFace } from "../chat/frame.ts";
 import { readPoint, type PointCommand, type PointReport } from "../chat/point.ts";
 import { readerZone } from "../reader-clock.ts";
 
 // A company app's page (ADR-028) runs in a frame of its own origin-less kind: it reaches the company
-// only through this bridge, which its host (Novogent's page, the phone app through ./carrier)
+// only through this bridge, which its host (Helpovi's page, the phone app through ./carrier)
 // answers as the person looking at it. The server puts `APP_BRIDGE` (./bridge-script) first in the page's head;
 // `createAppHost` is the host's half, the same on every client.
 
-/** What a page may ask the person to take with Novogent's own camera or recorder. */
+/** What a page may ask the person to take with Helpovi's own camera or recorder. */
 export type AppCapture = "photo" | "audio";
 
 /** A message the app's page posts to its host. */
 export type AppMessage =
-  | { type: "novogent:ready" }
-  | { type: "novogent:call"; id: number; action: string; input: unknown }
+  | { type: "helpovi:ready" }
+  | { type: "helpovi:call"; id: number; action: string; input: unknown }
   | {
-      type: "novogent:backend";
+      type: "helpovi:backend";
       id: number;
       method: string;
       path: string;
       query: unknown;
       body: unknown;
     }
-  | { type: "novogent:send"; id: number; prompt: string }
+  | { type: "helpovi:send"; id: number; prompt: string }
   /** The page asks the model of the app's Bot and waits for its answer. */
-  | { type: "novogent:ask"; id: number; prompt: string; schema: unknown }
+  | { type: "helpovi:ask"; id: number; prompt: string; schema: unknown }
   /** The page puts a file into one of its collections. */
-  | { type: "novogent:upload"; id: number; collection: string; name: string; file: Blob }
+  | { type: "helpovi:upload"; id: number; collection: string; name: string; file: Blob }
   /** The page reads a file kept in the app. */
-  | { type: "novogent:file"; id: number; file: string }
-  /** The page asks the person for a photo or a voice recording, which Novogent takes. */
-  | { type: "novogent:capture"; id: number; kind: AppCapture }
+  | { type: "helpovi:file"; id: number; file: string }
+  /** The page asks the person for a photo or a voice recording, which Helpovi takes. */
+  | { type: "helpovi:capture"; id: number; kind: AppCapture }
   /** The page hands over a file to download, where the frame it is in cannot download by itself. */
-  | { type: "novogent:save"; name: string; file: Blob }
+  | { type: "helpovi:save"; name: string; file: Blob }
   /** The page follows a collection's records from now on, or no longer with `on` false. */
-  | { type: "novogent:watch"; collection: string; on: boolean }
-  | { type: "novogent:navigate"; to: string }
-  | { type: "novogent:page"; page: string; replace: boolean }
-  | { type: "novogent:storage"; key: string; value: string | null }
+  | { type: "helpovi:watch"; collection: string; on: boolean }
+  | { type: "helpovi:navigate"; to: string }
+  | { type: "helpovi:page"; page: string; replace: boolean }
+  | { type: "helpovi:storage"; key: string; value: string | null }
   /** The page holds words the person typed and did not save, or with `on` false no longer. */
-  | { type: "novogent:typed"; on: boolean }
+  | { type: "helpovi:typed"; on: boolean }
   /** The person points at a part of the page, for a comment to the app's Bot. */
   | PointReport
-  | { type: "novogent:problem"; kind: "error" | "call"; message: string };
+  | { type: "helpovi:problem"; kind: "error" | "call"; message: string };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -73,13 +73,13 @@ export function readAppMessage(data: unknown): AppMessage | null {
   const { id } = value;
   const counted = typeof id === "number" && Number.isSafeInteger(id);
   switch (value.type) {
-    case "novogent:ready":
+    case "helpovi:ready":
       return { type: value.type };
-    case "novogent:call":
+    case "helpovi:call":
       return counted && typeof value.action === "string"
         ? { type: value.type, id: id as number, action: value.action, input: value.input }
         : null;
-    case "novogent:backend":
+    case "helpovi:backend":
       return counted && typeof value.method === "string" && typeof value.path === "string"
         ? {
             type: value.type,
@@ -90,15 +90,15 @@ export function readAppMessage(data: unknown): AppMessage | null {
             body: value.body,
           }
         : null;
-    case "novogent:send":
+    case "helpovi:send":
       return counted && typeof value.prompt === "string"
         ? { type: value.type, id: id as number, prompt: value.prompt }
         : null;
-    case "novogent:ask":
+    case "helpovi:ask":
       return counted && typeof value.prompt === "string"
         ? { type: value.type, id: id as number, prompt: value.prompt, schema: value.schema }
         : null;
-    case "novogent:upload":
+    case "helpovi:upload":
       return counted &&
         typeof value.collection === "string" &&
         typeof value.name === "string" &&
@@ -111,36 +111,36 @@ export function readAppMessage(data: unknown): AppMessage | null {
             file: value.file,
           }
         : null;
-    case "novogent:file":
+    case "helpovi:file":
       return counted && typeof value.file === "string"
         ? { type: value.type, id: id as number, file: value.file }
         : null;
-    case "novogent:capture":
+    case "helpovi:capture":
       return counted && (value.kind === "photo" || value.kind === "audio")
         ? { type: value.type, id: id as number, kind: value.kind }
         : null;
-    case "novogent:save":
+    case "helpovi:save":
       return typeof value.name === "string" && value.file instanceof Blob
         ? { type: value.type, name: value.name, file: value.file }
         : null;
-    case "novogent:watch":
+    case "helpovi:watch":
       return typeof value.collection === "string"
         ? { type: value.type, collection: value.collection, on: value.on === true }
         : null;
-    case "novogent:navigate":
+    case "helpovi:navigate":
       return typeof value.to === "string" ? { type: value.type, to: value.to } : null;
-    case "novogent:page":
+    case "helpovi:page":
       return typeof value.page === "string"
         ? { type: value.type, page: value.page, replace: value.replace === true }
         : null;
-    case "novogent:storage":
+    case "helpovi:storage":
       return typeof value.key === "string" &&
         (typeof value.value === "string" || value.value === null)
         ? { type: value.type, key: value.key, value: value.value }
         : null;
-    case "novogent:typed":
+    case "helpovi:typed":
       return typeof value.on === "boolean" ? { type: value.type, on: value.on } : null;
-    case "novogent:problem":
+    case "helpovi:problem":
       return (value.kind === "error" || value.kind === "call") && typeof value.message === "string"
         ? { type: value.type, kind: value.kind, message: value.message }
         : null;
@@ -158,7 +158,7 @@ export interface AppCallError {
 /** A message the host posts to the app's page. */
 export type AppHostMessage =
   | {
-      type: "novogent:hello";
+      type: "helpovi:hello";
       app: { name: string; title: string; version: string };
       person: { id: string; name: string };
       locale: string;
@@ -172,18 +172,18 @@ export type AppHostMessage =
       /** The host takes the page's downloads, which its frame cannot keep. */
       saves: boolean;
     }
-  | { type: "novogent:theme"; theme: FrameTheme }
-  /** The person opened another of the app's pages from Novogent: its rail, Back or an address. */
-  | { type: "novogent:page"; page: string }
+  | { type: "helpovi:theme"; theme: FrameTheme }
+  /** The person opened another of the app's pages from Helpovi: its rail, Back or an address. */
+  | { type: "helpovi:page"; page: string }
   /** Records of a collection the page follows changed; it reads them again. */
-  | { type: "novogent:records"; collection: string }
+  | { type: "helpovi:records"; collection: string }
   /** Lets the person point at a part of the page, or shows them one. */
   | PointCommand
-  | { type: "novogent:result"; id: number; ok: true; value: unknown }
-  | { type: "novogent:result"; id: number; ok: false; error: AppCallError };
+  | { type: "helpovi:result"; id: number; ok: true; value: unknown }
+  | { type: "helpovi:result"; id: number; ok: false; error: AppCallError };
 
 /**
- * The parts of Novogent a page may lead the person to: where work is read and answered. The rest is
+ * The parts of Helpovi a page may lead the person to: where work is read and answered. The rest is
  * out, because an address can carry what a person then approves: a device's code, an invitation, a
  * template link, a setting.
  */
@@ -224,12 +224,12 @@ const SHOWN_BY_SEARCH: ReadonlySet<string> = new Set([
   "when",
 ]);
 
-/** Where in Novogent `to` leads, for a page that asks to go there; null for a place it may not name. */
+/** Where in Helpovi `to` leads, for a page that asks to go there; null for a place it may not name. */
 export function appDestination(to: string): string | null {
   if (!/^\/(?![/\\])[^\s\\]*$/.test(to) || to.length > 512) return null;
   try {
     // Read as a browser will, so `/board/../device` is `/device` here too.
-    const { pathname, searchParams, hash } = new URL(to, "https://novogent.invalid");
+    const { pathname, searchParams, hash } = new URL(to, "https://helpovi.invalid");
     if (pathname.startsWith("//")) return null;
     // The router tells neither capitals nor doubled slashes apart, so neither does this.
     const path = decodeURIComponent(pathname)
@@ -263,7 +263,7 @@ type AppClient = Pick<AppRouterClient, "apps">;
 /**
  * The host's half of the bridge for one opened app: it greets the page, runs its calls through
  * `apps.call`, hands its prompts to the app's Bot, keeps its storage, keeps the app's page and
- * Novogent's address in step, and reports its problems.
+ * Helpovi's address in step, and reports its problems.
  */
 export function createAppHost({
   client,
@@ -301,14 +301,14 @@ export function createAppHost({
   /** The same of a press inside the app's own frame, which writing `prompt` to its Bot takes. */
   pressedInside: (prompt: string) => Promise<boolean>;
   navigate: (to: string) => void;
-  /** Moves Novogent's address to the app's page the app shows, in place of the last with `replace`. */
+  /** Moves Helpovi's address to the app's page the app shows, in place of the last with `replace`. */
   openPage: (page: string, replace: boolean) => void;
   storage: AppStorage;
   fonts: () => Promise<PageFontFace[]>;
   /** Follows the app's records (`followAppRecords`), a collection or, with null, all of them. */
   followRecords: (onChange: (collection: string | null) => void) => () => void;
   /**
-   * Takes a photo or a recording in Novogent's own window and resolves to it, or to null when the
+   * Takes a photo or a recording in Helpovi's own window and resolves to it, or to null when the
    * person closes it. The page never holds the camera or the microphone: browsers refuse both to a
    * frame without an origin, and what the person has not confirmed never reaches the app.
    */
@@ -355,7 +355,7 @@ export function createAppHost({
       unfollow ??= followRecords((changed) => {
         for (const each of watched)
           if (changed === null || changed === each)
-            post({ type: "novogent:records", collection: each });
+            post({ type: "helpovi:records", collection: each });
       });
   };
 
@@ -375,13 +375,13 @@ export function createAppHost({
   };
 
   const fail = (id: number, code: string, message: string) =>
-    post({ type: "novogent:result", id, ok: false, error: { code, message } });
+    post({ type: "helpovi:result", id, ok: false, error: { code, message } });
 
   const greet = async () => {
     if (!theme) return;
     greeted = true;
     post({
-      type: "novogent:hello",
+      type: "helpovi:hello",
       app: { name: app.name, title: app.title, version: app.version },
       person,
       locale,
@@ -399,7 +399,7 @@ export function createAppHost({
   const run = async (id: number, action: string, input: unknown) => {
     try {
       const value = await client.apps.call({ ...bridge, action, input });
-      post({ type: "novogent:result", id, ok: true, value: value.result });
+      post({ type: "helpovi:result", id, ok: true, value: value.result });
     } catch (error) {
       const code =
         isRecord(error) && typeof error.code === "string" ? error.code : "INTERNAL_SERVER_ERROR";
@@ -410,7 +410,7 @@ export function createAppHost({
   };
 
   // The answer comes back with its status; the page's bridge rejects one outside 2xx.
-  const backend = async (message: Extract<AppMessage, { type: "novogent:backend" }>) => {
+  const backend = async (message: Extract<AppMessage, { type: "helpovi:backend" }>) => {
     const where = `${message.method} /${message.path}`;
     const request = appBackendInputSchema.safeParse({
       ...bridge,
@@ -425,7 +425,7 @@ export function createAppHost({
     }
     try {
       const answer = await client.apps.backend(request.data);
-      post({ type: "novogent:result", id: message.id, ok: true, value: answer });
+      post({ type: "helpovi:result", id: message.id, ok: true, value: answer });
     } catch (error) {
       const code =
         isRecord(error) && typeof error.code === "string" ? error.code : "INTERNAL_SERVER_ERROR";
@@ -435,7 +435,7 @@ export function createAppHost({
     }
   };
 
-  const ask = async (message: Extract<AppMessage, { type: "novogent:ask" }>) => {
+  const ask = async (message: Extract<AppMessage, { type: "helpovi:ask" }>) => {
     const { id } = message;
     const request = appAskInputSchema.safeParse({
       ...bridge,
@@ -448,7 +448,7 @@ export function createAppHost({
     }
     try {
       const { text, data } = await client.apps.ask(request.data);
-      post({ type: "novogent:result", id, ok: true, value: request.data.schema ? data : text });
+      post({ type: "helpovi:result", id, ok: true, value: request.data.schema ? data : text });
     } catch (error) {
       const code =
         isRecord(error) && typeof error.code === "string" ? error.code : "INTERNAL_SERVER_ERROR";
@@ -461,7 +461,7 @@ export function createAppHost({
 
   const answer = async (id: number, what: string, work: () => Promise<unknown>) => {
     try {
-      post({ type: "novogent:result", id, ok: true, value: await work() });
+      post({ type: "helpovi:result", id, ok: true, value: await work() });
     } catch (error) {
       const code =
         isRecord(error) && typeof error.code === "string" ? error.code : "INTERNAL_SERVER_ERROR";
@@ -471,7 +471,7 @@ export function createAppHost({
     }
   };
 
-  const upload = (message: Extract<AppMessage, { type: "novogent:upload" }>) => {
+  const upload = (message: Extract<AppMessage, { type: "helpovi:upload" }>) => {
     const { id, collection, name, file } = message;
     if (file.size > APP_UPLOAD_LIMITS.fileBytes)
       return fail(
@@ -524,7 +524,7 @@ export function createAppHost({
     lastPrompt = Date.now();
     try {
       await client.apps.prompt({ ...bridge, prompt: text });
-      post({ type: "novogent:result", id, ok: true, value: null });
+      post({ type: "helpovi:result", id, ok: true, value: null });
     } catch (error) {
       fail(id, "UNDELIVERED", error instanceof Error ? error.message : String(error));
     }
@@ -546,55 +546,55 @@ export function createAppHost({
     receive(data: unknown): void {
       if (closed) return;
       const message = readAppMessage(data);
-      if (!message || (!ready && message.type !== "novogent:ready")) return;
+      if (!message || (!ready && message.type !== "helpovi:ready")) return;
       switch (message.type) {
-        case "novogent:ready":
+        case "helpovi:ready":
           if (ready) return;
           ready = true;
           void greet();
           return;
-        case "novogent:call":
+        case "helpovi:call":
           void run(message.id, message.action, message.input);
           return;
-        case "novogent:backend":
+        case "helpovi:backend":
           void backend(message);
           return;
-        case "novogent:send":
+        case "helpovi:send":
           void send(message.id, message.prompt);
           return;
-        case "novogent:ask":
+        case "helpovi:ask":
           void ask(message);
           return;
-        case "novogent:upload":
+        case "helpovi:upload":
           upload(message);
           return;
-        case "novogent:file":
+        case "helpovi:file":
           void answer(message.id, "files.open", () =>
             client.apps.files.open({ ...bridge, id: message.file }),
           );
           return;
-        case "novogent:capture":
+        case "helpovi:capture":
           void take(message.id, message.kind);
           return;
-        case "novogent:watch":
+        case "helpovi:watch":
           // A manifest names at most this many, so a page cannot grow the set without end.
           if (!message.on || watched.size < APP_COLLECTIONS_MAX)
             watch(message.collection, message.on);
           return;
-        case "novogent:navigate": {
+        case "helpovi:navigate": {
           const to = appDestination(message.to);
           const call = `navigate("${message.to.slice(0, 200)}")`;
           if (to === null) problem("error", `${call}: an app does not open this page.`);
           else void onPress(to, call, () => navigate(to));
           return;
         }
-        case "novogent:save": {
+        case "helpovi:save": {
           const { name, file } = message;
           if (save)
             void onPress(name, `Download of "${name.slice(0, 200)}"`, () => save(name, file));
           return;
         }
-        case "novogent:page": {
+        case "helpovi:page": {
           const shown = appPagePathSchema.safeParse(message.page);
           if (!shown.success) {
             problem(
@@ -608,31 +608,31 @@ export function createAppHost({
           openPage(page, message.replace);
           return;
         }
-        case "novogent:storage":
+        case "helpovi:storage":
           if (message.key.length <= 256) keep(message.key, message.value);
           return;
-        case "novogent:typed":
+        case "helpovi:typed":
           typed?.(message.on);
           return;
-        case "novogent:pointing":
-        case "novogent:pointed":
+        case "helpovi:pointing":
+        case "helpovi:pointed":
           onPoint?.(message);
           return;
-        case "novogent:problem":
+        case "helpovi:problem":
           problem(message.kind, message.message);
       }
     },
     /** Hands the page the theme of the place it sits in, now and each time it changes. */
     setTheme(next: FrameTheme): void {
       theme = next;
-      if (greeted) post({ type: "novogent:theme", theme: next });
+      if (greeted) post({ type: "helpovi:theme", theme: next });
       else if (ready) void greet();
     },
-    /** Hands the page the app's page Novogent's address moved to, unless the app shows it already. */
+    /** Hands the page the app's page Helpovi's address moved to, unless the app shows it already. */
     setPage(next: string): void {
       if (next === page) return;
       page = next;
-      if (greeted) post({ type: "novogent:page", page: next });
+      if (greeted) post({ type: "helpovi:page", page: next });
     },
     /** Hands the page a command for its picker, once the page is greeted. */
     point(command: PointCommand): void {

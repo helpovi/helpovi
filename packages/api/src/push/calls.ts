@@ -1,16 +1,16 @@
 import { randomUUID } from "node:crypto";
 
-import { readConversationsWith } from "@novogent/auth/conversations";
-import type { Database } from "@novogent/db";
-import { openAccount, openOwner } from "@novogent/auth/people";
-import { user } from "@novogent/db/schema/auth";
-import { decision } from "@novogent/db/schema/company";
+import { readConversationsWith } from "@helpovi/auth/conversations";
+import type { Database } from "@helpovi/db";
+import { openAccount, openOwner } from "@helpovi/auth/people";
+import { user } from "@helpovi/db/schema/auth";
+import { decision } from "@helpovi/db/schema/company";
 import {
   notificationBot,
   notificationCallBot,
   notificationOwnCall,
   notificationSetting,
-} from "@novogent/db/schema/notifications";
+} from "@helpovi/db/schema/notifications";
 import { and, eq, lt } from "drizzle-orm";
 
 import { activeBinding, BindingError } from "../company/bindings";

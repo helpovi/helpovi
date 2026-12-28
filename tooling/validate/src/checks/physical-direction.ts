@@ -5,7 +5,7 @@ import { isConfigFile, isDeclarationFile, isTestPath } from "../utils";
 /**
  * Check: Physical direction
  *
- * AGENTS.md "Done means every platform": Novogent is read in languages written from the right, so
+ * AGENTS.md "Done means every platform": Helpovi is read in languages written from the right, so
  * a class that names the left or right side leaves its element on the wrong side there. The check
  * refuses, in client TypeScript, the margin, padding, inset, border, radius and alignment classes
  * of one physical side, and a per-icon flip (`rtl:-scale-x-100`), which `packages/ui`'s

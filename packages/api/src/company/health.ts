@@ -1,4 +1,4 @@
-import type { Actor } from "@novogent/db/audit";
+import type { Actor } from "@helpovi/db/audit";
 
 import type { ConfigIssues } from "../schemas/health";
 import { runHealthAction } from "./ability-dispatch";

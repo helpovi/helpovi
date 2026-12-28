@@ -1,4 +1,4 @@
-import { isPicture, type PictureSize } from "@novogent/api/schemas/picture";
+import { isPicture, type PictureSize } from "@helpovi/api/schemas/picture";
 import { useEffectEvent, useRef } from "react";
 import { View } from "react-native";
 import { WebView } from "react-native-webview";

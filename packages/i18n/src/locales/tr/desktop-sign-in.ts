@@ -16,7 +16,7 @@ export const desktopSignIn: Catalog["desktopSignIn"] = {
   approval: {
     title: "Uygulamaya giriş",
     signInFirst: "Önce burada giriş yap. Sonra uygulamanın gösterdiği kodu onayla.",
-    body: "Novogent uygulaması {{name}} olarak giriş yapmak istiyor. Yalnızca uygulaman şu anda aynı kodu gösteriyorsa onayla.",
+    body: "Helpovi uygulaması {{name}} olarak giriş yapmak istiyor. Yalnızca uygulaman şu anda aynı kodu gösteriyorsa onayla.",
     approve: "Onayla",
     deny: "Reddet",
     working: "Kaydediliyor…",

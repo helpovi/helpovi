@@ -1,4 +1,4 @@
-import { useApi, useKeptWords } from "@novogent/core/queries";
+import { useApi, useKeptWords } from "@helpovi/core/queries";
 
 import { useBotNames } from "@/components/company/rule-change";
 

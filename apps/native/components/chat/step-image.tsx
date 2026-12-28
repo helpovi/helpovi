@@ -1,7 +1,7 @@
-import { chatImageKey, errorCode } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+import { chatImageKey, errorCode } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useQuery } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { ImageOff } from "lucide-react-native";

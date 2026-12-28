@@ -1,8 +1,8 @@
-import { connectionName } from "@novogent/core";
-import { useConnectionTools } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Switch } from "@novogent/ui/components/switch";
+import { connectionName } from "@helpovi/core";
+import { useConnectionTools } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Switch } from "@helpovi/ui/components/switch";
 import { useState } from "react";
 
 import { ButtonRow, ListGroup, Row } from "@/components/settings/list";

@@ -1,10 +1,10 @@
-import type { OrgMember } from "@novogent/api/schemas/organization";
-import { CHART_SUBJECTS, useCrew, useOrganization } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Page } from "@novogent/ui-native/components/page";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
+import { CHART_SUBJECTS, useCrew, useOrganization } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Page } from "@helpovi/ui-native/components/page";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Info } from "lucide-react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";

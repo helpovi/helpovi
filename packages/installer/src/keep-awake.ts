@@ -24,7 +24,7 @@ export function keepAwakeCommand(
         command: "systemd-inhibit",
         args: [
           "--what=idle:sleep",
-          "--who=Novogent",
+          "--who=Helpovi",
           "--why=Bots are working",
           "--mode=block",
           "sleep",
@@ -42,7 +42,7 @@ export function keepAwakeCommand(
           "-NonInteractive",
           "-Command",
           [
-            `$k = Add-Type -Name Power -Namespace Novogent -PassThru -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'`,
+            `$k = Add-Type -Name Power -Namespace Helpovi -PassThru -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'`,
             "[void]$k::SetThreadExecutionState(2147483649)",
             `while (Get-Process -Id ${serverPid} -ErrorAction SilentlyContinue) { Start-Sleep -Seconds 30 }`,
           ].join("; "),

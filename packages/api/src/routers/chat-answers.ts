@@ -1,4 +1,4 @@
-import { readSharedOne } from "@novogent/auth/shared-conversations";
+import { readSharedOne } from "@helpovi/auth/shared-conversations";
 import { z } from "zod";
 
 import { askIdSchema } from "../company/answer-actions";

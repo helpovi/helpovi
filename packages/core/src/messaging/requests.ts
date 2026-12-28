@@ -1,4 +1,4 @@
-import type { AccessRequest } from "@novogent/api/schemas/messaging";
+import type { AccessRequest } from "@helpovi/api/schemas/messaging";
 
 /**
  * How long an allowed request stays on screen as "{Name} can message {Bot}" with its Undo before it

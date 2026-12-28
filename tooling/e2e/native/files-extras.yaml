@@ -1,6 +1,6 @@
 # A comment on a file that waits in the unsent message to a Bot, the file's newer version that waits for
 # the person because of it, and the Bot's notes of calls behind the row on its page.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -13,7 +13,7 @@ appId: com.novogent.bot
       PATH: phone-notes.txt
       TEXT: "The ferry leaves at nine."
 
-- openLink: novogent://files/view?path=phone-notes.txt
+- openLink: helpovi://files/view?path=phone-notes.txt
 # iOS asks first, in the phone's language.
 - tapOn:
     text: "Open|Aç"

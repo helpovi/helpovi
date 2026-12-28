@@ -1,9 +1,9 @@
-import { keyHint, SHORTCUT_KEYS } from "@novogent/core";
-import { PERSON_NAME_MAX, useProfileName, useProfilePicture } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { Switch } from "@novogent/ui/components/switch";
+import { keyHint, SHORTCUT_KEYS } from "@helpovi/core";
+import { PERSON_NAME_MAX, useProfileName, useProfilePicture } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { Switch } from "@helpovi/ui/components/switch";
 import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/_auth/settings/profile")({
 
 /**
  * The signed-in person's account: their picture and name as everyone in the company sees them, how
- * Novogent looks to them, and signing out.
+ * Helpovi looks to them, and signing out.
  */
 function ProfileScreen() {
   const { t } = useTranslation();

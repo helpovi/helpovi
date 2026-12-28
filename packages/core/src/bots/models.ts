@@ -1,4 +1,4 @@
-import type { ModelGroup, ModelInfo, ModelPick } from "@novogent/api/schemas/models";
+import type { ModelGroup, ModelInfo, ModelPick } from "@helpovi/api/schemas/models";
 
 /** Above this many models the picker offers a search field. */
 export const MODEL_SEARCH_FROM = 12;

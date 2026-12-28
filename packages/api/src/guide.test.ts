@@ -8,7 +8,7 @@ import { READ_FIRST } from "./bot-action-lines";
 import { actionsOf, findActions } from "./bot-calls";
 import { appRouter } from "./routers";
 
-// What Novogent's guide for Bots says, held to the app: a Bot acts on the names it reads there.
+// What Helpovi's guide for Bots says, held to the app: a Bot acts on the names it reads there.
 
 const GUIDE = new URL("../../../hermes-plugin/skills/guide/", import.meta.url);
 const ROUTES = new URL("../../../apps/web/src/routeTree.gen.ts", import.meta.url);

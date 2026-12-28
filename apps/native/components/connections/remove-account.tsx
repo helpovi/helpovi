@@ -1,7 +1,7 @@
-import type { HostedAccount } from "@novogent/api/schemas/hosted-apps";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
+import type { HostedAccount } from "@helpovi/api/schemas/hosted-apps";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 /** What removes an account: every one for an owner, their own mailbox for anybody else. */

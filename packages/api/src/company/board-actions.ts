@@ -1,4 +1,4 @@
-import { HermesApiError, kanban, type HermesHub } from "@novogent/hermes";
+import { HermesApiError, kanban, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { cardStatusSchema, createCardInputSchema } from "../schemas/board";

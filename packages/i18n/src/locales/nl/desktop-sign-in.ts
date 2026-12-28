@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Inloggen in de app",
     signInFirst: "Log hier eerst in. Keur daarna de code goed die de app toont.",
-    body: "De Novogent-app vraagt om in te loggen als {{name}}. Keur alleen goed als je app op dit moment dezelfde code toont.",
+    body: "De Helpovi-app vraagt om in te loggen als {{name}}. Keur alleen goed als je app op dit moment dezelfde code toont.",
     approve: "Goedkeuren",
     deny: "Afwijzen",
     working: "Opslaan…",

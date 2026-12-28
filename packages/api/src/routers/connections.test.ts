@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createAuth, type Session } from "@novogent/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import type { HermesHub } from "@novogent/hermes";
+import { createAuth, type Session } from "@helpovi/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import type { HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 
 import { botIdOf } from "../company/identity";
@@ -14,7 +14,7 @@ import { appRouter } from "./index";
 
 // A connection's sign-in returns its code to a page of this installation; a return origin the
 // server does not serve is refused before anything reaches Hermes or changes the Bot. A connection
-// Novogent offers by name is added at its address the way Hermes 1.0.7 adds one
+// Helpovi offers by name is added at its address the way Hermes 1.0.7 adds one
 // (`POST /api/mcp/servers`).
 
 const env = {
@@ -151,7 +151,7 @@ test("a saved connection returns during discovery and later changes share a fres
   assert.equal(calls, 3);
 });
 
-test("a connection Novogent offers is added to the Bot at its maker's address", async () => {
+test("a connection Helpovi offers is added to the Bot at its maker's address", async () => {
   const session = await owner();
   const { hub, posted, botId } = await connectionsHub();
   const result = await call(
@@ -249,7 +249,7 @@ test("a Bot gets the tools an owner chose, and an unknown connection changes not
   assert.deepEqual(filter, {});
 });
 
-test("a connection Novogent does not offer is refused and nothing is added", async () => {
+test("a connection Helpovi does not offer is refused and nothing is added", async () => {
   const session = await owner();
   const { hub, posted, botId } = await connectionsHub();
   const result = await call(

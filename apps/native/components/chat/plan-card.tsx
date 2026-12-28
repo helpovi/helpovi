@@ -1,7 +1,7 @@
-import type { PlanItem } from "@novogent/api/schemas/chat";
-import { useTranslation } from "@novogent/i18n";
-import { Icon, type IconTone } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+import type { PlanItem } from "@helpovi/api/schemas/chat";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon, type IconTone } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Check, Circle, CircleDot, type LucideIcon, Minus } from "lucide-react-native";
 import { memo } from "react";
 import { View } from "react-native";

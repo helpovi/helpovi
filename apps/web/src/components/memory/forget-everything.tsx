@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
 import { CircleAlert } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 

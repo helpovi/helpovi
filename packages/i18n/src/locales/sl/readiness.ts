@@ -5,7 +5,7 @@ export const readiness: Translated = {
   introMember: "Kaj ta namestitev že ima in kaj še potrebuje. Kar manjka, dokonča lastnik.",
   ask: "Naj {{main}} dokonča nastavitev",
   draft:
-    "Dokončaj začetno nastavitev Novogenta: preveri, kako pripravljena je namestitev, nastavi, kar lahko, in mi povej, kaj lahko naredim samo jaz.",
+    "Dokončaj začetno nastavitev Helpovija: preveri, kako pripravljena je namestitev, nastavi, kar lahko, in mi povej, kaj lahko naredim samo jaz.",
   failed: "Trenutno ni mogoče prebrati, kako pripravljena je namestitev.",
   allSet: "Vse, kar je bilo treba nastaviti, je nastavljeno.",
   todo_one: "Še {{count}} korak",
@@ -30,7 +30,7 @@ export const readiness: Translated = {
     start: "Začni nastavitev v klepetu",
     again: "Znova začni nastavitev",
     startLine: "{{main}} začne z enim delom za vas in drugo predlaga, ko je pomembno.",
-    draft: "Nadaljujva z začetno nastavitvijo Novogenta.",
+    draft: "Nadaljujva z začetno nastavitvijo Helpovija.",
     failed: "Začetne nastavitve ni bilo mogoče spremeniti. Poskusite znova.",
   },
   groups: {
@@ -88,9 +88,9 @@ export const readiness: Translated = {
     memoryOutside: "Izklopljen. Ta strežnik se poveže s storitvijo za spomin, ki deluje drugje.",
     memorySettingUp: "Nastavlja se na tem strežniku.",
     memorySetupFailed: "Nastavitev na tem strežniku ni uspela.",
-    remoteReady: "Novogent je dosegljiv od koder koli.",
+    remoteReady: "Helpovi je dosegljiv od koder koli.",
     remoteLan: "Samo v tem omrežju.",
-    remoteLocal: "Novogent je dosegljiv samo s tega računalnika.",
+    remoteLocal: "Helpovi je dosegljiv samo s tega računalnika.",
     remoteNotInstalled: "Nastavi se tam, kjer deluje strežnik.",
     backupsReady: "Vklopljene, s kopijo zunaj tega računalnika.",
     backupsNoKey: "Izklopljene, dokler ne ustvarite obnovitvenega ključa.",
@@ -116,8 +116,8 @@ export const readiness: Translated = {
     hermesUpdateElsewhere:
       "Na voljo je novejša različica; Hermes posodobite tam, od koder se zaganja.",
     hermesUntested:
-      "Za ta Novogent je posodobljen. Na voljo je novejša različica, ki še ni preizkušena.",
-    hermesAffects: "Z nameščeno različico nekateri deli Novogenta ne delujejo.",
+      "Za ta Helpovi je posodobljen. Na voljo je novejša različica, ki še ni preizkušena.",
+    hermesAffects: "Z nameščeno različico nekateri deli Helpovija ne delujejo.",
     messagingNone: "Ni povezanih aplikacij.",
     messagingConnected_one: "{{count}} aplikacija je povezana.",
     messagingConnected_two: "{{count}} aplikaciji sta povezani.",

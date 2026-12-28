@@ -1,7 +1,7 @@
-import { hermesUpdater, type HermesHub } from "@novogent/hermes";
-import { restartLater } from "@novogent/installer/access";
+import { hermesUpdater, type HermesHub } from "@helpovi/hermes";
+import { restartLater } from "@helpovi/installer/access";
 import { ORPCError } from "@orpc/server";
-import { repairable, repairFromServer, sharesRuntime } from "@novogent/installer/repair";
+import { repairable, repairFromServer, sharesRuntime } from "@helpovi/installer/repair";
 
 import type { Context } from "./context";
 import { isTested, untestedHermes } from "./hermes-compatibility";
@@ -38,7 +38,7 @@ interface Update {
 
 const updates = new Map<string, Update>();
 
-/** Whether this server follows an update of Hermes now; Novogent's own waits for it. */
+/** Whether this server follows an update of Hermes now; Helpovi's own waits for it. */
 export const hermesUpdating = (): boolean => updates.size > 0;
 
 // @allow-console
@@ -198,7 +198,7 @@ function fitter(hub: HermesHub, home: string, language: Language, tell: (event: 
 
 interface UpdateStart {
   language: Language;
-  /** The person takes a Hermes this Novogent was not tested with. */
+  /** The person takes a Hermes this Helpovi was not tested with. */
   untested?: boolean;
 }
 
@@ -316,7 +316,7 @@ export function cancelUpdate(context: UpdateContext): Promise<boolean> {
 }
 
 /**
- * Whether a newer Hermes exists, whether this Novogent was tested with it, who updates it, whether
+ * Whether a newer Hermes exists, whether this Helpovi was tested with it, who updates it, whether
  * an update runs now, and what an installed Hermes newer than the tested ones breaks.
  */
 export async function updateInfo(context: UpdateContext): Promise<HermesUpdateInfo> {

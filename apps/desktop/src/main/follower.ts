@@ -1,11 +1,11 @@
 /**
  * Follows a company whose page is not loaded, so its tray count and its notes arrive without the
  * memory of a page: the same live stream, records and choices the page reads, over the company's
- * own session, worked out by the code the page uses (`@novogent/core/desktop`).
+ * own session, worked out by the code the page uses (`@helpovi/core/desktop`).
  */
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { CallerRoster } from "@novogent/api/schemas/roster";
-import type { SeenMarks } from "@novogent/api/schemas/seen";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { CallerRoster } from "@helpovi/api/schemas/roster";
+import type { SeenMarks } from "@helpovi/api/schemas/seen";
 import {
   botsPutOff,
   BudgetNews,
@@ -32,8 +32,8 @@ import {
   type NoteChoices,
   type PutOffs,
   type RestedAt,
-} from "@novogent/core/desktop";
-import { loadFixedT, type Language } from "@novogent/i18n";
+} from "@helpovi/core/desktop";
+import { loadFixedT, type Language } from "@helpovi/i18n";
 import { createORPCClient } from "@orpc/client";
 import { RPCLink } from "@orpc/client/fetch";
 import { z } from "zod";

@@ -1,4 +1,4 @@
-import { display, type HermesHub } from "@novogent/hermes";
+import { display, type HermesHub } from "@helpovi/hermes";
 
 import { LIVE_CLOSE as CLOSE } from "../schemas/computer";
 import { MEDIA_BACKLOG, type MediaPort, type MediaView, type MediaSink } from "./media";

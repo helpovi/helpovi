@@ -53,11 +53,11 @@ export const voice = {
   listenTo: "Listen to {{name}}",
   problems: {
     micDenied:
-      "Novogent can’t use the microphone. Allow it for this site in your browser’s settings, then try again.",
+      "Helpovi can’t use the microphone. Allow it for this site in your browser’s settings, then try again.",
     micMissing: "No microphone found. Plug one in, then try again.",
     micBusy: "Another app is using the microphone. Close it, then try again.",
     micInsecure:
-      "Browsers lend the microphone only to secure pages. Open Novogent over https, then try again.",
+      "Browsers lend the microphone only to secure pages. Open Helpovi over https, then try again.",
     micFailed: "Couldn’t start the microphone. Try again.",
     notSetUp: "Voice typing isn’t set up yet. You can still type.",
     nothingHeard: "Didn’t catch anything. Try again, a little closer to the microphone.",
@@ -133,9 +133,9 @@ export const voice = {
     useKey: "Use this key",
     useKeyAll: "Use for every Bot",
     checking: "Checking…",
-    keyPrivacy: "Hermes saves this key only for {{name}}. Novogent won’t show it again.",
+    keyPrivacy: "Hermes saves this key only for {{name}}. Helpovi won’t show it again.",
     keyPrivacyAll:
-      "Hermes saves this key for every Bot on every computer. Novogent won’t show it again.",
+      "Hermes saves this key for every Bot on every computer. Helpovi won’t show it again.",
     keyRejected: "That key didn’t work. Check it and paste it again.",
     keyNeeded: "Paste a key for this voice first.",
     failed: "Couldn’t switch the voice. Try again.",
@@ -144,7 +144,7 @@ export const voice = {
     saved: "Saved the voice for {{name}} · {{voice}}",
     savedAll: "Saved the voice for every Bot · {{voice}}",
     hello: "Hi, I’m {{name}}. This is how I sound.",
-    member: "The person who set up Novogent chooses the voice.",
+    member: "The person who set up Helpovi chooses the voice.",
     loadError: "Can’t read the voice settings. Check that Hermes is running, then try again.",
   },
 } as const;

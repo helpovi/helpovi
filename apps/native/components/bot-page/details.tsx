@@ -1,8 +1,8 @@
-import type { BotDetails, BusyInput } from "@novogent/api/schemas/bots";
-import { useBusyInput } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+import type { BotDetails, BusyInput } from "@helpovi/api/schemas/bots";
+import { useBusyInput } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { ChoiceList } from "@/components/choice-list";

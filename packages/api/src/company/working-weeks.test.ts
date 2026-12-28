@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { wentOn } from "@novogent/db/schema/carry-on";
-import { cardVerdict } from "@novogent/db/schema/checks";
-import { workClaim } from "@novogent/db/schema/claims";
-import { auditEntry, companyAppearance, decision } from "@novogent/db/schema/company";
-import { askedQuestion } from "@novogent/db/schema/questions";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { wentOn } from "@helpovi/db/schema/carry-on";
+import { cardVerdict } from "@helpovi/db/schema/checks";
+import { workClaim } from "@helpovi/db/schema/claims";
+import { auditEntry, companyAppearance, decision } from "@helpovi/db/schema/company";
+import { askedQuestion } from "@helpovi/db/schema/questions";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import { workingWeeks } from "./working-weeks";
 

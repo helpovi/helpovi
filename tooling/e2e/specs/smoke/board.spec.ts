@@ -188,7 +188,7 @@ test("a card Hermes gives up on says why, and goes back to its Bot when it is tr
         "bora",
         "--max-retries",
         "1",
-      ].concat(["--workspace", "dir:/dev/null/novogent", "--created-by", "novogent-e2e", "--json"]),
+      ].concat(["--workspace", "dir:/dev/null/helpovi", "--created-by", "helpovi-e2e", "--json"]),
       {
         env: {
           ...process.env,

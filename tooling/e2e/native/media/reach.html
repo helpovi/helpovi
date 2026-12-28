@@ -16,7 +16,7 @@
         parent: () => window.parent !== window && window.parent.document.body,
         token: async () => (await fetch("/api/auth/get-session", { credentials: "include" })).ok,
         host: () => {
-          window.ReactNativeWebView.postMessage('{"type":"novogent:call","id":1}');
+          window.ReactNativeWebView.postMessage('{"type":"helpovi:call","id":1}');
           return false;
         },
         leave: () => {

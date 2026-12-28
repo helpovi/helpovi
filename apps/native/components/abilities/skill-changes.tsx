@@ -1,9 +1,9 @@
-import { readableName } from "@novogent/core";
-import { useFormat, useSkillChanges, useSkillUndo } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+import { readableName } from "@helpovi/core";
+import { useFormat, useSkillChanges, useSkillUndo } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 
 /** The newest changes to the Bot's know-how, each with an undo; nothing while there are none. */
 export function SkillChanges({ botId, name }: { botId: string; name: string }) {

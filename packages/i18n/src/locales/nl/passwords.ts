@@ -107,7 +107,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Sleutels",
-    note: "Hier staan de sleutels die {{name}} van koppelingen en diensten heeft gekregen, naast de sleutels die je zelf voor commando’s toevoegt. Novogent toont nooit de waarde van een sleutel.",
+    note: "Hier staan de sleutels die {{name}} van koppelingen en diensten heeft gekregen, naast de sleutels die je zelf voor commando’s toevoegt. Helpovi toont nooit de waarde van een sleutel.",
     empty:
       "Nog geen sleutels. Voegt {{name}} een koppeling toe die een sleutel nodig heeft, dan zie je die sleutel hier. Voor een script of commando voeg je zelf een sleutel toe.",
     add: "Sleutel toevoegen",

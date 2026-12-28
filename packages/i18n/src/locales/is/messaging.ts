@@ -249,7 +249,7 @@ export const messaging: Translated = {
     tokenOpen: "Áttu nú þegar botta frá BotFather?",
     tokenLabel: "Token bottans",
     tokenHint:
-      "BotFather gefur þér þetta token þegar þú býrð til botta. Novogent sýnir það ekki aftur.",
+      "BotFather gefur þér þetta token þegar þú býrð til botta. Helpovi sýnir það ekki aftur.",
     tokenInvalid:
       "Þetta lítur ekki út eins og token fyrir botta. Afritaðu það aftur frá BotFather.",
     tokenRefused: "Hermes tók ekki við þessu token. Afritaðu það aftur frá BotFather.",
@@ -274,7 +274,7 @@ export const messaging: Translated = {
     stepSettings: "Opnaðu „Settings“ í WhatsApp.",
     stepLinked: "Ýttu á „Linked devices“ og svo á „Link a device“.",
     stepScan: "Beindu myndavélinni að þessum kóða.",
-    ownPhone: "Ertu í þessum síma? Opnaðu Novogent í tölvu og skannaðu þaðan.",
+    ownPhone: "Ertu í þessum síma? Opnaðu Helpovi í tölvu og skannaðu þaðan.",
     waiting: "Bíður eftir WhatsApp",
     saving: "Tengir: {{name}}",
     savingAs: "Athugar tenginguna við {{account}}…",

@@ -17,7 +17,7 @@ import { tmpdir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { trialMigrations } from "@novogent/db/migrate";
+import { trialMigrations } from "@helpovi/db/migrate";
 
 import { rollback, uninstall } from "./manage.ts";
 import { changeAccess, AccessError } from "./access-change.ts";
@@ -61,16 +61,16 @@ async function recordingUi() {
   return { ui, said };
 }
 
-/** A `novogent` package of `version` built at `builtAt`, with a migration trial that prints `trial`. */
+/** A `helpovi` package of `version` built at `builtAt`, with a migration trial that prints `trial`. */
 function writePackage(root: string, version: string, builtAt: string, trial?: string): void {
   mkdirSync(join(root, "server"), { recursive: true });
   mkdirSync(join(root, "migrations"), { recursive: true });
   writeFileSync(
     join(root, "package.json"),
     JSON.stringify({
-      name: "novogent",
+      name: "helpovi",
       version,
-      novogent: { commit: null, builtAt, workspaces: trial ? 1 : undefined },
+      helpovi: { commit: null, builtAt, workspaces: trial ? 1 : undefined },
     }),
   );
   if (trial) writeFileSync(join(root, "server", "check-migrations.mjs"), trial);
@@ -84,7 +84,7 @@ const folderOf = (version: string, builtAt: string) =>
  * already installed beside it (as `npm install` would leave it), whose trial prints `trial`.
  */
 function installation(t: TestContext, trial: string) {
-  const home = mkdtempSync(join(realpathSync(tmpdir()), "novogent-update-"));
+  const home = mkdtempSync(join(realpathSync(tmpdir()), "helpovi-update-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const layout = layoutOf(home);
   const old = { version: "0.0.1", builtAt: "2026-12-01T00:00:00.000Z" };
@@ -93,13 +93,13 @@ function installation(t: TestContext, trial: string) {
     layout.versions,
     folderOf(old.version, old.builtAt),
     "node_modules",
-    "novogent",
+    "helpovi",
   );
   const nextRoot = join(
     layout.versions,
     folderOf(next.version, next.builtAt),
     "node_modules",
-    "novogent",
+    "helpovi",
   );
   writePackage(oldRoot, old.version, old.builtAt);
   writePackage(nextRoot, next.version, next.builtAt, trial);
@@ -189,7 +189,7 @@ test("an update whose database changes fail on the copy changes nothing", async 
   const { ui, said } = await recordingUi();
   assert.equal(await update(ui, home, nextRoot, false), 1);
   assert.match(said.join("\n"), /no such table: missing/);
-  assert.match(said.join("\n"), /Nothing changed: Novogent 0\.0\.1 runs again/);
+  assert.match(said.join("\n"), /Nothing changed: Helpovi 0\.0\.1 runs again/);
   assert.equal(realpathSync(layout.current), realpathSync(oldRoot));
   assert.equal(readInstallation(layout)?.version, "0.0.1");
   assert.equal(existsSync(nextRoot), false, "the version that failed is removed");
@@ -206,7 +206,7 @@ test("a clean trial switches to the new version and keeps the database as it was
   assert.match(said.join("\n"), /1 database change applies cleanly/);
   assert.equal(realpathSync(layout.current), realpathSync(nextRoot));
   assert.equal(readInstallation(layout)?.version, "0.0.2");
-  const saved = join(home, "updates", folderOf("0.0.2", "2026-12-10T00:00:00.000Z"), "novogent.db");
+  const saved = join(home, "updates", folderOf("0.0.2", "2026-12-10T00:00:00.000Z"), "helpovi.db");
   const copy = new DatabaseSync(saved, { readOnly: true });
   t.after(() => copy.close());
   assert.deepEqual(
@@ -232,7 +232,7 @@ test("going back stops while the older version could not open the database, and 
   database.close();
   assert.equal(await rollback(ui, home), 1);
   assert.equal(realpathSync(layout.current), realpathSync(nextRoot));
-  const saved = join(home, "updates", folderOf("0.0.2", "2026-12-10T00:00:00.000Z"), "novogent.db");
+  const saved = join(home, "updates", folderOf("0.0.2", "2026-12-10T00:00:00.000Z"), "helpovi.db");
   assert.ok(said.at(-1)?.includes(saved), said.join("\n"));
 });
 
@@ -254,7 +254,7 @@ test("a check tries the database changes on a copy and leaves the installation a
   const { ui, said } = await recordingUi();
   assert.equal(await checkUpdate(ui, clean.home, clean.nextRoot, false), 0, said.join("\n"));
   assert.match(said.join("\n"), /1 database change applies cleanly/);
-  assert.match(said.join("\n"), /Nothing changed: Novogent 0\.0\.1 kept running/);
+  assert.match(said.join("\n"), /Nothing changed: Helpovi 0\.0\.1 kept running/);
   assert.deepEqual(filesIn(clean.home), before);
   assert.equal(realpathSync(clean.layout.current), realpathSync(clean.oldRoot));
 
@@ -403,7 +403,7 @@ test("every workspace is saved and tried before changing the one installed build
     folderOf("0.0.2", "2026-12-10T00:00:00.000Z"),
     "workspaces",
     record.id,
-    "novogent.db",
+    "helpovi.db",
   );
   assert.deepEqual(rowsOf({ ...child, database: saved }), ["second"]);
   assert.deepEqual(rowsOf(layout), ["kept"]);
@@ -467,7 +467,7 @@ async function singleHome(t: TestContext, last = LAST) {
   mkdirSync(join(root, "plugins"));
   mkdirSync(join(oldRoot, "hermes-plugin"));
   const link = join(layout.current, "hermes-plugin");
-  symlinkSync(link, join(root, "plugins", "novogent"), "dir");
+  symlinkSync(link, join(root, "plugins", "helpovi"), "dir");
   writeFileSync(join(layout.home, "plugin-enabled"), `${root}\n${link}\n`);
   writeFileSync(join(root, "install_id"), "1".repeat(32));
   for (const path of [bot, root]) writeFileSync(join(path, "config.yaml"), "{}");
@@ -537,7 +537,7 @@ test("update transfers a single-home company and keeps its original database, ID
   assert.equal(db.prepare("SELECT source_file FROM goal").get()?.source_file, relative);
   assert.equal(readFileSync(join(state.workspace, relative), "utf8"), "sales");
   assert.equal(existsSync(folder), false);
-  const saved = new DatabaseSync(join(home, "updates", "0.0.2-20261210000000", "novogent.db"), {
+  const saved = new DatabaseSync(join(home, "updates", "0.0.2-20261210000000", "helpovi.db"), {
     readOnly: true,
   });
   t.after(() => saved.close());
@@ -554,7 +554,7 @@ test("a check runs a single-home company's transfer on a copy, and the update st
   const { ui, said } = await recordingUi();
   assert.equal(await checkUpdate(ui, home, nextRoot, false), 0, said.join("\n"));
   assert.match(said.join("\n"), /Nothing shows who set 3 routines and cards/);
-  assert.match(said.join("\n"), /novogent rollback cannot undo it/);
+  assert.match(said.join("\n"), /helpovi rollback cannot undo it/);
   assert.deepEqual([filesIn(home), filesIn(state.workspace)], before);
   assert.equal(await update(ui, home, nextRoot, false), 0, said.join("\n"));
 });

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { hostedAccount } from "@novogent/db/schema/waiting";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { hostedAccount } from "@helpovi/db/schema/waiting";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 
 import { testGrant, testPerson } from "../access/access.fixtures";

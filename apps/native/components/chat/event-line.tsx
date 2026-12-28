@@ -1,8 +1,8 @@
-import type { StepEvent } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+import type { StepEvent } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   AlarmClock,
   Bot,
@@ -66,7 +66,7 @@ const ICONS: Record<StepEvent["event"], LucideIcon> = {
 
 /**
  * A routine the Bot set up, a task it opened, the Bot it became when made by chat, or what it
- * changed through a Novogent action (opening the page that shows it), as one quiet line in the
+ * changed through a Helpovi action (opening the page that shows it), as one quiet line in the
  * reply where it happened; a decision it brought to a person, options it asked them to review, its
  * request to have its computer taken over, its request for a secret or for a code to scan, the
  * settings it offers, or its question whether others may know a sentence, is a card to answer, and

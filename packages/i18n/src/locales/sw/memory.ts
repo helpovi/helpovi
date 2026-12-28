@@ -153,7 +153,7 @@ export const memory: Translated = {
       undated: "{{who}} aliondoa siku ya mwisho",
       forgot: "{{who}} alisahau",
       undid: "{{who}} alitendua badiliko",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Imetenduliwa",
     },
   },
@@ -199,13 +199,13 @@ export const memory: Translated = {
     offSteps:
       "Ili kuiwasha, chagua modeli za kumbukumbu, kisha uiandae kwenye kompyuta hii, au utumie Honcho uliyo nayo tayari.",
     ownHoncho: "Tumia Honcho uliyo nayo tayari",
-    offNotAdmin: "Kumbukumbu imezimwa. Mtu aliyesakinisha Novogent anaweza kuiwasha hapa.",
+    offNotAdmin: "Kumbukumbu imezimwa. Mtu aliyesakinisha Helpovi anaweza kuiwasha hapa.",
     connect: "Washa",
     address: "Anwani ya Honcho",
     addressHint: "Mahali Honcho yako inapojibu, kama https://honcho.example.com.",
     companyWorkspace: "Eneo la pamoja la Honcho",
     companyWorkspaceHint:
-      "Eneo la Honcho linalotumiwa na kompyuta zote zilizounganishwa na seva hii ya Novogent.",
+      "Eneo la Honcho linalotumiwa na kompyuta zote zilizounganishwa na seva hii ya Helpovi.",
     companyKey: "Ufunguo wa eneo la pamoja",
     privateWorkspace: "Eneo la kompyuta hii",
     privateWorkspaceHint:
@@ -223,7 +223,7 @@ export const memory: Translated = {
       "Maeneo hayo hayawezi kutumika pamoja. Kila sehemu ya kumbukumbu inahitaji eneo lake.",
     notReachable: "Hakuna Honcho iliyojibu kwenye anwani hiyo.",
     ownAddress:
-      "Hiyo ni anwani ya Novogent, ambayo Honcho hupewa. Andika anwani ambako Honcho yenyewe hujibu.",
+      "Hiyo ni anwani ya Helpovi, ambayo Honcho hupewa. Andika anwani ambako Honcho yenyewe hujibu.",
     failed: "Imeshindwa kuwasha kumbukumbu. Jaribu tena.",
     linked: {
       title: "Kompyuta nyingine",
@@ -320,7 +320,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Kumbukumbu kwenye kompyuta hii",
-    body: "Novogent huandaa Honcho ndani ya Docker kwenye kompyuta inakofanyia kazi, huiunganisha na kuwasha kumbukumbu. Hakuna sehemu yake inayofikika kutoka nje.",
+    body: "Helpovi huandaa Honcho ndani ya Docker kwenye kompyuta inakofanyia kazi, huiunganisha na kuwasha kumbukumbu. Hakuna sehemu yake inayofikika kutoka nje.",
     action: "Andaa kumbukumbu",
     again: "Jaribu tena",
     needsModels: "Kwanza chagua hapo juu modeli ya kufikiria na modeli ya kutafuta za kumbukumbu.",
@@ -336,27 +336,27 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Novogent hii inaendeshwa bila folda ya usakinishaji, kwa hiyo haiwezi kuandaa Honcho yenyewe. Tumia Honcho yako mwenyewe hapa chini.",
+        "Helpovi hii inaendeshwa bila folda ya usakinishaji, kwa hiyo haiwezi kuandaa Honcho yenyewe. Tumia Honcho yako mwenyewe hapa chini.",
       unsupported:
-        "Novogent huandaa Honcho yenyewe kwenye Linux na macOS. Kwa kompyuta hii, tumia Honcho yako mwenyewe hapa chini.",
+        "Helpovi huandaa Honcho yenyewe kwenye Linux na macOS. Kwa kompyuta hii, tumia Honcho yako mwenyewe hapa chini.",
       noDocker:
         "Kumbukumbu hutumia Honcho ndani ya Docker, na kompyuta hii haina Docker yenye Compose. Mwombe Bot wako mkuu aandae kumbukumbu, au sakinisha Docker mwenyewe, kisha uangalie tena.",
       dockerStopped: "Docker imesakinishwa lakini haifanyi kazi. Ianzishe, kisha uangalie tena.",
       dockerDenied:
-        "Docker inaikataa akaunti ya kompyuta inayoendesha Novogent. Ongeza akaunti hiyo kwenye kikundi cha docker, anzisha upya Novogent, kisha uangalie tena.",
+        "Docker inaikataa akaunti ya kompyuta inayoendesha Helpovi. Ongeza akaunti hiyo kwenye kikundi cha docker, anzisha upya Helpovi, kisha uangalie tena.",
     },
     problems: {
-      notInstalled: "Novogent hii inaendeshwa bila folda ya usakinishaji.",
-      unsupported: "Novogent huandaa Honcho yenyewe kwenye Linux na macOS tu.",
+      notInstalled: "Helpovi hii inaendeshwa bila folda ya usakinishaji.",
+      unsupported: "Helpovi huandaa Honcho yenyewe kwenye Linux na macOS tu.",
       noDocker: "Kompyuta hii haina Docker yenye Compose.",
       dockerStopped: "Docker haifanyi kazi. Ianzishe, kisha ujaribu tena.",
-      dockerDenied: "Docker inaikataa akaunti ya kompyuta inayoendesha Novogent.",
+      dockerDenied: "Docker inaikataa akaunti ya kompyuta inayoendesha Helpovi.",
       memoryOn: "Kumbukumbu tayari imewashwa.",
       noModels: "Kwanza chagua modeli ya kufikiria na modeli ya kutafuta za kumbukumbu.",
       portsBusy:
         "Programu nyingine inatumia port ambazo Honcho huhitaji kwenye kompyuta hii. Ifunge programu hiyo, kisha ujaribu tena.",
       download: "Imeshindwa kupakua Honcho. Angalia intaneti, kisha ujaribu tena.",
-      start: "Honcho haikuanza. Jaribu tena; sababu iko kwenye rekodi za mfumo za Novogent.",
+      start: "Honcho haikuanza. Jaribu tena; sababu iko kwenye rekodi za mfumo za Helpovi.",
       timeout: "Honcho haikujibu kwa wakati. Jaribu tena.",
       connect: "Honcho inafanya kazi, lakini kumbukumbu haikuwashwa. Jaribu tena.",
       failed: "Maandalizi yamesimama. Jaribu tena.",
@@ -388,7 +388,7 @@ export const memory: Translated = {
     perMillion: "{{price}} kwa tokeni milioni moja",
     reads: "husoma hadi tokeni {{tokens}}",
     sizeNote:
-      "Kumbukumbu hutafuta kwa vekta zenye namba {{dimensions}}. Novogent hujaribu kwanza modeli unayochagua, na huibakiza tu ikijibu kwa ukubwa huo.",
+      "Kumbukumbu hutafuta kwa vekta zenye namba {{dimensions}}. Helpovi hujaribu kwanza modeli unayochagua, na huibakiza tu ikijibu kwa ukubwa huo.",
     typeOne: "Tumia modeli isiyo kwenye orodha",
     embeddingNote:
       "Ichague mara moja tu: yaliyokwisha kuhifadhiwa yaliorodheshwa kwa modeli ya awali, na modeli mpya haiyapati vizuri.",

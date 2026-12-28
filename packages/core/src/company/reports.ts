@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { ScorecardLine } from "@novogent/api/schemas/reports";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { ScorecardLine } from "@helpovi/api/schemas/reports";
 
 import { countsUp } from "./goals.ts";
 import { useCompanyTicks } from "./ticks.ts";

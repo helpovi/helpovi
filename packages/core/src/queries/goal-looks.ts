@@ -1,5 +1,5 @@
-import type { GoalView, StalledGoal } from "@novogent/api/schemas/goals";
-import { useTranslation } from "@novogent/i18n";
+import type { GoalView, StalledGoal } from "@helpovi/api/schemas/goals";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 

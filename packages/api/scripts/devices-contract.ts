@@ -5,13 +5,13 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 
-import type { Session } from "@novogent/auth";
-import { audienceOf, openSharedIn } from "@novogent/auth/shared-conversations";
-import { session as sessions } from "@novogent/db/schema/auth";
-import { workPlace } from "@novogent/db/schema/company";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub, messaging, profiles, type BotEvent } from "@novogent/hermes";
-import { developmentHome, requireContractModel } from "@novogent/scripts/src/dev-hermes.mjs";
+import type { Session } from "@helpovi/auth";
+import { audienceOf, openSharedIn } from "@helpovi/auth/shared-conversations";
+import { session as sessions } from "@helpovi/db/schema/auth";
+import { workPlace } from "@helpovi/db/schema/company";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub, messaging, profiles, type BotEvent } from "@helpovi/hermes";
+import { developmentHome, requireContractModel } from "@helpovi/scripts/src/dev-hermes.mjs";
 import { call } from "@orpc/server";
 import { eq } from "drizzle-orm";
 
@@ -35,7 +35,7 @@ const store = createTestDatabase();
 const company = new CompanyHermes(store.db, () =>
   HermesHub.fromEnv(
     { HERMES_HOME: fixture.home, HERMES_GATEWAY_LOCK_DIR: fixture.locks },
-    { client: { name: "novogent-contract", version: "0.0.1" }, cwd: fixture.outside },
+    { client: { name: "helpovi-contract", version: "0.0.1" }, cwd: fixture.outside },
   ),
 );
 const contextOf = (session: Session): Context => ({

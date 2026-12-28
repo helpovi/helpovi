@@ -80,7 +80,7 @@ export const abilities = {
     installFailed: "Couldn’t install it. Try again.",
     blocked: "Hermes found something dangerous in it, so it can’t be installed.",
     ownerOnly:
-      "Only the person who set up Novogent can install know-how, because it adds files written by others.",
+      "Only the person who set up Helpovi can install know-how, because it adds files written by others.",
     trust: {
       builtin: "Comes with Hermes",
       trusted: "From a trusted source",
@@ -104,7 +104,7 @@ export const abilities = {
     empty: "No plugins yet. Plugins from Hermes’s catalog give {{name}} new tools.",
     open: "Find plugins",
     ownerOnly:
-      "Only the person who set up Novogent can turn plugins on or off, because they run their own code on the server.",
+      "Only the person who set up Helpovi can turn plugins on or off, because they run their own code on the server.",
     changeFailed: "Couldn’t change {{plugin}}. Try again.",
     removed: "Taken out of Hermes’s catalog since it was installed",
     fromGit: "Installed from its own address, not the catalog",
@@ -172,7 +172,7 @@ export const abilities = {
         "Couldn’t install it. Hermes may have refused it after its check, or the download failed.",
       tooNew: "It needs a newer Hermes than this server runs.",
       ownerOnly:
-        "Only the person who set up Novogent can install plugins, because they run code written by others.",
+        "Only the person who set up Helpovi can install plugins, because they run code written by others.",
       tier: {
         official: "Made by Hermes",
         verified: "Checked by Hermes",
@@ -232,7 +232,7 @@ export const abilities = {
     sharedByOwner:
       "It’s one text for every Bot that uses it, so only an owner of this workspace changes it. You can still turn it on or off for your Bots.",
     ownerOnly:
-      "Only the person who set up Novogent can turn this on for more Bots, because it was written by others.",
+      "Only the person who set up Helpovi can turn this on for more Bots, because it was written by others.",
   },
   skill: {
     content: "What it says",
@@ -268,7 +268,7 @@ export const abilities = {
     setUp: "Set it up",
     setUpInModels: "Set it up in Models",
     ownerOnly:
-      "Only the person who set up Novogent can turn this on, because it installs a program on the server.",
+      "Only the person who set up Helpovi can turn this on, because it installs a program on the server.",
     settingUp: "{{name}} is getting {{tool}} ready. This can take a few minutes.",
     changeFailed: "Couldn’t change {{tool}}. Try again.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -286,8 +286,8 @@ export const abilities = {
     service: "Service",
     loadFailed: "Can’t load the services right now.",
     none: "There’s no service to choose for this tool.",
-    onlyElsewhere: "Every service for this needs a sign-in Novogent can’t make here: {{services}}.",
-    elsewhere: "Also offered, with a sign-in Novogent can’t make here: {{services}}.",
+    onlyElsewhere: "Every service for this needs a sign-in Helpovi can’t make here: {{services}}.",
+    elsewhere: "Also offered, with a sign-in Helpovi can’t make here: {{services}}.",
     state: {
       ready: "Ready to use.",
       values: "Needs its keys.",
@@ -301,7 +301,7 @@ export const abilities = {
     save: "Save",
     saving: "Saving…",
     ownerOnly:
-      "Only the person who set up Novogent can connect a service because using its keys may cost money.",
+      "Only the person who set up Helpovi can connect a service because using its keys may cost money.",
     refused: "Hermes didn’t take one of the values. Check it and try again.",
     failed: "Couldn’t set it up. Try again.",
     stillNeeds: "{{service}} still needs its keys.",

@@ -22,7 +22,7 @@ async function put(folder: string, path: string, text: string | Buffer) {
 }
 
 async function fixture(t: TestContext) {
-  const base = await mkdtemp(join(tmpdir(), "novogent-skill-cache-"));
+  const base = await mkdtemp(join(tmpdir(), "helpovi-skill-cache-"));
   t.after(() => rm(base, { recursive: true, force: true }));
   const machine = async (name: string) => {
     const cwd = join(base, name);
@@ -137,7 +137,7 @@ test("a local namesake or unowned cache blocks replacement without losing a file
   await assert.rejects(applySkillCache(remote.hub, [bundle]), SkillTaken);
   assert.equal(await readFile(local, "utf8"), instructions);
   await rm(local);
-  const unmanaged = await put(remote.skills, "novogent-company/keep.txt", "unrelated");
+  const unmanaged = await put(remote.skills, "helpovi-company/keep.txt", "unrelated");
   await assert.rejects(applySkillCache(remote.hub, [bundle]));
   assert.equal(await readFile(unmanaged, "utf8"), "unrelated");
 });

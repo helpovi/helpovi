@@ -35,10 +35,10 @@ import {
   type Author,
   type DiscoveredHome,
   type workUsage,
-} from "@novogent/hermes";
-import { HERMES_MIN_VERSION } from "@novogent/hermes/install";
-import { compareVersions } from "@novogent/installer";
-import { captureRequestSchema, type CaptureRequest } from "@novogent/installer/backup";
+} from "@helpovi/hermes";
+import { HERMES_MIN_VERSION } from "@helpovi/hermes/install";
+import { compareVersions } from "@helpovi/installer";
+import { captureRequestSchema, type CaptureRequest } from "@helpovi/installer/backup";
 import { createORPCClient, ORPCError } from "@orpc/client";
 import { StandardRPCLink } from "@orpc/client/standard";
 import { ClientPeer } from "@orpc/standard-server-peer";

@@ -1,5 +1,5 @@
-import type { FileChange, FileChanges } from "@novogent/api/schemas/chat";
-import type { Checkpoint } from "@novogent/api/schemas/checkpoints";
+import type { FileChange, FileChanges } from "@helpovi/api/schemas/chat";
+import type { Checkpoint } from "@helpovi/api/schemas/checkpoints";
 
 import { entryEnd, type TimelineEntry, type TurnGroup } from "./timeline.ts";
 
@@ -31,9 +31,9 @@ export function turnChanges(groups: TurnGroup[]): FileChanges | null {
 
 /**
  * The server's path to a Bot's own folder, under whatever name the company's folder has, or to the
- * company's folder by the names an installation gives it: `~/Novogent`, else `workspace`.
+ * company's folder by the names an installation gives it: `~/Helpovi`, else `workspace`.
  */
-const COMPANY_FOLDER = /^(?:.*\/bots\/b~[0-9a-f]+|.*?\/(?:Novogent|workspace))\//;
+const COMPANY_FOLDER = /^(?:.*\/bots\/b~[0-9a-f]+|.*?\/(?:Helpovi|workspace))\//;
 
 /**
  * A changed file as a person reads it: its name, and its folder within the Bot's own folder or the

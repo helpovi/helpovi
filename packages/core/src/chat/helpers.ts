@@ -1,4 +1,4 @@
-import type { HelperRef } from "@novogent/api/schemas/chat";
+import type { HelperRef } from "@helpovi/api/schemas/chat";
 
 import type { Helper } from "../chat.ts";
 

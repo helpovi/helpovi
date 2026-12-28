@@ -1,12 +1,12 @@
-import { useServerHealth as useHealth } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { useServerHealth as useHealth } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import { useCompanyName } from "@/components/company/appearance";
-import { useMemberTitle } from "@novogent/core/queries";
+import { useMemberTitle } from "@helpovi/core/queries";
 import { Page } from "@/components/page";
 import { useShownPath } from "@/components/shell/shown-path";
 import { authClient } from "@/lib/auth-client";

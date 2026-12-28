@@ -1,10 +1,10 @@
-import { type OlderMessages, siteOf, type TimelineEntry, workingOn } from "@novogent/core";
-import { useComputerStatus } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Row } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
-import { Icon } from "@novogent/ui-native/components/icon";
+import { type OlderMessages, siteOf, type TimelineEntry, workingOn } from "@helpovi/core";
+import { useComputerStatus } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Row } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
+import { Icon } from "@helpovi/ui-native/components/icon";
 import { ExternalLink, FilePen, FileText, Monitor } from "lucide-react-native";
 import { type ReactNode, useMemo } from "react";
 import { View } from "react-native";

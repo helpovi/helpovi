@@ -24,7 +24,7 @@ export const data: Translated = {
     place: "Ku janë",
     file: "{{file}} te Skedarët",
     app: "Regjistrimet e aplikacionit {{app}}",
-    outside: "Jashtë Novogent",
+    outside: "Jashtë Helpovi",
     source: "Nga vijnë",
     freshAt: "Të sakta së fundi",
     keeper: "I mban",

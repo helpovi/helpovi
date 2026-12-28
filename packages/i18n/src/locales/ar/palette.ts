@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "ذاكرة تذكر honcho استرجاع نسيان",
       server: "hermes سلامة تخزين قرص تحديث خادم سيرفر",
       deleted: "سلة مهملات تراجع استعادة إرجاع محذوف",
-      about: "novogent إصدار ترخيص الجديد",
+      about: "helpovi إصدار ترخيص الجديد",
     },
     home: "رئيسية بداية قائمة محادثة محادثات دردشة",
     settings: "تفضيلات ضبط خيارات مظهر",

@@ -61,7 +61,7 @@ function fakeUpdater() {
   return { updater: updater as unknown as AppUpdater, emitter, installs };
 }
 
-test("the one click restarts into a downloaded version, else updates this computer's Novogent", () => {
+test("the one click restarts into a downloaded version, else updates this computer's Helpovi", () => {
   const { updater, emitter, installs } = fakeUpdater();
   let local: { from: string; to: string } | null = null;
   const told: UpdateStatus[] = [];

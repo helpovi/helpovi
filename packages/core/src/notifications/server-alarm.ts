@@ -1,5 +1,5 @@
-import type { ListedRun } from "@novogent/api/schemas/routines";
-import type { ServerAlarm, ServerOutage } from "@novogent/api/schemas/server-alarm";
+import type { ListedRun } from "@helpovi/api/schemas/routines";
+import type { ServerAlarm, ServerOutage } from "@helpovi/api/schemas/server-alarm";
 
 /**
  * How the alarm for a server that is off stands: what it lacks first, whether it is on or not, then

@@ -13,7 +13,7 @@ PLUGIN_DIR = Path(__file__).resolve().parent.parent
 
 
 def load(name):
-    spec = importlib.util.spec_from_file_location(f"novogent_plugin_{name}", PLUGIN_DIR / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(f"helpovi_plugin_{name}", PLUGIN_DIR / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

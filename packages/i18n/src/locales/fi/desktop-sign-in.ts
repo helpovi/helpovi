@@ -17,7 +17,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Kirjaudu sovellukseen",
     signInFirst: "Kirjaudu ensin sisään täällä. Hyväksy sitten koodi, jonka sovellus näyttää.",
-    body: "Novogent-sovellus haluaa kirjautua sisään nimellä {{name}}. Hyväksy vain, jos sovelluksesi näyttää juuri nyt saman koodin.",
+    body: "Helpovi-sovellus haluaa kirjautua sisään nimellä {{name}}. Hyväksy vain, jos sovelluksesi näyttää juuri nyt saman koodin.",
     approve: "Hyväksy",
     deny: "Hylkää",
     working: "Tallennetaan…",

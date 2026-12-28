@@ -47,7 +47,7 @@ export const botSettings: Translated = {
     streaming: "Vis svar, mens de bliver skrevet",
     streamingNote: "Gælder, når beskedapps er genstartet. Kun nogle apps kan vise det.",
     interim: "Fortæl undervejs, hvad der sker",
-    interimNote: "Korte beskeder, mens Botten arbejder, før det endelige svar. Også i Novogent.",
+    interimNote: "Korte beskeder, mens Botten arbejder, før det endelige svar. Også i Helpovi.",
     footer: "Vis detaljer under svar",
     footerNote: "En linje med modellen, og hvor fyldt dens hukommelse er.",
   },
@@ -99,7 +99,7 @@ export const botSettings: Translated = {
     save: "Gem",
     openPage: "Åbn den side",
     held: {
-      action: "Indstillingen har sin egen plads i Novogent og ændres dér.",
+      action: "Indstillingen har sin egen plads i Helpovi og ændres dér.",
       secret:
         "Her ligger en adgangskode eller en nøgle, så værdien bliver aldrig vist. Adgangskoder tilføjer du på Bottens side Adgangskoder.",
       shape: "Indstillingen består af flere værdier, så den kan ikke ændres her.",
@@ -111,12 +111,12 @@ export const botSettings: Translated = {
       allowedCommands:
         "En kommando på listen kører uden at spørge. Du tilføjer den, når du svarer på Bottens anmodning.",
       container: "Det ville lade Bottens kommandoer slippe ud af det lukkede område, de kører i.",
-      suggestions: "Novogent viser ikke forslag til beskeder, så de ville kun koste penge.",
-      apiHost: "Novogent bruger selv denne del af Hermes.",
+      suggestions: "Helpovi viser ikke forslag til beskeder, så de ville kun koste penge.",
+      apiHost: "Helpovi bruger selv denne del af Hermes.",
       remoteAccess:
         "Det ville åbne endnu en vej ind på computeren. Hvem der kan komme ind, styres af Fjernadgang i Indstillinger.",
       skillWords:
-        "Novogent giver plads nok her til, at Botten ved, hvornår den skal bruge hver færdighed.",
+        "Helpovi giver plads nok her til, at Botten ved, hvornår den skal bruge hver færdighed.",
     },
   },
 };

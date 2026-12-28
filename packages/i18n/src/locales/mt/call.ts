@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "Il-Bot {{name}} ma jċempillekx iktar billi jgħid li tlabtu int. Tista’ terġa’ tħallih mis-Settings.",
     over: "Din it-telefonata diġà spiċċat.",
-    failed: "Ir-risposta tiegħek ma waslitx għand Novogent. Erġa’ pprova.",
+    failed: "Ir-risposta tiegħek ma waslitx għand Helpovi. Erġa’ pprova.",
   },
   why: {
     question: "Għandi bżonn ir-risposta tiegħek biex inkompli.",

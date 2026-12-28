@@ -1,9 +1,9 @@
 import { randomBytes, timingSafeEqual } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { memoryModel as memoryModelTable, memoryUsage } from "@novogent/db/schema/memory";
-import { HermesApiError, memoryModel, type HermesApi } from "@novogent/hermes";
-import { HONCHO_DIMENSIONS } from "@novogent/installer/honcho";
+import type { Database } from "@helpovi/db";
+import { memoryModel as memoryModelTable, memoryUsage } from "@helpovi/db/schema/memory";
+import { HermesApiError, memoryModel, type HermesApi } from "@helpovi/hermes";
+import { HONCHO_DIMENSIONS } from "@helpovi/installer/honcho";
 import { eq, gte } from "drizzle-orm";
 import { z } from "zod";
 
@@ -12,7 +12,7 @@ import { addedUsage, localDay, meteredUsageRow, type MeteredUsageRow } from "../
 
 // The models the memory service works with (ADR-026). Honcho's OpenAI client is pointed at
 // `MEMORY_MODEL_BASE` on this server with the row's key; each call runs on the model the company
-// picked, through Novogent's Hermes plugin, and is summed into `memory_usage` for the Usage page.
+// picked, through Helpovi's Hermes plugin, and is summed into `memory_usage` for the Usage page.
 
 export const MODEL_ROW = "memory-model";
 
@@ -90,7 +90,7 @@ export async function tryEmbeddingModel(
   if (await companyHold(db)) return "refused";
   let answer: Awaited<ReturnType<typeof memoryModel.embed>>;
   try {
-    answer = await memoryModel.embed(api, route, "Novogent memory", {
+    answer = await memoryModel.embed(api, route, "Helpovi memory", {
       dimensions: HONCHO_DIMENSIONS,
       encodingFormat: "float",
     });
@@ -280,7 +280,7 @@ export async function handleMemoryModelCall(
   if (!route)
     return failure(
       503,
-      `No ${options.kind} model is picked for memory in Novogent.`,
+      `No ${options.kind} model is picked for memory in Helpovi.`,
       "server_error",
     );
   const hold = await companyHold(options.db);
@@ -291,7 +291,7 @@ export async function handleMemoryModelCall(
 
   if (options.kind === "embedding") {
     const body = embeddingBodySchema.safeParse(json);
-    if (!body.success) return failure(400, "The embedding request is not one Novogent reads.");
+    if (!body.success) return failure(400, "The embedding request is not one Helpovi reads.");
     const { input, dimensions, encoding_format: format } = body.data;
     // Only one text is asked again; a batch is a write's new facts.
     const key =
@@ -323,7 +323,7 @@ export async function handleMemoryModelCall(
   }
 
   const body = chatBodySchema.safeParse(json);
-  if (!body.success) return failure(400, "The chat request is not one Novogent reads.");
+  if (!body.success) return failure(400, "The chat request is not one Helpovi reads.");
   const { stream, stream_options: streamOptions, ...rest } = body.data;
   try {
     const { completion, usage } = await memoryModel.chat(hub.api, route, rest);

@@ -6,8 +6,8 @@ export const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 
 export interface AccessibilityOptions {
   /**
-   * Selectors left out of the scan. Only for third-party embeds Novogent does
-   * not render; never for Novogent's own markup.
+   * Selectors left out of the scan. Only for third-party embeds Helpovi does
+   * not render; never for Helpovi's own markup.
    */
   readonly exclude?: readonly string[];
 }

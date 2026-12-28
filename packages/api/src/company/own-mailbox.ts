@@ -1,5 +1,5 @@
-import { botBinding, hermesInstallation } from "@novogent/db/schema/installations";
-import { hostedAccount } from "@novogent/db/schema/waiting";
+import { botBinding, hermesInstallation } from "@helpovi/db/schema/installations";
+import { hostedAccount } from "@helpovi/db/schema/waiting";
 import { ORPCError } from "@orpc/server";
 import { and, desc, eq, isNull } from "drizzle-orm";
 

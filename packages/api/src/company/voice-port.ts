@@ -1,4 +1,4 @@
-import { audio, voiceStream, type HermesHub, type SpeechWord } from "@novogent/hermes";
+import { audio, voiceStream, type HermesHub, type SpeechWord } from "@helpovi/hermes";
 
 import { hermesLanguage, MAX_RECORDING_BYTES, type VoiceSocketOut } from "../schemas/voice";
 import type { MediaPort, MediaSink } from "./media";

@@ -14,14 +14,14 @@ import { hermesRoot } from "./install";
 // `plugins adopt` names) and turned on, reloaded and removed through Hermes's own plugin routes.
 
 /** The Hermes plugin an app's server part runs as. */
-export const appPluginName = (app: string) => `novogent-app-${app}`;
+export const appPluginName = (app: string) => `helpovi-app-${app}`;
 
 /** The file of the server part Hermes loads, which defines `router`. */
 export const APP_BACKEND_ENTRY = "app.py";
 
 const APP_NAME = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
-/** Novogent's own route on the plugin, which says which server part runs and why it did not load. */
-const STATE_PATH = "_novogent/state";
+/** Helpovi's own route on the plugin, which says which server part runs and why it did not load. */
+const STATE_PATH = "_helpovi/state";
 /** The most a server part's answer holds, so one answer cannot fill the server's memory. */
 const ANSWER_MAX = 1024 * 1024;
 /** How long a call may run; a handler that blocks holds Hermes's other requests meanwhile. */
@@ -32,7 +32,7 @@ const CALL_TIMEOUT_MS = 30_000;
 // a broken app.py is told to its Bot instead of leaving the plugin without routes.
 const entry = (
   digest: string,
-) => `# Written by Novogent for an app's server part; the app's code is ${APP_BACKEND_ENTRY}.
+) => `# Written by Helpovi for an app's server part; the app's code is ${APP_BACKEND_ENTRY}.
 import importlib.util
 import pathlib
 import sys
@@ -57,7 +57,7 @@ except Exception:
 
 
 @router.get("/${STATE_PATH}")
-async def _novogent_state():
+async def _helpovi_state():
     return {"digest": DIGEST, "error": _error}
 `;
 
@@ -128,21 +128,21 @@ export async function installAppBackend(
   const target = pluginFolder(hub, app);
   const name = appPluginName(app);
   const root = hermesRoot(hub.install);
-  const staging = join(root, ".novogent-staging", `${name}-${randomBytes(6).toString("hex")}`);
+  const staging = join(root, ".helpovi-staging", `${name}-${randomBytes(6).toString("hex")}`);
   const previous = `${staging}-previous`;
   let had = false;
   try {
     await writeFolder(staging, {
-      "plugin.yaml": `name: ${name}\nversion: 0.0.0\ndescription: ${JSON.stringify(`The server part of the Novogent app ${backend.title}`)}\n`,
+      "plugin.yaml": `name: ${name}\nversion: 0.0.0\ndescription: ${JSON.stringify(`The server part of the Helpovi app ${backend.title}`)}\n`,
       "__init__.py": "def register(ctx):\n    pass\n",
       ...Object.fromEntries(backend.files.map((file) => [`dashboard/${file.path}`, file.bytes])),
       "dashboard/manifest.json": JSON.stringify({
         name,
         label: backend.title,
         tab: { path: `/${name}`, hidden: true },
-        api: "novogent_entry.py",
+        api: "helpovi_entry.py",
       }),
-      "dashboard/novogent_entry.py": entry(backend.digest),
+      "dashboard/helpovi_entry.py": entry(backend.digest),
     });
     await mkdir(dirname(target), { recursive: true });
     had = await rename(target, previous).then(
@@ -236,8 +236,8 @@ export interface AppBackendCaller {
 }
 
 /**
- * Calls the server part of `app` for `caller`, who reaches it as `X-Novogent-Person` (base64url
- * JSON) and `X-Novogent-Bot`. Only this server reaches Hermes's API, so a page cannot forge either.
+ * Calls the server part of `app` for `caller`, who reaches it as `X-Helpovi-Person` (base64url
+ * JSON) and `X-Helpovi-Bot`. Only this server reaches Hermes's API, so a page cannot forge either.
  * Every answer comes back with its status, a JSON body parsed and any other kept as text.
  */
 export async function callAppBackend(
@@ -254,10 +254,10 @@ export async function callAppBackend(
   pluginFolder(hub, app);
   const headers: Record<string, string> = {};
   if (request.caller.person)
-    headers["x-novogent-person"] = Buffer.from(JSON.stringify(request.caller.person)).toString(
+    headers["x-helpovi-person"] = Buffer.from(JSON.stringify(request.caller.person)).toString(
       "base64url",
     );
-  if (request.caller.bot) headers["x-novogent-bot"] = request.caller.bot;
+  if (request.caller.bot) headers["x-helpovi-bot"] = request.caller.bot;
   if (request.body !== undefined) headers["content-type"] = "application/json";
   let response: Response;
   try {

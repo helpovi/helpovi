@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { findOffice, officeDownload } from "./documents.ts";
 
 test("a workspace uses the installation's own LibreOffice before any other on the computer", (t) => {
-  const service = mkdtempSync(join(tmpdir(), "novogent-office-"));
+  const service = mkdtempSync(join(tmpdir(), "helpovi-office-"));
   t.after(() => rmSync(service, { recursive: true, force: true }));
   writeFileSync(join(service, "workspaces.json"), "{}");
   const program = join(service, "office", "program", "soffice");
@@ -18,7 +18,7 @@ test("a workspace uses the installation's own LibreOffice before any other on th
 });
 
 test("a folder without an installation, as in a container, offers no download", (t) => {
-  const home = mkdtempSync(join(tmpdir(), "novogent-office-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-office-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
 
   assert.equal(officeDownload(home), null);

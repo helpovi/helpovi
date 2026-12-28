@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { ReportSummary, ReportView, ScorecardLine } from "@novogent/api/schemas/reports";
-import { openingLine } from "@novogent/core";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { ReportSummary, ReportView, ScorecardLine } from "@helpovi/api/schemas/reports";
+import { openingLine } from "@helpovi/core";
 import {
   useAccessStatus,
   TREND_BOX,
@@ -15,13 +15,13 @@ import {
   useTrendLabel,
   useWeekScorecard,
   type ScorecardWeek,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton, buttonVariants } from "@novogent/ui/components/button";
-import { Select } from "@novogent/ui/components/select";
-import { Skeleton } from "@novogent/ui/components/skeleton";
-import { cn } from "@novogent/ui/lib/utils";
-import { hueForBot } from "@novogent/tokens";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton, buttonVariants } from "@helpovi/ui/components/button";
+import { Select } from "@helpovi/ui/components/select";
+import { Skeleton } from "@helpovi/ui/components/skeleton";
+import { cn } from "@helpovi/ui/lib/utils";
+import { hueForBot } from "@helpovi/tokens";
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight } from "lucide-react";
 import { useId, useMemo } from "react";
@@ -46,7 +46,7 @@ import { EmptyState, ListSkeleton, LoadError } from "@/components/states";
 import { ReadAloudButton } from "@/components/voice/read-aloud";
 import { useBotNames } from "@/lib/use-bot-names";
 
-export { useReport, useReportsLive } from "@novogent/core/queries";
+export { useReport, useReportsLive } from "@helpovi/core/queries";
 
 /** A report's and a week's words in the person's language. */
 export const useReportWords = () =>

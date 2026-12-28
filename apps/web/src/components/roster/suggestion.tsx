@@ -1,8 +1,8 @@
-import { suggestionFor, type RosterSuggestion } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { IconButton } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { suggestionFor, type RosterSuggestion } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { IconButton } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -14,7 +14,7 @@ import { useShell } from "@/components/shell/shell-context";
 import type { Density } from "./row";
 import { useSectionActions } from "./use-section-actions";
 
-const DISMISSED_KEY = "novogent:roster:dismissed";
+const DISMISSED_KEY = "helpovi:roster:dismissed";
 
 function readDismissed(): Set<RosterSuggestion> {
   const raw = browserStorage.getItem(DISMISSED_KEY) ?? "";

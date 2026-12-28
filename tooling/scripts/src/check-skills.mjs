@@ -7,7 +7,7 @@ import { parseDocument } from "yaml";
 import { checkDecisions } from "./check-decisions.mjs";
 
 const repository = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-export const SKILL = "novogent";
+export const SKILL = "helpovi";
 /** Decisions is written only by a reference that owns a record. */
 const sections = [
   "Scope",
@@ -105,7 +105,7 @@ export function routes(body) {
 }
 
 /**
- * Checks the one Novogent skill: the router in SKILL.md, a reference per routing row, the topics
+ * Checks the one Helpovi skill: the router in SKILL.md, a reference per routing row, the topics
  * each reference links, the decision records with their owning reference, and the routing cases.
  */
 export function checkSkills(root) {
@@ -256,7 +256,7 @@ export function checkSkills(root) {
   for (const entry of readdirSync(skillsDirectory, { withFileTypes: true })) {
     const path = join(skillsDirectory, entry.name);
     if (entry.name.startsWith("ng-"))
-      fail(path, `Novogent has one skill; add a reference under skills/${SKILL} instead`);
+      fail(path, `Helpovi has one skill; add a reference under skills/${SKILL} instead`);
     else if (entry.name !== SKILL && entry.isDirectory())
       // Library skills are not checked, only their links into this one, which a rename would break.
       attempt(path, () => {
@@ -364,7 +364,7 @@ function main(args) {
       mode = argument.slice(2);
     else if (argument === "--help" && args.length === 1) {
       process.stdout.write(
-        "Usage: pnpm skills:check [--json | --eval-input] [--root PATH] [--staged]\nRead-only checks of the Novogent skill: routing table, reference and topic form, local links, decision records, decision catalog and scenario contracts.\n--staged ignores errors in .agents/ files with unstaged or untracked changes, for the pre-commit hook.\n--eval-input emits the routing rows and prompts without selection labels or expected answers.\nThis does not run a model or prove skill activation.\n",
+        "Usage: pnpm skills:check [--json | --eval-input] [--root PATH] [--staged]\nRead-only checks of the Helpovi skill: routing table, reference and topic form, local links, decision records, decision catalog and scenario contracts.\n--staged ignores errors in .agents/ files with unstaged or untracked changes, for the pre-commit hook.\n--eval-input emits the routing rows and prompts without selection labels or expected answers.\nThis does not run a model or prove skill activation.\n",
       );
       return;
     } else throw new Error(`Unknown, conflicting, or incomplete option: ${argument}`);

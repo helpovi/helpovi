@@ -5,7 +5,7 @@
  * language through the `steps` translation group.
  */
 
-import { ACTION_PAGES, type ActionPageEvent } from "@novogent/api/schemas/actions";
+import { ACTION_PAGES, type ActionPageEvent } from "@helpovi/api/schemas/actions";
 
 import { readableName } from "../knowledge/abilities.ts";
 import { appPage, type AppPage } from "./pages.ts";
@@ -79,7 +79,7 @@ const FAMILIES: [RegExp, StepFamily][] = [
   [/^(kanban_|assign_work$)/, "board"],
   [/^text_to_speech$/, "audio"],
   [/^(send_message|message_agent|ask_teammate)$/, "message"],
-  [/^(tool_search|tool_describe|find_novogent_action)$/, "findTool"],
+  [/^(tool_search|tool_describe|find_helpovi_action)$/, "findTool"],
   [/^computer_use$/, "computer"],
   [/^manage_connections$/, "connect"],
   [/^ask_to_take_over$/, "takeover"],
@@ -89,7 +89,7 @@ const FAMILIES: [RegExp, StepFamily][] = [
   [/^offer_settings$/, "settings"],
   [/^memory_share$/, "share"],
   [/^check_reply$/, "checkReply"],
-  [/^(run_novogent_action|update_directory)$/, "workspace"],
+  [/^(run_helpovi_action|update_directory)$/, "workspace"],
   [/^set_up_bot$/, "newBot"],
   [/^record_decision$/, "decision"],
   [/^(escalate|raise_card)$/, "bring"],
@@ -211,7 +211,7 @@ export function stepDetail(step: {
       case "plan":
       case "helpers":
       case "share":
-      // What these name (a Novogent action, a goal, a message) is an id, not words for a person.
+      // What these name (a Helpovi action, a goal, a message) is an id, not words for a person.
       case "findTool":
       case "workspace":
       case "goal":
@@ -298,7 +298,7 @@ export interface StepEvent {
   decision?: string;
   /** The call a request, an offer or a question on a card was made with, which names it to the server. */
   call?: string;
-  /** The page that shows what a Novogent action changed, which the line opens. */
+  /** The page that shows what a Helpovi action changed, which the line opens. */
   page?: AppPage;
   /** The lesson a Bot ended, whose card shows what it kept. */
   lesson?: string;
@@ -310,7 +310,7 @@ const actionPages: Readonly<Record<string, { event: ActionPageEvent; path: strin
   ACTION_PAGES;
 
 /**
- * The line or the card a Novogent action's step shows; of the input the step keeps a new routine's
+ * The line or the card a Helpovi action's step shows; of the input the step keeps a new routine's
  * name and an ended lesson's id alone.
  */
 function actionEvent(args: Args): StepEvent | null {
@@ -329,11 +329,11 @@ const named = (value: unknown) => (typeof value === "string" && value.trim() ? c
 
 /**
  * A finished step that created a routine, opened a task, handed work over in parts, set a Bot made by chat up as the Bot it
- * proposed (Novogent's plugin tool `set_up_bot`), brought a decision to a person (its `escalate`
+ * proposed (Helpovi's plugin tool `set_up_bot`), brought a decision to a person (its `escalate`
  * tool), asked a person to take its computer over (`ask_to_take_over`), was held as a draft for
  * a person to send, asked a person for a secret (`request_secret`) or to scan a code with their
  * phone (`request_scan`), offered a person settings (`offer_settings`), asked whether
- * others may know a sentence (`memory_share`), or changed through a Novogent action what a page of the company shows
+ * others may know a sentence (`memory_share`), or changed through a Helpovi action what a page of the company shows
  * (`ACTION_PAGES`); null for every other step.
  */
 export function stepEvent(step: {
@@ -374,6 +374,6 @@ export function stepEvent(step: {
       title: step.args.title.trim(),
       ...(step.at ? { at: step.at } : {}),
     };
-  if (step.tool === "run_novogent_action") return actionEvent(step.args);
+  if (step.tool === "run_helpovi_action") return actionEvent(step.args);
   return null;
 }

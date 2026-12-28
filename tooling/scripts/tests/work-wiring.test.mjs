@@ -12,7 +12,7 @@ test("the local gate runs the work check and pre-commit keeps only the staged wo
   if (existsSync(hookPath)) {
     const hook = readFileSync(hookPath, "utf8");
     assert.match(hook, /^pnpm work:check --staged$/m);
-    assert.doesNotMatch(hook, /^pnpm --filter @novogent\/scripts test$/m);
+    assert.doesNotMatch(hook, /^pnpm --filter @helpovi\/scripts test$/m);
   }
   assert.equal(packageJson.scripts["work:check"], "node tooling/scripts/src/work-cli.mjs check");
   const root = fixture();

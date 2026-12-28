@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Tallentaa mallipalvelimen kaikille Boteille",
       },
       backups: {
-        restore: "Korvaa kaiken tässä Novogentissa varmuuskopiolla ja käynnistää sen uudelleen",
+        restore: "Korvaa kaiken tässä Helpovissa varmuuskopiolla ja käynnistää sen uudelleen",
         setS3: "Asettaa tallennustilan, johon varmuuskopiot lähetetään",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Avaa salasananhallinnan lukituksen",
       },
       remoteAccess: {
-        change: "Muuttaa sitä, miten Novogentiin pääsee ulkopuolelta",
+        change: "Muuttaa sitä, miten Helpoviin pääsee ulkopuolelta",
       },
       routines: {
         saveHook: "Asettaa rutiinin webhookin ja sen salaisen avaimen",

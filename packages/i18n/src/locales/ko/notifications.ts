@@ -137,22 +137,20 @@ export const notifications: Translated = {
     title: "알림",
     toggle: "알림",
     about:
-      "봇이 일을 마치거나, 확인이 필요하거나, 루틴에서 새 소식이 있으면 알려 줘요. Novogent를 닫아 두어도 알림이 와요.",
+      "봇이 일을 마치거나, 확인이 필요하거나, 루틴에서 새 소식이 있으면 알려 줘요. Helpovi를 닫아 두어도 알림이 와요.",
     android:
       "알림을 바로 받으려면 Android 설정에서 브라우저의 배터리 사용을 “제한 없음”으로 바꾸세요.",
     blocked:
-      "Novogent 알림이 차단돼 있어요. 브라우저의 사이트 설정에서 알림을 허용한 다음 여기에서 켜세요.",
-    insecure:
-      "알림은 보안 주소에서만 받을 수 있어요. 알림을 켜려면 Novogent를 https 주소로 여세요.",
+      "Helpovi 알림이 차단돼 있어요. 브라우저의 사이트 설정에서 알림을 허용한 다음 여기에서 켜세요.",
+    insecure: "알림은 보안 주소에서만 받을 수 있어요. 알림을 켜려면 Helpovi를 https 주소로 여세요.",
     desktop: "데스크톱 앱이 실행되는 동안에는 여기서 고른 대로 앱이 직접 알림을 보여 줘요.",
-    unsupported: "이 브라우저에서는 Novogent 알림을 받을 수 없어요.",
-    homeScreenPhone: "이 iPhone에서 알림을 받으려면 Novogent를 홈 화면에 추가하세요.",
-    homeScreenPad: "이 iPad에서 알림을 받으려면 Novogent를 홈 화면에 추가하세요.",
+    unsupported: "이 브라우저에서는 Helpovi 알림을 받을 수 없어요.",
+    homeScreenPhone: "이 iPhone에서 알림을 받으려면 Helpovi를 홈 화면에 추가하세요.",
+    homeScreenPad: "이 iPad에서 알림을 받으려면 Helpovi를 홈 화면에 추가하세요.",
     homeScreenSteps:
-      "“공유”를 누르고 “홈 화면에 추가”를 누르세요. 홈 화면에서 Novogent를 열고 여기에서 알림을 켜세요.",
+      "“공유”를 누르고 “홈 화면에 추가”를 누르세요. 홈 화면에서 Helpovi를 열고 여기에서 알림을 켜세요.",
     noPush: "이 브라우저에 알림을 등록하지 못했어요. 시크릿 창이라면 일반 창에서 시도해 주세요.",
-    unreachable:
-      "Novogent에 연결하지 못해 알림을 켤 수 없어요. 연결을 확인하고 다시 시도해 주세요.",
+    unreachable: "Helpovi에 연결하지 못해 알림을 켤 수 없어요. 연결을 확인하고 다시 시도해 주세요.",
     loadError: "알림 설정을 불러오지 못했어요.",
     test: "시험 알림 보내기",
     testNote: "알림이 잘 오는지 이 기기로 보내 확인해요.",
@@ -204,9 +202,9 @@ export const notifications: Translated = {
       title: "전화",
       toggle: "봇이 나에게 전화하기",
       off: "어떤 봇도 여기로 전화하지 않아요.",
-      on: "Novogent가 열려 있는 곳에서 벨이 울려요. 방해 금지 시간에는 울리지 않아요.",
+      on: "Helpovi가 열려 있는 곳에서 벨이 울려요. 방해 금지 시간에는 울리지 않아요.",
       onOwnQuiet:
-        "Novogent가 열려 있는 곳에서 벨이 울려요. 방해 금지 시간에는 중요한 일일 때만 울려요.",
+        "Helpovi가 열려 있는 곳에서 벨이 울려요. 방해 금지 시간에는 중요한 일일 때만 울려요.",
       asked: "내가 전화를 요청했을 때",
       askedNote: "예: “끝나면 전화해 줘”",
       notAskedBots: "요청해도 전화하지 않는 봇",

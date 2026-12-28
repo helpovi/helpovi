@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { reminder } from "@novogent/db/schema/reminders";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub, type Topic } from "@novogent/hermes";
+import { reminder } from "@helpovi/db/schema/reminders";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub, type Topic } from "@helpovi/hermes";
 
 import { testConversation, testPerson } from "../access/access.fixtures";
 import { topicView } from "../schemas/topic-id";

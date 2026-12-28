@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { routineTrials } from "@novogent/hermes";
+import type { routineTrials } from "@helpovi/hermes";
 
 import { toTrial } from "./trials";
 

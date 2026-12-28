@@ -1,8 +1,8 @@
 """Routines and cards a Bot makes, reads or changes with Hermes's own tools.
 
 Work it makes runs later with the rights of the person behind the turn that made or changed it. A
-card is asked for before the call and named to the Novogent server after it. A routine is made and
-changed through Novogent's own actions alone: Hermes saves one its tool proposes when the turn has
+card is asked for before the call and named to the Helpovi server after it. A routine is made and
+changed through Helpovi's own actions alone: Hermes saves one its tool proposes when the turn has
 ended, with no word to a plugin, so nobody would stand behind it. Hermes's board knows no person
 either: a card other than the run's own is opened only when that person may see it. A call the
 server refuses does not run.
@@ -44,11 +44,11 @@ GUARDED = frozenset({ROUTINES, CARDS, LINKS, LIST, *_ON_A_CARD})
 # Any other action makes, changes or resumes one, one Hermes adds later included.
 _KEEPS_WORDS = frozenset({"list", "pause", "remove", "cancel"})
 _RUNS = frozenset({"run", "run_now", "trigger"})
-UNCHECKED = "Novogent could not check whose work this is, so nothing was changed. Try again later."
+UNCHECKED = "Helpovi could not check whose work this is, so nothing was changed. Try again later."
 ELSEWHERE = (
     "Nothing was changed: here this tool only lists, runs, pauses, cancels and removes routines. Make one with "
-    "run_novogent_action, action routines.create, change it with routines.update and turn it on with "
-    "routines.setOn. find_novogent_action with \"routines\" gives their input."
+    "run_helpovi_action, action routines.create, change it with routines.update and turn it on with "
+    "routines.setOn. find_helpovi_action with \"routines\" gives their input."
 )
 
 

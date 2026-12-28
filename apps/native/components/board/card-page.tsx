@@ -1,6 +1,6 @@
-import { cardStatusSchema, type CardView } from "@novogent/api/schemas/board";
-import type { Bot } from "@novogent/api/schemas/bots";
-import { conversationPlace } from "@novogent/api/schemas/conversation";
+import { cardStatusSchema, type CardView } from "@helpovi/api/schemas/board";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { conversationPlace } from "@helpovi/api/schemas/conversation";
 import {
   cardMoves,
   cardQuestions,
@@ -10,7 +10,7 @@ import {
   doneProblem,
   joinSource,
   splitSource,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   cardAnswerKey,
   cardStory,
@@ -36,18 +36,18 @@ import {
   useSettledAnswers,
   useWaits,
   useWhen,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Page } from "@novogent/ui-native/components/page";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Menu, Select } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { EmptyState, ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Page } from "@helpovi/ui-native/components/page";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Menu, Select } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { EmptyState, ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   Archive,
   ArrowRight,

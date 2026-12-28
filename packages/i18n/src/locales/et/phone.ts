@@ -5,18 +5,17 @@ export const phone: Translated = {
     signedIn: "Sisse logitud kui {{name}}",
     workspaces: "Sinu tööruumid",
     remove: "Eemalda sellest telefonist",
-    connected: "{{host}} on Novogent.",
+    connected: "{{host}} on Helpovi.",
     offline: "{{host}} ei vastanud. Kontrolli oma ühendust või seda, kas server on sees.",
     serverTooOld: {
       title: "See tööruum vajab uuendust",
-      body: "{{host}} kasutab vanemat Novogenti, kui see rakendus toetab. Selle omanik saab selle veebis uuendada: Seaded, Server.",
+      body: "{{host}} kasutab vanemat Helpovi, kui see rakendus toetab. Selle omanik saab selle veebis uuendada: Seaded, Server.",
     },
     appTooOld: {
       title: "See rakendus vajab uuendust",
-      reopen:
-        "{{host}} kasutab uuemat Novogenti ja sellel on uuendus. Sulge rakendus ja ava uuesti.",
+      reopen: "{{host}} kasutab uuemat Helpovi ja sellel on uuendus. Sulge rakendus ja ava uuesti.",
       install:
-        "{{host}} kasutab uuemat Novogenti, kui see rakendus toetab. Installi uusim rakendus ja ava see uuesti.",
+        "{{host}} kasutab uuemat Helpovi, kui see rakendus toetab. Installi uusim rakendus ja ava see uuesti.",
     },
   },
   signIn: {
@@ -32,7 +31,7 @@ export const phone: Translated = {
     scan: "Skanni kood",
     where:
       "Arvutis, kus oled sisse logitud, ava Seaded, Sisselogimine ja turvalisus ning näita koodi.",
-    body: "Jätka ainult siis, kui skannisid just koodi oma Novogentist.",
+    body: "Jätka ainult siis, kui skannisid just koodi oma Helpovist.",
     noCamera:
       "Rakendus ei tohi kaamerat kasutada. Luba seda telefoni seadetes või sisesta aadress.",
     unreachable: "{{host}} ei vastanud. Kontrolli, kas telefon on võrgus ja jõuab selleni.",
@@ -47,9 +46,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Rakendus küsib tagasi tulles sinu nägu, sõrmejälge või ekraanilukku. Rakenduste vahetaja peidab selle sisu ja rakendusest ei saa ekraanipilte teha.",
     noPasscode: "Määra enne telefoni seadetes ekraanilukk.",
-    locked: "Novogent on lukus",
+    locked: "Helpovi on lukus",
     unlock: "Ava lukk",
-    ask: "Ava Novogenti lukk",
+    ask: "Ava Helpovi lukk",
   },
   files: {
     from: "Kust?",
@@ -72,11 +71,11 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Telefon blokeerib Novogenti teavitused. Luba need telefoni seadetes ja lülita siis see sisse.",
+      "Telefon blokeerib Helpovi teavitused. Luba need telefoni seadetes ja lülita siis see sisse.",
     noPush: "See telefon ei saanud Google Play teavitustele registreeruda. Proovi hiljem uuesti.",
-    general: "Sul on uudiseid. Nende nägemiseks ava Novogent.",
+    general: "Sul on uudiseid. Nende nägemiseks ava Helpovi.",
     sending: "Sinu vastuse saatmine",
-    failed: "Sinu vastust ei võetud vastu. Vastamiseks ava Novogent.",
+    failed: "Sinu vastust ei võetud vastu. Vastamiseks ava Helpovi.",
     gone: "Seda, millest teavitus rääkis, enam siin pole.",
     channel: {
       requests: "Päringud ja otsused",
@@ -89,7 +88,7 @@ export const phone: Translated = {
   progress: {
     channel: "Töötavad Botid",
     stopping: "Peatamine",
-    failed: "Peatada ei õnnestunud. Ava Novogent",
+    failed: "Peatada ei õnnestunud. Ava Helpovi",
   },
   board: {
     choose: "Vali",
@@ -131,9 +130,9 @@ export const phone: Translated = {
     sendLink: "Saada link",
     openPhoneSettings: "Ava telefoni seaded",
     notifyAlways:
-      "Novogent annab teada, kui Bot lõpetab, vajab sind või tal on rutiinist uudiseid, ka siis, kui rakendus on suletud.",
+      "Helpovi annab teada, kui Bot lõpetab, vajab sind või tal on rutiinist uudiseid, ka siis, kui rakendus on suletud.",
     notifyWhileOpen:
-      "Novogent annab teada, kui Bot lõpetab, vajab sind või tal on rutiinist uudiseid, kuni rakendus on avatud. Kui see on suletud, siia midagi ei tule.",
+      "Helpovi annab teada, kui Bot lõpetab, vajab sind või tal on rutiinist uudiseid, kuni rakendus on avatud. Kui see on suletud, siia midagi ei tule.",
     notifyUnsupported:
       "Selles telefonis pole Google Play teenuseid, mis teavitusi edastavad, seega neid siia ei tule.",
     menuHint:
@@ -175,8 +174,8 @@ export const phone: Translated = {
       "See telefon kaotab aadressil {{address}} oleva tööruumi. Seejärel ava see siin aadressil {{next}}.",
     leavingPhoneThere:
       "See telefon kaotab tööruumi. Seejärel avaneb see ainult serveri enda arvutis aadressil http://localhost:{{port}}.",
-    elsewhere: "Novogent kolib uuele aadressile. Ava see hetke pärast seal.",
-    onlyThere: "Novogent avaneb nüüd ainult serveri enda arvutis. Kasuta seal seda aadressi.",
+    elsewhere: "Helpovi kolib uuele aadressile. Ava see hetke pärast seal.",
+    onlyThere: "Helpovi avaneb nüüd ainult serveri enda arvutis. Kasuta seal seda aadressi.",
     notThereYet:
       "Uuel aadressil ei vasta sellest telefonist veel midagi. Proovi hetke pärast uuesti.",
   },

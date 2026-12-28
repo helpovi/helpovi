@@ -1,8 +1,8 @@
-import type { RingingCall, SettleCallInput } from "@novogent/api/schemas/calls";
-import { ringSoftly } from "@novogent/core";
-import { useIncomingCalls } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { RingingCall, SettleCallInput } from "@helpovi/api/schemas/calls";
+import { ringSoftly } from "@helpovi/core";
+import { useIncomingCalls } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
 import { Phone, PhoneOff } from "lucide-react";
 import { Fragment, useCallback, useEffect, useId, useRef, useState } from "react";
@@ -14,7 +14,7 @@ import { asideWindow, useDesktopCalls } from "@/lib/desktop";
 import { useBotNames } from "@/lib/use-bot-names";
 
 /** One tab of the browser plays the tone, however many show the call. */
-const TONE_LOCK = "novogent-ring";
+const TONE_LOCK = "helpovi-ring";
 /** The desktop app's note opens the app at `#call=<id>` when its Answer was pressed. */
 const ANSWERED_HASH = /^#?call=([0-9a-f-]{36})$/;
 

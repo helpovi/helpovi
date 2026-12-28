@@ -1,4 +1,4 @@
-import { channelChats, type HermesHub, type TranscriptRow } from "@novogent/hermes";
+import { channelChats, type HermesHub, type TranscriptRow } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { toHistoryItems, withDeliverables } from "../live/mapping";

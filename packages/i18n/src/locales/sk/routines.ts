@@ -80,7 +80,7 @@ export const routines: Translated = {
     unread: "Spúšťa sa zriedkavejšie, lebo ju od {{date}} nikto nečítal",
     unreadPaused: "Pozastavená, lebo ju od {{date}} nikto nečítal",
     unreadHelp:
-      "Keď niekto otvorí výsledok alebo čet Bota, znova sa bude spúšťať v obvyklých časoch a hneď raz aj za to, čo sa vynechalo. Novogent si pamätá, že niekto čítal, nikdy nie kto.",
+      "Keď niekto otvorí výsledok alebo čet Bota, znova sa bude spúšťať v obvyklých časoch a hneď raz aj za to, čo sa vynechalo. Helpovi si pamätá, že niekto čítal, nikdy nie kto.",
     asBefore: "Spúšťať ako predtým",
     skip: "Preskočiť toto spustenie",
     skipFor: "Preskočiť toto spustenie rutiny {{routine}}",
@@ -357,7 +357,7 @@ export const routines: Translated = {
     watches: "Sleduje",
     watchesPage: "{{page}}. Spustenie prebudí Bota, len keď sa táto stránka zmenila.",
     runsFirst: "Najprv sa spustí",
-    runsFirstOutside: "{{file}} (nastavené mimo Novogentu)",
+    runsFirstOutside: "{{file}} (nastavené mimo Helpovi)",
     runsFirstChanged:
       "Tento súbor alebo iný súbor vedľa neho sa po nastavení zmenil, preto sa nespustí, kým ho vlastník znova neuloží.",
     afterChanges: {

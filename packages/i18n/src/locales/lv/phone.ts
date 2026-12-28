@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "Konts: {{name}}",
     workspaces: "Jūsu darbvietas",
     remove: "Noņemt no šī tālruņa",
-    connected: "{{host}} ir Novogent.",
+    connected: "{{host}} ir Helpovi.",
     offline: "{{host}} neatbildēja. Pārbaudiet savienojumu vai to, vai serveris ir ieslēgts.",
     serverTooOld: {
       title: "Šī darbvieta jāatjaunina",
-      body: "Serverī {{host}} darbojas vecāks Novogent nekā tas, ar ko strādā šī lietotne. Īpašnieks to var atjaunināt tīmeklī, sadaļā Iestatījumi > Serveris.",
+      body: "Serverī {{host}} darbojas vecāks Helpovi nekā tas, ar ko strādā šī lietotne. Īpašnieks to var atjaunināt tīmeklī, sadaļā Iestatījumi > Serveris.",
     },
     appTooOld: {
       title: "Šī lietotne jāatjaunina",
       reopen:
-        "Serverī {{host}} darbojas jaunāks Novogent, un tam ir atjauninājums. Aizveriet lietotni un atveriet to vēlreiz.",
+        "Serverī {{host}} darbojas jaunāks Helpovi, un tam ir atjauninājums. Aizveriet lietotni un atveriet to vēlreiz.",
       install:
-        "Serverī {{host}} darbojas jaunāks Novogent nekā tas, ar ko strādā šī lietotne. Instalējiet jaunāko lietotni un atveriet to vēlreiz.",
+        "Serverī {{host}} darbojas jaunāks Helpovi nekā tas, ar ko strādā šī lietotne. Instalējiet jaunāko lietotni un atveriet to vēlreiz.",
     },
   },
   signIn: {
@@ -32,7 +32,7 @@ export const phone: Translated = {
     scan: "Skenēt kodu",
     where:
       "Datorā, kurā esat pierakstījušies, atveriet Iestatījumi > Pierakstīšanās un drošība un parādiet kodu.",
-    body: "Turpiniet tikai tad, ja tikko skenējāt kodu no sava Novogent.",
+    body: "Turpiniet tikai tad, ja tikko skenējāt kodu no sava Helpovi.",
     noCamera:
       "Lietotne nedrīkst izmantot kameru. Atļaujiet to tālruņa iestatījumos vai ievadiet adresi.",
     unreachable: "{{host}} neatbildēja. Pārbaudiet, vai tālrunis ir tiešsaistē un var to sasniegt.",
@@ -47,9 +47,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Kad atgriežaties, lietotne prasa seju, pirksta nospiedumu vai ekrāna slēdzeni. Lietotņu pārslēdzējā tās saturs ir paslēpts, un ekrānuzņēmumi ir izslēgti.",
     noPasscode: "Vispirms tālruņa iestatījumos iestatiet ekrāna slēdzeni.",
-    locked: "Novogent ir aizslēgts",
+    locked: "Helpovi ir aizslēgts",
     unlock: "Atslēgt",
-    ask: "Atslēgt Novogent",
+    ask: "Atslēgt Helpovi",
   },
   files: {
     from: "No kurienes?",
@@ -72,12 +72,12 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Tālrunis bloķē Novogent paziņojumus. Atļaujiet tos tālruņa iestatījumos un tad ieslēdziet šo.",
+      "Tālrunis bloķē Helpovi paziņojumus. Atļaujiet tos tālruņa iestatījumos un tad ieslēdziet šo.",
     noPush:
       "Šis tālrunis nevarēja reģistrēties paziņojumiem pakalpojumā Google Play. Mēģiniet vēlāk.",
-    general: "Jums ir jaunumi. Atveriet Novogent, lai tos redzētu.",
+    general: "Jums ir jaunumi. Atveriet Helpovi, lai tos redzētu.",
     sending: "Sūta jūsu atbildi",
-    failed: "Atbilde netika pieņemta. Atveriet Novogent, lai atbildētu.",
+    failed: "Atbilde netika pieņemta. Atveriet Helpovi, lai atbildētu.",
     gone: "Tā, par ko bija šis paziņojums, šeit vairs nav.",
     channel: {
       requests: "Lūgumi un lēmumi",
@@ -90,7 +90,7 @@ export const phone: Translated = {
   progress: {
     channel: "Boti darbā",
     stopping: "Aptur",
-    failed: "Neizdevās apturēt. Atveriet Novogent",
+    failed: "Neizdevās apturēt. Atveriet Helpovi",
   },
   board: {
     choose: "Izvēlēties",
@@ -132,9 +132,9 @@ export const phone: Translated = {
     sendLink: "Nosūtīt saiti",
     openPhoneSettings: "Atvērt tālruņa iestatījumus",
     notifyAlways:
-      "Novogent paziņo, kad Bots pabeidz, gaida jūs vai tam ir jaunumi no rutīnas, arī tad, ja lietotne aizvērta.",
+      "Helpovi paziņo, kad Bots pabeidz, gaida jūs vai tam ir jaunumi no rutīnas, arī tad, ja lietotne aizvērta.",
     notifyWhileOpen:
-      "Novogent paziņo, kad Bots pabeidz, gaida jūs vai tam ir jaunumi no rutīnas, kamēr lietotne atvērta. Kad tā aizvērta, šeit nekas nepienāk.",
+      "Helpovi paziņo, kad Bots pabeidz, gaida jūs vai tam ir jaunumi no rutīnas, kamēr lietotne atvērta. Kad tā aizvērta, šeit nekas nepienāk.",
     notifyUnsupported:
       "Šajā tālrunī nav Google Play pakalpojumu, kas piegādā paziņojumus, tāpēc šeit nekas nepienāk.",
     menuHint:
@@ -176,8 +176,8 @@ export const phone: Translated = {
       "Šis tālrunis zaudēs darbvietu adresē {{address}}. Pēc tam atveriet to šeit adresē {{next}}.",
     leavingPhoneThere:
       "Šis tālrunis zaudēs darbvietu. Pēc tam tā atvērsies tikai servera datorā, adresē http://localhost:{{port}}.",
-    elsewhere: "Novogent pārceļas uz jaunu adresi. Pēc brīža atveriet to tur.",
-    onlyThere: "Novogent tagad atveras tikai servera datorā. Izmantojiet tur šo adresi.",
+    elsewhere: "Helpovi pārceļas uz jaunu adresi. Pēc brīža atveriet to tur.",
+    onlyThere: "Helpovi tagad atveras tikai servera datorā. Izmantojiet tur šo adresi.",
     notThereYet: "Jaunajā adresē no šī tālruņa vēl neviens neatbild. Mēģiniet pēc brīža vēlreiz.",
   },
   notFound: {

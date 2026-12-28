@@ -291,7 +291,7 @@ export const statsCommand = (ctx: CommandContext): CommandResult => {
   );
 };
 
-/** `@novogent/…` name to its directory, read from the workspace manifests on first use. */
+/** `@helpovi/…` name to its directory, read from the workspace manifests on first use. */
 const workspacePackageDir = (): ((name: string) => string | undefined) => {
   let dirs: Map<string, string> | undefined;
   return (name) => {

@@ -11,11 +11,11 @@ import { desktopLauncher, prepareDesktop } from "./launcher.ts";
 
 /** The words of every menu opened so far. */
 const menus = (app: ElectronApplication) =>
-  app.evaluate(() => [...((globalThis as { novogentMenus?: string[][] }).novogentMenus ?? [])]);
+  app.evaluate(() => [...((globalThis as { helpoviMenus?: string[][] }).helpoviMenus ?? [])]);
 
 test("a field opens the editing menu, and a page's own menu keeps its press", async () => {
   test.setTimeout(180_000);
-  const scratch = mkdtempSync(join(tmpdir(), "novogent-desktop-e2e-"));
+  const scratch = mkdtempSync(join(tmpdir(), "helpovi-desktop-e2e-"));
   const session = await prepareDesktop();
   try {
     const app = await desktopLauncher(session, scratch)(join(scratch, "data"), "en");
@@ -23,7 +23,7 @@ test("a field opens the editing menu, and a page's own menu keeps its press", as
       const page = await app.firstWindow();
       await app.evaluate(({ Menu }) => {
         const opened: string[][] = [];
-        Object.assign(globalThis, { novogentMenus: opened });
+        Object.assign(globalThis, { helpoviMenus: opened });
         Menu.prototype.popup = function popup(this: Electron.Menu) {
           opened.push(this.items.map((item) => item.label).filter(Boolean));
         };

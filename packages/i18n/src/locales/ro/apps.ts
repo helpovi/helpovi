@@ -89,9 +89,9 @@ export const apps: Translated = {
     preview: "Poza făcută",
     limit: "O înregistrare durează cel mult 10 minute.",
     refused:
-      "Dispozitivul nu permite accesul pentru Novogent. Permite-l din setările browserului sau ale dispozitivului, apoi încearcă din nou.",
+      "Dispozitivul nu permite accesul pentru Helpovi. Permite-l din setările browserului sau ale dispozitivului, apoi încearcă din nou.",
     missing: "Dispozitivul nu are camera sau microfonul necesar.",
-    insecure: "Funcționează doar când Novogent este deschis la o adresă https.",
+    insecure: "Funcționează doar când Helpovi este deschis la o adresă https.",
     failed: "Nu s-a putut porni. Poate că este în uz în altă aplicație.",
     retry: "Reîncearcă",
   },

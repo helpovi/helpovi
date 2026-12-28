@@ -2,8 +2,8 @@ import type {
   AvailableComputer,
   CommandPlace,
   ComputerStatus,
-} from "@novogent/api/schemas/computer";
-import { joinList, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/computer";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -302,7 +302,7 @@ export function useCommandPlaces(botId: string, name: string) {
     change,
     /** The choice follows the pick while it is saved, and falls back to the saved place on a refusal. */
     value: change.isPending ? change.variables.place : active,
-    /** Each place in Novogent's words, or Hermes's own for one a plugin adds; `note` is what it needs. */
+    /** Each place in Helpovi's words, or Hermes's own for one a plugin adds; `note` is what it needs. */
     options: list.map((place) => {
       const key = known(place.name) ? place.name : null;
       const elsewhere = ownOnly && key !== "local" && key !== "docker";

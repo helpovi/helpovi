@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { botAction } from "@novogent/db/schema/actions";
-import { connectionState, hostedAccount } from "@novogent/db/schema/waiting";
-import { routines as hermesRoutines } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { botAction } from "@helpovi/db/schema/actions";
+import { connectionState, hostedAccount } from "@helpovi/db/schema/waiting";
+import { routines as hermesRoutines } from "@helpovi/hermes";
 import { asc, inArray } from "drizzle-orm";
 
 import type { RoutineRun } from "../schemas/routines";

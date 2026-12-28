@@ -1,5 +1,5 @@
-import { useFirstTime } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useFirstTime } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { CircleCheck } from "lucide-react";
 import { useState } from "react";
 

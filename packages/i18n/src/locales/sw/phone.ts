@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "Umeingia kama {{name}}",
     workspaces: "Maeneo yako ya kazi",
     remove: "Ondoa kwenye simu hii",
-    connected: "{{host}} ni Novogent.",
+    connected: "{{host}} ni Helpovi.",
     offline: "{{host}} haikujibu. Angalia intaneti yako, au kama seva imewashwa.",
     serverTooOld: {
       title: "Eneo hili la kazi linahitaji kusasishwa",
-      body: "{{host}} inatumia Novogent ya zamani kuliko inayofanya kazi na programu hii. Mmiliki wake anaweza kuisasisha kwenye kivinjari, kwenye Mipangilio > Seva.",
+      body: "{{host}} inatumia Helpovi ya zamani kuliko inayofanya kazi na programu hii. Mmiliki wake anaweza kuisasisha kwenye kivinjari, kwenye Mipangilio > Seva.",
     },
     appTooOld: {
       title: "Programu hii inahitaji kusasishwa",
       reopen:
-        "{{host}} inatumia Novogent mpya zaidi na ina sasisho. Funga programu, kisha uifungue tena.",
+        "{{host}} inatumia Helpovi mpya zaidi na ina sasisho. Funga programu, kisha uifungue tena.",
       install:
-        "{{host}} inatumia Novogent mpya kuliko inayofanya kazi na programu hii. Sakinisha programu ya karibuni, kisha uifungue tena.",
+        "{{host}} inatumia Helpovi mpya kuliko inayofanya kazi na programu hii. Sakinisha programu ya karibuni, kisha uifungue tena.",
     },
   },
   signIn: {
@@ -32,7 +32,7 @@ export const phone: Translated = {
     scan: "Changanua msimbo",
     where:
       "Kwenye kompyuta ambayo umeingia, fungua Mipangilio > Kuingia na usalama, kisha uonyeshe msimbo.",
-    body: "Endelea tu ikiwa umechanganua sasa hivi msimbo kutoka Novogent yako mwenyewe.",
+    body: "Endelea tu ikiwa umechanganua sasa hivi msimbo kutoka Helpovi yako mwenyewe.",
     noCamera:
       "Programu hairuhusiwi kutumia kamera. Iruhusu kwenye mipangilio ya simu, au weka anwani.",
     unreachable: "{{host}} haikujibu. Hakikisha simu yako ina intaneti na inaweza kuifikia.",
@@ -47,9 +47,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Programu huomba uso, alama ya kidole au mbinu ya kufunga skrini unaporudi. Kibadilisha programu huficha kilichomo, na picha za skrini za programu zimezimwa.",
     noPasscode: "Weka mbinu ya kufunga skrini kwenye mipangilio ya simu kwanza.",
-    locked: "Novogent imefungwa",
+    locked: "Helpovi imefungwa",
     unlock: "Fungua",
-    ask: "Fungua Novogent",
+    ask: "Fungua Helpovi",
   },
   files: {
     from: "Kutoka wapi?",
@@ -72,11 +72,11 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Simu yako inazuia arifa za Novogent. Ziruhusu kwenye mipangilio ya simu, kisha uwashe hii.",
+      "Simu yako inazuia arifa za Helpovi. Ziruhusu kwenye mipangilio ya simu, kisha uwashe hii.",
     noPush: "Simu hii imeshindwa kujisajili kwa arifa kwenye Google Play. Jaribu tena baadaye.",
-    general: "Una habari mpya. Fungua Novogent uzione.",
+    general: "Una habari mpya. Fungua Helpovi uzione.",
     sending: "Inatuma jibu lako",
-    failed: "Jibu lako halikupokelewa. Fungua Novogent ili kujibu.",
+    failed: "Jibu lako halikupokelewa. Fungua Helpovi ili kujibu.",
     gone: "Jambo lililohusu arifa hii halipo tena hapa.",
     channel: {
       requests: "Maombi na maamuzi",
@@ -89,7 +89,7 @@ export const phone: Translated = {
   progress: {
     channel: "Bot walio kazini",
     stopping: "Inasimamisha",
-    failed: "Imeshindwa kusimamisha. Fungua Novogent",
+    failed: "Imeshindwa kusimamisha. Fungua Helpovi",
   },
   board: {
     choose: "Chagua",
@@ -131,9 +131,9 @@ export const phone: Translated = {
     sendLink: "Tuma kiungo",
     openPhoneSettings: "Fungua mipangilio ya simu",
     notifyAlways:
-      "Novogent hukuarifu Bot akimaliza, akikuhitaji au akiwa na habari za utaratibu, hata ikiwa imefungwa.",
+      "Helpovi hukuarifu Bot akimaliza, akikuhitaji au akiwa na habari za utaratibu, hata ikiwa imefungwa.",
     notifyWhileOpen:
-      "Novogent hukuarifu Bot akimaliza, akikuhitaji au akiwa na habari za utaratibu, programu ikiwa wazi. Ikifungwa, hakuna kinachofika hapa.",
+      "Helpovi hukuarifu Bot akimaliza, akikuhitaji au akiwa na habari za utaratibu, programu ikiwa wazi. Ikifungwa, hakuna kinachofika hapa.",
     notifyUnsupported:
       "Simu hii haina huduma za Google Play, ambazo hubeba arifa, kwa hiyo hakuna zinazofika hapa.",
     menuHint:
@@ -175,8 +175,8 @@ export const phone: Translated = {
       "Simu hii itapoteza eneo la kazi lililo {{address}}. Baadaye lifungue hapa kwa {{next}}.",
     leavingPhoneThere:
       "Simu hii itapoteza eneo la kazi. Baadaye litafunguka kwenye kompyuta ya seva yenyewe tu, kwa http://localhost:{{port}}.",
-    elsewhere: "Novogent inahamia kwenye anwani mpya. Ifungue huko baada ya muda mfupi.",
-    onlyThere: "Novogent sasa hufunguka kwenye kompyuta ya seva yenyewe tu. Tumia anwani hii huko.",
+    elsewhere: "Helpovi inahamia kwenye anwani mpya. Ifungue huko baada ya muda mfupi.",
+    onlyThere: "Helpovi sasa hufunguka kwenye kompyuta ya seva yenyewe tu. Tumia anwani hii huko.",
     notThereYet:
       "Bado hakuna kinachojibu kwenye anwani mpya kutoka simu hii. Jaribu tena baada ya muda mfupi.",
   },

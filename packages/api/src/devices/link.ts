@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { DEVICE_REFUSED, DeviceRefused } from "@novogent/hermes";
+import { DEVICE_REFUSED, DeviceRefused } from "@helpovi/hermes";
 
 import type { DeviceAnswer, DeviceMessage, OpenDeviceLink } from "../schemas/devices";
 

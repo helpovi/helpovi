@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { teamPause } from "@novogent/db/schema/team-settings";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { teamPause } from "@helpovi/db/schema/team-settings";
 import { asc, eq } from "drizzle-orm";
 import { z } from "zod";
 

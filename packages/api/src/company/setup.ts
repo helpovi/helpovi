@@ -1,8 +1,8 @@
 import { discoverBots } from "./identity";
-import type { Database } from "@novogent/db";
-import { goal } from "@novogent/db/schema/goals";
-import { orgMember } from "@novogent/db/schema/organization";
-import { setup, type HermesHub } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { goal } from "@helpovi/db/schema/goals";
+import { orgMember } from "@helpovi/db/schema/organization";
+import { setup, type HermesHub } from "@helpovi/hermes";
 
 import { primaryProfile } from "../bot-record";
 import { sendToChat } from "../live/submit";
@@ -55,8 +55,8 @@ const firstQuestion: Record<WorkspacePurpose, string> = {
 export function setupPrompt(owner: string, language: string, purpose: WorkspacePurpose): string {
   const name = new Intl.DisplayNames(["en"], { type: "language" }).of(language) ?? language;
   return [
-    `${owner}, the owner, has just installed Novogent and finished its welcome. You are the main Bot, who takes the work nobody keeps yet, and nothing beyond you is set up yet.`,
-    "Read references/company.md of your guide (skill_view, name novogent:guide) and what exists.",
+    `${owner}, the owner, has just installed Helpovi and finished its welcome. You are the main Bot, who takes the work nobody keeps yet, and nothing beyond you is set up yet.`,
+    "Read references/company.md of your guide (skill_view, name helpovi:guide) and what exists.",
     "Greet the owner in one sentence, ask one short question and end your turn.",
     firstQuestion[purpose],
     "The app shows three ways to start under your message, so list no examples. Say nothing of settings, memory or the installation: the first thing they get from you is a finished piece of work.",

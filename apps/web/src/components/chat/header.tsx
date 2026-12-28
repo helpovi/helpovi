@@ -1,10 +1,10 @@
-import type { AskFirstState, ControlTarget, Goal, Loop } from "@novogent/api/schemas/chat";
-import type { Thinking } from "@novogent/api/schemas/models";
-import { useLoopWords, useRoutineWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import type { BotFaceState } from "@novogent/tokens";
-import { IconButton } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import type { AskFirstState, ControlTarget, Goal, Loop } from "@helpovi/api/schemas/chat";
+import type { Thinking } from "@helpovi/api/schemas/models";
+import { useLoopWords, useRoutineWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import type { BotFaceState } from "@helpovi/tokens";
+import { IconButton } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
   AlarmClock,

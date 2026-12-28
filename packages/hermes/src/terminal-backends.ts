@@ -16,7 +16,7 @@ export type BackendStatus = "ready" | "needs_setup" | "unavailable";
 export interface TerminalBackend {
   /** Hermes's key: `local`, `docker`, `modal`, `daytona`, `ssh` or a plugin's own. */
   name: string;
-  /** Hermes's English title and description, for a backend Novogent has no words of its own for. */
+  /** Hermes's English title and description, for a backend Helpovi has no words of its own for. */
   label: string;
   description: string;
   active: boolean;

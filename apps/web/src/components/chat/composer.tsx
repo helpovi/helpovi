@@ -1,6 +1,6 @@
-import type { BusyInput } from "@novogent/api/schemas/bots";
-import type { Command } from "@novogent/api/schemas/chat";
-import type { SavedMessage } from "@novogent/api/schemas/saved-messages";
+import type { BusyInput } from "@helpovi/api/schemas/bots";
+import type { Command } from "@helpovi/api/schemas/chat";
+import type { SavedMessage } from "@helpovi/api/schemas/saved-messages";
 import {
   LONG_PASTE_CHARS,
   paletteItems,
@@ -13,11 +13,11 @@ import {
   type PaletteItem,
   type SentThing,
   type StagedFile,
-} from "@novogent/core";
-import { useAttachedFiles, useSavedMessages, type SendWay } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Spinner } from "@novogent/ui/components/spinner";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import { useAttachedFiles, useSavedMessages, type SendWay } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { cn } from "@helpovi/ui/lib/utils";
 import {
   ChevronDown,
   ChevronUp,

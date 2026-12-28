@@ -9,7 +9,7 @@ import { createClient } from "@libsql/client";
 import { takeTurns } from "./turns.ts";
 
 test("writes that meet an open transaction wait for it, and a read does not", async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), "novogent-wait-"));
+  const dir = mkdtempSync(join(tmpdir(), "helpovi-wait-"));
   const client = takeTurns(createClient({ url: `file:${join(dir, "wait.db")}` }));
   t.after(() => {
     client.close();

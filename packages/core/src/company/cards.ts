@@ -1,4 +1,4 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 
 import { addDays, dayKey, dayStart, wallClock, weekdayOf } from "../reader-clock.ts";
 import { useCompanyTicks } from "./ticks.ts";

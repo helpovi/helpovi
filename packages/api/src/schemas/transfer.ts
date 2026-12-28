@@ -11,7 +11,7 @@ import {
 } from "./company.ts";
 
 /** What a settings file says it is, so another file is refused before anything is written. */
-export const SETTINGS_FILE_KIND = "novogent-settings";
+export const SETTINGS_FILE_KIND = "helpovi-settings";
 
 /** The largest settings file an import reads; the company's settings are a few kilobytes. */
 export const SETTINGS_FILE_MAX_BYTES = 2 * 1024 * 1024;
@@ -21,7 +21,7 @@ const MAX_BUDGETS = 1001;
 const MAX_REFERENCES = 1 + MAX_MEMBERS * 2 + MAX_BUDGETS;
 
 /**
- * The company's settings as a file another Novogent brings in: the operating policy, the goals
+ * The company's settings as a file another Helpovi brings in: the operating policy, the goals
  * with their projects, each Bot's reporting line to another Bot and its directory entry, and the
  * budgets. People, their titles and the company's history stay with the installation they are in.
  */

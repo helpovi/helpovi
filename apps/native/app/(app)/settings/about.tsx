@@ -1,7 +1,7 @@
-import { dayKey } from "@novogent/core";
-import { currentRelease, useAbout, useAccessStatus, useDiagnostics } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
+import { dayKey } from "@helpovi/core";
+import { currentRelease, useAbout, useAccessStatus, useDiagnostics } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
 import { useState } from "react";
 
 import { StatusDot } from "@/components/settings/frame";
@@ -13,19 +13,19 @@ import { go } from "@/lib/go";
 /** What runs here, what is new in it, and what an owner sends when something is wrong. */
 export default function AboutScreen() {
   const { t } = useTranslation();
-  const { novogent, hermes, checking, connected } = useAbout();
+  const { helpovi, hermes, checking, connected } = useAbout();
   const { owner } = useAccessStatus();
   const share = useShareAnswer();
   const { preparing, run } = useDiagnostics(() =>
-    share(`novogent-diagnostics-${dayKey(Date.now())}.txt`, { path: "/settings/diagnostics" }),
+    share(`helpovi-diagnostics-${dayKey(Date.now())}.txt`, { path: "/settings/diagnostics" }),
   );
   const [notes, setNotes] = useState(false);
-  const release = novogent ? currentRelease(novogent) : [];
+  const release = helpovi ? currentRelease(helpovi) : [];
 
   return (
     <SettingsPage title={t("settings.about.title")} intro={t("app.tagline")}>
       <ListGroup>
-        <Row title={t("settings.about.versionRow")} detail={novogent ?? "–"} />
+        <Row title={t("settings.about.versionRow")} detail={helpovi ?? "–"} />
         <Row title={t("settings.about.hermes")} detail={hermes ?? "–"} />
         <Row
           title={t("settings.about.connection")}

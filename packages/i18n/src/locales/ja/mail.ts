@@ -170,9 +170,9 @@ export const mail: Translated = {
     files: "添付: {{files}}",
   },
   letter: {
-    answer: "{{name}}がNovogentで回答しました。会話全体: {{url}}",
-    confirmSubject: "Novogent用のメールアドレスを確認",
+    answer: "{{name}}がHelpoviで回答しました。会話全体: {{url}}",
+    confirmSubject: "Helpovi用のメールアドレスを確認",
     confirm:
-      "こんにちは。\n\n{{address}}を確認すると、そのアドレスから{{name}}にメールを転送して、ここで回答を受け取れます。\n\n自分のNovogentアカウントにログインした状態で、次のリンクを開いてください。有効期限は1日です:\n{{url}}\n\n心当たりがない場合は、何もしないでください。",
+      "こんにちは。\n\n{{address}}を確認すると、そのアドレスから{{name}}にメールを転送して、ここで回答を受け取れます。\n\n自分のHelpoviアカウントにログインした状態で、次のリンクを開いてください。有効期限は1日です:\n{{url}}\n\n心当たりがない場合は、何もしないでください。",
   },
 };

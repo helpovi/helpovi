@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Pokrenite model na računaru koji postavljate. Privatno je i besplatno, ali sporije od većine usluga na internetu.",
   loadError: "Hermes trenutno nije dostupan. Provjerite radi li pa pokušajte ponovo.",
   unsupported: "Ova verzija Hermesa ne može pokretati modele na ovom računaru.",
-  readOnly: "Ove modele može mijenjati samo osoba koja je postavila Novogent.",
+  readOnly: "Ove modele može mijenjati samo osoba koja je postavila Helpovi.",
   empty: "Hermes nema modela za ovaj računar.",
   machine: "Ovaj računar",
   graphics: "Grafička kartica",

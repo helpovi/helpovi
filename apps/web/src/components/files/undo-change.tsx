@@ -1,7 +1,7 @@
-import type { HeldVersions } from "@novogent/api/schemas/file-versions";
-import { useUndoChange } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { HeldVersions } from "@helpovi/api/schemas/file-versions";
+import { useUndoChange } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Undo2 } from "lucide-react";
 
 import { VersionNote } from "./version-line";

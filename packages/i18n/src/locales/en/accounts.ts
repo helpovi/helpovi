@@ -5,7 +5,7 @@ export const accounts = {
     defaultBot: "The default Bot",
   },
   loadError: "Can’t load models right now. Check that Hermes is running, then try again.",
-  readOnly: "Only the person who set up Novogent can change models and services.",
+  readOnly: "Only the person who set up Helpovi can change models and services.",
   defaultTitle: "Default model",
   defaultNone: "None yet",
   defaultFooter:
@@ -143,7 +143,7 @@ export const accounts = {
     credentialsTitle: "Keys and accounts",
     credentialsFooter:
       "Hermes uses these for {{name}}. When one reaches a limit, it moves to the next on its own.",
-    credentialsNone: "Set up outside Novogent, so it’s managed there.",
+    credentialsNone: "Set up outside Helpovi, so it’s managed there.",
     account: "Signed-in account",
     credentialState: {
       ok: "Ready",
@@ -204,7 +204,7 @@ export const accounts = {
   disconnectBody:
     "Bots on this computer won’t be able to use its models until you connect it again.",
   disconnectBodyCurrent:
-    "{{bot}} is using it right now. Novogent will switch {{bot}} to another service you’ve connected.",
+    "{{bot}} is using it right now. Helpovi will switch {{bot}} to another service you’ve connected.",
   disconnectFailed: "Couldn’t disconnect {{name}}. Try again.",
   disconnected: "{{name}} disconnected",
   pictures: "Let Bots make pictures",
@@ -274,7 +274,7 @@ export const accounts = {
     hide: "Hide key",
     getAt: "Get a key at {{host}}",
     privacy:
-      "The key goes to Hermes on the computer you’re setting up. Novogent never shows it again.",
+      "The key goes to Hermes on the computer you’re setting up. Helpovi never shows it again.",
     connect: "Connect",
     checking: "Checking the key…",
     rejected: "That key didn’t work. Check it and try again.",

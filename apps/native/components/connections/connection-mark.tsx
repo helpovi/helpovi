@@ -1,8 +1,8 @@
-import { connectionInitial } from "@novogent/core";
-import { Text } from "@novogent/ui-native/components/text";
+import { connectionInitial } from "@helpovi/core";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
-/** A connection's mark: its initial on a neutral tile. Novogent ships no third-party logo. */
+/** A connection's mark: its initial on a neutral tile. Helpovi ships no third-party logo. */
 export function ConnectionMark({ name, size = 40 }: { name: string; size?: 40 | 64 }) {
   return (
     <View

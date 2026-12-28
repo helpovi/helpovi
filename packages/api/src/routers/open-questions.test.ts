@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { openQuestion } from "@novogent/db/schema/chat-waits";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { openQuestion } from "@helpovi/db/schema/chat-waits";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { testConversation, testPerson } from "../access/access.fixtures";

@@ -1,4 +1,4 @@
-import { cn } from "@novogent/ui/lib/utils";
+import { cn } from "@helpovi/ui/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, ReactNode } from "react";
 

@@ -8,7 +8,7 @@ const fixtures = useDevelopmentBots();
 // A reply a backup model writes says so, while it is written and once it ended. The switch is
 // answered at the network level: the development Hermes has one model, so none can stand in.
 
-const backup = { model: "novogent-fake-2", usual: "novogent-fake-1", reason: "limit" };
+const backup = { model: "helpovi-fake-2", usual: "helpovi-fake-1", reason: "limit" };
 const words = "The figures are in.";
 
 async function open(page: Page, ended: boolean) {
@@ -31,12 +31,12 @@ test("a reply names the backup model that writes it, and opens the model picker"
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, false);
-  await expect(line(page, "live")).toContainText("Novogent Fake 2", { timeout: 60_000 });
+  await expect(line(page, "live")).toContainText("Helpovi Fake 2", { timeout: 60_000 });
 
   const ended = await context.newPage();
   await ended.setViewportSize({ width: 390, height: 844 });
   await open(ended, true);
-  await expect(line(ended, "done")).toContainText("Novogent Fake 1", { timeout: 60_000 });
+  await expect(line(ended, "done")).toContainText("Helpovi Fake 1", { timeout: 60_000 });
   await capture("chat-backup", async (each) => {
     await open(each, true);
     await expect(line(each, "done")).toBeVisible({ timeout: 60_000 });

@@ -23,7 +23,7 @@ class SignInEndsTest(unittest.TestCase):
         self.enterContext(
             mock.patch("agent.anthropic_credentials._read_claude_code_keychain_payload", return_value=None)
         )
-        spec = importlib.util.spec_from_file_location("novogent_plugin_sign_in_ends", ROUTES)
+        spec = importlib.util.spec_from_file_location("helpovi_plugin_sign_in_ends", ROUTES)
         routes = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(routes)
         app = FastAPI()

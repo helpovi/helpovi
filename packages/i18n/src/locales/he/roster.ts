@@ -154,7 +154,7 @@ export const roster: Translated = {
     unreachableTitle: "אין חיבור ל-Hermes",
     unreachableText: "ודאו שהוא פועל ונסו שוב.",
     offlineTitle: "אין חיבור לאינטרנט",
-    offlineText: "Novogent יחזור ברגע שהחיבור יחזור.",
+    offlineText: "Helpovi יחזור ברגע שהחיבור יחזור.",
     noneTitle: "עדיין אין לכם גישה לאף בוט",
     noneText: "בקשו מאחד הבעלים לתת לכם גישה לבוט. הוא יופיע כאן מיד.",
     noneAction: "מי הבעלים?",

@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { HermesApiError, localModels, type HermesHub } from "@novogent/hermes";
+import { HermesApiError, localModels, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { modelCommand, ModelRefusal } from "./model-command";

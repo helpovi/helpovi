@@ -4,17 +4,17 @@ export const phone = {
     signedIn: "Signed in as {{name}}",
     workspaces: "Your workspaces",
     remove: "Remove from this phone",
-    connected: "{{host}} is Novogent.",
+    connected: "{{host}} is Helpovi.",
     offline: "{{host}} did not answer. Check your connection, or whether the server is on.",
     serverTooOld: {
       title: "This workspace needs an update",
-      body: "{{host}} runs an older Novogent than this app works with. Its owner can update it on the web, in Settings, Server.",
+      body: "{{host}} runs an older Helpovi than this app works with. Its owner can update it on the web, in Settings, Server.",
     },
     appTooOld: {
       title: "This app needs an update",
-      reopen: "{{host}} runs a newer Novogent and has the update. Close the app and open it again.",
+      reopen: "{{host}} runs a newer Helpovi and has the update. Close the app and open it again.",
       install:
-        "{{host}} runs a newer Novogent than this app works with. Install the newest app, then open it again.",
+        "{{host}} runs a newer Helpovi than this app works with. Install the newest app, then open it again.",
     },
   },
   signIn: {
@@ -30,7 +30,7 @@ export const phone = {
     scan: "Scan a code",
     where:
       "On a computer where you are signed in, open Settings, Sign-in and security, and show a code.",
-    body: "Continue only if you just scanned a code from your own Novogent.",
+    body: "Continue only if you just scanned a code from your own Helpovi.",
     noCamera:
       "The app may not use the camera. Allow it in your phone’s settings, or enter the address.",
     unreachable: "{{host}} did not answer. Check that your phone is online and can reach it.",
@@ -45,9 +45,9 @@ export const phone = {
     bodyAndroid:
       "The app asks for your face, fingerprint or screen lock when you come back to it. The app switcher hides what is on it, and screenshots of the app are off.",
     noPasscode: "Set a screen lock in your phone’s settings first.",
-    locked: "Novogent is locked",
+    locked: "Helpovi is locked",
     unlock: "Unlock",
-    ask: "Unlock Novogent",
+    ask: "Unlock Helpovi",
   },
   files: {
     from: "Where from?",
@@ -70,11 +70,11 @@ export const phone = {
   },
   push: {
     blocked:
-      "Your phone blocks Novogent’s notifications. Allow them in your phone’s settings, then turn this on.",
+      "Your phone blocks Helpovi’s notifications. Allow them in your phone’s settings, then turn this on.",
     noPush: "This phone couldn’t sign up for notifications with Google Play. Try again later.",
-    general: "You have news. Open Novogent to see it.",
+    general: "You have news. Open Helpovi to see it.",
     sending: "Sending your answer",
-    failed: "Your answer wasn’t taken. Open Novogent to answer.",
+    failed: "Your answer wasn’t taken. Open Helpovi to answer.",
     gone: "What this notification was about is no longer here.",
     channel: {
       requests: "Requests and decisions",
@@ -88,7 +88,7 @@ export const phone = {
   progress: {
     channel: "Bots at work",
     stopping: "Stopping",
-    failed: "Couldn’t stop. Open Novogent",
+    failed: "Couldn’t stop. Open Helpovi",
   },
   board: {
     choose: "Choose",
@@ -130,9 +130,9 @@ export const phone = {
     sendLink: "Send the link",
     openPhoneSettings: "Open the phone’s settings",
     notifyAlways:
-      "Novogent lets you know when a Bot finishes, needs you or has news from a routine, even when it’s closed.",
+      "Helpovi lets you know when a Bot finishes, needs you or has news from a routine, even when it’s closed.",
     notifyWhileOpen:
-      "Novogent lets you know when a Bot finishes, needs you or has news from a routine, while the app is open. Once it’s closed, nothing arrives here.",
+      "Helpovi lets you know when a Bot finishes, needs you or has news from a routine, while the app is open. Once it’s closed, nothing arrives here.",
     notifyUnsupported:
       "This phone has no Google Play services, which carry notifications, so none arrive here.",
     menuHint: "Move a page or a group with its options button. Hidden pages stay in More.",
@@ -173,8 +173,8 @@ export const phone = {
       "This phone will lose the workspace at {{address}}. Afterwards, open it here at {{next}}.",
     leavingPhoneThere:
       "This phone will lose the workspace. Afterwards it opens only on the server’s own computer, at http://localhost:{{port}}.",
-    elsewhere: "Novogent is moving to a new address. Open it there in a moment.",
-    onlyThere: "Novogent now opens only on the server’s own computer. Use this address there.",
+    elsewhere: "Helpovi is moving to a new address. Open it there in a moment.",
+    onlyThere: "Helpovi now opens only on the server’s own computer. Use this address there.",
     notThereYet: "Nothing answers at the new address from this phone yet. Try again in a moment.",
   },
   notFound: {

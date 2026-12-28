@@ -1,7 +1,7 @@
 /**
  * What a Bot may read in a turn nobody stands behind: a hidden prompt, another program's message, a
  * routine or card with no person on record. Whoever wrote its words may be anyone, so it reads what
- * says nothing about people or their work: the Bot's own settings, and what Novogent itself offers.
+ * says nothing about people or their work: the Bot's own settings, and what Helpovi itself offers.
  * A board, a goal, a report, a routine or a memory is not here, though the policy would answer for
  * the Bot itself, and a procedure is absent until someone finds that it belongs.
  */

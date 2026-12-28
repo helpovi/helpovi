@@ -221,7 +221,7 @@ export const company: Translated = {
     loadError: "지금은 결정을 불러올 수 없어요. 서버가 실행 중인지 확인하고 다시 시도해 주세요.",
     search: "결정 찾기",
     searchHint: "봇은 물어보기 전에 여기에서 비슷한 사례를 먼저 찾아봐요.",
-    forOwner: "이 결정은 이 Novogent의 소유자만 답할 수 있어요.",
+    forOwner: "이 결정은 이 Helpovi의 소유자만 답할 수 있어요.",
     waiting: "확인 필요",
     waitingEmpty: "확인할 일이 없어요. 봇이 결정을 요청하면 여기에 표시되고 알림도 와요.",
     history: "결정됨",
@@ -493,7 +493,7 @@ export const company: Translated = {
     intro: "모든 봇이 이 규칙에 따라 일해요. 변경 내용은 봇의 다음 메시지부터 적용돼요.",
     introShort: "모든 봇이 이 규칙에 따라 일해요.",
     loadError: "지금은 정책을 불러올 수 없어요. 서버가 실행 중인지 확인하고 다시 시도해 주세요.",
-    neverChanged: "Novogent 기본값이에요. 아직 변경한 사람이 없어요.",
+    neverChanged: "Helpovi 기본값이에요. 아직 변경한 사람이 없어요.",
     changedBy: "{{name}}님이 변경, {{when}}",
     changedBySomeone: "{{when}} 변경됨",
     changes: "변경 기록 모두 보기",
@@ -522,8 +522,8 @@ export const company: Translated = {
       personDetail:
         "아래의 항상 사람이 결정하는 항목이에요. 봇은 나머지 일을 먼저 끝낸 뒤 선택지와 추천안, 미루면 생기는 일, 답변이 없을 때 할 일을 정리해서 물어봐요.",
       ownWords: "직접 쓴 문구",
-      novogentWords: "Novogent 문구",
-      footer: "비워 두면 Novogent 문구를 그대로 써요.",
+      helpoviWords: "Helpovi 문구",
+      footer: "비워 두면 Helpovi 문구를 그대로 써요.",
     },
     spend: {
       title: "지출",
@@ -625,7 +625,7 @@ export const company: Translated = {
         people: "어디서나",
         peopleName: "사람들의 개인 컴퓨터를 포함해 어디서나",
         peopleFooter:
-          "데스크톱 앱에서는 각자 자신의 컴퓨터를 봇이 쓰도록 허용할 수 있어요. Novogent는 봇마다 한 번만 물어봐요.",
+          "데스크톱 앱에서는 각자 자신의 컴퓨터를 봇이 쓰도록 허용할 수 있어요. Helpovi는 봇마다 한 번만 물어봐요.",
         workspace: "워크스페이스",
         workspaceName: "워크스페이스의 컴퓨터에서만",
         workspaceFooter:
@@ -637,7 +637,7 @@ export const company: Translated = {
       },
       lead: "켜기 전에 무엇이 멈추는지 확인하세요.",
       promise:
-        "Novogent는 봇에게 다른 컴퓨터, 원격 샌드박스, 클라우드 브라우저를 주지 않아요. 검색 서비스, 연결된 서비스와 프록시는 각자의 주소를 쓰고, 명령어는 여전히 다른 곳에 연결할 수 있어요.",
+        "Helpovi는 봇에게 다른 컴퓨터, 원격 샌드박스, 클라우드 브라우저를 주지 않아요. 검색 서비스, 연결된 서비스와 프록시는 각자의 주소를 쓰고, 명령어는 여전히 다른 곳에 연결할 수 있어요.",
       container: "이 컴퓨터의 인터넷 주소를 쓰지만, 브라우저가 따로 있어서 다른 기기처럼 보여요.",
       stops: "지금 멈추는 것",
       nothing: "봇이 지금 쓰는 것 중에 멈추는 것은 없어요.",
@@ -651,35 +651,35 @@ export const company: Translated = {
       cards_other: "끝나지 않은 카드 {{count}}개가 기다려요.",
       machine: "저장된 이 컴퓨터에 어떤 봇도 연결할 수 없게 돼요.",
       unguarded:
-        "다음 봇은 Novogent 플러그인이 꺼져 있어서 규칙으로 명령어와 브라우저를 막을 수 없어요: {{names}}.",
+        "다음 봇은 Helpovi 플러그인이 꺼져 있어서 규칙으로 명령어와 브라우저를 막을 수 없어요: {{names}}.",
       unchecked:
-        "다음 봇의 명령어와 브라우저를 확인하지 못했어요: {{names}}. Novogent 플러그인은 어디에서 실행되는지 알 수 없으면 실행을 거부해요.",
+        "다음 봇의 명령어와 브라우저를 확인하지 못했어요: {{names}}. Helpovi 플러그인은 어디에서 실행되는지 알 수 없으면 실행을 거부해요.",
       proxy: "이 컴퓨터에서 나가는 연결은 프록시를 거쳐요. 규칙을 켜도 달라지지 않아요.",
       turnOn: "켜기",
       on: "이제 봇이 자기 컴퓨터에서만 일해요.",
       onWorkspace: "이제 봇이 사람들의 개인 컴퓨터에서 일하지 않아요.",
       off: "규칙을 껐어요. 옮기거나 다시 시작한 것은 없어요.",
       offLater:
-        "규칙을 껐지만 Hermes에 적용되지 않았어요. Novogent가 Hermes에 다시 연결될 때까지 봇이 계속 거부해요.",
+        "규칙을 껐지만 Hermes에 적용되지 않았어요. Helpovi가 Hermes에 다시 연결될 때까지 봇이 계속 거부해요.",
       changed: "멈추는 것이 바뀌었어요. 새 목록을 확인한 다음 켜세요.",
       failed: "규칙을 변경하지 못했어요. 바뀐 것은 없어요. 다시 시도해 주세요.",
       loadFailed: "무엇이 멈추는지 불러오지 못했어요.",
       inForce: "이 워크스페이스의 봇은 자기 컴퓨터에서만 일해요.",
       open: "규칙 보기",
-      held: "봇이 아직 자기 컴퓨터에서만 일해요. 이 워크스페이스의 규칙은 더 많은 곳을 허용하지만, 다른 Novogent가 설정했거나 출처를 알 수 없는 규칙이 봇의 Hermes에 남아 있어요.",
+      held: "봇이 아직 자기 컴퓨터에서만 일해요. 이 워크스페이스의 규칙은 더 많은 곳을 허용하지만, 다른 Helpovi가 설정했거나 출처를 알 수 없는 규칙이 봇의 Hermes에 남아 있어요.",
       heldWorkspace:
-        "봇이 아직 사람들의 개인 컴퓨터에서 일할 수 없어요. 이 워크스페이스의 규칙은 꺼져 있지만, 다른 Novogent가 설정했거나 출처를 알 수 없는 규칙이 봇의 Hermes에 남아 있어요.",
+        "봇이 아직 사람들의 개인 컴퓨터에서 일할 수 없어요. 이 워크스페이스의 규칙은 꺼져 있지만, 다른 Helpovi가 설정했거나 출처를 알 수 없는 규칙이 봇의 Hermes에 남아 있어요.",
       heldAdvice:
-        "이 규칙이 필요한 다른 워크스페이스가 없을 때만 제거하세요. 이 Hermes를 계속 쓰는 Novogent가 있으면 다음에 시작할 때 규칙을 다시 설정해요.",
+        "이 규칙이 필요한 다른 워크스페이스가 없을 때만 제거하세요. 이 Hermes를 계속 쓰는 Helpovi가 있으면 다음에 시작할 때 규칙을 다시 설정해요.",
       lift: "남아 있는 규칙 제거",
       missing:
         "이 워크스페이스의 규칙은 켜져 있지만 봇의 Hermes에는 없어요. 그래서 봇의 명령어와 브라우저를 막지 못해요.",
       missingOthers:
-        "이 워크스페이스의 규칙은 켜져 있지만 봇의 Hermes에는 없어요. 지금은 다른 Novogent가 설정했거나 출처를 알 수 없는 규칙만 봇을 막고 있어요.",
+        "이 워크스페이스의 규칙은 켜져 있지만 봇의 Hermes에는 없어요. 지금은 다른 Helpovi가 설정했거나 출처를 알 수 없는 규칙만 봇을 막고 있어요.",
       missingAdvice:
-        "이 Novogent가 봇을 실행하고 있으면 1분 안에 규칙을 다시 설정해요. 이 안내가 사라지지 않으면 다른 Novogent가 지금 봇을 실행하고 있는 거예요. 그 Novogent를 중지하거나 거기에서도 규칙을 켜세요.",
+        "이 Helpovi가 봇을 실행하고 있으면 1분 안에 규칙을 다시 설정해요. 이 안내가 사라지지 않으면 다른 Helpovi가 지금 봇을 실행하고 있는 거예요. 그 Helpovi를 중지하거나 거기에서도 규칙을 켜세요.",
       unseen:
-        "이 워크스페이스의 규칙은 켜져 있지만, Novogent가 봇의 Hermes에 연결할 수 없어서 규칙이 거기에 있는지 확인하지 못했어요.",
+        "이 워크스페이스의 규칙은 켜져 있지만, Helpovi가 봇의 Hermes에 연결할 수 없어서 규칙이 거기에 있는지 확인하지 못했어요.",
       unseenAdvice: "서버에 Hermes가 설치되어 있고 실행 중인지 확인하세요.",
       lifted: "규칙을 제거했어요. 봇이 다시 다른 컴퓨터에서도 일할 수 있어요.",
     },
@@ -701,10 +701,10 @@ export const company: Translated = {
       remove: "“{{rule}}” 제거",
       removed: "제거했어요. 봇이 다시 할 수 있어요.",
       removedLater:
-        "여기에서는 제거했어요. Hermes에 연결할 수 없는 곳에서는 Novogent가 다시 연결할 때까지 유지돼요.",
+        "여기에서는 제거했어요. Hermes에 연결할 수 없는 곳에서는 Helpovi가 다시 연결할 때까지 유지돼요.",
       added: "추가했어요. 다음 호출부터 적용돼요.",
       later:
-        "여기에 추가했어요. 아직 모든 곳에 적용되지는 않았어요. 봇이 일하는 컴퓨터 중 하나에 연결할 수 없어요. Novogent가 연결하면 거기에도 적용돼요.",
+        "여기에 추가했어요. 아직 모든 곳에 적용되지는 않았어요. 봇이 일하는 컴퓨터 중 하나에 연결할 수 없어요. Helpovi가 연결하면 거기에도 적용돼요.",
       failed: "저장하지 못했어요. 다시 시도해 주세요.",
       full: "규칙이 이미 100개예요. 먼저 하나를 제거하세요.",
       save: "규칙 저장",
@@ -773,7 +773,7 @@ export const company: Translated = {
         goes: "실행돼요. 막는 규칙이 없어요.",
         refused: "“{{rule}}” 규칙에 따라 거절돼요.",
         unread:
-          "봇의 컴퓨터에서 규칙을 읽을 수 없어 거절돼요. Novogent가 다음에 연결할 때 규칙을 다시 써요.",
+          "봇의 컴퓨터에서 규칙을 읽을 수 없어 거절돼요. Helpovi가 다음에 연결할 때 규칙을 다시 써요.",
         failed: "Hermes가 응답하지 않았어요. 다시 시도해 주세요.",
       },
     },
@@ -925,7 +925,7 @@ export const company: Translated = {
     by: "{{name}}님이 일시 중지함.",
     at: "서버에서 일시 중지됨 · {{time}}.",
     onServer: "서버에서 일시 중지됨.",
-    holds: "Novogent가 새로운 일을 막고 있어요. 이미 시작한 일은 끝까지 진행될 수 있어요.",
+    holds: "Helpovi가 새로운 일을 막고 있어요. 이미 시작한 일은 끝까지 진행될 수 있어요.",
     paused: "워크스페이스 일시 중지를 요청했어요.",
     resumed: "워크스페이스 일시 중지를 해제했어요.",
     requested: "일시 중지 요청됨",
@@ -965,7 +965,7 @@ export const company: Translated = {
     stoppedCount_other: "예산이 떨어져 멈춘 봇 {{count}}개",
     lastFooter: "한도는 {{month}} 말 기준 예산이에요.",
     notRecordedTitle: "지난달 기록이 없어요",
-    notRecorded: "Novogent는 봇의 지출을 처음 읽은 달부터 월별 지출을 기록해요.",
+    notRecorded: "Helpovi는 봇의 지출을 처음 읽은 달부터 월별 지출을 기록해요.",
     loadError: "지금은 예산을 불러올 수 없어요. 서버가 실행 중인지 확인하고 다시 시도해 주세요.",
     month: "{{month}} 현재까지",
     companyMonth: "워크스페이스 예산 · {{month}}",
@@ -1003,7 +1003,7 @@ export const company: Translated = {
     unpriced: "구독으로 쓰거나 가격 정보가 없는 모델이라서 이 예산으로는 봇을 멈출 수 없어요.",
     onPlan: "{{service}} 요금제:",
     footer:
-      "지출은 Hermes가 모델별 가격으로 추정한 금액이고, Novogent가 처음 읽은 때부터 집계해요. 소유자만 예산을 변경하고 멈춘 봇을 재개할 수 있어요.",
+      "지출은 Hermes가 모델별 가격으로 추정한 금액이고, Helpovi가 처음 읽은 때부터 집계해요. 소유자만 예산을 변경하고 멈춘 봇을 재개할 수 있어요.",
     set: "설정",
     change: "변경",
     resume: "재개",
@@ -1699,13 +1699,13 @@ export const company: Translated = {
       turnedOff: "{{name}} · 본인 컴퓨터에서 {{bot}} 봇이 일하지 못하도록 변경",
       used: "{{bot}} · 메시지를 처리하는 데 {{name}}님의 컴퓨터 사용",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} · Novogent 보안 업데이트 자동 설치 켜기",
-      automaticOff: "{{name}} · Novogent 보안 업데이트 자동 설치 끄기",
-      postponed: "{{name}} · Novogent {{version}} 업데이트 미루기",
-      asked: "{{name}} · Novogent {{version}} 설치 시작",
-      installed: "Novogent를 {{from}} 버전에서 {{version}} 버전으로 업데이트",
-      failed: "Novogent {{version}} 설치 실패, {{from}} 버전 계속 실행 중",
+    helpoviUpdate: {
+      automaticOn: "{{name}} · Helpovi 보안 업데이트 자동 설치 켜기",
+      automaticOff: "{{name}} · Helpovi 보안 업데이트 자동 설치 끄기",
+      postponed: "{{name}} · Helpovi {{version}} 업데이트 미루기",
+      asked: "{{name}} · Helpovi {{version}} 설치 시작",
+      installed: "Helpovi를 {{from}} 버전에서 {{version}} 버전으로 업데이트",
+      failed: "Helpovi {{version}} 설치 실패, {{from}} 버전 계속 실행 중",
     },
     undoneOwnComputerToast: "실행을 취소했어요. 이 워크스페이스의 규칙은 꺼져 있어요.",
     undoneChannelOwnerToast: "실행을 취소하고 그 채널의 결정 권한을 이전 상태로 되돌렸어요.",
@@ -1718,7 +1718,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}}개 항목은 그 뒤로 바뀌었거나 접근할 수 없어서 그대로 뒀어요.",
     someone: "다른 멤버",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "결정 권한",
       spendLimitCents: "지출 한도",

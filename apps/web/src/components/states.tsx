@@ -1,9 +1,9 @@
-import { errorCodeOf } from "@novogent/core/queries";
-import type { BotFaceState } from "@novogent/tokens";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Skeleton, SkeletonGroup } from "@novogent/ui/components/skeleton";
-import { cn } from "@novogent/ui/lib/utils";
+import { errorCodeOf } from "@helpovi/core/queries";
+import type { BotFaceState } from "@helpovi/tokens";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Skeleton, SkeletonGroup } from "@helpovi/ui/components/skeleton";
+import { cn } from "@helpovi/ui/lib/utils";
 import type { UseQueryResult } from "@tanstack/react-query";
 import type { ComponentProps, ReactNode } from "react";
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { fileRefWords } from "@novogent/api/schemas/file-ref";
+import { fileRefWords } from "@helpovi/api/schemas/file-ref";
 
 import { chatFileKey } from "./chat-files.ts";
 

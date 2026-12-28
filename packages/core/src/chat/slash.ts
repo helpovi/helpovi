@@ -1,4 +1,4 @@
-import type { Command } from "@novogent/api/schemas/chat";
+import type { Command } from "@helpovi/api/schemas/chat";
 
 /**
  * The chat's own commands, which it runs itself; their words come from the `chat` group. `model`

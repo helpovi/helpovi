@@ -58,7 +58,7 @@ describe("native-picker", () => {
     ]);
   });
 
-  it("allows Novogent's components, other inputs and member tags", () => {
+  it("allows Helpovi's components, other inputs and member tags", () => {
     const violations = runCheck(nativePicker, {
       relativePath: "apps/web/src/components/messaging/whatsapp.tsx",
       content: `

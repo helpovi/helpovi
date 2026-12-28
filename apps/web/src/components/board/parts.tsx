@@ -1,8 +1,8 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { BoardCard, CardStatus } from "@novogent/api/schemas/board";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { BoardCard, CardStatus } from "@helpovi/api/schemas/board";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { cn } from "@helpovi/ui/lib/utils";
 import {
   ChevronsDown,
   ChevronsUp,

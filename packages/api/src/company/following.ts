@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { boardRoute } from "@novogent/db/schema/goals";
-import { routines as hermesRoutines } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { boardRoute } from "@helpovi/db/schema/goals";
+import { routines as hermesRoutines } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { inArray, or } from "drizzle-orm";
 
@@ -114,7 +114,7 @@ async function readWaits(source: Reader, botId: string, now: number): Promise<Wa
   return rows.filter((_, index) => theirs[index]);
 }
 
-/** Which of the named cards Novogent knew once, by either of their ids. */
+/** Which of the named cards Helpovi knew once, by either of their ids. */
 async function onceKnown(db: Database, words: readonly string[]): Promise<ReadonlySet<string>> {
   if (words.length === 0) return new Set();
   const asked = [...new Set(words)].slice(0, 200);

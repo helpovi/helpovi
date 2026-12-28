@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Session } from "@novogent/auth";
-import { user } from "@novogent/db/schema/auth";
-import { createTestDatabase } from "@novogent/db/testing";
+import type { Session } from "@helpovi/auth";
+import { user } from "@helpovi/db/schema/auth";
+import { createTestDatabase } from "@helpovi/db/testing";
 import { call } from "@orpc/server";
 
 import { testPerson } from "../access/access.fixtures";

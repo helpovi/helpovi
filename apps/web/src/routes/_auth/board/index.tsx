@@ -1,6 +1,6 @@
-import type { BoardColumn } from "@novogent/api/schemas/board";
-import { COMPANY_BOT_ID } from "@novogent/api/schemas/bot-id";
-import { CARD_ID } from "@novogent/api/schemas/card-id";
+import type { BoardColumn } from "@helpovi/api/schemas/board";
+import { COMPANY_BOT_ID } from "@helpovi/api/schemas/bot-id";
+import { CARD_ID } from "@helpovi/api/schemas/card-id";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { BoardScreen, type BoardSearch } from "@/components/board/board";

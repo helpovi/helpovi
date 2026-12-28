@@ -1,8 +1,8 @@
 """A Bot's request for a secret: an API key, a token or a password only a person has.
 
 Hermes asks for a secret only for an environment variable a skill declares, and saves it to the
-profile's own file; it cannot hand one to an action of Novogent's apps. This tool forwards the
-request to the Novogent server and returns at once. The chat shows a card where the call was made,
+profile's own file; it cannot hand one to an action of Helpovi's apps. This tool forwards the
+request to the Helpovi server and returns at once. The chat shows a card where the call was made,
 the person types the value on their own device, the server runs the named action with it under
 that person's rights, and the Bot is told how it went in the same chat. The value never reaches
 the Bot, its transcript, the model or memory.
@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 UNASKED = (
-    "Novogent's server cannot be reached right now, so nobody was asked. Say in your reply that "
+    "Helpovi's server cannot be reached right now, so nobody was asked. Say in your reply that "
     "you could not ask yet, and do not ask for the value in the chat."
 )
 
@@ -20,10 +20,10 @@ REQUEST_SECRET = {
     "name": "request_secret",
     "description": (
         "Ask a person for a key, token or password on a card, never in a message. "
-        "Use it whenever a Novogent action needs a value find_novogent_action lists under "
+        "Use it whenever a Helpovi action needs a value find_helpovi_action lists under "
         "`secrets`: a model account's key, a messaging app's token, the memory service's key, a "
         "password for the vault. Never ask for such a value in a message and never put one in an "
-        "action's input: run_novogent_action refuses it. Name the action, the rest of its input "
+        "action's input: run_helpovi_action refuses it. Name the action, the rest of its input "
         "and the secret fields; the person types them on their own device and the action runs "
         "with their rights, so you never see the value. It returns at once: end your turn, and "
         "you are told in this chat whether the action saved it, or why it refused."
@@ -33,7 +33,7 @@ REQUEST_SECRET = {
         "properties": {
             "action": {
                 "type": "string",
-                "description": "The action that takes the secret, as find_novogent_action names it, such as accounts.addKey.",
+                "description": "The action that takes the secret, as find_helpovi_action names it, such as accounts.addKey.",
                 "maxLength": 100,
             },
             "input": {

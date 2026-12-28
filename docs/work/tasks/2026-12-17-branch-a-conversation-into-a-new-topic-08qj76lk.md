@@ -101,7 +101,7 @@ Commits: 1bfaada (the capability), f5d7368 (one owner for a chat's `session.muta
 - The Hermes-first check: the shared gateway of Hermes 1.0.5 refuses `session.branch` (`-32601`) and `session.create`'s `messages`, and serves the `branch` operation of `session.mutate`; the topic it makes passes `isTopicRow`.
 - `pnpm hermes:contract` against the development Hermes with the fake model: the Bot Chat branches from a reply, the topic is listed and its last message is that reply, the Bot Chat keeps its last row, a second branch takes another id and a "#n" title, and a row the chat lacks is refused as `NoSuchMessage`.
 - `pnpm smoke branch.spec.ts` passes: the keyboard continues from a reply, the page lands in the new topic holding that reply and not the later message, the topic is listed under the reply's title, the Bot Chat keeps both messages, a second branch is numbered, and the action and the topic pass the accessibility scan in light and dark at 390 px in Turkish.
-- `pnpm --filter @novogent/hermes test` 58 pass (the branch title); `check-types` for `@novogent/hermes`, `@novogent/api` and `web`; `pnpm lint`.
+- `pnpm --filter @helpovi/hermes test` 58 pass (the branch title); `check-types` for `@helpovi/hermes`, `@helpovi/api` and `web`; `pnpm lint`.
 - The mutation owner's rewind and summary ran once against the development Hermes on a throwaway topic.
 
 Gaps: iOS and Android are not built (web and desktop only); the desktop shell shows the same web pages and has no run of its own here. A branch while the chat is answering is refused by Hermes and said as such (`CHAT_BUSY`), a state no run reaches on demand.

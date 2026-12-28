@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { HermesApiError, type HermesHub } from "@novogent/hermes";
+import { HermesApiError, type HermesHub } from "@helpovi/hermes";
 
 import { boardAction, boardResult, executeBoard } from "./board-actions";
 import { enrollmentFixture } from "./enrollment.fixtures";

@@ -6,7 +6,7 @@ import { user } from "./auth";
 const now = sql`(cast(unixepoch('subsecond') * 1000 as integer))`;
 
 /**
- * How Novogent looks to one person on every device: theme, text size, language, the language they
+ * How Helpovi looks to one person on every device: theme, text size, language, the language they
  * speak to Bots, the time zone they read times in, the wide frame's list of chats and page rail, the
  * width of the chat's side panel and of its messages, the chats they pinned, whether a working Bot's
  * steps show open, whether the lookout's side notes show beside their chats, whether a finished

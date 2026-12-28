@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 
-// Apart from the migrations, so the installer and the `novogent` command read these names without
+// Apart from the migrations, so the installer and the `helpovi` command read these names without
 // the database client.
 
 export const COPY_MARK = ".before-update";

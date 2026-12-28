@@ -86,7 +86,7 @@ export const NOBODY_ASKED =
 
 /** A Bot's refusal of an owner's action while it runs on another enrolled computer. */
 export const FROM_AWAY =
-  "You run on another computer than the company's own, so nothing that only an owner changes goes through you. The owner does it in Novogent, or asks a Bot on the company's own computer.";
+  "You run on another computer than the company's own, so nothing that only an owner changes goes through you. The owner does it in Helpovi, or asks a Bot on the company's own computer.";
 
 /** The call's caller as they stand now; `access` is null only for a public procedure. */
 export interface Decided {

@@ -5,4 +5,4 @@ export {
   panelFileName,
   type PanelItem,
   usePanelFile,
-} from "@novogent/core/queries";
+} from "@helpovi/core/queries";

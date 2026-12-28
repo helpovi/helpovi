@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "בוט ברירת המחדל",
   },
   loadError: "אי אפשר לטעון את המודלים כרגע. ודאו ש-Hermes פועל ונסו שוב.",
-  readOnly: "רק מי שהתקין את Novogent יכול לשנות מודלים ושירותים.",
+  readOnly: "רק מי שהתקין את Helpovi יכול לשנות מודלים ושירותים.",
   defaultTitle: "מודל ברירת המחדל",
   defaultNone: "אין עדיין",
   defaultFooter:
@@ -149,7 +149,7 @@ export const accounts: Translated = {
     credentialsTitle: "מפתחות וחשבונות",
     credentialsFooter:
       "Hermes משתמש בהם עבור {{name}}. כשאחד מהם מגיע למגבלה, Hermes עובר מעצמו לבא בתור.",
-    credentialsNone: "הוגדר מחוץ ל-Novogent, ולכן מנהלים אותו שם.",
+    credentialsNone: "הוגדר מחוץ ל-Helpovi, ולכן מנהלים אותו שם.",
     account: "חשבון שנכנסו איתו",
     credentialState: {
       ok: "מוכן",
@@ -210,7 +210,7 @@ export const accounts: Translated = {
   disconnectTitle: "לנתק את {{name}}?",
   disconnectBody: "הבוטים במחשב הזה לא יוכלו להשתמש במודלים של השירות עד שתחברו אותו שוב.",
   disconnectBodyCurrent:
-    "השירות הזה משמש עכשיו את {{bot}}. Novogent יעביר את {{bot}} לשירות אחר שחיברתם.",
+    "השירות הזה משמש עכשיו את {{bot}}. Helpovi יעביר את {{bot}} לשירות אחר שחיברתם.",
   disconnectFailed: "השירות {{name}} לא נותק. נסו שוב.",
   disconnected: "השירות {{name}} נותק",
   pictures: "יצירת תמונות על ידי הבוטים",
@@ -276,7 +276,7 @@ export const accounts: Translated = {
     show: "הצגת המפתח",
     hide: "הסתרת המפתח",
     getAt: "קבלת מפתח באתר {{host}}",
-    privacy: "המפתח נשלח ל-Hermes במחשב שאתם מגדירים. Novogent לא יציג אותו שוב.",
+    privacy: "המפתח נשלח ל-Hermes במחשב שאתם מגדירים. Helpovi לא יציג אותו שוב.",
     connect: "חיבור",
     checking: "בודק את המפתח…",
     rejected: "המפתח לא עבד. בדקו אותו ונסו שוב.",

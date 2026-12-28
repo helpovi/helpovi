@@ -3,7 +3,7 @@ import type {
   SecretAskedField,
   SecretOutcome,
   SecretRequest,
-} from "@novogent/api/schemas/secret-requests";
+} from "@helpovi/api/schemas/secret-requests";
 
 /**
  * What the card of a Bot's request for a secret shows. `hidden`: the chat does not hold the

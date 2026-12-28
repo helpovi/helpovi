@@ -1,5 +1,5 @@
-import { BOTS_FOLDER, type FolderEntry } from "@novogent/api/schemas/files";
-import { botOfFolder, errorCode, type FilesSearch, parentOf } from "@novogent/core";
+import { BOTS_FOLDER, type FolderEntry } from "@helpovi/api/schemas/files";
+import { botOfFolder, errorCode, type FilesSearch, parentOf } from "@helpovi/core";
 import {
   type Editing,
   useBotPlaces,
@@ -8,15 +8,15 @@ import {
   useFilesSummary,
   useFolderLabel,
   useFolderWrites,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, MainAction } from "@novogent/ui-native/components/button";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
-import { SearchField } from "@novogent/ui-native/components/search-field";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, MainAction } from "@helpovi/ui-native/components/button";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Upload } from "lucide-react-native";
 import { Fragment, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { BackHandler, Pressable, ScrollView, View } from "react-native";

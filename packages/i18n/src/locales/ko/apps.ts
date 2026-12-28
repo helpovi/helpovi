@@ -81,9 +81,9 @@ export const apps: Translated = {
     preview: "찍은 사진",
     limit: "녹음은 10분까지 할 수 있어요.",
     refused:
-      "이 기기에서 Novogent에 사용 권한을 주지 않았어요. 브라우저나 기기 설정에서 허용하고 다시 시도해 주세요.",
-    missing: "이 기기에는 Novogent가 쓸 수 있는 장치가 없어요.",
-    insecure: "Novogent를 https 주소로 열었을 때만 쓸 수 있어요.",
+      "이 기기에서 Helpovi에 사용 권한을 주지 않았어요. 브라우저나 기기 설정에서 허용하고 다시 시도해 주세요.",
+    missing: "이 기기에는 Helpovi가 쓸 수 있는 장치가 없어요.",
+    insecure: "Helpovi를 https 주소로 열었을 때만 쓸 수 있어요.",
     failed: "시작하지 못했어요. 다른 앱이 쓰고 있을 수 있어요.",
     retry: "다시 시도",
   },

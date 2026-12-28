@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Faites tourner un modèle sur l’ordinateur que vous configurez. C’est privé et gratuit, mais plus lent que la plupart des services en ligne.",
   loadError: "Hermes est injoignable pour le moment. Vérifiez qu’il fonctionne, puis réessayez.",
   unsupported: "Cette version d’Hermes ne peut pas faire tourner de modèles sur cet ordinateur.",
-  readOnly: "Seule la personne qui a installé Novogent peut modifier ces modèles.",
+  readOnly: "Seule la personne qui a installé Helpovi peut modifier ces modèles.",
   empty: "Hermes n’a aucun modèle à proposer pour cet ordinateur.",
   machine: "Cet ordinateur",
   graphics: "Carte graphique",

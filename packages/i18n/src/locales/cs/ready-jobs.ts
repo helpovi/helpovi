@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Potřebuje kalendář Google",
     signInMail: "Účet Gmail potřebuje nové přihlášení",
     signInCalendar: "Kalendář Google potřebuje nové přihlášení",
-    askOwner: "O propojení požádejte vlastníka tohoto Novogentu.",
+    askOwner: "O propojení požádejte vlastníka tohoto Helpovi.",
     unread: "Účty se nepodařilo zkontrolovat",
     done: "Už nastaveno u: {{bots}}",
   },
@@ -99,7 +99,7 @@ export const readyJobs: Translated = {
     question: "Má tento Bot čas od času projít vaše propojené účty a říct vám, co vás potřebuje?",
     does: "Čte propojenou poštu a kalendář a pokaždé upozorní nejvýš na jednu kartu, jen pro vás.",
     never:
-      "Všechno ostatní při prohlédnutí Novogent odmítne: nic neodešle, nic nezmění a neotevře žádný web. Může nechat koncept ve vaší schránce.",
+      "Všechno ostatní při prohlédnutí Helpovi odmítne: nic neodešle, nic nezmění a neotevře žádný web. Může nechat koncept ve vaší schránce.",
     cost: "Každé prohlédnutí trochu spotřebuje z vašeho účtu AI, každý den.",
     often: "Kolikrát denně?",
     times_one: "Jednou",
@@ -149,15 +149,15 @@ export const readyJobs: Translated = {
     learn: {
       title: "Naučit se z odeslané pošty",
       text_one:
-        "Novogent přečte {{count}} konverzaci s vaší odpovědí, zastaví se a ukáže, co se naučil. Každou část ponecháte, změníte nebo smažete. Žádný Bot nepoužije nic, co neponecháte.",
+        "Helpovi přečte {{count}} konverzaci s vaší odpovědí, zastaví se a ukáže, co se naučil. Každou část ponecháte, změníte nebo smažete. Žádný Bot nepoužije nic, co neponecháte.",
       text_few:
-        "Novogent přečte {{count}} konverzace s vaší odpovědí, zastaví se a ukáže, co se naučil. Každou část ponecháte, změníte nebo smažete. Žádný Bot nepoužije nic, co neponecháte.",
+        "Helpovi přečte {{count}} konverzace s vaší odpovědí, zastaví se a ukáže, co se naučil. Každou část ponecháte, změníte nebo smažete. Žádný Bot nepoužije nic, co neponecháte.",
       text_many:
-        "Novogent přečte {{count}} konverzace s vaší odpovědí, zastaví se a ukáže, co se naučil. Každou část ponecháte, změníte nebo smažete. Žádný Bot nepoužije nic, co neponecháte.",
+        "Helpovi přečte {{count}} konverzace s vaší odpovědí, zastaví se a ukáže, co se naučil. Každou část ponecháte, změníte nebo smažete. Žádný Bot nepoužije nic, co neponecháte.",
       text_other:
-        "Novogent přečte {{count}} konverzací s vaší odpovědí, zastaví se a ukáže, co se naučil. Každou část ponecháte, změníte nebo smažete. Žádný Bot nepoužije nic, co neponecháte.",
+        "Helpovi přečte {{count}} konverzací s vaší odpovědí, zastaví se a ukáže, co se naučil. Každou část ponecháte, změníte nebo smažete. Žádný Bot nepoužije nic, co neponecháte.",
       privacy:
-        "Tyto e-maily čte služba AI, kterou používá {{bot}}. Novogent nejdřív skryje adresy, dlouhá čísla a jména, která rozpozná, a žádný e-mail si neuchová.",
+        "Tyto e-maily čte služba AI, kterou používá {{bot}}. Helpovi nejdřív skryje adresy, dlouhá čísla a jména, která rozpozná, a žádný e-mail si neuchová.",
       mailbox: "Schránka",
       by: "Které konverzace?",
       byLabel: "Štítek",
@@ -181,7 +181,7 @@ export const readyJobs: Translated = {
       ask: "Žádný z vašich Botů zatím nemá schránku. Požádejte vlastníka tohoto pracovního prostoru, aby nějakou propojil.",
       open: "Otevřít propojení",
       notOwn:
-        "Novogent nemůže poznat, že schránka {{mailbox}} je vaše, a číst ji může dovolit jen ten, kdo se k ní přihlásil. Jestli je vaše, odeberte ji v Propojeních a znovu se k ní ručně přihlaste.",
+        "Helpovi nemůže poznat, že schránka {{mailbox}} je vaše, a číst ji může dovolit jen ten, kdo se k ní přihlásil. Jestli je vaše, odeberte ji v Propojeních a znovu se k ní ručně přihlaste.",
       notOwnAsk:
         "Ke schránce, kterou vaši Boti používají, se přihlásil někdo jiný a číst ji může dovolit jen on. Schránky propojují vlastníci tohoto pracovního prostoru.",
       nameless:
@@ -230,15 +230,15 @@ export const readyJobs: Translated = {
     forgotten: "Všechno, co se naučil z vaší pošty, je smazané.",
     offer: {
       title: "Naučit se, jak odpovídáte?",
-      text: "Novogent může přečíst 30 konverzací s vašimi odpověďmi, aby koncepty zněly jako vy. Vyberete které a zkontrolujete, co se naučil. Ty e-maily čte služba AI Bota.",
+      text: "Helpovi může přečíst 30 konverzací s vašimi odpověďmi, aby koncepty zněly jako vy. Vyberete které a zkontrolujete, co se naučil. Ty e-maily čte služba AI Bota.",
       open: "Jak to funguje",
       notNow: "Teď ne",
     },
     trouble: {
       signIn: "Přihlášení k této schránce skončilo. Přihlaste se znovu v Propojeních Bota.",
       unreadable:
-        "Poštovní služba nedala odpověď, kterou by Novogent uměl přečíst. Zkuste to znovu.",
-      account: "Odpověděla jiná než vybraná schránka, proto se Novogent zastavil a nic neuchoval.",
+        "Poštovní služba nedala odpověď, kterou by Helpovi uměl přečíst. Zkuste to znovu.",
+      account: "Odpověděla jiná než vybraná schránka, proto se Helpovi zastavil a nic neuchoval.",
       signedOut: "Účet AI tohoto Bota není přihlášený. Přihlaste se znovu v Nastavení, Modely.",
       model: "Služba AI Bota nedala použitelnou odpověď. Zkuste to znovu.",
       interrupted: "Čtení bylo přerušeno. Zkuste to znovu.",

@@ -1,46 +1,46 @@
 import { getConnInfo } from "@hono/node-server/conninfo";
 import { pluginRoutes } from "./plugin-routes";
-import { accessFor } from "@novogent/api/access/access";
-import { APP_FRAME_ROUTE, serveAppFrame, workspaceFrameKey } from "@novogent/api/apps/frame";
-import { BACKUP_FILE_ROUTE, serveBackup } from "@novogent/api/backups/files";
-import { scheduleBackups } from "@novogent/api/backups/job";
-import { carryOnDesk } from "@novogent/api/carry-on/start";
-import { budgetDesk } from "@novogent/api/company/budget";
-import { organizationDesk } from "@novogent/api/company/organization";
-import { limitEverySender } from "@novogent/api/company/sender-limits";
-import { type CompanyLayer, startCompany } from "@novogent/api/company/start";
-import { teamModels } from "@novogent/api/company/team-models";
-import { viewDesk } from "@novogent/api/company/views";
-import { deviceDesk } from "@novogent/api/devices/desk";
-import { laterDesk } from "@novogent/api/later/send";
-import { mailDesk } from "@novogent/api/mail/start";
-import { keepAwakeDesk } from "@novogent/api/keep-awake";
-import { watchStream } from "@novogent/api/live/stream";
-import { startOffAlarm, type OffAlarm } from "@novogent/api/push/off-alarm";
-import { BOT_IMAGE_ROUTE, serveBotImage } from "@novogent/api/bot-image";
-import { FOLDER_ARCHIVE_ROUTE, serveFolderArchive } from "@novogent/api/files/archive";
-import { followHandedOver } from "@novogent/api/files/follow-versions";
-import { FOLDER_FILE_ROUTE, serveFolderFile } from "@novogent/api/files/raw";
+import { accessFor } from "@helpovi/api/access/access";
+import { APP_FRAME_ROUTE, serveAppFrame, workspaceFrameKey } from "@helpovi/api/apps/frame";
+import { BACKUP_FILE_ROUTE, serveBackup } from "@helpovi/api/backups/files";
+import { scheduleBackups } from "@helpovi/api/backups/job";
+import { carryOnDesk } from "@helpovi/api/carry-on/start";
+import { budgetDesk } from "@helpovi/api/company/budget";
+import { organizationDesk } from "@helpovi/api/company/organization";
+import { limitEverySender } from "@helpovi/api/company/sender-limits";
+import { type CompanyLayer, startCompany } from "@helpovi/api/company/start";
+import { teamModels } from "@helpovi/api/company/team-models";
+import { viewDesk } from "@helpovi/api/company/views";
+import { deviceDesk } from "@helpovi/api/devices/desk";
+import { laterDesk } from "@helpovi/api/later/send";
+import { mailDesk } from "@helpovi/api/mail/start";
+import { keepAwakeDesk } from "@helpovi/api/keep-awake";
+import { watchStream } from "@helpovi/api/live/stream";
+import { startOffAlarm, type OffAlarm } from "@helpovi/api/push/off-alarm";
+import { BOT_IMAGE_ROUTE, serveBotImage } from "@helpovi/api/bot-image";
+import { FOLDER_ARCHIVE_ROUTE, serveFolderArchive } from "@helpovi/api/files/archive";
+import { followHandedOver } from "@helpovi/api/files/follow-versions";
+import { FOLDER_FILE_ROUTE, serveFolderFile } from "@helpovi/api/files/raw";
 import {
   handleMemoryModelCall,
   MEMORY_CHAT_ROUTE,
   MEMORY_EMBEDDINGS_ROUTE,
-} from "@novogent/api/memory/model";
-import { appRouter } from "@novogent/api/routers/index";
-import { forwardHook, HOOK_ROUTE } from "@novogent/api/routines/hook-route";
-import { ARCHIVE_PICKED_MAX } from "@novogent/api/schemas/files";
-import { FOLDER_PATH_MAX } from "@novogent/api/schemas/folder-path";
-import { TEMPLATE_ROUTE } from "@novogent/api/templates/link";
-import { sharedTemplate } from "@novogent/api/templates/shares";
-import { followOldGateway } from "@novogent/api/hermes-outlived";
-import { followReleases } from "@novogent/api/updates/start";
-import { NOVOGENT_VERSION } from "@novogent/api/version";
-import { trustedOriginsFor } from "@novogent/auth";
-import { APP_BRIDGE } from "@novogent/core/app-bridge";
-import { markdownReport } from "@novogent/core/markdown";
-import { hasAccount } from "@novogent/auth/access";
-import { requireCompatibleStore, startMigrations } from "@novogent/db/migrate";
-import { markCompanyStarted } from "@novogent/installer/company-data";
+} from "@helpovi/api/memory/model";
+import { appRouter } from "@helpovi/api/routers/index";
+import { forwardHook, HOOK_ROUTE } from "@helpovi/api/routines/hook-route";
+import { ARCHIVE_PICKED_MAX } from "@helpovi/api/schemas/files";
+import { FOLDER_PATH_MAX } from "@helpovi/api/schemas/folder-path";
+import { TEMPLATE_ROUTE } from "@helpovi/api/templates/link";
+import { sharedTemplate } from "@helpovi/api/templates/shares";
+import { followOldGateway } from "@helpovi/api/hermes-outlived";
+import { followReleases } from "@helpovi/api/updates/start";
+import { HELPOVI_VERSION } from "@helpovi/api/version";
+import { trustedOriginsFor } from "@helpovi/auth";
+import { APP_BRIDGE } from "@helpovi/core/app-bridge";
+import { markdownReport } from "@helpovi/core/markdown";
+import { hasAccount } from "@helpovi/auth/access";
+import { requireCompatibleStore, startMigrations } from "@helpovi/db/migrate";
+import { markCompanyStarted } from "@helpovi/installer/company-data";
 import { OpenAPIHandler } from "@orpc/openapi/fetch";
 import { OpenAPIReferencePlugin } from "@orpc/openapi/plugins";
 import { onError } from "@orpc/server";
@@ -51,7 +51,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
 
-import type { WorkspaceManager } from "@novogent/api/context";
+import type { WorkspaceManager } from "@helpovi/api/context";
 import { clientAddress, reachedAddress, trustedProxies } from "./client-address";
 import { workspaceContext } from "./context";
 import { liveSocketRoute } from "./live-socket";
@@ -116,16 +116,16 @@ export async function workspaceApplication(
   try {
     // An installed server brings its database to the schema it ships with before it answers anyone;
     // development applies the schema with `drizzle-kit push` and sets no folder.
-    if (ENV.NOVOGENT_MIGRATIONS_DIR) {
-      const saved = await startMigrations(db, ENV.NOVOGENT_MIGRATIONS_DIR);
+    if (ENV.HELPOVI_MIGRATIONS_DIR) {
+      const saved = await startMigrations(db, ENV.HELPOVI_MIGRATIONS_DIR);
       if (saved) log(`The database as it was before this version is kept at ${saved}`);
     } else await requireCompatibleStore(db.$client);
 
     // Kept beside the database, so a later start that finds no account knows one is missing.
-    let started = !ENV.NOVOGENT_HOME;
+    let started = !ENV.HELPOVI_HOME;
     const markStarted = async () => {
-      if (started || !ENV.NOVOGENT_HOME || !(await hasAccount(db))) return;
-      markCompanyStarted(ENV.NOVOGENT_HOME);
+      if (started || !ENV.HELPOVI_HOME || !(await hasAccount(db))) return;
+      markCompanyStarted(ENV.HELPOVI_HOME);
       started = true;
     };
     await markStarted();
@@ -144,7 +144,7 @@ export async function workspaceApplication(
       c.res = undefined;
       c.res = new Response(body, { status: 503, headers });
     });
-    // No other site may draw a Novogent page and steer a click on it. An app's frame is drawn inside
+    // No other site may draw a Helpovi page and steer a click on it. An app's frame is drawn inside
     // the app and names who may in its own policy (packages/api/src/apps/frame.ts).
     app.use(async (c, next) => {
       await next();
@@ -183,9 +183,9 @@ export async function workspaceApplication(
     });
 
     // What an installer, a container's health check or a proxy asks to learn the server is up.
-    app.get("/api/health", (c) => c.json({ ok: true, version: NOVOGENT_VERSION }));
+    app.get("/api/health", (c) => c.json({ ok: true, version: HELPOVI_VERSION }));
 
-    // Novogent's Hermes plugin calls the company tools here; it sits before the session middleware
+    // Helpovi's Hermes plugin calls the company tools here; it sits before the session middleware
     // because a tool call carries the channel's token, not a person's session.
     let company: CompanyLayer | null = null;
     const plugins = {
@@ -222,7 +222,7 @@ export async function workspaceApplication(
       }),
     );
 
-    // A Bot template shared by link, read by another Novogent without a session: the token is the key,
+    // A Bot template shared by link, read by another Helpovi without a session: the token is the key,
     // it reads only what was shared, and a stopped share answers 404 like an unknown one.
     app.get(TEMPLATE_ROUTE, async (c) => {
       const shared = await sharedTemplate(db, c.req.param("token"));
@@ -246,7 +246,7 @@ export async function workspaceApplication(
       const session = await signIn.getSession(c.req.raw.headers);
       return serveBackup(c.req.param("name"), {
         superadmin: session?.user.superadmin === true,
-        installation: ENV.NOVOGENT_HOME,
+        installation: ENV.HELPOVI_HOME,
       });
     });
 
@@ -316,8 +316,8 @@ export async function workspaceApplication(
       });
     });
 
-    servePhoneCode(app, ENV.NOVOGENT_PHONE_DIR || undefined);
-    if (ENV.NOVOGENT_WEB_DIR) serveWebApp(app, ENV.NOVOGENT_WEB_DIR);
+    servePhoneCode(app, ENV.HELPOVI_PHONE_DIR || undefined);
+    if (ENV.HELPOVI_WEB_DIR) serveWebApp(app, ENV.HELPOVI_WEB_DIR);
     else app.get("/", (c) => c.text("OK"));
 
     const upgrade = socketUpgrade(
@@ -349,7 +349,7 @@ export async function workspaceApplication(
         company = startCompany({
           ...serverContext,
           port,
-          takeChannel: ENV.NOVOGENT_TAKE_CHANNEL ?? false,
+          takeChannel: ENV.HELPOVI_TAKE_CHANNEL ?? false,
           log,
         });
         stopLimiting = limitEverySender({ db, installations, hermes }, log);
@@ -379,8 +379,8 @@ export async function workspaceApplication(
           .then(() => later.start())
           .catch((error: unknown) => log(`later: ${String(error)}`));
         keepingAwake = awake.start().catch((error: unknown) => log(`keep awake: ${String(error)}`));
-        if (ENV.NOVOGENT_HOME) {
-          stopBackups = scheduleBackups(ENV.NOVOGENT_HOME, log, installations);
+        if (ENV.HELPOVI_HOME) {
+          stopBackups = scheduleBackups(ENV.HELPOVI_HOME, log, installations);
           stopReleases = followReleases(serverContext, log);
           stopRenewing = followOldGateway(hermes, log);
         }

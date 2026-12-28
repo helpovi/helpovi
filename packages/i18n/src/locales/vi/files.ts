@@ -276,7 +276,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF và bản trình chiếu",
     intro:
-      "Khi đó Novogent hiện bản trình chiếu trong ứng dụng, lưu báo cáo thành tệp Word và PDF, và Bot xem lại tài liệu trước khi giao.",
+      "Khi đó Helpovi hiện bản trình chiếu trong ứng dụng, lưu báo cáo thành tệp Word và PDF, và Bot xem lại tài liệu trước khi giao.",
     open: "Thiết lập",
     size: "Việc này tải khoảng {{size}} về máy chủ và cần 3 GB trống ở đó. Không tốn phí.",
     small: "Việc này tải vài chương trình nhỏ về máy chủ. Không tốn phí.",
@@ -299,10 +299,10 @@ export const files: Translated = {
       try: "Chương trình đã có, nhưng chạy thử không tạo được tài liệu.",
     },
     byBot:
-      "Bản trình chiếu và tệp PDF cần LibreOffice, chương trình miễn phí mà Novogent không tự đưa lên máy chủ này được. {{main}} có thể xem việc này.",
+      "Bản trình chiếu và tệp PDF cần LibreOffice, chương trình miễn phí mà Helpovi không tự đưa lên máy chủ này được. {{main}} có thể xem việc này.",
     ask: "Hỏi {{main}}",
     draft:
-      "Cài LibreOffice trên máy chủ này để Novogent hiện được bản trình chiếu và lưu tệp PDF. Tên chương trình là soffice.",
+      "Cài LibreOffice trên máy chủ này để Helpovi hiện được bản trình chiếu và lưu tệp PDF. Tên chương trình là soffice.",
   },
   archive: {
     counting: "Đang đếm tệp…",
@@ -326,7 +326,7 @@ export const files: Translated = {
         "{{name}} chứa hơn 2.000 tệp hoặc 500 MB nên không được giải nén. Không giữ lại gì.",
       outside: "{{name}} tìm cách ghi ra ngoài thư mục của mình nên không được giải nén.",
       locked: "{{name}} được khóa bằng mật khẩu. Hãy giải nén trên máy tính rồi tải các tệp lên.",
-      broken: "{{name}} bị hỏng hoặc không phải tệp zip mà Novogent đọc được. Không giữ lại gì.",
+      broken: "{{name}} bị hỏng hoặc không phải tệp zip mà Helpovi đọc được. Không giữ lại gì.",
       failed: "Không giải nén được {{name}}. Không giữ lại gì.",
     },
   },
@@ -450,8 +450,8 @@ export const files: Translated = {
     back: "{{name}} đã quay về phiên bản {{when}}",
     backUnnamed: "Đã quay về phiên bản {{when}}",
     tooLarge: "quá lớn để giữ, nên chỉ được liệt kê",
-    onlyListed: "Với kích thước {{size}}, tệp này quá lớn để Novogent giữ bản sao.",
-    note: "Novogent giữ {{max}} phiên bản gần nhất trong {{days}} ngày, kể cả sau khi tệp bị xóa, và bản sao lưu có chứa chúng. Chỉ người trong đoạn chat này mở được.",
+    onlyListed: "Với kích thước {{size}}, tệp này quá lớn để Helpovi giữ bản sao.",
+    note: "Helpovi giữ {{max}} phiên bản gần nhất trong {{days}} ngày, kể cả sau khi tệp bị xóa, và bản sao lưu có chứa chúng. Chỉ người trong đoạn chat này mở được.",
     others: "Cũng đã giao",
     othersNote: "Các tệp có tên gần giống mà Bot lưu ở chỗ khác.",
     use: "Dùng phiên bản này",
@@ -462,11 +462,11 @@ export const files: Translated = {
     forgotten: "Đã xóa các phiên bản.",
     forgetFailed: "Không xóa được các phiên bản.",
     missing:
-      "Novogent không còn giữ phiên bản nào của tệp này, hoặc bạn không mở được đoạn chat của tệp.",
+      "Helpovi không còn giữ phiên bản nào của tệp này, hoặc bạn không mở được đoạn chat của tệp.",
     loadError: "Không đọc được các phiên bản của tệp này.",
     confirm: {
       title: "Xóa các phiên bản của {{name}}?",
-      text: "Mọi phiên bản Novogent giữ sẽ bị xóa vĩnh viễn. Tệp gốc vẫn ở nơi Bot đã lưu. Bản sao lưu làm trước đó vẫn có các phiên bản.",
+      text: "Mọi phiên bản Helpovi giữ sẽ bị xóa vĩnh viễn. Tệp gốc vẫn ở nơi Bot đã lưu. Bản sao lưu làm trước đó vẫn có các phiên bản.",
       cancel: "Giữ lại",
       confirm: "Xóa phiên bản",
     },
@@ -479,7 +479,7 @@ export const files: Translated = {
     },
     space: {
       title: "Dung lượng cho phiên bản tệp",
-      note: "Novogent giữ các phiên bản của tệp Bot giao. Đang dùng: {{used}}. Khi đầy, bản cũ nhất bị bỏ trước.",
+      note: "Helpovi giữ các phiên bản của tệp Bot giao. Đang dùng: {{used}}. Khi đầy, bản cũ nhất bị bỏ trước.",
       nothing: "chưa dùng gì",
       failed: "Không đổi được dung lượng.",
     },

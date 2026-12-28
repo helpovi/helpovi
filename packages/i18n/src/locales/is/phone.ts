@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "Innskráning: {{name}}",
     workspaces: "Vinnusvæðin þín",
     remove: "Fjarlægja af þessum síma",
-    connected: "Novogent er á {{host}}.",
+    connected: "Helpovi er á {{host}}.",
     offline: "{{host}} svaraði ekki. Athugaðu nettenginguna eða hvort kveikt sé á netþjóninum.",
     serverTooOld: {
       title: "Uppfæra þarf þetta vinnusvæði",
-      body: "{{host}} keyrir eldri útgáfu af Novogent en þetta forrit virkar með. Eigandinn getur uppfært hana á vefnum, undir Stillingar > Netþjónn.",
+      body: "{{host}} keyrir eldri útgáfu af Helpovi en þetta forrit virkar með. Eigandinn getur uppfært hana á vefnum, undir Stillingar > Netþjónn.",
     },
     appTooOld: {
       title: "Uppfæra þarf forritið",
       reopen:
-        "{{host}} keyrir nýrri útgáfu af Novogent og er með uppfærsluna. Lokaðu forritinu og opnaðu það aftur.",
+        "{{host}} keyrir nýrri útgáfu af Helpovi og er með uppfærsluna. Lokaðu forritinu og opnaðu það aftur.",
       install:
-        "{{host}} keyrir nýrri útgáfu af Novogent en þetta forrit virkar með. Settu upp nýjasta forritið og opnaðu það svo aftur.",
+        "{{host}} keyrir nýrri útgáfu af Helpovi en þetta forrit virkar með. Settu upp nýjasta forritið og opnaðu það svo aftur.",
     },
   },
   signIn: {
@@ -32,7 +32,7 @@ export const phone: Translated = {
     scan: "Skanna kóða",
     where:
       "Opnaðu Stillingar > Innskráning og öryggi á tölvu þar sem þú ert með innskráningu og sýndu kóða.",
-    body: "Haltu aðeins áfram ef þú varst að skanna kóða úr þínu eigin Novogent.",
+    body: "Haltu aðeins áfram ef þú varst að skanna kóða úr þínu eigin Helpovi.",
     noCamera:
       "Forritið má ekki nota myndavélina. Leyfðu það í stillingum símans eða sláðu inn veffangið.",
     unreachable: "{{host}} svaraði ekki. Athugaðu að síminn sé á netinu og nái sambandi þangað.",
@@ -47,9 +47,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Forritið biður um andlit, fingrafar eða skjálás þegar þú kemur aftur í það. Forritaskiptirinn felur efnið og ekki er hægt að taka skjámyndir af forritinu.",
     noPasscode: "Settu fyrst upp skjálás í stillingum símans.",
-    locked: "Novogent er læst",
+    locked: "Helpovi er læst",
     unlock: "Aflæsa",
-    ask: "Aflæsa Novogent",
+    ask: "Aflæsa Helpovi",
   },
   files: {
     from: "Hvaðan?",
@@ -72,12 +72,12 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Síminn lokar á tilkynningar frá Novogent. Leyfðu þær í stillingum símans og kveiktu svo á þessu.",
+      "Síminn lokar á tilkynningar frá Helpovi. Leyfðu þær í stillingum símans og kveiktu svo á þessu.",
     noPush:
       "Ekki tókst að skrá þennan síma fyrir tilkynningum hjá Google Play. Reyndu aftur síðar.",
-    general: "Það eru fréttir fyrir þig. Opnaðu Novogent til að sjá þær.",
+    general: "Það eru fréttir fyrir þig. Opnaðu Helpovi til að sjá þær.",
     sending: "Sendir svarið þitt",
-    failed: "Ekki var tekið við svarinu. Opnaðu Novogent til að svara.",
+    failed: "Ekki var tekið við svarinu. Opnaðu Helpovi til að svara.",
     gone: "Það sem þessi tilkynning snerist um er ekki lengur hér.",
     channel: {
       requests: "Beiðnir og ákvarðanir",
@@ -90,7 +90,7 @@ export const phone: Translated = {
   progress: {
     channel: "Bottar að vinna",
     stopping: "Stöðvar",
-    failed: "Ekki tókst að stöðva. Opnaðu Novogent",
+    failed: "Ekki tókst að stöðva. Opnaðu Helpovi",
   },
   board: {
     choose: "Velja",
@@ -132,9 +132,9 @@ export const phone: Translated = {
     sendLink: "Senda tengilinn",
     openPhoneSettings: "Opna stillingar símans",
     notifyAlways:
-      "Novogent lætur þig vita þegar Botti lýkur verki, þarf þig eða hefur fréttir úr rútínu, líka þegar forritið er lokað.",
+      "Helpovi lætur þig vita þegar Botti lýkur verki, þarf þig eða hefur fréttir úr rútínu, líka þegar forritið er lokað.",
     notifyWhileOpen:
-      "Novogent lætur þig vita þegar Botti lýkur verki, þarf þig eða hefur fréttir úr rútínu, á meðan forritið er opið. Þegar því er lokað berst ekkert hingað.",
+      "Helpovi lætur þig vita þegar Botti lýkur verki, þarf þig eða hefur fréttir úr rútínu, á meðan forritið er opið. Þegar því er lokað berst ekkert hingað.",
     notifyUnsupported:
       "Þessi sími hefur ekki Google Play þjónustur sem flytja tilkynningar, svo engar berast hingað.",
     menuHint: "Færðu síðu eða hóp með valkostahnappinum. Faldar síður eru áfram undir „Meira“.",
@@ -175,8 +175,8 @@ export const phone: Translated = {
       "Þessi sími missir samband við vinnusvæðið á {{address}}. Opnaðu það eftir það hér á {{next}}.",
     leavingPhoneThere:
       "Þessi sími missir samband við vinnusvæðið. Eftir það opnast það aðeins á tölvu netþjónsins sjálfs, á http://localhost:{{port}}.",
-    elsewhere: "Novogent er að flytja á nýtt veffang. Opnaðu það þar eftir augnablik.",
-    onlyThere: "Novogent opnast nú aðeins á tölvu netþjónsins sjálfs. Notaðu þetta veffang þar.",
+    elsewhere: "Helpovi er að flytja á nýtt veffang. Opnaðu það þar eftir augnablik.",
+    onlyThere: "Helpovi opnast nú aðeins á tölvu netþjónsins sjálfs. Notaðu þetta veffang þar.",
     notThereYet:
       "Ekkert svarar enn á nýja veffanginu úr þessum síma. Reyndu aftur eftir augnablik.",
   },

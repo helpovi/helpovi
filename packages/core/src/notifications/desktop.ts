@@ -3,20 +3,20 @@
  * notes. The page works them out while it is loaded, and the app's main process while the company
  * has no page (apps/desktop/src/main/follower.ts), so both say the same things.
  */
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { BotSpend, BudgetScope, BudgetState } from "@novogent/api/schemas/budget";
-import type { DecisionView } from "@novogent/api/schemas/company";
-import type { ReceivedRequest, SentRequest } from "@novogent/api/schemas/colleagues";
-import { groupAsk, type Group } from "@novogent/api/schemas/groups";
-import type { LaterMessage } from "@novogent/api/schemas/later";
-import { conversationPlace } from "@novogent/api/schemas/conversation";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { BotSpend, BudgetScope, BudgetState } from "@helpovi/api/schemas/budget";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import type { ReceivedRequest, SentRequest } from "@helpovi/api/schemas/colleagues";
+import { groupAsk, type Group } from "@helpovi/api/schemas/groups";
+import type { LaterMessage } from "@helpovi/api/schemas/later";
+import { conversationPlace } from "@helpovi/api/schemas/conversation";
 import {
   inQuietHours,
   levelHears,
   levelOf,
   type NotificationsOverview,
-} from "@novogent/api/schemas/notifications";
-import type { Reminder } from "@novogent/api/schemas/reminders";
+} from "@helpovi/api/schemas/notifications";
+import type { Reminder } from "@helpovi/api/schemas/reminders";
 
 import { budgetStanding, COMPANY_SCOPE } from "../company/budget.ts";
 import { reminderPassed, requestOver, toAnswer } from "../company/colleagues.ts";

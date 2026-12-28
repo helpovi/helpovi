@@ -1,8 +1,8 @@
-import { useCompanyZoneChoice, usePersonZones } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Select } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
+import { useCompanyZoneChoice, usePersonZones } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { useShell } from "@/components/shell/shell-context";

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { notificationDevice, notificationProgress } from "@novogent/db/schema/notifications";
+import type { Database } from "@helpovi/db";
+import { notificationDevice, notificationProgress } from "@helpovi/db/schema/notifications";
 import { eq, inArray } from "drizzle-orm";
 
 import type { RunningReply } from "../live/running-reply";

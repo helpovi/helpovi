@@ -1,7 +1,7 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { useTranslation } from "@novogent/i18n";
-import { Skeleton } from "@novogent/ui/components/skeleton";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { useTranslation } from "@helpovi/i18n";
+import { Skeleton } from "@helpovi/ui/components/skeleton";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link, type LinkComponentProps } from "@tanstack/react-router";
 import {
   AlarmClock,

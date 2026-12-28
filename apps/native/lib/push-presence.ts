@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import { PresenceTracker } from "@novogent/core";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import { PresenceTracker } from "@helpovi/core";
 import { AppState } from "react-native";
 
 import { keptPush, onPushChange } from "./push-store";

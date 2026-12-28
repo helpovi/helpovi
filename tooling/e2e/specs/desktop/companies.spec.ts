@@ -34,7 +34,7 @@ test("a second company opens in a window and session of its own, and the tray, m
   launch,
   shellData,
 }, info) => {
-  // A stand-in for another company's Novogent on the stack's host and another port: a session
+  // A stand-in for another company's Helpovi on the stack's host and another port: a session
   // shared with the first company would send it that company's sign-in cookie.
   const cookies: string[] = [];
   const secondBotId = "b~00000000000000000000000000000001";
@@ -44,7 +44,7 @@ test("a second company opens in a window and session of its own, and the tray, m
     response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
     response.end(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>North</title></head>
 <body><main><h1>Second company</h1></main><script>
-const desktop = window.novogentDesktop;
+const desktop = window.helpoviDesktop;
 desktop?.setAttention({ waiting: [{ id: "${secondBotId}", name: "Ada", line: "Wants your OK" }], unread: [], quickChat: { id: "${secondBotId}", name: "Ada" } });
 desktop?.onOpen((request) => { document.body.dataset.opened = request.path; });
 desktop?.onCompanies((list) => { document.body.dataset.companies = JSON.stringify(list); });
@@ -97,7 +97,7 @@ desktop?.setCompanyLook({ name: "North Coffee", hue: 40, colour: "#0ea5e9", logo
     let adding = app.waitForEvent("window");
     await clickMenu(app, { id: "add-company" });
     let add = await adding;
-    await add.waitForURL("novogent-shell://setup/**");
+    await add.waitForURL("helpovi-shell://setup/**");
     await expect(add.getByRole("heading", { level: 1 })).toHaveText("Add a workspace");
     await expect(add.locator("#back")).toHaveAccessibleName(`Back to ${firstHost}`);
     await shoot(app, add, info, "address-add", "en");
@@ -109,13 +109,13 @@ desktop?.setCompanyLook({ name: "North Coffee", hue: 40, colour: "#0ea5e9", logo
     adding = app.waitForEvent("window");
     await clickMenu(app, { id: "add-company" });
     add = await adding;
-    await add.waitForURL("novogent-shell://setup/**");
+    await add.waitForURL("helpovi-shell://setup/**");
     await add.locator("#address").fill(second);
     await add.locator("#address").press("Enter");
     await add.waitForURL(`${second}/`, { timeout: 30_000 });
     await expect(add.getByRole("heading", { level: 1 })).toHaveText("Second company");
     expect(
-      await add.evaluate(() => typeof window.novogentDesktop?.setAttention),
+      await add.evaluate(() => typeof window.helpoviDesktop?.setAttention),
       "the second company's page gets the bridge",
     ).toBe("function");
     expect(
@@ -192,7 +192,7 @@ desktop?.setCompanyLook({ name: "North Coffee", hue: 40, colour: "#0ea5e9", logo
         if (window.webContents.getURL().startsWith(`${origin}/`)) window.hide();
     }, second);
     await add.evaluate(
-      (botId) => window.novogentDesktop?.notify({ botId, title: "Ada", body: "Report ready" }),
+      (botId) => window.helpoviDesktop?.notify({ botId, title: "Ada", body: "Report ready" }),
       secondBotId,
     );
     if (session.recording) {
@@ -293,7 +293,7 @@ desktop?.setCompanyLook({ name: "North Coffee", hue: 40, colour: "#0ea5e9", logo
     await switcher.click();
     await page.locator('[data-account-card] [data-action="add-company"]').click();
     const another = await adding;
-    await another.waitForURL("novogent-shell://setup/**");
+    await another.waitForURL("helpovi-shell://setup/**");
     await expect(another.getByRole("heading", { level: 1 })).toHaveText("Add a workspace");
     await another.keyboard.down("Escape");
     await expect.poll(() => another.isClosed(), { timeout: 30_000 }).toBe(true);
@@ -327,19 +327,19 @@ desktop?.setCompanyLook({ name: "North Coffee", hue: 40, colour: "#0ea5e9", logo
     // company must leave the first page on System and the first menu in English.
     const english =
       process.platform === "darwin"
-        ? ["Novogent Dev", "File", "Edit", "View", "Go", "Window"]
+        ? ["Helpovi Dev", "File", "Edit", "View", "Go", "Window"]
         : ["File", "Edit", "View", "Go", "Window", "Help"];
     const turkish =
       process.platform === "darwin"
-        ? ["Novogent Dev", "Dosya", "Düzen", "Görünüm", "Git", "Pencere"]
+        ? ["Helpovi Dev", "Dosya", "Düzen", "Görünüm", "Git", "Pencere"]
         : ["Dosya", "Düzen", "Görünüm", "Git", "Pencere", "Yardım"];
     const systemDark = () =>
       page.evaluate(() => matchMedia("(prefers-color-scheme: dark)").matches);
     const darkFirst = await systemDark();
     const systemTheme = await app.evaluate(({ nativeTheme }) => nativeTheme.themeSource);
     await add.evaluate((dark) => {
-      window.novogentDesktop?.setTheme(dark ? "light" : "dark");
-      window.novogentDesktop?.setLanguage("tr");
+      window.helpoviDesktop?.setTheme(dark ? "light" : "dark");
+      window.helpoviDesktop?.setLanguage("tr");
     }, darkFirst);
     const grounds = () =>
       app.evaluate(

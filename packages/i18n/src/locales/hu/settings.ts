@@ -10,14 +10,13 @@ export const settings: Translated = {
     start: "Kapcsolat javítása",
     running: "Javítás…",
     reason: "A Hermes válasza",
-    done: "Kész a javítás. A Novogent újra eléri a Hermest.",
-    restarting: "Kész a javítás. A Novogent most újraindul…",
-    notDone:
-      "A Novogent még mindig nem éri el a Hermest. A fenti utolsó lépésekből kiderül, miért.",
+    done: "Kész a javítás. A Helpovi újra eléri a Hermest.",
+    restarting: "Kész a javítás. A Helpovi most újraindul…",
+    notDone: "A Helpovi még mindig nem éri el a Hermest. A fenti utolsó lépésekből kiderül, miért.",
     failed: "A javítás félbeszakadt. Próbáld újra.",
-    notInstalled: "Ez a szerver nem olyan telepítésből fut, amelyet a Novogent meg tud javítani.",
+    notInstalled: "Ez a szerver nem olyan telepítésből fut, amelyet a Helpovi meg tud javítani.",
   },
-  readOnly: "Ezt csak az módosíthatja, aki a Novogentet telepítette.",
+  readOnly: "Ezt csak az módosíthatja, aki a Helpovit telepítette.",
   mainBot: {
     fallback: "A fő Botod",
   },
@@ -133,7 +132,7 @@ export const settings: Translated = {
     change: "Módosítás",
     remove: "Eltávolítás",
     unreadable:
-      "A Novogent nem tudja képként megnyitni ezt a fájlt. Válassz PNG-, JPEG-, WebP- vagy SVG-fájlt.",
+      "A Helpovi nem tudja képként megnyitni ezt a fájlt. Válassz PNG-, JPEG-, WebP- vagy SVG-fájlt.",
   },
   profile: {
     title: "Profil",
@@ -164,27 +163,27 @@ export const settings: Translated = {
   backups: {
     title: "Biztonsági mentések",
     intro:
-      "A Novogent a megadott ütemezés szerint biztonsági mentést készít a munkaterület adatairól, fiókjairól, munkamappájáról és memóriájáról, valamint a csatlakoztatott számítógépek Botjairól, beszélgetéseiről és rutinjairól.",
+      "A Helpovi a megadott ütemezés szerint biztonsági mentést készít a munkaterület adatairól, fiókjairól, munkamappájáról és memóriájáról, valamint a csatlakoztatott számítógépek Botjairól, beszélgetéseiről és rutinjairól.",
     unavailable:
-      "Ez a szerver telepítési mappa nélkül fut, ezért nem készít biztonsági mentést. Állítsd le a Novogentet, és másold le az adatmappáját magad.",
+      "Ez a szerver telepítési mappa nélkül fut, ezért nem készít biztonsági mentést. Állítsd le a Helpovit, és másold le az adatmappáját magad.",
     unavailableRestore:
-      "Ha egy korábbi állapothoz szeretnél visszatérni, állítsd le a Novogentet, tedd vissza az adatmappát a saját másolatodból, majd indítsd el újra.",
+      "Ha egy korábbi állapothoz szeretnél visszatérni, állítsd le a Helpovit, tedd vissza az adatmappát a saját másolatodból, majd indítsd el újra.",
     off: {
       title: "Rendszeres mentés a munkaterületről",
-      body: "Minden mentést egy helyreállítási kulcs titkosít, amely csak nálad van meg. Enélkül senki sem tudja megnyitni a mentést, a Novogent sem.",
+      body: "Minden mentést egy helyreállítási kulcs titkosít, amely csak nálad van meg. Enélkül senki sem tudja megnyitni a mentést, a Helpovi sem.",
       start: "Biztonsági mentés bekapcsolása",
     },
     key: {
       title: "A helyreállítási kulcsod",
-      body: "Tartsd jelszókezelőben, vagy nyomtasd ki, és tedd biztonságos helyre. Mostantól minden mentést ez nyit. A Novogent nem őrzi meg, és többé nem tudja megmutatni.",
+      body: "Tartsd jelszókezelőben, vagy nyomtasd ki, és tedd biztonságos helyre. Mostantól minden mentést ez nyit. A Helpovi nem őrzi meg, és többé nem tudja megmutatni.",
       replacing:
         "A korábbi mentéseket továbbra is csak a régi kulcs nyitja. Őrizd meg, amíg azok a mentések megvannak.",
       copy: "Másolás",
       copied: "Másolva",
       save: "Mentés fájlba",
-      fileName: "novogent-helyreallitasi-kulcs.txt",
+      fileName: "helpovi-helyreallitasi-kulcs.txt",
       fileText:
-        "# Novogent helyreállítási kulcs\n# Az ezzel készült mentéseket nyitja: novogent restore --key-file <ez a fájl>, vagy age -d -i <ez a fájl>.\n{{key}}\n",
+        "# Helpovi helyreállítási kulcs\n# Az ezzel készült mentéseket nyitja: helpovi restore --key-file <ez a fájl>, vagy age -d -i <ez a fájl>.\n{{key}}\n",
       saved: "Elmentettem a helyreállítási kulcsot",
       turnOn: "Biztonsági mentés bekapcsolása",
       useNew: "Új kulcs használata",
@@ -202,7 +201,7 @@ export const settings: Translated = {
     },
     steps: {
       hermes: "Botok mentése",
-      database: "A Novogent adatainak mentése",
+      database: "A Helpovi adatainak mentése",
       memory: "Memória mentése",
       archive: "A mentés titkosítása",
       folder: "Másolás a mappába",
@@ -216,7 +215,7 @@ export const settings: Translated = {
         "A mentés készítése közben Botok dolgoztak, ezért nem maradt meg mentés. Próbáld újra, ha végeztek.",
       hermes:
         "A Hermes nem tudott mentést készíteni magáról. Ellenőrizd, hogy fut-e, majd próbáld újra.",
-      database: "A Novogent adatait nem sikerült beolvasni.",
+      database: "A Helpovi adatait nem sikerült beolvasni.",
       archive:
         "A mentést nem sikerült kiírni. Ellenőrizd, van-e elég szabad hely a szerver lemezén.",
     },
@@ -227,16 +226,16 @@ export const settings: Translated = {
     missingHermesFiles:
       "A Hermes néhány fájlt kihagyott a legutóbbi mentésből, minden más benne van.",
     missingMemoryElsewhere:
-      "A memória saját szolgáltatásként fut, amelyet a Novogent innen nem tud menteni, ezért az adatbázisa nincs benne a mentésben. Mentsd ott, ahol fut. A visszaállítás nem nyúl hozzá.",
+      "A memória saját szolgáltatásként fut, amelyet a Helpovi innen nem tud menteni, ezért az adatbázisa nincs benne a mentésben. Mentsd ott, ahol fut. A visszaállítás nem nyúl hozzá.",
     sameVolume:
-      "A Novogent konténerben fut, és ezek a mentések ugyanazon a köteten vannak, mint a munkaterület. Ha a kötet elvész, ezek is elvesznek. Állítsd be lent a „Másolás S3-tárhelyre” részt, vagy tölts le egy mentést, és tartsd máshol.",
+      "A Helpovi konténerben fut, és ezek a mentések ugyanazon a köteten vannak, mint a munkaterület. Ha a kötet elvész, ezek is elvesznek. Állítsd be lent a „Másolás S3-tárhelyre” részt, vagy tölts le egy mentést, és tartsd máshol.",
     leftOut: {
       title: "Ami nincs a mentésben",
       signIns:
         "Azok az oldalak, ahová a Botok a böngészőjükben bejelentkeztek. Visszaállítás után jelentkeztesd be őket újra.",
       downloads:
         "Amit a Botok eszközei újra le tudnak tölteni, például helyi modellek, programok és gyorsítótárak. A visszaállítás utáni első használat tovább tart.",
-      memory: "Egy olyan memóriaszolgáltatás adatbázisa, amelyet nem maga a Novogent futtat.",
+      memory: "Egy olyan memóriaszolgáltatás adatbázisa, amelyet nem maga a Helpovi futtat.",
     },
     folderFailed: "A legutóbbi mentést nem sikerült a mappába másolni.",
     s3Failed: "A legutóbbi mentést nem sikerült feltölteni a tárhelyre.",
@@ -281,12 +280,12 @@ export const settings: Translated = {
       footer:
         "Egy mappa a szerver számítógépén, például egy másik lemezen, vagy olyan, amelyet egy szinkronizáló alkalmazás feltölt. Minden mentés oda is átkerül.",
       label: "Mappa",
-      hint: "Egy létező mappa teljes elérési útja, például /mnt/backup/novogent",
+      hint: "Egy létező mappa teljes elérési útja, például /mnt/backup/helpovi",
       none: "Nincs",
       save: "Mentés",
       remove: "Másolás leállítása",
       unwritable:
-        "A Novogent nem tud írni ebbe a mappába. Ellenőrizd, hogy létezik-e, és hogy a szerver írhat-e bele.",
+        "A Helpovi nem tud írni ebbe a mappába. Ellenőrizd, hogy létezik-e, és hogy a szerver írhat-e bele.",
     },
     s3: {
       title: "Másolás S3-tárhelyre",
@@ -299,7 +298,7 @@ export const settings: Translated = {
       regionHint: "Cloudflare R2 esetén auto",
       bucket: "Tároló",
       prefix: "Mappa a tárolóban",
-      prefixHint: "Nem kötelező, / jelre végződik, például novogent/",
+      prefixHint: "Nem kötelező, / jelre végződik, például helpovi/",
       accessKeyId: "Hozzáférési kulcs azonosítója",
       secretAccessKey: "Titkos hozzáférési kulcs",
       secretKept: "Hagyd üresen, ha a mentett kulcs maradjon",
@@ -319,31 +318,31 @@ export const settings: Translated = {
     restore: {
       title: "Visszaállítás",
       footer:
-        "A Novogent előbb erről a szerverről is mentést készít, így a visszaállítás visszavonható. A visszaállítás lecseréli a munkaterület adatait, és mindenkit kijelentkeztet. Akitől a mentés óta elvettek egy Botot, az nem kapja vissza. Új számítógépen eleinte csak a tulajdonosok tartják meg a Botjaikat. Ha a „Csapatfelépítés” oldalon, a „Legutóbbi módosítások a csapatfelépítésben” részben visszavonod ezt, mindenki egyszerre visszakapja a sajátjait.",
+        "A Helpovi előbb erről a szerverről is mentést készít, így a visszaállítás visszavonható. A visszaállítás lecseréli a munkaterület adatait, és mindenkit kijelentkeztet. Akitől a mentés óta elvettek egy Botot, az nem kapja vissza. Új számítógépen eleinte csak a tulajdonosok tartják meg a Botjaikat. Ha a „Csapatfelépítés” oldalon, a „Legutóbbi módosítások a csapatfelépítésben” részben visszavonod ezt, mindenki egyszerre visszakapja a sajátjait.",
       pairing:
-        "Minden párosított számítógépen nyisd meg a Novogent asztali alkalmazást. Használd a visszaállított mentésből az adott számítógép saját archívumát és egy új párosítási kódot a munkaterületről.",
+        "Minden párosított számítógépen nyisd meg a Helpovi asztali alkalmazást. Használd a visszaállított mentésből az adott számítógép saját archívumát és egy új párosítási kódot a munkaterületről.",
       start: "Visszaállítás mentésből",
       startHint: "A szerverről, a mappából, a tárhelyről vagy egy fájlból ezen a készüléken",
       container:
-        "A Novogent itt konténerben fut. A visszaállítás leállítja a konténert, és az újraindulásakor teszi helyére a mentést. A Docker és a Coolify magától elindítja, hacsak nincs kikapcsolva az újraindítási szabálya. Akkor indítsd el magad.",
+        "A Helpovi itt konténerben fut. A visszaállítás leállítja a konténert, és az újraindulásakor teszi helyére a mentést. A Docker és a Coolify magától elindítja, hacsak nincs kikapcsolva az újraindítási szabálya. Akkor indítsd el magad.",
       noService: {
         title: "Ez a szerver nem tudja újraindítani magát",
-        body: "A visszaállításhoz a Novogent leáll, és itt nincs szolgáltatás, amely újra elindítaná. Futtasd a novogent restore parancsot a mentés fájljával a szerver számítógépén.",
+        body: "A visszaállításhoz a Helpovi leáll, és itt nincs szolgáltatás, amely újra elindítaná. Futtasd a helpovi restore parancsot a mentés fájljával a szerver számítógépén.",
       },
       last: "Legutóbbi visszaállítás",
       stages: {
         fetching: "A mentés letöltése a tárhelyről",
         opening: "A mentés megnyitása",
         undoPoint: "Mentés a jelenlegi állapotról, hogy a visszaállítás visszavonható legyen",
-        stopping: "A Novogent és a Botok leállítása",
+        stopping: "A Helpovi és a Botok leállítása",
         hermes: "Botok visszaállítása",
-        database: "A Novogent adatainak visszaállítása",
+        database: "A Helpovi adatainak visszaállítása",
         workspace: "Munkamappa visszaállítása",
         memory: "Memória visszaállítása",
-        starting: "A Novogent újraindítása",
+        starting: "A Helpovi újraindítása",
       },
       restarting:
-        "A visszaállítás idejére a Novogent leállt. Amint újra fut, ez az oldal magától folytatódik.",
+        "A visszaállítás idejére a Helpovi leállt. Amint újra fut, ez az oldal magától folytatódik.",
       done: "A szerver visszaállítva ebből a mentésből: {{date}}.",
       undo: "Ha visszavonnád, állítsd vissza az előtte készült mentést ({{backup}}) ugyanazzal a helyreállítási kulccsal.",
       changedUndo:
@@ -354,14 +353,14 @@ export const settings: Translated = {
       memoryFailed:
         "A memóriát nem sikerült visszaállítani. Itt látod, mire van szüksége: Beállítások > Memória.",
       signIn:
-        "A Novogent újra fut, a mentésben lévő fiókokkal. Jelentkezz be az egyikkel, az akkori adataival, és megtudod, hogyan zárult a visszaállítás.",
+        "A Helpovi újra fut, a mentésben lévő fiókokkal. Jelentkezz be az egyikkel, az akkori adataival, és megtudod, hogyan zárult a visszaállítás.",
       signInAction: "Bejelentkezés",
       notBack:
-        "A Novogent még nem indult újra. Töltsd újra ezt az oldalt néhány perc múlva. Ha akkor sem elérhető, indítsd el a szerver számítógépén a Novogentet vagy a konténert, amelyben fut.",
+        "A Helpovi még nem indult újra. Töltsd újra ezt az oldalt néhány perc múlva. Ha akkor sem elérhető, indítsd el a szerver számítógépén a Helpovit vagy a konténert, amelyben fut.",
       problems: {
         notInstalled: "Ezen a szerveren nincs visszaállítható telepítés.",
         noService:
-          "Visszaállítás után semmi sem indítja újra ezt a szervert. Futtasd a novogent restore parancsot a szerver számítógépén.",
+          "Visszaállítás után semmi sem indítja újra ezt a szervert. Futtasd a helpovi restore parancsot a szerver számítógépén.",
         busy: "Már folyamatban van egy mentés vagy egy másik visszaállítás. Próbáld újra, ha befejeződött.",
         updating: "A Hermes éppen frissül. Várd meg a frissítés végét a visszaállítással.",
         noFile: "A mentés már nincs ott, ahol volt. Válaszd ki újra.",
@@ -369,15 +368,15 @@ export const settings: Translated = {
           "A mentést nem sikerült letölteni a tárhelyről. Ellenőrizd a „Másolás S3-tárhelyre” részt, majd próbáld újra.",
         wrongKey: "Ez a helyreállítási kulcs nem nyitja a mentést.",
         notABackup:
-          "A Novogent nem tudta ellenőrizni ezt a mentést. Válassz egy másik, teljes mentést.",
+          "A Helpovi nem tudta ellenőrizni ezt a mentést. Válassz egy másik, teljes mentést.",
         otherVersion:
-          "Ezt a mentést a Novogent vagy a Hermes másik verziója készítette, ezért semmi sem változott. Állítsd vissza azzal a verzióval, amely készítette, és utána frissíts.",
+          "Ezt a mentést a Helpovi vagy a Hermes másik verziója készítette, ezért semmi sem változott. Állítsd vissza azzal a verzióval, amely készítette, és utána frissíts.",
         otherAccess:
-          "Az itteni fiókok vagy jogosultságok megváltoztak a mentés óta, vagy a mentés egy másik munkaterületről való, ezért semmi sem változott. Állítsd vissza egy új, üres Novogentbe, mielőtt ott bárki fiókot hozna létre.",
+          "Az itteni fiókok vagy jogosultságok megváltoztak a mentés óta, vagy a mentés egy másik munkaterületről való, ezért semmi sem változott. Állítsd vissza egy új, üres Helpoviba, mielőtt ott bárki fiókot hozna létre.",
         undoPoint:
           "A jelenlegi állapotról nem sikerült mentést készíteni, ezért semmi sem állt vissza.",
         hermesRefused:
-          "A Hermes elutasította a mentést, és semmit sem állított vissza. Ez a Novogent változatlan.",
+          "A Hermes elutasította a mentést, és semmit sem állított vissza. Ez a Helpovi változatlan.",
         failed: "A visszaállítás félbeszakadt.",
         lost: "A visszaállítás véget ért, de az eredménye nem ismert.",
       },
@@ -392,7 +391,7 @@ export const settings: Translated = {
           "A munkaterület visszaállításához teljes mentés kell. Válassz egy másikat, vagy tölts fel egy fájlt.",
         unverified: "Nincs ellenőrizve",
         checkOnOpen:
-          "Ez a fájl még nincs ellenőrizve. A Novogent a helyreállítási kulcsoddal ellenőrzi, mielőtt bármilyen adatot lecserélne.",
+          "Ez a fájl még nincs ellenőrizve. A Helpovi a helyreállítási kulcsoddal ellenőrzi, mielőtt bármilyen adatot lecserélne.",
         places: {
           here: "A szerveren",
           folder: "A mappában",
@@ -414,20 +413,20 @@ export const settings: Translated = {
         keyHint:
           "Az a kulcs, amelyet a biztonsági mentés bekapcsolásakor mentettél el. Így kezdődik: AGE-SECRET-KEY-PQ-1.",
         warning:
-          "A Novogent mentést készít a jelenlegi adatokról, lecseréli őket, és mindenkit kijelentkeztet. Az újraindulás után egy olyan fiókkal jelentkezz be, amely a mentésben szerepel.",
+          "A Helpovi mentést készít a jelenlegi adatokról, lecseréli őket, és mindenkit kijelentkeztet. Az újraindulás után egy olyan fiókkal jelentkezz be, amely a mentésben szerepel.",
         run: "Visszaállítás",
       },
     },
     moving: {
       title: "Átköltözés másik számítógépre",
       steps:
-        "Készíts teljes biztonsági mentést, és kapcsold ki a régi szervert, hogy a Botok csak egy helyen fussanak. Telepítsd a Novogent ugyanazon verzióját az új számítógépre. Mielőtt ott bárki fiókot hozna létre, futtasd a novogent restore parancsot a mentés fájljával és a helyreállítási kulcsoddal.",
+        "Készíts teljes biztonsági mentést, és kapcsold ki a régi szervert, hogy a Botok csak egy helyen fussanak. Telepítsd a Helpovi ugyanazon verzióját az új számítógépre. Mielőtt ott bárki fiókot hozna létre, futtasd a helpovi restore parancsot a mentés fájljával és a helyreállítási kulcsoddal.",
     },
   },
   remoteAccess: {
     title: "Távoli elérés",
     intro:
-      "Így éri el ezt a Novogentet a telefonod és a többi számítógép, otthonról, az irodából vagy bárhonnan.",
+      "Így éri el ezt a Helpovit a telefonod és a többi számítógép, otthonról, az irodából vagy bárhonnan.",
     now: "Jelenleg",
     alsoAt: "Itt is elérhető: {{addresses}}.",
     choose: "Váltás erre",
@@ -455,7 +454,7 @@ export const settings: Translated = {
     },
     hostname: "Cím a domaineden",
     hostnameHint:
-      "Például novogent.example.com, https:// nélkül. A domainnek a Cloudflare-fiókodban kell lennie.",
+      "Például helpovi.example.com, https:// nélkül. A domainnek a Cloudflare-fiókodban kell lennie.",
     signedIn: "Ez a számítógép be van jelentkezve a Cloudflare-be.",
     signInFirst:
       "A Cloudflare előbb bejelentkezést kér: itt megjelenik egy link, te pedig kiválasztod a domaint, és jóváhagyod.",
@@ -464,15 +463,15 @@ export const settings: Translated = {
     tokenStepsSocket:
       "A Cloudflare irányítópultján nyisd meg a Zero Trust, Networks, Tunnels részt, és hozz létre egy alagutat (Cloudflared). Adj hozzá egy public hostname-et, amelynek a szolgáltatása unix:{{socket}}, majd másold ki a tokent az ott látható telepítési parancsból: ez a --token utáni hosszú szöveg.",
     token: "Az alagút tokenje",
-    tokenHint: "Ezen a számítógépen marad, és csak a Novogent tudja elolvasni.",
+    tokenHint: "Ezen a számítógépen marad, és csak a Helpovi tudja elolvasni.",
     proxyUrl: "A cím, amelyet az emberek megnyitnak",
-    proxyUrlHint: "Például https://novogent.example.com.",
+    proxyUrlHint: "Például https://helpovi.example.com.",
     remoteProxy: "A proxy egy másik számítógépen fut",
     remoteProxyHint:
-      "Ilyenkor a Novogent a hálózatról is fogad kapcsolatokat, nem csak erről a számítógépről.",
+      "Ilyenkor a Helpovi a hálózatról is fogad kapcsolatokat, nem csak erről a számítógépről.",
     proxyAddress: "A proxy számítógépének IP-címe",
     proxyAddressHint:
-      "Például 192.168.1.10. A Novogent látogatónként korlátozza a bejelentkezési kísérleteket, és csak erről a címről tudja meg, ki a látogató.",
+      "Például 192.168.1.10. A Helpovi látogatónként korlátozza a bejelentkezési kísérleteket, és csak erről a címről tudja meg, ki a látogató.",
     leaving:
       "Ennek az oldalnak a címe ({{address}}) a módosítás után nem működik. Utána ezt nyisd meg: {{next}}. Ezen a számítógépen mindig megnyílik itt: http://localhost:{{port}}.",
     passkeys:
@@ -493,27 +492,27 @@ export const settings: Translated = {
     signInBody:
       "Nyisd meg a bejelentkezést, válaszd ki a domaint, és hagyd jóvá. Utána ez az oldal magától továbblép. A link bármelyik készüléken működik.",
     signInOpen: "Cloudflare-bejelentkezés megnyitása",
-    restarting: "Mentve. A Novogent újraindul az új címmel…",
-    back: "A távoli elérés módosult. A Novogent itt érhető el: {{address}}.",
-    elsewhere: "Mentve. Ez a cím mostantól nem működik, nyisd meg a Novogentet az új címén.",
+    restarting: "Mentve. A Helpovi újraindul az új címmel…",
+    back: "A távoli elérés módosult. A Helpovi itt érhető el: {{address}}.",
+    elsewhere: "Mentve. Ez a cím mostantól nem működik, nyisd meg a Helpovit az új címén.",
     openNew: "Megnyitás: {{address}}",
-    later: "Mentve. A Novogent következő indításakor lép életbe.",
-    timeout: "A Novogent még nem indult újra. Várj egy kicsit, majd töltsd újra ezt az oldalt.",
+    later: "Mentve. A Helpovi következő indításakor lép életbe.",
+    timeout: "A Helpovi még nem indult újra. Várj egy kicsit, majd töltsd újra ezt az oldalt.",
     proxySettings:
       "Add meg ezeket a beállításokat a proxydban. Itt is megtalálod őket: {{folder}}.",
     done: "Kész",
     tryAgain: "Újra",
     replaceRecord: "Átirányítás ide",
     notInstalled:
-      "Ez a Novogent a telepítő nélkül fut, például konténerben, ezért a címét ott kell beállítani, ahol fut.",
+      "Ez a Helpovi a telepítő nélkül fut, például konténerben, ezért a címét ott kell beállítani, ahol fut.",
     answersAt: "Itt érhető el: {{addresses}}.",
     problems: {
       busy: "Már folyamatban van egy másik módosítás. Próbáld újra, ha befejeződött.",
       notInstalled:
-        "Ez a Novogent a telepítő nélkül fut, ezért a címét ott kell beállítani, ahol fut.",
-      hostname: "Ilyen címet adj meg: novogent.example.com, https:// nélkül.",
+        "Ez a Helpovi a telepítő nélkül fut, ezért a címét ott kell beállítani, ahol fut.",
+      hostname: "Ilyen címet adj meg: helpovi.example.com, https:// nélkül.",
       token: "Ez nem tűnik egy alagút tokenjének.",
-      proxyUrl: "Teljes címet adj meg, például https://novogent.example.com.",
+      proxyUrl: "Teljes címet adj meg, például https://helpovi.example.com.",
       proxyAddress: "IP-címet adj meg, például 192.168.1.10.",
       noLanAddress: "Ennek a számítógépnek nincs helyi hálózati címe.",
       download:
@@ -541,12 +540,12 @@ export const settings: Translated = {
     working: "Amíg a Botok dolgoznak",
     workingHint: "A számítógép ébren marad, amíg bármelyik Bot dolgozik rajta.",
     always: "Mindig",
-    alwaysHint: "A számítógép ébren marad, amíg a Novogent fut.",
+    alwaysHint: "A számítógép ébren marad, amíg a Helpovi fut.",
     holding: "Most ébren marad.",
     resting: "Most elalhat.",
     lid: "Ha lehajtod a laptop fedelét, akkor is elalszik.",
     notHere:
-      "A Novogent itt konténerben fut, ezért nem tudja ébren tartani a számítógépet. Az alvó állapotot azon a számítógépen állítsd be, amelyik a konténert futtatja.",
+      "A Helpovi itt konténerben fut, ezért nem tudja ébren tartani a számítógépet. Az alvó állapotot azon a számítógépen állítsd be, amelyik a konténert futtatja.",
     failed: "Nem sikerült módosítani. Próbáld újra.",
   },
   health: {
@@ -560,7 +559,7 @@ export const settings: Translated = {
     issuesCount_other: "{{count}} hiba",
     issuesFailed: "Nem sikerült beolvasni a beállítási hibákat.",
     codex:
-      "OpenAI-modelleknél a Hermes helyett a Codex válaszol ennek a Botnak a nevében. A Novogent ezt nem támogatja: a Bot így nem használhatja a memóriáját és a Novogent eszközeit.",
+      "OpenAI-modelleknél a Hermes helyett a Codex válaszol ennek a Botnak a nevében. A Helpovi ezt nem támogatja: a Bot így nem használhatja a memóriáját és a Helpovi eszközeit.",
     codexLeave: "A Hermes használata",
     codexLeaveFor: "{{name}}: a Hermes használata",
     codexLeft: "{{name}} a következő válaszától a Hermest használja",
@@ -646,7 +645,7 @@ export const settings: Translated = {
       gateway: "Átjáró",
       mcp: "Kapcsolatok",
       update: "Hermes-frissítések",
-      server: "Novogent-szerver",
+      server: "Helpovi-szerver",
     },
     levels: {
       all: "Mind",
@@ -657,7 +656,7 @@ export const settings: Translated = {
     lines: "Naplósorok",
     empty: "Nincs ilyen sor.",
     noServerLog:
-      "Ez a szerver itt nem szolgáltatásként van telepítve, ezért a naplója ott van, ahol a Novogentet elindították.",
+      "Ez a szerver itt nem szolgáltatásként van telepítve, ezért a naplója ott van, ahol a Helpovit elindították.",
     failed: "Nem sikerült beolvasni a naplót.",
   },
   server: {
@@ -667,10 +666,10 @@ export const settings: Translated = {
     healthy: "Rendben működik",
     degraded: "Figyelmet igényel",
     hermes: "Hermes",
-    plugin: "Novogent-bővítmény",
+    plugin: "Helpovi-bővítmény",
     pluginOff: "Nincs bekapcsolva",
     pluginStopped:
-      "A munkaterület funkciói rejtve maradnak, amíg a bővítmény nincs bekapcsolva. Kérd meg {{name}} Botot a csevegésben, hogy kapcsolja be a novogent bővítményt a Hermesben.",
+      "A munkaterület funkciói rejtve maradnak, amíg a bővítmény nincs bekapcsolva. Kérd meg {{name}} Botot a csevegésben, hogy kapcsolja be a helpovi bővítményt a Hermesben.",
     background: "Üzenetküldők és rutinok",
     running: "Fut",
     stopped: "Leállítva",
@@ -714,7 +713,7 @@ export const settings: Translated = {
       "Ez körülbelül egy percig tarthat, utána magától megnyílik. Ha elhagyod ezt az oldalt, az előkészítés folytatódik, és a munkaterületet a Beállításokból nyithatod meg.",
     steps: {
       hermes: "Saját helye a Hermesben",
-      plugin: "A Hermes és a Novogent közötti kapcsolat",
+      plugin: "A Hermes és a Helpovi közötti kapcsolat",
       start: "Az adatbázisa és az első indítás",
     },
     createFailed:
@@ -740,7 +739,7 @@ export const settings: Translated = {
       unpaired: "Párosítani kell",
     },
     pending:
-      "A munka szünetel, amíg a Novogent ellenőrzi a munkaterület szabályait, a költségkereteket, a bővítményeket és a fájlhozzáférést.",
+      "A munka szünetel, amíg a Helpovi ellenőrzi a munkaterület szabályait, a költségkereteket, a bővítményeket és a fájlhozzáférést.",
     paused: "Csatlakoztasd újra, hogy ez a számítógép ismét elérje a munkaterületet.",
     unpaired: "Hozz létre új párosítási kódot, hogy újra csatlakoztathasd ezt a számítógépet.",
     address: "A számítógép címe",
@@ -749,7 +748,7 @@ export const settings: Translated = {
     seen: "Utolsó kapcsolat",
     never: "Még soha",
     capabilities: "Jelentett funkciók",
-    pluginFailed: "Nem sikerült ellenőrizni a Novogent-bővítményt.",
+    pluginFailed: "Nem sikerült ellenőrizni a Helpovi-bővítményt.",
     noModules: "Nincs modul",
     roster: "Botok listája",
     busyInput: "Üzenetek, amíg egy Bot dolgozik",
@@ -787,7 +786,7 @@ export const settings: Translated = {
     "A karbantartás ezeken a gépeken is megszakíthatja a munkát: {{names}}. Csatlakoztasd újra az offline gépeket, és hangold össze a frissítést vagy a javítást azokon, amelyek közös Hermest használnak.",
   unknownMachine: "ismeretlen gép",
   updates: {
-    title: "Novogent-frissítések",
+    title: "Helpovi-frissítések",
     notSetUp:
       "Ebben a verzióban nincsenek beállítva az automatikus frissítések. Magától nem keres új verziót.",
     neverChecked: "Még nem volt ellenőrzés",
@@ -796,23 +795,23 @@ export const settings: Translated = {
     check: "Ellenőrzés most",
     checking: "Ellenőrzés…",
     checkFailed: "Nem sikerült frissítést keresni. Próbáld újra.",
-    loadFailed: "Nem sikerült betölteni a Novogent frissítéseit.",
+    loadFailed: "Nem sikerült betölteni a Helpovi frissítéseit.",
     problem: {
       unreachable:
-        "Az utolsó ellenőrzéskor nem érkezett válasz. A Novogent nagyjából egy órán belül újra próbálja.",
+        "Az utolsó ellenőrzéskor nem érkezett válasz. A Helpovi nagyjából egy órán belül újra próbálja.",
       refused:
-        "Az utolsó ellenőrzés olyasmit talált, amit nem a Novogent készítői írtak alá. A Novogent nem használta fel, és továbbra is ez a verzió fut.",
+        "Az utolsó ellenőrzés olyasmit talált, amit nem a Helpovi készítői írtak alá. A Helpovi nem használta fel, és továbbra is ez a verzió fut.",
       tooNew:
-        "Megjelent egy új verzió, amelyet ez a mostani nem tud beolvasni. Futtasd a szerveren a novogent update parancsot, vagy telepítsd a legújabb asztali alkalmazást.",
+        "Megjelent egy új verzió, amelyet ez a mostani nem tud beolvasni. Futtasd a szerveren a helpovi update parancsot, vagy telepítsd a legújabb asztali alkalmazást.",
       older:
-        "Az utolsó ellenőrzés régebbi verziót talált, mint amilyet a Novogent már látott, ezért nem használta fel.",
+        "Az utolsó ellenőrzés régebbi verziót talált, mint amilyet a Helpovi már látott, ezért nem használta fel.",
     },
     quiet: {
       unreached:
-        "A Novogent két hete nem éri el a frissítési címét, ezért biztonsági frissítésekről maradhat le. Ellenőrizd a szerver internetkapcsolatát.",
-      old: "A Novogent hónapok óta nem talált semmi újat. Ha tudsz újabb verzióról, ez a szerver talán nem éri el.",
+        "A Helpovi két hete nem éri el a frissítési címét, ezért biztonsági frissítésekről maradhat le. Ellenőrizd a szerver internetkapcsolatát.",
+      old: "A Helpovi hónapok óta nem talált semmi újat. Ha tudsz újabb verzióról, ez a szerver talán nem éri el.",
     },
-    waitingTitle: "Novogent {{version}}",
+    waitingTitle: "Helpovi {{version}}",
     urgency: {
       urgent: "Sürgős biztonsági frissítés",
       security: "Biztonsági frissítés",
@@ -823,18 +822,18 @@ export const settings: Translated = {
     hold: {
       ordinary: "Akkor települ, amikor te szeretnéd.",
       hermes:
-        "Hermes {{hermes}} vagy újabb kell hozzá. Előbb frissítsd lent a Hermest. A Hermes frissítése nem vonható vissza, ezért a Novogent nem végzi el magától.",
+        "Hermes {{hermes}} vagy újabb kell hozzá. Előbb frissítsd lent a Hermest. A Hermes frissítése nem vonható vissza, ezért a Helpovi nem végzi el magától.",
       shared:
-        "Ugyanezt a Hermest egy másik Novogent is használja ezen a számítógépen, ezért ez a verzió nem települ magától. Válassz egy alkalmas időpontot, és telepítsd itt.",
+        "Ugyanezt a Hermest egy másik Helpovi is használja ezen a számítógépen, ezért ez a verzió nem települ magától. Válassz egy alkalmas időpontot, és telepítsd itt.",
       off: "Az automatikus telepítés ki van kapcsolva, ezért rád vár.",
       takenBack: "Valaki visszatért az ezt megelőző verzióra, ezért nem települ magától.",
-      failed: "Többször sem sikerült telepíteni, ezért a Novogent magától nem próbálja újra.",
+      failed: "Többször sem sikerült telepíteni, ezért a Helpovi magától nem próbálja újra.",
     },
     way: {
       container:
-        "Ez a Novogent Docker-lemezképből fut. Frissítés előtt készíts biztonsági mentést, és töltsd le vagy másold S3-tárhelyre. Ezután frissítsd a lemezképet ott, ahol futtatod.",
+        "Ez a Helpovi Docker-lemezképből fut. Frissítés előtt készíts biztonsági mentést, és töltsd le vagy másold S3-tárhelyre. Ezután frissítsd a lemezképet ott, ahol futtatod.",
       noService:
-        "Ennek a szervernek nincs háttérszolgáltatása, ezért nem tudja újraindítani magát. Az új verziókhoz futtasd a szerveren a novogent update parancsot.",
+        "Ennek a szervernek nincs háttérszolgáltatása, ezért nem tudja újraindítani magát. Az új verziókhoz futtasd a szerveren a helpovi update parancsot.",
       development: "Ez egy fejlesztői példány. Az új verziókat a kódjával együtt kapja meg.",
       workspace:
         "Ezen a szerveren az első munkaterület intézi a frissítéseket az összes többi helyett is. Ha látni szeretnéd őket, nyisd meg annak a munkaterületnek a beállításait.",
@@ -844,20 +843,20 @@ export const settings: Translated = {
     install: "Telepítés most",
     postpone: "Halasztás egy nappal",
     installHint:
-      "Telepítés közben a Novogent egy-két percig nem érhető el. A Botjaid közben tovább dolgoznak.",
+      "Telepítés közben a Helpovi egy-két percig nem érhető el. A Botjaid közben tovább dolgoznak.",
     failedAction: "Ez nem sikerült. Az oldalon most a tényleges állapotot látod.",
     running: {
-      starting: "Novogent {{version}} telepítése. Előkészítés…",
-      downloading: "Novogent {{version}} telepítése. Letöltés…",
-      checking: "Novogent {{version}} telepítése. A letöltött fájl ellenőrzése…",
-      installing: "Novogent {{version}} telepítése. A Novogent egy-két percig nem lesz elérhető…",
+      starting: "Helpovi {{version}} telepítése. Előkészítés…",
+      downloading: "Helpovi {{version}} telepítése. Letöltés…",
+      checking: "Helpovi {{version}} telepítése. A letöltött fájl ellenőrzése…",
+      installing: "Helpovi {{version}} telepítése. A Helpovi egy-két percig nem lesz elérhető…",
     },
-    lastDone: "A Novogent {{version}} telepítve: {{time}}.",
-    lastFailed: "A Novogent {{version}} telepítése nem sikerült: {{time}}. {{why}}",
+    lastDone: "A Helpovi {{version}} telepítve: {{time}}.",
+    lastFailed: "A Helpovi {{version}} telepítése nem sikerült: {{time}}. {{why}}",
     why: {
-      busy: "Éppen biztonsági mentés vagy más módosítás futott. A Novogent újra próbálja.",
+      busy: "Éppen biztonsági mentés vagy más módosítás futott. A Helpovi újra próbálja.",
       download: "A letöltés nem fejeződött be.",
-      refused: "A letöltött fájl nem az aláírt verzió volt, ezért a Novogent nem használta fel.",
+      refused: "A letöltött fájl nem az aláírt verzió volt, ezért a Helpovi nem használta fel.",
       hermes: "A Hermes régebbi, mint ami kell hozzá.",
       update: "Továbbra is a korábbi verzió fut.",
       interrupted: "Félbeszakadt, továbbra is a korábbi verzió fut.",
@@ -867,30 +866,30 @@ export const settings: Translated = {
       "Mindegyik előtt és után üzenetet kapsz. A többi frissítés megvárja, hogy te telepítsd.",
     automaticFailed: "Nem sikerült módosítani. Próbáld újra.",
     tell: {
-      willTitle: "A Novogent {{version}} biztonsági hibát javít",
+      willTitle: "A Helpovi {{version}} biztonsági hibát javít",
       willBody:
         "Magától települ, amint a Botjaid befejezték, amin dolgoznak. Legkorábban: {{from}}. Legkésőbb: {{latest}}. Itt halaszthatod el: Beállítások > Szerver.\n\n{{notes}}",
-      newTitle: "Megjelent a Novogent {{version}}",
+      newTitle: "Megjelent a Helpovi {{version}}",
       newBody: "Telepítsd, amikor neked megfelel, itt: Beállítások > Szerver.\n\n{{notes}}",
-      needsTitle: "A Novogent {{version}} biztonsági hibát javít, és rád vár",
+      needsTitle: "A Helpovi {{version}} biztonsági hibát javít, és rád vár",
       needs: {
         hermes:
-          "Hermes {{hermes}} vagy újabb kell hozzá. A Hermes frissítése nem vonható vissza, ezért előbb te frissítsd a Hermest, majd telepítsd a Novogentet itt: Beállítások > Szerver.",
+          "Hermes {{hermes}} vagy újabb kell hozzá. A Hermes frissítése nem vonható vissza, ezért előbb te frissítsd a Hermest, majd telepítsd a Helpovit itt: Beállítások > Szerver.",
         shared:
-          "Ugyanezt a Hermest egy másik Novogent is használja ezen a számítógépen, ezért ez a verzió nem települ magától. Válassz egy alkalmas időpontot, és telepítsd itt: Beállítások > Szerver.",
+          "Ugyanezt a Hermest egy másik Helpovi is használja ezen a számítógépen, ezért ez a verzió nem települ magától. Válassz egy alkalmas időpontot, és telepítsd itt: Beállítások > Szerver.",
         off: "Az automatikus telepítés ki van kapcsolva. Itt telepítheted: Beállítások > Szerver.",
         container:
-          "Ez a Novogent Docker-lemezképből fut. Előbb készíts biztonsági mentést a Beállítások „Biztonsági mentések” oldalán, és töltsd le. Ezután frissítsd a lemezképet ott, ahol futtatod.",
-        noService: "A telepítéshez futtasd a szerveren a novogent update parancsot.",
+          "Ez a Helpovi Docker-lemezképből fut. Előbb készíts biztonsági mentést a Beállítások „Biztonsági mentések” oldalán, és töltsd le. Ezután frissítsd a lemezképet ott, ahol futtatod.",
+        noService: "A telepítéshez futtasd a szerveren a helpovi update parancsot.",
       },
-      doneTitle: "A Novogent {{version}} telepítve",
+      doneTitle: "A Helpovi {{version}} telepítve",
       doneBody: "A korábbi verzió {{from}} volt. Minden újra fut.",
-      failedTitle: "A Novogent {{version}} telepítése nem sikerült",
+      failedTitle: "A Helpovi {{version}} telepítése nem sikerült",
       failedBody:
-        "Továbbra is a korábbi verzió fut ({{from}}), és a Novogent magától nem próbálja újra. Itt látod, mi történt: Beállítások > Szerver.",
+        "Továbbra is a korábbi verzió fut ({{from}}), és a Helpovi magától nem próbálja újra. Itt látod, mi történt: Beállítások > Szerver.",
       failedAgain:
-        "Továbbra is a korábbi verzió fut ({{from}}). A Novogent magától újra próbálja. Itt látod, mi történt: Beállítások > Szerver.",
-      quietTitle: "A Novogent frissítésekről maradhat le",
+        "Továbbra is a korábbi verzió fut ({{from}}). A Helpovi magától újra próbálja. Itt látod, mi történt: Beállítások > Szerver.",
+      quietTitle: "A Helpovi frissítésekről maradhat le",
       quietBody:
         "Ez a szerver régóta nem kapott friss értesítést a frissítésekről. Itt látod, miért: Beállítások > Szerver.",
     },
@@ -898,19 +897,19 @@ export const settings: Translated = {
   hermesUpdate: {
     start: "Frissítés",
     startUntested: "Frissítés mindenképp",
-    untested: "Megjelent a Hermes {{version}}, de ezzel a Novogenttel még nincs tesztelve",
-    untestedAny: "Megjelent egy újabb Hermes, de ezzel a Novogenttel még nincs tesztelve",
+    untested: "Megjelent a Hermes {{version}}, de ezzel a Helpovival még nincs tesztelve",
+    untestedAny: "Megjelent egy újabb Hermes, de ezzel a Helpovival még nincs tesztelve",
     untestedHint:
-      "A tesztelt verziót egy Novogent-frissítés hozza majd el. Ha most frissíted a Hermest, a Novogent egyes részei leállhatnak, és a Novogent nem tudja visszaállítani a régi Hermest.",
-    ahead: "A Hermes {{version}} újabb, mint amivel ezt a Novogentet tesztelték",
+      "A tesztelt verziót egy Helpovi-frissítés hozza majd el. Ha most frissíted a Hermest, a Helpovi egyes részei leállhatnak, és a Helpovi nem tudja visszaállítani a régi Hermest.",
+    ahead: "A Hermes {{version}} újabb, mint amivel ezt a Helpovit tesztelték",
     aheadFine:
-      "Minden megvan, amit a Novogent hív. Az itt nem látszik, ha a Hermes működése változott.",
-    aheadUnknown: "A Novogent nem tudta ellenőrizni, hogy megvan-e még minden, amit hív.",
+      "Minden megvan, amit a Helpovi hív. Az itt nem látszik, ha a Hermes működése változott.",
+    aheadUnknown: "A Helpovi nem tudta ellenőrizni, hogy megvan-e még minden, amit hív.",
     aheadAffected:
-      "Ezek a részek talán nem működnek, amíg nem frissíted a Novogentet: {{parts}}. A Hermes már nem kínál valamit, amit hívnak.",
+      "Ezek a részek talán nem működnek, amíg nem frissíted a Helpovit: {{parts}}. A Hermes már nem kínál valamit, amit hívnak.",
     part: {
       connection: "Hermes-kapcsolat",
-      plugin: "a Novogent bővítménye a Hermesben",
+      plugin: "a Helpovi bővítménye a Hermesben",
       chat: "csevegés",
       bots: "Botok",
       groups: "csoportok",
@@ -941,31 +940,31 @@ export const settings: Translated = {
     cancel: "Frissítés megszakítása",
     cancelling: "Frissítés megszakítása…",
     updating: "A Hermes frissítése…",
-    fitting: "A Hermes frissült. A Novogent felkészül a használatára…",
+    fitting: "A Hermes frissült. A Helpovi felkészül a használatára…",
     steps: "A Hermes lépései",
     passed: "Ez a lehetőség már nem érhető el.",
-    restarting: "Az új Hermes telepítve. A Novogent most újraindul…",
-    restartingVersion: "A Hermes {{version}} telepítve. A Novogent most újraindul…",
+    restarting: "Az új Hermes telepítve. A Helpovi most újraindul…",
+    restartingVersion: "A Hermes {{version}} telepítve. A Helpovi most újraindul…",
     done: "Az új Hermes használatra kész, és a Botjaid újra elérhetők.",
     doneVersion: "A Hermes {{version}} használatra kész, és a Botjaid újra elérhetők.",
     note: "A Hermes egy teendőt hagyott neked:",
-    notReached: "A Hermes frissült, de a Novogent még nem éri el. A kapcsolat javítása segít.",
+    notReached: "A Hermes frissült, de a Helpovi még nem éri el. A kapcsolat javítása segít.",
     failed: "A frissítés nem fejeződött be. Ha egy Bot nem válaszol, javítsd meg a kapcsolatot.",
     refused: "A Hermes nem indította el a frissítést.",
-    lost: "A Novogent szem elől tévesztette a frissítést. Nézz vissza kicsit később, és ha egy Bot nem válaszol, javítsd meg a kapcsolatot.",
+    lost: "A Helpovi szem elől tévesztette a frissítést. Nézz vissza kicsit később, és ha egy Bot nem válaszol, javítsd meg a kapcsolatot.",
     cancelled: "A frissítés megszakítva. Semmi sem változott.",
     notInstalled:
-      "Ez a szerver nem olyan telepítésből fut, amelyet a Novogent frissíteni tud, ezért a Hermest ott kell frissíteni, ahol telepítették.",
+      "Ez a szerver nem olyan telepítésből fut, amelyet a Helpovi frissíteni tud, ezért a Hermest ott kell frissíteni, ahol telepítették.",
     elsewhere:
       "Ez a Hermes nem innen frissül, hanem azzal együtt, ami futtatja, például a konténer lemezképével.",
     hermesSays: "A Hermes válasza",
   },
   whatsNew: {
     title: "Újdonságok",
-    heading: "A Novogent {{version}} újdonságai",
-    intro: "A Novogent frissült. Ezeket hozta magával.",
+    heading: "A Helpovi {{version}} újdonságai",
+    intro: "A Helpovi frissült. Ezeket hozta magával.",
     row: "Újdonságok",
-    rowHint: "Mit hozott a Novogent mostani verziója",
+    rowHint: "Mit hozott a Helpovi mostani verziója",
     done: "Értem",
     open: "Megnyitás",
     notes: {
@@ -1035,11 +1034,11 @@ export const settings: Translated = {
       },
       securityUpdates: {
         title: "A biztonsági frissítések maguktól települnek",
-        body: "A Novogent mostantól maga telepíti a saját biztonsági frissítéseit, és szól róluk a tulajdonosnak. Ahol erre nincs mód, például a Dockerben, a tulajdonos értesítést kap arról, mi a teendő. Az automatikus telepítést a tulajdonos itt kapcsolhatja ki: Beállítások > Szerver.",
+        body: "A Helpovi mostantól maga telepíti a saját biztonsági frissítéseit, és szól róluk a tulajdonosnak. Ahol erre nincs mód, például a Dockerben, a tulajdonos értesítést kap arról, mi a teendő. Az automatikus telepítést a tulajdonos itt kapcsolhatja ki: Beállítások > Szerver.",
       },
       botsCall: {
         title: "A Botok fel is hívhatnak",
-        body: "Egy Bot felhívhat a Novogentben, ha te kérted, vagy ha valami fontos történt. Te döntöd el, melyik Bot hívhat, és mikor.",
+        body: "Egy Bot felhívhat a Helpoviban, ha te kérted, vagy ha valami fontos történt. Te döntöd el, melyik Bot hívhat, és mikor.",
       },
       setupInChat: {
         title: "Beállítás egy Bottal beszélgetve",
@@ -1051,7 +1050,7 @@ export const settings: Translated = {
       },
       cardsEverywhere: {
         title: "A rajzolt kártyák nem várnak külső oldalakra",
-        body: "A Botok rajzolta kártyák már nem várnak más oldalról érkező betűtípusokra vagy stílusokra, és akkor is megjelennek, ha https nélküli címen nyitod meg a Novogentet.",
+        body: "A Botok rajzolta kártyák már nem várnak más oldalról érkező betűtípusokra vagy stílusokra, és akkor is megjelennek, ha https nélküli címen nyitod meg a Helpovit.",
       },
       repliesStay: {
         title: "A válaszok a helyükön maradnak",
@@ -1059,7 +1058,7 @@ export const settings: Translated = {
       },
       onAMac: {
         title: "Macen is kipróbálva",
-        body: "A Novogent már Apple chipes Macen is futott: az asztali alkalmazás, a háttérben futó szerver, a frissítései és a Cloudflare Tunnel is.",
+        body: "A Helpovi már Apple chipes Macen is futott: az asztali alkalmazás, a háttérben futó szerver, a frissítései és a Cloudflare Tunnel is.",
       },
       pullToRefresh: {
         title: "Telefonon lehúzással is újratölthetsz",
@@ -1146,7 +1145,7 @@ export const settings: Translated = {
     chatsLine: "Ennek a szervernek a Hermesében.",
     license: "Licenc",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Az üzleti használathoz kereskedelmi licenc kell a Novogenttől.",
+      "PolyForm Noncommercial 1.0.0. Az üzleti használathoz kereskedelmi licenc kell a Helpovitól.",
     diagnostics: "Diagnosztikai fájl letöltése",
     diagnosticsPreparing: "Előkészítés…",
     diagnosticsFooter:

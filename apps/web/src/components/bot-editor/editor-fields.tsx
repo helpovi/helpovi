@@ -1,10 +1,10 @@
-import { BOT_NAME_MAX, BOT_ROLE_MAX } from "@novogent/api/schemas/bots";
-import { BOT_PICTURE } from "@novogent/api/schemas/picture";
-import { draftAvatar, editBotDraft, freeNames, type BotDraft } from "@novogent/core";
-import { useEditedFace, useRotating } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+import { BOT_NAME_MAX, BOT_ROLE_MAX } from "@helpovi/api/schemas/bots";
+import { BOT_PICTURE } from "@helpovi/api/schemas/picture";
+import { draftAvatar, editBotDraft, freeNames, type BotDraft } from "@helpovi/core";
+import { useEditedFace, useRotating } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 // Only icons no screen outside the editor uses: a shared icon can merge the editor's chunk into that
 // screen's first load (ADR-043, "Grouping").
 import { ImageUp, Palette } from "lucide-react";

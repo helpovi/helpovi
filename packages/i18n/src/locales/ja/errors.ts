@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "新しいアカウントを作成するには招待が必要です。Novogentをセットアップした人にリンクを依頼してください。",
+    "新しいアカウントを作成するには招待が必要です。Helpoviをセットアップした人にリンクを依頼してください。",
   invitationInvalid:
     "この招待リンクは使えません。最後までコピーできているか確認するか、新しいリンクを依頼してください。",
   invitationExpired: "この招待は有効期限が切れています。新しいリンクを依頼してください。",
@@ -21,7 +21,7 @@ export const errors: Translated = {
     "このアカウントにはすでにパスワードがあります。変更するには、ページを再読み込みしてください。",
   passkeyCancelled: "パスキーの画面が閉じられました。準備ができたら、もう一度お試しください。",
   passkeyWrongAddress:
-    "パスキーは、このワークスペースのメインのアドレスで使えます。そのアドレスでNovogentを開くか、パスワードを使ってください。",
+    "パスキーは、このワークスペースのメインのアドレスで使えます。そのアドレスでHelpoviを開くか、パスワードを使ってください。",
   passkeyExists: "このデバイスには、このアカウントのパスキーがすでにあります。",
   passkeyNotRecognized:
     "このパスキーはもう登録されていません。パスワードでログインして、新しいパスキーを追加してください。",
@@ -38,7 +38,7 @@ export const errors: Translated = {
   forbidden: "このアカウントにはこの操作の権限がありません。オーナーに依頼してください。",
   unknown: "問題が発生しました。もう一度お試しください。",
   page: "このページを開けませんでした。",
-  pageUpdated: "Novogentがアップデートされました。新しいバージョンを読み込み中…",
+  pageUpdated: "Helpoviがアップデートされました。新しいバージョンを読み込み中…",
   pageRetry: "再読み込み",
   noPage: "このアドレスには何もありません。",
   noPageBody: "リンクが古いか、一部が欠けている可能性があります。",

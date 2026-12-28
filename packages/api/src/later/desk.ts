@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { laterFile, laterMessage } from "@novogent/db/schema/later-messages";
+import type { Database } from "@helpovi/db";
+import { laterFile, laterMessage } from "@helpovi/db/schema/later-messages";
 import {
   and,
   asc,

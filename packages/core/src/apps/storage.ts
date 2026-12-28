@@ -10,7 +10,7 @@ export function appStorage(
   person: string,
   app: string,
 ): AppStorage {
-  const key = `novogent.app.${person}.${app}`;
+  const key = `helpovi.app.${person}.${app}`;
   return {
     read() {
       try {

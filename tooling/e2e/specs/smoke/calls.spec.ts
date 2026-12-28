@@ -16,7 +16,7 @@ import { expect, test } from "../../src/test.ts";
 
 // A Bot calls a person inside the app, as a new member each run: ten minutes lie between two rings
 // to one person, which a run repeated as the owner would meet. The Bot calls through its
-// run_novogent_action on the development Hermes; the voice behind an answer is played in the page.
+// run_helpovi_action on the development Hermes; the voice behind an answer is played in the page.
 
 test.use({ launchOptions: fakeMicLaunch(fakeMicRecording()) });
 test.beforeEach(async ({ page }) => {

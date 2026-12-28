@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Munkaterület átköltöztetése",
-  intro: "Vidd át a beállításokat és a Botokat egy másik Novogentbe, vagy hozd be őket egyből.",
+  intro: "Vidd át a beállításokat és a Botokat egy másik Helpoviba, vagy hozd be őket egyből.",
   settings: {
     title: "A munkaterület beállításai",
     explain:
-      "Egyetlen fájlba kerül a működési szabályzat, a célok, a projektek és a költségkeretek, valamint minden Bot vezetője és feladatköre. Egy másik Novogentben a tulajdonos módosításaiként jelennek meg, és a változásnaplóban egyenként visszavonhatók. Az emberek, a beosztások és az előzmények itt maradnak.",
+      "Egyetlen fájlba kerül a működési szabályzat, a célok, a projektek és a költségkeretek, valamint minden Bot vezetője és feladatköre. Egy másik Helpoviban a tulajdonos módosításaiként jelennek meg, és a változásnaplóban egyenként visszavonhatók. Az emberek, a beosztások és az előzmények itt maradnak.",
     export: "Beállítások exportálása",
     exporting: "Exportálás…",
     exportFailed: "Nem sikerült exportálni a beállításokat. Próbáld újra.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Importálás…",
     ownerOnly:
       "A beállításokat és a Botokat csak egy tulajdonos viheti ki ebből a munkaterületből, vagy hozhatja be.",
-    notSettings: "Ez nem Novogent-beállításfájl.",
+    notSettings: "Ez nem Helpovi-beállításfájl.",
     tooLong: "A fájlban lévő működési szabályzat túl hosszú, nem fér bele a Botok utasításaiba.",
     unreachable:
       "A Botok adatai most nem olvashatók, ezért semmi sem lett importálva. Próbáld újra egy kicsit később.",

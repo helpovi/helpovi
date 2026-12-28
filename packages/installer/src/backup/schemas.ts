@@ -13,7 +13,7 @@ export const s3TargetSchema = z.object({
     .string()
     .trim()
     .regex(/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/),
-  /** A folder inside the bucket, such as `novogent/`; empty for the bucket's top. */
+  /** A folder inside the bucket, such as `helpovi/`; empty for the bucket's top. */
   prefix: z
     .string()
     .trim()
@@ -26,7 +26,7 @@ export type S3Target = z.infer<typeof s3TargetSchema>;
 
 /**
  * A part of the installation a backup could not hold, which the owner is told about.
- * `memoryElsewhere`: a memory service Novogent uses but does not run, whose data no run can reach.
+ * `memoryElsewhere`: a memory service Helpovi uses but does not run, whose data no run can reach.
  */
 export const backupMissingSchema = z.enum(["memory", "hermesFiles", "machines", "memoryElsewhere"]);
 export type BackupMissing = z.infer<typeof backupMissingSchema>;
@@ -65,7 +65,7 @@ export type LastBackup = z.infer<typeof lastBackupSchema>;
 
 /** A backup's file name: when it was made, and a word for one made before a restore. */
 export const BACKUP_NAME =
-  /^novogent-backup-(\d{4}-\d{2}-\d{2}-\d{6})(-partial)?(-before-restore)?\.age$/;
+  /^helpovi-backup-(\d{4}-\d{2}-\d{2}-\d{6})(-partial)?(-before-restore)?\.age$/;
 
 /** A backup file a person sent from their device, by the id its upload got. */
 export const UPLOAD_ID = /^[0-9a-f]{24}$/;
@@ -97,7 +97,7 @@ export type RestoreStage = z.infer<typeof restoreStageSchema>;
 /**
  * Why a restore did not happen. `noService` and `updating` are the server's own refusals: nothing
  * restarts it, or Hermes is being updated. `undoPoint`: this installation could not be backed up
- * first. `otherVersion`: another Novogent or Hermes made the backup. `otherAccess`: the people here
+ * first. `otherVersion`: another Helpovi or Hermes made the backup. `otherAccess`: the people here
  * are not those of the backup. `lost`: the restore's process ended without saying how.
  */
 export const restoreProblemSchema = z.enum([

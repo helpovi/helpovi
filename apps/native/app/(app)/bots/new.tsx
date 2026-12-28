@@ -1,7 +1,7 @@
-import { FROM_SCRATCH, useNewBot } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Page } from "@novogent/ui-native/components/page";
-import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
+import { FROM_SCRATCH, useNewBot } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Page } from "@helpovi/ui-native/components/page";
+import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
 import { NotificationFeedbackType, notificationAsync } from "expo-haptics";
 import { useLocalSearchParams } from "expo-router";
 import { TriangleAlert } from "lucide-react-native";

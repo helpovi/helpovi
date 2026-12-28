@@ -18,7 +18,7 @@ export const computer = {
     title: "Set up computers for your Bots",
     body: "Every Bot gets a small desktop of its own on the server, about 200 MB, installed once. Then you can watch them work and take over when they need you.",
     member:
-      "{{name}} has no computer yet. The person who set up Novogent can add it from this page.",
+      "{{name}} has no computer yet. The person who set up Helpovi can add it from this page.",
     whatTitle: "What it installs",
     what: "A virtual screen and a light desktop (TigerVNC and Xfce) from the server’s own package manager. Nothing runs until a Bot’s computer is turned on.",
     start: "Set up",
@@ -180,7 +180,7 @@ export const computer = {
     needs: {
       docker: "Needs Docker or Podman installed and running on the server.",
       dockerUnreachable:
-        "Docker can’t be reached from where Novogent runs here, such as inside a container with no Docker of its own.",
+        "Docker can’t be reached from where Helpovi runs here, such as inside a container with no Docker of its own.",
       ssh: "Needs the other computer’s address and the user to sign in as.",
       modal: "Needs a Modal account key on the server.",
       daytona: "Needs a Daytona account key on the server.",
@@ -198,9 +198,9 @@ export const computer = {
   /** A Bot whose commands run elsewhere while its browser runs code on the server. */
   openBrowser: {
     title: "People can reach the server through {{name}}",
-    text: "{{name}}’s commands run apart from the server, but code in its browser runs on the server itself. Through {{name}}, {{people}} could read what the server can read: other Bots’ chats and keys, and Novogent’s data. If you don’t want that, change who uses it or turn its browser off.",
+    text: "{{name}}’s commands run apart from the server, but code in its browser runs on the server itself. Through {{name}}, {{people}} could read what the server can read: other Bots’ chats and keys, and Helpovi’s data. If you don’t want that, change who uses it or turn its browser off.",
     person:
-      "Code in the browser of these Bots runs on the server itself: {{bots}}. Through them, {{person}} could read what the server can read: other Bots’ chats and keys, and Novogent’s data. If you don’t want that, change what {{person}} may do with them or turn their browser off.",
+      "Code in the browser of these Bots runs on the server itself: {{bots}}. Through them, {{person}} could read what the server can read: other Bots’ chats and keys, and Helpovi’s data. If you don’t want that, change what {{person}} may do with them or turn their browser off.",
     access: "Change who uses it",
     tools: "Open its tools",
   },

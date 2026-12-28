@@ -16,7 +16,7 @@ import {
   rateCardInputSchema,
 } from "../schemas/cards";
 
-// Cards Bots raise for the company's people (rung 3: Novogent's Hermes plugin's raise_card). Whoever
+// Cards Bots raise for the company's people (rung 3: Helpovi's Hermes plugin's raise_card). Whoever
 // works with a Bot sees and handles its cards, as with decisions, but one raised in a person's own
 // conversation is theirs alone; each change names who made it.
 

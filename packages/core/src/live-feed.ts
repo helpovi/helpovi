@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { LiveEvent } from "@novogent/api/schemas/live";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { LiveEvent } from "@helpovi/api/schemas/live";
 
 import { keepLive, type StreamWaker } from "./live.ts";
 

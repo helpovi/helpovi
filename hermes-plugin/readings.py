@@ -10,7 +10,7 @@ from collections import OrderedDict
 
 from . import notes
 
-TAG = "novogent-readings"
+TAG = "helpovi-readings"
 TEXT = (
     "Earlier in this conversation you read these files of your skills, and their text went when the "
     "conversation was summarized: {files}. Before you go on with work one of them describes, open it "

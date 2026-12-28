@@ -1,7 +1,7 @@
 import type { AnyProcedure } from "@orpc/server";
 
 import type { appRouter } from "../routers";
-import type { Permission } from "@novogent/auth/people";
+import type { Permission } from "@helpovi/auth/people";
 import type { BotNeed } from "./access";
 
 /**

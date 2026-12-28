@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { afterEach, test } from "node:test";
 
-import { openSharedIn } from "@novogent/auth/shared-conversations";
-import { userAppearance } from "@novogent/db/schema/appearance";
-import { session, user } from "@novogent/db/schema/auth";
-import { botBinding, hermesInstallation } from "@novogent/db/schema/installations";
-import { notificationProgress } from "@novogent/db/schema/notifications";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { openSharedIn } from "@helpovi/auth/shared-conversations";
+import { userAppearance } from "@helpovi/db/schema/appearance";
+import { session, user } from "@helpovi/db/schema/auth";
+import { botBinding, hermesInstallation } from "@helpovi/db/schema/installations";
+import { notificationProgress } from "@helpovi/db/schema/notifications";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import { eq } from "drizzle-orm";
 
 import { testConversation, testGrant } from "../access/access.fixtures";
@@ -68,7 +68,7 @@ function setup(options: { realPush?: boolean; answers?: (device: string) => Prom
       title: fact.botName,
       body: `${fact.kind}${hideContent ? " hidden" : ""} (${language})`,
     }),
-    subject: "https://novogent.test",
+    subject: "https://helpovi.test",
     allowLoopback: options.realPush ?? false,
     now: () => clock.now,
     ...(options.realPush
@@ -862,7 +862,7 @@ test("an open Bot Chat hides only its own reply, even after a namesake replays t
     s.sent.map(({ payload }) => payload.href),
     [`/bots/${namesake}?row=42`, "/company/decisions/d1"],
   );
-  assert.equal(s.sent[0]?.payload.tag, `novogent-bot-${namesake}`);
+  assert.equal(s.sent[0]?.payload.tag, `helpovi-bot-${namesake}`);
   assert.equal(s.sent[0]?.payload.device, phone);
   assert.notEqual(s.sent[0]?.payload.id, s.sent[1]?.payload.id);
 });
@@ -939,7 +939,7 @@ test("every push wakes a phone; an approval keeps for an hour, a reply for a day
   assert.equal(question?.payload.ask, true);
   assert.equal(note?.ttl, 86_400);
   assert.equal(note?.payload.href, `/bots/${ada}`);
-  assert.equal(note?.payload.tag, `novogent-bot-${ada}`);
+  assert.equal(note?.payload.tag, `helpovi-bot-${ada}`);
   assert.equal(note?.payload.title, "ADA");
   assert.equal(found?.payload.href, `/bots/${ada}/routines/r1`);
 });
@@ -1101,7 +1101,7 @@ test("the push key pair is made once and kept", async () => {
     db: s.store.db,
     hermes: () => Promise.reject(new Error("unused")),
     compose: () => null,
-    subject: "https://novogent.test",
+    subject: "https://helpovi.test",
   });
   notifiers.push(second);
   assert.equal((await second.overview(me)).publicKey, first);

@@ -171,9 +171,9 @@ export const mail: Translated = {
     files: "Tare da shi: {{files}}",
   },
   letter: {
-    answer: "Amsar {{name}} daga Novogent ce. Duk tattaunawar: {{url}}",
-    confirmSubject: "Ku tabbatar da adireshin imel ɗinku don Novogent",
+    answer: "Amsar {{name}} daga Helpovi ce. Duk tattaunawar: {{url}}",
+    confirmSubject: "Ku tabbatar da adireshin imel ɗinku don Helpovi",
     confirm:
-      "Sannu,\n\nidan kuka tabbatar da {{address}}, za ku iya tura imel zuwa ga {{name}} daga gare shi, ku sami amsar a nan.\n\nKu buɗe wannan link ɗin bayan kun shiga asusunku na Novogent. Yana aiki har kwana ɗaya:\n{{url}}\n\nIdan ba ku san batun wannan ba, kada ku yi komai.",
+      "Sannu,\n\nidan kuka tabbatar da {{address}}, za ku iya tura imel zuwa ga {{name}} daga gare shi, ku sami amsar a nan.\n\nKu buɗe wannan link ɗin bayan kun shiga asusunku na Helpovi. Yana aiki har kwana ɗaya:\n{{url}}\n\nIdan ba ku san batun wannan ba, kada ku yi komai.",
   },
 };

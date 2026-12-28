@@ -56,11 +56,11 @@ export const voice: Translated = {
   listenTo: "Vypočuť si Bota {{name}}",
   problems: {
     micDenied:
-      "Novogent nemôže používať mikrofón. Povoľte ho pre túto stránku v nastaveniach prehliadača a skúste to znova.",
+      "Helpovi nemôže používať mikrofón. Povoľte ho pre túto stránku v nastaveniach prehliadača a skúste to znova.",
     micMissing: "Nenašiel sa žiadny mikrofón. Pripojte ho a skúste to znova.",
     micBusy: "Mikrofón používa iná aplikácia. Zavrite ju a skúste to znova.",
     micInsecure:
-      "Prehliadače sprístupňujú mikrofón iba zabezpečeným stránkam. Otvorte Novogent cez https a skúste to znova.",
+      "Prehliadače sprístupňujú mikrofón iba zabezpečeným stránkam. Otvorte Helpovi cez https a skúste to znova.",
     micFailed: "Nepodarilo sa zapnúť mikrofón. Skúste to znova.",
     notSetUp: "Diktovanie ešte nie je nastavené. Písať môžete ďalej.",
     nothingHeard: "Nič nebolo počuť. Skúste to znova, trochu bližšie k mikrofónu.",
@@ -138,9 +138,9 @@ export const voice: Translated = {
     useKey: "Použiť tento kľúč",
     useKeyAll: "Použiť pre všetky Boty",
     checking: "Kontroluje sa…",
-    keyPrivacy: "Hermes uloží tento kľúč iba pre Bota {{name}}. Novogent ho už znova nezobrazí.",
+    keyPrivacy: "Hermes uloží tento kľúč iba pre Bota {{name}}. Helpovi ho už znova nezobrazí.",
     keyPrivacyAll:
-      "Hermes uloží tento kľúč pre všetky Boty na všetkých počítačoch. Novogent ho už znova nezobrazí.",
+      "Hermes uloží tento kľúč pre všetky Boty na všetkých počítačoch. Helpovi ho už znova nezobrazí.",
     keyRejected: "Tento kľúč nefunguje. Skontrolujte ho a vložte znova.",
     keyNeeded: "Najprv vložte kľúč pre tento hlas.",
     failed: "Nepodarilo sa zmeniť hlas. Skúste to znova.",
@@ -149,7 +149,7 @@ export const voice: Translated = {
     saved: "Hlas uložený · {{name}} · {{voice}}",
     savedAll: "Hlas uložený pre všetky Boty · {{voice}}",
     hello: "Dobrý deň, som {{name}}. Takto zniem.",
-    member: "Hlas vyberá ten, kto nainštaloval Novogent.",
+    member: "Hlas vyberá ten, kto nainštaloval Helpovi.",
     loadError:
       "Nastavenia hlasu sa nedajú načítať. Skontrolujte, či Hermes beží, a skúste to znova.",
   },

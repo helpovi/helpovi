@@ -1,6 +1,6 @@
-import { cellText } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { cellText } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import readXlsxFile from "read-excel-file/browser";
 import { useEffect, useMemo, useState } from "react";
 

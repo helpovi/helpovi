@@ -1,9 +1,9 @@
-import { hasAccount } from "@novogent/auth/access";
+import { hasAccount } from "@helpovi/auth/access";
 
 import { accessOf } from "../access/access";
 import { publicProcedure } from "../index";
 import { accessStatusSchema } from "../schemas/access";
-import { NOVOGENT_VERSION, OLDEST_APP } from "../version";
+import { HELPOVI_VERSION, OLDEST_APP } from "../version";
 
 export const accessRouter = {
   /**
@@ -24,7 +24,7 @@ export const accessRouter = {
         budget: access?.allows("budget") === true,
         invite: access?.allows("invite") === true,
       },
-      version: NOVOGENT_VERSION,
+      version: HELPOVI_VERSION,
       oldestApp: OLDEST_APP,
       ...(owner && context.dataFolder ? { dataFolder: context.dataFolder } : {}),
     };

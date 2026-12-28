@@ -12,7 +12,7 @@ export const ownDevice = (page: string, also = "") =>
     status: 403,
     message:
       "An owner does this on their own device, never a Bot, whoever asked. Ask them to open " +
-      `${page} in Novogent and do it there.${also && ` ${also}`}`,
+      `${page} in Helpovi and do it there.${also && ` ${also}`}`,
   });
 
 type Refuse = (input: unknown) => ReturnType<typeof ownDevice> | null;

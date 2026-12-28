@@ -1,5 +1,5 @@
-import type { SpeechLanguage } from "@novogent/api/schemas/appearance";
-import { voiceSocketOutSchema, type VoiceSocketIn } from "@novogent/api/schemas/voice";
+import type { SpeechLanguage } from "@helpovi/api/schemas/appearance";
+import { voiceSocketOutSchema, type VoiceSocketIn } from "@helpovi/api/schemas/voice";
 
 import type { VoicePlatform } from "./platform.ts";
 import type { LiveHearing } from "./use-call.ts";

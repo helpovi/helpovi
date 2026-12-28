@@ -5,7 +5,7 @@ import {
   vault,
   type HermesHub,
   type BotConnection as HermesBot,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 

@@ -1,9 +1,9 @@
-import type { ChatExportFormat } from "@novogent/api/schemas/chat";
-import { useChatExport, useChatName } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Switch } from "@novogent/ui/components/switch";
+import type { ChatExportFormat } from "@helpovi/api/schemas/chat";
+import { useChatExport, useChatName } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Switch } from "@helpovi/ui/components/switch";
 import { Download } from "lucide-react";
 import { useId, useState } from "react";
 

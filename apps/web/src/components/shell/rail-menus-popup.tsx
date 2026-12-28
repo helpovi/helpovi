@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useNavigate } from "@tanstack/react-router";
 import { ListTree } from "lucide-react";
 import { Fragment, type ComponentProps } from "react";
@@ -18,7 +18,7 @@ import {
 import { MENU_LIFTED, usePageDrag } from "./menu-drag";
 import { useRailEntry } from "./rail-entry";
 import { RAIL_COUNT, railCurrent, railSubCurrent } from "./rail-item";
-import { MORE_TITLES, moreColumns, type RailEntry } from "@novogent/core";
+import { MORE_TITLES, moreColumns, type RailEntry } from "@helpovi/core";
 import { keepFocusAfterMenu } from "./shell-context";
 
 // The rail's own row in a menu: a pill that leads with its icon.

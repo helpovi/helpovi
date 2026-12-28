@@ -1,51 +1,51 @@
-# Novogent with Docker Compose. From this folder:
+# Helpovi with Docker Compose. From this folder:
 #   docker compose up -d --build                    the company at http://localhost:5831
 #   docker compose --profile tunnel up -d --build   and a Cloudflare Tunnel in front of it
 # Settings come from a .env file beside this one; deploy/README.md lists them, with the steps to
 # back up, update, go back and restore. `docker compose down -v` deletes the volume and the company in it.
-name: novogent
+name: helpovi
 
 services:
-  novogent:
+  helpovi:
     build:
       context: ../..
       dockerfile: deploy/docker/Dockerfile
       args:
         HERMES_IMAGE: ${HERMES_IMAGE:-nousresearch/hermes-agent:v1.1.1-desktop}
-    image: novogent:local
+    image: helpovi:local
     restart: unless-stopped
     # The server ends its work and closes its database within 30 seconds; Hermes stops after it.
     stop_grace_period: 60s
     environment:
       # The address people open. Sign-in and passkeys work only at this address and localhost.
-      NOVOGENT_URL: ${NOVOGENT_URL:-http://localhost:5831}
-      # The first account's sign-up needs it; when empty, Novogent makes one in the volume
-      # (/opt/data/.novogent/owner-code).
-      NOVOGENT_OWNER_CODE: ${NOVOGENT_OWNER_CODE:-}
-      # Novogent refuses to start when its company's data is missing. `yes` starts a new, empty one.
-      NOVOGENT_START_NEW: ${NOVOGENT_START_NEW:-}
+      HELPOVI_URL: ${HELPOVI_URL:-http://localhost:5831}
+      # The first account's sign-up needs it; when empty, Helpovi makes one in the volume
+      # (/opt/data/.helpovi/owner-code).
+      HELPOVI_OWNER_CODE: ${HELPOVI_OWNER_CODE:-}
+      # Helpovi refuses to start when its company's data is missing. `yes` starts a new, empty one.
+      HELPOVI_START_NEW: ${HELPOVI_START_NEW:-}
       # Whose word about a visitor's address counts: Docker's own networks, where the tunnel and the
       # published port arrive from. Set it empty when people reach the port with no proxy before it.
-      TRUSTED_PROXIES: ${NOVOGENT_TRUSTED_PROXIES-172.16.0.0/12}
+      TRUSTED_PROXIES: ${HELPOVI_TRUSTED_PROXIES-172.16.0.0/12}
       # Files the Bots write belong to this host user (Hermes remaps its user at start).
       HERMES_UID: ${HERMES_UID:-10000}
       HERMES_GID: ${HERMES_GID:-10000}
     ports:
       # Loopback by default: a tunnel or a proxy on this machine reaches it, nothing else does.
-      - ${NOVOGENT_BIND:-127.0.0.1}:${NOVOGENT_PORT:-5831}:5831
+      - ${HELPOVI_BIND:-127.0.0.1}:${HELPOVI_PORT:-5831}:5831
     volumes:
-      - novogent-data:/opt/data
+      - helpovi-data:/opt/data
 
   tunnel:
     profiles: [tunnel]
     image: cloudflare/cloudflared:2026.12.0
     restart: unless-stopped
-    # In the Cloudflare dashboard, the tunnel's public hostname points at http://novogent:5831.
+    # In the Cloudflare dashboard, the tunnel's public hostname points at http://helpovi:5831.
     command: [tunnel, --no-autoupdate, run]
     environment:
       # The tunnel's token from the Cloudflare dashboard (Zero Trust > Networks > Tunnels).
       TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
-    depends_on: [novogent]
+    depends_on: [helpovi]
 
 volumes:
-  novogent-data:
+  helpovi-data:

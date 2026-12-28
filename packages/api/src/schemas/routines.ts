@@ -153,7 +153,7 @@ export const routineCheckSchema = z.object({
 export type RoutineCheck = z.input<typeof routineCheckSchema>;
 
 /**
- * The ready jobs that read a person's mail or calendar. Novogent's plugin keeps the runs of each to
+ * The ready jobs that read a person's mail or calendar. Helpovi's plugin keeps the runs of each to
  * reading and what its own job needs, whatever a mail says (`hermes-plugin/fence.py`). `look` is a
  * person's own, which only their yes sets up (`looks.start`).
  */
@@ -192,7 +192,7 @@ export const routineSchema = z.object({
   /** A run is in flight now. */
   running: z.boolean(),
   nextRunAt: z.number().nullable(),
-  /** The newest run; `outcome` is null for a state Novogent does not name. */
+  /** The newest run; `outcome` is null for a state Helpovi does not name. */
   lastRun: z
     .object({
       at: z.number(),
@@ -248,7 +248,7 @@ export const routineSchema = z.object({
   /**
    * What runs before the Bot on each run. Its output is handed to the Bot, and when its last line
    * is `{"wakeAgent": false}` the Bot is not woken. `managed` is false for a script set outside
-   * Novogent, which the page shows and can only remove. `changed`: the file, or one beside it, is not
+   * Helpovi, which the page shows and can only remove. `changed`: the file, or one beside it, is not
    * what an owner set any more, so it does not run until an owner sets the check again.
    */
   check: z
@@ -259,7 +259,7 @@ export const routineSchema = z.object({
       changed: z.boolean(),
     })
     .nullable(),
-  /** Why Novogent keeps it from running now, and until what; absent while nothing does. */
+  /** Why Helpovi keeps it from running now, and until what; absent while nothing does. */
   waits: routineWaitSchema.optional(),
   /** The page read before each run, whose Bot is woken only when it changed. */
   watch: z.string().nullable(),
@@ -282,7 +282,7 @@ export const routineSchema = z.object({
   startsFrom: z.string().nullable().default(null),
   createdAt: z.number().nullable(),
   /**
-   * The company review this routine runs while it keeps the name Novogent gave it, so a screen
+   * The company review this routine runs while it keeps the name Helpovi gave it, so a screen
    * words it in the person's language; null for every other routine and for a renamed review.
    */
   review: z.enum(["weekly_review", "nightly_review", "morning_brief"]).nullable(),
@@ -388,7 +388,7 @@ export type RecentRunsInput = z.input<typeof recentRunsInputSchema>;
 export const presetFieldSchema = z.object({
   name: z.string(),
   kind: z.enum(["text", "choice"]),
-  /** Hermes's own words, shown only for a field Novogent has no words of its own for. */
+  /** Hermes's own words, shown only for a field Helpovi has no words of its own for. */
   label: z.string(),
   help: z.string(),
   default: z.string(),

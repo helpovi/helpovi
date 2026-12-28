@@ -1,4 +1,4 @@
-import type { AskedMessage } from "@novogent/api/schemas/chat-finds";
+import type { AskedMessage } from "@helpovi/api/schemas/chat-finds";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef } from "react";
 

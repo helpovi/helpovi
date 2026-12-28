@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} non può partecipare alle chiamate da qui",
-    body: "Il suo computer, o la versione del componente aggiuntivo Google Meet che contiene, non è compatibile. Un aggiornamento di Novogent potrebbe risolverlo.",
+    body: "Il suo computer, o la versione del componente aggiuntivo Google Meet che contiene, non è compatibile. Un aggiornamento di Helpovi potrebbe risolverlo.",
   },
   away: "Il computer di {{name}} al momento non risponde, quindi non può partecipare a una chiamata.",
   noRight:

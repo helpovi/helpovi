@@ -23,7 +23,7 @@ afterEach(() => {
 
 /** A repository whose `tsx` is a stub that prints its arguments and exits with `code`. */
 const fixture = ({ validator = true, code = 0 } = {}) => {
-  const root = mkdtempSync(join(tmpdir(), "novogent-validate-scoped-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-validate-scoped-"));
   scratch.push(root);
   const tsx = join(root, "node_modules/.bin/tsx");
   mkdirSync(dirname(tsx), { recursive: true });

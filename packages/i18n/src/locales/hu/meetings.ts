@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} itt nem tud hívásokhoz csatlakozni",
-    body: "A számítógépe vagy a rajta lévő Google Meet-bővítmény verziója nem megfelelő. Egy Novogent-frissítés visszahozhatja.",
+    body: "A számítógépe vagy a rajta lévő Google Meet-bővítmény verziója nem megfelelő. Egy Helpovi-frissítés visszahozhatja.",
   },
   away: "{{name}} számítógépe most nem válaszol, ezért nem tud hívásba lépni.",
   noRight:

@@ -1,4 +1,4 @@
-import { planSummary, type PlanMeter } from "@novogent/core";
+import { planSummary, type PlanMeter } from "@helpovi/core";
 import {
   type AccountLimits,
   meterKey,
@@ -7,10 +7,10 @@ import {
   useMeterNote,
   useMeterOwner,
   useResetText,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { useHomeChoice } from "@/components/roster/home-choice";

@@ -1,4 +1,4 @@
-import { skillFacts } from "@novogent/hermes";
+import { skillFacts } from "@helpovi/hermes";
 
 import type {
   CompanySummary,

@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { ReportSummary, ReportView, ScorecardLine } from "@novogent/api/schemas/reports";
-import { openingLine } from "@novogent/core";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { ReportSummary, ReportView, ScorecardLine } from "@helpovi/api/schemas/reports";
+import { openingLine } from "@helpovi/core";
 import {
   type ScorecardWeek,
   TREND_BOX,
@@ -16,17 +16,17 @@ import {
   useScoreLine,
   useTrendLabel,
   useWeekScorecard,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Card } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Select } from "@novogent/ui-native/components/select";
-import { EmptyState, ListSkeleton, Loaded, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Select } from "@helpovi/ui-native/components/select";
+import { EmptyState, ListSkeleton, Loaded, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ArrowDown, ArrowUp, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react-native";
 import { useState } from "react";
 import { I18nManager, View } from "react-native";

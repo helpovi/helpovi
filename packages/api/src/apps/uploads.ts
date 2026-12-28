@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { appUpload } from "@novogent/db/schema/apps";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { appUpload } from "@helpovi/db/schema/apps";
 import { and, asc, eq, gt, isNull, lt, sql } from "drizzle-orm";
 
 import { APP_UPLOAD_LIMITS, type AppUpload } from "../schemas/apps";

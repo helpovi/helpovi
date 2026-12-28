@@ -56,7 +56,7 @@ export const palette = {
       memory: "remember honcho recall forget",
       server: "hermes health storage disk update",
       deleted: "trash bin undo bring back restore",
-      about: "novogent version license what’s new",
+      about: "helpovi version license what’s new",
     },
     home: "home start roster chats",
     settings: "preferences options appearance",

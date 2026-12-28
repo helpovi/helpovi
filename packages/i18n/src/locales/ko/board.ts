@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "여기에 놓기",
   cardMenu: "“{{title}}” 옵션",
   loadError: "보드를 읽지 못했어요.",
-  unreachable: "지금은 보드에 연결할 수 없어요. Novogent가 계속 시도하고 있어요.",
+  unreachable: "지금은 보드에 연결할 수 없어요. Helpovi가 계속 시도하고 있어요.",
   offline: "일부 보드를 사용할 수 없어요. 목록에 빠진 작업이 있을 수 있어요.",
   tasksUnavailable: "작업을 불러올 수 없음",
   unknownBot: "알 수 없는 봇",

@@ -106,7 +106,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Kulcsok",
-    note: "Itt vannak azok a kulcsok, amelyeket a kapcsolatok és a szolgáltatások adtak {{name}} részére, és azok is, amelyeket te adsz hozzá a parancsaihoz. A Novogent soha nem mutatja meg egy kulcs értékét.",
+    note: "Itt vannak azok a kulcsok, amelyeket a kapcsolatok és a szolgáltatások adtak {{name}} részére, és azok is, amelyeket te adsz hozzá a parancsaihoz. A Helpovi soha nem mutatja meg egy kulcs értékét.",
     empty:
       "Még nincs kulcs. Ha {{name}} olyan kapcsolatot ad hozzá, amelyhez kulcs kell, az itt jelenik meg. Szkripthez vagy parancshoz te is hozzáadhatsz egyet.",
     add: "Kulcs hozzáadása",
@@ -150,6 +150,6 @@ export const passwords: Translated = {
     unlocking: "Feloldás…",
     lock: "Zárolás",
     masterPassword: "{{source}}-mesterjelszó",
-    masterNote: "Egyszer kell a feloldáshoz, a Novogent nem őrzi meg.",
+    masterNote: "Egyszer kell a feloldáshoz, a Helpovi nem őrzi meg.",
   },
 };

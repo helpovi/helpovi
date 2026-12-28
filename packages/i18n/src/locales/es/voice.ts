@@ -55,11 +55,11 @@ export const voice: Translated = {
   listenTo: "Escuchar a {{name}}",
   problems: {
     micDenied:
-      "Novogent no puede usar el micrófono. Permítelo para este sitio en los ajustes del navegador e inténtalo de nuevo.",
+      "Helpovi no puede usar el micrófono. Permítelo para este sitio en los ajustes del navegador e inténtalo de nuevo.",
     micMissing: "No se encontró ningún micrófono. Conecta uno e inténtalo de nuevo.",
     micBusy: "Otra app está usando el micrófono. Ciérrala e inténtalo de nuevo.",
     micInsecure:
-      "Los navegadores solo dan acceso al micrófono a páginas seguras. Abre Novogent con https e inténtalo de nuevo.",
+      "Los navegadores solo dan acceso al micrófono a páginas seguras. Abre Helpovi con https e inténtalo de nuevo.",
     micFailed: "No se pudo activar el micrófono. Inténtalo de nuevo.",
     notSetUp: "El dictado por voz aún no está configurado. Mientras tanto puedes escribir.",
     nothingHeard: "No se oyó nada. Acércate un poco al micrófono e inténtalo de nuevo.",
@@ -138,9 +138,9 @@ export const voice: Translated = {
     useKey: "Usar esta clave",
     useKeyAll: "Usar en todos los Bots",
     checking: "Revisando…",
-    keyPrivacy: "Hermes guarda esta clave solo para {{name}}. Novogent no la mostrará de nuevo.",
+    keyPrivacy: "Hermes guarda esta clave solo para {{name}}. Helpovi no la mostrará de nuevo.",
     keyPrivacyAll:
-      "Hermes guarda esta clave para todos los Bots en todas las computadoras. Novogent no la mostrará de nuevo.",
+      "Hermes guarda esta clave para todos los Bots en todas las computadoras. Helpovi no la mostrará de nuevo.",
     keyRejected: "Esa clave no funcionó. Revísala y pégala de nuevo.",
     keyNeeded: "Primero pega una clave para esta voz.",
     failed: "No se pudo cambiar la voz. Inténtalo de nuevo.",
@@ -150,7 +150,7 @@ export const voice: Translated = {
     saved: "Voz guardada para {{name}} · {{voice}}",
     savedAll: "Voz guardada para todos los Bots · {{voice}}",
     hello: "Hola, soy {{name}}. Así suena mi voz.",
-    member: "La voz la elige la persona que instaló Novogent.",
+    member: "La voz la elige la persona que instaló Helpovi.",
     loadError:
       "No se pueden leer los ajustes de voz. Revisa que Hermes esté en marcha e inténtalo de nuevo.",
   },

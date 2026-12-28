@@ -52,14 +52,14 @@ import {
 } from "./schemas";
 import { backupFiles, readBackupSettings } from "./settings";
 
-// A whole restore, for `novogent restore` and for Settings, Backups alike. It stops the server, so
+// A whole restore, for `helpovi restore` and for Settings, Backups alike. It stops the server, so
 // the app runs it in a process of its own (`startRestore`) and reads how it goes from the record
 // that process writes, before and after the server's restart.
 
 /**
  * How a restore can run. `here`: it stops the server and has its service start it again.
  * `noService`: a person starts the server, so only the command restores. `restart`: no installer
- * made this Novogent (an image), so the restore ends the server and its next start carries it out
+ * made this Helpovi (an image), so the restore ends the server and its next start carries it out
  * (`next-start.ts`).
  */
 export function restoreWay(home: string): "here" | "noService" | "restart" | "notInstalled" {
@@ -151,7 +151,7 @@ export interface RestoreReport {
   memoryFailed?: (problem: HonchoProblem) => void;
 }
 
-/** A backup to restore: one of the app's sources, or a file by its path for the `novogent` command. */
+/** A backup to restore: one of the app's sources, or a file by its path for the `helpovi` command. */
 export type RestoreFrom = RestoreSource | { place: "file"; file: string };
 
 class Stopped extends Error {
@@ -215,9 +215,9 @@ function endServerFor(
 
 /**
  * Puts a backup in place of the installation's data: opens it with the recovery key, backs this
- * installation up first with the same key (the undo), stops Novogent and its Bots, restores, and
+ * installation up first with the same key (the undo), stops Helpovi and its Bots, restores, and
  * starts them again. A wrong key or a file that is no backup ends it before anything stops, and
- * whatever stops it later, Novogent is started again. Every step goes into the installation's
+ * whatever stops it later, Helpovi is started again. Every step goes into the installation's
  * record of the restore, which the app follows. Null when all is ready and the server's next start
  * carries the restore out (`restoreWay` "restart").
  */
@@ -377,14 +377,14 @@ export async function runRestore(
   }
 }
 
-/** What `novogent restore --stdin` reads: the backup to restore and its recovery key. */
+/** What `helpovi restore --stdin` reads: the backup to restore and its recovery key. */
 export const restoreRequestSchema = z.object({
   source: restoreSourceSchema,
   key: z.string().min(1),
 });
 export type RestoreRequest = z.infer<typeof restoreRequestSchema>;
 
-/** `novogent restore --stdin`: the restore the app asked for, told only through its record. */
+/** `helpovi restore --stdin`: the restore the app asked for, told only through its record. */
 export async function restoreAsked(home: string, text: string): Promise<RestoreEnd | null> {
   let request: RestoreRequest;
   try {
@@ -397,7 +397,7 @@ export async function restoreAsked(home: string, text: string): Promise<RestoreE
 }
 
 /**
- * Starts a restore in a process of its own, as `novogent restore --stdin` runs apart from the
+ * Starts a restore in a process of its own, as `helpovi restore --stdin` runs apart from the
  * server it stops, and marks it running in the installation's record before returning, so a second
  * call finds it. The recovery key goes to that process through its input alone: never a command
  * line, an environment or a file. False when the process could not be started.
@@ -406,7 +406,7 @@ export function startRestore(home: string, request: RestoreRequest): boolean {
   const layout = layoutOf(home);
   const child = spawn(
     process.execPath,
-    [join(packageOf(layout), "bin", "novogent.mjs"), "restore", "--stdin", "--home", layout.home],
+    [join(packageOf(layout), "bin", "helpovi.mjs"), "restore", "--stdin", "--home", layout.home],
     { detached: true, stdio: ["pipe", "ignore", "ignore"], windowsHide: true },
   );
   // A process that fails after it started leaves a record whose process is gone: a lost restore.

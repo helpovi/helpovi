@@ -1,4 +1,4 @@
-import { Spinner } from "@novogent/ui/components/spinner";
+import { Spinner } from "@helpovi/ui/components/spinner";
 
 export default function Loader() {
   return (

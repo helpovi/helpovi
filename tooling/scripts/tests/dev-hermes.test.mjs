@@ -7,15 +7,15 @@ import { test } from "node:test";
 import { developmentPaths, inspectDevelopmentHome } from "../src/dev-hermes.mjs";
 
 const config = `model:
-  provider: novogent-fake
-  default: novogent-fake-1
+  provider: helpovi-fake
+  default: helpovi-fake-1
 providers:
-  novogent-fake:
+  helpovi-fake:
     api: http://127.0.0.1:5734/v1
 `;
 
 function fixture(t) {
-  const temp = realpathSync(mkdtempSync(join(tmpdir(), "novogent-homes-")));
+  const temp = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-homes-")));
   const root = join(temp, "repo");
   t.after(() => rmSync(temp, { recursive: true, force: true }));
   const variable = process.platform === "win32" ? "LOCALAPPDATA" : "XDG_DATA_HOME";
@@ -37,7 +37,7 @@ function fixture(t) {
       mkdirSync(dir, { recursive: true });
       writeFileSync(join(dir, "config.yaml"), config);
     }
-    const link = join(home, "plugins/novogent");
+    const link = join(home, "plugins/helpovi");
     mkdirSync(dirname(link), { recursive: true });
     symlinkSync(join(root, "hermes-plugin"), link, "junction");
   }
@@ -69,11 +69,11 @@ test("a companion cannot enable a profile plugin outside the development checkou
   const { second, check } = fixture(t);
   const plugins = join(second.home, "profiles/ada/plugins");
   mkdirSync(plugins);
-  const link = join(plugins, "novogent");
+  const link = join(plugins, "helpovi");
   symlinkSync(second.outside, link, "junction");
   assert.throws(check, /Untrusted development profile plugin/);
   rmSync(link);
-  symlinkSync(join(second.home, "plugins/novogent"), link, "junction");
+  symlinkSync(join(second.home, "plugins/helpovi"), link, "junction");
   assert.equal(check().port, 5734);
 });
 

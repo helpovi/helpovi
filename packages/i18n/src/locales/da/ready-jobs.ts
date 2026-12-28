@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Kræver en Google-kalender",
     signInMail: "Gmail-kontoen skal logges ind igen",
     signInCalendar: "Google-kalenderen skal logges ind igen",
-    askOwner: "Bed en ejer af denne Novogent om at forbinde den.",
+    askOwner: "Bed en ejer af denne Helpovi om at forbinde den.",
     unread: "Kunne ikke tjekke kontiene",
     done: "Allerede sat op med {{bots}}",
   },
@@ -95,7 +95,7 @@ export const readyJobs: Translated = {
       "Skal denne Bot en gang imellem se dine forbundne konti igennem og sige, hvad der venter på dig?",
     does: "Den læser de forbundne mails og kalender og laver højst ét kort hver gang, kun til dig.",
     never:
-      "Novogent afviser alt andet under et kig: den sender intet, ændrer intet og åbner ingen hjemmeside. Den kan efterlade en kladde i din postkasse.",
+      "Helpovi afviser alt andet under et kig: den sender intet, ændrer intet og åbner ingen hjemmeside. Den kan efterlade en kladde i din postkasse.",
     cost: "Hvert kig bruger lidt af din AI-konto, hver dag.",
     often: "Hvor tit om dagen?",
     times_one: "Én gang",
@@ -140,9 +140,9 @@ export const readyJobs: Translated = {
     loadError: "Siden kan ikke hentes lige nu. Prøv igen.",
     learn: {
       title: "Lær af mails, du har sendt",
-      text: "Novogent læser {{count}} samtaler, du har svaret i, stopper og viser dig, hvad den har lært. Du beholder, ændrer eller sletter hver del. Ingen Bot bruger noget, du ikke har beholdt.",
+      text: "Helpovi læser {{count}} samtaler, du har svaret i, stopper og viser dig, hvad den har lært. Du beholder, ændrer eller sletter hver del. Ingen Bot bruger noget, du ikke har beholdt.",
       privacy:
-        "AI-tjenesten, som {{bot}} bruger, læser disse mails. Novogent skjuler først adresser, lange numre og de navne, den genkender, og gemmer ingen mails.",
+        "AI-tjenesten, som {{bot}} bruger, læser disse mails. Helpovi skjuler først adresser, lange numre og de navne, den genkender, og gemmer ingen mails.",
       mailbox: "Postkasse",
       by: "Hvilke samtaler?",
       byLabel: "En etiket",
@@ -163,7 +163,7 @@ export const readyJobs: Translated = {
       ask: "Ingen af dine Bots har en postkasse endnu. Bed en ejer af arbejdsområdet om at forbinde en.",
       open: "Åbn forbindelser",
       notOwn:
-        "Novogent kan ikke se, at {{mailbox}} er din, og kun den, der har logget ind på en postkasse, må lade den blive læst. Er den din, så fjern den under Forbindelser, og log selv ind igen.",
+        "Helpovi kan ikke se, at {{mailbox}} er din, og kun den, der har logget ind på en postkasse, må lade den blive læst. Er den din, så fjern den under Forbindelser, og log selv ind igen.",
       notOwnAsk:
         "En anden har logget ind på den postkasse, dine Bots bruger, og kun den person må lade den blive læst. Postkasser forbindes af ejerne af arbejdsområdet.",
       nameless:
@@ -204,15 +204,15 @@ export const readyJobs: Translated = {
     forgotten: "Alt, der er lært af dine mails, er slettet.",
     offer: {
       title: "Skal den lære, hvordan du svarer?",
-      text: "Novogent kan læse 30 samtaler, du har svaret i, så kladderne lyder som dig. Du vælger hvilke og tjekker, hvad den har lært. AI-tjenesten hos Botten læser de mails.",
+      text: "Helpovi kan læse 30 samtaler, du har svaret i, så kladderne lyder som dig. Du vælger hvilke og tjekker, hvad den har lært. AI-tjenesten hos Botten læser de mails.",
       open: "Se, hvordan det virker",
       notNow: "Ikke nu",
     },
     trouble: {
       signIn: "Login til postkassen er udløbet. Log ind igen under Bottens forbindelser.",
-      unreadable: "Mailtjenesten gav intet svar, Novogent kunne læse. Prøv igen.",
+      unreadable: "Mailtjenesten gav intet svar, Helpovi kunne læse. Prøv igen.",
       account:
-        "En anden postkasse end den, du valgte, svarede, så Novogent stoppede og gemte intet.",
+        "En anden postkasse end den, du valgte, svarede, så Helpovi stoppede og gemte intet.",
       signedOut: "Bottens AI-konto er ikke logget ind. Log ind igen under Indstillinger, Modeller.",
       model: "AI-tjenesten hos Botten gav intet brugbart svar. Prøv igen.",
       interrupted: "Læsningen blev afbrudt. Prøv igen.",

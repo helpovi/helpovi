@@ -135,7 +135,7 @@ export const shell = {
       },
       hermesSays: "Hermes said: {{reason}}",
       hermesNext:
-        "See whether an update of Novogent is out or repair the connection to Hermes, then check again.",
+        "See whether an update of Helpovi is out or repair the connection to Hermes, then check again.",
       endsOn: "It ends on {{date}}. After that, the Bots can’t work with this account.",
       checkAgain: "Check again",
       check: {
@@ -242,7 +242,7 @@ export const shell = {
     apps: "Apps",
     account: "Account and workspace",
     lost: "Connection lost",
-    lostHint: "Novogent’s server does not answer. This page connects again by itself.",
+    lostHint: "Helpovi’s server does not answer. This page connects again by itself.",
     offline: "You’re offline",
     offlineHint: "This device has no connection. The page goes on once it is back.",
     fold: "Collapse the menu",

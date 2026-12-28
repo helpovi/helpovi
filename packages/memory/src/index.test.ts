@@ -13,7 +13,7 @@ test("a group's Honcho name reads back as the same group", () => {
   assert.deepEqual(refOfPeer(peer), ref);
 });
 
-test("a peer that is not one of Novogent's memories reads back as none, never as the company", () => {
+test("a peer that is not one of Helpovi's memories reads back as none, never as the company", () => {
   assert.equal(refOfPeer("guest-1a2b3c4d"), null);
   assert.equal(refOfPeer("bot-Not_A_Profile"), null);
   assert.equal(parseMemoryKey("bot:../etc"), null);
@@ -22,7 +22,7 @@ test("a peer that is not one of Novogent's memories reads back as none, never as
   assert.equal(refOfPeer("bot-ada"), null);
 });
 
-test("a turn's author writes as the person or Bot Novogent named, anyone else as a guest", () => {
+test("a turn's author writes as the person or Bot Helpovi named, anyone else as a guest", () => {
   assert.equal(authorPeer({ id: "person:u1" }), "person-u1");
   const bot = `b~${"a".repeat(32)}`;
   const peer = authorPeer({ id: `bot:${bot}`, is_bot: true });

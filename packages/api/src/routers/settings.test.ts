@@ -2,15 +2,15 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createAuth, type Session } from "@novogent/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { createAuth, type Session } from "@helpovi/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import { call, ORPCError } from "@orpc/server";
 
 import type { Context } from "../context";
 import { DEFAULT_APPEARANCE } from "../schemas/appearance";
 import { LOOSE_PLACE } from "../schemas/section-id";
 import { appRouter } from "./index";
-import { NOVOGENT_VERSION } from "../version";
+import { HELPOVI_VERSION } from "../version";
 
 // What is kept per person: "What's new" (a first read has no version, a marked version holds on
 // every device) and the appearance; a caller without a session or a malformed value is refused.
@@ -72,16 +72,16 @@ const refused = (code: string) => (error: unknown) =>
 test("a person's read release notes are kept per person, and bad callers are refused", async () => {
   const signedIn = { context: context(await owner()) };
   assert.deepEqual(await call(appRouter.settings.whatsNew, undefined, signedIn), {
-    current: NOVOGENT_VERSION,
+    current: HELPOVI_VERSION,
     seen: null,
   });
   await call(appRouter.settings.markWhatsNew, { version: "0.0.0" }, signedIn);
   const marked = await call(
     appRouter.settings.markWhatsNew,
-    { version: NOVOGENT_VERSION },
+    { version: HELPOVI_VERSION },
     signedIn,
   );
-  assert.deepEqual(marked, { current: NOVOGENT_VERSION, seen: NOVOGENT_VERSION });
+  assert.deepEqual(marked, { current: HELPOVI_VERSION, seen: HELPOVI_VERSION });
 
   await assert.rejects(
     call(appRouter.settings.markWhatsNew, { version: "latest" }, signedIn),

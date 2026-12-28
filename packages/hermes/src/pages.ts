@@ -11,7 +11,7 @@ const READ_TIMEOUT_MS = 90_000;
  * never counts as one without the words.
  */
 export async function pageHas(hub: HermesHub, url: string, text: string): Promise<boolean> {
-  const { found } = await hub.api.request("POST", "/api/plugins/novogent/pages/has", {
+  const { found } = await hub.api.request("POST", "/api/plugins/helpovi/pages/has", {
     body: { url, text },
     schema: z.object({ found: z.boolean().nullable() }),
     timeoutMs: READ_TIMEOUT_MS,

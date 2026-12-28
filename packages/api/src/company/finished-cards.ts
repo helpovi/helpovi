@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { entryMoment, recordChange, type Actor } from "@novogent/db/audit";
+import { entryMoment, recordChange, type Actor } from "@helpovi/db/audit";
 import { z } from "zod";
 
 import { foldText } from "../schemas/fold-text";

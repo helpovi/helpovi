@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { Loaded } from "@novogent/ui-native/components/states";
+import { useTranslation } from "@helpovi/i18n";
+import { Loaded } from "@helpovi/ui-native/components/states";
 
 import { BotChoicesList } from "@/components/notifications/bot-choices";
 import { CallBotsList } from "@/components/notifications/calls";

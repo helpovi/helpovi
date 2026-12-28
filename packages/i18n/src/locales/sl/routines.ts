@@ -81,7 +81,7 @@ export const routines: Translated = {
     unread: "Teče redkeje, ker je od {{date}} ni nihče prebral",
     unreadPaused: "Začasno ustavljena, ker je od {{date}} ni nihče prebral",
     unreadHelp:
-      "Ob običajnih časih znova teče, ko kdo odpre rezultat ali klepet z Botom, nato takoj enkrat za to, kar je bilo izpuščeno. Novogent hrani, da je nekdo prebral, nikoli, kdo.",
+      "Ob običajnih časih znova teče, ko kdo odpre rezultat ali klepet z Botom, nato takoj enkrat za to, kar je bilo izpuščeno. Helpovi hrani, da je nekdo prebral, nikoli, kdo.",
     asBefore: "Teci kot prej",
     skip: "Preskoči ta zagon",
     skipFor: "Preskoči ta zagon rutine {{routine}}",
@@ -364,7 +364,7 @@ export const routines: Translated = {
     watches: "Spremlja",
     watchesPage: "{{page}}. Zagon zbudi Bota samo, ko se je ta stran spremenila.",
     runsFirst: "Najprej se zažene",
-    runsFirstOutside: "{{file}} (nastavljeno zunaj Novogenta)",
+    runsFirstOutside: "{{file}} (nastavljeno zunaj Helpovija)",
     runsFirstChanged:
       "Ta datoteka ali katera ob njej se je po nastavitvi spremenila, zato se ne zaganja, dokler je lastnik znova ne shrani.",
     afterChanges: {

@@ -1,5 +1,5 @@
-import type { PlanItem } from "@novogent/api/schemas/chat";
-import { useTranslation } from "@novogent/i18n";
+import type { PlanItem } from "@helpovi/api/schemas/chat";
+import { useTranslation } from "@helpovi/i18n";
 import { Check, Circle, CircleDot, Minus } from "lucide-react";
 import { memo } from "react";
 

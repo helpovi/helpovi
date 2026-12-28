@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from registrations import registrations
 
 registrations()
-reactions = importlib.import_module("novogent_plugin.reactions")
+reactions = importlib.import_module("helpovi_plugin.reactions")
 
 THUMBS_UP = chr(0x1F44D)
 
@@ -59,7 +59,7 @@ class ReactWithEmojiTest(unittest.TestCase):
         os.environ["HERMES_PLATFORM"] = "discord"
         result = json.loads(reactions.react_with_emoji({"emoji": THUMBS_UP}))
         self.assertFalse(result["ok"])
-        self.assertIn("only in Novogent's chat", result["error"])
+        self.assertIn("only in Helpovi's chat", result["error"])
 
 
 if __name__ == "__main__":

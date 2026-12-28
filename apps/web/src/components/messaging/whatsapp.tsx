@@ -1,13 +1,8 @@
-import type { WhatsAppLink, WhatsAppMode } from "@novogent/api/schemas/messaging";
-import {
-  accountLabel,
-  phoneLabel,
-  whatsAppChatLink,
-  type ChannelSetupsState,
-} from "@novogent/core";
-import { useSlowCode } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { WhatsAppLink, WhatsAppMode } from "@helpovi/api/schemas/messaging";
+import { accountLabel, phoneLabel, whatsAppChatLink, type ChannelSetupsState } from "@helpovi/core";
+import { useSlowCode } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Check, Phone, UserRound } from "lucide-react";
 import { useState } from "react";
 

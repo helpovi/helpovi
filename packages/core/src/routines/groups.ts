@@ -1,4 +1,4 @@
-import type { Routine } from "@novogent/api/schemas/routines";
+import type { Routine } from "@helpovi/api/schemas/routines";
 
 import { addDays, dateFormat, dayKey } from "../reader-clock.ts";
 import { nextRun, spanDays } from "./calendar.ts";

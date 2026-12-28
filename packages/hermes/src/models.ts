@@ -154,7 +154,7 @@ export type ModelFigures = z.infer<typeof figuresSchema>["models"][number];
 /**
  * What Hermes's own model catalog says of these models of a service, without the ones it does not
  * know or that are on their way out. `model.options` prices the models of a few services only, and
- * none of a plan's, so Novogent's plugin reads the catalog.
+ * none of a plan's, so Helpovi's plugin reads the catalog.
  */
 export async function modelFigures(
   hub: Pick<HermesHub, "api">,
@@ -262,8 +262,8 @@ export async function setBotEffort(hub: HermesHub, profile: string, effort: Effo
 }
 
 // Pinned models are one list for the whole installation, kept on the main Bot's profile so every
-// device shows the same pins: ui_meta['novogent-pins'], each pin `provider::model`.
-const PINS_KEY = "novogent-pins";
+// device shows the same pins: ui_meta['helpovi-pins'], each pin `provider::model`.
+const PINS_KEY = "helpovi-pins";
 const pinsSchema = z.array(z.string().regex(/^[^:]+::.+$/));
 
 export async function modelPins(hub: HermesHub): Promise<string[]> {

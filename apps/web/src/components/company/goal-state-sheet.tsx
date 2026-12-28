@@ -1,9 +1,9 @@
-import type { GoalView } from "@novogent/api/schemas/goals";
-import { useMarkGoal } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Textarea } from "@novogent/ui/components/field";
-import { Segmented } from "@novogent/ui/components/segmented";
+import type { GoalView } from "@helpovi/api/schemas/goals";
+import { useMarkGoal } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Textarea } from "@helpovi/ui/components/field";
+import { Segmented } from "@helpovi/ui/components/segmented";
 import { useId, type FormEvent } from "react";
 
 import { Sheet } from "@/components/bot-page/sheet";

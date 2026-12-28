@@ -1,11 +1,11 @@
 # An authenticator app on a phone: turned on in Settings, asked for after the password, turned off.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
     clearKeychain: true
 - runFlow: parts/pair.yaml
-- openLink: novogent://settings/security
+- openLink: helpovi://settings/security
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -111,7 +111,7 @@ appId: com.novogent.bot
       id: "roster"
     timeout: 30000
 
-- openLink: novogent://settings/security
+- openLink: helpovi://settings/security
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -129,7 +129,7 @@ appId: com.novogent.bot
     notVisible:
       id: "authenticator-password"
     timeout: 20000
-- openLink: novogent://settings/security
+- openLink: helpovi://settings/security
 - tapOn:
     text: "Open|Aç"
     optional: true

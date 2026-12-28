@@ -1,4 +1,4 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 import {
   linkRefusalSchema,
   MAIL_MB,
@@ -7,8 +7,8 @@ import {
   MAILS_AN_HOUR,
   type KeptMail,
   type MailNotice,
-} from "@novogent/api/schemas/mail";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/mail";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";

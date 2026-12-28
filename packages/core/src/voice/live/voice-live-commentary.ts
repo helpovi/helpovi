@@ -1,4 +1,4 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
 /**
  * GPT-Live's spoken results (`session.commentary.append`), one reading at a time.
  *

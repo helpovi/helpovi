@@ -169,25 +169,24 @@ export const notifications: Translated = {
     title: "Pranešimai",
     toggle: "Pranešimai",
     about:
-      "„Novogent“ praneša, kai Botas baigia darbą, kai jam reikia jūsų arba kai rutina turi naujienų, net jei programėlė uždaryta.",
+      "„Helpovi“ praneša, kai Botas baigia darbą, kai jam reikia jūsų arba kai rutina turi naujienų, net jei programėlė uždaryta.",
     android:
       "Jei norite juos gauti iškart, „Android“ nustatymuose leiskite naršyklei naudoti akumuliatorių be apribojimų („Unrestricted“).",
     blocked:
-      "„Novogent“ pranešimai užblokuoti. Leiskite juos naršyklės nustatymuose šiai svetainei, tada įjunkite čia.",
+      "„Helpovi“ pranešimai užblokuoti. Leiskite juos naršyklės nustatymuose šiai svetainei, tada įjunkite čia.",
     insecure:
-      "Pranešimams reikia saugaus adreso. Jei norite juos įjungti, atidarykite „Novogent“ https adresu.",
+      "Pranešimams reikia saugaus adreso. Jei norite juos įjungti, atidarykite „Helpovi“ https adresu.",
     desktop:
       "Kol darbalaukio programa veikia, ji pati rodo pranešimus pagal tai, ką pasirinkote čia.",
-    unsupported: "Ši naršyklė negali gauti „Novogent“ pranešimų.",
-    homeScreenPhone:
-      "Jei norite juos gauti šiame „iPhone“, įtraukite „Novogent“ į pradžios ekraną.",
-    homeScreenPad: "Jei norite juos gauti šiame „iPad“, įtraukite „Novogent“ į pradžios ekraną.",
+    unsupported: "Ši naršyklė negali gauti „Helpovi“ pranešimų.",
+    homeScreenPhone: "Jei norite juos gauti šiame „iPhone“, įtraukite „Helpovi“ į pradžios ekraną.",
+    homeScreenPad: "Jei norite juos gauti šiame „iPad“, įtraukite „Helpovi“ į pradžios ekraną.",
     homeScreenSteps:
-      "Palieskite „Bendrinti“ (Share), tada „Įtraukti į pradžios ekraną“ (Add to Home Screen). Atidarykite „Novogent“ iš pradžios ekrano ir įjunkite pranešimus čia.",
+      "Palieskite „Bendrinti“ (Share), tada „Įtraukti į pradžios ekraną“ (Add to Home Screen). Atidarykite „Helpovi“ iš pradžios ekrano ir įjunkite pranešimus čia.",
     noPush:
       "Nepavyko užregistruoti šios naršyklės pranešimams. Jei tai privatus langas, bandykite įprastame.",
     unreachable:
-      "Pranešimų įjungti nepavyko, nes „Novogent“ nepasiekiamas. Patikrinkite ryšį ir bandykite dar kartą.",
+      "Pranešimų įjungti nepavyko, nes „Helpovi“ nepasiekiamas. Patikrinkite ryšį ir bandykite dar kartą.",
     loadError: "Nepavyko įkelti pranešimų nustatymų.",
     test: "Siųsti bandomąjį pranešimą",
     testNote: "Į šį įrenginį, kad pamatytumėte, ar pranešimai ateina.",
@@ -247,9 +246,9 @@ export const notifications: Translated = {
       title: "Skambučiai",
       toggle: "Botai gali man skambinti",
       off: "Joks Botas čia neskambins.",
-      on: "Skamba ten, kur atidarytas „Novogent“, bet niekada per tylos valandas.",
+      on: "Skamba ten, kur atidarytas „Helpovi“, bet niekada per tylos valandas.",
       onOwnQuiet:
-        "Skamba ten, kur atidarytas „Novogent“. Per tylos valandas skamba tik dėl svarbių dalykų.",
+        "Skamba ten, kur atidarytas „Helpovi“. Per tylos valandas skamba tik dėl svarbių dalykų.",
       asked: "Kai paprašau paskambinti",
       askedNote: "Pavyzdžiui, „paskambink, kai baigsi“.",
       notAskedBots: "Botai, kurie nebeskambina jūsų prašymu",

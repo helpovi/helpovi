@@ -8,13 +8,13 @@ export const actions: Translated = {
   openNote_other: "Zadnjih {{count}} dni",
   title: "Dejavnost Bota {{name}}",
   intro_one:
-    "Katera orodja uporablja {{name}} in kdaj, najnovejše najprej. Novogent shrani samo kratek povzetek in ga hrani {{count}} dan.",
+    "Katera orodja uporablja {{name}} in kdaj, najnovejše najprej. Helpovi shrani samo kratek povzetek in ga hrani {{count}} dan.",
   intro_two:
-    "Katera orodja uporablja {{name}} in kdaj, najnovejše najprej. Novogent shrani samo kratek povzetek in ga hrani {{count}} dneva.",
+    "Katera orodja uporablja {{name}} in kdaj, najnovejše najprej. Helpovi shrani samo kratek povzetek in ga hrani {{count}} dneva.",
   intro_few:
-    "Katera orodja uporablja {{name}} in kdaj, najnovejše najprej. Novogent shrani samo kratek povzetek in ga hrani {{count}} dni.",
+    "Katera orodja uporablja {{name}} in kdaj, najnovejše najprej. Helpovi shrani samo kratek povzetek in ga hrani {{count}} dni.",
   intro_other:
-    "Katera orodja uporablja {{name}} in kdaj, najnovejše najprej. Novogent shrani samo kratek povzetek in ga hrani {{count}} dni.",
+    "Katera orodja uporablja {{name}} in kdaj, najnovejše najprej. Helpovi shrani samo kratek povzetek in ga hrani {{count}} dni.",
   empty_one: "Bot {{name}} zadnji dan ni uporabil nobenega orodja.",
   empty_two: "Bot {{name}} zadnja {{count}} dneva ni uporabil nobenega orodja.",
   empty_few: "Bot {{name}} zadnje {{count}} dni ni uporabil nobenega orodja.",

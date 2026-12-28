@@ -198,7 +198,7 @@ test("a new routine is tried first: its message is shown and not sent, and it tu
   try {
     await openGallery(page);
     await sheet(page).locator('[data-preset="own"]').click();
-    // The fake model writes to ada with Novogent's tool; Hermes's own exists only in a Bot Chat.
+    // The fake model writes to ada with Helpovi's tool; Hermes's own exists only in a Bot Chat.
     await sheet(page).locator("textarea").first().fill(`[[scenario: ask ada|${words}]]`);
     await sheet(page).locator("[data-routine-try]").click();
     await expect(page).toHaveURL(new RegExp(`/bots/${fixtures.bora}/routines/[^/]+$`), {
@@ -521,7 +521,7 @@ test("a routine's page runs it now and shows what it found, then edits it and de
     expect((await forgetting).ok()).toBe(true);
     await expect(remembers).toHaveAttribute("aria-checked", "false");
     const scripts = join(devHermesHome, "profiles", "bora", "scripts");
-    const written = readdirSync(scripts).filter((name) => name.startsWith("novogent-check-"));
+    const written = readdirSync(scripts).filter((name) => name.startsWith("helpovi-check-"));
     expect(written, "bora's home holds the routine's script").toHaveLength(1);
     expect(
       execFileSync("bash", [join(scripts, written[0] ?? "")], { encoding: "utf8" }),
@@ -543,10 +543,10 @@ test("a routine's page runs it now and shows what it found, then edits it and de
       cookies,
     );
     expect(
-      readdirSync(scripts).filter((name) => name.startsWith("novogent-check-")),
+      readdirSync(scripts).filter((name) => name.startsWith("helpovi-check-")),
       "a removed check leaves no script behind",
     ).toEqual([]);
-    // Without a check the routine can wait for changes, by a script of Novogent's own.
+    // Without a check the routine can wait for changes, by a script of Helpovi's own.
     await openDetail(page);
     await page.locator("main details > summary").last().click();
     const after = selectNamed(page, "routine-after-changes");
@@ -556,7 +556,7 @@ test("a routine's page runs it now and shows what it found, then edits it and de
     expect((await waiting).ok()).toBe(true);
     await expect(after).toHaveAttribute("data-value", "changes");
     const loaders = () =>
-      readdirSync(scripts).filter((name) => /^novogent-changes-.*\.py$/.test(name));
+      readdirSync(scripts).filter((name) => /^helpovi-changes-.*\.py$/.test(name));
     expect(loaders()).toHaveLength(1);
     await rpc(
       stack,
@@ -584,7 +584,7 @@ test("a routine's page runs it now and shows what it found, then edits it and de
     });
     await expect(card(page, made.id)).toHaveCount(0, { timeout: 60_000 });
     expect(
-      readdirSync(scripts).filter((name) => name.startsWith("novogent-check-")),
+      readdirSync(scripts).filter((name) => name.startsWith("helpovi-check-")),
       "a deleted routine takes its check's script along",
     ).toEqual([]);
   } finally {
@@ -1048,7 +1048,7 @@ test("a routine set up in chat runs at its time, and its result shows in the Bot
   };
   try {
     await settleChat(page, fixtures.bora);
-    // The Bot sets it up with Novogent's own action and reviews each result in its chat.
+    // The Bot sets it up with Helpovi's own action and reviews each result in its chat.
     const composer = page.locator("#composer");
     await composer.fill(`Every quarter of an hour, please [[scenario: routine-soon ${name}]]`);
     await composer.press("Enter");

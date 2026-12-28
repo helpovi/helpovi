@@ -259,7 +259,7 @@ export const files: Translated = {
   documents: {
     title: "Word、PDF 和幻灯片",
     intro:
-      "设置后，Novogent 能在应用中显示幻灯片，把报告存为 Word 和 PDF，Bot 交付前也会检查自己的文档。",
+      "设置后，Helpovi 能在应用中显示幻灯片，把报告存为 Word 和 PDF，Bot 交付前也会检查自己的文档。",
     open: "设置",
     size: "需要向服务器下载约 {{size}}，并要求有 3 GB 可用空间。免费。",
     small: "需要向服务器下载几个小程序。免费。",
@@ -282,10 +282,10 @@ export const files: Translated = {
       try: "组件已装好，但试运行没有生成文档。",
     },
     byBot:
-      "幻灯片和 PDF 文件需要 LibreOffice，这是一个免费程序，Novogent 无法自行装到这台服务器上。{{main}} 可以帮忙处理。",
+      "幻灯片和 PDF 文件需要 LibreOffice，这是一个免费程序，Helpovi 无法自行装到这台服务器上。{{main}} 可以帮忙处理。",
     ask: "让 {{main}} 处理",
     draft:
-      "在这台服务器上安装 LibreOffice，让 Novogent 能显示幻灯片并保存 PDF 文件。它的程序名是 soffice。",
+      "在这台服务器上安装 LibreOffice，让 Helpovi 能显示幻灯片并保存 PDF 文件。它的程序名是 soffice。",
   },
   archive: {
     counting: "正在统计文件…",
@@ -305,7 +305,7 @@ export const files: Translated = {
       "too-large": "{{name}} 里超过 2000 个文件或 500 MB，因此没有解压。没有保留任何内容。",
       outside: "{{name}} 试图写到自己的文件夹之外，因此没有解压。",
       locked: "{{name}} 有密码保护。请在你的电脑上解压后上传文件。",
-      broken: "{{name}} 已损坏，或不是 Novogent 能读取的 zip 文件。没有保留任何内容。",
+      broken: "{{name}} 已损坏，或不是 Helpovi 能读取的 zip 文件。没有保留任何内容。",
       failed: "无法解压 {{name}}。没有保留任何内容。",
     },
   },
@@ -425,8 +425,8 @@ export const files: Translated = {
     back: "{{name}} 回到了这个版本：{{when}}",
     backUnnamed: "回到了这个版本：{{when}}",
     tooLarge: "太大无法保存，只列出名称",
-    onlyListed: "这个文件有 {{size}}，太大了，Novogent 不保存副本。",
-    note: "Novogent 保留最近 {{max}} 个版本 {{days}} 天，文件本身删除后也保留，备份中包含它们。只有这个聊天里的人可以打开。",
+    onlyListed: "这个文件有 {{size}}，太大了，Helpovi 不保存副本。",
+    note: "Helpovi 保留最近 {{max}} 个版本 {{days}} 天，文件本身删除后也保留，备份中包含它们。只有这个聊天里的人可以打开。",
     others: "另外还交付了",
     othersNote: "Bot 存到别处、名称几乎相同的文件。",
     use: "使用这个版本",
@@ -436,11 +436,11 @@ export const files: Translated = {
     forget: "删除版本",
     forgotten: "版本已删除。",
     forgetFailed: "版本删除失败。",
-    missing: "Novogent 已不再保存这个文件的版本，或你无法打开它所在的聊天。",
+    missing: "Helpovi 已不再保存这个文件的版本，或你无法打开它所在的聊天。",
     loadError: "无法读取这个文件的版本。",
     confirm: {
       title: "删除 {{name}} 的版本？",
-      text: "Novogent 保存的所有版本会被永久删除。文件本身仍在 Bot 保存的位置。此前的备份里仍有这些版本。",
+      text: "Helpovi 保存的所有版本会被永久删除。文件本身仍在 Bot 保存的位置。此前的备份里仍有这些版本。",
       cancel: "保留",
       confirm: "删除版本",
     },
@@ -452,7 +452,7 @@ export const files: Translated = {
     },
     space: {
       title: "文件版本的存储空间",
-      note: "Novogent 会保存 Bot 交付文件的版本。当前占用：{{used}}。空间满时先删最旧的。",
+      note: "Helpovi 会保存 Bot 交付文件的版本。当前占用：{{used}}。空间满时先删最旧的。",
       nothing: "无",
       failed: "无法更改存储空间。",
     },

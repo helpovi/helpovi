@@ -5,10 +5,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, afterEach, beforeEach, test } from "node:test";
 
-import { createAuth, type Session } from "@novogent/auth";
-import { createInvitation } from "@novogent/auth/invitations";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { createAuth, type Session } from "@helpovi/auth";
+import { createInvitation } from "@helpovi/auth/invitations";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -69,7 +69,7 @@ const loggedSchema = z.object({
   body: z.unknown(),
 });
 
-const dir = mkdtempSync(join(tmpdir(), "novogent-messaging-"));
+const dir = mkdtempSync(join(tmpdir(), "helpovi-messaging-"));
 const bin = join(dir, "hermes.mjs");
 writeFileSync(bin, FAKE_HERMES);
 chmodSync(bin, 0o755);
@@ -186,7 +186,7 @@ const until = async <T>(read: () => Promise<T>, done: (value: T) => boolean, ms 
   }
 };
 
-test("the overview says how each channel stands, in Novogent's words and without credentials", async () => {
+test("the overview says how each channel stands, in Helpovi's words and without credentials", async () => {
   const { owner, member } = await ownerAndMember();
   const { hub, bora } = await fakeHermes({
     "GET /api/messaging/platforms": {
@@ -757,7 +757,7 @@ test("an owner names who runs every command in an app, on a Telegram already lin
   assert.match(JSON.stringify(limits), /"telegram":\{"extra":\{"allow_admin_from":\["4242"\]/);
 });
 
-/** A Hermes that keeps the lists Novogent writes for Telegram, unlike the stand-in's fixed answers. */
+/** A Hermes that keeps the lists Helpovi writes for Telegram, unlike the stand-in's fixed answers. */
 async function withLists() {
   const { hub, bora } = await fakeHermes({});
   const lists: { now: unknown } = { now: {} };

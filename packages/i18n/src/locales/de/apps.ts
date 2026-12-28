@@ -86,9 +86,9 @@ export const apps: Translated = {
     preview: "Dein aufgenommenes Foto",
     limit: "Eine Aufnahme dauert höchstens 10 Minuten.",
     refused:
-      "Auf diesem Gerät fehlt Novogent die Berechtigung dafür. Erteile sie in den Einstellungen des Browsers oder des Geräts und versuch es noch einmal.",
-    missing: "Auf diesem Gerät gibt es nichts, womit Novogent das aufnehmen kann.",
-    insecure: "Das geht nur, wenn Novogent über eine https-Adresse geöffnet ist.",
+      "Auf diesem Gerät fehlt Helpovi die Berechtigung dafür. Erteile sie in den Einstellungen des Browsers oder des Geräts und versuch es noch einmal.",
+    missing: "Auf diesem Gerät gibt es nichts, womit Helpovi das aufnehmen kann.",
+    insecure: "Das geht nur, wenn Helpovi über eine https-Adresse geöffnet ist.",
     failed:
       "Der Start hat nicht geklappt. Vielleicht wird das Gerät gerade von einer anderen App verwendet.",
     retry: "Erneut versuchen",

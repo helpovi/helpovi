@@ -298,7 +298,7 @@ export const botAdminRouter = {
       );
     }),
 
-  /** The Bot as a file to keep or bring into another Novogent or Hermes; keys and sign-ins stay here. */
+  /** The Bot as a file to keep or bring into another Helpovi or Hermes; keys and sign-ins stay here. */
   export: superadminProcedure
     .input(botInput)
     .output(z.object({ file: z.file() }))

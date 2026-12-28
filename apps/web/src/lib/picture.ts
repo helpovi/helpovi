@@ -1,4 +1,4 @@
-import { isPicture, MARK_PICTURE, type PictureSize } from "@novogent/api/schemas/picture";
+import { isPicture, MARK_PICTURE, type PictureSize } from "@helpovi/api/schemas/picture";
 
 /** The chosen file is no picture this browser can draw, or none small enough came out of it. */
 export class PictureUnreadable extends Error {

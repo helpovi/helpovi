@@ -1,7 +1,7 @@
-import type { AskAnswer, AskFirstState, ChatEvent } from "@novogent/api/schemas/chat";
-import { failureFix, type TurnFailure } from "@novogent/api/schemas/turn-failure";
-import { useTranslation } from "@novogent/i18n";
-import type { BotFaceState } from "@novogent/tokens";
+import type { AskAnswer, AskFirstState, ChatEvent } from "@helpovi/api/schemas/chat";
+import { failureFix, type TurnFailure } from "@helpovi/api/schemas/turn-failure";
+import { useTranslation } from "@helpovi/i18n";
+import type { BotFaceState } from "@helpovi/tokens";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 

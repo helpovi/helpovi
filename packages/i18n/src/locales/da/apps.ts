@@ -85,9 +85,9 @@ export const apps: Translated = {
     preview: "Billedet, du tog",
     limit: "En optagelse kan højst vare 10 minutter.",
     refused:
-      "Enheden giver ikke Novogent adgang. Tillad det i indstillingerne for browseren eller enheden, og prøv igen.",
-    missing: "Enheden har ikke noget, Novogent kan bruge til det.",
-    insecure: "Det virker kun, når Novogent er åbnet på en https-adresse.",
+      "Enheden giver ikke Helpovi adgang. Tillad det i indstillingerne for browseren eller enheden, og prøv igen.",
+    missing: "Enheden har ikke noget, Helpovi kan bruge til det.",
+    insecure: "Det virker kun, når Helpovi er åbnet på en https-adresse.",
     failed: "Det kunne ikke startes. Måske er det i brug i en anden app.",
     retry: "Prøv igen",
   },

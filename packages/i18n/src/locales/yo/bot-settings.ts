@@ -45,7 +45,7 @@ export const botSettings: Translated = {
     streaming: "Fi èsì hàn bó ṣe ń kọ ọ́",
     streamingNote: "Ó máa bẹ̀rẹ̀ nígbà tí ìfọ̀rọ̀ránṣẹ́ bá tún bẹ̀rẹ̀. Áàpù díẹ̀ ló lè fi hàn.",
     interim: "Máa sọ ohun tó ń ṣe",
-    interimNote: "Àtẹ̀jíṣẹ́ kúkúrú nígbà tí Bot náà ń ṣiṣẹ́, kí ìdáhùn rẹ̀ tó dé. Ó kan Novogent náà.",
+    interimNote: "Àtẹ̀jíṣẹ́ kúkúrú nígbà tí Bot náà ń ṣiṣẹ́, kí ìdáhùn rẹ̀ tó dé. Ó kan Helpovi náà.",
     footer: "Fi ẹ̀kúnrẹ́rẹ́ sábẹ́ èsì",
     footerNote: "Ìlà kan tó ń sọ módẹ́lì àti bí àyè ọ̀rọ̀ rẹ̀ ṣe kún tó.",
   },
@@ -94,7 +94,7 @@ export const botSettings: Translated = {
     save: "Fi pamọ́",
     openPage: "Ṣí ojú ìwé yẹn",
     held: {
-      action: "Ààtò yìí ní àyè tirẹ̀ nínú Novogent, ibẹ̀ ni wàá ti yí i padà.",
+      action: "Ààtò yìí ní àyè tirẹ̀ nínú Helpovi, ibẹ̀ ni wàá ti yí i padà.",
       secret:
         "Ọ̀rọ̀ aṣínà tàbí kọ́kọ́rọ́ ló wà níbí, nítorí náà kì í hàn láé. Ojú ìwé Ọ̀rọ̀ aṣínà Bot náà ni wàá ti fi ọ̀rọ̀ aṣínà kún un.",
       shape: "Ààtò yìí ní iye mélòó kan nínú, nítorí náà kò ṣeé yí padà níbí.",
@@ -106,11 +106,11 @@ export const botSettings: Translated = {
       allowedCommands:
         "Àṣẹ tó bá wà níbí máa ń ṣiṣẹ́ láìbéèrè. Ìgbà tí o bá ń dáhùn ìbéèrè Bot náà ni o máa ń fi àṣẹ kún un.",
       container: "Èyí máa jẹ́ kí àṣẹ Bot náà lè jáde kúrò nínú sandbox tó ti ń ṣiṣẹ́.",
-      suggestions: "Novogent kì í fi àbá àtẹ̀jíṣẹ́ hàn, nítorí náà owó lásán ni ọ̀kọ̀ọ̀kan máa ná ọ.",
-      apiHost: "Novogent fúnra rẹ̀ ló ń lo apá Hermes yìí.",
+      suggestions: "Helpovi kì í fi àbá àtẹ̀jíṣẹ́ hàn, nítorí náà owó lásán ni ọ̀kọ̀ọ̀kan máa ná ọ.",
+      apiHost: "Helpovi fúnra rẹ̀ ló ń lo apá Hermes yìí.",
       remoteAccess:
         "Èyí máa ṣí ọ̀nà mìíràn wọ kọ̀ǹpútà náà. Ìwọlé láti òkèèrè nínú Ààtò ló ń pinnu ẹni tó lè wọlé.",
-      skillWords: "Novogent jẹ́ kí èyí gùn tó, kí Bot náà lè mọ ìgbà tó yẹ kó lo ìmọ̀ iṣẹ́ kọ̀ọ̀kan.",
+      skillWords: "Helpovi jẹ́ kí èyí gùn tó, kí Bot náà lè mọ ìgbà tó yẹ kó lo ìmọ̀ iṣẹ́ kọ̀ọ̀kan.",
     },
   },
 };

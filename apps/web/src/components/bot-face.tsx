@@ -1,4 +1,4 @@
-import type { BotAvatar } from "@novogent/api/schemas/bots";
+import type { BotAvatar } from "@helpovi/api/schemas/bots";
 import {
   AVATAR_BOX,
   defaultAvatar,
@@ -10,9 +10,9 @@ import {
   type AvatarExpression,
   type AvatarLook,
   type StillEyes,
-} from "@novogent/avatar";
-import type { AvatarElement } from "@novogent/avatar/element";
-import { botHue, type BotFaceState } from "@novogent/tokens";
+} from "@helpovi/avatar";
+import type { AvatarElement } from "@helpovi/avatar/element";
+import { botHue, type BotFaceState } from "@helpovi/tokens";
 import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 
 import { avatarEngine, paintedFace, paintFace, type PaintedFace } from "@/lib/avatar-engine";
@@ -86,7 +86,7 @@ export interface BotFaceProps {
 }
 
 /**
- * A Bot's face (.agents/skills/novogent/references/web-ui/design-bot-face.md): its look in its state,
+ * A Bot's face (.agents/skills/helpovi/references/web-ui/design-bot-face.md): its look in its state,
  * or the picture it wears, and nothing around it, so it looks the same on every screen. A face is
  * drawn still in the first paint, as one painted image when it wears a skin, and a live one takes
  * its place where there is something to see.

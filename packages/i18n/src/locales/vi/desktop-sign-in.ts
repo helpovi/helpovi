@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Đăng nhập vào ứng dụng",
     signInFirst: "Đăng nhập ở đây trước. Sau đó duyệt mã mà ứng dụng hiển thị.",
-    body: "Ứng dụng Novogent xin đăng nhập với tên {{name}}. Chỉ duyệt nếu ứng dụng của bạn đang hiện đúng mã này.",
+    body: "Ứng dụng Helpovi xin đăng nhập với tên {{name}}. Chỉ duyệt nếu ứng dụng của bạn đang hiện đúng mã này.",
     approve: "Cho phép",
     deny: "Từ chối",
     working: "Đang lưu…",

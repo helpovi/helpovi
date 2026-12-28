@@ -282,7 +282,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF och presentationer",
     intro:
-      "Då visar Novogent presentationer i appen och sparar rapporter som Word- och PDF-filer, och Botarna tittar på sina dokument innan de lämnar över dem.",
+      "Då visar Helpovi presentationer i appen och sparar rapporter som Word- och PDF-filer, och Botarna tittar på sina dokument innan de lämnar över dem.",
     open: "Ställ in",
     size: "Det laddar ner ungefär {{size}} till servern och kräver 3 GB ledigt utrymme där. Det kostar inget.",
     small: "Det laddar ner några små program till servern. Det kostar inget.",
@@ -305,10 +305,10 @@ export const files: Translated = {
       try: "Det finns på plats, men ett test gav inget dokument.",
     },
     byBot:
-      "Presentationer och PDF-filer kräver LibreOffice, ett gratisprogram som Novogent inte själv kan hämta till den här servern. {{main}} kan titta på det.",
+      "Presentationer och PDF-filer kräver LibreOffice, ett gratisprogram som Helpovi inte själv kan hämta till den här servern. {{main}} kan titta på det.",
     ask: "Fråga {{main}}",
     draft:
-      "Installera LibreOffice på den här servern, så att Novogent kan visa presentationer och spara PDF-filer. Programmet heter soffice.",
+      "Installera LibreOffice på den här servern, så att Helpovi kan visa presentationer och spara PDF-filer. Programmet heter soffice.",
   },
   archive: {
     counting: "Räknar filerna…",
@@ -333,7 +333,7 @@ export const files: Translated = {
         "{{name}} innehåller mer än 2 000 filer eller 500 MB och packades därför inte upp. Inget sparades.",
       outside: "{{name}} försöker skriva utanför sin egen mapp och packades därför inte upp.",
       locked: "{{name}} är låst med lösenord. Packa upp den på din dator och ladda upp filerna.",
-      broken: "{{name}} är skadad eller inte en zip-fil som Novogent kan läsa. Inget sparades.",
+      broken: "{{name}} är skadad eller inte en zip-fil som Helpovi kan läsa. Inget sparades.",
       failed: "Det gick inte att packa upp {{name}}. Inget sparades.",
     },
   },
@@ -457,8 +457,8 @@ export const files: Translated = {
     back: "{{name}} gick tillbaka till versionen från {{when}}",
     backUnnamed: "Gick tillbaka till versionen från {{when}}",
     tooLarge: "för stor att spara, så den listas bara",
-    onlyListed: "Filen är {{size}}, för stor för att Novogent ska spara en kopia.",
-    note: "Novogent sparar de senaste {{max}} versionerna i {{days}} dagar, även efter att själva filen har raderats, och säkerhetskopiorna tar med dem. Bara de som är med i chatten kan öppna dem.",
+    onlyListed: "Filen är {{size}}, för stor för att Helpovi ska spara en kopia.",
+    note: "Helpovi sparar de senaste {{max}} versionerna i {{days}} dagar, även efter att själva filen har raderats, och säkerhetskopiorna tar med dem. Bara de som är med i chatten kan öppna dem.",
     others: "Också överlämnade",
     othersNote: "Filer med nästan samma namn som Boten sparade på en annan plats.",
     use: "Använd den här versionen",
@@ -469,11 +469,11 @@ export const files: Translated = {
     forgotten: "Versionerna har raderats.",
     forgetFailed: "Det gick inte att radera versionerna.",
     missing:
-      "Novogent sparar inte längre några versioner av filen, eller så kan du inte öppna chatten.",
+      "Helpovi sparar inte längre några versioner av filen, eller så kan du inte öppna chatten.",
     loadError: "Det gick inte att läsa filens versioner.",
     confirm: {
       title: "Radera versionerna av {{name}}?",
-      text: "Alla versioner som Novogent har sparat raderas för gott. Själva filen ligger kvar där Boten sparade den. Säkerhetskopior som gjorts tidigare har kvar versionerna.",
+      text: "Alla versioner som Helpovi har sparat raderas för gott. Själva filen ligger kvar där Boten sparade den. Säkerhetskopior som gjorts tidigare har kvar versionerna.",
       cancel: "Behåll dem",
       confirm: "Radera versioner",
     },
@@ -487,7 +487,7 @@ export const files: Translated = {
     },
     space: {
       title: "Plats för filversioner",
-      note: "Novogent sparar versioner av filerna som Botarna lämnar över. Används nu: {{used}}. När det är fullt försvinner de äldsta först.",
+      note: "Helpovi sparar versioner av filerna som Botarna lämnar över. Används nu: {{used}}. När det är fullt försvinner de äldsta först.",
       nothing: "inget",
       failed: "Det gick inte att ändra utrymmet.",
     },

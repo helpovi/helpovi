@@ -280,7 +280,7 @@ test("a Telegram code shows with its steps and countdown, then expires, finishes
   });
   await capture("messaging-telegram-done", async (each) => {
     await mock(each, {
-      setups: { telegram: telegramSetup("done", { username: "ada_novogent_bot" }), whatsapp: null },
+      setups: { telegram: telegramSetup("done", { username: "ada_helpovi_bot" }), whatsapp: null },
     });
     await open(each, "?channel=telegram");
     await expect(each.locator("main [data-done]")).toBeVisible();
@@ -308,7 +308,7 @@ test("a set-up channel shows its status, Hermes's check, who is waiting and who 
           mode: "spare",
           account: { name: "Ada's phone", phone: "15550100100" },
         },
-        telegram: { ...off, state: "on", username: "ada_novogent_bot" },
+        telegram: { ...off, state: "on", username: "ada_helpovi_bot" },
       },
     ),
     setups: { telegram: null, whatsapp: null },
@@ -358,7 +358,7 @@ test("a set-up channel shows its status, Hermes's check, who is waiting and who 
   await capture("messaging-telegram-connected", async (each) => {
     await mock(each, connected);
     await open(each, "?channel=telegram");
-    await expect(each.locator('main a[href="https://t.me/ada_novogent_bot"]')).toBeVisible();
+    await expect(each.locator('main a[href="https://t.me/ada_helpovi_bot"]')).toBeVisible();
     await each.locator("main [data-turn-off]").click();
     await expect(each.locator("main [data-confirm]")).toBeVisible();
   });

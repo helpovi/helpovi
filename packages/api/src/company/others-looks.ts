@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import type { botAction } from "@novogent/db/schema/actions";
-import { everLook, personalLook } from "@novogent/db/schema/routine-help";
-import { workUsage } from "@novogent/db/schema/work-usage";
+import type { Database } from "@helpovi/db";
+import type { botAction } from "@helpovi/db/schema/actions";
+import { everLook, personalLook } from "@helpovi/db/schema/routine-help";
+import { workUsage } from "@helpovi/db/schema/work-usage";
 import { inArray } from "drizzle-orm";
 
 import type { Access } from "../access/access";

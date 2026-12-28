@@ -2,16 +2,16 @@ import {
   type Skill,
   type SkillDetail as SkillDocumentRead,
   skillUseSchema,
-} from "@novogent/api/schemas/abilities";
-import { writtenOut } from "@novogent/api/schemas/written-out";
-import { readableName, splitSkillDocument } from "@novogent/core";
-import { useRemoveSkill, useSkillPage } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Card, ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { EmptyState, ListSkeleton } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/api/schemas/abilities";
+import { writtenOut } from "@helpovi/api/schemas/written-out";
+import { readableName, splitSkillDocument } from "@helpovi/core";
+import { useRemoveSkill, useSkillPage } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Card, ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { EmptyState, ListSkeleton } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { useNavigation } from "expo-router";
 import { PenLine } from "lucide-react-native";

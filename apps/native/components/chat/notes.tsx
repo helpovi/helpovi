@@ -1,11 +1,11 @@
-import type { TurnFailure } from "@novogent/api/schemas/turn-failure";
-import { type Aside, type BudgetStopper, hasFormatting } from "@novogent/core";
-import { useAccessStatus, useApi, useFailedWords, useStopWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { TurnFailure } from "@helpovi/api/schemas/turn-failure";
+import { type Aside, type BudgetStopper, hasFormatting } from "@helpovi/core";
+import { useAccessStatus, useApi, useFailedWords, useStopWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   CircleAlert,
   Layers,

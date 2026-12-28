@@ -5,12 +5,12 @@ import {
   useAccessNow,
   useAccessStatus,
   useRemoteAccess,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { Spinner } from "@novogent/ui/components/spinner";
-import { Switch } from "@novogent/ui/components/switch";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { Switch } from "@helpovi/ui/components/switch";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, CircleAlert, Globe, TriangleAlert } from "lucide-react";
 
@@ -25,8 +25,8 @@ export const Route = createFileRoute("/_auth/settings/remote-access")({
 });
 
 /**
- * Remote access (plan 6.4, ADR-013): the owner sees how people reach this Novogent and switches it
- * to another way, as the installer's `novogent connect` does, without a terminal. The server sets
+ * Remote access (plan 6.4, ADR-013): the owner sees how people reach this Helpovi and switches it
+ * to another way, as the installer's `helpovi connect` does, without a terminal. The server sets
  * the way up step by step, saves it and restarts with it.
  */
 function RemoteAccessScreen() {

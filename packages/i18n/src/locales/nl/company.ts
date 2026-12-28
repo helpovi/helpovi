@@ -254,7 +254,7 @@ export const company: Translated = {
       "De beslissingen laden lukt nu niet. Controleer of de server draait en probeer het opnieuw.",
     search: "Beslissingen zoeken",
     searchHint: "Bots zoeken hier naar vergelijkbare gevallen voordat ze iets aan je voorleggen.",
-    forOwner: "Alleen een eigenaar van deze Novogent kan hierop antwoorden.",
+    forOwner: "Alleen een eigenaar van deze Helpovi kan hierop antwoorden.",
     waiting: "Wacht op jou",
     waitingEmpty:
       "Er wacht niets op je. Als een Bot je beslissing nodig heeft, zie je die hier en krijg je een melding.",
@@ -532,7 +532,7 @@ export const company: Translated = {
     introShort: "Elke Bot werkt volgens deze regels.",
     loadError:
       "Het beleid laden lukt nu niet. Controleer of de server draait en probeer het opnieuw.",
-    neverChanged: "De standaardinstellingen van Novogent. Niemand heeft ze nog gewijzigd.",
+    neverChanged: "De standaardinstellingen van Helpovi. Niemand heeft ze nog gewijzigd.",
     changedBy: "Gewijzigd door {{name}}, {{when}}",
     changedBySomeone: "Gewijzigd: {{when}}",
     changes: "Alle wijzigingen bekijken",
@@ -563,8 +563,8 @@ export const company: Translated = {
       personDetail:
         "Alles hieronder dat altijd naar een persoon gaat. De Bot maakt eerst de rest van het werk af. Daarna krijg je de opties, een advies, wat wachten kost en wat de Bot doet als je niet antwoordt.",
       ownWords: "Je eigen woorden",
-      novogentWords: "De tekst van Novogent",
-      footer: "Laat een niveau leeg om de tekst van Novogent te houden.",
+      helpoviWords: "De tekst van Helpovi",
+      footer: "Laat een niveau leeg om de tekst van Helpovi te houden.",
     },
     spend: {
       title: "Uitgaven",
@@ -673,7 +673,7 @@ export const company: Translated = {
         people: "Overal",
         peopleName: "Overal, ook op de eigen computers van mensen",
         peopleFooter:
-          "In de desktopapp kan iemand een Bot op de eigen computer laten werken. Novogent vraagt dat één keer per Bot.",
+          "In de desktopapp kan iemand een Bot op de eigen computer laten werken. Helpovi vraagt dat één keer per Bot.",
         workspace: "Werkruimte",
         workspaceName: "Alleen op de computers van de werkruimte",
         workspaceFooter:
@@ -685,7 +685,7 @@ export const company: Translated = {
       },
       lead: "Bekijk wat er stopt voordat je dit aanzet.",
       promise:
-        "Novogent geeft Bots geen andere computer, geen sandbox op afstand en geen browser in de cloud. Zoekdiensten, gekoppelde diensten en een proxy gebruiken hun eigen adressen, en een commando kan nog steeds ergens anders verbinding mee maken.",
+        "Helpovi geeft Bots geen andere computer, geen sandbox op afstand en geen browser in de cloud. Zoekdiensten, gekoppelde diensten en een proxy gebruiken hun eigen adressen, en een commando kan nog steeds ergens anders verbinding mee maken.",
       container:
         "Gebruikt het internetadres van deze computer, maar heeft een eigen browser en lijkt een ander apparaat.",
       stops: "Wat er nu stopt",
@@ -703,35 +703,35 @@ export const company: Translated = {
       cards_other: "{{count}} open kaarten blijven wachten.",
       machine: "Geen enkele Bot kan deze opgeslagen computer bereiken.",
       unguarded:
-        "De plugin van Novogent staat uit, dus de regel kan commando’s en de browser niet tegenhouden bij: {{names}}.",
+        "De plugin van Helpovi staat uit, dus de regel kan commando’s en de browser niet tegenhouden bij: {{names}}.",
       unchecked:
-        "Het is niet gelukt om te controleren waar commando’s en de browser draaien bij: {{names}}. Als de plugin van Novogent de plek niet kan bepalen, weigert die de aanroep.",
+        "Het is niet gelukt om te controleren waar commando’s en de browser draaien bij: {{names}}. Als de plugin van Helpovi de plek niet kan bepalen, weigert die de aanroep.",
       proxy: "Wat deze computer verlaat, gaat via een proxy. De regel verandert daar niets aan.",
       turnOn: "Aanzetten",
       on: "Bots werken nu alleen op hun eigen computer.",
       onWorkspace: "Bots werken niet meer op de eigen computers van mensen.",
       off: "De regel staat uit. Er is niets verplaatst of opnieuw gestart.",
       offLater:
-        "De regel staat uit, maar Hermes heeft de wijziging niet overgenomen. Je Bots blijven weigeren tot Novogent Hermes weer bereikt.",
+        "De regel staat uit, maar Hermes heeft de wijziging niet overgenomen. Je Bots blijven weigeren tot Helpovi Hermes weer bereikt.",
       changed: "Er zou nu iets anders stoppen. Bekijk de nieuwe lijst en zet de regel daarna aan.",
       failed: "De regel wijzigen is niet gelukt. Er is niets gewijzigd. Probeer het opnieuw.",
       loadFailed: "Het is niet gelukt om te laden wat er zou stoppen.",
       inForce: "In deze werkruimte werken Bots alleen op hun eigen computer.",
       open: "Regel bekijken",
-      held: "Je Bots werken nog steeds alleen op hun eigen computer. De regel van deze werkruimte staat meer toe, maar in hun Hermes staat nog een regel van een andere Novogent of van onbekende herkomst.",
+      held: "Je Bots werken nog steeds alleen op hun eigen computer. De regel van deze werkruimte staat meer toe, maar in hun Hermes staat nog een regel van een andere Helpovi of van onbekende herkomst.",
       heldWorkspace:
-        "Je Bots kunnen nog steeds niet op de eigen computers van mensen werken. De regel van deze werkruimte staat uit, maar in hun Hermes staat nog een regel van een andere Novogent of van onbekende herkomst.",
+        "Je Bots kunnen nog steeds niet op de eigen computers van mensen werken. De regel van deze werkruimte staat uit, maar in hun Hermes staat nog een regel van een andere Helpovi of van onbekende herkomst.",
       heldAdvice:
-        "Verwijder die regel alleen als geen andere werkruimte hem nodig heeft. Een Novogent die deze Hermes nog gebruikt, zet de eigen regel terug bij de volgende start.",
+        "Verwijder die regel alleen als geen andere werkruimte hem nodig heeft. Een Helpovi die deze Hermes nog gebruikt, zet de eigen regel terug bij de volgende start.",
       lift: "Die regel verwijderen",
       missing:
         "De regel van deze werkruimte staat aan, maar ontbreekt in de Hermes van je Bots. Hun commando’s en browser worden dus niet tegengehouden.",
       missingOthers:
-        "De regel van deze werkruimte staat aan, maar ontbreekt in de Hermes van je Bots. Alleen een regel van een andere Novogent of van onbekende herkomst houdt ze nu nog tegen.",
+        "De regel van deze werkruimte staat aan, maar ontbreekt in de Hermes van je Bots. Alleen een regel van een andere Helpovi of van onbekende herkomst houdt ze nu nog tegen.",
       missingAdvice:
-        "Zolang deze Novogent de Bots laat draaien, staat de regel binnen een minuut weer op zijn plek. Blijft deze waarschuwing staan, dan draaien de Bots nu onder een andere Novogent: stop die, of zet de regel daar ook aan.",
+        "Zolang deze Helpovi de Bots laat draaien, staat de regel binnen een minuut weer op zijn plek. Blijft deze waarschuwing staan, dan draaien de Bots nu onder een andere Helpovi: stop die, of zet de regel daar ook aan.",
       unseen:
-        "De regel van deze werkruimte staat aan, maar Novogent kan de Hermes van je Bots niet bereiken om te zien of de regel daar ook staat.",
+        "De regel van deze werkruimte staat aan, maar Helpovi kan de Hermes van je Bots niet bereiken om te zien of de regel daar ook staat.",
       unseenAdvice: "Controleer of Hermes op de server is geïnstalleerd en draait.",
       lifted: "Die regel is weg. Je Bots mogen weer op andere computers werken.",
     },
@@ -753,10 +753,10 @@ export const company: Translated = {
       remove: "“{{rule}}” verwijderen",
       removed: "Verwijderd. Bots mogen dit weer.",
       removedLater:
-        "Hier verwijderd. De regel geldt nog waar Hermes niet bereikbaar is, tot Novogent er weer bij kan.",
+        "Hier verwijderd. De regel geldt nog waar Hermes niet bereikbaar is, tot Helpovi er weer bij kan.",
       added: "Toegevoegd. De regel geldt vanaf de volgende aanroep.",
       later:
-        "Hier toegevoegd. De regel geldt nog niet overal: een computer waarop je Bots werken is niet bereikbaar. Daar geldt die zodra Novogent erbij kan.",
+        "Hier toegevoegd. De regel geldt nog niet overal: een computer waarop je Bots werken is niet bereikbaar. Daar geldt die zodra Helpovi erbij kan.",
       failed: "Opslaan is niet gelukt. Probeer het opnieuw.",
       full: "Er zijn al 100 regels. Verwijder er eerst een.",
       save: "Regel opslaan",
@@ -825,7 +825,7 @@ export const company: Translated = {
         goes: "Dit zou doorgaan. Geen regel houdt het tegen.",
         refused: "Dit zou worden geweigerd door “{{rule}}”.",
         unread:
-          "Dit zou worden geweigerd, omdat de regels niet op de computer van de Bots kunnen worden gelezen. Novogent schrijft ze opnieuw bij de volgende verbinding.",
+          "Dit zou worden geweigerd, omdat de regels niet op de computer van de Bots kunnen worden gelezen. Helpovi schrijft ze opnieuw bij de volgende verbinding.",
         failed: "Hermes heeft niet geantwoord. Probeer het opnieuw.",
       },
     },
@@ -998,7 +998,7 @@ export const company: Translated = {
     by: "Gepauzeerd door {{name}}.",
     at: "Gepauzeerd op de server · {{time}}.",
     onServer: "Gepauzeerd op de server.",
-    holds: "Novogent houdt nieuw werk tegen. Werk dat al loopt, kan nog worden afgemaakt.",
+    holds: "Helpovi houdt nieuw werk tegen. Werk dat al loopt, kan nog worden afgemaakt.",
     paused: "Pauze voor de werkruimte aangevraagd.",
     resumed: "Pauze voor de werkruimte opgeheven.",
     requested: "Pauze aangevraagd",
@@ -1043,7 +1043,7 @@ export const company: Translated = {
     lastFooter: "Elke limiet is het budget zoals dat gold aan het einde van {{month}}.",
     notRecordedTitle: "Vorige maand is niet bijgehouden",
     notRecorded:
-      "Novogent houdt de uitgaven bij vanaf de maand waarin die voor het eerst bij de Bots zijn opgehaald.",
+      "Helpovi houdt de uitgaven bij vanaf de maand waarin die voor het eerst bij de Bots zijn opgehaald.",
     loadError:
       "Het budget laden lukt nu niet. Controleer of de server draait en probeer het opnieuw.",
     month: "Tot nu toe in {{month}}",
@@ -1086,7 +1086,7 @@ export const company: Translated = {
       "Het model valt onder een abonnement of heeft geen prijs. Dit budget kan de Bot dus niet stoppen.",
     onPlan: "Abonnement bij {{service}}:",
     footer:
-      "De uitgaven zijn een schatting van Hermes op basis van de prijzen van elk model, geteld vanaf het moment dat Novogent ze voor het eerst heeft opgehaald. Alleen de eigenaar kan budgetten wijzigen en een gestopte Bot weer laten werken.",
+      "De uitgaven zijn een schatting van Hermes op basis van de prijzen van elk model, geteld vanaf het moment dat Helpovi ze voor het eerst heeft opgehaald. Alleen de eigenaar kan budgetten wijzigen en een gestopte Bot weer laten werken.",
     set: "Instellen",
     change: "Wijzigen",
     resume: "Hervatten",
@@ -1842,13 +1842,13 @@ export const company: Translated = {
       turnedOff: "{{bot}} mag niet meer op de computer van {{name}} werken",
       used: "{{bot}} heeft de computer van {{name}} gebruikt voor een bericht",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} heeft automatische beveiligingsupdates van Novogent aangezet",
-      automaticOff: "{{name}} heeft automatische beveiligingsupdates van Novogent uitgezet",
-      postponed: "{{name}} heeft Novogent {{version}} uitgesteld",
-      asked: "{{name}} heeft de installatie van Novogent {{version}} gestart",
-      installed: "Novogent {{version}} is geïnstalleerd en vervangt {{from}}",
-      failed: "Novogent {{version}} installeren is niet gelukt en {{from}} draait nog",
+    helpoviUpdate: {
+      automaticOn: "{{name}} heeft automatische beveiligingsupdates van Helpovi aangezet",
+      automaticOff: "{{name}} heeft automatische beveiligingsupdates van Helpovi uitgezet",
+      postponed: "{{name}} heeft Helpovi {{version}} uitgesteld",
+      asked: "{{name}} heeft de installatie van Helpovi {{version}} gestart",
+      installed: "Helpovi {{version}} is geïnstalleerd en vervangt {{from}}",
+      failed: "Helpovi {{version}} installeren is niet gelukt en {{from}} draait nog",
     },
     undoneOwnComputerToast: "Ongedaan gemaakt. De regel van deze werkruimte staat uit.",
     undoneChannelOwnerToast: "Ongedaan gemaakt. Daar beslissen weer dezelfde mensen als eerst.",
@@ -1867,7 +1867,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} onderdelen zijn sindsdien gewijzigd of waren niet bereikbaar en zijn gebleven zoals ze zijn.",
     someone: "Iemand",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "wie beslist",
       spendLimitCents: "uitgavenlimiet",

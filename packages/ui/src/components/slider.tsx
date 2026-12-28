@@ -1,7 +1,7 @@
 "use client";
 
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
-import { cn } from "@novogent/ui/lib/utils";
+import { cn } from "@helpovi/ui/lib/utils";
 import type { ReactNode } from "react";
 
 /**

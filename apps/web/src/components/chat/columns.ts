@@ -1,5 +1,5 @@
-import { COMPANY_BOT_ID } from "@novogent/api/schemas/bot-id";
-import { TOPIC_ID_PATTERN } from "@novogent/api/schemas/topic-id";
+import { COMPANY_BOT_ID } from "@helpovi/api/schemas/bot-id";
+import { TOPIC_ID_PATTERN } from "@helpovi/api/schemas/topic-id";
 
 /** How many chats can stand side by side; `chat.beside.subtitle` says the number in words. */
 export const COLUMNS_MAX = 5;

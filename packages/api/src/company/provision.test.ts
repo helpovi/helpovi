@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { test, type TestContext } from "node:test";
 import { promisify } from "node:util";
 
-import { HermesApiError, HermesHub } from "@novogent/hermes";
+import { HermesApiError, HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 import { z } from "zod";
 
@@ -35,8 +35,8 @@ const backends = (active: string, names: string[], docker = "ready") => ({
 
 /** A Hermes home on disk whose API makes and removes profile folders. */
 async function home(t: TestContext, places: string[]) {
-  const root = await realpath(await mkdtemp(join(tmpdir(), "novogent-provision-")));
-  await mkdir(join(root, "plugins", "novogent"), { recursive: true });
+  const root = await realpath(await mkdtemp(join(tmpdir(), "helpovi-provision-")));
+  await mkdir(join(root, "plugins", "helpovi"), { recursive: true });
   await mkdir(join(root, "profiles"));
   const hub = new HermesHub({ install: { home: root, agentDir: root, bin: "/usr/bin/true" } });
   t.after(async () => {
@@ -138,7 +138,7 @@ test("a contained Bot's new Bot and a contained Bot's copy keep the place; a per
   await assert.rejects(provisionBot(person, to, { mode: "chat", draft }), /Stop here/);
   assert.deepEqual(asked, ["docker", undefined]);
   // A hand import by a contained Bot is held to its place too, and nobody brings in unread text.
-  const root = await realpath(await mkdtemp(join(tmpdir(), "novogent-file-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "helpovi-file-")));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(join(root, "clerk"));
   await writeFile(join(root, "clerk", "SOUL.md"), "You keep the books.");
@@ -163,9 +163,9 @@ test("a copy of another machine's Bot reaches this home without its scripts", as
   const primary = await installations.resolve();
   const remote = connect();
   await installations.attachRemote(remote);
-  const root = await realpath(await mkdtemp(join(tmpdir(), "novogent-copy-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "helpovi-copy-")));
   t.after(() => rm(root, { recursive: true, force: true }));
-  await mkdir(join(root, "plugins", "novogent"), { recursive: true });
+  await mkdir(join(root, "plugins", "helpovi"), { recursive: true });
   Object.assign(primary.install, { home: root });
   for (const [path, content] of [
     ["ledger/SOUL.md", "You keep the books."],

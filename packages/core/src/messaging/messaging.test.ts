@@ -7,7 +7,7 @@ import type {
   MessagingOverview,
   Platform,
   TelegramSetup,
-} from "@novogent/api/schemas/messaging";
+} from "@helpovi/api/schemas/messaging";
 
 import { qrCode } from "./qr.ts";
 import { shownRequests } from "./requests.ts";

@@ -1,9 +1,9 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { homeRosterRow, stagedInput, type RosterRow, type StagedFile } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { DEFAULT_BOT_HUE, hueForBot } from "@novogent/tokens";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { homeRosterRow, stagedInput, type RosterRow, type StagedFile } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { DEFAULT_BOT_HUE, hueForBot } from "@helpovi/tokens";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link, createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { useRef, useState } from "react";
@@ -284,7 +284,7 @@ function CalmPane({ problem }: { problem: "offline" | "unreachable" | null }) {
     <main className="relative flex h-pane flex-col items-center justify-center px-8 pb-[8vh] text-center">
       <TitleSpace />
       <BotFace
-        botId="novogent"
+        botId="helpovi"
         hue={DEFAULT_BOT_HUE}
         size={88}
         state={problem ? "offline" : "idle"}

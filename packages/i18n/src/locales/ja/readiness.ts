@@ -7,7 +7,7 @@ export const readiness: Translated = {
     "準備ができているものと、まだ必要なものを確認できます。足りないものはオーナーがセットアップします。",
   ask: "残りのセットアップを{{main}}に依頼",
   draft:
-    "Novogentのセットアップを仕上げて。準備の状況を確認して、できるものはセットアップして、私にしかできないことを教えて。",
+    "Helpoviのセットアップを仕上げて。準備の状況を確認して、できるものはセットアップして、私にしかできないことを教えて。",
   failed: "現在、準備の状況を読み込めません。",
   allSet: "必要なセットアップはすべて終わっています。",
   todo_other: "残り{{count}}件",
@@ -29,7 +29,7 @@ export const readiness: Translated = {
     start: "チャットでセットアップを開始",
     again: "セットアップをもう一度開始",
     startLine: "{{main}}はまず仕事を1つ始め、ほかは必要になったときに持ち出します。",
-    draft: "Novogentのセットアップの続きを進めて。",
+    draft: "Helpoviのセットアップの続きを進めて。",
     failed: "セットアップの状態を変更できませんでした。もう一度お試しください。",
   },
   groups: {
@@ -81,9 +81,9 @@ export const readiness: Translated = {
     memoryOutside: "オフです。このサーバーは、ほかの場所で動いているメモリのサービスに接続します。",
     memorySettingUp: "このサーバーにセットアップ中です。",
     memorySetupFailed: "このサーバーへのセットアップに失敗しました。",
-    remoteReady: "どこからでもNovogentにアクセスできます。",
+    remoteReady: "どこからでもHelpoviにアクセスできます。",
     remoteLan: "このネットワーク内だけで使えます。",
-    remoteLocal: "Novogentにアクセスできるのは、このコンピューターだけです。",
+    remoteLocal: "Helpoviにアクセスできるのは、このコンピューターだけです。",
     remoteNotInstalled: "このサーバーを動かしている環境で設定します。",
     backupsReady: "オンです。このコンピューターの外にもコピーがあります。",
     backupsNoKey: "復旧キーを作成するまでオフです。",
@@ -106,8 +106,8 @@ export const readiness: Translated = {
     hermesUpdateElsewhere:
       "新しいバージョンがあります。アップデートは、Hermesを動かしている環境で行います。",
     hermesUntested:
-      "このNovogentに合った最新の状態です。さらに新しいバージョンがありますが、まだテストされていません。",
-    hermesAffects: "インストール済みのバージョンでは、Novogentの一部が正しく動きません。",
+      "このHelpoviに合った最新の状態です。さらに新しいバージョンがありますが、まだテストされていません。",
+    hermesAffects: "インストール済みのバージョンでは、Helpoviの一部が正しく動きません。",
     messagingNone: "連携しているアプリはありません。",
     messagingConnected_other: "{{count}}個のアプリと連携しています。",
     messagingProblem_other: "{{count}}個のアプリで確認が必要です。",

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { AvailableComputer, ComputerSetup } from "@novogent/api/schemas/computer";
-import { LIVE_CLOSE } from "@novogent/api/schemas/computer";
+import type { AvailableComputer, ComputerSetup } from "@helpovi/api/schemas/computer";
+import { LIVE_CLOSE } from "@helpovi/api/schemas/computer";
 
 import { keysymOfKey, typedBetween } from "./keys.ts";
 import { liveAfterClose, reconnectDelay, retryAfter } from "./live.ts";

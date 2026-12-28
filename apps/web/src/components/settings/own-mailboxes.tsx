@@ -1,7 +1,7 @@
-import type { HostedAccount } from "@novogent/api/schemas/hosted-apps";
-import { hostedAccountTitle, useOwnMailboxes } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { HostedAccount } from "@helpovi/api/schemas/hosted-apps";
+import { hostedAccountTitle, useOwnMailboxes } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useState } from "react";
 
 import { RemoveAccount, type AccountRemoval } from "@/components/connections/remove-account";

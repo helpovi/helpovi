@@ -54,11 +54,11 @@ export const voice: Translated = {
   listenTo: "Láta Bottann {{name}} lesa",
   problems: {
     micDenied:
-      "Novogent getur ekki notað hljóðnemann. Leyfðu hann fyrir þetta vefsvæði í stillingum vafrans og reyndu aftur.",
+      "Helpovi getur ekki notað hljóðnemann. Leyfðu hann fyrir þetta vefsvæði í stillingum vafrans og reyndu aftur.",
     micMissing: "Enginn hljóðnemi fannst. Tengdu hljóðnema og reyndu aftur.",
     micBusy: "Annað forrit er að nota hljóðnemann. Lokaðu því og reyndu aftur.",
     micInsecure:
-      "Vafrar leyfa hljóðnema aðeins á öruggum síðum. Opnaðu Novogent með https og reyndu aftur.",
+      "Vafrar leyfa hljóðnema aðeins á öruggum síðum. Opnaðu Helpovi með https og reyndu aftur.",
     micFailed: "Ekki tókst að ræsa hljóðnemann. Reyndu aftur.",
     notSetUp: "Raddinnsláttur er ekki uppsettur enn. Þú getur samt skrifað.",
     nothingHeard: "Ekkert heyrðist. Reyndu aftur, aðeins nær hljóðnemanum.",
@@ -137,9 +137,9 @@ export const voice: Translated = {
     useKeyAll: "Nota fyrir alla Botta",
     checking: "Athugar…",
     keyPrivacy:
-      "Hermes vistar lykilinn þannig að aðeins {{name}} notar hann. Novogent sýnir hann ekki aftur.",
+      "Hermes vistar lykilinn þannig að aðeins {{name}} notar hann. Helpovi sýnir hann ekki aftur.",
     keyPrivacyAll:
-      "Hermes vistar lykilinn fyrir alla Botta á öllum tölvum. Novogent sýnir hann ekki aftur.",
+      "Hermes vistar lykilinn fyrir alla Botta á öllum tölvum. Helpovi sýnir hann ekki aftur.",
     keyRejected: "Lykillinn virkaði ekki. Athugaðu hann og límdu hann aftur.",
     keyNeeded: "Límdu fyrst lykil fyrir þessa rödd.",
     failed: "Ekki tókst að skipta um rödd. Reyndu aftur.",
@@ -148,7 +148,7 @@ export const voice: Translated = {
     saved: "Rödd vistuð: {{name}} · {{voice}}",
     savedAll: "Rödd vistuð fyrir alla Botta · {{voice}}",
     hello: "Hæ, ég heiti {{name}}. Svona hljóma ég.",
-    member: "Sá sem setti Novogent upp velur röddina.",
+    member: "Sá sem setti Helpovi upp velur röddina.",
     loadError:
       "Ekki er hægt að lesa raddstillingarnar. Athugaðu hvort Hermes sé í gangi og reyndu aftur.",
   },

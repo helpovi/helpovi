@@ -465,7 +465,7 @@ export const chat: Translated = {
   picture: "Et billede fra {{name}}",
   pictureFailed: "Billedet kan ikke vises",
   pictureElsewhere:
-    "{{name}} ligger på den computer, Novogent kører på, og kan ikke vises her. Åbn Novogent-appen på den computer for at se billedet.",
+    "{{name}} ligger på den computer, Helpovi kører på, og kan ikke vises her. Åbn Helpovi-appen på den computer for at se billedet.",
   pictureGone: "{{name}} findes ikke længere på denne computer.",
   replyFile: {
     download: "Download",
@@ -925,7 +925,7 @@ export const chat: Translated = {
       paused: "Arbejdsområdet var sat på pause.",
       budget: "Botten havde nået sit budget.",
       unreachable: "Der var ingen forbindelse til Botten.",
-      missed: "Novogent var slukket på det tidspunkt og et døgn efter.",
+      missed: "Helpovi var slukket på det tidspunkt og et døgn efter.",
       refused: "Chatten tog ikke imod beskeden.",
       unknown: "Forbindelsen blev afbrudt undervejs. Kig i chatten, før du sender den igen.",
       old: "Botten arbejder igen, men beskeden er mere end et døgn gammel.",

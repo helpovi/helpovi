@@ -1,8 +1,8 @@
-import type { SpeechWord } from "@novogent/api/schemas/voice";
-import { useSpeechWordRows, useSpeechWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
+import type { SpeechWord } from "@helpovi/api/schemas/voice";
+import { useSpeechWordRows, useSpeechWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
 import { Plus, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 

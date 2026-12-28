@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { loadFixedT } from "@novogent/i18n/catalog";
-import { directionOf, joinList, nearestLanguage } from "@novogent/i18n/languages";
+import { loadFixedT } from "@helpovi/i18n/catalog";
+import { directionOf, joinList, nearestLanguage } from "@helpovi/i18n/languages";
 
 test("a list takes the comma of the script its language is written in", () => {
   const joined = ["tr", "ja", "zh-Hans", "ar", "am"].map((each) => joinList(["Ada", "Bora"], each));
@@ -16,7 +16,7 @@ test("a number in a text takes the digits of the language, and a port keeps 0 to
   assert.equal(written, "۱۲۰۰ ۱٬۲۰۰ 5734");
 });
 
-test("a person's languages find the nearest one Novogent speaks, in a script they read", () => {
+test("a person's languages find the nearest one Helpovi speaks, in a script they read", () => {
   const supported = ["en", "es", "pt-BR", "zh-Hans"];
   assert.equal(nearestLanguage(["pt-PT"], supported), "pt-BR");
   assert.equal(nearestLanguage(["zh-TW", "es-MX"], supported), "es");

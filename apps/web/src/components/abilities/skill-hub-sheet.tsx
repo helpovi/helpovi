@@ -1,10 +1,10 @@
-import type { HubScan, HubSkill } from "@novogent/api/schemas/abilities";
-import { readableName } from "@novogent/core";
-import { useHubInstall, useHubSearch, useStoreWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
-import { Spinner } from "@novogent/ui/components/spinner";
+import type { HubScan, HubSkill } from "@helpovi/api/schemas/abilities";
+import { readableName } from "@helpovi/core";
+import { useHubInstall, useHubSearch, useStoreWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { ChevronLeft, ChevronRight, Search, ShieldAlert, ShieldCheck, ShieldX } from "lucide-react";
 import { useState } from "react";
 

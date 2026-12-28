@@ -25,13 +25,13 @@ const run = promisify(execFile);
 /** Catalog and plugin names as Hermes writes them; never starting with "-", so never an option. */
 export const PLUGIN_NAME = /^[a-z0-9][a-z0-9._-]{0,99}$/;
 
-// Novogent sets up and keeps its own plugins and those of the company's apps; changing one here
+// Helpovi sets up and keeps its own plugins and those of the company's apps; changing one here
 // would cut the Bot or an app off.
 const MANAGED = {
   has: (name: string) =>
     name === PLUGIN || name === MEMORY_PROVIDER || name.startsWith(appPluginName("")),
 };
-// Plugins for Hermes's own desktop app change a screen Novogent never shows.
+// Plugins for Hermes's own desktop app change a screen Helpovi never shows.
 const HIDDEN_CATEGORIES = new Set(["desktop"]);
 const SEARCH_LIMIT = 40;
 const INSTALL_TIMEOUT_MS = 10 * 60_000;
@@ -74,7 +74,7 @@ export interface BotPlugin {
   removed: boolean;
 }
 
-/** The plugins installed into a Bot's profile, each on or off, without the ones Novogent keeps. */
+/** The plugins installed into a Bot's profile, each on or off, without the ones Helpovi keeps. */
 export async function listBotPlugins(hub: HermesHub, profile: string): Promise<BotPlugin[]> {
   assertProfileName(profile);
   const rows = installedSchema.parse(
@@ -101,7 +101,7 @@ export async function setBotPluginEnabled(
 ): Promise<boolean> {
   assertProfileName(profile);
   assertPluginName(name);
-  if (MANAGED.has(name)) throw new Error(`${name} is managed by Novogent`);
+  if (MANAGED.has(name)) throw new Error(`${name} is managed by Helpovi`);
   await switchPlugin(hub, profile, name, on);
   await refreshPromptsAfterSave(hub, profile);
   return on;
@@ -201,7 +201,7 @@ const installs = new WeakMap<BotConnection, Jobs>();
 /**
  * Starts installing a catalog plugin into a Bot's profile and turning it on; the result names the
  * job to follow. `--yes-deps` is the person's own consent to the plugin's Python packages, given by
- * the install press after Novogent showed what the plugin adds. Hermes's scan still refuses a risky one.
+ * the install press after Helpovi showed what the plugin adds. Hermes's scan still refuses a risky one.
  */
 export function startPluginInstall(hub: HermesHub, profile: string, name: string): string {
   assertProfileName(profile);
@@ -378,7 +378,7 @@ const updates = new WeakMap<BotConnection, Map<string, UpdateJob>>();
 /**
  * Starts updating one plugin, or with no `name` every one that has an update; the result names the
  * job to follow, because a download can outlast a request. `accept` is a person's yes to what an
- * earlier try of the same plugin answered. Novogent's own plugins are refused.
+ * earlier try of the same plugin answered. Helpovi's own plugins are refused.
  */
 export function startPluginUpdate(
   hub: HermesHub,
@@ -387,7 +387,7 @@ export function startPluginUpdate(
 ): string {
   if (name !== undefined) {
     assertPluginName(name);
-    if (MANAGED.has(name)) throw new Error(`${name} is managed by Novogent`);
+    if (MANAGED.has(name)) throw new Error(`${name} is managed by Helpovi`);
   }
   const bot = hub.bot(profile);
   const jobs = updates.get(bot) ?? new Map<string, UpdateJob>();
@@ -417,7 +417,7 @@ export function pluginUpdateState(
   return job ? { state: job.state, results: job.results } : { state: "failed", results: [] };
 }
 
-/** The Bot has no such plugin of its own: not installed, part of Hermes, or kept by Novogent. */
+/** The Bot has no such plugin of its own: not installed, part of Hermes, or kept by Helpovi. */
 export class PluginUnknown extends Error {
   constructor() {
     super("The Bot has no such plugin");

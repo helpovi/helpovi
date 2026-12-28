@@ -1,4 +1,4 @@
-import { hermesStatus, type HermesHub } from "@novogent/hermes";
+import { hermesStatus, type HermesHub } from "@helpovi/hermes";
 
 // Hermes's update replaces its files and restarts its gateway. A gateway it could not restart goes on
 // with the old code while every process started since runs the new one, and the two refuse each

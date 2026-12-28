@@ -1,5 +1,5 @@
 {
-  "name": "@novogent/validate",
+  "name": "@helpovi/validate",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,8 +9,8 @@
     "check-types": "heavy-lock tsc --noEmit"
   },
   "devDependencies": {
-    "@novogent/config": "workspace:*",
-    "@novogent/scripts": "workspace:*",
+    "@helpovi/config": "workspace:*",
+    "@helpovi/scripts": "workspace:*",
     "@types/node": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",

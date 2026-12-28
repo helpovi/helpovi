@@ -6,14 +6,14 @@ import {
   useAccessStatus,
   useApi,
   useRemoteAccess,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Card, ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { EmptyState, Notice } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Card, ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { EmptyState, Notice } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { openBrowserAsync } from "expo-web-browser";
 import { Check, CircleAlert, Globe, Info, Share2, TriangleAlert } from "lucide-react-native";
@@ -29,7 +29,7 @@ import { useSession } from "@/lib/session";
 import { keepServer, knownWorkspace } from "@/lib/workspaces";
 
 /**
- * Remote access (ADR-013): the owner sees how people reach this Novogent and switches it to another
+ * Remote access (ADR-013): the owner sees how people reach this Helpovi and switches it to another
  * way. The server sets the way up step by step, saves it and restarts with it.
  */
 export default function RemoteAccessScreen() {

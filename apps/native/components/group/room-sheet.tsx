@@ -4,15 +4,15 @@ import {
   GROUP_PURPOSE_MAX,
   type GroupSettings,
   type GroupStatus,
-} from "@novogent/api/schemas/groups";
-import type { Audience } from "@novogent/api/schemas/shared";
-import { type LabelledMember, useGroupSetup } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Select } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
+} from "@helpovi/api/schemas/groups";
+import type { Audience } from "@helpovi/api/schemas/shared";
+import { type LabelledMember, useGroupSetup } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
 import { NotebookText, Pin, PinOff, Trash2, Users, Volume2, VolumeX } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";

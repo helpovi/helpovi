@@ -91,7 +91,7 @@ const megabytes = (bytes: number) => `${Math.ceil(bytes / 1024 ** 2)} MB`;
 
 const noRoom = (file: string, detail: string) =>
   new StartRefused(
-    `The disk that holds ${file} has no room for this update. ${detail} The database is unchanged. Free some space and start Novogent again.`,
+    `The disk that holds ${file} has no room for this update. ${detail} The database is unchanged. Free some space and start Helpovi again.`,
   );
 
 /** The name of each migration `folder` ships. */
@@ -107,14 +107,14 @@ function requireKnownMigrations(applied: string[], folder: string, file: string 
   const unknown = applied.filter((name) => name && !shipped.has(name));
   if (unknown.length === 0) return;
   const lines = [
-    `A newer version of Novogent changed this database (${unknown.at(-1)}), so this version cannot open it. Nothing was changed.`,
+    `A newer version of Helpovi changed this database (${unknown.at(-1)}), so this version cannot open it. Nothing was changed.`,
     "To go on, start the newer version again. Nothing is lost that way.",
   ];
   const copies = file ? savedCopies(file) : [];
   const usable = copies.filter(({ lastMigration }) => lastMigration && shipped.has(lastMigration));
   if (usable.length > 0)
     lines.push(
-      `To stay with this version, stop Novogent, move ${file} and the files beside it that end in -wal, -shm and -journal to another folder, copy one of these databases to ${file}, and start again. What was recorded in Novogent after it was saved is then missing:`,
+      `To stay with this version, stop Helpovi, move ${file} and the files beside it that end in -wal, -shm and -journal to another folder, copy one of these databases to ${file}, and start again. What was recorded in Helpovi after it was saved is then missing:`,
       ...usable.map(({ path, savedAt }) => `  ${path} (saved ${savedAt})`),
     );
   else if (file) {

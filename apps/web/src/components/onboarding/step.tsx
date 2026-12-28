@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
 import { ChevronLeft } from "lucide-react";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 

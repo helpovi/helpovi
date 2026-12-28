@@ -1,7 +1,7 @@
 /**
- * Whether Novogent opens when the person signs in to this computer. The system keeps the answer
+ * Whether Helpovi opens when the person signs in to this computer. The system keeps the answer
  * and the shell reads it from there every time, so a change made in the system's own settings
- * shows in Novogent: a login item on macOS, the Run key on Windows, and on Linux, where Electron
+ * shows in Helpovi: a login item on macOS, the Run key on Windows, and on Linux, where Electron
  * has no login items, an entry in the XDG autostart folder.
  */
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
@@ -12,7 +12,7 @@ import type { App } from "electron";
 
 import { appName } from "./identity.ts";
 
-/** `approval`: macOS holds Novogent as a login item but waits for the person to allow it. */
+/** `approval`: macOS holds Helpovi as a login item but waits for the person to allow it. */
 export type LoginItemState = "on" | "off" | "approval";
 
 export interface LoginItem {
@@ -43,7 +43,7 @@ export function systemLoginItem(app: App, appId: string): LoginItem | null {
   // Inside an AppImage the executable sits in a mount that goes away when it quits.
   const program = appImage && isAbsolute(appImage) ? appImage : process.execPath;
   return linuxLoginItem(
-    autostartFile(process.env, homedir(), dev ? "novogent-dev" : "novogent"),
+    autostartFile(process.env, homedir(), dev ? "helpovi-dev" : "helpovi"),
     appName(!dev),
     dev ? [process.execPath, appPath] : [program],
   );
@@ -108,7 +108,7 @@ export function autostartEntry(name: string, command: readonly string[]): string
     "Type=Application",
     `Name=${name}`,
     `Exec=${execLine(command)}`,
-    "Icon=novogent",
+    "Icon=helpovi",
     "Terminal=false",
     "X-GNOME-Autostart-enabled=true",
     "",
@@ -175,7 +175,7 @@ export function linuxLoginItem(file: string, name: string, command: readonly str
         if (on) write(autostartEntry(name, command));
         else rmSync(file, { force: true });
       } catch (error) {
-        console.warn(`Novogent could not change ${file}: ${messageOf(error)}`);
+        console.warn(`Helpovi could not change ${file}: ${messageOf(error)}`);
       }
       return state();
     },
@@ -187,7 +187,7 @@ export function linuxLoginItem(file: string, name: string, command: readonly str
       try {
         write(next);
       } catch (error) {
-        console.warn(`Novogent could not update ${file}: ${messageOf(error)}`);
+        console.warn(`Helpovi could not update ${file}: ${messageOf(error)}`);
       }
     },
   };

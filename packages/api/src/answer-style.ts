@@ -1,4 +1,4 @@
-import type { answerStyles } from "@novogent/hermes";
+import type { answerStyles } from "@helpovi/hermes";
 
 import { answerStyleSchema, ANSWER_RULES_MAX, type AnswerStyle } from "./schemas/bots";
 

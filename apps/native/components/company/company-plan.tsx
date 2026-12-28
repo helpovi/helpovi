@@ -1,6 +1,6 @@
-import type { PlanChangeView, PlanView } from "@novogent/api/schemas/plans";
-import { PLAN_MAIN, PLAN_OWNER } from "@novogent/api/schemas/template-format";
-import { mainRosterRow, readableName } from "@novogent/core";
+import type { PlanChangeView, PlanView } from "@helpovi/api/schemas/plans";
+import { PLAN_MAIN, PLAN_OWNER } from "@helpovi/api/schemas/template-format";
+import { mainRosterRow, readableName } from "@helpovi/core";
 import {
   type PlanBot,
   type PlanLine,
@@ -13,13 +13,13 @@ import {
   usePlanPart,
   usePlanRules,
   usePlanRun,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Card, ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Card, ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronDown, ChevronUp } from "lucide-react-native";
 import { type ReactNode, useState } from "react";
 import { View } from "react-native";
@@ -33,7 +33,7 @@ import { go } from "@/lib/go";
 // The company's plan and a ready-made company draw the same parts: who works there, what each
 // looks after, and the goals, rules and know-how that come with them.
 
-export { usePlan } from "@novogent/core/queries";
+export { usePlan } from "@helpovi/core/queries";
 
 /** The company's main Bot, none until the roster names it. */
 export function useMainBot() {

@@ -4,9 +4,9 @@ import {
   type BoardCard,
   type BoardColumn,
   type CardStatus,
-} from "@novogent/api/schemas/board";
-import { cardMoves } from "@novogent/core";
-import { columnTakes } from "@novogent/core/queries";
+} from "@helpovi/api/schemas/board";
+import { cardMoves } from "@helpovi/core";
+import { columnTakes } from "@helpovi/core/queries";
 import type { ReactNode } from "react";
 
 import { DragArea, useDragItem, useDropPlace, type Dragging } from "@/lib/drag";

@@ -1,12 +1,12 @@
 # What the person sets on the phone holds on their other devices, and the security page lists those
 # devices and signs one out.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
     clearKeychain: true
 - runFlow: parts/pair.yaml
-- openLink: novogent://settings/profile
+- openLink: helpovi://settings/profile
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -67,7 +67,7 @@ appId: com.novogent.bot
     visible:
       id: "roster"
     timeout: 20000
-- openLink: novogent://settings/profile
+- openLink: helpovi://settings/profile
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -84,7 +84,7 @@ appId: com.novogent.bot
     env:
       DO: look
       LOOK: '{"timeZone":null}'
-- openLink: novogent://settings/security
+- openLink: helpovi://settings/security
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -102,7 +102,7 @@ appId: com.novogent.bot
 - takeScreenshot: follows-alone
 
 # This phone keeps its own sign-in.
-- openLink: novogent://settings/profile
+- openLink: helpovi://settings/profile
 - tapOn:
     text: "Open|Aç"
     optional: true

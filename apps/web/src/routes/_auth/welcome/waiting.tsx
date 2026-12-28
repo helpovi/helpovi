@@ -1,4 +1,4 @@
-import { withSkipped } from "@novogent/core";
+import { withSkipped } from "@helpovi/core";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { SetupWait } from "@/components/onboarding/getting-ready";

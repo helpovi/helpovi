@@ -44,7 +44,7 @@ export const security: Translated = {
   authenticator: {
     title: "Aplikasi autentikator",
     footer:
-      "Setelah kata sandi, Novogent meminta kode yang ditampilkan aplikasi di ponsel Anda. Kunci sandi tidak memerlukan kode.",
+      "Setelah kata sandi, Helpovi meminta kode yang ditampilkan aplikasi di ponsel Anda. Kunci sandi tidak memerlukan kode.",
     on: "Aktif",
     off: "Nonaktif",
     needsPassword: "Atur dulu kata sandi. Kunci sandi tidak memerlukan kode.",
@@ -63,11 +63,11 @@ export const security: Translated = {
     download: "Unduh",
     share: "Simpan atau bagikan",
     saved: "Sudah saya simpan",
-    fileName: "novogent-kode-cadangan",
-    appTitle: "Tambahkan Novogent ke aplikasi Anda",
+    fileName: "helpovi-kode-cadangan",
+    appTitle: "Tambahkan Helpovi ke aplikasi Anda",
     appBody: "Pindai ini dengan aplikasi autentikator, lalu masukkan enam angka yang ditampilkan.",
     appHere:
-      "Tambahkan Novogent ke aplikasi autentikator di ponsel ini, lalu masukkan enam angka yang ditampilkan.",
+      "Tambahkan Helpovi ke aplikasi autentikator di ponsel ini, lalu masukkan enam angka yang ditampilkan.",
     openApp: "Buka di aplikasi",
     noApp: "Tidak ada aplikasi di ponsel ini yang menerima kunci. Salin lalu tambahkan manual.",
     key: "Atau ketik kunci ini",
@@ -84,17 +84,17 @@ export const security: Translated = {
     scan: "Pindai kode ini dengan ponsel. Berlaku sekali, selama lima menit, dan memasukkan ponsel sebagai Anda, jadi jangan tunjukkan kepada siapa pun.",
     done: "Ponsel Anda sudah masuk.",
     unreachable:
-      "Ponsel belum bisa menjangkau Novogent ini, karena ia hanya menjawab di komputernya sendiri. Pemilik bisa mengubahnya di Pengaturan, Akses jarak jauh.",
+      "Ponsel belum bisa menjangkau Helpovi ini, karena ia hanya menjawab di komputernya sendiri. Pemilik bisa mengubahnya di Pengaturan, Akses jarak jauh.",
     failed: "Gagal membuat kode. Periksa koneksi lalu coba lagi.",
   },
   devices: {
-    phoneApp: "Aplikasi ponsel Novogent",
+    phoneApp: "Aplikasi ponsel Helpovi",
     title: "Perangkat",
     footer:
       "Login di perangkat yang dikeluarkan langsung berakhir, tetapi perangkat itu bisa masuk lagi.",
     thisDevice: "Perangkat ini",
     lastActive: "Aktif {{time}}",
-    desktop: "Aplikasi desktop Novogent",
+    desktop: "Aplikasi desktop Helpovi",
     unknown: "Perangkat tidak dikenal",
     signOut: "Keluarkan",
     signOutOthers: "Keluarkan semua perangkat lain",

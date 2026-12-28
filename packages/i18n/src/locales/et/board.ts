@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Lohista siia",
   cardMenu: "Valikud: {{title}}",
   loadError: "Tahvlit ei õnnestunud lugeda.",
-  unreachable: "Tahvliga ei saa praegu ühendust. Novogent proovib edasi.",
+  unreachable: "Tahvliga ei saa praegu ühendust. Helpovi proovib edasi.",
   offline: "Mõne tahvliga ei saa ühendust. Ülesannete loend võib olla poolik.",
   tasksUnavailable: "Ülesandeid ei saa näidata",
   unknownBot: "Tundmatu Bot",
@@ -309,7 +309,7 @@ export const board: Translated = {
       "Tagasi saadetud. „Võta tagasi“ paneb ülesanded endisele kohale, kuid peatatud tööd ei jätka.",
     undone: "Ülesanded on endisel kohal tagasi",
     undoUnread:
-      "See ülesanne on jälle valmis. Novogent ei näinud, millised hilisemad ülesanded uuesti algasid, seega vaata tahvlit.",
+      "See ülesanne on jälle valmis. Helpovi ei näinud, millised hilisemad ülesanded uuesti algasid, seega vaata tahvlit.",
     undoPart_one: "Üht ülesannet ei saanud tagasi panna. Vaata seda tahvlil.",
     undoPart_other: "{{count}} ülesannet ei saanud tagasi panna. Vaata neid tahvlil.",
   },

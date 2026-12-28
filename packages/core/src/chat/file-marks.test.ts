@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { DraftQuote } from "@novogent/api/schemas/drafts";
-import { fileMarkSchema, type MarkPlace } from "@novogent/api/schemas/file-marks";
-import { fileRefWords } from "@novogent/api/schemas/file-ref";
+import type { DraftQuote } from "@helpovi/api/schemas/drafts";
+import { fileMarkSchema, type MarkPlace } from "@helpovi/api/schemas/file-marks";
+import { fileRefWords } from "@helpovi/api/schemas/file-ref";
 
 import {
   cellAddress,

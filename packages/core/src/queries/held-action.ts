@@ -1,11 +1,11 @@
-import type { DecisionView } from "@novogent/api/schemas/company";
+import type { DecisionView } from "@helpovi/api/schemas/company";
 import {
   heldActionOf,
   type HeldAction,
   type HeldTime,
   type MoreArgument,
-} from "@novogent/api/schemas/held-action";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/held-action";
+import { useTranslation } from "@helpovi/i18n";
 import { useMemo } from "react";
 
 import { addDays, dateFormat } from "../index.ts";

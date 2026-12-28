@@ -27,7 +27,7 @@ const storeSchema = z.record(z.string(), z.record(z.string(), z.unknown()));
 
 /** A home whose `hermes` writes a subscription as the real one does and notes its command line. */
 async function subscriber(t: TestContext, cronJob = "$7") {
-  const root = await mkdtemp(join(tmpdir(), "novogent-hook-"));
+  const root = await mkdtemp(join(tmpdir(), "helpovi-hook-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   const bin = join(root, "hermes");
   const store = join(root, "webhook_subscriptions.json");
@@ -72,7 +72,7 @@ test("a webhook's conditions stand on its route as Hermes's filters", async (t) 
   assert.match(await argv(), /--batch-window\n5\n--batch-max\n20/);
   const route = (await held())["ada-job1"];
   assert.deepEqual(route?.filters, [{ field: "status", regex: "(?i)^\\s*(?:done)\\s*$" }]);
-  assert.deepEqual(route?.novogent, { rules, perHour: 4 });
+  assert.deepEqual(route?.helpovi, { rules, perHour: 4 });
   assert.equal(route?.secret, "made");
 });
 
@@ -116,7 +116,7 @@ test("a webhook turned off or removed while another is saved stays so", async (t
         subscriptions: [
           {
             name: "ada-job2",
-            description: "Starts routine job2 of ada (Novogent)",
+            description: "Starts routine job2 of ada (Helpovi)",
             secret_set: true,
             signature: "github",
           },

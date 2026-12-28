@@ -54,11 +54,11 @@ export const voice: Translated = {
   listenTo: "{{name}} meghallgatása",
   problems: {
     micDenied:
-      "A Novogent nem használhatja a mikrofont. Engedélyezd ennek a webhelynek a böngésző beállításaiban, majd próbáld újra.",
+      "A Helpovi nem használhatja a mikrofont. Engedélyezd ennek a webhelynek a böngésző beállításaiban, majd próbáld újra.",
     micMissing: "Nem található mikrofon. Csatlakoztass egyet, majd próbáld újra.",
     micBusy: "A mikrofont egy másik alkalmazás használja. Zárd be, majd próbáld újra.",
     micInsecure:
-      "A böngészők csak biztonságos oldalaknak engedik a mikrofont. Nyisd meg a Novogentet https címen, majd próbáld újra.",
+      "A böngészők csak biztonságos oldalaknak engedik a mikrofont. Nyisd meg a Helpovit https címen, majd próbáld újra.",
     micFailed: "Nem sikerült elindítani a mikrofont. Próbáld újra.",
     notSetUp: "A diktálás még nincs beállítva. Gépelni addig is tudsz.",
     nothingHeard: "Semmi sem hallatszott. Próbáld újra, kicsit közelebb a mikrofonhoz.",
@@ -138,9 +138,9 @@ export const voice: Translated = {
     useKeyAll: "Használat minden Bothoz",
     checking: "Ellenőrzés…",
     keyPrivacy:
-      "A Hermes ezt a kulcsot csak {{name}} részére menti. A Novogent többé nem mutatja meg.",
+      "A Hermes ezt a kulcsot csak {{name}} részére menti. A Helpovi többé nem mutatja meg.",
     keyPrivacyAll:
-      "A Hermes ezt a kulcsot az összes számítógépen minden Bot részére menti. A Novogent többé nem mutatja meg.",
+      "A Hermes ezt a kulcsot az összes számítógépen minden Bot részére menti. A Helpovi többé nem mutatja meg.",
     keyRejected: "Ez a kulcs nem működött. Ellenőrizd, és illeszd be újra.",
     keyNeeded: "Előbb illessz be egy kulcsot ehhez a hanghoz.",
     failed: "Nem sikerült hangot váltani. Próbáld újra.",
@@ -151,7 +151,7 @@ export const voice: Translated = {
     saved: "Hang mentve: {{name}} · {{voice}}",
     savedAll: "Hang mentve az összes Botnak · {{voice}}",
     hello: "Szia, {{name}} vagyok. Így szól a hangom.",
-    member: "A hangot az választja ki, aki a Novogentet telepítette.",
+    member: "A hangot az választja ki, aki a Helpovit telepítette.",
     loadError:
       "A hangbeállítások nem olvashatók. Ellenőrizd, hogy fut-e a Hermes, majd próbáld újra.",
   },

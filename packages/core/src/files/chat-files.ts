@@ -1,7 +1,7 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import { fileRefKey, readFileRef } from "@novogent/api/schemas/file-ref";
-import type { SlidesView } from "@novogent/api/schemas/documents";
-import type { PageFile } from "@novogent/api/schemas/files";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import { fileRefKey, readFileRef } from "@helpovi/api/schemas/file-ref";
+import type { SlidesView } from "@helpovi/api/schemas/documents";
+import type { PageFile } from "@helpovi/api/schemas/files";
 
 import type { FileVersion } from "./versions.ts";
 

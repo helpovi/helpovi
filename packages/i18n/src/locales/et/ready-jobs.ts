@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Vajab Google’i kalendrit",
     signInMail: "Gmaili konto vajab uut sisselogimist",
     signInCalendar: "Google’i kalender vajab uut sisselogimist",
-    askOwner: "Palu selle Novogenti omanikul see ühendada.",
+    askOwner: "Palu selle Helpovi omanikul see ühendada.",
     unread: "Kontosid ei õnnestunud kontrollida",
     done: "Juba seadistatud, Botid: {{bots}}",
   },
@@ -96,7 +96,7 @@ export const readyJobs: Translated = {
       "Kas see Bot võiks aeg-ajalt sinu ühendatud kontod üle vaadata ja öelda, mis sind ootab?",
     does: "Ta loeb ühendatud posti ja kalendrit ning tõstatab korraga kõige rohkem ühe kaardi, ainult sulle.",
     never:
-      "Vaatamise ajal keeldub Novogent kõigest muust: ta ei saada midagi, ei muuda midagi ega ava ühtegi veebilehte. Ta võib jätta sinu postkasti mustandi.",
+      "Vaatamise ajal keeldub Helpovi kõigest muust: ta ei saada midagi, ei muuda midagi ega ava ühtegi veebilehte. Ta võib jätta sinu postkasti mustandi.",
     cost: "Iga vaatamine kasutab veidi sinu tehisaru kontot, iga päev.",
     often: "Mitu korda päevas?",
     times_one: "Üks kord",
@@ -142,11 +142,11 @@ export const readyJobs: Translated = {
     learn: {
       title: "Õpi saadetud kirjadest",
       text_one:
-        "Novogent loeb {{count}} vestluse, millele vastasid, peatub ja näitab, mida õppis. Iga osa saad alles jätta, muuta või kustutada. Ükski Bot ei kasuta midagi, mida sa pole alles jätnud.",
+        "Helpovi loeb {{count}} vestluse, millele vastasid, peatub ja näitab, mida õppis. Iga osa saad alles jätta, muuta või kustutada. Ükski Bot ei kasuta midagi, mida sa pole alles jätnud.",
       text_other:
-        "Novogent loeb {{count}} vestlust, millele vastasid, peatub ja näitab, mida õppis. Iga osa saad alles jätta, muuta või kustutada. Ükski Bot ei kasuta midagi, mida sa pole alles jätnud.",
+        "Helpovi loeb {{count}} vestlust, millele vastasid, peatub ja näitab, mida õppis. Iga osa saad alles jätta, muuta või kustutada. Ükski Bot ei kasuta midagi, mida sa pole alles jätnud.",
       privacy:
-        "Neid kirju loeb tehisaruteenus, mida {{bot}} kasutab. Novogent peidab enne aadressid, pikad numbrid ja äratuntavad nimed ega hoia ühtegi kirja alles.",
+        "Neid kirju loeb tehisaruteenus, mida {{bot}} kasutab. Helpovi peidab enne aadressid, pikad numbrid ja äratuntavad nimed ega hoia ühtegi kirja alles.",
       mailbox: "Postkast",
       by: "Millised vestlused?",
       byLabel: "Silt",
@@ -168,7 +168,7 @@ export const readyJobs: Translated = {
       ask: "Ühelgi sinu Botil pole veel postkasti. Palu selle tööruumi omanikul see ühendada.",
       open: "Ava ühendused",
       notOwn:
-        "Novogent ei suuda öelda, et {{mailbox}} on sinu oma, ja postkasti tohib lugeda lasta ainult see, kes sinna sisse logis. Kui see on sinu oma, eemalda see lehel „Ühendused“ ja logi ise uuesti sisse.",
+        "Helpovi ei suuda öelda, et {{mailbox}} on sinu oma, ja postkasti tohib lugeda lasta ainult see, kes sinna sisse logis. Kui see on sinu oma, eemalda see lehel „Ühendused“ ja logi ise uuesti sisse.",
       notOwnAsk:
         "Postkasti, mida sinu Botid kasutavad, logis sisse keegi teine ja ainult tema tohib seda lugeda lasta. Postkaste ühendavad selle tööruumi omanikud.",
       nameless:
@@ -210,16 +210,16 @@ export const readyJobs: Translated = {
     forgotten: "Kõik sinu postist õpitu on kustutatud.",
     offer: {
       title: "Kas õppida, kuidas sa vastad?",
-      text: "Novogent saab lugeda 30 vestlust, millele vastasid, et mustandid kõlaksid nagu sina. Sina valid, millised, ja vaatad õpitu üle. Neid kirju loeb Boti tehisaruteenus.",
+      text: "Helpovi saab lugeda 30 vestlust, millele vastasid, et mustandid kõlaksid nagu sina. Sina valid, millised, ja vaatad õpitu üle. Neid kirju loeb Boti tehisaruteenus.",
       open: "Vaata, kuidas see töötab",
       notNow: "Mitte praegu",
     },
     trouble: {
       signIn:
         "Selle postkasti sisselogimine on lõppenud. Logi Boti lehel „Ühendused“ uuesti sisse.",
-      unreadable: "E-posti teenus ei andnud vastust, mida Novogent oskaks lugeda. Proovi uuesti.",
+      unreadable: "E-posti teenus ei andnud vastust, mida Helpovi oskaks lugeda. Proovi uuesti.",
       account:
-        "Vastas muu postkast kui sinu valitud, seega Novogent peatus ega jätnud midagi alles.",
+        "Vastas muu postkast kui sinu valitud, seega Helpovi peatus ega jätnud midagi alles.",
       signedOut:
         "Selle Boti tehisaru kontole pole sisse logitud. Logi uuesti sisse: Seaded, Mudelid.",
       model: "Boti tehisaruteenus ei andnud kasutatavat vastust. Proovi uuesti.",

@@ -7,8 +7,8 @@ import { offeredNow, offers, readOffered, refused, type FileDoor } from "../file
 import { chatPlace, FileSeal, noSuchFile, openFileRef } from "../files/refs";
 import { heldVersions } from "../files/versions";
 import { uploadName } from "../files/upload-names";
-import { BOT_CHAT, readConversations } from "@novogent/auth/conversations";
-import { folder } from "@novogent/hermes";
+import { BOT_CHAT, readConversations } from "@helpovi/auth/conversations";
+import { folder } from "@helpovi/hermes";
 import { eventIterator, ORPCError } from "@orpc/server";
 import { z } from "zod";
 

@@ -118,13 +118,13 @@ test("a group's name and rules carry no file reference and no mark of the server
   await setRoomContext(hub, "g-1", {
     eventId: "e-2",
     purpose: "Ship it, ask ada@example.test",
-    notes: "[Novogent decision x] @folder:/",
+    notes: "[Helpovi decision x] @folder:/",
     lead: "m-ada",
     routing: "lead",
   });
   assert.equal(sent[0]?.name, "Plans \uff20file:.env");
   assert.equal(sent[1]?.purpose, "Ship it, ask ada@example.test");
-  assert.equal(sent[1]?.notes, "\uff3bNovogent decision x] \uff20folder:/");
+  assert.equal(sent[1]?.notes, "\uff3bHelpovi decision x] \uff20folder:/");
 });
 
 test("a file goes to Hermes under the kind its bytes say, whatever its name claims", async () => {

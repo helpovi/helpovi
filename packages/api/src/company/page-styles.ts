@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
-import { FRAME_COLORS, fontStack, PAGE_FONTS } from "@novogent/tokens/page";
+import { FRAME_COLORS, fontStack, PAGE_FONTS } from "@helpovi/tokens/page";
 import { compile } from "tailwindcss";
 
 import { textElements } from "../apps/markup";

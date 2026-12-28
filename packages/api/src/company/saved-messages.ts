@@ -1,9 +1,9 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import type { Tx } from "@novogent/db/audit";
-import { user } from "@novogent/db/schema/auth";
-import { savedMessage } from "@novogent/db/schema/saved-messages";
+import type { Database } from "@helpovi/db";
+import type { Tx } from "@helpovi/db/audit";
+import { user } from "@helpovi/db/schema/auth";
+import { savedMessage } from "@helpovi/db/schema/saved-messages";
 import { and, asc, eq, ne } from "drizzle-orm";
 import type { z } from "zod";
 

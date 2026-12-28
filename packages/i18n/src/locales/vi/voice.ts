@@ -54,11 +54,11 @@ export const voice: Translated = {
   listenTo: "Nghe {{name}}",
   problems: {
     micDenied:
-      "Novogent không dùng được mic. Hãy cho phép trang này dùng mic trong cài đặt trình duyệt rồi thử lại.",
+      "Helpovi không dùng được mic. Hãy cho phép trang này dùng mic trong cài đặt trình duyệt rồi thử lại.",
     micMissing: "Không tìm thấy mic. Hãy cắm mic rồi thử lại.",
     micBusy: "Một ứng dụng khác đang dùng mic. Hãy đóng ứng dụng đó rồi thử lại.",
     micInsecure:
-      "Trình duyệt chỉ cho trang bảo mật dùng mic. Hãy mở Novogent qua https rồi thử lại.",
+      "Trình duyệt chỉ cho trang bảo mật dùng mic. Hãy mở Helpovi qua https rồi thử lại.",
     micFailed: "Không bật được mic. Hãy thử lại.",
     notSetUp: "Chưa thiết lập nhập bằng giọng nói. Bạn vẫn có thể nhập bằng bàn phím.",
     nothingHeard: "Không nghe thấy gì. Hãy thử lại và nói gần mic hơn một chút.",
@@ -137,9 +137,9 @@ export const voice: Translated = {
     useKey: "Dùng khóa này",
     useKeyAll: "Dùng cho mọi Bot",
     checking: "Đang kiểm tra…",
-    keyPrivacy: "Hermes chỉ lưu khóa này cho {{name}}. Novogent sẽ không hiện lại khóa.",
+    keyPrivacy: "Hermes chỉ lưu khóa này cho {{name}}. Helpovi sẽ không hiện lại khóa.",
     keyPrivacyAll:
-      "Hermes lưu khóa này cho mọi Bot trên mọi máy tính. Novogent sẽ không hiện lại khóa.",
+      "Hermes lưu khóa này cho mọi Bot trên mọi máy tính. Helpovi sẽ không hiện lại khóa.",
     keyRejected: "Khóa này không dùng được. Hãy kiểm tra rồi dán lại.",
     keyNeeded: "Dán khóa cho giọng nói này trước đã.",
     failed: "Không đổi được giọng nói. Hãy thử lại.",
@@ -148,7 +148,7 @@ export const voice: Translated = {
     saved: "Đã lưu giọng nói cho {{name}} · {{voice}}",
     savedAll: "Đã lưu giọng nói cho mọi Bot · {{voice}}",
     hello: "Chào bạn, mình là {{name}}. Giọng của mình nghe như thế này.",
-    member: "Người thiết lập Novogent là người chọn giọng nói.",
+    member: "Người thiết lập Helpovi là người chọn giọng nói.",
     loadError:
       "Không đọc được cài đặt giọng nói. Kiểm tra xem Hermes có đang chạy không rồi thử lại.",
   },

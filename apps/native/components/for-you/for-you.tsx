@@ -1,5 +1,5 @@
-import type { DecisionView } from "@novogent/api/schemas/company";
-import type { BlockedCard } from "@novogent/api/schemas/hub";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import type { BlockedCard } from "@helpovi/api/schemas/hub";
 import {
   type Away,
   limitStanding,
@@ -9,7 +9,7 @@ import {
   type ShownRequest,
   stalledGoalStanding,
   type Standing,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   type Answered,
   answeredKey,
@@ -27,17 +27,17 @@ import {
   useWaitWords,
   type WaitingEntry,
   type Waits,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui-native/components/button";
-import { FilterPills } from "@novogent/ui-native/components/filter-pills";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { EmptyState, ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui-native/components/button";
+import { FilterPills } from "@helpovi/ui-native/components/filter-pills";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { EmptyState, ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useFocusEffect } from "expo-router";
 import { CircleAlert, Info, KanbanSquare } from "lucide-react-native";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
@@ -109,7 +109,7 @@ type Open = (key: string | undefined) => void;
  * of the person, the messages they asked to be reminded of, those that could not go at their time
  * and mail in their name that started nothing; reminders still to come fold under it.
  * Later puts an open item off for this person alone and Remove takes it off their list; both fold
- * under the list. What Novogent proposes and nobody waits on stands under it, after what people let
+ * under the list. What Helpovi proposes and nobody waits on stands under it, after what people let
  * their colleagues know.
  * A warning follows while the company's spending nears its budget; when nothing waits, neither in
  * the list nor over or under it, the Bots look back happy.

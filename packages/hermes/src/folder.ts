@@ -12,15 +12,15 @@ import { withPictures } from "./page-pictures";
 
 // The company's working folder through Hermes. Hermes's managed-files routes (`/api/files*`) list,
 // make folders and read files up to 100 MB inside the folder `HERMES_DASHBOARD_FILES_ROOT` names,
-// which the API host gets from the server. Novogent's plugin adds what they lack under
-// /api/plugins/novogent/files: move, the trash, search, a filtered list of every file under a
+// which the API host gets from the server. Helpovi's plugin adds what they lack under
+// /api/plugins/helpovi/files: move, the trash, search, a filtered list of every file under a
 // folder, how many entries a listing's folders hold, history, the resumable upload and reads of any
 // size. Every path here is relative to the folder, written with "/".
 
 type Api = Pick<HermesApi, "request" | "fetch">;
 type TextApi = Pick<HermesApi, "request" | "filesRoot">;
 
-const PLUGIN = "/api/plugins/novogent/files";
+const PLUGIN = "/api/plugins/helpovi/files";
 
 /** The largest file the resumable upload takes (plan section 7). */
 export const MAX_UPLOAD_BYTES = 300 * 1024 * 1024;

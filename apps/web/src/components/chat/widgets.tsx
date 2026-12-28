@@ -1,4 +1,4 @@
-import type { GoalView } from "@novogent/api/schemas/goals";
+import type { GoalView } from "@helpovi/api/schemas/goals";
 import {
   calendarFile,
   countsUp,
@@ -16,11 +16,11 @@ import {
   type WidgetDelta,
   type WidgetShare,
   type WidgetTone,
-} from "@novogent/core";
-import { useBudgetCard, useGoalWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import { useBudgetCard, useGoalWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, CalendarPlus, ChevronRight } from "lucide-react";

@@ -1,12 +1,12 @@
 import { routineJobSchema, type RoutineJob } from "../schemas/routines";
 
 // A ready routine that reads a person's mail or calendar says which one it is on the first line of
-// its instruction, as the reviews do. Novogent's plugin reads that line and keeps the run to what the
+// its instruction, as the reviews do. Helpovi's plugin reads that line and keeps the run to what the
 // job needs (`hermes-plugin/fence.py`), so no words of a mail and no edit of the routine lift it.
 
-const MARK = /^\s*\[novogent:job:([a-z-]{1,40})\]\s*/;
+const MARK = /^\s*\[helpovi:job:([a-z-]{1,40})\]\s*/;
 
-export const jobMark = (job: RoutineJob): string => `[novogent:job:${job}]`;
+export const jobMark = (job: RoutineJob): string => `[helpovi:job:${job}]`;
 
 /** The ready job an instruction is marked as; null for any other routine. */
 export function jobOf(prompt: string | null | undefined): RoutineJob | null {

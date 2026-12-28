@@ -83,7 +83,7 @@ Say in one short message what it gives, and ask where it should run:
 | A server of theirs: a VPS, or Coolify | It stays on their server and runs all the time. They need the server, a domain name for it and a model service's API key. |
 | A Honcho they already have            | You only connect it.                                                                                                      |
 
-"This computer" is the one Novogent runs on, which may itself be a server. When they do not know or do not mind, take this computer. When `memory.host` answers `unsupported` or `notInstalled`, it cannot run here, so leave that row out and recommend the cloud service. Then follow the part below for their choice.
+"This computer" is the one Helpovi runs on, which may itself be a server. When they do not know or do not mind, take this computer. When `memory.host` answers `unsupported` or `notInstalled`, it cannot run here, so leave that row out and recommend the cloud service. Then follow the part below for their choice.
 
 ### On this computer
 
@@ -96,7 +96,7 @@ Say what it costs. It needs a search model, and a plan such as ChatGPT's does no
    - Use the Docker that is there. On `dockerStopped`, start the one installed (Docker Desktop, OrbStack or Colima on a Mac, the `docker` service on Linux), turn on its start at sign-in, and read `memory.host` again. Never install a second one beside it: it would take over the `docker` command, and the containers of the first would seem gone. Install one only on `noDocker`, after you looked for these apps.
    - Mac with Homebrew: `brew install colima docker docker-compose`, link the Compose plugin as Homebrew's note after the install says, then `brew services start colima`, which also starts it after a restart. It needs no account and no window.
    - Mac without Homebrew: download Docker Desktop from docker.com and open its installer. The person confirms with their password. Turn on starting at sign-in. A large company needs a paid plan for it, so say so there.
-   - Linux: Docker's own packages with the Compose plugin, from docs.docker.com for this distribution. They need administrator rights. `dockerDenied` means that the user Novogent runs as is not in the `docker` group. Add it, and Novogent has to restart once.
+   - Linux: Docker's own packages with the Compose plugin, from docs.docker.com for this distribution. They need administrator rights. `dockerDenied` means that the user Helpovi runs as is not in the `docker` group. Add it, and Helpovi has to restart once.
    - When a step needs a right you do not have, ask the person for that one step in plain words.
 5. `memory.setUpHere` with a `keeper`: the name, role and `hue` of the Bot that keeps memory tidy, such as "Memory". It downloads Honcho, makes its database, passwords and keys, and turns memory on. No key of Honcho's is ever asked for. The first download can take longer than your call waits, and it goes on without you: read `memory.host` until `setup` is no longer `running`.
 6. Read `memory.service` back. Then save one fact they told you with `memory_save`, find it with `memory_search`, and tell them in one sentence that every Bot remembers now.
@@ -106,19 +106,19 @@ Say what it costs. It needs a search model, and a plan such as ChatGPT's does no
 Its own models do the work, so steps 2 to 4 above fall away. Read today's prices and the free credit at honcho.dev and say them first.
 
 1. The person signs up at app.honcho.dev, on your computer's screen (`ask_to_take_over`) or their own, and adds a payment method if it asks for one.
-2. Two workspaces are needed there: a shared one, such as `novogent-company`, and this computer's own, such as `novogent-private`. Each gets an API key limited to that workspace. A key for everything is refused.
+2. Two workspaces are needed there: a shared one, such as `helpovi-company`, and this computer's own, such as `helpovi-private`. Each gets an API key limited to that workspace. A key for everything is refused.
 3. Connect it as below, with `https://api.honcho.dev`.
 
 ### A server of theirs, or Coolify
 
-`assets/honcho/compose.yaml` in this guide's folder runs Honcho on a server, and its first lines name the settings. This Honcho cannot use the models chosen in Novogent. It needs an API key of a model service, OpenAI's or OpenRouter's, and its use is billed there and does not show on Novogent's Usage page. Make a key for it alone.
+`assets/honcho/compose.yaml` in this guide's folder runs Honcho on a server, and its first lines name the settings. This Honcho cannot use the models chosen in Helpovi. It needs an API key of a model service, OpenAI's or OpenRouter's, and its use is billed there and does not show on Helpovi's Usage page. Make a key for it alone.
 
 - **Coolify.** Create a resource of the kind Docker Compose Empty with that file, set the settings its first lines name, give the `honcho` service a domain and deploy. Coolify makes the passwords and HTTPS.
 - **Another server with Docker.** Put that file and `https.yaml` beside it in one folder, with the settings and `HONCHO_DOMAIN` in a `.env` file only its owner can read. The domain has to point to the server, and ports 80 and 443 have to be free. Run `docker compose -f compose.yaml -f https.yaml up -d`. When the server has a proxy already, add Honcho to that one and leave `https.yaml` out.
 
 You need their yes for the server, and access they give you: Coolify's page after they signed in, or an SSH login this computer already has. Change nothing else on it. Without access, give them the steps one at a time. Then open `https://<domain>/health`, which answers `ok`.
 
-The two workspaces and their keys come from one command inside the `honcho` container, `/app/.venv/bin/python -c "$NOVOGENT_KEYS"`. The person runs it, in Coolify under the resource's Terminal, because it prints the keys. Never run it yourself: the keys would be in this chat.
+The two workspaces and their keys come from one command inside the `honcho` container, `/app/.venv/bin/python -c "$HELPOVI_KEYS"`. The person runs it, in Coolify under the resource's Terminal, because it prints the keys. Never run it yourself: the keys would be in this chat.
 
 ### When it stops answering
 
@@ -131,4 +131,4 @@ What was said while it was down for longer than about ten minutes is not in it. 
 
 ### Connecting a Honcho that runs elsewhere
 
-`memory.connect` with its address, the two workspaces and a `keeper` as in step 5 above. Ask for both workspaces' keys with one `request_secret`; `find_novogent_action` lists their fields under `secrets`. The person types them even when you did the rest, because everything remembered goes to the address the card shows. Then do step 6.
+`memory.connect` with its address, the two workspaces and a `keeper` as in step 5 above. Ask for both workspaces' keys with one `request_secret`; `find_helpovi_action` lists their fields under `secrets`. The person types them even when you did the rest, because everything remembered goes to the address the card shows. Then do step 6.

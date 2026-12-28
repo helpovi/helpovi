@@ -464,7 +464,7 @@ export const chat: Translated = {
   picture: "Pilt Botilt {{name}}",
   pictureFailed: "Seda pilti ei saa näidata",
   pictureElsewhere:
-    "{{name}} asub arvutis, kus Novogent töötab, ja seda ei saa siin näidata. Pilti näeb selle arvuti Novogenti rakenduses.",
+    "{{name}} asub arvutis, kus Helpovi töötab, ja seda ei saa siin näidata. Pilti näeb selle arvuti Helpovi rakenduses.",
   pictureGone: "Faili {{name}} selles arvutis enam pole.",
   replyFile: {
     download: "Laadi alla",
@@ -927,7 +927,7 @@ export const chat: Translated = {
       paused: "Tööruum oli pausil.",
       budget: "Boti eelarve oli täis.",
       unreachable: "Botiga ei saadud ühendust.",
-      missed: "Novogent oli sel ajal ja päev pärast seda väljas.",
+      missed: "Helpovi oli sel ajal ja päev pärast seda väljas.",
       refused: "Vestlus ei võtnud sõnumit vastu.",
       unknown: "Ühendus katkes saatmise ajal. Vaata vestlusesse, enne kui uuesti saadad.",
       old: "Bot töötab jälle, kuid sõnum on üle päeva vana.",

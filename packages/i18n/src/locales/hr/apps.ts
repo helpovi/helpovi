@@ -90,9 +90,9 @@ export const apps: Translated = {
     preview: "Fotografija koju ste snimili",
     limit: "Snimka može trajati najviše 10 minuta.",
     refused:
-      "Uređaj ne dopušta Novogentu pristup. Dopustite ga u postavkama preglednika ili uređaja pa pokušajte ponovno.",
-    missing: "Na ovom uređaju nema ničega što bi Novogent mogao koristiti za snimanje.",
-    insecure: "Radi samo kad je Novogent otvoren na https adresi.",
+      "Uređaj ne dopušta Helpoviju pristup. Dopustite ga u postavkama preglednika ili uređaja pa pokušajte ponovno.",
+    missing: "Na ovom uređaju nema ničega što bi Helpovi mogao koristiti za snimanje.",
+    insecure: "Radi samo kad je Helpovi otvoren na https adresi.",
     failed: "Snimanje nije pokrenuto. Možda ga koristi druga aplikacija.",
     retry: "Pokušaj ponovno",
   },

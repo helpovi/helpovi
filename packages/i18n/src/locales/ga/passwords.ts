@@ -115,7 +115,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Eochracha",
-    note: "Anseo a choinnítear na heochracha a thug ceangail agus seirbhísí don Bhot {{name}}, in éineacht leis na cinn a chuireann tú féin leis dá chuid orduithe. Ní thaispeánann Novogent luach eochrach riamh.",
+    note: "Anseo a choinnítear na heochracha a thug ceangail agus seirbhísí don Bhot {{name}}, in éineacht leis na cinn a chuireann tú féin leis dá chuid orduithe. Ní thaispeánann Helpovi luach eochrach riamh.",
     empty:
       "Níl aon eochair ann fós. Nuair a chuirfidh {{name}} ceangal leis a bhfuil eochair ag teastáil uaidh, feicfidh tú anseo í. Is féidir leat féin eochair a chur leis do script nó d’ordú.",
     add: "Cuir eochair leis",

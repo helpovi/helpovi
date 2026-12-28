@@ -1,10 +1,10 @@
-import { documents, type HermesHub } from "@novogent/hermes";
+import { documents, type HermesHub } from "@helpovi/hermes";
 import {
   findOffice,
   installOffice,
   OfficeError,
   officeDownload,
-} from "@novogent/installer/documents";
+} from "@helpovi/installer/documents";
 import { tmpdir } from "node:os";
 
 import type { Context } from "../context";
@@ -64,7 +64,7 @@ async function runSetup(context: Where): Promise<void> {
     problem = "try";
     at("try");
     asked.delete(hub);
-    const { bytes } = await exportWord(hub.api, { name: "Novogent", text: "# Novogent\n\nOK\n" });
+    const { bytes } = await exportWord(hub.api, { name: "Helpovi", text: "# Helpovi\n\nOK\n" });
     if (program && !(await drawPdf(program, bytes, "docx")))
       throw new Error("LibreOffice drew nothing");
     setup = { state: "idle" };

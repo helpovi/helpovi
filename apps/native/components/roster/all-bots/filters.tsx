@@ -1,8 +1,8 @@
-import type { Section } from "@novogent/api/schemas/roster";
-import type { RosterRow } from "@novogent/core";
-import { type BotsFilter, keepsBot, sectionFilter } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { FilterPills } from "@novogent/ui-native/components/filter-pills";
+import type { Section } from "@helpovi/api/schemas/roster";
+import type { RosterRow } from "@helpovi/core";
+import { type BotsFilter, keepsBot, sectionFilter } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { FilterPills } from "@helpovi/ui-native/components/filter-pills";
 import { View } from "react-native";
 
 /**

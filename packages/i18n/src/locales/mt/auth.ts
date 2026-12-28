@@ -4,25 +4,25 @@ export const auth: Translated = {
   signIn: "Idħol",
   signOut: "Oħroġ",
   welcomeBack: "Merħba mill-ġdid",
-  signInHint: "L-ewwel darba hawn? Itlob link ta’ stedina lil min installa Novogent.",
-  ownerTitle: "Issettja Novogent",
+  signInHint: "L-ewwel darba hawn? Itlob link ta’ stedina lil min installa Helpovi.",
+  ownerTitle: "Issettja Helpovi",
   ownerIntro:
     "Int l-ewwel persuna hawn. Tista’ tmexxi dan l-ispazju tax-xogħol u tistieden lil ħaddieħor.",
   dataMissing:
-    "Jekk dan in-Novogent diġà kellu kumpanija, ieqaf hawn: id-dejta tagħha mhix ikkonnettjata ma’ dan is-server.",
+    "Jekk dan in-Helpovi diġà kellu kumpanija, ieqaf hawn: id-dejta tagħha mhix ikkonnettjata ma’ dan is-server.",
   dataMissingCheck:
-    "F’dak il-każ toħloqx kont hawn. Erġa’ kkonnettja f’/opt/data l-volum jew il-folder li kien iżomm il-kumpanija u rristartja Novogent. Il-kumpanija terġa’ tiġi kif kienet. Jekk dan hu Novogent ġdid, kompli hawn taħt.",
+    "F’dak il-każ toħloqx kont hawn. Erġa’ kkonnettja f’/opt/data l-volum jew il-folder li kien iżomm il-kumpanija u rristartja Helpovi. Il-kumpanija terġa’ tiġi kif kienet. Jekk dan hu Helpovi ġdid, kompli hawn taħt.",
   dataLost:
     "Dan is-server ma jżommx id-dejta tiegħu. Kull ma fih jintilef meta s-server jiġi aġġornat jew mibdul. Ikkonnettja volum b’isem jew folder f’/opt/data qabel ma toħloq il-kont.",
   ownerCode: "Kodiċi tal-issettjar",
   ownerCodeHint:
-    "Il-kodiċi li ħareġ fi tmiem l-installazzjoni, jew NOVOGENT_OWNER_CODE f’container.",
+    "Il-kodiċi li ħareġ fi tmiem l-installazzjoni, jew HELPOVI_OWNER_CODE f’container.",
   ownerCodeMissing: "Daħħal il-kodiċi tal-issettjar",
   invitedTitle: "Għandek stedina",
   invitedIntro: "Oħloq kont biex taħdem mal-Bots ta’ dan l-ispazju tax-xogħol.",
   createAccount: "Oħloq kont",
   toSignIn: "Mur għad-dħul",
-  unreachable: "Novogent mhux qed jirrispondi bħalissa.",
+  unreachable: "Helpovi mhux qed jirrispondi bħalissa.",
   name: "Isem",
   email: "Email",
   password: "Password",

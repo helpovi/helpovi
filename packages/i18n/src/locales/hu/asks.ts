@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Elment egy modellszervert az összes Bot számára",
       },
       backups: {
-        restore: "Ebben a Novogentben mindent lecserél egy biztonsági mentésre, majd újraindítja",
+        restore: "Ebben a Helpoviban mindent lecserél egy biztonsági mentésre, majd újraindítja",
         setS3: "Beállítja a tárhelyet, ahová a biztonsági mentések feltöltődnek",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Felold egy jelszókezelőt",
       },
       remoteAccess: {
-        change: "Módosítja, hogyan érhető el a Novogent kívülről",
+        change: "Módosítja, hogyan érhető el a Helpovi kívülről",
       },
       routines: {
         saveHook: "Beállítja egy rutin webhookját és annak titkos kulcsát",

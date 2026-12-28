@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Preseli delovni prostor",
-  intro: "Prenesite nastavitve in Bote v drug Novogent ali jih uvozite iz drugega.",
+  intro: "Prenesite nastavitve in Bote v drug Helpovi ali jih uvozite iz drugega.",
   settings: {
     title: "Nastavitve delovnega prostora",
     explain:
-      "Pravilnik delovanja, cilji, projekti, proračuni ter podatki o tem, kdo je vodja posameznega Bota in za kaj Bot skrbi, vse v eni datoteki. Drugi Novogent nastavitve uvozi kot spremembe svojega lastnika; vsaka je v zgodovini sprememb in jo je mogoče razveljaviti. Ljudje, nazivi in zgodovina ostanejo tukaj.",
+      "Pravilnik delovanja, cilji, projekti, proračuni ter podatki o tem, kdo je vodja posameznega Bota in za kaj Bot skrbi, vse v eni datoteki. Drugi Helpovi nastavitve uvozi kot spremembe svojega lastnika; vsaka je v zgodovini sprememb in jo je mogoče razveljaviti. Ljudje, nazivi in zgodovina ostanejo tukaj.",
     export: "Izvozi nastavitve",
     exporting: "Izvažanje…",
     exportFailed: "Nastavitev ni bilo mogoče izvoziti. Poskusite znova.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Uvažanje…",
     ownerOnly:
       "Nastavitve in Bote iz tega delovnega prostora lahko izvozi ali vanj uvozi samo lastnik.",
-    notSettings: "To ni datoteka z nastavitvami Novogenta.",
+    notSettings: "To ni datoteka z nastavitvami Helpovija.",
     tooLong: "Pravilnik delovanja v tej datoteki je predolg za navodila Botov.",
     unreachable:
       "Podatkov o Botih trenutno ni mogoče prebrati, zato ni nič uvoženo. Poskusite znova čez trenutek.",

@@ -37,7 +37,7 @@ const session = {
 /** An API host that answers every request with these sessions. */
 function hub(sessions: unknown[], bodies: unknown[] = []) {
   const request: HermesApi["request"] = async (_method, path, options) => {
-    assert.equal(path, "/api/plugins/novogent/usage/work");
+    assert.equal(path, "/api/plugins/helpovi/usage/work");
     bodies.push(options.body);
     return options.schema.parse({ sessions, more: false });
   };

@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "שמירת שרת מודלים לכל הבוטים",
       },
       backups: {
-        restore: "החלפת כל הנתונים של Novogent בגיבוי והפעלה מחדש",
+        restore: "החלפת כל הנתונים של Helpovi בגיבוי והפעלה מחדש",
         setS3: "הגדרת האחסון שאליו מועלים הגיבויים",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "פתיחת הנעילה של מנהל סיסמאות",
       },
       remoteAccess: {
-        change: "שינוי הדרך שבה ניגשים ל-Novogent מבחוץ",
+        change: "שינוי הדרך שבה ניגשים ל-Helpovi מבחוץ",
       },
       routines: {
         saveHook: "הגדרת ה-Webhook של שגרה והמפתח הסודי שלו",

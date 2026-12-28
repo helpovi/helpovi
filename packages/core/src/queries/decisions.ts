@@ -1,12 +1,12 @@
-import type { Bot } from "@novogent/api/schemas/bots";
+import type { Bot } from "@helpovi/api/schemas/bots";
 import {
   FROM_NOW_ON,
   lastingOf,
   lastsUntil,
   type DecisionView,
-} from "@novogent/api/schemas/company";
-import { ruleChangeSchema } from "@novogent/api/schemas/rules";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/company";
+import { ruleChangeSchema } from "@helpovi/api/schemas/rules";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
@@ -53,7 +53,7 @@ export function useNamesOfBots(rows: readonly { bot: Bot }[] | undefined): NameO
   }, [rows, bots.data, t, language, sayBot]);
 }
 
-/** Whether an escalation holds one of Novogent's actions, which runs once an owner allows it. */
+/** Whether an escalation holds one of Helpovi's actions, which runs once an owner allows it. */
 export const holdsAction = (view: Pick<DecisionView, "kind" | "data">): boolean =>
   view.kind === "escalation" && Boolean(view.data?.action);
 
@@ -195,7 +195,7 @@ export function useDecisionText({ botName, me }: { botName: NameOfBot; me: strin
                 (view.kind === "change"
                   ? t("company.decisions.changeTitle", { field: field(view) })
                   : t("company.decisions.detailTitle")));
-    // The answers to a draft, a takeover and an owner's action are Novogent's own, so they read in
+    // The answers to a draft, a takeover and an owner's action are Helpovi's own, so they read in
     // the person's language.
     const option = (view: DecisionView, id: string | null): string | null =>
       id === FROM_NOW_ON && lastingOf(view) && !holdsAction(view)

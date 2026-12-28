@@ -3,7 +3,7 @@ import type {
   Onboarding,
   OnboardingStep,
   ReadinessItem,
-} from "@novogent/api/schemas/setup";
+} from "@helpovi/api/schemas/setup";
 
 // How a client lays out `setup.readiness`: what still needs doing first, then what is ready, what
 // is optional and what this installation does not have. An optional item that could not be read

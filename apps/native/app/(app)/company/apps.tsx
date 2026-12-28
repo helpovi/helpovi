@@ -1,9 +1,9 @@
-import type { AppSummary } from "@novogent/api/schemas/apps";
-import { useCompanyApps, useRemoveApp } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Page } from "@novogent/ui-native/components/page";
-import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
+import type { AppSummary } from "@helpovi/api/schemas/apps";
+import { useCompanyApps, useRemoveApp } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Page } from "@helpovi/ui-native/components/page";
+import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
 import { router, useLocalSearchParams } from "expo-router";
 import { ArrowUpRight, Trash2 } from "lucide-react-native";
 import { View } from "react-native";

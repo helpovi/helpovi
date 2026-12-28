@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { company, provision, type HermesHub } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { company, provision, type HermesHub } from "@helpovi/hermes";
 
-import { relinkPlugins } from "@novogent/hermes/plugin-links";
+import { relinkPlugins } from "@helpovi/hermes/plugin-links";
 
 import { RemoteHome } from "./remote";
 import { discoverBots } from "./identity";
@@ -22,7 +22,7 @@ export const joinFailed = (db: Database, botId: string): boolean =>
 const LOOK_EVERY_MS = 30_000;
 
 /**
- * Brings every Bot of the company's own computer in that was made outside Novogent, once each: all
+ * Brings every Bot of the company's own computer in that was made outside Helpovi, once each: all
  * of them when the server takes the channel (`start`), then the ones that appear (`look`). A Bot
  * whose plugin somebody turned off in Hermes stays as it is. One that cannot be brought in is left to
  * its page, which says so and offers to try again.

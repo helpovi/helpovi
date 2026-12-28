@@ -1,7 +1,7 @@
-import type { LearnedFact, LinkedMemorySpace } from "@novogent/api/schemas/memory";
-import { useAboutName, useFactsFailure, useLinkedFacts } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { LearnedFact, LinkedMemorySpace } from "@helpovi/api/schemas/memory";
+import { useAboutName, useFactsFailure, useLinkedFacts } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useId } from "react";
 
 import { useBotNames } from "@/lib/use-bot-names";

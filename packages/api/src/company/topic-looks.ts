@@ -1,12 +1,12 @@
-import type { Database } from "@novogent/db";
-import { topicIcon, topicOrder } from "@novogent/db/schema/topics";
+import type { Database } from "@helpovi/db";
+import { topicIcon, topicOrder } from "@helpovi/db/schema/topics";
 import { and, eq, inArray } from "drizzle-orm";
 
 import type { DrawnIcon } from "../schemas/icons";
 import type { Topic } from "../schemas/topics";
 import { iconMask } from "./page-styles";
 
-// What Novogent keeps of a topic beside Hermes's session: its icon, one for everyone who reads it,
+// What Helpovi keeps of a topic beside Hermes's session: its icon, one for everyone who reads it,
 // and each person's own order of the topics pinned with a Bot.
 
 /** The icons of a Bot's `topics`, by topic; one the installed set cannot draw is left out. */

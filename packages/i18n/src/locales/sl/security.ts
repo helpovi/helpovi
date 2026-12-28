@@ -43,7 +43,7 @@ export const security: Translated = {
   authenticator: {
     title: "Aplikacija za preverjanje pristnosti",
     footer:
-      "Za geslom Novogent zahteva še kodo, ki jo pokaže aplikacija v telefonu. Ključ za dostop kode ne potrebuje.",
+      "Za geslom Helpovi zahteva še kodo, ki jo pokaže aplikacija v telefonu. Ključ za dostop kode ne potrebuje.",
     on: "Vklopljena",
     off: "Izklopljena",
     needsPassword: "Najprej nastavite geslo. Ključ za dostop kode ne potrebuje.",
@@ -62,11 +62,11 @@ export const security: Translated = {
     download: "Prenesi",
     share: "Shrani ali deli",
     saved: "Kode so shranjene",
-    fileName: "novogent-rezervne-kode",
-    appTitle: "Dodajte Novogent v aplikacijo",
+    fileName: "helpovi-rezervne-kode",
+    appTitle: "Dodajte Helpovi v aplikacijo",
     appBody: "To skenirajte z aplikacijo za preverjanje in vnesite šest števk, ki jih pokaže.",
     appHere:
-      "Novogent dodajte v aplikacijo za preverjanje v tem telefonu in vnesite šest števk, ki jih pokaže.",
+      "Helpovi dodajte v aplikacijo za preverjanje v tem telefonu in vnesite šest števk, ki jih pokaže.",
     openApp: "Odpri v aplikaciji",
     noApp: "Nobena aplikacija v tem telefonu ne sprejme ključa. Kopirajte ga in dodajte ročno.",
     key: "Ali vtipkajte ta ključ",
@@ -83,16 +83,16 @@ export const security: Translated = {
     scan: "Skenirajte to kodo s telefonom. Deluje enkrat, pet minut, in telefon prijavi z vašim računom, zato je ne kažite nikomur drugemu.",
     done: "Telefon je prijavljen.",
     unreachable:
-      "Telefon tega Novogenta še ne doseže, ker se odziva samo na svojem računalniku. Lastnik lahko to spremeni v Nastavitve > Oddaljeni dostop.",
+      "Telefon tega Helpovija še ne doseže, ker se odziva samo na svojem računalniku. Lastnik lahko to spremeni v Nastavitve > Oddaljeni dostop.",
     failed: "Kode ni bilo mogoče ustvariti. Preverite povezavo in poskusite znova.",
   },
   devices: {
-    phoneApp: "Telefonska aplikacija Novogent",
+    phoneApp: "Telefonska aplikacija Helpovi",
     title: "Naprave",
     footer: "Odjava konča prijavo v tisti napravi. Pozneje se lahko v njej znova prijavite.",
     thisDevice: "Ta naprava",
     lastActive: "Nazadnje v uporabi: {{time}}",
-    desktop: "Namizna aplikacija Novogent",
+    desktop: "Namizna aplikacija Helpovi",
     unknown: "Neznana naprava",
     signOut: "Odjavi",
     signOutOthers: "Odjavi vse druge naprave",

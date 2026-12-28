@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { chatWait, type WaitCondition } from "@novogent/db/schema/chat-waits";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { chatWait, type WaitCondition } from "@helpovi/db/schema/chat-waits";
 import {
   and,
   asc,
@@ -34,7 +34,7 @@ import { waitNote } from "./note";
 import { OpenQuestions } from "./questions";
 
 const MINUTE = 60_000;
-/** A page is asked less often than Novogent's own records, because it is somebody else's server. */
+/** A page is asked less often than Helpovi's own records, because it is somebody else's server. */
 const PAGE_EVERY_MS = 5 * MINUTE;
 /** Tries to go on with the chat before the wait counts as failed; the pause between them doubles. */
 const TRIES_MAX = 6;

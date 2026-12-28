@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "{{name}}としてログイン中",
     workspaces: "自分のワークスペース",
     remove: "このスマートフォンから削除",
-    connected: "{{host}}はNovogentです。",
+    connected: "{{host}}はHelpoviです。",
     offline: "{{host}}が応答しません。接続か、サーバーが起動しているか確認してください。",
     serverTooOld: {
       title: "このワークスペースはアップデートが必要です",
-      body: "{{host}}のNovogentはこのアプリが対応するものより古いバージョンです。オーナーがWebの「設定」の「サーバー」でアップデートできます。",
+      body: "{{host}}のHelpoviはこのアプリが対応するものより古いバージョンです。オーナーがWebの「設定」の「サーバー」でアップデートできます。",
     },
     appTooOld: {
       title: "このアプリはアップデートが必要です",
       reopen:
-        "{{host}}は新しいNovogentを使っていて、アップデートを配信しています。アプリを閉じて開き直してください。",
+        "{{host}}は新しいHelpoviを使っていて、アップデートを配信しています。アプリを閉じて開き直してください。",
       install:
-        "{{host}}はこのアプリが対応するものより新しいNovogentを使っています。最新のアプリをインストールして、開き直してください。",
+        "{{host}}はこのアプリが対応するものより新しいHelpoviを使っています。最新のアプリをインストールして、開き直してください。",
     },
   },
   signIn: {
@@ -32,7 +32,7 @@ export const phone: Translated = {
     scan: "コードをスキャン",
     where:
       "ログイン済みのコンピューターで「設定」の「ログインとセキュリティ」を開き、コードを表示してください。",
-    body: "自分のNovogentのコードをスキャンしたばかりの場合だけ、続けてください。",
+    body: "自分のHelpoviのコードをスキャンしたばかりの場合だけ、続けてください。",
     noCamera:
       "アプリがカメラを使えません。スマートフォンの設定で許可するか、アドレスを入力してください。",
     unreachable:
@@ -48,9 +48,9 @@ export const phone: Translated = {
     bodyAndroid:
       "アプリに戻ると顔、指紋、画面ロックを求めます。アプリの切り替え画面では内容を隠し、アプリのスクリーンショットは撮れません。",
     noPasscode: "先にスマートフォンの設定で画面ロックを設定してください。",
-    locked: "Novogentはロックされています",
+    locked: "Helpoviはロックされています",
     unlock: "ロック解除",
-    ask: "Novogentのロックを解除",
+    ask: "Helpoviのロックを解除",
   },
   files: {
     from: "どこから？",
@@ -73,12 +73,12 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "スマートフォンがNovogentの通知をブロックしています。設定で許可してから、オンにしてください。",
+      "スマートフォンがHelpoviの通知をブロックしています。設定で許可してから、オンにしてください。",
     noPush:
       "このスマートフォンはGoogle Playで通知の登録ができませんでした。あとでもう一度お試しください。",
-    general: "新しいお知らせがあります。Novogentを開いて確認してください。",
+    general: "新しいお知らせがあります。Helpoviを開いて確認してください。",
     sending: "回答を送信中",
-    failed: "回答は受け付けられませんでした。Novogentを開いて回答してください。",
+    failed: "回答は受け付けられませんでした。Helpoviを開いて回答してください。",
     gone: "この通知の対象はもうありません。",
     channel: {
       requests: "依頼と決定",
@@ -91,7 +91,7 @@ export const phone: Translated = {
   progress: {
     channel: "作業中のボット",
     stopping: "停止中",
-    failed: "停止できませんでした。Novogentを開いてください",
+    failed: "停止できませんでした。Helpoviを開いてください",
   },
   board: {
     choose: "選択",
@@ -133,9 +133,9 @@ export const phone: Translated = {
     sendLink: "リンクを送信",
     openPhoneSettings: "スマートフォンの設定を開く",
     notifyAlways:
-      "ボットが完了したとき、対応が必要なとき、ルーティンからのお知らせがあるときは、アプリを閉じていてもNovogentが知らせます。",
+      "ボットが完了したとき、対応が必要なとき、ルーティンからのお知らせがあるときは、アプリを閉じていてもHelpoviが知らせます。",
     notifyWhileOpen:
-      "ボットが完了したとき、対応が必要なとき、ルーティンからのお知らせがあるときは、アプリを開いている間Novogentが知らせます。閉じると、ここには何も届きません。",
+      "ボットが完了したとき、対応が必要なとき、ルーティンからのお知らせがあるときは、アプリを開いている間Helpoviが知らせます。閉じると、ここには何も届きません。",
     notifyUnsupported:
       "このスマートフォンには通知を運ぶGoogle Play開発者サービスがないため、通知は届きません。",
     menuHint:
@@ -177,9 +177,9 @@ export const phone: Translated = {
       "このスマートフォンは{{address}}のワークスペースに接続できなくなります。そのあとは{{next}}で開いてください。",
     leavingPhoneThere:
       "このスマートフォンはワークスペースに接続できなくなります。そのあとはサーバー本体のコンピューターのhttp://localhost:{{port}}でしか開けません。",
-    elsewhere: "Novogentは新しいアドレスに移行中です。少ししたらそこで開いてください。",
+    elsewhere: "Helpoviは新しいアドレスに移行中です。少ししたらそこで開いてください。",
     onlyThere:
-      "Novogentはサーバー本体のコンピューターでしか開けなくなりました。そこでこのアドレスを使ってください。",
+      "Helpoviはサーバー本体のコンピューターでしか開けなくなりました。そこでこのアドレスを使ってください。",
     notThereYet:
       "このスマートフォンから新しいアドレスはまだ応答がありません。少ししてからもう一度お試しください。",
   },

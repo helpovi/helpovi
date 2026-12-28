@@ -1,6 +1,6 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
 import { Eye, EyeOff } from "lucide-react-native";
 import { type ComponentProps, useState } from "react";
 import { View } from "react-native";

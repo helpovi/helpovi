@@ -2,9 +2,9 @@ import { moveReviews, rewordReviews } from "./review-prompts";
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test, type TestContext } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub, type routines } from "@novogent/hermes";
+import { user } from "@helpovi/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub, type routines } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { toRoutine } from "../routers/routines";
@@ -115,7 +115,7 @@ test("the reviews move to the Bot the company picks: made there, taken off every
   const hermes = await reviews(t, [
     { id: "a1", profile: "ada", name: "[bot:ada] Weekly review", prompt: weekly.prompt },
     { id: "a2", profile: "ada", name: "[bot:ada] Nightly review", prompt: nightly.prompt },
-    // A person's own routine with the same name is not Novogent's review.
+    // A person's own routine with the same name is not Helpovi's review.
     { id: "a3", profile: "ada", name: "[bot:ada] Weekly review", prompt: "Count the orders." },
   ]);
   await hermes.sync("bora");
@@ -341,7 +341,7 @@ test("a week's scorecard has each goal's value that week and the week before, an
   );
 });
 
-test("a review routine reads as Novogent's review while it keeps Novogent's name, and as itself once renamed", () => {
+test("a review routine reads as Helpovi's review while it keeps Helpovi's name, and as itself once renamed", () => {
   const routine = (name: string, prompt: string) =>
     toRoutine("b~11111111111111111111111111111111", {
       id: "r1",
@@ -352,5 +352,5 @@ test("a review routine reads as Novogent's review while it keeps Novogent's name
   assert.equal(routine("Weekly review", weekly.prompt).review, "weekly_review");
   assert.equal(routine("Nightly review", nightly.prompt).review, "nightly_review");
   assert.equal(routine("Friday wrap-up", weekly.prompt).review, null, "a person's name stays");
-  assert.equal(routine("Weekly review", "Count the orders.").review, null, "not Novogent's review");
+  assert.equal(routine("Weekly review", "Count the orders.").review, null, "not Helpovi's review");
 });

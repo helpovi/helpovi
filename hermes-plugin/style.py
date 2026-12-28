@@ -1,12 +1,12 @@
-"""How a Bot answers: the tone, the length and the rules a person set on its page in Novogent.
+"""How a Bot answers: the tone, the length and the rules a person set on its page in Helpovi.
 
-The choice is a plugin setting of the Bot's profile (`plugins.entries.novogent.settings.answer_style`
+The choice is a plugin setting of the Bot's profile (`plugins.entries.helpovi.settings.answer_style`
 in its config.yaml), apart from its instructions (SOUL.md), so choosing a tone never touches what a
 person wrote there. Hermes copies it with a duplicated profile and keeps it in an exported one. As a
 system prompt section it reaches every session: chats, routines, board tasks and messaging platforms.
 """
 
-SECTION = "novogent.answer-style"
+SECTION = "helpovi.answer-style"
 KEY = "answer_style"
 # The same limit as ANSWER_RULES_MAX in packages/api/src/schemas/bots.ts.
 RULES_MAX_CHARS = 1200

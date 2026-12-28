@@ -159,7 +159,7 @@ export const memory: Translated = {
       undated: "{{who}} a eliminat ultima zi",
       forgot: "{{who}} a șters",
       undid: "{{who}} a anulat o modificare",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Modificare anulată",
     },
   },
@@ -205,13 +205,13 @@ export const memory: Translated = {
     offSteps:
       "Ca să o activezi, alege modelele memoriei, apoi configureaz-o pe acest computer sau folosește un Honcho pe care îl ai deja.",
     ownHoncho: "Folosește un Honcho pe care îl ai deja",
-    offNotAdmin: "Memoria este dezactivată. O poate activa aici persoana care a instalat Novogent.",
+    offNotAdmin: "Memoria este dezactivată. O poate activa aici persoana care a instalat Helpovi.",
     connect: "Activează",
     address: "Adresa Honcho",
     addressHint: "Unde răspunde Honcho, de exemplu https://honcho.example.com.",
     companyWorkspace: "Spațiu de lucru Honcho comun",
     companyWorkspaceHint:
-      "Spațiul de lucru Honcho folosit de toate computerele conectate la acest server Novogent.",
+      "Spațiul de lucru Honcho folosit de toate computerele conectate la acest server Helpovi.",
     companyKey: "Cheia spațiului de lucru comun",
     privateWorkspace: "Spațiul de lucru al acestui computer",
     privateWorkspaceHint:
@@ -230,7 +230,7 @@ export const memory: Translated = {
       "Aceste spații de lucru nu pot fi folosite împreună. Fiecare zonă de memorie are nevoie de propriul spațiu de lucru.",
     notReachable: "Niciun Honcho nu răspunde la această adresă.",
     ownAddress:
-      "Aceasta este adresa Novogent, cea pe care o primește Honcho. Scrie adresa la care răspunde chiar Honcho.",
+      "Aceasta este adresa Helpovi, cea pe care o primește Honcho. Scrie adresa la care răspunde chiar Honcho.",
     failed: "Nu s-a putut activa memoria. Încearcă din nou.",
     linked: {
       title: "Alte computere",
@@ -333,7 +333,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Memorie pe acest computer",
-    body: "Novogent configurează Honcho în Docker pe computerul pe care rulează, îl conectează și activează memoria. Din afară nu se poate ajunge la el.",
+    body: "Helpovi configurează Honcho în Docker pe computerul pe care rulează, îl conectează și activează memoria. Din afară nu se poate ajunge la el.",
     action: "Configurează memoria",
     again: "Reîncearcă",
     needsModels: "Alege întâi, mai sus, modelul de gândire și modelul de căutare ale memoriei.",
@@ -349,28 +349,28 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Acest Novogent rulează fără un folder de instalare, așa că nu poate configura Honcho. Folosește mai jos un Honcho al tău.",
+        "Acest Helpovi rulează fără un folder de instalare, așa că nu poate configura Honcho. Folosește mai jos un Honcho al tău.",
       unsupported:
-        "Novogent configurează automat Honcho pe Linux și macOS. Pe acest computer, folosește mai jos un Honcho pe care îl rulezi tu.",
+        "Helpovi configurează automat Honcho pe Linux și macOS. Pe acest computer, folosește mai jos un Honcho pe care îl rulezi tu.",
       noDocker:
         "Memoria rulează pe Honcho în Docker, iar Docker cu Compose lipsește de pe acest computer. Cere-i Botului principal să configureze memoria sau instalează tu Docker, apoi verifică din nou.",
       dockerStopped: "Docker este instalat, dar nu rulează. Pornește-l, apoi verifică din nou.",
       dockerDenied:
-        "Docker refuză contul sub care rulează Novogent. Adaugă acel cont în grupul docker, repornește Novogent, apoi verifică din nou.",
+        "Docker refuză contul sub care rulează Helpovi. Adaugă acel cont în grupul docker, repornește Helpovi, apoi verifică din nou.",
     },
     problems: {
-      notInstalled: "Acest Novogent rulează fără un folder de instalare.",
-      unsupported: "Novogent configurează automat Honcho doar pe Linux și macOS.",
+      notInstalled: "Acest Helpovi rulează fără un folder de instalare.",
+      unsupported: "Helpovi configurează automat Honcho doar pe Linux și macOS.",
       noDocker: "Docker cu Compose lipsește de pe acest computer.",
       dockerStopped: "Docker nu rulează. Pornește-l și încearcă din nou.",
-      dockerDenied: "Docker refuză contul sub care rulează Novogent.",
+      dockerDenied: "Docker refuză contul sub care rulează Helpovi.",
       memoryOn: "Memoria este deja activată.",
       noModels: "Alege întâi modelul de gândire și modelul de căutare ale memoriei.",
       portsBusy:
         "Alt program ocupă porturile de care Honcho are nevoie pe acest computer. Eliberează-le și încearcă din nou.",
       download:
         "Nu s-a putut descărca Honcho. Verifică conexiunea la internet și încearcă din nou.",
-      start: "Honcho nu a pornit. Încearcă din nou; motivul apare în jurnalul Novogent.",
+      start: "Honcho nu a pornit. Încearcă din nou; motivul apare în jurnalul Helpovi.",
       timeout: "Honcho nu a răspuns la timp. Încearcă din nou.",
       connect: "Honcho rulează, dar memoria nu s-a putut activa. Încearcă din nou.",
       failed: "Configurarea s-a oprit. Încearcă din nou.",
@@ -402,7 +402,7 @@ export const memory: Translated = {
     perMillion: "{{price}} la un milion de tokenuri",
     reads: "limită de tokenuri: {{tokens}}",
     sizeNote:
-      "Memoria caută cu vectori de dimensiunea {{dimensions}}. Novogent încearcă întâi modelul ales și îl păstrează doar dacă răspunde la această dimensiune.",
+      "Memoria caută cu vectori de dimensiunea {{dimensions}}. Helpovi încearcă întâi modelul ales și îl păstrează doar dacă răspunde la această dimensiune.",
     typeOne: "Folosește un model care nu este în listă",
     embeddingNote:
       "Alege-l o singură dată: ce a păstrat deja memoria a fost indexat cu modelul dinainte, iar unul nou găsește mai greu.",

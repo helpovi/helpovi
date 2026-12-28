@@ -1,7 +1,7 @@
-import type { ChoiceSet } from "@novogent/api/schemas/card-choices";
-import { useChoiceWords, usePressChoice, useWhen } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { ChoiceSet } from "@helpovi/api/schemas/card-choices";
+import { useChoiceWords, usePressChoice, useWhen } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useId } from "react";
 
 import { useBoardBots } from "./live";

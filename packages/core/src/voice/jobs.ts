@@ -1,5 +1,5 @@
-import type { BoardCard } from "@novogent/api/schemas/board";
-import type { DecisionView } from "@novogent/api/schemas/company";
+import type { BoardCard } from "@helpovi/api/schemas/board";
+import type { DecisionView } from "@helpovi/api/schemas/company";
 
 import type { Helper, LiveTurn } from "../chat.ts";
 import { helperOut, helperTree } from "../chat/helpers.ts";

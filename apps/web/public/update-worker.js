@@ -1,4 +1,4 @@
-// The app's updates in Novogent's service worker, loaded into the worker the build generates
+// The app's updates in Helpovi's service worker, loaded into the worker the build generates
 // (vite.config.ts, workbox `importScripts`). The worker answers every visit from the page it keeps
 // and takes over only once each of the app's files is downloaded, which a phone that closes the app
 // cuts short every time. So a new worker first puts the server's page in the place of the kept one:
@@ -15,7 +15,7 @@ const keepNewPage = async () => {
   }
   // Open pages load it when that disturbs nobody (apps/web/src/lib/app-update.ts).
   const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  for (const client of windows) client.postMessage({ type: "novogent:new-page" });
+  for (const client of windows) client.postMessage({ type: "helpovi:new-page" });
 };
 
 self.addEventListener("install", (event) => {

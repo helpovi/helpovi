@@ -1,9 +1,9 @@
-import type { Meeting } from "@novogent/api/schemas/meetings";
-import { useMeetingActions, useMeetingCard, useMeetingWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Meeting } from "@helpovi/api/schemas/meetings";
+import { useMeetingActions, useMeetingCard, useMeetingWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Video, X } from "lucide-react-native";
 import { View } from "react-native";
 

@@ -1,5 +1,5 @@
-import { runFace } from "@novogent/core";
-import { cn } from "@novogent/ui/lib/utils";
+import { runFace } from "@helpovi/core";
+import { cn } from "@helpovi/ui/lib/utils";
 
 const QUARTERS = [0, 90, 180, 270];
 

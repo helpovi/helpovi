@@ -1,5 +1,5 @@
 {
-  "name": "@novogent/context",
+  "name": "@helpovi/context",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -14,8 +14,8 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@novogent/config": "workspace:*",
-    "@novogent/scripts": "workspace:*",
+    "@helpovi/config": "workspace:*",
+    "@helpovi/scripts": "workspace:*",
     "@types/node": "catalog:",
     "drizzle-orm": "catalog:",
     "tsx": "catalog:",

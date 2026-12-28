@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import { appPromptInputSchema } from "../schemas/apps";
 import {
@@ -51,14 +51,14 @@ test("an app's page opens in a frame and never as a page of its own", async (t) 
   const db = createTestDatabase();
   t.after(() => db.close());
   const key = frameKeyOf(undefined);
-  const url = `http://novogent.test${appFrameUrl(key, app.id, viewer.session.id)}`;
+  const url = `http://helpovi.test${appFrameUrl(key, app.id, viewer.session.id)}`;
   const answer = async (headers: Record<string, string>) => {
     const deps = { db: db.db, key, bridge: "", ancestors: [] };
     const response = await serveAppFrame(new Request(url, { headers }), deps);
     assert.equal(response.headers.get("vary"), "sec-fetch-dest");
     return response.text();
   };
-  assert.match(await answer({ "sec-fetch-dest": "document" }), /only inside Novogent/);
+  assert.match(await answer({ "sec-fetch-dest": "document" }), /only inside Helpovi/);
   // Past that, this address fails on its sign-in, which the test has not made.
   assert.match(await answer({ "sec-fetch-dest": "iframe" }), /expired/);
   assert.match(await answer({}), /expired/);

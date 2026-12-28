@@ -46,11 +46,11 @@ export const handedFileSchema = z.object({
   kind: z.enum(["image", "file"]),
   /** Newest first. */
   versions: z.array(fileVersionSchema),
-  /** Files of nearly the same name at other paths, which Novogent does not merge. */
+  /** Files of nearly the same name at other paths, which Helpovi does not merge. */
   others: z.array(
     z.object({ id: handedFileIdSchema, name: z.string(), at: z.number(), count: z.number().int() }),
   ),
-  /** False for a Bot on another computer, where Novogent writes no file. */
+  /** False for a Bot on another computer, where Helpovi writes no file. */
   canUse: z.boolean(),
   canForget: z.boolean(),
 });

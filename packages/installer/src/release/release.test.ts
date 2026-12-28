@@ -35,7 +35,7 @@ const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 
 const folder = (t: TestContext) => {
-  const made = mkdtempSync(join(realpathSync(tmpdir()), "novogent-release-"));
+  const made = mkdtempSync(join(realpathSync(tmpdir()), "helpovi-release-"));
   t.after(() => rmSync(made, { recursive: true, force: true }));
   return made;
 };
@@ -90,7 +90,7 @@ test("a manifest from a later format or with a field it must understand is not g
     const envelope = JSON.parse(sealRelease(testRelease("0.0.9"), key.privateKey));
     const signature = sign(
       null,
-      Buffer.concat([Buffer.from("novogent-release-v1\n"), manifest]),
+      Buffer.concat([Buffer.from("helpovi-release-v1\n"), manifest]),
       key.privateKey,
     ).toString("base64");
     return JSON.stringify({
@@ -105,7 +105,7 @@ test("a manifest from a later format or with a field it must understand is not g
     refused("tooNew"),
   );
   assert.throws(() => openRelease(seal({ schema: 2 }), [key.line]), refused("tooNew"));
-  const elsewhere = { ...release.package, url: "https://example.test/novogent.tgz" };
+  const elsewhere = { ...release.package, url: "https://example.test/helpovi.tgz" };
   assert.throws(
     () => openRelease(seal({ ...release, package: elsewhere }), [key.line]),
     refused("manifest"),
@@ -114,7 +114,7 @@ test("a manifest from a later format or with a field it must understand is not g
 
 test("the request says nothing about the installation and follows GitHub's own hosts only", async () => {
   const asked: RequestInit[] = [];
-  const file = "https://release-assets.githubusercontent.com/novogent-release.json";
+  const file = "https://release-assets.githubusercontent.com/helpovi-release.json";
   const redirect = (location: string) => new Response(null, { status: 302, headers: { location } });
   assert.equal(
     await readChannel(
@@ -125,7 +125,7 @@ test("the request says nothing about the installation and follows GitHub's own h
     "genuine",
   );
   for (const { headers } of asked)
-    assert.deepEqual(headers, { accept: "application/octet-stream", "user-agent": "Novogent" });
+    assert.deepEqual(headers, { accept: "application/octet-stream", "user-agent": "Helpovi" });
   for (const location of ["https://example.test/a", "http://github.com/a", "file:///etc/passwd"])
     await assert.rejects(
       readChannel(CHANNEL_URL, 100, testChannel({ [CHANNEL_URL]: redirect(location) })),
@@ -137,14 +137,14 @@ test("the request says nothing about the installation and follows GitHub's own h
   );
 });
 
-/** A package as `novogent:pack` leaves it, packed into `file`. */
+/** A package as `helpovi:pack` leaves it, packed into `file`. */
 async function pack(at: string, release: ReleaseManifest, file: string) {
   const root = join(at, "package");
   mkdirSync(root, { recursive: true });
   const { version, commit, builtAt } = release;
   writeFileSync(
     join(root, "package.json"),
-    JSON.stringify({ name: "novogent", version, novogent: { commit, builtAt } }),
+    JSON.stringify({ name: "helpovi", version, helpovi: { commit, builtAt } }),
   );
   await create({ file, cwd: at, gzip: true }, ["package"]);
 }
@@ -152,7 +152,7 @@ async function pack(at: string, release: ReleaseManifest, file: string) {
 test("a package is taken only with the signed hash, and only as the signed build", async (t) => {
   const home = folder(t);
   const release = testRelease("0.0.9");
-  const packed = join(home, "novogent-0.0.9.tgz");
+  const packed = join(home, "helpovi-0.0.9.tgz");
   await pack(home, release, packed);
   const signed = measured("0.0.9", packed);
   const channel = (bytes: Buffer) => testChannel({ [packageUrl("0.0.9")]: bytes });
@@ -206,14 +206,14 @@ test("a release goes out only with a signature of a built-in key over its own pa
   const home = folder(t);
   const key = testKey();
   const release = testRelease("0.0.9");
-  const file = join(home, "novogent-0.0.9.tgz");
+  const file = join(home, "helpovi-0.0.9.tgz");
   await pack(home, release, file);
   const { version, commit } = release;
   const open = (keys: string[]) => openSignedPackage(home, { version, commit }, undefined, keys);
   await assert.rejects(open([]), /no release key is built in/);
   await assert.rejects(open([key.line]), /is missing/);
   writeFileSync(
-    join(home, "novogent-release.json"),
+    join(home, "helpovi-release.json"),
     sealRelease({ ...release, package: measured(version, file) }, key.privateKey),
   );
   assert.equal((await open([key.line])).version, version);

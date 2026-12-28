@@ -74,7 +74,7 @@ export const routines: Translated = {
     unread: "Käivitub harvemini, sest keegi pole seda lugenud alates {{date}}",
     unreadPaused: "Pausil, sest keegi pole seda lugenud alates {{date}}",
     unreadHelp:
-      "See käivitub jälle tavalistel aegadel, kui keegi avab tulemuse või Boti vestluse, ja siis kohe ühe korra vahele jäänu eest. Novogent jätab meelde, et keegi luges, kuid mitte kunagi kes.",
+      "See käivitub jälle tavalistel aegadel, kui keegi avab tulemuse või Boti vestluse, ja siis kohe ühe korra vahele jäänu eest. Helpovi jätab meelde, et keegi luges, kuid mitte kunagi kes.",
     asBefore: "Käivita nagu enne",
     skip: "Jäta see käivitus vahele",
     skipFor: "Jäta vahele rutiini {{routine}} käivitus",
@@ -339,7 +339,7 @@ export const routines: Translated = {
     watches: "Jälgib",
     watchesPage: "{{page}}. Käivitus äratab Boti ainult siis, kui see leht on muutunud.",
     runsFirst: "Enne käivitatakse",
-    runsFirstOutside: "{{file}} (määratud väljaspool Novogenti)",
+    runsFirstOutside: "{{file}} (määratud väljaspool Helpovi)",
     runsFirstChanged:
       "See fail või mõni selle kõrval on pärast määramist muutunud, seega seda ei käivitata enne, kui omanik selle uuesti salvestab.",
     afterChanges: {

@@ -1,15 +1,15 @@
-import type { ChatInfo } from "@novogent/api/schemas/chat";
-import { fullness } from "@novogent/core";
-import { useSummarize } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, iconButtonVariants } from "@novogent/ui/components/button";
+import type { ChatInfo } from "@helpovi/api/schemas/chat";
+import { fullness } from "@helpovi/core";
+import { useSummarize } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, iconButtonVariants } from "@helpovi/ui/components/button";
 import {
   Popover,
   PopoverContent,
   PopoverTitle,
   PopoverTrigger,
-} from "@novogent/ui/components/popover";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/ui/components/popover";
+import { cn } from "@helpovi/ui/lib/utils";
 import { MessageSquarePlus } from "lucide-react";
 
 /** From this share the chat is close to summarizing its earliest messages. */

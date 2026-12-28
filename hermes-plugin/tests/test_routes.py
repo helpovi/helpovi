@@ -1,4 +1,4 @@
-"""The routes the Novogent server reads, mounted where Hermes mounts them."""
+"""The routes the Helpovi server reads, mounted where Hermes mounts them."""
 
 import importlib.util
 import json
@@ -10,12 +10,12 @@ from fastapi.testclient import TestClient
 from hermes_yaml import safe_load
 
 PLUGIN_DIR = Path(__file__).resolve().parent.parent
-PREFIX = "/api/plugins/novogent"
+PREFIX = "/api/plugins/helpovi"
 
 
 def load_routes():
     spec = importlib.util.spec_from_file_location(
-        "novogent_plugin_api", PLUGIN_DIR / "dashboard" / "plugin_api.py"
+        "helpovi_plugin_api", PLUGIN_DIR / "dashboard" / "plugin_api.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -45,13 +45,13 @@ class RoutesTest(unittest.TestCase):
     def test_health_names_the_plugin_and_its_version(self):
         answer = self.client.get(f"{PREFIX}/health")
         self.assertEqual(answer.status_code, 200)
-        self.assertEqual(answer.json(), {"ok": True, "plugin": "novogent", "version": self.version})
+        self.assertEqual(answer.json(), {"ok": True, "plugin": "helpovi", "version": self.version})
 
     def test_capabilities_list_the_modules_the_plugin_serves(self):
         answer = self.client.get(f"{PREFIX}/capabilities")
         self.assertEqual(answer.status_code, 200)
         self.assertEqual(
-            answer.json(), {"plugin": "novogent", "version": self.version, "modules": ["files", "authority", "budget"]}
+            answer.json(), {"plugin": "helpovi", "version": self.version, "modules": ["files", "authority", "budget"]}
         )
 
     def test_a_route_the_plugin_lacks_is_not_found(self):

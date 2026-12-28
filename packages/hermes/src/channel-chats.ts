@@ -5,7 +5,7 @@ import { assertProfileName } from "./profile-name";
 import { fromMessagingApp, OWN_SOURCES } from "./session-source";
 
 // The conversations people have with a Bot in messaging apps, as Hermes stores them. Hermes's own
-// list does not say who wrote last or which number stands behind a WhatsApp address, so Novogent's
+// list does not say who wrote last or which number stands behind a WhatsApp address, so Helpovi's
 // plugin reads both (hermes-plugin/dashboard/channel_routes.py).
 
 const text = z.string().nullish();
@@ -113,7 +113,7 @@ type Asks = Pick<HermesApi, "request">;
 
 function ask<T>(api: Asks, path: string, profile: string, more: object, schema: z.ZodType<T>) {
   assertProfileName(profile);
-  return api.request("POST", `/api/plugins/novogent/channels/${path}`, {
+  return api.request("POST", `/api/plugins/helpovi/channels/${path}`, {
     body: { profile, own: OWN_SOURCES, ...more },
     schema,
   });

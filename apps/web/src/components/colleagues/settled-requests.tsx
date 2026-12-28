@@ -1,7 +1,7 @@
-import type { ReceivedRequest } from "@novogent/api/schemas/colleagues";
-import { useAnswerRequest } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { ReceivedRequest } from "@helpovi/api/schemas/colleagues";
+import { useAnswerRequest } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useState } from "react";
 
 import { ListGroup, Row } from "@/components/settings/list";

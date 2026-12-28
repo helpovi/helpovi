@@ -157,7 +157,7 @@ export const roster: Translated = {
     unreachableTitle: "Nedá sa spojiť s Hermesom",
     unreachableText: "Skontrolujte, či beží, a skúste to znova.",
     offlineTitle: "Ste offline",
-    offlineText: "Novogent sa ozve hneď, ako sa znova pripojíte.",
+    offlineText: "Helpovi sa ozve hneď, ako sa znova pripojíte.",
     noneTitle: "Zatiaľ nemáte sprístupneného žiadneho Bota",
     noneText: "Požiadajte vlastníka, aby vám nejakého sprístupnil. Hneď sa tu objaví.",
     noneAction: "Pozrieť, kto sú vlastníci",

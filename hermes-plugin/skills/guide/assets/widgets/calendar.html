@@ -4,7 +4,7 @@ Data: {"title": "Posts published", "month": "2026-12", "total": 64, "note": "9 d
 -->
 <main data-surface="card" data-width="360"></main>
 <script>
-  const { data, html, format, locale } = window.novogent;
+  const { data, html, format, locale } = window.helpovi;
   const [year, month] = data.month.split("-").map(Number);
   const day = (n) => new Date(year, month - 1, n);
   const name = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(day(1));

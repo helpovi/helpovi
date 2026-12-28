@@ -6,8 +6,8 @@ import {
   POLICY_FIELDS,
   type PolicyApplied,
   type PolicyView,
-} from "@novogent/api/schemas/company";
-import { joinList, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/company";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";

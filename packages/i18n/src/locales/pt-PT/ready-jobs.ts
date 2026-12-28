@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Precisa de um calendário Google",
     signInMail: "A conta Gmail precisa de novo início de sessão",
     signInCalendar: "O calendário Google precisa de novo início de sessão",
-    askOwner: "Pede a um proprietário deste Novogent que a ligue.",
+    askOwner: "Pede a um proprietário deste Helpovi que a ligue.",
     unread: "Não foi possível verificar as contas",
     done: "Já configurado com {{bots}}",
   },
@@ -99,7 +99,7 @@ export const readyJobs: Translated = {
       "Queres que este Bot veja de vez em quando as tuas contas ligadas e te diga o que precisa de ti?",
     does: "Lê o email e o calendário ligados e levanta no máximo um cartão de cada vez, só para ti.",
     never:
-      "Numa verificação, o Novogent recusa tudo o resto: não envia nem altera nada e não abre sites. Pode deixar um rascunho na tua caixa de correio.",
+      "Numa verificação, o Helpovi recusa tudo o resto: não envia nem altera nada e não abre sites. Pode deixar um rascunho na tua caixa de correio.",
     cost: "Cada verificação usa um pouco da tua conta de IA, todos os dias.",
     often: "Quantas vezes por dia?",
     times_one: "Uma vez",
@@ -147,9 +147,9 @@ export const readyJobs: Translated = {
     loadError: "Não é possível carregar esta página agora. Tenta novamente.",
     learn: {
       title: "Aprender com o email que enviaste",
-      text: "O Novogent lê {{count}} conversas em que respondeste, para e mostra o que aprendeu. Manténs, alteras ou eliminas cada parte. Nenhum Bot usa nada que não tenhas mantido.",
+      text: "O Helpovi lê {{count}} conversas em que respondeste, para e mostra o que aprendeu. Manténs, alteras ou eliminas cada parte. Nenhum Bot usa nada que não tenhas mantido.",
       privacy:
-        "O serviço de IA que {{bot}} usa lê estes emails. Antes, o Novogent oculta endereços, números longos e os nomes que reconhece, e não guarda nenhum email.",
+        "O serviço de IA que {{bot}} usa lê estes emails. Antes, o Helpovi oculta endereços, números longos e os nomes que reconhece, e não guarda nenhum email.",
       mailbox: "Caixa de correio",
       by: "Que conversas?",
       byLabel: "Uma etiqueta",
@@ -170,7 +170,7 @@ export const readyJobs: Translated = {
       ask: "Nenhum dos teus Bots tem ainda uma caixa de correio. Pede a um proprietário deste espaço de trabalho que ligue uma.",
       open: "Abrir ligações",
       notOwn:
-        "O Novogent não consegue saber se {{mailbox}} é tua, e só quem iniciou sessão numa caixa de correio pode permitir a leitura. Se for tua, remove-a em Ligações e volta a iniciar sessão tu.",
+        "O Helpovi não consegue saber se {{mailbox}} é tua, e só quem iniciou sessão numa caixa de correio pode permitir a leitura. Se for tua, remove-a em Ligações e volta a iniciar sessão tu.",
       notOwnAsk:
         "Outra pessoa iniciou sessão na caixa de correio que os teus Bots usam, e só essa pessoa pode permitir a leitura. As caixas de correio são ligadas pelos proprietários deste espaço de trabalho.",
       nameless:
@@ -214,7 +214,7 @@ export const readyJobs: Translated = {
     forgotten: "Tudo o que foi aprendido com o teu email foi eliminado.",
     offer: {
       title: "Aprender como respondes?",
-      text: "O Novogent pode ler 30 conversas em que respondeste, para os rascunhos soarem como tu. Escolhes quais e verificas o que aprendeu. O serviço de IA do Bot lê esses emails.",
+      text: "O Helpovi pode ler 30 conversas em que respondeste, para os rascunhos soarem como tu. Escolhes quais e verificas o que aprendeu. O serviço de IA do Bot lê esses emails.",
       open: "Ver como funciona",
       notNow: "Agora não",
     },
@@ -222,9 +222,9 @@ export const readyJobs: Translated = {
       signIn:
         "A sessão desta caixa de correio terminou. Volta a iniciar sessão em Ligações, no Bot.",
       unreadable:
-        "O serviço de email não deu uma resposta que o Novogent conseguisse ler. Tenta novamente.",
+        "O serviço de email não deu uma resposta que o Helpovi conseguisse ler. Tenta novamente.",
       account:
-        "Respondeu uma caixa de correio diferente da que escolheste, por isso o Novogent parou e não guardou nada.",
+        "Respondeu uma caixa de correio diferente da que escolheste, por isso o Helpovi parou e não guardou nada.",
       signedOut:
         "A conta de IA deste Bot não tem sessão iniciada. Volta a iniciar sessão em Definições > Modelos.",
       model: "O serviço de IA do Bot não deu uma resposta utilizável. Tenta novamente.",

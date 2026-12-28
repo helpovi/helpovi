@@ -4,7 +4,7 @@ Read it when Bots report to you in the organization, or when you get a card to c
 
 ## When you check a run
 
-Novogent gives you a card when a routine you answer for failed, never started or came back empty, and for every result when somebody chose you to check them all.
+Helpovi gives you a card when a routine you answer for failed, never started or came back empty, and for every result when somebody chose you to check them all.
 
 1. Read what the routine is asked to do and what the run brought, with `routines.runs` for the runs before it. Compare part by part: is every part there, is it from now, does it say where its facts come from?
 2. Find the cause, not the symptom. The usual ones: an instruction a fresh session cannot follow, a sign-in or a key that ended, a source that moved, a tool or a right the Bot lacks, a schedule that comes before its data.
@@ -17,7 +17,7 @@ Novogent gives you a card when a routine you answer for failed, never started or
 
 Accept only a result you would hand to the person as it is. Never accept with a remark: correct it instead. Accept a failure only when it no longer matters, and say why.
 
-Novogent watches the next run. When it goes wrong again you get a new card with your note. After two corrections the third card asks for `escalate`: say what fails, what you tried and what you recommend, and settle it with the verdict `escalate`.
+Helpovi watches the next run. When it goes wrong again you get a new card with your note. After two corrections the third card asks for `escalate`: say what fails, what you tried and what you recommend, and settle it with the verdict `escalate`.
 
 ## When a card you gave out comes back
 

@@ -20,7 +20,7 @@ import {
   startRestore,
   type RestoreProblem,
   type RestoreRequest,
-} from "@novogent/installer/backup";
+} from "@helpovi/installer/backup";
 import { ORPCError } from "@orpc/server";
 
 import type { Context } from "../context";

@@ -3,7 +3,7 @@ import { index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlit
 
 /**
  * A reply a backup model wrote because the Bot's own did not answer: the stored row of the reply,
- * both models as Hermes names them, and the cause where Novogent has words for it. Hermes keeps no
+ * both models as Hermes names them, and the cause where Helpovi has words for it. Hermes keeps no
  * model with a message, so without this row a chat read again could not say it.
  */
 export const backupReply = sqliteTable(

@@ -177,9 +177,9 @@ export const mail: Translated = {
     files: "Līdzi: {{files}}",
   },
   letter: {
-    answer: "{{name}} atbildēja uz to Novogent. Visa saruna: {{url}}",
-    confirmSubject: "Apstipriniet savu e-pasta adresi lietotnē Novogent",
+    answer: "{{name}} atbildēja uz to Helpovi. Visa saruna: {{url}}",
+    confirmSubject: "Apstipriniet savu e-pasta adresi lietotnē Helpovi",
     confirm:
-      "Sveiki!\n\nJa apstiprināsiet adresi {{address}}, varēsiet no tās pārsūtīt vēstules Botam {{name}} un saņemt atbildi šeit.\n\nAtveriet šo saiti, pierakstījušies savā Novogent kontā. Tā der vienu dienu:\n{{url}}\n\nJa nezināt, par ko ir runa, nedariet neko.",
+      "Sveiki!\n\nJa apstiprināsiet adresi {{address}}, varēsiet no tās pārsūtīt vēstules Botam {{name}} un saņemt atbildi šeit.\n\nAtveriet šo saiti, pierakstījušies savā Helpovi kontā. Tā der vienu dienu:\n{{url}}\n\nJa nezināt, par ko ir runa, nedariet neko.",
   },
 };

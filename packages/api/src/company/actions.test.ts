@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { askedQuestion } from "@novogent/db/schema/questions";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { askedQuestion } from "@helpovi/db/schema/questions";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import { BOT_ACTION_DAYS } from "../schemas/actions";
 import { listActions, listObstacles, markFailedSteps } from "./actions";
@@ -102,13 +102,13 @@ test("a Bot's tool calls from the plugin read back newest first, a page at a tim
 test("a stored step whose call failed says so, by the call's id on its own Bot", async () => {
   const at = Date.now();
   const actions = [
-    { ...action("run_novogent_action", at, "error"), call: "c1" },
-    { ...action("run_novogent_action", at), call: "c2" },
+    { ...action("run_helpovi_action", at, "error"), call: "c1" },
+    { ...action("run_helpovi_action", at), call: "c2" },
     { ...action("terminal", at, "blocked"), call: "c3" },
   ];
   await send({ profile: "bora", args: { actions } });
   const items = ["c1", "c2", "c3", "c4"].map(
-    (id) => ({ kind: "step", id, tool: "run_novogent_action", at: 1, ok: true }) as const,
+    (id) => ({ kind: "step", id, tool: "run_helpovi_action", at: 1, ok: true }) as const,
   );
   const okOf = async (botId: string) =>
     (await markFailedSteps(store.db, botId, items)).map((item) => item.kind === "step" && item.ok);
@@ -119,7 +119,7 @@ test("a stored step whose call failed says so, by the call's id on its own Bot",
 test("what stopped a Bot is counted by its reason, and a private conversation's reason stays out", async () => {
   const at = Date.now() - 1000;
   const refused = (session: string, unattended: boolean) => ({
-    ...action("run_novogent_action", at, "error"),
+    ...action("run_helpovi_action", at, "error"),
     summary: "action: company.setPolicy; input: {}",
     reason: "Only an owner changes this.",
     session,

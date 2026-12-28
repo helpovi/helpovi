@@ -18,7 +18,7 @@ import { findShell } from "./shell.ts";
 
 const SERVER = "https://one.example";
 function place(t: TestContext) {
-  const folder = mkdtempSync(join(tmpdir(), "novogent-consent-"));
+  const folder = mkdtempSync(join(tmpdir(), "helpovi-consent-"));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
   const file = join(folder, "data", "device.json");
   const warned: string[] = [];

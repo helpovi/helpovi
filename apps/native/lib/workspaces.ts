@@ -1,4 +1,4 @@
-import { isAllowedOrigin } from "@novogent/core/server-address";
+import { isAllowedOrigin } from "@helpovi/core/server-address";
 import * as SecureStore from "expo-secure-store";
 import { useSyncExternalStore } from "react";
 import { Platform } from "react-native";
@@ -7,11 +7,11 @@ import { z } from "zod";
 import { forgetPush } from "@/lib/push-store";
 import { forgetList, hasStorage, removeStorage } from "@/lib/storage";
 
-// Each Novogent this phone knows, with a sign-in of its own. Everything lies in the Keychain or the
+// Each Helpovi this phone knows, with a sign-in of its own. Everything lies in the Keychain or the
 // Android Keystore, the sessions one by one, so that signing out of one touches no other.
 
-const LIST_KEY = "novogent.workspaces";
-const sessionKey = (id: string) => `novogent.session.${id}`;
+const LIST_KEY = "helpovi.workspaces";
+const sessionKey = (id: string) => `helpovi.session.${id}`;
 
 export const personSchema = z.object({
   id: z.string(),

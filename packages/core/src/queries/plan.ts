@@ -1,6 +1,6 @@
-import type { ApplyStep, PlanPlacement, PlanState, PlanView } from "@novogent/api/schemas/plans";
-import { PLAN_MAIN } from "@novogent/api/schemas/template-format";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { ApplyStep, PlanPlacement, PlanState, PlanView } from "@helpovi/api/schemas/plans";
+import { PLAN_MAIN } from "@helpovi/api/schemas/template-format";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import {
   keepPreviousData,
   useMutation,

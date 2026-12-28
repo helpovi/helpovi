@@ -83,7 +83,7 @@ export const routines: Translated = {
     unread: "Uruchamia się rzadziej, bo od {{date}} nikt tego nie czytał",
     unreadPaused: "Wstrzymana, bo od {{date}} nikt tego nie czytał",
     unreadHelp:
-      "Wróci do zwykłych godzin, gdy ktoś otworzy wynik lub czat Bota, a potem od razu raz uruchomi się za pominięte. Novogent zapisuje, że ktoś czytał, nigdy kto.",
+      "Wróci do zwykłych godzin, gdy ktoś otworzy wynik lub czat Bota, a potem od razu raz uruchomi się za pominięte. Helpovi zapisuje, że ktoś czytał, nigdy kto.",
     asBefore: "Uruchamiaj jak przedtem",
     skip: "Pomiń to uruchomienie",
     skipFor: "Pomiń to uruchomienie: {{routine}}",
@@ -378,7 +378,7 @@ export const routines: Translated = {
     watches: "Obserwuje",
     watchesPage: "{{page}}. Uruchomienie budzi Bota tylko, gdy ta strona się zmieniła.",
     runsFirst: "Najpierw uruchamia",
-    runsFirstOutside: "{{file}} (ustawiono poza aplikacją Novogent)",
+    runsFirstOutside: "{{file}} (ustawiono poza aplikacją Helpovi)",
     runsFirstChanged:
       "Ten plik albo plik obok niego zmienił się od ostatniego zapisu rutyny, więc nie uruchomi się, dopóki właściciel nie zapisze jej ponownie.",
     afterChanges: {

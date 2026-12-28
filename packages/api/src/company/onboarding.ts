@@ -1,5 +1,5 @@
-import { openAccount } from "@novogent/auth/people";
-import { user } from "@novogent/db/schema/auth";
+import { openAccount } from "@helpovi/auth/people";
+import { user } from "@helpovi/db/schema/auth";
 
 import { accessFor } from "../access/access";
 import type { Person, ServerContext } from "../context";
@@ -140,7 +140,7 @@ function noteOf(
   }: { behind: string[]; next: string; later: string[]; overdue: boolean },
 ): string {
   return [
-    `# Setting up Novogent with ${owner}`,
+    `# Setting up Helpovi with ${owner}`,
     `${owner}, the owner, is still setting this workspace up, and you lead them through it.${purpose ? ` They want it for ${PURPOSES[purpose]}.` : ""}`,
     [
       ...(behind.length > 0 ? [`- Behind you: ${behind.join("; ")}.`] : []),

@@ -1,6 +1,6 @@
 """The company layer in every Bot's sessions: the operating policy and the company tools.
 
-The Novogent server writes files to `novogent/` in the Hermes root that every profile shares:
+The Helpovi server writes files to `helpovi/` in the Hermes root that every profile shares:
 `operating-policy.md` and `conduct.md`, which this plugin adds to each session's system prompt; the
 company facts, which facts.py tells in the conversation: `goals.md`, `directory.md` (what each Bot
 keeps), `roles.json` (each Bot's place in the organization) and `card-ratings.json` (how people took
@@ -21,17 +21,17 @@ _RAISES = frozenset(
     {"record_decision", "escalate", "ask_review", "ask_to_take_over", "hold_send", "raise_card"}
 )
 UNPLACED = (
-    "Novogent could not tell which conversation this comes from, so nothing was recorded. Say it in "
+    "Helpovi could not tell which conversation this comes from, so nothing was recorded. Say it in "
     "your reply here instead."
 )
 
 # Every plugin's sections share one limit that grows with the model's window and is never below 8000
 # characters. Hermes puts a note in place of one that does not fit, so the caps here and in style.py
 # add up to less (tests/test_prompt_budget.py).
-POLICY_SECTION = "novogent.operating-policy"
+POLICY_SECTION = "helpovi.operating-policy"
 POLICY_FILE = "operating-policy.md"
 POLICY_MAX_CHARS = 4000
-CONDUCT_SECTION = "novogent.conduct"
+CONDUCT_SECTION = "helpovi.conduct"
 CONDUCT_FILE = "conduct.md"
 CONDUCT_MAX_CHARS = 1500
 
@@ -115,7 +115,7 @@ ESCALATE = {
         "Bring a decision on the policy's closed list to the company's people. Do it after you "
         "have done everything else you can. It returns at once: carry on with the rest of the work, "
         "and do not wait for the answer in this turn. The people answer from a notification or in "
-        "Novogent, and the answer arrives later as a message in your Bot Chat (and as a comment on "
+        "Helpovi, and the answer arrives later as a message in your Bot Chat (and as a comment on "
         "the card, when the work is a Kanban card). If nobody answers by the deadline, your silence "
         "default applies and you are told the same way, but only for a decision about 'none'. Any "
         "other stays open until a person answers, and until then you act on none of its options. Check find_precedent first: a similar case "
@@ -139,7 +139,7 @@ ESCALATE = {
                 "items": {"type": "string", "maxLength": 120},
                 "minItems": 2,
                 "maxItems": 6,
-                "description": "The choices, each in a few words. Leave them, the recommendation and the silence default out with an action: Novogent asks the owner to allow it or not.",
+                "description": "The choices, each in a few words. Leave them, the recommendation and the silence default out with an action: Helpovi asks the owner to allow it or not.",
             },
             "recommendation": {
                 "type": "string",
@@ -196,7 +196,7 @@ ESCALATE = {
             "action": {
                 "type": "string",
                 "maxLength": 100,
-                "description": "With for_owner: the one Novogent action to have run, by its name from find_novogent_action. An owner allows it once, allows you it from now on, or refuses. Novogent makes this call, never you; allowed from now on, you run the later ones yourself without escalating.",
+                "description": "With for_owner: the one Helpovi action to have run, by its name from find_helpovi_action. An owner allows it once, allows you it from now on, or refuses. Helpovi makes this call, never you; allowed from now on, you run the later ones yourself without escalating.",
             },
             "input": {
                 "type": "object",
@@ -224,7 +224,7 @@ ESCALATE = {
                         "type": "array",
                         "maxItems": 10,
                         "items": {"type": "string", "maxLength": 100},
-                        "description": "The owner's actions of Novogent that work takes, by their names from find_novogent_action. Only an owner can then answer.",
+                        "description": "The owner's actions of Helpovi that work takes, by their names from find_helpovi_action. Only an owner can then answer.",
                     },
                     "each": {
                         **AMOUNT,
@@ -379,7 +379,7 @@ RAISE_CARD = {
                         "link": {
                             "type": "string",
                             "description": (
-                                "An https address, or a page of Novogent: /bots/<id>, "
+                                "An https address, or a page of Helpovi: /bots/<id>, "
                                 "/company/reports/<id> or /company/decisions/<id>."
                             ),
                             "maxLength": 1000,
@@ -669,7 +669,7 @@ def call_server(root: Path, name: str, profile: str, args: dict, *, session: str
 def read_text(root: Path, name: str) -> str:
     """A file the server rendered for every Bot; empty before it wrote one or while it says nothing."""
     try:
-        return (root / "novogent" / name).read_text(encoding="utf-8")
+        return (root / "helpovi" / name).read_text(encoding="utf-8")
     except OSError:
         return ""
 
@@ -687,7 +687,7 @@ def conduct_section(_session_info) -> str:
 def read_own_section(root: Path, name: str, bot_id: str) -> str:
     """The calling Bot's own entry in a file of sections by company Bot ID; empty while it has none."""
     try:
-        sections = json.loads((root / "novogent" / name).read_text(encoding="utf-8"))
+        sections = json.loads((root / "helpovi" / name).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return ""
     section = sections.get(bot_id) if isinstance(sections, dict) else None
@@ -716,7 +716,7 @@ def report_metric(args: dict, **_kwargs) -> str:
 
 # The reply can be lost after the card is made; the server knows a repeat within the turn.
 _HANDOVER_UNKNOWN = (
-    "Novogent did not answer, so the card may or may not be on the board. Call assign_work once more "
+    "Helpovi did not answer, so the card may or may not be on the board. Call assign_work once more "
     "in this turn with exactly the same arguments: a repeat never opens a second card."
 )
 

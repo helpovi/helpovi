@@ -35,7 +35,7 @@ describe("export resolution", () => {
     "q/src/mutations.ts": file("q/src/mutations.ts", {
       imports: [
         {
-          specifier: "@novogent/p/schema",
+          specifier: "@helpovi/p/schema",
           names: [{ imported: "widget", local: "widgetRow" }],
           typeOnly: false,
           resolved: "p/src/schema/index.ts",

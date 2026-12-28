@@ -1,9 +1,9 @@
 """The plugin's one skill reaches Hermes's skill index whole, and every text that sends a Bot to one
 of its references names a file that is there.
 
-Novogent widens a Bot's index lines to 200 characters (`SKILL_INDEX_WIDTH` in packages/hermes), and
+Helpovi widens a Bot's index lines to 200 characters (`SKILL_INDEX_WIDTH` in packages/hermes), and
 Hermes holds its own skills to the front matter its authoring standard lists
-(`tests/skills/test_authoring_standards.py`); Novogent's skill meets the same rules.
+(`tests/skills/test_authoring_standards.py`); Helpovi's skill meets the same rules.
 """
 
 import re
@@ -50,7 +50,7 @@ class PluginSkillsTest(unittest.TestCase):
         widgets = {f"assets/widgets/{path.name}" for path in (GUIDE / "assets/widgets").iterdir()}
         self.assertEqual(named["references/live-pages.md"] & widgets, widgets)
 
-    def test_the_guides_honcho_runs_the_image_novogent_runs(self):
+    def test_the_guides_honcho_runs_the_image_helpovi_runs(self):
         image = re.compile(r"image: (\S+/honcho@\S+|pgvector/\S+)")
         own = (GUIDE.parents[2] / "deploy/honcho/compose.yaml").read_text(encoding="utf-8")
         remote = (GUIDE / "assets/honcho/compose.yaml").read_text(encoding="utf-8")

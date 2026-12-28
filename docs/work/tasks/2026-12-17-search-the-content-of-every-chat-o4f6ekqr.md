@@ -97,7 +97,7 @@ history:
 
 ## Objective
 
-A person finds a message by its words in any Bot Chat or topic they can open, from the search Novogent already has, and lands on that chat.
+A person finds a message by its words in any Bot Chat or topic they can open, from the search Helpovi already has, and lands on that chat.
 
 ## Scope
 
@@ -122,13 +122,13 @@ The Hermes-first check confirms `/api/sessions/search` (or its gateway equivalen
 
 Commit: ca77ab1.
 
-- The Hermes-first check: Hermes 1.0.5's `/api/sessions/search` searches every conversation of a profile with one passage per conversation and takes `sources`; Novogent asks for the sources a person's chats are made from and keeps the Bot Chat and the topics with `isTopicRow`.
+- The Hermes-first check: Hermes 1.0.5's `/api/sessions/search` searches every conversation of a profile with one passage per conversation and takes `sources`; Helpovi asks for the sources a person's chats are made from and keeps the Bot Chat and the topics with `isTopicRow`.
 - `pnpm hermes:contract` against the development Hermes with the fake model: the Bot Chat is found by a word just sent to it and an archived topic by the words only its title has.
-- `pnpm --filter @novogent/hermes test` (59 pass): a search keeps the Bot Chat and two topics, one untitled, and leaves a routine run and a messaging chat out, and it asks Hermes for a person's sources only.
+- `pnpm --filter @helpovi/hermes test` (59 pass): a search keeps the Bot Chat and two topics, one untitled, and leaves a routine run and a messaging chat out, and it asks Hermes for a person's sources only.
 - `pnpm smoke roster.spec.ts -g "search finds"`: at 390 px a word sent to ada's Bot Chat and to a topic of ada is found twice, the topic's result carries its title and opens the topic on that message; the accessibility scan in light and dark runs on the search state. `pnpm smoke palette.spec.ts -g "chat passages"` still lands a Bot Chat passage on its message.
-- `check-types` for `@novogent/api`, `@novogent/core` and `web`; `pnpm --filter @novogent/api test` 338 pass; `pnpm --filter @novogent/core test` 376 pass; `pnpm lint`.
+- `check-types` for `@helpovi/api`, `@helpovi/core` and `web`; `pnpm --filter @helpovi/api test` 338 pass; `pnpm --filter @helpovi/core test` 376 pass; `pnpm lint`.
 
-The access limit: Novogent has no per-person Bot access, so every signed-in person opens every Bot; `roster.search` stays a protected procedure (a caller without a session is refused before Hermes, covered by the roster router test) and searches only the Bots the roster lists. No new strings: the chat names are `topics.main` and a topic's title or `topics.untitled`, both in Turkish and English.
+The access limit: Helpovi has no per-person Bot access, so every signed-in person opens every Bot; `roster.search` stays a protected procedure (a caller without a session is refused before Hermes, covered by the roster router test) and searches only the Bots the roster lists. No new strings: the chat names are `topics.main` and a topic's title or `topics.untitled`, both in Turkish and English.
 
 A branch nobody opened dropped out of Hermes's listings, so its search result opened nothing; c6a3815 holds every new branch open, and the contract shows its branches still listed after the run.
 

@@ -1,9 +1,9 @@
-import { conversationPlace } from "@novogent/api/schemas/conversation";
-import type { Reminder } from "@novogent/api/schemas/reminders";
-import { useRemind, useRoutineWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { conversationPlace } from "@helpovi/api/schemas/conversation";
+import type { Reminder } from "@helpovi/api/schemas/reminders";
+import { useRemind, useRoutineWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { AlarmClock, ChevronDown } from "lucide-react";
 import { useId, useState } from "react";

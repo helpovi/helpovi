@@ -262,7 +262,7 @@ export const messaging: Translated = {
     tokenOpen: "An bhfuil bot agat ó BotFather cheana?",
     tokenLabel: "Token an bhot",
     tokenHint:
-      "Tugann BotFather an token seo duit nuair a dhéanann tú bot. Ní thaispeánfaidh Novogent arís é.",
+      "Tugann BotFather an token seo duit nuair a dhéanann tú bot. Ní thaispeánfaidh Helpovi arís é.",
     tokenInvalid: "Níl cuma token bot air sin. Cóipeáil arís ó BotFather é.",
     tokenRefused: "Níor ghlac Hermes leis an token sin. Cóipeáil arís ó BotFather é.",
     tokenSave: "Ceangail an bot seo",
@@ -288,7 +288,7 @@ export const messaging: Translated = {
     stepSettings: "In WhatsApp, oscail “Settings”.",
     stepLinked: "Tapáil “Linked devices” agus ansin “Link a device”.",
     stepScan: "Dírigh an ceamara ar an gcód seo.",
-    ownPhone: "Ar an nguthán seo? Oscail Novogent ar ríomhaire agus scan ón áit sin.",
+    ownPhone: "Ar an nguthán seo? Oscail Helpovi ar ríomhaire agus scan ón áit sin.",
     waiting: "Ag fanacht le WhatsApp",
     saving: "{{name}} á cheangal",
     savingAs: "Ceangal á sheiceáil: {{account}}…",

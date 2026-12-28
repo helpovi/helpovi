@@ -17,7 +17,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Masuk ke aplikasi",
     signInFirst: "Masuk di sini dulu. Setelah itu, setujui kode yang ditampilkan aplikasi.",
-    body: "Aplikasi Novogent meminta masuk sebagai {{name}}. Setujui hanya jika aplikasi Anda sedang menampilkan kode yang sama.",
+    body: "Aplikasi Helpovi meminta masuk sebagai {{name}}. Setujui hanya jika aplikasi Anda sedang menampilkan kode yang sama.",
     approve: "Setujui",
     deny: "Tolak",
     working: "Menyimpan…",

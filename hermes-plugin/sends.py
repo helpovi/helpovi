@@ -1,8 +1,8 @@
 """Held sends: while the company's operating policy holds them, a Bot's message to someone outside
-the company waits as a draft that a person sends or cancels in Novogent. While it does not, only a
+the company waits as a draft that a person sends or cancels in Helpovi. While it does not, only a
 message whose words somebody outside may have written waits; the server knows which work that is.
 
-The Novogent server writes `novogent/held-sends.json` with the policy. This `pre_tool_call` hook
+The Helpovi server writes `helpovi/held-sends.json` with the policy. This `pre_tool_call` hook
 blocks a send while it holds, after the server records it as a draft; the person's Send makes the
 server let exactly that call (the same tool and arguments) through once when the Bot makes it again.
 A person may also allow the Bot to send that way from now on. The server records every call it lets
@@ -118,7 +118,7 @@ def holds(root: Path) -> bool | None:
     """Whether the policy holds sends; None for a Hermes with no file, which belongs to no company
     yet. A file that cannot be read holds, since a send cannot be taken back."""
     try:
-        stored = json.loads((root / "novogent" / HOLD_FILE).read_text(encoding="utf-8"))
+        stored = json.loads((root / "helpovi" / HOLD_FILE).read_text(encoding="utf-8"))
     except FileNotFoundError:
         return None
     except (OSError, ValueError):

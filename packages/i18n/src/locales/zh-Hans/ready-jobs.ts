@@ -13,7 +13,7 @@ export const readyJobs: Translated = {
     needsCalendar: "需要 Google 日历",
     signInMail: "Gmail 账号需要重新登录",
     signInCalendar: "Google 日历需要重新登录",
-    askOwner: "请让这个 Novogent 的所有者连接。",
+    askOwner: "请让这个 Helpovi 的所有者连接。",
     unread: "无法检查账号",
     done: "已设置：{{bots}}",
   },
@@ -87,7 +87,7 @@ export const readyJobs: Translated = {
     question: "要让这个 Bot 时不时查看你已连接的账号，告诉你什么需要处理吗？",
     does: "它读取已连接的邮件和日历，每次最多提一张卡片，且只给你看。",
     never:
-      "查看时 Novogent 会拒绝其他一切操作：不发送、不修改、不打开任何网站。它可能在你的邮箱里留下一份草稿。",
+      "查看时 Helpovi 会拒绝其他一切操作：不发送、不修改、不打开任何网站。它可能在你的邮箱里留下一份草稿。",
     cost: "每次查看都会每天消耗一点你的 AI 账号额度。",
     often: "每天几次？",
     times_other: "{{count}} 次",
@@ -129,9 +129,9 @@ export const readyJobs: Translated = {
     loadError: "本页暂时无法加载，请重试。",
     learn: {
       title: "从已发邮件中学习",
-      text: "Novogent 读取 {{count}} 个你回复过的会话，然后停下来给你看学到了什么。每一部分你都可以保留、修改或删除。没保留的内容 Bot 不会使用。",
+      text: "Helpovi 读取 {{count}} 个你回复过的会话，然后停下来给你看学到了什么。每一部分你都可以保留、修改或删除。没保留的内容 Bot 不会使用。",
       privacy:
-        "{{bot}} 使用的 AI 服务会读取这些邮件。Novogent 会先隐藏地址、长数字和它认得的人名，不保存任何邮件。",
+        "{{bot}} 使用的 AI 服务会读取这些邮件。Helpovi 会先隐藏地址、长数字和它认得的人名，不保存任何邮件。",
       mailbox: "邮箱",
       by: "哪些会话？",
       byLabel: "按标签",
@@ -152,7 +152,7 @@ export const readyJobs: Translated = {
       ask: "你的 Bot 都还没有邮箱，请让这个工作区的所有者连接一个。",
       open: "打开连接器",
       notOwn:
-        "Novogent 无法确认 {{mailbox}} 是你的邮箱，只有登录该邮箱的本人才能允许读取。如果是你的，请在“连接器”中移除后自己重新登录。",
+        "Helpovi 无法确认 {{mailbox}} 是你的邮箱，只有登录该邮箱的本人才能允许读取。如果是你的，请在“连接器”中移除后自己重新登录。",
       notOwnAsk: "Bot 使用的邮箱是别人登录的，只有那个人能允许读取。邮箱由本工作区的所有者连接。",
       nameless: "你的 Bot 有多个邮箱。请在“连接器”中给 {{mailbox}} 起个名称，以便读对邮箱。",
       signIn: "{{mailbox}} 的登录已失效，请在“连接器”中重新登录。",
@@ -188,14 +188,14 @@ export const readyJobs: Translated = {
     forgotten: "从你邮件中学到的内容已全部删除。",
     offer: {
       title: "要学习你的回复方式吗？",
-      text: "Novogent 可以读取你回复过的 30 个会话，让草稿更像你写的。读哪些由你挑选，学到什么由你检查。这些邮件由 Bot 的 AI 服务读取。",
+      text: "Helpovi 可以读取你回复过的 30 个会话，让草稿更像你写的。读哪些由你挑选，学到什么由你检查。这些邮件由 Bot 的 AI 服务读取。",
       open: "看看怎么做",
       notNow: "暂不",
     },
     trouble: {
       signIn: "这个邮箱的登录已失效。请在 Bot 的“连接器”中重新登录。",
-      unreadable: "邮件服务没有给出 Novogent 能读懂的回应，请重试。",
-      account: "响应的邮箱与你选的不同，因此 Novogent 已停止，没有保留任何内容。",
+      unreadable: "邮件服务没有给出 Helpovi 能读懂的回应，请重试。",
+      account: "响应的邮箱与你选的不同，因此 Helpovi 已停止，没有保留任何内容。",
       signedOut: "这个 Bot 的 AI 账号未登录。请在“设置”的模型页面重新登录。",
       model: "Bot 的 AI 服务没有给出可用的回答，请重试。",
       interrupted: "读取被中断，请重试。",

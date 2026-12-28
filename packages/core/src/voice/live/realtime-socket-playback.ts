@@ -1,4 +1,4 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
 import { Meter } from "../meter.ts";
 import type { SoundContext, SoundGain, SoundSource, VoicePlatform } from "../platform.ts";
 import { bytesFromBase64, resampleLinear } from "./live-pcm.ts";

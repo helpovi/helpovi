@@ -1,6 +1,6 @@
 # An app a Bot published: what it keeps is there on every device, it reaches nothing outside its frame,
 # a new version waits for words the person has not saved, and an app closed to them says so.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -13,7 +13,7 @@ appId: com.novogent.bot
     env:
       DO: publish
       TEXT: one
-- openLink: novogent://apps/phone-tool
+- openLink: helpovi://apps/phone-tool
 - tapOn:
     text: "Open|Aç"
     optional: true

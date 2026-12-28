@@ -1,9 +1,9 @@
-import type { ReadyViewEntry } from "@novogent/api/schemas/plans";
-import type { ViewSummary } from "@novogent/api/schemas/views";
-import { useDrawnReadyView, useDrawnView, useViewMaker, viewFields } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Card } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+import type { ReadyViewEntry } from "@helpovi/api/schemas/plans";
+import type { ViewSummary } from "@helpovi/api/schemas/views";
+import { useDrawnReadyView, useDrawnView, useViewMaker, viewFields } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { Fact, FactPills, FactsCard } from "@/components/apps/facts";

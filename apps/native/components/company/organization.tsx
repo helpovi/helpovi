@@ -1,12 +1,12 @@
-import type { AccessState } from "@novogent/api/schemas/bot-access";
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { BudgetState } from "@novogent/api/schemas/budget";
+import type { AccessState } from "@helpovi/api/schemas/bot-access";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { BudgetState } from "@helpovi/api/schemas/budget";
 import {
   MEMBER_KEEPS_MAX,
   type Organization,
   type OrgMember,
-} from "@novogent/api/schemas/organization";
-import { keepsLine, linkDirection, type OrgBranch, type RosterRow } from "@novogent/core";
+} from "@helpovi/api/schemas/organization";
+import { keepsLine, linkDirection, type OrgBranch, type RosterRow } from "@helpovi/core";
 import {
   chartShape,
   type ChartView,
@@ -21,16 +21,16 @@ import {
   useSaveMember,
   useStateCounts,
   useTitleLine,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, MainAction } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, MainAction } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   ArrowRightLeft,
   ArrowUpRight,
@@ -56,7 +56,7 @@ import { NeedTag, PresenceDot } from "@/components/roster/row";
 import { useRosterWords } from "@/components/roster/words";
 import { go } from "@/lib/go";
 
-export { type ChartView, rereadHandedOver } from "@novogent/core/queries";
+export { type ChartView, rereadHandedOver } from "@helpovi/core/queries";
 
 /** A person's picture or the first letter of their name on a quiet disc; a Bot shows its face. */
 export function MemberMark({ member, bot }: { member: OrgMember; bot: Bot | undefined }) {

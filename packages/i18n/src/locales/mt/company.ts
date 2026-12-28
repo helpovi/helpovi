@@ -315,7 +315,7 @@ export const company: Translated = {
     loadError: "Id-deċiżjonijiet ma llowdjawx. Ara li s-server qed jaħdem u erġa’ pprova.",
     search: "Fittex deċiżjoni",
     searchHint: "Il-Bots ifittxu każijiet simili hawn qabel ma jiġu għandek.",
-    forOwner: "Din jista’ jwiġibha biss wieħed mis-sidien ta’ dan Novogent.",
+    forOwner: "Din jista’ jwiġibha biss wieħed mis-sidien ta’ dan Helpovi.",
     waiting: "Qed jistennewk",
     waitingEmpty:
       "Xejn ma qed jistenniek. Meta Bot ikollu bżonn deċiżjoni tiegħek, tidher hawn u bħala notifika.",
@@ -606,7 +606,7 @@ export const company: Translated = {
       "Il-Bots kollha jaħdmu skont dawn ir-regoli; bidla tibda tgħodd mill-messaġġ li jmiss ta’ kull Bot.",
     introShort: "Il-Bots kollha jaħdmu skont dawn ir-regoli.",
     loadError: "Il-politika ma llowdjatx. Ara li s-server qed jaħdem u erġa’ pprova.",
-    neverChanged: "Kif tiġi ma’ Novogent. Għad ma bidilha ħadd.",
+    neverChanged: "Kif tiġi ma’ Helpovi. Għad ma bidilha ħadd.",
     changedBy: "Mibdula minn {{name}}, {{when}}",
     changedBySomeone: "Mibdula: {{when}}",
     changes: "Ara l-bidliet kollha",
@@ -640,8 +640,8 @@ export const company: Translated = {
       personDetail:
         "Kull ma jmur dejjem għand persuna, hawn taħt. Il-Bot l-ewwel ilesti l-bqija tax-xogħol, imbagħad iġiblek l-għażliet, x’jirrakkomanda, x’jiġri jekk tistenna u x’jagħmel jekk ma twieġebx.",
       ownWords: "Kliemek",
-      novogentWords: "Il-kliem ta’ Novogent",
-      footer: "Ħalli livell vojt biex iżżomm il-kliem ta’ Novogent.",
+      helpoviWords: "Il-kliem ta’ Helpovi",
+      footer: "Ħalli livell vojt biex iżżomm il-kliem ta’ Helpovi.",
     },
     spend: {
       title: "Infiq",
@@ -755,7 +755,7 @@ export const company: Translated = {
         people: "Kullimkien",
         peopleName: "Kullimkien, anki fuq il-kompjuters tan-nies stess",
         peopleFooter:
-          "Fl-app tad-desktop, persuna tista’ tħalli Bot jaħdem fuq il-kompjuter tagħha stess. Novogent jistaqsiha darba għal kull Bot.",
+          "Fl-app tad-desktop, persuna tista’ tħalli Bot jaħdem fuq il-kompjuter tagħha stess. Helpovi jistaqsiha darba għal kull Bot.",
         workspace: "Spazju",
         workspaceName: "Fuq il-kompjuters tal-ispazju tax-xogħol biss",
         workspaceFooter:
@@ -767,7 +767,7 @@ export const company: Translated = {
       },
       lead: "Ara x’se jieqaf qabel tixgħelha.",
       promise:
-        "Novogent ma jagħti lill-Bots l-ebda kompjuter ieħor, sandbox mill-bogħod jew browser fuq il-cloud. Is-servizzi tat-tiftix, is-servizzi konnessi u proxy jużaw l-indirizzi tagħhom, u kmand xorta jista’ jikkonnettja x’imkien ieħor.",
+        "Helpovi ma jagħti lill-Bots l-ebda kompjuter ieħor, sandbox mill-bogħod jew browser fuq il-cloud. Is-servizzi tat-tiftix, is-servizzi konnessi u proxy jużaw l-indirizzi tagħhom, u kmand xorta jista’ jikkonnettja x’imkien ieħor.",
       container:
         "Juża l-indirizz tal-internet ta’ dan il-kompjuter, imma għandu browser tiegħu u jidher bħala apparat ieħor.",
       stops: "X’jieqaf issa",
@@ -791,35 +791,35 @@ export const company: Translated = {
       cards_other: "{{count}} karta miftuħa jibqgħu jistennew.",
       machine: "L-ebda Bot ma jista’ jaqbad ma’ dan il-kompjuter issejvjat.",
       unguarded:
-        "Il-plugin ta’ Novogent mitfi għal dawn il-Bots, għalhekk ir-regola ma tistax iżżomm lura l-kmandi u l-browser tagħhom: {{names}}.",
+        "Il-plugin ta’ Helpovi mitfi għal dawn il-Bots, għalhekk ir-regola ma tistax iżżomm lura l-kmandi u l-browser tagħhom: {{names}}.",
       unchecked:
-        "Ma ġiex iċċekkjat fejn jaħdmu l-kmandi u l-browser ta’ dawn il-Bots: {{names}}. Meta l-plugin ta’ Novogent ma jkunx jaf il-post, jirrifjuta t-talba.",
+        "Ma ġiex iċċekkjat fejn jaħdmu l-kmandi u l-browser ta’ dawn il-Bots: {{names}}. Meta l-plugin ta’ Helpovi ma jkunx jaf il-post, jirrifjuta t-talba.",
       proxy: "Dak li joħroġ minn dan il-kompjuter jgħaddi minn proxy. Ir-regola ma tibdilx dan.",
       turnOn: "Ixgħel",
       on: "Issa l-Bots jaħdmu biss fuq il-kompjuter tagħhom.",
       onWorkspace: "Il-Bots ma jaħdmux iktar fuq il-kompjuters tan-nies.",
       off: "Ir-regola ntfiet. Ma tmexxa u ma rristartja xejn.",
       offLater:
-        "Ir-regola ntfiet, imma l-bidla ma waslitx għand Hermes. Il-Bots tiegħek jibqgħu jirrifjutaw sakemm Novogent jerġa’ jaqbad miegħu.",
+        "Ir-regola ntfiet, imma l-bidla ma waslitx għand Hermes. Il-Bots tiegħek jibqgħu jirrifjutaw sakemm Helpovi jerġa’ jaqbad miegħu.",
       changed: "Dak li se jieqaf inbidel. Ara l-lista l-ġdida, imbagħad ixgħel ir-regola.",
       failed: "Ir-regola ma nbidlitx u kollox baqa’ kif kien. Erġa’ pprova.",
       loadFailed: "Ma nqarax x’se jieqaf.",
       inForce: "F’dan l-ispazju tax-xogħol, il-Bots jaħdmu biss fuq il-kompjuter tagħhom.",
       open: "Ara r-regola",
-      held: "Il-Bots tiegħek għadhom jaħdmu biss fuq il-kompjuter tagħhom. Ir-regola ta’ dan l-ispazju tax-xogħol tħallihom jaħdmu f’iktar postijiet, imma f’Hermes tagħhom għad hemm regola ta’ Novogent ieħor, jew waħda li mhux magħruf minn fejn ġiet.",
+      held: "Il-Bots tiegħek għadhom jaħdmu biss fuq il-kompjuter tagħhom. Ir-regola ta’ dan l-ispazju tax-xogħol tħallihom jaħdmu f’iktar postijiet, imma f’Hermes tagħhom għad hemm regola ta’ Helpovi ieħor, jew waħda li mhux magħruf minn fejn ġiet.",
       heldWorkspace:
-        "Il-Bots tiegħek għadhom ma jistgħux jaħdmu fuq il-kompjuters tan-nies. Ir-regola ta’ dan l-ispazju tax-xogħol hija mitfija, imma f’Hermes tagħhom għad hemm regola ta’ Novogent ieħor, jew waħda li mhux magħruf minn fejn ġiet.",
+        "Il-Bots tiegħek għadhom ma jistgħux jaħdmu fuq il-kompjuters tan-nies. Ir-regola ta’ dan l-ispazju tax-xogħol hija mitfija, imma f’Hermes tagħhom għad hemm regola ta’ Helpovi ieħor, jew waħda li mhux magħruf minn fejn ġiet.",
       heldAdvice:
-        "Neħħiha biss jekk l-ebda spazju tax-xogħol ieħor ma għandu bżonnha. Jekk Novogent ieħor għadu juża din l-installazzjoni ta’ Hermes, jerġa’ jpoġġi r-regola d-darba li jmiss li jibda.",
+        "Neħħiha biss jekk l-ebda spazju tax-xogħol ieħor ma għandu bżonnha. Jekk Helpovi ieħor għadu juża din l-installazzjoni ta’ Hermes, jerġa’ jpoġġi r-regola d-darba li jmiss li jibda.",
       lift: "Neħħi dik ir-regola",
       missing:
         "Ir-regola ta’ dan l-ispazju tax-xogħol hija mixgħula, imma mhix f’Hermes tal-Bots tiegħek, għalhekk ma żżommx lura l-kmandi u l-browser tagħhom.",
       missingOthers:
-        "Ir-regola ta’ dan l-ispazju tax-xogħol hija mixgħula, imma mhix f’Hermes tal-Bots tiegħek. Bħalissa żżommhom lura biss regola ta’ Novogent ieħor, jew waħda li mhux magħruf minn fejn ġiet.",
+        "Ir-regola ta’ dan l-ispazju tax-xogħol hija mixgħula, imma mhix f’Hermes tal-Bots tiegħek. Bħalissa żżommhom lura biss regola ta’ Helpovi ieħor, jew waħda li mhux magħruf minn fejn ġiet.",
       missingAdvice:
-        "Jekk Novogent qed iħaddem dawn il-Bots minn hawn, jerġa’ jpoġġi r-regola fi żmien minuta. Jekk dan l-avviż ma jitlaqx, issa qed iħaddimhom Novogent ieħor: waqqfu, jew ixgħel ir-regola hemmhekk ukoll.",
+        "Jekk Helpovi qed iħaddem dawn il-Bots minn hawn, jerġa’ jpoġġi r-regola fi żmien minuta. Jekk dan l-avviż ma jitlaqx, issa qed iħaddimhom Helpovi ieħor: waqqfu, jew ixgħel ir-regola hemmhekk ukoll.",
       unseen:
-        "Ir-regola ta’ dan l-ispazju tax-xogħol hija mixgħula, imma Novogent ma jistax jaqbad ma’ Hermes tal-Bots tiegħek biex jara jekk ir-regola hijiex hemm.",
+        "Ir-regola ta’ dan l-ispazju tax-xogħol hija mixgħula, imma Helpovi ma jistax jaqbad ma’ Hermes tal-Bots tiegħek biex jara jekk ir-regola hijiex hemm.",
       unseenAdvice: "Ara li Hermes huwa installat fuq is-server u li qed jaħdem.",
       lifted: "Ir-regola tneħħiet. Il-Bots tiegħek jistgħu jerġgħu jaħdmu fuq kompjuters oħra.",
     },
@@ -841,10 +841,10 @@ export const company: Translated = {
       remove: "Neħħi “{{rule}}”",
       removed: "Tneħħiet. Il-Bots jistgħu jerġgħu jagħmlu dan.",
       removedLater:
-        "Tneħħiet minn hawn. Għadha tgħodd fejn Hermes mhux qed jirrispondi, sakemm Novogent jerġa’ jaqbad miegħu.",
+        "Tneħħiet minn hawn. Għadha tgħodd fejn Hermes mhux qed jirrispondi, sakemm Helpovi jerġa’ jaqbad miegħu.",
       added: "Żdiedet. Tgħodd mis-sejħa li jmiss.",
       later:
-        "Żdiedet hawn. Għadha ma tgħoddx kullimkien: hemm kompjuter li jaħdmu fuqu l-Bots tiegħek li mhux qed jirrispondi. Tgħodd hemm meta Novogent jerġa’ jaqbad miegħu.",
+        "Żdiedet hawn. Għadha ma tgħoddx kullimkien: hemm kompjuter li jaħdmu fuqu l-Bots tiegħek li mhux qed jirrispondi. Tgħodd hemm meta Helpovi jerġa’ jaqbad miegħu.",
       failed: "Dan ma ġiex issejvjat. Erġa’ pprova.",
       full: "Diġà hemm 100 regola. L-ewwel neħħi waħda.",
       save: "Issejvja r-regola",
@@ -913,7 +913,7 @@ export const company: Translated = {
         goes: "Din tgħaddi. L-ebda regola ma twaqqafha.",
         refused: "Din tiġi rrifjutata minn “{{rule}}”.",
         unread:
-          "Din tiġi rrifjutata, għax ir-regoli ma jistgħux jinqraw fuq il-kompjuter tal-Bots. Novogent jerġa’ jiktibhom meta jikkonnettja d-darba li jmiss.",
+          "Din tiġi rrifjutata, għax ir-regoli ma jistgħux jinqraw fuq il-kompjuter tal-Bots. Helpovi jerġa’ jiktibhom meta jikkonnettja d-darba li jmiss.",
         failed: "Hermes ma rrispondiex. Erġa’ pprova.",
       },
     },
@@ -1121,7 +1121,7 @@ export const company: Translated = {
     by: "Ippawżat minn {{name}}.",
     at: "Ippawżat fuq is-server · {{time}}.",
     onServer: "Ippawżat fuq is-server.",
-    holds: "Novogent ma jħallix jibda xogħol ġdid. Dak li diġà għaddej jista’ jitlesta.",
+    holds: "Helpovi ma jħallix jibda xogħol ġdid. Dak li diġà għaddej jista’ jitlesta.",
     paused: "Intalbet pawża tal-ispazju tax-xogħol.",
     resumed: "L-ispazju tax-xogħol reġa’ qed jaħdem.",
     requested: "Intalbet pawża",
@@ -1167,7 +1167,7 @@ export const company: Translated = {
     lastFooter: "Kull limitu hu l-baġit kif kien fl-aħħar ta’ {{month}}.",
     notRecordedTitle: "M’hemmx rekord tax-xahar l-ieħor",
     notRecorded:
-      "Novogent iżomm l-infiq ta’ kull xahar mill-ewwel xahar li fih qara l-infiq tal-Bots.",
+      "Helpovi iżomm l-infiq ta’ kull xahar mill-ewwel xahar li fih qara l-infiq tal-Bots.",
     loadError: "Il-baġit ma llowdjax. Ara li s-server qed jaħdem u erġa’ pprova.",
     month: "{{month}}, s’issa",
     companyMonth: "Baġit tal-ispazju tax-xogħol · {{month}}",
@@ -1215,7 +1215,7 @@ export const company: Translated = {
       "Il-mudell tiegħu jaħdem b’abbonament jew m’għandux prezz, għalhekk dan il-baġit ma jistax iwaqqfu.",
     onPlan: "Pjan ta’ {{service}}:",
     footer:
-      "L-infiq hu stima ta’ Hermes mill-prezzijiet ta’ kull mudell, magħdud minn meta Novogent qrah l-ewwel darba. Is-sid biss jibdel il-baġits u jħalli Bot li waqaf jerġa’ jaħdem.",
+      "L-infiq hu stima ta’ Hermes mill-prezzijiet ta’ kull mudell, magħdud minn meta Helpovi qrah l-ewwel darba. Is-sid biss jibdel il-baġits u jħalli Bot li waqaf jerġa’ jaħdem.",
     set: "Issettja",
     change: "Ibdel",
     resume: "Kompli",
@@ -2032,13 +2032,13 @@ export const company: Translated = {
         "{{name}}: permess irtirat, il-Bot {{bot}} ma jistax jaħdem iktar fuq il-kompjuter personali",
       used: "Il-Bot {{bot}} uża l-kompjuter ta’ {{name}} għal messaġġ",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}}: aġġornamenti awtomatiċi tas-sigurtà ta’ Novogent mixgħulin",
-      automaticOff: "{{name}}: aġġornamenti awtomatiċi tas-sigurtà ta’ Novogent mitfijin",
-      postponed: "{{name}}: aġġornament għal Novogent {{version}} pospost",
-      asked: "{{name}}: bdiet l-installazzjoni ta’ Novogent {{version}}",
-      installed: "Novogent {{version}} installat minflok {{from}}",
-      failed: "Novogent {{version}} ma ġiex installat, u għadha taħdem il-verżjoni {{from}}",
+    helpoviUpdate: {
+      automaticOn: "{{name}}: aġġornamenti awtomatiċi tas-sigurtà ta’ Helpovi mixgħulin",
+      automaticOff: "{{name}}: aġġornamenti awtomatiċi tas-sigurtà ta’ Helpovi mitfijin",
+      postponed: "{{name}}: aġġornament għal Helpovi {{version}} pospost",
+      asked: "{{name}}: bdiet l-installazzjoni ta’ Helpovi {{version}}",
+      installed: "Helpovi {{version}} installat minflok {{from}}",
+      failed: "Helpovi {{version}} ma ġiex installat, u għadha taħdem il-verżjoni {{from}}",
     },
     undoneOwnComputerToast:
       "Il-bidla treġġgħet lura. Ir-regola ta’ dan l-ispazju tax-xogħol hija mitfija.",
@@ -2069,7 +2069,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} parti nbidlu minn dakinhar jew ma rrispondewx, għalhekk baqgħu kif inhuma.",
     someone: "Xi ħadd",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "min jiddeċiedi",
       spendLimitCents: "limitu tal-infiq",

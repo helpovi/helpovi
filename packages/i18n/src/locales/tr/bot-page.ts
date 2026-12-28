@@ -39,7 +39,7 @@ export const botPage: Catalog["botPage"] = {
     agreed: "Bunlardan önerisine sadece evet denenler",
     returned: "Geri gönderilen işler",
     unconfirmed: "Yapıldı denip doğrulanmayanlar",
-    wentOn: "Yarıda kalıp Novogent’in sürdürdükleri",
+    wentOn: "Yarıda kalıp Helpovi’nin sürdürdükleri",
   },
   kinds: {
     web: "Web",

@@ -44,7 +44,7 @@ export const botSettings: Translated = {
     streaming: "답장을 쓰는 동안 바로 보여 주기",
     streamingNote: "메신저를 다시 시작하면 적용돼요. 일부 앱에서만 볼 수 있어요.",
     interim: "하고 있는 일 알려 주기",
-    interimNote: "봇이 일하는 동안 최종 답변에 앞서 짧은 메시지를 보내요. Novogent에도 적용돼요.",
+    interimNote: "봇이 일하는 동안 최종 답변에 앞서 짧은 메시지를 보내요. Helpovi에도 적용돼요.",
     footer: "답장 아래에 세부 정보 표시",
     footerNote: "사용한 모델과 컨텍스트가 얼마나 찼는지를 한 줄로 보여 줘요.",
   },
@@ -93,7 +93,7 @@ export const botSettings: Translated = {
     save: "저장",
     openPage: "그 페이지 열기",
     held: {
-      action: "Novogent에 이 설정을 바꾸는 곳이 따로 있어요. 그곳에서 변경하세요.",
+      action: "Helpovi에 이 설정을 바꾸는 곳이 따로 있어요. 그곳에서 변경하세요.",
       secret:
         "비밀번호나 키가 들어 있어서 표시하지 않아요. 비밀번호는 봇의 비밀번호 페이지에서 추가하세요.",
       shape: "여러 값으로 이루어진 설정이라 여기에서는 변경할 수 없어요.",
@@ -104,12 +104,12 @@ export const botSettings: Translated = {
       allowedCommands:
         "여기에 있는 명령어는 묻지 않고 실행돼요. 봇의 요청에 답할 때 추가할 수 있어요.",
       container: "바꾸면 봇의 명령어가 격리된 실행 공간을 벗어날 수 있어요.",
-      suggestions: "Novogent는 추천 메시지를 표시하지 않아서, 켜면 비용만 들어요.",
-      apiHost: "Hermes의 이 부분은 Novogent가 직접 써요.",
+      suggestions: "Helpovi는 추천 메시지를 표시하지 않아서, 켜면 비용만 들어요.",
+      apiHost: "Hermes의 이 부분은 Helpovi가 직접 써요.",
       remoteAccess:
         "바꾸면 컴퓨터로 들어오는 길이 하나 더 열려요. 누가 접속할 수 있는지는 설정의 원격 접속에서 정해요.",
       skillWords:
-        "봇이 스킬마다 언제 써야 하는지 알 수 있도록 Novogent가 이 값을 넉넉하게 유지해요.",
+        "봇이 스킬마다 언제 써야 하는지 알 수 있도록 Helpovi가 이 값을 넉넉하게 유지해요.",
     },
   },
 };

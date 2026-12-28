@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Tilkoblinger",
   intro: "Tilkoblinger {{name}} kan bruke for deg. Du logger inn én gang på hver.",
   insecure:
-    "De fleste tilkoblinger kan bare logge inn over https eller på denne datamaskinen. Åpne Novogent over https for å koble dem til.",
+    "De fleste tilkoblinger kan bare logge inn over https eller på denne datamaskinen. Åpne Helpovi over https for å koble dem til.",
   search: "Søk i tilkoblinger",
   noMatch: "Ingen treff på «{{query}}».",
   onBot: "Hos {{name}}",
@@ -37,7 +37,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "Åpner {{service}}…",
-    signInNote: "Du logger inn på siden til {{service}}. Novogent ser aldri passordet ditt.",
+    signInNote: "Du logger inn på siden til {{service}}. Helpovi ser aldri passordet ditt.",
     openNote:
       "{{service}} virker så snart du legger til tilkoblingen. Du trenger ikke å logge inn.",
     signingIn: "Logg inn på siden til {{service}}, og kom tilbake hit.",
@@ -71,7 +71,7 @@ export const connections: Translated = {
     partner:
       "{{app}} kobles til via Nous Research, som lager Hermes. Det en Bot leser eller endrer der, går gjennom serverne deres. Det er gratis å koble til.",
     asked:
-      "Mens en konto er tilkoblet, spør Novogent Nous Research omtrent en gang i timen, og like før en rutine som bruker den, om den fortsatt er logget inn. Ingenting av e-posten, kalenderen eller meldingene dine blir lest.",
+      "Mens en konto er tilkoblet, spør Helpovi Nous Research omtrent en gang i timen, og like før en rutine som bruker den, om den fortsatt er logget inn. Ingenting av e-posten, kalenderen eller meldingene dine blir lest.",
     signInWith: "Logg inn med {{service}}",
     asking: "Spør etter innloggingssiden…",
     waiting:
@@ -169,8 +169,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Denne tjenesten lar ikke Hermes logge inn ennå.",
     insecure:
-      "Denne tjenesten tillater bare innlogging fra en sikker adresse. Åpne Novogent over https for å koble den til.",
-    returnRefused: "Denne tjenesten godtok ikke adressen til Novogent.",
+      "Denne tjenesten tillater bare innlogging fra en sikker adresse. Åpne Helpovi over https for å koble den til.",
+    returnRefused: "Denne tjenesten godtok ikke adressen til Helpovi.",
     expired: "Innloggingen tok for lang tid. Prøv igjen.",
     rejected: "Innloggingen ble avbrutt på siden til tjenesten.",
     failed: "Kunne ikke koble til. Prøv igjen om litt.",
@@ -205,15 +205,15 @@ export const connections: Translated = {
     title: "Logger inn",
     finishing: "Fullfører innloggingen…",
     received:
-      "Du er logget inn på {{service}}. Du kan lukke denne fanen og gå tilbake til Novogent.",
+      "Du er logget inn på {{service}}. Du kan lukke denne fanen og gå tilbake til Helpovi.",
     expired:
-      "Denne innloggingen er avsluttet. Gå tilbake til Novogent og koble til {{service}} på nytt.",
+      "Denne innloggingen er avsluttet. Gå tilbake til Helpovi og koble til {{service}} på nytt.",
     used: "Denne innloggingen er allerede fullført. Du kan lukke fanen.",
     refused: "Noen andre startet denne innloggingen. Koble til {{service}} fra din egen konto.",
-    signedOut: "Logg inn på Novogent i denne nettleseren, og koble til {{service}} på nytt.",
-    failed: "Kunne ikke fullføre innloggingen. Gå tilbake til Novogent og prøv igjen.",
+    signedOut: "Logg inn på Helpovi i denne nettleseren, og koble til {{service}} på nytt.",
+    failed: "Kunne ikke fullføre innloggingen. Gå tilbake til Helpovi og prøv igjen.",
     denied: "Innloggingen ble avbrutt på siden til {{service}}.",
-    goBack: "Tilbake til Novogent",
+    goBack: "Tilbake til Helpovi",
   },
   card: {
     title_one: "{{name}} vil legge til en tilkobling",

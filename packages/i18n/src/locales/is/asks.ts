@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Vistar líkanaþjón fyrir alla Botta",
       },
       backups: {
-        restore: "Setur öryggisafrit í stað alls í þessu Novogent og endurræsir það",
+        restore: "Setur öryggisafrit í stað alls í þessu Helpovi og endurræsir það",
         setS3: "Stillir geymsluna sem öryggisafrit fara í",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Tekur lykilorðastjóra úr lás",
       },
       remoteAccess: {
-        change: "Breytir því hvernig Novogent næst utan frá",
+        change: "Breytir því hvernig Helpovi næst utan frá",
       },
       routines: {
         saveHook: "Stillir vefkrók rútínu og leynilykil hans",

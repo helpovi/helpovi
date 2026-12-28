@@ -13,6 +13,6 @@ tags: []
 
 Hermes's experimental MCP events client (mcp_servers.<name>.events) subscribes from the default profile only: it stores each route with profile default, exposes no HTTP or gateway method, and its docs name subscriptions from a secondary profile under gateway.multiplex_profiles as unsupported. Every Bot but the default one is such a profile.
 
-**Why:** A client of Novogent's own would repeat Hermes's work and need the service's sign-in, which only Hermes holds. A routine's signed webhook already starts a Bot from any service that can call an address.
+**Why:** A client of Helpovi's own would repeat Hermes's work and need the service's sign-in, which only Hermes holds. A routine's signed webhook already starts a Bot from any service that can call an address.
 
 **Apply:** Reconsider when Hermes serves these subscriptions for a secondary profile; then bind the route to the routine's cron_job as routine-hooks.ts does.

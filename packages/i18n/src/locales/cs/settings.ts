@@ -10,13 +10,13 @@ export const settings: Translated = {
     start: "Opravit propojení s Hermesem",
     running: "Oprava propojení…",
     reason: "Co hlásí Hermes",
-    done: "Opraveno. Novogent je znovu propojený s Hermesem.",
-    restarting: "Opraveno. Novogent se restartuje, aby se změna projevila…",
-    notDone: "Hermes Novogentu pořád neodpovídá. Důvod najdete v posledních krocích výše.",
+    done: "Opraveno. Helpovi je znovu propojený s Hermesem.",
+    restarting: "Opraveno. Helpovi se restartuje, aby se změna projevila…",
+    notDone: "Hermes Helpovi pořád neodpovídá. Důvod najdete v posledních krocích výše.",
     failed: "Oprava skončila předčasně. Zkuste ji spustit znovu.",
-    notInstalled: "Tento server neběží z instalace, kterou by Novogent uměl opravit.",
+    notInstalled: "Tento server neběží z instalace, kterou by Helpovi uměl opravit.",
   },
-  readOnly: "Toto může změnit jen ten, kdo nainstaloval Novogent.",
+  readOnly: "Toto může změnit jen ten, kdo nainstaloval Helpovi.",
   mainBot: {
     fallback: "Hlavní Bot",
   },
@@ -166,27 +166,27 @@ export const settings: Translated = {
   backups: {
     title: "Zálohy",
     intro:
-      "Novogent podle vašeho harmonogramu zálohuje záznamy, účty, pracovní složku a paměť pracovního prostoru. Zálohuje také Boty, konverzace a rutiny na všech připojených počítačích.",
+      "Helpovi podle vašeho harmonogramu zálohuje záznamy, účty, pracovní složku a paměť pracovního prostoru. Zálohuje také Boty, konverzace a rutiny na všech připojených počítačích.",
     unavailable:
-      "Tento server běží bez instalační složky, takže nedělá zálohy. Zastavte Novogent a ručně zkopírujte jeho datovou složku.",
+      "Tento server běží bez instalační složky, takže nedělá zálohy. Zastavte Helpovi a ručně zkopírujte jeho datovou složku.",
     unavailableRestore:
-      "Chcete-li se vrátit k dřívějšímu stavu, zastavte Novogent, vraťte datovou složku ze své kopie a znovu ho spusťte.",
+      "Chcete-li se vrátit k dřívějšímu stavu, zastavte Helpovi, vraťte datovou složku ze své kopie a znovu ho spusťte.",
     off: {
       title: "Zálohujte pracovní prostor pravidelně",
-      body: "Každá záloha je zašifrovaná obnovovacím klíčem, který máte jen vy. Bez něj zálohu nikdo neotevře, ani Novogent.",
+      body: "Každá záloha je zašifrovaná obnovovacím klíčem, který máte jen vy. Bez něj zálohu nikdo neotevře, ani Helpovi.",
       start: "Zapnout zálohy",
     },
     key: {
       title: "Váš obnovovací klíč",
-      body: "Uložte si ho do správce hesel, nebo ho vytiskněte a dobře schovejte. Otevře každou zálohu, která od této chvíle vznikne. Novogent si ho neukládá a znovu ho už nezobrazí.",
+      body: "Uložte si ho do správce hesel, nebo ho vytiskněte a dobře schovejte. Otevře každou zálohu, která od této chvíle vznikne. Helpovi si ho neukládá a znovu ho už nezobrazí.",
       replacing:
         "Dřívější zálohy dál otevře jen starý klíč. Schovejte si ho, dokud tyto zálohy nezmizí.",
       copy: "Kopírovat",
       copied: "Zkopírováno",
       save: "Uložit jako soubor",
-      fileName: "novogent-obnovovaci-klic.txt",
+      fileName: "helpovi-obnovovaci-klic.txt",
       fileText:
-        "# Obnovovací klíč Novogentu\n# Otevře zálohy, které s ním vznikly: novogent restore --key-file <tento soubor>, nebo age -d -i <tento soubor>.\n{{key}}\n",
+        "# Obnovovací klíč Helpovi\n# Otevře zálohy, které s ním vznikly: helpovi restore --key-file <tento soubor>, nebo age -d -i <tento soubor>.\n{{key}}\n",
       saved: "Obnovovací klíč mám uložený",
       turnOn: "Zapnout zálohy",
       useNew: "Použít nový klíč",
@@ -204,7 +204,7 @@ export const settings: Translated = {
     },
     steps: {
       hermes: "Zálohování Botů",
-      database: "Zálohování záznamů Novogentu",
+      database: "Zálohování záznamů Helpovi",
       memory: "Zálohování paměti",
       archive: "Šifrování zálohy",
       folder: "Kopírování do složky",
@@ -217,7 +217,7 @@ export const settings: Translated = {
       changed:
         "Během zálohování Boti pracovali, takže se žádná záloha neuchovala. Zkuste to znovu, až skončí.",
       hermes: "Hermes se nepodařilo zálohovat. Zkontrolujte, jestli běží, a zkuste to znovu.",
-      database: "Záznamy Novogentu se nepodařilo přečíst.",
+      database: "Záznamy Helpovi se nepodařilo přečíst.",
       archive: "Zálohu se nepodařilo zapsat. Zkontrolujte volné místo na disku serveru.",
     },
     missingMachines:
@@ -227,16 +227,16 @@ export const settings: Translated = {
     missingHermesFiles:
       "Hermes do poslední zálohy nezahrnul několik souborů. Všechno ostatní v ní je.",
     missingMemoryElsewhere:
-      "Paměť běží jako samostatná služba, kterou Novogent odsud neumí zálohovat, takže její databáze v záloze není. Zálohujte ji tam, kde běží. Obnovení ji nechá, jak je.",
+      "Paměť běží jako samostatná služba, kterou Helpovi odsud neumí zálohovat, takže její databáze v záloze není. Zálohujte ji tam, kde běží. Obnovení ji nechá, jak je.",
     sameVolume:
-      "Novogent běží v kontejneru a tyto zálohy jsou ve stejném svazku jako pracovní prostor. Když o ten svazek přijdete, přijdete i o ně. Nastavte níže „Kopírovat do úložiště S3“, nebo si zálohu stáhněte a uložte jinde.",
+      "Helpovi běží v kontejneru a tyto zálohy jsou ve stejném svazku jako pracovní prostor. Když o ten svazek přijdete, přijdete i o ně. Nastavte níže „Kopírovat do úložiště S3“, nebo si zálohu stáhněte a uložte jinde.",
     leftOut: {
       title: "Co v záloze není",
       signIns:
         "Weby, ke kterým jsou Boti přihlášení ve svém prohlížeči. Po obnovení je přihlaste znovu.",
       downloads:
         "Co si nástroje Botů umí znovu stáhnout, například místní modely, programy a mezipaměti. První použití po obnovení trvá déle.",
-      memory: "Databáze paměťové služby, kterou Novogent sám neprovozuje.",
+      memory: "Databáze paměťové služby, kterou Helpovi sám neprovozuje.",
     },
     folderFailed: "Poslední zálohu se nepodařilo zkopírovat do složky.",
     s3Failed: "Poslední zálohu se nepodařilo nahrát do úložiště.",
@@ -288,12 +288,12 @@ export const settings: Translated = {
       footer:
         "Složka na počítači, kde běží server, například na jiném disku nebo synchronizovaná s cloudem. Každá záloha se zkopíruje i tam.",
       label: "Složka",
-      hint: "Úplná cesta k existující složce, například /mnt/zalohy/novogent",
+      hint: "Úplná cesta k existující složce, například /mnt/zalohy/helpovi",
       none: "Žádná",
       save: "Uložit",
       remove: "Přestat kopírovat",
       unwritable:
-        "Novogent do této složky nemůže zapisovat. Zkontrolujte, jestli existuje a jestli do ní server smí zapisovat.",
+        "Helpovi do této složky nemůže zapisovat. Zkontrolujte, jestli existuje a jestli do ní server smí zapisovat.",
     },
     s3: {
       title: "Kopírovat do úložiště S3",
@@ -306,7 +306,7 @@ export const settings: Translated = {
       regionHint: "Pro Cloudflare R2 zadejte auto",
       bucket: "Bucket",
       prefix: "Složka v bucketu",
-      prefixHint: "Nepovinné, končí znakem /, například novogent/",
+      prefixHint: "Nepovinné, končí znakem /, například helpovi/",
       accessKeyId: "ID přístupového klíče",
       secretAccessKey: "Tajný přístupový klíč",
       secretKept: "Když pole necháte prázdné, zůstane uložený klíč",
@@ -325,31 +325,31 @@ export const settings: Translated = {
     restore: {
       title: "Obnovení",
       footer:
-        "Novogent nejdřív zálohuje tento server, aby šlo obnovení vrátit zpět. Obnovení nahradí data pracovního prostoru a všechny odhlásí. Komu byl Bot po vytvoření zálohy odebrán, ten ho zpět nedostane. Na novém počítači zůstanou Boti nejdřív jen vlastníkům. Všem ostatním je najednou vrátíte na stránce „Struktura týmu“ v části „Poslední změny ve struktuře“ tlačítkem „Vrátit zpět“.",
+        "Helpovi nejdřív zálohuje tento server, aby šlo obnovení vrátit zpět. Obnovení nahradí data pracovního prostoru a všechny odhlásí. Komu byl Bot po vytvoření zálohy odebrán, ten ho zpět nedostane. Na novém počítači zůstanou Boti nejdřív jen vlastníkům. Všem ostatním je najednou vrátíte na stránce „Struktura týmu“ v části „Poslední změny ve struktuře“ tlačítkem „Vrátit zpět“.",
       pairing:
-        "Na každém spárovaném počítači otevřete aplikaci Novogent pro počítač. Použijte archiv tohoto počítače z obnovené zálohy a nový párovací kód z pracovního prostoru.",
+        "Na každém spárovaném počítači otevřete aplikaci Helpovi pro počítač. Použijte archiv tohoto počítače z obnovené zálohy a nový párovací kód z pracovního prostoru.",
       start: "Obnovit ze zálohy",
       startHint: "Ze serveru, ze složky, z úložiště nebo ze souboru v tomto zařízení",
       container:
-        "Novogent tady běží v kontejneru. Obnovení kontejner zastaví a zálohu nasadí při jeho dalším startu. Docker a Coolify ho spustí samy, pokud nemá vypnutou politiku restartu. V tom případě ho spusťte ručně.",
+        "Helpovi tady běží v kontejneru. Obnovení kontejner zastaví a zálohu nasadí při jeho dalším startu. Docker a Coolify ho spustí samy, pokud nemá vypnutou politiku restartu. V tom případě ho spusťte ručně.",
       noService: {
         title: "Tento server se neumí sám restartovat",
-        body: "Aby Novogent mohl zálohu obnovit, musí se zastavit, a tady ho pak žádná služba znovu nespustí. Na počítači, kde běží server, spusťte novogent restore se souborem zálohy.",
+        body: "Aby Helpovi mohl zálohu obnovit, musí se zastavit, a tady ho pak žádná služba znovu nespustí. Na počítači, kde běží server, spusťte helpovi restore se souborem zálohy.",
       },
       last: "Poslední obnovení",
       stages: {
         fetching: "Stahování zálohy z úložiště",
         opening: "Otevírání zálohy",
         undoPoint: "Zálohování současného stavu, aby šlo obnovení vrátit zpět",
-        stopping: "Zastavování Novogentu a Botů",
+        stopping: "Zastavování Helpovi a Botů",
         hermes: "Obnovování Botů",
-        database: "Obnovování záznamů Novogentu",
+        database: "Obnovování záznamů Helpovi",
         workspace: "Obnovování pracovní složky",
         memory: "Obnovování paměti",
-        starting: "Spouštění Novogentu",
+        starting: "Spouštění Helpovi",
       },
       restarting:
-        "Po dobu obnovení je Novogent zastavený. Jakmile znovu poběží, tato stránka bude sama pokračovat.",
+        "Po dobu obnovení je Helpovi zastavený. Jakmile znovu poběží, tato stránka bude sama pokračovat.",
       done: "Server je obnovený ze zálohy z {{date}}.",
       undo: "Pokud to chcete vrátit, obnovte stejným obnovovacím klíčem zálohu, která vznikla těsně předtím ({{backup}}).",
       changedUndo:
@@ -359,14 +359,14 @@ export const settings: Translated = {
       workspaceAside: "Původní pracovní složku najdete na serveru v {{folder}}.",
       memoryFailed: "Paměť se nepodařilo obnovit. Co potřebuje, najdete v Nastavení > Paměť.",
       signIn:
-        "Novogent znovu běží s účty ze zálohy. Přihlaste se jedním z nich s tehdejšími údaji a uvidíte, jak obnovení dopadlo.",
+        "Helpovi znovu běží s účty ze zálohy. Přihlaste se jedním z nich s tehdejšími údaji a uvidíte, jak obnovení dopadlo.",
       signInAction: "Přihlásit se",
       notBack:
-        "Novogent se zatím nevrátil. Za pár minut načtěte tuto stránku znovu. Pokud se neobjeví, spusťte na počítači serveru Novogent nebo kontejner, ve kterém běží.",
+        "Helpovi se zatím nevrátil. Za pár minut načtěte tuto stránku znovu. Pokud se neobjeví, spusťte na počítači serveru Helpovi nebo kontejner, ve kterém běží.",
       problems: {
         notInstalled: "Na tomto serveru není žádná instalace, kterou by šlo obnovit.",
         noService:
-          "Po obnovení tento server žádná služba znovu nespustí. Spusťte novogent restore na počítači, kde server běží.",
+          "Po obnovení tento server žádná služba znovu nespustí. Spusťte helpovi restore na počítači, kde server běží.",
         busy: "Právě probíhá zálohování nebo jiné obnovení. Zkuste to, až skončí.",
         updating: "Hermes se právě aktualizuje. Obnovení spusťte, až aktualizace skončí.",
         noFile: "Záloha už není tam, kde byla. Vyberte ji znovu.",
@@ -375,11 +375,11 @@ export const settings: Translated = {
         wrongKey: "Tento obnovovací klíč zálohu neotevře.",
         notABackup: "Zálohu se nepodařilo ověřit. Vyberte jinou, úplnou zálohu.",
         otherVersion:
-          "Tuto zálohu vytvořila jiná verze Novogentu nebo Hermesu, proto se nic nezměnilo. Obnovte ji verzí, která ji vytvořila, a potom aktualizujte.",
+          "Tuto zálohu vytvořila jiná verze Helpovi nebo Hermesu, proto se nic nezměnilo. Obnovte ji verzí, která ji vytvořila, a potom aktualizujte.",
         otherAccess:
-          "Účty nebo oprávnění se tady od této zálohy změnily, nebo pochází z jiného pracovního prostoru, proto se nic nezměnilo. Obnovte ji do nového, prázdného Novogentu dřív, než tam někdo vytvoří účet.",
+          "Účty nebo oprávnění se tady od této zálohy změnily, nebo pochází z jiného pracovního prostoru, proto se nic nezměnilo. Obnovte ji do nového, prázdného Helpovi dřív, než tam někdo vytvoří účet.",
         undoPoint: "Současný stav se nepodařilo předem zálohovat, takže se nic neobnovilo.",
-        hermesRefused: "Hermes zálohu odmítl a nic neobnovil. Tento Novogent zůstal beze změny.",
+        hermesRefused: "Hermes zálohu odmítl a nic neobnovil. Tento Helpovi zůstal beze změny.",
         failed: "Obnovení skončilo předčasně.",
         lost: "Obnovení skončilo, ale není jasné jak.",
       },
@@ -394,7 +394,7 @@ export const settings: Translated = {
           "Pracovní prostor jde obnovit jen z úplné zálohy. Vyberte jinou nebo nahrajte soubor.",
         unverified: "Neověřeno",
         checkOnOpen:
-          "Tento soubor zatím není ověřený. Než Novogent nahradí jakákoli data, zkontroluje ho vaším obnovovacím klíčem.",
+          "Tento soubor zatím není ověřený. Než Helpovi nahradí jakákoli data, zkontroluje ho vaším obnovovacím klíčem.",
         places: {
           here: "Na serveru",
           folder: "Ve složce",
@@ -415,20 +415,20 @@ export const settings: Translated = {
         key: "Obnovovací klíč",
         keyHint: "Klíč, který se ukázal při zapnutí záloh. Začíná na AGE-SECRET-KEY-PQ-1.",
         warning:
-          "Novogent současná data zálohuje, nahradí je a všechny odhlásí. Po restartu se přihlaste účtem ze zálohy.",
+          "Helpovi současná data zálohuje, nahradí je a všechny odhlásí. Po restartu se přihlaste účtem ze zálohy.",
         run: "Obnovit",
       },
     },
     moving: {
       title: "Přesun na jiný počítač",
       steps:
-        "Udělejte úplnou zálohu a starý server vypněte, aby Boti běželi jen na jednom místě. Na nový počítač nainstalujte stejnou verzi Novogentu. Než tam někdo vytvoří účet, spusťte novogent restore se souborem zálohy a svým obnovovacím klíčem.",
+        "Udělejte úplnou zálohu a starý server vypněte, aby Boti běželi jen na jednom místě. Na nový počítač nainstalujte stejnou verzi Helpovi. Než tam někdo vytvoří účet, spusťte helpovi restore se souborem zálohy a svým obnovovacím klíčem.",
     },
   },
   remoteAccess: {
     title: "Vzdálený přístup",
     intro:
-      "Jak se k tomuto Novogentu připojí telefony a další počítače doma, v kanceláři i odkudkoli jinud.",
+      "Jak se k tomuto Helpovi připojí telefony a další počítače doma, v kanceláři i odkudkoli jinud.",
     now: "Teď",
     alsoAt: "Funguje také na: {{addresses}}.",
     choose: "Změnit na",
@@ -456,7 +456,7 @@ export const settings: Translated = {
     },
     hostname: "Adresa na vaší doméně",
     hostnameHint:
-      "Například novogent.example.com, bez https://. Doménu musíte mít ve svém účtu Cloudflare.",
+      "Například helpovi.example.com, bez https://. Doménu musíte mít ve svém účtu Cloudflare.",
     signedIn: "Tento počítač je přihlášený ke Cloudflare.",
     signInFirst:
       "Cloudflare nejdřív vyžaduje přihlášení: objeví se tu odkaz, přes který vyberete doménu a přístup schválíte.",
@@ -465,14 +465,14 @@ export const settings: Translated = {
     tokenStepsSocket:
       "V dashboardu Cloudflare otevřete Zero Trust, Networks, Tunnels a vytvořte tunel (Cloudflared). Přidejte public hostname se službou unix:{{socket}} a z instalačního příkazu, který se tam zobrazí, zkopírujte token: dlouhý text za --token.",
     token: "Token tunelu",
-    tokenHint: "Zůstane na tomto počítači a přečte ho jen Novogent.",
+    tokenHint: "Zůstane na tomto počítači a přečte ho jen Helpovi.",
     proxyUrl: "Adresa, kterou lidé otevřou",
-    proxyUrlHint: "Například https://novogent.example.com.",
+    proxyUrlHint: "Například https://helpovi.example.com.",
     remoteProxy: "Proxy běží na jiném počítači",
-    remoteProxyHint: "Novogent pak bude dostupný v síti, nejen na tomto počítači.",
+    remoteProxyHint: "Helpovi pak bude dostupný v síti, nejen na tomto počítači.",
     proxyAddress: "IP adresa počítače s proxy",
     proxyAddressHint:
-      "Například 192.168.1.10. Novogent omezuje počet pokusů o přihlášení na návštěvníka a kdo přichází, zjistí jen z této adresy.",
+      "Například 192.168.1.10. Helpovi omezuje počet pokusů o přihlášení na návštěvníka a kdo přichází, zjistí jen z této adresy.",
     leaving:
       "Adresa této stránky, {{address}}, přestane po změně fungovat. Potom otevřete {{next}}. Na tomto počítači vždy funguje http://localhost:{{port}}.",
     passkeys:
@@ -493,26 +493,26 @@ export const settings: Translated = {
     signInBody:
       "Otevřete přihlášení, vyberte doménu a potvrďte ji. Tato stránka pak bude sama pokračovat. Odkaz funguje na každém zařízení.",
     signInOpen: "Otevřít přihlášení ke Cloudflare",
-    restarting: "Uloženo. Novogent se restartuje s novou adresou…",
-    back: "Vzdálený přístup změněn. Novogent najdete na {{address}}.",
-    elsewhere: "Uloženo. Tato adresa už nefunguje, otevřete Novogent na nové.",
+    restarting: "Uloženo. Helpovi se restartuje s novou adresou…",
+    back: "Vzdálený přístup změněn. Helpovi najdete na {{address}}.",
+    elsewhere: "Uloženo. Tato adresa už nefunguje, otevřete Helpovi na nové.",
     openNew: "Otevřít {{address}}",
-    later: "Uloženo. Projeví se při příštím spuštění Novogentu.",
-    timeout: "Novogent se zatím nerozběhl. Chvíli počkejte a pak stránku načtěte znovu.",
+    later: "Uloženo. Projeví se při příštím spuštění Helpovi.",
+    timeout: "Helpovi se zatím nerozběhl. Chvíli počkejte a pak stránku načtěte znovu.",
     proxySettings: "Přidejte toto nastavení do své proxy. Uložené je i ve složce {{folder}}.",
     done: "Hotovo",
     tryAgain: "Zkusit znovu",
     replaceRecord: "Nasměrovat sem",
     notInstalled:
-      "Tento Novogent neběží z instalátoru, ale třeba v kontejneru, takže se jeho adresa nastavuje tam, kde běží.",
+      "Tento Helpovi neběží z instalátoru, ale třeba v kontejneru, takže se jeho adresa nastavuje tam, kde běží.",
     answersAt: "Funguje na: {{addresses}}.",
     problems: {
       busy: "Právě probíhá jiná změna. Zkuste to, až skončí.",
       notInstalled:
-        "Tento Novogent neběží z instalátoru, takže se jeho adresa nastavuje tam, kde běží.",
-      hostname: "Zadejte adresu, například novogent.example.com, bez https://.",
+        "Tento Helpovi neběží z instalátoru, takže se jeho adresa nastavuje tam, kde běží.",
+      hostname: "Zadejte adresu, například helpovi.example.com, bez https://.",
       token: "Toto nevypadá jako token tunelu.",
-      proxyUrl: "Zadejte celou adresu, například https://novogent.example.com.",
+      proxyUrl: "Zadejte celou adresu, například https://helpovi.example.com.",
       proxyAddress: "Zadejte IP adresu, například 192.168.1.10.",
       noLanAddress: "Tento počítač nemá adresu v místní síti.",
       download:
@@ -540,12 +540,12 @@ export const settings: Translated = {
     working: "Když Boti pracují",
     workingHint: "Počítač se neuspí, dokud na něm pracuje aspoň jeden Bot.",
     always: "Vždy",
-    alwaysHint: "Počítač se neuspí, dokud běží Novogent.",
+    alwaysHint: "Počítač se neuspí, dokud běží Helpovi.",
     holding: "Teď se neuspí.",
     resting: "Teď se může uspat.",
     lid: "Zavřením víka se notebook uspí i tak.",
     notHere:
-      "Novogent tu běží v kontejneru, takže uspání počítače nezabrání. Nastavte režim spánku na počítači, kde kontejner běží.",
+      "Helpovi tu běží v kontejneru, takže uspání počítače nezabrání. Nastavte režim spánku na počítači, kde kontejner běží.",
     failed: "Nastavení se nepodařilo změnit. Zkuste to znovu.",
   },
   health: {
@@ -561,7 +561,7 @@ export const settings: Translated = {
     issuesCount_other: "{{count}} problémů",
     issuesFailed: "Problémy v nastavení se nepodařilo načíst.",
     codex:
-      "S modely OpenAI za tohoto Bota neodpovídá Hermes, ale Codex. To Novogent nepodporuje: Bot tam nemá přístup ke své paměti ani k nástrojům Novogentu.",
+      "S modely OpenAI za tohoto Bota neodpovídá Hermes, ale Codex. To Helpovi nepodporuje: Bot tam nemá přístup ke své paměti ani k nástrojům Helpovi.",
     codexLeave: "Používat Hermes",
     codexLeaveFor: "Používat Hermes: {{name}}",
     codexLeft: "{{name}} bude od příští odpovědi používat Hermes",
@@ -649,7 +649,7 @@ export const settings: Translated = {
       gateway: "Brána",
       mcp: "Propojení",
       update: "Aktualizace Hermesu",
-      server: "Server Novogentu",
+      server: "Server Helpovi",
     },
     levels: {
       all: "Vše",
@@ -660,7 +660,7 @@ export const settings: Translated = {
     lines: "Řádky logu",
     empty: "Žádný řádek neodpovídá.",
     noServerLog:
-      "Tento server tu není nainstalovaný jako služba, takže log najdete tam, odkud byl Novogent spuštěn.",
+      "Tento server tu není nainstalovaný jako služba, takže log najdete tam, odkud byl Helpovi spuštěn.",
     failed: "Log se nepodařilo načíst.",
   },
   server: {
@@ -670,10 +670,10 @@ export const settings: Translated = {
     healthy: "Funguje správně",
     degraded: "Vyžaduje pozornost",
     hermes: "Hermes",
-    plugin: "Plugin Novogentu",
+    plugin: "Plugin Helpovi",
     pluginOff: "Vypnuto",
     pluginStopped:
-      "Dokud plugin nebude zapnutý, funkce pracovního prostoru zůstanou skryté. Plugin novogent v Hermesu zapne {{name}}, stačí o to požádat v chatu.",
+      "Dokud plugin nebude zapnutý, funkce pracovního prostoru zůstanou skryté. Plugin helpovi v Hermesu zapne {{name}}, stačí o to požádat v chatu.",
     background: "Chatovací aplikace a rutiny",
     running: "Běží",
     stopped: "Zastaveno",
@@ -717,7 +717,7 @@ export const settings: Translated = {
       "Může to trvat asi minutu, pak se prostor otevře sám. Když tuto stránku opustíš, příprava pokračuje a prostor můžeš otevřít v Nastavení.",
     steps: {
       hermes: "Vlastní místo v Hermesu",
-      plugin: "Spojení mezi Hermesem a Novogentem",
+      plugin: "Spojení mezi Hermesem a Helpovi",
       start: "Databáze a první spuštění",
     },
     createFailed:
@@ -743,7 +743,7 @@ export const settings: Translated = {
       unpaired: "Čeká na spárování",
     },
     pending:
-      "Práce začne, až Novogent zkontroluje pravidla pracovního prostoru, rozpočty, pluginy a přístup k souborům.",
+      "Práce začne, až Helpovi zkontroluje pravidla pracovního prostoru, rozpočty, pluginy a přístup k souborům.",
     paused: "Když počítač znovu připojíte, bude mít k pracovnímu prostoru zase přístup.",
     unpaired: "Pokud chcete tento počítač znovu připojit, vytvořte nový párovací kód.",
     address: "Adresa počítače",
@@ -752,7 +752,7 @@ export const settings: Translated = {
     seen: "Naposledy připojeno",
     never: "Nikdy",
     capabilities: "Nahlášené funkce",
-    pluginFailed: "Plugin Novogentu se nepodařilo zkontrolovat.",
+    pluginFailed: "Plugin Helpovi se nepodařilo zkontrolovat.",
     noModules: "Žádné moduly",
     roster: "Seznam Botů",
     busyInput: "Zprávy, když Bot pracuje",
@@ -790,7 +790,7 @@ export const settings: Translated = {
     "Údržba může přerušit práci i tady: {{names}}. Počítače, které jsou offline, znovu připojte. Ty, které sdílejí Hermes, aktualizujte nebo opravte společně.",
   unknownMachine: "neznámý počítač",
   updates: {
-    title: "Aktualizace Novogentu",
+    title: "Aktualizace Helpovi",
     notSetUp: "Tato verze nemá nastavené automatické aktualizace. Nové verze sama nevyhledává.",
     neverChecked: "Zatím nezkontrolováno",
     checked: "Aktuální verze. Poslední kontrola: {{time}}.",
@@ -798,21 +798,21 @@ export const settings: Translated = {
     check: "Zkontrolovat teď",
     checking: "Vyhledávání aktualizací…",
     checkFailed: "Aktualizace se nepodařilo zkontrolovat. Zkuste to znovu.",
-    loadFailed: "Aktualizace Novogentu se nepodařilo načíst.",
+    loadFailed: "Aktualizace Helpovi se nepodařilo načíst.",
     problem: {
-      unreachable: "Při poslední kontrole nepřišla odpověď. Novogent to zkusí znovu asi do hodiny.",
+      unreachable: "Při poslední kontrole nepřišla odpověď. Helpovi to zkusí znovu asi do hodiny.",
       refused:
-        "Poslední kontrola našla něco, co tvůrci Novogentu nepodepsali. Novogent to nepoužil a dál běží tato verze.",
+        "Poslední kontrola našla něco, co tvůrci Helpovi nepodepsali. Helpovi to nepoužil a dál běží tato verze.",
       tooNew:
-        "Vyšla nová verze, kterou tato neumí přečíst. Spusťte na serveru novogent update, nebo nainstalujte nejnovější aplikaci pro počítač.",
-      older: "Poslední kontrola našla starší verzi, než jakou už Novogent viděl. Nepoužil ji.",
+        "Vyšla nová verze, kterou tato neumí přečíst. Spusťte na serveru helpovi update, nebo nainstalujte nejnovější aplikaci pro počítač.",
+      older: "Poslední kontrola našla starší verzi, než jakou už Helpovi viděl. Nepoužil ji.",
     },
     quiet: {
       unreached:
-        "Novogent se už dva týdny nespojil se svou aktualizační adresou, takže mu můžou chybět bezpečnostní aktualizace. Zkontrolujte připojení serveru k internetu.",
-      old: "Novogent už měsíce nenašel nic nového. Pokud víte o novější verzi, tento server se k ní možná nedostane.",
+        "Helpovi se už dva týdny nespojil se svou aktualizační adresou, takže mu můžou chybět bezpečnostní aktualizace. Zkontrolujte připojení serveru k internetu.",
+      old: "Helpovi už měsíce nenašel nic nového. Pokud víte o novější verzi, tento server se k ní možná nedostane.",
     },
-    waitingTitle: "Novogent {{version}}",
+    waitingTitle: "Helpovi {{version}}",
     urgency: {
       urgent: "Naléhavá bezpečnostní aktualizace",
       security: "Bezpečnostní aktualizace",
@@ -823,18 +823,18 @@ export const settings: Translated = {
     hold: {
       ordinary: "Nainstaluje se, až budete chtít.",
       hermes:
-        "Potřebuje Hermes {{hermes}} nebo novější. Nejdřív níže aktualizujte Hermes. Jeho aktualizaci nejde vrátit zpět, proto ji Novogent sám nespustí.",
+        "Potřebuje Hermes {{hermes}} nebo novější. Nejdřív níže aktualizujte Hermes. Jeho aktualizaci nejde vrátit zpět, proto ji Helpovi sám nespustí.",
       shared:
-        "Stejný Hermes používá na tomto počítači ještě jiný Novogent, proto se aktualizace nenainstaluje sama. Vyberte vhodnou chvíli a nainstalujte ji tady.",
+        "Stejný Hermes používá na tomto počítači ještě jiný Helpovi, proto se aktualizace nenainstaluje sama. Vyberte vhodnou chvíli a nainstalujte ji tady.",
       off: "Automatická instalace je vypnutá, takže aktualizace čeká na vás.",
       takenBack: "Někdo se vrátil k předchozí verzi, proto se tato nenainstaluje sama.",
       failed: "Instalace několikrát selhala, proto se už sama nespustí.",
     },
     way: {
       container:
-        "Tento Novogent běží z obrazu Dockeru. Před aktualizací vytvořte zálohu a stáhněte ji, nebo ji zkopírujte do úložiště S3. Potom aktualizujte obraz tam, kde ho provozujete.",
+        "Tento Helpovi běží z obrazu Dockeru. Před aktualizací vytvořte zálohu a stáhněte ji, nebo ji zkopírujte do úložiště S3. Potom aktualizujte obraz tam, kde ho provozujete.",
       noService:
-        "Tento server neběží jako služba na pozadí, takže se neumí sám restartovat. Nové verze získáte, když na něm spustíte novogent update.",
+        "Tento server neběží jako služba na pozadí, takže se neumí sám restartovat. Nové verze získáte, když na něm spustíte helpovi update.",
       development: "Toto je vývojová kopie. Nové verze dostává spolu s kódem.",
       workspace:
         "O aktualizace všech pracovních prostorů na tomto serveru se stará ten první. Uvidíte je v jeho nastavení.",
@@ -844,20 +844,20 @@ export const settings: Translated = {
     install: "Nainstalovat teď",
     postpone: "Odložit o den",
     installHint:
-      "Během instalace nebude Novogent minutu nebo dvě dostupný. Boti budou pracovat dál.",
+      "Během instalace nebude Helpovi minutu nebo dvě dostupný. Boti budou pracovat dál.",
     failedAction: "Nepodařilo se to. Stránka teď ukazuje aktuální stav.",
     running: {
-      starting: "Instalace Novogentu {{version}}. Připravování…",
-      downloading: "Instalace Novogentu {{version}}. Stahování…",
-      checking: "Instalace Novogentu {{version}}. Kontrola staženého souboru…",
-      installing: "Instalace Novogentu {{version}}. Novogent nebude minutu nebo dvě dostupný…",
+      starting: "Instalace Helpovi {{version}}. Připravování…",
+      downloading: "Instalace Helpovi {{version}}. Stahování…",
+      checking: "Instalace Helpovi {{version}}. Kontrola staženého souboru…",
+      installing: "Instalace Helpovi {{version}}. Helpovi nebude minutu nebo dvě dostupný…",
     },
-    lastDone: "Poslední instalace: Novogent {{version}}, {{time}}.",
-    lastFailed: "Novogent {{version}} se nepodařilo nainstalovat ({{time}}). {{why}}",
+    lastDone: "Poslední instalace: Helpovi {{version}}, {{time}}.",
+    lastFailed: "Helpovi {{version}} se nepodařilo nainstalovat ({{time}}). {{why}}",
     why: {
-      busy: "Právě probíhalo zálohování nebo jiná změna. Novogent to zkusí znovu.",
+      busy: "Právě probíhalo zálohování nebo jiná změna. Helpovi to zkusí znovu.",
       download: "Stahování se nedokončilo.",
-      refused: "Stažený soubor nebyl podepsaný tvůrci Novogentu, takže se nepoužil.",
+      refused: "Stažený soubor nebyl podepsaný tvůrci Helpovi, takže se nepoužil.",
       hermes: "Hermes je starší, než je potřeba.",
       update: "Dál běží předchozí verze.",
       interrupted: "Instalace se přerušila a dál běží předchozí verze.",
@@ -867,30 +867,30 @@ export const settings: Translated = {
       "Před každou i po ní dostanete zprávu. Ostatní aktualizace počkají, až je nainstalujete.",
     automaticFailed: "Změnu se nepodařilo uložit. Zkuste to znovu.",
     tell: {
-      willTitle: "Novogent {{version}} opravuje bezpečnostní problém",
+      willTitle: "Helpovi {{version}} opravuje bezpečnostní problém",
       willBody:
         "Nainstaluje se sám, až vaši Boti dokončí rozdělanou práci. Nejdřív: {{from}}. Nejpozději: {{latest}}. Odložit to můžete v Nastavení > Server.\n\n{{notes}}",
-      newTitle: "Vyšel Novogent {{version}}",
+      newTitle: "Vyšel Helpovi {{version}}",
       newBody: "Nainstalujte ho v Nastavení > Server, až se vám to bude hodit.\n\n{{notes}}",
-      needsTitle: "Novogent {{version}} opravuje bezpečnostní problém a čeká na vás",
+      needsTitle: "Helpovi {{version}} opravuje bezpečnostní problém a čeká na vás",
       needs: {
         hermes:
-          "Potřebuje Hermes {{hermes}} nebo novější. Aktualizaci Hermesu nejde vrátit zpět. V Nastavení > Server proto nejdřív aktualizujte Hermes a pak tam nainstalujte Novogent.",
+          "Potřebuje Hermes {{hermes}} nebo novější. Aktualizaci Hermesu nejde vrátit zpět. V Nastavení > Server proto nejdřív aktualizujte Hermes a pak tam nainstalujte Helpovi.",
         shared:
-          "Stejný Hermes používá na tomto počítači ještě jiný Novogent, proto se aktualizace nenainstaluje sama. Vyberte vhodnou chvíli a nainstalujte ji v Nastavení > Server.",
+          "Stejný Hermes používá na tomto počítači ještě jiný Helpovi, proto se aktualizace nenainstaluje sama. Vyberte vhodnou chvíli a nainstalujte ji v Nastavení > Server.",
         off: "Automatická instalace je vypnutá. Nainstalujte ho v Nastavení > Server.",
         container:
-          "Tento Novogent běží z obrazu Dockeru. Nejdřív v Nastavení, Zálohy, vytvořte zálohu a stáhněte ji. Potom aktualizujte obraz tam, kde ho provozujete.",
-        noService: "Nainstalujete ho tak, že na serveru spustíte novogent update.",
+          "Tento Helpovi běží z obrazu Dockeru. Nejdřív v Nastavení, Zálohy, vytvořte zálohu a stáhněte ji. Potom aktualizujte obraz tam, kde ho provozujete.",
+        noService: "Nainstalujete ho tak, že na serveru spustíte helpovi update.",
       },
-      doneTitle: "Novogent {{version}} je nainstalovaný",
+      doneTitle: "Helpovi {{version}} je nainstalovaný",
       doneBody: "Nahradil verzi {{from}}. Všechno zase běží.",
-      failedTitle: "Novogent {{version}} se nepodařilo nainstalovat",
+      failedTitle: "Helpovi {{version}} se nepodařilo nainstalovat",
       failedBody:
-        "Dál běží verze {{from}} a Novogent už to sám znovu nezkusí. Co se stalo, najdete v Nastavení > Server.",
+        "Dál běží verze {{from}} a Helpovi už to sám znovu nezkusí. Co se stalo, najdete v Nastavení > Server.",
       failedAgain:
-        "Dál běží verze {{from}}. Novogent to sám zkusí znovu. Co se stalo, najdete v Nastavení > Server.",
-      quietTitle: "Novogentu můžou chybět aktualizace",
+        "Dál běží verze {{from}}. Helpovi to sám zkusí znovu. Co se stalo, najdete v Nastavení > Server.",
+      quietTitle: "Helpovi můžou chybět aktualizace",
       quietBody:
         "Tento server už dlouho nedostal žádnou novou zprávu o aktualizacích. Proč, zjistíte v Nastavení > Server.",
     },
@@ -898,20 +898,20 @@ export const settings: Translated = {
   hermesUpdate: {
     start: "Aktualizovat",
     startUntested: "Přesto aktualizovat",
-    untested: "Vyšel Hermes {{version}}, s tímto Novogentem zatím nevyzkoušený",
-    untestedAny: "Vyšel novější Hermes, s tímto Novogentem zatím nevyzkoušený",
+    untested: "Vyšel Hermes {{version}}, s tímto Helpovi zatím nevyzkoušený",
+    untestedAny: "Vyšel novější Hermes, s tímto Helpovi zatím nevyzkoušený",
     untestedHint:
-      "Vyzkoušenou verzi přinese aktualizace Novogentu. Když Hermes aktualizujete teď, některé části Novogentu můžou přestat fungovat a Novogent ho na starší verzi vrátit neumí.",
-    ahead: "Hermes {{version}} je novější než verze vyzkoušené s tímto Novogentem",
+      "Vyzkoušenou verzi přinese aktualizace Helpovi. Když Hermes aktualizujete teď, některé části Helpovi můžou přestat fungovat a Helpovi ho na starší verzi vrátit neumí.",
+    ahead: "Hermes {{version}} je novější než verze vyzkoušené s tímto Helpovi",
     aheadFine:
-      "Všechno, co Novogent z Hermesu používá, tam pořád je. Jestli se Hermes začal chovat jinak, tu ale neuvidíte.",
+      "Všechno, co Helpovi z Hermesu používá, tam pořád je. Jestli se Hermes začal chovat jinak, tu ale neuvidíte.",
     aheadUnknown:
-      "Nepodařilo se zkontrolovat, jestli v Hermesu pořád je všechno, co z něj Novogent používá.",
+      "Nepodařilo se zkontrolovat, jestli v Hermesu pořád je všechno, co z něj Helpovi používá.",
     aheadAffected:
-      "Tyto části možná nebudou fungovat, dokud neaktualizujete Novogent: {{parts}}. Hermes už nenabízí něco, co používají.",
+      "Tyto části možná nebudou fungovat, dokud neaktualizujete Helpovi: {{parts}}. Hermes už nenabízí něco, co používají.",
     part: {
       connection: "propojení s Hermesem",
-      plugin: "plugin Novogentu v Hermesu",
+      plugin: "plugin Helpovi v Hermesu",
       chat: "chat",
       bots: "Boti",
       groups: "skupiny",
@@ -944,12 +944,12 @@ export const settings: Translated = {
     cancel: "Zrušit aktualizaci",
     cancelling: "Rušení aktualizace…",
     updating: "Aktualizace Hermesu…",
-    fitting: "Hermes je aktualizovaný. Novogent se na něj připravuje…",
+    fitting: "Hermes je aktualizovaný. Helpovi se na něj připravuje…",
     steps: "Kroky Hermesu",
     passed: "Tato možnost už není k dispozici.",
-    restarting: "Nový Hermes je nainstalovaný. Novogent se restartuje, aby ho začal používat…",
+    restarting: "Nový Hermes je nainstalovaný. Helpovi se restartuje, aby ho začal používat…",
     restartingVersion:
-      "Hermes {{version}} je nainstalovaný. Novogent se restartuje, aby ho začal používat…",
+      "Hermes {{version}} je nainstalovaný. Helpovi se restartuje, aby ho začal používat…",
     done: "Nový Hermes je připravený a vaši Boti jsou zase k dispozici.",
     doneVersion: "Hermes {{version}} je připravený a vaši Boti jsou zase k dispozici.",
     note: "Jednu věc nechal Hermes na vás:",
@@ -957,20 +957,20 @@ export const settings: Translated = {
     failed:
       "Aktualizace se nedokončila. Pokud některý Bot neodpovídá, opravte propojení s Hermesem.",
     refused: "Hermes aktualizaci nespustil.",
-    lost: "Novogent ztratil o aktualizaci přehled. Podívejte se znovu za chvíli, a pokud některý Bot neodpovídá, opravte propojení s Hermesem.",
+    lost: "Helpovi ztratil o aktualizaci přehled. Podívejte se znovu za chvíli, a pokud některý Bot neodpovídá, opravte propojení s Hermesem.",
     cancelled: "Aktualizace zrušena. Nic se nezměnilo.",
     notInstalled:
-      "Tento server neběží z instalace, kterou by Novogent uměl aktualizovat. Hermes se aktualizuje tam, kde byl nainstalován.",
+      "Tento server neběží z instalace, kterou by Helpovi uměl aktualizovat. Hermes se aktualizuje tam, kde byl nainstalován.",
     elsewhere:
       "Tento Hermes se neaktualizuje odsud, ale spolu s tím, v čem běží, například s obrazem kontejneru.",
     hermesSays: "Co hlásí Hermes",
   },
   whatsNew: {
     title: "Co je nového",
-    heading: "Novinky v Novogentu {{version}}",
-    intro: "Novogent se aktualizoval. Podívejte se, co je v něm nového.",
+    heading: "Novinky v Helpovi {{version}}",
+    intro: "Helpovi se aktualizoval. Podívejte se, co je v něm nového.",
     row: "Co je nového",
-    rowHint: "Co přinesla tato verze Novogentu",
+    rowHint: "Co přinesla tato verze Helpovi",
     done: "Rozumím",
     open: "Otevřít",
     notes: {
@@ -1040,11 +1040,11 @@ export const settings: Translated = {
       },
       securityUpdates: {
         title: "Bezpečnostní aktualizace se instalují samy",
-        body: "Novogent si teď své bezpečnostní aktualizace instaluje sám a dá o tom vlastníkovi vědět. Kde to nejde, třeba v Dockeru, uvidí vlastník oznámení s tím, co má udělat. Automatickou instalaci může vypnout v Nastavení > Server.",
+        body: "Helpovi si teď své bezpečnostní aktualizace instaluje sám a dá o tom vlastníkovi vědět. Kde to nejde, třeba v Dockeru, uvidí vlastník oznámení s tím, co má udělat. Automatickou instalaci může vypnout v Nastavení > Server.",
       },
       botsCall: {
         title: "Boti vám můžou zavolat",
-        body: "Bot vám může v Novogentu zavolat, když ho o to požádáte nebo když jde o něco důležitého. Vyberete si, kteří Boti můžou volat a kdy.",
+        body: "Bot vám může v Helpovi zavolat, když ho o to požádáte nebo když jde o něco důležitého. Vyberete si, kteří Boti můžou volat a kdy.",
       },
       setupInChat: {
         title: "Nastavení v chatu s Botem",
@@ -1056,7 +1056,7 @@ export const settings: Translated = {
       },
       cardsEverywhere: {
         title: "Nakreslené karty na nic nečekají",
-        body: "Karta, kterou Bot nakreslí, už nečeká na písma ani styly z jiného webu. Zobrazí se i tehdy, když Novogent otevřete na adrese bez https.",
+        body: "Karta, kterou Bot nakreslí, už nečeká na písma ani styly z jiného webu. Zobrazí se i tehdy, když Helpovi otevřete na adrese bez https.",
       },
       repliesStay: {
         title: "Odpovědi zůstávají na místě",
@@ -1064,7 +1064,7 @@ export const settings: Translated = {
       },
       onAMac: {
         title: "Vyzkoušeno na Macu",
-        body: "Novogent už běžel i na Macu s čipem Apple: aplikace pro počítač, server na pozadí, jeho aktualizace i Cloudflare Tunnel.",
+        body: "Helpovi už běžel i na Macu s čipem Apple: aplikace pro počítač, server na pozadí, jeho aktualizace i Cloudflare Tunnel.",
       },
       pullToRefresh: {
         title: "Načtení stránky tažením na telefonu",
@@ -1151,7 +1151,7 @@ export const settings: Translated = {
     chatsLine: "V Hermesu na tomto serveru.",
     license: "Licence",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Komerční použití vyžaduje komerční licenci od Novogentu.",
+      "PolyForm Noncommercial 1.0.0. Komerční použití vyžaduje komerční licenci od Helpovi.",
     diagnostics: "Stáhnout diagnostický soubor",
     diagnosticsPreparing: "Příprava…",
     diagnosticsFooter:

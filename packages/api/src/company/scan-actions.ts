@@ -1,4 +1,4 @@
-import { messaging, type HermesHub } from "@novogent/hermes";
+import { messaging, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import {

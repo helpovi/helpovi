@@ -250,7 +250,7 @@ export const messaging: Translated = {
     note: "{{name}} hujibu huko akiwa na kumbukumbu zilezile.",
     tokenOpen: "Tayari una bot kutoka BotFather?",
     tokenLabel: "Tokeni ya bot",
-    tokenHint: "BotFather hukupa tokeni hii ukitengeneza bot. Novogent haitaionyesha tena.",
+    tokenHint: "BotFather hukupa tokeni hii ukitengeneza bot. Helpovi haitaionyesha tena.",
     tokenInvalid: "Hiyo haifanani na tokeni ya bot. Inakili tena kutoka BotFather.",
     tokenRefused: "Hermes haikukubali tokeni hiyo. Inakili tena kutoka BotFather.",
     tokenSave: "Unganisha bot huyu",
@@ -274,8 +274,7 @@ export const messaging: Translated = {
     stepSettings: "Kwenye WhatsApp, fungua Mipangilio.",
     stepLinked: "Gusa “Vifaa vilivyounganishwa”, kisha “Unganisha kifaa”.",
     stepScan: "Elekeza kamera kwenye msimbo huu.",
-    ownPhone:
-      "Uko kwenye simu hiyohiyo? Fungua Novogent kwenye kompyuta na uchanganue kutoka hapo.",
+    ownPhone: "Uko kwenye simu hiyohiyo? Fungua Helpovi kwenye kompyuta na uchanganue kutoka hapo.",
     waiting: "Inasubiri WhatsApp",
     saving: "Inamuunganisha {{name}}",
     savingAs: "Inaangalia muunganisho na {{account}}…",

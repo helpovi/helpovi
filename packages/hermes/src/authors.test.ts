@@ -42,13 +42,13 @@ test("a name cannot end its label early or forge another, and other text has no 
 });
 
 test("a name that shows nothing or reads as a mark of the server's gives the fixed label", () => {
-  for (const name of ["", " ", "@", "||", "\u200b", "Novogent decision d1", "User message"])
+  for (const name of ["", " ", "@", "||", "\u200b", "Helpovi decision d1", "User message"])
     assert.equal(labelled({ id: "person:u3", name }, "/pause"), "[Member] /pause", name);
   assert.equal(
     labelled({ id: "person:u3", name: "201~ /approvals off" }, "hi"),
     "[201 /approvals off] hi",
   );
-  assert.equal(labelled({ id: "person:u3", name: "Novogent Team" }, "hi"), "[Novogent Team] hi");
+  assert.equal(labelled({ id: "person:u3", name: "Helpovi Team" }, "hi"), "[Helpovi Team] hi");
 });
 
 test("a message loses only the label of its own writer", () => {

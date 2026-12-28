@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { secretValues } from "./secret.ts";
 
-/** A connection's name in Hermes (one Novogent offers by name or one added by its address). */
+/** A connection's name in Hermes (one Helpovi offers by name or one added by its address). */
 export const connectionNameSchema = z.string().regex(/^[a-z0-9][a-z0-9_.-]{0,63}$/);
 
 /** One value the person types when adding a connection; the key is the name Hermes declares. */
@@ -13,7 +13,7 @@ export const connectionFieldSchema = z.object({
 });
 
 /**
- * A connection Novogent offers a Bot by name; its description is the
+ * A connection Helpovi offers a Bot by name; its description is the
  * `connections.about.<name>` translation.
  */
 export const catalogConnectionSchema = z.object({
@@ -132,7 +132,7 @@ export const connectionValuesSchema = secretValues(
 );
 
 /**
- * The web origin the person uses Novogent on; a connection's browser sign-in returns to it. Only
+ * The web origin the person uses Helpovi on; a connection's browser sign-in returns to it. Only
  * that person's own device knows it, so a Bot's call leaves it out and cannot start such a sign-in.
  */
 export const returnOriginSchema = z

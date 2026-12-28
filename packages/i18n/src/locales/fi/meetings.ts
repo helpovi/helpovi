@@ -23,7 +23,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} ei voi liittyä puheluihin täällä",
-    body: "Sen tietokone tai siinä oleva Google Meet -lisäosan versio ei toimi tämän kanssa. Novogentin päivitys voi korjata asian.",
+    body: "Sen tietokone tai siinä oleva Google Meet -lisäosan versio ei toimi tämän kanssa. Helpovin päivitys voi korjata asian.",
   },
   away: "Botin {{name}} tietokone ei vastaa juuri nyt, joten se ei voi liittyä puheluun.",
   noRight:

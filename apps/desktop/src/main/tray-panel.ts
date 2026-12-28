@@ -1,4 +1,4 @@
-import { botIdSchema } from "@novogent/api/schemas/bots";
+import { botIdSchema } from "@helpovi/api/schemas/bots";
 import {
   BrowserWindow,
   ipcMain,

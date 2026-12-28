@@ -10,13 +10,13 @@ import {
   writeLinkIn,
   writeReaderIn,
   type BotRights,
-} from "@novogent/auth/bot-access";
-import { BOT_REACH, FULL_REACH, writeReachIn } from "@novogent/auth/bot-reach";
-import { NO_PERMISSIONS, PERSON_PERMISSIONS, writePermissionsIn } from "@novogent/auth/people";
-import { closedAccessOf, reopenRestoredIn, RESTORED_ACCESS } from "@novogent/auth/restored-access";
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { auditEntry } from "@novogent/db/schema/company";
+} from "@helpovi/auth/bot-access";
+import { BOT_REACH, FULL_REACH, writeReachIn } from "@helpovi/auth/bot-reach";
+import { NO_PERMISSIONS, PERSON_PERMISSIONS, writePermissionsIn } from "@helpovi/auth/people";
+import { closedAccessOf, reopenRestoredIn, RESTORED_ACCESS } from "@helpovi/auth/restored-access";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { auditEntry } from "@helpovi/db/schema/company";
 import { ORPCError } from "@orpc/server";
 import { and, desc, eq, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
 import { z } from "zod";
@@ -51,7 +51,7 @@ import {
 } from "../schemas/company";
 import { accountValuesSchema, permissionsSchema } from "../schemas/people";
 import { ACCOUNT, AccountUnchanged, writeAccountOpenIn } from "./account";
-import { SHARED_CONVERSATION } from "@novogent/auth/shared-conversations";
+import { SHARED_CONVERSATION } from "@helpovi/auth/shared-conversations";
 import { settingRecordSchema } from "../schemas/hermes-settings";
 import { ANSWER_SUBJECT } from "./answer-subject";
 import { GROUP_NOTES } from "./group-notes";
@@ -73,14 +73,14 @@ import { toldParts } from "./told";
 import { restoreViewIn, ViewNotFound } from "./views";
 import { ruleValuesSchema } from "../schemas/rules";
 import { restoreRuleIn, RULE_SUBJECT, RuleNotFound, type RuleEffects } from "./rules";
-import { entryMoment, recordChange, type Actor } from "@novogent/db/audit";
+import { entryMoment, recordChange, type Actor } from "@helpovi/db/audit";
 import { PERSON_COMPUTER, personComputerKind } from "../devices/record";
 import { editedFields, ROUTINE_EDIT, routineEditSchema } from "./routine-edits";
 import { archivedCardsValue, CARDS_ARCHIVED } from "./finished-cards";
 import { NEVER_RULE, neverValues } from "./never-file";
 import { PLAN_PRICE, planPriceValues } from "./plan-prices";
 import { pricedConnection, priceValues, TOOL_PRICE } from "./tool-prices";
-import { NOVOGENT_UPDATE, updateChangeSchema } from "../schemas/updates";
+import { HELPOVI_UPDATE, updateChangeSchema } from "../schemas/updates";
 import { workPlaceValueSchema, type WorkPlaceValue } from "../schemas/work-place";
 import { checkLength, DEFAULT_POLICY, writePolicy, type PolicyChange } from "./policy";
 import { WORK_PLACE } from "./work-place";
@@ -190,7 +190,7 @@ function settingOf(subjectId: string): { botId: string; key: string } {
   return { botId: subjectId.slice(0, cut), key: subjectId.slice(cut + 1) };
 }
 
-/** A routine Novogent paused; the record is `<bot>/<routine>`. */
+/** A routine Helpovi paused; the record is `<bot>/<routine>`. */
 const ROUTINE = "routine";
 const routineValues = z.object({
   on: z.boolean(),
@@ -578,12 +578,12 @@ export async function listAudit(
           after,
         };
       }
-      case NOVOGENT_UPDATE:
-        // Settings, Server changes it back; an installed version goes back with `novogent rollback`.
+      case HELPOVI_UPDATE:
+        // Settings, Server changes it back; an installed version goes back with `helpovi rollback`.
         return {
           ...base,
           undoable: false,
-          subject: NOVOGENT_UPDATE,
+          subject: HELPOVI_UPDATE,
           change: updateChangeSchema.parse(entry.after),
         };
       case PERSON_COMPUTER:
@@ -908,7 +908,7 @@ export async function undoChange(db: Database, actor: Actor, id: string): Promis
           ANSWER_SUBJECT,
           WORK_PLACE,
           PERSON_COMPUTER,
-          NOVOGENT_UPDATE,
+          HELPOVI_UPDATE,
         ].includes(entry.subject)
       )
         throw new NotUndoable(id);
@@ -1275,7 +1275,7 @@ export async function replacedHermesSetting(
   );
 }
 
-/** The routine a pause of Novogent's stopped, when `id` is such an entry. */
+/** The routine a pause of Helpovi's stopped, when `id` is such an entry. */
 export async function pausedRoutine(
   db: Pick<Database, "select">,
   id: string,

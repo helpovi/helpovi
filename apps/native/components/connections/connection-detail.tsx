@@ -1,22 +1,17 @@
-import type { BotConnection, CatalogConnection } from "@novogent/api/schemas/connections";
+import type { BotConnection, CatalogConnection } from "@helpovi/api/schemas/connections";
 import {
   CONNECTION_ROW_STATUS_KEYS,
   type ConnectionAttempt,
   connectionName,
   signInFailureKey,
-} from "@novogent/core";
-import {
-  isSecureOrigin,
-  isSigningIn,
-  useAlsoFor,
-  useConnectionCheck,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Card, ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Notice } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core";
+import { isSecureOrigin, isSigningIn, useAlsoFor, useConnectionCheck } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Card, ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Notice } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { CircleCheck, Lock, TriangleAlert } from "lucide-react-native";
 import { View } from "react-native";
 

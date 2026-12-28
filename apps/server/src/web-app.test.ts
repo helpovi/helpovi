@@ -9,7 +9,7 @@ import { Hono } from "hono";
 import { serveWebApp } from "./web-app";
 
 test("the web app's files name no date a proxy could take for an unchanged file", async (t) => {
-  const root = mkdtempSync(join(tmpdir(), "novogent-web-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-web-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, "assets"));
   writeFileSync(join(root, "index.html"), "<!doctype html><title>app</title>");

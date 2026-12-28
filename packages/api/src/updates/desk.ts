@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor } from "@novogent/db/audit";
-import { auditEntry } from "@novogent/db/schema/company";
-import type { Language } from "@novogent/i18n/catalog";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor } from "@helpovi/db/audit";
+import { auditEntry } from "@helpovi/db/schema/company";
+import type { Language } from "@helpovi/i18n/catalog";
 import {
   CHANNEL_URL,
   ChannelError,
@@ -32,16 +32,16 @@ import {
   type ReleaseManifest,
   type ReleaseState,
   type UpdateWay,
-} from "@novogent/installer/release";
-import { layoutOf } from "@novogent/installer";
+} from "@helpovi/installer/release";
+import { layoutOf } from "@helpovi/installer";
 import { and, eq } from "drizzle-orm";
 
 import { installationLanguage } from "../company/person-language";
-import { NOVOGENT_UPDATE, type NovogentUpdates, type UpdateChange } from "../schemas/updates";
-import { NOVOGENT_VERSION } from "../version";
+import { HELPOVI_UPDATE, type HelpoviUpdates, type UpdateChange } from "../schemas/updates";
+import { HELPOVI_VERSION } from "../version";
 import type { UpdateNews } from "./tell";
 
-// Novogent's own updates on this installation. Code decides everything here: a release counts only
+// Helpovi's own updates on this installation. Code decides everything here: a release counts only
 // by its signature, and what a Bot may do is what an owner may press, on that one release.
 
 /** The change log's record of decisions; an update's end is recorded under the update's own id. */
@@ -64,7 +64,7 @@ const KEPT_TOLD = 40;
 
 export interface UpdateSource {
   db: Database;
-  /** `NOVOGENT_HOME`; absent in development. */
+  /** `HELPOVI_HOME`; absent in development. */
   home: string | undefined;
   /** Whether some Bot of any workspace here is in the middle of a turn. */
   working: () => Promise<boolean>;
@@ -128,7 +128,7 @@ export class UpdateDesk {
     const next = () => {
       this.timer = setTimeout(() => {
         void this.tick()
-          .catch((error: unknown) => this.source.log(`Novogent update: ${String(error)}`))
+          .catch((error: unknown) => this.source.log(`Helpovi update: ${String(error)}`))
           .finally(() => this.timer && next());
       }, TICK_MS);
       this.timer.unref();
@@ -162,7 +162,7 @@ export class UpdateDesk {
   private installed(): Built {
     const { home } = this.source;
     const build = home ? installedBuild(layoutOf(home)) : null;
-    return build ?? { version: NOVOGENT_VERSION, builtAt: null };
+    return build ?? { version: HELPOVI_VERSION, builtAt: null };
   }
 
   /** The release seen last, its signature checked again; null when none holds. */
@@ -225,7 +225,7 @@ export class UpdateDesk {
       const before = endedRun(home)?.end;
       if (before?.problem === "busy" && now - Date.parse(before.at) < BUSY_AGAIN_MS) return;
       if (!isDue(plan, await this.source.working(), now)) return;
-      this.source.log(`Novogent update: installing ${release.version}`);
+      this.source.log(`Helpovi update: installing ${release.version}`);
       await this.parts.start(home, release, null);
     });
   }
@@ -255,7 +255,7 @@ export class UpdateDesk {
           : error.reason === "tooNew"
             ? "tooNew"
             : "refused";
-      this.source.log(`Novogent update: ${error.message}`);
+      this.source.log(`Helpovi update: ${error.message}`);
       return this.write({
         ...state,
         checked: checked(problem),
@@ -276,7 +276,7 @@ export class UpdateDesk {
     try {
       cards = await this.source.tell(news, installationLanguage(this.source.home));
     } catch (error) {
-      this.source.log(`Novogent update: nobody was told: ${String(error)}`);
+      this.source.log(`Helpovi update: nobody was told: ${String(error)}`);
     }
     if (!cards) return state;
     const told = Object.entries({ ...state.told, [key]: cards }).slice(-KEPT_TOLD);
@@ -289,7 +289,7 @@ export class UpdateDesk {
     if (cards.length > 0)
       await this.source
         .withdraw(cards)
-        .catch((error: unknown) => this.source.log(`Novogent update: ${String(error)}`));
+        .catch((error: unknown) => this.source.log(`Helpovi update: ${String(error)}`));
   }
 
   /** The message that named a time which an owner has just changed; Settings shows the new one. */
@@ -327,7 +327,7 @@ export class UpdateDesk {
       : state;
   }
 
-  private quiet(state: ReleaseState): NovogentUpdates["quiet"] {
+  private quiet(state: ReleaseState): HelpoviUpdates["quiet"] {
     const now = this.parts.now();
     if (state.goodAt && state.checked?.problem && now - Date.parse(state.goodAt) > UNREACHED_MS)
       return "unreached";
@@ -391,14 +391,14 @@ export class UpdateDesk {
           const [written] = await tx
             .select({ id: auditEntry.id })
             .from(auditEntry)
-            .where(and(eq(auditEntry.subject, NOVOGENT_UPDATE), eq(auditEntry.subjectId, id)))
+            .where(and(eq(auditEntry.subject, HELPOVI_UPDATE), eq(auditEntry.subjectId, id)))
             .limit(1);
           if (written) return;
         }
         await recordChange(tx, {
           actor,
           at: await entryMoment(tx),
-          subject: NOVOGENT_UPDATE,
+          subject: HELPOVI_UPDATE,
           subjectId: id,
           before: null,
           after: change,
@@ -410,7 +410,7 @@ export class UpdateDesk {
   }
 
   /** Asks the channel now, as the owner pressed. */
-  check(): Promise<NovogentUpdates> {
+  check(): Promise<HelpoviUpdates> {
     return this.serial(async () => {
       if (this.parts.keys.length === 0 || this.parts.way(this.source.home) === "workspace")
         throw new UpdateRefused("Automatic updates are not set up here.");
@@ -421,7 +421,7 @@ export class UpdateDesk {
   }
 
   /** Turns the automatic installation of security updates on or off. */
-  setAutomatic(actor: Actor, on: boolean): Promise<NovogentUpdates> {
+  setAutomatic(actor: Actor, on: boolean): Promise<HelpoviUpdates> {
     return this.serial(async () => {
       this.ours();
       const state = this.read();
@@ -435,7 +435,7 @@ export class UpdateDesk {
   }
 
   /** Puts the waiting security update off by a day, as far as its bound allows. */
-  postpone(actor: Actor): Promise<NovogentUpdates> {
+  postpone(actor: Actor): Promise<HelpoviUpdates> {
     return this.serial(async () => {
       this.ours();
       const state = this.read();
@@ -455,7 +455,7 @@ export class UpdateDesk {
   }
 
   /** Installs the waiting release now, security update or not, without waiting for the Bots. */
-  install(actor: Actor): Promise<NovogentUpdates> {
+  install(actor: Actor): Promise<HelpoviUpdates> {
     return this.serial(async () => {
       const home = this.ours();
       this.hermes = null;
@@ -487,7 +487,7 @@ export class UpdateDesk {
   }
 
   /** What Settings, Server shows. */
-  async view(): Promise<NovogentUpdates> {
+  async view(): Promise<HelpoviUpdates> {
     const { home } = this.source;
     const way = this.parts.way(home);
     const state = this.read();

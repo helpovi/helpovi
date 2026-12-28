@@ -88,7 +88,7 @@ export const routines: Translated = {
     unread: "يعمل بوتيرة أقل لأن أحدًا لم يقرأه منذ {{date}}",
     unreadPaused: "متوقف مؤقتًا لأن أحدًا لم يقرأه منذ {{date}}",
     unreadHelp:
-      "يعود إلى مواعيده المعتادة حين يفتح أحد نتيجة أو محادثة البوت، ثم يعمل مرة واحدة فورًا لما فات. يحفظ Novogent أن أحدًا قرأ، لا من قرأ.",
+      "يعود إلى مواعيده المعتادة حين يفتح أحد نتيجة أو محادثة البوت، ثم يعمل مرة واحدة فورًا لما فات. يحفظ Helpovi أن أحدًا قرأ، لا من قرأ.",
     asBefore: "التشغيل كالسابق",
     skip: "تخطي هذه المرة",
     skipFor: "تخطي هذه المرة من {{routine}}",
@@ -413,7 +413,7 @@ export const routines: Translated = {
     watches: "يراقب",
     watchesPage: "{{page}}. لا يوقظ التشغيل البوت إلا حين تتغير هذه الصفحة.",
     runsFirst: "يُشغَّل أولًا",
-    runsFirstOutside: "{{file}} (محدد خارج Novogent)",
+    runsFirstOutside: "{{file}} (محدد خارج Helpovi)",
     runsFirstChanged:
       "تغيّر الملف أو ملف مجاور له بعد ضبطه، لذلك لن يُشغَّل حتى يحفظه أحد المالكين من جديد.",
     afterChanges: {

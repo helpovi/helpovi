@@ -1,4 +1,4 @@
-import { useLooked } from "@novogent/core/queries";
+import { useLooked } from "@helpovi/core/queries";
 
 import { LookStep } from "@/components/onboarding/look-step";
 import { useWelcomeDevice } from "@/components/onboarding/setup";

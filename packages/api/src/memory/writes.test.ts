@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { endKey } from "@novogent/memory";
+import { user } from "@helpovi/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { endKey } from "@helpovi/memory";
 
 import { listAudit } from "../company/audit";
 import { endedFrom, endedIn } from "./ends";

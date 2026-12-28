@@ -3,7 +3,7 @@ import { readInstallation } from "./state";
 import { servicesFor } from "./steps/service";
 
 /**
- * The last lines Novogent's server wrote, oldest first, where its user service keeps them (the
+ * The last lines Helpovi's server wrote, oldest first, where its user service keeps them (the
  * journal, or the installation's log file); null when `home` holds no installation running the
  * server as a service, as in development or a container, whose output goes where it was started.
  */

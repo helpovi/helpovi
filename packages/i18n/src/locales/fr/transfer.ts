@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Déplacer l’espace de travail",
-  intro: "Emportez les paramètres et les Bots vers un autre Novogent, ou importez-les d’un autre.",
+  intro: "Emportez les paramètres et les Bots vers un autre Helpovi, ou importez-les d’un autre.",
   settings: {
     title: "Paramètres de l’espace de travail",
     explain:
-      "Un seul fichier réunit les règles d’autonomie, les objectifs et les projets, le rattachement et les responsabilités de chaque Bot, ainsi que les budgets. Dans l’autre Novogent, ils arrivent comme des modifications de son propriétaire, chacune inscrite dans l’historique et annulable. Les personnes, les fonctions et le passé restent ici.",
+      "Un seul fichier réunit les règles d’autonomie, les objectifs et les projets, le rattachement et les responsabilités de chaque Bot, ainsi que les budgets. Dans l’autre Helpovi, ils arrivent comme des modifications de son propriétaire, chacune inscrite dans l’historique et annulable. Les personnes, les fonctions et le passé restent ici.",
     export: "Exporter les paramètres",
     exporting: "Exportation…",
     exportFailed: "Impossible d’exporter les paramètres. Réessayez.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Importation…",
     ownerOnly:
       "Seul un propriétaire sort les paramètres et les Bots de cet espace de travail ou les importe.",
-    notSettings: "Ce n’est pas un fichier de paramètres Novogent.",
+    notSettings: "Ce n’est pas un fichier de paramètres Helpovi.",
     tooLong:
       "Les règles d’autonomie de ce fichier sont trop longues pour les instructions des Bots.",
     unreachable:

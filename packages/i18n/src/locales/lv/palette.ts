@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "atcerēties honcho atsaukt atmiņā aizmirst",
       server: "hermes stāvoklis krātuve disks atjaunināt",
       deleted: "miskaste atkritne atsaukt atgriezt atjaunot",
-      about: "novogent versija licence jaunumi",
+      about: "helpovi versija licence jaunumi",
     },
     home: "sākums sākumlapa saraksts čati",
     settings: "preferences iespējas izskats",

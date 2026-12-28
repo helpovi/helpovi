@@ -1,6 +1,6 @@
 # Running the company on a phone: a rule on what Bots never do added, tried and taken away, a limit
 # on how much Bots start by themselves, and the person's own words on how they write.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -8,7 +8,7 @@ appId: com.novogent.bot
 - runFlow: parts/pair.yaml
 
 # The rule says itself in words before it is saved, and an example is refused by it.
-- openLink: novogent://company/policy
+- openLink: helpovi://company/policy
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -82,7 +82,7 @@ appId: com.novogent.bot
     timeout: 30000
 
 # How much Bots start by themselves gets a limit, and loses it with the same switch.
-- openLink: novogent://company/budget
+- openLink: helpovi://company/budget
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -106,7 +106,7 @@ appId: com.novogent.bot
     timeout: 20000
 
 # The person's own words stay after the page is opened again.
-- openLink: novogent://settings/writing
+- openLink: helpovi://settings/writing
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -127,11 +127,11 @@ appId: com.novogent.bot
       id: "writing-style-save"
       enabled: false
     timeout: 20000
-- openLink: novogent://settings
+- openLink: helpovi://settings
 - tapOn:
     text: "Open|Aç"
     optional: true
-- openLink: novogent://settings/writing
+- openLink: helpovi://settings/writing
 - tapOn:
     text: "Open|Aç"
     optional: true

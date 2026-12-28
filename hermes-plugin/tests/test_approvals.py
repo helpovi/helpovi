@@ -16,10 +16,10 @@ PLUGIN_DIR = Path(__file__).resolve().parent.parent
 
 
 def load_approvals():
-    package = types.ModuleType("novogent_plugin")
+    package = types.ModuleType("helpovi_plugin")
     package.__path__ = [str(PLUGIN_DIR)]
-    sys.modules.setdefault("novogent_plugin", package)
-    return importlib.import_module("novogent_plugin.approvals")
+    sys.modules.setdefault("helpovi_plugin", package)
+    return importlib.import_module("helpovi_plugin.approvals")
 
 
 approvals = load_approvals()
@@ -48,8 +48,8 @@ class RecordTest(unittest.TestCase):
 
         with (
             mock.patch.object(approvals.threading, "Thread", Now),
-            mock.patch("novogent_plugin.company._profile", return_value="ada"),
-            mock.patch("novogent_plugin.company._root", return_value=PLUGIN_DIR),
+            mock.patch("helpovi_plugin.company._profile", return_value="ada"),
+            mock.patch("helpovi_plugin.company._root", return_value=PLUGIN_DIR),
         ):
             args = dict(pattern_key="rm -rf", session_key="s1", command="rm -rf build")
             row = {**args, "request_id": "first"}
@@ -98,8 +98,8 @@ class RecordTest(unittest.TestCase):
 
         with (
             mock.patch("hermes_cli.lifecycle.invoke_hook", dispatch),
-            mock.patch("novogent_plugin.company._profile", return_value="ada"),
-            mock.patch("novogent_plugin.company._root", return_value=PLUGIN_DIR),
+            mock.patch("helpovi_plugin.company._profile", return_value="ada"),
+            mock.patch("helpovi_plugin.company._root", return_value=PLUGIN_DIR),
             mock.patch.object(approvals, "_send", send),
         ):
             decision = _await_gateway_decision(session, notify, {"command": "example", "pattern_key": "item"})

@@ -152,7 +152,7 @@ export const memory = {
       undated: "{{who}} removed the last day",
       forgot: "{{who}} forgot",
       undid: "{{who}} undid a change",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Undone",
     },
   },
@@ -193,13 +193,13 @@ export const memory = {
     offSteps:
       "To turn it on, choose memory’s models, then set memory up on this computer, or use a Honcho you already run.",
     ownHoncho: "Use a Honcho you already run",
-    offNotAdmin: "Memory is off. The person who set up Novogent can turn it on here.",
+    offNotAdmin: "Memory is off. The person who set up Helpovi can turn it on here.",
     connect: "Turn on",
     address: "Honcho address",
     addressHint: "Where your Honcho answers, such as https://honcho.example.com.",
     companyWorkspace: "Shared Honcho workspace",
     companyWorkspaceHint:
-      "The Honcho workspace shared by all computers connected to this Novogent server.",
+      "The Honcho workspace shared by all computers connected to this Helpovi server.",
     companyKey: "Shared workspace key",
     privateWorkspace: "This computer’s workspace",
     privateWorkspaceHint:
@@ -217,7 +217,7 @@ export const memory = {
     conflict: "Those workspaces cannot be used together. Each memory area needs its own workspace.",
     notReachable: "No Honcho answered at that address.",
     ownAddress:
-      "That is Novogent’s address, which Honcho is given. Enter the address Honcho itself answers at.",
+      "That is Helpovi’s address, which Honcho is given. Enter the address Honcho itself answers at.",
     failed: "Couldn’t turn memory on. Try again.",
     linked: {
       title: "Other computers",
@@ -301,10 +301,10 @@ export const memory = {
       },
     },
   },
-  /** Settings, Memory: Honcho set up by Novogent in Docker on the computer it runs on. */
+  /** Settings, Memory: Honcho set up by Helpovi in Docker on the computer it runs on. */
   host: {
     title: "Memory on this computer",
-    body: "Novogent sets Honcho up in Docker on the computer it runs on, connects it and turns memory on. Nothing of it is reachable from outside.",
+    body: "Helpovi sets Honcho up in Docker on the computer it runs on, connects it and turns memory on. Nothing of it is reachable from outside.",
     action: "Set up memory",
     again: "Try again",
     needsModels: "Choose memory’s thinking model and search model above first.",
@@ -320,27 +320,27 @@ export const memory = {
     },
     blocked: {
       notInstalled:
-        "This Novogent runs without an installation folder, so it can’t set Honcho up itself. Use a Honcho you run below.",
+        "This Helpovi runs without an installation folder, so it can’t set Honcho up itself. Use a Honcho you run below.",
       unsupported:
-        "Novogent sets Honcho up itself on Linux and macOS. On this computer, use a Honcho you run below.",
+        "Helpovi sets Honcho up itself on Linux and macOS. On this computer, use a Honcho you run below.",
       noDocker:
         "Memory runs on Honcho in Docker, and Docker with Compose isn’t on this computer. Ask your main Bot to set memory up, or install Docker yourself and check again.",
       dockerStopped: "Docker is installed but isn’t running. Start it, then check again.",
       dockerDenied:
-        "Docker refuses the user Novogent runs as. Add that user to the docker group, restart Novogent, then check again.",
+        "Docker refuses the user Helpovi runs as. Add that user to the docker group, restart Helpovi, then check again.",
     },
     problems: {
-      notInstalled: "This Novogent runs without an installation folder.",
-      unsupported: "Novogent sets Honcho up itself only on Linux and macOS.",
+      notInstalled: "This Helpovi runs without an installation folder.",
+      unsupported: "Helpovi sets Honcho up itself only on Linux and macOS.",
       noDocker: "Docker with Compose isn’t on this computer.",
       dockerStopped: "Docker isn’t running. Start it and try again.",
-      dockerDenied: "Docker refuses the user Novogent runs as.",
+      dockerDenied: "Docker refuses the user Helpovi runs as.",
       memoryOn: "Memory is already on.",
       noModels: "Choose memory’s thinking model and search model first.",
       portsBusy:
         "Another program holds the ports Honcho takes on this computer. Free them and try again.",
       download: "Honcho couldn’t be downloaded. Check the internet connection and try again.",
-      start: "Honcho didn’t start. Try again; Novogent’s log says why.",
+      start: "Honcho didn’t start. Try again; Helpovi’s log says why.",
       timeout: "Honcho didn’t answer in time. Try again.",
       connect: "Honcho runs, but memory couldn’t be turned on. Try again.",
       failed: "The setup stopped. Try again.",
@@ -373,7 +373,7 @@ export const memory = {
     perMillion: "{{price}} per million tokens",
     reads: "reads up to {{tokens}} tokens",
     sizeNote:
-      "Memory searches with vectors of {{dimensions}} numbers. Novogent tries the model you pick first and keeps it only if it answers in that size.",
+      "Memory searches with vectors of {{dimensions}} numbers. Helpovi tries the model you pick first and keeps it only if it answers in that size.",
     typeOne: "Use a model that isn't listed",
     embeddingNote:
       "Pick it once: what memory already kept was indexed with the model before, and a new one finds it less well.",

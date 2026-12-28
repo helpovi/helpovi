@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "봇의 컴퓨터 설정",
     body: "봇마다 서버에 자기만의 작은 데스크톱이 생겨요. 용량은 약 200MB이고 한 번만 설치하면 돼요. 그러면 봇이 일하는 모습을 지켜보다가 필요할 때 직접 조작할 수 있어요.",
     member:
-      "{{name}} 봇에는 아직 컴퓨터가 없어요. Novogent를 설치한 사람이 이 페이지에서 추가할 수 있어요.",
+      "{{name}} 봇에는 아직 컴퓨터가 없어요. Helpovi를 설치한 사람이 이 페이지에서 추가할 수 있어요.",
     whatTitle: "설치되는 항목",
     what: "서버의 패키지 관리자에서 가상 화면과 가벼운 데스크톱(TigerVNC와 Xfce)을 설치해요. 봇의 컴퓨터를 켜기 전에는 아무것도 실행되지 않아요.",
     start: "설정하기",
@@ -184,7 +184,7 @@ export const computer: Translated = {
     needs: {
       docker: "서버에 Docker나 Podman이 설치되어 실행 중이어야 해요.",
       dockerUnreachable:
-        "Novogent가 실행 중인 곳에서 Docker에 연결할 수 없어요. 예를 들어 Docker가 없는 컨테이너 안에서 실행 중일 수 있어요.",
+        "Helpovi가 실행 중인 곳에서 Docker에 연결할 수 없어요. 예를 들어 Docker가 없는 컨테이너 안에서 실행 중일 수 있어요.",
       ssh: "다른 컴퓨터의 주소와 로그인할 계정 이름이 필요해요.",
       modal: "서버에 Modal 계정 키가 필요해요.",
       daytona: "서버에 Daytona 계정 키가 필요해요.",

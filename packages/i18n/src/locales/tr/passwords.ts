@@ -103,7 +103,7 @@ export const passwords: Catalog["passwords"] = {
   },
   keys: {
     title: "Anahtarlar",
-    note: "Bağlantı ve hizmetlerin {{name}} için verdiği anahtarlar, komutları için senin eklediklerinle birlikte burada durur. Novogent bir anahtarın değerini hiçbir zaman göstermez.",
+    note: "Bağlantı ve hizmetlerin {{name}} için verdiği anahtarlar, komutları için senin eklediklerinle birlikte burada durur. Helpovi bir anahtarın değerini hiçbir zaman göstermez.",
     empty:
       "Henüz anahtar yok. {{name}} anahtar isteyen bir bağlantı eklediğinde anahtarı burada görünür. Bir betik ya da komut için anahtarı kendin ekleyebilirsin.",
     add: "Anahtar ekle",

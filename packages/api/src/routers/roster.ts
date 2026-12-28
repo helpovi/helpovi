@@ -12,10 +12,10 @@ import {
   ProfileWritesUnavailable,
   type ChatSearchHit,
   type PassageWriter,
-} from "@novogent/hermes";
-import { choosePrimary } from "@novogent/auth/bot-access";
-import { BOT_CHAT, readConversations } from "@novogent/auth/conversations";
-import { labelName, NoSuchTopic, personParts, readLabel } from "@novogent/hermes";
+} from "@helpovi/hermes";
+import { choosePrimary } from "@helpovi/auth/bot-access";
+import { BOT_CHAT, readConversations } from "@helpovi/auth/conversations";
+import { labelName, NoSuchTopic, personParts, readLabel } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 

@@ -1,11 +1,11 @@
 # The company's apps and views: the empty list, a ready-made view opened, added and removed.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
     clearKeychain: true
 - runFlow: parts/pair.yaml
-- openLink: novogent://company/apps
+- openLink: helpovi://company/apps
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -14,7 +14,7 @@ appId: com.novogent.bot
       id: "back"
     timeout: 20000
 - takeScreenshot: apps-list
-- openLink: novogent://company/views
+- openLink: helpovi://company/views
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -53,7 +53,7 @@ appId: com.novogent.bot
     timeout: 20000
 
 # An address that names no app says so.
-- openLink: novogent://apps/no-such-app
+- openLink: helpovi://apps/no-such-app
 - tapOn:
     text: "Open|Aç"
     optional: true

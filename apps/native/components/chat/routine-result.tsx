@@ -4,7 +4,7 @@ import {
   routineHue,
   runOfResult,
   type TimelineEntry,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   useChatRuns,
   useChatWords,
@@ -12,10 +12,10 @@ import {
   useRunAgain,
   useRunWords,
   waitingOn,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
 import { MessageSquareQuote, Play } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, View } from "react-native";

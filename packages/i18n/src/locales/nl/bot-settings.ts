@@ -49,7 +49,7 @@ export const botSettings: Translated = {
       "Gaat in zodra de berichtenapps opnieuw starten. Alleen sommige apps kunnen dit tonen.",
     interim: "Tussendoor vertellen wat de Bot doet",
     interimNote:
-      "Korte berichten terwijl de Bot werkt, vóór het uiteindelijke antwoord. Ook in Novogent.",
+      "Korte berichten terwijl de Bot werkt, vóór het uiteindelijke antwoord. Ook in Helpovi.",
     footer: "Details onder antwoorden zetten",
     footerNote: "Een regel met het model en hoe vol het geheugen daarvan is.",
   },
@@ -101,7 +101,7 @@ export const botSettings: Translated = {
     save: "Opslaan",
     openPage: "Die pagina openen",
     held: {
-      action: "Deze instelling heeft een eigen plek in Novogent. Daar kun je die wijzigen.",
+      action: "Deze instelling heeft een eigen plek in Helpovi. Daar kun je die wijzigen.",
       secret:
         "Hier staat een wachtwoord of sleutel, dus de waarde wordt nooit getoond. Wachtwoorden voeg je toe op de pagina Wachtwoorden van de Bot.",
       shape: "Deze instelling bestaat uit meerdere waarden en kan hier dus niet worden gewijzigd.",
@@ -114,12 +114,12 @@ export const botSettings: Translated = {
         "Een commando in deze lijst wordt uitgevoerd zonder te vragen. Je voegt er een toe als je antwoordt op een verzoek van de Bot.",
       container:
         "Hiermee zouden commando’s van de Bot buiten de afgesloten omgeving kunnen komen waarin ze worden uitgevoerd.",
-      suggestions: "Novogent toont geen voorgestelde berichten. Ze zouden dus alleen geld kosten.",
-      apiHost: "Novogent gebruikt dit deel van Hermes zelf.",
+      suggestions: "Helpovi toont geen voorgestelde berichten. Ze zouden dus alleen geld kosten.",
+      apiHost: "Helpovi gebruikt dit deel van Hermes zelf.",
       remoteAccess:
         "Hiermee zou er nog een toegang tot de computer opengaan. Wie erin mag, bepaal je in Instellingen bij Toegang op afstand.",
       skillWords:
-        "Novogent houdt dit ruim genoeg, zodat de Bot weet wanneer elke vaardigheid van pas komt.",
+        "Helpovi houdt dit ruim genoeg, zodat de Bot weet wanneer elke vaardigheid van pas komt.",
     },
   },
 };

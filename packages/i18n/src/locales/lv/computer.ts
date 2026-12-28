@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Iestatiet datorus saviem Botiem",
     body: "Katrs Bots serverī saņem nelielu savu darbvirsmu. Tā aizņem aptuveni 200 MB, un instalēt to vajag tikai vienreiz. Pēc tam varat vērot, kā Boti strādā, un pārņemt vadību, kad tiem vajadzīga jūsu palīdzība.",
     member:
-      "Botam {{name}} datora vēl nav. To šajā lapā var pievienot cilvēks, kurš instalēja Novogent.",
+      "Botam {{name}} datora vēl nav. To šajā lapā var pievienot cilvēks, kurš instalēja Helpovi.",
     whatTitle: "Kas tiek instalēts",
     what: "Virtuāls ekrāns un viegla darbvirsma (TigerVNC un Xfce) no servera pakotņu pārvaldnieka. Kamēr neviena Bota dators nav ieslēgts, nekas nedarbojas.",
     start: "Iestatīt",
@@ -183,7 +183,7 @@ export const computer: Translated = {
     needs: {
       docker: "Serverī jābūt instalētam un jādarbojas Docker vai Podman.",
       dockerUnreachable:
-        "No vietas, kur darbojas Novogent, Docker nav sasniedzams, piemēram, no konteinera, kuram nav sava Docker.",
+        "No vietas, kur darbojas Helpovi, Docker nav sasniedzams, piemēram, no konteinera, kuram nav sava Docker.",
       ssh: "Vajadzīga otra datora adrese un lietotājs, ar kuru pierakstīties.",
       modal: "Serverī vajadzīga Modal konta atslēga.",
       daytona: "Serverī vajadzīga Daytona konta atslēga.",

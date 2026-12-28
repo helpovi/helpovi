@@ -469,7 +469,7 @@ export const chat: Translated = {
   picture: "Kuva, jonka {{name}} lähetti",
   pictureFailed: "Kuvaa ei voi näyttää",
   pictureElsewhere:
-    "{{name}} on tietokoneella, jolla Novogent toimii, eikä sitä voi näyttää täällä. Se näkyy saman tietokoneen Novogent-sovelluksessa.",
+    "{{name}} on tietokoneella, jolla Helpovi toimii, eikä sitä voi näyttää täällä. Se näkyy saman tietokoneen Helpovi-sovelluksessa.",
   pictureGone: "{{name}} ei ole enää tällä tietokoneella.",
   replyFile: {
     download: "Lataa",
@@ -935,7 +935,7 @@ export const chat: Translated = {
       paused: "Työtila oli keskeytetty.",
       budget: "Botin budjetti oli täynnä.",
       unreachable: "Bottiin ei saatu yhteyttä.",
-      missed: "Novogent oli silloin ja vuorokauden sen jälkeen pois päältä.",
+      missed: "Helpovi oli silloin ja vuorokauden sen jälkeen pois päältä.",
       refused: "Keskustelu ei ottanut viestiä vastaan.",
       unknown: "Yhteys katkesi lähetyksen aikana. Katso keskustelu ennen kuin lähetät uudelleen.",
       old: "Botti toimii taas, mutta viesti on yli vuorokauden vanha.",

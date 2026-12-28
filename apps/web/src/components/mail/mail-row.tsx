@@ -1,5 +1,5 @@
-import { useBotMail } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useBotMail } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { Mail } from "lucide-react";
 
 import { useBotRights } from "@/components/bot-page/rights";

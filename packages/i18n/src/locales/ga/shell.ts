@@ -261,7 +261,7 @@ export const shell: Translated = {
     apps: "Aipeanna",
     account: "Cuntas agus spás oibre",
     lost: "Cailleadh an ceangal",
-    lostHint: "Níl freastalaí Novogent ag freagairt. Ceanglóidh an leathanach seo arís uaidh féin.",
+    lostHint: "Níl freastalaí Helpovi ag freagairt. Ceanglóidh an leathanach seo arís uaidh féin.",
     offline: "Tá tú as líne",
     offlineHint:
       "Níl ceangal ag an ngléas seo. Leanfaidh an leathanach ar aghaidh nuair a bheidh sé ar ais.",

@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Verbindungen",
   intro: "Verbindungen, die {{name}} für dich nutzen kann. Du meldest dich bei jeder einmal an.",
   insecure:
-    "Die meisten Verbindungen erlauben die Anmeldung nur über https oder auf diesem Computer. Öffne Novogent über https, um sie zu verbinden.",
+    "Die meisten Verbindungen erlauben die Anmeldung nur über https oder auf diesem Computer. Öffne Helpovi über https, um sie zu verbinden.",
   search: "Verbindungen suchen",
   noMatch: "Keine Verbindung gefunden für „{{query}}“.",
   onBot: "Bei {{name}}",
@@ -39,7 +39,7 @@ export const connections: Translated = {
   detail: {
     opening: "{{service}} wird geöffnet…",
     signInNote:
-      "Du meldest dich direkt auf der Seite von {{service}} an. Novogent sieht dein Passwort nie.",
+      "Du meldest dich direkt auf der Seite von {{service}} an. Helpovi sieht dein Passwort nie.",
     openNote: "{{service}} funktioniert sofort nach dem Hinzufügen, ganz ohne Anmeldung.",
     signingIn: "Melde dich auf der Seite von {{service}} an und komm dann hierher zurück.",
     openAgain: "Anmeldung erneut öffnen",
@@ -72,7 +72,7 @@ export const connections: Translated = {
     partner:
       "{{app}} wird über Nous Research verbunden, die Macher von Hermes. Was ein Bot dort liest oder ändert, läuft über deren Server. Die Verbindung ist kostenlos.",
     asked:
-      "Solange ein Konto verbunden ist, fragt Novogent Nous Research etwa einmal pro Stunde und kurz vor einer Routine, die es nutzt, ob das Konto noch angemeldet ist. Deine E-Mails, deinen Kalender und deine Nachrichten liest es nicht.",
+      "Solange ein Konto verbunden ist, fragt Helpovi Nous Research etwa einmal pro Stunde und kurz vor einer Routine, die es nutzt, ob das Konto noch angemeldet ist. Deine E-Mails, deinen Kalender und deine Nachrichten liest es nicht.",
     signInWith: "Mit {{service}} anmelden",
     asking: "Anmeldeseite wird angefragt…",
     waiting:
@@ -170,8 +170,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Dieser Dienst lässt die Anmeldung über Hermes noch nicht zu.",
     insecure:
-      "Dieser Dienst erlaubt die Anmeldung nur über eine sichere Adresse. Öffne Novogent über https, um ihn zu verbinden.",
-    returnRefused: "Dieser Dienst hat die Adresse von Novogent nicht akzeptiert.",
+      "Dieser Dienst erlaubt die Anmeldung nur über eine sichere Adresse. Öffne Helpovi über https, um ihn zu verbinden.",
+    returnRefused: "Dieser Dienst hat die Adresse von Helpovi nicht akzeptiert.",
     expired: "Die Anmeldung hat zu lange gedauert. Versuch es noch einmal.",
     rejected: "Die Anmeldung wurde auf der Seite des Dienstes abgebrochen.",
     failed: "Das Verbinden hat nicht geklappt. Versuch es gleich noch einmal.",
@@ -207,18 +207,18 @@ export const connections: Translated = {
     title: "Anmeldung",
     finishing: "Anmeldung wird abgeschlossen…",
     received:
-      "Du bist bei {{service}} angemeldet. Du kannst diesen Tab schließen und zu Novogent zurückkehren.",
+      "Du bist bei {{service}} angemeldet. Du kannst diesen Tab schließen und zu Helpovi zurückkehren.",
     expired:
-      "Diese Anmeldung ist abgelaufen. Geh zurück zu Novogent und verbinde {{service}} noch einmal.",
+      "Diese Anmeldung ist abgelaufen. Geh zurück zu Helpovi und verbinde {{service}} noch einmal.",
     used: "Diese Anmeldung ist schon abgeschlossen. Du kannst diesen Tab schließen.",
     refused:
       "Diese Anmeldung hat jemand anderes gestartet. Verbinde {{service}} über dein eigenes Konto.",
     signedOut:
-      "Melde dich in diesem Browser bei Novogent an und verbinde {{service}} dann noch einmal.",
+      "Melde dich in diesem Browser bei Helpovi an und verbinde {{service}} dann noch einmal.",
     failed:
-      "Die Anmeldung konnte nicht abgeschlossen werden. Geh zurück zu Novogent und versuch es noch einmal.",
+      "Die Anmeldung konnte nicht abgeschlossen werden. Geh zurück zu Helpovi und versuch es noch einmal.",
     denied: "Die Anmeldung wurde auf der Seite von {{service}} abgebrochen.",
-    goBack: "Zurück zu Novogent",
+    goBack: "Zurück zu Helpovi",
   },
   card: {
     title_one: "{{name}} möchte eine Verbindung hinzufügen",

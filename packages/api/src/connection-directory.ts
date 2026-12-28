@@ -1,4 +1,4 @@
-/** A connection Novogent offers by name: a server its maker hosts, added to a Bot by its address. */
+/** A connection Helpovi offers by name: a server its maker hosts, added to a Bot by its address. */
 export interface DirectoryConnection {
   name: string;
   url: string;
@@ -15,10 +15,10 @@ const open = (name: string, url: string): DirectoryConnection => ({ name, url, s
 
 /**
  * The connections the Connections page offers. Hermes keeps no list of servers since 1.0.0 (it
- * adds one by its address, `POST /api/mcp/servers`), so Novogent keeps its own: servers their
+ * adds one by its address, `POST /api/mcp/servers`), so Helpovi keeps its own: servers their
  * makers host, each reached with a sign-in on the maker's page or with nothing. The names match
  * what earlier Hermes releases called them, so a connection a Bot already has is recognized. Their
- * display names and descriptions live in `@novogent/core`'s `connectionName` and the
+ * display names and descriptions live in `@helpovi/core`'s `connectionName` and the
  * `connections.about` translations.
  */
 export const CONNECTION_DIRECTORY: readonly DirectoryConnection[] = [
@@ -90,6 +90,6 @@ export const CONNECTION_DIRECTORY: readonly DirectoryConnection[] = [
   browser("wordpress-com", "https://public-api.wordpress.com/wpcom/v2/mcp/v1"),
 ];
 
-/** The directory's entry for a connection name, if Novogent offers it. */
+/** The directory's entry for a connection name, if Helpovi offers it. */
 export const directoryConnection = (name: string): DirectoryConnection | undefined =>
   CONNECTION_DIRECTORY.find((entry) => entry.name === name);

@@ -1,4 +1,4 @@
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
 
 /**
  * What every company desk shares: a clock a test can set, and the listeners told whenever the

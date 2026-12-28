@@ -4,11 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { botDeparture } from "@novogent/db/schema/departures";
-import { meetingNote } from "@novogent/db/schema/meetings";
-import { trash } from "@novogent/db/schema/trash";
-import { createTestDatabase } from "@novogent/db/testing";
-import { ChatBusy, HermesHub } from "@novogent/hermes";
+import { botDeparture } from "@helpovi/db/schema/departures";
+import { meetingNote } from "@helpovi/db/schema/meetings";
+import { trash } from "@helpovi/db/schema/trash";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { ChatBusy, HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { testConversation, testGrant, testPerson } from "../access/access.fixtures";
@@ -23,7 +23,7 @@ import { deleteBot, followTrash } from "./trash";
 async function setup(t: TestContext) {
   const store = createTestDatabase();
   const { db } = store;
-  const home = await mkdtemp(join(tmpdir(), "novogent-trash-"));
+  const home = await mkdtemp(join(tmpdir(), "helpovi-trash-"));
   const hub = new HermesHub({ install: { home, agentDir: "unused", bin: "unused" } });
   t.after(async () => {
     await hub.close();

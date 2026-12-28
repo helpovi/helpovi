@@ -1,6 +1,6 @@
 """Which turn a call belongs to, and the routine or board card Hermes started that turn for.
 
-The Novogent server gives a Bot the rights of the person behind its turn. It learns the turn from
+The Helpovi server gives a Bot the rights of the person behind its turn. It learns the turn from
 what Hermes hands the hooks and the tool middleware here, never from what the model writes.
 """
 
@@ -11,8 +11,8 @@ from . import channel, questions
 # The tools whose effect depends on who stands behind the turn; the server ties the turn to the
 # message that started it before one of them runs.
 ACTING = frozenset({
-    "find_novogent_action",
-    "run_novogent_action",
+    "find_helpovi_action",
+    "run_helpovi_action",
     "request_secret",
     "request_scan",
     "offer_settings",

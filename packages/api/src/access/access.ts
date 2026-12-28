@@ -5,16 +5,16 @@ import {
   readAccess,
   type BotRight,
   type BotRights,
-} from "@novogent/auth/bot-access";
+} from "@helpovi/auth/bot-access";
 import {
   NO_PERMISSIONS,
   openAccount,
   permissionsOf,
   type Permission,
   type Permissions,
-} from "@novogent/auth/people";
-import { user } from "@novogent/db/schema/auth";
-import { botBinding, hermesInstallation } from "@novogent/db/schema/installations";
+} from "@helpovi/auth/people";
+import { user } from "@helpovi/db/schema/auth";
+import { botBinding, hermesInstallation } from "@helpovi/db/schema/installations";
 import { ORPCError } from "@orpc/server";
 import { and, eq, isNull } from "drizzle-orm";
 

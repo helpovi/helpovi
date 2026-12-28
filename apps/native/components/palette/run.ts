@@ -8,9 +8,9 @@ import {
   parseTheme,
   RAIL_PAGES,
   type Theme,
-} from "@novogent/core";
-import { useStopBot } from "@novogent/core/queries";
-import { languages, useTranslation } from "@novogent/i18n";
+} from "@helpovi/core";
+import { useStopBot } from "@helpovi/core/queries";
+import { languages, useTranslation } from "@helpovi/i18n";
 import {
   AlarmClock,
   AlarmClockPlus,

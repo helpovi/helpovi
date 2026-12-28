@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { auditEntry } from "@novogent/db/schema/company";
-import type { Ask, AskAnswer } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { auditEntry } from "@helpovi/db/schema/company";
+import type { Ask, AskAnswer } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { and, desc, eq, gte, isNull } from "drizzle-orm";
 import { z } from "zod";
@@ -17,8 +17,8 @@ import { ANSWER_SUBJECT } from "./answer-subject";
 import { BindingError } from "./bindings";
 import { runChat, runChatAt } from "./chat-dispatch";
 import { answerMark } from "./decision-mark";
-import { isInConversation } from "@novogent/auth/conversations";
-import { readSharedOne } from "@novogent/auth/shared-conversations";
+import { isInConversation } from "@helpovi/auth/conversations";
+import { readSharedOne } from "@helpovi/auth/shared-conversations";
 import type { CompanySource } from "./installations";
 import { locateProfile } from "./profile-dispatch";
 import { plainName, quoted } from "./turn";

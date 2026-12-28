@@ -474,7 +474,7 @@ export const chat: Translated = {
   picture: "Een afbeelding van {{name}}",
   pictureFailed: "Deze afbeelding tonen lukt niet",
   pictureElsewhere:
-    "{{name}} staat op de computer waarop Novogent draait en is hier niet te zien. Open de Novogent-app op die computer om het bestand te bekijken.",
+    "{{name}} staat op de computer waarop Helpovi draait en is hier niet te zien. Open de Helpovi-app op die computer om het bestand te bekijken.",
   pictureGone: "{{name}} staat niet meer op deze computer.",
   replyFile: {
     download: "Downloaden",
@@ -940,7 +940,7 @@ export const chat: Translated = {
       paused: "De werkruimte was gepauzeerd.",
       budget: "De Bot had het budget bereikt.",
       unreachable: "De Bot was niet bereikbaar.",
-      missed: "Novogent stond toen uit en nog een dag daarna.",
+      missed: "Helpovi stond toen uit en nog een dag daarna.",
       refused: "De chat nam het bericht niet aan.",
       unknown:
         "De verbinding brak tijdens het versturen. Kijk in de chat voordat je het opnieuw verstuurt.",

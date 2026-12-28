@@ -1,9 +1,9 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { ARRIVAL_FACES, arrivalLayout } from "@novogent/core";
-import { useArrivalWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot, seededRandom, type BotFaceState } from "@novogent/tokens";
-import { Button } from "@novogent/ui/components/button";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { ARRIVAL_FACES, arrivalLayout } from "@helpovi/core";
+import { useArrivalWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot, seededRandom, type BotFaceState } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui/components/button";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 import { BotFace } from "@/components/bot-face";

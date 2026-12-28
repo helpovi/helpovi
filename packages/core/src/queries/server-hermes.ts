@@ -1,12 +1,12 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { HermesCheck } from "@novogent/api/schemas/hermes-check";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { HermesCheck } from "@helpovi/api/schemas/hermes-check";
 import type {
   HermesRepairEvent,
   HermesUpdateEvent,
   HermesUpdateInfo,
   MaintenanceRisk,
-} from "@novogent/api/schemas/settings";
-import { joinList, pickLanguage, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/settings";
+import { joinList, pickLanguage, useTranslation } from "@helpovi/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -172,7 +172,7 @@ const RECONNECT_MS = 1_500;
 const SILENT_TRIES = 60;
 
 /**
- * Starts Hermes's update, or follows the one running, until it ends: through Novogent's restart on
+ * Starts Hermes's update, or follows the one running, until it ends: through Helpovi's restart on
  * the new Hermes when it needs one and through a lost connection, after which every query refreshes.
  */
 function useHermesUpdate() {
@@ -395,7 +395,7 @@ export function useHermesEndingWords(ending: HermesEnding) {
   };
 }
 
-/** What an installed Hermes newer than this Novogent was tested with affects. */
+/** What an installed Hermes newer than this Helpovi was tested with affects. */
 export function useAheadWords(found: NonNullable<HermesUpdateInfo["untested"]>) {
   const { t, i18n } = useTranslation();
   return found.affected.length

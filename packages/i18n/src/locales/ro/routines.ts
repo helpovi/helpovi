@@ -79,7 +79,7 @@ export const routines: Translated = {
     unread: "Rulează mai rar, pentru că nimeni nu a citit-o din {{date}}",
     unreadPaused: "Pe pauză, pentru că nimeni nu a citit-o din {{date}}",
     unreadHelp:
-      "Rulează din nou la orele obișnuite după ce cineva deschide un rezultat sau conversația Botului, apoi imediat o dată pentru ce s-a omis. Novogent reține că cineva a citit, niciodată cine.",
+      "Rulează din nou la orele obișnuite după ce cineva deschide un rezultat sau conversația Botului, apoi imediat o dată pentru ce s-a omis. Helpovi reține că cineva a citit, niciodată cine.",
     asBefore: "Rulează ca înainte",
     skip: "Omite această rulare",
     skipFor: "Omite această rulare a rutinei {{routine}}",
@@ -360,7 +360,7 @@ export const routines: Translated = {
     watches: "Urmărește",
     watchesPage: "{{page}}. O rulare trezește Botul doar când pagina s-a schimbat.",
     runsFirst: "Rulează întâi",
-    runsFirstOutside: "{{file}} (stabilit în afara Novogent)",
+    runsFirstOutside: "{{file}} (stabilit în afara Helpovi)",
     runsFirstChanged:
       "Fișierul sau unul de lângă el s-a modificat după ce a fost ales, așa că nu mai rulează până când un proprietar îl salvează din nou.",
     afterChanges: {

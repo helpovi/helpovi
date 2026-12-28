@@ -6,10 +6,10 @@ import { assertProfileName } from "./profile-name";
 
 type Install = Pick<HermesInstall, "home">;
 
-/** Novogent's Hermes plugin, by the name Hermes finds it under in a profile's `plugins/`. */
-export const PLUGIN = "novogent";
-/** Novogent's memory provider (`hermes-plugin/memory/`), selected by this name (ADR-026). */
-export const MEMORY_PROVIDER = "novogent-memory";
+/** Helpovi's Hermes plugin, by the name Hermes finds it under in a profile's `plugins/`. */
+export const PLUGIN = "helpovi";
+/** Helpovi's memory provider (`hermes-plugin/memory/`), selected by this name (ADR-026). */
+export const MEMORY_PROVIDER = "helpovi-memory";
 type PluginName = typeof PLUGIN | typeof MEMORY_PROVIDER;
 
 /**
@@ -38,7 +38,7 @@ const present = (path: string) =>
 /**
  * Links `plugin` into the profile's own `plugins/`, where Hermes loads it for that profile, and
  * points a link that names another source at the main profile's link. A folder placed there stays,
- * and the main profile's own `plugins/novogent` is the installer's.
+ * and the main profile's own `plugins/helpovi` is the installer's.
  */
 export async function linkPlugin(install: Install, profile: string, plugin: PluginName) {
   assertProfileName(profile);

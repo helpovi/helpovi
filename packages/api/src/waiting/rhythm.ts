@@ -1,14 +1,14 @@
-import type { Database } from "@novogent/db";
-import { session } from "@novogent/db/schema/auth";
-import { routineRhythm } from "@novogent/db/schema/routines";
-import { workUsage } from "@novogent/db/schema/work-usage";
-import { routineOpening, routineWorth } from "@novogent/db/schema/worth";
+import type { Database } from "@helpovi/db";
+import { session } from "@helpovi/db/schema/auth";
+import { routineRhythm } from "@helpovi/db/schema/routines";
+import { workUsage } from "@helpovi/db/schema/work-usage";
+import { routineOpening, routineWorth } from "@helpovi/db/schema/worth";
 import { and, eq, inArray, max } from "drizzle-orm";
 
 import type { Routine } from "../schemas/routines";
 
 // Reports nobody reads come less often (ADR-024). It goes by what is kept anyway: that a result was
-// opened or a Bot's chat was read, never by whom. What Novogent cannot see is left alone.
+// opened or a Bot's chat was read, never by whom. What Helpovi cannot see is left alone.
 
 const DAY_MS = 86_400_000;
 /** Reading the Bot's chat, where its results land, counts for each of its routines. */
@@ -28,13 +28,13 @@ export type RhythmRow = typeof routineRhythm.$inferSelect;
 export const rhythmAt = ({ botId, id }: Pick<Routine, "botId" | "id">) =>
   and(eq(routineRhythm.botId, botId), eq(routineRhythm.routineId, id));
 
-/** Hermes's and Novogent's tools that only read. Any other tool counts as work somebody may need. */
+/** Hermes's and Helpovi's tools that only read. Any other tool counts as work somebody may need. */
 const READS = new Set(
   (
     "web_search web_extract x_search session_search skill_view skills_list vision_analyze " +
     "video_analyze video_read read_file search_files todo todo_list tool_search tool_describe " +
     "kanban_show kanban_list kanban_attachments memory_search memory_ask memory_sessions " +
-    "memory_read_session find_precedent find_novogent_action"
+    "memory_read_session find_precedent find_helpovi_action"
   ).split(" "),
 );
 const LOOKS = /^(?:get|list|search|find|read|fetch|view|show|count|lookup|query)(?:$|[^a-z])/;
@@ -46,7 +46,7 @@ const DOES =
 export function onlyReads({ tool, summary }: { tool: string; summary: string }): boolean {
   if (READS.has(tool)) return true;
   const name =
-    tool === "run_novogent_action"
+    tool === "run_helpovi_action"
       ? /^action: [\w-]+\.(\w+)(?:;|$)/.exec(summary)?.[1]
       : /^mcp__.+?__(.+)$/.exec(tool)?.[1];
   if (!name) return false;
@@ -63,7 +63,7 @@ export const onlyReported = (
   calls: readonly { tool: string; summary: string }[],
 ): boolean => (calls.length === 0 ? run.usedTools === false : calls.every(onlyReads));
 
-/** Whether a routine may slow at all: a person is its only reader, and Novogent sees them read. */
+/** Whether a routine may slow at all: a person is its only reader, and Helpovi sees them read. */
 export const maySlow = (routine: Routine, fed: ReadonlySet<string>): boolean =>
   routine.schedule.kind !== "once" &&
   routine.review === null &&

@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { personMail } from "@novogent/db/schema/mail";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import type { mailAddress, teammates } from "@novogent/hermes";
+import { user } from "@helpovi/db/schema/auth";
+import { personMail } from "@helpovi/db/schema/mail";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import type { mailAddress, teammates } from "@helpovi/hermes";
 import { eq } from "drizzle-orm";
 
 import { readMailMark } from "../company/decision-mark";
@@ -172,7 +172,7 @@ test("a long mail fits into its turn, whatever its characters take", async () =>
 
 test("a later mail of the thread goes on in the same topic, somebody else's never does", async () => {
   await comes({});
-  await comes({ thread: [`<novogent-${turns[0]?.delivery}@office.test>`] });
+  await comes({ thread: [`<helpovi-${turns[0]?.delivery}@office.test>`] });
   assert.deepEqual(
     turns.map(({ topic }) => topic),
     ["topic-1", "topic-1"],

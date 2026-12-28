@@ -1,11 +1,11 @@
 /**
  * The address page: the first screen of a new desktop app, and where "Add company…", "Change
- * address…" and an unanswered Novogent lead. It asks the main process for its words and the host
+ * address…" and an unanswered Helpovi lead. It asks the main process for its words and the host
  * it relates to, and hands what the person types back to it; the main process checks the address
  * and opens it.
  */
-import { MARK_PATHS } from "@novogent/avatar";
-import { directionOf } from "@novogent/i18n/languages";
+import { MARK_PATHS } from "@helpovi/avatar";
+import { directionOf } from "@helpovi/i18n/languages";
 
 import { isInstallFlow } from "../shared/install.ts";
 import {
@@ -29,16 +29,16 @@ interface SetupBridge {
   switchTo(id: string): void;
   /** Asks the company that did not answer again; true when it answered and its page opens. */
   check(): Promise<unknown>;
-  /** Leaves this page for the page of this computer's Novogent that creates a workspace. */
+  /** Leaves this page for the page of this computer's Helpovi that creates a workspace. */
   createWorkspace(): void;
-  /** Opens the Novogent installed on this computer in this window. */
+  /** Opens the Helpovi installed on this computer in this window. */
   openLocal(openAtLogin: boolean | null): Promise<unknown>;
   install: InstallBridge;
 }
 
 declare global {
   interface Window {
-    novogentSetup?: SetupBridge;
+    helpoviSetup?: SetupBridge;
   }
 }
 
@@ -91,7 +91,7 @@ const PROBLEM_KEYS: Record<ConnectProblem, string> = {
   invalid: "invalid",
   insecure: "insecure",
   unreachable: "unreachable",
-  "not-novogent": "notNovogent",
+  "not-helpovi": "notHelpovi",
 };
 
 function isResult(value: unknown): value is ConnectResult {
@@ -105,7 +105,7 @@ function isResult(value: unknown): value is ConnectResult {
   );
 }
 
-/** Novogent's mark in an empty `<svg>` of the page, from the drawing the web app uses. */
+/** Helpovi's mark in an empty `<svg>` of the page, from the drawing the web app uses. */
 function drawMark(id: string): void {
   const mark = document.getElementById(id);
   if (!(mark instanceof SVGSVGElement)) throw new Error(`The address page has no #${id}`);
@@ -214,7 +214,7 @@ async function start(bridge: SetupBridge): Promise<void> {
     }, retryDelay(attempt));
   };
 
-  // Novogent on this computer: the installer when it is not there yet, else opening it.
+  // Helpovi on this computer: the installer when it is not there yet, else opening it.
   let installedHere = state.installedHere;
   const startAtLogin = () => (startup.hidden ? null : openAtLogin.checked);
   const problemText = (result: unknown) =>
@@ -284,7 +284,7 @@ async function start(bridge: SetupBridge): Promise<void> {
     void bridge.connect(input.value, startAtLogin()).then((result: unknown) => {
       busy = false;
       refresh();
-      // On success the main process opens the Novogent and this page goes away.
+      // On success the main process opens the Helpovi and this page goes away.
       if (!isResult(result) || result.ok) return;
       error.textContent = t(PROBLEM_KEYS[result.problem], { host: result.host });
       input.setAttribute("aria-invalid", "true");
@@ -334,4 +334,4 @@ async function start(bridge: SetupBridge): Promise<void> {
   } else show(state.mode);
 }
 
-if (window.novogentSetup) void start(window.novogentSetup);
+if (window.helpoviSetup) void start(window.helpoviSetup);

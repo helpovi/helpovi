@@ -1,6 +1,6 @@
-import { useBotMail } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Row, Tile } from "@novogent/ui-native/components/list";
+import { useBotMail } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Row, Tile } from "@helpovi/ui-native/components/list";
 import { Mail } from "lucide-react-native";
 
 import { useBotRights } from "@/components/bot-page/rights";

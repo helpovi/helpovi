@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { cardStatusSchema, type CardView } from "@novogent/api/schemas/board";
-import { conversationPlace } from "@novogent/api/schemas/conversation";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { cardStatusSchema, type CardView } from "@helpovi/api/schemas/board";
+import { conversationPlace } from "@helpovi/api/schemas/conversation";
 import {
   cardMoves,
   cardQuestions,
@@ -10,7 +10,7 @@ import {
   doneProblem,
   joinSource,
   splitSource,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   cardAnswerKey,
   cardStory,
@@ -36,18 +36,18 @@ import {
   useSettledAnswers,
   useWaits,
   useWhen,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
 import {
   Button,
   buttonVariants,
   IconButton,
   iconButtonVariants,
-} from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import {
   Archive,

@@ -1,5 +1,5 @@
-import { NOVOGENT_VERSION } from "@novogent/api/version";
-import { type AppFit, takesCodeFrom } from "@novogent/core/app-fit";
+import { HELPOVI_VERSION } from "@helpovi/api/version";
+import { type AppFit, takesCodeFrom } from "@helpovi/core/app-fit";
 import Constants from "expo-constants";
 import * as Updates from "expo-updates";
 
@@ -29,7 +29,7 @@ export async function followCode(
   const address = `${origin}/phone/code`;
   const source = UpdateAddress.get();
   if (source !== address) {
-    if (!takesCodeFrom(NOVOGENT_VERSION, server, source !== null)) return "install";
+    if (!takesCodeFrom(HELPOVI_VERSION, server, source !== null)) return "install";
     UpdateAddress.set(address);
     moved = true;
   }

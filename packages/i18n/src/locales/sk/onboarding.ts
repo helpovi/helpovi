@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Preskočiť",
   welcome: {
-    title: "Zoznámte sa s Novogentom",
+    title: "Zoznámte sa s Helpovi",
     body: "Boty, ktoré pre vás pracujú na vašom vlastnom počítači.",
     start: "Začať",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Prispôsobte si ho",
     body: "Vyberte jazyk a vzhľad. Zmeniť ich môžete kedykoľvek v nastaveniach.",
     detected: "Podľa jazyka tohto zariadenia.",
-    fallback: "Jazyk tohto zariadenia Novogent zatiaľ nepozná, preto začína v angličtine.",
+    fallback: "Jazyk tohto zariadenia Helpovi zatiaľ nepozná, preto začína v angličtine.",
     continue: "Pokračovať",
   },
   ready: {
     title: "Pripravuje sa",
-    body: "Novogent sa pripája k Hermesu.",
+    body: "Helpovi sa pripája k Hermesu.",
     slow: "Ešte to trvá. Prvé spustenie môže zabrať minútu či dve.",
     failedTitle: "Nepodarilo sa spojiť s Hermesom",
     failedBody:
-      "Server Novogentu sa nevie spojiť s Hermesom. Skontrolujte, či Hermes beží, a skúste to znova.",
+      "Server Helpovi sa nevie spojiť s Hermesom. Skontrolujte, či Hermes beží, a skúste to znova.",
     retry: "Skúsiť znova",
     later: "Zatiaľ preskočiť",
   },
@@ -44,7 +44,7 @@ export const onboarding: Translated = {
     body: "S týmto Botom si budete písať ako s prvým. Meno môžete kedykoľvek zmeniť.",
   },
   purpose: {
-    title: "Na čo chcete Novogent používať?",
+    title: "Na čo chcete Helpovi používať?",
     body: "Podľa toho sa upraví ponuka a prvý čet s vaším Botom. Používať môžete všetky funkcie.",
     personal: {
       title: "Osobný asistent",
@@ -108,7 +108,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Váš pracovný priestor sa ešte nastavuje",
-    body: "Kto inštaluje Novogent, ešte neskončil. Keď bude všetko hotové, táto stránka bude sama pokračovať.",
+    body: "Kto inštaluje Helpovi, ešte neskončil. Keď bude všetko hotové, táto stránka bude sama pokračovať.",
     model: "Ešte chýba model, s ktorým budú Boty premýšľať.",
     bot: "Hlavný Bot sa ešte pripravuje.",
     lookAround: "Aj tak sa porozhliadnuť",

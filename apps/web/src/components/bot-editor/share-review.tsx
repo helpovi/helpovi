@@ -1,8 +1,8 @@
-import type { ReviewedFind } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
-import { Segmented } from "@novogent/ui/components/segmented";
+import type { ReviewedFind } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
+import { Segmented } from "@helpovi/ui/components/segmented";
 import { useEffect, useId, useRef } from "react";
 
 type Change = (id: string, next: Partial<Pick<ReviewedFind, "replacement" | "kept">>) => void;

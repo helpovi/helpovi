@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Przenieś obszar roboczy",
-  intro: "Zabierz ustawienia i Boty do innego Novogent albo sprowadź je z innego.",
+  intro: "Zabierz ustawienia i Boty do innego Helpovi albo sprowadź je z innego.",
   settings: {
     title: "Ustawienia obszaru roboczego",
     explain:
-      "Jeden plik z polityką działania, celami i projektami, budżetami oraz informacją, komu podlega i czym się opiekuje każdy Bot. Inna instalacja Novogent wprowadzi to jako zmiany swojego właściciela, każdą z wpisem w historii zmian i możliwością cofnięcia. Osoby, ich funkcje i historia zostają tutaj.",
+      "Jeden plik z polityką działania, celami i projektami, budżetami oraz informacją, komu podlega i czym się opiekuje każdy Bot. Inna instalacja Helpovi wprowadzi to jako zmiany swojego właściciela, każdą z wpisem w historii zmian i możliwością cofnięcia. Osoby, ich funkcje i historia zostają tutaj.",
     export: "Eksportuj ustawienia",
     exporting: "Eksportowanie…",
     exportFailed: "Nie udało się wyeksportować ustawień. Spróbuj ponownie.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Importowanie…",
     ownerOnly:
       "Tylko właściciel może wynieść ustawienia i Boty z tego obszaru roboczego lub je sprowadzić.",
-    notSettings: "To nie jest plik ustawień Novogent.",
+    notSettings: "To nie jest plik ustawień Helpovi.",
     tooLong:
       "Polityka działania w tym pliku jest za długa, żeby zmieścić się w instrukcjach Botów.",
     unreachable:

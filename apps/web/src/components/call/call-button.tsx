@@ -1,5 +1,5 @@
-import { callClock } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import { callClock } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { AudioLines, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 

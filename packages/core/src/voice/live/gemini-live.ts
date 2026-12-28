@@ -1,5 +1,5 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
-import type { LiveGrant, LiveGrantBody } from "@novogent/api/schemas/voice";
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+import type { LiveGrant, LiveGrantBody } from "@helpovi/api/schemas/voice";
 
 import { Meter } from "../meter.ts";
 import {
@@ -30,7 +30,7 @@ import { TalkOverHold } from "./voice-talk-over.ts";
  * Gemini Live voice chat: full-duplex native-audio voice frontend over the
  * Gemini Live WebSocket API that DELEGATES real work to Hermes.
  *
- * Hermes mints a short-lived single-use ephemeral token through the Novogent
+ * Hermes mints a short-lived single-use ephemeral token through the Helpovi
  * server (engine `gemini-live`; prewarmed by `voice-live-grant.ts`), so the
  * Gemini API key never reaches the device. This module owns the transport only: 16 kHz PCM16
  * microphone capture, 24 kHz PCM16 playback with immediate barge-in flush, tool-call

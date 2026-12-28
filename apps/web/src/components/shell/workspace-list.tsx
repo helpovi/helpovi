@@ -1,9 +1,9 @@
-import { findIn, keyHint } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui/components/button";
-import { FilterPills } from "@novogent/ui/components/filter-pills";
-import { SearchField } from "@novogent/ui/components/search-field";
-import { cn } from "@novogent/ui/lib/utils";
+import { findIn, keyHint } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui/components/button";
+import { FilterPills } from "@helpovi/ui/components/filter-pills";
+import { SearchField } from "@helpovi/ui/components/search-field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpDown, ArrowUpRight, Check, ChevronDown, ChevronUp, Plus } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";

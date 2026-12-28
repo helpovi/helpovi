@@ -83,11 +83,11 @@ describe("memory entries", () => {
   });
 
   it("refuses a removal while a file links the entry or a target is missing", () => {
-    const pathExists = (path: string) => path === ".agents/skills/novogent/references/data.md";
+    const pathExists = (path: string) => path === ".agents/skills/helpovi/references/data.md";
     expect(
       removalIssues({
         id: "x",
-        to: [".agents/skills/novogent/references/data.md"],
+        to: [".agents/skills/helpovi/references/data.md"],
         references: [],
         pathExists,
       }),
@@ -96,7 +96,7 @@ describe("memory entries", () => {
       removalIssues({
         id: "x",
         to: ["docs/memory/y.md", "nowhere.md"],
-        references: [".agents/skills/novogent/references/verification/diagnosis.md"],
+        references: [".agents/skills/helpovi/references/verification/diagnosis.md"],
         pathExists,
       }),
     ).toEqual([
@@ -121,13 +121,13 @@ describe("memory entries", () => {
       }),
       entry({
         id: "pkg",
-        scope: ["@novogent/hermes"],
+        scope: ["@helpovi/hermes"],
         title: "Gateway idles out",
         tags: ["gateway"],
       }),
     ];
     expect(recallMemories(entries, "packages/db/src/x.ts").map((e) => e.id)).toEqual(["db-trap"]);
-    expect(recallMemories(entries, "@novogent/hermes").map((e) => e.id)).toEqual(["pkg"]);
+    expect(recallMemories(entries, "@helpovi/hermes").map((e) => e.id)).toEqual(["pkg"]);
     expect(recallMemories(entries, "gateway").map((e) => e.id)).toEqual(["pkg"]);
     expect(recallMemories(entries, "drizzle empty").map((e) => e.id)).toEqual(["db-trap"]);
     expect(recallMemories(entries, "nothing-here")).toEqual([]);
@@ -150,11 +150,11 @@ describe("memory entries", () => {
   it("maps package names to directories in both scopes and queries", () => {
     const entries = [
       entry({ id: "path-scoped", scope: ["packages/hermes/**"] }),
-      entry({ id: "name-scoped", scope: ["@novogent/hermes"] }),
+      entry({ id: "name-scoped", scope: ["@helpovi/hermes"] }),
     ];
     const packageDir = (name: string) =>
-      name === "@novogent/hermes" ? "packages/hermes" : undefined;
-    expect(recallMemories(entries, "@novogent/hermes", packageDir).map((e) => e.id)).toEqual([
+      name === "@helpovi/hermes" ? "packages/hermes" : undefined;
+    expect(recallMemories(entries, "@helpovi/hermes", packageDir).map((e) => e.id)).toEqual([
       "name-scoped",
       "path-scoped",
     ]);

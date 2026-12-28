@@ -1,17 +1,17 @@
-import { neverToSchema, neverWhatSchema, type NeverRule } from "@novogent/api/schemas/never-rules";
+import { neverToSchema, neverWhatSchema, type NeverRule } from "@helpovi/api/schemas/never-rules";
 import {
   useNeverExample,
   useNeverForm,
   useNeverRules,
   useNeverWords,
   type NeverDraft,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Select, type SelectOption } from "@novogent/ui/components/select";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Select, type SelectOption } from "@helpovi/ui/components/select";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Ban, Plus, X } from "lucide-react";
 import { useContext, useMemo, useState, type KeyboardEvent } from "react";
 

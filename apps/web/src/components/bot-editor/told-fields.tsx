@@ -4,11 +4,11 @@ import {
   ANSWER_TONES,
   BOT_SOUL_MAX,
   type AnswerStyle,
-} from "@novogent/api/schemas/bots";
-import { answerRulesTooLong, instructionsIssue, type BotDraft } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Field, Textarea } from "@novogent/ui/components/field";
-import { Segmented } from "@novogent/ui/components/segmented";
+} from "@helpovi/api/schemas/bots";
+import { answerRulesTooLong, instructionsIssue, type BotDraft } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Field, Textarea } from "@helpovi/ui/components/field";
+import { Segmented } from "@helpovi/ui/components/segmented";
 import type { ReactNode } from "react";
 
 import { RadioGrid } from "@/components/radio-grid";

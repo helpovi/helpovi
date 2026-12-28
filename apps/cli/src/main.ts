@@ -27,10 +27,10 @@ import {
   uninstall,
   update,
   type Translate,
-} from "@novogent/installer";
-import { trustSystemCertificates } from "@novogent/installer/certificates";
-import { isStartRefused } from "@novogent/installer/company-data";
-import { installRelease } from "@novogent/installer/release";
+} from "@helpovi/installer";
+import { trustSystemCertificates } from "@helpovi/installer/certificates";
+import { isStartRefused } from "@helpovi/installer/company-data";
+import { installRelease } from "@helpovi/installer/release";
 
 import { onboard } from "./commands/onboard";
 import { serve } from "./commands/serve";
@@ -119,7 +119,7 @@ function help(t: Translate): string {
   return [
     t("help.usage"),
     "",
-    ...rows.map(([name, text]) => `  novogent ${name.padEnd(width)}  ${text}`),
+    ...rows.map(([name, text]) => `  helpovi ${name.padEnd(width)}  ${text}`),
     "",
     t("help.options"),
     `  --home <path>   ${t("help.home")}`,
@@ -144,7 +144,7 @@ async function main(argv: string[]): Promise<number> {
   const t = await createTranslate(language);
   if (values.version) {
     const { version, commit } = readPackage(packageRoot());
-    process.stdout.write(`novogent ${version}${commit ? ` (${commit.slice(0, 7)})` : ""}\n`);
+    process.stdout.write(`helpovi ${version}${commit ? ` (${commit.slice(0, 7)})` : ""}\n`);
     return 0;
   }
   const command = positionals[0] ?? "help";

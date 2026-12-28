@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "앱에 로그인",
     signInFirst: "먼저 여기에서 로그인하세요. 그런 다음 앱에 표시된 코드를 승인하세요.",
-    body: "Novogent 앱이 {{name}} 계정으로 로그인하려고 해요. 지금 내 앱에 똑같은 코드가 보일 때만 승인하세요.",
+    body: "Helpovi 앱이 {{name}} 계정으로 로그인하려고 해요. 지금 내 앱에 똑같은 코드가 보일 때만 승인하세요.",
     approve: "승인",
     deny: "거절",
     working: "저장 중…",

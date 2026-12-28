@@ -7,9 +7,9 @@ import { mergePath, parseShellEnv } from "./login-shell.ts";
 test("the shell's PATH and Hermes home come from between the marks only", () => {
   const output = [
     "Welcome back\nPATH=/greeting/bin\n",
-    "__NOVOGENT_SHELL_ENV__",
+    "__HELPOVI_SHELL_ENV__",
     "HOME=/Users/someone\nPATH=/opt/homebrew/bin:/usr/bin\nHERMES_HOME=/Users/someone/.hermes\n",
-    "__NOVOGENT_SHELL_ENV__",
+    "__HELPOVI_SHELL_ENV__",
     "PATH=/after/bin\n",
   ].join("");
   assert.deepEqual(parseShellEnv(output), {

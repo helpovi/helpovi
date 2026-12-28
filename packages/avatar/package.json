@@ -1,5 +1,5 @@
 {
-  "name": "@novogent/avatar",
+  "name": "@helpovi/avatar",
   "type": "module",
   "sideEffects": [
     "./src/engine/**"
@@ -20,10 +20,10 @@
     "test:embedded": "heavy-lock bash embedded/tools/test-native.sh"
   },
   "dependencies": {
-    "@novogent/tokens": "workspace:*"
+    "@helpovi/tokens": "workspace:*"
   },
   "devDependencies": {
-    "@novogent/config": "workspace:*",
+    "@helpovi/config": "workspace:*",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "typescript": "catalog:"

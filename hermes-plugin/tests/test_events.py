@@ -15,7 +15,7 @@ from registrations import module, registrations
 
 events = module("events")
 
-SCRIPT = "novogent-events-0123456789abcdef.py"
+SCRIPT = "helpovi-events-0123456789abcdef.py"
 MAIL = {"kind": "mail", "from": [], "about": [], "perHour": 6, "set": 1}
 ROW = {"kind": "row", "table": "https://docs.google.com/x", "about": ["invoice"], "perHour": 6, "set": 1}
 

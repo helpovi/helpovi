@@ -16,7 +16,7 @@ const CODE_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 
 /** The code itself is stored nowhere: whoever reads the database cannot sign in with it. */
 const pairingKey = (code: string) =>
-  `novogent-phone-pairing:${createHash("sha256").update(code).digest("base64url")}`;
+  `helpovi-phone-pairing:${createHash("sha256").update(code).digest("base64url")}`;
 
 /** Who made a code, and the sign-in it was made in, by its id and never its token. */
 const pairingSchema = z.object({ userId: z.string().min(1), sessionId: z.string().min(1) });
@@ -34,7 +34,7 @@ const signed = (key: string, text: string) => createHmac("sha256", key).update(t
  * so the server makes this key again from the sign-in's id.
  */
 const endKey = (secret: string, sessionId: string) =>
-  signed(secret, `novogent-phone-sign-in-end:${sessionId}`);
+  signed(secret, `helpovi-phone-sign-in-end:${sessionId}`);
 
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
@@ -95,7 +95,7 @@ export function phonePairing(
   ends: { caller: string; reached: string },
 ): BetterAuthPlugin {
   return {
-    id: "novogent-phone-pairing",
+    id: "helpovi-phone-pairing",
     rateLimit: [
       { pathMatcher: (path) => path === "/phone/pairing-code", window: 600, max: 20 },
       { pathMatcher: (path) => path === "/phone/pair", window: 60, max: 10 },

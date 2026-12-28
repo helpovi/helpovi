@@ -7,7 +7,7 @@ import { besideFiles, pageManifest, pageProblems } from "./page";
 test("a page's name, its block and the files it needs are read as a browser reads them", () => {
   const page = `<!doctype html><html><head><title lang="en">Sales &amp; stock</title>
     <script>const early = "<p>";</script>
-    <script type="application/json" ID=novogent-app>{"icon":"store"}</script></head>
+    <script type="application/json" ID=helpovi-app>{"icon":"store"}</script></head>
     <body><a href="other.html"><img src="img/a.png?v=2" srcset="img/b.png 1x, img/c.png 2x"></a>
     <style>i{background:url(img/d.png)}</style><script src="https://cdn.example.com/x.js"></script>
     <script>fetch("data.json"); import("./late.js")</script></body></html>`;
@@ -27,7 +27,7 @@ test("a page's name, its block and the files it needs are read as a browser read
     pageProblems(page, new Set(besideFiles(page)), []).join(),
     /https:\/\/cdn\.example\.com/,
   );
-  assert.equal(pageManifest(`<script id="novogent-app">{</script>`, "a.html"), null);
+  assert.equal(pageManifest(`<script id="helpovi-app">{</script>`, "a.html"), null);
 });
 
 test("a page of tags nobody closed costs its length to read, not the square of it", () => {
@@ -35,8 +35,8 @@ test("a page of tags nobody closed costs its length to read, not the square of i
   for (const piece of [
     "<title",
     "<title>",
-    "<script id=novogent-app ",
-    "<script id=novogent-app>",
+    "<script id=helpovi-app ",
+    "<script id=helpovi-app>",
     "<a",
     "<img",
     "<head ",
@@ -56,7 +56,7 @@ test("a page of tags nobody closed costs its length to read, not the square of i
 
 test("an app's policy never names the installation's own address, even when its manifest does", () => {
   const folder = "/app-frame/app-1/1.a.s/";
-  const ancestors = ["https://company.example", "http://localhost:5732", "novogent://app"];
+  const ancestors = ["https://company.example", "http://localhost:5732", "helpovi://app"];
   const network = ["https://company.example", "wss://company.example", "https://api.example.com"];
   const policy = framePolicy({ host: "192.0.2.7:5731", folder }, network, ancestors);
   assert.ok(

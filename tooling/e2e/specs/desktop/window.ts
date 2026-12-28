@@ -47,8 +47,8 @@ type Theme = "light" | "dark";
 /** What the preload exposes, as far as this spec looks. */
 declare global {
   interface Window {
-    novogentSetup?: object;
-    novogentDesktop?: {
+    helpoviSetup?: object;
+    helpoviDesktop?: {
       readonly platform: string;
       setAttention(attention: unknown): void;
       notify(note: unknown): void;
@@ -73,7 +73,7 @@ export const scratch: string[] = [];
  * run writes its entry. Elsewhere the system keeps login items itself; the specs leave them alone.
  */
 function makeConfigHome(): string {
-  const configHome = mkdtempSync(join(tmpdir(), "novogent-desktop-e2e-config-"));
+  const configHome = mkdtempSync(join(tmpdir(), "helpovi-desktop-e2e-config-"));
   scratch.push(configHome);
   const own = process.env.XDG_CONFIG_HOME || join(homedir(), ".config");
   if (existsSync(own))
@@ -141,7 +141,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
 });
 
 export function userDataDir(settings?: object): string {
-  const directory = mkdtempSync(join(tmpdir(), "novogent-desktop-e2e-"));
+  const directory = mkdtempSync(join(tmpdir(), "helpovi-desktop-e2e-"));
   scratch.push(directory);
   if (settings) writeFileSync(join(directory, "desktop.json"), JSON.stringify(settings));
   return directory;
@@ -151,17 +151,17 @@ export const trayPanelShown = (app: ElectronApplication) =>
   app.evaluate(({ BrowserWindow }) =>
     BrowserWindow.getAllWindows().some(
       (window) =>
-        window.webContents.getURL().startsWith("novogent-shell://tray") && window.isVisible(),
+        window.webContents.getURL().startsWith("helpovi-shell://tray") && window.isVisible(),
     ),
   );
 
 /** Opens the menu bar's panel on a Mac by the event a click on the icon sends (launcher.ts). */
 export async function openTrayPanel(app: ElectronApplication): Promise<Page> {
   await app.evaluate(() => {
-    (globalThis as { novogentTray?: Electron.Tray }).novogentTray?.emit("click");
+    (globalThis as { helpoviTray?: Electron.Tray }).helpoviTray?.emit("click");
   });
   await expect.poll(() => trayPanelShown(app)).toBe(true);
-  const panel = app.windows().find((page) => page.url().startsWith("novogent-shell://tray"));
+  const panel = app.windows().find((page) => page.url().startsWith("helpovi-shell://tray"));
   if (!panel) throw new Error("The panel has no page");
   return panel;
 }
@@ -403,7 +403,7 @@ export async function scanInPage(page: Page): Promise<AccessibilityViolation[]> 
  * fails on the company's load, which the app gives up on for this page.
  */
 export const notAnswering = (page: Page) =>
-  expect(page).toHaveURL(/^novogent-shell:\/\/setup\//, { timeout: 30_000 });
+  expect(page).toHaveURL(/^helpovi-shell:\/\/setup\//, { timeout: 30_000 });
 
 export async function closedPort(): Promise<number> {
   const server = createServer();
@@ -509,7 +509,7 @@ export async function leave(
       document.body.dataset.left = "false";
       if ("open" in asked) document.body.dataset.left = String(window.open(asked.open) !== null);
       else if ("go" in asked) window.location.href = asked.go;
-      else window.novogentDesktop?.openInBrowser(asked.browse);
+      else window.helpoviDesktop?.openInBrowser(asked.browse);
     });
     delete document.body.dataset.left;
     document.body.append(button);

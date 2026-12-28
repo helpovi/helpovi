@@ -1,11 +1,11 @@
-import { BOT_CHAT } from "@novogent/auth/conversations";
-import { botConversation } from "@novogent/db/schema/conversations";
+import { BOT_CHAT } from "@helpovi/auth/conversations";
+import { botConversation } from "@helpovi/db/schema/conversations";
 import {
   sharedConversation,
   sharedConversationBot,
   sharedConversationPerson,
-} from "@novogent/db/schema/shared";
-import { NoSuchTopic } from "@novogent/hermes";
+} from "@helpovi/db/schema/shared";
+import { NoSuchTopic } from "@helpovi/hermes";
 import { eq } from "drizzle-orm";
 
 import { accessFor, type Access } from "../access/access";

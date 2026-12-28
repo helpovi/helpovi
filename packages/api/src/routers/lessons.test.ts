@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import type { Session } from "@novogent/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { lesson } from "@novogent/db/schema/lessons";
-import { HermesHub } from "@novogent/hermes";
+import type { Session } from "@helpovi/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { lesson } from "@helpovi/db/schema/lessons";
+import { HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 import { eq } from "drizzle-orm";
 

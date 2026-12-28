@@ -28,7 +28,7 @@ const isAbout = (payload: unknown, ...bots: string[]): boolean =>
   typeof payload === "object" &&
   payload !== null &&
   "tag" in payload &&
-  bots.some((bot) => payload.tag === `novogent-bot-${bot}`);
+  bots.some((bot) => payload.tag === `helpovi-bot-${bot}`);
 
 async function openSettings(page: Page): Promise<void> {
   await page.goto("/settings/notifications");
@@ -92,7 +92,7 @@ test("turned on in Settings, this browser gets a finished reply from the server,
       service.received.map((each) => browser.open(each.body)),
       "the test note arrived",
     ).toContainEqual(
-      expect.objectContaining({ tag: "novogent-test", href: "/settings/notifications" }),
+      expect.objectContaining({ tag: "helpovi-test", href: "/settings/notifications" }),
     );
     // Keyboard: the hidden-text switch takes Space, and goes back the same way.
     const hide = page.locator('#notifications-hide [role="switch"]');
@@ -130,7 +130,7 @@ test("turned on in Settings, this browser gets a finished reply from the server,
       title: expect.any(String),
       body: "A long reply",
       href: expect.stringMatching(new RegExp(`^/bots/${fixtures.bora}\\?row=\\d+$`)),
-      tag: `novogent-bot-${fixtures.bora}`,
+      tag: `helpovi-bot-${fixtures.bora}`,
     });
     if (
       typeof payload !== "object" ||
@@ -154,9 +154,9 @@ test("turned on in Settings, this browser gets a finished reply from the server,
     await say(page, fixtures.bora, `After the note ${randomBytes(3).toString("hex")}`);
     await page.evaluate(
       async ({ target, device }) => {
-        const cache = await caches.open("novogent-opening-v2");
+        const cache = await caches.open("helpovi-opening-v2");
         await cache.put(
-          "/novogent-opening",
+          "/helpovi-opening",
           new Response(JSON.stringify({ id: "tap-1", href: target, device, at: Date.now() })),
         );
       },
@@ -206,7 +206,7 @@ test("a reply in a topic is told with the topic to open, wherever else the perso
       .poll(() => service.received.map((each) => browser.open(each.body)), { timeout: 120_000 })
       .toContainEqual(
         expect.objectContaining({
-          tag: `novogent-topic-${fixtures.ada}-${topic.id}`,
+          tag: `helpovi-topic-${fixtures.ada}-${topic.id}`,
           href: expect.stringContaining(`/bots/${fixtures.ada}?topic=${topic.id}`),
         }),
       );
@@ -278,7 +278,7 @@ test("each choice changes what reaches the person's browsers: hidden text, quiet
       ...payloads(mine, myKeys, start.mine),
       ...payloads(theirs, theirKeys, start.theirs),
     ]) {
-      expect(payload).toMatchObject({ body: "Sent a reply", tag: `novogent-bot-${fixtures.bora}` });
+      expect(payload).toMatchObject({ body: "Sent a reply", tag: `helpovi-bot-${fixtures.bora}` });
       expect(JSON.stringify(payload)).not.toContain(secret);
       expect(payload).not.toHaveProperty("silent");
     }
@@ -330,7 +330,7 @@ test("each choice changes what reaches the person's browsers: hidden text, quiet
       .poll(() => payloads(mine, myKeys, next.mine), { timeout: 120_000 })
       .toEqual([
         expect.objectContaining({
-          tag: `novogent-bot-${fixtures.ada}`,
+          tag: `helpovi-bot-${fixtures.ada}`,
           body: `Fake reply: ${quiet}`,
           silent: true,
         }),
@@ -350,7 +350,7 @@ test("each choice changes what reaches the person's browsers: hidden text, quiet
     expect(
       payloads(mine, myKeys, next.mine).map((payload) => payload.tag),
       "bora, turned off, sent nothing",
-    ).toEqual([`novogent-bot-${fixtures.ada}`]);
+    ).toEqual([`helpovi-bot-${fixtures.ada}`]);
     expect(
       theirs.received.slice(next.theirs),
       "the browser turned off got nothing, of any Bot",

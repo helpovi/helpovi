@@ -15,8 +15,8 @@ import playfairLatin from "@fontsource-variable/playfair-display/files/playfair-
 import playfairExt from "@fontsource-variable/playfair-display/files/playfair-display-latin-ext-wght-normal.woff2?url";
 import groteskLatin from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
 import groteskExt from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-ext-wght-normal.woff2?url";
-import type { PageFontFace } from "@novogent/core";
-import { PAGE_FONTS, type PageFontFamily } from "@novogent/tokens/page";
+import type { PageFontFace } from "@helpovi/core";
+import { PAGE_FONTS, type PageFontFamily } from "@helpovi/tokens/page";
 
 import roundo from "@/assets/fonts/roundo-variable.woff2?url";
 

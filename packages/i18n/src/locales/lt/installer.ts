@@ -7,7 +7,7 @@ export const installer: Translated = {
     cancelled:
       "Sustabdyta. Atlikti veiksmai lieka galioti, o jei norite tęsti, paleiskite komandą dar kartą.",
     needsAnswer:
-      "Nėra atsakymo į klausimą „{{question}}“. Paleiskite komandą terminale arba nurodykite atsakymą parinktimi (novogent help).",
+      "Nėra atsakymo į klausimą „{{question}}“. Paleiskite komandą terminale arba nurodykite atsakymą parinktimi (helpovi help).",
   },
   companion: {
     title: "Prijungti „Hermes“ prie esamos darbo erdvės",
@@ -37,7 +37,7 @@ export const installer: Translated = {
     foreign: "Šis pavadinimas priklauso kitai darbo erdvei. Pasirinkite naują.",
     busy: "Šis „Hermes“ jau siejamas arba tvarkomas. Palaukite, kol bus baigta.",
     protected:
-      "Šiame aplanke yra atskirų „Hermes“ diegimų. Pašalinkite „Novogent“ neištrindami jo duomenų.",
+      "Šiame aplanke yra atskirų „Hermes“ diegimų. Pašalinkite „Helpovi“ neištrindami jo duomenų.",
     options:
       "Šią jungtį galima tvarkyti neatnaujinant „Hermes“ ir neištrinant jo duomenų. Nenurodykite --hermes ir --purge.",
     missing:
@@ -48,7 +48,7 @@ export const installer: Translated = {
       "Nepavyko įsitikinti, kad Botai nieko nedirba. Patikrinkite „Hermes“ ir palaukite, kol baigsis pradėti darbai.",
     older: "Šis paketas senesnis už įdiegtą versiją. Naudokite rollback su tuo pačiu pavadinimu.",
     affected: "Pakeitimas palies šiuos Botus ({{name}}): {{bots}}.",
-    maintained: "{{name}} vėl prisijungė prie darbo erdvės su „Novogent {{version}}“.",
+    maintained: "{{name}} vėl prisijungė prie darbo erdvės su „Helpovi {{version}}“.",
     removed:
       "Ryšio paslauga ir įdiegtos versijos pašalintos. „Hermes“ aplankas, susiejimas ir darbo erdvė liko nepakitę.",
     maintenanceFailed:
@@ -64,10 +64,10 @@ export const installer: Translated = {
   },
   help: {
     companion: "Prijungti atskirą „Hermes“ prie esamos darbo erdvės",
-    usage: "Naudojimas: novogent <command> [parinktys]",
-    onboard: "Įdiegti „Novogent“ šiame kompiuteryje arba paleisti diegimą iš naujo",
+    usage: "Naudojimas: helpovi <command> [parinktys]",
+    onboard: "Įdiegti „Helpovi“ šiame kompiuteryje arba paleisti diegimą iš naujo",
     doctor: "Patikrinti šį kompiuterį, jo „Hermes“ ir diegimą nieko nekeičiant",
-    repair: "Iš naujo surasti „Hermes“ ir sutaisyti tai, kas trukdo „Novogent“ jį pasiekti",
+    repair: "Iš naujo surasti „Hermes“ ir sutaisyti tai, kas trukdo „Helpovi“ jį pasiekti",
     status: "Parodyti, kas įdiegta ir ar tai atsako",
     control: "Paleisti, sustabdyti arba iš naujo paleisti serverį (ir jo tunelį)",
     logs: "Rodyti serverio išvestį; -f rodo ją toliau, --tunnel rodo tunelio išvestį",
@@ -76,17 +76,17 @@ export const installer: Translated = {
     updateCheck:
       "Išbandyti naujinį su duomenų kopija ir pasakyti, ką jis pakeistų; veikianti versija lieka tokia, kokia yra",
     rollback: "Grįžti prie anksčiau įdiegtos versijos",
-    connect: "Pakeisti, kaip žmonės pasiekia „Novogent“",
+    connect: "Pakeisti, kaip žmonės pasiekia „Helpovi“",
     quick: "Atidaryti laikiną viešą adresą be „Cloudflare“ paskyros, kol paspausite Ctrl+C",
     serve: "Paleisti serverį šiame terminale (tai daro fono paslauga)",
     uninstall: "Pašalinti paslaugas ir įdiegtas versijas; --purge ištrina ir duomenis",
     backup: "Dabar pat sukurti visos sistemos atsarginę kopiją, tokią pat kaip pagal tvarkaraštį",
     restore: "Pakeisti šio diegimo duomenis atsargine kopija; reikės jos atkūrimo rakto",
     options: "Parinktys:",
-    home: "Diegimo aplankas (numatytasis ~/.novogent)",
+    home: "Diegimo aplankas (numatytasis ~/.helpovi)",
     lang: "Šių pranešimų kalba",
     yes: "Nieko neklausti ir visur rinktis numatytąjį atsakymą",
-    access: "Kaip žmonės pasieks „Novogent“, neklausiant",
+    access: "Kaip žmonės pasieks „Helpovi“, neklausiant",
     memory: "Paruošti atminties „Honcho“ per „Docker“ arba ne, neklausiant",
   },
   system: {
@@ -97,10 +97,10 @@ export const installer: Translated = {
       "Šiame kompiuteryje mažiau kaip 2 GB operatyviosios atminties. Botai gali dirbti lėtai arba sustoti.",
     lowDisk: "Diske laisva mažiau kaip 5 GB.",
     inContainer:
-      "Panašu, kad tai konteineris. Jame paprasčiau naudoti „Novogent“ atvaizdą (deploy/docker).",
+      "Panašu, kad tai konteineris. Jame paprasčiau naudoti „Helpovi“ atvaizdą (deploy/docker).",
   },
   node: {
-    looking: "Ieškoma „Node“, su kuriuo veiks „Novogent“ serveris",
+    looking: "Ieškoma „Node“, su kuriuo veiks „Helpovi“ serveris",
     hermes: "Node {{version}} iš „Hermes“",
     system: "Node {{version}} šiame kompiuteryje ({{path}})",
     installing: "„Hermes“ diegia savo „Node“",
@@ -114,18 +114,18 @@ export const installer: Translated = {
     disk: "Diskas: laisva {{free}} GB",
     service: "Fono paslaugos: {{manager}}",
     serviceNone:
-      "Nėra fono paslaugų tvarkyklės; „Novogent“ veiks tik tol, kol atidarytas terminalas",
+      "Nėra fono paslaugų tvarkyklės; „Helpovi“ veiks tik tol, kol atidarytas terminalas",
     linger:
-      "Naudotojo {{user}} paslaugos sustoja jam atsijungus. Kad „Novogent“ veiktų toliau, vieną kartą paleiskite: sudo loginctl enable-linger {{user}}",
+      "Naudotojo {{user}} paslaugos sustoja jam atsijungus. Kad „Helpovi“ veiktų toliau, vieną kartą paleiskite: sudo loginctl enable-linger {{user}}",
     container: "Veikia konteineryje",
     root: "Veikia root teisėmis. Botams saugesnė įprasta kompiuterio paskyra.",
     tools: "Rasta: {{tools}}",
     hermesNone: "Šiame kompiuteryje „Hermes“ nėra",
     hermesWsl:
-      "Šiame kompiuteryje „Linux“ viduje (WSL) įdiegtas „Hermes“: {{path}}. „Novogent“ reikia „Hermes“, įdiegto pačioje „Windows“. Norėdami perkelti agentus, „Linux“ paleiskite hermes backup, o įdiegę „Hermes“ sistemoje „Windows“, ten paleiskite hermes import su sukurtu failu.",
+      "Šiame kompiuteryje „Linux“ viduje (WSL) įdiegtas „Hermes“: {{path}}. „Helpovi“ reikia „Hermes“, įdiegto pačioje „Windows“. Norėdami perkelti agentus, „Linux“ paleiskite hermes backup, o įdiegę „Hermes“ sistemoje „Windows“, ten paleiskite hermes import su sukurtu failu.",
     hermesBroken: "neveikia: {{error}}",
     hermesMethod: "įdiegta naudojant {{method}}, aplankas {{dir}}",
-    hermesOld: "senesnė už {{min}}, seniausią „Hermes“ versiją, su kuria veikia „Novogent“",
+    hermesOld: "senesnė už {{min}}, seniausią „Hermes“ versiją, su kuria veikia „Helpovi“",
     hermesNoClient: "šis „Hermes“ neturi šliuzo kliento, skirto „Node“; atnaujinkite jį",
     hermesDesktop: "Įdiegta „Hermes“ darbalaukio programa: {{path}}",
     hermesContainer: "Veikia „Hermes“ konteineris: {{name}}",
@@ -139,9 +139,9 @@ export const installer: Translated = {
     homeNoModel: "Modelis dar nepasirinktas",
     homeGatewayUp: "Šliuzas veikia (v{{version}})",
     homeGatewayDown: "Šliuzas neveikia",
-    homePluginOn: "„Novogent“ papildinys įjungtas ({{target}})",
-    homePluginOff: "„Novogent“ papildinys susietas, bet išjungtas ({{target}})",
-    homeBotMode: "Čia jau yra „Novogent“ Botų",
+    homePluginOn: "„Helpovi“ papildinys įjungtas ({{target}})",
+    homePluginOff: "„Helpovi“ papildinys susietas, bet išjungtas ({{target}})",
+    homeBotMode: "Čia jau yra „Helpovi“ Botų",
   },
   hermes: {
     title: "Hermes",
@@ -160,34 +160,33 @@ export const installer: Translated = {
     folderQuestion: "Kuriame aplanke yra jūsų „Hermes“?",
     folderEmpty: "Šiame aplanke „Hermes“ nėra. Pasirinkite tą, kuriame yra „Hermes“ config.yaml.",
     folderTaken:
-      "Šis aplankas priklauso šiame kompiuteryje įdiegtam „Novogent“. Pasirinkite kitą aplanką.",
+      "Šis aplankas priklauso šiame kompiuteryje įdiegtam „Helpovi“. Pasirinkite kitą aplanką.",
     folderNoProgram:
       "Šiame aplanke yra „Hermes“ agentai, bet nėra juos vykdančios programos. Pasirinkite kitą aplanką. Jei norite palikti šiuos agentus, atšaukite, pradėkite iš naujo, įdiekite naują „Hermes“ ir, kai paklaus, kur gyvena Botai, nurodykite šį aplanką.",
     stop: "Čia ir baigti",
     stopHint: "Įdiekite „Hermes“ patys ir paleiskite tai dar kartą",
-    missingQuestion:
-      "Šiame kompiuteryje nėra „Hermes“, su kuriuo veiktų „Novogent“. Įdiegti dabar?",
+    missingQuestion: "Šiame kompiuteryje nėra „Hermes“, su kuriuo veiktų „Helpovi“. Įdiegti dabar?",
     namedBroken:
-      "Darbui su „Novogent“ parinktas „Hermes“ neveikia ({{bin}}: {{problem}}). Niekas nepakeista. Sutaisykite jį arba pasirinkite kitą, tada paleiskite tai dar kartą.",
+      "Darbui su „Helpovi“ parinktas „Hermes“ neveikia ({{bin}}: {{problem}}). Niekas nepakeista. Sutaisykite jį arba pasirinkite kitą, tada paleiskite tai dar kartą.",
     namedNoClient:
-      "Darbui su „Novogent“ parinktas „Hermes“ ({{bin}}) neturi reikiamo šliuzo kliento. Niekas nepakeista. Atnaujinkite jį arba pasirinkite kitą, tada paleiskite tai dar kartą.",
-    stopped: "Sustabdyta. Įdiekite „Hermes“ ({{url}}) ir dar kartą paleiskite novogent onboard.",
+      "Darbui su „Helpovi“ parinktas „Hermes“ ({{bin}}) neturi reikiamo šliuzo kliento. Niekas nepakeista. Atnaujinkite jį arba pasirinkite kitą, tada paleiskite tai dar kartą.",
+    stopped: "Sustabdyta. Įdiekite „Hermes“ ({{url}}) ir dar kartą paleiskite helpovi onboard.",
     stopped_app:
-      "Sustabdyta. Įdiekite „Hermes“ ({{url}}), tada iš naujo įdiekite „Novogent“ šiame kompiuteryje.",
+      "Sustabdyta. Įdiekite „Hermes“ ({{url}}), tada iš naujo įdiekite „Helpovi“ šiame kompiuteryje.",
     updating: "„Hermes“ atnaujinamas jo paties priemonėmis",
     updateFailed: "„Hermes“ atnaujinimas baigėsi kodu {{code}}.",
     installing: "Paleista „Hermes“ diegimo programa ({{url}})",
     installFailed: "„Hermes“ diegimo programa baigė darbą kodu {{code}}.",
     installerChanged:
-      "Atsisiųstas „Hermes“ diegiklis nėra toks, kokio „Novogent“ tikisi ({{url}}). Niekas nebuvo paleista.",
+      "Atsisiųstas „Hermes“ diegiklis nėra toks, kokio „Helpovi“ tikisi ({{url}}). Niekas nebuvo paleista.",
     installerUnreachable:
       "Nepavyko atsisiųsti „Hermes“ diegiklio ({{url}}). Niekas nebuvo paleista. Patikrinkite šio kompiuterio interneto ryšį.",
     retry: "Bandyti dar kartą",
     installed: "„Hermes“ įdiegtas",
     notSettled:
-      "Net įdiegus ir atnaujinus nėra „Hermes“, su kuriuo veiktų „Novogent“. Paleiskite novogent doctor.",
+      "Net įdiegus ir atnaujinus nėra „Hermes“, su kuriuo veiktų „Helpovi“. Paleiskite helpovi doctor.",
     notSettled_app:
-      "Net įdiegus ir atnaujinus nėra „Hermes“, su kuriuo veiktų „Novogent“. Meniu „Novogent šiame kompiuteryje“ pasirinkite „Patikrinti šį kompiuterį“.",
+      "Net įdiegus ir atnaujinus nėra „Hermes“, su kuriuo veiktų „Helpovi“. Meniu „Helpovi šiame kompiuteryje“ pasirinkite „Patikrinti šį kompiuterį“.",
     preparing: "Ruošiamas darbo erdvės „Hermes“",
     prepared: "„Hermes“ paruoštas",
   },
@@ -203,7 +202,7 @@ export const installer: Translated = {
     existingHint_other: "{{path}}; jo {{count}} agentų taps Botais",
     existingNew: "{{path}}, bus sukurtas dabar",
     folder: "Kitame aplanke esančiame „Hermes“",
-    sharedGateway: "Jūsų „Hermes“ šliuzas veikia; juo naudosis ir „Novogent“.",
+    sharedGateway: "Jūsų „Hermes“ šliuzas veikia; juo naudosis ir „Helpovi“.",
   },
   workspace: {
     question: "Botų failų ir projektų aplankas",
@@ -213,18 +212,18 @@ export const installer: Translated = {
   },
   port: {
     invalid: "{{port}} nėra prievado numeris (nuo 1 iki 65535).",
-    moved: "Prievadas {{from}} užimtas; „Novogent“ naudos {{to}}.",
+    moved: "Prievadas {{from}} užimtas; „Helpovi“ naudos {{to}}.",
     busy: "Prievadą {{port}} naudoja kita programa.",
   },
   access: {
-    question: "Kaip žmonės pasieks „Novogent“?",
+    question: "Kaip žmonės pasieks „Helpovi“?",
     addressUsed: "Šį adresą naudoja kita darbo erdvė. Pasirinkite kitą.",
-    invalidHostname: "Įveskite domeno vardą, pvz., novogent.example.com, be https://.",
+    invalidHostname: "Įveskite domeno vardą, pvz., helpovi.example.com, be https://.",
     local: {
       label: "Tik šis kompiuteris",
-      hint: "http://localhost; prieigą iš kitur bet kada pridėsite puslapyje Nustatymai > Nuotolinė prieiga arba komanda novogent connect",
+      hint: "http://localhost; prieigą iš kitur bet kada pridėsite puslapyje Nustatymai > Nuotolinė prieiga arba komanda helpovi connect",
       hint_app:
-        "http://localhost; prieigą iš kitur bet kada pridėsite meniu „Novogent šiame kompiuteryje“",
+        "http://localhost; prieigą iš kitur bet kada pridėsite meniu „Helpovi šiame kompiuteryje“",
     },
     lan: {
       label: "Vietinis tinklas",
@@ -240,7 +239,7 @@ export const installer: Translated = {
       downloading: "Atsisiunčiama cloudflared",
       downloaded: "cloudflared atsisiųsta",
       needsLogin:
-        "Prisijungti prie „Cloudflare“ reikia naršyklės. Paleiskite novogent connect terminale arba rinkitės būdą su tokenu (cloudflare-token).",
+        "Prisijungti prie „Cloudflare“ reikia naršyklės. Paleiskite helpovi connect terminale arba rinkitės būdą su tokenu (cloudflare-token).",
       loginNote:
         "Naršyklėje atsidarys „Cloudflare“ puslapis: prisijunkite, pasirinkite domeną ir patvirtinkite. Jei naršyklė neatsidarys, atidarykite cloudflared parodytą nuorodą.",
       loginFailed: "Prisijungti prie „Cloudflare“ nepavyko.",
@@ -269,27 +268,27 @@ export const installer: Translated = {
         "Komanda tailscale serve nepavyko. Gali reikėti įjungti tailnet HTTPS „Tailscale“ administravimo puslapyje, o kad veiktų be sudo, vieną kartą paleiskite: sudo tailscale set --operator=$USER",
     },
     proxy: {
-      address: "Proxy serverio IP adresas („Novogent“ tik juo pasitiki, kai nustato, kas lankosi)",
+      address: "Proxy serverio IP adresas („Helpovi“ tik juo pasitiki, kai nustato, kas lankosi)",
       invalidAddress: "Įveskite IP adresą, pvz., 192.168.1.10.",
       label: "Savas domenas ir reverse proxy",
       hint: "Caddy, nginx, Traefik ar kitas proxy serveris prieš šį kompiuterį",
       url: "Adresas, kurį atidaro žmonės",
-      invalid: "Įveskite visą adresą, pvz., https://novogent.example.com.",
+      invalid: "Įveskite visą adresą, pvz., https://helpovi.example.com.",
       remote:
-        "Ar proxy serveris veikia kitame kompiuteryje? Tada „Novogent“ bus pasiekiamas tinkle, ne tik šiame kompiuteryje.",
+        "Ar proxy serveris veikia kitame kompiuteryje? Tada „Helpovi“ bus pasiekiamas tinkle, ne tik šiame kompiuteryje.",
       snippet: "Proxy serverio nustatymai (išsaugoti ir aplanke {{folder}})",
     },
   },
   app: {
-    installing: "Diegiamas „Novogent“",
-    installed: "„Novogent {{folder}}“ įdiegtas",
+    installing: "Diegiamas „Helpovi“",
+    installed: "„Helpovi {{folder}}“ įdiegtas",
   },
   plugin: {
-    enabling: "Įjungiamas „Novogent“ papildinys, skirtas „Hermes“",
+    enabling: "Įjungiamas „Helpovi“ papildinys, skirtas „Hermes“",
     enabled: "Papildinys įjungtas",
     keptFolder: "Papildinio aplankas paliktas toks, koks buvo",
     keptFolderNote:
-      "„Hermes“ jau turi savo aplanką plugins/novogent, todėl jis nepaliestas. Kad veiktų šios versijos papildinys, pašalinkite tą aplanką ir paleiskite tai dar kartą.",
+      "„Hermes“ jau turi savo aplanką plugins/helpovi, todėl jis nepaliestas. Kad veiktų šios versijos papildinys, pašalinkite tą aplanką ir paleiskite tai dar kartą.",
     reloading: "Naujas papildinys įkeliamas į „Hermes“",
     reloaded_one: "Naują papildinį jau naudoja {{count}} Botas",
     reloaded_few: "Naują papildinį jau naudoja {{count}} Botai",
@@ -306,59 +305,59 @@ export const installer: Translated = {
     installing: "„Hermes“ šliuzas nustatomas kaip paslauga",
     installed: "„Hermes“ šliuzo paslauga paruošta",
     failed:
-      "Nepavyko nustatyti „Hermes“ šliuzo paslaugos; prireikus šliuzą paleis „Novogent“ serveris",
-    stopping: "Stabdomas „Novogent“ Botų „Hermes“ šliuzas",
+      "Nepavyko nustatyti „Hermes“ šliuzo paslaugos; prireikus šliuzą paleis „Helpovi“ serveris",
+    stopping: "Stabdomas „Helpovi“ Botų „Hermes“ šliuzas",
     stopped: "„Hermes“ šliuzas sustabdytas",
     notStopped: "„Hermes“ šliuzas nesustojo; jo Botai dirbs, kol jis baigs darbą",
-    checking: "Tikrinama, ar „Novogent“ pasiekia „Hermes“",
-    reachable: "„Novogent“ pasiekia „Hermes“",
-    unreachable: "„Novogent“ nepasiekia „Hermes“",
+    checking: "Tikrinama, ar „Helpovi“ pasiekia „Hermes“",
+    reachable: "„Helpovi“ pasiekia „Hermes“",
+    unreachable: "„Helpovi“ nepasiekia „Hermes“",
     reasonTitle: "Ką praneša „Hermes“",
     repairLater:
-      "Botai negalės atsakyti, kol „Novogent“ nepasieks „Hermes“. Pašalinę aukščiau nurodytą priežastį, paleiskite novogent repair: ryšys bus patikrintas ir sutaisytas.",
+      "Botai negalės atsakyti, kol „Helpovi“ nepasieks „Hermes“. Pašalinę aukščiau nurodytą priežastį, paleiskite helpovi repair: ryšys bus patikrintas ir sutaisytas.",
     repairLater_app:
-      "Botai negalės atsakyti, kol „Novogent“ nepasieks „Hermes“. Pašalinę aukščiau nurodytą priežastį, meniu „Novogent šiame kompiuteryje“ pasirinkite „Sutaisyti ryšį su Hermes“.",
+      "Botai negalės atsakyti, kol „Helpovi“ nepasieks „Hermes“. Pašalinę aukščiau nurodytą priežastį, meniu „Helpovi šiame kompiuteryje“ pasirinkite „Sutaisyti ryšį su Hermes“.",
   },
   service: {
     installing: "Nustatoma fono paslauga",
     installed: "Paslauga paruošta ({{manager}})",
-    starting: "Paleidžiamas „Novogent“",
-    started: "„Novogent“ paleistas",
-    unavailable: "Šis kompiuteris neturi fono paslaugų tvarkyklės; paleiskite „Novogent“ patys.",
+    starting: "Paleidžiamas „Helpovi“",
+    started: "„Helpovi“ paleistas",
+    unavailable: "Šis kompiuteris neturi fono paslaugų tvarkyklės; paleiskite „Helpovi“ patys.",
     linger:
-      "Naudotojo {{user}} paslaugos sustoja jam atsijungus. Kad „Novogent“ veiktų toliau, vieną kartą paleiskite: sudo loginctl enable-linger {{user}}",
-    lingerOn: "„Novogent“ veiks ir jums atsijungus",
-    runYourself: "„Novogent“ paleisite komanda",
+      "Naudotojo {{user}} paslaugos sustoja jam atsijungus. Kad „Helpovi“ veiktų toliau, vieną kartą paleiskite: sudo loginctl enable-linger {{user}}",
+    lingerOn: "„Helpovi“ veiks ir jums atsijungus",
+    runYourself: "„Helpovi“ paleisite komanda",
   },
   health: {
     waiting: "Laukiama, kol serveris atsakys",
     up: "Serveris atsako (v{{version}})",
     timeout: "Serveris neatsakė per 90 sekundžių",
-    failed: "„Novogent“ nepasileido.",
+    failed: "„Helpovi“ nepasileido.",
     logsTitle: "Priežastį parodys komanda",
   },
   done: {
-    title: "„Novogent“ paruoštas",
+    title: "„Helpovi“ paruoštas",
     open: "Atidarykite {{url}}",
     addresses: "Jis atsako ir šiais adresais:",
     ownerLink:
       "Per šią nuorodą susikurkite darbo erdvės savininko paskyrą; sąrankos kodas joje jau yra:",
     ownerCode: "Sąrankos kodas, jei adresą įvesite patys: {{code}}",
     model: "Tada programėlė paprašys modelio paskyros, o pirmasis Botas lauks savo pokalbyje.",
-    connectLater: "Kad pasiektumėte iš telefono ar iš kitur: novogent connect",
+    connectLater: "Kad pasiektumėte iš telefono ar iš kitur: helpovi connect",
     outro: "Atlikta.",
   },
   onboard: {
-    title: "Novogent {{version}}",
+    title: "Helpovi {{version}}",
     again:
-      "„Novogent {{version}}“ jau įdiegtas aplanke {{home}}. Darbo erdvės duomenys išliks, pasikeis tik tai, ką pasirinksite.",
+      "„Helpovi {{version}}“ jau įdiegtas aplanke {{home}}. Darbo erdvės duomenys išliks, pasikeis tik tai, ką pasirinksite.",
     applying: "Diegiama",
     stopped: "Diegimas sustabdytas.",
   },
   doctor: {
-    title: "„Novogent“ patikra",
-    noInstall: "Aplanke {{home}} „Novogent“ dar neįdiegtas (novogent onboard).",
-    noInstall_app: "Aplanke {{home}} „Novogent“ dar neįdiegtas.",
+    title: "„Helpovi“ patikra",
+    noInstall: "Aplanke {{home}} „Helpovi“ dar neįdiegtas (helpovi onboard).",
+    noInstall_app: "Aplanke {{home}} „Helpovi“ dar neįdiegtas.",
     done: "Patikra baigta; niekas nepakeista.",
   },
   status: {
@@ -388,27 +387,27 @@ export const installer: Translated = {
     },
   },
   manage: {
-    notInstalled: "Aplanke {{home}} „Novogent“ neįdiegtas (novogent onboard).",
-    notInstalled_app: "Aplanke {{home}} „Novogent“ neįdiegtas.",
-    noService: "Šis diegimas neturi fono paslaugos; paleiskite jį komanda novogent serve.",
+    notInstalled: "Aplanke {{home}} „Helpovi“ neįdiegtas (helpovi onboard).",
+    notInstalled_app: "Aplanke {{home}} „Helpovi“ neįdiegtas.",
+    noService: "Šis diegimas neturi fono paslaugos; paleiskite jį komanda helpovi serve.",
     noService_app:
       "Šis diegimas veikia be fono paslaugos, todėl programa negali jo paleisti ar sustabdyti.",
     started: "Paleista",
     stopped: "Sustabdyta",
     restarted: "Paleista iš naujo",
     restartYourself:
-      "Kad veiktų nauja versija, iš naujo paleiskite veikiančią komandą novogent serve.",
+      "Kad veiktų nauja versija, iš naujo paleiskite veikiančią komandą helpovi serve.",
     restartYourself_app:
-      "Kad veiktų nauja versija, iš naujo paleiskite „Novogent“ ten, kur jis veikia.",
+      "Kad veiktų nauja versija, iš naujo paleiskite „Helpovi“ ten, kur jis veikia.",
   },
   memory: {
-    ask: "Nustatyti atmintį šiame kompiuteryje? „Novogent“ dabar per „Docker“ atsisiųs atminties paslaugą „Honcho“ ir paleis ją, kai programėlėje pasirinksite atminties modelius.",
+    ask: "Nustatyti atmintį šiame kompiuteryje? „Helpovi“ dabar per „Docker“ atsisiųs atminties paslaugą „Honcho“ ir paleis ją, kai programėlėje pasirinksite atminties modelius.",
     preparing: "Atsisiunčiama atminties paslauga „Honcho“ (pirmą kartą tai trunka kelias minutes)",
     prepared: "Atminties paslauga „Honcho“ atsisiųsta",
     turnOn:
       "Kad įjungtumėte atmintį, programėlės puslapyje Nustatymai > Atmintis pasirinkite atminties modelius, tada „Nustatyti atmintį“.",
     elsewhere:
-      "Atmintis veikia su „Honcho“. Pats „Novogent“ ją nustato sistemose „Linux“ ir „macOS“; čia prijunkite savo „Honcho“ programėlės puslapyje Nustatymai > Atmintis.",
+      "Atmintis veikia su „Honcho“. Pats „Helpovi“ ją nustato sistemose „Linux“ ir „macOS“; čia prijunkite savo „Honcho“ programėlės puslapyje Nustatymai > Atmintis.",
     docker: {
       missing:
         "Atmintis veikia su „Honcho“ per „Docker“, o šiame kompiuteryje „Docker“ nėra. Įdiekite „Docker“ su „Compose“, tada nustatykite atmintį programėlės puslapyje Nustatymai > Atmintis.",
@@ -418,7 +417,7 @@ export const installer: Translated = {
         "Atmintis veikia su „Honcho“ per „Docker“, o jis neįsileidžia šio naudotojo. Įtraukite naudotoją į grupę docker, tada nustatykite atmintį programėlės puslapyje Nustatymai > Atmintis.",
     },
     problems: {
-      unsupported: "Pats „Novogent“ atminties „Honcho“ nustato tik sistemose „Linux“ ir „macOS“.",
+      unsupported: "Pats „Helpovi“ atminties „Honcho“ nustato tik sistemose „Linux“ ir „macOS“.",
       noDocker: "Trūksta „Docker“ su „Compose“.",
       dockerStopped: "„Docker“ neveikia.",
       dockerDenied: "„Docker“ neįsileidžia šio naudotojo.",
@@ -438,36 +437,36 @@ export const installer: Translated = {
       "Toliau veikia ankstesnė atminties „Honcho“ versija. Patikrinkite, ar veikia „Docker“, ir atnaujinkite dar kartą.",
   },
   update: {
-    title: "Atnaujinamas „Novogent“",
+    title: "Atnaujinamas „Helpovi“",
     done: "Atnaujinta.",
-    same: "Ši „Novogent {{version}}“ laida jau veikia.",
+    same: "Ši „Helpovi {{version}}“ laida jau veikia.",
     older:
-      "Šiame pakete yra {{version}} versija, senesnė už įdiegtą {{installed}}. Prie ankstesnės versijos grįšite komanda novogent rollback.",
+      "Šiame pakete yra {{version}} versija, senesnė už įdiegtą {{installed}}. Prie ankstesnės versijos grįšite komanda helpovi rollback.",
     older_app:
-      "Šioje programoje yra {{version}} versija, senesnė už įdiegtą {{installed}}. Prie ankstesnės versijos grįšite meniu „Novogent šiame kompiuteryje“ pasirinkę „Grįžti prie ankstesnės versijos“.",
+      "Šioje programoje yra {{version}} versija, senesnė už įdiegtą {{installed}}. Prie ankstesnės versijos grįšite meniu „Helpovi šiame kompiuteryje“ pasirinkę „Grįžti prie ankstesnės versijos“.",
     busy: "Kuriama arba atkuriama atsarginė kopija. Atnaujinkite, kai bus baigta.",
-    checkTitle: "Tikrinamas atnaujinimas iki „Novogent {{version}}“",
+    checkTitle: "Tikrinamas atnaujinimas iki „Helpovi {{version}}“",
     checkInstalled: "Naujos versijos paketai įdiegiami be klaidų",
     checkBefore: "Prieš atnaujindami",
     checkOneWay:
-      "Šis naujinys suteikia Botams naujas tapatybes, todėl jam pavykus novogent rollback jo nebeatšauks. Pirma pasidarykite šio kompiuterio disko kopiją.",
+      "Šis naujinys suteikia Botams naujas tapatybes, todėl jam pavykus helpovi rollback jo nebeatšauks. Pirma pasidarykite šio kompiuterio disko kopiją.",
     checkHermes:
       "Kartu iki naujausios versijos atnaujinamas ir „Hermes“, o grąžinti ankstesnės jo versijos nebus galima.",
     checkUntried:
       "Patikra negali išbandyti, ar nauja versija pasileis. Jei nepasileis, bus grąžinta dabartinė.",
     checkDone:
-      "Su jūsų duomenų kopija naujinys veikia. Niekas nepasikeitė: „Novogent {{version}}“ veikė toliau. Įdiegsite jį komanda novogent update.",
+      "Su jūsų duomenų kopija naujinys veikia. Niekas nepasikeitė: „Helpovi {{version}}“ veikė toliau. Įdiegsite jį komanda helpovi update.",
     checkFailed:
-      "Čia atnaujinimas sustotų. Niekas nepasikeitė: „Novogent {{version}}“ veikė toliau.",
+      "Čia atnaujinimas sustotų. Niekas nepasikeitė: „Helpovi {{version}}“ veikė toliau.",
     diskFilled:
       "Saugant atminties duomenų bazę baigėsi vieta diske. Atlaisvinkite vietos ir atnaujinkite dar kartą.",
     noRoom: "Atnaujinti reikia {{needed}} laisvos vietos šiame diske, o yra {{free}}.",
     hermesNeeded:
       "Šiai versijai reikia „Hermes“ {{min}} ar naujesnės, o įdiegta {{version}}. „Hermes“ bus atnaujintas, kai nauja versija bus išbandyta su jūsų duomenų kopija.",
     hermesOld:
-      "„Hermes“ tebėra {{version}} versijos, o šiai „Novogent“ versijai reikia {{min}} ar naujesnės. „Novogent“ nepakeistas. Atnaujinkite „Hermes“, tada dar kartą „Novogent“.",
+      "„Hermes“ tebėra {{version}} versijos, o šiai „Helpovi“ versijai reikia {{min}} ar naujesnės. „Helpovi“ nepakeistas. Atnaujinkite „Hermes“, tada dar kartą „Helpovi“.",
     hermesUntested:
-      "Ši „Novogent“ versija su „Hermes“ {{version}} dar neišbandyta; naujausia išbandyta yra {{tested}}. Ar tai paveikė kurią nors „Novogent“ dalį, matysite puslapyje Nustatymai > Serveris.",
+      "Ši „Helpovi“ versija su „Hermes“ {{version}} dar neišbandyta; naujausia išbandyta yra {{tested}}. Ar tai paveikė kurią nors „Helpovi“ dalį, matysite puslapyje Nustatymai > Serveris.",
     stopping: "Stabdomas serveris",
     stopped: "Serveris sustabdytas",
     saving: "Išsaugoma dabartinė duomenų bazė",
@@ -519,46 +518,46 @@ export const installer: Translated = {
       "Neaišku, kas sukūrė {{count}} rutinų ir kortelių, todėl jos kol kas tik skaito. Atidarykite kiekvieną ir išsaugokite, kad veiktų jūsų vardu.",
     trialFailed: "Naujos versijos duomenų bazės pakeitimų pritaikyti kopijai nepavyko",
     stoppedBy: "Kas sustabdė atnaujinimą",
-    unchanged: "Niekas nepasikeitė: „Novogent {{version}}“ vėl veikia su tais pačiais duomenimis.",
+    unchanged: "Niekas nepasikeitė: „Helpovi {{version}}“ vėl veikia su tais pačiais duomenimis.",
     stillDown:
-      "Niekas nepasikeitė, bet iš naujo paleistas „Novogent {{version}}“ neatsakė. Priežastį parodys novogent logs.",
+      "Niekas nepasikeitė, bet iš naujo paleistas „Helpovi {{version}}“ neatsakė. Priežastį parodys helpovi logs.",
     stillDown_app:
-      "Niekas nepasikeitė, bet iš naujo paleistas „Novogent {{version}}“ neatsakė. Priežasties ieškokite meniu „Novogent šiame kompiuteryje“ pasirinkę „Serverio išvestis“.",
-    waiting: "Laukiama, kol „Novogent {{version}}“ atsakys",
-    noAnswer: "„Novogent {{version}}“ neatsakė",
-    didNotStart: "„Novogent {{version}}“ nepasileido.",
+      "Niekas nepasikeitė, bet iš naujo paleistas „Helpovi {{version}}“ neatsakė. Priežasties ieškokite meniu „Helpovi šiame kompiuteryje“ pasirinkę „Serverio išvestis“.",
+    waiting: "Laukiama, kol „Helpovi {{version}}“ atsakys",
+    noAnswer: "„Helpovi {{version}}“ neatsakė",
+    didNotStart: "„Helpovi {{version}}“ nepasileido.",
     serverOutput: "Paskutinė serverio išvestis:",
     reverting: "Grįžtama prie {{version}} su duomenų baze, kokia ji buvo prieš atnaujinant",
     reverted:
-      "„Novogent {{version}}“ vėl veikia su duomenimis, kokie jie buvo prieš atnaujinant. Naujinys nepritaikytas.",
+      "„Helpovi {{version}}“ vėl veikia su duomenimis, kokie jie buvo prieš atnaujinant. Naujinys nepritaikytas.",
     revertFailed:
-      "„Novogent {{version}}“ irgi nepasileido. Duomenų bazė, kokia ji buvo prieš atnaujinant, yra čia: {{file}}. Priežastį parodys novogent logs.",
+      "„Helpovi {{version}}“ irgi nepasileido. Duomenų bazė, kokia ji buvo prieš atnaujinant, yra čia: {{file}}. Priežastį parodys helpovi logs.",
     revertFailed_app:
-      "„Novogent {{version}}“ irgi nepasileido. Duomenų bazė, kokia ji buvo prieš atnaujinant, yra čia: {{file}}. Priežasties ieškokite meniu „Novogent šiame kompiuteryje“ pasirinkę „Serverio išvestis“.",
+      "„Helpovi {{version}}“ irgi nepasileido. Duomenų bazė, kokia ji buvo prieš atnaujinant, yra čia: {{file}}. Priežasties ieškokite meniu „Helpovi šiame kompiuteryje“ pasirinkę „Serverio išvestis“.",
     cannotRevert:
-      "Ankstesnės versijos, prie kurios būtų galima grįžti, nėra. Priežastį parodys novogent logs.",
+      "Ankstesnės versijos, prie kurios būtų galima grįžti, nėra. Priežastį parodys helpovi logs.",
     cannotRevert_app:
-      "Ankstesnės versijos, prie kurios būtų galima grįžti, nėra. Priežasties ieškokite meniu „Novogent šiame kompiuteryje“ pasirinkę „Serverio išvestis“.",
+      "Ankstesnės versijos, prie kurios būtų galima grįžti, nėra. Priežasties ieškokite meniu „Helpovi šiame kompiuteryje“ pasirinkę „Serverio išvestis“.",
   },
   connect: {
-    title: "Kaip žmonės pasiekia „Novogent“",
+    title: "Kaip žmonės pasiekia „Helpovi“",
     address: "Naujas adresas",
-    done: "„Novogent“ pasiekiamas adresu {{url}}.",
+    done: "„Helpovi“ pasiekiamas adresu {{url}}.",
   },
   quick: {
     starting: "Atidaromas laikinas adresas",
     ready: "Laikinas adresas (kol paspausite Ctrl+C)",
     temporary:
-      "Prisijungimo puslapį pasieks kiekvienas, kas žino šį adresą. Jis kaskart kitas; pastovų gausite komanda novogent connect.",
+      "Prisijungimo puslapį pasieks kiekvienas, kas žino šį adresą. Jis kaskart kitas; pastovų gausite komanda helpovi connect.",
     closed: "Laikinas adresas uždarytas.",
   },
   backup: {
-    title: "Kuriama „Novogent“ atsarginė kopija",
+    title: "Kuriama „Helpovi“ atsarginė kopija",
     off: "Atsarginės kopijos dar neturi atkūrimo rakto. Įjunkite jas programėlės puslapyje Nustatymai > Atsarginės kopijos; raktas bus parodytas vieną kartą.",
     steps: {
       hermes:
         "Kopijuojamas „Hermes“: visi Botai, jų pokalbiai, atmintis, įgūdžiai, rutinos ir prisijungimai",
-      database: "Kopijuojama „Novogent“ duomenų bazė ir slapti duomenys",
+      database: "Kopijuojama „Helpovi“ duomenų bazė ir slapti duomenys",
       memory: "Kopijuojama atminties duomenų bazė",
       archive: "Kopija kartu su darbo aplanku šifruojama atkūrimo raktu",
       folder: "Kopijuojama į atsarginių kopijų aplanką",
@@ -566,12 +565,12 @@ export const installer: Translated = {
     },
     problems: {
       off: "Atsarginės kopijos dar neturi atkūrimo rakto.",
-      notInstalled: "„Novogent“ čia neįdiegtas.",
+      notInstalled: "„Helpovi“ čia neįdiegtas.",
       busy: "Jau kuriama arba atkuriama kita atsarginė kopija.",
       changed:
         "Kol buvo kuriama atsarginė kopija, Botai dirbo. Bandykite dar kartą, kai jie baigs.",
       hermes: "„Hermes“ nepavyko sukurti savo atsarginės kopijos.",
-      database: "Nepavyko perskaityti „Novogent“ duomenų bazės.",
+      database: "Nepavyko perskaityti „Helpovi“ duomenų bazės.",
       archive: "Nepavyko įrašyti atsarginės kopijos failo. Patikrinkite, ar diske yra vietos.",
     },
     done: "Kopija sukurta: {{file}} ({{size}})",
@@ -580,9 +579,9 @@ export const installer: Translated = {
     missingMemory: "Atminties duomenų bazės šioje kopijoje nėra: „Honcho“ neveikė.",
     missingHermesFiles: "Kai kurių savo failų „Hermes“ neįtraukė; visa kita kopijoje yra.",
     missingMemoryElsewhere:
-      "Atminties duomenų bazės šioje kopijoje nėra: jos paslauga veikia atskirai nuo „Novogent“. Sukurkite jos atsarginę kopiją ten, kur ji veikia.",
+      "Atminties duomenų bazės šioje kopijoje nėra: jos paslauga veikia atskirai nuo „Helpovi“. Sukurkite jos atsarginę kopiją ten, kur ji veikia.",
     otherUser:
-      "Šią komandą reikia paleisti ta pačia sistemos paskyra, kuria veikia „Novogent“, kitaip liks failų, kurių „Novogent“ negalės perskaityti. Konteineryje iškart po docker exec arba docker compose exec pridėkite --user hermes.",
+      "Šią komandą reikia paleisti ta pačia sistemos paskyra, kuria veikia „Helpovi“, kitaip liks failų, kurių „Helpovi“ negalės perskaityti. Konteineryje iškart po docker exec arba docker compose exec pridėkite --user hermes.",
     folderFailed: "Nepavyko nukopijuoti į atsarginių kopijų aplanką.",
     s3Failed: "Nepavyko įkelti į saugyklą.",
   },
@@ -595,32 +594,32 @@ export const installer: Translated = {
     opening: "Atveriama atsarginė kopija",
     opened: "Atverta kopija, sukurta {{date}}",
     wrongKey: "Šis atkūrimo raktas kopijos neatveria.",
-    notABackup: "Šis failas nėra „Novogent“ atsarginė kopija arba yra sugadintas.",
+    notABackup: "Šis failas nėra „Helpovi“ atsarginė kopija arba yra sugadintas.",
     otherVersion:
-      "Šią kopiją sukūrė kita „Novogent“ ar „Hermes“ versija, todėl niekas nepakeista. Atkurkite ją su ją sukūrusia versija, o tada atnaujinkite.",
+      "Šią kopiją sukūrė kita „Helpovi“ ar „Hermes“ versija, todėl niekas nepakeista. Atkurkite ją su ją sukūrusia versija, o tada atnaujinkite.",
     otherAccess:
-      "Šiame „Novogent“ jau yra paskyrų, ir jos skiriasi nuo esančių kopijoje, todėl niekas nepakeista. Atkurkite kopiją į naują, tuščią „Novogent“, kol ten niekas nesusikūrė paskyros.",
+      "Šiame „Helpovi“ jau yra paskyrų, ir jos skiriasi nuo esančių kopijoje, todėl niekas nepakeista. Atkurkite kopiją į naują, tuščią „Helpovi“, kol ten niekas nesusikūrė paskyros.",
     nextStart:
-      "Kopija patikrinta ir paruošta. „Novogent“ dabar sustoja ir įdiegs ją, kai jo konteineris vėl pasileis. Jei konteineris per minutę nepasileidžia pats, paleiskite jį. Jo žurnale parašyta, kada atkūrimas baigtas.",
+      "Kopija patikrinta ir paruošta. „Helpovi“ dabar sustoja ir įdiegs ją, kai jo konteineris vėl pasileis. Jei konteineris per minutę nepasileidžia pats, paleiskite jį. Jo žurnale parašyta, kada atkūrimas baigtas.",
     nextStartUndo: "Vėliau anuliuoti galite atkūrę {{file}} tuo pačiu atkūrimo raktu.",
     summaryTitle: "Kas yra kopijoje",
-    summary: "Sukurta {{date}}, „Novogent“ {{novogent}}, „Hermes“ {{hermes}}.",
+    summary: "Sukurta {{date}}, „Helpovi“ {{helpovi}}, „Hermes“ {{hermes}}.",
     summaryMemory: "Atminties duomenų bazė įtraukta.",
     summaryNoMemory: "Atminties duomenų bazės nėra.",
     undoPoint: "Pirma kuriama dabartinės būklės kopija, kad atkūrimą būtų galima anuliuoti",
     undoPointMade: "Dabartinės būklės kopija: {{file}}",
-    stopping: "Stabdomas „Novogent“ ir jo Botai",
+    stopping: "Stabdomas „Helpovi“ ir jo Botai",
     steps: {
       hermes: "Atkuriamas „Hermes“: visi Botai, jų pokalbiai, atmintis ir prisijungimai",
-      database: "Atkuriama „Novogent“ duomenų bazė ir slaptasis raktas",
+      database: "Atkuriama „Helpovi“ duomenų bazė ir slaptasis raktas",
       workspace: "Atkuriamas darbo aplankas",
       memory: "Atkuriama atminties duomenų bazė ir paleidžiama „Honcho“",
     },
     hermesNote: "„Hermes“ neįtraukė kai kurių failų:",
     hermesRefused: "„Hermes“ kopijos nepriėmė ir nieko neatkūrė. Šis diegimas nepakito.",
-    unchanged: "„Novogent“ vėl veikia kaip anksčiau.",
+    unchanged: "„Helpovi“ vėl veikia kaip anksčiau.",
     startYourself:
-      "Paleiskite „Novogent“ iš naujo: šis diegimas neturi paslaugos, kuri tai padarytų.",
+      "Paleiskite „Helpovi“ iš naujo: šis diegimas neturi paslaugos, kuri tai padarytų.",
     workspaceAside: "Čia buvęs darbo aplankas dabar yra {{folder}}.",
     memoryFailed:
       "Nepavyko atkurti atminties „Honcho“: {{problem}} Kol ji vėl neveiks, Botai nepasieks atminties.",
@@ -634,34 +633,34 @@ export const installer: Translated = {
     newerData:
       "Niekas nepakeista. Dabar veikianti versija pakeitė duomenų bazę, todėl ankstesnė versija jos atidaryti negali.",
     savedData:
-      "Duomenų bazė, kokia buvo prieš tą atnaujinimą, yra {{saved}}. Norėdami prie jos grįžti, paleiskite novogent stop, perkelkite {{file}} ir greta esančius failus su galūnėmis -wal, -shm ir -journal į kitą aplanką, nukopijuokite išsaugotą duomenų bazę į {{file}} ir vėl paleiskite novogent rollback. Tai, kas „Novogent“ įrašyta po atnaujinimo, tada bus prarasta.",
+      "Duomenų bazė, kokia buvo prieš tą atnaujinimą, yra {{saved}}. Norėdami prie jos grįžti, paleiskite helpovi stop, perkelkite {{file}} ir greta esančius failus su galūnėmis -wal, -shm ir -journal į kitą aplanką, nukopijuokite išsaugotą duomenų bazę į {{file}} ir vėl paleiskite helpovi rollback. Tai, kas „Helpovi“ įrašyta po atnaujinimo, tada bus prarasta.",
     none: "Ankstesnės versijos, prie kurios būtų galima grįžti, nėra.",
     done: "Grįžta prie {{folder}}.",
   },
   repair: {
-    title: "Taisomas „Novogent“ ryšys su „Hermes“",
+    title: "Taisomas „Helpovi“ ryšys su „Hermes“",
     noVersion:
-      "Čia nėra versijos, kurią būtų galima sutaisyti; įdiekite ją iš naujo komanda novogent onboard.",
+      "Čia nėra versijos, kurią būtų galima sutaisyti; įdiekite ją iš naujo komanda helpovi onboard.",
     noVersion_app:
-      "Čia nėra versijos, kurią būtų galima sutaisyti; meniu „Novogent šiame kompiuteryje“ pasirinkite „Paleisti diegimą iš naujo“.",
-    moved: "Dabar „Novogent“ paleidžia „Hermes“ iš {{to}} (anksčiau iš {{from}})",
+      "Čia nėra versijos, kurią būtų galima sutaisyti; meniu „Helpovi šiame kompiuteryje“ pasirinkite „Paleisti diegimą iš naujo“.",
+    moved: "Dabar „Helpovi“ paleidžia „Hermes“ iš {{to}} (anksčiau iš {{from}})",
     gateway: "Atnaujinama „Hermes“ šliuzo paslauga",
     gatewayStarted: "„Hermes“ šliuzo paslauga atnaujinta ir veikia",
     gatewayFailed: "„Hermes“ šliuzo paslauga nepasileido",
     noGatewayService:
-      "Šiame „Hermes“ aplanke šliuzo paslaugos nėra; šliuzą paleidžia „Novogent“ serveris",
-    done: "Sutaisyta: „Novogent“ pasiekia „Hermes“.",
+      "Šiame „Hermes“ aplanke šliuzo paslaugos nėra; šliuzą paleidžia „Helpovi“ serveris",
+    done: "Sutaisyta: „Helpovi“ pasiekia „Hermes“.",
     notDone:
-      "„Novogent“ vis dar nepasiekia „Hermes“; priežastis nurodyta aukščiau, „Hermes“ pranešime.",
+      "„Helpovi“ vis dar nepasiekia „Hermes“; priežastis nurodyta aukščiau, „Hermes“ pranešime.",
     stopped: "Taisymas sustabdytas.",
   },
   uninstall: {
     purgeQuestion:
-      "Ištrinti {{home}} su darbo erdvės duomenų baze, jos slaptuoju raktu ir „Novogent“ naudojamu „Hermes“ aplanku? Šio veiksmo nebus galima anuliuoti.",
+      "Ištrinti {{home}} su darbo erdvės duomenų baze, jos slaptuoju raktu ir „Helpovi“ naudojamu „Hermes“ aplanku? Šio veiksmo nebus galima anuliuoti.",
     keptData:
-      "Pašalinta. Darbo erdvės duomenys lieka aplanke {{home}}; novogent onboard juos vėl suras.",
+      "Pašalinta. Darbo erdvės duomenys lieka aplanke {{home}}; helpovi onboard juos vėl suras.",
     keptData_app:
-      "Pašalinta. Darbo erdvės duomenys lieka aplanke {{home}}; iš naujo šiame kompiuteryje įdiegtas „Novogent“ juos vėl suras.",
+      "Pašalinta. Darbo erdvės duomenys lieka aplanke {{home}}; iš naujo šiame kompiuteryje įdiegtas „Helpovi“ juos vėl suras.",
     purged: "Pašalinta kartu su visais duomenimis.",
   },
 };

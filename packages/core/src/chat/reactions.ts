@@ -1,4 +1,4 @@
-import type { AvatarExpression } from "@novogent/avatar";
+import type { AvatarExpression } from "@helpovi/avatar";
 
 import { fromCodepointToUnicode, fromHexcodeToCodepoint } from "emojibase";
 
@@ -55,7 +55,7 @@ export interface ReactionStorage {
   setItem(key: string, value: string): void;
 }
 
-const RECENT_KEY = "novogent:reaction-recent";
+const RECENT_KEY = "helpovi:reaction-recent";
 // The `bots.react` input's limit; the longest emoji sequence today is 15 UTF-16 units.
 const MAX_LENGTH = 16;
 const EMOJI = /\p{Emoji}/u;

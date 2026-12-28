@@ -1,4 +1,4 @@
-import { cn } from "@novogent/ui/lib/utils";
+import { cn } from "@helpovi/ui/lib/utils";
 
 /**
  * An on-off switch: a 51 by 31 px track under a finger and 34 by 20 px for a mouse, in the accent

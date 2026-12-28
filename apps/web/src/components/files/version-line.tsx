@@ -1,6 +1,6 @@
-import type { OpenVersion } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { OpenVersion } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 

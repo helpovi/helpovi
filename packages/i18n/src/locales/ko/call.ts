@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "이제 {{name}} 봇은 요청받았다며 전화하지 않아요. 설정에서 다시 허용할 수 있어요.",
     over: "이미 끝난 전화예요.",
-    failed: "Novogent에 전달되지 않았어요. 다시 시도해 주세요.",
+    failed: "Helpovi에 전달되지 않았어요. 다시 시도해 주세요.",
   },
   why: {
     question: "일을 계속하려면 답변이 필요해요.",

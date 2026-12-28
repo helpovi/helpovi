@@ -1,6 +1,6 @@
 # A note on an iPhone while the app is closed, through the relay and Apple's development service. It
-# leaves this Mac, so the runner takes it only with NOVOGENT_RELAY set (tooling/e2e/README.md).
-appId: com.novogent.bot
+# leaves this Mac, so the runner takes it only with HELPOVI_RELAY set (tooling/e2e/README.md).
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -8,7 +8,7 @@ appId: com.novogent.bot
     permissions:
       notifications: unset
 - runFlow: parts/pair.yaml
-- openLink: novogent://settings/notifications
+- openLink: helpovi://settings/notifications
 - tapOn:
     text: "Open|Aç"
     optional: true

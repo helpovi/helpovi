@@ -6,7 +6,7 @@ import { resolve, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { promisify } from "node:util";
 
-import { developmentHome } from "@novogent/scripts/src/dev-hermes.mjs";
+import { developmentHome } from "@helpovi/scripts/src/dev-hermes.mjs";
 
 import {
   botByProfile,
@@ -56,7 +56,7 @@ const test = base.extend<Record<never, never>, { stack: Stack }>({
     // oxlint-disable-next-line no-empty-pattern -- Playwright reads fixture dependencies from this pattern.
     async ({}, use) => {
       const run = runPaths();
-      const marker = join(devHermesHome, "novogent", "authority.json");
+      const marker = join(devHermesHome, "helpovi", "authority.json");
       if (devHermesVariant === "second" || lstatSync(marker, { throwIfNoEntry: false }))
         throw new Error("The primary smoke root must be free");
       const stack = await startStack({
@@ -320,7 +320,7 @@ test("namesakes share a goal, survive a lost connection and retire one installat
     const alerts = () =>
       service.received
         .map((item) => record(browser.open(item.body)))
-        .filter((note) => note.tag === "novogent-decision-" + decision);
+        .filter((note) => note.tag === "helpovi-decision-" + decision);
     await expect.poll(() => alerts().length, { timeout: 45_000 }).toBe(1);
     expect(alerts()[0]?.href).toBe("/company/decisions/" + decision);
     expect(record(await call("budget/usage", { days: 7 })).missing).toContain(remote);
@@ -449,7 +449,7 @@ test("namesakes share a goal, survive a lost connection and retire one installat
     await expect(desktop.page.locator("#pair-machine")).toBeVisible({ timeout: 60_000 });
     await expect(desktop.page.locator("#hermes-machines")).not.toContainText(label);
     await desktop.check();
-    const db = new DatabaseSync(resolve(stack.workspace, "../../novogent.db"), { readOnly: true });
+    const db = new DatabaseSync(resolve(stack.workspace, "../../helpovi.db"), { readOnly: true });
     try {
       const history = db
         .prepare("SELECT action FROM hermes_trust_event WHERE installation_id=? ORDER BY at")

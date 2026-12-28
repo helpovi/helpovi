@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import type { HermesHub } from "@novogent/hermes";
+import { user } from "@helpovi/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import type { HermesHub } from "@helpovi/hermes";
 
 import { listAudit, NotUndoable, undoChange } from "./audit";
 import { bindPrimary, botIdOf } from "./identity";
@@ -16,7 +16,7 @@ import {
   renderRoles,
   ReportingCycle,
 } from "./organization";
-import type { Actor } from "@novogent/db/audit";
+import type { Actor } from "@helpovi/db/audit";
 
 let store: TestDatabase;
 let hermes: () => Promise<HermesHub>;

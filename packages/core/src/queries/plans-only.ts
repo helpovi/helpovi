@@ -1,7 +1,7 @@
-import type { Service } from "@novogent/api/schemas/accounts";
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { PlanPrice } from "@novogent/api/schemas/plan-prices";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { Service } from "@helpovi/api/schemas/accounts";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { PlanPrice } from "@helpovi/api/schemas/plan-prices";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 

@@ -1,5 +1,5 @@
 # The first screen finds the workspace at the address a person types, and says so when it cannot.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true

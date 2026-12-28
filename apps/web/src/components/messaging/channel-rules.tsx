@@ -1,9 +1,9 @@
-import type { ChannelRules as Rules, StrangerRule } from "@novogent/api/schemas/messaging";
-import { useChannelRules } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { Segmented } from "@novogent/ui/components/segmented";
+import type { ChannelRules as Rules, StrangerRule } from "@helpovi/api/schemas/messaging";
+import { useChannelRules } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { Segmented } from "@helpovi/ui/components/segmented";
 import { useId, type ReactNode } from "react";
 
 const STRANGERS: readonly StrangerRule[] = ["pair", "decline", "ignore"];

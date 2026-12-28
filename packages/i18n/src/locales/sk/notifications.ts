@@ -155,24 +155,24 @@ export const notifications: Translated = {
     title: "Upozornenia",
     toggle: "Upozornenia",
     about:
-      "Novogent vám dá vedieť, keď Bot skončí, potrebuje vás alebo má novinky z rutiny, aj keď je Novogent zavretý.",
+      "Helpovi vám dá vedieť, keď Bot skončí, potrebuje vás alebo má novinky z rutiny, aj keď je Helpovi zavretý.",
     android:
       "Ak ich chcete dostávať ihneď, v nastaveniach Androidu zmeňte využitie batérie prehliadača na „Neobmedzené“.",
     blocked:
-      "Upozornenia od Novogentu sú zablokované. Povoľte ich v nastaveniach prehliadača pre túto stránku a potom ich tu zapnite.",
+      "Upozornenia od Helpovi sú zablokované. Povoľte ich v nastaveniach prehliadača pre túto stránku a potom ich tu zapnite.",
     insecure:
-      "Upozornenia vyžadujú zabezpečenú adresu. Ak ich chcete zapnúť, otvorte Novogent na jeho adrese https.",
+      "Upozornenia vyžadujú zabezpečenú adresu. Ak ich chcete zapnúť, otvorte Helpovi na jeho adrese https.",
     desktop:
       "Kým je aplikácia pre počítač spustená, zobrazuje upozornenia sama podľa toho, čo si tu vyberiete.",
-    unsupported: "Tento prehliadač nedokáže prijímať upozornenia od Novogentu.",
-    homeScreenPhone: "Ak ich chcete dostávať na tomto iPhone, pridajte si Novogent na plochu.",
-    homeScreenPad: "Ak ich chcete dostávať na tomto iPade, pridajte si Novogent na plochu.",
+    unsupported: "Tento prehliadač nedokáže prijímať upozornenia od Helpovi.",
+    homeScreenPhone: "Ak ich chcete dostávať na tomto iPhone, pridajte si Helpovi na plochu.",
+    homeScreenPad: "Ak ich chcete dostávať na tomto iPade, pridajte si Helpovi na plochu.",
     homeScreenSteps:
-      "Klepnite na „Zdieľať“ a potom na „Pridať na plochu“. Otvorte Novogent z plochy a zapnite upozornenia tu.",
+      "Klepnite na „Zdieľať“ a potom na „Pridať na plochu“. Otvorte Helpovi z plochy a zapnite upozornenia tu.",
     noPush:
       "Tento prehliadač sa nedokázal prihlásiť na odber upozornení. Ak ste v súkromnom okne, skúste bežné.",
     unreachable:
-      "Upozornenia sa nepodarilo zapnúť, lebo Novogent neodpovedá. Skontrolujte pripojenie a skúste to znova.",
+      "Upozornenia sa nepodarilo zapnúť, lebo Helpovi neodpovedá. Skontrolujte pripojenie a skúste to znova.",
     loadError: "Nastavenia upozornení sa nepodarilo načítať.",
     test: "Poslať skúšobné upozornenie",
     testNote: "Príde na toto zariadenie, aby ste videli, či upozornenia fungujú.",
@@ -231,9 +231,9 @@ export const notifications: Translated = {
       title: "Hovory",
       toggle: "Boty mi môžu volať",
       off: "Žiadny Bot vám tu nezavolá.",
-      on: "Zvoní tam, kde je Novogent otvorený, a nikdy počas tichých hodín.",
+      on: "Zvoní tam, kde je Helpovi otvorený, a nikdy počas tichých hodín.",
       onOwnQuiet:
-        "Zvoní tam, kde je Novogent otvorený. Počas tichých hodín iba pri niečom dôležitom.",
+        "Zvoní tam, kde je Helpovi otvorený. Počas tichých hodín iba pri niečom dôležitom.",
       asked: "Keď o hovor požiadam",
       askedNote: "Napríklad „zavolaj mi, keď to bude hotové“.",
       notAskedBots: "Boty, ktoré už na požiadanie nevolajú",

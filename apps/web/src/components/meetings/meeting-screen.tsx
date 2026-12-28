@@ -1,8 +1,8 @@
-import type { MeetingNotes } from "@novogent/api/schemas/meetings";
-import { dateFormat } from "@novogent/core";
-import { useMeeting, useMeetingWords, useWhen } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { MeetingNotes } from "@helpovi/api/schemas/meetings";
+import { dateFormat } from "@helpovi/core";
+import { useMeeting, useMeetingWords, useWhen } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useNavigate } from "@tanstack/react-router";
 import { CircleAlert } from "lucide-react";
 import { useId, type ReactNode } from "react";

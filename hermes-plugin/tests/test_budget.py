@@ -10,7 +10,7 @@ PLUGIN_DIR = Path(__file__).resolve().parent.parent
 
 
 def load_budget():
-    spec = importlib.util.spec_from_file_location("novogent_plugin_budget", PLUGIN_DIR / "budget.py")
+    spec = importlib.util.spec_from_file_location("helpovi_plugin_budget", PLUGIN_DIR / "budget.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -25,8 +25,8 @@ class GateTest(unittest.TestCase):
         budget._home = lambda: self.home
 
     def write(self, body):
-        (self.home / "novogent").mkdir(exist_ok=True)
-        (self.home / "novogent" / budget.STOP_FILE).write_text(body, encoding="utf-8")
+        (self.home / "helpovi").mkdir(exist_ok=True)
+        (self.home / "helpovi" / budget.STOP_FILE).write_text(body, encoding="utf-8")
 
     def test_a_bot_without_the_stop_file_runs(self):
         self.assertIsNone(budget.gate(session_id="s1", user_message="hi"))

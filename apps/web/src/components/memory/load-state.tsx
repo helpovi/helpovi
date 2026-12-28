@@ -1,9 +1,9 @@
-import type { Failure } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import type { Failure } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 
 import { LoadError } from "@/components/states";
 
-export { type Failure, failureOf } from "@novogent/core";
+export { type Failure, failureOf } from "@helpovi/core";
 
 /** What went wrong and the one thing to do about it, in the Bot's face. */
 export function LoadProblem({

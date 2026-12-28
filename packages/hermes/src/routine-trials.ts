@@ -15,7 +15,7 @@ import {
 } from "./routines";
 import { refusalOf } from "./turn-failure";
 
-// A trial of a routine is one run of a copy of its job, by whose name Novogent's plugin holds every
+// A trial of a routine is one run of a copy of its job, by whose name Helpovi's plugin holds every
 // message and every change (hermes-plugin/trial.py). Hermes keeps the run's whole transcript, so
 // what was held is read from there and stored nowhere else.
 

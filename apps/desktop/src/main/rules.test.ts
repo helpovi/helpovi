@@ -20,16 +20,16 @@ import {
   signInNavigation,
   windowOpen,
 } from "./navigation.ts";
-import { isAllowedOrigin, isLocalHost, parseServerAddress } from "@novogent/core/server-address";
+import { isAllowedOrigin, isLocalHost, parseServerAddress } from "@helpovi/core/server-address";
 
-const SERVER = "https://novogent.example.com";
+const SERVER = "https://helpovi.example.com";
 const BOT = "b~0123456789abcdef0123456789abcdef";
 const origins = { server: SERVER, setup: SETUP_ORIGIN };
 
 test("an address becomes the origins to try: https first, http only on the person's own network", () => {
-  assert.deepEqual(parseServerAddress(`  novogent.example.com/bots/${BOT}?x=1 `), {
+  assert.deepEqual(parseServerAddress(`  helpovi.example.com/bots/${BOT}?x=1 `), {
     ok: true,
-    candidates: ["https://novogent.example.com"],
+    candidates: ["https://helpovi.example.com"],
   });
   assert.deepEqual(parseServerAddress("192.168.1.5:5732"), {
     ok: true,
@@ -39,17 +39,17 @@ test("an address becomes the origins to try: https first, http only on the perso
     ok: true,
     candidates: ["http://localhost:5732"],
   });
-  assert.deepEqual(parseServerAddress("novogent-server"), {
+  assert.deepEqual(parseServerAddress("helpovi-server"), {
     ok: true,
-    candidates: ["https://novogent-server", "http://novogent-server"],
+    candidates: ["https://helpovi-server", "http://helpovi-server"],
   });
   assert.deepEqual(parseServerAddress(""), { ok: false, problem: "empty" });
   assert.deepEqual(parseServerAddress("not an address"), { ok: false, problem: "invalid" });
-  assert.deepEqual(parseServerAddress("ftp://novogent.example.com"), {
+  assert.deepEqual(parseServerAddress("ftp://helpovi.example.com"), {
     ok: false,
     problem: "invalid",
   });
-  assert.deepEqual(parseServerAddress("https://user:secret@novogent.example.com"), {
+  assert.deepEqual(parseServerAddress("https://user:secret@helpovi.example.com"), {
     ok: false,
     problem: "invalid",
   });
@@ -61,33 +61,33 @@ test("plain http is for loopback, private ranges, Tailscale and local names only
     assert.equal(isLocalHost(host), true, host);
   for (const host of ["[::1]", "[fd12::1]", "box.local", "box.tail1234.ts.net", "nas"])
     assert.equal(isLocalHost(host), true, host);
-  for (const host of ["8.8.8.8", "172.32.0.1", "novogent.example.com", "[2001:db8::1]"])
+  for (const host of ["8.8.8.8", "172.32.0.1", "helpovi.example.com", "[2001:db8::1]"])
     assert.equal(isLocalHost(host), false, host);
-  assert.equal(isAllowedOrigin("http://novogent.example.com"), false);
-  assert.equal(isAllowedOrigin("https://novogent.example.com/"), false, "an origin has no path");
+  assert.equal(isAllowedOrigin("http://helpovi.example.com"), false);
+  assert.equal(isAllowedOrigin("https://helpovi.example.com/"), false, "an origin has no path");
 });
 
-test("the main window keeps to the company's Novogent and the address page", () => {
+test("the main window keeps to the company's Helpovi and the address page", () => {
   assert.equal(mainNavigation(`${SERVER}/bots/${BOT}`, origins), "allow");
   assert.equal(mainNavigation(SETUP_URL, origins), "allow");
   assert.equal(mainNavigation("https://example.com/", origins), "external");
   assert.equal(mainNavigation("mailto:ada@example.com", origins), "external");
   assert.equal(mainNavigation("file:///etc/passwd", origins), "block");
-  assert.equal(mainNavigation("https://novogent.example.com.evil.test/", origins), "external");
+  assert.equal(mainNavigation("https://helpovi.example.com.evil.test/", origins), "external");
   assert.equal(mainNavigation(`${SERVER}/`, { server: null, setup: SETUP_ORIGIN }), "external");
   assert.equal(
-    mainNavigation("blob:https://novogent.example.com/1", origins),
+    mainNavigation("blob:https://helpovi.example.com/1", origins),
     "block",
     "a picture's object URL never replaces the app",
   );
   assert.equal(originOf(SETUP_URL), SETUP_ORIGIN, "the shell's scheme has a real origin");
-  assert.equal(originOf("novogent-other://setup/index.html"), null);
+  assert.equal(originOf("helpovi-other://setup/index.html"), null);
 });
 
-test("frames show the company's Novogent or documents the page draws, never another site", () => {
+test("frames show the company's Helpovi or documents the page draws, never another site", () => {
   assert.equal(frameNavigation(`${SERVER}/preview`, origins), true);
   assert.equal(frameNavigation("about:blank", origins), true);
-  assert.equal(frameNavigation("blob:https://novogent.example.com/1", origins), true);
+  assert.equal(frameNavigation("blob:https://helpovi.example.com/1", origins), true);
   assert.equal(frameNavigation("https://example.com/", origins), false);
 });
 
@@ -114,7 +114,7 @@ test("a new window is a sign-in only when the company's page itself opens it emp
   assert.equal(windowOpen("", "page", origins), "sign-in");
   assert.equal(windowOpen(`${SERVER}/settings`, "page", origins), "in-app");
   assert.equal(windowOpen("https://example.com/", "page", origins), "external");
-  assert.equal(windowOpen("blob:https://novogent.example.com/1", "page", origins), "block");
+  assert.equal(windowOpen("blob:https://helpovi.example.com/1", "page", origins), "block");
   assert.equal(windowOpen("data:text/html,<p>hi</p>", "page", origins), "block");
   assert.equal(windowOpen("javascript:alert(1)", "page", origins), "block");
   assert.equal(windowOpen("file:///etc/passwd", "page", origins), "block");
@@ -156,8 +156,8 @@ test("a link never leads to an approval, to a way on to one, or to a bare server
     "app-frame/abc/index.html",
     "files/raw?path=page.html",
   ])
-    assert.equal(parseDeepLink(`novogent:///${path}`), null, path);
-  assert.deepEqual(parseDeepLink("novogent://company/decisions"), {
+    assert.equal(parseDeepLink(`helpovi:///${path}`), null, path);
+  assert.deepEqual(parseDeepLink("helpovi://company/decisions"), {
     kind: "open",
     path: "/company/decisions",
   });
@@ -165,15 +165,15 @@ test("a link never leads to an approval, to a way on to one, or to a bare server
   assert.equal(appPath("/device"), "/device", "the shell itself opens it in the browser");
 });
 
-test("novogent:// links open paths of the web app or fill the address page", () => {
+test("helpovi:// links open paths of the web app or fill the address page", () => {
   const chat = `/bots/${BOT}`;
-  assert.deepEqual(parseDeepLink(`novogent:/${chat}`), { kind: "open", path: chat });
-  assert.deepEqual(parseDeepLink(`novogent://${chat}?text=Hi`), {
+  assert.deepEqual(parseDeepLink(`helpovi:/${chat}`), { kind: "open", path: chat });
+  assert.deepEqual(parseDeepLink(`helpovi://${chat}?text=Hi`), {
     kind: "open",
     path: `${chat}?text=Hi`,
   });
-  assert.equal(parseDeepLink("novogent://bots/ada"), null);
-  assert.equal(parseDeepLink("novogent:///bots/ada/memory"), null);
+  assert.equal(parseDeepLink("helpovi://bots/ada"), null);
+  assert.equal(parseDeepLink("helpovi:///bots/ada/memory"), null);
   assert.equal(appPath(`${chat}?with=ada`), null);
   assert.equal(appPath("/board?bot=ada"), null);
   assert.equal(appPath(`/board?bot=${BOT}`), `/board?bot=${BOT}`);
@@ -184,26 +184,23 @@ test("novogent:// links open paths of the web app or fill the address page", () 
   assert.equal(appPath("/company/memory/team/person:u1"), "/company/memory/team/person:u1");
   assert.equal(appPath("/bots/new"), "/bots/new");
   assert.equal(appPath("/bots/from-link"), "/bots/from-link");
-  assert.deepEqual(parseDeepLink("novogent://login?invite=abc"), {
+  assert.deepEqual(parseDeepLink("helpovi://login?invite=abc"), {
     kind: "open",
     path: "/login?invite=abc",
   });
-  assert.deepEqual(parseDeepLink("novogent://"), { kind: "open", path: "/" });
-  assert.deepEqual(parseDeepLink("novogent://connect?server=novogent.example.com"), {
+  assert.deepEqual(parseDeepLink("helpovi://"), { kind: "open", path: "/" });
+  assert.deepEqual(parseDeepLink("helpovi://connect?server=helpovi.example.com"), {
     kind: "connect",
-    address: "novogent.example.com",
+    address: "helpovi.example.com",
   });
-  assert.equal(parseDeepLink("novogent://connect"), null);
-  assert.equal(parseDeepLink("novogent:////evil.example.com"), null);
+  assert.equal(parseDeepLink("helpovi://connect"), null);
+  assert.equal(parseDeepLink("helpovi:////evil.example.com"), null);
   assert.equal(parseDeepLink(`${SERVER}${chat}`), null);
   assert.equal(appPath("/bots/../settings"), "/settings");
   assert.equal(appPath("/bots/..//other.invalid"), null);
   assert.equal(appPath("//evil.example.com"), null);
   assert.equal(appPath("/\\evil.example.com"), null);
-  assert.equal(
-    linkInArguments(["/opt/novogent", "--flag", `novogent:/${chat}`]),
-    `novogent:/${chat}`,
-  );
+  assert.equal(linkInArguments(["/opt/helpovi", "--flag", `helpovi:/${chat}`]), `helpovi:/${chat}`);
   assert.equal(botChatPath(BOT), chat);
   assert.throws(() => botChatPath("ada"));
 });
@@ -212,7 +209,7 @@ test("a topic link selects one saved company by origin, including its port", () 
   const first = { id: "first", server: "http://localhost:5731" };
   const second = { id: "second", server: "http://localhost:5732" };
   const companies = [first, second];
-  const chat = `novogent://bots/${BOT}`;
+  const chat = `helpovi://bots/${BOT}`;
   const raw = `${chat}?server=http%3A%2F%2Flocalhost%3A5732&topic=topic%3A7&text=hello`;
   const link = parseDeepLink(raw);
   assert.ok(link?.kind === "open");

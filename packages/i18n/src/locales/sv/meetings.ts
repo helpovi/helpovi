@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} kan inte gå med i samtal här",
-    body: "Datorn, eller versionen av Google Meet-tillägget på den, fungerar inte för det här. En uppdatering av Novogent kan lösa det.",
+    body: "Datorn, eller versionen av Google Meet-tillägget på den, fungerar inte för det här. En uppdatering av Helpovi kan lösa det.",
   },
   away: "Datorn som {{name}} använder svarar inte just nu, så {{name}} kan inte gå med i ett samtal.",
   noRight:

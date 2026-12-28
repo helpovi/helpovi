@@ -158,7 +158,7 @@ export const memory: Translated = {
       undated: "{{who}} uklanja poslednji dan",
       forgot: "{{who}} zaboravlja",
       undid: "{{who}} opoziva promenu",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Opozvano",
     },
   },
@@ -204,13 +204,13 @@ export const memory: Translated = {
     offSteps:
       "Prvo izaberite modele za memoriju, a zatim je podesite na ovom računaru ili koristite server Honcho koji već imate.",
     ownHoncho: "Koristi svoj server Honcho",
-    offNotAdmin: "Memorija je isključena. Ovde može da je uključi osoba koja je podesila Novogent.",
+    offNotAdmin: "Memorija je isključena. Ovde može da je uključi osoba koja je podesila Helpovi.",
     connect: "Uključi",
     address: "Adresa servera Honcho",
     addressHint: "Adresa na kojoj se vaš server javlja, na primer https://honcho.example.com.",
     companyWorkspace: "Zajednički radni prostor (Honcho)",
     companyWorkspaceHint:
-      "Radni prostor na serveru Honcho koji dele svi računari povezani sa ovim Novogent serverom.",
+      "Radni prostor na serveru Honcho koji dele svi računari povezani sa ovim Helpovi serverom.",
     companyKey: "Ključ zajedničkog radnog prostora",
     privateWorkspace: "Radni prostor ovog računara",
     privateWorkspaceHint:
@@ -229,7 +229,7 @@ export const memory: Translated = {
       "Ti radni prostori ne mogu da se koriste zajedno. Svaka oblast memorije mora da ima svoj.",
     notReachable: "Na toj adresi se ne javlja nijedan server Honcho.",
     ownAddress:
-      "To je adresa Novogenta, koju Honcho dobija od vas. Unesite adresu na kojoj se javlja sam Honcho.",
+      "To je adresa Helpovija, koju Honcho dobija od vas. Unesite adresu na kojoj se javlja sam Honcho.",
     failed: "Memorija nije uključena. Pokušajte ponovo.",
     linked: {
       title: "Drugi računari",
@@ -330,7 +330,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Memorija na ovom računaru",
-    body: "Novogent instalira Honcho u Docker-u na računaru na kom radi, povezuje ga i uključuje memoriju. Ništa od toga nije dostupno spolja.",
+    body: "Helpovi instalira Honcho u Docker-u na računaru na kom radi, povezuje ga i uključuje memoriju. Ništa od toga nije dostupno spolja.",
     action: "Podesi memoriju",
     again: "Pokušaj ponovo",
     needsModels: "Prvo iznad izaberite model za razmišljanje i model za pretragu memorije.",
@@ -346,28 +346,28 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Ovaj Novogent radi bez instalacionog foldera, pa ne može sam da podesi Honcho. Ispod povežite svoj server Honcho.",
+        "Ovaj Helpovi radi bez instalacionog foldera, pa ne može sam da podesi Honcho. Ispod povežite svoj server Honcho.",
       unsupported:
-        "Novogent sam podešava Honcho na Linux-u i macOS-u. Na ovom računaru ispod povežite svoj server Honcho.",
+        "Helpovi sam podešava Honcho na Linux-u i macOS-u. Na ovom računaru ispod povežite svoj server Honcho.",
       noDocker:
         "Memorija koristi Honcho u Docker-u, a na ovom računaru nema Docker-a sa dodatkom Compose. Zatražite od glavnog Bota da podesi memoriju ili sami instalirajte Docker i proverite ponovo.",
       dockerStopped: "Docker je instaliran, ali ne radi. Pokrenite ga i proverite ponovo.",
       dockerDenied:
-        "Docker odbija korisnički nalog pod kojim Novogent radi. Dodajte taj nalog u grupu docker, restartujte Novogent i proverite ponovo.",
+        "Docker odbija korisnički nalog pod kojim Helpovi radi. Dodajte taj nalog u grupu docker, restartujte Helpovi i proverite ponovo.",
     },
     problems: {
-      notInstalled: "Ovaj Novogent radi bez instalacionog foldera.",
-      unsupported: "Novogent sam podešava Honcho samo na Linux-u i macOS-u.",
+      notInstalled: "Ovaj Helpovi radi bez instalacionog foldera.",
+      unsupported: "Helpovi sam podešava Honcho samo na Linux-u i macOS-u.",
       noDocker: "Na ovom računaru nema Docker-a sa dodatkom Compose.",
       dockerStopped: "Docker ne radi. Pokrenite ga i pokušajte ponovo.",
-      dockerDenied: "Docker odbija korisnički nalog pod kojim Novogent radi.",
+      dockerDenied: "Docker odbija korisnički nalog pod kojim Helpovi radi.",
       memoryOn: "Memorija je već uključena.",
       noModels: "Prvo izaberite model za razmišljanje i model za pretragu memorije.",
       portsBusy:
         "Portove koji su potrebni serveru Honcho na ovom računaru već koristi drugi program. Oslobodite ih i pokušajte ponovo.",
       download: "Honcho nije preuzet. Proverite vezu sa internetom i pokušajte ponovo.",
       start:
-        "Honcho se nije pokrenuo. Pokušajte ponovo, a razlog potražite u evidenciji Novogenta.",
+        "Honcho se nije pokrenuo. Pokušajte ponovo, a razlog potražite u evidenciji Helpovija.",
       timeout: "Honcho se nije javio na vreme. Pokušajte ponovo.",
       connect: "Honcho radi, ali memorija nije uključena. Pokušajte ponovo.",
       failed: "Podešavanje je prekinuto. Pokušajte ponovo.",
@@ -399,7 +399,7 @@ export const memory: Translated = {
     perMillion: "{{price}} za milion tokena",
     reads: "čita do {{tokens}} tokena",
     sizeNote:
-      "Memorija pretražuje vektorima dužine {{dimensions}}. Novogent prvo isproba model koji izaberete i zadrži ga samo ako odgovara vektorom te dužine.",
+      "Memorija pretražuje vektorima dužine {{dimensions}}. Helpovi prvo isproba model koji izaberete i zadrži ga samo ako odgovara vektorom te dužine.",
     typeOne: "Koristi model koji nije na listi",
     embeddingNote:
       "Birajte jednom za stalno: ono što je memorija već sačuvala indeksirano je prethodnim modelom i novi ga teže pronalazi.",

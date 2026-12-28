@@ -95,10 +95,10 @@ const render = (result: CommandResult, format: Format, errorOnMiss: boolean): To
 
 export const createServer = (provider: IndexProvider): McpServer => {
   const server = new McpServer(
-    { name: "novogent-ctx", version: "0.1.0" },
+    { name: "helpovi-ctx", version: "0.1.0" },
     {
       instructions:
-        "Live knowledge index of the Novogent repository, derived from the checkout on every call. Prefer these tools over grepping: they return the current units, exports, consumers, callers, tables, oRPC procedures and recorded traps for an owner. Call the relevant tool before editing the thing it describes.",
+        "Live knowledge index of the Helpovi repository, derived from the checkout on every call. Prefer these tools over grepping: they return the current units, exports, consumers, callers, tables, oRPC procedures and recorded traps for an owner. Call the relevant tool before editing the thing it describes.",
     },
   );
 
@@ -146,7 +146,7 @@ export const createServer = (provider: IndexProvider): McpServer => {
     {
       title: "Workspace unit",
       description:
-        "Before changing a workspace app, package or tooling unit, call this for its dependencies, dependents, entry points, tsconfig paths, scripts, tables and oRPC procedures. Takes a package name (@novogent/hermes), a short name (hermes) or a directory (apps/web).",
+        "Before changing a workspace app, package or tooling unit, call this for its dependencies, dependents, entry points, tsconfig paths, scripts, tables and oRPC procedures. Takes a package name (@helpovi/hermes), a short name (hermes) or a directory (apps/web).",
       inputSchema: {
         id: z.string().describe("Package name, short name or directory"),
         ...formatInput,
@@ -343,7 +343,7 @@ export const createServer = (provider: IndexProvider): McpServer => {
     {
       title: "Index summary",
       description:
-        "Call this to confirm the knowledge index is live and see its coverage: units, files, tables, procedures, patterns, decisions, references of the Novogent skill and memory entries.",
+        "Call this to confirm the knowledge index is live and see its coverage: units, files, tables, procedures, patterns, decisions, references of the Helpovi skill and memory entries.",
       inputSchema: { ...formatInput },
     },
     (args) => run("ctx_stats", args.format, statsCommand, false),
@@ -372,9 +372,7 @@ export const createServer = (provider: IndexProvider): McpServer => {
       inputSchema: {
         id: z.string().describe("Slug used as the entry filename"),
         type: z.enum(MEMORY_TYPES).describe("Entry type"),
-        scope: z
-          .array(z.string())
-          .describe("Paths, globs or @novogent/* packages the fact governs"),
+        scope: z.array(z.string()).describe("Paths, globs or @helpovi/* packages the fact governs"),
         title: z.string().describe("One-line title"),
         fact: z.string().describe("What is true"),
         why: z.string().describe("Why it is true, or what it cost to learn"),

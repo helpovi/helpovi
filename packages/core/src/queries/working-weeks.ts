@@ -1,6 +1,6 @@
-import type { WorkingWeek } from "@novogent/api/schemas/working-weeks";
-import { WORKING_WEEKS } from "@novogent/api/schemas/working-weeks";
-import { useTranslation } from "@novogent/i18n";
+import type { WorkingWeek } from "@helpovi/api/schemas/working-weeks";
+import { WORKING_WEEKS } from "@helpovi/api/schemas/working-weeks";
+import { useTranslation } from "@helpovi/i18n";
 import { useQuery } from "@tanstack/react-query";
 
 import { dateFormat } from "../index.ts";

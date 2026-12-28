@@ -35,8 +35,8 @@ export interface TextOptions {
 }
 
 /**
- * How a flow talks to the person: the `novogent` command in a terminal, or the desktop app's
- * installer page. An attended run asks; an unattended one (`novogent --yes`) takes each question's
+ * How a flow talks to the person: the `helpovi` command in a terminal, or the desktop app's
+ * installer page. An attended run asks; an unattended one (`helpovi --yes`) takes each question's
  * default and says what it chose.
  */
 export interface Ui {

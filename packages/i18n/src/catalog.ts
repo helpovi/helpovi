@@ -196,7 +196,7 @@ export const numbersInText: FormatterModule = {
   format: inText,
 };
 
-/** What every i18next instance of Novogent starts from, beside `numbersInText`. */
+/** What every i18next instance of Helpovi starts from, beside `numbersInText`. */
 export async function initOptions(language: Language) {
   const words = await loadWords(language);
   const resources: Resource = Object.fromEntries(

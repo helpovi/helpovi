@@ -1,8 +1,8 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { useHelpersNote } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot, type BotFaceState } from "@novogent/tokens";
-import { Button } from "@novogent/ui/components/button";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { useHelpersNote } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot, type BotFaceState } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui/components/button";
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { BotFace } from "@/components/bot-face";

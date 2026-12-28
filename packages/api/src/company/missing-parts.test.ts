@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import type { ChatEvent, HistoryItem } from "../schemas/chat";
 import { attachMissingParts, MissingPartsDesk, type MissingPartsSources } from "./missing-parts";

@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Vaatii Google-kalenterin",
     signInMail: "Gmail-tili vaatii uuden kirjautumisen",
     signInCalendar: "Google-kalenteri vaatii uuden kirjautumisen",
-    askOwner: "Pyydä tämän Novogentin omistajaa yhdistämään se.",
+    askOwner: "Pyydä tämän Helpovin omistajaa yhdistämään se.",
     unread: "Tilejä ei voitu tarkistaa",
     done: "Jo käytössä: {{bots}}",
   },
@@ -95,7 +95,7 @@ export const readyJobs: Translated = {
       "Haluatko, että tämä Botti käy silloin tällöin läpi yhdistetyt tilisi ja kertoo, mikä odottaa sinua?",
     does: "Se lukee yhdistetyn sähköpostin ja kalenterin ja nostaa kerralla enintään yhden kortin, vain sinulle.",
     never:
-      "Novogent estää tarkastelussa kaiken muun: se ei lähetä eikä muuta mitään eikä avaa yhtään sivustoa. Se voi jättää postilaatikkoosi luonnoksen.",
+      "Helpovi estää tarkastelussa kaiken muun: se ei lähetä eikä muuta mitään eikä avaa yhtään sivustoa. Se voi jättää postilaatikkoosi luonnoksen.",
     cost: "Jokainen tarkastelu kuluttaa hieman tekoälytiliäsi, joka päivä.",
     often: "Kuinka usein päivässä?",
     times_one: "Kerran",
@@ -141,11 +141,11 @@ export const readyJobs: Translated = {
     learn: {
       title: "Opi lähettämistäsi sähköposteista",
       text_one:
-        "Novogent lukee {{count}} keskustelun, johon vastasit, pysähtyy ja näyttää, mitä oppi. Säilytät, muutat tai poistat kunkin kohdan. Yksikään Botti ei käytä mitään, mitä et ole säilyttänyt.",
+        "Helpovi lukee {{count}} keskustelun, johon vastasit, pysähtyy ja näyttää, mitä oppi. Säilytät, muutat tai poistat kunkin kohdan. Yksikään Botti ei käytä mitään, mitä et ole säilyttänyt.",
       text_other:
-        "Novogent lukee {{count}} keskustelua, joihin vastasit, pysähtyy ja näyttää, mitä oppi. Säilytät, muutat tai poistat kunkin kohdan. Yksikään Botti ei käytä mitään, mitä et ole säilyttänyt.",
+        "Helpovi lukee {{count}} keskustelua, joihin vastasit, pysähtyy ja näyttää, mitä oppi. Säilytät, muutat tai poistat kunkin kohdan. Yksikään Botti ei käytä mitään, mitä et ole säilyttänyt.",
       privacy:
-        "Nämä sähköpostit lukee tekoälypalvelu, jota Botti {{bot}} käyttää. Novogent piilottaa ensin osoitteet, pitkät numerot ja tunnistamansa nimet eikä säilytä yhtään sähköpostia.",
+        "Nämä sähköpostit lukee tekoälypalvelu, jota Botti {{bot}} käyttää. Helpovi piilottaa ensin osoitteet, pitkät numerot ja tunnistamansa nimet eikä säilytä yhtään sähköpostia.",
       mailbox: "Postilaatikko",
       by: "Mitkä keskustelut?",
       byLabel: "Tunniste",
@@ -167,7 +167,7 @@ export const readyJobs: Translated = {
       ask: "Yhdelläkään Botillasi ei ole vielä postilaatikkoa. Pyydä työtilan omistajaa yhdistämään sellainen.",
       open: "Avaa yhteydet",
       notOwn:
-        "Novogent ei voi tietää, että {{mailbox}} on sinun, ja vain postilaatikkoon kirjautunut saa antaa sen luettavaksi. Jos se on sinun, poista se Yhteydet-sivulta ja kirjaudu itse uudelleen.",
+        "Helpovi ei voi tietää, että {{mailbox}} on sinun, ja vain postilaatikkoon kirjautunut saa antaa sen luettavaksi. Jos se on sinun, poista se Yhteydet-sivulta ja kirjaudu itse uudelleen.",
       notOwnAsk:
         "Bottiesi käyttämään postilaatikkoon on kirjautunut joku muu, ja vain hän saa antaa sen luettavaksi. Postilaatikot yhdistävät tämän työtilan omistajat.",
       nameless:
@@ -210,7 +210,7 @@ export const readyJobs: Translated = {
     forgotten: "Kaikki sähköposteistasi opittu on poistettu.",
     offer: {
       title: "Opitaanko, miten vastaat?",
-      text: "Novogent voi lukea 30 keskustelua, joihin vastasit, jotta luonnokset kuulostaisivat sinulta. Sinä valitset, mitkä, ja tarkistat, mitä se oppi. Sähköpostit lukee Botin tekoälypalvelu.",
+      text: "Helpovi voi lukea 30 keskustelua, joihin vastasit, jotta luonnokset kuulostaisivat sinulta. Sinä valitset, mitkä, ja tarkistat, mitä se oppi. Sähköpostit lukee Botin tekoälypalvelu.",
       open: "Katso, miten se toimii",
       notNow: "Ei nyt",
     },
@@ -218,9 +218,9 @@ export const readyJobs: Translated = {
       signIn:
         "Kirjautuminen tähän postilaatikkoon on päättynyt. Kirjaudu uudelleen Botin Yhteydet-sivulla.",
       unreadable:
-        "Sähköpostipalvelu ei antanut vastausta, jonka Novogent voisi lukea. Yritä uudelleen.",
+        "Sähköpostipalvelu ei antanut vastausta, jonka Helpovi voisi lukea. Yritä uudelleen.",
       account:
-        "Vastaaja oli toinen postilaatikko kuin valitsemasi, joten Novogent keskeytti eikä säilyttänyt mitään.",
+        "Vastaaja oli toinen postilaatikko kuin valitsemasi, joten Helpovi keskeytti eikä säilyttänyt mitään.",
       signedOut:
         "Tämän Botin tekoälytilille ei ole kirjauduttu. Kirjaudu uudelleen kohdassa Asetukset > Mallit.",
       model: "Botin tekoälypalvelu ei antanut käyttökelpoista vastausta. Yritä uudelleen.",

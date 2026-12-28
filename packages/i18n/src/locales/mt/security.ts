@@ -42,7 +42,7 @@ export const security: Translated = {
   authenticator: {
     title: "Authenticator app",
     footer:
-      "Wara l-password tiegħek, Novogent jitlob il-kodiċi li turi app fuq il-mowbajl tiegħek. Passkey ma jkollhiex bżonn kodiċi.",
+      "Wara l-password tiegħek, Helpovi jitlob il-kodiċi li turi app fuq il-mowbajl tiegħek. Passkey ma jkollhiex bżonn kodiċi.",
     on: "Mixgħula",
     off: "Mitfija",
     needsPassword: "L-ewwel iffissa password. Passkey ma jkollhiex bżonn kodiċi.",
@@ -61,11 +61,11 @@ export const security: Translated = {
     download: "Niżżel",
     share: "Issejvja jew ixxerja",
     saved: "Issejvjajthom",
-    fileName: "novogent-kodicijiet-riserva",
-    appTitle: "Żid Novogent fl-app tiegħek",
+    fileName: "helpovi-kodicijiet-riserva",
+    appTitle: "Żid Helpovi fl-app tiegħek",
     appBody: "Skennja dan bl-authenticator app, imbagħad daħħal is-sitt numri li turi.",
     appHere:
-      "Żid Novogent fl-authenticator app fuq dan il-mowbajl, imbagħad daħħal is-sitt numri li turi.",
+      "Żid Helpovi fl-authenticator app fuq dan il-mowbajl, imbagħad daħħal is-sitt numri li turi.",
     openApp: "Iftaħ fl-app",
     noApp: "L-ebda app fuq dan il-mowbajl ma tieħu ċ-ċavetta. Ikkopjaha u żidha bl-idejn.",
     key: "Jew ikteb din iċ-ċavetta",
@@ -82,16 +82,16 @@ export const security: Translated = {
     scan: "Skennja dan il-kodiċi bil-mowbajl. Jaħdem darba, għal ħames minuti, u jdaħħal il-mowbajl fil-kont tiegħek, għalhekk turih lil ħadd iktar.",
     done: "Dħalt fuq il-mowbajl.",
     unreachable:
-      "Mowbajl għad ma jistax jaqbad ma’ dan Novogent, għax jirrispondi biss fuq il-kompjuter tiegħu. Is-sid jista’ jbiddel dan f’Settings > Aċċess mill-bogħod.",
+      "Mowbajl għad ma jistax jaqbad ma’ dan Helpovi, għax jirrispondi biss fuq il-kompjuter tiegħu. Is-sid jista’ jbiddel dan f’Settings > Aċċess mill-bogħod.",
     failed: "Il-kodiċi ma nħoloqx. Ara l-konnessjoni u erġa’ pprova.",
   },
   devices: {
-    phoneApp: "App tal-mowbajl ta’ Novogent",
+    phoneApp: "App tal-mowbajl ta’ Helpovi",
     title: "Apparati",
     footer: "Meta toħroġ minn apparat, id-dħul jintemm fuqu. Tista’ terġa’ tidħol minnu.",
     thisDevice: "Dan l-apparat",
     lastActive: "L-aħħar użu: {{time}}",
-    desktop: "App tad-desktop ta’ Novogent",
+    desktop: "App tad-desktop ta’ Helpovi",
     unknown: "Apparat mhux magħruf",
     signOut: "Oħroġ",
     signOutOthers: "Oħroġ mill-apparati l-oħra kollha",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { templates } from "@novogent/hermes";
+import { templates } from "@helpovi/hermes";
 
 import { holdsKey } from "./keys";
 import { findPrivate, withoutPrivate } from "./private-details";

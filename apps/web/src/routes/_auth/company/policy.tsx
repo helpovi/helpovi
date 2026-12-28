@@ -1,6 +1,6 @@
-import { POLICY_MAX_CHARS, type PolicyView } from "@novogent/api/schemas/company";
-import { workPlaceValueSchema } from "@novogent/api/schemas/work-place";
-import { addTopic, isBuiltInTopic, removeTopic, setLevel, switchTopic } from "@novogent/core";
+import { POLICY_MAX_CHARS, type PolicyView } from "@helpovi/api/schemas/company";
+import { workPlaceValueSchema } from "@helpovi/api/schemas/work-place";
+import { addTopic, isBuiltInTopic, removeTopic, setLevel, switchTopic } from "@helpovi/core";
 import {
   LEVEL_MAX,
   POLICY_PAGE_CHANGES,
@@ -14,13 +14,13 @@ import {
   type PolicyChoice,
   type PolicyLevel as Level,
   type PolicySaved,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton, iconButtonVariants } from "@novogent/ui/components/button";
-import { Input, Textarea } from "@novogent/ui/components/field";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Switch } from "@novogent/ui/components/switch";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton, iconButtonVariants } from "@helpovi/ui/components/button";
+import { Input, Textarea } from "@helpovi/ui/components/field";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Switch } from "@helpovi/ui/components/switch";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link, createFileRoute, useLocation } from "@tanstack/react-router";
 import {
   ChevronRight,
@@ -748,12 +748,12 @@ const GROUP_ICONS: Record<Group, LucideIcon> = {
 };
 const LEVEL_ICONS: Record<Level, LucideIcon> = { act: Zap, record: FileText };
 
-/** Whose words a level uses: the company's own, or Novogent's until it writes some. */
+/** Whose words a level uses: the company's own, or Helpovi's until it writes some. */
 function LevelSource({ own }: { own: boolean }) {
   const { t } = useTranslation();
   return (
     <span className="text-caption text-ink-3 compact:text-footnote">
-      {own ? t("company.policy.levels.ownWords") : t("company.policy.levels.novogentWords")}
+      {own ? t("company.policy.levels.ownWords") : t("company.policy.levels.helpoviWords")}
     </span>
   );
 }

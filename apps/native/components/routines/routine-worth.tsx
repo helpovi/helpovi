@@ -1,8 +1,8 @@
-import { useRoutineWorth } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Field } from "@novogent/ui-native/components/field";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+import { useRoutineWorth } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 /**

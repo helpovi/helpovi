@@ -1,5 +1,5 @@
-import type { Actor } from "@novogent/db/audit";
-import { novogentPlugin } from "@novogent/hermes";
+import type { Actor } from "@helpovi/db/audit";
+import { helpoviPlugin } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 
 import { deviceDesk } from "../devices/desk";
@@ -45,7 +45,7 @@ async function stops(source: CompanySource, signal?: AbortSignal): Promise<WorkP
     source
       .hermes()
       .then((hub) =>
-        novogentPlugin.surveyWorkPlace(
+        helpoviPlugin.surveyWorkPlace(
           hub.api,
           own.map((bot) => bot.profileName),
         ),

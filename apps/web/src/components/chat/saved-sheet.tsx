@@ -2,14 +2,14 @@ import {
   SAVED_NAME_MAX,
   SAVED_TEXT_MAX,
   type SavedMessage,
-} from "@novogent/api/schemas/saved-messages";
-import { readableLine, searchSaved } from "@novogent/core";
-import { useOwner, useSavedMessages, useSaveMessages } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, iconButtonVariants } from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
-import { SearchField } from "@novogent/ui/components/search-field";
-import { Switch } from "@novogent/ui/components/switch";
+} from "@helpovi/api/schemas/saved-messages";
+import { readableLine, searchSaved } from "@helpovi/core";
+import { useOwner, useSavedMessages, useSaveMessages } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, iconButtonVariants } from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
+import { SearchField } from "@helpovi/ui/components/search-field";
+import { Switch } from "@helpovi/ui/components/switch";
 import { ArrowDown, ArrowUp, Bookmark, Ellipsis, Pencil, Trash2, UsersRound } from "lucide-react";
 import { useId, useState } from "react";
 

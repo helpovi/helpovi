@@ -163,9 +163,9 @@ export const mail: Translated = {
     files: "附带：{{files}}",
   },
   letter: {
-    answer: "{{name}} 已在 Novogent 中回复。完整对话：{{url}}",
-    confirmSubject: "确认你在 Novogent 使用的邮箱",
+    answer: "{{name}} 已在 Helpovi 中回复。完整对话：{{url}}",
+    confirmSubject: "确认你在 Helpovi 使用的邮箱",
     confirm:
-      "你好，\n\n确认 {{address}} 后，就可以从这个邮箱把邮件转发给 {{name}}，并在这里收到回复。\n\n请在登录你自己的 Novogent 账号后打开此链接，链接一天内有效：\n{{url}}\n\n如果不知道这是怎么回事，什么都不用做。",
+      "你好，\n\n确认 {{address}} 后，就可以从这个邮箱把邮件转发给 {{name}}，并在这里收到回复。\n\n请在登录你自己的 Helpovi 账号后打开此链接，链接一天内有效：\n{{url}}\n\n如果不知道这是怎么回事，什么都不用做。",
   },
 };

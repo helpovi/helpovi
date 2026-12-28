@@ -3,8 +3,8 @@ import {
   OWN_TOPIC,
   type BuiltInTopic,
   type OperatingPolicy,
-} from "@novogent/api/schemas/company";
-import { latinDigits } from "@novogent/api/schemas/fold-text";
+} from "@helpovi/api/schemas/company";
+import { latinDigits } from "@helpovi/api/schemas/fold-text";
 
 // The operating policy's editor as data, shared by every client: the spending limit as the person
 // types it, the closed list's own topics, and whether there is anything to save.
@@ -67,7 +67,7 @@ export function removeTopic(policy: OperatingPolicy, id: string): OperatingPolic
   return { ...policy, closedList: policy.closedList.filter((item) => item.id !== id) };
 }
 
-/** A level's own words, or empty to keep Novogent's. */
+/** A level's own words, or empty to keep Helpovi's. */
 export function setLevel(
   policy: OperatingPolicy,
   level: keyof OperatingPolicy["levels"],

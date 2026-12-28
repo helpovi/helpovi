@@ -1,27 +1,27 @@
-import type { Database } from "@novogent/db";
-import { backupReply } from "@novogent/db/schema/backup-replies";
-import { carryOn, wentOn } from "@novogent/db/schema/carry-on";
-import { chatWait, openQuestion } from "@novogent/db/schema/chat-waits";
-import { decision } from "@novogent/db/schema/company";
-import { botConversation } from "@novogent/db/schema/conversations";
-import { chatLearned } from "@novogent/db/schema/learned";
-import { lookoutNote } from "@novogent/db/schema/lookout";
-import { botMail } from "@novogent/db/schema/mail";
-import { memoryTrace } from "@novogent/db/schema/memory-notes";
-import { chatPin } from "@novogent/db/schema/pins";
-import { workClaim } from "@novogent/db/schema/claims";
-import { replyWithout } from "@novogent/db/schema/reply-without";
-import { fileRestore } from "@novogent/db/schema/restores";
-import { chatDraft } from "@novogent/db/schema/drafts";
-import { sharedConversation } from "@novogent/db/schema/shared";
-import { chatSeen } from "@novogent/db/schema/seen";
-import { quietTopic, topicIcon, topicOrder } from "@novogent/db/schema/topics";
+import type { Database } from "@helpovi/db";
+import { backupReply } from "@helpovi/db/schema/backup-replies";
+import { carryOn, wentOn } from "@helpovi/db/schema/carry-on";
+import { chatWait, openQuestion } from "@helpovi/db/schema/chat-waits";
+import { decision } from "@helpovi/db/schema/company";
+import { botConversation } from "@helpovi/db/schema/conversations";
+import { chatLearned } from "@helpovi/db/schema/learned";
+import { lookoutNote } from "@helpovi/db/schema/lookout";
+import { botMail } from "@helpovi/db/schema/mail";
+import { memoryTrace } from "@helpovi/db/schema/memory-notes";
+import { chatPin } from "@helpovi/db/schema/pins";
+import { workClaim } from "@helpovi/db/schema/claims";
+import { replyWithout } from "@helpovi/db/schema/reply-without";
+import { fileRestore } from "@helpovi/db/schema/restores";
+import { chatDraft } from "@helpovi/db/schema/drafts";
+import { sharedConversation } from "@helpovi/db/schema/shared";
+import { chatSeen } from "@helpovi/db/schema/seen";
+import { quietTopic, topicIcon, topicOrder } from "@helpovi/db/schema/topics";
 import { and, eq, isNotNull, ne } from "drizzle-orm";
 
 import { dropVersionsIn } from "../files/versions";
 import { topicView } from "../schemas/topic-id";
 
-/** What Novogent keeps beside a chat, each row by its Bot and topic. */
+/** What Helpovi keeps beside a chat, each row by its Bot and topic. */
 const besideChats = [
   topicIcon,
   quietTopic,
@@ -39,7 +39,7 @@ const besideChats = [
   chatLearned,
 ];
 
-/** Forgets what Novogent keeps beside every chat of a Bot Hermes deleted, its Bot Chat included. */
+/** Forgets what Helpovi keeps beside every chat of a Bot Hermes deleted, its Bot Chat included. */
 export async function forgetChats(db: Database, botId: string): Promise<void> {
   await db.transaction(
     async (tx) => {
@@ -50,7 +50,7 @@ export async function forgetChats(db: Database, botId: string): Promise<void> {
 }
 
 /**
- * Forgets what Novogent keeps of a topic Hermes deleted: whose it was, its icon and place, its
+ * Forgets what Helpovi keeps of a topic Hermes deleted: whose it was, its icon and place, its
  * pinned messages, side notes, unsent messages, waits, open questions, read marks, file restores,
  * what the Bot learned there, the copies of files handed over there and the subject and sender's
  * name of a mail worked on there. A reminder of a message in it stays with the words it kept, and

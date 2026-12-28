@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import type { StoredCollectionAccess } from "@novogent/db/schema/apps";
+import type { Database } from "@helpovi/db";
+import type { StoredCollectionAccess } from "@helpovi/db/schema/apps";
 
 import type { AppAudienceValues } from "../schemas/company";
 import { decides, opens, readAudience, type AppViewer } from "./audience";

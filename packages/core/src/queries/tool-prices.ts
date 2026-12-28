@@ -1,10 +1,10 @@
-import { latinDigits } from "@novogent/api/schemas/fold-text";
+import { latinDigits } from "@helpovi/api/schemas/fold-text";
 import {
   TOOL_PRICE_MAX,
   type ToolPrices,
   type ToolPriceValues,
-} from "@novogent/api/schemas/tool-prices";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/tool-prices";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 

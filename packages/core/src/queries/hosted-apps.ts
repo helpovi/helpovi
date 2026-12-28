@@ -1,6 +1,6 @@
-import type { HostedAccount, HostedApp, HostedRefusal } from "@novogent/api/schemas/hosted-apps";
-import { START_APPS } from "@novogent/api/schemas/routine-starts";
-import { useLanguage, useTranslation } from "@novogent/i18n";
+import type { HostedAccount, HostedApp, HostedRefusal } from "@helpovi/api/schemas/hosted-apps";
+import { START_APPS } from "@helpovi/api/schemas/routine-starts";
+import { useLanguage, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 

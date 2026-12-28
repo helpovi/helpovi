@@ -1,6 +1,6 @@
-import { PERSON_SOURCES } from "@novogent/hermes";
-import { BOT_CHAT, solePerson, type Conversations } from "@novogent/auth/conversations";
-import type { Database } from "@novogent/db";
+import { PERSON_SOURCES } from "@helpovi/hermes";
+import { BOT_CHAT, solePerson, type Conversations } from "@helpovi/auth/conversations";
+import type { Database } from "@helpovi/db";
 
 import type { Board, BoardCard } from "../schemas/board";
 import type { BudgetMonth, BudgetState } from "../schemas/budget";
@@ -8,7 +8,7 @@ import type { Ask } from "../schemas/chat";
 import type { DecisionView } from "../schemas/company";
 import { conversationPlace } from "../schemas/conversation";
 import type { GoalDriveView, GoalsState, Measurement, WorkItem } from "../schemas/goals";
-import type { SharedConversation } from "@novogent/auth/shared-conversations";
+import type { SharedConversation } from "@helpovi/auth/shared-conversations";
 import type { GroupsEvent } from "../schemas/groups";
 import type { HubBoard } from "../schemas/hub";
 import type { NoteFact } from "../schemas/notifications";

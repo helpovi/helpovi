@@ -1,4 +1,4 @@
-import type { BotFaceState } from "@novogent/tokens";
+import type { BotFaceState } from "@helpovi/tokens";
 
 /** Everything a face can play, in the groups the editor shows them. */
 export const EXPRESSION_GROUPS = {

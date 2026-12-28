@@ -1,16 +1,16 @@
-import { AVATAR_SKINS, defaultAvatar, plainLook, wornLook } from "@novogent/avatar";
-import { languages, useTranslation } from "@novogent/i18n";
-import { BOT_STATES, type BotFaceState } from "@novogent/tokens";
-import { BotFace } from "@novogent/ui-native/components/bot-face";
-import { Button, IconButton, MainAction } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Card, ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Menu, Select } from "@novogent/ui-native/components/select";
-import { EmptyState, ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { useToast } from "@novogent/ui-native/components/toast";
+import { AVATAR_SKINS, defaultAvatar, plainLook, wornLook } from "@helpovi/avatar";
+import { languages, useTranslation } from "@helpovi/i18n";
+import { BOT_STATES, type BotFaceState } from "@helpovi/tokens";
+import { BotFace } from "@helpovi/ui-native/components/bot-face";
+import { Button, IconButton, MainAction } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Card, ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Menu, Select } from "@helpovi/ui-native/components/select";
+import { EmptyState, ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { useToast } from "@helpovi/ui-native/components/toast";
 import { Redirect, router } from "expo-router";
 import { Ellipsis, Info, Plus, RefreshCw, Server, Trash2 } from "lucide-react-native";
 import { useState } from "react";
@@ -20,7 +20,7 @@ const BOT = "ada";
 
 /** Every shared control in one place, for the specs and for work on them; no released app has it. */
 export default function Controls() {
-  if (!__DEV__ && process.env.EXPO_PUBLIC_NOVOGENT_CONTROLS !== "1") return <Redirect href="/" />;
+  if (!__DEV__ && process.env.EXPO_PUBLIC_HELPOVI_CONTROLS !== "1") return <Redirect href="/" />;
   return <Gallery />;
 }
 

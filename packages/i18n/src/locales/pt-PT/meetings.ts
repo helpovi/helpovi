@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} não pode entrar em chamadas aqui",
-    body: "O seu computador, ou a versão do complemento Google Meet que tem, não funciona com isto. Uma atualização do Novogent pode resolver.",
+    body: "O seu computador, ou a versão do complemento Google Meet que tem, não funciona com isto. Uma atualização do Helpovi pode resolver.",
   },
   away: "O computador de {{name}} não responde de momento, por isso não pode entrar numa chamada.",
   noRight:

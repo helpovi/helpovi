@@ -106,7 +106,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Avaimet",
-    note: "Täällä ovat avaimet, jotka {{name}} on saanut yhteyksiltä ja palveluilta, sekä avaimet, jotka lisäät itse sen komentoja varten. Novogent ei koskaan näytä avaimen arvoa.",
+    note: "Täällä ovat avaimet, jotka {{name}} on saanut yhteyksiltä ja palveluilta, sekä avaimet, jotka lisäät itse sen komentoja varten. Helpovi ei koskaan näytä avaimen arvoa.",
     empty:
       "Ei vielä avaimia. Kun {{name}} lisää yhteyden, joka tarvitsee avaimen, avain näkyy täällä. Voit myös lisätä avaimen itse skriptiä tai komentoa varten.",
     add: "Lisää avain",

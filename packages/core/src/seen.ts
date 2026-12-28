@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import { MARKED_UNREAD, type ReadMark, type SeenMarks } from "@novogent/api/schemas/seen";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import { MARKED_UNREAD, type ReadMark, type SeenMarks } from "@helpovi/api/schemas/seen";
 
 import { followLive } from "./live-feed.ts";
 

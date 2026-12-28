@@ -14,7 +14,7 @@ export const readyJobs: Catalog["readyJobs"] = {
     needsCalendar: "Google takvimi gerekiyor",
     signInMail: "Gmail hesabında yeniden oturum açmak gerekiyor",
     signInCalendar: "Google takviminde yeniden oturum açmak gerekiyor",
-    askOwner: "Bağlaması için bu Novogent’in sahiplerinden birine söyle.",
+    askOwner: "Bağlaması için bu Helpovi’nin sahiplerinden birine söyle.",
     unread: "Hesaplara bakılamadı",
     done: "Zaten kurulu: {{bots}}",
   },
@@ -95,7 +95,7 @@ export const readyJobs: Catalog["readyJobs"] = {
       "Bu Bot ara sıra bağlı hesaplarına bakıp seni bekleyen bir şey olduğunda haber versin mi?",
     does: "Bağlı e-postayı ve takvimi okur. Her bakışta en çok bir kart açar, onu da yalnızca sen görürsün.",
     never:
-      "Novogent bakarken bunun dışındaki her şeyi engeller: hiçbir şey gönderemez, değiştiremez, site açamaz. E-posta kutuna taslak bırakabilir.",
+      "Helpovi bakarken bunun dışındaki her şeyi engeller: hiçbir şey gönderemez, değiştiremez, site açamaz. E-posta kutuna taslak bırakabilir.",
     cost: "Her bakış yapay zeka hesabından biraz kullanır, her gün.",
     often: "Günde kaç kez?",
     times_one: "Bir kez",
@@ -140,9 +140,9 @@ export const readyJobs: Catalog["readyJobs"] = {
     loadError: "Bu sayfa şu an yüklenemiyor. Yeniden dene.",
     learn: {
       title: "Gönderdiğin e-postalardan öğren",
-      text: "Novogent cevapladığın {{count}} yazışmayı okur, durur ve ne öğrendiğini gösterir. Her birini tutar, değiştirir ya da silersin. Tutmadığın hiçbir şeyi Bot’lar kullanmaz.",
+      text: "Helpovi cevapladığın {{count}} yazışmayı okur, durur ve ne öğrendiğini gösterir. Her birini tutar, değiştirir ya da silersin. Tutmadığın hiçbir şeyi Bot’lar kullanmaz.",
       privacy:
-        "Bu e-postaları {{bot}} adlı Bot’un kullandığı yapay zekâ servisi okur. Novogent önce adresleri, uzun numaraları ve tanıdığı isimleri gizler, hiçbir e-postayı saklamaz.",
+        "Bu e-postaları {{bot}} adlı Bot’un kullandığı yapay zekâ servisi okur. Helpovi önce adresleri, uzun numaraları ve tanıdığı isimleri gizler, hiçbir e-postayı saklamaz.",
       mailbox: "Posta kutusu",
       by: "Hangi yazışmalar?",
       byLabel: "Bir etiket",
@@ -163,7 +163,7 @@ export const readyJobs: Catalog["readyJobs"] = {
       ask: "Henüz hiçbir Bot’unun posta kutusu yok. Bir sahipten birini yönetme hakkı iste, sonra kendi kutunu bağla.",
       open: "Bağlantıları aç",
       notOwn:
-        "Novogent {{mailbox}} kutusunun senin olduğunu bilmiyor; bir posta kutusunun okunmasına yalnızca ona giriş yapan kişi izin verebilir. Seninse Bağlantılar’dan kaldırıp kendin yeniden giriş yap.",
+        "Helpovi {{mailbox}} kutusunun senin olduğunu bilmiyor; bir posta kutusunun okunmasına yalnızca ona giriş yapan kişi izin verebilir. Seninse Bağlantılar’dan kaldırıp kendin yeniden giriş yap.",
       notOwnAsk:
         "Bot’larının kullandığı posta kutusuna başka biri giriş yapmış; okunmasına yalnızca o kişi izin verebilir. Bir sahipten bir Bot’u yönetme hakkı iste, sonra kendi kutunu bağla.",
       notOwnConnect:
@@ -209,16 +209,16 @@ export const readyJobs: Catalog["readyJobs"] = {
     forgotten: "E-postalarından öğrenilen her şey silindi.",
     offer: {
       title: "Nasıl cevap yazdığını öğrensin mi?",
-      text: "Novogent, taslaklar senin gibi olsun diye cevapladığın 30 yazışmayı okuyabilir. Hangileri olacağını sen seçer, öğrendiklerini sen kontrol edersin. Bu e-postaları Bot’un yapay zekâ servisi okur.",
+      text: "Helpovi, taslaklar senin gibi olsun diye cevapladığın 30 yazışmayı okuyabilir. Hangileri olacağını sen seçer, öğrendiklerini sen kontrol edersin. Bu e-postaları Bot’un yapay zekâ servisi okur.",
       open: "Nasıl olduğuna bak",
       notNow: "Şimdi değil",
     },
     trouble: {
       signIn:
         "Bu posta kutusunun girişi sona ermiş. Bot’un Bağlantılar sayfasından yeniden giriş yap.",
-      unreadable: "E-posta servisi Novogent’in okuyabileceği bir cevap vermedi. Yeniden dene.",
+      unreadable: "E-posta servisi Helpovi’nin okuyabileceği bir cevap vermedi. Yeniden dene.",
       account:
-        "Seçtiğinden başka bir posta kutusu cevap verdi; Novogent durdu ve hiçbir şey saklamadı.",
+        "Seçtiğinden başka bir posta kutusu cevap verdi; Helpovi durdu ve hiçbir şey saklamadı.",
       signedOut:
         "Bu Bot’un yapay zekâ hesabına giriş yapılmamış. Ayarlar’daki Modeller sayfasından yeniden giriş yap.",
       model: "Bot’un yapay zekâ servisi kullanılabilir bir cevap vermedi. Yeniden dene.",

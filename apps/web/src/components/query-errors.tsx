@@ -1,4 +1,4 @@
-import { useQueryFailures, type Notice } from "@novogent/core/queries";
+import { useQueryFailures, type Notice } from "@helpovi/core/queries";
 import { toast } from "sonner";
 
 /** Shows a notice of the shared code as a toast; one with the `id` of an open toast replaces it. */

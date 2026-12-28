@@ -74,7 +74,7 @@ export const routines: Translated = {
     unread: "Yana gudana ƙasa da da, saboda babu wanda ya karanta shi tun {{date}}",
     unreadPaused: "An dakatar, saboda babu wanda ya karanta shi tun {{date}}",
     unreadHelp:
-      "Zai sake gudana a lokutansa na yau da kullum idan wani ya buɗe sakamako ko hirar Bot, sannan sau ɗaya nan take don abin da aka bari. Novogent na riƙe cewa wani ya karanta, ba ya taɓa riƙe ko wane ne.",
+      "Zai sake gudana a lokutansa na yau da kullum idan wani ya buɗe sakamako ko hirar Bot, sannan sau ɗaya nan take don abin da aka bari. Helpovi na riƙe cewa wani ya karanta, ba ya taɓa riƙe ko wane ne.",
     asBefore: "Gudanar kamar da",
     skip: "Tsallake wannan gudanarwar",
     skipFor: "Tsallake wannan gudanarwar ta {{routine}}",
@@ -332,7 +332,7 @@ export const routines: Translated = {
     watches: "Abin da yake sa ido a kai",
     watchesPage: "{{page}}. Gudanarwa na tayar da Bot ne kawai idan wannan shafin ya canza.",
     runsFirst: "Abin da ke fara gudana",
-    runsFirstOutside: "{{file}} (an saita a wajen Novogent)",
+    runsFirstOutside: "{{file}} (an saita a wajen Helpovi)",
     runsFirstChanged:
       "Fayil ɗin, ko wani da ke kusa da shi, ya canza bayan an saita shi, don haka ba zai gudana ba sai mai mallaka ya sake ajiye shi.",
     afterChanges: {

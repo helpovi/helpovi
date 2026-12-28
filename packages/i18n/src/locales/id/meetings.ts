@@ -22,7 +22,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} tidak bisa bergabung ke panggilan di sini",
-    body: "Komputernya, atau versi add-on Google Meet di komputer itu, tidak cocok dengan ini. Pembaruan Novogent mungkin mengembalikannya.",
+    body: "Komputernya, atau versi add-on Google Meet di komputer itu, tidak cocok dengan ini. Pembaruan Helpovi mungkin mengembalikannya.",
   },
   away: "Komputer {{name}} saat ini tidak menjawab, jadi tidak bisa bergabung ke panggilan.",
   noRight:

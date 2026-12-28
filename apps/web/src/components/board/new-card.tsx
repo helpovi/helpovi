@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { CardHandling, CardPriority } from "@novogent/api/schemas/board";
-import { checkDraft, doneProblem } from "@novogent/core";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { CardHandling, CardPriority } from "@helpovi/api/schemas/board";
+import { checkDraft, doneProblem } from "@helpovi/core";
 import {
   instantOf,
   tomorrowMorning,
@@ -9,13 +9,13 @@ import {
   waitableCards,
   type Moment,
   type Waitable,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
-import { Switch } from "@novogent/ui/components/switch";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
+import { Switch } from "@helpovi/ui/components/switch";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Paperclip, X } from "lucide-react";

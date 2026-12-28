@@ -1,10 +1,10 @@
 import { randomBytes } from "node:crypto";
 import { diff } from "node:util";
 
-import type { Database } from "@novogent/db";
-import { auditEntry } from "@novogent/db/schema/company";
-import { lesson, lessonItem } from "@novogent/db/schema/lessons";
-import { folder } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { lesson, lessonItem } from "@helpovi/db/schema/lessons";
+import { folder } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { and, asc, count, desc, eq, gte, inArray, isNull, notExists } from "drizzle-orm";
 import { z } from "zod";

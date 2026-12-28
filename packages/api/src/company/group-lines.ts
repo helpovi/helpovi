@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { groupLine } from "@novogent/db/schema/shared";
-import { BotConnection } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { groupLine } from "@helpovi/db/schema/shared";
+import { BotConnection } from "@helpovi/hermes";
 import { and, asc, desc, eq, gt, inArray, lt } from "drizzle-orm";
 
 import type { GroupItem } from "../schemas/groups";

@@ -1,10 +1,10 @@
-import { cronFields, monthLength } from "@novogent/api/schemas/cron-line";
-import { monthName, twelveHourClock, type RoutineDraft } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Input } from "@novogent/ui/components/field";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Select } from "@novogent/ui/components/select";
-import { cn } from "@novogent/ui/lib/utils";
+import { cronFields, monthLength } from "@helpovi/api/schemas/cron-line";
+import { monthName, twelveHourClock, type RoutineDraft } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Input } from "@helpovi/ui/components/field";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Select } from "@helpovi/ui/components/select";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useId, useMemo, type ReactNode } from "react";
 
 import { Field } from "./controls";

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { routines as hermesRoutines } from "@novogent/hermes";
+import { routines as hermesRoutines } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { enrollmentFixture } from "../company/enrollment.fixtures";
@@ -18,7 +18,7 @@ import {
   toSchedule,
 } from "./routines";
 
-// The mapping between Hermes's cron jobs and Novogent's routines. Fixtures are shaped like the
+// The mapping between Hermes's cron jobs and Helpovi's routines. Fixtures are shaped like the
 // answers of the development Hermes (0.23.4) to `/api/cron/jobs`, `/runs` and `/blueprints`.
 
 const botId = `b~${"a".repeat(32)}`;
@@ -65,7 +65,7 @@ test("a time on chosen days reads back as the time and days, and writes the same
   });
 });
 
-test("intervals, one-offs and schedules Novogent cannot say", () => {
+test("intervals, one-offs and schedules Helpovi cannot say", () => {
   assert.deepEqual(
     toSchedule(job({ schedule: { kind: "interval", minutes: 120, display: "every 120m" } })),
     {
@@ -550,7 +550,7 @@ async function namesakes(t: TestContext) {
             subscriptions: [
               {
                 name: "default-shared",
-                description: "Starts routine shared of default (Novogent)",
+                description: "Starts routine shared of default (Helpovi)",
                 signature: "github",
                 secret_set: true,
                 enabled: true,

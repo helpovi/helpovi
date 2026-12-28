@@ -1,7 +1,7 @@
 import { realpathSync } from "node:fs";
 
-import { restartLater } from "@novogent/installer/access";
-import { repairable, repairFromServer } from "@novogent/installer/repair";
+import { restartLater } from "@helpovi/installer/access";
+import { repairable, repairFromServer } from "@helpovi/installer/repair";
 
 import type { Context } from "./context";
 import { streamFrom } from "./live/stream";

@@ -8,8 +8,8 @@ import {
   useQuietDetail,
   useRemoteAccessDetail,
   useSetupDetail,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { Navigate, createFileRoute } from "@tanstack/react-router";
 import {
   Archive,
@@ -79,7 +79,7 @@ function SettingsScreen() {
   );
 }
 
-/** The signed-in person, opening their account, and the theme they see Novogent in. */
+/** The signed-in person, opening their account, and the theme they see Helpovi in. */
 function AccountCard() {
   const { t } = useTranslation();
   const session = authClient.useSession();

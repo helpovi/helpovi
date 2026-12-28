@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { AccessRequest } from "@novogent/api/schemas/messaging";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { AccessRequest } from "@helpovi/api/schemas/messaging";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { followLive, type LiveSignal } from "../live-feed.ts";

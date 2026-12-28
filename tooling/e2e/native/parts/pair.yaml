@@ -1,6 +1,6 @@
 # Signs the run's owner in on the start page through a pairing link, and waits for the list of Bots.
 # Only signin.yaml types the password, because iOS then offers to keep it, over the app.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - extendedWaitUntil:
     visible:

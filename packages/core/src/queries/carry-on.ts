@@ -1,5 +1,5 @@
-import type { CarryOn } from "@novogent/api/schemas/carry-on";
-import { useTranslation } from "@novogent/i18n";
+import type { CarryOn } from "@helpovi/api/schemas/carry-on";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation } from "@tanstack/react-query";
 
 import { untilTime, type Reader } from "../index.ts";

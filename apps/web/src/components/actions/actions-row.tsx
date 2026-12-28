@@ -1,5 +1,5 @@
-import { BOT_ACTION_DAYS } from "@novogent/api/schemas/actions";
-import { useTranslation } from "@novogent/i18n";
+import { BOT_ACTION_DAYS } from "@helpovi/api/schemas/actions";
+import { useTranslation } from "@helpovi/i18n";
 import { History } from "lucide-react";
 
 import { LinkRow, Tile } from "@/components/settings/list";

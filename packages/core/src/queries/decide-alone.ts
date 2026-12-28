@@ -2,8 +2,8 @@ import {
   DECIDE_ALONE_DAYS,
   DECIDE_LEFT_DAYS,
   type DecideAloneOffer,
-} from "@novogent/api/schemas/decide-alone";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/decide-alone";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 

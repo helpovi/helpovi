@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Spustite sem",
   cardMenu: "Možnosti za »{{title}}«",
   loadError: "Table ni bilo mogoče prebrati.",
-  unreachable: "Tabla trenutno ni dosegljiva. Novogent poskuša naprej.",
+  unreachable: "Tabla trenutno ni dosegljiva. Helpovi poskuša naprej.",
   offline: "Nekatere table niso dosegljive. Seznam nalog morda ni popoln.",
   tasksUnavailable: "Naloge niso na voljo",
   unknownBot: "Neznan Bot",
@@ -347,7 +347,7 @@ export const board: Translated = {
       "Vrnjeno. Razveljavitev vrne naloge na prejšnje mesto, vendar ne nadaljuje ustavljenega dela.",
     undone: "Naloge so spet tam, kjer so bile",
     undoUnread:
-      "Ta naloga je spet končana. Novogent ni mogel videti, katere poznejše naloge so se začele znova, zato preverite tablo.",
+      "Ta naloga je spet končana. Helpovi ni mogel videti, katere poznejše naloge so se začele znova, zato preverite tablo.",
     undoPart_one: "{{count}} naloge ni bilo mogoče vrniti. Preverite jo na tabli.",
     undoPart_two: "{{count}} nalog ni bilo mogoče vrniti. Preverite ju na tabli.",
     undoPart_few: "{{count}} nalog ni bilo mogoče vrniti. Preverite jih na tabli.",

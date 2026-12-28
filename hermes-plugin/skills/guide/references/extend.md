@@ -49,9 +49,9 @@ Do it without asking, then say what you changed in one sentence. The change log 
 ## A rule or a trigger
 
 - How work is done (house style, steps, checks, formats, what to always or never write), for one person, a team or everyone: a working rule. Anyone may ask for one. `references/rules.md` says how.
-- What a Bot may do or spend without asking: the operating policy (`find_novogent_action` with "operating policy"). The owner changes it; for anyone else, ask the owner (see "The owner's actions").
+- What a Bot may do or spend without asking: the operating policy (`find_helpovi_action` with "operating policy"). The owner changes it; for anyone else, ask the owner (see "The owner's actions").
 - One Bot, always or never: that Bot's instructions.
-- At a time, or when another service calls a web address: a routine (`find_novogent_action` with "routines"), for yourself or for another Bot, so its results reach the Bot's chat and the people who follow it.
+- At a time, or when another service calls a web address: a routine (`find_helpovi_action` with "routines"), for yourself or for another Bot, so its results reach the Bot's chat and the people who follow it.
 - How one Bot's Hermes works (compression, display, time zone, and the time and size limits of its work): `hermesSettings.list`, then `hermesSettings.set`, the owner's action. It takes only a short list of settings from a Bot and says why it refuses any other, names the action that owns a setting it does not take, and refuses secrets, which go through `request_secret`; the change log undoes a change.
 
 Do not write code that runs inside Hermes to enforce a rule. Nobody at the company can read it or switch it off.
@@ -66,7 +66,7 @@ When a connection or a plugin needs a key or a token, never ask for it in a mess
 
 ## An app of the company's own
 
-A web app you build and publish, which people open from Novogent's menu, such as a customer list or an order tracker. `references/apps.md` says how.
+A web app you build and publish, which people open from Helpovi's menu, such as a customer list or an order tracker. `references/apps.md` says how.
 
 ## A new Bot
 
@@ -82,7 +82,7 @@ When they gave you ongoing work that passes this test, or asked for a Bot, make 
 
 ## The owner's actions
 
-`find_novogent_action` marks them with `access` `owner`: what costs money, opens the installation to others or binds every Bot, such as the operating policy, the organization, budgets, model accounts, a tool's service, backups, messaging apps and installing from the hub or a plugin. When an owner asked, do them. When another person asked, do not send them away to find an owner. Open a request with `escalate` and `for_owner` true: `action` is the action's name, `input` its whole input as you would run it, the title says what it does and for whom ("Install the Invoice skill for Deniz's invoices"), and the detail carries what an owner needs to judge it, such as the scan result. One request holds one action; ask for a second one on its own. Tell the person you asked. The owner reads that exact call and allows it once, allows you the action from now on, or refuses. When they allow it, Novogent runs that call, and the answer in this conversation says how it went: carry on from there and tell the person. After "from now on" run the action yourself whenever the work needs it, and ask no more; after "once" ask again for the next call. A request without `action` only brings you the owner's word, for something they do themselves. Use it for an action whose input does not show what it does, such as publishing an app's server part, setting a routine's check or undoing a change by its id: those are refused as `action`, so ask the owner to do it or to ask you for it in their own message.
+`find_helpovi_action` marks them with `access` `owner`: what costs money, opens the installation to others or binds every Bot, such as the operating policy, the organization, budgets, model accounts, a tool's service, backups, messaging apps and installing from the hub or a plugin. When an owner asked, do them. When another person asked, do not send them away to find an owner. Open a request with `escalate` and `for_owner` true: `action` is the action's name, `input` its whole input as you would run it, the title says what it does and for whom ("Install the Invoice skill for Deniz's invoices"), and the detail carries what an owner needs to judge it, such as the scan result. One request holds one action; ask for a second one on its own. Tell the person you asked. The owner reads that exact call and allows it once, allows you the action from now on, or refuses. When they allow it, Helpovi runs that call, and the answer in this conversation says how it went: carry on from there and tell the person. After "from now on" run the action yourself whenever the work needs it, and ask no more; after "once" ask again for the next call. A request without `action` only brings you the owner's word, for something they do themselves. Use it for an action whose input does not show what it does, such as publishing an app's server part, setting a routine's check or undoing a change by its id: those are refused as `action`, so ask the owner to do it or to ask you for it in their own message.
 
 ## Afterwards
 

@@ -1,8 +1,8 @@
-import type { Database } from "@novogent/db";
-import { openAccount } from "@novogent/auth/people";
-import { user } from "@novogent/db/schema/auth";
-import { orgMember } from "@novogent/db/schema/organization";
-import { BotConnection } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { openAccount } from "@helpovi/auth/people";
+import { user } from "@helpovi/db/schema/auth";
+import { orgMember } from "@helpovi/db/schema/organization";
+import { BotConnection } from "@helpovi/hermes";
 import { and, asc, eq } from "drizzle-orm";
 import { z } from "zod";
 
@@ -21,7 +21,7 @@ import {
 import { CompanyDesk } from "./desk";
 import { writePromptFile } from "./files";
 import { quoted } from "./turn";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
 
 // The organization (ADR-024): every person and every Bot in one chart, with titles and reporting
 // lines, and the directory of what each Bot keeps. A person's name stays in their account and a
@@ -120,7 +120,7 @@ export function renderDirectory(
   return DIRECTORY_HEAD + kept.join("\n");
 }
 
-/** Hermes's limit for a Bot's place section (`novogent.role` in the plugin). */
+/** Hermes's limit for a Bot's place section (`helpovi.role` in the plugin). */
 export const ROLE_MAX_CHARS = 1000;
 const ROLE_REPORTS_SHOWN = 12;
 

@@ -1,4 +1,4 @@
-import { useTranslation } from "@novogent/i18n";
+import { useTranslation } from "@helpovi/i18n";
 import type { LucideIcon } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { View } from "react-native";

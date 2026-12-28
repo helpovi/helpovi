@@ -1,6 +1,6 @@
-import { BOT_NAME_MAX } from "@novogent/api/schemas/bots";
+import { BOT_NAME_MAX } from "@helpovi/api/schemas/bots";
 
-export { plainName, profileNameFor } from "@novogent/api/schemas/bots";
+export { plainName, profileNameFor } from "@helpovi/api/schemas/bots";
 
 /** Names the empty name field suggests, in turn, leaving out names a Bot here already has. */
 export const NAME_SUGGESTIONS = [
@@ -41,7 +41,7 @@ export function botNameIssue(name: string): "empty" | "long" | null {
 
 /**
  * The name a Bot file suggests for the Bot it brings in: "atlas-20261128-101500.tar.gz" (Hermes's
- * own export) and "atlas.tar.gz" (Novogent's) both suggest "atlas".
+ * own export) and "atlas.tar.gz" (Helpovi's) both suggest "atlas".
  */
 export function botNameFromFile(fileName: string): string {
   return fileName

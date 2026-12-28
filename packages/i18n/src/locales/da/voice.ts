@@ -54,11 +54,11 @@ export const voice: Translated = {
   listenTo: "Lyt til {{name}}",
   problems: {
     micDenied:
-      "Novogent kan ikke bruge mikrofonen. Giv webstedet lov i browserens indstillinger, og prøv igen.",
+      "Helpovi kan ikke bruge mikrofonen. Giv webstedet lov i browserens indstillinger, og prøv igen.",
     micMissing: "Der blev ikke fundet nogen mikrofon. Tilslut en, og prøv igen.",
     micBusy: "En anden app bruger mikrofonen. Luk den, og prøv igen.",
     micInsecure:
-      "Browsere giver kun sikre sider adgang til mikrofonen. Åbn Novogent over https, og prøv igen.",
+      "Browsere giver kun sikre sider adgang til mikrofonen. Åbn Helpovi over https, og prøv igen.",
     micFailed: "Mikrofonen kunne ikke startes. Prøv igen.",
     notSetUp: "Diktering er ikke sat op endnu. Du kan stadig skrive.",
     nothingHeard: "Der blev ikke hørt noget. Prøv igen lidt tættere på mikrofonen.",
@@ -137,9 +137,9 @@ export const voice: Translated = {
     useKey: "Brug nøglen",
     useKeyAll: "Brug til alle Bots",
     checking: "Tjekker…",
-    keyPrivacy: "Hermes gemmer nøglen kun til {{name}}. Novogent viser den ikke igen.",
+    keyPrivacy: "Hermes gemmer nøglen kun til {{name}}. Helpovi viser den ikke igen.",
     keyPrivacyAll:
-      "Hermes gemmer nøglen til alle Bots på alle computere. Novogent viser den ikke igen.",
+      "Hermes gemmer nøglen til alle Bots på alle computere. Helpovi viser den ikke igen.",
     keyRejected: "Nøglen virkede ikke. Tjek den, og indsæt den igen.",
     keyNeeded: "Indsæt først en nøgle til stemmen.",
     failed: "Stemmen kunne ikke skiftes. Prøv igen.",
@@ -148,7 +148,7 @@ export const voice: Translated = {
     saved: "Stemme gemt for {{name}} · {{voice}}",
     savedAll: "Stemme gemt for alle Bots · {{voice}}",
     hello: "Hej, jeg er {{name}}. Sådan lyder jeg.",
-    member: "Kun den, der har installeret Novogent, kan vælge stemmen.",
+    member: "Kun den, der har installeret Helpovi, kan vælge stemmen.",
     loadError: "Indstillingerne for tale kan ikke hentes. Tjek, at Hermes kører, og prøv igen.",
   },
 };

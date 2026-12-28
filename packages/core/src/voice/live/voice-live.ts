@@ -1,4 +1,4 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
 import { NoMicrophone, type LivePeer } from "../platform.ts";
 import type { LiveLine } from "./line.ts";
 import { LiveCommentaryQueue } from "./voice-live-commentary.ts";

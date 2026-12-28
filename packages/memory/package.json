@@ -1,5 +1,5 @@
 {
-  "name": "@novogent/memory",
+  "name": "@helpovi/memory",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -15,7 +15,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@novogent/config": "workspace:*",
+    "@helpovi/config": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:"
   }

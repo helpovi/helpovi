@@ -6,7 +6,7 @@ export const localModels: Catalog["localModels"] = {
     "Modeli ayarladığın bilgisayarda çalıştır. Gizli ve ücretsizdir, ama çoğu çevrimiçi servisten yavaştır.",
   loadError: "Hermes’e şu an ulaşılamıyor. Çalıştığından emin ol, sonra tekrar dene.",
   unsupported: "Hermes’in bu sürümü bu bilgisayarda model çalıştıramıyor.",
-  readOnly: "Modelleri yalnız Novogent’i kuran kişi değiştirebilir.",
+  readOnly: "Modelleri yalnız Helpovi’yi kuran kişi değiştirebilir.",
   empty: "Hermes’in bu bilgisayar için sunduğu bir model yok.",
   machine: "Bu bilgisayar",
   graphics: "Ekran kartı",

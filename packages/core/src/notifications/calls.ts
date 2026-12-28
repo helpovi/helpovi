@@ -1,5 +1,5 @@
-import type { CallNote, CallWhy, RingingCall } from "@novogent/api/schemas/calls";
-import { inQuietHours } from "@novogent/api/schemas/notifications";
+import type { CallNote, CallWhy, RingingCall } from "@helpovi/api/schemas/calls";
+import { inQuietHours } from "@helpovi/api/schemas/notifications";
 
 import type { DesktopNote, NoteChoices } from "./desktop.ts";
 import { clip, inSentences, NOTE_TITLE_MAX, noteText, type NoteTranslate } from "./notes.ts";

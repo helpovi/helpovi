@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { TranscriptRow } from "@novogent/hermes";
+import type { TranscriptRow } from "@helpovi/hermes";
 
 import { askedIn, headingsOf, linksOf, pagesOf } from "./chat-finds";
 

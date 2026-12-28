@@ -20,7 +20,7 @@ export const PERSON_CHAT_TITLE = /^Private chat [0-9a-f]{16}$/;
  */
 export const TOPIC_ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/;
 
-/** The longest topic title Novogent writes. */
+/** The longest topic title Helpovi writes. */
 export const TOPIC_TITLE_MAX = 80;
 
 /** Refuses a value that is not a topic id before it reaches Hermes. */
@@ -31,7 +31,7 @@ export function assertTopicId(id: string): void {
 /** The conversation is not one of this Bot's topics: another Bot's, a routine run, a group seat or gone. */
 export class NoSuchTopic extends Error {}
 
-/** The title is one Novogent finds a main chat by. */
+/** The title is one Helpovi finds a main chat by. */
 export class TopicTitleTaken extends Error {}
 
 /** The chat has no message with that stored row id to continue from. */
@@ -134,7 +134,7 @@ const sameTitle = (a: string, b: string) =>
   cleanTitle(a).toLowerCase() === cleanTitle(b).toLowerCase();
 
 /**
- * Whether Hermes or Novogent finds a conversation that is no topic by this title: the Bot Chat, a
+ * Whether Hermes or Helpovi finds a conversation that is no topic by this title: the Bot Chat, a
  * person's own main chat (a number behind its title included) or a Bot's copy of a group.
  */
 export const isMainChatTitle = (title: string): boolean =>
@@ -172,7 +172,7 @@ export function toTopic(row: SessionRow, archived: boolean): Topic {
 }
 
 /**
- * A title as Novogent writes it: cleaned as Hermes cleans it, within the limit. Hermes keeps titles
+ * A title as Helpovi writes it: cleaned as Hermes cleans it, within the limit. Hermes keeps titles
  * unique within a profile and gives a taken one to the newest writer, so the title a main chat is
  * found by is never written.
  */

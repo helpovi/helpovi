@@ -208,7 +208,7 @@ export function readPlan(
     const id = bot.role?.split("@")[0];
     const role = id ? catalog.role(id, spoken) : null;
     if (language && role && bot.role !== `${id}@${role.manifest.version}`)
-      problems.push(`bots.${bot.id}: ${bot.role} is not the role this Novogent has`);
+      problems.push(`bots.${bot.id}: ${bot.role} is not the role this Helpovi has`);
     return planBot(folder, bot, role, problems) ?? [];
   });
   const skills = planSkills(folder, manifest, bots, catalog, problems);

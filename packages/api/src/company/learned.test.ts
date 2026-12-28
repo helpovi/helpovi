@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import { keepLearned, readLearned } from "./learned";
 import { forgetChats, forgetTopic } from "./topic-removal";

@@ -1,4 +1,4 @@
-import { extensionOf } from "@novogent/api/schemas/file-kinds";
+import { extensionOf } from "@helpovi/api/schemas/file-kinds";
 
 // Extensions the highlighter knows under another language's name; every other one is its own alias.
 const CODE_LANGUAGE: Record<string, string> = {

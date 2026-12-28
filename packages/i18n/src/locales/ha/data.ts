@@ -24,7 +24,7 @@ export const data: Translated = {
     place: "Inda yake",
     file: "{{file}} a cikin Fayiloli",
     app: "Bayanan manhajar {{app}}",
-    outside: "A wajen Novogent",
+    outside: "A wajen Helpovi",
     source: "Inda ya fito",
     freshAt: "Daidaito na ƙarshe",
     keeper: "Mai kula",

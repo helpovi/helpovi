@@ -1,5 +1,5 @@
-import type { NovogentUpdates } from "@novogent/api/schemas/updates";
-import { pickLanguage, useTranslation } from "@novogent/i18n";
+import type { HelpoviUpdates } from "@helpovi/api/schemas/updates";
+import { pickLanguage, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef } from "react";
 
@@ -7,7 +7,7 @@ import { dateFormat } from "../reader-clock.ts";
 import { useApi } from "./api.ts";
 import { useAccessStatus } from "./settings.ts";
 
-// Novogent's own updates, which the company's owner sees, puts off and installs.
+// Helpovi's own updates, which the company's owner sees, puts off and installs.
 
 /** While an update runs the server goes away and comes back, so the page keeps asking. */
 const RUNNING_MS = 3_000;
@@ -36,7 +36,7 @@ function useUpdateActions() {
   const { orpc, tell } = useApi();
   const queryClient = useQueryClient();
   const key = orpc.updates.state.queryKey();
-  const kept = (next: NovogentUpdates) => queryClient.setQueryData(key, next);
+  const kept = (next: HelpoviUpdates) => queryClient.setQueryData(key, next);
   const failed = (text: string) => () => {
     tell({ tone: "error", text });
     void queryClient.invalidateQueries({ queryKey: key });
@@ -65,10 +65,10 @@ function useUpdateActions() {
 }
 
 export type UpdateActions = ReturnType<typeof useUpdateActions>;
-export type WaitingUpdate = NonNullable<NovogentUpdates["waiting"]>;
+export type WaitingUpdate = NonNullable<HelpoviUpdates["waiting"]>;
 
 /** What the waiting release changes and when it installs, in words. */
-export function useWaitingWords(waiting: WaitingUpdate, way: NovogentUpdates["way"]) {
+export function useWaitingWords(waiting: WaitingUpdate, way: HelpoviUpdates["way"]) {
   const { t, i18n } = useTranslation();
   const moment = useMoment();
   const { hold, from, latest } = waiting;
@@ -92,8 +92,8 @@ export function useWaitingWords(waiting: WaitingUpdate, way: NovogentUpdates["wa
   };
 }
 
-/** Which Novogent runs, whether a newer one waits, and how the last update went. */
-export function useNovogentUpdate() {
+/** Which Helpovi runs, whether a newer one waits, and how the last update went. */
+export function useHelpoviUpdate() {
   const { t } = useTranslation();
   const { orpc } = useApi();
   const moment = useMoment();
@@ -150,7 +150,7 @@ export function useNovogentUpdate() {
 }
 
 /** Why a security update does not install itself and only a person gets it done, or null. */
-function needOf({ waiting, running, way }: NovogentUpdates) {
+function needOf({ waiting, running, way }: HelpoviUpdates) {
   if (!waiting || running || waiting.urgency === "ordinary") return null;
   // Whoever went back from a release chose that.
   if (!waiting.hold || waiting.hold === "ordinary" || waiting.hold === "takenBack") return null;
@@ -159,7 +159,7 @@ function needOf({ waiting, running, way }: NovogentUpdates) {
 }
 
 /** What waits for this server, read now and then for the company's owners; undefined for others. */
-export function useOwnersUpdate(): NovogentUpdates | undefined {
+export function useOwnersUpdate(): HelpoviUpdates | undefined {
   const { orpc } = useApi();
   const { owner } = useAccessStatus();
   return useQuery({

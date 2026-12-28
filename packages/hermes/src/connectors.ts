@@ -8,7 +8,7 @@ import type { BotConnection } from "./connection";
 // Shapes: `tui_gateway/contracts/connectors_operation.py` at the installed version. For a call about
 // a session the client holds, `connectors.operation.status` and `connection.respond` are served.
 
-// Hermes's words for a row, read into Novogent's own: an MCP server is a "connection", a service
+// Hermes's words for a row, read into Helpovi's own: an MCP server is a "connection", a service
 // Hermes reaches through its partner is a "partner", and a row that did not connect is "failed".
 const KIND = { connector: "partner", mcp: "connection", plugin: "plugin", skill: "skill" } as const;
 const ACTION = {
@@ -64,7 +64,7 @@ type RawTarget = z.infer<typeof targetSchema>;
 
 /**
  * An MCP server the Bot would add that is not a plain web address: a program it starts on the
- * server, or one Hermes says nothing about. Novogent adds connections by their address only, so an
+ * server, or one Hermes says nothing about. Helpovi adds connections by their address only, so an
  * answer never approves such a row. The card shows it as one to connect on the Connections page and
  * leaves it open, because Hermes holds the Bot's turn until a person answers every row.
  */

@@ -105,7 +105,7 @@ export interface PromptEvent {
   timeoutS?: number;
 }
 
-/** A gateway notification, reduced to what Novogent uses. Unknown types are dropped. */
+/** A gateway notification, reduced to what Helpovi uses. Unknown types are dropped. */
 export type HermesEvent =
   /** `origin` names a turn Hermes started itself, such as `async_delegation_complete`. */
   | { type: "turn.start"; sessionId: string; origin?: string }
@@ -150,7 +150,7 @@ export type HermesEvent =
       /** Hermes's note when the call needed a person's approval. */
       approval?: string;
       /**
-       * The decision an `escalate` or `ask_to_take_over` call of Novogent's plugin recorded, or the
+       * The decision an `escalate` or `ask_to_take_over` call of Helpovi's plugin recorded, or the
        * draft a held send did.
        */
       decision?: string;
@@ -270,7 +270,7 @@ const endedLesson = z.object({
 
 /**
  * Keeps a call's scalar arguments, cut to a readable length; nested values are left out. The input
- * of a Novogent action is nested, and of it only the name of a routine the Bot made and the id of a
+ * of a Helpovi action is nested, and of it only the name of a routine the Bot made and the id of a
  * lesson it ended stay, for what the chat shows. Of the operations that save to memory or skills
  * stay the facts or the skills' names.
  */
@@ -292,9 +292,9 @@ export function shortArgs(tool: string, args: unknown): ToolArgs | undefined {
     }
     count += 1;
   }
-  const routine = tool === "run_novogent_action" ? madeRoutine.safeParse(args) : null;
+  const routine = tool === "run_helpovi_action" ? madeRoutine.safeParse(args) : null;
   if (routine?.success) out.name = routine.data.input.name.slice(0, MAX_ARG_TEXT);
-  const lesson = tool === "run_novogent_action" ? endedLesson.safeParse(args) : null;
+  const lesson = tool === "run_helpovi_action" ? endedLesson.safeParse(args) : null;
   if (lesson?.success) out.lesson = lesson.data.input.lesson.slice(0, MAX_ARG_TEXT);
   const saves = tool === "memory" || tool === "skill_manage" ? savedParts.safeParse(args) : null;
   if (saves?.success) {
@@ -489,7 +489,7 @@ export const controlSchema = z.object({
 });
 const controlPayload = z.object({ control: controlSchema });
 
-/** Hermes's control object as Novogent's goal and loop. */
+/** Hermes's control object as Helpovi's goal and loop. */
 export function toControl(control: z.infer<typeof controlSchema>): ControlState {
   const { goal, loop } = control;
   return {
@@ -671,7 +671,7 @@ const escalated = z.object({
   result: z.object({ id: z.string().min(1).max(64) }),
 });
 
-/** Novogent's plugin tools whose result names the decision record they made. */
+/** Helpovi's plugin tools whose result names the decision record they made. */
 const RECORDING_TOOLS: ReadonlySet<string> = new Set([
   "escalate",
   "ask_to_take_over",
@@ -680,7 +680,7 @@ const RECORDING_TOOLS: ReadonlySet<string> = new Set([
 
 /**
  * The decision an escalation, a takeover request or a review recorded, from the result of
- * Novogent's plugin tool that made it (parsed or as text); undefined when the call was refused.
+ * Helpovi's plugin tool that made it (parsed or as text); undefined when the call was refused.
  */
 function decisionFrom(result: unknown): string | undefined {
   const value = typeof result === "string" ? safeJson(result) : result;
@@ -688,16 +688,16 @@ function decisionFrom(result: unknown): string | undefined {
   return p.success ? p.data.result.id : undefined;
 }
 
-/** The start of the message with which Novogent's plugin holds such a call (`sources.py`). */
-const CHECK_MARK = "[Novogent check]";
+/** The start of the message with which Helpovi's plugin holds such a call (`sources.py`). */
+const CHECK_MARK = "[Helpovi check]";
 
 /** Whether a call was held once for what the Bot has not read, from its `toolFailure`. */
 export const looksAgain = (failure: string | undefined | false): boolean =>
   typeof failure === "string" && failure.startsWith(CHECK_MARK);
 
-const DRAFT_MARK = /\[Novogent draft ([\w-]{1,64})\]/;
+const DRAFT_MARK = /\[Helpovi draft ([\w-]{1,64})\]/;
 
-/** The draft a held send recorded, named in the block message Novogent's plugin returned for it. */
+/** The draft a held send recorded, named in the block message Helpovi's plugin returned for it. */
 function draftFrom(result: unknown): string | undefined {
   const raw = typeof result === "string" ? result : JSON.stringify(result ?? null);
   return DRAFT_MARK.exec(raw)?.[1];
@@ -905,7 +905,7 @@ export function normalizeEvent(raw: RawGatewayEvent): HermesEvent | null {
         ...(clarify ? { clarify } : {}),
         ...(note.success ? { approval: note.data.approval } : {}),
         ...(decision ? { decision } : {}),
-        // The words of a held call are for the Bot; a person reads Novogent's own line.
+        // The words of a held call are for the Bot; a person reads Helpovi's own line.
         ...(looksAgain(failure)
           ? { looksAgain: true }
           : typeof failure === "string"

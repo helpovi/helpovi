@@ -1,4 +1,4 @@
-import { routines } from "@novogent/hermes";
+import { routines } from "@helpovi/hermes";
 
 import { currentPerson } from "../access/access";
 import { authorityOf } from "../access/authority";

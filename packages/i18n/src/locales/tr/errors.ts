@@ -1,7 +1,7 @@
 import type { Catalog } from "../en";
 
 export const errors: Catalog["errors"] = {
-  signUpClosed: "Yeni hesap için davet gerekiyor. Novogent’i kuran kişiden bir bağlantı iste.",
+  signUpClosed: "Yeni hesap için davet gerekiyor. Helpovi’yi kuran kişiden bir bağlantı iste.",
   invitationInvalid:
     "Bu davet bağlantısı çalışmıyor. Tamamını kopyaladığından emin ol ya da yeni bir bağlantı iste.",
   invitationExpired: "Bu davetin süresi doldu. Yeni bir bağlantı iste.",
@@ -18,7 +18,7 @@ export const errors: Catalog["errors"] = {
   passwordAlreadySet: "Bu hesabın zaten bir parolası var. Değiştirmek için sayfayı yenile.",
   passkeyCancelled: "Geçiş anahtarı penceresi kapandı. Hazır olduğunda tekrar dene.",
   passkeyWrongAddress:
-    "Geçiş anahtarları bu çalışma alanının ana adresinde çalışır. Novogent’i orada aç ya da parolanı kullan.",
+    "Geçiş anahtarları bu çalışma alanının ana adresinde çalışır. Helpovi’yi orada aç ya da parolanı kullan.",
   passkeyExists: "Bu cihazda bu hesap için zaten bir geçiş anahtarı var.",
   passkeyNotRecognized:
     "Bu geçiş anahtarı artık burada kayıtlı değil. Parolanla giriş yap, sonra yenisini ekle.",
@@ -34,7 +34,7 @@ export const errors: Catalog["errors"] = {
   forbidden: "Hesabının buna izni yok. Bir sahipten iste.",
   unknown: "Bir sorun çıktı. Tekrar dene.",
   page: "Bu sayfa açılamadı.",
-  pageUpdated: "Novogent güncellendi. Yeni sürüm yükleniyor…",
+  pageUpdated: "Helpovi güncellendi. Yeni sürüm yükleniyor…",
   pageRetry: "Yeniden yükle",
   noPage: "Bu adreste bir şey yok.",
   noPageBody: "Bağlantı eski olabilir ya da bir parçası eksiktir.",

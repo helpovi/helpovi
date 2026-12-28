@@ -1,10 +1,10 @@
-import type { TurnFailure } from "@novogent/api/schemas/turn-failure";
-import { hasFormatting, type Aside, type BudgetStopper } from "@novogent/core";
-import { useAccessStatus, useFailedWords, useStopWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants, IconButton } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
-import { Spinner } from "@novogent/ui/components/spinner";
+import type { TurnFailure } from "@helpovi/api/schemas/turn-failure";
+import { hasFormatting, type Aside, type BudgetStopper } from "@helpovi/core";
+import { useAccessStatus, useFailedWords, useStopWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants, IconButton } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { Link } from "@tanstack/react-router";
 import {
   AlertCircle,

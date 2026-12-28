@@ -1,4 +1,4 @@
-import { Field, Input } from "@novogent/ui/components/field";
+import { Field, Input } from "@helpovi/ui/components/field";
 import type { ComponentProps } from "react";
 
 /** A field for a memory space's key, hidden as it is typed. */

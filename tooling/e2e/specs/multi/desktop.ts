@@ -22,7 +22,7 @@ export async function desktopControl(
   primary: string,
 ) {
   const session = await prepareDesktop();
-  const scratch = mkdtempSync(join(tmpdir(), "novogent-company-windows-"));
+  const scratch = mkdtempSync(join(tmpdir(), "helpovi-company-windows-"));
   const config = join(scratch, "config");
   let leaked = false;
   const control = createServer((request, response) => {
@@ -33,7 +33,7 @@ export async function desktopControl(
       "cache-control": "no-store",
     });
     response.end(`<!doctype html><html lang="en"><title>Control</title><body><h1>Other company</h1>
-      <script>window.novogentDesktop?.onOpen(() => document.body.dataset.opened = "true");</script></body></html>`);
+      <script>window.helpoviDesktop?.onOpen(() => document.body.dataset.opened = "true");</script></body></html>`);
   });
   let shell: ElectronApplication | undefined;
   const stop = async () => {
@@ -72,7 +72,7 @@ export async function desktopControl(
       await expect(separate.locator("body")).not.toHaveAttribute("data-opened", "true");
       await separate.reload();
       await expect(separate.locator("h1")).toHaveText("Other company");
-      expect(await separate.evaluate(() => typeof window.novogentDesktop?.onOpen)).toBe("function");
+      expect(await separate.evaluate(() => typeof window.helpoviDesktop?.onOpen)).toBe("function");
       expect(leaked).toBe(false);
     };
     await check();

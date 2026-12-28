@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const connections: Translated = {
   title: "连接器",
   intro: "{{name}} 可以替你使用的连接器，每个只需登录一次。",
-  insecure: "大多数连接器只能通过 HTTPS 或在这台电脑上登录。请通过 HTTPS 打开 Novogent 再连接。",
+  insecure: "大多数连接器只能通过 HTTPS 或在这台电脑上登录。请通过 HTTPS 打开 Helpovi 再连接。",
   search: "搜索连接器",
   noMatch: "没有找到与“{{query}}”匹配的连接器。",
   onBot: "{{name}} 正在使用",
@@ -35,7 +35,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "正在打开 {{service}}…",
-    signInNote: "登录在 {{service}} 自己的页面上完成，Novogent 不会看到你的密码。",
+    signInNote: "登录在 {{service}} 自己的页面上完成，Helpovi 不会看到你的密码。",
     openNote: "{{service}} 添加后即可使用，无需登录。",
     signingIn: "请在 {{service}} 的页面上登录，然后回到这里。",
     openAgain: "重新打开登录页面",
@@ -66,7 +66,7 @@ export const connections: Translated = {
     partner:
       "{{app}} 通过 Hermes 的开发者 Nous Research 连接。Bot 在那里读取或修改的内容会经过 Nous Research 的服务器。连接是免费的。",
     asked:
-      "账号连接期间，Novogent 大约每小时一次，以及在使用它的定时任务运行前不久，向 Nous Research 询问它是否仍在登录状态。Novogent 不会读取你的邮件、日历或消息。",
+      "账号连接期间，Helpovi 大约每小时一次，以及在使用它的定时任务运行前不久，向 Nous Research 询问它是否仍在登录状态。Helpovi 不会读取你的邮件、日历或消息。",
     signInWith: "用 {{service}} 登录",
     asking: "正在请求登录页面…",
     waiting: "在打开的页面完成登录，然后回到这里。本页面会自动更新。",
@@ -155,8 +155,8 @@ export const connections: Translated = {
   },
   failure: {
     notAllowed: "这个服务还不允许 Hermes 登录。",
-    insecure: "这个服务只能在安全的网址上登录。请通过 HTTPS 打开 Novogent 再连接。",
-    returnRefused: "这个服务没有接受 Novogent 的网址。",
+    insecure: "这个服务只能在安全的网址上登录。请通过 HTTPS 打开 Helpovi 再连接。",
+    returnRefused: "这个服务没有接受 Helpovi 的网址。",
     expired: "登录超时，请重试。",
     rejected: "登录已在服务的页面上取消。",
     failed: "连接失败，请稍后重试。",
@@ -190,14 +190,14 @@ export const connections: Translated = {
   return: {
     title: "登录",
     finishing: "正在完成登录…",
-    received: "已登录 {{service}}。你可以关闭这个标签页，回到 Novogent。",
-    expired: "这次登录已失效，请回到 Novogent 重新连接 {{service}}。",
+    received: "已登录 {{service}}。你可以关闭这个标签页，回到 Helpovi。",
+    expired: "这次登录已失效，请回到 Helpovi 重新连接 {{service}}。",
     used: "这次登录已经完成，可以关闭这个标签页。",
     refused: "这次登录由其他人发起。请用你自己的账号连接 {{service}}。",
-    signedOut: "请在这个浏览器中登录 Novogent，然后重新连接 {{service}}。",
-    failed: "登录未能完成，请回到 Novogent 重试。",
+    signedOut: "请在这个浏览器中登录 Helpovi，然后重新连接 {{service}}。",
+    failed: "登录未能完成，请回到 Helpovi 重试。",
     denied: "登录已在 {{service}} 的页面上取消。",
-    goBack: "回到 Novogent",
+    goBack: "回到 Helpovi",
   },
   card: {
     title_other: "{{name}} 想添加 {{count}} 个连接器",

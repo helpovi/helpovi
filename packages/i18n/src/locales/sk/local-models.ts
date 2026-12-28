@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Spustite model na počítači, ktorý nastavujete. Je to súkromné a zadarmo, ale pomalšie než väčšina online služieb.",
   loadError: "S Hermesom sa teraz nedá spojiť. Skontrolujte, či beží, a skúste to znova.",
   unsupported: "Táto verzia Hermesu nedokáže na tomto počítači spúšťať modely.",
-  readOnly: "Tieto modely môže meniť iba ten, kto nainštaloval Novogent.",
+  readOnly: "Tieto modely môže meniť iba ten, kto nainštaloval Helpovi.",
   empty: "Hermes nemá pre tento počítač v ponuke žiadne modely.",
   machine: "Tento počítač",
   graphics: "Grafická karta",

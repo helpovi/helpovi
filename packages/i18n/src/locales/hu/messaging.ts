@@ -254,7 +254,7 @@ export const messaging: Translated = {
     tokenOpen: "Van már botod a BotFathertől?",
     tokenLabel: "Bot tokenje",
     tokenHint:
-      "Ezt a tokent a BotFather adja, amikor botot készítesz. A Novogent többé nem mutatja meg.",
+      "Ezt a tokent a BotFather adja, amikor botot készítesz. A Helpovi többé nem mutatja meg.",
     tokenInvalid: "Ez nem tűnik bot tokenjének. Másold ki újra a BotFather üzenetéből.",
     tokenRefused: "A Hermes nem fogadta el ezt a tokent. Másold ki újra a BotFather üzenetéből.",
     tokenSave: "Bot csatlakoztatása",
@@ -281,7 +281,7 @@ export const messaging: Translated = {
     stepLinked:
       "Koppints a „Kapcsolt eszközök” (Linked devices), majd az „Eszköz összekapcsolása” (Link a device) lehetőségre.",
     stepScan: "Irányítsd a kamerát erre a kódra.",
-    ownPhone: "Ezen a telefonon vagy? Nyisd meg a Novogentet egy számítógépen, és onnan olvasd be.",
+    ownPhone: "Ezen a telefonon vagy? Nyisd meg a Helpovit egy számítógépen, és onnan olvasd be.",
     waiting: "Várakozás a WhatsAppra",
     saving: "{{name}} csatlakoztatása",
     savingAs: "Kapcsolat ellenőrzése: {{account}}…",

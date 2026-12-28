@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "rántí honcho gbàgbé memory",
       server: "hermes ìlera ibi ìpamọ́ dísìkì mú dójú ìwọ̀n update",
       deleted: "ìdọ̀tí dá padà mú padà trash",
-      about: "novogent ẹ̀yà ìwé àṣẹ ohun tuntun version",
+      about: "helpovi ẹ̀yà ìwé àṣẹ ohun tuntun version",
     },
     home: "ilé ìbẹ̀rẹ̀ ìtàkùrọ̀sọ àtòjọ home",
     settings: "àṣàyàn ìrísí èdè àkáǹtì settings",

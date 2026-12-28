@@ -258,7 +258,7 @@ export const shell: Translated = {
     account: "Kont u spazju tax-xogħol",
     lost: "Il-konnessjoni ntilfet",
     lostHint:
-      "Is-server ta’ Novogent mhux qed jirrispondi. Din il-paġna terġa’ tikkonnettja waħedha.",
+      "Is-server ta’ Helpovi mhux qed jirrispondi. Din il-paġna terġa’ tikkonnettja waħedha.",
     offline: "M’għandekx konnessjoni",
     offlineHint: "Dan l-apparat m’għandux konnessjoni. Il-paġna tkompli meta terġa’ tiġi.",
     fold: "Ċekken il-menu",

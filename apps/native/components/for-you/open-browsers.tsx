@@ -1,6 +1,6 @@
-import type { OpenBrowser } from "@novogent/api/schemas/repairs";
-import { openBrowserStanding } from "@novogent/core";
-import { useOpenBrowserWords } from "@novogent/core/queries";
+import type { OpenBrowser } from "@helpovi/api/schemas/repairs";
+import { openBrowserStanding } from "@helpovi/core";
+import { useOpenBrowserWords } from "@helpovi/core/queries";
 import { CircleAlert } from "lucide-react-native";
 
 import { useBotNames } from "@/components/company/rule-change";

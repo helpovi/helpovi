@@ -7,7 +7,7 @@ import { contextBridge, ipcRenderer } from "electron";
 import { SCREEN_CHANNELS } from "../shared/screen.ts";
 
 contextBridge.exposeInMainWorld(
-  "novogentScreen",
+  "helpoviScreen",
   Object.freeze({
     state: () => ipcRenderer.invoke(SCREEN_CHANNELS.state),
     ready: () => ipcRenderer.send(SCREEN_CHANNELS.ready),

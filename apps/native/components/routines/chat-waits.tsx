@@ -1,10 +1,10 @@
-import type { PlacedWait } from "@novogent/api/schemas/waits";
-import { useBotOf, useEveryWait, usePlacedWait } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Card } from "@novogent/ui-native/components/list";
-import { LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { PlacedWait } from "@helpovi/api/schemas/waits";
+import { useBotOf, useEveryWait, usePlacedWait } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Card } from "@helpovi/ui-native/components/list";
+import { LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";

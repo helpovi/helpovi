@@ -1,7 +1,7 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { expo } from "@better-auth/expo";
-import type { Database } from "@novogent/db";
-import * as schema from "@novogent/db/schema/auth";
+import type { Database } from "@helpovi/db";
+import * as schema from "@helpovi/db/schema/auth";
 import { betterAuth } from "better-auth";
 
 import { accessRules } from "./access";
@@ -22,9 +22,9 @@ import { authenticatorCodes, UNUSED_TWO_FACTOR_PATHS } from "./two-factor";
 export { trustedOriginsFor, type AuthConfig };
 
 /** Where `createSignIn` tells better-auth the caller's address; it replaces what a caller sends. */
-const CLIENT_ADDRESS = "x-novogent-client-address";
+const CLIENT_ADDRESS = "x-helpovi-client-address";
 /** The `address:port` of this computer the caller reached; it too replaces what a caller sends. */
-const REACHED_ADDRESS = "x-novogent-reached-address";
+const REACHED_ADDRESS = "x-helpovi-reached-address";
 
 /**
  * The cookies a sign-in sets: Secure, for every https address and for localhost, or plain, for an
@@ -32,7 +32,7 @@ const REACHED_ADDRESS = "x-novogent-reached-address";
  */
 export type CookieSecurity = "secure" | "plain";
 
-/** What better-auth serves and no Novogent client asks for; each would only be one more way in. */
+/** What better-auth serves and no Helpovi client asks for; each would only be one more way in. */
 const UNUSED_PATHS = [
   "/account-info",
   "/change-email",
@@ -84,7 +84,7 @@ export function createAuth(
         },
       },
     },
-    ...accessRules(database, admitted, env.NOVOGENT_OWNER_CODE),
+    ...accessRules(database, admitted, env.HELPOVI_OWNER_CODE),
     secret: env.BETTER_AUTH_SECRET,
     // One server answers at several trusted addresses (localhost, a LAN name, a tunnel domain), each
     // with its own cookies and passkeys; a request naming any other host is answered as BETTER_AUTH_URL.
@@ -101,7 +101,7 @@ export function createAuth(
     },
     plugins: [
       expo(),
-      ...passkeys(database, admitted, env.NOVOGENT_OWNER_CODE),
+      ...passkeys(database, admitted, env.HELPOVI_OWNER_CODE),
       passwordFallback(),
       ...authenticatorCodes(),
       ...desktopSignIn(env.CORS_ORIGIN),

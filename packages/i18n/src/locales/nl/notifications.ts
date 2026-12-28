@@ -148,23 +148,23 @@ export const notifications: Translated = {
     title: "Meldingen",
     toggle: "Meldingen",
     about:
-      "Je krijgt een melding als een Bot klaar is, je nodig heeft of nieuws heeft uit een routine, ook als Novogent dicht is.",
+      "Je krijgt een melding als een Bot klaar is, je nodig heeft of nieuws heeft uit een routine, ook als Helpovi dicht is.",
     android:
       "Wil je meldingen meteen krijgen, zet dan in de Android-instellingen het batterijgebruik van je browser op Onbeperkt.",
     blocked:
-      "Meldingen van Novogent zijn geblokkeerd. Sta ze voor deze site toe in de instellingen van je browser en zet ze daarna hier aan.",
+      "Meldingen van Helpovi zijn geblokkeerd. Sta ze voor deze site toe in de instellingen van je browser en zet ze daarna hier aan.",
     insecure:
-      "Meldingen werken alleen op een beveiligd adres. Open Novogent op het https-adres om ze aan te zetten.",
+      "Meldingen werken alleen op een beveiligd adres. Open Helpovi op het https-adres om ze aan te zetten.",
     desktop: "Zolang de desktopapp draait, toont die zelf de meldingen, volgens wat je hier kiest.",
-    unsupported: "Deze browser kan geen meldingen van Novogent ontvangen.",
-    homeScreenPhone: "Wil je meldingen op deze iPhone, zet Novogent dan op je beginscherm.",
-    homeScreenPad: "Wil je meldingen op deze iPad, zet Novogent dan op je beginscherm.",
+    unsupported: "Deze browser kan geen meldingen van Helpovi ontvangen.",
+    homeScreenPhone: "Wil je meldingen op deze iPhone, zet Helpovi dan op je beginscherm.",
+    homeScreenPad: "Wil je meldingen op deze iPad, zet Helpovi dan op je beginscherm.",
     homeScreenSteps:
-      "Tik op Deel en kies Zet op beginscherm. Open Novogent vanaf je beginscherm en zet meldingen hier aan.",
+      "Tik op Deel en kies Zet op beginscherm. Open Helpovi vanaf je beginscherm en zet meldingen hier aan.",
     noPush:
       "Meldingen aanzetten is in deze browser niet gelukt. Zit je in een privévenster, probeer dan een gewoon venster.",
     unreachable:
-      "Meldingen aanzetten is niet gelukt, omdat Novogent niet bereikbaar is. Controleer je verbinding en probeer het opnieuw.",
+      "Meldingen aanzetten is niet gelukt, omdat Helpovi niet bereikbaar is. Controleer je verbinding en probeer het opnieuw.",
     loadError: "Je instellingen voor meldingen laden is niet gelukt.",
     test: "Testmelding versturen",
     testNote: "Naar dit apparaat, om te zien of meldingen aankomen.",
@@ -222,9 +222,9 @@ export const notifications: Translated = {
       title: "Oproepen",
       toggle: "Bots mogen me bellen",
       off: "Geen enkele Bot belt je hier.",
-      on: "Oproepen gaan over waar Novogent openstaat, nooit tijdens stille uren.",
+      on: "Oproepen gaan over waar Helpovi openstaat, nooit tijdens stille uren.",
       onOwnQuiet:
-        "Oproepen gaan over waar Novogent openstaat. Tijdens stille uren alleen voor iets belangrijks.",
+        "Oproepen gaan over waar Helpovi openstaat. Tijdens stille uren alleen voor iets belangrijks.",
       asked: "Als ik vraag om gebeld te worden",
       askedNote: "Bijvoorbeeld: “Bel me als het klaar is”.",
       notAskedBots: "Bots die niet meer bellen als je erom vraagt",

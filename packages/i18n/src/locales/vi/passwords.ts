@@ -104,7 +104,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Khóa",
-    note: "Khóa mà các kết nối và dịch vụ cấp cho {{name}} nằm ở đây, cạnh những khóa bạn thêm để Bot chạy lệnh. Novogent không bao giờ hiện giá trị của khóa.",
+    note: "Khóa mà các kết nối và dịch vụ cấp cho {{name}} nằm ở đây, cạnh những khóa bạn thêm để Bot chạy lệnh. Helpovi không bao giờ hiện giá trị của khóa.",
     empty:
       "Chưa có khóa nào. Khi {{name}} thêm một kết nối cần khóa, khóa đó sẽ hiện ở đây. Bạn cũng có thể tự thêm khóa cho script hoặc lệnh.",
     add: "Thêm khóa",

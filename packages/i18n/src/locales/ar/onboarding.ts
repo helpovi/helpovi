@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "تخطي",
   welcome: {
-    title: "تعرّف على Novogent",
+    title: "تعرّف على Helpovi",
     body: "بوتات تعمل من أجلك على جهازك.",
     start: "بدء الاستخدام",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "اضبطه على ذوقك",
     body: "اختر اللغة والمظهر. يمكنك تغييرهما في أي وقت من الإعدادات.",
     detected: "حسب لغة هذا الجهاز.",
-    fallback: "لغة هذا الجهاز غير متوفرة في Novogent بعد، لذا يبدأ بالإنجليزية.",
+    fallback: "لغة هذا الجهاز غير متوفرة في Helpovi بعد، لذا يبدأ بالإنجليزية.",
     continue: "متابعة",
   },
   ready: {
     title: "جارٍ التجهيز",
-    body: "يتصل Novogent بـ Hermes.",
+    body: "يتصل Helpovi بـ Hermes.",
     slow: "ما زال العمل جاريًا. قد يستغرق التشغيل الأول دقيقة أو دقيقتين.",
     failedTitle: "تعذّر الوصول إلى Hermes",
     failedBody:
-      "يتعذّر على خادم Novogent الوصول إلى Hermes. تأكّد من أن Hermes يعمل، ثم حاول مرة أخرى.",
+      "يتعذّر على خادم Helpovi الوصول إلى Hermes. تأكّد من أن Hermes يعمل، ثم حاول مرة أخرى.",
     retry: "إعادة المحاولة",
     later: "التخطي الآن",
   },
@@ -43,7 +43,7 @@ export const onboarding: Translated = {
     body: "هذا أول بوت ستتحدث معه. يمكنك تغيير اسمه في أي وقت.",
   },
   purpose: {
-    title: "كيف تنوي استخدام Novogent؟",
+    title: "كيف تنوي استخدام Helpovi؟",
     body: "يحدد اختيارك ترتيب القائمة وبداية أول محادثة مع البوت، وتبقى كل الميزات متاحة لك.",
     personal: {
       title: "مساعد شخصي",
@@ -116,7 +116,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "ما زالت مساحة العمل قيد الإعداد",
-    body: "لم يكتمل إعداد Novogent بعد. ستنتقل هذه الصفحة إلى الخطوة التالية تلقائيًا عند اكتماله.",
+    body: "لم يكتمل إعداد Helpovi بعد. ستنتقل هذه الصفحة إلى الخطوة التالية تلقائيًا عند اكتماله.",
     model: "الخطوة المتبقية: نموذج تفكّر به البوتات.",
     bot: "ما زال البوت الرئيسي قيد التجهيز.",
     lookAround: "إلقاء نظرة على أي حال",

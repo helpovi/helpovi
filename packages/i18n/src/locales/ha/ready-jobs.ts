@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Yana buƙatar kalandar Google",
     signInMail: "Ana buƙatar sake shiga asusun Gmail",
     signInCalendar: "Ana buƙatar sake shiga kalandar Google",
-    askOwner: "Ku nemi mai mallakar wannan Novogent ya haɗa shi.",
+    askOwner: "Ku nemi mai mallakar wannan Helpovi ya haɗa shi.",
     unread: "An kasa duba asusan",
     done: "An riga an kafa shi da {{bots}}",
   },
@@ -96,7 +96,7 @@ export const readyJobs: Translated = {
       "Wannan Bot ya riƙa duba asusunku da aka haɗa lokaci zuwa lokaci, ya gaya muku abin da ke buƙatarku?",
     does: "Yana karanta imel da kalandar da aka haɗa, yana kawo kati ɗaya ne iyaka kowane lokaci, ku kaɗai.",
     never:
-      "Novogent na ƙin duk wani abu dabam yayin dubawa: ba ya aika komai, ba ya canza komai kuma ba ya buɗe shafin intanet. Yana iya barin daftari a akwatin imel ɗinku.",
+      "Helpovi na ƙin duk wani abu dabam yayin dubawa: ba ya aika komai, ba ya canza komai kuma ba ya buɗe shafin intanet. Yana iya barin daftari a akwatin imel ɗinku.",
     cost: "Kowace dubawa na ɗan amfani da asusun AI ɗinku, kowace rana.",
     often: "Sau nawa a rana?",
     times_one: "Sau ɗaya",
@@ -141,9 +141,9 @@ export const readyJobs: Translated = {
     loadError: "Yanzu ba za a iya loda wannan shafin ba. Ku sake gwadawa.",
     learn: {
       title: "Koya daga imel ɗin da kuka aika",
-      text: "Novogent zai karanta tattaunawa {{count}} da kuka amsa, ya tsaya, ya nuna muku abin da ya koya. Za ku riƙe, ku canza ko ku goge kowane ɓangare. Babu Bot da ke amfani da abin da ba ku riƙe ba.",
+      text: "Helpovi zai karanta tattaunawa {{count}} da kuka amsa, ya tsaya, ya nuna muku abin da ya koya. Za ku riƙe, ku canza ko ku goge kowane ɓangare. Babu Bot da ke amfani da abin da ba ku riƙe ba.",
       privacy:
-        "Sabis ɗin AI da {{bot}} ke amfani da shi ne ke karanta waɗannan imel ɗin. Novogent na fara ɓoye adiresoshi, dogayen lambobi da sunayen da ya gane, kuma ba ya ajiye imel.",
+        "Sabis ɗin AI da {{bot}} ke amfani da shi ne ke karanta waɗannan imel ɗin. Helpovi na fara ɓoye adiresoshi, dogayen lambobi da sunayen da ya gane, kuma ba ya ajiye imel.",
       mailbox: "Akwatin imel",
       by: "Waɗanne tattaunawa?",
       byLabel: "Lakabi",
@@ -164,7 +164,7 @@ export const readyJobs: Translated = {
       ask: "Babu Bot ɗinku da ke da akwatin imel tukuna. Ku nemi mai mallakar wannan wurin aiki ya haɗa ɗaya.",
       open: "Buɗe haɗe-haɗe",
       notOwn:
-        "Novogent ba zai iya gane ko {{mailbox}} naku ne ba, kuma wanda ya shiga akwatin imel ne kaɗai zai iya ba da izinin karanta shi. Idan naku ne, ku cire shi a Haɗe-haɗe ku sake shiga da kanku.",
+        "Helpovi ba zai iya gane ko {{mailbox}} naku ne ba, kuma wanda ya shiga akwatin imel ne kaɗai zai iya ba da izinin karanta shi. Idan naku ne, ku cire shi a Haɗe-haɗe ku sake shiga da kanku.",
       notOwnAsk:
         "Wani ne ya shiga akwatin imel da Bots ɗinku ke amfani da shi, kuma shi kaɗai zai iya ba da izinin karanta shi. Masu mallakar wannan wurin aiki ne ke haɗa akwatunan imel.",
       nameless:
@@ -206,16 +206,16 @@ export const readyJobs: Translated = {
     forgotten: "An goge duk abin da aka koya daga imel ɗinku.",
     offer: {
       title: "A koyi yadda kuke amsawa?",
-      text: "Novogent na iya karanta tattaunawa 30 da kuka amsa, don daftari su yi kama da naku. Ku kuke zaɓar waɗanda za a karanta, ku duba abin da ya koya. Sabis ɗin AI na Bot ne ke karanta waɗannan imel ɗin.",
+      text: "Helpovi na iya karanta tattaunawa 30 da kuka amsa, don daftari su yi kama da naku. Ku kuke zaɓar waɗanda za a karanta, ku duba abin da ya koya. Sabis ɗin AI na Bot ne ke karanta waɗannan imel ɗin.",
       open: "Duba yadda yake aiki",
       notNow: "Ba yanzu ba",
     },
     trouble: {
       signIn: "Lokacin shiga na wannan akwatin imel ya ƙare. Ku sake shiga a Haɗe-haɗe na Bot.",
       unreadable:
-        "Sabis ɗin imel bai ba da amsar da Novogent zai iya karantawa ba. Ku sake gwadawa.",
+        "Sabis ɗin imel bai ba da amsar da Helpovi zai iya karantawa ba. Ku sake gwadawa.",
       account:
-        "Wani akwatin imel ne ya amsa, ba wanda kuka zaɓa ba, don haka Novogent ya tsaya bai ajiye komai ba.",
+        "Wani akwatin imel ne ya amsa, ba wanda kuka zaɓa ba, don haka Helpovi ya tsaya bai ajiye komai ba.",
       signedOut: "Ba a shiga asusun AI na wannan Bot ba. Ku sake shiga a Saituna > Models.",
       model: "Sabis ɗin AI na Bot bai ba da amsa mai amfani ba. Ku sake gwadawa.",
       interrupted: "An katse karatun. Ku sake gwadawa.",

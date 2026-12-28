@@ -1,8 +1,8 @@
-import type { Repeat } from "@novogent/api/schemas/actions";
-import { useRepeat } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Repeat } from "@helpovi/api/schemas/actions";
+import { useRepeat } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Repeat as RepeatIcon } from "lucide-react-native";
 
 import { useBotRights } from "@/components/bot-page/rights";

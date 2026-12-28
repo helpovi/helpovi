@@ -155,7 +155,7 @@ export const roster: Translated = {
     unreachableTitle: "Hermes ist nicht erreichbar",
     unreachableText: "Prüfe, ob Hermes läuft, und versuch es noch einmal.",
     offlineTitle: "Du bist offline",
-    offlineText: "Novogent ist wieder da, sobald du verbunden bist.",
+    offlineText: "Helpovi ist wieder da, sobald du verbunden bist.",
     noneTitle: "Für dich ist noch kein Bot freigeschaltet",
     noneText:
       "Bitte einen Admin, einen Bot für dich freizuschalten. Er erscheint dann sofort hier.",

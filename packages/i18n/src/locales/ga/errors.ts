@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Teastaíonn cuireadh chun cuntas nua a oscailt. Iarr nasc ar an duine a shuiteáil Novogent.",
+    "Teastaíonn cuireadh chun cuntas nua a oscailt. Iarr nasc ar an duine a shuiteáil Helpovi.",
   invitationInvalid:
     "Ní oibríonn an nasc cuiridh seo. Féach ar chóipeáil tú é ina iomláine, nó iarr ceann nua.",
   invitationExpired: "Chuaigh an cuireadh seo as feidhm. Iarr nasc nua.",
@@ -21,7 +21,7 @@ export const errors: Translated = {
     "Tá pasfhocal ar an gcuntas seo cheana. Athlódáil an leathanach chun é a athrú.",
   passkeyCancelled: "Dúnadh fuinneog na paseochrach. Bain triail eile as nuair a bheidh tú réidh.",
   passkeyWrongAddress:
-    "Oibríonn paseochracha ag príomhsheoladh an spáis oibre seo. Oscail Novogent ansin nó úsáid do phasfhocal.",
+    "Oibríonn paseochracha ag príomhsheoladh an spáis oibre seo. Oscail Helpovi ansin nó úsáid do phasfhocal.",
   passkeyExists: "Tá paseochair don chuntas seo ar an ngléas seo cheana.",
   passkeyNotRecognized:
     "Níl an phaseochair seo cláraithe anseo a thuilleadh. Logáil isteach le do phasfhocal, ansin cuir ceann nua leis.",
@@ -37,7 +37,7 @@ export const errors: Translated = {
   forbidden: "Níl cead ag do chuntas é seo a dhéanamh. Iarr ar úinéir.",
   unknown: "Chuaigh rud éigin amú. Bain triail eile as.",
   page: "Níorbh fhéidir an leathanach seo a oscailt.",
-  pageUpdated: "Nuashonraíodh Novogent. An leagan nua á lódáil…",
+  pageUpdated: "Nuashonraíodh Helpovi. An leagan nua á lódáil…",
   pageRetry: "Lódáil arís",
   noPage: "Níl aon rud ag an seoladh seo.",
   noPageBody: "B’fhéidir go bhfuil an nasc sean, nó go bhfuil cuid de ar iarraidh.",

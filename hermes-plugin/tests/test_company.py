@@ -22,7 +22,7 @@ OTHER = "B" * 42 + "A"
 
 
 class Server:
-    """Answers the tool route as the Novogent server does, recording each call."""
+    """Answers the tool route as the Helpovi server does, recording each call."""
 
     def __init__(self, token=TOKEN):
         self.calls = []
@@ -38,7 +38,7 @@ class Server:
                 body = json.loads(self.rfile.read(int(self.headers["content-length"])))
                 server.calls.append((self.path, self.headers.get("authorization"), body))
                 if self.headers.get("authorization") != f"Bearer {token}":
-                    self._answer(401, {"ok": False, "error": "The Novogent token is missing or out of date."})
+                    self._answer(401, {"ok": False, "error": "The Helpovi token is missing or out of date."})
                 elif server.redirect:
                     code, location = server.redirect
                     self.send_response(code)
@@ -77,20 +77,20 @@ class CompanyTest(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         root = Path(folder.name)
-        (root / "novogent").mkdir()
+        (root / "helpovi").mkdir()
         return root
 
     def channel(self, url, token=TOKEN, root=None):
-        file = (root or self.root) / "novogent" / "server.json"
+        file = (root or self.root) / "helpovi" / "server.json"
         file.write_text(json.dumps({"url": url, "token": token, "pid": os.getpid()}))
 
     def test_a_file_for_every_bot_is_empty_before_the_server_wrote_it(self):
         self.assertEqual(company.read_text(self.root, company.POLICY_FILE), "")
-        (self.root / "novogent" / "operating-policy.md").write_text("# Operating policy\n", encoding="utf-8")
+        (self.root / "helpovi" / "operating-policy.md").write_text("# Operating policy\n", encoding="utf-8")
         self.assertEqual(company.read_text(self.root, company.POLICY_FILE), "# Operating policy\n")
 
     def test_a_file_with_a_part_for_each_bot_gives_the_calling_bot_its_own(self):
-        ratings = self.root / "novogent" / company.RATINGS_FILE
+        ratings = self.root / "helpovi" / company.RATINGS_FILE
         self.assertEqual(company.read_own_section(self.root, company.RATINGS_FILE, "ada"), "")
         ratings.write_text(json.dumps({"ada": "## How people took your cards\n", "bora": "x"}))
         self.assertEqual(
@@ -125,7 +125,7 @@ class CompanyTest(unittest.TestCase):
         server = Server()
         self.addCleanup(server.close)
         self.channel(server.origin)
-        (self.root / "novogent" / "held-sends.json").write_text(json.dumps({"hold": True}))
+        (self.root / "helpovi" / "held-sends.json").write_text(json.dumps({"hold": True}))
         args = {"session_id": "forged", "session": "forged", "event_id": "forged", "tool_call_id": "forged"}
         with mock.patch.object(company, "_root", return_value=self.root), mock.patch.object(
             company, "_profile", return_value="ada"
@@ -199,7 +199,7 @@ class CompanyTest(unittest.TestCase):
         self.addCleanup(server.close)
         self.channel(server.origin, token=OTHER)
         answer = company.call_server(self.root, "record_decision", "ada", {"title": "x"})
-        self.assertEqual(answer, {"ok": False, "error": "The Novogent token is missing or out of date."})
+        self.assertEqual(answer, {"ok": False, "error": "The Helpovi token is missing or out of date."})
 
     def test_no_server_is_a_refusal_the_bot_can_carry_on_from(self):
         answer = company.call_server(self.root, "record_decision", "ada", {"title": "x"})
@@ -222,7 +222,7 @@ class CompanyTest(unittest.TestCase):
         origin = f"http://127.0.0.1:{listener.getsockname()[1]}"
         for pid in (ended.pid, running.pid, 1, None, 0, -1, "1"):
             with self.subTest(pid=pid):
-                (self.root / "novogent" / "server.json").write_text(
+                (self.root / "helpovi" / "server.json").write_text(
                     json.dumps({"url": origin, "token": TOKEN, "pid": pid})
                 )
                 answer = company.call_server(self.root, "record_decision", "ada", {})
@@ -252,7 +252,7 @@ class CompanyTest(unittest.TestCase):
                 self.channel(origin)
                 refused()
         url = base + "5731"
-        (self.root / "novogent" / "server.json").write_text(json.dumps({"url": url, "pid": os.getpid()}))
+        (self.root / "helpovi" / "server.json").write_text(json.dumps({"url": url, "pid": os.getpid()}))
         refused()
         for token in (None, 42, "", TOKEN[:-1], TOKEN + "A", TOKEN[:-1] + " ", TOKEN[:-1] + "+", TOKEN + "\n"):
             self.channel(url, token)

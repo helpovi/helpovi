@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "Ke hyrë si {{name}}",
     workspaces: "Hapësirat e tua të punës",
     remove: "Hiq nga ky telefon",
-    connected: "{{host}} është Novogent.",
+    connected: "{{host}} është Helpovi.",
     offline: "{{host}} nuk u përgjigj. Kontrollo lidhjen, ose nëse serveri është i ndezur.",
     serverTooOld: {
       title: "Kjo hapësirë pune ka nevojë për përditësim",
-      body: "{{host}} ka një Novogent më të vjetër nga ai me të cilin punon ky aplikacion. Pronari mund ta përditësojë në internet, te Cilësimet > Serveri.",
+      body: "{{host}} ka një Helpovi më të vjetër nga ai me të cilin punon ky aplikacion. Pronari mund ta përditësojë në internet, te Cilësimet > Serveri.",
     },
     appTooOld: {
       title: "Ky aplikacion ka nevojë për përditësim",
       reopen:
-        "{{host}} ka një Novogent më të ri dhe e ka përditësimin. Mbylle aplikacionin dhe hape përsëri.",
+        "{{host}} ka një Helpovi më të ri dhe e ka përditësimin. Mbylle aplikacionin dhe hape përsëri.",
       install:
-        "{{host}} ka një Novogent më të ri nga ai me të cilin punon ky aplikacion. Instalo aplikacionin më të ri, pastaj hape përsëri.",
+        "{{host}} ka një Helpovi më të ri nga ai me të cilin punon ky aplikacion. Instalo aplikacionin më të ri, pastaj hape përsëri.",
     },
   },
   signIn: {
@@ -31,7 +31,7 @@ export const phone: Translated = {
   pair: {
     scan: "Skano një kod",
     where: "Në një kompjuter ku ke hyrë, hap Cilësimet > Hyrja dhe siguria dhe shfaq një kod.",
-    body: "Vazhdo vetëm nëse sapo skanove një kod nga Novogent yt.",
+    body: "Vazhdo vetëm nëse sapo skanove një kod nga Helpovi yt.",
     noCamera:
       "Aplikacioni nuk ka leje të përdorë kamerën. Lejoje te cilësimet e telefonit ose shkruaj adresën.",
     unreachable:
@@ -47,9 +47,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Aplikacioni kërkon fytyrën, gjurmën e gishtit ose kyçjen e ekranit kur kthehesh në të. Ndërruesi i aplikacioneve e fsheh përmbajtjen e tij, dhe pamjet e ekranit nuk lejohen.",
     noPasscode: "Më parë vendos një kyçje ekrani te cilësimet e telefonit.",
-    locked: "Novogent është i kyçur",
+    locked: "Helpovi është i kyçur",
     unlock: "Shkyç",
-    ask: "Shkyç Novogent",
+    ask: "Shkyç Helpovi",
   },
   files: {
     from: "Nga ku?",
@@ -72,11 +72,11 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Telefoni i bllokon njoftimet e Novogent. Lejoji te cilësimet e telefonit, pastaj aktivizoje këtë.",
+      "Telefoni i bllokon njoftimet e Helpovi. Lejoji te cilësimet e telefonit, pastaj aktivizoje këtë.",
     noPush: "Ky telefon nuk u regjistrua dot për njoftime te Google Play. Provo përsëri më vonë.",
-    general: "Ke diçka të re. Hap Novogent për ta parë.",
+    general: "Ke diçka të re. Hap Helpovi për ta parë.",
     sending: "Po dërgohet përgjigjja jote",
-    failed: "Përgjigjja jote nuk u pranua. Hap Novogent për t’u përgjigjur.",
+    failed: "Përgjigjja jote nuk u pranua. Hap Helpovi për t’u përgjigjur.",
     gone: "Ajo për të cilën ishte ky njoftim nuk është më këtu.",
     channel: {
       requests: "Kërkesat dhe vendimet",
@@ -89,7 +89,7 @@ export const phone: Translated = {
   progress: {
     channel: "Botët në punë",
     stopping: "Po ndalet",
-    failed: "Nuk u ndal. Hap Novogent",
+    failed: "Nuk u ndal. Hap Helpovi",
   },
   board: {
     choose: "Zgjidh",
@@ -131,9 +131,9 @@ export const phone: Translated = {
     sendLink: "Dërgo linkun",
     openPhoneSettings: "Hap cilësimet e telefonit",
     notifyAlways:
-      "Novogent të njofton kur një Bot mbaron, ka nevojë për ty ose ka diçka të re nga një rutinë, edhe kur është i mbyllur.",
+      "Helpovi të njofton kur një Bot mbaron, ka nevojë për ty ose ka diçka të re nga një rutinë, edhe kur është i mbyllur.",
     notifyWhileOpen:
-      "Novogent të njofton kur një Bot mbaron, ka nevojë për ty ose ka diçka të re nga një rutinë, sa kohë aplikacioni është i hapur. Kur mbyllet, këtu nuk vjen asgjë.",
+      "Helpovi të njofton kur një Bot mbaron, ka nevojë për ty ose ka diçka të re nga një rutinë, sa kohë aplikacioni është i hapur. Kur mbyllet, këtu nuk vjen asgjë.",
     notifyUnsupported:
       "Ky telefon nuk ka shërbimet e Google Play, që i sjellin njoftimet, prandaj këtu nuk vjen asnjë.",
     menuHint:
@@ -175,9 +175,8 @@ export const phone: Translated = {
       "Ky telefon do ta humbë hapësirën e punës te {{address}}. Pastaj hape këtu te {{next}}.",
     leavingPhoneThere:
       "Ky telefon do ta humbë hapësirën e punës. Pastaj ajo hapet vetëm në vetë kompjuterin e serverit, te http://localhost:{{port}}.",
-    elsewhere: "Novogent po kalon në një adresë të re. Hape atje pas pak.",
-    onlyThere:
-      "Novogent tani hapet vetëm në vetë kompjuterin e serverit. Përdore këtë adresë atje.",
+    elsewhere: "Helpovi po kalon në një adresë të re. Hape atje pas pak.",
+    onlyThere: "Helpovi tani hapet vetëm në vetë kompjuterin e serverit. Përdore këtë adresë atje.",
     notThereYet: "Te adresa e re nuk përgjigjet ende asgjë nga ky telefon. Provo përsëri pas pak.",
   },
   notFound: {

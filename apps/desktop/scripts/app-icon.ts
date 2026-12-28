@@ -1,6 +1,6 @@
 /**
  * Writes the packaged app's icons from the same drawing the shell uses at runtime (src/main/icon.ts),
- * so the launcher, the dock and the window show the Novogent mark: `resources/icon.png` (1024 px),
+ * so the launcher, the dock and the window show the Helpovi mark: `resources/icon.png` (1024 px),
  * which electron-builder turns into the .ico, `resources/mac-icon.png` (1024 px, on Apple's grid)
  * for the .icns, and `resources/icons/<n>x<n>.png` for Linux, each drawn at its own size. Linux
  * needs the sizes the hicolor theme lists (up to 512): an icon only at 1024 resolves nowhere and the
@@ -11,7 +11,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { png } from "@novogent/avatar/png";
+import { png } from "@helpovi/avatar/png";
 
 import { appIcon, macIcon } from "../src/main/icon.ts";
 

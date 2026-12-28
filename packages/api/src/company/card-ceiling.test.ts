@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { cardCeiling } from "@novogent/db/schema/card-runs";
-import { workUsage } from "@novogent/db/schema/work-usage";
+import { cardCeiling } from "@helpovi/db/schema/card-runs";
+import { workUsage } from "@helpovi/db/schema/work-usage";
 
 import { testPerson } from "../access/access.fixtures";
 import { ceilingNote, setLifted } from "./card-ceiling";

@@ -16,11 +16,11 @@ function dictionaryFor(language: string, available: ReadonlySet<string>): string
 }
 
 /**
- * The dictionaries for what a person writes: their language in Novogent and those of the computer.
- * Novogent's "en" names no country, so a computer set to British English decides which one it is.
+ * The dictionaries for what a person writes: their language in Helpovi and those of the computer.
+ * Helpovi's "en" names no country, so a computer set to British English decides which one it is.
  */
 export function spellingLanguages(
-  novogent: string,
+  helpovi: string,
   system: readonly string[],
   available: readonly string[],
 ): string[] {
@@ -28,8 +28,7 @@ export function spellingLanguages(
   const find = (language: string) => dictionaryFor(language, known);
   const base = (language: string) => language.split("-")[0];
   const ofSystem = system.flatMap((language) => find(language) ?? []);
-  const decided =
-    !novogent.includes("-") && ofSystem.some((language) => base(language) === novogent);
-  const own = decided ? null : find(novogent);
+  const decided = !helpovi.includes("-") && ofSystem.some((language) => base(language) === helpovi);
+  const own = decided ? null : find(helpovi);
   return [...new Set([...(own ? [own] : []), ...ofSystem])];
 }

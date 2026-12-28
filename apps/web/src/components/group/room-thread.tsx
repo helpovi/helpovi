@@ -1,10 +1,10 @@
-import { groupView } from "@novogent/api/schemas/group-id";
-import { personId } from "@novogent/api/schemas/person";
-import { timeHeader, type PausedRound, type RoomEntry, type RoomRow } from "@novogent/core";
-import { useJoinNames, useRoomNoteWords, type MemberView } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Spinner } from "@novogent/ui/components/spinner";
+import { groupView } from "@helpovi/api/schemas/group-id";
+import { personId } from "@helpovi/api/schemas/person";
+import { timeHeader, type PausedRound, type RoomEntry, type RoomRow } from "@helpovi/core";
+import { useJoinNames, useRoomNoteWords, type MemberView } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { AlertCircle, CalendarClock, Play, RotateCw } from "lucide-react";
 import { memo, useMemo, type ReactNode } from "react";
 

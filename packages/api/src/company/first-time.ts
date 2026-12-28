@@ -1,4 +1,4 @@
-import { cardVerdict } from "@novogent/db/schema/checks";
+import { cardVerdict } from "@helpovi/db/schema/checks";
 import { and, eq, isNull } from "drizzle-orm";
 
 import { seesCard } from "../access/filters";

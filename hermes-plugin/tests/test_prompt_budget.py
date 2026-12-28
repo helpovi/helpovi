@@ -21,11 +21,11 @@ class PromptBudgetTest(unittest.TestCase):
     def test_all_sections_fit_at_their_longest(self):
         sections = registrations().sections
         self.assertEqual(
-            list(sections), ["novogent.answer-style", "novogent.conduct", "novogent.operating-policy"]
+            list(sections), ["helpovi.answer-style", "helpovi.conduct", "helpovi.operating-policy"]
         )
         full = [
             RenderedPluginSystemPromptSection(
-                id=name, content="x" * limit, position="after_memory", plugin="novogent"
+                id=name, content="x" * limit, position="after_memory", plugin="helpovi"
             )
             for name, (_provider, limit) in sections.items()
         ]

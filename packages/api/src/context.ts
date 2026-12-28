@@ -1,6 +1,6 @@
-import type { Session } from "@novogent/auth";
-import type { Database } from "@novogent/db";
-import type { HermesHub } from "@novogent/hermes";
+import type { Session } from "@helpovi/auth";
+import type { Database } from "@helpovi/db";
+import type { HermesHub } from "@helpovi/hermes";
 
 import type { Run } from "./company/callbacks";
 import type { CompanyHermes } from "./company/installations";
@@ -62,7 +62,7 @@ export type Context = {
   /** The port this server listens on; absent means 5731. */
   serverPort?: number;
   /**
-   * The installation folder `novogent serve` runs from; absent in development. A container's has no
+   * The installation folder `helpovi serve` runs from; absent in development. A container's has no
    * installation in it (`install.json`), only the database and secrets.
    */
   installation?: string;

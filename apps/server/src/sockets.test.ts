@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { test } from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
 
-import { enrollmentFixture } from "@novogent/api/company/enrollment.fixtures";
+import { enrollmentFixture } from "@helpovi/api/company/enrollment.fixtures";
 import { WebSocket } from "ws";
 
 import { trustedProxies } from "./client-address";

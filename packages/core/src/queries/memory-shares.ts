@@ -1,5 +1,5 @@
-import type { SharedFact, ShareChoice, ShareOutcome } from "@novogent/api/schemas/memory-shares";
-import { useTranslation } from "@novogent/i18n";
+import type { SharedFact, ShareChoice, ShareOutcome } from "@helpovi/api/schemas/memory-shares";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 

@@ -5,16 +5,16 @@ export const phone: Translated = {
     signedIn: "已登录为 {{name}}",
     workspaces: "你的工作区",
     remove: "从这部手机移除",
-    connected: "{{host}} 上是 Novogent。",
+    connected: "{{host}} 上是 Helpovi。",
     offline: "{{host}} 没有响应。请检查网络，或服务器是否开启。",
     serverTooOld: {
       title: "这个工作区需要更新",
-      body: "{{host}} 运行的 Novogent 版本比本应用支持的旧。所有者可以在网页版的“设置 > 服务器”中更新。",
+      body: "{{host}} 运行的 Helpovi 版本比本应用支持的旧。所有者可以在网页版的“设置 > 服务器”中更新。",
     },
     appTooOld: {
       title: "本应用需要更新",
-      reopen: "{{host}} 运行着更新版本的 Novogent，更新已就绪。请关闭应用后重新打开。",
-      install: "{{host}} 运行的 Novogent 版本比本应用支持的新。请安装最新版应用后重新打开。",
+      reopen: "{{host}} 运行着更新版本的 Helpovi，更新已就绪。请关闭应用后重新打开。",
+      install: "{{host}} 运行的 Helpovi 版本比本应用支持的新。请安装最新版应用后重新打开。",
     },
   },
   signIn: {
@@ -29,7 +29,7 @@ export const phone: Translated = {
   pair: {
     scan: "扫描二维码",
     where: "在已登录的电脑上打开“设置 > 登录和安全”，显示二维码。",
-    body: "只有当你刚刚扫描了自己 Novogent 上的二维码时才继续。",
+    body: "只有当你刚刚扫描了自己 Helpovi 上的二维码时才继续。",
     noCamera: "应用无法使用相机。请在手机设置中允许，或手动输入网址。",
     unreachable: "{{host}} 没有响应。请确认手机已联网并能访问它。",
     used: "这个二维码已过期或已使用。请重新显示一个再扫描。",
@@ -42,9 +42,9 @@ export const phone: Translated = {
     bodyAndroid:
       "回到应用时会要求面部、指纹或屏幕锁定验证。应用切换器中会隐藏内容，且无法对应用截屏。",
     noPasscode: "请先在手机设置中设置屏幕锁定。",
-    locked: "Novogent 已锁定",
+    locked: "Helpovi 已锁定",
     unlock: "解锁",
-    ask: "解锁 Novogent",
+    ask: "解锁 Helpovi",
   },
   files: {
     from: "从哪里添加？",
@@ -66,11 +66,11 @@ export const phone: Translated = {
     zoom: "双指捏合或轻点两下放大查看。",
   },
   push: {
-    blocked: "手机阻止了 Novogent 的通知。请在手机设置中允许，然后在此开启。",
+    blocked: "手机阻止了 Helpovi 的通知。请在手机设置中允许，然后在此开启。",
     noPush: "这部手机无法通过 Google Play 注册通知，请稍后重试。",
-    general: "有新消息。打开 Novogent 查看。",
+    general: "有新消息。打开 Helpovi 查看。",
     sending: "正在发送你的回答",
-    failed: "回答未被接收。请打开 Novogent 回答。",
+    failed: "回答未被接收。请打开 Helpovi 回答。",
     gone: "这条通知对应的内容已不在。",
     channel: {
       requests: "请求和决策",
@@ -83,7 +83,7 @@ export const phone: Translated = {
   progress: {
     channel: "工作中的 Bot",
     stopping: "正在停止",
-    failed: "无法停止，请打开 Novogent",
+    failed: "无法停止，请打开 Helpovi",
   },
   board: {
     choose: "选择",
@@ -124,9 +124,9 @@ export const phone: Translated = {
     pairAnother: "让另一部手机不用输入网址和密码即可登录。",
     sendLink: "发送链接",
     openPhoneSettings: "打开手机设置",
-    notifyAlways: "Bot 做完、需要你，或定时任务有消息时，即使应用已关闭，Novogent 也会通知你。",
+    notifyAlways: "Bot 做完、需要你，或定时任务有消息时，即使应用已关闭，Helpovi 也会通知你。",
     notifyWhileOpen:
-      "应用打开时，Bot 做完、需要你，或定时任务有消息，Novogent 会通知你。应用关闭后这里收不到任何通知。",
+      "应用打开时，Bot 做完、需要你，或定时任务有消息，Helpovi 会通知你。应用关闭后这里收不到任何通知。",
     notifyUnsupported: "这部手机没有负责传递通知的 Google Play 服务，因此收不到通知。",
     menuHint: "用页面或分组的选项按钮移动它。隐藏的页面仍在“更多”中。",
     menuEmpty: "还没有页面。用某个页面的选项按钮移到这里。",
@@ -162,8 +162,8 @@ export const phone: Translated = {
     leavingPhone: "这部手机将无法再通过 {{address}} 访问工作区。之后请在这里用 {{next}} 打开。",
     leavingPhoneThere:
       "这部手机将无法再访问工作区。之后只能在服务器本机通过 http://localhost:{{port}} 打开。",
-    elsewhere: "Novogent 正在迁到新网址，请稍后在那里打开。",
-    onlyThere: "Novogent 现在只能在服务器本机打开。请在那里使用这个网址。",
+    elsewhere: "Helpovi 正在迁到新网址，请稍后在那里打开。",
+    onlyThere: "Helpovi 现在只能在服务器本机打开。请在那里使用这个网址。",
     notThereYet: "这部手机暂时还无法访问新网址，请稍后重试。",
   },
   notFound: {

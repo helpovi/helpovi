@@ -1,11 +1,11 @@
 import { readFile } from "node:fs/promises";
 
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor } from "@novogent/db/audit";
-import { user } from "@novogent/db/schema/auth";
-import { workPlace } from "@novogent/db/schema/company";
-import { hermesInstallation } from "@novogent/db/schema/installations";
-import { company, skills, type HermesHub } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor } from "@helpovi/db/audit";
+import { user } from "@helpovi/db/schema/auth";
+import { workPlace } from "@helpovi/db/schema/company";
+import { hermesInstallation } from "@helpovi/db/schema/installations";
+import { company, skills, type HermesHub } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
@@ -20,7 +20,7 @@ import { activeBinding } from "./bindings";
 import { holdsPromptFiles, writePromptFile } from "./files";
 
 // Where Bots may work (ADR-031). The server refuses what it decides itself: another place for
-// commands, a paired computer, a new pairing. Novogent's Hermes plugin reads the rule from
+// commands, a paired computer, a new pairing. Helpovi's Hermes plugin reads the rule from
 // `work-place.json` and refuses the calls Hermes makes (hermes-plugin/work_place.py).
 
 type Reader = Pick<Database, "select">;
@@ -63,7 +63,7 @@ export async function onlyOwnComputer(db: Reader): Promise<boolean> {
   return isOwn((await readWorkPlace(db)).value);
 }
 
-// Several Novogent installations can use one Hermes, each with a database of its own. The file lists
+// Several Helpovi installations can use one Hermes, each with a database of its own. The file lists
 // every one that has a rule on, with its rule, and the strictest of them holds. A server adds or
 // removes only itself, so none ends the rule of another by starting or by turning its own off.
 const RULE_FILE = "work-place.json";

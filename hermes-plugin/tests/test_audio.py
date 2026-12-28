@@ -14,12 +14,12 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 PLUGIN_DIR = Path(__file__).resolve().parent.parent
-PREFIX = "/api/plugins/novogent"
+PREFIX = "/api/plugins/helpovi"
 
 
 def load_routes():
     spec = importlib.util.spec_from_file_location(
-        "novogent_plugin_api", PLUGIN_DIR / "dashboard" / "plugin_api.py"
+        "helpovi_plugin_api", PLUGIN_DIR / "dashboard" / "plugin_api.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -27,7 +27,7 @@ def load_routes():
 
 
 def load_voice():
-    spec = importlib.util.spec_from_file_location("novogent_voice", PLUGIN_DIR / "voice.py")
+    spec = importlib.util.spec_from_file_location("helpovi_voice", PLUGIN_DIR / "voice.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -100,18 +100,18 @@ class TranscribeTest(unittest.TestCase):
         for language, asked in (("tr", "tr"), (None, None)):
             answer = self.client.post(
                 f"{PREFIX}/audio/transcribe",
-                json={"data_url": recording(), "language": language, "prompt": "Novogent, Bora."},
+                json={"data_url": recording(), "language": language, "prompt": "Helpovi, Bora."},
             )
             self.assertEqual(answer.status_code, 200, answer.text)
-            self.assertEqual((self.heard[-1], self.prompts[-1]), (asked, "A company. Novogent, Bora."))
+            self.assertEqual((self.heard[-1], self.prompts[-1]), (asked, "A company. Helpovi, Bora."))
         self.assertEqual(load_voice()._prompts, {})
 
-    def test_the_hook_answers_only_novogent_recordings(self):
+    def test_the_hook_answers_only_helpovi_recordings(self):
         hook = load_voice().language
-        self.assertEqual(hook(source="novogent:tr", language=None), {"language": "tr"})
-        self.assertIsNone(hook(source="novogent", language=None))
+        self.assertEqual(hook(source="helpovi:tr", language=None), {"language": "tr"})
+        self.assertIsNone(hook(source="helpovi", language=None))
         self.assertIsNone(hook(source="gateway", language="en"))
-        self.assertIsNone(hook(source="novogent:Turkish"))
+        self.assertIsNone(hook(source="helpovi:Turkish"))
 
     def test_what_is_not_a_recording_is_refused(self):
         text = "data:text/plain;base64," + base64.b64encode(b"hello").decode("ascii")
@@ -177,14 +177,14 @@ class ListenTest(unittest.TestCase):
 
     def test_a_turn_is_heard_live_in_the_language_of_the_person_who_says_it(self):
         with self.client.websocket_connect(f"{PREFIX}/audio/listen?language=tr") as ws:
-            ws.send_text(json.dumps({"sample_rate": 16000, "prompt": "Novogent."}))
+            ws.send_text(json.dumps({"sample_rate": 16000, "prompt": "Helpovi."}))
             ws.send_bytes(b"\x00\x01" * 160)
             self.assertEqual(ws.receive_json(), {"type": "partial", "text": "toplantı"})
             ws.send_text(json.dumps({"eos": True}))
             self.assertEqual(ws.receive_json(), {"type": "final", "transcript": "toplantı üçte"})
         config, purpose = self.opened[0]
         self.assertEqual((config["language"], config["openai"]["language"], purpose), ("tr", "tr", "conversation"))
-        self.assertEqual((self.session.rate, config["prompt"]), (16000, "Novogent."))
+        self.assertEqual((self.session.rate, config["prompt"]), (16000, "Helpovi."))
 
     def test_a_provider_with_no_live_wire_says_so_at_the_first_frame(self):
         self.live = False

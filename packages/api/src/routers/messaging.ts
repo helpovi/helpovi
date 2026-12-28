@@ -1,4 +1,4 @@
-import type { Actor } from "@novogent/db/audit";
+import type { Actor } from "@helpovi/db/audit";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -50,7 +50,7 @@ import {
 import { secretRefusal } from "../schemas/secret";
 
 // Setting a channel up, restarting messaging and deciding who may message a Bot are the
-// superadmin's: a channel lets people outside Novogent reach a Bot, with its tools and memory, so
+// superadmin's: a channel lets people outside Helpovi reach a Bot, with its tools and memory, so
 // the person who runs the installation decides. Every signed-in person sees how channels stand.
 
 const botInputSchema = z.object({ botId: botIdSchema });

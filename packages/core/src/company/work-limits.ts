@@ -1,5 +1,5 @@
-import type { BudgetScope } from "@novogent/api/schemas/budget";
-import type { WorkLimits } from "@novogent/api/schemas/work-limits";
+import type { BudgetScope } from "@helpovi/api/schemas/budget";
+import type { WorkLimits } from "@helpovi/api/schemas/work-limits";
 
 export type LimitPeriod = WorkLimits["uses"][number]["period"];
 

@@ -1,7 +1,7 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { SearchField } from "@novogent/ui-native/components/search-field";
-import { Text } from "@novogent/ui-native/components/text";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronDown, ChevronUp } from "lucide-react-native";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

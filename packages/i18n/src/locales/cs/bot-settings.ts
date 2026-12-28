@@ -44,7 +44,7 @@ export const botSettings: Translated = {
     streaming: "Zobrazovat odpovědi už při psaní",
     streamingNote: "Začne platit po restartu chatovacích aplikací. Umí to jen některé z nich.",
     interim: "Průběžně říkat, co dělá",
-    interimNote: "Krátké zprávy během práce, než přijde konečná odpověď. Platí i v Novogentu.",
+    interimNote: "Krátké zprávy během práce, než přijde konečná odpověď. Platí i v Helpovi.",
     footer: "Přidávat pod odpovědi podrobnosti",
     footerNote: "Řádek s modelem a s tím, jak moc je zaplněná jeho paměť.",
   },
@@ -102,7 +102,7 @@ export const botSettings: Translated = {
     save: "Uložit",
     openPage: "Otevřít tu stránku",
     held: {
-      action: "Toto nastavení má v Novogentu vlastní místo a mění se tam.",
+      action: "Toto nastavení má v Helpovi vlastní místo a mění se tam.",
       secret:
         "Je tu heslo nebo klíč, takže se hodnota nikdy nezobrazí. Hesla se přidávají na stránce Bota „Hesla“.",
       shape: "Toto nastavení se skládá z více hodnot, takže ho tady změnit nejde.",
@@ -114,11 +114,11 @@ export const botSettings: Translated = {
         "Příkaz z tohoto seznamu se spouští bez ptaní. Přidáte ho, když odpovídáte na žádost Bota.",
       container: "Příkazy Bota by se tím dostaly z uzavřeného prostoru, ve kterém běží.",
       suggestions:
-        "Novogent navrhované zprávy nezobrazuje, takže by každá jen zbytečně stála peníze.",
-      apiHost: "Tuto část Hermesu používá sám Novogent.",
+        "Helpovi navrhované zprávy nezobrazuje, takže by každá jen zbytečně stála peníze.",
+      apiHost: "Tuto část Hermesu používá sám Helpovi.",
       remoteAccess:
         "Otevřela by se tím další cesta do počítače. Kdo se dovnitř dostane, určuje vzdálený přístup v Nastavení.",
-      skillWords: "Novogent tu nechává dost místa, aby Bot věděl, kdy kterou dovednost použít.",
+      skillWords: "Helpovi tu nechává dost místa, aby Bot věděl, kdy kterou dovednost použít.",
     },
   },
 };

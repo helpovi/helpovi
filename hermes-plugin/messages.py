@@ -1,7 +1,7 @@
 """Messages a Bot sends another Bot with Hermes's own tool, `message_agent`.
 
 A Bot writes to another only over a link an owner made, and only for a person who may talk with that
-Bot themselves. Hermes knows neither, so the Novogent server is asked before each send. A name that
+Bot themselves. Hermes knows neither, so the Helpovi server is asked before each send. A name that
 is no Bot of this Hermes home (a peer gateway, a computer Hermes Desktop relays to) is refused:
 nothing says which company Bot it is, and `ask_teammate` reaches the company's Bots elsewhere.
 """
@@ -15,7 +15,7 @@ from . import company, fence, turns
 SEND = "message_agent"
 # The IDs Hermes gives a message to a Bot of this home; one it relays elsewhere has another form.
 _DELIVERY = re.compile(r"[0-9a-f]{64}")
-UNCHECKED = "Novogent could not check whether you may write to that Bot, so nothing was sent. Carry on without it."
+UNCHECKED = "Helpovi could not check whether you may write to that Bot, so nothing was sent. Carry on without it."
 ELSEWHERE = (
     "{names}: no Bot on this computer has that name, so nothing was sent to anybody. For a teammate "
     "on another computer use ask_teammate with its company Bot ID."

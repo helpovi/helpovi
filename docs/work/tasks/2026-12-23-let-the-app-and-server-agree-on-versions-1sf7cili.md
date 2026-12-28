@@ -80,4 +80,4 @@ Checked on 2026-12-23.
 
 ## Notes
 
-`NOVOGENT_VERSION` in `packages/api/src/version.ts` is the server's version today.
+`HELPOVI_VERSION` in `packages/api/src/version.ts` is the server's version today.

@@ -5,14 +5,14 @@ import {
   type BotAvatar,
   type BotDetails,
   type BotDraftInput,
-} from "@novogent/api/schemas/bots";
+} from "@helpovi/api/schemas/bots";
 import {
   AS_INSTRUCTED,
   instructionsOpening,
   startingInstructions,
-} from "@novogent/api/schemas/instructions";
-import type { RoleView } from "@novogent/api/schemas/plans";
-import { sameStarters, wholeStarters, type Starter } from "@novogent/api/schemas/starters";
+} from "@helpovi/api/schemas/instructions";
+import type { RoleView } from "@helpovi/api/schemas/plans";
+import { sameStarters, wholeStarters, type Starter } from "@helpovi/api/schemas/starters";
 
 import { sameAvatar } from "./avatar.ts";
 import { opensWith, reopened, sameAnswerStyle, sameText } from "./instructions.ts";
@@ -27,8 +27,8 @@ export interface BotDraft {
   /** Its instructions, whole (its SOUL.md). */
   soul: string;
   /**
-   * The opening Novogent wrote at the start of `soul`, which follows the name and the role; null
-   * once the person rewrote it, and from then on Novogent leaves the text alone.
+   * The opening Helpovi wrote at the start of `soul`, which follows the name and the role; null
+   * once the person rewrote it, and from then on Helpovi leaves the text alone.
    */
   opening: string | null;
   answerStyle: AnswerStyle;
@@ -111,7 +111,7 @@ export function botDraftFromDetails(details: BotDetails, fallbackHue: number): B
 
 /**
  * The draft with the person's change. A new name or purpose rewrites the opening of the
- * instructions while it is still Novogent's; editing the opening itself makes it the person's.
+ * instructions while it is still Helpovi's; editing the opening itself makes it the person's.
  */
 export function editBotDraft(draft: BotDraft, change: Partial<BotDraft>): BotDraft {
   const next = { ...draft, ...change };

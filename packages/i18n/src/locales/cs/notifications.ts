@@ -167,24 +167,24 @@ export const notifications: Translated = {
     title: "Oznámení",
     toggle: "Oznámení",
     about:
-      "Novogent vám dá vědět, když Bot skončí, potřebuje vás nebo má novinky z rutiny, i když je aplikace zavřená.",
+      "Helpovi vám dá vědět, když Bot skončí, potřebuje vás nebo má novinky z rutiny, i když je aplikace zavřená.",
     android:
       "Aby oznámení chodila okamžitě, vyberte v nastavení Androidu u baterie prohlížeče možnost „Neomezeno“.",
     blocked:
-      "Oznámení z Novogentu jsou blokovaná. Povolte je v nastavení prohlížeče pro tento web a pak je tu zapněte.",
+      "Oznámení z Helpovi jsou blokovaná. Povolte je v nastavení prohlížeče pro tento web a pak je tu zapněte.",
     insecure:
-      "Oznámení potřebují zabezpečenou adresu. Zapnete je, když Novogent otevřete na adrese https.",
+      "Oznámení potřebují zabezpečenou adresu. Zapnete je, když Helpovi otevřete na adrese https.",
     desktop:
       "Aplikace pro počítač zobrazuje oznámení sama, dokud běží, a řídí se tím, co vyberete tady.",
-    unsupported: "Tento prohlížeč neumí oznámení z Novogentu přijímat.",
-    homeScreenPhone: "Aby oznámení chodila na tento iPhone, přidejte si Novogent na plochu.",
-    homeScreenPad: "Aby oznámení chodila na tento iPad, přidejte si Novogent na plochu.",
+    unsupported: "Tento prohlížeč neumí oznámení z Helpovi přijímat.",
+    homeScreenPhone: "Aby oznámení chodila na tento iPhone, přidejte si Helpovi na plochu.",
+    homeScreenPad: "Aby oznámení chodila na tento iPad, přidejte si Helpovi na plochu.",
     homeScreenSteps:
-      "Klepněte na „Sdílet“ a pak na „Přidat na plochu“. Otevřete Novogent z plochy a oznámení tu zapněte.",
+      "Klepněte na „Sdílet“ a pak na „Přidat na plochu“. Otevřete Helpovi z plochy a oznámení tu zapněte.",
     noPush:
       "Oznámení se v tomto prohlížeči nepodařilo zapnout. Pokud jste v anonymním okně, zkuste běžné.",
     unreachable:
-      "Oznámení se nepodařilo zapnout, Novogent neodpovídá. Zkontrolujte připojení a zkuste to znovu.",
+      "Oznámení se nepodařilo zapnout, Helpovi neodpovídá. Zkontrolujte připojení a zkuste to znovu.",
     loadError: "Nastavení oznámení se nepodařilo načíst.",
     test: "Odeslat zkušební oznámení",
     testNote: "Přijde na toto zařízení a ověříte si, že oznámení chodí.",
@@ -243,9 +243,9 @@ export const notifications: Translated = {
       title: "Hovory",
       toggle: "Boti mi můžou volat",
       off: "Žádný Bot vám tu volat nebude.",
-      on: "Zvoní tam, kde máte otevřený Novogent, v tichých hodinách nikdy.",
+      on: "Zvoní tam, kde máte otevřený Helpovi, v tichých hodinách nikdy.",
       onOwnQuiet:
-        "Zvoní tam, kde máte otevřený Novogent. V tichých hodinách jen kvůli něčemu důležitému.",
+        "Zvoní tam, kde máte otevřený Helpovi. V tichých hodinách jen kvůli něčemu důležitému.",
       asked: "Když o hovor požádám",
       askedNote: "Například „zavolej mi, až to bude hotové“.",
       notAskedBots: "Boti, kteří už na požádání nevolají",

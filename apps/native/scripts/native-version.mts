@@ -31,8 +31,8 @@ async function main(action: string | undefined): Promise<void> {
   if (action !== "check" && action !== "raise")
     throw new Error("Usage: native-version.mts check|raise");
   // A test's certificate is no part of the app people get.
-  if (process.env.NOVOGENT_PHONE_CERTIFICATE)
-    throw new Error("Run this without NOVOGENT_PHONE_CERTIFICATE.");
+  if (process.env.HELPOVI_PHONE_CERTIFICATE)
+    throw new Error("Run this without HELPOVI_PHONE_CERTIFICATE.");
   const file = fileURLToPath(new URL("../native-version.json", import.meta.url));
   const known = JSON.parse(readFileSync(file, "utf8")) as NativeVersion;
   const now = { ios: await fingerprint("ios"), android: await fingerprint("android") };

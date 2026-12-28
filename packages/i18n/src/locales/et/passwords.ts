@@ -105,7 +105,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Võtmed",
-    note: "Siin on ühenduste ja teenuste võtmed, mida {{name}} kasutab, ning võtmed, mille lisad ise tema käskude jaoks. Novogent ei näita kunagi võtme väärtust.",
+    note: "Siin on ühenduste ja teenuste võtmed, mida {{name}} kasutab, ning võtmed, mille lisad ise tema käskude jaoks. Helpovi ei näita kunagi võtme väärtust.",
     empty:
       "Võtmeid veel pole. Kui {{name}} lisab ühenduse, mis vajab võtit, ilmub see siia. Skripti või käsu jaoks lisa võti ise.",
     add: "Lisa võti",

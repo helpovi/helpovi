@@ -1,1 +1,1 @@
-export { useSettingWords } from "@novogent/core/queries";
+export { useSettingWords } from "@helpovi/core/queries";

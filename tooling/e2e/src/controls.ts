@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 
 /**
- * Picks `value` in a Novogent `Select` (`@novogent/ui/components/select`): opens its list from the
+ * Picks `value` in a Helpovi `Select` (`@helpovi/ui/components/select`): opens its list from the
  * trigger, chooses the option in the list the trigger controls, and waits until the list is gone,
  * when Base UI has given focus back to the trigger. Base UI keeps a closed list mounted, so an
  * option is looked up in the open list, never page-wide.

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
 import { test } from "node:test";
 
-import { HermesApiError, type HermesHub } from "@novogent/hermes";
+import { HermesApiError, type HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 
 import { voiceRouter } from "../routers/voice";

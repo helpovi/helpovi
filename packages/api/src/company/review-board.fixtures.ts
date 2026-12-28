@@ -1,8 +1,8 @@
 import type { TestContext } from "node:test";
 
-import { botBinding } from "@novogent/db/schema/installations";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesApiError, HermesHub, type kanban } from "@novogent/hermes";
+import { botBinding } from "@helpovi/db/schema/installations";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesApiError, HermesHub, type kanban } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { botIdOf } from "./identity";

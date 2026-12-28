@@ -2,18 +2,18 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "워크스페이스 옮기기",
-  intro: "설정과 봇을 다른 Novogent로 가져가거나 다른 곳에서 가져오세요.",
+  intro: "설정과 봇을 다른 Helpovi로 가져가거나 다른 곳에서 가져오세요.",
   settings: {
     title: "워크스페이스 설정",
     explain:
-      "운영 정책, 목표와 프로젝트, 봇별 보고 대상과 담당 업무, 예산을 파일 하나에 담아요. 다른 Novogent에서 가져오면 그곳 소유자가 변경한 것으로 적용되고, 변경 기록에서 하나씩 되돌릴 수 있어요. 사람, 직함과 기록은 여기에 남아요.",
+      "운영 정책, 목표와 프로젝트, 봇별 보고 대상과 담당 업무, 예산을 파일 하나에 담아요. 다른 Helpovi에서 가져오면 그곳 소유자가 변경한 것으로 적용되고, 변경 기록에서 하나씩 되돌릴 수 있어요. 사람, 직함과 기록은 여기에 남아요.",
     export: "설정 내보내기",
     exporting: "내보내는 중…",
     exportFailed: "설정을 내보내지 못했어요. 다시 시도해 주세요.",
     import: "설정 가져오기",
     importing: "가져오는 중…",
     ownerOnly: "소유자만 이 워크스페이스에서 설정과 봇을 내보내거나 가져올 수 있어요.",
-    notSettings: "Novogent 설정 파일이 아니에요.",
+    notSettings: "Helpovi 설정 파일이 아니에요.",
     tooLong: "이 파일의 운영 정책이 봇 지침에 넣기에는 너무 길어요.",
     unreachable:
       "지금은 봇 정보를 읽을 수 없어서 아무것도 가져오지 않았어요. 잠시 후 다시 시도해 주세요.",

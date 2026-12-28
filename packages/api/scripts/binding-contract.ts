@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 
-import { grantSoleOwner, readLinks, writeLinkIn } from "@novogent/auth/bot-access";
-import { createDb, type Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub, profiles } from "@novogent/hermes";
-import { developmentPair, type DevelopmentHome } from "@novogent/scripts/src/dev-hermes.mjs";
+import { grantSoleOwner, readLinks, writeLinkIn } from "@helpovi/auth/bot-access";
+import { createDb, type Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub, profiles } from "@helpovi/hermes";
+import { developmentPair, type DevelopmentHome } from "@helpovi/scripts/src/dev-hermes.mjs";
 
 import { call, ORPCError } from "@orpc/server";
 import { BindingError, type BoundProfile } from "../src/company/bindings";
@@ -23,7 +23,7 @@ const { first, second } = await developmentPair();
 const open = (fixture: DevelopmentHome) =>
   HermesHub.fromEnv(
     { HERMES_HOME: fixture.home, HERMES_GATEWAY_LOCK_DIR: fixture.locks },
-    { client: { name: "novogent-contract", version: "0.0.1" }, cwd: fixture.outside },
+    { client: { name: "helpovi-contract", version: "0.0.1" }, cwd: fixture.outside },
   );
 
 function ada(bots: BoundProfile[]) {

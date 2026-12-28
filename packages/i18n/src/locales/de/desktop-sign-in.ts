@@ -18,7 +18,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "In der App anmelden",
     signInFirst: "Melde dich zuerst hier an. Gib danach den Code frei, den die App anzeigt.",
-    body: "Die Novogent-App möchte sich als {{name}} anmelden. Gib das nur frei, wenn deine App gerade denselben Code anzeigt.",
+    body: "Die Helpovi-App möchte sich als {{name}} anmelden. Gib das nur frei, wenn deine App gerade denselben Code anzeigt.",
     approve: "Freigeben",
     deny: "Ablehnen",
     working: "Wird gespeichert…",

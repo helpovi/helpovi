@@ -1,6 +1,6 @@
-import { useWritingPage } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
+import { useWritingPage } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
 
 import { OwnMailboxes } from "@/components/settings/own-mailboxes";
 import { SentMailLearning } from "@/components/settings/sent-mail-learning";

@@ -1,6 +1,6 @@
-import type { CardHandling, CardPriority } from "@novogent/api/schemas/board";
-import type { Bot } from "@novogent/api/schemas/bots";
-import { checkDraft, doneProblem } from "@novogent/core";
+import type { CardHandling, CardPriority } from "@helpovi/api/schemas/board";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { checkDraft, doneProblem } from "@helpovi/core";
 import {
   instantOf,
   type Moment,
@@ -10,14 +10,14 @@ import {
   useTakeFiles,
   type Waitable,
   waitableCards,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Select } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useQuery } from "@tanstack/react-query";
 import { X } from "lucide-react-native";
 import { type ReactNode, useState } from "react";

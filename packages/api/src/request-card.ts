@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 
-import { storedToolCall, type TranscriptPage, type TranscriptRow } from "@novogent/hermes";
+import { storedToolCall, type TranscriptPage, type TranscriptRow } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import type { z } from "zod";
 

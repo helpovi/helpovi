@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { setupLink, type OnboardResult } from "@novogent/installer";
+import { setupLink, type OnboardResult } from "@helpovi/installer";
 import { showInstallation } from "./onboard.ts";
 
 test("the owner code is shown in the terminal and never handed to the browser's command line", () => {
   const done: OnboardResult = {
-    home: "/home/ada/.novogent",
+    home: "/home/ada/.helpovi",
     port: 5731,
-    url: "https://novogent.example.com",
+    url: "https://helpovi.example.com",
     here: "http://localhost:5731",
     others: [],
     access: "local",

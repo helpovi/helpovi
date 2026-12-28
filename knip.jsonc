@@ -1,8 +1,8 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "ignore": [
-    // The Novogent skill's tools are run by path from its procedures.
-    ".agents/skills/novogent/tools/**",
+    // The Helpovi skill's tools are run by path from its procedures.
+    ".agents/skills/helpovi/tools/**",
     // The app template Bots copy into the working folder and build there with its own packages.
     "hermes-plugin/skills/guide/assets/app/**",
   ],
@@ -50,10 +50,10 @@
         "src/tray/tray.css",
         "src/screen/screen.css",
       ],
-      "ignoreDependencies": ["tailwindcss", "@novogent/tokens"],
+      "ignoreDependencies": ["tailwindcss", "@helpovi/tokens"],
     },
     // The auth:generate script reads the better-auth instance by path. @libsql/client is bundled
-    // through @novogent/db; the server declares it so the `novogent` package installs its native
+    // through @helpovi/db; the server declares it so the `helpovi` package installs its native
     // binding for the machine (apps/cli/scripts/bundle.mjs). It declares Tailwind and the icon set
     // too, whose files packages/api reads by path (company/page-styles.ts).
     // scripts/dev/company.mjs runs scripts/company-template.ts by path.

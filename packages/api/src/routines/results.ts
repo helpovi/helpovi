@@ -1,14 +1,14 @@
-import type { Database } from "@novogent/db";
-import { wentOn } from "@novogent/db/schema/carry-on";
-import { decision } from "@novogent/db/schema/company";
-import { routineReport, routineSetting } from "@novogent/db/schema/routines";
+import type { Database } from "@helpovi/db";
+import { wentOn } from "@helpovi/db/schema/carry-on";
+import { decision } from "@helpovi/db/schema/company";
+import { routineReport, routineSetting } from "@helpovi/db/schema/routines";
 import { and, asc, eq, gte, inArray, isNull, lte, max, ne, sql } from "drizzle-orm";
 
 import { sentAtOnce } from "../company/standing-permissions";
 import type { Routine, RoutineResult, RoutineRun, RunDecision } from "../schemas/routines";
 import { routineWaits } from "../waiting/holds";
 
-/** What Novogent keeps of a routine: how its results show, who checks them and why it waits. */
+/** What Helpovi keeps of a routine: how its results show, who checks them and why it waits. */
 interface Stored extends Pick<Routine, "reportsTo" | "report" | "waits" | "group"> {
   result: "card" | "list";
   /** When a run of it last had a send kept as a draft for a person (ms). */
@@ -59,7 +59,7 @@ export async function readResults(db: Database): Promise<StoredResults> {
   return stored;
 }
 
-/** Why Novogent keeps the routine from running; undefined while nothing does. */
+/** Why Helpovi keeps the routine from running; undefined while nothing does. */
 export const waitOf = (stored: StoredResults, botId: string, routineId: string) =>
   stored.get(key(botId, routineId))?.waits;
 

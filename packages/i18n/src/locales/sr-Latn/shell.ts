@@ -238,7 +238,7 @@ export const shell: Translated = {
     apps: "Aplikacije",
     account: "Nalog i radni prostor",
     lost: "Veza je prekinuta",
-    lostHint: "Server Novogenta ne odgovara. Stranica se sama ponovo povezuje.",
+    lostHint: "Server Helpovija ne odgovara. Stranica se sama ponovo povezuje.",
     offline: "Van mreže ste",
     offlineHint: "Ovaj uređaj nema vezu. Stranica nastavlja kad se veza vrati.",
     fold: "Skupi meni",

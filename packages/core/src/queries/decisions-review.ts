@@ -1,5 +1,5 @@
-import type { DecisionView, ReviewItem, ReviewVerdict } from "@novogent/api/schemas/company";
-import { useTranslation } from "@novogent/i18n";
+import type { DecisionView, ReviewItem, ReviewVerdict } from "@helpovi/api/schemas/company";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";

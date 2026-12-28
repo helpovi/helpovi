@@ -1,6 +1,6 @@
-import { followAccess } from "@novogent/auth/bot-access";
+import { followAccess } from "@helpovi/auth/bot-access";
 import { followRequests, requestsChanged } from "../company/access-requests";
-import { pairing, type HermesHub } from "@novogent/hermes";
+import { pairing, type HermesHub } from "@helpovi/hermes";
 import { eventIterator } from "@orpc/server";
 
 import { boardDesk } from "../company/board";

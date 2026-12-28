@@ -1,19 +1,19 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { SettingsChoices } from "@novogent/api/schemas/transfer";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { SettingsChoices } from "@helpovi/api/schemas/transfer";
 import {
   useAccessStatus,
   useBotExport,
   useBotList,
   useBotMapping,
   useSettingsFile,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Select } from "@novogent/ui-native/components/select";
-import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Select } from "@helpovi/ui-native/components/select";
+import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Download, FileUp, Info, Upload } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
@@ -33,7 +33,7 @@ import { removeTemporary } from "@/lib/temporary-files";
 import { type LocalFile, useFileSources, useUploadClient } from "@/lib/upload";
 
 /**
- * Moving the workspace: its settings as a file another Novogent brings in, and each Bot's own file.
+ * Moving the workspace: its settings as a file another Helpovi brings in, and each Bot's own file.
  * Only an owner takes them out or brings them in.
  */
 export default function TransferScreen() {
@@ -60,7 +60,7 @@ function SettingsFile() {
   const share = useShareAnswer();
   const file = useSettingsFile<LocalFile>({
     client: useUploadClient(),
-    give: () => share("novogent-settings.json", { path: "/transfer/exportSettings" }),
+    give: () => share("helpovi-settings.json", { path: "/transfer/exportSettings" }),
     done: ({ uri }) => removeTemporary(uri),
   });
   const { documents } = useFileSources(([picked, ...rest]) => {

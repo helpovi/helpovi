@@ -1,6 +1,6 @@
-import type { BotMakeStep } from "@novogent/api/schemas/bots";
-import type { MakingFace } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { BotMakeStep } from "@helpovi/api/schemas/bots";
+import type { MakingFace } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { BotFace } from "@/components/bot-face";

@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} ringer ikke længere med den begrundelse, at du har bedt om det. Du kan tillade det igen i Indstillinger.",
     over: "Opkaldet er allerede slut.",
-    failed: "Det nåede ikke frem til Novogent. Prøv igen.",
+    failed: "Det nåede ikke frem til Helpovi. Prøv igen.",
   },
   why: {
     question: "Jeg har brug for dit svar for at komme videre.",

@@ -1,4 +1,4 @@
-import { botModels, type HermesHub } from "@novogent/hermes";
+import { botModels, type HermesHub } from "@helpovi/hermes";
 import { sql, type AnyColumn } from "drizzle-orm";
 
 import type { UsageHistory, UsageLine, UsageWindow } from "../schemas/budget";
@@ -80,7 +80,7 @@ export function localDay(now: number, back: number): string {
   return `${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}`;
 }
 
-/** One local day, service and model of calls Novogent meters itself: memory's (ADR-026), apps' (ADR-028). */
+/** One local day, service and model of calls Helpovi meters itself: memory's (ADR-026), apps' (ADR-028). */
 export interface MeteredUsageRow {
   day: string;
   service: string;

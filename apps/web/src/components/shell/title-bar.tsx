@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { AppWindow, Menu, Pin } from "lucide-react";
 import { useState } from "react";
 
@@ -8,7 +8,7 @@ import { useTitleBar } from "@/lib/title-bar";
 
 import { useWindowName } from "./company-switcher";
 
-const bridge = typeof window === "undefined" ? undefined : window.novogentDesktop;
+const bridge = typeof window === "undefined" ? undefined : window.helpoviDesktop;
 /** A Mac keeps the application menu at the top of its screen; Windows and Linux get a button. */
 const menuButton = bridge !== undefined && bridge.platform !== "mac";
 

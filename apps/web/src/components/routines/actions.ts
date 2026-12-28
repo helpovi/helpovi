@@ -1,4 +1,4 @@
-import { useRoutineToggle as useToggle } from "@novogent/core/queries";
+import { useRoutineToggle as useToggle } from "@helpovi/core/queries";
 
 import { parting } from "@/utils/orpc";
 

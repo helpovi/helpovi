@@ -1,5 +1,5 @@
-import type { Section } from "@novogent/api/schemas/roster";
-import { useTranslation } from "@novogent/i18n";
+import type { Section } from "@helpovi/api/schemas/roster";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMemo } from "react";
 

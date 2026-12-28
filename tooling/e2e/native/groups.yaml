@@ -1,13 +1,13 @@
 # A new conversation of two Bots, the search, and links from outside the app: one to a
 # page here, and one to a workspace this phone does not know.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
     clearKeychain: true
 - runFlow: parts/pair.yaml
 
-- openLink: novogent://groups/new
+- openLink: helpovi://groups/new
 # iOS asks first, in the phone's language.
 - tapOn:
     text: "Open|Aç"
@@ -57,7 +57,7 @@ appId: com.novogent.bot
           id: "back"
 
 # Every Bot as a card, from a link.
-- openLink: novogent://bots
+- openLink: helpovi://bots
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -104,7 +104,7 @@ appId: com.novogent.bot
     timeout: 20000
 
 # A link of a workspace this phone does not know opens nothing and keeps the sign-in.
-- openLink: novogent://bots?server=https%3A%2F%2Fnovogent.invalid
+- openLink: helpovi://bots?server=https%3A%2F%2Fhelpovi.invalid
 - tapOn:
     text: "Open|Aç"
     optional: true

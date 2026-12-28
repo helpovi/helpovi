@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "로그인한 계정: {{name}}",
     workspaces: "내 워크스페이스",
     remove: "이 휴대폰에서 제거",
-    connected: "{{host}} 주소는 Novogent예요.",
+    connected: "{{host}} 주소는 Helpovi예요.",
     offline: "{{host}} 주소가 응답하지 않았어요. 연결을 확인하거나 서버가 켜져 있는지 확인하세요.",
     serverTooOld: {
       title: "이 워크스페이스는 업데이트가 필요해요",
-      body: "{{host}}의 Novogent가 이 앱이 지원하는 버전보다 오래됐어요. 소유자가 웹의 설정 > 서버에서 업데이트할 수 있어요.",
+      body: "{{host}}의 Helpovi가 이 앱이 지원하는 버전보다 오래됐어요. 소유자가 웹의 설정 > 서버에서 업데이트할 수 있어요.",
     },
     appTooOld: {
       title: "이 앱은 업데이트가 필요해요",
       reopen:
-        "{{host}}의 Novogent가 더 새 버전이고 업데이트가 준비됐어요. 앱을 닫았다가 다시 여세요.",
+        "{{host}}의 Helpovi가 더 새 버전이고 업데이트가 준비됐어요. 앱을 닫았다가 다시 여세요.",
       install:
-        "{{host}}의 Novogent가 이 앱이 지원하는 버전보다 새로워요. 최신 앱을 설치한 다음 다시 여세요.",
+        "{{host}}의 Helpovi가 이 앱이 지원하는 버전보다 새로워요. 최신 앱을 설치한 다음 다시 여세요.",
     },
   },
   signIn: {
@@ -31,7 +31,7 @@ export const phone: Translated = {
   pair: {
     scan: "코드 스캔",
     where: "로그인한 컴퓨터에서 설정 > 로그인 및 보안을 열고 코드를 표시하세요.",
-    body: "내 Novogent의 코드를 방금 스캔한 경우에만 계속하세요.",
+    body: "내 Helpovi의 코드를 방금 스캔한 경우에만 계속하세요.",
     noCamera: "앱이 카메라를 사용할 수 없어요. 휴대폰 설정에서 허용하거나 주소를 입력하세요.",
     unreachable:
       "{{host}} 주소가 응답하지 않았어요. 휴대폰이 온라인이고 연결할 수 있는지 확인하세요.",
@@ -46,9 +46,9 @@ export const phone: Translated = {
     bodyAndroid:
       "앱으로 돌아오면 얼굴, 지문 또는 화면 잠금을 물어요. 앱 전환 화면에서는 내용을 가리고 앱 화면 캡처는 꺼져요.",
     noPasscode: "먼저 휴대폰 설정에서 화면 잠금을 설정하세요.",
-    locked: "Novogent가 잠겨 있어요",
+    locked: "Helpovi가 잠겨 있어요",
     unlock: "잠금 해제",
-    ask: "Novogent 잠금 해제",
+    ask: "Helpovi 잠금 해제",
   },
   files: {
     from: "어디에서 가져올까요?",
@@ -70,11 +70,11 @@ export const phone: Translated = {
     zoom: "자세히 보려면 두 손가락으로 벌리거나 두 번 누르세요.",
   },
   push: {
-    blocked: "휴대폰에서 Novogent의 알림을 차단했어요. 휴대폰 설정에서 허용한 다음 켜세요.",
+    blocked: "휴대폰에서 Helpovi의 알림을 차단했어요. 휴대폰 설정에서 허용한 다음 켜세요.",
     noPush: "이 휴대폰은 Google Play 알림을 등록하지 못했어요. 나중에 다시 시도해 주세요.",
-    general: "새 소식이 있어요. Novogent를 열어 확인하세요.",
+    general: "새 소식이 있어요. Helpovi를 열어 확인하세요.",
     sending: "답변 보내는 중",
-    failed: "답변이 접수되지 않았어요. Novogent를 열어 답하세요.",
+    failed: "답변이 접수되지 않았어요. Helpovi를 열어 답하세요.",
     gone: "이 알림의 대상이 이제 없어요.",
     channel: {
       requests: "요청 및 결정",
@@ -87,7 +87,7 @@ export const phone: Translated = {
   progress: {
     channel: "작업 중인 봇",
     stopping: "중지하는 중",
-    failed: "중지하지 못했어요. Novogent를 여세요",
+    failed: "중지하지 못했어요. Helpovi를 여세요",
   },
   board: {
     choose: "선택",
@@ -129,9 +129,9 @@ export const phone: Translated = {
     sendLink: "링크 보내기",
     openPhoneSettings: "휴대폰 설정 열기",
     notifyAlways:
-      "앱이 닫혀 있어도 봇이 끝냈거나, 확인이 필요하거나, 루틴에 새 소식이 있으면 Novogent가 알려 줘요.",
+      "앱이 닫혀 있어도 봇이 끝냈거나, 확인이 필요하거나, 루틴에 새 소식이 있으면 Helpovi가 알려 줘요.",
     notifyWhileOpen:
-      "앱이 열려 있는 동안 봇이 끝냈거나, 확인이 필요하거나, 루틴에 새 소식이 있으면 Novogent가 알려 줘요. 닫으면 여기에는 아무것도 오지 않아요.",
+      "앱이 열려 있는 동안 봇이 끝냈거나, 확인이 필요하거나, 루틴에 새 소식이 있으면 Helpovi가 알려 줘요. 닫으면 여기에는 아무것도 오지 않아요.",
     notifyUnsupported:
       "이 휴대폰에는 알림을 전달하는 Google Play 서비스가 없어 알림이 오지 않아요.",
     menuHint: "옵션 버튼으로 페이지나 그룹을 옮기세요. 숨긴 페이지는 “더 보기”에 남아요.",
@@ -171,8 +171,8 @@ export const phone: Translated = {
       "이 휴대폰에서는 {{address}}의 워크스페이스에 접속할 수 없게 돼요. 이후에는 {{next}}에서 여세요.",
     leavingPhoneThere:
       "이 휴대폰에서는 워크스페이스에 접속할 수 없게 돼요. 이후에는 서버 컴퓨터의 http://localhost:{{port}} 에서만 열려요.",
-    elsewhere: "Novogent가 새 주소로 옮기는 중이에요. 잠시 후 거기에서 여세요.",
-    onlyThere: "Novogent가 이제 서버 컴퓨터에서만 열려요. 거기에서 이 주소를 사용하세요.",
+    elsewhere: "Helpovi가 새 주소로 옮기는 중이에요. 잠시 후 거기에서 여세요.",
+    onlyThere: "Helpovi가 이제 서버 컴퓨터에서만 열려요. 거기에서 이 주소를 사용하세요.",
     notThereYet: "이 휴대폰에서는 아직 새 주소가 응답하지 않아요. 잠시 후 다시 시도해 주세요.",
   },
   notFound: {

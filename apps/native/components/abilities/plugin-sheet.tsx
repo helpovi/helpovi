@@ -1,16 +1,16 @@
-import type { BotPlugin, PluginKey } from "@novogent/api/schemas/abilities";
-import { readableName } from "@novogent/core";
+import type { BotPlugin, PluginKey } from "@helpovi/api/schemas/abilities";
+import { readableName } from "@helpovi/core";
 import {
   useOnePluginUpdate,
   usePluginKeyField,
   usePluginKeys,
   useRemovePlugin,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Check, TriangleAlert } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";

@@ -1,10 +1,10 @@
-import { cronFields, monthLength } from "@novogent/api/schemas/cron-line";
-import { dateFormat, monthName, type RoutineDraft, twelveHourClock } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Field as TextField } from "@novogent/ui-native/components/field";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Select } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
+import { cronFields, monthLength } from "@helpovi/api/schemas/cron-line";
+import { dateFormat, monthName, type RoutineDraft, twelveHourClock } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Field as TextField } from "@helpovi/ui-native/components/field";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { Cell, Field } from "./controls";

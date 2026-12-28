@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Voor een nieuw account heb je een uitnodiging nodig. Vraag een link aan degene die Novogent heeft geïnstalleerd.",
+    "Voor een nieuw account heb je een uitnodiging nodig. Vraag een link aan degene die Helpovi heeft geïnstalleerd.",
   invitationInvalid:
     "Deze uitnodigingslink werkt niet. Controleer of je de hele link hebt gekopieerd of vraag om een nieuwe.",
   invitationExpired: "Deze uitnodiging is verlopen. Vraag om een nieuwe link.",
@@ -22,7 +22,7 @@ export const errors: Translated = {
   passkeyCancelled:
     "Het venster voor de toegangssleutel is gesloten. Probeer het opnieuw als je zover bent.",
   passkeyWrongAddress:
-    "Toegangssleutels werken op het hoofdadres van deze werkruimte. Open Novogent daar of gebruik je wachtwoord.",
+    "Toegangssleutels werken op het hoofdadres van deze werkruimte. Open Helpovi daar of gebruik je wachtwoord.",
   passkeyExists: "Dit apparaat heeft al een toegangssleutel voor dit account.",
   passkeyNotRecognized:
     "Deze toegangssleutel is hier niet meer bekend. Log in met je wachtwoord en voeg een nieuwe toe.",
@@ -38,7 +38,7 @@ export const errors: Translated = {
   forbidden: "Je account mag dit niet. Vraag het een eigenaar.",
   unknown: "Er is iets misgegaan. Probeer het opnieuw.",
   page: "Deze pagina openen is niet gelukt.",
-  pageUpdated: "Novogent is bijgewerkt. De nieuwe versie wordt geladen…",
+  pageUpdated: "Helpovi is bijgewerkt. De nieuwe versie wordt geladen…",
   pageRetry: "Opnieuw laden",
   noPage: "Er staat niets op dit adres.",
   noPageBody: "De link is misschien oud, of er ontbreekt een stuk.",

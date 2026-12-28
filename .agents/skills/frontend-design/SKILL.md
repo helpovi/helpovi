@@ -4,7 +4,7 @@ description: Create intentional, production-grade frontend interfaces with high 
 license: Complete terms in LICENSE.txt
 ---
 
-<!-- Third-party text under the Apache License 2.0, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Agent skills under the Apache License 2.0". -->
+<!-- Third-party text under the Apache License 2.0, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Agent skills under the Apache License 2.0". -->
 
 Design interfaces with deliberate hierarchy, useful interactions and careful visual execution. For implementation requests, deliver working code and verify the result. For design or review requests, stay within that scope.
 
@@ -14,10 +14,10 @@ The user provides frontend requirements: a component, page, application, or inte
 
 Before choosing a layout or visual treatment:
 
-1. Identify the audience, primary decision and next action. In Novogent, apply the root rule "Identify the requested outcome" in [AGENTS.md](../../../AGENTS.md) before actor- or surface-dependent design: the company owner, a person on the team or a Bot, and the clients that show the screen.
+1. Identify the audience, primary decision and next action. In Helpovi, apply the root rule "Identify the requested outcome" in [AGENTS.md](../../../AGENTS.md) before actor- or surface-dependent design: the company owner, a person on the team or a Bot, and the clients that show the screen.
 2. Inspect the existing product's design tokens, typography, themes, shared components and neighboring interactions. Work within that visual language unless a redesign is explicitly requested. For a new visual identity, choose a coherent direction from the audience and purpose rather than requiring an extreme style.
-3. Prioritize content and interaction around the task. For cards, widgets and detail layouts, follow the [design system](../novogent/references/web-ui/design-system.md) and its [motion](../novogent/references/web-ui/motion.md) rules. Different screens may need different compositions while retaining the same design system.
-4. Account for responsive behavior, accessibility, localization, performance and actual data availability. Use [web-ui](../novogent/references/web-ui.md) for Novogent web behavior and shared component contracts, and [mobile](../novogent/references/mobile.md) for the native app. Colour, type, spacing and motion come from `packages/tokens` (AGENTS.md "Design comes from the tokens").
+3. Prioritize content and interaction around the task. For cards, widgets and detail layouts, follow the [design system](../helpovi/references/web-ui/design-system.md) and its [motion](../helpovi/references/web-ui/motion.md) rules. Different screens may need different compositions while retaining the same design system.
+4. Account for responsive behavior, accessibility, localization, performance and actual data availability. Use [web-ui](../helpovi/references/web-ui.md) for Helpovi web behavior and shared component contracts, and [mobile](../helpovi/references/mobile.md) for the native app. Colour, type, spacing and motion come from `packages/tokens` (AGENTS.md "Design comes from the tokens").
 5. Consider proportionate functional and visual refinements under the root initiative rule. Explain their benefit and verification. Novelty alone is not a reason to add controls, settings, motion or dependencies.
 
 Use creativity to make the task clearer and the composition more effective. Familiar controls and consistent styling can support an entity-specific design; a different font or theme on each page does not establish quality.

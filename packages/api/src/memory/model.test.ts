@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { budgetRule, COMPANY_BUDGET } from "@novogent/db/schema/budget";
-import { memoryModel as memoryModelTable } from "@novogent/db/schema/memory";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesApiError, type HermesApiRequest } from "@novogent/hermes";
-import { HONCHO_DIMENSIONS } from "@novogent/installer/honcho";
+import { budgetRule, COMPANY_BUDGET } from "@helpovi/db/schema/budget";
+import { memoryModel as memoryModelTable } from "@helpovi/db/schema/memory";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesApiError, type HermesApiRequest } from "@helpovi/hermes";
+import { HONCHO_DIMENSIONS } from "@helpovi/installer/honcho";
 
 import { recordPause } from "../company/pause";
 import {
@@ -153,7 +153,7 @@ test("a search model is kept only when it answers at Honcho's vector size", asyn
       assert.deepEqual(request.body, {
         provider: route.service,
         model: route.model,
-        input: "Novogent memory",
+        input: "Helpovi memory",
         dimensions: HONCHO_DIMENSIONS,
         encoding_format: "float",
       });

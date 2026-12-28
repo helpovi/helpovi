@@ -30,7 +30,7 @@ import { installPlugin } from "./steps/hermes";
 import { serviceName, servicesFor } from "./steps/service";
 
 function fixture(t: TestContext) {
-  const base = realpathSync(mkdtempSync(join(tmpdir(), "novogent-peer-")));
+  const base = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-peer-")));
   t.after(() => rmSync(base, { recursive: true, force: true }));
   return base;
 }
@@ -63,7 +63,7 @@ test("companions have independent services and keep credentials out of definitio
   assert.notEqual(first.layout.hermesHome, other.layout.hermesHome);
   assert.notEqual(first.layout.hermesLocks, other.layout.hermesLocks);
   assert.notEqual(first.workspace, other.workspace);
-  assert.match(serviceName("server", first.layout), /^novogent-companion-[a-f0-9]{32}$/);
+  assert.match(serviceName("server", first.layout), /^helpovi-companion-[a-f0-9]{32}$/);
   const record = {
     company: randomUUID(),
     address: "studio",
@@ -168,7 +168,7 @@ test("one physical companion has one service and cannot become a company or a ne
   assert.throws(() => layoutOf(first.layout.home));
   assert.throws(() => companionLayout(again.workspace, "other"));
   for (const path of [first.workspace, first.layout.hermesHome, first.layout.hermesLocks, base]) {
-    writeFileSync(layoutOf(base).env, `NOVOGENT_WORKSPACE=${path}\n`);
+    writeFileSync(layoutOf(base).env, `HELPOVI_WORKSPACE=${path}\n`);
     assert.throws(() => companionLayout(base, "edit"), /overlaps/);
     assert.throws(() => companionLayout(base, "edit", "install"), /overlaps/);
   }
@@ -211,7 +211,7 @@ test(
     const version = join(layout.versions, "one");
     mkdirSync(join(version, "hermes-plugin"), { recursive: true });
     activate(layout, version);
-    const link = join(layout.hermesHome, "plugins", "novogent");
+    const link = join(layout.hermesHome, "plugins", "helpovi");
     mkdirSync(dirname(link), { recursive: true });
     symlinkSync(other.workspace, link, linkKind);
     assert.throws(() => companionLayout(base, "edit"), /Invalid companion plugin/);
@@ -232,7 +232,7 @@ test(
     await installPlugin(choice, source, again.workspace);
     assert.equal(
       readFileSync(join(workspace, "result"), "utf8").trim(),
-      `${layout.hermesHome} ${layout.hermesLocks} plugins enable novogent`,
+      `${layout.hermesHome} ${layout.hermesLocks} plugins enable helpovi`,
     );
     assert.equal(realpathSync(link), realpathSync(source));
     assert.deepEqual(companionLayout(base, "edit"), again);

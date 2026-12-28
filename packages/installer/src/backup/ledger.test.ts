@@ -4,7 +4,7 @@ import { copyFileSync } from "node:fs";
 import { backup, DatabaseSync } from "node:sqlite";
 import { test, type TestContext } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import {
   checkLiveTrust,

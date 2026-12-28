@@ -1,10 +1,10 @@
-import type { PanelTab } from "@novogent/core/queries";
-import { useTopics } from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Menu, type MenuAction } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
+import type { PanelTab } from "@helpovi/core/queries";
+import { useTopics } from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Menu, type MenuAction } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   AlarmClock,
   Hash,

@@ -12,7 +12,7 @@ export const readyJobs = {
     needsCalendar: "Needs a Google calendar",
     signInMail: "The Gmail account needs a new sign-in",
     signInCalendar: "The Google calendar needs a new sign-in",
-    askOwner: "Ask an owner of this Novogent to connect it.",
+    askOwner: "Ask an owner of this Helpovi to connect it.",
     unread: "Couldn’t check the accounts",
     done: "Already set up with {{bots}}",
   },
@@ -92,7 +92,7 @@ export const readyJobs = {
       "Shall this Bot look through your connected accounts now and then and tell you what needs you?",
     does: "It reads the connected mail and calendar and raises at most one card each time, only for you.",
     never:
-      "Novogent refuses everything else in a look: it sends nothing, changes nothing and opens no website. It may leave a draft in your mailbox.",
+      "Helpovi refuses everything else in a look: it sends nothing, changes nothing and opens no website. It may leave a draft in your mailbox.",
     cost: "Each look uses a little of your AI account, every day.",
     often: "How often a day?",
     times_one: "Once",
@@ -137,9 +137,9 @@ export const readyJobs = {
     loadError: "Can’t load this page right now. Try again.",
     learn: {
       title: "Learn from mail you sent",
-      text: "Novogent reads {{count}} conversations you answered, stops and shows you what it learned. You keep, change or delete each part. No Bot uses anything you haven’t kept.",
+      text: "Helpovi reads {{count}} conversations you answered, stops and shows you what it learned. You keep, change or delete each part. No Bot uses anything you haven’t kept.",
       privacy:
-        "The AI service {{bot}} uses reads these mails. Novogent hides addresses, long numbers and the names it recognizes first, and keeps no mail.",
+        "The AI service {{bot}} uses reads these mails. Helpovi hides addresses, long numbers and the names it recognizes first, and keeps no mail.",
       mailbox: "Mailbox",
       by: "Which conversations?",
       byLabel: "A label",
@@ -160,7 +160,7 @@ export const readyJobs = {
       ask: "None of your Bots has a mailbox yet. Ask an owner for the right to manage one of them, then connect your own.",
       open: "Open connections",
       notOwn:
-        "Novogent can’t tell that {{mailbox}} is yours, and only the person who signed in to a mailbox may let it be read. If it is yours, remove it under Connections and sign in again yourself.",
+        "Helpovi can’t tell that {{mailbox}} is yours, and only the person who signed in to a mailbox may let it be read. If it is yours, remove it under Connections and sign in again yourself.",
       notOwnAsk:
         "Somebody else signed in to the mailbox your Bots use, and only that person may let it be read. Ask an owner for the right to manage a Bot, then connect your own.",
       notOwnConnect:
@@ -207,15 +207,15 @@ export const readyJobs = {
     forgotten: "Everything learned from your mail is deleted.",
     offer: {
       title: "Learn how you reply?",
-      text: "Novogent can read 30 conversations you answered, so drafts sound like you. You pick which ones and check what it learned. The Bot’s AI service reads those mails.",
+      text: "Helpovi can read 30 conversations you answered, so drafts sound like you. You pick which ones and check what it learned. The Bot’s AI service reads those mails.",
       open: "See how it works",
       notNow: "Not now",
     },
     trouble: {
       signIn: "The sign-in to this mailbox has ended. Sign in again under the Bot’s Connections.",
-      unreadable: "The mail service gave no answer Novogent could read. Try again.",
+      unreadable: "The mail service gave no answer Helpovi could read. Try again.",
       account:
-        "Another mailbox answered than the one you picked, so Novogent stopped and kept nothing.",
+        "Another mailbox answered than the one you picked, so Helpovi stopped and kept nothing.",
       signedOut: "This Bot’s AI account isn’t signed in. Sign in again under Settings, Models.",
       model: "The Bot’s AI service didn’t give a usable answer. Try again.",
       interrupted: "The reading was interrupted. Try again.",

@@ -1,4 +1,4 @@
-import { prettyModel } from "@novogent/core";
+import { prettyModel } from "@helpovi/core";
 import {
   LEAD_CHOICE,
   useHelpersCarryOn,
@@ -6,13 +6,13 @@ import {
   useHelpersModel,
   useHelpersNote,
   usePickerOptions,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { go } from "@/lib/go";

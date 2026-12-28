@@ -1,13 +1,13 @@
 import type { Translated } from "../../translation";
 
 export const readiness: Translated = {
-  intro: "Abin da wannan Novogent ke da shi da abin da ya rage. {{main}} na iya kafa wasu a hira.",
+  intro: "Abin da wannan Helpovi ke da shi da abin da ya rage. {{main}} na iya kafa wasu a hira.",
   introMember:
-    "Abin da wannan Novogent ke da shi da abin da ya rage. Mai mallaka ne zai kammala sauran.",
+    "Abin da wannan Helpovi ke da shi da abin da ya rage. Mai mallaka ne zai kammala sauran.",
   ask: "Sa Bot {{main}} ya gama kafawa",
   draft:
-    "Gama kafa Novogent: duba abin da ya rage, ka kafa abin da za ka iya, ka faɗa mini abin da ni kaɗai zan iya yi.",
-  failed: "Yanzu ba za a iya duba shirin wannan Novogent ba.",
+    "Gama kafa Helpovi: duba abin da ya rage, ka kafa abin da za ka iya, ka faɗa mini abin da ni kaɗai zan iya yi.",
+  failed: "Yanzu ba za a iya duba shirin wannan Helpovi ba.",
   allSet: "An kafa duk abin da ake buƙata.",
   todo_one: "Saura {{count}}",
   todo_other: "Saura {{count}}",
@@ -29,14 +29,14 @@ export const readiness: Translated = {
     start: "Fara kafawa a hira",
     again: "Sake fara kafawa",
     startLine: "Bot {{main}} zai fara da wani aiki dominku, ya kawo sauran lokacin da ya dace.",
-    draft: "Mu ci gaba da kafa Novogent.",
+    draft: "Mu ci gaba da kafa Helpovi.",
     failed: "Babu abin da ya canza a kafawar. Ku sake gwadawa.",
   },
   groups: {
     todo: "Za a yi",
     ready: "A shirye",
     optional: "Ba dole ba",
-    unsupported: "Babu a wannan Novogent",
+    unsupported: "Babu a wannan Helpovi",
   },
   items: {
     mainModel: "Model",
@@ -83,9 +83,9 @@ export const readiness: Translated = {
     memoryOutside: "A kashe. Wannan server na haɗuwa da sabis ɗin ƙwaƙwalwa na wani wuri.",
     memorySettingUp: "Ana kafa ta a wannan server.",
     memorySetupFailed: "An kasa kafa ta a wannan server.",
-    remoteReady: "Mutane na shiga Novogent daga ko’ina.",
+    remoteReady: "Mutane na shiga Helpovi daga ko’ina.",
     remoteLan: "A wannan hanyar sadarwa kaɗai.",
-    remoteLocal: "Wannan kwamfutar kaɗai ke shiga Novogent.",
+    remoteLocal: "Wannan kwamfutar kaɗai ke shiga Helpovi.",
     remoteNotInstalled: "Ana saita shi a inda server ɗin ke aiki.",
     backupsReady: "A kunne, da kwafi a wajen wannan kwamfutar.",
     backupsNoKey: "A kashe har sai an ƙirƙiri mabuɗin dawo da bayanai.",
@@ -108,8 +108,8 @@ export const readiness: Translated = {
       "An sabunta, amma tsohuwar siga na aiki har yanzu. Zai sake farawa idan babu Bot da ke aiki.",
     hermesUpdateElsewhere: "An fitar da sabuwar siga; za a sabunta ta a inda Hermes ke aiki.",
     hermesUntested:
-      "Sigar ta dace da wannan Novogent. An fitar da sabuwa amma ba a gwada ta ba tukuna.",
-    hermesAffects: "Sigar da aka girka na ɓata wasu ɓangarorin Novogent.",
+      "Sigar ta dace da wannan Helpovi. An fitar da sabuwa amma ba a gwada ta ba tukuna.",
+    hermesAffects: "Sigar da aka girka na ɓata wasu ɓangarorin Helpovi.",
     messagingNone: "Ba a haɗa ko ɗaya ba.",
     messagingConnected_one: "An haɗa manhaja {{count}}.",
     messagingConnected_other: "An haɗa manhajoji {{count}}.",

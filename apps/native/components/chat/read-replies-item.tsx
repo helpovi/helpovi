@@ -1,10 +1,10 @@
-import { type BotChat, type TimelineEntry, useReadReplies } from "@novogent/core";
-import { useVoiceStatus } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import type { MenuAction } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+import { type BotChat, type TimelineEntry, useReadReplies } from "@helpovi/core";
+import { useVoiceStatus } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import type { MenuAction } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Volume2 } from "lucide-react-native";
 import { useCallback, useSyncExternalStore } from "react";
 import { View } from "react-native";
@@ -13,7 +13,7 @@ import { useReadText } from "@/components/voice/read-aloud";
 import { useVoicePlatform } from "@/lib/audio";
 import { useSession } from "@/lib/session";
 
-const keyOf = (botId: string) => `novogent:read-aloud:${botId}`;
+const keyOf = (botId: string) => `helpovi:read-aloud:${botId}`;
 const listeners = new Set<() => void>();
 const listen = (listener: () => void) => {
   listeners.add(listener);

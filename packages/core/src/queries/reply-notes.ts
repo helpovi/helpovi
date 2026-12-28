@@ -1,5 +1,5 @@
-import type { ReplyFact, ReplyNote } from "@novogent/api/schemas/memory";
-import { useTranslation } from "@novogent/i18n";
+import type { ReplyFact, ReplyNote } from "@helpovi/api/schemas/memory";
+import { useTranslation } from "@helpovi/i18n";
 import {
   keepPreviousData,
   useQuery,

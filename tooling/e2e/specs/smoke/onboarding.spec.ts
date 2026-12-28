@@ -1,5 +1,5 @@
 import type { Page, Route } from "@playwright/test";
-import { plainLook } from "@novogent/avatar";
+import { plainLook } from "@helpovi/avatar";
 
 import {
   createInvitationToken,
@@ -26,7 +26,7 @@ const UPDATE = /\/rpc\/botAdmin\/update/;
 const BEGIN = /\/rpc\/setup\/begin/;
 const START = /\/rpc\/setup\/startOnboarding/;
 const HELPERS = /\/rpc\/models\/helpers(?:\?|$)/;
-const MEMORY_KEY = "novogent:welcome";
+const MEMORY_KEY = "helpovi:welcome";
 const SLOW = { timeout: 60_000 };
 /** The most Bot faces the arrival shows (`ARRIVAL_FACES` in packages/core); more become a +N. */
 const ARRIVAL_FACES = 6;
@@ -134,7 +134,7 @@ async function fakeUpdate(page: Page): Promise<Json[]> {
         hue: input.hue,
         template: input.template ?? null,
         section: null,
-        model: "novogent-fake-1",
+        model: "helpovi-fake-1",
         isDefault: true,
         avatar: plainLook(),
         image: null,
@@ -166,7 +166,7 @@ async function openDone(page: Page): Promise<void> {
   await expect(startChat(page)).toBeVisible(SLOW);
 }
 
-/** Opens the main Bot's naming, which starts with the name Novogent suggests. */
+/** Opens the main Bot's naming, which starts with the name Helpovi suggests. */
 async function openName(page: Page): Promise<void> {
   await page.goto("/welcome/done");
   await expect(botName(page)).toHaveValue("Nova", SLOW);
@@ -229,7 +229,7 @@ test.describe("a new installation", () => {
       await expect(page).toHaveURL(/\/welcome\/look$/, SLOW);
       await expect(heading(page), "the step's question takes focus").toBeFocused();
       const shown = await page.evaluate(() => document.documentElement.lang.split("-")[0]);
-      expect(shown, "the browser's own language, which Novogent speaks").toBe("en");
+      expect(shown, "the browser's own language, which Helpovi speaks").toBe("en");
       await expect(lookLanguage(page)).toHaveAttribute("data-value", "en");
       await lookLanguage(page).click();
       await page.locator('[role="option"][data-value="tr"]').click();
@@ -489,7 +489,7 @@ test.describe("an installation in use", () => {
             hue: null,
             template: null,
             section: null,
-            model: "novogent-fake-1",
+            model: "helpovi-fake-1",
             isDefault: index === 0,
             avatar: plainLook(),
             image: null,

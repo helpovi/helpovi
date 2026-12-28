@@ -4,4 +4,4 @@ export {
   type PanelReading,
   type PanelRun,
   PanelRunContext,
-} from "@novogent/core/queries";
+} from "@helpovi/core/queries";

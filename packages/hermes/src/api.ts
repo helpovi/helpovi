@@ -76,7 +76,7 @@ export const ROUTE_LIST_PATH = "/openapi.json";
 
 const READY = /HERMES_BACKEND_READY port=(\d+)/;
 const DEFAULT_TIMEOUT_MS = 30_000;
-const NOVOGENT_PLUGIN_ROUTES = "/api/plugins/novogent/";
+const HELPOVI_PLUGIN_ROUTES = "/api/plugins/helpovi/";
 const STOP_TIMEOUT_MS = 10_000;
 
 /**
@@ -136,8 +136,8 @@ export class HermesApi {
     if (!path.startsWith("/api/") && path !== ROUTE_LIST_PATH)
       throw new Error(`Not a Hermes API path: ${path}`);
     // Hermes hands a plugin request with `?profile=` to that profile's own plugin host, where the
-    // plugin may be off and no socket is served, so Novogent's plugin takes the Bot in the body.
-    if (init.profile !== undefined && path.startsWith(NOVOGENT_PLUGIN_ROUTES))
+    // plugin may be off and no socket is served, so Helpovi's plugin takes the Bot in the body.
+    if (init.profile !== undefined && path.startsWith(HELPOVI_PLUGIN_ROUTES))
       throw new Error(`Name the Bot in the body of ${path}, not as its profile`);
     const { base, token } = await this.start();
     const url = new URL(path, base);

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { HermesHub } from "@novogent/hermes";
+import { HermesHub } from "@helpovi/hermes";
 
 import { controlBudget } from "./budget-actions";
 

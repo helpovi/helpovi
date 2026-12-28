@@ -1,17 +1,17 @@
-import { ANSWER_LENGTHS, ANSWER_TONES } from "@novogent/api/schemas/bots";
-import { adviceSchema } from "@novogent/api/schemas/company";
+import { ANSWER_LENGTHS, ANSWER_TONES } from "@helpovi/api/schemas/bots";
+import { adviceSchema } from "@helpovi/api/schemas/company";
 import {
   OPEN_ANSWERS,
   type OfferAnswer,
   type SettingChoice,
-} from "@novogent/api/schemas/settings-offers";
-import { offeredSpend } from "@novogent/core";
-import { useOfferRequest } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Select } from "@novogent/ui/components/select";
-import { Switch } from "@novogent/ui/components/switch";
+} from "@helpovi/api/schemas/settings-offers";
+import { offeredSpend } from "@helpovi/core";
+import { useOfferRequest } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Select } from "@helpovi/ui/components/select";
+import { Switch } from "@helpovi/ui/components/switch";
 import { SlidersHorizontal } from "lucide-react";
 import { useId, type ReactNode } from "react";
 

@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { setTimeout as wait } from "node:timers/promises";
 
-import { startPeerWake } from "@novogent/api/company/wake-actions";
-import { NOVOGENT_VERSION } from "@novogent/api/version";
-import { HermesHub, isWorking } from "@novogent/hermes";
-import { trustSystemCertificates } from "@novogent/installer/certificates";
+import { startPeerWake } from "@helpovi/api/company/wake-actions";
+import { HELPOVI_VERSION } from "@helpovi/api/version";
+import { HermesHub, isWorking } from "@helpovi/hermes";
+import { trustSystemCertificates } from "@helpovi/installer/certificates";
 import {
   checkReplacement,
   companionLayout,
@@ -12,7 +12,7 @@ import {
   markCompanionConnected,
   pairedCompanion,
   saveCompanion,
-} from "@novogent/installer/companion-config";
+} from "@helpovi/installer/companion-config";
 
 import { verifyCompanion } from "./plugin-routes";
 import { connectCompanion } from "./companion-link";
@@ -40,7 +40,7 @@ async function serveCompanion() {
       HERMES_HOME: layout.hermesHome,
       HERMES_GATEWAY_LOCK_DIR: layout.hermesLocks,
     },
-    { cwd: workspace, client: { name: "novogent", version: NOVOGENT_VERSION } },
+    { cwd: workspace, client: { name: "helpovi", version: HELPOVI_VERSION } },
   );
   const stop = new AbortController();
   const shutdown = () => stop.abort();

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { plainLook } from "@novogent/avatar";
+import { plainLook } from "@helpovi/avatar";
 
 import type { Ask, ChatEvent } from "../schemas/chat";
 import type { GroupItem, GroupsEvent } from "../schemas/groups";

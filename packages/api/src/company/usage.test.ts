@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesApiError, HermesHub } from "@novogent/hermes";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesApiError, HermesHub } from "@helpovi/hermes";
 import type { z } from "zod";
 
 import { call } from "@orpc/server";

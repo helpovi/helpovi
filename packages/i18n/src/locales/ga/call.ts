@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "Ní ghlaofaidh {{name}} ort a thuilleadh lena rá gur iarr tú glao. Is féidir leat é a cheadú arís sna socruithe.",
     over: "Tá an glao sin thart cheana.",
-    failed: "Níor shroich sé sin Novogent. Bain triail eile as.",
+    failed: "Níor shroich sé sin Helpovi. Bain triail eile as.",
   },
   why: {
     question: "Tá d’fhreagra ag teastáil uaim chun leanúint ar aghaidh.",

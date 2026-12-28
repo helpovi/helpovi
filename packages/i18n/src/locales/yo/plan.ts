@@ -13,7 +13,7 @@ export const plan: Translated = {
     title: "Àwòṣe ibi iṣẹ́",
     intro:
       "Yan ibi tí o fẹ́ ti bẹ̀rẹ̀. {{bot}} máa tún un ṣe kó bá ohun tí o nílò mu, á sì fi ètò hàn ọ́ kó tó ṣe ohunkóhun.",
-    empty: "Novogent yìí kò ní àwòṣe ibi iṣẹ́ kankan.",
+    empty: "Helpovi yìí kò ní àwòṣe ibi iṣẹ́ kankan.",
     loadError: "Àwòṣe kò ṣí. Rí i dájú pé sáfà ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
     fits: "Ẹni tó yẹ fún",
     use: "Ṣètò rẹ̀ pẹ̀lú {{bot}}",

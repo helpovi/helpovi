@@ -1,7 +1,7 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import { LIVE_SOCKET_PATH, LIVE_STREAMS } from "@novogent/api/schemas/live-socket";
-import { liveSocketLink, watchSilence } from "@novogent/core";
-import { workspaceQueryClient } from "@novogent/core/queries";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import { LIVE_SOCKET_PATH, LIVE_STREAMS } from "@helpovi/api/schemas/live-socket";
+import { liveSocketLink, watchSilence } from "@helpovi/core";
+import { workspaceQueryClient } from "@helpovi/core/queries";
 import { createORPCClient, DynamicLink } from "@orpc/client";
 import { RPCLink } from "@orpc/client/fetch";
 import { createTanstackQueryUtils } from "@orpc/tanstack-query";

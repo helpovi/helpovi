@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "erinnern honcho abrufen vergessen",
       server: "hermes zustand speicherplatz festplatte aktualisieren",
       deleted: "papierkorb rückgängig zurückholen wiederherstellen",
-      about: "novogent version lizenz neuigkeiten",
+      about: "helpovi version lizenz neuigkeiten",
     },
     home: "startseite start übersicht liste chats",
     settings: "optionen aussehen design darstellung sprache konto account",

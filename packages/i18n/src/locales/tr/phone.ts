@@ -5,18 +5,18 @@ export const phone: Catalog["phone"] = {
     signedIn: "{{name}} olarak giriş yapıldı",
     workspaces: "Çalışma alanların",
     remove: "Bu telefondan kaldır",
-    connected: "{{host}} adresinde Novogent var.",
+    connected: "{{host}} adresinde Helpovi var.",
     offline: "{{host}} cevap vermedi. Bağlantını ya da sunucunun açık olup olmadığını kontrol et.",
     serverTooOld: {
       title: "Bu çalışma alanının güncellenmesi gerekiyor",
-      body: "{{host}} bu uygulamanın çalıştığından daha eski bir Novogent kullanıyor. Sahibi onu webde, Ayarlar, Sunucu sayfasından güncelleyebilir.",
+      body: "{{host}} bu uygulamanın çalıştığından daha eski bir Helpovi kullanıyor. Sahibi onu webde, Ayarlar, Sunucu sayfasından güncelleyebilir.",
     },
     appTooOld: {
       title: "Bu uygulamanın güncellenmesi gerekiyor",
       reopen:
-        "{{host}} daha yeni bir Novogent kullanıyor ve güncelleme onda hazır. Uygulamayı kapatıp yeniden aç.",
+        "{{host}} daha yeni bir Helpovi kullanıyor ve güncelleme onda hazır. Uygulamayı kapatıp yeniden aç.",
       install:
-        "{{host}} bu uygulamanın çalıştığından daha yeni bir Novogent kullanıyor. En yeni uygulamayı kur, sonra tekrar aç.",
+        "{{host}} bu uygulamanın çalıştığından daha yeni bir Helpovi kullanıyor. En yeni uygulamayı kur, sonra tekrar aç.",
     },
   },
   signIn: {
@@ -31,7 +31,7 @@ export const phone: Catalog["phone"] = {
   pair: {
     scan: "Kod tara",
     where: "Giriş yaptığın bir bilgisayarda Ayarlar, Giriş ve güvenlik sayfasını açıp kodu göster.",
-    body: "Yalnızca az önce kendi Novogent’inden bir kod taradıysan devam et.",
+    body: "Yalnızca az önce kendi Helpovi’sinden bir kod taradıysan devam et.",
     noCamera: "Uygulama kamerayı kullanamıyor. Telefonunun ayarlarından izin ver ya da adresi yaz.",
     unreachable:
       "{{host}} yanıt vermedi. Telefonunun internete bağlı olduğunu ve bu adrese ulaşabildiğini kontrol et.",
@@ -46,9 +46,9 @@ export const phone: Catalog["phone"] = {
     bodyAndroid:
       "Uygulamaya döndüğünde yüzünü, parmak izini ya da ekran kilidini sorar. Son uygulamalar ekranında içerik gizlenir ve uygulamanın ekran görüntüsü alınamaz.",
     noPasscode: "Önce telefonunun ayarlarından bir ekran kilidi kur.",
-    locked: "Novogent kilitli",
+    locked: "Helpovi kilitli",
     unlock: "Kilidi aç",
-    ask: "Novogent kilidini aç",
+    ask: "Helpovi kilidini aç",
   },
   files: {
     from: "Nereden?",
@@ -71,11 +71,11 @@ export const phone: Catalog["phone"] = {
   },
   push: {
     blocked:
-      "Telefonun Novogent’in bildirimlerini engelliyor. Telefonunun ayarlarından izin ver, sonra burayı aç.",
+      "Telefonun Helpovi’nin bildirimlerini engelliyor. Telefonunun ayarlarından izin ver, sonra burayı aç.",
     noPush: "Bu telefon Google Play üzerinden bildirimlere kaydolamadı. Daha sonra tekrar dene.",
-    general: "Haberlerin var. Görmek için Novogent’i aç.",
+    general: "Haberlerin var. Görmek için Helpovi’yi aç.",
     sending: "Yanıtın gönderiliyor",
-    failed: "Yanıtın alınamadı. Yanıtlamak için Novogent’i aç.",
+    failed: "Yanıtın alınamadı. Yanıtlamak için Helpovi’yi aç.",
     gone: "Bu bildirimin konusu artık burada değil.",
     channel: {
       requests: "İstekler ve kararlar",
@@ -88,7 +88,7 @@ export const phone: Catalog["phone"] = {
   progress: {
     channel: "Çalışan Bot’lar",
     stopping: "Durduruluyor",
-    failed: "Durdurulamadı. Novogent’i aç",
+    failed: "Durdurulamadı. Helpovi’yi aç",
   },
   board: {
     choose: "Seç",
@@ -130,9 +130,9 @@ export const phone: Catalog["phone"] = {
     sendLink: "Bağlantıyı gönder",
     openPhoneSettings: "Telefonun ayarlarını aç",
     notifyAlways:
-      "Bir Bot işini bitirdiğinde, sana ihtiyaç duyduğunda ya da bir rutinden haber geldiğinde Novogent kapalıyken bile haber verir.",
+      "Bir Bot işini bitirdiğinde, sana ihtiyaç duyduğunda ya da bir rutinden haber geldiğinde Helpovi kapalıyken bile haber verir.",
     notifyWhileOpen:
-      "Bir Bot işini bitirdiğinde, sana ihtiyaç duyduğunda ya da bir rutinden haber geldiğinde Novogent uygulama açıkken haber verir. Uygulama kapanınca buraya bildirim gelmez.",
+      "Bir Bot işini bitirdiğinde, sana ihtiyaç duyduğunda ya da bir rutinden haber geldiğinde Helpovi uygulama açıkken haber verir. Uygulama kapanınca buraya bildirim gelmez.",
     notifyUnsupported:
       "Bu telefonda bildirimleri taşıyan Google Play hizmetleri yok, bu yüzden buraya bildirim gelmez.",
     menuHint:
@@ -174,9 +174,9 @@ export const phone: Catalog["phone"] = {
       "Bu telefon çalışma alanına {{address}} adresinden artık ulaşamayacak. Sonrasında burada {{next}} adresinden aç.",
     leavingPhoneThere:
       "Bu telefon çalışma alanına artık ulaşamayacak. Sonrasında yalnızca sunucunun kendi bilgisayarında, http://localhost:{{port}} adresinde açılır.",
-    elsewhere: "Novogent yeni bir adrese geçiyor. Birazdan oradan aç.",
+    elsewhere: "Helpovi yeni bir adrese geçiyor. Birazdan oradan aç.",
     onlyThere:
-      "Novogent artık yalnızca sunucunun kendi bilgisayarında açılıyor. Bu adresi orada kullan.",
+      "Helpovi artık yalnızca sunucunun kendi bilgisayarında açılıyor. Bu adresi orada kullan.",
     notThereYet: "Yeni adres bu telefona henüz yanıt vermiyor. Birazdan yeniden dene.",
   },
   notFound: {

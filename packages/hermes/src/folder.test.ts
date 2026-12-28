@@ -21,7 +21,7 @@ import {
 } from "./folder";
 
 // The API host's answers as Hermes 0.23.4 gives them for `/api/files` with
-// HERMES_DASHBOARD_FILES_ROOT set, and as Novogent's plugin gives them under /files.
+// HERMES_DASHBOARD_FILES_ROOT set, and as Helpovi's plugin gives them under /files.
 
 const ROOT = "/srv/company";
 
@@ -62,7 +62,7 @@ const managed = (name: string, extra: Record<string, unknown> = {}) => ({
 });
 
 test("an open file's version is read from the disk, and a missing one is told apart", async (t) => {
-  const root = await realpath(await mkdtemp(join(tmpdir(), "novogent-version-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "helpovi-version-")));
   t.after(() => rm(root, { recursive: true, force: true }));
   await writeFile(join(root, "plan.md"), "plan");
   const api = { filesRoot: root };
@@ -75,7 +75,7 @@ test("an open file's version is read from the disk, and a missing one is told ap
 });
 
 test("a recording is erased past the trash, and a folder is never erased", async (t) => {
-  const root = await realpath(await mkdtemp(join(tmpdir(), "novogent-erase-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "helpovi-erase-")));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(join(root, "uploads"));
   await writeFile(join(root, "uploads", "job.mp4"), "frames");
@@ -122,7 +122,7 @@ test("a folder lists from Hermes, as paths inside the working folder without bro
   ]);
   assert.deepEqual(calls, [
     { path: "/api/files", query: { path: "docs" } },
-    { path: "/api/plugins/novogent/files/counts", query: { path: "docs" } },
+    { path: "/api/plugins/helpovi/files/counts", query: { path: "docs" } },
   ]);
 });
 
@@ -149,7 +149,7 @@ test("a folder Hermes refuses for a link leading out of it lists through the plu
   ]);
   assert.deepEqual(
     calls.map((call) => call.path),
-    ["/api/files", "/api/plugins/novogent/files/counts", "/api/plugins/novogent/files/list"],
+    ["/api/files", "/api/plugins/helpovi/files/counts", "/api/plugins/helpovi/files/list"],
   );
 });
 
@@ -166,12 +166,12 @@ test("a folder outside the working folder stays refused, and a missing one is mi
   );
   assert.deepEqual(
     missing.calls.map((call) => call.path),
-    ["/api/files", "/api/plugins/novogent/files/counts"],
+    ["/api/files", "/api/plugins/helpovi/files/counts"],
   );
 });
 
 test("a text file saves to its place in the working folder only while it holds what was opened", async (t) => {
-  const base = await realpath(await mkdtemp(join(tmpdir(), "novogent-company-save-")));
+  const base = await realpath(await mkdtemp(join(tmpdir(), "helpovi-company-save-")));
   t.after(() => rm(base, { recursive: true, force: true }));
   const root = join(base, "work");
   const file = join(root, "docs", "Plan.md");
@@ -229,7 +229,7 @@ test("a text file saves to its place in the working folder only while it holds w
 });
 
 test("a link to a secret or another workspace never reaches the text reader", async (t) => {
-  const base = await mkdtemp(join(tmpdir(), "novogent-company-link-"));
+  const base = await mkdtemp(join(tmpdir(), "helpovi-company-link-"));
   t.after(() => rm(base, { recursive: true, force: true }));
   const root = join(base, "work");
   await mkdir(root);
@@ -248,7 +248,7 @@ test("a link to a secret or another workspace never reaches the text reader", as
 });
 
 test("a file sent twice lands once, and another one of its name beside it", async (t) => {
-  const root = await realpath(await mkdtemp(join(tmpdir(), "novogent-sent-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "helpovi-sent-")));
   t.after(() => rm(root, { recursive: true, force: true }));
   const uploads = join(root, "uploads");
   await mkdir(uploads);
@@ -293,7 +293,7 @@ test("a file sent twice lands once, and another one of its name beside it", asyn
 });
 
 test("a page of the working folder comes with the pictures it names from the folder only", async () => {
-  const base = await mkdtemp(join(tmpdir(), "novogent-folder-page-"));
+  const base = await mkdtemp(join(tmpdir(), "helpovi-folder-page-"));
   const root = join(base, "company");
   const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]);
   try {

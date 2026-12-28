@@ -1,5 +1,5 @@
-import { deliverables, documents, looks } from "@novogent/hermes";
-import { findOffice } from "@novogent/installer/documents";
+import { deliverables, documents, looks } from "@helpovi/hermes";
+import { findOffice } from "@helpovi/installer/documents";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -98,7 +98,7 @@ export const documentsRouter = {
           return {
             looked: false as const,
             reason: "elsewhere" as const,
-            next: "You run on another computer than the company's own, where Novogent draws no pages. Use your document tools, and do not claim a check you did not make.",
+            next: "You run on another computer than the company's own, where Helpovi draws no pages. Use your document tools, and do not claim a check you did not make.",
           };
         if (
           error instanceof deliverables.DeliverableRefused ||

@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { SignInFailure } from "@novogent/api/schemas/connections";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { SignInFailure } from "@helpovi/api/schemas/connections";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**

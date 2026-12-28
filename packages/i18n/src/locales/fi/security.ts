@@ -43,7 +43,7 @@ export const security: Translated = {
   authenticator: {
     title: "Todennussovellus",
     footer:
-      "Salasanan jälkeen Novogent pyytää koodin, jonka puhelimesi sovellus näyttää. Pääsyavain ei vaadi koodia.",
+      "Salasanan jälkeen Helpovi pyytää koodin, jonka puhelimesi sovellus näyttää. Pääsyavain ei vaadi koodia.",
     on: "Päällä",
     off: "Pois",
     needsPassword: "Aseta ensin salasana. Pääsyavain ei vaadi koodia.",
@@ -62,11 +62,11 @@ export const security: Translated = {
     download: "Lataa",
     share: "Tallenna tai jaa",
     saved: "Tallensin ne",
-    fileName: "novogent-varakoodit",
-    appTitle: "Lisää Novogent sovellukseen",
+    fileName: "helpovi-varakoodit",
+    appTitle: "Lisää Helpovi sovellukseen",
     appBody: "Skannaa tämä todennussovelluksella ja anna sitten sen näyttämät kuusi numeroa.",
     appHere:
-      "Lisää Novogent tämän puhelimen todennussovellukseen ja anna sitten sen näyttämät kuusi numeroa.",
+      "Lisää Helpovi tämän puhelimen todennussovellukseen ja anna sitten sen näyttämät kuusi numeroa.",
     openApp: "Avaa sovelluksessa",
     noApp: "Yksikään puhelimen sovellus ei ota avainta vastaan. Kopioi se ja lisää käsin.",
     key: "Tai kirjoita tämä avain",
@@ -83,17 +83,17 @@ export const security: Translated = {
     scan: "Skannaa tämä koodi puhelimellasi. Se toimii kerran viiden minuutin ajan ja kirjaa puhelimen sisään sinuna, joten älä näytä sitä kenellekään muulle.",
     done: "Puhelin on kirjautunut sisään.",
     unreachable:
-      "Puhelin ei vielä tavoita tätä Novogentia, koska se vastaa vain omalla tietokoneellaan. Omistaja voi muuttaa sen kohdassa Asetukset > Etäkäyttö.",
+      "Puhelin ei vielä tavoita tätä Helpovia, koska se vastaa vain omalla tietokoneellaan. Omistaja voi muuttaa sen kohdassa Asetukset > Etäkäyttö.",
     failed: "Koodia ei voitu luoda. Tarkista yhteys ja yritä uudelleen.",
   },
   devices: {
-    phoneApp: "Novogent-puhelinsovellus",
+    phoneApp: "Helpovi-puhelinsovellus",
     title: "Laitteet",
     footer:
       "Kun kirjaat laitteen ulos, sen kirjautuminen päättyy. Laitteella voi kirjautua uudelleen.",
     thisDevice: "Tämä laite",
     lastActive: "Viimeksi käytössä: {{time}}",
-    desktop: "Novogentin työpöytäsovellus",
+    desktop: "Helpovin työpöytäsovellus",
     unknown: "Tuntematon laite",
     signOut: "Kirjaa ulos",
     signOutOthers: "Kirjaa ulos kaikki muut laitteet",

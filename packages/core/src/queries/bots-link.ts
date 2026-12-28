@@ -1,5 +1,5 @@
-import type { TemplatePreview } from "@novogent/api/schemas/templates";
-import { useTranslation } from "@novogent/i18n";
+import type { TemplatePreview } from "@helpovi/api/schemas/templates";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 

@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
 import { Plus } from "lucide-react-native";
 
 import { useShell } from "@/components/shell/shell-context";

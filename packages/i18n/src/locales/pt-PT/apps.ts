@@ -89,9 +89,9 @@ export const apps: Translated = {
     preview: "A fotografia que tiraste",
     limit: "Cada gravação dura no máximo 10 minutos.",
     refused:
-      "O dispositivo não deixa o Novogent usar a câmara ou o microfone. Dá permissão nas definições do browser ou do dispositivo e tenta novamente.",
-    missing: "Este dispositivo não tem câmara ou microfone que o Novogent possa usar.",
-    insecure: "Só funciona com o Novogent aberto num endereço https.",
+      "O dispositivo não deixa o Helpovi usar a câmara ou o microfone. Dá permissão nas definições do browser ou do dispositivo e tenta novamente.",
+    missing: "Este dispositivo não tem câmara ou microfone que o Helpovi possa usar.",
+    insecure: "Só funciona com o Helpovi aberto num endereço https.",
     failed: "Não foi possível começar. Talvez outra app esteja a usar a câmara ou o microfone.",
     retry: "Tentar novamente",
   },

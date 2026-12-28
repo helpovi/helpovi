@@ -6,7 +6,7 @@ export const installer: Translated = {
     no: "rárá",
     cancelled: "Ó ti dúró. Àwọn ìgbésẹ̀ tó ti parí wà bí wọ́n ṣe wà; tún àṣẹ náà lò láti tẹ̀síwájú.",
     needsAnswer:
-      "Kò sí ìdáhùn fún “{{question}}”. Lo àṣẹ náà nínú terminal, tàbí fi ìdáhùn náà kún àṣẹ gẹ́gẹ́ bí àṣàyàn (novogent help).",
+      "Kò sí ìdáhùn fún “{{question}}”. Lo àṣẹ náà nínú terminal, tàbí fi ìdáhùn náà kún àṣẹ gẹ́gẹ́ bí àṣàyàn (helpovi help).",
   },
   companion: {
     title: "So Hermes mọ́ ibi iṣẹ́ tó ti wà",
@@ -34,7 +34,7 @@ export const installer: Translated = {
       "Hermes yìí ṣì ń dúró kí o so ó pọ̀. Ṣí ètò ìfisórí-ẹ̀rọ, lo orúkọ àti àdírẹ́sì ibi iṣẹ́ kan náà, kí o sì gba kóòdù tuntun fún un ní Ààtò > Sáfà.",
     foreign: "Ibi iṣẹ́ mìíràn ló ni orúkọ yìí. Yan orúkọ tuntun.",
     busy: "Ìsopọ̀ tàbí àtúnṣe ń lọ lọ́wọ́ lórí Hermes yìí. Dúró kó parí.",
-    protected: "Hermes mìíràn tún wà nínú fódà yìí. Yọ Novogent kúrò láìpa dátà rẹ̀ rẹ́.",
+    protected: "Hermes mìíràn tún wà nínú fódà yìí. Yọ Helpovi kúrò láìpa dátà rẹ̀ rẹ́.",
     options:
       "O lè tọ́jú ìsopọ̀ yìí láìmú Hermes dójú ìwọ̀n àti láìpa dátà rẹ̀ rẹ́. Yọ --hermes àti --purge kúrò.",
     missing: "Kò sí Hermes tó so pọ̀ tó ń jẹ́ orúkọ yẹn. Yẹ orúkọ náà wò tàbí tún Hermes so pọ̀.",
@@ -45,7 +45,7 @@ export const installer: Translated = {
     older:
       "Ẹ̀yà tó wà nínú àkójọ yìí ti pẹ́ ju èyí tó wà lórí ẹ̀rọ lọ. Lo rollback pẹ̀lú orúkọ kan náà.",
     affected: "Àyípadà yìí máa kan {{bots}} lórí {{name}}.",
-    maintained: "{{name}} ti tún so mọ́ ibi iṣẹ́ pẹ̀lú Novogent {{version}}.",
+    maintained: "{{name}} ti tún so mọ́ ibi iṣẹ́ pẹ̀lú Helpovi {{version}}.",
     removed:
       "Ètò ìsopọ̀ àti àwọn ẹ̀yà tó wà lórí ẹ̀rọ ti kúrò. Fódà Hermes, ìsopọ̀ àti ibi iṣẹ́ kò yí padà.",
     maintenanceFailed:
@@ -61,11 +61,11 @@ export const installer: Translated = {
   },
   help: {
     companion: "So Hermes mìíràn mọ́ ibi iṣẹ́ tó ti wà",
-    usage: "Bí a ṣe ń lò ó: novogent <command> [àṣàyàn]",
-    onboard: "Fi Novogent sórí kọ̀ǹpútà yìí, tàbí tún un fi sórí rẹ̀",
-    doctor: "Yẹ kọ̀ǹpútà yìí, Hermes rẹ̀ àti Novogent wò láìyí ohunkóhun padà",
-    repair: "Wá Hermes lẹ́ẹ̀kan sí i, kí o sì tún ohun tí kò jẹ́ kí Novogent kàn sí i ṣe",
-    status: "Fi ipò Novogent hàn àti bóyá ó ń dáhùn",
+    usage: "Bí a ṣe ń lò ó: helpovi <command> [àṣàyàn]",
+    onboard: "Fi Helpovi sórí kọ̀ǹpútà yìí, tàbí tún un fi sórí rẹ̀",
+    doctor: "Yẹ kọ̀ǹpútà yìí, Hermes rẹ̀ àti Helpovi wò láìyí ohunkóhun padà",
+    repair: "Wá Hermes lẹ́ẹ̀kan sí i, kí o sì tún ohun tí kò jẹ́ kí Helpovi kàn sí i ṣe",
+    status: "Fi ipò Helpovi hàn àti bóyá ó ń dáhùn",
     control: "Bẹ̀rẹ̀ sáfà (àti tunnel rẹ̀), dá a dúró tàbí tún un bẹ̀rẹ̀",
     logs: "Fi ohun tí sáfà kọ hàn; -f máa ń bá a lọ, --tunnel máa ń fi ti tunnel hàn",
     update:
@@ -73,17 +73,17 @@ export const installer: Translated = {
     updateCheck:
       "Dán ìmúdójúìwọ̀n náà wò lórí ẹ̀dà dátà, kí o sì sọ ohun tó máa ṣe; ẹ̀yà tó ń ṣiṣẹ́ máa wà bó ṣe wà",
     rollback: "Padà sí ẹ̀yà tó wà lórí ẹ̀rọ ṣáájú èyí",
-    connect: "Yí ọ̀nà tí èèyàn ń gbà wọ Novogent padà",
+    connect: "Yí ọ̀nà tí èèyàn ń gbà wọ Helpovi padà",
     quick: "Ṣí àdírẹ́sì ìta gbangba fúngbà díẹ̀ láìsí àkáǹtì Cloudflare, títí o fi máa tẹ Ctrl+C",
     serve: "Jẹ́ kí sáfà ṣiṣẹ́ nínú terminal yìí (èyí ni ètò abẹ́lẹ̀ ń lò)",
     uninstall: "Yọ ètò abẹ́lẹ̀ àti àwọn ẹ̀yà tó wà lórí ẹ̀rọ kúrò; --purge máa ń pa dátà rẹ́ pẹ̀lú",
-    backup: "Ṣe ẹ̀dà ìpamọ́ gbogbo Novogent yìí báyìí, bíi ti èyí tó ní àkókò",
-    restore: "Fi ẹ̀dà ìpamọ́ rọ́pò dátà Novogent yìí; ó máa béèrè kọ́kọ́rọ́ ìmúpadà rẹ̀",
+    backup: "Ṣe ẹ̀dà ìpamọ́ gbogbo Helpovi yìí báyìí, bíi ti èyí tó ní àkókò",
+    restore: "Fi ẹ̀dà ìpamọ́ rọ́pò dátà Helpovi yìí; ó máa béèrè kọ́kọ́rọ́ ìmúpadà rẹ̀",
     options: "Àṣàyàn:",
-    home: "Fódà Novogent (àtilẹ̀wá ni ~/.novogent)",
+    home: "Fódà Helpovi (àtilẹ̀wá ni ~/.helpovi)",
     lang: "Èdè tí àwọn ọ̀rọ̀ yìí máa fi hàn",
     yes: "Má béèrè ohunkóhun, lo ìdáhùn àtilẹ̀wá fún ìbéèrè kọ̀ọ̀kan",
-    access: "Ọ̀nà tí èèyàn máa gbà wọ Novogent, láìbéèrè",
+    access: "Ọ̀nà tí èèyàn máa gbà wọ Helpovi, láìbéèrè",
     memory: "Ṣètò Honcho ìrántí nínú Docker tàbí má ṣètò rẹ̀, láìbéèrè",
   },
   system: {
@@ -93,10 +93,10 @@ export const installer: Translated = {
     lowMemory: "RAM kọ̀ǹpútà yìí kò tó 2 GB. Àwọn Bot lè máa falẹ̀ tàbí kí wọ́n dúró.",
     lowDisk: "Àyè dísìkì tó ṣẹ́ kù kò tó 5 GB.",
     inContainer:
-      "Ó jọ pé inú container ni èyí. Nínú container, Novogent image (deploy/docker) ló rọrùn jù.",
+      "Ó jọ pé inú container ni èyí. Nínú container, Helpovi image (deploy/docker) ló rọrùn jù.",
   },
   node: {
-    looking: "Ń wá Node tí sáfà Novogent máa lò",
+    looking: "Ń wá Node tí sáfà Helpovi máa lò",
     hermes: "Node {{version}} láti ọ̀dọ̀ Hermes",
     system: "Node {{version}} lórí kọ̀ǹpútà yìí ({{path}})",
     installing: "Ń ní kí Hermes fi Node tirẹ̀ sórí ẹ̀rọ",
@@ -110,18 +110,18 @@ export const installer: Translated = {
     disk: "Dísìkì: {{free}} GB ló ṣófo",
     service: "Ètò abẹ́lẹ̀: {{manager}}",
     serviceNone:
-      "Kò sí ohun tó ń bójú tó ètò abẹ́lẹ̀; Novogent máa ṣiṣẹ́ nígbà tí terminal bá wà ní ṣíṣí nìkan",
+      "Kò sí ohun tó ń bójú tó ètò abẹ́lẹ̀; Helpovi máa ṣiṣẹ́ nígbà tí terminal bá wà ní ṣíṣí nìkan",
     linger:
-      "Ètò abẹ́lẹ̀ {{user}} máa ń dúró tó bá ti jáde. Kí Novogent lè máa ṣiṣẹ́ lọ, lo àṣẹ yìí lẹ́ẹ̀kan: sudo loginctl enable-linger {{user}}",
+      "Ètò abẹ́lẹ̀ {{user}} máa ń dúró tó bá ti jáde. Kí Helpovi lè máa ṣiṣẹ́ lọ, lo àṣẹ yìí lẹ́ẹ̀kan: sudo loginctl enable-linger {{user}}",
     container: "Ó ń ṣiṣẹ́ nínú container",
     root: "Ó ń ṣiṣẹ́ gẹ́gẹ́ bí root. Àkáǹtì lásán ló ní ààbò jù fún àwọn Bot.",
     tools: "Ohun tó rí: {{tools}}",
     hermesNone: "Kò sí Hermes lórí kọ̀ǹpútà yìí",
     hermesWsl:
-      "Hermes kan wà nínú Linux lórí kọ̀ǹpútà yìí (WSL): {{path}}. Èyí tó wà lórí Windows fúnra rẹ̀ ni Novogent nílò. Láti kó àwọn aṣojú rẹ̀ wá, lo àṣẹ hermes backup nínú Linux, tí Hermes bá sì ti wà lórí Windows, lo àṣẹ hermes import níbẹ̀ pẹ̀lú fáìlì tó ṣẹ̀dá.",
+      "Hermes kan wà nínú Linux lórí kọ̀ǹpútà yìí (WSL): {{path}}. Èyí tó wà lórí Windows fúnra rẹ̀ ni Helpovi nílò. Láti kó àwọn aṣojú rẹ̀ wá, lo àṣẹ hermes backup nínú Linux, tí Hermes bá sì ti wà lórí Windows, lo àṣẹ hermes import níbẹ̀ pẹ̀lú fáìlì tó ṣẹ̀dá.",
     hermesBroken: "kò ṣiṣẹ́: {{error}}",
     hermesMethod: "{{method}} ló fi sórí ẹ̀rọ, ó wà nínú {{dir}}",
-    hermesOld: "ó ti pẹ́ ju {{min}} lọ, ẹ̀yà Hermes tó pẹ́ jù tí Novogent lè lò",
+    hermesOld: "ó ti pẹ́ ju {{min}} lọ, ẹ̀yà Hermes tó pẹ́ jù tí Helpovi lè lò",
     hermesNoClient: "Hermes yìí kò ní gateway client fún Node; mú un dójú ìwọ̀n",
     hermesDesktop: "Áàpù Hermes fún kọ̀ǹpútà wà lórí ẹ̀rọ: {{path}}",
     hermesContainer: "Hermes kan ń ṣiṣẹ́ nínú container: {{name}}",
@@ -132,16 +132,16 @@ export const installer: Translated = {
     homeNoModel: "O kò tíì yan módẹ́lì",
     homeGatewayUp: "Hermes gateway ń ṣiṣẹ́ (v{{version}})",
     homeGatewayDown: "Hermes gateway kò ṣiṣẹ́",
-    homePluginOn: "Ó ti tan plugin Novogent ({{target}})",
-    homePluginOff: "Ó ti so plugin Novogent mọ́ ọn, àmọ́ kò tíì tàn án ({{target}})",
-    homeBotMode: "Àwọn Bot Novogent ti wà nínú rẹ̀",
+    homePluginOn: "Ó ti tan plugin Helpovi ({{target}})",
+    homePluginOff: "Ó ti so plugin Helpovi mọ́ ọn, àmọ́ kò tíì tàn án ({{target}})",
+    homeBotMode: "Àwọn Bot Helpovi ti wà nínú rẹ̀",
   },
   hermes: {
     title: "Hermes",
     looking: "Ń wá Hermes",
     shared:
       "Ó dúró nítorí pé àyípadà sí Hermes lè dá iṣẹ́ dúró lórí {{names}}. Wo àwọn tó jọ ń lo Hermes yìí kí o tó mú un dójú ìwọ̀n tàbí tún un ṣe.",
-    unknown: "Novogent kan tí a kò dá mọ̀ lórí kọ̀ǹpútà yìí",
+    unknown: "Helpovi kan tí a kò dá mọ̀ lórí kọ̀ǹpútà yìí",
     found_other: "Ó rí Hermes {{count}}",
     oldQuestion: "Hermes {{version}} ti pẹ́ ju {{min}} lọ. Kí ni kó ṣe?",
     update: "Mú Hermes yìí dójú ìwọ̀n",
@@ -149,33 +149,33 @@ export const installer: Translated = {
     folder: "Inú fódà mìíràn ló wà",
     folderQuestion: "Inú fódà wo ni Hermes rẹ wà?",
     folderEmpty: "Kò sí Hermes nínú fódà yìí. Yan èyí tí config.yaml Hermes wà nínú rẹ̀.",
-    folderTaken: "Fódà yìí jẹ́ ti Novogent kan tó wà lórí kọ̀ǹpútà yìí. Yan fódà mìíràn.",
+    folderTaken: "Fódà yìí jẹ́ ti Helpovi kan tó wà lórí kọ̀ǹpútà yìí. Yan fódà mìíràn.",
     folderNoProgram:
       "Àwọn aṣojú Hermes wà nínú fódà yìí, àmọ́ ètò tó ń mú wọn ṣiṣẹ́ kò sí níbẹ̀. Yan fódà mìíràn. Láti tọ́jú àwọn aṣojú yìí, fagi lé e, tún bẹ̀rẹ̀, fi Hermes tuntun sórí ẹ̀rọ, kí o sì dárúkọ fódà yìí nígbà tó bá béèrè ibi tí àwọn Bot ń gbé.",
     stop: "Dúró síbí",
     stopHint: "Fi Hermes sórí ẹ̀rọ fúnra rẹ, lẹ́yìn náà tún bẹ̀rẹ̀",
-    missingQuestion: "Kò sí Hermes tí Novogent lè lò lórí kọ̀ǹpútà yìí. Ṣé kó fi sórí ẹ̀rọ báyìí?",
+    missingQuestion: "Kò sí Hermes tí Helpovi lè lò lórí kọ̀ǹpútà yìí. Ṣé kó fi sórí ẹ̀rọ báyìí?",
     namedBroken:
-      "Hermes tí o yàn fún Novogent kò ṣiṣẹ́ ({{bin}}: {{problem}}). Kò sí ohun tó yí padà. Tún Hermes yẹn ṣe tàbí yan òmíràn, lẹ́yìn náà tún bẹ̀rẹ̀.",
+      "Hermes tí o yàn fún Helpovi kò ṣiṣẹ́ ({{bin}}: {{problem}}). Kò sí ohun tó yí padà. Tún Hermes yẹn ṣe tàbí yan òmíràn, lẹ́yìn náà tún bẹ̀rẹ̀.",
     namedNoClient:
-      "Hermes tí o yàn fún Novogent ({{bin}}) kò ní gateway client tí Novogent ń lò. Kò sí ohun tó yí padà. Mú Hermes yẹn dójú ìwọ̀n tàbí yan òmíràn, lẹ́yìn náà tún bẹ̀rẹ̀.",
-    stopped: "Ó ti dúró. Fi Hermes sórí ẹ̀rọ ({{url}}), lẹ́yìn náà tún novogent onboard lò.",
+      "Hermes tí o yàn fún Helpovi ({{bin}}) kò ní gateway client tí Helpovi ń lò. Kò sí ohun tó yí padà. Mú Hermes yẹn dójú ìwọ̀n tàbí yan òmíràn, lẹ́yìn náà tún bẹ̀rẹ̀.",
+    stopped: "Ó ti dúró. Fi Hermes sórí ẹ̀rọ ({{url}}), lẹ́yìn náà tún helpovi onboard lò.",
     stopped_app:
-      "Ó ti dúró. Fi Hermes sórí ẹ̀rọ ({{url}}), lẹ́yìn náà tún Novogent fi sórí kọ̀ǹpútà yìí.",
+      "Ó ti dúró. Fi Hermes sórí ẹ̀rọ ({{url}}), lẹ́yìn náà tún Helpovi fi sórí kọ̀ǹpútà yìí.",
     updating: "Hermes ń mú ara rẹ̀ dójú ìwọ̀n",
     updateFailed: "Ìmúdójúìwọ̀n Hermes parí pẹ̀lú kóòdù {{code}}.",
     installing: "Ń fi Hermes sórí ẹ̀rọ ({{url}})",
     installFailed: "Ìfisórí-ẹ̀rọ Hermes parí pẹ̀lú kóòdù {{code}}.",
     installerChanged:
-      "Ètò ìfisórí-ẹ̀rọ Hermes tó wọlé kì í ṣe èyí tí Novogent ń retí ({{url}}). Kò sí ohun tó ṣiṣẹ́.",
+      "Ètò ìfisórí-ẹ̀rọ Hermes tó wọlé kì í ṣe èyí tí Helpovi ń retí ({{url}}). Kò sí ohun tó ṣiṣẹ́.",
     installerUnreachable:
       "Ètò ìfisórí-ẹ̀rọ Hermes kò ṣeé gbà sílẹ̀ ({{url}}). Kò sí ohun tó ṣiṣẹ́. Yẹ ìsopọ̀ ayélujára kọ̀ǹpútà yìí wò.",
     retry: "Tún gbìyànjú",
     installed: "Hermes ti wà lórí ẹ̀rọ",
     notSettled:
-      "Lẹ́yìn ìfisórí-ẹ̀rọ àti ìmúdójúìwọ̀n, kò tíì sí Hermes tí Novogent lè lò. Lo novogent doctor láti mọ ìdí.",
+      "Lẹ́yìn ìfisórí-ẹ̀rọ àti ìmúdójúìwọ̀n, kò tíì sí Hermes tí Helpovi lè lò. Lo helpovi doctor láti mọ ìdí.",
     notSettled_app:
-      "Lẹ́yìn ìfisórí-ẹ̀rọ àti ìmúdójúìwọ̀n, kò tíì sí Hermes tí Novogent lè lò. Nínú mẹ́nù, lọ sí Novogent orí kọ̀ǹpútà yìí > Yẹ kọ̀ǹpútà yìí wò.",
+      "Lẹ́yìn ìfisórí-ẹ̀rọ àti ìmúdójúìwọ̀n, kò tíì sí Hermes tí Helpovi lè lò. Nínú mẹ́nù, lọ sí Helpovi orí kọ̀ǹpútà yìí > Yẹ kọ̀ǹpútà yìí wò.",
     preparing: "Ń ṣètò Hermes ibi iṣẹ́",
     prepared: "Hermes ti ṣe tán",
   },
@@ -188,7 +188,7 @@ export const installer: Translated = {
     existingHint_other: "{{path}}; aṣojú {{count}} inú rẹ̀ máa di Bot",
     existingNew: "{{path}}, ó máa ṣẹ̀dá rẹ̀ báyìí",
     folder: "Nínú Hermes tó wà ní fódà mìíràn",
-    sharedGateway: "Gateway Hermes rẹ ń ṣiṣẹ́; Novogent náà máa lò ó.",
+    sharedGateway: "Gateway Hermes rẹ ń ṣiṣẹ́; Helpovi náà máa lò ó.",
   },
   workspace: {
     question: "Fódà fún fáìlì àti iṣẹ́ àkànṣe àwọn Bot",
@@ -198,18 +198,18 @@ export const installer: Translated = {
   },
   port: {
     invalid: "{{port}} kì í ṣe nọ́ńbà port (1 sí 65535).",
-    moved: "Nǹkan mìíràn ń lo port {{from}}; Novogent máa lo {{to}}.",
+    moved: "Nǹkan mìíràn ń lo port {{from}}; Helpovi máa lo {{to}}.",
     busy: "Áàpù mìíràn ń lo port {{port}}.",
   },
   access: {
-    question: "Ọ̀nà wo ni èèyàn máa gbà wọ Novogent?",
+    question: "Ọ̀nà wo ni èèyàn máa gbà wọ Helpovi?",
     addressUsed: "Ibi iṣẹ́ mìíràn ń lo àdírẹ́sì yìí. Yan òmíràn.",
-    invalidHostname: "Kọ àdírẹ́sì bíi novogent.example.com, láìsí https://.",
+    invalidHostname: "Kọ àdírẹ́sì bíi helpovi.example.com, láìsí https://.",
     local: {
       label: "Kọ̀ǹpútà yìí nìkan",
-      hint: "http://localhost; o lè fi ọ̀nà láti ibòmíràn kún un nígbàkígbà ní Ààtò > Ìwọlé láti òkèèrè, tàbí pẹ̀lú novogent connect",
+      hint: "http://localhost; o lè fi ọ̀nà láti ibòmíràn kún un nígbàkígbà ní Ààtò > Ìwọlé láti òkèèrè, tàbí pẹ̀lú helpovi connect",
       hint_app:
-        "http://localhost; o lè fi ọ̀nà láti ibòmíràn kún un nígbàkígbà lábẹ́ Novogent orí kọ̀ǹpútà yìí nínú mẹ́nù",
+        "http://localhost; o lè fi ọ̀nà láti ibòmíràn kún un nígbàkígbà lábẹ́ Helpovi orí kọ̀ǹpútà yìí nínú mẹ́nù",
     },
     lan: {
       label: "Nẹ́tíwọ̀kì àdúgbò",
@@ -225,7 +225,7 @@ export const installer: Translated = {
       downloading: "Ń gba cloudflared sílẹ̀",
       downloaded: "Ó ti gba cloudflared sílẹ̀",
       needsLogin:
-        "O nílò aṣàwákiri láti wọ Cloudflare. Lo novogent connect nínú terminal, tàbí yan ọ̀nà token (cloudflare-token).",
+        "O nílò aṣàwákiri láti wọ Cloudflare. Lo helpovi connect nínú terminal, tàbí yan ọ̀nà token (cloudflare-token).",
       loginNote:
         "Ojú ìwé Cloudflare máa ṣí nínú aṣàwákiri: wọlé, yan domain náà, kí o sì fọwọ́ sí i. Tí aṣàwákiri kò bá ṣí, ṣí líǹkì tí cloudflared bá kọ jáde.",
       loginFailed: "Ìwọlé sí Cloudflare kò parí.",
@@ -254,28 +254,27 @@ export const installer: Translated = {
         "Àṣẹ tailscale serve kùnà. Ó ṣeé ṣe kí o ní láti tan HTTPS fún tailnet náà ní ojú ìwé ìṣàkóso Tailscale. Tí o kò bá lo sudo, lo àṣẹ yìí lẹ́ẹ̀kan: sudo tailscale set --operator=$USER",
     },
     proxy: {
-      address:
-        "Àdírẹ́sì IP kọ̀ǹpútà proxy náà (òun nìkan ni Novogent máa gbà gbọ́ nípa ẹni tó ń wọlé)",
+      address: "Àdírẹ́sì IP kọ̀ǹpútà proxy náà (òun nìkan ni Helpovi máa gbà gbọ́ nípa ẹni tó ń wọlé)",
       invalidAddress: "Kọ àdírẹ́sì IP, bíi 192.168.1.10.",
       label: "Domain àti reverse proxy tèmi",
       hint: "Caddy, nginx, Traefik tàbí proxy mìíràn níwájú kọ̀ǹpútà yìí",
       url: "Àdírẹ́sì tí àwọn èèyàn máa ṣí",
-      invalid: "Kọ àdírẹ́sì kíkún, bíi https://novogent.example.com.",
+      invalid: "Kọ àdírẹ́sì kíkún, bíi https://helpovi.example.com.",
       remote:
-        "Ṣé orí kọ̀ǹpútà mìíràn ni proxy náà ti ń ṣiṣẹ́? Tó bá rí bẹ́ẹ̀, Novogent máa gba ìsopọ̀ láti orí nẹ́tíwọ̀kì, kì í ṣe láti orí kọ̀ǹpútà yìí nìkan.",
+        "Ṣé orí kọ̀ǹpútà mìíràn ni proxy náà ti ń ṣiṣẹ́? Tó bá rí bẹ́ẹ̀, Helpovi máa gba ìsopọ̀ láti orí nẹ́tíwọ̀kì, kì í ṣe láti orí kọ̀ǹpútà yìí nìkan.",
       snippet: "Ààtò proxy (ó tún wà nínú {{folder}})",
     },
   },
   app: {
-    installing: "Ń fi Novogent sórí ẹ̀rọ",
-    installed: "Novogent {{folder}} ti wà lórí ẹ̀rọ",
+    installing: "Ń fi Helpovi sórí ẹ̀rọ",
+    installed: "Helpovi {{folder}} ti wà lórí ẹ̀rọ",
   },
   plugin: {
-    enabling: "Ń tan plugin Novogent nínú Hermes",
+    enabling: "Ń tan plugin Helpovi nínú Hermes",
     enabled: "Ó ti tan plugin",
     keptFolder: "Fódà plugin wà bó ṣe wà",
     keptFolderNote:
-      "Hermes ti ní fódà plugins/novogent tirẹ̀, nítorí náà kò sí ohun tó yí padà nínú rẹ̀. Yọ ọ́ kúrò, kí o sì tún bẹ̀rẹ̀ láti lo plugin ẹ̀yà yìí.",
+      "Hermes ti ní fódà plugins/helpovi tirẹ̀, nítorí náà kò sí ohun tó yí padà nínú rẹ̀. Yọ ọ́ kúrò, kí o sì tún bẹ̀rẹ̀ láti lo plugin ẹ̀yà yìí.",
     reloading: "Ń gbé plugin tuntun wọ Hermes",
     reloaded_other: "Hermes ti ń lo plugin tuntun fún Bot {{count}}",
     noGateway: "Hermes gateway kò ṣiṣẹ́; ó máa lo plugin tuntun nígbà tó bá bẹ̀rẹ̀",
@@ -289,63 +288,63 @@ export const installer: Translated = {
     installing: "Ń ṣètò Hermes gateway gẹ́gẹ́ bí ètò abẹ́lẹ̀",
     installed: "Hermes gateway ti ṣe tán",
     failed:
-      "Hermes gateway kò ṣeé ṣètò gẹ́gẹ́ bí ètò abẹ́lẹ̀; sáfà Novogent máa bẹ̀rẹ̀ rẹ̀ nígbà tó bá nílò rẹ̀",
-    stopping: "Ń dá Hermes gateway àwọn Bot Novogent dúró",
+      "Hermes gateway kò ṣeé ṣètò gẹ́gẹ́ bí ètò abẹ́lẹ̀; sáfà Helpovi máa bẹ̀rẹ̀ rẹ̀ nígbà tó bá nílò rẹ̀",
+    stopping: "Ń dá Hermes gateway àwọn Bot Helpovi dúró",
     stopped: "Hermes gateway ti dúró",
     notStopped: "Hermes gateway kò dúró; àwọn Bot rẹ̀ máa ṣiṣẹ́ lọ títí ó fi máa parí",
-    checking: "Ń wò ó bóyá Novogent lè kàn sí Hermes",
-    reachable: "Novogent ti kàn sí Hermes",
-    unreachable: "Novogent kò lè kàn sí Hermes",
+    checking: "Ń wò ó bóyá Helpovi lè kàn sí Hermes",
+    reachable: "Helpovi ti kàn sí Hermes",
+    unreachable: "Helpovi kò lè kàn sí Hermes",
     reasonTitle: "Ohun tí Hermes sọ",
     repairLater:
-      "Àwọn Bot kò lè dáhùn títí Novogent fi máa kàn sí Hermes. Tí o bá ti yanjú ohun tó fà á lókè yìí, lo novogent repair láti yẹ ìsopọ̀ náà wò àti láti tún un ṣe.",
+      "Àwọn Bot kò lè dáhùn títí Helpovi fi máa kàn sí Hermes. Tí o bá ti yanjú ohun tó fà á lókè yìí, lo helpovi repair láti yẹ ìsopọ̀ náà wò àti láti tún un ṣe.",
     repairLater_app:
-      "Àwọn Bot kò lè dáhùn títí Novogent fi máa kàn sí Hermes. Tí o bá ti yanjú ohun tó fà á lókè yìí, lọ sí Novogent orí kọ̀ǹpútà yìí > Tún ìsopọ̀ Hermes ṣe nínú mẹ́nù.",
+      "Àwọn Bot kò lè dáhùn títí Helpovi fi máa kàn sí Hermes. Tí o bá ti yanjú ohun tó fà á lókè yìí, lọ sí Helpovi orí kọ̀ǹpútà yìí > Tún ìsopọ̀ Hermes ṣe nínú mẹ́nù.",
   },
   service: {
     installing: "Ń ṣètò ètò abẹ́lẹ̀",
     installed: "Ètò abẹ́lẹ̀ ti ṣe tán ({{manager}})",
-    starting: "Ń bẹ̀rẹ̀ Novogent",
-    started: "Novogent ti bẹ̀rẹ̀",
-    unavailable: "Kọ̀ǹpútà yìí kò ní ohun tó ń bójú tó ètò abẹ́lẹ̀; bẹ̀rẹ̀ Novogent fúnra rẹ.",
+    starting: "Ń bẹ̀rẹ̀ Helpovi",
+    started: "Helpovi ti bẹ̀rẹ̀",
+    unavailable: "Kọ̀ǹpútà yìí kò ní ohun tó ń bójú tó ètò abẹ́lẹ̀; bẹ̀rẹ̀ Helpovi fúnra rẹ.",
     linger:
-      "Ètò abẹ́lẹ̀ {{user}} máa ń dúró tó bá ti jáde. Kí Novogent lè máa ṣiṣẹ́ lọ, lo àṣẹ yìí lẹ́ẹ̀kan: sudo loginctl enable-linger {{user}}",
-    lingerOn: "Novogent á máa ṣiṣẹ́ lọ lẹ́yìn tí o bá jáde",
-    runYourself: "Láti bẹ̀rẹ̀ Novogent, lo",
+      "Ètò abẹ́lẹ̀ {{user}} máa ń dúró tó bá ti jáde. Kí Helpovi lè máa ṣiṣẹ́ lọ, lo àṣẹ yìí lẹ́ẹ̀kan: sudo loginctl enable-linger {{user}}",
+    lingerOn: "Helpovi á máa ṣiṣẹ́ lọ lẹ́yìn tí o bá jáde",
+    runYourself: "Láti bẹ̀rẹ̀ Helpovi, lo",
   },
   health: {
     waiting: "Ń dúró kí sáfà dáhùn",
     up: "Sáfà ń dáhùn (v{{version}})",
     timeout: "Sáfà kò dáhùn láàárín ìṣẹ́jú àáyá 90",
-    failed: "Novogent kò bẹ̀rẹ̀.",
+    failed: "Helpovi kò bẹ̀rẹ̀.",
     logsTitle: "Láti mọ ìdí, lo",
   },
   done: {
-    title: "Novogent ti ṣe tán",
+    title: "Helpovi ti ṣe tán",
     open: "Ṣí {{url}}",
     addresses: "O tún lè ṣí i ní:",
     ownerLink: "Ṣẹ̀dá àkáǹtì olùdarí ibi iṣẹ́ ní líǹkì yìí; kóòdù ìṣètò wà nínú rẹ̀:",
     ownerCode: "Kóòdù ìṣètò, tí o bá kọ àdírẹ́sì náà fúnra rẹ: {{code}}",
     model:
       "Lẹ́yìn náà, áàpù máa béèrè àkáǹtì módẹ́lì, Bot àkọ́kọ́ á sì máa dúró dè ọ́ nínú ìtàkùrọ̀sọ rẹ̀.",
-    connectLater: "Láti wọlé láti orí fóònù tàbí láti ibòmíràn: novogent connect",
+    connectLater: "Láti wọlé láti orí fóònù tàbí láti ibòmíràn: helpovi connect",
     outro: "Ó parí.",
   },
   onboard: {
-    title: "Novogent {{version}}",
+    title: "Helpovi {{version}}",
     again:
-      "Novogent {{version}} ti wà nínú {{home}}. Dátà ibi iṣẹ́ máa wà bó ṣe wà; ohun tí o bá yàn nìkan ló máa yí padà.",
+      "Helpovi {{version}} ti wà nínú {{home}}. Dátà ibi iṣẹ́ máa wà bó ṣe wà; ohun tí o bá yàn nìkan ló máa yí padà.",
     applying: "Ń fi sórí ẹ̀rọ",
     stopped: "Ìfisórí-ẹ̀rọ ti dúró.",
   },
   doctor: {
-    title: "Àyẹ̀wò Novogent",
-    noInstall: "Novogent kò tíì sí nínú {{home}} (novogent onboard).",
-    noInstall_app: "Novogent kò tíì sí nínú {{home}}.",
+    title: "Àyẹ̀wò Helpovi",
+    noInstall: "Helpovi kò tíì sí nínú {{home}} (helpovi onboard).",
+    noInstall_app: "Helpovi kò tíì sí nínú {{home}}.",
     done: "Àyẹ̀wò ti parí; kò sí ohun tó yí padà.",
   },
   status: {
-    title: "Novogent yìí",
+    title: "Helpovi yìí",
     version: "Ẹ̀yà {{version}} ({{root}})",
     address: "Àdírẹ́sì: {{url}}",
     access: "Ọ̀nà ìwọlé: {{kind}}",
@@ -371,25 +370,25 @@ export const installer: Translated = {
     },
   },
   manage: {
-    notInstalled: "Novogent kò sí nínú {{home}} (novogent onboard).",
-    notInstalled_app: "Novogent kò sí nínú {{home}}.",
-    noService: "Novogent yìí kò ní ètò abẹ́lẹ̀; lo novogent serve láti bẹ̀rẹ̀ rẹ̀.",
+    notInstalled: "Helpovi kò sí nínú {{home}} (helpovi onboard).",
+    notInstalled_app: "Helpovi kò sí nínú {{home}}.",
+    noService: "Helpovi yìí kò ní ètò abẹ́lẹ̀; lo helpovi serve láti bẹ̀rẹ̀ rẹ̀.",
     noService_app:
-      "Novogent yìí ń ṣiṣẹ́ láìsí ètò abẹ́lẹ̀, nítorí náà áàpù kò lè bẹ̀rẹ̀ rẹ̀ tàbí dá a dúró.",
+      "Helpovi yìí ń ṣiṣẹ́ láìsí ètò abẹ́lẹ̀, nítorí náà áàpù kò lè bẹ̀rẹ̀ rẹ̀ tàbí dá a dúró.",
     started: "Ó ti bẹ̀rẹ̀",
     stopped: "Ó ti dúró",
     restarted: "Ó ti tún bẹ̀rẹ̀",
-    restartYourself: "Tún novogent serve tó ń ṣiṣẹ́ bẹ̀rẹ̀ láti lo ẹ̀yà tuntun.",
-    restartYourself_app: "Tún Novogent bẹ̀rẹ̀ níbi tó ti ń ṣiṣẹ́ láti lo ẹ̀yà tuntun.",
+    restartYourself: "Tún helpovi serve tó ń ṣiṣẹ́ bẹ̀rẹ̀ láti lo ẹ̀yà tuntun.",
+    restartYourself_app: "Tún Helpovi bẹ̀rẹ̀ níbi tó ti ń ṣiṣẹ́ láti lo ẹ̀yà tuntun.",
   },
   memory: {
-    ask: "Ṣé o fẹ́ ṣètò ìrántí lórí kọ̀ǹpútà yìí? Novogent máa gba Honcho, olùpèsè ìrántí, sílẹ̀ sínú Docker báyìí, á sì bẹ̀rẹ̀ rẹ̀ tí o bá ti yan módẹ́lì ìrántí nínú áàpù.",
+    ask: "Ṣé o fẹ́ ṣètò ìrántí lórí kọ̀ǹpútà yìí? Helpovi máa gba Honcho, olùpèsè ìrántí, sílẹ̀ sínú Docker báyìí, á sì bẹ̀rẹ̀ rẹ̀ tí o bá ti yan módẹ́lì ìrántí nínú áàpù.",
     preparing: "Ń gba Honcho ìrántí sílẹ̀ (ìgbà àkọ́kọ́ máa ń gba ìṣẹ́jú díẹ̀)",
     prepared: "Ó ti gba Honcho ìrántí sílẹ̀",
     turnOn:
       "Láti tan ìrántí, yan módẹ́lì rẹ̀ nínú áàpù ní Ààtò > Ìrántí, lẹ́yìn náà tẹ “Ṣètò ìrántí”.",
     elsewhere:
-      "Honcho ni ìrántí ń lò. Orí Linux àti macOS ni Novogent ti lè ṣètò rẹ̀ fúnra rẹ̀; níbí, so Honcho tí ìwọ fúnra rẹ ń lò pọ̀ nínú áàpù ní Ààtò > Ìrántí.",
+      "Honcho ni ìrántí ń lò. Orí Linux àti macOS ni Helpovi ti lè ṣètò rẹ̀ fúnra rẹ̀; níbí, so Honcho tí ìwọ fúnra rẹ ń lò pọ̀ nínú áàpù ní Ààtò > Ìrántí.",
     docker: {
       missing:
         "Honcho nínú Docker ni ìrántí ń lò, Docker kò sì sí lórí kọ̀ǹpútà yìí. Fi Docker pẹ̀lú Compose sórí ẹ̀rọ, lẹ́yìn náà ṣètò ìrántí nínú áàpù ní Ààtò > Ìrántí.",
@@ -399,7 +398,7 @@ export const installer: Translated = {
         "Honcho nínú Docker ni ìrántí ń lò, àmọ́ Docker kò gba àkáǹtì kọ̀ǹpútà yìí láàyè. Fi àkáǹtì náà kún ẹgbẹ́ docker, lẹ́yìn náà ṣètò ìrántí nínú áàpù ní Ààtò > Ìrántí.",
     },
     problems: {
-      unsupported: "Orí Linux àti macOS nìkan ni Novogent ti lè ṣètò Honcho ìrántí fúnra rẹ̀.",
+      unsupported: "Orí Linux àti macOS nìkan ni Helpovi ti lè ṣètò Honcho ìrántí fúnra rẹ̀.",
       noDocker: "Kò sí Docker pẹ̀lú Compose.",
       dockerStopped: "Docker kò ṣiṣẹ́.",
       dockerDenied: "Docker kò gba àkáǹtì kọ̀ǹpútà yìí láàyè.",
@@ -417,36 +416,36 @@ export const installer: Translated = {
       "Honcho ìrántí ṣì ń ṣiṣẹ́ pẹ̀lú ẹ̀yà tó ṣáájú. Rí i dájú pé Docker ń ṣiṣẹ́, kí o sì tún un mú dójú ìwọ̀n.",
   },
   update: {
-    title: "Ń mú Novogent dójú ìwọ̀n",
+    title: "Ń mú Helpovi dójú ìwọ̀n",
     done: "Ó ti dójú ìwọ̀n.",
-    same: "Ẹ̀yà yìí gan-an ni Novogent {{version}} ń lò tẹ́lẹ̀.",
+    same: "Ẹ̀yà yìí gan-an ni Helpovi {{version}} ń lò tẹ́lẹ̀.",
     older:
-      "Ẹ̀yà {{version}} ló wà nínú àkójọ yìí, ó sì ti pẹ́ ju {{installed}} tó wà lórí ẹ̀rọ lọ. Lo novogent rollback láti padà sí ẹ̀yà tó ṣáájú.",
+      "Ẹ̀yà {{version}} ló wà nínú àkójọ yìí, ó sì ti pẹ́ ju {{installed}} tó wà lórí ẹ̀rọ lọ. Lo helpovi rollback láti padà sí ẹ̀yà tó ṣáájú.",
     older_app:
-      "Ẹ̀yà {{version}} ló wà nínú áàpù yìí, ó sì ti pẹ́ ju {{installed}} tó wà lórí ẹ̀rọ lọ. Láti padà sí ẹ̀yà àtijọ́, lọ sí Novogent orí kọ̀ǹpútà yìí > Padà sí ẹ̀yà tó ṣáájú nínú mẹ́nù.",
+      "Ẹ̀yà {{version}} ló wà nínú áàpù yìí, ó sì ti pẹ́ ju {{installed}} tó wà lórí ẹ̀rọ lọ. Láti padà sí ẹ̀yà àtijọ́, lọ sí Helpovi orí kọ̀ǹpútà yìí > Padà sí ẹ̀yà tó ṣáájú nínú mẹ́nù.",
     busy: "Ẹ̀dà ìpamọ́ tàbí ìmúpadà kan ń lọ lọ́wọ́. Mú un dójú ìwọ̀n tó bá parí.",
-    checkTitle: "Ń dán ìmúdójúìwọ̀n sí Novogent {{version}} wò",
+    checkTitle: "Ń dán ìmúdójúìwọ̀n sí Helpovi {{version}} wò",
     checkInstalled: "Àwọn àkójọ ẹ̀yà tuntun ṣeé fi sórí ẹ̀rọ",
     checkBefore: "Kí o tó mú un dójú ìwọ̀n",
     checkOneWay:
-      "Ìmúdójúìwọ̀n yìí máa fún àwọn Bot ní ID tuntun, novogent rollback kò sì ní lè dá a padà tó bá ti parí láìsí ìṣòro. Kọ́kọ́ ṣe ẹ̀dà dísìkì kọ̀ǹpútà yìí.",
+      "Ìmúdójúìwọ̀n yìí máa fún àwọn Bot ní ID tuntun, helpovi rollback kò sì ní lè dá a padà tó bá ti parí láìsí ìṣòro. Kọ́kọ́ ṣe ẹ̀dà dísìkì kọ̀ǹpútà yìí.",
     checkHermes:
       "Ìmúdójúìwọ̀n náà tún máa mú Hermes dé ẹ̀yà rẹ̀ tó tuntun jù, ìyẹn kò sì ní ṣeé dá padà.",
     checkUntried:
       "Àyẹ̀wò yìí kò lè dán ìbẹ̀rẹ̀ ẹ̀yà tuntun wò. Tí ẹ̀yà tuntun kò bá bẹ̀rẹ̀, ìmúdójúìwọ̀n náà á dá ẹ̀yà yìí padà.",
     checkDone:
-      "Ìmúdójúìwọ̀n náà ṣiṣẹ́ láìsí ìṣòro lórí ẹ̀dà dátà rẹ. Kò sí ohun tó yí padà: Novogent {{version}} ṣì ń ṣiṣẹ́. Lo novogent update láti fi ẹ̀yà tuntun sórí ẹ̀rọ.",
+      "Ìmúdójúìwọ̀n náà ṣiṣẹ́ láìsí ìṣòro lórí ẹ̀dà dátà rẹ. Kò sí ohun tó yí padà: Helpovi {{version}} ṣì ń ṣiṣẹ́. Lo helpovi update láti fi ẹ̀yà tuntun sórí ẹ̀rọ.",
     checkFailed:
-      "Ibí ni ìmúdójúìwọ̀n náà ì bá ti dúró. Kò sí ohun tó yí padà: Novogent {{version}} ṣì ń ṣiṣẹ́.",
+      "Ibí ni ìmúdójúìwọ̀n náà ì bá ti dúró. Kò sí ohun tó yí padà: Helpovi {{version}} ṣì ń ṣiṣẹ́.",
     diskFilled:
       "Dísìkì kún nígbà tí ibùdó dátà ìrántí ń wọ ìpamọ́. Wá àyè sí i lórí dísìkì, lẹ́yìn náà tún un mú dójú ìwọ̀n.",
     noRoom: "Ìmúdójúìwọ̀n náà nílò àyè {{needed}} lórí dísìkì yìí, {{free}} ló sì wà.",
     hermesNeeded:
       "Ẹ̀yà yìí nílò Hermes {{min}} tàbí èyí tó tuntun jù ú lọ, àmọ́ {{version}} ló wà lórí ẹ̀rọ. Ó máa kọ́kọ́ dán ẹ̀yà tuntun wò lórí ẹ̀dà dátà rẹ, kó tó mú Hermes dójú ìwọ̀n.",
     hermesOld:
-      "Hermes ṣì wà ní {{version}}, ẹ̀yà Novogent yìí sì nílò {{min}} tàbí èyí tó tuntun jù ú lọ. Novogent kò yí padà. Mú Hermes dójú ìwọ̀n, lẹ́yìn náà tún Novogent mú dójú ìwọ̀n.",
+      "Hermes ṣì wà ní {{version}}, ẹ̀yà Helpovi yìí sì nílò {{min}} tàbí èyí tó tuntun jù ú lọ. Helpovi kò yí padà. Mú Hermes dójú ìwọ̀n, lẹ́yìn náà tún Helpovi mú dójú ìwọ̀n.",
     hermesUntested:
-      "A kò tíì dán ẹ̀yà Novogent yìí wò pẹ̀lú Hermes {{version}}; {{tested}} ni èyí tó tuntun jù tí a ti dán wò. Ààtò > Sáfà máa fi hàn tí apá kan Novogent bá níṣòro.",
+      "A kò tíì dán ẹ̀yà Helpovi yìí wò pẹ̀lú Hermes {{version}}; {{tested}} ni èyí tó tuntun jù tí a ti dán wò. Ààtò > Sáfà máa fi hàn tí apá kan Helpovi bá níṣòro.",
     stopping: "Ń dá sáfà dúró",
     stopped: "Sáfà ti dúró",
     saving: "Ń fi ibùdó dátà pamọ́ bó ṣe wà",
@@ -461,11 +460,11 @@ export const installer: Translated = {
     transferring: "Ń fìdí ID àwọn Bot àti àkọsílẹ̀ ibi iṣẹ́ múlẹ̀",
     transferred: "Àkọsílẹ̀ ibi iṣẹ́ àti ìsopọ̀ àwọn Bot ti fìdí múlẹ̀",
     incompatible: "Ẹ̀yà yìí kò lè ṣí gbogbo ibi iṣẹ́ náà. Yan ẹ̀yà tó lè ṣí wọn.",
-    protected: "Ibi iṣẹ́ mìíràn tún wà nínú Novogent yìí. Yọ ọ́ kúrò láìpa dátà wọn rẹ́.",
+    protected: "Ibi iṣẹ́ mìíràn tún wà nínú Helpovi yìí. Yọ ọ́ kúrò láìpa dátà wọn rẹ́.",
     savedTransfer: "Ibùdó dátà àtijọ́ fún ẹ̀yà yìí ti wà. Àwọn fáìlì ìmúpadà rẹ̀ kò yí padà.",
     uncertain: "Àwọn àkọsílẹ̀ kan kò ṣeé fìdí múlẹ̀. Lo Hermes, ìtàn àwọn Bot àti fódà iṣẹ́ ti àkọ́kọ́.",
     unverified: {
-      home: "{{subject}} kọ́ ni a fi ṣètò Novogent yìí. Dá fódà Hermes, líǹkì plugin àti fódà iṣẹ́ ti àkọ́kọ́ padà sáyè wọn, lẹ́yìn náà tún un mú dójú ìwọ̀n.",
+      home: "{{subject}} kọ́ ni a fi ṣètò Helpovi yìí. Dá fódà Hermes, líǹkì plugin àti fódà iṣẹ́ ti àkọ́kọ́ padà sáyè wọn, lẹ́yìn náà tún un mú dójú ìwọ̀n.",
       renamed:
         "Bot {{subject}} ti ní orúkọ mìíràn rí, nítorí náà àkọsílẹ̀ rẹ̀ àtijọ́ kò ṣeé yà sọ́tọ̀ kúrò lára ti Bot mìíràn.",
       older:
@@ -473,7 +472,7 @@ export const installer: Translated = {
       history:
         "Inú ìtàn Bot mìíràn ni ohun tí a kọ sílẹ̀ pé Bot {{subject}} ṣe wà, nítorí náà ó lè jẹ́ ti Bot yẹn.",
       folder: "Líǹkì ni {{subject}}. Fi fódà náà gan-an síbẹ̀, lẹ́yìn náà tún un mú dójú ìwọ̀n.",
-      database: "Ibùdó dátà yìí kò wá láti ẹ̀yà Novogent kankan tó ti jáde ({{subject}}).",
+      database: "Ibùdó dátà yìí kò wá láti ẹ̀yà Helpovi kankan tó ti jáde ({{subject}}).",
       record: "Àkọsílẹ̀ yìí kò ṣeé kà: {{subject}}.",
       changed: "{{subject}} yí padà nígbà tí ìmúdójúìwọ̀n ń lọ lọ́wọ́. Tún un mú dójú ìwọ̀n.",
     },
@@ -484,45 +483,45 @@ export const installer: Translated = {
       "Kò hàn ẹni tó ṣètò iṣẹ́ déédéé àti káàdì {{count}}, nítorí náà kíkà nìkan ni wọ́n lè ṣe báyìí. Ṣí ọ̀kọ̀ọ̀kan, kí o sì fi pamọ́ kó lè máa ṣiṣẹ́ fún ọ.",
     trialFailed: "Àyípadà ẹ̀yà tuntun kùnà lórí ẹ̀dà ibùdó dátà",
     stoppedBy: "Ohun tó dá ìmúdójúìwọ̀n dúró",
-    unchanged: "Kò sí ohun tó yí padà: Novogent {{version}} tún ti ń ṣiṣẹ́, dátà rẹ̀ sì wà bó ṣe wà.",
+    unchanged: "Kò sí ohun tó yí padà: Helpovi {{version}} tún ti ń ṣiṣẹ́, dátà rẹ̀ sì wà bó ṣe wà.",
     stillDown:
-      "Kò sí ohun tó yí padà, àmọ́ Novogent {{version}} kò dáhùn nígbà tó tún bẹ̀rẹ̀. Lo novogent logs láti mọ ìdí.",
+      "Kò sí ohun tó yí padà, àmọ́ Helpovi {{version}} kò dáhùn nígbà tó tún bẹ̀rẹ̀. Lo helpovi logs láti mọ ìdí.",
     stillDown_app:
-      "Kò sí ohun tó yí padà, àmọ́ Novogent {{version}} kò dáhùn nígbà tó tún bẹ̀rẹ̀. Láti mọ ìdí, lọ sí Novogent orí kọ̀ǹpútà yìí > Ohun tí sáfà kọ nínú mẹ́nù.",
-    waiting: "Ń dúró kí Novogent {{version}} dáhùn",
-    noAnswer: "Novogent {{version}} kò dáhùn",
-    didNotStart: "Novogent {{version}} kò bẹ̀rẹ̀.",
+      "Kò sí ohun tó yí padà, àmọ́ Helpovi {{version}} kò dáhùn nígbà tó tún bẹ̀rẹ̀. Láti mọ ìdí, lọ sí Helpovi orí kọ̀ǹpútà yìí > Ohun tí sáfà kọ nínú mẹ́nù.",
+    waiting: "Ń dúró kí Helpovi {{version}} dáhùn",
+    noAnswer: "Helpovi {{version}} kò dáhùn",
+    didNotStart: "Helpovi {{version}} kò bẹ̀rẹ̀.",
     serverOutput: "Ohun tí sáfà kọ kẹ́yìn:",
     reverting: "Ń padà sí {{version}}, pẹ̀lú ibùdó dátà bó ṣe wà ṣáájú ìmúdójúìwọ̀n",
     reverted:
-      "Novogent {{version}} tún ti ń ṣiṣẹ́, dátà rẹ̀ sì wà bó ṣe wà ṣáájú ìmúdójúìwọ̀n. Ìmúdójúìwọ̀n náà kò wáyé.",
+      "Helpovi {{version}} tún ti ń ṣiṣẹ́, dátà rẹ̀ sì wà bó ṣe wà ṣáájú ìmúdójúìwọ̀n. Ìmúdójúìwọ̀n náà kò wáyé.",
     revertFailed:
-      "Novogent {{version}} náà kò bẹ̀rẹ̀. Ibùdó dátà bó ṣe wà ṣáájú ìmúdójúìwọ̀n wà nínú {{file}}. Lo novogent logs láti mọ ìdí.",
+      "Helpovi {{version}} náà kò bẹ̀rẹ̀. Ibùdó dátà bó ṣe wà ṣáájú ìmúdójúìwọ̀n wà nínú {{file}}. Lo helpovi logs láti mọ ìdí.",
     revertFailed_app:
-      "Novogent {{version}} náà kò bẹ̀rẹ̀. Ibùdó dátà bó ṣe wà ṣáájú ìmúdójúìwọ̀n wà nínú {{file}}. Láti mọ ìdí, lọ sí Novogent orí kọ̀ǹpútà yìí > Ohun tí sáfà kọ nínú mẹ́nù.",
-    cannotRevert: "Kò sí ẹ̀yà àtijọ́ tó lè padà sí. Lo novogent logs láti mọ ìdí.",
+      "Helpovi {{version}} náà kò bẹ̀rẹ̀. Ibùdó dátà bó ṣe wà ṣáájú ìmúdójúìwọ̀n wà nínú {{file}}. Láti mọ ìdí, lọ sí Helpovi orí kọ̀ǹpútà yìí > Ohun tí sáfà kọ nínú mẹ́nù.",
+    cannotRevert: "Kò sí ẹ̀yà àtijọ́ tó lè padà sí. Lo helpovi logs láti mọ ìdí.",
     cannotRevert_app:
-      "Kò sí ẹ̀yà àtijọ́ tó lè padà sí. Láti mọ ìdí, lọ sí Novogent orí kọ̀ǹpútà yìí > Ohun tí sáfà kọ nínú mẹ́nù.",
+      "Kò sí ẹ̀yà àtijọ́ tó lè padà sí. Láti mọ ìdí, lọ sí Helpovi orí kọ̀ǹpútà yìí > Ohun tí sáfà kọ nínú mẹ́nù.",
   },
   connect: {
-    title: "Ọ̀nà tí èèyàn ń gbà wọ Novogent",
+    title: "Ọ̀nà tí èèyàn ń gbà wọ Helpovi",
     address: "Àdírẹ́sì tuntun",
-    done: "{{url}} ni èèyàn máa fi wọ Novogent báyìí.",
+    done: "{{url}} ni èèyàn máa fi wọ Helpovi báyìí.",
   },
   quick: {
     starting: "Ń ṣí àdírẹ́sì ìgbà díẹ̀",
     ready: "Àdírẹ́sì ìgbà díẹ̀ (títí o fi máa tẹ Ctrl+C)",
     temporary:
-      "Ẹnikẹ́ni tó bá ní àdírẹ́sì yìí lè dé ojú ìwé ìwọlé. Ó máa ń yí padà nígbà kọ̀ọ̀kan; tí o bá fẹ́ èyí tí kì í yí padà, lo novogent connect.",
+      "Ẹnikẹ́ni tó bá ní àdírẹ́sì yìí lè dé ojú ìwé ìwọlé. Ó máa ń yí padà nígbà kọ̀ọ̀kan; tí o bá fẹ́ èyí tí kì í yí padà, lo helpovi connect.",
     closed: "Àdírẹ́sì ìgbà díẹ̀ náà kò ṣiṣẹ́ mọ́.",
   },
   backup: {
-    title: "Ń ṣe ẹ̀dà ìpamọ́ Novogent",
+    title: "Ń ṣe ẹ̀dà ìpamọ́ Helpovi",
     off: "Ẹ̀dà ìpamọ́ kò tíì ní kọ́kọ́rọ́ ìmúpadà. Tàn án nínú áàpù ní Ààtò > Ẹ̀dà ìpamọ́; ẹ̀ẹ̀kan ṣoṣo ló máa fi kọ́kọ́rọ́ náà hàn.",
     steps: {
       hermes:
         "Ń ṣe ẹ̀dà ìpamọ́ Hermes: gbogbo Bot, ìtàkùrọ̀sọ, ìrántí, ìmọ̀ iṣẹ́, iṣẹ́ déédéé àti àlàyé ìwọlé wọn",
-      database: "Ń ṣe ẹ̀dà ìpamọ́ ibùdó dátà àti ohun àṣírí Novogent",
+      database: "Ń ṣe ẹ̀dà ìpamọ́ ibùdó dátà àti ohun àṣírí Helpovi",
       memory: "Ń ṣe ẹ̀dà ìpamọ́ ibùdó dátà ìrántí",
       archive: "Ń fi kóòdù di ẹ̀dà ìpamọ́ náà pẹ̀lú kọ́kọ́rọ́ ìmúpadà, fódà iṣẹ́ náà sì wà nínú rẹ̀",
       folder: "Ń ṣàdàkọ rẹ̀ sínú fódà ẹ̀dà ìpamọ́",
@@ -530,11 +529,11 @@ export const installer: Translated = {
     },
     problems: {
       off: "Ẹ̀dà ìpamọ́ kò tíì ní kọ́kọ́rọ́ ìmúpadà.",
-      notInstalled: "Novogent kò sí lórí ẹ̀rọ níbí.",
+      notInstalled: "Helpovi kò sí lórí ẹ̀rọ níbí.",
       busy: "Ẹ̀dà ìpamọ́ tàbí ìmúpadà mìíràn ń lọ lọ́wọ́.",
       changed: "Àwọn Bot ń ṣiṣẹ́ nígbà tí ẹ̀dà ìpamọ́ náà ń lọ lọ́wọ́. Tún gbìyànjú tí wọ́n bá ti parí.",
       hermes: "Hermes kò lè ṣe ẹ̀dà ìpamọ́ ara rẹ̀.",
-      database: "Ibùdó dátà Novogent kò ṣeé kà.",
+      database: "Ibùdó dátà Helpovi kò ṣeé kà.",
       archive: "Fáìlì ẹ̀dà ìpamọ́ kò ṣeé kọ. Wo iye àyè dísìkì tó ṣẹ́ kù.",
     },
     done: "Ẹ̀dà ìpamọ́ ti wà: {{file}} ({{size}})",
@@ -543,9 +542,9 @@ export const installer: Translated = {
     missingMemory: "Ibùdó dátà ìrántí kò sí nínú ẹ̀dà ìpamọ́ yìí: Honcho rẹ̀ kò ṣiṣẹ́.",
     missingHermesFiles: "Hermes yọ àwọn fáìlì kan sílẹ̀ nínú apá tirẹ̀; ìyókù wà nínú ẹ̀dà ìpamọ́.",
     missingMemoryElsewhere:
-      "Ibùdó dátà ìrántí kò sí nínú ẹ̀dà ìpamọ́ yìí: ètò rẹ̀ kò sí lára Novogent. Ṣe ẹ̀dà ìpamọ́ rẹ̀ níbi tó ti ń ṣiṣẹ́.",
+      "Ibùdó dátà ìrántí kò sí nínú ẹ̀dà ìpamọ́ yìí: ètò rẹ̀ kò sí lára Helpovi. Ṣe ẹ̀dà ìpamọ́ rẹ̀ níbi tó ti ń ṣiṣẹ́.",
     otherUser:
-      "Orúkọ ìwọlé tí Novogent fi ń ṣiṣẹ́ ló gbọ́dọ̀ lo àṣẹ yìí, àìjẹ́ bẹ́ẹ̀ á fi fáìlì tí Novogent kò lè kà sílẹ̀. Nínú container, fi --user hermes kún un lẹ́yìn docker exec tàbí docker compose exec gan-an.",
+      "Orúkọ ìwọlé tí Helpovi fi ń ṣiṣẹ́ ló gbọ́dọ̀ lo àṣẹ yìí, àìjẹ́ bẹ́ẹ̀ á fi fáìlì tí Helpovi kò lè kà sílẹ̀. Nínú container, fi --user hermes kún un lẹ́yìn docker exec tàbí docker compose exec gan-an.",
     folderFailed: "Ẹ̀dà ìpamọ́ náà kò dé inú fódà rẹ̀.",
     s3Failed: "Ẹ̀dà ìpamọ́ náà kò dé ibi ìpamọ́.",
   },
@@ -558,31 +557,31 @@ export const installer: Translated = {
     opening: "Ń ṣí ẹ̀dà ìpamọ́",
     opened: "Ó ti ṣí ẹ̀dà ìpamọ́ {{date}}",
     wrongKey: "Kọ́kọ́rọ́ ìmúpadà yìí kò ṣí ẹ̀dà ìpamọ́ náà.",
-    notABackup: "Fáìlì yìí kì í ṣe ẹ̀dà ìpamọ́ Novogent, tàbí ó ti bàjẹ́.",
+    notABackup: "Fáìlì yìí kì í ṣe ẹ̀dà ìpamọ́ Helpovi, tàbí ó ti bàjẹ́.",
     otherVersion:
-      "Ẹ̀yà Novogent tàbí Hermes mìíràn ló ṣe ẹ̀dà ìpamọ́ yìí, nítorí náà kò sí ohun tó yí padà. Fi ẹ̀yà tó ṣe é mú un padà, kí o tó mú un dójú ìwọ̀n.",
+      "Ẹ̀yà Helpovi tàbí Hermes mìíràn ló ṣe ẹ̀dà ìpamọ́ yìí, nítorí náà kò sí ohun tó yí padà. Fi ẹ̀yà tó ṣe é mú un padà, kí o tó mú un dójú ìwọ̀n.",
     otherAccess:
-      "Novogent yìí ti ní àkáǹtì, wọ́n sì yàtọ̀ sí àwọn tó wà nínú ẹ̀dà ìpamọ́ náà, nítorí náà kò sí ohun tó yí padà. Mú ẹ̀dà ìpamọ́ náà padà sínú Novogent tuntun tó ṣófo kí ẹnikẹ́ni tó ṣẹ̀dá àkáǹtì níbẹ̀.",
+      "Helpovi yìí ti ní àkáǹtì, wọ́n sì yàtọ̀ sí àwọn tó wà nínú ẹ̀dà ìpamọ́ náà, nítorí náà kò sí ohun tó yí padà. Mú ẹ̀dà ìpamọ́ náà padà sínú Helpovi tuntun tó ṣófo kí ẹnikẹ́ni tó ṣẹ̀dá àkáǹtì níbẹ̀.",
     nextStart:
-      "Ẹ̀dà ìpamọ́ náà ti gba àyẹ̀wò, ó sì ti ṣe tán. Novogent máa dúró báyìí, á sì fi í sípò nígbà tí container rẹ̀ bá tún bẹ̀rẹ̀. Tí container náà kò bá bẹ̀rẹ̀ fúnra rẹ̀ ní ìṣẹ́jú kan sí i, bẹ̀rẹ̀ rẹ̀. Àkọsílẹ̀ rẹ̀ máa sọ ìgbà tí ìmúpadà náà bá parí.",
+      "Ẹ̀dà ìpamọ́ náà ti gba àyẹ̀wò, ó sì ti ṣe tán. Helpovi máa dúró báyìí, á sì fi í sípò nígbà tí container rẹ̀ bá tún bẹ̀rẹ̀. Tí container náà kò bá bẹ̀rẹ̀ fúnra rẹ̀ ní ìṣẹ́jú kan sí i, bẹ̀rẹ̀ rẹ̀. Àkọsílẹ̀ rẹ̀ máa sọ ìgbà tí ìmúpadà náà bá parí.",
     nextStartUndo: "Láti dá a padà lẹ́yìn náà, fi kọ́kọ́rọ́ ìmúpadà kan náà mú {{file}} padà.",
     summaryTitle: "Ohun tó wà nínú ẹ̀dà ìpamọ́",
-    summary: "Novogent {{novogent}} ló ṣe é {{date}}, pẹ̀lú Hermes {{hermes}}.",
+    summary: "Helpovi {{helpovi}} ló ṣe é {{date}}, pẹ̀lú Hermes {{hermes}}.",
     summaryMemory: "Ibùdó dátà ìrántí wà nínú rẹ̀.",
     summaryNoMemory: "Ibùdó dátà ìrántí kò sí nínú rẹ̀.",
-    undoPoint: "Ó ń kọ́kọ́ ṣe ẹ̀dà ìpamọ́ Novogent yìí, kí ìmúpadà náà lè ṣeé dá padà",
-    undoPointMade: "Ẹ̀dà ìpamọ́ Novogent yìí wà nínú {{file}}",
-    stopping: "Ń dá Novogent àti àwọn Bot rẹ̀ dúró",
+    undoPoint: "Ó ń kọ́kọ́ ṣe ẹ̀dà ìpamọ́ Helpovi yìí, kí ìmúpadà náà lè ṣeé dá padà",
+    undoPointMade: "Ẹ̀dà ìpamọ́ Helpovi yìí wà nínú {{file}}",
+    stopping: "Ń dá Helpovi àti àwọn Bot rẹ̀ dúró",
     steps: {
       hermes: "Ń mú Hermes padà: gbogbo Bot, ìtàkùrọ̀sọ, ìrántí àti àlàyé ìwọlé wọn",
-      database: "Ń mú ibùdó dátà àti ohun àṣírí Novogent padà",
+      database: "Ń mú ibùdó dátà àti ohun àṣírí Helpovi padà",
       workspace: "Ń mú fódà iṣẹ́ padà",
       memory: "Ń mú ibùdó dátà ìrántí padà, ó sì ń bẹ̀rẹ̀ Honcho rẹ̀",
     },
     hermesNote: "Hermes yọ àwọn fáìlì kan sílẹ̀:",
-    hermesRefused: "Hermes kò gba ẹ̀dà ìpamọ́ náà, kò sì mú ohunkóhun padà. Novogent yìí kò yí padà.",
-    unchanged: "Novogent tún ti ń ṣiṣẹ́ bó ṣe wà tẹ́lẹ̀.",
-    startYourself: "Tún Novogent bẹ̀rẹ̀ fúnra rẹ: kò sí ètò abẹ́lẹ̀ tó máa bẹ̀rẹ̀ rẹ̀.",
+    hermesRefused: "Hermes kò gba ẹ̀dà ìpamọ́ náà, kò sì mú ohunkóhun padà. Helpovi yìí kò yí padà.",
+    unchanged: "Helpovi tún ti ń ṣiṣẹ́ bó ṣe wà tẹ́lẹ̀.",
+    startYourself: "Tún Helpovi bẹ̀rẹ̀ fúnra rẹ: kò sí ètò abẹ́lẹ̀ tó máa bẹ̀rẹ̀ rẹ̀.",
     workspaceAside: "Fódà iṣẹ́ tó wà níbí tẹ́lẹ̀ ti di {{folder}}.",
     memoryFailed:
       "Honcho ìrántí kò ṣeé mú padà: {{problem}} Àwọn Bot kò lè lo ìrántí títí ó fi máa tún ṣiṣẹ́.",
@@ -596,31 +595,31 @@ export const installer: Translated = {
     newerData:
       "Kò sí ohun tó yí padà. Ẹ̀yà tí ò ń lò báyìí ti yí ibùdó dátà padà, nítorí náà ẹ̀yà tó ṣáájú kò lè ṣí i.",
     savedData:
-      "Ibùdó dátà bó ṣe wà ṣáájú ìmúdójúìwọ̀n náà wà ní {{saved}}. Láti padà sí i, lo àṣẹ novogent stop, sún {{file}} àti àwọn fáìlì tó wà lẹ́gbẹ̀ẹ́ rẹ̀ tó parí sí -wal, -shm àti -journal lọ sí fódà mìíràn, ṣàdàkọ ibùdó dátà tó wà nípamọ́ sí {{file}}, kí o sì tún lo àṣẹ novogent rollback. Ohun tó wọ àkọsílẹ̀ nínú Novogent lẹ́yìn ìmúdójúìwọ̀n náà kò ní sí níbẹ̀ nígbà náà.",
+      "Ibùdó dátà bó ṣe wà ṣáájú ìmúdójúìwọ̀n náà wà ní {{saved}}. Láti padà sí i, lo àṣẹ helpovi stop, sún {{file}} àti àwọn fáìlì tó wà lẹ́gbẹ̀ẹ́ rẹ̀ tó parí sí -wal, -shm àti -journal lọ sí fódà mìíràn, ṣàdàkọ ibùdó dátà tó wà nípamọ́ sí {{file}}, kí o sì tún lo àṣẹ helpovi rollback. Ohun tó wọ àkọsílẹ̀ nínú Helpovi lẹ́yìn ìmúdójúìwọ̀n náà kò ní sí níbẹ̀ nígbà náà.",
     none: "Kò sí ẹ̀yà àtijọ́ tó lè padà sí.",
     done: "Ó ti padà sí {{folder}}.",
   },
   repair: {
-    title: "Ń tún ìsopọ̀ Novogent àti Hermes ṣe",
+    title: "Ń tún ìsopọ̀ Helpovi àti Hermes ṣe",
     noVersion:
-      "Kò sí ẹ̀yà tó ṣeé tún ṣe nínú Novogent yìí; lo novogent onboard láti tún un fi sórí ẹ̀rọ.",
+      "Kò sí ẹ̀yà tó ṣeé tún ṣe nínú Helpovi yìí; lo helpovi onboard láti tún un fi sórí ẹ̀rọ.",
     noVersion_app:
-      "Kò sí ẹ̀yà tó ṣeé tún ṣe nínú Novogent yìí. Nínú mẹ́nù, lọ sí Novogent orí kọ̀ǹpútà yìí > Tún Novogent fi sórí ẹ̀rọ.",
-    moved: "Hermes tó wà ní {{to}} ni Novogent ń lò báyìí ({{from}} ló ń lò tẹ́lẹ̀)",
+      "Kò sí ẹ̀yà tó ṣeé tún ṣe nínú Helpovi yìí. Nínú mẹ́nù, lọ sí Helpovi orí kọ̀ǹpútà yìí > Tún Helpovi fi sórí ẹ̀rọ.",
+    moved: "Hermes tó wà ní {{to}} ni Helpovi ń lò báyìí ({{from}} ló ń lò tẹ́lẹ̀)",
     gateway: "Ń mú Hermes gateway dójú ìwọ̀n",
     gatewayStarted: "Hermes gateway ti dójú ìwọ̀n, ó sì ń ṣiṣẹ́",
     gatewayFailed: "Hermes gateway kò bẹ̀rẹ̀",
-    noGatewayService: "Kò sí ètò gateway nínú fódà Hermes yìí; sáfà Novogent ló máa ń bẹ̀rẹ̀ gateway",
-    done: "Àtúnṣe ti parí: Novogent ti kàn sí Hermes.",
-    notDone: "Novogent kò tíì lè kàn sí Hermes; ohun tí Hermes sọ lókè yìí ló fà á.",
+    noGatewayService: "Kò sí ètò gateway nínú fódà Hermes yìí; sáfà Helpovi ló máa ń bẹ̀rẹ̀ gateway",
+    done: "Àtúnṣe ti parí: Helpovi ti kàn sí Hermes.",
+    notDone: "Helpovi kò tíì lè kàn sí Hermes; ohun tí Hermes sọ lókè yìí ló fà á.",
     stopped: "Àtúnṣe ti dúró.",
   },
   uninstall: {
     purgeQuestion:
-      "Ṣé o fẹ́ pa {{home}} rẹ́ pẹ̀lú ibùdó dátà ibi iṣẹ́, ohun àṣírí rẹ̀ àti fódà Hermes Novogent? Kò ní ṣeé dá padà.",
-    keptData: "Ó ti kúrò. Dátà ibi iṣẹ́ ṣì wà nínú {{home}}; novogent onboard máa tún un rí.",
+      "Ṣé o fẹ́ pa {{home}} rẹ́ pẹ̀lú ibùdó dátà ibi iṣẹ́, ohun àṣírí rẹ̀ àti fódà Hermes Helpovi? Kò ní ṣeé dá padà.",
+    keptData: "Ó ti kúrò. Dátà ibi iṣẹ́ ṣì wà nínú {{home}}; helpovi onboard máa tún un rí.",
     keptData_app:
-      "Ó ti kúrò. Dátà ibi iṣẹ́ ṣì wà nínú {{home}}; tí o bá tún Novogent fi sórí kọ̀ǹpútà yìí, ó máa rí i.",
+      "Ó ti kúrò. Dátà ibi iṣẹ́ ṣì wà nínú {{home}}; tí o bá tún Helpovi fi sórí kọ̀ǹpútà yìí, ó máa rí i.",
     purged: "Ó ti kúrò pẹ̀lú gbogbo dátà.",
   },
 };

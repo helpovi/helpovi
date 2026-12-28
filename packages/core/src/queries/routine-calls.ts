@@ -1,5 +1,5 @@
-import type { HookRule, RoutineCall } from "@novogent/api/schemas/routines";
-import { useTranslation } from "@novogent/i18n";
+import type { HookRule, RoutineCall } from "@helpovi/api/schemas/routines";
+import { useTranslation } from "@helpovi/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 

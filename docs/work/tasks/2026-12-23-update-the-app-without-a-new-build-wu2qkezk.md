@@ -54,7 +54,7 @@ Almost every change to the phone app reaches people as code from their own serve
 
 ## Scope
 
-Use `expo-updates` with the server as its source. A release of Novogent carries the app's compiled code and pictures for both systems, with a manifest signed by the publisher's certificate. The server hosts those files and cannot change them. The app checks the signature, keeps the code built into it as a way back, and returns to the last good version by itself after a crash at start.
+Use `expo-updates` with the server as its source. A release of Helpovi carries the app's compiled code and pictures for both systems, with a manifest signed by the publisher's certificate. The server hosts those files and cannot change them. The app checks the signature, keeps the code built into it as a way back, and returns to the last good version by itself after a crash at start.
 
 A small native module gives `expo-updates` the address of the paired server before it starts, through the configuration call the library offers to native apps. Do not use `disableAntiBrickingMeasures`. With several workspaces, take the update from the server with the newest release. Apply it when the app next opens, or at once when the server requires it.
 

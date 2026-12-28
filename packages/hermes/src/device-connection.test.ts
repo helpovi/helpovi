@@ -18,7 +18,7 @@ interface FakeChannel {
 
 /** Hermes's channel as far as the connection uses it, loaded from a folder as the installed one is. */
 async function opened(t: TestContext, answer: (request: DeviceRequest) => Promise<object>) {
-  const agentDir = mkdtempSync(join(tmpdir(), "novogent-device-"));
+  const agentDir = mkdtempSync(join(tmpdir(), "helpovi-device-"));
   t.after(() => rmSync(agentDir, { recursive: true, force: true }));
   const path = join(agentDir, REQUEST_CHANNEL_PATH);
   mkdirSync(dirname(path), { recursive: true });
@@ -26,7 +26,7 @@ async function opened(t: TestContext, answer: (request: DeviceRequest) => Promis
     path,
     `export class JsonRpcRequestChannel {
       sent = [];
-      constructor(options) { this.declares = options.userDevice(); globalThis.novogentTestChannel = this; }
+      constructor(options) { this.declares = options.userDevice(); globalThis.helpoviTestChannel = this; }
       attach() {} detach() {} handleFrame() {} redeclareDevice() {}
       onRequest(hears) { this.hears = hears; }
       async waitForCapabilities() {}
@@ -59,7 +59,7 @@ async function opened(t: TestContext, answer: (request: DeviceRequest) => Promis
     log: () => undefined,
     signal: new AbortController().signal,
   });
-  const channel = Reflect.get(globalThis, "novogentTestChannel") as FakeChannel;
+  const channel = Reflect.get(globalThis, "helpoviTestChannel") as FakeChannel;
   const [socket] = sockets;
   assert.ok(socket);
   const ask = (method: string, params: object) =>

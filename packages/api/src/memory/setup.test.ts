@@ -5,13 +5,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { MEMORY_NAMES } from "@novogent/db/binding-schema";
-import { user } from "@novogent/db/schema/auth";
-import { memoryReceipt } from "@novogent/db/schema/memory";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub, NoSuchBot, routines, type HermesApiRequest } from "@novogent/hermes";
-import { HERMES_MIN_VERSION } from "@novogent/hermes/install";
-import { peerOf, sessionOf } from "@novogent/memory";
+import { MEMORY_NAMES } from "@helpovi/db/binding-schema";
+import { user } from "@helpovi/db/schema/auth";
+import { memoryReceipt } from "@helpovi/db/schema/memory";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub, NoSuchBot, routines, type HermesApiRequest } from "@helpovi/hermes";
+import { HERMES_MIN_VERSION } from "@helpovi/hermes/install";
+import { peerOf, sessionOf } from "@helpovi/memory";
 
 import { ToolRefusal } from "../company/desk";
 import { botIdOf, profileName } from "../company/identity";
@@ -45,13 +45,13 @@ test("a transferred company's memory names wait while memory is off and are carr
   assert.deepEqual(await db.select().from(memoryReceipt), [
     { digest: MEMORY_NAMES, applied: true },
   ]);
-  const file = JSON.parse(await readFile(join(home, "novogent", "memory.json"), "utf8"));
+  const file = JSON.parse(await readFile(join(home, "helpovi", "memory.json"), "utf8"));
   assert.deepEqual(file, { memory_bot: keeper });
 });
 
 async function fixture(t: TestContext, interrupt = false) {
   const store = createTestDatabase();
-  const home = await mkdtemp(join(tmpdir(), "novogent-memory-"));
+  const home = await mkdtemp(join(tmpdir(), "helpovi-memory-"));
   const hub = new HermesHub({
     install: { home, agentDir: home, bin: join(home, "unused"), version: HERMES_MIN_VERSION },
   });
@@ -60,7 +60,7 @@ async function fixture(t: TestContext, interrupt = false) {
     store.close();
     await rm(home, { recursive: true, force: true });
   });
-  await mkdir(join(home, "plugins", "novogent", "memory"), { recursive: true });
+  await mkdir(join(home, "plugins", "helpovi", "memory"), { recursive: true });
   const { db } = store;
   const names = ["default", "ada", MEMORY_BOT];
   await bindTestProfiles(db, hub, names);
@@ -157,7 +157,7 @@ test("the saved keeper is a company Bot, even when another profile took its name
   assert.notEqual(name, MEMORY_BOT);
   assert.deepEqual(result.failed, [botIdOf(hub, "ada")]);
   assert.deepEqual(configured.sort(), [...names, name].sort());
-  assert.deepEqual(JSON.parse(await readFile(join(home, "novogent", "memory.json"), "utf8")), {
+  assert.deepEqual(JSON.parse(await readFile(join(home, "helpovi", "memory.json"), "utf8")), {
     memory_bot: keeper,
   });
   assert.partialDeepStrictEqual(reviews, [{ deliver: `bot-chat:${name}` }]);
@@ -234,7 +234,7 @@ test("resuming setup keeps one verified keeper and one primary review across hom
   const company = new CompanyHermes(local.db, async () => hub);
   const context = { db: local.db, hermes: company.resolve, installations: company };
   const companion = join(home, "companion");
-  await mkdir(join(companion, "plugins", "novogent", "memory"), { recursive: true });
+  await mkdir(join(companion, "plugins", "helpovi", "memory"), { recursive: true });
   const names = ["default", "ada", profileName(hub, keeper)];
   const commands: { name: string; body: unknown }[] = [];
   const makeCompanion = () => {
@@ -275,7 +275,7 @@ test("resuming setup keeps one verified keeper and one primary review across hom
     assert.equal(reviews[0]?.profile, profileName(hub, keeper));
     assert.deepEqual(commands.map(({ name }) => name).sort(), [...names, ...names].sort());
     for (const { body } of commands)
-      assert.deepEqual(body, { config: { memory: { provider: "novogent-memory" } } });
+      assert.deepEqual(body, { config: { memory: { provider: "helpovi-memory" } } });
     commands.length = 0;
     await company.disconnect(installation);
     assert.deepEqual((await disconnectMemory(context)).failed, [refused, ...others].sort());

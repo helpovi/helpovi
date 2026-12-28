@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { GroupItem } from "@novogent/api/schemas/groups";
+import type { GroupItem } from "@helpovi/api/schemas/groups";
 
 import { initialRoomState, roomTimeline } from "./room.ts";
 import { betweenBots, roomRows } from "./rounds.ts";

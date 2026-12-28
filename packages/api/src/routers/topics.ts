@@ -1,9 +1,9 @@
-import { NoSuchTopic, titlesMatch } from "@novogent/hermes";
-import { languages } from "@novogent/i18n/catalog";
+import { NoSuchTopic, titlesMatch } from "@helpovi/hermes";
+import { languages } from "@helpovi/i18n/catalog";
 import { ORPCError } from "@orpc/server";
-import { holderOf, readConversationsWith, titleTopic } from "@novogent/auth/conversations";
-import { readSharedOne } from "@novogent/auth/shared-conversations";
-import type { Database } from "@novogent/db";
+import { holderOf, readConversationsWith, titleTopic } from "@helpovi/auth/conversations";
+import { readSharedOne } from "@helpovi/auth/shared-conversations";
+import type { Database } from "@helpovi/db";
 import { z } from "zod";
 
 import { onOwnDevice } from "../access/own-device";

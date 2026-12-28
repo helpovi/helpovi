@@ -17,7 +17,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Pierakstīties lietotnē",
     signInFirst: "Vispirms pierakstieties šeit. Pēc tam apstipriniet kodu, ko rāda lietotne.",
-    body: "Novogent lietotne lūdz pierakstīties kontā {{name}}. Apstipriniet tikai tad, ja lietotnē pašlaik redzat tieši šo kodu.",
+    body: "Helpovi lietotne lūdz pierakstīties kontā {{name}}. Apstipriniet tikai tad, ja lietotnē pašlaik redzat tieši šo kodu.",
     approve: "Apstiprināt",
     deny: "Noraidīt",
     working: "Saglabā…",

@@ -77,7 +77,7 @@ test("a routine Hermes asks about is one, whichever way it comes, and shows no l
   ]);
 });
 
-test("a kind of approval Novogent does not know still reaches the person", () => {
+test("a kind of approval Helpovi does not know still reaches the person", () => {
   const request = approval("something new");
   const ask = askFromRequest({ ...request, params: { ...request.params, kind: "later" } });
   assert.deepEqual(ask?.kind === "approval" && [ask.target, ask.command], [

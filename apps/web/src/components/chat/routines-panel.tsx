@@ -1,5 +1,5 @@
-import type { ListedRun, Routine } from "@novogent/api/schemas/routines";
-import { readableLine, routineKey, waitNeedsPerson } from "@novogent/core";
+import type { ListedRun, Routine } from "@helpovi/api/schemas/routines";
+import { readableLine, routineKey, waitNeedsPerson } from "@helpovi/core";
 import {
   useRoutineWait,
   useRoutineWords,
@@ -8,9 +8,9 @@ import {
   useRecentRuns,
   useRunWords,
   runAt,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { AlarmClock, ChevronRight, Plus, TriangleAlert } from "lucide-react";
 

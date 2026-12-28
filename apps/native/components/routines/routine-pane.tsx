@@ -1,5 +1,5 @@
-import type { Routine } from "@novogent/api/schemas/routines";
-import { checkLine, prettyModel } from "@novogent/core";
+import type { Routine } from "@helpovi/api/schemas/routines";
+import { checkLine, prettyModel } from "@helpovi/core";
 import {
   useBotOf,
   useNoteChoices,
@@ -11,14 +11,14 @@ import {
   useRoutineTrial,
   useRoutineWords,
   useStopRun,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Card, ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Card, ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   ChevronDown,
   ChevronUp,

@@ -1,15 +1,15 @@
-import { type HomeChoiceState, useHomeChoiceOf } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Select } from "@novogent/ui-native/components/select";
-import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
+import { type HomeChoiceState, useHomeChoiceOf } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Select } from "@helpovi/ui-native/components/select";
+import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
 import { TriangleAlert } from "lucide-react-native";
 import { View } from "react-native";
 
 import { useBotMachines } from "@/components/roster/machines";
 import { useShell } from "@/components/shell/shell-context";
 
-export { homeOf } from "@novogent/core/queries";
+export { homeOf } from "@helpovi/core/queries";
 
 /** Checks profile names and connection status against the same live roster. */
 export const useHomeChoice = (home: string): HomeChoiceState =>

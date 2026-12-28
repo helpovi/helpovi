@@ -4,8 +4,8 @@ import type {
   ConnectionHealth,
   ConnectionOperation,
   ConnectionTools,
-} from "@novogent/api/schemas/connections";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/connections";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 

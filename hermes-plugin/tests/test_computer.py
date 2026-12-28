@@ -11,7 +11,7 @@ PLUGIN_DIR = Path(__file__).resolve().parent.parent
 
 
 def load(name):
-    spec = importlib.util.spec_from_file_location(f"novogent_plugin_{name}", PLUGIN_DIR / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(f"helpovi_plugin_{name}", PLUGIN_DIR / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -23,7 +23,7 @@ channel = load("channel")
 
 def hermes(name):
     """Hermes's own module. The tests run from the plugin folder, whose `bots.py` then shadows
-    Hermes's `bots` package; Hermes loads the plugin as `hermes_plugins.novogent`, so the hook does
+    Hermes's `bots` package; Hermes loads the plugin as `hermes_plugins.helpovi`, so the hook does
     not meet that."""
     shadowing = [entry for entry in sys.path if Path(entry or ".").resolve() == PLUGIN_DIR]
     for entry in shadowing:

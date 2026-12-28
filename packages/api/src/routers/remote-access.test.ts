@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createAuth, type Session } from "@novogent/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { createAuth, type Session } from "@helpovi/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import { call, ORPCError } from "@orpc/server";
 
 import type { Context } from "../context";
@@ -26,9 +26,9 @@ const env = {
 let store: TestDatabase;
 let home: string;
 
-/** An installed Novogent run without a service, as `novogent onboard --no-service` leaves one. */
+/** An installed Helpovi run without a service, as `helpovi onboard --no-service` leaves one. */
 function installation(): string {
-  const folder = mkdtempSync(join(tmpdir(), "novogent-remote-"));
+  const folder = mkdtempSync(join(tmpdir(), "helpovi-remote-"));
   mkdirSync(join(folder, "versions", "v1"), { recursive: true });
   symlinkSync(join(folder, "versions", "v1"), join(folder, "current"));
   const at = "2026-12-01T00:00:00.000Z";
@@ -56,7 +56,7 @@ function installation(): string {
       updatedAt: at,
     }),
   );
-  writeFileSync(join(folder, "novogent.env"), "PORT=5841\nHOST=127.0.0.1\n");
+  writeFileSync(join(folder, "helpovi.env"), "PORT=5841\nHOST=127.0.0.1\n");
   return folder;
 }
 
@@ -124,19 +124,19 @@ test("the owner switches an installation to an own domain and learns where it an
   const seen = await events(
     await call(
       appRouter.remoteAccess.change,
-      { kind: "proxy", url: "https://novogent.example.test", remote: null },
+      { kind: "proxy", url: "https://helpovi.example.test", remote: null },
       { context: context(session, home) },
     ),
   );
   const done = seen.at(-1);
   assert.equal(done?.type, "done");
   assert.ok(done?.type === "done");
-  assert.equal(done.url, "https://novogent.example.test");
+  assert.equal(done.url, "https://helpovi.example.test");
   assert.equal(done.restarts, false);
-  assert.match(done.proxy?.caddyfile ?? "", /novogent\.example\.test/);
+  assert.match(done.proxy?.caddyfile ?? "", /helpovi\.example\.test/);
   assert.match(
-    readFileSync(join(home, "novogent.env"), "utf8"),
-    /NOVOGENT_URL=https:\/\/novogent\.example\.test/,
+    readFileSync(join(home, "helpovi.env"), "utf8"),
+    /HELPOVI_URL=https:\/\/helpovi\.example\.test/,
   );
 });
 
@@ -156,7 +156,7 @@ test("a malformed address ends the change unsaved, and a server without the inst
     call(appRouter.remoteAccess.change, typed, { context: context(session, home) }),
     (error: unknown) => error instanceof ORPCError && error.code === "BAD_REQUEST",
   );
-  assert.doesNotMatch(readFileSync(join(home, "novogent.env"), "utf8"), /NOVOGENT_URL/);
+  assert.doesNotMatch(readFileSync(join(home, "helpovi.env"), "utf8"), /HELPOVI_URL/);
 
   assert.deepEqual(
     await call(appRouter.remoteAccess.status, undefined, { context: context(session) }),

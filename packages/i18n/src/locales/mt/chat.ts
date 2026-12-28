@@ -512,7 +512,7 @@ export const chat: Translated = {
   picture: "Stampa minn {{name}}",
   pictureFailed: "Din l-istampa ma tistax tintwera",
   pictureElsewhere:
-    "Il-fajl {{name}} qiegħed fuq il-kompjuter li jħaddem Novogent u ma jistax jintwera hawn; tarah fl-app ta’ Novogent fuq dak il-kompjuter.",
+    "Il-fajl {{name}} qiegħed fuq il-kompjuter li jħaddem Helpovi u ma jistax jintwera hawn; tarah fl-app ta’ Helpovi fuq dak il-kompjuter.",
   pictureGone: "Il-fajl {{name}} m’għadux fuq dan il-kompjuter.",
   replyFile: {
     download: "Niżżel",
@@ -1023,7 +1023,7 @@ export const chat: Translated = {
       paused: "L-ispazju tax-xogħol kien ippawżat.",
       budget: "Il-Bot kien laħaq il-baġit tiegħu.",
       unreachable: "Il-Bot ma kienx qed jirrispondi.",
-      missed: "Novogent kien mitfi dak il-ħin u għal ġurnata wara.",
+      missed: "Helpovi kien mitfi dak il-ħin u għal ġurnata wara.",
       refused: "Iċ-chat ma ħaditx il-messaġġ.",
       unknown:
         "Il-konnessjoni nqatgħet waqt li kien qed jintbagħat. Ara fiċ-chat qabel ma terġa’ tibagħtu.",

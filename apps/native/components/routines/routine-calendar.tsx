@@ -1,5 +1,5 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { Routine } from "@novogent/api/schemas/routines";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { Routine } from "@helpovi/api/schemas/routines";
 import {
   type CalendarDay,
   type CalendarSpan,
@@ -8,16 +8,16 @@ import {
   stepSpan,
   weekdayName,
   weekOrder,
-} from "@novogent/core";
-import { keyDate, useCalendarView } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Card, ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { EmptyState } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core";
+import { keyDate, useCalendarView } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Card, ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { EmptyState } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronLeft, ChevronRight } from "lucide-react-native";
 import { I18nManager, View } from "react-native";
 

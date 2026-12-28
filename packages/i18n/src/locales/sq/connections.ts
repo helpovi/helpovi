@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Lidhjet",
   intro: "Lidhje që {{name}} mund t’i përdorë për ty. Te secila hyn vetëm një herë.",
   insecure:
-    "Shumica e lidhjeve e lejojnë hyrjen vetëm me https ose në këtë kompjuter. Hape Novogent me https për t’i lidhur.",
+    "Shumica e lidhjeve e lejojnë hyrjen vetëm me https ose në këtë kompjuter. Hape Helpovi me https për t’i lidhur.",
   search: "Kërko lidhje",
   noMatch: "Asnjë rezultat për “{{query}}”.",
   onBot: "Te {{name}}",
@@ -38,7 +38,7 @@ export const connections: Translated = {
   detail: {
     opening: "Po hapet {{service}}…",
     signInNote:
-      "Hyrja bëhet në faqen e vetë shërbimit {{service}}. Novogent nuk e sheh kurrë fjalëkalimin.",
+      "Hyrja bëhet në faqen e vetë shërbimit {{service}}. Helpovi nuk e sheh kurrë fjalëkalimin.",
     openNote: "{{service}} punon sapo ta shtosh. Nuk duhet hyrje.",
     signingIn: "Hyr në faqen e shërbimit {{service}}, pastaj kthehu këtu.",
     openAgain: "Hap përsëri faqen e hyrjes",
@@ -71,7 +71,7 @@ export const connections: Translated = {
     partner:
       "{{app}} lidhet përmes Nous Research, krijuesve të Hermes. Çfarë lexon a ndryshon një Bot atje kalon nga serverët e tyre. Lidhja është falas.",
     asked:
-      "Kur një llogari është e lidhur, Novogent pyet Nous Research rreth një herë në orë, dhe pak para një rutine që e përdor, nëse hyrja vlen ende. Nuk lexon asgjë nga emailet, kalendari a mesazhet e tua.",
+      "Kur një llogari është e lidhur, Helpovi pyet Nous Research rreth një herë në orë, dhe pak para një rutine që e përdor, nëse hyrja vlen ende. Nuk lexon asgjë nga emailet, kalendari a mesazhet e tua.",
     signInWith: "Hyr me {{service}}",
     asking: "Po kërkohet faqja e hyrjes…",
     waiting: "Mbaroje hyrjen në faqen që u hap, pastaj kthehu këtu. Kjo faqe përditësohet vetë.",
@@ -168,8 +168,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Ky shërbim ende nuk e lejon Hermes të hyjë.",
     insecure:
-      "Ky shërbim e lejon hyrjen vetëm në një adresë të sigurt. Hape Novogent me https për ta lidhur.",
-    returnRefused: "Ky shërbim nuk e pranoi adresën e Novogent.",
+      "Ky shërbim e lejon hyrjen vetëm në një adresë të sigurt. Hape Helpovi me https për ta lidhur.",
+    returnRefused: "Ky shërbim nuk e pranoi adresën e Helpovi.",
     expired: "Hyrja zgjati shumë. Provo përsëri.",
     rejected: "Hyrja u anulua në faqen e shërbimit.",
     failed: "Nuk u lidh. Provo përsëri pas pak.",
@@ -204,14 +204,14 @@ export const connections: Translated = {
     title: "Hyrja",
     finishing: "Po përfundohet hyrja…",
     received:
-      "Hyrja te {{service}} u krye. Mund ta mbyllësh këtë skedë dhe të kthehesh te Novogent.",
-    expired: "Kjo hyrje ka skaduar. Kthehu te Novogent dhe lidhu përsëri me {{service}}.",
+      "Hyrja te {{service}} u krye. Mund ta mbyllësh këtë skedë dhe të kthehesh te Helpovi.",
+    expired: "Kjo hyrje ka skaduar. Kthehu te Helpovi dhe lidhu përsëri me {{service}}.",
     used: "Kjo hyrje ishte kryer tashmë. Mund ta mbyllësh këtë skedë.",
     refused: "Këtë hyrje e nisi dikush tjetër. Lidhu me {{service}} nga llogaria jote.",
-    signedOut: "Hyr te Novogent në këtë shfletues, pastaj lidhu përsëri me {{service}}.",
-    failed: "Hyrja nuk u përfundua. Kthehu te Novogent dhe provo përsëri.",
+    signedOut: "Hyr te Helpovi në këtë shfletues, pastaj lidhu përsëri me {{service}}.",
+    failed: "Hyrja nuk u përfundua. Kthehu te Helpovi dhe provo përsëri.",
     denied: "Hyrja u anulua në faqen e shërbimit {{service}}.",
-    goBack: "Kthehu te Novogent",
+    goBack: "Kthehu te Helpovi",
   },
   card: {
     title_one: "{{name}} do të shtojë një lidhje",

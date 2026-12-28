@@ -1,9 +1,9 @@
-import { groupView } from "@novogent/api/schemas/group-id";
-import { type GroupRosterRow, lastLine } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import type { BotFaceState } from "@novogent/tokens";
-import { useToast } from "@novogent/ui-native/components/toast";
-import { Menu } from "@novogent/ui-native/components/select";
+import { groupView } from "@helpovi/api/schemas/group-id";
+import { type GroupRosterRow, lastLine } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import type { BotFaceState } from "@helpovi/tokens";
+import { useToast } from "@helpovi/ui-native/components/toast";
+import { Menu } from "@helpovi/ui-native/components/select";
 import { useQueryClient } from "@tanstack/react-query";
 import { MessageSquareDot, Pin, PinOff, Trash2 } from "lucide-react-native";
 import { useState } from "react";

@@ -1,6 +1,6 @@
-import { useAccountsOverview, useConnectWays, useServiceConnected } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
+import { useAccountsOverview, useConnectWays, useServiceConnected } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
 
 import { homeOf } from "@/components/roster/home-choice";
 import { SelectedHome, useModelHome } from "@/components/settings/model-home";

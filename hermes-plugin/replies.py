@@ -1,10 +1,10 @@
-"""How a Bot's reply comes out in Novogent's chat: checked before it is sent, told after it was.
+"""How a Bot's reply comes out in Helpovi's chat: checked before it is sent, told after it was.
 
 A Bot never sees its reply drawn, so a widget line the chat cannot read, a page whose file it
 cannot serve, a `MEDIA:` line naming a missing file, raw HTML, a picture from the web or a page
 with unreadable text fails silently and repeats. Hermes has no check for what a client draws
-(rung 3). The Novogent server reads a reply with the same parser and file rules the chat uses. For
-`check_reply`, which a Bot calls before it sends one, an open Novogent app of the person whose
+(rung 3). The Helpovi server reads a reply with the same parser and file rules the chat uses. For
+`check_reply`, which a Bot calls before it sends one, an open Helpovi app of the person whose
 message started the turn also draws its pages at a phone's width in both themes; after it was sent,
 the `pre_llm_call` hook brings what people's screens measured into the next turn. A Mermaid diagram
 that does not parse is not reported.
@@ -13,14 +13,14 @@ that does not parse is not reported.
 import json
 import re
 
-from .chat import read_in_novogent
+from .chat import read_in_helpovi
 
 CHECK_REPLY = {
     "name": "check_reply",
     "description": (
         "Check a reply's pages, views, widgets and files before you send it. Call it with the reply "
         "as you will send it whenever it holds a ::preview page or a view you made or changed, or a "
-        "widget card you have not written before. It names what would not show, and the open Novogent "
+        "widget card you have not written before. It names what would not show, and the open Helpovi "
         "app of the person you are answering draws each page as a phone does, in light and dark, and "
         "measures it: content wider than the card, text at its edge, text too pale to read, icons "
         "that do not exist. Correct what it names, check again, then send the reply. A check sends "
@@ -82,7 +82,7 @@ CHECK_TIMEOUT_S = 3
 MAY_NOT_SHOW = re.compile(r"::[a-z]+\{|MEDIA:|!\[|<[A-Za-z]|(?:`{3}|~{3})\s*view\b")
 
 HEADING = (
-    "Parts of your previous reply came out wrong in Novogent's chat, which you cannot see. Write "
+    "Parts of your previous reply came out wrong in Helpovi's chat, which you cannot see. Write "
     "them right from now on, and send one again in this reply only where the person still needs it:"
 )
 
@@ -113,8 +113,8 @@ def notes(text: str, root, profile: str, call) -> str | None:
 
 
 def check(platform="", conversation_history=None, **_kwargs):
-    """`pre_llm_call`: how the Bot's last reply in a Novogent chat came out, as context."""
-    if not read_in_novogent(platform):
+    """`pre_llm_call`: how the Bot's last reply in a Helpovi chat came out, as context."""
+    if not read_in_helpovi(platform):
         return None
     from . import company
 

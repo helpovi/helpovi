@@ -3,21 +3,21 @@ import type {
   RestoreEnd,
   RestoreSource,
   RestoreStage,
-} from "@novogent/api/schemas/backups";
+} from "@helpovi/api/schemas/backups";
 import {
   type RestoreAnswer,
   useBackupDate,
   useRestore,
   useRestoreEnd,
   useRestoreForm,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Select } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   Check,
   CircleAlert,
@@ -56,7 +56,7 @@ function LastRestore({ end }: { end: RestoreEnd }) {
 
 /**
  * Restoring a backup from the app: the owner picks one the installation lists or uploads a file,
- * gives the recovery key, and follows the restore through Novogent's stop and start. Where no
+ * gives the recovery key, and follows the restore through Helpovi's stop and start. Where no
  * service starts the server again, it says how to restore on the server's computer instead; in a
  * container, that the container has to start again.
  */

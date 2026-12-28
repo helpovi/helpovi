@@ -1,6 +1,6 @@
 # What a Bot can do and what it is given: its know-how, connections, messaging, memory and
 # passwords. A piece of know-how and a login are added; no service is signed in to.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true

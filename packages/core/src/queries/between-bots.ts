@@ -1,6 +1,6 @@
-import { BOT_ACTION_DAYS } from "@novogent/api/schemas/actions";
-import type { BotTalk } from "@novogent/api/schemas/between-bots";
-import { joinList, useTranslation } from "@novogent/i18n";
+import { BOT_ACTION_DAYS } from "@helpovi/api/schemas/actions";
+import type { BotTalk } from "@helpovi/api/schemas/between-bots";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 import { useApi } from "./api.ts";

@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "Ingelogd als {{name}}",
     workspaces: "Je werkruimtes",
     remove: "Van deze telefoon verwijderen",
-    connected: "{{host}} is Novogent.",
+    connected: "{{host}} is Helpovi.",
     offline: "{{host}} antwoordde niet. Controleer je verbinding, of de server aan staat.",
     serverTooOld: {
       title: "Deze werkruimte heeft een update nodig",
-      body: "{{host}} draait een oudere Novogent dan waarmee deze app werkt. De eigenaar kan die bijwerken op het web, in Instellingen, Server.",
+      body: "{{host}} draait een oudere Helpovi dan waarmee deze app werkt. De eigenaar kan die bijwerken op het web, in Instellingen, Server.",
     },
     appTooOld: {
       title: "Deze app heeft een update nodig",
       reopen:
-        "{{host}} draait een nieuwere Novogent en heeft de update. Sluit de app en open die opnieuw.",
+        "{{host}} draait een nieuwere Helpovi en heeft de update. Sluit de app en open die opnieuw.",
       install:
-        "{{host}} draait een nieuwere Novogent dan waarmee deze app werkt. Installeer de nieuwste app en open die opnieuw.",
+        "{{host}} draait een nieuwere Helpovi dan waarmee deze app werkt. Installeer de nieuwste app en open die opnieuw.",
     },
   },
   signIn: {
@@ -32,7 +32,7 @@ export const phone: Translated = {
     scan: "Code scannen",
     where:
       "Open op een computer waarop je bent ingelogd Instellingen, Inloggen en beveiliging, en toon een code.",
-    body: "Ga alleen door als je zojuist een code van je eigen Novogent hebt gescand.",
+    body: "Ga alleen door als je zojuist een code van je eigen Helpovi hebt gescand.",
     noCamera:
       "De app mag de camera niet gebruiken. Sta dit toe in de instellingen van je telefoon, of voer het adres in.",
     unreachable:
@@ -48,9 +48,9 @@ export const phone: Translated = {
     bodyAndroid:
       "De app vraagt om je gezicht, vingerafdruk of schermvergrendeling als je terugkomt. De app-wisselaar verbergt wat erin staat en schermafbeeldingen van de app staan uit.",
     noPasscode: "Stel eerst een schermvergrendeling in bij de instellingen van je telefoon.",
-    locked: "Novogent is vergrendeld",
+    locked: "Helpovi is vergrendeld",
     unlock: "Ontgrendelen",
-    ask: "Novogent ontgrendelen",
+    ask: "Helpovi ontgrendelen",
   },
   files: {
     from: "Waar vandaan?",
@@ -74,12 +74,12 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Je telefoon blokkeert de meldingen van Novogent. Sta ze toe in de instellingen van je telefoon en zet dit dan aan.",
+      "Je telefoon blokkeert de meldingen van Helpovi. Sta ze toe in de instellingen van je telefoon en zet dit dan aan.",
     noPush:
       "Deze telefoon kon niet voor meldingen bij Google Play worden geregistreerd. Probeer het later opnieuw.",
-    general: "Je hebt nieuws. Open Novogent om het te zien.",
+    general: "Je hebt nieuws. Open Helpovi om het te zien.",
     sending: "Je antwoord versturen",
-    failed: "Je antwoord is niet aangenomen. Open Novogent om te antwoorden.",
+    failed: "Je antwoord is niet aangenomen. Open Helpovi om te antwoorden.",
     gone: "Waar deze melding over ging, is er niet meer.",
     channel: {
       requests: "Verzoeken en beslissingen",
@@ -92,7 +92,7 @@ export const phone: Translated = {
   progress: {
     channel: "Bots aan het werk",
     stopping: "Stoppen",
-    failed: "Stoppen is niet gelukt. Open Novogent",
+    failed: "Stoppen is niet gelukt. Open Helpovi",
   },
   board: {
     choose: "Kiezen",
@@ -134,9 +134,9 @@ export const phone: Translated = {
     sendLink: "De link versturen",
     openPhoneSettings: "Instellingen van de telefoon openen",
     notifyAlways:
-      "Novogent laat het je weten als een Bot klaar is, je nodig heeft of nieuws uit een routine heeft, ook als de app dicht is.",
+      "Helpovi laat het je weten als een Bot klaar is, je nodig heeft of nieuws uit een routine heeft, ook als de app dicht is.",
     notifyWhileOpen:
-      "Novogent laat het je weten als een Bot klaar is, je nodig heeft of nieuws uit een routine heeft, zolang de app open is. Is die dicht, dan komt hier niets aan.",
+      "Helpovi laat het je weten als een Bot klaar is, je nodig heeft of nieuws uit een routine heeft, zolang de app open is. Is die dicht, dan komt hier niets aan.",
     notifyUnsupported:
       "Deze telefoon heeft geen Google Play-services, die meldingen bezorgen, dus er komen hier geen meldingen aan.",
     menuHint: "Verplaats een pagina of groep met de optieknop. Verborgen pagina’s blijven in Meer.",
@@ -177,9 +177,8 @@ export const phone: Translated = {
       "Deze telefoon verliest de werkruimte op {{address}}. Open haar daarna hier op {{next}}.",
     leavingPhoneThere:
       "Deze telefoon verliest de werkruimte. Daarna opent ze alleen op de computer van de server zelf, op http://localhost:{{port}}.",
-    elsewhere: "Novogent verhuist naar een nieuw adres. Open het daar zo.",
-    onlyThere:
-      "Novogent opent nu alleen op de computer van de server zelf. Gebruik daar dit adres.",
+    elsewhere: "Helpovi verhuist naar een nieuw adres. Open het daar zo.",
+    onlyThere: "Helpovi opent nu alleen op de computer van de server zelf. Gebruik daar dit adres.",
     notThereYet:
       "Op het nieuwe adres antwoordt vanaf deze telefoon nog niets. Probeer het zo opnieuw.",
   },

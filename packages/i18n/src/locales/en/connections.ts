@@ -2,7 +2,7 @@ export const connections = {
   title: "Connections",
   intro: "Connections {{name}} can use for you. You sign in to each one once.",
   insecure:
-    "Most connections sign in only over https or on this computer. Open Novogent over https to connect them.",
+    "Most connections sign in only over https or on this computer. Open Helpovi over https to connect them.",
   search: "Search connections",
   noMatch: "No connection matches “{{query}}”.",
   onBot: "On {{name}}",
@@ -35,7 +35,7 @@ export const connections = {
   },
   detail: {
     opening: "Opening {{service}}…",
-    signInNote: "You sign in on {{service}}’s own page. Novogent never sees your password.",
+    signInNote: "You sign in on {{service}}’s own page. Helpovi never sees your password.",
     openNote: "{{service}} works as soon as you add it; there’s nothing to sign in to.",
     signingIn: "Sign in on {{service}}’s page, then come back here.",
     openAgain: "Open the sign-in again",
@@ -69,7 +69,7 @@ export const connections = {
     partner:
       "{{app}} connects through Nous Research, the makers of Hermes. What a Bot reads or changes there passes through their servers. Connecting is free.",
     asked:
-      "While an account is connected, Novogent asks Nous Research about once an hour, and shortly before a routine that uses it, whether it is still signed in. It reads none of your mail, calendar or messages.",
+      "While an account is connected, Helpovi asks Nous Research about once an hour, and shortly before a routine that uses it, whether it is still signed in. It reads none of your mail, calendar or messages.",
     signInWith: "Sign in with {{service}}",
     asking: "Asking for the sign-in page…",
     waiting:
@@ -183,8 +183,8 @@ export const connections = {
   failure: {
     notAllowed: "This service doesn’t let Hermes sign in to it yet.",
     insecure:
-      "This service signs in only on a secure address. Open Novogent over https to connect it.",
-    returnRefused: "This service didn’t accept Novogent’s address.",
+      "This service signs in only on a secure address. Open Helpovi over https to connect it.",
+    returnRefused: "This service didn’t accept Helpovi’s address.",
     expired: "The sign-in took too long. Try again.",
     rejected: "The sign-in was cancelled on the service’s page.",
     failed: "Couldn’t connect it. Try again in a moment.",
@@ -218,14 +218,14 @@ export const connections = {
   return: {
     title: "Signing in",
     finishing: "Finishing the sign-in…",
-    received: "You’re signed in to {{service}}. You can close this tab and go back to Novogent.",
-    expired: "This sign-in has ended. Go back to Novogent and connect {{service}} again.",
+    received: "You’re signed in to {{service}}. You can close this tab and go back to Helpovi.",
+    expired: "This sign-in has ended. Go back to Helpovi and connect {{service}} again.",
     used: "This sign-in was already finished. You can close this tab.",
     refused: "Someone else started this sign-in. Connect {{service}} from your own account.",
-    signedOut: "Sign in to Novogent in this browser, then connect {{service}} again.",
-    failed: "Couldn’t finish the sign-in. Go back to Novogent and try again.",
+    signedOut: "Sign in to Helpovi in this browser, then connect {{service}} again.",
+    failed: "Couldn’t finish the sign-in. Go back to Helpovi and try again.",
     denied: "The sign-in was cancelled on {{service}}’s page.",
-    goBack: "Go back to Novogent",
+    goBack: "Go back to Helpovi",
   },
   card: {
     title_one: "{{name}} wants to add a connection",
@@ -250,7 +250,7 @@ export const connections = {
     sendFailed: "Couldn’t send your answer. Try again.",
     valuesNote: "Goes to {{name}}’s settings, never into this chat.",
   },
-  /** What each connection Novogent offers does, by its name (`CONNECTION_DIRECTORY` in `@novogent/api`). */
+  /** What each connection Helpovi offers does, by its name (`CONNECTION_DIRECTORY` in `@helpovi/api`). */
   about: {
     airtable: "Bases, tables and records in your Airtable.",
     algolia: "Search indices, analytics and settings, read only.",

@@ -1,5 +1,5 @@
-import type { Permission } from "@novogent/api/schemas/people";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { Permission } from "@helpovi/api/schemas/people";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -168,7 +168,7 @@ export function useAboutDetail(): string | null {
   const { t } = useTranslation();
   const { orpc } = useApi();
   const about = useQuery({ ...orpc.settings.about.queryOptions(), ...quietly });
-  return about.data ? t("settings.index.version", { version: about.data.novogentVersion }) : null;
+  return about.data ? t("settings.index.version", { version: about.data.helpoviVersion }) : null;
 }
 
 /** How far a zone's clock is from UTC now, as the language writes it ("GMT+3"). */
@@ -265,7 +265,7 @@ export function useCompanyZoneChoice(names: readonly string[]) {
     orpc.company.setTimeZone.mutationOptions({
       onSuccess: (clock) => {
         queryClient.setQueryData(orpc.settings.clock.queryKey(), clock);
-        // The weeks start on another clock now, and Novogent's reviews moved with it.
+        // The weeks start on another clock now, and Helpovi's reviews moved with it.
         for (const queryKey of [orpc.reports.key(), orpc.goals.key(), orpc.routines.key()])
           void queryClient.invalidateQueries({ queryKey });
       },
@@ -345,7 +345,7 @@ export function currentRelease(version: string): Release[] {
 }
 
 /**
- * The notes to show once after Novogent was updated, on whichever device the person uses next. A
+ * The notes to show once after Helpovi was updated, on whichever device the person uses next. A
  * first visit, or an update whose releases brought no notes, is recorded as read in silence.
  */
 export function useWhatsNew() {

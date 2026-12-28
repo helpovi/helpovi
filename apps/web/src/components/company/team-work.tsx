@@ -1,14 +1,14 @@
-import type { BudgetState } from "@novogent/api/schemas/budget";
-import type { OrgMember } from "@novogent/api/schemas/organization";
+import type { BudgetState } from "@helpovi/api/schemas/budget";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
 import {
   LEAD_CHOICE,
   usePickerOptions,
   useTeamModel,
   useTeamModelChoice,
   useTeamPause,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { ChevronDown } from "lucide-react";
 import { useId } from "react";
 

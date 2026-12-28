@@ -19,9 +19,9 @@ import { isConfigFile, isDeclarationFile, isTestPath } from "../utils";
  * - Tailwind's palette shadows (`shadow-md`) and arbitrary shadows: elevation is `shadow-card`,
  *   `shadow-field`, `shadow-float` or `shadow-sheet`, a hairline is `hairline-t`/`hairline-b` or a
  *   `ring`;
- * - the colour names of the component scaffold Novogent replaced (`bg-muted`,
+ * - the colour names of the component scaffold Helpovi replaced (`bg-muted`,
  *   `text-muted-foreground`, `bg-primary`, `ring-ring`): the tokens name every colour. `accent` is
- *   Novogent's own token (the ink that fills a primary control), so it is not among them.
+ *   Helpovi's own token (the ink that fills a primary control), so it is not among them.
  *
  * There is no baseline; the token owners define the scales and are not read.
  */
@@ -62,7 +62,7 @@ const RULES: { pattern: RegExp; message: (found: string) => string; suggestion: 
       VARIANT + String.raw`shadow-(?:\[[^\]\s]+\]|(?:2xs|xs|sm|md|lg|xl|2xl)(?![\w-]))`,
       "g",
     ),
-    message: (found) => `Shadow "${found}" is not one of Novogent's elevations.`,
+    message: (found) => `Shadow "${found}" is not one of Helpovi's elevations.`,
     suggestion:
       "Use shadow-card, shadow-field, shadow-float or shadow-sheet for elevation (or the card utility), hairline-t or hairline-b for a separator, and ring-* (ring-inset inside) for an outline.",
   },

@@ -1,8 +1,8 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button, iconButtonVariants } from "@novogent/ui/components/button";
-import { fieldClass } from "@novogent/ui/components/field";
-import { Spinner } from "@novogent/ui/components/spinner";
-import { cn } from "@novogent/ui/lib/utils";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, iconButtonVariants } from "@helpovi/ui/components/button";
+import { fieldClass } from "@helpovi/ui/components/field";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { cn } from "@helpovi/ui/lib/utils";
 import {
   defaultEmojiDataResolver,
   EmojiPicker,
@@ -30,7 +30,7 @@ import {
 declare const __EMOJIBASE_URL__: string;
 
 const SKIN_TONES = ["none", "light", "medium-light", "medium", "medium-dark", "dark"] as const;
-const SKIN_TONE_KEY = "novogent:reaction-skin-tone";
+const SKIN_TONE_KEY = "helpovi:reaction-skin-tone";
 const isSkinTone = (value: unknown): value is SkinTone =>
   (SKIN_TONES as readonly unknown[]).includes(value);
 const storedSkinTone = (): SkinTone => {

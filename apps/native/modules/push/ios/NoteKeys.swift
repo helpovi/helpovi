@@ -10,10 +10,10 @@ struct NoteKeys: Codable {
   let privateKey: Data
   let auth: Data
 
-  private static let service = "com.novogent.push"
+  private static let service = "com.helpovi.push"
   /// The group with the signing team's prefix, which only the built Info.plist knows.
   private static let group =
-    Bundle.main.object(forInfoDictionaryKey: "NovogentKeychainGroup") as? String ?? ""
+    Bundle.main.object(forInfoDictionaryKey: "HelpoviKeychainGroup") as? String ?? ""
 
   private static func query(_ workspace: String?) -> [CFString: Any] {
     var query: [CFString: Any] = [

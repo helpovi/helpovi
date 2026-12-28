@@ -2,14 +2,14 @@ import {
   MEETING_LOBBY_MINUTES,
   MEETING_WORDS_DAYS,
   type MeetingsPage,
-} from "@novogent/api/schemas/meetings";
-import { useMeetings, useMeetingWords, useStartMeeting, useWhen } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Card, ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Select } from "@novogent/ui-native/components/select";
-import { EmptyState, Loaded, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/api/schemas/meetings";
+import { useMeetings, useMeetingWords, useStartMeeting, useWhen } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Card, ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Select } from "@helpovi/ui-native/components/select";
+import { EmptyState, Loaded, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { CalendarDays, CircleAlert, Video } from "lucide-react-native";
 import { View } from "react-native";
 

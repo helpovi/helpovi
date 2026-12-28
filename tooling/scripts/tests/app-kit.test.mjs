@@ -30,7 +30,7 @@ test("the kit carries the shared controls with their imports pointing into it", 
   assert.match(files.get("ui/lib/utils.ts") ?? "", /from "\.\/scale"/);
   assert.match(files.get("kit.css") ?? "", /@import "\.\/tokens\.css";/);
   for (const [path, text] of files)
-    assert.doesNotMatch(text, /from "@novogent\//, `${path} still imports a workspace package`);
+    assert.doesNotMatch(text, /from "@helpovi\//, `${path} still imports a workspace package`);
   assert.equal(files.has("ui/sonner.tsx"), false);
 });
 
@@ -40,7 +40,7 @@ test("an import the template does not install is refused", () => {
     /does not install/,
   );
   assert.throws(
-    () => localImports('import { t } from "@novogent/i18n";\n', "ui/field.tsx"),
+    () => localImports('import { t } from "@helpovi/i18n";\n', "ui/field.tsx"),
     /cannot carry/,
   );
 });

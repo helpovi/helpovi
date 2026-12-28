@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "डिफ़ॉल्ट बॉट",
   },
   loadError: "अभी मॉडल लोड नहीं हो पा रहे हैं। देख लें कि Hermes चल रहा है, फिर दोबारा कोशिश करें।",
-  readOnly: "मॉडल और सेवाएँ सिर्फ़ Novogent सेट अप करने वाले व्यक्ति बदल सकते हैं।",
+  readOnly: "मॉडल और सेवाएँ सिर्फ़ Helpovi सेट अप करने वाले व्यक्ति बदल सकते हैं।",
   defaultTitle: "डिफ़ॉल्ट मॉडल",
   defaultNone: "अभी कोई नहीं",
   defaultFooter:
@@ -144,7 +144,7 @@ export const accounts: Translated = {
     credentialsTitle: "कुंजियाँ और अकाउंट",
     credentialsFooter:
       "Hermes {{name}} के लिए इनका इस्तेमाल करता है। एक की लिमिट पूरी होते ही वह अपने आप अगले पर चला जाता है।",
-    credentialsNone: "इसे Novogent के बाहर सेट अप किया गया है, इसलिए बदलाव भी वहीं होते हैं।",
+    credentialsNone: "इसे Helpovi के बाहर सेट अप किया गया है, इसलिए बदलाव भी वहीं होते हैं।",
     account: "साइन इन किया हुआ अकाउंट",
     credentialState: {
       ok: "तैयार",
@@ -205,7 +205,7 @@ export const accounts: Translated = {
   disconnectTitle: "{{name}} को डिसकनेक्ट करें?",
   disconnectBody: "जब तक आप इसे फिर से कनेक्ट नहीं करते, इस कंप्यूटर के बॉट इसके मॉडल इस्तेमाल नहीं कर पाएँगे।",
   disconnectBodyCurrent:
-    "{{bot}} अभी इसी का इस्तेमाल कर रहा है। Novogent {{bot}} को आपकी कनेक्ट की हुई किसी दूसरी सेवा पर ले जाएगा।",
+    "{{bot}} अभी इसी का इस्तेमाल कर रहा है। Helpovi {{bot}} को आपकी कनेक्ट की हुई किसी दूसरी सेवा पर ले जाएगा।",
   disconnectFailed: "{{name}} को डिसकनेक्ट नहीं किया जा सका। फिर से कोशिश करें।",
   disconnected: "{{name}} को डिसकनेक्ट कर दिया गया",
   pictures: "बॉट को तस्वीरें बनाने दें",
@@ -272,7 +272,7 @@ export const accounts: Translated = {
     hide: "कुंजी छिपाएँ",
     getAt: "{{host}} से कुंजी लें",
     privacy:
-      "कुंजी उस कंप्यूटर के Hermes में जाती है जिसे आप सेट अप कर रहे हैं। Novogent इसे दोबारा कभी नहीं दिखाता।",
+      "कुंजी उस कंप्यूटर के Hermes में जाती है जिसे आप सेट अप कर रहे हैं। Helpovi इसे दोबारा कभी नहीं दिखाता।",
     connect: "कनेक्ट करें",
     checking: "कुंजी जाँची जा रही है…",
     rejected: "इस कुंजी से काम नहीं बना। इसे जाँचें और फिर से कोशिश करें।",

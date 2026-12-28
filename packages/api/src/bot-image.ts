@@ -6,7 +6,7 @@ import { isPortrait } from "./schemas/picture";
 import { profileName } from "./company/identity";
 import { createHash } from "node:crypto";
 
-import { NoSuchBot, profiles } from "@novogent/hermes";
+import { NoSuchBot, profiles } from "@helpovi/hermes";
 
 import { botIdSchema } from "./schemas/bots";
 
@@ -14,7 +14,7 @@ import { botIdSchema } from "./schemas/bots";
 export const BOT_IMAGE_ROUTE = "/bot-images/:bot";
 
 /**
- * The address of a Bot's picture: `version` is when Novogent last set it, so a new picture gets a
+ * The address of a Bot's picture: `version` is when Helpovi last set it, so a new picture gets a
  * new address and every open client loads it.
  */
 export const botImagePath = (botId: string, version: number) =>

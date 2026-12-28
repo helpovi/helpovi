@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
 import { test, type TestContext } from "node:test";
 
-import { ALL_RIGHTS, readAccess } from "@novogent/auth/bot-access";
-import { session } from "@novogent/db/schema/auth";
-import { decision } from "@novogent/db/schema/company";
-import { botBinding, hermesPeer, hermesTrustEvent } from "@novogent/db/schema/installations";
-import { sharedConversation, sharedConversationBot } from "@novogent/db/schema/shared";
+import { ALL_RIGHTS, readAccess } from "@helpovi/auth/bot-access";
+import { session } from "@helpovi/db/schema/auth";
+import { decision } from "@helpovi/db/schema/company";
+import { botBinding, hermesPeer, hermesTrustEvent } from "@helpovi/db/schema/installations";
+import { sharedConversation, sharedConversationBot } from "@helpovi/db/schema/shared";
 import { eq } from "drizzle-orm";
 
 import { enrollmentFixture } from "./enrollment.fixtures";

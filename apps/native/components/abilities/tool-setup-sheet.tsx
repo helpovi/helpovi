@@ -1,15 +1,15 @@
-import type { ToolService, ToolServiceField, ToolSetup } from "@novogent/api/schemas/abilities";
-import type { PickableService } from "@novogent/core";
-import { useToolSetup, useToolSetupForm } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Row } from "@novogent/ui-native/components/list";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Select } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+import type { ToolService, ToolServiceField, ToolSetup } from "@helpovi/api/schemas/abilities";
+import type { PickableService } from "@helpovi/core";
+import { useToolSetup, useToolSetupForm } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Row } from "@helpovi/ui-native/components/list";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ExternalLink, TriangleAlert } from "lucide-react-native";
 import { View } from "react-native";
 

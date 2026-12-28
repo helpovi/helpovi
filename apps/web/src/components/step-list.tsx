@@ -1,5 +1,5 @@
-import { Spinner } from "@novogent/ui/components/spinner";
-import { cn } from "@novogent/ui/lib/utils";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Check, Circle, CircleAlert } from "lucide-react";
 
 export type StepState = "done" | "now" | "next" | "failed";

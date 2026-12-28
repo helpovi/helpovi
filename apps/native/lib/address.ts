@@ -1,6 +1,6 @@
-import { APP_ORIGIN } from "@novogent/api/schemas/live-socket";
-import { addressProof, endProof } from "@novogent/core/address-proof";
-import { sessionTokenOf } from "@novogent/core/cookies";
+import { APP_ORIGIN } from "@helpovi/api/schemas/live-socket";
+import { addressProof, endProof } from "@helpovi/core/address-proof";
+import { sessionTokenOf } from "@helpovi/core/cookies";
 import { uuid } from "expo";
 import { fetch } from "expo/fetch";
 import { z } from "zod";

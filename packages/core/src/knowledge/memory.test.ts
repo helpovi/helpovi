@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { MemoryEntry, MemoryOverview } from "@novogent/api/schemas/memory";
+import type { MemoryEntry, MemoryOverview } from "@helpovi/api/schemas/memory";
 
 import {
   groupMemory,

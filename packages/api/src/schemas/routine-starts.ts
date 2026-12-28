@@ -3,7 +3,7 @@ import { z } from "zod";
 import { botIdSchema } from "./bots.ts";
 
 // What can start a routine besides a time and a webhook: something new at an app its Bot is
-// connected to. Novogent reads the app every few minutes without a model.
+// connected to. Helpovi reads the app every few minutes without a model.
 
 /** The most words or senders one filter lists. */
 export const START_WORDS_MAX = 10;

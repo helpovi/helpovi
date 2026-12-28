@@ -54,11 +54,11 @@ export const voice: Translated = {
   listen: "האזנה",
   listenTo: "האזנה לבוט {{name}}",
   problems: {
-    micDenied: "ל-Novogent אין גישה למיקרופון. אשרו אותה לאתר הזה בהגדרות הדפדפן ונסו שוב.",
+    micDenied: "ל-Helpovi אין גישה למיקרופון. אשרו אותה לאתר הזה בהגדרות הדפדפן ונסו שוב.",
     micMissing: "לא נמצא מיקרופון. חברו מיקרופון ונסו שוב.",
     micBusy: "אפליקציה אחרת משתמשת במיקרופון. סגרו אותה ונסו שוב.",
     micInsecure:
-      "דפדפנים נותנים גישה למיקרופון רק לדפים מאובטחים. פתחו את Novogent בכתובת https ונסו שוב.",
+      "דפדפנים נותנים גישה למיקרופון רק לדפים מאובטחים. פתחו את Helpovi בכתובת https ונסו שוב.",
     micFailed: "המיקרופון לא הופעל. נסו שוב.",
     notSetUp: "ההכתבה עדיין לא הוגדרה. אפשר להמשיך להקליד.",
     nothingHeard: "לא נשמע כלום. נסו שוב, קצת יותר קרוב למיקרופון.",
@@ -133,8 +133,8 @@ export const voice: Translated = {
     useKey: "שימוש במפתח הזה",
     useKeyAll: "שימוש לכל הבוטים",
     checking: "בודק…",
-    keyPrivacy: "Hermes שומר את המפתח הזה רק עבור {{name}}. Novogent לא יציג אותו שוב.",
-    keyPrivacyAll: "Hermes שומר את המפתח הזה לכל הבוטים בכל המחשבים. Novogent לא יציג אותו שוב.",
+    keyPrivacy: "Hermes שומר את המפתח הזה רק עבור {{name}}. Helpovi לא יציג אותו שוב.",
+    keyPrivacyAll: "Hermes שומר את המפתח הזה לכל הבוטים בכל המחשבים. Helpovi לא יציג אותו שוב.",
     keyRejected: "המפתח הזה לא עבד. בדקו אותו והדביקו שוב.",
     keyNeeded: "קודם הדביקו מפתח לקול הזה.",
     failed: "הקול לא הוחלף. נסו שוב.",
@@ -143,7 +143,7 @@ export const voice: Translated = {
     saved: "הקול נשמר עבור {{name}} · {{voice}}",
     savedAll: "הקול נשמר לכל הבוטים · {{voice}}",
     hello: "היי, אני {{name}}. ככה נשמע הקול שלי.",
-    member: "מי שהתקין את Novogent בוחר את הקול.",
+    member: "מי שהתקין את Helpovi בוחר את הקול.",
     loadError: "אי אפשר לקרוא את הגדרות הקול. ודאו ש-Hermes פועל ונסו שוב.",
   },
 };

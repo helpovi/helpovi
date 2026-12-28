@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "Inloggad som {{name}}",
     workspaces: "Dina arbetsytor",
     remove: "Ta bort från telefonen",
-    connected: "{{host}} är Novogent.",
+    connected: "{{host}} är Helpovi.",
     offline: "{{host}} svarade inte. Kontrollera uppkopplingen eller att servern är på.",
     serverTooOld: {
       title: "Arbetsytan behöver uppdateras",
-      body: "{{host}} kör ett äldre Novogent än den här appen fungerar med. Ägaren kan uppdatera det på webben, under Inställningar, Server.",
+      body: "{{host}} kör ett äldre Helpovi än den här appen fungerar med. Ägaren kan uppdatera det på webben, under Inställningar, Server.",
     },
     appTooOld: {
       title: "Appen behöver uppdateras",
       reopen:
-        "{{host}} kör ett nyare Novogent och har uppdateringen. Stäng appen och öppna den igen.",
+        "{{host}} kör ett nyare Helpovi och har uppdateringen. Stäng appen och öppna den igen.",
       install:
-        "{{host}} kör ett nyare Novogent än den här appen fungerar med. Installera den senaste appen och öppna den igen.",
+        "{{host}} kör ett nyare Helpovi än den här appen fungerar med. Installera den senaste appen och öppna den igen.",
     },
   },
   signIn: {
@@ -32,7 +32,7 @@ export const phone: Translated = {
     scan: "Skanna en kod",
     where:
       "Öppna Inställningar, Inloggning och säkerhet på en dator där du är inloggad och visa en kod.",
-    body: "Fortsätt bara om du just skannade en kod från ditt eget Novogent.",
+    body: "Fortsätt bara om du just skannade en kod från ditt eget Helpovi.",
     noCamera:
       "Appen får inte använda kameran. Tillåt det i telefonens inställningar eller ange adressen.",
     unreachable: "{{host}} svarade inte. Kontrollera att telefonen är uppkopplad och kan nå den.",
@@ -47,9 +47,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Appen ber om ansikte, fingeravtryck eller skärmlås när du kommer tillbaka. Appväxlaren döljer innehållet och skärmbilder av appen är avstängda.",
     noPasscode: "Ställ först in ett skärmlås i telefonens inställningar.",
-    locked: "Novogent är låst",
+    locked: "Helpovi är låst",
     unlock: "Lås upp",
-    ask: "Lås upp Novogent",
+    ask: "Lås upp Helpovi",
   },
   files: {
     from: "Varifrån?",
@@ -72,11 +72,11 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Telefonen blockerar notiserna från Novogent. Tillåt dem i telefonens inställningar och slå sedan på det här.",
+      "Telefonen blockerar notiserna från Helpovi. Tillåt dem i telefonens inställningar och slå sedan på det här.",
     noPush: "Telefonen kunde inte registrera sig för notiser hos Google Play. Försök igen senare.",
-    general: "Du har nyheter. Öppna Novogent för att se dem.",
+    general: "Du har nyheter. Öppna Helpovi för att se dem.",
     sending: "Skickar ditt svar",
-    failed: "Ditt svar togs inte emot. Öppna Novogent för att svara.",
+    failed: "Ditt svar togs inte emot. Öppna Helpovi för att svara.",
     gone: "Det notisen gällde finns inte här längre.",
     channel: {
       requests: "Förfrågningar och beslut",
@@ -89,7 +89,7 @@ export const phone: Translated = {
   progress: {
     channel: "Botar som jobbar",
     stopping: "Stoppar",
-    failed: "Gick inte att stoppa. Öppna Novogent",
+    failed: "Gick inte att stoppa. Öppna Helpovi",
   },
   board: {
     choose: "Välj",
@@ -131,9 +131,9 @@ export const phone: Translated = {
     sendLink: "Skicka länken",
     openPhoneSettings: "Öppna telefonens inställningar",
     notifyAlways:
-      "Novogent säger till när en Bot blir klar, behöver dig eller har nyheter från en rutin, även när appen är stängd.",
+      "Helpovi säger till när en Bot blir klar, behöver dig eller har nyheter från en rutin, även när appen är stängd.",
     notifyWhileOpen:
-      "Novogent säger till när en Bot blir klar, behöver dig eller har nyheter från en rutin, så länge appen är öppen. När den är stängd kommer inget hit.",
+      "Helpovi säger till när en Bot blir klar, behöver dig eller har nyheter från en rutin, så länge appen är öppen. När den är stängd kommer inget hit.",
     notifyUnsupported:
       "Telefonen saknar Google Play-tjänster som förmedlar notiser, så inga kommer hit.",
     menuHint: "Flytta en sida eller grupp med dess alternativknapp. Dolda sidor finns under Mer.",
@@ -173,8 +173,8 @@ export const phone: Translated = {
     leavingPhone: "Telefonen tappar arbetsytan på {{address}}. Öppna den sedan här på {{next}}.",
     leavingPhoneThere:
       "Telefonen tappar arbetsytan. Sedan öppnas den bara på serverns egen dator, på http://localhost:{{port}}.",
-    elsewhere: "Novogent flyttar till en ny adress. Öppna det där om en stund.",
-    onlyThere: "Novogent öppnas nu bara på serverns egen dator. Använd den här adressen där.",
+    elsewhere: "Helpovi flyttar till en ny adress. Öppna det där om en stund.",
+    onlyThere: "Helpovi öppnas nu bara på serverns egen dator. Använd den här adressen där.",
     notThereYet:
       "Inget svarar än på den nya adressen från den här telefonen. Försök igen om en stund.",
   },

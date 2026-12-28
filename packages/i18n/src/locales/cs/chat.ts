@@ -486,7 +486,7 @@ export const chat: Translated = {
   picture: "Obrázek od Bota {{name}}",
   pictureFailed: "Tento obrázek nejde zobrazit",
   pictureElsewhere:
-    "Soubor {{name}} je na počítači, na kterém běží Novogent, a tady ho nejde zobrazit. Uvidíte ho v aplikaci Novogent na tom počítači.",
+    "Soubor {{name}} je na počítači, na kterém běží Helpovi, a tady ho nejde zobrazit. Uvidíte ho v aplikaci Helpovi na tom počítači.",
   pictureGone: "Soubor {{name}} už na tomto počítači není.",
   replyFile: {
     download: "Stáhnout",
@@ -981,7 +981,7 @@ export const chat: Translated = {
       paused: "Pracovní prostor byl pozastavený.",
       budget: "Bot měl vyčerpaný rozpočet.",
       unreachable: "S Botem se nepodařilo spojit.",
-      missed: "Novogent byl v tu dobu vypnutý a ještě den potom.",
+      missed: "Helpovi byl v tu dobu vypnutý a ještě den potom.",
       refused: "Chat zprávu nepřijal.",
       unknown:
         "Připojení se během odesílání přerušilo. Než ji pošlete znovu, podívejte se do chatu.",

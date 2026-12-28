@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Configure computadores para seus Bots",
     body: "Cada Bot ganha uma pequena área de trabalho própria no servidor, com cerca de 200 MB, instalada uma única vez. Depois, você pode assistir ao trabalho e assumir o controle quando precisarem de você.",
     member:
-      "{{name}} ainda não tem computador. Quem instalou o Novogent pode adicionar por esta página.",
+      "{{name}} ainda não tem computador. Quem instalou o Helpovi pode adicionar por esta página.",
     whatTitle: "O que será instalado",
     what: "Uma tela virtual e uma área de trabalho leve (TigerVNC e Xfce), pelo gerenciador de pacotes do próprio servidor. Nada é executado até o computador de um Bot ser ligado.",
     start: "Configurar",
@@ -186,7 +186,7 @@ export const computer: Translated = {
     needs: {
       docker: "Precisa do Docker ou do Podman instalado e em execução no servidor.",
       dockerUnreachable:
-        "De onde está em execução, o Novogent não consegue acessar o Docker, por exemplo dentro de um contêiner sem Docker próprio.",
+        "De onde está em execução, o Helpovi não consegue acessar o Docker, por exemplo dentro de um contêiner sem Docker próprio.",
       ssh: "Precisa do endereço do outro computador e do usuário para entrar.",
       modal: "Precisa de uma chave da conta Modal no servidor.",
       daytona: "Precisa de uma chave da conta Daytona no servidor.",

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { createTestDatabase } from "@novogent/db/testing";
+import { user } from "@helpovi/db/schema/auth";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import { keepSpeechWords, speechWordsOf } from "./speech-words";
 
@@ -14,12 +14,12 @@ test("a person's words are their own, and a word named twice stays once as last 
     await db.insert(user).values({ id, name: id, email: `${id}@example.com` });
   await keepSpeechWords(db, "u1", [
     { word: "Bora", heardAs: null },
-    { word: "Novogent", heardAs: "nova gent" },
+    { word: "Helpovi", heardAs: "nova gent" },
     { word: "Bora", heardAs: "bura" },
   ]);
   assert.deepEqual(await speechWordsOf(db, "u1"), [
     { word: "Bora", heardAs: "bura" },
-    { word: "Novogent", heardAs: "nova gent" },
+    { word: "Helpovi", heardAs: "nova gent" },
   ]);
   assert.deepEqual(await speechWordsOf(db, "u2"), []);
   await keepSpeechWords(db, "u1", []);

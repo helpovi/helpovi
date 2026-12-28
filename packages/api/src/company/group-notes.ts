@@ -1,10 +1,10 @@
 import { createHash, randomUUID } from "node:crypto";
 
-import { type Actor, entryMoment, recordChange } from "@novogent/db/audit";
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { auditEntry } from "@novogent/db/schema/company";
-import { groups, type HermesHub } from "@novogent/hermes";
+import { type Actor, entryMoment, recordChange } from "@helpovi/db/audit";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { groups, type HermesHub } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
@@ -13,7 +13,7 @@ import type { GroupNotes } from "../schemas/groups";
 import { inRoom } from "./rooms";
 
 // A group's notes live in Hermes (`groups.context`), which hands them to every member at each turn.
-// Novogent keeps only who changed them and which entry of the room's log did, so an earlier text is
+// Helpovi keeps only who changed them and which entry of the room's log did, so an earlier text is
 // read back from that log and goes with the group.
 
 export const GROUP_NOTES = "groupNotes";

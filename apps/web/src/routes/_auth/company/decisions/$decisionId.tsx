@@ -1,5 +1,5 @@
-import { useBrowse, useDecision } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useBrowse, useDecision } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { DecisionDetail, DecisionLoaded, useDecisionWords } from "@/components/company/decisions";

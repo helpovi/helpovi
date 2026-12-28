@@ -18,8 +18,8 @@ import { run, which } from "../run";
 import type { Ui } from "../ui";
 
 // Cloudflare Tunnel: the connector dials out to Cloudflare, so the machine opens no port and gets a
-// fixed HTTPS address on the company's domain (plan 6.4). Novogent drives Cloudflare's own
-// `cloudflared`; the person signs in to Cloudflare in the browser and Novogent never sees a password.
+// fixed HTTPS address on the company's domain (plan 6.4). Helpovi drives Cloudflare's own
+// `cloudflared`; the person signs in to Cloudflare in the browser and Helpovi never sees a password.
 
 const RELEASES = "https://github.com/cloudflare/cloudflared/releases/latest/download";
 

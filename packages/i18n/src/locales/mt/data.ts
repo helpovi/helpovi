@@ -29,7 +29,7 @@ export const data: Translated = {
     place: "Fejn qiegħda",
     file: "{{file}} f’Fajls",
     app: "Rekords tal-app {{app}}",
-    outside: "Barra minn Novogent",
+    outside: "Barra minn Helpovi",
     source: "Minn fejn ġejja",
     freshAt: "L-aħħar darba korretta",
     keeper: "Miżmuma minn",

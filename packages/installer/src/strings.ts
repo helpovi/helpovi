@@ -1,10 +1,4 @@
-import {
-  languages,
-  loadFixedT,
-  pickLanguage,
-  type en,
-  type Language,
-} from "@novogent/i18n/catalog";
+import { languages, loadFixedT, pickLanguage, type en, type Language } from "@helpovi/i18n/catalog";
 
 /** Dotted paths to the leaves of a catalog group. */
 type Leaves<T, P extends string = ""> = {
@@ -19,7 +13,7 @@ type Plural<K extends string> = K extends `${infer Base}_${"one" | "other" | "ap
 export type InstallerKey = Plural<Leaves<(typeof en)["installer"]>>;
 
 /**
- * Who reads the installer's words: `terminal` for the `novogent` command, `app` for the desktop
+ * Who reads the installer's words: `terminal` for the `helpovi` command, `app` for the desktop
  * app, where a person has no terminal, so a string that names a command has an `_app` variant
  * that names the app's own menu item instead (i18next's context, falling back to the shared one).
  */
@@ -32,12 +26,12 @@ export function isLanguage(value: unknown): value is Language {
 }
 
 /**
- * The language a run speaks: `--lang`, else `NOVOGENT_LANG`, else the terminal's locale
+ * The language a run speaks: `--lang`, else `HELPOVI_LANG`, else the terminal's locale
  * (`LC_ALL`, `LC_MESSAGES`, `LANG`), else English.
  */
 export function chooseLanguage(flag: string | undefined, env = process.env): Language {
   if (isLanguage(flag)) return flag;
-  if (isLanguage(env.NOVOGENT_LANG)) return env.NOVOGENT_LANG;
+  if (isLanguage(env.HELPOVI_LANG)) return env.HELPOVI_LANG;
   const locales = [env.LC_ALL, env.LC_MESSAGES, env.LANG]
     .filter((value): value is string => Boolean(value) && value !== "C" && value !== "POSIX")
     .map((value) => value.split(".")[0]?.replace("_", "-") ?? "");

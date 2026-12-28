@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { decision } from "@novogent/db/schema/company";
-import { sendTrustLeft } from "@novogent/db/schema/sends";
+import type { Database } from "@helpovi/db";
+import { decision } from "@helpovi/db/schema/company";
+import { sendTrustLeft } from "@helpovi/db/schema/sends";
 import { and, eq, gt, gte, inArray, or, sql } from "drizzle-orm";
 import { z } from "zod";
 

@@ -1,5 +1,5 @@
-import type { Section } from "@novogent/api/schemas/roster";
-import { useSectionChanges } from "@novogent/core/queries";
+import type { Section } from "@helpovi/api/schemas/roster";
+import { useSectionChanges } from "@helpovi/core/queries";
 import { useMemo } from "react";
 
 import { keepFocusAfterMenu, useShell } from "@/components/shell/shell-context";

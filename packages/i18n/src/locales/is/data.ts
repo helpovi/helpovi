@@ -24,7 +24,7 @@ export const data: Translated = {
     place: "Hvar þetta er",
     file: "{{file}} í skrám",
     app: "Færslur forritsins „{{app}}“",
-    outside: "Utan Novogent",
+    outside: "Utan Helpovi",
     source: "Hvaðan það kemur",
     freshAt: "Síðast rétt",
     keeper: "Í umsjón",

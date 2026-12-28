@@ -6,8 +6,8 @@ import {
   type ContextMenuRootProps,
   type ContextMenuTriggerProps,
 } from "@base-ui/react/context-menu";
-import { usePopupLayer } from "@novogent/ui/hooks/use-popup-layer";
-import { cn } from "@novogent/ui/lib/utils";
+import { usePopupLayer } from "@helpovi/ui/hooks/use-popup-layer";
+import { cn } from "@helpovi/ui/lib/utils";
 
 import { menuPopupClass } from "./dropdown-menu";
 

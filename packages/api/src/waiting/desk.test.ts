@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { botAction } from "@novogent/db/schema/actions";
-import { user } from "@novogent/db/schema/auth";
-import { carryOn } from "@novogent/db/schema/carry-on";
-import { auditEntry } from "@novogent/db/schema/company";
-import { hostedAccount } from "@novogent/db/schema/waiting";
-import { createTestDatabase } from "@novogent/db/testing";
-import type { cardFailures, routines as hermesRoutines } from "@novogent/hermes";
+import { botAction } from "@helpovi/db/schema/actions";
+import { user } from "@helpovi/db/schema/auth";
+import { carryOn } from "@helpovi/db/schema/carry-on";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { hostedAccount } from "@helpovi/db/schema/waiting";
+import { createTestDatabase } from "@helpovi/db/testing";
+import type { cardFailures, routines as hermesRoutines } from "@helpovi/hermes";
 
 import { BindingError } from "../company/bindings";
 import type { RepairCheck } from "../schemas/repairs";
@@ -854,10 +854,10 @@ test("only a call whose name says so counts as reading", () => {
   const reads = (tool: string, summary = "") => onlyReads({ tool, summary });
   assert.ok(reads("web_search"));
   assert.ok(reads("mcp__gmail__listMessages"));
-  assert.ok(reads("run_novogent_action", "action: goals.list; input: {}"));
+  assert.ok(reads("run_helpovi_action", "action: goals.list; input: {}"));
   assert.equal(reads("mcp__crm__get_or_create_contact"), false);
   assert.equal(reads("mcp__sheets__find_replace"), false);
-  assert.equal(reads("run_novogent_action", "action: goals.measure; input: {}"), false);
+  assert.equal(reads("run_helpovi_action", "action: goals.measure; input: {}"), false);
   assert.equal(reads("terminal"), false);
 });
 

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
 import { test, type TestContext } from "node:test";
 
-import { groups } from "@novogent/hermes";
+import { groups } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 
 import { roomMemberId } from "../live/group-live";

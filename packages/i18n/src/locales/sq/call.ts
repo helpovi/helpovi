@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} nuk do të të thërrasë më duke thënë se e kërkove ti. Mund ta lejosh përsëri te Cilësimet.",
     over: "Kjo thirrje ka mbaruar tashmë.",
-    failed: "Kjo nuk arriti te Novogent. Provo përsëri.",
+    failed: "Kjo nuk arriti te Helpovi. Provo përsëri.",
   },
   why: {
     question: "Më duhet përgjigjja jote për të vazhduar.",

@@ -1,20 +1,20 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { HermesProfile } from "@novogent/hermes";
+import type { HermesProfile } from "@helpovi/hermes";
 
 import { connected, startersOf } from "./starters";
 
-const bot = (novogent: Record<string, unknown>, main = false) => ({
+const bot = (helpovi: Record<string, unknown>, main = false) => ({
   botId: "bot-1",
   main,
   profile: {
     name: "fin",
     is_default: main,
-    model: "novogent-fake-1",
+    model: "helpovi-fake-1",
     description: "",
     display_name: "",
-    ui_meta: { novogent },
+    ui_meta: { helpovi },
   } satisfies HermesProfile,
 });
 

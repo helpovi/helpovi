@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import type { MarkPlace } from "@novogent/api/schemas/file-marks";
+import type { MarkPlace } from "@helpovi/api/schemas/file-marks";
 
 import {
   NOT_POINTING,
@@ -34,7 +34,7 @@ export function usePointing(): Pointing {
   const post = useRef<((command: PointCommand) => void) | null>(null);
   const wanted = useRef<{ selector: string; until: number } | null>(null);
   const tell = useCallback((command: "on" | "off" | PointMove) => {
-    post.current?.({ type: "novogent:point", do: command });
+    post.current?.({ type: "helpovi:point", do: command });
   }, []);
   const { mode } = state;
   const modeRef = useRef(mode);
@@ -58,18 +58,18 @@ export function usePointing(): Pointing {
   }, [tell]);
   const show = useCallback((selector: string) => {
     wanted.current = { selector, until: Date.now() + SHOW_MS };
-    post.current?.({ type: "novogent:point", do: "show", selector });
+    post.current?.({ type: "helpovi:point", do: "show", selector });
   }, []);
   const hear = useCallback((report: PointReport) => setState((now) => pointed(now, report)), []);
   const connect = useCallback((next: (command: PointCommand) => void) => {
     post.current = next;
     // The person may have pressed while the page was still loading, when nothing could reach it.
-    if (modeRef.current === "asking") next({ type: "novogent:point", do: "on" });
+    if (modeRef.current === "asking") next({ type: "helpovi:point", do: "on" });
     else {
       setState(NOT_POINTING);
       // The page of a comment may load only once the person asked for its place.
       if (wanted.current && wanted.current.until > Date.now())
-        next({ type: "novogent:point", do: "show", selector: wanted.current.selector });
+        next({ type: "helpovi:point", do: "show", selector: wanted.current.selector });
     }
     return () => {
       if (post.current === next) post.current = null;

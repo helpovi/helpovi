@@ -1,6 +1,6 @@
-import type { OrgMember } from "@novogent/api/schemas/organization";
-import { useBoardLive, useBotStanding, useGoalWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
+import { useBoardLive, useBotStanding, useGoalWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { Link } from "@tanstack/react-router";
 import { ListTodo, Target, Users, type LucideIcon } from "lucide-react";
 import { useId, useMemo, useState, type ReactNode } from "react";

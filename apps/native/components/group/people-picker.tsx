@@ -1,9 +1,9 @@
-import type { Participant } from "@novogent/api/schemas/participant";
-import { personId } from "@novogent/api/schemas/person";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Participant } from "@helpovi/api/schemas/participant";
+import { personId } from "@helpovi/api/schemas/person";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { usePeoplePictures } from "@/components/chat/speaker";

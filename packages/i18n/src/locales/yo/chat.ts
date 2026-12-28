@@ -453,7 +453,7 @@ export const chat: Translated = {
   picture: "Àwòrán láti ọ̀dọ̀ {{name}}",
   pictureFailed: "Àwòrán yìí kò ṣeé fi hàn",
   pictureElsewhere:
-    "Orí kọ̀ǹpútà tí Novogent ti ń ṣiṣẹ́ ni {{name}} wà, nítorí náà kò lè hàn níbí. Ó ń hàn nínú áàpù Novogent lórí kọ̀ǹpútà yẹn.",
+    "Orí kọ̀ǹpútà tí Helpovi ti ń ṣiṣẹ́ ni {{name}} wà, nítorí náà kò lè hàn níbí. Ó ń hàn nínú áàpù Helpovi lórí kọ̀ǹpútà yẹn.",
   pictureGone: "{{name}} kò sí lórí kọ̀ǹpútà yìí mọ́.",
   replyFile: {
     download: "Gbà á sílẹ̀",
@@ -903,7 +903,7 @@ export const chat: Translated = {
       paused: "Ibi iṣẹ́ náà dúró ná nígbà náà.",
       budget: "Bot náà ti ná ìṣúná rẹ̀ tán.",
       unreachable: "Bot náà kò ṣeé kàn sí.",
-      missed: "Novogent wà ní pípa nígbà náà àti fún ọjọ́ kan lẹ́yìn rẹ̀.",
+      missed: "Helpovi wà ní pípa nígbà náà àti fún ọjọ́ kan lẹ́yìn rẹ̀.",
       refused: "Ìtàkùrọ̀sọ náà kò gba àtẹ̀jíṣẹ́ náà.",
       unknown: "Ìsopọ̀ já nígbà tó ń lọ. Wo inú ìtàkùrọ̀sọ náà kí o tó tún un fi ránṣẹ́.",
       old: "Bot náà tún ti ń ṣiṣẹ́, àmọ́ àtẹ̀jíṣẹ́ náà ti lé ní ọjọ́ kan.",

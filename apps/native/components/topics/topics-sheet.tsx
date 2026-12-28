@@ -1,12 +1,12 @@
-import type { Topic } from "@novogent/api/schemas/topics";
-import { topicsWaiting } from "@novogent/core";
-import { useApi, useTopicFilter, useTopicName, useTopics } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Topic } from "@helpovi/api/schemas/topics";
+import { topicsWaiting } from "@helpovi/core";
+import { useApi, useTopicFilter, useTopicName, useTopics } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   Archive,
   ArchiveRestore,

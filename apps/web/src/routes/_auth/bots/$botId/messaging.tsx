@@ -1,6 +1,6 @@
-import { platformIdSchema, type ChannelId } from "@novogent/api/schemas/messaging";
-import { useBotMessaging } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { platformIdSchema, type ChannelId } from "@helpovi/api/schemas/messaging";
+import { useBotMessaging } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { useId } from "react";
 

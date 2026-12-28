@@ -1,7 +1,7 @@
-import type { BotTalk } from "@novogent/api/schemas/between-bots";
-import { useBetweenBots, useWhen } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { BotTalk } from "@helpovi/api/schemas/between-bots";
+import { useBetweenBots, useWhen } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 

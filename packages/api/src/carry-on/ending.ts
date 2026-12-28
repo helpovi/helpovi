@@ -1,4 +1,4 @@
-import type { CarryStep } from "@novogent/db/schema/carry-on";
+import type { CarryStep } from "@helpovi/db/schema/carry-on";
 
 import type { HistoryItem } from "../schemas/chat";
 import { mayReachOutside } from "./reach";

@@ -18,7 +18,7 @@ export const testRelease = (
   fields: Partial<ReleaseManifest> = {},
 ): ReleaseManifest => ({
   schema: 1,
-  product: "novogent",
+  product: "helpovi",
   version,
   builtAt: "2026-12-10T00:00:00.000Z",
   commit: "a".repeat(40),

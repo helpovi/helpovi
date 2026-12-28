@@ -1,5 +1,5 @@
-import type { Ask, AskAnswer, AskQuestion } from "@novogent/api/schemas/chat";
-import { useTranslation } from "@novogent/i18n";
+import type { Ask, AskAnswer, AskQuestion } from "@helpovi/api/schemas/chat";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";

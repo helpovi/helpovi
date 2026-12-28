@@ -1,6 +1,6 @@
 # The app takes newer code from the workspace's server without a new build, and only code its
 # publisher signed. Each refusal goes the same way as the update that follows it and works.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - runScript:
     file: offer.js

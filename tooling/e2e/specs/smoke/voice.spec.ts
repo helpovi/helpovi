@@ -295,7 +295,7 @@ test("the person teaches a name that is misheard, and the account keeps it", asy
   const row = page.locator("#speech-words");
   await row.click();
   const words = page.locator("[data-speech-word]");
-  await words.first().getByRole("textbox").first().fill("Novogent");
+  await words.first().getByRole("textbox").first().fill("Helpovi");
   await words.first().getByRole("textbox").last().fill("nova gent");
   await page.locator('[data-action="add-speech-word"]').click();
   await expect(words.nth(1).getByRole("textbox").first()).toBeFocused();

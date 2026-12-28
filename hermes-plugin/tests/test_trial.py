@@ -19,7 +19,7 @@ def run(name: str | None):
 
 class TrialTest(unittest.TestCase):
     def blocked(self, tool: str, args: dict | None = None) -> str | None:
-        with run("[novogent:trial:r1] Mail"), mock.patch(MCP, return_value=False):
+        with run("[helpovi:trial:r1] Mail"), mock.patch(MCP, return_value=False):
             answer = trial.gate(tool_name=tool, args=args or {})
         return answer["message"] if answer else None
 
@@ -30,7 +30,7 @@ class TrialTest(unittest.TestCase):
             ("connectors__gmail__GMAIL_FETCH_EMAILS", {}),
             ("mcp__shop__get_order", {}),
             ("cronjob_manage", {"action": "list"}),
-            ("run_novogent_action", {"action": "goals.state"}),
+            ("run_helpovi_action", {"action": "goals.state"}),
         ]:
             with self.subTest(tool):
                 self.assertIsNone(self.blocked(tool, args))
@@ -45,7 +45,7 @@ class TrialTest(unittest.TestCase):
             ("mcp__shop__get_or_create_order", {}),
             ("connectors__googlesheets__GOOGLESHEETS_FIND_REPLACE", {}),
             ("mcp__shop__sync", {}),
-            ("run_novogent_action", {"action": "goals.save"}),
+            ("run_helpovi_action", {"action": "goals.save"}),
             ("report_metric", {}),
             ("a_tool_nobody_placed", {}),
         ]:
@@ -58,7 +58,7 @@ class TrialTest(unittest.TestCase):
                 self.assertTrue(self.blocked(tool).startswith(trial.UNTRIED))
 
     def test_a_connection_that_says_it_only_reads_is_believed(self):
-        with run("[novogent:trial:r1] Mail"), mock.patch(MCP, return_value=True):
+        with run("[helpovi:trial:r1] Mail"), mock.patch(MCP, return_value=True):
             self.assertIsNone(trial.gate(tool_name="mcp__shop__overview", args={}))
 
     def test_a_real_run_and_a_chat_are_left_alone(self):
@@ -72,7 +72,7 @@ class TrialTest(unittest.TestCase):
         sends, work, messages, company = (module(n) for n in ("sends", "work", "messages", "company"))
         asked = mock.Mock(return_value={"ok": True, "result": {"allowed": True}})
         with (
-            run("[novogent:trial:r1] Mail"),
+            run("[helpovi:trial:r1] Mail"),
             mock.patch.object(company, "call_server", asked),
             mock.patch.object(company, "_profile", return_value="ada"),
             mock.patch.object(company, "is_open", return_value=True),

@@ -1,14 +1,14 @@
-import type { Session } from "@novogent/auth";
+import type { Session } from "@helpovi/auth";
 import {
   ALL_RIGHTS,
   BOT_RIGHTS,
   NO_RIGHTS,
   writeAccessIn,
   type BotRight,
-} from "@novogent/auth/bot-access";
-import { BOT_CHAT, keepConversation } from "@novogent/auth/conversations";
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
+} from "@helpovi/auth/bot-access";
+import { BOT_CHAT, keepConversation } from "@helpovi/auth/conversations";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
 import type { AnyRouter } from "@orpc/server";
 
 import type { Person } from "../context";

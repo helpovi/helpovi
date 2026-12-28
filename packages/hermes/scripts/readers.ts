@@ -74,7 +74,7 @@ async function limitsFor(owner: string): Promise<unknown> {
     .parse(written).config.platforms.telegram.extra;
 }
 
-/** What Novogent and the installed Hermes read differently, in a line each; none when they agree. */
+/** What Helpovi and the installed Hermes read differently, in a line each; none when they agree. */
 export async function readerProblems(install: Install): Promise<string[]> {
   const problems: string[] = [];
   const sent = TEXTS.flatMap((text) => [settled(text), unsignedWords(text), quotedWords(text)]);

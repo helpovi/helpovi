@@ -2,7 +2,7 @@
 messages and the passages that hold some words.
 
 Hermes's own list says neither who wrote last nor which number stands behind a WhatsApp address. The
-Novogent server asks here and decides who may read which conversation; nothing here does.
+Helpovi server asks here and decides who may read which conversation; nothing here does.
 """
 
 import asyncio
@@ -97,7 +97,7 @@ def _recent(store, session) -> list[dict]:
 
 def _outside(store, session: str, own: list[str]):
     """The conversation as it goes on now, if one app brought all of it, else None: one begun in
-    Novogent and gone on with in an app holds a person's own words, and so does a copy of it that
+    Helpovi and gone on with in an app holds a person's own words, and so does a copy of it that
     the app's /branch made, which Hermes records as begun in the app."""
     # A conversation Hermes summarized goes on under a new id, and a list names it by its first row.
     found = record = store.sessions.get(store.lineage.tip(session))

@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Konfiguro kompjuterë për Botët",
     body: "Çdo Bot merr në server një desktop të vogël të vetin, rreth 200 MB, që instalohet një herë. Pastaj mund t’i shohësh duke punuar dhe të marrësh kontrollin kur kanë nevojë për ty.",
     member:
-      "{{name}} nuk ka ende kompjuter. Mund ta shtojë nga kjo faqe personi që instaloi Novogent.",
+      "{{name}} nuk ka ende kompjuter. Mund ta shtojë nga kjo faqe personi që instaloi Helpovi.",
     whatTitle: "Çfarë instalohet",
     what: "Një ekran virtual dhe një desktop i lehtë (TigerVNC dhe Xfce) nga menaxheri i paketave i vetë serverit. Asgjë nuk punon derisa të ndizet kompjuteri i një Boti.",
     start: "Konfiguro",
@@ -185,7 +185,7 @@ export const computer: Translated = {
     needs: {
       docker: "Duhet Docker ose Podman, i instaluar dhe në punë në server.",
       dockerUnreachable:
-        "Docker nuk arrihet nga vendi ku punon Novogent këtu, për shembull brenda një kontejneri pa Docker të vetin.",
+        "Docker nuk arrihet nga vendi ku punon Helpovi këtu, për shembull brenda një kontejneri pa Docker të vetin.",
       ssh: "Duhen adresa e kompjuterit tjetër dhe llogaria me të cilën të hyjë.",
       modal: "Duhet një çelës llogarie Modal në server.",
       daytona: "Duhet një çelës llogarie Daytona në server.",

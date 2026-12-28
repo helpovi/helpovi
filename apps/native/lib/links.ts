@@ -1,15 +1,15 @@
-import { isAllowedOrigin } from "@novogent/core/server-address";
+import { isAllowedOrigin } from "@helpovi/core/server-address";
 
 import type { Path } from "./go";
 import { invitationIn, keepInvitation } from "./invitation";
 import { chooseWorkspace, workspaceAt } from "./workspaces";
 
 const MAX_LINK = 2048;
-const PROBE = "https://novogent.invalid";
+const PROBE = "https://helpovi.invalid";
 /** What only a browser shows: it approves another device's sign-in or ends a connection's. */
 const NOT_BY_LINK = new Set(["api", "connection-return", "device", "link", "rpc"]);
 
-/** The app's page a link names, or null for an address that is no page of Novogent. */
+/** The app's page a link names, or null for an address that is no page of Helpovi. */
 export function linkedPage(path: string): Path | null {
   if (!path.startsWith("/") || path.startsWith("//") || /[\\\p{Cc}]/u.test(path)) return null;
   if (!URL.canParse(path, PROBE)) return null;
@@ -29,13 +29,13 @@ function readLink(link: string): { server: string | null; page: Path | null } | 
     return isAllowedOrigin(url.origin)
       ? { server: url.origin, page: linkedPage(`${url.pathname}${url.search}`) }
       : null;
-  if (url.protocol !== "novogent:") return null;
+  if (url.protocol !== "helpovi:") return null;
   const servers = url.searchParams.getAll("server");
   const [server = null] = servers;
   if (servers.length > 1 || (server !== null && !isAllowedOrigin(server))) return null;
   url.searchParams.delete("server");
   const search = url.searchParams.toString();
-  // `novogent://bots/<id>` has the host "bots", and `novogent:///bots/<id>` has none.
+  // `helpovi://bots/<id>` has the host "bots", and `helpovi:///bots/<id>` has none.
   const path = `/${url.host}${url.pathname}`.replace(/^\/\//, "/");
   return {
     server,
@@ -50,7 +50,7 @@ function readLink(link: string): { server: string | null; page: Path | null } | 
  */
 export function pathOfLink(link: string, starting: boolean): string {
   // Pairing asks for a press on a page of its own, and the phone's development build opens itself.
-  if (link.startsWith("/") || /^novogent:\/\/(pair\?|expo-development-client)/.test(link))
+  if (link.startsWith("/") || /^helpovi:\/\/(pair\?|expo-development-client)/.test(link))
     return link;
   const read = readLink(link);
   if (!read) return "/";

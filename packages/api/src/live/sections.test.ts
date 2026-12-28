@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { sectionPlacement, sectionList, type HermesHub } from "@novogent/hermes";
+import { sectionPlacement, sectionList, type HermesHub } from "@helpovi/hermes";
 import { createRouterClient } from "@orpc/server";
 
 import { enrollmentFixture } from "../company/enrollment.fixtures";
@@ -32,7 +32,7 @@ function gateway(hub: HermesHub, marker: string) {
   Object.defineProperty(hub, "api", {
     value: {
       request: async (method: string, path: string, input: { profile: string }) => {
-        if (path === "/api/plugins/novogent/search/passages")
+        if (path === "/api/plugins/helpovi/search/passages")
           return {
             passages: [
               {

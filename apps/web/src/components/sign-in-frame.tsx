@@ -1,13 +1,13 @@
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ChevronLeft } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 
-import { NovogentMark } from "@/components/novogent-mark";
+import { HelpoviMark } from "@/components/helpovi-mark";
 
 /**
- * The frame of every page before the app: Novogent's mark over a centred title and line, then the
+ * The frame of every page before the app: Helpovi's mark over a centred title and line, then the
  * page's white card. `onBack` puts Back at the top, and `foot` stands under the card on the ground.
  */
 export function SignInFrame({
@@ -58,7 +58,7 @@ export function SignInFrame({
           className="flex flex-col items-center text-center"
         >
           <span className="grid size-16 place-items-center rounded-2xl bg-elevated shadow-card">
-            <NovogentMark className="size-10 text-ink" />
+            <HelpoviMark className="size-10 text-ink" />
           </span>
           <h1
             ref={heading}

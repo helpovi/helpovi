@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Til að stofna reikning þarf boð. Biddu þann sem setti Novogent upp um tengil.",
+  signUpClosed: "Til að stofna reikning þarf boð. Biddu þann sem setti Helpovi upp um tengil.",
   invitationInvalid:
     "Þessi boðstengill virkar ekki. Athugaðu hvort þú afritaðir hann allan eða biddu um nýjan.",
   invitationExpired: "Þetta boð er útrunnið. Biddu um nýjan tengil.",
@@ -20,7 +20,7 @@ export const errors: Translated = {
     "Þessi reikningur er þegar með lykilorð. Endurhladdu síðuna til að breyta því.",
   passkeyCancelled: "Glugganum fyrir aðgangslykilinn var lokað. Reyndu aftur þegar þér hentar.",
   passkeyWrongAddress:
-    "Aðgangslyklar virka á aðalveffangi vinnusvæðisins. Opnaðu Novogent þar eða notaðu lykilorðið.",
+    "Aðgangslyklar virka á aðalveffangi vinnusvæðisins. Opnaðu Helpovi þar eða notaðu lykilorðið.",
   passkeyExists: "Þetta tæki er þegar með aðgangslykil að reikningnum.",
   passkeyNotRecognized:
     "Þessi aðgangslykill er ekki lengur skráður hér. Skráðu þig inn með lykilorði og bættu svo við nýjum.",
@@ -36,7 +36,7 @@ export const errors: Translated = {
   forbidden: "Reikningurinn þinn hefur ekki heimild til þess. Biddu eiganda.",
   unknown: "Eitthvað fór úrskeiðis. Reyndu aftur.",
   page: "Ekki tókst að opna þessa síðu.",
-  pageUpdated: "Novogent var uppfært. Hleður nýju útgáfunni…",
+  pageUpdated: "Helpovi var uppfært. Hleður nýju útgáfunni…",
   pageRetry: "Endurhlaða",
   noPage: "Ekkert er á þessu veffangi.",
   noPageBody: "Tengillinn gæti verið gamall eða hluta vantar í hann.",

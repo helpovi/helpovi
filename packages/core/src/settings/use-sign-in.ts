@@ -1,4 +1,4 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 
 import { initialSignIn, signInReducer, type SignInFlow } from "./sign-in";

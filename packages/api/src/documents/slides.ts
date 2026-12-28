@@ -1,5 +1,5 @@
-import { deliverables, type HermesInstall } from "@novogent/hermes";
-import { findOffice } from "@novogent/installer/documents";
+import { deliverables, type HermesInstall } from "@helpovi/hermes";
+import { findOffice } from "@helpovi/installer/documents";
 import { setTimeout as wait } from "node:timers/promises";
 
 import type { Context } from "../context";

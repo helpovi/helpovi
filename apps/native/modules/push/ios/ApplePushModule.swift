@@ -3,10 +3,10 @@ import ExpoModulesCore
 /// What signing up at the relay needs of an iPhone (ADR-018).
 public final class ApplePushModule: Module {
   public func definition() -> ModuleDefinition {
-    Name("NovogentApplePush")
+    Name("HelpoviApplePush")
 
     Function("relay") { () -> String? in
-      Bundle.main.object(forInfoDictionaryKey: "NovogentRelay") as? String
+      Bundle.main.object(forInfoDictionaryKey: "HelpoviRelay") as? String
     }
 
     Function("keys") { (workspace: String) -> [String: String] in

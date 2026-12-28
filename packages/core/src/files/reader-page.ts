@@ -1,4 +1,4 @@
-import { wordFrameMessageSchema, type WordFrameMessage } from "@novogent/api/schemas/word-frame";
+import { wordFrameMessageSchema, type WordFrameMessage } from "@helpovi/api/schemas/word-frame";
 
 import { framed, frameHead, type FrameTheme } from "../chat/frame.ts";
 import { dateFormat } from "../reader-clock.ts";
@@ -58,11 +58,11 @@ var T="${token}",D=document,held=false,ranges=[];
 function post(m){m.token=T;parent.postMessage(m,"*");}
 function runs(){var w=D.createTreeWalker(D.body,4),out=[],n;while((n=w.nextNode()))out.push(n);return out;}
 function pick(){var s=getSelection();
-if(!s||s.isCollapsed||!s.rangeCount){post({type:"novogent:picked",picked:null});return;}
+if(!s||s.isCollapsed||!s.rangeCount){post({type:"helpovi:picked",picked:null});return;}
 var r=s.getRangeAt(0),b=D.createRange();b.selectNodeContents(D.body);b.setEnd(r.startContainer,r.startOffset);
 var start=b.toString().length,box=r.getBoundingClientRect();
-post({type:"novogent:picked",picked:{text:s.toString().slice(0,200000),start:start,end:start+r.toString().length,x:box.left,y:box.top,w:box.width,h:box.height}});}
-function pins(){post({type:"novogent:pins",pins:ranges.map(function(m){var all=m.range.getClientRects(),last=all[all.length-1];
+post({type:"helpovi:picked",picked:{text:s.toString().slice(0,200000),start:start,end:start+r.toString().length,x:box.left,y:box.top,w:box.width,h:box.height}});}
+function pins(){post({type:"helpovi:pins",pins:ranges.map(function(m){var all=m.range.getClientRects(),last=all[all.length-1];
 return last?{id:m.id,x:last.right,y:last.top}:null;}).filter(Boolean)});}
 function draw(marks,show){var all=runs();ranges=[];
 marks.forEach(function(m){var at=0,r=D.createRange(),open=false;
@@ -74,19 +74,19 @@ if(window.Highlight&&CSS.highlights)CSS.highlights.set("file-marked",new Highlig
 ranges.forEach(function(m){if(m.id===show)scrollBy(0,m.range.getBoundingClientRect().top-innerHeight/2);});
 pins();}
 addEventListener("message",function(e){var d=e.data;if(e.source!==parent||!d||d.token!==T)return;
-if(d.type==="novogent:marks")draw(d.marks,d.show);
-if(d.type==="novogent:clear")getSelection().removeAllRanges();});
+if(d.type==="helpovi:marks")draw(d.marks,d.show);
+if(d.type==="helpovi:clear")getSelection().removeAllRanges();});
 D.addEventListener("pointerdown",function(){held=true;});
 ["pointerup","pointercancel"].forEach(function(name){addEventListener(name,function(){held=false;requestAnimationFrame(pick);});});
 D.addEventListener("selectionchange",function(){if(!held||getSelection().isCollapsed)pick();});
 ["scroll","resize"].forEach(function(name){addEventListener(name,function(){pins();if(!getSelection().isCollapsed)pick();});});
-D.addEventListener("DOMContentLoaded",function(){post({type:"novogent:words",text:runs().map(function(n){return n.data;}).join("")});});
+D.addEventListener("DOMContentLoaded",function(){post({type:"helpovi:words",text:runs().map(function(n){return n.data;}).join("")});});
 })();</script>`;
 
 /**
  * A Word document's own markup as a page of its own, whose content policy loads nothing but its own
  * pictures and runs no script; a link opens outside it. With `marking`, a name only the host knows,
- * the policy lets Novogent's own script in, by that name alone, so its words can be commented on.
+ * the policy lets Helpovi's own script in, by that name alone, so its words can be commented on.
  */
 export const wordPage = (html: string, theme: FrameTheme, marking?: string): string =>
   framed(
@@ -106,11 +106,11 @@ export function readWordMessage(data: unknown, token: string): WordFrameMessage 
 
 /** The marks a host hands the frame with `token`, and the one to bring into view. */
 export const wordMarks = (token: string, marks: readonly WordMark[], show: string | null) => ({
-  type: "novogent:marks" as const,
+  type: "helpovi:marks" as const,
   token,
   marks,
   show,
 });
 
 /** Tells the frame with `token` to let its selection go. */
-export const wordClear = (token: string) => ({ type: "novogent:clear" as const, token });
+export const wordClear = (token: string) => ({ type: "helpovi:clear" as const, token });

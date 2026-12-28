@@ -20,7 +20,7 @@ import type { RoutineAction, RoutineResult } from "./routine-actions";
 import type { TeammateAction, TeammateResult } from "./teammate-actions";
 import type { MessagingAction, MessagingResult } from "./messaging-actions";
 import type { ChannelChatAction, ChannelChatResult } from "./channel-chat-actions";
-import { NoSuchBot } from "@novogent/hermes";
+import { NoSuchBot } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 
 import type { ComputerAction, ComputerResult } from "./computer-actions";

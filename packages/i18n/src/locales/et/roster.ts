@@ -153,7 +153,7 @@ export const roster: Translated = {
     unreachableTitle: "Hermesega ei saa ühendust",
     unreachableText: "Kontrolli, kas see töötab, ja proovi uuesti.",
     offlineTitle: "Sul pole internetiühendust",
-    offlineText: "Novogent on tagasi kohe, kui oled jälle võrgus.",
+    offlineText: "Helpovi on tagasi kohe, kui oled jälle võrgus.",
     noneTitle: "Ükski Bot pole sulle veel avatud",
     noneText: "Palu omanikul sulle mõni Bot avada. Ta ilmub kohe siia.",
     noneAction: "Vaata, kes on omanikud",

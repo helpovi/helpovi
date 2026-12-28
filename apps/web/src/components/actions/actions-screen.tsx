@@ -1,5 +1,5 @@
-import { useBotActions } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useBotActions } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 
 import { BotSubpage, useBotOf } from "@/components/connections/bot-subpage";
 import { failureOf, LoadProblem } from "@/components/memory/load-state";

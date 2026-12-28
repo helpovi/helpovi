@@ -1,4 +1,4 @@
-import { botAction } from "@novogent/db/schema/actions";
+import { botAction } from "@helpovi/db/schema/actions";
 import { and, desc, eq, gte } from "drizzle-orm";
 
 import { askerId, standingBehind } from "../access/authority";

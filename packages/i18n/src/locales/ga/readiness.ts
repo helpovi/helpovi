@@ -7,7 +7,7 @@ export const readiness: Translated = {
     "An méid atá réidh sa tsuiteáil seo agus an méid atá fós ag teastáil. Críochnóidh úinéir an chuid atá in easnamh.",
   ask: "Fág an socrú ag {{main}}",
   draft:
-    "Críochnaigh socrú Novogent: féach cé chomh réidh is atá an tsuiteáil, socraigh an méid is féidir leat, agus abair liom cad iad na rudaí nach féidir ach liomsa a dhéanamh.",
+    "Críochnaigh socrú Helpovi: féach cé chomh réidh is atá an tsuiteáil, socraigh an méid is féidir leat, agus abair liom cad iad na rudaí nach féidir ach liomsa a dhéanamh.",
   failed: "Ní féidir a fháil amach faoi láthair cé chomh réidh is atá an tsuiteáil.",
   allSet: "Tá gach rud a bhí le socrú socraithe.",
   todo_one: "Rud amháin le déanamh",
@@ -35,7 +35,7 @@ export const readiness: Translated = {
     again: "Tosaigh an socrú arís",
     startLine:
       "Tosaíonn {{main}} le píosa oibre duit agus tarraingíonn sé an chuid eile anuas nuair atá tábhacht leis.",
-    draft: "Leanaimis ar aghaidh le socrú Novogent.",
+    draft: "Leanaimis ar aghaidh le socrú Helpovi.",
     failed: "Níor athraíodh an socrú. Bain triail eile as.",
   },
   groups: {
@@ -97,9 +97,9 @@ export const readiness: Translated = {
       "Múchta. Ceanglaíonn an freastalaí seo le seirbhís chuimhne atá ag rith in áit eile.",
     memorySettingUp: "Á socrú ar an bhfreastalaí seo.",
     memorySetupFailed: "Theip ar an socrú ar an bhfreastalaí seo.",
-    remoteReady: "Is féidir Novogent a oscailt ó áit ar bith.",
+    remoteReady: "Is féidir Helpovi a oscailt ó áit ar bith.",
     remoteLan: "Ar an líonra seo amháin.",
-    remoteLocal: "Ní féidir Novogent a oscailt ach ar an ríomhaire seo.",
+    remoteLocal: "Ní féidir Helpovi a oscailt ach ar an ríomhaire seo.",
     remoteNotInstalled: "Socraítear é san áit a bhfuil an freastalaí seo ag rith.",
     backupsReady: "Ar siúl, le cóip lasmuigh den ríomhaire seo.",
     backupsNoKey: "Múchta go dtí go gcruthófar an eochair athshlánaithe.",
@@ -126,8 +126,8 @@ export const readiness: Translated = {
     hermesUpdateElsewhere:
       "Tá leagan níos nuaí ar fáil; nuashonraítear Hermes san áit a bhfuil sé á rith.",
     hermesUntested:
-      "Cothrom le dáta don leagan seo de Novogent. Tá leagan níos nuaí ar fáil ach níor tástáladh fós é.",
-    hermesAffects: "Cuireann an leagan suiteáilte isteach ar chodanna de Novogent.",
+      "Cothrom le dáta don leagan seo de Helpovi. Tá leagan níos nuaí ar fáil ach níor tástáladh fós é.",
+    hermesAffects: "Cuireann an leagan suiteáilte isteach ar chodanna de Helpovi.",
     messagingNone: "Níl aon cheann ceangailte.",
     messagingConnected_one: "Tá aip amháin ceangailte.",
     messagingConnected_two: "Tá {{count}} aip ceangailte.",

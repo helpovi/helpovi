@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Mută spațiul de lucru",
-  intro: "Ia setările și Boții către alt Novogent sau adu-i de la unul.",
+  intro: "Ia setările și Boții către alt Helpovi sau adu-i de la unul.",
   settings: {
     title: "Setările spațiului de lucru",
     explain:
-      "Politica operațională, obiectivele și proiectele, cui raportează fiecare Bot și de ce se ocupă, plus bugetele, toate într-un singur fișier. Alt Novogent le importă ca modificări făcute de proprietar, fiecare în istoricul modificărilor și cu posibilitatea de anulare. Persoanele, funcțiile și istoricul rămân aici.",
+      "Politica operațională, obiectivele și proiectele, cui raportează fiecare Bot și de ce se ocupă, plus bugetele, toate într-un singur fișier. Alt Helpovi le importă ca modificări făcute de proprietar, fiecare în istoricul modificărilor și cu posibilitatea de anulare. Persoanele, funcțiile și istoricul rămân aici.",
     export: "Exportă setările",
     exporting: "Se exportă…",
     exportFailed: "Nu s-au putut exporta setările. Încearcă din nou.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Se importă…",
     ownerOnly:
       "Doar un proprietar scoate setările și Boții din acest spațiu de lucru sau îi aduce înăuntru.",
-    notSettings: "Acesta nu este un fișier de setări Novogent.",
+    notSettings: "Acesta nu este un fișier de setări Helpovi.",
     tooLong: "Politica operațională din fișier este prea lungă pentru instrucțiunile Boților.",
     unreachable:
       "Datele Boților nu pot fi citite momentan, așa că nu s-a importat nimic. Încearcă din nou peste puțin timp.",

@@ -3,24 +3,24 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Přeskočit",
   welcome: {
-    title: "Seznamte se s Novogentem",
+    title: "Seznamte se s Helpovi",
     body: "Boti, kteří pro vás pracují na vašem vlastním počítači.",
     start: "Začít",
   },
   look: {
-    title: "Přizpůsobte si Novogent",
+    title: "Přizpůsobte si Helpovi",
     body: "Vyberte jazyk a vzhled. Obojí můžete kdykoli změnit v Nastavení.",
     detected: "Podle jazyka tohoto zařízení.",
-    fallback: "Jazyk tohoto zařízení Novogent zatím neumí, takže začíná v angličtině.",
+    fallback: "Jazyk tohoto zařízení Helpovi zatím neumí, takže začíná v angličtině.",
     continue: "Pokračovat",
   },
   ready: {
     title: "Příprava",
-    body: "Novogent se připojuje k Hermesu.",
+    body: "Helpovi se připojuje k Hermesu.",
     slow: "Pořád to běží. První spuštění může trvat minutu nebo dvě.",
     failedTitle: "Hermes neodpovídá",
     failedBody:
-      "Server Novogentu se nemůže spojit s Hermesem. Zkontrolujte, jestli Hermes běží, a zkuste to znovu.",
+      "Server Helpovi se nemůže spojit s Hermesem. Zkontrolujte, jestli Hermes běží, a zkuste to znovu.",
     retry: "Zkusit znovu",
     later: "Zatím přeskočit",
   },
@@ -44,7 +44,7 @@ export const onboarding: Translated = {
     body: "Právě s tímto Botem začnete chatovat. Jméno mu můžete kdykoli změnit.",
   },
   purpose: {
-    title: "K čemu chcete Novogent používat?",
+    title: "K čemu chcete Helpovi používat?",
     body: "Podle toho se připraví nabídka a první chat s vaším Botem. Všechny funkce máte k dispozici tak jako tak.",
     personal: {
       title: "Osobní asistent",
@@ -108,7 +108,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Váš pracovní prostor se ještě připravuje",
-    body: "Ten, kdo nainstaloval Novogent, ještě nastavení nedokončil. Až bude hotové, tato stránka bude sama pokračovat.",
+    body: "Ten, kdo nainstaloval Helpovi, ještě nastavení nedokončil. Až bude hotové, tato stránka bude sama pokračovat.",
     model: "Ještě chybí model, který budou Boti používat.",
     bot: "Hlavní Bot se ještě připravuje.",
     lookAround: "Přesto se rozhlédnout",

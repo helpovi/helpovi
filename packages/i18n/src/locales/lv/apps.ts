@@ -88,9 +88,9 @@ export const apps: Translated = {
     preview: "Jūsu uzņemtais foto",
     limit: "Audioieraksts var būt ne garāks par 10 minūtēm.",
     refused:
-      "Šī ierīce neļauj Novogent to izmantot. Atļaujiet to pārlūka vai ierīces iestatījumos un mēģiniet vēlreiz.",
-    missing: "Novogent šajā ierīcē neatrada piemērotu kameru vai mikrofonu.",
-    insecure: "Tas darbojas tikai tad, ja Novogent ir atvērts https adresē.",
+      "Šī ierīce neļauj Helpovi to izmantot. Atļaujiet to pārlūka vai ierīces iestatījumos un mēģiniet vēlreiz.",
+    missing: "Helpovi šajā ierīcē neatrada piemērotu kameru vai mikrofonu.",
+    insecure: "Tas darbojas tikai tad, ja Helpovi ir atvērts https adresē.",
     failed: "Neizdevās sākt. Iespējams, to izmanto cita lietotne.",
     retry: "Mēģināt vēlreiz",
   },

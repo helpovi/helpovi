@@ -1,5 +1,5 @@
-import type { Nameable } from "@novogent/api/schemas/named-people";
-import { personId } from "@novogent/api/schemas/person";
+import type { Nameable } from "@helpovi/api/schemas/named-people";
+import { personId } from "@helpovi/api/schemas/person";
 import {
   activeMention,
   type GroupUpload,
@@ -15,14 +15,14 @@ import {
   withChosen,
   EVERYONE,
   handOver,
-} from "@novogent/core";
-import { type MemberView, useGroupFileCheck } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Menu } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core";
+import { type MemberView, useGroupFileCheck } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Menu } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronUp, CornerDownRight, Paperclip, Users, X } from "lucide-react-native";
 import {
   type ReactNode,

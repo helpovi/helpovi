@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Salvează un server de modele pentru toți Boții",
       },
       backups: {
-        restore: "Înlocuiește tot ce este în Novogent cu un backup, apoi repornește",
+        restore: "Înlocuiește tot ce este în Helpovi cu un backup, apoi repornește",
         setS3: "Stabilește spațiul de stocare în care se încarcă backupurile",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Deblochează un manager de parole",
       },
       remoteAccess: {
-        change: "Schimbă modul în care se ajunge la Novogent din afară",
+        change: "Schimbă modul în care se ajunge la Helpovi din afară",
       },
       routines: {
         saveHook: "Configurează webhookul unei rutine și secretul lui",

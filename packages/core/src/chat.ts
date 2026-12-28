@@ -9,14 +9,14 @@ import type {
   HistoryItem,
   Loop,
   PlanItem,
-} from "@novogent/api/schemas/chat";
-import type { BackupReply } from "@novogent/api/schemas/backup-replies";
-import type { CarryOn, CarryReason } from "@novogent/api/schemas/carry-on";
-import type { ConnectionOperation } from "@novogent/api/schemas/connections";
-import type { PreviewRef } from "@novogent/api/schemas/file-ref";
-import type { LookoutNote } from "@novogent/api/schemas/lookout";
-import type { MemoryStanding, MissingPart } from "@novogent/api/schemas/missing-parts";
-import type { TurnFailure } from "@novogent/api/schemas/turn-failure";
+} from "@helpovi/api/schemas/chat";
+import type { BackupReply } from "@helpovi/api/schemas/backup-replies";
+import type { CarryOn, CarryReason } from "@helpovi/api/schemas/carry-on";
+import type { ConnectionOperation } from "@helpovi/api/schemas/connections";
+import type { PreviewRef } from "@helpovi/api/schemas/file-ref";
+import type { LookoutNote } from "@helpovi/api/schemas/lookout";
+import type { MemoryStanding, MissingPart } from "@helpovi/api/schemas/missing-parts";
+import type { TurnFailure } from "@helpovi/api/schemas/turn-failure";
 
 import { helperBusy, helperOut, helpersBack } from "./chat/helpers.ts";
 import type { SendStop } from "./company/budget.ts";

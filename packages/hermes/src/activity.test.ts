@@ -5,7 +5,7 @@ import type { z } from "zod";
 
 import { searchChats } from "./activity";
 
-// Rows of Hermes 1.0.5's `/api/sessions/search` and of Novogent's plugin, with the title, source and
+// Rows of Hermes 1.0.5's `/api/sessions/search` and of Helpovi's plugin, with the title, source and
 // last activity of the chat as it goes on now.
 const row = (id: string, title: string | null, source: string, snippet = "") => ({
   id,
@@ -27,7 +27,7 @@ test("a search finds the Bot Chat and the topics, and leaves routine runs and me
       path: string,
       request: { schema: z.ZodType<T>; query?: Record<string, unknown>; body?: unknown },
     ) {
-      if (path === "/api/plugins/novogent/search/passages") {
+      if (path === "/api/plugins/helpovi/search/passages") {
         asked.push(request.body);
         const passage = (id: string, title: string | null, source: string, snippet: string) => ({
           id,

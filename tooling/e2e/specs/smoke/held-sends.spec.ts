@@ -40,9 +40,9 @@ const hermesEnv = {
   HERMES_HOME: devHermesHome,
   HERMES_GATEWAY_LOCK_DIR: devHermesLocks,
 };
-const HOLD_FILE = join(devHermesHome, "novogent", "held-sends.json");
+const HOLD_FILE = join(devHermesHome, "helpovi", "held-sends.json");
 
-const CHECK_FILE = join(devHermesHome, "novogent", "check-sends.json");
+const CHECK_FILE = join(devHermesHome, "helpovi", "check-sends.json");
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
@@ -249,7 +249,7 @@ test("a company starts with sends going out, each recorded; the owner holds them
   const { cookies } = await owner.session();
   const { policy: initial } = await policyNow(stack, cookies);
   expect(initial.holdSends).toBe(false);
-  // The file Novogent's plugin reads in every Bot's sessions follows the policy.
+  // The file Helpovi's plugin reads in every Bot's sessions follows the policy.
   expect(holdFile()).toEqual({ hold: false });
   const open = `A note that goes straight out ${tag}.`;
   await openChat(page);

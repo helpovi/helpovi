@@ -2,7 +2,7 @@ import type {
   BotConnection,
   CatalogConnection,
   ConnectionHealth,
-} from "@novogent/api/schemas/connections";
+} from "@helpovi/api/schemas/connections";
 import {
   CONNECTION_ROW_STATUS_KEYS,
   arrangeConnections,
@@ -10,12 +10,12 @@ import {
   connectionRowStatus,
   type ConnectionAttempt,
   type DescribedConnection,
-} from "@novogent/core";
-import { isSigningIn, useHostedApps } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
-import { Switch } from "@novogent/ui/components/switch";
+} from "@helpovi/core";
+import { isSigningIn, useHostedApps } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
+import { Switch } from "@helpovi/ui/components/switch";
 import { Link } from "@tanstack/react-router";
 import { Plus, Search } from "lucide-react";
 import { useState, type ReactNode } from "react";

@@ -304,7 +304,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF un slaidi",
     intro:
-      "Tad Novogent rāda slaidus lietotnē un saglabā pārskatus kā Word un PDF failus, un Boti pirms nodošanas apskata savus dokumentus.",
+      "Tad Helpovi rāda slaidus lietotnē un saglabā pārskatus kā Word un PDF failus, un Boti pirms nodošanas apskata savus dokumentus.",
     open: "Iestatīt",
     size: "Uz serveri lejupielādēs aptuveni {{size}}, un tur vajag 3 GB brīvas vietas. Tas neko nemaksā.",
     small: "Uz serveri lejupielādēs dažas mazas programmas. Tas neko nemaksā.",
@@ -328,10 +328,10 @@ export const files: Translated = {
       try: "Tas ir uzstādīts, bet izmēģinājumā dokuments neradās.",
     },
     byBot:
-      "Slaidiem un PDF failiem vajag LibreOffice, bezmaksas programmu, ko Novogent pats nevar atnest uz šo serveri. {{main}} var to izpētīt.",
+      "Slaidiem un PDF failiem vajag LibreOffice, bezmaksas programmu, ko Helpovi pats nevar atnest uz šo serveri. {{main}} var to izpētīt.",
     ask: "Pajautāt Botam {{main}}",
     draft:
-      "Instalē šajā serverī LibreOffice, lai Novogent varētu rādīt slaidus un saglabāt PDF failus. Tā programmu sauc soffice.",
+      "Instalē šajā serverī LibreOffice, lai Helpovi varētu rādīt slaidus un saglabāt PDF failus. Tā programmu sauc soffice.",
   },
   archive: {
     counting: "Skaita failus…",
@@ -359,7 +359,7 @@ export const files: Translated = {
       locked:
         "Arhīvs {{name}} ir aizsargāts ar paroli. Atpakojiet to savā datorā un augšupielādējiet failus.",
       broken:
-        "Arhīvs {{name}} ir bojāts vai nav zip, ko Novogent var nolasīt. Nekas netika saglabāts.",
+        "Arhīvs {{name}} ir bojāts vai nav zip, ko Helpovi var nolasīt. Nekas netika saglabāts.",
       failed: "Neizdevās atpakot {{name}}. Nekas netika saglabāts.",
     },
   },
@@ -489,8 +489,8 @@ export const files: Translated = {
     back: "{{name}}: atjaunota versija, {{when}}",
     backUnnamed: "Atjaunota versija, {{when}}",
     tooLarge: "par lielu, lai glabātu, tāpēc tikai uzskaitīta",
-    onlyListed: "Šis fails ({{size}}) ir par lielu, lai Novogent glabātu kopiju.",
-    note: "Novogent glabā pēdējās {{max}} versijas (dienas: {{days}}), arī pēc faila izdzēšanas, un tās ir iekļautas rezerves kopijās. Atvērt tās var tikai šī čata cilvēki.",
+    onlyListed: "Šis fails ({{size}}) ir par lielu, lai Helpovi glabātu kopiju.",
+    note: "Helpovi glabā pēdējās {{max}} versijas (dienas: {{days}}), arī pēc faila izdzēšanas, un tās ir iekļautas rezerves kopijās. Atvērt tās var tikai šī čata cilvēki.",
     others: "Arī nodoti",
     othersNote: "Faili ar gandrīz tādu pašu nosaukumu, ko Bots saglabāja citā vietā.",
     use: "Izmantot šo versiju",
@@ -500,11 +500,11 @@ export const files: Translated = {
     forget: "Dzēst versijas",
     forgotten: "Versijas izdzēstas.",
     forgetFailed: "Neizdevās dzēst versijas.",
-    missing: "Novogent vairs neglabā šī faila versijas, vai arī nevarat atvērt tā čatu.",
+    missing: "Helpovi vairs neglabā šī faila versijas, vai arī nevarat atvērt tā čatu.",
     loadError: "Neizdevās nolasīt šī faila versijas.",
     confirm: {
       title: "Vai dzēst faila {{name}} versijas?",
-      text: "Visas Novogent glabātās versijas tiek neatgriezeniski izdzēstas. Pats fails paliek tur, kur Bots to saglabāja. Agrāk izveidotajās rezerves kopijās versijas joprojām ir.",
+      text: "Visas Helpovi glabātās versijas tiek neatgriezeniski izdzēstas. Pats fails paliek tur, kur Bots to saglabāja. Agrāk izveidotajās rezerves kopijās versijas joprojām ir.",
       cancel: "Paturēt",
       confirm: "Dzēst versijas",
     },
@@ -518,7 +518,7 @@ export const files: Translated = {
     },
     space: {
       title: "Vieta failu versijām",
-      note: "Novogent glabā versijas failiem, ko nodod Boti. Pašlaik aizņemts: {{used}}. Kad vieta pilna, vecākās pazūd pirmās.",
+      note: "Helpovi glabā versijas failiem, ko nodod Boti. Pašlaik aizņemts: {{used}}. Kad vieta pilna, vecākās pazūd pirmās.",
       nothing: "nekas",
       failed: "Neizdevās mainīt vietu.",
     },

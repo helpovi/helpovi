@@ -110,7 +110,7 @@ test("steps fold into one past-tense line that opens the list of steps, and the 
     "| Step | Result |\n| --- | --- |\n| Read the plan | Not found |\n| Search files | 1 match |",
   );
   await expect(reply.locator("pre code")).toHaveText("echo ready");
-  const link = reply.locator('a[href="https://example.com/novogent"]');
+  const link = reply.locator('a[href="https://example.com/helpovi"]');
   await expect(link).toHaveAttribute("target", "_blank");
   await expect(link).toHaveAttribute("rel", /noopener/);
   // The steps: one summary line, opened by keyboard.
@@ -351,7 +351,7 @@ test("a picture a step looked at shows under its line, served from the workspace
   page,
 }) => {
   // A one-pixel PNG in the development workspace, which the server may serve.
-  const dir = join(workingFolder(), "novogent-scratch");
+  const dir = join(workingFolder(), "helpovi-scratch");
   mkdirSync(dir, { recursive: true });
   const picture = join(dir, "smoke-picture.png");
   writeFileSync(
@@ -411,7 +411,7 @@ test("a reply's chart shows in place and its sheet is a card that downloads; a m
   owner,
   stack,
 }) => {
-  const dir = join(workingFolder(), "novogent-scratch");
+  const dir = join(workingFolder(), "helpovi-scratch");
   mkdirSync(dir, { recursive: true });
   const name = `smoke-sales-${randomBytes(3).toString("hex")}.csv`;
   const chart = join(dir, "smoke-chart.png");
@@ -571,7 +571,7 @@ async function clipWebm(page: Page): Promise<Buffer> {
 test("a video a reply hands over plays under its card once asked, and closes again", async ({
   page,
 }) => {
-  const dir = join(workingFolder(), "novogent-scratch");
+  const dir = join(workingFolder(), "helpovi-scratch");
   mkdirSync(dir, { recursive: true });
   const name = `smoke-clip-${randomBytes(3).toString("hex")}.webm`;
   const clip = join(dir, name);
@@ -939,7 +939,7 @@ test("the side panel's Work tab lists the files the Bot handed over and reads th
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  const dir = join(workingFolder(), "novogent-scratch");
+  const dir = join(workingFolder(), "helpovi-scratch");
   mkdirSync(dir, { recursive: true });
   const name = `smoke-work-${randomBytes(3).toString("hex")}.csv`;
   const sheet = join(dir, name);
@@ -972,7 +972,7 @@ test("the side panel's Work tab lists the files the Bot handed over and reads th
     await log(page).locator(`[data-file="${name}"] [data-open]`).click();
     await expect(reader).toContainText("East", { timeout: 60_000 });
     await panel.locator("[data-panel-full]").click();
-    await expect(page).toHaveURL(/\/files\/view\?path=novogent-scratch/);
+    await expect(page).toHaveURL(/\/files\/view\?path=helpovi-scratch/);
     await expect(page.locator("main")).toContainText("East", { timeout: 60_000 });
   } finally {
     rmSync(sheet, { force: true });

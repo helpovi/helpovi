@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Logg inn i appen",
     signInFirst: "Logg inn her først. Godkjenn så koden appen viser.",
-    body: "Novogent-appen ber om å logge inn som {{name}}. Godkjenn bare hvis appen din viser den samme koden akkurat nå.",
+    body: "Helpovi-appen ber om å logge inn som {{name}}. Godkjenn bare hvis appen din viser den samme koden akkurat nå.",
     approve: "Godkjenn",
     deny: "Avslå",
     working: "Lagrer…",

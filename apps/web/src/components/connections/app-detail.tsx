@@ -1,13 +1,13 @@
-import type { HostedAccount, HostedApp } from "@novogent/api/schemas/hosted-apps";
-import { START_APPS } from "@novogent/api/schemas/routine-starts";
+import type { HostedAccount, HostedApp } from "@helpovi/api/schemas/hosted-apps";
+import { START_APPS } from "@helpovi/api/schemas/routine-starts";
 import {
   useHostedApp,
   useHostedTools,
   useLearningOffer,
   useOwnMailboxes,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { useState, type FormEvent, type ReactNode } from "react";
 
@@ -35,7 +35,7 @@ export function AppDetail({
   accounts: HostedAccount[];
   /** Whether the person connects services; without it they connect their own mailbox alone. */
   canChange: boolean;
-  /** Whether Novogent also connects this service straight to its maker, for one Bot. */
+  /** Whether Helpovi also connects this service straight to its maker, for one Bot. */
   direct: boolean;
 }) {
   const { t } = useTranslation();

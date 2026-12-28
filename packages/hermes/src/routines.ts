@@ -30,7 +30,7 @@ function repeating(schedule: z.infer<typeof cronScheduleSchema> | null | undefin
   return schedule?.kind === "interval" && schedule.minutes ? `every ${schedule.minutes}m` : null;
 }
 
-/** One job as `/api/cron/jobs` answers it, with the fields Novogent reads. */
+/** One job as `/api/cron/jobs` answers it, with the fields Helpovi reads. */
 export const cronJobSchema = z.object({
   id: z.string().min(1),
   name: text,
@@ -80,15 +80,15 @@ export const cronJobSchema = z.object({
 export type CronJob = z.infer<typeof cronJobSchema>;
 
 // Hermes Bot Mode names a Bot's routines "[bot:<name>] <routine>", so they read the same in
-// `hermes cron list` and in Hermes's own apps; Novogent writes the tag and never shows it.
+// `hermes cron list` and in Hermes's own apps; Helpovi writes the tag and never shows it.
 const BOT_TAG = /^\[bot:[a-z0-9][a-z0-9_-]*\]\s*/i;
 
 /**
  * The start of the name of a routine's trial, which the plugin knows its runs by
  * (hermes-plugin/trial.py). Only the readers that stop or name every run see such a job.
  */
-export const TRIAL_MARK = "[novogent:trial:";
-const TRIAL_TAG = /^\[novogent:trial:([^\]]+)\]\s*/;
+export const TRIAL_MARK = "[helpovi:trial:";
+const TRIAL_TAG = /^\[helpovi:trial:([^\]]+)\]\s*/;
 
 /** The routine a job is a trial of; null for a routine. */
 export const trialOf = (job: Pick<CronJob, "name">): string | null =>
@@ -542,11 +542,11 @@ export class HermesRoutines {
 
   /**
    * The job whose result Hermes delivered into the profile's own Bot Chat under `key`, null when
-   * none of its newest runs did. Hermes reads no delivery back, so Novogent's plugin serves this.
+   * none of its newest runs did. Hermes reads no delivery back, so Helpovi's plugin serves this.
    */
   async resultOf(profile: string, key: string): Promise<string | null> {
     assertProfileName(profile);
-    const { routine } = await this.api.request("POST", "/api/plugins/novogent/routines/result-of", {
+    const { routine } = await this.api.request("POST", "/api/plugins/helpovi/routines/result-of", {
       body: { profile, key },
       schema: z.object({ routine: z.string().nullable() }),
     });
@@ -605,14 +605,14 @@ export class HermesRoutines {
   /**
    * How often each routine looked and how often that woke its Bot since then, with the newest runs
    * that did, and which of the sessions are runs of which routine. `since` is later than asked for
-   * when Hermes no longer holds every run since. Novogent's plugin reads it, for no route does.
+   * when Hermes no longer holds every run since. Helpovi's plugin reads it, for no route does.
    */
   async followed(
     profile: string,
     asked: { routines: string[]; sessions: string[]; since: number; newest: number },
   ) {
     assertProfileName(profile);
-    const read = await this.api.request("POST", "/api/plugins/novogent/routines/followed", {
+    const read = await this.api.request("POST", "/api/plugins/helpovi/routines/followed", {
       body: { profile, ...asked },
       schema: z.object({
         since: z.number(),
@@ -653,7 +653,7 @@ export class HermesRoutines {
 
   /** Hermes tells when a run was due and why it failed in its ledger alone, so the plugin serves both. */
   private async dueTimes(profile: string, id: string): Promise<DueRun[]> {
-    const { runs } = await this.api.request("POST", "/api/plugins/novogent/routines/due", {
+    const { runs } = await this.api.request("POST", "/api/plugins/helpovi/routines/due", {
       body: { profile, routine: id },
       schema: dueSchema,
     });

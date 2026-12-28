@@ -30,7 +30,7 @@ const cases = [
     id: "schedule-one",
     rule: "Hermes first, for capabilities",
     prompt: "Where does a weekly Bot report get scheduled?",
-    options: { hermes: "Hermes cron.", server: "A Novogent timer." },
+    options: { hermes: "Hermes cron.", server: "A Helpovi timer." },
     expected: "hermes",
     cites: ['AGENTS.md "Hermes first, for capabilities"'],
   },
@@ -45,7 +45,7 @@ const cases = [
 ];
 
 function fixture(t, items = cases) {
-  const root = mkdtempSync(join(tmpdir(), "novogent-agent-evals-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-agent-evals-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   writeFileSync(join(root, "AGENTS.md"), contract);
   mkdirSync(join(root, dirname(casesPath)), { recursive: true });
@@ -113,7 +113,7 @@ test("rejects a case whose expected key or citation is malformed", (t) => {
 test("builds the prompt from the scenario and option keys", () => {
   const prompt = buildPrompt(cases[0]);
   assert.match(prompt, /^Scenario: Where does a weekly Bot report get scheduled\?/);
-  assert.match(prompt, /- hermes: Hermes cron\.\n- server: A Novogent timer\./);
+  assert.match(prompt, /- hermes: Hermes cron\.\n- server: A Helpovi timer\./);
 });
 
 test("export writes the contract-bearing system prompt and scores supplied replies", (t) => {
@@ -222,7 +222,7 @@ test("the repository's case file is well-formed and cites current rule titles", 
     }
 });
 
-test("the repository's cases cover Novogent's platform constraints and shared-state rules", () => {
+test("the repository's cases cover Helpovi's platform constraints and shared-state rules", () => {
   const { items } = loadCases(repository);
   const cited = new Set(
     items.flatMap((item) => item.cites.map((cite) => /"([^"]+)"/.exec(cite)[1])),
@@ -230,14 +230,14 @@ test("the repository's cases cover Novogent's platform constraints and shared-st
   for (const title of [
     "Hermes first, for capabilities",
     "Only the server talks to Hermes",
-    "The interface is Novogent",
+    "The interface is Helpovi",
     "A Bot is a profile and its chat is Bot Chat",
     "Never develop against a Hermes that runs a real company",
     "The protocol comes from the installed Hermes",
     "No literal UI text",
     "Done means every platform",
     "Minimum verification is the product default",
-    "Everything in Novogent's own name",
+    "Everything in Helpovi's own name",
     "Push a green main only",
     "Never stash",
     "One heavy check at a time",

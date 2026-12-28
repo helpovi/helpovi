@@ -168,7 +168,7 @@ export async function installationPort(
   return freePort(preferred);
 }
 
-/** The first free port from `preferred`, then upward from 5741 (above Novogent's development block). */
+/** The first free port from `preferred`, then upward from 5741 (above Helpovi's development block). */
 async function freePort(preferred: number): Promise<number> {
   if (await portFree(preferred)) return preferred;
   for (let port = 5741; port < 5800; port += 1) if (await portFree(port)) return port;

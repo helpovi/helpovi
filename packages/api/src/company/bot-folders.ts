@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import type { HermesHub } from "@novogent/hermes";
+import type { HermesHub } from "@helpovi/hermes";
 
 import { BOTS_FOLDER, botFolder } from "../schemas/files";
 import { runRoutineAction } from "./ability-dispatch";

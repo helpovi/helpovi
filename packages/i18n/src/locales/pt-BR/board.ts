@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Solte aqui",
   cardMenu: "Opções de {{title}}",
   loadError: "Não foi possível ler o quadro.",
-  unreachable: "O quadro está sem conexão agora. O Novogent continua tentando.",
+  unreachable: "O quadro está sem conexão agora. O Helpovi continua tentando.",
   offline: "Alguns quadros estão indisponíveis. A lista de tarefas pode estar incompleta.",
   tasksUnavailable: "Tarefas indisponíveis",
   unknownBot: "Bot desconhecido",
@@ -330,7 +330,7 @@ export const board: Translated = {
       "Devolvida. Desfazer coloca as tarefas onde estavam, mas não retoma o trabalho que foi parado.",
     undone: "As tarefas voltaram para onde estavam",
     undoUnread:
-      "Esta tarefa está concluída de novo. O Novogent não conseguiu ver quais tarefas seguintes recomeçaram, então confira o quadro.",
+      "Esta tarefa está concluída de novo. O Helpovi não conseguiu ver quais tarefas seguintes recomeçaram, então confira o quadro.",
     undoPart_one: "Não foi possível devolver {{count}} tarefa ao lugar. Confira no quadro.",
     undoPart_many: "Não foi possível devolver {{count}} de tarefas ao lugar. Confira no quadro.",
     undoPart_other: "Não foi possível devolver {{count}} tarefas ao lugar. Confira no quadro.",

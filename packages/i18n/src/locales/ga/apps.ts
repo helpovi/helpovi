@@ -99,9 +99,9 @@ export const apps: Translated = {
     preview: "An grianghraf a ghlac tú",
     limit: "10 nóiméad an fad is mó do thaifeadadh.",
     refused:
-      "Ní ligeann an gléas seo do Novogent é a úsáid. Ceadaigh é i socruithe an bhrabhsálaí nó an ghléis agus bain triail eile as.",
-    missing: "Níl aon cheann ar an ngléas seo is féidir le Novogent a úsáid.",
-    insecure: "Ní oibríonn sé ach nuair a bhíonn Novogent oscailte ag seoladh https.",
+      "Ní ligeann an gléas seo do Helpovi é a úsáid. Ceadaigh é i socruithe an bhrabhsálaí nó an ghléis agus bain triail eile as.",
+    missing: "Níl aon cheann ar an ngléas seo is féidir le Helpovi a úsáid.",
+    insecure: "Ní oibríonn sé ach nuair a bhíonn Helpovi oscailte ag seoladh https.",
     failed: "Níorbh fhéidir é a thosú. B’fhéidir go bhfuil aip eile á úsáid.",
     retry: "Bain triail eile as",
   },

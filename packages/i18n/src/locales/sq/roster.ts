@@ -153,7 +153,7 @@ export const roster: Translated = {
     unreachableTitle: "Hermes nuk përgjigjet",
     unreachableText: "Kontrollo nëse po punon, pastaj provo përsëri.",
     offlineTitle: "Nuk ke lidhje interneti",
-    offlineText: "Novogent kthehet bashkë me lidhjen.",
+    offlineText: "Helpovi kthehet bashkë me lidhjen.",
     noneTitle: "Ende asnjë Bot i hapur për ty",
     noneText: "Kërkoji një pronari të të japë një Bot. Shfaqet këtu menjëherë.",
     noneAction: "Shiko kush janë pronarët",

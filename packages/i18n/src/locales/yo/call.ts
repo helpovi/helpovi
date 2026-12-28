@@ -45,7 +45,7 @@ export const call: Translated = {
     notAsked: "N kò ní kó pè mí",
     notAskedDone: "{{name}} kò ní pè ọ́ mọ́ lórí pé o ní kó pè. O lè tún gbà á láàyè ní Ààtò.",
     over: "Ìpè yẹn ti parí.",
-    failed: "Èyí kò dé ọ̀dọ̀ Novogent. Tún gbìyànjú.",
+    failed: "Èyí kò dé ọ̀dọ̀ Helpovi. Tún gbìyànjú.",
   },
   why: {
     question: "Mo nílò ìdáhùn rẹ kí n tó lè tẹ̀síwájú.",

@@ -1,11 +1,11 @@
-import type { SignInOption, TerminalSignIn } from "@novogent/api/schemas/accounts";
-import { clock, secondsLeft, useSignIn, type SignIn } from "@novogent/core";
-import { useAccountsRecheck, useSignInFailure } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants, IconButton } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { Spinner } from "@novogent/ui/components/spinner";
-import { cn } from "@novogent/ui/lib/utils";
+import type { SignInOption, TerminalSignIn } from "@helpovi/api/schemas/accounts";
+import { clock, secondsLeft, useSignIn, type SignIn } from "@helpovi/core";
+import { useAccountsRecheck, useSignInFailure } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants, IconButton } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
 

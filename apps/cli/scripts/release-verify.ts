@@ -1,7 +1,7 @@
 /**
  * `pnpm release:verify <folder> [--commit <sha>] [--unpack]`: checks a signed package as an
  * installation does, against the keys and the version of this checkout, and with `--unpack` puts it
- * where the desktop build takes the `novogent` package from, so every installer carries the build
+ * where the desktop build takes the `helpovi` package from, so every installer carries the build
  * that was signed. A release without a valid signature ends here with exit code 1.
  */
 import { spawnSync } from "node:child_process";
@@ -10,7 +10,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-import { openSignedPackage } from "@novogent/installer/release";
+import { openSignedPackage } from "@helpovi/installer/release";
 
 const cli = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const root = resolve(cli, "../..");
@@ -22,10 +22,10 @@ const { values, positionals } = parseArgs({
 
 try {
   if (!positionals[0]) throw new Error("name the folder of the signed package");
-  const version = /NOVOGENT_VERSION = "([^"]+)"/.exec(
+  const version = /HELPOVI_VERSION = "([^"]+)"/.exec(
     readFileSync(join(root, "packages", "api", "src", "version.ts"), "utf8"),
   )?.[1];
-  if (!version) throw new Error("packages/api/src/version.ts names no NOVOGENT_VERSION");
+  if (!version) throw new Error("packages/api/src/version.ts names no HELPOVI_VERSION");
   const commit =
     values.commit ??
     spawnSync("git", ["-C", root, "rev-parse", "HEAD"], { encoding: "utf8" }).stdout.trim();
@@ -39,7 +39,7 @@ try {
     values.unpack ? target : undefined,
   );
   console.log(
-    `release:verify: ${folder} holds Novogent ${release.version}, built ${release.builtAt} and signed ${release.issuedAt}`,
+    `release:verify: ${folder} holds Helpovi ${release.version}, built ${release.builtAt} and signed ${release.issuedAt}`,
   );
 } catch (error) {
   console.error(`release:verify: ${error instanceof Error ? error.message : String(error)}`);

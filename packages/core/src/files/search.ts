@@ -1,5 +1,5 @@
-import { FILE_CATEGORIES, type FileCategory } from "@novogent/api/schemas/file-kinds";
-import { isFolderPath } from "@novogent/api/schemas/folder-path";
+import { FILE_CATEGORIES, type FileCategory } from "@helpovi/api/schemas/file-kinds";
+import { isFolderPath } from "@helpovi/api/schemas/folder-path";
 
 /** How far back the Files page's "Changed" filter reaches. */
 export const FILE_SPANS = { day: 1, week: 7, month: 30, year: 365 } as const;

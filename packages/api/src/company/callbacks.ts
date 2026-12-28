@@ -1,4 +1,4 @@
-import { kanban, routineHooks } from "@novogent/hermes";
+import { kanban, routineHooks } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { streamFrom } from "../live/stream";

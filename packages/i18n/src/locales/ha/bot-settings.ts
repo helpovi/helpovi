@@ -48,7 +48,7 @@ export const botSettings: Translated = {
       "Zai fara aiki idan an sake kunna manhajojin saƙo. Wasu manhajoji ne kaɗai ke iya nunawa.",
     interim: "Ya riƙa faɗin abin da yake yi",
     interimNote:
-      "Gajerun saƙonni yayin da Bot ɗin ke aiki, kafin amsarsa ta ƙarshe. Haka ma a Novogent.",
+      "Gajerun saƙonni yayin da Bot ɗin ke aiki, kafin amsarsa ta ƙarshe. Haka ma a Helpovi.",
     footer: "Ƙara bayani a ƙasan amsoshi",
     footerNote: "Layi ɗaya da ke nuna model ɗin da yadda ƙwaƙwalwarsa ta cika.",
   },
@@ -100,7 +100,7 @@ export const botSettings: Translated = {
     save: "Ajiye",
     openPage: "Buɗe shafin",
     held: {
-      action: "Wannan saitin na da wurinsa a Novogent, a can ake canza shi.",
+      action: "Wannan saitin na da wurinsa a Helpovi, a can ake canza shi.",
       secret:
         "Akwai kalmar sirri ko mabuɗi a nan, don haka ba a taɓa nuna shi. Ana ƙara kalmomin sirri a shafin Kalmomin sirri na Bot ɗin.",
       shape: "Wannan saitin ya ƙunshi abubuwa da yawa, don haka ba za a iya canza shi a nan ba.",
@@ -113,12 +113,12 @@ export const botSettings: Translated = {
         "Umarnin da ke nan na gudana ba tare da tambaya ba. Kuna ƙara umarni ne yayin da kuke amsa buƙatar Bot ɗin.",
       container: "Wannan zai bari umarnan Bot ɗin su fita daga killataccen wurin da suke gudana.",
       suggestions:
-        "Novogent ba ya nuna saƙonnin da aka gabatar, don haka kowannensu zai ci kuɗi a banza.",
-      apiHost: "Novogent kansa ne ke amfani da wannan ɓangaren na Hermes.",
+        "Helpovi ba ya nuna saƙonnin da aka gabatar, don haka kowannensu zai ci kuɗi a banza.",
+      apiHost: "Helpovi kansa ne ke amfani da wannan ɓangaren na Hermes.",
       remoteAccess:
         "Wannan zai buɗe wata hanyar shiga kwamfutar. “Shiga daga nesa” a Saituna ne ke ƙayyade wanda zai shiga.",
       skillWords:
-        "Novogent na barin wannan da isasshen faɗi domin Bot ɗin ya san lokacin amfani da kowace ƙwarewa.",
+        "Helpovi na barin wannan da isasshen faɗi domin Bot ɗin ya san lokacin amfani da kowace ƙwarewa.",
     },
   },
 };

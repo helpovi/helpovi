@@ -1,20 +1,20 @@
 import { randomUUID } from "node:crypto";
 import { posix } from "node:path";
 
-import { readReach } from "@novogent/auth/bot-reach";
-import { BOT_CHAT, holderOf, solePerson } from "@novogent/auth/conversations";
-import { readSharedOne } from "@novogent/auth/shared-conversations";
-import type { Database } from "@novogent/db";
-import type { Tx } from "@novogent/db/audit";
-import { user } from "@novogent/db/schema/auth";
+import { readReach } from "@helpovi/auth/bot-reach";
+import { BOT_CHAT, holderOf, solePerson } from "@helpovi/auth/conversations";
+import { readSharedOne } from "@helpovi/auth/shared-conversations";
+import type { Database } from "@helpovi/db";
+import type { Tx } from "@helpovi/db/audit";
+import { user } from "@helpovi/db/schema/auth";
 import {
   fileContent,
   fileVersion,
   fileVersionSpace,
   handedFile,
-} from "@novogent/db/schema/file-versions";
-import { hermesPeer } from "@novogent/db/schema/installations";
-import { deliverables } from "@novogent/hermes";
+} from "@helpovi/db/schema/file-versions";
+import { hermesPeer } from "@helpovi/db/schema/installations";
+import { deliverables } from "@helpovi/hermes";
 import {
   and,
   count,

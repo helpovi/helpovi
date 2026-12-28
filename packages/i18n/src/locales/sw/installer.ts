@@ -7,7 +7,7 @@ export const installer: Translated = {
     cancelled:
       "Imesimamishwa. Hatua zilizokamilika zinabaki zilivyo. Endesha amri tena ili uendelee.",
     needsAnswer:
-      "Hakuna jibu la “{{question}}”. Endesha amri kwenye terminal, au toa jibu kama chaguo la amri (novogent help).",
+      "Hakuna jibu la “{{question}}”. Endesha amri kwenye terminal, au toa jibu kama chaguo la amri (helpovi help).",
   },
   companion: {
     title: "Unganisha Hermes na eneo la kazi lililopo",
@@ -39,7 +39,7 @@ export const installer: Translated = {
     foreign: "Jina hili ni la eneo lingine la kazi. Chagua jina jipya.",
     busy: "Usakinishaji huu wa Hermes tayari unaoanishwa au uko kwenye matengenezo. Subiri shughuli hiyo ikamilike.",
     protected:
-      "Folda hii ina usakinishaji mwingine wa Hermes. Ondoa Novogent bila kufuta data yake.",
+      "Folda hii ina usakinishaji mwingine wa Hermes. Ondoa Helpovi bila kufuta data yake.",
     options:
       "Unaweza kufanya matengenezo ya muunganisho huu bila kusasisha Hermes wala kufuta data yake. Usitumie --hermes wala --purge.",
     missing:
@@ -52,7 +52,7 @@ export const installer: Translated = {
       "Toleo hili ni la zamani kuliko lililosakinishwa. Tumia rollback kwa jina lilelile la usakinishaji.",
     affected: "Mabadiliko haya yanawagusa Bot hawa kwenye {{name}}: {{bots}}.",
     maintained:
-      "{{name}} imeunganishwa tena na eneo la kazi, na sasa inatumia Novogent {{version}}.",
+      "{{name}} imeunganishwa tena na eneo la kazi, na sasa inatumia Helpovi {{version}}.",
     removed:
       "Huduma ya muunganisho na matoleo yaliyosakinishwa yameondolewa. Folda ya Hermes, uoanishaji na eneo la kazi viko salama.",
     maintenanceFailed:
@@ -68,10 +68,10 @@ export const installer: Translated = {
   },
   help: {
     companion: "Unganisha usakinishaji mwingine wa Hermes na eneo la kazi lililopo",
-    usage: "Matumizi: novogent <command> [machaguo]",
-    onboard: "Sakinisha Novogent kwenye kompyuta hii, au endesha usakinishaji upya",
+    usage: "Matumizi: helpovi <command> [machaguo]",
+    onboard: "Sakinisha Helpovi kwenye kompyuta hii, au endesha usakinishaji upya",
     doctor: "Kagua kompyuta hii, Hermes yake na usakinishaji bila kubadilisha chochote",
-    repair: "Tafuta Hermes upya na urekebishe kinachozuia Novogent kuifikia",
+    repair: "Tafuta Hermes upya na urekebishe kinachozuia Helpovi kuifikia",
     status: "Onyesha usakinishaji na kama unajibu",
     control: "Anzisha, simamisha au anzisha upya seva (na tunnel yake)",
     logs: "Onyesha rekodi za seva; -f huendelea kuzifuatilia, --tunnel huonyesha za tunnel",
@@ -80,7 +80,7 @@ export const installer: Translated = {
     updateCheck:
       "Jaribu sasisho kwenye nakala ya data na uone lingefanya nini; toleo linalofanya kazi hubaki lilivyo",
     rollback: "Rudi kwenye toleo lililosakinishwa kabla ya hili",
-    connect: "Badilisha njia ya watu kufikia Novogent",
+    connect: "Badilisha njia ya watu kufikia Helpovi",
     quick: "Fungua anwani ya umma ya muda bila akaunti ya Cloudflare, hadi ubonyeze Ctrl+C",
     serve: "Endesha seva kwenye terminal hii (huduma huendesha amri hii)",
     uninstall: "Ondoa huduma na matoleo yaliyosakinishwa; --purge hufuta data pia",
@@ -88,10 +88,10 @@ export const installer: Translated = {
     restore:
       "Weka nakala rudufu mahali pa data ya usakinishaji huu; utaulizwa ufunguo wake wa kurejesha data",
     options: "Machaguo:",
-    home: "Folda ya usakinishaji (chaguomsingi ni ~/.novogent)",
+    home: "Folda ya usakinishaji (chaguomsingi ni ~/.helpovi)",
     lang: "Lugha ya ujumbe huu",
     yes: "Usiulize chochote, tumia jibu chaguomsingi la kila swali",
-    access: "Njia ya watu kufikia Novogent, bila kuuliza",
+    access: "Njia ya watu kufikia Helpovi, bila kuuliza",
     memory: "Andaa au usiandae Honcho ya kumbukumbu kwenye Docker, bila kuuliza",
   },
   system: {
@@ -102,10 +102,10 @@ export const installer: Translated = {
       "RAM ya kompyuta hii ni chini ya GB 2. Huenda Bot wakafanya kazi polepole au wakasimama.",
     lowDisk: "Nafasi iliyobaki kwenye diski ni chini ya GB 5.",
     inContainer:
-      "Inaonekana hii ni container. Kwenye container, ni rahisi zaidi kutumia image ya Novogent (deploy/docker).",
+      "Inaonekana hii ni container. Kwenye container, ni rahisi zaidi kutumia image ya Helpovi (deploy/docker).",
   },
   node: {
-    looking: "Inatafuta Node ya kuendesha seva ya Novogent",
+    looking: "Inatafuta Node ya kuendesha seva ya Helpovi",
     hermes: "Node {{version}} kutoka Hermes",
     system: "Node {{version}} kwenye kompyuta hii ({{path}})",
     installing: "Inaiomba Hermes isakinishe Node yake",
@@ -119,18 +119,18 @@ export const installer: Translated = {
     disk: "Diski: GB {{free}} zimebaki",
     service: "Huduma za chinichini: {{manager}}",
     serviceNone:
-      "Hakuna kidhibiti cha huduma za chinichini. Novogent itafanya kazi terminal ikiwa wazi tu",
+      "Hakuna kidhibiti cha huduma za chinichini. Helpovi itafanya kazi terminal ikiwa wazi tu",
     linger:
-      "Huduma za {{user}} husimama akiondoka kwenye akaunti. Ili Novogent iendelee kufanya kazi, endesha mara moja: sudo loginctl enable-linger {{user}}",
+      "Huduma za {{user}} husimama akiondoka kwenye akaunti. Ili Helpovi iendelee kufanya kazi, endesha mara moja: sudo loginctl enable-linger {{user}}",
     container: "Inafanya kazi ndani ya container",
     root: "Inafanya kazi kama root. Akaunti ya kawaida ni salama zaidi kwa Bot.",
     tools: "Zilizopatikana: {{tools}}",
     hermesNone: "Hakuna Hermes kwenye kompyuta hii",
     hermesWsl:
-      "Kuna Hermes iliyosakinishwa ndani ya Linux kwenye kompyuta hii (WSL): {{path}}. Novogent inahitaji iliyo kwenye Windows yenyewe. Ili kuleta mawakala wake, endesha hermes backup kwenye Linux, na Hermes ikishasakinishwa kwenye Windows, endesha hermes import huko kwa faili iliyotengenezwa.",
+      "Kuna Hermes iliyosakinishwa ndani ya Linux kwenye kompyuta hii (WSL): {{path}}. Helpovi inahitaji iliyo kwenye Windows yenyewe. Ili kuleta mawakala wake, endesha hermes backup kwenye Linux, na Hermes ikishasakinishwa kwenye Windows, endesha hermes import huko kwa faili iliyotengenezwa.",
     hermesBroken: "haifanyi kazi: {{error}}",
     hermesMethod: "imesakinishwa kwa {{method}} kwenye {{dir}}",
-    hermesOld: "ni ya zamani kuliko {{min}}, toleo la chini zaidi linalofanya kazi na Novogent",
+    hermesOld: "ni ya zamani kuliko {{min}}, toleo la chini zaidi linalofanya kazi na Helpovi",
     hermesNoClient: "Hermes hii haina programu ya Node ya kuunganisha na gateway; isasishe",
     hermesDesktop: "Programu ya Hermes ya kompyuta imesakinishwa: {{path}}",
     hermesContainer: "Kuna container ya Hermes inayofanya kazi: {{name}}",
@@ -142,9 +142,9 @@ export const installer: Translated = {
     homeNoModel: "Bado hakuna modeli iliyochaguliwa",
     homeGatewayUp: "Gateway inafanya kazi (v{{version}})",
     homeGatewayDown: "Gateway haifanyi kazi",
-    homePluginOn: "Plugin ya Novogent imewashwa ({{target}})",
-    homePluginOff: "Plugin ya Novogent imeunganishwa lakini imezimwa ({{target}})",
-    homeBotMode: "Tayari ina Bot wa Novogent",
+    homePluginOn: "Plugin ya Helpovi imewashwa ({{target}})",
+    homePluginOff: "Plugin ya Helpovi imeunganishwa lakini imezimwa ({{target}})",
+    homeBotMode: "Tayari ina Bot wa Helpovi",
   },
   hermes: {
     title: "Hermes",
@@ -161,34 +161,34 @@ export const installer: Translated = {
     folderQuestion: "Hermes yako iko kwenye folda ipi?",
     folderEmpty: "Folda hii haina Hermes. Chagua iliyo na config.yaml ya Hermes.",
     folderTaken:
-      "Folda hii ni ya Novogent iliyosakinishwa kwenye kompyuta hii. Chagua folda nyingine.",
+      "Folda hii ni ya Helpovi iliyosakinishwa kwenye kompyuta hii. Chagua folda nyingine.",
     folderNoProgram:
       "Folda hii ina mawakala wa Hermes, lakini haina programu inayowaendesha. Chagua folda nyingine. Ili kubaki na mawakala hawa, ghairi, anza tena, sakinisha Hermes mpya, na utaje folda hii ukiulizwa Bot wanaishi wapi.",
     stop: "Simama hapa",
     stopHint: "Sakinisha Hermes mwenyewe, kisha ujaribu tena",
     missingQuestion:
-      "Kompyuta hii haina Hermes ambayo Novogent inaweza kutumia. Ungependa kuisakinisha sasa?",
+      "Kompyuta hii haina Hermes ambayo Helpovi inaweza kutumia. Ungependa kuisakinisha sasa?",
     namedBroken:
-      "Hermes iliyochaguliwa kwa ajili ya Novogent haifanyi kazi ({{bin}}: {{problem}}). Hakuna kilichobadilishwa. Rekebisha Hermes hiyo au chagua nyingine, kisha ujaribu tena.",
+      "Hermes iliyochaguliwa kwa ajili ya Helpovi haifanyi kazi ({{bin}}: {{problem}}). Hakuna kilichobadilishwa. Rekebisha Hermes hiyo au chagua nyingine, kisha ujaribu tena.",
     namedNoClient:
-      "Hermes iliyochaguliwa kwa ajili ya Novogent ({{bin}}) haina programu ya kuiunganisha Novogent na gateway. Hakuna kilichobadilishwa. Sasisha Hermes hiyo au chagua nyingine, kisha ujaribu tena.",
-    stopped: "Imesimamishwa. Sakinisha Hermes ({{url}}), kisha uendeshe novogent onboard tena.",
+      "Hermes iliyochaguliwa kwa ajili ya Helpovi ({{bin}}) haina programu ya kuiunganisha Helpovi na gateway. Hakuna kilichobadilishwa. Sasisha Hermes hiyo au chagua nyingine, kisha ujaribu tena.",
+    stopped: "Imesimamishwa. Sakinisha Hermes ({{url}}), kisha uendeshe helpovi onboard tena.",
     stopped_app:
-      "Imesimamishwa. Sakinisha Hermes ({{url}}), kisha usakinishe Novogent kwenye kompyuta hii tena.",
+      "Imesimamishwa. Sakinisha Hermes ({{url}}), kisha usakinishe Helpovi kwenye kompyuta hii tena.",
     updating: "Inasasisha Hermes kwa kisasishaji chake",
     updateFailed: "Kusasisha Hermes kumeisha kwa msimbo {{code}}.",
     installing: "Inaendesha kisakinishi cha Hermes ({{url}})",
     installFailed: "Kisakinishi cha Hermes kimeisha kwa msimbo {{code}}.",
     installerChanged:
-      "Kisakinishi cha Hermes kilichopakuliwa si kile ambacho Novogent inatarajia ({{url}}). Hakuna kilichoendeshwa.",
+      "Kisakinishi cha Hermes kilichopakuliwa si kile ambacho Helpovi inatarajia ({{url}}). Hakuna kilichoendeshwa.",
     installerUnreachable:
       "Imeshindwa kupakua kisakinishi cha Hermes ({{url}}). Hakuna kilichoendeshwa. Angalia intaneti ya kompyuta hii.",
     retry: "Jaribu tena",
     installed: "Hermes imesakinishwa",
     notSettled:
-      "Hata baada ya kusakinisha na kusasisha, bado hakuna Hermes ambayo Novogent inaweza kutumia. Endesha novogent doctor ili uone sababu.",
+      "Hata baada ya kusakinisha na kusasisha, bado hakuna Hermes ambayo Helpovi inaweza kutumia. Endesha helpovi doctor ili uone sababu.",
     notSettled_app:
-      "Hata baada ya kusakinisha na kusasisha, bado hakuna Hermes ambayo Novogent inaweza kutumia. Kwenye menyu, fungua Novogent ya kompyuta hii > Kagua kompyuta hii.",
+      "Hata baada ya kusakinisha na kusasisha, bado hakuna Hermes ambayo Helpovi inaweza kutumia. Kwenye menyu, fungua Helpovi ya kompyuta hii > Kagua kompyuta hii.",
     preparing: "Inaandaa Hermes ya eneo la kazi",
     prepared: "Hermes iko tayari",
   },
@@ -202,7 +202,7 @@ export const installer: Translated = {
     existingHint_other: "{{path}}; mawakala wake {{count}} watakuwa Bot",
     existingNew: "{{path}}, inaundwa sasa",
     folder: "Kwenye Hermes iliyo kwenye folda nyingine",
-    sharedGateway: "Gateway ya Hermes yako inafanya kazi. Novogent itaitumia pia.",
+    sharedGateway: "Gateway ya Hermes yako inafanya kazi. Helpovi itaitumia pia.",
   },
   workspace: {
     question: "Folda ya faili na miradi ya Bot",
@@ -212,18 +212,18 @@ export const installer: Translated = {
   },
   port: {
     invalid: "{{port}} si namba ya port (1 hadi 65535).",
-    moved: "Port {{from}} inatumika tayari, kwa hiyo Novogent itatumia {{to}}.",
+    moved: "Port {{from}} inatumika tayari, kwa hiyo Helpovi itatumia {{to}}.",
     busy: "Kuna programu nyingine inayotumia port {{port}}.",
   },
   access: {
-    question: "Watu wataifikiaje Novogent?",
+    question: "Watu wataifikiaje Helpovi?",
     addressUsed: "Eneo lingine la kazi linatumia anwani hii. Chagua hostname tofauti.",
-    invalidHostname: "Weka hostname kama novogent.example.com, bila https://.",
+    invalidHostname: "Weka hostname kama helpovi.example.com, bila https://.",
     local: {
       label: "Kompyuta hii pekee",
-      hint: "http://localhost; unaweza kuongeza njia ya kuifikia kutoka kwingine wakati wowote kwenye Mipangilio > Ufikiaji wa mbali, au kwa novogent connect",
+      hint: "http://localhost; unaweza kuongeza njia ya kuifikia kutoka kwingine wakati wowote kwenye Mipangilio > Ufikiaji wa mbali, au kwa helpovi connect",
       hint_app:
-        "http://localhost; unaweza kuongeza njia ya kuifikia kutoka kwingine wakati wowote kwenye menyu, chini ya Novogent ya kompyuta hii",
+        "http://localhost; unaweza kuongeza njia ya kuifikia kutoka kwingine wakati wowote kwenye menyu, chini ya Helpovi ya kompyuta hii",
     },
     lan: {
       label: "Mtandao wa ndani",
@@ -239,7 +239,7 @@ export const installer: Translated = {
       downloading: "Inapakua cloudflared",
       downloaded: "cloudflared imepakuliwa",
       needsLogin:
-        "Kuingia kwenye Cloudflare kunahitaji kivinjari. Endesha novogent connect kwenye terminal, au chagua njia ya tokeni (cloudflare-token).",
+        "Kuingia kwenye Cloudflare kunahitaji kivinjari. Endesha helpovi connect kwenye terminal, au chagua njia ya tokeni (cloudflare-token).",
       loginNote:
         "Ukurasa wa Cloudflare utafunguka kwenye kivinjari: ingia, chagua kikoa, kisha uidhinishe. Kivinjari kisipofunguka, fungua kiungo ambacho cloudflared itaonyesha.",
       loginFailed: "Kuingia kwenye Cloudflare hakukukamilika.",
@@ -270,27 +270,27 @@ export const installer: Translated = {
     },
     proxy: {
       address:
-        "Anwani ya IP ya kompyuta ya proxy (Novogent huiamini hiyo pekee kuhusu anayetembelea ni nani)",
+        "Anwani ya IP ya kompyuta ya proxy (Helpovi huiamini hiyo pekee kuhusu anayetembelea ni nani)",
       invalidAddress: "Weka anwani ya IP, kama 192.168.1.10.",
       label: "Kikoa changu mwenyewe na reverse proxy",
       hint: "Caddy, nginx, Traefik au proxy nyingine iliyo mbele ya kompyuta hii",
       url: "Anwani ambayo watu hufungua",
-      invalid: "Weka anwani kamili, kama https://novogent.example.com.",
+      invalid: "Weka anwani kamili, kama https://helpovi.example.com.",
       remote:
-        "Proxy iko kwenye kompyuta nyingine? Ikiwa ndivyo, Novogent itapokea miunganisho kutoka kwenye mtandao, si kompyuta hii pekee.",
+        "Proxy iko kwenye kompyuta nyingine? Ikiwa ndivyo, Helpovi itapokea miunganisho kutoka kwenye mtandao, si kompyuta hii pekee.",
       snippet: "Mipangilio ya proxy (imehifadhiwa pia kwenye {{folder}})",
     },
   },
   app: {
-    installing: "Inasakinisha Novogent",
-    installed: "Novogent {{folder}} imesakinishwa",
+    installing: "Inasakinisha Helpovi",
+    installed: "Helpovi {{folder}} imesakinishwa",
   },
   plugin: {
-    enabling: "Inawasha plugin ya Novogent kwenye Hermes",
+    enabling: "Inawasha plugin ya Helpovi kwenye Hermes",
     enabled: "Plugin imewashwa",
     keptFolder: "Folda ya plugin imeachwa ilivyo",
     keptFolderNote:
-      "Hermes tayari ina folda yake ya plugins/novogent, kwa hiyo imeachwa ilivyo. Ili kutumia plugin ya toleo hili, iondoe, kisha ujaribu tena.",
+      "Hermes tayari ina folda yake ya plugins/helpovi, kwa hiyo imeachwa ilivyo. Ili kutumia plugin ya toleo hili, iondoe, kisha ujaribu tena.",
     reloading: "Inapakia plugin mpya kwenye Hermes",
     reloaded_one: "Hermes inatumia plugin mpya kwa Bot {{count}}",
     reloaded_other: "Hermes inatumia plugin mpya kwa Bot {{count}}",
@@ -305,40 +305,39 @@ export const installer: Translated = {
     installing: "Inaweka gateway ya Hermes kama huduma",
     installed: "Huduma ya gateway ya Hermes iko tayari",
     failed:
-      "Imeshindwa kuweka huduma ya gateway ya Hermes; seva ya Novogent itaanzisha gateway ikiihitaji",
-    stopping: "Inasimamisha gateway ya Hermes ya Bot wa Novogent",
+      "Imeshindwa kuweka huduma ya gateway ya Hermes; seva ya Helpovi itaanzisha gateway ikiihitaji",
+    stopping: "Inasimamisha gateway ya Hermes ya Bot wa Helpovi",
     stopped: "Gateway ya Hermes imesimama",
     notStopped: "Gateway ya Hermes haikusimama; Bot wake wataendelea na kazi hadi izimike",
-    checking: "Inaangalia kama Novogent inaifikia Hermes",
-    reachable: "Novogent inaifikia Hermes",
-    unreachable: "Novogent imeshindwa kufikia Hermes",
+    checking: "Inaangalia kama Helpovi inaifikia Hermes",
+    reachable: "Helpovi inaifikia Hermes",
+    unreachable: "Helpovi imeshindwa kufikia Hermes",
     reasonTitle: "Ujumbe kutoka Hermes",
     repairLater:
-      "Bot hawawezi kujibu hadi Novogent iifikie Hermes. Ukishatatua tatizo lililoonyeshwa hapo juu, novogent repair itakagua muunganisho na kuurekebisha.",
+      "Bot hawawezi kujibu hadi Helpovi iifikie Hermes. Ukishatatua tatizo lililoonyeshwa hapo juu, helpovi repair itakagua muunganisho na kuurekebisha.",
     repairLater_app:
-      "Bot hawawezi kujibu hadi Novogent iifikie Hermes. Ukishatatua tatizo lililoonyeshwa hapo juu, fungua Novogent ya kompyuta hii > Rekebisha muunganisho na Hermes kwenye menyu.",
+      "Bot hawawezi kujibu hadi Helpovi iifikie Hermes. Ukishatatua tatizo lililoonyeshwa hapo juu, fungua Helpovi ya kompyuta hii > Rekebisha muunganisho na Hermes kwenye menyu.",
   },
   service: {
     installing: "Inaweka huduma ya chinichini",
     installed: "Huduma iko tayari ({{manager}})",
-    starting: "Inaanzisha Novogent",
-    started: "Novogent imeanza",
-    unavailable:
-      "Kompyuta hii haina kidhibiti cha huduma za chinichini. Anzisha Novogent mwenyewe.",
+    starting: "Inaanzisha Helpovi",
+    started: "Helpovi imeanza",
+    unavailable: "Kompyuta hii haina kidhibiti cha huduma za chinichini. Anzisha Helpovi mwenyewe.",
     linger:
-      "Huduma za {{user}} husimama akiondoka kwenye akaunti. Ili Novogent iendelee kufanya kazi, endesha mara moja: sudo loginctl enable-linger {{user}}",
-    lingerOn: "Novogent itaendelea kufanya kazi hata ukiondoka kwenye akaunti",
-    runYourself: "Anzisha Novogent kwa amri hii",
+      "Huduma za {{user}} husimama akiondoka kwenye akaunti. Ili Helpovi iendelee kufanya kazi, endesha mara moja: sudo loginctl enable-linger {{user}}",
+    lingerOn: "Helpovi itaendelea kufanya kazi hata ukiondoka kwenye akaunti",
+    runYourself: "Anzisha Helpovi kwa amri hii",
   },
   health: {
     waiting: "Inasubiri seva ijibu",
     up: "Seva inajibu (v{{version}})",
     timeout: "Seva haikujibu ndani ya sekunde 90",
-    failed: "Novogent haikuanza.",
+    failed: "Helpovi haikuanza.",
     logsTitle: "Angalia sababu kwa amri hii",
   },
   done: {
-    title: "Novogent iko tayari",
+    title: "Helpovi iko tayari",
     open: "Fungua {{url}}",
     addresses: "Inapatikana pia kwenye:",
     ownerLink:
@@ -346,20 +345,20 @@ export const installer: Translated = {
     ownerCode: "Msimbo wa maandalizi, ukiandika anwani mwenyewe: {{code}}",
     model:
       "Kisha programu itakuomba akaunti ya modeli, na Bot wa kwanza atakusubiri kwenye gumzo lake.",
-    connectLater: "Ili kuifikia kutoka kwenye simu au kwingine: novogent connect",
+    connectLater: "Ili kuifikia kutoka kwenye simu au kwingine: helpovi connect",
     outro: "Imekamilika.",
   },
   onboard: {
-    title: "Novogent {{version}}",
+    title: "Helpovi {{version}}",
     again:
-      "Novogent {{version}} tayari imesakinishwa kwenye {{home}}. Data ya eneo la kazi itabaki, na kitakachobadilika ni unachochagua tu.",
+      "Helpovi {{version}} tayari imesakinishwa kwenye {{home}}. Data ya eneo la kazi itabaki, na kitakachobadilika ni unachochagua tu.",
     applying: "Inasakinisha",
     stopped: "Usakinishaji umesimamishwa.",
   },
   doctor: {
-    title: "Ukaguzi wa Novogent",
-    noInstall: "Novogent bado haijasakinishwa kwenye {{home}} (novogent onboard).",
-    noInstall_app: "Novogent bado haijasakinishwa kwenye {{home}}.",
+    title: "Ukaguzi wa Helpovi",
+    noInstall: "Helpovi bado haijasakinishwa kwenye {{home}} (helpovi onboard).",
+    noInstall_app: "Helpovi bado haijasakinishwa kwenye {{home}}.",
     done: "Ukaguzi umekamilika. Hakuna kilichobadilishwa.",
   },
   status: {
@@ -389,25 +388,25 @@ export const installer: Translated = {
     },
   },
   manage: {
-    notInstalled: "Novogent haijasakinishwa kwenye {{home}} (novogent onboard).",
-    notInstalled_app: "Novogent haijasakinishwa kwenye {{home}}.",
-    noService: "Usakinishaji huu hauna huduma ya chinichini. Uendeshe kwa novogent serve.",
+    notInstalled: "Helpovi haijasakinishwa kwenye {{home}} (helpovi onboard).",
+    notInstalled_app: "Helpovi haijasakinishwa kwenye {{home}}.",
+    noService: "Usakinishaji huu hauna huduma ya chinichini. Uendeshe kwa helpovi serve.",
     noService_app:
       "Usakinishaji huu hauna huduma ya chinichini, kwa hiyo programu haiwezi kuuanzisha wala kuusimamisha.",
     started: "Imeanzishwa",
     stopped: "Imesimamishwa",
     restarted: "Imeanzishwa upya",
-    restartYourself: "Anzisha upya novogent serve inayofanya kazi ili utumie toleo jipya.",
-    restartYourself_app: "Anzisha upya Novogent mahali inapofanya kazi ili utumie toleo jipya.",
+    restartYourself: "Anzisha upya helpovi serve inayofanya kazi ili utumie toleo jipya.",
+    restartYourself_app: "Anzisha upya Helpovi mahali inapofanya kazi ili utumie toleo jipya.",
   },
   memory: {
-    ask: "Ungependa kuandaa kumbukumbu kwenye kompyuta hii? Novogent itapakua Honcho, huduma ya kumbukumbu, kwenye Docker sasa, kisha itaianzisha ukichagua modeli za kumbukumbu kwenye programu.",
+    ask: "Ungependa kuandaa kumbukumbu kwenye kompyuta hii? Helpovi itapakua Honcho, huduma ya kumbukumbu, kwenye Docker sasa, kisha itaianzisha ukichagua modeli za kumbukumbu kwenye programu.",
     preparing: "Inapakua Honcho ya kumbukumbu (mara ya kwanza huchukua dakika chache)",
     prepared: "Honcho ya kumbukumbu imepakuliwa",
     turnOn:
       "Ili kuwasha kumbukumbu, chagua modeli zake kwenye programu, Mipangilio > Kumbukumbu, kisha uchague “Andaa kumbukumbu”.",
     elsewhere:
-      "Kumbukumbu hutumia Honcho. Novogent huiandaa yenyewe kwenye Linux na macOS; hapa, unganisha Honcho unayoiendesha mwenyewe kwenye programu, Mipangilio > Kumbukumbu.",
+      "Kumbukumbu hutumia Honcho. Helpovi huiandaa yenyewe kwenye Linux na macOS; hapa, unganisha Honcho unayoiendesha mwenyewe kwenye programu, Mipangilio > Kumbukumbu.",
     docker: {
       missing:
         "Kumbukumbu hutumia Honcho kwenye Docker, ambayo haipo kwenye kompyuta hii. Sakinisha Docker pamoja na Compose, kisha uandae kumbukumbu kwenye programu, Mipangilio > Kumbukumbu.",
@@ -417,7 +416,7 @@ export const installer: Translated = {
         "Kumbukumbu hutumia Honcho kwenye Docker, na Docker inaikataa akaunti hii ya kompyuta. Iongeze kwenye kikundi cha docker, kisha uandae kumbukumbu kwenye programu, Mipangilio > Kumbukumbu.",
     },
     problems: {
-      unsupported: "Novogent huandaa Honcho ya kumbukumbu yenyewe kwenye Linux na macOS pekee.",
+      unsupported: "Helpovi huandaa Honcho ya kumbukumbu yenyewe kwenye Linux na macOS pekee.",
       noDocker: "Docker yenye Compose haipo.",
       dockerStopped: "Docker haifanyi kazi.",
       dockerDenied: "Docker inaikataa akaunti hii ya kompyuta.",
@@ -437,36 +436,36 @@ export const installer: Translated = {
       "Honcho ya kumbukumbu inaendelea kufanya kazi kwa toleo lake la awali. Hakikisha Docker inafanya kazi, kisha usasishe tena.",
   },
   update: {
-    title: "Inasasisha Novogent",
+    title: "Inasasisha Helpovi",
     done: "Imesasishwa.",
-    same: "Novogent {{version}} tayari inatumia toleo hili.",
+    same: "Helpovi {{version}} tayari inatumia toleo hili.",
     older:
-      "Hili ni toleo {{version}}, la zamani kuliko {{installed}} lililosakinishwa. Ili kurudi kwenye toleo la awali, tumia novogent rollback.",
+      "Hili ni toleo {{version}}, la zamani kuliko {{installed}} lililosakinishwa. Ili kurudi kwenye toleo la awali, tumia helpovi rollback.",
     older_app:
-      "Programu hii ina toleo {{version}}, la zamani kuliko {{installed}} lililosakinishwa. Ili kurudi nyuma, fungua Novogent ya kompyuta hii > Rudi kwenye toleo la awali kwenye menyu.",
+      "Programu hii ina toleo {{version}}, la zamani kuliko {{installed}} lililosakinishwa. Ili kurudi nyuma, fungua Helpovi ya kompyuta hii > Rudi kwenye toleo la awali kwenye menyu.",
     busy: "Nakala rudufu inahifadhiwa au kurejeshwa sasa. Sasisha shughuli hiyo ikimalizika.",
-    checkTitle: "Inakagua sasisho la Novogent {{version}}",
+    checkTitle: "Inakagua sasisho la Helpovi {{version}}",
     checkInstalled: "Faili za toleo jipya zinasakinishwa bila tatizo",
     checkBefore: "Kabla ya kusasisha",
     checkOneWay:
-      "Sasisho hili huwapa Bot utambulisho mpya, na likishafanikiwa, novogent rollback haiwezi kulitendua. Nakili diski ya kompyuta hii kwanza.",
+      "Sasisho hili huwapa Bot utambulisho mpya, na likishafanikiwa, helpovi rollback haiwezi kulitendua. Nakili diski ya kompyuta hii kwanza.",
     checkHermes:
       "Sasisho hili pia huipeleka Hermes kwenye toleo lake jipya zaidi, na hatua hiyo haiwezi kutenduliwa.",
     checkUntried:
       "Ukaguzi hauwezi kujaribu kuanzisha toleo jipya. Lisipoanza, sasisho hurudisha toleo hili.",
     checkDone:
-      "Sasisho limefanya kazi bila tatizo kwenye nakala ya data yako. Hakuna kilichobadilika: Novogent {{version}} imeendelea kufanya kazi. Endesha novogent update ili ulisakinishe.",
+      "Sasisho limefanya kazi bila tatizo kwenye nakala ya data yako. Hakuna kilichobadilika: Helpovi {{version}} imeendelea kufanya kazi. Endesha helpovi update ili ulisakinishe.",
     checkFailed:
-      "Sasisho lingesimama hapa. Hakuna kilichobadilika: Novogent {{version}} imeendelea kufanya kazi.",
+      "Sasisho lingesimama hapa. Hakuna kilichobadilika: Helpovi {{version}} imeendelea kufanya kazi.",
     diskFilled:
       "Hifadhidata ya kumbukumbu ilipokuwa ikihifadhiwa, diski ilijaa. Ongeza nafasi kwenye diski, kisha usasishe tena.",
     noRoom: "Sasisho linahitaji nafasi ya {{needed}} kwenye diski hii, lakini imebaki {{free}}.",
     hermesNeeded:
       "Toleo hili linahitaji Hermes {{min}} au jipya zaidi, na iliyosakinishwa ni {{version}}. Hermes itasasishwa baada ya toleo jipya kujaribiwa kwenye nakala ya data yako.",
     hermesOld:
-      "Hermes bado iko kwenye toleo {{version}}, na toleo hili la Novogent linahitaji {{min}} au jipya zaidi. Novogent haikubadilishwa. Sasisha Hermes, kisha usasishe Novogent tena.",
+      "Hermes bado iko kwenye toleo {{version}}, na toleo hili la Helpovi linahitaji {{min}} au jipya zaidi. Helpovi haikubadilishwa. Sasisha Hermes, kisha usasishe Helpovi tena.",
     hermesUntested:
-      "Toleo hili la Novogent bado halijajaribiwa na Hermes {{version}}; jipya zaidi lililojaribiwa ni {{tested}}. Mipangilio > Seva huonyesha kama kuna sehemu ya Novogent iliyoathirika.",
+      "Toleo hili la Helpovi bado halijajaribiwa na Hermes {{version}}; jipya zaidi lililojaribiwa ni {{tested}}. Mipangilio > Seva huonyesha kama kuna sehemu ya Helpovi iliyoathirika.",
     stopping: "Inasimamisha seva",
     stopped: "Seva imesimama",
     saving: "Inahifadhi hifadhidata ilivyo",
@@ -514,45 +513,45 @@ export const installer: Translated = {
     trialFailed: "Mabadiliko ya hifadhidata ya toleo jipya yameshindwa kwenye nakala",
     stoppedBy: "Kilichosimamisha sasisho",
     unchanged:
-      "Hakuna kilichobadilika: Novogent {{version}} inafanya kazi tena, na data yake iko ilivyokuwa.",
+      "Hakuna kilichobadilika: Helpovi {{version}} inafanya kazi tena, na data yake iko ilivyokuwa.",
     stillDown:
-      "Hakuna kilichobadilika, lakini Novogent {{version}} haikujibu ilipoanza tena. Angalia sababu kwa novogent logs.",
+      "Hakuna kilichobadilika, lakini Helpovi {{version}} haikujibu ilipoanza tena. Angalia sababu kwa helpovi logs.",
     stillDown_app:
-      "Hakuna kilichobadilika, lakini Novogent {{version}} haikujibu ilipoanza tena. Ili kujua sababu, fungua Novogent ya kompyuta hii > Rekodi za seva kwenye menyu.",
-    waiting: "Inasubiri Novogent {{version}} ijibu",
-    noAnswer: "Novogent {{version}} haikujibu",
-    didNotStart: "Novogent {{version}} haikuanza.",
+      "Hakuna kilichobadilika, lakini Helpovi {{version}} haikujibu ilipoanza tena. Ili kujua sababu, fungua Helpovi ya kompyuta hii > Rekodi za seva kwenye menyu.",
+    waiting: "Inasubiri Helpovi {{version}} ijibu",
+    noAnswer: "Helpovi {{version}} haikujibu",
+    didNotStart: "Helpovi {{version}} haikuanza.",
     serverOutput: "Rekodi za mwisho za seva:",
     reverting: "Inarudi kwenye {{version}}, na hifadhidata kama ilivyokuwa kabla ya kusasisha",
     reverted:
-      "Novogent {{version}} inafanya kazi tena, na data yake iko kama ilivyokuwa kabla ya kusasisha. Sasisho halikuwekwa.",
+      "Helpovi {{version}} inafanya kazi tena, na data yake iko kama ilivyokuwa kabla ya kusasisha. Sasisho halikuwekwa.",
     revertFailed:
-      "Novogent {{version}} pia haikuanza. Hifadhidata kama ilivyokuwa kabla ya kusasisha iko kwenye {{file}}. Angalia sababu kwa novogent logs.",
+      "Helpovi {{version}} pia haikuanza. Hifadhidata kama ilivyokuwa kabla ya kusasisha iko kwenye {{file}}. Angalia sababu kwa helpovi logs.",
     revertFailed_app:
-      "Novogent {{version}} pia haikuanza. Hifadhidata kama ilivyokuwa kabla ya kusasisha iko kwenye {{file}}. Ili kujua sababu, fungua Novogent ya kompyuta hii > Rekodi za seva kwenye menyu.",
-    cannotRevert: "Hakuna toleo la awali la kurejesha. Angalia sababu kwa novogent logs.",
+      "Helpovi {{version}} pia haikuanza. Hifadhidata kama ilivyokuwa kabla ya kusasisha iko kwenye {{file}}. Ili kujua sababu, fungua Helpovi ya kompyuta hii > Rekodi za seva kwenye menyu.",
+    cannotRevert: "Hakuna toleo la awali la kurejesha. Angalia sababu kwa helpovi logs.",
     cannotRevert_app:
-      "Hakuna toleo la awali la kurejesha. Ili kujua sababu, fungua Novogent ya kompyuta hii > Rekodi za seva kwenye menyu.",
+      "Hakuna toleo la awali la kurejesha. Ili kujua sababu, fungua Helpovi ya kompyuta hii > Rekodi za seva kwenye menyu.",
   },
   connect: {
-    title: "Njia ya watu kufikia Novogent",
+    title: "Njia ya watu kufikia Helpovi",
     address: "Anwani mpya",
-    done: "Sasa Novogent inapatikana kwenye {{url}}.",
+    done: "Sasa Helpovi inapatikana kwenye {{url}}.",
   },
   quick: {
     starting: "Inafungua anwani ya muda",
     ready: "Anwani ya muda (hadi Ctrl+C)",
     temporary:
-      "Mtu yeyote mwenye anwani hii anaweza kufika kwenye ukurasa wa kuingia. Hubadilika kila mara; kwa anwani ya kudumu, tumia novogent connect.",
+      "Mtu yeyote mwenye anwani hii anaweza kufika kwenye ukurasa wa kuingia. Hubadilika kila mara; kwa anwani ya kudumu, tumia helpovi connect.",
     closed: "Anwani ya muda imefungwa.",
   },
   backup: {
-    title: "Inahifadhi nakala ya Novogent",
+    title: "Inahifadhi nakala ya Helpovi",
     off: "Nakala rudufu bado hazina ufunguo wa kurejesha data. Ziwashe kwenye programu, Mipangilio > Nakala rudufu; ufunguo utaonyeshwa mara moja tu.",
     steps: {
       hermes:
         "Inahifadhi nakala ya Hermes: kila Bot, mazungumzo, kumbukumbu, ujuzi, taratibu na maelezo yake ya kuingia",
-      database: "Inahifadhi nakala ya hifadhidata na siri za Novogent",
+      database: "Inahifadhi nakala ya hifadhidata na siri za Helpovi",
       memory: "Inahifadhi nakala ya hifadhidata ya kumbukumbu",
       archive: "Inasimba nakala rudufu kwa ufunguo wa kurejesha data, pamoja na folda ya kazi",
       folder: "Inainakili kwenye folda ya nakala rudufu",
@@ -560,11 +559,11 @@ export const installer: Translated = {
     },
     problems: {
       off: "Nakala rudufu bado hazina ufunguo wa kurejesha data.",
-      notInstalled: "Novogent haijasakinishwa hapa.",
+      notInstalled: "Helpovi haijasakinishwa hapa.",
       busy: "Nakala rudufu nyingine inahifadhiwa au kurejeshwa sasa.",
       changed: "Bot walikuwa kazini nakala rudufu ilipokuwa inatengenezwa. Jaribu tena wakimaliza.",
       hermes: "Hermes imeshindwa kuhifadhi nakala yake.",
-      database: "Imeshindwa kusoma hifadhidata ya Novogent.",
+      database: "Imeshindwa kusoma hifadhidata ya Helpovi.",
       archive: "Imeshindwa kuandika faili ya nakala rudufu. Angalia nafasi iliyobaki kwenye diski.",
     },
     done: "Nakala imehifadhiwa: {{file}} ({{size}})",
@@ -575,9 +574,9 @@ export const installer: Translated = {
     missingHermesFiles:
       "Hermes iliacha baadhi ya faili kwenye sehemu yake; nyingine zote zimo kwenye nakala rudufu.",
     missingMemoryElsewhere:
-      "Hifadhidata ya kumbukumbu haimo kwenye nakala rudufu hii: huduma yake inafanya kazi kando na Novogent. Hifadhi nakala yake pale inapofanya kazi.",
+      "Hifadhidata ya kumbukumbu haimo kwenye nakala rudufu hii: huduma yake inafanya kazi kando na Helpovi. Hifadhi nakala yake pale inapofanya kazi.",
     otherUser:
-      "Amri hii lazima iendeshwe na mtumiaji yuleyule anayeendesha Novogent, la sivyo itaacha faili ambazo Novogent haiwezi kuzisoma. Kwenye container, ongeza --user hermes mara tu baada ya docker exec au docker compose exec.",
+      "Amri hii lazima iendeshwe na mtumiaji yuleyule anayeendesha Helpovi, la sivyo itaacha faili ambazo Helpovi haiwezi kuzisoma. Kwenye container, ongeza --user hermes mara tu baada ya docker exec au docker compose exec.",
     folderFailed: "Imeshindwa kunakili kwenye folda ya nakala rudufu.",
     s3Failed: "Imeshindwa kupakia kwenye hifadhi ya S3.",
   },
@@ -590,32 +589,32 @@ export const installer: Translated = {
     opening: "Inafungua nakala rudufu",
     opened: "Imefungua nakala rudufu ya {{date}}",
     wrongKey: "Ufunguo huu wa kurejesha data haufungui nakala rudufu hii.",
-    notABackup: "Faili hii si nakala rudufu ya Novogent, au imeharibika.",
+    notABackup: "Faili hii si nakala rudufu ya Helpovi, au imeharibika.",
     otherVersion:
-      "Nakala rudufu hii ilitengenezwa na toleo lingine la Novogent au Hermes, kwa hiyo hakuna kilichobadilishwa. Irejeshe kwa toleo lililoitengeneza, kisha usasishe baada ya hapo.",
+      "Nakala rudufu hii ilitengenezwa na toleo lingine la Helpovi au Hermes, kwa hiyo hakuna kilichobadilishwa. Irejeshe kwa toleo lililoitengeneza, kisha usasishe baada ya hapo.",
     otherAccess:
-      "Novogent hii tayari ina akaunti, na zinatofautiana na zilizo kwenye nakala rudufu, kwa hiyo hakuna kilichobadilishwa. Rejesha nakala rudufu kwenye Novogent mpya na tupu kabla mtu yeyote hajafungua akaunti humo.",
+      "Helpovi hii tayari ina akaunti, na zinatofautiana na zilizo kwenye nakala rudufu, kwa hiyo hakuna kilichobadilishwa. Rejesha nakala rudufu kwenye Helpovi mpya na tupu kabla mtu yeyote hajafungua akaunti humo.",
     nextStart:
-      "Nakala rudufu imekaguliwa na iko tayari. Novogent inasimama sasa na itaiweka mahali pake container yake ikianza tena. Container isipoanza yenyewe ndani ya dakika moja, ianzishe. Rekodi zake zitasema urejeshaji ukikamilika.",
+      "Nakala rudufu imekaguliwa na iko tayari. Helpovi inasimama sasa na itaiweka mahali pake container yake ikianza tena. Container isipoanza yenyewe ndani ya dakika moja, ianzishe. Rekodi zake zitasema urejeshaji ukikamilika.",
     nextStartUndo: "Ili kutendua baadaye, rejesha {{file}} kwa ufunguo uleule wa kurejesha data.",
     summaryTitle: "Vilivyomo kwenye nakala rudufu",
-    summary: "Ilihifadhiwa {{date}} na Novogent {{novogent}}, pamoja na Hermes {{hermes}}.",
+    summary: "Ilihifadhiwa {{date}} na Helpovi {{helpovi}}, pamoja na Hermes {{hermes}}.",
     summaryMemory: "Hifadhidata ya kumbukumbu imo.",
     summaryNoMemory: "Hifadhidata ya kumbukumbu haimo.",
     undoPoint: "Inahifadhi nakala ya usakinishaji huu kwanza, ili urejeshaji uweze kutenduliwa",
     undoPointMade: "Nakala ya usakinishaji huu iko kwenye {{file}}",
-    stopping: "Inasimamisha Novogent na Bot wake",
+    stopping: "Inasimamisha Helpovi na Bot wake",
     steps: {
       hermes: "Inarejesha Hermes: kila Bot, mazungumzo, kumbukumbu na maelezo yake ya kuingia",
-      database: "Inarejesha hifadhidata na siri ya Novogent",
+      database: "Inarejesha hifadhidata na siri ya Helpovi",
       workspace: "Inarejesha folda ya kazi",
       memory: "Inarejesha hifadhidata ya kumbukumbu na kuanzisha Honcho yake",
     },
     hermesNote: "Hermes iliacha baadhi ya faili:",
     hermesRefused:
       "Hermes imekataa nakala rudufu na haikurejesha chochote. Usakinishaji huu haujabadilika.",
-    unchanged: "Novogent inafanya kazi tena kama ilivyokuwa.",
-    startYourself: "Anzisha Novogent tena: usakinishaji huu hauna huduma ya kuianzisha.",
+    unchanged: "Helpovi inafanya kazi tena kama ilivyokuwa.",
+    startYourself: "Anzisha Helpovi tena: usakinishaji huu hauna huduma ya kuianzisha.",
     workspaceAside: "Folda ya kazi iliyokuwa hapa sasa ni {{folder}}.",
     memoryFailed:
       "Imeshindwa kurejesha Honcho ya kumbukumbu: {{problem}} Bot hawataweza kufikia kumbukumbu hadi ifanye kazi tena.",
@@ -629,33 +628,32 @@ export const installer: Translated = {
     newerData:
       "Hakuna kilichobadilishwa. Toleo unalotumia sasa limebadilisha hifadhidata, kwa hiyo toleo la awali haliwezi kuifungua.",
     savedData:
-      "Hifadhidata kama ilivyokuwa kabla ya sasisho hilo iko {{saved}}. Ili kuirudia, endesha novogent stop, hamishia folda nyingine {{file}} na faili zilizo kando yake zinazoishia na -wal, -shm na -journal, nakili hifadhidata iliyohifadhiwa kwenye {{file}}, kisha uendeshe novogent rollback tena. Yaliyorekodiwa kwenye Novogent tangu sasisho hayatakuwepo.",
+      "Hifadhidata kama ilivyokuwa kabla ya sasisho hilo iko {{saved}}. Ili kuirudia, endesha helpovi stop, hamishia folda nyingine {{file}} na faili zilizo kando yake zinazoishia na -wal, -shm na -journal, nakili hifadhidata iliyohifadhiwa kwenye {{file}}, kisha uendeshe helpovi rollback tena. Yaliyorekodiwa kwenye Helpovi tangu sasisho hayatakuwepo.",
     none: "Hakuna toleo la awali la kurejesha.",
     done: "Imerudi kwenye {{folder}}.",
   },
   repair: {
-    title: "Inarekebisha muunganisho wa Novogent na Hermes",
+    title: "Inarekebisha muunganisho wa Helpovi na Hermes",
     noVersion:
-      "Usakinishaji huu hauna toleo la kurekebisha. Endesha novogent onboard ili usakinishe Novogent tena.",
+      "Usakinishaji huu hauna toleo la kurekebisha. Endesha helpovi onboard ili usakinishe Helpovi tena.",
     noVersion_app:
-      "Usakinishaji huu hauna toleo la kurekebisha. Ili kusakinisha Novogent tena, fungua Novogent ya kompyuta hii > Endesha usakinishaji upya kwenye menyu.",
-    moved: "Sasa Novogent inaendesha Hermes kutoka {{to}} (awali ilikuwa {{from}})",
+      "Usakinishaji huu hauna toleo la kurekebisha. Ili kusakinisha Helpovi tena, fungua Helpovi ya kompyuta hii > Endesha usakinishaji upya kwenye menyu.",
+    moved: "Sasa Helpovi inaendesha Hermes kutoka {{to}} (awali ilikuwa {{from}})",
     gateway: "Inasasisha huduma ya gateway ya Hermes",
     gatewayStarted: "Huduma ya gateway ya Hermes imesasishwa na inafanya kazi",
     gatewayFailed: "Huduma ya gateway ya Hermes haikuanza",
-    noGatewayService: "Folda hii ya Hermes haina huduma ya gateway; seva ya Novogent huianzisha",
-    done: "Imerekebishwa: Novogent inaifikia Hermes.",
-    notDone:
-      "Novogent bado imeshindwa kufikia Hermes. Sababu iko kwenye ujumbe wa Hermes hapo juu.",
+    noGatewayService: "Folda hii ya Hermes haina huduma ya gateway; seva ya Helpovi huianzisha",
+    done: "Imerekebishwa: Helpovi inaifikia Hermes.",
+    notDone: "Helpovi bado imeshindwa kufikia Hermes. Sababu iko kwenye ujumbe wa Hermes hapo juu.",
     stopped: "Urekebishaji umesimama.",
   },
   uninstall: {
     purgeQuestion:
-      "Ungependa kufuta {{home}} pamoja na hifadhidata ya eneo la kazi, siri yake na folda ya Hermes ya Novogent? Kitendo hiki hakiwezi kutenduliwa.",
+      "Ungependa kufuta {{home}} pamoja na hifadhidata ya eneo la kazi, siri yake na folda ya Hermes ya Helpovi? Kitendo hiki hakiwezi kutenduliwa.",
     keptData:
-      "Imeondolewa. Data ya eneo la kazi imebaki kwenye {{home}}; novogent onboard itaipata tena.",
+      "Imeondolewa. Data ya eneo la kazi imebaki kwenye {{home}}; helpovi onboard itaipata tena.",
     keptData_app:
-      "Imeondolewa. Data ya eneo la kazi imebaki kwenye {{home}}; ukisakinisha Novogent tena kwenye kompyuta hii, itapatikana.",
+      "Imeondolewa. Data ya eneo la kazi imebaki kwenye {{home}}; ukisakinisha Helpovi tena kwenye kompyuta hii, itapatikana.",
     purged: "Imeondolewa, pamoja na data yote.",
   },
 };

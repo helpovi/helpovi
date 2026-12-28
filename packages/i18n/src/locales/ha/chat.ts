@@ -475,7 +475,7 @@ export const chat: Translated = {
   picture: "Hoto daga {{name}}",
   pictureFailed: "Ba za a iya nuna wannan hoton ba",
   pictureElsewhere:
-    "Hoton {{name}} yana kan kwamfutar da Novogent ke aiki a kanta, don haka ba zai bayyana a nan ba. Za ku gan shi a manhajar Novogent ta waccan kwamfutar.",
+    "Hoton {{name}} yana kan kwamfutar da Helpovi ke aiki a kanta, don haka ba zai bayyana a nan ba. Za ku gan shi a manhajar Helpovi ta waccan kwamfutar.",
   pictureGone: "Hoton {{name}} ba ya kan wannan kwamfutar yanzu.",
   replyFile: {
     download: "Sauke",
@@ -939,7 +939,7 @@ export const chat: Translated = {
       paused: "An dakatar da wurin aiki.",
       budget: "Kasafin kuɗin Bot ya ƙare.",
       unreachable: "An kasa isa ga Bot.",
-      missed: "Novogent na kashe a lokacin da kuma kwana ɗaya bayansa.",
+      missed: "Helpovi na kashe a lokacin da kuma kwana ɗaya bayansa.",
       refused: "Hirar ba ta karɓi saƙon ba.",
       unknown: "Intanet ta katse yayin da yake tafiya. Ku duba hirar kafin ku sake aikawa.",
       old: "Bot ɗin ya koma aiki, amma saƙon ya wuce kwana ɗaya.",

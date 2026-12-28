@@ -1,11 +1,11 @@
-import type { MemoryEntry, MemoryOverview } from "@novogent/api/schemas/memory";
+import type { MemoryEntry, MemoryOverview } from "@helpovi/api/schemas/memory";
 import {
   flushForgets,
   useBotMemory,
   useMemoryEntries,
   useMemoryFiles,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 

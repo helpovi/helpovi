@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "Bot {{name}} ba zai ƙara kiranku da sunan kun nema ba. Kuna iya sake ba shi izini a Saituna.",
     over: "Wannan kiran ya riga ya ƙare.",
-    failed: "Bai isa ga Novogent ba. Ku sake gwadawa.",
+    failed: "Bai isa ga Helpovi ba. Ku sake gwadawa.",
   },
   why: {
     question: "Ina buƙatar amsarku kafin in ci gaba.",

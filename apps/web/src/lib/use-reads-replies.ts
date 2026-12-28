@@ -1,6 +1,6 @@
 import { useCallback, useSyncExternalStore } from "react";
 
-const key = (botId: string) => `novogent:read-aloud:${botId}`;
+const key = (botId: string) => `helpovi:read-aloud:${botId}`;
 const listeners = new Set<() => void>();
 const listen = (listener: () => void) => {
   listeners.add(listener);

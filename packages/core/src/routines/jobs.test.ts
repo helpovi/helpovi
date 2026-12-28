@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { createRoutineInputSchema } from "@novogent/api/schemas/routines";
+import { createRoutineInputSchema } from "@helpovi/api/schemas/routines";
 
 import { JOB_ASKS, jobRoutine, jobState, type SetUpJob } from "./jobs.ts";
 

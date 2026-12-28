@@ -74,7 +74,7 @@ export const serviceSchema = z.object({
   private: z.boolean(),
   /** Each call to it is billed, rather than covered by a plan or answered by a server of your own. */
   perCall: z.boolean().optional(),
-  /** Novogent can disconnect it; one set up outside Hermes's API cannot. */
+  /** Helpovi can disconnect it; one set up outside Hermes's API cannot. */
   removable: z.boolean(),
   /**
    * Set while the service's sign-in has expired: it offers no models until someone signs in again,

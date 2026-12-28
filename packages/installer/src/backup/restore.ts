@@ -21,8 +21,8 @@ import { randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { basename, dirname, join, isAbsolute, relative, sep } from "node:path";
 
-import { profileDirectory } from "@novogent/hermes";
-import { PLUGIN, linkPlugin } from "@novogent/hermes/plugin-links";
+import { profileDirectory } from "@helpovi/hermes";
+import { PLUGIN, linkPlugin } from "@helpovi/hermes/plugin-links";
 
 import { newerMigrations } from "../company-data";
 import { layoutOf, packageOf, type Layout } from "../layout";
@@ -87,7 +87,7 @@ export async function openBackup(
     const message = String(error);
     if (/identit|no matching|could not decrypt|incorrect/i.test(message))
       throw new BackupError("wrongKey", "The recovery key does not open this backup");
-    throw new BackupError("notABackup", `Not a backup Novogent can open: ${message}`);
+    throw new BackupError("notABackup", `Not a backup Helpovi can open: ${message}`);
   }
   try {
     if (!lstatSync(join(folder, PARTS.manifest)).isFile()) invalidBackup();
@@ -139,7 +139,7 @@ function requireSameAccess(live: string, saved: string): void {
   } catch {
     throw new BackupError(
       "otherAccess",
-      "This Novogent has accounts or Bots with other access than the backup holds",
+      "This Helpovi has accounts or Bots with other access than the backup holds",
     );
   }
 }
@@ -154,17 +154,17 @@ async function requireSameVersions(
   // Two builds can carry one version number; a start refuses a database with unknown migrations.
   const migrations = join(packageOf(layout), "migrations");
   const newer = newerMigrations(join(folder, PARTS.database), migrations).length > 0;
-  if (manifest.novogent === target.version && manifest.hermes.version === hermes && !newer) return;
-  const named = (novogent: string, version: string | null) =>
-    `Novogent ${novogent} with Hermes ${version ?? "?"}`;
+  if (manifest.helpovi === target.version && manifest.hermes.version === hermes && !newer) return;
+  const named = (helpovi: string, version: string | null) =>
+    `Helpovi ${helpovi} with Hermes ${version ?? "?"}`;
   throw new BackupError(
     "otherVersion",
-    `The backup was made by ${named(manifest.novogent, manifest.hermes.version)}${newer ? ", a later build" : ""}. This is ${named(target.version, hermes)}.`,
+    `The backup was made by ${named(manifest.helpovi, manifest.hermes.version)}${newer ? ", a later build" : ""}. This is ${named(target.version, hermes)}.`,
   );
 }
 
 /**
- * Whether Novogent's folder lies inside the Hermes home, as an image keeps them in one volume. That
+ * Whether Helpovi's folder lies inside the Hermes home, as an image keeps them in one volume. That
  * home is then a mount point nothing can rename, so a restore changes what is in it instead.
  */
 const ownVolume = (home: string, hermesHome: string): boolean =>
@@ -197,7 +197,7 @@ export function movePaths(hermesHome: string, moves: ReadonlyArray<[from: string
   const profiles = join(hermesHome, "profiles");
   const files = [
     join(hermesHome, "config.yaml"),
-    join(hermesHome, "novogent", "workspace.json"),
+    join(hermesHome, "helpovi", "workspace.json"),
     ...(existsSync(profiles)
       ? readdirSync(profiles).map((profile) => join(profiles, profile, "config.yaml"))
       : []),
@@ -218,7 +218,7 @@ function checkCapacity(parent: string, source: string) {
 async function verifySet(folder: string, manifest: BackupManifest, only?: string) {
   const part = (name: string) => join(folder, name);
   if (
-    !lstatSync(part(PARTS.novogent)).isDirectory() ||
+    !lstatSync(part(PARTS.helpovi)).isDirectory() ||
     !lstatSync(part(PARTS.secret)).isFile() ||
     !readFileSync(part(PARTS.secret), "utf8").trim()
   )
@@ -273,12 +273,12 @@ export async function stageImport(
       throw new BackupError("hermes", "Hermes refused part of the backup");
     // The launcher may bootstrap a runtime inside the scratch home. Only this
     // computer's installed code may occupy these paths when the data moves.
-    // `nested` is Novogent's own folder and the working folder, which the backup holds as parts.
+    // `nested` is Helpovi's own folder and the working folder, which the backup holds as parts.
     for (const entry of ["hermes-agent", "installs", ...nested])
       rmSync(join(staged, entry), { force: true, recursive: true });
     movePaths(staged, moves);
     // Keep the managed policy marker. Without it a disconnected gateway could start work.
-    rmSync(join(staged, "novogent", "server.json"), { force: true });
+    rmSync(join(staged, "helpovi", "server.json"), { force: true });
   } finally {
     rmSync(sandbox, { recursive: true, force: true });
   }
@@ -315,7 +315,7 @@ export interface RestoreResult {
 
 /**
  * Puts an opened backup in place of this installation's data: Hermes's home through Hermes's own
- * import, Novogent's database and secret, the working folder (the one here is moved aside, never
+ * import, Helpovi's database and secret, the working folder (the one here is moved aside, never
  * deleted) and memory's Honcho. The server and the gateway must be stopped first. Everything goes in
  * with one journalled switch, so a process killed at any point leaves the old data or the new, whole.
  */
@@ -343,7 +343,7 @@ export async function restoreOpened(
   const changes: { live: string; staged: string | null; aside: string; retainRuntime?: boolean }[] =
     [];
   const hermesHome = hermesHomeOf(state);
-  // Inside one volume the parts wait in, and leave for, a folder of Novogent's own.
+  // Inside one volume the parts wait in, and leave for, a folder of Helpovi's own.
   const held = ownVolume(home, hermesHome) ? join(home, HELD, `restore-${token}`) : null;
   const aside = (path: string) =>
     held ? join(held, "before", basename(path)) : `${path}-before-restore-${token}`;
@@ -516,7 +516,7 @@ function homeEntries(live: string, staged: string, before: string, kept: readonl
 }
 
 /**
- * Refuses a Novogent without an installer whose folders cannot be exchanged by a rename: its Hermes
+ * Refuses a Helpovi without an installer whose folders cannot be exchanged by a rename: its Hermes
  * home, working folder and own folder must be in one volume, and none of them a volume by itself.
  */
 export function requireMovable(home: string, state: RecoveryState): void {
@@ -528,7 +528,7 @@ export function requireMovable(home: string, state: RecoveryState): void {
   if (!movable)
     throw new BackupError(
       "archive",
-      "Novogent's folder, the Hermes home and the working folder must be in one volume for a restore",
+      "Helpovi's folder, the Hermes home and the working folder must be in one volume for a restore",
     );
 }
 

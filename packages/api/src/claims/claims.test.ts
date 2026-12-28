@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { workClaim } from "@novogent/db/schema/claims";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { workClaim } from "@helpovi/db/schema/claims";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import { recordAuthority } from "../access/authority";
 import { recordActions } from "../company/actions";

@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { HermesHub } from "@novogent/hermes";
+import { HermesHub } from "@helpovi/hermes";
 
 import { AppRefused } from "../apps/refusal";
 import { APP_BACKEND_LIMITS, APP_BUILD_LIMITS, APP_MANIFEST } from "../schemas/apps";
@@ -23,7 +23,7 @@ const entry = { path: "app.py", base64: "Cg==" };
 const archive = { op: "pack", ok: true, manifest, built: [index], server: [entry] };
 
 async function fixture(t: TestContext) {
-  const root = await mkdtemp(join(tmpdir(), "novogent-source-"));
+  const root = await mkdtemp(join(tmpdir(), "helpovi-source-"));
   const cwd = join(root, "workspace");
   const hub = new HermesHub({ cwd, install: { home: root, agentDir: root, bin: "/nonexistent" } });
   t.after(async () => {
@@ -90,7 +90,7 @@ test("unpacking rejects malformed manifests, paths, duplicates and noncanonical 
     { manifest: { name: "notes", title: "Notes" } },
     { server: [] },
     { server: [entry, { ...entry, path: "manifest.json" }] },
-    { server: [entry, { ...entry, path: "novogent_entry.py" }] },
+    { server: [entry, { ...entry, path: "helpovi_entry.py" }] },
     { server: [entry, { ...entry, path: "bin/cache.pyc" }] },
   ]) {
     assert.throws(() => unpackSource({ ...archive, ...patch }), AppRefused);

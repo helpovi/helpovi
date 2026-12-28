@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { type Auth, createAuth, createSignIn } from "@novogent/auth";
-import { addressProofText, endProofText, PHONE_CLIENT_ID } from "@novogent/auth/codes";
-import { session, verification } from "@novogent/db/schema/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { type Auth, createAuth, createSignIn } from "@helpovi/auth";
+import { addressProofText, endProofText, PHONE_CLIENT_ID } from "@helpovi/auth/codes";
+import { session, verification } from "@helpovi/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import z from "zod";
 
 import { AuthWindow, env, ownerBrowser, sessionSchema } from "./auth-window.fixtures";
@@ -42,7 +42,7 @@ test("a scanned code signs the phone in once, with a session of its own", async 
   const stored = JSON.stringify(await store.db.select().from(verification));
   assert.ok(!stored.includes(code), "the database holds no usable code");
 
-  const phone = new AuthWindow(auth, "Novogent/0.0.0 (iPhone)");
+  const phone = new AuthWindow(auth, "Helpovi/0.0.0 (iPhone)");
   const paired = await phone.call("/phone/pair", { code });
   assert.equal(paired.status, 200);
   assert.deepEqual(paired.json, { signedIn: true }, "no token in the body");
@@ -51,7 +51,7 @@ test("a scanned code signs the phone in once, with a session of its own", async 
   const theirs = sessionSchema.parse((await browser.call("/get-session")).json);
   assert.equal(mine.user.email, theirs.user.email);
   assert.notEqual(mine.session.id, theirs.session.id, "one more device, closable on its own");
-  assert.equal(mine.session.userAgent, "Novogent/0.0.0 (iPhone)");
+  assert.equal(mine.session.userAgent, "Helpovi/0.0.0 (iPhone)");
   await refuses(code);
 });
 
@@ -109,7 +109,7 @@ test("codes cannot be tried without limit", async () => {
 test("a home address proves itself only to a phone that asks it directly", async () => {
   const home = "http://192.168.1.5:5731";
   const live = createSignIn(
-    { ...env, TRUSTED_ORIGINS: `${home},https://novogent.example.test` },
+    { ...env, TRUSTED_ORIGINS: `${home},https://helpovi.example.test` },
     store.db,
   );
   const owner = await ownerBrowser(auth);
@@ -123,7 +123,7 @@ test("a home address proves itself only to a phone that asks it directly", async
         headers: {
           "content-type": "application/json",
           host: "192.168.1.5:5731",
-          "expo-origin": "novogent://",
+          "expo-origin": "helpovi://",
           ...headers,
         },
         body: JSON.stringify({ session: signedIn.id, nonce, origin: home }),
@@ -143,14 +143,14 @@ test("a home address proves itself only to a phone that asks it directly", async
     live.handler(
       new Request(`${origin}/api/auth/phone/prove`, {
         method: "POST",
-        headers: { "content-type": "application/json", "expo-origin": "novogent://" },
+        headers: { "content-type": "application/json", "expo-origin": "helpovi://" },
         body: JSON.stringify({ session: signedIn.id, nonce, origin }),
       }),
       "203.0.113.9",
     );
-  assert.deepEqual(await (await outside("https://novogent.example.test")).json(), {
+  assert.deepEqual(await (await outside("https://helpovi.example.test")).json(), {
     proof: createHmac("sha256", signedIn.token)
-      .update(addressProofText("https://novogent.example.test", nonce))
+      .update(addressProofText("https://helpovi.example.test", nonce))
       .digest("hex"),
   });
   assert.equal((await outside("https://elsewhere.example.test")).status, 403);

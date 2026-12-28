@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { helpersChoice } from "@novogent/db/schema/team-settings";
-import { accounts, botModels, plansOnly } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { helpersChoice } from "@helpovi/db/schema/team-settings";
+import { accounts, botModels, plansOnly } from "@helpovi/hermes";
 import { eq } from "drizzle-orm";
 
 import type { ModelPick } from "../schemas/models";

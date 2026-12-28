@@ -45,8 +45,7 @@ export const botSettings: Translated = {
     streamingNote:
       "Huanza programu za ujumbe zikianzishwa upya. Ni baadhi tu ya programu zinazoweza kuonyesha hivyo.",
     interim: "Aseme anachofanya",
-    interimNote:
-      "Jumbe fupi Bot akiwa kazini, kabla ya jibu lake la mwisho. Pia ndani ya Novogent.",
+    interimNote: "Jumbe fupi Bot akiwa kazini, kabla ya jibu lake la mwisho. Pia ndani ya Helpovi.",
     footer: "Ongeza maelezo chini ya majibu",
     footerNote: "Mstari unaoonyesha modeli na kiasi ambacho kumbukumbu yake imejaa.",
   },
@@ -98,7 +97,7 @@ export const botSettings: Translated = {
     save: "Hifadhi",
     openPage: "Fungua ukurasa huo",
     held: {
-      action: "Mpangilio huu una mahali pake ndani ya Novogent, kwa hiyo hubadilishwa huko.",
+      action: "Mpangilio huu una mahali pake ndani ya Helpovi, kwa hiyo hubadilishwa huko.",
       secret:
         "Hapa pana nenosiri au ufunguo, kwa hiyo hauonyeshwi kamwe. Manenosiri huongezwa kwenye ukurasa wa Manenosiri wa Bot.",
       shape: "Mpangilio huu una thamani kadhaa ndani yake, kwa hiyo hauwezi kubadilishwa hapa.",
@@ -111,12 +110,12 @@ export const botSettings: Translated = {
         "Amri iliyo kwenye orodha hii huendeshwa bila kuuliza. Unaiongeza unapojibu ombi la Bot.",
       container: "Hii ingeruhusu amri za Bot kutoka nje ya eneo lililofungwa zinamoendeshwa.",
       suggestions:
-        "Novogent haionyeshi mapendekezo ya ujumbe, kwa hiyo kila moja lingegharimu pesa bure.",
-      apiHost: "Novogent yenyewe hutumia sehemu hii ya Hermes.",
+        "Helpovi haionyeshi mapendekezo ya ujumbe, kwa hiyo kila moja lingegharimu pesa bure.",
+      apiHost: "Helpovi yenyewe hutumia sehemu hii ya Hermes.",
       remoteAccess:
         "Hii ingefungua njia nyingine ya kuingia kwenye kompyuta. Wanaoweza kuingia huamuliwa kwenye Mipangilio > Ufikiaji wa mbali.",
       skillWords:
-        "Novogent huacha nafasi ya kutosha hapa ili Bot ajue wakati wa kutumia kila ujuzi.",
+        "Helpovi huacha nafasi ya kutosha hapa ili Bot ajue wakati wa kutumia kila ujuzi.",
     },
   },
 };

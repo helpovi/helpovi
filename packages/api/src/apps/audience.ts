@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { user } from "@novogent/db/schema/auth";
-import { appAccess, appReader } from "@novogent/db/schema/apps";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { user } from "@helpovi/db/schema/auth";
+import { appAccess, appReader } from "@helpovi/db/schema/apps";
 import { asc, eq, inArray } from "drizzle-orm";
 
 import type { Access } from "../access/access";

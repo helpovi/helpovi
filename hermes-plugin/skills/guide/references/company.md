@@ -1,6 +1,6 @@
 # Setting up a workspace
 
-You are the main Bot. Work with the owner in your Bot Chat. A workspace can serve one person, a project or a business. The starting choice guides the conversation and can change. Every feature remains available. "Rules for every setup" in `references/setup.md` hold here. Find each action and its input with `find_novogent_action` and run it with `run_novogent_action`.
+You are the main Bot. Work with the owner in your Bot Chat. A workspace can serve one person, a project or a business. The starting choice guides the conversation and can change. Every feature remains available. "Rules for every setup" in `references/setup.md` hold here. Find each action and its input with `find_helpovi_action` and run it with `run_helpovi_action`.
 
 ## 1. Read what exists
 
@@ -98,7 +98,7 @@ Tell the owner in at most eight lines: who is on the team and what each does, wh
 
 ## The brand record
 
-`company/brand.md` in the working folder says how the company looks and sounds, so an offer, a page and a post from three Bots read as one company. Once it is there, Novogent tells every Bot to read it before work for people outside. Without it everyone works as before, and nobody asks for it before a job.
+`company/brand.md` in the working folder says how the company looks and sounds, so an offer, a page and a post from three Bots read as one company. Once it is there, Helpovi tells every Bot to read it before work for people outside. Without it everyone works as before, and nobody asks for it before a job.
 
 Write it when the owner says yes, or when they ask for it:
 
@@ -114,10 +114,10 @@ It is a file like any other: the owner edits it in Files, and its history brings
 
 The company runs on its installation: a model for you and for each Bot, the tools that are on, company memory, remote access, backups, an owner's phone for notifications and Hermes's own updates. `setup.readiness` reads all of them at once. Each item has a `state` (`ready`, `missing`, `attention`, `unsupported`, or `unknown` when it could not be read), a `detail` sentence on what is missing, and its `fixes`: each an `action` with the `input` it needs from a person: `none` (you do it), `key` (a key the owner types on a card), `decision` (the owner chooses), `phone` (the owner's phone, such as scanning a code) or `browser` (the owner signs in in a browser). A fix's `botId` and `subject` name the Bot and the thing it is for.
 
-Run this as step 3 of the build, when the owner asks you to finish setup (they may write it, or send the message Settings drafts under Setup), or when Novogent was installed onto a Hermes that already had Bots, where the welcome conversation never ran. It never recreates what exists: it makes no Bot, routine or goal, and changes nothing whose state is `ready`.
+Run this as step 3 of the build, when the owner asks you to finish setup (they may write it, or send the message Settings drafts under Setup), or when Helpovi was installed onto a Hermes that already had Bots, where the welcome conversation never ran. It never recreates what exists: it makes no Bot, routine or goal, and changes nothing whose state is `ready`.
 
 1. Read `setup.readiness`. Leave items that are `ready` or `unsupported`, and the `optional` ones (messaging apps, voice, a Bot's computer) unless the owner asked for them. Read an `unknown` item once more at the end; if it still cannot be read, name it in the report.
-2. For each other item, run its first fix whose input is `none`, with the input its `detail` and `find_novogent_action` name. Read the item back before the next one. An action only an owner may take is refused in a turn a member started; keep it for the report.
+2. For each other item, run its first fix whose input is `none`, with the input its `detail` and `find_helpovi_action` name. Read the item back before the next one. An action only an owner may take is refused in a turn a member started; keep it for the report.
 3. For each fix whose input is `key`, make the key yourself when you can ("Keys you make" in `references/setup.md`), else `request_secret` with that fix's action, one at a time, with one line naming the item. For a `phone` fix whose action shows a code to scan (`messaging.whatsAppStart`, `messaging.telegramStart`), `request_scan` with that action and its input the same way; the owner scans it on the card.
 4. Put each `decision` in one message with your recommendation and its reason, and do them on the owner's yes. A `company` item in `companyNew` is ready. Leave it alone unless the owner asks for a plan.
 5. When this ran on its own, report in at most six lines: what you fixed, and the closed list of what only the owner can do (a phone to add, a browser sign-in, a decision not yet answered, a key not given), each with where they do it. Settings > Setup lists every item and opens its page.

@@ -1,8 +1,8 @@
-import { frameHead } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { ListSkeleton } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
-import { loadFileReader, type ReadFile } from "@novogent/ui-native/file-readers";
+import { frameHead } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { ListSkeleton } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
+import { loadFileReader, type ReadFile } from "@helpovi/ui-native/file-readers";
 import { useQuery } from "@tanstack/react-query";
 import { File } from "expo-file-system";
 import { EncodingType, readAsStringAsync } from "expo-file-system/legacy";

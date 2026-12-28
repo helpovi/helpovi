@@ -44,7 +44,7 @@ export const security: Translated = {
   authenticator: {
     title: "Autentifikavimo programėlė",
     footer:
-      "Po slaptažodžio „Novogent“ paprašo kodo, kurį rodo programėlė jūsų telefone. Prieigos raktui kodo nereikia.",
+      "Po slaptažodžio „Helpovi“ paprašo kodo, kurį rodo programėlė jūsų telefone. Prieigos raktui kodo nereikia.",
     on: "Įjungta",
     off: "Išjungta",
     needsPassword: "Pirma nustatykite slaptažodį. Prieigos raktui kodo nereikia.",
@@ -63,12 +63,12 @@ export const security: Translated = {
     download: "Atsisiųsti",
     share: "Išsaugoti ar bendrinti",
     saved: "Išsaugojau",
-    fileName: "novogent-atsarginiai-kodai",
-    appTitle: "Pridėkite „Novogent“ į programėlę",
+    fileName: "helpovi-atsarginiai-kodai",
+    appTitle: "Pridėkite „Helpovi“ į programėlę",
     appBody:
       "Nuskaitykite tai autentifikavimo programėle ir įveskite šešis jos rodomus skaitmenis.",
     appHere:
-      "Pridėkite „Novogent“ į šiame telefone esančią autentifikavimo programėlę ir įveskite šešis jos rodomus skaitmenis.",
+      "Pridėkite „Helpovi“ į šiame telefone esančią autentifikavimo programėlę ir įveskite šešis jos rodomus skaitmenis.",
     openApp: "Atidaryti programėlėje",
     noApp:
       "Šiame telefone nėra programėlės, priimančios raktą. Nukopijuokite jį ir pridėkite ranka.",
@@ -86,17 +86,17 @@ export const security: Translated = {
     scan: "Nuskaitykite šį kodą telefonu. Jis veikia vieną kartą, penkias minutes, ir prijungia telefoną jūsų vardu, todėl niekam jo nerodykite.",
     done: "Telefonas prijungtas.",
     unreachable:
-      "Telefonas dar negali pasiekti šio „Novogent“, nes jis atsako tik savo kompiuteryje. Savininkas tai gali pakeisti: Nustatymai, Nuotolinė prieiga.",
+      "Telefonas dar negali pasiekti šio „Helpovi“, nes jis atsako tik savo kompiuteryje. Savininkas tai gali pakeisti: Nustatymai, Nuotolinė prieiga.",
     failed: "Kodo sukurti nepavyko. Patikrinkite ryšį ir bandykite dar kartą.",
   },
   devices: {
-    phoneApp: "„Novogent“ telefono programėlė",
+    phoneApp: "„Helpovi“ telefono programėlė",
     title: "Įrenginiai",
     footer:
       "Atjungus įrenginį, jame nebebūsite prisijungę. Vėliau jame galėsite prisijungti iš naujo.",
     thisDevice: "Šis įrenginys",
     lastActive: "Paskutinį kartą naudota: {{time}}",
-    desktop: "„Novogent“ darbalaukio programa",
+    desktop: "„Helpovi“ darbalaukio programa",
     unknown: "Nežinomas įrenginys",
     signOut: "Atjungti",
     signOutOthers: "Atjungti visus kitus įrenginius",

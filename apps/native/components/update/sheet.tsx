@@ -1,11 +1,11 @@
-import { useNovogentUpdate } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+import { useHelpoviUpdate } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
-import { RunningUpdate, UpdateUnread, WaitingWords } from "@/components/settings/novogent-update";
+import { RunningUpdate, UpdateUnread, WaitingWords } from "@/components/settings/helpovi-update";
 
 /**
  * What installing the server's waiting update does, with "Update now" and "Later". While it runs the
@@ -31,7 +31,7 @@ export function UpdateSheet({
 
 function Content({ close }: { close: () => void }) {
   const { t } = useTranslation();
-  const { state, actions, last } = useNovogentUpdate();
+  const { state, actions, last } = useHelpoviUpdate();
   const found = state.data;
   if (!found) return <UpdateUnread state={state} />;
   const { running, waiting, way } = found;

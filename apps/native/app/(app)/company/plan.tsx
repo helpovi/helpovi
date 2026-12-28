@@ -1,14 +1,14 @@
-import type { ApplyStep, PlanState, PlanView } from "@novogent/api/schemas/plans";
-import { OWN_PLAN } from "@novogent/api/schemas/template-format";
-import { usePlanPage } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
-import { EmptyState, Loaded, Notice } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+import type { ApplyStep, PlanState, PlanView } from "@helpovi/api/schemas/plans";
+import { OWN_PLAN } from "@helpovi/api/schemas/template-format";
+import { usePlanPage } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
+import { EmptyState, Loaded, Notice } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { CircleAlert } from "lucide-react-native";
 import { View } from "react-native";
 

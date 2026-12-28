@@ -7,7 +7,7 @@ import {
   needNoticeKey,
   type RosterRow,
   type RosterState,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   isReplying,
   useApi,
@@ -15,10 +15,10 @@ import {
   useNotificationOffer,
   usePresence,
   usePutOffs,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
 import * as Notifications from "expo-notifications";
 import { useGlobalSearchParams, usePathname } from "expo-router";
 import { useCallback, useEffect } from "react";

@@ -10,13 +10,13 @@ export const settings: Translated = {
     start: "Riparo lidhjen",
     running: "Po riparohet…",
     reason: "Çfarë thotë Hermes",
-    done: "U riparua. Novogent lidhet përsëri me Hermes.",
-    restarting: "U riparua. Novogent po riniset për ta përdorur…",
-    notDone: "Novogent ende nuk lidhet dot me Hermes. Arsyeja është te hapat e fundit më lart.",
+    done: "U riparua. Helpovi lidhet përsëri me Hermes.",
+    restarting: "U riparua. Helpovi po riniset për ta përdorur…",
+    notDone: "Helpovi ende nuk lidhet dot me Hermes. Arsyeja është te hapat e fundit më lart.",
     failed: "Riparimi u ndal para se të mbaronte. Provoje përsëri.",
-    notInstalled: "Ky server nuk ka një instalim që Novogent mund ta riparojë.",
+    notInstalled: "Ky server nuk ka një instalim që Helpovi mund ta riparojë.",
   },
-  readOnly: "Këtë e ndryshon vetëm personi që instaloi Novogent.",
+  readOnly: "Këtë e ndryshon vetëm personi që instaloi Helpovi.",
   mainBot: {
     fallback: "Boti yt kryesor",
   },
@@ -33,7 +33,7 @@ export const settings: Translated = {
     memory: "Kujtesa",
     server: "Serveri",
     deleted: "Të fshirat",
-    about: "Rreth Novogent",
+    about: "Rreth Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -89,7 +89,7 @@ export const settings: Translated = {
     backupsOff: "Joaktive",
     security: "Hyrja dhe siguria",
     changes: "Historiku i ndryshimeve",
-    about: "Rreth Novogent",
+    about: "Rreth Helpovi",
   },
   chat: {
     title: "Biseda",
@@ -130,8 +130,7 @@ export const settings: Translated = {
     choose: "Zgjidh një imazh",
     change: "Ndrysho",
     remove: "Hiq",
-    unreadable:
-      "Novogent nuk e lexon dot këtë skedar si imazh. Zgjidh një PNG, JPEG, WebP ose SVG.",
+    unreadable: "Helpovi nuk e lexon dot këtë skedar si imazh. Zgjidh një PNG, JPEG, WebP ose SVG.",
   },
   profile: {
     title: "Profili",
@@ -162,27 +161,27 @@ export const settings: Translated = {
   backups: {
     title: "Kopjet rezervë",
     intro:
-      "Sipas orarit që cakton, Novogent bën kopje rezervë të të dhënave, llogarive, dosjes së punës dhe kujtesës së hapësirës. Përfshihen edhe Botët, bisedat dhe rutinat në çdo kompjuter të lidhur.",
+      "Sipas orarit që cakton, Helpovi bën kopje rezervë të të dhënave, llogarive, dosjes së punës dhe kujtesës së hapësirës. Përfshihen edhe Botët, bisedat dhe rutinat në çdo kompjuter të lidhur.",
     unavailable:
-      "Ky server punon pa dosje instalimi, prandaj nuk bën kopje rezervë. Ndale Novogent dhe kopjoje vetë dosjen e tij të të dhënave.",
+      "Ky server punon pa dosje instalimi, prandaj nuk bën kopje rezervë. Ndale Helpovi dhe kopjoje vetë dosjen e tij të të dhënave.",
     unavailableRestore:
-      "Për t’u kthyer në një gjendje më të hershme, ndale Novogent, riktheje dosjen e të dhënave nga kopja jote dhe nise përsëri.",
+      "Për t’u kthyer në një gjendje më të hershme, ndale Helpovi, riktheje dosjen e të dhënave nga kopja jote dhe nise përsëri.",
     off: {
       title: "Bëj rregullisht kopje rezervë të hapësirës së punës",
-      body: "Çdo kopje enkriptohet me një çelës rikuperimi që e mban vetëm ti. Pa çelësin askush nuk e hap dot një kopje, as Novogent.",
+      body: "Çdo kopje enkriptohet me një çelës rikuperimi që e mban vetëm ti. Pa çelësin askush nuk e hap dot një kopje, as Helpovi.",
       start: "Aktivizo kopjet rezervë",
     },
     key: {
       title: "Çelësi yt i rikuperimit",
-      body: "Ruaje në një menaxher fjalëkalimesh, ose printoje dhe mbaje në vend të sigurt. Me të hapet çdo kopje rezervë që bëhet tani e tutje. Novogent nuk e ruan dhe nuk e shfaq dot më.",
+      body: "Ruaje në një menaxher fjalëkalimesh, ose printoje dhe mbaje në vend të sigurt. Me të hapet çdo kopje rezervë që bëhet tani e tutje. Helpovi nuk e ruan dhe nuk e shfaq dot më.",
       replacing:
         "Kopjet e mëparshme hapen ende vetëm me çelësin e vjetër. Mbaje edhe atë derisa ato të fshihen.",
       copy: "Kopjo",
       copied: "U kopjua",
       save: "Ruaj si skedar",
-      fileName: "novogent-celesi-i-rikuperimit.txt",
+      fileName: "helpovi-celesi-i-rikuperimit.txt",
       fileText:
-        "# Çelësi i rikuperimit i Novogent\n# Kopjet rezervë të bëra me të hapen me: novogent restore --key-file <ky skedar>, ose age -d -i <ky skedar>.\n{{key}}\n",
+        "# Çelësi i rikuperimit i Helpovi\n# Kopjet rezervë të bëra me të hapen me: helpovi restore --key-file <ky skedar>, ose age -d -i <ky skedar>.\n{{key}}\n",
       saved: "E ruajta çelësin e rikuperimit",
       turnOn: "Aktivizo kopjet rezervë",
       useNew: "Përdor çelësin e ri",
@@ -200,7 +199,7 @@ export const settings: Translated = {
     },
     steps: {
       hermes: "Po kopjohen Botët",
-      database: "Po kopjohen të dhënat e Novogent",
+      database: "Po kopjohen të dhënat e Helpovi",
       memory: "Po kopjohet kujtesa",
       archive: "Po enkriptohet kopja rezervë",
       folder: "Po kopjohet në dosje",
@@ -213,7 +212,7 @@ export const settings: Translated = {
       changed:
         "Botët po punonin ndërsa po bëhej kopja rezervë, prandaj nuk u ruajt asnjë. Provo përsëri kur të kenë mbaruar.",
       hermes: "Hermes nuk e bëri dot kopjen e vet. Kontrollo nëse po punon, pastaj provo përsëri.",
-      database: "Të dhënat e Novogent nuk u lexuan.",
+      database: "Të dhënat e Helpovi nuk u lexuan.",
       archive: "Kopja rezervë nuk u shkrua. Kontrollo hapësirën e lirë në diskun e serverit.",
     },
     missingMachines:
@@ -223,16 +222,16 @@ export const settings: Translated = {
     missingHermesFiles:
       "Hermes la disa skedarë jashtë kopjes së fundit. Gjithçka tjetër është aty.",
     missingMemoryElsewhere:
-      "Kujtesa punon si shërbim më vete, të cilit Novogent nuk i bën dot kopje rezervë nga këtu, prandaj baza e saj e të dhënave nuk është në kopje. Bëji kopje rezervë aty ku punon. Një restaurim e lë siç është.",
+      "Kujtesa punon si shërbim më vete, të cilit Helpovi nuk i bën dot kopje rezervë nga këtu, prandaj baza e saj e të dhënave nuk është në kopje. Bëji kopje rezervë aty ku punon. Një restaurim e lë siç është.",
     sameVolume:
-      "Novogent punon në një kontejner, dhe këto kopje rezervë janë në të njëjtin vëllim me hapësirën e punës. Nëse humbet ai vëllim, humbasin edhe ato. Konfiguro “Kopjo në hapësirën e ruajtjes S3” më poshtë, ose shkarko një kopje rezervë dhe mbaje diku tjetër.",
+      "Helpovi punon në një kontejner, dhe këto kopje rezervë janë në të njëjtin vëllim me hapësirën e punës. Nëse humbet ai vëllim, humbasin edhe ato. Konfiguro “Kopjo në hapësirën e ruajtjes S3” më poshtë, ose shkarko një kopje rezervë dhe mbaje diku tjetër.",
     leftOut: {
       title: "Nuk janë në kopjen rezervë",
       signIns:
         "Sajtet ku Botët kanë hyrë në shfletuesin e tyre. Pas një restaurimi, duhet të hyhet përsëri.",
       downloads:
         "Çfarë mund ta shkarkojnë përsëri mjetet e Botëve, si modelet lokale, programet dhe cache-t. Përdorimi i parë pas një restaurimi zgjat më shumë.",
-      memory: "Baza e të dhënave e një shërbimi kujtese që nuk e vë në punë vetë Novogent.",
+      memory: "Baza e të dhënave e një shërbimi kujtese që nuk e vë në punë vetë Helpovi.",
     },
     folderFailed: "Kopja e fundit nuk u kopjua dot në dosje.",
     s3Failed: "Kopja e fundit nuk u ngarkua dot në hapësirën e ruajtjes.",
@@ -278,12 +277,12 @@ export const settings: Translated = {
       footer:
         "Një dosje në kompjuterin e serverit, për shembull në një disk tjetër ose një që e ngarkon një aplikacion sinkronizimi. Çdo kopje rezervë shkon edhe atje.",
       label: "Dosja",
-      hint: "Shtegu i plotë i një dosjeje që ekziston, si /mnt/backup/novogent",
+      hint: "Shtegu i plotë i një dosjeje që ekziston, si /mnt/backup/helpovi",
       none: "Asnjë",
       save: "Ruaj",
       remove: "Mos kopjo më",
       unwritable:
-        "Novogent nuk shkruan dot në këtë dosje. Kontrollo nëse ekziston dhe nëse serveri ka leje të shkruajë aty.",
+        "Helpovi nuk shkruan dot në këtë dosje. Kontrollo nëse ekziston dhe nëse serveri ka leje të shkruajë aty.",
     },
     s3: {
       title: "Kopjo në hapësirën e ruajtjes S3",
@@ -296,7 +295,7 @@ export const settings: Translated = {
       regionHint: "auto për Cloudflare R2",
       bucket: "Bucket",
       prefix: "Dosja në bucket",
-      prefixHint: "Opsionale, mbaron me /, si novogent/",
+      prefixHint: "Opsionale, mbaron me /, si helpovi/",
       accessKeyId: "Access key ID",
       secretAccessKey: "Secret access key",
       secretKept: "Lëre bosh për të mbajtur atë që është ruajtur",
@@ -316,31 +315,31 @@ export const settings: Translated = {
     restore: {
       title: "Restaurimi",
       footer:
-        "Novogent bën më parë një kopje të këtij serveri, që restaurimi të mund të zhbëhet. Restaurimi zëvendëson të dhënat e hapësirës së punës dhe i nxjerr të gjithë nga llogaritë. Një Bot që iu hoq dikujt pas kopjes nuk i kthehet. Në një kompjuter të ri, në fillim vetëm pronarët i mbajnë Botët e tyre. Me “Zhbëj” te “Ndryshimet e fundit në organigramë”, në faqen Organigrama, të gjithëve u kthehen Botët menjëherë.",
+        "Helpovi bën më parë një kopje të këtij serveri, që restaurimi të mund të zhbëhet. Restaurimi zëvendëson të dhënat e hapësirës së punës dhe i nxjerr të gjithë nga llogaritë. Një Bot që iu hoq dikujt pas kopjes nuk i kthehet. Në një kompjuter të ri, në fillim vetëm pronarët i mbajnë Botët e tyre. Me “Zhbëj” te “Ndryshimet e fundit në organigramë”, në faqen Organigrama, të gjithëve u kthehen Botët menjëherë.",
       pairing:
-        "Në çdo kompjuter të çiftuar hap aplikacionin Novogent për kompjuter. Përdor arkivin e atij kompjuteri nga kopja e restauruar dhe një kod të ri çiftimi nga hapësira e punës.",
+        "Në çdo kompjuter të çiftuar hap aplikacionin Helpovi për kompjuter. Përdor arkivin e atij kompjuteri nga kopja e restauruar dhe një kod të ri çiftimi nga hapësira e punës.",
       start: "Restauro një kopje rezervë",
       startHint: "Nga serveri, dosja, hapësira e ruajtjes ose një skedar në këtë pajisje",
       container:
-        "Këtu Novogent punon në një kontejner. Restaurimi e ndal kontejnerin dhe e vendos kopjen rezervë në vend kur ai niset përsëri. Docker dhe Coolify e nisin vetë, përveç kur restart policy e tij është joaktive. Atëherë nise ti.",
+        "Këtu Helpovi punon në një kontejner. Restaurimi e ndal kontejnerin dhe e vendos kopjen rezervë në vend kur ai niset përsëri. Docker dhe Coolify e nisin vetë, përveç kur restart policy e tij është joaktive. Atëherë nise ti.",
       noService: {
         title: "Ky server nuk riniset dot vetë",
-        body: "Novogent ndalet për të vendosur kopjen rezervë, dhe këtu asnjë shërbim nuk e nis përsëri. Ekzekuto novogent restore me skedarin e kopjes në kompjuterin e serverit.",
+        body: "Helpovi ndalet për të vendosur kopjen rezervë, dhe këtu asnjë shërbim nuk e nis përsëri. Ekzekuto helpovi restore me skedarin e kopjes në kompjuterin e serverit.",
       },
       last: "Restaurimi i fundit",
       stages: {
         fetching: "Po shkarkohet kopja nga hapësira e ruajtjes",
         opening: "Po hapet kopja rezervë",
         undoPoint: "Po bëhet kopje e gjendjes së tanishme, që restaurimi të mund të zhbëhet",
-        stopping: "Po ndalen Novogent dhe Botët",
+        stopping: "Po ndalen Helpovi dhe Botët",
         hermes: "Po restaurohen Botët",
-        database: "Po restaurohen të dhënat e Novogent",
+        database: "Po restaurohen të dhënat e Helpovi",
         workspace: "Po restaurohet dosja e punës",
         memory: "Po restaurohet kujtesa",
-        starting: "Po niset përsëri Novogent",
+        starting: "Po niset përsëri Helpovi",
       },
       restarting:
-        "Novogent është ndalur derisa të vendoset kopja rezervë. Kjo faqe vazhdon vetë kur të rikthehet.",
+        "Helpovi është ndalur derisa të vendoset kopja rezervë. Kjo faqe vazhdon vetë kur të rikthehet.",
       done: "Ky server u restaurua nga kopja rezervë: {{date}}.",
       undo: "Për ta zhbërë, restauro kopjen e bërë para tij ({{backup}}) me të njëjtin çelës rikuperimi.",
       changedUndo:
@@ -350,14 +349,14 @@ export const settings: Translated = {
       workspaceAside: "Dosja e punës që ishte këtu tani ndodhet te {{folder}} në server.",
       memoryFailed: "Kujtesa nuk u restaurua. Te Cilësimet > Kujtesa shikon çfarë i duhet.",
       signIn:
-        "Novogent u rikthye me llogaritë e kopjes rezervë. Hyr me njërën prej tyre, ashtu siç ishte atëherë, për të parë si përfundoi restaurimi.",
+        "Helpovi u rikthye me llogaritë e kopjes rezervë. Hyr me njërën prej tyre, ashtu siç ishte atëherë, për të parë si përfundoi restaurimi.",
       signInAction: "Hyr",
       notBack:
-        "Novogent nuk është kthyer ende. Ringarkoje këtë faqe pas pak minutash. Nëse nuk hapet as atëherë, nise Novogent, ose kontejnerin ku punon, në kompjuterin e serverit.",
+        "Helpovi nuk është kthyer ende. Ringarkoje këtë faqe pas pak minutash. Nëse nuk hapet as atëherë, nise Helpovi, ose kontejnerin ku punon, në kompjuterin e serverit.",
       problems: {
         notInstalled: "Ky server nuk ka instalim për të restauruar.",
         noService:
-          "Asnjë shërbim nuk e nis përsëri këtë server pas një restaurimi. Ekzekuto novogent restore në kompjuterin e serverit.",
+          "Asnjë shërbim nuk e nis përsëri këtë server pas një restaurimi. Ekzekuto helpovi restore në kompjuterin e serverit.",
         busy: "Po bëhet një kopje rezervë ose një restaurim tjetër. Provo përsëri kur të mbarojë.",
         updating: "Hermes po përditësohet. Restauro kur të mbarojë përditësimi.",
         noFile: "Kopja rezervë nuk është më aty ku ishte. Zgjidhe përsëri.",
@@ -365,14 +364,14 @@ export const settings: Translated = {
           "Kopja nuk u shkarkua nga hapësira e ruajtjes. Kontrollo “Kopjo në hapësirën e ruajtjes S3”, pastaj provo përsëri.",
         wrongKey: "Ky çelës rikuperimi nuk e hap këtë kopje.",
         notABackup:
-          "Novogent nuk e verifikoi dot këtë kopje rezervë. Zgjidh një kopje tjetër të plotë.",
+          "Helpovi nuk e verifikoi dot këtë kopje rezervë. Zgjidh një kopje tjetër të plotë.",
         otherVersion:
-          "Këtë kopje rezervë e bëri një version tjetër i Novogent ose i Hermes, prandaj nuk u ndryshua asgjë. Restauroje me versionin që e bëri dhe përditëso më pas.",
+          "Këtë kopje rezervë e bëri një version tjetër i Helpovi ose i Hermes, prandaj nuk u ndryshua asgjë. Restauroje me versionin që e bëri dhe përditëso më pas.",
         otherAccess:
-          "Llogaritë a lejet këtu kanë ndryshuar pas kësaj kopjeje rezervë, ose ajo është nga një hapësirë tjetër pune, prandaj nuk u ndryshua asgjë. Restauroje në një Novogent të ri e bosh, para se dikush të krijojë llogari aty.",
+          "Llogaritë a lejet këtu kanë ndryshuar pas kësaj kopjeje rezervë, ose ajo është nga një hapësirë tjetër pune, prandaj nuk u ndryshua asgjë. Restauroje në një Helpovi të ri e bosh, para se dikush të krijojë llogari aty.",
         undoPoint: "Nuk u bë dot më parë kopja e gjendjes së tanishme, ndaj nuk u restaurua asgjë.",
         hermesRefused:
-          "Hermes e refuzoi kopjen dhe nuk restauroi asgjë. Ky Novogent nuk ka ndryshuar.",
+          "Hermes e refuzoi kopjen dhe nuk restauroi asgjë. Ky Helpovi nuk ka ndryshuar.",
         failed: "Restaurimi u ndal para se të mbaronte.",
         lost: "Restaurimi mbaroi pa treguar se si.",
       },
@@ -387,7 +386,7 @@ export const settings: Translated = {
           "Për të restauruar hapësirën e punës duhet një kopje e plotë. Zgjidh një tjetër ose ngarko një skedar.",
         unverified: "E paverifikuar",
         checkOnOpen:
-          "Ky skedar nuk është verifikuar. Novogent e kontrollon me çelësin e rikuperimit para se të zëvendësojë të dhënat.",
+          "Ky skedar nuk është verifikuar. Helpovi e kontrollon me çelësin e rikuperimit para se të zëvendësojë të dhënat.",
         places: {
           here: "Në server",
           folder: "Në dosje",
@@ -408,20 +407,20 @@ export const settings: Translated = {
         key: "Çelësi i rikuperimit",
         keyHint: "Çelësi që ruajte kur u aktivizuan kopjet rezervë. Fillon me AGE-SECRET-KEY-PQ-1.",
         warning:
-          "Novogent bën kopje të të dhënave të tanishme, i zëvendëson dhe i nxjerr të gjithë nga llogaritë. Pas rinisjes, hyr me një llogari nga kopja rezervë.",
+          "Helpovi bën kopje të të dhënave të tanishme, i zëvendëson dhe i nxjerr të gjithë nga llogaritë. Pas rinisjes, hyr me një llogari nga kopja rezervë.",
         run: "Restauro",
       },
     },
     moving: {
       title: "Kalimi në një kompjuter tjetër",
       steps:
-        "Bëj një kopje të plotë rezervë dhe fik serverin e vjetër, që Botët të punojnë vetëm në një vend. Instalo të njëjtin version të Novogent në kompjuterin e ri. Para se dikush të krijojë llogari aty, ekzekuto novogent restore me skedarin e kopjes dhe çelësin e rikuperimit.",
+        "Bëj një kopje të plotë rezervë dhe fik serverin e vjetër, që Botët të punojnë vetëm në një vend. Instalo të njëjtin version të Helpovi në kompjuterin e ri. Para se dikush të krijojë llogari aty, ekzekuto helpovi restore me skedarin e kopjes dhe çelësin e rikuperimit.",
     },
   },
   remoteAccess: {
     title: "Qasja në distancë",
     intro:
-      "Si hapet ky Novogent nga telefonat dhe kompjuterët e tjerë, në shtëpi, në zyrë ose kudo.",
+      "Si hapet ky Helpovi nga telefonat dhe kompjuterët e tjerë, në shtëpi, në zyrë ose kudo.",
     now: "Tani",
     alsoAt: "Hapet edhe te {{addresses}}.",
     choose: "Ndryshoje në",
@@ -449,7 +448,7 @@ export const settings: Translated = {
     },
     hostname: "Adresa në domenin tënd",
     hostnameHint:
-      "Si novogent.example.com, pa https://. Domeni duhet të jetë në llogarinë tënde Cloudflare.",
+      "Si helpovi.example.com, pa https://. Domeni duhet të jetë në llogarinë tënde Cloudflare.",
     signedIn: "Ky kompjuter ka hyrë në Cloudflare.",
     signInFirst:
       "Cloudflare kërkon që të hysh më parë: këtu shfaqet një link, ti zgjedh domenin dhe e miraton.",
@@ -458,14 +457,14 @@ export const settings: Translated = {
     tokenStepsSocket:
       "Në panelin e Cloudflare hap Zero Trust, Networks, Tunnels dhe krijo një tunel (Cloudflared). Shto një public hostname me shërbimin unix:{{socket}}, pastaj kopjo tokenin nga komanda e instalimit që shfaqet atje: teksti i gjatë pas --token.",
     token: "Tokeni i tunelit",
-    tokenHint: "Mbetet në këtë kompjuter dhe e lexon vetëm Novogent.",
+    tokenHint: "Mbetet në këtë kompjuter dhe e lexon vetëm Helpovi.",
     proxyUrl: "Adresa që hapin njerëzit",
-    proxyUrlHint: "Si https://novogent.example.com.",
+    proxyUrlHint: "Si https://helpovi.example.com.",
     remoteProxy: "Proxy punon në një kompjuter tjetër",
-    remoteProxyHint: "Atëherë Novogent pranon lidhje nga rrjeti, jo vetëm nga ky kompjuter.",
+    remoteProxyHint: "Atëherë Helpovi pranon lidhje nga rrjeti, jo vetëm nga ky kompjuter.",
     proxyAddress: "Adresa IP e kompjuterit me proxy",
     proxyAddressHint:
-      "Si 192.168.1.10. Novogent i kufizon përpjekjet e hyrjes për çdo vizitor dhe vetëm nga kjo adresë mëson kush po viziton.",
+      "Si 192.168.1.10. Helpovi i kufizon përpjekjet e hyrjes për çdo vizitor dhe vetëm nga kjo adresë mëson kush po viziton.",
     leaving:
       "Adresa e kësaj faqeje, {{address}}, nuk do të funksionojë më pas ndryshimit. Më pas hap {{next}}. Në këtë kompjuter hapet gjithmonë http://localhost:{{port}}.",
     passkeys:
@@ -486,25 +485,25 @@ export const settings: Translated = {
     signInBody:
       "Hap hyrjen, zgjidh domenin dhe miratoje. Pas miratimit kjo faqe vazhdon vetë. Linku funksionon në çdo pajisje.",
     signInOpen: "Hap hyrjen në Cloudflare",
-    restarting: "U ruajt. Novogent po riniset me adresën e re…",
-    back: "Qasja në distancë ndryshoi. Novogent hapet te {{address}}.",
-    elsewhere: "U ruajt. Kjo adresë nuk funksionon më: hape Novogent te adresa e re.",
+    restarting: "U ruajt. Helpovi po riniset me adresën e re…",
+    back: "Qasja në distancë ndryshoi. Helpovi hapet te {{address}}.",
+    elsewhere: "U ruajt. Kjo adresë nuk funksionon më: hape Helpovi te adresa e re.",
     openNew: "Hap {{address}}",
-    later: "U ruajt. Zbatohet herën tjetër që niset Novogent.",
-    timeout: "Novogent nuk është rikthyer ende. Prit pak, pastaj ringarkoje këtë faqe.",
+    later: "U ruajt. Zbatohet herën tjetër që niset Helpovi.",
+    timeout: "Helpovi nuk është rikthyer ende. Prit pak, pastaj ringarkoje këtë faqe.",
     proxySettings: "Vendosi këto cilësime në proxy. Janë ruajtur edhe te {{folder}}.",
     done: "U krye",
     tryAgain: "Provo përsëri",
     replaceRecord: "Drejtoje këtu",
     notInstalled:
-      "Ky Novogent punon pa instaluesin, për shembull në një kontejner, ndaj adresa caktohet atje ku punon.",
+      "Ky Helpovi punon pa instaluesin, për shembull në një kontejner, ndaj adresa caktohet atje ku punon.",
     answersAt: "Hapet te {{addresses}}.",
     problems: {
       busy: "Po bëhet një ndryshim tjetër. Provo përsëri kur të mbarojë.",
-      notInstalled: "Ky Novogent punon pa instaluesin, ndaj adresa caktohet atje ku punon.",
-      hostname: "Shkruaj një adresë si novogent.example.com, pa https://.",
+      notInstalled: "Ky Helpovi punon pa instaluesin, ndaj adresa caktohet atje ku punon.",
+      hostname: "Shkruaj një adresë si helpovi.example.com, pa https://.",
       token: "Ky nuk duket si token tuneli.",
-      proxyUrl: "Shkruaj një adresë të plotë, si https://novogent.example.com.",
+      proxyUrl: "Shkruaj një adresë të plotë, si https://helpovi.example.com.",
       proxyAddress: "Shkruaj një adresë IP, si 192.168.1.10.",
       noLanAddress: "Ky kompjuter nuk ka adresë në rrjetin lokal.",
       download:
@@ -531,12 +530,12 @@ export const settings: Translated = {
     working: "Kur punojnë Botët",
     workingHint: "Kompjuteri rri zgjuar sa kohë punon të paktën një Bot në të.",
     always: "Gjithmonë",
-    alwaysHint: "Kompjuteri rri zgjuar sa kohë punon Novogent.",
+    alwaysHint: "Kompjuteri rri zgjuar sa kohë punon Helpovi.",
     holding: "Tani po mbahet zgjuar.",
     resting: "Tani nuk po mbahet zgjuar.",
     lid: "Kur mbyll kapakun e laptopit, ai kalon gjithsesi në gjumë.",
     notHere:
-      "Këtu Novogent punon në një kontejner, ndaj nuk e mban dot kompjuterin zgjuar. Rregulloje gjumin në kompjuterin ku punon kontejneri.",
+      "Këtu Helpovi punon në një kontejner, ndaj nuk e mban dot kompjuterin zgjuar. Rregulloje gjumin në kompjuterin ku punon kontejneri.",
     failed: "Nuk u ndryshua. Provo përsëri.",
   },
   health: {
@@ -550,7 +549,7 @@ export const settings: Translated = {
     issuesCount_other: "{{count}} probleme",
     issuesFailed: "Problemet në cilësime nuk u lexuan.",
     codex:
-      "Me modelet OpenAI, në vend të Hermes për këtë Bot përgjigjet Codex. Novogent nuk e mbështet këtë: atje Boti nuk i përdor dot kujtesën e vet dhe mjetet e Novogent.",
+      "Me modelet OpenAI, në vend të Hermes për këtë Bot përgjigjet Codex. Helpovi nuk e mbështet këtë: atje Boti nuk i përdor dot kujtesën e vet dhe mjetet e Helpovi.",
     codexLeave: "Përdor Hermes",
     codexLeaveFor: "Përdor Hermes për {{name}}",
     codexLeft: "Që nga përgjigjja e radhës, {{name}} punon me Hermes",
@@ -634,7 +633,7 @@ export const settings: Translated = {
       gateway: "Gateway",
       mcp: "Lidhjet",
       update: "Përditësimet e Hermes",
-      server: "Serveri i Novogent",
+      server: "Serveri i Helpovi",
     },
     levels: {
       all: "Të gjitha",
@@ -645,7 +644,7 @@ export const settings: Translated = {
     lines: "Rreshtat e regjistrit",
     empty: "Asnjë rresht nuk përputhet.",
     noServerLog:
-      "Këtu serveri nuk është instaluar si shërbim, ndaj regjistri ndodhet atje ku u nis Novogent.",
+      "Këtu serveri nuk është instaluar si shërbim, ndaj regjistri ndodhet atje ku u nis Helpovi.",
     failed: "Regjistri nuk u lexua.",
   },
   server: {
@@ -655,10 +654,10 @@ export const settings: Translated = {
     healthy: "Po punon mirë",
     degraded: "Kërkon vëmendje",
     hermes: "Hermes",
-    plugin: "Plugini i Novogent",
+    plugin: "Plugini i Helpovi",
     pluginOff: "Joaktiv",
     pluginStopped:
-      "Veçoritë e hapësirës së punës mbeten të fshehura derisa të aktivizohet plugini. Në bisedë, kërkoji Botit {{name}} të aktivizojë pluginin novogent në Hermes.",
+      "Veçoritë e hapësirës së punës mbeten të fshehura derisa të aktivizohet plugini. Në bisedë, kërkoji Botit {{name}} të aktivizojë pluginin helpovi në Hermes.",
     background: "Mesazhet dhe rutinat",
     running: "Po punon",
     stopped: "U ndal",
@@ -703,7 +702,7 @@ export const settings: Translated = {
       "Kjo mund të zgjasë rreth një minutë, pastaj hapet vetë. Nëse largohesh nga kjo faqe, përgatitja vazhdon dhe hapësirën e punës mund ta hapësh nga Cilësimet.",
     steps: {
       hermes: "Vendi i vet në Hermes",
-      plugin: "Lidhja mes Hermes dhe Novogent",
+      plugin: "Lidhja mes Hermes dhe Helpovi",
       start: "Baza e të dhënave dhe nisja e parë",
     },
     createFailed:
@@ -729,7 +728,7 @@ export const settings: Translated = {
       unpaired: "Duhet çiftuar",
     },
     pending:
-      "Puna pret derisa Novogent të kontrollojë rregullat e hapësirës, buxhetet, pluginet dhe qasjen te skedarët.",
+      "Puna pret derisa Helpovi të kontrollojë rregullat e hapësirës, buxhetet, pluginet dhe qasjen te skedarët.",
     paused: "Rilidhe, që ky kompjuter të ketë përsëri qasje në hapësirën e punës.",
     unpaired: "Krijo një kod të ri çiftimi për ta lidhur përsëri këtë kompjuter.",
     address: "Adresa e kompjuterit",
@@ -738,7 +737,7 @@ export const settings: Translated = {
     seen: "Lidhja e fundit",
     never: "Asnjëherë",
     capabilities: "Veçoritë e raportuara",
-    pluginFailed: "Plugini i Novogent nuk u kontrollua dot.",
+    pluginFailed: "Plugini i Helpovi nuk u kontrollua dot.",
     noModules: "Asnjë modul",
     roster: "Lista e Botëve",
     busyInput: "Mesazhe kur një Bot po punon",
@@ -774,7 +773,7 @@ export const settings: Translated = {
     "Mirëmbajtja mund të ndërpresë edhe punën në: {{names}}. Lidhi përsëri kompjuterët që janë jashtë linje dhe bashkërendoje përditësimin ose riparimin në kompjuterët që ndajnë të njëjtin Hermes.",
   unknownMachine: "kompjuter i paidentifikuar",
   updates: {
-    title: "Përditësimet e Novogent",
+    title: "Përditësimet e Helpovi",
     notSetUp:
       "Ky version nuk ka përditësime automatike dhe nuk kontrollon vetë për versione të reja.",
     neverChecked: "Ende pa kontrolluar",
@@ -783,23 +782,23 @@ export const settings: Translated = {
     check: "Kontrollo tani",
     checking: "Po kontrollohet…",
     checkFailed: "Kontrolli dështoi. Provo përsëri.",
-    loadFailed: "Përditësimet e Novogent nuk u ngarkuan.",
+    loadFailed: "Përditësimet e Helpovi nuk u ngarkuan.",
     problem: {
       unreachable:
-        "Kontrolli i fundit nuk mori përgjigje. Novogent provon përsëri brenda rreth një ore.",
+        "Kontrolli i fundit nuk mori përgjigje. Helpovi provon përsëri brenda rreth një ore.",
       refused:
-        "Kontrolli i fundit gjeti diçka që nuk e kanë nënshkruar krijuesit e Novogent. Nuk u përdor, dhe ky version vazhdon të punojë.",
+        "Kontrolli i fundit gjeti diçka që nuk e kanë nënshkruar krijuesit e Helpovi. Nuk u përdor, dhe ky version vazhdon të punojë.",
       tooNew:
-        "Ka një version të ri që ky nuk e lexon dot. Ekzekuto novogent update në server, ose instalo aplikacionin më të ri për kompjuter.",
+        "Ka një version të ri që ky nuk e lexon dot. Ekzekuto helpovi update në server, ose instalo aplikacionin më të ri për kompjuter.",
       older:
         "Kontrolli i fundit gjeti një version më të vjetër se ai që ishte parë më herët. Nuk u përdor.",
     },
     quiet: {
       unreached:
-        "Novogent ka dy javë që nuk lidhet dot me adresën e përditësimeve, ndaj mund t’i mungojnë përditësime sigurie. Kontrollo lidhjen e serverit me internetin.",
-      old: "Novogent ka muaj që nuk ka parë asgjë të re. Nëse di që ka dalë një version më i ri, ky server ndoshta nuk po e gjen dot.",
+        "Helpovi ka dy javë që nuk lidhet dot me adresën e përditësimeve, ndaj mund t’i mungojnë përditësime sigurie. Kontrollo lidhjen e serverit me internetin.",
+      old: "Helpovi ka muaj që nuk ka parë asgjë të re. Nëse di që ka dalë një version më i ri, ky server ndoshta nuk po e gjen dot.",
     },
-    waitingTitle: "Novogent {{version}}",
+    waitingTitle: "Helpovi {{version}}",
     urgency: {
       urgent: "Përditësim urgjent sigurie",
       security: "Përditësim sigurie",
@@ -810,18 +809,18 @@ export const settings: Translated = {
     hold: {
       ordinary: "Instalohet kur të vendosësh ti.",
       hermes:
-        "Kërkon Hermes {{hermes}} ose më të ri. Më parë përditëso Hermes më poshtë. Përditësimi i Hermes nuk zhbëhet dot, ndaj Novogent nuk e bën vetë.",
+        "Kërkon Hermes {{hermes}} ose më të ri. Më parë përditëso Hermes më poshtë. Përditësimi i Hermes nuk zhbëhet dot, ndaj Helpovi nuk e bën vetë.",
       shared:
-        "Një Novogent tjetër në këtë kompjuter përdor të njëjtin Hermes, ndaj përditësimi nuk instalohet vetë. Zgjidh një kohë të përshtatshme dhe instaloje këtu.",
+        "Një Helpovi tjetër në këtë kompjuter përdor të njëjtin Hermes, ndaj përditësimi nuk instalohet vetë. Zgjidh një kohë të përshtatshme dhe instaloje këtu.",
       off: "Instalimi automatik është joaktiv, ndaj përditësimi pret që ta instalosh ti.",
       takenBack: "Dikush u kthye te versioni para këtij, ndaj ky nuk instalohet vetë.",
       failed: "Instalimi dështoi disa herë, ndaj nuk provohet më vetë.",
     },
     way: {
       container:
-        "Ky Novogent punon nga një imazh Docker. Para se ta përditësosh, bëj një kopje rezervë dhe shkarkoje ose kopjoje në hapësirën e ruajtjes S3. Pastaj përditëso imazhin atje ku e mban.",
+        "Ky Helpovi punon nga një imazh Docker. Para se ta përditësosh, bëj një kopje rezervë dhe shkarkoje ose kopjoje në hapësirën e ruajtjes S3. Pastaj përditëso imazhin atje ku e mban.",
       noService:
-        "Ky server nuk ka shërbim në sfond, ndaj nuk riniset dot vetë. Për versionet e reja, ekzekuto novogent update në server.",
+        "Ky server nuk ka shërbim në sfond, ndaj nuk riniset dot vetë. Për versionet e reja, ekzekuto helpovi update në server.",
       development: "Kjo është një kopje zhvillimi. Versionet e reja i vijnë bashkë me kodin.",
       workspace:
         "Për përditësimet e të gjitha hapësirave kujdeset hapësira e parë e punës në këtë server. Për t’i parë, hap cilësimet e saj.",
@@ -831,19 +830,19 @@ export const settings: Translated = {
     install: "Instaloje tani",
     postpone: "Shtyje një ditë",
     installHint:
-      "Gjatë instalimit, Novogent nuk hapet dot për një a dy minuta. Botët e tu vazhdojnë punën.",
+      "Gjatë instalimit, Helpovi nuk hapet dot për një a dy minuta. Botët e tu vazhdojnë punën.",
     failedAction: "Nuk funksionoi. Faqja tani tregon gjendjen e fundit.",
     running: {
-      starting: "Po instalohet Novogent {{version}}. Po përgatitet…",
-      downloading: "Po instalohet Novogent {{version}}. Po shkarkohet…",
-      checking: "Po instalohet Novogent {{version}}. Po kontrollohet skedari i shkarkuar…",
+      starting: "Po instalohet Helpovi {{version}}. Po përgatitet…",
+      downloading: "Po instalohet Helpovi {{version}}. Po shkarkohet…",
+      checking: "Po instalohet Helpovi {{version}}. Po kontrollohet skedari i shkarkuar…",
       installing:
-        "Po instalohet Novogent {{version}}. Për një a dy minuta Novogent nuk do të hapet dot…",
+        "Po instalohet Helpovi {{version}}. Për një a dy minuta Helpovi nuk do të hapet dot…",
     },
-    lastDone: "Novogent {{version}} u instalua: {{time}}.",
-    lastFailed: "Novogent {{version}} nuk u instalua: {{time}}. {{why}}",
+    lastDone: "Helpovi {{version}} u instalua: {{time}}.",
+    lastFailed: "Helpovi {{version}} nuk u instalua: {{time}}. {{why}}",
     why: {
-      busy: "Po bëhej një kopje rezervë ose një ndryshim tjetër. Novogent provon përsëri.",
+      busy: "Po bëhej një kopje rezervë ose një ndryshim tjetër. Helpovi provon përsëri.",
       download: "Shkarkimi nuk përfundoi.",
       refused: "Skedari i shkarkuar nuk ishte versioni i nënshkruar, ndaj nuk u përdor.",
       hermes: "Hermes është më i vjetër se sa duhet.",
@@ -855,30 +854,30 @@ export const settings: Translated = {
       "Merr një mesazh para dhe pas secilit. Përditësimet e tjera presin derisa t’i instalosh ti.",
     automaticFailed: "Nuk u ndryshua. Provo përsëri.",
     tell: {
-      willTitle: "Novogent {{version}} rregullon një problem sigurie",
+      willTitle: "Helpovi {{version}} rregullon një problem sigurie",
       willBody:
         "Instalohet vetë sapo Botët e tu të mbarojnë punën që kanë në dorë. Jo më herët se: {{from}}. Më së voni: {{latest}}. Mund ta shtysh te Cilësimet > Serveri.\n\n{{notes}}",
-      newTitle: "Doli Novogent {{version}}",
+      newTitle: "Doli Helpovi {{version}}",
       newBody: "Instaloje kur të duash te Cilësimet > Serveri.\n\n{{notes}}",
-      needsTitle: "Novogent {{version}} rregullon një problem sigurie dhe ka nevojë për ty",
+      needsTitle: "Helpovi {{version}} rregullon një problem sigurie dhe ka nevojë për ty",
       needs: {
         hermes:
-          "Kërkon Hermes {{hermes}} ose më të ri. Përditësimi i Hermes nuk zhbëhet dot, ndaj te Cilësimet > Serveri përditëso më parë Hermes, pastaj instalo Novogent.",
+          "Kërkon Hermes {{hermes}} ose më të ri. Përditësimi i Hermes nuk zhbëhet dot, ndaj te Cilësimet > Serveri përditëso më parë Hermes, pastaj instalo Helpovi.",
         shared:
-          "Një Novogent tjetër në këtë kompjuter përdor të njëjtin Hermes, ndaj përditësimi nuk instalohet vetë. Zgjidh një kohë të përshtatshme dhe instaloje te Cilësimet > Serveri.",
+          "Një Helpovi tjetër në këtë kompjuter përdor të njëjtin Hermes, ndaj përditësimi nuk instalohet vetë. Zgjidh një kohë të përshtatshme dhe instaloje te Cilësimet > Serveri.",
         off: "Instalimi automatik është joaktiv. Instaloje te Cilësimet > Serveri.",
         container:
-          "Ky Novogent punon nga një imazh Docker. Më parë bëj një kopje rezervë te Cilësimet > Kopjet rezervë dhe shkarkoje. Pastaj përditëso imazhin atje ku e mban.",
-        noService: "Për ta instaluar, ekzekuto novogent update në server.",
+          "Ky Helpovi punon nga një imazh Docker. Më parë bëj një kopje rezervë te Cilësimet > Kopjet rezervë dhe shkarkoje. Pastaj përditëso imazhin atje ku e mban.",
+        noService: "Për ta instaluar, ekzekuto helpovi update në server.",
       },
-      doneTitle: "Novogent {{version}} u instalua",
+      doneTitle: "Helpovi {{version}} u instalua",
       doneBody: "Zëvendësoi versionin {{from}}. Gjithçka punon përsëri.",
-      failedTitle: "Novogent {{version}} nuk u instalua",
+      failedTitle: "Helpovi {{version}} nuk u instalua",
       failedBody:
-        "Vazhdon të punojë versioni {{from}} dhe Novogent nuk provon më vetë. Shiko çfarë ndodhi te Cilësimet > Serveri.",
+        "Vazhdon të punojë versioni {{from}} dhe Helpovi nuk provon më vetë. Shiko çfarë ndodhi te Cilësimet > Serveri.",
       failedAgain:
-        "Vazhdon të punojë versioni {{from}}. Novogent do të provojë përsëri vetë. Shiko çfarë ndodhi te Cilësimet > Serveri.",
-      quietTitle: "Novogent ndoshta nuk po merr përditësime",
+        "Vazhdon të punojë versioni {{from}}. Helpovi do të provojë përsëri vetë. Shiko çfarë ndodhi te Cilësimet > Serveri.",
+      quietTitle: "Helpovi ndoshta nuk po merr përditësime",
       quietBody:
         "Ky server ka kohë që nuk ka marrë asnjë njoftim të ri për përditësime. Shiko arsyen te Cilësimet > Serveri.",
     },
@@ -886,19 +885,19 @@ export const settings: Translated = {
   hermesUpdate: {
     start: "Përditëso",
     startUntested: "Përditëso gjithsesi",
-    untested: "Doli Hermes {{version}}, ende i patestuar me këtë Novogent",
-    untestedAny: "Doli një Hermes më i ri, ende i patestuar me këtë Novogent",
+    untested: "Doli Hermes {{version}}, ende i patestuar me këtë Helpovi",
+    untestedAny: "Doli një Hermes më i ri, ende i patestuar me këtë Helpovi",
     untestedHint:
-      "Versioni i testuar vjen me një përditësim të Novogent. Nëse e përditëson Hermes tani, disa pjesë të Novogent mund të mos punojnë më, dhe Novogent nuk e kthen dot Hermes te versioni i vjetër.",
-    ahead: "Hermes {{version}} është më i ri se versionet me të cilat u testua ky Novogent",
+      "Versioni i testuar vjen me një përditësim të Helpovi. Nëse e përditëson Hermes tani, disa pjesë të Helpovi mund të mos punojnë më, dhe Helpovi nuk e kthen dot Hermes te versioni i vjetër.",
+    ahead: "Hermes {{version}} është më i ri se versionet me të cilat u testua ky Helpovi",
     aheadFine:
-      "Gjithçka që thërret Novogent është ende aty. Nëse Hermes sillet ndryshe në diçka, këtu nuk duket.",
-    aheadUnknown: "Novogent nuk e kontrolloi dot nëse gjithçka që thërret është ende aty.",
+      "Gjithçka që thërret Helpovi është ende aty. Nëse Hermes sillet ndryshe në diçka, këtu nuk duket.",
+    aheadUnknown: "Helpovi nuk e kontrolloi dot nëse gjithçka që thërret është ende aty.",
     aheadAffected:
-      "Këto pjesë mund të mos punojnë derisa të përditësohet Novogent: {{parts}}. Hermes nuk ofron më diçka që ato thërrasin.",
+      "Këto pjesë mund të mos punojnë derisa të përditësohet Helpovi: {{parts}}. Hermes nuk ofron më diçka që ato thërrasin.",
     part: {
       connection: "lidhja me Hermes",
-      plugin: "plugini i Novogent në Hermes",
+      plugin: "plugini i Helpovi në Hermes",
       chat: "biseda",
       bots: "Botët",
       groups: "grupet",
@@ -928,32 +927,32 @@ export const settings: Translated = {
     cancel: "Anulo përditësimin",
     cancelling: "Po anulohet përditësimi…",
     updating: "Po përditësohet Hermes…",
-    fitting: "Hermes u përditësua. Novogent po përgatitet ta përdorë…",
+    fitting: "Hermes u përditësua. Helpovi po përgatitet ta përdorë…",
     steps: "Hapat e Hermes",
     passed: "Kjo zgjedhje nuk ofrohet më.",
-    restarting: "Hermes i ri u instalua. Novogent po riniset për ta përdorur…",
-    restartingVersion: "Hermes {{version}} u instalua. Novogent po riniset për ta përdorur…",
+    restarting: "Hermes i ri u instalua. Helpovi po riniset për ta përdorur…",
+    restartingVersion: "Hermes {{version}} u instalua. Helpovi po riniset për ta përdorur…",
     done: "Hermes i ri është gati dhe Botët e tu përgjigjen përsëri.",
     doneVersion: "Hermes {{version}} është gati dhe Botët e tu përgjigjen përsëri.",
     note: "Hermes të la një gjë për të bërë:",
     notReached:
-      "Hermes u përditësua, por Novogent ende nuk lidhet dot me të. Riparo lidhjen për ta rikthyer.",
+      "Hermes u përditësua, por Helpovi ende nuk lidhet dot me të. Riparo lidhjen për ta rikthyer.",
     failed: "Përditësimi nuk përfundoi. Nëse një Bot nuk përgjigjet, riparo lidhjen.",
     refused: "Hermes nuk e nisi përditësimin.",
-    lost: "Novogent nuk e ndjek dot më përditësimin. Kontrollo përsëri pas pak dhe riparo lidhjen nëse një Bot nuk përgjigjet.",
+    lost: "Helpovi nuk e ndjek dot më përditësimin. Kontrollo përsëri pas pak dhe riparo lidhjen nëse një Bot nuk përgjigjet.",
     cancelled: "Përditësimi u anulua. Asgjë nuk ndryshoi.",
     notInstalled:
-      "Ky server nuk ka një instalim që Novogent mund ta përditësojë, ndaj Hermes përditësohet atje ku u instalua.",
+      "Ky server nuk ka një instalim që Helpovi mund ta përditësojë, ndaj Hermes përditësohet atje ku u instalua.",
     elsewhere:
       "Ky Hermes nuk përditësohet që këtej, por bashkë me atë ku punon, për shembull imazhin e kontejnerit.",
     hermesSays: "Çfarë thotë Hermes",
   },
   whatsNew: {
     title: "Të rejat",
-    heading: "Të rejat në Novogent {{version}}",
-    intro: "Novogent u përditësua. Ja çfarë solli.",
+    heading: "Të rejat në Helpovi {{version}}",
+    intro: "Helpovi u përditësua. Ja çfarë solli.",
     row: "Të rejat",
-    rowHint: "Çfarë solli ky version i Novogent",
+    rowHint: "Çfarë solli ky version i Helpovi",
     done: "E kuptova",
     open: "Hape",
     notes: {
@@ -1023,14 +1022,14 @@ export const settings: Translated = {
       },
       securityUpdates: {
         title: "Përditësimet e sigurisë instalohen vetë",
-        body: "Novogent tani i instalon vetë përditësimet e sigurisë dhe njofton pronarin. Kur nuk mundet, si në Docker, pronari sheh një njoftim që tregon çfarë duhet bërë. Pronari mund ta çaktivizojë instalimin automatik te Cilësimet > Serveri.",
+        body: "Helpovi tani i instalon vetë përditësimet e sigurisë dhe njofton pronarin. Kur nuk mundet, si në Docker, pronari sheh një njoftim që tregon çfarë duhet bërë. Pronari mund ta çaktivizojë instalimin automatik te Cilësimet > Serveri.",
       },
       botsCall: {
         title: "Botët mund të të thërrasin",
-        body: "Një Bot mund të të thërrasë në Novogent kur ia ke kërkuar ose kur ka diçka të rëndësishme. Ti zgjedh cilët Botë mund të thërrasin dhe kur.",
+        body: "Një Bot mund të të thërrasë në Helpovi kur ia ke kërkuar ose kur ka diçka të rëndësishme. Ti zgjedh cilët Botë mund të thërrasin dhe kur.",
       },
       setupInChat: {
-        title: "Konfiguro Novogent duke biseduar me një Bot",
+        title: "Konfiguro Helpovi duke biseduar me një Bot",
         body: "Në bisedë, Boti kryesor e shoqëron pronarin gjatë konfigurimit dhe, pasi merr miratimin, pjesën më të madhe e bën vetë.",
       },
       designedCards: {
@@ -1039,7 +1038,7 @@ export const settings: Translated = {
       },
       cardsEverywhere: {
         title: "Kartat nuk presin asgjë nga jashtë",
-        body: "Karta që vizaton një Bot nuk pret më fonte ose stile nga një sajt tjetër, dhe shfaqet edhe kur e hap Novogent në një adresë pa https.",
+        body: "Karta që vizaton një Bot nuk pret më fonte ose stile nga një sajt tjetër, dhe shfaqet edhe kur e hap Helpovi në një adresë pa https.",
       },
       repliesStay: {
         title: "Përgjigjet qëndrojnë në vend",
@@ -1047,7 +1046,7 @@ export const settings: Translated = {
       },
       onAMac: {
         title: "Testuar në Mac",
-        body: "Novogent tani është provuar në një Mac me Apple silicon: aplikacioni për kompjuter, serveri në sfond, përditësimet e tij dhe Cloudflare Tunnel.",
+        body: "Helpovi tani është provuar në një Mac me Apple silicon: aplikacioni për kompjuter, serveri në sfond, përditësimet e tij dhe Cloudflare Tunnel.",
       },
       pullToRefresh: {
         title: "Tërhiq për të ringarkuar në telefon",
@@ -1124,7 +1123,7 @@ export const settings: Translated = {
     },
   },
   about: {
-    title: "Rreth Novogent",
+    title: "Rreth Helpovi",
     versionRow: "Versioni",
     hermes: "Hermes",
     connection: "Lidhja",
@@ -1134,7 +1133,7 @@ export const settings: Translated = {
     chatsLine: "Në Hermes, në këtë server.",
     license: "Licenca",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Për përdorim tregtar duhet një licencë tregtare nga Novogent.",
+      "PolyForm Noncommercial 1.0.0. Për përdorim tregtar duhet një licencë tregtare nga Helpovi.",
     diagnostics: "Shkarko skedarin e diagnostikimit",
     diagnosticsPreparing: "Po përgatitet…",
     diagnosticsFooter:

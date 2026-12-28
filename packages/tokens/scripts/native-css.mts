@@ -1,7 +1,7 @@
 /**
  * Writes src/native.css, the phone app's theme, from tokens.css: React Native has no cascade,
  * `calc` on colours or rem, so every value is worked out here for light and for dark. Run
- * `pnpm --filter @novogent/tokens native` after tokens.css changes; the package's test refuses a
+ * `pnpm --filter @helpovi/tokens native` after tokens.css changes; the package's test refuses a
  * file that is out of date.
  */
 import { readFileSync, writeFileSync } from "node:fs";

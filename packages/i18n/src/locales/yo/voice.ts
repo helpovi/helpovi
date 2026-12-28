@@ -53,11 +53,11 @@ export const voice: Translated = {
   listenTo: "Gbọ́ ohùn {{name}}",
   problems: {
     micDenied:
-      "Novogent kò lè lo gbohùngbohùn. Fún wẹ́ẹ̀bùsáìtì yìí ní ìyọ̀ǹda nínú ààtò aṣàwákiri rẹ, kí o sì tún gbìyànjú.",
+      "Helpovi kò lè lo gbohùngbohùn. Fún wẹ́ẹ̀bùsáìtì yìí ní ìyọ̀ǹda nínú ààtò aṣàwákiri rẹ, kí o sì tún gbìyànjú.",
     micMissing: "Kò sí gbohùngbohùn. So ọ̀kan mọ́ ẹ̀rọ rẹ, kí o sì tún gbìyànjú.",
     micBusy: "Áàpù mìíràn ń lo gbohùngbohùn. Pa á dé, kí o sì tún gbìyànjú.",
     micInsecure:
-      "Ojú ìwé tó ní ààbò nìkan ni aṣàwákiri ń gbà láàyè láti lo gbohùngbohùn. Ṣí Novogent pẹ̀lú https, kí o sì tún gbìyànjú.",
+      "Ojú ìwé tó ní ààbò nìkan ni aṣàwákiri ń gbà láàyè láti lo gbohùngbohùn. Ṣí Helpovi pẹ̀lú https, kí o sì tún gbìyànjú.",
     micFailed: "Gbohùngbohùn kò bẹ̀rẹ̀. Tún gbìyànjú.",
     notSetUp: "A kò tíì ṣètò fífi ohùn kọ̀wé. O ṣì lè kọ̀wé bí o ṣe máa ń ṣe.",
     nothingHeard: "Kò gbọ́ ohun kankan. Sún mọ́ gbohùngbohùn díẹ̀ sí i, kí o sì tún gbìyànjú.",
@@ -135,9 +135,9 @@ export const voice: Translated = {
     useKey: "Lo kọ́kọ́rọ́ yìí",
     useKeyAll: "Lò ó fún gbogbo Bot",
     checking: "Ń yẹ̀ ẹ́ wò…",
-    keyPrivacy: "{{name}} nìkan ni Hermes ń fi kọ́kọ́rọ́ yìí pamọ́ fún. Novogent kò ní fi í hàn mọ́.",
+    keyPrivacy: "{{name}} nìkan ni Hermes ń fi kọ́kọ́rọ́ yìí pamọ́ fún. Helpovi kò ní fi í hàn mọ́.",
     keyPrivacyAll:
-      "Hermes ń fi kọ́kọ́rọ́ yìí pamọ́ fún gbogbo Bot lórí gbogbo kọ̀ǹpútà. Novogent kò ní fi í hàn mọ́.",
+      "Hermes ń fi kọ́kọ́rọ́ yìí pamọ́ fún gbogbo Bot lórí gbogbo kọ̀ǹpútà. Helpovi kò ní fi í hàn mọ́.",
     keyRejected: "Kọ́kọ́rọ́ yẹn kò ṣiṣẹ́. Yẹ̀ ẹ́ wò, kí o sì tún un lẹ̀.",
     keyNeeded: "Kọ́kọ́ lẹ kọ́kọ́rọ́ fún ohùn yìí.",
     failed: "Ohùn náà kò yí padà. Tún gbìyànjú.",
@@ -146,7 +146,7 @@ export const voice: Translated = {
     saved: "Ohùn {{name}} ti wọ ìpamọ́ · {{voice}}",
     savedAll: "Ohùn gbogbo Bot ti wọ ìpamọ́ · {{voice}}",
     hello: "Pẹ̀lẹ́ o, èmi ni {{name}}. Bí ohùn mi ṣe rí nìyí.",
-    member: "Ẹni tó ṣètò Novogent ló ń yan ohùn.",
+    member: "Ẹni tó ṣètò Helpovi ló ń yan ohùn.",
     loadError: "Ààtò ohùn kò ṣeé kà. Rí i dájú pé Hermes ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
   },
 };

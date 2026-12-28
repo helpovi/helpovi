@@ -10,7 +10,7 @@ const fixtures = useDevelopmentBots();
 
 // A Bot's Connections and Passwords pages (/bots/$botId/connections, /bots/$botId/passwords) and
 // the sign-in return page, with ada of the development Hermes. Nothing here signs in to a real
-// service: a connection's sign-in registers Novogent with the service's maker, so the spec adds a
+// service: a connection's sign-in registers Helpovi with the service's maker, so the spec adds a
 // connection by an address on this machine that answers nothing, and saves made-up passwords that
 // it removes again.
 
@@ -98,7 +98,7 @@ test("a connection's page offers its sign-in and says so when the sign-in cannot
   unreached(
     info,
     "connections-signing-in",
-    "starting a real sign-in registers Novogent with the service's maker, an outside effect; the waiting and blocked phases have no stand-in on the development Hermes",
+    "starting a real sign-in registers Helpovi with the service's maker, an outside effect; the waiting and blocked phases have no stand-in on the development Hermes",
   );
   unreached(
     info,

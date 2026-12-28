@@ -3,8 +3,8 @@ import {
   createInvitation,
   listInvitations,
   revokeInvitation,
-} from "@novogent/auth/invitations";
-import { AccessTargetNotFound } from "@novogent/auth/bot-access";
+} from "@helpovi/auth/invitations";
+import { AccessTargetNotFound } from "@helpovi/auth/bot-access";
 import { z } from "zod";
 
 import { onOwnDevice } from "../access/own-device";

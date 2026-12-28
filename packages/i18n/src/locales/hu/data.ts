@@ -24,7 +24,7 @@ export const data: Translated = {
     place: "Hol van",
     file: "{{file}} a „Fájlok” között",
     app: "{{app}} alkalmazás bejegyzései",
-    outside: "A Novogenten kívül",
+    outside: "A Helpovin kívül",
     source: "Honnan származik",
     freshAt: "Utoljára helyes",
     keeper: "Gondozó Bot",

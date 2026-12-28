@@ -4,17 +4,17 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 
 /**
- * Where releases are published: the GitHub repository Novogent's desktop app already updates from.
- * The package is not taken from npm, whose name `novogent` is not registered: whoever registered it
+ * Where releases are published: the GitHub repository Helpovi's desktop app already updates from.
+ * The package is not taken from npm, whose name `helpovi` is not registered: whoever registered it
  * would decide what the address serves. The signature holds wherever the files lie.
  */
-export const RELEASE_REPOSITORY = "https://github.com/novogent/novogent";
+export const RELEASE_REPOSITORY = "https://github.com/helpovi/helpovi";
 
 /** The envelope's file name in a release; the newest release's is what installations ask for. */
-export const ENVELOPE_NAME = "novogent-release.json";
+export const ENVELOPE_NAME = "helpovi-release.json";
 export const CHANNEL_URL = `${RELEASE_REPOSITORY}/releases/latest/download/${ENVELOPE_NAME}`;
 
-export const packageName = (version: string): string => `novogent-${version}.tgz`;
+export const packageName = (version: string): string => `helpovi-${version}.tgz`;
 export const packageUrl = (version: string): string =>
   `${RELEASE_REPOSITORY}/releases/download/v${version}/${packageName(version)}`;
 
@@ -66,7 +66,7 @@ async function ask(address: string, signal: AbortSignal, fetcher: Fetch): Promis
         redirect: "manual",
         signal,
         credentials: "omit",
-        headers: { accept: "application/octet-stream", "user-agent": "Novogent" },
+        headers: { accept: "application/octet-stream", "user-agent": "Helpovi" },
       });
     } catch (error) {
       throw new ChannelError("unreachable", error instanceof Error ? error.message : String(error));

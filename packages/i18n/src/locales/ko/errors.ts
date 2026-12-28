@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "새 계정을 만들려면 초대가 필요해요. Novogent를 설치한 사람에게 링크를 요청하세요.",
+  signUpClosed: "새 계정을 만들려면 초대가 필요해요. Helpovi를 설치한 사람에게 링크를 요청하세요.",
   invitationInvalid:
     "쓸 수 없는 초대 링크예요. 링크를 끝까지 복사했는지 확인하거나 새 링크를 요청하세요.",
   invitationExpired: "만료된 초대예요. 새 링크를 요청하세요.",
@@ -18,7 +18,7 @@ export const errors: Translated = {
   passwordAlreadySet: "이 계정에는 이미 비밀번호가 있어요. 변경하려면 페이지를 새로고침하세요.",
   passkeyCancelled: "패스키 창이 닫혔어요. 준비되면 다시 시도해 주세요.",
   passkeyWrongAddress:
-    "패스키는 이 워크스페이스의 기본 주소에서만 쓸 수 있어요. 그 주소로 Novogent를 열거나 비밀번호를 쓰세요.",
+    "패스키는 이 워크스페이스의 기본 주소에서만 쓸 수 있어요. 그 주소로 Helpovi를 열거나 비밀번호를 쓰세요.",
   passkeyExists: "이 기기에는 이미 이 계정의 패스키가 있어요.",
   passkeyNotRecognized:
     "이 패스키는 더 이상 등록되어 있지 않아요. 비밀번호로 로그인한 다음 새 패스키를 추가하세요.",
@@ -34,7 +34,7 @@ export const errors: Translated = {
   forbidden: "내 계정으로는 할 수 없어요. 소유자에게 요청하세요.",
   unknown: "문제가 발생했어요. 다시 시도해 주세요.",
   page: "페이지를 열지 못했어요.",
-  pageUpdated: "Novogent가 업데이트됐어요. 새 버전 불러오는 중…",
+  pageUpdated: "Helpovi가 업데이트됐어요. 새 버전 불러오는 중…",
   pageRetry: "다시 불러오기",
   noPage: "이 주소에는 아무것도 없어요.",
   noPageBody: "링크가 오래됐거나 일부가 빠졌을 수 있어요.",

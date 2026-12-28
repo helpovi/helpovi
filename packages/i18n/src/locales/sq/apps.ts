@@ -85,9 +85,9 @@ export const apps: Translated = {
     preview: "Fotoja që bëre",
     limit: "Një regjistrim zgjat deri në 10 minuta.",
     refused:
-      "Kjo pajisje nuk e lejon Novogent ta përdorë. Jepi leje te cilësimet e shfletuesit ose të pajisjes, pastaj provo përsëri.",
-    missing: "Kjo pajisje nuk ka kamerë ose mikrofon që mund ta përdorë Novogent.",
-    insecure: "Punon vetëm kur Novogent është i hapur në një adresë https.",
+      "Kjo pajisje nuk e lejon Helpovi ta përdorë. Jepi leje te cilësimet e shfletuesit ose të pajisjes, pastaj provo përsëri.",
+    missing: "Kjo pajisje nuk ka kamerë ose mikrofon që mund ta përdorë Helpovi.",
+    insecure: "Punon vetëm kur Helpovi është i hapur në një adresë https.",
     failed: "Nuk nisi. Ndoshta po e përdor një aplikacion tjetër.",
     retry: "Provo përsëri",
   },

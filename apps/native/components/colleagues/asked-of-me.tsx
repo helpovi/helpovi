@@ -3,23 +3,23 @@ import {
   DECLINE_MAX,
   type ReceivedRequest,
   REQUEST_PROMPT_MAX,
-} from "@novogent/api/schemas/colleagues";
-import { mainRosterRow } from "@novogent/core";
+} from "@helpovi/api/schemas/colleagues";
+import { mainRosterRow } from "@helpovi/core";
 import {
   useAcceptRequest,
   useAnswerRequest,
   useOwnAnswer,
   useWhenBack,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Select } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { CircleAlert, HandHelping } from "lucide-react-native";
 import { type ReactNode, useState } from "react";
 import { View } from "react-native";

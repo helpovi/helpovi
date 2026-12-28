@@ -1,5 +1,5 @@
-import { REMOVED_UNTIL, type PutOff } from "@novogent/api/schemas/put-off";
-import { useTranslation } from "@novogent/i18n";
+import { REMOVED_UNTIL, type PutOff } from "@helpovi/api/schemas/put-off";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 

@@ -40,7 +40,7 @@
 //              Scout|Watches the news|quill]]": name, title, a word its instructions hold) with
 //              set_up_bot, sets up a routine "<name> digest", then says it is ready
 //   recall     answers with the line of its instructions (SOUL, memory, skills), of the notes
-//              Novogent's plugin keeps in the conversation, of the memory recalled for the turn or
+//              Helpovi's plugin keeps in the conversation, of the memory recalled for the turn or
 //              of a group's notes that holds the word after the scenario ("[[scenario: recall colour]]"), proving what
 //              Hermes gave it
 //   earlier    answers with the line of an earlier message of a person's in the chat that holds the
@@ -83,7 +83,7 @@
 //              and the money it spends last ("…|cost|4500 TRY 2 weeks": the sum, its currency
 //              code and a note). A question with a sum is about spending, so silence settles
 //              nothing there; any other says it is about nothing on the closed list.
-//              "escalate-incomplete" leaves the silence default out, which Novogent refuses
+//              "escalate-incomplete" leaves the silence default out, which Helpovi refuses
 //   metric     records a goal's value with the company plugin's report_metric
 //              ("[[scenario: metric goal-id|4200|finance/revenue.md]]") and repeats the answer
 //   hand-off   hands work to another Bot with the company plugin's assign_work
@@ -97,23 +97,23 @@
 //              and repeats what the tool answered, a held draft's notice included; the turn that
 //              says a person sent the draft makes the same call again
 //   connect    installs this server's notes connection under the name after the scenario with
-//              manage_connections ("[[scenario: connect novogent-notes]]"): its loopback address,
+//              manage_connections ("[[scenario: connect helpovi-notes]]"): its loopback address,
 //              and a bearer header that names the key MCP_<NAME>_API_KEY; the card Hermes shows asks
 //              the person for that key, and the turn repeats what the tool answered
 //   takeover   asks a person to take its computer over for the step after the scenario with
-//              Novogent's plugin tool ask_to_take_over ("[[scenario: takeover Sign in to the notes
+//              Helpovi's plugin tool ask_to_take_over ("[[scenario: takeover Sign in to the notes
 //              site]]") and repeats what the tool answered; the turn that says a person handed the
 //              computer back answers that it carries on, naming the step
-//   review     asks people to review three subject lines with Novogent's plugin tool ask_review
+//   review     asks people to review three subject lines with Helpovi's plugin tool ask_review
 //              ("[[scenario: review <title>]]") and repeats what the tool answered
-//   card       raises a card on the Hub with Novogent's plugin tool raise_card ("[[scenario: card
+//   card       raises a card on the Hub with Helpovi's plugin tool raise_card ("[[scenario: card
 //              deadline|File the VAT return|2026-12-31T17:00:00+03:00]]": the kind, the title and,
 //              for a deadline, when it falls due; a fourth part is a reply the card offers, with why
 //              and a source beside it) and repeats what the tool answered
-//   keep       writes the Bot's directory entry with Novogent's plugin tool update_directory
+//   keep       writes the Bot's directory entry with Helpovi's plugin tool update_directory
 //              ("[[scenario: keep The price list|The supplier contacts]]": one thing per part; with
 //              nothing after it the entry is cleared) and repeats what the tool answered
-//   action     runs the Novogent action after the scenario with the plugin's run_novogent_action
+//   action     runs the Helpovi action after the scenario with the plugin's run_helpovi_action
 //              ("[[scenario: action company.setAppearance|{"hue":40,"colour":null}]]": the action
 //              and its input as JSON) and repeats what the tool answered
 //   secret     asks a person for a secret with the plugin's request_secret ("[[scenario: secret
@@ -134,7 +134,7 @@
 //              scenario ("[[scenario: react 1F44D]]") through the plugin's react_with_emoji, and
 //              repeats what the tool answered; "hold" after the hexcode holds before the answer
 //   check-page writes a page wider than a phone's card to the file after the scenario
-//              ("[[scenario: check-page novogent-scratch/wide.html]]"), checks the reply that shows
+//              ("[[scenario: check-page helpovi-scratch/wide.html]]"), checks the reply that shows
 //              it with the plugin's check_reply and repeats what the tool answered
 //   reacted    repeats the notes of the person's reactions that came with the message, or says
 //              there were none
@@ -143,7 +143,7 @@
 // works for about 4 s and completes it with a summary naming its title. "[[hold]]" in the title keeps
 // it working for a minute, one short step after another; "[[asks bora|Is it free?]]" makes it ask that
 // Bot first with ask_teammate.
-// A turn that carries Novogent's weekly or nightly review instruction plays that review: the
+// A turn that carries Helpovi's weekly or nightly review instruction plays that review: the
 // nightly one writes the skill check-covers-first with skill_manage, and each publishes its report
 // with the company plugin's publish_report. The morning brief's instruction raises the brief and a
 // follow-up with raise_card.
@@ -158,7 +158,7 @@
 // plainly and longer when asked for more detail.
 // No scenario reaches the network: every tool it calls works on the development workspace, and
 // send reaches only the peer a spec configures, a stand-in on loopback.
-// The server also answers as a small MCP server on loopback, "Novogent notes", the one the connect
+// The server also answers as a small MCP server on loopback, "Helpovi notes", the one the connect
 // scenario installs: MCP over HTTP at /mcp, which refuses a call without a bearer key and lists the
 // SHA-256 of each key it was sent at GET /mcp/seen, never a key.
 // Usage: node scripts/dev/fake-model.mjs [port] [--idle-exit <seconds>]   (default 5734)
@@ -177,16 +177,16 @@ const SOURCE = createHash("sha256")
   .update(readFileSync(new URL(import.meta.url)))
   .digest("hex")
   .slice(0, 16);
-const MODEL = "novogent-fake-1";
+const MODEL = "helpovi-fake-1";
 const HOLD_MS = 90_000;
 
 // The first lines of the lookout's side questions (`packages/api/src/lookout/prompts.ts`).
-const LOOKOUT_CHECK = "[Novogent lookout check]";
-const LOOKOUT_EXPLAIN = "[Novogent lookout explanation]";
+const LOOKOUT_CHECK = "[Helpovi lookout check]";
+const LOOKOUT_EXPLAIN = "[Helpovi lookout explanation]";
 /** The first line of the question for a next message (`packages/api/src/suggestions/prompt.ts`). */
-const NEXT_MESSAGE = "[Novogent next message]";
+const NEXT_MESSAGE = "[Helpovi next message]";
 /** The first line of what a message settles of the open questions (`packages/api/src/waits/questions.ts`). */
-const OPEN_QUESTIONS = "[Novogent open questions]";
+const OPEN_QUESTIONS = "[Helpovi open questions]";
 const LOOKOUT_NOTE =
   "learn: The Bot saved the new draft over the old file, so the earlier version is gone.\ntag: heads_up\nexplain:\n**The earlier draft was replaced**\nThe Bot wrote the new draft into the same file the old one was in, so opening that file now shows only the new text. If you still need the old wording, **ask the Bot to restore the earlier version** before more changes go in.";
 const LOOKOUT_EXPLANATIONS = {
@@ -234,7 +234,7 @@ const MARKDOWN = [
   "echo ready",
   "```",
   "",
-  "More on [the Novogent docs](https://example.com/novogent).",
+  "More on [the Helpovi docs](https://example.com/helpovi).",
 ].join("\n");
 
 const FORMS = [
@@ -574,7 +574,7 @@ function scenario(
       return [
         {
           tool: "a2a_call",
-          args: { agent: agent || "partner", message: message || "Hello from Novogent." },
+          args: { agent: agent || "partner", message: message || "Hello from Helpovi." },
         },
         { text: `The send says: ${results.at(-1) ?? "nothing"}` },
       ];
@@ -582,7 +582,7 @@ function scenario(
     case "connect": {
       // Hermes refuses a literal key in a header: the header names a variable, and env_keys has
       // its card ask the person for that variable's value.
-      const name = arg || "novogent-notes";
+      const name = arg || "helpovi-notes";
       const key = `MCP_${name.toUpperCase().replace(/[^A-Z0-9_]/g, "_")}_API_KEY`;
       return [
         {
@@ -616,7 +616,7 @@ function scenario(
         { hold: true, text: `The reaction says: ${results.at(-1) ?? "nothing"}` },
       ];
     case "check-page": {
-      const path = arg?.trim() || "novogent-scratch/wide.html";
+      const path = arg?.trim() || "helpovi-scratch/wide.html";
       const content = `<main data-surface="card"><p style="width:600px">Wide</p></main>\n`;
       return [
         { tool: "write_file", args: { path, content } },
@@ -718,10 +718,10 @@ function scenario(
       const input = rest.join("|").trim();
       return [
         {
-          tool: "run_novogent_action",
+          tool: "run_helpovi_action",
           args: { action: action.trim(), ...(input ? { input: JSON.parse(input) } : {}) },
         },
-        { text: `Novogent says: ${results.at(-1) ?? "nothing"}` },
+        { text: `Helpovi says: ${results.at(-1) ?? "nothing"}` },
       ];
     }
     case "secret": {
@@ -875,7 +875,7 @@ function scenario(
       ];
     }
     case "edit": {
-      const path = arg ?? "novogent-scratch/edit.md";
+      const path = arg ?? "helpovi-scratch/edit.md";
       return [
         { tool: "read_file", args: { path } },
         {
@@ -888,7 +888,7 @@ function scenario(
     case "steps":
       return [
         { tool: "read_file", args: { path: "notes/plan.md" } },
-        { tool: "write_file", args: { path: "novogent-scratch/notes.md", content: "# Notes\n" } },
+        { tool: "write_file", args: { path: "helpovi-scratch/notes.md", content: "# Notes\n" } },
         { tool: "search_files", args: { pattern: "invoice", target: "files" } },
         { tool: "terminal", args: { command: "echo ready" } },
         // Held, this command is the step that is still running.
@@ -943,7 +943,7 @@ function scenario(
       ];
     case "approval":
       return [
-        { tool: "terminal", args: { command: "rm -rf ./novogent-scratch/old-build" } },
+        { tool: "terminal", args: { command: "rm -rf ./helpovi-scratch/old-build" } },
         { text: "Done with the clean-up." },
       ];
     case "question":
@@ -1097,7 +1097,7 @@ function newRoutine(system, name, instruction, more = {}) {
   const botId = /your own folder, \S*?(b~[a-f0-9]{32})/.exec(system)?.[1];
   const when = { kind: "time", hour: 9, minute: 0, days: [1] };
   const input = { botId, name, when, from: { kind: "own", instruction }, ...more };
-  return { tool: "run_novogent_action", args: { action: "routines.create", input } };
+  return { tool: "run_helpovi_action", args: { action: "routines.create", input } };
 }
 
 /**
@@ -1140,8 +1140,8 @@ function helperMoves(hold, kind) {
   ];
 }
 
-/** A note of Novogent's plugin in a person's message (hermes-plugin/notes.py). */
-const NOTE = /\s*<(novogent-[a-z-]+) version="[0-9a-f]{12}">\n([\s\S]*?)\n<\/\1>/g;
+/** A note of Helpovi's plugin in a person's message (hermes-plugin/notes.py). */
+const NOTE = /\s*<(helpovi-[a-z-]+) version="[0-9a-f]{12}">\n([\s\S]*?)\n<\/\1>/g;
 
 // Hermes folds local cron notes into the next user row. Plain text joins with a blank line,
 // while textOf joins separate content blocks with a space. Keep a delivery sent on its own.
@@ -1277,19 +1277,19 @@ export function decide(body) {
   if (declined) return { text: `Understood, I will carry on without "${declined}".` };
   // A person answered a request for a secret (packages/api/src/bot-calls.ts words that turn): the
   // Bot repeats all it was told, so a test sees the value was not among it.
-  const secret = /^\[Novogent secret \S+ (done|refused)\]\n([\s\S]+)$/.exec(lastUser);
+  const secret = /^\[Helpovi secret \S+ (done|refused)\]\n([\s\S]+)$/.exec(lastUser);
   if (secret) return { text: `About the secret (${secret[1]}) I was told: ${secret[2]}` };
   // A person answered a question after its time ran out (packages/api/src/waits/note.ts words that
   // turn).
-  const late = /^\[Novogent wait \S+ answered[^\n]*\n[\s\S]*?\nThe answer: ([^\n]+)/.exec(
+  const late = /^\[Helpovi wait \S+ answered[^\n]*\n[\s\S]*?\nThe answer: ([^\n]+)/.exec(
     lastUser,
   )?.[1];
   if (late) return { text: `The late answer is ${late}.` };
   // The link a person started on a scan card ended (packages/api/src/bot-calls.ts words that turn).
-  const scanned = /^\[Novogent scan \S+ (done|expired|failed)\]\n([\s\S]+)$/.exec(lastUser);
+  const scanned = /^\[Helpovi scan \S+ (done|expired|failed)\]\n([\s\S]+)$/.exec(lastUser);
   if (scanned) return { text: `About the code (${scanned[1]}) I was told: ${scanned[2]}` };
   // A person answered offered settings (packages/api/src/settings-offers.ts words that turn).
-  const offered = /^\[Novogent settings \S+ (applied|declined)\]\n([\s\S]+)$/.exec(lastUser);
+  const offered = /^\[Helpovi settings \S+ (applied|declined)\]\n([\s\S]+)$/.exec(lastUser);
   if (offered) return { text: `About the settings (${offered[1]}) I was told: ${offered[2]}` };
   // Hermes's dispatcher opens a Kanban worker's turn with the card's header and "work kanban task
   // <id>" (gateway/session_kanban.py), and nudges a worker that stopped without a board call; either
@@ -1302,11 +1302,11 @@ export function decide(body) {
     const moves = workerMoves(worked, results, header);
     return moves[Math.min(made.length, moves.length - 1)];
   }
-  // Novogent's review routines run Novogent's own instruction, whose first line marks it
+  // Helpovi's review routines run Helpovi's own instruction, whose first line marks it
   // (packages/api/src/company/reports.ts), so a review plays without a scenario marker.
   const review =
-    /Novogent (weekly|nightly) review\./.exec(lastUser)?.[1] ??
-    (/Novogent morning brief\./.test(lastUser) ? "brief" : undefined);
+    /Helpovi (weekly|nightly) review\./.exec(lastUser)?.[1] ??
+    (/Helpovi morning brief\./.test(lastUser) ? "brief" : undefined);
   if (review) {
     const moves = reviewMoves(review, results);
     return moves[Math.min(made.length, moves.length - 1)];
@@ -1513,7 +1513,7 @@ const seenKeys = new Set();
 const NOTES_TOOLS = [
   {
     name: "save_note",
-    description: "Saves a short note in Novogent notes.",
+    description: "Saves a short note in Helpovi notes.",
     inputSchema: {
       type: "object",
       properties: { text: { type: "string", description: "The note." } },
@@ -1522,7 +1522,7 @@ const NOTES_TOOLS = [
   },
   {
     name: "list_notes",
-    description: "Lists the notes saved in Novogent notes.",
+    description: "Lists the notes saved in Helpovi notes.",
     inputSchema: { type: "object", properties: {} },
   },
 ];
@@ -1537,7 +1537,7 @@ function notesAnswer(message) {
       return result({
         protocolVersion: params?.protocolVersion ?? "2025-06-18",
         capabilities: { tools: {} },
-        serverInfo: { name: "novogent-notes", version: "1.0.0" },
+        serverInfo: { name: "helpovi-notes", version: "1.0.0" },
       });
     case "ping":
       return result({});
@@ -1561,7 +1561,7 @@ async function notesServer(req, res, url) {
   if (url.pathname === "/mcp/seen") return json(res, 200, { keys: [...seenKeys] });
   const key = /^Bearer (.+)$/.exec(req.headers.authorization ?? "")?.[1]?.trim();
   if (!key) {
-    res.writeHead(401, { "www-authenticate": 'Bearer realm="novogent-notes"' });
+    res.writeHead(401, { "www-authenticate": 'Bearer realm="helpovi-notes"' });
     return res.end();
   }
   seenKeys.add(createHash("sha256").update(key).digest("hex"));
@@ -1618,20 +1618,20 @@ const server = createServer(async (req, res) => {
   if (req.method === "GET" && (url.pathname === "/v1/models" || url.pathname === "/models")) {
     return json(res, 200, {
       object: "list",
-      novogent: { source: SOURCE, idleExit: IDLE_MS > 0 },
+      helpovi: { source: SOURCE, idleExit: IDLE_MS > 0 },
       // A second model lets a Bot switch models; both answer the same way. The price per token
       // makes Hermes estimate each call's cost (10 prompt and 5 completion tokens: $0.04), so
       // spend and budgets count whole cents within a few turns. Without `unit`, Hermes reads a
       // rate of 0.001 or more as dollars per million tokens. The third has no price, as a
       // subscription route or a local model reads to Hermes: its calls cost nothing.
       data: [
-        ...[MODEL, "novogent-fake-2"].map((id) => ({
+        ...[MODEL, "helpovi-fake-2"].map((id) => ({
           id,
           object: "model",
-          owned_by: "novogent",
+          owned_by: "helpovi",
           pricing: { prompt: "0.002", completion: "0.004", unit: "per_token" },
         })),
-        { id: "novogent-fake-free", object: "model", owned_by: "novogent" },
+        { id: "helpovi-fake-free", object: "model", owned_by: "helpovi" },
       ],
     });
   }

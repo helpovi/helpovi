@@ -3,7 +3,7 @@ import {
   DONE_LINES_MAX,
   type CardVerdict,
   type CardView,
-} from "@novogent/api/schemas/board";
+} from "@helpovi/api/schemas/board";
 
 /** What done means for a card and the Bot that checks it, as a form holds them. */
 export interface CheckDraft {

@@ -1,5 +1,5 @@
-import type { PlacedWait, Wait } from "@novogent/api/schemas/waits";
-import { useTranslation } from "@novogent/i18n";
+import type { PlacedWait, Wait } from "@helpovi/api/schemas/waits";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useApi } from "./api.ts";

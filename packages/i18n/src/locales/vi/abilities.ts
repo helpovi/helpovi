@@ -80,7 +80,7 @@ export const abilities: Translated = {
     installFailed: "Không cài đặt được. Hãy thử lại.",
     blocked: "Hermes phát hiện nội dung nguy hiểm trong kỹ năng này nên không cài đặt được.",
     ownerOnly:
-      "Chỉ người thiết lập Novogent mới cài đặt được kỹ năng, vì kỹ năng thêm các tệp do người khác viết.",
+      "Chỉ người thiết lập Helpovi mới cài đặt được kỹ năng, vì kỹ năng thêm các tệp do người khác viết.",
     trust: {
       builtin: "Có sẵn trong Hermes",
       trusted: "Từ nguồn đáng tin cậy",
@@ -104,7 +104,7 @@ export const abilities: Translated = {
     empty: "Chưa có plugin nào. Plugin từ danh mục của Hermes mang đến công cụ mới cho {{name}}.",
     open: "Tìm plugin",
     ownerOnly:
-      "Chỉ người thiết lập Novogent mới bật hoặc tắt được plugin, vì plugin chạy mã riêng trên máy chủ.",
+      "Chỉ người thiết lập Helpovi mới bật hoặc tắt được plugin, vì plugin chạy mã riêng trên máy chủ.",
     changeFailed: "Không thay đổi được {{plugin}}. Hãy thử lại.",
     removed: "Đã bị gỡ khỏi danh mục của Hermes sau khi cài đặt",
     fromGit: "Cài đặt từ địa chỉ riêng, không phải từ danh mục",
@@ -173,7 +173,7 @@ export const abilities: Translated = {
         "Không cài đặt được. Có thể Hermes đã từ chối sau khi kiểm tra, hoặc không tải xuống được.",
       tooNew: "Plugin này cần Hermes mới hơn bản trên máy chủ.",
       ownerOnly:
-        "Chỉ người thiết lập Novogent mới cài đặt được plugin, vì plugin chạy mã do người khác viết.",
+        "Chỉ người thiết lập Helpovi mới cài đặt được plugin, vì plugin chạy mã do người khác viết.",
       tier: {
         official: "Do Hermes phát triển",
         verified: "Hermes đã kiểm tra",
@@ -235,7 +235,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Mọi Bot đang dùng đều chung một nội dung nên chỉ chủ sở hữu không gian làm việc mới thay đổi được. Bạn vẫn có thể bật hoặc tắt cho các Bot của mình.",
     ownerOnly:
-      "Chỉ người thiết lập Novogent mới bật được kỹ năng này cho thêm Bot, vì kỹ năng do người khác viết.",
+      "Chỉ người thiết lập Helpovi mới bật được kỹ năng này cho thêm Bot, vì kỹ năng do người khác viết.",
   },
   skill: {
     content: "Nội dung",
@@ -271,7 +271,7 @@ export const abilities: Translated = {
     setUp: "Thiết lập",
     setUpInModels: "Thiết lập trong Mô hình",
     ownerOnly:
-      "Chỉ người thiết lập Novogent mới bật được, vì công cụ này cài đặt một chương trình trên máy chủ.",
+      "Chỉ người thiết lập Helpovi mới bật được, vì công cụ này cài đặt một chương trình trên máy chủ.",
     settingUp: "{{name}} đang chuẩn bị {{tool}}. Có thể mất vài phút.",
     changeFailed: "Không thay đổi được {{tool}}. Hãy thử lại.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -290,9 +290,9 @@ export const abilities: Translated = {
     loadFailed: "Hiện không tải được các dịch vụ.",
     none: "Công cụ này không có dịch vụ nào để chọn.",
     onlyElsewhere:
-      "Mọi dịch vụ cho công cụ này đều cần một kiểu đăng nhập Novogent không thực hiện được ở đây: {{services}}.",
+      "Mọi dịch vụ cho công cụ này đều cần một kiểu đăng nhập Helpovi không thực hiện được ở đây: {{services}}.",
     elsewhere:
-      "Còn có, nhưng cần một kiểu đăng nhập Novogent không thực hiện được ở đây: {{services}}.",
+      "Còn có, nhưng cần một kiểu đăng nhập Helpovi không thực hiện được ở đây: {{services}}.",
     state: {
       ready: "Sẵn sàng để dùng.",
       values: "Cần nhập khóa.",
@@ -306,7 +306,7 @@ export const abilities: Translated = {
     save: "Lưu",
     saving: "Đang lưu…",
     ownerOnly:
-      "Chỉ người thiết lập Novogent mới kết nối được dịch vụ, vì dùng khóa của dịch vụ có thể tốn tiền.",
+      "Chỉ người thiết lập Helpovi mới kết nối được dịch vụ, vì dùng khóa của dịch vụ có thể tốn tiền.",
     refused: "Hermes không chấp nhận một trong các giá trị. Hãy kiểm tra rồi thử lại.",
     failed: "Không thiết lập được. Hãy thử lại.",
     stillNeeds: "{{service}} vẫn cần khóa.",

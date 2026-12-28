@@ -1,6 +1,6 @@
 # What a Bot asks for and a person gives, read again on another device: a command allowed, a form of
 # three questions, a secret that never shows, a refused microphone, and a budget set and removed.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -281,7 +281,7 @@ appId: com.novogent.bot
 - takeScreenshot: asks-forms
 
 # A budget set on the phone holds everywhere, and comes off again.
-- openLink: novogent://company/budget
+- openLink: helpovi://company/budget
 - tapOn:
     text: "Open|Aç"
     optional: true

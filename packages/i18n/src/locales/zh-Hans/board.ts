@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "拖到这里",
   cardMenu: "“{{title}}”的更多操作",
   loadError: "看板加载失败。",
-  unreachable: "暂时无法连接看板，Novogent 会继续尝试。",
+  unreachable: "暂时无法连接看板，Helpovi 会继续尝试。",
   offline: "部分看板暂时不可用，任务列表可能不完整。",
   tasksUnavailable: "任务暂时不可用",
   unknownBot: "未知 Bot",

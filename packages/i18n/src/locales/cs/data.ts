@@ -27,7 +27,7 @@ export const data: Translated = {
     place: "Kde to je",
     file: "Soubor {{file}} v Souborech",
     app: "Záznamy aplikace {{app}}",
-    outside: "Mimo Novogent",
+    outside: "Mimo Helpovi",
     source: "Odkud to je",
     freshAt: "Naposledy správně",
     keeper: "Udržuje",

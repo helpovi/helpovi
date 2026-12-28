@@ -34,7 +34,7 @@ test("a reply read aloud drops code, tables, pictures, files and Markdown marks"
 
 test("a bare address is said as the link, in the person's language", () => {
   assert.equal(
-    speakable("See https://novogent.example/help for more.", "the link"),
+    speakable("See https://helpovi.example/help for more.", "the link"),
     "See the link for more.",
   );
   assert.equal(speakable("Bak: <https://a.example/x>", "bağlantı"), "Bak: bağlantı");

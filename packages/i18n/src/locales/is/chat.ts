@@ -474,7 +474,7 @@ export const chat: Translated = {
   picture: "Mynd sem {{name}} sendi",
   pictureFailed: "Ekki er hægt að sýna myndina",
   pictureElsewhere:
-    "{{name}} er á tölvunni sem Novogent keyrir á og sést ekki hér. Opnaðu Novogent-forritið á þeirri tölvu til að sjá myndina.",
+    "{{name}} er á tölvunni sem Helpovi keyrir á og sést ekki hér. Opnaðu Helpovi-forritið á þeirri tölvu til að sjá myndina.",
   pictureGone: "{{name}} er ekki lengur á þessari tölvu.",
   replyFile: {
     download: "Sækja",
@@ -938,7 +938,7 @@ export const chat: Translated = {
       paused: "Hlé var á vinnusvæðinu.",
       budget: "Bottinn var kominn að fjárheimildinni.",
       unreachable: "Ekki náðist í Bottann.",
-      missed: "Slökkt var á Novogent á þeim tíma og í sólarhring á eftir.",
+      missed: "Slökkt var á Helpovi á þeim tíma og í sólarhring á eftir.",
       refused: "Spjallið tók ekki við skilaboðunum.",
       unknown:
         "Tengingin rofnaði meðan skilaboðin voru á leiðinni. Skoðaðu spjallið áður en þú sendir þau aftur.",

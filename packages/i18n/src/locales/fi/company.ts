@@ -254,7 +254,7 @@ export const company: Translated = {
       "Päätöksiä ei voi ladata juuri nyt. Tarkista, että palvelin on käynnissä, ja yritä uudelleen.",
     search: "Etsi päätös",
     searchHint: "Botit etsivät täältä vastaavia tapauksia, ennen kuin tuovat päätöksen sinulle.",
-    forOwner: "Vain tämän Novogentin omistaja voi vastata tähän.",
+    forOwner: "Vain tämän Helpovin omistaja voi vastata tähän.",
     waiting: "Odottaa sinua",
     waitingEmpty:
       "Mikään ei odota sinua. Kun Botti tarvitsee päätöksesi, se näkyy täällä ja ilmoituksena.",
@@ -532,7 +532,7 @@ export const company: Translated = {
     introShort: "Kaikki Botit noudattavat näitä.",
     loadError:
       "Toimintaperiaatteita ei voi ladata juuri nyt. Tarkista, että palvelin on käynnissä, ja yritä uudelleen.",
-    neverChanged: "Novogentin oletukset. Kukaan ei ole vielä muuttanut niitä.",
+    neverChanged: "Helpovin oletukset. Kukaan ei ole vielä muuttanut niitä.",
     changedBy: "Viimeksi muutti {{name}}, {{when}}",
     changedBySomeone: "Muutettu: {{when}}",
     changes: "Katso kaikki muutokset",
@@ -563,8 +563,8 @@ export const company: Translated = {
       personDetail:
         "Kaikki alla luetellut asiat, jotka menevät aina ihmiselle. Botti tekee ensin muun työn valmiiksi. Sitten se tuo sinulle vaihtoehdot ja suosituksensa ja kertoo, mitä odottaminen maksaa ja mitä se tekee, jos et vastaa.",
       ownWords: "Omin sanoin",
-      novogentWords: "Novogentin sanamuoto",
-      footer: "Jätä taso tyhjäksi, jos haluat pitää Novogentin sanamuodon.",
+      helpoviWords: "Helpovin sanamuoto",
+      footer: "Jätä taso tyhjäksi, jos haluat pitää Helpovin sanamuodon.",
     },
     spend: {
       title: "Kulut",
@@ -672,7 +672,7 @@ export const company: Translated = {
         people: "Kaikilla",
         peopleName: "Kaikilla, myös ihmisten omilla tietokoneilla",
         peopleFooter:
-          "Työpöytäsovelluksessa ihmiset voivat antaa Botille luvan työskennellä heidän omalla tietokoneellaan. Novogent kysyy lupaa kerran kullekin Botille.",
+          "Työpöytäsovelluksessa ihmiset voivat antaa Botille luvan työskennellä heidän omalla tietokoneellaan. Helpovi kysyy lupaa kerran kullekin Botille.",
         workspace: "Työtilan",
         workspaceName: "Vain työtilan tietokoneilla",
         workspaceFooter:
@@ -684,7 +684,7 @@ export const company: Translated = {
       },
       lead: "Katso, mikä pysähtyy, ennen kuin otat säännön käyttöön.",
       promise:
-        "Novogent ei anna Boteille toista tietokonetta, etänä toimivaa hiekkalaatikkoa eikä pilviselainta. Hakupalvelut, yhdistetyt palvelut ja välityspalvelin käyttävät omia osoitteitaan, ja komento voi silti ottaa yhteyden muualle.",
+        "Helpovi ei anna Boteille toista tietokonetta, etänä toimivaa hiekkalaatikkoa eikä pilviselainta. Hakupalvelut, yhdistetyt palvelut ja välityspalvelin käyttävät omia osoitteitaan, ja komento voi silti ottaa yhteyden muualle.",
       container:
         "Kontti käyttää tämän tietokoneen internetosoitetta, mutta sillä on oma selain ja se näyttää eri laitteelta.",
       stops: "Mikä pysähtyy nyt",
@@ -702,9 +702,9 @@ export const company: Translated = {
       cards_other: "{{count}} avointa korttia jää odottamaan.",
       machine: "Yksikään Botti ei saa yhteyttä tähän tallennettuun tietokoneeseen.",
       unguarded:
-        "Sääntö ei voi estää komentoja eikä selainta, kun Novogentin lisäosa on pois käytöstä: {{names}}.",
+        "Sääntö ei voi estää komentoja eikä selainta, kun Helpovin lisäosa on pois käytöstä: {{names}}.",
       unchecked:
-        "Ei voitu tarkistaa, missä komennot ja selain toimivat: {{names}}. Jos Novogentin lisäosa ei tunnista paikkaa, se estää toiminnon.",
+        "Ei voitu tarkistaa, missä komennot ja selain toimivat: {{names}}. Jos Helpovin lisäosa ei tunnista paikkaa, se estää toiminnon.",
       proxy:
         "Tästä tietokoneesta lähtevä liikenne kulkee välityspalvelimen kautta. Sääntö ei muuta sitä.",
       turnOn: "Ota käyttöön",
@@ -712,27 +712,27 @@ export const company: Translated = {
       onWorkspace: "Botit eivät enää työskentele ihmisten omilla tietokoneilla.",
       off: "Sääntö on pois käytöstä. Mitään ei siirretty eikä käynnistetty uudelleen.",
       offLater:
-        "Sääntö on pois käytöstä, mutta Hermes ei saanut muutosta. Bottisi noudattavat sääntöä, kunnes Novogent saa taas yhteyden Hermekseen.",
+        "Sääntö on pois käytöstä, mutta Hermes ei saanut muutosta. Bottisi noudattavat sääntöä, kunnes Helpovi saa taas yhteyden Hermekseen.",
       changed:
         "Pysähtyvien asioiden luettelo on muuttunut. Katso uusi luettelo ja ota sääntö sitten käyttöön.",
       failed: "Sääntöä ei voitu muuttaa. Kaikki on ennallaan. Yritä uudelleen.",
       loadFailed: "Ei voitu tarkistaa, mikä pysähtyisi.",
       inForce: "Tässä työtilassa Botit työskentelevät vain omalla tietokoneellaan.",
       open: "Katso sääntö",
-      held: "Bottisi työskentelevät yhä vain omalla tietokoneellaan. Tämän työtilan sääntö sallisi enemmän, mutta Bottiesi Hermeksessä on vielä toisen Novogentin asettama sääntö tai sääntö, jonka alkuperää ei saada selville.",
+      held: "Bottisi työskentelevät yhä vain omalla tietokoneellaan. Tämän työtilan sääntö sallisi enemmän, mutta Bottiesi Hermeksessä on vielä toisen Helpovin asettama sääntö tai sääntö, jonka alkuperää ei saada selville.",
       heldWorkspace:
-        "Bottisi eivät vieläkään voi työskennellä ihmisten omilla tietokoneilla. Tämän työtilan sääntö on pois käytöstä, mutta Bottiesi Hermeksessä on vielä toisen Novogentin asettama sääntö tai sääntö, jonka alkuperää ei saada selville.",
+        "Bottisi eivät vieläkään voi työskennellä ihmisten omilla tietokoneilla. Tämän työtilan sääntö on pois käytöstä, mutta Bottiesi Hermeksessä on vielä toisen Helpovin asettama sääntö tai sääntö, jonka alkuperää ei saada selville.",
       heldAdvice:
-        "Poista se vain, jos mikään muu työtila ei tarvitse sitä. Jos toinen Novogent käyttää yhä tätä Hermestä, se asettaa sääntönsä uudelleen seuraavalla käynnistyskerralla.",
+        "Poista se vain, jos mikään muu työtila ei tarvitse sitä. Jos toinen Helpovi käyttää yhä tätä Hermestä, se asettaa sääntönsä uudelleen seuraavalla käynnistyskerralla.",
       lift: "Poista tämä sääntö",
       missing:
         "Tämän työtilan sääntö on käytössä, mutta se puuttuu Bottiesi Hermeksestä. Siksi se ei estä Bottien komentoja eikä selainta.",
       missingOthers:
-        "Tämän työtilan sääntö on käytössä, mutta se puuttuu Bottiesi Hermeksestä. Botteja rajoittaa nyt vain toisen Novogentin asettama sääntö tai sääntö, jonka alkuperää ei saada selville.",
+        "Tämän työtilan sääntö on käytössä, mutta se puuttuu Bottiesi Hermeksestä. Botteja rajoittaa nyt vain toisen Helpovin asettama sääntö tai sääntö, jonka alkuperää ei saada selville.",
       missingAdvice:
-        "Jos nämä Botit toimivat tämän Novogentin kautta, sääntö palautuu minuutin kuluessa. Jos varoitus ei katoa, Botit toimivat nyt toisen Novogentin kautta: pysäytä se tai ota sääntö käyttöön sielläkin.",
+        "Jos nämä Botit toimivat tämän Helpovin kautta, sääntö palautuu minuutin kuluessa. Jos varoitus ei katoa, Botit toimivat nyt toisen Helpovin kautta: pysäytä se tai ota sääntö käyttöön sielläkin.",
       unseen:
-        "Tämän työtilan sääntö on käytössä, mutta Novogent ei saa yhteyttä Bottiesi Hermekseen eikä voi tarkistaa, onko sääntö siellä.",
+        "Tämän työtilan sääntö on käytössä, mutta Helpovi ei saa yhteyttä Bottiesi Hermekseen eikä voi tarkistaa, onko sääntö siellä.",
       unseenAdvice: "Tarkista, että Hermes on asennettu palvelimelle ja käynnissä.",
       lifted: "Sääntö on poistettu. Bottisi voivat taas työskennellä muillakin tietokoneilla.",
     },
@@ -754,10 +754,10 @@ export const company: Translated = {
       remove: "Poista sääntö ”{{rule}}”",
       removed: "Poistettu. Botit voivat taas tehdä näin.",
       removedLater:
-        "Poistettu täältä. Se on yhä voimassa siellä, missä Hermekseen ei saada yhteyttä, kunnes Novogent tavoittaa sen.",
+        "Poistettu täältä. Se on yhä voimassa siellä, missä Hermekseen ei saada yhteyttä, kunnes Helpovi tavoittaa sen.",
       added: "Lisätty. Se on voimassa seuraavasta kutsusta alkaen.",
       later:
-        "Lisätty täällä. Se ei ole vielä voimassa kaikkialla, koska jotakin Bottiesi käyttämää tietokonetta ei tavoiteta. Se tulee voimaan, kun Novogent tavoittaa koneen.",
+        "Lisätty täällä. Se ei ole vielä voimassa kaikkialla, koska jotakin Bottiesi käyttämää tietokonetta ei tavoiteta. Se tulee voimaan, kun Helpovi tavoittaa koneen.",
       failed: "Tätä ei voitu tallentaa. Yritä uudelleen.",
       full: "Sääntöjä on jo 100. Poista ensin yksi.",
       save: "Tallenna sääntö",
@@ -826,7 +826,7 @@ export const company: Translated = {
         goes: "Tämä menisi läpi. Mikään sääntö ei pysäytä sitä.",
         refused: "Tämän hylkäisi sääntö ”{{rule}}”.",
         unread:
-          "Tämä hylättäisiin, koska sääntöjä ei voida lukea Bottien tietokoneella. Novogent kirjoittaa ne uudelleen, kun se seuraavan kerran yhdistää.",
+          "Tämä hylättäisiin, koska sääntöjä ei voida lukea Bottien tietokoneella. Helpovi kirjoittaa ne uudelleen, kun se seuraavan kerran yhdistää.",
         failed: "Hermes ei vastannut. Yritä uudelleen.",
       },
     },
@@ -996,7 +996,7 @@ export const company: Translated = {
     by: "Keskeyttäjä: {{name}}.",
     at: "Keskeytetty palvelimella · {{time}}.",
     onServer: "Keskeytetty palvelimella.",
-    holds: "Novogent estää uudet työt. Jo aloitetut voivat valmistua.",
+    holds: "Helpovi estää uudet työt. Jo aloitetut voivat valmistua.",
     paused: "Työtilan keskeytystä pyydetty.",
     resumed: "Työtilan keskeytys poistettu.",
     requested: "Keskeytystä pyydetty",
@@ -1041,7 +1041,7 @@ export const company: Translated = {
     lastFooter: "Kukin raja on budjetti sellaisena kuin se oli, kun {{month}} päättyi.",
     notRecordedTitle: "Viime kuusta ei ole tietoja",
     notRecorded:
-      "Novogent säilyttää kuukausien kulut siitä kuukaudesta alkaen, jona se luki Bottien kulut ensimmäisen kerran.",
+      "Helpovi säilyttää kuukausien kulut siitä kuukaudesta alkaen, jona se luki Bottien kulut ensimmäisen kerran.",
     loadError:
       "Budjettia ei voi ladata juuri nyt. Tarkista, että palvelin on käynnissä, ja yritä uudelleen.",
     month: "{{month}}, tähän mennessä",
@@ -1083,7 +1083,7 @@ export const company: Translated = {
       "Sen malli toimii tilauksella tai sillä ei ole hintaa, joten tämä budjetti ei voi pysäyttää sitä.",
     onPlan: "{{service}}-tilaus:",
     footer:
-      "Kulut ovat Hermeksen arvioita mallien hinnoista, laskettuna siitä, kun Novogent luki ne ensimmäisen kerran. Vain omistaja voi muuttaa budjetteja ja antaa pysähtyneen Botin jatkaa.",
+      "Kulut ovat Hermeksen arvioita mallien hinnoista, laskettuna siitä, kun Helpovi luki ne ensimmäisen kerran. Vain omistaja voi muuttaa budjetteja ja antaa pysähtyneen Botin jatkaa.",
     set: "Aseta",
     change: "Muuta",
     resume: "Jatka",
@@ -1822,13 +1822,13 @@ export const company: Translated = {
       turnedOff: "{{name}} perui {{bot}}-botin luvan työskennellä hänen omalla tietokoneellaan",
       used: "{{bot}} työskenteli käyttäjän {{name}} tietokoneella viestin vuoksi",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} otti käyttöön Novogentin automaattiset tietoturvapäivitykset",
-      automaticOff: "{{name}} poisti käytöstä Novogentin automaattiset tietoturvapäivitykset",
-      postponed: "{{name}} lykkäsi päivitystä versioon Novogent {{version}}",
-      asked: "{{name}} aloitti Novogentin version {{version}} asennuksen",
-      installed: "Novogent {{version}} asennettiin version {{from}} tilalle",
-      failed: "Novogentin versiota {{version}} ei voitu asentaa, ja {{from}} on yhä käytössä",
+    helpoviUpdate: {
+      automaticOn: "{{name}} otti käyttöön Helpovin automaattiset tietoturvapäivitykset",
+      automaticOff: "{{name}} poisti käytöstä Helpovin automaattiset tietoturvapäivitykset",
+      postponed: "{{name}} lykkäsi päivitystä versioon Helpovi {{version}}",
+      asked: "{{name}} aloitti Helpovin version {{version}} asennuksen",
+      installed: "Helpovi {{version}} asennettiin version {{from}} tilalle",
+      failed: "Helpovin versiota {{version}} ei voitu asentaa, ja {{from}} on yhä käytössä",
     },
     undoneOwnComputerToast: "Kumottu. Tämän työtilan sääntö on pois käytöstä.",
     undoneChannelOwnerToast: "Kumottu. Siellä päättävät samat ihmiset kuin ennen.",
@@ -1845,7 +1845,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} osaa oli muuttunut sen jälkeen tai niihin ei saatu yhteyttä, joten ne jäivät ennalleen.",
     someone: "Joku",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "kuka päättää",
       spendLimitCents: "kuluraja",

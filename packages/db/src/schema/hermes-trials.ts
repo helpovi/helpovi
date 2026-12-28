@@ -16,7 +16,7 @@ export const hermesTrial = sqliteTable(
     id: text("id").primaryKey(),
     installationId: text("installation_id").notNull(),
     version: text("version").notNull(),
-    /** `known`: the version Novogent first met there, which nothing changed to, so it is not tried. */
+    /** `known`: the version Helpovi first met there, which nothing changed to, so it is not tried. */
     state: text("state", { enum: ["known", "waiting", "running", "done"] }).notNull(),
     botId: text("bot_id").notNull(),
     /** A part that failed is tried a second time before anybody hears of it. */

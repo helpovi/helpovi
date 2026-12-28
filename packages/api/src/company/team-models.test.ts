@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import type { Actor } from "@novogent/db/audit";
-import { user } from "@novogent/db/schema/auth";
-import { orgMember } from "@novogent/db/schema/organization";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import type { Actor } from "@helpovi/db/audit";
+import { user } from "@helpovi/db/schema/auth";
+import { orgMember } from "@helpovi/db/schema/organization";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import { eq } from "drizzle-orm";
 
 import type { ModelPick } from "../schemas/models";

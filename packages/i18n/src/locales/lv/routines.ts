@@ -76,7 +76,7 @@ export const routines: Translated = {
     unread: "Darbojas retāk, jo neviens to nav lasījis kopš {{date}}",
     unreadPaused: "Pauzēta, jo neviens to nav lasījis kopš {{date}}",
     unreadHelp:
-      "Tā atkal darbojas ierastajos laikos, kad kāds atver rezultātu vai Bota čatu, un tad uzreiz vienu reizi izdara izlaisto. Novogent atceras, ka kāds lasīja, bet ne kurš.",
+      "Tā atkal darbojas ierastajos laikos, kad kāds atver rezultātu vai Bota čatu, un tad uzreiz vienu reizi izdara izlaisto. Helpovi atceras, ka kāds lasīja, bet ne kurš.",
     asBefore: "Darboties kā agrāk",
     skip: "Izlaist šo izpildi",
     skipFor: "Izlaist šo izpildi: {{routine}}",
@@ -355,7 +355,7 @@ export const routines: Translated = {
     watches: "Vēro",
     watchesPage: "{{page}}. Izpilde pamodina Botu tikai tad, kad šī lapa mainījusies.",
     runsFirst: "Vispirms palaiž",
-    runsFirstOutside: "{{file}} (iestatīts ārpus Novogent)",
+    runsFirstOutside: "{{file}} (iestatīts ārpus Helpovi)",
     runsFirstChanged:
       "Fails vai kāds tam blakus ir mainījies pēc iestatīšanas, tāpēc tas netiks palaists, līdz īpašnieks to saglabās no jauna.",
     afterChanges: {

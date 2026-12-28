@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
 import { openShared } from "./shared";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub, ROOM_SOURCE } from "@novogent/hermes";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub, ROOM_SOURCE } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 
 import { testGrant, testPerson } from "../access/access.fixtures";

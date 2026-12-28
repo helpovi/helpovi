@@ -1,15 +1,15 @@
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
 import {
   botAccess,
   botLink,
   channelReader,
   personPermission,
   primaryBot,
-} from "@novogent/db/schema/access";
-import { user } from "@novogent/db/schema/auth";
-import { appAccess, appReader } from "@novogent/db/schema/apps";
-import { auditEntry } from "@novogent/db/schema/company";
-import { sharedConversationBot, sharedConversationPerson } from "@novogent/db/schema/shared";
+} from "@helpovi/db/schema/access";
+import { user } from "@helpovi/db/schema/auth";
+import { appAccess, appReader } from "@helpovi/db/schema/apps";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { sharedConversationBot, sharedConversationPerson } from "@helpovi/db/schema/shared";
 import { and, eq, gt, isNull } from "drizzle-orm";
 import { z } from "zod";
 

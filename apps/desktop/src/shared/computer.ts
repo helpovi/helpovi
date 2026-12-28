@@ -3,10 +3,10 @@
  * that window's preload knows these channels; no page of a workspace has them.
  */
 export const COMPUTER_CHANNELS = {
-  state: "novogent-computer:state",
-  changed: "novogent-computer:changed",
-  allow: "novogent-computer:allow",
-  stop: "novogent-computer:stop",
+  state: "helpovi-computer:state",
+  changed: "helpovi-computer:changed",
+  allow: "helpovi-computer:allow",
+  stop: "helpovi-computer:stop",
 } as const;
 
 /**

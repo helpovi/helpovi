@@ -45,7 +45,7 @@ export const botSettings: Translated = {
     streamingNote:
       "Stāsies spēkā, kad tiks restartēts savienojums ar saziņas lietotnēm. To spēj parādīt tikai dažas lietotnes.",
     interim: "Ziņot, ko Bots dara",
-    interimNote: "Īsas ziņas pirms gala atbildes, kamēr Bots strādā. Attiecas arī uz Novogent.",
+    interimNote: "Īsas ziņas pirms gala atbildes, kamēr Bots strādā. Attiecas arī uz Helpovi.",
     footer: "Pievienot informāciju zem atbildēm",
     footerNote: "Rinda, kurā redzams modelis un tas, cik aizpildīts ir tā konteksts.",
   },
@@ -100,7 +100,7 @@ export const botSettings: Translated = {
     save: "Saglabāt",
     openPage: "Atvērt šo lapu",
     held: {
-      action: "Šim iestatījumam Novogent ir sava vieta, tāpēc tas jāmaina tur.",
+      action: "Šim iestatījumam Helpovi ir sava vieta, tāpēc tas jāmaina tur.",
       secret:
         "Šeit glabājas parole vai atslēga, tāpēc tā nekad netiek rādīta. Paroles pievieno Bota lapā „Paroles”.",
       shape: "Šo iestatījumu veido vairākas vērtības, tāpēc šeit to nevar mainīt.",
@@ -111,12 +111,12 @@ export const botSettings: Translated = {
       allowedCommands:
         "Šeit norādītās komandas tiek izpildītas bez jautāšanas. Komandu varat pievienot, kad atbildat uz Bota lūgumu.",
       container: "Tas ļautu Bota komandām tikt ārpus slēgtās vides, kurā tās tiek izpildītas.",
-      suggestions: "Novogent ieteiktās ziņas nerāda, tāpēc katra no tām tikai velti tērētu naudu.",
-      apiHost: "Šo Hermes daļu izmanto pats Novogent.",
+      suggestions: "Helpovi ieteiktās ziņas nerāda, tāpēc katra no tām tikai velti tērētu naudu.",
+      apiHost: "Šo Hermes daļu izmanto pats Helpovi.",
       remoteAccess:
         "Tas pavērtu vēl vienu ceļu uz datoru. Kas tam var piekļūt, nosaka attālā piekļuve iestatījumos.",
       skillWords:
-        "Novogent šo vērtību tur pietiekami lielu, lai Bots zinātu, kad kuru prasmi izmantot.",
+        "Helpovi šo vērtību tur pietiekami lielu, lai Bots zinātu, kad kuru prasmi izmantot.",
     },
   },
 };

@@ -1,5 +1,5 @@
-import { holderOf } from "@novogent/auth/conversations";
-import { readSharedOne } from "@novogent/auth/shared-conversations";
+import { holderOf } from "@helpovi/auth/conversations";
+import { readSharedOne } from "@helpovi/auth/shared-conversations";
 
 import { runChat } from "../company/chat-dispatch";
 import type { CompanySource } from "../company/installations";

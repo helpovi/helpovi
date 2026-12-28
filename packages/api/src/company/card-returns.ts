@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { cardVerdict, type RestartedCard } from "@novogent/db/schema/checks";
-import { kanban } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { cardVerdict, type RestartedCard } from "@helpovi/db/schema/checks";
+import { kanban } from "@helpovi/hermes";
 import { eq } from "drizzle-orm";
 
 import type { Asker } from "../access/authority";

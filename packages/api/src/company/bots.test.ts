@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 
 import { followNewBots, joinFailed } from "./bots";
 import { bindTestProfiles } from "./identity.fixtures";
@@ -14,16 +14,16 @@ import { discoverBots } from "./identity";
 const LATER_MS = 60_000;
 
 async function link(root: string, name: string) {
-  const main = join(root, "plugins", "novogent");
+  const main = join(root, "plugins", "helpovi");
   await mkdir(main, { recursive: true });
   if (name === "default") return;
   await mkdir(join(root, "profiles", name, "plugins"), { recursive: true });
-  await symlink(main, join(root, "profiles", name, "plugins", "novogent"));
+  await symlink(main, join(root, "profiles", name, "plugins", "helpovi"));
 }
 
 /** A Hermes home whose Bots' plugin settings are `plugins`, by profile. */
 async function setup(t: TestContext, plugins: Record<string, object>) {
-  const root = await realpath(await mkdtemp(join(tmpdir(), "novogent-bots-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "helpovi-bots-")));
   await mkdir(join(root, "profiles"));
   const hub = new HermesHub({
     install: { home: root, agentDir: root, bin: "/usr/bin/true" },
@@ -54,13 +54,13 @@ async function setup(t: TestContext, plugins: Record<string, object>) {
   return { db, hub, clock, joined, refused, newBots, plugins };
 }
 
-test("a Bot made outside Novogent is brought in once; one that has the plugin or had it turned off is left alone", async (t) => {
+test("a Bot made outside Helpovi is brought in once; one that has the plugin or had it turned off is left alone", async (t) => {
   const s = await setup(t, {
-    default: { enabled: ["novogent"], linked: true },
+    default: { enabled: ["helpovi"], linked: true },
     ada: { enabled: ["google"] },
-    bora: { enabled: [], disabled: ["novogent"] },
-    dara: { enabled: ["novogent"], linked: true },
-    emre: { enabled: ["novogent"] },
+    bora: { enabled: [], disabled: ["helpovi"] },
+    dara: { enabled: ["helpovi"], linked: true },
+    emre: { enabled: ["helpovi"] },
   });
   await s.newBots.look();
   assert.deepEqual(s.joined, [], "nothing before the server took the channel");
@@ -77,7 +77,7 @@ test("a Bot made outside Novogent is brought in once; one that has the plugin or
 });
 
 test("a Bot that could not be brought in is told as failed and not tried again and again", async (t) => {
-  const s = await setup(t, { default: { enabled: ["novogent"], linked: true }, ada: {}, bora: {} });
+  const s = await setup(t, { default: { enabled: ["helpovi"], linked: true }, ada: {}, bora: {} });
   s.refused.add("ada");
   await s.newBots.start();
   assert.deepEqual(s.joined, ["bora"], "one failure does not hold the others back");

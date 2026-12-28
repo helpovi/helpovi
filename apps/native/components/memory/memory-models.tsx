@@ -1,10 +1,10 @@
-import type { MemoryModel } from "@novogent/api/schemas/memory";
-import { useMemoryModel, useMemoryModelNames } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui-native/components/button";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Loaded } from "@novogent/ui-native/components/states";
+import type { MemoryModel } from "@helpovi/api/schemas/memory";
+import { useMemoryModel, useMemoryModelNames } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Loaded } from "@helpovi/ui-native/components/states";
 import {
   Check,
   Copy,
@@ -84,7 +84,7 @@ function Models({ botId, data }: { botId: string; data: MemoryModel }) {
 }
 
 /**
- * The address and key a Honcho run outside Novogent is given, so that its own work runs on memory's
+ * The address and key a Honcho run outside Helpovi is given, so that its own work runs on memory's
  * models through this server.
  */
 export function ModelConnection() {

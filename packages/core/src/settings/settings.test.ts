@@ -5,9 +5,9 @@ import {
   DEFAULT_APPEARANCE,
   type Appearance,
   type AppearancePatch,
-} from "@novogent/api/schemas/appearance";
-import type { LocalJob, LocalModel, LocalModelsOverview } from "@novogent/api/schemas/local-models";
-import { NOVOGENT_VERSION } from "@novogent/api/version";
+} from "@helpovi/api/schemas/appearance";
+import type { LocalJob, LocalModel, LocalModelsOverview } from "@helpovi/api/schemas/local-models";
+import { HELPOVI_VERSION } from "@helpovi/api/version";
 
 import { fitOf, intentFor, nextStep, offerOf, progressOf, timeLeftOf } from "./local-models.ts";
 import { planMeters, planSummary, resetWhen } from "./plan-usage.ts";
@@ -332,7 +332,7 @@ test("a sign-in waits on the code, then connects, expires or fails as Hermes rep
 });
 
 test("the running version is the newest release with notes, and the list is newest first", () => {
-  assert.equal(RELEASES[0]?.version, NOVOGENT_VERSION, "a version bump adds its release notes");
+  assert.equal(RELEASES[0]?.version, HELPOVI_VERSION, "a version bump adds its release notes");
   assert.ok(RELEASES.every((release) => release.notes.length > 0));
   const ids = RELEASES.flatMap((release) => release.notes.map((note) => note.id));
   assert.equal(new Set(ids).size, ids.length);

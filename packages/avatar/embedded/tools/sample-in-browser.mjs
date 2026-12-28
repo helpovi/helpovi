@@ -11,7 +11,7 @@ import { chromium } from "@playwright/test";
 const PACKAGES = fileURLToPath(new URL("../../../", import.meta.url));
 const LONGEST = 12_000;
 const PAGE = `<!doctype html>
-<script type="importmap">{ "imports": { "@novogent/tokens": "/tokens/src/index.ts" } }</script>
+<script type="importmap">{ "imports": { "@helpovi/tokens": "/tokens/src/index.ts" } }</script>
 <script type="module">
   import "/avatar/src/engine/index.js";
   await Promise.all(["fly", "sneeze", "more"].map((name) => import("/avatar/src/engine/expressions/" + name + ".js")));

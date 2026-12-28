@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { SpeechLanguage } from "@novogent/api/schemas/appearance";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { SpeechLanguage } from "@helpovi/api/schemas/appearance";
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 
 import type { ChatState, Helper, LiveTurn } from "../chat.ts";
@@ -421,7 +421,7 @@ export function useCall(options: UseCallOptions): Call {
     dispatch({ type: "start", at: Date.now(), language: opts.current.language });
     lease.current = {
       botId: opts.current.botId,
-      id: `novogent-call-${Math.random().toString(36).slice(2, 12)}`,
+      id: `helpovi-call-${Math.random().toString(36).slice(2, 12)}`,
     };
     warm(true);
     const voice = opts.current.makeMouth(() => {

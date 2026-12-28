@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { AvailableComputer } from "@novogent/api/schemas/computer";
+import type { AvailableComputer } from "@helpovi/api/schemas/computer";
 
 import { takeoverState } from "./takeover.ts";
 

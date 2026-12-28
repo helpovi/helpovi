@@ -1,4 +1,4 @@
-import { FROM_NOW_ON, OWN_ANSWER, type DecisionView } from "@novogent/api/schemas/company";
+import { FROM_NOW_ON, OWN_ANSWER, type DecisionView } from "@helpovi/api/schemas/company";
 import {
   allowsFromNowOn,
   answeredInOwnWords,
@@ -6,7 +6,7 @@ import {
   reversalOptions,
   sentUnasked,
   allowedBy,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   canReverse,
   type DecisionRead,
@@ -21,16 +21,16 @@ import {
   useOwnersOnly,
   useReverseDecision,
   useStandingChoice,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { FilterPills } from "@novogent/ui-native/components/filter-pills";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { SearchField } from "@novogent/ui-native/components/search-field";
-import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { FilterPills } from "@helpovi/ui-native/components/filter-pills";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
+import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   ArrowUpRight,
   Check,

@@ -3,9 +3,9 @@ import type {
   LearnRefusal,
   Mailbox,
   SentMailTrouble,
-} from "@novogent/api/schemas/writing-style";
-import { SENT_MAIL_BATCH, SENT_MAIL_MOST } from "@novogent/api/schemas/writing-style";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/writing-style";
+import { SENT_MAIL_BATCH, SENT_MAIL_MOST } from "@helpovi/api/schemas/writing-style";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 

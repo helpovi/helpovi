@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { setTimeout as pause } from "node:timers/promises";
 import { test, type TestContext } from "node:test";
 
-import { learnedWriting, sentMailLearning } from "@novogent/db/schema/sent-mail";
-import { appAskUsage } from "@novogent/db/schema/apps";
-import { hostedAccount } from "@novogent/db/schema/waiting";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { learnedWriting, sentMailLearning } from "@helpovi/db/schema/sent-mail";
+import { appAskUsage } from "@helpovi/db/schema/apps";
+import { hostedAccount } from "@helpovi/db/schema/waiting";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { testPerson } from "../access/access.fixtures";

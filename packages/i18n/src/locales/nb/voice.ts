@@ -54,11 +54,11 @@ export const voice: Translated = {
   listenTo: "Lytt til {{name}}",
   problems: {
     micDenied:
-      "Novogent har ikke tilgang til mikrofonen. Tillat den for dette nettstedet i nettleserinnstillingene, og prøv igjen.",
+      "Helpovi har ikke tilgang til mikrofonen. Tillat den for dette nettstedet i nettleserinnstillingene, og prøv igjen.",
     micMissing: "Fant ingen mikrofon. Koble til en og prøv igjen.",
     micBusy: "En annen app bruker mikrofonen. Lukk den og prøv igjen.",
     micInsecure:
-      "Nettlesere gir bare sikre sider tilgang til mikrofonen. Åpne Novogent med https og prøv igjen.",
+      "Nettlesere gir bare sikre sider tilgang til mikrofonen. Åpne Helpovi med https og prøv igjen.",
     micFailed: "Kunne ikke starte mikrofonen. Prøv igjen.",
     notSetUp: "Diktering er ikke satt opp ennå. Du kan fortsatt skrive.",
     nothingHeard: "Hørte ingenting. Prøv igjen, litt nærmere mikrofonen.",
@@ -138,9 +138,9 @@ export const voice: Translated = {
     useKey: "Bruk denne nøkkelen",
     useKeyAll: "Bruk for alle Boter",
     checking: "Sjekker…",
-    keyPrivacy: "Hermes lagrer nøkkelen bare for {{name}}. Novogent viser den ikke igjen.",
+    keyPrivacy: "Hermes lagrer nøkkelen bare for {{name}}. Helpovi viser den ikke igjen.",
     keyPrivacyAll:
-      "Hermes lagrer nøkkelen for alle Boter på alle datamaskiner. Novogent viser den ikke igjen.",
+      "Hermes lagrer nøkkelen for alle Boter på alle datamaskiner. Helpovi viser den ikke igjen.",
     keyRejected: "Nøkkelen virket ikke. Sjekk den og lim den inn på nytt.",
     keyNeeded: "Lim inn en nøkkel for denne stemmen først.",
     failed: "Kunne ikke bytte stemme. Prøv igjen.",
@@ -149,7 +149,7 @@ export const voice: Translated = {
     saved: "Stemmen for {{name}} er lagret · {{voice}}",
     savedAll: "Stemmen for alle Boter er lagret · {{voice}}",
     hello: "Hei, jeg er {{name}}. Slik høres jeg ut.",
-    member: "Den som satte opp Novogent, velger stemmen.",
+    member: "Den som satte opp Helpovi, velger stemmen.",
     loadError: "Kan ikke lese stemmeinnstillingene. Sjekk at Hermes kjører, og prøv igjen.",
   },
 };

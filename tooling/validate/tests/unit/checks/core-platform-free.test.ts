@@ -17,9 +17,9 @@ describe("core-platform-free", () => {
     const violations = runCheck(corePlatformFree, {
       relativePath: HOOK,
       content: [
-        'import type { AppRouterClient } from "@novogent/api/routers/index";',
-        'import type { ChatEvent } from "@novogent/api/schemas/bots";',
-        'import { chatMessageSchema } from "@novogent/api/schemas/bots";',
+        'import type { AppRouterClient } from "@helpovi/api/routers/index";',
+        'import type { ChatEvent } from "@helpovi/api/schemas/bots";',
+        'import { chatMessageSchema } from "@helpovi/api/schemas/bots";',
         'import { useCallback, useEffect, useReducer } from "react";',
         'import { chatReducer } from "../chat";',
         "export function useBotChat({ client }: { client: AppRouterClient }) {",
@@ -41,7 +41,7 @@ describe("core-platform-free", () => {
         'import { createPortal } from "react-dom";',
         'import { readFile } from "node:fs/promises";',
         'import { EventEmitter } from "events";',
-        'import { createDb } from "@novogent/db";',
+        'import { createDb } from "@helpovi/db";',
         'import { Hono } from "hono";',
       ].join("\n"),
     });
@@ -53,10 +53,10 @@ describe("core-platform-free", () => {
   it("refuses a value import of the API server code", () => {
     const violations = runCheck(corePlatformFree, {
       relativePath: HOOK,
-      content: 'import { appRouter } from "@novogent/api/routers/index";\n',
+      content: 'import { appRouter } from "@helpovi/api/routers/index";\n',
     });
     expect(messages(violations)).toEqual([
-      'Value import of "@novogent/api/routers/index" loads the API server code into every client.',
+      'Value import of "@helpovi/api/routers/index" loads the API server code into every client.',
     ]);
   });
 

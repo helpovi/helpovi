@@ -1,9 +1,9 @@
 import { installationChoiceSchema } from "./enrollment.ts";
 import { z } from "zod";
 
-import { botIdSchema } from "@novogent/api/schemas/bots";
-import { ACTOR_KINDS, appAskLimitsSchema } from "@novogent/api/schemas/company";
-import { PAGE_FONTS } from "@novogent/tokens/page";
+import { botIdSchema } from "@helpovi/api/schemas/bots";
+import { ACTOR_KINDS, appAskLimitsSchema } from "@helpovi/api/schemas/company";
+import { PAGE_FONTS } from "@helpovi/tokens/page";
 
 import {
   APP_NAME_MAX,
@@ -24,7 +24,7 @@ import { jsonSchemaProblem, viewDataProblem } from "./views.ts";
 export const APP_TITLE_MAX = 40;
 export const APP_DESCRIPTION_MAX = 280;
 /** The file in an app's folder that describes it. */
-export const APP_MANIFEST = "novogent-app.json";
+export const APP_MANIFEST = "helpovi-app.json";
 export const APP_MANIFEST_MAX = 64 * 1024;
 /** The most a published build holds, so a stray folder (node_modules) cannot fill the database. */
 export const APP_BUILD_LIMITS = {
@@ -125,7 +125,7 @@ export const appOriginSchema = z
 const jsonLength = (value: unknown) => JSON.stringify(value)?.length ?? 0;
 
 /**
- * A page of an app's own, as its address in Novogent names it after `/apps/<name>/`: `orders` or
+ * A page of an app's own, as its address in Helpovi names it after `/apps/<name>/`: `orders` or
  * `orders/42`, and the empty path for its home.
  */
 export const appPagePathSchema = z
@@ -161,7 +161,7 @@ export const appPageFileSchema = z
   .refine(isFolderPath, "A file inside the working folder");
 
 /**
- * `novogent-app.json`: what an app is, where its build is and what it may reach. Unknown keys are
+ * `helpovi-app.json`: what an app is, where its build is and what it may reach. Unknown keys are
  * refused, so a misspelt one is told rather than ignored.
  */
 export const appManifestSchema = z
@@ -215,7 +215,7 @@ export const appManifestSchema = z
       .optional(),
     actions: z.array(appActionPatternSchema).max(APP_ACTIONS_MAX).default([]),
     network: z.array(appOriginSchema).max(APP_NETWORK_MAX).default([]),
-    /** Whether the page asks a model with `novogent.ask`; each call costs what a Bot's does. */
+    /** Whether the page asks a model with `helpovi.ask`; each call costs what a Bot's does. */
     ask: z.boolean().default(false),
     collections: z
       .record(
@@ -375,11 +375,11 @@ export const publishAppInputSchema = z
     home: installationChoiceSchema.optional(),
     folder: appFolderSchema
       .optional()
-      .describe("The app's folder in the working folder, holding novogent-app.json and its build."),
+      .describe("The app's folder in the working folder, holding helpovi-app.json and its build."),
     page: appPageFileSchema
       .optional()
       .describe(
-        "Or a live page people already use, one HTML file published as it stands. A new app is built from the guide's app template instead, for Novogent's own controls.",
+        "Or a live page people already use, one HTML file published as it stands. A new app is built from the guide's app template instead, for Helpovi's own controls.",
       ),
   })
   .refine(({ folder, page }) => (folder === undefined) !== (page === undefined), {

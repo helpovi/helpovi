@@ -1,6 +1,6 @@
-import type { AccessState } from "@novogent/api/schemas/bot-access";
-import { BOT_RIGHTS, type BotRights, CHAT_REACH } from "@novogent/api/schemas/company";
-import type { OrgMember } from "@novogent/api/schemas/organization";
+import type { AccessState } from "@helpovi/api/schemas/bot-access";
+import { BOT_RIGHTS, type BotRights, CHAT_REACH } from "@helpovi/api/schemas/company";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
 import {
   accessOthers,
   useAccessLine,
@@ -10,16 +10,16 @@ import {
   useReachAccess,
   useReaderAccess,
   useRightsLine,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { SearchField } from "@novogent/ui-native/components/search-field";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Loaded, Notice } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Loaded, Notice } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronDown, ChevronUp, Info } from "lucide-react-native";
 import { type ReactNode, useState } from "react";
 import { Pressable, View } from "react-native";
@@ -27,7 +27,7 @@ import { Pressable, View } from "react-native";
 import { type ChartView, MemberMark } from "@/components/company/organization";
 import { OpenBrowserNotice, OpenBrowsersOf } from "@/components/computer/open-browser";
 
-export { NO_ACCESS, useAccessState } from "@novogent/core/queries";
+export { NO_ACCESS, useAccessState } from "@helpovi/core/queries";
 
 /** What a person may do with a Bot, folded to a line in words, each right with its switch. */
 export function RightsCard({

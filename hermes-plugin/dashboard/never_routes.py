@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 
 router = APIRouter()
 
-PACKAGE = "novogent_plugin_never"
+PACKAGE = "helpovi_plugin_never"
 
 
 def _never():

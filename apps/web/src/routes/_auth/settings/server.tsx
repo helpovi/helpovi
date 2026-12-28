@@ -1,5 +1,5 @@
-import { type ServerHome, useAccessStatus, useDiagnosis } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { type ServerHome, useAccessStatus, useDiagnosis } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Activity, Blocks, Database, HardDrive, MemoryStick, MessageCircle } from "lucide-react";
@@ -12,7 +12,7 @@ import { HermesUpdatePanel } from "@/components/settings/hermes-update";
 import { KeepAwake } from "@/components/settings/keep-awake";
 import { ListGroup, NoteRow, Row, Tile } from "@/components/settings/list";
 import { homeSearch, modelSearch } from "@/components/settings/model-home";
-import { NovogentUpdatePanel } from "@/components/settings/novogent-update";
+import { HelpoviUpdatePanel } from "@/components/settings/helpovi-update";
 import { AccessUnread } from "@/components/settings/owner-only";
 import { ServerHealth, useServerHome } from "@/components/settings/server-health";
 import { SettingsPage } from "@/components/settings/settings-page";
@@ -72,7 +72,7 @@ function ServerScreen() {
       {access.unread ? <AccessUnread retry={access.retry} /> : null}
       {owner ? <Workspaces /> : null}
       <OwnComputerNotice />
-      {owner ? <NovogentUpdatePanel /> : null}
+      {owner ? <HelpoviUpdatePanel /> : null}
       {owner ? (
         <HomeChoice
           id="server-home"
@@ -133,7 +133,7 @@ function Diagnostics({ selection, owner }: { selection: ServerHome; owner: boole
         detail={<span className="tabular-nums">{status.data?.hermesVersion}</span>}
       />
       <Row
-        id="novogent-plugin"
+        id="helpovi-plugin"
         icon={
           <Tile>
             <Blocks />

@@ -1,16 +1,16 @@
-import { maskSecrets } from "@novogent/api/schemas/bring-over";
-import { conversationPlace } from "@novogent/api/schemas/conversation";
+import { maskSecrets } from "@helpovi/api/schemas/bring-over";
+import { conversationPlace } from "@helpovi/api/schemas/conversation";
 import {
   readableLine,
   takenRange,
   taskWords,
   type TakenFile,
   type TakenMessage,
-} from "@novogent/core";
-import type { GiveStart } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import type { GiveStart } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useRouter } from "@tanstack/react-router";
 import { Check, ListTodo, Send, X } from "lucide-react";
 import {

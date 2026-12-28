@@ -1,13 +1,13 @@
 # The server's pages: its state, logs, backups, access, memory, local models and moving. Nothing is
 # updated, restored or switched here.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
     clearKeychain: true
 - runFlow: parts/pair.yaml
 
-- openLink: novogent://settings/server
+- openLink: helpovi://settings/server
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -17,7 +17,7 @@ appId: com.novogent.bot
     timeout: 20000
 - takeScreenshot: server
 
-- openLink: novogent://settings/logs
+- openLink: helpovi://settings/logs
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -27,7 +27,7 @@ appId: com.novogent.bot
     timeout: 20000
 - takeScreenshot: logs
 
-- openLink: novogent://settings/backups
+- openLink: helpovi://settings/backups
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -37,7 +37,7 @@ appId: com.novogent.bot
     timeout: 20000
 - takeScreenshot: backups
 
-- openLink: novogent://settings/local-models
+- openLink: helpovi://settings/local-models
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -47,7 +47,7 @@ appId: com.novogent.bot
     timeout: 20000
 - takeScreenshot: local-models
 
-- openLink: novogent://settings/memory
+- openLink: helpovi://settings/memory
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -57,7 +57,7 @@ appId: com.novogent.bot
     timeout: 20000
 - takeScreenshot: memory
 
-- openLink: novogent://settings/remote-access
+- openLink: helpovi://settings/remote-access
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -67,7 +67,7 @@ appId: com.novogent.bot
     timeout: 20000
 - takeScreenshot: remote-access
 
-- openLink: novogent://settings/transfer
+- openLink: helpovi://settings/transfer
 - tapOn:
     text: "Open|Aç"
     optional: true

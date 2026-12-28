@@ -1,10 +1,10 @@
-import type { Routine } from "@novogent/api/schemas/routines";
-import { looksAtApp } from "@novogent/core";
-import { useEditRoutine } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Sheet } from "@novogent/ui-native/components/sheet";
+import type { Routine } from "@helpovi/api/schemas/routines";
+import { looksAtApp } from "@helpovi/core";
+import { useEditRoutine } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
 import { View } from "react-native";
 
 import { CheckField, FooterNote } from "./controls";

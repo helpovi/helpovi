@@ -1,7 +1,7 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { type StagedFile, stagedInput } from "@novogent/core";
-import { useApi } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { type StagedFile, stagedInput } from "@helpovi/core";
+import { useApi } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { LayoutGrid } from "lucide-react-native";
 import { useEffect, useRef, useState } from "react";
 

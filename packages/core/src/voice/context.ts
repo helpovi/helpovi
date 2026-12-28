@@ -1,4 +1,4 @@
-import type { SpeechLanguage } from "@novogent/api/schemas/appearance";
+import type { SpeechLanguage } from "@helpovi/api/schemas/appearance";
 
 import type { Helper } from "../chat.ts";
 import type { TimelineEntry } from "../chat/timeline.ts";

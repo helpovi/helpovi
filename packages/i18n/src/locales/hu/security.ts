@@ -44,7 +44,7 @@ export const security: Translated = {
   authenticator: {
     title: "Hitelesítő alkalmazás",
     footer:
-      "A jelszavad után a Novogent a telefonodon lévő alkalmazás kódját kéri. Azonosítókulcshoz nem kell kód.",
+      "A jelszavad után a Helpovi a telefonodon lévő alkalmazás kódját kéri. Azonosítókulcshoz nem kell kód.",
     on: "Bekapcsolva",
     off: "Kikapcsolva",
     needsPassword: "Előbb állíts be jelszót. Azonosítókulcshoz nem kell kód.",
@@ -63,11 +63,11 @@ export const security: Translated = {
     download: "Letöltés",
     share: "Mentés vagy megosztás",
     saved: "Elmentettem",
-    fileName: "novogent-tartalek-kodok",
-    appTitle: "Add hozzá a Novogentet az alkalmazásodhoz",
+    fileName: "helpovi-tartalek-kodok",
+    appTitle: "Add hozzá a Helpovit az alkalmazásodhoz",
     appBody: "Olvasd be a hitelesítő alkalmazásoddal, aztán írd be a megjelenő hat számjegyet.",
     appHere:
-      "Add hozzá a Novogentet a telefonodon lévő hitelesítő alkalmazáshoz, aztán írd be a megjelenő hat számjegyet.",
+      "Add hozzá a Helpovit a telefonodon lévő hitelesítő alkalmazáshoz, aztán írd be a megjelenő hat számjegyet.",
     openApp: "Megnyitás az alkalmazásban",
     noApp: "Ezen a telefonon egy alkalmazás sem fogadja a kulcsot. Másold ki, és add hozzá kézzel.",
     key: "Vagy írd be ezt a kulcsot",
@@ -84,17 +84,17 @@ export const security: Translated = {
     scan: "Olvasd be ezt a kódot a telefonoddal. Egyszer, öt percig működik, és a telefont a te nevedben jelentkezteti be, ezért senki másnak ne mutasd.",
     done: "A telefonod bejelentkezett.",
     unreachable:
-      "Egy telefon még nem éri el ezt a Novogentet, mert csak a saját számítógépén válaszol. A tulajdonos ezt a Beállítások „Távoli elérés” részében módosíthatja.",
+      "Egy telefon még nem éri el ezt a Helpovit, mert csak a saját számítógépén válaszol. A tulajdonos ezt a Beállítások „Távoli elérés” részében módosíthatja.",
     failed: "A kódot nem sikerült elkészíteni. Ellenőrizd a kapcsolatot, és próbáld újra.",
   },
   devices: {
-    phoneApp: "Novogent telefonos alkalmazás",
+    phoneApp: "Helpovi telefonos alkalmazás",
     title: "Készülékek",
     footer:
       "Ha kijelentkeztetsz egy készüléket, ott véget ér a bejelentkezés. Később újra be lehet jelentkezni rajta.",
     thisDevice: "Ez a készülék",
     lastActive: "Utoljára aktív: {{time}}",
-    desktop: "Novogent asztali alkalmazás",
+    desktop: "Helpovi asztali alkalmazás",
     unknown: "Ismeretlen készülék",
     signOut: "Kijelentkeztetés",
     signOutOthers: "Minden más készülék kijelentkeztetése",

@@ -1,8 +1,8 @@
-import type { NotificationsOverview } from "@novogent/api/schemas/notifications";
-import { DEFAULT_QUIET, useDeviceState, useMinutesClock } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Switch } from "@novogent/ui/components/switch";
+import type { NotificationsOverview } from "@helpovi/api/schemas/notifications";
+import { DEFAULT_QUIET, useDeviceState, useMinutesClock } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Switch } from "@helpovi/ui/components/switch";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, BellOff, BellRing, Bot as BotIcon, EyeOff, Moon } from "lucide-react";
 import { useId, useState } from "react";

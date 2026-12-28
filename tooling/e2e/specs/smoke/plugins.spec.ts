@@ -30,8 +30,8 @@ test("an owner turns automatic plugin updates off and back, and is asked before 
   try {
     await open(page);
     await capture("plugins", open);
-    // Novogent's own plugins are what a Bot works through here, so the list leaves them out.
-    await expect(page.locator('[data-plugin^="novogent"]')).toHaveCount(0);
+    // Helpovi's own plugins are what a Bot works through here, so the list leaves them out.
+    await expect(page.locator('[data-plugin^="helpovi"]')).toHaveCount(0);
     await page.locator("#plugins-auto").press("Space");
     await expect.poll(auto, { timeout: 30_000 }).toBe(!before);
 

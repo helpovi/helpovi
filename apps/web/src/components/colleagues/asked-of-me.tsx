@@ -3,19 +3,19 @@ import {
   DECLINE_MAX,
   REQUEST_PROMPT_MAX,
   type ReceivedRequest,
-} from "@novogent/api/schemas/colleagues";
-import { mainRosterRow } from "@novogent/core";
+} from "@helpovi/api/schemas/colleagues";
+import { mainRosterRow } from "@helpovi/core";
 import {
   useAcceptRequest,
   useAnswerRequest,
   useOwnAnswer,
   useWhenBack,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
 import { Link } from "@tanstack/react-router";
 import { HandHelping } from "lucide-react";
 import { useState } from "react";

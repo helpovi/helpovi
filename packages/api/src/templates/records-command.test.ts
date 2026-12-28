@@ -10,7 +10,7 @@ import { joinedRecords, recordsProblems, recordsText } from "./records";
 
 const catalog = templateCatalog();
 const source = join(catalog.root, "commands", "records.mjs");
-const root = mkdtempSync(join(tmpdir(), "novogent-records-test-"));
+const root = mkdtempSync(join(tmpdir(), "helpovi-records-test-"));
 const command = join(root, "company", "bin", "records.mjs");
 after(() => rmSync(root, { recursive: true, force: true }));
 

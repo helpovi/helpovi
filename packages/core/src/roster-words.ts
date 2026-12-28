@@ -1,5 +1,5 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { RosterActivity, RosterWork } from "@novogent/api/schemas/roster";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { RosterActivity, RosterWork } from "@helpovi/api/schemas/roster";
 
 import { toolKind, type ToolKind } from "./bots/week.ts";
 import { foldText } from "./chat/find.ts";

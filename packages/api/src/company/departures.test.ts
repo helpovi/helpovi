@@ -4,11 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { botDeparture } from "@novogent/db/schema/departures";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub, type kanban, type routines } from "@novogent/hermes";
-import { HERMES_MIN_VERSION } from "@novogent/hermes/install";
+import { user } from "@helpovi/db/schema/auth";
+import { botDeparture } from "@helpovi/db/schema/departures";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub, type kanban, type routines } from "@helpovi/hermes";
+import { HERMES_MIN_VERSION } from "@helpovi/hermes/install";
 import { z } from "zod";
 
 import { recordAuthority, standingBehind } from "../access/authority";
@@ -27,7 +27,7 @@ const system = { kind: "system", id: null } as const;
 
 async function setup(t: TestContext) {
   const { db, close } = createTestDatabase();
-  const home = mkdtempSync(join(tmpdir(), "novogent-departures-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-departures-"));
   t.after(() => {
     close();
     rmSync(home, { recursive: true, force: true });

@@ -252,7 +252,7 @@ export const messaging: Translated = {
     note: "{{name}} odpowiada tam z tą samą pamięcią.",
     tokenOpen: "Masz już bota od BotFathera?",
     tokenLabel: "Token bota",
-    tokenHint: "BotFather podaje ten token, gdy tworzysz bota. Novogent nie pokaże go ponownie.",
+    tokenHint: "BotFather podaje ten token, gdy tworzysz bota. Helpovi nie pokaże go ponownie.",
     tokenInvalid: "To nie wygląda na token bota. Skopiuj go jeszcze raz z BotFathera.",
     tokenRefused: "Hermes nie przyjął tego tokena. Skopiuj go jeszcze raz z BotFathera.",
     tokenSave: "Połącz tego bota",
@@ -278,7 +278,7 @@ export const messaging: Translated = {
     stepLinked: "Dotknij Połączone urządzenia, a potem Połącz urządzenie.",
     stepScan: "Skieruj aparat na ten kod.",
     ownPhone:
-      "WhatsApp jest na tym telefonie? Otwórz Novogent na komputerze i zeskanuj kod stamtąd.",
+      "WhatsApp jest na tym telefonie? Otwórz Helpovi na komputerze i zeskanuj kod stamtąd.",
     waiting: "Oczekiwanie na WhatsApp",
     saving: "Łączenie: {{name}}",
     savingAs: "Sprawdzanie połączenia z kontem {{account}}…",

@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "An shiga a matsayin {{name}}",
     workspaces: "Wuraren aikinku",
     remove: "Cire daga wannan wayar",
-    connected: "{{host}} Novogent ne.",
+    connected: "{{host}} Helpovi ne.",
     offline: "{{host}} bai amsa ba. Ku duba intanet ɗinku, ko server na kunne.",
     serverTooOld: {
       title: "Wannan wurin aiki na buƙatar sabuntawa",
-      body: "{{host}} na aiki da tsohuwar sigar Novogent da wannan manhajar ba ta aiki da ita. Mai mallakarsa zai iya sabunta shi a burauza, a Saituna > Server.",
+      body: "{{host}} na aiki da tsohuwar sigar Helpovi da wannan manhajar ba ta aiki da ita. Mai mallakarsa zai iya sabunta shi a burauza, a Saituna > Server.",
     },
     appTooOld: {
       title: "Wannan manhajar na buƙatar sabuntawa",
       reopen:
-        "{{host}} na aiki da sabuwar sigar Novogent kuma yana da sabuntawar. Ku rufe manhajar ku sake buɗe ta.",
+        "{{host}} na aiki da sabuwar sigar Helpovi kuma yana da sabuntawar. Ku rufe manhajar ku sake buɗe ta.",
       install:
-        "{{host}} na aiki da sabuwar sigar Novogent da wannan manhajar ba ta aiki da ita. Ku girka sabuwar manhaja, sannan ku sake buɗe ta.",
+        "{{host}} na aiki da sabuwar sigar Helpovi da wannan manhajar ba ta aiki da ita. Ku girka sabuwar manhaja, sannan ku sake buɗe ta.",
     },
   },
   signIn: {
@@ -31,7 +31,7 @@ export const phone: Translated = {
   pair: {
     scan: "Duba lambar QR",
     where: "A kwamfutar da kuka shiga, ku buɗe Saituna > Shiga da tsaro, ku nuna lamba.",
-    body: "Ku ci gaba ne kawai idan yanzu kuka duba lamba daga Novogent ɗinku.",
+    body: "Ku ci gaba ne kawai idan yanzu kuka duba lamba daga Helpovi ɗinku.",
     noCamera:
       "Manhajar ba ta da izinin amfani da kyamara. Ku ba ta izini a saitunan wayarku, ko ku shigar da adireshin.",
     unreachable:
@@ -47,9 +47,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Manhajar na neman fuskarku, zanen yatsa ko makullin sikirin idan kuka dawo gare ta. Jerin manhajojin da ke buɗe na ɓoye abin da ke cikinta, kuma ba za a iya ɗaukar hoton sikirin manhajar ba.",
     noPasscode: "Ku fara saita makullin sikirin a saitunan wayarku.",
-    locked: "Novogent a kulle yake",
+    locked: "Helpovi a kulle yake",
     unlock: "Buɗe",
-    ask: "Buɗe Novogent",
+    ask: "Buɗe Helpovi",
   },
   files: {
     from: "Daga ina?",
@@ -72,11 +72,11 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Wayarku ta hana sanarwar Novogent. Ku ba da izini a saitunan wayarku, sannan ku kunna wannan.",
+      "Wayarku ta hana sanarwar Helpovi. Ku ba da izini a saitunan wayarku, sannan ku kunna wannan.",
     noPush: "Wannan wayar ta kasa yin rajistar sanarwa da Google Play. Ku sake gwadawa daga baya.",
-    general: "Kuna da sabon labari. Ku buɗe Novogent don ganinsa.",
+    general: "Kuna da sabon labari. Ku buɗe Helpovi don ganinsa.",
     sending: "Ana aika amsarku",
-    failed: "Ba a karɓi amsarku ba. Ku buɗe Novogent don amsawa.",
+    failed: "Ba a karɓi amsarku ba. Ku buɗe Helpovi don amsawa.",
     gone: "Abin da wannan sanarwar ke magana a kai ba ya nan yanzu.",
     channel: {
       requests: "Buƙatu da shawarwari",
@@ -89,7 +89,7 @@ export const phone: Translated = {
   progress: {
     channel: "Bots da ke aiki",
     stopping: "Ana tsayarwa",
-    failed: "An kasa tsayarwa. Ku buɗe Novogent",
+    failed: "An kasa tsayarwa. Ku buɗe Helpovi",
   },
   board: {
     choose: "Zaɓa",
@@ -131,9 +131,9 @@ export const phone: Translated = {
     sendLink: "Aika link",
     openPhoneSettings: "Buɗe saitunan wayar",
     notifyAlways:
-      "Novogent na sanar da ku idan Bot ya gama, yana buƙatarku ko yana da labari daga aikin kullum, ko da yana rufe.",
+      "Helpovi na sanar da ku idan Bot ya gama, yana buƙatarku ko yana da labari daga aikin kullum, ko da yana rufe.",
     notifyWhileOpen:
-      "Novogent na sanar da ku idan Bot ya gama, yana buƙatarku ko yana da labari daga aikin kullum, yayin da manhajar ke buɗe. Idan ta rufe, babu abin da zai iso nan.",
+      "Helpovi na sanar da ku idan Bot ya gama, yana buƙatarku ko yana da labari daga aikin kullum, yayin da manhajar ke buɗe. Idan ta rufe, babu abin da zai iso nan.",
     notifyUnsupported:
       "Wannan wayar ba ta da Google Play services, waɗanda ke ɗaukar sanarwa, don haka babu wadda za ta iso nan.",
     menuHint:
@@ -175,9 +175,9 @@ export const phone: Translated = {
       "Wannan wayar za ta rasa wurin aiki da ke {{address}}. Bayan haka, ku buɗe shi a nan a {{next}}.",
     leavingPhoneThere:
       "Wannan wayar za ta rasa wurin aiki. Bayan haka zai buɗe a kwamfutar server kaɗai, a http://localhost:{{port}}.",
-    elsewhere: "Novogent na komawa sabon adireshi. Ku buɗe shi a can nan da ɗan lokaci.",
+    elsewhere: "Helpovi na komawa sabon adireshi. Ku buɗe shi a can nan da ɗan lokaci.",
     onlyThere:
-      "Yanzu Novogent na buɗewa a kwamfutar server kaɗai. Ku yi amfani da wannan adireshin a can.",
+      "Yanzu Helpovi na buɗewa a kwamfutar server kaɗai. Ku yi amfani da wannan adireshin a can.",
     notThereYet:
       "Babu abin da ke amsawa a sabon adireshin daga wannan wayar tukuna. Ku sake gwadawa nan da ɗan lokaci.",
   },

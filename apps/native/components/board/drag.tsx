@@ -1,8 +1,8 @@
-import type { BoardCard, BoardColumn } from "@novogent/api/schemas/board";
-import { cardMoves } from "@novogent/core";
-import { columnTakes } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Text } from "@novogent/ui-native/components/text";
+import type { BoardCard, BoardColumn } from "@helpovi/api/schemas/board";
+import { cardMoves } from "@helpovi/core";
+import { columnTakes } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ImpactFeedbackStyle, impactAsync, selectionAsync } from "expo-haptics";
 import {
   createContext,

@@ -273,7 +273,7 @@ export const files = {
   documents: {
     title: "Word, PDF and slides",
     intro:
-      "Novogent then shows slides in the app and saves reports as Word and PDF files, and Bots look at their documents before they hand them over.",
+      "Helpovi then shows slides in the app and saves reports as Word and PDF files, and Bots look at their documents before they hand them over.",
     open: "Set up",
     size: "This downloads about {{size}} to the server and needs 3 GB of free space there. It costs nothing.",
     small: "This downloads a few small programs to the server. It costs nothing.",
@@ -297,10 +297,10 @@ export const files = {
       try: "It is there, but a try-out didn't give a document.",
     },
     byBot:
-      "Slides and PDF files need LibreOffice, a free program Novogent can't bring to this server itself. {{main}} can look into it.",
+      "Slides and PDF files need LibreOffice, a free program Helpovi can't bring to this server itself. {{main}} can look into it.",
     ask: "Ask {{main}}",
     draft:
-      "Install LibreOffice on this server, so that Novogent can show slides and save PDF files. Its program is called soffice.",
+      "Install LibreOffice on this server, so that Helpovi can show slides and save PDF files. Its program is called soffice.",
   },
   archive: {
     counting: "Counting the files…",
@@ -325,7 +325,7 @@ export const files = {
       outside: "{{name}} tries to write outside its own folder, so it was not unpacked.",
       locked:
         "{{name}} is locked with a password. Unpack it on your computer and upload the files.",
-      broken: "{{name}} is damaged or not a zip Novogent can read. Nothing was kept.",
+      broken: "{{name}} is damaged or not a zip Helpovi can read. Nothing was kept.",
       failed: "Couldn't unpack {{name}}. Nothing was kept.",
     },
   },
@@ -449,8 +449,8 @@ export const files = {
     back: "{{name}} went back to the version of {{when}}",
     backUnnamed: "Went back to the version of {{when}}",
     tooLarge: "too large to keep, so only listed",
-    onlyListed: "At {{size}} this file is too large for Novogent to keep a copy.",
-    note: "Novogent keeps the last {{max}} versions for {{days}} days, also after the file itself is deleted, and backups include them. Only the people of this chat can open them.",
+    onlyListed: "At {{size}} this file is too large for Helpovi to keep a copy.",
+    note: "Helpovi keeps the last {{max}} versions for {{days}} days, also after the file itself is deleted, and backups include them. Only the people of this chat can open them.",
     others: "Also handed over",
     othersNote: "Files with almost the same name that the Bot saved in another place.",
     use: "Use this version",
@@ -462,11 +462,11 @@ export const files = {
     forget: "Delete versions",
     forgotten: "The versions are deleted.",
     forgetFailed: "Couldn't delete the versions.",
-    missing: "Novogent keeps no versions of this file any more, or you can't open its chat.",
+    missing: "Helpovi keeps no versions of this file any more, or you can't open its chat.",
     loadError: "Couldn't read this file's versions.",
     confirm: {
       title: "Delete the versions of {{name}}?",
-      text: "Every version Novogent kept is deleted for good. The file itself stays where the Bot saved it. Backups made earlier still have the versions.",
+      text: "Every version Helpovi kept is deleted for good. The file itself stays where the Bot saved it. Backups made earlier still have the versions.",
       cancel: "Keep them",
       confirm: "Delete versions",
     },
@@ -480,7 +480,7 @@ export const files = {
     },
     space: {
       title: "Space for file versions",
-      note: "Novogent keeps versions of the files Bots hand over. In use now: {{used}}. When it is full, the oldest go first.",
+      note: "Helpovi keeps versions of the files Bots hand over. In use now: {{used}}. When it is full, the oldest go first.",
       nothing: "nothing",
       failed: "Couldn't change the space.",
     },

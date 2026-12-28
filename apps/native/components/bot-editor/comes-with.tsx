@@ -1,9 +1,9 @@
-import type { RoleView } from "@novogent/api/schemas/plans";
-import { describeWhen, readableName } from "@novogent/core";
-import { type KeptParts, toggled, useRoutineWords } from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Switch } from "@novogent/ui-native/components/switch";
+import type { RoleView } from "@helpovi/api/schemas/plans";
+import { describeWhen, readableName } from "@helpovi/core";
+import { type KeptParts, toggled, useRoutineWords } from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Switch } from "@helpovi/ui-native/components/switch";
 import { AlarmClock, BookOpen, ClipboardList, KeyRound, LayoutTemplate } from "lucide-react-native";
 import { View } from "react-native";
 

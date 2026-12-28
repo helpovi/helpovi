@@ -23,7 +23,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "Níl {{name}} in ann dul isteach i nglaonna anseo",
-    body: "Ní oibríonn a ríomhaire, nó an leagan de bhreiseán Google Meet atá air, leis seo. B’fhéidir go dtabharfaidh nuashonrú ar Novogent ar ais é.",
+    body: "Ní oibríonn a ríomhaire, nó an leagan de bhreiseán Google Meet atá air, leis seo. B’fhéidir go dtabharfaidh nuashonrú ar Helpovi ar ais é.",
   },
   away: "Níl ríomhaire an Bhot {{name}} ag freagairt faoi láthair, mar sin ní féidir leis dul isteach i nglao.",
   noRight:

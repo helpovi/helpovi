@@ -1,8 +1,8 @@
 {
-  "name": "@novogent/installer",
+  "name": "@helpovi/installer",
   "version": "0.0.0",
   "private": true,
-  "description": "Installs, runs, connects and updates Novogent on a company's machine, for the novogent command and the desktop app.",
+  "description": "Installs, runs, connects and updates Helpovi on a company's machine, for the helpovi command and the desktop app.",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -26,10 +26,10 @@
     "test": "heavy-lock tsx --test 'src/**/*.test.ts'"
   },
   "dependencies": {
-    "@novogent/auth": "workspace:*",
-    "@novogent/db": "workspace:*",
-    "@novogent/hermes": "workspace:*",
-    "@novogent/i18n": "workspace:*",
+    "@helpovi/auth": "workspace:*",
+    "@helpovi/db": "workspace:*",
+    "@helpovi/hermes": "workspace:*",
+    "@helpovi/i18n": "workspace:*",
     "age-encryption": "catalog:",
     "aws4fetch": "catalog:",
     "croner": "catalog:",
@@ -38,7 +38,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@novogent/config": "workspace:*",
+    "@helpovi/config": "workspace:*",
     "@types/node": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"

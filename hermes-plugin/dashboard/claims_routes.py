@@ -1,6 +1,6 @@
 """Whether a Bot did what its sentences say, as a small model reads them beside the calls it made.
 
-The Novogent server decides most of it by the tools' own names and asks here for the rest
+The Helpovi server decides most of it by the tools' own names and asks here for the rest
 (packages/api/src/claims/). The model reads single sentences and one line per call. It says which
 sentence speaks of something done now and which call did it, never whether the work went well: how a
 call ended is on record, and the server reads it there.

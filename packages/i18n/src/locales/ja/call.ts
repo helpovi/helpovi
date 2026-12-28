@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "今後、{{name}}が「頼まれた通話」としてかけてくることはありません。「設定」でもう一度許可できます。",
     over: "この通話はすでに終了しています。",
-    failed: "Novogentに接続できませんでした。もう一度お試しください。",
+    failed: "Helpoviに接続できませんでした。もう一度お試しください。",
   },
   why: {
     question: "続きを進めるために、回答をお願いします。",

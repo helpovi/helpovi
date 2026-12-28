@@ -5,8 +5,8 @@ import type {
   AccessProblem,
   AccessStep,
   RemoteAccess,
-} from "@novogent/api/schemas/remote-access";
-import { joinList, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/remote-access";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 
@@ -14,7 +14,7 @@ import { hostOf } from "../server-address.ts";
 import { useApi } from "./api.ts";
 import { useAccessStatus } from "./settings.ts";
 
-// How people reach this Novogent, and switching it to another way without a terminal.
+// How people reach this Helpovi, and switching it to another way without a terminal.
 
 export type InstalledAccess = Extract<RemoteAccess, { installed: true }>;
 
@@ -75,7 +75,7 @@ export function useAccessNow(status: InstalledAccess) {
   };
 }
 
-/** Where people would open Novogent after switching to `choice`, the address on this computer last. */
+/** Where people would open Helpovi after switching to `choice`, the address on this computer last. */
 function addressesAfter(status: InstalledAccess, choice: AccessChoice | null): string[] {
   const loopback = [`http://localhost:${status.port}`, `http://127.0.0.1:${status.port}`];
   if (!choice) return loopback;

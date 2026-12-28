@@ -451,7 +451,7 @@ export const chat: Translated = {
   picture: "ከ{{name}} የተላከ ምስል",
   pictureFailed: "ይህን ምስል ማሳየት አልተቻለም",
   pictureElsewhere:
-    "{{name}} ያለው Novogent በሚሠራበት ኮምፒውተር ላይ ስለሆነ እዚህ ማሳየት አይቻልም፤ በዚያ ኮምፒውተር ባለው የNovogent መተግበሪያ ውስጥ ይታያል።",
+    "{{name}} ያለው Helpovi በሚሠራበት ኮምፒውተር ላይ ስለሆነ እዚህ ማሳየት አይቻልም፤ በዚያ ኮምፒውተር ባለው የHelpovi መተግበሪያ ውስጥ ይታያል።",
   pictureGone: "{{name}} ከእንግዲህ በዚህ ኮምፒውተር ላይ የለም።",
   replyFile: {
     download: "አውርድ",
@@ -911,7 +911,7 @@ export const chat: Translated = {
       paused: "የሥራ ቦታው ባለበት ቆሞ ነበር።",
       budget: "ቦቱ በጀቱ ላይ ደርሶ ነበር።",
       unreachable: "ከቦቱ ጋር መገናኘት አልተቻለም።",
-      missed: "Novogent በዚያ ጊዜ እና ከዚያ በኋላ ለአንድ ቀን ጠፍቶ ነበር።",
+      missed: "Helpovi በዚያ ጊዜ እና ከዚያ በኋላ ለአንድ ቀን ጠፍቶ ነበር።",
       refused: "ውይይቱ መልዕክቱን አልተቀበለም።",
       unknown: "መልዕክቱ እየሄደ ሳለ ግንኙነቱ ተቋርጧል። እንደገና ከመላክዎ በፊት ውይይቱን ይመልከቱ።",
       old: "ቦቱ እንደገና ይሠራል፤ መልዕክቱ ግን ከአንድ ቀን በላይ ሆኖታል።",

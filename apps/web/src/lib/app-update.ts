@@ -1,4 +1,4 @@
-import { holdsUnsaved } from "@novogent/core/queries";
+import { holdsUnsaved } from "@helpovi/core/queries";
 import type { AnyRouter } from "@tanstack/react-router";
 import { registerSW } from "virtual:pwa-register";
 
@@ -11,7 +11,7 @@ const LONG_AWAY_MS = 10 * 60 * 1000;
 
 /** A load for new code waits this long before another, so a file still missing shows its error. */
 const STALE_LOAD_GAP_MS = 60 * 1000;
-const STALE_LOAD_KEY = "novogent-stale-load";
+const STALE_LOAD_KEY = "helpovi-stale-load";
 
 let started = false;
 let loadingNewCode = false;
@@ -50,7 +50,7 @@ async function keepsNewPage(): Promise<boolean> {
 /** Calls `heard` when a new worker has put the server's page in place (public/update-worker.js). */
 const onNewPage = (heard: () => void) =>
   navigator.serviceWorker.addEventListener("message", (event) => {
-    if (event.data?.type === "novogent:new-page") heard();
+    if (event.data?.type === "helpovi:new-page") heard();
   });
 
 /**

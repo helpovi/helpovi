@@ -1,6 +1,6 @@
 # Templates
 
-Novogent ships templates for workspaces, Bots and views. [ADR-027](../.agents/skills/novogent/decisions/027-templates-as-files-adapted-by-the-main-bot.md) owns why they are files and how they reach a company; this page is how to write one. The schemas in [template-format.ts](../packages/api/src/schemas/template-format.ts) own every field, its limits and its meaning, so a field is documented there and nowhere else.
+Helpovi ships templates for workspaces, Bots and views. [ADR-027](../.agents/skills/helpovi/decisions/027-templates-as-files-adapted-by-the-main-bot.md) owns why they are files and how they reach a company; this page is how to write one. The schemas in [template-format.ts](../packages/api/src/schemas/template-format.ts) own every field, its limits and its meaning, so a field is documented there and nowhere else.
 
 ## What is in the folder
 
@@ -22,7 +22,7 @@ A folder's name is its `id`. The server reads the folder the context names (`tem
 | File                         | In            | What it is                                                                                                                                        |
 | ---------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `locales/en.json`, `tr.json` | all           | Every text a person reads, in both source languages; `pnpm i18n` adds the others. The manifest names one as `t:goals.revenue`.                    |
-| `instructions.md`            | role          | How the Bot works, after the opening Novogent writes ("You are Sophie, …"). English.                                                              |
+| `instructions.md`            | role          | How the Bot works, after the opening Helpovi writes ("You are Sophie, …"). English.                                                               |
 | `guide.md`                   | role, company | What the main Bot reads before it uses the template: when it fits, what to change, mistakes seen. English.                                        |
 | `bots/<id>.md`               | company       | One Bot's instructions, where the role's own are not enough. `bots/main.md` adds to the main Bot's.                                               |
 | `skills/<name>/SKILL.md`     | role, company | Know-how in Hermes's skill format, with any files beside it.                                                                                      |
@@ -56,6 +56,6 @@ Two kinds of text stay apart. What a person reads (titles, promises, what a Bot 
 
 ## Changing one
 
-Raise `version` when a role or a company changes in any way: an installation keeps the version it took, and a company template names each role with its version (`sales@1.0.0`). Set `needs` to the Novogent version whose format or command the template uses.
+Raise `version` when a role or a company changes in any way: an installation keeps the version it took, and a company template names each role with its version (`sales@1.0.0`). Set `needs` to the Helpovi version whose format or command the template uses.
 
-`pnpm --filter @novogent/api test` reads every template in both source languages, checks the starting and the full team as a plan, runs the records command over the settings and draws each view's sample against its schema. `pnpm dev:company <name> --template <id>` brings a company template into a development Hermes.
+`pnpm --filter @helpovi/api test` reads every template in both source languages, checks the starting and the full team as a plan, runs the records command over the settings and draws each view's sample against its schema. `pnpm dev:company <name> --template <id>` brings a company template into a development Hermes.

@@ -10,7 +10,7 @@ test("the phone's theme is the one tokens.css gives", () => {
   assert.equal(
     committed,
     nativeCss(),
-    "run `pnpm --filter @novogent/tokens native` and commit what it writes",
+    "run `pnpm --filter @helpovi/tokens native` and commit what it writes",
   );
 });
 

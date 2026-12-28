@@ -322,7 +322,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF a prezentace",
     intro:
-      "Novogent pak zobrazuje prezentace v aplikaci a ukládá reporty jako soubory Word a PDF a Boti si své dokumenty před předáním prohlédnou.",
+      "Helpovi pak zobrazuje prezentace v aplikaci a ukládá reporty jako soubory Word a PDF a Boti si své dokumenty před předáním prohlédnou.",
     open: "Nastavit",
     size: "Na server se stáhne asi {{size}} a je tam potřeba 3 GB volného místa. Nic to nestojí.",
     small: "Na server se stáhne několik malých programů. Nic to nestojí.",
@@ -346,10 +346,10 @@ export const files: Translated = {
       try: "Je tam, ale zkouška nevytvořila dokument.",
     },
     byBot:
-      "Prezentace a soubory PDF potřebují LibreOffice, bezplatný program, který Novogent neumí na tento server dostat sám. {{main}} se na to může podívat.",
+      "Prezentace a soubory PDF potřebují LibreOffice, bezplatný program, který Helpovi neumí na tento server dostat sám. {{main}} se na to může podívat.",
     ask: "Požádat Bota {{main}}",
     draft:
-      "Nainstaluj na tento server LibreOffice, aby Novogent mohl zobrazovat prezentace a ukládat soubory PDF. Jeho program se jmenuje soffice.",
+      "Nainstaluj na tento server LibreOffice, aby Helpovi mohl zobrazovat prezentace a ukládat soubory PDF. Jeho program se jmenuje soffice.",
   },
   archive: {
     counting: "Počítají se soubory…",
@@ -378,7 +378,7 @@ export const files: Translated = {
       outside: "Archiv {{name}} se pokouší zapisovat mimo svou složku, takže nebyl rozbalen.",
       locked: "Archiv {{name}} je zamčený heslem. Rozbalte ho na svém počítači a soubory nahrajte.",
       broken:
-        "Archiv {{name}} je poškozený, nebo to není zip, který Novogent umí přečíst. Nic se neuložilo.",
+        "Archiv {{name}} je poškozený, nebo to není zip, který Helpovi umí přečíst. Nic se neuložilo.",
       failed: "Archiv {{name}} se nepodařilo rozbalit. Nic se neuložilo.",
     },
   },
@@ -513,8 +513,8 @@ export const files: Translated = {
     backUnnamed: "Návrat k verzi z {{when}}",
     tooLarge: "na uchování příliš velká, proto je jen uvedená",
     onlyListed:
-      "Při velikosti {{size}} je tento soubor příliš velký na to, aby Novogent uchoval kopii.",
-    note: "Novogent uchovává posledních {{max}} verzí po dobu {{days}} dní, i po smazání samotného souboru, a jsou součástí záloh. Otevřít je můžou jen lidé z tohoto chatu.",
+      "Při velikosti {{size}} je tento soubor příliš velký na to, aby Helpovi uchoval kopii.",
+    note: "Helpovi uchovává posledních {{max}} verzí po dobu {{days}} dní, i po smazání samotného souboru, a jsou součástí záloh. Otevřít je můžou jen lidé z tohoto chatu.",
     others: "Předáno také",
     othersNote: "Soubory s téměř stejným názvem, které Bot uložil jinam.",
     use: "Použít tuto verzi",
@@ -524,11 +524,11 @@ export const files: Translated = {
     forget: "Smazat verze",
     forgotten: "Verze jsou smazané.",
     forgetFailed: "Verze se nepodařilo smazat.",
-    missing: "Novogent už neuchovává žádné verze tohoto souboru, nebo nemůžete otevřít jeho chat.",
+    missing: "Helpovi už neuchovává žádné verze tohoto souboru, nebo nemůžete otevřít jeho chat.",
     loadError: "Verze tohoto souboru se nepodařilo přečíst.",
     confirm: {
       title: "Smazat verze souboru {{name}}?",
-      text: "Všechny verze, které Novogent uchoval, se natrvalo smažou. Samotný soubor zůstane, kam ho Bot uložil. Dřívější zálohy verze pořád obsahují.",
+      text: "Všechny verze, které Helpovi uchoval, se natrvalo smažou. Samotný soubor zůstane, kam ho Bot uložil. Dřívější zálohy verze pořád obsahují.",
       cancel: "Ponechat",
       confirm: "Smazat verze",
     },
@@ -542,7 +542,7 @@ export const files: Translated = {
     },
     space: {
       title: "Místo pro verze souborů",
-      note: "Novogent uchovává verze souborů, které Boti předávají. Teď využito: {{used}}. Když je plno, nejdřív se odstraňují ty nejstarší.",
+      note: "Helpovi uchovává verze souborů, které Boti předávají. Teď využito: {{used}}. Když je plno, nejdřív se odstraňují ty nejstarší.",
       nothing: "nic",
       failed: "Místo se nepodařilo změnit.",
     },

@@ -1,14 +1,14 @@
-import type { CompanyPerson } from "@novogent/api/schemas/people";
-import { dateFormat } from "@novogent/core";
+import type { CompanyPerson } from "@helpovi/api/schemas/people";
+import { dateFormat } from "@helpovi/core";
 import {
   useAccessState,
   useAccessStatus,
   usePeople,
   usePersonLine,
   useWebhooksLeft,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { UserPlus } from "lucide-react";

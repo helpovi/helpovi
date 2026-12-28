@@ -1,5 +1,5 @@
 {
-  "name": "@novogent/ui-native",
+  "name": "@helpovi/ui-native",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -29,9 +29,9 @@
   },
   "dependencies": {
     "@expo-google-fonts/inter": "catalog:",
-    "@novogent/avatar": "workspace:*",
-    "@novogent/i18n": "workspace:*",
-    "@novogent/tokens": "workspace:*",
+    "@helpovi/avatar": "workspace:*",
+    "@helpovi/i18n": "workspace:*",
+    "@helpovi/tokens": "workspace:*",
     "lucide-react-native": "catalog:",
     "react-native-gesture-handler": "catalog:",
     "react-native-keyboard-controller": "catalog:",
@@ -43,7 +43,7 @@
     "uniwind": "catalog:"
   },
   "devDependencies": {
-    "@novogent/config": "workspace:*",
+    "@helpovi/config": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "react": "catalog:",

@@ -1,5 +1,5 @@
 import type { BetterAuthRateLimitStorage } from "@better-auth/core";
-import type { Database } from "@novogent/db";
+import type { Database } from "@helpovi/db";
 
 // Better Auth's built-in memory store is process-wide. The plain and secure hosts of one
 // workspace must share the same allowance, even when other workspaces use the same client IP.

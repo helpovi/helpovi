@@ -33,7 +33,7 @@ import type { DesktopSession } from "./session.ts";
 test.describe.configure({ timeout: 420_000 });
 
 const tag = randomBytes(3).toString("hex");
-const scratch = realpathSync(mkdtempSync(join(tmpdir(), "novogent-desktop-device-")));
+const scratch = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-desktop-device-")));
 const home = join(scratch, "home");
 const data = join(scratch, "data");
 let session: DesktopSession;

@@ -85,7 +85,7 @@ export const abilities: Translated = {
     installFailed: "Namestitev ni uspela. Poskusite znova.",
     blocked: "Hermes je v veščini našel nekaj nevarnega, zato je ni mogoče namestiti.",
     ownerOnly:
-      "Veščine lahko namesti samo oseba, ki je namestila Novogent, ker se z njimi dodajo datoteke, ki so jih napisali drugi.",
+      "Veščine lahko namesti samo oseba, ki je namestila Helpovi, ker se z njimi dodajo datoteke, ki so jih napisali drugi.",
     trust: {
       builtin: "Priloženo Hermesu",
       trusted: "Iz zaupanja vrednega vira",
@@ -109,7 +109,7 @@ export const abilities: Translated = {
     empty: "Ni še vtičnikov. Z vtičniki iz Hermesovega kataloga {{name}} dobi nova orodja.",
     open: "Poišči vtičnike",
     ownerOnly:
-      "Vtičnike lahko vklopi ali izklopi samo oseba, ki je namestila Novogent, ker na strežniku izvajajo svojo kodo.",
+      "Vtičnike lahko vklopi ali izklopi samo oseba, ki je namestila Helpovi, ker na strežniku izvajajo svojo kodo.",
     changeFailed: "Vtičnika {{plugin}} ni bilo mogoče spremeniti. Poskusite znova.",
     removed: "Po namestitvi umaknjen iz Hermesovega kataloga",
     fromGit: "Nameščen s svojega naslova, ne iz kataloga",
@@ -184,7 +184,7 @@ export const abilities: Translated = {
         "Namestitev ni uspela. Morda ga je Hermes po preverjanju zavrnil ali pa prenos ni uspel.",
       tooNew: "Potrebuje novejši Hermes, kot je na tem strežniku.",
       ownerOnly:
-        "Vtičnike lahko namesti samo oseba, ki je namestila Novogent, ker izvajajo kodo, ki so jo napisali drugi.",
+        "Vtičnike lahko namesti samo oseba, ki je namestila Helpovi, ker izvajajo kodo, ki so jo napisali drugi.",
       tier: {
         official: "Delo ekipe Hermes",
         verified: "Preverjen v Hermesu",
@@ -245,7 +245,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Vsi Boti uporabljajo isto besedilo, zato ga lahko spremeni samo lastnik delovnega prostora. Za svoje Bote jo lahko še vedno vklopite ali izklopite.",
     ownerOnly:
-      "Za več Botov jo lahko vklopi samo oseba, ki je namestila Novogent, ker so jo napisali drugi.",
+      "Za več Botov jo lahko vklopi samo oseba, ki je namestila Helpovi, ker so jo napisali drugi.",
   },
   skill: {
     content: "Kaj piše v njej",
@@ -284,7 +284,7 @@ export const abilities: Translated = {
     setUp: "Nastavi",
     setUpInModels: "Nastavi v Modelih",
     ownerOnly:
-      "To lahko vklopi samo oseba, ki je namestila Novogent, ker se na strežnik namesti program.",
+      "To lahko vklopi samo oseba, ki je namestila Helpovi, ker se na strežnik namesti program.",
     settingUp: "{{name}} pripravlja orodje »{{tool}}«. To lahko traja nekaj minut.",
     changeFailed: "Orodja »{{tool}}« ni bilo mogoče spremeniti. Poskusite znova.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -304,8 +304,8 @@ export const abilities: Translated = {
     loadFailed: "Storitev trenutno ni mogoče naložiti.",
     none: "Za to orodje ni storitev na izbiro.",
     onlyElsewhere:
-      "Vse storitve za to zahtevajo prijavo, ki je Novogent tu ne more opraviti: {{services}}.",
-    elsewhere: "Na voljo tudi s prijavo, ki je Novogent tu ne more opraviti: {{services}}.",
+      "Vse storitve za to zahtevajo prijavo, ki je Helpovi tu ne more opraviti: {{services}}.",
+    elsewhere: "Na voljo tudi s prijavo, ki je Helpovi tu ne more opraviti: {{services}}.",
     state: {
       ready: "Pripravljeno za uporabo.",
       values: "Potrebuje ključe.",
@@ -320,7 +320,7 @@ export const abilities: Translated = {
     save: "Shrani",
     saving: "Shranjevanje…",
     ownerOnly:
-      "Storitev lahko poveže samo oseba, ki je namestila Novogent, ker lahko uporaba njenih ključev kaj stane.",
+      "Storitev lahko poveže samo oseba, ki je namestila Helpovi, ker lahko uporaba njenih ključev kaj stane.",
     refused: "Hermes ene od vrednosti ni sprejel. Preverite jo in poskusite znova.",
     failed: "Nastavitev ni uspela. Poskusite znova.",
     stillNeeds: "{{service}} še potrebuje ključe.",

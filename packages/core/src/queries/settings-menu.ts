@@ -3,8 +3,8 @@ import {
   menuLayoutSchema,
   type MenuLayout,
   type MenuState,
-} from "@novogent/api/schemas/menu";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/menu";
+import { useTranslation } from "@helpovi/i18n";
 import { useRef, useState } from "react";
 
 import {

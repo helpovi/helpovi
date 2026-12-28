@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Connessioni",
   intro: "Le connessioni che {{name}} può usare per te. Accedi a ognuna una volta sola.",
   insecure:
-    "Quasi tutte le connessioni permettono l’accesso solo tramite https o su questo computer. Per collegarle apri Novogent in https.",
+    "Quasi tutte le connessioni permettono l’accesso solo tramite https o su questo computer. Per collegarle apri Helpovi in https.",
   search: "Cerca connessioni",
   noMatch: "Nessun risultato per “{{query}}”.",
   onBot: "Collegate a {{name}}",
@@ -39,7 +39,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "Apertura di {{service}}…",
-    signInNote: "Accedi dalla pagina di {{service}}. Novogent non vede mai la tua password.",
+    signInNote: "Accedi dalla pagina di {{service}}. Helpovi non vede mai la tua password.",
     openNote: "{{service}} funziona appena lo aggiungi, senza bisogno di accedere.",
     signingIn: "Accedi dalla pagina di {{service}}, poi torna qui.",
     openAgain: "Riapri pagina di accesso",
@@ -73,7 +73,7 @@ export const connections: Translated = {
     partner:
       "{{app}} si collega tramite Nous Research, chi ha creato Hermes. Ciò che un Bot vi legge o modifica passa dai loro server. Il collegamento è gratuito.",
     asked:
-      "Finché un account è collegato, Novogent chiede a Nous Research circa una volta l’ora, e poco prima di una routine che lo usa, se l’accesso è ancora valido. Non legge né email, né calendario, né messaggi.",
+      "Finché un account è collegato, Helpovi chiede a Nous Research circa una volta l’ora, e poco prima di una routine che lo usa, se l’accesso è ancora valido. Non legge né email, né calendario, né messaggi.",
     signInWith: "Accedi con {{service}}",
     asking: "Richiesta della pagina di accesso…",
     waiting:
@@ -173,8 +173,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Questo servizio non permette ancora a Hermes di accedere.",
     insecure:
-      "Questo servizio permette l’accesso solo da un indirizzo sicuro. Per collegarlo apri Novogent in https.",
-    returnRefused: "Questo servizio non ha accettato l’indirizzo di Novogent.",
+      "Questo servizio permette l’accesso solo da un indirizzo sicuro. Per collegarlo apri Helpovi in https.",
+    returnRefused: "Questo servizio non ha accettato l’indirizzo di Helpovi.",
     expired: "L’accesso ha richiesto troppo tempo. Riprova.",
     rejected: "L’accesso è stato annullato sulla pagina del servizio.",
     failed: "Connessione non riuscita. Riprova tra poco.",
@@ -208,15 +208,15 @@ export const connections: Translated = {
   return: {
     title: "Accesso",
     finishing: "Completamento dell’accesso…",
-    received: "Accesso a {{service}} completato. Puoi chiudere questa scheda e tornare a Novogent.",
-    expired: "Questo accesso è scaduto. Torna a Novogent e collega di nuovo {{service}}.",
+    received: "Accesso a {{service}} completato. Puoi chiudere questa scheda e tornare a Helpovi.",
+    expired: "Questo accesso è scaduto. Torna a Helpovi e collega di nuovo {{service}}.",
     used: "Questo accesso è già stato completato. Puoi chiudere la scheda.",
     refused:
       "Questo accesso è stato avviato da un’altra persona. Collega {{service}} dal tuo account.",
-    signedOut: "Accedi a Novogent in questo browser, poi collega di nuovo {{service}}.",
-    failed: "Impossibile completare l’accesso. Torna a Novogent e riprova.",
+    signedOut: "Accedi a Helpovi in questo browser, poi collega di nuovo {{service}}.",
+    failed: "Impossibile completare l’accesso. Torna a Helpovi e riprova.",
     denied: "L’accesso è stato annullato sulla pagina di {{service}}.",
-    goBack: "Torna a Novogent",
+    goBack: "Torna a Helpovi",
   },
   card: {
     title_one: "{{name}} vuole aggiungere una connessione",

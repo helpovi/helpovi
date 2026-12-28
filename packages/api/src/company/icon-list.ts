@@ -1,5 +1,5 @@
-import { iconCategories, iconWords } from "@novogent/i18n/icon-categories";
-import { fallbackLanguage, isSourceLanguage, type Language } from "@novogent/i18n/languages";
+import { iconCategories, iconWords } from "@helpovi/i18n/icon-categories";
+import { fallbackLanguage, isSourceLanguage, type Language } from "@helpovi/i18n/languages";
 
 import type { IconList } from "../schemas/icons";
 import { iconBody } from "./page-styles";

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { ActiveSession } from "@novogent/hermes";
+import type { ActiveSession } from "@helpovi/hermes";
 
 import { lastOf, readAtRest, workOf } from "./roster";
 

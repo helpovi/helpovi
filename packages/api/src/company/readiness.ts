@@ -1,8 +1,8 @@
-import { openOwner } from "@novogent/auth/people";
-import { user } from "@novogent/db/schema/auth";
-import { setup, type HermesHub } from "@novogent/hermes";
-import { readAccess } from "@novogent/installer/access";
-import { canBackUp, readBackupSettings, restoreWay } from "@novogent/installer/backup";
+import { openOwner } from "@helpovi/auth/people";
+import { user } from "@helpovi/db/schema/auth";
+import { setup, type HermesHub } from "@helpovi/hermes";
+import { readAccess } from "@helpovi/installer/access";
+import { canBackUp, readBackupSettings, restoreWay } from "@helpovi/installer/backup";
 import { call } from "@orpc/server";
 
 import { freshBots } from "../bot-record";
@@ -157,7 +157,7 @@ async function toolFix(
   if (best.input === "browser")
     return {
       fix: fix(null, "browser", bot.id, family.name),
-      words: `${at} needs a sign-in outside Novogent (${service})`,
+      words: `${at} needs a sign-in outside Helpovi (${service})`,
     };
   return {
     fix: fix("abilities.setUpTool", best.input, bot.id, family.name),
@@ -245,13 +245,13 @@ async function memory(reads: Reads): Promise<Shape> {
     return {
       state: "missing",
       reason: "memoryDocker",
-      detail: `Company memory is off. This computer could run its memory service in Docker, but Docker is not installed, not running or not open to Novogent here. A Bot whose commands run on this computer installs or starts it, as references/memory.md says, and then runs memory.setUpHere. Or ${CONNECT}.`,
+      detail: `Company memory is off. This computer could run its memory service in Docker, but Docker is not installed, not running or not open to Helpovi here. A Bot whose commands run on this computer installs or starts it, as references/memory.md says, and then runs memory.setUpHere. Or ${CONNECT}.`,
       fixes: [fix("memory.setUpHere", "none"), fix("memory.connect", "key")],
     };
   return {
     state: "missing",
     reason: "memoryOutside",
-    detail: `Company memory is off. Novogent runs its memory service itself only on an installed server on Linux or macOS, which this is not: ${CONNECT}.`,
+    detail: `Company memory is off. Helpovi runs its memory service itself only on an installed server on Linux or macOS, which this is not: ${CONNECT}.`,
     fixes: [fix("memory.connect", "key")],
   };
 }
@@ -264,7 +264,7 @@ async function remoteAccess(reads: Reads): Promise<Shape> {
       state: "unsupported",
       reason: "remoteNotInstalled",
       detail:
-        "This server runs without Novogent's installer (a container or development), so how people reach it is set where it runs.",
+        "This server runs without Helpovi's installer (a container or development), so how people reach it is set where it runs.",
     };
   const change =
     "An owner opens Settings, Remote access (/settings/remote-access) on their own device and sets up a way from anywhere: a Cloudflare tunnel (a sign-in in a browser), Tailscale or the company's own domain. No Bot does it for them";
@@ -272,20 +272,20 @@ async function remoteAccess(reads: Reads): Promise<Shape> {
     return {
       state: "missing",
       reason: "remoteLocal",
-      detail: `Only this computer reaches Novogent; people's phones and other computers cannot. ${change}.`,
+      detail: `Only this computer reaches Helpovi; people's phones and other computers cannot. ${change}.`,
       fixes: [fix(null, "decision")],
     };
   if (found.access.kind === "lan")
     return {
       state: "attention",
       reason: "remoteLan",
-      detail: `People reach Novogent at ${found.url} on this network only, not away from it. ${change}.`,
+      detail: `People reach Helpovi at ${found.url} on this network only, not away from it. ${change}.`,
       fixes: [fix(null, "decision")],
     };
   return {
     state: "ready",
     reason: "remoteReady",
-    detail: `People reach Novogent at ${found.url}.`,
+    detail: `People reach Helpovi at ${found.url}.`,
   };
 }
 
@@ -335,7 +335,7 @@ async function backups(reads: Reads): Promise<Shape> {
       state: "attention",
       reason: "backupsSameVolume",
       detail:
-        "Backups run, but Novogent runs in a container and keeps them in the same volume as the company, so losing that volume loses them too. Copy them to S3-compatible storage with backups.setS3 (its secret key asked for with request_secret); until then the owner downloads one in Settings, Backups after each change that matters.",
+        "Backups run, but Helpovi runs in a container and keeps them in the same volume as the company, so losing that volume loses them too. Copy them to S3-compatible storage with backups.setS3 (its secret key asked for with request_secret); until then the owner downloads one in Settings, Backups after each change that matters.",
       fixes: [fix("backups.setS3", "key"), fix("backups.setFolder", "decision")],
     };
   if (!settings.folder && !settings.s3)
@@ -377,7 +377,7 @@ async function phone(reads: Reads): Promise<Shape> {
     state: "missing",
     reason: "phoneMissing",
     detail:
-      "No owner gets notifications, so questions and decisions wait unseen. The owner opens Novogent on their phone and turns notifications on in Settings, Notifications; the phone signs itself up (notifications.register).",
+      "No owner gets notifications, so questions and decisions wait unseen. The owner opens Helpovi on their phone and turns notifications on in Settings, Notifications; the phone signs itself up (notifications.register).",
     fixes: [fix("notifications.register", "phone")],
   };
 }
@@ -408,21 +408,21 @@ async function hermes(reads: Reads): Promise<Shape> {
     return {
       state: "attention",
       reason: "hermesOutlived",
-      detail: `${version} is installed, but the process that runs the Bots is still the older one, seen since ${new Date(outlived).toISOString()}, so tasks and routines may fail. Novogent restarts it by itself once no Bot works; messaging.restartGateway does it now and interrupts them.`,
+      detail: `${version} is installed, but the process that runs the Bots is still the older one, seen since ${new Date(outlived).toISOString()}, so tasks and routines may fail. Helpovi restarts it by itself once no Bot works; messaging.restartGateway does it now and interrupts them.`,
       fixes: [fix("messaging.restartGateway", "decision")],
     };
   if (info.untested?.affected.length)
     return {
       state: "attention",
       reason: "hermesAffects",
-      detail: `${version} is newer than any this Novogent was tested with and no longer serves what these parts call: ${info.untested.affected.map(({ part, calls }) => `${part} (${calls.join(", ")})`).join("; ")}. A Novogent update that supports it fixes them; Novogent cannot take Hermes back.`,
+      detail: `${version} is newer than any this Helpovi was tested with and no longer serves what these parts call: ${info.untested.affected.map(({ part, calls }) => `${part} (${calls.join(", ")})`).join("; ")}. A Helpovi update that supports it fixes them; Helpovi cannot take Hermes back.`,
       fixes: [fix(null, "decision")],
     };
   if (info.available && !info.tested)
     return {
       state: "ready",
       reason: "hermesUntested",
-      detail: `${version} works with this Novogent. ${info.target ? `Hermes ${info.target}` : "A newer Hermes"} is out, and this Novogent was not tested with it: do not propose it; a Novogent update brings the support. An owner who asks for it anyway hears that first (settings.updateHermes with untested).`,
+      detail: `${version} works with this Helpovi. ${info.target ? `Hermes ${info.target}` : "A newer Hermes"} is out, and this Helpovi was not tested with it: do not propose it; a Helpovi update brings the support. An owner who asks for it anyway hears that first (settings.updateHermes with untested).`,
     };
   if (!info.available)
     return { state: "ready", reason: "hermesCurrent", detail: `${version} is the newest.` };
@@ -431,13 +431,13 @@ async function hermes(reads: Reads): Promise<Shape> {
     return {
       state: "attention",
       reason: "hermesUpdate",
-      detail: `A newer Hermes is out${behind}. settings.updateHermes updates it; Bots' work waits or stops and Novogent restarts, so the owner picks the moment.`,
+      detail: `A newer Hermes is out${behind}. settings.updateHermes updates it; Bots' work waits or stops and Helpovi restarts, so the owner picks the moment.`,
       fixes: [fix("settings.updateHermes", "decision")],
     };
   return {
     state: "attention",
     reason: "hermesUpdateElsewhere",
-    detail: `A newer Hermes is out${behind}; what runs Hermes updates it, not Novogent.${info.hermesSays ? ` Hermes says: ${info.hermesSays}` : ""}`,
+    detail: `A newer Hermes is out${behind}; what runs Hermes updates it, not Helpovi.${info.hermesSays ? ` Hermes says: ${info.hermesSays}` : ""}`,
     fixes: [fix(null, "decision")],
   };
 }

@@ -2,18 +2,18 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Tööruumi kolimine",
-  intro: "Vii seaded ja Botid teise Novogenti või too need sealt siia.",
+  intro: "Vii seaded ja Botid teise Helpovi või too need sealt siia.",
   settings: {
     title: "Tööruumi seaded",
     explain:
-      "Ühes failis on tegevuspõhimõtted, eesmärgid ja projektid, iga Boti juht ja vastutusala ning eelarved. Teises Novogentis lisanduvad need omaniku muudatustena: igaüks on muudatuste logis ja seda saab tagasi võtta. Inimesed, ametinimetused ja ajalugu jäävad siia.",
+      "Ühes failis on tegevuspõhimõtted, eesmärgid ja projektid, iga Boti juht ja vastutusala ning eelarved. Teises Helpovis lisanduvad need omaniku muudatustena: igaüks on muudatuste logis ja seda saab tagasi võtta. Inimesed, ametinimetused ja ajalugu jäävad siia.",
     export: "Ekspordi seaded",
     exporting: "Eksportimine…",
     exportFailed: "Seadeid ei õnnestunud eksportida. Proovi uuesti.",
     import: "Impordi seaded",
     importing: "Importimine…",
     ownerOnly: "Ainult omanik viib seaded ja Botid sellest tööruumist välja või toob need sisse.",
-    notSettings: "See pole Novogenti seadete fail.",
+    notSettings: "See pole Helpovi seadete fail.",
     tooLong: "Selle faili tegevuspõhimõtted on Bottide juhiste jaoks liiga pikad.",
     unreachable:
       "Botte ei saa praegu lugeda, nii et midagi ei imporditud. Proovi hetke pärast uuesti.",

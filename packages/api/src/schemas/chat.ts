@@ -508,7 +508,7 @@ export const chatEventSchema = z.discriminatedUnion("type", [
 ]);
 export type ChatEvent = z.infer<typeof chatEventSchema>;
 
-/** Events the company's server adds beside a chat's stream; no other computer's Novogent sends them. */
+/** Events the company's server adds beside a chat's stream; no other computer's Helpovi sends them. */
 export const BESIDE_EVENTS: ReadonlySet<ChatEvent["type"]> = new Set([
   "suggestion",
   "lookout",
@@ -743,7 +743,7 @@ export const uploadSchema = z.discriminatedUnion("kind", [
 ]);
 export type Upload = z.infer<typeof uploadSchema>;
 
-/** A slash command the chat offers, from Novogent or from the Bot's Hermes. */
+/** A slash command the chat offers, from Helpovi or from the Bot's Hermes. */
 export const commandSchema = z.object({
   /** Without the slash. */
   name: z.string(),

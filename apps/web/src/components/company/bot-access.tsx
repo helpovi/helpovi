@@ -1,6 +1,6 @@
-import type { AccessState } from "@novogent/api/schemas/bot-access";
-import { BOT_RIGHTS, CHAT_REACH, type BotRights } from "@novogent/api/schemas/company";
-import type { OrgMember } from "@novogent/api/schemas/organization";
+import type { AccessState } from "@helpovi/api/schemas/bot-access";
+import { BOT_RIGHTS, CHAT_REACH, type BotRights } from "@helpovi/api/schemas/company";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
 import {
   accessOthers,
   useAccessLine,
@@ -10,12 +10,12 @@ import {
   useReachAccess,
   useReaderAccess,
   useRightsLine,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { SearchField } from "@novogent/ui/components/search-field";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Switch } from "@novogent/ui/components/switch";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { SearchField } from "@helpovi/ui/components/search-field";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Switch } from "@helpovi/ui/components/switch";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ChevronDown } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 
@@ -26,7 +26,7 @@ import { Section } from "@/components/page";
 import { ButtonRow, ListGroup, Row } from "@/components/settings/list";
 import { ListSkeleton, LoadError, Notice } from "@/components/states";
 
-export { NO_ACCESS, useAccessState } from "@novogent/core/queries";
+export { NO_ACCESS, useAccessState } from "@helpovi/core/queries";
 
 /** What a person may do with a Bot, folded to a line in words, each right with its switch. */
 export function RightsCard({

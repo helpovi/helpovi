@@ -82,9 +82,9 @@ export const apps: Catalog["apps"] = {
     preview: "Çektiğin fotoğraf",
     limit: "Bir kayıt en fazla 10 dakika sürer.",
     refused:
-      "Bu cihaz Novogent’e izin vermiyor. Tarayıcının veya cihazın ayarlarından izin ver, sonra yeniden dene.",
-    missing: "Bu cihazda Novogent’in kullanabileceği bir aygıt yok.",
-    insecure: "Yalnızca Novogent https adresinden açıkken çalışır.",
+      "Bu cihaz Helpovi’ye izin vermiyor. Tarayıcının veya cihazın ayarlarından izin ver, sonra yeniden dene.",
+    missing: "Bu cihazda Helpovi’nin kullanabileceği bir aygıt yok.",
+    insecure: "Yalnızca Helpovi https adresinden açıkken çalışır.",
     failed: "Başlatılamadı. Başka bir uygulama kullanıyor olabilir.",
     retry: "Yeniden dene",
   },

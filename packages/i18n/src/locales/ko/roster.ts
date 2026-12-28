@@ -150,7 +150,7 @@ export const roster: Translated = {
     unreachableTitle: "Hermes에 연결할 수 없어요",
     unreachableText: "실행 중인지 확인하고 다시 시도해 주세요.",
     offlineTitle: "오프라인 상태예요",
-    offlineText: "인터넷에 다시 연결되면 Novogent도 돌아와요.",
+    offlineText: "인터넷에 다시 연결되면 Helpovi도 돌아와요.",
     noneTitle: "아직 쓸 수 있는 봇이 없어요",
     noneText: "소유자에게 봇 접근 권한을 요청하세요. 받으면 바로 여기에 나타나요.",
     noneAction: "소유자 확인하기",

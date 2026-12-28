@@ -1,9 +1,9 @@
-import type { DecisionView } from "@novogent/api/schemas/company";
-import type { TakeoverState } from "@novogent/core";
-import { useTakeover } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import type { TakeoverState } from "@helpovi/core";
+import { useTakeover } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useNavigate } from "@tanstack/react-router";
 import { Monitor } from "lucide-react";
 

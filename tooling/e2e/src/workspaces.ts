@@ -4,7 +4,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 
-import { developmentPaths, isSmokeWorkspace } from "@novogent/scripts/src/dev-hermes.mjs";
+import { developmentPaths, isSmokeWorkspace } from "@helpovi/scripts/src/dev-hermes.mjs";
 
 import { cacheDir, repository } from "./paths.ts";
 
@@ -21,8 +21,8 @@ const UNKNOWN_S = 90;
 const numberOf = (workspace: string) => Number(workspace.slice("smoke-".length));
 
 /** Hermes's webhook listener has one fixed port per home, so two workspaces cannot share it. */
-export const hookPort = (variant: string): { NOVOGENT_HOOK_PORT?: string } =>
-  isSmokeWorkspace(variant) ? { NOVOGENT_HOOK_PORT: String(5760 + numberOf(variant)) } : {};
+export const hookPort = (variant: string): { HELPOVI_HOOK_PORT?: string } =>
+  isSmokeWorkspace(variant) ? { HELPOVI_HOOK_PORT: String(5760 + numberOf(variant)) } : {};
 
 /** Makes the workspace's Hermes home, or brings it up to date when the setup script has changed. */
 export async function prepareWorkspace(workspace: string): Promise<void> {

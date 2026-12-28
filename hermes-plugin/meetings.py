@@ -5,7 +5,7 @@ call and has no way to write in the chat, so this module runs that plugin's own 
 door of the call: it reads no caption until the notice is seen in the call's chat, and leaves when the
 notice cannot be sent. Where the installed plugin no longer has the parts this needs, no call is joined.
 
-The Novogent server starts `hermes -p <profile> novogent-meeting run <id>` as a process of its own and
+The Helpovi server starts `hermes -p <profile> helpovi-meeting run <id>` as a process of its own and
 reads what it leaves in the call's folder through `dashboard/meeting_routes.py`. For the same reason the
 plugin's own tools, which would join without a notice, are refused to Bots.
 """
@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 PLUGIN = "google-meet"
-COMMAND = "novogent-meeting"
+COMMAND = "helpovi-meeting"
 MEETING_ID = re.compile(r"[A-Za-z0-9_-]{8,64}")
 LINK = re.compile(r"https://meet\.google\.com/[a-z]{3}-[a-z]{4}-[a-z]{3}")
 
@@ -49,7 +49,7 @@ RUN, NOTICE, WORDS = "run.json", "notice.json", "words.jsonl"
 def root() -> Path:
     from hermes_constants import get_hermes_home
 
-    return Path(get_hermes_home()) / "novogent" / "meetings"
+    return Path(get_hermes_home()) / "helpovi" / "meetings"
 
 
 def folder_of(meeting: str) -> Path:

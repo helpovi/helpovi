@@ -1,5 +1,5 @@
-import type { SaveFormat, SlidesView } from "@novogent/api/schemas/documents";
-import { useTranslation } from "@novogent/i18n";
+import type { SaveFormat, SlidesView } from "@helpovi/api/schemas/documents";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 

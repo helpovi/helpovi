@@ -11,7 +11,7 @@ interface Said {
   at: number;
 }
 
-const key = (botId: string) => `novogent:spoken:${botId}`;
+const key = (botId: string) => `helpovi:spoken:${botId}`;
 /** Enough for weeks of calls; older marks fall off. */
 const KEPT = 200;
 /** A spoken message lands in the history within this of when it was said. */

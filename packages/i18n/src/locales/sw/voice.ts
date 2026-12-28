@@ -54,11 +54,11 @@ export const voice: Translated = {
   listenTo: "Msikilize {{name}}",
   problems: {
     micDenied:
-      "Novogent haiwezi kutumia maikrofoni. Iruhusu kwa tovuti hii kwenye mipangilio ya kivinjari, kisha ujaribu tena.",
+      "Helpovi haiwezi kutumia maikrofoni. Iruhusu kwa tovuti hii kwenye mipangilio ya kivinjari, kisha ujaribu tena.",
     micMissing: "Hakuna maikrofoni iliyopatikana. Chomeka moja, kisha ujaribu tena.",
     micBusy: "Programu nyingine inatumia maikrofoni. Ifunge, kisha ujaribu tena.",
     micInsecure:
-      "Vivinjari huruhusu maikrofoni kwenye kurasa salama tu. Fungua Novogent kwa https, kisha ujaribu tena.",
+      "Vivinjari huruhusu maikrofoni kwenye kurasa salama tu. Fungua Helpovi kwa https, kisha ujaribu tena.",
     micFailed: "Imeshindwa kuwasha maikrofoni. Jaribu tena.",
     notSetUp: "Kuandika kwa sauti bado hakujaandaliwa. Bado unaweza kuandika kwa kibodi.",
     nothingHeard: "Hakuna kilichosikika. Jaribu tena ukiwa karibu zaidi na maikrofoni.",
@@ -136,9 +136,9 @@ export const voice: Translated = {
     useKeyAll: "Tumia kwa kila Bot",
     checking: "Inaangalia…",
     keyPrivacy:
-      "Hermes huhifadhi ufunguo huu kwa ajili ya {{name}} tu. Novogent haitauonyesha tena.",
+      "Hermes huhifadhi ufunguo huu kwa ajili ya {{name}} tu. Helpovi haitauonyesha tena.",
     keyPrivacyAll:
-      "Hermes huhifadhi ufunguo huu kwa kila Bot kwenye kila kompyuta. Novogent haitauonyesha tena.",
+      "Hermes huhifadhi ufunguo huu kwa kila Bot kwenye kila kompyuta. Helpovi haitauonyesha tena.",
     keyRejected: "Ufunguo huo haukufanya kazi. Uangalie, kisha uubandike tena.",
     keyNeeded: "Bandika kwanza ufunguo wa sauti hii.",
     failed: "Imeshindwa kubadilisha sauti. Jaribu tena.",
@@ -147,7 +147,7 @@ export const voice: Translated = {
     saved: "Sauti ya {{name}} imehifadhiwa · {{voice}}",
     savedAll: "Sauti ya kila Bot imehifadhiwa · {{voice}}",
     hello: "Hujambo, mimi ni {{name}}. Hivi ndivyo ninavyosikika.",
-    member: "Mtu aliyesakinisha Novogent ndiye anayechagua sauti.",
+    member: "Mtu aliyesakinisha Helpovi ndiye anayechagua sauti.",
     loadError:
       "Imeshindwa kusoma mipangilio ya sauti. Hakikisha Hermes inafanya kazi, kisha ujaribu tena.",
   },

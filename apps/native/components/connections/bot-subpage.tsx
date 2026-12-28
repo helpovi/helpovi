@@ -1,15 +1,15 @@
-import { useBotOf } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Page } from "@novogent/ui-native/components/page";
-import { EmptyState } from "@novogent/ui-native/components/states";
+import { useBotOf } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Page } from "@helpovi/ui-native/components/page";
+import { EmptyState } from "@helpovi/ui-native/components/states";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";
 import { back, type Path } from "@/lib/go";
 
-export { useBotOf } from "@novogent/core/queries";
+export { useBotOf } from "@helpovi/core/queries";
 
 /**
  * A page of one Bot, with Back to the Bot's page unless `home` names another, or the Bot's offline

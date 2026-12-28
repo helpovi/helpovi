@@ -6,7 +6,7 @@ import type { Session } from "electron";
 import { PICTURE_SCHEME } from "../shared/channels.ts";
 
 /*
- * Pictures from this computer for the page of this computer's Novogent. A Bot's step can name a
+ * Pictures from this computer for the page of this computer's Helpovi. A Bot's step can name a
  * picture outside the folders the server's picture door reads (a browser tool's own temporary
  * folder, say); the server keeps refusing it, since its door is open to every signed-in device,
  * but the app on the computer the file is on shows it. The scheme is registered without fetch and

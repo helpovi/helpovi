@@ -1,20 +1,20 @@
-import { neverToSchema, neverWhatSchema, type NeverRule } from "@novogent/api/schemas/never-rules";
+import { neverToSchema, neverWhatSchema, type NeverRule } from "@helpovi/api/schemas/never-rules";
 import {
   type NeverDraft,
   useNeverExample,
   useNeverForm,
   useNeverRules,
   useNeverWords,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { type Option, Select } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { type Option, Select } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Ban, Check, Plus, TriangleAlert, X } from "lucide-react-native";
 import { type ReactNode, useMemo, useState } from "react";
 import { View } from "react-native";

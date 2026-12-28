@@ -21,7 +21,7 @@ export const data: Translated = {
     place: "存放位置",
     file: "“文件”中的 {{file}}",
     app: "应用 {{app}} 的记录",
-    outside: "Novogent 之外",
+    outside: "Helpovi 之外",
     source: "来源",
     freshAt: "最后确认准确",
     keeper: "负责的 Bot",

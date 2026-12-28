@@ -1,10 +1,5 @@
-import type {
-  AppAskState,
-  AppAudienceState,
-  AppSummary,
-  OpenApp,
-} from "@novogent/api/schemas/apps";
-import { useTranslation } from "@novogent/i18n";
+import type { AppAskState, AppAudienceState, AppSummary, OpenApp } from "@helpovi/api/schemas/apps";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";

@@ -1,11 +1,11 @@
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ChevronsUpDown } from "lucide-react";
 
 import { CompanyLogoMark, useCompanyLook } from "@/components/company/appearance";
-import { useHeadcount } from "@novogent/core/queries";
+import { useHeadcount } from "@helpovi/core/queries";
 import { deferPopup } from "@/components/deferred-popup";
-import { NovogentMark } from "@/components/novogent-mark";
+import { HelpoviMark } from "@/components/helpovi-mark";
 import { useDesktopCompanies } from "@/lib/desktop";
 
 import { RailCount } from "./chats-badge";
@@ -36,7 +36,7 @@ export function CompanyHead({ drawer }: { drawer: boolean }) {
     <CompanyLogoMark
       look={mark}
       className={cn(tile, "text-subhead font-semibold")}
-      empty={current ? undefined : <NovogentMark className="size-5" />}
+      empty={current ? undefined : <HelpoviMark className="size-5" />}
     />
   ) : (
     <span aria-hidden className={cn("block bg-fill-3", tile)} />

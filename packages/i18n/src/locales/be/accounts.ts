@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Зараз не ўдаецца загрузіць мадэлі. Праверце, ці працуе Hermes, і паспрабуйце яшчэ раз.",
-  readOnly: "Змяняць мадэлі і сэрвісы можа толькі чалавек, які ўсталяваў Novogent.",
+  readOnly: "Змяняць мадэлі і сэрвісы можа толькі чалавек, які ўсталяваў Helpovi.",
   defaultTitle: "Стандартная мадэль",
   defaultNone: "Пакуль няма",
   defaultFooter:
@@ -154,7 +154,7 @@ export const accounts: Translated = {
     credentialsTitle: "Ключы і ўліковыя запісы",
     credentialsFooter:
       "Hermes выкарыстоўвае іх для сэрвісу {{name}}. Калі адзін вычэрпвае ліміт, Hermes сам пераходзіць да наступнага.",
-    credentialsNone: "Наладжана па-за Novogent, таму і кіраваць трэба там.",
+    credentialsNone: "Наладжана па-за Helpovi, таму і кіраваць трэба там.",
     account: "Уліковы запіс",
     credentialState: {
       ok: "Гатова да працы",
@@ -218,7 +218,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Боты на гэтым камп’ютары не змогуць карыстацца яго мадэлямі, пакуль вы не падключыце яго зноў.",
   disconnectBodyCurrent:
-    "Зараз на ім працуе {{bot}}. Novogent выбера для Бота іншы сэрвіс з тых, што вы падключылі.",
+    "Зараз на ім працуе {{bot}}. Helpovi выбера для Бота іншы сэрвіс з тых, што вы падключылі.",
   disconnectFailed: "Не ўдалося адключыць сэрвіс {{name}}. Паспрабуйце яшчэ раз.",
   disconnected: "Адключана: {{name}}",
   pictures: "Дазваляць Ботам ствараць выявы",
@@ -288,7 +288,7 @@ export const accounts: Translated = {
     hide: "Схаваць ключ",
     getAt: "Атрымаць ключ на {{host}}",
     privacy:
-      "Ключ трапіць у Hermes на камп’ютары, які вы наладжваеце. Novogent больш ніколі яго не пакажа.",
+      "Ключ трапіць у Hermes на камп’ютары, які вы наладжваеце. Helpovi больш ніколі яго не пакажа.",
     connect: "Падключыць",
     checking: "Праверка ключа…",
     rejected: "Ключ не падышоў. Праверце яго і паспрабуйце яшчэ раз.",

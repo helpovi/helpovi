@@ -85,9 +85,9 @@ export const apps: Translated = {
     preview: "Picha uliyopiga",
     limit: "Unaweza kurekodi kwa dakika 10 tu kila mara.",
     refused:
-      "Kifaa hiki hakijaipa Novogent ruhusa. Iruhusu kwenye mipangilio ya kivinjari au ya kifaa, kisha ujaribu tena.",
-    missing: "Hakuna kamera wala maikrofoni ambayo Novogent inaweza kutumia kwenye kifaa hiki.",
-    insecure: "Hufanya kazi Novogent ikifunguliwa kwa anwani ya https tu.",
+      "Kifaa hiki hakijaipa Helpovi ruhusa. Iruhusu kwenye mipangilio ya kivinjari au ya kifaa, kisha ujaribu tena.",
+    missing: "Hakuna kamera wala maikrofoni ambayo Helpovi inaweza kutumia kwenye kifaa hiki.",
+    insecure: "Hufanya kazi Helpovi ikifunguliwa kwa anwani ya https tu.",
     failed: "Imeshindwa kuanza. Huenda programu nyingine inaitumia.",
     retry: "Jaribu tena",
   },

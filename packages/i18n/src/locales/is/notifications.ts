@@ -149,24 +149,24 @@ export const notifications: Translated = {
     title: "Tilkynningar",
     toggle: "Tilkynningar",
     about:
-      "Novogent lætur þig vita þegar Botti lýkur verki, þarf á þér að halda eða er með fréttir úr rútínu, líka þegar forritið er lokað.",
+      "Helpovi lætur þig vita þegar Botti lýkur verki, þarf á þér að halda eða er með fréttir úr rútínu, líka þegar forritið er lokað.",
     android:
       "Til að fá þær um leið og eitthvað gerist skaltu leyfa vafranum ótakmarkaða rafhlöðunotkun í stillingum Android.",
     blocked:
-      "Lokað er fyrir tilkynningar frá Novogent. Leyfðu þær í vafranum í stillingum þessa vefsvæðis og kveiktu svo á þeim hér.",
+      "Lokað er fyrir tilkynningar frá Helpovi. Leyfðu þær í vafranum í stillingum þessa vefsvæðis og kveiktu svo á þeim hér.",
     insecure:
-      "Tilkynningar þurfa örugga tengingu. Opnaðu Novogent á https-veffanginu til að kveikja á þeim.",
+      "Tilkynningar þurfa örugga tengingu. Opnaðu Helpovi á https-veffanginu til að kveikja á þeim.",
     desktop:
       "Tölvuforritið sýnir sjálft tilkynningar meðan það er í gangi og fer eftir því sem þú velur hér.",
-    unsupported: "Þessi vafri getur ekki tekið við tilkynningum frá Novogent.",
-    homeScreenPhone: "Til að fá þær í þennan iPhone skaltu bæta Novogent á heimaskjáinn.",
-    homeScreenPad: "Til að fá þær í þennan iPad skaltu bæta Novogent á heimaskjáinn.",
+    unsupported: "Þessi vafri getur ekki tekið við tilkynningum frá Helpovi.",
+    homeScreenPhone: "Til að fá þær í þennan iPhone skaltu bæta Helpovi á heimaskjáinn.",
+    homeScreenPad: "Til að fá þær í þennan iPad skaltu bæta Helpovi á heimaskjáinn.",
     homeScreenSteps:
-      "Ýttu á „Share“ og svo á „Add to Home Screen“. Opnaðu Novogent af heimaskjánum og kveiktu á tilkynningum hér.",
+      "Ýttu á „Share“ og svo á „Add to Home Screen“. Opnaðu Helpovi af heimaskjánum og kveiktu á tilkynningum hér.",
     noPush:
       "Ekki tókst að skrá þennan vafra fyrir tilkynningum. Ef þetta er huliðsgluggi skaltu prófa venjulegan glugga.",
     unreachable:
-      "Ekki náðist samband við Novogent til að kveikja á þeim. Athugaðu nettenginguna og reyndu aftur.",
+      "Ekki náðist samband við Helpovi til að kveikja á þeim. Athugaðu nettenginguna og reyndu aftur.",
     loadError: "Ekki tókst að sækja tilkynningastillingarnar.",
     test: "Senda prufutilkynningu",
     testNote: "Í þetta tæki, til að sjá hvort tilkynningar berist.",
@@ -223,9 +223,9 @@ export const notifications: Translated = {
       title: "Símtöl",
       toggle: "Bottar mega hringja í mig",
       off: "Enginn Botti hringir hér.",
-      on: "Hringir þar sem Novogent er opið, aldrei á kyrrðartíma.",
+      on: "Hringir þar sem Helpovi er opið, aldrei á kyrrðartíma.",
       onOwnQuiet:
-        "Hringir þar sem Novogent er opið. Á kyrrðartíma aðeins út af einhverju mikilvægu.",
+        "Hringir þar sem Helpovi er opið. Á kyrrðartíma aðeins út af einhverju mikilvægu.",
       asked: "Þegar ég bið um símtal",
       askedNote: "Til dæmis „hringdu í mig þegar þetta er búið“.",
       notAskedBots: "Bottar sem hringja ekki lengur þótt þú biðjir um það",

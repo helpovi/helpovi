@@ -1,7 +1,7 @@
-"""Keys a Bot made itself, handed to a Novogent action without passing through the conversation.
+"""Keys a Bot made itself, handed to a Helpovi action without passing through the conversation.
 
 A Bot that makes a key with code (in a service's page, with its API or its command) writes it to a
-file in this folder of its own profile. ``run_novogent_action`` takes the file's name, this module
+file in this folder of its own profile. ``run_helpovi_action`` takes the file's name, this module
 reads the value and the server puts it into the action. The model, the transcript and memory see the
 name alone. Only this folder is read, so a name can never point at another file of the computer.
 """
@@ -12,7 +12,7 @@ import stat
 import time
 from pathlib import Path
 
-FOLDER = "keys-for-novogent"
+FOLDER = "keys-for-helpovi"
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}")
 MAX_BYTES = 8192
 # A key nobody handed over within a day was left behind.

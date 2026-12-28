@@ -152,7 +152,7 @@ export const roster: Translated = {
     unreachableTitle: "Får ikke kontakt med Hermes",
     unreachableText: "Sjekk at Hermes kjører, og prøv igjen.",
     offlineTitle: "Du er uten nett",
-    offlineText: "Novogent er tilbake når du er det.",
+    offlineText: "Helpovi er tilbake når du er det.",
     noneTitle: "Du har ikke tilgang til noen Bot ennå",
     noneText: "Be en eier om å gi deg en. Den dukker opp her med en gang.",
     noneAction: "Se hvem som er eiere",

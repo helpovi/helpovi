@@ -1,4 +1,4 @@
-import type { Topic } from "@novogent/api/schemas/topics";
+import type { Topic } from "@helpovi/api/schemas/topics";
 import { useSyncExternalStore } from "react";
 
 // The topic whose icon is being chosen. The sheet stands in the shell, because the menus that ask

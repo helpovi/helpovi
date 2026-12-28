@@ -1,4 +1,4 @@
-import type { Database } from "@novogent/db";
+import type { Database } from "@helpovi/db";
 
 /** The longest one timer waits; a later moment is timed again from there. */
 const MAX_TIMER_MS = 6 * 3_600_000;

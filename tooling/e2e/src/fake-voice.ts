@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { devHermesHome, devHermesLocks, repository } from "./paths.ts";
 
 const ENGINE = join(repository, "scripts/dev/fake-voice.mjs");
-const PROVIDER = "novogent-fake";
+const PROVIDER = "helpovi-fake";
 
 /**
  * Gives a Bot of the development Hermes the stand-in speech engine (`scripts/dev/fake-voice.mjs`)

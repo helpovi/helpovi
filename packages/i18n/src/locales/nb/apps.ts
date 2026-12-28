@@ -85,9 +85,9 @@ export const apps: Translated = {
     preview: "Bildet du tok",
     limit: "Et opptak kan vare i opptil 10 minutter.",
     refused:
-      "Novogent har ikke lov til å bruke dette på enheten. Gi tillatelse i innstillingene for nettleseren eller enheten, og prøv igjen.",
-    missing: "Fant ikke noe på denne enheten som Novogent kan bruke til dette.",
-    insecure: "Det virker bare når Novogent er åpnet på en https-adresse.",
+      "Helpovi har ikke lov til å bruke dette på enheten. Gi tillatelse i innstillingene for nettleseren eller enheten, og prøv igjen.",
+    missing: "Fant ikke noe på denne enheten som Helpovi kan bruke til dette.",
+    insecure: "Det virker bare når Helpovi er åpnet på en https-adresse.",
     failed: "Kunne ikke starte. Det kan være i bruk i en annen app.",
     retry: "Prøv igjen",
   },

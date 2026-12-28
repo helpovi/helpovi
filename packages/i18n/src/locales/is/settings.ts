@@ -10,14 +10,14 @@ export const settings: Translated = {
     start: "Laga tenginguna",
     running: "Lagar…",
     reason: "Svar frá Hermes",
-    done: "Komið í lag. Novogent nær aftur sambandi við Hermes.",
-    restarting: "Komið í lag. Novogent endurræsist til að taka þetta í notkun…",
+    done: "Komið í lag. Helpovi nær aftur sambandi við Hermes.",
+    restarting: "Komið í lag. Helpovi endurræsist til að taka þetta í notkun…",
     notDone:
-      "Novogent nær enn ekki sambandi við Hermes. Ástæðan sést í síðustu skrefunum hér fyrir ofan.",
+      "Helpovi nær enn ekki sambandi við Hermes. Ástæðan sést í síðustu skrefunum hér fyrir ofan.",
     failed: "Viðgerðin stöðvaðist áður en henni lauk. Reyndu aftur.",
-    notInstalled: "Þessi netþjónn keyrir ekki úr uppsetningu sem Novogent getur lagað.",
+    notInstalled: "Þessi netþjónn keyrir ekki úr uppsetningu sem Helpovi getur lagað.",
   },
-  readOnly: "Aðeins sá sem setti Novogent upp getur breytt þessu.",
+  readOnly: "Aðeins sá sem setti Helpovi upp getur breytt þessu.",
   mainBot: {
     fallback: "Aðalbottinn þinn",
   },
@@ -34,7 +34,7 @@ export const settings: Translated = {
     memory: "Minni",
     server: "Netþjónn",
     deleted: "Eytt",
-    about: "Um Novogent",
+    about: "Um Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -90,7 +90,7 @@ export const settings: Translated = {
     backupsOff: "Slökkt",
     security: "Innskráning og öryggi",
     changes: "Breytingasaga",
-    about: "Um Novogent",
+    about: "Um Helpovi",
   },
   chat: {
     title: "Spjall",
@@ -132,7 +132,7 @@ export const settings: Translated = {
     choose: "Velja mynd",
     change: "Breyta",
     remove: "Fjarlægja",
-    unreadable: "Novogent getur ekki lesið þessa skrá sem mynd. Veldu PNG, JPEG, WebP eða SVG.",
+    unreadable: "Helpovi getur ekki lesið þessa skrá sem mynd. Veldu PNG, JPEG, WebP eða SVG.",
   },
   profile: {
     title: "Prófíll",
@@ -163,27 +163,27 @@ export const settings: Translated = {
   backups: {
     title: "Öryggisafrit",
     intro:
-      "Novogent tekur afrit af gögnum, reikningum, vinnumöppu og minni vinnusvæðisins eftir tímaáætluninni sem þú velur. Bottar, samtöl og rútínur á hverri tengdri tölvu fylgja með.",
+      "Helpovi tekur afrit af gögnum, reikningum, vinnumöppu og minni vinnusvæðisins eftir tímaáætluninni sem þú velur. Bottar, samtöl og rútínur á hverri tengdri tölvu fylgja með.",
     unavailable:
-      "Þessi netþjónn keyrir án uppsetningarmöppu og tekur því engin öryggisafrit. Stöðvaðu Novogent og afritaðu gagnamöppuna.",
+      "Þessi netþjónn keyrir án uppsetningarmöppu og tekur því engin öryggisafrit. Stöðvaðu Helpovi og afritaðu gagnamöppuna.",
     unavailableRestore:
-      "Til að fara aftur í fyrra ástand skaltu stöðva Novogent, setja gagnamöppuna aftur inn úr eigin afriti og ræsa það aftur.",
+      "Til að fara aftur í fyrra ástand skaltu stöðva Helpovi, setja gagnamöppuna aftur inn úr eigin afriti og ræsa það aftur.",
     off: {
       title: "Regluleg öryggisafrit af vinnusvæðinu",
-      body: "Hvert afrit er dulkóðað með endurheimtarlykli sem aðeins þú geymir. Án lykilsins getur enginn opnað afritið, ekki einu sinni Novogent.",
+      body: "Hvert afrit er dulkóðað með endurheimtarlykli sem aðeins þú geymir. Án lykilsins getur enginn opnað afritið, ekki einu sinni Helpovi.",
       start: "Kveikja á öryggisafritum",
     },
     key: {
       title: "Endurheimtarlykillinn þinn",
-      body: "Geymdu hann í lykilorðastjóra eða prentaðu hann út og geymdu á öruggum stað. Hann opnar öll afrit sem verða tekin héðan í frá. Novogent geymir hann ekki og getur ekki sýnt hann aftur.",
+      body: "Geymdu hann í lykilorðastjóra eða prentaðu hann út og geymdu á öruggum stað. Hann opnar öll afrit sem verða tekin héðan í frá. Helpovi geymir hann ekki og getur ekki sýnt hann aftur.",
       replacing:
         "Eldri afrit opnast áfram aðeins með gamla lyklinum. Geymdu hann þar til þau eru horfin.",
       copy: "Afrita",
       copied: "Afritað",
       save: "Vista sem skrá",
-      fileName: "novogent-endurheimtarlykill.txt",
+      fileName: "helpovi-endurheimtarlykill.txt",
       fileText:
-        "# Endurheimtarlykill fyrir Novogent\n# Hann opnar öryggisafrit sem voru tekin með honum: novogent restore --key-file <þessi skrá>, eða age -d -i <þessi skrá>.\n{{key}}\n",
+        "# Endurheimtarlykill fyrir Helpovi\n# Hann opnar öryggisafrit sem voru tekin með honum: helpovi restore --key-file <þessi skrá>, eða age -d -i <þessi skrá>.\n{{key}}\n",
       saved: "Ég hef geymt endurheimtarlykilinn",
       turnOn: "Kveikja á öryggisafritum",
       useNew: "Nota nýja lykilinn",
@@ -201,7 +201,7 @@ export const settings: Translated = {
     },
     steps: {
       hermes: "Tekur afrit af Bottunum",
-      database: "Tekur afrit af gögnum Novogent",
+      database: "Tekur afrit af gögnum Helpovi",
       memory: "Tekur afrit af minninu",
       archive: "Dulkóðar afritið",
       folder: "Afritar í möppuna",
@@ -215,7 +215,7 @@ export const settings: Translated = {
         "Bottar voru að vinna meðan öryggisafritið var tekið, svo ekkert afrit var geymt. Reyndu aftur þegar þeir eru búnir.",
       hermes:
         "Hermes gat ekki tekið afrit af sínum gögnum. Athugaðu hvort Hermes sé í gangi og reyndu aftur.",
-      database: "Ekki tókst að lesa gögn Novogent.",
+      database: "Ekki tókst að lesa gögn Helpovi.",
       archive: "Ekki tókst að skrifa afritið. Athugaðu laust diskpláss á netþjóninum.",
     },
     missingMachines:
@@ -224,16 +224,16 @@ export const settings: Translated = {
       "Gagnagrunnur minnisins er ekki í síðasta afriti því að minnisþjónustan var ekki í gangi. Sjá Stillingar > Minni.",
     missingHermesFiles: "Hermes sleppti nokkrum skrám í síðasta afriti. Allt annað er þar.",
     missingMemoryElsewhere:
-      "Minnið keyrir sem sérstök þjónusta sem Novogent getur ekki tekið afrit af héðan, svo gagnagrunnur þess er ekki í afritinu. Taktu afrit af honum þar sem hann keyrir. Endurheimt lætur hann óhreyfðan.",
+      "Minnið keyrir sem sérstök þjónusta sem Helpovi getur ekki tekið afrit af héðan, svo gagnagrunnur þess er ekki í afritinu. Taktu afrit af honum þar sem hann keyrir. Endurheimt lætur hann óhreyfðan.",
     sameVolume:
-      "Novogent keyrir í gámi og þessi afrit eru á sama gagnasvæði og vinnusvæðið. Ef það svæði glatast glatast þau líka. Settu upp „Afrita í S3 geymslu“ hér fyrir neðan eða sæktu afrit og geymdu það annars staðar.",
+      "Helpovi keyrir í gámi og þessi afrit eru á sama gagnasvæði og vinnusvæðið. Ef það svæði glatast glatast þau líka. Settu upp „Afrita í S3 geymslu“ hér fyrir neðan eða sæktu afrit og geymdu það annars staðar.",
     leftOut: {
       title: "Ekki í öryggisafriti",
       signIns:
         "Vefsvæðin sem Bottar eru innskráðir á í vafranum sínum. Skráðu þá inn aftur eftir endurheimt.",
       downloads:
         "Það sem verkfæri Bottanna geta sótt aftur, til dæmis staðbundin líkön, forrit og skyndiminni. Fyrsta notkun eftir endurheimt tekur lengri tíma.",
-      memory: "Gagnagrunnur minnisþjónustu sem Novogent keyrir ekki sjálft.",
+      memory: "Gagnagrunnur minnisþjónustu sem Helpovi keyrir ekki sjálft.",
     },
     folderFailed: "Ekki tókst að afrita síðasta öryggisafrit í möppuna.",
     s3Failed: "Ekki tókst að hlaða síðasta öryggisafriti upp í geymsluna.",
@@ -279,12 +279,12 @@ export const settings: Translated = {
       footer:
         "Mappa á tölvu netþjónsins, til dæmis á öðrum diski eða mappa sem samstillingarforrit hleður upp. Hvert öryggisafrit fer líka þangað.",
       label: "Mappa",
-      hint: "Full slóð á möppu sem þegar er til, svo sem /mnt/backup/novogent",
+      hint: "Full slóð á möppu sem þegar er til, svo sem /mnt/backup/helpovi",
       none: "Engin",
       save: "Vista",
       remove: "Hætta að afrita",
       unwritable:
-        "Novogent getur ekki skrifað í þessa möppu. Athugaðu hvort hún sé til og hvort netþjónninn megi skrifa í hana.",
+        "Helpovi getur ekki skrifað í þessa möppu. Athugaðu hvort hún sé til og hvort netþjónninn megi skrifa í hana.",
     },
     s3: {
       title: "Afrita í S3-geymslu",
@@ -297,7 +297,7 @@ export const settings: Translated = {
       regionHint: "auto fyrir Cloudflare R2",
       bucket: "Bucket",
       prefix: "Mappa í bucket",
-      prefixHint: "Valfrjálst, endar á /, til dæmis novogent/",
+      prefixHint: "Valfrjálst, endar á /, til dæmis helpovi/",
       accessKeyId: "Access key ID",
       secretAccessKey: "Secret access key",
       secretKept: "Hafðu reitinn tóman til að halda vistaða lyklinum",
@@ -316,31 +316,31 @@ export const settings: Translated = {
     restore: {
       title: "Endurheimt",
       footer:
-        "Novogent tekur fyrst afrit af þessum netþjóni svo að hægt sé að afturkalla endurheimtina. Endurheimt skiptir út gögnum vinnusvæðisins og skráir alla út. Botti sem var tekinn af einhverjum eftir afritið kemur ekki aftur til viðkomandi. Á nýrri tölvu halda aðeins eigendur Bottunum sínum í byrjun. Ef þú afturkallar breytinguna undir „Nýlegar breytingar á skipuritinu“ á síðunni Skipurit fá allir sína Botta aftur í einu.",
+        "Helpovi tekur fyrst afrit af þessum netþjóni svo að hægt sé að afturkalla endurheimtina. Endurheimt skiptir út gögnum vinnusvæðisins og skráir alla út. Botti sem var tekinn af einhverjum eftir afritið kemur ekki aftur til viðkomandi. Á nýrri tölvu halda aðeins eigendur Bottunum sínum í byrjun. Ef þú afturkallar breytinguna undir „Nýlegar breytingar á skipuritinu“ á síðunni Skipurit fá allir sína Botta aftur í einu.",
       pairing:
-        "Opnaðu Novogent-tölvuforritið á hverri paraðri tölvu. Notaðu safnskrá þeirrar tölvu úr endurheimta afritinu og nýjan pörunarkóða frá vinnusvæðinu.",
+        "Opnaðu Helpovi-tölvuforritið á hverri paraðri tölvu. Notaðu safnskrá þeirrar tölvu úr endurheimta afritinu og nýjan pörunarkóða frá vinnusvæðinu.",
       start: "Endurheimta öryggisafrit",
       startHint: "Af netþjóninum, úr möppunni, úr geymslunni eða úr skrá á þessu tæki",
       container:
-        "Novogent keyrir hér í gámi. Endurheimt stöðvar gáminn og setur afritið á sinn stað þegar hann ræsist aftur. Docker og Coolify ræsa hann sjálfkrafa nema slökkt sé á endurræsingu. Þá þarftu að ræsa hann.",
+        "Helpovi keyrir hér í gámi. Endurheimt stöðvar gáminn og setur afritið á sinn stað þegar hann ræsist aftur. Docker og Coolify ræsa hann sjálfkrafa nema slökkt sé á endurræsingu. Þá þarftu að ræsa hann.",
       noService: {
         title: "Þessi netþjónn getur ekki endurræst sig",
-        body: "Novogent þarf að stöðvast til að setja afrit inn og hér ræsir engin þjónusta það aftur. Keyrðu novogent restore með skrá öryggisafritsins á tölvu netþjónsins.",
+        body: "Helpovi þarf að stöðvast til að setja afrit inn og hér ræsir engin þjónusta það aftur. Keyrðu helpovi restore með skrá öryggisafritsins á tölvu netþjónsins.",
       },
       last: "Síðasta endurheimt",
       stages: {
         fetching: "Sækir afritið úr geymslunni",
         opening: "Opnar afritið",
         undoPoint: "Tekur afrit af núverandi stöðu svo að hægt sé að afturkalla",
-        stopping: "Stöðvar Novogent og Bottana",
+        stopping: "Stöðvar Helpovi og Bottana",
         hermes: "Endurheimtir Bottana",
-        database: "Endurheimtir gögn Novogent",
+        database: "Endurheimtir gögn Helpovi",
         workspace: "Endurheimtir vinnumöppuna",
         memory: "Endurheimtir minnið",
-        starting: "Ræsir Novogent aftur",
+        starting: "Ræsir Helpovi aftur",
       },
       restarting:
-        "Novogent er stöðvað meðan afritið er sett inn. Þessi síða heldur sjálfkrafa áfram þegar það er komið í gang.",
+        "Helpovi er stöðvað meðan afritið er sett inn. Þessi síða heldur sjálfkrafa áfram þegar það er komið í gang.",
       done: "Þessi netþjónn var endurheimtur úr öryggisafriti frá {{date}}.",
       undo: "Til að afturkalla skaltu endurheimta afritið sem var tekið rétt á undan ({{backup}}) með sama endurheimtarlykli.",
       changedUndo:
@@ -350,25 +350,25 @@ export const settings: Translated = {
       workspaceAside: "Vinnumappan sem var hér er nú {{folder}} á netþjóninum.",
       memoryFailed: "Ekki tókst að endurheimta minnið. Undir Stillingar > Minni sérðu hvað vantar.",
       signIn:
-        "Novogent er komið aftur með reikningunum úr afritinu. Skráðu þig inn með einum þeirra eins og hann var þá til að sjá hvernig endurheimtin fór.",
+        "Helpovi er komið aftur með reikningunum úr afritinu. Skráðu þig inn með einum þeirra eins og hann var þá til að sjá hvernig endurheimtin fór.",
       signInAction: "Skrá inn",
       notBack:
-        "Novogent er ekki komið aftur. Endurhladdu síðuna eftir nokkrar mínútur. Ef það kemur ekki skaltu ræsa Novogent eða gáminn sem það keyrir í á tölvu netþjónsins.",
+        "Helpovi er ekki komið aftur. Endurhladdu síðuna eftir nokkrar mínútur. Ef það kemur ekki skaltu ræsa Helpovi eða gáminn sem það keyrir í á tölvu netþjónsins.",
       problems: {
         notInstalled: "Á þessum netþjóni er engin uppsetning til að endurheimta.",
         noService:
-          "Engin þjónusta ræsir þennan netþjón aftur eftir endurheimt. Keyrðu novogent restore á tölvu netþjónsins.",
+          "Engin þjónusta ræsir þennan netþjón aftur eftir endurheimt. Keyrðu helpovi restore á tölvu netþjónsins.",
         busy: "Afritun eða önnur endurheimt er í gangi. Reyndu aftur þegar henni lýkur.",
         updating: "Verið er að uppfæra Hermes. Endurheimtu þegar uppfærslunni er lokið.",
         noFile: "Afritið er ekki þar sem það var. Veldu það aftur.",
         fetch:
           "Ekki tókst að sækja afritið úr geymslunni. Athugaðu „Afrita í S3-geymslu“ og reyndu aftur.",
         wrongKey: "Þessi endurheimtarlykill opnar ekki afritið.",
-        notABackup: "Novogent gat ekki staðfest þetta afrit. Veldu annað heilt afrit.",
+        notABackup: "Helpovi gat ekki staðfest þetta afrit. Veldu annað heilt afrit.",
         otherVersion:
-          "Önnur útgáfa af Novogent eða Hermes tók þetta afrit, svo engu var breytt. Endurheimtu það með útgáfunni sem tók það og uppfærðu svo.",
+          "Önnur útgáfa af Helpovi eða Hermes tók þetta afrit, svo engu var breytt. Endurheimtu það með útgáfunni sem tók það og uppfærðu svo.",
         otherAccess:
-          "Reikningar eða heimildir hér hafa breyst frá þessu afriti eða það er úr öðru vinnusvæði, svo engu var breytt. Endurheimtu það inn í nýtt og tómt Novogent áður en nokkur stofnar þar reikning.",
+          "Reikningar eða heimildir hér hafa breyst frá þessu afriti eða það er úr öðru vinnusvæði, svo engu var breytt. Endurheimtu það inn í nýtt og tómt Helpovi áður en nokkur stofnar þar reikning.",
         undoPoint: "Ekki tókst að taka afrit af núverandi stöðu og því var ekkert endurheimt.",
         hermesRefused: "Hermes hafnaði afritinu og endurheimti ekkert. Hér er allt óbreytt.",
         failed: "Endurheimtin stöðvaðist áður en henni lauk.",
@@ -385,7 +385,7 @@ export const settings: Translated = {
           "Það þarf heilt afrit til að endurheimta vinnusvæðið. Veldu annað afrit eða hladdu upp skrá.",
         unverified: "Óstaðfest",
         checkOnOpen:
-          "Þessi skrá er óstaðfest. Novogent prófar hana með endurheimtarlyklinum áður en nokkrum gögnum er skipt út.",
+          "Þessi skrá er óstaðfest. Helpovi prófar hana með endurheimtarlyklinum áður en nokkrum gögnum er skipt út.",
         places: {
           here: "Á netþjóninum",
           folder: "Í möppunni",
@@ -406,20 +406,20 @@ export const settings: Translated = {
         keyHint:
           "Lykillinn sem þú geymdir þegar kveikt var á öryggisafritum. Hann byrjar á AGE-SECRET-KEY-PQ-1.",
         warning:
-          "Novogent tekur afrit af núverandi gögnum, skiptir þeim út og skráir alla út. Skráðu þig inn með reikningi úr afritinu eftir endurræsinguna.",
+          "Helpovi tekur afrit af núverandi gögnum, skiptir þeim út og skráir alla út. Skráðu þig inn með reikningi úr afritinu eftir endurræsinguna.",
         run: "Endurheimta",
       },
     },
     moving: {
       title: "Flutningur á aðra tölvu",
       steps:
-        "Taktu heilt öryggisafrit og slökktu á gamla netþjóninum svo Bottarnir keyri aðeins á einum stað. Settu sömu útgáfu af Novogent upp á nýju tölvunni. Áður en nokkur stofnar þar reikning skaltu keyra novogent restore með skrá afritsins og endurheimtarlyklinum þínum.",
+        "Taktu heilt öryggisafrit og slökktu á gamla netþjóninum svo Bottarnir keyri aðeins á einum stað. Settu sömu útgáfu af Helpovi upp á nýju tölvunni. Áður en nokkur stofnar þar reikning skaltu keyra helpovi restore með skrá afritsins og endurheimtarlyklinum þínum.",
     },
   },
   remoteAccess: {
     title: "Fjaraðgangur",
     intro:
-      "Hvernig símar og aðrar tölvur ná sambandi við þetta Novogent, heima, á skrifstofunni eða hvar sem er.",
+      "Hvernig símar og aðrar tölvur ná sambandi við þetta Helpovi, heima, á skrifstofunni eða hvar sem er.",
     now: "Núna",
     alsoAt: "Svarar líka á {{addresses}}.",
     choose: "Breyta í",
@@ -447,7 +447,7 @@ export const settings: Translated = {
     },
     hostname: "Veffang á léninu þínu",
     hostnameHint:
-      "Til dæmis novogent.example.com, án https://. Lénið þarf að vera á Cloudflare-reikningnum þínum.",
+      "Til dæmis helpovi.example.com, án https://. Lénið þarf að vera á Cloudflare-reikningnum þínum.",
     signedIn: "Þessi tölva er skráð inn hjá Cloudflare.",
     signInFirst:
       "Cloudflare biður þig fyrst að skrá þig inn. Tengill birtist hér og þú velur lénið og samþykkir.",
@@ -456,14 +456,14 @@ export const settings: Translated = {
     tokenStepsSocket:
       "Opnaðu Zero Trust, Networks, Tunnels í stjórnborði Cloudflare og búðu til göng (Cloudflared). Bættu við „public hostname“ með þjónustuna unix:{{socket}} og afritaðu svo token úr uppsetningarskipuninni sem birtist þar: langa textann á eftir --token.",
     token: "Token fyrir göngin",
-    tokenHint: "Það verður eftir á þessari tölvu og aðeins Novogent getur lesið það.",
+    tokenHint: "Það verður eftir á þessari tölvu og aðeins Helpovi getur lesið það.",
     proxyUrl: "Veffangið sem fólk opnar",
-    proxyUrlHint: "Til dæmis https://novogent.example.com.",
+    proxyUrlHint: "Til dæmis https://helpovi.example.com.",
     remoteProxy: "Proxy-þjónninn er á annarri tölvu",
-    remoteProxyHint: "Þá hlustar Novogent á netinu, en ekki aðeins á þessari tölvu.",
+    remoteProxyHint: "Þá hlustar Helpovi á netinu, en ekki aðeins á þessari tölvu.",
     proxyAddress: "IP-tala proxy-þjónsins",
     proxyAddressHint:
-      "Til dæmis 192.168.1.10. Novogent takmarkar innskráningartilraunir hvers gests og treystir aðeins þessari IP-tölu til að segja hver gesturinn er.",
+      "Til dæmis 192.168.1.10. Helpovi takmarkar innskráningartilraunir hvers gests og treystir aðeins þessari IP-tölu til að segja hver gesturinn er.",
     leaving:
       "Veffang þessarar síðu, {{address}}, hættir að virka eftir breytinguna. Opnaðu þá {{next}}. Á þessari tölvu virkar http://localhost:{{port}} alltaf.",
     passkeys:
@@ -484,26 +484,26 @@ export const settings: Translated = {
     signInBody:
       "Opnaðu innskráninguna, veldu lénið og samþykktu. Þessi síða heldur sjálfkrafa áfram þegar þú hefur samþykkt. Tengillinn virkar á hvaða tæki sem er.",
     signInOpen: "Opna innskráningu hjá Cloudflare",
-    restarting: "Vistað. Novogent endurræsist með nýja veffanginu…",
-    back: "Fjaraðgangi breytt. Novogent svarar á {{address}}.",
-    elsewhere: "Vistað. Þetta veffang hættir að virka núna. Opnaðu Novogent á nýja veffanginu.",
+    restarting: "Vistað. Helpovi endurræsist með nýja veffanginu…",
+    back: "Fjaraðgangi breytt. Helpovi svarar á {{address}}.",
+    elsewhere: "Vistað. Þetta veffang hættir að virka núna. Opnaðu Helpovi á nýja veffanginu.",
     openNew: "Opna {{address}}",
-    later: "Vistað. Tekur gildi næst þegar Novogent ræsist.",
-    timeout: "Novogent er ekki komið aftur. Bíddu andartak og endurhladdu síðuna.",
+    later: "Vistað. Tekur gildi næst þegar Helpovi ræsist.",
+    timeout: "Helpovi er ekki komið aftur. Bíddu andartak og endurhladdu síðuna.",
     proxySettings: "Settu þessar stillingar í proxy-þjóninn. Þær eru líka vistaðar í {{folder}}.",
     done: "Lokið",
     tryAgain: "Reyna aftur",
     replaceRecord: "Beina hingað",
     notInstalled:
-      "Þetta Novogent keyrir án uppsetningarforritsins, til dæmis í gámi, og því er veffangið stillt þar sem það keyrir.",
+      "Þetta Helpovi keyrir án uppsetningarforritsins, til dæmis í gámi, og því er veffangið stillt þar sem það keyrir.",
     answersAt: "Það svarar á {{addresses}}.",
     problems: {
       busy: "Önnur breyting stendur yfir. Reyndu aftur þegar henni lýkur.",
       notInstalled:
-        "Þetta Novogent keyrir án uppsetningarforritsins og því er veffangið stillt þar sem það keyrir.",
-      hostname: "Sláðu inn veffang, til dæmis novogent.example.com, án https://.",
+        "Þetta Helpovi keyrir án uppsetningarforritsins og því er veffangið stillt þar sem það keyrir.",
+      hostname: "Sláðu inn veffang, til dæmis helpovi.example.com, án https://.",
       token: "Þetta lítur ekki út eins og token fyrir göng.",
-      proxyUrl: "Sláðu inn fullt veffang, til dæmis https://novogent.example.com.",
+      proxyUrl: "Sláðu inn fullt veffang, til dæmis https://helpovi.example.com.",
       proxyAddress: "Sláðu inn IP-tölu, til dæmis 192.168.1.10.",
       noLanAddress: "Þessi tölva er ekki með vistfang á staðarneti.",
       download: "Ekki tókst að sækja cloudflared. Athugaðu nettengingu tölvunnar og reyndu aftur.",
@@ -529,12 +529,12 @@ export const settings: Translated = {
     working: "Meðan Bottar vinna",
     workingHint: "Tölvan vakir meðan einhver Botti á henni er að vinna.",
     always: "Alltaf",
-    alwaysHint: "Tölvan vakir eins lengi og Novogent er í gangi.",
+    alwaysHint: "Tölvan vakir eins lengi og Helpovi er í gangi.",
     holding: "Tölvunni er haldið vakandi núna.",
     resting: "Tölvunni er ekki haldið vakandi núna.",
     lid: "Fartölva sofnar samt ef henni er lokað.",
     notHere:
-      "Novogent keyrir í gámi hér og getur því ekki haldið tölvunni vakandi. Stilltu svefninn á tölvunni sem keyrir gáminn.",
+      "Helpovi keyrir í gámi hér og getur því ekki haldið tölvunni vakandi. Stilltu svefninn á tölvunni sem keyrir gáminn.",
     failed: "Ekki tókst að breyta þessu. Reyndu aftur.",
   },
   health: {
@@ -548,7 +548,7 @@ export const settings: Translated = {
     issuesCount_other: "{{count}} vandamál",
     issuesFailed: "Ekki tókst að athuga vandamál í stillingum.",
     codex:
-      "Með OpenAI-líkönum svarar Codex fyrir þennan Botta í stað Hermes. Novogent styður það ekki: Bottinn getur þá hvorki notað minnið sitt né verkfærin í Novogent.",
+      "Með OpenAI-líkönum svarar Codex fyrir þennan Botta í stað Hermes. Helpovi styður það ekki: Bottinn getur þá hvorki notað minnið sitt né verkfærin í Helpovi.",
     codexLeave: "Nota Hermes",
     codexLeaveFor: "Nota Hermes: {{name}}",
     codexLeft: "{{name}} notar Hermes frá og með næsta svari",
@@ -632,7 +632,7 @@ export const settings: Translated = {
       gateway: "Gátt",
       mcp: "Tengingar",
       update: "Uppfærslur á Hermes",
-      server: "Novogent-netþjónn",
+      server: "Helpovi-netþjónn",
     },
     levels: {
       all: "Allt",
@@ -643,7 +643,7 @@ export const settings: Translated = {
     lines: "Línur í atburðaskrá",
     empty: "Engar línur passa við þetta.",
     noServerLog:
-      "Þessi netþjónn er ekki uppsettur sem þjónusta hér og því er atburðaskráin þar sem Novogent var ræst.",
+      "Þessi netþjónn er ekki uppsettur sem þjónusta hér og því er atburðaskráin þar sem Helpovi var ræst.",
     failed: "Ekki tókst að lesa atburðaskrána.",
   },
   server: {
@@ -653,10 +653,10 @@ export const settings: Translated = {
     healthy: "Allt í lagi",
     degraded: "Þarf að skoða",
     hermes: "Hermes",
-    plugin: "Novogent-viðbót",
+    plugin: "Helpovi-viðbót",
     pluginOff: "Slökkt",
     pluginStopped:
-      "Eiginleikar vinnusvæðisins eru faldir þar til kveikt er á viðbótinni. {{name}} getur kveikt á novogent-viðbótinni í Hermes ef þú biður um það í spjalli.",
+      "Eiginleikar vinnusvæðisins eru faldir þar til kveikt er á viðbótinni. {{name}} getur kveikt á helpovi-viðbótinni í Hermes ef þú biður um það í spjalli.",
     background: "Skilaboð og rútínur",
     running: "Í gangi",
     stopped: "Stöðvað",
@@ -698,7 +698,7 @@ export const settings: Translated = {
       "Þetta getur tekið um eina mínútu og síðan opnast það sjálfkrafa. Ef þú ferð af síðunni heldur uppsetningin áfram og þú getur opnað vinnusvæðið úr Stillingum.",
     steps: {
       hermes: "Eigin staður í Hermes",
-      plugin: "Tengingin milli Hermes og Novogent",
+      plugin: "Tengingin milli Hermes og Helpovi",
       start: "Gagnagrunnurinn og fyrsta ræsing",
     },
     createFailed:
@@ -724,7 +724,7 @@ export const settings: Translated = {
       unpaired: "Þarf að para",
     },
     pending:
-      "Vinna er í bið þar til Novogent hefur athugað reglur vinnusvæðisins, fjárheimildir, viðbætur og aðgang að skrám.",
+      "Vinna er í bið þar til Helpovi hefur athugað reglur vinnusvæðisins, fjárheimildir, viðbætur og aðgang að skrám.",
     paused: "Tengdu tölvuna aftur til að hún nái sambandi við vinnusvæðið.",
     unpaired: "Búðu til nýjan pörunarkóða til að tengja þessa tölvu aftur.",
     address: "Vistfang tölvu",
@@ -733,7 +733,7 @@ export const settings: Translated = {
     seen: "Síðast í sambandi",
     never: "Aldrei",
     capabilities: "Eiginleikar sem tölvan gefur upp",
-    pluginFailed: "Ekki tókst að athuga Novogent-viðbótina.",
+    pluginFailed: "Ekki tókst að athuga Helpovi-viðbótina.",
     noModules: "Engar einingar",
     roster: "Listi yfir Botta",
     busyInput: "Skilaboð meðan Botti vinnur",
@@ -770,7 +770,7 @@ export const settings: Translated = {
     "Viðhaldið getur líka truflað vinnu á fleiri tölvum: {{names}}. Tengdu tölvur sem eru ekki í sambandi og samræmdu uppfærslu eða viðgerð á tölvum sem deila Hermes.",
   unknownMachine: "óþekkt tölva",
   updates: {
-    title: "Uppfærslur á Novogent",
+    title: "Uppfærslur á Helpovi",
     notSetUp:
       "Sjálfvirkar uppfærslur eru ekki uppsettar í þessari útgáfu. Hún leitar ekki sjálf að nýjum útgáfum.",
     neverChecked: "Ekki athugað enn",
@@ -779,23 +779,23 @@ export const settings: Translated = {
     check: "Athuga núna",
     checking: "Athugar…",
     checkFailed: "Ekki tókst að leita að uppfærslum. Reyndu aftur.",
-    loadFailed: "Ekki tókst að sækja upplýsingar um uppfærslur á Novogent.",
+    loadFailed: "Ekki tókst að sækja upplýsingar um uppfærslur á Helpovi.",
     problem: {
       unreachable:
-        "Ekkert svar barst við síðustu athugun. Novogent reynir aftur innan klukkustundar eða þar um bil.",
+        "Ekkert svar barst við síðustu athugun. Helpovi reynir aftur innan klukkustundar eða þar um bil.",
       refused:
-        "Við síðustu athugun fannst eitthvað sem er ekki undirritað af framleiðanda Novogent. Það var ekki notað og þessi útgáfa keyrir áfram.",
+        "Við síðustu athugun fannst eitthvað sem er ekki undirritað af framleiðanda Helpovi. Það var ekki notað og þessi útgáfa keyrir áfram.",
       tooNew:
-        "Til er ný útgáfa sem þessi útgáfa getur ekki lesið. Keyrðu novogent update á netþjóninum eða settu upp nýjasta tölvuforritið.",
+        "Til er ný útgáfa sem þessi útgáfa getur ekki lesið. Keyrðu helpovi update á netþjóninum eða settu upp nýjasta tölvuforritið.",
       older:
         "Við síðustu athugun fannst eldri útgáfa en sú sem áður hafði sést. Hún var ekki notuð.",
     },
     quiet: {
       unreached:
-        "Novogent hefur ekki náð sambandi við uppfærsluveffangið í tvær vikur og því gæti vantað öryggisuppfærslur. Athugaðu nettengingu netþjónsins.",
-      old: "Novogent hefur ekki séð neitt nýtt mánuðum saman. Ef þú veist af nýrri útgáfu er hugsanlegt að þessi netþjónn finni hana ekki.",
+        "Helpovi hefur ekki náð sambandi við uppfærsluveffangið í tvær vikur og því gæti vantað öryggisuppfærslur. Athugaðu nettengingu netþjónsins.",
+      old: "Helpovi hefur ekki séð neitt nýtt mánuðum saman. Ef þú veist af nýrri útgáfu er hugsanlegt að þessi netþjónn finni hana ekki.",
     },
-    waitingTitle: "Novogent {{version}}",
+    waitingTitle: "Helpovi {{version}}",
     urgency: {
       urgent: "Áríðandi öryggisuppfærsla",
       security: "Öryggisuppfærsla",
@@ -807,19 +807,19 @@ export const settings: Translated = {
     hold: {
       ordinary: "Uppfærslan er sett upp þegar þú velur það.",
       hermes:
-        "Uppfærslan þarf Hermes {{hermes}} eða nýrra. Uppfærðu Hermes fyrst hér fyrir neðan. Novogent gerir það ekki sjálfkrafa því að ekki er hægt að afturkalla uppfærslu á Hermes.",
+        "Uppfærslan þarf Hermes {{hermes}} eða nýrra. Uppfærðu Hermes fyrst hér fyrir neðan. Helpovi gerir það ekki sjálfkrafa því að ekki er hægt að afturkalla uppfærslu á Hermes.",
       shared:
-        "Annað Novogent á þessari tölvu notar sama Hermes og því er uppfærslan ekki sett upp sjálfkrafa. Veldu hentugan tíma og settu hana upp hér.",
+        "Annað Helpovi á þessari tölvu notar sama Hermes og því er uppfærslan ekki sett upp sjálfkrafa. Veldu hentugan tíma og settu hana upp hér.",
       off: "Slökkt er á sjálfvirkri uppsetningu og því bíður uppfærslan eftir þér.",
       takenBack: "Einhver fór aftur í fyrri útgáfu og því er þessi ekki sett upp sjálfkrafa.",
       failed:
-        "Uppsetningin hefur mistekist nokkrum sinnum og því reynir Novogent ekki sjálfkrafa aftur.",
+        "Uppsetningin hefur mistekist nokkrum sinnum og því reynir Helpovi ekki sjálfkrafa aftur.",
     },
     way: {
       container:
-        "Þetta Novogent keyrir úr Docker gámamynd. Taktu öryggisafrit áður en þú uppfærir og sæktu það eða afritaðu í S3 geymslu. Uppfærðu svo gámamyndina þar sem þú hýsir hana.",
+        "Þetta Helpovi keyrir úr Docker gámamynd. Taktu öryggisafrit áður en þú uppfærir og sæktu það eða afritaðu í S3 geymslu. Uppfærðu svo gámamyndina þar sem þú hýsir hana.",
       noService:
-        "Þessi netþjónn er ekki með bakgrunnsþjónustu og getur því ekki endurræst sig. Keyrðu novogent update á netþjóninum til að fá nýjar útgáfur.",
+        "Þessi netþjónn er ekki með bakgrunnsþjónustu og getur því ekki endurræst sig. Keyrðu helpovi update á netþjóninum til að fá nýjar útgáfur.",
       development: "Þetta er þróunareintak. Nýjar útgáfur koma með kóðanum.",
       workspace:
         "Fyrsta vinnusvæðið á þessum netþjóni sér um uppfærslur fyrir þau öll. Þú sérð uppfærslurnar í stillingum þess.",
@@ -829,18 +829,18 @@ export const settings: Translated = {
     install: "Setja upp núna",
     postpone: "Fresta um dag",
     installHint:
-      "Novogent liggur niðri í eina til tvær mínútur meðan uppsetningin stendur yfir. Bottarnir þínir vinna áfram.",
+      "Helpovi liggur niðri í eina til tvær mínútur meðan uppsetningin stendur yfir. Bottarnir þínir vinna áfram.",
     failedAction: "Þetta tókst ekki. Síðan sýnir nú hver staðan er.",
     running: {
-      starting: "Setur upp Novogent {{version}}. Undirbýr…",
-      downloading: "Setur upp Novogent {{version}}. Sækir…",
-      checking: "Setur upp Novogent {{version}}. Athugar það sem var sótt…",
-      installing: "Setur upp Novogent {{version}}. Novogent liggur niðri í eina til tvær mínútur…",
+      starting: "Setur upp Helpovi {{version}}. Undirbýr…",
+      downloading: "Setur upp Helpovi {{version}}. Sækir…",
+      checking: "Setur upp Helpovi {{version}}. Athugar það sem var sótt…",
+      installing: "Setur upp Helpovi {{version}}. Helpovi liggur niðri í eina til tvær mínútur…",
     },
-    lastDone: "Novogent {{version}} var sett upp {{time}}.",
-    lastFailed: "Uppsetning á Novogent {{version}} mistókst {{time}}. {{why}}",
+    lastDone: "Helpovi {{version}} var sett upp {{time}}.",
+    lastFailed: "Uppsetning á Helpovi {{version}} mistókst {{time}}. {{why}}",
     why: {
-      busy: "Verið var að taka öryggisafrit eða gera aðra breytingu. Novogent reynir aftur.",
+      busy: "Verið var að taka öryggisafrit eða gera aðra breytingu. Helpovi reynir aftur.",
       download: "Niðurhalinu lauk ekki.",
       refused: "Það sem var sótt var ekki undirritaða útgáfan og því var það ekki notað.",
       hermes: "Uppfærslan þarf nýrri útgáfu af Hermes.",
@@ -852,30 +852,30 @@ export const settings: Translated = {
       "Þú færð skilaboð fyrir og eftir hverja uppfærslu. Aðrar uppfærslur bíða þar til þú setur þær upp.",
     automaticFailed: "Ekki tókst að breyta þessu. Reyndu aftur.",
     tell: {
-      willTitle: "Novogent {{version}} lagar öryggisgalla",
+      willTitle: "Helpovi {{version}} lagar öryggisgalla",
       willBody:
         "Uppfærslan er sett upp sjálfkrafa þegar Bottarnir þínir hafa lokið því sem þeir eru að gera. Í fyrsta lagi: {{from}}. Í síðasta lagi: {{latest}}. Þú getur frestað henni undir Stillingar > Netþjónn.\n\n{{notes}}",
-      newTitle: "Novogent {{version}} er komið út",
+      newTitle: "Helpovi {{version}} er komið út",
       newBody: "Settu útgáfuna upp undir Stillingar > Netþjónn þegar þér hentar.\n\n{{notes}}",
-      needsTitle: "Novogent {{version}} lagar öryggisgalla og þarfnast þín",
+      needsTitle: "Helpovi {{version}} lagar öryggisgalla og þarfnast þín",
       needs: {
         hermes:
-          "Uppfærslan þarf Hermes {{hermes}} eða nýrra. Ekki er hægt að afturkalla uppfærslu á Hermes. Uppfærðu því Hermes fyrst undir Stillingar > Netþjónn og settu svo Novogent upp þar.",
+          "Uppfærslan þarf Hermes {{hermes}} eða nýrra. Ekki er hægt að afturkalla uppfærslu á Hermes. Uppfærðu því Hermes fyrst undir Stillingar > Netþjónn og settu svo Helpovi upp þar.",
         shared:
-          "Annað Novogent á þessari tölvu notar sama Hermes og því er uppfærslan ekki sett upp sjálfkrafa. Veldu hentugan tíma og settu hana upp undir Stillingar > Netþjónn.",
+          "Annað Helpovi á þessari tölvu notar sama Hermes og því er uppfærslan ekki sett upp sjálfkrafa. Veldu hentugan tíma og settu hana upp undir Stillingar > Netþjónn.",
         off: "Slökkt er á sjálfvirkri uppsetningu. Settu uppfærsluna upp undir Stillingar > Netþjónn.",
         container:
-          "Þetta Novogent keyrir úr Docker gámamynd. Taktu fyrst öryggisafrit undir Stillingar > Öryggisafrit og sæktu það. Uppfærðu svo gámamyndina þar sem þú hýsir hana.",
-        noService: "Keyrðu novogent update á netþjóninum til að setja uppfærsluna upp.",
+          "Þetta Helpovi keyrir úr Docker gámamynd. Taktu fyrst öryggisafrit undir Stillingar > Öryggisafrit og sæktu það. Uppfærðu svo gámamyndina þar sem þú hýsir hana.",
+        noService: "Keyrðu helpovi update á netþjóninum til að setja uppfærsluna upp.",
       },
-      doneTitle: "Novogent {{version}} hefur verið sett upp",
+      doneTitle: "Helpovi {{version}} hefur verið sett upp",
       doneBody: "Nýja útgáfan kom í stað útgáfu {{from}}. Allt er aftur í gangi.",
-      failedTitle: "Ekki tókst að setja upp Novogent {{version}}",
+      failedTitle: "Ekki tókst að setja upp Helpovi {{version}}",
       failedBody:
-        "Útgáfa {{from}} keyrir áfram og Novogent reynir ekki sjálfkrafa aftur. Undir Stillingar > Netþjónn sérðu hvað gerðist.",
+        "Útgáfa {{from}} keyrir áfram og Helpovi reynir ekki sjálfkrafa aftur. Undir Stillingar > Netþjónn sérðu hvað gerðist.",
       failedAgain:
-        "Útgáfa {{from}} keyrir áfram. Novogent reynir sjálfkrafa aftur. Undir Stillingar > Netþjónn sérðu hvað gerðist.",
-      quietTitle: "Hugsanlega vantar uppfærslur á Novogent",
+        "Útgáfa {{from}} keyrir áfram. Helpovi reynir sjálfkrafa aftur. Undir Stillingar > Netþjónn sérðu hvað gerðist.",
+      quietTitle: "Hugsanlega vantar uppfærslur á Helpovi",
       quietBody:
         "Langt er síðan þessi netþjónn sá nýja tilkynningu um uppfærslu. Undir Stillingar > Netþjónn sérðu hvers vegna.",
     },
@@ -883,19 +883,19 @@ export const settings: Translated = {
   hermesUpdate: {
     start: "Uppfæra",
     startUntested: "Uppfæra samt",
-    untested: "Hermes {{version}} er komið út, en hefur ekki verið prófað með þessu Novogent",
-    untestedAny: "Nýrra Hermes er komið út, en hefur ekki verið prófað með þessu Novogent",
+    untested: "Hermes {{version}} er komið út, en hefur ekki verið prófað með þessu Helpovi",
+    untestedAny: "Nýrra Hermes er komið út, en hefur ekki verið prófað með þessu Helpovi",
     untestedHint:
-      "Prófaða útgáfan kemur með uppfærslu á Novogent. Ef þú uppfærir Hermes núna gætu hlutar af Novogent hætt að virka og Novogent getur ekki sett eldri útgáfu af Hermes upp aftur.",
-    ahead: "Hermes {{version}} er nýrra en það sem þetta Novogent var prófað með",
+      "Prófaða útgáfan kemur með uppfærslu á Helpovi. Ef þú uppfærir Hermes núna gætu hlutar af Helpovi hætt að virka og Helpovi getur ekki sett eldri útgáfu af Hermes upp aftur.",
+    ahead: "Hermes {{version}} er nýrra en það sem þetta Helpovi var prófað með",
     aheadFine:
-      "Allt sem Novogent notar í Hermes er enn til staðar. Hér sést þó ekki ef Hermes hagar sér öðruvísi en áður.",
-    aheadUnknown: "Novogent gat ekki athugað hvort allt sem það notar í Hermes sé enn til staðar.",
+      "Allt sem Helpovi notar í Hermes er enn til staðar. Hér sést þó ekki ef Hermes hagar sér öðruvísi en áður.",
+    aheadUnknown: "Helpovi gat ekki athugað hvort allt sem það notar í Hermes sé enn til staðar.",
     aheadAffected:
-      "Þessir hlutar virka hugsanlega ekki fyrr en Novogent er uppfært: {{parts}}. Hermes býður ekki lengur upp á eitthvað sem þeir nota.",
+      "Þessir hlutar virka hugsanlega ekki fyrr en Helpovi er uppfært: {{parts}}. Hermes býður ekki lengur upp á eitthvað sem þeir nota.",
     part: {
       connection: "tengingin við Hermes",
-      plugin: "Novogent-viðbótin í Hermes",
+      plugin: "Helpovi-viðbótin í Hermes",
       chat: "spjall",
       bots: "Bottar",
       groups: "hópar",
@@ -924,32 +924,32 @@ export const settings: Translated = {
     cancel: "Hætta við uppfærslu",
     cancelling: "Hættir við uppfærslu…",
     updating: "Uppfærir Hermes…",
-    fitting: "Hermes hefur verið uppfært. Novogent býr sig undir að nota það…",
+    fitting: "Hermes hefur verið uppfært. Helpovi býr sig undir að nota það…",
     steps: "Skrefin hjá Hermes",
     passed: "Þetta er ekki lengur í boði.",
-    restarting: "Nýja Hermes er komið inn. Novogent endurræsist til að nota það…",
-    restartingVersion: "Hermes {{version}} er komið inn. Novogent endurræsist til að nota það…",
+    restarting: "Nýja Hermes er komið inn. Helpovi endurræsist til að nota það…",
+    restartingVersion: "Hermes {{version}} er komið inn. Helpovi endurræsist til að nota það…",
     done: "Nýja Hermes er tilbúið og Bottarnir þínir eru aftur í sambandi.",
     doneVersion: "Hermes {{version}} er tilbúið og Bottarnir þínir eru aftur í sambandi.",
     note: "Hermes skildi eftir eitt atriði fyrir þig:",
     notReached:
-      "Hermes var uppfært, en Novogent nær ekki sambandi við það enn. Lagaðu tenginguna til að koma því í gang.",
+      "Hermes var uppfært, en Helpovi nær ekki sambandi við það enn. Lagaðu tenginguna til að koma því í gang.",
     failed: "Uppfærslunni lauk ekki. Ef Botti svarar ekki skaltu laga tenginguna.",
     refused: "Hermes hóf ekki uppfærsluna.",
-    lost: "Novogent missti sjónar á uppfærslunni. Athugaðu aftur eftir andartak og lagaðu tenginguna ef Botti svarar ekki.",
+    lost: "Helpovi missti sjónar á uppfærslunni. Athugaðu aftur eftir andartak og lagaðu tenginguna ef Botti svarar ekki.",
     cancelled: "Hætt var við uppfærsluna. Ekkert breyttist.",
     notInstalled:
-      "Þessi netþjónn keyrir ekki úr uppsetningu sem Novogent getur uppfært. Hermes er því uppfært þar sem það var sett upp.",
+      "Þessi netþjónn keyrir ekki úr uppsetningu sem Helpovi getur uppfært. Hermes er því uppfært þar sem það var sett upp.",
     elsewhere:
       "Þetta Hermes er ekki uppfært héðan heldur með því sem keyrir það, til dæmis gámamyndinni.",
     hermesSays: "Svar frá Hermes",
   },
   whatsNew: {
     title: "Nýjungar",
-    heading: "Nýtt í Novogent {{version}}",
-    intro: "Novogent var uppfært. Þetta er nýtt.",
+    heading: "Nýtt í Helpovi {{version}}",
+    intro: "Helpovi var uppfært. Þetta er nýtt.",
     row: "Nýjungar",
-    rowHint: "Það sem þessi útgáfa af Novogent bætti við",
+    rowHint: "Það sem þessi útgáfa af Helpovi bætti við",
     done: "Ég skil",
     open: "Opna",
     notes: {
@@ -1019,11 +1019,11 @@ export const settings: Translated = {
       },
       securityUpdates: {
         title: "Öryggisuppfærslur eru settar upp sjálfkrafa",
-        body: "Novogent setur nú sjálfkrafa upp eigin öryggisuppfærslur og lætur eigandann vita. Ef það er ekki hægt, til dæmis í Docker, fær eigandinn tilkynningu um hvað þarf að gera. Eigandinn getur slökkt á þessu undir Stillingar > Netþjónn.",
+        body: "Helpovi setur nú sjálfkrafa upp eigin öryggisuppfærslur og lætur eigandann vita. Ef það er ekki hægt, til dæmis í Docker, fær eigandinn tilkynningu um hvað þarf að gera. Eigandinn getur slökkt á þessu undir Stillingar > Netþjónn.",
       },
       botsCall: {
         title: "Bottar geta hringt í þig",
-        body: "Botti getur hringt í þig í Novogent þegar þú hefur beðið um það eða þegar eitthvað mikilvægt kemur upp. Þú velur hvaða Bottar mega hringja og hvenær.",
+        body: "Botti getur hringt í þig í Helpovi þegar þú hefur beðið um það eða þegar eitthvað mikilvægt kemur upp. Þú velur hvaða Bottar mega hringja og hvenær.",
       },
       setupInChat: {
         title: "Uppsetning í spjalli við Botta",
@@ -1035,7 +1035,7 @@ export const settings: Translated = {
       },
       cardsEverywhere: {
         title: "Teiknuð kort bíða ekki eftir öðrum",
-        body: "Kort sem Botti teiknar bíður ekki lengur eftir letri eða stílum af öðru vefsvæði og birtist líka þegar þú opnar Novogent á veffangi án https.",
+        body: "Kort sem Botti teiknar bíður ekki lengur eftir letri eða stílum af öðru vefsvæði og birtist líka þegar þú opnar Helpovi á veffangi án https.",
       },
       repliesStay: {
         title: "Svörin haldast á sínum stað",
@@ -1043,7 +1043,7 @@ export const settings: Translated = {
       },
       onAMac: {
         title: "Prófað á Mac",
-        body: "Novogent hefur nú verið keyrt á Mac með Apple silicon: tölvuforritið, netþjónninn í bakgrunni, uppfærslurnar og Cloudflare Tunnel.",
+        body: "Helpovi hefur nú verið keyrt á Mac með Apple silicon: tölvuforritið, netþjónninn í bakgrunni, uppfærslurnar og Cloudflare Tunnel.",
       },
       pullToRefresh: {
         title: "Dragðu niður til að endurhlaða í síma",
@@ -1120,7 +1120,7 @@ export const settings: Translated = {
     },
   },
   about: {
-    title: "Um Novogent",
+    title: "Um Helpovi",
     versionRow: "Útgáfa",
     hermes: "Hermes",
     connection: "Tenging",
@@ -1130,7 +1130,7 @@ export const settings: Translated = {
     chatsLine: "Í Hermes á þessum netþjóni.",
     license: "Leyfi",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Til notkunar í atvinnuskyni þarf viðskiptaleyfi frá Novogent.",
+      "PolyForm Noncommercial 1.0.0. Til notkunar í atvinnuskyni þarf viðskiptaleyfi frá Helpovi.",
     diagnostics: "Sækja greiningarskrá",
     diagnosticsPreparing: "Undirbýr…",
     diagnosticsFooter:

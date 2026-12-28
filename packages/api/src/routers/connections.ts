@@ -64,7 +64,7 @@ const accountInput = botInput.extend({ accountId: hostedAccountIdSchema });
 
 /**
  * The sign-in comes back with its code to the return page, so it may only point at an origin this
- * installation serves; any other address would hand the code to a site Novogent does not control.
+ * installation serves; any other address would hand the code to a site Helpovi does not control.
  * A Bot's call never sets it: the Bot can only guess it on the server, and a sign-in that came back
  * there would reach no page a person has open.
  */
@@ -73,7 +73,7 @@ function trustedReturn(context: Context, origin: string | undefined): string | n
   const wanted = new URL(origin).origin;
   if (!context.trustedOrigins.some((each) => new URL(each).origin === wanted)) {
     throw new ORPCError("BAD_REQUEST", {
-      message: "This address is not one Novogent serves; open Novogent from its own address.",
+      message: "This address is not one Helpovi serves; open Helpovi from its own address.",
     });
   }
   return wanted;
@@ -94,7 +94,7 @@ function signedIn(context: Context): void {
 }
 
 export const connectionsRouter = {
-  /** The connections Novogent offers by name and the connections this Bot has. */
+  /** The connections Helpovi offers by name and the connections this Bot has. */
   overview: protectedProcedure
     .input(botInput)
     .output(connectionsOverviewSchema)
@@ -154,7 +154,7 @@ export const connectionsRouter = {
     }),
 
   /**
-   * Adds a connection Novogent offers by name to the Bot and starts its sign-in, or signs a
+   * Adds a connection Helpovi offers by name to the Bot and starts its sign-in, or signs a
    * connection the Bot already has in again. The sign-in returns to `returnOrigin`'s return page.
    */
   connect: superadminProcedure
@@ -179,7 +179,7 @@ export const connectionsRouter = {
   addByAddress: superadminProcedure
     .use(
       onOwnDevice("/bots/$botId/connections", {
-        also: "connections.connect adds one Novogent offers by name; for a server that needs a key, request_secret opens a card that shows them its address and takes the key.",
+        also: "connections.connect adds one Helpovi offers by name; for a server that needs a key, request_secret opens a card that shows them its address and takes the key.",
       }),
     )
     .input(botInput.extend({ ...byAddress.shape, returnOrigin: returnOriginSchema }))

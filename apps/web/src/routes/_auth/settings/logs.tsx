@@ -1,9 +1,9 @@
-import { isErrorLine, useAccessStatus, useServerLog } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Select } from "@novogent/ui/components/select";
+import { isErrorLine, useAccessStatus, useServerLog } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Select } from "@helpovi/ui/components/select";
 import { createFileRoute } from "@tanstack/react-router";
 import { RefreshCw } from "lucide-react";
 import { useLayoutEffect, useRef } from "react";
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/_auth/settings/logs")({
 });
 
 /**
- * The owner reads the newest lines of Hermes's logs, each Bot's, and of Novogent's own server where
+ * The owner reads the newest lines of Hermes's logs, each Bot's, and of Helpovi's own server where
  * its installation keeps one: the log, the Bot, the lowest level and words to look for narrow them.
  */
 function LogsScreen() {

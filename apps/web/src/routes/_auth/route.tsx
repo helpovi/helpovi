@@ -1,4 +1,4 @@
-import { keepStorageFor } from "@novogent/core";
+import { keepStorageFor } from "@helpovi/core";
 import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 
 import { WhatsNewOnUpdate } from "@/components/settings/whats-new";

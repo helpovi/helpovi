@@ -1,6 +1,6 @@
-import { AuthRefusal, refusalKey, usePasskeyList, useRefreshAuth } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { AuthRefusal, refusalKey, usePasskeyList, useRefreshAuth } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useMutation } from "@tanstack/react-query";
 import { KeyRound, Plus } from "lucide-react";
 import { useState } from "react";

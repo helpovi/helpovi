@@ -1,4 +1,4 @@
-import type { teammates } from "@novogent/hermes";
+import type { teammates } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 
 import type { Access } from "../access/access";

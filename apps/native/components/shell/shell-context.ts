@@ -1,4 +1,4 @@
-import type { SpeechLanguage } from "@novogent/api/schemas/appearance";
+import type { SpeechLanguage } from "@helpovi/api/schemas/appearance";
 import type {
   AccessRequestsState,
   AppearanceState,
@@ -6,8 +6,8 @@ import type {
   RosterFilter,
   RosterLayout,
   RosterState,
-} from "@novogent/core";
-import type { GiveStart, Naming } from "@novogent/core/queries";
+} from "@helpovi/core";
+import type { GiveStart, Naming } from "@helpovi/core/queries";
 import { createContext, useContext } from "react";
 
 import type { SidePull } from "@/components/side-sheet";

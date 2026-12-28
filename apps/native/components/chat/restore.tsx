@@ -1,18 +1,18 @@
-import type { Checkpoint, CheckpointDiff, FileRestore } from "@novogent/api/schemas/checkpoints";
-import { changedFileName, messageClock } from "@novogent/core";
+import type { Checkpoint, CheckpointDiff, FileRestore } from "@helpovi/api/schemas/checkpoints";
+import { changedFileName, messageClock } from "@helpovi/core";
 import {
   type RestoreRefusal,
   type Snapshots,
   SnapshotsContext,
   useApi,
   useSnapshotRestore,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { CircleAlert, History, Info, RotateCcw } from "lucide-react-native";
 import { useContext, useState } from "react";
 import { View } from "react-native";

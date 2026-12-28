@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Nustatykite Botams kompiuterius",
     body: "Kiekvienas Botas serveryje gauna nedidelį savo darbalaukį. Tai užima apie 200 MB ir įdiegiama vieną kartą. Tada galėsite stebėti, kaip Botai dirba, ir perimti valdymą, kai jiems jūsų prireiks.",
     member:
-      "{{name}} dar neturi kompiuterio. Jį šiame puslapyje gali pridėti „Novogent“ įdiegęs žmogus.",
+      "{{name}} dar neturi kompiuterio. Jį šiame puslapyje gali pridėti „Helpovi“ įdiegęs žmogus.",
     whatTitle: "Kas įdiegiama",
     what: "Virtualus ekranas ir lengvas darbalaukis („TigerVNC“ ir „Xfce“) iš paties serverio paketų tvarkyklės. Kol neįjungsite kurio nors Boto kompiuterio, niekas neveiks.",
     start: "Nustatyti",
@@ -184,7 +184,7 @@ export const computer: Translated = {
     needs: {
       docker: "Serveryje turi būti įdiegta ir veikti „Docker“ arba „Podman“.",
       dockerUnreachable:
-        "Iš ten, kur veikia „Novogent“, „Docker“ nepasiekiama, pvz., jei tai konteineris be savo „Docker“.",
+        "Iš ten, kur veikia „Helpovi“, „Docker“ nepasiekiama, pvz., jei tai konteineris be savo „Docker“.",
       ssh: "Reikia kito kompiuterio adreso ir paskyros, su kuria prisijungti.",
       modal: "Serveryje reikia „Modal“ paskyros rakto.",
       daytona: "Serveryje reikia „Daytona“ paskyros rakto.",

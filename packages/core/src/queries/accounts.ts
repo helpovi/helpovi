@@ -8,9 +8,9 @@ import type {
   ModelChoice,
   PlanOverage,
   Service,
-} from "@novogent/api/schemas/accounts";
-import type { ModelWarning } from "@novogent/api/schemas/models";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/accounts";
+import type { ModelWarning } from "@helpovi/api/schemas/models";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";

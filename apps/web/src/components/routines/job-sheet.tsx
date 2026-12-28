@@ -1,9 +1,9 @@
-import type { Routine } from "@novogent/api/schemas/routines";
-import { JOB_ASKS, LOOK_HOURS, LOOKS_USUAL, type ReadyJob, type SetUpJob } from "@novogent/core";
-import { useJobResult, useJobSetup, useLook, useStartedTopic } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field as TextField, Textarea } from "@novogent/ui/components/field";
+import type { Routine } from "@helpovi/api/schemas/routines";
+import { JOB_ASKS, LOOK_HOURS, LOOKS_USUAL, type ReadyJob, type SetUpJob } from "@helpovi/core";
+import { useJobResult, useJobSetup, useLook, useStartedTopic } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field as TextField, Textarea } from "@helpovi/ui/components/field";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useId, useState, type ReactNode } from "react";
 

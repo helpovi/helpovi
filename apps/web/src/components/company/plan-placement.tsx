@@ -1,7 +1,7 @@
-import type { PlanView } from "@novogent/api/schemas/plans";
-import type { PlanPlacementState, PlanRole as Role } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { PlanView } from "@helpovi/api/schemas/plans";
+import type { PlanPlacementState, PlanRole as Role } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { CircleAlert } from "lucide-react";
 
 import { BotFace } from "@/components/bot-face";

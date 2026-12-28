@@ -14,7 +14,7 @@ import {
   updateCheck,
   vault,
   type HermesHub,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { z } from "zod";
 
 import { profileNameSchema } from "../schemas/bots";

@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Aqbeż",
   welcome: {
-    title: "Iltaqa’ ma’ Novogent",
+    title: "Iltaqa’ ma’ Helpovi",
     body: "Bots li jaħdmu għalik fuq il-kompjuter tiegħek.",
     start: "Ibda",
   },
@@ -11,17 +11,16 @@ export const onboarding: Translated = {
     title: "Irranġah kif tixtieq",
     body: "Agħżel lingwa u dehra. Tista’ tibdilhom meta trid fis-Settings.",
     detected: "Meħuda mil-lingwa ta’ dan l-apparat.",
-    fallback:
-      "Novogent għadu ma jitkellimx bil-lingwa ta’ dan l-apparat, għalhekk jibda bl-Ingliż.",
+    fallback: "Helpovi għadu ma jitkellimx bil-lingwa ta’ dan l-apparat, għalhekk jibda bl-Ingliż.",
     continue: "Kompli",
   },
   ready: {
     title: "Qed jitlesta",
-    body: "Novogent qed jikkonnettja ma’ Hermes.",
+    body: "Helpovi qed jikkonnettja ma’ Hermes.",
     slow: "Għadu għaddej. L-ewwel darba tista’ tieħu minuta jew tnejn.",
     failedTitle: "Hermes mhux qed jirrispondi",
     failedBody:
-      "Is-server ta’ Novogent mhux qed jaqbad ma’ Hermes. Ara li Hermes qed jaħdem u erġa’ pprova.",
+      "Is-server ta’ Helpovi mhux qed jaqbad ma’ Hermes. Ara li Hermes qed jaħdem u erġa’ pprova.",
     retry: "Erġa’ pprova",
     later: "Aqbeż għalissa",
   },
@@ -44,7 +43,7 @@ export const onboarding: Translated = {
     body: "Dan hu l-ewwel Bot li se titkellem miegħu. Tista’ tibdillu ismu meta trid.",
   },
   purpose: {
-    title: "Għalxiex trid tuża Novogent?",
+    title: "Għalxiex trid tuża Helpovi?",
     body: "Skont x’tagħżel jinbidlu l-menu u l-ewwel chat mal-Bot tiegħek. Il-funzjonijiet kollha jibqgħu għad-dispożizzjoni tiegħek.",
     personal: {
       title: "Assistent personali",
@@ -112,7 +111,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "L-ispazju tax-xogħol għadu qed jitlesta",
-    body: "Min installa Novogent għadu ma lestiex. Din il-paġna tkompli waħedha meta jlesti.",
+    body: "Min installa Helpovi għadu ma lestiex. Din il-paġna tkompli waħedha meta jlesti.",
     model: "Għad jonqos: mudell biex il-Bots jaħsbu bih.",
     bot: "Il-Bot prinċipali għadu qed jitlesta.",
     lookAround: "Agħti daqqa t’għajn xorta waħda",

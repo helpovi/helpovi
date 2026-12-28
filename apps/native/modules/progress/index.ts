@@ -16,4 +16,4 @@ declare class ProgressModule extends NativeModule {
  * The progress of long replies on Android's lock screen. Null on an iPhone, and in an app built
  * before this module.
  */
-export const Progress = requireOptionalNativeModule<ProgressModule>("NovogentProgress");
+export const Progress = requireOptionalNativeModule<ProgressModule>("HelpoviProgress");

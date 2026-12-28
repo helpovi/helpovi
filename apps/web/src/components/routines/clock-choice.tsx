@@ -1,4 +1,4 @@
-import type { Routine } from "@novogent/api/schemas/routines";
+import type { Routine } from "@helpovi/api/schemas/routines";
 import {
   dateFormat,
   draftClock,
@@ -7,10 +7,10 @@ import {
   messageClock,
   zoneLabel,
   type RoutineDraft,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 
-import { useCompanyZone } from "@novogent/core/queries";
+import { useCompanyZone } from "@helpovi/core/queries";
 
 import { Choices } from "./controls";
 

@@ -4,10 +4,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { botCard } from "@novogent/db/schema/cards";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { company } from "@novogent/hermes";
+import { user } from "@helpovi/db/schema/auth";
+import { botCard } from "@helpovi/db/schema/cards";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { company } from "@helpovi/hermes";
 import { eq } from "drizzle-orm";
 
 import { BindingError } from "./bindings";
@@ -214,7 +214,7 @@ test("a Bot nobody answered for two weeks raises one follow-up a week, until som
 test("a reminder keeps its own board and Bot across namesakes, duplicate replies and disconnects", async (t) => {
   const { db, owner, installations, connect, roster, second } = await enrollmentFixture(t);
   const first = await installations.resolve();
-  const root = await mkdtemp(join(tmpdir(), "novogent-card-ratings-"));
+  const root = await mkdtemp(join(tmpdir(), "helpovi-card-ratings-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   first.install.home = root;
   const discover = second.discover;

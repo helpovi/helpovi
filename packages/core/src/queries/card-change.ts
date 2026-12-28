@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { CardEvent, CardHandling, CardView } from "@novogent/api/schemas/board";
-import { useTranslation } from "@novogent/i18n";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { CardEvent, CardHandling, CardView } from "@helpovi/api/schemas/board";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation } from "@tanstack/react-query";
 
 import { doneInput, type CheckDraft } from "../company/card-check.ts";

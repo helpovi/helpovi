@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} vas više neće zvati na vaš zahtjev. To možete ponovo dozvoliti u postavkama.",
     over: "Taj poziv je već završen.",
-    failed: "To nije stiglo do Novogenta. Pokušajte ponovo.",
+    failed: "To nije stiglo do Helpovija. Pokušajte ponovo.",
   },
   why: {
     question: "Treba mi vaš odgovor da nastavim.",

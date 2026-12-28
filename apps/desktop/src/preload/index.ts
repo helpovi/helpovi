@@ -2,9 +2,9 @@
  * All a page in the shell can reach. The page runs sandboxed with context isolation; the preload
  * asks the main process once which page it is and exposes only that page's API:
  *
- *   window.novogentDesktop  on the company's Novogent in the main window (apps/web/src/lib/desktop.ts)
+ *   window.helpoviDesktop  on the company's Helpovi in the main window (apps/web/src/lib/desktop.ts)
  *                           and in a small chat window, whose `aside` says so
- *   window.novogentSetup    on the shell's own address page and installer (src/setup/setup.ts)
+ *   window.helpoviSetup    on the shell's own address page and installer (src/setup/setup.ts)
  *
  * Any other page, such as a connection's sign-in in a sign-in window, gets nothing.
  *
@@ -111,11 +111,11 @@ if (answer && inApp) {
   });
 
   contextBridge.exposeInMainWorld(
-    "novogentDesktop",
+    "helpoviDesktop",
     Object.freeze({
       platform,
       version: answer.version,
-      // Only on this computer's Novogent: the address of a picture on this computer, for an <img>.
+      // Only on this computer's Helpovi: the address of a picture on this computer, for an <img>.
       pictureAddress: answer.pictures ? (path: string) => pictureAddress(String(path)) : null,
       setAttention: (attention: unknown) => {
         if (attention === null) waiting = null;
@@ -207,7 +207,7 @@ if (answer && inApp) {
       // the main process itself saw. Nothing here tells the page what the person allowed.
       markMessage: (place: unknown): Promise<unknown> =>
         ipcRenderer.invoke(CHANNELS.deviceMark, place).catch(() => null),
-      // Bots of this computer's own Novogent run here already.
+      // Bots of this computer's own Helpovi run here already.
       openComputer: answer.pictures
         ? null
         : () => gate.once(() => ipcRenderer.send(CHANNELS.openComputer), undefined),
@@ -257,7 +257,7 @@ if (answer && inApp) {
   );
 } else if (answer?.role === "setup") {
   contextBridge.exposeInMainWorld(
-    "novogentSetup",
+    "helpoviSetup",
     Object.freeze({
       state: () => ipcRenderer.invoke(CHANNELS.setupState),
       connect: (address: string, openAtLogin: boolean | null) =>

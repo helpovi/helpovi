@@ -23,7 +23,7 @@ const aroundSchema = z.object({
 });
 export type WordsAround = z.infer<typeof aroundSchema>;
 
-/** What a part of a page is, in Novogent's own words, so a page never names it freely. */
+/** What a part of a page is, in Helpovi's own words, so a page never names it freely. */
 export const PART_ROLES = [
   "heading",
   "text",

@@ -1,13 +1,13 @@
-import type { Database } from "@novogent/db";
-import { serverSetting, type KeepAwakeMode } from "@novogent/db/schema/server";
-import { isWorking, type HermesHub } from "@novogent/hermes";
-import { keepAwakeApplies, wakefulness, type Wakefulness } from "@novogent/installer/keep-awake";
+import type { Database } from "@helpovi/db";
+import { serverSetting, type KeepAwakeMode } from "@helpovi/db/schema/server";
+import { isWorking, type HermesHub } from "@helpovi/hermes";
+import { keepAwakeApplies, wakefulness, type Wakefulness } from "@helpovi/installer/keep-awake";
 import { eq } from "drizzle-orm";
 
 import type { KeepAwake } from "./schemas/health";
 
 // Hermes offers no sleep prevention of its own for a server (its desktop app holds Electron's), so
-// the Novogent server holds the operating system's, and asks the gateway whether a Bot works.
+// the Helpovi server holds the operating system's, and asks the gateway whether a Bot works.
 
 const SERVER = "server";
 export const DEFAULT_KEEP_AWAKE_MODE: KeepAwakeMode = "working";

@@ -1,5 +1,5 @@
-import { pageFindingsSchema, type PageFindings } from "@novogent/api/schemas/pages";
-import { fontStack, PAGE_FONTS, type FrameColor, type PageFontFamily } from "@novogent/tokens/page";
+import { pageFindingsSchema, type PageFindings } from "@helpovi/api/schemas/pages";
+import { fontStack, PAGE_FONTS, type FrameColor, type PageFontFamily } from "@helpovi/tokens/page";
 
 import { readerZone } from "../reader-clock.ts";
 import { CHECK_SCRIPT } from "./frame-check.ts";
@@ -142,11 +142,11 @@ export interface PageFontFace {
 
 /** A message the bridge posts to its host, read from the frame's object or a web view's string. */
 export type FrameMessage =
-  | { type: "novogent:ready"; token: string }
-  | { type: "novogent:height"; token: string; height: number }
-  | { type: "novogent:check"; token: string; findings: PageFindings }
+  | { type: "helpovi:ready"; token: string }
+  | { type: "helpovi:height"; token: string; height: number }
+  | { type: "helpovi:check"; token: string; findings: PageFindings }
   | (PointReport & { token: string })
-  | { type: "novogent:send"; token: string; id: number; prompt: string };
+  | { type: "helpovi:send"; token: string; id: number; prompt: string };
 
 /** What the host answers a prompt with: whether it reached the Bot, or why not. */
 export type FrameAck =
@@ -169,17 +169,17 @@ export function readFrameMessage(data: unknown): FrameMessage | null {
   const { token } = message;
   if (typeof token !== "string") return null;
   switch (message.type) {
-    case "novogent:ready":
+    case "helpovi:ready":
       return { type: message.type, token };
-    case "novogent:height":
+    case "helpovi:height":
       return typeof message.height === "number" && Number.isFinite(message.height)
         ? { type: message.type, token, height: message.height }
         : null;
-    case "novogent:check": {
+    case "helpovi:check": {
       const findings = pageFindingsSchema.safeParse(message.findings);
       return findings.success ? { type: message.type, token, findings: findings.data } : null;
     }
-    case "novogent:send":
+    case "helpovi:send":
       return typeof message.id === "number" && typeof message.prompt === "string"
         ? { type: message.type, token, id: message.id, prompt: message.prompt }
         : null;
@@ -192,7 +192,7 @@ export function readFrameMessage(data: unknown): FrameMessage | null {
 
 /** The host's answer to prompt `id`, for the bridge of the frame with `token`. */
 export const frameAck = (token: string, id: number, ack: FrameAck) => ({
-  type: "novogent:ack" as const,
+  type: "helpovi:ack" as const,
   token,
   id,
   ack,
@@ -200,7 +200,7 @@ export const frameAck = (token: string, id: number, ack: FrameAck) => ({
 
 /** The fonts a host hands the frame with `token` once it is ready. */
 export const frameFonts = (token: string, fonts: PageFontFace[]) => ({
-  type: "novogent:fonts" as const,
+  type: "helpovi:fonts" as const,
   token,
   fonts,
 });
@@ -220,14 +220,14 @@ interface FrameHost {
   token: string;
   /** The longest prompt the host accepts. */
   maxLength: number;
-  /** Whether the host wants to hear how the page came out (`novogent:check`). */
+  /** Whether the host wants to hear how the page came out (`helpovi:check`). */
   checks: boolean;
 }
 
 /**
  * The page's script: it reports the content's height, takes the fonts its host sends, carries
  * `window.hermes.send` and `data-hermes-send` clicks out tagged with the host's token, and gives
- * the page `window.novogent`: the reply's `data`, the person's `locale` and `timeZone` with formats in them,
+ * the page `window.helpovi`: the reply's `data`, the person's `locale` and `timeZone` with formats in them,
  * and `html`, a template tag that escapes every value but another template's markup. While the
  * person points at a part of the page (./point.ts), the picker holds their presses back from it.
  * A web frame posts to its parent and a phone's web view through `ReactNativeWebView`, which
@@ -250,10 +250,10 @@ var last=0,floor=0,wide=0,steps=0,first=0,held=false;
 function tall(){var r=Math.ceil(R.getBoundingClientRect().height),s=R.scrollHeight;
 if(innerWidth!==wide){wide=innerWidth;floor=0;}
 if(s>innerHeight+1&&s>r+1)floor=s;return Math.max(r,floor);}
-function size(){if(held)return;var h=tall();if(Math.abs(h-last)>1){last=h;post({type:"novogent:height",height:h});}}
+function size(){if(held)return;var h=tall();if(Math.abs(h-last)>1){last=h;post({type:"helpovi:height",height:h});}}
 addEventListener("resize",function(){if(held)return;
 if(innerWidth===wide&&tall()-last>1){if(!steps++)first=last;
-if(steps>2){held=true;post({type:"novogent:height",height:first});return;}}else steps=0;size();});
+if(steps>2){held=true;post({type:"helpovi:height",height:first});return;}}else steps=0;size();});
 new ResizeObserver(size).observe(R);
 D.addEventListener("DOMContentLoaded",function(){size();if(D.body)new ResizeObserver(size).observe(D.body);});
 addEventListener("load",size);
@@ -261,26 +261,26 @@ ${POINT_SCRIPT}
 var point=pointer(post);
 function receive(e){var d=e.data;if(typeof d==="string"){try{d=JSON.parse(d);}catch(x){return;}}
 if(!d||d.token!==T)return;
-if(d.type==="novogent:fonts"){d.fonts.forEach(function(f){try{D.fonts.add(new FontFace(f.family,f.bytes,{weight:f.weight,unicodeRange:f.unicodeRange}));}catch(x){}});
+if(d.type==="helpovi:fonts"){d.fonts.forEach(function(f){try{D.fonts.add(new FontFace(f.family,f.bytes,{weight:f.weight,unicodeRange:f.unicodeRange}));}catch(x){}});
 D.fonts.ready.then(size);return;}
-if(d.type==="novogent:point"){point(d);return;}
-if(d.type!=="novogent:ack")return;var w=waiting[d.id];if(w){delete waiting[d.id];w(d.ack);}}
+if(d.type==="helpovi:point"){point(d);return;}
+if(d.type!=="helpovi:ack")return;var w=waiting[d.id];if(w){delete waiting[d.id];w(d.ack);}}
 addEventListener("message",receive);D.addEventListener("message",receive);
 function send(p){return new Promise(function(r){var id=++seq;waiting[id]=r;
-if(!post({type:"novogent:send",id:id,prompt:String(p==null?"":p)})){delete waiting[id];r({ok:false,error:"undelivered"});}});}
+if(!post({type:"helpovi:send",id:id,prompt:String(p==null?"":p)})){delete waiting[id];r({ok:false,error:"undelivered"});}});}
 window.hermes={send:send,maxLength:${host.maxLength}};
 D.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("[data-hermes-send]"):null;
 if(el){e.preventDefault();send(el.getAttribute("data-hermes-send"));}});
 function nf(o){try{return new Intl.NumberFormat(L,o);}catch(x){return new Intl.NumberFormat(undefined,o);}}
 ${HTML_TAG}
-window.novogent={data:${scriptJson(data)},locale:L,timeZone:Z,html:html,format:{
+window.helpovi={data:${scriptJson(data)},locale:L,timeZone:Z,html:html,format:{
 number:function(v,d){return nf({maximumFractionDigits:d==null?2:d}).format(v);},
 money:function(v,c){return nf({style:"currency",currency:c,trailingZeroDisplay:"stripIfInteger"}).format(v);},
 percent:function(v,d){return nf({style:"percent",maximumFractionDigits:d==null?1:d}).format(v/100);},
 compact:function(v){return nf({notation:"compact",maximumFractionDigits:1}).format(v);},
 date:function(v){return new Intl.DateTimeFormat(L,{dateStyle:"medium",timeZone:DAY.test(v)?"UTC":Z}).format(new Date(v));}}};
-${host.checks ? `(${CHECK_SCRIPT})(function(f){f.scheme=S;post({type:"novogent:check",findings:f});});` : ""}
-post({type:"novogent:ready"});
+${host.checks ? `(${CHECK_SCRIPT})(function(f){f.scheme=S;post({type:"helpovi:check",findings:f});});` : ""}
+post({type:"helpovi:ready"});
 })();`;
   return `<script>${script}</script>`;
 }

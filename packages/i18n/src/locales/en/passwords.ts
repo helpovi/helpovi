@@ -100,7 +100,7 @@ export const passwords = {
   },
   keys: {
     title: "Keys",
-    note: "Connections and services keep the keys they gave {{name}} here, next to the keys you add for its commands. Novogent never shows a key’s value.",
+    note: "Connections and services keep the keys they gave {{name}} here, next to the keys you add for its commands. Helpovi never shows a key’s value.",
     empty:
       "No keys yet. When {{name}} adds a connection that needs one, its key shows here. Add a key yourself for a script or a command.",
     add: "Add a key",

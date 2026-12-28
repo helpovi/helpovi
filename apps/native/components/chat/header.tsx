@@ -1,20 +1,20 @@
-import type { AskFirstState, ControlTarget, Goal, Loop } from "@novogent/api/schemas/chat";
-import type { Thinking } from "@novogent/api/schemas/models";
+import type { AskFirstState, ControlTarget, Goal, Loop } from "@helpovi/api/schemas/chat";
+import type { Thinking } from "@helpovi/api/schemas/models";
 import {
   useApi,
   useLoopWords,
   useRoutineWords,
   useTopic,
   useTopicName,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import type { BotFaceState } from "@novogent/tokens";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Menu } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import type { BotFaceState } from "@helpovi/tokens";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Menu } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   CheckCheck,
   Copy,

@@ -1,9 +1,9 @@
-import type { AvailableComputer } from "@novogent/api/schemas/computer";
-import { useComputerStill } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
+import type { AvailableComputer } from "@helpovi/api/schemas/computer";
+import { useComputerStill } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
 import { EyeOff, Maximize2, Monitor } from "lucide-react-native";
 import { Image, View } from "react-native";
 

@@ -1,9 +1,9 @@
-import type { MessagingOverview } from "@novogent/api/schemas/messaging";
-import { useMessagingGateway } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+import type { MessagingOverview } from "@helpovi/api/schemas/messaging";
+import { useMessagingGateway } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import { type LucideIcon, Power, RotateCw } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { View } from "react-native";

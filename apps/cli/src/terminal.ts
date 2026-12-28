@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { toQR } from "toqr";
 
 /**
- * The `novogent` package this command runs from: `bin/novogent.mjs` sits one folder below it, beside
+ * The `helpovi` package this command runs from: `bin/helpovi.mjs` sits one folder below it, beside
  * `server/`, `web/`, `hermes-plugin/`, `migrations/` and `templates/`.
  */
 export function packageRoot(): string {

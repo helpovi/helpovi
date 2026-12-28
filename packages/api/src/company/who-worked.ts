@@ -1,5 +1,5 @@
-import { workUsage as record } from "@novogent/db/schema/work-usage";
-import { workUsage } from "@novogent/hermes";
+import { workUsage as record } from "@helpovi/db/schema/work-usage";
+import { workUsage } from "@helpovi/hermes";
 import { gt } from "drizzle-orm";
 
 import type { Access } from "../access/access";

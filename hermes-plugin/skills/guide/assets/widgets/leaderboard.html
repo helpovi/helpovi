@@ -4,7 +4,7 @@ Data: {"title": "Top campaigns", "period": "Last 7 days", "unit": "clicks", "row
 -->
 <main data-surface="card" data-width="440"></main>
 <script>
-  const { data, html, format } = window.novogent;
+  const { data, html, format } = window.helpovi;
   const rows = [...data.rows].sort((a, b) => b.value - a.value);
   document.querySelector("main").innerHTML = html`
     <header class="flex items-center gap-3">

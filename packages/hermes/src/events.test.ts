@@ -5,7 +5,7 @@ import { normalizeEvent, shortArgs } from "./events";
 
 test("an ended lesson's step names the lesson, and another action's input stays out", () => {
   const lesson = "lesson-0123456789abcdef";
-  const args = (action: string) => shortArgs("run_novogent_action", { action, input: { lesson } });
+  const args = (action: string) => shortArgs("run_helpovi_action", { action, input: { lesson } });
   assert.deepEqual(args("lessons.finish"), { action: "lessons.finish", lesson });
   assert.deepEqual(args("lessons.keep"), { action: "lessons.keep" });
 });
@@ -107,7 +107,7 @@ const switched = (text: string) =>
     payload: { kind: "fallback", text },
   });
 
-test("a switch to a backup model names both models and a cause Novogent knows", () => {
+test("a switch to a backup model names both models and a cause Helpovi knows", () => {
   assert.deepEqual(
     switched(
       "! Model fallback: claude-opus-5 via anthropic could not respond (rate limit: HTTP 429 (try later)); using openai/gpt-6 via openrouter. Primary retry eligible in ~60 s; recovery is not guaranteed.",

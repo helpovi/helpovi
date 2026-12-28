@@ -1,6 +1,6 @@
-import { type BoardColumn, boardColumnSchema } from "@novogent/api/schemas/board";
-import { COMPANY_BOT_ID } from "@novogent/api/schemas/bot-id";
-import { CARD_ID } from "@novogent/api/schemas/card-id";
+import { type BoardColumn, boardColumnSchema } from "@helpovi/api/schemas/board";
+import { COMPANY_BOT_ID } from "@helpovi/api/schemas/bot-id";
+import { CARD_ID } from "@helpovi/api/schemas/card-id";
 import { router, useLocalSearchParams } from "expo-router";
 
 import { type BoardSearch, BoardScreen } from "@/components/board/board";

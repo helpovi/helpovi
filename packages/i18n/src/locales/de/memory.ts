@@ -154,7 +154,7 @@ export const memory: Translated = {
       undated: "{{who}} hat den letzten Tag entfernt",
       forgot: "Vergessen von {{who}}",
       undid: "Änderung rückgängig gemacht von {{who}}",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Rückgängig gemacht",
     },
   },
@@ -201,13 +201,13 @@ export const memory: Translated = {
       "Wähle dafür zuerst die Modelle des Gedächtnisses. Richte es dann auf diesem Computer ein oder nutze ein Honcho, das bei dir schon läuft.",
     ownHoncho: "Eigenes laufendes Honcho nutzen",
     offNotAdmin:
-      "Das Gedächtnis ist aus. Die Person, die Novogent eingerichtet hat, kann es hier einschalten.",
+      "Das Gedächtnis ist aus. Die Person, die Helpovi eingerichtet hat, kann es hier einschalten.",
     connect: "Einschalten",
     address: "Honcho-Adresse",
     addressHint: "Unter dieser Adresse antwortet dein Honcho, z. B. https://honcho.example.com.",
     companyWorkspace: "Gemeinsamer Honcho-Workspace",
     companyWorkspaceHint:
-      "Der Honcho-Workspace, den sich alle mit diesem Novogent-Server verbundenen Computer teilen.",
+      "Der Honcho-Workspace, den sich alle mit diesem Helpovi-Server verbundenen Computer teilen.",
     companyKey: "Schlüssel des gemeinsamen Workspace",
     privateWorkspace: "Workspace dieses Computers",
     privateWorkspaceHint:
@@ -226,7 +226,7 @@ export const memory: Translated = {
       "Diese Workspaces lassen sich nicht zusammen nutzen. Jeder Bereich des Gedächtnisses braucht einen eigenen.",
     notReachable: "Unter dieser Adresse hat kein Honcho geantwortet.",
     ownAddress:
-      "Das ist die Adresse von Novogent, die Honcho bekommt. Gib die Adresse ein, unter der Honcho selbst antwortet.",
+      "Das ist die Adresse von Helpovi, die Honcho bekommt. Gib die Adresse ein, unter der Honcho selbst antwortet.",
     failed: "Das Gedächtnis konnte nicht eingeschaltet werden. Versuch es noch einmal.",
     linked: {
       title: "Andere Computer",
@@ -324,7 +324,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Gedächtnis auf diesem Computer",
-    body: "Novogent richtet Honcho in Docker auf dem eigenen Computer ein, verbindet es und schaltet das Gedächtnis ein. Von außen ist nichts davon erreichbar.",
+    body: "Helpovi richtet Honcho in Docker auf dem eigenen Computer ein, verbindet es und schaltet das Gedächtnis ein. Von außen ist nichts davon erreichbar.",
     action: "Gedächtnis einrichten",
     again: "Erneut versuchen",
     needsModels: "Wähle zuerst oben das Sprachmodell und das Suchmodell des Gedächtnisses.",
@@ -340,22 +340,22 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Dieses Novogent läuft ohne Installationsordner und kann Honcho deshalb nicht selbst einrichten. Nutze unten ein Honcho, das du selbst betreibst.",
+        "Dieses Helpovi läuft ohne Installationsordner und kann Honcho deshalb nicht selbst einrichten. Nutze unten ein Honcho, das du selbst betreibst.",
       unsupported:
-        "Unter Linux und macOS richtet Novogent Honcho selbst ein. Nutze auf diesem Computer unten ein Honcho, das du selbst betreibst.",
+        "Unter Linux und macOS richtet Helpovi Honcho selbst ein. Nutze auf diesem Computer unten ein Honcho, das du selbst betreibst.",
       noDocker:
         "Das Gedächtnis läuft auf Honcho in Docker, und auf diesem Computer fehlt Docker mit Compose. Bitte deinen Haupt-Bot, das Gedächtnis einzurichten, oder installiere Docker selbst und prüfe es dann noch einmal.",
       dockerStopped:
         "Docker ist installiert, läuft aber nicht. Starte es und prüfe es dann noch einmal.",
       dockerDenied:
-        "Docker lässt das Benutzerkonto nicht zu, unter dem Novogent läuft. Füge es zur Gruppe docker hinzu, starte Novogent neu und prüfe es dann noch einmal.",
+        "Docker lässt das Benutzerkonto nicht zu, unter dem Helpovi läuft. Füge es zur Gruppe docker hinzu, starte Helpovi neu und prüfe es dann noch einmal.",
     },
     problems: {
-      notInstalled: "Dieses Novogent läuft ohne Installationsordner.",
-      unsupported: "Novogent richtet Honcho nur unter Linux und macOS selbst ein.",
+      notInstalled: "Dieses Helpovi läuft ohne Installationsordner.",
+      unsupported: "Helpovi richtet Honcho nur unter Linux und macOS selbst ein.",
       noDocker: "Auf diesem Computer fehlt Docker mit Compose.",
       dockerStopped: "Docker läuft nicht. Starte es und versuch es noch einmal.",
-      dockerDenied: "Docker lässt das Benutzerkonto nicht zu, unter dem Novogent läuft.",
+      dockerDenied: "Docker lässt das Benutzerkonto nicht zu, unter dem Helpovi läuft.",
       memoryOn: "Das Gedächtnis ist schon an.",
       noModels: "Wähle zuerst das Sprachmodell und das Suchmodell des Gedächtnisses.",
       portsBusy:
@@ -363,7 +363,7 @@ export const memory: Translated = {
       download:
         "Honcho konnte nicht heruntergeladen werden. Prüfe die Internetverbindung und versuch es noch einmal.",
       start:
-        "Honcho ist nicht gestartet. Versuch es noch einmal. Der Grund steht im Protokoll von Novogent.",
+        "Honcho ist nicht gestartet. Versuch es noch einmal. Der Grund steht im Protokoll von Helpovi.",
       timeout: "Honcho hat nicht rechtzeitig geantwortet. Versuch es noch einmal.",
       connect:
         "Honcho läuft, aber das Gedächtnis konnte nicht eingeschaltet werden. Versuch es noch einmal.",
@@ -398,7 +398,7 @@ export const memory: Translated = {
     perMillion: "{{price}} pro Million Tokens",
     reads: "liest bis zu {{tokens}} Tokens",
     sizeNote:
-      "Das Gedächtnis sucht mit Vektoren aus {{dimensions}} Zahlen. Novogent testet das gewählte Modell zuerst und übernimmt es nur, wenn es in dieser Größe antwortet.",
+      "Das Gedächtnis sucht mit Vektoren aus {{dimensions}} Zahlen. Helpovi testet das gewählte Modell zuerst und übernimmt es nur, wenn es in dieser Größe antwortet.",
     typeOne: "Ein Modell nutzen, das nicht in der Liste steht",
     embeddingNote:
       "Wähle es am besten nur einmal: Bisherige Erinnerungen wurden mit dem alten Modell erfasst, und ein neues findet sie schlechter.",

@@ -1,12 +1,12 @@
-import { fileCategory } from "@novogent/api/schemas/file-kinds";
-import { CARD_ANSWER_MAX } from "@novogent/api/schemas/hub";
-import { withFiles, type AnswerFile } from "@novogent/core";
-import type { ComingFile, FieldFiles } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui/components/button";
-import { Textarea } from "@novogent/ui/components/field";
-import { Spinner } from "@novogent/ui/components/spinner";
-import { cn } from "@novogent/ui/lib/utils";
+import { fileCategory } from "@helpovi/api/schemas/file-kinds";
+import { CARD_ANSWER_MAX } from "@helpovi/api/schemas/hub";
+import { withFiles, type AnswerFile } from "@helpovi/core";
+import type { ComingFile, FieldFiles } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui/components/button";
+import { Textarea } from "@helpovi/ui/components/field";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Paperclip, RotateCw, X } from "lucide-react";
 import { useRef, useState, type ComponentProps, type DragEvent } from "react";
 

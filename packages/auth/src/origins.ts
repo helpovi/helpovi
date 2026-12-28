@@ -6,7 +6,7 @@ export type AuthConfig = {
   /** Comma-separated extra origins (tunnel domain, desktop shell). */
   TRUSTED_ORIGINS?: string;
   /** The code the installation's first sign-up must carry; without one, the first sign-up is open. */
-  NOVOGENT_OWNER_CODE?: string;
+  HELPOVI_OWNER_CODE?: string;
 };
 
 /** Origins of the Expo development apps; trusted only while developing. */
@@ -24,12 +24,12 @@ export function trustedOriginsFor(env: AuthConfig): string[] {
   for (const origin of extra) {
     if (!/^[a-z][a-z0-9+.-]*:\/\/\S*$/i.test(origin)) {
       throw new Error(
-        `TRUSTED_ORIGINS: "${origin}" is not an origin such as https://novogent.example`,
+        `TRUSTED_ORIGINS: "${origin}" is not an origin such as https://helpovi.example`,
       );
     }
   }
   const development = env.NODE_ENV === "development" ? DEVELOPMENT_ORIGINS : [];
-  return [...new Set([env.CORS_ORIGIN, ...extra, "novogent://", ...development])];
+  return [...new Set([env.CORS_ORIGIN, ...extra, "helpovi://", ...development])];
 }
 
 /**

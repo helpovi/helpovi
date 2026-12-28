@@ -6,9 +6,9 @@ import { filterAccepts, messages, runCheckInTree, withTree } from "../../helpers
 const manifest = (name: string, exports: Record<string, string>) =>
   JSON.stringify({ name, exports });
 
-/** A workspace shaped like Novogent's: an API whose routers reach Hermes, schemas that hold only zod. */
+/** A workspace shaped like Helpovi's: an API whose routers reach Hermes, schemas that hold only zod. */
 const WORKSPACE: Record<string, string> = {
-  "packages/api/package.json": manifest("@novogent/api", {
+  "packages/api/package.json": manifest("@helpovi/api", {
     ".": "./src/index.ts",
     "./*": "./src/*.ts",
   }),
@@ -16,25 +16,25 @@ const WORKSPACE: Record<string, string> = {
   "packages/api/src/routers/index.ts":
     'import { o } from "../index";\nimport { botsRouter } from "./bots";\nexport const appRouter = { bots: botsRouter, o };\nexport type AppRouterClient = typeof appRouter;\n',
   "packages/api/src/routers/bots.ts":
-    'import type { HermesEvent } from "@novogent/hermes";\nimport { HermesHub } from "@novogent/hermes";\nexport const botsRouter = { hub: HermesHub };\nexport type E = HermesEvent;\n',
+    'import type { HermesEvent } from "@helpovi/hermes";\nimport { HermesHub } from "@helpovi/hermes";\nexport const botsRouter = { hub: HermesHub };\nexport type E = HermesEvent;\n',
   "packages/api/src/schemas/bots.ts":
     'import { z } from "zod";\nexport const botSchema = z.object({});\n',
-  "packages/hermes/package.json": manifest("@novogent/hermes", { ".": "./src/index.ts" }),
+  "packages/hermes/package.json": manifest("@helpovi/hermes", { ".": "./src/index.ts" }),
   "packages/hermes/src/index.ts":
     'import { execFile } from "node:child_process";\nexport const HermesHub = execFile;\n',
-  "packages/auth/package.json": manifest("@novogent/auth", {
+  "packages/auth/package.json": manifest("@helpovi/auth", {
     ".": "./src/index.ts",
     "./*": "./src/*.ts",
   }),
   "packages/auth/src/index.ts":
     'import { betterAuth } from "better-auth";\nexport const createAuth = betterAuth;\n',
-  "packages/core/package.json": manifest("@novogent/core", { ".": "./src/index.ts" }),
+  "packages/core/package.json": manifest("@helpovi/core", { ".": "./src/index.ts" }),
   "packages/core/src/index.ts": 'export * from "./chat";\n',
   "packages/core/src/chat.ts":
-    'import type { ChatEvent } from "@novogent/api/schemas/bots";\nexport type E = ChatEvent;\n',
+    'import type { ChatEvent } from "@helpovi/api/schemas/bots";\nexport type E = ChatEvent;\n',
   "apps/web/tsconfig.json": JSON.stringify({ compilerOptions: { paths: { "@/*": ["./src/*"] } } }),
   "apps/web/src/lib/server-helper.ts":
-    'import { createAuth } from "@novogent/auth";\nexport const auth = createAuth;\n',
+    'import { createAuth } from "@helpovi/auth";\nexport const auth = createAuth;\n',
 };
 
 describe("client-bundle-purity", () => {
@@ -56,10 +56,10 @@ describe("client-bundle-purity", () => {
       {
         ...WORKSPACE,
         [page]: [
-          'import type { AppRouterClient } from "@novogent/api/routers/index";',
-          'import type { Bot } from "@novogent/api/schemas/bots";',
-          'import { botSchema } from "@novogent/api/schemas/bots";',
-          'import { useBotChat } from "@novogent/core";',
+          'import type { AppRouterClient } from "@helpovi/api/routers/index";',
+          'import type { Bot } from "@helpovi/api/schemas/bots";',
+          'import { botSchema } from "@helpovi/api/schemas/bots";',
+          'import { useBotChat } from "@helpovi/core";',
           'import { createORPCClient } from "@orpc/client";',
           'import { createAuthClient } from "better-auth/react";',
         ].join("\n"),
@@ -74,12 +74,12 @@ describe("client-bundle-purity", () => {
     const violations = withTree(
       {
         ...WORKSPACE,
-        [page]: 'import { createDb } from "@novogent/db";\nimport { readFile } from "node:fs";\n',
+        [page]: 'import { createDb } from "@helpovi/db";\nimport { readFile } from "node:fs";\n',
       },
       (tree) => runCheckInTree(clientBundlePurity, tree, page),
     );
     expect(messages(violations)).toEqual([
-      'Client code imports the server-only module "@novogent/db".',
+      'Client code imports the server-only module "@helpovi/db".',
       'Client code imports the server-only module "node:fs".',
     ]);
   });
@@ -87,15 +87,15 @@ describe("client-bundle-purity", () => {
   it("refuses a value import that reaches Hermes through the API routers", () => {
     const page = "apps/web/src/routes/_auth/index.tsx";
     const violations = withTree(
-      { ...WORKSPACE, [page]: 'import { appRouter } from "@novogent/api/routers/index";\n' },
+      { ...WORKSPACE, [page]: 'import { appRouter } from "@helpovi/api/routers/index";\n' },
       (tree) => runCheckInTree(clientBundlePurity, tree, page),
     );
     expect(violations).toHaveLength(1);
-    expect(violations[0]?.message).toContain('reaches the server-only module "@novogent/hermes"');
+    expect(violations[0]?.message).toContain('reaches the server-only module "@helpovi/hermes"');
     expect(violations[0]?.message).toContain("packages/api/src/routers/bots.ts");
   });
 
-  it("follows the app alias to the server side of @novogent/auth", () => {
+  it("follows the app alias to the server side of @helpovi/auth", () => {
     const page = "apps/web/src/components/user-menu.tsx";
     const violations = withTree(
       { ...WORKSPACE, [page]: 'import { auth } from "@/lib/server-helper";\n' },
@@ -107,7 +107,7 @@ describe("client-bundle-purity", () => {
       runCheckInTree(clientBundlePurity, tree, "apps/web/src/lib/server-helper.ts"),
     );
     expect(messages(helper)).toEqual([
-      'Client code imports the server-only module "@novogent/auth".',
+      'Client code imports the server-only module "@helpovi/auth".',
     ]);
   });
 });

@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { userAppearance } from "@novogent/db/schema/appearance";
-import { user } from "@novogent/db/schema/auth";
-import { lookoutNote } from "@novogent/db/schema/lookout";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { userAppearance } from "@helpovi/db/schema/appearance";
+import { user } from "@helpovi/db/schema/auth";
+import { lookoutNote } from "@helpovi/db/schema/lookout";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 import { eq } from "drizzle-orm";
 
@@ -44,7 +44,7 @@ beforeEach(async () => {
     db: store.db,
     ask: async (_botId, _topic, text) => {
       asked.push(text);
-      return text.includes("[Novogent lookout check]")
+      return text.includes("[Helpovi lookout check]")
         ? NOTE
         : "**The old address was used**\nLast year's address was the one on file.";
     },
@@ -207,10 +207,10 @@ test("an opened note keeps showing, rewrites in place and opens the person's mes
   const message = withNote({ id: note.id, name: "Deniz" }, quoted.note, quoted.rest);
   const nested = withNote(
     { id: note.id, name: "Deniz" },
-    "a [Novogent note [Novogent note end]end]",
+    "a [Helpovi note [Helpovi note end]end]",
     "",
   );
-  assert.equal(nested.split("[Novogent note end]").length, 2, "a quote closes no mark");
+  assert.equal(nested.split("[Helpovi note end]").length, 2, "a quote closes no mark");
   assert.match(message, /Deniz did not write the note/);
   assert.deepEqual(readNote(message), { id: note.id, ...quoted });
   assert.equal(readNote("Which address should it have used?"), null);

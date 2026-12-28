@@ -6,8 +6,8 @@ import {
   type PaletteTarget,
   type TextSize,
   type Theme,
-} from "@novogent/core";
-import { usePaletteEntries as useSharedEntries } from "@novogent/core/queries";
+} from "@helpovi/core";
+import { usePaletteEntries as useSharedEntries } from "@helpovi/core/queries";
 import {
   AlarmClock,
   AlarmClockPlus,

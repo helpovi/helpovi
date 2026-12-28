@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { display, type HermesHub } from "@novogent/hermes";
+import { display, type HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { WebSocket, WebSocketServer } from "ws";
 

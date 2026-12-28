@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const readiness: Translated = {
   intro:
-    "Ohun tí Novogent yìí ti ní àti ohun tó ṣì nílò. {{main}} máa ṣètò èyí tó bá lè ṣe nínú ìtàkùrọ̀sọ.",
-  introMember: "Ohun tí Novogent yìí ti ní àti ohun tó ṣì nílò. Olùdarí ló máa parí ohun tó kù.",
+    "Ohun tí Helpovi yìí ti ní àti ohun tó ṣì nílò. {{main}} máa ṣètò èyí tó bá lè ṣe nínú ìtàkùrọ̀sọ.",
+  introMember: "Ohun tí Helpovi yìí ti ní àti ohun tó ṣì nílò. Olùdarí ló máa parí ohun tó kù.",
   ask: "Ní kí {{main}} parí ìṣètò",
   draft:
-    "Parí ìṣètò Novogent: wo ibi tó dé, ṣètò ohun tí o bá lè ṣe, kí o sì sọ fún mi ohun tí èmi nìkan lè ṣe.",
+    "Parí ìṣètò Helpovi: wo ibi tó dé, ṣètò ohun tí o bá lè ṣe, kí o sì sọ fún mi ohun tí èmi nìkan lè ṣe.",
   failed: "Kò ṣeé mọ ibi tí ìṣètò dé báyìí.",
   allSet: "Gbogbo ohun tó nílò ìṣètò ti ṣe tán.",
   todo_other: "{{count}} ló kù láti ṣe",
@@ -28,14 +28,14 @@ export const readiness: Translated = {
     start: "Bẹ̀rẹ̀ ìṣètò nínú ìtàkùrọ̀sọ",
     again: "Tún ìṣètò bẹ̀rẹ̀",
     startLine: "{{main}} máa fi iṣẹ́ kan fún ọ bẹ̀rẹ̀, á sì mú èyí tó kù wá nígbà tó bá ṣe pàtàkì.",
-    draft: "Jẹ́ ká tẹ̀síwájú nínú ìṣètò Novogent.",
+    draft: "Jẹ́ ká tẹ̀síwájú nínú ìṣètò Helpovi.",
     failed: "Ìṣètò náà kò yí padà. Tún gbìyànjú.",
   },
   groups: {
     todo: "Láti ṣe",
     ready: "Ó ti ṣe tán",
     optional: "Kò pọndandan",
-    unsupported: "Kò sí lórí Novogent yìí",
+    unsupported: "Kò sí lórí Helpovi yìí",
   },
   items: {
     mainModel: "Módẹ́lì",
@@ -79,9 +79,9 @@ export const readiness: Translated = {
     memoryOutside: "Pípa. Sáfà yìí máa ń so mọ́ olùpèsè ìrántí tó wà níbòmíràn.",
     memorySettingUp: "Ìṣètò ń lọ lọ́wọ́ lórí sáfà yìí.",
     memorySetupFailed: "Ìṣètò rẹ̀ lórí sáfà yìí kùnà.",
-    remoteReady: "Èèyàn lè wọ Novogent láti ibikíbi.",
+    remoteReady: "Èèyàn lè wọ Helpovi láti ibikíbi.",
     remoteLan: "Orí nẹ́tíwọ̀kì yìí nìkan.",
-    remoteLocal: "Orí kọ̀ǹpútà yìí nìkan ni Novogent ti ń ṣí.",
+    remoteLocal: "Orí kọ̀ǹpútà yìí nìkan ni Helpovi ti ń ṣí.",
     remoteNotInstalled: "Ibi tí sáfà yìí ti ń ṣiṣẹ́ ni a ti ń ṣètò rẹ̀.",
     backupsReady: "Títàn, ẹ̀dà kan sì wà níbòmíràn.",
     backupsNoKey: "Pípa títí kọ́kọ́rọ́ ìmúpadà fi máa wà.",
@@ -103,8 +103,8 @@ export const readiness: Translated = {
     hermesOutlived:
       "Ó ti dójú ìwọ̀n, àmọ́ ẹ̀yà àtijọ́ ṣì ń ṣiṣẹ́. Ó máa tún bẹ̀rẹ̀ tí kò bá sí Bot tó ń ṣiṣẹ́.",
     hermesUpdateElsewhere: "Ẹ̀yà tuntun ti jáde; ibi tí Hermes ti ń ṣiṣẹ́ ló máa mú un dójú ìwọ̀n.",
-    hermesUntested: "Ó ti dójú ìwọ̀n fún Novogent yìí. Ẹ̀yà tuntun ti jáde, àmọ́ a kò tíì dán an wò.",
-    hermesAffects: "Ẹ̀yà tó wà lórí ẹ̀rọ ń ba àwọn apá kan Novogent jẹ́.",
+    hermesUntested: "Ó ti dójú ìwọ̀n fún Helpovi yìí. Ẹ̀yà tuntun ti jáde, àmọ́ a kò tíì dán an wò.",
+    hermesAffects: "Ẹ̀yà tó wà lórí ẹ̀rọ ń ba àwọn apá kan Helpovi jẹ́.",
     messagingNone: "Kò sí èyí tó so pọ̀.",
     messagingConnected_other: "Áàpù {{count}} ti so pọ̀.",
     messagingProblem_other: "Ó yẹ kí o wo áàpù {{count}}.",

@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Settu upp tölvur fyrir Bottana þína",
     body: "Hver Botti fær sitt eigið litla skjáborð á netþjóninum, um 200 MB sem eru sett upp einu sinni. Eftir það geturðu fylgst með þeim vinna og tekið við þegar þeir þurfa á þér að halda.",
     member:
-      "{{name}} hefur enga tölvu enn. Sá sem setti Novogent upp getur bætt henni við á þessari síðu.",
+      "{{name}} hefur enga tölvu enn. Sá sem setti Helpovi upp getur bætt henni við á þessari síðu.",
     whatTitle: "Hvað er sett upp",
     what: "Sýndarskjár og létt skjáborð (TigerVNC og Xfce) úr pakkastjóra netþjónsins. Ekkert keyrir fyrr en kveikt er á tölvu Botta.",
     start: "Setja upp",
@@ -187,7 +187,7 @@ export const computer: Translated = {
     needs: {
       docker: "Docker eða Podman þarf að vera uppsett og í gangi á netþjóninum.",
       dockerUnreachable:
-        "Ekki næst samband við Docker þaðan sem Novogent keyrir, til dæmis úr gámi sem er ekki með sitt eigið Docker.",
+        "Ekki næst samband við Docker þaðan sem Helpovi keyrir, til dæmis úr gámi sem er ekki með sitt eigið Docker.",
       ssh: "Slá þarf inn vistfang hinnar tölvunnar og notandann sem skráir sig inn.",
       modal: "Lykill að Modal-reikningi þarf að vera á netþjóninum.",
       daytona: "Lykill að Daytona-reikningi þarf að vera á netþjóninum.",

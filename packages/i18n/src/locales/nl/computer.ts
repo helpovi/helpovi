@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Computers voor je Bots instellen",
     body: "Elke Bot krijgt een klein eigen bureaublad op de server. Dat is ongeveer 200 MB en wordt één keer geïnstalleerd. Daarna kun je meekijken en het overnemen als ze je nodig hebben.",
     member:
-      "{{name}} heeft nog geen computer. Degene die Novogent heeft geïnstalleerd, kan er op deze pagina een toevoegen.",
+      "{{name}} heeft nog geen computer. Degene die Helpovi heeft geïnstalleerd, kan er op deze pagina een toevoegen.",
     whatTitle: "Wat er wordt geïnstalleerd",
     what: "Een virtueel scherm en een licht bureaublad (TigerVNC en Xfce) uit de pakketbeheerder van de server zelf. Er draait niets tot je de computer van een Bot aanzet.",
     start: "Instellen",
@@ -186,7 +186,7 @@ export const computer: Translated = {
     needs: {
       docker: "Hiervoor moet Docker of Podman op de server geïnstalleerd zijn en draaien.",
       dockerUnreachable:
-        "Docker is niet bereikbaar vanaf de plek waar Novogent hier draait, bijvoorbeeld in een container zonder eigen Docker.",
+        "Docker is niet bereikbaar vanaf de plek waar Helpovi hier draait, bijvoorbeeld in een container zonder eigen Docker.",
       ssh: "Hiervoor zijn het adres van de andere computer en de gebruikersnaam nodig.",
       modal: "Hiervoor is een accountsleutel van Modal op de server nodig.",
       daytona: "Hiervoor is een accountsleutel van Daytona op de server nodig.",

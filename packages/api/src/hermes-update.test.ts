@@ -4,10 +4,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 
-import type { Session } from "@novogent/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesApiError, hermesUpdater, type HermesHub } from "@novogent/hermes";
-import type { InstallState } from "@novogent/installer";
+import type { Session } from "@helpovi/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesApiError, hermesUpdater, type HermesHub } from "@helpovi/hermes";
+import type { InstallState } from "@helpovi/installer";
 import { call, ORPCError } from "@orpc/server";
 
 import { testPerson } from "./access/access.fixtures";
@@ -85,7 +85,7 @@ async function follow(answers: Answers, lostAfterMs = 60_000) {
   return { end, events, fitted, calls };
 }
 
-test("the update waits for the Bots' work, then Novogent fits itself to the new Hermes", async () => {
+test("the update waits for the Bots' work, then Helpovi fits itself to the new Hermes", async () => {
   const { end, events, fitted } = await follow({
     start: started,
     runs: [
@@ -124,7 +124,7 @@ test("the update waits for the Bots' work, then Novogent fits itself to the new 
     canStopWork: true,
   });
   assert.equal(events[1]?.type === "progress" && events[1].phase, "updating");
-  assert.deepEqual(fitted, ["1.0.6"], "Novogent fits itself once, to the version Hermes names");
+  assert.deepEqual(fitted, ["1.0.6"], "Helpovi fits itself once, to the version Hermes names");
   assert.deepEqual(end, { type: "done", version: "1.0.6", note: null, restarts: true });
 });
 
@@ -222,7 +222,7 @@ function installation(folder: string) {
 }
 
 test("starts, followers and choices stay with their installation and original update", async (t) => {
-  const root = mkdtempSync(join(tmpdir(), "novogent-updates-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-updates-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const first = installation(join(root, "first"));
   const second = installation(join(root, "second"));
@@ -301,8 +301,8 @@ test("starts, followers and choices stay with their installation and original up
   assert.equal((await replacement.next()).done, true);
 });
 
-test("a Hermes this Novogent was not tested with is offered as such and installs only when accepted", async (t) => {
-  const root = mkdtempSync(join(tmpdir(), "novogent-updates-"));
+test("a Hermes this Helpovi was not tested with is offered as such and installs only when accepted", async (t) => {
+  const root = mkdtempSync(join(tmpdir(), "helpovi-updates-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const { hub, calls } = hermes({
     check: {

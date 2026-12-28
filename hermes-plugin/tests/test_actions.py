@@ -12,10 +12,10 @@ PLUGIN_DIR = Path(__file__).resolve().parent.parent
 
 
 def load_actions():
-    package = types.ModuleType("novogent_plugin")
+    package = types.ModuleType("helpovi_plugin")
     package.__path__ = [str(PLUGIN_DIR)]
-    sys.modules.setdefault("novogent_plugin", package)
-    return importlib.import_module("novogent_plugin.actions")
+    sys.modules.setdefault("helpovi_plugin", package)
+    return importlib.import_module("helpovi_plugin.actions")
 
 
 actions = load_actions()
@@ -111,7 +111,7 @@ class RecorderTest(unittest.TestCase):
 
     def test_a_record_names_its_session_and_whether_a_person_started_the_turn(self):
         kept = []
-        company = importlib.import_module("novogent_plugin.company")
+        company = importlib.import_module("helpovi_plugin.company")
         with mock.patch.object(actions._recorder, "add", lambda _profile, action: kept.append(action)), \
                 mock.patch.object(company, "_profile", return_value="ada"), \
                 mock.patch.object(actions.turns, "current_run", side_effect=[None, {"kind": "card", "id": "t_1"}]):
@@ -124,7 +124,7 @@ class RecorderTest(unittest.TestCase):
 class CardRunTest(unittest.TestCase):
     def test_a_cards_run_tells_its_step_and_the_words_that_reached_it_and_a_chat_does_not(self):
         kept = []
-        company = importlib.import_module("novogent_plugin.company")
+        company = importlib.import_module("helpovi_plugin.company")
         card = {"kind": "card", "id": "t_1"}
         with mock.patch.object(actions._recorder, "add", lambda _profile, each, kind="actions": kept.append((kind, each))), \
                 mock.patch.object(company, "_profile", return_value="ada"), \
@@ -143,7 +143,7 @@ class CardRunTest(unittest.TestCase):
             return json.dumps({"task": {"id": card}, "comments": [{"author": "Ece", "body": each} for each in said]})
 
         kept = []
-        company = importlib.import_module("novogent_plugin.company")
+        company = importlib.import_module("helpovi_plugin.company")
         card = {"kind": "card", "id": "t_1"}
         with mock.patch.object(actions._recorder, "add", lambda _profile, each, kind="actions": kept.append((kind, each))), \
                 mock.patch.object(company, "_profile", return_value="ada"), \

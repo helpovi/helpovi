@@ -89,9 +89,9 @@ export const apps: Translated = {
     preview: "La foto che hai scattato",
     limit: "Una registrazione dura al massimo 10 minuti.",
     refused:
-      "Questo dispositivo non dà il permesso a Novogent. Concedilo nelle impostazioni del browser o del dispositivo e riprova.",
-    missing: "Questo dispositivo non ha una fotocamera o un microfono che Novogent possa usare.",
-    insecure: "Funziona solo quando Novogent è aperto da un indirizzo https.",
+      "Questo dispositivo non dà il permesso a Helpovi. Concedilo nelle impostazioni del browser o del dispositivo e riprova.",
+    missing: "Questo dispositivo non ha una fotocamera o un microfono che Helpovi possa usare.",
+    insecure: "Funziona solo quando Helpovi è aperto da un indirizzo https.",
     failed: "Avvio non riuscito. Forse un’altra app sta usando la fotocamera o il microfono.",
     retry: "Riprova",
   },

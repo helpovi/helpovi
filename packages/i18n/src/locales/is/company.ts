@@ -254,7 +254,7 @@ export const company: Translated = {
       "Ekki er hægt að sækja ákvarðanirnar núna. Athugaðu hvort netþjónninn sé í gangi og reyndu aftur.",
     search: "Leita að ákvörðun",
     searchHint: "Hér leita Bottar að svipuðum málum áður en þeir bera nýtt undir þig.",
-    forOwner: "Aðeins eigandi þessa Novogent getur svarað þessu.",
+    forOwner: "Aðeins eigandi þessa Helpovi getur svarað þessu.",
     waiting: "Bíður þín",
     waitingEmpty:
       "Ekkert bíður þín. Þegar Botti þarf ákvörðun frá þér birtist hún hér og þú færð tilkynningu.",
@@ -533,7 +533,7 @@ export const company: Translated = {
     introShort: "Allir Bottar vinna eftir þessari stefnu.",
     loadError:
       "Ekki er hægt að sækja starfsstefnuna núna. Athugaðu hvort netþjónninn sé í gangi og reyndu aftur.",
-    neverChanged: "Sjálfgefnar stillingar Novogent. Enginn hefur breytt þeim enn.",
+    neverChanged: "Sjálfgefnar stillingar Helpovi. Enginn hefur breytt þeim enn.",
     changedBy: "{{name}} breytti þessu, {{when}}",
     changedBySomeone: "Breytt: {{when}}",
     changes: "Sjá allar breytingar",
@@ -564,8 +564,8 @@ export const company: Translated = {
       personDetail:
         "Allt sem fer alltaf til manneskju, sjá hér fyrir neðan. Bottinn lýkur fyrst annarri vinnu og leggur svo fyrir þig kostina, sína tillögu, hvað það kostar að bíða og hvað hann gerir ef þú svarar ekki.",
       ownWords: "Þitt orðalag",
-      novogentWords: "Orðalag Novogent",
-      footer: "Hafðu stig autt til að halda orðalagi Novogent.",
+      helpoviWords: "Orðalag Helpovi",
+      footer: "Hafðu stig autt til að halda orðalagi Helpovi.",
     },
     spend: {
       title: "Kostnaður",
@@ -672,7 +672,7 @@ export const company: Translated = {
         people: "Hvar sem er",
         peopleName: "Hvar sem er, líka á tölvum fólks",
         peopleFooter:
-          "Í tölvuforritinu getur hver og einn hleypt Botta í tölvuna sína til að vinna þar. Novogent spyr einu sinni fyrir hvern Botta.",
+          "Í tölvuforritinu getur hver og einn hleypt Botta í tölvuna sína til að vinna þar. Helpovi spyr einu sinni fyrir hvern Botta.",
         workspace: "Vinnusvæðið",
         workspaceName: "Aðeins á tölvum vinnusvæðisins",
         workspaceFooter:
@@ -684,7 +684,7 @@ export const company: Translated = {
       },
       lead: "Skoðaðu hvað stöðvast áður en þú kveikir á þessu.",
       promise:
-        "Novogent lætur Botta ekki fá aðra tölvu og hvorki sandkassa né vafra í skýinu. Leitarþjónustur, tengdar þjónustur og proxy-þjónn nota sínar eigin IP-tölur og skipun getur samt tengst öðrum stöðum.",
+        "Helpovi lætur Botta ekki fá aðra tölvu og hvorki sandkassa né vafra í skýinu. Leitarþjónustur, tengdar þjónustur og proxy-þjónn nota sínar eigin IP-tölur og skipun getur samt tengst öðrum stöðum.",
       container:
         "Notar IP-tölu þessarar tölvu, en er með eigin vafra og lítur út eins og annað tæki.",
       stops: "Þetta stöðvast núna",
@@ -702,36 +702,36 @@ export const company: Translated = {
       cards_other: "{{count}} opin kort bíða.",
       machine: "Enginn Botti nær sambandi við þessa vistuðu tölvu.",
       unguarded:
-        "Slökkt er á viðbót Novogent og því nær reglan ekki til skipana og vafra: {{names}}.",
+        "Slökkt er á viðbót Helpovi og því nær reglan ekki til skipana og vafra: {{names}}.",
       unchecked:
-        "Ekki tókst að athuga hvar skipanir og vafri keyra: {{names}}. Þegar viðbót Novogent getur ekki greint staðinn hafnar hún kallinu.",
+        "Ekki tókst að athuga hvar skipanir og vafri keyra: {{names}}. Þegar viðbót Helpovi getur ekki greint staðinn hafnar hún kallinu.",
       proxy: "Það sem fer út af þessari tölvu fer um proxy-þjón. Reglan breytir því ekki.",
       turnOn: "Kveikja",
       on: "Bottar vinna nú aðeins á sinni eigin tölvu.",
       onWorkspace: "Bottar vinna ekki lengur á tölvum fólks.",
       off: "Slökkt er á reglunni. Ekkert var flutt eða endurræst.",
       offLater:
-        "Slökkt er á reglunni, en Hermes tók ekki við breytingunni. Bottarnir fylgja reglunni áfram þar til Novogent nær aftur sambandi við Hermes.",
+        "Slökkt er á reglunni, en Hermes tók ekki við breytingunni. Bottarnir fylgja reglunni áfram þar til Helpovi nær aftur sambandi við Hermes.",
       changed:
         "Það sem myndi stöðvast hefur breyst. Skoðaðu nýja listann og kveiktu svo á reglunni.",
       failed: "Ekki tókst að breyta reglunni. Ekkert breyttist. Reyndu aftur.",
       loadFailed: "Ekki tókst að athuga hvað myndi stöðvast.",
       inForce: "Á þessu vinnusvæði vinna Bottar aðeins á sinni eigin tölvu.",
       open: "Skoða regluna",
-      held: "Bottarnir þínir vinna enn aðeins á sinni eigin tölvu. Regla þessa vinnusvæðis leyfir meira, en í Hermes hjá þeim er enn regla frá öðru Novogent eða regla af óþekktum uppruna.",
+      held: "Bottarnir þínir vinna enn aðeins á sinni eigin tölvu. Regla þessa vinnusvæðis leyfir meira, en í Hermes hjá þeim er enn regla frá öðru Helpovi eða regla af óþekktum uppruna.",
       heldWorkspace:
-        "Bottarnir þínir geta enn ekki unnið á tölvum fólks. Slökkt er á reglu þessa vinnusvæðis, en í Hermes hjá þeim er enn regla frá öðru Novogent eða regla af óþekktum uppruna.",
+        "Bottarnir þínir geta enn ekki unnið á tölvum fólks. Slökkt er á reglu þessa vinnusvæðis, en í Hermes hjá þeim er enn regla frá öðru Helpovi eða regla af óþekktum uppruna.",
       heldAdvice:
-        "Fjarlægðu hana aðeins ef ekkert annað vinnusvæði þarf á henni að halda. Ef annað Novogent notar þetta Hermes enn setur það regluna sína aftur inn næst þegar það ræsist.",
+        "Fjarlægðu hana aðeins ef ekkert annað vinnusvæði þarf á henni að halda. Ef annað Helpovi notar þetta Hermes enn setur það regluna sína aftur inn næst þegar það ræsist.",
       lift: "Fjarlægja þessa reglu",
       missing:
         "Kveikt er á reglu þessa vinnusvæðis, en hana vantar í Hermes hjá Bottunum þínum. Hún stöðvar því hvorki skipanir þeirra né vafra.",
       missingOthers:
-        "Kveikt er á reglu þessa vinnusvæðis, en hana vantar í Hermes hjá Bottunum þínum. Núna takmarkar þá aðeins regla frá öðru Novogent eða regla af óþekktum uppruna.",
+        "Kveikt er á reglu þessa vinnusvæðis, en hana vantar í Hermes hjá Bottunum þínum. Núna takmarkar þá aðeins regla frá öðru Helpovi eða regla af óþekktum uppruna.",
       missingAdvice:
-        "Ef þetta Novogent keyrir Bottana setur það regluna aftur inn innan mínútu. Ef viðvörunin hverfur ekki er það annað Novogent sem keyrir þá núna: stöðvaðu það eða kveiktu líka á reglunni þar.",
+        "Ef þetta Helpovi keyrir Bottana setur það regluna aftur inn innan mínútu. Ef viðvörunin hverfur ekki er það annað Helpovi sem keyrir þá núna: stöðvaðu það eða kveiktu líka á reglunni þar.",
       unseen:
-        "Kveikt er á reglu þessa vinnusvæðis, en Novogent nær ekki sambandi við Hermes hjá Bottunum þínum og getur því ekki séð hvort reglan er þar.",
+        "Kveikt er á reglu þessa vinnusvæðis, en Helpovi nær ekki sambandi við Hermes hjá Bottunum þínum og getur því ekki séð hvort reglan er þar.",
       unseenAdvice: "Athugaðu hvort Hermes sé uppsett og í gangi á netþjóninum.",
       lifted: "Sú regla hefur verið fjarlægð. Bottarnir þínir mega aftur vinna á öðrum tölvum.",
     },
@@ -753,10 +753,10 @@ export const company: Translated = {
       remove: "Fjarlægja „{{rule}}“",
       removed: "Fjarlægð. Bottar mega gera þetta aftur.",
       removedLater:
-        "Fjarlægð hér. Hún gildir enn þar sem ekki næst í Hermes, þar til Novogent nær aftur í hann.",
+        "Fjarlægð hér. Hún gildir enn þar sem ekki næst í Hermes, þar til Helpovi nær aftur í hann.",
       added: "Bætt við. Gildir frá næsta kalli.",
       later:
-        "Bætt við hér. Reglan gildir ekki alls staðar enn: ekki næst í tölvu sem Bottarnir þínir vinna á. Hún gildir þar þegar Novogent nær í hana.",
+        "Bætt við hér. Reglan gildir ekki alls staðar enn: ekki næst í tölvu sem Bottarnir þínir vinna á. Hún gildir þar þegar Helpovi nær í hana.",
       failed: "Ekki tókst að vista þetta. Reyndu aftur.",
       full: "Reglurnar eru þegar 100. Fjarlægðu eina fyrst.",
       save: "Vista regluna",
@@ -825,7 +825,7 @@ export const company: Translated = {
         goes: "Þetta færi í gegn. Engin regla stöðvar það.",
         refused: "Þessu myndi reglan hafna: „{{rule}}“.",
         unread:
-          "Þessu yrði hafnað af því að ekki er hægt að lesa reglurnar á tölvu Bottanna. Novogent skrifar þær aftur næst þegar það tengist.",
+          "Þessu yrði hafnað af því að ekki er hægt að lesa reglurnar á tölvu Bottanna. Helpovi skrifar þær aftur næst þegar það tengist.",
         failed: "Hermes svaraði ekki. Reyndu aftur.",
       },
     },
@@ -995,7 +995,7 @@ export const company: Translated = {
     by: "{{name}} gerði hlé.",
     at: "Hlé gert á netþjóninum · {{time}}.",
     onServer: "Hlé gert á netþjóninum.",
-    holds: "Novogent stöðvar nýja vinnu. Vinna sem er þegar í gangi gæti klárast.",
+    holds: "Helpovi stöðvar nýja vinnu. Vinna sem er þegar í gangi gæti klárast.",
     paused: "Beðið um hlé á vinnusvæðinu.",
     resumed: "Hléi á vinnusvæðinu lokið.",
     requested: "Beðið um hlé",
@@ -1039,7 +1039,7 @@ export const company: Translated = {
     lastFooter: "Hvert hámark er fjárheimildin eins og hún var í lok mánaðarins: {{month}}.",
     notRecordedTitle: "Síðasti mánuður var ekki skráður",
     notRecorded:
-      "Novogent geymir kostnað frá og með mánuðinum þegar það las hann fyrst hjá Bottunum.",
+      "Helpovi geymir kostnað frá og með mánuðinum þegar það las hann fyrst hjá Bottunum.",
     loadError:
       "Ekki er hægt að sækja fjárheimildina núna. Athugaðu hvort netþjónninn sé í gangi og reyndu aftur.",
     month: "{{month}}, það sem af er",
@@ -1082,7 +1082,7 @@ export const company: Translated = {
       "Líkanið er á áskrift eða ekki með verð og því getur þessi fjárheimild ekki stöðvað Bottann.",
     onPlan: "Áskrift hjá {{service}}:",
     footer:
-      "Kostnaðurinn er mat Hermes út frá verði hvers líkans, talinn frá því að Novogent las hann fyrst. Aðeins eigandinn breytir fjárheimildum og leyfir Botta sem stöðvaðist að vinna áfram.",
+      "Kostnaðurinn er mat Hermes út frá verði hvers líkans, talinn frá því að Helpovi las hann fyrst. Aðeins eigandinn breytir fjárheimildum og leyfir Botta sem stöðvaðist að vinna áfram.",
     set: "Setja",
     change: "Breyta",
     resume: "Halda áfram",
@@ -1825,13 +1825,13 @@ export const company: Translated = {
       turnedOff: "{{name}} lokaði fyrir aðgang Botta að tölvunni sinni: {{bot}}",
       used: "Vegna skilaboða notaði {{bot}} tölvuna sem {{name}} á",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} kveikti á sjálfvirkum öryggisuppfærslum fyrir Novogent",
-      automaticOff: "{{name}} slökkti á sjálfvirkum öryggisuppfærslum fyrir Novogent",
-      postponed: "{{name}} frestaði uppfærslu í Novogent {{version}}",
-      asked: "{{name}} hóf uppsetningu á Novogent {{version}}",
-      installed: "Novogent {{version}} var sett upp í stað útgáfu {{from}}",
-      failed: "Ekki tókst að setja upp Novogent {{version}} og útgáfa {{from}} keyrir áfram",
+    helpoviUpdate: {
+      automaticOn: "{{name}} kveikti á sjálfvirkum öryggisuppfærslum fyrir Helpovi",
+      automaticOff: "{{name}} slökkti á sjálfvirkum öryggisuppfærslum fyrir Helpovi",
+      postponed: "{{name}} frestaði uppfærslu í Helpovi {{version}}",
+      asked: "{{name}} hóf uppsetningu á Helpovi {{version}}",
+      installed: "Helpovi {{version}} var sett upp í stað útgáfu {{from}}",
+      failed: "Ekki tókst að setja upp Helpovi {{version}} og útgáfa {{from}} keyrir áfram",
     },
     undoneOwnComputerToast: "Afturkallað. Slökkt er á reglu þessa vinnusvæðis.",
     undoneChannelOwnerToast: "Afturkallað. Sama fólk tekur þar ákvarðanir og áður.",
@@ -1848,7 +1848,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} hlutar standa eins og þeir eru núna, því þeir breyttust eftir afhendinguna eða náðust ekki.",
     someone: "Einhver",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "hver ákveður",
       spendLimitCents: "kostnaðarhámark",

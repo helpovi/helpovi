@@ -25,7 +25,7 @@ const CHANGES = new Set([
  */
 export function authenticatorCodes() {
   const recent: BetterAuthPlugin = {
-    id: "novogent-two-factor",
+    id: "helpovi-two-factor",
     hooks: {
       before: [
         {
@@ -37,5 +37,5 @@ export function authenticatorCodes() {
       ],
     },
   };
-  return [recent, twoFactor({ issuer: "Novogent" })] as const;
+  return [recent, twoFactor({ issuer: "Helpovi" })] as const;
 }

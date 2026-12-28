@@ -3,11 +3,11 @@ import type { Translated } from "../../translation";
 export const transfer: Translated = {
   title: "Bog an spás oibre",
   intro:
-    "Tabhair na socruithe agus na Botanna go Novogent eile, nó tabhair isteach ó cheann eile iad.",
+    "Tabhair na socruithe agus na Botanna go Helpovi eile, nó tabhair isteach ó cheann eile iad.",
   settings: {
     title: "Socruithe an spáis oibre",
     explain:
-      "An polasaí oibriúcháin, spriocanna agus tionscadail, ceannaire agus cúraimí gach Bot, agus na buiséid, in aon chomhad amháin. Nuair a iompórtáiltear an comhad i suiteáil eile de Novogent, taifeadtar gach athrú i stair na n-athruithe mar athrú a rinne an t-úinéir ansin, agus is féidir é a chur ar ceal. Fanann daoine, teidil agus stair anseo.",
+      "An polasaí oibriúcháin, spriocanna agus tionscadail, ceannaire agus cúraimí gach Bot, agus na buiséid, in aon chomhad amháin. Nuair a iompórtáiltear an comhad i suiteáil eile de Helpovi, taifeadtar gach athrú i stair na n-athruithe mar athrú a rinne an t-úinéir ansin, agus is féidir é a chur ar ceal. Fanann daoine, teidil agus stair anseo.",
     export: "Easpórtáil na socruithe",
     exporting: "Á n-easpórtáil…",
     exportFailed: "Níorbh fhéidir na socruithe a easpórtáil. Bain triail eile as.",
@@ -15,7 +15,7 @@ export const transfer: Translated = {
     importing: "Á n-iompórtáil…",
     ownerOnly:
       "Ní féidir ach le húinéir na socruithe agus na Botanna a thabhairt amach as an spás oibre seo nó isteach ann.",
-    notSettings: "Ní comhad socruithe Novogent é sin.",
+    notSettings: "Ní comhad socruithe Helpovi é sin.",
     tooLong: "Tá an polasaí oibriúcháin sa chomhad sin rófhada do threoracha na mBotanna.",
     unreachable:
       "Ní féidir na Botanna a léamh faoi láthair, mar sin níor iompórtáladh aon rud. Bain triail eile as i gceann nóiméid.",

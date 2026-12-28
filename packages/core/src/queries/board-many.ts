@@ -1,7 +1,7 @@
-import type { BoardCard } from "@novogent/api/schemas/board";
-import type { Bot } from "@novogent/api/schemas/bots";
-import { MANY_CARDS, type ChangedCards, type ManyMove } from "@novogent/api/schemas/many-cards";
-import { useTranslation } from "@novogent/i18n";
+import type { BoardCard } from "@helpovi/api/schemas/board";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { MANY_CARDS, type ChangedCards, type ManyMove } from "@helpovi/api/schemas/many-cards";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 

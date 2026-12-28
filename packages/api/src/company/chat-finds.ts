@@ -3,7 +3,7 @@ import {
   type BotConnection,
   type HermesInstall,
   type TranscriptRow,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { posix, win32 } from "node:path";
 import { z } from "zod";
 

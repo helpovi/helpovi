@@ -1,17 +1,17 @@
-import { USAGE_WINDOWS, type UsageHistory } from "@novogent/api/schemas/budget";
+import { USAGE_WINDOWS, type UsageHistory } from "@helpovi/api/schemas/budget";
 import {
   type UsageRow,
   useUsage,
   useUsageDays,
   useUsageTotal,
   useUsageWords,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { EmptyState, Loaded } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { EmptyState, Loaded } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { router, useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
 

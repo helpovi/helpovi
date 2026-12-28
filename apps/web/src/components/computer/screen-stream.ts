@@ -5,7 +5,7 @@ import {
   type LiveState,
   type RfbDraw,
   type ScreenStream,
-} from "@novogent/core";
+} from "@helpovi/core";
 
 import { SERVER_URL } from "@/lib/server-url";
 

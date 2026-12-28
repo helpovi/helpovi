@@ -1,4 +1,4 @@
-import { forgetUnsaved } from "@novogent/core/queries";
+import { forgetUnsaved } from "@helpovi/core/queries";
 import { queryOptions } from "@tanstack/react-query";
 
 import { authClient } from "./auth-client";
@@ -43,7 +43,7 @@ export const sessionQuery = queryOptions({
   networkMode: "always",
 });
 
-const ORIGIN = "http://novogent.invalid";
+const ORIGIN = "http://helpovi.invalid";
 
 /**
  * `value` as an address inside this app to return to after signing in, or undefined when it is

@@ -248,7 +248,7 @@ export const messaging: Translated = {
     tokenOpen: "Kuna da bot daga BotFather?",
     tokenLabel: "Token na bot",
     tokenHint:
-      "BotFather zai ba ku wannan token ɗin idan kun yi bot. Novogent ba zai sake nuna shi ba.",
+      "BotFather zai ba ku wannan token ɗin idan kun yi bot. Helpovi ba zai sake nuna shi ba.",
     tokenInvalid: "Wannan bai yi kama da token na bot ba. Ku sake kwafa shi daga BotFather.",
     tokenRefused: "Hermes bai karɓi token ɗin ba. Ku sake kwafa shi daga BotFather.",
     tokenSave: "Haɗa wannan bot ɗin",
@@ -272,7 +272,7 @@ export const messaging: Translated = {
     stepSettings: "A WhatsApp, ku buɗe Settings.",
     stepLinked: "Ku taɓa Linked devices, sannan Link a device.",
     stepScan: "Ku nuna wa wannan lambar kyamara.",
-    ownPhone: "Kuna kan wannan wayar? Ku buɗe Novogent a kwamfuta, sannan ku duba lambar daga can.",
+    ownPhone: "Kuna kan wannan wayar? Ku buɗe Helpovi a kwamfuta, sannan ku duba lambar daga can.",
     waiting: "Ana jiran WhatsApp",
     saving: "Ana haɗa {{name}}",
     savingAs: "Ana duba haɗi da {{account}}…",

@@ -8,7 +8,7 @@ import { carrier } from "./push-carrier";
 
 // What a person chose about notifications in each workspace of this phone, beside its sign-in.
 
-const keyOf = (workspace: string) => `novogent.push.${workspace}`;
+const keyOf = (workspace: string) => `helpovi.push.${workspace}`;
 
 const keptSchema = z.object({
   /** Undefined until the person chose. */

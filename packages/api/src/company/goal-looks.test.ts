@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { quietAsk } from "@novogent/db/schema/card-runs";
-import { goal, goalDrive, goalMeasurement, workLink } from "@novogent/db/schema/goals";
+import { quietAsk } from "@helpovi/db/schema/card-runs";
+import { goal, goalDrive, goalMeasurement, workLink } from "@helpovi/db/schema/goals";
 import { asc, like } from "drizzle-orm";
 
 import { testPerson } from "../access/access.fixtures";

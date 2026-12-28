@@ -4,14 +4,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { HermesHub } from "@novogent/hermes";
-import type { Wakefulness } from "@novogent/installer/keep-awake";
+import { HermesHub } from "@helpovi/hermes";
+import type { Wakefulness } from "@helpovi/installer/keep-awake";
 
 import { BindingError } from "./bindings";
 import { executeWake, startPeerWake, wakeAction, wakeResult } from "./wake-actions";
 
 async function machine(t: TestContext, busy: () => Promise<boolean>) {
-  const home = await mkdtemp(join(tmpdir(), "novogent-wake-"));
+  const home = await mkdtemp(join(tmpdir(), "helpovi-wake-"));
   const hub = new HermesHub({ install: { home, agentDir: home, bin: join(home, "unused") } });
   let reads = 0;
   hub.api.request = async (_method, path, request) => {
@@ -69,7 +69,7 @@ test("paired machines hold independently and persist only the local preference a
     [first.home, "off"],
     [second.home, "always"],
   ] as const) {
-    const folder = join(home, "novogent");
+    const folder = join(home, "helpovi");
     assert.deepEqual(await readdir(folder), ["keep-awake.json"]);
     assert.deepEqual(JSON.parse(await readFile(join(folder, "keep-awake.json"), "utf8")), { mode });
   }
@@ -113,7 +113,7 @@ test("an old gateway response cannot resume an aborted hold or override the new 
 
 test("a broken preference can be replaced without disconnecting the machine", async (t) => {
   const { home, hub, connect, options } = await machine(t, async () => true);
-  const folder = join(home, "novogent");
+  const folder = join(home, "helpovi");
   await mkdir(folder);
   await writeFile(join(folder, "keep-awake.json"), "{}");
   await startPeerWake(hub, connect().signal, options);
@@ -128,7 +128,7 @@ test("one machine cannot follow a settings folder linked to another home", async
   const second = await machine(t, async () => true);
   await startPeerWake(first.hub, first.connect().signal, first.options);
   await executeWake(first.hub, "default", { op: "set", mode: "always" });
-  await symlink(join(first.home, "novogent"), join(second.home, "novogent"), "junction");
+  await symlink(join(first.home, "helpovi"), join(second.home, "helpovi"), "junction");
   await startPeerWake(second.hub, second.connect().signal, second.options);
   assert.equal(second.options.hold.holding(), false);
   await assert.rejects(

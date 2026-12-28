@@ -66,19 +66,19 @@ jobs:
             Linux)
               sudo apt-get update -qq
               sudo apt-get install -y -qq xvfb libnss3-tools "./$(ls built/*.deb)"
-              app="$(ls /opt/*/novogent)"; bundle="$app"; inside="$(dirname "$app")" ;;
+              app="$(ls /opt/*/helpovi)"; bundle="$app"; inside="$(dirname "$app")" ;;
             macOS)
               ditto -x -k built/*.zip "$RUNNER_TEMP/app"
-              bundle="$RUNNER_TEMP/app/Novogent.app"; app="$bundle/Contents/MacOS/Novogent"
+              bundle="$RUNNER_TEMP/app/Helpovi.app"; app="$bundle/Contents/MacOS/Helpovi"
               inside="$bundle/Contents"
               codesign --verify --deep --strict --verbose=1 "$bundle" ;;
             Windows)
               setup="$(cygpath -w "$(ls built/*.exe | head -1)")"
               powershell -Command "Start-Process -Wait -FilePath '$setup' -ArgumentList '/S'"
-              app="$(cygpath -m "$(ls "$(cygpath "$LOCALAPPDATA")"/Programs/*/Novogent.exe)")"
+              app="$(cygpath -m "$(ls "$(cygpath "$LOCALAPPDATA")"/Programs/*/Helpovi.exe)")"
               bundle="$app"; inside="$(dirname "$app")" ;;
           esac
-          web="$(find "$inside" -maxdepth 3 -type d -path '*/novogent/web' | head -1)"
+          web="$(find "$inside" -maxdepth 3 -type d -path '*/helpovi/web' | head -1)"
           test -f "$web/index.html"
           { echo "APP=$app"; echo "BUNDLE=$bundle"; echo "WEB=$web"; } >> "$GITHUB_ENV"
       - name: Let the test hold the program
@@ -96,21 +96,21 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/trial"; cd "$RUNNER_TEMP/trial"
           MSYS_NO_PATHCONV=1 openssl req -x509 -newkey rsa:2048 -nodes -days 30 \
-            -subj "/CN=novogent.test" -addext "subjectAltName=DNS:novogent.test" \
+            -subj "/CN=helpovi.test" -addext "subjectAltName=DNS:helpovi.test" \
             -addext "extendedKeyUsage=serverAuth" -keyout key.pem -out cert.pem 2>/dev/null
           trial="$PWD"
           case "$RUNNER_OS" in
             Linux)
-              echo "127.0.0.1 novogent.test" | sudo tee -a /etc/hosts
+              echo "127.0.0.1 helpovi.test" | sudo tee -a /etc/hosts
               mkdir -p "$HOME/.pki/nssdb"
               certutil -d "sql:$HOME/.pki/nssdb" -N --empty-password
               certutil -d "sql:$HOME/.pki/nssdb" -A -t "C,," -n trial -i cert.pem ;;
             macOS)
-              echo "127.0.0.1 novogent.test" | sudo tee -a /etc/hosts
+              echo "127.0.0.1 helpovi.test" | sudo tee -a /etc/hosts
               sudo security add-trusted-cert -d -r trustRoot \
                 -k /Library/Keychains/System.keychain cert.pem ;;
             Windows)
-              printf '\r\n127.0.0.1 novogent.test\r\n' >> /c/Windows/System32/drivers/etc/hosts
+              printf '\r\n127.0.0.1 helpovi.test\r\n' >> /c/Windows/System32/drivers/etc/hosts
               certutil.exe -addstore -f Root "$(cygpath -w "$PWD/cert.pem")"
               trial="$(cygpath -m "$PWD")" ;;
           esac
@@ -127,7 +127,7 @@ jobs:
           export PATH="$HOME/.local/bin:$PATH"
           hermes --version
           cd tooling/e2e
-          NOVOGENT_WEB_DIR="$WEB" nohup ../../packages/hermes/node_modules/.bin/tsx trial/host.ts > "$TRIAL_DIR/host.log" 2>&1 &
+          HELPOVI_WEB_DIR="$WEB" nohup ../../packages/hermes/node_modules/.bin/tsx trial/host.ts > "$TRIAL_DIR/host.log" 2>&1 &
       - uses: Vampire/setup-wsl@4c48163d9f981914dd8caa0fc335fe19cca5bff4 # v7.2.0
         if: runner.os == 'Windows'
         with:
@@ -139,7 +139,7 @@ jobs:
         run: |
           cat > "$TRIAL_DIR/start.sh" <<SCRIPT
           set -euo pipefail
-          export HOME=/root TRIAL_DIR="\$(wslpath '$TRIAL_DIR')" NOVOGENT_WEB_DIR="\$(wslpath '$WEB')"
+          export HOME=/root TRIAL_DIR="\$(wslpath '$TRIAL_DIR')" HELPOVI_WEB_DIR="\$(wslpath '$WEB')"
           export PATH=/root/.local/bin:/usr/local/bin:/usr/bin:/bin
           cd /tmp
           curl -fsSLO https://nodejs.org/dist/latest-v24.x/SHASUMS256.txt
@@ -148,14 +148,14 @@ jobs:
           grep "\$node" SHASUMS256.txt | sha256sum -c -
           tar -xJf "\$node" -C /usr/local --strip-components=1
           npm install --global --silent pnpm@11.22.0
-          git clone --quiet https://github.com/$GITHUB_REPOSITORY.git /root/novogent
-          git -C /root/novogent checkout --quiet $GITHUB_SHA
+          git clone --quiet https://github.com/$GITHUB_REPOSITORY.git /root/helpovi
+          git -C /root/helpovi checkout --quiet $GITHUB_SHA
           git clone --quiet --filter=blob:none https://github.com/NousResearch/hermes-agent.git /root/installer
           git -C /root/installer checkout --quiet $HERMES_COMMIT
           bash /root/installer/scripts/install.sh --non-interactive --skip-browser --skip-computer-use \
             --commit $HERMES_COMMIT
           hermes --version
-          cd /root/novogent
+          cd /root/helpovi
           pnpm install --frozen-lockfile
           cd tooling/e2e
           exec ../../packages/hermes/node_modules/.bin/tsx trial/host.ts

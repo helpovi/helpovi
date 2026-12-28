@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} vairs nezvanīs, atsaucoties uz jūsu lūgumu. Atkal to atļaut varat iestatījumos.",
     over: "Šis zvans jau ir beidzies.",
-    failed: "Tas nesasniedza Novogent. Mēģiniet vēlreiz.",
+    failed: "Tas nesasniedza Helpovi. Mēģiniet vēlreiz.",
   },
   why: {
     question: "Lai turpinātu, man vajadzīga jūsu atbilde.",

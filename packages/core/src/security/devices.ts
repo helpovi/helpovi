@@ -1,6 +1,6 @@
 /** What a signed-in device is, read from the browser's user-agent string for the device list. */
 export interface DeviceKind {
-  /** The Novogent desktop or phone app, or a browser. */
+  /** The Helpovi desktop or phone app, or a browser. */
   readonly app: "desktop" | "phone" | "browser";
   readonly browser: "Edge" | "Opera" | "Firefox" | "Chrome" | "Safari" | null;
   readonly system: "iOS" | "iPadOS" | "Android" | "Windows" | "macOS" | "ChromeOS" | "Linux" | null;
@@ -33,7 +33,7 @@ export function deviceKind(userAgent: string | null | undefined): DeviceKind {
   const agent = userAgent ?? "";
   const desktop = /\bElectron\//.test(agent);
   // The phone app names itself first; the desktop app names itself after its browser engine.
-  const phone = agent.startsWith("Novogent/");
+  const phone = agent.startsWith("Helpovi/");
   return {
     app: desktop ? "desktop" : phone ? "phone" : "browser",
     browser:

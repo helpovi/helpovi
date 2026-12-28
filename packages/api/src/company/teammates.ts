@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 
-import { teammateReceipt } from "@novogent/db/schema/installations";
+import { teammateReceipt } from "@helpovi/db/schema/installations";
 import { relayDigest } from "./teammate-message";
-import { loadFixedT } from "@novogent/i18n/catalog";
-import { BotConnection, teammates } from "@novogent/hermes";
+import { loadFixedT } from "@helpovi/i18n/catalog";
+import { BotConnection, teammates } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { companyDirectory, type CompanySource } from "./installations";

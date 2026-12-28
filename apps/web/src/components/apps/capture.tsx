@@ -4,10 +4,10 @@ import {
   PHOTO_MAX,
   RECORDING_MAX_MS,
   type AppCapture,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Spinner } from "@novogent/ui/components/spinner";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { CameraOff, MicOff, SwitchCamera } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -42,7 +42,7 @@ function useTaken() {
 }
 
 /**
- * A photo or a voice recording an app asked for (ADR-028), taken in Novogent's own window: the app
+ * A photo or a voice recording an app asked for (ADR-028), taken in Helpovi's own window: the app
  * gets the file once the person presses Use, and nothing when they close it.
  */
 export function CaptureSheet({

@@ -1,9 +1,9 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor } from "@novogent/db/audit";
-import { neverRule } from "@novogent/db/schema/never-rules";
-import { neverRules, skills } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor } from "@helpovi/db/audit";
+import { neverRule } from "@helpovi/db/schema/never-rules";
+import { neverRules, skills } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { count, eq } from "drizzle-orm";
 

@@ -1,7 +1,7 @@
-import type { MailCame } from "@novogent/api/schemas/mail-came";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+import type { MailCame } from "@helpovi/api/schemas/mail-came";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Mail } from "lucide-react-native";
 import { View } from "react-native";
 

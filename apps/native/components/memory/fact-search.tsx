@@ -1,5 +1,5 @@
-import { IconButton } from "@novogent/ui-native/components/button";
-import { SearchField } from "@novogent/ui-native/components/search-field";
+import { IconButton } from "@helpovi/ui-native/components/button";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
 import { X } from "lucide-react-native";
 
 /** The search box shared by a memory's facts and a linked workspace's facts. */

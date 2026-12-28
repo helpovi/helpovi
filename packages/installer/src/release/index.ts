@@ -1,5 +1,5 @@
 /**
- * Updates an installed Novogent takes from its signed release channel: what a release is and who
+ * Updates an installed Helpovi takes from its signed release channel: what a release is and who
  * may sign it, what the installation knows of it, when it installs, and the process that installs
  * it. The server's side is `packages/api/src/updates`; signing is in `apps/cli/scripts`.
  */

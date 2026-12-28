@@ -1,4 +1,4 @@
-import { createI18n } from "@novogent/i18n";
+import { createI18n } from "@helpovi/i18n";
 
 import { loadIntl } from "@/lib/intl";
 import { deviceLanguage } from "@/lib/language";

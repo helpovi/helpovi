@@ -151,7 +151,7 @@ export const memory: Catalog["memory"] = {
       undated: "{{who}} son günü kaldırdı",
       forgot: "{{who}} unuttu",
       undid: "{{who}} bir değişikliği geri aldı",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Geri alındı",
     },
   },
@@ -189,13 +189,13 @@ export const memory: Catalog["memory"] = {
     offSteps:
       "Açmak için belleğin modellerini seç, sonra belleği bu bilgisayara kur ya da zaten çalıştırdığın bir Honcho’yu kullan.",
     ownHoncho: "Zaten çalıştırdığın bir Honcho’yu kullan",
-    offNotAdmin: "Bellek kapalı. Novogent’i kuran kişi belleği buradan açabilir.",
+    offNotAdmin: "Bellek kapalı. Helpovi’yi kuran kişi belleği buradan açabilir.",
     connect: "Aç",
     address: "Honcho adresi",
     addressHint: "Honcho’nun yanıt verdiği adres, örneğin https://honcho.example.com.",
     companyWorkspace: "Ortak Honcho çalışma alanı",
     companyWorkspaceHint:
-      "Bu Novogent sunucusuna bağlı tüm bilgisayarların kullandığı ortak Honcho çalışma alanı.",
+      "Bu Helpovi sunucusuna bağlı tüm bilgisayarların kullandığı ortak Honcho çalışma alanı.",
     companyKey: "Ortak çalışma alanı anahtarı",
     privateWorkspace: "Bu bilgisayarın çalışma alanı",
     privateWorkspaceHint:
@@ -213,7 +213,7 @@ export const memory: Catalog["memory"] = {
       "Bu çalışma alanları birlikte kullanılamaz. Her bellek alanının kendi çalışma alanı olmalı.",
     notReachable: "Bu adreste yanıt veren bir Honcho yok.",
     ownAddress:
-      "Bu, Honcho’ya verilen Novogent adresi. Honcho’nun kendisinin yanıt verdiği adresi gir.",
+      "Bu, Honcho’ya verilen Helpovi adresi. Honcho’nun kendisinin yanıt verdiği adresi gir.",
     failed: "Bellek açılamadı. Yeniden dene.",
     linked: {
       title: "Diğer bilgisayarlar",
@@ -296,10 +296,10 @@ export const memory: Catalog["memory"] = {
       },
     },
   },
-  /** Settings, Memory: Honcho set up by Novogent in Docker on the computer it runs on. */
+  /** Settings, Memory: Honcho set up by Helpovi in Docker on the computer it runs on. */
   host: {
     title: "Bu bilgisayarda bellek",
-    body: "Novogent, Honcho’yu çalıştığı bilgisayarda Docker’a kurar, bağlar ve belleği açar. Dışarıdan hiçbir parçasına ulaşılamaz.",
+    body: "Helpovi, Honcho’yu çalıştığı bilgisayarda Docker’a kurar, bağlar ve belleği açar. Dışarıdan hiçbir parçasına ulaşılamaz.",
     action: "Belleği kur",
     again: "Yeniden dene",
     needsModels: "Önce yukarıdan belleğin düşünme modelini ve arama modelini seç.",
@@ -315,27 +315,27 @@ export const memory: Catalog["memory"] = {
     },
     blocked: {
       notInstalled:
-        "Bu Novogent bir kurulum klasörü olmadan çalışıyor, bu yüzden Honcho’yu kendisi kuramaz. Aşağıdan çalıştırdığın bir Honcho’yu kullan.",
+        "Bu Helpovi bir kurulum klasörü olmadan çalışıyor, bu yüzden Honcho’yu kendisi kuramaz. Aşağıdan çalıştırdığın bir Honcho’yu kullan.",
       unsupported:
-        "Novogent, Honcho’yu yalnızca Linux ve macOS’ta kendisi kurar. Bu bilgisayarda aşağıdan çalıştırdığın bir Honcho’yu kullan.",
+        "Helpovi, Honcho’yu yalnızca Linux ve macOS’ta kendisi kurar. Bu bilgisayarda aşağıdan çalıştırdığın bir Honcho’yu kullan.",
       noDocker:
         "Bellek Docker’daki Honcho üzerinde çalışır ve bu bilgisayarda Compose’lu Docker yok. Ana Bot’undan belleği kurmasını iste ya da Docker’ı kendin kurup tekrar kontrol et.",
       dockerStopped: "Docker kurulu ama çalışmıyor. Başlat, sonra tekrar kontrol et.",
       dockerDenied:
-        "Docker, Novogent’in çalıştığı kullanıcıyı reddediyor. O kullanıcıyı docker grubuna ekle, Novogent’i yeniden başlat, sonra tekrar kontrol et.",
+        "Docker, Helpovi’nin çalıştığı kullanıcıyı reddediyor. O kullanıcıyı docker grubuna ekle, Helpovi’yi yeniden başlat, sonra tekrar kontrol et.",
     },
     problems: {
-      notInstalled: "Bu Novogent bir kurulum klasörü olmadan çalışıyor.",
-      unsupported: "Novogent, Honcho’yu yalnızca Linux ve macOS’ta kendisi kurar.",
+      notInstalled: "Bu Helpovi bir kurulum klasörü olmadan çalışıyor.",
+      unsupported: "Helpovi, Honcho’yu yalnızca Linux ve macOS’ta kendisi kurar.",
       noDocker: "Bu bilgisayarda Compose’lu Docker yok.",
       dockerStopped: "Docker çalışmıyor. Başlat ve yeniden dene.",
-      dockerDenied: "Docker, Novogent’in çalıştığı kullanıcıyı reddediyor.",
+      dockerDenied: "Docker, Helpovi’nin çalıştığı kullanıcıyı reddediyor.",
       memoryOn: "Bellek zaten açık.",
       noModels: "Önce belleğin düşünme modelini ve arama modelini seç.",
       portsBusy:
         "Honcho’nun bu bilgisayarda kullandığı portları başka bir program tutuyor. Boşalt ve yeniden dene.",
       download: "Honcho indirilemedi. İnternet bağlantısına bak ve yeniden dene.",
-      start: "Honcho başlamadı. Yeniden dene; nedeni Novogent’in kaydında yazar.",
+      start: "Honcho başlamadı. Yeniden dene; nedeni Helpovi’nin kaydında yazar.",
       timeout: "Honcho zamanında cevap vermedi. Yeniden dene.",
       connect: "Honcho çalışıyor ama bellek açılamadı. Yeniden dene.",
       failed: "Kurulum durdu. Yeniden dene.",
@@ -367,7 +367,7 @@ export const memory: Catalog["memory"] = {
     perMillion: "Milyon token başına {{price}}",
     reads: "en çok {{tokens}} token okur",
     sizeNote:
-      "Bellek {{dimensions}} sayılık vektörlerle arar. Novogent seçtiğin modeli önce dener ve yalnızca bu boyutta yanıt verirse kaydeder.",
+      "Bellek {{dimensions}} sayılık vektörlerle arar. Helpovi seçtiğin modeli önce dener ve yalnızca bu boyutta yanıt verirse kaydeder.",
     typeOne: "Listede olmayan bir model kullan",
     embeddingNote:
       "Bir kez seç: belleğin daha önce tuttukları eski modelle dizinlendi, yeni bir model onları daha zor bulur.",

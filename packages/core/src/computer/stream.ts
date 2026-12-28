@@ -1,4 +1,4 @@
-import { LIVE_CLOSE } from "@novogent/api/schemas/computer";
+import { LIVE_CLOSE } from "@helpovi/api/schemas/computer";
 
 import { LIVE_START, liveAfterClose, retryAfter, type LiveState } from "./live.ts";
 import { RfbClient, type RfbDraw, type RfbOptions } from "./rfb.ts";

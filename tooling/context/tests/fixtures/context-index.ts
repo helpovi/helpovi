@@ -30,7 +30,7 @@ export const widget: TableRecord = {
   symbol: "widget",
   file: SCHEMA,
   line: 12,
-  unit: "@novogent/widgets",
+  unit: "@helpovi/widgets",
   columns: [
     {
       name: "id",
@@ -76,13 +76,13 @@ export const widget: TableRecord = {
 };
 
 export const unit: UnitRecord = {
-  name: "@novogent/widgets",
+  name: "@helpovi/widgets",
   dir: "packages/widgets",
   kind: "package",
   exports: { ".": "packages/widgets/src/index.ts" },
   paths: {},
   scripts: { test: "node --test src/*.test.ts", "check-types": "tsc -b" },
-  dependencies: ["@novogent/db"],
+  dependencies: ["@helpovi/db"],
   dependents: [],
   hasTests: true,
   schemaEntry: SCHEMA,
@@ -151,7 +151,7 @@ export const index: ContextIndex = {
       id: "ADR-010",
       title: "Fixture decision about widget storage",
       status: "Accepted",
-      file: ".agents/skills/novogent/decisions/010-fixture.md",
+      file: ".agents/skills/helpovi/decisions/010-fixture.md",
       owner: "data",
       references: ["data"],
     },
@@ -159,7 +159,7 @@ export const index: ContextIndex = {
   references: [
     {
       name: "data",
-      file: ".agents/skills/novogent/references/data.md",
+      file: ".agents/skills/helpovi/references/data.md",
       decisions: ["ADR-010"],
       owns: ["ADR-010"],
     },

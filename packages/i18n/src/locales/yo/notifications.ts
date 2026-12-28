@@ -136,23 +136,23 @@ export const notifications: Translated = {
     title: "Ìfitónilétí",
     toggle: "Ìfitónilétí",
     about:
-      "Novogent máa fi tó ọ létí tí Bot kan bá parí iṣẹ́, tó bá nílò rẹ tàbí tí iṣẹ́ déédéé bá mú nǹkan tuntun wá, kódà tí o bá ti pa á dé.",
+      "Helpovi máa fi tó ọ létí tí Bot kan bá parí iṣẹ́, tó bá nílò rẹ tàbí tí iṣẹ́ déédéé bá mú nǹkan tuntun wá, kódà tí o bá ti pa á dé.",
     android:
       "Kí wọ́n lè máa dé lójú ẹsẹ̀, yan “Unrestricted” fún ìlò bátìrì aṣàwákiri rẹ nínú ààtò Android.",
     blocked:
-      "Aṣàwákiri rẹ kò gba Novogent láàyè láti fi ìfitónilétí ránṣẹ́. Gbà á láàyè nínú ààtò aṣàwákiri rẹ fún wẹ́ẹ̀bùsáìtì yìí, kí o wá tan èyí.",
-    insecure: "Ìfitónilétí nílò àdírẹ́sì tó láàbò. Ṣí Novogent ní àdírẹ́sì https rẹ̀ láti tan án.",
+      "Aṣàwákiri rẹ kò gba Helpovi láàyè láti fi ìfitónilétí ránṣẹ́. Gbà á láàyè nínú ààtò aṣàwákiri rẹ fún wẹ́ẹ̀bùsáìtì yìí, kí o wá tan èyí.",
+    insecure: "Ìfitónilétí nílò àdírẹ́sì tó láàbò. Ṣí Helpovi ní àdírẹ́sì https rẹ̀ láti tan án.",
     desktop:
       "Áàpù kọ̀ǹpútà máa ń fi ìfitónilétí hàn fúnra rẹ̀ nígbà tó bá ṣí, gẹ́gẹ́ bí ohun tí o yàn níbí.",
-    unsupported: "Aṣàwákiri yìí kò lè gba ìfitónilétí láti ọ̀dọ̀ Novogent.",
-    homeScreenPhone: "Láti máa gbà wọ́n lórí iPhone yìí, fi Novogent sí ojú ẹ̀rọ àkọ́kọ́ rẹ.",
-    homeScreenPad: "Láti máa gbà wọ́n lórí iPad yìí, fi Novogent sí ojú ẹ̀rọ àkọ́kọ́ rẹ.",
+    unsupported: "Aṣàwákiri yìí kò lè gba ìfitónilétí láti ọ̀dọ̀ Helpovi.",
+    homeScreenPhone: "Láti máa gbà wọ́n lórí iPhone yìí, fi Helpovi sí ojú ẹ̀rọ àkọ́kọ́ rẹ.",
+    homeScreenPad: "Láti máa gbà wọ́n lórí iPad yìí, fi Helpovi sí ojú ẹ̀rọ àkọ́kọ́ rẹ.",
     homeScreenSteps:
-      "Tẹ “Share”, lẹ́yìn náà “Add to Home Screen”. Ṣí Novogent láti ojú ẹ̀rọ àkọ́kọ́, kí o sì tan ìfitónilétí níbí.",
+      "Tẹ “Share”, lẹ́yìn náà “Add to Home Screen”. Ṣí Helpovi láti ojú ẹ̀rọ àkọ́kọ́, kí o sì tan ìfitónilétí níbí.",
     noPush:
       "Aṣàwákiri yìí kò lè forúkọ sílẹ̀ fún ìfitónilétí. Tó bá jẹ́ pé inú fèrèsé ìkọ̀kọ̀ lo wà, gbìyànjú fèrèsé lásán.",
     unreachable:
-      "Novogent kò ṣeé kàn sí láti tan ìfitónilétí. Yẹ ìsopọ̀ rẹ wò, kí o sì tún gbìyànjú.",
+      "Helpovi kò ṣeé kàn sí láti tan ìfitónilétí. Yẹ ìsopọ̀ rẹ wò, kí o sì tún gbìyànjú.",
     loadError: "Ààtò ìfitónilétí rẹ kò ṣí.",
     test: "Dán ìfitónilétí wò",
     testNote: "Ọ̀kan máa wá sórí ẹ̀rọ yìí, kí o lè mọ̀ pé wọ́n ń dé.",
@@ -205,9 +205,9 @@ export const notifications: Translated = {
       title: "Ìpè",
       toggle: "Bot lè pè mí",
       off: "Kò sí Bot tó máa pè ọ́ níbí.",
-      on: "Ìpè máa ń dún níbi tí Novogent bá ti ṣí, àmọ́ kì í dún ní wákàtí ìdákẹ́jẹ́.",
+      on: "Ìpè máa ń dún níbi tí Helpovi bá ti ṣí, àmọ́ kì í dún ní wákàtí ìdákẹ́jẹ́.",
       onOwnQuiet:
-        "Ìpè máa ń dún níbi tí Novogent bá ti ṣí. Ní wákàtí ìdákẹ́jẹ́, ìpè nípa ohun pàtàkì nìkan ló máa dún.",
+        "Ìpè máa ń dún níbi tí Helpovi bá ti ṣí. Ní wákàtí ìdákẹ́jẹ́, ìpè nípa ohun pàtàkì nìkan ló máa dún.",
       asked: "Tí mo bá ní kó pè mí",
       askedNote: "Bí àpẹẹrẹ, “pè mí tó bá ti parí”.",
       notAskedBots: "Bot tí kò lè pè ọ́ mọ́ lórí pé o ní kó pè",

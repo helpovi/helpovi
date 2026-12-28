@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Lewati",
   welcome: {
-    title: "Kenalan dengan Novogent",
+    title: "Kenalan dengan Helpovi",
     body: "Bot yang bekerja untuk Anda, langsung di komputer sendiri.",
     start: "Mulai",
   },
@@ -12,16 +12,16 @@ export const onboarding: Translated = {
     body: "Pilih bahasa dan penampilan. Keduanya bisa diubah kapan saja di Pengaturan.",
     detected: "Diambil dari bahasa perangkat ini.",
     fallback:
-      "Novogent belum tersedia dalam bahasa perangkat ini, jadi dimulai dalam bahasa Inggris.",
+      "Helpovi belum tersedia dalam bahasa perangkat ini, jadi dimulai dalam bahasa Inggris.",
     continue: "Lanjut",
   },
   ready: {
     title: "Sedang disiapkan",
-    body: "Menghubungkan Novogent ke Hermes.",
+    body: "Menghubungkan Helpovi ke Hermes.",
     slow: "Masih berjalan. Pertama kali dijalankan, prosesnya bisa memakan waktu satu atau dua menit.",
     failedTitle: "Tidak bisa terhubung ke Hermes",
     failedBody:
-      "Server Novogent tidak bisa terhubung ke Hermes. Pastikan Hermes berjalan, lalu coba lagi.",
+      "Server Helpovi tidak bisa terhubung ke Hermes. Pastikan Hermes berjalan, lalu coba lagi.",
     retry: "Coba lagi",
     later: "Lewati dulu",
   },
@@ -44,7 +44,7 @@ export const onboarding: Translated = {
     body: "Ini Bot pertama yang Anda ajak chat. Namanya bisa diganti kapan saja.",
   },
   purpose: {
-    title: "Novogent akan Anda pakai untuk apa?",
+    title: "Helpovi akan Anda pakai untuk apa?",
     body: "Pilihan ini menentukan susunan menu dan chat pertama dengan Bot Anda. Semua fitur tetap bisa dipakai.",
     personal: {
       title: "Asisten pribadi",
@@ -92,7 +92,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Ruang kerja Anda masih disiapkan",
-    body: "Orang yang menyiapkan Novogent belum selesai. Halaman ini lanjut sendiri setelah semuanya siap.",
+    body: "Orang yang menyiapkan Helpovi belum selesai. Halaman ini lanjut sendiri setelah semuanya siap.",
     model: "Yang belum ada: model untuk Bot berpikir.",
     bot: "Bot utama masih disiapkan.",
     lookAround: "Lihat-lihat dulu",

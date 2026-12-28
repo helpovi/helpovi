@@ -1,5 +1,5 @@
 /**
- * `pnpm release:key <path>`: makes the Ed25519 key pair that signs Novogent's releases. The private
+ * `pnpm release:key <path>`: makes the Ed25519 key pair that signs Helpovi's releases. The private
  * key goes only into the new file at `path`, readable by its owner alone and outside this
  * repository; the public half is printed for `packages/installer/src/release/keys.ts`. Whoever has
  * the private key can run code on every installation, so it belongs on no server and in no secret
@@ -10,7 +10,7 @@ import { mkdirSync, realpathSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { keyLine } from "@novogent/installer/release";
+import { keyLine } from "@helpovi/installer/release";
 
 const repository = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), "../../.."));
 const asked = process.argv.slice(2).filter((arg) => arg !== "--");

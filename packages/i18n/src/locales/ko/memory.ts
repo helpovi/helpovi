@@ -146,7 +146,7 @@ export const memory: Translated = {
       undated: "{{who}} · 마지막 날 제거",
       forgot: "{{who}} · 삭제",
       undid: "{{who}} · 변경 실행 취소",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "실행 취소됨",
     },
   },
@@ -190,13 +190,13 @@ export const memory: Translated = {
     offSteps:
       "켜려면 메모리에 쓸 모델을 고른 다음, 이 컴퓨터에 메모리를 설정하거나 이미 운영 중인 Honcho를 연결하세요.",
     ownHoncho: "이미 운영 중인 Honcho 사용",
-    offNotAdmin: "메모리가 꺼져 있어요. Novogent를 설치한 사람이 여기에서 켤 수 있어요.",
+    offNotAdmin: "메모리가 꺼져 있어요. Helpovi를 설치한 사람이 여기에서 켤 수 있어요.",
     connect: "켜기",
     address: "Honcho 주소",
     addressHint: "Honcho에 접속하는 주소예요. 예: https://honcho.example.com",
     companyWorkspace: "공유 Honcho 워크스페이스",
     companyWorkspaceHint:
-      "이 Novogent 서버에 연결된 모든 컴퓨터가 함께 쓰는 Honcho 워크스페이스예요.",
+      "이 Helpovi 서버에 연결된 모든 컴퓨터가 함께 쓰는 Honcho 워크스페이스예요.",
     companyKey: "공유 워크스페이스 키",
     privateWorkspace: "이 컴퓨터의 워크스페이스",
     privateWorkspaceHint:
@@ -214,7 +214,7 @@ export const memory: Translated = {
       "이 워크스페이스들은 함께 쓸 수 없어요. 메모리 영역마다 별도의 워크스페이스가 필요해요.",
     notReachable: "이 주소에서 응답하는 Honcho가 없어요.",
     ownAddress:
-      "이 주소는 Honcho에 알려 주는 Novogent 주소예요. Honcho가 직접 응답하는 주소를 입력하세요.",
+      "이 주소는 Honcho에 알려 주는 Helpovi 주소예요. Honcho가 직접 응답하는 주소를 입력하세요.",
     failed: "메모리를 켜지 못했어요. 다시 시도해 주세요.",
     linked: {
       title: "다른 컴퓨터",
@@ -303,7 +303,7 @@ export const memory: Translated = {
   },
   host: {
     title: "이 컴퓨터에 메모리 설정",
-    body: "Novogent가 실행 중인 컴퓨터의 Docker에 Honcho를 설치하고 연결한 뒤 메모리를 켜요. 외부에서는 전혀 접근할 수 없어요.",
+    body: "Helpovi가 실행 중인 컴퓨터의 Docker에 Honcho를 설치하고 연결한 뒤 메모리를 켜요. 외부에서는 전혀 접근할 수 없어요.",
     action: "메모리 설정",
     again: "다시 시도",
     needsModels: "먼저 위에서 메모리의 생각 모델과 검색 모델을 고르세요.",
@@ -319,28 +319,28 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "이 Novogent는 설치 폴더 없이 실행 중이라 Honcho를 직접 설정할 수 없어요. 아래에서 운영 중인 Honcho를 연결하세요.",
+        "이 Helpovi는 설치 폴더 없이 실행 중이라 Honcho를 직접 설정할 수 없어요. 아래에서 운영 중인 Honcho를 연결하세요.",
       unsupported:
-        "Novogent가 Honcho를 직접 설정하는 기능은 Linux와 macOS에서 쓸 수 있어요. 이 컴퓨터에서는 아래에서 운영 중인 Honcho를 연결하세요.",
+        "Helpovi가 Honcho를 직접 설정하는 기능은 Linux와 macOS에서 쓸 수 있어요. 이 컴퓨터에서는 아래에서 운영 중인 Honcho를 연결하세요.",
       noDocker:
         "메모리는 Docker에서 실행되는 Honcho를 쓰는데, 이 컴퓨터에는 Compose가 포함된 Docker가 없어요. 메인 봇에게 메모리 설정을 맡기거나, Docker를 직접 설치한 뒤 다시 확인해 주세요.",
       dockerStopped:
         "Docker가 설치되어 있지만 실행 중이 아니에요. Docker를 시작한 뒤 다시 확인해 주세요.",
       dockerDenied:
-        "Novogent를 실행하는 계정에 Docker 사용 권한이 없어요. 그 계정을 docker 그룹에 추가하고 Novogent를 다시 시작한 뒤 다시 확인해 주세요.",
+        "Helpovi를 실행하는 계정에 Docker 사용 권한이 없어요. 그 계정을 docker 그룹에 추가하고 Helpovi를 다시 시작한 뒤 다시 확인해 주세요.",
     },
     problems: {
-      notInstalled: "이 Novogent는 설치 폴더 없이 실행 중이에요.",
-      unsupported: "Novogent는 Linux와 macOS에서만 Honcho를 직접 설정해요.",
+      notInstalled: "이 Helpovi는 설치 폴더 없이 실행 중이에요.",
+      unsupported: "Helpovi는 Linux와 macOS에서만 Honcho를 직접 설정해요.",
       noDocker: "이 컴퓨터에 Compose가 포함된 Docker가 없어요.",
       dockerStopped: "Docker가 실행 중이 아니에요. 시작하고 다시 시도해 주세요.",
-      dockerDenied: "Novogent를 실행하는 계정에 Docker 사용 권한이 없어요.",
+      dockerDenied: "Helpovi를 실행하는 계정에 Docker 사용 권한이 없어요.",
       memoryOn: "메모리가 이미 켜져 있어요.",
       noModels: "먼저 메모리의 생각 모델과 검색 모델을 고르세요.",
       portsBusy:
         "Honcho에 필요한 포트를 이 컴퓨터의 다른 프로그램이 쓰고 있어요. 포트를 비우고 다시 시도해 주세요.",
       download: "Honcho를 다운로드하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
-      start: "Honcho가 시작되지 않았어요. 다시 시도해 주세요. 이유는 Novogent 로그에 나와 있어요.",
+      start: "Honcho가 시작되지 않았어요. 다시 시도해 주세요. 이유는 Helpovi 로그에 나와 있어요.",
       timeout: "Honcho가 제시간에 응답하지 않았어요. 다시 시도해 주세요.",
       connect: "Honcho는 실행 중이지만 메모리를 켜지 못했어요. 다시 시도해 주세요.",
       failed: "설정이 중단됐어요. 다시 시도해 주세요.",
@@ -372,7 +372,7 @@ export const memory: Translated = {
     perMillion: "토큰 100만 개당 {{price}}",
     reads: "최대 {{tokens}}토큰까지 읽음",
     sizeNote:
-      "메모리는 {{dimensions}}차원 벡터로 검색해요. Novogent가 고른 모델을 먼저 시험해 보고, 이 크기로 응답할 때만 저장해요.",
+      "메모리는 {{dimensions}}차원 벡터로 검색해요. Helpovi가 고른 모델을 먼저 시험해 보고, 이 크기로 응답할 때만 저장해요.",
     typeOne: "목록에 없는 모델 사용",
     embeddingNote:
       "한 번 고르면 바꾸지 않는 편이 좋아요. 이미 보관한 내용은 이전 모델로 색인돼 있어서 새 모델로는 잘 찾지 못해요.",

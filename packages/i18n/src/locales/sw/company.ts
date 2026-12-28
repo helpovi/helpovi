@@ -247,7 +247,7 @@ export const company: Translated = {
     loadError: "Imeshindwa kupakia maamuzi. Hakikisha seva inafanya kazi, kisha ujaribu tena.",
     search: "Tafuta uamuzi",
     searchHint: "Bot hutafuta hapa mambo yanayofanana kabla ya kukuletea uamuzi.",
-    forOwner: "Ni mmiliki wa Novogent hii pekee anayeweza kujibu hili.",
+    forOwner: "Ni mmiliki wa Helpovi hii pekee anayeweza kujibu hili.",
     waiting: "Yanayokusubiri",
     waitingEmpty:
       "Hakuna kinachokusubiri. Bot akihitaji uamuzi wako, utauona hapa na kwenye arifa.",
@@ -525,7 +525,7 @@ export const company: Translated = {
       "Kila Bot hufanya kazi kwa kanuni hizi; badiliko humfikia Bot kuanzia ujumbe wake unaofuata.",
     introShort: "Kila Bot hufanya kazi kwa kanuni hizi.",
     loadError: "Imeshindwa kupakia sera. Hakikisha seva inafanya kazi, kisha ujaribu tena.",
-    neverChanged: "Hizi ni kanuni chaguomsingi za Novogent. Bado hakuna aliyezibadilisha.",
+    neverChanged: "Hizi ni kanuni chaguomsingi za Helpovi. Bado hakuna aliyezibadilisha.",
     changedBy: "Imebadilishwa na {{name}}, {{when}}",
     changedBySomeone: "Imebadilishwa {{when}}",
     changes: "Angalia kila badiliko",
@@ -556,8 +556,8 @@ export const company: Translated = {
       personDetail:
         "Kila kitu ambacho huletwa kwa mtu kila mara, hapa chini. Bot humaliza kwanza kazi iliyobaki, kisha hukuletea machaguo, pendekezo lake, gharama ya kusubiri na atakachofanya usipojibu.",
       ownWords: "Maneno yako",
-      novogentWords: "Maneno ya Novogent",
-      footer: "Acha kiwango wazi ili kubaki na maneno ya Novogent.",
+      helpoviWords: "Maneno ya Helpovi",
+      footer: "Acha kiwango wazi ili kubaki na maneno ya Helpovi.",
     },
     spend: {
       title: "Matumizi ya pesa",
@@ -663,7 +663,7 @@ export const company: Translated = {
         people: "Popote",
         peopleName: "Popote, hata kwenye kompyuta binafsi za watu",
         peopleFooter:
-          "Kwenye programu ya kompyuta, mtu anaweza kumruhusu Bot afanye kazi kwenye kompyuta yake binafsi. Novogent humuuliza mara moja tu kwa kila Bot.",
+          "Kwenye programu ya kompyuta, mtu anaweza kumruhusu Bot afanye kazi kwenye kompyuta yake binafsi. Helpovi humuuliza mara moja tu kwa kila Bot.",
         workspace: "Eneo la kazi",
         workspaceName: "Kwenye kompyuta za eneo la kazi tu",
         workspaceFooter:
@@ -675,7 +675,7 @@ export const company: Translated = {
       },
       lead: "Angalia kitakachosimama kabla ya kuwasha.",
       promise:
-        "Novogent haiwapi Bot kompyuta nyingine, sandbox ya mbali wala kivinjari cha mtandaoni. Huduma za utafutaji, huduma zilizounganishwa na proxy hutumia anwani zao zenyewe, na amri bado inaweza kuunganisha kwingine.",
+        "Helpovi haiwapi Bot kompyuta nyingine, sandbox ya mbali wala kivinjari cha mtandaoni. Huduma za utafutaji, huduma zilizounganishwa na proxy hutumia anwani zao zenyewe, na amri bado inaweza kuunganisha kwingine.",
       container:
         "Hutumia anwani ya intaneti ya kompyuta hii, lakini ina kivinjari chake na huonekana kama kifaa kingine.",
       stops: "Kitakachosimama sasa",
@@ -693,35 +693,35 @@ export const company: Translated = {
       cards_other: "Kadi {{count}} zilizo wazi zitasubiri.",
       machine: "Hakuna Bot atakayeweza kufikia kompyuta hii iliyohifadhiwa.",
       unguarded:
-        "Plugin ya Novogent imezimwa kwa {{names}}, kwa hiyo kanuni hii haiwezi kuzuia amri wala kivinjari huko.",
+        "Plugin ya Helpovi imezimwa kwa {{names}}, kwa hiyo kanuni hii haiwezi kuzuia amri wala kivinjari huko.",
       unchecked:
-        "Imeshindwa kuangalia amri na kivinjari cha {{names}}. Plugin ya Novogent isipojua mahali vinapoendeshwa, hukataa ombi.",
+        "Imeshindwa kuangalia amri na kivinjari cha {{names}}. Plugin ya Helpovi isipojua mahali vinapoendeshwa, hukataa ombi.",
       proxy: "Kinachotoka kwenye kompyuta hii hupitia proxy. Kanuni hii haibadilishi hilo.",
       turnOn: "Washa",
       on: "Sasa kila Bot anafanya kazi kwenye kompyuta yake tu.",
       onWorkspace: "Bot hawafanyi kazi tena kwenye kompyuta binafsi za watu.",
       off: "Kanuni imezimwa. Hakuna kilichohamishwa wala kuanzishwa upya.",
       offLater:
-        "Kanuni imezimwa, lakini Hermes haikupokea badiliko. Bot wako wataendelea kukataa hadi Novogent iifikie tena.",
+        "Kanuni imezimwa, lakini Hermes haikupokea badiliko. Bot wako wataendelea kukataa hadi Helpovi iifikie tena.",
       changed: "Orodha ya kitakachosimama imebadilika. Iangalie upya, kisha uwashe.",
       failed: "Imeshindwa kubadilisha kanuni. Hakuna kilichobadilika. Jaribu tena.",
       loadFailed: "Imeshindwa kusoma kitakachosimama.",
       inForce: "Kwenye eneo hili la kazi, kila Bot hufanya kazi kwenye kompyuta yake tu.",
       open: "Angalia kanuni",
-      held: "Bot wako bado wanafanya kazi kwenye kompyuta zao tu. Kanuni ya eneo hili la kazi inaruhusu zaidi ya hapo, lakini Hermes ya Bot wako bado ina kanuni ya Novogent nyingine, au isiyojulikana ilikotoka.",
+      held: "Bot wako bado wanafanya kazi kwenye kompyuta zao tu. Kanuni ya eneo hili la kazi inaruhusu zaidi ya hapo, lakini Hermes ya Bot wako bado ina kanuni ya Helpovi nyingine, au isiyojulikana ilikotoka.",
       heldWorkspace:
-        "Bot wako bado hawawezi kufanya kazi kwenye kompyuta binafsi za watu. Kanuni ya eneo hili la kazi imezimwa, lakini Hermes ya Bot wako bado ina kanuni ya Novogent nyingine, au isiyojulikana ilikotoka.",
+        "Bot wako bado hawawezi kufanya kazi kwenye kompyuta binafsi za watu. Kanuni ya eneo hili la kazi imezimwa, lakini Hermes ya Bot wako bado ina kanuni ya Helpovi nyingine, au isiyojulikana ilikotoka.",
       heldAdvice:
-        "Iondoe tu ikiwa hakuna eneo lingine la kazi linaloihitaji. Kama kuna Novogent nyingine inayoendelea kutumia Hermes hii, itaweka kanuni yake tena itakapoanzishwa upya.",
+        "Iondoe tu ikiwa hakuna eneo lingine la kazi linaloihitaji. Kama kuna Helpovi nyingine inayoendelea kutumia Hermes hii, itaweka kanuni yake tena itakapoanzishwa upya.",
       lift: "Ondoa kanuni hiyo",
       missing:
         "Kanuni ya eneo hili la kazi imewashwa, lakini haipo kwenye Hermes ya Bot wako, kwa hiyo haizuii amri zao wala kivinjari chao.",
       missingOthers:
-        "Kanuni ya eneo hili la kazi imewashwa, lakini haipo kwenye Hermes ya Bot wako. Kwa sasa wanazuiwa tu na kanuni ya Novogent nyingine, au isiyojulikana ilikotoka.",
+        "Kanuni ya eneo hili la kazi imewashwa, lakini haipo kwenye Hermes ya Bot wako. Kwa sasa wanazuiwa tu na kanuni ya Helpovi nyingine, au isiyojulikana ilikotoka.",
       missingAdvice:
-        "Ikiwa Novogent hii ndiyo inayoendesha Bot hawa, itarudisha kanuni ndani ya dakika moja. Onyo hili lisipoondoka, Novogent nyingine ndiyo inayowaendesha sasa: isimamishe hiyo, au uwashe kanuni huko pia.",
+        "Ikiwa Helpovi hii ndiyo inayoendesha Bot hawa, itarudisha kanuni ndani ya dakika moja. Onyo hili lisipoondoka, Helpovi nyingine ndiyo inayowaendesha sasa: isimamishe hiyo, au uwashe kanuni huko pia.",
       unseen:
-        "Kanuni ya eneo hili la kazi imewashwa, lakini Novogent imeshindwa kufikia Hermes ya Bot wako ili kuona kama kanuni hiyo ipo.",
+        "Kanuni ya eneo hili la kazi imewashwa, lakini Helpovi imeshindwa kufikia Hermes ya Bot wako ili kuona kama kanuni hiyo ipo.",
       unseenAdvice: "Hakikisha Hermes imesakinishwa na inafanya kazi kwenye seva.",
       lifted:
         "Kanuni hiyo imeondolewa. Bot wako wanaweza tena kufanya kazi kwenye kompyuta nyingine.",
@@ -744,10 +744,10 @@ export const company: Translated = {
       remove: "Ondoa “{{rule}}”",
       removed: "Imeondolewa. Bot wanaweza kufanya hili tena.",
       removedLater:
-        "Imeondolewa hapa. Bado inatumika mahali ambapo Hermes haifikiki, hadi Novogent iifikie tena.",
+        "Imeondolewa hapa. Bado inatumika mahali ambapo Hermes haifikiki, hadi Helpovi iifikie tena.",
       added: "Imeongezwa. Inatumika kuanzia ombi linalofuata.",
       later:
-        "Imeongezwa hapa. Bado haitumiki kila mahali: kompyuta mojawapo wanayofanyia kazi Bot wako haifikiki. Itatumika huko Novogent ikiifikia.",
+        "Imeongezwa hapa. Bado haitumiki kila mahali: kompyuta mojawapo wanayofanyia kazi Bot wako haifikiki. Itatumika huko Helpovi ikiifikia.",
       failed: "Imeshindwa kuhifadhi hilo. Jaribu tena.",
       full: "Tayari kuna kanuni 100. Ondoa moja kwanza.",
       save: "Hifadhi kanuni",
@@ -816,7 +816,7 @@ export const company: Translated = {
         goes: "Hili lingepita. Hakuna kanuni inayolizuia.",
         refused: "Hili lingekataliwa na “{{rule}}”.",
         unread:
-          "Hili lingekataliwa, kwa sababu imeshindwa kusoma kanuni kwenye kompyuta ya Bot. Novogent itaziandika tena ikiunganishwa tena.",
+          "Hili lingekataliwa, kwa sababu imeshindwa kusoma kanuni kwenye kompyuta ya Bot. Helpovi itaziandika tena ikiunganishwa tena.",
         failed: "Hermes haikujibu. Jaribu tena.",
       },
     },
@@ -987,7 +987,7 @@ export const company: Translated = {
     by: "Zimesitishwa na {{name}}.",
     at: "Zimesitishwa kwenye seva · {{time}}.",
     onServer: "Zimesitishwa kwenye seva.",
-    holds: "Novogent inazuia kazi mpya. Kazi zilizokwisha kuanza zinaweza kukamilika.",
+    holds: "Helpovi inazuia kazi mpya. Kazi zilizokwisha kuanza zinaweza kukamilika.",
     paused: "Ombi la kusitisha eneo la kazi limepokewa.",
     resumed: "Eneo la kazi linaendelea tena.",
     requested: "Kusitisha kumeombwa",
@@ -1032,7 +1032,7 @@ export const company: Translated = {
     lastFooter: "Kila kikomo ni bajeti ilivyokuwa mwisho wa {{month}}.",
     notRecordedTitle: "Mwezi uliopita haukurekodiwa",
     notRecorded:
-      "Novogent huweka matumizi ya pesa kuanzia mwezi iliposoma matumizi ya Bot kwa mara ya kwanza.",
+      "Helpovi huweka matumizi ya pesa kuanzia mwezi iliposoma matumizi ya Bot kwa mara ya kwanza.",
     loadError: "Imeshindwa kupakia bajeti. Hakikisha seva inafanya kazi, kisha ujaribu tena.",
     month: "{{month}}, hadi sasa",
     companyMonth: "Bajeti ya eneo la kazi · {{month}}",
@@ -1073,7 +1073,7 @@ export const company: Translated = {
     unpriced: "Modeli yake hutumia usajili au haina bei, kwa hiyo bajeti hii haiwezi kumsimamisha.",
     onPlan: "Kifurushi cha {{service}}:",
     footer:
-      "Matumizi ni makadirio ya Hermes kutokana na bei ya kila modeli, yakihesabiwa tangu Novogent ilipoyasoma mara ya kwanza. Ni mmiliki pekee anayebadilisha bajeti na kumruhusu Bot aliyesimama aendelee.",
+      "Matumizi ni makadirio ya Hermes kutokana na bei ya kila modeli, yakihesabiwa tangu Helpovi ilipoyasoma mara ya kwanza. Ni mmiliki pekee anayebadilisha bajeti na kumruhusu Bot aliyesimama aendelee.",
     set: "Weka",
     change: "Badilisha",
     resume: "Mruhusu aendelee",
@@ -1815,13 +1815,13 @@ export const company: Translated = {
       turnedOff: "{{name}} alimzuia {{bot}} kufanya kazi kwenye kompyuta yake binafsi",
       used: "{{bot}} alitumia kompyuta ya {{name}} kwa ajili ya ujumbe",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} aliwasha masasisho ya usalama ya kiotomatiki ya Novogent",
-      automaticOff: "{{name}} alizima masasisho ya usalama ya kiotomatiki ya Novogent",
-      postponed: "{{name}} aliahirisha Novogent {{version}}",
-      asked: "{{name}} alianza kusakinisha Novogent {{version}}",
-      installed: "Novogent {{version}} ilisakinishwa badala ya {{from}}",
-      failed: "Novogent {{version}} haikusakinishwa, toleo la {{from}} bado linafanya kazi",
+    helpoviUpdate: {
+      automaticOn: "{{name}} aliwasha masasisho ya usalama ya kiotomatiki ya Helpovi",
+      automaticOff: "{{name}} alizima masasisho ya usalama ya kiotomatiki ya Helpovi",
+      postponed: "{{name}} aliahirisha Helpovi {{version}}",
+      asked: "{{name}} alianza kusakinisha Helpovi {{version}}",
+      installed: "Helpovi {{version}} ilisakinishwa badala ya {{from}}",
+      failed: "Helpovi {{version}} haikusakinishwa, toleo la {{from}} bado linafanya kazi",
     },
     undoneOwnComputerToast: "Imetenduliwa. Kanuni ya eneo hili la kazi imezimwa.",
     undoneChannelOwnerToast: "Imetenduliwa. Wanaoamua huko ni walewale wa awali.",
@@ -1838,7 +1838,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "Sehemu {{count}} zilikuwa zimebadilika au hazikupatikana, kwa hiyo zimebaki zilivyo.",
     someone: "Mtu fulani",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "nani anaamua",
       spendLimitCents: "kikomo cha matumizi ya pesa",

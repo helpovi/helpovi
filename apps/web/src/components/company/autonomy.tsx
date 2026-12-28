@@ -1,8 +1,8 @@
-import type { AutonomyScope } from "@novogent/api/schemas/autonomy";
-import { useAutonomy } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Field } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
+import type { AutonomyScope } from "@helpovi/api/schemas/autonomy";
+import { useAutonomy } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Field } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
 
 /** How far one Bot or a lead's team decides alone, for an owner to choose. */
 export function AutonomyField({ scope }: { scope: AutonomyScope }) {

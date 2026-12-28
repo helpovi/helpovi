@@ -1,5 +1,5 @@
 import { topicIdSchema } from "../schemas/topics";
-import { teammates, workUsage, type HermesHub } from "@novogent/hermes";
+import { teammates, workUsage, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 import { COMPANY_BOT_ID, PROFILE_NAME_PATTERN } from "../schemas/bot-id";
 

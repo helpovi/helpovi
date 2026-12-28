@@ -1,8 +1,8 @@
-# Honcho for Novogent's memory on a server of its own: a Coolify "Docker Compose Empty" resource, or a
-# server with Docker beside https.yaml in this folder. On the computer Novogent runs on, Novogent
+# Honcho for Helpovi's memory on a server of its own: a Coolify "Docker Compose Empty" resource, or a
+# server with Docker beside https.yaml in this folder. On the computer Helpovi runs on, Helpovi
 # sets Honcho up itself and needs none of this.
 #
-# Novogent's own model route answers its own computer only, so this Honcho calls a model service with
+# Helpovi's own model route answers its own computer only, so this Honcho calls a model service with
 # a key of its own, and that use is billed there. Set:
 #   HONCHO_MODEL_KEY               an API key of OpenAI, or of a service that speaks its protocol
 # and for a service other than OpenAI (these are OpenRouter's):
@@ -82,11 +82,11 @@ services:
       <<: *environment
       # Coolify gives the service its domain and HTTPS from this name.
       SERVICE_URL_HONCHO_8000: ${SERVICE_URL_HONCHO_8000:-}
-      # Prints the two workspaces and their keys, for the person who types them into Novogent:
-      #   /app/.venv/bin/python -c "$NOVOGENT_KEYS"
-      NOVOGENT_KEYS: |
+      # Prints the two workspaces and their keys, for the person who types them into Helpovi:
+      #   /app/.venv/bin/python -c "$HELPOVI_KEYS"
+      HELPOVI_KEYS: |
         from src.security import JWTParams, create_jwt
-        for label, name in (("Shared", "novogent-company"), ("This computer", "novogent-private")):
+        for label, name in (("Shared", "helpovi-company"), ("This computer", "helpovi-private")):
             print(f"{label} workspace: {name}\n{label} workspace key: {create_jwt(JWTParams(w=name))}\n")
 
   deriver:

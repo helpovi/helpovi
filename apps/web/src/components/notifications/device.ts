@@ -1,6 +1,6 @@
-import type { NoteLanguage } from "@novogent/api/schemas/notifications";
-import { deviceLabel, listsDevice, NoPush, PushUnreachable, signUpDevice } from "@novogent/core";
-import { pickLanguage } from "@novogent/i18n";
+import type { NoteLanguage } from "@helpovi/api/schemas/notifications";
+import { deviceLabel, listsDevice, NoPush, PushUnreachable, signUpDevice } from "@helpovi/core";
+import { pickLanguage } from "@helpovi/i18n";
 import { useSyncExternalStore } from "react";
 
 import { client } from "@/utils/orpc";
@@ -15,7 +15,7 @@ import { forgetOpenings } from "./opening";
 /**
  * How this browser can get notifications:
  *   push         a secure page in a browser with push
- *   home-screen  Safari on an iPhone or iPad: only once Novogent is on the Home Screen
+ *   home-screen  Safari on an iPhone or iPad: only once Helpovi is on the Home Screen
  *   insecure     a plain http address other than this machine; browsers allow push only on https
  *   desktop      the desktop app, which shows its own notes while it runs
  *   none         a browser without push
@@ -32,7 +32,7 @@ const standalone = () =>
 
 function detect(): Support {
   if (typeof window === "undefined") return "none";
-  if ("novogentDesktop" in window) return "desktop";
+  if ("helpoviDesktop" in window) return "desktop";
   if ("serviceWorker" in navigator && "PushManager" in window && "Notification" in window) {
     return window.isSecureContext ? "push" : "insecure";
   }
@@ -66,8 +66,8 @@ export interface DeviceState {
   problem?: Problem;
 }
 
-const CHOICE_KEY = "novogent:notifications:v2";
-const DEVICE_KEY = "novogent:notifications:v2:device";
+const CHOICE_KEY = "helpovi:notifications:v2";
+const DEVICE_KEY = "helpovi:notifications:v2:device";
 
 function read(key: string): string | undefined {
   try {

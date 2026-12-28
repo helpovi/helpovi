@@ -10,7 +10,7 @@ import { listSkills, readSkillFile, skillChanges } from "./skills";
 
 // Hermes's skill ledger as its 0.23.6 writer appends it (`tools/skill_ledger.py`, `append_entry`).
 
-const home = await mkdtemp(join(tmpdir(), "novogent-ledger-test-"));
+const home = await mkdtemp(join(tmpdir(), "helpovi-ledger-test-"));
 after(() => rm(home, { recursive: true, force: true }));
 const hub = { install: { home } } as unknown as HermesHub;
 

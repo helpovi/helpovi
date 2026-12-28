@@ -22,7 +22,7 @@ import { useDevelopmentBots, expect, test } from "../../src/test.ts";
 const fixtures = useDevelopmentBots();
 
 // A connection a Bot adds from its chat (/bots/$botId), then its key on the Passwords page, with bora
-// of the development Hermes. The fake model's connect scenario has bora install "novogent-notes", an
+// of the development Hermes. The fake model's connect scenario has bora install "helpovi-notes", an
 // MCP server the fake model serves on loopback behind a key, with Hermes's manage_connections. The
 // key typed into the card must reach the server and bora's credential store and nothing else: not
 // the chat, not Hermes's session files or logs.
@@ -315,6 +315,6 @@ test("a key typed into the card a Bot shows in its chat reaches the connection a
   unreached(
     info,
     "chat-connect-card-sign-in",
-    "a connection that signs in through its maker registers Novogent there, an outside effect; the fake model's notes server asks for a key",
+    "a connection that signs in through its maker registers Helpovi there, an outside effect; the fake model's notes server asks for a key",
   );
 });

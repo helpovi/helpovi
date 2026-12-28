@@ -1,7 +1,7 @@
-import { useAccessStatus, useSlides } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Spinner } from "@novogent/ui/components/spinner";
+import { useAccessStatus, useSlides } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { lazy, Suspense, useState } from "react";
 
 import type { FileMarks } from "@/components/marks/marking";

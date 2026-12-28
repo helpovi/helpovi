@@ -6,7 +6,7 @@ export const readiness: Translated = {
   introMember: "Mitä tässä asennuksessa on ja mitä siitä vielä puuttuu. Omistaja hoitaa loput.",
   ask: "Pyydä {{main}}-bottia viimeistelemään",
   draft:
-    "Viimeistele Novogentin käyttöönotto: tarkista, kuinka valmis asennus on, ota käyttöön se, minkä voit, ja kerro, minkä vain minä voin tehdä.",
+    "Viimeistele Helpovin käyttöönotto: tarkista, kuinka valmis asennus on, ota käyttöön se, minkä voit, ja kerro, minkä vain minä voin tehdä.",
   failed: "Asennuksen valmiutta ei voi lukea juuri nyt.",
   allSet: "Kaikki tarvittava on otettu käyttöön.",
   todo_one: "{{count}} tekemättä",
@@ -31,7 +31,7 @@ export const readiness: Translated = {
     again: "Aloita käyttöönotto uudelleen",
     startLine:
       "{{main}} aloittaa sinulle tehtävällä työllä ja ottaa loput käyttöön, kun niillä on merkitystä.",
-    draft: "Jatketaan Novogentin käyttöönottoa.",
+    draft: "Jatketaan Helpovin käyttöönottoa.",
     failed: "Käyttöönoton tila ei muuttunut. Yritä uudelleen.",
   },
   groups: {
@@ -85,9 +85,9 @@ export const readiness: Translated = {
     memoryOutside: "Pois käytöstä. Tämä palvelin käyttää muualla toimivaa muistipalvelua.",
     memorySettingUp: "Otetaan käyttöön tällä palvelimella.",
     memorySetupFailed: "Käyttöönotto tällä palvelimella epäonnistui.",
-    remoteReady: "Novogentiin saa yhteyden mistä tahansa.",
+    remoteReady: "Helpoviin saa yhteyden mistä tahansa.",
     remoteLan: "Vain tässä verkossa.",
-    remoteLocal: "Novogentiin saa yhteyden vain tältä tietokoneelta.",
+    remoteLocal: "Helpoviin saa yhteyden vain tältä tietokoneelta.",
     remoteNotInstalled: "Määritetään siellä, missä palvelin toimii.",
     backupsReady: "Käytössä, ja kopio on myös muualla kuin tällä koneella.",
     backupsNoKey: "Pois käytöstä, kunnes palautusavain luodaan.",
@@ -111,8 +111,8 @@ export const readiness: Translated = {
     hermesUpdateElsewhere:
       "Uudempi versio on saatavilla. Hermes päivitetään siellä, missä se toimii.",
     hermesUntested:
-      "Ajan tasalla tätä Novogentin versiota varten. Uudempi versio on julkaistu, mutta sitä ei ole vielä testattu.",
-    hermesAffects: "Osa Novogentista ei toimi asennetulla versiolla.",
+      "Ajan tasalla tätä Helpovin versiota varten. Uudempi versio on julkaistu, mutta sitä ei ole vielä testattu.",
+    hermesAffects: "Osa Helpovista ei toimi asennetulla versiolla.",
     messagingNone: "Ei yhdistettyjä sovelluksia.",
     messagingConnected_one: "{{count}} sovellus yhdistetty.",
     messagingConnected_other: "{{count}} sovellusta yhdistetty.",

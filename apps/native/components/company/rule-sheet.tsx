@@ -4,17 +4,17 @@ import {
   RULE_WHEN_MAX,
   type Rules,
   type RuleView,
-} from "@novogent/api/schemas/rules";
-import { useRuleAuthor, useRuleForm, useWholeRule } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Select } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Loaded, Notice } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/api/schemas/rules";
+import { useRuleAuthor, useRuleForm, useWholeRule } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Loaded, Notice } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Hourglass, TriangleAlert } from "lucide-react-native";
 import { View } from "react-native";
 
@@ -23,7 +23,7 @@ import { TaughtNote } from "@/components/lessons/taught-note";
 import { useRosterWords } from "@/components/roster/words";
 import { go } from "@/lib/go";
 
-export { useRuleError } from "@novogent/core/queries";
+export { useRuleError } from "@helpovi/core/queries";
 
 /** One rule in a sheet: a new one, one to change, or one to read when somebody else answers for it. */
 export function RuleSheet({

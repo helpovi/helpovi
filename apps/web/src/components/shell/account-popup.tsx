@@ -1,6 +1,6 @@
-import { useTranslation } from "@novogent/i18n";
-import { Popover, PopoverContent, PopoverTrigger } from "@novogent/ui/components/popover";
-import { cn } from "@novogent/ui/lib/utils";
+import { useTranslation } from "@helpovi/i18n";
+import { Popover, PopoverContent, PopoverTrigger } from "@helpovi/ui/components/popover";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ChevronRight, LogOut, Settings, ShieldCheck } from "lucide-react";
@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { toast } from "sonner";
 
 import { Sheet } from "@/components/bot-page/sheet";
-import { useMemberTitle } from "@novogent/core/queries";
+import { useMemberTitle } from "@helpovi/core/queries";
 import type { DeferredPopupProps } from "@/components/deferred-popup";
 import { PersonMark } from "@/components/person-mark";
 import {

@@ -7,8 +7,8 @@ output="$(mktemp -d)"
 trap 'rm -rf "$output"' EXIT
 "${CXX:-g++}" -std=c++11 -Wall -Wextra -Werror -pedantic \
   -fsanitize=address,undefined -fno-omit-frame-pointer \
-  -I "$root/lib/NovogentEyes/src" \
-  "$root/lib/NovogentEyes/src/NovogentEyes.cpp" "$root/tests/eyes_test.cpp" \
+  -I "$root/lib/HelpoviEyes/src" \
+  "$root/lib/HelpoviEyes/src/HelpoviEyes.cpp" "$root/tests/eyes_test.cpp" \
   -o "$output/eyes-test"
 "$output/eyes-test"
 

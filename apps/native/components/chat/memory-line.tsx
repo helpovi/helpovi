@@ -1,7 +1,7 @@
-import type { NotesOfReply } from "@novogent/core";
-import { ReplyNotesContext, useUndoWrote, useWroteWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
+import type { NotesOfReply } from "@helpovi/core";
+import { ReplyNotesContext, useUndoWrote, useWroteWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
 import { Brain, BrainCog } from "lucide-react-native";
 import { useContext, useState } from "react";
 import { View } from "react-native";

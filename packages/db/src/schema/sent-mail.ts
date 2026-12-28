@@ -11,7 +11,7 @@ const now = sql`(cast(unixepoch('subsecond') * 1000 as integer))`;
  */
 export const SENT_MAIL_STATES = ["offered", "declined", "reading", "read", "failed"] as const;
 
-/** Which part of the mailbox the person let Novogent read. */
+/** Which part of the mailbox the person let Helpovi read. */
 export type SentMailScope =
   | { kind: "label"; id: string; name: string }
   | { kind: "search"; words: string };

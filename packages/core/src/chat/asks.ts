@@ -1,4 +1,4 @@
-import type { Ask, AskQuestion } from "@novogent/api/schemas/chat";
+import type { Ask, AskQuestion } from "@helpovi/api/schemas/chat";
 
 /** The key of an approval card's title: what the step would touch, said in plain words. */
 export function approvalTitle(

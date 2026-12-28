@@ -1,4 +1,4 @@
-import type { HermesHub } from "@novogent/hermes";
+import type { HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { RosterWatch } from "../live/roster";

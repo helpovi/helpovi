@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "기본 봇",
   },
   loadError: "지금은 모델을 불러올 수 없어요. Hermes가 실행 중인지 확인하고 다시 시도해 주세요.",
-  readOnly: "Novogent를 설치한 사람만 모델과 서비스를 변경할 수 있어요.",
+  readOnly: "Helpovi를 설치한 사람만 모델과 서비스를 변경할 수 있어요.",
   defaultTitle: "기본 모델",
   defaultNone: "아직 없음",
   defaultFooter:
@@ -142,7 +142,7 @@ export const accounts: Translated = {
     credentialsTitle: "키와 계정",
     credentialsFooter:
       "Hermes가 {{name}} 서비스에 쓰는 키와 계정이에요. 하나가 한도에 도달하면 자동으로 다음 것을 써요.",
-    credentialsNone: "Novogent 밖에서 설정했기 때문에 그곳에서 관리해요.",
+    credentialsNone: "Helpovi 밖에서 설정했기 때문에 그곳에서 관리해요.",
     account: "로그인한 계정",
     credentialState: {
       ok: "준비됨",
@@ -268,7 +268,7 @@ export const accounts: Translated = {
     show: "키 보기",
     hide: "키 숨기기",
     getAt: "{{host}}에서 키 받기",
-    privacy: "키는 설정 중인 컴퓨터의 Hermes에 저장되고, Novogent에는 다시 표시되지 않아요.",
+    privacy: "키는 설정 중인 컴퓨터의 Hermes에 저장되고, Helpovi에는 다시 표시되지 않아요.",
     connect: "연결하기",
     checking: "키 확인 중…",
     rejected: "이 키는 쓸 수 없어요. 확인하고 다시 시도해 주세요.",

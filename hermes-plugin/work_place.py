@@ -1,6 +1,6 @@
 """Bots work only where the workspace's rule says (ADR-031).
 
-The Novogent server writes the rule to `novogent/work-place.json` in the Hermes root every profile
+The Helpovi server writes the rule to `helpovi/work-place.json` in the Hermes root every profile
 shares, with the installations that have one (`by`), which only the servers read. Without that file
 there is no rule. `workspace` refuses a call for a person's own computer. `one` refuses every call that
 would run on another computer than the Bot's: another place for commands, a container whose daemon is
@@ -40,10 +40,10 @@ PAGE_READER = "web_extract"
 RULE = "The rule here is that Bots work only on their own computer. "
 WORKSPACE_RULE = "The rule here is that Bots work only on the workspace's computers, never on a person's own. "
 UNREADABLE = (
-    "Novogent could not read this workspace's rule on where Bots work, so nothing that could reach "
+    "Helpovi could not read this workspace's rule on where Bots work, so nothing that could reach "
     "another computer runs. Tell the person an owner needs to look at it."
 )
-UNKNOWN = "Novogent could not tell where this would run, so it did not run."
+UNKNOWN = "Helpovi could not tell where this would run, so it did not run."
 # The desktop app ends everything a command started once that command is over.
 NO_BACKGROUND = (
     "Nothing keeps running in the background on a person's computer, so this did not run. Run it "
@@ -56,7 +56,7 @@ NO_HELPER = (
 )
 STAY = " Do not look for a way around it: say what could not be done."
 
-TAG = "novogent-work-place"
+TAG = "helpovi-work-place"
 TOLD = (
     "The rule here is that you work only on your own computer, in the place your commands "
     "already run. Do not use, set up or propose another computer, a cloud browser or a remote "
@@ -73,7 +73,7 @@ LIFTED = "The rule on which computers you work no longer applies."
 def rule(root: Path) -> str:
     """The rule in force; raises when the file does not say, which its readers take as a refusal."""
     try:
-        record = json.loads((root / "novogent" / RULE_FILE).read_text(encoding="utf-8"))
+        record = json.loads((root / "helpovi" / RULE_FILE).read_text(encoding="utf-8"))
     except FileNotFoundError:
         return ANYWHERE
     value = record.get("value") if isinstance(record, dict) else None

@@ -60,7 +60,7 @@ export const serverService = (layout: Layout): ServiceSpec => ({
   part: "server",
   command: [
     layout.node,
-    join(layout.current, "bin", "novogent.mjs"),
+    join(layout.current, "bin", "helpovi.mjs"),
     "serve",
     "--home",
     layout.home,
@@ -73,7 +73,7 @@ export const serverService = (layout: Layout): ServiceSpec => ({
  * on one account) gets a suffix from its path, so two never share a service.
  */
 export function serviceName(part: Part, layout: Layout): string {
-  const base = part === "server" ? "novogent" : "novogent-tunnel";
+  const base = part === "server" ? "helpovi" : "helpovi-tunnel";
   if (layout.role === "companion")
     return `${base}-companion-${createHash("sha256").update(layout.home).digest("hex").slice(0, 32)}`;
   if (layout.home === defaultHome({})) return base;
@@ -99,7 +99,7 @@ const systemd: Services = {
   render: ({ part, command, layout, workingDirectory = layout.home }) =>
     [
       "[Unit]",
-      `Description=Novogent ${part === "server" ? "server" : "tunnel"} (${layout.home})`,
+      `Description=Helpovi ${part === "server" ? "server" : "tunnel"} (${layout.home})`,
       "After=network-online.target",
       "Wants=network-online.target",
       "",
@@ -111,7 +111,7 @@ const systemd: Services = {
       "RestartSec=3",
       // A stop signals the server alone. Hermes's gateway, which the server's Hermes client starts
       // detached so that it outlives the client, keeps its turns through a restart or an update;
-      // the server stops its own API host, and `novogent stop` stops the gateway through Hermes.
+      // the server stops its own API host, and `helpovi stop` stops the gateway through Hermes.
       "KillMode=process",
       "TimeoutStopSec=30",
       "",
@@ -267,7 +267,7 @@ const launchd: Services = {
   },
 };
 
-const taskName = (part: Part, layout: Layout) => `Novogent\\${serviceName(part, layout)}`;
+const taskName = (part: Part, layout: Layout) => `Helpovi\\${serviceName(part, layout)}`;
 
 // Task Scheduler starts the command at sign-in and keeps no output, so each part writes its own
 // file: `serve --log` for the server, cloudflared's `--logfile` for the tunnel. Restart-on-failure

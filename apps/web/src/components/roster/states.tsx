@@ -1,7 +1,7 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Skeleton, SkeletonGroup } from "@novogent/ui/components/skeleton";
-import { cn } from "@novogent/ui/lib/utils";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Skeleton, SkeletonGroup } from "@helpovi/ui/components/skeleton";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 
@@ -56,7 +56,7 @@ export function RosterProblem({
         roomy ? "px-10 pt-16" : "px-4 pt-10",
       )}
     >
-      <BotFace botId="novogent" size={roomy ? 52 : 40} state="offline" />
+      <BotFace botId="helpovi" size={roomy ? 52 : 40} state="offline" />
       <p className={cn("mt-4 font-semibold", roomy ? "text-body" : "text-subhead")}>
         {t(kind === "offline" ? "roster.state.offlineTitle" : "roster.state.unreachableTitle")}
       </p>
@@ -92,7 +92,7 @@ export function RosterEmpty({ density }: { density: Density }) {
         roomy ? "px-10 pt-14" : "px-4 pt-10",
       )}
     >
-      <BotFace botId="novogent" size={roomy ? 96 : 52} />
+      <BotFace botId="helpovi" size={roomy ? 96 : 52} />
       <p className={cn("mt-5 font-semibold", roomy ? "text-title" : "text-subhead")}>
         {t(canMake ? "roster.state.emptyTitle" : "roster.state.noneTitle")}
       </p>

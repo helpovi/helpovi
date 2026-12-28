@@ -1,11 +1,11 @@
-import { usePasswordForm } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton } from "@novogent/ui-native/components/states";
-import { useToast } from "@novogent/ui-native/components/toast";
+import { usePasswordForm } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton } from "@helpovi/ui-native/components/states";
+import { useToast } from "@helpovi/ui-native/components/toast";
 import { LockKeyhole } from "lucide-react-native";
 import { View } from "react-native";
 

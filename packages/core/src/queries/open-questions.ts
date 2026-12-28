@@ -1,6 +1,6 @@
-import type { AskAnswer } from "@novogent/api/schemas/chat";
-import type { OpenQuestion } from "@novogent/api/schemas/open-questions";
-import { useTranslation } from "@novogent/i18n";
+import type { AskAnswer } from "@helpovi/api/schemas/chat";
+import type { OpenQuestion } from "@helpovi/api/schemas/open-questions";
+import { useTranslation } from "@helpovi/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { openAsk } from "../company/open-questions.ts";

@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Preskoči",
   welcome: {
-    title: "Upoznajte Novogent",
+    title: "Upoznajte Helpovi",
     body: "Botovi koji rade za vas, na vašem računaru.",
     start: "Počni",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Prilagodite ga sebi",
     body: "Izaberite jezik i izgled. Možete da ih promenite kad god želite u podešavanjima.",
     detected: "Prema jeziku ovog uređaja.",
-    fallback: "Novogent još ne govori jezik ovog uređaja, pa počinje na engleskom.",
+    fallback: "Helpovi još ne govori jezik ovog uređaja, pa počinje na engleskom.",
     continue: "Nastavi",
   },
   ready: {
     title: "Priprema je u toku",
-    body: "Novogent se povezuje sa Hermesom.",
+    body: "Helpovi se povezuje sa Hermesom.",
     slow: "Još traje. Prvo pokretanje može da potraje minut ili dva.",
     failedTitle: "Hermes nije dostupan",
     failedBody:
-      "Novogent server ne može da dođe do Hermesa. Proverite da li Hermes radi i pokušajte ponovo.",
+      "Helpovi server ne može da dođe do Hermesa. Proverite da li Hermes radi i pokušajte ponovo.",
     retry: "Pokušaj ponovo",
     later: "Preskoči za sada",
   },
@@ -44,7 +44,7 @@ export const onboarding: Translated = {
     body: "Prvo ćete pisati ovom Botu. Možete da mu promenite ime kad god želite.",
   },
   purpose: {
-    title: "Za šta želite da koristite Novogent?",
+    title: "Za šta želite da koristite Helpovi?",
     body: "Vaš izbor utiče na meni i prvo ćaskanje sa Botom. Sve funkcije su vam uvek dostupne.",
     personal: {
       title: "Lični asistent",
@@ -102,7 +102,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Vaš radni prostor se još podešava",
-    body: "Osoba koja podešava Novogent još nije završila. Kad završi, ova stranica će sama nastaviti dalje.",
+    body: "Osoba koja podešava Helpovi još nije završila. Kad završi, ova stranica će sama nastaviti dalje.",
     model: "Još nedostaje model kojim će Botovi razmišljati.",
     bot: "Glavni Bot se još priprema.",
     lookAround: "Ipak razgledaj",

@@ -1,5 +1,5 @@
-import { findIn, pickPassage, readSeek, seekMarks } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import { findIn, pickPassage, readSeek, seekMarks } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 

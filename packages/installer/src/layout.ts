@@ -6,15 +6,15 @@ import { workspaceIdSchema } from "./workspace-schemas";
 /** Where one installation keeps everything of its own on the machine. */
 export interface Layout {
   role: "company" | "companion";
-  /** `NOVOGENT_HOME`: `~/.novogent`, `%LOCALAPPDATA%\Novogent` on Windows. */
+  /** `HELPOVI_HOME`: `~/.helpovi`, `%LOCALAPPDATA%\Helpovi` on Windows. */
   home: string;
   /** The installer's record of the choices it made (`install.json`). */
   state: string;
-  /** Settings the server reads at every start (`novogent.env`), owner-only. */
+  /** Settings the server reads at every start (`helpovi.env`), owner-only. */
   env: string;
   /** The auth secret, generated on first start, owner-only. */
   secret: string;
-  /** The code the first account's sign-up needs (`NOVOGENT_OWNER_CODE`), owner-only. */
+  /** The code the first account's sign-up needs (`HELPOVI_OWNER_CODE`), owner-only. */
   ownerCode: string;
   /** Installed versions, one npm prefix each. */
   versions: string;
@@ -22,7 +22,7 @@ export interface Layout {
   current: string;
   /** The server's SQLite database. */
   database: string;
-  /** Novogent's own Hermes home, when the installation keeps one apart from the person's. */
+  /** Helpovi's own Hermes home, when the installation keeps one apart from the person's. */
   hermesHome: string;
   /** That Hermes home's machine registry (`HERMES_GATEWAY_LOCK_DIR`). */
   hermesLocks: string;
@@ -37,10 +37,10 @@ export interface Layout {
 }
 
 export function defaultHome(env: NodeJS.ProcessEnv = process.env): string {
-  if (env.NOVOGENT_HOME) return resolve(env.NOVOGENT_HOME);
+  if (env.HELPOVI_HOME) return resolve(env.HELPOVI_HOME);
   if (process.platform === "win32")
-    return join(env.LOCALAPPDATA ?? join(homedir(), "AppData", "Local"), "Novogent");
-  return join(homedir(), ".novogent");
+    return join(env.LOCALAPPDATA ?? join(homedir(), "AppData", "Local"), "Helpovi");
+  return join(homedir(), ".helpovi");
 }
 
 /** Resolve aliases even when the installer has yet to create the last few directories. */
@@ -81,12 +81,12 @@ export function layoutOf(home: string, role: Layout["role"] = "company"): Layout
     role,
     home,
     state: join(home, "install.json"),
-    env: join(home, "novogent.env"),
+    env: join(home, "helpovi.env"),
     secret: join(home, "secret"),
     ownerCode: join(home, "owner-code"),
     versions: join(home, "versions"),
     current: join(service, "current"),
-    database: join(home, "data", "novogent.db"),
+    database: join(home, "data", "helpovi.db"),
     hermesHome: join(home, "hermes"),
     hermesLocks: join(home, "hermes-locks"),
     bin: join(home, "bin"),
@@ -98,7 +98,7 @@ export function layoutOf(home: string, role: Layout["role"] = "company"): Layout
 
 /**
  * The port a new installation takes when it is free: development's 5731 one hundred higher, so a
- * Novogent installed on a developer's machine never holds a development port.
+ * Helpovi installed on a developer's machine never holds a development port.
  */
 export const DEFAULT_PORT = 5831;
 
@@ -108,8 +108,8 @@ export const DEFAULT_PORT = 5831;
  */
 export const hookPortFor = (port: number): number => port + 4;
 
-/** The workspace folder a new installation offers: `~/Novogent`. */
-export const defaultWorkspace = (): string => join(homedir(), "Novogent");
+/** The workspace folder a new installation offers: `~/Helpovi`. */
+export const defaultWorkspace = (): string => join(homedir(), "Helpovi");
 
 /** macOS allows 104 bytes for a socket's path and Linux 108, the closing zero included. */
 const SOCKET_PATH_MAX = 103;
@@ -125,13 +125,13 @@ export function serverSocket(layout: Layout): string | null {
 }
 
 /**
- * The `novogent` package the running command belongs to, from its own `bin/novogent.mjs`; what an
+ * The `helpovi` package the running command belongs to, from its own `bin/helpovi.mjs`; what an
  * image runs, where no `current` link names a version. Null when another program runs this code.
  */
 export function runningPackage(program = process.argv[1]): string | null {
   try {
     const root = dirname(dirname(realpathSync(program ?? "")));
-    return existsSync(join(root, "bin", "novogent.mjs")) ? root : null;
+    return existsSync(join(root, "bin", "helpovi.mjs")) ? root : null;
   } catch {
     return null;
   }
@@ -141,11 +141,11 @@ export function runningPackage(program = process.argv[1]): string | null {
 export const packageOf = (layout: Layout): string =>
   existsSync(layout.current) ? layout.current : (runningPackage() ?? layout.current);
 
-/** The parts of a `novogent` package the server and Hermes read. */
+/** The parts of a `helpovi` package the server and Hermes read. */
 export function packageParts(root: string) {
   return {
     root,
-    bin: join(root, "bin", "novogent.mjs"),
+    bin: join(root, "bin", "helpovi.mjs"),
     server: join(root, "server"),
     serverEntry: join(root, "server", "index.mjs"),
     web: join(root, "web"),

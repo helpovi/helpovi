@@ -1,4 +1,4 @@
-import { useWaiting, useWaitItems as useItems, useWithOwn } from "@novogent/core/queries";
+import { useWaiting, useWaitItems as useItems, useWithOwn } from "@helpovi/core/queries";
 
 import { needKind } from "@/components/roster/row";
 import { useShell } from "@/components/shell/shell-context";

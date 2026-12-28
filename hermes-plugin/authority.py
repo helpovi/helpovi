@@ -12,7 +12,7 @@ AUTHORITY_FILE = "authority.json"
 # Hermes lets a turn through whose hook takes 30 s, so a refusal has to come well before that.
 SETTLE_S = 12
 AGAIN_S = 0.3
-REFUSAL = "Novogent could not verify the current company policy. Work is paused until it can."
+REFUSAL = "Helpovi could not verify the current company policy. Work is paused until it can."
 WITHDRAWN = (
     "The person this work runs for may no longer give this Bot work, so it stops here. Someone who "
     "may saves the routine or card again to take it over."
@@ -43,7 +43,7 @@ def _record(path: Path) -> dict | None:
 
 
 def _policy(root: Path) -> tuple[str, bool] | None:
-    folder = root / "novogent"
+    folder = root / "helpovi"
     grant = _record(folder / AUTHORITY_FILE)
     if grant is None:
         return None

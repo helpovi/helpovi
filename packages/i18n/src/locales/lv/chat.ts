@@ -476,7 +476,7 @@ export const chat: Translated = {
   picture: "Attēls no Bota {{name}}",
   pictureFailed: "Šo attēlu nevar parādīt",
   pictureElsewhere:
-    "{{name}} atrodas datorā, kurā darbojas Novogent, tāpēc šeit to nevar parādīt. Tas redzams Novogent lietotnē tajā datorā.",
+    "{{name}} atrodas datorā, kurā darbojas Helpovi, tāpēc šeit to nevar parādīt. Tas redzams Helpovi lietotnē tajā datorā.",
   pictureGone: "Faila {{name}} šajā datorā vairs nav.",
   replyFile: {
     download: "Lejupielādēt",
@@ -952,7 +952,7 @@ export const chat: Translated = {
       paused: "Darbvieta bija pauzēta.",
       budget: "Bots bija sasniedzis budžetu.",
       unreachable: "Botu neizdevās sasniegt.",
-      missed: "Novogent tajā laikā un vēl dienu pēc tam bija izslēgts.",
+      missed: "Helpovi tajā laikā un vēl dienu pēc tam bija izslēgts.",
       refused: "Čats ziņu nepieņēma.",
       unknown: "Sūtīšanas laikā pārtrūka savienojums. Pirms sūtāt vēlreiz, apskatieties čatā.",
       old: "Bots atkal strādā, bet ziņa ir vecāka par dienu.",

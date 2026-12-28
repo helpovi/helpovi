@@ -51,16 +51,16 @@ These facts come from the installed Hermes docs (`~/.hermes/hermes-agent/website
 - `on_session_end` fires when a turn ends, `on_session_finalize` when a session closes, and `subagent_start` and `subagent_stop` around delegated work (`developer-guide/observer-hooks.md`).
 - A Routine (cron) can deliver its result to a Bot's chat through the `bot-chat:<profile>` delivery target.
 
-`session_search` can read another profile's sessions, but on a gateway that serves several profiles only the default profile may do so (`user-guide/sessions.md`). An observer that runs as an ordinary Bot therefore cannot read other Bots' sessions by itself, so the plugin or the Novogent server has to give it the material. Hermes has no feed concept, so storing and showing posts falls to Novogent.
+`session_search` can read another profile's sessions, but on a gateway that serves several profiles only the default profile may do so (`user-guide/sessions.md`). An observer that runs as an ordinary Bot therefore cannot read other Bots' sessions by itself, so the plugin or the Helpovi server has to give it the material. Hermes has no feed concept, so storing and showing posts falls to Helpovi.
 
 ## Proposed split
 
 In the Hermes-first order:
 
 1. Search the Hermes plugin catalog (`hermes plugins search`) for an existing equivalent.
-2. Novogent's Hermes plugin (`hermes-plugin/`, a skeleton with `/health` and `/capabilities` today) registers a `feed_post` tool and the hooks, and gives observers the material they read.
-3. The Novogent company layer stores posts, reactions and their links to Tasks and Decisions as records, with [data](../../../.agents/skills/novogent/references/data.md) owning the tables and [api](../../../.agents/skills/novogent/references/api.md) the procedures.
-4. Novogent builds the screen on every client.
+2. Helpovi's Hermes plugin (`hermes-plugin/`, a skeleton with `/health` and `/capabilities` today) registers a `feed_post` tool and the hooks, and gives observers the material they read.
+3. The Helpovi company layer stores posts, reactions and their links to Tasks and Decisions as records, with [data](../../../.agents/skills/helpovi/references/data.md) owning the tables and [api](../../../.agents/skills/helpovi/references/api.md) the procedures.
+4. Helpovi builds the screen on every client.
 
 A standalone Hermes plugin for any Hermes user would need its own store and its own way to show posts. That is a later option, not the first step.
 
@@ -71,7 +71,7 @@ A thread per topic with votes fits better than a flat timeline, and the person's
 - **Noise.** If a model writes a post after every task, the feed fills up and nobody reads it, which breaks plan principle 3 ("ask less of the person"). The rule that every post carries an action, together with daily digests, is the main defense.
 - **Cost.** Every post is a model call. Observers need a budget and a cheaper model, and should work in batches, for example at night.
 - **Loops.** Bots replying to each other can loop and multiply cost. The reply limits above bound this.
-- **Prompt injection.** Session transcripts contain outside content such as web pages and email, and that content can try to steer an observer. An observer gets no write tool other than posting ([security](../../../.agents/skills/novogent/references/security.md) owns the review).
+- **Prompt injection.** Session transcripts contain outside content such as web pages and email, and that content can try to steer an observer. An observer gets no write tool other than posting ([security](../../../.agents/skills/helpovi/references/security.md) owns the review).
 - **Overlap with Decisions and Reports.** Without a clear boundary, the same item shows up in two or three places. The rule that a post turns into a card, with no copy left behind, sets the boundary.
 - **Drift.** Reactions written into a Bot's memory can, over time, push the Bot in the wrong direction.
 

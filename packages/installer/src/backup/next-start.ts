@@ -33,7 +33,7 @@ const MAIN = "default";
 
 // The server has no log of its own this early; its service or container keeps these lines.
 // @allow-console
-const say = (line: string) => console.error(`[novogent] ${line}`);
+const say = (line: string) => console.error(`[helpovi] ${line}`);
 
 const intentSchema = z.object({ desired_state: z.string().nullish() });
 
@@ -123,10 +123,10 @@ async function carryOut(home: string, waiting: WaitingRestore): Promise<void> {
   };
   try {
     if (waiting.attempts >= MAX_ATTEMPTS)
-      throw new Error(`Novogent ended ${MAX_ATTEMPTS} times while the backup was put in place`);
+      throw new Error(`Helpovi ended ${MAX_ATTEMPTS} times while the backup was put in place`);
     writeWaitingRestore(home, { ...waiting, attempts: waiting.attempts + 1 });
     keep({});
-    say("Restoring the backup. Novogent opens when it is done.");
+    say("Restoring the backup. Helpovi opens when it is done.");
     const state = recoveryState(layoutOf(home));
     if (!state) throw new BackupError("notInstalled", `No installation at ${home}`);
     const manifest = manifestSchema.parse(
@@ -181,7 +181,7 @@ export async function recoverInstalledRestore(home: string): Promise<void> {
   const { waiting } = backupFiles(home);
   if (existsSync(waiting)) {
     // The server names its folder to itself only later in its start.
-    process.env.NOVOGENT_HOME ||= home;
+    process.env.HELPOVI_HOME ||= home;
     let request: WaitingRestore | null = null;
     try {
       request = readWaitingRestore(home);

@@ -1,6 +1,6 @@
-import { useTranslation } from "@novogent/i18n";
-import { iconButtonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { useTranslation } from "@helpovi/i18n";
+import { iconButtonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ArrowDownToLine } from "lucide-react";
 import { useState } from "react";
 

@@ -30,7 +30,7 @@ import { scanAction, scanResult, executeScan } from "./scan-actions";
 
 import { passwordAction, passwordResult, executePassword } from "./password-actions";
 import { knowledge, applyKnowledge } from "./knowledge";
-import { novogentPlugin, type HermesHub } from "@novogent/hermes";
+import { helpoviPlugin, type HermesHub } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -176,7 +176,7 @@ export async function executeAbility(
       return { kind, revision: await applyKnowledge(hub, input.value, signal) };
     case "capabilities": {
       if (profile !== "default") throw new ORPCError("FORBIDDEN");
-      const found = await novogentPlugin.readCapabilities(hub.api);
+      const found = await helpoviPlugin.readCapabilities(hub.api);
       return {
         kind,
         result: found

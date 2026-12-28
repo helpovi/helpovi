@@ -1,12 +1,12 @@
 import { sectionIdSchema } from "../schemas/section-id";
 import { startersSchema } from "../schemas/starters";
-import { hermesProfileSchema } from "@novogent/hermes";
+import { hermesProfileSchema } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { botAvatarSchema, profileNameSchema } from "../schemas/bots";
 
 export const BOT_MODE_KEY = "hermes-bots";
-export const NOVOGENT_KEY = "novogent";
+export const HELPOVI_KEY = "helpovi";
 
 // The gateway also has paths, session references and third-party metadata. None may cross homes.
 const presentation = z.object({
@@ -18,7 +18,7 @@ const presentation = z.object({
       sectionId: sectionIdSchema.nullish().catch(undefined),
     })
     .nullish(),
-  [NOVOGENT_KEY]: z
+  [HELPOVI_KEY]: z
     .object({
       hue: z.number().nullish(),
       template: z.string().nullish(),

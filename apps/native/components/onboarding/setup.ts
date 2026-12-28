@@ -1,5 +1,5 @@
-import type { WelcomeStep, WelcomeTarget } from "@novogent/core";
-import { useSetupStep, WELCOME_PATHS, type WelcomeDevice } from "@novogent/core/queries";
+import type { WelcomeStep, WelcomeTarget } from "@helpovi/core";
+import { useSetupStep, WELCOME_PATHS, type WelcomeDevice } from "@helpovi/core/queries";
 
 import { swap } from "@/lib/go";
 import { useSession } from "@/lib/session";

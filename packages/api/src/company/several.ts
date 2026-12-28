@@ -1,7 +1,7 @@
-import { BOT_RIGHTS, workedWithBySeveral } from "@novogent/auth/bot-access";
-import type { Database } from "@novogent/db";
-import { channelOwner } from "@novogent/db/schema/routines";
-import { messaging } from "@novogent/hermes";
+import { BOT_RIGHTS, workedWithBySeveral } from "@helpovi/auth/bot-access";
+import type { Database } from "@helpovi/db";
+import { channelOwner } from "@helpovi/db/schema/routines";
+import { messaging } from "@helpovi/hermes";
 import { eq } from "drizzle-orm";
 
 import type { Context } from "../context";
@@ -10,7 +10,7 @@ import { companyBot } from "./identity";
 // Whether a Bot is one person's alone. Its memory, folder and skills are the same for everyone who
 // reaches it, so what one of them tells it can show in another's turn.
 
-/** Whether an account of a messaging app that Novogent has on record belongs to the Bot. */
+/** Whether an account of a messaging app that Helpovi has on record belongs to the Bot. */
 async function onMessagingApp(db: Database, botId: string): Promise<boolean> {
   const here = eq(channelOwner.botId, botId);
   return (
@@ -18,7 +18,7 @@ async function onMessagingApp(db: Database, botId: string): Promise<boolean> {
   );
 }
 
-/** Whether anybody but one person reaches the Bot or ever did, as far as Novogent's records say. */
+/** Whether anybody but one person reaches the Bot or ever did, as far as Helpovi's records say. */
 export async function severalReach(db: Database, botId: string): Promise<boolean> {
   const [worked, connected] = await Promise.all([
     workedWithBySeveral(db, botId),
@@ -39,7 +39,7 @@ export async function severalShape(db: Database, botId: string): Promise<boolean
 const NOBODY_WRITES = new Set(["webhook", "msgraph_webhook", "api_server"]);
 
 /**
- * Whether a messaging app is on for a Bot of the primary Hermes. Novogent has no record of some
+ * Whether a messaging app is on for a Bot of the primary Hermes. Helpovi has no record of some
  * apps, such as Slack or Discord, so Hermes is asked; it throws when Hermes does not say.
  */
 export async function answersOnApps(hermes: Context["hermes"], botId: string): Promise<boolean> {

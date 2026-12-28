@@ -4,7 +4,7 @@ import type { HermesApi } from "./api";
 import { modelCallUsageSchema } from "./memory-model";
 import { PLUGIN } from "./plugin-links";
 
-// Learning how a person answers from mail they sent, done by Novogent's Hermes plugin next to the
+// Learning how a person answers from mail they sent, done by Helpovi's Hermes plugin next to the
 // connected account. Hermes's own reading of an app runs in a chat, whose transcript would keep the
 // mail and whose Bot, not the code, would decide when to stop.
 

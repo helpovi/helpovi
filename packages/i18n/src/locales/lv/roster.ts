@@ -156,7 +156,7 @@ export const roster: Translated = {
     unreachableTitle: "Hermes neatbild",
     unreachableText: "Pārbaudiet, vai tas darbojas, un mēģiniet vēlreiz.",
     offlineTitle: "Jūs esat bezsaistē",
-    offlineText: "Novogent atsāks darbu, kad būs interneta savienojums.",
+    offlineText: "Helpovi atsāks darbu, kad būs interneta savienojums.",
     noneTitle: "Jums vēl nav pieejams neviens Bots",
     noneText: "Palūdziet piekļuvi īpašniekam. Bots šeit parādīsies uzreiz.",
     noneAction: "Skatīt īpašniekus",

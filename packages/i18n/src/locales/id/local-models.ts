@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Jalankan model di komputer yang sedang Anda siapkan. Privat dan gratis, meskipun lebih lambat daripada kebanyakan layanan online.",
   loadError: "Saat ini tidak bisa terhubung ke Hermes. Pastikan Hermes berjalan, lalu coba lagi.",
   unsupported: "Versi Hermes ini tidak bisa menjalankan model di komputer ini.",
-  readOnly: "Hanya orang yang menyiapkan Novogent yang bisa mengubah model ini.",
+  readOnly: "Hanya orang yang menyiapkan Helpovi yang bisa mengubah model ini.",
   empty: "Hermes tidak punya model yang bisa ditawarkan untuk komputer ini.",
   machine: "Komputer ini",
   graphics: "Kartu grafis",

@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { hueForBot } from "@novogent/tokens";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { hueForBot } from "@helpovi/tokens";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Check } from "lucide-react";
 
 import { BotFace } from "@/components/bot-face";

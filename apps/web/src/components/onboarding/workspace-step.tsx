@@ -1,9 +1,9 @@
-import type { WorkspaceStep as MakingStep } from "@novogent/api/schemas/workspaces";
-import { stepRows, useNewWorkspace } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { DEFAULT_BOT_HUE } from "@novogent/tokens";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+import type { WorkspaceStep as MakingStep } from "@helpovi/api/schemas/workspaces";
+import { stepRows, useNewWorkspace } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { DEFAULT_BOT_HUE } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 import { useRef, type CSSProperties } from "react";
 
 import { BotFace } from "@/components/bot-face";

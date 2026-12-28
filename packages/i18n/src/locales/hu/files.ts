@@ -281,7 +281,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF és diák",
     intro:
-      "A Novogent ezután megmutatja a diákat az alkalmazásban, Word- és PDF-fájlként menti a jelentéseket, a Botok pedig átadás előtt megnézik a dokumentumaikat.",
+      "A Helpovi ezután megmutatja a diákat az alkalmazásban, Word- és PDF-fájlként menti a jelentéseket, a Botok pedig átadás előtt megnézik a dokumentumaikat.",
     open: "Beállítás",
     size: "Ez kb. {{size}} méretű letöltés a szerverre, és ott 3 GB szabad hely kell. Nem kerül pénzbe.",
     small: "Ez néhány kis programot tölt le a szerverre. Nem kerül pénzbe.",
@@ -306,10 +306,10 @@ export const files: Translated = {
       try: "Fent van, de a próba nem adott dokumentumot.",
     },
     byBot:
-      "A diákhoz és PDF-fájlokhoz LibreOffice kell, egy ingyenes program, amelyet a Novogent nem tud maga erre a szerverre hozni. {{main}} utánanézhet.",
+      "A diákhoz és PDF-fájlokhoz LibreOffice kell, egy ingyenes program, amelyet a Helpovi nem tud maga erre a szerverre hozni. {{main}} utánanézhet.",
     ask: "{{main}} intézze",
     draft:
-      "Telepítsd a LibreOffice-t erre a szerverre, hogy a Novogent meg tudja mutatni a diákat, és PDF-fájlokat tudjon menteni. A program neve soffice.",
+      "Telepítsd a LibreOffice-t erre a szerverre, hogy a Helpovi meg tudja mutatni a diákat, és PDF-fájlokat tudjon menteni. A program neve soffice.",
   },
   archive: {
     counting: "Fájlok számlálása…",
@@ -335,7 +335,7 @@ export const files: Translated = {
       locked:
         "{{name}} jelszóval van lezárva. Csomagold ki a számítógépeden, és töltsd fel a fájlokat.",
       broken:
-        "{{name}} sérült, vagy nem olyan zip, amelyet a Novogent be tud olvasni. Semmi sem maradt meg.",
+        "{{name}} sérült, vagy nem olyan zip, amelyet a Helpovi be tud olvasni. Semmi sem maradt meg.",
       failed: "Nem sikerült kicsomagolni ezt: {{name}}. Semmi sem maradt meg.",
     },
   },
@@ -463,8 +463,8 @@ export const files: Translated = {
     backUnnamed: "Visszaállítva erre a verzióra: {{when}}",
     tooLarge: "túl nagy a megtartáshoz, ezért csak felsorolva",
     onlyListed:
-      "{{size}} méretben ez a fájl túl nagy ahhoz, hogy a Novogent másolatot tartson róla.",
-    note: "A Novogent az utolsó {{max}} verziót {{days}} napig őrzi meg, akkor is, ha magát a fájlt törlik, és a biztonsági mentések is tartalmazzák őket. Csak ennek a csevegésnek a résztvevői nyithatják meg.",
+      "{{size}} méretben ez a fájl túl nagy ahhoz, hogy a Helpovi másolatot tartson róla.",
+    note: "A Helpovi az utolsó {{max}} verziót {{days}} napig őrzi meg, akkor is, ha magát a fájlt törlik, és a biztonsági mentések is tartalmazzák őket. Csak ennek a csevegésnek a résztvevői nyithatják meg.",
     others: "Ezeket is átadta",
     othersNote: "Majdnem azonos nevű fájlok, amelyeket a Bot máshova mentett.",
     use: "Ennek a verziónak a használata",
@@ -475,11 +475,11 @@ export const files: Translated = {
     forgotten: "Verziók törölve.",
     forgetFailed: "A verziókat nem sikerült törölni.",
     missing:
-      "A Novogent már nem tart meg verziót ebből a fájlból, vagy nem nyithatod meg a csevegését.",
+      "A Helpovi már nem tart meg verziót ebből a fájlból, vagy nem nyithatod meg a csevegését.",
     loadError: "Ennek a fájlnak a verzióit nem sikerült beolvasni.",
     confirm: {
       title: "Törlöd {{name}} verzióit?",
-      text: "A Novogent által megtartott összes verzió végleg törlődik. Maga a fájl ott marad, ahova a Bot mentette. A korábbi biztonsági mentésekben a verziók megvannak.",
+      text: "A Helpovi által megtartott összes verzió végleg törlődik. Maga a fájl ott marad, ahova a Bot mentette. A korábbi biztonsági mentésekben a verziók megvannak.",
       cancel: "Maradjanak",
       confirm: "Verziók törlése",
     },
@@ -493,7 +493,7 @@ export const files: Translated = {
     },
     space: {
       title: "Hely a fájlverzióknak",
-      note: "A Novogent megőrzi a Botok által átadott fájlok verzióit. Most használatban: {{used}}. Ha betelik, a legrégebbiek törlődnek először.",
+      note: "A Helpovi megőrzi a Botok által átadott fájlok verzióit. Most használatban: {{used}}. Ha betelik, a legrégebbiek törlődnek először.",
       nothing: "semmi",
       failed: "A helyet nem sikerült módosítani.",
     },

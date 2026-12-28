@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
-import { createSignIn, type AuthConfig, type SignIn } from "@novogent/auth";
+import { createSignIn, type AuthConfig, type SignIn } from "@helpovi/auth";
 
 // A server reached at localhost and at a local network address over plain http, as the installer's
 // network access sets it up: the session cookie must stick at both.

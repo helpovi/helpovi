@@ -1,4 +1,4 @@
-import type { HistoryItem } from "@novogent/api/schemas/chat";
+import type { HistoryItem } from "@helpovi/api/schemas/chat";
 import type {
   GroupEvent,
   GroupFile,
@@ -7,7 +7,7 @@ import type {
   GroupItem,
   GroupStatus,
   NamedPerson,
-} from "@novogent/api/schemas/groups";
+} from "@helpovi/api/schemas/groups";
 
 import {
   chatReducer,

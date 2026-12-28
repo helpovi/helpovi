@@ -1,4 +1,4 @@
-import { kanban } from "@novogent/hermes";
+import { kanban } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 
 import type { Access } from "../access/access";

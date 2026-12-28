@@ -18,7 +18,7 @@ export const botDeparture = sqliteTable(
     lead: text("lead"),
     /** The Bot that took the work over. */
     successor: text("successor"),
-    /** The account that deleted it; null when it was deleted outside Novogent. */
+    /** The account that deleted it; null when it was deleted outside Helpovi. */
     askedBy: text("asked_by"),
     routines: text("routines", { mode: "json" }).$type<unknown[]>().notNull(),
     movedTo: text("moved_to", { mode: "json" }).$type<Record<string, string>>().notNull(),

@@ -4,8 +4,8 @@ import { unlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
 
-import { developmentPair, type DevelopmentHome } from "@novogent/scripts/src/dev-hermes.mjs";
-import { folder, groups, HermesHub, NoSuchBot, novogentPlugin, plugins } from "../src/index";
+import { developmentPair, type DevelopmentHome } from "@helpovi/scripts/src/dev-hermes.mjs";
+import { folder, groups, HermesHub, NoSuchBot, helpoviPlugin, plugins } from "../src/index";
 import { HERMES_TESTED_VERSION } from "../src/install";
 import { installIdSchema } from "../src/schemas";
 
@@ -14,7 +14,7 @@ const { first, second } = await developmentPair();
 const open = (fixture: DevelopmentHome) =>
   HermesHub.fromEnv(
     { HERMES_HOME: fixture.home, HERMES_GATEWAY_LOCK_DIR: fixture.locks },
-    { client: { name: "novogent-contract", version: "0.0.1" }, cwd: fixture.outside },
+    { client: { name: "helpovi-contract", version: "0.0.1" }, cwd: fixture.outside },
   );
 
 const file = `contract-${randomUUID()}.txt`;
@@ -34,12 +34,12 @@ async function verify(hub: HermesHub, fixture: DevelopmentHome, marker: string) 
   assert.equal(status.hermes_home, fixture.home);
   assert.ok(status.install_id === local.identity, "HTTP and gateway disagree about the home");
   assert.equal(status.version, hub.install.version);
-  const health = await novogentPlugin.readHealth(hub.api);
-  const offered = await novogentPlugin.readCapabilities(hub.api);
+  const health = await helpoviPlugin.readHealth(hub.api);
+  const offered = await helpoviPlugin.readCapabilities(hub.api);
   assert.ok(health && offered && health.version === offered.version);
   const rooms = await groups.roomCapabilities(hub);
   const installed = await plugins.listBotPlugins(hub, "ada");
-  assert.ok(!installed.some((plugin) => plugin.name === "novogent"));
+  assert.ok(!installed.some((plugin) => plugin.name === "helpovi"));
   assert.equal((await folder.readText(hub.api, file)).text, marker);
   console.log(
     `${marker}: Hermes ${status.version}, plugin ${health.version}, room driver ${rooms.driver}`,

@@ -1,6 +1,6 @@
 import { Decrypter, Encrypter, generateHybridIdentity, identityToRecipient } from "age-encryption";
 
-// Backups are age files: anyone with the recovery key opens one with Novogent or with the `age`
+// Backups are age files: anyone with the recovery key opens one with Helpovi or with the `age`
 // tool (1.3 or newer), and the machine keeps only the public half, so its own copies stay closed
 // to whoever takes the disk. The key is post-quantum hybrid, as a backup may be kept for years.
 

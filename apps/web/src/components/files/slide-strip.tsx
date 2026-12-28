@@ -1,6 +1,6 @@
-import { SLIDES_MAX } from "@novogent/api/schemas/file-kinds";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { SLIDES_MAX } from "@helpovi/api/schemas/file-kinds";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { useEffect, useRef, useState } from "react";
 

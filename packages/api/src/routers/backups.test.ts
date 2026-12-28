@@ -15,15 +15,15 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createAuth, type Session } from "@novogent/auth";
-import { createInvitation } from "@novogent/auth/invitations";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { createAuth, type Session } from "@helpovi/auth";
+import { createInvitation } from "@helpovi/auth/invitations";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import {
   backupFiles,
   changeBackupSettings,
   makeRecoveryKey,
   readBackupSettings,
-} from "@novogent/installer/backup";
+} from "@helpovi/installer/backup";
 import { call, ORPCError } from "@orpc/server";
 
 import { followBackup, runningStep, startBackup } from "../backups/job";
@@ -44,7 +44,7 @@ const env = {
   CORS_ORIGIN: "http://localhost:5732",
 } as const;
 
-const NAME = "novogent-backup-2026-12-10-040000.age";
+const NAME = "helpovi-backup-2026-12-10-040000.age";
 const AT = "2026-12-10T04:00:00.000Z";
 
 let store: TestDatabase;
@@ -58,9 +58,9 @@ afterEach(() => {
   for (const home of homes.splice(0)) rmSync(home, { recursive: true, force: true });
 });
 
-/** An installed Novogent; `service` says what starts its server again, if anything does. */
+/** An installed Helpovi; `service` says what starts its server again, if anything does. */
 function installation(service: "systemd" | "none"): string {
-  const folder = mkdtempSync(join(tmpdir(), "novogent-restore-"));
+  const folder = mkdtempSync(join(tmpdir(), "helpovi-restore-"));
   homes.push(folder);
   mkdirSync(join(folder, "versions", "v1"), { recursive: true });
   symlinkSync(join(folder, "versions", "v1"), join(folder, "current"));
@@ -187,7 +187,7 @@ test("a saved storage secret signs only for the place it was typed for", async (
     region: "auto",
     bucket: "backups",
     prefix: "",
-    accessKeyId: "novogent",
+    accessKeyId: "helpovi",
   };
   const secretAccessKey = randomBytes(20).toString("hex");
   changeBackupSettings(home, (settings) => ({ ...settings, s3: { ...place, secretAccessKey } }));
@@ -202,11 +202,11 @@ test("a saved storage secret signs only for the place it was typed for", async (
     await assert.rejects(save(change), refused("S3_NEEDS_SECRET"));
   assert.deepEqual(asked, [], "nothing was signed with it");
 
-  await save({ prefix: "novogent/" });
+  await save({ prefix: "helpovi/" });
   assert.ok(asked.length > 0);
   assert.deepEqual(readBackupSettings(home).s3, {
     ...place,
-    prefix: "novogent/",
+    prefix: "helpovi/",
     secretAccessKey,
   });
 });
@@ -233,14 +233,14 @@ test("a key that is no recovery key is the wrong key, and a server nothing resta
 });
 
 test("a container's server backs up from its environment and says its backups share the company's volume", async (t) => {
-  const home = mkdtempSync(join(tmpdir(), "novogent-container-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-container-"));
   homes.push(home);
   const owner = { context: context(await signUp(), home) };
   const outside = await call(appRouter.backups.status, undefined, owner);
   assert.deepEqual([outside.available, outside.sameVolume], [false, false]);
 
-  const before = { NOVOGENT_HOME: process.env.NOVOGENT_HOME, HERMES_HOME: process.env.HERMES_HOME };
-  Object.assign(process.env, { NOVOGENT_HOME: home, HERMES_HOME: join(home, "hermes") });
+  const before = { HELPOVI_HOME: process.env.HELPOVI_HOME, HERMES_HOME: process.env.HERMES_HOME };
+  Object.assign(process.env, { HELPOVI_HOME: home, HERMES_HOME: join(home, "hermes") });
   t.after(() => {
     for (const [name, value] of Object.entries(before))
       if (value === undefined) delete process.env[name];
@@ -310,7 +310,7 @@ test("a restore's call ends once it is under way and its record tells the rest, 
     outcome: "done",
     at: "2026-12-10T05:00:09.000Z",
     backupAt: AT,
-    undo: "novogent-backup-2026-12-10-050000-before-restore.age",
+    undo: "helpovi-backup-2026-12-10-050000-before-restore.age",
     hermesNote: null,
     workspaceAside: null,
     memory: "absent",

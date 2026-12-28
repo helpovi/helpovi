@@ -1,10 +1,10 @@
-import type { SentRequest } from "@novogent/api/schemas/colleagues";
-import { useAskedOfMe, useColleagues, useSentRequests } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Page } from "@novogent/ui-native/components/page";
-import { EmptyState, Loaded, LoadError } from "@novogent/ui-native/components/states";
-import { useToast } from "@novogent/ui-native/components/toast";
+import type { SentRequest } from "@helpovi/api/schemas/colleagues";
+import { useAskedOfMe, useColleagues, useSentRequests } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Page } from "@helpovi/ui-native/components/page";
+import { EmptyState, Loaded, LoadError } from "@helpovi/ui-native/components/states";
+import { useToast } from "@helpovi/ui-native/components/toast";
 import { router, useLocalSearchParams } from "expo-router";
 import { Plus } from "lucide-react-native";
 import { useState } from "react";

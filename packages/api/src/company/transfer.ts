@@ -1,8 +1,8 @@
-import type { Database } from "@novogent/db";
-import { budgetRule } from "@novogent/db/schema/budget";
-import { goal, project } from "@novogent/db/schema/goals";
-import { botBinding } from "@novogent/db/schema/installations";
-import { orgMember } from "@novogent/db/schema/organization";
+import type { Database } from "@helpovi/db";
+import { budgetRule } from "@helpovi/db/schema/budget";
+import { goal, project } from "@helpovi/db/schema/goals";
+import { botBinding } from "@helpovi/db/schema/installations";
+import { orgMember } from "@helpovi/db/schema/organization";
 import { and, asc, eq, isNull } from "drizzle-orm";
 
 import { profileNameSchema } from "../schemas/bots";
@@ -18,10 +18,10 @@ import { publishCompany } from "./delivery";
 import { goalDesk } from "./goals";
 import { companyBots, type CompanySource } from "./installations";
 import { organizationDesk, ReportingCycle, reportingLines } from "./organization";
-import { type Actor } from "@novogent/db/audit";
+import { type Actor } from "@helpovi/db/audit";
 import { changePolicy, readPolicy } from "./policy";
 
-// The company's settings as a file (ADR-024): what one Novogent exports, another brings in as the
+// The company's settings as a file (ADR-024): what one Helpovi exports, another brings in as the
 // importing person's own changes, each in the change log with its undo. Bots travel as their own
 // Bot files; people, titles and history stay where they are.
 

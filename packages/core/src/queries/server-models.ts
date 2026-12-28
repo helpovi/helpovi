@@ -1,5 +1,5 @@
-import type { ServerFound } from "@novogent/api/schemas/accounts";
-import { useTranslation } from "@novogent/i18n";
+import type { ServerFound } from "@helpovi/api/schemas/accounts";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";

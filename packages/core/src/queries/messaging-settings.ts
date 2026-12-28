@@ -1,5 +1,5 @@
-import type { Platform, PlatformField } from "@novogent/api/schemas/messaging";
-import { useTranslation } from "@novogent/i18n";
+import type { Platform, PlatformField } from "@helpovi/api/schemas/messaging";
+import { useTranslation } from "@helpovi/i18n";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 

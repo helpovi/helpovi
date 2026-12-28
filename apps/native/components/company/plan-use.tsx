@@ -1,8 +1,8 @@
-import type { Service } from "@novogent/api/schemas/accounts";
-import type { BotSpend } from "@novogent/api/schemas/budget";
-import { usePlanOfBot } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Service } from "@helpovi/api/schemas/accounts";
+import type { BotSpend } from "@helpovi/api/schemas/budget";
+import { usePlanOfBot } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { PlanLine } from "@/components/settings/plan-line";

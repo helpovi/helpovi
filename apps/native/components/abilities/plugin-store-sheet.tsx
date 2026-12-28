@@ -1,9 +1,9 @@
-import type { CatalogPlugin } from "@novogent/api/schemas/abilities";
-import { usePluginInstall, usePluginSearch, useStoreWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { CatalogPlugin } from "@helpovi/api/schemas/abilities";
+import { usePluginInstall, usePluginSearch, useStoreWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ExternalLink, TriangleAlert } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";

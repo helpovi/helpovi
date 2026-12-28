@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "跳过",
   welcome: {
-    title: "认识 Novogent",
+    title: "认识 Helpovi",
     body: "Bot 就在你自己的电脑上，替你做事。",
     start: "开始使用",
   },
@@ -11,15 +11,15 @@ export const onboarding: Translated = {
     title: "调成你喜欢的样子",
     body: "选择语言和外观，之后随时可以在“设置”中更改。",
     detected: "已根据这台设备的语言选择。",
-    fallback: "Novogent 还不支持这台设备的语言，因此先使用英语。",
+    fallback: "Helpovi 还不支持这台设备的语言，因此先使用英语。",
     continue: "继续",
   },
   ready: {
     title: "正在准备",
-    body: "Novogent 正在连接 Hermes。",
+    body: "Helpovi 正在连接 Hermes。",
     slow: "还在进行中。首次启动可能需要一两分钟。",
     failedTitle: "无法连接到 Hermes",
-    failedBody: "Novogent 服务器无法连接到 Hermes，请确认 Hermes 正在运行，然后重试。",
+    failedBody: "Helpovi 服务器无法连接到 Hermes，请确认 Hermes 正在运行，然后重试。",
     retry: "重试",
     later: "暂时跳过",
   },
@@ -41,7 +41,7 @@ export const onboarding: Translated = {
     body: "你会最先和这个 Bot 聊天。名字之后随时可以更改。",
   },
   purpose: {
-    title: "你想用 Novogent 做什么？",
+    title: "你想用 Helpovi 做什么？",
     body: "你的选择会影响菜单，以及你和 Bot 的第一次聊天。所有功能都可以使用。",
     personal: {
       title: "个人助理",
@@ -88,7 +88,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "工作区还在设置中",
-    body: "安装 Novogent 的人还没有完成设置。完成后，这个页面会自动继续。",
+    body: "安装 Helpovi 的人还没有完成设置。完成后，这个页面会自动继续。",
     model: "还差一步：为 Bot 连接用来思考的模型。",
     bot: "主 Bot 还在准备中。",
     lookAround: "先四处看看",

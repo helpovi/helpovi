@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { toolCharge, toolPrice } from "@novogent/db/schema/tool-prices";
+import type { Database } from "@helpovi/db";
+import { toolCharge, toolPrice } from "@helpovi/db/schema/tool-prices";
 import { eq, gte, inArray, like, sql } from "drizzle-orm";
 
 import { toolNameOf } from "../waiting/causes";

@@ -2,18 +2,18 @@ import type { Catalog } from "../en";
 
 export const transfer: Catalog["transfer"] = {
   title: "Çalışma alanını taşı",
-  intro: "Ayarları ve Bot’ları başka bir Novogent’e götür ya da oradan getir.",
+  intro: "Ayarları ve Bot’ları başka bir Helpovi’ye götür ya da oradan getir.",
   settings: {
     title: "Çalışma alanı ayarları",
     explain:
-      "Yetki sınırları, hedefler ve projeler, her Bot’un kime bağlı olduğu ve neleri tuttuğu, bütçeler: hepsi tek dosyada. Başka bir Novogent bunu sahibinin değişiklikleri olarak alır; her biri geri alınabilir şekilde değişiklik kaydında durur. İnsanlar, unvanlar ve geçmiş burada kalır.",
+      "Yetki sınırları, hedefler ve projeler, her Bot’un kime bağlı olduğu ve neleri tuttuğu, bütçeler: hepsi tek dosyada. Başka bir Helpovi bunu sahibinin değişiklikleri olarak alır; her biri geri alınabilir şekilde değişiklik kaydında durur. İnsanlar, unvanlar ve geçmiş burada kalır.",
     export: "Ayarları dışa aktar",
     exporting: "Dışa aktarılıyor…",
     exportFailed: "Ayarlar dışa aktarılamadı. Tekrar dene.",
     import: "Ayarları içe aktar",
     importing: "İçe aktarılıyor…",
     ownerOnly: "Ayarları ve Bot dosyalarını yalnızca bir sahip dışa ve içe aktarır.",
-    notSettings: "Bu bir Novogent ayar dosyası değil.",
+    notSettings: "Bu bir Helpovi ayar dosyası değil.",
     tooLong: "Bu dosyadaki yetki sınırları Bot’ların talimatlarına sığmayacak kadar uzun.",
     unreachable:
       "Bot’lar şu an okunamıyor, bu yüzden hiçbir şey içe aktarılmadı. Biraz sonra tekrar dene.",

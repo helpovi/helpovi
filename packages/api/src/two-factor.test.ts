@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { type Auth, createAuth } from "@novogent/auth";
-import { session } from "@novogent/db/schema/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { type Auth, createAuth } from "@helpovi/auth";
+import { session } from "@helpovi/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import z from "zod";
 
 import { AuthWindow, env, sessionSchema } from "./auth-window.fixtures";

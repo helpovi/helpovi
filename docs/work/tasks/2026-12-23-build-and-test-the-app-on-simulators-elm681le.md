@@ -72,7 +72,7 @@ Give every later task a working local build and a repeatable test on an iPhone s
 
 ## Scope
 
-Own `apps/native` configuration, its scripts and a native test runner under `tooling/`. Set the identifier `com.novogent.bot`. Remove the scaffold screens, `heroui-native`, the unused images and the web target. Move to the latest Expo SDK 58 release. Add the root commands that build and open the app on each system, with no Expo account.
+Own `apps/native` configuration, its scripts and a native test runner under `tooling/`. Set the identifier `com.helpovi.bot`. Remove the scaffold screens, `heroui-native`, the unused images and the web target. Move to the latest Expo SDK 58 release. Add the root commands that build and open the app on each system, with no Expo account.
 
 Choose the end-to-end tool for simulators (Maestro is the proposal) and connect it to the isolated stack that `pnpm smoke` starts, with the development Hermes and the fake model. Install the Android emulator and one system image, which this Mac lacks. Install the native modules the whole plan needs in this first build: camera, microphone and audio, files and photos, WebView, notifications, biometrics, secure storage, sharing and updates, with their permission texts in Turkish and English. Later tasks then change code only. Exclude signing for devices and stores.
 

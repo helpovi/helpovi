@@ -14,7 +14,7 @@ const root = createWorkspace({
 <!-- decision-catalog:end -->
 `,
 });
-process.env.NOVOGENT_CTX_ROOT = root;
+process.env.HELPOVI_CTX_ROOT = root;
 
 const { readAdrs, readPatterns, readReferences } = await import("../src/index/catalog");
 
@@ -29,18 +29,18 @@ describe("catalog readers", () => {
 
   it("pick up a decision record and the references that link it once they appear", () => {
     writeFiles(root, {
-      ".agents/skills/novogent/references/hermes.md": `# Hermes
+      ".agents/skills/helpovi/references/hermes.md": `# Hermes
 
 ## Decisions
 
 - [ADR-001: Hermes first](../decisions/001-hermes-first.md), Accepted
 `,
-      ".agents/skills/novogent/decisions/001-hermes-first.md": `# ADR-001: Hermes first
+      ".agents/skills/helpovi/decisions/001-hermes-first.md": `# ADR-001: Hermes first
 
 > Status: Accepted
 > Date: 2026-11-28
 `,
-      ".agents/skills/novogent/references/api.md": `# API
+      ".agents/skills/helpovi/references/api.md": `# API
 
 Constrained by [ADR-001](../decisions/001-hermes-first.md).
 `,
@@ -55,7 +55,7 @@ Constrained by [ADR-001](../decisions/001-hermes-first.md).
         id: "ADR-001",
         title: "Hermes first",
         status: "Accepted",
-        file: ".agents/skills/novogent/decisions/001-hermes-first.md",
+        file: ".agents/skills/helpovi/decisions/001-hermes-first.md",
         owner: "hermes",
         references: ["hermes", "api"],
       },

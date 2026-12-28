@@ -5,7 +5,7 @@ export const actions: Translated = {
   openNote_other: "過去{{count}}日間",
   title: "{{name}}がしたこと",
   intro:
-    "{{name}}がいつどのツールを使ったかを新しい順に表示します。Novogentに残るのは短い要約だけで、保存期間は{{count}}日間です。",
+    "{{name}}がいつどのツールを使ったかを新しい順に表示します。Helpoviに残るのは短い要約だけで、保存期間は{{count}}日間です。",
   empty_other: "{{name}}は過去{{count}}日間、ツールを使っていません。",
   loadFailed: "現在、{{name}}がしたことを読み込めません。",
   error: "失敗",

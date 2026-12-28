@@ -8,7 +8,7 @@ import {
   isIncomplete,
   backupSummarySchema,
   sidecarOf,
-} from "@novogent/installer/backup";
+} from "@helpovi/installer/backup";
 
 import type { KeptBackup } from "../schemas/backups";
 

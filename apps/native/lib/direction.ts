@@ -1,4 +1,4 @@
-import { directionOf, type Language } from "@novogent/i18n";
+import { directionOf, type Language } from "@helpovi/i18n";
 import { reloadAppAsync } from "expo";
 import { I18nManager } from "react-native";
 

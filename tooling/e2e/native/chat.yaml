@@ -1,6 +1,6 @@
 # A Bot's chat: a message and its reply, the same history after a restart, a passage found in it, and
 # the panel the web shows beside it.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true

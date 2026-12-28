@@ -1,4 +1,4 @@
-import type { DraftQuote } from "@novogent/api/schemas/drafts";
+import type { DraftQuote } from "@helpovi/api/schemas/drafts";
 import {
   MARK_CONTEXT,
   PART_ROLES,
@@ -6,9 +6,9 @@ import {
   type MarkedFile,
   type MarkPlace,
   type WordsAround,
-} from "@novogent/api/schemas/file-marks";
-import { APP_NAME_PATTERN, APP_PATH } from "@novogent/api/schemas/app-path";
-import { fileRefKey, readFileRef } from "@novogent/api/schemas/file-ref";
+} from "@helpovi/api/schemas/file-marks";
+import { APP_NAME_PATTERN, APP_PATH } from "@helpovi/api/schemas/app-path";
+import { fileRefKey, readFileRef } from "@helpovi/api/schemas/file-ref";
 
 export type { FileMark, MarkedFile, MarkPlace, WordsAround };
 
@@ -34,7 +34,7 @@ export function markedFileKey(file: MarkedFile): string {
 
 /**
  * The file's path as its Bot knows it: inside the working folder, or whole on the Bot's computer.
- * An app goes by its address in Novogent.
+ * An app goes by its address in Helpovi.
  */
 export function markedPath({ file, name }: Pick<FileMark, "file" | "name">): string {
   switch (file.kind) {

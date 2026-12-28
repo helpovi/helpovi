@@ -1,16 +1,11 @@
-import type { WhatsAppLink, WhatsAppMode } from "@novogent/api/schemas/messaging";
-import {
-  accountLabel,
-  type ChannelSetupsState,
-  phoneLabel,
-  whatsAppChatLink,
-} from "@novogent/core";
-import { useSlowCode } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Card } from "@novogent/ui-native/components/list";
-import { Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { WhatsAppLink, WhatsAppMode } from "@helpovi/api/schemas/messaging";
+import { accountLabel, type ChannelSetupsState, phoneLabel, whatsAppChatLink } from "@helpovi/core";
+import { useSlowCode } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Info } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";

@@ -1,18 +1,18 @@
-import type { BudgetState } from "@novogent/api/schemas/budget";
-import type { OrgMember } from "@novogent/api/schemas/organization";
+import type { BudgetState } from "@helpovi/api/schemas/budget";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
 import {
   LEAD_CHOICE,
   usePickerOptions,
   useTeamModel,
   useTeamModelChoice,
   useTeamPause,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Card, Row } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Card, Row } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { ModelList, ModelWarnings } from "@/components/model/model-list";

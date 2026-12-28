@@ -1,10 +1,10 @@
 import { FirstBotAction } from "./first-bot";
-import { homeRosterRow } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
-import { useToast } from "@novogent/ui-native/components/toast";
+import { homeRosterRow } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
+import { useToast } from "@helpovi/ui-native/components/toast";
 import { MessageCircle } from "lucide-react-native";
 import { ScrollView, View } from "react-native";
 
@@ -42,7 +42,7 @@ export function HomePane() {
     >
       <View className="w-full max-w-xl items-center gap-7 self-center">
         <View className="items-center gap-3">
-          <BotFace botId={main?.id ?? "novogent"} size={96} state={main?.face} featured />
+          <BotFace botId={main?.id ?? "helpovi"} size={96} state={main?.face} featured />
           <Text size="large" accessibilityRole="header" className="text-center">
             {main
               ? t(keeps ? "roster.pane.keepsTrack" : "roster.pane.yours", { name })
@@ -136,7 +136,7 @@ function CalmPane({ problem }: { problem: "offline" | "unreachable" | null }) {
       contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: 32 }}
     >
       <View className="items-center gap-3 self-center">
-        <BotFace botId="novogent" size={96} state={problem ? "offline" : "idle"} />
+        <BotFace botId="helpovi" size={96} state={problem ? "offline" : "idle"} />
         <Text size="large" accessibilityRole="header" className="text-center">
           {t(title)}
         </Text>

@@ -1,17 +1,17 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 import {
   GROUP_MAX_FILE_BYTES,
   GROUP_MAX_FILES,
   GROUP_MAX_FILES_BYTES,
-} from "@novogent/api/schemas/group-limits";
+} from "@helpovi/api/schemas/group-limits";
 import {
   groupAsk,
   type GroupAnswers,
   type GroupHold,
   type GroupSettings,
-} from "@novogent/api/schemas/groups";
-import { useTranslation } from "@novogent/i18n";
-import type { BotFaceState } from "@novogent/tokens";
+} from "@helpovi/api/schemas/groups";
+import { useTranslation } from "@helpovi/i18n";
+import type { BotFaceState } from "@helpovi/tokens";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
 

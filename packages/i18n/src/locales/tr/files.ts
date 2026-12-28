@@ -275,7 +275,7 @@ export const files = {
   documents: {
     title: "Word, PDF ve slaytlar",
     intro:
-      "Novogent bununla slaytları uygulamada gösterir, raporları Word ve PDF olarak kaydeder; Bot’lar da belgelerine teslim etmeden önce bakar.",
+      "Helpovi bununla slaytları uygulamada gösterir, raporları Word ve PDF olarak kaydeder; Bot’lar da belgelerine teslim etmeden önce bakar.",
     open: "Kur",
     size: "Sunucuya yaklaşık {{size}} iner ve orada 3 GB boş yer gerekir. Ücretsizdir.",
     small: "Sunucuya birkaç küçük program iner. Ücretsizdir.",
@@ -298,10 +298,10 @@ export const files = {
       try: "Kuruldu ama denemede belge çıkmadı.",
     },
     byBot:
-      "Slaytlar ve PDF dosyaları LibreOffice ister. Ücretsiz olan bu programı Novogent bu sunucuya kendisi getiremiyor. {{main}} bununla ilgilenebilir.",
+      "Slaytlar ve PDF dosyaları LibreOffice ister. Ücretsiz olan bu programı Helpovi bu sunucuya kendisi getiremiyor. {{main}} bununla ilgilenebilir.",
     ask: "{{main}} ilgilensin",
     draft:
-      "Bu sunucuya LibreOffice’i kur. Novogent böylece slaytları gösterir ve PDF dosyası kaydeder. Programın adı soffice.",
+      "Bu sunucuya LibreOffice’i kur. Helpovi böylece slaytları gösterir ve PDF dosyası kaydeder. Programın adı soffice.",
   },
   archive: {
     counting: "Dosyalar sayılıyor…",
@@ -327,7 +327,7 @@ export const files = {
       outside: "{{name}} kendi klasörünün dışına yazmaya çalışıyor, bu yüzden açılmadı.",
       locked: "{{name}} parolayla kilitli. Onu bilgisayarında aç ve dosyaları yükle.",
       broken:
-        "{{name}} bozuk ya da Novogent’in okuyabildiği bir zip değil. Geride bir şey kalmadı.",
+        "{{name}} bozuk ya da Helpovi’nin okuyabildiği bir zip değil. Geride bir şey kalmadı.",
       failed: "{{name}} açılamadı. Geride bir şey kalmadı.",
     },
   },
@@ -451,8 +451,8 @@ export const files = {
     back: "{{name}} şu sürüme döndü: {{when}}",
     backUnnamed: "Şu sürüme dönüldü: {{when}}",
     tooLarge: "saklanamayacak kadar büyük, yalnızca listede",
-    onlyListed: "Bu dosya {{size}}. Novogent bu kadar büyük bir dosyanın kopyasını saklamaz.",
-    note: "Novogent son {{max}} sürümü {{days}} gün saklar; dosyanın kendisi silinse de sürümler kalır ve yedeklere girer. Yalnızca bu sohbetteki kişiler açabilir.",
+    onlyListed: "Bu dosya {{size}}. Helpovi bu kadar büyük bir dosyanın kopyasını saklamaz.",
+    note: "Helpovi son {{max}} sürümü {{days}} gün saklar; dosyanın kendisi silinse de sürümler kalır ve yedeklere girer. Yalnızca bu sohbetteki kişiler açabilir.",
     others: "Bunlar da teslim edildi",
     othersNote: "Bot’un başka bir yere kaydettiği, adı neredeyse aynı olan dosyalar.",
     use: "Bu sürümü kullan",
@@ -464,11 +464,11 @@ export const files = {
     forget: "Sürümleri sil",
     forgotten: "Sürümler silindi.",
     forgetFailed: "Sürümler silinemedi.",
-    missing: "Novogent bu dosyanın sürümlerini artık saklamıyor ya da sohbetini açamıyorsun.",
+    missing: "Helpovi bu dosyanın sürümlerini artık saklamıyor ya da sohbetini açamıyorsun.",
     loadError: "Bu dosyanın sürümleri okunamadı.",
     confirm: {
       title: "{{name}} dosyasının sürümleri silinsin mi?",
-      text: "Novogent’in sakladığı bütün sürümler kalıcı olarak silinir. Dosyanın kendisi Bot’un kaydettiği yerde kalır. Daha önce alınan yedeklerde sürümler durur.",
+      text: "Helpovi’nin sakladığı bütün sürümler kalıcı olarak silinir. Dosyanın kendisi Bot’un kaydettiği yerde kalır. Daha önce alınan yedeklerde sürümler durur.",
       cancel: "Kalsın",
       confirm: "Sürümleri sil",
     },
@@ -482,7 +482,7 @@ export const files = {
     },
     space: {
       title: "Dosya sürümleri için yer",
-      note: "Novogent, Bot’ların teslim ettiği dosyaların sürümlerini saklar. Şu an kullanılan: {{used}}. Yer dolunca önce en eskiler silinir.",
+      note: "Helpovi, Bot’ların teslim ettiği dosyaların sürümlerini saklar. Şu an kullanılan: {{used}}. Yer dolunca önce en eskiler silinir.",
       nothing: "yok",
       failed: "Ayrılan yer değiştirilemedi.",
     },

@@ -1,7 +1,7 @@
-import type { AccessState } from "@novogent/api/schemas/bot-access";
-import type { OrgMember } from "@novogent/api/schemas/organization";
-import { type CompanyPerson, type Permission, PERMISSIONS } from "@novogent/api/schemas/people";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { AccessState } from "@helpovi/api/schemas/bot-access";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
+import { type CompanyPerson, type Permission, PERMISSIONS } from "@helpovi/api/schemas/people";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 

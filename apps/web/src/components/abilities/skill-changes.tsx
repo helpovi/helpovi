@@ -1,7 +1,7 @@
-import { readableName } from "@novogent/core";
-import { useSkillChanges, useSkillUndo } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { readableName } from "@helpovi/core";
+import { useSkillChanges, useSkillUndo } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 
 import { ListGroup, Row } from "@/components/settings/list";
 import { useFormat } from "@/components/settings/format";

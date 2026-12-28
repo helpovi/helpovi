@@ -76,7 +76,7 @@ export const routines: Translated = {
     unread: "Wordt minder vaak uitgevoerd, omdat niemand haar sinds {{date}} heeft gelezen",
     unreadPaused: "Gepauzeerd, omdat niemand haar sinds {{date}} heeft gelezen",
     unreadHelp:
-      "Zodra iemand een resultaat of de chat van de Bot opent, draait ze weer op de gewone tijden, en eenmaal meteen voor wat is overgeslagen. Novogent bewaart dat iemand heeft gelezen, nooit wie.",
+      "Zodra iemand een resultaat of de chat van de Bot opent, draait ze weer op de gewone tijden, en eenmaal meteen voor wat is overgeslagen. Helpovi bewaart dat iemand heeft gelezen, nooit wie.",
     asBefore: "Zoals eerder uitvoeren",
     skip: "Deze uitvoering overslaan",
     skipFor: "Deze uitvoering van {{routine}} overslaan",
@@ -335,7 +335,7 @@ export const routines: Translated = {
     watches: "Houdt in de gaten",
     watchesPage: "{{page}}. Een uitvoering wekt de Bot alleen als deze pagina is veranderd.",
     runsFirst: "Wordt eerst uitgevoerd",
-    runsFirstOutside: "{{file}} (buiten Novogent ingesteld)",
+    runsFirstOutside: "{{file}} (buiten Helpovi ingesteld)",
     runsFirstChanged:
       "Het bestand of een bestand ernaast is gewijzigd nadat het was ingesteld. Het wordt pas weer uitgevoerd als een eigenaar het opnieuw opslaat.",
     afterChanges: {

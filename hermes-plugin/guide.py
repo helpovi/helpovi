@@ -1,7 +1,7 @@
-"""Novogent's guide in every session: the plugin's one skill, which says how to work in Novogent.
+"""Helpovi's guide in every session: the plugin's one skill, which says how to work in Helpovi.
 
 Hermes writes the skills a Bot's configuration names (`skills.auto_load`) into a session's system
-prompt, and the Novogent server keeps `novogent:guide` among them. A routine's session loads none of
+prompt, and the Helpovi server keeps `helpovi:guide` among them. A routine's session loads none of
 them, and a running chat keeps the prompt it started with, so where the stored prompt does not hold
 the guide as it stands, its text is told as a note (notes.py). What a Bot needs only for one kind of
 work is in the skill's references, which it reads with skill_view.
@@ -14,15 +14,15 @@ import hermes_yaml
 from . import notes
 
 NAME = "guide"
-QUALIFIED = f"novogent:{NAME}"
+QUALIFIED = f"helpovi:{NAME}"
 SKILL_MD = Path(__file__).resolve().parent / "skills" / NAME / "SKILL.md"
-TAG = "novogent-guide"
+TAG = "helpovi-guide"
 # The room SKILL.md's text has in one note (notes.NOTE_MAX_CHARS) beside HEAD and the note's tag. The
 # `guide-length` validator reads this number.
 TEXT_MAX_CHARS = 9_780
 
 HEAD = (
-    f"The skill {QUALIFIED}, Novogent's guide to your work in it. Follow it in this whole "
+    f"The skill {QUALIFIED}, Helpovi's guide to your work in it. Follow it in this whole "
     "conversation; it replaces any other text of this skill you have."
 )
 

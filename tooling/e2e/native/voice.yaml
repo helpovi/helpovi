@@ -1,6 +1,6 @@
 # Voice and a Bot's computer: the voice sheet, a recording cancelled, a call folded and ended, and
 # the computer's page. A simulator hears nothing, so no words are expected of it.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -58,7 +58,7 @@ appId: com.novogent.bot
             id: "chat-call"
           timeout: 10000
 
-- openLink: novogent://settings/models
+- openLink: helpovi://settings/models
 - tapOn:
     text: "Open|Aç"
     optional: true

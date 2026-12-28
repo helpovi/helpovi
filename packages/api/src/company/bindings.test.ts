@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { createDb } from "@novogent/db";
-import { unboundBot } from "@novogent/db/binding-schema";
-import { botBinding, hermesDirectory, hermesInstallation } from "@novogent/db/schema/installations";
-import { orgMember } from "@novogent/db/schema/organization";
-import { createTestDatabase } from "@novogent/db/testing";
-import type { DiscoveredHome } from "@novogent/hermes";
+import { createDb } from "@helpovi/db";
+import { unboundBot } from "@helpovi/db/binding-schema";
+import { botBinding, hermesDirectory, hermesInstallation } from "@helpovi/db/schema/installations";
+import { orgMember } from "@helpovi/db/schema/organization";
+import { createTestDatabase } from "@helpovi/db/testing";
+import type { DiscoveredHome } from "@helpovi/hermes";
 import { eq, isNull } from "drizzle-orm";
 
 import { BindingError, BotDirectory, savedRoster, type BoundProfile } from "./bindings";

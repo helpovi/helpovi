@@ -1,4 +1,4 @@
-import { DecisionBrowseProvider, useDecisionBrowse } from "@novogent/core/queries";
+import { DecisionBrowseProvider, useDecisionBrowse } from "@helpovi/core/queries";
 import { Stack, useGlobalSearchParams } from "expo-router";
 
 import { useWide } from "@/lib/device";

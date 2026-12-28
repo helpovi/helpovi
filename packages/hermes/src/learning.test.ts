@@ -10,7 +10,7 @@ const ID = "0a1b2c3d";
 
 /** A Bot with one memory write waiting; its turn goes on for `busyFor` answers. */
 async function waiting(t: TestContext, busyFor: number, takes = true) {
-  const home = await mkdtemp(join(tmpdir(), "novogent-learning-"));
+  const home = await mkdtemp(join(tmpdir(), "helpovi-learning-"));
   t.after(() => rm(home, { recursive: true, force: true }));
   const folder = join(home, "profiles", "ada", "pending", "memory");
   await mkdir(folder, { recursive: true });

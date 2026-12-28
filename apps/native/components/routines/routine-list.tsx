@@ -1,16 +1,16 @@
-import type { Routine } from "@novogent/api/schemas/routines";
-import { groupDays, groupRoutines, routineKey, waitNeedsPerson } from "@novogent/core";
+import type { Routine } from "@helpovi/api/schemas/routines";
+import { groupDays, groupRoutines, routineKey, waitNeedsPerson } from "@helpovi/core";
 import {
   failingLine,
   lastRunText,
   useRoutineToggle,
   useRoutineWait,
   useRoutineWords,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Card } from "@novogent/ui-native/components/list";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Pressable, View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";

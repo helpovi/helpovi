@@ -1,8 +1,8 @@
-import type { PasswordFailure, PasswordSource } from "@novogent/api/schemas/passwords";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Switch } from "@novogent/ui-native/components/switch";
+import type { PasswordFailure, PasswordSource } from "@helpovi/api/schemas/passwords";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Switch } from "@helpovi/ui-native/components/switch";
 import { useState } from "react";
 import { View } from "react-native";
 

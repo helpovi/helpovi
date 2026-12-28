@@ -1,4 +1,4 @@
-import type { LocalModelsOverview } from "@novogent/api/schemas/local-models";
+import type { LocalModelsOverview } from "@helpovi/api/schemas/local-models";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
 

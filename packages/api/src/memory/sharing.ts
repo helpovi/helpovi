@@ -1,7 +1,7 @@
-import { severalPeople } from "@novogent/auth/bot-access";
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { memoryShare } from "@novogent/db/schema/memory-shares";
+import { severalPeople } from "@helpovi/auth/bot-access";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { memoryShare } from "@helpovi/db/schema/memory-shares";
 import {
   groupOfTitle,
   isHealthFact,
@@ -14,7 +14,7 @@ import {
   type MemoryService,
   type MemoryWrite,
   type SharedRef,
-} from "@novogent/memory";
+} from "@helpovi/memory";
 import { ORPCError } from "@orpc/server";
 import { and, desc, eq, inArray, isNull, or } from "drizzle-orm";
 
@@ -137,7 +137,7 @@ export async function askToShare(
     );
   if (!hermesSession || !(await isOwnConversation(options, botId, person.id, hermesSession)))
     throw new MemoryRefusal(
-      "This is not the person's own conversation in Novogent, so nobody can answer the card here. Carry on without asking.",
+      "This is not the person's own conversation in Helpovi, so nobody can answer the card here. Carry on without asking.",
     );
   const access = await accessOf({ db, session: null, bot: caller });
   if (!access) throw new MemoryRefusal("The person writing has no account here any more.");

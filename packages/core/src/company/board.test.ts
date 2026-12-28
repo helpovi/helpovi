@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Board } from "@novogent/api/schemas/board";
+import type { Board } from "@helpovi/api/schemas/board";
 
 import { boardSize, botTasks, cardMoves, moveOnBoard, restoreTarget, todaysWork } from "./board.ts";
 

@@ -1,6 +1,6 @@
-import type { BudgetState } from "@novogent/api/schemas/budget";
-import type { FollowedModel, ModelPick, ModelWarning } from "@novogent/api/schemas/models";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { BudgetState } from "@helpovi/api/schemas/budget";
+import type { FollowedModel, ModelPick, ModelWarning } from "@helpovi/api/schemas/models";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";

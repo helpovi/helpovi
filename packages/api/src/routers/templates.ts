@@ -1,4 +1,4 @@
-import { templates } from "@novogent/hermes";
+import { templates } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { answerStyleOf } from "../answer-style";

@@ -1,5 +1,5 @@
-import { boardRoute } from "@novogent/db/schema/goals";
-import { planPart, workPlan } from "@novogent/db/schema/work-plans";
+import { boardRoute } from "@helpovi/db/schema/goals";
+import { planPart, workPlan } from "@helpovi/db/schema/work-plans";
 import { and, eq, inArray, isNotNull } from "drizzle-orm";
 
 import type { BoardCard } from "../schemas/board";

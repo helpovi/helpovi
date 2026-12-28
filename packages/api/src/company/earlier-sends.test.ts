@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { decision } from "@novogent/db/schema/company";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import type { kanban } from "@novogent/hermes";
+import { decision } from "@helpovi/db/schema/company";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import type { kanban } from "@helpovi/hermes";
 
 import { recordActions } from "./actions";
 import {

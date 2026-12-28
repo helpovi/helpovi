@@ -1,7 +1,7 @@
-import type { LocalModel } from "@novogent/api/schemas/local-models";
-import { useModelUsers } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { LocalModel } from "@helpovi/api/schemas/local-models";
+import { useModelUsers } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 
 import { Sheet } from "@/components/bot-page/sheet";
 import { useShell } from "@/components/shell/shell-context";

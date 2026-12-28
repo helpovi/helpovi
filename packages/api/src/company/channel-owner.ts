@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { channelOwner } from "@novogent/db/schema/routines";
+import type { Database } from "@helpovi/db";
+import { channelOwner } from "@helpovi/db/schema/routines";
 import { ORPCError } from "@orpc/server";
 import { and, eq } from "drizzle-orm";
 
@@ -28,7 +28,7 @@ const accountKeys = new Map([
 
 function digest(platform: string, account: string) {
   return createHash("sha256")
-    .update("novogent:channel-owner\0")
+    .update("helpovi:channel-owner\0")
     .update(platform)
     .update("\0")
     .update(account)

@@ -28,7 +28,7 @@ if(!box){box=D.createElement("div");box.setAttribute("aria-hidden","true");R.app
 var r=e.getBoundingClientRect(),s=box.style;s.cssText="all:initial;position:fixed;z-index:2147483647;pointer-events:none;box-sizing:border-box;border-radius:6px;outline:2px solid var(--accent,Highlight);box-shadow:0 0 0 4px var(--card,Canvas);";
 s.left=r.left+"px";s.top=r.top+"px";s.width=r.width+"px";s.height=r.height+"px";box._of=e;}
 function again(){if(box)draw(box._of);}
-function choose(e){part=e;draw(e);say({type:"novogent:pointed",part:{selector:path(e),role:role(e),words:words(e)}});}
+function choose(e){part=e;draw(e);say({type:"helpovi:pointed",part:{selector:path(e),role:role(e),words:words(e)}});}
 function near(e){e.scrollIntoView({block:"nearest",inline:"nearest"});choose(e);}
 function beside(back){var e=part;do{e=back?e.previousElementSibling:e.nextElementSibling;}while(e&&!seen(e));return e;}
 function first(e){return [].filter.call(e.children,seen)[0];}
@@ -42,7 +42,7 @@ if(e)near(e);}
 function set(want){clearTimeout(hide);part=null;inner=[];draw(null);if(on===want)return;on=want;
 if(on){off=D.createElement("style");off.textContent="*{cursor:crosshair!important}iframe,object,embed{pointer-events:none!important}";R.appendChild(off);}
 else if(off){off.remove();off=null;}}
-function end(){set(false);say({type:"novogent:pointing",on:false});}
+function end(){set(false);say({type:"helpovi:pointing",on:false});}
 function show(s,left){clearTimeout(hide);if(on)return;var e=null;try{e=D.querySelector(s);}catch(x){return;}
 if(!e){if(left)hide=setTimeout(function(){show(s,left-1);},250);return;}
 e.scrollIntoView({block:"center"});draw(e);hide=setTimeout(function(){draw(null);},2500);}
@@ -57,7 +57,7 @@ addEventListener(t,held,{capture:true,passive:/^(touch|pointer)/.test(t)});});
 addEventListener("pointermove",function(e){if(!on||part||e.pointerType==="touch"||!e.target||e.target.nodeType!==1||e.target===R)return;draw(e.target);},{capture:true,passive:true});
 addEventListener("scroll",again,{capture:true,passive:true});addEventListener("resize",again,{passive:true});
 return function(d){
-if(d.do==="on"){set(true);say({type:"novogent:pointing",on:true});return;}
+if(d.do==="on"){set(true);say({type:"helpovi:pointing",on:true});return;}
 if(d.do==="off"){set(false);return;}
 if(d.do==="show"){show(String(d.selector),12);return;}
 if(on)move(d.do);};}`;

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { Cancelled, type Translate } from "@novogent/installer";
+import { Cancelled, type Translate } from "@helpovi/installer";
 
 import type { InstallEvent } from "../shared/install.ts";
 import { InstallSession } from "./installer.ts";

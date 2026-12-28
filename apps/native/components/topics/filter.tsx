@@ -1,7 +1,7 @@
-import type { useTopicFilter } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { SearchField } from "@novogent/ui-native/components/search-field";
-import { Text } from "@novogent/ui-native/components/text";
+import type { useTopicFilter } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 /** The field over a long list of topics, and a line when no topic has the words. */

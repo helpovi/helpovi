@@ -4,8 +4,8 @@ import { test } from "node:test";
 import { NOT_POINTING, pointed, type PointReport, type PointState } from "./point.ts";
 
 const part = { selector: "h1", role: "heading" as const, words: "Orders" };
-const chosen: PointReport = { type: "novogent:pointed", part };
-const said = (on: boolean): PointReport => ({ type: "novogent:pointing", on });
+const chosen: PointReport = { type: "helpovi:pointed", part };
+const said = (on: boolean): PointReport => ({ type: "helpovi:pointing", on });
 
 test("a page the person points at answers, and the part they chose is held until it ends", () => {
   const asking: PointState = { mode: "asking", part: null };

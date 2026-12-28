@@ -227,7 +227,7 @@ export const company: Translated = {
     loadError: "Saat ini tidak bisa memuat keputusan. Pastikan server berjalan, lalu coba lagi.",
     search: "Cari keputusan",
     searchHint: "Bot mencari kasus serupa di sini sebelum bertanya kepada Anda.",
-    forOwner: "Hanya pemilik Novogent ini yang bisa menjawab.",
+    forOwner: "Hanya pemilik Helpovi ini yang bisa menjawab.",
     waiting: "Menunggu Anda",
     waitingEmpty:
       "Tidak ada yang menunggu Anda. Saat ada Bot yang perlu keputusan Anda, kabarnya muncul di sini dan sebagai notifikasi.",
@@ -500,7 +500,7 @@ export const company: Translated = {
     intro: "Semua Bot bekerja menurut aturan ini. Perubahan berlaku mulai pesan berikutnya.",
     introShort: "Semua Bot bekerja menurut aturan ini.",
     loadError: "Saat ini tidak bisa memuat kebijakan. Pastikan server berjalan, lalu coba lagi.",
-    neverChanged: "Masih bawaan Novogent. Belum ada yang mengubahnya.",
+    neverChanged: "Masih bawaan Helpovi. Belum ada yang mengubahnya.",
     changedBy: "Diubah {{name}}, {{when}}",
     changedBySomeone: "Diubah {{when}}",
     changes: "Lihat semua perubahan",
@@ -530,8 +530,8 @@ export const company: Translated = {
       personDetail:
         "Semua hal di bawah yang selalu diputuskan orang. Bot menyelesaikan dulu sisa pekerjaannya, lalu menyampaikan pilihan yang ada, sarannya, akibat jika menunggu, dan apa yang dilakukannya jika Anda tidak menjawab.",
       ownWords: "Kata-kata Anda",
-      novogentWords: "Kata-kata Novogent",
-      footer: "Kosongkan satu tingkat untuk tetap memakai kata-kata Novogent.",
+      helpoviWords: "Kata-kata Helpovi",
+      footer: "Kosongkan satu tingkat untuk tetap memakai kata-kata Helpovi.",
     },
     spend: {
       title: "Pengeluaran",
@@ -638,7 +638,7 @@ export const company: Translated = {
         people: "Di mana saja",
         peopleName: "Di mana saja, termasuk di komputer pribadi orang",
         peopleFooter:
-          "Di aplikasi desktop, seseorang bisa mengizinkan Bot bekerja di komputer pribadinya. Novogent menanyakannya sekali untuk setiap Bot.",
+          "Di aplikasi desktop, seseorang bisa mengizinkan Bot bekerja di komputer pribadinya. Helpovi menanyakannya sekali untuk setiap Bot.",
         workspace: "Ruang kerja",
         workspaceName: "Hanya di komputer ruang kerja",
         workspaceFooter:
@@ -650,7 +650,7 @@ export const company: Translated = {
       },
       lead: "Lihat apa saja yang akan berhenti sebelum mengaktifkannya.",
       promise:
-        "Novogent tidak memberi Bot komputer lain, sandbox jarak jauh, atau browser cloud. Layanan pencarian, layanan yang terhubung, dan proxy memakai alamatnya sendiri, dan perintah tetap bisa terhubung ke tempat lain.",
+        "Helpovi tidak memberi Bot komputer lain, sandbox jarak jauh, atau browser cloud. Layanan pencarian, layanan yang terhubung, dan proxy memakai alamatnya sendiri, dan perintah tetap bisa terhubung ke tempat lain.",
       container:
         "Memakai alamat internet komputer ini, tetapi punya browser sendiri dan terlihat seperti perangkat lain.",
       stops: "Yang akan berhenti sekarang",
@@ -667,35 +667,35 @@ export const company: Translated = {
       cards_other: "{{count}} kartu yang belum selesai ditahan.",
       machine: "Tidak ada Bot yang bisa menjangkau komputer tersimpan ini.",
       unguarded:
-        "Plugin Novogent nonaktif untuk {{names}}, jadi aturan ini tidak bisa menahan perintah dan browsernya.",
+        "Plugin Helpovi nonaktif untuk {{names}}, jadi aturan ini tidak bisa menahan perintah dan browsernya.",
       unchecked:
-        "Gagal memeriksa perintah dan browser {{names}}. Jika plugin Novogent tidak bisa memastikan tempatnya, permintaan itu ditolak.",
+        "Gagal memeriksa perintah dan browser {{names}}. Jika plugin Helpovi tidak bisa memastikan tempatnya, permintaan itu ditolak.",
       proxy: "Koneksi keluar dari komputer ini melewati proxy. Aturan ini tidak mengubahnya.",
       turnOn: "Aktifkan",
       on: "Bot sekarang hanya bekerja di komputernya sendiri.",
       onWorkspace: "Bot tidak lagi bekerja di komputer pribadi siapa pun.",
       off: "Aturan dinonaktifkan. Tidak ada yang dipindahkan atau dimulai ulang.",
       offLater:
-        "Aturan dinonaktifkan, tetapi Hermes belum menerima perubahannya. Bot Anda tetap menolak sampai Novogent terhubung lagi ke Hermes.",
+        "Aturan dinonaktifkan, tetapi Hermes belum menerima perubahannya. Bot Anda tetap menolak sampai Helpovi terhubung lagi ke Hermes.",
       changed: "Daftar yang akan berhenti sudah berubah. Lihat daftar barunya, lalu aktifkan.",
       failed: "Gagal mengubah aturan. Tidak ada yang berubah. Coba lagi.",
       loadFailed: "Gagal memuat apa saja yang akan berhenti.",
       inForce: "Di ruang kerja ini, Bot hanya bekerja di komputernya sendiri.",
       open: "Lihat aturannya",
-      held: "Bot Anda masih hanya bekerja di komputernya sendiri. Aturan ruang kerja ini sebenarnya lebih longgar, tetapi di Hermes masih ada aturan dari Novogent lain atau aturan yang asalnya tidak diketahui.",
+      held: "Bot Anda masih hanya bekerja di komputernya sendiri. Aturan ruang kerja ini sebenarnya lebih longgar, tetapi di Hermes masih ada aturan dari Helpovi lain atau aturan yang asalnya tidak diketahui.",
       heldWorkspace:
-        "Bot Anda masih tidak bisa bekerja di komputer pribadi siapa pun. Aturan ruang kerja ini nonaktif, tetapi di Hermes masih ada aturan dari Novogent lain atau aturan yang asalnya tidak diketahui.",
+        "Bot Anda masih tidak bisa bekerja di komputer pribadi siapa pun. Aturan ruang kerja ini nonaktif, tetapi di Hermes masih ada aturan dari Helpovi lain atau aturan yang asalnya tidak diketahui.",
       heldAdvice:
-        "Hapus aturan itu hanya jika tidak ada ruang kerja lain yang memerlukannya. Novogent yang masih memakai Hermes ini akan menerapkan aturannya lagi begitu dijalankan kembali.",
+        "Hapus aturan itu hanya jika tidak ada ruang kerja lain yang memerlukannya. Helpovi yang masih memakai Hermes ini akan menerapkan aturannya lagi begitu dijalankan kembali.",
       lift: "Hapus aturan itu",
       missing:
         "Aturan ruang kerja ini aktif, tetapi tidak ada di Hermes yang dipakai Bot Anda, jadi perintah dan browser Bot tidak ditahan.",
       missingOthers:
-        "Aturan ruang kerja ini aktif, tetapi tidak ada di Hermes yang dipakai Bot Anda. Saat ini Bot hanya ditahan oleh aturan dari Novogent lain atau aturan yang asalnya tidak diketahui.",
+        "Aturan ruang kerja ini aktif, tetapi tidak ada di Hermes yang dipakai Bot Anda. Saat ini Bot hanya ditahan oleh aturan dari Helpovi lain atau aturan yang asalnya tidak diketahui.",
       missingAdvice:
-        "Selama Bot dijalankan dari sini, Novogent mengembalikan aturannya dalam satu menit. Jika peringatan ini tetap muncul, Bot sekarang dijalankan oleh Novogent lain: hentikan Novogent itu atau aktifkan juga aturannya di sana.",
+        "Selama Bot dijalankan dari sini, Helpovi mengembalikan aturannya dalam satu menit. Jika peringatan ini tetap muncul, Bot sekarang dijalankan oleh Helpovi lain: hentikan Helpovi itu atau aktifkan juga aturannya di sana.",
       unseen:
-        "Aturan ruang kerja ini aktif, tetapi Novogent tidak bisa terhubung ke Hermes yang dipakai Bot Anda untuk memeriksa apakah aturannya ada di sana.",
+        "Aturan ruang kerja ini aktif, tetapi Helpovi tidak bisa terhubung ke Hermes yang dipakai Bot Anda untuk memeriksa apakah aturannya ada di sana.",
       unseenAdvice: "Pastikan Hermes terinstal dan berjalan di server.",
       lifted: "Aturan itu sudah dihapus. Bot Anda bisa bekerja lagi di komputer lain.",
     },
@@ -717,10 +717,10 @@ export const company: Translated = {
       remove: "Hapus “{{rule}}”",
       removed: "Dihapus. Bot boleh melakukannya lagi.",
       removedLater:
-        "Dihapus di sini. Aturan masih berlaku di tempat Hermes tidak bisa dijangkau, sampai Novogent menjangkaunya lagi.",
+        "Dihapus di sini. Aturan masih berlaku di tempat Hermes tidak bisa dijangkau, sampai Helpovi menjangkaunya lagi.",
       added: "Ditambahkan. Berlaku mulai panggilan berikutnya.",
       later:
-        "Ditambahkan di sini. Belum berlaku di semua tempat: sebuah komputer tempat Bot Anda bekerja tidak bisa dijangkau. Berlaku di sana setelah Novogent menjangkaunya.",
+        "Ditambahkan di sini. Belum berlaku di semua tempat: sebuah komputer tempat Bot Anda bekerja tidak bisa dijangkau. Berlaku di sana setelah Helpovi menjangkaunya.",
       failed: "Gagal menyimpan. Coba lagi.",
       full: "Sudah ada 100 aturan. Hapus satu dulu.",
       save: "Simpan aturan",
@@ -789,7 +789,7 @@ export const company: Translated = {
         goes: "Ini akan lolos. Tidak ada aturan yang menghentikannya.",
         refused: "Ini akan ditolak oleh “{{rule}}”.",
         unread:
-          "Ini akan ditolak, karena aturan tidak bisa dibaca di komputer Bot. Novogent menulisnya lagi saat terhubung berikutnya.",
+          "Ini akan ditolak, karena aturan tidak bisa dibaca di komputer Bot. Helpovi menulisnya lagi saat terhubung berikutnya.",
         failed: "Hermes tidak menjawab. Coba lagi.",
       },
     },
@@ -946,7 +946,7 @@ export const company: Translated = {
     by: "Dijeda {{name}}.",
     at: "Dijeda di server · {{time}}.",
     onServer: "Dijeda di server.",
-    holds: "Novogent menahan pekerjaan baru. Yang sudah berjalan masih bisa selesai.",
+    holds: "Helpovi menahan pekerjaan baru. Yang sudah berjalan masih bisa selesai.",
     paused: "Permintaan jeda ruang kerja dikirim.",
     resumed: "Jeda ruang kerja diakhiri.",
     requested: "Jeda diminta",
@@ -988,7 +988,7 @@ export const company: Translated = {
     lastFooter: "Setiap batas adalah anggaran yang berlaku saat {{month}} berakhir.",
     notRecordedTitle: "Bulan lalu tidak tercatat",
     notRecorded:
-      "Pengeluaran bulanan disimpan mulai bulan saat Novogent pertama kali membaca pengeluaran Bot.",
+      "Pengeluaran bulanan disimpan mulai bulan saat Helpovi pertama kali membaca pengeluaran Bot.",
     loadError: "Saat ini tidak bisa memuat anggaran. Pastikan server berjalan, lalu coba lagi.",
     month: "{{month}}, sejauh ini",
     companyMonth: "Anggaran ruang kerja · {{month}}",
@@ -1027,7 +1027,7 @@ export const company: Translated = {
       "Modelnya memakai langganan atau tidak punya harga, jadi anggaran ini tidak bisa menghentikannya.",
     onPlan: "Paket {{service}}:",
     footer:
-      "Pengeluaran diperkirakan Hermes dari harga tiap model, dihitung sejak pertama kali dibaca Novogent. Hanya pemilik yang bisa mengubah anggaran dan melanjutkan Bot yang terhenti.",
+      "Pengeluaran diperkirakan Hermes dari harga tiap model, dihitung sejak pertama kali dibaca Helpovi. Hanya pemilik yang bisa mengubah anggaran dan melanjutkan Bot yang terhenti.",
     set: "Atur",
     change: "Ubah",
     resume: "Lanjutkan",
@@ -1743,13 +1743,13 @@ export const company: Translated = {
       turnedOff: "{{name}} mencabut izin {{bot}} untuk bekerja di komputer pribadinya",
       used: "{{bot}} memakai komputer {{name}} untuk menanggapi satu pesan",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} mengaktifkan pembaruan keamanan otomatis Novogent",
-      automaticOff: "{{name}} menonaktifkan pembaruan keamanan otomatis Novogent",
-      postponed: "{{name}} menunda pembaruan ke Novogent {{version}}",
-      asked: "{{name}} mulai menginstal Novogent {{version}}",
-      installed: "Novogent {{version}} diinstal, menggantikan versi {{from}}",
-      failed: "Novogent {{version}} gagal diinstal, versi {{from}} tetap berjalan",
+    helpoviUpdate: {
+      automaticOn: "{{name}} mengaktifkan pembaruan keamanan otomatis Helpovi",
+      automaticOff: "{{name}} menonaktifkan pembaruan keamanan otomatis Helpovi",
+      postponed: "{{name}} menunda pembaruan ke Helpovi {{version}}",
+      asked: "{{name}} mulai menginstal Helpovi {{version}}",
+      installed: "Helpovi {{version}} diinstal, menggantikan versi {{from}}",
+      failed: "Helpovi {{version}} gagal diinstal, versi {{from}} tetap berjalan",
     },
     undoneOwnComputerToast: "Diurungkan. Aturan ruang kerja ini nonaktif.",
     undoneChannelOwnerToast:
@@ -1763,7 +1763,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} bagian sudah berubah lagi atau tidak bisa dijangkau, jadi dibiarkan apa adanya.",
     someone: "Seseorang",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "siapa yang memutuskan",
       spendLimitCents: "batas pengeluaran",

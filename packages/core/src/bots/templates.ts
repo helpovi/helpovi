@@ -29,6 +29,6 @@ export function templateBotName(raw: string): string {
   return (words.charAt(0).toUpperCase() + words.slice(1)).slice(0, TEMPLATE_NAME_MAX);
 }
 
-/** The address another Novogent reads a shared template at, on the server at `origin`. */
+/** The address another Helpovi reads a shared template at, on the server at `origin`. */
 export const templateLink = (origin: string, token: string): string =>
   `${origin}/api/templates/${token}`;

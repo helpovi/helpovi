@@ -46,7 +46,7 @@ function makeCard(title: string, after?: string): string {
     "create",
     title,
     "--created-by",
-    "novogent-e2e",
+    "helpovi-e2e",
     "--json",
     ...parent,
   ]);
@@ -312,7 +312,7 @@ test("what waits is answered in place in a phone's Hub, and a card a Bot blocked
   expect(said?.body).toMatch(
     /\n\nAttached file in the working folder: attachments\/cover-[\da-f]+\.png$/,
   );
-  expect(said?.author).not.toBe("novogent");
+  expect(said?.author).not.toBe("helpovi");
 
   // A card blocked with two questions shows the same form a chat has, answered with one Send. Words begun to a question that somebody else settled meanwhile stay, to copy or to send.
   const asks = [

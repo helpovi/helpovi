@@ -250,7 +250,7 @@ export const messaging: Translated = {
     tokenOpen: "Веќе имате бот од BotFather?",
     tokenLabel: "Токен на ботот",
     tokenHint:
-      "BotFather ви го дава токенот кога ќе создадете бот. Novogent нема да го прикаже повторно.",
+      "BotFather ви го дава токенот кога ќе создадете бот. Helpovi нема да го прикаже повторно.",
     tokenInvalid: "Ова не изгледа како токен на бот. Копирајте го повторно од BotFather.",
     tokenRefused: "Hermes не го прифати токенот. Копирајте го повторно од BotFather.",
     tokenSave: "Поврзи го ботот",
@@ -275,7 +275,7 @@ export const messaging: Translated = {
     stepSettings: "Во WhatsApp отворете „Поставки“.",
     stepLinked: "Допрете „Поврзани уреди“, па „Поврзи уред“.",
     stepScan: "Насочете ја камерата кон кодот.",
-    ownPhone: "На овој телефон сте? Отворете го Novogent на компјутер и скенирајте оттаму.",
+    ownPhone: "На овој телефон сте? Отворете го Helpovi на компјутер и скенирајте оттаму.",
     waiting: "Се чека WhatsApp",
     saving: "{{name}} се поврзува",
     savingAs: "Се проверува врската со {{account}}…",

@@ -3,13 +3,13 @@ import { z } from "zod";
 import { extensionOf } from "./file-kinds.ts";
 import { folderPathSchema } from "./files.ts";
 
-/** The largest file Novogent draws. */
+/** The largest file Helpovi draws. */
 export const DRAWN_MAX_BYTES = 50 * 1024 * 1024;
 /** The largest file kept with a message or a task. */
 export const SENT_MAX_BYTES = 25 * 1024 * 1024;
 
 const SLIDES = new Set(["pptx", "ppt", "odp"]);
-/** Whether a file is slides Novogent draws, by its name. */
+/** Whether a file is slides Helpovi draws, by its name. */
 export const isSlides = (name: string): boolean => SLIDES.has(extensionOf(name));
 
 /** What a person sees of a file of slides. */
@@ -50,7 +50,7 @@ export const documentsStateSchema = z.object({
     }),
     z.object({ state: z.literal("failed"), problem: setupProblemSchema }),
   ]),
-  /** Bytes a set-up downloads for drawing; null where Novogent cannot bring the program itself. */
+  /** Bytes a set-up downloads for drawing; null where Helpovi cannot bring the program itself. */
   download: z.number().nullable(),
 });
 export type DocumentsState = z.infer<typeof documentsStateSchema>;

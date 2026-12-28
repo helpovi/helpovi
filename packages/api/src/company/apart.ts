@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 
-import { claimAsOwner, firstWithBot } from "@novogent/auth/bot-access";
-import { readSetReach } from "@novogent/auth/bot-reach";
-import { BOT_CHAT, holderOf } from "@novogent/auth/conversations";
+import { claimAsOwner, firstWithBot } from "@helpovi/auth/bot-access";
+import { readSetReach } from "@helpovi/auth/bot-reach";
+import { BOT_CHAT, holderOf } from "@helpovi/auth/conversations";
 
 import { runMemoryAction } from "./ability-dispatch";
 import { activeBinding, BindingError } from "./bindings";
@@ -67,7 +67,7 @@ async function confirm(
  * one person's conversations to another's once a second person works with the Bot, and what an owner
  * turned off in conversations is off. Asks nothing for a Bot one person uses with everything on.
  * Whoever writes from a messaging app counts as another person. `outsiders` says so for one about to
- * be let in on an app Novogent keeps no record of, such as Slack or Discord. Throws
+ * be let in on an app Helpovi keeps no record of, such as Slack or Discord. Throws
  * {@link NotKeptApart} when Hermes does not confirm. A Bot on another computer starts no turn at all
  * while the workspace keeps Bots on their own. `asker` is the account whose words the turn brings: an
  * owner who uses the Bot for the first time counts as one of its people from here on.

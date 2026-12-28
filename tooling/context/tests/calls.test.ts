@@ -12,7 +12,7 @@ const CONSUMER = "packages/demo/src/consumer.tsx";
 
 const SOURCES: Record<string, string> = {
   [HELPERS]: `
-import type { Ticks } from "@novogent/shared";
+import type { Ticks } from "@helpovi/shared";
 export const toTicks = (seconds: number): Ticks => normalize(seconds);
 const normalize = (value: number) => (value > 0 ? normalize(value - 1) : value);
 export function Badge() { return null; }

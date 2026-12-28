@@ -2,11 +2,11 @@ import {
   MEETING_LOBBY_MINUTES,
   MEETING_WORDS_DAYS,
   type MeetingsPage,
-} from "@novogent/api/schemas/meetings";
-import { useMeetings, useMeetingWords, useStartMeeting, useWhen } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Select } from "@novogent/ui/components/select";
+} from "@helpovi/api/schemas/meetings";
+import { useMeetings, useMeetingWords, useStartMeeting, useWhen } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Select } from "@helpovi/ui/components/select";
 import { CalendarDays, Check, CircleAlert, Video } from "lucide-react";
 import { useId } from "react";
 

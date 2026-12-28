@@ -1,10 +1,10 @@
-import type { ComputerSignIn } from "@novogent/api/schemas/computer";
-import { useSignIns } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Tile } from "@novogent/ui-native/components/list";
-import { EmptyState, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { ComputerSignIn } from "@helpovi/api/schemas/computer";
+import { useSignIns } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Tile } from "@helpovi/ui-native/components/list";
+import { EmptyState, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Globe, TriangleAlert } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";

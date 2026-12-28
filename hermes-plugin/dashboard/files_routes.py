@@ -70,7 +70,7 @@ def _home() -> Path:
 
 
 def _state(kind: str) -> Path:
-    folder = _home() / "novogent" / kind
+    folder = _home() / "helpovi" / kind
     folder.mkdir(parents=True, exist_ok=True)
     return folder
 

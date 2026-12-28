@@ -1,5 +1,5 @@
-import { COMPANY_BOT_ID } from "@novogent/api/schemas/bot-id";
-import { BOTS_FOLDER, type FolderEntry } from "@novogent/api/schemas/files";
+import { COMPANY_BOT_ID } from "@helpovi/api/schemas/bot-id";
+import { BOTS_FOLDER, type FolderEntry } from "@helpovi/api/schemas/files";
 
 import type { FileSort, FilesSearch } from "./search.ts";
 

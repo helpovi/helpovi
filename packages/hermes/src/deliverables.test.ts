@@ -23,7 +23,7 @@ const owner = (profile = "default") => ({ profile, workspace });
 const install = () => ({ bin: "hermes", agentDir: "/opt/hermes", home });
 
 before(async () => {
-  base = await mkdtemp(join(tmpdir(), "novogent-deliverables-"));
+  base = await mkdtemp(join(tmpdir(), "helpovi-deliverables-"));
   home = join(base, "hermes");
   workspace = join(base, "workspace");
   await mkdir(join(home, "cache", "scratch"), { recursive: true });

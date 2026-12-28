@@ -1,5 +1,5 @@
-import type { AppSummary } from "@novogent/api/schemas/apps";
-import type { Bot } from "@novogent/api/schemas/bots";
+import type { AppSummary } from "@helpovi/api/schemas/apps";
+import type { Bot } from "@helpovi/api/schemas/bots";
 import type { ReactNode } from "react";
 
 import { useCommentsTo } from "@/components/marks/comments-to";

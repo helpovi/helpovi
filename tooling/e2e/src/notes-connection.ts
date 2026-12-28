@@ -5,14 +5,14 @@ import { join } from "node:path";
 import { devHermesHome } from "./paths.ts";
 import { requireDevHermes } from "./stack/stack.ts";
 
-// "Novogent notes", the MCP server the fake model serves on loopback behind a key at /mcp of its own
+// "Helpovi notes", the MCP server the fake model serves on loopback behind a key at /mcp of its own
 // port; its connect scenario has a Bot install it (scripts/dev/fake-model.mjs). It keeps only the
 // SHA-256 of each key it was sent, so a spec proves where a key went without ever reading one back.
 
 /** The connection's name on a Bot. */
-export const NOTES_CONNECTION = "novogent-notes";
+export const NOTES_CONNECTION = "helpovi-notes";
 /** The variable Hermes keeps the connection's key under in a Bot's credential store. */
-export const NOTES_KEY = "MCP_NOVOGENT_NOTES_API_KEY";
+export const NOTES_KEY = "MCP_HELPOVI_NOTES_API_KEY";
 
 export const sha256Text = (text: string) => createHash("sha256").update(text).digest("hex");
 

@@ -1,20 +1,20 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import { APP_ORIGIN, LIVE_SOCKET_PATH, LIVE_STREAMS } from "@novogent/api/schemas/live-socket";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import { APP_ORIGIN, LIVE_SOCKET_PATH, LIVE_STREAMS } from "@helpovi/api/schemas/live-socket";
 import {
   keepStorageFor,
   liveSocketLink,
   type PersonStorage,
   restLiveStreams,
   wakeLiveStreams,
-} from "@novogent/core";
-import { cookieAfter, cookieHeader } from "@novogent/core/cookies";
+} from "@helpovi/core";
+import { cookieAfter, cookieHeader } from "@helpovi/core/cookies";
 import {
   type Api,
   ApiProvider,
   useQueryFailures,
   workspaceQueryClient,
-} from "@novogent/core/queries";
-import { useToast } from "@novogent/ui-native/components/toast";
+} from "@helpovi/core/queries";
+import { useToast } from "@helpovi/ui-native/components/toast";
 import { createORPCClient, DynamicLink } from "@orpc/client";
 import { createTanstackQueryUtils } from "@orpc/tanstack-query";
 import {

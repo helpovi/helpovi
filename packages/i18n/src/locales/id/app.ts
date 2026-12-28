@@ -1,6 +1,6 @@
 import type { Translated } from "../../translation";
 
 export const app: Translated = {
-  name: "Novogent",
+  name: "Helpovi",
   tagline: "Pakai Bot AI di komputer sendiri untuk mengurus tugas harian, proyek, atau bisnis.",
 };

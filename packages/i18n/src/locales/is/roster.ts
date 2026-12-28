@@ -153,7 +153,7 @@ export const roster: Translated = {
     unreachableTitle: "Ekkert samband við Hermes",
     unreachableText: "Athugaðu hvort Hermes sé í gangi og reyndu aftur.",
     offlineTitle: "Engin nettenging",
-    offlineText: "Novogent kemur aftur um leið og tengingin.",
+    offlineText: "Helpovi kemur aftur um leið og tengingin.",
     noneTitle: "Þú hefur ekki aðgang að neinum Botta enn",
     noneText: "Biddu eiganda um að veita þér aðgang að Botta. Hann birtist hér um leið.",
     noneAction: "Sjá hverjir eigendurnir eru",

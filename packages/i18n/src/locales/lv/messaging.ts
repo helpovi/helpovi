@@ -249,7 +249,7 @@ export const messaging: Translated = {
     note: "{{name}} tur atbild ar to pašu atmiņu.",
     tokenOpen: "Jums jau ir bots no BotFather?",
     tokenLabel: "Bota tokens",
-    tokenHint: "Šo tokenu BotFather iedod, kad izveidojat botu. Novogent to vairs nerādīs.",
+    tokenHint: "Šo tokenu BotFather iedod, kad izveidojat botu. Helpovi to vairs nerādīs.",
     tokenInvalid: "Tas neizskatās pēc bota tokena. Nokopējiet to no BotFather vēlreiz.",
     tokenRefused: "Hermes nepieņēma šo tokenu. Nokopējiet to no BotFather vēlreiz.",
     tokenSave: "Savienot šo botu",
@@ -275,7 +275,7 @@ export const messaging: Translated = {
     stepLinked: "Pieskarieties „Saistītās ierīces” un pēc tam „Saistīt ierīci”.",
     stepScan: "Pavērsiet kameru pret šo kodu.",
     ownPhone:
-      "Skatāties šajā pašā tālrunī? Atveriet Novogent datorā un noskenējiet kodu no tā ekrāna.",
+      "Skatāties šajā pašā tālrunī? Atveriet Helpovi datorā un noskenējiet kodu no tā ekrāna.",
     waiting: "Gaida WhatsApp",
     saving: "Piesaista Botu {{name}}",
     savingAs: "Pārbauda savienojumu ar kontu {{account}}…",

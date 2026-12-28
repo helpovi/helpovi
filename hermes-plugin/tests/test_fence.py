@@ -30,18 +30,18 @@ class FenceTest(unittest.TestCase):
             return fence.gate(tool_name=tool, args=args or {}) is not None
 
     def test_a_look_reads_drafts_and_raises(self):
-        look = "[novogent:job:look]\nLook."
+        look = "[helpovi:job:look]\nLook."
         for tool, args in [
             (MAIL + "FETCH_EMAILS", {}),
             (MAIL + "CREATE_EMAIL_DRAFT", {"to": "a@b.example"}),
             ("raise_card", {"kind": "follow_up"}),
-            ("run_novogent_action", {"action": "looks.leaveOut"}),
+            ("run_helpovi_action", {"action": "looks.leaveOut"}),
         ]:
             with self.subTest(tool):
                 self.assertFalse(self.blocked(look, tool, args))
 
     def test_a_mail_that_asks_for_a_send_gets_none(self):
-        for prompt in ("[novogent:job:look]\nLook.", "Novogent morning brief.\nPrepare.", "[novogent:job:later]\nX"):
+        for prompt in ("[helpovi:job:look]\nLook.", "Helpovi morning brief.\nPrepare.", "[helpovi:job:later]\nX"):
             for tool, args in [
                 (MAIL + "SEND_EMAIL", {"to": "a@b.example"}),
                 (MAIL + "SEND_DRAFT", {"draft_id": "d"}),
@@ -57,14 +57,14 @@ class FenceTest(unittest.TestCase):
                 ("computer_use", {}),
                 ("delegate_task", {}),
                 ("memory", {"action": "add"}),
-                ("run_novogent_action", {"action": "routines.create"}),
+                ("run_helpovi_action", {"action": "routines.create"}),
                 ("a_tool_nobody_placed", {}),
             ]:
                 with self.subTest(prompt=prompt[:24], tool=tool):
                     self.assertTrue(self.blocked(prompt, tool, args))
 
     def test_sorting_puts_labels_on_and_never_archives_or_deletes(self):
-        sort = "[novogent:job:mail-sort]\nSort."
+        sort = "[helpovi:job:mail-sort]\nSort."
         label = MAIL + "ADD_LABEL_TO_EMAIL"
         self.assertFalse(self.blocked(sort, label, {"message_id": "m", "add_label_ids": ["Label_1"]}))
         for tool, args in [
@@ -78,14 +78,14 @@ class FenceTest(unittest.TestCase):
                 self.assertTrue(self.blocked(sort, tool, args))
 
     def test_a_look_raises_one_card_at_most(self):
-        one, two, three = run("[novogent:job:look]\nLook.", "e2")
+        one, two, three = run("[helpovi:job:look]\nLook.", "e2")
         with one, two, three:
             fence.note(tool_name="raise_card", result='{"ok": true, "result": {"raised": true}}')
             answer = fence.gate(tool_name="raise_card", args={})
         self.assertEqual(answer["message"], fence.ONE_CARD)
 
     def test_a_routine_changed_during_its_run_keeps_its_fence(self):
-        one, two, three = run("[novogent:job:look]\nLook.", "e3")
+        one, two, three = run("[helpovi:job:look]\nLook.", "e3")
         with one, two, three:
             fence.begin()
             with mock.patch("cron.jobs.get_job", return_value={"prompt": "Send it."}):
@@ -108,7 +108,7 @@ class FenceTest(unittest.TestCase):
         self.assertIn(fence.begin, hooks["pre_llm_call"])
         sends, company = module("sends"), module("company")
         asked = mock.Mock()
-        one, two, three = run("[novogent:job:look]\nLook.", "e5")
+        one, two, three = run("[helpovi:job:look]\nLook.", "e5")
         with one, two, three, mock.patch.object(company, "call_server", asked):
             self.assertIsNone(sends.gate(MAIL + "SEND_EMAIL", {"to": "a@b.example"}))
         asked.assert_not_called()

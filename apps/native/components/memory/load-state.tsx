@@ -1,10 +1,10 @@
-import type { Failure } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { LoadError } from "@novogent/ui-native/components/states";
+import type { Failure } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { LoadError } from "@helpovi/ui-native/components/states";
 
 import { BotFace } from "@/components/bot-face";
 
-export { type Failure, failureOf } from "@novogent/core";
+export { type Failure, failureOf } from "@helpovi/core";
 
 /** What went wrong and the one thing to do about it, in the Bot's face. */
 export function LoadProblem({

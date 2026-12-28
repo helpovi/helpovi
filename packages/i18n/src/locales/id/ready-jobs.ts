@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Perlu kalender Google",
     signInMail: "Akun Gmail perlu login baru",
     signInCalendar: "Kalender Google perlu login baru",
-    askOwner: "Minta pemilik Novogent ini untuk menghubungkannya.",
+    askOwner: "Minta pemilik Helpovi ini untuk menghubungkannya.",
     unread: "Gagal memeriksa akun",
     done: "Sudah disiapkan dengan {{bots}}",
   },
@@ -94,7 +94,7 @@ export const readyJobs: Translated = {
       "Perlukah Bot ini sesekali memeriksa akun Anda yang terhubung dan memberi tahu apa yang perlu Anda?",
     does: "Bot membaca email dan kalender yang terhubung dan mengangkat maksimal satu kartu tiap kali, hanya untuk Anda.",
     never:
-      "Novogent menolak hal lain dalam pemeriksaan: tidak mengirim, tidak mengubah, dan tidak membuka situs web apa pun. Bot mungkin meninggalkan draf di kotak surat Anda.",
+      "Helpovi menolak hal lain dalam pemeriksaan: tidak mengirim, tidak mengubah, dan tidak membuka situs web apa pun. Bot mungkin meninggalkan draf di kotak surat Anda.",
     cost: "Setiap pemeriksaan memakai sedikit akun AI Anda, setiap hari.",
     often: "Berapa kali sehari?",
     times_other: "{{count}} kali",
@@ -137,9 +137,9 @@ export const readyJobs: Translated = {
     loadError: "Saat ini tidak bisa memuat halaman ini. Coba lagi.",
     learn: {
       title: "Belajar dari email yang Anda kirim",
-      text: "Novogent membaca {{count}} percakapan yang sudah Anda jawab, berhenti, lalu menunjukkan yang dipelajarinya. Anda menyimpan, mengubah, atau menghapus tiap bagian. Tidak ada Bot yang memakai apa pun yang belum Anda simpan.",
+      text: "Helpovi membaca {{count}} percakapan yang sudah Anda jawab, berhenti, lalu menunjukkan yang dipelajarinya. Anda menyimpan, mengubah, atau menghapus tiap bagian. Tidak ada Bot yang memakai apa pun yang belum Anda simpan.",
       privacy:
-        "Layanan AI yang dipakai {{bot}} membaca email ini. Novogent lebih dulu menyembunyikan alamat, angka panjang, dan nama yang dikenalinya, dan tidak menyimpan email.",
+        "Layanan AI yang dipakai {{bot}} membaca email ini. Helpovi lebih dulu menyembunyikan alamat, angka panjang, dan nama yang dikenalinya, dan tidak menyimpan email.",
       mailbox: "Kotak surat",
       by: "Percakapan yang mana?",
       byLabel: "Sebuah label",
@@ -161,7 +161,7 @@ export const readyJobs: Translated = {
       ask: "Belum ada Bot Anda yang punya kotak surat. Minta pemilik ruang kerja ini untuk menghubungkannya.",
       open: "Buka koneksi",
       notOwn:
-        "Novogent tidak bisa memastikan bahwa {{mailbox}} milik Anda, dan hanya orang yang masuk ke kotak surat yang boleh mengizinkannya dibaca. Jika milik Anda, hapus di Koneksi lalu masuk lagi sendiri.",
+        "Helpovi tidak bisa memastikan bahwa {{mailbox}} milik Anda, dan hanya orang yang masuk ke kotak surat yang boleh mengizinkannya dibaca. Jika milik Anda, hapus di Koneksi lalu masuk lagi sendiri.",
       notOwnAsk:
         "Orang lain yang masuk ke kotak surat yang dipakai Bot Anda, dan hanya orang itu yang boleh mengizinkannya dibaca. Kotak surat dihubungkan oleh pemilik ruang kerja ini.",
       nameless:
@@ -200,15 +200,15 @@ export const readyJobs: Translated = {
     forgotten: "Semua yang dipelajari dari email Anda sudah dihapus.",
     offer: {
       title: "Pelajari cara Anda membalas?",
-      text: "Novogent bisa membaca 30 percakapan yang sudah Anda jawab, agar draf terdengar seperti Anda. Anda memilih yang mana dan memeriksa yang dipelajari. Layanan AI Bot membaca email itu.",
+      text: "Helpovi bisa membaca 30 percakapan yang sudah Anda jawab, agar draf terdengar seperti Anda. Anda memilih yang mana dan memeriksa yang dipelajari. Layanan AI Bot membaca email itu.",
       open: "Lihat caranya",
       notNow: "Nanti saja",
     },
     trouble: {
       signIn: "Login ke kotak surat ini sudah berakhir. Masuk lagi di Koneksi Bot.",
-      unreadable: "Layanan email tidak memberi jawaban yang bisa dibaca Novogent. Coba lagi.",
+      unreadable: "Layanan email tidak memberi jawaban yang bisa dibaca Helpovi. Coba lagi.",
       account:
-        "Yang menjawab adalah kotak surat lain dari yang Anda pilih, jadi Novogent berhenti dan tidak menyimpan apa pun.",
+        "Yang menjawab adalah kotak surat lain dari yang Anda pilih, jadi Helpovi berhenti dan tidak menyimpan apa pun.",
       signedOut: "Akun AI Bot ini belum masuk. Masuk lagi di Pengaturan, Model.",
       model: "Layanan AI Bot tidak memberi jawaban yang bisa dipakai. Coba lagi.",
       interrupted: "Pembacaan terputus. Coba lagi.",

@@ -1,5 +1,5 @@
-import { installationChoiceSchema } from "@novogent/api/schemas/enrollment";
-import type { ModelScope } from "@novogent/core/queries";
+import { installationChoiceSchema } from "@helpovi/api/schemas/enrollment";
+import type { ModelScope } from "@helpovi/core/queries";
 import { createContext, useContext, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 import { toast } from "sonner";
 

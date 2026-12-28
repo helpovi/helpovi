@@ -43,7 +43,7 @@ export const security: Translated = {
   authenticator: {
     title: "Authenticator-app",
     footer:
-      "Na je wachtwoord vraagt Novogent om de code die een app op je telefoon toont. Een toegangssleutel heeft geen code nodig.",
+      "Na je wachtwoord vraagt Helpovi om de code die een app op je telefoon toont. Een toegangssleutel heeft geen code nodig.",
     on: "Aan",
     off: "Uit",
     needsPassword: "Stel eerst een wachtwoord in. Een toegangssleutel heeft geen code nodig.",
@@ -62,11 +62,11 @@ export const security: Translated = {
     download: "Downloaden",
     share: "Opslaan of delen",
     saved: "Ik heb ze bewaard",
-    fileName: "novogent-back-upcodes",
-    appTitle: "Novogent aan je app toevoegen",
+    fileName: "helpovi-back-upcodes",
+    appTitle: "Helpovi aan je app toevoegen",
     appBody: "Scan dit met je authenticator-app en voer de zes cijfers in die de app toont.",
     appHere:
-      "Voeg Novogent toe aan de authenticator-app op deze telefoon en voer de zes cijfers in die de app toont.",
+      "Voeg Helpovi toe aan de authenticator-app op deze telefoon en voer de zes cijfers in die de app toont.",
     openApp: "In de app openen",
     noApp:
       "Geen app op deze telefoon neemt de sleutel aan. Kopieer de sleutel en voeg die met de hand toe.",
@@ -84,16 +84,16 @@ export const security: Translated = {
     scan: "Scan deze code met je telefoon. Hij werkt één keer, vijf minuten lang, en logt de telefoon in als jij, dus toon hem aan niemand anders.",
     done: "Je telefoon is ingelogd.",
     unreachable:
-      "Een telefoon kan deze Novogent nog niet bereiken, omdat die alleen op de eigen computer antwoordt. De eigenaar kan dat wijzigen in Instellingen, Toegang op afstand.",
+      "Een telefoon kan deze Helpovi nog niet bereiken, omdat die alleen op de eigen computer antwoordt. De eigenaar kan dat wijzigen in Instellingen, Toegang op afstand.",
     failed: "De code kon niet worden gemaakt. Controleer de verbinding en probeer het opnieuw.",
   },
   devices: {
-    phoneApp: "Novogent-telefoonapp",
+    phoneApp: "Helpovi-telefoonapp",
     title: "Apparaten",
     footer: "Log je een apparaat uit, dan moet je daar opnieuw inloggen om verder te gaan.",
     thisDevice: "Dit apparaat",
     lastActive: "Laatst actief: {{time}}",
-    desktop: "Desktopapp van Novogent",
+    desktop: "Desktopapp van Helpovi",
     unknown: "Onbekend apparaat",
     signOut: "Uitloggen",
     signOutOthers: "Alle andere apparaten uitloggen",

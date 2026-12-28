@@ -1,4 +1,4 @@
-import { previewPaths } from "@novogent/core";
+import { previewPaths } from "@helpovi/core";
 import { View } from "react-native";
 
 import { RunDetail } from "@/components/routines/run-detail";

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { botMail, botMailbox } from "@novogent/db/schema/mail";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { botMail, botMailbox } from "@helpovi/db/schema/mail";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { testPerson } from "../access/access.fixtures";

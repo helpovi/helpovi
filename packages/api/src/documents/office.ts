@@ -110,7 +110,7 @@ async function convert(
 ): Promise<boolean> {
   const filter = FILTERS[extension];
   if (!filter) return false;
-  const work = await mkdtemp(join(tmpdir(), "novogent-office-"));
+  const work = await mkdtemp(join(tmpdir(), "helpovi-office-"));
   try {
     const profile = join(work, "profile");
     await mkdir(join(profile, "user"), { recursive: true });
@@ -163,7 +163,7 @@ const running = new Map<string, Promise<boolean>>();
 let last: Promise<unknown> = Promise.resolve();
 let folder: string | null = null;
 
-const PREFIX = "novogent-drawn-";
+const PREFIX = "helpovi-drawn-";
 
 /** This process's own folder for drawn files. It goes with the process, or at the next start. */
 function drawnFolder(): string {

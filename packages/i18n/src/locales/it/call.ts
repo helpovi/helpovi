@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} non ti chiamerà più dicendo che glielo hai chiesto tu. Puoi consentirlo di nuovo in Impostazioni.",
     over: "La chiamata è già terminata.",
-    failed: "Novogent non ha ricevuto la tua scelta. Riprova.",
+    failed: "Helpovi non ha ricevuto la tua scelta. Riprova.",
   },
   why: {
     question: "Mi serve una tua risposta per andare avanti.",

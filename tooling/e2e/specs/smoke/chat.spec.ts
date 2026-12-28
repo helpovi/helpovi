@@ -305,7 +305,7 @@ test("a draft goes on at another device and is gone everywhere once it is cleare
   const asAnotherDevice = async () => {
     await page.evaluate(() => {
       for (const key of Object.keys(localStorage))
-        if (key.startsWith("novogent:draft:")) localStorage.removeItem(key);
+        if (key.startsWith("helpovi:draft:")) localStorage.removeItem(key);
     });
     await openChat(page);
   };

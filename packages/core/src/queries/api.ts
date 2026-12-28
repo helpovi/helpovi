@@ -1,4 +1,4 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 import type { RouterUtils } from "@orpc/tanstack-query";
 import { createContext, useContext } from "react";
 

@@ -7,7 +7,7 @@ import type {
   Platform,
   TelegramSetup,
   WhatsAppLink,
-} from "@novogent/api/schemas/messaging";
+} from "@helpovi/api/schemas/messaging";
 
 // A Bot's messaging channels and the people asking to reach it, in a person's words. The sentences
 // live in `packages/i18n` (group `messaging`); these functions pick the sentence and its values.

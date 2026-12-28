@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Flytja vinnusvæðið",
-  intro: "Flyttu stillingarnar og Bottana í annað Novogent eða sæktu þá þaðan.",
+  intro: "Flyttu stillingarnar og Bottana í annað Helpovi eða sæktu þá þaðan.",
   settings: {
     title: "Stillingar vinnusvæðis",
     explain:
-      "Starfsstefnan, markmið og verkefnaflokkar, staða hvers Botta í skipuriti og umsjón hans, og fjárheimildirnar, allt í einni skrá. Önnur uppsetning af Novogent flytur þetta inn sem breytingar eigandans og hægt er að afturkalla hverja þeirra í breytingasögunni. Fólk, starfsheiti og saga verða eftir hér.",
+      "Starfsstefnan, markmið og verkefnaflokkar, staða hvers Botta í skipuriti og umsjón hans, og fjárheimildirnar, allt í einni skrá. Önnur uppsetning af Helpovi flytur þetta inn sem breytingar eigandans og hægt er að afturkalla hverja þeirra í breytingasögunni. Fólk, starfsheiti og saga verða eftir hér.",
     export: "Flytja út stillingar",
     exporting: "Flytur út…",
     exportFailed: "Ekki tókst að flytja út stillingarnar. Reyndu aftur.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Flytur inn…",
     ownerOnly:
       "Aðeins eigandi getur flutt stillingar og Botta út úr þessu vinnusvæði eða inn í það.",
-    notSettings: "Þetta er ekki stillingaskrá úr Novogent.",
+    notSettings: "Þetta er ekki stillingaskrá úr Helpovi.",
     tooLong: "Starfsstefnan í þessari skrá er of löng til að komast fyrir í fyrirmælum Bottanna.",
     unreachable:
       "Ekki næst í Bottana núna og því var ekkert flutt inn. Reyndu aftur eftir smástund.",

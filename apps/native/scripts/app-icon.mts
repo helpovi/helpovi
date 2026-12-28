@@ -1,5 +1,5 @@
 /**
- * Writes the phone app's icons into assets/images from Novogent's mark (`MARK_PATHS` in
+ * Writes the phone app's icons into assets/images from Helpovi's mark (`MARK_PATHS` in
  * packages/avatar, its colours and `APP_ICON` in packages/tokens), drawn by the same `rasterize`
  * the desktop shell uses, so every platform shows one icon. app.config.ts names the files; run
  * `pnpm --filter native icon` after the mark or its colours change, and commit the files it writes.
@@ -8,9 +8,9 @@ import { writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { markShapes, rasterize, type RasterLayer, type Rgb } from "@novogent/avatar";
-import { png } from "@novogent/avatar/png";
-import { APP_ICON, NOVOGENT_MARK, oklchHex, type Oklch } from "@novogent/tokens";
+import { markShapes, rasterize, type RasterLayer, type Rgb } from "@helpovi/avatar";
+import { png } from "@helpovi/avatar/png";
+import { APP_ICON, HELPOVI_MARK, oklchHex, type Oklch } from "@helpovi/tokens";
 
 const images = resolve(dirname(fileURLToPath(import.meta.url)), "../assets/images");
 
@@ -19,8 +19,8 @@ function rgb({ l, c, h }: Oklch): Rgb {
   return [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16)) as unknown as Rgb;
 }
 
-const LIME = rgb(NOVOGENT_MARK.lime);
-const INK = rgb(NOVOGENT_MARK.tileInk);
+const LIME = rgb(HELPOVI_MARK.lime);
+const INK = rgb(HELPOVI_MARK.tileInk);
 const WHITE: Rgb = [255, 255, 255];
 
 /** The mark, ball included, in one colour, its 64 box set in by `inset` of the square from `from` to `to`. */

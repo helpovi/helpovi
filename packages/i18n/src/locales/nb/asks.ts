@@ -57,7 +57,7 @@ export const asks: Translated = {
       },
       backups: {
         restore:
-          "Erstatter alt i denne Novogent-installasjonen med en sikkerhetskopi og starter den på nytt",
+          "Erstatter alt i denne Helpovi-installasjonen med en sikkerhetskopi og starter den på nytt",
         setS3: "Angir lagringen sikkerhetskopiene lastes opp til",
       },
       computer: {
@@ -84,7 +84,7 @@ export const asks: Translated = {
         unlock: "Låser opp en passordbehandler",
       },
       remoteAccess: {
-        change: "Endrer hvordan Novogent nås utenfra",
+        change: "Endrer hvordan Helpovi nås utenfra",
       },
       routines: {
         saveHook: "Setter opp webhooken til en rutine, med hemmelighet",

@@ -22,7 +22,7 @@ export const data: Translated = {
     place: "場所",
     file: "「ファイル」の{{file}}",
     app: "アプリ{{app}}のデータ",
-    outside: "Novogentの外",
+    outside: "Helpoviの外",
     source: "情報の出どころ",
     freshAt: "最後に正しかった日時",
     keeper: "担当",

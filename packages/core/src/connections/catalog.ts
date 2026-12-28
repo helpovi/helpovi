@@ -1,8 +1,8 @@
-import type { BotConnection, CatalogConnection } from "@novogent/api/schemas/connections";
+import type { BotConnection, CatalogConnection } from "@helpovi/api/schemas/connections";
 
 /**
  * How each service writes its own name: the connections the server offers (`CONNECTION_DIRECTORY`
- * in `@novogent/api`), everyday apps and ones a Bot may already have. A connection missing here is
+ * in `@helpovi/api`), everyday apps and ones a Bot may already have. A connection missing here is
  * shown from its name, so nothing breaks; adding it here only fixes the capitals.
  */
 const NAMES: Record<string, string> = {
@@ -124,13 +124,13 @@ export function connectionName(name: string): string {
   return words ? words.charAt(0).toUpperCase() + words.slice(1) : name;
 }
 
-/** The letter on a connection's neutral mark; Novogent bundles no third-party logo. */
+/** The letter on a connection's neutral mark; Helpovi bundles no third-party logo. */
 export function connectionInitial(name: string): string {
   const letter = connectionName(name).match(/[\p{L}\p{N}]/u)?.[0];
   return letter ? letter.toUpperCase() : "?";
 }
 
-/** A connection Novogent offers, with its description in the person's language. */
+/** A connection Helpovi offers, with its description in the person's language. */
 export type DescribedConnection = CatalogConnection & { description: string };
 
 export interface ArrangedConnections {

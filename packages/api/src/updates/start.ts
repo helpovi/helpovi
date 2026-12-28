@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { isWorking } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { isWorking } from "@helpovi/hermes";
 
 import { cardDesk } from "../company/cards";
 import type { CompanySource } from "../company/installations";
@@ -31,7 +31,7 @@ async function working(): Promise<boolean> {
   return busy.includes(true);
 }
 
-/** The desk of Novogent's own updates for this server, made on first use. */
+/** The desk of Helpovi's own updates for this server, made on first use. */
 export function updateDesk(context: Source, log = logError): UpdateDesk {
   let desk = desks.get(context.db);
   if (!desk) {

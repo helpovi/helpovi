@@ -1,4 +1,4 @@
-import { hueForBot } from "@novogent/tokens";
+import { hueForBot } from "@helpovi/tokens";
 
 import { BotFace } from "@/components/bot-face";
 import { useShell } from "@/components/shell/shell-context";

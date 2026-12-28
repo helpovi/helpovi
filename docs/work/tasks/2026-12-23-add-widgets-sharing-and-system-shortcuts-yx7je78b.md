@@ -25,7 +25,7 @@ history:
 
 ## Objective
 
-Novogent is reachable from the phone's own places: the share sheet, the home and lock screens, Siri and shortcuts.
+Helpovi is reachable from the phone's own places: the share sheet, the home and lock screens, Siri and shortcuts.
 
 ## Scope
 

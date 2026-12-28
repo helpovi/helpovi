@@ -249,7 +249,7 @@ export const company: Translated = {
     loadError: "Otsuseid ei saa praegu laadida. Kontrolli, kas server töötab, ja proovi uuesti.",
     search: "Otsi otsust",
     searchHint: "Enne kui Botid midagi sinu ette toovad, otsivad nad siit sarnaseid juhtumeid.",
-    forOwner: "Sellele saab vastata ainult selle Novogenti omanik.",
+    forOwner: "Sellele saab vastata ainult selle Helpovi omanik.",
     waiting: "Ootab sind",
     waitingEmpty:
       "Miski ei oota sind. Kui Bot vajab sinu otsust, näed seda siin ja saad teavituse.",
@@ -527,7 +527,7 @@ export const company: Translated = {
     introShort: "Nende reeglite järgi töötavad kõik Botid.",
     loadError:
       "Tegevuspõhimõtteid ei saa praegu laadida. Kontrolli, kas server töötab, ja proovi uuesti.",
-    neverChanged: "Novogenti vaikeväärtused. Keegi pole neid veel muutnud.",
+    neverChanged: "Helpovi vaikeväärtused. Keegi pole neid veel muutnud.",
     changedBy: "Muutis {{name}}, {{when}}",
     changedBySomeone: "Muudetud: {{when}}",
     changes: "Vaata kõiki muudatusi",
@@ -558,8 +558,8 @@ export const company: Translated = {
       personDetail:
         "Kõik allpool loetletu, mis jääb alati inimese otsustada. Bot teeb enne ülejäänud töö valmis ja toob siis sinu ette valikud, oma soovituse, ootamise hinna ja selle, mida ta teeb, kui sa ei vasta.",
       ownWords: "Sinu sõnastus",
-      novogentWords: "Novogenti sõnastus",
-      footer: "Kui jätad taseme tühjaks, kehtib Novogenti sõnastus.",
+      helpoviWords: "Helpovi sõnastus",
+      footer: "Kui jätad taseme tühjaks, kehtib Helpovi sõnastus.",
     },
     spend: {
       title: "Kulud",
@@ -667,7 +667,7 @@ export const company: Translated = {
         people: "Kõikjal",
         peopleName: "Kõikjal, ka inimeste enda arvutites",
         peopleFooter:
-          "Töölauarakenduses saab inimene lubada Boti enda arvutisse tööle. Novogent küsib luba iga Boti jaoks üks kord.",
+          "Töölauarakenduses saab inimene lubada Boti enda arvutisse tööle. Helpovi küsib luba iga Boti jaoks üks kord.",
         workspace: "Tööruumis",
         workspaceName: "Ainult tööruumi arvutites",
         workspaceFooter:
@@ -679,7 +679,7 @@ export const company: Translated = {
       },
       lead: "Enne sisselülitamist vaata, mis jääb seisma.",
       promise:
-        "Novogent ei anna Bottidele teisi arvuteid, kaugliivakasti ega pilvebrauserit. Otsinguteenused, ühendatud teenused ja puhverserver kasutavad oma aadresse ning mõni käsk võib ikkagi mujale ühenduse luua.",
+        "Helpovi ei anna Bottidele teisi arvuteid, kaugliivakasti ega pilvebrauserit. Otsinguteenused, ühendatud teenused ja puhverserver kasutavad oma aadresse ning mõni käsk võib ikkagi mujale ühenduse luua.",
       container:
         "Konteiner kasutab selle arvuti internetiaadressi, kuid sellel on oma brauser ja väljast paistab see teise seadmena.",
       stops: "Mis jääb kohe seisma",
@@ -697,36 +697,36 @@ export const company: Translated = {
       cards_other: "{{count}} avatud kaarti jääb ootele.",
       machine: "Ükski Bot ei pääse sellele salvestatud arvutile ligi.",
       unguarded:
-        "Novogenti lisandmoodul on väljas, seega ei saa reegel käske ja brauserit peatada: {{names}}.",
+        "Helpovi lisandmoodul on väljas, seega ei saa reegel käske ja brauserit peatada: {{names}}.",
       unchecked:
-        "Käske ja brauserit ei õnnestunud kontrollida: {{names}}. Kui Novogenti lisandmoodul ei tee kindlaks, kus need töötavad, siis neid ei käivitata.",
+        "Käske ja brauserit ei õnnestunud kontrollida: {{names}}. Kui Helpovi lisandmoodul ei tee kindlaks, kus need töötavad, siis neid ei käivitata.",
       proxy: "Sellest arvutist väljuv liiklus käib puhverserveri kaudu. Reegel seda ei muuda.",
       turnOn: "Lülita sisse",
       on: "Botid töötavad nüüd ainult oma arvutis.",
       onWorkspace: "Botid ei tööta enam inimeste enda arvutites.",
       off: "Reegel on väljas. Midagi ei kolitud ega taaskäivitatud.",
       offLater:
-        "Reegel on väljas, aga Hermes ei võtnud muudatust vastu. Kuni Novogent saab Hermesega uuesti ühendust, järgivad Botid reeglit edasi.",
+        "Reegel on väljas, aga Hermes ei võtnud muudatust vastu. Kuni Helpovi saab Hermesega uuesti ühendust, järgivad Botid reeglit edasi.",
       changed:
         "Vahepeal muutus see, mis jääks seisma. Vaata uus loend üle ja lülita siis reegel sisse.",
       failed: "Reeglit ei õnnestunud muuta. Kõik jäi endiseks. Proovi uuesti.",
       loadFailed: "Ei õnnestunud laadida, mis jääks seisma.",
       inForce: "Selles tööruumis töötavad Botid ainult oma arvutis.",
       open: "Vaata reeglit",
-      held: "Sinu Botid töötavad endiselt ainult oma arvutis. Selle tööruumi reegel lubab rohkem, aga Hermeses kehtib veel mõne teise Novogenti reegel või reegel, mille päritolu pole teada.",
+      held: "Sinu Botid töötavad endiselt ainult oma arvutis. Selle tööruumi reegel lubab rohkem, aga Hermeses kehtib veel mõne teise Helpovi reegel või reegel, mille päritolu pole teada.",
       heldWorkspace:
-        "Sinu Botid ei saa ikka veel inimeste enda arvutites töötada. Selle tööruumi reegel on väljas, aga Hermeses kehtib veel mõne teise Novogenti reegel või reegel, mille päritolu pole teada.",
+        "Sinu Botid ei saa ikka veel inimeste enda arvutites töötada. Selle tööruumi reegel on väljas, aga Hermeses kehtib veel mõne teise Helpovi reegel või reegel, mille päritolu pole teada.",
       heldAdvice:
-        "Eemalda see ainult siis, kui ükski teine tööruum seda ei vaja. Novogent, mis seda Hermest veel kasutab, lisab oma reegli järgmisel käivitumisel uuesti.",
+        "Eemalda see ainult siis, kui ükski teine tööruum seda ei vaja. Helpovi, mis seda Hermest veel kasutab, lisab oma reegli järgmisel käivitumisel uuesti.",
       lift: "Eemalda see reegel",
       missing:
         "Selle tööruumi reegel on sees, aga sinu Bottide Hermeses seda pole. Seetõttu ei peata see nende käske ega brauserit.",
       missingOthers:
-        "Selle tööruumi reegel on sees, aga sinu Bottide Hermeses seda pole. Praegu piirab Botte ainult mõne teise Novogenti reegel või reegel, mille päritolu pole teada.",
+        "Selle tööruumi reegel on sees, aga sinu Bottide Hermeses seda pole. Praegu piirab Botte ainult mõne teise Helpovi reegel või reegel, mille päritolu pole teada.",
       missingAdvice:
-        "Kui need Botid töötavad selle Novogenti all, on reegel minuti jooksul tagasi. Kui hoiatus ei kao, töötavad nad nüüd mõne teise Novogenti all: peata see või lülita reegel ka seal sisse.",
+        "Kui need Botid töötavad selle Helpovi all, on reegel minuti jooksul tagasi. Kui hoiatus ei kao, töötavad nad nüüd mõne teise Helpovi all: peata see või lülita reegel ka seal sisse.",
       unseen:
-        "Selle tööruumi reegel on sees, aga Novogent ei saa sinu Bottide Hermesega ühendust ega näe, kas reegel on seal olemas.",
+        "Selle tööruumi reegel on sees, aga Helpovi ei saa sinu Bottide Hermesega ühendust ega näe, kas reegel on seal olemas.",
       unseenAdvice: "Kontrolli, kas Hermes on serverisse installitud ja töötab.",
       lifted: "Reegel eemaldatud. Sinu Botid võivad jälle teistes arvutites töötada.",
     },
@@ -748,10 +748,10 @@ export const company: Translated = {
       remove: "Eemalda „{{rule}}“",
       removed: "Eemaldatud. Botid võivad seda jälle teha.",
       removedLater:
-        "Siit eemaldatud. See kehtib veel seal, kus Hermesega ühendust ei saa, kuni Novogent selle uuesti saab.",
+        "Siit eemaldatud. See kehtib veel seal, kus Hermesega ühendust ei saa, kuni Helpovi selle uuesti saab.",
       added: "Lisatud. See kehtib alates järgmisest päringust.",
       later:
-        "Siia lisatud. Kõikjal see veel ei kehti: ühe arvutiga, kus sinu Botid töötavad, ei saa ühendust. Seal hakkab see kehtima, kui Novogent selle kätte saab.",
+        "Siia lisatud. Kõikjal see veel ei kehti: ühe arvutiga, kus sinu Botid töötavad, ei saa ühendust. Seal hakkab see kehtima, kui Helpovi selle kätte saab.",
       failed: "Seda ei õnnestunud salvestada. Proovi uuesti.",
       full: "Reegleid on juba 100. Eemalda enne üks.",
       save: "Salvesta reegel",
@@ -819,7 +819,7 @@ export const company: Translated = {
         goes: "See läheks läbi. Ükski reegel ei peata seda.",
         refused: "Selle lükkaks tagasi „{{rule}}“.",
         unread:
-          "See lükataks tagasi, sest Botide arvutis ei saa reegleid lugeda. Novogent kirjutab need uuesti, kui järgmine kord ühendub.",
+          "See lükataks tagasi, sest Botide arvutis ei saa reegleid lugeda. Helpovi kirjutab need uuesti, kui järgmine kord ühendub.",
         failed: "Hermes ei vastanud. Proovi uuesti.",
       },
     },
@@ -990,7 +990,7 @@ export const company: Translated = {
     by: "Pausile pani {{name}}.",
     at: "Pausile pandud serveris · {{time}}.",
     onServer: "Pausile pandud serveris.",
-    holds: "Novogent ei lase uut tööd alustada. Juba alustatud töö võib lõpule jõuda.",
+    holds: "Helpovi ei lase uut tööd alustada. Juba alustatud töö võib lõpule jõuda.",
     paused: "Tööruum läheb pausile.",
     resumed: "Tööruumi paus on lõppenud.",
     requested: "Läheb pausile",
@@ -1032,7 +1032,7 @@ export const company: Translated = {
     lastFooter: "Limiit on see eelarve, mis kehtis kuu lõpus ({{month}}).",
     notRecordedTitle: "Eelmise kuu kohta andmeid pole",
     notRecorded:
-      "Novogent hoiab kuude kulusid alles alates kuust, mil see Bottide kulusid esimest korda luges.",
+      "Helpovi hoiab kuude kulusid alles alates kuust, mil see Bottide kulusid esimest korda luges.",
     loadError: "Eelarvet ei saa praegu laadida. Kontrolli, kas server töötab, ja proovi uuesti.",
     month: "{{month}}, seni",
     companyMonth: "Tööruumi eelarve · {{month}}",
@@ -1073,7 +1073,7 @@ export const company: Translated = {
       "Tema mudel töötab tellimusega või pole sellel hinda, seega see eelarve teda ei peata.",
     onPlan: "{{service}}, tellimus:",
     footer:
-      "Kulud on Hermese hinnang iga mudeli hindade järgi alates hetkest, mil Novogent neid esimest korda luges. Ainult omanik muudab eelarveid ja lubab seisval Botil jätkata.",
+      "Kulud on Hermese hinnang iga mudeli hindade järgi alates hetkest, mil Helpovi neid esimest korda luges. Ainult omanik muudab eelarveid ja lubab seisval Botil jätkata.",
     set: "Määra",
     change: "Muuda",
     resume: "Jätka",
@@ -1807,13 +1807,13 @@ export const company: Translated = {
       turnedOff: "{{name}} võttis Botilt {{bot}} juurdepääsu enda arvutile",
       used: "{{bot}} kasutas ühe sõnumi jaoks kasutaja {{name}} arvutit",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} lülitas sisse Novogenti automaatsed turvauuendused",
-      automaticOff: "{{name}} lülitas välja Novogenti automaatsed turvauuendused",
-      postponed: "{{name}} lükkas edasi Novogenti uuenduse {{version}}",
-      asked: "{{name}} alustas Novogenti {{version}} installimist",
-      installed: "Novogent {{version}} installiti versiooni {{from}} asemele",
-      failed: "Novogenti {{version}} ei õnnestunud installida, edasi töötab versioon {{from}}",
+    helpoviUpdate: {
+      automaticOn: "{{name}} lülitas sisse Helpovi automaatsed turvauuendused",
+      automaticOff: "{{name}} lülitas välja Helpovi automaatsed turvauuendused",
+      postponed: "{{name}} lükkas edasi Helpovi uuenduse {{version}}",
+      asked: "{{name}} alustas Helpovi {{version}} installimist",
+      installed: "Helpovi {{version}} installiti versiooni {{from}} asemele",
+      failed: "Helpovi {{version}} ei õnnestunud installida, edasi töötab versioon {{from}}",
     },
     undoneOwnComputerToast: "Tagasi võetud. Selle tööruumi reegel on väljas.",
     undoneChannelOwnerToast: "Tagasi võetud. Otsustajad on seal jälle endised.",
@@ -1830,7 +1830,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} osa oli vahepeal muutunud või polnud kättesaadav, seega jäid need nii, nagu on.",
     someone: "Keegi",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "kes otsustab",
       spendLimitCents: "kululimiit",

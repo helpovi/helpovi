@@ -1,5 +1,5 @@
-import type { Topic } from "@novogent/api/schemas/topics";
-import { keepsTopic, useNewTopic, useTopicBranch, useTopicChanges } from "@novogent/core/queries";
+import type { Topic } from "@helpovi/api/schemas/topics";
+import { keepsTopic, useNewTopic, useTopicBranch, useTopicChanges } from "@helpovi/core/queries";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { useCallback, useMemo } from "react";
 import { toast } from "sonner";
@@ -14,7 +14,7 @@ import {
 import { useChatPlace } from "@/components/chat/pane";
 import { authClient } from "@/lib/auth-client";
 
-export { useTopic, useTopicName } from "@novogent/core/queries";
+export { useTopic, useTopicName } from "@helpovi/core/queries";
 
 /** Opens a topic of the Bot in place of the chat it is called from. */
 function useGoToTopic(botId: string): (topic: string) => void {

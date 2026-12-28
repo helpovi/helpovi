@@ -1,8 +1,8 @@
-import type { BudgetStanding, RosterFace, RosterRow } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Skeleton } from "@novogent/ui/components/skeleton";
-import { cn } from "@novogent/ui/lib/utils";
+import type { BudgetStanding, RosterFace, RosterRow } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Skeleton } from "@helpovi/ui/components/skeleton";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 

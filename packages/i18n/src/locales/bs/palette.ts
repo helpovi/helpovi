@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "zapamti honcho prisjeti se zaboravi",
       server: "hermes zdravlje prostor disk ažuriranje",
       deleted: "korpa kanta opozovi vratiti obnoviti",
-      about: "novogent verzija licenca šta je novo",
+      about: "helpovi verzija licenca šta je novo",
     },
     home: "početna početak lista razgovori",
     settings: "postavke opcije izgled",

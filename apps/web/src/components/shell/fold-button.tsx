@@ -1,5 +1,5 @@
-import { keyHint, SHORTCUT_KEYS } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import { keyHint, SHORTCUT_KEYS } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import type { LucideIcon } from "lucide-react";
 
 import { applePlatform } from "@/components/palette/state";

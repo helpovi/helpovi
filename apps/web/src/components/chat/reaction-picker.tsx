@@ -1,9 +1,9 @@
-import { quickReactions, reactionRecents } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { iconButtonVariants } from "@novogent/ui/components/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@novogent/ui/components/popover";
-import { Spinner } from "@novogent/ui/components/spinner";
-import { cn } from "@novogent/ui/lib/utils";
+import { quickReactions, reactionRecents } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { iconButtonVariants } from "@helpovi/ui/components/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@helpovi/ui/components/popover";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Plus, SmilePlus } from "lucide-react";
 import { lazy, Suspense, useRef, useState } from "react";
 

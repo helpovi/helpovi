@@ -1,4 +1,4 @@
-import { useComputer as useSharedComputer } from "@novogent/core/queries";
+import { useComputer as useSharedComputer } from "@helpovi/core/queries";
 
 import { PAGE_VIEWER } from "./screen-stream";
 

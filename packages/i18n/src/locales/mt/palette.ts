@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "ftakar honcho fakkar insa memory remember forget",
       server: "hermes saħħa ħażna disk aġġornament server health storage update",
       deleted: "bin reġġa’ lura ġib lura irkupra imħassra trash undo restore",
-      about: "novogent verżjoni liċenzja x’hemm ġdid about version license",
+      about: "helpovi verżjoni liċenzja x’hemm ġdid about version license",
     },
     home: "home bidu paġna ewlenija chats lista",
     settings: "preferenzi għażliet dehra tema lingwa kont settings account options",

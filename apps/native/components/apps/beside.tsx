@@ -1,4 +1,4 @@
-import { Text } from "@novogent/ui-native/components/text";
+import { Text } from "@helpovi/ui-native/components/text";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 

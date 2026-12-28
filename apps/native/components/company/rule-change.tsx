@@ -1,12 +1,12 @@
-import type { DecisionView } from "@novogent/api/schemas/company";
+import type { DecisionView } from "@helpovi/api/schemas/company";
 import {
   useNamesOfBots,
   useRuleChangeText,
   useRulePlaceOf,
   useTeamNameOf,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { useShell } from "@/components/shell/shell-context";

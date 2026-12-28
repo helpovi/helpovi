@@ -57,7 +57,7 @@ export const asks: Translated = {
       },
       backups: {
         restore:
-          "Don maye gurbin duk abin da ke wannan Novogent da kwafin ajiya, sannan a sake kunna shi",
+          "Don maye gurbin duk abin da ke wannan Helpovi da kwafin ajiya, sannan a sake kunna shi",
         setS3: "Don saita ma’ajiyar da ake ɗora kwafin ajiya",
       },
       computer: {
@@ -84,7 +84,7 @@ export const asks: Translated = {
         unlock: "Don buɗe manhajar kalmomin sirri",
       },
       remoteAccess: {
-        change: "Don canza yadda ake shiga Novogent daga waje",
+        change: "Don canza yadda ake shiga Helpovi daga waje",
       },
       routines: {
         saveHook: "Don saita webhook na aikin kullum da bayanin sirrinsa",
@@ -100,7 +100,7 @@ export const asks: Translated = {
     answeredLine: "{{name}} na da abin da ya nema a nan.",
     forbidden: "Mai mallaka ne kaɗai zai iya bayarwa",
     forbiddenLine:
-      "Wannan zai canza saitin Novogent gaba ɗaya. Ku nemi mai mallaka ya buɗe wannan hirar.",
+      "Wannan zai canza saitin Helpovi gaba ɗaya. Ku nemi mai mallaka ya buɗe wannan hirar.",
     failed: "Bai tafi ba. Ku sake gwadawa.",
   },
   scan: {

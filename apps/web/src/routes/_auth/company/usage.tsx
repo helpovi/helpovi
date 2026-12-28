@@ -1,13 +1,13 @@
-import { USAGE_WINDOWS, type UsageHistory, type UsageWindow } from "@novogent/api/schemas/budget";
+import { USAGE_WINDOWS, type UsageHistory, type UsageWindow } from "@helpovi/api/schemas/budget";
 import {
   useUsage,
   useUsageDays,
   useUsageTotal,
   useUsageWords,
   type UsageRow,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Segmented } from "@novogent/ui/components/segmented";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Segmented } from "@helpovi/ui/components/segmented";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { SpendBars } from "@/components/company/budget";

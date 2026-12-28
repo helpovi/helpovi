@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Google Naptár kell hozzá",
     signInMail: "A Gmail-fiókba újra be kell jelentkezni",
     signInCalendar: "A Google Naptárba újra be kell jelentkezni",
-    askOwner: "Kérd meg a Novogent egyik tulajdonosát, hogy csatlakoztassa.",
+    askOwner: "Kérd meg a Helpovi egyik tulajdonosát, hogy csatlakoztassa.",
     unread: "A fiókokat nem sikerült ellenőrizni",
     done: "Már be van állítva: {{bots}}",
   },
@@ -95,7 +95,7 @@ export const readyJobs: Translated = {
       "Nézze át ez a Bot időnként a csatlakoztatott fiókjaidat, és szóljon, ha valami vár rád?",
     does: "Elolvassa a csatlakoztatott leveleket és naptárat, és alkalmanként legfeljebb egy kártyát hoz fel, csak neked.",
     never:
-      "Átnézéskor a Novogent minden mást visszautasít: nem küld, nem módosít semmit, és nem nyit weboldalt. Piszkozatot hagyhat a postafiókodban.",
+      "Átnézéskor a Helpovi minden mást visszautasít: nem küld, nem módosít semmit, és nem nyit weboldalt. Piszkozatot hagyhat a postafiókodban.",
     cost: "Minden átnézés egy kicsit használ az AI-fiókodból, minden nap.",
     often: "Naponta hányszor?",
     times_one: "Egyszer",
@@ -140,9 +140,9 @@ export const readyJobs: Translated = {
     loadError: "Ez az oldal most nem tölthető be. Próbáld újra.",
     learn: {
       title: "Tanulás az elküldött leveleidből",
-      text: "A Novogent elolvas {{count}} olyan levelezést, amelyre válaszoltál, megáll, és megmutatja, mit tanult. Minden részt megtarthatsz, módosíthatsz vagy törölhetsz. Amit nem tartasz meg, azt egy Bot sem használja.",
+      text: "A Helpovi elolvas {{count}} olyan levelezést, amelyre válaszoltál, megáll, és megmutatja, mit tanult. Minden részt megtarthatsz, módosíthatsz vagy törölhetsz. Amit nem tartasz meg, azt egy Bot sem használja.",
       privacy:
-        "Ezeket a leveleket a {{bot}} által használt AI-szolgáltatás olvassa. A Novogent előbb elrejti a címeket, hosszú számokat és az általa felismert neveket, és egy levelet sem tárol.",
+        "Ezeket a leveleket a {{bot}} által használt AI-szolgáltatás olvassa. A Helpovi előbb elrejti a címeket, hosszú számokat és az általa felismert neveket, és egy levelet sem tárol.",
       mailbox: "Postafiók",
       by: "Melyik levelezéseket?",
       byLabel: "Egy címke",
@@ -163,7 +163,7 @@ export const readyJobs: Translated = {
       ask: "Még egyik Botodnak sincs postafiókja. Kérd meg a munkaterület egy tulajdonosát, hogy csatlakoztasson egyet.",
       open: "Kapcsolatok megnyitása",
       notOwn:
-        "A Novogent nem tudja megállapítani, hogy {{mailbox}} a tiéd, és egy postafiókot csak az engedheti elolvasni, aki bejelentkezett hozzá. Ha a tiéd, távolítsd el a „Kapcsolatok” között, és jelentkezz be újra magad.",
+        "A Helpovi nem tudja megállapítani, hogy {{mailbox}} a tiéd, és egy postafiókot csak az engedheti elolvasni, aki bejelentkezett hozzá. Ha a tiéd, távolítsd el a „Kapcsolatok” között, és jelentkezz be újra magad.",
       notOwnAsk:
         "Más jelentkezett be a Botjaid által használt postafiókba, és csak ő engedheti elolvasni. A postafiókokat a munkaterület tulajdonosai csatlakoztatják.",
       nameless:
@@ -203,7 +203,7 @@ export const readyJobs: Translated = {
     forgotten: "Minden törölve, amit a leveleidből tanult.",
     offer: {
       title: "Tanulja meg, hogyan válaszolsz?",
-      text: "A Novogent elolvashat 30 olyan levelezést, amelyre válaszoltál, hogy a piszkozatok úgy szóljanak, mint te. Te választod ki, melyikeket, és ellenőrzöd, mit tanult. Ezeket a leveleket a Bot AI-szolgáltatása olvassa.",
+      text: "A Helpovi elolvashat 30 olyan levelezést, amelyre válaszoltál, hogy a piszkozatok úgy szóljanak, mint te. Te választod ki, melyikeket, és ellenőrzöd, mit tanult. Ezeket a leveleket a Bot AI-szolgáltatása olvassa.",
       open: "Nézd meg, hogyan működik",
       notNow: "Most nem",
     },
@@ -211,9 +211,9 @@ export const readyJobs: Translated = {
       signIn:
         "A bejelentkezés ebbe a postafiókba lejárt. Jelentkezz be újra a Bot „Kapcsolatok” oldalán.",
       unreadable:
-        "A levelezőszolgáltatás nem adott olyan választ, amelyet a Novogent el tud olvasni. Próbáld újra.",
+        "A levelezőszolgáltatás nem adott olyan választ, amelyet a Helpovi el tud olvasni. Próbáld újra.",
       account:
-        "Másik postafiók válaszolt, mint amit kiválasztottál, ezért a Novogent leállt, és semmit sem tartott meg.",
+        "Másik postafiók válaszolt, mint amit kiválasztottál, ezért a Helpovi leállt, és semmit sem tartott meg.",
       signedOut:
         "Ennek a Botnak az AI-fiókja nincs bejelentkezve. Jelentkezz be újra a Beállítások „Modellek” oldalán.",
       model: "A Bot AI-szolgáltatása nem adott használható választ. Próbáld újra.",

@@ -472,7 +472,7 @@ export const chat: Translated = {
   picture: "Kép {{name}} Bottól",
   pictureFailed: "Ez a kép nem jeleníthető meg",
   pictureElsewhere:
-    "{{name}} azon a számítógépen van, amelyen a Novogent fut, ezért itt nem jeleníthető meg. Az ottani Novogent alkalmazásban látható.",
+    "{{name}} azon a számítógépen van, amelyen a Helpovi fut, ezért itt nem jeleníthető meg. Az ottani Helpovi alkalmazásban látható.",
   pictureGone: "{{name}} már nincs ezen a számítógépen.",
   replyFile: {
     download: "Letöltés",
@@ -937,7 +937,7 @@ export const chat: Translated = {
       paused: "A munkaterület szünetelt.",
       budget: "A Bot elérte a költségkeretét.",
       unreachable: "A Bot nem volt elérhető.",
-      missed: "A Novogent akkor és utána egy napig nem futott.",
+      missed: "A Helpovi akkor és utána egy napig nem futott.",
       refused: "A csevegés nem fogadta az üzenetet.",
       unknown: "Küldés közben megszakadt a kapcsolat. Mielőtt újra elküldöd, nézd meg a csevegést.",
       old: "A Bot újra dolgozik, de az üzenet egy napnál régebbi.",

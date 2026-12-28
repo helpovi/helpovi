@@ -15,7 +15,7 @@ export interface Release {
 }
 
 /**
- * Novogent's releases, newest first: the first entry is the running version, whose notes a release
+ * Helpovi's releases, newest first: the first entry is the running version, whose notes a release
  * adds with its version bump (a test holds the two together).
  */
 export const RELEASES: readonly Release[] = [

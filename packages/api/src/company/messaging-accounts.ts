@@ -1,7 +1,7 @@
-import type { Tx } from "@novogent/db/audit";
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { messagingAccount } from "@novogent/db/schema/messaging";
+import type { Tx } from "@helpovi/db/audit";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { messagingAccount } from "@helpovi/db/schema/messaging";
 import { and, eq } from "drizzle-orm";
 
 import { accessFor } from "../access/access";

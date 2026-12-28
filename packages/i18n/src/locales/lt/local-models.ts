@@ -7,7 +7,7 @@ export const localModels: Translated = {
   loadError:
     "Šiuo metu nepavyksta pasiekti „Hermes“. Patikrinkite, ar jis veikia, ir bandykite dar kartą.",
   unsupported: "Ši „Hermes“ versija negali paleisti modelių šiame kompiuteryje.",
-  readOnly: "Šiuos modelius keisti gali tik „Novogent“ įdiegęs žmogus.",
+  readOnly: "Šiuos modelius keisti gali tik „Helpovi“ įdiegęs žmogus.",
   empty: "Šiam kompiuteriui „Hermes“ modelių pasiūlyti neturi.",
   machine: "Šis kompiuteris",
   graphics: "Vaizdo plokštė",

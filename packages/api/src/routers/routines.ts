@@ -6,7 +6,7 @@ import { withWentOn } from "../carry-on/run-note";
 import { withClaims } from "../claims/show";
 import type { HookAction } from "../company/hook-actions";
 
-import { refusalOf, routineHooks, routines as hermesRoutines } from "@novogent/hermes";
+import { refusalOf, routineHooks, routines as hermesRoutines } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -730,7 +730,7 @@ async function standBehind(context: Context, botId: string, routineId: string): 
   await recordAuthority(context.db, { kind: "routine", botId, routineId }, standingOf(context));
 }
 
-/** Deletes a routine with everything Novogent keeps of it. */
+/** Deletes a routine with everything Helpovi keeps of it. */
 export async function removeRoutine(
   context: Context,
   { botId, routineId }: { botId: string; routineId: string },
@@ -1124,7 +1124,7 @@ export const routinesRouter = {
     }),
 
   /**
-   * Runs the routine once as a trial, on or off: it reads as usual, and Novogent's plugin holds every
+   * Runs the routine once as a trial, on or off: it reads as usual, and Helpovi's plugin holds every
    * message and every change. Its check, watched page or app start is left out, and commands, code,
    * the browser and helpers do not run. A trial acts for whoever starts it and costs what a run
    * costs. One before it is deleted.

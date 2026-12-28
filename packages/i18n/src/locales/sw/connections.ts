@@ -5,7 +5,7 @@ export const connections: Translated = {
   intro:
     "Miunganisho ambayo {{name}} anaweza kuitumia kwa niaba yako. Unaingia kwenye kila mmoja mara moja tu.",
   insecure:
-    "Miunganisho mingi huruhusu kuingia kupitia https au kwenye kompyuta hii tu. Fungua Novogent kupitia https ili kuiunganisha.",
+    "Miunganisho mingi huruhusu kuingia kupitia https au kwenye kompyuta hii tu. Fungua Helpovi kupitia https ili kuiunganisha.",
   search: "Tafuta miunganisho",
   noMatch: "Hakuna muunganisho unaolingana na “{{query}}”.",
   onBot: "Ya {{name}}",
@@ -39,7 +39,7 @@ export const connections: Translated = {
   detail: {
     opening: "Inafungua {{service}}…",
     signInNote:
-      "Unaingia kwenye ukurasa wa {{service}} yenyewe. Novogent haioni nenosiri lako kamwe.",
+      "Unaingia kwenye ukurasa wa {{service}} yenyewe. Helpovi haioni nenosiri lako kamwe.",
     openNote: "{{service}} hufanya kazi mara tu ukiiongeza; hakuna haja ya kuingia.",
     signingIn: "Ingia kwenye ukurasa wa {{service}}, kisha urudi hapa.",
     openAgain: "Fungua tena ukurasa wa kuingia",
@@ -72,7 +72,7 @@ export const connections: Translated = {
     partner:
       "{{app}} huunganishwa kupitia Nous Research, watengenezaji wa Hermes. Anachosoma au kubadilisha Bot humo hupitia seva zao. Kuunganisha ni bure.",
     asked:
-      "Akaunti ikiwa imeunganishwa, Novogent huuliza Nous Research takriban mara moja kwa saa, na muda mfupi kabla ya utaratibu unaoitumia, kama bado umeingia. Haisomi barua pepe, kalenda wala jumbe zako.",
+      "Akaunti ikiwa imeunganishwa, Helpovi huuliza Nous Research takriban mara moja kwa saa, na muda mfupi kabla ya utaratibu unaoitumia, kama bado umeingia. Haisomi barua pepe, kalenda wala jumbe zako.",
     signInWith: "Ingia kwa {{service}}",
     asking: "Inaomba ukurasa wa kuingia…",
     waiting:
@@ -170,8 +170,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Huduma hii bado hairuhusu Hermes kuingia.",
     insecure:
-      "Huduma hii huruhusu kuingia kwenye anwani salama tu. Fungua Novogent kupitia https ili kuiunganisha.",
-    returnRefused: "Huduma hii haikukubali anwani ya Novogent.",
+      "Huduma hii huruhusu kuingia kwenye anwani salama tu. Fungua Helpovi kupitia https ili kuiunganisha.",
+    returnRefused: "Huduma hii haikukubali anwani ya Helpovi.",
     expired: "Kuingia kumechukua muda mrefu mno. Jaribu tena.",
     rejected: "Kuingia kulighairiwa kwenye ukurasa wa huduma.",
     failed: "Imeshindwa kuunganisha. Jaribu tena baada ya muda mfupi.",
@@ -205,16 +205,15 @@ export const connections: Translated = {
   return: {
     title: "Kuingia",
     finishing: "Inakamilisha kuingia…",
-    received:
-      "Umeingia kwenye {{service}}. Unaweza kufunga kichupo hiki na kurudi kwenye Novogent.",
-    expired: "Muda wa kuingia umekwisha. Rudi kwenye Novogent na uunganishe {{service}} tena.",
+    received: "Umeingia kwenye {{service}}. Unaweza kufunga kichupo hiki na kurudi kwenye Helpovi.",
+    expired: "Muda wa kuingia umekwisha. Rudi kwenye Helpovi na uunganishe {{service}} tena.",
     used: "Kuingia huku kumeshakamilika. Unaweza kufunga kichupo hiki.",
     refused:
       "Kuingia huku kulianzishwa na mtu mwingine. Unganisha {{service}} kutoka kwenye akaunti yako.",
-    signedOut: "Ingia kwenye Novogent katika kivinjari hiki, kisha uunganishe {{service}} tena.",
-    failed: "Imeshindwa kukamilisha kuingia. Rudi kwenye Novogent, kisha ujaribu tena.",
+    signedOut: "Ingia kwenye Helpovi katika kivinjari hiki, kisha uunganishe {{service}} tena.",
+    failed: "Imeshindwa kukamilisha kuingia. Rudi kwenye Helpovi, kisha ujaribu tena.",
     denied: "Kuingia kulighairiwa kwenye ukurasa wa {{service}}.",
-    goBack: "Rudi kwenye Novogent",
+    goBack: "Rudi kwenye Helpovi",
   },
   card: {
     title_one: "{{name}} anataka kuongeza muunganisho",

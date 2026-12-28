@@ -1,6 +1,6 @@
-import type { Ask } from "@novogent/api/schemas/chat";
-import type { BlockedCard } from "@novogent/api/schemas/hub";
-import { useTranslation } from "@novogent/i18n";
+import type { Ask } from "@helpovi/api/schemas/chat";
+import type { BlockedCard } from "@helpovi/api/schemas/hub";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 

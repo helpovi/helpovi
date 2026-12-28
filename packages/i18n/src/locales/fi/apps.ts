@@ -85,9 +85,9 @@ export const apps: Translated = {
     preview: "Ottamasi kuva",
     limit: "Nauhoitus voi kestää enintään 10 minuuttia.",
     refused:
-      "Tämä laite ei anna Novogentin käyttää kameraa tai mikrofonia. Salli käyttö selaimen tai laitteen asetuksissa ja yritä uudelleen.",
+      "Tämä laite ei anna Helpovin käyttää kameraa tai mikrofonia. Salli käyttö selaimen tai laitteen asetuksissa ja yritä uudelleen.",
     missing: "Laitteesta ei löytynyt tähän sopivaa kameraa tai mikrofonia.",
-    insecure: "Tämä toimii vain, kun Novogent on avattu https-osoitteesta.",
+    insecure: "Tämä toimii vain, kun Helpovi on avattu https-osoitteesta.",
     failed: "Käynnistys ei onnistunut. Toinen sovellus saattaa käyttää kameraa tai mikrofonia.",
     retry: "Yritä uudelleen",
   },

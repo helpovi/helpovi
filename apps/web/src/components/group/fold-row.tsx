@@ -1,7 +1,7 @@
-import type { RoomRow } from "@novogent/core";
-import { useJoinNames, type MemberView } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import type { RoomRow } from "@helpovi/core";
+import { useJoinNames, type MemberView } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 

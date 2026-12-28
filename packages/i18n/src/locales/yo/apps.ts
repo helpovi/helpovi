@@ -81,9 +81,9 @@ export const apps: Translated = {
     preview: "Fọ́tò tí o yà",
     limit: "Ohùn tí o bá ká kò lè ju ìṣẹ́jú 10 lọ.",
     refused:
-      "Ẹ̀rọ yìí kò gba Novogent láàyè láti lò ó. Fún un ní ìyọ̀ǹda nínú ààtò aṣàwákiri tàbí ti ẹ̀rọ náà, kí o sì tún gbìyànjú.",
-    missing: "Ẹ̀rọ yìí kò ní èyí tí Novogent lè lò.",
-    insecure: "Ó ń ṣiṣẹ́ nígbà tí o bá ṣí Novogent ní àdírẹ́sì https nìkan.",
+      "Ẹ̀rọ yìí kò gba Helpovi láàyè láti lò ó. Fún un ní ìyọ̀ǹda nínú ààtò aṣàwákiri tàbí ti ẹ̀rọ náà, kí o sì tún gbìyànjú.",
+    missing: "Ẹ̀rọ yìí kò ní èyí tí Helpovi lè lò.",
+    insecure: "Ó ń ṣiṣẹ́ nígbà tí o bá ṣí Helpovi ní àdírẹ́sì https nìkan.",
     failed: "Kò bẹ̀rẹ̀. Ó ṣeé ṣe kí áàpù mìíràn máa lò ó.",
     retry: "Tún gbìyànjú",
   },

@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "记住 honcho 调用记忆 忘记",
       server: "hermes 健康 存储 磁盘 更新",
       deleted: "回收站 垃圾 撤销 找回 恢复",
-      about: "novogent 版本 许可 新功能",
+      about: "helpovi 版本 许可 新功能",
     },
     home: "首页 主页 开始 名单 聊天 机器人 智能体",
     settings: "偏好 选项 外观",

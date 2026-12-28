@@ -148,24 +148,24 @@ export const notifications: Translated = {
     title: "Paziņojumi",
     toggle: "Paziņojumi",
     about:
-      "Novogent paziņo, kad Bots pabeidz darbu, gaida jūs vai rutīnai ir jaunumi, arī tad, kad lietotne ir aizvērta.",
+      "Helpovi paziņo, kad Bots pabeidz darbu, gaida jūs vai rutīnai ir jaunumi, arī tad, kad lietotne ir aizvērta.",
     android:
       "Lai paziņojumi pienāktu uzreiz, Android iestatījumos pārlūka akumulatora lietojumam izvēlieties „Neierobežots”.",
     blocked:
-      "Novogent paziņojumi ir bloķēti. Atļaujiet tos pārlūka iestatījumos šai vietnei un tad ieslēdziet šeit.",
+      "Helpovi paziņojumi ir bloķēti. Atļaujiet tos pārlūka iestatījumos šai vietnei un tad ieslēdziet šeit.",
     insecure:
-      "Paziņojumiem vajadzīga droša adrese. Lai tos ieslēgtu, atveriet Novogent https adresē.",
+      "Paziņojumiem vajadzīga droša adrese. Lai tos ieslēgtu, atveriet Helpovi https adresē.",
     desktop: "Datora lietotne, kamēr tā darbojas, rāda paziņojumus pati un ievēro šeit izvēlēto.",
-    unsupported: "Šajā pārlūkā Novogent paziņojumus saņemt nevar.",
+    unsupported: "Šajā pārlūkā Helpovi paziņojumus saņemt nevar.",
     homeScreenPhone:
-      "Lai saņemtu paziņojumus šajā iPhone tālrunī, pievienojiet Novogent sākuma ekrānam.",
+      "Lai saņemtu paziņojumus šajā iPhone tālrunī, pievienojiet Helpovi sākuma ekrānam.",
     homeScreenPad:
-      "Lai saņemtu paziņojumus šajā iPad planšetdatorā, pievienojiet Novogent sākuma ekrānam.",
+      "Lai saņemtu paziņojumus šajā iPad planšetdatorā, pievienojiet Helpovi sākuma ekrānam.",
     homeScreenSteps:
-      "Pieskarieties Share un pēc tam Add to Home Screen. Atveriet Novogent no sākuma ekrāna un ieslēdziet paziņojumus šeit.",
+      "Pieskarieties Share un pēc tam Add to Home Screen. Atveriet Helpovi no sākuma ekrāna un ieslēdziet paziņojumus šeit.",
     noPush: "Šajā pārlūkā neizdevās ieslēgt paziņojumus. Ja logs ir privāts, mēģiniet parastā.",
     unreachable:
-      "Neizdevās ieslēgt paziņojumus, jo Novogent neatbild. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+      "Neizdevās ieslēgt paziņojumus, jo Helpovi neatbild. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
     loadError: "Neizdevās ielādēt paziņojumu iestatījumus.",
     test: "Nosūtīt izmēģinājuma paziņojumu",
     testNote: "Uz šo ierīci, lai redzētu, vai paziņojumi pienāk.",
@@ -221,9 +221,9 @@ export const notifications: Translated = {
       title: "Zvani",
       toggle: "Ļaut Botiem man zvanīt",
       off: "Šeit nezvana neviens Bots.",
-      on: "Zvana tur, kur ir atvērts Novogent, bet nekad klusuma stundās.",
+      on: "Zvana tur, kur ir atvērts Helpovi, bet nekad klusuma stundās.",
       onOwnQuiet:
-        "Zvana tur, kur ir atvērts Novogent. Klusuma stundās tikai tad, ja ir kas svarīgs.",
+        "Zvana tur, kur ir atvērts Helpovi. Klusuma stundās tikai tad, ja ir kas svarīgs.",
       asked: "Kad es lūdzu piezvanīt",
       askedNote: "Piemēram, „piezvani, kad būs gatavs”.",
       notAskedBots: "Boti, kas pēc jūsu lūguma vairs nezvana",

@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Perkelti darbo erdvę",
-  intro: "Perkelkite nustatymus ir Botus į kitą „Novogent“ arba atsineškite juos iš ten.",
+  intro: "Perkelkite nustatymus ir Botus į kitą „Helpovi“ arba atsineškite juos iš ten.",
   settings: {
     title: "Darbo erdvės nustatymai",
     explain:
-      "Viename faile: veiklos politika, tikslai ir projektai, kas kuriam Botui vadovauja ir kuo jis rūpinasi, biudžetai. Kitas „Novogent“ juos priima kaip savo savininko pakeitimus: kiekvienas įrašomas į pakeitimų istoriją ir jį galima anuliuoti. Žmonės, pareigos ir istorija lieka čia.",
+      "Viename faile: veiklos politika, tikslai ir projektai, kas kuriam Botui vadovauja ir kuo jis rūpinasi, biudžetai. Kitas „Helpovi“ juos priima kaip savo savininko pakeitimus: kiekvienas įrašomas į pakeitimų istoriją ir jį galima anuliuoti. Žmonės, pareigos ir istorija lieka čia.",
     export: "Eksportuoti nustatymus",
     exporting: "Eksportuojama…",
     exportFailed: "Nepavyko eksportuoti nustatymų. Bandykite dar kartą.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Importuojama…",
     ownerOnly:
       "Išnešti nustatymus ir Botus iš šios darbo erdvės ar juos įkelti gali tik savininkas.",
-    notSettings: "Tai ne „Novogent“ nustatymų failas.",
+    notSettings: "Tai ne „Helpovi“ nustatymų failas.",
     tooLong: "Šiame faile esanti veiklos politika per ilga, kad tilptų į Botų nurodymus.",
     unreachable:
       "Šiuo metu nepavyksta nuskaityti Botų, todėl nieko neimportuota. Netrukus bandykite dar kartą.",

@@ -1,5 +1,5 @@
-import { laterChoices } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import { laterChoices } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { CalendarClock, Clock } from "lucide-react";
 
 import { PickMoment } from "@/components/for-you/later-menu";

@@ -7,16 +7,16 @@ import {
   useIsTalking,
   type GroupsState,
   type RosterState,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   isReplying,
   useNeedNotices,
   useNotificationOffer,
   usePresence,
   usePutOffs,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
 import { useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { toast } from "sonner";
@@ -92,9 +92,9 @@ export function NotificationsLayer({
       )
         return;
       const type = Reflect.get(event.data, "type");
-      if (type === "novogent:open") {
+      if (type === "helpovi:open") {
         open(Reflect.get(event.data, "fallback"));
-      } else if (type === "novogent:resubscribe") {
+      } else if (type === "helpovi:resubscribe") {
         void syncDevice(language, unknownDevice);
       }
     };
@@ -161,14 +161,14 @@ export function NotificationsLayer({
 function useAppBadge(count: number | null) {
   useEffect(
     () => () => {
-      if ("clearAppBadge" in navigator && !("novogentDesktop" in window))
+      if ("clearAppBadge" in navigator && !("helpoviDesktop" in window))
         navigator.clearAppBadge().catch(() => undefined);
     },
     [],
   );
   useEffect(() => {
     // The desktop app keeps its own badge from the same roster.
-    if (count === null || !("setAppBadge" in navigator) || "novogentDesktop" in window) return;
+    if (count === null || !("setAppBadge" in navigator) || "helpoviDesktop" in window) return;
     const done = count > 0 ? navigator.setAppBadge(count) : navigator.clearAppBadge();
     done.catch(() => undefined);
   }, [count]);

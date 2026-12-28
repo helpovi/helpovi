@@ -1,4 +1,4 @@
-import type { CARRY_REASONS, CarryStep } from "@novogent/db/schema/carry-on";
+import type { CARRY_REASONS, CarryStep } from "@helpovi/db/schema/carry-on";
 
 import { carryMark } from "../company/decision-mark";
 

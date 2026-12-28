@@ -141,7 +141,7 @@ const manifestSchema = z.object({
   name: z.string().trim().min(1).max(200),
   version: z.union([z.string(), z.number()]).nullish(),
   description: text,
-  // Novogent's own keys; Hermes's installer reads past a key it does not know.
+  // Helpovi's own keys; Hermes's installer reads past a key it does not know.
   answer_style: z.unknown().optional(),
   starters: z.unknown().optional(),
 });

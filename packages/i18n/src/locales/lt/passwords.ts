@@ -110,7 +110,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Raktai",
-    note: "Čia yra raktai, kuriuos {{name}} gavo iš jungčių ir paslaugų, ir tie, kuriuos patys pridedate Boto komandoms. Rakto reikšmės „Novogent“ niekada nerodo.",
+    note: "Čia yra raktai, kuriuos {{name}} gavo iš jungčių ir paslaugų, ir tie, kuriuos patys pridedate Boto komandoms. Rakto reikšmės „Helpovi“ niekada nerodo.",
     empty:
       "Raktų dar nėra. Kai {{name}} pridės jungtį, kuriai reikia rakto, jis atsiras čia. Skriptui ar komandai raktą pridėkite patys.",
     add: "Pridėti raktą",

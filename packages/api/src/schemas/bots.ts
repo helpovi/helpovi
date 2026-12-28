@@ -15,8 +15,8 @@ import {
   SHAPE_SETTING_IDS,
   SHAPE_SETTINGS,
   type AvatarLook,
-} from "@novogent/avatar";
-import { BOT_STATES } from "@novogent/tokens";
+} from "@helpovi/avatar";
+import { BOT_STATES } from "@helpovi/tokens";
 import { z } from "zod";
 
 import { COMPANY_BOT_ID, PROFILE_NAME_PATTERN } from "./bot-id.ts";
@@ -125,7 +125,7 @@ export const BOT_SOUL_MAX = 20_000;
 /**
  * How a Bot answers, kept apart from its instructions: a tone and a length to pick, and the
  * person's own rules on format, language and what to avoid. What each tells the Bot is written once,
- * in Novogent's Hermes plugin (`hermes-plugin/style.py`), whose test compares these names with its own.
+ * in Helpovi's Hermes plugin (`hermes-plugin/style.py`), whose test compares these names with its own.
  */
 export const ANSWER_TONES = ["warm", "plain", "playful", "thoughtful", "direct"] as const;
 export const ANSWER_LENGTHS = ["short", "detailed"] as const;
@@ -215,7 +215,7 @@ function tuneFits(look: Pick<AvatarLook, "shape" | "tune">, ctx: z.RefinementCtx
 /**
  * How a Bot looks and moves: its shape, what it is made of, its eyes, its antenna, what it plays at
  * each moment of its work and its habits (`AvatarLook`). Only the shape is needed; the rest starts
- * plain. Novogent keeps it in the profile's ui_meta.
+ * plain. Helpovi keeps it in the profile's ui_meta.
  */
 export const botAvatarSchema = lookFields.superRefine(tuneFits);
 export type BotAvatar = z.infer<typeof botAvatarSchema>;
@@ -305,7 +305,7 @@ export const botDetailsSchema = z.object({
 });
 export type BotDetails = z.infer<typeof botDetailsSchema>;
 
-/** What happened to the name and colour Novogent keeps on the profile. */
+/** What happened to the name and colour Helpovi keeps on the profile. */
 export const botLookSchema = z.enum(["saved", "unavailable"]);
 export type BotLook = z.infer<typeof botLookSchema>;
 

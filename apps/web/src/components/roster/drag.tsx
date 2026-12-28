@@ -1,4 +1,4 @@
-import { LOOSE_PLACE, PINNED_PLACE, type RosterBlock, type RosterRow } from "@novogent/core";
+import { LOOSE_PLACE, PINNED_PLACE, type RosterBlock, type RosterRow } from "@helpovi/core";
 import type { ReactNode } from "react";
 
 import { useShell } from "@/components/shell/shell-context";

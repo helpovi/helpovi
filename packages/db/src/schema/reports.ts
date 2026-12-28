@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
-// Reports (ADR-024): what Bots publish with `publish_report`, from the review routines Novogent sets
+// Reports (ADR-024): what Bots publish with `publish_report`, from the review routines Helpovi sets
 // up on the Bot the company picks, from any other routine or for a card. Reports are only added; the weekly
 // scorecard is composed from goal measurements when it is read and is never stored.
 

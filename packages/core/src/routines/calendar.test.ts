@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Routine } from "@novogent/api/schemas/routines";
+import type { Routine } from "@helpovi/api/schemas/routines";
 
 import { dayKey } from "../reader-clock.ts";
 import { calendarOf, nextRun, routineRuns, spanDays, stepSpan } from "./calendar.ts";

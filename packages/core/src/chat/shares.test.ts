@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { ShareAsk } from "@novogent/api/schemas/memory-shares";
+import type { ShareAsk } from "@helpovi/api/schemas/memory-shares";
 
 import { shareCardView } from "./shares.ts";
 import { stepEvent } from "./steps.ts";

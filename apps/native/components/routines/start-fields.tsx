@@ -1,18 +1,18 @@
-import type { StartDraft } from "@novogent/core";
-import { looksAtApp, SOON_MINUTES, startChoices, withStart } from "@novogent/core";
+import type { StartDraft } from "@helpovi/core";
+import { looksAtApp, SOON_MINUTES, startChoices, withStart } from "@helpovi/core";
 import {
   type StartFieldsProps,
   useReadyStarts,
   useStartBy,
   useStartPreview,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Select } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
-import { closeSheets } from "@novogent/ui-native/open-sheets";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
+import { closeSheets } from "@helpovi/ui-native/open-sheets";
 import { View } from "react-native";
 
 import { go, type Path } from "@/lib/go";

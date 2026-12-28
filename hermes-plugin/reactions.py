@@ -3,13 +3,13 @@
 Hermes keeps one reaction per author on a stored message (`message.react` for the person, its
 `react_to_message` tool for the agent) and announces the person's new ones to the model. The tool
 rides only in its desktop app's `desktop_ui` toolset and the announcement only in that app's own
-gateway, so a session Novogent opens has neither: rung 3 until Hermes offers both to every local
+gateway, so a session Helpovi opens has neither: rung 3 until Hermes offers both to every local
 session. Both run on Hermes's own code; this module only decides where.
 """
 
 import json
 
-from .chat import read_in_novogent
+from .chat import read_in_helpovi
 
 REACT_WITH_EMOJI = {
     "name": "react_with_emoji",
@@ -19,7 +19,7 @@ REACT_WITH_EMOJI = {
         "you agree with. Then do what the message needs; when the reaction says it all, it can be "
         "your whole answer. Never mention or explain the reaction. It goes on the person's latest "
         "message unless messages_back names an earlier one. You have one reaction per message: "
-        "another emoji replaces yours and an empty one takes it off. It shows only in Novogent's "
+        "another emoji replaces yours and an empty one takes it off. It shows only in Helpovi's "
         "chat, not on a messaging platform."
     ),
     "parameters": {
@@ -53,7 +53,7 @@ def react_with_emoji(args, **_kwargs) -> str:
         return json.dumps(
             {
                 "ok": False,
-                "error": "Reactions show only in Novogent's chat; use the platform's own way here.",
+                "error": "Reactions show only in Helpovi's chat; use the platform's own way here.",
             }
         )
     from tools.react_to_message_tool import react_to_message_tool
@@ -88,7 +88,7 @@ def note(entry) -> str:
 
 def announce(session_id="", platform="", **_kwargs):
     """`pre_llm_call`: the reactions the person gave since the Bot's last turn, as context."""
-    if not session_id or not read_in_novogent(platform):
+    if not session_id or not read_in_helpovi(platform):
         return None
     try:
         pending = _take_unseen(str(session_id))

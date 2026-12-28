@@ -39,7 +39,7 @@ test("the desktop app is told from the browser it is built on", () => {
 });
 
 test("the phone app is told from the phone's browser", () => {
-  assert.deepEqual(deviceKind("Novogent/0.0.7 (iPhone)"), {
+  assert.deepEqual(deviceKind("Helpovi/0.0.7 (iPhone)"), {
     app: "phone",
     browser: null,
     system: "iOS",

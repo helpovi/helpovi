@@ -76,12 +76,12 @@ export const manifestSchema = z.object({
     tunnel: digestSchema.nullable(),
   }),
   createdAt: z.iso.datetime(),
-  novogent: z.string(),
+  helpovi: z.string(),
   hermes: z.object({
     version: z.string().nullable(),
     /** The Hermes home it was taken from, so its paths can be moved to the new one. */
     home: z.string(),
-    /** The Bots whose Novogent plugin links Hermes's own backup leaves out. */
+    /** The Bots whose Helpovi plugin links Hermes's own backup leaves out. */
     links: linksSchema,
     /** Folders inside that home that are no part of Hermes (`nestedFolders`). */
     nested: z.array(nestedPathSchema).default([]),
@@ -89,7 +89,7 @@ export const manifestSchema = z.object({
   /** The company's working folder where it was taken. */
   workspace: z.string(),
   port: z.number().int(),
-  /** Whether it holds the Honcho Novogent ran for memory: its settings and database. */
+  /** Whether it holds the Honcho Helpovi ran for memory: its settings and database. */
   honcho: z.boolean(),
   /** The public half of the recovery key it is encrypted to. */
   recipient: z.string(),
@@ -101,11 +101,11 @@ export type BackupManifest = z.infer<typeof manifestSchema>;
 export const PARTS = {
   manifest: "manifest.json",
   hermes: "hermes.zip",
-  novogent: "novogent",
-  database: "novogent/novogent.db",
-  secret: "novogent/secret",
-  ownerCode: "novogent/owner-code",
-  tunnel: "novogent/tunnel",
+  helpovi: "helpovi",
+  database: "helpovi/helpovi.db",
+  secret: "helpovi/secret",
+  ownerCode: "helpovi/owner-code",
+  tunnel: "helpovi/tunnel",
   honcho: "honcho",
   honchoEnv: "honcho/honcho.env",
   honchoDump: "honcho/honcho.dump",
@@ -132,7 +132,7 @@ function backupName(now: Date, partial: boolean, label?: "before-restore"): stri
   const pad = (value: number) => String(value).padStart(2, "0");
   const day = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
   const time = `${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
-  return `novogent-backup-${day}-${time}${partial ? "-partial" : ""}${label ? `-${label}` : ""}.age`;
+  return `helpovi-backup-${day}-${time}${partial ? "-partial" : ""}${label ? `-${label}` : ""}.age`;
 }
 
 export type BackupStep = "hermes" | "database" | "memory" | "archive" | "folder" | "s3";
@@ -145,16 +145,16 @@ export interface MadeBackup {
   manifest: BackupManifest;
 }
 
-/** What a backup and a restore need to know of the Novogent they work on. */
+/** What a backup and a restore need to know of the Helpovi they work on. */
 export interface RecoveryState extends Pick<
   InstallState,
   "version" | "port" | "workspace" | "service" | "gatewayService" | "hermes"
 > {
-  /** `novogent onboard` made it; without that the server's own environment describes it (an image). */
+  /** `helpovi onboard` made it; without that the server's own environment describes it (an image). */
   installed: boolean;
 }
 
-/** Whether `home` holds a Novogent whose data can be found, which backups and restores need. */
+/** Whether `home` holds a Helpovi whose data can be found, which backups and restores need. */
 export const canBackUp = (home: string): boolean => recoveryState(layoutOf(home)) !== null;
 
 /** The Hermes home an installation's Bots live in. */
@@ -173,7 +173,7 @@ function recoveryEnv(layout: Layout) {
 }
 
 /**
- * A Novogent no installer recorded, read from the environment `novogent serve` runs with, with that
+ * A Helpovi no installer recorded, read from the environment `helpovi serve` runs with, with that
  * command's defaults. Null unless the environment names this very home and its Hermes home, so no
  * other folder is ever taken for a company's.
  */
@@ -182,8 +182,8 @@ function describedByEnvironment(layout: Layout): RecoveryState | null {
   const hermesHome = hermesHomeRoot(env);
   if (
     existsSync(layout.state) ||
-    !process.env.NOVOGENT_HOME ||
-    resolve(process.env.NOVOGENT_HOME) !== layout.home ||
+    !process.env.HELPOVI_HOME ||
+    resolve(process.env.HELPOVI_HOME) !== layout.home ||
     !hermesHome
   )
     return null;
@@ -192,7 +192,7 @@ function describedByEnvironment(layout: Layout): RecoveryState | null {
     installed: false,
     version: program ? readPackage(program).version : "source",
     port: Number(env.PORT || DEFAULT_PORT),
-    workspace: env.NOVOGENT_WORKSPACE || join(layout.home, "workspace"),
+    workspace: env.HELPOVI_WORKSPACE || join(layout.home, "workspace"),
     service: "none",
     gatewayService: false,
     hermes: {
@@ -214,7 +214,7 @@ export function recoveryState(layout: Layout): RecoveryState | null {
   return {
     ...state,
     installed: true,
-    workspace: env.NOVOGENT_WORKSPACE || state.workspace,
+    workspace: env.HELPOVI_WORKSPACE || state.workspace,
     hermes: {
       ...state.hermes,
       home: env.HERMES_HOME || state.hermes.home,
@@ -226,8 +226,8 @@ export function recoveryState(layout: Layout): RecoveryState | null {
 }
 
 /**
- * The database the installation's server uses, found as `novogent serve` finds it: the process's
- * own setting, then `novogent.env`, then the file in the installation's `data/`.
+ * The database the installation's server uses, found as `helpovi serve` finds it: the process's
+ * own setting, then `helpovi.env`, then the file in the installation's `data/`.
  */
 export function databaseOf(layout: Layout): string {
   const url = recoveryEnv(layout).DATABASE_URL;
@@ -235,7 +235,7 @@ export function databaseOf(layout: Layout): string {
 }
 
 /**
- * The secret the server signs sessions and seals stored keys with, found as `novogent serve` finds
+ * The secret the server signs sessions and seals stored keys with, found as `helpovi serve` finds
  * it; null when the installation has none yet.
  */
 function secretOf(layout: Layout): string | null {
@@ -245,7 +245,7 @@ function secretOf(layout: Layout): string | null {
 }
 
 /**
- * Novogent's own folder and the working folder where they lie inside the Hermes home, by their path
+ * Helpovi's own folder and the working folder where they lie inside the Hermes home, by their path
  * in it. An image keeps all three in one volume; Hermes's backup then holds both a second time,
  * which a restore throws away for the parts the backup keeps of them itself.
  */
@@ -266,7 +266,7 @@ function memoryElsewhere(databaseFile: string): boolean {
   }
 }
 
-/** Copies Novogent's database while the server writes to it, through SQLite's own online backup. */
+/** Copies Helpovi's database while the server writes to it, through SQLite's own online backup. */
 export async function copyDatabase(from: string, to: string): Promise<void> {
   const database = new DatabaseSync(from, { readOnly: true });
   try {
@@ -285,7 +285,7 @@ export type FindPeer = (id: string) => BackupPeer | undefined;
 export const backupSummarySchema = manifestSchema.pick({
   format: true,
   createdAt: true,
-  novogent: true,
+  helpovi: true,
   honcho: true,
   missing: true,
 });
@@ -340,8 +340,8 @@ export async function makeBackup(home: string, options: MakeOptions): Promise<Ma
 
 /**
  * Backs the whole installation up into one file encrypted to the recovery key: Hermes's own backup
- * of its home, Novogent's database and secrets, the tunnel's credentials, the company's working
- * folder, and the Honcho Novogent runs for memory with its database. A part that cannot be held
+ * of its home, Helpovi's database and secrets, the tunnel's credentials, the company's working
+ * folder, and the Honcho Helpovi runs for memory with its database. A part that cannot be held
  * (Honcho stopped) is named in the result rather than stopping the backup. A disk without room for
  * the next part stops it before that part is written, and one that fills during a dump ends the dump.
  */
@@ -409,7 +409,7 @@ async function makeOnce(home: string, options: MakeOptions): Promise<MadeBackup>
     if (hermes === "partial") missing.push("hermesFiles");
 
     options.step?.("database");
-    mkdirSync(join(staging, PARTS.novogent), { mode: 0o700 });
+    mkdirSync(join(staging, PARTS.helpovi), { mode: 0o700 });
     requireRoom(free() - databaseBytes(databaseOf(layout)));
     try {
       await copyDatabase(databaseOf(layout), join(staging, PARTS.database));
@@ -422,7 +422,7 @@ async function makeOnce(home: string, options: MakeOptions): Promise<MadeBackup>
       if (existsSync(layout.tunnel))
         cpSync(layout.tunnel, join(staging, PARTS.tunnel), { recursive: true });
     } catch (error) {
-      throw new BackupError("database", `Novogent's database and secret: ${String(error)}`);
+      throw new BackupError("database", `Helpovi's database and secret: ${String(error)}`);
     }
 
     let honcho = false;
@@ -455,7 +455,7 @@ async function makeOnce(home: string, options: MakeOptions): Promise<MadeBackup>
       integrity: await integrityOf(staging, workspace, honcho),
       format: BACKUP_FORMAT,
       createdAt: now.toISOString(),
-      novogent: state.version,
+      helpovi: state.version,
       hermes: {
         version: await hermesVersionOf(state),
         home: hermesHome,

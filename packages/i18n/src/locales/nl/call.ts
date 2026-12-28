@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} belt je niet meer als je om een oproep vraagt. In Instellingen kun je dat weer toestaan.",
     over: "Deze oproep is al voorbij.",
-    failed: "Dat is niet aangekomen bij Novogent. Probeer het opnieuw.",
+    failed: "Dat is niet aangekomen bij Helpovi. Probeer het opnieuw.",
   },
   why: {
     question: "Ik heb je antwoord nodig om verder te kunnen.",

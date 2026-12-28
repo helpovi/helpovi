@@ -1,4 +1,4 @@
-import type { AvailableComputer } from "@novogent/api/schemas/computer";
+import type { AvailableComputer } from "@helpovi/api/schemas/computer";
 
 import { KEYSYM } from "./keys.ts";
 import type { LiveState } from "./live.ts";

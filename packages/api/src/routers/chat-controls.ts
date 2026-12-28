@@ -1,4 +1,4 @@
-import { readSharedOne } from "@novogent/auth/shared-conversations";
+import { readSharedOne } from "@helpovi/auth/shared-conversations";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 

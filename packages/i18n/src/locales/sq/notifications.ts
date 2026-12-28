@@ -144,24 +144,24 @@ export const notifications: Translated = {
     title: "Njoftimet",
     toggle: "Njoftimet",
     about:
-      "Novogent të njofton kur një Bot mbaron, kur ka nevojë për ty ose kur një rutinë sjell diçka të re, edhe kur është i mbyllur.",
+      "Helpovi të njofton kur një Bot mbaron, kur ka nevojë për ty ose kur një rutinë sjell diçka të re, edhe kur është i mbyllur.",
     android:
       "Që të vijnë menjëherë, te cilësimet e Android vendose përdorimin e baterisë nga shfletuesi në “Pa kufizim”.",
     blocked:
-      "Njoftimet për Novogent janë të bllokuara. Lejoji te cilësimet e shfletuesit për këtë sajt, pastaj aktivizoje këtu.",
+      "Njoftimet për Helpovi janë të bllokuara. Lejoji te cilësimet e shfletuesit për këtë sajt, pastaj aktivizoje këtu.",
     insecure:
-      "Njoftimet kërkojnë një adresë të sigurt. Për t’i aktivizuar, hape Novogent në adresën e tij https.",
+      "Njoftimet kërkojnë një adresë të sigurt. Për t’i aktivizuar, hape Helpovi në adresën e tij https.",
     desktop:
       "Aplikacioni për kompjuter i shfaq vetë njoftimet kur është i hapur, sipas zgjedhjeve të tua këtu.",
-    unsupported: "Ky shfletues nuk merr dot njoftime nga Novogent.",
-    homeScreenPhone: "Për t’i marrë në këtë iPhone, shtoje Novogent në ekranin kryesor.",
-    homeScreenPad: "Për t’i marrë në këtë iPad, shtoje Novogent në ekranin kryesor.",
+    unsupported: "Ky shfletues nuk merr dot njoftime nga Helpovi.",
+    homeScreenPhone: "Për t’i marrë në këtë iPhone, shtoje Helpovi në ekranin kryesor.",
+    homeScreenPad: "Për t’i marrë në këtë iPad, shtoje Helpovi në ekranin kryesor.",
     homeScreenSteps:
-      "Prek Share, pastaj Add to Home Screen. Hape Novogent nga ekrani kryesor dhe aktivizo njoftimet këtu.",
+      "Prek Share, pastaj Add to Home Screen. Hape Helpovi nga ekrani kryesor dhe aktivizo njoftimet këtu.",
     noPush:
       "Ky shfletues nuk u regjistrua dot për njoftime. Nëse je në një dritare private, provo në një të zakonshme.",
     unreachable:
-      "Njoftimet nuk u aktivizuan, sepse Novogent nuk u përgjigj. Kontrollo lidhjen, pastaj provo përsëri.",
+      "Njoftimet nuk u aktivizuan, sepse Helpovi nuk u përgjigj. Kontrollo lidhjen, pastaj provo përsëri.",
     loadError: "Cilësimet e njoftimeve nuk u ngarkuan.",
     test: "Dërgo një njoftim prove",
     testNote: "Në këtë pajisje, për të parë nëse vijnë.",
@@ -217,9 +217,9 @@ export const notifications: Translated = {
       title: "Thirrjet",
       toggle: "Botët mund të më thërrasin",
       off: "Këtu nuk të thërret asnjë Bot.",
-      on: "Zilja bie aty ku e ke hapur Novogent, por kurrë gjatë orarit “Mos shqetëso”.",
+      on: "Zilja bie aty ku e ke hapur Helpovi, por kurrë gjatë orarit “Mos shqetëso”.",
       onOwnQuiet:
-        "Zilja bie aty ku e ke hapur Novogent. Gjatë orarit “Mos shqetëso”, vetëm për diçka të rëndësishme.",
+        "Zilja bie aty ku e ke hapur Helpovi. Gjatë orarit “Mos shqetëso”, vetëm për diçka të rëndësishme.",
       asked: "Kur kërkoj të më thërrasin",
       askedNote: "Për shembull, “më thirr kur të mbarosh”.",
       notAskedBots: "Botët që nuk të thërrasin më kur e kërkon",

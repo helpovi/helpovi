@@ -31,7 +31,7 @@ import {
   type RecalledSection,
 } from "./recall.ts";
 
-// Novogent's memory as Bots and people use it (ADR-026): what a Bot may read and write, recall
+// Helpovi's memory as Bots and people use it (ADR-026): what a Bot may read and write, recall
 // before a turn, the turns Honcho learns from, and the memory Bot's review. The Honcho client is
 // the only way out; callers record writes and own the audit trail.
 

@@ -2,7 +2,7 @@ import type {
   HermesSettingView,
   SettingHeld,
   SettingValue,
-} from "@novogent/api/schemas/hermes-settings";
+} from "@helpovi/api/schemas/hermes-settings";
 
 type Shown =
   | { as: "switch" }
@@ -145,7 +145,7 @@ export function choicesOf(setting: KnownSetting, value: unknown): unknown[] {
   return listed.includes(now) ? listed : [...listed, now];
 }
 
-/** The word for a speed Novogent knows (`botSettings.fast.<name>`), or null for another. */
+/** The word for a speed Helpovi knows (`botSettings.fast.<name>`), or null for another. */
 export function fastName(value: unknown): (typeof FAST_NAMES)[(typeof FAST)[number]] | null {
   const listed = FAST.find((each) => each === value);
   return listed === undefined ? null : FAST_NAMES[listed];

@@ -1,4 +1,4 @@
-import { type HomeChoiceState, type ImportProgress, useBotFile } from "@novogent/core/queries";
+import { type HomeChoiceState, type ImportProgress, useBotFile } from "@helpovi/core/queries";
 import { useNavigate } from "@tanstack/react-router";
 import { useRef } from "react";
 import { toast } from "sonner";
@@ -21,7 +21,7 @@ function say(progress: ImportProgress): void {
 }
 
 /**
- * Bringing in a Bot file exported from Novogent or Hermes, once the owner read it; the Bot's chat
+ * Bringing in a Bot file exported from Helpovi or Hermes, once the owner read it; the Bot's chat
  * opens when it is here.
  */
 export function useImportBot(choice: HomeChoiceState) {

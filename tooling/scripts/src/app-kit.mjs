@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Copies Novogent's shared controls (packages/ui) and design tokens into the guide's app template,
- * so an app a Bot builds draws with the controls, type and colours of Novogent's own screens. The
+ * Copies Helpovi's shared controls (packages/ui) and design tokens into the guide's app template,
+ * so an app a Bot builds draws with the controls, type and colours of Helpovi's own screens. The
  * template is a project of its own, built outside the workspace, so it gets the files rather than
  * the packages, and the dependency versions the workspace uses with the lockfile npm makes of them.
  *
@@ -27,7 +27,7 @@ import { readWorkspace } from "./workspace.mjs";
 
 export const TEMPLATE = "hermes-plugin/skills/guide/assets/app";
 /** The folder of the template that this script owns whole. */
-export const KIT = `${TEMPLATE}/src/novogent`;
+export const KIT = `${TEMPLATE}/src/helpovi`;
 /** What `npm ci` installs an app from: the exact version and checksum of every package. */
 const LOCK = "package-lock.json";
 const REGISTRY = "https://registry.npmjs.org/";
@@ -62,24 +62,24 @@ const TEMPLATE_DEPENDENCIES = {
 };
 const VERSION_OWNERS = ["packages/ui/package.json", "apps/web/package.json"];
 
-/** Where an `@novogent/...` import of a copied file points inside the kit. */
+/** Where an `@helpovi/...` import of a copied file points inside the kit. */
 function kitPath(specifier) {
-  if (specifier === "@novogent/tokens") return "ui/lib/scale";
-  const match = /^@novogent\/ui\/(lib|hooks|components)\/([\w-]+)$/.exec(specifier);
+  if (specifier === "@helpovi/tokens") return "ui/lib/scale";
+  const match = /^@helpovi\/ui\/(lib|hooks|components)\/([\w-]+)$/.exec(specifier);
   if (!match) throw new Error(`the kit cannot carry the import "${specifier}"`);
   const [, folder, name] = match;
   return folder === "components" ? `ui/${name}` : `ui/${folder}/${name}`;
 }
 
 /**
- * A copied source file with its Novogent imports pointing into the kit. Any other import must be a
+ * A copied source file with its Helpovi imports pointing into the kit. Any other import must be a
  * package the template installs.
  */
 export function localImports(source, file) {
   const from = posix.dirname(file);
   return source.replace(/(from |import )"([^"]+)"/g, (whole, keyword, specifier) => {
     if (specifier.startsWith(".")) return whole;
-    if (specifier.startsWith("@novogent/")) {
+    if (specifier.startsWith("@helpovi/")) {
       const target = posix.relative(from, kitPath(specifier));
       return `${keyword}"${target.startsWith(".") ? target : `./${target}`}"`;
     }
@@ -101,7 +101,7 @@ const names = (root, folder, ending) =>
 /** A copied TypeScript file: its source line, then the source without the client directive. */
 function copied(root, source, file) {
   const text = read(root, source).replace(/^"use client";\n\n?/, "");
-  return `// Novogent's own, copied from ${source} by \`pnpm app-kit\`.\n${localImports(text, file)}`;
+  return `// Helpovi's own, copied from ${source} by \`pnpm app-kit\`.\n${localImports(text, file)}`;
 }
 
 /** The stylesheet that pulls the kit's styles together, from the web app's global styles. */
@@ -111,7 +111,7 @@ function kitSheet(root) {
     tailwindcss: "tailwindcss",
     "tw-animate-css": "tw-animate-css",
     "shadcn/tailwind.css": "./variants.css",
-    "@novogent/tokens/tokens.css": "./tokens.css",
+    "@helpovi/tokens/tokens.css": "./tokens.css",
   };
   const kept = lines.flatMap((line) => {
     if (line.startsWith("@source ")) return [];
@@ -121,7 +121,7 @@ function kitSheet(root) {
     if (!to) throw new Error(`globals.css imports "${imported[1]}", which the kit does not carry`);
     return [`@import "${to}";`];
   });
-  return `/* Novogent's base styles, copied from ${UI}/styles/globals.css by \`pnpm app-kit\`. */\n${kept.join("\n")}`;
+  return `/* Helpovi's base styles, copied from ${UI}/styles/globals.css by \`pnpm app-kit\`. */\n${kept.join("\n")}`;
 }
 
 /** Every file of the kit, by its path under `KIT`. */
@@ -138,7 +138,7 @@ export async function kitFiles(root) {
   const tokens = await import(pathToFileURL(join(root, "packages/tokens/src/index.ts")).href);
   files.set(
     "ui/lib/scale.ts",
-    "// Novogent's own type, shadow, corner and tracking steps, from packages/tokens by `pnpm app-kit`.\n" +
+    "// Helpovi's own type, shadow, corner and tracking steps, from packages/tokens by `pnpm app-kit`.\n" +
       `export const SCALE_STEPS = ${JSON.stringify(tokens.SCALE_STEPS, null, 2)} as const;\n`,
   );
 
@@ -146,7 +146,7 @@ export async function kitFiles(root) {
   if (/^@import /m.test(tokenSheet)) throw new Error("tokens.css imports a file the kit lacks");
   files.set(
     "tokens.css",
-    `/* Novogent's design tokens, copied from packages/tokens/src/tokens.css by \`pnpm app-kit\`. */\n${tokenSheet}`,
+    `/* Helpovi's design tokens, copied from packages/tokens/src/tokens.css by \`pnpm app-kit\`. */\n${tokenSheet}`,
   );
   const variants = createRequire(join(root, "packages/ui/package.json")).resolve(
     "shadcn/tailwind.css",
@@ -198,7 +198,7 @@ export function locks(lock, manifest) {
  * settings are not an app's. The versions `lock` holds stay where the manifest still allows them.
  */
 function resolveLock(manifest, lock) {
-  const folder = mkdtempSync(join(tmpdir(), "novogent-app-kit-"));
+  const folder = mkdtempSync(join(tmpdir(), "helpovi-app-kit-"));
   try {
     writeFileSync(join(folder, "package.json"), manifest);
     if (lock !== null) writeFileSync(join(folder, LOCK), lock);

@@ -7,7 +7,7 @@ export const readiness: Translated = {
     "Cosa è già pronto in questa installazione e cosa manca ancora. A completarla pensa un proprietario.",
   ask: "Fai finire la configurazione a {{main}}",
   draft:
-    "Finisci di configurare Novogent: controlla a che punto è l’installazione, configura quello che puoi e dimmi cosa posso fare solo io.",
+    "Finisci di configurare Helpovi: controlla a che punto è l’installazione, configura quello che puoi e dimmi cosa posso fare solo io.",
   failed: "Al momento non è possibile sapere a che punto è l’installazione.",
   allSet: "Tutto quello che serviva è configurato.",
   todo_one: "{{count}} da fare",
@@ -31,7 +31,7 @@ export const readiness: Translated = {
     start: "Avvia configurazione in chat",
     again: "Riavvia configurazione",
     startLine: "{{main}} inizia con un lavoro per te e propone il resto quando serve.",
-    draft: "Andiamo avanti con la configurazione di Novogent.",
+    draft: "Andiamo avanti con la configurazione di Helpovi.",
     failed: "Configurazione non modificata. Riprova.",
   },
   groups: {
@@ -87,9 +87,9 @@ export const readiness: Translated = {
     memoryOutside: "Disattivata. Questo server si collega a un servizio di memoria esterno.",
     memorySettingUp: "Configurazione in corso su questo server.",
     memorySetupFailed: "Configurazione su questo server non riuscita.",
-    remoteReady: "Novogent si raggiunge da ovunque.",
+    remoteReady: "Helpovi si raggiunge da ovunque.",
     remoteLan: "Solo in questa rete.",
-    remoteLocal: "Novogent si raggiunge solo da questo computer.",
+    remoteLocal: "Helpovi si raggiunge solo da questo computer.",
     remoteNotInstalled: "Si imposta dove è in esecuzione questo server.",
     backupsReady: "Attivo, con una copia fuori da questo computer.",
     backupsNoKey: "Disattivato finché non crei la chiave di recupero.",
@@ -114,8 +114,8 @@ export const readiness: Translated = {
     hermesUpdateElsewhere:
       "È uscita una versione più recente; l’aggiornamento spetta al sistema che esegue Hermes.",
     hermesUntested:
-      "Aggiornato per questo Novogent. È uscita una versione più recente, ma non è ancora stata provata.",
-    hermesAffects: "Con la versione installata alcune parti di Novogent non funzionano.",
+      "Aggiornato per questo Helpovi. È uscita una versione più recente, ma non è ancora stata provata.",
+    hermesAffects: "Con la versione installata alcune parti di Helpovi non funzionano.",
     messagingNone: "Nessuna collegata.",
     messagingConnected_one: "{{count}} app collegata.",
     messagingConnected_many: "{{count}} di app collegate.",

@@ -12,13 +12,13 @@ as a note (notes.py); a prompt that is up to date costs no words.
 from . import company, guide, notes, style
 
 # Each section of the system prompt that can change while a chat goes on, with its note's tag.
-STYLE_TAG = "novogent-style"
-CONDUCT_TAG = "novogent-conduct"
-POLICY_TAG = "novogent-policy"
-SKILLS_TAG = "novogent-skills"
+STYLE_TAG = "helpovi-style"
+CONDUCT_TAG = "helpovi-conduct"
+POLICY_TAG = "helpovi-policy"
+SKILLS_TAG = "helpovi-skills"
 
 HEAD = (
-    "Novogent changed this part of your instructions after this conversation began. It replaces the "
+    "Helpovi changed this part of your instructions after this conversation began. It replaces the "
     "part of your instructions and any earlier note with the same heading:"
 )
 ALWAYS = (
@@ -66,7 +66,7 @@ def _loaded(prompt: str) -> list[str]:
 def skills_note(prompt: str) -> str:
     """What to tell about the skills always in use; empty while the prompt holds exactly those.
 
-    Novogent's guide is left out: guide.py tells its text itself.
+    Helpovi's guide is left out: guide.py tells its text itself.
     """
     loaded = _loaded(prompt)
     always = always_used(loaded)

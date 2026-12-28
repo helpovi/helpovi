@@ -1,4 +1,4 @@
-import type { Invitation } from "@novogent/api/schemas/access";
+import type { Invitation } from "@helpovi/api/schemas/access";
 import {
   type InvitationInput,
   invitationLink,
@@ -6,16 +6,16 @@ import {
   useInvitations,
   useInvitationTime,
   useInvitationWords,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Card, ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Select } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Card, ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Copy, Share2, TriangleAlert } from "lucide-react-native";
 import { Share, View } from "react-native";
 

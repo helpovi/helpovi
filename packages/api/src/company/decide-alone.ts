@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { auditEntry, decision } from "@novogent/db/schema/company";
-import { decideAloneLeft } from "@novogent/db/schema/questions";
+import type { Database } from "@helpovi/db";
+import { auditEntry, decision } from "@helpovi/db/schema/company";
+import { decideAloneLeft } from "@helpovi/db/schema/questions";
 import { and, desc, eq, gt, gte, inArray, isNotNull, isNull, lt, or, sql } from "drizzle-orm";
 import { z } from "zod";
 

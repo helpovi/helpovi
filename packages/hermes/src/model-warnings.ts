@@ -13,7 +13,7 @@ export type ModelWarning =
   | { kind: "training" }
   | { kind: "other"; message: string };
 
-/** The reasons in Hermes's confirmation text; one Novogent does not know keeps Hermes's words. */
+/** The reasons in Hermes's confirmation text; one Helpovi does not know keeps Hermes's words. */
 export function modelWarnings(text: string): ModelWarning[] {
   // Split on a captured group: the text before the first heading, then heading and body in turn.
   const [before = "", ...sections] = text.split(/^!!! (.+) !!!$/m);

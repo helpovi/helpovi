@@ -1,6 +1,6 @@
-import type { AvailableComputer } from "@novogent/api/schemas/computer";
-import { useComputerStill } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { AvailableComputer } from "@helpovi/api/schemas/computer";
+import { useComputerStill } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { EyeOff, Maximize2, Monitor } from "lucide-react";
 
 /**

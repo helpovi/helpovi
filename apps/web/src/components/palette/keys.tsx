@@ -1,6 +1,6 @@
-import { appShortcut, keyCaps } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { appShortcut, keyCaps } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 

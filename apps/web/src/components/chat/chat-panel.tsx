@@ -1,11 +1,11 @@
-import { PANEL_WIDTH } from "@novogent/api/schemas/appearance";
-import type { AskFirstState, ChatInfo } from "@novogent/api/schemas/chat";
-import type { ChatPin } from "@novogent/api/schemas/pins";
-import type { OlderMessages, TimelineEntry } from "@novogent/core";
-import { useAccessStatus } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { PANEL_WIDTH } from "@helpovi/api/schemas/appearance";
+import type { AskFirstState, ChatInfo } from "@helpovi/api/schemas/chat";
+import type { ChatPin } from "@helpovi/api/schemas/pins";
+import type { OlderMessages, TimelineEntry } from "@helpovi/core";
+import { useAccessStatus } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useNavigate } from "@tanstack/react-router";
 import { Activity, AlarmClock, Folder, Info, Link2, MessageSquareText, Pin, X } from "lucide-react";
 import {

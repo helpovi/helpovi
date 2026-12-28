@@ -104,7 +104,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Funguo",
-    note: "Hapa ndipo zilipo funguo ambazo miunganisho na huduma zilimpa {{name}}, pamoja na zile unazoongeza kwa ajili ya amri zake. Novogent haionyeshi kamwe thamani ya ufunguo.",
+    note: "Hapa ndipo zilipo funguo ambazo miunganisho na huduma zilimpa {{name}}, pamoja na zile unazoongeza kwa ajili ya amri zake. Helpovi haionyeshi kamwe thamani ya ufunguo.",
     empty:
       "Bado hakuna funguo. {{name}} akiongeza muunganisho unaohitaji ufunguo, utauona hapa. Unaweza pia kuongeza ufunguo mwenyewe kwa ajili ya script au amri.",
     add: "Ongeza ufunguo",

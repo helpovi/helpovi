@@ -259,7 +259,7 @@ export const formatPattern = (index: ContextIndex, pattern: PatternRecord): stri
         .join(", ")}`,
     );
   }
-  if (pattern.reference) out.push(`novogent reference: ${pattern.reference}`);
+  if (pattern.reference) out.push(`helpovi reference: ${pattern.reference}`);
   if (pattern.notes) out.push(`notes: ${pattern.notes}`);
   if (pattern.companions.length) {
     out.push("companions (must change together):");

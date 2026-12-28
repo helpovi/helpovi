@@ -1,8 +1,8 @@
-import type { LinkedMemorySpace } from "@novogent/api/schemas/memory";
-import { useAddLinkedSpace, useRemoveLinkedSpace } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+import type { LinkedMemorySpace } from "@helpovi/api/schemas/memory";
+import { useAddLinkedSpace, useRemoveLinkedSpace } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 
 import { ListGroup, Row } from "@/components/settings/list";
 

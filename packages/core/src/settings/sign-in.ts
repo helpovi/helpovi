@@ -1,8 +1,8 @@
-import type { SignInState } from "@novogent/api/schemas/accounts";
+import type { SignInState } from "@helpovi/api/schemas/accounts";
 
-// Signing in to a model account: Novogent shows a code the person types on the provider's own page,
+// Signing in to a model account: Helpovi shows a code the person types on the provider's own page,
 // or opens the provider's sign-in page, and Hermes saves the login once the provider says yes.
-// Novogent never sees the person's password.
+// Helpovi never sees the person's password.
 
 export type SignInFlow =
   | { status: "idle" }

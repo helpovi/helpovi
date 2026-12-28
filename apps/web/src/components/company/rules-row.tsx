@@ -1,6 +1,6 @@
-import type { RuleView } from "@novogent/api/schemas/rules";
-import { useBotRules, useRuleLine } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { RuleView } from "@helpovi/api/schemas/rules";
+import { useBotRules, useRuleLine } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { NotebookPen } from "lucide-react";
 
 import { ButtonRow, LinkRow, Tile } from "@/components/settings/list";

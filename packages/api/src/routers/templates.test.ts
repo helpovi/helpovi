@@ -3,8 +3,8 @@ import { randomBytes } from "node:crypto";
 import { createServer, type Server } from "node:http";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createAuth, type Session } from "@novogent/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { createAuth, type Session } from "@helpovi/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import { call, ORPCError } from "@orpc/server";
 
 import type { Context } from "../context";
@@ -12,7 +12,7 @@ import { TEMPLATE_TOKEN } from "../templates/link";
 import { sharedTemplate, stopShare, storeShare } from "../templates/shares";
 import { appRouter } from "./index";
 
-// A template link read the way another Novogent reads it: the shared files come back as a preview
+// A template link read the way another Helpovi reads it: the shared files come back as a preview
 // with every part whole, a stopped link reads as gone, an address holding something else is no
 // template, and a caller without a session is refused before anything is fetched.
 
@@ -124,7 +124,7 @@ test("a shared link reads back whole, and stops reading once the share is stoppe
   const link = `${origin}/api/templates/${token}`;
 
   const preview = await call(appRouter.templates.read, { link }, signedIn);
-  assert.equal(preview.source, "novogent");
+  assert.equal(preview.source, "helpovi");
   assert.equal(preview.instructions, "You keep the books.");
   assert.deepEqual(preview.replaced, [{ kind: "email", count: 2 }]);
   assert.deepEqual(

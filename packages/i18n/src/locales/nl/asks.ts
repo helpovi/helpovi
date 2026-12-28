@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Slaat een modelserver op voor alle Bots",
       },
       backups: {
-        restore: "Vervangt alles in deze Novogent door een back-up en start opnieuw",
+        restore: "Vervangt alles in deze Helpovi door een back-up en start opnieuw",
         setS3: "Stelt de opslag in waar back-ups naartoe gaan",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Ontgrendelt een wachtwoordmanager",
       },
       remoteAccess: {
-        change: "Wijzigt hoe Novogent van buitenaf bereikbaar is",
+        change: "Wijzigt hoe Helpovi van buitenaf bereikbaar is",
       },
       routines: {
         saveHook: "Stelt de webhook van een routine en het geheim ervan in",
@@ -99,7 +99,7 @@ export const asks: Translated = {
     answeredLine: "{{name}} heeft wat hier nodig was.",
     forbidden: "Alleen een eigenaar kan dit invullen",
     forbiddenLine:
-      "Dit wijzigt een instelling voor heel Novogent. Vraag een eigenaar om deze chat te openen.",
+      "Dit wijzigt een instelling voor heel Helpovi. Vraag een eigenaar om deze chat te openen.",
     failed: "Dat is niet gelukt. Probeer het opnieuw.",
   },
   scan: {

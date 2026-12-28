@@ -1,11 +1,11 @@
-import type { ListedRun, Routine } from "@novogent/api/schemas/routines";
-import { runsOf, useRoutineRuns, useRoutineWords, useRunTally } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import type { ListedRun, Routine } from "@helpovi/api/schemas/routines";
+import { runsOf, useRoutineRuns, useRoutineWords, useRunTally } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useState, type ReactNode } from "react";
 
 import { EmptyState, ListSkeleton, LoadError } from "@/components/states";
-import { useBotOf } from "@novogent/core/queries";
+import { useBotOf } from "@helpovi/core/queries";
 
 import { LOOK, RunDays } from "./run-days";
 import { RunSheet } from "./run-sheet";

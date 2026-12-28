@@ -1,4 +1,4 @@
-import type { mailAddress } from "@novogent/hermes";
+import type { mailAddress } from "@helpovi/hermes";
 
 import { mailMark } from "../company/decision-mark";
 import { quoted } from "../company/turn";

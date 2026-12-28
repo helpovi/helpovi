@@ -24,4 +24,4 @@ declare class CalendarFormModule extends NativeModule {
 }
 
 /** The form of the phone's own calendar. Null in an app built before this module. */
-export const CalendarForm = requireOptionalNativeModule<CalendarFormModule>("NovogentCalendarForm");
+export const CalendarForm = requireOptionalNativeModule<CalendarFormModule>("HelpoviCalendarForm");

@@ -1,6 +1,6 @@
-import { useTextScale } from "@novogent/ui-native/large-text";
-import { Text } from "@novogent/ui-native/components/text";
-import { loadMath } from "@novogent/ui-native/frame-code";
+import { useTextScale } from "@helpovi/ui-native/large-text";
+import { Text } from "@helpovi/ui-native/components/text";
+import { loadMath } from "@helpovi/ui-native/frame-code";
 import { memo, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 import { useCSSVariable } from "uniwind";

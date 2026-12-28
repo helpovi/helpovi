@@ -251,7 +251,7 @@ export const messaging: Translated = {
     note: "{{name}} tam odpovedá s rovnakou pamäťou.",
     tokenOpen: "Už máte bota od BotFathera?",
     tokenLabel: "Token bota",
-    tokenHint: "Token dostanete od BotFathera, keď vytvoríte bota. Novogent ho už znova nezobrazí.",
+    tokenHint: "Token dostanete od BotFathera, keď vytvoríte bota. Helpovi ho už znova nezobrazí.",
     tokenInvalid: "Toto nevyzerá ako token bota. Skopírujte ho od BotFathera znova.",
     tokenRefused: "Hermes tento token neprijal. Skopírujte ho od BotFathera znova.",
     tokenSave: "Pripojiť tohto bota",
@@ -276,7 +276,7 @@ export const messaging: Translated = {
     stepLinked: "Klepnite na „Prepojené zariadenia“ a potom na „Prepojiť zariadenie“.",
     stepScan: "Namierte fotoaparát na tento kód.",
     ownPhone:
-      "Máte WhatsApp v tomto telefóne? Otvorte Novogent na počítači a naskenujte kód odtiaľ.",
+      "Máte WhatsApp v tomto telefóne? Otvorte Helpovi na počítači a naskenujte kód odtiaľ.",
     waiting: "Čaká sa na WhatsApp",
     saving: "{{name}} sa prepája",
     savingAs: "Kontroluje sa pripojenie k účtu {{account}}…",

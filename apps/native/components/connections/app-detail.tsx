@@ -1,16 +1,16 @@
-import type { HostedAccount, HostedApp } from "@novogent/api/schemas/hosted-apps";
-import { START_APPS } from "@novogent/api/schemas/routine-starts";
+import type { HostedAccount, HostedApp } from "@helpovi/api/schemas/hosted-apps";
+import { START_APPS } from "@helpovi/api/schemas/routine-starts";
 import {
   useHostedApp,
   useHostedTools,
   useLearningOffer,
   useOwnMailboxes,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Card, ListGroup, Row } from "@novogent/ui-native/components/list";
-import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Card, ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Info, Lock, TriangleAlert, Wrench } from "lucide-react-native";
 import { type ReactNode, useState } from "react";
 import { View } from "react-native";
@@ -38,7 +38,7 @@ export function AppDetail({
   accounts: HostedAccount[];
   /** Whether the person connects services; without it they connect their own mailbox alone. */
   canChange: boolean;
-  /** Whether Novogent also connects this service straight to its maker, for one Bot. */
+  /** Whether Helpovi also connects this service straight to its maker, for one Bot. */
   direct: boolean;
 }) {
   const { t } = useTranslation();

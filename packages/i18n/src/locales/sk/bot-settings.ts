@@ -46,7 +46,7 @@ export const botSettings: Translated = {
       "Začne platiť po reštarte komunikačných aplikácií. Zobraziť to vedia iba niektoré.",
     interim: "Písať, čo práve robí",
     interimNote:
-      "Krátke správy počas práce Bota, ešte pred konečnou odpoveďou. Platí to aj v Novogente.",
+      "Krátke správy počas práce Bota, ešte pred konečnou odpoveďou. Platí to aj v Helpovi.",
     footer: "Pridávať pod odpovede podrobnosti",
     footerNote: "Riadok s názvom modelu a s tým, nakoľko má zaplnenú pamäť.",
   },
@@ -104,7 +104,7 @@ export const botSettings: Translated = {
     save: "Uložiť",
     openPage: "Otvoriť tú stránku",
     held: {
-      action: "Toto nastavenie má v Novogente vlastné miesto a mení sa tam.",
+      action: "Toto nastavenie má v Helpovi vlastné miesto a mení sa tam.",
       secret:
         "Je tu heslo alebo kľúč, preto sa hodnota nikdy nezobrazí. Heslá sa pridávajú na stránke „Heslá“ tohto Bota.",
       shape: "Toto nastavenie sa skladá z viacerých hodnôt, preto sa tu nedá zmeniť.",
@@ -116,11 +116,11 @@ export const botSettings: Translated = {
         "Príkaz z tohto zoznamu sa spustí bez pýtania. Pridáte ho, keď odpoviete na žiadosť Bota.",
       container: "Príkazy Bota by sa tým dostali von z uzavretého priestoru, v ktorom bežia.",
       suggestions:
-        "Novogent navrhované správy nezobrazuje, takže by každá iba zbytočne stála peniaze.",
-      apiHost: "Túto časť Hermesu používa sám Novogent.",
+        "Helpovi navrhované správy nezobrazuje, takže by každá iba zbytočne stála peniaze.",
+      apiHost: "Túto časť Hermesu používa sám Helpovi.",
       remoteAccess:
         "Otvorila by sa tým ďalšia cesta do počítača. Kto sa dostane dnu, určuje vzdialený prístup v nastaveniach.",
-      skillWords: "Novogent tu necháva dosť miesta, aby Bot vedel, kedy ktorú zručnosť použiť.",
+      skillWords: "Helpovi tu necháva dosť miesta, aby Bot vedel, kedy ktorú zručnosť použiť.",
     },
   },
 };

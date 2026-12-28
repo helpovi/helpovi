@@ -1,5 +1,5 @@
-import type { BudgetMonth, BudgetState } from "@novogent/api/schemas/budget";
-import { COMPANY_SCOPE, type BudgetStanding } from "@novogent/core";
+import type { BudgetMonth, BudgetState } from "@helpovi/api/schemas/budget";
+import { COMPANY_SCOPE, type BudgetStanding } from "@helpovi/core";
 import {
   useBudgetLines,
   useBudgetNotes,
@@ -11,13 +11,13 @@ import {
   type BotBudgetLine as BotLine,
   type GoneBudgetLine,
   type TeamBudgetLine as TeamLine,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, iconButtonVariants } from "@novogent/ui/components/button";
-import { FilterPills } from "@novogent/ui/components/filter-pills";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, iconButtonVariants } from "@helpovi/ui/components/button";
+import { FilterPills } from "@helpovi/ui/components/filter-pills";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BarChart3, Bot, Building2 } from "lucide-react";

@@ -1,5 +1,5 @@
-import { SHORTCUT_GROUPS, SHORTCUT_KEYS, keyHint } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import { SHORTCUT_GROUPS, SHORTCUT_KEYS, keyHint } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { Fragment } from "react";
 
 import { Sheet } from "@/components/bot-page/sheet";

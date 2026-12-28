@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "ግንኙነቶች",
   intro: "{{name}} ለእርስዎ ሊጠቀምባቸው የሚችሉ ግንኙነቶች። ወደ እያንዳንዱ የሚገቡት አንዴ ብቻ ነው።",
   insecure:
-    "ወደ አብዛኞቹ አገልግሎቶች መግባት የሚቻለው በhttps ወይም በዚህ ኮምፒውተር ላይ ብቻ ነው። ለማገናኘት Novogentን በhttps ይክፈቱ።",
+    "ወደ አብዛኞቹ አገልግሎቶች መግባት የሚቻለው በhttps ወይም በዚህ ኮምፒውተር ላይ ብቻ ነው። ለማገናኘት Helpoviን በhttps ይክፈቱ።",
   search: "ግንኙነቶችን ፈልግ",
   noMatch: "ከ«{{query}}» ጋር የሚዛመድ ግንኙነት የለም።",
   onBot: "የ{{name}} ግንኙነቶች",
@@ -37,7 +37,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "{{service}}ን በመክፈት ላይ…",
-    signInNote: "የሚገቡት በ{{service}} በራሱ ገጽ ላይ ነው። Novogent የይለፍ ቃልዎን ፈጽሞ አያይም።",
+    signInNote: "የሚገቡት በ{{service}} በራሱ ገጽ ላይ ነው። Helpovi የይለፍ ቃልዎን ፈጽሞ አያይም።",
     openNote: "{{service}} እንደታከለ ወዲያው ይሠራል፤ መግባት አያስፈልግም።",
     signingIn: "በ{{service}} ገጽ ላይ ይግቡና ወደዚህ ይመለሱ።",
     openAgain: "የመግቢያ ገጹን እንደገና ክፈት",
@@ -69,7 +69,7 @@ export const connections: Translated = {
     partner:
       "{{app}} የሚገናኘው Hermesን በሠራው በNous Research በኩል ነው። ቦት እዚያ የሚያነበው ወይም የሚቀይረው በእነሱ ሰርቨሮች በኩል ያልፋል። ማገናኘት ነፃ ነው።",
     asked:
-      "መለያ እንደተገናኘ እስካለ ድረስ Novogent መግቢያው አሁንም የሚሠራ መሆኑን Nous Researchን በሰዓት አንድ ጊዜ ገደማ እና መለያውን ከሚጠቀም ሩቲን ጥቂት ቀደም ብሎ ይጠይቃል። ኢሜይልዎን፣ የቀን መቁጠሪያዎን ወይም መልዕክቶችዎን አያነብም።",
+      "መለያ እንደተገናኘ እስካለ ድረስ Helpovi መግቢያው አሁንም የሚሠራ መሆኑን Nous Researchን በሰዓት አንድ ጊዜ ገደማ እና መለያውን ከሚጠቀም ሩቲን ጥቂት ቀደም ብሎ ይጠይቃል። ኢሜይልዎን፣ የቀን መቁጠሪያዎን ወይም መልዕክቶችዎን አያነብም።",
     signInWith: "በ{{service}} ግባ",
     asking: "የመግቢያ ገጹን በመጠየቅ ላይ…",
     waiting: "በተከፈተው ገጽ ላይ መግባትዎን ይጨርሱና ወደዚህ ይመለሱ። ይህ ገጽ በራሱ ይታደሳል።",
@@ -161,8 +161,8 @@ export const connections: Translated = {
   },
   failure: {
     notAllowed: "ይህ አገልግሎት Hermes እንዲገባበት ገና አይፈቅድም።",
-    insecure: "ወደዚህ አገልግሎት መግባት የሚቻለው ደህንነቱ በተጠበቀ አድራሻ ብቻ ነው። ለማገናኘት Novogentን በhttps ይክፈቱ።",
-    returnRefused: "ይህ አገልግሎት የNovogentን አድራሻ አልተቀበለም።",
+    insecure: "ወደዚህ አገልግሎት መግባት የሚቻለው ደህንነቱ በተጠበቀ አድራሻ ብቻ ነው። ለማገናኘት Helpoviን በhttps ይክፈቱ።",
+    returnRefused: "ይህ አገልግሎት የHelpoviን አድራሻ አልተቀበለም።",
     expired: "ለመግባት የተሰጠው ጊዜ አልፏል። እንደገና ይሞክሩ።",
     rejected: "መግባቱ በአገልግሎቱ ገጽ ላይ ተሰርዟል።",
     failed: "ማገናኘት አልተቻለም። ከአፍታ በኋላ እንደገና ይሞክሩ።",
@@ -196,14 +196,14 @@ export const connections: Translated = {
   return: {
     title: "በመግባት ላይ",
     finishing: "መግባቱን በማጠናቀቅ ላይ…",
-    received: "ወደ {{service}} ገብተዋል። ይህን ትር ዘግተው ወደ Novogent መመለስ ይችላሉ።",
-    expired: "ይህ መግቢያ ጊዜው አልፎበታል። ወደ Novogent ይመለሱና {{service}}ን እንደገና ያገናኙ።",
+    received: "ወደ {{service}} ገብተዋል። ይህን ትር ዘግተው ወደ Helpovi መመለስ ይችላሉ።",
+    expired: "ይህ መግቢያ ጊዜው አልፎበታል። ወደ Helpovi ይመለሱና {{service}}ን እንደገና ያገናኙ።",
     used: "ይህ መግቢያ ቀድሞውኑ ተጠናቋል። ይህን ትር መዝጋት ይችላሉ።",
     refused: "ይህን መግቢያ የጀመረው ሌላ ሰው ነው። {{service}}ን ከራስዎ መለያ ያገናኙ።",
-    signedOut: "በዚህ አሳሽ ወደ Novogent ይግቡ፤ ከዚያ {{service}}ን እንደገና ያገናኙ።",
-    failed: "መግባቱን ማጠናቀቅ አልተቻለም። ወደ Novogent ይመለሱና እንደገና ይሞክሩ።",
+    signedOut: "በዚህ አሳሽ ወደ Helpovi ይግቡ፤ ከዚያ {{service}}ን እንደገና ያገናኙ።",
+    failed: "መግባቱን ማጠናቀቅ አልተቻለም። ወደ Helpovi ይመለሱና እንደገና ይሞክሩ።",
     denied: "መግባቱ በ{{service}} ገጽ ላይ ተሰርዟል።",
-    goBack: "ወደ Novogent ተመለስ",
+    goBack: "ወደ Helpovi ተመለስ",
   },
   card: {
     title_one: "{{name}} {{count}} ግንኙነት ማከል ይፈልጋል",

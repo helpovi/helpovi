@@ -492,7 +492,7 @@ export const chat: Translated = {
   picture: "Obraz od Bota {{name}}",
   pictureFailed: "Nie można pokazać tego obrazu",
   pictureElsewhere:
-    "Plik {{name}} jest na komputerze, na którym działa Novogent, więc nie można go tu pokazać. Zobaczysz go w aplikacji Novogent na tamtym komputerze.",
+    "Plik {{name}} jest na komputerze, na którym działa Helpovi, więc nie można go tu pokazać. Zobaczysz go w aplikacji Helpovi na tamtym komputerze.",
   pictureGone: "Pliku {{name}} nie ma już na tym komputerze.",
   replyFile: {
     download: "Pobierz",
@@ -990,7 +990,7 @@ export const chat: Translated = {
       paused: "Obszar roboczy był wstrzymany.",
       budget: "Bot miał wykorzystany budżet.",
       unreachable: "Nie udało się połączyć z Botem.",
-      missed: "Novogent nie działał o tej porze i przez dobę później.",
+      missed: "Helpovi nie działał o tej porze i przez dobę później.",
       refused: "Czat nie przyjął wiadomości.",
       unknown:
         "Połączenie zerwało się w trakcie wysyłania. Sprawdź w czacie, zanim wyślesz ponownie.",

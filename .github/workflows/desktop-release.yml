@@ -2,7 +2,7 @@ name: Desktop release
 
 # Builds the desktop installers for Windows x64, Linux x64, macOS arm64 and macOS Intel x64 in
 # independent jobs on GitHub's runners and publishes them as one release on the same repository
-# (novogent/novogent). Start it from the Actions tab on main with workflow_dispatch; publishing
+# (helpovi/helpovi). Start it from the Actions tab on main with workflow_dispatch; publishing
 # happens only there. One failing or cancelled build does not cancel the others. The publish job
 # uses the workflow's GITHUB_TOKEN with contents: write. Signing secrets are optional:
 # MAC_CSC_LINK, MAC_CSC_KEY_PASSWORD, APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD and APPLE_TEAM_ID for
@@ -10,7 +10,7 @@ name: Desktop release
 # macOS app is signed ad hoc (apps/desktop/scripts/builder.ts). Each action is named by its commit,
 # because a tag can move to other code while these jobs hold signing secrets and a writing token.
 #
-# The `novogent` package that installed servers update to is not built here. `pnpm release:package`
+# The `helpovi` package that installed servers update to is not built here. `pnpm release:package`
 # builds and signs it on the maintainer's machine, and a draft release of the version holds both
 # files before this starts. The release key never reaches GitHub, so nobody with this repository or
 # its secrets alone can make a server run code. A release without a valid signature stops. The key
@@ -52,7 +52,7 @@ jobs:
         run: |
           version="$(jq -r .version apps/desktop/package.json)"
           gh release download "v$version" --repo "$GITHUB_REPOSITORY" --dir signed \
-            --pattern "novogent-$version.tgz" --pattern novogent-release.json
+            --pattern "helpovi-$version.tgz" --pattern helpovi-release.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: signed-package
@@ -140,13 +140,13 @@ jobs:
           name: signed-package
           path: ${{ runner.temp }}/signed
       # Every installer carries the build that was signed. A dry run without one builds its own.
-      - name: Take the Novogent package and build the desktop shell
+      - name: Take the Helpovi package and build the desktop shell
         env:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           if ! pnpm release:verify "$RUNNER_TEMP/signed" --commit "$GITHUB_SHA" --unpack; then
             [ "$DRY_RUN" = "true" ] || exit 1
-            pnpm -w novogent:pack
+            pnpm -w helpovi:pack
           fi
           pnpm --filter desktop run build
           pnpm --filter desktop run icon

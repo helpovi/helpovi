@@ -1,16 +1,16 @@
-import { GROUNDS, oklchHex } from "@novogent/tokens";
+import { GROUNDS, oklchHex } from "@helpovi/tokens";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import { varlockVitePlugin } from "@varlock/vite-integration";
-import { LIVE_SOCKET_PATH } from "@novogent/api/schemas/live-socket";
-import { PREFERENCE_KEYS } from "@novogent/core/preferences";
+import { LIVE_SOCKET_PATH } from "@helpovi/api/schemas/live-socket";
+import { PREFERENCE_KEYS } from "@helpovi/core/preferences";
 import {
   fallbackLanguage,
   languages,
   readsInstead,
   sourceLanguages,
-} from "@novogent/i18n/languages";
-import { app as fallbackApp } from "@novogent/i18n/fallback-app";
+} from "@helpovi/i18n/languages";
+import { app as fallbackApp } from "@helpovi/i18n/fallback-app";
 import react from "@vitejs/plugin-react";
 import { readFileSync, realpathSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -40,7 +40,7 @@ const translatedChunk = (url: string) => {
  */
 function catalogPreload(): Plugin {
   return {
-    name: "novogent:catalog-preload",
+    name: "helpovi:catalog-preload",
     apply: "build",
     transformIndexHtml: {
       order: "post",
@@ -78,7 +78,7 @@ function catalogPreload(): Plugin {
  */
 function noCacheInDevelopment(): Plugin {
   return {
-    name: "novogent:no-cache-in-development",
+    name: "helpovi:no-cache-in-development",
     configureServer(server) {
       server.middlewares.use((_request, response, next) => {
         response.setHeader("cache-control", "no-cache");
@@ -110,7 +110,7 @@ const OWN_NAVIGATIONS = [...SERVER_PATHS, "/screen/", "/voice/"].map(
  */
 function serverProxy(): Plugin {
   return {
-    name: "novogent:server-proxy",
+    name: "helpovi:server-proxy",
     apply: "serve",
     config: () => {
       const target = ENV.VITE_SERVER_URL;
@@ -145,7 +145,7 @@ function emojibaseData(): Plugin {
   const files = ["en/data.json", "en/messages.json"];
   const read = (file: string) => readFileSync(join(dirname(manifest), file));
   return {
-    name: "novogent:emojibase-data",
+    name: "helpovi:emojibase-data",
     config: () => ({ define: { __EMOJIBASE_URL__: JSON.stringify(`/${folder}`) } }),
     configureServer(server) {
       server.middlewares.use(`/${folder}`, (request, response, next) => {
@@ -173,7 +173,7 @@ const RENDERER = /src[\\/]lib[\\/](?:diagram|math)\.ts$/;
 function replyRenderers(): { plugin: Plugin; lazy: Set<string> } {
   const lazy = new Set<string>();
   const plugin: Plugin = {
-    name: "novogent:reply-renderers",
+    name: "helpovi:reply-renderers",
     apply: "build",
     generateBundle(_options, bundle) {
       const chunks = new Map<string, { imports: string[]; dynamicImports: string[] }>();
@@ -236,7 +236,7 @@ const rendererFolders = rendererPackages(["mermaid", "katex"]);
 const inRenderer = (id: string) => rendererFolders.some((folder) => id.startsWith(folder));
 
 export default defineConfig({
-  // Novogent's development ports are 5731 to 5740; the web app takes 5732.
+  // Helpovi's development ports are 5731 to 5740; the web app takes 5732.
   server: {
     port: 5732,
     // Every interface, as the server listens in development: a reverse proxy on the same machine,

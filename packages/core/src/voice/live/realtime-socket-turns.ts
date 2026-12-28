@@ -1,4 +1,4 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
 // Recent responses remembered as reading out Hermes' text.
 const RELAYED_KEPT = 16;
 // A response we asked for that the server never acknowledges (dropped) must not hold the slot.

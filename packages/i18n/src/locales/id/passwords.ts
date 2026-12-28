@@ -104,7 +104,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Kunci",
-    note: "Kunci yang diberikan koneksi dan layanan kepada {{name}} disimpan di sini, bersama kunci yang Anda tambahkan untuk perintahnya. Novogent tidak pernah menampilkan isi kunci.",
+    note: "Kunci yang diberikan koneksi dan layanan kepada {{name}} disimpan di sini, bersama kunci yang Anda tambahkan untuk perintahnya. Helpovi tidak pernah menampilkan isi kunci.",
     empty:
       "Belum ada kunci. Saat {{name}} menambahkan koneksi yang memerlukan kunci, kuncinya muncul di sini. Anda juga bisa menambahkan kunci sendiri untuk script atau perintah.",
     add: "Tambah kunci",

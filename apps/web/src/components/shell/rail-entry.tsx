@@ -1,9 +1,9 @@
-import { useTranslation } from "@novogent/i18n";
+import { useTranslation } from "@helpovi/i18n";
 import { PanelTop } from "lucide-react";
 
 import { AppIcon } from "@/components/apps/app-icon";
 
-import type { RailEntry } from "@novogent/core";
+import type { RailEntry } from "@helpovi/core";
 
 import { PAGE_ICONS } from "./page-icons";
 

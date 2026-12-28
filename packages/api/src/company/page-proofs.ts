@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import type { Database } from "@novogent/db";
+import type { Database } from "@helpovi/db";
 
 import type { PageFindings, PageProof } from "../schemas/pages";
 

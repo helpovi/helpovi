@@ -1,7 +1,7 @@
 import { serve } from "@hono/node-server";
-import { PluginRelay } from "@novogent/api/company/callbacks";
-import { PEER_CONCURRENCY } from "@novogent/api/company/peer";
-import { folder, novogentPlugin, provision, type HermesHub } from "@novogent/hermes";
+import { PluginRelay } from "@helpovi/api/company/callbacks";
+import { PEER_CONCURRENCY } from "@helpovi/api/company/peer";
+import { folder, helpoviPlugin, provision, type HermesHub } from "@helpovi/hermes";
 import { getConnInfo } from "@hono/node-server/conninfo";
 import {
   ACTION_ROUTE,
@@ -13,7 +13,7 @@ import {
   MEMORY_ROUTE,
   REPLY_ROUTE,
   TOOL_ROUTE,
-} from "@novogent/api/company/channel";
+} from "@helpovi/api/company/channel";
 import { type Context, Hono } from "hono";
 
 type Handler = typeof handlePluginCall;
@@ -32,8 +32,8 @@ export async function verifyCompanion(hub: HermesHub, identity: string, signal: 
   const discovery = await hub.discover();
   if (discovery.identity !== identity) throw new Error("Hermes identity changed");
   const [health, capabilities] = await Promise.all([
-    novogentPlugin.readHealth(hub.api),
-    novogentPlugin.readCapabilities(hub.api),
+    helpoviPlugin.readHealth(hub.api),
+    helpoviPlugin.readCapabilities(hub.api),
     folder.list(hub.api, ""),
   ]);
   if (
@@ -47,13 +47,13 @@ export async function verifyCompanion(hub: HermesHub, identity: string, signal: 
     signal.throwIfAborted();
     const enabled = await Promise.all(
       discovery.profiles.slice(i, i + 4).map(async ({ profile, proof }) => {
-        if (await novogentPlugin.isEnabled(hub, profile.name)) return true;
+        if (await helpoviPlugin.isEnabled(hub, profile.name)) return true;
         signal.throwIfAborted();
         const restored = await provision.finishPlugin(hub, profile.name, proof, async () => {
           signal.throwIfAborted();
-          await novogentPlugin.enable(hub, profile.name);
+          await helpoviPlugin.enable(hub, profile.name);
         });
-        return restored && novogentPlugin.isEnabled(hub, profile.name);
+        return restored && helpoviPlugin.isEnabled(hub, profile.name);
       }),
     );
     if (!enabled.every(Boolean)) throw new Error("A Bot lacks the companion plugin");

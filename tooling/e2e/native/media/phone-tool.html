@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <title>Phone tool</title>
-    <script type="application/json" id="novogent-app">
+    <script type="application/json" id="helpovi-app">
       { "name": "phone-tool", "title": "Phone tool", "collections": { "lines": {}, "photos": {} } }
     </script>
     <style>
@@ -34,7 +34,7 @@
     <p id="taken"></p>
     <script>
       const at = (id) => document.getElementById(id);
-      const lines = novogent.records("lines");
+      const lines = helpovi.records("lines");
       lines.watch((page) => {
         at("lines").textContent = "Lines " + page.records.length;
       });
@@ -52,14 +52,14 @@
           storage: () => window.parent.localStorage.length,
           parent: () => window.parent.document.body,
           token: async () => (await fetch("/api/auth/get-session", { credentials: "include" })).ok,
-          action: () => novogent.call("people.list", {}),
+          action: () => helpovi.call("people.list", {}),
         };
         const kept = [];
         for (const [name, work] of Object.entries(tries)) if (await refused(work)) kept.push(name);
         at("kept").textContent = "Kept inside: " + kept.join(", ");
       };
       at("photo").onclick = async () => {
-        const file = await novogent.capture("photo");
+        const file = await helpovi.capture("photo");
         at("taken").textContent = "Photo: " + (file ? file.type : "nothing");
       };
     </script>

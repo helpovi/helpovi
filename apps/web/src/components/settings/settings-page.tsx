@@ -1,4 +1,4 @@
-import { cn } from "@novogent/ui/lib/utils";
+import { cn } from "@helpovi/ui/lib/utils";
 import type { LinkProps } from "@tanstack/react-router";
 import { createContext, useContext, useId, type ReactNode } from "react";
 

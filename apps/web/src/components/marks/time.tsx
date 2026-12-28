@@ -1,5 +1,5 @@
-import { usePlaceText } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { usePlaceText } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { useEffect, useMemo, type RefObject } from "react";
 
 import { CommentButton, MarkPin, type FileMarks } from "./marking";

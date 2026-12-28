@@ -14,7 +14,7 @@ const OWN_MEMORY =
 
 /**
  * What each area of the API holds and what each action does, in English, for the Bot that finds one
- * with `find_novogent_action`. The search reads these words, so a line says what a person would ask
+ * with `find_helpovi_action`. The search reads these words, so a line says what a person would ask
  * for, not how the action works.
  */
 export const ACTION_LINES: {
@@ -198,8 +198,8 @@ export const ACTION_LINES: {
     },
   },
   capabilities: {
-    about: "Which Novogent modules the company's Hermes plugin provides.",
-    actions: { read: "Read which Novogent modules the Hermes plugin provides." },
+    about: "Which Helpovi modules the company's Hermes plugin provides.",
+    actions: { read: "Read which Helpovi modules the Hermes plugin provides." },
   },
   checkpoints: {
     about:
@@ -216,7 +216,7 @@ export const ACTION_LINES: {
       "Connections (MCP servers) a Bot uses, such as Gmail or Notion: add, sign in, turn on or off, remove.",
     actions: {
       overview:
-        "List the connections a Bot has and the ones Novogent can connect, such as Notion or Linear. Gmail, Google Calendar and Slack are in connections.apps.",
+        "List the connections a Bot has and the ones Helpovi can connect, such as Notion or Linear. Gmail, Google Calendar and Slack are in connections.apps.",
       summary: "Read how many of a Bot's connections are on and which still need a sign-in.",
       health: "Check that a Bot's connection works and list its tools.",
       connect:
@@ -254,7 +254,7 @@ export const ACTION_LINES: {
     actions: {
       list: "List the invitations.",
       create:
-        "Invite a person to Novogent: make an invitation link for a new account. A person does it on their own device, never a Bot.",
+        "Invite a person to Helpovi: make an invitation link for a new account. A person does it on their own device, never a Bot.",
       revoke: "Revoke an invitation that was not used yet.",
       check: "Read whether an invitation link still works.",
     },
@@ -484,7 +484,7 @@ export const ACTION_LINES: {
       hermesReach: "Read whether the server reaches its Hermes.",
       repairHermes: "Repair the server's connection to Hermes.",
       hermesUpdate:
-        "Read whether a newer Hermes version exists, whether this Novogent was tested with it and whether an update runs.",
+        "Read whether a newer Hermes version exists, whether this Helpovi was tested with it and whether an update runs.",
       hermesCheck:
         "Read whether a message and a routine worked when they were tried after the last update of Hermes.",
       updateHermes: "Update Hermes to its newest version.",
@@ -499,9 +499,9 @@ export const ACTION_LINES: {
       leaveCodex: "Have Hermes answer for a Bot that runs in Codex.",
       securityAudit: "Read the last security audit of Hermes's packages.",
       runSecurityAudit: "Run a security audit of Hermes's packages.",
-      about: "Read which version of Novogent and Hermes runs.",
+      about: "Read which version of Helpovi and Hermes runs.",
       whatsNew: "Read which release notes the person has not read.",
-      appearance: "Read how Novogent looks for the person: theme, text size, language, time zone.",
+      appearance: "Read how Helpovi looks for the person: theme, text size, language, time zone.",
       clock:
         "Read the company's time zone, which weeks and new routines use, and the server's, which budget months and backups use.",
       menu: "Read the person's sidebar menu layout, revision and page IDs. Apps and views use app:<name> and view:<name> from apps.list and views.list.",
@@ -509,7 +509,7 @@ export const ACTION_LINES: {
         "Edit the sidebar menu only when asked. Read settings.menu first. Send its revision and ordered groups (first title null, then named groups). Omitted pages move to More. Pin app:<name> or view:<name>. A null layout restores defaults.",
       undoMenu: "Undo the person's last sidebar menu change with the revision from settings.menu.",
       setAppearance:
-        "Change how Novogent looks for the person: dark mode or light theme, text size, language, time zone (`timeZone`, null for their device's), list.",
+        "Change how Helpovi looks for the person: dark mode or light theme, text size, language, time zone (`timeZone`, null for their device's), list.",
       setPicture: "Change the person's own profile picture.",
       markWhatsNew: "Mark the release notes as read.",
       diagnostics: "Write a text file about this installation for support.",
@@ -517,14 +517,14 @@ export const ACTION_LINES: {
   },
   updates: {
     about:
-      "Updates of Novogent itself: what waits and when it installs, put a security update off, install the waiting one.",
+      "Updates of Helpovi itself: what waits and when it installs, put a security update off, install the waiting one.",
     actions: {
       state:
-        "Read which version of Novogent runs, whether a newer one waits, when it installs and how the last update ended.",
-      check: "Ask for a newer version of Novogent now.",
+        "Read which version of Helpovi runs, whether a newer one waits, when it installs and how the last update ended.",
+      check: "Ask for a newer version of Helpovi now.",
       postpone:
         "Put the waiting security update off by a day. An urgent one waits a day at most, any other a week.",
-      install: "Install the waiting version of Novogent now. The server restarts.",
+      install: "Install the waiting version of Helpovi now. The server restarts.",
       setAutomatic: "Set whether security updates install themselves.",
     },
   },
@@ -1013,10 +1013,10 @@ export const ACTION_LINES: {
         "Call the person: ring their phone or computer inside the app to talk by voice, because they asked you to call or because something important cannot wait.",
       settleCall: "Answer or decline a call that rings.",
       serverAlarm:
-        "Read whether the owner's iPhone is told when the Novogent server is off, and what that still lacks.",
+        "Read whether the owner's iPhone is told when the Helpovi server is off, and what that still lacks.",
       setServerAlarm:
-        "Stop telling the owner's iPhone when the Novogent server is off; only the owner turns it on.",
-      outage: "Read from when to when the Novogent server was last off.",
+        "Stop telling the owner's iPhone when the Helpovi server is off; only the owner turns it on.",
+      outage: "Read from when to when the Helpovi server was last off.",
       closeOutage: "Mark the last time the server was off as read.",
     },
   },
@@ -1258,9 +1258,9 @@ export const ACTION_LINES: {
   remoteAccess: {
     about: "How people reach this installation from outside (tunnel or private network).",
     actions: {
-      status: "Read how people reach Novogent from outside: its address and tunnel.",
+      status: "Read how people reach Helpovi from outside: its address and tunnel.",
       change:
-        "Change how people reach Novogent from outside: a tunnel, a private network, a domain. An owner does it on their own device, never a Bot.",
+        "Change how people reach Helpovi from outside: a tunnel, a private network, a domain. An owner does it on their own device, never a Bot.",
     },
   },
   secrets: {
@@ -1392,7 +1392,7 @@ export const ACTION_LINES: {
 
 /** The guide's reference a Bot reads before it runs an action that needs more than its input. */
 export const READ_FIRST: Readonly<Record<string, string>> = {
-  "documents.look": "references/novogent.md",
+  "documents.look": "references/helpovi.md",
   "abilities.createSkill": "references/skills.md",
   "abilities.saveSkill": "references/skills.md",
   "abilities.shareSkill": "references/skills.md",
@@ -1441,5 +1441,5 @@ export const READ_FIRST: Readonly<Record<string, string>> = {
   "memory.setUpHere": "references/memory.md",
   "memory.connect": "references/memory.md",
   "passwords.add": "references/trouble.md",
-  "goals.save": "references/novogent.md",
+  "goals.save": "references/helpovi.md",
 };

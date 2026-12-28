@@ -1,8 +1,8 @@
-import type { SecretAnswer } from "@novogent/api/schemas/chat";
-import { useSecretRequest } from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+import type { SecretAnswer } from "@helpovi/api/schemas/chat";
+import { useSecretRequest } from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 import { KeyRound } from "lucide-react";
 
 import { AskDone, useAsker } from "@/components/for-you/ask-card";

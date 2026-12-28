@@ -1,4 +1,4 @@
-import type { decision } from "@novogent/db/schema/company";
+import type { decision } from "@helpovi/db/schema/company";
 import { z } from "zod";
 
 import { reviewVerdictSchema, type ReviewItem } from "../schemas/company";

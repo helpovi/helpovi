@@ -1,8 +1,8 @@
-import { qrCode } from "@novogent/core";
-import { useApi } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
+import { qrCode } from "@helpovi/core";
+import { useApi } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
 import { shareAsync } from "expo-sharing";
 import { RotateCw, Share } from "lucide-react-native";
 import { type ComponentRef, type ReactNode, type Ref, useMemo, useRef, useState } from "react";
@@ -71,7 +71,7 @@ function Code({
  * A setup's code in its frame, as every screen that links a messaging app shows it: the code, or
  * `face` with a getting-ready line until there is one, and over an expired code the button that
  * gets a new one. `share` offers the code as a picture, to scan it from another screen; a code that
- * signs somebody in to Novogent leaves it out.
+ * signs somebody in to Helpovi leaves it out.
  */
 export function CodeFrame({
   qr,

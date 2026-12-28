@@ -4,12 +4,12 @@ import {
   ANSWER_TONES,
   type AnswerStyle,
   BOT_SOUL_MAX,
-} from "@novogent/api/schemas/bots";
-import { answerRulesTooLong, type BotDraft, instructionsIssue } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Field } from "@novogent/ui-native/components/field";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/api/schemas/bots";
+import { answerRulesTooLong, type BotDraft, instructionsIssue } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Text } from "@helpovi/ui-native/components/text";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 

@@ -1,5 +1,5 @@
-import { quietAsk } from "@novogent/db/schema/card-runs";
-import { loadFixedT } from "@novogent/i18n/catalog";
+import { quietAsk } from "@helpovi/db/schema/card-runs";
+import { loadFixedT } from "@helpovi/i18n/catalog";
 import { asc, eq, inArray, isNotNull } from "drizzle-orm";
 
 import { accessFor } from "../access/access";

@@ -1,4 +1,4 @@
-import type { WaitCondition } from "@novogent/db/schema/chat-waits";
+import type { WaitCondition } from "@helpovi/db/schema/chat-waits";
 
 import { waitMark } from "../company/decision-mark";
 import { quoted } from "../company/turn";
@@ -17,7 +17,7 @@ const HEARD: Record<WaitEnd["outcome"], string> = {
 };
 
 const HELD: Record<Exclude<WaitCondition["kind"], "time" | "teammate" | "question">, string> = {
-  page: "Novogent read the page without a model, so read it yourself before you rely on it.",
+  page: "Helpovi read the page without a model, so read it yourself before you rely on it.",
   card: "Read the card before you rely on it.",
   answer: "Read the answer before you rely on it.",
 };

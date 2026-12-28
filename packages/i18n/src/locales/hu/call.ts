@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} többé nem hív azzal, hogy te kérted. A „Beállítások” oldalon újra engedélyezheted.",
     over: "Ez a hívás már véget ért.",
-    failed: "Ez nem jutott el a Novogenthez. Próbáld újra.",
+    failed: "Ez nem jutott el a Helpovihoz. Próbáld újra.",
   },
   why: {
     question: "Szükségem van a válaszodra, hogy folytathassam.",

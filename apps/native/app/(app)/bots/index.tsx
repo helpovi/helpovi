@@ -1,9 +1,9 @@
-import { useAllBots } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { MainAction } from "@novogent/ui-native/components/button";
-import { Page } from "@novogent/ui-native/components/page";
-import { SearchField } from "@novogent/ui-native/components/search-field";
-import { Text } from "@novogent/ui-native/components/text";
+import { useAllBots } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { MainAction } from "@helpovi/ui-native/components/button";
+import { Page } from "@helpovi/ui-native/components/page";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Plus } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";

@@ -59,7 +59,7 @@ class SenderTest(unittest.TestCase):
 class TurnTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        folder = self.folder = self.root / "novogent"
+        folder = self.folder = self.root / "helpovi"
         folder.mkdir()
         (folder / "server.json").write_text("{}")
         (folder / "authority.json").write_text(json.dumps({"revision": REVISION, "hold": False}))
@@ -94,14 +94,14 @@ class TurnTest(unittest.TestCase):
         def execute(_args):
             sent.append(channel.CALL.get())
 
-        turns.tool_call("run_novogent_action", {"turn": "forged"}, execute, session_id="s1", turn_id="t1")
-        turns.tool_call("find_novogent_action", {}, execute, session_id="s2", turn_id="t2")
+        turns.tool_call("run_helpovi_action", {"turn": "forged"}, execute, session_id="s1", turn_id="t1")
+        turns.tool_call("find_helpovi_action", {}, execute, session_id="s2", turn_id="t2")
         self.assertEqual(sent, [("s1", "t1", None), ("s2", "t2", None)])
         self.assertEqual(channel.CALL.get(), (None, None, None))
 
     def test_the_gate_ties_a_turn_before_a_tool_that_acts_and_names_withdrawn_work(self):
         gate = self.hooks["pre_tool_call"][0]
-        gate(tool_name="run_novogent_action", session_id="s1", turn_id="t1")
+        gate(tool_name="run_helpovi_action", session_id="s1", turn_id="t1")
         self.assertEqual(self.server.call_args.args[3], {"revision": REVISION, "acts": True})
         for name in ("update_directory", "report_metric", "publish_report", "set_up_bot"):
             gate(tool_name=name, session_id="s1", turn_id="t1")
@@ -131,7 +131,7 @@ class TurnTest(unittest.TestCase):
         gate = self.hooks["pre_tool_call"][0]
         self.assertIsNone(gate(tool_name="read_file", session_id="s1", turn_id="t1"))
         self.server.assert_not_called()
-        self.assertIsNone(gate(tool_name="run_novogent_action", session_id="s1", turn_id="t1"))
+        self.assertIsNone(gate(tool_name="run_helpovi_action", session_id="s1", turn_id="t1"))
         self.assertEqual(self.server.call_args.args[3], {"revision": None, "acts": True})
         self.server.return_value = {"ok": True, "result": {"allowed": False, "withdrawn": True}}
         self.running.return_value = mock.Mock(job_id="abc123")

@@ -1,6 +1,6 @@
-import { type PreviewChat, usePreviewChat, usePreviewPage } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Text } from "@novogent/ui-native/components/text";
+import { type PreviewChat, usePreviewChat, usePreviewPage } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useMemo } from "react";
 
 import { UndoChange } from "@/components/files/undo-change";
@@ -8,7 +8,7 @@ import { UndoChange } from "@/components/files/undo-change";
 import { LiveFramePage, LiveFramePlaceholder } from "./live-frame";
 import { ReplyFiles } from "./reply-files";
 
-export { type PreviewChat, PreviewProvider, usePreviewChat } from "@novogent/core/queries";
+export { type PreviewChat, PreviewProvider, usePreviewChat } from "@helpovi/core/queries";
 
 const START_HEIGHT = 280;
 

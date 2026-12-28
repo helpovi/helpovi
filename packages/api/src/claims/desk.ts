@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { botAction } from "@novogent/db/schema/actions";
-import { workClaim, type KeptClaim } from "@novogent/db/schema/claims";
+import type { Database } from "@helpovi/db";
+import { botAction } from "@helpovi/db/schema/actions";
+import { workClaim, type KeptClaim } from "@helpovi/db/schema/claims";
 import { and, eq, gte, isNull, like, lt, lte, or, type SQL } from "drizzle-orm";
 
 import { runClaimAction, runRoutineAction } from "../company/ability-dispatch";

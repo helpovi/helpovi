@@ -1,5 +1,5 @@
-import type { JobAccount, ReadyAccounts } from "@novogent/api/schemas/routine-starts";
-import type { CreateRoutineInput, RoutineJob } from "@novogent/api/schemas/routines";
+import type { JobAccount, ReadyAccounts } from "@helpovi/api/schemas/routine-starts";
+import type { CreateRoutineInput, RoutineJob } from "@helpovi/api/schemas/routines";
 
 // The ready jobs of the Routines page: what each needs, the one question it asks besides which Bot
 // does it, and the routine its answers make. The instructions are for the Bot, so they are English;

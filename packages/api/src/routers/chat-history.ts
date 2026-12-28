@@ -1,6 +1,6 @@
 import { setTimeout } from "node:timers/promises";
 
-import { NoSuchTopic } from "@novogent/hermes";
+import { NoSuchTopic } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { attachClaims } from "../claims/show";

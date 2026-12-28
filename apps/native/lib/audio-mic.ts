@@ -6,7 +6,7 @@ import {
   rmsOf,
   SPEECH_RATE,
   type TurnMicrophone,
-} from "@novogent/core";
+} from "@helpovi/core";
 import { File as StoredFile } from "expo-file-system";
 import {
   AudioManager,

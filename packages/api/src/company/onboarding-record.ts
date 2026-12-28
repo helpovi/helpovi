@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { onboarding, type SettledSteps } from "@novogent/db/schema/onboarding";
+import type { Database } from "@helpovi/db";
+import { onboarding, type SettledSteps } from "@helpovi/db/schema/onboarding";
 import { eq } from "drizzle-orm";
 
 import type { OnboardingStep, OnboardingStepState, WorkspacePurpose } from "../schemas/setup";

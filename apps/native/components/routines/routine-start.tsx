@@ -1,11 +1,11 @@
-import type { StartsWhen } from "@novogent/api/schemas/routine-starts";
-import type { Routine } from "@novogent/api/schemas/routines";
-import { describeWhen } from "@novogent/core";
-import { useRoutineWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Card } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+import type { StartsWhen } from "@helpovi/api/schemas/routine-starts";
+import type { Routine } from "@helpovi/api/schemas/routines";
+import { describeWhen } from "@helpovi/core";
+import { useRoutineWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { go } from "@/lib/go";

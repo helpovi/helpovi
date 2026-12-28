@@ -6,7 +6,7 @@ import { PLUGIN } from "./plugin-links";
 import { assertProfileName } from "./profile-name";
 import { corrected, speechPrompt, type Hearing } from "./speech-words";
 
-// Speech as it happens, for a call: a turn heard while the person says it, through Novogent's
+// Speech as it happens, for a call: a turn heard while the person says it, through Helpovi's
 // plugin socket (Hermes's own transcribe-stream hears one language per Bot), and a sentence said as
 // its audio is made, through Hermes's speak-stream. Audio passes through; nothing keeps a copy.
 

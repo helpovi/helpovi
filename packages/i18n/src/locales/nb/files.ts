@@ -279,7 +279,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF og lysbilder",
     intro:
-      "Da viser Novogent lysbilder i appen og lagrer rapporter som Word- og PDF-filer, og Botene ser over dokumentene før de leverer dem.",
+      "Da viser Helpovi lysbilder i appen og lagrer rapporter som Word- og PDF-filer, og Botene ser over dokumentene før de leverer dem.",
     open: "Sett opp",
     size: "Dette laster ned omtrent {{size}} til serveren og trenger 3 GB ledig plass der. Det koster ingenting.",
     small: "Dette laster ned noen små programmer til serveren. Det koster ingenting.",
@@ -303,10 +303,10 @@ export const files: Translated = {
       try: "Det er der, men et forsøk ga ikke noe dokument.",
     },
     byBot:
-      "Lysbilder og PDF-filer trenger LibreOffice, et gratis program Novogent ikke kan hente til denne serveren selv. {{main}} kan se på det.",
+      "Lysbilder og PDF-filer trenger LibreOffice, et gratis program Helpovi ikke kan hente til denne serveren selv. {{main}} kan se på det.",
     ask: "Spør {{main}}",
     draft:
-      "Installer LibreOffice på denne serveren, så Novogent kan vise lysbilder og lagre PDF-filer. Programmet heter soffice.",
+      "Installer LibreOffice på denne serveren, så Helpovi kan vise lysbilder og lagre PDF-filer. Programmet heter soffice.",
   },
   archive: {
     counting: "Teller filene…",
@@ -331,7 +331,7 @@ export const files: Translated = {
         "{{name}} inneholder over 2000 filer eller 500 MB, så den ble ikke pakket ut. Ingenting ble beholdt.",
       outside: "{{name}} prøver å skrive utenfor sin egen mappe, så den ble ikke pakket ut.",
       locked: "{{name}} er låst med passord. Pakk den ut på datamaskinen din og last opp filene.",
-      broken: "{{name}} er skadet eller ikke en zip-fil Novogent kan lese. Ingenting ble beholdt.",
+      broken: "{{name}} er skadet eller ikke en zip-fil Helpovi kan lese. Ingenting ble beholdt.",
       failed: "Kunne ikke pakke ut {{name}}. Ingenting ble beholdt.",
     },
   },
@@ -456,8 +456,8 @@ export const files: Translated = {
     back: "{{name}} gikk tilbake til versjonen fra {{when}}",
     backUnnamed: "Gikk tilbake til versjonen fra {{when}}",
     tooLarge: "for stor til å beholdes, så bare listet opp",
-    onlyListed: "Filen er {{size}}, for stor til at Novogent beholder en kopi.",
-    note: "Novogent beholder de siste {{max}} versjonene i {{days}} dager, også etter at filen er slettet, og sikkerhetskopiene har dem med. Bare folkene i denne chatten kan åpne dem.",
+    onlyListed: "Filen er {{size}}, for stor til at Helpovi beholder en kopi.",
+    note: "Helpovi beholder de siste {{max}} versjonene i {{days}} dager, også etter at filen er slettet, og sikkerhetskopiene har dem med. Bare folkene i denne chatten kan åpne dem.",
     others: "Også levert",
     othersNote: "Filer med nesten samme navn som Boten lagret et annet sted.",
     use: "Bruk denne versjonen",
@@ -467,11 +467,11 @@ export const files: Translated = {
     forget: "Slett versjonene",
     forgotten: "Versjonene er slettet.",
     forgetFailed: "Kunne ikke slette versjonene.",
-    missing: "Novogent har ingen versjoner av denne filen lenger, eller du kan ikke åpne chatten.",
+    missing: "Helpovi har ingen versjoner av denne filen lenger, eller du kan ikke åpne chatten.",
     loadError: "Kunne ikke lese versjonene av denne filen.",
     confirm: {
       title: "Vil du slette versjonene av {{name}}?",
-      text: "Alle versjonene Novogent har beholdt, slettes for godt. Selve filen blir der Boten lagret den. Sikkerhetskopier laget tidligere har fortsatt versjonene.",
+      text: "Alle versjonene Helpovi har beholdt, slettes for godt. Selve filen blir der Boten lagret den. Sikkerhetskopier laget tidligere har fortsatt versjonene.",
       cancel: "Behold dem",
       confirm: "Slett versjonene",
     },
@@ -485,7 +485,7 @@ export const files: Translated = {
     },
     space: {
       title: "Plass til filversjoner",
-      note: "Novogent beholder versjoner av filene Boter leverer. I bruk nå: {{used}}. Når det er fullt, går de eldste først.",
+      note: "Helpovi beholder versjoner av filene Boter leverer. I bruk nå: {{used}}. Når det er fullt, går de eldste først.",
       nothing: "ingenting",
       failed: "Kunne ikke endre plassen.",
     },

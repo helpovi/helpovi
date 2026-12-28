@@ -7,7 +7,7 @@ export const installer: Translated = {
     cancelled:
       "Apturēts. Jau pabeigtie soļi paliek spēkā. Lai turpinātu, palaidiet komandu vēlreiz.",
     needsAnswer:
-      "Nav atbildes uz jautājumu „{{question}}”. Palaidiet komandu terminālī vai norādiet atbildi kā opciju (novogent help).",
+      "Nav atbildes uz jautājumu „{{question}}”. Palaidiet komandu terminālī vai norādiet atbildi kā opciju (helpovi help).",
   },
   companion: {
     title: "Savienot Hermes ar esošu darbvietu",
@@ -37,7 +37,7 @@ export const installer: Translated = {
       "Šī instalācija gaida savienošanu pārī. Atveriet instalētāju, izmantojiet to pašu nosaukumu un darbvietas adresi un atjaunojiet šīs instalācijas kodu: Iestatījumi > Serveris.",
     foreign: "Šis nosaukums pieder citai darbvietai. Izvēlieties citu.",
     busy: "Šo Hermes instalāciju jau savieno pārī vai apkopj. Pagaidiet, līdz tas būs pabeigts.",
-    protected: "Šajā mapē ir atsevišķas Hermes instalācijas. Noņemiet Novogent, nedzēšot tā datus.",
+    protected: "Šajā mapē ir atsevišķas Hermes instalācijas. Noņemiet Helpovi, nedzēšot tā datus.",
     options:
       "Lai apkoptu šo savienojumu, nav jāatjaunina Hermes un nav jādzēš tā dati. Nenorādiet --hermes un --purge.",
     missing:
@@ -49,7 +49,7 @@ export const installer: Translated = {
     older:
       "Šī pakotne ir vecāka par instalēto versiju. Izmantojiet rollback ar to pašu instalācijas nosaukumu.",
     affected: "Izmaiņa instalācijā {{name}} skar šos Botus: {{bots}}.",
-    maintained: "{{name}} atkal ir savienojumā ar darbvietu. Novogent versija: {{version}}.",
+    maintained: "{{name}} atkal ir savienojumā ar darbvietu. Helpovi versija: {{version}}.",
     removed:
       "Savienojuma pakalpojums un instalētās versijas noņemtas. Hermes mape, savienojums pārī un darbvieta ir neskarti.",
     maintenanceFailed:
@@ -65,10 +65,10 @@ export const installer: Translated = {
   },
   help: {
     companion: "Savienot atsevišķu Hermes instalāciju ar esošu darbvietu",
-    usage: "Lietošana: novogent <command> [opcijas]",
-    onboard: "Instalēt Novogent šajā datorā vai palaist instalēšanu vēlreiz",
+    usage: "Lietošana: helpovi <command> [opcijas]",
+    onboard: "Instalēt Helpovi šajā datorā vai palaist instalēšanu vēlreiz",
     doctor: "Pārbaudīt šo datoru, tā Hermes un instalāciju, neko nemainot",
-    repair: "Vēlreiz atrast Hermes un novērst to, kas Novogent neļauj ar to sazināties",
+    repair: "Vēlreiz atrast Hermes un novērst to, kas Helpovi neļauj ar to sazināties",
     status: "Rādīt instalāciju un to, vai tā atbild",
     control: "Palaist, apturēt vai restartēt serveri (un tā tuneli)",
     logs: "Rādīt servera izvadi; ar -f tai seko līdzi, ar --tunnel rāda tuneļa izvadi",
@@ -77,7 +77,7 @@ export const installer: Translated = {
     updateCheck:
       "Izmēģināt atjauninājumu ar datu kopiju un pateikt, kas notiktu; esošā versija paliek, kā ir",
     rollback: "Atgriezties pie iepriekš instalētās versijas",
-    connect: "Mainīt, kā cilvēki piekļūst Novogent",
+    connect: "Mainīt, kā cilvēki piekļūst Helpovi",
     quick:
       "Atvērt pagaidu publisko adresi bez Cloudflare konta; tā darbojas, līdz nospiežat Ctrl+C",
     serve: "Darbināt serveri šajā terminālī (šo komandu izmanto pakalpojums)",
@@ -85,10 +85,10 @@ export const installer: Translated = {
     backup: "Tūlīt izveidot visas instalācijas rezerves kopiju, tāpat kā pēc grafika",
     restore: "Aizstāt šīs instalācijas datus ar rezerves kopiju; prasa tās atkopšanas atslēgu",
     options: "Opcijas:",
-    home: "Instalācijas mape (pēc noklusējuma ~/.novogent)",
+    home: "Instalācijas mape (pēc noklusējuma ~/.helpovi)",
     lang: "Šo ziņu valoda",
     yes: "Neko nejautāt un visur izmantot noklusējuma atbildes",
-    access: "Kā cilvēki piekļūst Novogent (bez jautāšanas)",
+    access: "Kā cilvēki piekļūst Helpovi (bez jautāšanas)",
     memory: "Vai ar Docker sagatavot atmiņas pakalpojumu Honcho (bez jautāšanas)",
   },
   system: {
@@ -99,10 +99,10 @@ export const installer: Translated = {
       "Šim datoram ir mazāk nekā 2 GB operatīvās atmiņas. Boti var strādāt lēni vai apstāties.",
     lowDisk: "Diskā brīvi mazāk nekā 5 GB.",
     inContainer:
-      "Izskatās, ka šis ir konteiners. Konteinerā vienkāršāk izmantot Novogent attēlu (deploy/docker).",
+      "Izskatās, ka šis ir konteiners. Konteinerā vienkāršāk izmantot Helpovi attēlu (deploy/docker).",
   },
   node: {
-    looking: "Meklē Node, kas darbinās Novogent serveri",
+    looking: "Meklē Node, kas darbinās Helpovi serveri",
     hermes: "Node {{version}} no Hermes",
     system: "Node {{version}} šajā datorā ({{path}})",
     installing: "Liek Hermes instalēt savu Node",
@@ -116,18 +116,18 @@ export const installer: Translated = {
     disk: "Disks: brīvi {{free}} GB",
     service: "Fona pakalpojumi: {{manager}}",
     serviceNone:
-      "Nav fona pakalpojumu pārvaldnieka; Novogent darbojas tikai tik ilgi, kamēr ir atvērts terminālis",
+      "Nav fona pakalpojumu pārvaldnieka; Helpovi darbojas tikai tik ilgi, kamēr ir atvērts terminālis",
     linger:
-      "Lietotāja {{user}} pakalpojumi apstājas līdz ar izrakstīšanos. Lai Novogent turpinātu darboties, vienreiz palaidiet: sudo loginctl enable-linger {{user}}",
+      "Lietotāja {{user}} pakalpojumi apstājas līdz ar izrakstīšanos. Lai Helpovi turpinātu darboties, vienreiz palaidiet: sudo loginctl enable-linger {{user}}",
     container: "Darbojas konteinerā",
     root: "Darbojas ar root tiesībām. Botiem drošāks ir parasts lietotāja konts.",
     tools: "Atrasts: {{tools}}",
     hermesNone: "Šajā datorā nav Hermes",
     hermesWsl:
-      "Hermes ir instalēts Linux vidē šajā datorā (WSL): {{path}}. Novogent vajag Hermes pašā Windows. Lai pārnestu tā aģentus, palaidiet Linux vidē hermes backup, un, kad Hermes būs instalēts Windows, palaidiet tur hermes import ar izveidoto failu.",
+      "Hermes ir instalēts Linux vidē šajā datorā (WSL): {{path}}. Helpovi vajag Hermes pašā Windows. Lai pārnestu tā aģentus, palaidiet Linux vidē hermes backup, un, kad Hermes būs instalēts Windows, palaidiet tur hermes import ar izveidoto failu.",
     hermesBroken: "nedarbojas: {{error}}",
     hermesMethod: "instalēts ar {{method}} mapē {{dir}}",
-    hermesOld: "vecāks par {{min}}, vecāko versiju, ar kuru darbojas Novogent",
+    hermesOld: "vecāks par {{min}}, vecāko versiju, ar kuru darbojas Helpovi",
     hermesNoClient: "šim Hermes nav Node vārtejas klienta; atjauniniet Hermes",
     hermesDesktop: "Instalēta Hermes datora lietotne: {{path}}",
     hermesContainer: "Darbojas Hermes konteiners: {{name}}",
@@ -140,9 +140,9 @@ export const installer: Translated = {
     homeNoModel: "Modelis vēl nav izvēlēts",
     homeGatewayUp: "Vārteja darbojas (v{{version}})",
     homeGatewayDown: "Vārteja nedarbojas",
-    homePluginOn: "Novogent spraudnis ieslēgts ({{target}})",
-    homePluginOff: "Novogent spraudnis piesaistīts, bet izslēgts ({{target}})",
-    homeBotMode: "Šeit jau ir Novogent Boti",
+    homePluginOn: "Helpovi spraudnis ieslēgts ({{target}})",
+    homePluginOff: "Helpovi spraudnis piesaistīts, bet izslēgts ({{target}})",
+    homeBotMode: "Šeit jau ir Helpovi Boti",
   },
   hermes: {
     title: "Hermes",
@@ -159,33 +159,33 @@ export const installer: Translated = {
     folder: "Tas ir citā mapē",
     folderQuestion: "Kurā mapē ir jūsu Hermes?",
     folderEmpty: "Šajā mapē nav Hermes. Izvēlieties to, kurā ir Hermes config.yaml.",
-    folderTaken: "Šī mape pieder Novogent, kas instalēts šajā datorā. Izvēlieties citu mapi.",
+    folderTaken: "Šī mape pieder Helpovi, kas instalēts šajā datorā. Izvēlieties citu mapi.",
     folderNoProgram:
       "Šajā mapē ir Hermes aģenti, bet nav programmas, kas tos darbina. Izvēlieties citu mapi. Lai šos aģentus paturētu, atceliet, sāciet no jauna, instalējiet jaunu Hermes un, kad jautās, kur dzīvo Boti, nosauciet šo mapi.",
     stop: "Apturēt šeit",
     stopHint: "Instalējiet Hermes un pēc tam mēģiniet vēlreiz",
-    missingQuestion: "Šajā datorā nav Hermes, ko Novogent varētu izmantot. Vai instalēt to tagad?",
+    missingQuestion: "Šajā datorā nav Hermes, ko Helpovi varētu izmantot. Vai instalēt to tagad?",
     namedBroken:
-      "Hermes, kas izvēlēts darbam ar Novogent, nedarbojas ({{bin}}: {{problem}}). Nekas nav mainīts. Salabojiet šo Hermes vai izvēlieties citu un mēģiniet vēlreiz.",
+      "Hermes, kas izvēlēts darbam ar Helpovi, nedarbojas ({{bin}}: {{problem}}). Nekas nav mainīts. Salabojiet šo Hermes vai izvēlieties citu un mēģiniet vēlreiz.",
     namedNoClient:
-      "Hermes, kas izvēlēts darbam ar Novogent ({{bin}}), nav vajadzīgā vārtejas klienta. Nekas nav mainīts. Atjauniniet šo Hermes vai izvēlieties citu un mēģiniet vēlreiz.",
-    stopped: "Apturēts. Instalējiet Hermes ({{url}}) un vēlreiz palaidiet novogent onboard.",
+      "Hermes, kas izvēlēts darbam ar Helpovi ({{bin}}), nav vajadzīgā vārtejas klienta. Nekas nav mainīts. Atjauniniet šo Hermes vai izvēlieties citu un mēģiniet vēlreiz.",
+    stopped: "Apturēts. Instalējiet Hermes ({{url}}) un vēlreiz palaidiet helpovi onboard.",
     stopped_app:
-      "Apturēts. Instalējiet Hermes ({{url}}) un vēlreiz instalējiet Novogent šajā datorā.",
+      "Apturēts. Instalējiet Hermes ({{url}}) un vēlreiz instalējiet Helpovi šajā datorā.",
     updating: "Atjaunina Hermes ar tā atjauninātāju",
     updateFailed: "Hermes atjaunināšana beidzās ar kodu {{code}}.",
     installing: "Darbojas Hermes instalētājs ({{url}})",
     installFailed: "Hermes instalētājs beidza darbu ar kodu {{code}}.",
     installerChanged:
-      "Lejupielādētais Hermes instalētājs nav tāds, kādu Novogent gaida ({{url}}). Nekas netika palaists.",
+      "Lejupielādētais Hermes instalētājs nav tāds, kādu Helpovi gaida ({{url}}). Nekas netika palaists.",
     installerUnreachable:
       "Neizdevās lejupielādēt Hermes instalētāju ({{url}}). Nekas netika palaists. Pārbaudiet šī datora interneta savienojumu.",
     retry: "Mēģināt vēlreiz",
     installed: "Hermes instalēts",
     notSettled:
-      "Arī pēc instalēšanas un atjaunināšanas nav Hermes, ko Novogent varētu izmantot. Palaidiet novogent doctor.",
+      "Arī pēc instalēšanas un atjaunināšanas nav Hermes, ko Helpovi varētu izmantot. Palaidiet helpovi doctor.",
     notSettled_app:
-      "Arī pēc instalēšanas un atjaunināšanas nav Hermes, ko Novogent varētu izmantot. Izvēlnē „Novogent šajā datorā” izvēlieties „Pārbaudīt šo datoru”.",
+      "Arī pēc instalēšanas un atjaunināšanas nav Hermes, ko Helpovi varētu izmantot. Izvēlnē „Helpovi šajā datorā” izvēlieties „Pārbaudīt šo datoru”.",
     preparing: "Sagatavo darbvietas Hermes",
     prepared: "Hermes ir gatavs",
   },
@@ -200,7 +200,7 @@ export const installer: Translated = {
     existingHint_other: "{{path}}; tajā ir {{count}} aģenti, kas kļūs par Botiem",
     existingNew: "{{path}}, tiks izveidota tagad",
     folder: "Hermes citā mapē",
-    sharedGateway: "Jūsu Hermes vārteja jau darbojas; to izmantos arī Novogent.",
+    sharedGateway: "Jūsu Hermes vārteja jau darbojas; to izmantos arī Helpovi.",
   },
   workspace: {
     question: "Mape Botu failiem un projektiem",
@@ -210,18 +210,18 @@ export const installer: Translated = {
   },
   port: {
     invalid: "{{port}} nav porta numurs (no 1 līdz 65535).",
-    moved: "Ports {{from}} ir aizņemts; Novogent izmanto {{to}}.",
+    moved: "Ports {{from}} ir aizņemts; Helpovi izmanto {{to}}.",
     busy: "Portu {{port}} izmanto cita programma.",
   },
   access: {
-    question: "Kā cilvēki piekļūs Novogent?",
+    question: "Kā cilvēki piekļūs Helpovi?",
     addressUsed: "Šo adresi izmanto cita darbvieta. Izvēlieties citu.",
-    invalidHostname: "Norādiet adresi bez https://, piemēram, novogent.example.com.",
+    invalidHostname: "Norādiet adresi bez https://, piemēram, helpovi.example.com.",
     local: {
       label: "Tikai šajā datorā",
-      hint: "http://localhost; piekļuvi no citurienes jebkurā laikā var pievienot, atverot Iestatījumi > Attālā piekļuve vai palaižot novogent connect",
+      hint: "http://localhost; piekļuvi no citurienes jebkurā laikā var pievienot, atverot Iestatījumi > Attālā piekļuve vai palaižot helpovi connect",
       hint_app:
-        "http://localhost; piekļuvi no citurienes jebkurā laikā var pievienot izvēlnē „Novogent šajā datorā”",
+        "http://localhost; piekļuvi no citurienes jebkurā laikā var pievienot izvēlnē „Helpovi šajā datorā”",
     },
     lan: {
       label: "Lokālajā tīklā",
@@ -237,7 +237,7 @@ export const installer: Translated = {
       downloading: "Lejupielādē cloudflared",
       downloaded: "cloudflared lejupielādēts",
       needsLogin:
-        "Lai pierakstītos pakalpojumā Cloudflare, vajadzīgs pārlūks. Palaidiet novogent connect terminālī vai izvēlieties variantu ar tokenu (cloudflare-token).",
+        "Lai pierakstītos pakalpojumā Cloudflare, vajadzīgs pārlūks. Palaidiet helpovi connect terminālī vai izvēlieties variantu ar tokenu (cloudflare-token).",
       loginNote:
         "Pārlūkā atvērsies Cloudflare lapa: pierakstieties, izvēlieties domēnu un apstipriniet. Ja pārlūks neatveras, atveriet saiti, ko parāda cloudflared.",
       loginFailed: "Pierakstīšanās pakalpojumā Cloudflare netika pabeigta.",
@@ -267,27 +267,27 @@ export const installer: Translated = {
     },
     proxy: {
       address:
-        "Starpniekservera datora IP adrese (tikai tam Novogent uzticas, nosakot, kas ir apmeklētājs)",
+        "Starpniekservera datora IP adrese (tikai tam Helpovi uzticas, nosakot, kas ir apmeklētājs)",
       invalidAddress: "Norādiet IP adresi, piemēram, 192.168.1.10.",
       label: "Savs domēns un reverse proxy",
       hint: "Caddy, nginx, Traefik vai cits starpniekserveris šī datora priekšā",
       url: "Adrese, ko cilvēki atvērs",
-      invalid: "Norādiet pilnu adresi, piemēram, https://novogent.example.com.",
+      invalid: "Norādiet pilnu adresi, piemēram, https://helpovi.example.com.",
       remote:
-        "Vai starpniekserveris darbojas citā datorā? Tad Novogent būs pieejams tīklā, ne tikai šajā datorā.",
+        "Vai starpniekserveris darbojas citā datorā? Tad Helpovi būs pieejams tīklā, ne tikai šajā datorā.",
       snippet: "Starpniekservera iestatījumi (saglabāti arī mapē {{folder}})",
     },
   },
   app: {
-    installing: "Instalē Novogent",
-    installed: "Novogent {{folder}} instalēts",
+    installing: "Instalē Helpovi",
+    installed: "Helpovi {{folder}} instalēts",
   },
   plugin: {
-    enabling: "Ieslēdz Novogent spraudni Hermes vidē",
+    enabling: "Ieslēdz Helpovi spraudni Hermes vidē",
     enabled: "Spraudnis ieslēgts",
     keptFolder: "Spraudņa mape atstāta, kā bija",
     keptFolderNote:
-      "Hermes jau ir sava mape plugins/novogent, tāpēc tā atstāta, kā bija. Lai izmantotu šīs versijas spraudni, noņemiet mapi un mēģiniet vēlreiz.",
+      "Hermes jau ir sava mape plugins/helpovi, tāpēc tā atstāta, kā bija. Lai izmantotu šīs versijas spraudni, noņemiet mapi un mēģiniet vēlreiz.",
     reloading: "Ielādē jauno spraudni Hermes vidē",
     reloaded_zero: "Hermes jauno spraudni jau izmanto {{count}} Botiem",
     reloaded_one: "Hermes jauno spraudni jau izmanto {{count}} Botam",
@@ -303,59 +303,59 @@ export const installer: Translated = {
     installing: "Iestata Hermes vārteju kā pakalpojumu",
     installed: "Hermes vārtejas pakalpojums ir gatavs",
     failed:
-      "Neizdevās iestatīt Hermes vārtejas pakalpojumu; Novogent serveris palaidīs vārteju, kad tā būs vajadzīga",
-    stopping: "Aptur Novogent Botu Hermes vārteju",
+      "Neizdevās iestatīt Hermes vārtejas pakalpojumu; Helpovi serveris palaidīs vārteju, kad tā būs vajadzīga",
+    stopping: "Aptur Helpovi Botu Hermes vārteju",
     stopped: "Hermes vārteja apturēta",
     notStopped: "Hermes vārteja neapstājās; tās Boti turpina strādāt, līdz tā beigs darbu",
-    checking: "Pārbauda, vai Novogent var sazināties ar Hermes",
-    reachable: "Novogent sazinās ar Hermes",
-    unreachable: "Novogent nevar sazināties ar Hermes",
+    checking: "Pārbauda, vai Helpovi var sazināties ar Hermes",
+    reachable: "Helpovi sazinās ar Hermes",
+    unreachable: "Helpovi nevar sazināties ar Hermes",
     reasonTitle: "Ko ziņo Hermes",
     repairLater:
-      "Boti nevar atbildēt, kamēr Novogent nevar sazināties ar Hermes. Kad iepriekš minētais cēlonis būs novērsts, palaidiet novogent repair: tas pārbaudīs un salabos savienojumu.",
+      "Boti nevar atbildēt, kamēr Helpovi nevar sazināties ar Hermes. Kad iepriekš minētais cēlonis būs novērsts, palaidiet helpovi repair: tas pārbaudīs un salabos savienojumu.",
     repairLater_app:
-      "Boti nevar atbildēt, kamēr Novogent nevar sazināties ar Hermes. Kad iepriekš minētais cēlonis būs novērsts, izvēlnē „Novogent šajā datorā” izvēlieties „Labot savienojumu ar Hermes”.",
+      "Boti nevar atbildēt, kamēr Helpovi nevar sazināties ar Hermes. Kad iepriekš minētais cēlonis būs novērsts, izvēlnē „Helpovi šajā datorā” izvēlieties „Labot savienojumu ar Hermes”.",
   },
   service: {
     installing: "Iestata fona pakalpojumu",
     installed: "Pakalpojums ir gatavs ({{manager}})",
-    starting: "Palaiž Novogent",
-    started: "Novogent palaists",
-    unavailable: "Šajā datorā nav fona pakalpojumu pārvaldnieka, tāpēc Novogent jāpalaiž jums.",
+    starting: "Palaiž Helpovi",
+    started: "Helpovi palaists",
+    unavailable: "Šajā datorā nav fona pakalpojumu pārvaldnieka, tāpēc Helpovi jāpalaiž jums.",
     linger:
-      "Lietotāja {{user}} pakalpojumi apstājas līdz ar izrakstīšanos. Lai Novogent turpinātu darboties, vienreiz palaidiet: sudo loginctl enable-linger {{user}}",
-    lingerOn: "Novogent turpinās darboties arī pēc izrakstīšanās",
-    runYourself: "Palaidiet Novogent ar šo komandu",
+      "Lietotāja {{user}} pakalpojumi apstājas līdz ar izrakstīšanos. Lai Helpovi turpinātu darboties, vienreiz palaidiet: sudo loginctl enable-linger {{user}}",
+    lingerOn: "Helpovi turpinās darboties arī pēc izrakstīšanās",
+    runYourself: "Palaidiet Helpovi ar šo komandu",
   },
   health: {
     waiting: "Gaida servera atbildi",
     up: "Serveris atbild (v{{version}})",
     timeout: "Serveris 90 sekunžu laikā neatbildēja",
-    failed: "Novogent nesāka darboties.",
+    failed: "Helpovi nesāka darboties.",
     logsTitle: "Iemeslu parādīs šī komanda",
   },
   done: {
-    title: "Novogent ir gatavs",
+    title: "Helpovi ir gatavs",
     open: "Atveriet {{url}}",
     addresses: "Tas atbild arī šeit:",
     ownerLink:
       "Izveidojiet darbvietas īpašnieka kontu, atverot šo saiti; tajā jau ir iestatīšanas kods:",
     ownerCode: "Iestatīšanas kods, ja adresi ievadāt ar roku: {{code}}",
     model: "Pēc tam lietotne prasīs modeļa kontu, un pirmais Bots gaidīs savā čatā.",
-    connectLater: "Lai piekļūtu no tālruņa vai citurienes: novogent connect",
+    connectLater: "Lai piekļūtu no tālruņa vai citurienes: helpovi connect",
     outro: "Gatavs.",
   },
   onboard: {
-    title: "Novogent {{version}}",
+    title: "Helpovi {{version}}",
     again:
-      "Novogent {{version}} jau ir instalēts mapē {{home}}. Darbvietas dati saglabāsies, un mainīsies tikai tas, ko izvēlēsieties.",
+      "Helpovi {{version}} jau ir instalēts mapē {{home}}. Darbvietas dati saglabāsies, un mainīsies tikai tas, ko izvēlēsieties.",
     applying: "Instalē",
     stopped: "Instalēšana apturēta.",
   },
   doctor: {
-    title: "Novogent pārbaude",
-    noInstall: "Mapē {{home}} Novogent vēl nav instalēts (novogent onboard).",
-    noInstall_app: "Mapē {{home}} Novogent vēl nav instalēts.",
+    title: "Helpovi pārbaude",
+    noInstall: "Mapē {{home}} Helpovi vēl nav instalēts (helpovi onboard).",
+    noInstall_app: "Mapē {{home}} Helpovi vēl nav instalēts.",
     done: "Pārbaude pabeigta; nekas nav mainīts.",
   },
   status: {
@@ -385,27 +385,26 @@ export const installer: Translated = {
     },
   },
   manage: {
-    notInstalled: "Mapē {{home}} Novogent nav instalēts (novogent onboard).",
-    notInstalled_app: "Mapē {{home}} Novogent nav instalēts.",
-    noService: "Šai instalācijai nav fona pakalpojuma; palaidiet to ar novogent serve.",
+    notInstalled: "Mapē {{home}} Helpovi nav instalēts (helpovi onboard).",
+    notInstalled_app: "Mapē {{home}} Helpovi nav instalēts.",
+    noService: "Šai instalācijai nav fona pakalpojuma; palaidiet to ar helpovi serve.",
     noService_app:
       "Šī instalācija darbojas bez fona pakalpojuma, tāpēc lietotne to nevar palaist vai apturēt.",
     started: "Palaists",
     stopped: "Apturēts",
     restarted: "Restartēts",
     restartYourself:
-      "Lai izmantotu jauno versiju, restartējiet novogent serve, kas pašlaik darbojas.",
-    restartYourself_app:
-      "Lai izmantotu jauno versiju, restartējiet Novogent tur, kur tas darbojas.",
+      "Lai izmantotu jauno versiju, restartējiet helpovi serve, kas pašlaik darbojas.",
+    restartYourself_app: "Lai izmantotu jauno versiju, restartējiet Helpovi tur, kur tas darbojas.",
   },
   memory: {
-    ask: "Vai iestatīt atmiņu šajā datorā? Novogent tūlīt ar Docker lejupielādēs atmiņas pakalpojumu Honcho un palaidīs to, kad lietotnē izvēlēsieties atmiņas modeļus.",
+    ask: "Vai iestatīt atmiņu šajā datorā? Helpovi tūlīt ar Docker lejupielādēs atmiņas pakalpojumu Honcho un palaidīs to, kad lietotnē izvēlēsieties atmiņas modeļus.",
     preparing: "Lejupielādē atmiņas pakalpojumu Honcho (pirmajā reizē tas ilgst dažas minūtes)",
     prepared: "Atmiņas pakalpojums Honcho lejupielādēts",
     turnOn:
       "Lai ieslēgtu atmiņu, lietotnē atveriet Iestatījumi > Atmiņa, izvēlieties atmiņas modeļus un tad „Iestatīt atmiņu”.",
     elsewhere:
-      "Atmiņa darbojas ar Honcho. Sistēmās Linux un macOS Novogent to iestata automātiski; šeit pievienojiet savu Honcho lietotnē: Iestatījumi > Atmiņa.",
+      "Atmiņa darbojas ar Honcho. Sistēmās Linux un macOS Helpovi to iestata automātiski; šeit pievienojiet savu Honcho lietotnē: Iestatījumi > Atmiņa.",
     docker: {
       missing:
         "Atmiņas pakalpojumam Honcho vajadzīgs Docker, bet šajā datorā tā nav. Instalējiet Docker ar Compose un tad iestatiet atmiņu lietotnē: Iestatījumi > Atmiņa.",
@@ -416,7 +415,7 @@ export const installer: Translated = {
     },
     problems: {
       unsupported:
-        "Novogent atmiņas pakalpojumu Honcho automātiski iestata tikai sistēmās Linux un macOS.",
+        "Helpovi atmiņas pakalpojumu Honcho automātiski iestata tikai sistēmās Linux un macOS.",
       noDocker: "Nav instalēts Docker ar Compose.",
       dockerStopped: "Docker nedarbojas.",
       dockerDenied: "Docker šim lietotājam liedz piekļuvi.",
@@ -436,35 +435,35 @@ export const installer: Translated = {
       "Atmiņas pakalpojums Honcho turpina darboties ar iepriekšējo versiju. Pārbaudiet, vai Docker darbojas, un atjauniniet vēlreiz.",
   },
   update: {
-    title: "Novogent atjaunināšana",
+    title: "Helpovi atjaunināšana",
     done: "Atjaunināts.",
-    same: "Novogent {{version}} jau darbojas ar šo būvējumu.",
+    same: "Helpovi {{version}} jau darbojas ar šo būvējumu.",
     older:
-      "Šajā pakotnē ir versija {{version}}, kas ir vecāka par instalēto {{installed}}. Lai atgrieztos pie agrākas versijas, palaidiet novogent rollback.",
+      "Šajā pakotnē ir versija {{version}}, kas ir vecāka par instalēto {{installed}}. Lai atgrieztos pie agrākas versijas, palaidiet helpovi rollback.",
     older_app:
-      "Šajā lietotnē ir versija {{version}}, kas ir vecāka par instalēto {{installed}}. Lai atgrieztos pie agrākas versijas, izvēlnē „Novogent šajā datorā” izvēlieties „Atgriezties pie iepriekšējās versijas”.",
+      "Šajā lietotnē ir versija {{version}}, kas ir vecāka par instalēto {{installed}}. Lai atgrieztos pie agrākas versijas, izvēlnē „Helpovi šajā datorā” izvēlieties „Atgriezties pie iepriekšējās versijas”.",
     busy: "Pašlaik tiek veidota rezerves kopija vai atjaunoti dati. Atjauniniet, kad tas būs pabeigts.",
-    checkTitle: "Pārbauda atjaunināšanu uz Novogent {{version}}",
+    checkTitle: "Pārbauda atjaunināšanu uz Helpovi {{version}}",
     checkInstalled: "Jaunās versijas pakotnes var instalēt",
     checkBefore: "Pirms atjaunināšanas",
     checkOneWay:
-      "Šis atjauninājums piešķir Botiem jaunas identitātes, un pēc izdevušās atjaunināšanas novogent rollback to vairs nevar atsaukt. Vispirms izveidojiet šī datora diska kopiju.",
+      "Šis atjauninājums piešķir Botiem jaunas identitātes, un pēc izdevušās atjaunināšanas helpovi rollback to vairs nevar atsaukt. Vispirms izveidojiet šī datora diska kopiju.",
     checkHermes: "Atjauninājums instalē arī jaunāko Hermes versiju, un to nevar atsaukt.",
     checkUntried:
       "Pārbaudē nevar izmēģināt jaunās versijas palaišanu. Ja tā nesāks darboties, tiks atjaunota pašreizējā versija.",
     checkDone:
-      "Ar jūsu datu kopiju atjaunināšana izdodas. Nekas nav mainīts: Novogent {{version}} visu laiku darbojās. Lai instalētu atjauninājumu, palaidiet novogent update.",
+      "Ar jūsu datu kopiju atjaunināšana izdodas. Nekas nav mainīts: Helpovi {{version}} visu laiku darbojās. Lai instalētu atjauninājumu, palaidiet helpovi update.",
     checkFailed:
-      "Atjaunināšana šeit apstātos. Nekas nav mainīts: Novogent {{version}} visu laiku darbojās.",
+      "Atjaunināšana šeit apstātos. Nekas nav mainīts: Helpovi {{version}} visu laiku darbojās.",
     diskFilled:
       "Diskā beidzās vieta, kamēr tika saglabāta atmiņas datubāze. Atbrīvojiet vietu un atjauniniet vēlreiz.",
     noRoom: "Atjaunināšanai šajā diskā vajag {{needed}} brīvas vietas, bet ir {{free}}.",
     hermesNeeded:
       "Šai versijai vajadzīgs Hermes {{min}} vai jaunāks, bet instalēts ir {{version}}. Hermes tiks atjaunināts, kad jaunā versija būs izmēģināta ar jūsu datu kopiju.",
     hermesOld:
-      "Hermes versija joprojām ir {{version}}, bet šai Novogent versijai vajadzīga {{min}} vai jaunāka. Novogent nav mainīts. Atjauniniet Hermes un tad vēlreiz Novogent.",
+      "Hermes versija joprojām ir {{version}}, bet šai Helpovi versijai vajadzīga {{min}} vai jaunāka. Helpovi nav mainīts. Atjauniniet Hermes un tad vēlreiz Helpovi.",
     hermesUntested:
-      "Šī Novogent versija vēl nav pārbaudīta ar Hermes {{version}}; jaunākā pārbaudītā ir {{tested}}. Vai tas skar kādu Novogent daļu, redzams šeit: Iestatījumi > Serveris.",
+      "Šī Helpovi versija vēl nav pārbaudīta ar Hermes {{version}}; jaunākā pārbaudītā ir {{tested}}. Vai tas skar kādu Helpovi daļu, redzams šeit: Iestatījumi > Serveris.",
     stopping: "Aptur serveri",
     stopped: "Serveris apturēts",
     saving: "Saglabā datubāzi, kāda tā ir",
@@ -512,45 +511,45 @@ export const installer: Translated = {
       "Nav zināms, kurš izveidoja {{count}} rutīnas un kartītes, tāpēc tās pagaidām tikai lasa datus. Lai tās darbotos jūsu vārdā, atveriet un saglabājiet katru no tām.",
     trialFailed: "Jaunās versijas datubāzes izmaiņas ar kopiju neizdevās",
     stoppedBy: "Kas apturēja atjaunināšanu",
-    unchanged: "Nekas nav mainīts: Novogent {{version}} atkal darbojas ar tiem pašiem datiem.",
+    unchanged: "Nekas nav mainīts: Helpovi {{version}} atkal darbojas ar tiem pašiem datiem.",
     stillDown:
-      "Nekas nav mainīts, bet pēc palaišanas Novogent {{version}} neatbildēja. Iemeslu parādīs novogent logs.",
+      "Nekas nav mainīts, bet pēc palaišanas Helpovi {{version}} neatbildēja. Iemeslu parādīs helpovi logs.",
     stillDown_app:
-      "Nekas nav mainīts, bet pēc palaišanas Novogent {{version}} neatbildēja. Lai redzētu iemeslu, izvēlnē „Novogent šajā datorā” izvēlieties „Servera izvade”.",
-    waiting: "Gaida Novogent {{version}} atbildi",
-    noAnswer: "Novogent {{version}} neatbildēja",
-    didNotStart: "Novogent {{version}} nesāka darboties.",
+      "Nekas nav mainīts, bet pēc palaišanas Helpovi {{version}} neatbildēja. Lai redzētu iemeslu, izvēlnē „Helpovi šajā datorā” izvēlieties „Servera izvade”.",
+    waiting: "Gaida Helpovi {{version}} atbildi",
+    noAnswer: "Helpovi {{version}} neatbildēja",
+    didNotStart: "Helpovi {{version}} nesāka darboties.",
     serverOutput: "Servera pēdējā izvade:",
     reverting: "Atgriežas pie versijas {{version}} ar datubāzi, kāda tā bija pirms atjaunināšanas",
     reverted:
-      "Novogent {{version}} atkal darbojas ar datiem, kādi tie bija pirms atjaunināšanas. Atjauninājums nav instalēts.",
+      "Helpovi {{version}} atkal darbojas ar datiem, kādi tie bija pirms atjaunināšanas. Atjauninājums nav instalēts.",
     revertFailed:
-      "Arī Novogent {{version}} nesāka darboties. Datubāze, kāda tā bija pirms atjaunināšanas, ir failā {{file}}. Iemeslu parādīs novogent logs.",
+      "Arī Helpovi {{version}} nesāka darboties. Datubāze, kāda tā bija pirms atjaunināšanas, ir failā {{file}}. Iemeslu parādīs helpovi logs.",
     revertFailed_app:
-      "Arī Novogent {{version}} nesāka darboties. Datubāze, kāda tā bija pirms atjaunināšanas, ir failā {{file}}. Lai redzētu iemeslu, izvēlnē „Novogent šajā datorā” izvēlieties „Servera izvade”.",
-    cannotRevert: "Nav agrākas versijas, pie kuras atgriezties. Iemeslu parādīs novogent logs.",
+      "Arī Helpovi {{version}} nesāka darboties. Datubāze, kāda tā bija pirms atjaunināšanas, ir failā {{file}}. Lai redzētu iemeslu, izvēlnē „Helpovi šajā datorā” izvēlieties „Servera izvade”.",
+    cannotRevert: "Nav agrākas versijas, pie kuras atgriezties. Iemeslu parādīs helpovi logs.",
     cannotRevert_app:
-      "Nav agrākas versijas, pie kuras atgriezties. Lai redzētu iemeslu, izvēlnē „Novogent šajā datorā” izvēlieties „Servera izvade”.",
+      "Nav agrākas versijas, pie kuras atgriezties. Lai redzētu iemeslu, izvēlnē „Helpovi šajā datorā” izvēlieties „Servera izvade”.",
   },
   connect: {
-    title: "Kā cilvēki piekļūst Novogent",
+    title: "Kā cilvēki piekļūst Helpovi",
     address: "Jaunā adrese",
-    done: "Tagad Novogent ir pieejams adresē {{url}}.",
+    done: "Tagad Helpovi ir pieejams adresē {{url}}.",
   },
   quick: {
     starting: "Atver pagaidu adresi",
     ready: "Pagaidu adrese (līdz Ctrl+C)",
     temporary:
-      "Ikviens, kam ir šī adrese, var atvērt pierakstīšanās lapu. Adrese katru reizi ir cita; pastāvīgai adresei izmantojiet novogent connect.",
+      "Ikviens, kam ir šī adrese, var atvērt pierakstīšanās lapu. Adrese katru reizi ir cita; pastāvīgai adresei izmantojiet helpovi connect.",
     closed: "Pagaidu adrese slēgta.",
   },
   backup: {
-    title: "Novogent rezerves kopijas izveide",
+    title: "Helpovi rezerves kopijas izveide",
     off: "Rezerves kopijām vēl nav atkopšanas atslēgas. Ieslēdziet tās lietotnē: Iestatījumi > Rezerves kopijas. Atslēga tiks parādīta vienu reizi.",
     steps: {
       hermes:
         "Veido Hermes rezerves kopiju: visi Boti, to sarunas, atmiņa, prasmes, rutīnas un pierakstīšanās dati",
-      database: "Veido Novogent datubāzes un slepeno datu rezerves kopiju",
+      database: "Veido Helpovi datubāzes un slepeno datu rezerves kopiju",
       memory: "Veido atmiņas datubāzes rezerves kopiju",
       archive: "Šifrē rezerves kopiju un darba mapi ar atkopšanas atslēgu",
       folder: "Kopē uz rezerves kopiju mapi",
@@ -558,11 +557,11 @@ export const installer: Translated = {
     },
     problems: {
       off: "Rezerves kopijām vēl nav atkopšanas atslēgas.",
-      notInstalled: "Šeit Novogent nav instalēts.",
+      notInstalled: "Šeit Helpovi nav instalēts.",
       busy: "Jau tiek veidota cita rezerves kopija vai atjaunoti dati.",
       changed: "Rezerves kopijas veidošanas laikā Boti strādāja. Mēģiniet vēlreiz, kad tie beigs.",
       hermes: "Hermes neizdevās izveidot savu rezerves kopiju.",
-      database: "Neizdevās nolasīt Novogent datubāzi.",
+      database: "Neizdevās nolasīt Helpovi datubāzi.",
       archive: "Neizdevās ierakstīt rezerves kopijas failu. Pārbaudiet, vai diskā pietiek vietas.",
     },
     done: "Rezerves kopija izveidota: {{file}} ({{size}})",
@@ -571,9 +570,9 @@ export const installer: Translated = {
     missingMemory: "Šajā rezerves kopijā nav atmiņas datubāzes, jo Honcho nedarbojās.",
     missingHermesFiles: "Dažus savus failus Hermes neiekļāva; pārējie ir rezerves kopijā.",
     missingMemoryElsewhere:
-      "Atmiņas datubāze šajā kopijā nav iekļauta, jo tās pakalpojums darbojas atsevišķi no Novogent. Izveidojiet tās rezerves kopiju tur, kur tā darbojas.",
+      "Atmiņas datubāze šajā kopijā nav iekļauta, jo tās pakalpojums darbojas atsevišķi no Helpovi. Izveidojiet tās rezerves kopiju tur, kur tā darbojas.",
     otherUser:
-      "Šī komanda jāizpilda ar to lietotāju, ar kuru darbojas Novogent, citādi paliek faili, ko Novogent nevar nolasīt. Konteinerā uzreiz pēc docker exec vai docker compose exec pievienojiet --user hermes.",
+      "Šī komanda jāizpilda ar to lietotāju, ar kuru darbojas Helpovi, citādi paliek faili, ko Helpovi nevar nolasīt. Konteinerā uzreiz pēc docker exec vai docker compose exec pievienojiet --user hermes.",
     folderFailed: "Neizdevās nokopēt uz rezerves kopiju mapi.",
     s3Failed: "Neizdevās augšupielādēt krātuvē.",
   },
@@ -586,33 +585,32 @@ export const installer: Translated = {
     opening: "Atver rezerves kopiju",
     opened: "Rezerves kopija atvērta (izveidota: {{date}})",
     wrongKey: "Ar šo atkopšanas atslēgu rezerves kopiju nevar atvērt.",
-    notABackup: "Šis fails nav Novogent rezerves kopija vai ir bojāts.",
+    notABackup: "Šis fails nav Helpovi rezerves kopija vai ir bojāts.",
     otherVersion:
-      "Šo rezerves kopiju izveidoja cita Novogent vai Hermes versija, tāpēc nekas netika mainīts. Atjaunojiet to ar versiju, kas to izveidoja, un pēc tam atjauniniet.",
+      "Šo rezerves kopiju izveidoja cita Helpovi vai Hermes versija, tāpēc nekas netika mainīts. Atjaunojiet to ar versiju, kas to izveidoja, un pēc tam atjauniniet.",
     otherAccess:
-      "Šajā Novogent jau ir konti, un tie atšķiras no rezerves kopijā esošajiem, tāpēc nekas netika mainīts. Atjaunojiet kopiju jaunā, tukšā Novogent, pirms tur kāds izveido kontu.",
+      "Šajā Helpovi jau ir konti, un tie atšķiras no rezerves kopijā esošajiem, tāpēc nekas netika mainīts. Atjaunojiet kopiju jaunā, tukšā Helpovi, pirms tur kāds izveido kontu.",
     nextStart:
-      "Rezerves kopija ir pārbaudīta un gatava. Novogent tagad apstājas un ieliks to vietā, kad konteiners atkal startēs. Ja konteiners minūtes laikā nestartē pats, startējiet to. Tā žurnālā redzēsiet, kad atjaunošana pabeigta.",
+      "Rezerves kopija ir pārbaudīta un gatava. Helpovi tagad apstājas un ieliks to vietā, kad konteiners atkal startēs. Ja konteiners minūtes laikā nestartē pats, startējiet to. Tā žurnālā redzēsiet, kad atjaunošana pabeigta.",
     nextStartUndo: "Lai to vēlāk atsauktu, atjaunojiet {{file}} ar to pašu atkopšanas atslēgu.",
     summaryTitle: "Rezerves kopijā",
-    summary: "Izveidota: {{date}}, ar Novogent {{novogent}} un Hermes {{hermes}}.",
+    summary: "Izveidota: {{date}}, ar Helpovi {{helpovi}} un Hermes {{hermes}}.",
     summaryMemory: "Atmiņas datubāze tajā ir.",
     summaryNoMemory: "Atmiņas datubāzes tajā nav.",
     undoPoint: "Vispirms veido šīs instalācijas rezerves kopiju, lai atjaunošanu varētu atsaukt",
     undoPointMade: "Šīs instalācijas rezerves kopija ir failā {{file}}",
-    stopping: "Aptur Novogent un tā Botus",
+    stopping: "Aptur Helpovi un tā Botus",
     steps: {
       hermes: "Atjauno Hermes: visus Botus, to sarunas, atmiņu un pierakstīšanās datus",
-      database: "Atjauno Novogent datubāzi un slepeno atslēgu",
+      database: "Atjauno Helpovi datubāzi un slepeno atslēgu",
       workspace: "Atjauno darba mapi",
       memory: "Atjauno atmiņas datubāzi un palaiž Honcho",
     },
     hermesNote: "Dažus failus Hermes neiekļāva:",
     hermesRefused:
       "Hermes noraidīja rezerves kopiju un neko neatjaunoja. Šī instalācija nav mainīta.",
-    unchanged: "Novogent atkal darbojas kā iepriekš.",
-    startYourself:
-      "Palaidiet Novogent no jauna: šai instalācijai nav pakalpojuma, kas to palaistu.",
+    unchanged: "Helpovi atkal darbojas kā iepriekš.",
+    startYourself: "Palaidiet Helpovi no jauna: šai instalācijai nav pakalpojuma, kas to palaistu.",
     workspaceAside: "Darba mape, kas bija šeit, tagad ir {{folder}}.",
     memoryFailed:
       "Neizdevās atjaunot atmiņas pakalpojumu Honcho: {{problem}} Kamēr tas nedarbojas, Boti nevar piekļūt atmiņai.",
@@ -626,32 +624,32 @@ export const installer: Translated = {
     newerData:
       "Nekas netika mainīts. Pašreizējā versija ir mainījusi datubāzi, tāpēc agrākā versija to nevar atvērt.",
     savedData:
-      "Datubāze, kāda tā bija pirms šīs atjaunināšanas, ir šeit: {{saved}}. Lai pie tās atgrieztos, palaidiet novogent stop, pārvietojiet {{file}} un blakus esošos failus, kas beidzas ar -wal, -shm un -journal, uz citu mapi, nokopējiet saglabāto datubāzi uz {{file}} un palaidiet novogent rollback vēlreiz. Tad Novogent pazudīs tas, kas pierakstīts kopš atjaunināšanas.",
+      "Datubāze, kāda tā bija pirms šīs atjaunināšanas, ir šeit: {{saved}}. Lai pie tās atgrieztos, palaidiet helpovi stop, pārvietojiet {{file}} un blakus esošos failus, kas beidzas ar -wal, -shm un -journal, uz citu mapi, nokopējiet saglabāto datubāzi uz {{file}} un palaidiet helpovi rollback vēlreiz. Tad Helpovi pazudīs tas, kas pierakstīts kopš atjaunināšanas.",
     none: "Nav agrākas versijas, pie kuras atgriezties.",
     done: "Atkal darbojas {{folder}}.",
   },
   repair: {
-    title: "Novogent savienojuma ar Hermes labošana",
+    title: "Helpovi savienojuma ar Hermes labošana",
     noVersion:
-      "Šajā instalācijā nav versijas, ko labot; palaidiet novogent onboard, lai to instalētu vēlreiz.",
+      "Šajā instalācijā nav versijas, ko labot; palaidiet helpovi onboard, lai to instalētu vēlreiz.",
     noVersion_app:
-      "Šajā instalācijā nav versijas, ko labot. Lai to instalētu vēlreiz, izvēlnē „Novogent šajā datorā” izvēlieties „Palaist instalēšanu vēlreiz”.",
-    moved: "Tagad Novogent palaiž Hermes no {{to}} (iepriekš: {{from}})",
+      "Šajā instalācijā nav versijas, ko labot. Lai to instalētu vēlreiz, izvēlnē „Helpovi šajā datorā” izvēlieties „Palaist instalēšanu vēlreiz”.",
+    moved: "Tagad Helpovi palaiž Hermes no {{to}} (iepriekš: {{from}})",
     gateway: "Atjaunina Hermes vārtejas pakalpojumu",
     gatewayStarted: "Hermes vārtejas pakalpojums ir atjaunināts un darbojas",
     gatewayFailed: "Hermes vārtejas pakalpojums nesāka darboties",
-    noGatewayService: "Šajā Hermes mapē nav vārtejas pakalpojuma; vārteju palaiž Novogent serveris",
-    done: "Salabots: Novogent sazinās ar Hermes.",
+    noGatewayService: "Šajā Hermes mapē nav vārtejas pakalpojuma; vārteju palaiž Helpovi serveris",
+    done: "Salabots: Helpovi sazinās ar Hermes.",
     notDone:
-      "Novogent joprojām nevar sazināties ar Hermes; cēlonis redzams iepriekš, sadaļā „Ko ziņo Hermes”.",
+      "Helpovi joprojām nevar sazināties ar Hermes; cēlonis redzams iepriekš, sadaļā „Ko ziņo Hermes”.",
     stopped: "Labošana apturēta.",
   },
   uninstall: {
     purgeQuestion:
-      "Vai dzēst mapi {{home}} ar darbvietas datubāzi, tās slepeno atslēgu un Novogent Hermes mapi? Šo darbību nevar atsaukt.",
-    keptData: "Noņemts. Darbvietas dati paliek mapē {{home}}; novogent onboard tos atkal atradīs.",
+      "Vai dzēst mapi {{home}} ar darbvietas datubāzi, tās slepeno atslēgu un Helpovi Hermes mapi? Šo darbību nevar atsaukt.",
+    keptData: "Noņemts. Darbvietas dati paliek mapē {{home}}; helpovi onboard tos atkal atradīs.",
     keptData_app:
-      "Noņemts. Darbvietas dati paliek mapē {{home}}; ja Novogent šajā datorā instalēsiet vēlreiz, tas tos atradīs.",
+      "Noņemts. Darbvietas dati paliek mapē {{home}}; ja Helpovi šajā datorā instalēsiet vēlreiz, tas tos atradīs.",
     purged: "Noņemts ar visiem datiem.",
   },
 };

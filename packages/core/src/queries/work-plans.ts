@@ -1,5 +1,5 @@
-import type { PlanPart, WorkPlan } from "@novogent/api/schemas/work-plans";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { PlanPart, WorkPlan } from "@helpovi/api/schemas/work-plans";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { planGroups } from "../index.ts";

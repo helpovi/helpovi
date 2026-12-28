@@ -108,7 +108,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Chei",
-    note: "Aici stau cheile date de conexiuni și servicii pentru {{name}}, alături de cheile pe care le adaugi pentru comenzi. Novogent nu afișează niciodată valoarea unei chei.",
+    note: "Aici stau cheile date de conexiuni și servicii pentru {{name}}, alături de cheile pe care le adaugi pentru comenzi. Helpovi nu afișează niciodată valoarea unei chei.",
     empty:
       "Nu există încă nicio cheie. Când {{name}} adaugă o conexiune care are nevoie de o cheie, aceasta apare aici. Pentru un script sau o comandă, adaugă tu cheia.",
     add: "Adaugă o cheie",

@@ -1,5 +1,5 @@
-import type { Topic } from "@novogent/api/schemas/topics";
-import { usePinOrder } from "@novogent/core/queries";
+import type { Topic } from "@helpovi/api/schemas/topics";
+import { usePinOrder } from "@helpovi/core/queries";
 import type { ReactNode } from "react";
 
 import { DragArea, useSortItem } from "@/lib/drag";

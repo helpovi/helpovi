@@ -150,23 +150,23 @@ export const notifications: Translated = {
     title: "Teavitused",
     toggle: "Teavitused",
     about:
-      "Novogent annab märku, kui Bot saab valmis, vajab sind või toob rutiinist uudiseid, ka siis, kui rakendus on suletud.",
+      "Helpovi annab märku, kui Bot saab valmis, vajab sind või toob rutiinist uudiseid, ka siis, kui rakendus on suletud.",
     android:
       "Et teavitused jõuaksid sinuni kohe, vali Androidi seadetes brauseri akukasutuseks „Piiramatu“.",
     blocked:
-      "Novogenti teavitused on blokeeritud. Luba need brauseris selle saidi seadetes ja lülita siis siin sisse.",
+      "Helpovi teavitused on blokeeritud. Luba need brauseris selle saidi seadetes ja lülita siis siin sisse.",
     insecure:
-      "Teavitused vajavad turvalist aadressi. Sisselülitamiseks ava Novogent https-aadressil.",
+      "Teavitused vajavad turvalist aadressi. Sisselülitamiseks ava Helpovi https-aadressil.",
     desktop: "Kui töölauarakendus töötab, näitab see teavitusi ise ja järgib siinseid valikuid.",
-    unsupported: "See brauser ei saa Novogentilt teavitusi vastu võtta.",
-    homeScreenPhone: "Et saada teavitusi selles iPhone’is, lisa Novogent avakuvale.",
-    homeScreenPad: "Et saada teavitusi selles iPadis, lisa Novogent avakuvale.",
+    unsupported: "See brauser ei saa Helpovilt teavitusi vastu võtta.",
+    homeScreenPhone: "Et saada teavitusi selles iPhone’is, lisa Helpovi avakuvale.",
+    homeScreenPad: "Et saada teavitusi selles iPadis, lisa Helpovi avakuvale.",
     homeScreenSteps:
-      "Puuduta „Share“ ja siis „Add to Home Screen“. Ava Novogent avakuvalt ja lülita teavitused siin sisse.",
+      "Puuduta „Share“ ja siis „Add to Home Screen“. Ava Helpovi avakuvalt ja lülita teavitused siin sisse.",
     noPush:
       "Selles brauseris ei õnnestunud teavitusi tellida. Kui kasutad privaatset akent, proovi tavalist.",
     unreachable:
-      "Teavituste sisselülitamiseks ei saanud Novogentiga ühendust. Kontrolli ühendust ja proovi uuesti.",
+      "Teavituste sisselülitamiseks ei saanud Helpoviga ühendust. Kontrolli ühendust ja proovi uuesti.",
     loadError: "Sinu teavituste seadeid ei õnnestunud laadida.",
     test: "Saada prooviteavitus",
     testNote: "Sellesse seadmesse, et näeksid, kas teavitused jõuavad kohale.",
@@ -223,9 +223,9 @@ export const notifications: Translated = {
       title: "Kõned",
       toggle: "Botid võivad mulle helistada",
       off: "Ükski Bot siin ei helista.",
-      on: "Kõne heliseb seal, kus Novogent on avatud, kuid mitte kunagi vaiksel ajal.",
+      on: "Kõne heliseb seal, kus Helpovi on avatud, kuid mitte kunagi vaiksel ajal.",
       onOwnQuiet:
-        "Kõne heliseb seal, kus Novogent on avatud. Vaiksel ajal ainult siis, kui asi on oluline.",
+        "Kõne heliseb seal, kus Helpovi on avatud. Vaiksel ajal ainult siis, kui asi on oluline.",
       asked: "Kui palun helistada",
       askedNote: "Näiteks „helista mulle, kui valmis saad“.",
       notAskedBots: "Botid, kes ei helista enam sinu palve peale",

@@ -14,7 +14,7 @@ export const accessKindSchema = z.enum([
 export type AccessKind = z.infer<typeof accessKindSchema>;
 
 /**
- * How people reach this Novogent now, and what the machine has for the other ways. Not installed:
+ * How people reach this Helpovi now, and what the machine has for the other ways. Not installed:
  * the server runs without the installer (a container, development) and its address is set there.
  */
 export const remoteAccessSchema = z.discriminatedUnion("installed", [

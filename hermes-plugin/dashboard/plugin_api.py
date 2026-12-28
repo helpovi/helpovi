@@ -1,6 +1,6 @@
-"""Routes the Novogent server calls on the Hermes API host it runs on 127.0.0.1.
+"""Routes the Helpovi server calls on the Hermes API host it runs on 127.0.0.1.
 
-Hermes mounts them under /api/plugins/novogent/ behind the host's session token, so only the
+Hermes mounts them under /api/plugins/helpovi/ behind the host's session token, so only the
 server that started the host reaches them.
 """
 
@@ -11,7 +11,7 @@ from fastapi import APIRouter
 # Hermes's own YAML reader: PyYAML is not among Hermes's dependencies, and its image lacks it.
 from hermes_yaml import safe_load
 
-PLUGIN = "novogent"
+PLUGIN = "helpovi"
 VERSION = str(safe_load((Path(__file__).resolve().parent.parent / "plugin.yaml").read_text())["version"])
 
 # The companion also needs the hooks that guard turns and tool calls.
@@ -20,7 +20,7 @@ MODULES: tuple[str, ...] = ("files", "authority", "budget")
 
 def _load(name: str):
     # Hermes loads this file by its path, not as a package, so its neighbours load the same way.
-    spec = importlib.util.spec_from_file_location(f"novogent_plugin_{name}", Path(__file__).with_name(f"{name}.py"))
+    spec = importlib.util.spec_from_file_location(f"helpovi_plugin_{name}", Path(__file__).with_name(f"{name}.py"))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

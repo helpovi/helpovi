@@ -1,12 +1,12 @@
 # A Bot made from nothing answers its first message and is deleted from its page after the question.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
     clearKeychain: true
 - runFlow: parts/pair.yaml
 
-- openLink: novogent://bots/new
+- openLink: helpovi://bots/new
 # iOS asks first, in the phone's language.
 - tapOn:
     text: "Open|Aç"

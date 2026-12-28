@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Itlaq hawn",
   cardMenu: "Għażliet għal “{{title}}”",
   loadError: "It-tabellun ma llowdjax.",
-  unreachable: "It-tabellun mhux qed jirrispondi bħalissa. Novogent qed jibqa’ jipprova.",
+  unreachable: "It-tabellun mhux qed jirrispondi bħalissa. Helpovi qed jibqa’ jipprova.",
   offline: "Xi tabelluni mhux qed jirrispondu. Il-lista tal-kompiti tista’ ma tkunx kompluta.",
   tasksUnavailable: "Il-kompiti mhux disponibbli",
   unknownBot: "Bot mhux magħruf",
@@ -371,7 +371,7 @@ export const board: Translated = {
       "Intbagħat lura. “Reġġa’ lura” tpoġġi l-kompiti fejn kienu, imma ma tkomplix ix-xogħol li twaqqaf.",
     undone: "Il-kompiti reġgħu fejn kienu",
     undoUnread:
-      "Dan il-kompitu reġa’ mmarkat lest. Novogent ma setax jara liema kompiti ta’ wara reġgħu bdew, għalhekk ara t-tabellun.",
+      "Dan il-kompitu reġa’ mmarkat lest. Helpovi ma setax jara liema kompiti ta’ wara reġgħu bdew, għalhekk ara t-tabellun.",
     undoPart_one: "Kompitu wieħed ma reġax lura. Arah fuq it-tabellun.",
     undoPart_two: "Żewġ kompiti ma reġgħux lura. Arahom fuq it-tabellun.",
     undoPart_few: "{{count}} kompiti ma reġgħux lura. Arahom fuq it-tabellun.",

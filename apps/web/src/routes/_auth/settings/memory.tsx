@@ -1,4 +1,4 @@
-import type { MemoryChange, MemoryServiceStatus } from "@novogent/api/schemas/memory";
+import type { MemoryChange, MemoryServiceStatus } from "@helpovi/api/schemas/memory";
 import {
   useAccessStatus,
   useLatestChangeText,
@@ -6,11 +6,11 @@ import {
   useMemoryHostState,
   useMemorySettings,
   useMemoryTurnOn,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { Segmented } from "@novogent/ui/components/segmented";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { Segmented } from "@helpovi/ui/components/segmented";
 import { createFileRoute } from "@tanstack/react-router";
 import { Brain, Link2, MessagesSquare } from "lucide-react";
 import { toast } from "sonner";
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/_auth/settings/memory")({
 });
 
 /**
- * The company's memory (ADR-026): the superadmin picks the models Honcho works with, has Novogent
+ * The company's memory (ADR-026): the superadmin picks the models Honcho works with, has Helpovi
  * set Honcho up on this computer or connects one it runs, picks how much each message recalls and
  * can turn memory off again; everyone sees what Bots remember about them.
  */
@@ -104,7 +104,7 @@ function MemoryScreen() {
 
 /**
  * Memory on a Honcho the company runs itself: the model address and key it is given, and the
- * company and private workspaces with their scoped keys. Open from the start where Novogent cannot
+ * company and private workspaces with their scoped keys. Open from the start where Helpovi cannot
  * run Honcho, or when memory was on with such a Honcho before.
  */
 function OwnHoncho({ saved }: { saved: MemoryServiceStatus }) {
@@ -123,7 +123,7 @@ function OwnHoncho({ saved }: { saved: MemoryServiceStatus }) {
   );
 }
 
-/** The model address and key for a Honcho Novogent did not set up on this computer. */
+/** The model address and key for a Honcho Helpovi did not set up on this computer. */
 function OutsideConnection({ saved }: { saved: MemoryServiceStatus }) {
   return useMemoryHostState(saved).outside ? <ModelConnection /> : null;
 }

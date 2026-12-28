@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Impossible de charger les modèles pour le moment. Vérifiez qu’Hermes fonctionne, puis réessayez.",
-  readOnly: "Seule la personne qui a installé Novogent peut modifier les modèles et les services.",
+  readOnly: "Seule la personne qui a installé Helpovi peut modifier les modèles et les services.",
   defaultTitle: "Modèle par défaut",
   defaultNone: "Aucun pour le moment",
   defaultFooter:
@@ -151,7 +151,7 @@ export const accounts: Translated = {
     credentialsTitle: "Clés et comptes",
     credentialsFooter:
       "Hermes s’en sert pour {{name}}. Quand une clé ou un compte atteint une limite, Hermes passe tout seul au suivant.",
-    credentialsNone: "Configuré en dehors de Novogent : c’est là-bas que tout se gère.",
+    credentialsNone: "Configuré en dehors de Helpovi : c’est là-bas que tout se gère.",
     account: "Compte connecté",
     credentialState: {
       ok: "Prêt",
@@ -217,7 +217,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Les Bots de cet ordinateur ne pourront plus utiliser ses modèles tant que vous ne l’aurez pas reconnecté.",
   disconnectBodyCurrent:
-    "{{bot}} s’en sert en ce moment. Novogent fera passer {{bot}} à un autre service que vous avez connecté.",
+    "{{bot}} s’en sert en ce moment. Helpovi fera passer {{bot}} à un autre service que vous avez connecté.",
   disconnectFailed: "Impossible de déconnecter {{name}}. Réessayez.",
   disconnected: "Service déconnecté : {{name}}",
   pictures: "Permettre aux Bots de créer des images",
@@ -288,7 +288,7 @@ export const accounts: Translated = {
     hide: "Masquer la clé",
     getAt: "Obtenir une clé sur {{host}}",
     privacy:
-      "La clé est transmise à Hermes sur l’ordinateur que vous configurez. Novogent ne l’affichera plus jamais.",
+      "La clé est transmise à Hermes sur l’ordinateur que vous configurez. Helpovi ne l’affichera plus jamais.",
     connect: "Connecter",
     checking: "Vérification de la clé…",
     rejected: "Cette clé ne fonctionne pas. Vérifiez-la et réessayez.",

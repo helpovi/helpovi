@@ -43,7 +43,7 @@ export const security: Translated = {
   authenticator: {
     title: "Programu ya uthibitishaji",
     footer:
-      "Baada ya nenosiri, Novogent huuliza msimbo unaoonyeshwa na programu kwenye simu yako. Ufunguo wa siri hauhitaji msimbo.",
+      "Baada ya nenosiri, Helpovi huuliza msimbo unaoonyeshwa na programu kwenye simu yako. Ufunguo wa siri hauhitaji msimbo.",
     on: "Imewashwa",
     off: "Imezimwa",
     needsPassword: "Weka nenosiri kwanza. Ufunguo wa siri hauhitaji msimbo.",
@@ -62,12 +62,12 @@ export const security: Translated = {
     download: "Pakua",
     share: "Hifadhi au shiriki",
     saved: "Nimeihifadhi",
-    fileName: "novogent-misimbo-mbadala",
-    appTitle: "Ongeza Novogent kwenye programu yako",
+    fileName: "helpovi-misimbo-mbadala",
+    appTitle: "Ongeza Helpovi kwenye programu yako",
     appBody:
       "Changanua hii kwa programu yako ya uthibitishaji, kisha uweke tarakimu sita inazoonyesha.",
     appHere:
-      "Ongeza Novogent kwenye programu ya uthibitishaji iliyo kwenye simu hii, kisha uweke tarakimu sita inazoonyesha.",
+      "Ongeza Helpovi kwenye programu ya uthibitishaji iliyo kwenye simu hii, kisha uweke tarakimu sita inazoonyesha.",
     openApp: "Fungua kwenye programu",
     noApp: "Hakuna programu kwenye simu hii inayopokea ufunguo. Unakili na uuongeze kwa mkono.",
     key: "Au andika ufunguo huu",
@@ -84,16 +84,16 @@ export const security: Translated = {
     scan: "Changanua msimbo huu kwa simu yako. Hufanya kazi mara moja, kwa dakika tano, na huingiza simu kwa akaunti yako, kwa hiyo usimwonyeshe mtu mwingine.",
     done: "Umeingia kwenye simu yako.",
     unreachable:
-      "Simu bado haiwezi kufikia Novogent hii, kwa sababu inajibu kwenye kompyuta yake yenyewe tu. Mmiliki anaweza kubadilisha hilo kwenye Mipangilio > Ufikiaji wa mbali.",
+      "Simu bado haiwezi kufikia Helpovi hii, kwa sababu inajibu kwenye kompyuta yake yenyewe tu. Mmiliki anaweza kubadilisha hilo kwenye Mipangilio > Ufikiaji wa mbali.",
     failed: "Imeshindwa kutengeneza msimbo. Angalia intaneti, kisha ujaribu tena.",
   },
   devices: {
-    phoneApp: "Programu ya simu ya Novogent",
+    phoneApp: "Programu ya simu ya Helpovi",
     title: "Vifaa",
     footer: "Ukiondoa kifaa kwenye akaunti, kitahitaji kuingia tena ili kuitumia.",
     thisDevice: "Kifaa hiki",
     lastActive: "Kilitumika {{time}}",
-    desktop: "Programu ya kompyuta ya Novogent",
+    desktop: "Programu ya kompyuta ya Helpovi",
     unknown: "Kifaa kisichojulikana",
     signOut: "Ondoa",
     signOutOthers: "Ondoa vifaa vingine vyote kwenye akaunti",

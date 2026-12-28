@@ -376,7 +376,7 @@ export function paletteMove(
 }
 
 /** Where this device keeps what was opened from the palette, newest first. */
-export const PALETTE_RECENT_KEY = "novogent:palette-recent";
+export const PALETTE_RECENT_KEY = "helpovi:palette-recent";
 const RECENT_KEPT = 12;
 
 export function readPaletteRecents(raw: string | null): string[] {

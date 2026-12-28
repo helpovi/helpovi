@@ -1,7 +1,7 @@
-import { connectionName, SIGN_IN_OUTCOME_KEYS } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { EmptyState } from "@novogent/ui-native/components/states";
+import { connectionName, SIGN_IN_OUTCOME_KEYS } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { EmptyState } from "@helpovi/ui-native/components/states";
 import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
 

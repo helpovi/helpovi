@@ -54,11 +54,11 @@ export const voice: Translated = {
   listenTo: "Saurari {{name}}",
   problems: {
     micDenied:
-      "Novogent ba zai iya amfani da makirufo ba. Ku ba wannan shafin izini a saitunan burauzarku, sannan ku sake gwadawa.",
+      "Helpovi ba zai iya amfani da makirufo ba. Ku ba wannan shafin izini a saitunan burauzarku, sannan ku sake gwadawa.",
     micMissing: "Ba a sami makirufo ba. Ku haɗa ɗaya, sannan ku sake gwadawa.",
     micBusy: "Wata manhaja na amfani da makirufo. Ku rufe ta, sannan ku sake gwadawa.",
     micInsecure:
-      "Burauza na ba da makirufo ga shafuka masu tsaro kawai. Ku buɗe Novogent ta https, sannan ku sake gwadawa.",
+      "Burauza na ba da makirufo ga shafuka masu tsaro kawai. Ku buɗe Helpovi ta https, sannan ku sake gwadawa.",
     micFailed: "An kasa kunna makirufo. Ku sake gwadawa.",
     notSetUp: "Ba a kafa rubutu da murya ba tukuna. Kuna iya ci gaba da rubutawa.",
     nothingHeard: "Ba a ji komai ba. Ku ɗan matsa kusa da makirufo, sannan ku sake gwadawa.",
@@ -136,9 +136,9 @@ export const voice: Translated = {
     useKeyAll: "Yi amfani da shi ga kowane Bot",
     checking: "Ana dubawa…",
     keyPrivacy:
-      "Hermes zai ajiye wannan mabuɗin don {{name}} kaɗai. Novogent ba zai sake nuna shi ba.",
+      "Hermes zai ajiye wannan mabuɗin don {{name}} kaɗai. Helpovi ba zai sake nuna shi ba.",
     keyPrivacyAll:
-      "Hermes zai ajiye wannan mabuɗin don kowane Bot a kowace kwamfuta. Novogent ba zai sake nuna shi ba.",
+      "Hermes zai ajiye wannan mabuɗin don kowane Bot a kowace kwamfuta. Helpovi ba zai sake nuna shi ba.",
     keyRejected: "Mabuɗin bai yi aiki ba. Ku duba shi, ku sake mannawa.",
     keyNeeded: "Ku fara manna mabuɗin wannan muryar.",
     failed: "An kasa sauya murya. Ku sake gwadawa.",
@@ -147,7 +147,7 @@ export const voice: Translated = {
     saved: "An ajiye muryar {{name}} · {{voice}}",
     savedAll: "An ajiye muryar kowane Bot · {{voice}}",
     hello: "Sannu, sunana {{name}}. Haka muryata take.",
-    member: "Wanda ya kafa Novogent ne ke zaɓar murya.",
+    member: "Wanda ya kafa Helpovi ne ke zaɓar murya.",
     loadError:
       "Ba za a iya karanta saitunan murya ba. Ku tabbatar Hermes na aiki, sannan ku sake gwadawa.",
   },

@@ -1,6 +1,6 @@
-import { POLICY_MAX_CHARS, type PolicyView } from "@novogent/api/schemas/company";
-import { workPlaceValueSchema } from "@novogent/api/schemas/work-place";
-import { addTopic, isBuiltInTopic, removeTopic, setLevel, switchTopic } from "@novogent/core";
+import { POLICY_MAX_CHARS, type PolicyView } from "@helpovi/api/schemas/company";
+import { workPlaceValueSchema } from "@helpovi/api/schemas/work-place";
+import { addTopic, isBuiltInTopic, removeTopic, setLevel, switchTopic } from "@helpovi/core";
 import {
   LEVEL_MAX,
   POLICY_PAGE_CHANGES,
@@ -15,18 +15,18 @@ import {
   usePolicyChoices,
   usePolicyForm,
   useSendTrust,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Page } from "@novogent/ui-native/components/page";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Loaded } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Page } from "@helpovi/ui-native/components/page";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Loaded } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { FileText, History, type LucideIcon, Plus, User, X, Zap } from "lucide-react-native";
 import { type ReactNode, useState } from "react";
 import { View } from "react-native";
@@ -336,7 +336,7 @@ function Levels({ form, canEdit }: { form: Form; canEdit: boolean }) {
           const title = t(`company.policy.levels.${level}`);
           const words = own ?? t(`company.policy.levels.${level}Default`);
           const source = t(
-            own === null ? "company.policy.levels.novogentWords" : "company.policy.levels.ownWords",
+            own === null ? "company.policy.levels.helpoviWords" : "company.policy.levels.ownWords",
           );
           const body = <LevelLine icon={icon} title={title} words={words} source={source} />;
           return (

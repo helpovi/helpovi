@@ -1,7 +1,7 @@
-import { type AskNeed, keptBy, type RosterFace, type RosterRow } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+import { type AskNeed, keptBy, type RosterFace, type RosterRow } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import { AtSign, ChevronDown, ChevronUp } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { Pressable, View } from "react-native";

@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Modeli trenutno ne mogu da se učitaju. Proverite da li Hermes radi i pokušajte ponovo.",
-  readOnly: "Modele i usluge može da menja samo osoba koja je podesila Novogent.",
+  readOnly: "Modele i usluge može da menja samo osoba koja je podesila Helpovi.",
   defaultTitle: "Podrazumevani model",
   defaultNone: "Još nema",
   defaultFooter:
@@ -151,7 +151,7 @@ export const accounts: Translated = {
     credentialsTitle: "Ključevi i nalozi",
     credentialsFooter:
       "Hermes ih koristi za uslugu {{name}}. Kad jedan dostigne limit, Hermes sam prelazi na sledeći.",
-    credentialsNone: "Podešeno van Novogenta, pa se tamo i menja.",
+    credentialsNone: "Podešeno van Helpovija, pa se tamo i menja.",
     account: "Prijavljeni nalog",
     credentialState: {
       ok: "Spremno",
@@ -214,7 +214,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Botovi na ovom računaru neće moći da koriste njene modele dok je ponovo ne povežete.",
   disconnectBodyCurrent:
-    "Trenutno je koristi {{bot}}. Novogent će tom Botu dodeliti drugu uslugu koju ste povezali.",
+    "Trenutno je koristi {{bot}}. Helpovi će tom Botu dodeliti drugu uslugu koju ste povezali.",
   disconnectFailed: "Veza sa uslugom {{name}} nije prekinuta. Pokušajte ponovo.",
   disconnected: "Prekinuta je veza sa uslugom {{name}}",
   pictures: "Botovi mogu da prave slike",
@@ -283,7 +283,7 @@ export const accounts: Translated = {
     show: "Prikaži ključ",
     hide: "Sakrij ključ",
     getAt: "Uzmite ključ na {{host}}",
-    privacy: "Ključ ide u Hermes na računaru koji podešavate. Novogent ga više neće prikazati.",
+    privacy: "Ključ ide u Hermes na računaru koji podešavate. Helpovi ga više neće prikazati.",
     connect: "Poveži",
     checking: "Proverava se ključ…",
     rejected: "Taj ključ ne radi. Proverite ga i pokušajte ponovo.",

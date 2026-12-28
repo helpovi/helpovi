@@ -1,5 +1,5 @@
-import { WORKSPACE_PURPOSES, type WorkspacePurpose } from "@novogent/api/schemas/setup";
-import { useTranslation } from "@novogent/i18n";
+import { WORKSPACE_PURPOSES, type WorkspacePurpose } from "@helpovi/api/schemas/setup";
+import { useTranslation } from "@helpovi/i18n";
 import {
   BriefcaseBusiness,
   Building2,

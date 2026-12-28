@@ -1,6 +1,6 @@
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui-native/components/button";
-import { Page } from "@novogent/ui-native/components/page";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui-native/components/button";
+import { Page } from "@helpovi/ui-native/components/page";
 import { useNavigation } from "expo-router";
 import { Menu, Search } from "lucide-react-native";
 import { type ComponentProps, type ReactNode, useEffect } from "react";

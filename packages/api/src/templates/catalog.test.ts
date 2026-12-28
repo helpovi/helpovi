@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { sourceLanguages } from "@novogent/i18n/languages";
+import { sourceLanguages } from "@helpovi/i18n/languages";
 
 import { templateCatalog } from "./catalog";
 import { changeIssues, planChanges } from "./changes";

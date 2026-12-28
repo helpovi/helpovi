@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Il faut une invitation pour créer un compte. Demandez un lien à la personne qui a installé Novogent.",
+    "Il faut une invitation pour créer un compte. Demandez un lien à la personne qui a installé Helpovi.",
   invitationInvalid:
     "Ce lien d’invitation ne fonctionne pas. Vérifiez que vous l’avez copié en entier, ou demandez-en un nouveau.",
   invitationExpired: "Cette invitation a expiré. Demandez un nouveau lien.",
@@ -20,7 +20,7 @@ export const errors: Translated = {
   passwordAlreadySet: "Ce compte a déjà un mot de passe. Rechargez la page pour le modifier.",
   passkeyCancelled: "La demande de clé d’accès a été fermée. Réessayez quand vous voulez.",
   passkeyWrongAddress:
-    "Les clés d’accès fonctionnent à l’adresse principale de cet espace de travail. Ouvrez-y Novogent ou utilisez votre mot de passe.",
+    "Les clés d’accès fonctionnent à l’adresse principale de cet espace de travail. Ouvrez-y Helpovi ou utilisez votre mot de passe.",
   passkeyExists: "Cet appareil a déjà une clé d’accès pour ce compte.",
   passkeyNotRecognized:
     "Cette clé d’accès n’est plus enregistrée ici. Connectez-vous avec votre mot de passe, puis ajoutez-en une nouvelle.",
@@ -37,7 +37,7 @@ export const errors: Translated = {
   forbidden: "Votre compte n’a pas le droit de faire cela. Demandez à un propriétaire.",
   unknown: "Un problème est survenu. Réessayez.",
   page: "Impossible d’ouvrir cette page.",
-  pageUpdated: "Novogent a été mis à jour. Chargement de la nouvelle version…",
+  pageUpdated: "Helpovi a été mis à jour. Chargement de la nouvelle version…",
   pageRetry: "Recharger",
   noPage: "Il n’y a rien à cette adresse.",
   noPageBody: "Le lien est peut-être ancien, ou il en manque une partie.",

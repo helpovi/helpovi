@@ -1,4 +1,4 @@
-import { groups, type HermesHub } from "@novogent/hermes";
+import { groups, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 import { groupIdSchema } from "../schemas/groups";
 import { historyItemSchema, type ChatEvent } from "../schemas/chat";

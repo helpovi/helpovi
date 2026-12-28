@@ -7,8 +7,8 @@ import { followDepartures } from "./departures";
 import { followHelpers } from "./helpers-setup";
 import { discoverBots, directoryOf } from "./identity";
 
-import type { Database } from "@novogent/db";
-import { accounts, audio, company, type HermesHub } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { accounts, audio, company, type HermesHub } from "@helpovi/hermes";
 
 import type { ServerContext } from "../context";
 import { keepBotFolders } from "./bot-folders";
@@ -104,8 +104,8 @@ export interface CompanyLayer {
  * company's know-how in that folder, with each Bot's
  * card ratings, the review routines' current instructions and, for a Bot without a choice of its own,
  * the stop once a Claude plan is used up, every Bot on the policy's approval mode, routines and
- * instructions naming the Bots' folders as they are, every Bot kept on the accounts connected in Novogent
- * rather than another program's login, and every Bot made outside Novogent given its plugin; the decision desk, which applies the deadlines
+ * instructions naming the Bots' folders as they are, every Bot kept on the accounts connected in Helpovi
+ * rather than another program's login, and every Bot made outside Helpovi given its plugin; the decision desk, which applies the deadlines
  * that passed while the server was away; the budget desk, which reads spend and keeps the stops;
  * the look at what was deleted, which goes for good once it can no longer be restored, and at
  * topics nobody wrote in for 30 days, which go to the archive;
@@ -228,7 +228,7 @@ export function startCompany(
         await rewordReviews(options).catch((error: unknown) => {
           options.log(`company: the review routines were not reworded (${String(error)})`);
         });
-        // A Bot made outside Novogent, or before this default, would go on into paid extra usage.
+        // A Bot made outside Helpovi, or before this default, would go on into paid extra usage.
         await accounts.keepPlanStops(hub).then(
           (unreached) => {
             if (unreached.length > 0) {
@@ -246,7 +246,7 @@ export function startCompany(
           },
           (error: unknown) => options.log(`company: other programs' logins (${String(error)})`),
         );
-        // A Bot made outside Novogent, or before this default, would still get Hermes's suggestions.
+        // A Bot made outside Helpovi, or before this default, would still get Hermes's suggestions.
         await company.keepNoHermesSuggestions(hub).then(
           (unreached) => {
             if (unreached.length > 0) {
@@ -255,7 +255,7 @@ export function startCompany(
           },
           (error: unknown) => options.log(`company: Hermes's suggestions (${String(error)})`),
         );
-        // A Bot made outside Novogent reads 60 characters of each skill's description.
+        // A Bot made outside Helpovi reads 60 characters of each skill's description.
         await company.keepWideSkillIndex(hub).then(
           (unreached) => {
             if (unreached.length > 0) {
@@ -266,7 +266,7 @@ export function startCompany(
         );
         // Before the guide, which only a Bot with the plugin can read.
         await newBots.start().catch((error: unknown) => {
-          options.log(`company: no look for Bots made outside Novogent (${String(error)})`);
+          options.log(`company: no look for Bots made outside Helpovi (${String(error)})`);
         });
         // A Bot that had the plugin before the server saw it was never given the policy's approval
         // mode, and Hermes's own refuses every command and script of a routine that needs a yes.
@@ -281,7 +281,7 @@ export function startCompany(
         await keepBotFolders(options, hub, members).catch((error: unknown) => {
           options.log(`company: routines may name Bots' earlier folders (${String(error)})`);
         });
-        // A Bot brought in outside Novogent would work without knowing how Novogent works.
+        // A Bot brought in outside Helpovi would work without knowing how Helpovi works.
         await company.keepEveryGuide(hub).then(
           (unreached) => {
             if (unreached.length > 0) {

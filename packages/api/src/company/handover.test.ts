@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { budgetRule } from "@novogent/db/schema/budget";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import type { HermesHub } from "@novogent/hermes";
+import { user } from "@helpovi/db/schema/auth";
+import { budgetRule } from "@helpovi/db/schema/budget";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import type { HermesHub } from "@helpovi/hermes";
 
 import { listAudit, NotUndoable } from "./audit";
 import { readAutonomy, setAutonomy } from "./autonomy";
@@ -21,7 +21,7 @@ import {
   teamsUnder,
   writeMemberIn,
 } from "./organization";
-import type { Actor } from "@novogent/db/audit";
+import type { Actor } from "@helpovi/db/audit";
 
 let store: TestDatabase;
 beforeEach(async () => {

@@ -42,7 +42,7 @@ let cardsBefore: string[] = [];
 
 /** The run's own database, beside the installation its working folder belongs to. */
 function database<T>(use: (db: DatabaseSync) => T): T {
-  const db = new DatabaseSync(join(realpathSync(workingFolder()), "../..", "novogent.db"));
+  const db = new DatabaseSync(join(realpathSync(workingFolder()), "../..", "helpovi.db"));
   try {
     db.exec("PRAGMA busy_timeout = 5000");
     return use(db);

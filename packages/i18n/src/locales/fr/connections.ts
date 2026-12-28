@@ -5,7 +5,7 @@ export const connections: Translated = {
   intro:
     "Les connecteurs dont {{name}} peut se servir pour vous. Vous vous connectez une seule fois à chacun.",
   insecure:
-    "La plupart des connecteurs n’acceptent la connexion qu’en https ou sur cet ordinateur. Ouvrez Novogent en https pour les connecter.",
+    "La plupart des connecteurs n’acceptent la connexion qu’en https ou sur cet ordinateur. Ouvrez Helpovi en https pour les connecter.",
   search: "Rechercher un connecteur",
   noMatch: "Aucun connecteur pour « {{query}} ».",
   onBot: "Utilisés par {{name}}",
@@ -41,7 +41,7 @@ export const connections: Translated = {
   detail: {
     opening: "Ouverture : {{service}}…",
     signInNote:
-      "La connexion se fait sur la page du service {{service}}. Novogent ne voit jamais votre mot de passe.",
+      "La connexion se fait sur la page du service {{service}}. Helpovi ne voit jamais votre mot de passe.",
     openNote: "{{service}} fonctionne dès l’ajout, sans compte à connecter.",
     signingIn: "Connectez-vous sur la page du service {{service}}, puis revenez ici.",
     openAgain: "Rouvrir la page de connexion",
@@ -75,7 +75,7 @@ export const connections: Translated = {
     partner:
       "La connexion à {{app}} passe par Nous Research, les créateurs d’Hermes. Ce qu’un Bot y lit ou modifie passe par leurs serveurs. La connexion est gratuite.",
     asked:
-      "Tant qu’un compte est connecté, Novogent demande à Nous Research, environ une fois par heure et peu avant une routine qui l’utilise, si la session est toujours ouverte. Il ne lit ni vos e-mails, ni votre agenda, ni vos messages.",
+      "Tant qu’un compte est connecté, Helpovi demande à Nous Research, environ une fois par heure et peu avant une routine qui l’utilise, si la session est toujours ouverte. Il ne lit ni vos e-mails, ni votre agenda, ni vos messages.",
     signInWith: "Se connecter avec {{service}}",
     asking: "Demande de la page de connexion…",
     waiting:
@@ -175,8 +175,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Ce service ne permet pas encore à Hermes de s’y connecter.",
     insecure:
-      "Ce service n’accepte la connexion que depuis une adresse sécurisée. Ouvrez Novogent en https pour le connecter.",
-    returnRefused: "Ce service n’a pas accepté l’adresse de Novogent.",
+      "Ce service n’accepte la connexion que depuis une adresse sécurisée. Ouvrez Helpovi en https pour le connecter.",
+    returnRefused: "Ce service n’a pas accepté l’adresse de Helpovi.",
     expired: "La connexion a pris trop de temps. Réessayez.",
     rejected: "La connexion a été annulée sur la page du service.",
     failed: "Impossible de connecter ce service. Réessayez dans un instant.",
@@ -211,17 +211,16 @@ export const connections: Translated = {
     title: "Connexion",
     finishing: "Fin de la connexion…",
     received:
-      "Votre compte {{service}} est connecté. Vous pouvez fermer cet onglet et revenir à Novogent.",
+      "Votre compte {{service}} est connecté. Vous pouvez fermer cet onglet et revenir à Helpovi.",
     expired:
-      "Cette demande de connexion a expiré. Revenez à Novogent et connectez à nouveau {{service}}.",
+      "Cette demande de connexion a expiré. Revenez à Helpovi et connectez à nouveau {{service}}.",
     used: "Cette connexion est déjà terminée. Vous pouvez fermer cet onglet.",
     refused:
       "Quelqu’un d’autre a commencé cette connexion. Connectez {{service}} depuis votre propre compte.",
-    signedOut:
-      "Connectez-vous à Novogent dans ce navigateur, puis connectez à nouveau {{service}}.",
-    failed: "Impossible de terminer la connexion. Revenez à Novogent, puis réessayez.",
+    signedOut: "Connectez-vous à Helpovi dans ce navigateur, puis connectez à nouveau {{service}}.",
+    failed: "Impossible de terminer la connexion. Revenez à Helpovi, puis réessayez.",
     denied: "La connexion a été annulée sur la page du service {{service}}.",
-    goBack: "Revenir à Novogent",
+    goBack: "Revenir à Helpovi",
   },
   card: {
     title_one: "{{name}} veut ajouter un connecteur",

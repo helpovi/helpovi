@@ -1,5 +1,5 @@
-import { TOPIC_ID_PATTERN } from "@novogent/api/schemas/topic-id";
-import { cn } from "@novogent/ui/lib/utils";
+import { TOPIC_ID_PATTERN } from "@helpovi/api/schemas/topic-id";
+import { cn } from "@helpovi/ui/lib/utils";
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -22,7 +22,7 @@ import { useShell } from "@/components/shell/shell-context";
 
 export const Route = createFileRoute("/_auth/bots/$botId/")({
   // `?seek=` opens the chat on a passage a search found (`seekParam` in packages/core); `?text=`
-  // (from a `novogent://bots/<id>?text=` link) puts text in the composer, never sending it;
+  // (from a `helpovi://bots/<id>?text=` link) puts text in the composer, never sending it;
   // `?with=` opens other chats beside this one on a wide screen (components/chat/columns.ts);
   // `?topic=` opens one of the Bot's topics in place of its Bot Chat; `?row=` opens the chat at a
   // stored row (a notification's reply), then leaves the address.

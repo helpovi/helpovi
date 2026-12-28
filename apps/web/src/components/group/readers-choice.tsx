@@ -1,8 +1,8 @@
-import type { Participant } from "@novogent/api/schemas/participant";
-import { useChooseReaders, useSharePeople, useTopic, type Readers } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Segmented } from "@novogent/ui/components/segmented";
+import type { Participant } from "@helpovi/api/schemas/participant";
+import { useChooseReaders, useSharePeople, useTopic, type Readers } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Segmented } from "@helpovi/ui/components/segmented";
 import { useNavigate } from "@tanstack/react-router";
 import { ChevronRight, Lock } from "lucide-react";
 import { useState } from "react";

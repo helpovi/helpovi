@@ -10,7 +10,7 @@ import { createServer, type IncomingHttpHeaders } from "node:http";
 
 import type { WebPushSubscription } from "./web-push";
 
-// Test stand-ins for the two ends of Web Push that are not Novogent's: a browser's keys (to read a
+// Test stand-ins for the two ends of Web Push that are not Helpovi's: a browser's keys (to read a
 // push back) and a push service on this machine (to receive one). Nothing here reaches a real
 // browser vendor's push service.
 

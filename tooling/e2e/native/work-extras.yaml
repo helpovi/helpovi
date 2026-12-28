@@ -1,6 +1,6 @@
 # More of the work on a phone: two tasks picked and put away at once and found in the archive, a goal
 # given a state by hand, and a routine tried before it is turned on.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -21,7 +21,7 @@ appId: com.novogent.bot
     env:
       DO: card
       TEXT: ${output.second}
-- openLink: novogent://board?column=ready
+- openLink: helpovi://board?column=ready
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -85,7 +85,7 @@ appId: com.novogent.bot
     env:
       DO: goal
       TEXT: ${output.goalName}
-- openLink: novogent://company/goals
+- openLink: helpovi://company/goals
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -124,7 +124,7 @@ appId: com.novogent.bot
 - takeScreenshot: work-extras-goal
 
 # The ready jobs stand above a routine in the person's own words, which is tried and then turned on.
-- openLink: novogent://routines?view=ready
+- openLink: helpovi://routines?view=ready
 - tapOn:
     text: "Open|Aç"
     optional: true

@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * Novogent architecture validator: AST checks for the boundaries AGENTS.md names.
+ * Helpovi architecture validator: AST checks for the boundaries AGENTS.md names.
  *
  *   tsx tooling/validate/src/cli.ts --all          whole repository (`pnpm validate`)
  *   tsx tooling/validate/src/cli.ts --staged       the git index (`pnpm validate:staged`, pre-commit)
@@ -14,7 +14,7 @@ import { printReport } from "./reporter";
 import { InvalidTargetError, runValidation } from "./runner";
 import type { CliOptions } from "./types";
 
-const USAGE = `Novogent architecture validator
+const USAGE = `Helpovi architecture validator
 
 Usage:
   validate --all                 Validate every tracked and untracked (not ignored) file

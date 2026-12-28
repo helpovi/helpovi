@@ -1,10 +1,10 @@
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor } from "@novogent/db/audit";
-import { botAction } from "@novogent/db/schema/actions";
-import { user } from "@novogent/db/schema/auth";
-import { backupReply } from "@novogent/db/schema/backup-replies";
-import { carryOn } from "@novogent/db/schema/carry-on";
-import { routineRhythm } from "@novogent/db/schema/routines";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor } from "@helpovi/db/audit";
+import { botAction } from "@helpovi/db/schema/actions";
+import { user } from "@helpovi/db/schema/auth";
+import { backupReply } from "@helpovi/db/schema/backup-replies";
+import { carryOn } from "@helpovi/db/schema/carry-on";
+import { routineRhythm } from "@helpovi/db/schema/routines";
 import {
   connectionState,
   hostedAccount,
@@ -13,9 +13,9 @@ import {
   routineWatch,
   workHold,
   type FailedRoutine,
-} from "@novogent/db/schema/waiting";
-import { workUsage } from "@novogent/db/schema/work-usage";
-import type { cardFailures, routines as hermesRoutines, signInEnds } from "@novogent/hermes";
+} from "@helpovi/db/schema/waiting";
+import { workUsage } from "@helpovi/db/schema/work-usage";
+import type { cardFailures, routines as hermesRoutines, signInEnds } from "@helpovi/hermes";
 import { and, asc, eq, gt, gte, isNotNull, isNull, lte, ne, or } from "drizzle-orm";
 
 import { BindingError } from "../company/bindings";
@@ -1687,7 +1687,7 @@ export class RepairDesk extends CompanyDesk {
         // Deleted, finished, or switched off by a person meanwhile.
         if (!routine || routine.status === "done") return drop();
         if (state === "passed" && routine.status === "paused") return drop();
-        // It runs although it is held: somebody switched it on outside Novogent's own pages.
+        // It runs although it is held: somebody switched it on outside Helpovi's own pages.
         if (state === "held" && !routine.waits && hold.at.getTime() < began) {
           if (cause === "unread") await startOver(this.db, routine);
           if (cause === "failures" || cause === "unread") return drop();

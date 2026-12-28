@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Salvestab mudeliserveri kõigi Bottide jaoks",
       },
       backups: {
-        restore: "Asendab kõik selles Novogentis varukoopiaga ja taaskäivitab selle",
+        restore: "Asendab kõik selles Helpovis varukoopiaga ja taaskäivitab selle",
         setS3: "Määrab, kuhu varukoopiad üles laaditakse",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Avab paroolihalduri lukust",
       },
       remoteAccess: {
-        change: "Muudab seda, kuidas Novogentile väljastpoolt ligi pääseb",
+        change: "Muudab seda, kuidas Helpovile väljastpoolt ligi pääseb",
       },
       routines: {
         saveHook: "Määrab rutiini webhooki ja selle salavõtme",
@@ -98,8 +98,7 @@ export const asks: Translated = {
     answered: "Juba antud",
     answeredLine: "{{name}} on siin küsitu juba saanud.",
     forbidden: "Selle saab anda ainult omanik",
-    forbiddenLine:
-      "See muudab seadet, mis kehtib kogu Novogentis. Palu omanikul see vestlus avada.",
+    forbiddenLine: "See muudab seadet, mis kehtib kogu Helpovis. Palu omanikul see vestlus avada.",
     failed: "Saatmine ei õnnestunud. Proovi uuesti.",
   },
   scan: {

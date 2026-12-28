@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Hier neerzetten",
   cardMenu: "Opties voor {{title}}",
   loadError: "Het bord laden is niet gelukt.",
-  unreachable: "Het bord is nu niet bereikbaar. Novogent blijft het proberen.",
+  unreachable: "Het bord is nu niet bereikbaar. Helpovi blijft het proberen.",
   offline: "Sommige borden zijn niet beschikbaar. De takenlijst is misschien niet volledig.",
   tasksUnavailable: "Taken niet beschikbaar",
   unknownBot: "Onbekende Bot",
@@ -309,7 +309,7 @@ export const board: Translated = {
       "Teruggestuurd. Ongedaan maken zet de taken terug waar ze waren, maar hervat gestopt werk niet.",
     undone: "De taken staan weer waar ze waren",
     undoUnread:
-      "Deze taak is weer klaar. Novogent kon niet zien welke latere taken opnieuw zijn begonnen, dus controleer het bord.",
+      "Deze taak is weer klaar. Helpovi kon niet zien welke latere taken opnieuw zijn begonnen, dus controleer het bord.",
     undoPart_one: "Eén taak kon niet worden teruggezet. Controleer die op het bord.",
     undoPart_other: "{{count}} taken konden niet worden teruggezet. Controleer ze op het bord.",
   },

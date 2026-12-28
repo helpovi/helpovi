@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import type { HermesHub } from "@novogent/hermes";
-import type { Wakefulness } from "@novogent/installer/keep-awake";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import type { HermesHub } from "@helpovi/hermes";
+import type { Wakefulness } from "@helpovi/installer/keep-awake";
 
 import {
   KeepAwakeDesk,

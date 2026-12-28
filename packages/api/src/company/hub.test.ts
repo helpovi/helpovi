@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { boardRoute } from "@novogent/db/schema/goals";
-import { HermesApiError } from "@novogent/hermes";
+import { boardRoute } from "@helpovi/db/schema/goals";
+import { HermesApiError } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 import { z } from "zod";
 

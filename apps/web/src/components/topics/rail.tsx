@@ -1,9 +1,9 @@
-import type { DrawnIcon } from "@novogent/api/schemas/icons";
-import { MARKED_UNREAD } from "@novogent/api/schemas/seen";
-import { topicView } from "@novogent/api/schemas/topic-id";
-import type { Topic } from "@novogent/api/schemas/topics";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import type { DrawnIcon } from "@helpovi/api/schemas/icons";
+import { MARKED_UNREAD } from "@helpovi/api/schemas/seen";
+import { topicView } from "@helpovi/api/schemas/topic-id";
+import type { Topic } from "@helpovi/api/schemas/topics";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Hash, Pin, Plus, Users } from "lucide-react";
 
 import { AppIcon } from "@/components/apps/app-icon";

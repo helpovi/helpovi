@@ -1,6 +1,6 @@
 /**
  * `pnpm release:package --key <private key> --phone-key <private key> --notes <notes.json> --out
- * <folder> [--security | --urgent] [--first] [--commit <sha>]`: builds the `novogent` package of a
+ * <folder> [--security | --urgent] [--first] [--commit <sha>]`: builds the `helpovi` package of a
  * commit with a green `pnpm run ci` from `git archive` and signs it, the phone app's code in it with
  * its own key. `--security` marks a release that fixes a security
  * problem and `--urgent` one that installations take within a day. The marks of the release before
@@ -26,7 +26,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-import { readPackage } from "@novogent/installer";
+import { readPackage } from "@helpovi/installer";
 import {
   CHANNEL_URL,
   compareReleases,
@@ -42,7 +42,7 @@ import {
   RELEASE_KEYS,
   sealRelease,
   type ReleaseManifest,
-} from "@novogent/installer/release";
+} from "@helpovi/installer/release";
 
 const repository = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 /** pnpm runs this in apps/cli; a path is named from where the person stands. */
@@ -126,7 +126,7 @@ async function signAgain(out: string): Promise<void> {
   console.log(`release:package: signed ${served.version} again in ${join(out, ENVELOPE_NAME)}`);
   console.log("To publish it, which replaces the file of the release:");
   console.log(
-    `  gh release upload v${served.version} --repo novogent/novogent --clobber "${join(out, ENVELOPE_NAME)}"`,
+    `  gh release upload v${served.version} --repo helpovi/helpovi --clobber "${join(out, ENVELOPE_NAME)}"`,
   );
 }
 
@@ -165,13 +165,13 @@ async function signNew(out: string): Promise<void> {
     if (!value) throw new Error(`${path} names no ${name}`);
     return value;
   };
-  const version = constant("packages/api/src/version.ts", "NOVOGENT_VERSION");
+  const version = constant("packages/api/src/version.ts", "HELPOVI_VERSION");
   const minHermes = constant("packages/hermes/src/install.ts", "HERMES_MIN_VERSION");
   const marks = await previousMarks();
   if (existsSync(join(out, packageName(version))) || existsSync(join(out, ENVELOPE_NAME)))
     throw new Error(`${out} already holds a signed release`);
 
-  const build = mkdtempSync(join(tmpdir(), "novogent-package-"));
+  const build = mkdtempSync(join(tmpdir(), "helpovi-package-"));
   try {
     const archive = spawnSync("git", ["-C", repository, "archive", "--format=tar", commit], {
       maxBuffer: 1 << 30,
@@ -181,7 +181,7 @@ async function signNew(out: string): Promise<void> {
     const inherit: ExecFileSyncOptions = { cwd: build, stdio: "inherit" };
     execFileSync("pnpm", ["install", "--frozen-lockfile"], inherit);
     const phone = phoneCode(build, inherit);
-    const bundle = ["--filter", "@novogent/cli", "bundle", `--commit=${commit}`, ...phone];
+    const bundle = ["--filter", "@helpovi/cli", "bundle", `--commit=${commit}`, ...phone];
     execFileSync("pnpm", bundle, inherit);
     const dist = join(build, "apps", "cli", "dist");
     const built = readPackage(join(dist, "package"));
@@ -191,7 +191,7 @@ async function signNew(out: string): Promise<void> {
     copyFileSync(join(dist, packageName(version)), file);
     const release: ReleaseManifest = {
       schema: 1,
-      product: "novogent",
+      product: "helpovi",
       version,
       builtAt: built.builtAt,
       commit,
@@ -206,10 +206,10 @@ async function signNew(out: string): Promise<void> {
     sealInto(out, release, key);
     await openSignedPackage(out, { version, commit }, join(build, "checked"));
     const kind = values.urgent ? "urgent security" : values.security ? "security" : "ordinary";
-    console.log(`release:package: Novogent ${version}, an ${kind} release, is signed in ${out}`);
+    console.log(`release:package: Helpovi ${version}, an ${kind} release, is signed in ${out}`);
     console.log("The release workflow takes both files from a draft release. To make it:");
     console.log(
-      `  gh release create v${version} --repo novogent/novogent --draft --target ${commit} --title "Novogent ${version}" --notes "Novogent ${version}, built from ${commit.slice(0, 12)}." "${file}" "${join(out, ENVELOPE_NAME)}"`,
+      `  gh release create v${version} --repo helpovi/helpovi --draft --target ${commit} --title "Helpovi ${version}" --notes "Helpovi ${version}, built from ${commit.slice(0, 12)}." "${file}" "${join(out, ENVELOPE_NAME)}"`,
     );
   } finally {
     rmSync(build, { recursive: true, force: true });

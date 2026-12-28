@@ -1,12 +1,12 @@
-import type { AccessState } from "@novogent/api/schemas/bot-access";
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { BudgetState } from "@novogent/api/schemas/budget";
+import type { AccessState } from "@helpovi/api/schemas/bot-access";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { BudgetState } from "@helpovi/api/schemas/budget";
 import {
   MEMBER_KEEPS_MAX,
   type Organization,
   type OrgMember,
-} from "@novogent/api/schemas/organization";
-import { keepsLine, linkDirection, type OrgBranch, type RosterRow } from "@novogent/core";
+} from "@helpovi/api/schemas/organization";
+import { keepsLine, linkDirection, type OrgBranch, type RosterRow } from "@helpovi/core";
 import {
   chartShape,
   type ChartView,
@@ -18,12 +18,12 @@ import {
   useMemberForm,
   useStateCounts,
   useTitleLine,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, MainActionIcon, mainActionClass } from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, MainActionIcon, mainActionClass } from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
@@ -41,7 +41,7 @@ import { NeedTag, PresenceDot, showsStateDot, STATE_DOT } from "@/components/ros
 import { useRosterWords } from "@/components/roster/words";
 import { Notice } from "@/components/states";
 
-export { rereadHandedOver, type ChartView } from "@novogent/core/queries";
+export { rereadHandedOver, type ChartView } from "@helpovi/core/queries";
 
 /** A person's picture or the first letter of their name on a quiet disc; a Bot shows its face. */
 export function MemberMark({ member, bot }: { member: OrgMember; bot: Bot | undefined }) {

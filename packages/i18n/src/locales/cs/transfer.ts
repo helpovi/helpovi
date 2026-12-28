@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Přesunout pracovní prostor",
-  intro: "Přeneste nastavení a Boty do jiného Novogentu, nebo je z některého přineste.",
+  intro: "Přeneste nastavení a Boty do jiného Helpovi, nebo je z některého přineste.",
   settings: {
     title: "Nastavení pracovního prostoru",
     explain:
-      "Provozní zásady, cíle a projekty, zařazení každého Bota v týmu a co má na starosti, i rozpočty, to všechno v jednom souboru. Jiný Novogent je převezme jako změny od svého vlastníka: každá bude v historii změn a půjde vrátit zpět. Lidé, pozice a historie zůstanou tady.",
+      "Provozní zásady, cíle a projekty, zařazení každého Bota v týmu a co má na starosti, i rozpočty, to všechno v jednom souboru. Jiný Helpovi je převezme jako změny od svého vlastníka: každá bude v historii změn a půjde vrátit zpět. Lidé, pozice a historie zůstanou tady.",
     export: "Exportovat nastavení",
     exporting: "Exportování…",
     exportFailed: "Nastavení se nepodařilo exportovat. Zkuste to znovu.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Importování…",
     ownerOnly:
       "Nastavení a Boty z tohoto pracovního prostoru vynáší nebo do něj přináší jen vlastník.",
-    notSettings: "Toto není soubor s nastavením Novogentu.",
+    notSettings: "Toto není soubor s nastavením Helpovi.",
     tooLong: "Provozní zásady v tomto souboru jsou pro pokyny Botů příliš dlouhé.",
     unreachable: "Boty teď nejde načíst, takže se nic neimportovalo. Zkuste to za chvíli znovu.",
     importFailed: "Nastavení se nepodařilo importovat. Zkuste to znovu.",

@@ -1,4 +1,4 @@
-import type { ToolArgs } from "@novogent/hermes";
+import type { ToolArgs } from "@helpovi/hermes";
 
 import { mayReachOutside } from "../carry-on/reach";
 import type { ClaimKind } from "../schemas/claims";
@@ -41,7 +41,7 @@ const LOCAL =
   /^(?:write_file|patch|edit_file|str_replace|memory(?:_\w+)?|keep_notes|skill_\w+|todo\w*|update_directory|report_metric)$/;
 const SCRIPT = /^(?:terminal|shell|execute_code|process\w*|computer_use|browser\w*)$/;
 
-/** Hermes's and Novogent's own tools that do something beyond the conversation. */
+/** Hermes's and Helpovi's own tools that do something beyond the conversation. */
 const OWN: Readonly<Record<string, readonly ClaimKind[]>> = {
   assign_work: ["handed", "scheduled"],
   kanban_create: ["handed", "scheduled", "changed"],
@@ -93,7 +93,7 @@ const kindsOf = (words: string): ClaimKind[] =>
     ? ["changed"]
     : VERBS.flatMap(([verb, kinds]) => (verb.test(words) ? kinds : []));
 
-/** The areas of Novogent's own actions whose changes are more than a setting. */
+/** The areas of Helpovi's own actions whose changes are more than a setting. */
 const ACTION_KINDS: readonly [RegExp, readonly ClaimKind[]][] = [
   [/^(?:routines|waits|reminders|later)_/, ["scheduled", "changed"]],
   [/^(?:board|work_plans)_/, ["handed", "scheduled", "changed"]],
@@ -103,7 +103,7 @@ const ACTION_KINDS: readonly [RegExp, readonly ClaimKind[]][] = [
 /** Whether a step's record has to be on hand before anything is said to have no call behind it. */
 export const leavesRecord = (tool: string): boolean => {
   // Which action it runs is known from the record only.
-  if (tool === "run_novogent_action") return true;
+  if (tool === "run_helpovi_action") return true;
   const effect = effectOf({ id: "", tool, outcome: "ok", summary: "" });
   return effect !== null && effect.via !== "local";
 };
@@ -124,7 +124,7 @@ export function effectOf(call: CallRow): Effect | null {
   if (tool === "delegate_task") return effect("helper");
   if (LOCAL.test(tool)) return effect("local", ["changed"]);
   if (SCRIPT.test(tool)) return mayReachOutside({ tool, args }) ? effect("script") : null;
-  if (tool === "run_novogent_action") {
+  if (tool === "run_helpovi_action") {
     const action = wordsOf(typeof args.action === "string" ? args.action : "");
     if (!action || READS.test(action)) return null;
     const area = ACTION_KINDS.find(([name]) => name.test(action))?.[1] ?? ["changed"];

@@ -298,7 +298,7 @@ export const company: Translated = {
       "Šiuo metu nepavyksta įkelti sprendimų. Patikrinkite, ar veikia serveris, ir bandykite dar kartą.",
     search: "Ieškoti sprendimo",
     searchHint: "Prieš kreipdamiesi į jus, Botai čia ieško panašių atvejų.",
-    forOwner: "Į šį klausimą atsakyti gali tik šio „Novogent“ savininkas.",
+    forOwner: "Į šį klausimą atsakyti gali tik šio „Helpovi“ savininkas.",
     waiting: "Laukia jūsų",
     waitingEmpty:
       "Šiuo metu iš jūsų nieko nereikia. Kai Botui prireiks jūsų sprendimo, matysite jį čia ir gausite pranešimą.",
@@ -583,7 +583,7 @@ export const company: Translated = {
     introShort: "Šių taisyklių laikosi visi Botai.",
     loadError:
       "Šiuo metu nepavyksta įkelti veiklos politikos. Patikrinkite, ar veikia serveris, ir bandykite dar kartą.",
-    neverChanged: "Numatytosios „Novogent“ taisyklės. Jų dar niekas nekeitė.",
+    neverChanged: "Numatytosios „Helpovi“ taisyklės. Jų dar niekas nekeitė.",
     changedBy: "Pakeitė {{name}}, {{when}}",
     changedBySomeone: "Pakeista: {{when}}",
     changes: "Žiūrėti visus pakeitimus",
@@ -616,8 +616,8 @@ export const company: Translated = {
       personDetail:
         "Viskas, kas toliau išvardyta dalyje „Visada sprendžia žmogus“. Botas pirma užbaigia kitą darbą, tada pateikia jums variantus ir savo rekomendaciją, nurodo laukimo kainą ir pasako, ką darys, jei neatsakysite.",
       ownWords: "Jūsų žodžiai",
-      novogentWords: "„Novogent“ formuluotė",
-      footer: "Palikite lygį tuščią, jei tinka „Novogent“ formuluotė.",
+      helpoviWords: "„Helpovi“ formuluotė",
+      footer: "Palikite lygį tuščią, jei tinka „Helpovi“ formuluotė.",
     },
     spend: {
       title: "Išlaidos",
@@ -726,7 +726,7 @@ export const company: Translated = {
         people: "Bet kur",
         peopleName: "Bet kur, taip pat ir žmonių kompiuteriuose",
         peopleFooter:
-          "Darbalaukio programoje žmogus gali įsileisti Botą į savo kompiuterį. Dėl kiekvieno Boto „Novogent“ jo paklausia vieną kartą.",
+          "Darbalaukio programoje žmogus gali įsileisti Botą į savo kompiuterį. Dėl kiekvieno Boto „Helpovi“ jo paklausia vieną kartą.",
         workspace: "Darbo erdvės",
         workspaceName: "Tik darbo erdvės kompiuteriuose",
         workspaceFooter:
@@ -738,7 +738,7 @@ export const company: Translated = {
       },
       lead: "Prieš įjungdami peržiūrėkite, kas sustos.",
       promise:
-        "„Novogent“ neduoda Botams nei kito kompiuterio, nei nuotolinės izoliuotos aplinkos, nei naršyklės debesyje. Paieškos paslaugos, prijungtos paslaugos ir proxy serveris naudoja savo adresus, o komanda vis tiek gali jungtis kitur.",
+        "„Helpovi“ neduoda Botams nei kito kompiuterio, nei nuotolinės izoliuotos aplinkos, nei naršyklės debesyje. Paieškos paslaugos, prijungtos paslaugos ir proxy serveris naudoja savo adresus, o komanda vis tiek gali jungtis kitur.",
       container:
         "Naudoja šio kompiuterio interneto adresą, bet turi savo naršyklę ir atrodo kaip kitas įrenginys.",
       stops: "Kas dabar sustos",
@@ -760,9 +760,9 @@ export const company: Translated = {
       cards_other: "Lauks {{count}} atvirų kortelių.",
       machine: "Šio išsaugoto kompiuterio nepasieks nė vienas Botas.",
       unguarded:
-        "Šiems Botams „Novogent“ papildinys išjungtas, todėl taisyklė negali sustabdyti jų komandų ir naršyklės: {{names}}.",
+        "Šiems Botams „Helpovi“ papildinys išjungtas, todėl taisyklė negali sustabdyti jų komandų ir naršyklės: {{names}}.",
       unchecked:
-        "Nepavyko patikrinti, kur veikia šių Botų komandos ir naršyklė: {{names}}. Kai „Novogent“ papildinys negali nustatyti vietos, jis veiksmo neleidžia.",
+        "Nepavyko patikrinti, kur veikia šių Botų komandos ir naršyklė: {{names}}. Kai „Helpovi“ papildinys negali nustatyti vietos, jis veiksmo neleidžia.",
       proxy:
         "Viskas, kas siunčiama iš šio kompiuterio, eina per proxy serverį. Taisyklė to nekeičia.",
       turnOn: "Įjungti",
@@ -770,26 +770,26 @@ export const company: Translated = {
       onWorkspace: "Nuo šiol Botai nebedirba žmonių kompiuteriuose.",
       off: "Taisyklė išjungta. Niekas neperkelta ir nepaleista iš naujo.",
       offLater:
-        "Taisyklė išjungta, bet „Hermes“ pakeitimo negavo. Kol „Novogent“ jo vėl nepasieks, Botai ir toliau atsisakys dirbti kitur.",
+        "Taisyklė išjungta, bet „Hermes“ pakeitimo negavo. Kol „Helpovi“ jo vėl nepasieks, Botai ir toliau atsisakys dirbti kitur.",
       changed: "Pasikeitė, kas sustos. Peržiūrėkite naują sąrašą ir tada įjunkite.",
       failed: "Nepavyko pakeisti taisyklės. Niekas nepasikeitė. Bandykite dar kartą.",
       loadFailed: "Nepavyko įkelti, kas sustos.",
       inForce: "Šioje darbo erdvėje Botai dirba tik savo kompiuteryje.",
       open: "Žiūrėti taisyklę",
-      held: "Jūsų Botai vis dar dirba tik savo kompiuteryje. Šios darbo erdvės taisyklė leidžia daugiau, bet jų „Hermes“ tebeturi taisyklę, kurią nustatė kitas „Novogent“ arba kurios kilmė neaiški.",
+      held: "Jūsų Botai vis dar dirba tik savo kompiuteryje. Šios darbo erdvės taisyklė leidžia daugiau, bet jų „Hermes“ tebeturi taisyklę, kurią nustatė kitas „Helpovi“ arba kurios kilmė neaiški.",
       heldWorkspace:
-        "Jūsų Botai vis dar negali dirbti žmonių kompiuteriuose. Šios darbo erdvės taisyklė išjungta, bet jų „Hermes“ tebeturi taisyklę, kurią nustatė kitas „Novogent“ arba kurios kilmė neaiški.",
+        "Jūsų Botai vis dar negali dirbti žmonių kompiuteriuose. Šios darbo erdvės taisyklė išjungta, bet jų „Hermes“ tebeturi taisyklę, kurią nustatė kitas „Helpovi“ arba kurios kilmė neaiški.",
       heldAdvice:
-        "Pašalinkite ją tik tada, jei jos nereikia jokiai kitai darbo erdvei. Jei šį „Hermes“ tebenaudoja kitas „Novogent“, kitą kartą paleistas jis vėl nustatys savo taisyklę.",
+        "Pašalinkite ją tik tada, jei jos nereikia jokiai kitai darbo erdvei. Jei šį „Hermes“ tebenaudoja kitas „Helpovi“, kitą kartą paleistas jis vėl nustatys savo taisyklę.",
       lift: "Pašalinti tą taisyklę",
       missing:
         "Šios darbo erdvės taisyklė įjungta, bet jūsų Botų „Hermes“ jos neturi, todėl ji nesustabdo jų komandų ir naršyklės.",
       missingOthers:
-        "Šios darbo erdvės taisyklė įjungta, bet jūsų Botų „Hermes“ jos neturi. Dabar Botus riboja tik taisyklė, kurią nustatė kitas „Novogent“ arba kurios kilmė neaiški.",
+        "Šios darbo erdvės taisyklė įjungta, bet jūsų Botų „Hermes“ jos neturi. Dabar Botus riboja tik taisyklė, kurią nustatė kitas „Helpovi“ arba kurios kilmė neaiški.",
       missingAdvice:
-        "Jei šie Botai veikia per šį „Novogent“, jis grąžins taisyklę per minutę. Jei įspėjimas neišnyksta, Botai dabar veikia per kitą „Novogent“: sustabdykite jį arba įjunkite taisyklę ir ten.",
+        "Jei šie Botai veikia per šį „Helpovi“, jis grąžins taisyklę per minutę. Jei įspėjimas neišnyksta, Botai dabar veikia per kitą „Helpovi“: sustabdykite jį arba įjunkite taisyklę ir ten.",
       unseen:
-        "Šios darbo erdvės taisyklė įjungta, bet „Novogent“ nepasiekia jūsų Botų „Hermes“ ir negali patikrinti, ar taisyklė ten yra.",
+        "Šios darbo erdvės taisyklė įjungta, bet „Helpovi“ nepasiekia jūsų Botų „Hermes“ ir negali patikrinti, ar taisyklė ten yra.",
       unseenAdvice: "Patikrinkite, ar „Hermes“ įdiegtas ir veikia serveryje.",
       lifted: "Ta taisyklė pašalinta. Jūsų Botai vėl gali dirbti ir kituose kompiuteriuose.",
     },
@@ -811,10 +811,10 @@ export const company: Translated = {
       remove: "Pašalinti taisyklę „{{rule}}“",
       removed: "Pašalinta. Botai vėl gali tai daryti.",
       removedLater:
-        "Pašalinta čia. Ten, kur „Hermes“ nepasiekiamas, taisyklė galioja, kol „Novogent“ jį vėl pasieks.",
+        "Pašalinta čia. Ten, kur „Hermes“ nepasiekiamas, taisyklė galioja, kol „Helpovi“ jį vėl pasieks.",
       added: "Pridėta. Galioja nuo kitos užklausos.",
       later:
-        "Pridėta čia. Dar galioja ne visur: negalima pasiekti kompiuterio, kuriame dirba jūsų Botai. Ten pradės galioti, kai „Novogent“ jį pasieks.",
+        "Pridėta čia. Dar galioja ne visur: negalima pasiekti kompiuterio, kuriame dirba jūsų Botai. Ten pradės galioti, kai „Helpovi“ jį pasieks.",
       failed: "Išsaugoti nepavyko. Bandykite dar kartą.",
       full: "Jau yra 100 taisyklių. Pirma vieną pašalinkite.",
       save: "Išsaugoti taisyklę",
@@ -882,7 +882,7 @@ export const company: Translated = {
         goes: "Tai praeitų. Jokia taisyklė nesustabdo.",
         refused: "Tai atmestų taisyklė „{{rule}}“.",
         unread:
-          "Tai būtų atmesta, nes Botų kompiuteryje negalima perskaityti taisyklių. „Novogent“ jas įrašys iš naujo, kai kitą kartą prisijungs.",
+          "Tai būtų atmesta, nes Botų kompiuteryje negalima perskaityti taisyklių. „Helpovi“ jas įrašys iš naujo, kai kitą kartą prisijungs.",
         failed: "„Hermes“ neatsakė. Bandykite dar kartą.",
       },
     },
@@ -1081,7 +1081,7 @@ export const company: Translated = {
     by: "Pristabdė {{name}}.",
     at: "Pristabdyta serveryje · {{time}}.",
     onServer: "Pristabdyta serveryje.",
-    holds: "„Novogent“ neleidžia pradėti naujų darbų. Jau pradėti gali būti užbaigti.",
+    holds: "„Helpovi“ neleidžia pradėti naujų darbų. Jau pradėti gali būti užbaigti.",
     paused: "Paprašyta pristabdyti darbo erdvę.",
     resumed: "Darbo erdvė nebepristabdyta.",
     requested: "Paprašyta pristabdyti",
@@ -1124,8 +1124,7 @@ export const company: Translated = {
     stoppedCount_other: "{{count}} Botų sustojo dėl biudžeto",
     lastFooter: "Rodomi limitai, galioję mėnesio pabaigoje ({{month}}).",
     notRecordedTitle: "Praėjusio mėnesio duomenų nėra",
-    notRecorded:
-      "„Novogent“ saugo išlaidas nuo to mėnesio, kai pirmą kartą nuskaitė Botų išlaidas.",
+    notRecorded: "„Helpovi“ saugo išlaidas nuo to mėnesio, kai pirmą kartą nuskaitė Botų išlaidas.",
     loadError:
       "Šiuo metu nepavyksta įkelti biudžeto. Patikrinkite, ar veikia serveris, ir bandykite dar kartą.",
     month: "{{month}}, iki šiandien",
@@ -1171,7 +1170,7 @@ export const company: Translated = {
       "Jo modelis veikia pagal prenumeratą arba neturi kainos, todėl šis biudžetas jo nesustabdys.",
     onPlan: "„{{service}}“ planas:",
     footer:
-      "Išlaidas pagal modelių kainas apytiksliai apskaičiuoja „Hermes“. Jos skaičiuojamos nuo tada, kai „Novogent“ jas pirmą kartą nuskaitė. Keisti biudžetus ir leisti sustojusiam Botui vėl dirbti gali tik savininkas.",
+      "Išlaidas pagal modelių kainas apytiksliai apskaičiuoja „Hermes“. Jos skaičiuojamos nuo tada, kai „Helpovi“ jas pirmą kartą nuskaitė. Keisti biudžetus ir leisti sustojusiam Botui vėl dirbti gali tik savininkas.",
     set: "Nustatyti",
     change: "Keisti",
     resume: "Tęsti",
@@ -1957,13 +1956,13 @@ export const company: Translated = {
       turnedOff: "{{name}} atšaukė Boto {{bot}} prieigą prie savo kompiuterio",
       used: "{{bot}} naudojosi žmogaus {{name}} kompiuteriu, kad atsakytų į žinutę",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} įjungė automatinius „Novogent“ saugos naujinius",
-      automaticOff: "{{name}} išjungė automatinius „Novogent“ saugos naujinius",
-      postponed: "{{name}} atidėjo „Novogent {{version}}“ diegimą",
-      asked: "{{name}} pradėjo diegti „Novogent {{version}}“",
-      installed: "„Novogent“ atnaujintas iš {{from}} į {{version}}",
-      failed: "Nepavyko įdiegti „Novogent {{version}}“, toliau veikia {{from}} versija",
+    helpoviUpdate: {
+      automaticOn: "{{name}} įjungė automatinius „Helpovi“ saugos naujinius",
+      automaticOff: "{{name}} išjungė automatinius „Helpovi“ saugos naujinius",
+      postponed: "{{name}} atidėjo „Helpovi {{version}}“ diegimą",
+      asked: "{{name}} pradėjo diegti „Helpovi {{version}}“",
+      installed: "„Helpovi“ atnaujintas iš {{from}} į {{version}}",
+      failed: "Nepavyko įdiegti „Helpovi {{version}}“, toliau veikia {{from}} versija",
     },
     undoneOwnComputerToast: "Anuliuota. Šios darbo erdvės taisyklė išjungta.",
     undoneChannelOwnerToast: "Anuliuota. Ten vėl sprendžia tie patys žmonės.",
@@ -1988,7 +1987,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} dalių nuo to laiko pasikeitė arba buvo nepasiekiamos, todėl liko, kaip yra.",
     someone: "Kažkas",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "kas sprendžia",
       spendLimitCents: "išlaidų limitas",

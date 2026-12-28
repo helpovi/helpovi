@@ -8,7 +8,7 @@ import {
   checkpoints,
   company,
   display,
-  novogentPlugin,
+  helpoviPlugin,
   parking,
   plansOnly,
   profiles,
@@ -17,7 +17,7 @@ import {
   skillWriting,
   terminalBackends,
   type HermesHub,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -87,9 +87,9 @@ export async function beginProfile(
     return provision.resume(hub, name, key, action.resume);
   // What this computer lacks altogether is refused before a Bot is made for it.
   if (place && (await placeStatus(hub, "default", place)) === "unavailable") throw noSuchPlace();
-  await novogentPlugin.requireInstalled(hub).catch(() => {
+  await helpoviPlugin.requireInstalled(hub).catch(() => {
     throw new ORPCError("PRECONDITION_FAILED", {
-      message: "Novogent's Hermes plugin is not installed.",
+      message: "Helpovi's Hermes plugin is not installed.",
     });
   });
   return provision
@@ -283,7 +283,7 @@ async function week(hub: HermesHub, profile: string, chat: { topic: string | nul
   };
 }
 
-const PUT_AWAY = "This Bot was deleted in Novogent and can still be restored.";
+const PUT_AWAY = "This Bot was deleted in Helpovi and can still be restored.";
 
 /**
  * Stops everything a Bot does and keeps all it has: new turns are refused, running ones end, its
@@ -388,9 +388,9 @@ export async function atProfile(
       return { op, look, change };
     }
     case "tools":
-      return { op, on: await novogentPlugin.isEnabled(hub, profile) };
+      return { op, on: await helpoviPlugin.isEnabled(hub, profile) };
     case "memory":
-      await novogentPlugin.setMemoryProvider(hub, profile, action.on);
+      await helpoviPlugin.setMemoryProvider(hub, profile, action.on);
       return { op };
     case "join": {
       const original = action.duplicateOf;
@@ -401,8 +401,8 @@ export async function atProfile(
         )
       )
         throw new ORPCError("CONFLICT");
-      await novogentPlugin.requireInstalled(hub);
-      await novogentPlugin.enable(hub, profile);
+      await helpoviPlugin.requireInstalled(hub);
+      await helpoviPlugin.enable(hub, profile);
       await company.setApprovalMode(hub.api, profile, action.approvalMode);
       await checkpoints.setFileSnapshots(hub.api, profile, action.fileSnapshots);
       await company.joinCompanySkills(hub, profile, action.reviewer, original?.name);
@@ -410,7 +410,7 @@ export async function atProfile(
       await company.widenSkillIndex(hub, profile);
       await company.keepGuide(hub, profile);
       await profiles.refreshPromptsAfterSave(hub, profile);
-      return { op, on: await novogentPlugin.isEnabled(hub, profile) };
+      return { op, on: await helpoviPlugin.isEnabled(hub, profile) };
     }
     case "model":
       await accounts.followMain(hub, profile);

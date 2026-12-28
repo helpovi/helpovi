@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Preskoči",
   welcome: {
-    title: "Spoznajte Novogent",
+    title: "Spoznajte Helpovi",
     body: "Boti, ki delajo za vas na vašem računalniku.",
     start: "Začni",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Prilagodite si ga",
     body: "Izberite jezik in videz. Kadar koli ju lahko spremenite v nastavitvah.",
     detected: "Izbrano po jeziku te naprave.",
-    fallback: "Novogent še ne govori jezika te naprave, zato začne v angleščini.",
+    fallback: "Helpovi še ne govori jezika te naprave, zato začne v angleščini.",
     continue: "Nadaljuj",
   },
   ready: {
     title: "Pripravljanje",
-    body: "Novogent se povezuje s Hermesom.",
+    body: "Helpovi se povezuje s Hermesom.",
     slow: "Še malo. Prvi zagon lahko traja minuto ali dve.",
     failedTitle: "Hermes ni dosegljiv",
     failedBody:
-      "Strežnik Novogent se ne more povezati s Hermesom. Preverite, ali Hermes deluje, in poskusite znova.",
+      "Strežnik Helpovi se ne more povezati s Hermesom. Preverite, ali Hermes deluje, in poskusite znova.",
     retry: "Poskusi znova",
     later: "Za zdaj preskoči",
   },
@@ -43,7 +43,7 @@ export const onboarding: Translated = {
     body: "To je prvi Bot, s katerim se boste pogovarjali. Ime mu lahko kadar koli spremenite.",
   },
   purpose: {
-    title: "Za kaj želite uporabljati Novogent?",
+    title: "Za kaj želite uporabljati Helpovi?",
     body: "Izbira vpliva na meni in prvi klepet z vašim Botom. Na voljo so vam vse funkcije.",
     personal: {
       title: "Osebni pomočnik",
@@ -107,7 +107,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Vaš delovni prostor se še pripravlja",
-    body: "Oseba, ki je namestila Novogent, še ni končala. Ko bo, se ta stran nadaljuje sama.",
+    body: "Oseba, ki je namestila Helpovi, še ni končala. Ko bo, se ta stran nadaljuje sama.",
     model: "Manjka še model, s katerim bodo Boti razmišljali.",
     bot: "Glavni Bot se še pripravlja.",
     lookAround: "Vseeno se razglej",

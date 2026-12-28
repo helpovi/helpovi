@@ -13,7 +13,7 @@ import { refreshPrompts } from "./profiles";
 /**
  * A profile whose conversations are kept apart. Hermes has one memory, one session search and one
  * background review per profile, none of which knows the person writing, so they are off for a Bot
- * several people work with. Novogent's plugin refuses the two tools (`hermes-plugin/apart.py`) as
+ * several people work with. Helpovi's plugin refuses the two tools (`hermes-plugin/apart.py`) as
  * soon as the mark below is there; the memory files leave the prompt here. The plugin goes on telling
  * the notes to the one person they come from (`hermes-plugin/own_notes.py`).
  */
@@ -34,7 +34,7 @@ const configSchema = z.object({
     .object({
       entries: z
         .object({
-          novogent: z
+          helpovi: z
             .object({ settings: z.object({ kept_apart: markSchema }).partial().nullish() })
             .nullish(),
         })
@@ -57,7 +57,7 @@ export async function isKeptApart(
     memory?.memory_enabled === false &&
     memory.user_profile_enabled === false &&
     auxiliary?.background_review?.enabled === false &&
-    plugins?.entries?.novogent?.settings?.kept_apart === "on"
+    plugins?.entries?.helpovi?.settings?.kept_apart === "on"
   );
 }
 
@@ -69,7 +69,7 @@ const save = (api: Pick<HermesApi, "request">, profile: string, config: Record<s
   });
 
 const mark = (kept_apart: "preparing" | "on") => ({
-  plugins: { entries: { novogent: { settings: { kept_apart } } } },
+  plugins: { entries: { helpovi: { settings: { kept_apart } } } },
 });
 
 const FILES = ["MEMORY.md", "USER.md"];

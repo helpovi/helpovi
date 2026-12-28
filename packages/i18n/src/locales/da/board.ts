@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Slip her",
   cardMenu: "Valgmuligheder for {{title}}",
   loadError: "Tavlen kunne ikke hentes.",
-  unreachable: "Der er ingen forbindelse til tavlen lige nu. Novogent bliver ved med at prøve.",
+  unreachable: "Der er ingen forbindelse til tavlen lige nu. Helpovi bliver ved med at prøve.",
   offline: "Nogle tavler er ikke tilgængelige. Der kan mangle opgaver på listen.",
   tasksUnavailable: "Opgaverne er ikke tilgængelige",
   unknownBot: "Ukendt Bot",
@@ -307,7 +307,7 @@ export const board: Translated = {
       "Sendt tilbage. Fortryd lægger opgaverne tilbage, hvor de var, men genoptager ikke stoppet arbejde.",
     undone: "Opgaverne er tilbage, hvor de var",
     undoUnread:
-      "Opgaven er færdig igen. Novogent kunne ikke se, hvilke senere opgaver der begyndte forfra, så tjek tavlen.",
+      "Opgaven er færdig igen. Helpovi kunne ikke se, hvilke senere opgaver der begyndte forfra, så tjek tavlen.",
     undoPart_one: "Én opgave kunne ikke lægges tilbage. Tjek den på tavlen.",
     undoPart_other: "{{count}} opgaver kunne ikke lægges tilbage. Tjek dem på tavlen.",
   },

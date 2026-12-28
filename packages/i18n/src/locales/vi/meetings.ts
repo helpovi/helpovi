@@ -20,7 +20,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} không tham gia cuộc gọi ở đây được",
-    body: "Máy tính của Bot, hoặc phiên bản tiện ích Google Meet trên đó, không dùng được. Một bản cập nhật Novogent có thể giúp lại.",
+    body: "Máy tính của Bot, hoặc phiên bản tiện ích Google Meet trên đó, không dùng được. Một bản cập nhật Helpovi có thể giúp lại.",
   },
   away: "Máy tính của {{name}} hiện không phản hồi nên không tham gia cuộc gọi được.",
   noRight:

@@ -1,10 +1,10 @@
-import type { AppSummary } from "@novogent/api/schemas/apps";
-import { personId } from "@novogent/api/schemas/person";
-import { useAppAudience, useAudienceWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { SearchField } from "@novogent/ui/components/search-field";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Switch } from "@novogent/ui/components/switch";
+import type { AppSummary } from "@helpovi/api/schemas/apps";
+import { personId } from "@helpovi/api/schemas/person";
+import { useAppAudience, useAudienceWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { SearchField } from "@helpovi/ui/components/search-field";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Switch } from "@helpovi/ui/components/switch";
 import { Building2, Lock, Users } from "lucide-react";
 import { useState } from "react";
 

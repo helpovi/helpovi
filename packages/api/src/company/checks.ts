@@ -1,14 +1,14 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
+import type { Database } from "@helpovi/db";
 import {
   cardCheck,
   cardVerdict,
   type CheckedLine,
   type RestartedCard,
-} from "@novogent/db/schema/checks";
-import { botBinding } from "@novogent/db/schema/installations";
-import { kanban } from "@novogent/hermes";
+} from "@helpovi/db/schema/checks";
+import { botBinding } from "@helpovi/db/schema/installations";
+import { kanban } from "@helpovi/hermes";
 import { and, asc, eq, isNotNull, isNull } from "drizzle-orm";
 
 import { accessFor } from "../access/access";

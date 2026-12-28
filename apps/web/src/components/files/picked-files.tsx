@@ -1,5 +1,5 @@
-import { isImageType } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import { isImageType } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 

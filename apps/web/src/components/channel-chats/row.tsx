@@ -1,5 +1,5 @@
-import { useHasChannelChats } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useHasChannelChats } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { MessagesSquare } from "lucide-react";
 
 import { LinkRow, Tile } from "@/components/settings/list";

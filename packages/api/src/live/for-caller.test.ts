@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 import { setTimeout as wait } from "node:timers/promises";
 
-import { accessChanged } from "@novogent/auth/bot-access";
-import { botBinding } from "@novogent/db/schema/installations";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { accessChanged } from "@helpovi/auth/bot-access";
+import { botBinding } from "@helpovi/db/schema/installations";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { eq } from "drizzle-orm";
 
 import { testConversation, testGrant, testPerson } from "../access/access.fixtures";

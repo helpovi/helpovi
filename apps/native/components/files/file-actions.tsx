@@ -1,6 +1,6 @@
-import { filePageAddress, nameOf } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
+import { filePageAddress, nameOf } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
 import { Check, Link2, PackageOpen, Share, SquareArrowOutUpRight } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { View } from "react-native";

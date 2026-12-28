@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { OrgMember } from "@novogent/api/schemas/organization";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
 
 import {
   botGoals,

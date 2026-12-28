@@ -38,7 +38,7 @@ declare class ApplePushModule extends NativeModule {
 }
 
 /** What an iPhone signs up at the relay with. Null on Android, and in an app built before it. */
-export const ApplePush = requireOptionalNativeModule<ApplePushModule>("NovogentApplePush");
+export const ApplePush = requireOptionalNativeModule<ApplePushModule>("HelpoviApplePush");
 
 /** Web Push on Android (ADR-018). Null on an iPhone, and in an app built before this module. */
-export const Push = requireOptionalNativeModule<PushModule>("NovogentPush");
+export const Push = requireOptionalNativeModule<PushModule>("HelpoviPush");

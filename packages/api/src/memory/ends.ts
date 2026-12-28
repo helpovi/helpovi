@@ -1,13 +1,13 @@
-import type { Database } from "@novogent/db";
-import { memoryEnd } from "@novogent/db/schema/memory-notes";
-import { endKey, type EndedSource } from "@novogent/memory";
+import type { Database } from "@helpovi/db";
+import { memoryEnd } from "@helpovi/db/schema/memory-notes";
+import { endKey, type EndedSource } from "@helpovi/memory";
 import { and, desc, eq, inArray, lt } from "drizzle-orm";
 
 import { companyZone } from "../company/clock";
 import { dayKey } from "../schemas/time-zone";
 
 // The last day a fact holds (ADR-026). The memory service keeps no date with a fact, so the day is
-// Novogent's own record under the fact's memory and id. From the next day on the company's clock no
+// Helpovi's own record under the fact's memory and id. From the next day on the company's clock no
 // Bot is given the fact, and its page lists it as ended, where a person brings it back or removes it.
 
 type Reader = Pick<Database, "select">;

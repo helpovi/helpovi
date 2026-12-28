@@ -1,6 +1,6 @@
-import type { PageFindings, PageProof } from "@novogent/api/schemas/pages";
-import { pageWidth } from "@novogent/core";
-import { usePageProofs } from "@novogent/core/queries";
+import type { PageFindings, PageProof } from "@helpovi/api/schemas/pages";
+import { pageWidth } from "@helpovi/core";
+import { usePageProofs } from "@helpovi/core/queries";
 import { useCallback, useEffect, useRef } from "react";
 import { AppState, View } from "react-native";
 import { ScopedTheme } from "uniwind";

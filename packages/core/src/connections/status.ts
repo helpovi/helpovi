@@ -2,7 +2,7 @@ import type {
   BotConnection,
   ConnectionHealth,
   SignInFailure,
-} from "@novogent/api/schemas/connections";
+} from "@helpovi/api/schemas/connections";
 
 /** What the Bot page's Connections tile says under its label. */
 export type ConnectionsTileNote =

@@ -1,14 +1,14 @@
-import type { Release } from "@novogent/core";
-import { useWhatsNew } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Release } from "@helpovi/core";
+import { useWhatsNew } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useRouter } from "@tanstack/react-router";
 import { ChevronRight, Sparkles } from "lucide-react";
 
 import { Sheet } from "@/components/bot-page/sheet";
 
-/** Opens "What's new" once after Novogent is updated, on whichever device the person uses next. */
+/** Opens "What's new" once after Helpovi is updated, on whichever device the person uses next. */
 export function WhatsNewOnUpdate() {
   const news = useWhatsNew();
   if (!news) return null;

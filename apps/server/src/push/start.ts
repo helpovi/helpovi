@@ -1,8 +1,8 @@
-import { startNotifications } from "@novogent/api/push/notifier";
-import { pushSubject } from "@novogent/api/push/web-push";
-import { trustedOriginsFor } from "@novogent/auth";
-import { noteText } from "@novogent/core/notifications";
-import { loadFixedT, pickLanguage, type Language } from "@novogent/i18n/catalog";
+import { startNotifications } from "@helpovi/api/push/notifier";
+import { pushSubject } from "@helpovi/api/push/web-push";
+import { trustedOriginsFor } from "@helpovi/auth";
+import { noteText } from "@helpovi/core/notifications";
+import { loadFixedT, pickLanguage, type Language } from "@helpovi/i18n/catalog";
 
 import type { Services } from "../services";
 

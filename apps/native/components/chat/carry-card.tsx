@@ -1,9 +1,9 @@
-import type { CarryOn } from "@novogent/api/schemas/carry-on";
-import type { Reader } from "@novogent/core";
-import { useCarryOn } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Notice } from "@novogent/ui-native/components/states";
+import type { CarryOn } from "@helpovi/api/schemas/carry-on";
+import type { Reader } from "@helpovi/core";
+import { useCarryOn } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Notice } from "@helpovi/ui-native/components/states";
 import { Hourglass, RotateCw } from "lucide-react-native";
 import { View } from "react-native";
 

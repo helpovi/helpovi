@@ -1,5 +1,5 @@
-import type { ChatInfo } from "@novogent/api/schemas/chat";
-import type { MemoryStanding } from "@novogent/api/schemas/missing-parts";
+import type { ChatInfo } from "@helpovi/api/schemas/chat";
+import type { MemoryStanding } from "@helpovi/api/schemas/missing-parts";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
 import { costlyReply } from "../index.ts";

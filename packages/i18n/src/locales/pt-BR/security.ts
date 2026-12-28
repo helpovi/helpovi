@@ -42,7 +42,7 @@ export const security: Translated = {
   authenticator: {
     title: "App autenticador",
     footer:
-      "Depois da senha, o Novogent pede o código que um app no seu celular mostra. Uma chave de acesso não precisa de código.",
+      "Depois da senha, o Helpovi pede o código que um app no seu celular mostra. Uma chave de acesso não precisa de código.",
     on: "Ativado",
     off: "Desativado",
     needsPassword: "Defina primeiro uma senha. Uma chave de acesso não precisa de código.",
@@ -61,11 +61,11 @@ export const security: Translated = {
     download: "Baixar",
     share: "Salvar ou compartilhar",
     saved: "Já salvei",
-    fileName: "novogent-codigos-de-backup",
-    appTitle: "Adicione o Novogent ao seu app",
+    fileName: "helpovi-codigos-de-backup",
+    appTitle: "Adicione o Helpovi ao seu app",
     appBody: "Escaneie isto com o app autenticador e digite os seis dígitos que ele mostrar.",
     appHere:
-      "Adicione o Novogent ao app autenticador deste celular e digite os seis dígitos que ele mostrar.",
+      "Adicione o Helpovi ao app autenticador deste celular e digite os seis dígitos que ele mostrar.",
     openApp: "Abrir no app",
     noApp: "Nenhum app neste celular recebe a chave. Copie e adicione manualmente.",
     key: "Ou digite esta chave",
@@ -82,16 +82,16 @@ export const security: Translated = {
     scan: "Escaneie este código com o celular. Ele funciona uma vez, por cinco minutos, e entra no celular com sua conta, então não mostre a mais ninguém.",
     done: "Login feito no seu celular.",
     unreachable:
-      "Um celular ainda não consegue acessar este Novogent, porque ele responde só no próprio computador. O proprietário pode mudar isso em Configurações > Acesso remoto.",
+      "Um celular ainda não consegue acessar este Helpovi, porque ele responde só no próprio computador. O proprietário pode mudar isso em Configurações > Acesso remoto.",
     failed: "Não foi possível gerar o código. Confira a conexão e tente de novo.",
   },
   devices: {
-    phoneApp: "App do Novogent para celular",
+    phoneApp: "App do Helpovi para celular",
     title: "Dispositivos",
     footer: "Ao sair de um dispositivo, você encerra a sessão nele. Dá para entrar de novo depois.",
     thisDevice: "Este dispositivo",
     lastActive: "Última atividade: {{time}}",
-    desktop: "App do Novogent para computador",
+    desktop: "App do Helpovi para computador",
     unknown: "Dispositivo desconhecido",
     signOut: "Sair",
     signOutOthers: "Sair de todos os outros dispositivos",

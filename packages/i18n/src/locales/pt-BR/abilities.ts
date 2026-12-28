@@ -84,7 +84,7 @@ export const abilities: Translated = {
     installFailed: "Não foi possível instalar. Tente de novo.",
     blocked: "O Hermes encontrou algo perigoso nesta habilidade, então ela não pode ser instalada.",
     ownerOnly:
-      "Só quem instalou o Novogent pode instalar habilidades, porque isso adiciona arquivos escritos por outras pessoas.",
+      "Só quem instalou o Helpovi pode instalar habilidades, porque isso adiciona arquivos escritos por outras pessoas.",
     trust: {
       builtin: "Vem com o Hermes",
       trusted: "De uma fonte confiável",
@@ -109,7 +109,7 @@ export const abilities: Translated = {
       "Nenhum plugin ainda. Os plugins do catálogo do Hermes dão novas ferramentas a {{name}}.",
     open: "Encontrar plugins",
     ownerOnly:
-      "Só quem instalou o Novogent pode ativar ou desativar plugins, porque eles executam código próprio no servidor.",
+      "Só quem instalou o Helpovi pode ativar ou desativar plugins, porque eles executam código próprio no servidor.",
     changeFailed: "Não foi possível alterar {{plugin}}. Tente de novo.",
     removed: "Saiu do catálogo do Hermes depois de instalado",
     fromGit: "Instalado do próprio endereço, não do catálogo",
@@ -181,7 +181,7 @@ export const abilities: Translated = {
         "Não foi possível instalar. O Hermes pode ter recusado o plugin na verificação, ou o download falhou.",
       tooNew: "Precisa de um Hermes mais novo que o deste servidor.",
       ownerOnly:
-        "Só quem instalou o Novogent pode instalar plugins, porque eles executam código escrito por outras pessoas.",
+        "Só quem instalou o Helpovi pode instalar plugins, porque eles executam código escrito por outras pessoas.",
       tier: {
         official: "Feito pelo Hermes",
         verified: "Verificado pelo Hermes",
@@ -243,7 +243,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "O texto é um só para todos os Bots que usam a habilidade, então só um proprietário deste espaço de trabalho pode alterar. Você ainda pode ativar ou desativar para os seus Bots.",
     ownerOnly:
-      "Só quem instalou o Novogent pode ativar esta habilidade para mais Bots, porque ela foi escrita por outras pessoas.",
+      "Só quem instalou o Helpovi pode ativar esta habilidade para mais Bots, porque ela foi escrita por outras pessoas.",
   },
   skill: {
     content: "O que diz",
@@ -281,7 +281,7 @@ export const abilities: Translated = {
     setUp: "Configurar",
     setUpInModels: "Configurar em Modelos",
     ownerOnly:
-      "Só quem instalou o Novogent pode ativar isto, porque instala um programa no servidor.",
+      "Só quem instalou o Helpovi pode ativar isto, porque instala um programa no servidor.",
     settingUp: "{{name}} está preparando a ferramenta {{tool}}. Pode levar alguns minutos.",
     changeFailed: "Não foi possível alterar {{tool}}. Tente de novo.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -300,9 +300,9 @@ export const abilities: Translated = {
     loadFailed: "Não é possível carregar os serviços agora.",
     none: "Não há serviço para escolher para esta ferramenta.",
     onlyElsewhere:
-      "Todos os serviços para isto exigem um login que o Novogent não consegue fazer aqui: {{services}}.",
+      "Todos os serviços para isto exigem um login que o Helpovi não consegue fazer aqui: {{services}}.",
     elsewhere:
-      "Também disponíveis, com um login que o Novogent não consegue fazer aqui: {{services}}.",
+      "Também disponíveis, com um login que o Helpovi não consegue fazer aqui: {{services}}.",
     state: {
       ready: "Pronto para usar.",
       values: "Faltam as chaves.",
@@ -317,7 +317,7 @@ export const abilities: Translated = {
     save: "Salvar",
     saving: "Salvando…",
     ownerOnly:
-      "Só quem instalou o Novogent pode conectar um serviço, porque usar as chaves dele pode custar dinheiro.",
+      "Só quem instalou o Helpovi pode conectar um serviço, porque usar as chaves dele pode custar dinheiro.",
     refused: "O Hermes não aceitou um dos valores. Confira e tente de novo.",
     failed: "Não foi possível configurar. Tente de novo.",
     stillNeeds: "Ainda faltam as chaves de {{service}}.",

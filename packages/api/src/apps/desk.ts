@@ -2,9 +2,9 @@ import { ORPCError } from "@orpc/server";
 import { createHash, randomBytes } from "node:crypto";
 import { extname } from "node:path";
 
-import type { Database } from "@novogent/db";
-import { openAccount } from "@novogent/auth/people";
-import { user } from "@novogent/db/schema/auth";
+import type { Database } from "@helpovi/db";
+import { openAccount } from "@helpovi/auth/people";
+import { user } from "@helpovi/db/schema/auth";
 import {
   appFile,
   appProblem,
@@ -13,9 +13,9 @@ import {
   type StoredAppFile,
   type StoredAppProblem,
   type StoredCollectionAccess,
-} from "@novogent/db/schema/apps";
-import { appBackends, type HermesHub } from "@novogent/hermes";
-import { pageFonts, type PageFontFamily } from "@novogent/tokens/page";
+} from "@helpovi/db/schema/apps";
+import { appBackends, type HermesHub } from "@helpovi/hermes";
+import { pageFonts, type PageFontFamily } from "@helpovi/tokens/page";
 import { asc, count, desc, eq, inArray, sql } from "drizzle-orm";
 
 import { unpackSource } from "../company/app-source-actions";
@@ -28,7 +28,7 @@ import { activeBinding } from "../company/bindings";
 import { placeAway } from "../company/command-place";
 import { companyHomes, type CompanySource } from "../company/installations";
 import { locateProfile } from "../company/profile-dispatch";
-import { type Actor, type Tx } from "@novogent/db/audit";
+import { type Actor, type Tx } from "@helpovi/db/audit";
 import {
   APP_MANIFEST,
   type AppAskState,
@@ -302,7 +302,7 @@ function buildProblems(
     if (!found)
       problems.push({
         file: APP_MANIFEST,
-        message: `No action an app may call is named ${pattern}. Find the names with find_novogent_action; owner-only actions are not for apps.`,
+        message: `No action an app may call is named ${pattern}. Find the names with find_helpovi_action; owner-only actions are not for apps.`,
       });
   }
   return problems;
@@ -693,7 +693,7 @@ export class AppDesk extends CompanyDesk {
           (latest.folder !== folderPath || latest.sourceInstallationId !== selected)
         )
           throw new AppRefused(
-            `The name ${manifest.name} is taken by the app published from ${latest.folder}. Give this page a "name" of its own in its novogent-app block, or that name to replace the app.`,
+            `The name ${manifest.name} is taken by the app published from ${latest.folder}. Give this page a "name" of its own in its helpovi-app block, or that name to replace the app.`,
           );
         return;
       }

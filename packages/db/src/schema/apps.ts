@@ -74,7 +74,7 @@ export const appVersion = sqliteTable(
     actions: text("actions", { mode: "json" }).$type<string[]>().default([]).notNull(),
     /** The origins outside the company the app's page may reach. */
     network: text("network", { mode: "json" }).$type<string[]>().default([]).notNull(),
-    /** Whether the app's page may ask a model (`novogent.ask`), within the app's daily limits. */
+    /** Whether the app's page may ask a model (`helpovi.ask`), within the app's daily limits. */
     ask: integer("ask", { mode: "boolean" }).default(false).notNull(),
     collections: text("collections", { mode: "json" })
       .$type<Record<string, StoredAppCollection>>()

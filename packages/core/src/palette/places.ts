@@ -1,4 +1,4 @@
-import type { MenuPage } from "@novogent/api/schemas/menu";
+import type { MenuPage } from "@helpovi/api/schemas/menu";
 
 import { RAIL_PAGES, type RailPage } from "../menu-pages.ts";
 import { SETTINGS_PLACES, type SettingsPlace } from "../settings/sections.ts";

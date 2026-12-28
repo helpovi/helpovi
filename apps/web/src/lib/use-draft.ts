@@ -1,12 +1,12 @@
-import { DRAFT_MAX_CHARS } from "@novogent/api/schemas/drafts";
+import { DRAFT_MAX_CHARS } from "@helpovi/api/schemas/drafts";
 import {
   MAX_QUOTES,
   NO_DRAFT,
   syncedDrafts,
   type DraftAccount,
   type DraftQuote,
-} from "@novogent/core";
-import { useSyncedDraft } from "@novogent/core/queries";
+} from "@helpovi/core";
+import { useSyncedDraft } from "@helpovi/core/queries";
 
 import { client, parting } from "@/utils/orpc";
 

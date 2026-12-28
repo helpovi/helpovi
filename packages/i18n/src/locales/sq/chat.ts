@@ -467,7 +467,7 @@ export const chat: Translated = {
   picture: "Imazh nga {{name}}",
   pictureFailed: "Ky imazh nuk shfaqet dot",
   pictureElsewhere:
-    "Skedari {{name}} ndodhet në kompjuterin ku punon Novogent dhe nuk shfaqet dot këtu. Shihet në aplikacionin Novogent të atij kompjuteri.",
+    "Skedari {{name}} ndodhet në kompjuterin ku punon Helpovi dhe nuk shfaqet dot këtu. Shihet në aplikacionin Helpovi të atij kompjuteri.",
   pictureGone: "Skedari {{name}} nuk është më në këtë kompjuter.",
   replyFile: {
     download: "Shkarko",
@@ -930,7 +930,7 @@ export const chat: Translated = {
       paused: "Hapësira e punës ishte në pauzë.",
       budget: "Boti e kishte mbaruar buxhetin.",
       unreachable: "Boti nuk u përgjigj.",
-      missed: "Novogent ishte i fikur në atë kohë dhe një ditë pas saj.",
+      missed: "Helpovi ishte i fikur në atë kohë dhe një ditë pas saj.",
       refused: "Biseda nuk e pranoi mesazhin.",
       unknown: "Lidhja u ndërpre ndërsa po nisej. Shiko në bisedë para se ta dërgosh përsëri.",
       old: "Boti punon përsëri, por mesazhi është më i vjetër se një ditë.",

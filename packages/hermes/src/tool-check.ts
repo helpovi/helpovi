@@ -5,9 +5,9 @@ import { assertProfileName } from "./profile-name";
 
 // Whether a toolset can run where the Bot lives, which Hermes's own list does not say: it calls one
 // configured when its service needs nothing more, also where the program or the screen is missing.
-// Novogent's plugin runs the checks Hermes builds a Bot's tool list from.
+// Helpovi's plugin runs the checks Hermes builds a Bot's tool list from.
 
-const PLUGIN = "/api/plugins/novogent/tools";
+const PLUGIN = "/api/plugins/helpovi/tools";
 type Api = Pick<HermesApi, "request">;
 
 export interface ToolChecks {

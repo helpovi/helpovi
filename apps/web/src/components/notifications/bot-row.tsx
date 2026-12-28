@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { useBotNote } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { useBotNote } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { Bell } from "lucide-react";
 
 import { Tile } from "@/components/settings/list";

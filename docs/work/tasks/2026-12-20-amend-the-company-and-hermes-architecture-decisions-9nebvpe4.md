@@ -59,7 +59,7 @@ Give every owner the same answer to who owns a company, a Bot, and a remote acti
 
 ## Scope
 
-Edit the governing records in `.agents/skills/novogent/decisions/` in place. Apply these proposed amendments.
+Edit the governing records in `.agents/skills/helpovi/decisions/` in place. Apply these proposed amendments.
 
 - ADR-005 keeps one company server and one company database. Allow one or more enrolled Hermes roots on the same host or different hosts. Specify which records stay central, what travels, where it persists, and how disconnect affects access. Separate companies stay separate.
 - ADR-007 keeps Hermes's version-matched client at the execution host. Keep gateway tickets local and single use. Define how the company authenticates a host, scopes authority, detects the wrong installation, and revokes access. ADR-013 covers remote access, callbacks, and signed hooks. Preserve the client boundary in ADR-010.

@@ -10,14 +10,13 @@ export const settings: Translated = {
     start: "Sewwi l-konnessjoni",
     running: "Qed tissewwa…",
     reason: "Messaġġ minn Hermes",
-    done: "It-tiswija rnexxiet. Novogent reġa’ qabad ma’ Hermes.",
-    restarting: "It-tiswija rnexxiet. Novogent qed jirristartja…",
-    notDone:
-      "Novogent għadu ma jistax jaqbad ma’ Hermes. Ir-raġuni tidher fl-aħħar passi hawn fuq.",
+    done: "It-tiswija rnexxiet. Helpovi reġa’ qabad ma’ Hermes.",
+    restarting: "It-tiswija rnexxiet. Helpovi qed jirristartja…",
+    notDone: "Helpovi għadu ma jistax jaqbad ma’ Hermes. Ir-raġuni tidher fl-aħħar passi hawn fuq.",
     failed: "It-tiswija waqfet qabel ma tlestiet. Erġa’ pprova.",
-    notInstalled: "Dan is-server mhux qed jaħdem minn installazzjoni li Novogent jista’ jsewwi.",
+    notInstalled: "Dan is-server mhux qed jaħdem minn installazzjoni li Helpovi jista’ jsewwi.",
   },
-  readOnly: "Dan jista’ jbiddlu biss min installa Novogent.",
+  readOnly: "Dan jista’ jbiddlu biss min installa Helpovi.",
   mainBot: {
     fallback: "Bot prinċipali",
   },
@@ -138,8 +137,7 @@ export const settings: Translated = {
     choose: "Agħżel stampa",
     change: "Ibdel",
     remove: "Neħħi",
-    unreadable:
-      "Novogent ma jistax jaqra dan il-fajl bħala stampa. Agħżel PNG, JPEG, WebP jew SVG.",
+    unreadable: "Helpovi ma jistax jaqra dan il-fajl bħala stampa. Agħżel PNG, JPEG, WebP jew SVG.",
   },
   profile: {
     title: "Profil",
@@ -170,27 +168,27 @@ export const settings: Translated = {
   backups: {
     title: "Backups",
     intro:
-      "Skont l-iskeda tiegħek, Novogent jagħmel backup tar-rekords, il-kontijiet, il-folder tax-xogħol u l-memorja tal-ispazju tax-xogħol. Jagħmel backup ukoll tal-Bots, il-konversazzjonijiet u r-rutini fuq kull kompjuter konness.",
+      "Skont l-iskeda tiegħek, Helpovi jagħmel backup tar-rekords, il-kontijiet, il-folder tax-xogħol u l-memorja tal-ispazju tax-xogħol. Jagħmel backup ukoll tal-Bots, il-konversazzjonijiet u r-rutini fuq kull kompjuter konness.",
     unavailable:
-      "Dan is-server jaħdem mingħajr folder tal-installazzjoni, għalhekk ma jagħmilx backups. Waqqaf Novogent u kkopja l-folder tad-dejta tiegħu int.",
+      "Dan is-server jaħdem mingħajr folder tal-installazzjoni, għalhekk ma jagħmilx backups. Waqqaf Helpovi u kkopja l-folder tad-dejta tiegħu int.",
     unavailableRestore:
-      "Biex tmur lura għal stat ta’ qabel, waqqaf Novogent, erġa’ poġġi l-folder tad-dejta mill-kopja tiegħek, u erġa’ ibdieh.",
+      "Biex tmur lura għal stat ta’ qabel, waqqaf Helpovi, erġa’ poġġi l-folder tad-dejta mill-kopja tiegħek, u erġa’ ibdieh.",
     off: {
       title: "Agħmel backup tal-ispazju tax-xogħol bi skeda",
-      body: "Kull backup hu kriptat b’ċavetta tal-irkupru li żżomm int biss. Mingħajrha ħadd ma jiftaħ backup, lanqas Novogent.",
+      body: "Kull backup hu kriptat b’ċavetta tal-irkupru li żżomm int biss. Mingħajrha ħadd ma jiftaħ backup, lanqas Helpovi.",
       start: "Ixgħel il-backups",
     },
     key: {
       title: "Iċ-ċavetta tal-irkupru tiegħek",
-      body: "Żommha f’password manager, jew ipprintjaha u erfagħha f’post sigur. Tiftaħ kull backup li jsir minn issa ’l quddiem. Novogent ma jżommhiex u ma jerġax juriha.",
+      body: "Żommha f’password manager, jew ipprintjaha u erfagħha f’post sigur. Tiftaħ kull backup li jsir minn issa ’l quddiem. Helpovi ma jżommhiex u ma jerġax juriha.",
       replacing:
         "Il-backups li saru qabel jinfetħu biss biċ-ċavetta l-qadima. Żommha sakemm ma jibqa’ l-ebda wieħed minnhom.",
       copy: "Ikkopja",
       copied: "Ikkupjata",
       save: "Issejvja bħala fajl",
-      fileName: "novogent-cavetta-tal-irkupru.txt",
+      fileName: "helpovi-cavetta-tal-irkupru.txt",
       fileText:
-        "# Ċavetta tal-irkupru ta’ Novogent\n# Tiftaħ il-backups li saru biha: novogent restore --key-file <dan il-fajl>, jew age -d -i <dan il-fajl>.\n{{key}}\n",
+        "# Ċavetta tal-irkupru ta’ Helpovi\n# Tiftaħ il-backups li saru biha: helpovi restore --key-file <dan il-fajl>, jew age -d -i <dan il-fajl>.\n{{key}}\n",
       saved: "Issejvjajt iċ-ċavetta tal-irkupru",
       turnOn: "Ixgħel il-backups",
       useNew: "Uża ċ-ċavetta l-ġdida",
@@ -208,7 +206,7 @@ export const settings: Translated = {
     },
     steps: {
       hermes: "Qed isir backup tal-Bots",
-      database: "Qed isir backup tar-rekords ta’ Novogent",
+      database: "Qed isir backup tar-rekords ta’ Helpovi",
       memory: "Qed isir backup tal-memorja",
       archive: "Il-backup qed jiġi kriptat",
       folder: "Qed jiġi kkupjat fil-folder",
@@ -221,7 +219,7 @@ export const settings: Translated = {
       changed:
         "Kien hemm Bots qed jaħdmu waqt li kien qed isir il-backup, għalhekk ma nżamm l-ebda backup. Erġa’ pprova meta jkunu lesti.",
       hermes: "Hermes ma setax jagħmel backup tiegħu nnifsu. Ara li qed jaħdem u erġa’ pprova.",
-      database: "Ir-rekords ta’ Novogent ma nqrawx.",
+      database: "Ir-rekords ta’ Helpovi ma nqrawx.",
       archive: "Il-backup ma nkitibx. Ara kemm hemm spazju liberu fuq id-disk tas-server.",
     },
     missingMachines:
@@ -230,15 +228,15 @@ export const settings: Translated = {
       "Id-database tal-memorja mhix fl-aħħar backup, għax is-servizz tal-memorja ma kienx qed jaħdem. Ara Settings > Memorja.",
     missingHermesFiles: "Hermes ħalla xi fajls barra mill-aħħar backup. Il-bqija qiegħed fih.",
     missingMemoryElsewhere:
-      "Il-memorja taħdem bħala servizz għaliha li Novogent ma jistax jagħmel backup tiegħu minn hawn, għalhekk id-database tagħha mhix fil-backup. Agħmel backup tagħha fejn taħdem. Irkupru jħalliha kif inhi.",
+      "Il-memorja taħdem bħala servizz għaliha li Helpovi ma jistax jagħmel backup tiegħu minn hawn, għalhekk id-database tagħha mhix fil-backup. Agħmel backup tagħha fejn taħdem. Irkupru jħalliha kif inhi.",
     sameVolume:
-      "Novogent jaħdem f’container, u dawn il-backups qegħdin fl-istess volum bħall-ispazju tax-xogħol. Jekk jintilef dak il-volum, jintilfu huma wkoll. Issettja “Ikkopja f’ħażna S3” hawn taħt, jew niżżel backup u żommu x’imkien ieħor.",
+      "Helpovi jaħdem f’container, u dawn il-backups qegħdin fl-istess volum bħall-ispazju tax-xogħol. Jekk jintilef dak il-volum, jintilfu huma wkoll. Issettja “Ikkopja f’ħażna S3” hawn taħt, jew niżżel backup u żommu x’imkien ieħor.",
     leftOut: {
       title: "Mhux fil-backup",
       signIns: "Is-siti li l-Bots daħlu fihom fil-browser tagħhom. Wara irkupru, erġa’ daħħalhom.",
       downloads:
         "Dak li l-għodod tal-Bots jistgħu jerġgħu jniżżlu, bħal mudelli lokali, programmi u caches. L-ewwel użu wara irkupru jdum iktar.",
-      memory: "Id-database ta’ servizz tal-memorja li Novogent ma jħaddimx hu.",
+      memory: "Id-database ta’ servizz tal-memorja li Helpovi ma jħaddimx hu.",
     },
     folderFailed: "L-aħħar backup ma ġiex ikkupjat fil-folder.",
     s3Failed: "L-aħħar backup ma ttellax fil-ħażna.",
@@ -290,12 +288,12 @@ export const settings: Translated = {
       footer:
         "Folder fuq il-kompjuter tas-server, bħal disk ieħor jew folder li ttella’ app tas-sinkronizzazzjoni. Kull backup jiġi kkupjat hemm ukoll.",
       label: "Folder",
-      hint: "Il-path sħiħ ta’ folder li jeżisti, bħal /mnt/backup/novogent",
+      hint: "Il-path sħiħ ta’ folder li jeżisti, bħal /mnt/backup/helpovi",
       none: "M’hemmx",
       save: "Issejvja",
       remove: "Tibqax tikkopja",
       unwritable:
-        "Novogent ma jistax jikteb f’dan il-folder. Ara li jeżisti u li s-server għandu permess jikteb fih.",
+        "Helpovi ma jistax jikteb f’dan il-folder. Ara li jeżisti u li s-server għandu permess jikteb fih.",
     },
     s3: {
       title: "Ikkopja f’ħażna S3",
@@ -308,7 +306,7 @@ export const settings: Translated = {
       regionHint: "auto għal Cloudflare R2",
       bucket: "Bucket",
       prefix: "Folder fil-bucket",
-      prefixHint: "Mhux obbligatorju. Jispiċċa b’/, bħal novogent/",
+      prefixHint: "Mhux obbligatorju. Jispiċċa b’/, bħal helpovi/",
       accessKeyId: "ID taċ-ċavetta tal-aċċess",
       secretAccessKey: "Ċavetta sigrieta tal-aċċess",
       secretKept: "Ħallih vojt biex iżżomm dik issejvjata",
@@ -328,16 +326,16 @@ export const settings: Translated = {
     restore: {
       title: "Irkupru",
       footer:
-        "L-ewwel Novogent jagħmel backup ta’ dan is-server, biex tkun tista’ treġġa’ lura l-irkupru. L-irkupru jibdel id-dejta tal-ispazju tax-xogħol u joħroġ lil kulħadd mill-kont. Bot li ttieħed mingħand xi ħadd wara l-backup ma jerġax imur għandu. Fuq kompjuter ġdid, għall-ewwel iżommu l-Bots tagħhom is-sidien biss. Bil-buttuna Reġġa’ lura taħt “L-aħħar bidliet fl-organigramma”, fl-Organigramma, kulħadd jerġa’ jieħu tiegħu f’daqqa.",
+        "L-ewwel Helpovi jagħmel backup ta’ dan is-server, biex tkun tista’ treġġa’ lura l-irkupru. L-irkupru jibdel id-dejta tal-ispazju tax-xogħol u joħroġ lil kulħadd mill-kont. Bot li ttieħed mingħand xi ħadd wara l-backup ma jerġax imur għandu. Fuq kompjuter ġdid, għall-ewwel iżommu l-Bots tagħhom is-sidien biss. Bil-buttuna Reġġa’ lura taħt “L-aħħar bidliet fl-organigramma”, fl-Organigramma, kulħadd jerġa’ jieħu tiegħu f’daqqa.",
       pairing:
-        "Fuq kull kompjuter imqabbad, iftaħ l-app tad-desktop ta’ Novogent. Uża l-arkivju ta’ dak il-kompjuter mill-backup irkuprat u kodiċi tat-tqabbid ġdid mill-ispazju tax-xogħol.",
+        "Fuq kull kompjuter imqabbad, iftaħ l-app tad-desktop ta’ Helpovi. Uża l-arkivju ta’ dak il-kompjuter mill-backup irkuprat u kodiċi tat-tqabbid ġdid mill-ispazju tax-xogħol.",
       start: "Irkupra backup",
       startHint: "Mis-server, mill-folder, mill-ħażna jew minn fajl fuq dan l-apparat",
       container:
-        "Hawn Novogent jaħdem f’container. Irkupru jwaqqaf il-container u jpoġġi l-backup f’postu meta jerġa’ jibda. Docker u Coolify jibdewh waħedhom, sakemm ir-restart policy tiegħu ma tkunx mitfija. F’dak il-każ ibdih int.",
+        "Hawn Helpovi jaħdem f’container. Irkupru jwaqqaf il-container u jpoġġi l-backup f’postu meta jerġa’ jibda. Docker u Coolify jibdewh waħedhom, sakemm ir-restart policy tiegħu ma tkunx mitfija. F’dak il-każ ibdih int.",
       noService: {
         title: "Dan is-server ma jistax jirristartja waħdu",
-        body: "Novogent jieqaf biex ipoġġi backup f’postu, u hawn m’hemmx servizz li jerġa’ jibdieh. Ħaddem novogent restore bil-fajl tal-backup fuq il-kompjuter tas-server.",
+        body: "Helpovi jieqaf biex ipoġġi backup f’postu, u hawn m’hemmx servizz li jerġa’ jibdieh. Ħaddem helpovi restore bil-fajl tal-backup fuq il-kompjuter tas-server.",
       },
       last: "L-aħħar irkupru",
       stages: {
@@ -345,15 +343,15 @@ export const settings: Translated = {
         opening: "Il-backup qed jinfetaħ",
         undoPoint:
           "Qed isir backup ta’ dak li hemm issa, biex l-irkupru jkun jista’ jitreġġa’ lura",
-        stopping: "Novogent u l-Bots tiegħu qed jieqfu",
+        stopping: "Helpovi u l-Bots tiegħu qed jieqfu",
         hermes: "Il-Bots qed jerġgħu lura",
-        database: "Ir-rekords ta’ Novogent qed jerġgħu lura",
+        database: "Ir-rekords ta’ Helpovi qed jerġgħu lura",
         workspace: "Il-folder tax-xogħol qed jerġa’ lura",
         memory: "Il-memorja qed terġa’ lura",
-        starting: "Novogent qed jerġa’ jibda",
+        starting: "Helpovi qed jerġa’ jibda",
       },
       restarting:
-        "Novogent wieqaf sakemm jidħol il-backup. Din il-paġna tkompli waħedha meta jerġa’ jibda.",
+        "Helpovi wieqaf sakemm jidħol il-backup. Din il-paġna tkompli waħedha meta jerġa’ jibda.",
       done: "Dan is-server ġie rkuprat minn dan il-backup: {{date}}.",
       undo: "Biex treġġgħu lura, irkupra l-backup li sar qablu ({{backup}}) bl-istess ċavetta tal-irkupru.",
       changedUndo:
@@ -364,26 +362,26 @@ export const settings: Translated = {
         "Il-folder tax-xogħol li kien hawn issa qiegħed fuq is-server hawnhekk: {{folder}}.",
       memoryFailed: "Il-memorja ma reġgħetx lura. Ara x’għandha bżonn f’Settings > Memorja.",
       signIn:
-        "Novogent reġa’ beda, bil-kontijiet tal-backup. Idħol b’wieħed minnhom kif kien dak iż-żmien biex tara kif spiċċa l-irkupru.",
+        "Helpovi reġa’ beda, bil-kontijiet tal-backup. Idħol b’wieħed minnhom kif kien dak iż-żmien biex tara kif spiċċa l-irkupru.",
       signInAction: "Idħol",
       notBack:
-        "Novogent għadu ma reġax beda. Erġa’ llowdja din il-paġna fi ftit minuti. Jekk jibqa’ ma jibdiex, ibda Novogent, jew il-container li jaħdem fih, fuq il-kompjuter tas-server.",
+        "Helpovi għadu ma reġax beda. Erġa’ llowdja din il-paġna fi ftit minuti. Jekk jibqa’ ma jibdiex, ibda Helpovi, jew il-container li jaħdem fih, fuq il-kompjuter tas-server.",
       problems: {
         notInstalled: "Dan is-server m’għandux installazzjoni x’tirkupra.",
         noService:
-          "M’hemmx servizz li jerġa’ jibda dan is-server wara rkupru. Ħaddem novogent restore fuq il-kompjuter tas-server.",
+          "M’hemmx servizz li jerġa’ jibda dan is-server wara rkupru. Ħaddem helpovi restore fuq il-kompjuter tas-server.",
         busy: "Għaddej backup jew irkupru ieħor. Erġa’ pprova meta jispiċċa.",
         updating: "Hermes qed jiġi aġġornat. Agħmel l-irkupru meta jispiċċa l-aġġornament.",
         noFile: "Il-backup m’għadux fejn kien. Erġa’ agħżlu.",
         fetch: "Il-backup ma tniżżilx mill-ħażna. Iċċekkja “Ikkopja f’ħażna S3” u erġa’ pprova.",
         wrongKey: "Din iċ-ċavetta tal-irkupru ma tiftaħx il-backup.",
-        notABackup: "Novogent ma setax jivverifika dan il-backup. Agħżel ieħor li jkun komplut.",
+        notABackup: "Helpovi ma setax jivverifika dan il-backup. Agħżel ieħor li jkun komplut.",
         otherVersion:
-          "Dan il-backup sar b’verżjoni oħra ta’ Novogent jew ta’ Hermes, għalhekk ma nbidel xejn. Irkuprah bil-verżjoni li għamlitu, u aġġorna wara.",
+          "Dan il-backup sar b’verżjoni oħra ta’ Helpovi jew ta’ Hermes, għalhekk ma nbidel xejn. Irkuprah bil-verżjoni li għamlitu, u aġġorna wara.",
         otherAccess:
-          "Il-kontijiet jew il-permessi hawn inbidlu wara dan il-backup, jew hu minn spazju tax-xogħol ieħor, għalhekk ma nbidel xejn. Irkuprah f’Novogent ġdid u vojt qabel ma xi ħadd joħloq kont hemm.",
+          "Il-kontijiet jew il-permessi hawn inbidlu wara dan il-backup, jew hu minn spazju tax-xogħol ieħor, għalhekk ma nbidel xejn. Irkuprah f’Helpovi ġdid u vojt qabel ma xi ħadd joħloq kont hemm.",
         undoPoint: "Ma sarx backup ta’ dak li hemm issa, għalhekk ma ġie rkuprat xejn.",
-        hermesRefused: "Hermes irrifjuta l-backup u ma rkupra xejn. Novogent baqa’ kif kien.",
+        hermesRefused: "Hermes irrifjuta l-backup u ma rkupra xejn. Helpovi baqa’ kif kien.",
         failed: "L-irkupru waqaf qabel ma tlesta.",
         lost: "L-irkupru ntemm, imma mhux magħruf kif spiċċa.",
       },
@@ -399,7 +397,7 @@ export const settings: Translated = {
           "Biex tirkupra l-ispazju tax-xogħol trid backup komplut. Agħżel ieħor jew tella’ fajl.",
         unverified: "Mhux ivverifikat",
         checkOnOpen:
-          "Dan il-fajl għadu ma ġiex ivverifikat. Novogent jiċċekkjah biċ-ċavetta tal-irkupru tiegħek qabel jibdel xi dejta.",
+          "Dan il-fajl għadu ma ġiex ivverifikat. Helpovi jiċċekkjah biċ-ċavetta tal-irkupru tiegħek qabel jibdel xi dejta.",
         places: {
           here: "Fuq is-server",
           folder: "Fil-folder",
@@ -420,20 +418,20 @@ export const settings: Translated = {
         key: "Ċavetta tal-irkupru",
         keyHint: "Iċ-ċavetta li ssejvjajt meta nxtegħlu l-backups. Tibda b’AGE-SECRET-KEY-PQ-1.",
         warning:
-          "Novogent jagħmel backup tad-dejta ta’ bħalissa, jibdilha u joħroġ lil kulħadd mill-kont. Meta jerġa’ jibda, idħol b’kont mill-backup.",
+          "Helpovi jagħmel backup tad-dejta ta’ bħalissa, jibdilha u joħroġ lil kulħadd mill-kont. Meta jerġa’ jibda, idħol b’kont mill-backup.",
         run: "Irkupra",
       },
     },
     moving: {
       title: "Kif taqleb għal kompjuter ieħor",
       steps:
-        "Agħmel backup komplut u itfi s-server il-qadim, biex il-Bots jaħdmu f’post wieħed biss. Installa l-istess verżjoni ta’ Novogent fuq il-kompjuter il-ġdid. Qabel ma xi ħadd joħloq kont hemm, ħaddem novogent restore bil-fajl tal-backup u ċ-ċavetta tal-irkupru tiegħek.",
+        "Agħmel backup komplut u itfi s-server il-qadim, biex il-Bots jaħdmu f’post wieħed biss. Installa l-istess verżjoni ta’ Helpovi fuq il-kompjuter il-ġdid. Qabel ma xi ħadd joħloq kont hemm, ħaddem helpovi restore bil-fajl tal-backup u ċ-ċavetta tal-irkupru tiegħek.",
     },
   },
   remoteAccess: {
     title: "Aċċess mill-bogħod",
     intro:
-      "Kif il-mowbajls u kompjuters oħra jaslu għal dan Novogent, mid-dar, mill-uffiċċju jew minn kullimkien.",
+      "Kif il-mowbajls u kompjuters oħra jaslu għal dan Helpovi, mid-dar, mill-uffiċċju jew minn kullimkien.",
     now: "Issa",
     alsoAt: "Jinfetaħ ukoll minn: {{addresses}}.",
     choose: "Ibdlu għal",
@@ -461,7 +459,7 @@ export const settings: Translated = {
     },
     hostname: "Indirizz fuq id-dominju tiegħek",
     hostnameHint:
-      "Bħal novogent.example.com, mingħajr https://. Id-dominju jrid ikun fil-kont tiegħek ta’ Cloudflare.",
+      "Bħal helpovi.example.com, mingħajr https://. Id-dominju jrid ikun fil-kont tiegħek ta’ Cloudflare.",
     signedIn: "Dan il-kompjuter diġà daħal f’Cloudflare.",
     signInFirst:
       "L-ewwel trid tidħol f’Cloudflare: jitla’ link hawn, u int tagħżel id-dominju u tapprova.",
@@ -470,14 +468,14 @@ export const settings: Translated = {
     tokenStepsSocket:
       "Fid-dashboard ta’ Cloudflare, iftaħ Zero Trust, Networks, Tunnels u oħloq tunnel (Cloudflared). Żid public hostname bis-servizz unix:{{socket}}, u kkopja t-token mill-kmand tal-installazzjoni li jidher hemm: it-test twil wara --token.",
     token: "Token tat-tunnel",
-    tokenHint: "Jibqa’ fuq dan il-kompjuter, u jista’ jaqrah Novogent biss.",
+    tokenHint: "Jibqa’ fuq dan il-kompjuter, u jista’ jaqrah Helpovi biss.",
     proxyUrl: "L-indirizz li jiftħu n-nies",
-    proxyUrlHint: "Bħal https://novogent.example.com.",
+    proxyUrlHint: "Bħal https://helpovi.example.com.",
     remoteProxy: "Il-proxy jaħdem fuq kompjuter ieħor",
-    remoteProxyHint: "Hekk Novogent jisma’ fuq in-netwerk, mhux fuq dan il-kompjuter biss.",
+    remoteProxyHint: "Hekk Helpovi jisma’ fuq in-netwerk, mhux fuq dan il-kompjuter biss.",
     proxyAddress: "Indirizz IP tal-kompjuter tal-proxy",
     proxyAddressHint:
-      "Bħal 192.168.1.10. Novogent jillimita kemm-il darba kull viżitatur jista’ jipprova jidħol, u minn dan l-indirizz biss isir jaf min qed iżur.",
+      "Bħal 192.168.1.10. Helpovi jillimita kemm-il darba kull viżitatur jista’ jipprova jidħol, u minn dan l-indirizz biss isir jaf min qed iżur.",
     leaving:
       "L-indirizz ta’ din il-paġna, {{address}}, ma jibqax jaħdem wara l-bidla. Imbagħad iftaħ {{next}}. Dan il-kompjuter dejjem jiftaħ http://localhost:{{port}}.",
     passkeys:
@@ -498,28 +496,28 @@ export const settings: Translated = {
     signInBody:
       "Iftaħ id-dħul, agħżel id-dominju u approva. Din il-paġna tkompli waħedha meta tapprova. Il-link jaħdem fuq kull apparat.",
     signInOpen: "Iftaħ id-dħul ta’ Cloudflare",
-    restarting: "Il-bidla ġiet issejvjata. Novogent qed jirristartja bl-indirizz il-ġdid…",
-    back: "L-aċċess mill-bogħod inbidel. Novogent jinfetaħ minn {{address}}.",
+    restarting: "Il-bidla ġiet issejvjata. Helpovi qed jirristartja bl-indirizz il-ġdid…",
+    back: "L-aċċess mill-bogħod inbidel. Helpovi jinfetaħ minn {{address}}.",
     elsewhere:
-      "Il-bidla ġiet issejvjata. Dan l-indirizz ma jibqax jaħdem: iftaħ Novogent mill-indirizz il-ġdid.",
+      "Il-bidla ġiet issejvjata. Dan l-indirizz ma jibqax jaħdem: iftaħ Helpovi mill-indirizz il-ġdid.",
     openNew: "Iftaħ {{address}}",
-    later: "Il-bidla ġiet issejvjata. Tibda tgħodd id-darba li jmiss li jibda Novogent.",
-    timeout: "Novogent għadu ma reġax beda. Stenna ftit u erġa’ llowdja din il-paġna.",
+    later: "Il-bidla ġiet issejvjata. Tibda tgħodd id-darba li jmiss li jibda Helpovi.",
+    timeout: "Helpovi għadu ma reġax beda. Stenna ftit u erġa’ llowdja din il-paġna.",
     proxySettings:
       "Daħħal dawn is-settings fil-proxy tiegħek. Huma ssejvjati wkoll f’dan il-folder: {{folder}}.",
     done: "Lest",
     tryAgain: "Erġa’ pprova",
     replaceRecord: "Qabbdu ma’ dan",
     notInstalled:
-      "Dan Novogent jaħdem mingħajr l-installer, pereżempju f’container, għalhekk l-indirizz tiegħu jiġi ssettjat fejn qed jaħdem.",
+      "Dan Helpovi jaħdem mingħajr l-installer, pereżempju f’container, għalhekk l-indirizz tiegħu jiġi ssettjat fejn qed jaħdem.",
     answersAt: "Jinfetaħ minn: {{addresses}}.",
     problems: {
       busy: "Għaddejja bidla oħra. Erġa’ pprova meta tispiċċa.",
       notInstalled:
-        "Dan Novogent jaħdem mingħajr l-installer, għalhekk l-indirizz tiegħu jiġi ssettjat fejn qed jaħdem.",
-      hostname: "Daħħal indirizz bħal novogent.example.com, mingħajr https://.",
+        "Dan Helpovi jaħdem mingħajr l-installer, għalhekk l-indirizz tiegħu jiġi ssettjat fejn qed jaħdem.",
+      hostname: "Daħħal indirizz bħal helpovi.example.com, mingħajr https://.",
       token: "Dan ma jidhirx li hu token ta’ tunnel.",
-      proxyUrl: "Daħħal indirizz sħiħ, bħal https://novogent.example.com.",
+      proxyUrl: "Daħħal indirizz sħiħ, bħal https://helpovi.example.com.",
       proxyAddress: "Daħħal indirizz IP, bħal 192.168.1.10.",
       noLanAddress: "Dan il-kompjuter m’għandux indirizz fuq netwerk lokali.",
       download:
@@ -545,12 +543,12 @@ export const settings: Translated = {
     working: "Waqt li jaħdmu l-Bots",
     workingHint: "Il-kompjuter ma jorqodx waqt li xi Bot ikun qed jaħdem fuqu.",
     always: "Dejjem",
-    alwaysHint: "Il-kompjuter ma jorqodx waqt li Novogent ikun qed jaħdem.",
+    alwaysHint: "Il-kompjuter ma jorqodx waqt li Helpovi ikun qed jaħdem.",
     holding: "Bħalissa l-kompjuter mhux se jorqod.",
     resting: "Bħalissa l-kompjuter jista’ jorqod.",
     lid: "Jekk tagħlaq l-għatu ta’ laptop, xorta jorqod.",
     notHere:
-      "Hawn Novogent jaħdem f’container, għalhekk ma jistax iżomm il-kompjuter milli jorqod. Issettja l-irqad fuq il-kompjuter li jħaddem il-container.",
+      "Hawn Helpovi jaħdem f’container, għalhekk ma jistax iżomm il-kompjuter milli jorqod. Issettja l-irqad fuq il-kompjuter li jħaddem il-container.",
     failed: "Il-bidla ma saritx. Erġa’ pprova.",
   },
   health: {
@@ -567,7 +565,7 @@ export const settings: Translated = {
     issuesCount_other: "{{count}} problema",
     issuesFailed: "Il-problemi fis-settings ma llowdjawx.",
     codex:
-      "Bil-mudelli ta’ OpenAI, għal dan il-Bot jirrispondi Codex minflok Hermes. Novogent ma jappoġġjax dan: hemm il-Bot ma jistax juża l-memorja tiegħu jew l-għodod ta’ Novogent.",
+      "Bil-mudelli ta’ OpenAI, għal dan il-Bot jirrispondi Codex minflok Hermes. Helpovi ma jappoġġjax dan: hemm il-Bot ma jistax juża l-memorja tiegħu jew l-għodod ta’ Helpovi.",
     codexLeave: "Uża Hermes",
     codexLeaveFor: "Uża Hermes għal {{name}}",
     codexLeft: "Mir-risposta li jmiss, il-Bot {{name}} jaħdem b’Hermes",
@@ -658,7 +656,7 @@ export const settings: Translated = {
       gateway: "Gateway",
       mcp: "Konnessjonijiet",
       update: "Aġġornamenti ta’ Hermes",
-      server: "Server ta’ Novogent",
+      server: "Server ta’ Helpovi",
     },
     levels: {
       all: "Kollox",
@@ -669,7 +667,7 @@ export const settings: Translated = {
     lines: "Linji tal-log",
     empty: "Ma nstabet l-ebda linja.",
     noServerLog:
-      "Dan is-server mhux installat bħala servizz hawn, għalhekk il-log tiegħu qiegħed fejn inbeda Novogent.",
+      "Dan is-server mhux installat bħala servizz hawn, għalhekk il-log tiegħu qiegħed fejn inbeda Helpovi.",
     failed: "Il-log ma llowdjax.",
   },
   server: {
@@ -679,10 +677,10 @@ export const settings: Translated = {
     healthy: "Jaħdem sew",
     degraded: "Agħti ħarsa",
     hermes: "Hermes",
-    plugin: "Plugin ta’ Novogent",
+    plugin: "Plugin ta’ Helpovi",
     pluginOff: "Mhux mixgħul",
     pluginStopped:
-      "Il-funzjonijiet tal-ispazju tax-xogħol jibqgħu moħbija sakemm jinxtegħel il-plugin. Fiċ-chat, itlob lil {{name}} biex jinxtegħel il-plugin novogent f’Hermes.",
+      "Il-funzjonijiet tal-ispazju tax-xogħol jibqgħu moħbija sakemm jinxtegħel il-plugin. Fiċ-chat, itlob lil {{name}} biex jinxtegħel il-plugin helpovi f’Hermes.",
     background: "Messaġġi u rutini",
     running: "Qed jaħdmu",
     stopped: "Waqfu",
@@ -729,7 +727,7 @@ export const settings: Translated = {
       "Dan jista’ jieħu madwar minuta, imbagħad jinfetaħ waħdu. Jekk titlaq minn din il-paġna, it-tħejjija tkompli u tista’ tiftaħ l-ispazju tax-xogħol mis-Settings.",
     steps: {
       hermes: "Postu stess f’Hermes",
-      plugin: "Il-konnessjoni bejn Hermes u Novogent",
+      plugin: "Il-konnessjoni bejn Hermes u Helpovi",
       start: "Id-database tiegħu u l-ewwel tnedija",
     },
     createFailed:
@@ -755,7 +753,7 @@ export const settings: Translated = {
       unpaired: "Irid jitqabbad",
     },
     pending:
-      "Ix-xogħol wieqaf sakemm Novogent jiċċekkja r-regoli tal-ispazju tax-xogħol, il-baġits, il-plugins u l-aċċess għall-fajls.",
+      "Ix-xogħol wieqaf sakemm Helpovi jiċċekkja r-regoli tal-ispazju tax-xogħol, il-baġits, il-plugins u l-aċċess għall-fajls.",
     paused: "Erġa’ kkonnettja biex dan il-kompjuter jerġa’ jasal għall-ispazju tax-xogħol.",
     unpaired: "Oħloq kodiċi tat-tqabbid ġdid biex terġa’ tikkonnettja dan il-kompjuter.",
     address: "Indirizz tal-kompjuter",
@@ -764,7 +762,7 @@ export const settings: Translated = {
     seen: "L-aħħar konnessjoni",
     never: "Qatt",
     capabilities: "Funzjonijiet irrappurtati",
-    pluginFailed: "Il-plugin ta’ Novogent ma ġiex iċċekkjat.",
+    pluginFailed: "Il-plugin ta’ Helpovi ma ġiex iċċekkjat.",
     noModules: "L-ebda modulu",
     roster: "Lista tal-Bots",
     busyInput: "Messaġġi waqt li Bot ikun qed jaħdem",
@@ -800,32 +798,32 @@ export const settings: Translated = {
     "Ix-xogħol jista’ jieqaf ukoll fuq: {{names}}. Erġa’ kkonnettja l-kompjuters li huma offline, u agħmel l-aġġornament jew it-tiswija flimkien fuq dawk li jaqsmu l-istess Hermes.",
   unknownMachine: "kompjuter mhux magħruf",
   updates: {
-    title: "Aġġornamenti ta’ Novogent",
+    title: "Aġġornamenti ta’ Helpovi",
     notSetUp:
-      "L-aġġornamenti awtomatiċi mhumiex issettjati f’din il-verżjoni. Novogent ma jfittixx verżjonijiet ġodda waħdu.",
+      "L-aġġornamenti awtomatiċi mhumiex issettjati f’din il-verżjoni. Helpovi ma jfittixx verżjonijiet ġodda waħdu.",
     neverChecked: "Għadu ma sarx kontroll",
     checked: "Aġġornat. L-aħħar kontroll: {{time}}.",
     checkedWaiting: "L-aħħar kontroll: {{time}}",
     check: "Iċċekkja issa",
     checking: "Qed jiċċekkja…",
     checkFailed: "Il-kontroll ma tlestiex. Erġa’ pprova.",
-    loadFailed: "L-aġġornamenti ta’ Novogent ma llowdjawx.",
+    loadFailed: "L-aġġornamenti ta’ Helpovi ma llowdjawx.",
     problem: {
       unreachable:
-        "Fl-aħħar kontroll ma waslet l-ebda risposta. Novogent jerġa’ jipprova fi żmien madwar siegħa.",
+        "Fl-aħħar kontroll ma waslet l-ebda risposta. Helpovi jerġa’ jipprova fi żmien madwar siegħa.",
       refused:
-        "Fl-aħħar kontroll instabet xi ħaġa li ma ffirmahiex min jagħmel Novogent. Ma ntużatx, u din il-verżjoni għadha taħdem.",
+        "Fl-aħħar kontroll instabet xi ħaġa li ma ffirmahiex min jagħmel Helpovi. Ma ntużatx, u din il-verżjoni għadha taħdem.",
       tooNew:
-        "Hemm verżjoni ġdida li din ma tistax taqra. Ħaddem novogent update fuq is-server, jew installa l-aħħar verżjoni tal-app tad-desktop.",
+        "Hemm verżjoni ġdida li din ma tistax taqra. Ħaddem helpovi update fuq is-server, jew installa l-aħħar verżjoni tal-app tad-desktop.",
       older:
         "Fl-aħħar kontroll instabet verżjoni eqdem minn waħda li kienet diġà dehret. Ma ntużatx.",
     },
     quiet: {
       unreached:
-        "Novogent ilu ġimagħtejn ma jaqbad mal-indirizz tal-aġġornamenti tiegħu, għalhekk jista’ jkun li qed jitlef aġġornamenti tas-sigurtà. Ara l-konnessjoni tal-internet tas-server.",
-      old: "Novogent ilu xhur ma jara xejn ġdid. Jekk taf b’verżjoni iktar ġdida, jista’ jkun li dan is-server mhux qed jilħaqha.",
+        "Helpovi ilu ġimagħtejn ma jaqbad mal-indirizz tal-aġġornamenti tiegħu, għalhekk jista’ jkun li qed jitlef aġġornamenti tas-sigurtà. Ara l-konnessjoni tal-internet tas-server.",
+      old: "Helpovi ilu xhur ma jara xejn ġdid. Jekk taf b’verżjoni iktar ġdida, jista’ jkun li dan is-server mhux qed jilħaqha.",
     },
-    waitingTitle: "Novogent {{version}}",
+    waitingTitle: "Helpovi {{version}}",
     urgency: {
       urgent: "Aġġornament urġenti tas-sigurtà",
       security: "Aġġornament tas-sigurtà",
@@ -836,19 +834,19 @@ export const settings: Translated = {
     hold: {
       ordinary: "Jiġi installat meta tagħżel int.",
       hermes:
-        "Għandu bżonn Hermes {{hermes}} jew iktar ġdid. L-ewwel aġġorna Hermes hawn taħt. Aġġornament ta’ Hermes ma jistax jitreġġa’ lura, għalhekk Novogent ma jagħmlux waħdu.",
+        "Għandu bżonn Hermes {{hermes}} jew iktar ġdid. L-ewwel aġġorna Hermes hawn taħt. Aġġornament ta’ Hermes ma jistax jitreġġa’ lura, għalhekk Helpovi ma jagħmlux waħdu.",
       shared:
-        "Novogent ieħor fuq dan il-kompjuter juża l-istess Hermes, għalhekk l-aġġornament ma jinstallax ruħu. Agħżel ħin tajjeb u installah minn hawn.",
+        "Helpovi ieħor fuq dan il-kompjuter juża l-istess Hermes, għalhekk l-aġġornament ma jinstallax ruħu. Agħżel ħin tajjeb u installah minn hawn.",
       off: "L-installazzjoni awtomatika mitfija, għalhekk l-aġġornament qed jistenniek.",
       takenBack:
         "Xi ħadd mar lura għall-verżjoni ta’ qabel, għalhekk l-aġġornament ma jinstallax ruħu.",
-      failed: "L-installazzjoni falliet diversi drabi, għalhekk Novogent ma jerġax jipprova waħdu.",
+      failed: "L-installazzjoni falliet diversi drabi, għalhekk Helpovi ma jerġax jipprova waħdu.",
     },
     way: {
       container:
-        "Dan Novogent jaħdem minn image ta’ Docker. Qabel ma taġġornah, agħmel backup u niżżlu jew ikkopjah f’ħażna S3. Imbagħad aġġorna l-image fejn qed tħaddimha.",
+        "Dan Helpovi jaħdem minn image ta’ Docker. Qabel ma taġġornah, agħmel backup u niżżlu jew ikkopjah f’ħażna S3. Imbagħad aġġorna l-image fejn qed tħaddimha.",
       noService:
-        "Dan is-server m’għandux servizz fl-isfond, għalhekk ma jistax jirristartja waħdu. Biex tikseb verżjonijiet ġodda, ħaddem novogent update fuq is-server.",
+        "Dan is-server m’għandux servizz fl-isfond, għalhekk ma jistax jirristartja waħdu. Biex tikseb verżjonijiet ġodda, ħaddem helpovi update fuq is-server.",
       development: "Din hija kopja tal-iżvilupp. Il-verżjonijiet ġodda jaslu mal-kodiċi tagħha.",
       workspace:
         "L-ewwel spazju tax-xogħol fuq dan is-server jieħu ħsieb l-aġġornamenti għall-ispazji kollha. Biex tarahom, iftaħ is-settings tiegħu.",
@@ -858,19 +856,19 @@ export const settings: Translated = {
     install: "Installa issa",
     postpone: "Ipposponi b’ġurnata",
     installHint:
-      "Waqt l-installazzjoni, Novogent ma jkunx disponibbli għal minuta jew tnejn. Il-Bots tiegħek ikomplu jaħdmu.",
+      "Waqt l-installazzjoni, Helpovi ma jkunx disponibbli għal minuta jew tnejn. Il-Bots tiegħek ikomplu jaħdmu.",
     failedAction: "Dan ma rnexxiex. Il-paġna issa turi kif inhuma l-affarijiet.",
     running: {
-      starting: "Novogent {{version}} qed jiġi installat. Qed isiru t-tħejjijiet…",
-      downloading: "Novogent {{version}} qed jiġi installat. Qed jinżel…",
-      checking: "Novogent {{version}} qed jiġi installat. Qed jiġi ċċekkjat dak li niżel…",
+      starting: "Helpovi {{version}} qed jiġi installat. Qed isiru t-tħejjijiet…",
+      downloading: "Helpovi {{version}} qed jiġi installat. Qed jinżel…",
+      checking: "Helpovi {{version}} qed jiġi installat. Qed jiġi ċċekkjat dak li niżel…",
       installing:
-        "Novogent {{version}} qed jiġi installat. Novogent mhux se jkun disponibbli għal minuta jew tnejn…",
+        "Helpovi {{version}} qed jiġi installat. Helpovi mhux se jkun disponibbli għal minuta jew tnejn…",
     },
-    lastDone: "Novogent {{version}} ġie installat: {{time}}.",
-    lastFailed: "L-installazzjoni ta’ Novogent {{version}} falliet: {{time}}. {{why}}",
+    lastDone: "Helpovi {{version}} ġie installat: {{time}}.",
+    lastFailed: "L-installazzjoni ta’ Helpovi {{version}} falliet: {{time}}. {{why}}",
     why: {
-      busy: "Kien għaddej backup jew bidla oħra. Novogent jerġa’ jipprova.",
+      busy: "Kien għaddej backup jew bidla oħra. Helpovi jerġa’ jipprova.",
       download: "It-tniżżil ma tlestiex.",
       refused: "Dak li niżel ma kienx il-verżjoni ffirmata, għalhekk ma ntużax.",
       hermes: "Hermes hu eqdem milli hemm bżonn.",
@@ -882,30 +880,30 @@ export const settings: Translated = {
       "Tirċievi messaġġ qabel u wara kull wieħed. Aġġornamenti oħra jistennew sakemm tinstallahom int.",
     automaticFailed: "Il-bidla ma saritx. Erġa’ pprova.",
     tell: {
-      willTitle: "Novogent {{version}} isolvi problema ta’ sigurtà",
+      willTitle: "Helpovi {{version}} isolvi problema ta’ sigurtà",
       willBody:
         "Meta l-Bots tiegħek ilestu dak li qed jagħmlu, jinstalla ruħu wara dan il-ħin: {{from}}. L-iktar tard: {{latest}}. Tista’ tipposponih minn Settings > Server.\n\n{{notes}}",
-      newTitle: "Ħareġ Novogent {{version}}",
+      newTitle: "Ħareġ Helpovi {{version}}",
       newBody: "Installah minn Settings > Server meta jaqbillek.\n\n{{notes}}",
-      needsTitle: "Novogent {{version}} isolvi problema ta’ sigurtà u għandu bżonnok",
+      needsTitle: "Helpovi {{version}} isolvi problema ta’ sigurtà u għandu bżonnok",
       needs: {
         hermes:
-          "Għandu bżonn Hermes {{hermes}} jew iktar ġdid. Aġġornament ta’ Hermes ma jistax jitreġġa’ lura. F’Settings > Server, l-ewwel aġġorna Hermes, imbagħad installa Novogent.",
+          "Għandu bżonn Hermes {{hermes}} jew iktar ġdid. Aġġornament ta’ Hermes ma jistax jitreġġa’ lura. F’Settings > Server, l-ewwel aġġorna Hermes, imbagħad installa Helpovi.",
         shared:
-          "Novogent ieħor fuq dan il-kompjuter juża l-istess Hermes, għalhekk l-aġġornament ma jinstallax ruħu. Agħżel ħin tajjeb u installah minn Settings > Server.",
+          "Helpovi ieħor fuq dan il-kompjuter juża l-istess Hermes, għalhekk l-aġġornament ma jinstallax ruħu. Agħżel ħin tajjeb u installah minn Settings > Server.",
         off: "L-installazzjoni awtomatika mitfija. Installah minn Settings > Server.",
         container:
-          "Dan Novogent jaħdem minn image ta’ Docker. L-ewwel agħmel backup f’Settings > Backups u niżżlu. Imbagħad aġġorna l-image fejn qed tħaddimha.",
-        noService: "Biex tinstallah, ħaddem novogent update fuq is-server.",
+          "Dan Helpovi jaħdem minn image ta’ Docker. L-ewwel agħmel backup f’Settings > Backups u niżżlu. Imbagħad aġġorna l-image fejn qed tħaddimha.",
+        noService: "Biex tinstallah, ħaddem helpovi update fuq is-server.",
       },
-      doneTitle: "Novogent {{version}} installat",
+      doneTitle: "Helpovi {{version}} installat",
       doneBody: "Ħa post il-verżjoni {{from}}. Kollox reġa’ qed jaħdem.",
-      failedTitle: "Novogent {{version}} ma ġiex installat",
+      failedTitle: "Helpovi {{version}} ma ġiex installat",
       failedBody:
-        "Il-verżjoni {{from}} għadha taħdem, u Novogent ma jerġax jipprova waħdu. F’Settings > Server tara x’ġara.",
+        "Il-verżjoni {{from}} għadha taħdem, u Helpovi ma jerġax jipprova waħdu. F’Settings > Server tara x’ġara.",
       failedAgain:
-        "Il-verżjoni {{from}} għadha taħdem. Novogent jerġa’ jipprova waħdu. F’Settings > Server tara x’ġara.",
-      quietTitle: "Jista’ jkun li Novogent qed jitlef xi aġġornamenti",
+        "Il-verżjoni {{from}} għadha taħdem. Helpovi jerġa’ jipprova waħdu. F’Settings > Server tara x’ġara.",
+      quietTitle: "Jista’ jkun li Helpovi qed jitlef xi aġġornamenti",
       quietBody:
         "Dan is-server ilu żmien twil ma jara avviż ġdid dwar l-aġġornamenti. F’Settings > Server tara għaliex.",
     },
@@ -913,19 +911,19 @@ export const settings: Translated = {
   hermesUpdate: {
     start: "Aġġorna",
     startUntested: "Aġġorna xorta waħda",
-    untested: "Ħareġ Hermes {{version}}, imma għadu ma ġiex ittestjat ma’ dan Novogent",
-    untestedAny: "Ħareġ Hermes ġdid, imma għadu ma ġiex ittestjat ma’ dan Novogent",
+    untested: "Ħareġ Hermes {{version}}, imma għadu ma ġiex ittestjat ma’ dan Helpovi",
+    untestedAny: "Ħareġ Hermes ġdid, imma għadu ma ġiex ittestjat ma’ dan Helpovi",
     untestedHint:
-      "Il-verżjoni ttestjata tasal b’aġġornament ta’ Novogent. Jekk taġġorna Hermes issa, xi partijiet ta’ Novogent jistgħu ma jibqgħux jaħdmu, u Novogent ma jistax jieħu Hermes lura.",
-    ahead: "Hermes {{version}} hu iktar ġdid minn dak li ġie ttestjat ma’ dan Novogent",
+      "Il-verżjoni ttestjata tasal b’aġġornament ta’ Helpovi. Jekk taġġorna Hermes issa, xi partijiet ta’ Helpovi jistgħu ma jibqgħux jaħdmu, u Helpovi ma jistax jieħu Hermes lura.",
+    ahead: "Hermes {{version}} hu iktar ġdid minn dak li ġie ttestjat ma’ dan Helpovi",
     aheadFine:
-      "Dak kollu li Novogent jitlob minn Hermes għadu hemm. Bidla fl-imġiba ta’ Hermes ma tidhirx hawn.",
-    aheadUnknown: "Novogent ma setax jiċċekkja jekk dak kollu li jitlob minn Hermes għadux hemm.",
+      "Dak kollu li Helpovi jitlob minn Hermes għadu hemm. Bidla fl-imġiba ta’ Hermes ma tidhirx hawn.",
+    aheadUnknown: "Helpovi ma setax jiċċekkja jekk dak kollu li jitlob minn Hermes għadux hemm.",
     aheadAffected:
-      "Dawn il-partijiet jistgħu ma jaħdmux sakemm jiġi aġġornat Novogent: {{parts}}. Hermes m’għadux joffri xi ħaġa li jużaw.",
+      "Dawn il-partijiet jistgħu ma jaħdmux sakemm jiġi aġġornat Helpovi: {{parts}}. Hermes m’għadux joffri xi ħaġa li jużaw.",
     part: {
       connection: "konnessjoni ma’ Hermes",
-      plugin: "plugin ta’ Novogent f’Hermes",
+      plugin: "plugin ta’ Helpovi f’Hermes",
       chat: "chat",
       bots: "Bots",
       groups: "gruppi",
@@ -961,32 +959,32 @@ export const settings: Translated = {
     cancel: "Ikkanċella l-aġġornament",
     cancelling: "L-aġġornament qed jiġi kkanċellat…",
     updating: "Hermes qed jiġi aġġornat…",
-    fitting: "Hermes ġie aġġornat. Novogent qed jitlesta biex jużah…",
+    fitting: "Hermes ġie aġġornat. Helpovi qed jitlesta biex jużah…",
     steps: "Il-passi ta’ Hermes",
     passed: "Din l-għażla m’għadhiex disponibbli.",
-    restarting: "Hermes il-ġdid daħal. Novogent qed jirristartja biex jużah…",
-    restartingVersion: "Hermes {{version}} daħal. Novogent qed jirristartja biex jużah…",
+    restarting: "Hermes il-ġdid daħal. Helpovi qed jirristartja biex jużah…",
+    restartingVersion: "Hermes {{version}} daħal. Helpovi qed jirristartja biex jużah…",
     done: "Hermes il-ġdid lest, u l-Bots tiegħek reġgħu qed jirrispondu.",
     doneVersion: "Hermes {{version}} lest, u l-Bots tiegħek reġgħu qed jirrispondu.",
     note: "Hermes ħallielek ħaġa waħda x’tagħmel:",
     notReached:
-      "Hermes ġie aġġornat, imma Novogent għadu ma jistax jilħqu. Sewwi l-konnessjoni biex jerġa’ jaħdem.",
+      "Hermes ġie aġġornat, imma Helpovi għadu ma jistax jilħqu. Sewwi l-konnessjoni biex jerġa’ jaħdem.",
     failed: "L-aġġornament ma tlestiex. Jekk xi Bot ma jirrispondix, sewwi l-konnessjoni.",
     refused: "Hermes ma bediex l-aġġornament.",
-    lost: "Novogent m’għadux jaf fejn wasal l-aġġornament. Erġa’ ċċekkja ftit ieħor, u sewwi l-konnessjoni jekk xi Bot ma jirrispondix.",
+    lost: "Helpovi m’għadux jaf fejn wasal l-aġġornament. Erġa’ ċċekkja ftit ieħor, u sewwi l-konnessjoni jekk xi Bot ma jirrispondix.",
     cancelled: "L-aġġornament ġie kkanċellat. Ma nbidel xejn.",
     notInstalled:
-      "Dan is-server mhux qed jaħdem minn installazzjoni li Novogent jista’ jaġġorna, għalhekk Hermes jiġi aġġornat minn fejn ġie installat.",
+      "Dan is-server mhux qed jaħdem minn installazzjoni li Helpovi jista’ jaġġorna, għalhekk Hermes jiġi aġġornat minn fejn ġie installat.",
     elsewhere:
       "Dan Hermes jiġi aġġornat ma’ dak li jħaddmu, bħall-image tal-container tiegħu, mhux minn hawn.",
     hermesSays: "Messaġġ minn Hermes",
   },
   whatsNew: {
     title: "X’hemm ġdid",
-    heading: "X’hemm ġdid f’Novogent {{version}}",
-    intro: "Novogent ġie aġġornat. Ara x’ġab miegħu.",
+    heading: "X’hemm ġdid f’Helpovi {{version}}",
+    intro: "Helpovi ġie aġġornat. Ara x’ġab miegħu.",
     row: "X’hemm ġdid",
-    rowHint: "X’ġabet din il-verżjoni ta’ Novogent",
+    rowHint: "X’ġabet din il-verżjoni ta’ Helpovi",
     done: "Fhimt",
     open: "Iftaħ",
     notes: {
@@ -1056,14 +1054,14 @@ export const settings: Translated = {
       },
       securityUpdates: {
         title: "L-aġġornamenti tas-sigurtà jinstallaw ruħhom",
-        body: "Novogent issa jinstalla waħdu l-aġġornamenti tas-sigurtà tiegħu u jgħarraf lil sid l-ispazju tax-xogħol. Fejn ma jistax, pereżempju f’Docker, is-sid jara avviż li jgħidlu x’għandu jagħmel. Is-sid jista’ jitfi l-installazzjoni awtomatika minn Settings > Server.",
+        body: "Helpovi issa jinstalla waħdu l-aġġornamenti tas-sigurtà tiegħu u jgħarraf lil sid l-ispazju tax-xogħol. Fejn ma jistax, pereżempju f’Docker, is-sid jara avviż li jgħidlu x’għandu jagħmel. Is-sid jista’ jitfi l-installazzjoni awtomatika minn Settings > Server.",
       },
       botsCall: {
         title: "Il-Bots jistgħu jċemplulek",
-        body: "Bot jista’ jċempillek f’Novogent meta tkun tlabtu jew meta jkun hemm xi ħaġa importanti. Int tagħżel liema Bots jistgħu jċemplulek, u meta.",
+        body: "Bot jista’ jċempillek f’Helpovi meta tkun tlabtu jew meta jkun hemm xi ħaġa importanti. Int tagħżel liema Bots jistgħu jċemplulek, u meta.",
       },
       setupInChat: {
-        title: "Issettja Novogent billi titkellem ma’ Bot",
+        title: "Issettja Helpovi billi titkellem ma’ Bot",
         body: "Il-Bot prinċipali jiggwida lis-sid fl-issettjar pass wara pass fiċ-chat, u malli jingħata l-OK jagħmel il-biċċa l-kbira tax-xogħol waħdu.",
       },
       designedCards: {
@@ -1072,7 +1070,7 @@ export const settings: Translated = {
       },
       cardsEverywhere: {
         title: "Il-karti ma jistennew xejn minn barra",
-        body: "Karta li jpinġi Bot ma tistenniex iktar fonts jew stili minn sit ieħor, u tidher ukoll meta tiftaħ Novogent minn indirizz mingħajr https.",
+        body: "Karta li jpinġi Bot ma tistenniex iktar fonts jew stili minn sit ieħor, u tidher ukoll meta tiftaħ Helpovi minn indirizz mingħajr https.",
       },
       repliesStay: {
         title: "Ir-risposti jibqgħu f’posthom",
@@ -1080,7 +1078,7 @@ export const settings: Translated = {
       },
       onAMac: {
         title: "Ittestjat fuq Mac",
-        body: "Novogent issa ħadem fuq Mac b’Apple silicon: l-app tad-desktop, is-server fl-isfond, l-aġġornamenti tiegħu u Cloudflare Tunnel.",
+        body: "Helpovi issa ħadem fuq Mac b’Apple silicon: l-app tad-desktop, is-server fl-isfond, l-aġġornamenti tiegħu u Cloudflare Tunnel.",
       },
       pullToRefresh: {
         title: "Iġbed ’l isfel biex taġġorna fuq il-mowbajl",
@@ -1167,7 +1165,7 @@ export const settings: Translated = {
     chatsLine: "F’Hermes fuq dan is-server.",
     license: "Liċenzja",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Għal użu kummerċjali trid liċenzja kummerċjali minn Novogent.",
+      "PolyForm Noncommercial 1.0.0. Għal użu kummerċjali trid liċenzja kummerċjali minn Helpovi.",
     diagnostics: "Niżżel fajl dijanjostiku",
     diagnosticsPreparing: "Qed jitlesta…",
     diagnosticsFooter:

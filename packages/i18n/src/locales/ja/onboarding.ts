@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "スキップ",
   welcome: {
-    title: "Novogentへようこそ",
+    title: "Helpoviへようこそ",
     body: "自分のコンピューターで、ボットが代わりに働きます。",
     start: "始める",
   },
@@ -16,11 +16,11 @@ export const onboarding: Translated = {
   },
   ready: {
     title: "準備中",
-    body: "NovogentがHermesに接続しています。",
+    body: "HelpoviがHermesに接続しています。",
     slow: "まだ準備中です。初回の起動には1、2分かかることがあります。",
     failedTitle: "Hermesに接続できませんでした",
     failedBody:
-      "NovogentのサーバーからHermesに接続できません。Hermesが起動しているか確認して、もう一度お試しください。",
+      "HelpoviのサーバーからHermesに接続できません。Hermesが起動しているか確認して、もう一度お試しください。",
     retry: "再試行",
     later: "今はスキップ",
   },
@@ -44,7 +44,7 @@ export const onboarding: Translated = {
     body: "最初にチャットするのは、このボットです。名前はいつでも変更できます。",
   },
   purpose: {
-    title: "Novogentを何に使いますか？",
+    title: "Helpoviを何に使いますか？",
     body: "選んだ内容に合わせて、メニューとボットとの最初のチャットが変わります。どれを選んでも、すべての機能を使えます。",
     personal: {
       title: "個人アシスタント",
@@ -92,7 +92,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "ワークスペースをセットアップ中です",
-    body: "Novogentをセットアップする人の作業がまだ終わっていません。終わると、このページは自動で次に進みます。",
+    body: "Helpoviをセットアップする人の作業がまだ終わっていません。終わると、このページは自動で次に進みます。",
     model: "残りの作業: ボットが使うモデルの接続。",
     bot: "メインボットはまだ準備中です。",
     lookAround: "先に中を見てみる",

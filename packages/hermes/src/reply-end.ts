@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { HermesApi } from "./api";
 import { PLUGIN } from "./plugin-links";
 
-// Whether a Bot stopped at the announcement of its next step, answered by Novogent's Hermes plugin
+// Whether a Bot stopped at the announcement of its next step, answered by Helpovi's Hermes plugin
 // on Hermes's own slot for small judgments. Hermes's stall guard knows a few English endings only.
 
 /** Hermes stops a call of this slot at 60 s by default. */

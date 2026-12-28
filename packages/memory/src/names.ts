@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
 
-// How Novogent's memories are named in Honcho (ADR-026). Honcho names allow letters, digits, "_"
+// How Helpovi's memories are named in Honcho (ADR-026). Honcho names allow letters, digits, "_"
 // and "-" only; a Bot, group, person or team id is escaped ("_" to "__", "." to "_o", ":" to "_c", "~" to "_t"),
 // so a Honcho name always reads back as the memory it names.
 
 /**
- * A memory Novogent keeps: a Bot's, a person's, a group's, a team's or the company's. A team is
+ * A memory Helpovi keeps: a Bot's, a person's, a group's, a team's or the company's. A team is
  * named by its lead's member key (`bot:<Bot ID>` or `person:<user id>`), as the chart names it.
  */
 export type MemoryRef =
@@ -54,7 +54,7 @@ export function peerOf(ref: MemoryRef): string {
   }
 }
 
-/** The memory a Honcho peer keeps, or null when the peer is not one of Novogent's memories. */
+/** The memory a Honcho peer keeps, or null when the peer is not one of Helpovi's memories. */
 export function refOfPeer(peer: string): MemoryRef | null {
   if (peer === "company") return { kind: "company" };
   const dash = peer.indexOf("-");
@@ -119,7 +119,7 @@ export interface TurnAuthor {
 }
 
 /**
- * The peer a turn's author writes as: a person Novogent named (`person:<user id>`), a Bot
+ * The peer a turn's author writes as: a person Helpovi named (`person:<user id>`), a Bot
  * (`bot:<Bot ID>`), or anyone else under a digest of the id the gateway gave.
  */
 export function authorPeer(author: TurnAuthor): string {

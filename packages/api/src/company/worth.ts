@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { routineWatch } from "@novogent/db/schema/waiting";
-import { workUsage } from "@novogent/db/schema/work-usage";
-import { routineOpening, routineWorth, worthLeft } from "@novogent/db/schema/worth";
+import type { Database } from "@helpovi/db";
+import { routineWatch } from "@helpovi/db/schema/waiting";
+import { workUsage } from "@helpovi/db/schema/work-usage";
+import { routineOpening, routineWorth, worthLeft } from "@helpovi/db/schema/worth";
 import { and, countDistinct, eq, gte, lt, max, min, ne } from "drizzle-orm";
 import type { z } from "zod";
 
@@ -18,7 +18,7 @@ import { reviewOf } from "./reports";
 import { rowsOf, sumOf } from "./work-cost";
 
 // Work that costs and nobody uses (ADR-024). Runs and costs come from the records of Hermes's
-// sessions; that a result was opened is Novogent's own fact and never says by whom.
+// sessions; that a result was opened is Helpovi's own fact and never says by whom.
 
 const HOUR_MS = 3_600_000;
 const DAY_MS = 24 * HOUR_MS;
@@ -135,9 +135,9 @@ export async function leaveWorth(
 
 /**
  * What costs and nobody seems to use, the costliest first. `routines` are those of the Bots within
- * reach; nothing is said of any other. A routine marked as needed, one of Novogent's reviews and
+ * reach; nothing is said of any other. A routine marked as needed, one of Helpovi's reviews and
  * one that no longer runs never appear, and a result that goes to a messaging app or to another Bot
- * is never called unread, because Novogent cannot know.
+ * is never called unread, because Helpovi cannot know.
  */
 export async function worthALook(
   db: Database,

@@ -153,7 +153,7 @@ export const roster: Translated = {
     unreachableTitle: "An kasa haɗuwa da Hermes",
     unreachableText: "Ku tabbatar yana aiki, sannan ku sake gwadawa.",
     offlineTitle: "Ba ku da intanet",
-    offlineText: "Novogent zai dawo da zarar intanet ɗinku ya dawo.",
+    offlineText: "Helpovi zai dawo da zarar intanet ɗinku ya dawo.",
     noneTitle: "Ba a ba ku damar amfani da kowane Bot ba tukuna",
     noneText: "Ku nemi mai mallaka ya ba ku ɗaya. Zai bayyana a nan nan take.",
     noneAction: "Duba masu mallaka",

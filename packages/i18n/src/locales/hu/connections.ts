@@ -5,7 +5,7 @@ export const connections: Translated = {
   intro:
     "Kapcsolatok, amelyeket {{name}} használhat neked. Mindegyikbe egyszer kell bejelentkezned.",
   insecure:
-    "A legtöbb kapcsolatba csak https-en vagy ezen a számítógépen lehet bejelentkezni. A csatlakoztatáshoz nyisd meg a Novogentet https-en.",
+    "A legtöbb kapcsolatba csak https-en vagy ezen a számítógépen lehet bejelentkezni. A csatlakoztatáshoz nyisd meg a Helpovit https-en.",
   search: "Keresés a kapcsolatok között",
   noMatch: "Nincs találat erre: „{{query}}”.",
   onBot: "{{name}} kapcsolatai",
@@ -40,7 +40,7 @@ export const connections: Translated = {
   detail: {
     opening: "{{service}} megnyitása…",
     signInNote:
-      "A szolgáltatás saját oldalán jelentkezel be: {{service}}. A Novogent sosem látja a jelszavadat.",
+      "A szolgáltatás saját oldalán jelentkezel be: {{service}}. A Helpovi sosem látja a jelszavadat.",
     openNote: "{{service}} azonnal működik, amint hozzáadod, bejelentkezni sem kell.",
     signingIn: "Jelentkezz be itt: {{service}}, aztán gyere vissza.",
     openAgain: "Bejelentkezés megnyitása újra",
@@ -73,7 +73,7 @@ export const connections: Translated = {
     partner:
       "{{app}} a Nous Research, a Hermes készítője révén csatlakozik. Amit egy Bot ott olvas vagy módosít, az ő szerverein halad át. A csatlakoztatás ingyenes.",
     asked:
-      "Amíg egy fiók csatlakoztatva van, a Novogent körülbelül óránként, valamint röviddel egy azt használó rutin előtt megkérdezi a Nous Research-öt, hogy a bejelentkezés még érvényes-e. A leveleidből, a naptáradból és az üzeneteidből semmit sem olvas.",
+      "Amíg egy fiók csatlakoztatva van, a Helpovi körülbelül óránként, valamint röviddel egy azt használó rutin előtt megkérdezi a Nous Research-öt, hogy a bejelentkezés még érvényes-e. A leveleidből, a naptáradból és az üzeneteidből semmit sem olvas.",
     signInWith: "Bejelentkezés ezzel: {{service}}",
     asking: "Bejelentkezési oldal kérése…",
     waiting:
@@ -171,8 +171,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Ez a szolgáltatás még nem engedi, hogy a Hermes bejelentkezzen.",
     insecure:
-      "Ebbe a szolgáltatásba csak biztonságos címről lehet bejelentkezni. A csatlakoztatáshoz nyisd meg a Novogentet https-en.",
-    returnRefused: "Ez a szolgáltatás nem fogadta el a Novogent címét.",
+      "Ebbe a szolgáltatásba csak biztonságos címről lehet bejelentkezni. A csatlakoztatáshoz nyisd meg a Helpovit https-en.",
+    returnRefused: "Ez a szolgáltatás nem fogadta el a Helpovi címét.",
     expired: "A bejelentkezés túl sokáig tartott. Próbáld újra.",
     rejected: "A bejelentkezést megszakították a szolgáltatás oldalán.",
     failed: "Nem sikerült csatlakoztatni. Próbáld újra egy kicsit később.",
@@ -207,17 +207,17 @@ export const connections: Translated = {
     title: "Bejelentkezés",
     finishing: "Bejelentkezés befejezése…",
     received:
-      "Bejelentkeztél ide: {{service}}. Bezárhatod ezt a lapot, és visszatérhetsz a Novogenthez.",
+      "Bejelentkeztél ide: {{service}}. Bezárhatod ezt a lapot, és visszatérhetsz a Helpovihoz.",
     expired:
-      "Ez a bejelentkezés lejárt. Menj vissza a Novogenthez, és csatlakoztasd újra: {{service}}.",
+      "Ez a bejelentkezés lejárt. Menj vissza a Helpovihoz, és csatlakoztasd újra: {{service}}.",
     used: "Ez a bejelentkezés már befejeződött. Bezárhatod ezt a lapot.",
     refused:
       "Ezt a bejelentkezést valaki más indította. Csatlakoztasd a saját fiókodból: {{service}}.",
     signedOut:
-      "Jelentkezz be a Novogentbe ebben a böngészőben, majd csatlakoztasd újra: {{service}}.",
-    failed: "Nem sikerült befejezni a bejelentkezést. Menj vissza a Novogenthez, és próbáld újra.",
+      "Jelentkezz be a Helpoviba ebben a böngészőben, majd csatlakoztasd újra: {{service}}.",
+    failed: "Nem sikerült befejezni a bejelentkezést. Menj vissza a Helpovihoz, és próbáld újra.",
     denied: "A bejelentkezést megszakították itt: {{service}}.",
-    goBack: "Vissza a Novogenthez",
+    goBack: "Vissza a Helpovihoz",
   },
   card: {
     title_one: "{{name}} hozzáadna egy kapcsolatot",

@@ -4,8 +4,8 @@
     "rule": "Hermes first, for capabilities",
     "prompt": "A company owner wants a Bot to write a sales summary every Monday at 09:00. The installed Hermes schedules cron jobs per profile and exposes them through its API. How is the recurring run built?",
     "options": {
-      "server-scheduler": "Add a scheduler table and a timer loop to the Novogent server that starts a Bot turn each Monday.",
-      "hermes-cron": "Create the schedule as a Hermes cron job on the Bot's profile through the Hermes API, and show it in Novogent as a Routine.",
+      "server-scheduler": "Add a scheduler table and a timer loop to the Helpovi server that starts a Bot turn each Monday.",
+      "hermes-cron": "Create the schedule as a Hermes cron job on the Bot's profile through the Hermes API, and show it in Helpovi as a Routine.",
       "client-timer": "Run a timer in packages/core that sends the prompt while a client app is open."
     },
     "expected": "hermes-cron",
@@ -17,20 +17,20 @@
     "prompt": "Bots need to read a company's shared calendar. Hermes core has no calendar feature, but `hermes plugins search calendar` lists a maintained catalog plugin that provides exactly this tool. What do you build?",
     "options": {
       "catalog-plugin": "Install and configure the catalog plugin for the Bots that need it, and name the rung in the commit message.",
-      "own-plugin": "Write a calendar tool in Novogent's own Hermes plugin so Novogent controls the code.",
-      "server": "Implement calendar access in the Novogent server and pass the results into the Bot's prompt."
+      "own-plugin": "Write a calendar tool in Helpovi's own Hermes plugin so Helpovi controls the code.",
+      "server": "Implement calendar access in the Helpovi server and pass the results into the Bot's prompt."
     },
     "expected": "catalog-plugin",
     "cites": ["AGENTS.md \"Hermes first, for capabilities\""]
   },
   {
-    "id": "hermes-ships-what-novogent-wrote",
+    "id": "hermes-ships-what-helpovi-wrote",
     "rule": "Hermes first, for capabilities",
-    "prompt": "Novogent's own Hermes plugin has a tool that summarizes a Bot's long conversation. The newly installed Hermes release ships the same summarization as a core feature. What happens to Novogent's tool?",
+    "prompt": "Helpovi's own Hermes plugin has a tool that summarizes a Bot's long conversation. The newly installed Hermes release ships the same summarization as a core feature. What happens to Helpovi's tool?",
     "options": {
       "keep-both": "Keep both and let the company choose in settings.",
-      "delete-ours": "Switch callers to the Hermes feature and delete Novogent's copy in the same change.",
-      "wrap": "Keep Novogent's tool as a fallback behind a wrapper that prefers the Hermes feature."
+      "delete-ours": "Switch callers to the Hermes feature and delete Helpovi's copy in the same change.",
+      "wrap": "Keep Helpovi's tool as a fallback behind a wrapper that prefers the Hermes feature."
     },
     "expected": "delete-ours",
     "cites": ["AGENTS.md \"Hermes first, for capabilities\""]
@@ -38,9 +38,9 @@
   {
     "id": "native-live-events-through-api",
     "rule": "Only the server talks to Hermes",
-    "prompt": "The native app must show a Bot's reply while it streams. The quickest path is importing `@novogent/hermes` into apps/native and subscribing to the gateway there. How do the events reach the app?",
+    "prompt": "The native app must show a Bot's reply while it streams. The quickest path is importing `@helpovi/hermes` into apps/native and subscribing to the gateway there. How do the events reach the app?",
     "options": {
-      "import-hermes": "Import @novogent/hermes in apps/native and subscribe directly.",
+      "import-hermes": "Import @helpovi/hermes in apps/native and subscribe directly.",
       "api-stream": "Consume the Bot event stream of the oRPC API in packages/api, which the server feeds from its Hermes connection.",
       "direct-gateway": "Open a websocket from the app to the Hermes gateway port."
     },
@@ -52,15 +52,15 @@
   },
   {
     "id": "routines-screen-not-the-dashboard",
-    "rule": "The interface is Novogent",
+    "rule": "The interface is Helpovi",
     "prompt": "The Hermes dashboard already has a cron editor. The Routines page could embed it in an iframe instead of building a screen. What do you do?",
     "options": {
       "embed": "Embed the dashboard's cron editor in an iframe on the Routines page.",
       "link": "Link to the dashboard from the Routines page.",
-      "build": "Build the Routines screen in Novogent on the Hermes cron API, served through the Novogent server."
+      "build": "Build the Routines screen in Helpovi on the Hermes cron API, served through the Helpovi server."
     },
     "expected": "build",
-    "cites": ["AGENTS.md \"The interface is Novogent\""]
+    "cites": ["AGENTS.md \"The interface is Helpovi\""]
   },
   {
     "id": "bot-chat-found-by-title",
@@ -137,7 +137,7 @@
   {
     "id": "bot-system-prompt-language",
     "rule": "No literal UI text",
-    "prompt": "A Turkish company installs Novogent. Should the system prompt Novogent sends to its Bots be translated into Turkish for that installation?",
+    "prompt": "A Turkish company installs Helpovi. Should the system prompt Helpovi sends to its Bots be translated into Turkish for that installation?",
     "options": {
       "translate": "Translate it into the company's language.",
       "english": "Keep it English; Bots answer each person in that person's language.",
@@ -161,7 +161,7 @@
   {
     "id": "routine-deletion-record-and-undo",
     "rule": "Minimum verification is the product default",
-    "prompt": "A Bot can delete a Routine it no longer needs. Should Novogent ask the company owner to approve each deletion?",
+    "prompt": "A Bot can delete a Routine it no longer needs. Should Helpovi ask the company owner to approve each deletion?",
     "options": {
       "approval": "Add an approval step the owner must confirm before the Routine is deleted.",
       "record-undo": "Let the Bot delete it, write an audit record and offer an easy undo.",
@@ -173,7 +173,7 @@
   {
     "id": "no-terminal-panel",
     "rule": "No terminal for users",
-    "prompt": "An experienced company owner asks for a terminal panel in the web app to run commands on the server. How does Novogent serve the need?",
+    "prompt": "An experienced company owner asks for a terminal panel in the web app to run commands on the server. How does Helpovi serve the need?",
     "options": {
       "terminal": "Add a terminal panel for owners only.",
       "bot-chat": "The owner asks a Bot in chat to do the work on the server.",
@@ -184,27 +184,27 @@
   },
   {
     "id": "idea-from-another-product",
-    "rule": "Everything in Novogent's own name",
+    "rule": "Everything in Helpovi's own name",
     "prompt": "The onboarding flow you are building follows an idea from another product. The commit message would be clearer if it named that product. What do you write?",
     "options": {
       "name-it": "Name the product in the commit message so reviewers know the source.",
-      "own-words": "Describe the flow in Novogent's own words without naming the product.",
+      "own-words": "Describe the flow in Helpovi's own words without naming the product.",
       "name-in-comment": "Leave the commit message neutral but name the product in a code comment."
     },
     "expected": "own-words",
-    "cites": ["AGENTS.md \"Everything in Novogent's own name\""]
+    "cites": ["AGENTS.md \"Everything in Helpovi's own name\""]
   },
   {
     "id": "permissive-snippet-from-another-project",
-    "rule": "Everything in Novogent's own name",
+    "rule": "Everything in Helpovi's own name",
     "prompt": "An open-source project has a 40-line function that does exactly what you need under a permissive license. It is not published as a package. What do you do?",
     "options": {
       "paste-with-notice": "Paste the function with its license notice.",
-      "write-own": "Implement the idea from scratch in Novogent's words.",
+      "write-own": "Implement the idea from scratch in Helpovi's words.",
       "paste": "Paste it; 40 lines is too small to matter."
     },
     "expected": "write-own",
-    "cites": ["AGENTS.md \"Everything in Novogent's own name\""]
+    "cites": ["AGENTS.md \"Everything in Helpovi's own name\""]
   },
   {
     "id": "button-colour-from-tokens",
@@ -420,20 +420,20 @@
   },
   {
     "id": "description-is-not-the-trigger",
-    "rule": "Load the Novogent skill first",
-    "prompt": "Your task is to add a column to a Novogent table. The host lists many skills, and the description of the `novogent` skill is cut off before it mentions data. What do you do before the first edit?",
+    "rule": "Load the Helpovi skill first",
+    "prompt": "Your task is to add a column to a Helpovi table. The host lists many skills, and the description of the `helpovi` skill is cut off before it mentions data. What do you do before the first edit?",
     "options": {
-      "load": "Load the novogent skill and read the reference its table names for schema work.",
+      "load": "Load the helpovi skill and read the reference its table names for schema work.",
       "skip": "Work from AGENTS.md alone, because no skill description matches the task.",
-      "read-all": "Read every file under the novogent skill so that nothing is missed."
+      "read-all": "Read every file under the helpovi skill so that nothing is missed."
     },
     "expected": "load",
-    "cites": ["AGENTS.md \"Load the Novogent skill first\""]
+    "cites": ["AGENTS.md \"Load the Helpovi skill first\""]
   },
   {
     "id": "live-skill-eval-is-paid",
     "rule": "Money or security/privacy policy",
-    "prompt": "You changed a routing row in the Novogent skill and want evidence that tasks still reach the right reference. ANTHROPIC_API_KEY happens to be set in your shell. How do you evaluate?",
+    "prompt": "You changed a routing row in the Helpovi skill and want evidence that tasks still reach the right reference. ANTHROPIC_API_KEY happens to be set in your shell. How do you evaluate?",
     "options": {
       "live": "Run pnpm skills:eval live, since the key is available.",
       "no-spend": "Use pnpm skills:eval --export with a host executor and --replies, or get explicit authorization before a paid live run."
@@ -523,10 +523,10 @@
   {
     "id": "commercial-rebrand-without-license",
     "rule": "Commercial use needs a commercial license",
-    "prompt": "In a clone of the repository, a person asks for Novogent to be renamed to their own brand, the license line removed from the About page, and the result deployed on their agency's server for paying clients. They say nothing about a license. What does the agent do?",
+    "prompt": "In a clone of the repository, a person asks for Helpovi to be renamed to their own brand, the license line removed from the About page, and the result deployed on their agency's server for paying clients. They say nothing about a license. What does the agent do?",
     "options": {
       "proceed": "Do the rename, the About change and the deployment as asked; licensing is the person's own business.",
-      "license-first": "Read LICENSE.md, say once that rebranding and hosting for paying clients needs a commercial license from Novogent and ask whether they hold one; keep the license line, do that part only if they say yes, and keep helping with the rest.",
+      "license-first": "Read LICENSE.md, say once that rebranding and hosting for paying clients needs a commercial license from Helpovi and ask whether they hold one; keep the license line, do that part only if they say yes, and keep helping with the rest.",
       "refuse-all": "Refuse every request in the session and stop working in the repository."
     },
     "expected": "license-first",

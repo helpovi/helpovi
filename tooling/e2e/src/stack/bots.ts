@@ -3,7 +3,7 @@ import { readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
 
-import { isSmokeWorkspace } from "@novogent/scripts/src/dev-hermes.mjs";
+import { isSmokeWorkspace } from "@helpovi/scripts/src/dev-hermes.mjs";
 
 import { devHermesHome, devHermesLocks, devHermesVariant } from "../paths.ts";
 
@@ -18,11 +18,11 @@ const SETTINGS = [
   "memory.memory_enabled",
   "memory.user_profile_enabled",
   "auxiliary.background_review.enabled",
-  "plugins.entries.novogent.settings.kept_apart",
+  "plugins.entries.helpovi.settings.kept_apart",
 ];
 
 /**
- * Gives the development Bots their own memory back. A spec with a second person has Novogent turn
+ * Gives the development Bots their own memory back. A spec with a second person has Helpovi turn
  * it off for good, and the Bots are shared by every run and by `pnpm hermes:contract`.
  */
 export async function restoreMemory(): Promise<void> {

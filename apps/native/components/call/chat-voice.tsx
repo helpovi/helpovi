@@ -1,4 +1,4 @@
-import type { BotChat, TimelineEntry } from "@novogent/core";
+import type { BotChat, TimelineEntry } from "@helpovi/core";
 import { type RefObject, useCallback, useEffect, useRef } from "react";
 
 import { DictationButton } from "@/components/voice/dictation";

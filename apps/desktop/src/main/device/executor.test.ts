@@ -12,7 +12,7 @@ import { readList, startedBy } from "./processes.ts";
 
 /** Every command works in a new folder, which is its home as well, and leaves no process behind. */
 function place(t: TestContext) {
-  const home = realpathSync(mkdtempSync(join(tmpdir(), "novogent-device-")));
+  const home = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-device-")));
   const pids = new Set<number>();
   t.after(() => {
     for (const pid of pids) if (alive(pid)) process.kill(pid, "SIGKILL");
@@ -146,7 +146,7 @@ test("a command sees the short list and nothing else of the app's environment", 
   const { home, run } = place(t);
   const env = commandEnvironment(
     {
-      PATH: `/opt/novogent:/usr/bin:/bin:.:/opt/novogent/bin:${home}/bin`,
+      PATH: `/opt/helpovi:/usr/bin:/bin:.:/opt/helpovi/bin:${home}/bin`,
       HOME: home,
       USER: "person",
       LOGNAME: "person",
@@ -156,7 +156,7 @@ test("a command sees the short list and nothing else of the app's environment", 
       DISPLAY: ":0",
       LC_TOKEN: "x",
       HERMES_HOME: "/hermes",
-      NOVOGENT_HOME: "/novogent",
+      HELPOVI_HOME: "/helpovi",
       BETTER_AUTH_SECRET: "x",
       ANTHROPIC_API_KEY: "x",
       PORT: "5731",
@@ -168,7 +168,7 @@ test("a command sees the short list and nothing else of the app's environment", 
       LD_PRELOAD: "/evil",
       npm_config_token: "x",
     },
-    ["/opt/novogent"],
+    ["/opt/helpovi"],
     "linux",
   );
   const { output } = await run("/usr/bin/env -0", { env }).done;
@@ -178,7 +178,7 @@ test("a command sees the short list and nothing else of the app's environment", 
       .filter(Boolean)
       .map((line) => [line.slice(0, line.indexOf("=")), line.slice(line.indexOf("=") + 1)]),
   );
-  const markers = Object.keys(seen).filter((name) => /^NOVOGENT_COMMAND_[0-9a-f]{32}$/.test(name));
+  const markers = Object.keys(seen).filter((name) => /^HELPOVI_COMMAND_[0-9a-f]{32}$/.test(name));
   assert.equal(markers.length, 1);
   delete seen[markers[0] ?? ""];
   assert.deepEqual(seen, {

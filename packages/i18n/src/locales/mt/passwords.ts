@@ -109,7 +109,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Ċwievet",
-    note: "Hawn jinżammu ċ-ċwievet li l-konnessjonijiet u s-servizzi taw lil {{name}}, flimkien ma’ dawk li żżid int għall-kmandi. Novogent qatt ma juri l-valur ta’ ċavetta.",
+    note: "Hawn jinżammu ċ-ċwievet li l-konnessjonijiet u s-servizzi taw lil {{name}}, flimkien ma’ dawk li żżid int għall-kmandi. Helpovi qatt ma juri l-valur ta’ ċavetta.",
     empty:
       "Għad m’hemmx ċwievet. Meta tiżdied konnessjoni għal {{name}} li trid ċavetta, tidher hawn. Tista’ żżid ċavetta int ukoll għal script jew kmand.",
     add: "Żid ċavetta",

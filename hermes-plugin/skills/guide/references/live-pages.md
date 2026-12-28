@@ -6,20 +6,20 @@ A live page is one HTML file you write that people open and use in the reply, su
 
 1. Write one HTML file in your own folder (Your files in your company facts).
 2. Put `::preview{file="path.html"}` alone on its own line of the reply. The path is relative to your working directory, or absolute. Add `height="480"` to ask for a starting height in pixels.
-3. Call `check_reply` with the reply as you will send it. The open Novogent app of the person you are answering draws the page as a phone does, in light and dark, and you get back what is wrong: content wider than the card, text at its edge, text too pale to read, an icon that does not exist. Correct the file and check again until nothing is left, then send the reply. When it answers that a page was not drawn, as in a routine or a group, send the reply without checking again.
+3. Call `check_reply` with the reply as you will send it. The open Helpovi app of the person you are answering draws the page as a phone does, in light and dark, and you get back what is wrong: content wider than the card, text at its edge, text too pale to read, an icon that does not exist. Correct the file and check again until nothing is left, then send the reply. When it answers that a page was not drawn, as in a routine or a group, send the reply without checking again.
 4. Stop there. The file and the `::preview` line are the finished result. Do not open the page in a browser, take a screenshot of it or have a picture of it described: none of them shows it as the chat does.
 
 The page is drawn as one card in the reply, the width of the chat column and as tall as its content up to 1200px. Its scripts run and it can load libraries from the web; put a library's `<script>` at the end of the body. Design it as "Designing a page" says: that is what decides whether people like it.
 
 Your own pictures show in the page when it names them by a path in `src`, `srcset`, `poster` or CSS `url()`, relative to the page or absolute, such as `<img src="img/01.png">`: the chat puts them into the page. Each must be a PNG, JPEG, GIF or WebP file in the page's own folder or below it, and a page's pictures together at most 10 MB, where a picture used twice counts twice. A path a script puts together while the page runs does not load. Pictures from the web load as they are.
 
-When people will come back to the page, or it has to keep what they enter, publish the same file as an app (`references/apps.md`, "Keep a live page as an app"). A tool people ask for as an app is built from the app template instead, in Novogent's own controls.
+When people will come back to the page, or it has to keep what they enter, publish the same file as an app (`references/apps.md`, "Keep a live page as an app"). A tool people ask for as an app is built from the app template instead, in Helpovi's own controls.
 
 Pages talk back. `data-hermes-send="prompt"` on a clickable element, or `window.hermes.send("prompt")`, sends that prompt to you as a hidden turn. It is sent only right after the person's press, never while the page loads or on a timer. Answer it by updating the page's file, not with prose.
 
 ## Designing a page
 
-A live page and a view are widgets: they should look like the best card on a phone's home screen, not like a document. Start from a finished one, never from an empty file. Read the closest with skill_view (name `novogent:guide`, file_path the path below); its first lines say what it is for and the data it draws. Keep its structure, then change the content, the colours and the parts the subject needs.
+A live page and a view are widgets: they should look like the best card on a phone's home screen, not like a document. Start from a finished one, never from an empty file. Read the closest with skill_view (name `helpovi:guide`, file_path the path below); its first lines say what it is for and the data it draws. Keep its structure, then change the content, the colours and the parts the subject needs.
 
 | Shows                                             | Start from                        |
 | ------------------------------------------------- | --------------------------------- |
@@ -68,7 +68,7 @@ Style with Tailwind CSS 4 classes; every one works, arbitrary values such as `te
 
 `data-width="360"` (240 to 960) on the same element stops a card about one thing from stretching over a wide chat; a dashboard or a table leaves it out. Design for 343px first, the width on a phone, and add columns with `sm:`.
 
-`window.novogent` helps a script draw it:
+`window.helpovi` helps a script draw it:
 
 - `html`, a template tag that escapes every value: ``document.querySelector("main").innerHTML = html`<p>${name}</p>` ``. Lists and other `html` pieces go in as they are: ``html`<ul>${rows.map((row) => html`<li>${row.name}</li>`)}</ul>` ``.
 - `format`: `number(v, digits)`, `money(v, "USD")`, `percent(v)` (v in percent, so 12.5 shows 12.5%), `compact(v)` and `date(v)`, each in the person's language, and `locale`, that language.

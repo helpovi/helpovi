@@ -1,4 +1,4 @@
-import type { ComputerControl, ComputerStatus } from "@novogent/api/schemas/computer";
+import type { ComputerControl, ComputerStatus } from "@helpovi/api/schemas/computer";
 
 /**
  * What a Bot's computer screen shows, from the API's status: one state, so every client words it

@@ -1,7 +1,7 @@
-import type { AskAnswer } from "@novogent/api/schemas/chat";
-import { siteOf, turnChanges, untilTime, type Receipt, type TimelineEntry } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import type { AskAnswer } from "@helpovi/api/schemas/chat";
+import { siteOf, turnChanges, untilTime, type Receipt, type TimelineEntry } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ExternalLink, Moon } from "lucide-react";
 import { memo, useMemo, type ReactNode } from "react";
 

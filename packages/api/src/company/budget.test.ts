@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { budgetEvent } from "@novogent/db/schema/budget";
-import { decision } from "@novogent/db/schema/company";
-import { orgMember } from "@novogent/db/schema/organization";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { user } from "@helpovi/db/schema/auth";
+import { budgetEvent } from "@helpovi/db/schema/budget";
+import { decision } from "@helpovi/db/schema/company";
+import { orgMember } from "@helpovi/db/schema/organization";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import { asc, eq, sql } from "drizzle-orm";
 
 import { recordModelUsage } from "../memory/model";
@@ -15,7 +15,7 @@ import { BudgetDesk, type BudgetHermes } from "./budget";
 import type { BotPlan } from "./budget-actions";
 import { changePolicy, readPolicy } from "./policy";
 import type { OperatingPolicy } from "../schemas/company";
-import type { Actor } from "@novogent/db/audit";
+import type { Actor } from "@helpovi/db/audit";
 
 let store: TestDatabase;
 beforeEach(async () => {
@@ -56,7 +56,7 @@ function fakeHermes(bots = [MAIN_ID, ADA_ID, BORA_ID]) {
     bots: async () => bots,
     usage: async (botId) => ({
       byDay: { [DAY]: spend.get(botId) ?? 0 },
-      byModel: { "novogent-fake": spend.get(botId) ?? 0 },
+      byModel: { "helpovi-fake": spend.get(botId) ?? 0 },
       unpriced: Object.fromEntries(
         (free.get(botId) ?? 0) > 0
           ? [["openai-codex", { "gpt-5.6-terra": free.get(botId) ?? 0 }]]
@@ -175,7 +175,7 @@ test("a Bot's budget tells people once at its warning share, then stops the Bot 
   const state = await desk.state();
   assert.equal(state.bots.find((bot) => bot.botId === ADA_ID)?.stoppedBy, "bot");
   assert.deepEqual(state.bots.find((bot) => bot.botId === ADA_ID)?.byModel, [
-    { model: "novogent-fake", spent: 1.02 },
+    { model: "helpovi-fake", spent: 1.02 },
   ]);
   assert.deepEqual(state.warned, [{ botId: ADA_ID, team: null }]);
   assert.equal(await desk.stoppedBy(ADA_ID), "bot");

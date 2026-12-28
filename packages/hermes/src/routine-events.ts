@@ -9,11 +9,11 @@ import { assertProfileName } from "./profile-name";
 import { scriptsFolders } from "./routine-changes";
 
 // A routine that starts when something came in at a connected app has a pre-run script of
-// Novogent's own: it loads `events.py` of Novogent's Hermes plugin, which reads the app without a
+// Helpovi's own: it loads `events.py` of Helpovi's Hermes plugin, which reads the app without a
 // model and ends the run when nothing came. The script holds what to look for. The plugin keeps what
 // it saw beside it, so a routine that looks for something else gets a new script and starts afresh.
 
-const NAME = /^novogent-events-[0-9a-f]{16}\.py$/;
+const NAME = /^helpovi-events-[0-9a-f]{16}\.py$/;
 const SPEC = /^SPEC = (".*")$/m;
 /** A connector read may take 90 seconds in Hermes. */
 const READ_TIMEOUT_MS = 100_000;
@@ -58,14 +58,14 @@ export type EventPreview = z.infer<typeof previewSchema>;
 
 const body = (spec: string) =>
   [
-    "# Written by Novogent for a routine that starts by itself. Change the routine, not this file.",
+    "# Written by Helpovi for a routine that starts by itself. Change the routine, not this file.",
     "import json",
     "import runpy",
     "",
     "from hermes_constants import get_default_hermes_root",
     "",
     `SPEC = ${spec}`,
-    'plugin = get_default_hermes_root() / "plugins" / "novogent" / "events.py"',
+    'plugin = get_default_hermes_root() / "plugins" / "helpovi" / "events.py"',
     'runpy.run_path(str(plugin))["check"](__file__, json.loads(SPEC))',
     "",
   ].join("\n");
@@ -86,7 +86,7 @@ const readState = async (folder: string, script: string): Promise<EventState> =>
   }
 };
 
-/** What the script in `folder` looks for and saw; null for one Novogent did not write. */
+/** What the script in `folder` looks for and saw; null for one Helpovi did not write. */
 export async function readEvents(folder: string, script: string): Promise<EventScript | null> {
   const text = await readFile(join(folder, script), "utf8").catch(() => "");
   const line = SPEC.exec(text)?.[1];
@@ -111,7 +111,7 @@ export async function writeEvents(
   assertProfileName(profile);
   const folder = (await scriptsFolders(hub)).get(profile);
   if (!folder) throw new Error(`Hermes lists no home for the profile ${profile}`);
-  const script = `novogent-events-${randomBytes(8).toString("hex")}.py`;
+  const script = `helpovi-events-${randomBytes(8).toString("hex")}.py`;
   const held = JSON.stringify({ ...spec, set: Math.floor(Date.now() / 1000) });
   await mkdir(folder, { recursive: true });
   await writeFile(join(folder, script), body(JSON.stringify(held)));
@@ -148,7 +148,7 @@ export function previewEvents(
   spec: Record<string, unknown>,
 ): Promise<EventPreview> {
   assertProfileName(profile);
-  return hub.api.request("POST", "/api/plugins/novogent/routines/events/preview", {
+  return hub.api.request("POST", "/api/plugins/helpovi/routines/events/preview", {
     body: { profile, spec },
     schema: previewSchema,
     timeoutMs: READ_TIMEOUT_MS,

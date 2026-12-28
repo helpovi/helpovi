@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { botFolder, BOTS_FOLDER, type FolderEntry } from "@novogent/api/schemas/files";
-import { useTranslation } from "@novogent/i18n";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { botFolder, BOTS_FOLDER, type FolderEntry } from "@helpovi/api/schemas/files";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 

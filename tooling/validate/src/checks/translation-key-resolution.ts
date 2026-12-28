@@ -23,7 +23,7 @@ const REFERENCE_CATALOG = localeDir(REFERENCE_LOCALE);
  * resolves every key it can know statically against the English catalog in `packages/i18n/src/locales/en/`:
  *
  *   - `t("group.key")` where `t` (or a renamed `tChat`) is bound by `useTranslation()` from
- *     `@novogent/i18n` or `react-i18next` in an enclosing scope (its `keyPrefix` applies), or is a
+ *     `@helpovi/i18n` or `react-i18next` in an enclosing scope (its `keyPrefix` applies), or is a
  *     parameter typed from `useTranslation` or `TFunction`;
  *   - `i18n.t("group.key")` and `i18next.t("group.key")`;
  *   - every `i18nKey="group.key"` attribute (`<Trans>`);
@@ -31,11 +31,11 @@ const REFERENCE_CATALOG = localeDir(REFERENCE_LOCALE);
  *
  * A key that names a group rather than a string renders an error text unless `returnObjects` is
  * set. A call with a `defaultValue` or `context`, a computed key or a `t` the check cannot trace
- * stays unchecked. Novogent has one namespace, `translation`.
+ * stays unchecked. Helpovi has one namespace, `translation`.
  */
 
 const CHECK_ID = "translation-key-resolution";
-const I18N_MODULES = new Set(["@novogent/i18n", "react-i18next"]);
+const I18N_MODULES = new Set(["@helpovi/i18n", "react-i18next"]);
 const NAMESPACE = "translation";
 
 interface TranslatorScope {

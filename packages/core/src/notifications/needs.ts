@@ -1,5 +1,5 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { topicView } from "@novogent/api/schemas/topic-id";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { topicView } from "@helpovi/api/schemas/topic-id";
 
 import { waitingCards, waitingTopics, type AskNeed, type RosterRow } from "../roster.ts";
 

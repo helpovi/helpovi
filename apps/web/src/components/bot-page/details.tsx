@@ -1,6 +1,6 @@
-import type { BotDetails, BusyInput } from "@novogent/api/schemas/bots";
-import { useBusyInput } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { BotDetails, BusyInput } from "@helpovi/api/schemas/bots";
+import { useBusyInput } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 
 import { ChoiceList } from "@/components/choice-list";
 import { Section } from "@/components/page";

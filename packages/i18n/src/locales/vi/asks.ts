@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Lưu một máy chủ mô hình cho mọi Bot",
       },
       backups: {
-        restore: "Thay toàn bộ dữ liệu của Novogent này bằng một bản sao lưu rồi khởi động lại",
+        restore: "Thay toàn bộ dữ liệu của Helpovi này bằng một bản sao lưu rồi khởi động lại",
         setS3: "Đặt kho lưu trữ để tải bản sao lưu lên",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Mở khóa một trình quản lý mật khẩu",
       },
       remoteAccess: {
-        change: "Thay đổi cách truy cập Novogent từ bên ngoài",
+        change: "Thay đổi cách truy cập Helpovi từ bên ngoài",
       },
       routines: {
         saveHook: "Đặt webhook và khóa bí mật cho một việc định kỳ",
@@ -99,7 +99,7 @@ export const asks: Translated = {
     answeredLine: "{{name}} đã nhận được thứ cần ở đây.",
     forbidden: "Chỉ chủ sở hữu mới cung cấp được",
     forbiddenLine:
-      "Việc này thay đổi cài đặt chung của cả Novogent. Hãy nhờ chủ sở hữu mở đoạn chat này.",
+      "Việc này thay đổi cài đặt chung của cả Helpovi. Hãy nhờ chủ sở hữu mở đoạn chat này.",
     failed: "Chưa gửi được. Hãy thử lại.",
   },
   scan: {

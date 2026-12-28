@@ -237,7 +237,7 @@ export const shell: Translated = {
     apps: "Apps",
     account: "Conta e espaço de trabalho",
     lost: "Ligação perdida",
-    lostHint: "O servidor do Novogent não responde. Esta página volta a ligar-se por si.",
+    lostHint: "O servidor do Helpovi não responde. Esta página volta a ligar-se por si.",
     offline: "Estás offline",
     offlineHint: "Este dispositivo não tem ligação. A página continua quando ela voltar.",
     fold: "Recolher menu",

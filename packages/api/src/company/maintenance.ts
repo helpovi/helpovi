@@ -1,4 +1,4 @@
-import { sharedCompanions } from "@novogent/installer/repair";
+import { sharedCompanions } from "@helpovi/installer/repair";
 import { ORPCError } from "@orpc/server";
 
 import { toBot } from "../bot-record";

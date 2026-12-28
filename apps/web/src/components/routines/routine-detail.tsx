@@ -1,7 +1,7 @@
-import { routineKey } from "@novogent/core";
-import { useBotOf, useBotRoutines, useRoutineWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { buttonVariants } from "@novogent/ui/components/button";
+import { routineKey } from "@helpovi/core";
+import { useBotOf, useBotRoutines, useRoutineWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants } from "@helpovi/ui/components/button";
 import { Link, useNavigate } from "@tanstack/react-router";
 
 import { Page } from "@/components/page";

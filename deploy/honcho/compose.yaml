@@ -1,15 +1,15 @@
-# Honcho for Novogent's memory (ADR-026), on the machine Novogent runs on. On Linux Novogent writes
+# Honcho for Helpovi's memory (ADR-026), on the machine Helpovi runs on. On Linux Helpovi writes
 # this same file and runs it itself (Settings, Memory); the steps below are for running it by hand.
 #
-# Honcho's own model work goes to the Novogent server's model route, which answers on loopback
+# Honcho's own model work goes to the Helpovi server's model route, which answers on loopback
 # only, so every container shares the machine's network and listens on 127.0.0.1: nothing here is
 # reachable from outside.
 #
-# Settings, Memory in Novogent shows the model route's address and key. Set:
+# Settings, Memory in Helpovi shows the model route's address and key. Set:
 #   HONCHO_DB_PASSWORD     a password for Honcho's database
 #   HONCHO_JWT_SECRET      a long random secret; every key of this Honcho is signed with it
-#   NOVOGENT_MODEL_ADDRESS  the address Settings, Memory shows (http://127.0.0.1:5831/memory-model/v1)
-#   NOVOGENT_MODEL_KEY      the key Settings, Memory shows
+#   HELPOVI_MODEL_ADDRESS  the address Settings, Memory shows (http://127.0.0.1:5831/memory-model/v1)
+#   HELPOVI_MODEL_KEY      the key Settings, Memory shows
 # Then turn memory on in Settings, Memory with http://127.0.0.1:5836, two workspaces and the key of
 # each, which deploy/README.md shows how to make.
 
@@ -27,9 +27,9 @@ x-honcho: &honcho
     AUTH_JWT_SECRET: ${HONCHO_JWT_SECRET}
     # Honcho sends every feature to its OpenAI transport by default; the route maps each call to
     # the model the company picked, so the model names Honcho sends do not matter.
-    LLM_OPENAI_BASE_URL: ${NOVOGENT_MODEL_ADDRESS:-http://127.0.0.1:5831/memory-model/v1}
-    LLM_OPENAI_API_KEY: ${NOVOGENT_MODEL_KEY}
-    EMBEDDING_MODEL_CONFIG__OVERRIDES__BASE_URL: ${NOVOGENT_MODEL_ADDRESS:-http://127.0.0.1:5831/memory-model/v1}
+    LLM_OPENAI_BASE_URL: ${HELPOVI_MODEL_ADDRESS:-http://127.0.0.1:5831/memory-model/v1}
+    LLM_OPENAI_API_KEY: ${HELPOVI_MODEL_KEY}
+    EMBEDDING_MODEL_CONFIG__OVERRIDES__BASE_URL: ${HELPOVI_MODEL_ADDRESS:-http://127.0.0.1:5831/memory-model/v1}
     # Set, the size is asked of the embedding model with each call, so a model whose own vectors are
     # larger (Qwen3 Embedding, Gemini) answers in it. The database is made with it on first start.
     EMBEDDING_VECTOR_DIMENSIONS: ${HONCHO_EMBEDDING_DIMENSIONS:-1536}

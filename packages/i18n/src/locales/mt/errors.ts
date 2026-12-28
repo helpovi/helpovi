@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Biex tiftaħ kont trid stedina. Itlob link lil min installa Novogent.",
+  signUpClosed: "Biex tiftaħ kont trid stedina. Itlob link lil min installa Helpovi.",
   invitationInvalid:
     "Dan il-link tal-istedina ma jaħdimx. Ara li kkupjajtu kollu, jew itlob wieħed ġdid.",
   invitationExpired: "Din l-istedina skadiet. Itlob link ġdid.",
@@ -19,7 +19,7 @@ export const errors: Translated = {
   passwordAlreadySet: "Dan il-kont diġà għandu password. Biex tibdilha, erġa’ llowdja l-paġna.",
   passkeyCancelled: "It-tieqa tal-passkey ingħalqet. Erġa’ pprova meta tkun trid.",
   passkeyWrongAddress:
-    "Il-passkeys jaħdmu mill-indirizz prinċipali ta’ dan l-ispazju tax-xogħol. Iftaħ Novogent minn hemm jew uża l-password.",
+    "Il-passkeys jaħdmu mill-indirizz prinċipali ta’ dan l-ispazju tax-xogħol. Iftaħ Helpovi minn hemm jew uża l-password.",
   passkeyExists: "Dan l-apparat diġà għandu passkey għal dan il-kont.",
   passkeyNotRecognized:
     "Din il-passkey m’għadhiex irreġistrata hawn. Idħol bil-password, imbagħad żid waħda ġdida.",
@@ -35,7 +35,7 @@ export const errors: Translated = {
   forbidden: "Il-kont tiegħek ma jistax jagħmel dan. Staqsi lil wieħed mis-sidien.",
   unknown: "Inqalgħet problema. Erġa’ pprova.",
   page: "Din il-paġna ma nfetħitx.",
-  pageUpdated: "Novogent ġie aġġornat. Qed tillowdja l-verżjoni l-ġdida…",
+  pageUpdated: "Helpovi ġie aġġornat. Qed tillowdja l-verżjoni l-ġdida…",
   pageRetry: "Erġa’ llowdja",
   noPage: "M’hemm xejn f’dan l-indirizz.",
   noPageBody: "Il-link jista’ jkun antik, jew hemm parti nieqsa minnu.",

@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "Přihlášený účet: {{name}}",
     workspaces: "Vaše pracovní prostory",
     remove: "Odebrat z tohoto telefonu",
-    connected: "Na adrese {{host}} běží Novogent.",
+    connected: "Na adrese {{host}} běží Helpovi.",
     offline: "{{host}} neodpověděl. Zkontrolujte připojení, nebo jestli je server zapnutý.",
     serverTooOld: {
       title: "Tento pracovní prostor potřebuje aktualizaci",
-      body: "Na {{host}} běží starší Novogent, než s jakým tato aplikace pracuje. Vlastník ho může aktualizovat na webu, v Nastavení, Server.",
+      body: "Na {{host}} běží starší Helpovi, než s jakým tato aplikace pracuje. Vlastník ho může aktualizovat na webu, v Nastavení, Server.",
     },
     appTooOld: {
       title: "Tato aplikace potřebuje aktualizaci",
       reopen:
-        "Na {{host}} běží novější Novogent a má aktualizaci. Zavřete aplikaci a znovu ji otevřete.",
+        "Na {{host}} běží novější Helpovi a má aktualizaci. Zavřete aplikaci a znovu ji otevřete.",
       install:
-        "Na {{host}} běží novější Novogent, než s jakým tato aplikace pracuje. Nainstalujte nejnovější aplikaci a potom ji znovu otevřete.",
+        "Na {{host}} běží novější Helpovi, než s jakým tato aplikace pracuje. Nainstalujte nejnovější aplikaci a potom ji znovu otevřete.",
     },
   },
   signIn: {
@@ -32,7 +32,7 @@ export const phone: Translated = {
     scan: "Naskenovat kód",
     where:
       "Na počítači s vaším přihlášením otevřete Nastavení, „Přihlášení a zabezpečení“, a zobrazte kód.",
-    body: "Pokračujte, jen pokud je to právě naskenovaný kód z vašeho vlastního Novogentu.",
+    body: "Pokračujte, jen pokud je to právě naskenovaný kód z vašeho vlastního Helpovi.",
     noCamera:
       "Aplikace nesmí používat fotoaparát. Povolte ho v nastavení telefonu, nebo zadejte adresu.",
     unreachable: "{{host}} neodpověděl. Zkontrolujte, jestli je telefon online a dosáhne na něj.",
@@ -47,9 +47,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Aplikace po návratu chce obličej, otisk prstu nebo zámek obrazovky. Přepínač aplikací skryje, co na ní je, a snímky obrazovky aplikace jsou vypnuté.",
     noPasscode: "Nejdřív v nastavení telefonu nastavte zámek obrazovky.",
-    locked: "Novogent je zamčený",
+    locked: "Helpovi je zamčený",
     unlock: "Odemknout",
-    ask: "Odemknout Novogent",
+    ask: "Odemknout Helpovi",
   },
   files: {
     from: "Odkud?",
@@ -72,12 +72,12 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Telefon blokuje oznámení Novogentu. Povolte je v nastavení telefonu a potom tohle zapněte.",
+      "Telefon blokuje oznámení Helpovi. Povolte je v nastavení telefonu a potom tohle zapněte.",
     noPush:
       "Tento telefon se nepodařilo přihlásit k oznámením přes Google Play. Zkuste to později.",
-    general: "Máte novinky. Otevřete Novogent a podívejte se.",
+    general: "Máte novinky. Otevřete Helpovi a podívejte se.",
     sending: "Odesílání vaší odpovědi",
-    failed: "Vaše odpověď nebyla přijata. Otevřete Novogent a odpovězte.",
+    failed: "Vaše odpověď nebyla přijata. Otevřete Helpovi a odpovězte.",
     gone: "To, čeho se toto oznámení týkalo, už tu není.",
     channel: {
       requests: "Žádosti a rozhodnutí",
@@ -90,7 +90,7 @@ export const phone: Translated = {
   progress: {
     channel: "Boti v práci",
     stopping: "Zastavování",
-    failed: "Zastavení se nepovedlo. Otevřete Novogent",
+    failed: "Zastavení se nepovedlo. Otevřete Helpovi",
   },
   board: {
     choose: "Vybrat",
@@ -132,9 +132,9 @@ export const phone: Translated = {
     sendLink: "Poslat odkaz",
     openPhoneSettings: "Otevřít nastavení telefonu",
     notifyAlways:
-      "Novogent vám dá vědět, když Bot skončí, potřebuje vás nebo má novinky z rutiny, i když je zavřený.",
+      "Helpovi vám dá vědět, když Bot skončí, potřebuje vás nebo má novinky z rutiny, i když je zavřený.",
     notifyWhileOpen:
-      "Novogent vám dá vědět, když Bot skončí, potřebuje vás nebo má novinky z rutiny, dokud je aplikace otevřená. Po zavření sem nic nepřijde.",
+      "Helpovi vám dá vědět, když Bot skončí, potřebuje vás nebo má novinky z rutiny, dokud je aplikace otevřená. Po zavření sem nic nepřijde.",
     notifyUnsupported:
       "Tento telefon nemá služby Google Play, které přenášejí oznámení, takže sem žádná nepřijdou.",
     menuHint:
@@ -176,9 +176,8 @@ export const phone: Translated = {
       "Tento telefon přijde o pracovní prostor na adrese {{address}}. Potom ho tady otevřete na {{next}}.",
     leavingPhoneThere:
       "Tento telefon přijde o pracovní prostor. Potom se otevře jen na počítači samotného serveru, na adrese http://localhost:{{port}}.",
-    elsewhere: "Novogent se stěhuje na novou adresu. Za chvíli ho tam otevřete.",
-    onlyThere:
-      "Novogent se teď otevře jen na počítači samotného serveru. Tam použijte tuto adresu.",
+    elsewhere: "Helpovi se stěhuje na novou adresu. Za chvíli ho tam otevřete.",
+    onlyThere: "Helpovi se teď otevře jen na počítači samotného serveru. Tam použijte tuto adresu.",
     notThereYet:
       "Na nové adrese zatím z tohoto telefonu nic neodpovídá. Zkuste to za chvíli znovu.",
   },

@@ -22,7 +22,7 @@ class TalkRoutesTest(unittest.TestCase):
     def setUp(self):
         self.home = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.enterContext(mock.patch.dict(os.environ, {"HERMES_HOME": str(self.home)}))
-        spec = importlib.util.spec_from_file_location("novogent_plugin_talk", ROUTES)
+        spec = importlib.util.spec_from_file_location("helpovi_plugin_talk", ROUTES)
         self.routes = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.routes)
         app = FastAPI()

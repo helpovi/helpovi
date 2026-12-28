@@ -2,18 +2,18 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Premjesti radni prostor",
-  intro: "Prenesite postavke i Botove u drugi Novogent ili ih uvezite iz njega.",
+  intro: "Prenesite postavke i Botove u drugi Helpovi ili ih uvezite iz njega.",
   settings: {
     title: "Postavke radnog prostora",
     explain:
-      "U jednom fajlu su ovlaštenja Botova, ciljevi, projekti i budžeti te mjesto u timu i zaduženja svakog Bota. Drugi Novogent ih uvozi kao promjene svog vlasnika. Svaka se vidi u historiji promjena i može se opozvati. Ljudi, radna mjesta i historija ostaju ovdje.",
+      "U jednom fajlu su ovlaštenja Botova, ciljevi, projekti i budžeti te mjesto u timu i zaduženja svakog Bota. Drugi Helpovi ih uvozi kao promjene svog vlasnika. Svaka se vidi u historiji promjena i može se opozvati. Ljudi, radna mjesta i historija ostaju ovdje.",
     export: "Izvezi postavke",
     exporting: "Izvoz…",
     exportFailed: "Postavke nisu izvezene. Pokušajte ponovo.",
     import: "Uvezi postavke",
     importing: "Uvoz…",
     ownerOnly: "Samo vlasnik iznosi postavke i Botove iz ovog radnog prostora ili ih uvozi.",
-    notSettings: "To nije fajl s postavkama Novogenta.",
+    notSettings: "To nije fajl s postavkama Helpovija.",
     tooLong: "Ovlaštenja u tom fajlu su preduga za uputstva Botova.",
     unreachable:
       "Botovi trenutno nisu dostupni, pa ništa nije uvezeno. Pokušajte ponovo za koji trenutak.",

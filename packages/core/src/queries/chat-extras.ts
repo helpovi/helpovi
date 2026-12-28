@@ -1,6 +1,6 @@
-import type { ChatExportFormat } from "@novogent/api/schemas/chat";
-import { personId } from "@novogent/api/schemas/person";
-import { useTranslation } from "@novogent/i18n";
+import type { ChatExportFormat } from "@helpovi/api/schemas/chat";
+import { personId } from "@helpovi/api/schemas/person";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";

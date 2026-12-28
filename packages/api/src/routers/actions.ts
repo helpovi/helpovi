@@ -1,4 +1,4 @@
-import { readConversationsWith } from "@novogent/auth/conversations";
+import { readConversationsWith } from "@helpovi/auth/conversations";
 import { z } from "zod";
 
 import type { Access } from "../access/access";
@@ -85,7 +85,7 @@ async function stopWork(
   return reply.stopped;
 }
 
-/** What each Bot did: the tool calls Novogent's plugin recorded, kept for BOT_ACTION_DAYS. */
+/** What each Bot did: the tool calls Helpovi's plugin recorded, kept for BOT_ACTION_DAYS. */
 export const actionsRouter = {
   list: protectedProcedure
     .input(actionsInputSchema)

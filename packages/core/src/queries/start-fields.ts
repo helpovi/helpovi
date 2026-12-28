@@ -1,4 +1,4 @@
-import { useTranslation } from "@novogent/i18n";
+import { useTranslation } from "@helpovi/i18n";
 
 import { startedBy, type RoutineDraft } from "../index.ts";
 

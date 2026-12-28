@@ -57,11 +57,11 @@ export const voice: Translated = {
   listenTo: "Isma’ lil {{name}}",
   problems: {
     micDenied:
-      "Novogent ma jistax juża l-mikrofonu. Agħti l-permess lil dan is-sit fis-settings tal-browser u erġa’ pprova.",
+      "Helpovi ma jistax juża l-mikrofonu. Agħti l-permess lil dan is-sit fis-settings tal-browser u erġa’ pprova.",
     micMissing: "Ma nstab l-ebda mikrofonu. Qabbad wieħed u erġa’ pprova.",
     micBusy: "App oħra qed tuża l-mikrofonu. Agħlaqha u erġa’ pprova.",
     micInsecure:
-      "Il-browsers iħallu l-mikrofonu jintuża biss f’paġni siguri. Iftaħ Novogent b’https u erġa’ pprova.",
+      "Il-browsers iħallu l-mikrofonu jintuża biss f’paġni siguri. Iftaħ Helpovi b’https u erġa’ pprova.",
     micFailed: "Il-mikrofonu ma nfetaħx. Erġa’ pprova.",
     notSetUp: "Id-dettatura għadha mhix issettjata. Xorta tista’ tikteb.",
     nothingHeard: "Ma nstema’ xejn. Ersaq ftit iktar lejn il-mikrofonu u erġa’ pprova.",
@@ -141,9 +141,9 @@ export const voice: Translated = {
     useKeyAll: "Uża għall-Bots kollha",
     checking: "Qed tiġi ċċekkjata…",
     keyPrivacy:
-      "Hermes jissejvja din iċ-ċavetta għal {{name}} biss. Novogent mhux se jerġa’ juriha.",
+      "Hermes jissejvja din iċ-ċavetta għal {{name}} biss. Helpovi mhux se jerġa’ juriha.",
     keyPrivacyAll:
-      "Hermes jissejvja din iċ-ċavetta għall-Bots kollha fuq il-kompjuters kollha. Novogent mhux se jerġa’ juriha.",
+      "Hermes jissejvja din iċ-ċavetta għall-Bots kollha fuq il-kompjuters kollha. Helpovi mhux se jerġa’ juriha.",
     keyRejected: "Din iċ-ċavetta ma ħadmitx. Iċċekkjaha u erġa’ ppejstjaha.",
     keyNeeded: "L-ewwel ippejstja ċavetta għal din il-vuċi.",
     failed: "Il-vuċi ma nbidlitx. Erġa’ pprova.",
@@ -153,7 +153,7 @@ export const voice: Translated = {
     saved: "Il-vuċi ġiet issejvjata għal {{name}} · {{voice}}",
     savedAll: "Il-vuċi ġiet issejvjata għall-Bots kollha · {{voice}}",
     hello: "Merħba, jien {{name}}. Hekk ninstema’.",
-    member: "Il-vuċi jagħżilha min installa Novogent.",
+    member: "Il-vuċi jagħżilha min installa Helpovi.",
     loadError: "Is-settings tal-vuċi ma nqrawx. Ara li Hermes qed jaħdem u erġa’ pprova.",
   },
 };

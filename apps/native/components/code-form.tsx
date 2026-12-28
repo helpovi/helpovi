@@ -1,7 +1,7 @@
-import { CODE_LENGTH, type useCodeStep } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
+import { CODE_LENGTH, type useCodeStep } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
 
 /**
  * The field for an authenticator app's code. At a sign-in (`signIn`) it also takes a backup code.

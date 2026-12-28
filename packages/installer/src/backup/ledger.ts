@@ -1,8 +1,8 @@
 import { lstatSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
-import { unboundBot } from "@novogent/db/binding-schema";
-import { installIdSchema, PROFILE_NAME } from "@novogent/hermes";
+import { unboundBot } from "@helpovi/db/binding-schema";
+import { installIdSchema, PROFILE_NAME } from "@helpovi/hermes";
 import { z } from "zod";
 
 const proofSchema = z.string().regex(/^[0-9]+:[0-9]+:[0-9]+$/);

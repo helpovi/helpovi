@@ -6,7 +6,7 @@ export const actions: Catalog["actions"] = {
   openNote_other: "Son {{count}} gün",
   title: "{{name}} neler yaptı",
   intro:
-    "{{name}} hangi aracı ne zaman kullandı, en yenisi üstte. Novogent yalnızca kısa bir özeti {{count}} gün saklar.",
+    "{{name}} hangi aracı ne zaman kullandı, en yenisi üstte. Helpovi yalnızca kısa bir özeti {{count}} gün saklar.",
   empty_one: "{{name}} son gün hiçbir araç kullanmadı.",
   empty_other: "{{name}} son {{count}} günde hiçbir araç kullanmadı.",
   loadFailed: "{{name}} için kayıtlar şu an yüklenemiyor.",

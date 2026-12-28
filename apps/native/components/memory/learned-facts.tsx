@@ -1,4 +1,4 @@
-import type { LearnedFact, MemoryChange } from "@novogent/api/schemas/memory";
+import type { LearnedFact, MemoryChange } from "@helpovi/api/schemas/memory";
 import {
   type LearnedKind,
   useAboutName,
@@ -15,13 +15,13 @@ import {
   useSettleFact,
   useSharedFacts,
   useUndoMemoryChange,
-} from "@novogent/core/queries";
-import { dayKey } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Card } from "@novogent/ui-native/components/list";
-import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { dayKey } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Card } from "@helpovi/ui-native/components/list";
+import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUp, ChevronDown, ChevronUp } from "lucide-react-native";
 import { useState } from "react";
@@ -36,7 +36,7 @@ import { go } from "@/lib/go";
 import { FactSearchForm } from "./fact-search";
 import { NoteCard, NoteEditor, TellField } from "./note-card";
 
-export type { LearnedKind } from "@novogent/core/queries";
+export type { LearnedKind } from "@helpovi/core/queries";
 
 /**
  * The facts one memory keeps in the company's memory service (ADR-026): add, search, change and

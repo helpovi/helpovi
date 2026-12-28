@@ -1,6 +1,6 @@
-import { conversationOnScreen } from "@novogent/core";
-import { useApi } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { conversationOnScreen } from "@helpovi/core";
+import { useApi } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { useGlobalSearchParams, usePathname } from "expo-router";
 import { useCallback } from "react";
 

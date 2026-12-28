@@ -1,11 +1,11 @@
-import type { SkillDetail, SkillPlace, SkillReaders } from "@novogent/api/schemas/abilities";
+import type { SkillDetail, SkillPlace, SkillReaders } from "@helpovi/api/schemas/abilities";
 import {
   SKILL_DESCRIPTION_MAX,
   type Skill,
   type SkillReader,
   type SkillUse,
-} from "@novogent/api/schemas/abilities";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/abilities";
+import { useTranslation } from "@helpovi/i18n";
 import {
   type QueryKey,
   useMutation,

@@ -1,14 +1,9 @@
-import type { Topic } from "@novogent/api/schemas/topics";
-import { topicsWaiting } from "@novogent/core";
-import {
-  usePinOrder,
-  useStartingTopic,
-  useTopicFilter,
-  useTopicName,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Spinner } from "@novogent/ui/components/spinner";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Topic } from "@helpovi/api/schemas/topics";
+import { topicsWaiting } from "@helpovi/core";
+import { usePinOrder, useStartingTopic, useTopicFilter, useTopicName } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Ellipsis } from "lucide-react";
 import { useEffect, useRef, useState } from "react";

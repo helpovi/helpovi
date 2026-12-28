@@ -1,9 +1,9 @@
 {
-  "name": "novogent",
-  "label": "Novogent",
-  "description": "Backend routes for the Novogent server; no dashboard page.",
+  "name": "helpovi",
+  "label": "Helpovi",
+  "description": "Backend routes for the Helpovi server; no dashboard page.",
   "tab": {
-    "path": "/novogent",
+    "path": "/helpovi",
     "hidden": true
   },
   "api": "plugin_api.py"

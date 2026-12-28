@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import type { HermesHub } from "@novogent/hermes";
+import type { HermesHub } from "@helpovi/hermes";
 
 import { createRepairs, followRepair, hermesReach } from "./hermes-repair";
 
@@ -27,7 +27,7 @@ test("the reach check gives Hermes's own words when the server can't attach", as
 });
 
 test("a server without an installation refuses to repair itself", async (t) => {
-  const home = mkdtempSync(join(tmpdir(), "novogent-repair-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-repair-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   for (const where of [undefined, home]) {
     const events = [];
@@ -37,7 +37,7 @@ test("a server without an installation refuses to repair itself", async (t) => {
 });
 
 test("repair streams share only the same physical installation's history and ending", async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), "novogent-repairs-")));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-repairs-")));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const first = join(root, "first");
   const second = join(root, "second");

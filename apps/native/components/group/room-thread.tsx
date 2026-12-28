@@ -1,12 +1,12 @@
-import { groupView } from "@novogent/api/schemas/group-id";
-import type { Nameable } from "@novogent/api/schemas/named-people";
-import { personId } from "@novogent/api/schemas/person";
-import { type PausedRound, type RoomEntry, type RoomRow, timeHeader } from "@novogent/core";
-import { type MemberView, useJoinNames, useRoomNoteWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+import { groupView } from "@helpovi/api/schemas/group-id";
+import type { Nameable } from "@helpovi/api/schemas/named-people";
+import { personId } from "@helpovi/api/schemas/person";
+import { type PausedRound, type RoomEntry, type RoomRow, timeHeader } from "@helpovi/core";
+import { type MemberView, useJoinNames, useRoomNoteWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import { CalendarClock, CircleAlert, Play, RotateCw } from "lucide-react-native";
 import {

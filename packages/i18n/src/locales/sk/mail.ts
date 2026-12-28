@@ -180,9 +180,9 @@ export const mail: Translated = {
     files: "Spolu s ním: {{files}}",
   },
   letter: {
-    answer: "{{name}} na toto odpovedal v Novogente. Celá konverzácia: {{url}}",
-    confirmSubject: "Potvrďte e-mailovú adresu pre Novogent",
+    answer: "{{name}} na toto odpovedal v Helpovi. Celá konverzácia: {{url}}",
+    confirmSubject: "Potvrďte e-mailovú adresu pre Helpovi",
     confirm:
-      "Dobrý deň,\n\nak potvrdíte adresu {{address}}, môžete z nej preposielať e-maily Botovi {{name}} a odpoveď dostanete sem.\n\nOtvorte tento odkaz prihlásení do vlastného účtu Novogent. Platí jeden deň:\n{{url}}\n\nAk neviete, o čo ide, nerobte nič.",
+      "Dobrý deň,\n\nak potvrdíte adresu {{address}}, môžete z nej preposielať e-maily Botovi {{name}} a odpoveď dostanete sem.\n\nOtvorte tento odkaz prihlásení do vlastného účtu Helpovi. Platí jeden deň:\n{{url}}\n\nAk neviete, o čo ide, nerobte nič.",
   },
 };

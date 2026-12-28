@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { MENU_PAGES } from "@novogent/api/schemas/menu";
+import { MENU_PAGES } from "@helpovi/api/schemas/menu";
 
 import { SETTINGS_PLACES } from "../settings/sections.ts";
 import { paletteCatalog } from "./catalog.ts";
@@ -13,7 +13,7 @@ import { PALETTE_SETTINGS, settingAt } from "./settings.ts";
 async function words(language: "en" | "tr", key: string): Promise<string | undefined> {
   const [group = "", ...path] = key.split(".");
   const file = group.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
-  const home = import.meta.resolve("@novogent/i18n");
+  const home = import.meta.resolve("@helpovi/i18n");
   const module = (await import(new URL(`./locales/${language}/${file}.ts`, home).href)) as Record<
     string,
     unknown

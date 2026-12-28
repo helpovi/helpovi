@@ -3,10 +3,10 @@ import { planTargets, bindingKey, homeKey } from "../templates/placement";
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub, type DiscoveredHome } from "@novogent/hermes";
-import { HERMES_MIN_VERSION } from "@novogent/hermes/install";
+import { user } from "@helpovi/db/schema/auth";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub, type DiscoveredHome } from "@helpovi/hermes";
+import { HERMES_MIN_VERSION } from "@helpovi/hermes/install";
 import { call } from "@orpc/server";
 
 import { testPerson } from "../access/access.fixtures";

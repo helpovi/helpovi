@@ -85,9 +85,9 @@ export const apps: Translated = {
     preview: "Fotot du tog",
     limit: "En inspelning kan vara högst 10 minuter.",
     refused:
-      "Enheten ger inte Novogent åtkomst. Tillåt det i webbläsarens eller enhetens inställningar och försök igen.",
-    missing: "Enheten saknar det som Novogent behöver för det här.",
-    insecure: "Det fungerar bara när Novogent är öppet på en https-adress.",
+      "Enheten ger inte Helpovi åtkomst. Tillåt det i webbläsarens eller enhetens inställningar och försök igen.",
+    missing: "Enheten saknar det som Helpovi behöver för det här.",
+    insecure: "Det fungerar bara när Helpovi är öppet på en https-adress.",
     failed: "Det gick inte att starta. En annan app kanske använder den.",
     retry: "Försök igen",
   },

@@ -4,8 +4,8 @@ import type {
   ModelPick,
   ModelWarning,
   Thinking,
-} from "@novogent/api/schemas/models";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/models";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 

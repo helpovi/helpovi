@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import { accessChanged } from "@novogent/auth/bot-access";
+import { accessChanged } from "@helpovi/auth/bot-access";
 import {
   aloneUntil,
   BOT_CHAT,
@@ -12,9 +12,9 @@ import {
   replaceMain,
   solePerson,
   takeBotChatIn,
-} from "@novogent/auth/conversations";
-import { readShared, readSharedOne } from "@novogent/auth/shared-conversations";
-import { NoSuchTopic, PERSON_CHAT_TITLE } from "@novogent/hermes";
+} from "@helpovi/auth/conversations";
+import { readShared, readSharedOne } from "@helpovi/auth/shared-conversations";
+import { NoSuchTopic, PERSON_CHAT_TITLE } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 
 import type { Access } from "../access/access";
@@ -32,7 +32,7 @@ import { sharedTopic, takesPart, toAudience } from "./shared";
 
 type Source = CompanySource;
 
-/** Main sessions this process saw Hermes hold, so one deleted outside Novogent is made again once. */
+/** Main sessions this process saw Hermes hold, so one deleted outside Helpovi is made again once. */
 const checked = new WeakMap<Source["db"], Set<string>>();
 const opening = new WeakMap<Source["db"], Map<string, Promise<string | null>>>();
 const pair = (botId: string, userId: string) => JSON.stringify([botId, userId]);

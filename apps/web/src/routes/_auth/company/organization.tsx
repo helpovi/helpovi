@@ -1,6 +1,6 @@
-import type { OrgMember } from "@novogent/api/schemas/organization";
-import { CHART_SUBJECTS, useCrew, useOrganization } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
+import { CHART_SUBJECTS, useCrew, useOrganization } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 

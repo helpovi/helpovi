@@ -1,5 +1,5 @@
-import { ARCHIVE_PICKED_MAX } from "@novogent/api/schemas/files";
-import { useTranslation } from "@novogent/i18n";
+import { ARCHIVE_PICKED_MAX } from "@helpovi/api/schemas/files";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { fileSize } from "../chat/attachments.ts";

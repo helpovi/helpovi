@@ -2,7 +2,7 @@
 may not or cannot do itself, and the hook that keeps its screen tools on its own screen.
 
 Hermes refuses a Bot's screen tools while a person holds its computer and tells it nothing when the
-computer comes back, so the request is recorded by the Novogent server, which shows it to people and
+computer comes back, so the request is recorded by the Helpovi server, which shows it to people and
 tells the Bot in its Bot Chat once the computer is handed back.
 
 Hermes starts a Bot's screen by itself (`bot_desktop.auto_start`) only on a Linux host without a
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 UNASKED = (
-    "Novogent's server cannot be reached right now, so nobody was asked. Say in your reply what you "
+    "Helpovi's server cannot be reached right now, so nobody was asked. Say in your reply what you "
     "need a person to do on your computer, then end your turn."
 )
 
@@ -30,7 +30,7 @@ ASK_TO_TAKE_OVER = {
         "account's security. Do every other step yourself: sign in with a saved login "
         "(browser_vault), enter codes and solve captchas. Never ask for a password or a code in "
         "chat. It returns at once: stop using the "
-        "computer and end your turn. A person takes the computer over in Novogent, does the step on "
+        "computer and end your turn. A person takes the computer over in Helpovi, does the step on "
         "your screen and hands it back, and you are then told in your Bot Chat and carry on from "
         "where they left the screen. If nobody can do it now, you are told that instead."
     ),
@@ -90,7 +90,7 @@ SCREEN_TOOLS = frozenset({"browser_exec", "browser_vault", "computer_use"})
 
 SCREEN_BLOCKED = (
     "This did not run because it would use the person's desktop. Leave it locked. Try a permitted "
-    "way without a screen. If you need your own screen, check computer.status in Novogent and "
+    "way without a screen. If you need your own screen, check computer.status in Helpovi and "
     "use the operating policy to resolve what is missing."
 )
 OFF = f"Your computer is off. {SCREEN_BLOCKED}"

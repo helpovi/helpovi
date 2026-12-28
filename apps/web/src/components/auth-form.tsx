@@ -1,6 +1,6 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 import { useForm } from "@tanstack/react-form";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
@@ -14,7 +14,7 @@ import { SignInFrame } from "@/components/sign-in-frame";
 import { asksForCode, authClient, replacePasskeyChallenges } from "@/lib/auth-client";
 import type { DesktopBridge } from "@/lib/desktop";
 import { verifySignInCode } from "@/components/security/queries";
-import { errorCodeOf, errorKey, useCodeStep } from "@novogent/core/queries";
+import { errorCodeOf, errorKey, useCodeStep } from "@helpovi/core/queries";
 import {
   PASSKEY_CANCELLED,
   passkeyAutofillWorks,
@@ -134,7 +134,7 @@ export function AuthForm({
   const [passkeys] = useState(passkeysWorkHere);
   // Read here rather than through lib/desktop, which would bring the frame's desktop hooks along.
   const [desktop] = useState<Pick<DesktopBridge, "openInBrowser"> | undefined>(
-    () => window.novogentDesktop,
+    () => window.helpoviDesktop,
   );
   // Where passkeys work, a sign-up asks for a password only when the person chooses one.
   const [usePassword, setUsePassword] = useState(!passkeys);

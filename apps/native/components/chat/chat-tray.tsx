@@ -1,10 +1,10 @@
-import type { OrgMember } from "@novogent/api/schemas/organization";
-import { useBoardLive, useBotStanding, useGoalWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Row } from "@novogent/ui-native/components/list";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
+import { useBoardLive, useBotStanding, useGoalWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Row } from "@helpovi/ui-native/components/list";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ListTodo, type LucideIcon, Target, Users } from "lucide-react-native";
 import { type ReactNode, useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";

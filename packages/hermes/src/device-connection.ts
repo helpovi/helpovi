@@ -213,7 +213,7 @@ export class DeviceConnection {
   private async receive(request: RawServerRequest): Promise<void> {
     if (!request.method.startsWith("device.")) {
       // Hermes asks every connection of the chat, and this answer leaves a question to the shared one.
-      request.fail(-32601, `Novogent does not answer ${request.method} here`);
+      request.fail(-32601, `Helpovi does not answer ${request.method} here`);
       return;
     }
     const { computer, profile, session } = this.options;
@@ -228,7 +228,7 @@ export class DeviceConnection {
     }
     const asked = requests.safeParse(request);
     if (!asked.success) {
-      this.refuse(request, DEVICE_FAILED, "Novogent does not know this request");
+      this.refuse(request, DEVICE_FAILED, "Helpovi does not know this request");
       return;
     }
     try {

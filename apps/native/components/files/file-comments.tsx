@@ -1,17 +1,11 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import {
-  botAbove,
-  type DraftQuote,
-  homeRosterRow,
-  markedFileKey,
-  MAX_QUOTES,
-} from "@novogent/core";
-import { useApi } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Select } from "@novogent/ui-native/components/select";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { botAbove, type DraftQuote, homeRosterRow, markedFileKey, MAX_QUOTES } from "@helpovi/core";
+import { useApi } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronDown } from "lucide-react-native";
 import { type ReactNode, useEffect, useEffectEvent, useMemo, useState } from "react";
 

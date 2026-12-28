@@ -18,7 +18,7 @@ public final class CalendarFormModule: Module {
   private let closer = FormCloser()
 
   public func definition() -> ModuleDefinition {
-    Name("NovogentCalendarForm")
+    Name("HelpoviCalendarForm")
 
     AsyncFunction("open") { (given: FormEvent) -> Bool in
       guard #available(iOS 17.0, *) else { return false }

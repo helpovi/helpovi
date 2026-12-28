@@ -1,4 +1,4 @@
-import { useTranslation } from "@novogent/i18n";
+import { useTranslation } from "@helpovi/i18n";
 import { router, useLocalSearchParams } from "expo-router";
 
 import { MyMail } from "@/components/mail/my-mail";

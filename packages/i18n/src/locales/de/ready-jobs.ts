@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Braucht einen Google Kalender",
     signInMail: "Das Gmail-Konto muss neu angemeldet werden",
     signInCalendar: "Der Google Kalender muss neu angemeldet werden",
-    askOwner: "Bitte einen Admin dieses Novogent, das Konto zu verbinden.",
+    askOwner: "Bitte einen Admin dieses Helpovi, das Konto zu verbinden.",
     unread: "Die Konten konnten nicht geprüft werden",
     done: "Schon eingerichtet mit {{bots}}",
   },
@@ -99,7 +99,7 @@ export const readyJobs: Translated = {
       "Soll dieser Bot ab und zu deine verbundenen Konten durchsehen und dir sagen, was dich braucht?",
     does: "Er liest die verbundene Post und den Kalender und legt höchstens eine Karte pro Mal an, nur für dich.",
     never:
-      "Novogent verweigert bei diesem Nachsehen alles andere: Nichts wird gesendet, nichts geändert und keine Website geöffnet. Ein Entwurf kann in deinem Postfach liegen bleiben.",
+      "Helpovi verweigert bei diesem Nachsehen alles andere: Nichts wird gesendet, nichts geändert und keine Website geöffnet. Ein Entwurf kann in deinem Postfach liegen bleiben.",
     cost: "Jedes Nachsehen nutzt ein wenig von deinem KI-Konto, jeden Tag.",
     often: "Wie oft am Tag?",
     times_one: "Einmal",
@@ -145,9 +145,9 @@ export const readyJobs: Translated = {
     loadError: "Diese Seite kann gerade nicht geladen werden. Versuch es noch einmal.",
     learn: {
       title: "Aus deiner gesendeten Post lernen",
-      text: "Novogent liest {{count}} Unterhaltungen, in denen du geantwortet hast, hält an und zeigt dir, was es gelernt hat. Du behältst, änderst oder löschst jeden Teil. Kein Bot nutzt etwas, das du nicht behalten hast.",
+      text: "Helpovi liest {{count}} Unterhaltungen, in denen du geantwortet hast, hält an und zeigt dir, was es gelernt hat. Du behältst, änderst oder löschst jeden Teil. Kein Bot nutzt etwas, das du nicht behalten hast.",
       privacy:
-        "Der KI-Dienst von {{bot}} liest diese E-Mails. Novogent verbirgt vorher Adressen, lange Zahlen und erkannte Namen und behält keine E-Mail.",
+        "Der KI-Dienst von {{bot}} liest diese E-Mails. Helpovi verbirgt vorher Adressen, lange Zahlen und erkannte Namen und behält keine E-Mail.",
       mailbox: "Postfach",
       by: "Welche Unterhaltungen?",
       byLabel: "Ein Label",
@@ -170,7 +170,7 @@ export const readyJobs: Translated = {
       ask: "Noch hat keiner deiner Bots ein Postfach. Bitte einen Admin dieses Workspace, eines zu verbinden.",
       open: "Verbindungen öffnen",
       notOwn:
-        "Novogent kann nicht erkennen, dass {{mailbox}} deines ist, und nur wer sich bei einem Postfach angemeldet hat, darf es lesen lassen. Ist es deines, entferne es unter „Verbindungen“ und melde dich selbst neu an.",
+        "Helpovi kann nicht erkennen, dass {{mailbox}} deines ist, und nur wer sich bei einem Postfach angemeldet hat, darf es lesen lassen. Ist es deines, entferne es unter „Verbindungen“ und melde dich selbst neu an.",
       notOwnAsk:
         "Jemand anderes hat sich beim Postfach angemeldet, das deine Bots nutzen, und nur diese Person darf es lesen lassen. Postfächer verbinden die Admins dieses Workspace.",
       nameless:
@@ -213,7 +213,7 @@ export const readyJobs: Translated = {
     forgotten: "Alles aus deiner Post Gelernte ist gelöscht.",
     offer: {
       title: "Lernen, wie du antwortest?",
-      text: "Novogent kann 30 Unterhaltungen lesen, in denen du geantwortet hast, damit Entwürfe wie du klingen. Du wählst, welche, und prüfst, was gelernt wurde. Der KI-Dienst des Bots liest diese E-Mails.",
+      text: "Helpovi kann 30 Unterhaltungen lesen, in denen du geantwortet hast, damit Entwürfe wie du klingen. Du wählst, welche, und prüfst, was gelernt wurde. Der KI-Dienst des Bots liest diese E-Mails.",
       open: "So funktioniert es",
       notNow: "Jetzt nicht",
     },
@@ -221,9 +221,9 @@ export const readyJobs: Translated = {
       signIn:
         "Die Anmeldung bei diesem Postfach ist abgelaufen. Melde dich unter „Verbindungen“ beim Bot neu an.",
       unreadable:
-        "Der E-Mail-Dienst gab keine Antwort, die Novogent lesen konnte. Versuch es noch einmal.",
+        "Der E-Mail-Dienst gab keine Antwort, die Helpovi lesen konnte. Versuch es noch einmal.",
       account:
-        "Es hat ein anderes Postfach geantwortet als das gewählte, deshalb hat Novogent angehalten und nichts behalten.",
+        "Es hat ein anderes Postfach geantwortet als das gewählte, deshalb hat Helpovi angehalten und nichts behalten.",
       signedOut:
         "Das KI-Konto dieses Bots ist nicht angemeldet. Melde dich unter Einstellungen > Modelle neu an.",
       model: "Der KI-Dienst des Bots hat keine brauchbare Antwort gegeben. Versuch es noch einmal.",

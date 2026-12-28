@@ -1,1 +1,1 @@
-export { useNumbers } from "@novogent/core/queries";
+export { useNumbers } from "@helpovi/core/queries";

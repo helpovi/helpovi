@@ -17,8 +17,8 @@ import { defaultHome } from "../layout";
 import { run, runStreaming, which, type RunResult } from "../run";
 import { readEnvFile, writeAtomic, writeEnvFile } from "../state";
 
-// Honcho, the memory service of ADR-026, run by Novogent in Docker on the machine it runs on. The
-// server's Settings, Memory and `novogent onboard` both set it up here; update and uninstall follow.
+// Honcho, the memory service of ADR-026, run by Helpovi in Docker on the machine it runs on. The
+// server's Settings, Memory and `helpovi onboard` both set it up here; update and uninstall follow.
 
 /**
  * Python that succeeds only when the api container's own server holds Honcho's port and answers.
@@ -32,21 +32,21 @@ assert any(row[1] == f"0100007F:{port:04X}" and row[3] == "0A" and f"socket:[{ro
 urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=2).read()`;
 
 /**
- * The compose file Novogent runs Honcho with. deploy/honcho/compose.yaml is the same file for a
+ * The compose file Helpovi runs Honcho with. deploy/honcho/compose.yaml is the same file for a
  * Honcho run by hand or by a platform, and a test refuses the two drifting apart.
  */
-const HOST_COMPOSE = `# Honcho for Novogent's memory (ADR-026), on the machine Novogent runs on. On Linux Novogent writes
+const HOST_COMPOSE = `# Honcho for Helpovi's memory (ADR-026), on the machine Helpovi runs on. On Linux Helpovi writes
 # this same file and runs it itself (Settings, Memory); the steps below are for running it by hand.
 #
-# Honcho's own model work goes to the Novogent server's model route, which answers on loopback
+# Honcho's own model work goes to the Helpovi server's model route, which answers on loopback
 # only, so every container shares the machine's network and listens on 127.0.0.1: nothing here is
 # reachable from outside.
 #
-# Settings, Memory in Novogent shows the model route's address and key. Set:
+# Settings, Memory in Helpovi shows the model route's address and key. Set:
 #   HONCHO_DB_PASSWORD     a password for Honcho's database
 #   HONCHO_JWT_SECRET      a long random secret; every key of this Honcho is signed with it
-#   NOVOGENT_MODEL_ADDRESS  the address Settings, Memory shows (http://127.0.0.1:5831/memory-model/v1)
-#   NOVOGENT_MODEL_KEY      the key Settings, Memory shows
+#   HELPOVI_MODEL_ADDRESS  the address Settings, Memory shows (http://127.0.0.1:5831/memory-model/v1)
+#   HELPOVI_MODEL_KEY      the key Settings, Memory shows
 # Then turn memory on in Settings, Memory with http://127.0.0.1:5836, two workspaces and the key of
 # each, which deploy/README.md shows how to make.
 
@@ -64,9 +64,9 @@ x-honcho: &honcho
     AUTH_JWT_SECRET: \${HONCHO_JWT_SECRET}
     # Honcho sends every feature to its OpenAI transport by default; the route maps each call to
     # the model the company picked, so the model names Honcho sends do not matter.
-    LLM_OPENAI_BASE_URL: \${NOVOGENT_MODEL_ADDRESS:-http://127.0.0.1:5831/memory-model/v1}
-    LLM_OPENAI_API_KEY: \${NOVOGENT_MODEL_KEY}
-    EMBEDDING_MODEL_CONFIG__OVERRIDES__BASE_URL: \${NOVOGENT_MODEL_ADDRESS:-http://127.0.0.1:5831/memory-model/v1}
+    LLM_OPENAI_BASE_URL: \${HELPOVI_MODEL_ADDRESS:-http://127.0.0.1:5831/memory-model/v1}
+    LLM_OPENAI_API_KEY: \${HELPOVI_MODEL_KEY}
+    EMBEDDING_MODEL_CONFIG__OVERRIDES__BASE_URL: \${HELPOVI_MODEL_ADDRESS:-http://127.0.0.1:5831/memory-model/v1}
     # Set, the size is asked of the embedding model with each call, so a model whose own vectors are
     # larger (Qwen3 Embedding, Gemini) answers in it. The database is made with it on first start.
     EMBEDDING_VECTOR_DIMENSIONS: \${HONCHO_EMBEDDING_DIMENSIONS:-1536}
@@ -215,7 +215,7 @@ const fromContainer = (address: string): string =>
  */
 export const HONCHO_DIMENSIONS = 1536;
 
-/** What keeps Novogent from running Honcho on this machine. */
+/** What keeps Helpovi from running Honcho on this machine. */
 export type HonchoProblem =
   | "unsupported"
   | "noDocker"
@@ -244,7 +244,7 @@ export type DockerState = "missing" | "stopped" | "denied" | "ready";
 export type HonchoStep = "download" | "start" | "wait";
 
 /**
- * Whether Novogent runs Honcho itself on this system. Honcho reaches the server's model route on
+ * Whether Helpovi runs Honcho itself on this system. Honcho reaches the server's model route on
  * loopback: with host networking on Linux, and on macOS through `host.docker.internal`, whose calls
  * Docker makes from the Mac itself. Nobody has run it on Windows.
  */
@@ -290,8 +290,8 @@ function selected(home: string) {
 function project(home: string, id = selected(home)) {
   const base =
     home === defaultHome({})
-      ? "novogent-honcho"
-      : `novogent-honcho-${createHash("sha256").update(home).digest("hex").slice(0, 6)}`;
+      ? "helpovi-honcho"
+      : `helpovi-honcho-${createHash("sha256").update(home).digest("hex").slice(0, 6)}`;
   const folder = join(home, "honcho", id ?? "");
   const files = { folder, compose: join(folder, "compose.yaml"), env: join(folder, "honcho.env") };
   return { files, name: id ? `${base}-${id}` : base };
@@ -302,11 +302,11 @@ type Project = ReturnType<typeof project>;
 /** Where an installation keeps its active Honcho settings. */
 export const honchoFiles = (home: string) => project(home).files;
 
-/** Whether Novogent set Honcho up in this installation. */
+/** Whether Helpovi set Honcho up in this installation. */
 export const honchoInstalled = (home: string): boolean => existsSync(honchoFiles(home).env);
 
 /**
- * The Compose project: `novogent-honcho` for the default installation, with the same suffix as the
+ * The Compose project: `helpovi-honcho` for the default installation, with the same suffix as the
  * services for another one, so two installations on one machine never share containers.
  */
 export const honchoProject = (home: string) => project(home).name;
@@ -314,7 +314,7 @@ export const honchoProject = (home: string) => project(home).name;
 /** Honcho's ports beside the server's: 5836 and 5837 for 5831, after the webhook's 5835. */
 export const honchoPorts = (serverPort: number) => ({ api: serverPort + 5, db: serverPort + 6 });
 
-/** The admin key Novogent uses: a JWT Honcho accepts for every workspace, signed with its secret. */
+/** The admin key Helpovi uses: a JWT Honcho accepts for every workspace, signed with its secret. */
 export function honchoAdminKey(secret: string, now = new Date()): string {
   const part = (value: object) => Buffer.from(JSON.stringify(value)).toString("base64url");
   const signed = `${part({ alg: "HS256", typ: "JWT" })}.${part({ t: now.toISOString(), ad: true })}`;
@@ -322,7 +322,7 @@ export function honchoAdminKey(secret: string, now = new Date()): string {
 }
 
 const SETTINGS_HEADER =
-  "Honcho for Novogent's memory, written by Novogent; Settings, Memory and `novogent update` rewrite it.";
+  "Honcho for Helpovi's memory, written by Helpovi; Settings, Memory and `helpovi update` rewrite it.";
 
 function composeArgs({ files, name }: Project, args: readonly string[]): string[] {
   return [
@@ -385,12 +385,12 @@ async function writeFiles(
     // Fixed when the database is made; a model that makes larger vectors is asked for this size.
     HONCHO_EMBEDDING_DIMENSIONS: kept.HONCHO_EMBEDDING_DIMENSIONS ?? String(HONCHO_DIMENSIONS),
     ...(model
-      ? { NOVOGENT_MODEL_ADDRESS: fromContainer(model.address), NOVOGENT_MODEL_KEY: model.key }
+      ? { HELPOVI_MODEL_ADDRESS: fromContainer(model.address), HELPOVI_MODEL_KEY: model.key }
       : {
-          ...(kept.NOVOGENT_MODEL_ADDRESS
-            ? { NOVOGENT_MODEL_ADDRESS: kept.NOVOGENT_MODEL_ADDRESS }
+          ...(kept.HELPOVI_MODEL_ADDRESS
+            ? { HELPOVI_MODEL_ADDRESS: kept.HELPOVI_MODEL_ADDRESS }
             : {}),
-          ...(kept.NOVOGENT_MODEL_KEY ? { NOVOGENT_MODEL_KEY: kept.NOVOGENT_MODEL_KEY } : {}),
+          ...(kept.HELPOVI_MODEL_KEY ? { HELPOVI_MODEL_KEY: kept.HELPOVI_MODEL_KEY } : {}),
         }),
   };
   writeFileSync(files.compose, honchoCompose(), { mode: 0o644 });
@@ -420,7 +420,7 @@ export interface HonchoSetup {
 /**
  * Sets Honcho up in this installation, or brings it to this version and these models again: the
  * files, the images (minutes on a first download), the containers, and an answer from Honcho.
- * Without a model it stops after the images, as `novogent onboard` does before a model is picked.
+ * Without a model it stops after the images, as `helpovi onboard` does before a model is picked.
  * Returns Honcho's address and a fresh admin key, or null when it only prepared.
  */
 export async function setUpHoncho(
@@ -445,7 +445,7 @@ export async function setUpHoncho(
 }
 
 /**
- * Brings a Honcho Novogent set up to this version's compose file and images, as `novogent update`
+ * Brings a Honcho Helpovi set up to this version's compose file and images, as `helpovi update`
  * does; one that was only prepared gets the file and the images.
  */
 export async function refreshHoncho(
@@ -455,8 +455,8 @@ export async function refreshHoncho(
   if (!honchoInstalled(home)) return "absent";
   const kept = readEnvFile(honchoFiles(home).env);
   const model =
-    kept.NOVOGENT_MODEL_ADDRESS && kept.NOVOGENT_MODEL_KEY
-      ? { address: kept.NOVOGENT_MODEL_ADDRESS, key: kept.NOVOGENT_MODEL_KEY }
+    kept.HELPOVI_MODEL_ADDRESS && kept.HELPOVI_MODEL_KEY
+      ? { address: kept.HELPOVI_MODEL_ADDRESS, key: kept.HELPOVI_MODEL_KEY }
       : null;
   try {
     await setUpHoncho(home, { serverPort, model });
@@ -466,7 +466,7 @@ export async function refreshHoncho(
   }
 }
 
-/** Whether Honcho's server runs; null when Novogent did not set one up here or Docker cannot say. */
+/** Whether Honcho's server runs; null when Helpovi did not set one up here or Docker cannot say. */
 export async function honchoRunning(home: string): Promise<boolean | null> {
   if (!honchoInstalled(home) || (await detectDocker()) !== "ready") return null;
   const listed = await compose(project(home), ["ps", "--status", "running", "--services"], 30_000);
@@ -475,7 +475,7 @@ export async function honchoRunning(home: string): Promise<boolean | null> {
 }
 
 /**
- * Removes the containers of a Honcho Novogent set up; `purge` also deletes its database and
+ * Removes the containers of a Honcho Helpovi set up; `purge` also deletes its database and
  * settings, which otherwise stay for the next setup to find.
  */
 export async function removeHoncho(home: string, purge: boolean): Promise<void> {
@@ -557,8 +557,8 @@ const settingsSchema = z.strictObject({
     .string()
     .regex(/^[1-9][0-9]*$/)
     .optional(),
-  NOVOGENT_MODEL_ADDRESS: z.string().optional(),
-  NOVOGENT_MODEL_KEY: privateValue.optional(),
+  HELPOVI_MODEL_ADDRESS: z.string().optional(),
+  HELPOVI_MODEL_KEY: privateValue.optional(),
 });
 
 function restoreSettings({ settings, dump, serverPort }: HonchoRestore) {
@@ -576,7 +576,7 @@ function restoreSettings({ settings, dump, serverPort }: HonchoRestore) {
   // Only the local model route may receive the restored key.
   return {
     ...parsed.data,
-    NOVOGENT_MODEL_ADDRESS: fromContainer(`http://127.0.0.1:${serverPort}/memory-model/v1`),
+    HELPOVI_MODEL_ADDRESS: fromContainer(`http://127.0.0.1:${serverPort}/memory-model/v1`),
   };
 }
 
@@ -727,7 +727,7 @@ export async function prepareHonchoRestore(home: string, restore: HonchoRestore)
   }
 }
 
-/** The address of the Honcho Novogent set up here, for a status line; null when there is none. */
+/** The address of the Honcho Helpovi set up here, for a status line; null when there is none. */
 export function honchoAddress(home: string): string | null {
   if (!honchoInstalled(home)) return null;
   const port = readEnvFile(honchoFiles(home).env).HONCHO_PORT;

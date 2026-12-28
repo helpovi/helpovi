@@ -1,10 +1,10 @@
-import type { Database } from "@novogent/db";
-import { quietTopic } from "@novogent/db/schema/topics";
+import type { Database } from "@helpovi/db";
+import { quietTopic } from "@helpovi/db/schema/topics";
 import { and, eq, isNotNull } from "drizzle-orm";
 
 import type { Topic } from "../schemas/topics";
 
-// Which topics Novogent archived because they were quiet, and which somebody brought back. Hermes
+// Which topics Helpovi archived because they were quiet, and which somebody brought back. Hermes
 // keeps no reason for an archived session.
 
 interface At {

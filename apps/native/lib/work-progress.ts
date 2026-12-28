@@ -1,4 +1,4 @@
-import { useTranslation } from "@novogent/i18n";
+import { useTranslation } from "@helpovi/i18n";
 import { useEffect } from "react";
 
 import { Progress } from "@/modules/progress";

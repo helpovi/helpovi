@@ -229,7 +229,7 @@ export const shell: Translated = {
     apps: "Manhajoji",
     account: "Asusu da wurin aiki",
     lost: "Haɗi ya katse",
-    lostHint: "Server na Novogent ba ya amsawa. Wannan shafin zai sake haɗuwa da kansa.",
+    lostHint: "Server na Helpovi ba ya amsawa. Wannan shafin zai sake haɗuwa da kansa.",
     offline: "Ba ku kan intanet",
     offlineHint: "Wannan na’urar ba ta da intanet. Shafin zai ci gaba idan ta dawo.",
     fold: "Naɗe menu",

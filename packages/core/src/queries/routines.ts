@@ -1,6 +1,6 @@
-import type { ListedRun, Routine, RoutineList, RoutineRun } from "@novogent/api/schemas/routines";
-import type { BudgetState } from "@novogent/api/schemas/budget";
-import { useTranslation } from "@novogent/i18n";
+import type { ListedRun, Routine, RoutineList, RoutineRun } from "@helpovi/api/schemas/routines";
+import type { BudgetState } from "@helpovi/api/schemas/budget";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -55,7 +55,7 @@ export function useRoutineWords() {
         : time;
     },
     moment: (at: number, withTime = true) => describeMoment(at, words, withTime),
-    /** The routine's name; a company review keeping Novogent's name reads in the person's language. */
+    /** The routine's name; a company review keeping Helpovi's name reads in the person's language. */
     name: (routine: Pick<Routine, "name" | "review">) =>
       routine.review ? t(`company.reports.kind.${routine.review}`) : routine.name,
   };

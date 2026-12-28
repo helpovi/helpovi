@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "Domyślny Bot",
   },
   loadError: "Teraz nie można wczytać modeli. Sprawdź, czy Hermes działa, i spróbuj ponownie.",
-  readOnly: "Modele i usługi może zmieniać tylko osoba, która zainstalowała Novogent.",
+  readOnly: "Modele i usługi może zmieniać tylko osoba, która zainstalowała Helpovi.",
   defaultTitle: "Model domyślny",
   defaultNone: "Jeszcze brak",
   defaultFooter:
@@ -153,7 +153,7 @@ export const accounts: Translated = {
     credentialsTitle: "Klucze i konta",
     credentialsFooter:
       "Hermes używa ich dla usługi {{name}}. Gdy jedno osiągnie limit, sam przechodzi do następnego.",
-    credentialsNone: "Skonfigurowano poza Novogent, więc tam się tym zarządza.",
+    credentialsNone: "Skonfigurowano poza Helpovi, więc tam się tym zarządza.",
     account: "Zalogowane konto",
     credentialState: {
       ok: "W gotowości",
@@ -218,7 +218,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Boty na tym komputerze nie będą mogły używać jej modeli, dopóki nie połączysz jej ponownie.",
   disconnectBodyCurrent:
-    "{{bot}} teraz z niej korzysta. Novogent przełączy Bota {{bot}} na inną połączoną usługę.",
+    "{{bot}} teraz z niej korzysta. Helpovi przełączy Bota {{bot}} na inną połączoną usługę.",
   disconnectFailed: "Nie udało się odłączyć usługi {{name}}. Spróbuj ponownie.",
   disconnected: "Odłączono: {{name}}",
   pictures: "Pozwól Botom tworzyć obrazy",
@@ -288,7 +288,7 @@ export const accounts: Translated = {
     hide: "Ukryj klucz",
     getAt: "Pobierz klucz na {{host}}",
     privacy:
-      "Klucz trafi do Hermesa na konfigurowanym komputerze. Novogent nigdy więcej go nie pokaże.",
+      "Klucz trafi do Hermesa na konfigurowanym komputerze. Helpovi nigdy więcej go nie pokaże.",
     connect: "Połącz",
     checking: "Sprawdzanie klucza…",
     rejected: "Ten klucz nie działa. Sprawdź go i spróbuj ponownie.",

@@ -31,7 +31,7 @@ export const checkProblemSchema = z.enum([
   "unreachable",
   /** What it served is not signed by a key this version knows, or is malformed. */
   "refused",
-  /** Signed, but it needs a newer Novogent to read it. */
+  /** Signed, but it needs a newer Helpovi to read it. */
   "tooNew",
   /** Signed, but older than a release seen before: an old copy, or a release taken back. */
   "older",

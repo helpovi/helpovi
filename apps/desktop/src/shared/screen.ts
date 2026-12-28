@@ -3,15 +3,15 @@
  * page's preload knows these channels; no page of a workspace has them.
  */
 export const SCREEN_CHANNELS = {
-  state: "novogent-screen:state",
+  state: "helpovi-screen:state",
   /** The page has drawn its picture, so its window may show. */
-  ready: "novogent-screen:ready",
+  ready: "helpovi-screen:ready",
   /** The person took an area on this screen, so the other screens are free again. */
-  chosen: "novogent-screen:chosen",
-  windows: "novogent-screen:windows",
-  window: "novogent-screen:window",
-  use: "novogent-screen:use",
-  cancel: "novogent-screen:cancel",
+  chosen: "helpovi-screen:chosen",
+  windows: "helpovi-screen:windows",
+  window: "helpovi-screen:window",
+  use: "helpovi-screen:use",
+  cancel: "helpovi-screen:cancel",
 } as const;
 
 /** A still picture as the system gives it: four bytes a pixel, blue, green, red and one unused. */

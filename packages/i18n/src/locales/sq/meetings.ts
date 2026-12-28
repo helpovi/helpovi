@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} nuk hyn dot në thirrje këtu",
-    body: "Kompjuteri i tij, ose versioni i shtesës së Google Meet aty, nuk punon me këtë. Mund ta rikthejë një përditësim i Novogent.",
+    body: "Kompjuteri i tij, ose versioni i shtesës së Google Meet aty, nuk punon me këtë. Mund ta rikthejë një përditësim i Helpovi.",
   },
   away: "Kompjuteri i Botit {{name}} nuk përgjigjet tani, prandaj ai nuk hyn dot në një thirrje.",
   noRight:

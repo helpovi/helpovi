@@ -156,7 +156,7 @@ export const roster: Translated = {
     unreachableTitle: "Нет связи с Hermes",
     unreachableText: "Проверьте, запущен ли он, и попробуйте ещё раз.",
     offlineTitle: "Вы не в сети",
-    offlineText: "Novogent вернётся, как только появится соединение.",
+    offlineText: "Helpovi вернётся, как только появится соединение.",
     noneTitle: "У вас пока нет доступа ни к одному боту",
     noneText: "Попросите владельца открыть вам доступ. Бот сразу появится здесь.",
     noneAction: "Посмотреть, кто владельцы",

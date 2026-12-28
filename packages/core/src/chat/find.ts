@@ -1,4 +1,4 @@
-import { foldText } from "@novogent/api/schemas/fold-text";
+import { foldText } from "@helpovi/api/schemas/fold-text";
 
 export { foldText };
 

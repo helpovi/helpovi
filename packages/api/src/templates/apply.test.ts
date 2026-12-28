@@ -5,10 +5,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { goal } from "@novogent/db/schema/goals";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { user } from "@helpovi/db/schema/auth";
+import { goal } from "@helpovi/db/schema/goals";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 
 import { goalDesk } from "../company/goals";
 import { botIdOf, discoverBots } from "../company/identity";
@@ -22,7 +22,7 @@ import { templateCatalog } from "./catalog";
 import { startingPlan } from "./plan";
 import { planView } from "./view";
 
-// The parts Novogent keeps itself, on a real database and folder. A test roster answers discovery.
+// The parts Helpovi keeps itself, on a real database and folder. A test roster answers discovery.
 // Other Hermes calls fail. `pnpm dev:company` brings a whole plan into a Hermes.
 
 const catalog = templateCatalog();
@@ -37,7 +37,7 @@ let hub: HermesHub;
 beforeEach(async () => {
   store = createTestDatabase();
   await store.db.insert(user).values({ id: "u1", name: "Deniz", email: "deniz@example.test" });
-  workspace = await mkdtemp(join(tmpdir(), "novogent-apply-test-"));
+  workspace = await mkdtemp(join(tmpdir(), "helpovi-apply-test-"));
   hub = new HermesHub({
     install: { home: workspace, agentDir: workspace, bin: "unused" },
     cwd: workspace,

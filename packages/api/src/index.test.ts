@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
-import { NoSuchBot } from "@novogent/hermes";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { NoSuchBot } from "@helpovi/hermes";
 import { call, ORPCError, type AnyProcedure } from "@orpc/server";
 
 import { classifyForTest } from "./access/registry";

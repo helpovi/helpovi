@@ -44,7 +44,7 @@ export const security: Translated = {
   authenticator: {
     title: "App de autenticação",
     footer:
-      "Depois da palavra-passe, o Novogent pede o código que uma app no teu telemóvel mostra. Uma chave de acesso não precisa de código.",
+      "Depois da palavra-passe, o Helpovi pede o código que uma app no teu telemóvel mostra. Uma chave de acesso não precisa de código.",
     on: "Ativada",
     off: "Desativada",
     needsPassword: "Define primeiro uma palavra-passe. Uma chave de acesso não precisa de código.",
@@ -63,11 +63,11 @@ export const security: Translated = {
     download: "Transferir",
     share: "Guardar ou partilhar",
     saved: "Já os guardei",
-    fileName: "codigos-de-recuperacao-novogent",
-    appTitle: "Adiciona o Novogent à tua app",
+    fileName: "codigos-de-recuperacao-helpovi",
+    appTitle: "Adiciona o Helpovi à tua app",
     appBody: "Lê isto com a tua app de autenticação e introduz os seis dígitos que ela mostra.",
     appHere:
-      "Adiciona o Novogent à app de autenticação neste telemóvel e introduz os seis dígitos que ela mostra.",
+      "Adiciona o Helpovi à app de autenticação neste telemóvel e introduz os seis dígitos que ela mostra.",
     openApp: "Abrir na app",
     noApp: "Nenhuma app neste telemóvel aceita a chave. Copia-a e adiciona-a à mão.",
     key: "Ou escreve esta chave",
@@ -84,17 +84,17 @@ export const security: Translated = {
     scan: "Lê este código com o telemóvel. Funciona uma vez, durante cinco minutos, e inicia sessão no telemóvel em teu nome, por isso não o mostres a mais ninguém.",
     done: "Sessão iniciada no telemóvel.",
     unreachable:
-      "Um telemóvel ainda não consegue aceder a este Novogent, porque só responde no seu próprio computador. O proprietário pode alterar isso em Definições > Acesso remoto.",
+      "Um telemóvel ainda não consegue aceder a este Helpovi, porque só responde no seu próprio computador. O proprietário pode alterar isso em Definições > Acesso remoto.",
     failed: "Não foi possível criar o código. Verifica a ligação e tenta novamente.",
   },
   devices: {
-    phoneApp: "App do Novogent no telemóvel",
+    phoneApp: "App do Helpovi no telemóvel",
     title: "Dispositivos",
     footer:
       "Ao terminares a sessão de um dispositivo, ele perde o acesso até voltares a iniciar sessão nele.",
     thisDevice: "Este dispositivo",
     lastActive: "Última atividade: {{time}}",
-    desktop: "App Novogent para computador",
+    desktop: "App Helpovi para computador",
     unknown: "Dispositivo desconhecido",
     signOut: "Terminar sessão",
     signOutOthers: "Terminar sessão nos outros dispositivos",

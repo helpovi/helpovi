@@ -1,5 +1,5 @@
-import { Card } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
@@ -12,7 +12,7 @@ import { Mark } from "@/components/mark";
 const Scroll = withUniwind(KeyboardAwareScrollView);
 
 /**
- * The frame of every screen before a workspace opens: Novogent's mark over a centred title and
+ * The frame of every screen before a workspace opens: Helpovi's mark over a centred title and
  * line, then the screen's white card. `onBack` puts Back at the top, `lead` stands over the card
  * and `foot` under it.
  */

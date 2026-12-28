@@ -1,4 +1,4 @@
-import { cn } from "@novogent/ui/lib/utils";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useId, type CSSProperties, type ReactNode } from "react";
 
 /**

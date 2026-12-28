@@ -39,7 +39,7 @@ async function comeBack(
   const call = JSON.stringify({ action: "waits.set", input })
     .replaceAll("[[", "\\u005b\\u005b")
     .replaceAll("]]", "\\u005d\\u005d");
-  await say(page, `Come back later [[scenario: call run_novogent_action|${call}]]`);
+  await say(page, `Come back later [[scenario: call run_helpovi_action|${call}]]`);
 }
 
 test("a Bot comes back to a topic with its history, unless somebody writes or cancels first", async ({

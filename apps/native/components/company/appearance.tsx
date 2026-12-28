@@ -1,17 +1,17 @@
-import { hueName } from "@novogent/core";
+import { hueName } from "@helpovi/core";
 import {
   COMPANY_NAME_MAX,
   useCompanyColour,
   useCompanyLogo,
   useCompanyLook,
   useCompanyNameForm,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { BOT_HUES, hueHex } from "@novogent/tokens";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { BOT_HUES, hueHex } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { ColourEntry } from "@/components/colour-entry";

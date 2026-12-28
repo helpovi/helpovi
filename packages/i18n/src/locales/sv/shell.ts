@@ -230,7 +230,7 @@ export const shell: Translated = {
     apps: "Appar",
     account: "Konto och arbetsyta",
     lost: "Anslutningen förlorad",
-    lostHint: "Novogents server svarar inte. Sidan ansluter igen av sig själv.",
+    lostHint: "Helpovis server svarar inte. Sidan ansluter igen av sig själv.",
     offline: "Du är offline",
     offlineHint: "Enheten har ingen uppkoppling. Sidan fortsätter när den är tillbaka.",
     fold: "Fäll ihop menyn",

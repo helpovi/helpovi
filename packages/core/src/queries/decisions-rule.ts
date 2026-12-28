@@ -1,6 +1,6 @@
-import type { DecisionView } from "@novogent/api/schemas/company";
-import type { RuleView } from "@novogent/api/schemas/rules";
-import { useTranslation } from "@novogent/i18n";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import type { RuleView } from "@helpovi/api/schemas/rules";
+import { useTranslation } from "@helpovi/i18n";
 import { useQuery } from "@tanstack/react-query";
 
 import { memberOf } from "../index.ts";

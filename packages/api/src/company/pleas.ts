@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { missedRun } from "@novogent/db/schema/missed-runs";
-import { workPlea } from "@novogent/db/schema/work-pleas";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { missedRun } from "@helpovi/db/schema/missed-runs";
+import { workPlea } from "@helpovi/db/schema/work-pleas";
 import { and, asc, eq, lt, notInArray } from "drizzle-orm";
 
 import type { WorkPlea } from "../schemas/pleas";

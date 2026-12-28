@@ -462,7 +462,7 @@ export const chat: Translated = {
   picture: "Gambar dari {{name}}",
   pictureFailed: "Gambar ini tidak bisa ditampilkan",
   pictureElsewhere:
-    "{{name}} ada di komputer tempat Novogent berjalan dan tidak bisa ditampilkan di sini. Lihat di aplikasi Novogent di komputer itu.",
+    "{{name}} ada di komputer tempat Helpovi berjalan dan tidak bisa ditampilkan di sini. Lihat di aplikasi Helpovi di komputer itu.",
   pictureGone: "{{name}} sudah tidak ada di komputer ini.",
   replyFile: {
     download: "Unduh",
@@ -912,7 +912,7 @@ export const chat: Translated = {
       paused: "Ruang kerja sedang dijeda.",
       budget: "Bot sudah mencapai batas anggarannya.",
       unreachable: "Bot tidak bisa dijangkau.",
-      missed: "Novogent mati pada waktu itu dan sehari sesudahnya.",
+      missed: "Helpovi mati pada waktu itu dan sehari sesudahnya.",
       refused: "Chat tidak menerima pesannya.",
       unknown: "Koneksi terputus saat pesan dikirim. Lihat di chat sebelum mengirim lagi.",
       old: "Bot sudah bekerja lagi, tetapi pesannya sudah lebih dari sehari.",

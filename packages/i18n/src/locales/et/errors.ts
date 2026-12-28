@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Konto loomiseks on vaja kutset. Küsi linki Novogenti seadistajalt.",
+  signUpClosed: "Konto loomiseks on vaja kutset. Küsi linki Helpovi seadistajalt.",
   invitationInvalid:
     "See kutselink ei tööta. Kontrolli, kas kopeerisid selle tervenisti, või küsi uus.",
   invitationExpired: "See kutse on aegunud. Küsi uus link.",
@@ -18,7 +18,7 @@ export const errors: Translated = {
   passwordAlreadySet: "Sellel kontol on juba parool. Selle muutmiseks laadi leht uuesti.",
   passkeyCancelled: "Pääsuvõtme aken suleti. Proovi uuesti, kui oled valmis.",
   passkeyWrongAddress:
-    "Pääsuvõtmed töötavad selle tööruumi põhiaadressil. Ava Novogent seal või kasuta parooli.",
+    "Pääsuvõtmed töötavad selle tööruumi põhiaadressil. Ava Helpovi seal või kasuta parooli.",
   passkeyExists: "Selles seadmes on selle konto pääsuvõti juba olemas.",
   passkeyNotRecognized:
     "See pääsuvõti pole siin enam registreeritud. Logi sisse parooliga ja lisa siis uus.",
@@ -34,7 +34,7 @@ export const errors: Translated = {
   forbidden: "Sinu konto ei tohi seda teha. Küsi omanikult.",
   unknown: "Midagi läks valesti. Proovi uuesti.",
   page: "Seda lehte ei õnnestunud avada.",
-  pageUpdated: "Novogent on uuendatud. Uue versiooni laadimine…",
+  pageUpdated: "Helpovi on uuendatud. Uue versiooni laadimine…",
   pageRetry: "Laadi uuesti",
   noPage: "Sellel aadressil pole midagi.",
   noPageBody: "Link võib olla vana või osa sellest on puudu.",

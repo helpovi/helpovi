@@ -1,4 +1,4 @@
-import { useWorkspaceOwner } from "@novogent/core/queries";
+import { useWorkspaceOwner } from "@helpovi/core/queries";
 import { Redirect } from "expo-router";
 
 import { WorkspaceStep } from "@/components/onboarding/workspace-step";

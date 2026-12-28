@@ -1,6 +1,6 @@
-import type { NamedPerson } from "@novogent/api/schemas/groups";
-import { mentionRanges, namedMarks, type Mentionable } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import type { NamedPerson } from "@helpovi/api/schemas/groups";
+import { mentionRanges, namedMarks, type Mentionable } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { createContext, memo, useContext, type CSSProperties, type ReactNode } from "react";
 
 import { BotFace } from "@/components/bot-face";

@@ -1,4 +1,4 @@
-import type { RingingCall } from "@novogent/api/schemas/calls";
+import type { RingingCall } from "@helpovi/api/schemas/calls";
 import { useEffect, useEffectEvent, useSyncExternalStore } from "react";
 
 /*

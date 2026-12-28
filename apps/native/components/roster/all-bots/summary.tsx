@@ -1,16 +1,16 @@
-import { fallbackToolTitle, type RosterRow, routineKey, toolFamilyKey } from "@novogent/core";
+import { fallbackToolTitle, type RosterRow, routineKey, toolFamilyKey } from "@helpovi/core";
 import {
   type BotSpend,
   useBotNow,
   useRoutineSummary,
   useRoutineWords,
   useToolsOn,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import { AlarmClock, X } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { ScrollView, View } from "react-native";

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 
-import type { Actor } from "@novogent/db/audit";
-import { skills, skillWriting, type HermesHub } from "@novogent/hermes";
+import type { Actor } from "@helpovi/db/audit";
+import { skills, skillWriting, type HermesHub } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 

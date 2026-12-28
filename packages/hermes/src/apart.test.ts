@@ -20,7 +20,7 @@ function merge(into: Record<string, unknown>, from: Record<string, unknown>) {
 
 /** A home with one Bot's notes, its config, and a `hermes` that answers `refresh-prompts` or fails. */
 async function fixture(t: TestContext) {
-  const home = await mkdtemp(join(tmpdir(), "novogent-apart-"));
+  const home = await mkdtemp(join(tmpdir(), "helpovi-apart-"));
   t.after(() => rm(home, { recursive: true, force: true }));
   const memories = join(home, "profiles", "ada", "memories");
   await mkdir(memories, { recursive: true });
@@ -33,7 +33,7 @@ async function fixture(t: TestContext) {
     );
     await chmod(bin, 0o755);
   };
-  const config: Record<string, unknown> = { memory: { provider: "novogent" } };
+  const config: Record<string, unknown> = { memory: { provider: "helpovi" } };
   const api = {
     request: async (method: string, _path: string, input: { body?: unknown; schema: any }) => {
       if (method === "GET") return input.schema.parse(config);
@@ -72,7 +72,7 @@ test("a Bot kept apart has its notes out of Hermes's reach and none of them lost
   await keepApart(hub, "ada", null);
   assert.equal(await isKeptApart(hub.api, "ada"), true);
   assert.deepEqual(config.memory, {
-    provider: "novogent",
+    provider: "helpovi",
     memory_enabled: false,
     user_profile_enabled: false,
   });

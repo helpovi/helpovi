@@ -21,7 +21,7 @@ import type { DesktopSession } from "./session.ts";
 // no message of another run rings.
 
 const RESTS_WITHIN_MS = 150_000;
-const scratch = mkdtempSync(join(tmpdir(), "novogent-desktop-calls-"));
+const scratch = mkdtempSync(join(tmpdir(), "helpovi-desktop-calls-"));
 let session: DesktopSession;
 let app: ElectronApplication | null = null;
 
@@ -122,7 +122,7 @@ test("a resting company rings as a native note: held back by a setting, declined
       file,
       JSON.stringify({ companies: [front, company], front: front.id, language: "en" }),
     );
-    app = await launch(scratch, "en", ["--novogent-rest-after=2000"]);
+    app = await launch(scratch, "en", ["--helpovi-rest-after=2000"]);
     const shell = app;
     await recordNotes(shell);
     const pages = () =>

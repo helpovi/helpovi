@@ -1,9 +1,9 @@
-import type { KeptMail } from "@novogent/api/schemas/mail";
-import { useOtherMail, usePeople } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
+import type { KeptMail } from "@helpovi/api/schemas/mail";
+import { useOtherMail, usePeople } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
 import { useState } from "react";
 
 import { Sheet } from "@/components/bot-page/sheet";

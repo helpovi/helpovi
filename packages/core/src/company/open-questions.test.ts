@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { OpenQuestion } from "@novogent/api/schemas/open-questions";
+import type { OpenQuestion } from "@helpovi/api/schemas/open-questions";
 
 import type { RosterRow } from "../roster.ts";
 import { openCards, stillAsked } from "./open-questions.ts";

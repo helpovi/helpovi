@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { auditEntry } from "@novogent/db/schema/company";
-import { workHour } from "@novogent/db/schema/limits";
-import { workHold } from "@novogent/db/schema/waiting";
-import { createTestDatabase } from "@novogent/db/testing";
+import { user } from "@helpovi/db/schema/auth";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { workHour } from "@helpovi/db/schema/limits";
+import { workHold } from "@helpovi/db/schema/waiting";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import { WorkLimitDesk, writeLimitIn, limitValues, type LimitSources } from "./work-limits";
 

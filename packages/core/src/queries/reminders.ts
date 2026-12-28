@@ -1,5 +1,5 @@
-import { REMINDER_TEXT_MAX, type Reminder } from "@novogent/api/schemas/reminders";
-import { useTranslation } from "@novogent/i18n";
+import { REMINDER_TEXT_MAX, type Reminder } from "@helpovi/api/schemas/reminders";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 

@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "emlékezés honcho felidézés elfelejtés",
       server: "hermes állapot tárhely lemez frissítés",
       deleted: "kuka törölt visszavonás visszahozás visszaállítás",
-      about: "novogent verzió licenc újdonság",
+      about: "helpovi verzió licenc újdonság",
     },
     home: "kezdőlap főoldal névsor csevegések",
     settings: "preferencia lehetőség megjelenés",

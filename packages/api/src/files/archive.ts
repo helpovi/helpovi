@@ -1,4 +1,4 @@
-import { folder, type HermesHub } from "@novogent/hermes";
+import { folder, type HermesHub } from "@helpovi/hermes";
 
 import type { Access } from "../access/access";
 import { archiveInputSchema } from "../schemas/files";

@@ -1,6 +1,6 @@
-import { MOST_GROWTH } from "@novogent/ui-native/large-text";
-import { IconButton } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
+import { MOST_GROWTH } from "@helpovi/ui-native/large-text";
+import { IconButton } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Minus, Plus } from "lucide-react-native";
 import { type ComponentRef, useRef, useState } from "react";
 import { TextInput, View } from "react-native";

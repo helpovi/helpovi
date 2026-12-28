@@ -160,7 +160,7 @@ export const roster: Translated = {
     unreachableTitle: "يتعذّر الوصول إلى Hermes",
     unreachableText: "تأكّد من أنه يعمل، ثم حاول مرة أخرى.",
     offlineTitle: "أنت غير متصل بالإنترنت",
-    offlineText: "سيعود Novogent فور عودة الاتصال.",
+    offlineText: "سيعود Helpovi فور عودة الاتصال.",
     noneTitle: "لا يوجد بوت متاح لك بعد",
     noneText: "اطلب من أحد المالكين إتاحة بوت لك، وسيظهر هنا فورًا.",
     noneAction: "عرض المالكين",

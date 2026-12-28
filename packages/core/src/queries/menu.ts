@@ -3,8 +3,8 @@ import {
   type MenuLayout,
   type MenuPage,
   type MenuState,
-} from "@novogent/api/schemas/menu";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/menu";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";

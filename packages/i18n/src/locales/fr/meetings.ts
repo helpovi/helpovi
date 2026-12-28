@@ -22,7 +22,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} ne peut pas rejoindre d’appels ici",
-    body: "Son ordinateur, ou la version du module Google Meet qui s’y trouve, ne convient pas. Une mise à jour de Novogent peut rétablir la fonction.",
+    body: "Son ordinateur, ou la version du module Google Meet qui s’y trouve, ne convient pas. Une mise à jour de Helpovi peut rétablir la fonction.",
   },
   away: "L’ordinateur du Bot {{name}} ne répond pas pour le moment, il ne peut donc pas rejoindre un appel.",
   noRight:

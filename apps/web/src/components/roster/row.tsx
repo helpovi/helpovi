@@ -1,6 +1,6 @@
-import { keptBy, type AskNeed, type RosterFace, type RosterRow } from "@novogent/core";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { keptBy, type AskNeed, type RosterFace, type RosterRow } from "@helpovi/core";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useState, type Ref } from "react";

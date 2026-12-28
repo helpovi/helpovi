@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Ide húzd",
   cardMenu: "{{title}}: lehetőségek",
   loadError: "A tábla nem tölthető be.",
-  unreachable: "A tábla most nem érhető el. A Novogent tovább próbálkozik.",
+  unreachable: "A tábla most nem érhető el. A Helpovi tovább próbálkozik.",
   offline: "Néhány tábla nem érhető el, ezért a feladatlista hiányos lehet.",
   tasksUnavailable: "A feladatok nem érhetők el",
   unknownBot: "Ismeretlen Bot",
@@ -305,7 +305,7 @@ export const board: Translated = {
       "Visszaküldve. A visszavonás visszateszi a feladatokat a helyükre, de a leállított munkát nem folytatja.",
     undone: "A feladatok visszakerültek a helyükre",
     undoUnread:
-      "Ez a feladat újra kész. A Novogent nem látta, mely későbbi feladatok indultak elölről, ezért nézd meg a táblát.",
+      "Ez a feladat újra kész. A Helpovi nem látta, mely későbbi feladatok indultak elölről, ezért nézd meg a táblát.",
     undoPart_one: "Egy feladatot nem sikerült visszatenni. Nézd meg a táblán.",
     undoPart_other: "{{count}} feladatot nem sikerült visszatenni. Nézd meg őket a táblán.",
   },

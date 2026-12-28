@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { routineOffer } from "@novogent/db/schema/routine-help";
+import type { Database } from "@helpovi/db";
+import { routineOffer } from "@helpovi/db/schema/routine-help";
 import { and, desc, eq, isNull } from "drizzle-orm";
 import type { z } from "zod";
 

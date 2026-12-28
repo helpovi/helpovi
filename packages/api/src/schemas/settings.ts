@@ -40,7 +40,7 @@ const maintenanceRiskSchema = z
   .optional();
 export type MaintenanceRisk = NonNullable<z.infer<typeof maintenanceRiskSchema>>;
 
-/** The parts of Novogent a Hermes that dropped something Novogent calls can affect. */
+/** The parts of Helpovi a Hermes that dropped something Helpovi calls can affect. */
 const HERMES_PARTS = [
   "connection",
   "plugin",
@@ -71,11 +71,11 @@ export const hermesUpdateSchema = z.object({
   behind: z.number().int().nullable(),
   /** The version the update installs, when Hermes names it. */
   target: z.string().nullable(),
-  /** This Novogent was tested with `target`; false also when Hermes names none. */
+  /** This Helpovi was tested with `target`; false also when Hermes names none. */
   tested: z.boolean(),
   /**
-   * What a check of the installed Hermes found when it is newer than any this Novogent was tested
-   * with, else null: the parts of Novogent that miss a call (technical names in `calls`), or
+   * What a check of the installed Hermes found when it is newer than any this Helpovi was tested
+   * with, else null: the parts of Helpovi that miss a call (technical names in `calls`), or
    * `checked` false when Hermes gave nothing to check against.
    */
   untested: z
@@ -104,14 +104,14 @@ export const hermesUpdatePhaseSchema = z.enum([
   "waiting",
   "cancelling",
   "updating",
-  /** Hermes is updated; Novogent fits its own connection to it, as a repair does. */
+  /** Hermes is updated; Helpovi fits its own connection to it, as a repair does. */
   "fitting",
 ]);
 export type HermesUpdatePhase = z.infer<typeof hermesUpdatePhaseSchema>;
 
 /**
  * What a Hermes update shows as it goes: each `progress` replaces the one before (its lines are the
- * run's latest), then how it ended. `restarts`: Novogent restarts to use the new Hermes, and the
+ * run's latest), then how it ended. `restarts`: Helpovi restarts to use the new Hermes, and the
  * page waits for it.
  */
 export const hermesUpdateEventSchema = z.discriminatedUnion("type", [
@@ -136,7 +136,7 @@ export const hermesUpdateEventSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     type: z.literal("failed"),
-    /** `untested`: the newest Hermes is one this Novogent was not tested with, and nobody accepted that. */
+    /** `untested`: the newest Hermes is one this Helpovi was not tested with, and nobody accepted that. */
     problem: z.enum(["refused", "failed", "lost", "notInstalled", "untested"]),
     /** Hermes's own words on why (technical, English). */
     message: z.string().nullable(),
@@ -176,18 +176,18 @@ export const hermesRepairEventSchema = z.discriminatedUnion("type", [
 export type HermesRepairEvent = z.infer<typeof hermesRepairEventSchema>;
 
 export const aboutSchema = z.object({
-  novogentVersion: z.string(),
+  helpoviVersion: z.string(),
 });
 export type About = z.infer<typeof aboutSchema>;
 
-/** A Novogent release version, `major.minor.patch`. */
-export const novogentVersionSchema = z.string().regex(/^\d{1,4}\.\d{1,4}\.\d{1,6}$/);
+/** A Helpovi release version, `major.minor.patch`. */
+export const helpoviVersionSchema = z.string().regex(/^\d{1,4}\.\d{1,4}\.\d{1,6}$/);
 
-/** The running Novogent version and the newest one whose notes the signed-in person has read. */
+/** The running Helpovi version and the newest one whose notes the signed-in person has read. */
 export const whatsNewSchema = z.object({
-  current: novogentVersionSchema,
-  seen: novogentVersionSchema.nullable(),
+  current: helpoviVersionSchema,
+  seen: helpoviVersionSchema.nullable(),
 });
 export type WhatsNew = z.infer<typeof whatsNewSchema>;
 
-export const markWhatsNewInputSchema = z.object({ version: novogentVersionSchema });
+export const markWhatsNewInputSchema = z.object({ version: helpoviVersionSchema });

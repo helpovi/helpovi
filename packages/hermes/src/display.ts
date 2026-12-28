@@ -521,7 +521,7 @@ export async function installScreen(
   signal?.throwIfAborted();
   const gateway = new Client({
     connect: (start, recover) => attachGrant(install, profile, start, recover),
-    client: { name: "novogent", version: "0.0.1" },
+    client: { name: "helpovi", version: "0.0.1" },
   });
   let key: string | null = null;
   let ended = false;
@@ -531,7 +531,7 @@ export async function installScreen(
     ended = true;
     clearTimeout(giveUp);
     signal?.removeEventListener("abort", abort);
-    gateway.kill("novogent: screen setup ended");
+    gateway.kill("helpovi: screen setup ended");
     watch.done(result);
   };
   const giveUp = setTimeout(() => end({ code: -9, status: null }), INSTALL_GIVE_UP_MS);
@@ -555,7 +555,7 @@ export async function installScreen(
     const sudo =
       request.method === "display.install.sudo" ? sudoSchema.safeParse(request.params) : null;
     if (!sudo?.success || sudo.data.profile_key !== key) {
-      request.fail(-32601, `Novogent does not answer ${request.method} here`);
+      request.fail(-32601, `Helpovi does not answer ${request.method} here`);
       return;
     }
     let answered = false;
@@ -582,7 +582,7 @@ export async function installScreen(
     ended = true;
     clearTimeout(giveUp);
     signal?.removeEventListener("abort", abort);
-    gateway.kill("novogent: screen setup refused");
+    gateway.kill("helpovi: screen setup refused");
     throw error instanceof ScreenError || error instanceof z.ZodError
       ? error
       : screenFailure(error);

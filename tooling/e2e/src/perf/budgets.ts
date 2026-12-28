@@ -33,7 +33,7 @@ export interface VitalCeilings {
 
 /**
  * Lab conditions a surface is measured under. Field thresholds describe the
- * 75th percentile of real users, and Novogent is designed phone first, so the
+ * 75th percentile of real users, and Helpovi is designed phone first, so the
  * web app is measured on a throttled phone profile.
  */
 export interface Profile {

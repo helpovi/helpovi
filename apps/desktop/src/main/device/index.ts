@@ -49,8 +49,8 @@ export interface DeviceShell {
   look: ComputerWindowOptions["look"];
   /** The first command started or the last one ended. */
   changed: () => void;
-  /** The folders a Novogent installed on this computer may keep its files in. */
-  novogentHomes: readonly string[];
+  /** The folders a Helpovi installed on this computer may keep its files in. */
+  helpoviHomes: readonly string[];
 }
 
 /** A message leaves as the answer to a press, not a while after it. */
@@ -122,7 +122,7 @@ class Devices {
     ipcMain.handle(CHANNELS.deviceMark, (event, raw: unknown) => this.mark(event, raw));
   }
 
-  /** Links every workspace in the app but those whose Novogent runs here, and lets go of the rest. */
+  /** Links every workspace in the app but those whose Helpovi runs here, and lets go of the rest. */
   follow(companies: readonly Company[]): void {
     for (const [id, { server, stop }] of this.followed) {
       if (companies.some((company) => company.id === id && company.server === server)) continue;
@@ -241,7 +241,7 @@ class Devices {
         // Locked or put away meanwhile, nobody who may answer has seen it.
         return this.shell.windowOf(contents as WebContents) === window ? response : null;
       },
-      runsHere: (home, computer) => runsHere(home, computer, hermesHomes(this.shell.novogentHomes)),
+      runsHere: (home, computer) => runsHere(home, computer, hermesHomes(this.shell.helpoviHomes)),
       machine: {
         shell: shell ?? "",
         home: homedir(),

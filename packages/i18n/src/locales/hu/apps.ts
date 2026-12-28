@@ -86,9 +86,9 @@ export const apps: Translated = {
     preview: "Az elkészült fénykép",
     limit: "Egy felvétel legfeljebb 10 perces lehet.",
     refused:
-      "Ez a készülék nem adott hozzáférést a Novogentnek. Engedélyezd a böngésző vagy a készülék beállításaiban, majd próbáld újra.",
+      "Ez a készülék nem adott hozzáférést a Helpovinak. Engedélyezd a böngésző vagy a készülék beállításaiban, majd próbáld újra.",
     missing: "Ezen a készüléken nincs használható kamera vagy mikrofon.",
-    insecure: "Csak akkor működik, ha a Novogent https címen van megnyitva.",
+    insecure: "Csak akkor működik, ha a Helpovi https címen van megnyitva.",
     failed: "Nem sikerült elindítani. Lehet, hogy egy másik alkalmazás használja.",
     retry: "Újra",
   },

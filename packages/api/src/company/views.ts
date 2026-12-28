@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { chatView } from "@novogent/db/schema/views";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { chatView } from "@helpovi/db/schema/views";
 import { and, asc, desc, eq, inArray, lte } from "drizzle-orm";
 
 import type {
@@ -13,7 +13,7 @@ import type {
   ViewVersion,
 } from "../schemas/views";
 import { CompanyDesk, writeVersion, type VersionOptions } from "./desk";
-import { type Actor, type Tx } from "@novogent/db/audit";
+import { type Actor, type Tx } from "@helpovi/db/audit";
 
 // Views (ADR-025): pages a Bot registers once, so every Bot draws a reply's data the same way. A
 // reply carries only its data, in a ```view <name> fence, so it draws as written whatever changes

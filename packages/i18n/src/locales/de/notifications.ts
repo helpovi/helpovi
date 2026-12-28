@@ -147,25 +147,25 @@ export const notifications: Translated = {
     title: "Benachrichtigungen",
     toggle: "Benachrichtigungen",
     about:
-      "Novogent sagt dir Bescheid, wenn ein Bot fertig ist, wenn er dich braucht oder wenn eine Routine etwas Neues bringt, auch bei geschlossener App.",
+      "Helpovi sagt dir Bescheid, wenn ein Bot fertig ist, wenn er dich braucht oder wenn eine Routine etwas Neues bringt, auch bei geschlossener App.",
     android:
       "Damit sie sofort ankommen, stell die Akkunutzung deines Browsers in den Android-Einstellungen auf „Uneingeschränkt“.",
     blocked:
-      "Benachrichtigungen sind für Novogent blockiert. Erlaube sie in den Browser-Einstellungen für diese Website und schalte sie dann hier ein.",
+      "Benachrichtigungen sind für Helpovi blockiert. Erlaube sie in den Browser-Einstellungen für diese Website und schalte sie dann hier ein.",
     insecure:
-      "Benachrichtigungen brauchen eine sichere Adresse. Öffne Novogent über die https-Adresse, um sie einzuschalten.",
+      "Benachrichtigungen brauchen eine sichere Adresse. Öffne Helpovi über die https-Adresse, um sie einzuschalten.",
     desktop:
       "Die Desktop-App zeigt Benachrichtigungen selbst an, solange sie läuft. Dabei gilt, was du hier auswählst.",
-    unsupported: "Dieser Browser kann keine Benachrichtigungen von Novogent empfangen.",
+    unsupported: "Dieser Browser kann keine Benachrichtigungen von Helpovi empfangen.",
     homeScreenPhone:
-      "Damit sie auf diesem iPhone ankommen, füge Novogent zum Home-Bildschirm hinzu.",
-    homeScreenPad: "Damit sie auf diesem iPad ankommen, füge Novogent zum Home-Bildschirm hinzu.",
+      "Damit sie auf diesem iPhone ankommen, füge Helpovi zum Home-Bildschirm hinzu.",
+    homeScreenPad: "Damit sie auf diesem iPad ankommen, füge Helpovi zum Home-Bildschirm hinzu.",
     homeScreenSteps:
-      "Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Öffne Novogent von dort und schalte hier die Benachrichtigungen ein.",
+      "Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Öffne Helpovi von dort und schalte hier die Benachrichtigungen ein.",
     noPush:
       "Dieser Browser konnte sich nicht für Benachrichtigungen registrieren. Falls du ein privates Fenster nutzt, versuch es in einem normalen.",
     unreachable:
-      "Novogent war nicht erreichbar, die Benachrichtigungen sind noch aus. Prüfe deine Verbindung und versuch es noch einmal.",
+      "Helpovi war nicht erreichbar, die Benachrichtigungen sind noch aus. Prüfe deine Verbindung und versuch es noch einmal.",
     loadError: "Deine Einstellungen für Benachrichtigungen konnten nicht geladen werden.",
     test: "Testbenachrichtigung senden",
     testNote: "An dieses Gerät, um zu sehen, ob sie ankommt.",
@@ -223,9 +223,9 @@ export const notifications: Translated = {
       title: "Anrufe",
       toggle: "Bots dürfen mich anrufen",
       off: "Kein Bot ruft dich hier an.",
-      on: "Es klingelt überall, wo Novogent geöffnet ist, aber nie in den Ruhezeiten.",
+      on: "Es klingelt überall, wo Helpovi geöffnet ist, aber nie in den Ruhezeiten.",
       onOwnQuiet:
-        "Es klingelt überall, wo Novogent geöffnet ist. In den Ruhezeiten nur, wenn es wichtig ist.",
+        "Es klingelt überall, wo Helpovi geöffnet ist. In den Ruhezeiten nur, wenn es wichtig ist.",
       asked: "Wenn ich um einen Anruf bitte",
       askedNote: "Zum Beispiel: „Ruf mich an, wenn du fertig bist“.",
       notAskedBots: "Bots, die nicht mehr auf deinen Wunsch anrufen",

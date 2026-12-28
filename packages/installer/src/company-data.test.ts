@@ -17,7 +17,7 @@ import {
 import { layoutOf } from "./layout.ts";
 
 function folder(t: TestContext) {
-  const home = mkdtempSync(join(tmpdir(), "novogent-data-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-data-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const { database, secret } = layoutOf(home);
   mkdirSync(join(home, "data"));
@@ -81,7 +81,7 @@ test("a second server waits, refuses while the first runs, and starts once it is
   await once(first.stdout, "data");
   await assert.rejects(
     holdInstallation(home, () => undefined, 0),
-    refusal("another Novogent server is already running"),
+    refusal("another Helpovi server is already running"),
   );
   const waiting = holdInstallation(home, () => undefined, 20_000);
   first.kill("SIGKILL");
@@ -93,14 +93,14 @@ test("a container's data folder is kept on a named volume or host folder and los
   const mount = (source: string, point: string, type = "ext4") =>
     `701 700 8:1 ${source} ${point} rw,relatime shared:1 - ${type} /dev/sda1 rw`;
   const at = (...lines: string[]) =>
-    dataFolderIn([root, ...lines].join("\n"), "/opt/data/.novogent");
+    dataFolderIn([root, ...lines].join("\n"), "/opt/data/.helpovi");
   assert.equal(
-    at(mount("/var/lib/docker/volumes/novogent_novogent-data/_data", "/opt/data")),
+    at(mount("/var/lib/docker/volumes/helpovi_helpovi-data/_data", "/opt/data")),
     "kept",
   );
   assert.equal(at(mount("/srv/my\\040company", "/opt/data")), "kept");
   assert.equal(at(), "lost");
   assert.equal(at(mount(`/var/lib/docker/volumes/${"0a".repeat(32)}/_data`, "/opt/data")), "lost");
   assert.equal(at(mount("/", "/opt/data", "tmpfs")), "lost");
-  assert.equal(dataFolderIn("", "/opt/data/.novogent"), "unknown");
+  assert.equal(dataFolderIn("", "/opt/data/.helpovi"), "unknown");
 });

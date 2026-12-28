@@ -108,7 +108,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Kľúče",
-    note: "Bot {{name}} tu má kľúče od pripojení a služieb aj tie, ktoré pridáte pre jeho príkazy. Hodnotu kľúča Novogent nikdy nezobrazí.",
+    note: "Bot {{name}} tu má kľúče od pripojení a služieb aj tie, ktoré pridáte pre jeho príkazy. Hodnotu kľúča Helpovi nikdy nezobrazí.",
     empty:
       "Zatiaľ žiadne kľúče. Keď si {{name}} pridá pripojenie, ktoré kľúč potrebuje, zobrazí sa tu. Kľúč pre skript alebo príkaz môžete pridať aj sami.",
     add: "Pridať kľúč",

@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Larga aqui",
   cardMenu: "Opções de {{title}}",
   loadError: "Não foi possível ler o quadro.",
-  unreachable: "De momento, o quadro não está acessível. O Novogent continua a tentar.",
+  unreachable: "De momento, o quadro não está acessível. O Helpovi continua a tentar.",
   offline: "Alguns quadros não estão disponíveis. A lista de tarefas pode estar incompleta.",
   tasksUnavailable: "Tarefas indisponíveis",
   unknownBot: "Bot desconhecido",
@@ -329,7 +329,7 @@ export const board: Translated = {
       "Devolvida. Anular repõe as tarefas onde estavam, mas não retoma o trabalho que foi parado.",
     undone: "As tarefas voltaram onde estavam",
     undoUnread:
-      "Esta tarefa está de novo concluída. O Novogent não conseguiu ver que tarefas seguintes recomeçaram, por isso verifica o quadro.",
+      "Esta tarefa está de novo concluída. O Helpovi não conseguiu ver que tarefas seguintes recomeçaram, por isso verifica o quadro.",
     undoPart_one: "Não foi possível repor uma tarefa. Verifica-a no quadro.",
     undoPart_many: "Não foi possível repor {{count}} de tarefas. Verifica-as no quadro.",
     undoPart_other: "Não foi possível repor {{count}} tarefas. Verifica-as no quadro.",

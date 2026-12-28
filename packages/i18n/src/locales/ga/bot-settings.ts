@@ -55,7 +55,7 @@ export const botSettings: Translated = {
       "Tosaíonn sé nuair a atosaítear na haipeanna teachtaireachtaí. Níl ach roinnt aipeanna in ann é a thaispeáint.",
     interim: "Inis cad atá idir lámha",
     interimNote:
-      "Teachtaireachtaí gearra fad atá an Bot ag obair, roimh an bhfreagra deiridh. In Novogent freisin.",
+      "Teachtaireachtaí gearra fad atá an Bot ag obair, roimh an bhfreagra deiridh. In Helpovi freisin.",
     footer: "Cuir mionsonraí le freagraí",
     footerNote:
       "Líne faoin bhfreagra a thaispeánann an tsamhail agus cé chomh lán is atá a cuimhne.",
@@ -118,7 +118,7 @@ export const botSettings: Translated = {
     save: "Sábháil",
     openPage: "Oscail an leathanach sin",
     held: {
-      action: "Tá a áit féin ag an socrú seo in Novogent, agus is ansin a athraítear é.",
+      action: "Tá a áit féin ag an socrú seo in Helpovi, agus is ansin a athraítear é.",
       secret:
         "Tá pasfhocal nó eochair anseo, agus mar sin ní thaispeántar riamh é. Cuirtear pasfhocail leis ar leathanach Pasfhocail an Bhot.",
       shape: "Tá roinnt luachanna sa socrú seo, agus mar sin ní féidir é a athrú anseo.",
@@ -131,12 +131,12 @@ export const botSettings: Translated = {
         "Ritheann ordú atá ar an liosta seo gan fiafraí. Cuireann tú ceann leis nuair a fhreagraíonn tú iarratas ón mBot.",
       container: "Ligfeadh sé seo d’orduithe an Bhot an spás dúnta ina ritheann siad a fhágáil.",
       suggestions:
-        "Ní thaispeánann Novogent teachtaireachtaí molta, agus mar sin ní bheadh iontu ach costas.",
-      apiHost: "Úsáideann Novogent féin an chuid seo de Hermes.",
+        "Ní thaispeánann Helpovi teachtaireachtaí molta, agus mar sin ní bheadh iontu ach costas.",
+      apiHost: "Úsáideann Helpovi féin an chuid seo de Hermes.",
       remoteAccess:
         "D’osclódh sé seo bealach eile isteach sa ríomhaire. Faoi Socruithe > Cianrochtain a shocraítear cé a thagann isteach.",
       skillWords:
-        "Coinníonn Novogent é seo leathan go leor le go mbeidh a fhios ag an mBot cathain is cóir gach scil a úsáid.",
+        "Coinníonn Helpovi é seo leathan go leor le go mbeidh a fhios ag an mBot cathain is cóir gach scil a úsáid.",
     },
   },
 };

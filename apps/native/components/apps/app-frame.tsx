@@ -1,4 +1,4 @@
-import type { AppSummary, OpenApp } from "@novogent/api/schemas/apps";
+import type { AppSummary, OpenApp } from "@helpovi/api/schemas/apps";
 import {
   type AppCapture,
   type AppHostMessage,
@@ -11,10 +11,10 @@ import {
   readCarrier,
   usePointing,
   useShownPart,
-} from "@novogent/core";
-import { useOpenedApp } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { LoadError } from "@novogent/ui-native/components/states";
+} from "@helpovi/core";
+import { useOpenedApp } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { LoadError } from "@helpovi/ui-native/components/states";
 import { uuid } from "expo";
 import { File as StoredFile } from "expo-file-system";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -63,7 +63,7 @@ const needsPress = () =>
 
 /**
  * A company app open (ADR-028) at one of its pages (`""` for its home): its page in a sandboxed
- * frame inside a page of Novogent's own (`appCarrier`), and the host that answers the page's bridge
+ * frame inside a page of Helpovi's own (`appCarrier`), and the host that answers the page's bridge
  * as the person looking at it. `earlier` draws a version before the newest, which only reads.
  * `onPage` keeps the app's moves between its pages where it is drawn; without it the address follows
  * them. `onLeave` takes the person to another page, for a frame that stands over the pages.
@@ -168,7 +168,7 @@ export function AppFrame({
     const post = async (message: AppHostMessage) => {
       const deliver = (next: AppHostMessage, file?: Awaited<ReturnType<typeof carryFile>>) =>
         frame.current?.post(carrierPost(token, next, file));
-      if (message.type !== "novogent:result") return deliver(message);
+      if (message.type !== "helpovi:result") return deliver(message);
       const sent = sending.current.get(message.id);
       if (sent) removeTemporary(sent);
       sending.current.delete(message.id);
@@ -217,7 +217,7 @@ export function AppFrame({
     });
     host.current = made;
     made.setTheme(theme);
-    made.receive({ type: "novogent:ready" });
+    made.receive({ type: "helpovi:ready" });
     unpoint.current = pointing.connect(made.point);
   };
 
@@ -230,12 +230,12 @@ export function AppFrame({
       return;
     }
     const { message, file } = said;
-    if (message.type === "novogent:ready") return begin(opening);
+    if (message.type === "helpovi:ready") return begin(opening);
     const to = host.current;
     if (!to) return;
     if (!file) return to.receive(message);
-    const saves = message.type === "novogent:save";
-    if (!saves && (message.type !== "novogent:upload" || typeof message.id !== "number")) return;
+    const saves = message.type === "helpovi:save";
+    if (!saves && (message.type !== "helpovi:upload" || typeof message.id !== "number")) return;
     const local = await receiveFile(file.name, file).catch(() => null);
     if (!local) return;
     if (host.current !== to) return removeTemporary(local.uri);

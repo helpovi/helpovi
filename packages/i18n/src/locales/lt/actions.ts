@@ -8,13 +8,13 @@ export const actions: Translated = {
   openNote_other: "Per pastarąsias {{count}} dienų",
   title: "Ką veikė {{name}}",
   intro_one:
-    "Kokius įrankius ir kada naudojo {{name}}, naujausi viršuje. „Novogent“ saugo tik trumpą santrauką ir tik {{count}} dieną.",
+    "Kokius įrankius ir kada naudojo {{name}}, naujausi viršuje. „Helpovi“ saugo tik trumpą santrauką ir tik {{count}} dieną.",
   intro_few:
-    "Kokius įrankius ir kada naudojo {{name}}, naujausi viršuje. „Novogent“ saugo tik trumpą santrauką ir tik {{count}} dienas.",
+    "Kokius įrankius ir kada naudojo {{name}}, naujausi viršuje. „Helpovi“ saugo tik trumpą santrauką ir tik {{count}} dienas.",
   intro_many:
-    "Kokius įrankius ir kada naudojo {{name}}, naujausi viršuje. „Novogent“ saugo tik trumpą santrauką ir tik {{count}} dienos.",
+    "Kokius įrankius ir kada naudojo {{name}}, naujausi viršuje. „Helpovi“ saugo tik trumpą santrauką ir tik {{count}} dienos.",
   intro_other:
-    "Kokius įrankius ir kada naudojo {{name}}, naujausi viršuje. „Novogent“ saugo tik trumpą santrauką ir tik {{count}} dienų.",
+    "Kokius įrankius ir kada naudojo {{name}}, naujausi viršuje. „Helpovi“ saugo tik trumpą santrauką ir tik {{count}} dienų.",
   empty_one: "Per pastarąją {{count}} dieną {{name}} įrankių nenaudojo.",
   empty_few: "Per pastarąsias {{count}} dienas {{name}} įrankių nenaudojo.",
   empty_many: "Per pastarąsias {{count}} dienos {{name}} įrankių nenaudojo.",

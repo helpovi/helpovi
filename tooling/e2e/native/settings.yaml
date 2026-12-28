@@ -1,12 +1,12 @@
 # Settings: the person's account, arranging the menu, notifications and an invitation's link.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
     clearKeychain: true
 - runFlow: parts/pair.yaml
 
-- openLink: novogent://settings
+- openLink: helpovi://settings
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -36,7 +36,7 @@ appId: com.novogent.bot
 - tapOn:
     id: "sheet-close"
 
-- openLink: novogent://settings/notifications
+- openLink: helpovi://settings/notifications
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -46,7 +46,7 @@ appId: com.novogent.bot
     timeout: 20000
 - takeScreenshot: settings-notifications
 
-- openLink: novogent://people
+- openLink: helpovi://people
 - tapOn:
     text: "Open|Aç"
     optional: true

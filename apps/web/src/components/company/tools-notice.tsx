@@ -1,13 +1,13 @@
-import { useBotTools } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { useBotTools } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Building2 } from "lucide-react";
 
 import { useBotRights } from "@/components/bot-page/rights";
 import { Tile } from "@/components/settings/list";
 
 /**
- * On a Bot's page, a Bot the server could not give Novogent's Hermes plugin by itself: it works
+ * On a Bot's page, a Bot the server could not give Helpovi's Hermes plugin by itself: it works
  * outside the company layer (no operating policy, no company tools) until it is brought in. Nothing
  * shows while the answer is unknown, or for a Bot whose plugin somebody turned off in Hermes.
  */

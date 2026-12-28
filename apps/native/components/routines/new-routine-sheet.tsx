@@ -1,4 +1,4 @@
-import type { Preset, Routine, RoutineChoices } from "@novogent/api/schemas/routines";
+import type { Preset, Routine, RoutineChoices } from "@helpovi/api/schemas/routines";
 import {
   FIELD_WORDS,
   type GalleryKey,
@@ -6,16 +6,16 @@ import {
   looksAtApp,
   type RoutineDraft,
   WHEN_KINDS,
-} from "@novogent/core";
-import { type NewRoutineView, useNewRoutine } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field as TextField } from "@novogent/ui-native/components/field";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core";
+import { type NewRoutineView, useNewRoutine } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field as TextField } from "@helpovi/ui-native/components/field";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronLeft, ChevronRight, TriangleAlert } from "lucide-react-native";
 import { useRef } from "react";
 import { I18nManager, View } from "react-native";
@@ -331,7 +331,7 @@ function PageForm({
   );
 }
 
-/** One of a ready-made routine's own fields, in Novogent's words when it has them. */
+/** One of a ready-made routine's own fields, in Helpovi's words when it has them. */
 function PresetInput({
   preset,
   field,

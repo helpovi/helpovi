@@ -186,9 +186,9 @@ export const mail: Translated = {
     files: "Leis: {{files}}",
   },
   letter: {
-    answer: "D’fhreagair {{name}} é seo in Novogent. An comhrá iomlán: {{url}}",
-    confirmSubject: "Deimhnigh do sheoladh ríomhphoist do Novogent",
+    answer: "D’fhreagair {{name}} é seo in Helpovi. An comhrá iomlán: {{url}}",
+    confirmSubject: "Deimhnigh do sheoladh ríomhphoist do Helpovi",
     confirm:
-      "Dia duit,\n\nmá dheimhníonn tú {{address}}, beidh tú in ann ríomhphost a chur ar aghaidh uaidh chuig {{name}} agus an freagra a fháil anseo.\n\nOscail an nasc seo, logáilte isteach i do chuntas Novogent féin. Oibríonn sé ar feadh lae:\n{{url}}\n\nMura bhfuil a fhios agat cad faoi atá sé seo, ná déan aon rud.",
+      "Dia duit,\n\nmá dheimhníonn tú {{address}}, beidh tú in ann ríomhphost a chur ar aghaidh uaidh chuig {{name}} agus an freagra a fháil anseo.\n\nOscail an nasc seo, logáilte isteach i do chuntas Helpovi féin. Oibríonn sé ar feadh lae:\n{{url}}\n\nMura bhfuil a fhios agat cad faoi atá sé seo, ná déan aon rud.",
   },
 };

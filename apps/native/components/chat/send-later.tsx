@@ -1,6 +1,6 @@
-import { laterChoices } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import type { MenuAction } from "@novogent/ui-native/components/select";
+import { laterChoices } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import type { MenuAction } from "@helpovi/ui-native/components/select";
 import { CalendarClock, Clock } from "lucide-react-native";
 
 import { PickMoment } from "@/components/for-you/later-menu";

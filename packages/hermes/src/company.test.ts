@@ -25,7 +25,7 @@ import {
 import { HermesHub } from "./hub";
 import { CHOSEN_BOTS } from "./skill-files";
 
-const home = await mkdtemp(join(tmpdir(), "novogent-company-test-"));
+const home = await mkdtemp(join(tmpdir(), "helpovi-company-test-"));
 after(() => rm(home, { recursive: true, force: true }));
 
 test("overlapping publications on one root leave the latest complete policy", async () => {
@@ -36,7 +36,7 @@ test("overlapping publications on one root leave the latest complete policy", as
   try {
     await Promise.all(updates.map((text) => writeCompanyFile(hub, "operating-policy.md", text)));
     assert.equal(
-      await readFile(join(home, "novogent", "operating-policy.md"), "utf8"),
+      await readFile(join(home, "helpovi", "operating-policy.md"), "utf8"),
       updates.at(-1),
     );
   } finally {
@@ -99,11 +99,11 @@ test("Hermes's own suggestions go off once, also where only the older one was of
 });
 
 test("nobody else on the computer writes into the folder of the company's files, an older one included", async () => {
-  const root = await mkdtemp(join(tmpdir(), "novogent-company-mode-"));
+  const root = await mkdtemp(join(tmpdir(), "helpovi-company-mode-"));
   const hub = new HermesHub({
     install: { bin: "/usr/bin/false", agentDir: "", home: root, version: "1.0.7" },
   });
-  const folder = join(root, "novogent");
+  const folder = join(root, "helpovi");
   try {
     await mkdir(folder);
     await chmod(folder, 0o777);
@@ -155,10 +155,10 @@ test("every Bot reads the company's know-how, and only the review Bot writes new
   });
 });
 
-test("a Bot with Novogent's plugin keeps the guide in every conversation, beside its own skills", async () => {
+test("a Bot with Helpovi's plugin keeps the guide in every conversation, beside its own skills", async () => {
   const configs: Record<string, object> = {
-    ada: { plugins: { enabled: ["novogent"] }, skills: { auto_load: ["pricing"] } },
-    bora: { plugins: { enabled: ["novogent"] }, skills: { auto_load: [GUIDE_SKILL] } },
+    ada: { plugins: { enabled: ["helpovi"] }, skills: { auto_load: ["pricing"] } },
+    bora: { plugins: { enabled: ["helpovi"] }, skills: { auto_load: [GUIDE_SKILL] } },
     cem: { plugins: { enabled: [] }, skills: { auto_load: [GUIDE_SKILL, "pricing"] } },
     dara: {},
   };

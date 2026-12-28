@@ -37,7 +37,7 @@ test("the gateway serving the main Bot is asked to load its plugins again", asyn
     ok: true,
     protocol: 1,
     id: 1,
-    result: { reloaded: true, home: "x", plugins: ["novogent"], activations: [] },
+    result: { reloaded: true, home: "x", plugins: ["helpovi"], activations: [] },
   }));
   assert.equal(await reloadPlugins({ home }, "default"), "reloaded");
   assert.deepEqual(requests, [{ protocol: 1, id: 1, verb: "reload-plugins", params: { home } }]);

@@ -2,7 +2,7 @@ import type {
   OfferOutcome,
   SettingChoice,
   SettingsOffer,
-} from "@novogent/api/schemas/settings-offers";
+} from "@helpovi/api/schemas/settings-offers";
 
 import { centsFrom, dollarsText } from "../company/policy.ts";
 

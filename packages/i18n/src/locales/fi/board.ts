@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Pudota tähän",
   cardMenu: "{{title}}: toiminnot",
   loadError: "Taulua ei voitu ladata.",
-  unreachable: "Tauluun ei saada juuri nyt yhteyttä. Novogent yrittää jatkuvasti uudelleen.",
+  unreachable: "Tauluun ei saada juuri nyt yhteyttä. Helpovi yrittää jatkuvasti uudelleen.",
   offline: "Osaan tauluista ei saada yhteyttä. Tehtäväluettelo voi olla vajaa.",
   tasksUnavailable: "Tehtävät eivät ole saatavilla",
   unknownBot: "Tuntematon Botti",
@@ -307,7 +307,7 @@ export const board: Translated = {
       "Palautettu. Kumoaminen siirtää tehtävät takaisin paikoilleen, mutta ei jatka pysäytettyä työtä.",
     undone: "Tehtävät ovat taas entisillä paikoillaan",
     undoUnread:
-      "Tämä tehtävä on taas valmis. Novogent ei nähnyt, mitkä myöhemmät tehtävät alkoivat alusta, joten tarkista taulu.",
+      "Tämä tehtävä on taas valmis. Helpovi ei nähnyt, mitkä myöhemmät tehtävät alkoivat alusta, joten tarkista taulu.",
     undoPart_one: "Yhtä tehtävää ei voitu palauttaa paikalleen. Tarkista se taululta.",
     undoPart_other: "{{count}} tehtävää ei voitu palauttaa paikoilleen. Tarkista ne taululta.",
   },

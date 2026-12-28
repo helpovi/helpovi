@@ -1,10 +1,10 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { appRecord } from "@novogent/db/schema/apps";
+import type { Database } from "@helpovi/db";
+import { appRecord } from "@helpovi/db/schema/apps";
 import { and, asc, eq, gt } from "drizzle-orm";
 
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
 import { appRecordProblem, type AppRecord } from "../schemas/apps";
 import type { AppViewer } from "./audience";
 import { collectionOf, holdsRow, listed, RecordRefused, type CollectionView } from "./collections";

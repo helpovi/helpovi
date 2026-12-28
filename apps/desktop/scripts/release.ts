@@ -5,7 +5,7 @@
  * `git archive` of the commit in a folder of its own, so the release is that commit and nothing of
  * the working tree, and builds the installers of the system it runs on. With `--publish-dir` it
  * publishes the release files already built in that folder, as the hosted workflow does after the
- * macOS, Windows and Linux jobs upload their artifacts. `--signed <dir>` holds the `novogent` package
+ * macOS, Windows and Linux jobs upload their artifacts. `--signed <dir>` holds the `helpovi` package
  * and signed manifest `pnpm release:package` made of the same commit: the installers carry that
  * build, and installed servers update to it. Both refuse a commit without a green `pnpm run ci`, a
  * package without a valid signature, a text a translated language still lacks (`pnpm i18n check`),
@@ -20,7 +20,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-import { ENVELOPE_NAME, openSignedPackage, packageName } from "@novogent/installer/release";
+import { ENVELOPE_NAME, openSignedPackage, packageName } from "@helpovi/installer/release";
 import { z } from "zod";
 
 import {
@@ -97,9 +97,9 @@ const manifest = z
   })
   .parse(JSON.parse(show("apps/desktop/package.json")));
 const version = manifest.version;
-const novogent = /NOVOGENT_VERSION = "([^"]+)"/.exec(show("packages/api/src/version.ts"))?.[1];
-if (novogent !== version)
-  fail(`apps/desktop/package.json carries ${version} and NOVOGENT_VERSION is ${novogent}`);
+const helpovi = /HELPOVI_VERSION = "([^"]+)"/.exec(show("packages/api/src/version.ts"))?.[1];
+if (helpovi !== version)
+  fail(`apps/desktop/package.json carries ${version} and HELPOVI_VERSION is ${helpovi}`);
 const channel = `${manifest.build.publish.owner}/${manifest.build.publish.repo}`;
 const tag = releaseTag(version);
 
@@ -162,8 +162,8 @@ const existing: ExistingRelease | null = existingJson
     )
   : null;
 
-console.log(`desktop:release: Novogent ${version} from ${commit.slice(0, 12)} to ${channel}`);
-const build = publishDir ? null : mkdtempSync(join(tmpdir(), "novogent-release-"));
+console.log(`desktop:release: Helpovi ${version} from ${commit.slice(0, 12)} to ${channel}`);
+const build = publishDir ? null : mkdtempSync(join(tmpdir(), "helpovi-release-"));
 let keep = dryRun;
 try {
   let output: string;
@@ -188,7 +188,7 @@ try {
         { version, commit },
         join(build!, "apps", "cli", "dist", "package"),
       );
-    else execFileSync("pnpm", ["-w", "novogent:pack"], inherit);
+    else execFileSync("pnpm", ["-w", "helpovi:pack"], inherit);
     execFileSync("pnpm", ["--filter", "desktop", "run", "build"], inherit);
     execFileSync("pnpm", ["--filter", "desktop", "run", "icon"], inherit);
     const builder = ["--filter", "desktop", "exec", "tsx", "scripts/builder.ts"];
@@ -221,7 +221,7 @@ try {
   if (decision.kind === "create" || decision.kind === "finish") {
     // A draft takes every file first, so no app ever reads a release without its update file, and
     // no server one without its signed package. The checked copies replace a draft's own.
-    const notes = `Novogent ${version}, built from ${commit.slice(0, 12)}. What's new opens in the app after the update.`;
+    const notes = `Helpovi ${version}, built from ${commit.slice(0, 12)}. What's new opens in the app after the update.`;
     const all = [...paths, ...signedPaths];
     const take =
       decision.kind === "finish"
@@ -234,7 +234,7 @@ try {
             channel,
             "--draft",
             "--title",
-            `Novogent ${version}`,
+            `Helpovi ${version}`,
             "--notes",
             notes,
             ...all,

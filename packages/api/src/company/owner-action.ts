@@ -1,4 +1,4 @@
-import type { DecisionOption } from "@novogent/db/schema/company";
+import type { DecisionOption } from "@helpovi/db/schema/company";
 import { z } from "zod";
 
 import { accessFor, currentPerson } from "../access/access";
@@ -13,7 +13,7 @@ import { companyHomes, type CompanySource } from "./installations";
 import { standingRows } from "./standing-permissions";
 import { quoted } from "./turn";
 
-// One of Novogent's actions a Bot asks the owners to allow (ADR-024). The escalation holds the exact
+// One of Helpovi's actions a Bot asks the owners to allow (ADR-024). The escalation holds the exact
 // call, an owner reads that call, and the server runs it once when they allow it, so no turn gets an
 // owner's rights over words somebody else wrote. An owner may also allow the Bot that action from now
 // on: it then runs that one action as this owner until somebody reverses the decision.
@@ -37,7 +37,7 @@ export type OwnerAction = z.infer<typeof ownerActionSchema>;
 export const ALLOW = "allow";
 export const DECLINE = "decline";
 /**
- * Novogent's own answers: with a Bot's labels, an owner could allow by picking "No". `standing`
+ * Helpovi's own answers: with a Bot's labels, an owner could allow by picking "No". `standing`
  * adds the one that lets the Bot run the action itself afterwards.
  */
 export const ownerActionOptions = (standing: boolean): DecisionOption[] => [
@@ -150,11 +150,11 @@ async function allowableAction(name: string) {
   ]);
   const entry = actionsOf(appRouter).get(name);
   if (!entry)
-    throw new ToolRefusal(`No action named ${name}. Find it with find_novogent_action first.`);
+    throw new ToolRefusal(`No action named ${name}. Find it with find_helpovi_action first.`);
   if (!("action" in entry)) throw new ToolRefusal(`${name}: ${entry.refusal}`);
   if (NOT_IN_INPUT.has(name) || SCAN_ACTIONS.some((each) => each === name))
     throw new ToolRefusal(
-      `${name}: its input does not show what it would do, so nobody can allow it from there. Escalate without the action and say what you need: an owner does it in Novogent, or asks you for it in their own message.`,
+      `${name}: its input does not show what it would do, so nobody can allow it from there. Escalate without the action and say what you need: an owner does it in Helpovi, or asks you for it in their own message.`,
     );
   return entry;
 }
@@ -196,7 +196,7 @@ export async function checkOwnerAction(
   if (own) throw new ToolRefusal(`${name}: ${own.message}`);
   const secret = entry.action.secrets?.find((path) => filledAt(input, path));
   if (secret)
-    throw new ToolRefusal(`${name}: leave ${secret} out. A person types a secret in Novogent.`);
+    throw new ToolRefusal(`${name}: leave ${secret} out. A person types a secret in Helpovi.`);
   if (JSON.stringify(input).length > INPUT_MAX)
     throw new ToolRefusal(`${name}: the input is too long for an owner to read. Shorten it.`);
   const schema = entry.procedure["~orpc"].inputSchema;
@@ -208,7 +208,7 @@ export async function checkOwnerAction(
   const ownersOnly = await isOwnersOnly(entry.action);
   if (ownersOnly && !(await onOwnComputer(source, botId)))
     throw new ToolRefusal(
-      `${name}: you run on another computer, so an owner does this in Novogent themselves. Escalate without the action and say what to do.`,
+      `${name}: you run on another computer, so an owner does this in Helpovi themselves. Escalate without the action and say what to do.`,
     );
   return { standing: ownersOnly };
 }

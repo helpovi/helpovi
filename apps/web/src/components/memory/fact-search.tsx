@@ -1,5 +1,5 @@
-import { IconButton } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
+import { IconButton } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
 import { Search, X } from "lucide-react";
 
 /** The search box shared by a memory's facts and a linked workspace's facts. */

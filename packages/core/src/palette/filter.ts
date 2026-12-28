@@ -1,4 +1,4 @@
-import type { RosterSearchInput } from "@novogent/api/schemas/roster";
+import type { RosterSearchInput } from "@helpovi/api/schemas/roster";
 
 import { addDays, dayKey, dayStart } from "../reader-clock.ts";
 import { spanDays } from "../routines/calendar.ts";

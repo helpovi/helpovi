@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { ChatInfo } from "@novogent/api/schemas/chat";
+import type { ChatInfo } from "@helpovi/api/schemas/chat";
 
 import { costlyReply } from "./reply-cost.ts";
 

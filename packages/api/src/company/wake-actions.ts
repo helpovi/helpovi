@@ -3,7 +3,7 @@ import { renameSync } from "node:fs";
 import { lstat, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, join } from "node:path";
 
-import type { HermesHub } from "@novogent/hermes";
+import type { HermesHub } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -77,7 +77,7 @@ export async function startPeerWake(
   }
   const home = hub.install.home;
   if (!home || !isAbsolute(home)) throw new BindingError("unreachable");
-  const path = join(home, "novogent", "keep-awake.json");
+  const path = join(home, "helpovi", "keep-awake.json");
   const desk = new KeepAwakeDesk(
     () => readMode(path),
     async () => hub,

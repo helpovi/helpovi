@@ -1,9 +1,9 @@
 /*
- * Novogent's controls and design tokens (src/novogent, copied from Novogent: leave those files as
- * they are), then the app's own styles. Novogent sets the page's light or dark theme and hands it
- * the fonts below, so the app looks like the rest of Novogent in both.
+ * Helpovi's controls and design tokens (src/helpovi, copied from Helpovi: leave those files as
+ * they are), then the app's own styles. Helpovi sets the page's light or dark theme and hands it
+ * the fonts below, so the app looks like the rest of Helpovi in both.
  */
-@import "./novogent/kit.css";
+@import "./helpovi/kit.css";
 
 @theme inline {
   --font-sans: "Inter", system-ui, sans-serif;

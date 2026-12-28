@@ -63,7 +63,7 @@ export const serviceHeld = (home: string): boolean => isHeld(serviceMark(home));
 
 /**
  * Marks a backup or a restore running in the installation, for the server's scheduled run, a press
- * in Settings and the `novogent` command alike; another one running throws `busy`. A mark whose
+ * in Settings and the `helpovi` command alike; another one running throws `busy`. A mark whose
  * process ended is taken over. Returns the release.
  */
 export function holdRunning(file: string): () => void {

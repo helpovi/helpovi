@@ -1,7 +1,7 @@
-import type { DecisionView } from "@novogent/api/schemas/company";
-import type { WorkingCard } from "@novogent/api/schemas/hub";
-import type { ReportSummary } from "@novogent/api/schemas/reports";
-import { useTranslation } from "@novogent/i18n";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import type { WorkingCard } from "@helpovi/api/schemas/hub";
+import type { ReportSummary } from "@helpovi/api/schemas/reports";
+import { useTranslation } from "@helpovi/i18n";
 import { useQuery } from "@tanstack/react-query";
 
 import {

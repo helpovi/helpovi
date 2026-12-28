@@ -1,10 +1,10 @@
 import type { CompanySource } from "../company/installations";
 import { createHash, randomUUID } from "node:crypto";
 
-import { readConversationsWith } from "@novogent/auth/conversations";
-import type { Database } from "@novogent/db";
-import { openOwner } from "@novogent/auth/people";
-import { session, user } from "@novogent/db/schema/auth";
+import { readConversationsWith } from "@helpovi/auth/conversations";
+import type { Database } from "@helpovi/db";
+import { openOwner } from "@helpovi/auth/people";
+import { session, user } from "@helpovi/db/schema/auth";
 import {
   notificationBot,
   notificationCallBot,
@@ -14,7 +14,7 @@ import {
   notificationRoutine,
   notificationSetting,
   pushKey,
-} from "@novogent/db/schema/notifications";
+} from "@helpovi/db/schema/notifications";
 
 import { and, asc, eq, gt, inArray } from "drizzle-orm";
 
@@ -217,55 +217,55 @@ const tagOf = (fact: NoteFact) => {
     case "replyFailed":
     case "ask":
       return fact.topic === undefined
-        ? `novogent-bot-${fact.botId}`
-        : `novogent-topic-${fact.botId}-${fact.topic}`;
+        ? `helpovi-bot-${fact.botId}`
+        : `helpovi-topic-${fact.botId}-${fact.topic}`;
     case "working":
       return fact.topic === undefined
-        ? `novogent-working-${fact.botId}`
-        : `novogent-working-${fact.botId}-${fact.topic}`;
+        ? `helpovi-working-${fact.botId}`
+        : `helpovi-working-${fact.botId}-${fact.topic}`;
     case "groupReply":
     case "groupAsk":
-      return `novogent-group-${fact.room.id}`;
+      return `helpovi-group-${fact.room.id}`;
     case "named":
-      return `novogent-named-${fact.room.id}`;
+      return `helpovi-named-${fact.room.id}`;
     case "test":
-      return "novogent-test";
+      return "helpovi-test";
     case "routine":
     case "routineFailed":
-      return `novogent-routine-${fact.botId}-${fact.routineId}`;
+      return `helpovi-routine-${fact.botId}-${fact.routineId}`;
     case "decision":
     case "takeover":
     case "review":
     case "rule":
-      return `novogent-decision-${fact.decisionId}`;
+      return `helpovi-decision-${fact.decisionId}`;
     case "rulesWaiting":
-      return "novogent-rules-waiting";
+      return "helpovi-rules-waiting";
     case "ruleSettled":
-      return `novogent-rule-${fact.title}`;
+      return `helpovi-rule-${fact.title}`;
     case "botLeft":
-      return `novogent-bot-left-${fact.name}`;
+      return `helpovi-bot-left-${fact.name}`;
     case "repair":
-      return `novogent-repair-${fact.repairId}`;
+      return `helpovi-repair-${fact.repairId}`;
     case "plea":
-      return `novogent-plea-${fact.botId || "company"}`;
+      return `helpovi-plea-${fact.botId || "company"}`;
     case "reminder":
-      return `novogent-reminder-${fact.id}`;
+      return `helpovi-reminder-${fact.id}`;
     case "unsent":
-      return `novogent-unsent-${fact.id}`;
+      return `helpovi-unsent-${fact.id}`;
     case "colleagues":
-      return `novogent-colleagues-${fact.id}`;
+      return `helpovi-colleagues-${fact.id}`;
     case "budget":
       if (fact.limit)
-        return `novogent-limit-${fact.limit.of}-${fact.team || fact.botId || "company"}`;
-      return `novogent-budget-${fact.plan ? "plan" : fact.team ? `team-${fact.team}` : fact.botId || "company"}`;
+        return `helpovi-limit-${fact.limit.of}-${fact.team || fact.botId || "company"}`;
+      return `helpovi-budget-${fact.plan ? "plan" : fact.team ? `team-${fact.team}` : fact.botId || "company"}`;
     case "card":
-      return `novogent-card-${fact.cardId}`;
+      return `helpovi-card-${fact.cardId}`;
     case "cardQuiet":
-      return `novogent-card-quiet-${fact.cardId}`;
+      return `helpovi-card-quiet-${fact.cardId}`;
     case "call":
-      return `novogent-call-${fact.botId}`;
+      return `helpovi-call-${fact.botId}`;
     case "serverOff":
-      return "novogent-server-off";
+      return "helpovi-server-off";
   }
 };
 

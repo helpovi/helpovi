@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Prisijungimas prie programėlės",
     signInFirst: "Pirma prisijunkite čia. Tada patvirtinkite kodą, kurį rodo programėlė.",
-    body: "„Novogent“ programėlė prašo prisijungti kaip {{name}}. Patvirtinkite tik tada, jei jūsų programėlė dabar rodo tą patį kodą.",
+    body: "„Helpovi“ programėlė prašo prisijungti kaip {{name}}. Patvirtinkite tik tada, jei jūsų programėlė dabar rodo tą patį kodą.",
     approve: "Patvirtinti",
     deny: "Atmesti",
     working: "Išsaugoma…",

@@ -1,15 +1,15 @@
-import type { MemoryEntry, MemoryOverview } from "@novogent/api/schemas/memory";
+import type { MemoryEntry, MemoryOverview } from "@helpovi/api/schemas/memory";
 import {
   flushForgets,
   useApi,
   useBotMemory,
   useMemoryEntries,
   useMemoryFiles,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { EmptyState, ListSkeleton } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { EmptyState, ListSkeleton } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useEffect } from "react";
 import { AppState, View } from "react-native";
 

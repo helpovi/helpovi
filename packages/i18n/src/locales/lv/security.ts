@@ -43,7 +43,7 @@ export const security: Translated = {
   authenticator: {
     title: "Autentifikatora lietotne",
     footer:
-      "Pēc paroles Novogent prasa kodu, ko rāda lietotne jūsu tālrunī. Piekļuves atslēgai kodu nevajag.",
+      "Pēc paroles Helpovi prasa kodu, ko rāda lietotne jūsu tālrunī. Piekļuves atslēgai kodu nevajag.",
     on: "Ieslēgta",
     off: "Izslēgta",
     needsPassword: "Vispirms iestatiet paroli. Piekļuves atslēgai kodu nevajag.",
@@ -62,11 +62,11 @@ export const security: Translated = {
     download: "Lejupielādēt",
     share: "Saglabāt vai kopīgot",
     saved: "Kodus saglabāju",
-    fileName: "novogent-rezerves-kodi",
-    appTitle: "Pievienojiet Novogent savai lietotnei",
+    fileName: "helpovi-rezerves-kodi",
+    appTitle: "Pievienojiet Helpovi savai lietotnei",
     appBody: "Noskenējiet to ar autentifikatora lietotni un ievadiet sešus ciparus, ko tā rāda.",
     appHere:
-      "Pievienojiet Novogent autentifikatora lietotnei šajā tālrunī un ievadiet sešus ciparus, ko tā rāda.",
+      "Pievienojiet Helpovi autentifikatora lietotnei šajā tālrunī un ievadiet sešus ciparus, ko tā rāda.",
     openApp: "Atvērt lietotnē",
     noApp: "Šajā tālrunī nav lietotnes, kas pieņem atslēgu. Nokopējiet to un pievienojiet ar roku.",
     key: "Vai ierakstiet šo atslēgu",
@@ -83,16 +83,16 @@ export const security: Translated = {
     scan: "Noskenējiet šo kodu ar tālruni. Tas der vienu reizi piecas minūtes un pieraksta tālruni ar jūsu kontu, tāpēc nerādiet to nevienam citam.",
     done: "Tālrunis pierakstīts.",
     unreachable:
-      "Tālrunis vēl nevar sasniegt šo Novogent, jo tas atbild tikai savā datorā. Īpašnieks to var mainīt sadaļā Iestatījumi > Attālā piekļuve.",
+      "Tālrunis vēl nevar sasniegt šo Helpovi, jo tas atbild tikai savā datorā. Īpašnieks to var mainīt sadaļā Iestatījumi > Attālā piekļuve.",
     failed: "Neizdevās izveidot kodu. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
   },
   devices: {
-    phoneApp: "Novogent tālruņa lietotne",
+    phoneApp: "Helpovi tālruņa lietotne",
     title: "Ierīces",
     footer: "Izrakstītā ierīcē jūsu kontu nevar izmantot, līdz tajā pierakstāties no jauna.",
     thisDevice: "Šī ierīce",
     lastActive: "Pēdējoreiz aktīva: {{time}}",
-    desktop: "Novogent datora lietotne",
+    desktop: "Helpovi datora lietotne",
     unknown: "Nezināma ierīce",
     signOut: "Izrakstīt",
     signOutOthers: "Izrakstīt visas pārējās ierīces",

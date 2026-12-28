@@ -6,9 +6,9 @@ export const actions: Translated = {
   openNote_other: "ያለፉት {{count}} ቀናት",
   title: "የ{{name}} ሥራዎች",
   intro_one:
-    "{{name}} የተጠቀመባቸው መገልገያዎች እና ጊዜያቸው፣ የቅርቡ መጀመሪያ። Novogent አጭር ማጠቃለያ ብቻ ለ{{count}} ቀን ያስቀምጣል።",
+    "{{name}} የተጠቀመባቸው መገልገያዎች እና ጊዜያቸው፣ የቅርቡ መጀመሪያ። Helpovi አጭር ማጠቃለያ ብቻ ለ{{count}} ቀን ያስቀምጣል።",
   intro_other:
-    "{{name}} የተጠቀመባቸው መገልገያዎች እና ጊዜያቸው፣ የቅርቡ መጀመሪያ። Novogent አጭር ማጠቃለያ ብቻ ለ{{count}} ቀናት ያስቀምጣል።",
+    "{{name}} የተጠቀመባቸው መገልገያዎች እና ጊዜያቸው፣ የቅርቡ መጀመሪያ። Helpovi አጭር ማጠቃለያ ብቻ ለ{{count}} ቀናት ያስቀምጣል።",
   empty_one: "{{name}} ባለፈው {{count}} ቀን ምንም መገልገያ አልተጠቀመም።",
   empty_other: "{{name}} ባለፉት {{count}} ቀናት ምንም መገልገያ አልተጠቀመም።",
   loadFailed: "አሁን የ{{name}}ን ሥራዎች መጫን አልተቻለም።",

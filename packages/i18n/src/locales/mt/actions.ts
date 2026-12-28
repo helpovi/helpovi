@@ -9,15 +9,15 @@ export const actions: Translated = {
   openNote_other: "L-aħħar {{count}} ġurnata",
   title: "X’għamel il-Bot {{name}}",
   intro_one:
-    "L-għodod li uża l-Bot {{name}} u meta, l-iktar riċenti l-ewwel. Novogent iżomm biss taqsira, għal ġurnata.",
+    "L-għodod li uża l-Bot {{name}} u meta, l-iktar riċenti l-ewwel. Helpovi iżomm biss taqsira, għal ġurnata.",
   intro_two:
-    "L-għodod li uża l-Bot {{name}} u meta, l-iktar riċenti l-ewwel. Novogent iżomm biss taqsira, għal jumejn.",
+    "L-għodod li uża l-Bot {{name}} u meta, l-iktar riċenti l-ewwel. Helpovi iżomm biss taqsira, għal jumejn.",
   intro_few:
-    "L-għodod li uża l-Bot {{name}} u meta, l-iktar riċenti l-ewwel. Novogent iżomm biss taqsira, għal {{count}} ġranet.",
+    "L-għodod li uża l-Bot {{name}} u meta, l-iktar riċenti l-ewwel. Helpovi iżomm biss taqsira, għal {{count}} ġranet.",
   intro_many:
-    "L-għodod li uża l-Bot {{name}} u meta, l-iktar riċenti l-ewwel. Novogent iżomm biss taqsira, għal {{count}}-il ġurnata.",
+    "L-għodod li uża l-Bot {{name}} u meta, l-iktar riċenti l-ewwel. Helpovi iżomm biss taqsira, għal {{count}}-il ġurnata.",
   intro_other:
-    "L-għodod li uża l-Bot {{name}} u meta, l-iktar riċenti l-ewwel. Novogent iżomm biss taqsira, għal {{count}} ġurnata.",
+    "L-għodod li uża l-Bot {{name}} u meta, l-iktar riċenti l-ewwel. Helpovi iżomm biss taqsira, għal {{count}} ġurnata.",
   empty_one: "Il-Bot {{name}} ma uża l-ebda għodda fl-aħħar ġurnata.",
   empty_two: "Il-Bot {{name}} ma uża l-ebda għodda fl-aħħar jumejn.",
   empty_few: "Il-Bot {{name}} ma uża l-ebda għodda fl-aħħar {{count}} ġranet.",

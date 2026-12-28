@@ -1,4 +1,4 @@
-import { languages } from "@novogent/i18n/languages";
+import { languages } from "@helpovi/i18n/languages";
 import { z } from "zod";
 
 import {
@@ -35,7 +35,7 @@ import { VIEW_TITLE_MAX, VIEW_USE_MAX, viewNameSchema, viewSchemaSchema } from "
 // are read in a language. A company's draft has the same shape with the texts written out, so one
 // reader, one check and one engine serve both.
 
-/** The format this version of Novogent reads; a template of a newer one stays hidden. */
+/** The format this version of Helpovi reads; a template of a newer one stays hidden. */
 export const TEMPLATE_FORMAT = 1;
 
 /** A part's name inside a template: lower case words joined by dashes. */
@@ -49,7 +49,7 @@ export const roleRefSchema = z
   .string()
   .regex(/^[a-z][a-z0-9-]{0,31}@\d+\.\d+\.\d+$/, "A role and its version, sales@1.0.0");
 
-/** A language Novogent ships; a template carries its own text in the source ones at least. */
+/** A language Helpovi ships; a template carries its own text in the source ones at least. */
 export const templateLanguageSchema = z.enum(languages);
 export type TemplateLanguage = z.infer<typeof templateLanguageSchema>;
 
@@ -60,7 +60,7 @@ const head = {
   publisher: templateSlugSchema,
   id: templateSlugSchema,
   version: templateVersionSchema,
-  /** The oldest Novogent that can install it. */
+  /** The oldest Helpovi that can install it. */
   needs: templateVersionSchema,
   title: line(60),
   promise: line(160),

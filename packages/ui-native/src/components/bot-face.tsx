@@ -6,8 +6,8 @@ import {
   type StillEyes,
   stillFace,
   wornLook,
-} from "@novogent/avatar";
-import { type BotFaceState, botHue } from "@novogent/tokens";
+} from "@helpovi/avatar";
+import { type BotFaceState, botHue } from "@helpovi/tokens";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Image, View } from "react-native";
 import { useReducedMotion } from "react-native-reanimated";

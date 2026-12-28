@@ -1,7 +1,7 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { Group, GroupsEvent } from "@novogent/api/schemas/groups";
-import { groupView } from "@novogent/api/schemas/group-id";
-import { MARKED_UNREAD } from "@novogent/api/schemas/seen";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { Group, GroupsEvent } from "@helpovi/api/schemas/groups";
+import { groupView } from "@helpovi/api/schemas/group-id";
+import { MARKED_UNREAD } from "@helpovi/api/schemas/seen";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { followLive } from "../live-feed.ts";

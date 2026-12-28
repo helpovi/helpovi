@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Chuyển không gian làm việc",
-  intro: "Đưa cài đặt và Bot sang Novogent khác, hoặc đưa vào từ một Novogent khác.",
+  intro: "Đưa cài đặt và Bot sang Helpovi khác, hoặc đưa vào từ một Helpovi khác.",
   settings: {
     title: "Cài đặt không gian làm việc",
     explain:
-      "Chính sách vận hành, mục tiêu và dự án, tuyến báo cáo và phần phụ trách của từng Bot, cùng ngân sách, tất cả trong một tệp. Khi nhập vào một Novogent khác, chúng được ghi là thay đổi của chủ sở hữu ở đó, mỗi thay đổi nằm trong nhật ký và hoàn tác được. Thành viên, chức danh và lịch sử vẫn ở lại đây.",
+      "Chính sách vận hành, mục tiêu và dự án, tuyến báo cáo và phần phụ trách của từng Bot, cùng ngân sách, tất cả trong một tệp. Khi nhập vào một Helpovi khác, chúng được ghi là thay đổi của chủ sở hữu ở đó, mỗi thay đổi nằm trong nhật ký và hoàn tác được. Thành viên, chức danh và lịch sử vẫn ở lại đây.",
     export: "Xuất cài đặt",
     exporting: "Đang xuất…",
     exportFailed: "Không xuất được cài đặt. Hãy thử lại.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Đang nhập…",
     ownerOnly:
       "Chỉ chủ sở hữu mới đưa cài đặt và Bot ra khỏi không gian làm việc này hoặc đưa vào.",
-    notSettings: "Đây không phải là tệp cài đặt của Novogent.",
+    notSettings: "Đây không phải là tệp cài đặt của Helpovi.",
     tooLong: "Chính sách vận hành trong tệp đó quá dài so với hướng dẫn của Bot.",
     unreachable:
       "Hiện không đọc được thông tin các Bot nên chưa nhập gì. Hãy thử lại sau giây lát.",

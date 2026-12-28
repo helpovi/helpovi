@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "меморија honcho потсетување заборави",
       server: "hermes состојба простор диск ажурирање",
       deleted: "избришани корпа поништи врати",
-      about: "novogent верзија лиценца новости",
+      about: "helpovi верзија лиценца новости",
     },
     home: "почетна старт список разговори чет",
     settings: "поставки опции изглед",

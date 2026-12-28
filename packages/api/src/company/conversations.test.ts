@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { grantSoleOwner } from "@novogent/auth/bot-access";
-import { user } from "@novogent/db/schema/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesApiError, HermesHub, NoSuchTopic, type Topic } from "@novogent/hermes";
+import { grantSoleOwner } from "@helpovi/auth/bot-access";
+import { user } from "@helpovi/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesApiError, HermesHub, NoSuchTopic, type Topic } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { eq } from "drizzle-orm";
 

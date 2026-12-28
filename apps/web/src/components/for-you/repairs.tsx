@@ -1,9 +1,9 @@
-import { serviceIdSchema } from "@novogent/api/schemas/service-id";
-import type { Repair } from "@novogent/api/schemas/repairs";
-import { repairStanding } from "@novogent/core";
-import { useRepairTitle, useRunAgain, useWaitingRepair } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
+import { serviceIdSchema } from "@helpovi/api/schemas/service-id";
+import type { Repair } from "@helpovi/api/schemas/repairs";
+import { repairStanding } from "@helpovi/core";
+import { useRepairTitle, useRunAgain, useWaitingRepair } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { CircleAlert, CircleCheck } from "lucide-react";
 

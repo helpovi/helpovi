@@ -1,4 +1,4 @@
-import { cn } from "@novogent/ui/lib/utils";
+import { cn } from "@helpovi/ui/lib/utils";
 
 /**
  * A placeholder bar or shape in `fill-2`, faded in after 120 ms so a fast answer never flashes it.

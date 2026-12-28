@@ -1,6 +1,6 @@
-import { headPaint, type ShapeSettingId } from "@novogent/avatar";
-import { useTranslation } from "@novogent/i18n";
-import { Segmented } from "@novogent/ui/components/segmented";
+import { headPaint, type ShapeSettingId } from "@helpovi/avatar";
+import { useTranslation } from "@helpovi/i18n";
+import { Segmented } from "@helpovi/ui/components/segmented";
 
 import { ColourEntry } from "@/components/colour-entry";
 import { useAvatarEngine } from "@/lib/avatar-engine";

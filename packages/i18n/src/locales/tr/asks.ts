@@ -59,7 +59,7 @@ export const asks: Catalog["asks"] = {
         saveServer: "Her Bot için bir model sunucusu kaydeder",
       },
       backups: {
-        restore: "Bu Novogent’teki her şeyi bir yedekle değiştirir ve yeniden başlatır",
+        restore: "Bu Helpovi’deki her şeyi bir yedekle değiştirir ve yeniden başlatır",
         setS3: "Yedeklerin yükleneceği depolamayı ayarlar",
       },
       computer: { answerSetup: "Sunucunun parolasını bilgisayar kurulumuna verir" },
@@ -79,7 +79,7 @@ export const asks: Catalog["asks"] = {
         replaceKey: "Bir Bot’taki bir anahtarı değiştirir",
         unlock: "Bir parola yöneticisinin kilidini açar",
       },
-      remoteAccess: { change: "Novogent’e dışarıdan erişim yolunu değiştirir" },
+      remoteAccess: { change: "Helpovi’ye dışarıdan erişim yolunu değiştirir" },
       routines: { saveHook: "Bir rutinin webhook’unu ve gizli anahtarını ayarlar" },
       voice: { choose: "Her Bot’un ses hizmetini ayarlar" },
     },

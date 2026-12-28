@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import type { CallFate } from "../company/hook-actions";
 import { CALLS_KEPT, countedCall, forgetCalls, listCalls, recordCall } from "./calls";

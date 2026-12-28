@@ -1,4 +1,4 @@
-import type { Topic } from "@novogent/api/schemas/topics";
+import type { Topic } from "@helpovi/api/schemas/topics";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 

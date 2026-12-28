@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 
-import type { Auth, AuthConfig } from "@novogent/auth";
+import type { Auth, AuthConfig } from "@helpovi/auth";
 import z from "zod";
 
 export const env: AuthConfig = {

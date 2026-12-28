@@ -1,9 +1,9 @@
-import { routineKey } from "@novogent/core";
-import { useBotRoutines, useRoutineWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Page } from "@novogent/ui-native/components/page";
-import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
+import { routineKey } from "@helpovi/core";
+import { useBotRoutines, useRoutineWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Page } from "@helpovi/ui-native/components/page";
+import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
 
 import { back, backTo, type Path } from "@/lib/go";
 

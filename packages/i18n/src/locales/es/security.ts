@@ -43,7 +43,7 @@ export const security: Translated = {
   authenticator: {
     title: "App de autenticación",
     footer:
-      "Después de tu contraseña, Novogent pide el código que muestra una app en tu teléfono. Con una llave de acceso no hace falta código.",
+      "Después de tu contraseña, Helpovi pide el código que muestra una app en tu teléfono. Con una llave de acceso no hace falta código.",
     on: "Activada",
     off: "Desactivada",
     needsPassword: "Primero crea una contraseña. Con una llave de acceso no hace falta código.",
@@ -62,11 +62,11 @@ export const security: Translated = {
     download: "Descargar",
     share: "Guardar o compartir",
     saved: "Ya los guardé",
-    fileName: "novogent-codigos-respaldo",
-    appTitle: "Agrega Novogent a tu app",
+    fileName: "helpovi-codigos-respaldo",
+    appTitle: "Agrega Helpovi a tu app",
     appBody: "Escanea esto con tu app de autenticación y escribe los seis dígitos que muestre.",
     appHere:
-      "Agrega Novogent a la app de autenticación de este teléfono y escribe los seis dígitos que muestre.",
+      "Agrega Helpovi a la app de autenticación de este teléfono y escribe los seis dígitos que muestre.",
     openApp: "Abrir en la app",
     noApp: "Ninguna app de este teléfono recibe la clave. Cópiala y agrégala a mano.",
     key: "O escribe esta clave",
@@ -84,17 +84,17 @@ export const security: Translated = {
     scan: "Escanea este código con tu teléfono. Funciona una vez, durante cinco minutos, e inicia sesión en el teléfono como tú, así que no se lo muestres a nadie más.",
     done: "Tu teléfono ya inició sesión.",
     unreachable:
-      "Un teléfono aún no puede llegar a este Novogent porque solo responde en su propia computadora. El propietario puede cambiarlo en Ajustes > Acceso remoto.",
+      "Un teléfono aún no puede llegar a este Helpovi porque solo responde en su propia computadora. El propietario puede cambiarlo en Ajustes > Acceso remoto.",
     failed: "No se pudo crear el código. Revisa la conexión e inténtalo de nuevo.",
   },
   devices: {
-    phoneApp: "App de Novogent para teléfono",
+    phoneApp: "App de Helpovi para teléfono",
     title: "Dispositivos",
     footer:
       "Al cerrar la sesión de un dispositivo, deja de tener acceso. Puede volver a iniciarla.",
     thisDevice: "Este dispositivo",
     lastActive: "Última actividad: {{time}}",
-    desktop: "App de escritorio de Novogent",
+    desktop: "App de escritorio de Helpovi",
     unknown: "Dispositivo desconocido",
     signOut: "Cerrar sesión",
     signOutOthers: "Cerrar sesión en todos los demás dispositivos",

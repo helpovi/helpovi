@@ -40,7 +40,7 @@ export const security = {
   authenticator: {
     title: "Authenticator app",
     footer:
-      "After your password, Novogent asks for the code an app on your phone shows. A passkey needs no code.",
+      "After your password, Helpovi asks for the code an app on your phone shows. A passkey needs no code.",
     on: "On",
     off: "Off",
     needsPassword: "Set a password first. A passkey needs no code.",
@@ -59,11 +59,11 @@ export const security = {
     download: "Download",
     share: "Save or share",
     saved: "I saved them",
-    fileName: "novogent-backup-codes",
-    appTitle: "Add Novogent to your app",
+    fileName: "helpovi-backup-codes",
+    appTitle: "Add Helpovi to your app",
     appBody: "Scan this with your authenticator app, then enter the six digits it shows.",
     appHere:
-      "Add Novogent to the authenticator app on this phone, then enter the six digits it shows.",
+      "Add Helpovi to the authenticator app on this phone, then enter the six digits it shows.",
     openApp: "Open in the app",
     noApp: "No app on this phone takes the key. Copy it and add it by hand.",
     key: "Or type this key",
@@ -80,16 +80,16 @@ export const security = {
     scan: "Scan this code with your phone. It works once, for five minutes, and signs the phone in as you, so show it to nobody else.",
     done: "Your phone is signed in.",
     unreachable:
-      "A phone can’t reach this Novogent yet, because it answers only on its own computer. The owner can change that in Settings, Remote access.",
+      "A phone can’t reach this Helpovi yet, because it answers only on its own computer. The owner can change that in Settings, Remote access.",
     failed: "The code couldn’t be made. Check the connection and try again.",
   },
   devices: {
-    phoneApp: "Novogent phone app",
+    phoneApp: "Helpovi phone app",
     title: "Devices",
     footer: "Signing a device out ends its sign-in there. It can sign in again.",
     thisDevice: "This device",
     lastActive: "Active {{time}}",
-    desktop: "Novogent desktop app",
+    desktop: "Helpovi desktop app",
     unknown: "Unknown device",
     signOut: "Sign out",
     signOutOthers: "Sign out of all other devices",

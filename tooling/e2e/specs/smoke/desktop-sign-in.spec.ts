@@ -30,8 +30,8 @@ const readable = (code: string) => `${code.slice(0, 4)}-${code.slice(4)}`;
 async function asDesktop(page: Page): Promise<void> {
   await page.addInitScript(() => {
     const opened: string[] = [];
-    Object.defineProperty(window, "novogentOpenedPaths", { value: opened });
-    Object.defineProperty(window, "novogentDesktop", {
+    Object.defineProperty(window, "helpoviOpenedPaths", { value: opened });
+    Object.defineProperty(window, "helpoviDesktop", {
       value: Object.freeze({
         platform: "linux",
         version: "0.0.0",
@@ -65,7 +65,7 @@ async function asDesktop(page: Page): Promise<void> {
 
 /** The last path the window asked the desktop app to open in the browser. */
 async function openedPath(page: Page): Promise<string> {
-  const paths: unknown = await page.evaluate(() => Reflect.get(window, "novogentOpenedPaths"));
+  const paths: unknown = await page.evaluate(() => Reflect.get(window, "helpoviOpenedPaths"));
   const last = Array.isArray(paths) ? paths.at(-1) : undefined;
   if (typeof last !== "string") throw new Error("The window opened nothing in the browser.");
   return last;
@@ -133,7 +133,7 @@ test("the desktop window signs in through the person's browser, where they appro
       new MutationObserver((_, observer) => {
         const approve = document.querySelector<HTMLButtonElement>('button[name="approve"]');
         if (!approve) return;
-        Reflect.set(window, "novogentApproveAtFirst", approve.disabled);
+        Reflect.set(window, "helpoviApproveAtFirst", approve.disabled);
         observer.disconnect();
       }).observe(document, { childList: true, subtree: true });
     });
@@ -143,7 +143,7 @@ test("the desktop window signs in through the person's browser, where they appro
       { timeout: 30_000 },
     );
     expect(
-      await browserPage.evaluate(() => Reflect.get(window, "novogentApproveAtFirst")),
+      await browserPage.evaluate(() => Reflect.get(window, "helpoviApproveAtFirst")),
       "a click carried over from another page approves nothing",
     ).toBe(true);
     const approve = browserPage.locator('button[name="approve"]');

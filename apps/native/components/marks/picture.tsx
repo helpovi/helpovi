@@ -1,6 +1,6 @@
-import { drawnPlace, type MarkPlace } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Text } from "@novogent/ui-native/components/text";
+import { drawnPlace, type MarkPlace } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Text } from "@helpovi/ui-native/components/text";
 import { type ReactNode, useState } from "react";
 import { View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";

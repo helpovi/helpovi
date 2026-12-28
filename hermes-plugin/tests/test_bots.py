@@ -1,4 +1,4 @@
-"""set_up_bot: what it has the Novogent server change, and what it leaves alone when that is refused."""
+"""set_up_bot: what it has the Helpovi server change, and what it leaves alone when that is refused."""
 
 import json
 import tempfile
@@ -17,14 +17,14 @@ STYLE = {"tone": "direct", "length": "short", "rules": "No tables."}
 class SetUpBotTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        (self.root / "novogent").mkdir()
+        (self.root / "helpovi").mkdir()
         self.bindings({"bot-1a2b3c": OWN})
         self.calls = []
         self.refusal = {}
         self.look = "saved"
 
     def bindings(self, ids):
-        (self.root / "novogent" / "workspace.json").write_text(json.dumps({"botIds": ids, "root": None}))
+        (self.root / "helpovi" / "workspace.json").write_text(json.dumps({"botIds": ids, "root": None}))
 
     def call(self, _root, name, profile, args, **_kwargs):
         action = args.get("action", name)

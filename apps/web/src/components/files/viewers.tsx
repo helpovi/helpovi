@@ -1,5 +1,5 @@
-import type { SlidesView } from "@novogent/api/schemas/documents";
-import type { PageFile } from "@novogent/api/schemas/files";
+import type { SlidesView } from "@helpovi/api/schemas/documents";
+import type { PageFile } from "@helpovi/api/schemas/files";
 import {
   codeLanguage,
   type FileVersion,
@@ -13,11 +13,11 @@ import {
   VIEW_LIMIT,
   viewerOf,
   usePageOrCode,
-} from "@novogent/core";
-import { useOpenVersion, useBroken } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import { useOpenVersion, useBroken } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { cn } from "@helpovi/ui/lib/utils";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Expand, Maximize, Scan } from "lucide-react";
 import {
@@ -252,7 +252,7 @@ function ImageView({ src, name, marks, onError }: PictureProps) {
 
 /**
  * A drawing (.svg) as a picture: in an image nothing of it runs and nothing loads. A data address,
- * because an object URL opened in a tab of its own would run the drawing's script as Novogent.
+ * because an object URL opened in a tab of its own would run the drawing's script as Helpovi.
  */
 function SvgView({ text, ...props }: Omit<PictureProps, "src"> & { text: string }) {
   const src = useMemo(() => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(text)}`, [text]);

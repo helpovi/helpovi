@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "یاد ہونچو بھولنا honcho memory",
       server: "ہرمیس صحت اسٹوریج ڈسک اپ ڈیٹ hermes server",
       deleted: "ردی خانہ واپس لائیں بحال trash bin undo",
-      about: "نوووجنٹ ورژن لائسنس نیا کیا ہے novogent about",
+      about: "نوووجنٹ ورژن لائسنس نیا کیا ہے helpovi about",
     },
     home: "ہوم شروع فہرست چیٹس بات چیت home",
     settings: "ترجیحات اختیارات ظاہری انداز زبان اکاؤنٹ settings preferences",

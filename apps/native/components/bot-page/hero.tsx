@@ -1,10 +1,10 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { prettyModel } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import type { BotFaceState } from "@novogent/tokens";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { prettyModel } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import type { BotFaceState } from "@helpovi/tokens";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronDown } from "lucide-react-native";
 import { View } from "react-native";
 

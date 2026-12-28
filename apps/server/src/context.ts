@@ -1,9 +1,9 @@
-import { frameKeyOf } from "@novogent/api/apps/frame";
-import type { Context as ApiContext, ServerContext, WorkspaceManager } from "@novogent/api/context";
-import { trustedOriginsFor } from "@novogent/auth";
+import { frameKeyOf } from "@helpovi/api/apps/frame";
+import type { Context as ApiContext, ServerContext, WorkspaceManager } from "@helpovi/api/context";
+import { trustedOriginsFor } from "@helpovi/auth";
 import type { Context as HonoContext } from "hono";
 
-import { firstCompanyData } from "@novogent/installer/company-data";
+import { firstCompanyData } from "@helpovi/installer/company-data";
 import type { Services } from "./services";
 
 export function workspaceContext({
@@ -14,10 +14,10 @@ export function workspaceContext({
   signIn,
   recentLog,
 }: Services) {
-  // Web origins only: the app schemes (novogent://, exp://) never host a sign-in return page.
+  // Web origins only: the app schemes (helpovi://, exp://) never host a sign-in return page.
   const webOrigins = trustedOriginsFor(ENV).filter((origin) => /^https?:\/\//.test(origin));
 
-  const dataFolder = ENV.NOVOGENT_HOME ? firstCompanyData(ENV.NOVOGENT_HOME) : null;
+  const dataFolder = ENV.HELPOVI_HOME ? firstCompanyData(ENV.HELPOVI_HOME) : null;
 
   /** What every procedure gets besides its caller: a person's request and a Bot's call alike. */
   const serverContext: ServerContext = {
@@ -26,12 +26,12 @@ export function workspaceContext({
     hermes,
     installations,
     trustedOrigins: webOrigins,
-    ownerCodeRequired: Boolean(ENV.NOVOGENT_OWNER_CODE),
-    hookPort: ENV.NOVOGENT_HOOK_PORT,
+    ownerCodeRequired: Boolean(ENV.HELPOVI_OWNER_CODE),
+    hookPort: ENV.HELPOVI_HOOK_PORT,
     serverPort: ENV.PORT,
-    ...(ENV.NOVOGENT_HOME ? { installation: ENV.NOVOGENT_HOME } : {}),
+    ...(ENV.HELPOVI_HOME ? { installation: ENV.HELPOVI_HOME } : {}),
     ...(dataFolder ? { dataFolder } : {}),
-    ...(ENV.NOVOGENT_TEMPLATES_DIR ? { templatesDir: ENV.NOVOGENT_TEMPLATES_DIR } : {}),
+    ...(ENV.HELPOVI_TEMPLATES_DIR ? { templatesDir: ENV.HELPOVI_TEMPLATES_DIR } : {}),
     frameKey: frameKeyOf(ENV.BETTER_AUTH_SECRET),
   };
 

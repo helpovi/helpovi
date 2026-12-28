@@ -5,7 +5,7 @@ import {
   AVATAR_SHAPES,
   AVATAR_SKIN_SERIES,
   AVATAR_VOICE_LOOKS,
-} from "@novogent/avatar";
+} from "@helpovi/avatar";
 
 import { useDevelopmentBots, expect, test } from "../../src/test.ts";
 

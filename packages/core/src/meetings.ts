@@ -1,4 +1,4 @@
-import type { Meeting, MeetingTask } from "@novogent/api/schemas/meetings";
+import type { Meeting, MeetingTask } from "@helpovi/api/schemas/meetings";
 
 /** Where a call stands for its person: on the way, in it, or what became of the notes. */
 export type MeetingStage =

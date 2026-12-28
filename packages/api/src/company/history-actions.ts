@@ -1,4 +1,4 @@
-import { ChatNotExported, helpers, NoSuchTopic, type HermesHub } from "@novogent/hermes";
+import { ChatNotExported, helpers, NoSuchTopic, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { toHistoryItems, withDeliverables } from "../live/mapping";

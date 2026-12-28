@@ -105,10 +105,10 @@ test("a write sends only the setting, nested along its YAML path, and returns bo
     after: 0.7,
     changed: true,
   });
-  await writeSetting(api, "ada", "monitoring.resource_attributes.service.name", "novogent");
+  await writeSetting(api, "ada", "monitoring.resource_attributes.service.name", "helpovi");
   assert.deepEqual(writes, [
     { config: { compression: { threshold: 0.7 } } },
-    { config: { monitoring: { resource_attributes: { "service.name": "novogent" } } } },
+    { config: { monitoring: { resource_attributes: { "service.name": "helpovi" } } } },
   ]);
   assert.deepEqual(await writeSetting(api, "ada", "compression.threshold", 0.7), {
     before: 0.7,

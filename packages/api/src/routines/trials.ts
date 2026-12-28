@@ -1,4 +1,4 @@
-import { refusalOf, shortArgs, type routineTrials } from "@novogent/hermes";
+import { refusalOf, shortArgs, type routineTrials } from "@helpovi/hermes";
 
 import { draftOf } from "../company/decisions";
 import { FAILED_MARK, isSilent, plainReason } from "../routers/routines";

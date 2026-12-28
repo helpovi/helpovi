@@ -1,7 +1,7 @@
-import { botAvatarSchema, BOT_NAME_MAX, botIdSchema } from "@novogent/api/schemas/bots";
-import { budgetScopeSchema } from "@novogent/api/schemas/budget";
-import { GROUP_ID_PATTERN } from "@novogent/api/schemas/group-id";
-import { topicIdSchema } from "@novogent/api/schemas/topics";
+import { botAvatarSchema, BOT_NAME_MAX, botIdSchema } from "@helpovi/api/schemas/bots";
+import { budgetScopeSchema } from "@helpovi/api/schemas/budget";
+import { GROUP_ID_PATTERN } from "@helpovi/api/schemas/group-id";
+import { topicIdSchema } from "@helpovi/api/schemas/topics";
 import type { Notification } from "electron";
 import { z } from "zod";
 
@@ -40,7 +40,7 @@ const itemSchema = botSchema.extend({
 });
 
 /**
- * What waits for the person, as the company's Novogent reports it from its roster: Bots that wait
+ * What waits for the person, as the company's Helpovi reports it from its roster: Bots that wait
  * on an answer, Bots with a reply the person has not read, and the Bot quick chat opens: the
  * company's main Bot.
  */

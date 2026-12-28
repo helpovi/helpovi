@@ -1,8 +1,8 @@
-import { writtenOut } from "@novogent/api/schemas/written-out";
-import type { SkillDetail } from "@novogent/api/schemas/abilities";
-import { fileSize } from "@novogent/core";
-import { useSkillFile } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { writtenOut } from "@helpovi/api/schemas/written-out";
+import type { SkillDetail } from "@helpovi/api/schemas/abilities";
+import { fileSize } from "@helpovi/core";
+import { useSkillFile } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { useState } from "react";
 
 import { Sheet } from "@/components/bot-page/sheet";

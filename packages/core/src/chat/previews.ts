@@ -1,6 +1,6 @@
-import type { HistoryItem } from "@novogent/api/schemas/chat";
-import { fileRefKey, readFileRef, type PreviewRef } from "@novogent/api/schemas/file-ref";
-import type { HeldVersions } from "@novogent/api/schemas/file-versions";
+import type { HistoryItem } from "@helpovi/api/schemas/chat";
+import { fileRefKey, readFileRef, type PreviewRef } from "@helpovi/api/schemas/file-ref";
+import type { HeldVersions } from "@helpovi/api/schemas/file-versions";
 
 import type { TimelineEntry } from "./timeline.ts";
 

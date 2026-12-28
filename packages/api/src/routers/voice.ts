@@ -80,7 +80,7 @@ async function applyChoice(
 }
 
 export const voiceRouter = {
-  /** How a Bot hears and speaks now, and what each voice Novogent offers would need. */
+  /** How a Bot hears and speaks now, and what each voice Helpovi offers would need. */
   status: protectedProcedure
     .input(voiceBotInputSchema)
     .output(voiceStatusSchema)
@@ -181,7 +181,7 @@ export const voiceRouter = {
         context.session?.session.id ?? context.actor.id,
         input.lease,
       ];
-      const lease = "novogent-warm-" + digest(Buffer.from(JSON.stringify(scope))).slice(0, 16);
+      const lease = "helpovi-warm-" + digest(Buffer.from(JSON.stringify(scope))).slice(0, 16);
       const reply = await runSpeechAction(
         context,
         input.botId,

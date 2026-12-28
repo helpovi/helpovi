@@ -1,9 +1,9 @@
-import { PERSON_NAME_MAX, useProfileName, useProfilePicture } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Card, ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Switch } from "@novogent/ui-native/components/switch";
+import { PERSON_NAME_MAX, useProfileName, useProfilePicture } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Card, ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Switch } from "@helpovi/ui-native/components/switch";
 import { ListFilter, LogOut } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
@@ -23,7 +23,7 @@ import { useSession } from "@/lib/session";
 
 /**
  * The signed-in person's account: their picture and name as everyone in the company sees them, how
- * Novogent looks to them, and signing out.
+ * Helpovi looks to them, and signing out.
  */
 export default function ProfileScreen() {
   const { t } = useTranslation();

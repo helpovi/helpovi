@@ -1,4 +1,4 @@
-import { cn } from "@novogent/ui/lib/utils";
+import { cn } from "@helpovi/ui/lib/utils";
 import type { ReactNode } from "react";
 
 /** A status dot's colour: working, waiting, failing, or `quiet` grey for idle. */

@@ -5,9 +5,9 @@ import {
   type BotConnection,
   type HermesHub,
   type HermesInstall,
-} from "@novogent/hermes";
-import { profileFolder } from "@novogent/hermes/install";
-import { findOffice } from "@novogent/installer/documents";
+} from "@helpovi/hermes";
+import { profileFolder } from "@helpovi/hermes/install";
+import { findOffice } from "@helpovi/installer/documents";
 import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
@@ -25,7 +25,7 @@ import { missingPictures } from "./office-zip";
 // (ADR-004); what could not be looked at is said in words.
 
 /** Hermes's own cache folder of the profile, which `vision_analyze` reads. */
-const PICTURES = join("cache", "novogent-looks");
+const PICTURES = join("cache", "helpovi-looks");
 const PICTURES_KEPT_MS = 24 * 60 * 60_000;
 /** The pages one look shows; more cost more model use than a look is worth. */
 const PAGES_SHOWN = 40;
@@ -190,7 +190,7 @@ export async function lookAt(
   if (extension !== "pdf" && !program)
     return notLooked(
       "cannot-draw",
-      `${HAND_OVER} "Not looked at: this file cannot be drawn on this computer." Do not claim a check. An owner sets drawing up in Novogent by opening a file of slides.`,
+      `${HAND_OVER} "Not looked at: this file cannot be drawn on this computer." Do not claim a check. An owner sets drawing up in Helpovi by opening a file of slides.`,
     );
   const pdf = program ? await drawPdf(program, bytes, extension) : bytes;
   const failed = notLooked(

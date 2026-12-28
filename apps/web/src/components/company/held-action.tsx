@@ -1,14 +1,14 @@
-import type { DecisionView } from "@novogent/api/schemas/company";
-import { draftBasisOf } from "@novogent/api/schemas/draft-basis";
-import type { HeldAction } from "@novogent/api/schemas/held-action";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import { draftBasisOf } from "@helpovi/api/schemas/draft-basis";
+import type { HeldAction } from "@helpovi/api/schemas/held-action";
 import {
   drawnAction,
   goesTo,
   hidesArguments,
   sourceLine,
   useHeldActionWords,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import {
   AlignLeft,
   CalendarDays,

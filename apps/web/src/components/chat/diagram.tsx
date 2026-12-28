@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Check, Code, Copy, Workflow } from "lucide-react";
 import { memo, useEffect, useRef, useState } from "react";
 

@@ -1,6 +1,6 @@
-import { user } from "@novogent/db/schema/auth";
+import { user } from "@helpovi/db/schema/auth";
 import { botIdOf } from "./identity";
-import { createTestDatabase } from "@novogent/db/testing";
+import { createTestDatabase } from "@helpovi/db/testing";
 import { bindTestProfiles } from "./identity.fixtures";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 
-import type { HermesHub } from "@novogent/hermes";
+import type { HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { handlePluginCall, type ToolChannel } from "./channel";
@@ -27,7 +27,7 @@ let active: string | null = null;
 let base = "";
 let workspace = "";
 before(async () => {
-  base = await mkdtemp(join(tmpdir(), "novogent-replies-"));
+  base = await mkdtemp(join(tmpdir(), "helpovi-replies-"));
   workspace = join(base, "workspace");
   await mkdir(join(base, "hermes"), { recursive: true });
   await mkdir(workspace, { recursive: true });
@@ -204,7 +204,7 @@ test("a reply's pages are drawn by its person's open app before it is sent, and 
   t.after(proofs.subscribe("u2", () => assert.fail("Only the sender's app can draw the page.")));
   const nobody = await answered();
   assert.deepEqual(nobody.notes, []);
-  assert.match(nobody.pages, /^Not drawn: only an open Novogent app of .*: board\.html, view ad-/);
+  assert.match(nobody.pages, /^Not drawn: only an open Helpovi app of .*: board\.html, view ad-/);
 
   const stop = proofs.subscribe("u1", (id) => {
     assert.equal(proofs.take("u2", id), null, "another person's app is not handed the page");

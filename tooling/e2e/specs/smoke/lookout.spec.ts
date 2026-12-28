@@ -88,7 +88,7 @@ test("a longer turn leaves a side note that opens, explains and is quoted to the
       "The draft file was written over",
       { timeout: 60_000 },
     );
-    await expect(sent).not.toContainText("[Novogent note");
+    await expect(sent).not.toContainText("[Helpovi note");
   } finally {
     await rpc(stack, "settings/setAppearance", { lookout: false }, cookies);
   }

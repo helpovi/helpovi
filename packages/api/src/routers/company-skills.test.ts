@@ -4,9 +4,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 
-import type { Session } from "@novogent/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub, skillWriting } from "@novogent/hermes";
+import type { Session } from "@helpovi/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub, skillWriting } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -39,7 +39,7 @@ let writes: string[];
 
 beforeEach(async () => {
   store = createTestDatabase();
-  root = await realpath(await mkdtemp(join(tmpdir(), "novogent-company-skills-")));
+  root = await realpath(await mkdtemp(join(tmpdir(), "helpovi-company-skills-")));
   const cwd = join(root, "work");
   folder = join(cwd, "skills", NAME);
   createDir = "";
@@ -175,7 +175,7 @@ test("another machine's skill becomes the company's only through an owner, at th
   await installations.attachRemote(connect());
   const [here, there] = await roster();
   assert.ok(here && there);
-  const home = await realpath(await mkdtemp(join(tmpdir(), "novogent-other-machine-")));
+  const home = await realpath(await mkdtemp(join(tmpdir(), "helpovi-other-machine-")));
   t.after(() => rm(home, { recursive: true, force: true }));
   Object.assign(second.install, { home });
   const path = join(home, "skills", NAME, "SKILL.md");

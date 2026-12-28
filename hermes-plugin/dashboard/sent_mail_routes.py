@@ -1,4 +1,4 @@
-"""Learning how a person answers from mail they already sent, for the Novogent server.
+"""Learning how a person answers from mail they already sent, for the Helpovi server.
 
 Code reads the mailbox and not a Bot, so a reading ends at its limit of conversations and no mail
 stands in a chat. The mail goes once, without addresses, numbers and names, to the model service of
@@ -48,7 +48,7 @@ LINE_CHARS, QUESTION_CHARS, ANSWER_CHARS, RULE_CHARS = 200, 200, 1000, 400
 
 
 def _load(name: str, path: Path):
-    spec = importlib.util.spec_from_file_location(f"novogent_plugin_{name}", path)
+    spec = importlib.util.spec_from_file_location(f"helpovi_plugin_{name}", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -499,7 +499,7 @@ async def learn(asked: Learn) -> dict:
         if len(_jobs) >= JOBS:
             raise HTTPException(429, "Too many readings at once.")
         job = _jobs[asked.job] = Job(asked)
-    threading.Thread(target=_run, args=(job, asked), name="novogent-sent-mail", daemon=True).start()
+    threading.Thread(target=_run, args=(job, asked), name="helpovi-sent-mail", daemon=True).start()
     return {"job": asked.job}
 
 

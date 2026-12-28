@@ -1,4 +1,4 @@
-import type { PartState, PlanPart } from "@novogent/api/schemas/work-plans";
+import type { PartState, PlanPart } from "@helpovi/api/schemas/work-plans";
 
 type Placed = Pick<PlanPart, "number" | "after">;
 

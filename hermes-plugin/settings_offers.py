@@ -2,7 +2,7 @@
 
 The operating policy lets no Bot loosen what it leaves to a person, and a turn nobody started changes
 nothing. So the Bot suggests, and the person applies, changes or declines from their own device. The
-tool forwards the offer to the Novogent server and returns at once; the chat shows the card where the
+tool forwards the offer to the Helpovi server and returns at once; the chat shows the card where the
 call was made, and the Bot is told in the same chat what the person chose.
 """
 

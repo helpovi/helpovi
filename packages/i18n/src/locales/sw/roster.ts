@@ -152,7 +152,7 @@ export const roster: Translated = {
     unreachableTitle: "Imeshindwa kufikia Hermes",
     unreachableText: "Hakikisha inafanya kazi, kisha ujaribu tena.",
     offlineTitle: "Huna intaneti",
-    offlineText: "Novogent itarudi intaneti ikirudi.",
+    offlineText: "Helpovi itarudi intaneti ikirudi.",
     noneTitle: "Bado huna Bot unayeweza kumtumia",
     noneText: "Mwombe mmiliki akupe mmoja. Ataonekana hapa mara moja.",
     noneAction: "Angalia wamiliki ni nani",

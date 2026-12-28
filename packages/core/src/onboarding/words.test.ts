@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Bot } from "@novogent/api/schemas/bots";
-import { plainLook } from "@novogent/avatar";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { plainLook } from "@helpovi/avatar";
 
 import { ARRIVAL_FACES, arrivalLayout, arrivals, cappedCount, namesLine } from "./words.ts";
 

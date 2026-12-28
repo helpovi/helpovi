@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { appAskLimit, appAskUsage } from "@novogent/db/schema/apps";
-import type { memoryModel } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { appAskLimit, appAskUsage } from "@helpovi/db/schema/apps";
+import type { memoryModel } from "@helpovi/hermes";
 import { and, eq, gte, ne, or } from "drizzle-orm";
 
 import { addedUsage, localDay, meteredUsageRow, type MeteredUsageRow } from "../company/usage";

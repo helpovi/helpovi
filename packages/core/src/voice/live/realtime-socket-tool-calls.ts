@@ -1,4 +1,4 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
 import type { VoiceLiveDelegationOptions } from "./voice-live.ts";
 
 /** A function call as the Realtime server reports it (an output item, or the arguments-done event). */

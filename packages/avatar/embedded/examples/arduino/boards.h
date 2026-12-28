@@ -16,7 +16,7 @@
 // eyes library itself is the same for every board.
 
 #include <Arduino.h>
-#include <NovogentEyes.h>
+#include <HelpoviEyes.h>
 
 // Your own settings (README.md, "Your own wiring"), if present next to main.cpp.
 #if defined(__has_include)
@@ -722,7 +722,7 @@ bool displayBegin() {
   M5.Display.fillScreen(BACKGROUND);
   return true;
 }
-void displayPresent(const novogent::Eyes& eyes) {
+void displayPresent(const helpovi::Eyes& eyes) {
   M5.Display.drawBitmap(0, 0, eyes.data(), WIDTH, HEIGHT, INK, BACKGROUND);
 }
 
@@ -745,7 +745,7 @@ bool displayBegin() {
   Wire.setClock(400000);
   return true;
 }
-void displayPresent(const novogent::Eyes& eyes) {
+void displayPresent(const helpovi::Eyes& eyes) {
   display.clearDisplay();
   display.drawBitmap(0, 0, eyes.data(), WIDTH, HEIGHT, SH110X_WHITE);
   display.display();
@@ -778,7 +778,7 @@ bool displayBegin() {
   Wire.setClock(400000);
   return true;
 }
-void displayPresent(const novogent::Eyes& eyes) {
+void displayPresent(const helpovi::Eyes& eyes) {
   display.clearDisplay();
   display.drawBitmap(0, 0, eyes.data(), WIDTH, HEIGHT, SSD1306_WHITE);
   display.display();
@@ -800,7 +800,7 @@ constexpr uint16_t ROW_STEP = 1;
 #endif
 constexpr uint16_t PANEL_W = WIDTH * EYES_PIXEL_SCALE, PANEL_H = HEIGHT * EYES_PIXEL_SCALE;
 uint16_t rowPixels[PANEL_W * ROW_STEP];
-void displayPresent(const novogent::Eyes& eyes) {
+void displayPresent(const helpovi::Eyes& eyes) {
   for (uint16_t y = 0; y < PANEL_H; y += ROW_STEP) {
     for (uint16_t row = 0; row < ROW_STEP; ++row) {
       const uint8_t* source = eyes.data() + ((y + row) / EYES_PIXEL_SCALE) * eyes.stride();
@@ -821,7 +821,7 @@ void displayPresent(const novogent::Eyes& eyes) {
 #if defined(EYES_ADAFRUIT_SPITFT)
 // Stream one RGB565 row at a time: no full-screen 16-bit framebuffer needed.
 uint16_t rowPixels[WIDTH];
-void displayPresent(const novogent::Eyes& eyes) {
+void displayPresent(const helpovi::Eyes& eyes) {
   display.startWrite();
   display.setAddrWindow(0, OFFSET_Y, WIDTH, HEIGHT);
   for (uint16_t y = 0; y < HEIGHT; ++y) {

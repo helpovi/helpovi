@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { BOT_CHAT, readConversationsWith, solePerson } from "@novogent/auth/conversations";
+import type { Database } from "@helpovi/db";
+import { BOT_CHAT, readConversationsWith, solePerson } from "@helpovi/auth/conversations";
 
 import { runRoutineAction } from "./ability-dispatch";
 import type { CompanySource } from "./installations";

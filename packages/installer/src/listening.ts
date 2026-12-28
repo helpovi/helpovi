@@ -21,7 +21,7 @@ import { connectorCommand, findCloudflared, writeTunnelConfig } from "./steps/cl
 import { servicesFor, stopTunnelNow, type Services, type ServiceSpec } from "./steps/service";
 import { readWorkspaces } from "./workspaces";
 
-// A tunnel, or Tailscale, sends the company's visitors to this computer whether or not Novogent
+// A tunnel, or Tailscale, sends the company's visitors to this computer whether or not Helpovi
 // runs. A loopback port the server left is free for every account of the computer, so whoever took
 // it would receive their sign-ins. The server therefore proves which port it holds, gives tunnels a
 // socket only its owner can open, and closes what still needs the port while it is down.

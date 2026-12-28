@@ -18,7 +18,7 @@ ROUTES = Path(__file__).resolve().parent.parent / "dashboard" / "reply_end_route
 class ReplyEndRoutesTest(unittest.TestCase):
     def setUp(self):
         self.enterContext(mock.patch.dict(os.environ, {"HERMES_HOME": self.enterContext(tempfile.TemporaryDirectory())}))
-        spec = importlib.util.spec_from_file_location("novogent_plugin_reply_end", ROUTES)
+        spec = importlib.util.spec_from_file_location("helpovi_plugin_reply_end", ROUTES)
         routes = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(routes)
         app = FastAPI()

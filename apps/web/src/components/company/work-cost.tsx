@@ -1,7 +1,7 @@
-import type { UsageWindow } from "@novogent/api/schemas/budget";
-import type { CardView } from "@novogent/api/schemas/board";
-import type { WorkLine } from "@novogent/api/schemas/work-cost";
-import type { ListedRun, Routine } from "@novogent/api/schemas/routines";
+import type { UsageWindow } from "@helpovi/api/schemas/budget";
+import type { CardView } from "@helpovi/api/schemas/board";
+import type { WorkLine } from "@helpovi/api/schemas/work-cost";
+import type { ListedRun, Routine } from "@helpovi/api/schemas/routines";
 import {
   costSomething,
   errorCodeOf,
@@ -15,10 +15,10 @@ import {
   useWorkUsage,
   useWorkUsageWords,
   type WorkRow,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { buttonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 
 import { BotFace } from "@/components/bot-face";

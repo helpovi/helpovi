@@ -20,7 +20,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} 봇은 여기에서 통화에 참여할 수 없어요",
-    body: "이 봇의 컴퓨터나 거기의 Google Meet 추가 기능 버전이 지원하지 않아요. Novogent 업데이트로 다시 가능해질 수 있어요.",
+    body: "이 봇의 컴퓨터나 거기의 Google Meet 추가 기능 버전이 지원하지 않아요. Helpovi 업데이트로 다시 가능해질 수 있어요.",
   },
   away: "{{name}}의 컴퓨터가 지금 응답하지 않아 통화에 참여할 수 없어요.",
   noRight:

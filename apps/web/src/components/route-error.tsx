@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { buttonVariants } from "@novogent/ui/components/button";
+import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants } from "@helpovi/ui/components/button";
 import { Link, type ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 

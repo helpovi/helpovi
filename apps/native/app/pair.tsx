@@ -1,8 +1,8 @@
-import { type Pairing, pairingLink, readPairingLink } from "@novogent/core/pairing-link";
-import { hostOf } from "@novogent/core/server-address";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
+import { type Pairing, pairingLink, readPairingLink } from "@helpovi/core/pairing-link";
+import { hostOf } from "@helpovi/core/server-address";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 

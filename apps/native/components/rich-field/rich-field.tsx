@@ -1,4 +1,4 @@
-import { MOST_GROWTH } from "@novogent/ui-native/large-text";
+import { MOST_GROWTH } from "@helpovi/ui-native/large-text";
 import {
   type ComponentRef,
   type Ref,

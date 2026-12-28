@@ -2,7 +2,7 @@
  * The app's own updates from the release channel (the GitHub releases `build.publish` names in
  * package.json, through electron-updater): it asks at start and every few hours, downloads a newer
  * version in the background, checked against the channel's checksum, and installs it only when the
- * person asks. The same status tells the pages when this computer's Novogent runs an older build
+ * person asks. The same status tells the pages when this computer's Helpovi runs an older build
  * than the one the app carries, which the app's installer page then updates.
  */
 import type { AppUpdater } from "electron-updater";
@@ -53,16 +53,16 @@ export function nextStatus(status: UpdateStatus, event: UpdaterEvent, now: numbe
   }
 }
 
-/** Whether the status offers the person an update: the app's own, or this computer's Novogent's. */
+/** Whether the status offers the person an update: the app's own, or this computer's Helpovi's. */
 export const updateOffered = (status: UpdateStatus): boolean =>
   status.phase === "ready" || status.local !== null;
 
 interface AppUpdatesOptions {
   /** The app's own version. */
   version: string;
-  /** Whether a Novogent is installed on this computer. */
+  /** Whether a Helpovi is installed on this computer. */
   installed(): boolean;
-  /** This computer's Novogent when it runs an older build than the app carries. */
+  /** This computer's Helpovi when it runs an older build than the app carries. */
   local(): { from: string; to: string } | null;
   changed(status: UpdateStatus): void;
 }
@@ -135,14 +135,14 @@ export class AppUpdates {
     }
   }
 
-  /** Reads this computer's Novogent again, after an installer flow may have changed it. */
+  /** Reads this computer's Helpovi again, after an installer flow may have changed it. */
   refreshLocal(): void {
     this.set({ ...this.status, installed: this.options.installed(), local: this.options.local() });
   }
 
   /**
    * What the person's one click does: `app` when the app's own update is downloaded (the caller
-   * quits and installs it), `local` when this computer's Novogent updates, after the app or alone.
+   * quits and installs it), `local` when this computer's Helpovi updates, after the app or alone.
    * `here` is false for the page of a company elsewhere, which has no say over this computer's.
    */
   action(here: boolean): { app: boolean; local: boolean } {

@@ -6,9 +6,9 @@ import {
   type BackupStatus,
   type BackupStep,
   type KeptBackup,
-} from "@novogent/api/schemas/backups";
-import { latinDigits } from "@novogent/api/schemas/fold-text";
-import { joinList, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/backups";
+import { latinDigits } from "@helpovi/api/schemas/fold-text";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { isDefinedError } from "@orpc/client";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";

@@ -1,5 +1,5 @@
-import type { BotAvatar } from "@novogent/api/schemas/bots";
-import { defaultAvatar, sameLook } from "@novogent/avatar";
+import type { BotAvatar } from "@helpovi/api/schemas/bots";
+import { defaultAvatar, sameLook } from "@helpovi/avatar";
 
 /** The look a draft shows for the Bot `botId`: its own, or the one the id picks while it has none. */
 export function draftAvatar(avatar: BotAvatar | null, botId: string): BotAvatar {

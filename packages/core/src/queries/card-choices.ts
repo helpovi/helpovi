@@ -1,5 +1,5 @@
-import type { ChoiceSet, ChoiceState } from "@novogent/api/schemas/card-choices";
-import { useTranslation } from "@novogent/i18n";
+import type { ChoiceSet, ChoiceState } from "@helpovi/api/schemas/card-choices";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useApi } from "./api.ts";

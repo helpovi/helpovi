@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { hermesTrial } from "@novogent/db/schema/hermes-trials";
+import type { Database } from "@helpovi/db";
+import { hermesTrial } from "@helpovi/db/schema/hermes-trials";
 import { desc, eq } from "drizzle-orm";
 
 import { CompanyDesk } from "../company/desk";

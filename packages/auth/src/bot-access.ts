@@ -1,12 +1,12 @@
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { botAccess, botLink, channelReader, primaryBot } from "@novogent/db/schema/access";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { botAccess, botLink, channelReader, primaryBot } from "@helpovi/db/schema/access";
 import { solePerson, takeBotChatIn } from "./conversations";
 import { endPartsIn, joinOpenTopicsIn } from "./shared-conversations";
-import { user } from "@novogent/db/schema/auth";
-import { auditEntry } from "@novogent/db/schema/company";
-import { botBinding, hermesInstallation, hermesPeer } from "@novogent/db/schema/installations";
-import type { InvitedBot } from "@novogent/db/schema/invitations";
+import { user } from "@helpovi/db/schema/auth";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { botBinding, hermesInstallation, hermesPeer } from "@helpovi/db/schema/installations";
+import type { InvitedBot } from "@helpovi/db/schema/invitations";
 import { and, eq, isNotNull, isNull, min, or, sql } from "drizzle-orm";
 
 // Who may work with which Bot (ADR-029). Every grant is written here, with its audit entry, so the

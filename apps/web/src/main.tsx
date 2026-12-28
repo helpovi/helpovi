@@ -1,7 +1,7 @@
 import "@fontsource-variable/inter";
 
-import { onReaderZone, setReaderZone, storedAppearance } from "@novogent/core";
-import { ApiProvider } from "@novogent/core/queries";
+import { onReaderZone, setReaderZone, storedAppearance } from "@helpovi/core";
+import { ApiProvider } from "@helpovi/core/queries";
 import {
   createI18n,
   directionOf,
@@ -9,8 +9,8 @@ import {
   pickLanguage,
   reword,
   useTranslation,
-} from "@novogent/i18n";
-import { DirectionProvider } from "@novogent/ui/components/direction";
+} from "@helpovi/i18n";
+import { DirectionProvider } from "@helpovi/ui/components/direction";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider, createRouter } from "@tanstack/react-router";
 import ReactDOM from "react-dom/client";

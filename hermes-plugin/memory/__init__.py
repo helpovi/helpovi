@@ -1,5 +1,5 @@
-"""Novogent's memory provider (`novogent-memory`): a Bot's memory of itself, the people and Bots it
-talks to, its groups and the company, kept by the Novogent server.
+"""Helpovi's memory provider (`helpovi-memory`): a Bot's memory of itself, the people and Bots it
+talks to, its groups and the company, kept by the Helpovi server.
 
 The provider holds no memory client and no key. It forwards to the server over the loopback channel
 (`channel.py` in the plugin directory above): the session's cards at start, a recall before each
@@ -22,7 +22,7 @@ from agent.memory_provider import MemoryProvider, spawn_context_thread
 
 logger = logging.getLogger(__name__)
 
-NAME = "novogent-memory"
+NAME = "helpovi-memory"
 # The server publishes the keeper's company Bot ID in this installation.
 MEMORY_FILE = "memory.json"
 CARDS_TIMEOUT_S = 3
@@ -48,7 +48,7 @@ def _load_module(name):
     # Hermes imports this package under a synthetic namespace, where a relative import cannot reach
     # the plugin's own modules; every install links this directory from inside hermes-plugin/.
     path = Path(__file__).resolve().parent.parent / f"{name}.py"
-    spec = importlib.util.spec_from_file_location(f"novogent_memory_{name}", path)
+    spec = importlib.util.spec_from_file_location(f"helpovi_memory_{name}", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -90,7 +90,7 @@ def _tools(memory_bot: bool) -> list[dict[str, Any]]:
         "Which memory: own (yours, with what you know about the people and Bots you talk to); "
         "team (the nearest team you are in, which every Bot in it reads) or team:<lead> for another "
         "team you are in, by the key your memory list and recalled memory show; group (the group of "
-        "this group chat); or company (shared with every computer this company runs Novogent on, "
+        "this group chat); or company (shared with every computer this company runs Helpovi on, "
         "so every Bot reads it)."
     )
     reading = (
@@ -310,14 +310,14 @@ def _context(answer: dict) -> str:
 def read_memory_bot(root: Path) -> Optional[str]:
     """The memory Bot's company ID, or None when this installation has no keeper."""
     try:
-        data = json.loads((root / "novogent" / MEMORY_FILE).read_text(encoding="utf-8"))
+        data = json.loads((root / "helpovi" / MEMORY_FILE).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
     keeper = data.get("memory_bot") if isinstance(data, dict) else None
     return keeper if isinstance(keeper, str) else None
 
 
-class NovogentMemoryProvider(MemoryProvider):
+class HelpoviMemoryProvider(MemoryProvider):
     """One instance per agent, bound to one profile by initialize(); see the ABC's multiplexing contract."""
 
     def __init__(self, opener=None):
@@ -345,10 +345,10 @@ class NovogentMemoryProvider(MemoryProvider):
         from hermes_constants import get_default_hermes_root, get_hermes_home
 
         root = get_default_hermes_root(home=get_hermes_home()) if self._profile is None else self._root
-        return root is not None and (root / "novogent" / channel.CHANNEL_FILE).is_file()
+        return root is not None and (root / "helpovi" / channel.CHANNEL_FILE).is_file()
 
     def unavailable_reason(self) -> str:
-        return "The Novogent server has not connected this Hermes yet (no novogent/server.json in the Hermes root)."
+        return "The Helpovi server has not connected this Hermes yet (no helpovi/server.json in the Hermes root)."
 
     def initialize(self, session_id: str, **kwargs) -> None:
         from hermes_constants import get_default_hermes_root, profile_layout_name
@@ -537,7 +537,7 @@ class NovogentMemoryProvider(MemoryProvider):
                 **options,
             )
         except Exception as error:
-            logger.debug("novogent-memory: %s/%s failed: %s", route, name, error)
+            logger.debug("helpovi-memory: %s/%s failed: %s", route, name, error)
             return {"ok": False, "error": channel.UNREACHABLE}
         return answer if isinstance(answer, dict) else {"ok": False, "error": channel.UNREACHABLE}
 
@@ -549,14 +549,14 @@ class NovogentMemoryProvider(MemoryProvider):
             if self._writes is None:
                 self._writes = queue.Queue(maxsize=MAX_PENDING_WRITES)
                 self._writer = spawn_context_thread(
-                    self._write_all, args=(self._writes,), name="novogent-memory-writer"
+                    self._write_all, args=(self._writes,), name="helpovi-memory-writer"
                 )
                 self._writer.start()
             writes = self._writes
         try:
             writes.put_nowait((op, {**args, "event_id": str(uuid4())}, session))
         except queue.Full:
-            logger.debug("novogent-memory: %s dropped, %d writes already wait for the server", op, MAX_PENDING_WRITES)
+            logger.debug("helpovi-memory: %s dropped, %d writes already wait for the server", op, MAX_PENDING_WRITES)
 
     def _write_all(self, writes: queue.Queue) -> None:
         while True:
@@ -573,14 +573,14 @@ class NovogentMemoryProvider(MemoryProvider):
             lost = answer.get("kept") is False or answer.get("error") == channel.UNREACHABLE
             if not lost:
                 if answer.get("ok") is not True:
-                    logger.debug("novogent-memory: %s not kept: %s", op, answer.get("error"))
+                    logger.debug("helpovi-memory: %s not kept: %s", op, answer.get("error"))
                 return
             if delay is None or self._closed.is_set():
-                logger.warning("novogent-memory: %s dropped, memory did not answer", op)
+                logger.warning("helpovi-memory: %s dropped, memory did not answer", op)
                 return
             self._closed.wait(delay)
 
 
 def register(ctx) -> None:
-    """Hermes calls this when `memory.provider` names `novogent-memory`; every load gets its own instance."""
-    ctx.register_memory_provider(NovogentMemoryProvider())
+    """Hermes calls this when `memory.provider` names `helpovi-memory`; every load gets its own instance."""
+    ctx.register_memory_provider(HelpoviMemoryProvider())

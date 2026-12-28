@@ -42,7 +42,7 @@ export const security: Translated = {
   authenticator: {
     title: "Ứng dụng xác thực",
     footer:
-      "Sau mật khẩu, Novogent hỏi mã mà ứng dụng trên điện thoại hiển thị. Khóa truy cập không cần mã.",
+      "Sau mật khẩu, Helpovi hỏi mã mà ứng dụng trên điện thoại hiển thị. Khóa truy cập không cần mã.",
     on: "Bật",
     off: "Tắt",
     needsPassword: "Đặt mật khẩu trước. Khóa truy cập không cần mã.",
@@ -61,11 +61,11 @@ export const security: Translated = {
     download: "Tải xuống",
     share: "Lưu hoặc chia sẻ",
     saved: "Tôi đã lưu",
-    fileName: "novogent-backup-codes",
-    appTitle: "Thêm Novogent vào ứng dụng",
+    fileName: "helpovi-backup-codes",
+    appTitle: "Thêm Helpovi vào ứng dụng",
     appBody: "Quét mã này bằng ứng dụng xác thực, rồi nhập sáu chữ số hiển thị.",
     appHere:
-      "Thêm Novogent vào ứng dụng xác thực trên điện thoại này, rồi nhập sáu chữ số hiển thị.",
+      "Thêm Helpovi vào ứng dụng xác thực trên điện thoại này, rồi nhập sáu chữ số hiển thị.",
     openApp: "Mở trong ứng dụng",
     noApp: "Không ứng dụng nào trên điện thoại này nhận khóa. Sao chép rồi thêm bằng tay.",
     key: "Hoặc nhập khóa này",
@@ -82,17 +82,17 @@ export const security: Translated = {
     scan: "Quét mã này bằng điện thoại. Mã dùng được một lần, trong năm phút, và đăng nhập điện thoại bằng tài khoản của bạn, nên đừng cho ai xem.",
     done: "Điện thoại đã đăng nhập.",
     unreachable:
-      "Điện thoại chưa kết nối được Novogent này vì Novogent chỉ phản hồi trên máy đang chạy. Chủ sở hữu có thể đổi trong Cài đặt > Truy cập từ xa.",
+      "Điện thoại chưa kết nối được Helpovi này vì Helpovi chỉ phản hồi trên máy đang chạy. Chủ sở hữu có thể đổi trong Cài đặt > Truy cập từ xa.",
     failed: "Không tạo được mã. Kiểm tra kết nối rồi thử lại.",
   },
   devices: {
-    phoneApp: "Ứng dụng điện thoại Novogent",
+    phoneApp: "Ứng dụng điện thoại Helpovi",
     title: "Thiết bị",
     footer:
       "Đăng xuất một thiết bị sẽ kết thúc phiên đăng nhập ở đó. Thiết bị ấy vẫn đăng nhập lại được.",
     thisDevice: "Thiết bị này",
     lastActive: "Dùng lần cuối: {{time}}",
-    desktop: "Ứng dụng Novogent trên máy tính",
+    desktop: "Ứng dụng Helpovi trên máy tính",
     unknown: "Thiết bị không xác định",
     signOut: "Đăng xuất",
     signOutOthers: "Đăng xuất khỏi mọi thiết bị khác",

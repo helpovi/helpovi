@@ -1,5 +1,5 @@
-import { drawnPlace, type MarkPlace } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import { drawnPlace, type MarkPlace } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import {
   useEffect,
   useId,

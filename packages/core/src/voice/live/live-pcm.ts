@@ -1,4 +1,4 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
 /** PCM16 helpers shared by the WebSocket live voice engines (Gemini Live, Grok Voice). */
 
 export function base64FromBytes(bytes: Uint8Array): string {

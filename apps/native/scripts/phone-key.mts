@@ -24,7 +24,7 @@ const YEARS = "30";
 
 /** Writes the key pair into `folder` and `certificate.pem` into `certificate`, both empty. */
 function makePhoneKey(folder: string, certificate: string): void {
-  const named = ["--certificate-common-name", "Novogent"];
+  const named = ["--certificate-common-name", "Helpovi"];
   const lasting = ["--certificate-validity-duration-years", YEARS];
   const into = ["--key-output-directory", folder, "--certificate-output-directory", certificate];
   const made = spawnSync(
@@ -46,7 +46,7 @@ function main(folder: string | undefined): void {
   const inside = relative(realpathSync(join(app, "../..")), realpathSync(folder));
   if (!inside.startsWith("..") && !isAbsolute(inside))
     throw new Error("the private key cannot be kept inside the repository");
-  const made = mkdtempSync(join(tmpdir(), "novogent-certificate-"));
+  const made = mkdtempSync(join(tmpdir(), "helpovi-certificate-"));
   try {
     makePhoneKey(folder, made);
     copyFileSync(join(made, "certificate.pem"), out);

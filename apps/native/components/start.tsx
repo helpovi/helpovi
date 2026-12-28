@@ -1,8 +1,8 @@
-import { hostOf, parseServerAddress } from "@novogent/core/server-address";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
+import { hostOf, parseServerAddress } from "@helpovi/core/server-address";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
 import { useCameraPermissions } from "expo-camera";
 import { router } from "expo-router";
 import { ScanQrCode } from "lucide-react-native";
@@ -29,7 +29,7 @@ import {
 } from "@/lib/workspaces";
 
 /**
- * The app for whoever is signed in, and until then the way there: which Novogent this phone opens,
+ * The app for whoever is signed in, and until then the way there: which Helpovi this phone opens,
  * and who the person is.
  */
 export function Gate({ children }: { children: ReactNode }) {

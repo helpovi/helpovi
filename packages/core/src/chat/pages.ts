@@ -5,9 +5,9 @@ import {
   APP_NAME_PATTERN,
   APP_PATH,
   APP_PATH_MAX,
-} from "@novogent/api/schemas/app-path";
-import { COMPANY_BOT_ID } from "@novogent/api/schemas/bot-id";
-import { GROUP_ID_PATTERN } from "@novogent/api/schemas/group-id";
+} from "@helpovi/api/schemas/app-path";
+import { COMPANY_BOT_ID } from "@helpovi/api/schemas/bot-id";
+import { GROUP_ID_PATTERN } from "@helpovi/api/schemas/group-id";
 
 /**
  * The app's pages a Bot may send a person to by their path, besides each Bot's own and each group

@@ -1,8 +1,8 @@
-import { stepFamily, type WorkGroup } from "@novogent/core";
-import { stepSeconds, useChatWords, workSummary } from "@novogent/core/queries";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
+import { stepFamily, type WorkGroup } from "@helpovi/core";
+import { stepSeconds, useChatWords, workSummary } from "@helpovi/core/queries";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Check, ChevronDown, ChevronUp, ShieldAlert, X } from "lucide-react-native";
 import { memo, useState } from "react";
 import { ActivityIndicator, View } from "react-native";

@@ -82,7 +82,7 @@ test("a Bot's page is selected in the sidebar, named in the title, and Alt+arrow
 }) => {
   await openWide(page, `/bots/${fixtures.ada}`);
   await expect(sideLink(page, fixtures.ada)).toHaveAttribute("aria-current", "page");
-  await expect(page).toHaveTitle("ada · Novogent");
+  await expect(page).toHaveTitle("ada · Helpovi");
 
   // The roster orders by latest news, and news from any Bot (a routine's result, a late reply) can
   // move one between reading the sidebar and pressing the key. Each walk therefore repeats from
@@ -105,7 +105,7 @@ test("a Bot's page is selected in the sidebar, named in the title, and Alt+arrow
   await walk(first === 1 ? -1 : 1);
 });
 
-test("an address Novogent does not have says so and leads home", async ({ page }) => {
+test("an address Helpovi does not have says so and leads home", async ({ page }) => {
   await page.setViewportSize(WIDE);
   await page.goto("/no-such-page");
   await expect(page.locator("main h1")).toHaveCount(1, { timeout: 60_000 });
@@ -147,7 +147,7 @@ test("news from another Bot counts in the title while the tab is in the backgrou
     { botId: fixtures.bora, text: "smoke: a note for the title" },
     cookies,
   );
-  await expect(page).toHaveTitle(/^\(\d+\) ada · Novogent$/, { timeout: 60_000 });
+  await expect(page).toHaveTitle(/^\(\d+\) ada · Helpovi$/, { timeout: 60_000 });
   await page.evaluate(() => {
     Object.defineProperty(document, "visibilityState", {
       configurable: true,
@@ -155,7 +155,7 @@ test("news from another Bot counts in the title while the tab is in the backgrou
     });
     document.dispatchEvent(new Event("visibilitychange"));
   });
-  await expect(page).toHaveTitle("ada · Novogent");
+  await expect(page).toHaveTitle("ada · Helpovi");
   // Looking at bora reads its news.
   await sideLink(page, fixtures.bora).click();
   await expect(sideLink(page, fixtures.bora).locator(".sr-only")).toHaveCount(0);

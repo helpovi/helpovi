@@ -6,9 +6,9 @@ import { z } from "zod";
 import { ROUTE_LIST_PATH, type HermesApi } from "./api";
 import { loadGatewayClient } from "./gateway-module";
 import type { HermesHub } from "./hub";
-import { readHealth } from "./novogent-plugin";
+import { readHealth } from "./helpovi-plugin";
 
-// Whether a Hermes newer than HERMES_TESTED_VERSION still serves what Novogent calls, read without
+// Whether a Hermes newer than HERMES_TESTED_VERSION still serves what Helpovi calls, read without
 // touching a Bot: the gateway's methods from the contract file Hermes generates into its checkout,
 // its HTTP routes from the API host's own list. It proves that a call is still served, never that it
 // still means the same; only `pnpm hermes:contract` exercises the behavior.
@@ -17,7 +17,7 @@ import { readHealth } from "./novogent-plugin";
 export const GATEWAY_CONTRACT_PATH = "apps/shared/src/gateway-contract.openrpc.json";
 
 /**
- * What Novogent calls, by the part of Novogent that stops working without it. Parameters are `{}`.
+ * What Helpovi calls, by the part of Helpovi that stops working without it. Parameters are `{}`.
  * `compatibility.test.ts` fails when a source file calls something missing here, and
  * `pnpm hermes:contract` when the tested Hermes does not serve an entry.
  */
@@ -300,7 +300,7 @@ export const HERMES_CALLS = {
   ],
 } as const satisfies Record<string, readonly string[]>;
 
-/** `connection` is Hermes's own gateway client and `plugin` Novogent's plugin inside Hermes. */
+/** `connection` is Hermes's own gateway client and `plugin` Helpovi's plugin inside Hermes. */
 export type HermesPart = "connection" | "plugin" | keyof typeof HERMES_CALLS;
 
 const named = z.array(z.object({ name: z.string() }));
@@ -333,9 +333,9 @@ export function missingCalls(served: ReadonlySet<string>): Missing {
 }
 
 export type Compatibility =
-  /** Hermes's lists were read: what each part of Novogent calls that this Hermes does not serve. */
+  /** Hermes's lists were read: what each part of Helpovi calls that this Hermes does not serve. */
   | { checked: true; missing: Missing }
-  /** This Hermes gave no list Novogent can read, so nothing is known either way. */
+  /** This Hermes gave no list Helpovi can read, so nothing is known either way. */
   | { checked: false };
 
 /** Asks the installed Hermes, as it is on disk and as its API host answers now, what it serves. */
@@ -362,7 +362,7 @@ export async function checkCompatibility(
     checked: true,
     missing: {
       ...(client ? {} : { connection: ["GatewayClient"] }),
-      ...(plugin ? {} : { plugin: ["GET /api/plugins/novogent/health"] }),
+      ...(plugin ? {} : { plugin: ["GET /api/plugins/helpovi/health"] }),
       ...missingCalls(served),
     },
   };

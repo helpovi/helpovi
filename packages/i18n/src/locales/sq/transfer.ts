@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Zhvendos hapësirën e punës",
-  intro: "Merri cilësimet dhe Botët te një Novogent tjetër, ose silli këtu nga një tjetër.",
+  intro: "Merri cilësimet dhe Botët te një Helpovi tjetër, ose silli këtu nga një tjetër.",
   settings: {
     title: "Cilësimet e hapësirës së punës",
     explain:
-      "Në një skedar të vetëm: politika operative, objektivat dhe projektet, te kush raporton çdo Bot dhe për çfarë kujdeset, si dhe buxhetet. Një Novogent tjetër i importon si ndryshime të pronarit të vet; secili del te historiku i ndryshimeve dhe mund të zhbëhet. Njerëzit, pozicionet dhe historiku mbeten këtu.",
+      "Në një skedar të vetëm: politika operative, objektivat dhe projektet, te kush raporton çdo Bot dhe për çfarë kujdeset, si dhe buxhetet. Një Helpovi tjetër i importon si ndryshime të pronarit të vet; secili del te historiku i ndryshimeve dhe mund të zhbëhet. Njerëzit, pozicionet dhe historiku mbeten këtu.",
     export: "Eksporto cilësimet",
     exporting: "Po eksportohen…",
     exportFailed: "Cilësimet nuk u eksportuan. Provo përsëri.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Po importohen…",
     ownerOnly:
       "Vetëm një pronar i merr cilësimet dhe Botët nga kjo hapësirë pune ose i sjell këtu.",
-    notSettings: "Ky nuk është skedar cilësimesh i Novogent.",
+    notSettings: "Ky nuk është skedar cilësimesh i Helpovi.",
     tooLong: "Politika operative në atë skedar është shumë e gjatë për udhëzimet e Botëve.",
     unreachable: "Botët nuk lexohen dot tani, prandaj nuk u importua asgjë. Provo përsëri pas pak.",
     importFailed: "Cilësimet nuk u importuan. Provo përsëri.",

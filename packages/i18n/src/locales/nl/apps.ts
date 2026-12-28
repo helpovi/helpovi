@@ -86,9 +86,9 @@ export const apps: Translated = {
     preview: "De foto die je hebt gemaakt",
     limit: "Een opname duurt maximaal 10 minuten.",
     refused:
-      "Dit apparaat geeft Novogent geen toestemming. Sta het toe in de instellingen van de browser of het apparaat en probeer het opnieuw.",
-    missing: "Er is op dit apparaat niets gevonden dat Novogent hiervoor kan gebruiken.",
-    insecure: "Dit werkt alleen als Novogent open is op een https-adres.",
+      "Dit apparaat geeft Helpovi geen toestemming. Sta het toe in de instellingen van de browser of het apparaat en probeer het opnieuw.",
+    missing: "Er is op dit apparaat niets gevonden dat Helpovi hiervoor kan gebruiken.",
+    insecure: "Dit werkt alleen als Helpovi open is op een https-adres.",
     failed: "Starten is niet gelukt. Misschien is een andere app ermee bezig.",
     retry: "Opnieuw proberen",
   },

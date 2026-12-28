@@ -1,4 +1,4 @@
-import { phonePermissions } from "@novogent/i18n/phone-permissions";
+import { phonePermissions } from "@helpovi/i18n/phone-permissions";
 import type { ExpoConfig } from "expo/config";
 
 import native from "./native-version.json";
@@ -30,8 +30,8 @@ const spoken = (said: Record<keyof typeof words, string>) => ({
 const LOCAL_NAMES = ["lan", "home.arpa", "internal", "ts.net", "localhost"];
 
 const config: ExpoConfig = {
-  name: "Novogent",
-  slug: "novogent",
+  name: "Helpovi",
+  slug: "helpovi",
   version: "1.0.0",
   // Code from a server reaches only apps with the same native part (`scripts/native-version.mts`).
   runtimeVersion: String(native.version),
@@ -41,12 +41,12 @@ const config: ExpoConfig = {
     ? {
         enabled: true,
         codeSigningCertificate: certificate,
-        codeSigningMetadata: { keyid: "novogent", alg: "rsa-v1_5-sha256" },
+        codeSigningMetadata: { keyid: "helpovi", alg: "rsa-v1_5-sha256" },
       }
     : { enabled: false },
   orientation: "default",
   icon: "./assets/images/icon.png",
-  scheme: "novogent",
+  scheme: "helpovi",
   userInterfaceStyle: "automatic",
   platforms: ["ios", "android"],
   locales: {
@@ -55,7 +55,7 @@ const config: ExpoConfig = {
   },
   ios: {
     supportsTablet: true,
-    bundleIdentifier: "com.novogent.bot",
+    bundleIdentifier: "com.helpovi.bot",
     icon: {
       light: "./assets/images/icon.png",
       dark: "./assets/images/ios-dark.png",
@@ -78,7 +78,7 @@ const config: ExpoConfig = {
     },
   },
   android: {
-    package: "com.novogent.bot",
+    package: "com.helpovi.bot",
     adaptiveIcon: {
       backgroundColor: LIME,
       foregroundImage: "./assets/images/android-icon-foreground.png",

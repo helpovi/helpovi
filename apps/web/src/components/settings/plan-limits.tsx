@@ -1,4 +1,4 @@
-import { planSummary, type PlanMeter } from "@novogent/core";
+import { planSummary, type PlanMeter } from "@helpovi/core";
 import {
   meterKey,
   urgentMeters,
@@ -8,9 +8,9 @@ import {
   useResetText,
   useWindowName,
   type AccountLimits,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { useId } from "react";

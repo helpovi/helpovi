@@ -1,7 +1,7 @@
-import type { Routine, RoutineChoices } from "@novogent/api/schemas/routines";
-import { dayKey, draftZone, withKind, type RoutineDraft, type WhenKind } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Select } from "@novogent/ui/components/select";
+import type { Routine, RoutineChoices } from "@helpovi/api/schemas/routines";
+import { dayKey, draftZone, withKind, type RoutineDraft, type WhenKind } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Select } from "@helpovi/ui/components/select";
 import { useId } from "react";
 
 import { ChoiceList } from "@/components/choice-list";

@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { hermesHomeIn, hermesHomeRoot, installHome, programIn } from "./hermes.ts";
 
 test("a Hermes installed under a home's hermes-agent runs under that home", (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), "novogent-hermes-home-")));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-hermes-home-")));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const home = join(root, "company");
   const bin = join(home, "hermes-agent", ".hermes", "bin", "hermes");
@@ -23,7 +23,7 @@ test("a Hermes installed under a home's hermes-agent runs under that home", (t) 
 });
 
 test("a picked folder leads to the Hermes home it belongs to, and an empty one to none", (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), "novogent-hermes-folder-")));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-hermes-folder-")));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   assert.equal(hermesHomeIn(root), null);
   writeFileSync(join(root, "config.yaml"), "");

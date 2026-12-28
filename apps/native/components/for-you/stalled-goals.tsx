@@ -1,7 +1,7 @@
-import type { StalledGoal } from "@novogent/api/schemas/goals";
-import { stalledGoalStanding } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
+import type { StalledGoal } from "@helpovi/api/schemas/goals";
+import { stalledGoalStanding } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
 import { CircleAlert } from "lucide-react-native";
 
 import { LeaveGoal } from "@/components/company/goal-drive";

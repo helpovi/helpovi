@@ -1,16 +1,16 @@
-import { recoverInstalledRestore } from "@novogent/installer/backup";
+import { recoverInstalledRestore } from "@helpovi/installer/backup";
 import {
   containerData,
   DATA_LOST_WARNING,
   holdInstallation,
   requireCompanyData,
   START_NEW,
-} from "@novogent/installer/company-data";
+} from "@helpovi/installer/company-data";
 import { createWriteStream, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { hermesRoot } from "@novogent/hermes/install";
+import { hermesRoot } from "@helpovi/hermes/install";
 
 import {
   abandonServer,
@@ -27,16 +27,16 @@ import {
   securePrivate,
   trustedOrigins,
   type Layout,
-} from "@novogent/installer";
+} from "@helpovi/installer";
 
 import { packageRoot } from "../terminal";
 
 /**
  * The server's environment from the installation: the process's own variables first, then
- * `novogent.env`, then the installation's record, then defaults from the home folder and the
- * package. Docker and Coolify set only `NOVOGENT_URL` (and may set the rest); an installed service
+ * `helpovi.env`, then the installation's record, then defaults from the home folder and the
+ * package. Docker and Coolify set only `HELPOVI_URL` (and may set the rest); an installed service
  * sets nothing but `--home`. `PATH` is the exception: a service manager always gives one, so the
- * installer's (Hermes's Node first) wins. The record keeps a server whose `novogent.env` lost its
+ * installer's (Hermes's Node first) wins. The record keeps a server whose `helpovi.env` lost its
  * Hermes lines on the installation's own Hermes home instead of the person's default one.
  */
 export function serverEnvironment(
@@ -53,37 +53,37 @@ export function serverEnvironment(
     env.HERMES_AGENT_DIR ||= state.hermes.agentDir;
     if (state.hermes.home) env.HERMES_HOME ||= state.hermes.home;
     if (state.hermes.lockDir) env.HERMES_GATEWAY_LOCK_DIR ||= state.hermes.lockDir;
-    env.NOVOGENT_WORKSPACE ||= state.workspace;
+    env.HELPOVI_WORKSPACE ||= state.workspace;
   }
   const port = Number(env.PORT || DEFAULT_PORT);
-  const url = (env.NOVOGENT_URL || `http://localhost:${port}`).replace(/\/$/, "");
+  const url = (env.HELPOVI_URL || `http://localhost:${port}`).replace(/\/$/, "");
   env.NODE_ENV ||= "production";
   env.PORT = String(port);
-  env.NOVOGENT_HOOK_PORT ||= String(hookPortFor(port));
+  env.HELPOVI_HOOK_PORT ||= String(hookPortFor(port));
   env.DATABASE_URL ||= `file:${layout.database}`;
   env.BETTER_AUTH_URL ||= url;
   env.CORS_ORIGIN ||= url;
   env.TRUSTED_ORIGINS = trustedOrigins(env.TRUSTED_ORIGINS, env.CORS_ORIGIN, port);
-  env.NOVOGENT_WEB_DIR ||= pkg.web;
-  if (existsSync(pkg.phone)) env.NOVOGENT_PHONE_DIR ||= pkg.phone;
-  env.NOVOGENT_MIGRATIONS_DIR ||= pkg.migrations;
-  env.NOVOGENT_TEMPLATES_DIR ||= pkg.templates;
-  env.NOVOGENT_WORKSPACE ||= join(layout.home, "workspace");
-  env.NOVOGENT_HOME = layout.home;
+  env.HELPOVI_WEB_DIR ||= pkg.web;
+  if (existsSync(pkg.phone)) env.HELPOVI_PHONE_DIR ||= pkg.phone;
+  env.HELPOVI_MIGRATIONS_DIR ||= pkg.migrations;
+  env.HELPOVI_TEMPLATES_DIR ||= pkg.templates;
+  env.HELPOVI_WORKSPACE ||= join(layout.home, "workspace");
+  env.HELPOVI_HOME = layout.home;
   return env;
 }
 
 /**
- * Refuses an installation folder inside the Hermes home's `novogent` folder: the server and the
+ * Refuses an installation folder inside the Hermes home's `helpovi` folder: the server and the
  * plugin keep the company's files there, and every Bot can read them, so the database and the
  * secret must live elsewhere.
  */
 export function assertOwnHome(home: string, hermesHome: string | undefined): void {
-  const company = join(hermesRoot({ home: hermesHome || undefined }), "novogent");
+  const company = join(hermesRoot({ home: hermesHome || undefined }), "helpovi");
   const inside = relative(company, home);
   if (inside === "" || (!inside.startsWith("..") && !isAbsolute(inside)))
     throw new Error(
-      `${home} is inside ${company}, the company folder Bots read; give NOVOGENT_HOME a folder of its own`,
+      `${home} is inside ${company}, the company folder Bots read; give HELPOVI_HOME a folder of its own`,
     );
 }
 
@@ -98,7 +98,7 @@ function pluginSource(layout: Layout, root: string): string {
 }
 
 /**
- * Links and turns on Novogent's plugin in the company's Hermes once per Hermes home: the marker
+ * Links and turns on Helpovi's plugin in the company's Hermes once per Hermes home: the marker
  * keeps a restart from running `hermes plugins enable` again.
  */
 async function ensurePlugin(layout: Layout, env: NodeJS.ProcessEnv, source: string) {
@@ -107,7 +107,7 @@ async function ensurePlugin(layout: Layout, env: NodeJS.ProcessEnv, source: stri
   const marker = join(layout.home, "plugin-enabled");
   const done =
     existsSync(marker) && readFileSync(marker, "utf8").trim() === `${root}\n${source}`.trim();
-  const linkPresent = existsSync(join(root, "plugins", "novogent"));
+  const linkPresent = existsSync(join(root, "plugins", "helpovi"));
   if (done && linkPresent) return;
   const result = await installPlugin(
     {
@@ -123,7 +123,7 @@ async function ensurePlugin(layout: Layout, env: NodeJS.ProcessEnv, source: stri
   if (result === "linked") writeFileSync(marker, `${root}\n${source}\n`);
   else
     console.log(
-      `[novogent] ${join(root, "plugins", "novogent")} is a folder of its own; left as it is`,
+      `[helpovi] ${join(root, "plugins", "helpovi")} is a folder of its own; left as it is`,
     );
 }
 
@@ -136,9 +136,9 @@ function redirectOutput(file: string) {
   process.stderr.write = write;
 }
 
-const say = (line: string) => console.error(`[novogent] ${line}`);
+const say = (line: string) => console.error(`[helpovi] ${line}`);
 
-/** `novogent serve`: runs the server of the installation at `home` in this process. */
+/** `helpovi serve`: runs the server of the installation at `home` in this process. */
 export async function serve(options: { home: string; log?: string }): Promise<void> {
   if (options.log) redirectOutput(options.log);
   const layout = layoutOf(options.home);
@@ -182,21 +182,21 @@ async function startServer(layout: Layout): Promise<void> {
   // Before the server opens its files, so an installation made open is closed at its next start.
   securePrivate(layout);
   env.BETTER_AUTH_SECRET ||= ensureSecret(layout.secret);
-  if (!env.NOVOGENT_OWNER_CODE) {
+  if (!env.HELPOVI_OWNER_CODE) {
     const made = !existsSync(layout.ownerCode);
-    env.NOVOGENT_OWNER_CODE = ensureOwnerCode(layout.ownerCode);
+    env.HELPOVI_OWNER_CODE = ensureOwnerCode(layout.ownerCode);
     // The code itself stays out of the log; a container's operator reads it from the volume.
     if (made)
-      console.log(`[novogent] The first account needs the owner code in ${layout.ownerCode}`);
+      console.log(`[helpovi] The first account needs the owner code in ${layout.ownerCode}`);
   }
-  mkdirSync(env.NOVOGENT_WORKSPACE as string, { recursive: true, mode: 0o700 });
+  mkdirSync(env.HELPOVI_WORKSPACE as string, { recursive: true, mode: 0o700 });
   Object.assign(process.env, env);
 
   try {
     await ensurePlugin(layout, env, pluginSource(layout, root));
   } catch (error) {
     // The server still runs: Bots work without the plugin's company tools until it is fixed.
-    say(`Novogent's Hermes plugin could not be turned on: ${(error as Error).message}`);
+    say(`Helpovi's Hermes plugin could not be turned on: ${(error as Error).message}`);
   }
 
   // varlock reads the server's schema from the working directory when the server loads.

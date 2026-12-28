@@ -6,10 +6,10 @@ import {
   isMicProblem,
   jobName,
   type CallState,
-} from "@novogent/core";
-import { useVoiceStatus } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
+} from "@helpovi/core";
+import { useVoiceStatus } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
 import { ChevronDown, Keyboard, Mic, MicOff, PhoneOff, Square } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 

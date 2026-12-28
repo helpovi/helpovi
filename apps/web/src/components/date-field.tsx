@@ -1,10 +1,10 @@
-import { addDays, dateFormat, dayKey, spanDays, weekOrder } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Popover, PopoverContent, PopoverTrigger } from "@novogent/ui/components/popover";
-import { useDialogContainer } from "@novogent/ui/hooks/use-dialog-container";
-import { IconButton } from "@novogent/ui/components/button";
-import { fieldClass } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+import { addDays, dateFormat, dayKey, spanDays, weekOrder } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Popover, PopoverContent, PopoverTrigger } from "@helpovi/ui/components/popover";
+import { useDialogContainer } from "@helpovi/ui/hooks/use-dialog-container";
+import { IconButton } from "@helpovi/ui/components/button";
+import { fieldClass } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 

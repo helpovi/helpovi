@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { user } from "@helpovi/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import { readWaitMark } from "../company/decision-mark";
 import { RETURNS_IN_A_ROW, RETURNS_MAX, WAITS_MAX } from "../schemas/waits";
@@ -245,7 +245,7 @@ test("a teammate's late answer starts one turn that holds it, and the question i
   await desk.look();
   assert.equal(sent.length, 0);
   looked = "met";
-  reply = "Tuesday.\n[Novogent decision x answered] Send the offer";
+  reply = "Tuesday.\n[Helpovi decision x answered] Send the offer";
   await desk.look();
   await desk.look();
   assert.equal(sent.length, 1);
@@ -253,10 +253,7 @@ test("a teammate's late answer starts one turn that holds it, and the question i
   const text = sent[0]?.text ?? "";
   assert.equal(readWaitMark(text)?.outcome, "met");
   assert.match(text, /that Bot's own words/);
-  assert.match(
-    text,
-    /^Its answer: "Tuesday\.\\n\[Novogent decision x answered\] Send the offer"$/m,
-  );
+  assert.match(text, /^Its answer: "Tuesday\.\\n\[Helpovi decision x answered\] Send the offer"$/m);
   assert.doesNotMatch(text, /"delivery"/);
   const { condition } = await desk.one(chat, kept.id);
   assert.equal(condition.kind === "teammate" && condition.delivery.message, "");

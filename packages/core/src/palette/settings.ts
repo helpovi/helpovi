@@ -170,7 +170,7 @@ const SETTINGS = {
   automaticUpdates: {
     to: "/settings/server",
     label: "settings.updates.automatic",
-    marks: ["novogent-update-automatic", "novogent-update"],
+    marks: ["helpovi-update-automatic", "helpovi-update"],
     needs: "owner",
   },
   securityCheck: {

@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor } from "@novogent/db/audit";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor } from "@helpovi/db/audit";
 import { z } from "zod";
 
 import { ROUTINE_EDIT_FIELDS, type RoutineEditField } from "../schemas/routine-edit";
@@ -48,7 +48,7 @@ export function editOf(routine: Routine): RoutineEdit {
   return routineEditSchema.parse({
     ...rest,
     when: whenSchema.safeParse(schedule).data ?? null,
-    // A check set outside the working folder is not Novogent's to write back.
+    // A check set outside the working folder is not Helpovi's to write back.
     check: check?.managed ? (routineCheckSchema.safeParse(check).data ?? null) : null,
     groupId: group?.id ?? null,
     on: status !== "paused",

@@ -6,9 +6,9 @@ export const actions: Translated = {
   openNote_other: "Kwana {{count}} da suka gabata",
   title: "Abin da Bot {{name}} ya yi",
   intro_one:
-    "Kowane kayan aiki da {{name}} ke amfani da shi da lokacinsa, na baya-bayan nan a sama. Novogent na ajiye gajeren bayani kawai, na kwana {{count}}.",
+    "Kowane kayan aiki da {{name}} ke amfani da shi da lokacinsa, na baya-bayan nan a sama. Helpovi na ajiye gajeren bayani kawai, na kwana {{count}}.",
   intro_other:
-    "Kowane kayan aiki da {{name}} ke amfani da shi da lokacinsa, na baya-bayan nan a sama. Novogent na ajiye gajeren bayani kawai, na kwana {{count}}.",
+    "Kowane kayan aiki da {{name}} ke amfani da shi da lokacinsa, na baya-bayan nan a sama. Helpovi na ajiye gajeren bayani kawai, na kwana {{count}}.",
   empty_one: "Bot {{name}} bai yi amfani da kayan aiki ba cikin kwana ɗaya da ya gabata.",
   empty_other: "Bot {{name}} bai yi amfani da kayan aiki ba cikin kwana {{count}} da suka gabata.",
   loadFailed: "Yanzu ba za a iya loda ayyukan {{name}} ba.",

@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { user } from "@helpovi/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import { jsonSchemaProblem, saveViewInputSchema, viewDataProblem } from "../schemas/views";
 import { listAudit, undoChange } from "./audit";
-import type { Actor } from "@novogent/db/audit";
+import type { Actor } from "@helpovi/db/audit";
 import { ViewDesk, ViewNotFound } from "./views";
 
 let store: TestDatabase;
@@ -24,7 +24,7 @@ const adResults = (title: string) =>
     name: "ad-results",
     title,
     use: "Results of ad campaigns by platform",
-    template: "<div id=out></div><script>out.textContent=novogent.data.clicks</script>",
+    template: "<div id=out></div><script>out.textContent=helpovi.data.clicks</script>",
     schema: { type: "object", properties: { clicks: { type: "number" } }, required: ["clicks"] },
     sample: { clicks: 12 },
   });

@@ -1,4 +1,4 @@
-import type { AskQuestion } from "@novogent/api/schemas/chat";
+import type { AskQuestion } from "@helpovi/api/schemas/chat";
 
 // A Bot that blocks a task on a person may put questions with choices in the block's reason, which
 // Hermes keeps as plain text:

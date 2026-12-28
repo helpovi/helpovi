@@ -1,7 +1,7 @@
 import z from "zod";
 
 import { authClient } from "./auth-client";
-import { errorCodeOf } from "@novogent/core/queries";
+import { errorCodeOf } from "@helpovi/core/queries";
 
 const IP_HOST = /^(\d{1,3}(\.\d{1,3}){3}|\[[0-9a-f:.]+\])$/i;
 
@@ -12,7 +12,7 @@ const IP_HOST = /^(\d{1,3}(\.\d{1,3}){3}|\[[0-9a-f:.]+\])$/i;
  * on macOS.
  */
 export function passkeysWorkHere(): boolean {
-  if (typeof window === "undefined" || window.novogentDesktop !== undefined) return false;
+  if (typeof window === "undefined" || window.helpoviDesktop !== undefined) return false;
   return (
     window.isSecureContext &&
     typeof window.PublicKeyCredential === "function" &&

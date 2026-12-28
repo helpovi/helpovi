@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Ligações",
   intro: "Ligações que {{name}} pode usar por ti. Só inicias sessão uma vez em cada uma.",
   insecure:
-    "A maioria das ligações só permite iniciar sessão por https ou neste computador. Abre o Novogent por https para as ligares.",
+    "A maioria das ligações só permite iniciar sessão por https ou neste computador. Abre o Helpovi por https para as ligares.",
   search: "Pesquisar ligações",
   noMatch: "Nenhum resultado para “{{query}}”.",
   onBot: "Ligações de {{name}}",
@@ -39,7 +39,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "A abrir {{service}}…",
-    signInNote: "Inicias sessão na página de {{service}}. O Novogent nunca vê a tua palavra-passe.",
+    signInNote: "Inicias sessão na página de {{service}}. O Helpovi nunca vê a tua palavra-passe.",
     openNote:
       "{{service}} funciona assim que adicionares a ligação, sem precisares de iniciar sessão.",
     signingIn: "Inicia sessão na página de {{service}} e depois volta aqui.",
@@ -74,7 +74,7 @@ export const connections: Translated = {
     partner:
       "A app {{app}} liga-se através da Nous Research, que faz o Hermes. O que um Bot lê ou altera lá passa pelos servidores deles. Ligar é gratuito.",
     asked:
-      "Enquanto houver uma conta ligada, o Novogent pergunta à Nous Research cerca de uma vez por hora, e pouco antes de uma rotina que a use, se a sessão continua iniciada. Não lê o teu email, calendário nem mensagens.",
+      "Enquanto houver uma conta ligada, o Helpovi pergunta à Nous Research cerca de uma vez por hora, e pouco antes de uma rotina que a use, se a sessão continua iniciada. Não lê o teu email, calendário nem mensagens.",
     signInWith: "Iniciar sessão com {{service}}",
     asking: "A pedir a página de início de sessão…",
     waiting:
@@ -174,8 +174,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Este serviço ainda não permite que o Hermes inicie sessão.",
     insecure:
-      "Este serviço só permite iniciar sessão num endereço seguro. Abre o Novogent por https para o ligares.",
-    returnRefused: "Este serviço não aceitou o endereço do Novogent.",
+      "Este serviço só permite iniciar sessão num endereço seguro. Abre o Helpovi por https para o ligares.",
+    returnRefused: "Este serviço não aceitou o endereço do Helpovi.",
     expired: "O início de sessão demorou demasiado. Tenta novamente.",
     rejected: "O início de sessão foi cancelado na página do serviço.",
     failed: "Não foi possível fazer a ligação. Tenta novamente daqui a pouco.",
@@ -211,14 +211,14 @@ export const connections: Translated = {
     title: "Início de sessão",
     finishing: "A concluir o início de sessão…",
     received:
-      "Já tens a sessão iniciada em {{service}}. Podes fechar este separador e voltar ao Novogent.",
-    expired: "Este início de sessão já terminou. Regressa ao Novogent e volta a ligar {{service}}.",
+      "Já tens a sessão iniciada em {{service}}. Podes fechar este separador e voltar ao Helpovi.",
+    expired: "Este início de sessão já terminou. Regressa ao Helpovi e volta a ligar {{service}}.",
     used: "Este início de sessão já foi concluído. Podes fechar este separador.",
     refused: "Outra pessoa começou este início de sessão. Liga {{service}} a partir da tua conta.",
-    signedOut: "Inicia sessão no Novogent neste browser e volta a ligar {{service}}.",
-    failed: "Não foi possível concluir o início de sessão. Volta ao Novogent e tenta novamente.",
+    signedOut: "Inicia sessão no Helpovi neste browser e volta a ligar {{service}}.",
+    failed: "Não foi possível concluir o início de sessão. Volta ao Helpovi e tenta novamente.",
     denied: "O início de sessão foi cancelado na página de {{service}}.",
-    goBack: "Voltar ao Novogent",
+    goBack: "Voltar ao Helpovi",
   },
   card: {
     title_one: "{{name}} quer adicionar uma ligação",

@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "Vaikebot",
   },
   loadError: "Mudeleid ei saa praegu laadida. Kontrolli, kas Hermes töötab, ja proovi uuesti.",
-  readOnly: "Mudeleid ja teenuseid saab muuta ainult Novogenti seadistaja.",
+  readOnly: "Mudeleid ja teenuseid saab muuta ainult Helpovi seadistaja.",
   defaultTitle: "Vaikemudel",
   defaultNone: "Veel pole",
   defaultFooter:
@@ -147,7 +147,7 @@ export const accounts: Translated = {
     credentialsTitle: "Võtmed ja kontod",
     credentialsFooter:
       "Hermes kasutab neid teenuse {{name}} jaoks. Kui ühe limiit saab täis, võtab Hermes ise järgmise.",
-    credentialsNone: "Seadistatud väljaspool Novogenti, seega hallatakse seda seal.",
+    credentialsNone: "Seadistatud väljaspool Helpovi, seega hallatakse seda seal.",
     account: "Sisse logitud konto",
     credentialState: {
       ok: "Valmis",
@@ -277,7 +277,7 @@ export const accounts: Translated = {
     show: "Näita võtit",
     hide: "Peida võti",
     getAt: "Hangi võti aadressilt {{host}}",
-    privacy: "Võti läheb Hermesele arvutis, mida seadistad. Novogent seda rohkem ei näita.",
+    privacy: "Võti läheb Hermesele arvutis, mida seadistad. Helpovi seda rohkem ei näita.",
     connect: "Ühenda",
     checking: "Võtme kontrollimine…",
     rejected: "See võti ei toiminud. Kontrolli seda ja proovi uuesti.",

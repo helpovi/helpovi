@@ -75,7 +75,7 @@ Amend in place:
 
 - ADR-012: sign-in runs in the phone's system browser with the device code flow the desktop app uses, because one app build cannot list every company's domain for system passkeys. QR pairing and the app lock stay.
 - ADR-013: the app may use plain HTTP to a private or loopback address only. Every other address needs HTTPS.
-- ADR-017: builds are local, with no Expo account or hosted build service. `packages/ui-native` replaces `heroui-native`. The app identifier is `com.novogent.bot` on both systems.
+- ADR-017: builds are local, with no Expo account or hosted build service. `packages/ui-native` replaces `heroui-native`. The app identifier is `com.helpovi.bot` on both systems.
 - ADR-018: Android uses the server's own Web Push sender through Google Play services, without a Firebase project, once the notification task proves it. iPhone delivery stays open until an Apple Developer account exists. Correct the record's claim that no Web Push exists.
 - ADR-019: the chat list on the phone holds no message preview.
 

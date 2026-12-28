@@ -1,9 +1,9 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { botCard } from "@novogent/db/schema/cards";
-import { putOff } from "@novogent/db/schema/put-off";
-import { kanban } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { botCard } from "@helpovi/db/schema/cards";
+import { putOff } from "@helpovi/db/schema/put-off";
+import { kanban } from "@helpovi/hermes";
 import { and, desc, eq, gt, inArray, isNull, like, lte } from "drizzle-orm";
 import { z } from "zod";
 

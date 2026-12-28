@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { companyAppearance } from "@novogent/db/schema/company";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { companyAppearance } from "@helpovi/db/schema/company";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 
 import { testPerson } from "../access/access.fixtures";
 import { actionsOf } from "../bot-calls";
@@ -41,7 +41,7 @@ test("an action that could never run, or fills a secret, is refused before an ow
     error instanceof ToolRefusal && words.test(error.message);
   const check = (name: string, input: Record<string, unknown> = {}) =>
     checkOwnerAction(server(), ada, { name, input });
-  await assert.rejects(check("nothing.here"), refused(/find_novogent_action/));
+  await assert.rejects(check("nothing.here"), refused(/find_helpovi_action/));
   await assert.rejects(check("bots.send"), refused(/^bots\.send: /));
   await assert.rejects(check("invitations.create"), refused(/on their own device/));
   await assert.rejects(

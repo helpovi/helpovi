@@ -5,10 +5,10 @@ import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 import { setTimeout as pause } from "node:timers/promises";
 
-import { appAskUsage } from "@novogent/db/schema/apps";
-import { meetingWords } from "@novogent/db/schema/meetings";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { appAskUsage } from "@helpovi/db/schema/apps";
+import { meetingWords } from "@helpovi/db/schema/meetings";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { testPerson } from "../access/access.fixtures";
@@ -26,7 +26,7 @@ const DAY_MS = 86_400_000;
  * that starts one waits for `wished`, or the command still writes while the folder is removed.
  */
 async function company(t: TestContext) {
-  const folder = await mkdtemp(join(tmpdir(), "novogent-meetings-"));
+  const folder = await mkdtemp(join(tmpdir(), "helpovi-meetings-"));
   const bin = join(folder, "hermes");
   const wish = join(folder, "wish.json");
   await writeFile(

@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} už vám nebude volat s tím, že si hovor přejete. Znovu to povolíte v Nastavení.",
     over: "Tento hovor už skončil.",
-    failed: "K Novogentu se to nedostalo. Zkuste to znovu.",
+    failed: "K Helpovi se to nedostalo. Zkuste to znovu.",
   },
   why: {
     question: "Než budu pokračovat, potřebuji vaši odpověď.",

@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { decision } from "@novogent/db/schema/company";
+import type { Database } from "@helpovi/db";
+import { decision } from "@helpovi/db/schema/company";
 import { ORPCError } from "@orpc/server";
 import { and, desc, eq, notExists } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";

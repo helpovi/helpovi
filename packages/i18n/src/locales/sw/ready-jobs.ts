@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Inahitaji kalenda ya Google",
     signInMail: "Akaunti ya Gmail inahitaji uingie upya",
     signInCalendar: "Kalenda ya Google inahitaji uingie upya",
-    askOwner: "Mwombe mmiliki wa Novogent hii aiunganishe.",
+    askOwner: "Mwombe mmiliki wa Helpovi hii aiunganishe.",
     unread: "Imeshindwa kuangalia akaunti",
     done: "Tayari imewekwa kwa {{bots}}",
   },
@@ -95,7 +95,7 @@ export const readyJobs: Translated = {
       "Ungependa Bot huyu aangalie akaunti zako zilizounganishwa mara kwa mara na kukuambia kinachokuhitaji?",
     does: "Husoma barua pepe na kalenda zilizounganishwa na kuleta kadi isiyozidi moja kila mara, kwa ajili yako tu.",
     never:
-      "Novogent hukataa kingine chochote wakati wa kuangalia: hatumi chochote, habadilishi chochote na hafungui tovuti yoyote. Anaweza kuacha rasimu kwenye kisanduku chako cha barua.",
+      "Helpovi hukataa kingine chochote wakati wa kuangalia: hatumi chochote, habadilishi chochote na hafungui tovuti yoyote. Anaweza kuacha rasimu kwenye kisanduku chako cha barua.",
     cost: "Kila mara anapoangalia hutumia kiasi kidogo cha akaunti yako ya akili bandia, kila siku.",
     often: "Mara ngapi kwa siku?",
     times_one: "Mara moja",
@@ -141,9 +141,9 @@ export const readyJobs: Translated = {
     loadError: "Imeshindwa kupakia ukurasa huu kwa sasa. Jaribu tena.",
     learn: {
       title: "Jifunze kutokana na barua pepe ulizotuma",
-      text: "Novogent husoma mazungumzo {{count}} uliyojibu, husimama na kukuonyesha ilichojifunza. Unabakisha, kubadilisha au kufuta kila sehemu. Hakuna Bot anayetumia chochote ambacho hujabakisha.",
+      text: "Helpovi husoma mazungumzo {{count}} uliyojibu, husimama na kukuonyesha ilichojifunza. Unabakisha, kubadilisha au kufuta kila sehemu. Hakuna Bot anayetumia chochote ambacho hujabakisha.",
       privacy:
-        "Huduma ya akili bandia anayotumia {{bot}} husoma barua hizi. Novogent huficha kwanza anwani, namba ndefu na majina inayoyatambua, na haihifadhi barua yoyote.",
+        "Huduma ya akili bandia anayotumia {{bot}} husoma barua hizi. Helpovi huficha kwanza anwani, namba ndefu na majina inayoyatambua, na haihifadhi barua yoyote.",
       mailbox: "Kisanduku cha barua",
       by: "Mazungumzo yapi?",
       byLabel: "Lebo",
@@ -166,7 +166,7 @@ export const readyJobs: Translated = {
       ask: "Hakuna Bot wako aliye na kisanduku cha barua bado. Mwombe mmiliki wa eneo hili la kazi aunganishe kimoja.",
       open: "Fungua miunganisho",
       notOwn:
-        "Novogent haiwezi kujua kwamba {{mailbox}} ni chako, na ni mtu aliyeingia kwenye kisanduku cha barua tu anayeweza kuruhusu kisomwe. Kama ni chako, kiondoe kwenye Miunganisho na uingie tena mwenyewe.",
+        "Helpovi haiwezi kujua kwamba {{mailbox}} ni chako, na ni mtu aliyeingia kwenye kisanduku cha barua tu anayeweza kuruhusu kisomwe. Kama ni chako, kiondoe kwenye Miunganisho na uingie tena mwenyewe.",
       notOwnAsk:
         "Mtu mwingine ndiye aliyeingia kwenye kisanduku cha barua wanachotumia Bot wako, na ni mtu huyo tu anayeweza kuruhusu kisomwe. Visanduku vya barua huunganishwa na wamiliki wa eneo hili la kazi.",
       nameless:
@@ -206,7 +206,7 @@ export const readyJobs: Translated = {
     forgotten: "Kila kilichojifunzwa kutoka kwenye barua pepe zako kimefutwa.",
     offer: {
       title: "Ijifunze unavyojibu?",
-      text: "Novogent inaweza kusoma mazungumzo 30 uliyojibu, ili rasimu zifanane na uandishi wako. Unachagua yapi na kuangalia ilichojifunza. Huduma ya akili bandia ya Bot husoma barua hizo.",
+      text: "Helpovi inaweza kusoma mazungumzo 30 uliyojibu, ili rasimu zifanane na uandishi wako. Unachagua yapi na kuangalia ilichojifunza. Huduma ya akili bandia ya Bot husoma barua hizo.",
       open: "Angalia inavyofanya kazi",
       notNow: "Si sasa",
     },
@@ -214,9 +214,9 @@ export const readyJobs: Translated = {
       signIn:
         "Muda wa kuingia kwenye kisanduku hiki cha barua umekwisha. Ingia tena kwenye Miunganisho ya Bot.",
       unreadable:
-        "Huduma ya barua pepe haikutoa jibu ambalo Novogent inaweza kulisoma. Jaribu tena.",
+        "Huduma ya barua pepe haikutoa jibu ambalo Helpovi inaweza kulisoma. Jaribu tena.",
       account:
-        "Kisanduku kingine cha barua kimejibu badala ya ulichochagua, kwa hiyo Novogent imesimama na haikuhifadhi chochote.",
+        "Kisanduku kingine cha barua kimejibu badala ya ulichochagua, kwa hiyo Helpovi imesimama na haikuhifadhi chochote.",
       signedOut:
         "Hujaingia kwenye akaunti ya akili bandia ya Bot huyu. Ingia tena kwenye Mipangilio > Modeli.",
       model: "Huduma ya akili bandia ya Bot haikutoa jibu linaloweza kutumika. Jaribu tena.",

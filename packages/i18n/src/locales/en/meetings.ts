@@ -23,7 +23,7 @@ export const meetings = {
   },
   unfit: {
     title: "{{name}} can’t join calls here",
-    body: "Its computer, or the version of the Google Meet add-on on it, doesn’t work with this. An update of Novogent may bring it back.",
+    body: "Its computer, or the version of the Google Meet add-on on it, doesn’t work with this. An update of Helpovi may bring it back.",
   },
   away: "{{name}}’s computer doesn’t answer right now, so it can’t join a call.",
   noRight:

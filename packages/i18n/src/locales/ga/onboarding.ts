@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Ná bac leis",
   welcome: {
-    title: "Seo é Novogent",
+    title: "Seo é Helpovi",
     body: "Botanna a oibríonn duit ar do ríomhaire féin.",
     start: "Tosaigh",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Cuir do chuma féin air",
     body: "Roghnaigh teanga agus cuma. Is féidir iad a athrú am ar bith sna socruithe.",
     detected: "Tógtha ó theanga an ghléis seo.",
-    fallback: "Níl teanga an ghléis seo ag Novogent fós, mar sin tosaíonn sé i mBéarla.",
+    fallback: "Níl teanga an ghléis seo ag Helpovi fós, mar sin tosaíonn sé i mBéarla.",
     continue: "Lean ar aghaidh",
   },
   ready: {
     title: "Á ullmhú",
-    body: "Tá Novogent ag ceangal le Hermes.",
+    body: "Tá Helpovi ag ceangal le Hermes.",
     slow: "Níl sé réidh fós. Tógann sé nóiméad nó dhó uaireanta an chéad uair.",
     failedTitle: "Níl Hermes ag freagairt",
     failedBody:
-      "Ní féidir le freastalaí Novogent teacht ar Hermes. Féach an bhfuil Hermes ag rith agus bain triail eile as.",
+      "Ní féidir le freastalaí Helpovi teacht ar Hermes. Féach an bhfuil Hermes ag rith agus bain triail eile as.",
     retry: "Bain triail eile as",
     later: "Ná bac leis anois",
   },
@@ -44,7 +44,7 @@ export const onboarding: Translated = {
     body: "Is leis an mBot seo a bheidh do chéad chomhrá. Is féidir a ainm a athrú am ar bith.",
   },
   purpose: {
-    title: "Cad ba mhaith leat a dhéanamh le Novogent?",
+    title: "Cad ba mhaith leat a dhéanamh le Helpovi?",
     body: "Múnlaíonn do rogha an roghchlár agus an chéad chomhrá le do Bhot. Tá gach gné ar fáil duit ar aon nós.",
     personal: {
       title: "Cúntóir pearsanta",
@@ -113,7 +113,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Tá an spás oibre fós á shocrú",
-    body: "Níl an duine a shuiteáil Novogent críochnaithe fós. Leanfaidh an leathanach seo ar aghaidh uaidh féin nuair a bheidh an socrú déanta.",
+    body: "Níl an duine a shuiteáil Helpovi críochnaithe fós. Leanfaidh an leathanach seo ar aghaidh uaidh féin nuair a bheidh an socrú déanta.",
     model: "Fós le teacht: samhail do na Botanna le smaoineamh léi.",
     bot: "Tá an príomh-Bhot fós á ullmhú.",
     lookAround: "Féach timpeall mar sin féin",

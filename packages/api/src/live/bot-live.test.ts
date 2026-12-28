@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { BotEvent, botModels } from "@novogent/hermes";
+import type { BotEvent, botModels } from "@helpovi/hermes";
 
 import type { BusyInput } from "../schemas/bots";
 import type { ChatEvent } from "../schemas/chat";

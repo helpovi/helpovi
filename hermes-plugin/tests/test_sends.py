@@ -10,7 +10,7 @@ PLUGIN_DIR = Path(__file__).resolve().parent.parent
 
 
 def load_sends():
-    spec = importlib.util.spec_from_file_location("novogent_plugin_sends", PLUGIN_DIR / "sends.py")
+    spec = importlib.util.spec_from_file_location("helpovi_plugin_sends", PLUGIN_DIR / "sends.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -22,7 +22,7 @@ CALL = {"agent": "http://127.0.0.1:9/", "message": "Our quote is $1,200."}
 
 
 class Server:
-    """Answers `hold_send` the way the Novogent server's tool route does (`{"ok": true, "result": ...}`,
+    """Answers `hold_send` the way the Helpovi server's tool route does (`{"ok": true, "result": ...}`,
     or `{"ok": false, "error": ...}` from `call_server`), and keeps every call it got."""
 
     def __init__(self, result=None, error=None):
@@ -40,8 +40,8 @@ class CheckTest(unittest.TestCase):
         self.root = Path(tempfile.mkdtemp())
 
     def hold(self, on):
-        (self.root / "novogent").mkdir(exist_ok=True)
-        (self.root / "novogent" / sends.HOLD_FILE).write_text(
+        (self.root / "helpovi").mkdir(exist_ok=True)
+        (self.root / "helpovi" / sends.HOLD_FILE).write_text(
             json.dumps({"hold": on}), encoding="utf-8"
         )
 
@@ -58,7 +58,7 @@ class CheckTest(unittest.TestCase):
 
     def test_a_policy_that_lets_sends_out_still_holds_what_the_server_holds(self):
         self.hold(False)
-        for server in (Server({"release": True}), Server(error="Novogent is not running.")):
+        for server in (Server({"release": True}), Server(error="Helpovi is not running.")):
             self.assertIsNone(sends.check(self.root, "iris", "a2a_call", CALL, server))
             self.assertEqual(len(server.calls), 1)
         held = Server({"held": True, "message": "Held."})
@@ -109,11 +109,11 @@ class CheckTest(unittest.TestCase):
 
     def test_a_draft_that_cannot_be_recorded_is_not_sent(self):
         self.hold(True)
-        server = Server(error="Novogent is not running.")
+        server = Server(error="Helpovi is not running.")
         verdict = sends.check(self.root, "iris", "a2a_call", CALL, server)
         self.assertEqual(verdict["action"], "block")
         self.assertIn("was not sent", verdict["message"])
-        self.assertIn("Novogent is not running.", verdict["message"])
+        self.assertIn("Helpovi is not running.", verdict["message"])
 
     def test_an_answer_without_a_result_is_not_sent(self):
         self.hold(True)
@@ -198,7 +198,7 @@ class CheckTest(unittest.TestCase):
 
     def test_a_policy_file_that_cannot_be_read_holds(self):
         self.hold(True)
-        (self.root / "novogent" / sends.HOLD_FILE).write_text("{", encoding="utf-8")
+        (self.root / "helpovi" / sends.HOLD_FILE).write_text("{", encoding="utf-8")
         self.assertTrue(sends.holds(self.root))
 
     def test_the_fingerprint_names_the_exact_call(self):

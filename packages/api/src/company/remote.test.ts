@@ -5,12 +5,12 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { test } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
-import { authoredSubmission, HermesHub } from "@novogent/hermes";
-import { HERMES_MIN_VERSION } from "@novogent/hermes/install";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { authoredSubmission, HermesHub } from "@helpovi/hermes";
+import { HERMES_MIN_VERSION } from "@helpovi/hermes/install";
 import { AsyncIteratorClass, createRouterClient } from "@orpc/server";
 
-import { NOVOGENT_VERSION } from "../version";
+import { HELPOVI_VERSION } from "../version";
 import { BindingError, type BoundProfile } from "./bindings";
 import {
   PEER_CONCURRENCY,
@@ -28,7 +28,7 @@ import { RemoteHome } from "./remote";
 const session: PeerSession = {
   company: randomUUID(),
   connection: randomUUID(),
-  version: NOVOGENT_VERSION,
+  version: HELPOVI_VERSION,
   installation: "a".repeat(32),
   hermes: HERMES_MIN_VERSION,
 };

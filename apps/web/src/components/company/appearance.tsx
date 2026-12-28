@@ -1,4 +1,4 @@
-import { hueName } from "@novogent/core";
+import { hueName } from "@helpovi/core";
 import {
   COMPANY_NAME_MAX,
   useCompanyColour,
@@ -6,12 +6,12 @@ import {
   useCompanyLook,
   useCompanyNameForm,
   type CompanyLook,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
-import { BOT_HUES, hueHex, inkOn } from "@novogent/tokens";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
+import { BOT_HUES, hueHex, inkOn } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 import { ImagePlus } from "lucide-react";
 import { useEffect, useId, type CSSProperties, type ReactNode } from "react";
 
@@ -207,7 +207,7 @@ export function CompanyLogo() {
 
 /**
  * The browser tab shows the company's logo once it has one, so a person with several companies
- * open tells their tabs apart; Novogent's icon comes back when the logo goes.
+ * open tells their tabs apart; Helpovi's icon comes back when the logo goes.
  */
 export function useCompanyFavicon(): void {
   const logo = useCompanyLook()?.logo ?? null;

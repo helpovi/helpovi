@@ -1,4 +1,4 @@
-import type { ShareAsk, ShareOutcome } from "@novogent/api/schemas/memory-shares";
+import type { ShareAsk, ShareOutcome } from "@helpovi/api/schemas/memory-shares";
 
 /**
  * What the card of a sentence a Bot asks a person to share shows. `hidden`: the chat does not hold

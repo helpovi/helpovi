@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "حفظ خادم نماذج لكل البوتات",
       },
       backups: {
-        restore: "استبدال كل محتوى Novogent هذا بنسخة احتياطية، ثم إعادة تشغيله",
+        restore: "استبدال كل محتوى Helpovi هذا بنسخة احتياطية، ثم إعادة تشغيله",
         setS3: "تحديد مساحة التخزين التي تُرفع إليها النسخ الاحتياطية",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "فتح قفل تطبيق لإدارة كلمات المرور",
       },
       remoteAccess: {
-        change: "تغيير طريقة الوصول إلى Novogent من الخارج",
+        change: "تغيير طريقة الوصول إلى Helpovi من الخارج",
       },
       routines: {
         saveHook: "إعداد Webhook لروتين مع مفتاحه السري",
@@ -99,7 +99,7 @@ export const asks: Translated = {
     answeredLine: "حصل البوت {{name}} على ما طلبه هنا.",
     forbidden: "هذا متاح للمالكين فقط",
     forbiddenLine:
-      "يغيّر هذا إعدادًا يشمل نسخة Novogent هذه بأكملها. اطلب من أحد المالكين فتح هذه المحادثة.",
+      "يغيّر هذا إعدادًا يشمل نسخة Helpovi هذه بأكملها. اطلب من أحد المالكين فتح هذه المحادثة.",
     failed: "تعذّر الإرسال. حاول مرة أخرى.",
   },
   scan: {

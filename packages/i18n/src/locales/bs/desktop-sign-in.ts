@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Prijava u aplikaciju",
     signInFirst: "Prvo se prijavite ovdje. Zatim odobrite kod koji prikazuje aplikacija.",
-    body: "Aplikacija Novogent traži prijavu na račun {{name}}. Odobrite samo ako vaša aplikacija upravo sada prikazuje isti ovaj kod.",
+    body: "Aplikacija Helpovi traži prijavu na račun {{name}}. Odobrite samo ako vaša aplikacija upravo sada prikazuje isti ovaj kod.",
     approve: "Odobri",
     deny: "Odbij",
     working: "Čuvanje…",

@@ -1,7 +1,7 @@
-import type { TouchedRoutine } from "@novogent/core";
-import { useServerOutage } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { TouchedRoutine } from "@helpovi/core";
+import { useServerOutage } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { PowerOff, WifiOff } from "lucide-react";
 

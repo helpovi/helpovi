@@ -1,8 +1,8 @@
-import { RawText as Text } from "@novogent/ui-native/components/text";
-import type { NamedPerson } from "@novogent/api/schemas/groups";
-import { mentionRanges, type Mentionable, namedMarks, type RosterRow } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
+import { RawText as Text } from "@helpovi/ui-native/components/text";
+import type { NamedPerson } from "@helpovi/api/schemas/groups";
+import { mentionRanges, type Mentionable, namedMarks, type RosterRow } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
 import { createContext, memo, type ReactNode, useContext } from "react";
 
 import { BotFace } from "@/components/bot-face";

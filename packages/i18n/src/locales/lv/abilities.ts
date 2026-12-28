@@ -83,7 +83,7 @@ export const abilities: Translated = {
     installFailed: "Neizdevās instalēt. Mēģiniet vēlreiz.",
     blocked: "Hermes tajā atrada kaut ko bīstamu, tāpēc to nevar instalēt.",
     ownerOnly:
-      "Prasmes var instalēt tikai cilvēks, kurš instalēja Novogent, jo tās pievieno citu rakstītus failus.",
+      "Prasmes var instalēt tikai cilvēks, kurš instalēja Helpovi, jo tās pievieno citu rakstītus failus.",
     trust: {
       builtin: "No Hermes",
       trusted: "No uzticama avota",
@@ -107,7 +107,7 @@ export const abilities: Translated = {
     empty: "Spraudņu vēl nav. Ar spraudņiem no Hermes kataloga {{name}} iegūst jaunus rīkus.",
     open: "Atrast spraudņus",
     ownerOnly:
-      "Ieslēgt un izslēgt spraudņus var tikai cilvēks, kurš instalēja Novogent, jo tie serverī palaiž savu kodu.",
+      "Ieslēgt un izslēgt spraudņus var tikai cilvēks, kurš instalēja Helpovi, jo tie serverī palaiž savu kodu.",
     changeFailed: "Neizdevās mainīt spraudni {{plugin}}. Mēģiniet vēlreiz.",
     removed: "Pēc instalēšanas izņemts no Hermes kataloga",
     fromGit: "Instalēts no savas adreses, nevis kataloga",
@@ -179,7 +179,7 @@ export const abilities: Translated = {
         "Neizdevās instalēt. Iespējams, Hermes to pēc pārbaudes noraidīja vai neizdevās lejupielāde.",
       tooNew: "Tam vajadzīga jaunāka Hermes versija nekā šajā serverī.",
       ownerOnly:
-        "Spraudņus var instalēt tikai cilvēks, kurš instalēja Novogent, jo tie palaiž citu rakstītu kodu.",
+        "Spraudņus var instalēt tikai cilvēks, kurš instalēja Helpovi, jo tie palaiž citu rakstītu kodu.",
       tier: {
         official: "Veidoja Hermes",
         verified: "Pārbaudīja Hermes",
@@ -240,7 +240,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Teksts ir viens visiem Botiem, kas to izmanto, tāpēc to var mainīt tikai darbvietas īpašnieks. Saviem Botiem to joprojām varat ieslēgt un izslēgt.",
     ownerOnly:
-      "Ieslēgt to citiem Botiem var tikai cilvēks, kurš instalēja Novogent, jo to rakstīja citi.",
+      "Ieslēgt to citiem Botiem var tikai cilvēks, kurš instalēja Helpovi, jo to rakstīja citi.",
   },
   skill: {
     content: "Saturs",
@@ -278,7 +278,7 @@ export const abilities: Translated = {
     setUp: "Iestatīt",
     setUpInModels: "Iestatīt lapā „Modeļi”",
     ownerOnly:
-      "To var ieslēgt tikai cilvēks, kurš instalēja Novogent, jo serverī tiks instalēta lietotne.",
+      "To var ieslēgt tikai cilvēks, kurš instalēja Helpovi, jo serverī tiks instalēta lietotne.",
     settingUp: "{{name}} sagatavo rīku „{{tool}}”. Tas var ilgt dažas minūtes.",
     changeFailed: "Neizdevās mainīt rīku „{{tool}}”. Mēģiniet vēlreiz.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -297,8 +297,8 @@ export const abilities: Translated = {
     loadFailed: "Pašlaik nevar ielādēt pakalpojumus.",
     none: "Šim rīkam nav pakalpojumu, no kā izvēlēties.",
     onlyElsewhere:
-      "Visos šim derīgajos pakalpojumos jāpierakstās, bet no šejienes Novogent to nevar: {{services}}.",
-    elsewhere: "Der arī šie, bet no šejienes Novogent tajos nevar pierakstīties: {{services}}.",
+      "Visos šim derīgajos pakalpojumos jāpierakstās, bet no šejienes Helpovi to nevar: {{services}}.",
+    elsewhere: "Der arī šie, bet no šejienes Helpovi tajos nevar pierakstīties: {{services}}.",
     state: {
       ready: "Gatavs lietošanai.",
       values: "Vajadzīgas atslēgas.",
@@ -312,7 +312,7 @@ export const abilities: Translated = {
     save: "Saglabāt",
     saving: "Saglabā…",
     ownerOnly:
-      "Pakalpojumu var savienot tikai cilvēks, kurš instalēja Novogent, jo tā atslēgu lietošana var maksāt naudu.",
+      "Pakalpojumu var savienot tikai cilvēks, kurš instalēja Helpovi, jo tā atslēgu lietošana var maksāt naudu.",
     refused: "Hermes nepieņēma vienu no vērtībām. Pārbaudiet to un mēģiniet vēlreiz.",
     failed: "Neizdevās iestatīt. Mēģiniet vēlreiz.",
     stillNeeds: "Pakalpojumam {{service}} vēl vajadzīgas atslēgas.",

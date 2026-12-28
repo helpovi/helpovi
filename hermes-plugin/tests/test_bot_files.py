@@ -15,14 +15,14 @@ BORA = "b~" + "b" * 32
 class BotFilesTest(unittest.TestCase):
     def setUp(self):
         self.hermes = Path(tempfile.mkdtemp())
-        (self.hermes / "novogent").mkdir()
+        (self.hermes / "helpovi").mkdir()
 
     def told(self, profile):
         return files.workspace_for(self.hermes, profile)[1]
 
     def write_workspace(self, root, bot_ids, shared=True):
         data = {"root": root, "botIds": bot_ids, "shared": shared}
-        (self.hermes / "novogent" / files.WORKSPACE_FILE).write_text(json.dumps(data))
+        (self.hermes / "helpovi" / files.WORKSPACE_FILE).write_text(json.dumps(data))
 
     def test_a_bot_learns_its_own_folder_by_absolute_path(self):
         self.write_workspace("/srv/acme/work", {"ada": ADA, "bora": BORA})

@@ -1,8 +1,8 @@
 {
-  "name": "@novogent/cli",
+  "name": "@helpovi/cli",
   "version": "0.0.0",
   "private": true,
-  "description": "The novogent command: installs, runs, connects and updates Novogent on a company's machine.",
+  "description": "The helpovi command: installs, runs, connects and updates Helpovi on a company's machine.",
   "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "scripts": {
@@ -16,9 +16,9 @@
   },
   "devDependencies": {
     "@clack/prompts": "catalog:",
-    "@novogent/config": "workspace:*",
-    "@novogent/hermes": "workspace:*",
-    "@novogent/installer": "workspace:*",
+    "@helpovi/config": "workspace:*",
+    "@helpovi/hermes": "workspace:*",
+    "@helpovi/installer": "workspace:*",
     "@types/node": "catalog:",
     "toqr": "catalog:",
     "tsdown": "catalog:",

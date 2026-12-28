@@ -1,5 +1,5 @@
-import { RawText as Text } from "@novogent/ui-native/components/text";
-import { hasFormatting, splitMarks, splitThings } from "@novogent/core";
+import { RawText as Text } from "@helpovi/ui-native/components/text";
+import { hasFormatting, splitMarks, splitThings } from "@helpovi/core";
 import { memo, useMemo } from "react";
 import { Pressable, View } from "react-native";
 

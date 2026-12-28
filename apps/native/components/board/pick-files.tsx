@@ -1,4 +1,4 @@
-import { Button, IconButton } from "@novogent/ui-native/components/button";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
 import { Paperclip } from "lucide-react-native";
 import { useState } from "react";
 

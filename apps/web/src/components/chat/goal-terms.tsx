@@ -1,9 +1,9 @@
-import type { Goal } from "@novogent/api/schemas/chat";
-import { GOAL_TERMS, type BotChat } from "@novogent/core";
-import { useGoalTerms } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Textarea } from "@novogent/ui/components/field";
+import type { Goal } from "@helpovi/api/schemas/chat";
+import { GOAL_TERMS, type BotChat } from "@helpovi/core";
+import { useGoalTerms } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Textarea } from "@helpovi/ui/components/field";
 import { Target } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";

@@ -1,5 +1,5 @@
-import type { MarkMessage } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import type { MarkMessage } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { useCallback } from "react";
 import { toast } from "sonner";
 
@@ -17,7 +17,7 @@ export function useSentFrom(): MarkMessage {
   const { t } = useTranslation();
   return useCallback(
     async ({ botId, topic }) => {
-      const bridge = window.novogentDesktop;
+      const bridge = window.helpoviDesktop;
       if (!bridge?.markMessage) return {};
       const mark = await Promise.race([
         bridge.markMessage({ botId, topic }).catch(() => null),

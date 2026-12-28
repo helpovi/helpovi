@@ -4,8 +4,8 @@ import { rpc } from "../../src/account.ts";
 import { unreached } from "../../src/capture.ts";
 import { expect, test } from "../../src/test.ts";
 
-// Remote access as the run's owner, on the stack's scratch installation (`NOVOGENT_HOME`, without
-// a service): the page shows how people reach Novogent, refuses a malformed address before anything
+// Remote access as the run's owner, on the stack's scratch installation (`HELPOVI_HOME`, without
+// a service): the page shows how people reach Helpovi, refuses a malformed address before anything
 // is set up, and switches to an own domain behind a reverse proxy, which the installation saves
 // for its next start. Nothing reaches Cloudflare or Tailscale. Elements are found by id, role and
 // value, never by translated text.
@@ -26,12 +26,12 @@ async function open(page: Page): Promise<void> {
 async function switchToProxy(page: Page): Promise<void> {
   await open(page);
   await choose(page, "proxy");
-  await field(page).fill("https://novogent.example.test", ACT);
+  await field(page).fill("https://helpovi.example.test", ACT);
   await form(page).locator('button[type="submit"]').click(ACT);
   await expect(page.locator("#remote-access-done")).toBeVisible({ timeout: 60_000 });
 }
 
-test("Settings leads the owner to remote access, which names the way people reach Novogent now", async ({
+test("Settings leads the owner to remote access, which names the way people reach Helpovi now", async ({
   page,
   capture,
   stack,
@@ -85,7 +85,7 @@ test("switching to an own domain saves it and shows the proxy's settings", async
   owner,
 }) => {
   await switchToProxy(page);
-  await expect(page.locator("#remote-access-done pre")).toContainText("novogent.example.test");
+  await expect(page.locator("#remote-access-done pre")).toContainText("helpovi.example.test");
   await capture("remote-access-saved", switchToProxy);
   const { cookies } = await owner.session();
   const status = (await rpc(stack, "remoteAccess/status", undefined, cookies)) as { kind?: string };

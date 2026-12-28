@@ -1,4 +1,4 @@
-import { claimCheck, type HermesHub } from "@novogent/hermes";
+import { claimCheck, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 /** The most sentences of one text that are compared, and the most calls they are compared with. */

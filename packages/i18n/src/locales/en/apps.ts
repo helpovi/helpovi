@@ -80,9 +80,9 @@ export const apps = {
     preview: "The photo you took",
     limit: "A recording lasts at most 10 minutes.",
     refused:
-      "This device does not let Novogent use it. Allow it in the browser’s or the device’s settings, then try again.",
-    missing: "This device has none that Novogent can use.",
-    insecure: "It works only when Novogent is open at an https address.",
+      "This device does not let Helpovi use it. Allow it in the browser’s or the device’s settings, then try again.",
+    missing: "This device has none that Helpovi can use.",
+    insecure: "It works only when Helpovi is open at an https address.",
     failed: "It could not be started. Another app may be using it.",
     retry: "Try again",
   },

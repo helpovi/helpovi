@@ -1,11 +1,11 @@
 {
-  "extends": "@novogent/config/tsconfig.base.json",
+  "extends": "@helpovi/config/tsconfig.base.json",
   "compilerOptions": {
     "jsx": "react-jsx",
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "types": [],
     "paths": {
-      "@novogent/ui/*": ["./src/*"]
+      "@helpovi/ui/*": ["./src/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"],

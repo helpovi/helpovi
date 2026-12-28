@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { GoalsState, GoalView, ProjectView, WorkItem } from "@novogent/api/schemas/goals";
-import { countsUp, dayKey, goalTrend, type GoalTrend } from "@novogent/core";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { GoalsState, GoalView, ProjectView, WorkItem } from "@helpovi/api/schemas/goals";
+import { countsUp, dayKey, goalTrend, type GoalTrend } from "@helpovi/core";
 import {
   goalOwners,
   goalShare,
@@ -19,13 +19,13 @@ import {
   workTally,
   type WorkStatus,
   useSayBot,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, iconButtonVariants } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, iconButtonVariants } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowDownRight,

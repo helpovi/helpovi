@@ -127,9 +127,9 @@ export const READINESS_REASONS = [
 export const readinessReasonSchema = z.enum(READINESS_REASONS);
 export type ReadinessReason = z.infer<typeof readinessReasonSchema>;
 
-/** One way to fix an item: the procedure that does it (null when nothing in Novogent does). */
+/** One way to fix an item: the procedure that does it (null when nothing in Helpovi does). */
 export const readinessFixSchema = z.object({
-  /** The action's dotted name, as `run_novogent_action` takes it. */
+  /** The action's dotted name, as `run_helpovi_action` takes it. */
   action: z.string().nullable(),
   input: fixInputSchema,
   /** The Bot the fix is for, when it is one Bot's. */

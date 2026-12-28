@@ -43,7 +43,7 @@ export const security: Translated = {
   authenticator: {
     title: "Auðkenningarforrit",
     footer:
-      "Á eftir lykilorðinu biður Novogent um kóðann sem forrit í símanum sýnir. Aðgangslykill þarf engan kóða.",
+      "Á eftir lykilorðinu biður Helpovi um kóðann sem forrit í símanum sýnir. Aðgangslykill þarf engan kóða.",
     on: "Kveikt",
     off: "Slökkt",
     needsPassword: "Veldu fyrst lykilorð. Aðgangslykill þarf engan kóða.",
@@ -62,12 +62,12 @@ export const security: Translated = {
     download: "Sækja",
     share: "Vista eða deila",
     saved: "Ég hef geymt þá",
-    fileName: "novogent-varakodar",
-    appTitle: "Bættu Novogent við forritið þitt",
+    fileName: "helpovi-varakodar",
+    appTitle: "Bættu Helpovi við forritið þitt",
     appBody:
       "Skannaðu þetta með auðkenningarforritinu og sláðu svo inn sex tölustafina sem það sýnir.",
     appHere:
-      "Bættu Novogent við auðkenningarforritið í þessum síma og sláðu svo inn sex tölustafina sem það sýnir.",
+      "Bættu Helpovi við auðkenningarforritið í þessum síma og sláðu svo inn sex tölustafina sem það sýnir.",
     openApp: "Opna í forritinu",
     noApp:
       "Ekkert forrit í þessum síma tekur við lyklinum. Afritaðu hann og bættu honum við handvirkt.",
@@ -85,17 +85,17 @@ export const security: Translated = {
     scan: "Skannaðu þennan kóða með símanum. Hann virkar einu sinni í fimm mínútur og skráir símann inn í þínu nafni. Sýndu hann engum öðrum.",
     done: "Síminn þinn er innskráður.",
     unreachable:
-      "Sími nær ekki enn sambandi við þetta Novogent því það svarar aðeins á eigin tölvu. Eigandinn getur breytt því undir Stillingar > Fjaraðgangur.",
+      "Sími nær ekki enn sambandi við þetta Helpovi því það svarar aðeins á eigin tölvu. Eigandinn getur breytt því undir Stillingar > Fjaraðgangur.",
     failed: "Ekki tókst að búa til kóðann. Athugaðu tenginguna og reyndu aftur.",
   },
   devices: {
-    phoneApp: "Símaforrit Novogent",
+    phoneApp: "Símaforrit Helpovi",
     title: "Tæki",
     footer:
       "Þegar þú skráir tæki út lýkur innskráningunni þar. Hægt er að skrá sig aftur inn á því.",
     thisDevice: "Þetta tæki",
     lastActive: "Síðast í notkun: {{time}}",
-    desktop: "Novogent-tölvuforritið",
+    desktop: "Helpovi-tölvuforritið",
     unknown: "Óþekkt tæki",
     signOut: "Skrá út",
     signOutOthers: "Skrá út á öllum öðrum tækjum",

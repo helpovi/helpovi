@@ -1,4 +1,4 @@
-import type { LocalJob, LocalModel } from "@novogent/api/schemas/local-models";
+import type { LocalJob, LocalModel } from "@helpovi/api/schemas/local-models";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";

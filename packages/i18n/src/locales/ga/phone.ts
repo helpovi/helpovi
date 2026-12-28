@@ -5,19 +5,19 @@ export const phone: Translated = {
     signedIn: "Logáilte isteach mar {{name}}",
     workspaces: "Do spásanna oibre",
     remove: "Bain den ghuthán seo",
-    connected: "Tá Novogent ag {{host}}.",
+    connected: "Tá Helpovi ag {{host}}.",
     offline:
       "Níor fhreagair {{host}}. Féach an bhfuil ceangal agat, nó an bhfuil an freastalaí ar siúl.",
     serverTooOld: {
       title: "Tá nuashonrú ag teastáil ón spás oibre seo",
-      body: "Tá Novogent níos sine ag rith ag {{host}} ná mar a oibríonn an aip seo leis. Tá an t-úinéir in ann é a nuashonrú ar an ngréasán, faoi Socruithe > Freastalaí.",
+      body: "Tá Helpovi níos sine ag rith ag {{host}} ná mar a oibríonn an aip seo leis. Tá an t-úinéir in ann é a nuashonrú ar an ngréasán, faoi Socruithe > Freastalaí.",
     },
     appTooOld: {
       title: "Tá nuashonrú ag teastáil ón aip seo",
       reopen:
-        "Tá Novogent níos nuaí ag rith ag {{host}} agus tá an nuashonrú aige. Dún an aip agus oscail arís í.",
+        "Tá Helpovi níos nuaí ag rith ag {{host}} agus tá an nuashonrú aige. Dún an aip agus oscail arís í.",
       install:
-        "Tá Novogent níos nuaí ag rith ag {{host}} ná mar a oibríonn an aip seo leis. Suiteáil an aip is nuaí, ansin oscail arís í.",
+        "Tá Helpovi níos nuaí ag rith ag {{host}} ná mar a oibríonn an aip seo leis. Suiteáil an aip is nuaí, ansin oscail arís í.",
     },
   },
   signIn: {
@@ -34,7 +34,7 @@ export const phone: Translated = {
     scan: "Scan cód",
     where:
       "Ar ríomhaire a bhfuil tú logáilte isteach air, oscail Socruithe > Logáil isteach agus slándáil, agus taispeáin cód.",
-    body: "Ná lean ar aghaidh ach má scan tú cód anois díreach ó do Novogent féin.",
+    body: "Ná lean ar aghaidh ach má scan tú cód anois díreach ó do Helpovi féin.",
     noCamera:
       "Níl cead ag an aip an ceamara a úsáid. Ceadaigh é i socruithe do ghutháin, nó scríobh an seoladh.",
     unreachable:
@@ -50,9 +50,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Iarrann an aip d’aghaidh, do mhéarlorg nó glas an scáileáin nuair a fhilleann tú uirthi. Folaíonn malartóir na n-aipeanna a bhfuil uirthi, agus tá seatanna scáileáin den aip múchta.",
     noPasscode: "Socraigh glas scáileáin i socruithe do ghutháin ar dtús.",
-    locked: "Tá Novogent faoi ghlas",
+    locked: "Tá Helpovi faoi ghlas",
     unlock: "Díghlasáil",
-    ask: "Díghlasáil Novogent",
+    ask: "Díghlasáil Helpovi",
   },
   files: {
     from: "Cad as?",
@@ -75,12 +75,12 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Cuireann do ghuthán bac ar fhógraí Novogent. Ceadaigh iad i socruithe do ghutháin, ansin cuir é seo ar siúl.",
+      "Cuireann do ghuthán bac ar fhógraí Helpovi. Ceadaigh iad i socruithe do ghutháin, ansin cuir é seo ar siúl.",
     noPush:
       "Níorbh fhéidir leis an nguthán seo clárú d’fhógraí le Google Play. Bain triail eile as níos déanaí.",
-    general: "Tá scéala agat. Oscail Novogent chun é a fheiceáil.",
+    general: "Tá scéala agat. Oscail Helpovi chun é a fheiceáil.",
     sending: "Do fhreagra á sheoladh",
-    failed: "Níor glacadh le do fhreagra. Oscail Novogent chun freagairt.",
+    failed: "Níor glacadh le do fhreagra. Oscail Helpovi chun freagairt.",
     gone: "Níl an rud ar bhain an fógra seo leis anseo a thuilleadh.",
     channel: {
       requests: "Iarratais agus cinntí",
@@ -93,7 +93,7 @@ export const phone: Translated = {
   progress: {
     channel: "Botanna ag obair",
     stopping: "Á stopadh",
-    failed: "Níorbh fhéidir stopadh. Oscail Novogent",
+    failed: "Níorbh fhéidir stopadh. Oscail Helpovi",
   },
   board: {
     choose: "Roghnaigh",
@@ -135,9 +135,9 @@ export const phone: Translated = {
     sendLink: "Seol an nasc",
     openPhoneSettings: "Oscail socruithe an ghutháin",
     notifyAlways:
-      "Cuireann Novogent in iúl duit nuair a chríochnaíonn Bot, nuair a bhíonn sé ag fanacht leat nó nuair a bhíonn scéala ó ghnáthamh aige, fiú nuair atá sé dúnta.",
+      "Cuireann Helpovi in iúl duit nuair a chríochnaíonn Bot, nuair a bhíonn sé ag fanacht leat nó nuair a bhíonn scéala ó ghnáthamh aige, fiú nuair atá sé dúnta.",
     notifyWhileOpen:
-      "Cuireann Novogent in iúl duit nuair a chríochnaíonn Bot, nuair a bhíonn sé ag fanacht leat nó nuair a bhíonn scéala ó ghnáthamh aige, fad atá an aip oscailte. Nuair atá sí dúnta, ní thagann aon rud anseo.",
+      "Cuireann Helpovi in iúl duit nuair a chríochnaíonn Bot, nuair a bhíonn sé ag fanacht leat nó nuair a bhíonn scéala ó ghnáthamh aige, fad atá an aip oscailte. Nuair atá sí dúnta, ní thagann aon rud anseo.",
     notifyUnsupported:
       "Níl seirbhísí Google Play ar an nguthán seo. Is iad a iompraíonn fógraí, mar sin ní thagann aon cheann anseo.",
     menuHint:
@@ -179,9 +179,9 @@ export const phone: Translated = {
       "Caillfidh an guthán seo an spás oibre ag {{address}}. Ina dhiaidh sin, oscail anseo é ag {{next}}.",
     leavingPhoneThere:
       "Caillfidh an guthán seo an spás oibre. Ina dhiaidh sin ní osclóidh sé ach ar ríomhaire an fhreastalaí féin, ag http://localhost:{{port}}.",
-    elsewhere: "Tá Novogent ag bogadh go seoladh nua. Oscail ansin é i gceann nóiméid.",
+    elsewhere: "Tá Helpovi ag bogadh go seoladh nua. Oscail ansin é i gceann nóiméid.",
     onlyThere:
-      "Ní osclaíonn Novogent anois ach ar ríomhaire an fhreastalaí féin. Úsáid an seoladh seo ansin.",
+      "Ní osclaíonn Helpovi anois ach ar ríomhaire an fhreastalaí féin. Úsáid an seoladh seo ansin.",
     notThereYet:
       "Ní fhreagraíonn aon rud ag an seoladh nua ón nguthán seo fós. Bain triail eile as i gceann nóiméid.",
   },

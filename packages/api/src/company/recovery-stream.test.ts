@@ -5,16 +5,16 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { HermesHub } from "@novogent/hermes";
-import { HERMES_MIN_VERSION } from "@novogent/hermes/install";
-import type { CaptureRequest } from "@novogent/installer/backup";
+import { HermesHub } from "@helpovi/hermes";
+import { HERMES_MIN_VERSION } from "@helpovi/hermes/install";
+import type { CaptureRequest } from "@helpovi/installer/backup";
 import { createRouterClient } from "@orpc/server";
 
 import { CHUNK_BYTES, digest } from "../files/attachments";
-import { NOVOGENT_VERSION } from "../version";
+import { HELPOVI_VERSION } from "../version";
 import { BindingError } from "./bindings";
 import { PeerHost, peerDeadline, peerRequest, peerRouter, type PeerSession } from "./peer";
-import { KEEP_FREE_BYTES } from "@novogent/installer/backup";
+import { KEEP_FREE_BYTES } from "@helpovi/installer/backup";
 import { captureChunk, CaptureStream, receiveCapture } from "./recovery-stream";
 import { RemoteHome } from "./remote";
 
@@ -23,7 +23,7 @@ const session: PeerSession = {
   connection: randomUUID(),
   installation: "a".repeat(32),
   hermes: HERMES_MIN_VERSION,
-  version: NOVOGENT_VERSION,
+  version: HELPOVI_VERSION,
 };
 const request: CaptureRequest = {
   company: session.company,
@@ -39,7 +39,7 @@ const request: CaptureRequest = {
 };
 
 async function fixture(t: TestContext) {
-  const root = await mkdtemp(join(tmpdir(), "novogent-sealed-"));
+  const root = await mkdtemp(join(tmpdir(), "helpovi-sealed-"));
   const workspace = join(root, "workspace");
   await mkdir(workspace);
   const hub = new HermesHub({

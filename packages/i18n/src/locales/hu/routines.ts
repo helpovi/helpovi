@@ -76,7 +76,7 @@ export const routines: Translated = {
     unread: "Ritkábban fut, mert {{date}} óta senki sem olvasta",
     unreadPaused: "Szüneteltetve, mert {{date}} óta senki sem olvasta",
     unreadHelp:
-      "Amint valaki megnyit egy eredményt vagy a Bot csevegését, újra a szokásos időben fut, és a kimaradtakért azonnal is lefut egyszer. A Novogent azt jegyzi meg, hogy valaki olvasta, azt soha nem, hogy ki.",
+      "Amint valaki megnyit egy eredményt vagy a Bot csevegését, újra a szokásos időben fut, és a kimaradtakért azonnal is lefut egyszer. A Helpovi azt jegyzi meg, hogy valaki olvasta, azt soha nem, hogy ki.",
     asBefore: "Fusson, mint eddig",
     skip: "E futás kihagyása",
     skipFor: "{{routine}}: e futás kihagyása",
@@ -332,7 +332,7 @@ export const routines: Translated = {
     watches: "Figyelt oldal",
     watchesPage: "{{page}}. A futás csak akkor ébreszti a Botot, ha ez az oldal megváltozott.",
     runsFirst: "Előbb ez fut le",
-    runsFirstOutside: "{{file}} (a Novogenten kívül megadva)",
+    runsFirstOutside: "{{file}} (a Helpovin kívül megadva)",
     runsFirstChanged:
       "A fájl vagy egy mellette lévő megváltozott, mióta beállították, ezért nem fut le, amíg egy tulajdonos újra nem menti.",
     afterChanges: {

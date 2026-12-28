@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "Botas {{name}} čia negali jungtis į skambučius",
-    body: "Jo kompiuteris arba jame esanti „Google Meet“ priedo versija tam netinka. „Novogent“ atnaujinimas gali tai sugrąžinti.",
+    body: "Jo kompiuteris arba jame esanti „Google Meet“ priedo versija tam netinka. „Helpovi“ atnaujinimas gali tai sugrąžinti.",
   },
   away: "Boto {{name}} kompiuteris šiuo metu neatsako, todėl jis negali prisijungti prie skambučio.",
   noRight:

@@ -169,9 +169,9 @@ export const mail: Translated = {
     files: "Vedlagt: {{files}}",
   },
   letter: {
-    answer: "{{name}} har besvaret det i Novogent. Hele samtalen: {{url}}",
-    confirmSubject: "Bekræft din mailadresse til Novogent",
+    answer: "{{name}} har besvaret det i Helpovi. Hele samtalen: {{url}}",
+    confirmSubject: "Bekræft din mailadresse til Helpovi",
     confirm:
-      "Hej,\n\nbekræfter du {{address}}, kan du videresende mails til {{name}} derfra og få svaret her.\n\nÅbn dette link, mens du er logget ind på din egen Novogent-konto. Det virker i en dag:\n{{url}}\n\nVed du ikke, hvad det drejer sig om, så gør ingenting.",
+      "Hej,\n\nbekræfter du {{address}}, kan du videresende mails til {{name}} derfra og få svaret her.\n\nÅbn dette link, mens du er logget ind på din egen Helpovi-konto. Det virker i en dag:\n{{url}}\n\nVed du ikke, hvad det drejer sig om, så gør ingenting.",
   },
 };

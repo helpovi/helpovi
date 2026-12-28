@@ -11,7 +11,7 @@ import z from "zod";
  */
 export function passwordFallback(): BetterAuthPlugin {
   return {
-    id: "novogent-password-fallback",
+    id: "helpovi-password-fallback",
     endpoints: {
       setFallbackPassword: createAuthEndpoint(
         "/password/set",

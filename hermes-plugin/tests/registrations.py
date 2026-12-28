@@ -40,11 +40,11 @@ class Recorder:
 
 def module(name: str):
     """One of the plugin's modules, loaded inside a package as Hermes loads it."""
-    package = types.ModuleType("novogent_plugin")
+    package = types.ModuleType("helpovi_plugin")
     package.__path__ = [str(PLUGIN_DIR)]
     package.__file__ = str(PLUGIN_DIR / "__init__.py")
-    sys.modules.setdefault("novogent_plugin", package)
-    return importlib.import_module(f"novogent_plugin.{name}")
+    sys.modules.setdefault("helpovi_plugin", package)
+    return importlib.import_module(f"helpovi_plugin.{name}")
 
 
 def registrations() -> Recorder:

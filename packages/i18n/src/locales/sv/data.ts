@@ -24,7 +24,7 @@ export const data: Translated = {
     place: "Var den finns",
     file: "{{file}} i Filer",
     app: "Poster i appen {{app}}",
-    outside: "Utanför Novogent",
+    outside: "Utanför Helpovi",
     source: "Var den kommer ifrån",
     freshAt: "Senast rätt",
     keeper: "Sköts av",

@@ -1,16 +1,16 @@
-import type { ReadinessItem, ReadinessItemId } from "@novogent/api/schemas/setup";
+import type { ReadinessItem, ReadinessItemId } from "@helpovi/api/schemas/setup";
 import {
   firstInput,
   READINESS_GROUPS,
   type ReadinessGroup,
   readinessPlace,
   type ReadinessPlace,
-} from "@novogent/core";
-import { useReadiness } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { MainAction } from "@novogent/ui-native/components/button";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
+} from "@helpovi/core";
+import { useReadiness } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { MainAction } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
 import {
   Archive,
   Bell,

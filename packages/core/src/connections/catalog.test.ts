@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { BotConnection } from "@novogent/api/schemas/connections";
+import type { BotConnection } from "@helpovi/api/schemas/connections";
 
 import {
   arrangeConnections,

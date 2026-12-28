@@ -24,7 +24,7 @@ afterEach(() => {
 
 /** A repository fixture with two varlock schemas, so no rule reads the shared checkout. */
 const fixture = () => {
-  const root = mkdtempSync(join(tmpdir(), "novogent-write-guard-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-write-guard-"));
   scratch.push(root);
   const put = (path, text) => {
     mkdirSync(dirname(join(root, path)), { recursive: true });
@@ -166,7 +166,7 @@ describe("write-guard CLI", () => {
 });
 
 describe("classifyHostMemory refuses project knowledge in a host memory", () => {
-  const directory = "/home/agent/.claude/projects/-home-agent-novogent/memory";
+  const directory = "/home/agent/.claude/projects/-home-agent-helpovi/memory";
   // The shape Claude Code writes for a memory entry.
   const entry = (type) =>
     `---\nname: dev-hermes-uses-the-fake-model\ndescription: "the development Hermes always runs on the fake model"\nmetadata:\n  type: ${type}\n---\n\nThe development Hermes always runs on the fake model on 127.0.0.1:5734.\n`;

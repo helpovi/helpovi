@@ -7,7 +7,7 @@ export const readiness: Translated = {
     "Was diese Installation hat und was ihr noch fehlt. Um den Rest kümmert sich ein Admin.",
   ask: "Einrichtung an {{main}} übergeben",
   draft:
-    "Schließ die Einrichtung von Novogent ab: Prüfe, wie weit die Installation ist, richte ein, was du kannst, und sag mir, was nur ich erledigen kann.",
+    "Schließ die Einrichtung von Helpovi ab: Prüfe, wie weit die Installation ist, richte ein, was du kannst, und sag mir, was nur ich erledigen kann.",
   failed: "Wie weit die Installation ist, lässt sich gerade nicht feststellen.",
   allSet: "Alles Nötige ist eingerichtet.",
   todo_one: "{{count}} zu erledigen",
@@ -30,7 +30,7 @@ export const readiness: Translated = {
     start: "Einrichtung im Chat starten",
     again: "Einrichtung erneut starten",
     startLine: "{{main}} beginnt mit einer Arbeit für dich und bringt den Rest auf, wenn es zählt.",
-    draft: "Lass uns mit der Einrichtung von Novogent weitermachen.",
+    draft: "Lass uns mit der Einrichtung von Helpovi weitermachen.",
     failed: "An der Einrichtung hat sich nichts geändert. Versuch es noch einmal.",
   },
   groups: {
@@ -85,9 +85,9 @@ export const readiness: Translated = {
       "Aus. Dieser Server verbindet sich mit einem Gedächtnisdienst, der woanders läuft.",
     memorySettingUp: "Wird auf diesem Server eingerichtet.",
     memorySetupFailed: "Die Einrichtung auf diesem Server ist fehlgeschlagen.",
-    remoteReady: "Novogent ist von überall erreichbar.",
+    remoteReady: "Helpovi ist von überall erreichbar.",
     remoteLan: "Nur in diesem Netzwerk.",
-    remoteLocal: "Novogent ist nur auf diesem Computer erreichbar.",
+    remoteLocal: "Helpovi ist nur auf diesem Computer erreichbar.",
     remoteNotInstalled: "Wird dort eingestellt, wo dieser Server läuft.",
     backupsReady: "An, mit einer Kopie außerhalb dieses Computers.",
     backupsNoKey: "Aus, bis der Wiederherstellungsschlüssel erstellt ist.",
@@ -112,8 +112,8 @@ export const readiness: Translated = {
     hermesUpdateElsewhere:
       "Es gibt eine neuere Version. Aktualisiert wird sie dort, wo Hermes läuft.",
     hermesUntested:
-      "Aktuell für dieses Novogent. Eine neuere Version gibt es, sie ist aber noch nicht getestet.",
-    hermesAffects: "Mit der installierten Version funktionieren Teile von Novogent nicht.",
+      "Aktuell für dieses Helpovi. Eine neuere Version gibt es, sie ist aber noch nicht getestet.",
+    hermesAffects: "Mit der installierten Version funktionieren Teile von Helpovi nicht.",
     messagingNone: "Keiner verbunden.",
     messagingConnected_one: "{{count}} Messenger verbunden.",
     messagingConnected_other: "{{count}} Messenger verbunden.",

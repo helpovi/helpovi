@@ -488,7 +488,7 @@ export const chat: Translated = {
   picture: "Paveikslėlis, kurį atsiuntė {{name}}",
   pictureFailed: "Nepavyksta parodyti paveikslėlio",
   pictureElsewhere:
-    "Failas „{{name}}“ yra kompiuteryje, kuriame veikia „Novogent“, todėl čia jo parodyti negalima. Jį matysite to kompiuterio „Novogent“ programoje.",
+    "Failas „{{name}}“ yra kompiuteryje, kuriame veikia „Helpovi“, todėl čia jo parodyti negalima. Jį matysite to kompiuterio „Helpovi“ programoje.",
   pictureGone: "Failo „{{name}}“ šiame kompiuteryje nebėra.",
   replyFile: {
     download: "Atsisiųsti",
@@ -984,7 +984,7 @@ export const chat: Translated = {
       paused: "Darbo erdvė buvo pristabdyta.",
       budget: "Botas buvo pasiekęs biudžetą.",
       unreachable: "Boto pasiekti nepavyko.",
-      missed: "„Novogent“ tuo metu ir dar parą po to buvo išjungtas.",
+      missed: "„Helpovi“ tuo metu ir dar parą po to buvo išjungtas.",
       refused: "Pokalbis nepriėmė žinutės.",
       unknown: "Siunčiant nutrūko ryšys. Prieš siųsdami dar kartą, pažiūrėkite pokalbyje.",
       old: "Botas vėl veikia, bet žinutei daugiau nei para.",

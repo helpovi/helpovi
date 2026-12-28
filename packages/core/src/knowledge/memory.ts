@@ -1,4 +1,4 @@
-import type { MemoryEntry, MemoryKind, MemoryOverview } from "@novogent/api/schemas/memory";
+import type { MemoryEntry, MemoryKind, MemoryOverview } from "@helpovi/api/schemas/memory";
 
 /** The kinds in the order a screen shows them: about the work, then about people. */
 export const MEMORY_KINDS = ["work", "people"] as const satisfies readonly MemoryKind[];

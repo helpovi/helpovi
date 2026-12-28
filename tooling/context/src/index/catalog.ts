@@ -6,14 +6,14 @@ import { PATTERNS_FILE, ROOT_DIR, readRepoFile, repoFileExists } from "./paths";
 import type { AdrRecord, PatternRecord, ReferenceRecord } from "./types";
 
 const ADR_CATALOG = ".agents/README.md";
-const SKILL_DIR = ".agents/skills/novogent";
+const SKILL_DIR = ".agents/skills/helpovi";
 const ADR_LINK = /decisions\/(\d{3})-/g;
 
 const adrIds = (text: string): string[] => [
   ...new Set([...text.matchAll(ADR_LINK)].map((match) => `ADR-${match[1]}`)),
 ];
 
-/** Every top-level reference of the Novogent skill, with the decisions it links and those it owns. */
+/** Every top-level reference of the Helpovi skill, with the decisions it links and those it owns. */
 export const readReferences = (): ReferenceRecord[] => {
   const root = join(ROOT_DIR, SKILL_DIR, "references");
   if (!existsSync(root)) return [];

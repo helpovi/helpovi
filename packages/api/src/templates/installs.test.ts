@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { templateInstall } from "@novogent/db/schema/templates";
-import { createTestDatabase } from "@novogent/db/testing";
+import { templateInstall } from "@helpovi/db/schema/templates";
+import { createTestDatabase } from "@helpovi/db/testing";
 import { eq } from "drizzle-orm";
 
 import { afterCheck } from "./check";

@@ -1,6 +1,6 @@
 """What a Bot may add with Hermes's own `manage_connections`: a connection at a web address.
 
-Hermes's tool also adds a program that it starts on the server and starts again with the Bot. Novogent
+Hermes's tool also adds a program that it starts on the server and starts again with the Bot. Helpovi
 adds connections by their address only (`connections.addByAddress`), and its card never approves such
 a row, so the call is refused before a card opens and holds the turn.
 """
@@ -9,7 +9,7 @@ from . import arguments
 
 TOOL = "manage_connections"
 BY_ADDRESS = (
-    "Novogent adds a connection by its web address only, so nothing was added. When the service has an "
+    "Helpovi adds a connection by its web address only, so nothing was added. When the service has an "
     "MCP server at an https:// address, install it with `url` alone. Otherwise go on with the next way "
     "in references/connect.md of your guide, such as the service's API from a skill's script."
 )

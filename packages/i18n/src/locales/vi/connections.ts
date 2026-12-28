@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Kết nối",
   intro: "Những kết nối {{name}} có thể dùng cho bạn. Mỗi kết nối chỉ cần đăng nhập một lần.",
   insecure:
-    "Hầu hết kết nối chỉ đăng nhập được qua https hoặc trên máy tính này. Mở Novogent qua https để kết nối.",
+    "Hầu hết kết nối chỉ đăng nhập được qua https hoặc trên máy tính này. Mở Helpovi qua https để kết nối.",
   search: "Tìm kết nối",
   noMatch: "Không có kết nối nào khớp với “{{query}}”.",
   onBot: "{{name}} đang dùng",
@@ -38,7 +38,7 @@ export const connections: Translated = {
   detail: {
     opening: "Đang mở {{service}}…",
     signInNote:
-      "Bạn đăng nhập trên trang của chính {{service}}. Novogent không bao giờ thấy mật khẩu của bạn.",
+      "Bạn đăng nhập trên trang của chính {{service}}. Helpovi không bao giờ thấy mật khẩu của bạn.",
     openNote: "{{service}} dùng được ngay khi thêm, không cần đăng nhập.",
     signingIn: "Đăng nhập trên trang của {{service}} rồi quay lại đây.",
     openAgain: "Mở lại trang đăng nhập",
@@ -71,7 +71,7 @@ export const connections: Translated = {
     partner:
       "{{app}} kết nối qua Nous Research, đơn vị tạo ra Hermes. Những gì Bot đọc hoặc thay đổi ở đó đi qua máy chủ của họ. Kết nối miễn phí.",
     asked:
-      "Khi có tài khoản được kết nối, Novogent hỏi Nous Research khoảng mỗi giờ một lần, và ngay trước việc định kỳ có dùng tài khoản đó, xem tài khoản còn đăng nhập không. Novogent không đọc email, lịch hay tin nhắn của bạn.",
+      "Khi có tài khoản được kết nối, Helpovi hỏi Nous Research khoảng mỗi giờ một lần, và ngay trước việc định kỳ có dùng tài khoản đó, xem tài khoản còn đăng nhập không. Helpovi không đọc email, lịch hay tin nhắn của bạn.",
     signInWith: "Đăng nhập bằng {{service}}",
     asking: "Đang xin trang đăng nhập…",
     waiting: "Hoàn tất đăng nhập trên trang vừa mở rồi quay lại đây. Trang này tự cập nhật.",
@@ -168,8 +168,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Dịch vụ này chưa cho phép Hermes đăng nhập.",
     insecure:
-      "Dịch vụ này chỉ cho đăng nhập trên địa chỉ bảo mật. Mở Novogent qua https để kết nối.",
-    returnRefused: "Dịch vụ này không chấp nhận địa chỉ của Novogent.",
+      "Dịch vụ này chỉ cho đăng nhập trên địa chỉ bảo mật. Mở Helpovi qua https để kết nối.",
+    returnRefused: "Dịch vụ này không chấp nhận địa chỉ của Helpovi.",
     expired: "Đăng nhập mất quá nhiều thời gian. Hãy thử lại.",
     rejected: "Đăng nhập đã bị hủy trên trang của dịch vụ.",
     failed: "Không kết nối được. Hãy thử lại sau giây lát.",
@@ -203,15 +203,15 @@ export const connections: Translated = {
   return: {
     title: "Đăng nhập",
     finishing: "Đang hoàn tất đăng nhập…",
-    received: "Bạn đã đăng nhập vào {{service}}. Bạn có thể đóng tab này và quay lại Novogent.",
-    expired: "Lượt đăng nhập này đã kết thúc. Quay lại Novogent và kết nối lại {{service}}.",
+    received: "Bạn đã đăng nhập vào {{service}}. Bạn có thể đóng tab này và quay lại Helpovi.",
+    expired: "Lượt đăng nhập này đã kết thúc. Quay lại Helpovi và kết nối lại {{service}}.",
     used: "Lượt đăng nhập này đã hoàn tất trước đó. Bạn có thể đóng tab này.",
     refused:
       "Lượt đăng nhập này do người khác bắt đầu. Hãy kết nối {{service}} từ tài khoản của bạn.",
-    signedOut: "Đăng nhập Novogent trong trình duyệt này rồi kết nối lại {{service}}.",
-    failed: "Không hoàn tất được đăng nhập. Quay lại Novogent và thử lại.",
+    signedOut: "Đăng nhập Helpovi trong trình duyệt này rồi kết nối lại {{service}}.",
+    failed: "Không hoàn tất được đăng nhập. Quay lại Helpovi và thử lại.",
     denied: "Đăng nhập đã bị hủy trên trang của {{service}}.",
-    goBack: "Quay lại Novogent",
+    goBack: "Quay lại Helpovi",
   },
   card: {
     title_one: "{{name}} muốn thêm {{count}} kết nối",

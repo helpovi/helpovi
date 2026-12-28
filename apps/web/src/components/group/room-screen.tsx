@@ -1,6 +1,6 @@
-import { readFileRef } from "@novogent/api/schemas/file-ref";
-import { groupView } from "@novogent/api/schemas/group-id";
-import { GROUP_MAX_FILES } from "@novogent/api/schemas/group-limits";
+import { readFileRef } from "@helpovi/api/schemas/file-ref";
+import { groupView } from "@helpovi/api/schemas/group-id";
+import { GROUP_MAX_FILES } from "@helpovi/api/schemas/group-limits";
 import {
   checkGroupFiles,
   groupDraftKey,
@@ -11,16 +11,16 @@ import {
   withoutMentions,
   type FileMark,
   type GroupUpload,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   type MarksSending,
   ReplyNotesContext,
   useReplyNotes,
   useRoom,
   type PanelFile,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useNavigate } from "@tanstack/react-router";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";

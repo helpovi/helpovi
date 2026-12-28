@@ -1,6 +1,6 @@
-import type { HelperTask, ModelChoice } from "@novogent/api/schemas/accounts";
-import { useModelPick, usePickerOptions } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { HelperTask, ModelChoice } from "@helpovi/api/schemas/accounts";
+import { useModelPick, usePickerOptions } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import type { ReactNode } from "react";
 
 import { Sheet } from "@/components/bot-page/sheet";

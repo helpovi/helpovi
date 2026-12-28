@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { writingStyle } from "@novogent/db/schema/routine-help";
-import { learnedWriting, sentMailLearning } from "@novogent/db/schema/sent-mail";
-import { hostedAccount } from "@novogent/db/schema/waiting";
-import type { sentMail } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { writingStyle } from "@helpovi/db/schema/routine-help";
+import { learnedWriting, sentMailLearning } from "@helpovi/db/schema/sent-mail";
+import { hostedAccount } from "@helpovi/db/schema/waiting";
+import type { sentMail } from "@helpovi/hermes";
 import { and, desc, eq } from "drizzle-orm";
 
 import { countOwnReading, SENT_MAIL } from "../apps/ask-limits";

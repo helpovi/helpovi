@@ -9,10 +9,10 @@ computer's. Without a note the Bot reports the start on one clock and the end on
 A routine that knows its last report gets the newest one Hermes kept above its instruction. Hermes
 keeps the text of a failed run the same way, as "previous run's output".
 
-The Novogent server knows who a card or a routine runs for, what their request covers and what still
+The Helpovi server knows who a card or a routine runs for, what their request covers and what still
 goes to a person. It says so first, so that work nobody watches does not stop to ask for what it has.
 
-The Novogent server knows who checks a card and what the last check left open, and says it to the
+The Helpovi server knows who checks a card and what the last check left open, and says it to the
 Bot that works on the card and to the one that checks it. It also knows what earlier attempts at a
 card already sent, and what a routine's failed run did, so that the next one does not send it twice.
 """
@@ -21,11 +21,11 @@ from datetime import datetime, timedelta
 
 from . import company, notes, turns
 
-WORK_TAG = "novogent-this-work"
+WORK_TAG = "helpovi-this-work"
 WAIT_S = 5
-CLOCK_TAG = "novogent-run-clock"
-LATE_TAG = "novogent-late-run"
-LAST_TAG = "novogent-last-report"
+CLOCK_TAG = "helpovi-run-clock"
+LATE_TAG = "helpovi-late-run"
+LAST_TAG = "helpovi-last-report"
 LAST = (
     "Your previous run's output, when it stands above, is your last report. Say what is new or changed "
     "since then instead of repeating it. When the instruction asks for the same words or the whole "

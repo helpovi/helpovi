@@ -1,17 +1,17 @@
 import { randomUUID } from "node:crypto";
 
-import { accessChanged } from "@novogent/auth/bot-access";
-import { readShared } from "@novogent/auth/shared-conversations";
-import type { Database } from "@novogent/db";
-import type { Actor } from "@novogent/db/audit";
-import { user } from "@novogent/db/schema/auth";
-import { botConversation } from "@novogent/db/schema/conversations";
-import { botDeparture } from "@novogent/db/schema/departures";
-import { botMailbox } from "@novogent/db/schema/mail";
-import { meetingNote } from "@novogent/db/schema/meetings";
-import { trash } from "@novogent/db/schema/trash";
-import { workHold } from "@novogent/db/schema/waiting";
-import { NoSuchTopic } from "@novogent/hermes";
+import { accessChanged } from "@helpovi/auth/bot-access";
+import { readShared } from "@helpovi/auth/shared-conversations";
+import type { Database } from "@helpovi/db";
+import type { Actor } from "@helpovi/db/audit";
+import { user } from "@helpovi/db/schema/auth";
+import { botConversation } from "@helpovi/db/schema/conversations";
+import { botDeparture } from "@helpovi/db/schema/departures";
+import { botMailbox } from "@helpovi/db/schema/mail";
+import { meetingNote } from "@helpovi/db/schema/meetings";
+import { trash } from "@helpovi/db/schema/trash";
+import { workHold } from "@helpovi/db/schema/waiting";
+import { NoSuchTopic } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { and, desc, eq, inArray } from "drizzle-orm";
 
@@ -380,7 +380,7 @@ export async function restoreTrash(source: Caller, id: string, asker: Asker): Pr
   });
 }
 
-/** Removes what Novogent kept of the Bot once Hermes deleted its profile, its topics included. */
+/** Removes what Helpovi kept of the Bot once Hermes deleted its profile, its topics included. */
 async function forgetBot(source: CompanySource, row: Row): Promise<void> {
   const { db } = source;
   const { botId } = row;

@@ -79,7 +79,7 @@ export const abilities: Translated = {
     installFailed: "インストールできませんでした。もう一度お試しください。",
     blocked: "Hermesが危険な内容を見つけたため、インストールできません。",
     ownerOnly:
-      "スキルをインストールすると、ほかの人が書いたファイルが追加されます。そのため、インストールできるのはNovogentをセットアップした人だけです。",
+      "スキルをインストールすると、ほかの人が書いたファイルが追加されます。そのため、インストールできるのはHelpoviをセットアップした人だけです。",
     trust: {
       builtin: "Hermesに付属",
       trusted: "信頼できる提供元",
@@ -104,7 +104,7 @@ export const abilities: Translated = {
       "まだプラグインはありません。Hermesのカタログにあるプラグインを追加すると、{{name}}が使えるツールが増えます。",
     open: "プラグインを探す",
     ownerOnly:
-      "プラグインはサーバー上で独自のコードを実行します。そのため、オンとオフを切り替えられるのはNovogentをセットアップした人だけです。",
+      "プラグインはサーバー上で独自のコードを実行します。そのため、オンとオフを切り替えられるのはHelpoviをセットアップした人だけです。",
     changeFailed: "{{plugin}}を変更できませんでした。もう一度お試しください。",
     removed: "インストール後に、Hermesのカタログから削除されました",
     fromGit: "カタログではなく、独自のアドレスからインストール",
@@ -171,7 +171,7 @@ export const abilities: Translated = {
         "インストールできませんでした。Hermesがチェックで拒否したか、ダウンロードに失敗した可能性があります。",
       tooNew: "このサーバーのHermesより新しいバージョンが必要です。",
       ownerOnly:
-        "プラグインはほかの人が書いたコードを実行します。そのため、インストールできるのはNovogentをセットアップした人だけです。",
+        "プラグインはほかの人が書いたコードを実行します。そのため、インストールできるのはHelpoviをセットアップした人だけです。",
       tier: {
         official: "Hermesが作成",
         verified: "Hermesが確認済み",
@@ -231,7 +231,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "使っているすべてのボットで同じ内容のため、変更できるのはワークスペースのオーナーだけです。自分のボットでのオンとオフは切り替えられます。",
     ownerOnly:
-      "ほかの人が書いたスキルのため、ほかのボットでオンにできるのはNovogentをセットアップした人だけです。",
+      "ほかの人が書いたスキルのため、ほかのボットでオンにできるのはHelpoviをセットアップした人だけです。",
   },
   skill: {
     content: "内容",
@@ -267,7 +267,7 @@ export const abilities: Translated = {
     setUp: "セットアップ",
     setUpInModels: "「モデル」でセットアップ",
     ownerOnly:
-      "サーバーにプログラムをインストールするため、オンにできるのはNovogentをセットアップした人だけです。",
+      "サーバーにプログラムをインストールするため、オンにできるのはHelpoviをセットアップした人だけです。",
     settingUp: "{{name}}で{{tool}}を準備しています。数分かかることがあります。",
     changeFailed: "{{tool}}を変更できませんでした。もう一度お試しください。",
     detail: "{{tool}}: {{toolset}}（{{tools}}）",
@@ -286,8 +286,8 @@ export const abilities: Translated = {
     loadFailed: "現在、サービスを読み込めません。",
     none: "このツールで選べるサービスはありません。",
     onlyElsewhere:
-      "対応するサービスはどれも、Novogentからはできないログインが必要です: {{services}}。",
-    elsewhere: "Novogentからはログインできませんが、次のサービスもあります: {{services}}。",
+      "対応するサービスはどれも、Helpoviからはできないログインが必要です: {{services}}。",
+    elsewhere: "Helpoviからはログインできませんが、次のサービスもあります: {{services}}。",
     state: {
       ready: "すぐに使えます。",
       values: "キーが必要です。",
@@ -301,7 +301,7 @@ export const abilities: Translated = {
     save: "保存",
     saving: "保存中…",
     ownerOnly:
-      "キーを使うと費用がかかることがあるため、サービスを接続できるのはNovogentをセットアップした人だけです。",
+      "キーを使うと費用がかかることがあるため、サービスを接続できるのはHelpoviをセットアップした人だけです。",
     refused: "Hermesが受け付けなかった値があります。確認して、もう一度お試しください。",
     failed: "セットアップできませんでした。もう一度お試しください。",
     stillNeeds: "{{service}}のキーがまだ必要です。",

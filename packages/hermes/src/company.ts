@@ -14,11 +14,11 @@ import { PLUGIN } from "./plugin-links";
 import { companySkillsFolder, skillsForChosenBots } from "./skill-files";
 import { keepInUse } from "./skills";
 
-// What the company layer puts in the company's Hermes (ADR-024): files in `novogent/` under the
-// Hermes root that Novogent's Hermes plugin reads in every profile, and each Bot's approval mode.
+// What the company layer puts in the company's Hermes (ADR-024): files in `helpovi/` under the
+// Hermes root that Helpovi's Hermes plugin reads in every profile, and each Bot's approval mode.
 
 /**
- * The files Novogent's Hermes plugin reads: the policy, the company's goals and the directory of
+ * The files Helpovi's Hermes plugin reads: the policy, the company's goals and the directory of
  * what each Bot keeps for every prompt, each Bot's place in the organization and how people rated
  * its cards for that Bot's prompt,
  * whether its send check holds a send to someone outside and looks at what a send names, whether
@@ -46,7 +46,7 @@ export type CompanyFile =
 
 /** Where the plugin finds a company file; the root is shared by every profile of the installation. */
 export const companyFilePath = (hub: HermesHub, name: CompanyFile): string =>
-  join(hermesRoot(hub.install), "novogent", name);
+  join(hermesRoot(hub.install), "helpovi", name);
 
 /**
  * Writes a company file whole, through a rename so the plugin never reads half of it. The channel
@@ -62,7 +62,7 @@ export async function writeCompanyFile(
 }
 
 async function publish(hub: HermesHub, name: CompanyFile, path: string, content: string) {
-  const folder = join(hermesRoot(hub.install), "novogent");
+  const folder = join(hermesRoot(hub.install), "helpovi");
   await mkdir(folder, { recursive: true, mode: 0o700 });
   // Whoever may write here could put a channel file of their own in place of the server's.
   await chmod(folder, 0o700);
@@ -138,10 +138,10 @@ const suggestionsSchema = z.object({
 });
 
 /**
- * Turns off what Hermes suggests by itself and Novogent has its own way for. After each turn Hermes
+ * Turns off what Hermes suggests by itself and Helpovi has its own way for. After each turn Hermes
  * predicts a person's next message (`display.prompt_suggestions`) with one more request to the Bot's
- * model, for ghost text Novogent's composer does not show. It also tells a Bot to propose scheduled
- * jobs with its own tool (`cron.proactive`, since 1.1.0), which makes no routine here: Novogent's
+ * model, for ghost text Helpovi's composer does not show. It also tells a Bot to propose scheduled
+ * jobs with its own tool (`cron.proactive`, since 1.1.0), which makes no routine here: Helpovi's
  * guide says when a Bot suggests one.
  */
 export async function noHermesSuggestions(
@@ -169,7 +169,7 @@ const indexWidthSchema = z.object({
   skills: z.object({ index_desc_limit: z.number().nullish() }).nullish(),
 });
 
-/** Gives one Bot's list of skills Novogent's width, from its continuing chats' next turn. */
+/** Gives one Bot's list of skills Helpovi's width, from its continuing chats' next turn. */
 export async function widenSkillIndex(hub: HermesHub, profile: string): Promise<void> {
   assertProfileName(profile);
   const config = await hub.api.request("GET", "/api/config", { profile, schema: indexWidthSchema });
@@ -188,8 +188,8 @@ export function keepWideSkillIndex(hub: HermesHub): Promise<string[]> {
 }
 
 /**
- * Novogent's guide, the plugin's one skill (`hermes-plugin/skills/guide`): how a Bot works in
- * Novogent, and which of its references to read before which work.
+ * Helpovi's guide, the plugin's one skill (`hermes-plugin/skills/guide`): how a Bot works in
+ * Helpovi, and which of its references to read before which work.
  */
 export const GUIDE_SKILL = `${PLUGIN}:guide`;
 
@@ -204,7 +204,7 @@ const pluginsSchema = z.object({
 });
 
 /**
- * What the profile's settings say of Novogent's plugin: `off` only where somebody turned it off,
+ * What the profile's settings say of Helpovi's plugin: `off` only where somebody turned it off,
  * which Hermes keeps in a list of its own, and `unset` where nobody chose.
  */
 export async function pluginChoice(
@@ -221,7 +221,7 @@ export async function pluginChoice(
 }
 
 /**
- * Keeps the guide in every conversation of a Bot that has Novogent's plugin; a Bot without it cannot
+ * Keeps the guide in every conversation of a Bot that has Helpovi's plugin; a Bot without it cannot
  * read the skill, and Hermes would tell its every session that one is missing.
  */
 export async function keepGuide(hub: HermesHub, profile: string): Promise<void> {
@@ -260,7 +260,7 @@ const skillsConfigSchema = z.object({
 
 /**
  * Hermes's skill about itself: how a person runs Hermes from its terminal, desktop app and dashboard.
- * A Bot's people use Novogent, so the skill would send them to screens and commands they never see.
+ * A Bot's people use Helpovi, so the skill would send them to screens and commands they never see.
  */
 const HERMES_OWN_SKILL = "hermes-agent";
 

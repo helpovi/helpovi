@@ -11,7 +11,7 @@ import { writeChanges } from "./routine-changes";
 import { checksOf, dropUnusedCheck } from "./routine-check";
 
 test("the script that waits for changes is no check of its own until somebody rewrites it", async () => {
-  const root = await mkdtemp(join(tmpdir(), "novogent-changes-"));
+  const root = await mkdtemp(join(tmpdir(), "helpovi-changes-"));
   try {
     const home = join(root, "home");
     const scripts = join(home, "scripts");

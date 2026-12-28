@@ -286,7 +286,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF og glærur",
     intro:
-      "Novogent sýnir þá glærur í forritinu og vistar skýrslur sem Word- og PDF-skrár og Bottar skoða skjölin sín áður en þeir afhenda þau.",
+      "Helpovi sýnir þá glærur í forritinu og vistar skýrslur sem Word- og PDF-skrár og Bottar skoða skjölin sín áður en þeir afhenda þau.",
     open: "Setja upp",
     size: "Um {{size}} eru sótt á netþjóninn og þar þarf 3 GB af lausu plássi. Þetta kostar ekkert.",
     small: "Nokkur lítil forrit eru sótt á netþjóninn. Þetta kostar ekkert.",
@@ -309,10 +309,10 @@ export const files: Translated = {
       try: "Þetta er komið upp, en tilraun skilaði engu skjali.",
     },
     byBot:
-      "Glærur og PDF-skrár þurfa LibreOffice, ókeypis forrit sem Novogent getur ekki komið sjálft á þennan netþjón. {{main}} getur skoðað það.",
+      "Glærur og PDF-skrár þurfa LibreOffice, ókeypis forrit sem Helpovi getur ekki komið sjálft á þennan netþjón. {{main}} getur skoðað það.",
     ask: "Spyrja {{main}}",
     draft:
-      "Settu upp LibreOffice á þessum netþjóni, svo Novogent geti sýnt glærur og vistað PDF-skrár. Forritið heitir soffice.",
+      "Settu upp LibreOffice á þessum netþjóni, svo Helpovi geti sýnt glærur og vistað PDF-skrár. Forritið heitir soffice.",
   },
   archive: {
     counting: "Telur skrárnar…",
@@ -339,7 +339,7 @@ export const files: Translated = {
       outside: "{{name}} reynir að skrifa utan eigin möppu og var því ekki afþjappað.",
       locked:
         "{{name}} er læst með lykilorði. Afþjappaðu það á tölvunni þinni og hladdu skránum upp.",
-      broken: "{{name}} er skemmt eða ekki zip-skrá sem Novogent getur lesið. Ekkert var geymt.",
+      broken: "{{name}} er skemmt eða ekki zip-skrá sem Helpovi getur lesið. Ekkert var geymt.",
       failed: "Ekki tókst að afþjappa {{name}}. Ekkert var geymt.",
     },
   },
@@ -465,8 +465,8 @@ export const files: Translated = {
     back: "{{name}} fór aftur í útgáfuna frá {{when}}",
     backUnnamed: "Farið aftur í útgáfuna frá {{when}}",
     tooLarge: "of stór til að geyma, því aðeins talin upp",
-    onlyListed: "Þessi skrá er {{size}}, of stór til að Novogent geymi afrit af henni.",
-    note: "Novogent geymir síðustu {{max}} útgáfurnar í {{days}} daga, líka eftir að skránni sjálfri er eytt. Öryggisafrit innihalda þær líka. Aðeins fólkið í þessu spjalli getur opnað þær.",
+    onlyListed: "Þessi skrá er {{size}}, of stór til að Helpovi geymi afrit af henni.",
+    note: "Helpovi geymir síðustu {{max}} útgáfurnar í {{days}} daga, líka eftir að skránni sjálfri er eytt. Öryggisafrit innihalda þær líka. Aðeins fólkið í þessu spjalli getur opnað þær.",
     others: "Einnig afhent",
     othersNote: "Skrár með næstum sama nafni sem Bottinn vistaði annars staðar.",
     use: "Nota þessa útgáfu",
@@ -477,11 +477,11 @@ export const files: Translated = {
     forgotten: "Útgáfunum var eytt.",
     forgetFailed: "Ekki tókst að eyða útgáfunum.",
     missing:
-      "Novogent geymir ekki lengur útgáfur af þessari skrá eða þú getur ekki opnað spjallið hennar.",
+      "Helpovi geymir ekki lengur útgáfur af þessari skrá eða þú getur ekki opnað spjallið hennar.",
     loadError: "Ekki tókst að lesa útgáfur skrárinnar.",
     confirm: {
       title: "Eyða útgáfum skrárinnar „{{name}}“?",
-      text: "Öllum útgáfum sem Novogent geymdi er eytt fyrir fullt og allt. Skráin sjálf er áfram þar sem Bottinn vistaði hana. Eldri öryggisafrit innihalda enn útgáfurnar.",
+      text: "Öllum útgáfum sem Helpovi geymdi er eytt fyrir fullt og allt. Skráin sjálf er áfram þar sem Bottinn vistaði hana. Eldri öryggisafrit innihalda enn útgáfurnar.",
       cancel: "Geyma þær",
       confirm: "Eyða útgáfum",
     },
@@ -495,7 +495,7 @@ export const files: Translated = {
     },
     space: {
       title: "Pláss fyrir útgáfur skráa",
-      note: "Novogent geymir útgáfur af skrám sem Bottar afhenda. Í notkun núna: {{used}}. Þegar plássið fyllist fara þær elstu fyrst.",
+      note: "Helpovi geymir útgáfur af skrám sem Bottar afhenda. Í notkun núna: {{used}}. Þegar plássið fyllist fara þær elstu fyrst.",
       nothing: "ekkert",
       failed: "Ekki tókst að breyta plássinu.",
     },

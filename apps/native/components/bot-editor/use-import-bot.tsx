@@ -3,10 +3,10 @@ import {
   type ImportProgress,
   useApi,
   useBotFile,
-} from "@novogent/core/queries";
-import { Card } from "@novogent/ui-native/components/list";
-import { Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { TriangleAlert } from "lucide-react-native";
 import { useState } from "react";
 import { ActivityIndicator, View } from "react-native";
@@ -19,7 +19,7 @@ import { type LocalFile, useFileSources, useUploadClient } from "@/lib/upload";
 import { ArrivalSheet } from "./arrival-review";
 
 /**
- * Bringing in a Bot file exported from Novogent or Hermes, once the owner read it; the Bot's chat
+ * Bringing in a Bot file exported from Helpovi or Hermes, once the owner read it; the Bot's chat
  * opens when it is here. How it goes stays on the page, since a file may take minutes.
  */
 export function useImportBot(choice: HomeChoiceState) {

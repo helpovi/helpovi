@@ -1,16 +1,16 @@
-import type { BudgetStanding, RosterRow } from "@novogent/core";
-import { fallbackToolTitle, routineKey, toolFamilyKey } from "@novogent/core";
-import { useBotNow, useRoutineSummary, useRoutineWords, useToolsOn } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
+import type { BudgetStanding, RosterRow } from "@helpovi/core";
+import { fallbackToolTitle, routineKey, toolFamilyKey } from "@helpovi/core";
+import { useBotNow, useRoutineSummary, useRoutineWords, useToolsOn } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
 import {
   buttonVariants,
   IconButton,
   MainActionIcon,
   mainActionClass,
-} from "@novogent/ui/components/button";
-import { Skeleton } from "@novogent/ui/components/skeleton";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/ui/components/button";
+import { Skeleton } from "@helpovi/ui/components/skeleton";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { AlarmClock, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { useId, type ReactNode } from "react";

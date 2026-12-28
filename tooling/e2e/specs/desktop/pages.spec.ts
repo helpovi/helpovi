@@ -107,11 +107,11 @@ test("a Bot's page in the window changes its name, title, look, model, abilities
     const pill = page.locator("main section button").first();
     await expect(pill).toContainText(/\S/, { timeout: 60_000 });
     await pill.click();
-    await page.locator("dialog[open]").getByRole("radio", { name: "Novogent Fake 2" }).click();
+    await page.locator("dialog[open]").getByRole("radio", { name: "Helpovi Fake 2" }).click();
     await expect(page.locator("dialog[open]")).toHaveCount(0, { timeout: 30_000 });
     await expect
       .poll(config, { message: "Hermes keeps the new model" })
-      .toContain("novogent-fake-2");
+      .toContain("helpovi-fake-2");
 
     await page.goto(new URL(`/bots/${id}/abilities`, stack.web).href);
     const switches = [

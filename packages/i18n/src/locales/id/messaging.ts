@@ -249,7 +249,7 @@ export const messaging: Translated = {
     tokenOpen: "Sudah punya bot dari BotFather?",
     tokenLabel: "Token bot",
     tokenHint:
-      "BotFather memberikan token ini saat Anda membuat bot. Novogent tidak akan menampilkannya lagi.",
+      "BotFather memberikan token ini saat Anda membuat bot. Helpovi tidak akan menampilkannya lagi.",
     tokenInvalid: "Itu sepertinya bukan token bot. Salin lagi dari BotFather.",
     tokenRefused: "Hermes tidak menerima token itu. Salin lagi dari BotFather.",
     tokenSave: "Hubungkan bot ini",
@@ -274,7 +274,7 @@ export const messaging: Translated = {
     stepSettings: "Di WhatsApp, buka “Pengaturan” atau “Setelan”.",
     stepLinked: "Ketuk “Perangkat tertaut”, lalu “Tautkan perangkat”.",
     stepScan: "Arahkan kamera ke kode ini.",
-    ownPhone: "Sedang memakai ponsel itu? Buka Novogent di komputer, lalu pindai dari sana.",
+    ownPhone: "Sedang memakai ponsel itu? Buka Helpovi di komputer, lalu pindai dari sana.",
     waiting: "Menunggu WhatsApp",
     saving: "Menautkan {{name}}",
     savingAs: "Memeriksa koneksi ke {{account}}…",

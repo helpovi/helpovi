@@ -1,11 +1,11 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { Onboarding, SetupState, WorkspacePurpose } from "@novogent/api/schemas/setup";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { Onboarding, SetupState, WorkspacePurpose } from "@helpovi/api/schemas/setup";
 import {
   createWorkspaceSchema,
   type Workspace,
   type WorkspaceStep,
-} from "@novogent/api/schemas/workspaces";
-import { useLanguage, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/workspaces";
+import { useLanguage, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 

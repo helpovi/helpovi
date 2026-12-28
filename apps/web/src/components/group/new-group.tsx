@@ -1,9 +1,9 @@
-import { GROUP_MAX_MEMBERS, GROUP_NAME_MAX } from "@novogent/api/schemas/groups";
-import { useNewGroup } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
+import { GROUP_MAX_MEMBERS, GROUP_NAME_MAX } from "@helpovi/api/schemas/groups";
+import { useNewGroup } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useId } from "react";
 

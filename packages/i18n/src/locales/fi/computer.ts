@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Ota Bottien tietokoneet käyttöön",
     body: "Jokainen Botti saa palvelimelle oman pienen työpöydän. Se vie noin 200 Mt ja asennetaan vain kerran. Sen jälkeen voit seurata Bottien työtä ja ottaa ohjauksen, kun ne tarvitsevat sinua.",
     member:
-      "{{name}}-botilla ei ole vielä tietokonetta. Novogentin asentaja voi lisätä sen tältä sivulta.",
+      "{{name}}-botilla ei ole vielä tietokonetta. Helpovin asentaja voi lisätä sen tältä sivulta.",
     whatTitle: "Mitä asennetaan",
     what: "Virtuaalinäyttö ja kevyt työpöytä (TigerVNC ja Xfce) palvelimen omasta paketinhallinnasta. Mitään ei käynnisty, ennen kuin jonkin Botin tietokone käynnistetään.",
     start: "Ota käyttöön",
@@ -185,7 +185,7 @@ export const computer: Translated = {
     needs: {
       docker: "Palvelimella pitää olla asennettuna ja käynnissä Docker tai Podman.",
       dockerUnreachable:
-        "Dockeriin ei saada yhteyttä sieltä, missä Novogent täällä toimii, esimerkiksi kontista, jossa ei ole omaa Dockeria.",
+        "Dockeriin ei saada yhteyttä sieltä, missä Helpovi täällä toimii, esimerkiksi kontista, jossa ei ole omaa Dockeria.",
       ssh: "Tarvitaan toisen tietokoneen osoite ja käyttäjätunnus, jolla kirjaudutaan.",
       modal: "Palvelimella pitää olla Modal-tilin avain.",
       daytona: "Palvelimella pitää olla Daytona-tilin avain.",

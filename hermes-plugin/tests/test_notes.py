@@ -10,7 +10,7 @@ from registrations import module, registrations
 
 notes = module("notes")
 
-TAG = "novogent-test"
+TAG = "helpovi-test"
 TEXT = "Save your files in your own folder."
 NOTE = notes.fenced(TAG, TEXT)
 

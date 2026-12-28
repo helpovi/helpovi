@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { isEntryPoint, pass, readPayload, repositoryRoot } from "./hook-io.mjs";
 
 export const REMINDER = [
-  'Procedures and decisions: load the `novogent` skill before any work here, then the references its tables name (AGENTS.md "Load the Novogent skill first").',
+  'Procedures and decisions: load the `helpovi` skill before any work here, then the references its tables name (AGENTS.md "Load the Helpovi skill first").',
   "Knowledge index: `pnpm ctx find <words>` when the name is unknown, `pnpm ctx unit|table|symbol|consumers|callers|callees <name>`, `pnpm ctx pattern <id|path>`, `pnpm ctx twins`,",
   "`pnpm ctx adr <id|words>`, `pnpm ctx recall <path>` for recorded traps (docs/memory/), `pnpm ctx impact --staged` for the checks a change needs.",
   "Shared checkout: it is long-lived and dirty; never stash, reset in any form, clean or checkout over a path.",
@@ -48,7 +48,7 @@ export const readWrites = (root, sessionId) => {
   }
 };
 
-export const UNSLOP = ".agents/skills/novogent/references/writing/unslop.md";
+export const UNSLOP = ".agents/skills/helpovi/references/writing/unslop.md";
 /** The host keeps 10,000 characters of a hook's output and cuts the rest to a short preview. */
 export const OUTPUT_LIMIT = 10_000;
 

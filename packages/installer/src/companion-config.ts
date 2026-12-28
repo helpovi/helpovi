@@ -8,7 +8,7 @@ import { layoutOf, physicalPath, type Layout } from "./layout";
 import { readEnvFile, readState, writeAtomic } from "./state";
 import { activeVersion } from "./steps/app";
 
-// A name selects a Novogent-owned home. The company never sends a path to the host.
+// A name selects a Helpovi-owned home. The company never sends a path to the host.
 export const companionName = z.string().regex(/^[a-z0-9][a-z0-9-]{0,31}$/);
 export const companionKey = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
 export const companionOrigin = z.string().refine((value) => {
@@ -138,7 +138,7 @@ export function companionLayout(
     state?.workspace,
     state?.hermes.home,
     state?.hermes.lockDir,
-    env.NOVOGENT_WORKSPACE,
+    env.HELPOVI_WORKSPACE,
     env.HERMES_HOME,
     env.HERMES_GATEWAY_LOCK_DIR,
   ]) {
@@ -149,7 +149,7 @@ export function companionLayout(
   }
   if (lstatSync(layout.current, { throwIfNoEntry: false }) && !activeVersion(layout))
     throw new Error("Invalid companion version");
-  const link = join(plugins, "novogent");
+  const link = join(plugins, "helpovi");
   const stat = lstatSync(link, { throwIfNoEntry: false });
   if (stat && !stat.isSymbolicLink()) throw new Error("Invalid companion plugin");
   if (

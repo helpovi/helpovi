@@ -218,7 +218,7 @@ export interface PatternRecord {
   exemplar: { file: string; symbol?: string };
   companions: string[];
   decisions: string[];
-  /** The Novogent skill's reference that owns the construction. */
+  /** The Helpovi skill's reference that owns the construction. */
   reference?: string;
   notes?: string;
 }
@@ -234,7 +234,7 @@ export interface AdrRecord {
   references: string[];
 }
 
-/** One `references/<name>.md` of the Novogent skill. */
+/** One `references/<name>.md` of the Helpovi skill. */
 export interface ReferenceRecord {
   name: string;
   file: string;

@@ -6,8 +6,8 @@ import {
   plainLine,
   textOfLine,
   type BroughtLine,
-} from "@novogent/api/schemas/bring-over";
-import type { Weekday, When } from "@novogent/api/schemas/routines";
+} from "@helpovi/api/schemas/bring-over";
+import type { Weekday, When } from "@helpovi/api/schemas/routines";
 
 // Another assistant writes down what it knows about a person as the answer to one question. The
 // question fixes the headings, so the answer is read here, and what stands around them is ignored.

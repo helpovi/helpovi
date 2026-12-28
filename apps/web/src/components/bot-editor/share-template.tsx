@@ -1,9 +1,9 @@
-import type { TemplateSources } from "@novogent/api/schemas/templates";
-import { useOpenShares, useTemplateShare, useTemplateSources } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
-import { Switch } from "@novogent/ui/components/switch";
+import type { TemplateSources } from "@helpovi/api/schemas/templates";
+import { useOpenShares, useTemplateShare, useTemplateSources } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
+import { Switch } from "@helpovi/ui/components/switch";
 import { Copy } from "lucide-react";
 import { useId } from "react";
 import { toast } from "sonner";

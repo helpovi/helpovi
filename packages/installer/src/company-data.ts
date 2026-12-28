@@ -3,20 +3,20 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as sleep } from "node:timers/promises";
 
-import { savedCopies } from "@novogent/db/saved-copies";
-import { StartRefused } from "@novogent/db/start-refused";
+import { savedCopies } from "@helpovi/db/saved-copies";
+import { StartRefused } from "@helpovi/db/start-refused";
 
 import { inContainer } from "./detect/system";
 import { physicalPath, serviceHome } from "./layout";
 import { writeAtomic } from "./state";
 import { readWorkspaces } from "./workspaces";
 
-export { isStartRefused } from "@novogent/db/start-refused";
+export { isStartRefused } from "@helpovi/db/start-refused";
 
 // What keeps a company from being replaced by an empty one, or opened by two servers at once.
 
 /** Set to `yes`, lets a server start a new company where an earlier one's data is missing. */
-export const START_NEW = "NOVOGENT_START_NEW";
+export const START_NEW = "HELPOVI_START_NEW";
 
 const words = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
@@ -59,7 +59,7 @@ function keptDatabases(home: string, database: string): string[] {
   const folders = existsSync(updates) ? readdirSync(updates) : [];
   return [
     ...savedCopies(database).map(({ path }) => path),
-    ...folders.map((name) => join(updates, name, "novogent.db")).filter((file) => existsSync(file)),
+    ...folders.map((name) => join(updates, name, "helpovi.db")).filter((file) => existsSync(file)),
   ];
 }
 
@@ -75,7 +75,7 @@ function hasWorkspaces(home: string): boolean {
 /** What may come from an earlier company, or from a Hermes or a start that never had one. */
 function uncertainTraces(home: string, hermesRoot: string | undefined): string[] {
   const traces = [join(home, "backup.json"), join(home, "backups")];
-  if (hermesRoot) traces.push(join(hermesRoot, "novogent"));
+  if (hermesRoot) traces.push(join(hermesRoot, "helpovi"));
   return traces.filter((path) => {
     try {
       return readdirSync(path).length > 0;
@@ -91,7 +91,7 @@ interface CompanyData {
   url: string;
   /** The Hermes home, whose shared company folder may tell of an earlier company. */
   hermesRoot?: string;
-  /** The value of `NOVOGENT_START_NEW`. */
+  /** The value of `HELPOVI_START_NEW`. */
   startNew?: string | undefined;
 }
 
@@ -116,20 +116,20 @@ export function requireCompanyData(data: CompanyData): string[] {
     const traces = uncertainTraces(home, data.hermesRoot);
     if (traces.length === 0) return [];
     return [
-      `This start makes a new company, because no database with an account is at ${file}. If you already had a company here, stop Novogent and look for its data. These may come from it: ${traces.join(", ")}`,
+      `This start makes a new company, because no database with an account is at ${file}. If you already had a company here, stop Helpovi and look for its data. These may come from it: ${traces.join(", ")}`,
     ];
   }
   if (startNew) return [`${START_NEW} is set, so this start makes a new company.`];
   throw new StartRefused(
     [
-      "Novogent did not start, because the company's data is missing. Nothing was changed.",
+      "Helpovi did not start, because the company's data is missing. Nothing was changed.",
       `This installation already had a company. Its database belongs at ${file}, but ${now.why}.`,
       "What to do:",
-      "- If you moved or renamed a folder, a volume or a storage, or changed DATABASE_URL, connect the old one again and start Novogent.",
+      "- If you moved or renamed a folder, a volume or a storage, or changed DATABASE_URL, connect the old one again and start Helpovi.",
       "- Otherwise put the data back from your last backup.",
       ...(kept.length > 0
         ? [
-            "- These copies of the database were kept before an update. With Novogent stopped, copy the newest one to the place above:",
+            "- These copies of the database were kept before an update. With Helpovi stopped, copy the newest one to the place above:",
             ...kept.map((copy) => `    ${copy}`),
           ]
         : []),
@@ -179,14 +179,14 @@ export async function holdInstallation(
       }
     }
     if (Date.now() >= until) break;
-    if (!told) log("Another Novogent server uses this installation; waiting for it to stop");
+    if (!told) log("Another Helpovi server uses this installation; waiting for it to stop");
     told = true;
     await sleep(Math.min(500, Math.max(1, until - Date.now())));
   }
   database?.close();
   throw new StartRefused(
     [
-      `Novogent did not start, because another Novogent server is already running with the same data (${home}). Two at once would damage it.`,
+      `Helpovi did not start, because another Helpovi server is already running with the same data (${home}). Two at once would damage it.`,
       "What to do: stop the other server or container, then start this one. If the other one is the one you use, you need nothing more.",
     ].join("\n"),
   );
@@ -232,7 +232,7 @@ export const firstCompanyData = (home: string): DataFolder | null =>
   serviceHome(home) === home ? containerData(home) : null;
 
 export const DATA_LOST_WARNING =
-  "WARNING: the company's data is not in a named volume or a folder of the host, so it is lost when this container is replaced. Connect one at /opt/data before you use Novogent.";
+  "WARNING: the company's data is not in a named volume or a folder of the host, so it is lost when this container is replaced. Connect one at /opt/data before you use Helpovi.";
 
 /** The migrations the database at `file` has that `folder`, an earlier version's, does not ship. */
 export function newerMigrations(file: string, folder: string): string[] {

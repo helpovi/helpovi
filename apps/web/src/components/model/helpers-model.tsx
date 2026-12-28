@@ -1,4 +1,4 @@
-import { prettyModel } from "@novogent/core";
+import { prettyModel } from "@helpovi/core";
 import {
   LEAD_CHOICE,
   useHelpersCarryOn,
@@ -6,9 +6,9 @@ import {
   useHelpersModel,
   useHelpersNote,
   usePickerOptions,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Switch } from "@novogent/ui/components/switch";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Switch } from "@helpovi/ui/components/switch";
 
 import { Sheet } from "@/components/bot-page/sheet";
 import { ModelList } from "@/components/model/model-list";

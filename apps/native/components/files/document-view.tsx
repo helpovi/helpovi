@@ -1,6 +1,6 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import type { ReadFile } from "@novogent/ui-native/file-readers";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import type { ReadFile } from "@helpovi/ui-native/file-readers";
 import { Expand } from "lucide-react-native";
 import { useState } from "react";
 import { Platform, useWindowDimensions, View } from "react-native";

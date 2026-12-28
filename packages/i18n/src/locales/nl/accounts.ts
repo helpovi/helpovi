@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "De standaardbot",
   },
   loadError: "De modellen laden lukt nu niet. Controleer of Hermes draait en probeer het opnieuw.",
-  readOnly: "Alleen degene die Novogent heeft geïnstalleerd, kan modellen en diensten wijzigen.",
+  readOnly: "Alleen degene die Helpovi heeft geïnstalleerd, kan modellen en diensten wijzigen.",
   defaultTitle: "Standaardmodel",
   defaultNone: "Nog geen",
   defaultFooter:
@@ -147,7 +147,7 @@ export const accounts: Translated = {
     credentialsTitle: "Sleutels en accounts",
     credentialsFooter:
       "Hermes gebruikt deze voor {{name}}. Is bij de ene de limiet bereikt, dan gaat Hermes vanzelf over op de volgende.",
-    credentialsNone: "Buiten Novogent ingesteld en wordt daar ook beheerd.",
+    credentialsNone: "Buiten Helpovi ingesteld en wordt daar ook beheerd.",
     account: "Ingelogd account",
     credentialState: {
       ok: "Klaar voor gebruik",
@@ -210,7 +210,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Bots op deze computer kunnen de modellen van deze dienst pas weer gebruiken als je die opnieuw koppelt.",
   disconnectBodyCurrent:
-    "{{bot}} gebruikt deze dienst op dit moment. Novogent zet {{bot}} over op een andere dienst die je hebt gekoppeld.",
+    "{{bot}} gebruikt deze dienst op dit moment. Helpovi zet {{bot}} over op een andere dienst die je hebt gekoppeld.",
   disconnectFailed: "{{name}} ontkoppelen is niet gelukt. Probeer het opnieuw.",
   disconnected: "{{name}} ontkoppeld",
   pictures: "Bots afbeeldingen laten maken",
@@ -281,7 +281,7 @@ export const accounts: Translated = {
     hide: "Sleutel verbergen",
     getAt: "Sleutel ophalen bij {{host}}",
     privacy:
-      "De sleutel gaat naar Hermes op de computer die je instelt. Novogent toont die daarna nooit meer.",
+      "De sleutel gaat naar Hermes op de computer die je instelt. Helpovi toont die daarna nooit meer.",
     connect: "Koppelen",
     checking: "Sleutel controleren…",
     rejected: "Deze sleutel werkt niet. Controleer de sleutel en probeer het opnieuw.",

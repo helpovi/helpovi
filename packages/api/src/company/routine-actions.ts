@@ -11,7 +11,7 @@ import {
   routines as hermesRoutines,
   routineTrials,
   type HermesHub,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { z } from "zod";
 
 import { isFolderPath } from "../schemas/folder-path";
@@ -152,9 +152,9 @@ const listedJob = hermesRoutines.cronJobSchema.omit({ script: true, workdir: tru
 const checkedJob = z.strictObject({
   job: listedJob.strict(),
   check: routineSchema.shape.check.unwrap().strict().nullable(),
-  /** The run waits for changes here, by Novogent's own script. */
+  /** The run waits for changes here, by Helpovi's own script. */
   waits: z.literal(true).optional(),
-  /** What has to come in for a run to wake the Bot, by Novogent's own script. */
+  /** What has to come in for a run to wake the Bot, by Helpovi's own script. */
   starts: z
     .strictObject({ when: startsWhenSchema, trouble: startTroubleSchema.nullable() })
     .optional(),
@@ -300,7 +300,7 @@ export function toDelivery(profile: string, deliver: CronJob["deliver"]): Routin
 
 /**
  * Hermes's delivery for a result mode: a routine the Bot reviews hands each result to the Bot's
- * chat as a turn; a card or list routine keeps it in Hermes (`local`), where Novogent reads it.
+ * chat as a turn; a card or list routine keeps it in Hermes (`local`), where Helpovi reads it.
  * Channels are extra places that receive the result too.
  */
 export function deliverTo(

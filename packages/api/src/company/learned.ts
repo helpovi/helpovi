@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { chatLearned } from "@novogent/db/schema/learned";
+import type { Database } from "@helpovi/db";
+import { chatLearned } from "@helpovi/db/schema/learned";
 import { and, desc, eq, isNull } from "drizzle-orm";
 
 import type { BotLive } from "../live/bot-live";

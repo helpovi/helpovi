@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Reikia „Google“ kalendoriaus",
     signInMail: "„Gmail“ paskyrai reikia prisijungti iš naujo",
     signInCalendar: "„Google“ kalendoriui reikia prisijungti iš naujo",
-    askOwner: "Paprašykite šio „Novogent“ savininko prijungti.",
+    askOwner: "Paprašykite šio „Helpovi“ savininko prijungti.",
     unread: "Nepavyko patikrinti paskyrų",
     done: "Jau nustatyta: {{bots}}",
   },
@@ -103,7 +103,7 @@ export const readyJobs: Translated = {
       "Ar šiam Botui retkarčiais peržiūrėti jūsų prijungtas paskyras ir pasakyti, kas jūsų laukia?",
     does: "Jis skaito prijungtą paštą bei kalendorių ir kiekvieną kartą iškelia daugiausia vieną kortelę, matomą tik jums.",
     never:
-      "Peržiūros metu „Novogent“ atmeta visa kita: jis nieko nesiunčia, nieko nekeičia ir neatidaro jokios svetainės. Jis gali palikti juodraštį jūsų pašto dėžutėje.",
+      "Peržiūros metu „Helpovi“ atmeta visa kita: jis nieko nesiunčia, nieko nekeičia ir neatidaro jokios svetainės. Jis gali palikti juodraštį jūsų pašto dėžutėje.",
     cost: "Kiekviena peržiūra kasdien sunaudoja šiek tiek jūsų DI paskyros.",
     often: "Kiek kartų per dieną?",
     times_one: "{{count}} kartą",
@@ -153,15 +153,15 @@ export const readyJobs: Translated = {
     learn: {
       title: "Mokytis iš jūsų išsiųstų laiškų",
       text_one:
-        "„Novogent“ perskaito {{count}} pokalbį, kuriame atsakėte, sustoja ir parodo, ko išmoko. Kiekvieną dalį paliekate, keičiate ar ištrinate. Botai nenaudoja nieko, ko nepalikote.",
+        "„Helpovi“ perskaito {{count}} pokalbį, kuriame atsakėte, sustoja ir parodo, ko išmoko. Kiekvieną dalį paliekate, keičiate ar ištrinate. Botai nenaudoja nieko, ko nepalikote.",
       text_few:
-        "„Novogent“ perskaito {{count}} pokalbius, kuriuose atsakėte, sustoja ir parodo, ko išmoko. Kiekvieną dalį paliekate, keičiate ar ištrinate. Botai nenaudoja nieko, ko nepalikote.",
+        "„Helpovi“ perskaito {{count}} pokalbius, kuriuose atsakėte, sustoja ir parodo, ko išmoko. Kiekvieną dalį paliekate, keičiate ar ištrinate. Botai nenaudoja nieko, ko nepalikote.",
       text_many:
-        "„Novogent“ perskaito {{count}} pokalbio, kuriuose atsakėte, sustoja ir parodo, ko išmoko. Kiekvieną dalį paliekate, keičiate ar ištrinate. Botai nenaudoja nieko, ko nepalikote.",
+        "„Helpovi“ perskaito {{count}} pokalbio, kuriuose atsakėte, sustoja ir parodo, ko išmoko. Kiekvieną dalį paliekate, keičiate ar ištrinate. Botai nenaudoja nieko, ko nepalikote.",
       text_other:
-        "„Novogent“ perskaito {{count}} pokalbių, kuriuose atsakėte, sustoja ir parodo, ko išmoko. Kiekvieną dalį paliekate, keičiate ar ištrinate. Botai nenaudoja nieko, ko nepalikote.",
+        "„Helpovi“ perskaito {{count}} pokalbių, kuriuose atsakėte, sustoja ir parodo, ko išmoko. Kiekvieną dalį paliekate, keičiate ar ištrinate. Botai nenaudoja nieko, ko nepalikote.",
       privacy:
-        "Šiuos laiškus skaito DI paslauga, kurią naudoja {{bot}}. „Novogent“ pirma paslepia adresus, ilgus skaičius ir atpažintus vardus ir jokio laiško nesaugo.",
+        "Šiuos laiškus skaito DI paslauga, kurią naudoja {{bot}}. „Helpovi“ pirma paslepia adresus, ilgus skaičius ir atpažintus vardus ir jokio laiško nesaugo.",
       mailbox: "Pašto dėžutė",
       by: "Kuriuos pokalbius?",
       byLabel: "Etiketę",
@@ -185,7 +185,7 @@ export const readyJobs: Translated = {
       ask: "Nė vienas jūsų Botas dar neturi pašto dėžutės. Paprašykite darbo erdvės savininko prijungti.",
       open: "Atidaryti jungtis",
       notOwn:
-        "„Novogent“ negali žinoti, ar {{mailbox}} yra jūsų, o leisti ją skaityti gali tik tas, kas prie jos prisijungė. Jei ji jūsų, pašalinkite ją skiltyje „Jungtys“ ir prisijunkite iš naujo patys.",
+        "„Helpovi“ negali žinoti, ar {{mailbox}} yra jūsų, o leisti ją skaityti gali tik tas, kas prie jos prisijungė. Jei ji jūsų, pašalinkite ją skiltyje „Jungtys“ ir prisijunkite iš naujo patys.",
       notOwnAsk:
         "Prie pašto dėžutės, kurią naudoja jūsų Botai, prisijungė kitas žmogus, ir leisti ją skaityti gali tik jis. Pašto dėžutes prijungia šios darbo erdvės savininkai.",
       nameless:
@@ -233,7 +233,7 @@ export const readyJobs: Translated = {
     forgotten: "Viskas, kas išmokta iš jūsų laiškų, ištrinta.",
     offer: {
       title: "Išmokti, kaip atsakote?",
-      text: "„Novogent“ gali perskaityti 30 pokalbių, kuriuose atsakėte, kad juodraščiai skambėtų kaip jūsų. Kuriuos, pasirenkate jūs, ir patikrinate, ko išmoko. Tuos laiškus skaito Boto DI paslauga.",
+      text: "„Helpovi“ gali perskaityti 30 pokalbių, kuriuose atsakėte, kad juodraščiai skambėtų kaip jūsų. Kuriuos, pasirenkate jūs, ir patikrinate, ko išmoko. Tuos laiškus skaito Boto DI paslauga.",
       open: "Pažiūrėti, kaip tai veikia",
       notNow: "Ne dabar",
     },
@@ -241,9 +241,9 @@ export const readyJobs: Translated = {
       signIn:
         "Prisijungimas prie šios pašto dėžutės baigėsi. Prisijunkite iš naujo Boto skiltyje „Jungtys“.",
       unreadable:
-        "Pašto paslauga nepateikė atsakymo, kurį „Novogent“ galėtų perskaityti. Bandykite dar kartą.",
+        "Pašto paslauga nepateikė atsakymo, kurį „Helpovi“ galėtų perskaityti. Bandykite dar kartą.",
       account:
-        "Atsakė kita pašto dėžutė, ne ta, kurią pasirinkote, todėl „Novogent“ sustojo ir nieko neišsaugojo.",
+        "Atsakė kita pašto dėžutė, ne ta, kurią pasirinkote, todėl „Helpovi“ sustojo ir nieko neišsaugojo.",
       signedOut: "Šio Boto DI paskyra neprisijungusi. Prisijunkite iš naujo: Nustatymai, Modeliai.",
       model: "Boto DI paslauga nepateikė tinkamo atsakymo. Bandykite dar kartą.",
       interrupted: "Skaitymas nutrauktas. Bandykite dar kartą.",

@@ -25,9 +25,9 @@ import type { NodeChoice } from "../state";
 import { npmCommand } from "./node";
 
 const manifestSchema = z.object({
-  name: z.literal("novogent"),
+  name: z.literal("helpovi"),
   version: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9.+-]*$/),
-  novogent: z
+  helpovi: z
     .object({
       workspaces: z.number().optional(),
       commit: z.string().nullable(),
@@ -36,16 +36,16 @@ const manifestSchema = z.object({
     .optional(),
 });
 
-/** The version and build a `novogent` package carries in its manifest. */
+/** The version and build a `helpovi` package carries in its manifest. */
 export function readPackage(root: string) {
   const manifest = manifestSchema.parse(
     JSON.parse(readFileSync(packageParts(root).manifest, "utf8")),
   );
-  const builtAt = manifest.novogent?.builtAt ?? null;
+  const builtAt = manifest.helpovi?.builtAt ?? null;
   return {
     version: manifest.version,
-    workspaces: manifest.novogent?.workspaces ?? 0,
-    commit: manifest.novogent?.commit ?? null,
+    workspaces: manifest.helpovi?.workspaces ?? 0,
+    commit: manifest.helpovi?.commit ?? null,
     builtAt,
     /** The folder under `versions/`: two builds of one version (development) never share one. */
     folder: builtAt
@@ -56,7 +56,7 @@ export function readPackage(root: string) {
 
 export type Build = ReturnType<typeof readPackage>;
 
-/** Orders two builds of the `novogent` package, by version and then by when each was built. */
+/** Orders two builds of the `helpovi` package, by version and then by when each was built. */
 export function compareBuilds(
   a: Pick<Build, "version" | "builtAt">,
   b: Pick<Build, "version" | "builtAt">,
@@ -73,7 +73,7 @@ function npm(node: Pick<NodeChoice, "folder">, args: string[]): Promise<RunResul
 export function installedRoot(layout: Layout, folder: string) {
   if (!manifestSchema.shape.version.safeParse(folder).success)
     throw new Error("Invalid installation version");
-  return join(layout.versions, folder, "node_modules", "novogent");
+  return join(layout.versions, folder, "node_modules", "helpovi");
 }
 
 /** The package `current` points at, or null before the first install. */
@@ -119,7 +119,7 @@ export async function installVersion(
   if (existsSync(join(target, "package.json")) && readPackage(target).builtAt === builtAt)
     return target;
   if (activeVersion(layout) === folder) throw new Error("Cannot replace the active version");
-  const work = mkdtempSync(join(tmpdir(), "novogent-pack-"));
+  const work = mkdtempSync(join(tmpdir(), "helpovi-pack-"));
   // Only a whole version gets the name a later run takes for an installed one.
   const partial = join(layout.versions, `${folder}.partial`);
   try {

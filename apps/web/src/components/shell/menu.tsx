@@ -1,4 +1,4 @@
-import { DropdownMenuContent, DropdownMenuSubContent } from "@novogent/ui/components/dropdown-menu";
+import { DropdownMenuContent, DropdownMenuSubContent } from "@helpovi/ui/components/dropdown-menu";
 import type { ComponentProps } from "react";
 
 import { menuFinalFocus as finalFocus } from "./shell-context";
@@ -17,7 +17,7 @@ export {
   DropdownMenuSub as MenuSub,
   DropdownMenuSubTrigger as MenuSubTrigger,
   DropdownMenuTrigger as MenuTrigger,
-} from "@novogent/ui/components/dropdown-menu";
+} from "@helpovi/ui/components/dropdown-menu";
 
 export function MenuContent(props: ComponentProps<typeof DropdownMenuContent>) {
   return <DropdownMenuContent finalFocus={finalFocus} {...props} />;

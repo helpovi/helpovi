@@ -5,7 +5,7 @@ import {
   PERSON_CHAT_TITLE,
   TopicTitleTaken,
   type HermesHub,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { z } from "zod";
 
 import { topicIdSchema, topicSchema, topicTitleSchema } from "../schemas/topics";

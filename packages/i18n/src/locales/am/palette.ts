@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "ማስታወስ honcho መርሳት memory",
       server: "hermes የሥርዓት ሁኔታ ማከማቻ ዲስክ ዝማኔ server",
       deleted: "መጣያ ቅርጫት ቀልብስ መልስ trash",
-      about: "novogent ስሪት ፈቃድ ምን አዲስ version",
+      about: "helpovi ስሪት ፈቃድ ምን አዲስ version",
     },
     home: "መነሻ መጀመሪያ ዝርዝር ውይይቶች ቻት home chat",
     settings: "ምርጫዎች አማራጮች መልክ ገጽታ ሴቲንግ settings",

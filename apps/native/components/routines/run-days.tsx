@@ -1,18 +1,18 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { ListedRun, RoutineRun } from "@novogent/api/schemas/routines";
-import { readableLine, routineKey, timeHeader } from "@novogent/core";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { ListedRun, RoutineRun } from "@helpovi/api/schemas/routines";
+import { readableLine, routineKey, timeHeader } from "@helpovi/core";
 import {
   rowsByDay,
   type RunListRow,
   useRoutineWords,
   useRunWords,
   waitingOn,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 import { TriangleAlert } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 

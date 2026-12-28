@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Nécessite un Google Agenda",
     signInMail: "Le compte Gmail demande une nouvelle connexion",
     signInCalendar: "Le Google Agenda demande une nouvelle connexion",
-    askOwner: "Demandez à un propriétaire de ce Novogent de le connecter.",
+    askOwner: "Demandez à un propriétaire de ce Helpovi de le connecter.",
     unread: "Impossible de vérifier les comptes",
     done: "Déjà configuré avec {{bots}}",
   },
@@ -100,7 +100,7 @@ export const readyJobs: Translated = {
       "Ce Bot doit-il regarder de temps en temps vos comptes connectés et vous dire ce qui vous attend ?",
     does: "Il lit les e-mails et l’agenda connectés et crée au maximum une carte à chaque fois, pour vous seulement.",
     never:
-      "Novogent refuse tout le reste pendant cette vérification : il n’envoie rien, ne change rien et n’ouvre aucun site. Il peut laisser un brouillon dans votre boîte mail.",
+      "Helpovi refuse tout le reste pendant cette vérification : il n’envoie rien, ne change rien et n’ouvre aucun site. Il peut laisser un brouillon dans votre boîte mail.",
     cost: "Chaque vérification utilise un peu de votre compte d’IA, chaque jour.",
     often: "Combien de fois par jour ?",
     times_one: "{{count}} fois",
@@ -148,9 +148,9 @@ export const readyJobs: Translated = {
     loadError: "Impossible de charger cette page pour le moment. Réessayez.",
     learn: {
       title: "Apprendre de vos e-mails envoyés",
-      text: "Novogent lit {{count}} conversations auxquelles vous avez répondu, puis s’arrête et vous montre ce qu’il a appris. Vous gardez, modifiez ou supprimez chaque partie. Aucun Bot n’utilise ce que vous n’avez pas gardé.",
+      text: "Helpovi lit {{count}} conversations auxquelles vous avez répondu, puis s’arrête et vous montre ce qu’il a appris. Vous gardez, modifiez ou supprimez chaque partie. Aucun Bot n’utilise ce que vous n’avez pas gardé.",
       privacy:
-        "Le service d’IA qu’utilise {{bot}} lit ces e-mails. Novogent masque d’abord les adresses, les longs numéros et les noms reconnus, et ne conserve aucun e-mail.",
+        "Le service d’IA qu’utilise {{bot}} lit ces e-mails. Helpovi masque d’abord les adresses, les longs numéros et les noms reconnus, et ne conserve aucun e-mail.",
       mailbox: "Boîte mail",
       by: "Quelles conversations ?",
       byLabel: "Un libellé",
@@ -171,7 +171,7 @@ export const readyJobs: Translated = {
       ask: "Aucun de vos Bots n’a encore de boîte mail. Demandez à un propriétaire de cet espace de travail d’en connecter une.",
       open: "Ouvrir les connecteurs",
       notOwn:
-        "Novogent ne peut pas savoir si la boîte {{mailbox}} est à vous, et seule la personne connectée à une boîte mail peut permettre sa lecture. Si elle est à vous, retirez-la dans Connecteurs et reconnectez-vous.",
+        "Helpovi ne peut pas savoir si la boîte {{mailbox}} est à vous, et seule la personne connectée à une boîte mail peut permettre sa lecture. Si elle est à vous, retirez-la dans Connecteurs et reconnectez-vous.",
       notOwnAsk:
         "Une autre personne s’est connectée à la boîte mail qu’utilisent vos Bots, et elle seule peut permettre sa lecture. Les boîtes mail sont connectées par les propriétaires de cet espace de travail.",
       nameless:
@@ -215,16 +215,16 @@ export const readyJobs: Translated = {
     forgotten: "Tout ce qui a été appris de vos e-mails est supprimé.",
     offer: {
       title: "Apprendre comment vous répondez ?",
-      text: "Novogent peut lire 30 conversations auxquelles vous avez répondu, pour que les brouillons vous ressemblent. Vous choisissez lesquelles et vérifiez ce qu’il a appris. Le service d’IA du Bot lit ces e-mails.",
+      text: "Helpovi peut lire 30 conversations auxquelles vous avez répondu, pour que les brouillons vous ressemblent. Vous choisissez lesquelles et vérifiez ce qu’il a appris. Le service d’IA du Bot lit ces e-mails.",
       open: "Voir comment ça marche",
       notNow: "Pas maintenant",
     },
     trouble: {
       signIn:
         "La connexion à cette boîte mail a pris fin. Reconnectez-vous dans les Connecteurs du Bot.",
-      unreadable: "Le service d’e-mail n’a donné aucune réponse lisible par Novogent. Réessayez.",
+      unreadable: "Le service d’e-mail n’a donné aucune réponse lisible par Helpovi. Réessayez.",
       account:
-        "Une autre boîte mail que celle choisie a répondu, Novogent s’est donc arrêté sans rien garder.",
+        "Une autre boîte mail que celle choisie a répondu, Helpovi s’est donc arrêté sans rien garder.",
       signedOut:
         "Le compte d’IA de ce Bot n’est pas connecté. Reconnectez-vous dans Paramètres, Modèles.",
       model: "Le service d’IA du Bot n’a pas donné de réponse exploitable. Réessayez.",

@@ -49,7 +49,7 @@ export const botSettings: Translated = {
       "Aplica-se quando as apps de mensagens reiniciarem. Só algumas o conseguem mostrar.",
     interim: "Dizer o que está a fazer",
     interimNote:
-      "Mensagens curtas enquanto o Bot trabalha, antes da resposta final. Também no Novogent.",
+      "Mensagens curtas enquanto o Bot trabalha, antes da resposta final. Também no Helpovi.",
     footer: "Adicionar detalhes por baixo das respostas",
     footerNote: "Uma linha com o modelo e quão cheia está a sua memória.",
   },
@@ -104,7 +104,7 @@ export const botSettings: Translated = {
     save: "Guardar",
     openPage: "Abrir essa página",
     held: {
-      action: "Esta definição tem um lugar próprio no Novogent e é lá que se altera.",
+      action: "Esta definição tem um lugar próprio no Helpovi e é lá que se altera.",
       secret:
         "Aqui está uma palavra-passe ou uma chave, por isso nunca é mostrada. As palavras-passe adicionam-se na página Palavras-passe do Bot.",
       shape: "Esta definição é composta por vários valores, por isso não pode ser alterada aqui.",
@@ -117,12 +117,12 @@ export const botSettings: Translated = {
         "Um comando desta lista é executado sem perguntar. Podes adicionar um quando respondes ao pedido do Bot.",
       container: "Isto deixaria os comandos do Bot sair do espaço fechado em que são executados.",
       suggestions:
-        "O Novogent não mostra sugestões de mensagens, por isso cada uma só gastaria dinheiro.",
-      apiHost: "O próprio Novogent usa esta parte do Hermes.",
+        "O Helpovi não mostra sugestões de mensagens, por isso cada uma só gastaria dinheiro.",
+      apiHost: "O próprio Helpovi usa esta parte do Hermes.",
       remoteAccess:
         "Isto abriria outra entrada no computador. Quem pode entrar define-se em Acesso remoto, nas Definições.",
       skillWords:
-        "O Novogent mantém isto com folga suficiente para o Bot saber quando usar cada competência.",
+        "O Helpovi mantém isto com folga suficiente para o Bot saber quando usar cada competência.",
     },
   },
 };

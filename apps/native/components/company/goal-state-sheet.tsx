@@ -1,11 +1,11 @@
-import type { GoalView } from "@novogent/api/schemas/goals";
-import { useMarkGoal } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+import type { GoalView } from "@helpovi/api/schemas/goals";
+import { useMarkGoal } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { GoalStateMark } from "@/components/company/goal-state";

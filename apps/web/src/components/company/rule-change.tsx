@@ -1,7 +1,7 @@
-import type { DecisionView } from "@novogent/api/schemas/company";
-import { useRuleChangeText, useRulePlaceOf, useTeamNameOf } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import { useRuleChangeText, useRulePlaceOf, useTeamNameOf } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 
 import { useBotNames } from "@/lib/use-bot-names";
 

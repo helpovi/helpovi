@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import type { KeptQuestion } from "@novogent/db/schema/chat-waits";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { user } from "@helpovi/db/schema/auth";
+import type { KeptQuestion } from "@helpovi/db/schema/chat-waits";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import { readWaitMark } from "../company/decision-mark";
 import { QUESTION_OPEN_MS } from "../schemas/open-questions";

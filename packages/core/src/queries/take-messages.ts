@@ -1,5 +1,5 @@
-import type { Upload } from "@novogent/api/schemas/chat";
-import { useTranslation } from "@novogent/i18n";
+import type { Upload } from "@helpovi/api/schemas/chat";
+import { useTranslation } from "@helpovi/i18n";
 import { useMemo, useRef, useState } from "react";
 
 import {

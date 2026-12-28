@@ -1,7 +1,7 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { machineLabels, type MachineText } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { machineLabels, type MachineText } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { createContext, useContext, useMemo } from "react";
 
 import { useShell } from "@/components/shell/shell-context";

@@ -1,12 +1,12 @@
-import { ACCESS_POLICIES } from "@novogent/api/access/policies";
-import { registered } from "@novogent/api/access/registry";
-import { appRouter } from "@novogent/api/routers/index";
+import { ACCESS_POLICIES } from "@helpovi/api/access/policies";
+import { registered } from "@helpovi/api/access/registry";
+import { appRouter } from "@helpovi/api/routers/index";
 import { ORPCError, ValidationError } from "@orpc/server";
 import type { MiddlewareHandler } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
 
-// What a request must be before a procedure reads it: from one of Novogent's own pages or a program,
+// What a request must be before a procedure reads it: from one of Helpovi's own pages or a program,
 // and no larger than its caller and procedure allow.
 
 const KIB = 1024;
@@ -59,7 +59,7 @@ export const limitBody = (maxSize: number): MiddlewareHandler =>
   bodyLimit({ maxSize, onError: (c) => c.text("Payload Too Large", 413) });
 
 /**
- * Whether a request that carries a session cookie comes from one of Novogent's own pages or from a
+ * Whether a request that carries a session cookie comes from one of Helpovi's own pages or from a
  * program. A browser names the page's origin on every POST, `null` for a sandboxed frame; one that
  * leaves it out still says a request is cross-site. A program sends neither.
  */

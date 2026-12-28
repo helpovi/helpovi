@@ -10,7 +10,7 @@ const LOCALES = "packages/i18n/src/locales";
 
 /** A repository with one catalog group and one template, and Russian set up in it. */
 function repository(t) {
-  const root = mkdtempSync(join(tmpdir(), "novogent-i18n-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-i18n-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const save = (path, text) => {
     mkdirSync(dirname(join(root, path)), { recursive: true });
@@ -91,7 +91,7 @@ test("a translation that breaks its text is refused, and nothing of its file is 
   assert.deepEqual(problemsOf(entry, { one: "день", other: "дни" }, "ru"), [
     "takes the forms one, few, many, other",
   ]);
-  assert.deepEqual(problemsOf("Run `novogent`", "Запустите `новогент`", "ru"), [
+  assert.deepEqual(problemsOf("Run `helpovi`", "Запустите `новогент`", "ru"), [
     "changes a tag or a text in backticks",
   ]);
 });

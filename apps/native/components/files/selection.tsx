@@ -1,7 +1,7 @@
-import type { FolderEntry } from "@novogent/api/schemas/files";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
+import type { FolderEntry } from "@helpovi/api/schemas/files";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
 import { CheckCheck, FolderInput, Share, Trash2, X } from "lucide-react-native";
 import { ActivityIndicator, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

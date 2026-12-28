@@ -1,7 +1,7 @@
-import type { BackupStatus } from "@novogent/api/schemas/backups";
-import { useBackupKeep, useBackupSchedule } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
+import type { BackupStatus } from "@helpovi/api/schemas/backups";
+import { useBackupKeep, useBackupSchedule } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
 import { View } from "react-native";
 
 import { Place, TextInput } from "./places";

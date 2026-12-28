@@ -1,6 +1,6 @@
-import type { HostedAccount } from "@novogent/api/schemas/hosted-apps";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { HostedAccount } from "@helpovi/api/schemas/hosted-apps";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 
 /** What removes an account: every one for an owner, their own mailbox for anybody else. */
 export interface AccountRemoval {

@@ -11,7 +11,7 @@ import {
   TEMPLATE_FORMAT,
   type TemplateLanguage,
 } from "../schemas/template-format";
-import { NOVOGENT_VERSION } from "../version";
+import { HELPOVI_VERSION } from "../version";
 import type { CompanyTemplate, TemplateCatalog } from "./catalog";
 import { changeIssues, planChanges, type PlanChange } from "./changes";
 import { planIssues, type PlanIssue } from "./check";
@@ -42,7 +42,7 @@ function draftFiles(template: CompanyTemplate, catalog: TemplateCatalog): Templa
     publisher: plan.publisher,
     id: plan.id,
     version: plan.version,
-    needs: NOVOGENT_VERSION,
+    needs: HELPOVI_VERSION,
     title: plan.title,
     promise: plan.promise,
     fits: plan.fits,
@@ -94,7 +94,7 @@ const blankTemplate = (language: TemplateLanguage): CompanyTemplate => ({
   guide: "",
   examples: [],
   plan: {
-    publisher: "novogent",
+    publisher: "helpovi",
     id: OWN_PLAN,
     version: "1.0.0",
     title: "Own plan",
@@ -159,7 +159,7 @@ export interface Draft {
   /** Null while its files cannot be read; `issues` then says why. */
   plan: Plan | null;
   issues: PlanIssue[];
-  /** Empty for a plan from no template, or from a version this Novogent no longer has. */
+  /** Empty for a plan from no template, or from a version this Helpovi no longer has. */
   changes: PlanChange[];
 }
 
@@ -169,7 +169,7 @@ export const isReady = (draft: Draft): boolean =>
 
 /**
  * Reads and checks the company's plan; null when it has none. `applied` says it was applied before,
- * so a newer Novogent without its template's version does not stop a Bot being added to it.
+ * so a newer Helpovi without its template's version does not stop a Bot being added to it.
  */
 export async function readDraft(
   workspace: string,
@@ -206,7 +206,7 @@ export async function readDraft(
     issues.push({
       level: "error",
       part: "template.json",
-      message: `comes from ${plan.id} ${plan.version}, and this Novogent has ${template?.version ?? "no such template"}. Run plans.start again; this draft is kept under ${PAST_PLANS}`,
+      message: `comes from ${plan.id} ${plan.version}, and this Helpovi has ${template?.version ?? "no such template"}. Run plans.start again; this draft is kept under ${PAST_PLANS}`,
     });
   return { plan, issues, changes: [] };
 }

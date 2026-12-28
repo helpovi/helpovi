@@ -1,5 +1,5 @@
-import { currentRelease, useAbout, useAccessStatus, useDiagnostics } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { currentRelease, useAbout, useAccessStatus, useDiagnostics } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -17,21 +17,21 @@ export const Route = createFileRoute("/_auth/settings/about")({
 
 function AboutScreen() {
   const { t } = useTranslation();
-  const { novogent, hermes, checking, connected } = useAbout();
+  const { helpovi, hermes, checking, connected } = useAbout();
   const { owner } = useAccessStatus();
   const { preparing, run } = useDiagnostics(async () => {
     const { file } = await client.settings.diagnostics();
     saveFile(file, file.name);
   });
   const [notes, setNotes] = useState(false);
-  const release = novogent ? currentRelease(novogent) : [];
+  const release = helpovi ? currentRelease(helpovi) : [];
 
   return (
     <SettingsPage title={t("settings.about.title")} intro={t("app.tagline")}>
       <ListGroup>
         <Row
           title={t("settings.about.versionRow")}
-          detail={<span className="tabular-nums">{novogent ?? "–"}</span>}
+          detail={<span className="tabular-nums">{helpovi ?? "–"}</span>}
         />
         <Row
           title={t("settings.about.hermes")}

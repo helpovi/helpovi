@@ -4,8 +4,8 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { isDeepStrictEqual } from "node:util";
 
-import { MEMORY_NAMES } from "@novogent/db/binding-schema";
-import { profileDirectory } from "@novogent/hermes";
+import { MEMORY_NAMES } from "@helpovi/db/binding-schema";
+import { profileDirectory } from "@helpovi/hermes";
 
 import { recoveryLedger } from "../backup/ledger";
 import type { Layout } from "../layout";
@@ -89,10 +89,10 @@ function copyRows(source: DatabaseSync, db: DatabaseSync, origin: Origin) {
     source.prepare("PRAGMA foreign_key_check").get() ||
     source.prepare("SELECT 1 FROM sqlite_schema WHERE type IN ('trigger','view')").get()
   )
-    uncertain("database", "novogent.db");
+    uncertain("database", "helpovi.db");
   const tables = source.prepare(companyTables).all();
   for (const { name } of tables) {
-    if (typeof name !== "string") uncertain("database", "novogent.db");
+    if (typeof name !== "string") uncertain("database", "helpovi.db");
     const table = quote(name);
     const columns = source
       .prepare(`PRAGMA table_info(${table})`)

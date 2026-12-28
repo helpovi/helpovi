@@ -1,8 +1,8 @@
-import { STYLE_MAX } from "@novogent/api/schemas/writing-style";
-import type { useWritingPage } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Textarea } from "@novogent/ui/components/field";
+import { STYLE_MAX } from "@helpovi/api/schemas/writing-style";
+import type { useWritingPage } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Textarea } from "@helpovi/ui/components/field";
 
 /** The person's own words on how they write, which no Bot changes. */
 export function OwnWords({ page }: { page: ReturnType<typeof useWritingPage> }) {

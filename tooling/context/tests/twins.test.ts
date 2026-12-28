@@ -22,34 +22,34 @@ const { twinsCommand } = await import("../src/commands");
 
 const SOURCES: Record<string, [string, string]> = {
   "packages/a/src/headers.ts": [
-    "@novogent/a",
-    `export const BOT_HEADER = "x-novogent-bot";
+    "@helpovi/a",
+    `export const BOT_HEADER = "x-helpovi-bot";
 export const PAGE_SIZE = 50;
-export const handlerFor = (bot: string) => ({ bot, header: "x-novogent-bot" });
+export const handlerFor = (bot: string) => ({ bot, header: "x-helpovi-bot" });
 `,
   ],
   "packages/b/src/headers.ts": [
-    "@novogent/b",
-    `export const BOT_HEADER = "x-novogent-bot";
+    "@helpovi/b",
+    `export const BOT_HEADER = "x-helpovi-bot";
 export const PAGE_SIZE = 50;
 export const handlerFor = (id: number) => fetchRemote(id, { retries: 3, backoff: "linear" });
 `,
   ],
   "packages/a/src/env.ts": [
-    "@novogent/a",
+    "@helpovi/a",
     `const envConfig = { a: 1 };
 export const env = defineEnv({ ...envConfig });
 `,
   ],
   "packages/b/src/env.ts": [
-    "@novogent/b",
+    "@helpovi/b",
     `const envConfig = { b: 2 };
 export const env = defineEnv({ ...envConfig });
 `,
   ],
   "packages/a/src/other.ts": [
-    "@novogent/a",
-    `export const BOT_HEADER = "x-novogent-bot";
+    "@helpovi/a",
+    `export const BOT_HEADER = "x-helpovi-bot";
 `,
   ],
 };

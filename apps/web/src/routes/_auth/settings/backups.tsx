@@ -1,4 +1,4 @@
-import type { BackupProblem, BackupStatus, KeptBackup } from "@novogent/api/schemas/backups";
+import type { BackupProblem, BackupStatus, KeptBackup } from "@helpovi/api/schemas/backups";
 import {
   useAccessStatus,
   useBackupKeptWords,
@@ -6,10 +6,10 @@ import {
   useBackupStatus,
   useBackupSwitch,
   useBackupTimes,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, iconButtonVariants } from "@novogent/ui/components/button";
-import { Spinner } from "@novogent/ui/components/spinner";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, iconButtonVariants } from "@helpovi/ui/components/button";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { createFileRoute } from "@tanstack/react-router";
 import { CircleAlert, DatabaseBackup, Download, KeyRound, TriangleAlert } from "lucide-react";
 

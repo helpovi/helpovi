@@ -1,7 +1,7 @@
-import type { ListedRun } from "@novogent/api/schemas/routines";
-import { previewPaths } from "@novogent/core";
-import { runAt } from "@novogent/core/queries";
-import { Sheet } from "@novogent/ui-native/components/sheet";
+import type { ListedRun } from "@helpovi/api/schemas/routines";
+import { previewPaths } from "@helpovi/core";
+import { runAt } from "@helpovi/core/queries";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
 import { useRef, useState } from "react";
 import { View } from "react-native";
 

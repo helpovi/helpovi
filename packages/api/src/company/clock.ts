@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { userAppearance } from "@novogent/db/schema/appearance";
-import { companyAppearance } from "@novogent/db/schema/company";
+import type { Database } from "@helpovi/db";
+import { userAppearance } from "@helpovi/db/schema/appearance";
+import { companyAppearance } from "@helpovi/db/schema/company";
 import { eq } from "drizzle-orm";
 
 import { isZone } from "../schemas/time-zone";

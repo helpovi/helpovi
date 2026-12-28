@@ -77,7 +77,7 @@ export const routines: Catalog["routines"] = {
     unread: "{{date}} tarihinden beri kimse okumadığı için daha seyrek çalışıyor",
     unreadPaused: "{{date}} tarihinden beri kimse okumadığı için duraklatıldı",
     unreadHelp:
-      "Biri bir sonucu ya da Bot’un sohbetini açınca yeniden her zamanki saatlerinde çalışır. Atlananlar için de hemen bir kez çalışır. Novogent birinin okuduğunu saklar, kimin okuduğunu saklamaz.",
+      "Biri bir sonucu ya da Bot’un sohbetini açınca yeniden her zamanki saatlerinde çalışır. Atlananlar için de hemen bir kez çalışır. Helpovi birinin okuduğunu saklar, kimin okuduğunu saklamaz.",
     asBefore: "Eskisi gibi çalıştır",
     skip: "Bu çalışmayı atla",
     skipFor: "{{routine}}: bu çalışmayı atla",
@@ -325,7 +325,7 @@ export const routines: Catalog["routines"] = {
     watches: "İzlediği sayfa",
     watchesPage: "{{page}}. Bot yalnızca bu sayfa değiştiğinde çalışır.",
     runsFirst: "Önce çalışan",
-    runsFirstOutside: "{{file}} (Novogent dışında ayarlandı)",
+    runsFirstOutside: "{{file}} (Helpovi dışında ayarlandı)",
     runsFirstChanged:
       "Dosya ya da yanındaki bir dosya ayarlandıktan sonra değişti. Çalışma alanının bir sahibi yeniden kaydedene kadar çalışmaz.",
     afterChanges: {

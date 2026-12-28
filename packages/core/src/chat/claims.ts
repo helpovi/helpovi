@@ -1,4 +1,4 @@
-import type { Claim, ClaimState } from "@novogent/api/schemas/claims";
+import type { Claim, ClaimState } from "@helpovi/api/schemas/claims";
 
 const WEAKEST: readonly ClaimState[] = ["unconfirmed", "script", "proven"];
 

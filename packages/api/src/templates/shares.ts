@@ -1,13 +1,13 @@
 import { createHash, randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
 import {
   templateShare,
   type StoredTemplateFile,
   type StoredTemplateParts,
-} from "@novogent/db/schema/templates";
-import { templates } from "@novogent/hermes";
+} from "@helpovi/db/schema/templates";
+import { templates } from "@helpovi/hermes";
 import { and, desc, eq, isNull } from "drizzle-orm";
 
 import { runTemplateAction } from "../company/ability-dispatch";
@@ -107,7 +107,7 @@ async function draftOf(
   if (reply.op !== "snapshot") throw new BindingError("mismatch");
   if ("problem" in reply.value)
     throw new templates.TemplateError(reply.value.problem, "The template could not be shared.");
-  // The other Novogent has no way to know which ready-made Bot this one came from.
+  // The other Helpovi has no way to know which ready-made Bot this one came from.
   const { bot } = await locateProfile(source, botId);
   const starters = startersOf(source, bot, language);
   return selectedTemplateFiles(reply.value.files, choice, starters, { draft: true });
@@ -176,6 +176,6 @@ export async function sharedTemplate(
     .from(templateShare)
     .where(and(eq(templateShare.tokenHash, hashOf(token)), isNull(templateShare.stoppedAt)));
   return row
-    ? { kind: "novogent-template", version: 1, files: row.files, replaced: countsOf(row.parts) }
+    ? { kind: "helpovi-template", version: 1, files: row.files, replaced: countsOf(row.parts) }
     : null;
 }

@@ -3,24 +3,24 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Omite",
   welcome: {
-    title: "Fă cunoștință cu Novogent",
+    title: "Fă cunoștință cu Helpovi",
     body: "Boți care lucrează pentru tine, pe computerul tău.",
     start: "Începe",
   },
   look: {
-    title: "Personalizează Novogent",
+    title: "Personalizează Helpovi",
     body: "Alege o limbă și un aspect. Le poți schimba oricând în Setări.",
     detected: "Aleasă după limba acestui dispozitiv.",
-    fallback: "Novogent nu vorbește încă limba acestui dispozitiv, așa că pornește în engleză.",
+    fallback: "Helpovi nu vorbește încă limba acestui dispozitiv, așa că pornește în engleză.",
     continue: "Continuă",
   },
   ready: {
     title: "Se pregătește",
-    body: "Novogent se conectează la Hermes.",
+    body: "Helpovi se conectează la Hermes.",
     slow: "Încă lucrează. Prima pornire poate dura un minut sau două.",
     failedTitle: "Hermes nu răspunde",
     failedBody:
-      "Serverul Novogent nu poate comunica cu Hermes. Verifică dacă Hermes rulează, apoi încearcă din nou.",
+      "Serverul Helpovi nu poate comunica cu Hermes. Verifică dacă Hermes rulează, apoi încearcă din nou.",
     retry: "Reîncearcă",
     later: "Omite deocamdată",
   },
@@ -43,7 +43,7 @@ export const onboarding: Translated = {
     body: "Este primul Bot cu care vei vorbi. Îi poți schimba numele oricând.",
   },
   purpose: {
-    title: "La ce vrei să folosești Novogent?",
+    title: "La ce vrei să folosești Helpovi?",
     body: "Alegerea ta stabilește meniul și prima conversație cu Botul. Poți folosi oricum toate funcțiile.",
     personal: {
       title: "Asistent personal",
@@ -102,7 +102,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Spațiul tău de lucru încă se configurează",
-    body: "Persoana care a instalat Novogent nu a terminat încă. Pagina trece mai departe automat când totul este gata.",
+    body: "Persoana care a instalat Helpovi nu a terminat încă. Pagina trece mai departe automat când totul este gata.",
     model: "Mai lipsește un model cu care să gândească Boții.",
     bot: "Botul principal încă se pregătește.",
     lookAround: "Explorează oricum",

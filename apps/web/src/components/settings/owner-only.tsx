@@ -1,5 +1,5 @@
-import type { useAccessStatus } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { useAccessStatus } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import type { UseQueryResult } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 

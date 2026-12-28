@@ -41,7 +41,7 @@ import {
 const fixtures = useDevelopmentBots();
 
 // The desktop app's own window against the smoke stack's web app: the address page, the window
-// keeping to the company's Novogent, the bridge to the page, and a company that does not answer.
+// keeping to the company's Helpovi, the bridge to the page, and a company that does not answer.
 
 let shell: ElectronApplication | null = null;
 
@@ -72,7 +72,7 @@ test("only the signed-in owner can pair a Hermes in the desktop window", async (
         timeout: 60_000,
       });
       await page.goto(new URL("/settings/server", stack.web).href);
-      await expect(page.locator("#novogent-plugin")).toBeVisible({ timeout: 60_000 });
+      await expect(page.locator("#helpovi-plugin")).toBeVisible({ timeout: 60_000 });
       if (admin) {
         await page.locator("#pair-machine").click();
         await page.locator("#machine-label").fill("Studio");
@@ -89,14 +89,14 @@ test("only the signed-in owner can pair a Hermes in the desktop window", async (
   }
 });
 
-test("the first run asks which Novogent, refuses what is not one, and opens it signed in", async ({
+test("the first run asks which Helpovi, refuses what is not one, and opens it signed in", async ({
   stack,
   owner,
   configHome,
   launch,
 }, info) => {
   const shellData = userDataDir();
-  const autostartEntry = join(configHome, "autostart", "novogent-dev.desktop");
+  const autostartEntry = join(configHome, "autostart", "helpovi-dev.desktop");
   const ownsAutostart = process.platform === "linux";
   shell = await launch(shellData, "en");
   const page = await shell.firstWindow();
@@ -104,20 +104,20 @@ test("the first run asks which Novogent, refuses what is not one, and opens it s
   const connect = page.locator("#connect");
   const error = page.getByRole("alert");
 
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Which Novogent?");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Which Helpovi?");
   await expect(address, "the field takes the keyboard at once").toBeFocused();
-  const startup = page.getByRole("checkbox", { name: "Open Novogent when this computer starts" });
+  const startup = page.getByRole("checkbox", { name: "Open Helpovi when this computer starts" });
   if (process.platform === "darwin") {
     await expect(startup, "a development run on a Mac cannot open itself at login").toBeHidden();
   } else {
-    await expect(startup, "the first run opens Novogent at login unless unchecked").toBeChecked();
+    await expect(startup, "the first run opens Helpovi at login unless unchecked").toBeChecked();
     if (!ownsAutostart) await startup.uncheck();
   }
   await expect(connect, "nothing to connect to yet").toBeDisabled();
   await expect(
     page.evaluate(() => ({
-      setup: Object.isFrozen(window.novogentSetup),
-      app: "novogentDesktop" in window,
+      setup: Object.isFrozen(window.helpoviSetup),
+      app: "helpoviDesktop" in window,
     })),
     "the address page gets its own bridge and not the app's",
   ).resolves.toEqual({ setup: true, app: false });
@@ -148,11 +148,11 @@ test("the first run asks which Novogent, refuses what is not one, and opens it s
     await expect(error).toHaveText(expected, { timeout: 30_000 });
     await expect(address).toHaveAttribute("aria-invalid", "true");
   };
-  await attempt("not an address", /^Enter a web address such as novogent\.example\.com\.$/);
+  await attempt("not an address", /^Enter a web address such as helpovi\.example\.com\.$/);
   await shoot(shell, page, info, "address-error", "en");
   await attempt("http://203.0.113.9", /Use the https address/);
   await attempt(`127.0.0.1:${await closedPort()}`, /Nothing answers at 127\.0\.0\.1/);
-  await attempt(stack.server, /answers, but it is not Novogent/);
+  await attempt(stack.server, /answers, but it is not Helpovi/);
 
   await address.fill(stack.web);
   await address.press("Enter");
@@ -169,11 +169,11 @@ test("the first run asks which Novogent, refuses what is not one, and opens it s
   const ground = () =>
     app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]?.getBackgroundColor());
   for (const theme of ["light", "dark"]) {
-    await page.evaluate((next) => localStorage.setItem("novogent-theme", next), theme);
+    await page.evaluate((next) => localStorage.setItem("helpovi-theme", next), theme);
     await page.reload();
     expect(await ground(), `the frame's black under the ${theme} page`).toBe(FRAME);
   }
-  await page.evaluate(() => localStorage.removeItem("novogent-theme"));
+  await page.evaluate(() => localStorage.removeItem("helpovi-theme"));
   await page.reload();
   expect(
     await page.evaluate(() => getComputedStyle(document.body).backgroundSize),
@@ -190,7 +190,7 @@ test("the first run asks which Novogent, refuses what is not one, and opens it s
   await expect.poll(async () => (await opened(launched)).length).toBe(1);
   const [approval = ""] = await opened(launched);
   const approvalUrl = new URL(approval);
-  expect(approvalUrl.origin, "the company's Novogent, in the browser").toBe(
+  expect(approvalUrl.origin, "the company's Helpovi, in the browser").toBe(
     new URL(stack.web).origin,
   );
   expect(approvalUrl.pathname).toBe("/device");
@@ -205,11 +205,11 @@ test("the first run asks which Novogent, refuses what is not one, and opens it s
   });
 
   const bridge = await page.evaluate(() => {
-    const desktop = window.novogentDesktop;
+    const desktop = window.helpoviDesktop;
     return {
       frozen: Boolean(desktop && Object.isFrozen(desktop)),
       platform: desktop?.platform,
-      setup: "novogentSetup" in window,
+      setup: "helpoviSetup" in window,
       functions: desktop
         ? [
             "setAttention",
@@ -266,7 +266,7 @@ test("the first run asks which Novogent, refuses what is not one, and opens it s
   await columns.click();
   await expect(page.locator("#page-rail")).toBeVisible();
   // Small text shrinks the page's rem but not the window's buttons: the row keeps their height.
-  await page.evaluate(() => localStorage.setItem("novogent-text-size", "small"));
+  await page.evaluate(() => localStorage.setItem("helpovi-text-size", "small"));
   await page.reload();
   const company = page.locator('[data-menu="company-switcher"]');
   await expect(company).toBeVisible({ timeout: 60_000 });
@@ -277,7 +277,7 @@ test("the first run asks which Novogent, refuses what is not one, and opens it s
     (await company.boundingBox())?.y,
     "the company starts under the window's buttons",
   ).toBeGreaterThanOrEqual(52);
-  await page.evaluate(() => localStorage.removeItem("novogent-text-size"));
+  await page.evaluate(() => localStorage.removeItem("helpovi-text-size"));
   await page.reload();
   await expect(company).toBeVisible({ timeout: 60_000 });
   if (process.platform !== "darwin") {
@@ -285,7 +285,7 @@ test("the first run asks which Novogent, refuses what is not one, and opens it s
       const menu = Menu.getApplicationMenu();
       if (!menu) throw new Error("The app has no application menu.");
       menu.popup = (options) => {
-        Object.assign(globalThis, { novogentMenuAt: { x: options?.x, y: options?.y } });
+        Object.assign(globalThis, { helpoviMenuAt: { x: options?.x, y: options?.y } });
       };
     });
     const button = page.locator("[data-window-menu]");
@@ -293,7 +293,7 @@ test("the first run asks which Novogent, refuses what is not one, and opens it s
     const box = await button.boundingBox();
     if (!box) throw new Error("The menu button has no box.");
     await expect
-      .poll(() => app.evaluate(() => (globalThis as { novogentMenuAt?: unknown }).novogentMenuAt), {
+      .poll(() => app.evaluate(() => (globalThis as { helpoviMenuAt?: unknown }).helpoviMenuAt), {
         message: "the menu button opens the application menu under it",
       })
       .toEqual({ x: Math.round(box.x), y: Math.round(box.y + box.height) });
@@ -307,7 +307,7 @@ test("the first run asks which Novogent, refuses what is not one, and opens it s
   const labels = await menuLabels(shell);
   expect(labels).toEqual(
     process.platform === "darwin"
-      ? ["Novogent Dev", "File", "Edit", "View", "Go", "Window"]
+      ? ["Helpovi Dev", "File", "Edit", "View", "Go", "Window"]
       : ["File", "Edit", "View", "Go", "Window", "Help"],
   );
   await shoot(shell, page, info, "app-roster", "en", { scan: false, widths: [1280] });
@@ -333,9 +333,9 @@ test("the first run asks which Novogent, refuses what is not one, and opens it s
   await openWorkspace(page);
   await expect(page.locator("main a#company-policy")).toBeVisible();
 
-  // The Server settings page in the desktop window reads Novogent's Hermes plugin through the server.
+  // The Server settings page in the desktop window reads Helpovi's Hermes plugin through the server.
   await page.goto(new URL("/settings/server", stack.web).href);
-  await expect(page.locator("#novogent-plugin [data-plugin-version]")).toHaveText(
+  await expect(page.locator("#helpovi-plugin [data-plugin-version]")).toHaveText(
     /^\d+\.\d+\.\d+$/,
     {
       timeout: 60_000,
@@ -356,7 +356,7 @@ test("the first run asks which Novogent, refuses what is not one, and opens it s
   }
 });
 
-test("the window keeps to the company's Novogent and sends other links to the browser", async ({
+test("the window keeps to the company's Helpovi and sends other links to the browser", async ({
   stack,
   launch,
   shellData,
@@ -382,20 +382,20 @@ test("the window keeps to the company's Novogent and sends other links to the br
   await page.waitForTimeout(500);
   expect(await opened(shell), "nothing reaches the browser unpressed").toEqual([]);
 
-  const link = { open: "https://example.com/novogent-e2e" };
+  const link = { open: "https://example.com/helpovi-e2e" };
   expect(await leave(page, link, { press: true })).toBe(false);
   expect(await leave(page, { open: "file:///etc/hostname" }, { press: true })).toBe(false);
   await leave(page, { go: "https://example.com/elsewhere" }, { press: true });
   await page.waitForTimeout(500);
-  expect(new URL(page.url()).origin, "the window stays on the company's Novogent").toBe(
+  expect(new URL(page.url()).origin, "the window stays on the company's Helpovi").toBe(
     new URL(stack.web).origin,
   );
-  // The bridge opens only pages of the company's Novogent in the browser.
+  // The bridge opens only pages of the company's Helpovi in the browser.
   for (const path of ["//example.com/evil", "https://example.com/evil", "/device"])
     await leave(page, { browse: path }, { press: true });
   await page.waitForTimeout(500);
   expect(await opened(shell)).toEqual([
-    "https://example.com/novogent-e2e",
+    "https://example.com/helpovi-e2e",
     "https://example.com/elsewhere",
     `${new URL(stack.web).origin}/device`,
   ]);
@@ -411,7 +411,7 @@ test("the window keeps to the company's Novogent and sends other links to the br
   await expect
     .poll(titles, { message: "until it has an address, it says whose window it is" })
     .toContain(new URL(stack.web).host);
-  expect(await child.evaluate(() => "novogentDesktop" in window || "novogentSetup" in window)).toBe(
+  expect(await child.evaluate(() => "helpoviDesktop" in window || "helpoviSetup" in window)).toBe(
     false,
   );
   await child.close();
@@ -421,26 +421,26 @@ test("the window keeps to the company's Novogent and sends other links to the br
       notifications: Notification.permission,
       geolocation: (await navigator.permissions.query({ name: "geolocation" })).state,
     })),
-    "the company's Novogent may notify; nothing else is granted",
+    "the company's Helpovi may notify; nothing else is granted",
   ).toEqual({ notifications: "granted", geolocation: expect.not.stringMatching(/^granted$/) });
 
   await shell.evaluate(
-    ({ app }, link) => app.emit("second-instance", {}, ["novogent", link], "/"),
-    `novogent://bots/${fixtures.ada}`,
+    ({ app }, link) => app.emit("second-instance", {}, ["helpovi", link], "/"),
+    `helpovi://bots/${fixtures.ada}`,
   );
   await page.waitForURL(`${stack.web}/bots/${fixtures.ada}`, { timeout: 30_000 });
 
   // A connect link adds a company: the address page in a window of its own, the field filled.
   const adding = shell.waitForEvent("window");
   await shell.evaluate(
-    ({ app }, link) => app.emit("second-instance", {}, ["novogent", link], "/"),
-    "novogent://connect?server=novogent.example.com",
+    ({ app }, link) => app.emit("second-instance", {}, ["helpovi", link], "/"),
+    "helpovi://connect?server=helpovi.example.com",
   );
   const add = await adding;
-  await add.waitForURL("novogent-shell://setup/**");
+  await add.waitForURL("helpovi-shell://setup/**");
   await expect(add.getByRole("heading", { level: 1 })).toHaveText("Add a workspace");
   await expect(add.locator("#address"), "the link fills the field").toHaveValue(
-    "novogent.example.com",
+    "helpovi.example.com",
   );
   // The window closes on the key's press, before a key-up could reach it.
   await add.keyboard.down("Escape");
@@ -466,7 +466,7 @@ test("an app beside the chat that keeps asking for windows gets none, and a link
   writeFileSync(
     join(workingFolder(), file),
     `<!doctype html><html><head><meta charset="utf-8"><title>Asks for windows</title>
-<script type="application/json" id="novogent-app">${JSON.stringify(about)}</script></head>
+<script type="application/json" id="helpovi-app">${JSON.stringify(about)}</script></head>
 <body><p id="tries">0</p><script>
 let tries = 0;
 setInterval(() => {
@@ -553,8 +553,8 @@ test("a reply goes on while the window is offline or hidden, and shows once when
   await expect(live, "the reply still being written comes back live").toHaveCount(1);
 
   await page.evaluate(() => {
-    if (!window.novogentDesktop) throw new Error("Missing desktop bridge");
-    window.novogentDesktop.onWake((event) => {
+    if (!window.helpoviDesktop) throw new Error("Missing desktop bridge");
+    window.helpoviDesktop.onWake((event) => {
       if (event.reason === "shown") document.body.dataset.wakeAfter = String(event.awayMs);
     });
   });
@@ -598,12 +598,12 @@ test("a chat exports from the window as a file named after it", async ({ launch,
   await expect(page.getByRole("log")).toContainText(`Fake reply: ${words}`, { timeout: 60_000 });
   // The window hands the file to Electron's download, which asks the person where to save it; the
   // test answers in the main process, as the save dialog would.
-  const saved = join(mkdtempSync(join(tmpdir(), "novogent-export-")), "export.md");
+  const saved = join(mkdtempSync(join(tmpdir(), "helpovi-export-")), "export.md");
   scratch.push(dirname(saved));
   await app.evaluate(({ BrowserWindow }, target) => {
     BrowserWindow.getAllWindows()[0]?.webContents.session.once("will-download", (_event, item) => {
       const record = (state: string) =>
-        Object.assign(globalThis, { novogentDownload: { name: item.getFilename(), state } });
+        Object.assign(globalThis, { helpoviDownload: { name: item.getFilename(), state } });
       record("started");
       item.setSavePath(target);
       item.once("done", (_done, state) => record(state));
@@ -615,7 +615,7 @@ test("a chat exports from the window as a file named after it", async ({ launch,
   const download = () =>
     app.evaluate(
       () =>
-        (globalThis as { novogentDownload?: { name: string; state: string } }).novogentDownload ??
+        (globalThis as { helpoviDownload?: { name: string; state: string } }).helpoviDownload ??
         null,
     );
   await expect.poll(download, { timeout: 30_000 }).toMatchObject({ state: "completed" });
@@ -623,17 +623,17 @@ test("a chat exports from the window as a file named after it", async ({ launch,
   expect(readFileSync(saved, "utf8")).toContain(words);
 });
 
-test("the address page in Turkish, and an unanswered Novogent", async ({ launch }, info) => {
+test("the address page in Turkish, and an unanswered Helpovi", async ({ launch }, info) => {
   // On macOS Electron reads the user's preferred languages independently of LANG.
   const data =
     process.platform === "darwin" ? userDataDir({ companies: [], language: "tr" }) : userDataDir();
   shell = await launch(data, "tr");
   const page = await shell.firstWindow();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hangi Novogent?");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hangi Helpovi?");
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
   expect(await menuLabels(shell)).toEqual(
     process.platform === "darwin"
-      ? ["Novogent Dev", "Dosya", "Düzen", "Görünüm", "Git", "Pencere"]
+      ? ["Helpovi Dev", "Dosya", "Düzen", "Görünüm", "Git", "Pencere"]
       : ["Dosya", "Düzen", "Görünüm", "Git", "Pencere", "Yardım"],
   );
   await shoot(shell, page, info, "address-first", "tr");
@@ -648,7 +648,7 @@ test("the address page in Turkish, and an unanswered Novogent", async ({ launch 
     const offline = await shell.firstWindow();
     await notAnswering(offline);
     await expect(offline.getByRole("heading", { level: 1 })).toHaveText(
-      language === "en" ? "Novogent does not answer" : "Novogent cevap vermiyor",
+      language === "en" ? "Helpovi does not answer" : "Helpovi cevap vermiyor",
     );
     await expect(offline.locator("#retry")).toBeFocused();
     await shoot(shell, offline, info, "address-offline", language);
@@ -659,7 +659,7 @@ test("the address page in Turkish, and an unanswered Novogent", async ({ launch 
       const adding = shell.waitForEvent("window");
       await clickMenu(shell, { id: "add-company" });
       const add = await adding;
-      await add.waitForURL("novogent-shell://setup/**");
+      await add.waitForURL("helpovi-shell://setup/**");
       await expect(add.getByRole("heading", { level: 1 })).toHaveText("Çalışma alanı ekle");
       await expect(add.locator("#back")).toHaveAccessibleName(
         `${new URL(offlineServer).host} adresine dön`,
@@ -675,7 +675,7 @@ test("the address page in Turkish, and an unanswered Novogent", async ({ launch 
   shell = null;
 });
 
-test("adding a workspace offers a new one on this computer once the app has its Novogent", async ({
+test("adding a workspace offers a new one on this computer once the app has its Helpovi", async ({
   launch,
 }, info) => {
   const standIn = createHttpServer((request, response) => {
@@ -718,7 +718,7 @@ test("adding a workspace offers a new one on this computer once the app has its 
     const adding = app.waitForEvent("window");
     await clickMenu(app, { id: "add-company" });
     const add = await adding;
-    await add.waitForURL("novogent-shell://setup/**");
+    await add.waitForURL("helpovi-shell://setup/**");
     return add;
   };
   try {
@@ -726,7 +726,7 @@ test("adding a workspace offers a new one on this computer once the app has its 
     shell = await launch(userDataDir({ companies: [other], language: "tr" }), "tr", [], home);
     await shell.firstWindow();
     let add = await addPage(shell);
-    await expect(add.locator("#here-button")).toHaveText("Bu bilgisayardaki Novogent’i aç");
+    await expect(add.locator("#here-button")).toHaveText("Bu bilgisayardaki Helpovi’yi aç");
     await shell.close();
 
     const local = { id: randomUUID(), server, local: true };
@@ -750,7 +750,7 @@ test("a company whose tunnel answers an error while its server starts opens by i
   launch,
 }) => {
   // A stand-in for a tunnel or proxy: an empty 502 while the server behind it is down, then a
-  // Novogent, as under `pnpm dev` when the window opens before the web app's server is up.
+  // Helpovi, as under `pnpm dev` when the window opens before the web app's server is up.
   let up = false;
   const tunnel = createHttpServer((request, response) => {
     if (!up) {
@@ -759,7 +759,7 @@ test("a company whose tunnel answers an error while its server starts opens by i
     }
     if (serveCompanyManifest(request, response)) return;
     response.writeHead(200, { "content-type": "text/html" });
-    response.end('<!doctype html><title>Novogent</title><p id="up">up</p>');
+    response.end('<!doctype html><title>Helpovi</title><p id="up">up</p>');
   });
   await new Promise<void>((done) => tunnel.listen(0, "127.0.0.1", done));
   try {
@@ -772,7 +772,7 @@ test("a company whose tunnel answers an error while its server starts opens by i
     );
     const page = await shell.firstWindow();
     await notAnswering(page);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Novogent does not answer");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Helpovi does not answer");
     up = true;
     await page.waitForURL(`${server}/`, { timeout: 30_000 });
     await expect(page.locator("#up")).toHaveText("up");
@@ -800,7 +800,7 @@ self.addEventListener("fetch", (event) => {
       return;
     }
     response.writeHead(200, { "content-type": "text/html" });
-    response.end(`<!doctype html><title>Novogent</title><p id="up">up</p><script>
+    response.end(`<!doctype html><title>Helpovi</title><p id="up">up</p><script>
 navigator.serviceWorker.register("/sw.js");
 navigator.serviceWorker.ready.then(() => { document.body.dataset.kept = "true"; });
 </script>`);
@@ -822,5 +822,5 @@ navigator.serviceWorker.ready.then(() => { document.body.dataset.kept = "true"; 
   shell = await launch(data, "en");
   const page = await shell.firstWindow();
   await notAnswering(page);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Novogent does not answer");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Helpovi does not answer");
 });

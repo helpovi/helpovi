@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 
 import { testPerson } from "../access/access.fixtures";
@@ -45,7 +45,7 @@ beforeEach(async () => {
   installing = false;
   hub.api.request = async (method, path, input) => {
     const answer = () => {
-      if (path.startsWith("/api/plugins/novogent/tools/")) return { runs: {}, why: null };
+      if (path.startsWith("/api/plugins/helpovi/tools/")) return { runs: {}, why: null };
       if (method !== "GET") {
         writes.push(`${method} ${path}`);
         return { ok: true, enabled: true, post_setup_started: null };
@@ -103,7 +103,7 @@ const refused = (error: unknown) =>
   error.code === "NEEDS_OWN_DEVICE" &&
   error.message.includes(`/bots/${ada}/abilities`);
 
-test("a plugin's update that adds something waits for a person's yes, and Novogent's own plugin stays", async () => {
+test("a plugin's update that adds something waits for a person's yes, and Helpovi's own plugin stays", async () => {
   const asked: Record<string, unknown>[] = [];
   Object.assign(hub.bot("ada"), {
     call: async (
@@ -116,7 +116,7 @@ test("a plugin's update that adds something waits for a person's yes, and Novoge
       const row = (name: string) => ({ name, source: "user", update_available: true });
       switch (params.action) {
         case "list":
-          return schema.parse({ plugins: [row("notes"), row("novogent"), row("novogent-memory")] });
+          return schema.parse({ plugins: [row("notes"), row("helpovi"), row("helpovi-memory")] });
         case "auto_update":
           return schema.parse({ auto_apply: params.enable ?? true });
         case "update":
@@ -156,9 +156,9 @@ test("a plugin's update that adds something waits for a person's yes, and Novoge
   );
   assert.equal((await update("adds")).results[0]?.state, "updated");
 
-  await assert.rejects(call(abilities.updatePlugins, { botId: ada, name: "novogent" }, owner));
+  await assert.rejects(call(abilities.updatePlugins, { botId: ada, name: "helpovi" }, owner));
   await assert.rejects(
-    call(abilities.removePlugin, { botId: ada, name: "novogent-memory" }, owner),
+    call(abilities.removePlugin, { botId: ada, name: "helpovi-memory" }, owner),
     { code: "NOT_FOUND" },
   );
   assert.ok(!asked.some(({ action }) => action === "remove"));

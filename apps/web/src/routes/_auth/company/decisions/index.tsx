@@ -1,7 +1,7 @@
-import type { DecisionView } from "@novogent/api/schemas/company";
-import { noDecisions, useBrowse, useDecisionGroups } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import { noDecisions, useBrowse, useDecisionGroups } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
 import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 

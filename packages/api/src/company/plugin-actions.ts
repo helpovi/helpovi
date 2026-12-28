@@ -1,4 +1,4 @@
-import { keys, plugins, type HermesHub } from "@novogent/hermes";
+import { keys, plugins, type HermesHub } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 

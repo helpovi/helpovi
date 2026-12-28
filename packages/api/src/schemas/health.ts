@@ -7,7 +7,7 @@ import { settingValueSchema } from "./hermes-settings.ts";
 /** Existing company status checks ask about the primary. */
 export const healthInputSchema = z.object({ home: installationChoiceSchema }).optional();
 
-/** Where a log comes from: one of Hermes's logs, or Novogent's own server. */
+/** Where a log comes from: one of Hermes's logs, or Helpovi's own server. */
 export const logSourceSchema = z.enum(["agent", "errors", "gateway", "mcp", "update", "server"]);
 export type LogSource = z.infer<typeof logSourceSchema>;
 
@@ -67,7 +67,7 @@ export type SettingProblem = z.infer<typeof settingProblemSchema>;
 
 /**
  * The problems in each Bot's settings: those Hermes finds, and
- * the Bots whose turns run in Codex instead of Hermes (`inCodex`), which Novogent does not support.
+ * the Bots whose turns run in Codex instead of Hermes (`inCodex`), which Helpovi does not support.
  */
 export const configIssuesSchema = z.object({
   inCodex: z.array(botIdSchema),

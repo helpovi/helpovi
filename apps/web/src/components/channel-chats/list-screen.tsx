@@ -1,9 +1,9 @@
-import type { ChannelPeer } from "@novogent/api/schemas/channel-chats";
-import { platformName } from "@novogent/core";
-import { useChannelChats, useWhen } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { SearchField } from "@novogent/ui/components/search-field";
+import type { ChannelPeer } from "@helpovi/api/schemas/channel-chats";
+import { platformName } from "@helpovi/core";
+import { useChannelChats, useWhen } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { SearchField } from "@helpovi/ui/components/search-field";
 import { Lock } from "lucide-react";
 import type { ReactNode } from "react";
 

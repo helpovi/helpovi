@@ -5,8 +5,8 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { test, type TestContext } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 
 import { testPerson } from "../access/access.fixtures";
 import { authorityOf } from "../access/authority";
@@ -17,7 +17,7 @@ import { REVIEWS } from "./reports";
 
 /** A company of Ada and the main Bot, with a routine, a review and two cards on its Hermes home. */
 async function transferred(t: TestContext) {
-  const root = mkdtempSync(join(tmpdir(), "novogent-adopted-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-adopted-"));
   const store = createTestDatabase();
   t.after(() => {
     store.close();

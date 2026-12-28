@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 router = APIRouter()
 
 _spec = importlib.util.spec_from_file_location(
-    "novogent_plugin_work_place", Path(__file__).resolve().parent.parent / "work_place.py"
+    "helpovi_plugin_work_place", Path(__file__).resolve().parent.parent / "work_place.py"
 )
 work_place = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(work_place)
@@ -43,7 +43,7 @@ def _of(profile: str) -> dict:
 
     with _config_profile_scope(profile, named=True) as scoped:
         # Hermes runs the gate only for a profile that has this plugin on.
-        return {**work_place.survey(place), "gated": "novogent" in (_get_enabled_plugins() or ())}
+        return {**work_place.survey(place), "gated": "helpovi" in (_get_enabled_plugins() or ())}
 
 
 def _survey(profiles: list[str]) -> dict:

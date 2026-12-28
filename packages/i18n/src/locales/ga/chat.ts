@@ -524,7 +524,7 @@ export const chat: Translated = {
   picture: "Pictiúr ón mBot {{name}}",
   pictureFailed: "Ní féidir an pictiúr seo a thaispeáint",
   pictureElsewhere:
-    "Tá {{name}} ar an ríomhaire a bhfuil Novogent ag rith air agus ní féidir é a thaispeáint anseo; feicfidh tú é san aip Novogent ar an ríomhaire sin.",
+    "Tá {{name}} ar an ríomhaire a bhfuil Helpovi ag rith air agus ní féidir é a thaispeáint anseo; feicfidh tú é san aip Helpovi ar an ríomhaire sin.",
   pictureGone: "Níl {{name}} ar an ríomhaire seo a thuilleadh.",
   replyFile: {
     download: "Íoslódáil",
@@ -1055,7 +1055,7 @@ export const chat: Translated = {
       paused: "Bhí an spás oibre ar sos.",
       budget: "Bhí buiséad an Bhot caite.",
       unreachable: "Ní raibh an Bot ag freagairt.",
-      missed: "Bhí Novogent múchta ag an am sin agus ar feadh lá ina dhiaidh.",
+      missed: "Bhí Helpovi múchta ag an am sin agus ar feadh lá ina dhiaidh.",
       refused: "Níor ghlac an comhrá leis an teachtaireacht.",
       unknown: "Briseadh an ceangal agus í á seoladh. Féach sa chomhrá sula seolann tú arís í.",
       old: "Tá an Bot ag obair arís, ach tá an teachtaireacht níos mó ná lá d’aois.",

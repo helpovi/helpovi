@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Чтобы сохранить сервер моделей для всех ботов",
       },
       backups: {
-        restore: "Чтобы заменить все данные в этом Novogent резервной копией и перезапустить его",
+        restore: "Чтобы заменить все данные в этом Helpovi резервной копией и перезапустить его",
         setS3: "Чтобы настроить хранилище, куда загружаются резервные копии",
       },
       computer: {
@@ -74,7 +74,7 @@ export const asks: Translated = {
       },
       messaging: {
         savePlatform: "Чтобы настроить мессенджер для бота",
-        telegramLink: "Чтобы привязать Telegram-бота к боту Novogent",
+        telegramLink: "Чтобы привязать Telegram-бота к боту Helpovi",
       },
       passwords: {
         add: "Чтобы сохранить данные для входа или карту в хранилище бота",
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Чтобы разблокировать менеджер паролей",
       },
       remoteAccess: {
-        change: "Чтобы изменить удалённый доступ к Novogent",
+        change: "Чтобы изменить удалённый доступ к Helpovi",
       },
       routines: {
         saveHook: "Чтобы настроить вебхук сценария и его секрет",

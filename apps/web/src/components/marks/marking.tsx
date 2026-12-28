@@ -5,9 +5,9 @@ import {
   type MarkedFile,
   type MarkPlace,
   type SentMark,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { MessageSquarePlus } from "lucide-react";
 import {
   createContext,

@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { BlockedCard } from "@novogent/api/schemas/hub";
-import { answeredCard, cardQuestions, type CardQuestions, withFiles } from "@novogent/core";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { BlockedCard } from "@helpovi/api/schemas/hub";
+import { answeredCard, cardQuestions, type CardQuestions, withFiles } from "@helpovi/core";
 import {
   type AnswerPlace,
   cardAnswerKey,
@@ -10,12 +10,12 @@ import {
   useAnswerFiles,
   useBlockedLine,
   type Written,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronDown, ChevronUp, RotateCw, Send } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";

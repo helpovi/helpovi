@@ -1,8 +1,8 @@
-import type { HostedAccount } from "@novogent/api/schemas/hosted-apps";
-import { hostedAccountName } from "@novogent/core";
-import type { useHostedApp } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { HostedAccount } from "@helpovi/api/schemas/hosted-apps";
+import { hostedAccountName } from "@helpovi/core";
+import type { useHostedApp } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useState } from "react";
 
 import { authClient } from "@/lib/auth-client";

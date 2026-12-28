@@ -2,9 +2,9 @@ import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync } from "
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
-import { newBotId } from "@novogent/db/binding-schema";
-import { installIdSchema, PROFILE_NAME, profileDirectory } from "@novogent/hermes";
-import { hermesRoot } from "@novogent/hermes/install";
+import { newBotId } from "@helpovi/db/binding-schema";
+import { installIdSchema, PROFILE_NAME, profileDirectory } from "@helpovi/hermes";
+import { hermesRoot } from "@helpovi/hermes/install";
 import { parse } from "yaml";
 import { z } from "zod";
 
@@ -128,7 +128,7 @@ export async function inspectOrigin(layout: Layout, state: InstallState, source:
   const env = readEnvFile(layout.env);
   const root = hermesRoot({ home: state.hermes.home ?? undefined });
   const marker = join(layout.home, "plugin-enabled");
-  const plugin = join(root, "plugins", "novogent");
+  const plugin = join(root, "plugins", "helpovi");
   const identityFile = join(root, "install_id");
   const work = resolve(state.workspace);
   if (realpathSync(work) !== work) uncertain("home", work);
@@ -136,14 +136,14 @@ export async function inspectOrigin(layout: Layout, state: InstallState, source:
     realpathSync(root) !== root ||
     (state.hermes.mode === "separate" && root !== layout.hermesHome) ||
     (env.HERMES_HOME && env.HERMES_HOME !== root) ||
-    (env.NOVOGENT_WORKSPACE && resolve(env.NOVOGENT_WORKSPACE) !== work) ||
+    (env.HELPOVI_WORKSPACE && resolve(env.HELPOVI_WORKSPACE) !== work) ||
     readFileSync(marker, "utf8").trim() !== `${root}\n${join(layout.current, "hermes-plugin")}` ||
     realpathSync(plugin) !== realpathSync(join(layout.current, "hermes-plugin"))
   )
     uncertain("home", root);
   regular(identityFile);
   const identity = installIdSchema.parse(readFileSync(identityFile, "utf8").trim());
-  const descriptor = join(root, "novogent", "workspace.json");
+  const descriptor = join(root, "helpovi", "workspace.json");
   if (
     existsSync(descriptor) &&
     workspace.parse(JSON.parse(readFileSync(descriptor, "utf8"))).root !== work

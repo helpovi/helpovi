@@ -28,7 +28,7 @@ test("each reason in Hermes's confirmation text is told apart, both when both ap
   ]);
 });
 
-test("a reason Novogent does not know keeps Hermes's own words and is never called a price", () => {
+test("a reason Helpovi does not know keeps Hermes's own words and is never called a price", () => {
   assert.deepEqual(modelWarnings(`!!! REGION NOTICE !!!\n\nRuns in one region.\n\n${cost}`), [
     { kind: "other", message: "REGION NOTICE\n\nRuns in one region." },
     { kind: "cost" },

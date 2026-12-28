@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} se tukaj ne more pridružiti klicem",
-    body: "Njegov računalnik ali različica dodatka Google Meet na njem s tem ne deluje. Posodobitev Novogenta to morda povrne.",
+    body: "Njegov računalnik ali različica dodatka Google Meet na njem s tem ne deluje. Posodobitev Helpovija to morda povrne.",
   },
   away: "Računalnik Bota {{name}} se trenutno ne odziva, zato se ne more pridružiti klicu.",
   noRight:

@@ -4,9 +4,9 @@ import type { HermesApi } from "./api";
 import { assertProfileName } from "./profile-name";
 
 // The helpers a Bot sent off, beyond what Hermes's gateway serves of them. Its live list, stop, words
-// and stored steps are on `BotConnection`; Novogent's plugin reads the rest out of Hermes's ledger.
+// and stored steps are on `BotConnection`; Helpovi's plugin reads the rest out of Hermes's ledger.
 
-const PLUGIN = "/api/plugins/novogent/helpers";
+const PLUGIN = "/api/plugins/helpovi/helpers";
 type Api = { api: Pick<HermesApi, "request"> };
 
 /** A helper a limit or a restart cut off, which Hermes continues by itself. */

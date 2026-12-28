@@ -2,16 +2,16 @@ import {
   REQUEST_PROMPT_MAX,
   REQUEST_TITLE_MAX,
   type SentRequest,
-} from "@novogent/api/schemas/colleagues";
-import { personId } from "@novogent/api/schemas/person";
-import { dayKey } from "@novogent/core";
-import { useAskColleagues, usePeoplePictures } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/api/schemas/colleagues";
+import { personId } from "@helpovi/api/schemas/person";
+import { dayKey } from "@helpovi/core";
+import { useAskColleagues, usePeoplePictures } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { CircleAlert } from "lucide-react-native";
 import { View } from "react-native";
 

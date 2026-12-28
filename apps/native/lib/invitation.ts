@@ -1,4 +1,4 @@
-/** The invitation in a pasted link such as `https://novogent.company.com/login?invite=…`. */
+/** The invitation in a pasted link such as `https://helpovi.company.com/login?invite=…`. */
 export function invitationIn(text: string): string | undefined {
   const link = text.trim();
   if (!URL.canParse(link)) return undefined;

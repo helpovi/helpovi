@@ -9,7 +9,7 @@ export type ApprovalChoice = "once" | "session" | "always" | "deny";
 /** Hermes's own kinds of approval; `schedule` and `schedule_edit` are a routine to save or change. */
 const APPROVAL_KINDS = ["command", "access", "network", "schedule", "schedule_edit"] as const;
 export type ApprovalKind = (typeof APPROVAL_KINDS)[number];
-/** An approval's kind as Hermes names it; one Novogent does not know is asked for as a command. */
+/** An approval's kind as Hermes names it; one Helpovi does not know is asked for as a command. */
 export const approvalKind = z.enum(APPROVAL_KINDS).nullish().catch(null);
 
 /** Something a Bot waits on a person for: an approval, a question or a value only a person has. */
@@ -149,7 +149,7 @@ function approvalAsk(
   return { target: "command", ...(command ? { command } : {}) };
 }
 
-/** Reads a server→client request as an ask; null for a request Novogent does not show a person. */
+/** Reads a server→client request as an ask; null for a request Helpovi does not show a person. */
 export function askFromRequest(request: RawServerRequest): Ask | null {
   const id = randomUUID();
   switch (request.method) {

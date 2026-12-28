@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { NoteLanguage } from "@novogent/api/schemas/notifications";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { NoteLanguage } from "@helpovi/api/schemas/notifications";
 
 /** Where a device's push service takes its notes, and the keys only the device can read them with. */
 export interface PushAddress {

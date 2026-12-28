@@ -1,5 +1,5 @@
-import { useSaveMessages } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useSaveMessages } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { Bookmark, BookmarkPlus } from "lucide-react";
 
 import { MenuItem } from "@/components/shell/menu";

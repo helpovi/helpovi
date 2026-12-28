@@ -5,7 +5,7 @@ import { writePlatform } from "./messaging";
 import { assertProfileName } from "./profile-name";
 
 // Hermes believes who wrote a mail only once it knows the name the Bot's mail server signs its
-// checks with, and drops every mail until then. Novogent's plugin reads that name from the mailbox.
+// checks with, and drops every mail until then. Helpovi's plugin reads that name from the mailbox.
 
 /** Hermes's id for the platform and the setting that holds the name. */
 export const EMAIL = "email";
@@ -25,7 +25,7 @@ const askReceiver = (
   search: "none" | "missing" | "again",
 ): Promise<z.infer<typeof receiverSchema>> => {
   assertProfileName(profile);
-  return hub.api.request("POST", "/api/plugins/novogent/email/receiver", {
+  return hub.api.request("POST", "/api/plugins/helpovi/email/receiver", {
     body: { profile, search },
     schema: receiverSchema,
     timeoutMs: LOOK_MS,

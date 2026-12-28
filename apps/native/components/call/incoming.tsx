@@ -1,10 +1,10 @@
-import type { RingingCall, SettleCallInput } from "@novogent/api/schemas/calls";
-import { ringSoftly } from "@novogent/core";
-import { useIncomingCalls } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
-import { closeSheets } from "@novogent/ui-native/open-sheets";
+import type { RingingCall, SettleCallInput } from "@helpovi/api/schemas/calls";
+import { ringSoftly } from "@helpovi/core";
+import { useIncomingCalls } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
+import { closeSheets } from "@helpovi/ui-native/open-sheets";
 import { ImpactFeedbackStyle, impactAsync } from "expo-haptics";
 import { Phone, PhoneOff } from "lucide-react-native";
 import { type ReactNode, useEffect } from "react";

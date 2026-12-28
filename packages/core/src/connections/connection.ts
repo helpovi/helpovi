@@ -1,4 +1,4 @@
-import type { ConnectionOperation, ConnectionTarget } from "@novogent/api/schemas/connections";
+import type { ConnectionOperation, ConnectionTarget } from "@helpovi/api/schemas/connections";
 
 /** What one row of a Bot's connection card asks of the person. */
 export type ConnectionRowNeed =

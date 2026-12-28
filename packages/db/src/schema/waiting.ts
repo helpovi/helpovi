@@ -171,7 +171,7 @@ export const connectionState = sqliteTable(
 );
 
 /**
- * An everyday app's account that Novogent saw working in a Hermes home, and who connected it. One
+ * An everyday app's account that Helpovi saw working in a Hermes home, and who connected it. One
  * never seen working has no row, because a first sign-in that failed is no lost one. What the
  * service calls the account, an address mostly, is not kept.
  */
@@ -206,7 +206,7 @@ export const hostedRead = sqliteTable("hosted_read", {
   at: integer("at", { mode: "timestamp_ms" }).notNull(),
   /**
    * Since when Hermes lists no account although some are known: they were removed, or Hermes had no
-   * sign-in of its own to ask with. Novogent does not ask by itself meanwhile.
+   * sign-in of its own to ask with. Helpovi does not ask by itself meanwhile.
    */
   emptySince: integer("empty_since", { mode: "timestamp_ms" }),
 });

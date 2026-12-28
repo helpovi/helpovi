@@ -1,13 +1,13 @@
-import type { Matter } from "@novogent/api/schemas/following";
+import type { Matter } from "@helpovi/api/schemas/following";
 import {
   useFollowing,
   useMatterActions,
   useMatterHistory,
   useMatterWords,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ChevronDown, Pause, Play, X } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";

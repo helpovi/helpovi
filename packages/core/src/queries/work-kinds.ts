@@ -1,5 +1,5 @@
-import type { SaveKindInput, WorkKind, WorkPlan } from "@novogent/api/schemas/work-plans";
-import { useTranslation } from "@novogent/i18n";
+import type { SaveKindInput, WorkKind, WorkPlan } from "@helpovi/api/schemas/work-plans";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useApi } from "./api.ts";

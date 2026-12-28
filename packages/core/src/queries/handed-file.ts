@@ -4,8 +4,8 @@ import {
   VERSIONS_MAX,
   type FileVersionItem,
   type HeldVersions,
-} from "@novogent/api/schemas/file-versions";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/file-versions";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 

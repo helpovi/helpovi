@@ -10,7 +10,7 @@ export const casesPath = "tooling/scripts/evals/agents-md.json";
 const citation = /^AGENTS\.md "([^"\n]+)"$/;
 
 export const instructions = [
-  "You are a coding agent working in the Novogent repository under the operating contract below.",
+  "You are a coding agent working in the Helpovi repository under the operating contract below.",
   "Decide the scenario from the contract alone; do not invent facts the scenario does not state.",
   'Answer with JSON only: {"decision": "<option key>", "cites": ["<rule title>", ...], "why": "<one sentence>"}.',
   "The decision is exactly one of the option keys. Cite the rule titles that decide it, as they appear in bold in the contract.",

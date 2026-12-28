@@ -1,10 +1,10 @@
 """The language a person speaks and the words they taught it, for Hermes's speech-to-text.
 
 Hermes hears every recording in the one language a Bot's config names, but the people of a company
-speak several. Novogent's transcription route labels a recording's source with the language of the
-person who said it (`novogent:tr`), and the `pre_transcription` hook hands that language to
+speak several. Helpovi's transcription route labels a recording's source with the language of the
+person who said it (`helpovi:tr`), and the `pre_transcription` hook hands that language to
 whichever provider transcribes it. A recording with no language keeps the Bot's own setting, which
-Novogent leaves empty so the provider detects it. The person's own words travel beside the label,
+Helpovi leaves empty so the provider detects it. The person's own words travel beside the label,
 which Hermes may log, under a key it names. No package-relative import: the dashboard route loads
 this file by its path.
 """
@@ -16,11 +16,11 @@ import sys
 import types
 from typing import Any, Iterator, Optional
 
-SOURCE = "novogent"
+SOURCE = "helpovi"
 _LANGUAGE = re.compile(r"^[a-z]{2,3}$")
 
 # Hermes loads this file once as the plugin and once for the dashboard route; both reach one table.
-_SHARED = "novogent_speech_prompts"
+_SHARED = "helpovi_speech_prompts"
 _prompts: dict[str, str] = sys.modules.setdefault(_SHARED, types.ModuleType(_SHARED)).__dict__.setdefault(
     "prompts", {}
 )
@@ -47,7 +47,7 @@ def source_for(language: Optional[str], words: Optional[str] = None) -> Iterator
 
 
 def language(source: Optional[str] = None, prompt: Optional[str] = None, **_: Any) -> Optional[dict[str, str]]:
-    """`pre_transcription`: what Novogent's route asked for, and nothing for any other caller."""
+    """`pre_transcription`: what Helpovi's route asked for, and nothing for any other caller."""
     prefix, _, rest = (source or "").partition(":")
     if prefix != SOURCE:
         return None

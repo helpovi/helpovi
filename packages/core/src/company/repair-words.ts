@@ -1,4 +1,4 @@
-import type { Repair } from "@novogent/api/schemas/repairs";
+import type { Repair } from "@helpovi/api/schemas/repairs";
 
 import { connectionName } from "../connections/catalog.ts";
 

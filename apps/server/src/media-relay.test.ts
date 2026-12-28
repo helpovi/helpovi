@@ -1,7 +1,7 @@
-import { testGrant, testPerson } from "@novogent/api/access/access.fixtures";
-import { enrollmentFixture } from "@novogent/api/company/enrollment.fixtures";
-import { accessChanged } from "@novogent/auth/bot-access";
-import { botBinding } from "@novogent/db/schema/installations";
+import { testGrant, testPerson } from "@helpovi/api/access/access.fixtures";
+import { enrollmentFixture } from "@helpovi/api/company/enrollment.fixtures";
+import { accessChanged } from "@helpovi/auth/bot-access";
+import { botBinding } from "@helpovi/db/schema/installations";
 import assert from "node:assert/strict";
 import { EventEmitter, once } from "node:events";
 import { test, type TestContext } from "node:test";

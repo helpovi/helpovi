@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Malleja ei voi ladata juuri nyt. Tarkista, että Hermes on käynnissä, ja yritä uudelleen.",
-  readOnly: "Vain Novogentin asentaja voi muuttaa malleja ja palveluja.",
+  readOnly: "Vain Helpovin asentaja voi muuttaa malleja ja palveluja.",
   defaultTitle: "Oletusmalli",
   defaultNone: "Ei vielä mallia",
   defaultFooter:
@@ -148,7 +148,7 @@ export const accounts: Translated = {
     credentialsTitle: "Avaimet ja tilit",
     credentialsFooter:
       "Hermes käyttää näitä palvelussa {{name}}. Kun yksi saavuttaa rajansa, Hermes siirtyy itse seuraavaan.",
-    credentialsNone: "Määritetty Novogentin ulkopuolella, joten sitä hallitaan siellä.",
+    credentialsNone: "Määritetty Helpovin ulkopuolella, joten sitä hallitaan siellä.",
     account: "Kirjautunut tili",
     credentialState: {
       ok: "Valmis",
@@ -279,7 +279,7 @@ export const accounts: Translated = {
     hide: "Piilota avain",
     getAt: "Hanki avain osoitteesta {{host}}",
     privacy:
-      "Avain tallentuu Hermekseen tietokoneella, jota otat käyttöön. Novogent ei näytä sitä enää uudelleen.",
+      "Avain tallentuu Hermekseen tietokoneella, jota otat käyttöön. Helpovi ei näytä sitä enää uudelleen.",
     connect: "Yhdistä",
     checking: "Tarkistetaan avainta…",
     rejected: "Avain ei toiminut. Tarkista se ja yritä uudelleen.",

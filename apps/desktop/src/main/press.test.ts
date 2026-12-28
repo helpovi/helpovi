@@ -102,7 +102,7 @@ test("a company records only after the person's yes, asked by a press in a windo
   assert.equal(
     await grants.request("north", ["camera"], chat),
     true,
-    "this computer's own Novogent",
+    "this computer's own Helpovi",
   );
   assert.equal(asked.length, 2);
 });

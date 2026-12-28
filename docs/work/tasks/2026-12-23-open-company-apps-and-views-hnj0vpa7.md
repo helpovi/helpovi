@@ -54,7 +54,7 @@ Host company apps in an isolated WebView under ADR-028 with the shared bridge: r
 ## Acceptance criteria
 
 - [ ] An app from the guide's template opens, saves a record and shows it on the web.
-- [ ] Capture opens Novogent's own screen, and the page receives a file only after the person agrees.
+- [ ] Capture opens Helpovi's own screen, and the page receives a file only after the person agrees.
 - [x] An app the person may not open is refused by the server.
 - [ ] A page cannot leave its frame, read the session or reach another app's records.
 - [x] A newly published version replaces the open page without losing what the person typed unsaved, or warns first.
@@ -69,7 +69,7 @@ Native specs on both systems with the template app and a hostile app that tries 
 
 Proven: `apps`: a ready-made view opened, added and removed, its page drawn with its sample data, and an unknown address answered.
 
-2026-12-25, one run on the iPhone simulator and one on the Android emulator, both passed and their pictures read: `member`: an app closed to the person is not there for them. `published`: a new version waits beside words that are not saved and says what happens to them, and with nothing typed it opens at once. The same page keeps a record that another device reads, reaches no cookie, storage, token, parent page or closed action, and gets nothing when the person closes Novogent's camera screen.
+2026-12-25, one run on the iPhone simulator and one on the Android emulator, both passed and their pictures read: `member`: an app closed to the person is not there for them. `published`: a new version waits beside words that are not saved and says what happens to them, and with nothing typed it opens at once. The same page keeps a record that another device reads, reaches no cookie, storage, token, parent page or closed action, and gets nothing when the person closes Helpovi's camera screen.
 
 Not run yet: The app of the guide's template itself, a file the person does agree to, and a try at another app's records.
 

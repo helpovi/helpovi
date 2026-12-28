@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-import { routineHooks, type HermesHub } from "@novogent/hermes";
+import { routineHooks, type HermesHub } from "@helpovi/hermes";
 
 /**
  * Has `hub` answer as a Hermes whose profile holds the routine, with a webhook that is on, off or
@@ -14,7 +14,7 @@ export function holdRoutine(
 ): void {
   const subscription = {
     name: routineHooks.hookName(profile, id),
-    description: `Starts routine ${id} of ${profile} (Novogent)`,
+    description: `Starts routine ${id} of ${profile} (Helpovi)`,
     signature: "github",
     secret_set: true,
     enabled: hook === "on",
@@ -25,7 +25,7 @@ export function holdRoutine(
     "/api/webhooks": { subscriptions: hook ? [subscription] : [] },
   };
   hub.api.request = async (method, path, { schema, body }) => {
-    if (key && path === "/api/plugins/novogent/routines/result-of")
+    if (key && path === "/api/plugins/helpovi/routines/result-of")
       return schema.parse({
         routine: JSON.stringify(body) === JSON.stringify({ profile, key }) ? id : null,
       });

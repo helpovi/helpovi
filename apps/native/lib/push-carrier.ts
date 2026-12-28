@@ -1,4 +1,4 @@
-import type { PushAddress } from "@novogent/core";
+import type { PushAddress } from "@helpovi/core";
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
 import { z } from "zod";

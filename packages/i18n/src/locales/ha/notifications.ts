@@ -148,24 +148,24 @@ export const notifications: Translated = {
     title: "Sanarwa",
     toggle: "Sanarwa",
     about:
-      "Novogent zai sanar da ku idan Bot ya gama aiki, yana jiranku ko aikin kullum ya kawo sabon labari, ko da manhajar a rufe take.",
+      "Helpovi zai sanar da ku idan Bot ya gama aiki, yana jiranku ko aikin kullum ya kawo sabon labari, ko da manhajar a rufe take.",
     android:
       "Don su iso nan take, a saitunan Android ku mayar da amfani da batirin burauzarku zuwa “Unrestricted”.",
     blocked:
-      "An toshe sanarwar Novogent. Ku ba da izini a saitunan burauzarku na wannan shafin, sannan ku kunna a nan.",
+      "An toshe sanarwar Helpovi. Ku ba da izini a saitunan burauzarku na wannan shafin, sannan ku kunna a nan.",
     insecure:
-      "Sanarwa na buƙatar adireshi mai tsaro. Ku buɗe Novogent a adireshinsa na https don kunna ta.",
+      "Sanarwa na buƙatar adireshi mai tsaro. Ku buɗe Helpovi a adireshinsa na https don kunna ta.",
     desktop:
       "Manhajar kwamfuta na nuna sanarwa da kanta yayin da take aiki, bisa ga zaɓinku a nan.",
-    unsupported: "Wannan burauzar ba ta iya karɓar sanarwa daga Novogent.",
-    homeScreenPhone: "Don karɓar sanarwa a wannan iPhone ɗin, ku ƙara Novogent a sikirin farko.",
-    homeScreenPad: "Don karɓar sanarwa a wannan iPad ɗin, ku ƙara Novogent a sikirin farko.",
+    unsupported: "Wannan burauzar ba ta iya karɓar sanarwa daga Helpovi.",
+    homeScreenPhone: "Don karɓar sanarwa a wannan iPhone ɗin, ku ƙara Helpovi a sikirin farko.",
+    homeScreenPad: "Don karɓar sanarwa a wannan iPad ɗin, ku ƙara Helpovi a sikirin farko.",
     homeScreenSteps:
-      "Ku taɓa “Share”, sannan “Add to Home Screen”. Ku buɗe Novogent daga sikirin farko, sannan ku kunna sanarwa a nan.",
+      "Ku taɓa “Share”, sannan “Add to Home Screen”. Ku buɗe Helpovi daga sikirin farko, sannan ku kunna sanarwa a nan.",
     noPush:
       "Wannan burauzar ta kasa yin rajistar sanarwa. Idan a taga ta sirri kuke, ku gwada taga ta yau da kullum.",
     unreachable:
-      "An kasa haɗuwa da Novogent don kunna sanarwa. Ku duba intanet, sannan ku sake gwadawa.",
+      "An kasa haɗuwa da Helpovi don kunna sanarwa. Ku duba intanet, sannan ku sake gwadawa.",
     loadError: "An kasa loda saitunan sanarwarku.",
     test: "Aika sanarwar gwaji",
     testNote: "Zuwa wannan na’urar, don a ga ko tana isowa.",
@@ -221,9 +221,9 @@ export const notifications: Translated = {
       title: "Kira",
       toggle: "Bots na iya kirana",
       off: "Babu Bot da zai kira ku a nan.",
-      on: "Kira na shigowa inda Novogent ke buɗe, amma ba a lokacin shiru ba.",
+      on: "Kira na shigowa inda Helpovi ke buɗe, amma ba a lokacin shiru ba.",
       onOwnQuiet:
-        "Kira na shigowa inda Novogent ke buɗe. A lokacin shiru, sai don abu mai muhimmanci kaɗai.",
+        "Kira na shigowa inda Helpovi ke buɗe. A lokacin shiru, sai don abu mai muhimmanci kaɗai.",
       asked: "Idan na nemi a kira ni",
       askedNote: "Misali, “kira ni idan ka gama”.",
       notAskedBots: "Bots da ba sa kiranku ko da kun nema",

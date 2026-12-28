@@ -16,7 +16,7 @@ export const plan: Translated = {
     title: "Darbo erdvės šablonai",
     intro:
       "Pasirinkite, nuo ko pradėti. {{bot}} pritaikys šabloną jūsų poreikiams ir pirmiausia parodys planą, o tik tada ką nors nustatys.",
-    empty: "Šiame „Novogent“ darbo erdvės šablonų nėra.",
+    empty: "Šiame „Helpovi“ darbo erdvės šablonų nėra.",
     loadError:
       "Nepavyksta įkelti šablonų. Patikrinkite, ar veikia serveris, ir bandykite dar kartą.",
     fits: "Kam tinka",

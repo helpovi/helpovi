@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Spring over",
   welcome: {
-    title: "Mød Novogent",
+    title: "Mød Helpovi",
     body: "Bots, der arbejder for dig på din egen computer.",
     start: "Kom i gang",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Gør det til dit eget",
     body: "Vælg sprog og udseende. Du kan altid ændre det under Indstillinger.",
     detected: "Valgt efter enhedens sprog.",
-    fallback: "Novogent findes ikke på enhedens sprog endnu, så du starter på engelsk.",
+    fallback: "Helpovi findes ikke på enhedens sprog endnu, så du starter på engelsk.",
     continue: "Fortsæt",
   },
   ready: {
     title: "Gør klar…",
-    body: "Novogent opretter forbindelse til Hermes.",
+    body: "Helpovi opretter forbindelse til Hermes.",
     slow: "Stadig i gang. Den første start kan tage et par minutter.",
     failedTitle: "Ingen forbindelse til Hermes",
     failedBody:
-      "Novogents server har ikke forbindelse til Hermes. Tjek, at Hermes kører, og prøv igen.",
+      "Helpovis server har ikke forbindelse til Hermes. Tjek, at Hermes kører, og prøv igen.",
     retry: "Prøv igen",
     later: "Spring over for nu",
   },
@@ -43,7 +43,7 @@ export const onboarding: Translated = {
     body: "Det er den Bot, du chatter med først. Du kan altid ændre navnet.",
   },
   purpose: {
-    title: "Hvad vil du bruge Novogent til?",
+    title: "Hvad vil du bruge Helpovi til?",
     body: "Dit valg præger menuen og den første chat med din Bot. Du kan bruge alle funktioner uanset hvad.",
     personal: {
       title: "Personlig assistent",
@@ -96,7 +96,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Dit arbejdsområde er ved at blive sat op",
-    body: "Den, der har installeret Novogent, er ikke færdig endnu. Siden går selv videre, når alt er klar.",
+    body: "Den, der har installeret Helpovi, er ikke færdig endnu. Siden går selv videre, når alt er klar.",
     model: "Mangler stadig: en model, dine Bots kan tænke med.",
     bot: "Hovedbotten er stadig ved at blive gjort klar.",
     lookAround: "Se dig omkring imens",

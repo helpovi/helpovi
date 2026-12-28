@@ -1,5 +1,5 @@
-import type { Loop } from "@novogent/api/schemas/chat";
-import { useTranslation } from "@novogent/i18n";
+import type { Loop } from "@helpovi/api/schemas/chat";
+import { useTranslation } from "@helpovi/i18n";
 import { useCallback } from "react";
 
 import { readableLine } from "../chat/markdown.ts";

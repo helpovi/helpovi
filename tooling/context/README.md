@@ -1,6 +1,6 @@
 # Knowledge index
 
-`@novogent/context` derives a queryable model of this checkout and serves it two ways: the `ctx` CLI and a stdio MCP server named `novogent-ctx`. Both answer the same questions: what a unit exports and who depends on it, who imports or calls a declaration, which checks a change needs, what a table's columns are now, which client paths the API serves, which exemplar governs a construction, which decision settles a topic, and which traps a path carries. Use it instead of inferring structure from a few files.
+`@helpovi/context` derives a queryable model of this checkout and serves it two ways: the `ctx` CLI and a stdio MCP server named `helpovi-ctx`. Both answer the same questions: what a unit exports and who depends on it, who imports or calls a declaration, which checks a change needs, what a table's columns are now, which client paths the API serves, which exemplar governs a construction, which decision settles a topic, and which traps a path carries. Use it instead of inferring structure from a few files.
 
 Everything except [patterns.yaml](patterns.yaml) and [docs/memory/](../../docs/memory/README.md) is derived, so an answer is only as current as the tree. Every query refreshes the index incrementally from the cache in `.cache/context/` (gitignored); a refresh with nothing changed takes well under a second, and `ctx build --fresh` re-parses every file, which takes about a second on this workspace.
 
@@ -13,10 +13,10 @@ Everything except [patterns.yaml](patterns.yaml) and [docs/memory/](../../docs/m
 | The `src/schema/index.ts` barrel of a unit ([packages/db](../../packages/db/src/schema/index.ts)), imported at runtime                     | SQLite tables declared with `sqliteTable`: columns with storage type, Drizzle mode, nullability, defaults and `$onUpdate`, indexes and unique constraints, foreign keys, column and table roles |
 | Router objects reached from `appRouter` in [packages/api/src/routers/index.ts](../../packages/api/src/routers/index.ts)                    | Procedure client paths such as `bots.list`, the base procedure, `.use()` middleware, the `.input()` and `.output()` schema source, and whether it streams                                       |
 | [patterns.yaml](patterns.yaml)                                                                                                             | Curated exemplars: one blessed construction per recurring shape                                                                                                                                 |
-| The `decisions/` directory of the `novogent` skill and [the decision catalog](../../.agents/README.md#decision-catalog)                    | Decision ids, titles, statuses, the owning reference and the references that link each record                                                                                                   |
-| `.agents/skills/novogent/references/*.md`                                                                                                  | Reference names, which `ctx check` validates pattern `reference` fields against                                                                                                                 |
+| The `decisions/` directory of the `helpovi` skill and [the decision catalog](../../.agents/README.md#decision-catalog)                     | Decision ids, titles, statuses, the owning reference and the references that link each record                                                                                                   |
+| `.agents/skills/helpovi/references/*.md`                                                                                                   | Reference names, which `ctx check` validates pattern `reference` fields against                                                                                                                 |
 
-Imports resolve the way the compiler and bundler read them: a relative specifier against the importing file, a bare specifier first through the importing unit's tsconfig `paths` (`@/utils/orpc` in `apps/web`), then through the owning workspace package's export map, `./*` patterns included (`@novogent/api/routers/index`). A subpath missing from a package's export map resolves to nothing rather than to a guessed source file.
+Imports resolve the way the compiler and bundler read them: a relative specifier against the importing file, a bare specifier first through the importing unit's tsconfig `paths` (`@/utils/orpc` in `apps/web`), then through the owning workspace package's export map, `./*` patterns included (`@helpovi/api/routers/index`). A subpath missing from a package's export map resolves to nothing rather than to a guessed source file.
 
 The call graph is syntactic. Each file records the value uses of its imported and top-level names, attributed to the top-level declaration that contains them (`(module)` for top-level statements) and kept once per declaration, target and kind: `call`, `jsx`, or `ref` for a non-call use such as a function passed in a config. A member invoked on a tracked name, such as `HermesHub.fromEnv()`, is kept as its own use, so `ctx callers HermesHub.fromEnv` or the bare `ctx callers fromEnv` narrows to that member; a plain member read such as `user.id` stays a use of the holder. Queries resolve targets through imports, barrels and namespace imports to the declaring file; a namespace passed whole, such as the schema handed to better-auth's Drizzle adapter, counts as a use of every export. Method calls on local values, registry lookups and computed dynamic imports are not followed, because resolving them needs the type checker. An empty `callers` result is therefore not proof of non-use.
 
@@ -30,7 +30,7 @@ Tables come from importing the schema barrel with the owning package's own Drizz
 
 `ctx find` ranks every indexed fact (exported symbols with their doc summaries, tables with their column names, procedures with their doc, units, patterns and decisions) against the query words with BM25. Identifiers are split at case and separator boundaries and common suffixes are folded, so `sending messages` meets `sendMessage`; a document matching every word outranks one repeating a single word, and test files are left out. The search is lexical, so a word the source never uses finds nothing. An exact lookup (`symbol`, `table`, `unit`, `consumers`, `callers`) that misses prints the nearest names from the same search.
 
-`ctx adr` reads each record file under `.agents/skills/novogent/decisions/` (its `# ADR-NNN: Title` heading and `Status:` line) and the rows of the decision catalog table; a record file wins over its row, and a row whose record is not written yet still answers. Both may be empty, and a record is picked up on the next query after it appears.
+`ctx adr` reads each record file under `.agents/skills/helpovi/decisions/` (its `# ADR-NNN: Title` heading and `Status:` line) and the rows of the decision catalog table; a record file wins over its row, and a row whose record is not written yet still answers. Both may be empty, and a record is picked up on the next query after it appears.
 
 ## CLI
 
@@ -60,7 +60,7 @@ Run from the repository root. `--json` on a query prints the underlying records 
 
 ## MCP server
 
-`pnpm ctx:mcp` starts a stdio MCP server named `novogent-ctx` over the same command layer ([src/commands.ts](src/commands.ts)), so a host calls the queries as tools instead of shelling out. Tools are `ctx_find`, `ctx_impact`, `ctx_twins`, `ctx_table`, `ctx_unit`, `ctx_symbol`, `ctx_consumers`, `ctx_callers`, `ctx_callees`, `ctx_pattern`, `ctx_adr`, `ctx_check`, `ctx_stats`, `ctx_recall`, `ctx_remember`, `ctx_verify`, `ctx_retire` and `ctx_promote`. Each takes an optional `format` of `text` (default) or `json`. A lookup that finds nothing returns `isError`; `ctx_check` reports its error count as an ordinary result.
+`pnpm ctx:mcp` starts a stdio MCP server named `helpovi-ctx` over the same command layer ([src/commands.ts](src/commands.ts)), so a host calls the queries as tools instead of shelling out. Tools are `ctx_find`, `ctx_impact`, `ctx_twins`, `ctx_table`, `ctx_unit`, `ctx_symbol`, `ctx_consumers`, `ctx_callers`, `ctx_callees`, `ctx_pattern`, `ctx_adr`, `ctx_check`, `ctx_stats`, `ctx_recall`, `ctx_remember`, `ctx_verify`, `ctx_retire` and `ctx_promote`. Each takes an optional `format` of `text` (default) or `json`. A lookup that finds nothing returns `isError`; `ctx_check` reports its error count as an ordinary result.
 
 The server builds the index once at startup and refreshes it incrementally when more than five seconds have passed since the last build, so a tool call reflects edits made during the session. Diagnostics go to stderr because stdout carries the JSON-RPC framing; pnpm also writes its run banner to stderr, and `-s` keeps it quiet.
 
@@ -69,7 +69,7 @@ Claude Code reads `.mcp.json` at the repository root. The file is local to one m
 ```json
 {
   "mcpServers": {
-    "novogent-ctx": { "command": "pnpm", "args": ["-s", "ctx:mcp"] }
+    "helpovi-ctx": { "command": "pnpm", "args": ["-s", "ctx:mcp"] }
   }
 }
 ```
@@ -77,10 +77,10 @@ Claude Code reads `.mcp.json` at the repository root. The file is local to one m
 Codex reads `~/.codex/config.toml`. `command`, `args` and `cwd` are the stdio transport fields of `[mcp_servers.<name>]`:
 
 ```toml
-[mcp_servers.novogent_ctx]
+[mcp_servers.helpovi_ctx]
 command = "pnpm"
 args = ["-s", "ctx:mcp"]
-cwd = "/absolute/path/to/novogent"
+cwd = "/absolute/path/to/helpovi"
 ```
 
 ## Authoring exemplars
@@ -90,7 +90,7 @@ cwd = "/absolute/path/to/novogent"
 - `applies` globs decide which paths the pattern is offered for.
 - `exemplar` points at a file and an exported symbol; the span is located by name, so the pointer survives edits above it.
 - `companions` name the things that must change together (the client schema, the router mount, the other catalog, the test) in concrete terms; every repository path a companion names must exist.
-- `decisions` and `reference` must name a decision record and a reference of the `novogent` skill that exist when `pnpm ctx check` runs; it fails on either being unknown.
+- `decisions` and `reference` must name a decision record and a reference of the `helpovi` skill that exist when `pnpm ctx check` runs; it fails on either being unknown.
 
 ## Memory
 
@@ -98,4 +98,4 @@ Non-derivable knowledge (traps, environment facts, maintainer feedback, rejected
 
 ## Tests
 
-`pnpm --filter @novogent/context test` runs vitest over hand-built indexes and over fixture workspaces created in the operating system's temporary directory; `NOVOGENT_CTX_ROOT` points the index at such a tree, and the schema fixtures link the checkout's installed Drizzle. `pnpm --filter @novogent/context check-types` typechecks the package and its tests.
+`pnpm --filter @helpovi/context test` runs vitest over hand-built indexes and over fixture workspaces created in the operating system's temporary directory; `HELPOVI_CTX_ROOT` points the index at such a tree, and the schema fixtures link the checkout's installed Drizzle. `pnpm --filter @helpovi/context check-types` typechecks the package and its tests.

@@ -59,7 +59,7 @@ export const palette: Translated = {
       memory: "याद honcho याद करना भूलना remember honcho recall forget",
       server: "hermes सिस्टम हालत स्टोरेज डिस्क अपडेट health storage disk update",
       deleted: "ट्रैश कूड़ादान पहले जैसा वापस लाएँ रीस्टोर trash bin undo bring back restore",
-      about: "novogent वर्शन लाइसेंस नया क्या है version license what’s new",
+      about: "helpovi वर्शन लाइसेंस नया क्या है version license what’s new",
     },
     home: "होम शुरुआत बॉट चैट home start chats",
     settings: "पसंद विकल्प रंग-रूप preferences options appearance",

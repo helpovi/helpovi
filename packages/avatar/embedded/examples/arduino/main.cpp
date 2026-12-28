@@ -1,6 +1,6 @@
 // Adapted code; its license notice is in THIRD_PARTY_NOTICES.md under "Bot avatar engine".
 #include <Arduino.h>
-#include <NovogentEyes.h>
+#include <HelpoviEyes.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -32,7 +32,7 @@
 #define EYES_OFFSET_Y 0.0f
 #endif
 
-novogent::Eyes eyes;
+helpovi::Eyes eyes;
 uint8_t bitmap[((WIDTH + 7) / 8) * HEIGHT];
 bool ready = false, cycle = false, commandOverflow = false;
 char command[48];
@@ -43,13 +43,13 @@ unsigned cycleIndex = 0;
 void present() { displayPresent(eyes); }
 
 void help() {
-  Serial.print("Novogent eyes ");
-  Serial.print(novogent::Eyes::version());
+  Serial.print("Helpovi eyes ");
+  Serial.print(helpovi::Eyes::version());
   Serial.println(" (experimental)");
   Serial.print("Expressions:");
-  for (unsigned i = 0; i < static_cast<unsigned>(novogent::Action::Count); ++i) {
+  for (unsigned i = 0; i < static_cast<unsigned>(helpovi::Action::Count); ++i) {
     Serial.print(i % 8 ? " " : "\n  ");
-    Serial.print(novogent::Eyes::actionName(static_cast<novogent::Action>(i)));
+    Serial.print(helpovi::Eyes::actionName(static_cast<helpovi::Action>(i)));
   }
   Serial.println();
   Serial.println("Also: reset | demo | gaze -1..1 -1..1 (gaze 0 0 hands back to looking around) | look on|off | help");
@@ -84,14 +84,14 @@ void executeCommand(uint32_t now) {
   if (reset || eyes.play(command, now)) {
     cycle = false;
     if (reset) eyes.reset(now);
-    Serial.println(novogent::Eyes::actionName(eyes.action()));
+    Serial.println(helpovi::Eyes::actionName(eyes.action()));
   } else Serial.println("Unknown command; type help.");
 }
 
 void setup() {
   Serial.begin(115200);
   if (!displayBegin()) { Serial.println("Display initialization failed."); return; }
-  novogent::EyesConfig config;
+  helpovi::EyesConfig config;
   config.width = WIDTH;
   config.height = HEIGHT;
   config.maxFps = EYES_MAX_FPS;
@@ -100,12 +100,12 @@ void setup() {
   config.transitionMs = EYES_TRANSITION_MS;
   ready = eyes.begin(config, bitmap, sizeof(bitmap), millis());
   if (!ready) { Serial.println("Eyes buffer/configuration is invalid."); return; }
-  novogent::EyesLayout layout;
-  layout.fit = EYES_FIT_COVER ? novogent::FitMode::Cover : novogent::FitMode::Contain;
+  helpovi::EyesLayout layout;
+  layout.fit = EYES_FIT_COVER ? helpovi::FitMode::Cover : helpovi::FitMode::Contain;
   layout.zoom = EYES_ZOOM;
   layout.offsetX = EYES_OFFSET_X;
   layout.offsetY = EYES_OFFSET_Y;
-  if (ROUND) layout.shape = novogent::ScreenShape::Circle; // keep the eyes inside the round glass
+  if (ROUND) layout.shape = helpovi::ScreenShape::Circle; // keep the eyes inside the round glass
   if (!eyes.setLayout(layout)) Serial.println("Layout settings are out of range; using defaults.");
   help();
 }
@@ -128,14 +128,14 @@ void loop() {
       else commandOverflow = true;
     }
   }
-  const uint32_t actionMs = novogent::Eyes::actionDuration(
-      static_cast<novogent::Action>(cycleIndex));
+  const uint32_t actionMs = helpovi::Eyes::actionDuration(
+      static_cast<helpovi::Action>(cycleIndex));
   const uint32_t cycleMs = actionMs + 500u > 4000u ? actionMs + 500u : 4000u;
   if (cycle && now - lastCycle >= cycleMs) {
-    cycleIndex = (cycleIndex + 1) % static_cast<unsigned>(novogent::Action::Count);
-    eyes.play(static_cast<novogent::Action>(cycleIndex), now);
+    cycleIndex = (cycleIndex + 1) % static_cast<unsigned>(helpovi::Action::Count);
+    eyes.play(static_cast<helpovi::Action>(cycleIndex), now);
     lastCycle = now;
-    Serial.println(novogent::Eyes::actionName(eyes.action()));
+    Serial.println(helpovi::Eyes::actionName(eyes.action()));
   }
   if (eyes.update(now)) present();
   // No delay(): the host can handle sensors, audio or networking between frames.

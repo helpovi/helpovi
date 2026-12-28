@@ -1,4 +1,4 @@
-import { welcomeFirst as first } from "@novogent/core/queries";
+import { welcomeFirst as first } from "@helpovi/core/queries";
 import type { QueryClient } from "@tanstack/react-query";
 
 import { browserStorage } from "@/components/shell/browser";

@@ -67,14 +67,14 @@ class ReachTest(unittest.TestCase):
             ("image_generate", {"reference_image_urls": ["https://example.test/a.png", "/work/a.png"]}),
             ("text_to_speech", {"text": "Hi", "output_path": "/work/plan.md"}),
             ("delegate_task", {"tasks": [{"goal": "Look", "images": [" /work/a.png "]}]}),
-            ("run_novogent_action", {"action": "files.readText", "input": {"path": "plan.md"}}),
+            ("run_helpovi_action", {"action": "files.readText", "input": {"path": "plan.md"}}),
         ):
             self.assertIn("the working folder", self.call(tool, args, files=False)["message"])
             self.assertIsNone(self.call(tool, args))
         for tool, args in (
             ("image_generate", {"prompt": "A lake", "image_url": "https://example.test/a.png"}),
             ("delegate_task", {"tasks": [{"goal": "Look up the weather"}]}),
-            ("run_novogent_action", {"action": "goals.state"}),
+            ("run_helpovi_action", {"action": "goals.state"}),
         ):
             self.assertIsNone(self.call(tool, args, files=False))
 
@@ -130,7 +130,7 @@ class ReachTest(unittest.TestCase):
 
     def test_a_conversation_with_a_part_off_gives_no_work_and_still_stops_it(self):
         def action(name, **given):
-            return "run_novogent_action", {"action": name, "input": given}
+            return "run_helpovi_action", {"action": name, "input": given}
 
         for tool, args in (
             ("cronjob_manage", {"action": "create", "prompt": "Read the plan"}),
@@ -171,12 +171,12 @@ class ReachTest(unittest.TestCase):
             "\ufeffgoals.state", "goals.state ", "\u00a0files.list", "", None, ["goals.state"],
         ):
             args = {"action": name}
-            self.assertEqual(self.call("run_novogent_action", args, computer=False)["action"], "block", name)
-            self.assertIsNone(self.call("run_novogent_action", args))
+            self.assertEqual(self.call("run_helpovi_action", args, computer=False)["action"], "block", name)
+            self.assertIsNone(self.call("run_helpovi_action", args))
         for name in ("goals.state", "files.list", "connections.overview"):
-            self.assertIsNone(self.call("run_novogent_action", {"action": name}, computer=False))
+            self.assertIsNone(self.call("run_helpovi_action", {"action": name}, computer=False))
 
-    def test_every_placed_action_is_one_novogent_has(self):
+    def test_every_placed_action_is_one_helpovi_has(self):
         lines = (PLUGIN_DIR.parent / "packages/api/src/bot-action-lines.ts").read_text(encoding="utf-8")
         areas = dict(re.findall(r"^  (\w+): \{\n(.*?)^  \},$", lines, re.M | re.S))
         known, whole = set(), set(re.findall(r"^  (\w+): \{$", lines, re.M))
@@ -194,7 +194,7 @@ class ReachTest(unittest.TestCase):
         self.assertEqual(reach.FREE_ACTIONS - known, set())
         self.assertEqual({*reach.ACTIONS} - known - whole, set())
 
-    def test_every_tool_of_the_installed_hermes_and_of_novogent_has_its_place(self):
+    def test_every_tool_of_the_installed_hermes_and_of_helpovi_has_its_place(self):
         from tools.registry import discover_builtin_tools, registry
         from tools.toolsets import TOOLSETS
 

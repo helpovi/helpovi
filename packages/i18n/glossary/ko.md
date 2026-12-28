@@ -50,7 +50,7 @@ These choices hold for every unit of `ko`. One word per term: do not vary it for
 | File, folder, working folder, path              | 파일, 폴더, 작업 폴더, 경로                 | Attachment: `첨부 파일`. Hermes home: `Hermes 데이터 폴더`                                                                           |
 | Record, history, change log, log                | 기록, 기록, 변경 기록, 로그                 | One record in an app's data: `항목`                                                                                                  |
 | Owner, member, role, title                      | 소유자, 멤버, 역할, 직함                    | `직함` for a person or a Bot, the title of a text is `제목`. What a Bot keeps: `담당 업무`, `잠재 고객을 담당해요`                   |
-| Person, people, everyone, nobody                | 사람, 사람, 모두, 없음                      | Counted in `명`. Never `사용자` or `유저`. "The person who set up Novogent": `Novogent를 설치한 사람`                                |
+| Person, people, everyone, nobody                | 사람, 사람, 모두, 없음                      | Counted in `명`. Never `사용자` or `유저`. "The person who set up Helpovi": `Helpovi를 설치한 사람`                                  |
 | Access, permission, shared                      | 접근 권한, 권한, 공유                       | `공유 채팅`, `공유 메모리`, `공유 노하우`. Remote access: `원격 접속`                                                                |
 | Call, voice, voice note, live voice             | 통화, 음성, 음성 메시지, 실시간 음성        | Button: `통화하기`. End: `통화 종료`. Mute: `음소거`. Turn by turn: `번갈아 말하기`. Dictation: `음성 입력`                          |
 | Notification, reminder, messaging, channel      | 알림, 리마인더, 메신저, 채널                | `메신저` for the page Messaging and for messaging apps                                                                               |
@@ -91,7 +91,7 @@ These choices hold for every unit of `ko`. One word per term: do not vary it for
 | Undo a restore, roll back                       | 되돌리다                                    | Never `복원 취소`, which reads as stopping it                                                                                        |
 | Server output, lost installation, Open with     | 서버 로그, 유실된 설치, 다음으로 열기…      |                                                                                                                                      |
 | Call mode, home chat (of a messaging app)       | 통화 방식, 기본 채팅                        |                                                                                                                                      |
-| About Novogent (page)                           | Novogent 정보                               | In the macOS menu: `Novogent에 관하여`                                                                                               |
+| About Helpovi (page)                            | Helpovi 정보                                | In the macOS menu: `Helpovi에 관하여`                                                                                                |
 
 ## Form of address
 
@@ -122,7 +122,7 @@ Avoid translationese. "Your message wasn’t sent. Check the connection, then se
 - **Errors**: what happened, then the next step in `-해 주세요`. "Couldn’t X. Try again.": `저장하지 못했어요. 다시 시도해 주세요.` "Can’t X right now": `지금은 보고서를 불러올 수 없어요.` "Can’t reach Hermes. Check that it’s running, then try again.": `Hermes에 연결할 수 없어요. 실행 중인지 확인하고 다시 시도해 주세요.` "Something went wrong": `문제가 발생했어요.` "Hermes said: X": `Hermes 메시지: X`.
 - **Empty states**: `아직 루틴이 없어요.` for nothing yet, `“{{query}}” 검색 결과가 없어요.` for no match, then the next action in `-해 보세요`. "No longer here": `더 이상 없어요`.
 - **Destructive questions**: `{{name}} 봇을 삭제할까요?` then `삭제하면 되돌릴 수 없어요.` The button repeats the verb: `봇 삭제`.
-- **Change log lines**: the actor may be a person, a Bot or Novogent, so write actor, middle dot, noun phrase: `{{name}} · 운영 정책 변경`, `{{name}} · 운영 정책 변경 실행 취소`. The history of a memory does the same: `{{who}} · 추가`.
+- **Change log lines**: the actor may be a person, a Bot or Helpovi, so write actor, middle dot, noun phrase: `{{name}} · 운영 정책 변경`, `{{name}} · 운영 정책 변경 실행 취소`. The history of a memory does the same: `{{who}} · 추가`.
 - **Paths**: labels exactly as they read, joined by `>`: `설정 > 메모리`. A button or label named in a sentence takes quotation marks: `“실행 취소”를 누르세요.`
 - **Icon names**: noun, then variant, in the same words everywhere: `지폐 체크`, `X`, `더하기`, `빼기`, `느낌표`, `물음표`, `연필`, `점선`; the frame comes first: `원형 체크`, `사각형 더하기`. Struck through: `꺼짐` for what runs, sounds, shines or is a function (`마이크 꺼짐`, `종 꺼짐`, `전구 꺼짐`), `없음` for objects, food, living things and signs (`우산 없음`, `달걀 없음`). Arrows: `위쪽 화살표`. No two icons share a first name. Search words, also in `palette.*Words`, may use every synonym and spelling, even those this file rules out elsewhere.
 
@@ -154,12 +154,12 @@ Avoid translationese. "Your message wasn’t sent. Check the connection, then se
 - Sentences end with a full stop, labels, buttons and titles without one. A question always takes `?`, with no space before it. No dashes as punctuation: use a comma, a colon or two sentences. `·`, `/` and `+{{count}}` stay as separators, but `·` never joins words in a sentence.
 - Lists take commas and `와`, `과` or `이나` before the last item: `이름, 색상과 로고`. No comma after a short opening clause: `한도에 도달하면 봇이 멈춰요.`
 - Space 보조 용언 and 의존 명사: `다시 시도해 주세요`, `볼 수 있어요`, `켜져 있는 동안`, `한 번`. Closed up: `새로고침`, `붙여넣기`, `웹사이트`, `로그인`, `비밀번호`.
-- Particles join Latin words directly and follow the Korean reading: `Novogent가`, `Novogent로`, `Hermes를`, `Honcho는`, `Docker가`, `Cloudflare로`, `GitHub를`, `API를`, `ID가`; but `Telegram은`, `WhatsApp으로`, `Tailscale을`, `Tailscale로`, `Google은`, `URL이`, `Slack으로`, `Mac에서`.
+- Particles join Latin words directly and follow the Korean reading: `Helpovi가`, `Helpovi로`, `Hermes를`, `Honcho는`, `Docker가`, `Cloudflare로`, `GitHub를`, `API를`, `ID가`; but `Telegram은`, `WhatsApp으로`, `Tailscale을`, `Tailscale로`, `Google은`, `URL이`, `Slack으로`, `Mac에서`.
 - 표준어 spelling: `메시지`, `콘텐츠`, `캘린더`, `디렉터리`, `릴리스`, `돼요` (never `되요`), `할게요`, `아니요` for "no".
 
 ## Words that stay in English
 
-- `Novogent`, `Hermes`, `Honcho`, product, service and model names, commands, flags, paths, file names, environment variables, ID formats and everything in backticks. Menu names of developer products (Cloudflare, Tailscale, GitHub, Linear) stay in English. Those of phones, WhatsApp and Telegram read as their Korean interface shows them (`연결된 기기`, `홈 화면에 추가`).
+- `Helpovi`, `Hermes`, `Honcho`, product, service and model names, commands, flags, paths, file names, environment variables, ID formats and everything in backticks. Menu names of developer products (Cloudflare, Tailscale, GitHub, Linear) stay in English. Those of phones, WhatsApp and Telegram read as their Korean interface shows them (`연결된 기기`, `홈 화면에 추가`).
 - Abbreviations stay in Latin letters: `AI`, `API`, `URL`, `ID`, `IP`, `HTTPS`, `SSH`, `DNS`, `S3`, `QR`, `MCP`, `PDF`, `CSV`, `JSON`, `Markdown`, `GB`, `RAM`, `PIN`, `USD`.
 - Every other loanword is written in Hangul, as Korean software does: `이메일`, `플러그인`, `웹훅`, `토큰`, `프록시`, `리버스 프록시`, `게이트웨이`, `스크립트`, `샌드박스`, `컨테이너`, `캐시`, `도메인`, `호스트 이름`, `엔드포인트`, `버킷`, `임베딩`, `터널`, `터미널`, `포트`, `이모지`, `대시보드`, `오프라인`, `베타`.
 - Say these so: network `네트워크`, screen `화면`, tap `누르기`, press and hold `길게 누르기`, click `클릭`, right-click `마우스 오른쪽 버튼으로 클릭`, drag `드래그`, drop `놓기`, type `입력`, shortcut `단축키`, feature `기능`, encrypted `암호화됨`, cron expression `cron 표현식`.

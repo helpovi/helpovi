@@ -72,7 +72,7 @@ export const routines: Translated = {
     unread: "{{date}} ጀምሮ ማንም ስላላነበበው ከወትሮው ያነሰ ይሠራል",
     unreadPaused: "{{date}} ጀምሮ ማንም ስላላነበበው ባለበት ቆሟል",
     unreadHelp:
-      "ሰው ውጤቱን ወይም የቦቱን ውይይት ሲከፍት እንደገና በተለመደው ጊዜው ይሠራል፤ ስለተዘለሉትም ወዲያውኑ አንድ ጊዜ ይሠራል። Novogent የተነበበ መሆኑን ብቻ ይመዘግባል፤ ማን እንዳነበበ በፍጹም አይመዘግብም።",
+      "ሰው ውጤቱን ወይም የቦቱን ውይይት ሲከፍት እንደገና በተለመደው ጊዜው ይሠራል፤ ስለተዘለሉትም ወዲያውኑ አንድ ጊዜ ይሠራል። Helpovi የተነበበ መሆኑን ብቻ ይመዘግባል፤ ማን እንዳነበበ በፍጹም አይመዘግብም።",
     asBefore: "እንደ በፊቱ አሠራ",
     skip: "ይህን ጊዜ ዝለል",
     skipFor: "{{routine}}፦ ይህን ጊዜ ዝለል",
@@ -332,7 +332,7 @@ export const routines: Translated = {
     watches: "የሚከታተለው",
     watchesPage: "{{page}}። ቦቱ የሚቀሰቀሰው ይህ ገጽ ሲቀየር ብቻ ነው።",
     runsFirst: "መጀመሪያ የሚሠራው",
-    runsFirstOutside: "{{file}} (ከNovogent ውጭ የተቀመጠ)",
+    runsFirstOutside: "{{file}} (ከHelpovi ውጭ የተቀመጠ)",
     runsFirstChanged: "ፋይሉ ወይም ከጎኑ ያለ ፋይል ከተቀመጠ በኋላ ስለተቀየረ ባለቤት እንደገና እስኪያስቀምጠው ድረስ አይሠራም።",
     afterChanges: {
       label: "ጊዜው ሲደርስ",

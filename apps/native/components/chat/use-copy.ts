@@ -1,4 +1,4 @@
-import { useCopied } from "@novogent/core/queries";
+import { useCopied } from "@helpovi/core/queries";
 import { setStringAsync } from "expo-clipboard";
 
 const write = (text: string) => setStringAsync(text);

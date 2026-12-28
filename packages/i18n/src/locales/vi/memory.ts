@@ -152,7 +152,7 @@ export const memory: Translated = {
       undated: "{{who}} đã bỏ ngày cuối",
       forgot: "{{who}} đã quên",
       undid: "{{who}} đã hoàn tác một thay đổi",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Đã hoàn tác",
     },
   },
@@ -198,13 +198,13 @@ export const memory: Translated = {
     offSteps:
       "Để bật, hãy chọn các mô hình cho bộ nhớ, rồi thiết lập bộ nhớ trên máy tính này hoặc dùng một Honcho bạn đang chạy.",
     ownHoncho: "Dùng Honcho bạn đang chạy",
-    offNotAdmin: "Bộ nhớ đang tắt. Người thiết lập Novogent có thể bật ở đây.",
+    offNotAdmin: "Bộ nhớ đang tắt. Người thiết lập Helpovi có thể bật ở đây.",
     connect: "Bật",
     address: "Địa chỉ Honcho",
     addressHint: "Địa chỉ nơi Honcho của bạn phản hồi, ví dụ https://honcho.example.com.",
     companyWorkspace: "Workspace Honcho chung",
     companyWorkspaceHint:
-      "Workspace Honcho dùng chung cho mọi máy tính kết nối với máy chủ Novogent này.",
+      "Workspace Honcho dùng chung cho mọi máy tính kết nối với máy chủ Helpovi này.",
     companyKey: "Khóa workspace chung",
     privateWorkspace: "Workspace của máy tính này",
     privateWorkspaceHint:
@@ -222,7 +222,7 @@ export const memory: Translated = {
     conflict: "Không dùng chung các workspace này được. Mỗi vùng bộ nhớ cần một workspace riêng.",
     notReachable: "Không có Honcho nào phản hồi ở địa chỉ đó.",
     ownAddress:
-      "Đây là địa chỉ của Novogent dùng để cung cấp cho Honcho. Hãy nhập địa chỉ mà chính Honcho phản hồi.",
+      "Đây là địa chỉ của Helpovi dùng để cung cấp cho Honcho. Hãy nhập địa chỉ mà chính Honcho phản hồi.",
     failed: "Không bật được bộ nhớ. Hãy thử lại.",
     linked: {
       title: "Máy tính khác",
@@ -317,7 +317,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Bộ nhớ trên máy tính này",
-    body: "Novogent thiết lập Honcho bằng Docker trên chính máy tính đang chạy Novogent, kết nối rồi bật bộ nhớ. Không phần nào truy cập được từ bên ngoài.",
+    body: "Helpovi thiết lập Honcho bằng Docker trên chính máy tính đang chạy Helpovi, kết nối rồi bật bộ nhớ. Không phần nào truy cập được từ bên ngoài.",
     action: "Thiết lập bộ nhớ",
     again: "Thử lại",
     needsModels: "Trước tiên, hãy chọn mô hình suy nghĩ và mô hình tìm kiếm của bộ nhớ ở trên.",
@@ -333,28 +333,28 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Novogent này chạy mà không có thư mục cài đặt nên không tự thiết lập Honcho được. Hãy dùng Honcho bạn đang chạy ở bên dưới.",
+        "Helpovi này chạy mà không có thư mục cài đặt nên không tự thiết lập Honcho được. Hãy dùng Honcho bạn đang chạy ở bên dưới.",
       unsupported:
-        "Novogent tự thiết lập được Honcho trên Linux và macOS. Trên máy tính này, hãy điền vào mục “Dùng Honcho bạn đang chạy” ở bên dưới.",
+        "Helpovi tự thiết lập được Honcho trên Linux và macOS. Trên máy tính này, hãy điền vào mục “Dùng Honcho bạn đang chạy” ở bên dưới.",
       noDocker:
         "Bộ nhớ chạy trên Honcho trong Docker, nhưng máy tính này chưa có Docker kèm Compose. Hãy nhờ Bot chính thiết lập bộ nhớ, hoặc tự cài đặt Docker rồi kiểm tra lại.",
       dockerStopped:
         "Docker đã được cài đặt nhưng chưa chạy. Hãy khởi động Docker rồi kiểm tra lại.",
       dockerDenied:
-        "Docker từ chối tài khoản đang chạy Novogent. Hãy thêm tài khoản đó vào nhóm docker, khởi động lại Novogent rồi kiểm tra lại.",
+        "Docker từ chối tài khoản đang chạy Helpovi. Hãy thêm tài khoản đó vào nhóm docker, khởi động lại Helpovi rồi kiểm tra lại.",
     },
     problems: {
-      notInstalled: "Novogent này chạy mà không có thư mục cài đặt.",
-      unsupported: "Novogent chỉ tự thiết lập Honcho trên Linux và macOS.",
+      notInstalled: "Helpovi này chạy mà không có thư mục cài đặt.",
+      unsupported: "Helpovi chỉ tự thiết lập Honcho trên Linux và macOS.",
       noDocker: "Máy tính này chưa có Docker kèm Compose.",
       dockerStopped: "Docker chưa chạy. Hãy khởi động Docker rồi thử lại.",
-      dockerDenied: "Docker từ chối tài khoản đang chạy Novogent.",
+      dockerDenied: "Docker từ chối tài khoản đang chạy Helpovi.",
       memoryOn: "Bộ nhớ đã bật sẵn.",
       noModels: "Trước tiên, hãy chọn mô hình suy nghĩ và mô hình tìm kiếm của bộ nhớ.",
       portsBusy:
         "Một chương trình khác đang chiếm các cổng Honcho cần trên máy tính này. Hãy giải phóng các cổng đó rồi thử lại.",
       download: "Không tải được Honcho xuống. Hãy kiểm tra kết nối internet rồi thử lại.",
-      start: "Honcho không khởi động được. Hãy thử lại, nguyên nhân có trong nhật ký của Novogent.",
+      start: "Honcho không khởi động được. Hãy thử lại, nguyên nhân có trong nhật ký của Helpovi.",
       timeout: "Honcho không phản hồi kịp. Hãy thử lại.",
       connect: "Honcho đang chạy nhưng không bật được bộ nhớ. Hãy thử lại.",
       failed: "Quá trình thiết lập đã dừng. Hãy thử lại.",
@@ -386,7 +386,7 @@ export const memory: Translated = {
     perMillion: "{{price}} mỗi triệu token",
     reads: "đọc tối đa {{tokens}} token",
     sizeNote:
-      "Bộ nhớ tìm kiếm bằng vector gồm {{dimensions}} số. Novogent thử trước mô hình bạn chọn và chỉ dùng nếu mô hình trả về đúng kích thước đó.",
+      "Bộ nhớ tìm kiếm bằng vector gồm {{dimensions}} số. Helpovi thử trước mô hình bạn chọn và chỉ dùng nếu mô hình trả về đúng kích thước đó.",
     typeOne: "Dùng mô hình không có trong danh sách",
     embeddingNote:
       "Chỉ nên chọn một lần: những gì bộ nhớ đã giữ được lập chỉ mục bằng mô hình cũ, mô hình mới sẽ khó tìm lại hơn.",

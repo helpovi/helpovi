@@ -211,7 +211,7 @@ function runningTurn(pending: PendingEntry[]): PendingEntry[] {
 
 /**
  * The submission id of the person's message that started the running turn: its earliest. Hermes
- * also joins messages Novogent sent for two people, and a turn of both is nobody's. A teammate's
+ * also joins messages Helpovi sent for two people, and a turn of both is nobody's. A teammate's
  * delivery, a routine's result and the note that a card ended name the turn only when they run
  * alone; Hermes lists one into the Bot Chat as its own.
  */

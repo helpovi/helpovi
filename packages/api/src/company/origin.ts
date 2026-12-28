@@ -1,10 +1,10 @@
-import { readLinks } from "@novogent/auth/bot-access";
-import { readShared, readSharedOne, sharedTopicsOf } from "@novogent/auth/shared-conversations";
-import type { Database } from "@novogent/db";
-import { botConversation } from "@novogent/db/schema/conversations";
-import { workLink } from "@novogent/db/schema/goals";
-import { botBinding } from "@novogent/db/schema/installations";
-import { groups, kanban, ROOM_SOURCE, routineHooks, routines, teammates } from "@novogent/hermes";
+import { readLinks } from "@helpovi/auth/bot-access";
+import { readShared, readSharedOne, sharedTopicsOf } from "@helpovi/auth/shared-conversations";
+import type { Database } from "@helpovi/db";
+import { botConversation } from "@helpovi/db/schema/conversations";
+import { workLink } from "@helpovi/db/schema/goals";
+import { botBinding } from "@helpovi/db/schema/installations";
+import { groups, kanban, ROOM_SOURCE, routineHooks, routines, teammates } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
@@ -31,7 +31,7 @@ import { notesFolder, requireApart } from "./apart";
 import { holdsBotChat } from "./routine-results";
 import { activeBinding } from "./bindings";
 import type { Run, Sender } from "./callbacks";
-import { BOT_CHAT, deletedTopics, holderOf, solePerson } from "@novogent/auth/conversations";
+import { BOT_CHAT, deletedTopics, holderOf, solePerson } from "@helpovi/auth/conversations";
 import { seesCard, worksWith } from "../access/filters";
 import { isMemoryReview } from "../memory/review";
 import { CardGone, CardRefused } from "./board";
@@ -71,7 +71,7 @@ async function routinePerson(
 ): Promise<string | null> {
   const own = await authorityOf(source.db, { kind: "routine", botId, routineId });
   if (own !== undefined) return own;
-  // Novogent schedules its reviews itself, for the owner who chose the Bot that writes them.
+  // Helpovi schedules its reviews itself, for the owner who chose the Bot that writes them.
   const chosenBy = await authorityOf(source.db, { kind: "reviews", botId });
   if (!chosenBy) return null;
   const found = await runRoutineAction(source, botId, { op: "get", routineId });
@@ -429,7 +429,7 @@ export async function raisedFor(
     (await mayBeSeat(source, botId, session.id));
   if (shared || seat || SIDE_SESSION.test(session.id))
     throw new ToolRefusal(
-      "Novogent cannot bring this to anyone in the conversation it comes from, so nothing was recorded. Say it in your reply here instead.",
+      "Helpovi cannot bring this to anyone in the conversation it comes from, so nothing was recorded. Say it in your reply here instead.",
     );
   if (topic !== null) return holderOf(db, botId, topic);
   const found = await runTeammateAction(source, botId, { op: "canonical", session: session.id });
@@ -500,7 +500,7 @@ async function neighbour(db: Database, botId: string, profile: string): Promise<
 /** What the plugin asks before a skill changes; `company` when it lies outside the Bot's own folder. */
 export const teachArgs = z.strictObject({ company: z.boolean() });
 
-/** Whether the run is Novogent's own review, which writes the company's skills and has no owner's rights. */
+/** Whether the run is Helpovi's own review, which writes the company's skills and has no owner's rights. */
 async function isOwnReview(source: ServerContext, botId: string, run: Run | null | undefined) {
   if (run?.kind !== "routine") return false;
   // Once a person changed the routine, its words are theirs.
@@ -607,7 +607,7 @@ export async function noteDelivery(
 }
 
 /**
- * Hermes's own tools make cards and stop or run routines without Novogent. The plugin asks before
+ * Hermes's own tools make cards and stop or run routines without Helpovi. The plugin asks before
  * such a call and names the card it made, so that work also runs for the person behind the turn.
  */
 export const workArgs = z.discriminatedUnion("op", [
@@ -704,7 +704,7 @@ export async function noteWork(
       break;
     case "may_start":
       await requireHandover(source, caller, botId);
-      // One run with other words does not change whose the routine is. Novogent's own reviews have
+      // One run with other words does not change whose the routine is. Helpovi's own reviews have
       // nobody on record, and the memory Bot's opens every memory, for its owner's words too.
       if (
         caller.work?.outside ||
@@ -729,7 +729,7 @@ export async function noteWork(
       // Hermes lists the whole board, with cards of Bots this person may not give work.
       if ((await solePerson(db)) === null)
         throw new ToolRefusal(
-          "The board also holds other people's work. List the cards this turn may see with run_novogent_action, action board.list.",
+          "The board also holds other people's work. List the cards this turn may see with run_helpovi_action, action board.list.",
         );
       break;
     case "handed":

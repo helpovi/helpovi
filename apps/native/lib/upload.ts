@@ -1,8 +1,8 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import { UPLOAD_CHUNK_BYTES, UPLOAD_MAX_BYTES } from "@novogent/api/schemas/files";
-import { createUploads, LONG_PASTE_CHARS, pastedTextName, type Uploads } from "@novogent/core";
-import { useApi, useAttachedFiles } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import { UPLOAD_CHUNK_BYTES, UPLOAD_MAX_BYTES } from "@helpovi/api/schemas/files";
+import { createUploads, LONG_PASTE_CHARS, pastedTextName, type Uploads } from "@helpovi/core";
+import { useApi, useAttachedFiles } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import {
   type ClientLink,
   createORPCClient,

@@ -150,7 +150,7 @@ export const roster: Translated = {
     unreachableTitle: "Hermesに接続できません",
     unreachableText: "起動しているか確認して、もう一度お試しください。",
     offlineTitle: "オフラインです",
-    offlineText: "接続が戻ると、Novogentも使えるようになります。",
+    offlineText: "接続が戻ると、Helpoviも使えるようになります。",
     noneTitle: "使えるボットがまだいません",
     noneText: "オーナーに利用の許可を頼んでください。許可されると、すぐにここに表示されます。",
     noneAction: "オーナーを確認",

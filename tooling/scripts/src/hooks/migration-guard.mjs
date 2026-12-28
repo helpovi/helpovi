@@ -92,6 +92,6 @@ export const classifyMigrationRemoval = (tokens, current, root) => {
   if (!touches) return null;
   return {
     blocked: true,
-    reason: `Blocked: removing or moving generated migration files by hand can break the snapshot chain the next \`pnpm db:generate\` diffs against (AGENTS.md "Generate through the owning tool"). The installed drizzle-kit has no command that discards a migration: correct the schema and run \`pnpm db:generate\` again so a new migration carries the correction, verify the folder with \`pnpm --filter @novogent/db exec drizzle-kit check\`, and report a migration that must go for the maintainer to remove.`,
+    reason: `Blocked: removing or moving generated migration files by hand can break the snapshot chain the next \`pnpm db:generate\` diffs against (AGENTS.md "Generate through the owning tool"). The installed drizzle-kit has no command that discards a migration: correct the schema and run \`pnpm db:generate\` again so a new migration carries the correction, verify the folder with \`pnpm --filter @helpovi/db exec drizzle-kit check\`, and report a migration that must go for the maintainer to remove.`,
   };
 };

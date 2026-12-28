@@ -1,4 +1,4 @@
-import { useTranslation } from "@novogent/i18n";
+import { useTranslation } from "@helpovi/i18n";
 
 import { NotificationSettings } from "@/components/notifications/settings";
 import { SettingsPage } from "@/components/settings/settings-page";

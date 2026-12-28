@@ -1,4 +1,4 @@
-/** Novogent's memory on Honcho: the one Honcho client, naming, recall and memory writes for the server. */
+/** Helpovi's memory on Honcho: the one Honcho client, naming, recall and memory writes for the server. */
 export {
   Honcho,
   HonchoError,

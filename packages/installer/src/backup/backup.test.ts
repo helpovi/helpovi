@@ -1,7 +1,7 @@
 import { listenForBackup, serverBackup } from "./handoff.ts";
 import { randomBytes, randomUUID } from "node:crypto";
 import { pipeline } from "node:stream/promises";
-import { HermesHub, profileDirectory } from "@novogent/hermes";
+import { HermesHub, profileDirectory } from "@helpovi/hermes";
 import { recoveryLedger } from "./ledger.ts";
 import {
   recoveryMark,
@@ -36,7 +36,7 @@ import { delimiter, dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { test, type TestContext } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import { layoutOf } from "../layout.ts";
 import { readBackupSettings, changeBackupSettings } from "./settings.ts";
@@ -64,9 +64,9 @@ case "$1" in
 esac
 `;
 
-/** An installed Novogent with its own Hermes home, a database, a secret and a working folder. */
+/** An installed Helpovi with its own Hermes home, a database, a secret and a working folder. */
 function installation(t: TestContext, name: string, parent?: string) {
-  const root = mkdtempSync(join(tmpdir(), `novogent-backup-${name}-`));
+  const root = mkdtempSync(join(tmpdir(), `helpovi-backup-${name}-`));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const record = { id: "ws-" + "d".repeat(32), name, port: 5841 };
   if (parent)
@@ -74,7 +74,7 @@ function installation(t: TestContext, name: string, parent?: string) {
       join(parent, "workspaces.json"),
       JSON.stringify({ schema: 1, primary: "main", workspaces: [record] }),
     );
-  const home = parent ? join(parent, "workspaces", record.id) : join(root, "novogent");
+  const home = parent ? join(parent, "workspaces", record.id) : join(root, "helpovi");
   const hermes = join(parent ? home : root, "hermes");
   const workspace = join(parent ? home : root, "workspace");
   const layout = layoutOf(home);
@@ -88,7 +88,7 @@ function installation(t: TestContext, name: string, parent?: string) {
   chmodSync(bin, 0o755);
   mkdirSync(join(hermes, "plugins"), { recursive: true });
   mkdirSync(join(hermes, "profiles", "bora", "plugins"), { recursive: true });
-  symlinkSync(join(layout.current, "hermes-plugin"), join(hermes, "plugins", "novogent"));
+  symlinkSync(join(layout.current, "hermes-plugin"), join(hermes, "plugins", "helpovi"));
   writeFileSync(
     join(hermes, "config.yaml"),
     `skills:\n  external_dirs: [${workspace}/skills]\nhosted_rooms:\n  profiles:\n    bora: ${hermes}/profiles/bora\n`,
@@ -474,9 +474,9 @@ test("a backup opens only with its recovery key and restores on another computer
     );
 
   // The key file Settings saves, which the age tool reads as an identity file too.
-  const opened = await openBackup(target.home, file, `# Novogent recovery key\n${key}\n`);
+  const opened = await openBackup(target.home, file, `# Helpovi recovery key\n${key}\n`);
   assert.equal(opened.manifest.hermes.home, source.hermes);
-  assert.deepEqual(opened.manifest.hermes.links, { default: ["novogent"] });
+  assert.deepEqual(opened.manifest.hermes.links, { default: ["helpovi"] });
   writeFileSync(join(target.workspace, "notes", "only-here.md"), "kept aside");
   const result = await restoreOpened(target.home, opened, { now: new Date("2026-12-10T05:00:00") });
 
@@ -495,7 +495,7 @@ test("a backup opens only with its recovery key and restores on another computer
   assert.ok(config.includes(`${target.hermes}/profiles/bora`));
   assert.ok(!config.includes(source.root));
   assert.equal(
-    readlinkSync(join(target.hermes, "plugins", "novogent")),
+    readlinkSync(join(target.hermes, "plugins", "helpovi")),
     join(target.layout.current, "hermes-plugin"),
   );
   assert.ok(!existsSync(opened.folder));
@@ -600,21 +600,21 @@ test("a backup without a recovery key is refused and recorded nowhere", async (t
 
 test("retention keeps the newest backups and the last few taken before a restore", () => {
   const names = [
-    "novogent-backup-2026-12-08-040000.age",
-    "novogent-backup-2026-12-10-040000.age",
-    "novogent-backup-2026-12-09-040000.age",
-    "novogent-backup-2026-12-09-120000-before-restore.age",
-    "novogent-backup-2026-12-11-040000-partial.age",
+    "helpovi-backup-2026-12-08-040000.age",
+    "helpovi-backup-2026-12-10-040000.age",
+    "helpovi-backup-2026-12-09-040000.age",
+    "helpovi-backup-2026-12-09-120000-before-restore.age",
+    "helpovi-backup-2026-12-11-040000-partial.age",
     "notes.txt",
   ].map((name) => ({ name, size: 10 }));
   assert.deepEqual(beyondKeep(names, { keep: 2, maxBytes: null }), [
-    "novogent-backup-2026-12-08-040000.age",
+    "helpovi-backup-2026-12-08-040000.age",
   ]);
 });
 
 test("a limit on room deletes partial backups first, then the oldest, and never the newest", () => {
   const backup = (day: string, kind = "") => ({
-    name: `novogent-backup-2026-12-${day}-040000${kind}.age`,
+    name: `helpovi-backup-2026-12-${day}-040000${kind}.age`,
     size: 10,
   });
   const stored = [
@@ -633,7 +633,7 @@ test("a limit on room deletes partial backups first, then the oldest, and never 
 });
 
 /**
- * A bucket as S3 answers it, for the calls Novogent makes, refusing any unsigned call; a listing
+ * A bucket as S3 answers it, for the calls Helpovi makes, refusing any unsigned call; a listing
  * returns `page` keys at a time, as S3 returns 1000.
  */
 async function fakeBucket(t: TestContext, page = 1000) {
@@ -697,27 +697,27 @@ test("a backup goes to S3 storage under its prefix, and refused keys say why", a
     endpoint: bucket.endpoint,
     region: "auto",
     bucket: "backups",
-    prefix: "novogent/",
+    prefix: "helpovi/",
     accessKeyId: "test-access",
     secretAccessKey: "test-secret",
   };
   await checkS3(target);
   assert.equal(bucket.objects.size, 0);
-  const folder = mkdtempSync(join(tmpdir(), "novogent-s3-"));
+  const folder = mkdtempSync(join(tmpdir(), "helpovi-s3-"));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
-  const file = join(folder, "novogent-backup-2026-12-10-040000.age");
+  const file = join(folder, "helpovi-backup-2026-12-10-040000.age");
   writeFileSync(file, "sealed");
-  await uploadToS3(target, file, "novogent-backup-2026-12-10-040000.age");
+  await uploadToS3(target, file, "helpovi-backup-2026-12-10-040000.age");
   assert.equal(
-    bucket.objects.get("novogent/novogent-backup-2026-12-10-040000.age")?.toString(),
+    bucket.objects.get("helpovi/helpovi-backup-2026-12-10-040000.age")?.toString(),
     "sealed",
   );
   assert.deepEqual(await listS3(target), [
-    { name: "novogent-backup-2026-12-10-040000.age", size: 6 },
+    { name: "helpovi-backup-2026-12-10-040000.age", size: 6 },
   ]);
   // A listing longer than one page is read to its end.
   for (const hour of ["05", "06", "07", "08"])
-    bucket.objects.set(`novogent/novogent-backup-2026-12-10-${hour}0000.age`, Buffer.from(hour));
+    bucket.objects.set(`helpovi/helpovi-backup-2026-12-10-${hour}0000.age`, Buffer.from(hour));
   assert.equal((await listS3(target)).length, 5);
   for (const { name } of await listS3(target)) await deleteFromS3(target, name);
   assert.equal(bucket.objects.size, 0);
@@ -823,7 +823,7 @@ test("an incompatible archive is refused before creating an undo or stopping a s
     }
     await sealArchive({
       staging: folder,
-      entries: [PARTS.manifest, PARTS.novogent, PARTS.hermes],
+      entries: [PARTS.manifest, PARTS.helpovi, PARTS.hermes],
       workspace: null,
       recipient,
       output,
@@ -923,13 +923,13 @@ test("a restore the app asks for gets its recovery key on its input alone, and o
   const company = installation(t, "first");
   const { key } = await makeRecoveryKey();
   const request = {
-    source: { place: "here" as const, name: "novogent-backup-2026-12-10-040000.age" },
+    source: { place: "here" as const, name: "helpovi-backup-2026-12-10-040000.age" },
     key,
   };
-  // A stand-in for the `novogent` command, which notes what it was started with and ends.
+  // A stand-in for the `helpovi` command, which notes what it was started with and ends.
   mkdirSync(join(company.layout.current, "bin"));
   writeFileSync(
-    join(company.layout.current, "bin", "novogent.mjs"),
+    join(company.layout.current, "bin", "helpovi.mjs"),
     `import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 let asked = "";
@@ -968,12 +968,12 @@ test("a backup only in S3 storage is listed for a restore and downloaded whole",
     endpoint: bucket.endpoint,
     region: "auto",
     bucket: "backups",
-    prefix: "novogent/",
+    prefix: "helpovi/",
     accessKeyId: "test-access",
     secretAccessKey: "test-secret",
   };
-  const name = "novogent-backup-2026-12-10-040000.age";
-  bucket.objects.set(`novogent/${name}`, Buffer.from("sealed bytes"));
+  const name = "helpovi-backup-2026-12-10-040000.age";
+  bucket.objects.set(`helpovi/${name}`, Buffer.from("sealed bytes"));
   changeBackupSettings(company.home, (now) => ({ ...now, s3 }));
 
   const found = await restorableBackups(company.home);

@@ -1,5 +1,5 @@
-import { noteQuote } from "@novogent/api/schemas/lookout";
-import type { ChatPin } from "@novogent/api/schemas/pins";
+import { noteQuote } from "@helpovi/api/schemas/lookout";
+import type { ChatPin } from "@helpovi/api/schemas/pins";
 import {
   bySomeoneElse,
   entryOfRow,
@@ -23,7 +23,7 @@ import {
   type DraftQuote,
   type FileMark,
   type StagedFile,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   type MarksSending,
   askAnswerKey,
@@ -44,10 +44,10 @@ import {
   NAMELESS_BOT,
   useRoutineOffers,
   useChatReplyNotes,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import {
   lazy,

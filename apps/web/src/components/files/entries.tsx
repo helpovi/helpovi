@@ -1,12 +1,12 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { extensionOf, fileCategory } from "@novogent/api/schemas/file-kinds";
-import type { FolderEntry } from "@novogent/api/schemas/files";
-import { parentOf, unpacks, viewerOf } from "@novogent/core";
-import { type Editing, entryBots, useEntryWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { iconButtonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { extensionOf, fileCategory } from "@helpovi/api/schemas/file-kinds";
+import type { FolderEntry } from "@helpovi/api/schemas/files";
+import { parentOf, unpacks, viewerOf } from "@helpovi/core";
+import { type Editing, entryBots, useEntryWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { iconButtonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowDownToLine,

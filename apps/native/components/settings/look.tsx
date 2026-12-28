@@ -1,7 +1,7 @@
-import { interfaceLanguageChoices, parseLanguage, parseTheme, type Theme } from "@novogent/core";
-import { isBeta, type Language, languages, useTranslation } from "@novogent/i18n";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Select } from "@novogent/ui-native/components/select";
+import { interfaceLanguageChoices, parseLanguage, parseTheme, type Theme } from "@helpovi/core";
+import { isBeta, type Language, languages, useTranslation } from "@helpovi/i18n";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Select } from "@helpovi/ui-native/components/select";
 import { View } from "react-native";
 import { Uniwind, useUniwind } from "uniwind";
 
@@ -25,7 +25,7 @@ export function ThemeChoice() {
   );
 }
 
-/** The language Novogent speaks to this person, which their account keeps. */
+/** The language Helpovi speaks to this person, which their account keeps. */
 export function LanguageChoice() {
   const { t, i18n } = useTranslation();
   return (

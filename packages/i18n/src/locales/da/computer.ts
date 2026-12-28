@@ -20,7 +20,7 @@ export const computer: Translated = {
     title: "Sæt computere op til dine Bots",
     body: "Hver Bot får sit eget lille skrivebord på serveren. Det fylder cirka 200 MB og installeres én gang. Så kan du kigge med, mens de arbejder, og overtage, når de har brug for dig.",
     member:
-      "{{name}} har ingen computer endnu. Den, der har installeret Novogent, kan tilføje den her på siden.",
+      "{{name}} har ingen computer endnu. Den, der har installeret Helpovi, kan tilføje den her på siden.",
     whatTitle: "Det bliver installeret",
     what: "En virtuel skærm og et let skrivebord (TigerVNC og Xfce) fra serverens egen pakkehåndtering. Intet kører, før computeren hos en Bot bliver tændt.",
     start: "Sæt op",
@@ -182,7 +182,7 @@ export const computer: Translated = {
     needs: {
       docker: "Kræver, at Docker eller Podman er installeret og kører på serveren.",
       dockerUnreachable:
-        "Docker kan ikke nås derfra, hvor Novogent kører, for eksempel inde i en container uden sin egen Docker.",
+        "Docker kan ikke nås derfra, hvor Helpovi kører, for eksempel inde i en container uden sin egen Docker.",
       ssh: "Kræver den anden computers adresse og det brugernavn, der skal logges ind med.",
       modal: "Kræver en nøgle til en Modal-konto på serveren.",
       daytona: "Kræver en nøgle til en Daytona-konto på serveren.",

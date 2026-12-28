@@ -1,7 +1,7 @@
-import { useRemember } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
+import { useRemember } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
 import { ArrowUp, Check, CircleAlert } from "lucide-react";
 
 import { useSentFrom } from "@/lib/sent-from";

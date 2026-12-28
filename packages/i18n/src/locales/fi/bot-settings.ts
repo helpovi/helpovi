@@ -48,7 +48,7 @@ export const botSettings: Translated = {
       "Tulee voimaan, kun viestisovellusten yhteys käynnistyy uudelleen. Vain osa sovelluksista osaa näyttää tämän.",
     interim: "Kerro, mitä Botti tekee",
     interimNote:
-      "Lyhyitä viestejä Botin työskennellessä, ennen lopullista vastausta. Koskee myös Novogentia.",
+      "Lyhyitä viestejä Botin työskennellessä, ennen lopullista vastausta. Koskee myös Helpovia.",
     footer: "Näytä lisätiedot vastausten alla",
     footerNote: "Rivi, josta näkee mallin ja sen, kuinka täynnä mallin muisti on.",
   },
@@ -101,7 +101,7 @@ export const botSettings: Translated = {
     save: "Tallenna",
     openPage: "Siirry sille sivulle",
     held: {
-      action: "Tällä asetuksella on oma paikkansa Novogentissa, ja sitä muutetaan siellä.",
+      action: "Tällä asetuksella on oma paikkansa Helpovissa, ja sitä muutetaan siellä.",
       secret:
         "Tässä on salasana tai avain, joten sitä ei koskaan näytetä. Salasanat lisätään Botin Salasanat-sivulla.",
       shape: "Asetus koostuu useasta arvosta, joten sitä ei voi muuttaa täällä.",
@@ -114,12 +114,12 @@ export const botSettings: Translated = {
         "Tässä luetellut komennot suoritetaan kysymättä. Voit lisätä komennon, kun vastaat Botin pyyntöön.",
       container:
         "Tämä päästäisi Botin komennot ulos suljetusta ympäristöstä, jossa ne suoritetaan.",
-      suggestions: "Novogent ei näytä viestiehdotuksia, joten ne vain maksaisivat turhaan.",
-      apiHost: "Novogent käyttää tätä Hermeksen osaa itse.",
+      suggestions: "Helpovi ei näytä viestiehdotuksia, joten ne vain maksaisivat turhaan.",
+      apiHost: "Helpovi käyttää tätä Hermeksen osaa itse.",
       remoteAccess:
         "Tämä avaisi tietokoneelle toisen reitin. Asetusten kohdassa ”Etäkäyttö” päätetään, kuka pääsee sisään.",
       skillWords:
-        "Novogent pitää tämän niin väljänä, että Botti tietää, milloin mitäkin taitoa käytetään.",
+        "Helpovi pitää tämän niin väljänä, että Botti tietää, milloin mitäkin taitoa käytetään.",
     },
   },
 };

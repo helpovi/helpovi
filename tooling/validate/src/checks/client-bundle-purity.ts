@@ -19,13 +19,13 @@ import { resolveSpecifier } from "../workspace";
  *
  * AGENTS.md "One API for every client": clients reach the server only through the oRPC API, so no
  * client module may load server-only code. Bundlers follow imports, not calls: one value import of
- * a module that reaches `@novogent/db` puts the libSQL driver, and through it Node built-ins, into
+ * a module that reaches `@helpovi/db` puts the libSQL driver, and through it Node built-ins, into
  * the web or native bundle, where it fails at load. Type checks and Node tests pass meanwhile.
  *
  * For every client file the check walks the static import graph through relative paths, tsconfig
- * aliases and `@novogent/*` exports maps, and reports the first path that ends at a server-only
+ * aliases and `@helpovi/*` exports maps, and reports the first path that ends at a server-only
  * module. Type-only imports erase and are skipped, so `import type { AppRouterClient } from
- * "@novogent/api/routers/index"` is allowed while a value import of the same module is not.
+ * "@helpovi/api/routers/index"` is allowed while a value import of the same module is not.
  *
  * Limits: the server-only list is a denylist; traversal stops at node_modules; a dynamic `import()`
  * is not followed (it loads on call, not at module load); a leak reachable only through an import
@@ -36,16 +36,16 @@ const CHECK_ID = "client-bundle-purity";
 
 /** Workspace packages whose every entry is server code. */
 const SERVER_PACKAGES = [
-  "@novogent/hermes",
-  "@novogent/db",
+  "@helpovi/hermes",
+  "@helpovi/db",
   "@hono/node-server",
   "@better-auth/drizzle-adapter",
   "drizzle-orm/libsql",
   "libsql",
 ];
 
-/** `@novogent/auth` exports the better-auth server instance; its root is server code. */
-const SERVER_ENTRIES = ["@novogent/auth", "@novogent/auth/index", "better-auth"];
+/** `@helpovi/auth` exports the better-auth server instance; its root is server code. */
+const SERVER_ENTRIES = ["@helpovi/auth", "@helpovi/auth/index", "better-auth"];
 
 const isServerOnly = (specifier: string): boolean =>
   isNodeBuiltin(specifier) ||
@@ -155,8 +155,8 @@ export const clientBundlePurity: CheckDefinition = {
             : `Client code reaches the server-only module "${leak.specifier}" through "${reference.specifier}": ${chain.join(" -> ")}.`,
         suggestion:
           leak.chain.length === 0
-            ? "Move the work behind a Novogent API procedure; import shapes with `import type`."
-            : "Import only what the client needs: types with `import type`, values from a module that imports no server code (such as @novogent/api/schemas/*).",
+            ? "Move the work behind a Helpovi API procedure; import shapes with `import type`."
+            : "Import only what the client needs: types with `import type`, values from a module that imports no server code (such as @helpovi/api/schemas/*).",
       });
     }
     return violations;

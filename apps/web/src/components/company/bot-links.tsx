@@ -1,5 +1,5 @@
-import type { LinkDirection } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import type { LinkDirection } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { ArrowLeft, ArrowLeftRight, ArrowRight, type LucideIcon } from "lucide-react";
 
 const DIRECTION_ICON: Record<LinkDirection, LucideIcon> = {

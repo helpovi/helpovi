@@ -1,7 +1,7 @@
-import { type AppPage, type AppPageKind, PAGE_TITLES } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { buttonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { type AppPage, type AppPageKind, PAGE_TITLES } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import {
@@ -148,7 +148,7 @@ const ICONS: Record<AppPageKind, LucideIcon> = {
 };
 
 /**
- * Opens the page inside Novogent, a company app in the chat's panel where there is one; a modified
+ * Opens the page inside Helpovi, a company app in the chat's panel where there is one; a modified
  * click keeps the link's own behaviour (a new tab).
  */
 function useOpen(page: AppPage) {

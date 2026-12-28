@@ -249,7 +249,7 @@ export const messaging: Translated = {
     tokenOpen: "از قبل رباتی از BotFather دارید؟",
     tokenLabel: "توکن ربات",
     tokenHint:
-      "وقتی ربات می‌سازید، BotFather این توکن را به شما می‌دهد. Novogent دیگر آن را نشان نمی‌دهد.",
+      "وقتی ربات می‌سازید، BotFather این توکن را به شما می‌دهد. Helpovi دیگر آن را نشان نمی‌دهد.",
     tokenInvalid: "این شبیه توکن ربات نیست. دوباره از BotFather کپی کنید.",
     tokenRefused: "Hermes این توکن را نپذیرفت. دوباره از BotFather کپی کنید.",
     tokenSave: "متصل کردن این ربات",
@@ -274,7 +274,7 @@ export const messaging: Translated = {
     stepSettings: "در WhatsApp به «تنظیمات» بروید.",
     stepLinked: "«دستگاه‌های متصل» و بعد «اتصال دستگاه» را بزنید.",
     stepScan: "دوربین را رو به این کد بگیرید.",
-    ownPhone: "با همین گوشی آمده‌اید؟ Novogent را روی یک کامپیوتر باز کنید و از آنجا اسکن کنید.",
+    ownPhone: "با همین گوشی آمده‌اید؟ Helpovi را روی یک کامپیوتر باز کنید و از آنجا اسکن کنید.",
     waiting: "در انتظار WhatsApp",
     saving: "در حال متصل کردن {{name}}",
     savingAs: "در حال بررسی اتصال به {{account}}…",

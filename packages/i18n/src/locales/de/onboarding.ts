@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Überspringen",
   welcome: {
-    title: "Das ist Novogent",
+    title: "Das ist Helpovi",
     body: "Bots, die für dich arbeiten, auf deinem eigenen Computer.",
     start: "Los geht’s",
   },
@@ -12,16 +12,16 @@ export const onboarding: Translated = {
     body: "Wähle Sprache und Design. Beides kannst du jederzeit in den Einstellungen ändern.",
     detected: "Von der Sprache dieses Geräts übernommen.",
     fallback:
-      "Die Sprache dieses Geräts spricht Novogent noch nicht, deshalb geht es auf Englisch los.",
+      "Die Sprache dieses Geräts spricht Helpovi noch nicht, deshalb geht es auf Englisch los.",
     continue: "Weiter",
   },
   ready: {
     title: "Gleich geht es los",
-    body: "Novogent verbindet sich mit Hermes.",
+    body: "Helpovi verbindet sich mit Hermes.",
     slow: "Es dauert noch etwas. Der erste Start kann ein, zwei Minuten brauchen.",
     failedTitle: "Hermes ist nicht erreichbar",
     failedBody:
-      "Der Novogent-Server erreicht Hermes nicht. Prüfe, ob Hermes läuft, und versuch es noch einmal.",
+      "Der Helpovi-Server erreicht Hermes nicht. Prüfe, ob Hermes läuft, und versuch es noch einmal.",
     retry: "Erneut versuchen",
     later: "Vorerst überspringen",
   },
@@ -45,7 +45,7 @@ export const onboarding: Translated = {
     body: "Mit diesem Bot chattest du zuerst. Den Namen kannst du jederzeit ändern.",
   },
   purpose: {
-    title: "Wofür möchtest du Novogent nutzen?",
+    title: "Wofür möchtest du Helpovi nutzen?",
     body: "Danach richten sich das Menü und der erste Chat mit deinem Bot. Alle Funktionen stehen dir trotzdem offen.",
     personal: {
       title: "Persönliche Assistenz",
@@ -99,7 +99,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Dein Workspace wird noch eingerichtet",
-    body: "Die Person, die Novogent einrichtet, ist noch nicht fertig. Danach geht es hier von selbst weiter.",
+    body: "Die Person, die Helpovi einrichtet, ist noch nicht fertig. Danach geht es hier von selbst weiter.",
     model: "Es fehlt noch: ein Modell, mit dem die Bots denken.",
     bot: "Der Haupt-Bot wird noch vorbereitet.",
     lookAround: "Trotzdem umsehen",

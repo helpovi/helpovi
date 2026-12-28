@@ -1,7 +1,7 @@
-import { useBotWeek } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+import { useBotWeek } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 const BAR = 44;

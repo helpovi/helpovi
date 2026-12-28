@@ -55,7 +55,7 @@ export const obstaclesSchema = z.object({
     z.object({
       botId: z.string(),
       tool: z.string(),
-      /** The Novogent action it asked for, when the tool was `run_novogent_action`. */
+      /** The Helpovi action it asked for, when the tool was `run_helpovi_action`. */
       action: z.string().nullable(),
       outcome: actionOutcomeSchema.exclude(["ok"]),
       /** The words the Bot read; null for a conversation the reader may not open. */
@@ -98,7 +98,7 @@ export type Repeat = z.infer<typeof repeatSchema>;
 export const repeatRefSchema = z.object({ botId: botIdSchema, turn: z.string().min(1).max(256) });
 
 /**
- * Novogent actions (the procedures a Bot runs with `run_novogent_action`) that change something
+ * Helpovi actions (the procedures a Bot runs with `run_helpovi_action`) that change something
  * the company keeps on a page of its own: the line a chat shows after the step, and that page's
  * path. A test keeps every name to a procedure that exists.
  */

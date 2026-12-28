@@ -1,7 +1,7 @@
-import { waitMaxMs, type Wait } from "@novogent/api/schemas/waits";
-import { useChatWaits } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { waitMaxMs, type Wait } from "@helpovi/api/schemas/waits";
+import { useChatWaits } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { AlertCircle, Clock, Hourglass } from "lucide-react";
 import { useState } from "react";
 

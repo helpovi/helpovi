@@ -48,7 +48,7 @@ export function deliveryOf(submission: string | null | undefined): string | null
 }
 
 /**
- * The name Novogent gives the turn Hermes starts in a chat when a card it follows ended or needs a
+ * The name Helpovi gives the turn Hermes starts in a chat when a card it follows ended or needs a
  * decision. Hermes names such an admission by the chat alone; the card stands in the first line of
  * the note, which Hermes writes before any word of a Bot. Null for any other admission.
  */
@@ -66,7 +66,7 @@ export function cardWake(entry: {
 export const wakingCard = (submission: string | null | undefined): string | null =>
   /^card:(t_[0-9a-f]+):/.exec(submission ?? "")?.[1] ?? null;
 
-/** The form of the ids Hermes's own `message_agent` makes; Novogent's have half the length. */
+/** The form of the ids Hermes's own `message_agent` makes; Helpovi's have half the length. */
 export const HERMES_DELIVERY = /^[0-9a-f]{64}$/;
 
 /** How many sessions one reading of questions covers, the limit of the plugin's route. */
@@ -95,7 +95,7 @@ export type Asked = z.infer<typeof askedSchema>;
 
 /**
  * What the profile asked its teammates in these sessions and what came back, newest first. Hermes
- * serves a transcript one conversation at a time, so Novogent's plugin picks the questions out.
+ * serves a transcript one conversation at a time, so Helpovi's plugin picks the questions out.
  */
 export async function askedIn(
   hub: { api: Pick<HermesApi, "request"> },
@@ -103,7 +103,7 @@ export async function askedIn(
   sessions: readonly AskedSession[],
 ): Promise<Asked[]> {
   assertProfileName(profile);
-  const { asked } = await hub.api.request("POST", "/api/plugins/novogent/talk/asked", {
+  const { asked } = await hub.api.request("POST", "/api/plugins/helpovi/talk/asked", {
     body: { profile, sessions },
     schema: z.object({ asked: z.array(askedSchema) }),
   });

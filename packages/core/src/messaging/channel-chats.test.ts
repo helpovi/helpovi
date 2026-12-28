@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { ChannelChats, ChannelMessage } from "@novogent/api/schemas/channel-chats";
+import type { ChannelChats, ChannelMessage } from "@helpovi/api/schemas/channel-chats";
 
 import { channelRows, closedByPlatform, everyChat } from "./channel-chats.ts";
 

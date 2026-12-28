@@ -1,13 +1,13 @@
-import type { AuditEntry, AuditSubject } from "@novogent/api/schemas/company";
+import type { AuditEntry, AuditSubject } from "@helpovi/api/schemas/company";
 import {
   useChangeText,
   useRecentChanges,
   useUndoLogged,
   useGoalNumber,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui/components/button";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui/components/button";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { History, ScrollText } from "lucide-react";

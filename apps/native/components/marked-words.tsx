@@ -1,4 +1,4 @@
-import { RawText } from "@novogent/ui-native/components/text";
+import { RawText } from "@helpovi/ui-native/components/text";
 
 /** Words with the searched ones among them set off; stands inside a `Text`. */
 export function MarkedWords({ parts }: { parts: readonly { text: string; match: boolean }[] }) {

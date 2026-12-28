@@ -1,4 +1,4 @@
-import { checkpoints, type BotConnection } from "@novogent/hermes";
+import { checkpoints, type BotConnection } from "@helpovi/hermes";
 import { z } from "zod";
 
 import {

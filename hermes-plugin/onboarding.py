@@ -1,13 +1,13 @@
 """Where the owner's setup stands, told to the main Bot in the owner's own conversations.
 
-The Novogent server keeps the steps and answers for the turn: it names the next one while the setup
+The Helpovi server keeps the steps and answers for the turn: it names the next one while the setup
 runs, and nothing for another Bot, another person, a routine or a group. The note (notes.py) goes in
 again only when a step was settled, so a chat that stays on one step is told once.
 """
 
 from . import company, notes, turns
 
-TAG = "novogent-setup"
+TAG = "helpovi-setup"
 WAIT_S = 5
 OVER = (
     "The setup an earlier note of this kind described has ended. Bring none of its steps up again "

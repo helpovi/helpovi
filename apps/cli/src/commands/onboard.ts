@@ -4,12 +4,12 @@ import {
   type OnboardFlags,
   type OnboardResult,
   type Ui,
-} from "@novogent/installer";
+} from "@helpovi/installer";
 
 import { openBrowser, terminalQr } from "../terminal";
 
 /**
- * `novogent onboard`: the installer's flow in the terminal, ending with the owner link, its QR code
+ * `helpovi onboard`: the installer's flow in the terminal, ending with the owner link, its QR code
  * for a phone, and the browser on this computer when a person runs it.
  */
 export async function onboard(ui: Ui, flags: OnboardFlags & { open: boolean }): Promise<number> {

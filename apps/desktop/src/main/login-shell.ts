@@ -7,7 +7,7 @@ import { stripVTControlCharacters } from "node:util";
 // folders the person's shell profile adds (Homebrew, ~/.local/bin), so the installer would miss
 // programs a terminal finds: Hermes, Docker, cloudflared.
 
-const MARK = "__NOVOGENT_SHELL_ENV__";
+const MARK = "__HELPOVI_SHELL_ENV__";
 const TAKEN = ["PATH", "HERMES_HOME"] as const;
 type Taken = Partial<Record<(typeof TAKEN)[number], string>>;
 

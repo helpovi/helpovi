@@ -45,7 +45,7 @@ export const call: Translated = {
     notAsked: "Aš neprašiau skambinti",
     notAskedDone: "Nuo šiol {{name}} nebeskambins jūsų prašymu. Vėl leisti galėsite nustatymuose.",
     over: "Šis skambutis jau baigėsi.",
-    failed: "Nepavyko pasiekti „Novogent“. Bandykite dar kartą.",
+    failed: "Nepavyko pasiekti „Helpovi“. Bandykite dar kartą.",
   },
   why: {
     question: "Kad galėčiau tęsti, man reikia jūsų atsakymo.",

@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "nhớ honcho nhớ lại quên",
       server: "hermes tình trạng dung lượng ổ đĩa cập nhật",
       deleted: "thùng rác hoàn tác khôi phục đưa lại",
-      about: "novogent phiên bản giấy phép có gì mới",
+      about: "helpovi phiên bản giấy phép có gì mới",
     },
     home: "trang chủ bắt đầu danh sách đoạn chat trò chuyện",
     settings: "tùy chỉnh tùy chọn giao diện",

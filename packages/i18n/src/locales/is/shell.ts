@@ -229,7 +229,7 @@ export const shell: Translated = {
     apps: "Forrit",
     account: "Reikningur og vinnusvæði",
     lost: "Sambandið rofnaði",
-    lostHint: "Netþjónn Novogent svarar ekki. Síðan tengist aftur af sjálfu sér.",
+    lostHint: "Netþjónn Helpovi svarar ekki. Síðan tengist aftur af sjálfu sér.",
     offline: "Þú ert án nettengingar",
     offlineHint: "Þetta tæki er án tengingar. Síðan heldur áfram þegar hún kemst á.",
     fold: "Fella valmyndina saman",

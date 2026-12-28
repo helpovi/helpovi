@@ -249,7 +249,7 @@ export const messaging: Catalog["messaging"] = {
     tokenOpen: "BotFather’dan aldığın bir bot var mı?",
     tokenLabel: "Bot anahtarı",
     tokenHint:
-      "BotFather, bot oluşturduğunda bu anahtarı verir. Novogent anahtarı bir daha göstermez.",
+      "BotFather, bot oluşturduğunda bu anahtarı verir. Helpovi anahtarı bir daha göstermez.",
     tokenInvalid: "Bu bir bot anahtarına benzemiyor. BotFather’dan yeniden kopyala.",
     tokenRefused: "Hermes bu anahtarı kabul etmedi. BotFather’dan yeniden kopyala.",
     tokenSave: "Bu botu bağla",
@@ -273,7 +273,7 @@ export const messaging: Catalog["messaging"] = {
     stepSettings: "WhatsApp’ta Ayarlar’ı aç.",
     stepLinked: "Bağlı cihazlar’a, sonra Cihaz bağla’ya dokun.",
     stepScan: "Kamerayı bu koda tut.",
-    ownPhone: "Bu telefonda mısın? Novogent’i bir bilgisayarda aç ve oradan tara.",
+    ownPhone: "Bu telefonda mısın? Helpovi’yi bir bilgisayarda aç ve oradan tara.",
     waiting: "WhatsApp bekleniyor",
     saving: "{{name}} bağlanıyor",
     savingAs: "{{account}} hesabının bağlantısı kontrol ediliyor…",

@@ -1,8 +1,8 @@
-import { BOT_CHAT, holderOf } from "@novogent/auth/conversations";
-import { readSharedOne } from "@novogent/auth/shared-conversations";
-import type { Database } from "@novogent/db";
-import { session } from "@novogent/db/schema/auth";
-import type { BotConnection } from "@novogent/hermes";
+import { BOT_CHAT, holderOf } from "@helpovi/auth/conversations";
+import { readSharedOne } from "@helpovi/auth/shared-conversations";
+import type { Database } from "@helpovi/db";
+import { session } from "@helpovi/db/schema/auth";
+import type { BotConnection } from "@helpovi/hermes";
 import { and, eq, gt } from "drizzle-orm";
 
 import { accessFor } from "../access/access";

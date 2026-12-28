@@ -1,20 +1,15 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { BOTS_FOLDER, type FolderEntry } from "@novogent/api/schemas/files";
-import { errorCode } from "@novogent/core";
-import {
-  type BotPlaces,
-  RECENT_SHOWN,
-  useFilesOverview,
-  useFileTime,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Card, ListGroup } from "@novogent/ui-native/components/list";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { BOTS_FOLDER, type FolderEntry } from "@helpovi/api/schemas/files";
+import { errorCode } from "@helpovi/core";
+import { type BotPlaces, RECENT_SHOWN, useFilesOverview, useFileTime } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Card, ListGroup } from "@helpovi/ui-native/components/list";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Folder, FolderPlus } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { ScrollView, View } from "react-native";

@@ -139,7 +139,7 @@ test("a Bot shared by link is reviewed part by part and made again, its routine 
     await page.locator("main [data-from-link]").click(ACT);
     await expect(page).toHaveURL(/\/bots\/from-link$/);
     await readLink(page, link);
-    const review = page.locator('main [data-template-review="novogent"]');
+    const review = page.locator('main [data-template-review="helpovi"]');
     await expect(review).toBeVisible({ timeout: 60_000 });
     await expect(review.locator("[data-template-instructions]")).not.toBeEmpty();
     await expect(review.locator("[data-template-routine]")).toHaveCount(1);

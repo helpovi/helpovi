@@ -1,8 +1,8 @@
-import { connectionName, isSecureReturn } from "@novogent/core";
-import { useBotConnections, useHostedApps } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { buttonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { connectionName, isSecureReturn } from "@helpovi/core";
+import { useBotConnections, useHostedApps } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
 

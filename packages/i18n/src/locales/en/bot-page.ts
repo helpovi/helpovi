@@ -35,7 +35,7 @@ export const botPage = {
     agreed: "Of these, a plain yes to its advice",
     returned: "Work sent back",
     unconfirmed: "Said to be done, not confirmed",
-    wentOn: "Stopped early, continued by Novogent",
+    wentOn: "Stopped early, continued by Helpovi",
   },
   kinds: {
     web: "Web",

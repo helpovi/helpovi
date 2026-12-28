@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "כדי לפתוח חשבון חדש צריך הזמנה. בקשו קישור ממי שהתקין את Novogent.",
+  signUpClosed: "כדי לפתוח חשבון חדש צריך הזמנה. בקשו קישור ממי שהתקין את Helpovi.",
   invitationInvalid: "קישור ההזמנה הזה לא עובד. ודאו שהעתקתם את כולו, או בקשו קישור חדש.",
   invitationExpired: "תוקף ההזמנה הזאת פג. בקשו קישור חדש.",
   invitationUsed: "כבר השתמשו בהזמנה הזאת. בקשו קישור חדש.",
@@ -17,7 +17,7 @@ export const errors: Translated = {
   passwordAlreadySet: "לחשבון הזה כבר יש סיסמה. כדי לשנות אותה, טענו את הדף מחדש.",
   passkeyCancelled: "החלון של מפתח הגישה נסגר. נסו שוב כשיהיה לכם נוח.",
   passkeyWrongAddress:
-    "מפתחות גישה עובדים רק בכתובת הראשית של סביבת העבודה. פתחו שם את Novogent או השתמשו בסיסמה.",
+    "מפתחות גישה עובדים רק בכתובת הראשית של סביבת העבודה. פתחו שם את Helpovi או השתמשו בסיסמה.",
   passkeyExists: "במכשיר הזה כבר יש מפתח גישה לחשבון.",
   passkeyNotRecognized: "מפתח הגישה הזה כבר לא רשום כאן. היכנסו עם הסיסמה והוסיפו מפתח חדש.",
   passkeyUnsupported: "המכשיר הזה לא יכול לשמור מפתח גישה. השתמשו בסיסמה.",
@@ -32,7 +32,7 @@ export const errors: Translated = {
   forbidden: "לחשבון שלכם אין הרשאה לזה. פנו לאחד הבעלים.",
   unknown: "משהו השתבש. נסו שוב.",
   page: "הדף הזה לא נפתח.",
-  pageUpdated: "Novogent התעדכן. טוען את הגרסה החדשה…",
+  pageUpdated: "Helpovi התעדכן. טוען את הגרסה החדשה…",
   pageRetry: "טעינה מחדש",
   noPage: "אין שום דבר בכתובת הזאת.",
   noPageBody: "ייתכן שהקישור ישן, או שחסר בו חלק.",

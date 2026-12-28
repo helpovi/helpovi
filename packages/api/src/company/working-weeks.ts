@@ -1,9 +1,9 @@
-import type { Database } from "@novogent/db";
-import { wentOn } from "@novogent/db/schema/carry-on";
-import { cardVerdict } from "@novogent/db/schema/checks";
-import { workClaim } from "@novogent/db/schema/claims";
-import { auditEntry, decision } from "@novogent/db/schema/company";
-import { askedQuestion } from "@novogent/db/schema/questions";
+import type { Database } from "@helpovi/db";
+import { wentOn } from "@helpovi/db/schema/carry-on";
+import { cardVerdict } from "@helpovi/db/schema/checks";
+import { workClaim } from "@helpovi/db/schema/claims";
+import { auditEntry, decision } from "@helpovi/db/schema/company";
+import { askedQuestion } from "@helpovi/db/schema/questions";
 import { and, eq, gte, inArray, isNotNull, isNull, min, sql } from "drizzle-orm";
 
 import { weekFrom, weekStart } from "../schemas/time-zone";
@@ -137,7 +137,7 @@ export async function workingWeeks(
   for (const { at } of verdicts) count("returned", at.getTime());
   for (const { at } of claims) count("unconfirmed", at.getTime());
   for (const { at } of turns) count("wentOn", at.getTime());
-  // A Bot without Novogent's plugin has answers but no record of its questions.
+  // A Bot without Helpovi's plugin has answers but no record of its questions.
   for (const week of weeks) week.agreed = Math.min(week.agreed, week.questions);
   return weeks;
 }

@@ -15,12 +15,12 @@ test("what one person left on a device is gone for the next and there for them a
     removeItem: (key: string) => void held.delete(key),
   };
   keepStorageFor(storage, "ada");
-  held.set("novogent:draft:b~1", "My raise");
-  held.set("novogent:spoken:b~1", "[]");
-  held.set("novogent:palette-recent", "[]");
-  held.set("novogent:appearance", "dark");
+  held.set("helpovi:draft:b~1", "My raise");
+  held.set("helpovi:spoken:b~1", "[]");
+  held.set("helpovi:palette-recent", "[]");
+  held.set("helpovi:appearance", "dark");
   keepStorageFor(storage, "ada");
-  assert.equal(held.get("novogent:draft:b~1"), "My raise");
+  assert.equal(held.get("helpovi:draft:b~1"), "My raise");
   keepStorageFor(storage, "mert");
-  assert.deepEqual([...held.keys()], ["novogent:person", "novogent:appearance"]);
+  assert.deepEqual([...held.keys()], ["helpovi:person", "helpovi:appearance"]);
 });

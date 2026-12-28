@@ -83,7 +83,7 @@ export const abilities: Translated = {
     installFailed: "Vještina nije instalirana. Pokušajte ponovo.",
     blocked: "Hermes je u njoj pronašao nešto opasno, pa se ne može instalirati.",
     ownerOnly:
-      "Vještine može instalirati samo osoba koja je postavila Novogent jer se tako dodaju fajlovi koje su napisali drugi.",
+      "Vještine može instalirati samo osoba koja je postavila Helpovi jer se tako dodaju fajlovi koje su napisali drugi.",
     trust: {
       builtin: "Dolazi s Hermesom",
       trusted: "Iz pouzdanog izvora",
@@ -107,7 +107,7 @@ export const abilities: Translated = {
     empty: "Još nema dodataka. Uz dodatke iz Hermesovog kataloga {{name}} dobija nove alate.",
     open: "Pronađi dodatke",
     ownerOnly:
-      "Dodatke može uključiti i isključiti samo osoba koja je postavila Novogent jer oni na serveru izvršavaju vlastiti kod.",
+      "Dodatke može uključiti i isključiti samo osoba koja je postavila Helpovi jer oni na serveru izvršavaju vlastiti kod.",
     changeFailed: "Dodatak {{plugin}} nije promijenjen. Pokušajte ponovo.",
     removed: "Nakon instaliranja uklonjen iz Hermesovog kataloga",
     fromGit: "Instaliran s vlastite adrese, a ne iz kataloga",
@@ -179,7 +179,7 @@ export const abilities: Translated = {
         "Dodatak nije instaliran. Možda ga je Hermes odbio nakon provjere ili preuzimanje nije uspjelo.",
       tooNew: "Traži noviji Hermes od onog na ovom serveru.",
       ownerOnly:
-        "Dodatke može instalirati samo osoba koja je postavila Novogent jer oni izvršavaju kod koji su napisali drugi.",
+        "Dodatke može instalirati samo osoba koja je postavila Helpovi jer oni izvršavaju kod koji su napisali drugi.",
       tier: {
         official: "Napravio Hermes",
         verified: "Provjerio Hermes",
@@ -241,7 +241,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Tekst je isti za svakog Bota koji ga koristi, pa ga može promijeniti samo vlasnik ovog radnog prostora. Svojim Botovima ga i dalje možete uključiti ili isključiti.",
     ownerOnly:
-      "Ovo može uključiti drugim Botovima samo osoba koja je postavila Novogent jer su to napisali drugi.",
+      "Ovo može uključiti drugim Botovima samo osoba koja je postavila Helpovi jer su to napisali drugi.",
   },
   skill: {
     content: "Sadržaj",
@@ -279,7 +279,7 @@ export const abilities: Translated = {
     setUp: "Postavi",
     setUpInModels: "Postavi na stranici „Modeli”",
     ownerOnly:
-      "Ovo može uključiti samo osoba koja je postavila Novogent jer se pritom na serveru instalira program.",
+      "Ovo može uključiti samo osoba koja je postavila Helpovi jer se pritom na serveru instalira program.",
     settingUp: "{{name}} priprema alat „{{tool}}”. To može potrajati nekoliko minuta.",
     changeFailed: "Alat „{{tool}}” nije promijenjen. Pokušajte ponovo.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -298,8 +298,8 @@ export const abilities: Translated = {
     loadFailed: "Usluge se trenutno ne mogu učitati.",
     none: "Za ovaj alat nema usluge koju biste birali.",
     onlyElsewhere:
-      "Sve usluge za ovo traže prijavu koju Novogent ovdje ne može obaviti: {{services}}.",
-    elsewhere: "Dostupne su i usluge s prijavom koju Novogent ovdje ne može obaviti: {{services}}.",
+      "Sve usluge za ovo traže prijavu koju Helpovi ovdje ne može obaviti: {{services}}.",
+    elsewhere: "Dostupne su i usluge s prijavom koju Helpovi ovdje ne može obaviti: {{services}}.",
     state: {
       ready: "Spremno za korištenje.",
       values: "Nedostaju ključevi.",
@@ -313,7 +313,7 @@ export const abilities: Translated = {
     save: "Sačuvaj",
     saving: "Čuvanje…",
     ownerOnly:
-      "Uslugu može povezati samo osoba koja je postavila Novogent jer se korištenje ključeva te usluge može naplaćivati.",
+      "Uslugu može povezati samo osoba koja je postavila Helpovi jer se korištenje ključeva te usluge može naplaćivati.",
     refused: "Hermes nije prihvatio jednu od vrijednosti. Provjerite je pa pokušajte ponovo.",
     failed: "Alat nije postavljen. Pokušajte ponovo.",
     stillNeeds: "Usluzi {{service}} još nedostaju ključevi.",

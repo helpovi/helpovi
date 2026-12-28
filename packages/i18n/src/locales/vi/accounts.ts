@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "Bot mặc định",
   },
   loadError: "Hiện không tải được mô hình. Kiểm tra xem Hermes có đang chạy không rồi thử lại.",
-  readOnly: "Chỉ người thiết lập Novogent mới đổi được mô hình và dịch vụ.",
+  readOnly: "Chỉ người thiết lập Helpovi mới đổi được mô hình và dịch vụ.",
   defaultTitle: "Mô hình mặc định",
   defaultNone: "Chưa có",
   defaultFooter:
@@ -146,7 +146,7 @@ export const accounts: Translated = {
     credentialsTitle: "Khóa và tài khoản",
     credentialsFooter:
       "Hermes dùng những mục này cho {{name}}. Khi một mục chạm hạn mức, Hermes tự chuyển sang mục tiếp theo.",
-    credentialsNone: "Được thiết lập ngoài Novogent nên quản lý ở đó.",
+    credentialsNone: "Được thiết lập ngoài Helpovi nên quản lý ở đó.",
     account: "Tài khoản đã đăng nhập",
     credentialState: {
       ok: "Sẵn sàng",
@@ -207,7 +207,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Bot trên máy tính này sẽ không dùng được mô hình của dịch vụ này cho đến khi bạn kết nối lại.",
   disconnectBodyCurrent:
-    "{{bot}} đang dùng dịch vụ này. Novogent sẽ chuyển {{bot}} sang một dịch vụ khác bạn đã kết nối.",
+    "{{bot}} đang dùng dịch vụ này. Helpovi sẽ chuyển {{bot}} sang một dịch vụ khác bạn đã kết nối.",
   disconnectFailed: "Không ngắt kết nối được {{name}}. Hãy thử lại.",
   disconnected: "Đã ngắt kết nối {{name}}",
   pictures: "Cho Bot tạo ảnh",
@@ -276,7 +276,7 @@ export const accounts: Translated = {
     hide: "Ẩn khóa",
     getAt: "Lấy khóa tại {{host}}",
     privacy:
-      "Khóa được gửi tới Hermes trên máy tính bạn đang thiết lập. Novogent sẽ không hiện lại khóa này.",
+      "Khóa được gửi tới Hermes trên máy tính bạn đang thiết lập. Helpovi sẽ không hiện lại khóa này.",
     connect: "Kết nối",
     checking: "Đang kiểm tra khóa…",
     rejected: "Khóa này không dùng được. Hãy kiểm tra rồi thử lại.",

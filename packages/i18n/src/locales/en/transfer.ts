@@ -1,17 +1,17 @@
 export const transfer = {
   title: "Move the workspace",
-  intro: "Take the settings and the Bots to another Novogent, or bring them in from one.",
+  intro: "Take the settings and the Bots to another Helpovi, or bring them in from one.",
   settings: {
     title: "Workspace settings",
     explain:
-      "The operating policy, goals and projects, each Bot’s reporting line and what it keeps, and the budgets, in one file. Another Novogent brings it in as its owner’s changes, each in the change log with its undo. People, titles and history stay here.",
+      "The operating policy, goals and projects, each Bot’s reporting line and what it keeps, and the budgets, in one file. Another Helpovi brings it in as its owner’s changes, each in the change log with its undo. People, titles and history stay here.",
     export: "Export settings",
     exporting: "Exporting…",
     exportFailed: "Couldn’t export the settings. Try again.",
     import: "Import settings",
     importing: "Importing…",
     ownerOnly: "Only an owner takes the settings and Bots out of this workspace or brings them in.",
-    notSettings: "That isn’t a Novogent settings file.",
+    notSettings: "That isn’t a Helpovi settings file.",
     tooLong: "The operating policy in that file is too long for the Bots’ instructions.",
     unreachable:
       "The Bots can’t be read right now, so nothing was imported. Try again in a moment.",

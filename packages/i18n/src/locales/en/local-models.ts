@@ -4,7 +4,7 @@ export const localModels = {
     "Run a model on the computer you’re setting up. It’s private and free to use, though slower than most online services.",
   loadError: "Can’t reach Hermes right now. Check that it’s running, then try again.",
   unsupported: "This version of Hermes can’t run models on this computer.",
-  readOnly: "Only the person who set up Novogent can change these models.",
+  readOnly: "Only the person who set up Helpovi can change these models.",
   empty: "Hermes has no models to offer for this computer.",
   machine: "This computer",
   graphics: "Graphics",

@@ -1,5 +1,5 @@
-import type { CardView } from "@novogent/api/schemas/board";
-import { useTranslation } from "@novogent/i18n";
+import type { CardView } from "@helpovi/api/schemas/board";
+import { useTranslation } from "@helpovi/i18n";
 import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 

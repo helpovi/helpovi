@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} ne vous appellera plus en disant que vous l’avez demandé. Vous pouvez revenir sur ce choix dans Paramètres.",
     over: "Cet appel est déjà terminé.",
-    failed: "Votre choix n’est pas parvenu à Novogent. Réessayez.",
+    failed: "Votre choix n’est pas parvenu à Helpovi. Réessayez.",
   },
   why: {
     question: "J’ai besoin de votre réponse pour continuer.",

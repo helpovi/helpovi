@@ -1,9 +1,9 @@
-import type { LocalModel } from "@novogent/api/schemas/local-models";
-import { useModelUsers } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+import type { LocalModel } from "@helpovi/api/schemas/local-models";
+import { useModelUsers } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { useShell } from "@/components/shell/shell-context";

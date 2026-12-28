@@ -1,8 +1,8 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { type FileMark, type MarkedFile, markedFileKey } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { type FileMark, type MarkedFile, markedFileKey } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
 import { type ReactNode, useCallback } from "react";
 import { ScrollView, View } from "react-native";
 

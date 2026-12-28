@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Upuść tutaj",
   cardMenu: "Opcje: {{title}}",
   loadError: "Nie udało się wczytać tablicy.",
-  unreachable: "Tablica jest teraz niedostępna. Novogent próbuje dalej.",
+  unreachable: "Tablica jest teraz niedostępna. Helpovi próbuje dalej.",
   offline: "Niektóre tablice są niedostępne. Lista zadań może być niepełna.",
   tasksUnavailable: "Zadania niedostępne",
   unknownBot: "Nieznany Bot",
@@ -347,7 +347,7 @@ export const board: Translated = {
       "Odesłano. Cofnięcie przywraca zadania na poprzednie miejsca, ale nie wznawia zatrzymanej pracy.",
     undone: "Zadania wróciły na poprzednie miejsca",
     undoUnread:
-      "To zadanie jest znów ukończone. Novogent nie widzi, które późniejsze zadania zaczęły od nowa, więc sprawdź tablicę.",
+      "To zadanie jest znów ukończone. Helpovi nie widzi, które późniejsze zadania zaczęły od nowa, więc sprawdź tablicę.",
     undoPart_one: "Nie udało się przywrócić jednego zadania. Sprawdź je na tablicy.",
     undoPart_few: "Nie udało się przywrócić {{count}} zadań. Sprawdź je na tablicy.",
     undoPart_many: "Nie udało się przywrócić {{count}} zadań. Sprawdź je na tablicy.",

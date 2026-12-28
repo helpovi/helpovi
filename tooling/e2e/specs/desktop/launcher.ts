@@ -17,7 +17,7 @@ const electronBinary: unknown = createRequire(resolve(appDir, "package.json"))("
 export function serveCompanyManifest(request: IncomingMessage, response: ServerResponse) {
   if (request.url !== "/manifest.webmanifest") return false;
   response.writeHead(200, { "content-type": "application/manifest+json" });
-  response.end(JSON.stringify({ name: "Novogent" }));
+  response.end(JSON.stringify({ name: "Helpovi" }));
   return true;
 }
 
@@ -34,7 +34,7 @@ export async function prepareDesktop() {
 export function desktopLauncher(session: DesktopSession, configHome: string) {
   /**
    * Starts the app on `userData` with the system language `language`; links to the browser are
-   * recorded. `home` is the folder it finds this computer's Novogent in, instead of the usual one.
+   * recorded. `home` is the folder it finds this computer's Helpovi in, instead of the usual one.
    */
   return async function launch(
     userData: string,
@@ -59,7 +59,7 @@ export function desktopLauncher(session: DesktopSession, configHome: string) {
         XDG_CONFIG_HOME: configHome,
         LANGUAGE: `${locale}:${language}`,
         LANG: `${locale}.UTF-8`,
-        ...(home ? { NOVOGENT_HOME: home } : {}),
+        ...(home ? { HELPOVI_HOME: home } : {}),
       },
       timeout: 60_000,
     });
@@ -67,11 +67,11 @@ export function desktopLauncher(session: DesktopSession, configHome: string) {
       // Playwright cannot reach the menu bar. The app names what waits on its icon at every change.
       const { setToolTip } = Tray.prototype;
       Tray.prototype.setToolTip = function (this: Electron.Tray, text: string) {
-        Object.assign(globalThis, { novogentTray: this });
+        Object.assign(globalThis, { helpoviTray: this });
         setToolTip.call(this, text);
       };
       const opened: string[] = [];
-      Object.assign(globalThis, { novogentOpened: opened });
+      Object.assign(globalThis, { helpoviOpened: opened });
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
@@ -98,4 +98,4 @@ export async function signInDesktop(
 }
 
 export const opened = (app: ElectronApplication) =>
-  app.evaluate(() => [...((globalThis as { novogentOpened?: string[] }).novogentOpened ?? [])]);
+  app.evaluate(() => [...((globalThis as { helpoviOpened?: string[] }).helpoviOpened ?? [])]);

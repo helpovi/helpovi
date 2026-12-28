@@ -1,4 +1,4 @@
-import type { MenuPage } from "@novogent/api/schemas/menu";
+import type { MenuPage } from "@helpovi/api/schemas/menu";
 import {
   Activity,
   BookOpen,

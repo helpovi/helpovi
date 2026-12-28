@@ -478,7 +478,7 @@ export const chat = {
   picture: "A picture from {{name}}",
   pictureFailed: "Can’t show this picture",
   pictureElsewhere:
-    "{{name}} is on the computer Novogent runs on and can’t be shown here; it shows in the Novogent app on that computer.",
+    "{{name}} is on the computer Helpovi runs on and can’t be shown here; it shows in the Helpovi app on that computer.",
   pictureGone: "{{name}} is no longer on this computer.",
   replyFile: {
     download: "Download",
@@ -938,7 +938,7 @@ export const chat = {
       paused: "The workspace was paused.",
       budget: "The Bot had reached its budget.",
       unreachable: "The Bot couldn’t be reached.",
-      missed: "Novogent was off at that time and for a day after it.",
+      missed: "Helpovi was off at that time and for a day after it.",
       refused: "The chat didn’t take the message.",
       unknown: "The connection broke while it went. Look in the chat before you send it again.",
       old: "The Bot works again, but the message is more than a day old.",

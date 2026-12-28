@@ -1,7 +1,7 @@
-import { useJoinNames, type MemberView } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Skeleton, SkeletonGroup } from "@novogent/ui/components/skeleton";
+import { useJoinNames, type MemberView } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Skeleton, SkeletonGroup } from "@helpovi/ui/components/skeleton";
 import { Link } from "@tanstack/react-router";
 import { Hand } from "lucide-react";
 

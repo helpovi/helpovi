@@ -1,4 +1,4 @@
-import type { HookSigner, RoutineHook } from "@novogent/api/schemas/routines";
+import type { HookSigner, RoutineHook } from "@helpovi/api/schemas/routines";
 import {
   useCallWords,
   useRoutineHook,
@@ -6,11 +6,11 @@ import {
   useHookTrial,
   HOOK_SIGNERS,
   privateAddress,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Input, Textarea } from "@novogent/ui/components/field";
-import { Switch } from "@novogent/ui/components/switch";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Input, Textarea } from "@helpovi/ui/components/field";
+import { Switch } from "@helpovi/ui/components/switch";
 import { Check, Copy, FlaskConical, KeyRound, Webhook } from "lucide-react";
 import { useId, useState } from "react";
 

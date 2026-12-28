@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "Prisijungta kaip {{name}}",
     workspaces: "Jūsų darbo erdvės",
     remove: "Pašalinti iš šio telefono",
-    connected: "Adresu {{host}} yra „Novogent“.",
+    connected: "Adresu {{host}} yra „Helpovi“.",
     offline: "{{host}} neatsakė. Patikrinkite ryšį arba ar serveris įjungtas.",
     serverTooOld: {
       title: "Šią darbo erdvę reikia atnaujinti",
-      body: "{{host}} veikia senesnis „Novogent“, nei dera su šia programėle. Savininkas gali jį atnaujinti žiniatinklyje: Nustatymai, Serveris.",
+      body: "{{host}} veikia senesnis „Helpovi“, nei dera su šia programėle. Savininkas gali jį atnaujinti žiniatinklyje: Nustatymai, Serveris.",
     },
     appTooOld: {
       title: "Šią programėlę reikia atnaujinti",
       reopen:
-        "{{host}} veikia naujesnis „Novogent“, ir jame yra atnaujinimas. Uždarykite programėlę ir atidarykite iš naujo.",
+        "{{host}} veikia naujesnis „Helpovi“, ir jame yra atnaujinimas. Uždarykite programėlę ir atidarykite iš naujo.",
       install:
-        "{{host}} veikia naujesnis „Novogent“, nei dera su šia programėle. Įdiekite naujausią programėlę ir atidarykite ją iš naujo.",
+        "{{host}} veikia naujesnis „Helpovi“, nei dera su šia programėle. Įdiekite naujausią programėlę ir atidarykite ją iš naujo.",
     },
   },
   signIn: {
@@ -32,7 +32,7 @@ export const phone: Translated = {
     scan: "Nuskaityti kodą",
     where:
       "Kompiuteryje, kuriame esate prisijungę, atidarykite Nustatymai, Prisijungimas ir saugumas, ir parodykite kodą.",
-    body: "Tęskite tik tada, jei ką tik nuskaitėte kodą iš savo „Novogent“.",
+    body: "Tęskite tik tada, jei ką tik nuskaitėte kodą iš savo „Helpovi“.",
     noCamera:
       "Programėlei neleidžiama naudoti kameros. Leiskite telefono nustatymuose arba įveskite adresą.",
     unreachable:
@@ -48,9 +48,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Grįžus į programėlę, ji paprašo veido, piršto atspaudo ar ekrano užrakto. Programų perjungiklyje turinys paslėptas, o programėlės ekrano kopijos išjungtos.",
     noPasscode: "Pirma telefono nustatymuose nustatykite ekrano užraktą.",
-    locked: "„Novogent“ užrakintas",
+    locked: "„Helpovi“ užrakintas",
     unlock: "Atrakinti",
-    ask: "Atrakinkite „Novogent“",
+    ask: "Atrakinkite „Helpovi“",
   },
   files: {
     from: "Iš kur?",
@@ -73,12 +73,12 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Jūsų telefonas blokuoja „Novogent“ pranešimus. Leiskite juos telefono nustatymuose ir tada įjunkite čia.",
+      "Jūsų telefonas blokuoja „Helpovi“ pranešimus. Leiskite juos telefono nustatymuose ir tada įjunkite čia.",
     noPush:
       "Šiam telefonui nepavyko užsiregistruoti pranešimams per „Google Play“. Bandykite vėliau.",
-    general: "Turite naujienų. Atidarykite „Novogent“ ir pažiūrėkite.",
+    general: "Turite naujienų. Atidarykite „Helpovi“ ir pažiūrėkite.",
     sending: "Siunčiamas jūsų atsakymas",
-    failed: "Jūsų atsakymas nepriimtas. Atidarykite „Novogent“ ir atsakykite.",
+    failed: "Jūsų atsakymas nepriimtas. Atidarykite „Helpovi“ ir atsakykite.",
     gone: "To, apie ką buvo šis pranešimas, čia nebėra.",
     channel: {
       requests: "Prašymai ir sprendimai",
@@ -91,7 +91,7 @@ export const phone: Translated = {
   progress: {
     channel: "Dirbantys Botai",
     stopping: "Stabdoma",
-    failed: "Sustabdyti nepavyko. Atidarykite „Novogent“",
+    failed: "Sustabdyti nepavyko. Atidarykite „Helpovi“",
   },
   board: {
     choose: "Pasirinkti",
@@ -133,9 +133,9 @@ export const phone: Translated = {
     sendLink: "Siųsti nuorodą",
     openPhoneSettings: "Atidaryti telefono nustatymus",
     notifyAlways:
-      "„Novogent“ praneša, kai Botas baigia, kai jam jūsų reikia arba kai rutina turi naujienų, net kai programėlė uždaryta.",
+      "„Helpovi“ praneša, kai Botas baigia, kai jam jūsų reikia arba kai rutina turi naujienų, net kai programėlė uždaryta.",
     notifyWhileOpen:
-      "„Novogent“ praneša, kai Botas baigia, kai jam jūsų reikia arba kai rutina turi naujienų, kol programėlė atidaryta. Ją uždarius, čia niekas neateina.",
+      "„Helpovi“ praneša, kai Botas baigia, kai jam jūsų reikia arba kai rutina turi naujienų, kol programėlė atidaryta. Ją uždarius, čia niekas neateina.",
     notifyUnsupported:
       "Šiame telefone nėra „Google Play“ paslaugų, kurios pristato pranešimus, todėl čia jie neateina.",
     menuHint:
@@ -177,9 +177,9 @@ export const phone: Translated = {
       "Šis telefonas neteks darbo erdvės adresu {{address}}. Po to čia atidarykite ją adresu {{next}}.",
     leavingPhoneThere:
       "Šis telefonas neteks darbo erdvės. Po to ji atsidarys tik pačiame serverio kompiuteryje, adresu http://localhost:{{port}}.",
-    elsewhere: "„Novogent“ keliasi į naują adresą. Netrukus atidarykite ten.",
+    elsewhere: "„Helpovi“ keliasi į naują adresą. Netrukus atidarykite ten.",
     onlyThere:
-      "„Novogent“ dabar atsidaro tik pačiame serverio kompiuteryje. Ten naudokite šį adresą.",
+      "„Helpovi“ dabar atsidaro tik pačiame serverio kompiuteryje. Ten naudokite šį adresą.",
     notThereYet: "Nauju adresu iš šio telefono dar niekas neatsako. Netrukus bandykite dar kartą.",
   },
   notFound: {

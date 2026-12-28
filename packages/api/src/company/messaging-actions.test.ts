@@ -3,7 +3,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { test, type TestContext } from "node:test";
 import { setTimeout } from "node:timers/promises";
 
-import { HermesApiError, type HermesHub } from "@novogent/hermes";
+import { HermesApiError, type HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 import { z } from "zod";
 
@@ -388,13 +388,13 @@ test("a new address is refused until the change gives the saved credential again
   assert.deepEqual(mail.saves[0]?.clear_env, []);
 });
 
-/** An email account whose mail server's name Novogent's plugin finds, or does not. */
+/** An email account whose mail server's name Helpovi's plugin finds, or does not. */
 async function withMail(t: TestContext, name: string | null) {
   const mail = await withPlatform(t, { id: "email", enabled: true });
   const request = mail.hub.api.request.bind(mail.hub.api);
   const searches: unknown[] = [];
   mail.hub.api.request = async (method, path, input) => {
-    if (path === "/api/plugins/novogent/email/receiver") {
+    if (path === "/api/plugins/helpovi/email/receiver") {
       searches.push((input.body as { search: unknown }).search);
       return input.schema.parse({ state: name ? "found" : "missing", name });
     }

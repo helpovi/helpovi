@@ -1,5 +1,5 @@
-import type { BudgetState, CompanyPause } from "@novogent/api/schemas/budget";
-import { useTranslation } from "@novogent/i18n";
+import type { BudgetState, CompanyPause } from "@helpovi/api/schemas/budget";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useApi } from "./api.ts";

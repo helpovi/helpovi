@@ -45,7 +45,7 @@ export const call: Translated = {
     notAsked: "Ma ei palunud helistada",
     notAskedDone: "{{name}} ei helista enam sinu palve peale. Seadetes saad selle uuesti lubada.",
     over: "See kõne on juba lõppenud.",
-    failed: "See ei jõudnud Novogentini. Proovi uuesti.",
+    failed: "See ei jõudnud Helpovini. Proovi uuesti.",
   },
   why: {
     question: "Mul on jätkamiseks vaja sinu vastust.",

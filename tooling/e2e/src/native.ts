@@ -5,7 +5,7 @@ import { basename, join, resolve } from "node:path";
 import { promisify } from "node:util";
 
 // The workspace has to be named before paths.ts is loaded, so the harness's modules come after it.
-const workspace = (process.env.NOVOGENT_SMOKE_HERMES ??= "smoke-9");
+const workspace = (process.env.HELPOVI_SMOKE_HERMES ??= "smoke-9");
 const { repository, runPaths } = await import("./paths.ts");
 const { startStack } = await import("./stack/stack.ts");
 const { prepareWorkspace } = await import("./workspaces.ts");
@@ -25,7 +25,7 @@ const { codeOffers, testCertificate } = await import("./native-code.ts");
 type PersonAct = import("./native-people.ts").PersonAct;
 
 const run = promisify(execFile);
-const APP_ID = "com.novogent.bot";
+const APP_ID = "com.helpovi.bot";
 const IMAGE = "system-images;android-36;google_apis_playstore;arm64-v8a";
 const MAESTRO = "2.14.0";
 const LOG_BYTES = 256 * 1024 * 1024;
@@ -98,7 +98,7 @@ async function simulator(name: string, type: string): Promise<Device> {
     reach: async () => undefined,
     async log() {
       const recent = ["log", "show", "--last", "5m", "--style", "compact"];
-      const ours = ["--predicate", 'process == "Novogent"'];
+      const ours = ["--predicate", 'process == "Helpovi"'];
       return (await simctl(["spawn", id, ...recent, ...ours])).stdout;
     },
     person: {
@@ -129,7 +129,7 @@ async function simulator(name: string, type: string): Promise<Device> {
 
 /** The run's own Android phone, made when there is none. */
 async function emulator(): Promise<Device> {
-  const avd = "novogent-smoke";
+  const avd = "helpovi-smoke";
   const port = "5584";
   const id = `emulator-${port}`;
   const program = join(androidHome, "emulator/emulator");
@@ -206,7 +206,7 @@ const show = (command: string, args: string[], cwd: string, env = process.env): 
   });
 
 const built: Record<System, string> = {
-  ios: join(appDir, "ios/build/Build/Products/Release-iphonesimulator/Novogent.app"),
+  ios: join(appDir, "ios/build/Build/Products/Release-iphonesimulator/Helpovi.app"),
   android: join(appDir, "android/app/build/outputs/apk/release/app-release.apk"),
 };
 
@@ -257,9 +257,9 @@ const specs = readdirSync(specsDir)
   .filter((file) => names.length === 0 || names.some((name) => file.includes(name)));
 // It sends through a relay to Apple, and its app has to be built with that relay's address.
 const throughApple = specs.indexOf("closed.yaml");
-if (throughApple >= 0 && !process.env.NOVOGENT_RELAY) {
+if (throughApple >= 0 && !process.env.HELPOVI_RELAY) {
   specs.splice(throughApple, 1);
-  console.log("smoke native: closed is left out without NOVOGENT_RELAY");
+  console.log("smoke native: closed is left out without HELPOVI_RELAY");
 }
 if (specs.length === 0) throw new Error(`No native spec matches ${names.join(", ")}`);
 const everyDevice = !DEVICES.some((flag) => flags.has(flag));
@@ -286,9 +286,9 @@ for (const signal of ["SIGINT", "SIGTERM"] as const)
 try {
   const program = await maestro();
   // The build under test takes code signed with a throwaway key.
-  process.env.NOVOGENT_PHONE_CERTIFICATE = await testCertificate();
+  process.env.HELPOVI_PHONE_CERTIFICATE = await testCertificate();
   // And it has the page of every control, which a released app does not.
-  process.env.EXPO_PUBLIC_NOVOGENT_CONTROLS = "1";
+  process.env.EXPO_PUBLIC_HELPOVI_CONTROLS = "1";
   if (!flags.has("--no-build")) {
     if (wants("--ios") || wants("--ipad")) await build("ios");
     if (wants("--android")) await build("android");
@@ -296,7 +296,7 @@ try {
   await prepareWorkspace(workspace);
   if (specs.includes("updates.yaml")) {
     offers = await codeOffers(paths.dir);
-    process.env.NOVOGENT_PHONE_DIR = offers.folder;
+    process.env.HELPOVI_PHONE_DIR = offers.folder;
   }
   gate = await closedGate();
   stack = await startStack({
@@ -339,8 +339,8 @@ try {
     SECOND: server.replace("localhost", "127.0.0.1"),
   };
   const devices = [
-    ...(wants("--ios") ? [() => simulator("Novogent iPhone", "iPhone-18-Pro")] : []),
-    ...(wants("--ipad") ? [() => simulator("Novogent iPad", "iPad-A16")] : []),
+    ...(wants("--ios") ? [() => simulator("Helpovi iPhone", "iPhone-18-Pro")] : []),
+    ...(wants("--ipad") ? [() => simulator("Helpovi iPad", "iPad-A16")] : []),
     ...(wants("--android") ? [emulator] : []),
   ];
   let failed = 0;

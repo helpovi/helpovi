@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import type { templates } from "@novogent/hermes";
+import type { templates } from "@helpovi/hermes";
 
 import {
   PRIVATE_KINDS,

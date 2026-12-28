@@ -1,5 +1,5 @@
-import type { Routine, RoutineList } from "@novogent/api/schemas/routines";
-import { type GalleryKey, waitNeedsPerson } from "@novogent/core";
+import type { Routine, RoutineList } from "@helpovi/api/schemas/routines";
+import { type GalleryKey, waitNeedsPerson } from "@helpovi/core";
 import {
   failingLine,
   useBotOf,
@@ -7,13 +7,13 @@ import {
   useRoutineToggle,
   useRoutineWait,
   useSkipWaiting,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Select } from "@novogent/ui-native/components/select";
-import { Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   AlarmClock,
   Bell,

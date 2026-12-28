@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { createTestDatabase } from "@novogent/db/testing";
+import { user } from "@helpovi/db/schema/auth";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import { listAudit, NotUndoable } from "./audit";
 import { readPlanPrices, setPlanPrice, undoPlanPrice } from "./plan-prices";

@@ -1,7 +1,7 @@
-import type { TurnFailure } from "@novogent/api/schemas/turn-failure";
-import { useReplyFailure } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
+import type { TurnFailure } from "@helpovi/api/schemas/turn-failure";
+import { useReplyFailure } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { AlertCircle } from "lucide-react";
 import { useState } from "react";
@@ -13,7 +13,7 @@ import { SignInHere } from "./sign-in-here";
 
 /**
  * A reply that failed: what happened in plain words, the action that fits the cause Hermes named,
- * for whoever may do it, and Try again. A cause Novogent does not know shows Hermes's own line.
+ * for whoever may do it, and Try again. A cause Helpovi does not know shows Hermes's own line.
  */
 export function FailureCard({
   botId,

@@ -4,7 +4,7 @@ import type { HermesApi } from "./api";
 import { PLUGIN } from "./plugin-links";
 
 // Which of a Bot's sentences say that it did something, and which of its calls did it, answered by
-// Novogent's Hermes plugin on Hermes's own slot for small judgments. Hermes offers no route for a
+// Helpovi's Hermes plugin on Hermes's own slot for small judgments. Hermes offers no route for a
 // question to a model outside a chat.
 
 /** Hermes stops a call of this slot at 60 s by default. */

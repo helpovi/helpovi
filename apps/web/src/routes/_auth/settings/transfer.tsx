@@ -1,16 +1,16 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { SettingsChoices, SettingsMapping } from "@novogent/api/schemas/transfer";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { SettingsChoices, SettingsMapping } from "@helpovi/api/schemas/transfer";
 import {
   useAccessStatus,
   useBotExport,
   useBotList,
   useBotMapping,
   useSettingsFile,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui/components/button";
-import { Select } from "@novogent/ui/components/select";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui/components/button";
+import { Select } from "@helpovi/ui/components/select";
 import { createFileRoute } from "@tanstack/react-router";
 import { Download, FileUp, Upload } from "lucide-react";
 import { useRef, useState } from "react";
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/_auth/settings/transfer")({
 });
 
 /**
- * Moving the workspace: its settings as a file another Novogent brings in, and each Bot's own file.
+ * Moving the workspace: its settings as a file another Helpovi brings in, and each Bot's own file.
  * Only an owner takes them out or brings them in.
  */
 function TransferScreen() {

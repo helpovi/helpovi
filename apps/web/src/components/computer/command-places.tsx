@@ -1,5 +1,5 @@
-import { useCommandPlaces } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useCommandPlaces } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 
 import { ChoiceList } from "@/components/choice-list";
 import { OwnComputerNotice } from "@/components/company/work-place";

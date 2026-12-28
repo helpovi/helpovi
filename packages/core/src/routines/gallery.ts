@@ -1,8 +1,8 @@
-import type { RoutineWait } from "@novogent/api/schemas/repairs";
-import type { Preset, PresetField, RoutineList } from "@novogent/api/schemas/routines";
+import type { RoutineWait } from "@helpovi/api/schemas/repairs";
+import type { Preset, PresetField, RoutineList } from "@helpovi/api/schemas/routines";
 
 // The ready-made routines the new-routine sheet shows, picked from Hermes's blueprint catalog,
-// with the words Novogent has for them; how a routine's runs fold into a readable history; and
+// with the words Helpovi has for them; how a routine's runs fold into a readable history; and
 // the short note the Bot page shows for a Bot's routines.
 
 /** Hermes blueprints the gallery shows, in this order; the rest of Hermes's catalog is left out. */
@@ -58,7 +58,7 @@ export type FieldWords = Record<
 >;
 
 /**
- * The sentence keys for each gallery preset's fields. A field Hermes adds later and Novogent has
+ * The sentence keys for each gallery preset's fields. A field Hermes adds later and Helpovi has
  * no words for keeps Hermes's own label.
  */
 export const FIELD_WORDS: Record<GalleryKey, FieldWords> = {

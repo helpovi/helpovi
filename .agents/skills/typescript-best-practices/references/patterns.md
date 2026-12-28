@@ -1,4 +1,4 @@
-<!-- Third-party text under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Writing and TypeScript skills". -->
+<!-- Third-party text under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Writing and TypeScript skills". -->
 
 # TypeScript patterns
 

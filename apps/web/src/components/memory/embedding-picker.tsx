@@ -1,12 +1,12 @@
-import type { ModelChoice } from "@novogent/api/schemas/accounts";
-import type { EmbeddingModel, EmbeddingModels } from "@novogent/api/schemas/memory";
-import { searchEmbeddings, useEmbeddingFacts, useEmbeddingPick } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
-import { Spinner } from "@novogent/ui/components/spinner";
-import { cn } from "@novogent/ui/lib/utils";
+import type { ModelChoice } from "@helpovi/api/schemas/accounts";
+import type { EmbeddingModel, EmbeddingModels } from "@helpovi/api/schemas/memory";
+import { searchEmbeddings, useEmbeddingFacts, useEmbeddingPick } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { useId, useMemo, useState } from "react";
@@ -18,7 +18,7 @@ import { ListSkeleton } from "@/components/states";
 const SEARCH_FROM = 8;
 /**
  * Memory's search model: a connected service, then one of the embedding models it offers with its
- * price, the one Novogent suggests first, or a model typed by name. Picking one tries it at the
+ * price, the one Helpovi suggests first, or a model typed by name. Picking one tries it at the
  * vector size memory uses before it is kept.
  */
 export function EmbeddingPicker({
@@ -247,7 +247,7 @@ function Choice({
   );
 }
 
-/** A model named by hand, for a service whose list Novogent cannot read or a model it leaves out. */
+/** A model named by hand, for a service whose list Helpovi cannot read or a model it leaves out. */
 function TypedModel({
   initial,
   busy,

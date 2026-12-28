@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { deliverables, type BotConnection, type HermesHub } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { deliverables, type BotConnection, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import type { DrawnPage, PageFindings, PageProof } from "../schemas/pages";
@@ -59,7 +59,7 @@ function drawingLine(drawn: string[], undrawn: string[]): string | undefined {
       : []),
     ...(undrawn.length > 0
       ? [
-          `Not drawn: only an open Novogent app of the person whose message started this turn draws a page, and none did in time: ${undrawn.join(", ")}. How it looks is unchecked; send the reply, and you hear of a fault once a person sees it.`,
+          `Not drawn: only an open Helpovi app of the person whose message started this turn draws a page, and none did in time: ${undrawn.join(", ")}. How it looks is unchecked; send the reply, and you hear of a fault once a person sees it.`,
         ]
       : []),
   ];

@@ -120,7 +120,7 @@ history:
 
 ## Objective
 
-The company owner and the people on the team can do in Novogent's own interface everything the Hermes Agent desktop app (v1.0.6) offers that serves running a company with Bots: update Hermes without a terminal, reach Bots on every messaging platform Hermes supports, undo a Bot's file changes, branch a conversation, search and export chats, see the server's health, choose where a Bot runs commands, keep the computer awake while Bots work, and manage queued and background requests. Each capability comes from Hermes and is shown in Novogent's own screens, so an installation never needs the Hermes desktop app or a terminal for them.
+The company owner and the people on the team can do in Helpovi's own interface everything the Hermes Agent desktop app (v1.0.6) offers that serves running a company with Bots: update Hermes without a terminal, reach Bots on every messaging platform Hermes supports, undo a Bot's file changes, branch a conversation, search and export chats, see the server's health, choose where a Bot runs commands, keep the computer awake while Bots work, and manage queued and background requests. Each capability comes from Hermes and is shown in Helpovi's own screens, so an installation never needs the Hermes desktop app or a terminal for them.
 
 ## Scope
 
@@ -141,7 +141,7 @@ Excluded, by product rule or because they serve one developer rather than a comp
 
 ## Delivery strategy
 
-The tasks are independent and run one at a time in the order of their priority and listing, each finished, checked and committed before the next starts. Every task begins with the Hermes-first check (AGENTS.md "Hermes first, for capabilities"): the capability is a Hermes gateway method or dashboard API, confirmed served at the installed version on the shared gateway against the development Hermes before any Novogent code; a method the shared gateway refuses is reported and the task goes through Hermes's own alternative or is declared unsupported in the interface. Each task carries its procedure (zod-validated, the right builder), its web screens from the shared components and tokens, Turkish and English strings, one smoke spec for its new flow and the owning packages' checks, then its own commit naming the rung. Desktop gets every capability through the web app it shows; desktop-only pieces are named in their task.
+The tasks are independent and run one at a time in the order of their priority and listing, each finished, checked and committed before the next starts. Every task begins with the Hermes-first check (AGENTS.md "Hermes first, for capabilities"): the capability is a Hermes gateway method or dashboard API, confirmed served at the installed version on the shared gateway against the development Hermes before any Helpovi code; a method the shared gateway refuses is reported and the task goes through Hermes's own alternative or is declared unsupported in the interface. Each task carries its procedure (zod-validated, the right builder), its web screens from the shared components and tokens, Turkish and English strings, one smoke spec for its new flow and the owning packages' checks, then its own commit naming the rung. Desktop gets every capability through the web app it shows; desktop-only pieces are named in their task.
 
 No task runs an update, turn, restart or profile change on a production Hermes home; a Hermes update is never run from this repository, because the development Hermes shares the installed Hermes code with the production home, so update flows are proven with fixtures and mocked routes. Nothing is pushed without explicit authorization and a green `pnpm run ci`.
 
@@ -163,4 +163,4 @@ Integration proof is `pnpm run ci` on the final commit plus each member task's o
 
 ## Notes
 
-Source of the comparison: the Hermes v1.0.6 desktop source and documentation (tag `v1.0.6`, commit `bfc3c81`), compared on 2026-12-17 with Novogent's routers, screens and strings. The installed Hermes is v1.0.5; every Hermes method these tasks use was found in its source, and served status on the shared gateway is checked per task.
+Source of the comparison: the Hermes v1.0.6 desktop source and documentation (tag `v1.0.6`, commit `bfc3c81`), compared on 2026-12-17 with Helpovi's routers, screens and strings. The installed Hermes is v1.0.5; every Hermes method these tasks use was found in its source, and served status on the shared gateway is checked per task.

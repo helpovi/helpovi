@@ -1,4 +1,4 @@
-import type { SoundContext, VoicePlatform } from "@novogent/core";
+import type { SoundContext, VoicePlatform } from "@helpovi/core";
 import { useMemo } from "react";
 import { AudioContext } from "react-native-audio-api";
 

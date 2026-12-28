@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 
-import { readSharedOne } from "@novogent/auth/shared-conversations";
-import { BotConnection, groups, labelled, type HermesHub } from "@novogent/hermes";
+import { readSharedOne } from "@helpovi/auth/shared-conversations";
+import { BotConnection, groups, labelled, type HermesHub } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 

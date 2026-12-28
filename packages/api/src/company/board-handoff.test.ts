@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { boardRoute, workLink } from "@novogent/db/schema/goals";
-import { HermesApiError, type HermesHub, type kanban } from "@novogent/hermes";
+import { boardRoute, workLink } from "@helpovi/db/schema/goals";
+import { HermesApiError, type HermesHub, type kanban } from "@helpovi/hermes";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 

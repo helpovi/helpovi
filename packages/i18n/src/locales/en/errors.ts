@@ -1,5 +1,5 @@
 export const errors = {
-  signUpClosed: "New accounts need an invitation. Ask the person who set up Novogent for a link.",
+  signUpClosed: "New accounts need an invitation. Ask the person who set up Helpovi for a link.",
   invitationInvalid:
     "This invitation link doesn’t work. Check that you copied all of it, or ask for a new one.",
   invitationExpired: "This invitation has expired. Ask for a new link.",
@@ -16,7 +16,7 @@ export const errors = {
   passwordAlreadySet: "This account already has a password. Reload the page to change it.",
   passkeyCancelled: "The passkey prompt was closed. Try again when you’re ready.",
   passkeyWrongAddress:
-    "Passkeys work at this workspace’s main address. Open Novogent there or use your password.",
+    "Passkeys work at this workspace’s main address. Open Helpovi there or use your password.",
   passkeyExists: "This device already has a passkey for this account.",
   passkeyNotRecognized:
     "This passkey isn’t registered here anymore. Sign in with your password, then add a new one.",
@@ -32,7 +32,7 @@ export const errors = {
   forbidden: "Your account may not do this. Ask an owner.",
   unknown: "Something went wrong. Try again.",
   page: "This page couldn’t open.",
-  pageUpdated: "Novogent was updated. Loading the new version…",
+  pageUpdated: "Helpovi was updated. Loading the new version…",
   pageRetry: "Load again",
   noPage: "There’s nothing at this address.",
   noPageBody: "The link may be old, or part of it is missing.",

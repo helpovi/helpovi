@@ -1,5 +1,5 @@
-import type { RosterRow } from "@novogent/core";
-import { useRowTopicList } from "@novogent/core/queries";
+import type { RosterRow } from "@helpovi/core";
+import { useRowTopicList } from "@helpovi/core/queries";
 import { useCallback, useState } from "react";
 
 import { useRosterMachine } from "./machines";

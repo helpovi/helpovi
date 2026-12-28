@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Új fiókhoz meghívó kell. Kérj linket attól, aki a Novogentet telepítette.",
+  signUpClosed: "Új fiókhoz meghívó kell. Kérj linket attól, aki a Helpovit telepítette.",
   invitationInvalid:
     "Ez a meghívólink nem működik. Ellenőrizd, hogy az egészet kimásoltad-e, vagy kérj újat.",
   invitationExpired: "Ez a meghívó lejárt. Kérj új linket.",
@@ -18,7 +18,7 @@ export const errors: Translated = {
   passwordAlreadySet: "Ennek a fióknak már van jelszava. Ha módosítanád, töltsd újra az oldalt.",
   passkeyCancelled: "Bezárult az azonosítókulcs ablaka. Próbáld újra, amikor készen állsz.",
   passkeyWrongAddress:
-    "Az azonosítókulcsok a munkaterület fő címén működnek. Nyisd meg ott a Novogentet, vagy használd a jelszavadat.",
+    "Az azonosítókulcsok a munkaterület fő címén működnek. Nyisd meg ott a Helpovit, vagy használd a jelszavadat.",
   passkeyExists: "Ezen a készüléken már van azonosítókulcs ehhez a fiókhoz.",
   passkeyNotRecognized:
     "Ez az azonosítókulcs itt már nincs regisztrálva. Jelentkezz be a jelszavaddal, majd adj hozzá újat.",
@@ -34,7 +34,7 @@ export const errors: Translated = {
   forbidden: "A fiókoddal ezt nem teheted meg. Kérj meg egy tulajdonost.",
   unknown: "Hiba történt. Próbáld újra.",
   page: "Ezt az oldalt nem sikerült megnyitni.",
-  pageUpdated: "A Novogent frissült. Új verzió betöltése…",
+  pageUpdated: "A Helpovi frissült. Új verzió betöltése…",
   pageRetry: "Újratöltés",
   noPage: "Ezen a címen nincs semmi.",
   noPageBody: "A link régi lehet, vagy hiányzik belőle egy rész.",

@@ -2,11 +2,11 @@ import {
   type Starter,
   STARTER_LABEL_MAX,
   STARTER_MESSAGE_MAX,
-} from "@novogent/api/schemas/starters";
-import { editStarter, halfWritten, starterRows } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Field } from "@novogent/ui-native/components/field";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/api/schemas/starters";
+import { editStarter, halfWritten, starterRows } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 /** The ways to start a chat with the Bot: three buttons, each with the message it puts in the box. */

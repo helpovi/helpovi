@@ -55,8 +55,8 @@ import { randomBytes, timingSafeEqual } from "node:crypto";
 import { readFile, stat, unlink, utimes } from "node:fs/promises";
 import { setTimeout } from "node:timers/promises";
 
-import { company, kanban, teammates, type HermesHub } from "@novogent/hermes";
-import type { CallSession } from "@novogent/memory";
+import { company, kanban, teammates, type HermesHub } from "@helpovi/hermes";
+import type { CallSession } from "@helpovi/memory";
 import { z } from "zod";
 
 import {
@@ -123,8 +123,8 @@ import {
   runMemoryTool,
 } from "../memory/channel";
 
-// The channel from Novogent's Hermes plugin to this server (ADR-024): the server holding it writes
-// its loopback address, a fresh token and its pid to `novogent/server.json` in the Hermes root, and
+// The channel from Helpovi's Hermes plugin to this server (ADR-024): the server holding it writes
+// its loopback address, a fresh token and its pid to `helpovi/server.json` in the Hermes root, and
 // the plugin's tools call it with that token and the calling profile's name.
 
 /** Where the plugin's tools call; outside `/rpc`, which serves people. */
@@ -185,8 +185,8 @@ const toolCall = z.discriminatedUnion("name", [
   z.object({ name: z.literal("ask_review"), args: reviewArgs }),
   z.object({ name: z.literal("raise_card"), args: raiseCardArgs }),
   z.object({ name: z.literal("update_directory"), args: directoryArgs }),
-  z.object({ name: z.literal("find_novogent_action"), args: findActionArgs }),
-  z.object({ name: z.literal("run_novogent_action"), args: runActionArgs }),
+  z.object({ name: z.literal("find_helpovi_action"), args: findActionArgs }),
+  z.object({ name: z.literal("run_helpovi_action"), args: runActionArgs }),
   z.object({ name: z.literal("request_secret"), args: requestSecretArgs }),
   z.object({ name: z.literal("request_scan"), args: requestScanArgs }),
   z.object({ name: z.literal("offer_settings"), args: offerSettingsArgs }),
@@ -331,7 +331,7 @@ export async function openToolChannel(
     token = "";
     if (holder && alive(holder.pid) && Date.now() - holder.marked < STALE_MS) {
       if (!waiting)
-        log(`company: the Bots' channel is held by Novogent server pid ${holder.pid}; waiting`);
+        log(`company: the Bots' channel is held by Helpovi server pid ${holder.pid}; waiting`);
       waiting = true;
       return;
     }
@@ -429,7 +429,7 @@ function refuseCaller(
     return answer(403, { ok: false, error: "Tool calls come from this machine only." });
   const bearer = /^Bearer (.+)$/.exec(request.headers.get("authorization") ?? "")?.[1];
   if (!channel?.holding() || !bearer || !sameToken(bearer, channel.token))
-    return answer(401, { ok: false, error: "The Novogent token is missing or out of date." });
+    return answer(401, { ok: false, error: "The Helpovi token is missing or out of date." });
   return null;
 }
 
@@ -577,7 +577,7 @@ export async function handlePluginCall(
   const { profile, ...fields } = body.data;
   const source = await channel?.identify(profile).catch(() => null);
   if (!channel?.holding() || grant !== channel.token)
-    return answer(401, { ok: false, error: "The Novogent token is out of date." });
+    return answer(401, { ok: false, error: "The Helpovi token is out of date." });
   if (!source) return answer(403, { ok: false, error: "Unknown Bot on this installation." });
   const input = { ...fields, route };
   let result: PluginAnswer;
@@ -904,9 +904,9 @@ async function runTool(
     case "update_directory":
       await requireKeeper(options, await caller());
       return organizationDesk(options).keep(profile, call.args);
-    case "find_novogent_action":
+    case "find_helpovi_action":
       return discoverActions(options, await caller(), call.args);
-    case "run_novogent_action":
+    case "run_helpovi_action":
       return runAction(
         options,
         { ...(await caller()), session: session.id, run: input.run ?? null },

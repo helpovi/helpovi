@@ -25,7 +25,7 @@ const fixtures = useDevelopmentBots();
 
 // The company layer (ADR-024) on the development Hermes: the operating policy every Bot works
 // under, the change log with its undo, and a Bot this spec makes that reads the policy in its
-// prompt and records a decision through Novogent's Hermes plugin. The approval mode is checked up
+// prompt and records a decision through Helpovi's Hermes plugin. The approval mode is checked up
 // to the request the page sends, because saving it writes Hermes's setting into every Bot of the
 // development home. A test puts back every policy change it saved before it ends. Elements are
 // found by id, name, role and value, never by translated text.
@@ -442,7 +442,7 @@ test("a new Bot works under the policy, follows a change in its open chat, and r
       await expect(page.locator("#chat-stop")).toBeHidden({ timeout: 120_000 });
     };
     const limit = (Number(initial.spendLimitCents) / 100).toFixed(2);
-    // The first message carries every note Novogent adds for the Bot, here beside a picture: the
+    // The first message carries every note Helpovi adds for the Bot, here beside a picture: the
     // chat reads the stored message back as the person's words and picture alone.
     await page.locator('form:has(#composer) input[type="file"]').setInputFiles([
       {
@@ -462,7 +462,7 @@ test("a new Bot works under the policy, follows a change in its open chat, and r
     await page.reload();
     const first = log(page).locator('[data-role="user"]').filter({ hasText: "What may I spend" });
     await expect(first.locator("img")).toBeVisible({ timeout: 60_000 });
-    await expect(first).not.toContainText("novogent-");
+    await expect(first).not.toContainText("helpovi-");
     await say("What is your job? [[scenario: recall your assigned role]]");
     await expect(log(page).locator("article").last()).toContainText(
       'Your assigned role is "Cost analyst"',
@@ -506,7 +506,7 @@ test("a new Bot works under the policy, follows a change in its open chat, and r
       );
     }).toPass({ timeout: 120_000 });
 
-    // Novogent's guide stands whole in the Bot's instructions, with the references to read when.
+    // Helpovi's guide stands whole in the Bot's instructions, with the references to read when.
     await say("What if I am away? [[scenario: recall person may be away]]");
     await expect(log(page).locator("article").last()).toContainText(
       "Never ask them to unlock their desktop",
@@ -528,7 +528,7 @@ test("a new Bot works under the policy, follows a change in its open chat, and r
     await expect(answer).toContainText(`"bot": "${testBotId}"`);
 
     // Turned off in Hermes, the plugin stays off, and the Bot's page asks nothing of anybody.
-    await hermes("-p", profileName, "plugins", "disable", "novogent");
+    await hermes("-p", profileName, "plugins", "disable", "helpovi");
     const notice = (each: Page) => each.locator('[data-company-tools="off"]');
     const tools = page.waitForResponse((response) => BOT_TOOLS.test(response.url()));
     await page.goto(`/bots/${testBotId}/about`);

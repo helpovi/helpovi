@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Issettja kompjuters għall-Bots tiegħek",
     body: "Kull Bot jingħata desktop żgħir tiegħu fuq is-server, madwar 200 MB, installat darba biss. Imbagħad tista’ ssegwihom jaħdmu u tieħu l-kontroll meta jkollhom bżonnok.",
     member:
-      "Għad m’hemmx kompjuter għal {{name}}. Jista’ jżidu minn din il-paġna min installa Novogent.",
+      "Għad m’hemmx kompjuter għal {{name}}. Jista’ jżidu minn din il-paġna min installa Helpovi.",
     whatTitle: "X’jiġi installat",
     what: "Skrin virtwali u desktop ħafif (TigerVNC u Xfce) mill-package manager tas-server stess. Ma jaħdem xejn qabel ma jinxtegħel il-kompjuter ta’ xi Bot.",
     start: "Issettja",
@@ -186,7 +186,7 @@ export const computer: Translated = {
     needs: {
       docker: "Jeħtieġ Docker jew Podman installat u jaħdem fuq is-server.",
       dockerUnreachable:
-        "Novogent ma jistax jaqbad ma’ Docker minn fejn qed jaħdem hawn, pereżempju minn ġo container li m’għandux Docker tiegħu.",
+        "Helpovi ma jistax jaqbad ma’ Docker minn fejn qed jaħdem hawn, pereżempju minn ġo container li m’għandux Docker tiegħu.",
       ssh: "Jeħtieġ l-indirizz tal-kompjuter l-ieħor u l-utent li jidħol bih.",
       modal: "Jeħtieġ ċavetta ta’ kont ta’ Modal fuq is-server.",
       daytona: "Jeħtieġ ċavetta ta’ kont ta’ Daytona fuq is-server.",

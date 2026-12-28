@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Menyimpan server model untuk semua Bot",
       },
       backups: {
-        restore: "Mengganti seluruh isi Novogent ini dengan cadangan, lalu memulainya ulang",
+        restore: "Mengganti seluruh isi Helpovi ini dengan cadangan, lalu memulainya ulang",
         setS3: "Mengatur tempat cadangan diunggah",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Membuka kunci pengelola kata sandi",
       },
       remoteAccess: {
-        change: "Mengubah cara Novogent diakses dari luar",
+        change: "Mengubah cara Helpovi diakses dari luar",
       },
       routines: {
         saveHook: "Mengatur webhook rutinitas beserta secret webhook",

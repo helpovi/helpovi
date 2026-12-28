@@ -449,7 +449,7 @@ export const chat: Translated = {
   picture: "{{name}}からの画像",
   pictureFailed: "この画像を表示できません",
   pictureElsewhere:
-    "{{name}}はNovogentが動いているコンピューターにあるため、ここでは表示できません。そのコンピューターのNovogentアプリで表示できます。",
+    "{{name}}はHelpoviが動いているコンピューターにあるため、ここでは表示できません。そのコンピューターのHelpoviアプリで表示できます。",
   pictureGone: "{{name}}はこのコンピューターにもうありません。",
   replyFile: {
     download: "ダウンロード",
@@ -897,7 +897,7 @@ export const chat: Translated = {
       paused: "ワークスペースが一時停止していました。",
       budget: "ボットが予算の上限に達していました。",
       unreachable: "ボットに接続できませんでした。",
-      missed: "その時刻とその後1日、Novogentが停止していました。",
+      missed: "その時刻とその後1日、Helpoviが停止していました。",
       refused: "チャットがメッセージを受け付けませんでした。",
       unknown: "送信中に接続が切れました。もう一度送る前にチャットを確認してください。",
       old: "ボットはまた動いていますが、メッセージは1日以上前のものです。",

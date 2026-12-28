@@ -1,4 +1,4 @@
-import { useArrivals } from "@novogent/core/queries";
+import { useArrivals } from "@helpovi/core/queries";
 import { createFileRoute, Navigate, useNavigate } from "@tanstack/react-router";
 
 import { ArrivedScene } from "@/components/onboarding/arrived-scene";

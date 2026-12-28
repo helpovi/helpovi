@@ -1,9 +1,9 @@
-import { PHONE_CLIENT_ID } from "@novogent/api/schemas/access";
-import { APP_ORIGIN } from "@novogent/api/schemas/live-socket";
-import { NOVOGENT_VERSION } from "@novogent/api/version";
-import { cookieAfter, cookieHeader } from "@novogent/core/cookies";
-import type { Pairing } from "@novogent/core/pairing-link";
-import { AuthRefusal, errorCodeOf, forgetUnsaved, type GivenCode } from "@novogent/core/queries";
+import { PHONE_CLIENT_ID } from "@helpovi/api/schemas/access";
+import { APP_ORIGIN } from "@helpovi/api/schemas/live-socket";
+import { HELPOVI_VERSION } from "@helpovi/api/version";
+import { cookieAfter, cookieHeader } from "@helpovi/core/cookies";
+import type { Pairing } from "@helpovi/core/pairing-link";
+import { AuthRefusal, errorCodeOf, forgetUnsaved, type GivenCode } from "@helpovi/core/queries";
 import { fetch } from "expo/fetch";
 import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
@@ -53,7 +53,7 @@ export async function ask(
       // The app has no web origin; the server trusts its scheme instead.
       "expo-origin": APP_ORIGIN,
       // The person knows this phone by it in the list of devices.
-      "user-agent": `Novogent/${NOVOGENT_VERSION} (${SYSTEM})`,
+      "user-agent": `Helpovi/${HELPOVI_VERSION} (${SYSTEM})`,
       ...(cookie ? { cookie: cookieHeader(cookie) } : {}),
       ...(body ? { "content-type": "application/json" } : {}),
     },

@@ -1,9 +1,9 @@
-import type { Routine } from "@novogent/api/schemas/routines";
-import { groupDays, groupRoutines, routineKey, waitNeedsPerson } from "@novogent/core";
-import { failingLine, lastRunText, useRoutineWait, useRoutineWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Switch } from "@novogent/ui/components/switch";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Routine } from "@helpovi/api/schemas/routines";
+import { groupDays, groupRoutines, routineKey, waitNeedsPerson } from "@helpovi/core";
+import { failingLine, lastRunText, useRoutineWait, useRoutineWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Switch } from "@helpovi/ui/components/switch";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 

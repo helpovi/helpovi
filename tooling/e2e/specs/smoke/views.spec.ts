@@ -29,7 +29,7 @@ const view = {
   // A style sheet that never answers (the address is reserved for documentation) holds nothing back.
   template: `<link rel="stylesheet" href="https://192.0.2.1/late.css">
 <main data-surface="card" data-width="320" class="bg-lime-300"></main>
-<script>const { data, html, format } = window.novogent;
+<script>const { data, html, format } = window.helpovi;
 document.querySelector("main").innerHTML = html\`<i data-icon="mouse-pointer-click" class="size-6"></i><i data-icon="no-such-icon"></i>
 <p id="clicks" class="font-display text-5xl text-lime-950">\${format.number(data.clicks)}</p>\`;</script>`,
   schema: { type: "object", properties: { clicks: { type: "number" } }, required: ["clicks"] },

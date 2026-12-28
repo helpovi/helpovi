@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { cardChange, cardPulse, type CardWords } from "@novogent/db/schema/card-runs";
+import type { Database } from "@helpovi/db";
+import { cardChange, cardPulse, type CardWords } from "@helpovi/db/schema/card-runs";
 import { asc, eq, isNotNull, sql } from "drizzle-orm";
 
 import type { BoardCard, CardView } from "../schemas/board";

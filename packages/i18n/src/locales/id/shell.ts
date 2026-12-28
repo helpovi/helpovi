@@ -221,7 +221,7 @@ export const shell: Translated = {
     apps: "Aplikasi",
     account: "Akun dan ruang kerja",
     lost: "Koneksi terputus",
-    lostHint: "Server Novogent tidak menjawab. Halaman ini terhubung lagi sendiri.",
+    lostHint: "Server Helpovi tidak menjawab. Halaman ini terhubung lagi sendiri.",
     offline: "Anda offline",
     offlineHint: "Perangkat ini tidak punya koneksi. Halaman berlanjut setelah koneksi kembali.",
     fold: "Ciutkan menu",

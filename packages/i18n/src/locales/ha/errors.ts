@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Sabon asusu na buƙatar gayyata. Ku nemi link daga wanda ya kafa Novogent.",
+  signUpClosed: "Sabon asusu na buƙatar gayyata. Ku nemi link daga wanda ya kafa Helpovi.",
   invitationInvalid:
     "Wannan link ɗin gayyata ba ya aiki. Ku tabbatar kun kwafa shi duka, ko ku nemi sabo.",
   invitationExpired: "Wa’adin wannan gayyatar ya ƙare. Ku nemi sabon link.",
@@ -20,7 +20,7 @@ export const errors: Translated = {
     "An riga an saita wa wannan asusun kalmar sirri. Ku sake loda shafin don canza ta.",
   passkeyCancelled: "An rufe tagar mabuɗin shiga. Ku sake gwadawa idan kun shirya.",
   passkeyWrongAddress:
-    "Mabuɗan shiga na aiki a babban adireshin wannan wurin aiki. Ku buɗe Novogent a can, ko ku yi amfani da kalmar sirri.",
+    "Mabuɗan shiga na aiki a babban adireshin wannan wurin aiki. Ku buɗe Helpovi a can, ko ku yi amfani da kalmar sirri.",
   passkeyExists: "Akwai mabuɗin shiga na wannan asusun a wannan na’urar.",
   passkeyNotRecognized:
     "Wannan mabuɗin shiga ba ya cikin rajista a nan yanzu. Ku shiga da kalmar sirri, sannan ku ƙara sabo.",
@@ -37,7 +37,7 @@ export const errors: Translated = {
   forbidden: "Asusunku ba shi da izinin yin wannan. Ku tambayi mai mallaka.",
   unknown: "An sami matsala. Ku sake gwadawa.",
   page: "An kasa buɗe wannan shafin.",
-  pageUpdated: "An sabunta Novogent. Ana lodin sabuwar sigar…",
+  pageUpdated: "An sabunta Helpovi. Ana lodin sabuwar sigar…",
   pageRetry: "Sake lodawa",
   noPage: "Babu komai a wannan adireshin.",
   noPageBody: "Mai yiwuwa link ɗin ya tsufa, ko wani ɓangarensa ya ɓace.",

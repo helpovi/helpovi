@@ -1,6 +1,6 @@
-import type { Advice } from "@novogent/api/schemas/company";
-import type { Initiative, InitiativeChange } from "@novogent/api/schemas/initiative";
-import { useTranslation } from "@novogent/i18n";
+import type { Advice } from "@helpovi/api/schemas/company";
+import type { Initiative, InitiativeChange } from "@helpovi/api/schemas/initiative";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useApi } from "./api.ts";

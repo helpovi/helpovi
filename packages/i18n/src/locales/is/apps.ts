@@ -85,9 +85,9 @@ export const apps: Translated = {
     preview: "Myndin sem þú tókst",
     limit: "Upptaka getur verið allt að 10 mínútur.",
     refused:
-      "Tækið leyfir Novogent ekki að nota þetta. Leyfðu það í stillingum vafrans eða tækisins og reyndu aftur.",
-    missing: "Novogent finnur ekkert slíkt í þessu tæki.",
-    insecure: "Þetta virkar aðeins þegar Novogent er opið á https-veffangi.",
+      "Tækið leyfir Helpovi ekki að nota þetta. Leyfðu það í stillingum vafrans eða tækisins og reyndu aftur.",
+    missing: "Helpovi finnur ekkert slíkt í þessu tæki.",
+    insecure: "Þetta virkar aðeins þegar Helpovi er opið á https-veffangi.",
     failed: "Ekki tókst að ræsa þetta. Kannski er annað forrit að nota það.",
     retry: "Reyna aftur",
   },

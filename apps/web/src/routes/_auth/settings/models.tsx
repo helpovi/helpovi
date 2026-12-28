@@ -5,9 +5,9 @@ import {
   type HelperTask,
   type ModelChoice,
   type Service,
-} from "@novogent/api/schemas/accounts";
-import { serviceIdSchema } from "@novogent/api/schemas/service-id";
-import { planSummary, prettyModel } from "@novogent/core";
+} from "@helpovi/api/schemas/accounts";
+import { serviceIdSchema } from "@helpovi/api/schemas/service-id";
+import { planSummary, prettyModel } from "@helpovi/core";
 import {
   useAccountsOverview,
   useBackupModels,
@@ -18,10 +18,10 @@ import {
   usePicturesSwitch,
   useResetText,
   useServiceWords,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Switch } from "@novogent/ui/components/switch";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Switch } from "@helpovi/ui/components/switch";
 import { createFileRoute } from "@tanstack/react-router";
 import { Cpu, Image, KeyRound, Plus, Server, Sparkles, UserRound } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";

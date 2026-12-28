@@ -79,7 +79,7 @@ export const abilities: Translated = {
     installFailed: "Gagal menginstal. Coba lagi.",
     blocked: "Hermes menemukan sesuatu yang berbahaya di dalamnya, jadi tidak bisa diinstal.",
     ownerOnly:
-      "Hanya orang yang menyiapkan Novogent yang bisa menginstal keahlian, karena ini menambahkan file buatan orang lain.",
+      "Hanya orang yang menyiapkan Helpovi yang bisa menginstal keahlian, karena ini menambahkan file buatan orang lain.",
     trust: {
       builtin: "Bawaan Hermes",
       trusted: "Dari sumber tepercaya",
@@ -103,7 +103,7 @@ export const abilities: Translated = {
     empty: "Belum ada plugin. Plugin dari katalog Hermes memberi {{name}} alat baru.",
     open: "Cari plugin",
     ownerOnly:
-      "Hanya orang yang menyiapkan Novogent yang bisa mengaktifkan atau menonaktifkan plugin, karena plugin menjalankan kodenya sendiri di server.",
+      "Hanya orang yang menyiapkan Helpovi yang bisa mengaktifkan atau menonaktifkan plugin, karena plugin menjalankan kodenya sendiri di server.",
     changeFailed: "Gagal mengubah {{plugin}}. Coba lagi.",
     removed: "Sudah dikeluarkan dari katalog Hermes sejak diinstal",
     fromGit: "Diinstal dari alamatnya sendiri, bukan dari katalog",
@@ -169,7 +169,7 @@ export const abilities: Translated = {
         "Gagal menginstal. Mungkin ditolak Hermes setelah diperiksa, atau unduhannya gagal.",
       tooNew: "Plugin ini perlu Hermes yang lebih baru daripada yang ada di server ini.",
       ownerOnly:
-        "Hanya orang yang menyiapkan Novogent yang bisa menginstal plugin, karena plugin menjalankan kode buatan orang lain.",
+        "Hanya orang yang menyiapkan Helpovi yang bisa menginstal plugin, karena plugin menjalankan kode buatan orang lain.",
       tier: {
         official: "Buatan Hermes",
         verified: "Diperiksa Hermes",
@@ -233,7 +233,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Teksnya satu untuk semua Bot yang memakainya, jadi hanya pemilik ruang kerja ini yang bisa mengubahnya. Anda tetap bisa mengaktifkan atau menonaktifkannya untuk Bot Anda.",
     ownerOnly:
-      "Hanya orang yang menyiapkan Novogent yang bisa mengaktifkannya untuk Bot lain, karena ini ditulis orang lain.",
+      "Hanya orang yang menyiapkan Helpovi yang bisa mengaktifkannya untuk Bot lain, karena ini ditulis orang lain.",
   },
   skill: {
     content: "Isinya",
@@ -270,7 +270,7 @@ export const abilities: Translated = {
     setUp: "Siapkan",
     setUpInModels: "Siapkan di Model",
     ownerOnly:
-      "Hanya orang yang menyiapkan Novogent yang bisa mengaktifkannya, karena ini menginstal program di server.",
+      "Hanya orang yang menyiapkan Helpovi yang bisa mengaktifkannya, karena ini menginstal program di server.",
     settingUp: "{{name}} sedang menyiapkan {{tool}}. Ini bisa memakan waktu beberapa menit.",
     changeFailed: "Gagal mengubah {{tool}}. Coba lagi.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -289,9 +289,9 @@ export const abilities: Translated = {
     loadFailed: "Saat ini tidak bisa memuat layanan.",
     none: "Tidak ada layanan yang bisa dipilih untuk alat ini.",
     onlyElsewhere:
-      "Semua layanan untuk ini perlu login yang tidak bisa dilakukan Novogent di sini: {{services}}.",
+      "Semua layanan untuk ini perlu login yang tidak bisa dilakukan Helpovi di sini: {{services}}.",
     elsewhere:
-      "Tersedia juga, dengan login yang tidak bisa dilakukan Novogent di sini: {{services}}.",
+      "Tersedia juga, dengan login yang tidak bisa dilakukan Helpovi di sini: {{services}}.",
     state: {
       ready: "Siap dipakai.",
       values: "Perlu kuncinya.",
@@ -306,7 +306,7 @@ export const abilities: Translated = {
     save: "Simpan",
     saving: "Menyimpan…",
     ownerOnly:
-      "Hanya orang yang menyiapkan Novogent yang bisa menghubungkan layanan, karena penggunaan kuncinya bisa menimbulkan biaya.",
+      "Hanya orang yang menyiapkan Helpovi yang bisa menghubungkan layanan, karena penggunaan kuncinya bisa menimbulkan biaya.",
     refused: "Hermes tidak menerima salah satu nilainya. Periksa, lalu coba lagi.",
     failed: "Gagal menyiapkan. Coba lagi.",
     stillNeeds: "{{service}} masih perlu kuncinya.",

@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Izlaist",
   welcome: {
-    title: "Iepazīstiet Novogent",
+    title: "Iepazīstiet Helpovi",
     body: "Boti, kas jums palīdz un darbojas jūsu datorā.",
     start: "Sākt",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Iekārtojieties",
     body: "Izvēlieties valodu un izskatu. Tos vienmēr var mainīt iestatījumos.",
     detected: "Pēc šīs ierīces valodas.",
-    fallback: "Šīs ierīces valodā Novogent vēl nav pieejams, tāpēc sākumā būs angļu valoda.",
+    fallback: "Šīs ierīces valodā Helpovi vēl nav pieejams, tāpēc sākumā būs angļu valoda.",
     continue: "Turpināt",
   },
   ready: {
     title: "Sagatavošanās",
-    body: "Novogent savienojas ar Hermes.",
+    body: "Helpovi savienojas ar Hermes.",
     slow: "Vēl nedaudz. Pirmā palaišana var ilgt minūti vai divas.",
     failedTitle: "Hermes neatbild",
     failedBody:
-      "Novogent serveris nevar sasniegt Hermes. Pārbaudiet, vai Hermes darbojas, un mēģiniet vēlreiz.",
+      "Helpovi serveris nevar sasniegt Hermes. Pārbaudiet, vai Hermes darbojas, un mēģiniet vēlreiz.",
     retry: "Mēģināt vēlreiz",
     later: "Pagaidām izlaist",
   },
@@ -43,7 +43,7 @@ export const onboarding: Translated = {
     body: "Šis ir pirmais Bots, ar ko sarunāsieties. Tā vārdu vienmēr var mainīt.",
   },
   purpose: {
-    title: "Kam izmantosiet Novogent?",
+    title: "Kam izmantosiet Helpovi?",
     body: "No tā atkarīga izvēlne un pirmā saruna ar Botu. Visas iespējas būs pieejamas jebkurā gadījumā.",
     personal: {
       title: "Personīgais palīgs",
@@ -101,7 +101,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Darbvietu vēl iestata",
-    body: "Cilvēks, kurš instalēja Novogent, vēl nav pabeidzis. Kad viss būs gatavs, šī lapa turpinās pati.",
+    body: "Cilvēks, kurš instalēja Helpovi, vēl nav pabeidzis. Kad viss būs gatavs, šī lapa turpinās pati.",
     model: "Vēl jāsavieno modelis, ko Boti izmantos.",
     bot: "Galvenais Bots vēl gatavojas.",
     lookAround: "Tomēr apskatīties",

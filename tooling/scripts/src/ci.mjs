@@ -21,7 +21,7 @@ import { readManifests } from "./workspace.mjs";
 const repository = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const heavyLock = join(dirname(fileURLToPath(import.meta.url)), "heavy-lock.mjs");
 /** Set on the gate `heavy-lock` relaunches, so a lock it failed to mark stops the gate instead of relaunching it again. */
-const RELAUNCHED = "NOVOGENT_CI_RELAUNCHED";
+const RELAUNCHED = "HELPOVI_CI_RELAUNCHED";
 
 /** The gate, in order. A `script` step runs a root `package.json` script; a `command` step runs a binary or file. */
 export const steps = [

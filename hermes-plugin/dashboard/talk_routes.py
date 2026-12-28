@@ -1,7 +1,7 @@
 """What a Bot asked its teammates in some of its sessions, and what came back.
 
 Hermes serves a session's messages one conversation at a time, with a teammate's answer to
-`message_agent` far from the question. The Novogent server asks here for the questions alone; it
+`message_agent` far from the question. The Helpovi server asks here for the questions alone; it
 decides who may read them.
 """
 

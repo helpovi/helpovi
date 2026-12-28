@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { BlockedCard } from "@novogent/api/schemas/hub";
-import { answeredCard, cardQuestions, withFiles, type CardQuestions } from "@novogent/core";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { BlockedCard } from "@helpovi/api/schemas/hub";
+import { answeredCard, cardQuestions, withFiles, type CardQuestions } from "@helpovi/core";
 import {
   cardAnswerKey,
   laterCount,
@@ -10,9 +10,9 @@ import {
   useBlockedLine,
   type AnswerPlace,
   type Written,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { RotateCw, Send } from "lucide-react";
 import { useId, type FormEvent } from "react";

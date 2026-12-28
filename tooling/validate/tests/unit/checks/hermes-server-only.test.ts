@@ -21,7 +21,7 @@ describe("hermes-server-only", () => {
     const violations = runCheck(hermesServerOnly, {
       relativePath: "apps/web/src/utils/orpc.ts",
       content: [
-        'import type { AppRouterClient } from "@novogent/api/routers/index";',
+        'import type { AppRouterClient } from "@helpovi/api/routers/index";',
         'import { createORPCClient } from "@orpc/client";',
         "export const client: AppRouterClient = createORPCClient(link);",
       ].join("\n"),
@@ -33,13 +33,13 @@ describe("hermes-server-only", () => {
     const violations = runCheck(hermesServerOnly, {
       relativePath: "apps/web/src/routes/_auth/bots/$botId.tsx",
       content: [
-        'import type { HermesEvent } from "@novogent/hermes";',
-        'import { HermesHub } from "@novogent/hermes/src/hub";',
+        'import type { HermesEvent } from "@helpovi/hermes";',
+        'import { HermesHub } from "@helpovi/hermes/src/hub";',
       ].join("\n"),
     });
     expect(messages(violations)).toEqual([
-      'Type import of "@novogent/hermes" outside the server; Hermes is reached only through the Novogent API.',
-      'Import of "@novogent/hermes/src/hub" outside the server; Hermes is reached only through the Novogent API.',
+      'Type import of "@helpovi/hermes" outside the server; Hermes is reached only through the Helpovi API.',
+      'Import of "@helpovi/hermes/src/hub" outside the server; Hermes is reached only through the Helpovi API.',
     ]);
   });
 
@@ -56,7 +56,7 @@ describe("hermes-server-only", () => {
     const manifest = JSON.stringify(
       {
         name: "web",
-        dependencies: { "@novogent/api": "workspace:*", "@novogent/hermes": "workspace:*" },
+        dependencies: { "@helpovi/api": "workspace:*", "@helpovi/hermes": "workspace:*" },
       },
       null,
       2,

@@ -1,4 +1,4 @@
-import { PresenceTracker } from "@novogent/core";
+import { PresenceTracker } from "@helpovi/core";
 
 import { parting } from "@/utils/orpc";
 

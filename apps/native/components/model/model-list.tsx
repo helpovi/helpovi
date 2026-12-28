@@ -1,9 +1,4 @@
-import type {
-  ModelInfo,
-  ModelOptions,
-  ModelPick,
-  ModelWarning,
-} from "@novogent/api/schemas/models";
+import type { ModelInfo, ModelOptions, ModelPick, ModelWarning } from "@helpovi/api/schemas/models";
 import {
   arrangeModels,
   MODEL_SEARCH_FROM,
@@ -11,14 +6,14 @@ import {
   pinKey,
   prettyModel,
   samePick,
-} from "@novogent/core";
-import { useBackAt, useModelPrice, useOwner, usePinModel } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { SearchField } from "@novogent/ui-native/components/search-field";
-import { EmptyState } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core";
+import { useBackAt, useModelPrice, useOwner, usePinModel } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
+import { EmptyState } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Pin, PinOff } from "lucide-react-native";
 import { useState } from "react";
 import { ActivityIndicator, View } from "react-native";

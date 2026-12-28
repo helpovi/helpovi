@@ -47,7 +47,7 @@ export const OWN_KEY_NAME = /^[A-Z][A-Z0-9_]{2,63}$/;
 
 // Names that would change how Hermes, a shell or a runtime behaves instead of holding a secret.
 const RESERVED_NAME =
-  /^(HERMES|NOVOGENT|MCP|TERMINAL|BUZZ|LD|DYLD|XDG|LC|SSH|GIT|NPM|NODE|PYTHON|DOCKER)_|^(PATH|HOME|USER|SHELL|LANG|TERM|TMPDIR|PWD|IFS|ENV|BASH_ENV|EDITOR|DISPLAY|HOSTNAME|LOGNAME|MAIL|[A-Z]+_PROXY)$/;
+  /^(HERMES|HELPOVI|MCP|TERMINAL|BUZZ|LD|DYLD|XDG|LC|SSH|GIT|NPM|NODE|PYTHON|DOCKER)_|^(PATH|HOME|USER|SHELL|LANG|TERM|TMPDIR|PWD|IFS|ENV|BASH_ENV|EDITOR|DISPLAY|HOSTNAME|LOGNAME|MAIL|[A-Z]+_PROXY)$/;
 
 /**
  * Names that say where a service's key is sent (`OPENROUTER_BASE_URL`), which Hermes reads without
@@ -58,7 +58,7 @@ const KEY_ADDRESS =
 
 /**
  * The Bot's settings as its config file holds them. Hermes's merged view fills every `${NAME}`
- * with the key's value, so it would hand Novogent the secrets and hide which key a connection names.
+ * with the key's value, so it would hand Helpovi the secrets and hide which key a connection names.
  */
 const settings = (api: Api, profile: string) =>
   api.request("GET", "/api/config", {

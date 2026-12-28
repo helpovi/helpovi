@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "pamćenje honcho prisećanje zaboravi",
       server: "hermes stanje skladište disk ažuriranje",
       deleted: "otpad kanta opozovi vrati",
-      about: "novogent verzija licenca novosti",
+      about: "helpovi verzija licenca novosti",
     },
     home: "početna početak spisak lista ćaskanja",
     settings: "opcije podešavanja izgled",

@@ -17,7 +17,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Se connecter à l’appli",
     signInFirst: "Connectez-vous d’abord ici. Approuvez ensuite le code affiché par l’appli.",
-    body: "L’appli Novogent demande à se connecter au compte {{name}}. N’approuvez que si votre appli affiche ce même code en ce moment.",
+    body: "L’appli Helpovi demande à se connecter au compte {{name}}. N’approuvez que si votre appli affiche ce même code en ce moment.",
     approve: "Approuver",
     deny: "Refuser",
     working: "Enregistrement…",

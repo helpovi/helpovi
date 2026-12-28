@@ -1,6 +1,6 @@
-import type { SharedConversation } from "@novogent/auth/shared-conversations";
-import type { Database } from "@novogent/db";
-import { groups } from "@novogent/hermes";
+import type { SharedConversation } from "@helpovi/auth/shared-conversations";
+import type { Database } from "@helpovi/db";
+import { groups } from "@helpovi/hermes";
 
 import { seatBotId } from "../live/group-live";
 import { notifierFor } from "../push/notifier";

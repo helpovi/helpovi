@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Ask } from "@novogent/api/schemas/chat";
-import type { NoteFact } from "@novogent/api/schemas/notifications";
+import type { Ask } from "@helpovi/api/schemas/chat";
+import type { NoteFact } from "@helpovi/api/schemas/notifications";
 
 import {
   askLine,
@@ -79,7 +79,7 @@ const ENGLISH: Record<NoteKey, string> = {
   "chat.later.problem.paused": "The workspace was paused.",
   "chat.later.problem.budget": "The Bot had reached its budget.",
   "chat.later.problem.unreachable": "The Bot couldn’t be reached.",
-  "chat.later.problem.missed": "Novogent was off at that time and for a day after it.",
+  "chat.later.problem.missed": "Helpovi was off at that time and for a day after it.",
   "chat.later.problem.refused": "The chat didn’t take the message.",
   "chat.later.problem.unknown": "The connection broke while it went.",
   "chat.later.problem.old": "The message is more than a day old.",
@@ -126,7 +126,7 @@ const ENGLISH: Record<NoteKey, string> = {
   "notifications.note.plea.everyBot": "{{who}} asks you to let the Bots work again",
   "notifications.note.plea.hidden": "Someone asks you to let work go on",
   "notifications.note.serverOff.title": "{{name}} has not answered since {{time}}",
-  "notifications.note.serverOff.unnamed": "Your Novogent has not answered since {{time}}",
+  "notifications.note.serverOff.unnamed": "Your Helpovi has not answered since {{time}}",
   "notifications.note.serverOff.body": "Its server may be off or without internet.",
   "notifications.note.repair.waits": "Can’t run until then: {{names}}",
   "notifications.note.repair.waitsMore": "Can’t run until then: {{names}} and {{count}} more",
@@ -215,7 +215,7 @@ test("a silent server's note says since when, on the clock of whoever reads it",
     body: "Its server may be off or without internet.",
   });
   const unnamed = noteText({ ...fact, name: null, zone: "UTC" }, t, { ...shown, language: "tr" });
-  assert.equal(unnamed?.title, "Your Novogent has not answered since 23:10");
+  assert.equal(unnamed?.title, "Your Helpovi has not answered since 23:10");
 });
 
 test("a lost sign-in names what waits for it, and hidden content leaves the names out", () => {

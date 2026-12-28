@@ -4,10 +4,10 @@ import { plainLook } from "./look.ts";
 import { stillFace, type StillEyes } from "./still.ts";
 
 /**
- * The Bot Novogent's mark draws: the plain head with its antenna, smiling the way a Bot does when it
+ * The Bot Helpovi's mark draws: the plain head with its antenna, smiling the way a Bot does when it
  * has finished its work (`done`).
  */
-const NOVOGENT_FACE: { look: AvatarLook; eyes: StillEyes } = {
+const HELPOVI_FACE: { look: AvatarLook; eyes: StillEyes } = {
   look: plainLook("original"),
   eyes: "happy",
 };
@@ -181,7 +181,7 @@ const MARK_BOX = 64;
 const MARK_MARGIN = 4;
 
 function markPaths(): { body: string; ball: string } {
-  const face = stillFace(NOVOGENT_FACE.look, NOVOGENT_FACE.eyes);
+  const face = stillFace(HELPOVI_FACE.look, HELPOVI_FACE.eyes);
   const ball = face.antenna;
   if (!ball) throw new Error("The mark's Bot wears its antenna");
   const eyes = matrixOf(face.eyesTransform);
@@ -232,9 +232,9 @@ function markPaths(): { body: string; ball: string } {
 }
 
 /**
- * Novogent's mark: `NOVOGENT_FACE` in a 64 by 64 box, in absolute M, L, C and Z only, so the
+ * Helpovi's mark: `HELPOVI_FACE` in a 64 by 64 box, in absolute M, L, C and Z only, so the
  * desktop shell and the icon scripts rasterize the same drawing every SVG shows. `body` is the head
  * with its eyes cut out (fill it even-odd), in the ink of the ground it stands on; `ball` is the
- * antenna's ball, in the highlight's lime (the colours are `NOVOGENT_MARK` in packages/tokens).
+ * antenna's ball, in the highlight's lime (the colours are `HELPOVI_MARK` in packages/tokens).
  */
 export const MARK_PATHS = markPaths();

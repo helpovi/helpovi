@@ -1,4 +1,4 @@
-import type { CarriedFile } from "@novogent/core";
+import type { CarriedFile } from "@helpovi/core";
 import { File as StoredFile } from "expo-file-system";
 
 import { saveBlob } from "@/components/files/shared";

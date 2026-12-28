@@ -1,8 +1,8 @@
-import type { LocalJob, LocalModel, LocalModelsOverview } from "@novogent/api/schemas/local-models";
-import { fitOf, offerOf, type Fit } from "@novogent/core";
-import { useJobWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
+import type { LocalJob, LocalModel, LocalModelsOverview } from "@helpovi/api/schemas/local-models";
+import { fitOf, offerOf, type Fit } from "@helpovi/core";
+import { useJobWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
 import { Check, CircleAlert, Ellipsis, Eye, MemoryStick, Trash2 } from "lucide-react";
 
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/shell/menu";

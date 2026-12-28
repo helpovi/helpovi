@@ -1,5 +1,5 @@
-import { readReach } from "@novogent/auth/bot-reach";
-import type { Database } from "@novogent/db";
+import { readReach } from "@helpovi/auth/bot-reach";
+import type { Database } from "@helpovi/db";
 import { ORPCError } from "@orpc/server";
 
 import type { Access } from "./access";

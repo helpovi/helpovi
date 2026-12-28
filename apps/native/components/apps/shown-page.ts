@@ -1,4 +1,4 @@
-import { appPagePathSchema } from "@novogent/api/schemas/apps";
+import { appPagePathSchema } from "@helpovi/api/schemas/apps";
 import { createContext, useContext, useEffect } from "react";
 
 /** Tells an app's screen which of the app's pages its address names. */

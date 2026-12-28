@@ -171,7 +171,7 @@ export const memory: Translated = {
       undated: "Bhain {{who}} an lá deireanach",
       forgot: "Rinne {{who}} dearmad",
       undid: "Chuir {{who}} athrú ar ceal",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Curtha ar ceal",
     },
   },
@@ -218,14 +218,14 @@ export const memory: Translated = {
       "Chun í a chur ar siúl, roghnaigh samhlacha na cuimhne, agus ansin socraigh an chuimhne ar an ríomhaire seo nó úsáid Honcho atá ag rith agat cheana.",
     ownHoncho: "Úsáid Honcho atá ag rith agat cheana",
     offNotAdmin:
-      "Tá an chuimhne múchta. Tá an duine a shuiteáil Novogent in ann í a chur ar siúl anseo.",
+      "Tá an chuimhne múchta. Tá an duine a shuiteáil Helpovi in ann í a chur ar siúl anseo.",
     connect: "Cuir ar siúl",
     address: "Seoladh Honcho",
     addressHint:
       "An seoladh a bhfreagraíonn do Honcho air, mar shampla https://honcho.example.com.",
     companyWorkspace: "Spás oibre comhroinnte Honcho",
     companyWorkspaceHint:
-      "An spás oibre Honcho a roinneann gach ríomhaire atá ceangailte leis an bhfreastalaí Novogent seo.",
+      "An spás oibre Honcho a roinneann gach ríomhaire atá ceangailte leis an bhfreastalaí Helpovi seo.",
     companyKey: "Eochair an spáis oibre chomhroinnte",
     privateWorkspace: "Spás oibre an ríomhaire seo",
     privateWorkspaceHint:
@@ -244,7 +244,7 @@ export const memory: Translated = {
       "Ní féidir na spásanna oibre sin a úsáid le chéile. Teastaíonn a spás oibre féin ó gach réimse cuimhne.",
     notReachable: "Níor fhreagair aon Honcho ag an seoladh sin.",
     ownAddress:
-      "Sin é seoladh Novogent, an ceann a thugtar do Honcho. Scríobh an seoladh a bhfreagraíonn Honcho féin air.",
+      "Sin é seoladh Helpovi, an ceann a thugtar do Honcho. Scríobh an seoladh a bhfreagraíonn Honcho féin air.",
     failed: "Níorbh fhéidir an chuimhne a chur ar siúl. Bain triail eile as.",
     linked: {
       title: "Ríomhairí eile",
@@ -361,7 +361,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Cuimhne ar an ríomhaire seo",
-    body: "Socraíonn Novogent Honcho in Docker ar an ríomhaire a bhfuil sé ag rith air, ceanglaíonn sé é agus cuireann sé an chuimhne ar siúl. Ní féidir teacht ar aon chuid de ón taobh amuigh.",
+    body: "Socraíonn Helpovi Honcho in Docker ar an ríomhaire a bhfuil sé ag rith air, ceanglaíonn sé é agus cuireann sé an chuimhne ar siúl. Ní féidir teacht ar aon chuid de ón taobh amuigh.",
     action: "Socraigh an chuimhne",
     again: "Bain triail eile as",
     needsModels:
@@ -378,28 +378,28 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Tá an Novogent seo ag rith gan fillteán suiteála, agus mar sin ní féidir leis Honcho a shocrú é féin. Úsáid thíos Honcho atá ag rith agat.",
+        "Tá an Helpovi seo ag rith gan fillteán suiteála, agus mar sin ní féidir leis Honcho a shocrú é féin. Úsáid thíos Honcho atá ag rith agat.",
       unsupported:
-        "Socraíonn Novogent féin Honcho ar Linux agus ar macOS. Ar an ríomhaire seo, úsáid thíos Honcho atá ag rith agat.",
+        "Socraíonn Helpovi féin Honcho ar Linux agus ar macOS. Ar an ríomhaire seo, úsáid thíos Honcho atá ag rith agat.",
       noDocker:
         "Ritheann an chuimhne ar Honcho in Docker, agus níl Docker le Compose ar an ríomhaire seo. Iarr ar do phríomh-Bhot an chuimhne a shocrú, nó suiteáil Docker tú féin agus seiceáil arís.",
       dockerStopped: "Tá Docker suiteáilte ach níl sé ag rith. Tosaigh é agus seiceáil arís.",
       dockerDenied:
-        "Diúltaíonn Docker don chuntas a bhfuil Novogent ag rith faoi. Cuir an cuntas sin leis an ngrúpa docker, atosaigh Novogent agus seiceáil arís.",
+        "Diúltaíonn Docker don chuntas a bhfuil Helpovi ag rith faoi. Cuir an cuntas sin leis an ngrúpa docker, atosaigh Helpovi agus seiceáil arís.",
     },
     problems: {
-      notInstalled: "Tá an Novogent seo ag rith gan fillteán suiteála.",
-      unsupported: "Ní shocraíonn Novogent féin Honcho ach ar Linux agus ar macOS.",
+      notInstalled: "Tá an Helpovi seo ag rith gan fillteán suiteála.",
+      unsupported: "Ní shocraíonn Helpovi féin Honcho ach ar Linux agus ar macOS.",
       noDocker: "Níl Docker le Compose ar an ríomhaire seo.",
       dockerStopped: "Níl Docker ag rith. Tosaigh é agus bain triail eile as.",
-      dockerDenied: "Diúltaíonn Docker don chuntas a bhfuil Novogent ag rith faoi.",
+      dockerDenied: "Diúltaíonn Docker don chuntas a bhfuil Helpovi ag rith faoi.",
       memoryOn: "Tá an chuimhne ar siúl cheana.",
       noModels: "Roghnaigh samhail smaointeoireachta agus samhail chuardaigh na cuimhne ar dtús.",
       portsBusy:
         "Tá na poirt a úsáideann Honcho ar an ríomhaire seo ag ríomhchlár eile. Saor iad agus bain triail eile as.",
       download:
         "Níorbh fhéidir Honcho a íoslódáil. Féach an bhfuil ceangal idirlín agat agus bain triail eile as.",
-      start: "Níor thosaigh Honcho. Bain triail eile as; tá an chúis i loga Novogent.",
+      start: "Níor thosaigh Honcho. Bain triail eile as; tá an chúis i loga Helpovi.",
       timeout: "Níor fhreagair Honcho in am. Bain triail eile as.",
       connect:
         "Tá Honcho ag rith, ach níorbh fhéidir an chuimhne a chur ar siúl. Bain triail eile as.",
@@ -433,7 +433,7 @@ export const memory: Translated = {
     perMillion: "{{price}} in aghaidh an mhilliúin token",
     reads: "léann sí suas go {{tokens}} token",
     sizeNote:
-      "Cuardaíonn an chuimhne le veicteoirí ina bhfuil {{dimensions}} uimhir. Baineann Novogent triail as an tsamhail a roghnaíonn tú ar dtús, agus ní choinníonn sé í ach má fhreagraíonn sí sa mhéid sin.",
+      "Cuardaíonn an chuimhne le veicteoirí ina bhfuil {{dimensions}} uimhir. Baineann Helpovi triail as an tsamhail a roghnaíonn tú ar dtús, agus ní choinníonn sé í ach má fhreagraíonn sí sa mhéid sin.",
     typeOne: "Úsáid samhail nach bhfuil sa liosta",
     embeddingNote:
       "Roghnaigh uair amháin í: innéacsaíodh an méid atá sa chuimhne cheana leis an tseansamhail, agus ní aimsíonn samhail nua chomh maith é.",

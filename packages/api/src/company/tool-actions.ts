@@ -9,7 +9,7 @@ import {
   skillWriting,
   toolsets,
   type HermesHub,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 

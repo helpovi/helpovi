@@ -1,8 +1,8 @@
-import { conversationPlace } from "@novogent/api/schemas/conversation";
-import type { Reminder } from "@novogent/api/schemas/reminders";
-import { useRemind, useRoutineWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
+import { conversationPlace } from "@helpovi/api/schemas/conversation";
+import type { Reminder } from "@helpovi/api/schemas/reminders";
+import { useRemind, useRoutineWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
 import { AlarmClock } from "lucide-react-native";
 
 import { useBotOf } from "@/components/connections/bot-subpage";

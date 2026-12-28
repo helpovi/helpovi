@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { Toaster } from "@novogent/ui/components/sonner";
+import { useTranslation } from "@helpovi/i18n";
+import { Toaster } from "@helpovi/ui/components/sonner";
 import type { QueryClient } from "@tanstack/react-query";
 import { HeadContent, Outlet, createRootRouteWithContext } from "@tanstack/react-router";
 
@@ -23,7 +23,7 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
   head: () => ({
     meta: [
       {
-        title: "Novogent",
+        title: "Helpovi",
       },
     ],
     links: [
@@ -52,7 +52,7 @@ function RootComponent() {
         defaultTheme="system"
         enableSystem
         disableTransitionOnChange
-        storageKey="novogent-theme"
+        storageKey="helpovi-theme"
       >
         <UiWordsProvider>
           <DesktopLook />

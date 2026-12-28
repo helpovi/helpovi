@@ -1,5 +1,5 @@
-import { sessionTokenOf } from "@novogent/core/cookies";
-import { type AuthCalls, useAuthDevices } from "@novogent/core/queries";
+import { sessionTokenOf } from "@helpovi/core/cookies";
+import { type AuthCalls, useAuthDevices } from "@helpovi/core/queries";
 import { useMemo } from "react";
 import { z } from "zod";
 

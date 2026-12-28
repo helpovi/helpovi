@@ -1,7 +1,7 @@
-import { accessChanged, AccessConflict, AccessTargetNotFound } from "@novogent/auth/bot-access";
-import { NO_PERMISSIONS, readPermissions, writePermissionsIn } from "@novogent/auth/people";
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
+import { accessChanged, AccessConflict, AccessTargetNotFound } from "@helpovi/auth/bot-access";
+import { NO_PERMISSIONS, readPermissions, writePermissionsIn } from "@helpovi/auth/people";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
 import { asc } from "drizzle-orm";
 import { z } from "zod";
 

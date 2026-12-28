@@ -177,9 +177,9 @@ export const mail: Translated = {
     files: "Uz njega: {{files}}",
   },
   letter: {
-    answer: "Bot {{name}} je na ovo odgovorio u Novogentu. Cijeli razgovor: {{url}}",
-    confirmSubject: "Potvrdite svoju e-mail adresu za Novogent",
+    answer: "Bot {{name}} je na ovo odgovorio u Helpoviju. Cijeli razgovor: {{url}}",
+    confirmSubject: "Potvrdite svoju e-mail adresu za Helpovi",
     confirm:
-      "Zdravo,\n\nako potvrdite adresu {{address}}, s nje možete prosljeđivati e-mail Botu {{name}} i ovdje dobiti odgovor.\n\nOtvorite ovaj link prijavljeni na svoj račun u Novogentu. Vrijedi jedan dan:\n{{url}}\n\nAko ne znate o čemu je riječ, ne radite ništa.",
+      "Zdravo,\n\nako potvrdite adresu {{address}}, s nje možete prosljeđivati e-mail Botu {{name}} i ovdje dobiti odgovor.\n\nOtvorite ovaj link prijavljeni na svoj račun u Helpoviju. Vrijedi jedan dan:\n{{url}}\n\nAko ne znate o čemu je riječ, ne radite ništa.",
   },
 };

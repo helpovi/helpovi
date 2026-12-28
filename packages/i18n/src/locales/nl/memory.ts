@@ -152,7 +152,7 @@ export const memory: Translated = {
       undated: "{{who}} heeft de laatste dag verwijderd",
       forgot: "Vergeten door {{who}}",
       undid: "Wijziging ongedaan gemaakt door {{who}}",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Ongedaan gemaakt",
     },
   },
@@ -199,12 +199,12 @@ export const memory: Translated = {
       "Kies eerst de modellen voor het geheugen. Stel het geheugen daarna in op deze computer of gebruik een Honcho die je al hebt draaien.",
     ownHoncho: "Een Honcho gebruiken die al draait",
     offNotAdmin:
-      "Het geheugen staat uit. Degene die Novogent heeft geïnstalleerd, kan het hier aanzetten.",
+      "Het geheugen staat uit. Degene die Helpovi heeft geïnstalleerd, kan het hier aanzetten.",
     connect: "Aanzetten",
     address: "Adres van Honcho",
     addressHint: "Het adres waarop je Honcho bereikbaar is, zoals https://honcho.example.com.",
     companyWorkspace: "Gedeelde Honcho-werkruimte",
-    companyWorkspaceHint: "De Honcho-werkruimte die alle computers op deze Novogent-server delen.",
+    companyWorkspaceHint: "De Honcho-werkruimte die alle computers op deze Helpovi-server delen.",
     companyKey: "Sleutel van de gedeelde werkruimte",
     privateWorkspace: "Werkruimte van deze computer",
     privateWorkspaceHint:
@@ -223,7 +223,7 @@ export const memory: Translated = {
       "Die werkruimtes gaan niet samen. Elk deel van het geheugen heeft een eigen werkruimte nodig.",
     notReachable: "Op dat adres antwoordt geen Honcho.",
     ownAddress:
-      "Dat is het adres van Novogent dat je aan Honcho geeft. Vul het adres in waarop Honcho zelf bereikbaar is.",
+      "Dat is het adres van Helpovi dat je aan Honcho geeft. Vul het adres in waarop Honcho zelf bereikbaar is.",
     failed: "Het geheugen aanzetten is niet gelukt. Probeer het opnieuw.",
     linked: {
       title: "Andere computers",
@@ -319,7 +319,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Geheugen op deze computer",
-    body: "Novogent installeert Honcho in Docker op de computer waarop Novogent draait, koppelt het en zet het geheugen aan. Van buitenaf is Honcho niet bereikbaar.",
+    body: "Helpovi installeert Honcho in Docker op de computer waarop Helpovi draait, koppelt het en zet het geheugen aan. Van buitenaf is Honcho niet bereikbaar.",
     action: "Geheugen instellen",
     again: "Opnieuw proberen",
     needsModels: "Kies hierboven eerst het denkmodel en het zoekmodel van het geheugen.",
@@ -335,29 +335,29 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Deze Novogent draait zonder installatiemap en kan Honcho dus niet zelf installeren. Gebruik hieronder een Honcho die je zelf draait.",
+        "Deze Helpovi draait zonder installatiemap en kan Honcho dus niet zelf installeren. Gebruik hieronder een Honcho die je zelf draait.",
       unsupported:
-        "Op Linux en macOS installeert Novogent Honcho zelf. Gebruik op deze computer hieronder een Honcho die je zelf draait.",
+        "Op Linux en macOS installeert Helpovi Honcho zelf. Gebruik op deze computer hieronder een Honcho die je zelf draait.",
       noDocker:
         "Het geheugen werkt met Honcho in Docker, en Docker met Compose staat niet op deze computer. Vraag je hoofdbot om het geheugen in te stellen, of installeer Docker zelf en controleer opnieuw.",
       dockerStopped:
         "Docker is geïnstalleerd maar draait niet. Start Docker en controleer opnieuw.",
       dockerDenied:
-        "Docker weigert de gebruiker waaronder Novogent draait. Voeg die gebruiker toe aan de groep docker, start Novogent opnieuw en controleer nog een keer.",
+        "Docker weigert de gebruiker waaronder Helpovi draait. Voeg die gebruiker toe aan de groep docker, start Helpovi opnieuw en controleer nog een keer.",
     },
     problems: {
-      notInstalled: "Deze Novogent draait zonder installatiemap.",
-      unsupported: "Novogent installeert Honcho alleen op Linux en macOS zelf.",
+      notInstalled: "Deze Helpovi draait zonder installatiemap.",
+      unsupported: "Helpovi installeert Honcho alleen op Linux en macOS zelf.",
       noDocker: "Docker met Compose staat niet op deze computer.",
       dockerStopped: "Docker draait niet. Start Docker en probeer het opnieuw.",
-      dockerDenied: "Docker weigert de gebruiker waaronder Novogent draait.",
+      dockerDenied: "Docker weigert de gebruiker waaronder Helpovi draait.",
       memoryOn: "Het geheugen staat al aan.",
       noModels: "Kies eerst het denkmodel en het zoekmodel van het geheugen.",
       portsBusy:
         "Een ander programma gebruikt de poorten die Honcho op deze computer nodig heeft. Maak ze vrij en probeer het opnieuw.",
       download:
         "Honcho downloaden is niet gelukt. Controleer je internetverbinding en probeer het opnieuw.",
-      start: "Honcho is niet gestart. Probeer het opnieuw. In de logs van Novogent staat waarom.",
+      start: "Honcho is niet gestart. Probeer het opnieuw. In de logs van Helpovi staat waarom.",
       timeout: "Honcho heeft niet op tijd geantwoord. Probeer het opnieuw.",
       connect: "Honcho draait, maar het geheugen aanzetten is niet gelukt. Probeer het opnieuw.",
       failed: "Het instellen is gestopt. Probeer het opnieuw.",
@@ -390,7 +390,7 @@ export const memory: Translated = {
     perMillion: "{{price}} per miljoen tokens",
     reads: "leest tot {{tokens}} tokens",
     sizeNote:
-      "Het geheugen zoekt met vectoren van {{dimensions}} getallen. Novogent test het gekozen model eerst en bewaart het alleen als het antwoordt in die grootte.",
+      "Het geheugen zoekt met vectoren van {{dimensions}} getallen. Helpovi test het gekozen model eerst en bewaart het alleen als het antwoordt in die grootte.",
     typeOne: "Een model gebruiken dat niet in de lijst staat",
     embeddingNote:
       "Kies meteen het juiste model: wat al is bewaard, is geïndexeerd met het vorige model en wordt door een nieuw model minder goed gevonden.",

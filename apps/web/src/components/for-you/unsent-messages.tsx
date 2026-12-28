@@ -1,8 +1,8 @@
-import type { LaterMessage } from "@novogent/api/schemas/later";
-import { readableText } from "@novogent/core";
-import { useLater, useLaterWhy, useRoutineWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { LaterMessage } from "@helpovi/api/schemas/later";
+import { readableText } from "@helpovi/core";
+import { useLater, useLaterWhy, useRoutineWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { SendHorizontal } from "lucide-react";
 import { toast } from "sonner";
 

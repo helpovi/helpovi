@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Sleppa",
   welcome: {
-    title: "Kynnstu Novogent",
+    title: "Kynnstu Helpovi",
     body: "Bottar sem vinna fyrir þig á þinni eigin tölvu.",
     start: "Byrja",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Hafðu þetta eftir þínu höfði",
     body: "Veldu tungumál og útlit. Þú getur alltaf breytt því í stillingum.",
     detected: "Valið eftir tungumáli tækisins.",
-    fallback: "Novogent kann ekki tungumál tækisins enn og byrjar því á ensku.",
+    fallback: "Helpovi kann ekki tungumál tækisins enn og byrjar því á ensku.",
     continue: "Halda áfram",
   },
   ready: {
     title: "Verið er að gera allt klárt",
-    body: "Novogent er að tengjast Hermes.",
+    body: "Helpovi er að tengjast Hermes.",
     slow: "Enn í gangi. Fyrsta ræsing getur tekið eina til tvær mínútur.",
     failedTitle: "Ekkert samband við Hermes",
     failedBody:
-      "Novogent-netþjónninn nær ekki sambandi við Hermes. Athugaðu hvort Hermes sé í gangi og reyndu aftur.",
+      "Helpovi-netþjónninn nær ekki sambandi við Hermes. Athugaðu hvort Hermes sé í gangi og reyndu aftur.",
     retry: "Reyna aftur",
     later: "Sleppa í bili",
   },
@@ -43,7 +43,7 @@ export const onboarding: Translated = {
     body: "Þetta er Bottinn sem þú spjallar fyrst við. Þú getur alltaf breytt nafninu.",
   },
   purpose: {
-    title: "Í hvað viltu nota Novogent?",
+    title: "Í hvað viltu nota Helpovi?",
     body: "Valið mótar valmyndina og fyrsta spjallið við Bottann þinn. Allir eiginleikar standa þér opnir.",
     personal: {
       title: "Persónulegur aðstoðarmaður",
@@ -97,7 +97,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Verið er að setja vinnusvæðið upp",
-    body: "Sá sem setti Novogent upp er ekki búinn enn. Þessi síða heldur sjálfkrafa áfram þegar allt er klárt.",
+    body: "Sá sem setti Helpovi upp er ekki búinn enn. Þessi síða heldur sjálfkrafa áfram þegar allt er klárt.",
     model: "Vantar enn: líkan sem Bottarnir geta hugsað með.",
     bot: "Aðalbottinn er enn að gera sig kláran.",
     lookAround: "Skoða sig um samt",

@@ -2,10 +2,10 @@ import {
   ATTACHMENTS_FOLDER,
   UPLOAD_CHUNK_BYTES,
   UPLOAD_MAX_BYTES,
-} from "@novogent/api/schemas/files";
-import type { CardHandling } from "@novogent/api/schemas/board";
-import type { When as Schedule } from "@novogent/api/schemas/routines";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/files";
+import type { CardHandling } from "@helpovi/api/schemas/board";
+import type { When as Schedule } from "@helpovi/api/schemas/routines";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 

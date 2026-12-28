@@ -40,15 +40,15 @@ const withoutFirebase: ConfigPlugin = (config) =>
   });
 
 /** The iOS extension that decrypts a push and shows it while the app is closed. */
-const EXTENSION = "NovogentNotes";
+const EXTENSION = "HelpoviNotes";
 /** Lets the extension read the keys the app keeps (`NoteKeys.swift`). */
-const GROUP = "$(AppIdentifierPrefix)com.novogent.bot.notes";
-const GROUP_KEY = "NovogentKeychainGroup";
+const GROUP = "$(AppIdentifierPrefix)com.helpovi.bot.notes";
+const GROUP_KEY = "HelpoviKeychainGroup";
 /**
  * The relay's origin (ADR-018). It is built into the app and not into its code, because the code a
  * company's server hands out is bundled without knowing whose build it runs in.
  */
-const relay = process.env.NOVOGENT_RELAY;
+const relay = process.env.HELPOVI_RELAY;
 const SOURCES = { "NoteService.swift": "extension", "NoteKeys.swift": "ios" };
 
 const plist = (inside: string) => `<?xml version="1.0" encoding="UTF-8"?>
@@ -61,7 +61,7 @@ ${inside}
 `;
 
 const INFO = plist(`  <key>CFBundleDisplayName</key>
-  <string>Novogent</string>
+  <string>Helpovi</string>
   <key>CFBundleExecutable</key>
   <string>$(EXECUTABLE_NAME)</string>
   <key>CFBundleIdentifier</key>
@@ -149,7 +149,7 @@ const withExtension: ConfigPlugin = (config) =>
         }),
         (result) => {
           result.modResults[GROUP_KEY] = GROUP;
-          if (relay) result.modResults.NovogentRelay = new URL(relay).origin;
+          if (relay) result.modResults.HelpoviRelay = new URL(relay).origin;
           return result;
         },
       ),

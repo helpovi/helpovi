@@ -84,7 +84,7 @@ export const abilities: Translated = {
     installFailed: "Nie udało się jej zainstalować. Spróbuj ponownie.",
     blocked: "Hermes znalazł w niej coś niebezpiecznego, więc nie można jej zainstalować.",
     ownerOnly:
-      "Umiejętności może instalować tylko osoba, która zainstalowała Novogent, bo zawierają pliki napisane przez innych.",
+      "Umiejętności może instalować tylko osoba, która zainstalowała Helpovi, bo zawierają pliki napisane przez innych.",
     trust: {
       builtin: "Wbudowana w Hermesa",
       trusted: "Z zaufanego źródła",
@@ -109,7 +109,7 @@ export const abilities: Translated = {
       "Nie ma jeszcze wtyczek. Dzięki wtyczkom z katalogu Hermesa {{name}} zyska nowe narzędzia.",
     open: "Znajdź wtyczki",
     ownerOnly:
-      "Wtyczki może włączać i wyłączać tylko osoba, która zainstalowała Novogent, bo uruchamiają na serwerze własny kod.",
+      "Wtyczki może włączać i wyłączać tylko osoba, która zainstalowała Helpovi, bo uruchamiają na serwerze własny kod.",
     changeFailed: "Nie udało się zmienić wtyczki {{plugin}}. Spróbuj ponownie.",
     removed: "Wycofana z katalogu Hermesa po zainstalowaniu",
     fromGit: "Zainstalowana z własnego adresu, nie z katalogu",
@@ -184,7 +184,7 @@ export const abilities: Translated = {
         "Nie udało się jej zainstalować. Możliwe, że Hermes odrzucił ją po sprawdzeniu albo nie powiodło się pobieranie.",
       tooNew: "Wymaga nowszego Hermesa niż ten na serwerze.",
       ownerOnly:
-        "Wtyczki może instalować tylko osoba, która zainstalowała Novogent, bo uruchamiają kod napisany przez innych.",
+        "Wtyczki może instalować tylko osoba, która zainstalowała Helpovi, bo uruchamiają kod napisany przez innych.",
       tier: {
         official: "Od twórców Hermesa",
         verified: "Sprawdzona przez Hermesa",
@@ -245,7 +245,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "To jeden tekst dla wszystkich Botów, które z niego korzystają, więc zmienia go tylko właściciel tego obszaru roboczego. Nadal możesz włączać i wyłączać tę umiejętność u swoich Botów.",
     ownerOnly:
-      "Włączyć ją kolejnym Botom może tylko osoba, która zainstalowała Novogent, bo napisał ją ktoś inny.",
+      "Włączyć ją kolejnym Botom może tylko osoba, która zainstalowała Helpovi, bo napisał ją ktoś inny.",
   },
   skill: {
     content: "Treść",
@@ -284,7 +284,7 @@ export const abilities: Translated = {
     setUp: "Skonfiguruj",
     setUpInModels: "Skonfiguruj w Modelach",
     ownerOnly:
-      "Może to włączyć tylko osoba, która zainstalowała Novogent, bo wymaga to instalacji programu na serwerze.",
+      "Może to włączyć tylko osoba, która zainstalowała Helpovi, bo wymaga to instalacji programu na serwerze.",
     settingUp: "{{name}} przygotowuje narzędzie: {{tool}}. To może potrwać kilka minut.",
     changeFailed: "Nie udało się zmienić narzędzia „{{tool}}”. Spróbuj ponownie.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -303,9 +303,9 @@ export const abilities: Translated = {
     loadFailed: "Teraz nie można wczytać usług.",
     none: "Dla tego narzędzia nie ma usług do wyboru.",
     onlyElsewhere:
-      "Każda usługa dla tego narzędzia wymaga logowania, którego Novogent nie może tu przeprowadzić: {{services}}.",
+      "Każda usługa dla tego narzędzia wymaga logowania, którego Helpovi nie może tu przeprowadzić: {{services}}.",
     elsewhere:
-      "Dostępne też z logowaniem, którego Novogent nie może tu przeprowadzić: {{services}}.",
+      "Dostępne też z logowaniem, którego Helpovi nie może tu przeprowadzić: {{services}}.",
     state: {
       ready: "Gotowa do użycia.",
       values: "Wymaga kluczy.",
@@ -320,7 +320,7 @@ export const abilities: Translated = {
     save: "Zapisz",
     saving: "Zapisywanie…",
     ownerOnly:
-      "Usługę może połączyć tylko osoba, która zainstalowała Novogent, bo korzystanie z kluczy może kosztować.",
+      "Usługę może połączyć tylko osoba, która zainstalowała Helpovi, bo korzystanie z kluczy może kosztować.",
     refused: "Hermes nie przyjął jednej z wartości. Sprawdź ją i spróbuj ponownie.",
     failed: "Konfiguracja się nie powiodła. Spróbuj ponownie.",
     stillNeeds: "{{service}} nadal wymaga kluczy.",

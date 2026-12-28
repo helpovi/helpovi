@@ -1,9 +1,9 @@
-import type { TelegramSetup } from "@novogent/api/schemas/messaging";
-import { telegramBotLink, type ChannelSetupsState } from "@novogent/core";
-import { useTelegramToken } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
+import type { TelegramSetup } from "@helpovi/api/schemas/messaging";
+import { telegramBotLink, type ChannelSetupsState } from "@helpovi/core";
+import { useTelegramToken } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
 import { Bot as BotIcon, CircleAlert, Lock, MessagesSquare } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 

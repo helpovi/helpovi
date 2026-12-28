@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import type { Session } from "@novogent/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub, type TranscriptRow } from "@novogent/hermes";
+import type { Session } from "@helpovi/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub, type TranscriptRow } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 
 import { testPerson } from "./access/access.fixtures";
@@ -97,7 +97,7 @@ test("an owner applies their own choices at once, the Bot hears them, and the se
   assert.deepEqual(await answerOffer(signedIn(owner), chat, answer), { outcome: "applied" });
   const { policy } = await readPolicy(store.db);
   assert.deepEqual([policy.advice, policy.spendLimitCents], ["always", 1250]);
-  assert.match(told[0] ?? "", /^\[Novogent settings call-1 applied\]\n/);
+  assert.match(told[0] ?? "", /^\[Helpovi settings call-1 applied\]\n/);
   assert.match(told[0] ?? "", /spendLimit: \$12\.5/);
   assert.match(told[0] ?? "", /differently from you for spendLimit/);
   assert.deepEqual((await readRecord(store.db))?.settled, { preferences: "done" });
@@ -155,7 +155,7 @@ test("an owner who declines keeps every setting, and the step counts as skipped"
     { outcome: "declined" },
   );
   assert.equal((await readPolicy(store.db)).updatedAt, null);
-  assert.match(told[0] ?? "", /^\[Novogent settings call-3 declined\]\n/);
+  assert.match(told[0] ?? "", /^\[Helpovi settings call-3 declined\]\n/);
   assert.deepEqual((await readRecord(store.db))?.settled, { preferences: "skipped" });
 });
 

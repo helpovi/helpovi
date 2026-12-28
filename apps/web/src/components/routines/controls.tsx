@@ -1,7 +1,7 @@
-import { dayPreset, EVERY_DAY, WEEKDAYS, WEEKENDS, weekdayName, weekOrder } from "@novogent/core";
-import type { Weekday } from "@novogent/api/schemas/routines";
-import { useTranslation } from "@novogent/i18n";
-import { Input } from "@novogent/ui/components/field";
+import { dayPreset, EVERY_DAY, WEEKDAYS, WEEKENDS, weekdayName, weekOrder } from "@helpovi/core";
+import type { Weekday } from "@helpovi/api/schemas/routines";
+import { useTranslation } from "@helpovi/i18n";
+import { Input } from "@helpovi/ui/components/field";
 import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 
 import { lineKey } from "@/lib/arrow-keys";

@@ -104,7 +104,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Nøkler",
-    note: "Her ligger nøklene {{name}} har fått fra tilkoblinger og tjenester, sammen med dem du legger til for kommandoer. Novogent viser aldri verdien av en nøkkel.",
+    note: "Her ligger nøklene {{name}} har fått fra tilkoblinger og tjenester, sammen med dem du legger til for kommandoer. Helpovi viser aldri verdien av en nøkkel.",
     empty:
       "Ingen nøkler ennå. Når {{name}} legger til en tilkobling som krever en nøkkel, vises den her. Du kan også legge til en nøkkel selv for et skript eller en kommando.",
     add: "Legg til nøkkel",

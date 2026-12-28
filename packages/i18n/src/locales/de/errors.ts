@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Für ein neues Konto brauchst du eine Einladung. Frag die Person, die Novogent eingerichtet hat, nach einem Link.",
+    "Für ein neues Konto brauchst du eine Einladung. Frag die Person, die Helpovi eingerichtet hat, nach einem Link.",
   invitationInvalid:
     "Dieser Einladungslink funktioniert nicht. Prüfe, ob du ihn vollständig kopiert hast, oder frag nach einem neuen.",
   invitationExpired: "Diese Einladung ist abgelaufen. Frag nach einem neuen Link.",
@@ -21,7 +21,7 @@ export const errors: Translated = {
   passkeyCancelled:
     "Das Passkey-Fenster wurde geschlossen. Versuch es noch einmal, wenn du so weit bist.",
   passkeyWrongAddress:
-    "Passkeys funktionieren nur unter der Hauptadresse dieses Workspace. Öffne Novogent dort oder verwende dein Passwort.",
+    "Passkeys funktionieren nur unter der Hauptadresse dieses Workspace. Öffne Helpovi dort oder verwende dein Passwort.",
   passkeyExists: "Auf diesem Gerät gibt es schon einen Passkey für dieses Konto.",
   passkeyNotRecognized:
     "Dieser Passkey ist hier nicht mehr registriert. Melde dich mit deinem Passwort an und füge dann einen neuen hinzu.",
@@ -39,7 +39,7 @@ export const errors: Translated = {
   forbidden: "Dein Konto darf das nicht. Frag einen Admin.",
   unknown: "Etwas ist schiefgelaufen. Versuch es noch einmal.",
   page: "Diese Seite konnte nicht geöffnet werden.",
-  pageUpdated: "Novogent wurde aktualisiert. Die neue Version wird geladen…",
+  pageUpdated: "Helpovi wurde aktualisiert. Die neue Version wird geladen…",
   pageRetry: "Neu laden",
   noPage: "Unter dieser Adresse gibt es nichts.",
   noPageBody: "Der Link ist vielleicht alt, oder es fehlt ein Teil davon.",

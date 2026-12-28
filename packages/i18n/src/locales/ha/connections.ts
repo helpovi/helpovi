@@ -5,7 +5,7 @@ export const connections: Translated = {
   intro:
     "Haɗe-haɗen da Bot {{name}} zai iya amfani da su domin ku. Sau ɗaya kuke shiga kowannensu.",
   insecure:
-    "Yawancin haɗe-haɗe na buƙatar https ko wannan kwamfutar kafin a shiga. Ku buɗe Novogent ta https don haɗa su.",
+    "Yawancin haɗe-haɗe na buƙatar https ko wannan kwamfutar kafin a shiga. Ku buɗe Helpovi ta https don haɗa su.",
   search: "Bincika haɗe-haɗe",
   noMatch: "Babu haɗin da ya dace da “{{query}}”.",
   onBot: "Na {{name}}",
@@ -38,7 +38,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "Ana buɗe {{service}}…",
-    signInNote: "A shafin {{service}} za ku shiga. Novogent ba ya ganin kalmar sirrinku.",
+    signInNote: "A shafin {{service}} za ku shiga. Helpovi ba ya ganin kalmar sirrinku.",
     openNote: "{{service}} na fara aiki da zarar kun ƙara shi; babu inda za ku shiga.",
     signingIn: "Ku shiga a shafin {{service}}, sannan ku dawo nan.",
     openAgain: "Sake buɗe shafin shiga",
@@ -71,7 +71,7 @@ export const connections: Translated = {
     partner:
       "{{app}} na haɗuwa ta Nous Research, masu yin Hermes. Abin da Bot ke karantawa ko canzawa a can na wucewa ta servers nasu. Haɗawa kyauta ce.",
     asked:
-      "Yayin da asusu ke haɗe, Novogent na tambayar Nous Research kusan sau ɗaya a awa, da kuma jim kaɗan kafin aikin kullum da ke amfani da shi, ko har yanzu an shiga. Ba ya karanta imel, kalanda ko saƙonninku.",
+      "Yayin da asusu ke haɗe, Helpovi na tambayar Nous Research kusan sau ɗaya a awa, da kuma jim kaɗan kafin aikin kullum da ke amfani da shi, ko har yanzu an shiga. Ba ya karanta imel, kalanda ko saƙonninku.",
     signInWith: "Shiga da {{service}}",
     asking: "Ana neman shafin shiga…",
     waiting:
@@ -169,8 +169,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Wannan sabis ɗin bai yarda Hermes ya shiga ba tukuna.",
     insecure:
-      "Wannan sabis ɗin na bari a shiga ne kawai ta adireshi mai tsaro. Ku buɗe Novogent ta https don haɗa shi.",
-    returnRefused: "Wannan sabis ɗin bai karɓi adireshin Novogent ba.",
+      "Wannan sabis ɗin na bari a shiga ne kawai ta adireshi mai tsaro. Ku buɗe Helpovi ta https don haɗa shi.",
+    returnRefused: "Wannan sabis ɗin bai karɓi adireshin Helpovi ba.",
     expired: "Shigar ta daɗe da yawa. Ku sake gwadawa.",
     rejected: "An soke shigar a shafin sabis ɗin.",
     failed: "An kasa haɗa shi. Ku sake gwadawa nan da ɗan lokaci.",
@@ -204,14 +204,14 @@ export const connections: Translated = {
   return: {
     title: "Shiga",
     finishing: "Ana kammala shiga…",
-    received: "Kun shiga {{service}}. Kuna iya rufe wannan tab ɗin ku koma Novogent.",
-    expired: "Wannan shigar ta ƙare. Ku koma Novogent, ku sake haɗa {{service}}.",
+    received: "Kun shiga {{service}}. Kuna iya rufe wannan tab ɗin ku koma Helpovi.",
+    expired: "Wannan shigar ta ƙare. Ku koma Helpovi, ku sake haɗa {{service}}.",
     used: "An riga an kammala wannan shigar. Kuna iya rufe wannan tab ɗin.",
     refused: "Wani dabam ne ya fara wannan shigar. Ku haɗa {{service}} daga asusunku.",
-    signedOut: "Ku shiga Novogent a wannan burauzar, sannan ku sake haɗa {{service}}.",
-    failed: "An kasa kammala shiga. Ku koma Novogent, ku sake gwadawa.",
+    signedOut: "Ku shiga Helpovi a wannan burauzar, sannan ku sake haɗa {{service}}.",
+    failed: "An kasa kammala shiga. Ku koma Helpovi, ku sake gwadawa.",
     denied: "An soke shigar a shafin {{service}}.",
-    goBack: "Koma Novogent",
+    goBack: "Koma Helpovi",
   },
   card: {
     title_one: "{{name}} na son ƙara haɗi",

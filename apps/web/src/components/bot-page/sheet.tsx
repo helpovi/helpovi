@@ -1,6 +1,6 @@
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui/components/button";
-import { PopupLayer } from "@novogent/ui/hooks/use-popup-layer";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui/components/button";
+import { PopupLayer } from "@helpovi/ui/hooks/use-popup-layer";
 import { X } from "lucide-react";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 

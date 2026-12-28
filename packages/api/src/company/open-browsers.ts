@@ -1,7 +1,7 @@
-import { followAccess, readGrants } from "@novogent/auth/bot-access";
-import type { Database } from "@novogent/db";
-import { botReach, openBrowser } from "@novogent/db/schema/access";
-import { user } from "@novogent/db/schema/auth";
+import { followAccess, readGrants } from "@helpovi/auth/bot-access";
+import type { Database } from "@helpovi/db";
+import { botReach, openBrowser } from "@helpovi/db/schema/access";
+import { user } from "@helpovi/db/schema/auth";
 import { and, eq, inArray, isNull, or } from "drizzle-orm";
 
 import type { OpenBrowser } from "../schemas/repairs";

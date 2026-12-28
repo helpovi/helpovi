@@ -31,7 +31,7 @@ const tag = randomBytes(3).toString("hex");
 const cloud = `cloud-${tag}`;
 const remote = `remote-${tag}`;
 const PERSON = `Smoke place ${tag}`;
-const RULE_FILE = join(devHermesHome, "novogent", "work-place.json");
+const RULE_FILE = join(devHermesHome, "helpovi", "work-place.json");
 const MACHINES_FILE = join(devHermesHome, "gateway-connections.json");
 const MACHINE = `Build box ${tag}`;
 

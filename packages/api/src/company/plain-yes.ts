@@ -1,4 +1,4 @@
-import type { decision } from "@novogent/db/schema/company";
+import type { decision } from "@helpovi/db/schema/company";
 
 import { FROM_NOW_ON } from "../schemas/company";
 import { ALLOW, ownerActionOf } from "./owner-action";

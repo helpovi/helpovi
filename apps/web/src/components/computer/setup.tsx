@@ -1,6 +1,6 @@
-import type { ComputerView } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
+import type { ComputerView } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
 import { Check, Copy, Monitor, TriangleAlert } from "lucide-react";
 import { Fragment, useState, type FormEvent } from "react";
 

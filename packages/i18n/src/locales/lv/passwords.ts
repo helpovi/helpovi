@@ -107,7 +107,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Atslēgas",
-    note: "Šeit glabājas atslēgas, ko {{name}} saņem no savienojumiem un pakalpojumiem, kā arī tās, ko pievienojat Bota komandām. Novogent nekad nerāda atslēgas vērtību.",
+    note: "Šeit glabājas atslēgas, ko {{name}} saņem no savienojumiem un pakalpojumiem, kā arī tās, ko pievienojat Bota komandām. Helpovi nekad nerāda atslēgas vērtību.",
     empty:
       "Atslēgu vēl nav. Kad {{name}} pievienos savienojumu, kam vajadzīga atslēga, tā parādīsies šeit. Skriptam vai komandai atslēgu var pievienot arī uzreiz.",
     add: "Pievienot atslēgu",

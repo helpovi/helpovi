@@ -172,9 +172,9 @@ export const mail: Catalog["mail"] = {
     files: "Yanında: {{files}}",
   },
   letter: {
-    answer: "{{name}} bunu Novogent'te cevapladı. Konuşmanın tamamı: {{url}}",
-    confirmSubject: "Novogent için e-posta adresini onayla",
+    answer: "{{name}} bunu Helpovi'de cevapladı. Konuşmanın tamamı: {{url}}",
+    confirmSubject: "Helpovi için e-posta adresini onayla",
     confirm:
-      "Merhaba,\n\n{{address}} adresini onaylarsan oradan {{name}} adlı Bot’a e-posta iletebilir, cevabını yine burada alabilirsin.\n\nBu bağlantıyı kendi Novogent hesabınla giriş yapmışken aç. Bir gün geçerli:\n{{url}}\n\nBunun ne olduğunu bilmiyorsan hiçbir şey yapma.",
+      "Merhaba,\n\n{{address}} adresini onaylarsan oradan {{name}} adlı Bot’a e-posta iletebilir, cevabını yine burada alabilirsin.\n\nBu bağlantıyı kendi Helpovi hesabınla giriş yapmışken aç. Bir gün geçerli:\n{{url}}\n\nBunun ne olduğunu bilmiyorsan hiçbir şey yapma.",
   },
 };

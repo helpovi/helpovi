@@ -10,7 +10,7 @@ export const NEVER_WHAT = ["send", "remove", "tool"] as const;
 export const NEVER_TO = ["anyone", "these", "others"] as const;
 
 /**
- * One thing Bots never do, whatever they read or decide (ADR-024). Novogent's Hermes plugin refuses
+ * One thing Bots never do, whatever they read or decide (ADR-024). Helpovi's Hermes plugin refuses
  * the calls (hermes-plugin/never.py). A Bot may add a rule and only a person takes one away.
  */
 export const neverRule = sqliteTable("never_rule", {

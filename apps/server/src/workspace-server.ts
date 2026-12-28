@@ -4,11 +4,11 @@ import { dirname, join } from "node:path";
 import { serve, type ServerType } from "@hono/node-server";
 import { ORPCError } from "@orpc/server";
 
-import { readAppearance } from "@novogent/api/company/appearance";
-import type { WorkspaceManager } from "@novogent/api/context";
-import { NOVOGENT_VERSION } from "@novogent/api/version";
-import { hasAccount } from "@novogent/auth/access";
-import { hermesRoot } from "@novogent/hermes/install";
+import { readAppearance } from "@helpovi/api/company/appearance";
+import type { WorkspaceManager } from "@helpovi/api/context";
+import { HELPOVI_VERSION } from "@helpovi/api/version";
+import { hasAccount } from "@helpovi/auth/access";
+import { hermesRoot } from "@helpovi/hermes/install";
 import {
   adoptWorkspaces,
   layoutOf,
@@ -21,9 +21,9 @@ import {
   type Layout,
   type WorkspaceEntry,
   type WorkspaceSource,
-} from "@novogent/installer";
-import { recoverInstalledRestore } from "@novogent/installer/backup";
-import { isStartRefused, requireCompanyData } from "@novogent/installer/company-data";
+} from "@helpovi/installer";
+import { recoverInstalledRestore } from "@helpovi/installer/backup";
+import { isStartRefused, requireCompanyData } from "@helpovi/installer/company-data";
 
 import { workspaceApplication, type WorkspaceApplication } from "./application";
 import type { CoercedEnvSchema } from "./env";
@@ -73,7 +73,7 @@ async function listen(port: number, hostname: string | undefined, resolve: Resol
 
 /**
  * The same port on IPv6 loopback. A browser may try `::1` before `127.0.0.1` for `localhost`, so a
- * port left open there lets another account of this computer answer in Novogent's place. A taken
+ * port left open there lets another account of this computer answer in Helpovi's place. A taken
  * port stops the start; a computer without IPv6 has nothing to take.
  */
 async function listenOnIPv6Loopback(port: number, resolve: Resolve) {
@@ -93,12 +93,12 @@ async function stopListening(server: ServerType) {
 }
 
 function runtimeSource(env: CoercedEnvSchema, port: number): WorkspaceSource | undefined {
-  const home = env.NOVOGENT_HOME;
+  const home = env.HELPOVI_HOME;
   if (!home) return;
   const layout = layoutOf(home);
   const state = readState(layout);
   const runtime = state ?? {
-    version: NOVOGENT_VERSION,
+    version: HELPOVI_VERSION,
     language: "en" as const,
     service: "none" as const,
     node: {
@@ -120,12 +120,12 @@ function runtimeSource(env: CoercedEnvSchema, port: number): WorkspaceSource | u
     port,
     runtime,
     plugin: join(
-      existsSync(layout.current) ? layout.current : dirname(env.NOVOGENT_WEB_DIR ?? process.cwd()),
+      existsSync(layout.current) ? layout.current : dirname(env.HELPOVI_WEB_DIR ?? process.cwd()),
       "hermes-plugin",
     ),
     protectedPaths: [
       env.DATABASE_URL.replace(/^file:/, ""),
-      env.NOVOGENT_WORKSPACE || join(home, "workspace"),
+      env.HELPOVI_WORKSPACE || join(home, "workspace"),
       hermesRoot({ home: env.HERMES_HOME }),
       env.HERMES_GATEWAY_LOCK_DIR || layout.hermesLocks,
     ],
@@ -184,10 +184,10 @@ export async function startWorkspaceServer(env: CoercedEnvSchema) {
       // The proxy in front of this server's one public port also carries every workspace's visitors.
       TRUSTED_PROXIES: [env.TRUSTED_PROXIES, settings.TRUSTED_PROXIES].filter(Boolean).join(","),
       NODE_ENV: env.NODE_ENV,
-      NOVOGENT_WEB_DIR: env.NOVOGENT_WEB_DIR,
-      NOVOGENT_PHONE_DIR: env.NOVOGENT_PHONE_DIR,
-      NOVOGENT_TEMPLATES_DIR: env.NOVOGENT_TEMPLATES_DIR,
-      NOVOGENT_MIGRATIONS_DIR: env.NOVOGENT_MIGRATIONS_DIR,
+      HELPOVI_WEB_DIR: env.HELPOVI_WEB_DIR,
+      HELPOVI_PHONE_DIR: env.HELPOVI_PHONE_DIR,
+      HELPOVI_TEMPLATES_DIR: env.HELPOVI_TEMPLATES_DIR,
+      HELPOVI_MIGRATIONS_DIR: env.HELPOVI_MIGRATIONS_DIR,
     };
     const external = browserHosts(config);
     external.delete(local);
@@ -262,7 +262,7 @@ export async function startWorkspaceServer(env: CoercedEnvSchema) {
       const app = mounted.get(id);
       if (!app || id === "main") return null;
       const url = workspaceOrigin(id, port);
-      const code = app.env.NOVOGENT_OWNER_CODE;
+      const code = app.env.HELPOVI_OWNER_CODE;
       return code && !(await hasAccount(app.db)) ? setupLink(url, code) : url;
     },
   };

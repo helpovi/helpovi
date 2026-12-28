@@ -6,7 +6,7 @@ import {
   type AskAnswer,
   type BotConnection,
   type HermesHub,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { z } from "zod";
 
 import { askAnswerSchema, askSchema } from "../schemas/chat";

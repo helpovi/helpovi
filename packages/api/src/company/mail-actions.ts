@@ -1,4 +1,4 @@
-import { mailAddress, type HermesHub } from "@novogent/hermes";
+import { mailAddress, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { secret } from "../schemas/secret";

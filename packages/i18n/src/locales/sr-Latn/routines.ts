@@ -77,7 +77,7 @@ export const routines: Translated = {
     unread: "Pokreće se ređe, jer je niko nije čitao od: {{date}}",
     unreadPaused: "Pauzirana, jer je niko nije čitao od: {{date}}",
     unreadHelp:
-      "Ponovo se pokreće u uobičajeno vreme čim neko otvori neki rezultat ili ćaskanje Bota, a onda odmah jednom za ono što je izostalo. Novogent čuva da je neko čitao, nikad ko.",
+      "Ponovo se pokreće u uobičajeno vreme čim neko otvori neki rezultat ili ćaskanje Bota, a onda odmah jednom za ono što je izostalo. Helpovi čuva da je neko čitao, nikad ko.",
     asBefore: "Pokreći kao pre",
     skip: "Preskoči ovo pokretanje",
     skipFor: "Preskoči ovo pokretanje: {{routine}}",
@@ -356,7 +356,7 @@ export const routines: Translated = {
     watches: "Prati",
     watchesPage: "{{page}}. Pokretanje budi Bota samo kad se ova stranica promeni.",
     runsFirst: "Prvo se pokreće",
-    runsFirstOutside: "{{file}} (podešeno van Novogenta)",
+    runsFirstOutside: "{{file}} (podešeno van Helpovija)",
     runsFirstChanged:
       "Fajl, ili neki pored njega, promenjen je posle podešavanja, pa se ne pokreće dok ga vlasnik ponovo ne sačuva.",
     afterChanges: {

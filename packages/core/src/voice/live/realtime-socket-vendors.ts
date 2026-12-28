@@ -1,4 +1,4 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
 /**
  * The per-vendor rows of the shared OpenAI-Realtime-shaped WebSocket transport
  * (`realtime-socket-live.ts`): how each engine authenticates the socket, says a

@@ -81,7 +81,7 @@ export const abilities: Translated = {
     installFailed: "Det gick inte att installera. Försök igen.",
     blocked: "Hermes hittade något farligt i den, så den går inte att installera.",
     ownerOnly:
-      "Bara den som installerade Novogent kan installera färdigheter, eftersom det lägger till filer som andra har skrivit.",
+      "Bara den som installerade Helpovi kan installera färdigheter, eftersom det lägger till filer som andra har skrivit.",
     trust: {
       builtin: "Följer med Hermes",
       trusted: "Från en betrodd källa",
@@ -105,7 +105,7 @@ export const abilities: Translated = {
     empty: "Inga tillägg än. Tillägg från Hermes katalog ger {{name}} nya verktyg.",
     open: "Hitta tillägg",
     ownerOnly:
-      "Bara den som installerade Novogent kan slå på eller stänga av tillägg, eftersom de kör egen kod på servern.",
+      "Bara den som installerade Helpovi kan slå på eller stänga av tillägg, eftersom de kör egen kod på servern.",
     changeFailed: "Det gick inte att ändra {{plugin}}. Försök igen.",
     removed: "Borttaget ur Hermes katalog efter installationen",
     fromGit: "Installerat från en egen adress, inte från katalogen",
@@ -175,7 +175,7 @@ export const abilities: Translated = {
         "Det gick inte att installera. Hermes kan ha nekat tillägget efter kontrollen, eller så misslyckades nedladdningen.",
       tooNew: "Tillägget kräver en nyare version av Hermes än den på servern.",
       ownerOnly:
-        "Bara den som installerade Novogent kan installera tillägg, eftersom de kör kod som andra har skrivit.",
+        "Bara den som installerade Helpovi kan installera tillägg, eftersom de kör kod som andra har skrivit.",
       tier: {
         official: "Gjort av Hermes",
         verified: "Kontrollerat av Hermes",
@@ -237,7 +237,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Det är en och samma text för alla Botar som använder den, så bara en ägare av arbetsytan kan ändra den. Du kan ändå slå på eller stänga av den för dina Botar.",
     ownerOnly:
-      "Bara den som installerade Novogent kan slå på den för fler Botar, eftersom andra har skrivit den.",
+      "Bara den som installerade Helpovi kan slå på den för fler Botar, eftersom andra har skrivit den.",
   },
   skill: {
     content: "Innehåll",
@@ -274,7 +274,7 @@ export const abilities: Translated = {
     setUp: "Ställ in",
     setUpInModels: "Ställ in under Modeller",
     ownerOnly:
-      "Bara den som installerade Novogent kan slå på det här, eftersom det installerar ett program på servern.",
+      "Bara den som installerade Helpovi kan slå på det här, eftersom det installerar ett program på servern.",
     settingUp: "{{name}} gör i ordning {{tool}}. Det kan ta några minuter.",
     changeFailed: "Det gick inte att ändra {{tool}}. Försök igen.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -293,8 +293,8 @@ export const abilities: Translated = {
     loadFailed: "Det går inte att ladda tjänsterna just nu.",
     none: "Det finns ingen tjänst att välja för det här verktyget.",
     onlyElsewhere:
-      "Alla tjänster för det här kräver en inloggning som Novogent inte kan göra här: {{services}}.",
-    elsewhere: "Finns också, men med en inloggning som Novogent inte kan göra här: {{services}}.",
+      "Alla tjänster för det här kräver en inloggning som Helpovi inte kan göra här: {{services}}.",
+    elsewhere: "Finns också, men med en inloggning som Helpovi inte kan göra här: {{services}}.",
     state: {
       ready: "Redo att användas.",
       values: "Behöver sina nycklar.",
@@ -309,7 +309,7 @@ export const abilities: Translated = {
     save: "Spara",
     saving: "Sparar…",
     ownerOnly:
-      "Bara den som installerade Novogent kan ansluta en tjänst, eftersom det kan kosta pengar att använda tjänstens nycklar.",
+      "Bara den som installerade Helpovi kan ansluta en tjänst, eftersom det kan kosta pengar att använda tjänstens nycklar.",
     refused: "Hermes godtog inte ett av värdena. Kontrollera det och försök igen.",
     failed: "Det gick inte att ställa in. Försök igen.",
     stillNeeds: "{{service}} behöver fortfarande sina nycklar.",

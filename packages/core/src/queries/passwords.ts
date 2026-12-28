@@ -4,8 +4,8 @@ import {
   newKeyNameSchema,
   type PasswordFailure,
   type PasswordItem,
-} from "@novogent/api/schemas/passwords";
-import { joinList, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/passwords";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 

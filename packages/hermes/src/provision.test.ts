@@ -9,7 +9,7 @@ import { ProfileRefused } from "./profiles";
 import { begin, completed, finishPlugin } from "./provision";
 
 test("a name a renamed Bot left makes a new Bot, and one still being deleted does not", async (t) => {
-  const home = await mkdtemp(join(tmpdir(), "novogent-making-"));
+  const home = await mkdtemp(join(tmpdir(), "helpovi-making-"));
   const hub = new HermesHub({ install: { home, bin: "unused", agentDir: home } });
   t.after(async () => {
     await hub.close();
@@ -33,7 +33,7 @@ test("a name a renamed Bot left makes a new Bot, and one still being deleted doe
 });
 
 test("the receiving home resumes a matching request only on its original directory", async (t) => {
-  const home = await mkdtemp(join(tmpdir(), "novogent-making-"));
+  const home = await mkdtemp(join(tmpdir(), "helpovi-making-"));
   const install = { home, bin: "unused", agentDir: home };
   const first = new HermesHub({ install });
   const resumed = new HermesHub({ install });
@@ -64,7 +64,7 @@ test("the receiving home resumes a matching request only on its original directo
   });
   for (const step of ["model", "company", "finish"] as const)
     await completed(resumed, "clerk", key, step, "saved");
-  assert.deepEqual(await readdir(join(home, "novogent")), []);
+  assert.deepEqual(await readdir(join(home, "helpovi")), []);
   await assert.rejects(begin(first, "clerk", key, refuse), ProfileRefused);
   await rename(dir, join(home, "retired"));
   const second = await begin(resumed, "clerk", key, () => mkdir(dir));

@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -9,7 +9,7 @@ import { installUpdate, type UpdateStatus } from "@/lib/desktop";
 
 /**
  * What the desktop app offers to install: its own update once `ready`, which also updates this
- * computer's Novogent when one is installed (`server`), else this computer's Novogent alone when it
+ * computer's Helpovi when one is installed (`server`), else this computer's Helpovi alone when it
  * runs an older build than the app carries.
  */
 export type UpdateOffer =
@@ -44,7 +44,7 @@ export function UpdateSheet({
   const { t } = useTranslation();
   const [pending, setPending] = useState(false);
   const [problem, setProblem] = useState<"nothing" | "failed" | null>(null);
-  // The server restarts on this update, so Novogent is away for a while and What's new follows.
+  // The server restarts on this update, so Helpovi is away for a while and What's new follows.
   const server = offer.kind === "local" || offer.server;
 
   const change = (next: boolean) => {

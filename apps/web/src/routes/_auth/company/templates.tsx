@@ -1,13 +1,13 @@
-import type { CompanySummary } from "@novogent/api/schemas/plans";
+import type { CompanySummary } from "@helpovi/api/schemas/plans";
 import {
   useAccessStatus,
   useCompanyTemplate,
   useTemplateCatalog,
   useTemplateTeam,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { mainActionClass, MainActionIcon } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { mainActionClass, MainActionIcon } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 

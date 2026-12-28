@@ -8,7 +8,7 @@ import {
   NoSuchTopic,
   TopicTitleTaken,
   type Topic,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 
 import { executeTopic, topicAction, topicResult } from "./topic-actions";
 

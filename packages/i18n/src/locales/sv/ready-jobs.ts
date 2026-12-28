@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Kräver en Google-kalender",
     signInMail: "Gmail-kontot kräver ny inloggning",
     signInCalendar: "Google-kalendern kräver ny inloggning",
-    askOwner: "Be en ägare av det här Novogent att ansluta det.",
+    askOwner: "Be en ägare av det här Helpovi att ansluta det.",
     unread: "Det gick inte att kontrollera kontona",
     done: "Redan inställt med {{bots}}",
   },
@@ -95,7 +95,7 @@ export const readyJobs: Translated = {
       "Ska den här Boten då och då titta igenom dina anslutna konton och berätta vad som väntar på dig?",
     does: "Den läser den anslutna e-posten och kalendern och tar upp högst ett kort varje gång, bara för dig.",
     never:
-      "Novogent nekar allt annat under en titt: den skickar inget, ändrar inget och öppnar ingen webbplats. Den kan lägga ett utkast i din brevlåda.",
+      "Helpovi nekar allt annat under en titt: den skickar inget, ändrar inget och öppnar ingen webbplats. Den kan lägga ett utkast i din brevlåda.",
     cost: "Varje titt använder lite av ditt AI-konto, varje dag.",
     often: "Hur ofta om dagen?",
     times_one: "En gång",
@@ -140,9 +140,9 @@ export const readyJobs: Translated = {
     loadError: "Det går inte att ladda sidan just nu. Försök igen.",
     learn: {
       title: "Lär av mejl du har skickat",
-      text: "Novogent läser {{count}} konversationer du har svarat i, stannar och visar vad det har lärt sig. Du behåller, ändrar eller raderar varje del. Ingen Bot använder något du inte har behållit.",
+      text: "Helpovi läser {{count}} konversationer du har svarat i, stannar och visar vad det har lärt sig. Du behåller, ändrar eller raderar varje del. Ingen Bot använder något du inte har behållit.",
       privacy:
-        "AI-tjänsten som {{bot}} använder läser de här mejlen. Novogent döljer först adresser, långa nummer och namn det känner igen och sparar inget mejl.",
+        "AI-tjänsten som {{bot}} använder läser de här mejlen. Helpovi döljer först adresser, långa nummer och namn det känner igen och sparar inget mejl.",
       mailbox: "Brevlåda",
       by: "Vilka konversationer?",
       byLabel: "En etikett",
@@ -163,7 +163,7 @@ export const readyJobs: Translated = {
       ask: "Ingen av dina Botar har en brevlåda än. Be en ägare av arbetsytan att ansluta en.",
       open: "Öppna anslutningar",
       notOwn:
-        "Novogent kan inte se att {{mailbox}} är din, och bara den som loggade in på en brevlåda får låta den läsas. Är den din, ta bort den under Anslutningar och logga in igen själv.",
+        "Helpovi kan inte se att {{mailbox}} är din, och bara den som loggade in på en brevlåda får låta den läsas. Är den din, ta bort den under Anslutningar och logga in igen själv.",
       notOwnAsk:
         "Någon annan loggade in på brevlådan som dina Botar använder, och bara den personen får låta den läsas. Brevlådor ansluts av ägarna av arbetsytan.",
       nameless:
@@ -205,14 +205,14 @@ export const readyJobs: Translated = {
     forgotten: "Allt som lärts av dina mejl har raderats.",
     offer: {
       title: "Lära sig hur du svarar?",
-      text: "Novogent kan läsa 30 konversationer du har svarat i, så att utkasten låter som du. Du väljer vilka och kontrollerar vad det har lärt sig. Botens AI-tjänst läser mejlen.",
+      text: "Helpovi kan läsa 30 konversationer du har svarat i, så att utkasten låter som du. Du väljer vilka och kontrollerar vad det har lärt sig. Botens AI-tjänst läser mejlen.",
       open: "Se hur det går till",
       notNow: "Inte nu",
     },
     trouble: {
       signIn: "Inloggningen till brevlådan har gått ut. Logga in igen under Botens anslutningar.",
-      unreadable: "E-posttjänsten gav inget svar som Novogent kunde läsa. Försök igen.",
-      account: "En annan brevlåda än den du valde svarade, så Novogent stannade och sparade inget.",
+      unreadable: "E-posttjänsten gav inget svar som Helpovi kunde läsa. Försök igen.",
+      account: "En annan brevlåda än den du valde svarade, så Helpovi stannade och sparade inget.",
       signedOut: "Botens AI-konto är inte inloggat. Logga in igen under Inställningar, Modeller.",
       model: "Botens AI-tjänst gav inget användbart svar. Försök igen.",
       interrupted: "Läsningen avbröts. Försök igen.",

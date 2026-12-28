@@ -5,7 +5,7 @@ export const readiness: Translated = {
   introMember: "Kas čia jau paruošta ir ko dar trūksta. Tai, ko trūksta, užbaigs savininkas.",
   ask: "Tegul sąranką užbaigia {{main}}",
   draft:
-    "Užbaik „Novogent“ sąranką: patikrink, kas jau paruošta, nustatyk, ką gali, ir pasakyk, ką galiu padaryti tik aš.",
+    "Užbaik „Helpovi“ sąranką: patikrink, kas jau paruošta, nustatyk, ką gali, ir pasakyk, ką galiu padaryti tik aš.",
   failed: "Šiuo metu nepavyksta patikrinti, kas jau paruošta.",
   allSet: "Viskas, ką reikėjo nustatyti, nustatyta.",
   todo_one: "Liko atlikti: {{count}}",
@@ -30,7 +30,7 @@ export const readiness: Translated = {
     start: "Pradėti sąranką pokalbyje",
     again: "Pradėti sąranką iš naujo",
     startLine: "{{main}} pradeda nuo jums skirto darbo, o kitus pasiūlo, kai tampa aktualu.",
-    draft: "Tęskime „Novogent“ sąranką.",
+    draft: "Tęskime „Helpovi“ sąranką.",
     failed: "Nepavyko pakeisti sąrankos. Bandykite dar kartą.",
   },
   groups: {
@@ -88,9 +88,9 @@ export const readiness: Translated = {
     memoryOutside: "Išjungta. Prie šio serverio jungiama kitur veikianti atminties paslauga.",
     memorySettingUp: "Nustatoma šiame serveryje.",
     memorySetupFailed: "Nustatyti šiame serveryje nepavyko.",
-    remoteReady: "„Novogent“ pasiekiamas iš bet kur.",
+    remoteReady: "„Helpovi“ pasiekiamas iš bet kur.",
     remoteLan: "Tik šiame tinkle.",
-    remoteLocal: "„Novogent“ pasiekiamas tik iš šio kompiuterio.",
+    remoteLocal: "„Helpovi“ pasiekiamas tik iš šio kompiuterio.",
     remoteNotInstalled: "Nustatoma ten, kur veikia šis serveris.",
     backupsReady: "Įjungta, viena kopija laikoma ne šiame kompiuteryje.",
     backupsNoKey: "Išjungta, kol bus sukurtas atkūrimo raktas.",
@@ -116,8 +116,8 @@ export const readiness: Translated = {
     hermesUpdateElsewhere:
       "Išleista naujesnė versija. „Hermes“ atnaujina programa, kuri jį paleidžia.",
     hermesUntested:
-      "Šiam „Novogent“ įdiegta versija tinka. Jau išleista naujesnė, bet ji dar neišbandyta.",
-    hermesAffects: "Dėl įdiegtos versijos neveikia kai kurios „Novogent“ dalys.",
+      "Šiam „Helpovi“ įdiegta versija tinka. Jau išleista naujesnė, bet ji dar neišbandyta.",
+    hermesAffects: "Dėl įdiegtos versijos neveikia kai kurios „Helpovi“ dalys.",
     messagingNone: "Neprijungta nė viena.",
     messagingConnected_one: "Prijungta {{count}} programėlė.",
     messagingConnected_few: "Prijungtos {{count}} programėlės.",

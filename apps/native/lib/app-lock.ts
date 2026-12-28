@@ -10,7 +10,7 @@ import { emptyOpenedFiles } from "./temporary-files";
 // app that was in the background opens only after the phone knows the person by face, fingerprint or
 // its passcode.
 
-const KEY = "novogent.lock";
+const KEY = "helpovi.lock";
 
 interface Lock {
   on: boolean;

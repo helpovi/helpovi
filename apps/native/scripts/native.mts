@@ -68,13 +68,13 @@ const expo = join(app, "node_modules/.bin/expo");
 
 /** Writes the native project when there is none or when what it is made of changed. */
 async function prepare(system: System): Promise<void> {
-  const mark = join(app, system, ".novogent-fingerprint");
+  const mark = join(app, system, ".helpovi-fingerprint");
   const signer = certificate ? readFileSync(join(app, certificate), "utf8") : "";
   const { version } = JSON.parse(readFileSync(join(app, "native-version.json"), "utf8")) as {
     version: number;
   };
   // What the fingerprint leaves out or knows by its path alone, and the project still holds.
-  const relay = process.env.NOVOGENT_RELAY ?? "";
+  const relay = process.env.HELPOVI_RELAY ?? "";
   const hash = [await fingerprint(system), version, signer, relay].join("\n");
   // `pod install` puts headers of React into the build folder, and only it brings them back.
   const whole = system === "android" || existsSync(join(app, "ios/build/rncore-facades"));
@@ -108,7 +108,7 @@ export async function build(system: System): Promise<string> {
     return join(app, "android/app/build/outputs/apk/release/app-release.apk");
   }
   const output = join(app, "ios/build");
-  const project = ["-workspace", join(app, "ios/Novogent.xcworkspace"), "-scheme", "Novogent"];
+  const project = ["-workspace", join(app, "ios/Helpovi.xcworkspace"), "-scheme", "Helpovi"];
   const target = ["-configuration", "Release", "-destination", "generic/platform=iOS Simulator"];
   const settings = ["-derivedDataPath", output, "-quiet", "ARCHS=arm64"];
   run(system, "xcodebuild", [...project, ...target, ...settings, "build"]);

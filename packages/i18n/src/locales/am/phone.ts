@@ -5,16 +5,16 @@ export const phone: Translated = {
     signedIn: "እንደ {{name}} ገብተዋል",
     workspaces: "የሥራ ቦታዎችዎ",
     remove: "ከዚህ ስልክ አስወግድ",
-    connected: "{{host}} Novogent ነው።",
+    connected: "{{host}} Helpovi ነው።",
     offline: "{{host}} ምላሽ አልሰጠም። ግንኙነትዎን ወይም ሰርቨሩ መብራቱን ይፈትሹ።",
     serverTooOld: {
       title: "ይህ የሥራ ቦታ ዝማኔ ያስፈልገዋል",
-      body: "{{host}} የሚያስኬደው ይህ መተግበሪያ ከሚሠራበት የቆየ Novogent ነው። ባለቤቱ ድር ላይ በቅንብሮች > ሰርቨር ውስጥ ሊያዘምነው ይችላል።",
+      body: "{{host}} የሚያስኬደው ይህ መተግበሪያ ከሚሠራበት የቆየ Helpovi ነው። ባለቤቱ ድር ላይ በቅንብሮች > ሰርቨር ውስጥ ሊያዘምነው ይችላል።",
     },
     appTooOld: {
       title: "ይህ መተግበሪያ ዝማኔ ያስፈልገዋል",
-      reopen: "{{host}} አዲስ Novogent ያስኬዳል፤ ዝማኔውም አለው። መተግበሪያውን ይዝጉና እንደገና ይክፈቱት።",
-      install: "{{host}} የሚያስኬደው ይህ መተግበሪያ ከሚሠራበት አዲስ Novogent ነው። አዲሱን መተግበሪያ ይጫኑና እንደገና ይክፈቱት።",
+      reopen: "{{host}} አዲስ Helpovi ያስኬዳል፤ ዝማኔውም አለው። መተግበሪያውን ይዝጉና እንደገና ይክፈቱት።",
+      install: "{{host}} የሚያስኬደው ይህ መተግበሪያ ከሚሠራበት አዲስ Helpovi ነው። አዲሱን መተግበሪያ ይጫኑና እንደገና ይክፈቱት።",
     },
   },
   signIn: {
@@ -29,7 +29,7 @@ export const phone: Translated = {
   pair: {
     scan: "ኮድ ቃኝ",
     where: "በገቡበት ኮምፒውተር ላይ ቅንብሮች > መግቢያ እና ደህንነት ይክፈቱና ኮድ ያሳዩ።",
-    body: "የሚቀጥሉት አሁን ከራስዎ Novogent ኮድ ከቃኙ ብቻ ነው።",
+    body: "የሚቀጥሉት አሁን ከራስዎ Helpovi ኮድ ከቃኙ ብቻ ነው።",
     noCamera: "መተግበሪያው ካሜራውን መጠቀም አይችልም። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ ወይም አድራሻውን ያስገቡ።",
     unreachable: "{{host}} ምላሽ አልሰጠም። ስልክዎ ኢንተርኔት እንዳለው እና ሊደርስበት እንደሚችል ያረጋግጡ።",
     used: "የዚህ ኮድ ጊዜ አልፏል ወይም አስቀድሞ ጥቅም ላይ ውሏል። አዲስ ያሳዩና ይቃኙት።",
@@ -42,9 +42,9 @@ export const phone: Translated = {
     bodyAndroid:
       "ወደ መተግበሪያው ሲመለሱ ፊትዎን፣ የጣት አሻራዎን ወይም የማያ ገጽ ቁልፍዎን ይጠይቃል። በመተግበሪያ መቀየሪያው ውስጥ ይዘቱ ይደበቃል፤ የመተግበሪያው ቅጽበታዊ የማያ ገጽ ምስልም አይነሳም።",
     noPasscode: "መጀመሪያ በስልክዎ ቅንብሮች ውስጥ የማያ ገጽ ቁልፍ ያዘጋጁ።",
-    locked: "Novogent ተቆልፏል",
+    locked: "Helpovi ተቆልፏል",
     unlock: "ክፈት",
-    ask: "Novogentን ክፈት",
+    ask: "Helpoviን ክፈት",
   },
   files: {
     from: "ከየት?",
@@ -66,11 +66,11 @@ export const phone: Translated = {
     zoom: "ቀርበው ለማየት በሁለት ጣት ያስፉ ወይም ሁለቴ መታ ያድርጉ።",
   },
   push: {
-    blocked: "ስልክዎ የNovogentን ማሳወቂያዎች ያግዳል። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱና ይህን ያብሩ።",
+    blocked: "ስልክዎ የHelpoviን ማሳወቂያዎች ያግዳል። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱና ይህን ያብሩ።",
     noPush: "ይህ ስልክ በGoogle Play በኩል ለማሳወቂያዎች መመዝገብ አልቻለም። በኋላ እንደገና ይሞክሩ።",
-    general: "አዲስ ነገር አለ። ለማየት Novogentን ይክፈቱ።",
+    general: "አዲስ ነገር አለ። ለማየት Helpoviን ይክፈቱ።",
     sending: "መልስዎን በመላክ ላይ",
-    failed: "መልስዎ አልተቀበለም። ለመመለስ Novogentን ይክፈቱ።",
+    failed: "መልስዎ አልተቀበለም። ለመመለስ Helpoviን ይክፈቱ።",
     gone: "ይህ ማሳወቂያ የሚመለከተው ነገር ከእንግዲህ እዚህ የለም።",
     channel: {
       requests: "ጥያቄዎች እና ውሳኔዎች",
@@ -83,7 +83,7 @@ export const phone: Translated = {
   progress: {
     channel: "በሥራ ላይ ያሉ ቦቶች",
     stopping: "በማቆም ላይ",
-    failed: "ማቆም አልተቻለም። Novogentን ይክፈቱ",
+    failed: "ማቆም አልተቻለም። Helpoviን ይክፈቱ",
   },
   board: {
     choose: "ምረጥ",
@@ -124,9 +124,9 @@ export const phone: Translated = {
     pairAnother: "አድራሻ ወይም የይለፍ ቃል ሳይተይቡ በሌላ ስልክ ይግቡ።",
     sendLink: "ሊንኩን ላክ",
     openPhoneSettings: "የስልኩን ቅንብሮች ክፈት",
-    notifyAlways: "ቦት ሲጨርስ፣ ሲፈልግዎ ወይም ከሩቲን አዲስ ነገር ሲኖረው Novogent ተዘግቶም ቢሆን ያሳውቅዎታል።",
+    notifyAlways: "ቦት ሲጨርስ፣ ሲፈልግዎ ወይም ከሩቲን አዲስ ነገር ሲኖረው Helpovi ተዘግቶም ቢሆን ያሳውቅዎታል።",
     notifyWhileOpen:
-      "መተግበሪያው ክፍት እያለ ቦት ሲጨርስ፣ ሲፈልግዎ ወይም ከሩቲን አዲስ ነገር ሲኖረው Novogent ያሳውቅዎታል። ከተዘጋ በኋላ እዚህ ምንም አይደርስም።",
+      "መተግበሪያው ክፍት እያለ ቦት ሲጨርስ፣ ሲፈልግዎ ወይም ከሩቲን አዲስ ነገር ሲኖረው Helpovi ያሳውቅዎታል። ከተዘጋ በኋላ እዚህ ምንም አይደርስም።",
     notifyUnsupported: "ይህ ስልክ ማሳወቂያዎችን የሚያደርሱት የGoogle Play አገልግሎቶች ስለሌሉት እዚህ ምንም አይደርስም።",
     menuHint: "ገጽን ወይም ምድብን በአማራጮች አዝራሩ ያንቀሳቅሱ። የተደበቁ ገጾች በ«ተጨማሪ» ውስጥ ይቆያሉ።",
     menuEmpty: "እስካሁን ምንም ገጽ የለም። አንዱን በአማራጮች አዝራሩ ወደዚህ ያንቀሳቅሱ።",
@@ -163,8 +163,8 @@ export const phone: Translated = {
     leavingPhone: "ይህ ስልክ በ{{address}} ያለውን የሥራ ቦታ ያጣል። ከዚያ በኋላ እዚህ በ{{next}} ይክፈቱት።",
     leavingPhoneThere:
       "ይህ ስልክ የሥራ ቦታውን ያጣል። ከዚያ በኋላ የሚከፈተው በራሱ በሰርቨሩ ኮምፒውተር ላይ ብቻ ነው፦ http://localhost:{{port}}።",
-    elsewhere: "Novogent ወደ አዲስ አድራሻ እየተዛወረ ነው። ከጥቂት ጊዜ በኋላ እዚያ ይክፈቱት።",
-    onlyThere: "Novogent አሁን የሚከፈተው በራሱ በሰርቨሩ ኮምፒውተር ላይ ብቻ ነው። ይህን አድራሻ እዚያ ይጠቀሙ።",
+    elsewhere: "Helpovi ወደ አዲስ አድራሻ እየተዛወረ ነው። ከጥቂት ጊዜ በኋላ እዚያ ይክፈቱት።",
+    onlyThere: "Helpovi አሁን የሚከፈተው በራሱ በሰርቨሩ ኮምፒውተር ላይ ብቻ ነው። ይህን አድራሻ እዚያ ይጠቀሙ።",
     notThereYet: "ከዚህ ስልክ በአዲሱ አድራሻ ገና ምላሽ የሚሰጥ የለም። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።",
   },
   notFound: {

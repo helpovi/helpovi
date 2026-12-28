@@ -1,7 +1,7 @@
 """The model the company's memory service works with, on a provider Hermes holds (ADR-026).
 
 Honcho extracts facts, summarizes, answers and consolidates with a chat model and indexes facts
-with an embedding model. The Novogent server answers Honcho's OpenAI-shaped calls and forwards each
+with an embedding model. The Helpovi server answers Honcho's OpenAI-shaped calls and forwards each
 here with the provider and model the company chose, so Hermes resolves the credential (renewing a
 plan's sign-in itself) and adapts the call for a provider that speaks only the Responses API, such
 as a ChatGPT plan. No key leaves Hermes; each answer carries its usage and Hermes's cost estimate.
@@ -61,7 +61,7 @@ class EmbeddingCall(BaseModel):
 def _load_plans():
     # Hermes loads this file by its path, so the plugin's module loads the same way.
     path = Path(__file__).resolve().parent.parent / "plans_only.py"
-    spec = importlib.util.spec_from_file_location("novogent_plugin_plans_only", path)
+    spec = importlib.util.spec_from_file_location("helpovi_plugin_plans_only", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

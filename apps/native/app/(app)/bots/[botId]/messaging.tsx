@@ -1,4 +1,4 @@
-import { platformIdSchema } from "@novogent/api/schemas/messaging";
+import { platformIdSchema } from "@helpovi/api/schemas/messaging";
 import { useLocalSearchParams } from "expo-router";
 
 import { BotGate } from "@/components/bot-page/rights";

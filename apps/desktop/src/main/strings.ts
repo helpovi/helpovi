@@ -5,7 +5,7 @@ import {
   pickLanguage,
   type en,
   type Language,
-} from "@novogent/i18n";
+} from "@helpovi/i18n";
 
 /** Dotted paths to the leaves of a catalog group. */
 type Leaves<T, P extends string = ""> = {
@@ -71,7 +71,7 @@ export async function createStrings(language: Language): Promise<Strings> {
   };
 }
 
-/** The language the shell starts in: the person's choice in Novogent, else the system's. */
+/** The language the shell starts in: the person's choice in Helpovi, else the system's. */
 export function startLanguage(stored: Language | undefined, system: readonly string[]): Language {
   return stored ?? pickLanguage(system);
 }

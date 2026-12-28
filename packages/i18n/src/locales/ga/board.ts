@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Scaoil anseo",
   cardMenu: "Roghanna: {{title}}",
   loadError: "Níorbh fhéidir an clár a léamh.",
-  unreachable: "Níl an clár ag freagairt faoi láthair. Tá Novogent fós ag triail.",
+  unreachable: "Níl an clár ag freagairt faoi láthair. Tá Helpovi fós ag triail.",
   offline: "Níl roinnt clár ar fáil. D’fhéadfadh tascanna a bheith ar iarraidh ón liosta.",
   tasksUnavailable: "Níl na tascanna ar fáil",
   unknownBot: "Bot anaithnid",
@@ -368,7 +368,7 @@ export const board: Translated = {
       "Curtha ar ais. Le “Cuir ar ceal” téann na tascanna ar ais san áit a raibh siad, ach ní leantar ar aghaidh le hobair a stopadh.",
     undone: "Tá na tascanna ar ais san áit a raibh siad",
     undoUnread:
-      "Tá an tasc seo déanta arís. Níorbh fhéidir le Novogent a fheiceáil cé na tascanna a leanann a thosaigh as an nua, mar sin féach ar an gclár.",
+      "Tá an tasc seo déanta arís. Níorbh fhéidir le Helpovi a fheiceáil cé na tascanna a leanann a thosaigh as an nua, mar sin féach ar an gclár.",
     undoPart_one: "Níorbh fhéidir tasc amháin a chur ar ais. Féach air ar an gclár.",
     undoPart_two: "Níorbh fhéidir {{count}} thasc a chur ar ais. Féach orthu ar an gclár.",
     undoPart_few: "Níorbh fhéidir {{count}} thasc a chur ar ais. Féach orthu ar an gclár.",

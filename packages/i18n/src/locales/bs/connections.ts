@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Integracije",
   intro: "Integracije koje {{name}} može koristiti za vas. U svaku se prijavljujete samo jednom.",
   insecure:
-    "U većinu integracija možete se prijaviti samo preko HTTPS-a ili na ovom računaru. Otvorite Novogent preko HTTPS-a da ih povežete.",
+    "U većinu integracija možete se prijaviti samo preko HTTPS-a ili na ovom računaru. Otvorite Helpovi preko HTTPS-a da ih povežete.",
   search: "Pretraži integracije",
   noMatch: "Nema rezultata za „{{query}}”.",
   onBot: "{{name}} koristi",
@@ -39,7 +39,7 @@ export const connections: Translated = {
   detail: {
     opening: "Otvaranje: {{service}}…",
     signInNote:
-      "Prijavljujete se na stranici same usluge {{service}}. Novogent nikad ne vidi vašu lozinku.",
+      "Prijavljujete se na stranici same usluge {{service}}. Helpovi nikad ne vidi vašu lozinku.",
     openNote: "{{service}} radi čim se doda, bez prijave.",
     signingIn: "Prijavite se na stranici usluge {{service}}, a zatim se vratite ovdje.",
     openAgain: "Ponovo otvori prijavu",
@@ -73,7 +73,7 @@ export const connections: Translated = {
     partner:
       "{{app}} se povezuje preko firme Nous Research, koja pravi Hermes. Ono što Bot tamo čita ili mijenja prolazi kroz njihove servere. Povezivanje je besplatno.",
     asked:
-      "Dok je račun povezan, Novogent otprilike jednom na sat, i malo prije rutine koja ga koristi, pita Nous Research je li prijava još aktivna. Ne čita vašu poštu, kalendar ni poruke.",
+      "Dok je račun povezan, Helpovi otprilike jednom na sat, i malo prije rutine koja ga koristi, pita Nous Research je li prijava još aktivna. Ne čita vašu poštu, kalendar ni poruke.",
     signInWith: "Prijavi se putem: {{service}}",
     asking: "Traži se stranica za prijavu…",
     waiting:
@@ -172,8 +172,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Ova usluga još ne dozvoljava Hermesu da se u nju prijavi.",
     insecure:
-      "U ovu uslugu možete se prijaviti samo sa sigurne adrese. Otvorite Novogent preko HTTPS-a da je povežete.",
-    returnRefused: "Ova usluga nije prihvatila adresu Novogenta.",
+      "U ovu uslugu možete se prijaviti samo sa sigurne adrese. Otvorite Helpovi preko HTTPS-a da je povežete.",
+    returnRefused: "Ova usluga nije prihvatila adresu Helpovija.",
     expired: "Prijava je predugo trajala. Pokušajte ponovo.",
     rejected: "Prijava je otkazana na stranici usluge.",
     failed: "Povezivanje nije uspjelo. Pokušajte ponovo za koji trenutak.",
@@ -208,16 +208,15 @@ export const connections: Translated = {
     title: "Prijava",
     finishing: "Završavanje prijave…",
     received:
-      "Prijavljeni ste u uslugu {{service}}. Možete zatvoriti ovu karticu i vratiti se u Novogent.",
-    expired:
-      "Ova prijava više ne važi. Vratite se u Novogent i ponovo povežite uslugu {{service}}.",
+      "Prijavljeni ste u uslugu {{service}}. Možete zatvoriti ovu karticu i vratiti se u Helpovi.",
+    expired: "Ova prijava više ne važi. Vratite se u Helpovi i ponovo povežite uslugu {{service}}.",
     used: "Ova prijava je već završena. Možete zatvoriti ovu karticu.",
     refused: "Ovu prijavu je započeo neko drugi. Povežite uslugu {{service}} sa svog računa.",
     signedOut:
-      "Prijavite se u Novogent u ovom pregledniku, a zatim ponovo povežite uslugu {{service}}.",
-    failed: "Prijava nije završena. Vratite se u Novogent i pokušajte ponovo.",
+      "Prijavite se u Helpovi u ovom pregledniku, a zatim ponovo povežite uslugu {{service}}.",
+    failed: "Prijava nije završena. Vratite se u Helpovi i pokušajte ponovo.",
     denied: "Prijava je otkazana na stranici usluge {{service}}.",
-    goBack: "Nazad u Novogent",
+    goBack: "Nazad u Helpovi",
   },
   card: {
     title_one: "{{name}} želi dodati {{count}} integraciju",

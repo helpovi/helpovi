@@ -1,12 +1,7 @@
-import { type CallMode, type LiveEngine, type LiveStatus } from "@novogent/api/schemas/voice";
-import type {
-  SpeechWord,
-  VoiceChoice,
-  VoiceOption,
-  VoiceStatus,
-} from "@novogent/api/schemas/voice";
-import { SPEECH_WORDS_MAX } from "@novogent/api/schemas/voice";
-import { useTranslation } from "@novogent/i18n";
+import { type CallMode, type LiveEngine, type LiveStatus } from "@helpovi/api/schemas/voice";
+import type { SpeechWord, VoiceChoice, VoiceOption, VoiceStatus } from "@helpovi/api/schemas/voice";
+import { SPEECH_WORDS_MAX } from "@helpovi/api/schemas/voice";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 

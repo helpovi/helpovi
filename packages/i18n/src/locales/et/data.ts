@@ -23,7 +23,7 @@ export const data: Translated = {
     place: "Kus see on",
     file: "{{file}} lehel „Failid“",
     app: "Rakenduse {{app}} kirjed",
-    outside: "Väljaspool Novogenti",
+    outside: "Väljaspool Helpovi",
     source: "Kust see tuleb",
     freshAt: "Viimati õige",
     keeper: "Hoiab",

@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const pkg = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const committed = join(pkg, "src", "migrations");
-const temp = mkdtempSync(join(tmpdir(), "novogent-migrations-"));
+const temp = mkdtempSync(join(tmpdir(), "helpovi-migrations-"));
 
 try {
   const out = join(temp, "migrations");

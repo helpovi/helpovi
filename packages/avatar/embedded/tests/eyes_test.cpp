@@ -1,7 +1,7 @@
 // Adapted code; its license notice is in THIRD_PARTY_NOTICES.md under "Bot avatar engine".
-#include "NovogentEyes.h"
+#include "HelpoviEyes.h"
 #include <algorithm>
-#include "NovogentEyesGaze.h"
+#include "HelpoviEyesGaze.h"
 #include <assert.h>
 #include <cmath>
 #include <cstdio>
@@ -12,9 +12,9 @@
 #include <string>
 #include <vector>
 
-using novogent::Action;
-using novogent::Eyes;
-using novogent::EyesConfig;
+using helpovi::Action;
+using helpovi::Eyes;
+using helpovi::EyesConfig;
 
 static unsigned lit(const Eyes& eyes) {
   unsigned count = 0;
@@ -280,16 +280,16 @@ static void layoutsAndProximity() {
   uint8_t pixels[7200];
   Eyes eyes;EyesConfig config; config.idleGaze=false;config.width=config.height=240;config.autoBlink=false;
   assert(eyes.begin(config,pixels,sizeof pixels,0));
-  novogent::EyesLayout layout;
+  helpovi::EyesLayout layout;
   layout.y=40;layout.width=240;layout.height=160;
   assert(eyes.setLayout(layout));eyes.update(0);
   for(unsigned y=0;y<240;y++)if(y<40||y>=200)
     for(unsigned x=0;x<30;x++)assert(!pixels[y*30+x]);
   const uint32_t contain=hash(eyes);
-  layout.y=0;layout.height=240;layout.fit=novogent::FitMode::Cover;
+  layout.y=0;layout.height=240;layout.fit=helpovi::FitMode::Cover;
   assert(eyes.setLayout(layout));eyes.update(1);assert(hash(eyes)!=contain);
   eyes.play("waiting-spin",100);
-  layout.shape=novogent::ScreenShape::Circle;layout.zoom=3;
+  layout.shape=helpovi::ScreenShape::Circle;layout.zoom=3;
   assert(eyes.setLayout(layout));eyes.update(500);assert(eyes.isWaiting());
   for(int y=0;y<240;y++)for(int x=0;x<240;x++) {
     const float dx=x+.5f-120,dy=y+.5f-120;
@@ -297,9 +297,9 @@ static void layoutsAndProximity() {
   }
   layout.x=240;assert(!eyes.setLayout(layout));
   layout.x=0;layout.zoom=NAN;assert(!eyes.setLayout(layout));
-  novogent::GazeTracker gaze;novogent::GazeConfig gc;
+  helpovi::GazeTracker gaze;helpovi::GazeConfig gc;
   assert(gaze.begin(gc,0));
-  novogent::GazeTarget target;target.detected=true;target.x=1;target.y=-1;target.proximity=.49f;
+  helpovi::GazeTarget target;target.detected=true;target.x=1;target.y=-1;target.proximity=.49f;
   gaze.observe(target,0);gaze.update(100);assert(!gaze.tracking()&&gaze.x()==0);
   target.proximity=.6f;gaze.observe(target,100);gaze.update(140);
   assert(gaze.tracking()&&gaze.x()>0&&gaze.x()<1&&gaze.y()<0);
@@ -310,7 +310,7 @@ static void layoutsAndProximity() {
   gaze.update(2000);assert(gaze.x()<returning);
   target.proximity=.8f;target.x=NAN;gaze.observe(target,2100);assert(!gaze.tracking());
   gc.enterThreshold=.2f;gc.exitThreshold=.3f;assert(!gaze.begin(gc,0));
-  gc=novogent::GazeConfig();const uint32_t start=0xffffff00u;
+  gc=helpovi::GazeConfig();const uint32_t start=0xffffff00u;
   assert(gaze.begin(gc,start));target.x=1;target.proximity=.8f;
   gaze.observe(target,start);gaze.update(start+100);assert(gaze.tracking());
   gaze.update(start+800);assert(!gaze.tracking());
@@ -351,10 +351,10 @@ static void gazeRanges() {
   EyesConfig config; config.idleGaze=false; config.width = 160; config.height = 100; config.autoBlink = false; config.maxFps = 60;
   std::vector<uint8_t> pixels(Eyes::requiredBytes(config.width,config.height));
   Eyes eyes; assert(eyes.begin(config,pixels.data(),pixels.size(),0));
-  assert(!eyes.setGazeRange(static_cast<novogent::GazeRange>(3)));
-  config.gazeRange = static_cast<novogent::GazeRange>(3);
+  assert(!eyes.setGazeRange(static_cast<helpovi::GazeRange>(3)));
+  config.gazeRange = static_cast<helpovi::GazeRange>(3);
   Eyes rejected; assert(!rejected.begin(config,pixels.data(),pixels.size(),0));
-  const novogent::GazeRange ranges[] = {novogent::GazeRange::Small, novogent::GazeRange::Medium, novogent::GazeRange::Large};
+  const helpovi::GazeRange ranges[] = {helpovi::GazeRange::Small, helpovi::GazeRange::Medium, helpovi::GazeRange::Large};
   uint32_t t = 0, centred = 0;
   Bounds rest = {}, reach[3] = {};
   for (unsigned i=0;i<3;++i) {
@@ -372,7 +372,7 @@ static void gazeRanges() {
   assert(reach[1].x1 - reach[1].x0 < restWidth);      // and narrows near the edge
   assert(reach[2].x1 < reach[1].x1);                  // large goes further still
   assert(reach[2].x1 - reach[2].x0 < reach[1].x1 - reach[1].x0);
-  assert(eyes.setGazeRange(novogent::GazeRange::Medium));
+  assert(eyes.setGazeRange(helpovi::GazeRange::Medium));
   eyes.lookAt(0,-1); assert(eyes.update(t+=20));
   const Bounds up = leftEye(eyes);
   assert(up.y0 >= 1 && rest.y0 - up.y0 >= 15);        // vertical reach stays inside too

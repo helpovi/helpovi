@@ -155,24 +155,24 @@ export const notifications: Translated = {
     title: "Notifications",
     toggle: "Notifications",
     about:
-      "Novogent vous prévient quand un Bot a terminé ou a besoin de vous, et quand une routine apporte du nouveau, même si l’appli est fermée.",
+      "Helpovi vous prévient quand un Bot a terminé ou a besoin de vous, et quand une routine apporte du nouveau, même si l’appli est fermée.",
     android:
       "Pour les recevoir immédiatement, réglez l’utilisation de la batterie du navigateur sur « Sans restriction » dans les paramètres d’Android.",
     blocked:
-      "Les notifications de Novogent sont bloquées. Autorisez-les pour ce site dans les paramètres du navigateur, puis activez cette option.",
+      "Les notifications de Helpovi sont bloquées. Autorisez-les pour ce site dans les paramètres du navigateur, puis activez cette option.",
     insecure:
-      "Les notifications nécessitent une adresse sécurisée. Ouvrez Novogent à son adresse https pour les activer.",
+      "Les notifications nécessitent une adresse sécurisée. Ouvrez Helpovi à son adresse https pour les activer.",
     desktop:
       "Quand elle est ouverte, l’appli de bureau affiche elle-même les notifications, selon vos choix ici.",
-    unsupported: "Ce navigateur ne peut pas recevoir les notifications de Novogent.",
-    homeScreenPhone: "Pour les recevoir sur cet iPhone, ajoutez Novogent à l’écran d’accueil.",
-    homeScreenPad: "Pour les recevoir sur cet iPad, ajoutez Novogent à l’écran d’accueil.",
+    unsupported: "Ce navigateur ne peut pas recevoir les notifications de Helpovi.",
+    homeScreenPhone: "Pour les recevoir sur cet iPhone, ajoutez Helpovi à l’écran d’accueil.",
+    homeScreenPad: "Pour les recevoir sur cet iPad, ajoutez Helpovi à l’écran d’accueil.",
     homeScreenSteps:
-      "Appuyez sur Partager, puis sur « Sur l’écran d’accueil ». Ouvrez Novogent depuis l’écran d’accueil et activez les notifications ici.",
+      "Appuyez sur Partager, puis sur « Sur l’écran d’accueil ». Ouvrez Helpovi depuis l’écran d’accueil et activez les notifications ici.",
     noPush:
       "Ce navigateur n’a pas pu s’inscrire aux notifications. Si la fenêtre est privée, essayez dans une fenêtre normale.",
     unreachable:
-      "Novogent est injoignable : impossible de les activer. Vérifiez votre connexion, puis réessayez.",
+      "Helpovi est injoignable : impossible de les activer. Vérifiez votre connexion, puis réessayez.",
     loadError: "Impossible de charger vos paramètres de notification.",
     test: "Envoyer une notification de test",
     testNote: "Sur cet appareil, pour vérifier qu’elles arrivent.",
@@ -232,9 +232,9 @@ export const notifications: Translated = {
       title: "Appels",
       toggle: "Autoriser les Bots à m’appeler",
       off: "Aucun Bot ne vous appelle ici.",
-      on: "Les appels sonnent là où Novogent est ouvert, jamais pendant les heures calmes.",
+      on: "Les appels sonnent là où Helpovi est ouvert, jamais pendant les heures calmes.",
       onOwnQuiet:
-        "Les appels sonnent là où Novogent est ouvert. Pendant les heures calmes, uniquement pour quelque chose d’important.",
+        "Les appels sonnent là où Helpovi est ouvert. Pendant les heures calmes, uniquement pour quelque chose d’important.",
       asked: "Quand je demande qu’on m’appelle",
       askedNote: "Par exemple : « Appelle-moi quand c’est fini ».",
       notAskedBots: "Bots qui n’appellent plus sur demande",

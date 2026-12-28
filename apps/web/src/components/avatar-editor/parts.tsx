@@ -1,8 +1,8 @@
-import { SHAPE_SETTINGS, shapeDefaults, withSetting, type ShapeSettingId } from "@novogent/avatar";
-import type { BotAvatar } from "@novogent/api/schemas/bots";
-import { useTranslation } from "@novogent/i18n";
-import { Slider } from "@novogent/ui/components/slider";
-import { Switch } from "@novogent/ui/components/switch";
+import { SHAPE_SETTINGS, shapeDefaults, withSetting, type ShapeSettingId } from "@helpovi/avatar";
+import type { BotAvatar } from "@helpovi/api/schemas/bots";
+import { useTranslation } from "@helpovi/i18n";
+import { Slider } from "@helpovi/ui/components/slider";
+import { Switch } from "@helpovi/ui/components/switch";
 import { useId, type ReactNode } from "react";
 
 /** What every section of the editor edits: the look, and how to change it. */

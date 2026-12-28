@@ -1,7 +1,7 @@
-import type { RosterRow } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { cn } from "@novogent/ui/lib/utils";
+import type { RosterRow } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { cn } from "@helpovi/ui/lib/utils";
 import type { ReactNode } from "react";
 
 import { BotFace } from "@/components/bot-face";

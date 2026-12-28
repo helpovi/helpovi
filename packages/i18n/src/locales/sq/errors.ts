@@ -1,8 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed:
-    "Për një llogari të re duhet ftesë. Kërkoji një link personit që instaloi Novogent.",
+  signUpClosed: "Për një llogari të re duhet ftesë. Kërkoji një link personit që instaloi Helpovi.",
   invitationInvalid:
     "Ky link ftese nuk vlen. Kontrollo nëse e ke kopjuar të plotë ose kërko një të ri.",
   invitationExpired: "Kjo ftesë ka skaduar. Kërko një link të ri.",
@@ -20,7 +19,7 @@ export const errors: Translated = {
   passwordAlreadySet: "Kjo llogari ka tashmë një fjalëkalim. Për ta ndryshuar, ringarko faqen.",
   passkeyCancelled: "Dritarja e çelësit të kalimit u mbyll. Provo përsëri kur të duash.",
   passkeyWrongAddress:
-    "Çelësat e kalimit punojnë te adresa kryesore e kësaj hapësire pune. Hape Novogent atje ose përdor fjalëkalimin.",
+    "Çelësat e kalimit punojnë te adresa kryesore e kësaj hapësire pune. Hape Helpovi atje ose përdor fjalëkalimin.",
   passkeyExists: "Kjo pajisje ka tashmë një çelës kalimi për këtë llogari.",
   passkeyNotRecognized:
     "Ky çelës kalimi nuk është më i regjistruar këtu. Hyr me fjalëkalim, pastaj shto një të ri.",
@@ -36,7 +35,7 @@ export const errors: Translated = {
   forbidden: "Llogaria jote nuk e ka lejen për këtë. Pyet një pronar.",
   unknown: "Diçka shkoi keq. Provo përsëri.",
   page: "Kjo faqe nuk u hap.",
-  pageUpdated: "Novogent u përditësua. Po ngarkohet versioni i ri…",
+  pageUpdated: "Helpovi u përditësua. Po ngarkohet versioni i ri…",
   pageRetry: "Ringarko",
   noPage: "Në këtë adresë nuk ka asgjë.",
   noPageBody: "Linku mund të jetë i vjetër ose i mungon një pjesë.",

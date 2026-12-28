@@ -1,4 +1,4 @@
-import { accounts, botModels, plansOnly, profiles, type HermesHub } from "@novogent/hermes";
+import { accounts, botModels, plansOnly, profiles, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { refreshBotInfo } from "../live/bot-live";
@@ -18,7 +18,7 @@ import {
   type Thinking,
 } from "../schemas/models";
 
-/** Novogent's levels in Hermes's effort words. */
+/** Helpovi's levels in Hermes's effort words. */
 export const EFFORT: Record<Thinking, botModels.Effort> = {
   auto: "medium",
   quick: "low",

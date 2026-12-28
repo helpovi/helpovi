@@ -3,7 +3,7 @@
 Hermes has one `MEMORY.md` and one `USER.md` per profile, read into every session, so they are off for
 such a Bot (apart.py). Each person has the same two files in a folder of their own here, kept by Hermes's
 own store: its limits, its lock and its check of what is written. They are told in that person's private
-conversations and nowhere else. Whose conversation a session is only the Novogent server knows, so
+conversations and nowhere else. Whose conversation a session is only the Helpovi server knows, so
 without its answer nothing is read or written.
 """
 
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from . import apart, channel, company, notes
 
-TAG = "novogent-remembered"
+TAG = "helpovi-remembered"
 FOLDER = "people"
 WAIT_S = 5
 ACTIONS = ("add", "patch", "remove")
@@ -25,7 +25,7 @@ HEAD = (
 )
 NOTHING = "You keep no notes for this person any more: what an earlier note of this kind said is gone."
 NOT_HERE = (
-    "This is not one person's own conversation, or Novogent could not say whose it is, so nothing was "
+    "This is not one person's own conversation, or Helpovi could not say whose it is, so nothing was "
     "noted. Carry on without it."
 )
 

@@ -8,7 +8,7 @@ import { corrected, speechPrompt, type Hearing } from "./speech-words";
 
 // A Bot's ears and voice: Hermes's own speech-to-text and text-to-speech settings for the Bot's
 // profile (the same matrix `hermes tools` shows), and the routes that hear one recording in the
-// person's language (Novogent's plugin) or say one sentence (Hermes). Audio passes through here to
+// person's language (Helpovi's plugin) or say one sentence (Hermes). Audio passes through here to
 // Hermes and back; nothing keeps a copy.
 
 /** Hermes has no speech service it can use for this Bot (none set up, or its key is refused). */
@@ -43,7 +43,7 @@ const transcriptSchema = z.object({
 /**
  * The words in one recording, through the Bot's own speech-to-text, heard in the person's language
  * and with the words they taught it. Hermes's own route hears one language per Bot, so this goes
- * through Novogent's plugin. Silence is an empty string.
+ * through Helpovi's plugin. Silence is an empty string.
  */
 export async function transcribe(
   hub: HermesHub,
@@ -172,7 +172,7 @@ export async function keepManyLanguagesEverywhere(hub: HermesHub): Promise<strin
 // ── Which voice a Bot uses ─────────────────────────────────────────────────
 
 /**
- * Novogent's choices as Hermes names each side of them. `hermes` is Hermes's own free pair: local
+ * Helpovi's choices as Hermes names each side of them. `hermes` is Hermes's own free pair: local
  * Whisper hears and Microsoft's Edge voice speaks. The keys are the ones both sides read.
  */
 const VOICES = {
@@ -239,7 +239,7 @@ function configured(
 
 const POST_SETUP_ACTION = "tools-post-setup";
 
-/** How a Bot hears and speaks now, and what each of Novogent's voices would need. */
+/** How a Bot hears and speaks now, and what each of Helpovi's voices would need. */
 export async function readVoice(hub: HermesHub, profile: string): Promise<VoiceSetup> {
   const [stt, tts, env, config, action] = await Promise.all([
     hub.api.request("GET", "/api/tools/toolsets/stt/config", {

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { budgetRule } from "@novogent/db/schema/budget";
-import type { HermesHub } from "@novogent/hermes";
+import { budgetRule } from "@helpovi/db/schema/budget";
+import type { HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import type { z } from "zod";
 

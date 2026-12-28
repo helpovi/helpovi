@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "Cont conectat: {{name}}",
     workspaces: "Spațiile tale de lucru",
     remove: "Elimină de pe acest telefon",
-    connected: "{{host}} este Novogent.",
+    connected: "{{host}} este Helpovi.",
     offline: "{{host}} nu a răspuns. Verifică conexiunea sau dacă serverul este pornit.",
     serverTooOld: {
       title: "Spațiul de lucru are nevoie de o actualizare",
-      body: "{{host}} rulează un Novogent mai vechi decât cel cu care funcționează această aplicație. Proprietarul îl poate actualiza de pe web, în Setări, Server.",
+      body: "{{host}} rulează un Helpovi mai vechi decât cel cu care funcționează această aplicație. Proprietarul îl poate actualiza de pe web, în Setări, Server.",
     },
     appTooOld: {
       title: "Aplicația are nevoie de o actualizare",
       reopen:
-        "{{host}} rulează un Novogent mai nou și are actualizarea. Închide aplicația și deschide-o din nou.",
+        "{{host}} rulează un Helpovi mai nou și are actualizarea. Închide aplicația și deschide-o din nou.",
       install:
-        "{{host}} rulează un Novogent mai nou decât cel cu care funcționează această aplicație. Instalează cea mai nouă aplicație, apoi deschide-o din nou.",
+        "{{host}} rulează un Helpovi mai nou decât cel cu care funcționează această aplicație. Instalează cea mai nouă aplicație, apoi deschide-o din nou.",
     },
   },
   signIn: {
@@ -32,7 +32,7 @@ export const phone: Translated = {
     scan: "Scanează un cod",
     where:
       "Pe un computer unde ai un cont conectat, deschide Setări, Conectare și securitate și arată un cod.",
-    body: "Continuă doar dacă tocmai ai scanat un cod din propriul tău Novogent.",
+    body: "Continuă doar dacă tocmai ai scanat un cod din propriul tău Helpovi.",
     noCamera:
       "Aplicația nu poate folosi camera. Permite-o în setările telefonului sau introdu adresa.",
     unreachable: "{{host}} nu a răspuns. Verifică dacă telefonul este online și îl poate contacta.",
@@ -47,9 +47,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Aplicația cere fața, amprenta sau blocarea ecranului când revii la ea. Comutatorul de aplicații ascunde ce este în ea, iar capturile de ecran ale aplicației sunt dezactivate.",
     noPasscode: "Setează mai întâi o blocare a ecranului în setările telefonului.",
-    locked: "Novogent este blocat",
+    locked: "Helpovi este blocat",
     unlock: "Deblochează",
-    ask: "Deblochează Novogent",
+    ask: "Deblochează Helpovi",
   },
   files: {
     from: "De unde?",
@@ -72,12 +72,12 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Telefonul blochează notificările Novogent. Permite-le în setările telefonului, apoi activează aceasta.",
+      "Telefonul blochează notificările Helpovi. Permite-le în setările telefonului, apoi activează aceasta.",
     noPush:
       "Telefonul nu s-a putut înscrie la notificări cu Google Play. Încearcă din nou mai târziu.",
-    general: "Ai noutăți. Deschide Novogent ca să le vezi.",
+    general: "Ai noutăți. Deschide Helpovi ca să le vezi.",
     sending: "Se trimite răspunsul",
-    failed: "Răspunsul nu a fost primit. Deschide Novogent ca să răspunzi.",
+    failed: "Răspunsul nu a fost primit. Deschide Helpovi ca să răspunzi.",
     gone: "Lucrul despre care era notificarea nu mai este aici.",
     channel: {
       requests: "Cereri și decizii",
@@ -90,7 +90,7 @@ export const phone: Translated = {
   progress: {
     channel: "Boți la lucru",
     stopping: "Se oprește",
-    failed: "Nu s-a oprit. Deschide Novogent",
+    failed: "Nu s-a oprit. Deschide Helpovi",
   },
   board: {
     choose: "Alege",
@@ -132,9 +132,9 @@ export const phone: Translated = {
     sendLink: "Trimite linkul",
     openPhoneSettings: "Deschide setările telefonului",
     notifyAlways:
-      "Novogent te anunță când un Bot termină, are nevoie de tine sau are noutăți dintr-o rutină, chiar și când este închis.",
+      "Helpovi te anunță când un Bot termină, are nevoie de tine sau are noutăți dintr-o rutină, chiar și când este închis.",
     notifyWhileOpen:
-      "Novogent te anunță când un Bot termină, are nevoie de tine sau are noutăți dintr-o rutină, cât timp aplicația este deschisă. După ce o închizi, nimic nu mai ajunge aici.",
+      "Helpovi te anunță când un Bot termină, are nevoie de tine sau are noutăți dintr-o rutină, cât timp aplicația este deschisă. După ce o închizi, nimic nu mai ajunge aici.",
     notifyUnsupported:
       "Telefonul nu are serviciile Google Play, care aduc notificările, deci aici nu ajunge niciuna.",
     menuHint:
@@ -176,9 +176,9 @@ export const phone: Translated = {
       "Telefonul va pierde spațiul de lucru de la {{address}}. După aceea, deschide-l aici la {{next}}.",
     leavingPhoneThere:
       "Telefonul va pierde spațiul de lucru. După aceea se deschide doar pe computerul serverului, la http://localhost:{{port}}.",
-    elsewhere: "Novogent se mută la o adresă nouă. Deschide-l acolo peste puțin timp.",
+    elsewhere: "Helpovi se mută la o adresă nouă. Deschide-l acolo peste puțin timp.",
     onlyThere:
-      "Novogent se deschide acum doar pe computerul serverului. Folosește acolo această adresă.",
+      "Helpovi se deschide acum doar pe computerul serverului. Folosește acolo această adresă.",
     notThereYet:
       "Nimic nu răspunde încă de la adresa nouă de pe acest telefon. Încearcă din nou peste puțin timp.",
   },

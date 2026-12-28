@@ -23,7 +23,7 @@ export const data: Translated = {
     place: "Iko wapi",
     file: "{{file}} kwenye Faili",
     app: "Rekodi za programu ya {{app}}",
-    outside: "Nje ya Novogent",
+    outside: "Nje ya Helpovi",
     source: "Inatoka wapi",
     freshAt: "Mara ya mwisho kuwa sahihi",
     keeper: "Inatunzwa na",

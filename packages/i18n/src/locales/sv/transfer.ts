@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Flytta arbetsytan",
-  intro: "Ta med inställningarna och Botarna till ett annat Novogent, eller hämta in dem från ett.",
+  intro: "Ta med inställningarna och Botarna till ett annat Helpovi, eller hämta in dem från ett.",
   settings: {
     title: "Arbetsytans inställningar",
     explain:
-      "Policyn, mål och projekt, varje Bots plats i organisationen och ansvar samt budgetarna, allt i en fil. När filen importeras i ett annat Novogent räknas allt som ägarens ändringar, och var och en går att ångra i ändringsloggen. Personer, roller och historik stannar här.",
+      "Policyn, mål och projekt, varje Bots plats i organisationen och ansvar samt budgetarna, allt i en fil. När filen importeras i ett annat Helpovi räknas allt som ägarens ändringar, och var och en går att ångra i ändringsloggen. Personer, roller och historik stannar här.",
     export: "Exportera inställningar",
     exporting: "Exporterar…",
     exportFailed: "Det gick inte att exportera inställningarna. Försök igen.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Importerar…",
     ownerOnly:
       "Bara en ägare kan ta ut inställningarna och Botarna ur arbetsytan eller hämta in dem.",
-    notSettings: "Filen är ingen inställningsfil från Novogent.",
+    notSettings: "Filen är ingen inställningsfil från Helpovi.",
     tooLong: "Policyn i filen är för lång för att få plats i Botarnas instruktioner.",
     unreachable:
       "Det går inte att läsa Botarna just nu, så inget har importerats. Försök igen om en stund.",

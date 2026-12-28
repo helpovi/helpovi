@@ -7,7 +7,7 @@ import {
   HERMES_MIN_VERSION,
   hermesProcessEnv,
   parseVersionOutput,
-} from "@novogent/hermes/install";
+} from "@helpovi/hermes/install";
 import { parse as parseYaml } from "yaml";
 
 import { run, which } from "../run";
@@ -27,7 +27,7 @@ export interface HermesCandidate {
   agentDir: string | null;
   method: string | null;
   python: string | null;
-  /** Novogent loads Hermes's own gateway client from the checkout; without it Novogent cannot connect. */
+  /** Helpovi loads Hermes's own gateway client from the checkout; without it Helpovi cannot connect. */
   gatewayClient: boolean;
   /** At least `HERMES_MIN_VERSION`. */
   compatible: boolean;
@@ -45,14 +45,14 @@ export interface HermesHomeReport {
   /** The main Bot's model as config.yaml names it. */
   model: { provider: string | null; name: string | null };
   gateway: { state: string | null; pid: number | null; alive: boolean; version: string | null };
-  novogentPlugin: { linked: boolean; target: string | null; enabled: boolean };
-  /** Bot Mode's marker in a profile: Novogent or Hermes's own app already manage these Bots. */
+  helpoviPlugin: { linked: boolean; target: string | null; enabled: boolean };
+  /** Bot Mode's marker in a profile: Helpovi or Hermes's own app already manage these Bots. */
   botMode: boolean;
 }
 
 export interface HermesReport {
   candidates: HermesCandidate[];
-  /** The candidate Novogent would use: compatible with a gateway client, else the first found. */
+  /** The candidate Helpovi would use: compatible with a gateway client, else the first found. */
   best: HermesCandidate | null;
   minVersion: string;
   /** Hermes's desktop app, which brings its own Hermes the source installer does not manage. */
@@ -233,7 +233,7 @@ export function inspectHome(path: string): HermesHomeReport {
     profiles: [],
     model: { provider: null, name: null },
     gateway: { state: null, pid: null, alive: false, version: null },
-    novogentPlugin: { linked: false, target: null, enabled: false },
+    helpoviPlugin: { linked: false, target: null, enabled: false },
     botMode: false,
   };
   if (!report.exists) return report;
@@ -266,18 +266,18 @@ export function inspectHome(path: string): HermesHomeReport {
     // No gateway has run on this home yet.
   }
 
-  const link = join(path, "plugins", "novogent");
+  const link = join(path, "plugins", "helpovi");
   if (existsSync(link)) {
-    report.novogentPlugin.linked = true;
+    report.helpoviPlugin.linked = true;
     try {
-      report.novogentPlugin.target = realpathSync(link);
+      report.helpoviPlugin.target = realpathSync(link);
     } catch {
-      report.novogentPlugin.target = null;
+      report.helpoviPlugin.target = null;
     }
   }
   const plugins = (config.plugins ?? {}) as Record<string, unknown>;
-  report.novogentPlugin.enabled =
-    Array.isArray(plugins.enabled) && plugins.enabled.includes("novogent");
+  report.helpoviPlugin.enabled =
+    Array.isArray(plugins.enabled) && plugins.enabled.includes("helpovi");
 
   report.botMode = report.profiles.some((profile) => {
     const folder = profile === "default" ? path : join(profilesDir, profile);
@@ -338,7 +338,7 @@ async function hermesInWsl(): Promise<string | null> {
 }
 
 /**
- * Every Hermes on this machine, what each can do for Novogent, and the one to use. `saved` is the
+ * Every Hermes on this machine, what each can do for Helpovi, and the one to use. `saved` is the
  * program an installation already runs on, which can sit in a folder nothing else leads to.
  */
 export async function detectHermes(

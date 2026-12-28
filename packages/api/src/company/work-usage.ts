@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { workHour } from "@novogent/db/schema/limits";
-import { workUsage as record } from "@novogent/db/schema/work-usage";
-import { workUsage } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { workHour } from "@helpovi/db/schema/limits";
+import { workUsage as record } from "@helpovi/db/schema/work-usage";
+import { workUsage } from "@helpovi/hermes";
 import { and, eq, lt, max, sql } from "drizzle-orm";
 
 import type { CompanySource } from "./installations";

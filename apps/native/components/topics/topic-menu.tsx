@@ -1,11 +1,11 @@
-import { TOPIC_TITLE_MAX, topicView } from "@novogent/api/schemas/topic-id";
-import type { Topic } from "@novogent/api/schemas/topics";
-import { useApi, usePinOrder, useTopicName } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
+import { TOPIC_TITLE_MAX, topicView } from "@helpovi/api/schemas/topic-id";
+import type { Topic } from "@helpovi/api/schemas/topics";
+import { useApi, usePinOrder, useTopicName } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
 import {
   Archive,
   ArrowDown,

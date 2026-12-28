@@ -1,15 +1,15 @@
-import { botIdSchema } from "@novogent/api/schemas/bots";
-import { kindValuesSchema } from "@novogent/api/schemas/kind-values";
-import { workLimitValuesSchema } from "@novogent/api/schemas/limit-values";
-import { neverRuleValuesSchema } from "@novogent/api/schemas/never-rules";
-import { permissionsSchema } from "@novogent/api/schemas/people";
-import { pictureSchema } from "@novogent/api/schemas/picture";
-import { planPriceSchema } from "@novogent/api/schemas/plan-prices";
-import { routineEditFieldSchema } from "@novogent/api/schemas/routine-edit";
-import { timezoneSchema } from "@novogent/api/schemas/time-zone";
-import { NOVOGENT_UPDATE, updateChangeSchema } from "@novogent/api/schemas/updates";
-import { workPlaceValueSchema } from "@novogent/api/schemas/work-place";
-import { BOT_HUES } from "@novogent/tokens";
+import { botIdSchema } from "@helpovi/api/schemas/bots";
+import { kindValuesSchema } from "@helpovi/api/schemas/kind-values";
+import { workLimitValuesSchema } from "@helpovi/api/schemas/limit-values";
+import { neverRuleValuesSchema } from "@helpovi/api/schemas/never-rules";
+import { permissionsSchema } from "@helpovi/api/schemas/people";
+import { pictureSchema } from "@helpovi/api/schemas/picture";
+import { planPriceSchema } from "@helpovi/api/schemas/plan-prices";
+import { routineEditFieldSchema } from "@helpovi/api/schemas/routine-edit";
+import { timezoneSchema } from "@helpovi/api/schemas/time-zone";
+import { HELPOVI_UPDATE, updateChangeSchema } from "@helpovi/api/schemas/updates";
+import { workPlaceValueSchema } from "@helpovi/api/schemas/work-place";
+import { BOT_HUES } from "@helpovi/tokens";
 import { z } from "zod";
 
 /** The closed-list topics every company starts with (plan 5.4); each is worded by its id. */
@@ -454,10 +454,10 @@ export const auditEntrySchema = z.discriminatedUnion("subject", [
     botId: botIdSchema,
     kind: z.enum(["allowed", "turnedOff", "used"]),
   }),
-  /** Novogent's own version: what an owner decided about its updates and how each one ended. */
+  /** Helpovi's own version: what an owner decided about its updates and how each one ended. */
   z.object({
     ...auditEntryBase,
-    subject: z.literal(NOVOGENT_UPDATE),
+    subject: z.literal(HELPOVI_UPDATE),
     change: updateChangeSchema,
   }),
   z.object({
@@ -655,7 +655,7 @@ export const auditEntrySchema = z.discriminatedUnion("subject", [
     people: z.number().int().nonnegative(),
   }),
   /**
-   * What a restore closed outside Novogent: the approved senders of messaging apps, the allowlist
+   * What a restore closed outside Helpovi: the approved senders of messaging apps, the allowlist
    * settings that lost a name or an open door, and the webhooks. An owner lets each in again.
    */
   z.object({
@@ -755,7 +755,7 @@ export const auditEntrySchema = z.discriminatedUnion("subject", [
     recordId: z.string(),
     kind: z.enum(["created", "changed", "removed"]),
   }),
-  /** A routine Novogent paused because it kept failing for one cause, or the undo of that. */
+  /** A routine Helpovi paused because it kept failing for one cause, or the undo of that. */
   z.object({
     ...auditEntryBase,
     subject: z.literal("routine"),
@@ -870,7 +870,7 @@ export const decisionViewSchema = z.object({
   topic: z.string().nullable(),
   /**
    * The board task the decision holds, by its title and the goal it serves, when a Bot handed it
-   * over with `assign_work`; null for a decision on no task or on a task Novogent did not record.
+   * over with `assign_work`; null for a decision on no task or on a task Helpovi did not record.
    */
   work: z.object({ title: z.string(), goal: z.string().nullable() }).nullable(),
   title: z.string().nullable(),

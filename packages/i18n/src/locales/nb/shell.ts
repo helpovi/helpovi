@@ -230,7 +230,7 @@ export const shell: Translated = {
     apps: "Apper",
     account: "Konto og arbeidsområde",
     lost: "Mistet forbindelsen",
-    lostHint: "Serveren til Novogent svarer ikke. Denne siden kobler til igjen av seg selv.",
+    lostHint: "Serveren til Helpovi svarer ikke. Denne siden kobler til igjen av seg selv.",
     offline: "Du er uten nett",
     offlineHint: "Denne enheten har ingen forbindelse. Siden fortsetter når den er tilbake.",
     fold: "Minimer menyen",

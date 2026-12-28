@@ -225,7 +225,7 @@ export const shell: Translated = {
     apps: "መተግበሪያዎች",
     account: "መለያ እና የሥራ ቦታ",
     lost: "ግንኙነቱ ተቋርጧል",
-    lostHint: "የNovogent ሰርቨር ምላሽ አይሰጥም። ይህ ገጽ በራሱ እንደገና ይገናኛል።",
+    lostHint: "የHelpovi ሰርቨር ምላሽ አይሰጥም። ይህ ገጽ በራሱ እንደገና ይገናኛል።",
     offline: "ከመስመር ውጭ ነዎት",
     offlineHint: "ይህ መሣሪያ ግንኙነት የለውም። ሲመለስ ገጹ ይቀጥላል።",
     fold: "ምናሌውን ሰብስብ",

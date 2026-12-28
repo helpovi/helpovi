@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createAuth, type Session } from "@novogent/auth";
-import { claimAsOwner, NO_RIGHTS, readAccess } from "@novogent/auth/bot-access";
-import { NO_PERMISSIONS, type Permission } from "@novogent/auth/people";
-import { session as sessions, user } from "@novogent/db/schema/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { createAuth, type Session } from "@helpovi/auth";
+import { claimAsOwner, NO_RIGHTS, readAccess } from "@helpovi/auth/bot-access";
+import { NO_PERMISSIONS, type Permission } from "@helpovi/auth/people";
+import { session as sessions, user } from "@helpovi/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { eq } from "drizzle-orm";
 

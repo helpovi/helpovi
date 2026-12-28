@@ -1,6 +1,6 @@
-import type { SendCount } from "@novogent/api/schemas/send-trust";
-import { useSendCountWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { SendCount } from "@helpovi/api/schemas/send-trust";
+import { useSendCountWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 
 import { useBotNames } from "@/lib/use-bot-names";
 

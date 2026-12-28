@@ -1,7 +1,7 @@
-import type { RoutineOffer } from "@novogent/api/schemas/routine-offers";
-import { useRoutineOffer } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { RoutineOffer } from "@helpovi/api/schemas/routine-offers";
+import { useRoutineOffer } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useNavigate } from "@tanstack/react-router";
 import { CalendarClock } from "lucide-react";
 import { useId } from "react";

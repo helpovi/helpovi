@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "huske honcho hente fram glemme",
       server: "hermes helse lagring disk oppdatering",
       deleted: "papirkurv søppel angre hent tilbake gjenopprett",
-      about: "novogent versjon lisens hva er nytt",
+      about: "helpovi versjon lisens hva er nytt",
     },
     home: "hjem start startside botliste chatter samtaler home",
     settings: "preferanser valg utseende",

@@ -32,8 +32,8 @@ import {
 } from "../templates/view";
 import { MAKE_STEPS } from "../company/provision";
 
-// The templates this Novogent comes with (templates/README.md). Hermes has profile distributions,
-// which carry no company, goals, views or tasks, so these are Novogent's own (rung 4).
+// The templates this Helpovi comes with (templates/README.md). Hermes has profile distributions,
+// which carry no company, goals, views or tasks, so these are Helpovi's own (rung 4).
 
 const named = z.object({ id: templateSlugSchema, language: templateLanguageSchema });
 const spoken = named.pick({ language: true });

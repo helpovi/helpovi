@@ -1,4 +1,4 @@
-import { skillWriting, skillCache, type HermesHub } from "@novogent/hermes";
+import { skillWriting, skillCache, type HermesHub } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 
 import type { CallerActor } from "../index";

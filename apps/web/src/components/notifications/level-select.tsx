@@ -1,6 +1,6 @@
-import type { BotNotifyLevel } from "@novogent/api/schemas/notifications";
-import { useTranslation } from "@novogent/i18n";
-import { Select } from "@novogent/ui/components/select";
+import type { BotNotifyLevel } from "@helpovi/api/schemas/notifications";
+import { useTranslation } from "@helpovi/i18n";
+import { Select } from "@helpovi/ui/components/select";
 
 const LEVELS: readonly BotNotifyLevel[] = ["all", "needs", "off"];
 

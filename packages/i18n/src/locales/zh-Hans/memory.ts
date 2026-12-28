@@ -143,7 +143,7 @@ export const memory: Translated = {
       undated: "{{who}} 移除了最后有效日",
       forgot: "{{who}} 忘记了",
       undid: "{{who}} 撤销了一项更改",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "已撤销",
     },
   },
@@ -186,12 +186,12 @@ export const memory: Translated = {
     offSteps:
       "要开启记忆，请先选择记忆使用的模型，然后在这台电脑上设置记忆，或使用你已有的 Honcho。",
     ownHoncho: "使用已有的 Honcho",
-    offNotAdmin: "记忆已关闭。安装 Novogent 的人可以在这里开启。",
+    offNotAdmin: "记忆已关闭。安装 Helpovi 的人可以在这里开启。",
     connect: "开启",
     address: "Honcho 地址",
     addressHint: "你的 Honcho 的访问地址，例如 https://honcho.example.com。",
     companyWorkspace: "共享的 Honcho 工作区",
-    companyWorkspaceHint: "连接到这台 Novogent 服务器的所有电脑共用的 Honcho 工作区。",
+    companyWorkspaceHint: "连接到这台 Helpovi 服务器的所有电脑共用的 Honcho 工作区。",
     companyKey: "共享工作区密钥",
     privateWorkspace: "这台电脑的工作区",
     privateWorkspaceHint: "这台电脑专用的 Honcho 工作区，其他电脑无法读取。",
@@ -206,7 +206,7 @@ export const memory: Translated = {
     keyRefused: "Honcho 拒绝了这个工作区密钥。",
     conflict: "这些工作区不能同时使用。每个记忆区域都需要单独的工作区。",
     notReachable: "这个地址上没有 Honcho 响应。",
-    ownAddress: "这是提供给 Honcho 的 Novogent 地址。请填写 Honcho 自己的访问地址。",
+    ownAddress: "这是提供给 Honcho 的 Helpovi 地址。请填写 Honcho 自己的访问地址。",
     failed: "记忆开启失败，请重试。",
     linked: {
       title: "其他电脑",
@@ -290,7 +290,7 @@ export const memory: Translated = {
   },
   host: {
     title: "这台电脑上的记忆",
-    body: "Novogent 会在它所在的电脑上用 Docker 安装 Honcho，完成连接并开启记忆。从外部无法访问其中的任何部分。",
+    body: "Helpovi 会在它所在的电脑上用 Docker 安装 Honcho，完成连接并开启记忆。从外部无法访问其中的任何部分。",
     action: "设置记忆",
     again: "重试",
     needsModels: "请先在上方选择记忆的语言模型和检索模型。",
@@ -306,26 +306,26 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "这个 Novogent 没有安装文件夹，无法自动设置 Honcho。请在下方使用你自己运行的 Honcho。",
+        "这个 Helpovi 没有安装文件夹，无法自动设置 Honcho。请在下方使用你自己运行的 Honcho。",
       unsupported:
-        "Novogent 可以在 Linux 和 macOS 上自动设置 Honcho。在这台电脑上，请在下方使用你自己运行的 Honcho。",
+        "Helpovi 可以在 Linux 和 macOS 上自动设置 Honcho。在这台电脑上，请在下方使用你自己运行的 Honcho。",
       noDocker:
         "记忆依靠 Docker 中的 Honcho 运行，而这台电脑上没有带 Compose 的 Docker。可以让主 Bot 来设置记忆，也可以自己安装 Docker，然后重新检查。",
       dockerStopped: "Docker 已安装，但没有运行。请启动后重新检查。",
       dockerDenied:
-        "Docker 拒绝了运行 Novogent 的用户。请把该用户加入 docker 用户组，重启 Novogent，然后重新检查。",
+        "Docker 拒绝了运行 Helpovi 的用户。请把该用户加入 docker 用户组，重启 Helpovi，然后重新检查。",
     },
     problems: {
-      notInstalled: "这个 Novogent 没有安装文件夹。",
-      unsupported: "Novogent 只能在 Linux 和 macOS 上自动设置 Honcho。",
+      notInstalled: "这个 Helpovi 没有安装文件夹。",
+      unsupported: "Helpovi 只能在 Linux 和 macOS 上自动设置 Honcho。",
       noDocker: "这台电脑上没有带 Compose 的 Docker。",
       dockerStopped: "Docker 没有运行，请启动后重试。",
-      dockerDenied: "Docker 拒绝了运行 Novogent 的用户。",
+      dockerDenied: "Docker 拒绝了运行 Helpovi 的用户。",
       memoryOn: "记忆已经开启。",
       noModels: "请先选择记忆的语言模型和检索模型。",
       portsBusy: "Honcho 在这台电脑上需要的端口被其他程序占用，请释放端口后重试。",
       download: "Honcho 下载失败，请检查网络后重试。",
-      start: "Honcho 启动失败，请重试。原因可以在 Novogent 的日志中查看。",
+      start: "Honcho 启动失败，请重试。原因可以在 Helpovi 的日志中查看。",
       timeout: "Honcho 响应超时，请重试。",
       connect: "Honcho 已在运行，但记忆开启失败，请重试。",
       failed: "设置中断，请重试。",
@@ -357,7 +357,7 @@ export const memory: Translated = {
     perMillion: "每百万 token {{price}}",
     reads: "最多读取 {{tokens}} token",
     sizeNote:
-      "记忆使用 {{dimensions}} 维向量进行检索。Novogent 会先测试你选的模型，维度一致才会保存。",
+      "记忆使用 {{dimensions}} 维向量进行检索。Helpovi 会先测试你选的模型，维度一致才会保存。",
     typeOne: "使用列表以外的模型",
     embeddingNote:
       "选定后最好不要再换：已有的记忆是用原来的模型建立索引的，换成新模型后会更难找到。",

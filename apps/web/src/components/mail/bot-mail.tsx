@@ -1,8 +1,8 @@
-import type { BotMailAddress } from "@novogent/api/schemas/mail";
-import { mailContact } from "@novogent/core";
-import { useBotMail, useMailSetUp } from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
+import type { BotMailAddress } from "@helpovi/api/schemas/mail";
+import { mailContact } from "@helpovi/core";
+import { useBotMail, useMailSetUp } from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
 import { CircleAlert } from "lucide-react";
 import { useState } from "react";
 

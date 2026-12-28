@@ -20,7 +20,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} kò lè wọ ìpè níbí",
-    body: "Kọ̀ǹpútà rẹ̀, tàbí ẹ̀yà àfikún Google Meet tó wà lórí rẹ̀, kò bá èyí mu. Ìmúdójúìwọ̀n Novogent lè dá a padà.",
+    body: "Kọ̀ǹpútà rẹ̀, tàbí ẹ̀yà àfikún Google Meet tó wà lórí rẹ̀, kò bá èyí mu. Ìmúdójúìwọ̀n Helpovi lè dá a padà.",
   },
   away: "Kọ̀ǹpútà {{name}} kò dáhùn báyìí, nítorí náà kò lè wọ ìpè.",
   noRight: "O lè ka àkíyèsí rẹ níbí. Láti rán {{name}} lọ sínú ìpè, o nílò ẹ̀tọ́ láti fún un ní iṣẹ́.",

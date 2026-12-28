@@ -1,6 +1,6 @@
-import { readFileRef } from "@novogent/api/schemas/file-ref";
-import { type ChatFileDoor, openChatFile } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import { readFileRef } from "@helpovi/api/schemas/file-ref";
+import { type ChatFileDoor, openChatFile } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 

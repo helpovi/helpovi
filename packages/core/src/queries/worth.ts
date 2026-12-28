@@ -1,8 +1,8 @@
-import type { WorthItem } from "@novogent/api/schemas/worth";
-import { BY_HAND_MAX, WORTH_DAYS } from "@novogent/api/schemas/worth";
-import { latinDigits } from "@novogent/api/schemas/fold-text";
-import type { ListedRun } from "@novogent/api/schemas/routines";
-import { useTranslation } from "@novogent/i18n";
+import type { WorthItem } from "@helpovi/api/schemas/worth";
+import { BY_HAND_MAX, WORTH_DAYS } from "@helpovi/api/schemas/worth";
+import { latinDigits } from "@helpovi/api/schemas/fold-text";
+import type { ListedRun } from "@helpovi/api/schemas/routines";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 

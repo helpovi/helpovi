@@ -12,7 +12,7 @@ if [ -n "$STAGED_PKG_JSON" ]; then
     if git show ":$f" | grep -qE "\"($BANNED_PKGS)\""; then
       echo "SECURITY: banned package in $f"
       echo "   Blocked packages: axios (supply chain attack), plain-crypto-js (malware)."
-      echo "   Remove the dependency; clients call the Novogent API through its oRPC client, and other code uses fetch."
+      echo "   Remove the dependency; clients call the Helpovi API through its oRPC client, and other code uses fetch."
       exit 1
     fi
   done
@@ -49,7 +49,7 @@ node tooling/scripts/src/check-attribution.mjs --staged
 pnpm work:check --staged
 
 # Skill and decision contracts, only when a path under .agents/ is staged. The
-# check reads the whole Novogent skill because its routing table, catalog and
+# check reads the whole Helpovi skill because its routing table, catalog and
 # links span files; --staged ignores errors in other contributors' unstaged .agents/ files.
 if git diff --cached --name-only | grep -q '^\.agents/'; then
   node tooling/scripts/src/check-skills.mjs --staged

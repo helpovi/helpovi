@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Ní féidir na samhlacha a lódáil faoi láthair. Féach an bhfuil Hermes ag rith agus bain triail eile as.",
-  readOnly: "Ní féidir ach leis an duine a shuiteáil Novogent samhlacha agus seirbhísí a athrú.",
+  readOnly: "Ní féidir ach leis an duine a shuiteáil Helpovi samhlacha agus seirbhísí a athrú.",
   defaultTitle: "Samhail réamhshocraithe",
   defaultNone: "Níl aon cheann ann fós",
   defaultFooter:
@@ -158,7 +158,7 @@ export const accounts: Translated = {
     credentialsTitle: "Eochracha agus cuntais",
     credentialsFooter:
       "Úsáideann Hermes iad seo leis an tseirbhís {{name}}. Nuair a shroicheann ceann acu teorainn, téann sé ar aghaidh chuig an gcéad cheann eile uaidh féin.",
-    credentialsNone: "Socraíodh lasmuigh de Novogent í, agus is ansin a bhainistítear í.",
+    credentialsNone: "Socraíodh lasmuigh de Helpovi í, agus is ansin a bhainistítear í.",
     account: "Cuntas logáilte isteach",
     credentialState: {
       ok: "Réidh",
@@ -227,7 +227,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Ní bheidh na Botanna ar an ríomhaire seo in ann a cuid samhlacha a úsáid go dtí go gceanglóidh tú arís í.",
   disconnectBodyCurrent:
-    "Tá {{bot}} á húsáid faoi láthair. Aistreoidh Novogent {{bot}} go seirbhís eile atá ceangailte agat.",
+    "Tá {{bot}} á húsáid faoi láthair. Aistreoidh Helpovi {{bot}} go seirbhís eile atá ceangailte agat.",
   disconnectFailed: "Níorbh fhéidir {{name}} a dhícheangal. Bain triail eile as.",
   disconnected: "Dícheangailte: {{name}}",
   pictures: "Lig do Bhotanna pictiúir a dhéanamh",
@@ -299,7 +299,7 @@ export const accounts: Translated = {
     hide: "Folaigh an eochair",
     getAt: "Faigh eochair ag {{host}}",
     privacy:
-      "Téann an eochair chuig Hermes ar an ríomhaire atá á shocrú agat. Ní thaispeánfaidh Novogent arís í.",
+      "Téann an eochair chuig Hermes ar an ríomhaire atá á shocrú agat. Ní thaispeánfaidh Helpovi arís í.",
     connect: "Ceangail",
     checking: "Eochair á seiceáil…",
     rejected: "Níor oibrigh an eochair sin. Féach an bhfuil sí i gceart agus bain triail eile as.",

@@ -1,7 +1,7 @@
-import { callClock, claimSpeaker, leaveSpeaker, NOTE_BARS, voiceNoteBars } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui/components/button";
-import { Spinner } from "@novogent/ui/components/spinner";
+import { callClock, claimSpeaker, leaveSpeaker, NOTE_BARS, voiceNoteBars } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui/components/button";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";

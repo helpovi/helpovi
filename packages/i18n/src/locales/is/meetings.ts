@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} getur ekki tekið þátt í símtölum hér",
-    body: "Tölvan sem er notuð eða útgáfa Google Meet viðbótarinnar á henni virkar ekki með þessu. Uppfærsla á Novogent gæti lagað það.",
+    body: "Tölvan sem er notuð eða útgáfa Google Meet viðbótarinnar á henni virkar ekki með þessu. Uppfærsla á Helpovi gæti lagað það.",
   },
   away: "Tölva Bottans {{name}} svarar ekki núna, svo Bottinn kemst ekki í símtal.",
   noRight:

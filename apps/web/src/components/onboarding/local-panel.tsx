@@ -1,5 +1,5 @@
-import { useLocalStart } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useLocalStart } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 
 import { LocalModelRow, Progress } from "@/components/settings/local-model-row";
 import { ListSkeleton, LoadError } from "@/components/states";

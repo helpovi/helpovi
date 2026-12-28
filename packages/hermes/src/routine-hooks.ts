@@ -26,7 +26,7 @@ import { assertProfileName } from "./profile-name";
 const run = promisify(execFile);
 
 /**
- * The listener's port in Novogent's development block (5731 to 5740); an installation passes its own
+ * The listener's port in Helpovi's development block (5731 to 5740); an installation passes its own
  * (5835), and Hermes's own 8644 may be another Hermes's.
  */
 export const LISTENER_PORT = 5735;
@@ -275,7 +275,7 @@ const BATCH_SECONDS = 5;
 const BATCH_CALLS = 20;
 
 const description = (profile: string, jobId: string) =>
-  `Starts routine ${jobId} of ${profile} (Novogent)`;
+  `Starts routine ${jobId} of ${profile} (Helpovi)`;
 
 /** Whether a webhook address someone may already use carries the Bot's profile name. */
 export async function hasHooks(hub: HermesHub, profile: string): Promise<boolean> {
@@ -283,7 +283,7 @@ export async function hasHooks(hub: HermesHub, profile: string): Promise<boolean
     profile: ROOT,
     schema: subscriptionsSchema,
   });
-  return subscriptions.some((row) => row.description?.endsWith(` of ${profile} (Novogent)`));
+  return subscriptions.some((row) => row.description?.endsWith(` of ${profile} (Helpovi)`));
 }
 
 /** The webhook of a Bot's routine, or null when it has none. */
@@ -359,9 +359,9 @@ const storedHook = (name: string, store: string, profile: string, jobId: string)
 
 const storePath = (hub: HermesHub) => join(hermesRoot(hub.install), STORE);
 
-/** Novogent's own words on a route, beside the filters Hermes reads; Hermes keeps keys it does not know. */
+/** Helpovi's own words on a route, beside the filters Hermes reads; Hermes keeps keys it does not know. */
 const limitsSchema = z.looseObject({
-  novogent: z.object({
+  helpovi: z.object({
     rules: z.array(
       z.object({
         field: z.string().regex(FIELD_PATH).optional(),
@@ -386,13 +386,13 @@ async function readLimits(
     return { rules: [], perHour: RUNS_PER_HOUR };
   }
   const route = z.record(z.string(), z.unknown()).safeParse(hooks).data?.[name];
-  const found = limitsSchema.safeParse(route).data?.novogent;
+  const found = limitsSchema.safeParse(route).data?.helpovi;
   return found ?? { rules: [], perHour: RUNS_PER_HOUR };
 }
 
 /**
  * Runs one change of the home's subscriptions after the one before it. `writeRoute` replaces the
- * whole store, so a change of Novogent's own that Hermes made meanwhile would be lost with it.
+ * whole store, so a change of Helpovi's own that Hermes made meanwhile would be lost with it.
  */
 const changeHooks = <T>(hub: HermesHub, change: () => Promise<T>): Promise<T> =>
   writeInOrder(storePath(hub), change);
@@ -421,7 +421,7 @@ async function writeRoute(
     ...hook,
     ...(secret ? { secret } : {}),
     filters: toFilters(rules),
-    novogent: { rules, perHour },
+    helpovi: { rules, perHour },
   };
   const after = `${JSON.stringify({ ...hooks, [name]: route }, null, 2)}\n`;
   const next = `${path}.${randomUUID()}.tmp`;
@@ -516,7 +516,7 @@ export async function sampleCall(
   const body = JSON.stringify({
     ...payload,
     ...(inBody ? { event_type: event } : {}),
-    novogent_trial: randomUUID(),
+    helpovi_trial: randomUUID(),
   });
   const mac = (text: string) => createHmac("sha256", secret).update(text).digest("hex");
   const at = String(Math.floor(Date.now() / 1000));

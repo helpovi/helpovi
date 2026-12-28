@@ -1,7 +1,7 @@
-import { qrCode } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { qrCode } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { RotateCw } from "lucide-react";
 import { useMemo, type ReactNode } from "react";
 

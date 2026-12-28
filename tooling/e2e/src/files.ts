@@ -4,7 +4,7 @@ import { crc32 } from "node:zlib";
 
 import { expect, type Page } from "@playwright/test";
 
-/** The real working folder of the smoke stack's server (`NOVOGENT_WORKSPACE`). */
+/** The real working folder of the smoke stack's server (`HELPOVI_WORKSPACE`). */
 export function workingFolder(): string {
   const folder = process.env.E2E_WORKSPACE;
   if (!folder) throw new Error("No smoke workspace. Run specs through `pnpm smoke`.");

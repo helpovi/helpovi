@@ -1,11 +1,11 @@
-import { keptAnswersSchema, type AnswerFile, type KeptAnswer } from "@novogent/api/schemas/drafts";
+import { keptAnswersSchema, type AnswerFile, type KeptAnswer } from "@helpovi/api/schemas/drafts";
 
 import type { DraftStorage } from "./drafts.ts";
 
 export type { AnswerFile, KeptAnswer };
 
 /** No conversation's key holds a `#`, so no draft of a chat lands here. */
-const KEY = "novogent:draft:#answers";
+const KEY = "helpovi:draft:#answers";
 const KEPT_MS = 30 * 86_400_000;
 const KEPT_MOST = 30;
 

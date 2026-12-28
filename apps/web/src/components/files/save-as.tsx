@@ -1,13 +1,13 @@
-import type { SaveFormat } from "@novogent/api/schemas/documents";
+import type { SaveFormat } from "@helpovi/api/schemas/documents";
 import {
   type SavedText,
   useAccessStatus,
   useDocuments,
   useSaveDocument,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { buttonVariants, iconButtonVariants } from "@novogent/ui/components/button";
-import { Spinner } from "@novogent/ui/components/spinner";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants, iconButtonVariants } from "@helpovi/ui/components/button";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { FileDown, FileText, Settings2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 

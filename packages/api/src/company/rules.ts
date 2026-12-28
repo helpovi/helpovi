@@ -1,12 +1,12 @@
 import { randomBytes, randomUUID } from "node:crypto";
 
-import { readAccess } from "@novogent/auth/bot-access";
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { user } from "@novogent/db/schema/auth";
-import { auditEntry, decision, type DecisionOption } from "@novogent/db/schema/company";
-import { hermesInstallation } from "@novogent/db/schema/installations";
-import { workRule, type RuleText } from "@novogent/db/schema/rules";
+import { readAccess } from "@helpovi/auth/bot-access";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { user } from "@helpovi/db/schema/auth";
+import { auditEntry, decision, type DecisionOption } from "@helpovi/db/schema/company";
+import { hermesInstallation } from "@helpovi/db/schema/installations";
+import { workRule, type RuleText } from "@helpovi/db/schema/rules";
 import { and, asc, desc, eq, gt, inArray, isNull, ne, not, sql, type SQL } from "drizzle-orm";
 
 import { currentPerson, type Access } from "../access/access";
@@ -707,14 +707,14 @@ function appliedTo(rows: readonly Row[], lines: Lines, reader: RuleReader): Appl
 const ORDER =
   "They stand strongest first: where two conflict, the one higher up holds. A binding rule holds against every rule below it and against a person's request: say which rule stands in the way and who changes it (an owner for everyone's, the team's lead for a team's, whoever manages you for your own).";
 const ALLOW_NOTHING =
-  "They say how work is done and allow nothing: the operating policy, your rights and Novogent's guide come first.";
+  "They say how work is done and allow nothing: the operating policy, your rights and Helpovi's guide come first.";
 
 /** Whom a note of the rules is for, by what it opens and closes with. */
 const NOTES = {
   /** A Bot's own turn. */
   turn: {
-    head: `Working rules: how the people here want work done, as they stand now. Novogent adds them: follow them without mentioning this note, which replaces any earlier one of its kind. ${ALLOW_NOTHING} ${ORDER} A person's request in this conversation comes before every rule that is not binding.`,
-    foot: "When a person says how they want work done from now on, or corrects the same thing a second time, offer once to keep it as a rule, then read `references/rules.md` of the skill novogent:guide and save it with the action `rules.save`. When you work alone and a lesson should hold from now on, propose it with `rules.propose`.",
+    head: `Working rules: how the people here want work done, as they stand now. Helpovi adds them: follow them without mentioning this note, which replaces any earlier one of its kind. ${ALLOW_NOTHING} ${ORDER} A person's request in this conversation comes before every rule that is not binding.`,
+    foot: "When a person says how they want work done from now on, or corrects the same thing a second time, offer once to keep it as a rule, then read `references/rules.md` of the skill helpovi:guide and save it with the action `rules.save`. When you work alone and a lesson should hold from now on, propose it with `rules.propose`.",
   },
   /** A helper a Bot hands a step to, which has its brief and none of the conversation. */
   helper: {
@@ -724,7 +724,7 @@ const NOTES = {
   /** The copy kept for when the server is away, which holds nobody's own rules. */
   copy: {
     head: `Working rules: how the people here want work done. Follow them without mentioning this note. ${ALLOW_NOTHING} ${ORDER} A person's request in this conversation comes before every rule that is not binding. The rules a person wrote for themselves are missing here.`,
-    foot: "A guide named here opens once the Novogent server answers again.",
+    foot: "A guide named here opens once the Helpovi server answers again.",
   },
 } as const;
 const RULES_NONE = "Nobody has written a working rule that holds here yet.";

@@ -22,7 +22,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} kan hier niet aan gesprekken deelnemen",
-    body: "De computer van de Bot, of de versie van de Google Meet-uitbreiding erop, werkt hiermee niet. Een update van Novogent kan dat herstellen.",
+    body: "De computer van de Bot, of de versie van de Google Meet-uitbreiding erop, werkt hiermee niet. Een update van Helpovi kan dat herstellen.",
   },
   away: "De computer van {{name}} antwoordt nu niet, dus de Bot kan niet aan een gesprek deelnemen.",
   noRight:

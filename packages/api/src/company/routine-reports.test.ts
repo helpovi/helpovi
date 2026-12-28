@@ -4,11 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { boardRoute } from "@novogent/db/schema/goals";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub, type kanban, type routines } from "@novogent/hermes";
-import { HERMES_MIN_VERSION } from "@novogent/hermes/install";
+import { user } from "@helpovi/db/schema/auth";
+import { boardRoute } from "@helpovi/db/schema/goals";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub, type kanban, type routines } from "@helpovi/hermes";
+import { HERMES_MIN_VERSION } from "@helpovi/hermes/install";
 import { z } from "zod";
 
 import { recordAuthority, standingBehind } from "../access/authority";
@@ -28,7 +28,7 @@ const MINUTE = 60_000;
 /** A Hermes whose Bot `buyer` holds one routine, and a clock that the looks go by. */
 async function setup(t: TestContext) {
   const { db, close } = createTestDatabase();
-  const home = mkdtempSync(join(tmpdir(), "novogent-reports-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-reports-"));
   t.after(() => {
     close();
     rmSync(home, { recursive: true, force: true });

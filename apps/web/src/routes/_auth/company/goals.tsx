@@ -1,7 +1,7 @@
-import type { GoalView } from "@novogent/api/schemas/goals";
-import { useGoals, useReadLine } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton, MainAction } from "@novogent/ui/components/button";
+import type { GoalView } from "@helpovi/api/schemas/goals";
+import { useGoals, useReadLine } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton, MainAction } from "@helpovi/ui/components/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { Pencil, Plus } from "lucide-react";
 import { useEffect, useState } from "react";

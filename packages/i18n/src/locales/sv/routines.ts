@@ -72,7 +72,7 @@ export const routines: Translated = {
     unread: "Körs mer sällan, eftersom ingen har läst den sedan {{date}}",
     unreadPaused: "Pausad, eftersom ingen har läst den sedan {{date}}",
     unreadHelp:
-      "Den körs som vanligt igen när någon öppnar ett resultat eller Botens chatt, och sedan en gång direkt för det som hoppades över. Novogent sparar att någon har läst, aldrig vem.",
+      "Den körs som vanligt igen när någon öppnar ett resultat eller Botens chatt, och sedan en gång direkt för det som hoppades över. Helpovi sparar att någon har läst, aldrig vem.",
     asBefore: "Kör som förut",
     skip: "Hoppa över körningen",
     skipFor: "Hoppa över körningen av {{routine}}",
@@ -330,7 +330,7 @@ export const routines: Translated = {
     watches: "Bevakar",
     watchesPage: "{{page}}. Boten väcks bara när sidan har ändrats.",
     runsFirst: "Körs först",
-    runsFirstOutside: "{{file}} (inställt utanför Novogent)",
+    runsFirstOutside: "{{file}} (inställt utanför Helpovi)",
     runsFirstChanged:
       "Filen, eller en fil bredvid den, har ändrats sedan den ställdes in. Den körs inte förrän en ägare sparar den igen.",
     afterChanges: {

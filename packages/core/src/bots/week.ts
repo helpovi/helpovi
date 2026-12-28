@@ -1,4 +1,4 @@
-import type { BotWeek } from "@novogent/api/schemas/bots";
+import type { BotWeek } from "@helpovi/api/schemas/bots";
 
 import { addDays, dayKey, dayStart } from "../reader-clock.ts";
 

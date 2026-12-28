@@ -1,16 +1,16 @@
-import { companyMain } from "@novogent/api/schemas/bot-id";
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { Ask } from "@novogent/api/schemas/chat";
+import { companyMain } from "@helpovi/api/schemas/bot-id";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { Ask } from "@helpovi/api/schemas/chat";
 import type {
   CallerRosterBot,
   RosterActivity,
   RosterBot,
   RosterWork,
   Section,
-} from "@novogent/api/schemas/roster";
-import { LOOSE_PLACE, PINNED_PLACE } from "@novogent/api/schemas/section-id";
-import type { Group } from "@novogent/api/schemas/groups";
-import { MARKED_UNREAD, type SeenMarks } from "@novogent/api/schemas/seen";
+} from "@helpovi/api/schemas/roster";
+import { LOOSE_PLACE, PINNED_PLACE } from "@helpovi/api/schemas/section-id";
+import type { Group } from "@helpovi/api/schemas/groups";
+import { MARKED_UNREAD, type SeenMarks } from "@helpovi/api/schemas/seen";
 
 import { readableLine } from "./chat/markdown.ts";
 import { dayKey, daysApart, wallClock } from "./reader-clock.ts";
@@ -158,7 +158,7 @@ export function faceOf(entry: RosterBot, doneUntil: number | undefined, now: num
 }
 
 /**
- * The first of Novogent's reviews running now (the weekly or nightly review, the morning brief),
+ * The first of Helpovi's reviews running now (the weekly or nightly review, the morning brief),
  * with the Bot running it, for a line that says a report is being written.
  */
 export function runningReview(
@@ -315,7 +315,7 @@ export type RosterLine =
   | { kind: "group"; row: GroupRosterRow }
   | { kind: "empty"; sectionId: string };
 
-export { LOOSE_PLACE, PINNED_PLACE } from "@novogent/api/schemas/section-id";
+export { LOOSE_PLACE, PINNED_PLACE } from "@helpovi/api/schemas/section-id";
 
 /**
  * A block of the roster: the pinned chats, a section, or the Bots on no section with the group

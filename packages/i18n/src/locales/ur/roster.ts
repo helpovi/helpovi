@@ -155,7 +155,7 @@ export const roster: Translated = {
     unreachableTitle: "Hermes سے رابطہ نہیں ہو پا رہا",
     unreachableText: "دیکھ لیں کہ وہ چل رہا ہے، پھر دوبارہ کوشش کریں۔",
     offlineTitle: "آپ آف لائن ہیں",
-    offlineText: "آپ کے آن لائن ہوتے ہی Novogent بھی چل پڑے گا۔",
+    offlineText: "آپ کے آن لائن ہوتے ہی Helpovi بھی چل پڑے گا۔",
     noneTitle: "ابھی آپ کو کسی بوٹ تک رسائی نہیں ملی",
     noneText: "کسی مالک سے کہیں کہ آپ کو کسی بوٹ تک رسائی دے۔ وہ اسی وقت یہاں نظر آ جائے گا۔",
     noneAction: "دیکھیں کہ مالک کون ہیں",

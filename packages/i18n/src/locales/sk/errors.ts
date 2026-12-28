@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Na nový účet treba pozvánku. O odkaz požiadajte toho, kto nainštaloval Novogent.",
+  signUpClosed: "Na nový účet treba pozvánku. O odkaz požiadajte toho, kto nainštaloval Helpovi.",
   invitationInvalid:
     "Tento odkaz s pozvánkou nefunguje. Skontrolujte, či ste ho skopírovali celý, alebo požiadajte o nový.",
   invitationExpired: "Platnosť pozvánky vypršala. Požiadajte o nový odkaz.",
@@ -19,7 +19,7 @@ export const errors: Translated = {
   passwordAlreadySet: "Tento účet už heslo má. Ak ho chcete zmeniť, načítajte stránku znova.",
   passkeyCancelled: "Okno prístupového kľúča sa zavrelo. Keď budete chcieť, skúste to znova.",
   passkeyWrongAddress:
-    "Prístupové kľúče fungujú na hlavnej adrese tohto pracovného priestoru. Otvorte Novogent tam alebo použite heslo.",
+    "Prístupové kľúče fungujú na hlavnej adrese tohto pracovného priestoru. Otvorte Helpovi tam alebo použite heslo.",
   passkeyExists: "Toto zariadenie už má prístupový kľúč k tomuto účtu.",
   passkeyNotRecognized:
     "Tento prístupový kľúč tu už nie je zaregistrovaný. Prihláste sa heslom a potom pridajte nový.",
@@ -35,7 +35,7 @@ export const errors: Translated = {
   forbidden: "Váš účet toto nesmie. Požiadajte vlastníka.",
   unknown: "Niečo sa pokazilo. Skúste to znova.",
   page: "Túto stránku sa nepodarilo otvoriť.",
-  pageUpdated: "Novogent sa aktualizoval. Načítava sa nová verzia…",
+  pageUpdated: "Helpovi sa aktualizoval. Načítava sa nová verzia…",
   pageRetry: "Načítať znova",
   noPage: "Na tejto adrese nič nie je.",
   noPageBody: "Odkaz môže byť starý alebo mu chýba časť.",

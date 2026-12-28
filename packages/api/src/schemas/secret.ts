@@ -34,7 +34,7 @@ export const OWN_KEY_MARK = "ownKey";
 /**
  * Marks a secret a Bot may also make itself (an API key it created in a service, the password of an
  * account it opened). It never writes one in an action's input: its code puts the value in a file and
- * `run_novogent_action` names that file. Leave the mark off a value that says who somebody is, that
+ * `run_helpovi_action` names that file. Leave the mark off a value that says who somebody is, that
  * opens what only a person may open, or that goes to an address the same input names.
  */
 export function ownKey<T extends z.ZodType>(schema: T): T {

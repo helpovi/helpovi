@@ -1,5 +1,5 @@
-import type { WorkPlace, WorkPlaceStops, WorkPlaceValue } from "@novogent/api/schemas/work-place";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { WorkPlace, WorkPlaceStops, WorkPlaceValue } from "@helpovi/api/schemas/work-place";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 

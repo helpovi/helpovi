@@ -1,6 +1,6 @@
-import type { ReadyViewEntry } from "@novogent/api/schemas/plans";
-import type { ViewSummary } from "@novogent/api/schemas/views";
-import { useLanguage, useTranslation } from "@novogent/i18n";
+import type { ReadyViewEntry } from "@helpovi/api/schemas/plans";
+import type { ViewSummary } from "@helpovi/api/schemas/views";
+import { useLanguage, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useApi } from "./api.ts";

@@ -1,7 +1,7 @@
-import type { MissingPart } from "@novogent/api/schemas/missing-parts";
-import { missingGroups, type MissingGroup } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import type { MissingPart } from "@helpovi/api/schemas/missing-parts";
+import { missingGroups, type MissingGroup } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Unplug } from "lucide-react";
 

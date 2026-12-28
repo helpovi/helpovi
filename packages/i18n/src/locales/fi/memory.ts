@@ -154,7 +154,7 @@ export const memory: Translated = {
       undated: "{{who}} poisti viimeisen päivän",
       forgot: "{{who}} unohti",
       undid: "{{who}} kumosi muutoksen",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Kumottu",
     },
   },
@@ -200,13 +200,13 @@ export const memory: Translated = {
     offSteps:
       "Valitse ensin muistin mallit. Ota sitten muisti käyttöön tällä tietokoneella tai käytä Honchoa, joka sinulla jo on.",
     ownHoncho: "Käytä omaa Honchoasi",
-    offNotAdmin: "Muisti on pois käytöstä. Novogentin asentaja voi ottaa sen käyttöön täällä.",
+    offNotAdmin: "Muisti on pois käytöstä. Helpovin asentaja voi ottaa sen käyttöön täällä.",
     connect: "Ota käyttöön",
     address: "Honchon osoite",
     addressHint: "Osoite, jossa Honchosi vastaa, esimerkiksi https://honcho.example.com.",
     companyWorkspace: "Yhteinen Honcho-työtila",
     companyWorkspaceHint:
-      "Honcho-työtila, joka on yhteinen kaikille tähän Novogent-palvelimeen yhdistetyille tietokoneille.",
+      "Honcho-työtila, joka on yhteinen kaikille tähän Helpovi-palvelimeen yhdistetyille tietokoneille.",
     companyKey: "Yhteisen työtilan avain",
     privateWorkspace: "Tämän tietokoneen työtila",
     privateWorkspaceHint:
@@ -225,7 +225,7 @@ export const memory: Translated = {
       "Näitä työtiloja ei voi käyttää yhdessä. Jokainen muistialue tarvitsee oman työtilansa.",
     notReachable: "Tässä osoitteessa ei vastaa mikään Honcho.",
     ownAddress:
-      "Tämä on Novogentin osoite, joka annetaan Honcholle. Kirjoita osoite, jossa Honcho itse vastaa.",
+      "Tämä on Helpovin osoite, joka annetaan Honcholle. Kirjoita osoite, jossa Honcho itse vastaa.",
     failed: "Muistia ei voitu ottaa käyttöön. Yritä uudelleen.",
     linked: {
       title: "Muut tietokoneet",
@@ -324,7 +324,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Muisti tällä tietokoneella",
-    body: "Novogent asentaa Honchon Dockeriin sillä tietokoneella, jolla se itse toimii, yhdistää sen ja ottaa muistin käyttöön. Mihinkään sen osaan ei pääse ulkopuolelta.",
+    body: "Helpovi asentaa Honchon Dockeriin sillä tietokoneella, jolla se itse toimii, yhdistää sen ja ottaa muistin käyttöön. Mihinkään sen osaan ei pääse ulkopuolelta.",
     action: "Ota muisti käyttöön",
     again: "Yritä uudelleen",
     needsModels: "Valitse ensin yltä muistin ajattelumalli ja hakumalli.",
@@ -340,28 +340,28 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Tämä Novogent toimii ilman asennuskansiota, joten se ei voi asentaa Honchoa itse. Käytä alla omaa Honchoasi.",
+        "Tämä Helpovi toimii ilman asennuskansiota, joten se ei voi asentaa Honchoa itse. Käytä alla omaa Honchoasi.",
       unsupported:
-        "Novogent asentaa Honchon itse Linuxissa ja macOS:ssä. Käytä tällä tietokoneella omaa Honchoasi, jonka voit yhdistää alla.",
+        "Helpovi asentaa Honchon itse Linuxissa ja macOS:ssä. Käytä tällä tietokoneella omaa Honchoasi, jonka voit yhdistää alla.",
       noDocker:
         "Muisti toimii Honcholla Dockerissa, mutta tällä tietokoneella ei ole Dockeria ja Composea. Pyydä pääbottiasi ottamaan muisti käyttöön, tai asenna Docker itse ja tarkista uudelleen.",
       dockerStopped:
         "Docker on asennettu, mutta se ei ole käynnissä. Käynnistä se ja tarkista uudelleen.",
       dockerDenied:
-        "Docker torjuu käyttäjätunnuksen, jolla Novogent toimii. Lisää tunnus ryhmään docker, käynnistä Novogent uudelleen ja tarkista sitten uudestaan.",
+        "Docker torjuu käyttäjätunnuksen, jolla Helpovi toimii. Lisää tunnus ryhmään docker, käynnistä Helpovi uudelleen ja tarkista sitten uudestaan.",
     },
     problems: {
-      notInstalled: "Tämä Novogent toimii ilman asennuskansiota.",
-      unsupported: "Novogent asentaa Honchon itse vain Linuxissa ja macOS:ssä.",
+      notInstalled: "Tämä Helpovi toimii ilman asennuskansiota.",
+      unsupported: "Helpovi asentaa Honchon itse vain Linuxissa ja macOS:ssä.",
       noDocker: "Tällä tietokoneella ei ole Dockeria ja Composea.",
       dockerStopped: "Docker ei ole käynnissä. Käynnistä se ja yritä uudelleen.",
-      dockerDenied: "Docker torjuu käyttäjätunnuksen, jolla Novogent toimii.",
+      dockerDenied: "Docker torjuu käyttäjätunnuksen, jolla Helpovi toimii.",
       memoryOn: "Muisti on jo käytössä.",
       noModels: "Valitse ensin muistin ajattelumalli ja hakumalli.",
       portsBusy:
         "Toinen ohjelma käyttää Honchon tarvitsemia portteja tällä tietokoneella. Vapauta ne ja yritä uudelleen.",
       download: "Honchoa ei voitu ladata. Tarkista internetyhteys ja yritä uudelleen.",
-      start: "Honcho ei käynnistynyt. Yritä uudelleen. Syy näkyy Novogentin lokissa.",
+      start: "Honcho ei käynnistynyt. Yritä uudelleen. Syy näkyy Helpovin lokissa.",
       timeout: "Honcho ei vastannut ajoissa. Yritä uudelleen.",
       connect: "Honcho on käynnissä, mutta muistia ei voitu ottaa käyttöön. Yritä uudelleen.",
       failed: "Käyttöönotto keskeytyi. Yritä uudelleen.",
@@ -394,7 +394,7 @@ export const memory: Translated = {
     perMillion: "{{price}} / miljoona tokenia",
     reads: "lukee enintään {{tokens}} tokenia",
     sizeNote:
-      "Muisti hakee vektoreilla, joissa on {{dimensions}} lukua. Novogent kokeilee valitsemaasi mallia ensin ja ottaa sen käyttöön vain, jos vastaus on tämän kokoinen.",
+      "Muisti hakee vektoreilla, joissa on {{dimensions}} lukua. Helpovi kokeilee valitsemaasi mallia ensin ja ottaa sen käyttöön vain, jos vastaus on tämän kokoinen.",
     typeOne: "Käytä mallia, jota ei ole luettelossa",
     embeddingNote:
       "Valitse kerralla oikea: jo tallennetut muistiinpanot on indeksoitu aiemmalla mallilla, ja uusi löytää ne huonommin.",

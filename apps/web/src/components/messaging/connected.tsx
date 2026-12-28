@@ -1,8 +1,8 @@
-import type { AllowedPerson, ChannelId, MessagingOverview } from "@novogent/api/schemas/messaging";
-import { channelChat, type AccessRequestsState } from "@novogent/core";
-import { useTurnOffChannel } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { buttonVariants } from "@novogent/ui/components/button";
+import type { AllowedPerson, ChannelId, MessagingOverview } from "@helpovi/api/schemas/messaging";
+import { channelChat, type AccessRequestsState } from "@helpovi/core";
+import { useTurnOffChannel } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants } from "@helpovi/ui/components/button";
 
 import { Notice } from "@/components/states";
 

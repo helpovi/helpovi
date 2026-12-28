@@ -1,9 +1,9 @@
-import { BOT_CHAT, readConversationsWith, solePerson } from "@novogent/auth/conversations";
-import type { Database } from "@novogent/db";
-import { boardRoute, workLink, type CardLocation } from "@novogent/db/schema/goals";
-import { botBinding, hermesInstallation } from "@novogent/db/schema/installations";
-import { workUsage as record } from "@novogent/db/schema/work-usage";
-import { routines } from "@novogent/hermes";
+import { BOT_CHAT, readConversationsWith, solePerson } from "@helpovi/auth/conversations";
+import type { Database } from "@helpovi/db";
+import { boardRoute, workLink, type CardLocation } from "@helpovi/db/schema/goals";
+import { botBinding, hermesInstallation } from "@helpovi/db/schema/installations";
+import { workUsage as record } from "@helpovi/db/schema/work-usage";
+import { routines } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { and, eq, gt, inArray, type SQL } from "drizzle-orm";
 import type { z } from "zod";

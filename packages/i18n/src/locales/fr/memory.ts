@@ -159,7 +159,7 @@ export const memory: Translated = {
       undated: "{{who}} a retiré le dernier jour",
       forgot: "{{who}} a oublié",
       undid: "{{who}} a annulé une modification",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Annulée",
     },
   },
@@ -206,14 +206,14 @@ export const memory: Translated = {
       "Pour l’activer, choisissez les modèles de la mémoire, puis configurez-la sur cet ordinateur ou utilisez un serveur Honcho que vous avez déjà.",
     ownHoncho: "Utiliser un serveur Honcho existant",
     offNotAdmin:
-      "La mémoire est désactivée. La personne qui a installé Novogent peut l’activer ici.",
+      "La mémoire est désactivée. La personne qui a installé Helpovi peut l’activer ici.",
     connect: "Activer",
     address: "Adresse de Honcho",
     addressHint:
       "L’adresse où répond votre serveur Honcho, par exemple https://honcho.example.com.",
     companyWorkspace: "Espace de travail Honcho partagé",
     companyWorkspaceHint:
-      "L’espace de travail Honcho que partagent tous les ordinateurs connectés à ce serveur Novogent.",
+      "L’espace de travail Honcho que partagent tous les ordinateurs connectés à ce serveur Helpovi.",
     companyKey: "Clé de l’espace de travail partagé",
     privateWorkspace: "Espace de travail de cet ordinateur",
     privateWorkspaceHint:
@@ -232,7 +232,7 @@ export const memory: Translated = {
       "Ces espaces de travail ne peuvent pas être utilisés ensemble. Chaque zone de mémoire a besoin du sien.",
     notReachable: "Aucun serveur Honcho n’a répondu à cette adresse.",
     ownAddress:
-      "C’est l’adresse de Novogent, celle que l’on donne à Honcho. Saisissez l’adresse à laquelle répond Honcho lui-même.",
+      "C’est l’adresse de Helpovi, celle que l’on donne à Honcho. Saisissez l’adresse à laquelle répond Honcho lui-même.",
     failed: "Impossible d’activer la mémoire. Réessayez.",
     linked: {
       title: "Autres ordinateurs",
@@ -338,7 +338,7 @@ export const memory: Translated = {
   },
   host: {
     title: "La mémoire sur cet ordinateur",
-    body: "Novogent installe Honcho dans Docker sur l’ordinateur où il fonctionne, le connecte et active la mémoire. Rien n’en est accessible de l’extérieur.",
+    body: "Helpovi installe Honcho dans Docker sur l’ordinateur où il fonctionne, le connecte et active la mémoire. Rien n’en est accessible de l’extérieur.",
     action: "Configurer la mémoire",
     again: "Réessayer",
     needsModels:
@@ -355,22 +355,22 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Ce Novogent fonctionne sans dossier d’installation et ne peut donc pas installer Honcho lui-même. Utilisez ci-dessous un serveur Honcho que vous avez déjà.",
+        "Ce Helpovi fonctionne sans dossier d’installation et ne peut donc pas installer Honcho lui-même. Utilisez ci-dessous un serveur Honcho que vous avez déjà.",
       unsupported:
-        "Novogent installe lui-même Honcho sous Linux et macOS. Sur cet ordinateur, utilisez ci-dessous un serveur Honcho que vous avez déjà.",
+        "Helpovi installe lui-même Honcho sous Linux et macOS. Sur cet ordinateur, utilisez ci-dessous un serveur Honcho que vous avez déjà.",
       noDocker:
         "La mémoire repose sur Honcho, dans Docker, et cet ordinateur n’a pas Docker avec Compose. Demandez à votre Bot principal de configurer la mémoire, ou installez Docker vous-même, puis vérifiez à nouveau.",
       dockerStopped:
         "Docker est installé mais ne fonctionne pas. Démarrez-le, puis vérifiez à nouveau.",
       dockerDenied:
-        "Docker refuse le compte système avec lequel fonctionne Novogent. Ajoutez ce compte au groupe docker, redémarrez Novogent, puis vérifiez à nouveau.",
+        "Docker refuse le compte système avec lequel fonctionne Helpovi. Ajoutez ce compte au groupe docker, redémarrez Helpovi, puis vérifiez à nouveau.",
     },
     problems: {
-      notInstalled: "Ce Novogent fonctionne sans dossier d’installation.",
-      unsupported: "Novogent n’installe lui-même Honcho que sous Linux et macOS.",
+      notInstalled: "Ce Helpovi fonctionne sans dossier d’installation.",
+      unsupported: "Helpovi n’installe lui-même Honcho que sous Linux et macOS.",
       noDocker: "Cet ordinateur n’a pas Docker avec Compose.",
       dockerStopped: "Docker ne fonctionne pas. Démarrez-le, puis réessayez.",
-      dockerDenied: "Docker refuse le compte système avec lequel fonctionne Novogent.",
+      dockerDenied: "Docker refuse le compte système avec lequel fonctionne Helpovi.",
       memoryOn: "La mémoire est déjà activée.",
       noModels:
         "Choisissez d’abord le modèle de réflexion et le modèle de recherche de la mémoire.",
@@ -378,7 +378,7 @@ export const memory: Translated = {
         "Un autre programme occupe les ports dont Honcho a besoin sur cet ordinateur. Libérez-les, puis réessayez.",
       download:
         "Impossible de télécharger Honcho. Vérifiez la connexion à Internet, puis réessayez.",
-      start: "Honcho n’a pas démarré. Réessayez ; le journal de Novogent indique pourquoi.",
+      start: "Honcho n’a pas démarré. Réessayez ; le journal de Helpovi indique pourquoi.",
       timeout: "Honcho n’a pas répondu à temps. Réessayez.",
       connect: "Honcho fonctionne, mais la mémoire n’a pas pu être activée. Réessayez.",
       failed: "La configuration s’est arrêtée. Réessayez.",
@@ -412,7 +412,7 @@ export const memory: Translated = {
     perMillion: "{{price}} par million de tokens",
     reads: "lit jusqu’à {{tokens}} tokens",
     sizeNote:
-      "La mémoire cherche avec des vecteurs de {{dimensions}} nombres. Novogent essaie d’abord le modèle choisi et ne le garde que s’il répond dans cette taille.",
+      "La mémoire cherche avec des vecteurs de {{dimensions}} nombres. Helpovi essaie d’abord le modèle choisi et ne le garde que s’il répond dans cette taille.",
     typeOne: "Utiliser un modèle hors de la liste",
     embeddingNote:
       "À choisir une fois pour toutes : ce que la mémoire contient déjà a été indexé avec l’ancien modèle, et un nouveau le retrouve moins bien.",

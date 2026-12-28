@@ -3,7 +3,7 @@ import {
   type PlanWindow,
   type Service,
   SIGN_IN_WARNING_MS,
-} from "@novogent/api/schemas/accounts";
+} from "@helpovi/api/schemas/accounts";
 
 import { dayKey, daysApart } from "../reader-clock.ts";
 

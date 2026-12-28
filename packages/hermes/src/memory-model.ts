@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { HermesApi } from "./api";
 import { PLUGIN } from "./plugin-links";
 
-// The memory service's model calls (ADR-026), answered by Novogent's Hermes plugin on the API host
+// The memory service's model calls (ADR-026), answered by Helpovi's Hermes plugin on the API host
 // with a model service Hermes holds: Hermes resolves and renews the credential and adapts the call
 // to the service's own API, so no key reaches the server.
 

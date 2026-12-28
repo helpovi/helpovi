@@ -306,7 +306,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF et diapos",
     intro:
-      "Novogent affiche alors les diapos dans l’appli et enregistre les rapports en fichiers Word et PDF, et les Bots regardent leurs documents avant de les remettre.",
+      "Helpovi affiche alors les diapos dans l’appli et enregistre les rapports en fichiers Word et PDF, et les Bots regardent leurs documents avant de les remettre.",
     open: "Configurer",
     size: "Cela télécharge environ {{size}} sur le serveur et demande 3 Go libres. C’est gratuit.",
     small: "Cela télécharge quelques petits programmes sur le serveur. C’est gratuit.",
@@ -330,10 +330,10 @@ export const files: Translated = {
       try: "Tout est en place, mais un essai n’a pas produit de document.",
     },
     byBot:
-      "Les diapos et les PDF nécessitent LibreOffice, un programme gratuit que Novogent ne peut pas installer lui-même sur ce serveur. {{main}} peut s’en occuper.",
+      "Les diapos et les PDF nécessitent LibreOffice, un programme gratuit que Helpovi ne peut pas installer lui-même sur ce serveur. {{main}} peut s’en occuper.",
     ask: "Demander à {{main}}",
     draft:
-      "Installe LibreOffice sur ce serveur, pour que Novogent puisse afficher les diapos et enregistrer des PDF. Son programme s’appelle soffice.",
+      "Installe LibreOffice sur ce serveur, pour que Helpovi puisse afficher les diapos et enregistrer des PDF. Son programme s’appelle soffice.",
   },
   archive: {
     counting: "Décompte des fichiers…",
@@ -362,7 +362,7 @@ export const files: Translated = {
       outside: "{{name}} essaie d’écrire en dehors de son dossier et n’a donc pas été décompressé.",
       locked:
         "{{name}} est protégé par un mot de passe. Décompressez-le sur votre ordinateur et importez les fichiers.",
-      broken: "{{name}} est abîmé ou n’est pas un zip lisible par Novogent. Rien n’a été gardé.",
+      broken: "{{name}} est abîmé ou n’est pas un zip lisible par Helpovi. Rien n’a été gardé.",
       failed: "Impossible de décompresser {{name}}. Rien n’a été gardé.",
     },
   },
@@ -494,8 +494,8 @@ export const files: Translated = {
     backUnnamed: "Retour à la version : {{when}}",
     tooLarge: "trop volumineux pour être conservé, seulement listé",
     onlyListed:
-      "Avec {{size}}, ce fichier est trop volumineux pour que Novogent en garde une copie.",
-    note: "Novogent garde les {{max}} dernières versions pendant {{days}} jours, même après la suppression du fichier, et les sauvegardes les contiennent. Seules les personnes de cette discussion peuvent les ouvrir.",
+      "Avec {{size}}, ce fichier est trop volumineux pour que Helpovi en garde une copie.",
+    note: "Helpovi garde les {{max}} dernières versions pendant {{days}} jours, même après la suppression du fichier, et les sauvegardes les contiennent. Seules les personnes de cette discussion peuvent les ouvrir.",
     others: "Aussi remis",
     othersNote: "Des fichiers au nom presque identique que le Bot a enregistrés ailleurs.",
     use: "Utiliser cette version",
@@ -506,11 +506,11 @@ export const files: Translated = {
     forgotten: "Versions supprimées.",
     forgetFailed: "Impossible de supprimer les versions.",
     missing:
-      "Novogent ne garde plus aucune version de ce fichier, ou vous ne pouvez pas ouvrir sa discussion.",
+      "Helpovi ne garde plus aucune version de ce fichier, ou vous ne pouvez pas ouvrir sa discussion.",
     loadError: "Impossible de lire les versions de ce fichier.",
     confirm: {
       title: "Supprimer les versions de ce fichier : {{name}} ?",
-      text: "Toutes les versions gardées par Novogent sont supprimées définitivement. Le fichier reste là où le Bot l’a enregistré. Les sauvegardes faites auparavant contiennent encore les versions.",
+      text: "Toutes les versions gardées par Helpovi sont supprimées définitivement. Le fichier reste là où le Bot l’a enregistré. Les sauvegardes faites auparavant contiennent encore les versions.",
       cancel: "Les garder",
       confirm: "Supprimer les versions",
     },
@@ -524,7 +524,7 @@ export const files: Translated = {
     },
     space: {
       title: "Place pour les versions de fichiers",
-      note: "Novogent garde des versions des fichiers que les Bots remettent. Utilisé maintenant : {{used}}. Quand c’est plein, les plus anciennes partent en premier.",
+      note: "Helpovi garde des versions des fichiers que les Bots remettent. Utilisé maintenant : {{used}}. Quand c’est plein, les plus anciennes partent en premier.",
       nothing: "rien",
       failed: "Impossible de modifier la place réservée.",
     },

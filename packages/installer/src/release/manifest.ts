@@ -10,7 +10,7 @@ import { packageUrl } from "./channel";
 // checked before anything reads them, so no field of an unsigned manifest is ever looked at.
 
 /** Signed ahead of the bytes, so a signature made for anything else never passes for a release. */
-const PURPOSE = Buffer.from("novogent-release-v1\n");
+const PURPOSE = Buffer.from("helpovi-release-v1\n");
 
 const version = z.string().regex(/^\d{1,6}\.\d{1,6}\.\d{1,6}$/);
 /** One spelling of a moment, because two builds of a version are ordered by comparing the text. */
@@ -19,7 +19,7 @@ const moment = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/)
 export const releaseManifestSchema = z
   .object({
     schema: z.literal(1),
-    product: z.literal("novogent"),
+    product: z.literal("helpovi"),
     version,
     builtAt: moment,
     commit: z.string().regex(/^[0-9a-f]{40}$/),

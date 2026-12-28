@@ -23,7 +23,7 @@ export const data: Translated = {
     place: "محل",
     file: "{{file}} در فایل‌ها",
     app: "رکوردهای اپ {{app}}",
-    outside: "بیرون از Novogent",
+    outside: "بیرون از Helpovi",
     source: "منبع",
     freshAt: "آخرین بار درست",
     keeper: "نگهدارنده",

@@ -1,5 +1,5 @@
-import { PINS_MAX } from "@novogent/api/schemas/appearance";
-import type { Section } from "@novogent/api/schemas/roster";
+import { PINS_MAX } from "@helpovi/api/schemas/appearance";
+import type { Section } from "@helpovi/api/schemas/roster";
 import { useCallback, useMemo } from "react";
 
 import { LOOSE_PLACE, movePlace, orderSections, PINNED_PLACE } from "../roster.ts";

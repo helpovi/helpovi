@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Bỏ qua",
   welcome: {
-    title: "Làm quen với Novogent",
+    title: "Làm quen với Helpovi",
     body: "Những Bot làm việc cho bạn, ngay trên máy tính của bạn.",
     start: "Bắt đầu",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Chỉnh theo ý bạn",
     body: "Chọn ngôn ngữ và giao diện. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.",
     detected: "Lấy theo ngôn ngữ của thiết bị này.",
-    fallback: "Novogent chưa có ngôn ngữ của thiết bị này nên bắt đầu bằng tiếng Anh.",
+    fallback: "Helpovi chưa có ngôn ngữ của thiết bị này nên bắt đầu bằng tiếng Anh.",
     continue: "Tiếp tục",
   },
   ready: {
     title: "Đang chuẩn bị",
-    body: "Novogent đang kết nối với Hermes.",
+    body: "Helpovi đang kết nối với Hermes.",
     slow: "Vẫn đang chạy. Lần khởi động đầu tiên có thể mất một hai phút.",
     failedTitle: "Không kết nối được với Hermes",
     failedBody:
-      "Máy chủ Novogent không kết nối được với Hermes. Kiểm tra xem Hermes có đang chạy không rồi thử lại.",
+      "Máy chủ Helpovi không kết nối được với Hermes. Kiểm tra xem Hermes có đang chạy không rồi thử lại.",
     retry: "Thử lại",
     later: "Tạm bỏ qua",
   },
@@ -43,7 +43,7 @@ export const onboarding: Translated = {
     body: "Đây là Bot đầu tiên bạn sẽ chat cùng. Tên đổi lại được bất cứ lúc nào.",
   },
   purpose: {
-    title: "Bạn muốn dùng Novogent để làm gì?",
+    title: "Bạn muốn dùng Helpovi để làm gì?",
     body: "Menu và cuộc trò chuyện đầu tiên với Bot sẽ theo lựa chọn này. Bạn vẫn dùng được mọi tính năng.",
     personal: {
       title: "Trợ lý cá nhân",
@@ -96,7 +96,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Không gian làm việc vẫn đang được thiết lập",
-    body: "Người thiết lập Novogent chưa làm xong. Khi xong, trang này sẽ tự chuyển tiếp.",
+    body: "Người thiết lập Helpovi chưa làm xong. Khi xong, trang này sẽ tự chuyển tiếp.",
     model: "Còn thiếu: một mô hình để Bot suy nghĩ.",
     bot: "Bot chính vẫn đang chuẩn bị.",
     lookAround: "Cứ vào xem trước",

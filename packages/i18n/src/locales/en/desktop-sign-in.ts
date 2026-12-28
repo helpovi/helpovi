@@ -14,7 +14,7 @@ export const desktopSignIn = {
   approval: {
     title: "Sign in to the app",
     signInFirst: "Sign in here first. Then approve the code the app shows.",
-    body: "The Novogent app asks to sign in as {{name}}. Approve only if your app shows this same code right now.",
+    body: "The Helpovi app asks to sign in as {{name}}. Approve only if your app shows this same code right now.",
     approve: "Approve",
     deny: "Decline",
     working: "Saving…",

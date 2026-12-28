@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { routineCall } from "@novogent/db/schema/routine-calls";
-import { routineHookSecret } from "@novogent/db/schema/routines";
+import type { Database } from "@helpovi/db";
+import { routineCall } from "@helpovi/db/schema/routine-calls";
+import { routineHookSecret } from "@helpovi/db/schema/routines";
 import { and, count, desc, eq, gt, inArray, not, or, sql } from "drizzle-orm";
 
 import type { CallFate } from "../company/hook-actions";

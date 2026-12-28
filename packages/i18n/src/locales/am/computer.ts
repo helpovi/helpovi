@@ -19,7 +19,7 @@ export const computer: Translated = {
   setup: {
     title: "ለቦቶችዎ ኮምፒውተር ያዋቅሩ",
     body: "እያንዳንዱ ቦት በሰርቨሩ ላይ የራሱ ትንሽ ዴስክቶፕ ያገኛል፤ 200 ሜባ ያህል ሲሆን አንዴ ብቻ ይጫናል። ከዚያ ሲሠሩ ማየት እና ሲፈልጉዎት መረከብ ይችላሉ።",
-    member: "{{name}} ገና ኮምፒውተር የለውም። Novogentን ያዋቀሩት ሰው ከዚህ ገጽ ሊያክሉለት ይችላሉ።",
+    member: "{{name}} ገና ኮምፒውተር የለውም። Helpoviን ያዋቀሩት ሰው ከዚህ ገጽ ሊያክሉለት ይችላሉ።",
     whatTitle: "የሚጫነው",
     what: "ከሰርቨሩ የራሱ የፓኬጅ አስተዳዳሪ የሚወሰድ ምናባዊ ማያ ገጽ እና ቀላል ዴስክቶፕ (TigerVNC እና Xfce)። የቦት ኮምፒውተር እስኪበራ ድረስ ምንም አይሠራም።",
     start: "አዋቅር",
@@ -176,7 +176,7 @@ export const computer: Translated = {
     needs: {
       docker: "Docker ወይም Podman በሰርቨሩ ላይ ተጭኖ እየሠራ መሆን አለበት።",
       dockerUnreachable:
-        "Novogent ከሚሠራበት ቦታ ከDocker ጋር መገናኘት አልተቻለም፣ ለምሳሌ የራሱ Docker በሌለው ኮንቴይነር ውስጥ ሲሆን።",
+        "Helpovi ከሚሠራበት ቦታ ከDocker ጋር መገናኘት አልተቻለም፣ ለምሳሌ የራሱ Docker በሌለው ኮንቴይነር ውስጥ ሲሆን።",
       ssh: "የሌላው ኮምፒውተር አድራሻ እና የሚገባበት ተጠቃሚ ያስፈልጋል።",
       modal: "በሰርቨሩ ላይ የModal መለያ ቁልፍ ያስፈልጋል።",
       daytona: "በሰርቨሩ ላይ የDaytona መለያ ቁልፍ ያስፈልጋል።",

@@ -1,5 +1,5 @@
-import { extensionOf } from "@novogent/api/schemas/file-kinds";
-import type { FolderEntry } from "@novogent/api/schemas/files";
+import { extensionOf } from "@helpovi/api/schemas/file-kinds";
+import type { FolderEntry } from "@helpovi/api/schemas/files";
 
 import { nameOf, parentOf } from "./folder.ts";
 

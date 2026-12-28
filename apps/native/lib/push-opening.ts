@@ -1,7 +1,7 @@
-import { listsDevice, noteOpeningOf, type RosterState } from "@novogent/core";
-import { useApi } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { closeSheets } from "@novogent/ui-native/open-sheets";
+import { listsDevice, noteOpeningOf, type RosterState } from "@helpovi/core";
+import { useApi } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { closeSheets } from "@helpovi/ui-native/open-sheets";
 import { useEffect, useSyncExternalStore } from "react";
 
 import { backTo, type Path } from "@/lib/go";

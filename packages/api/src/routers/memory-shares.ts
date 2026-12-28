@@ -1,4 +1,4 @@
-import { memoryKey } from "@novogent/memory";
+import { memoryKey } from "@helpovi/memory";
 import { z } from "zod";
 
 import {

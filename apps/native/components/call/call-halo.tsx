@@ -8,7 +8,7 @@ import {
   haloReach,
   haloRing,
   type HaloMotion,
-} from "@novogent/core";
+} from "@helpovi/core";
 import { type ReactNode, useEffect } from "react";
 import { View } from "react-native";
 import Animated, {

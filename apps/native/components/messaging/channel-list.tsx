@@ -1,8 +1,8 @@
-import type { ChannelSetups, MessagingOverview, Platform } from "@novogent/api/schemas/messaging";
-import { channelStatus, orderPlatforms } from "@novogent/core";
-import { useChannelLine } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
+import type { ChannelSetups, MessagingOverview, Platform } from "@helpovi/api/schemas/messaging";
+import { channelStatus, orderPlatforms } from "@helpovi/core";
+import { useChannelLine } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
 import { View } from "react-native";
 
 import { go, type Path } from "@/lib/go";

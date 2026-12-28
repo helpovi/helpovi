@@ -54,11 +54,11 @@ export const voice: Translated = {
   listenTo: "Kuuntele: {{name}}",
   problems: {
     micDenied:
-      "Novogent ei voi käyttää mikrofonia. Salli se tälle sivustolle selaimen asetuksissa ja yritä uudelleen.",
+      "Helpovi ei voi käyttää mikrofonia. Salli se tälle sivustolle selaimen asetuksissa ja yritä uudelleen.",
     micMissing: "Mikrofonia ei löytynyt. Kytke mikrofoni ja yritä uudelleen.",
     micBusy: "Toinen sovellus käyttää mikrofonia. Sulje se ja yritä uudelleen.",
     micInsecure:
-      "Selaimet antavat mikrofonin vain suojattujen sivujen käyttöön. Avaa Novogent https-osoitteesta ja yritä uudelleen.",
+      "Selaimet antavat mikrofonin vain suojattujen sivujen käyttöön. Avaa Helpovi https-osoitteesta ja yritä uudelleen.",
     micFailed: "Mikrofonia ei voitu käynnistää. Yritä uudelleen.",
     notSetUp: "Sanelua ei ole vielä otettu käyttöön. Voit silti kirjoittaa.",
     nothingHeard: "Mitään ei kuulunut. Yritä uudelleen hieman lähempänä mikrofonia.",
@@ -139,9 +139,9 @@ export const voice: Translated = {
     useKeyAll: "Käytä kaikille Boteille",
     checking: "Tarkistetaan…",
     keyPrivacy:
-      "Hermes tallentaa avaimen vain {{name}}-botille. Novogent ei näytä sitä enää uudelleen.",
+      "Hermes tallentaa avaimen vain {{name}}-botille. Helpovi ei näytä sitä enää uudelleen.",
     keyPrivacyAll:
-      "Hermes tallentaa avaimen kaikille Boteille kaikilla tietokoneilla. Novogent ei näytä sitä enää uudelleen.",
+      "Hermes tallentaa avaimen kaikille Boteille kaikilla tietokoneilla. Helpovi ei näytä sitä enää uudelleen.",
     keyRejected: "Avain ei toiminut. Tarkista se ja liitä uudelleen.",
     keyNeeded: "Liitä ensin tämän äänen avain.",
     failed: "Ääntä ei voitu vaihtaa. Yritä uudelleen.",
@@ -150,7 +150,7 @@ export const voice: Translated = {
     saved: "Ääni tallennettu: {{name}} · {{voice}}",
     savedAll: "Ääni tallennettu kaikille Boteille · {{voice}}",
     hello: "Hei, olen {{name}}. Tältä kuulostan.",
-    member: "Äänen valitsee Novogentin asentaja.",
+    member: "Äänen valitsee Helpovin asentaja.",
     loadError:
       "Ääniasetuksia ei voi lukea. Tarkista, että Hermes on käynnissä, ja yritä uudelleen.",
   },

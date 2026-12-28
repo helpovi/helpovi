@@ -1,17 +1,17 @@
-import { THINKING_LEVELS } from "@novogent/api/schemas/models";
-import { canThink, modelCount, samePick } from "@novogent/core";
+import { THINKING_LEVELS } from "@helpovi/api/schemas/models";
+import { canThink, modelCount, samePick } from "@helpovi/core";
 import {
   LEAD_CHOICE,
   type RoutineTarget,
   useFollowModel,
   useModelChoice,
   usePickerOptions,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useRef, useState } from "react";
 import { View } from "react-native";
 

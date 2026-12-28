@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Computer für deine Bots einrichten",
     body: "Jeder Bot bekommt einen kleinen eigenen Desktop auf dem Server, einmal installiert und etwa 200 MB groß. Dann kannst du beim Arbeiten zusehen und übernehmen, wenn du gebraucht wirst.",
     member:
-      "{{name}} hat noch keinen Computer. Die Person, die Novogent eingerichtet hat, kann ihn auf dieser Seite hinzufügen.",
+      "{{name}} hat noch keinen Computer. Die Person, die Helpovi eingerichtet hat, kann ihn auf dieser Seite hinzufügen.",
     whatTitle: "Was installiert wird",
     what: "Ein virtueller Bildschirm und ein schlanker Desktop (TigerVNC und Xfce) aus der Paketverwaltung des Servers. Es läuft nichts, bis der Computer eines Bots eingeschaltet wird.",
     start: "Einrichten",
@@ -188,7 +188,7 @@ export const computer: Translated = {
     needs: {
       docker: "Auf dem Server muss Docker oder Podman installiert sein und laufen.",
       dockerUnreachable:
-        "Docker ist von dort, wo Novogent hier läuft, nicht erreichbar, etwa aus einem Container ohne eigenes Docker.",
+        "Docker ist von dort, wo Helpovi hier läuft, nicht erreichbar, etwa aus einem Container ohne eigenes Docker.",
       ssh: "Dafür braucht es die Adresse des anderen Computers und den Benutzernamen für die Anmeldung.",
       modal: "Auf dem Server muss ein Schlüssel für ein Modal-Konto liegen.",
       daytona: "Auf dem Server muss ein Schlüssel für ein Daytona-Konto liegen.",

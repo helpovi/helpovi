@@ -1,7 +1,7 @@
 """Keeps the people who work with one Bot apart, where Hermes itself has no notion of a person.
 
 `session_search` reads every session of the profile and the `memory` tool writes notes every session
-starts with. The Novogent server marks a Bot that several people work with (`packages/hermes/src/apart.ts`);
+starts with. The Helpovi server marks a Bot that several people work with (`packages/hermes/src/apart.ts`);
 from then on neither runs, and the Bot changes a skill, which everyone's sessions load, only for
 someone who may manage it. A conversation from a messaging app is held to the same without the mark:
 whoever writes there has no account, so they are never known to be the one person of a Bot.
@@ -37,7 +37,7 @@ FROM_AN_APP = {
     ),
 }
 TEACHES = "skill_manage"
-UNCHECKED = "Novogent could not check who may change this skill, so nothing was changed. Carry on without it."
+UNCHECKED = "Helpovi could not check who may change this skill, so nothing was changed. Carry on without it."
 FILES = frozenset({"write_file", "patch"})
 WITH_SKILL_MANAGE = (
     "Others read the skills in this folder too, so a file tool changes nothing in it and nothing was "

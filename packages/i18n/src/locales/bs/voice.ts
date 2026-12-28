@@ -55,11 +55,11 @@ export const voice: Translated = {
   listenTo: "Poslušaj Bota {{name}}",
   problems: {
     micDenied:
-      "Novogent ne može koristiti mikrofon. Dozvolite ga za ovu stranicu u postavkama preglednika pa pokušajte ponovo.",
+      "Helpovi ne može koristiti mikrofon. Dozvolite ga za ovu stranicu u postavkama preglednika pa pokušajte ponovo.",
     micMissing: "Mikrofon nije pronađen. Priključite ga pa pokušajte ponovo.",
     micBusy: "Mikrofon koristi druga aplikacija. Zatvorite je pa pokušajte ponovo.",
     micInsecure:
-      "Preglednici dozvoljavaju mikrofon samo sigurnim stranicama. Otvorite Novogent preko https adrese pa pokušajte ponovo.",
+      "Preglednici dozvoljavaju mikrofon samo sigurnim stranicama. Otvorite Helpovi preko https adrese pa pokušajte ponovo.",
     micFailed: "Mikrofon nije pokrenut. Pokušajte ponovo.",
     notSetUp: "Diktiranje još nije postavljeno. I dalje možete pisati.",
     nothingHeard: "Ništa se nije čulo. Pokušajte ponovo, malo bliže mikrofonu.",
@@ -136,9 +136,9 @@ export const voice: Translated = {
     useKey: "Koristi ovaj ključ",
     useKeyAll: "Koristi za sve Botove",
     checking: "Provjera…",
-    keyPrivacy: "Hermes čuva ovaj ključ samo za Bota {{name}}. Novogent ga više neće prikazati.",
+    keyPrivacy: "Hermes čuva ovaj ključ samo za Bota {{name}}. Helpovi ga više neće prikazati.",
     keyPrivacyAll:
-      "Hermes čuva ovaj ključ za sve Botove na svim računarima. Novogent ga više neće prikazati.",
+      "Hermes čuva ovaj ključ za sve Botove na svim računarima. Helpovi ga više neće prikazati.",
     keyRejected: "Ključ ne radi. Provjerite ga i zalijepite ponovo.",
     keyNeeded: "Prvo zalijepite ključ za ovaj glas.",
     failed: "Glas nije promijenjen. Pokušajte ponovo.",
@@ -147,7 +147,7 @@ export const voice: Translated = {
     saved: "Glas je sačuvan za Bota {{name}} · {{voice}}",
     savedAll: "Glas je sačuvan za sve Botove · {{voice}}",
     hello: "Zdravo, ja sam {{name}}. Ovako zvučim.",
-    member: "Glas bira osoba koja je postavila Novogent.",
+    member: "Glas bira osoba koja je postavila Helpovi.",
     loadError: "Postavke glasa se ne mogu učitati. Provjerite radi li Hermes pa pokušajte ponovo.",
   },
 };

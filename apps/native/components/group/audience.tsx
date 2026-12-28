@@ -1,10 +1,10 @@
-import { personId } from "@novogent/api/schemas/person";
-import type { Audience } from "@novogent/api/schemas/shared";
-import { useAddPeople, useJoinedWords, useLeaving, useReadBy } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
+import { personId } from "@helpovi/api/schemas/person";
+import type { Audience } from "@helpovi/api/schemas/shared";
+import { useAddPeople, useJoinedWords, useLeaving, useReadBy } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
 import { LogOut, UserPlus } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";

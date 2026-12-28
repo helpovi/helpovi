@@ -1,4 +1,4 @@
-import type { AvailableComputer } from "@novogent/api/schemas/computer";
+import type { AvailableComputer } from "@helpovi/api/schemas/computer";
 import {
   BUTTON,
   clickAt,
@@ -15,11 +15,11 @@ import {
   typedBetween,
   type LiveState,
   type ScreenStream,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { buttonVariants, IconButton } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants, IconButton } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ClipboardPaste, Keyboard, X } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { toast } from "sonner";

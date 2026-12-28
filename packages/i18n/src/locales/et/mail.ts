@@ -173,9 +173,9 @@ export const mail: Translated = {
     files: "Kaasas: {{files}}",
   },
   letter: {
-    answer: "{{name}} vastas sellele Novogentis. Kogu vestlus: {{url}}",
-    confirmSubject: "Kinnita oma Novogenti e-posti aadress",
+    answer: "{{name}} vastas sellele Helpovis. Kogu vestlus: {{url}}",
+    confirmSubject: "Kinnita oma Helpovi e-posti aadress",
     confirm:
-      "Tere,\n\nkui kinnitad aadressi {{address}}, saad sellelt kirju edastada, saaja {{name}}, ja vastuse saad siia.\n\nAva see link, olles oma Novogenti kontosse sisse logitud. See kehtib ööpäeva:\n{{url}}\n\nKui sa ei tea, millega on tegu, ära tee midagi.",
+      "Tere,\n\nkui kinnitad aadressi {{address}}, saad sellelt kirju edastada, saaja {{name}}, ja vastuse saad siia.\n\nAva see link, olles oma Helpovi kontosse sisse logitud. See kehtib ööpäeva:\n{{url}}\n\nKui sa ei tea, millega on tegu, ära tee midagi.",
   },
 };

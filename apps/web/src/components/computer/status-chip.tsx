@@ -1,6 +1,6 @@
-import { computerChip } from "@novogent/core";
-import { useComputerStatus } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { computerChip } from "@helpovi/core";
+import { useComputerStatus } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { Link } from "@tanstack/react-router";
 import { Monitor } from "lucide-react";
 

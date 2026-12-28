@@ -1,7 +1,7 @@
-import type { SpeechLanguage } from "@novogent/api/schemas/appearance";
-import { languageName, speechLanguageChoices } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Select, type SelectOption } from "@novogent/ui/components/select";
+import type { SpeechLanguage } from "@helpovi/api/schemas/appearance";
+import { languageName, speechLanguageChoices } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Select, type SelectOption } from "@helpovi/ui/components/select";
 import { Languages } from "lucide-react";
 import { useMemo } from "react";
 

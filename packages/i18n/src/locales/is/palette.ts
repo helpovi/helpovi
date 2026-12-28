@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "muna honcho rifja upp gleyma",
       server: "hermes heilsa geymsla diskur uppfærsla",
       deleted: "rusl afturkalla endurheimta",
-      about: "novogent útgáfa leyfi nýjungar",
+      about: "helpovi útgáfa leyfi nýjungar",
     },
     home: "heim upphafssíða byrjun forsíða listi samtöl spjall",
     settings: "kjörstillingar valkostir útlit",

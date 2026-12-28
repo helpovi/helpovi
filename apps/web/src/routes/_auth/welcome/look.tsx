@@ -1,4 +1,4 @@
-import { useLooked } from "@novogent/core/queries";
+import { useLooked } from "@helpovi/core/queries";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LookStep } from "@/components/onboarding/look-step";

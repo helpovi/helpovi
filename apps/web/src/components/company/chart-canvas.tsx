@@ -1,6 +1,6 @@
-import { directionOf, useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { directionOf, useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Maximize, Minus, Plus, X } from "lucide-react";
 import {
   useCallback,

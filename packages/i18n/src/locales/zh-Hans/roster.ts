@@ -150,7 +150,7 @@ export const roster: Translated = {
     unreachableTitle: "无法连接到 Hermes",
     unreachableText: "请确认它正在运行，然后重试。",
     offlineTitle: "你已离线",
-    offlineText: "网络恢复后，Novogent 会自动重新连接。",
+    offlineText: "网络恢复后，Helpovi 会自动重新连接。",
     noneTitle: "还没有向你开放的 Bot",
     noneText: "请所有者为你开放一个，开放后会立即出现在这里。",
     noneAction: "查看所有者",

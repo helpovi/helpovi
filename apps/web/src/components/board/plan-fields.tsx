@@ -3,13 +3,13 @@ import {
   CARD_PRIORITIES,
   type CardHandling,
   type CardPriority,
-} from "@novogent/api/schemas/board";
-import { dayKey } from "@novogent/core";
-import type { Moment, Waitable } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Select } from "@novogent/ui/components/select";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/api/schemas/board";
+import { dayKey } from "@helpovi/core";
+import type { Moment, Waitable } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Select } from "@helpovi/ui/components/select";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Plus } from "lucide-react";
 import { useId } from "react";
 

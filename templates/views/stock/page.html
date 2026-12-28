@@ -1,6 +1,6 @@
 <main data-surface="card" data-width="460"></main>
 <script>
-  const { data, html, format } = window.novogent;
+  const { data, html, format } = window.helpovi;
   const share = (each) => (each.limit > 0 ? each.stock / each.limit : 9);
   const rows = [...data.products].sort((a, b) => share(a) - share(b));
   const low = rows.filter((each) => each.stock <= each.limit).length;

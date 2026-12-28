@@ -1,6 +1,6 @@
-import type { SnippetPart } from "@novogent/api/schemas/roster";
-import { useTranslation } from "@novogent/i18n";
-import { type BotFaceState, hueForBot } from "@novogent/tokens";
+import type { SnippetPart } from "@helpovi/api/schemas/roster";
+import { useTranslation } from "@helpovi/i18n";
+import { type BotFaceState, hueForBot } from "@helpovi/tokens";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 

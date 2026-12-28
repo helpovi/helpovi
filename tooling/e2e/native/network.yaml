@@ -1,6 +1,6 @@
 # A reply that goes on while the app is away, and on Android a phone that loses its network: the chat
 # shows what happened meanwhile, and nothing twice.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -114,7 +114,7 @@ appId: com.novogent.bot
           index: 0
       - extendedWaitUntil:
           visible:
-            text: "Novogent will be back.*|Bağlantın gelince.*"
+            text: "Helpovi will be back.*|Bağlantın gelince.*"
           timeout: 10000
       - takeScreenshot: network-chat
       - runScript:

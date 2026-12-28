@@ -8,8 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "A modellek most nem tölthetők be. Ellenőrizd, hogy fut-e a Hermes, majd próbáld újra.",
-  readOnly:
-    "A modelleket és a szolgáltatásokat csak az módosíthatja, aki a Novogentet telepítette.",
+  readOnly: "A modelleket és a szolgáltatásokat csak az módosíthatja, aki a Helpovit telepítette.",
   defaultTitle: "Alapértelmezett modell",
   defaultNone: "Még nincs",
   defaultFooter:
@@ -150,7 +149,7 @@ export const accounts: Translated = {
     credentialsTitle: "Kulcsok és fiókok",
     credentialsFooter:
       "A Hermes ezeket használja ehhez: {{name}}. Ha az egyik eléri a limitet, magától a következőre vált.",
-    credentialsNone: "A Novogenten kívül állították be, ezért ott kezelhető.",
+    credentialsNone: "A Helpovin kívül állították be, ezért ott kezelhető.",
     account: "Bejelentkezett fiók",
     credentialState: {
       ok: "Használatra kész",
@@ -213,7 +212,7 @@ export const accounts: Translated = {
   disconnectBody:
     "A számítógép Botjai nem használhatják a modelljeit, amíg újra nem csatlakoztatod.",
   disconnectBodyCurrent:
-    "{{bot}} éppen ezt használja. A Novogent átállítja egy másik szolgáltatásra, amelyet már csatlakoztattál.",
+    "{{bot}} éppen ezt használja. A Helpovi átállítja egy másik szolgáltatásra, amelyet már csatlakoztattál.",
   disconnectFailed: "Nem sikerült leválasztani: {{name}}. Próbáld újra.",
   disconnected: "Leválasztva: {{name}}",
   pictures: "A Botok készíthetnek képeket",
@@ -285,7 +284,7 @@ export const accounts: Translated = {
     hide: "Kulcs elrejtése",
     getAt: "Itt kérhetsz kulcsot: {{host}}",
     privacy:
-      "A kulcs annak a számítógépnek a Hermeséhez kerül, amelyet beállítasz. A Novogent többé nem mutatja meg.",
+      "A kulcs annak a számítógépnek a Hermeséhez kerül, amelyet beállítasz. A Helpovi többé nem mutatja meg.",
     connect: "Csatlakoztatás",
     checking: "Kulcs ellenőrzése…",
     rejected: "Ez a kulcs nem működött. Ellenőrizd, és próbáld újra.",

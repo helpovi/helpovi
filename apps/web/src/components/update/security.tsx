@@ -1,4 +1,4 @@
-import { useSecurityUpdate } from "@novogent/core/queries";
+import { useSecurityUpdate } from "@helpovi/core/queries";
 import { Link } from "@tanstack/react-router";
 import { ShieldAlert } from "lucide-react";
 

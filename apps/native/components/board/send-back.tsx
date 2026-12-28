@@ -1,10 +1,10 @@
-import type { BoardCard } from "@novogent/api/schemas/board";
-import { useSendBack } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Notice } from "@novogent/ui-native/components/states";
+import type { BoardCard } from "@helpovi/api/schemas/board";
+import { useSendBack } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Notice } from "@helpovi/ui-native/components/states";
 import { RotateCcw, Send, TriangleAlert } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";

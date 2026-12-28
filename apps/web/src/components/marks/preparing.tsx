@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { Spinner } from "@novogent/ui/components/spinner";
+import { useTranslation } from "@helpovi/i18n";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { useEffect, useRef } from "react";
 
 /**

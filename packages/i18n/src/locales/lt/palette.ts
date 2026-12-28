@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "atmintis prisiminti honcho pamiršti",
       server: "hermes būsena saugykla diskas atnaujinimas",
       deleted: "šiukšlinė anuliuoti grąžinti atkurti",
-      about: "novogent versija licencija kas naujo",
+      about: "helpovi versija licencija kas naujo",
     },
     home: "pradžia pagrindinis sąrašas pokalbiai",
     settings: "nuostatos parinktys išvaizda",

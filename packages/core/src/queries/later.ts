@@ -1,11 +1,11 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 import {
   LATER_FILES_BYTES,
   LATER_MAX,
   type LaterMessage,
   type LaterProblem,
-} from "@novogent/api/schemas/later";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/later";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 

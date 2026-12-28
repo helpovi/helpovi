@@ -1,16 +1,16 @@
-import type { AppSummary } from "@novogent/api/schemas/apps";
-import { useAppChange, useAppVersions, useRestoreApp } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Select } from "@novogent/ui-native/components/select";
-import { Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { AppSummary } from "@helpovi/api/schemas/apps";
+import { useAppChange, useAppVersions, useRestoreApp } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { History, X } from "lucide-react-native";
 import { View } from "react-native";
 
 import { useBotNames } from "@/components/company/rule-change";
 
-export { useShownVersion } from "@novogent/core/queries";
+export { useShownVersion } from "@helpovi/core/queries";
 
 /** The app's versions by when they were published and by whom, the newest first. */
 export function AppVersions({

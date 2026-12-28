@@ -1,7 +1,7 @@
 "use client";
 
-import { useToastLayer } from "@novogent/ui/hooks/use-toast-layer";
-import { cn } from "@novogent/ui/lib/utils";
+import { useToastLayer } from "@helpovi/ui/hooks/use-toast-layer";
+import { cn } from "@helpovi/ui/lib/utils";
 import {
   CircleCheckIcon,
   InfoIcon,

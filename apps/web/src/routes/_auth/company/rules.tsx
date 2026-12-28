@@ -1,7 +1,7 @@
-import type { Rules, RuleView } from "@novogent/api/schemas/rules";
-import { useRuleGroups, useRulesPage } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton, MainAction } from "@novogent/ui/components/button";
+import type { Rules, RuleView } from "@helpovi/api/schemas/rules";
+import { useRuleGroups, useRulesPage } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton, MainAction } from "@helpovi/ui/components/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { GraduationCap, NotebookPen, Plus } from "lucide-react";
 import { useState } from "react";

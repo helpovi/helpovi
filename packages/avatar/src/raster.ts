@@ -101,7 +101,7 @@ function insideOutline({ rings, min, max }: Outline, x: number, y: number): bool
 const BODY = outlineOf(MARK_PATHS.body);
 const BALL = outlineOf(MARK_PATHS.ball);
 
-/** Novogent's mark in the square from `from` to `to`: its ink (the body) and its ball. */
+/** Helpovi's mark in the square from `from` to `to`: its ink (the body) and its ball. */
 export function markShapes(from: number, to: number): { ink: RasterShape[]; ball: RasterShape[] } {
   const at = (outline: Outline): RasterShape => ({ kind: "outline", outline, from, to });
   return { ink: [at(BODY)], ball: [at(BALL)] };

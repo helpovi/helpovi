@@ -45,7 +45,7 @@ export function isLocalHost(hostname: string): boolean {
 }
 
 /**
- * Whether an origin proves which Novogent answers there, which only a certificate does: another
+ * Whether an origin proves which Helpovi answers there, which only a certificate does: another
  * machine can hold a private address, and another account of this computer a loopback port. A
  * `development` run also takes loopback, where its server has no certificate.
  */
@@ -63,7 +63,7 @@ export function isProvenOrigin(origin: string, development: boolean): boolean {
   );
 }
 
-/** An http(s) origin Novogent may open: https anywhere, http only on the person's own network. */
+/** An http(s) origin Helpovi may open: https anywhere, http only on the person's own network. */
 export function isAllowedOrigin(origin: string): boolean {
   if (!URL.canParse(origin)) return false;
   const url = new URL(origin);
@@ -107,7 +107,7 @@ export function parseServerAddress(input: string): ParsedAddress {
   };
 }
 
-/** The host a person recognises, for messages: `novogent.company.com`, `192.168.1.5:5732`. */
+/** The host a person recognises, for messages: `helpovi.company.com`, `192.168.1.5:5732`. */
 export function hostOf(origin: string): string {
   return URL.canParse(origin) ? new URL(origin).host : origin;
 }

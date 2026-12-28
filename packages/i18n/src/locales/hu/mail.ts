@@ -171,9 +171,9 @@ export const mail: Translated = {
     files: "Mellékelve: {{files}}",
   },
   letter: {
-    answer: "{{name}} ezt a Novogentben válaszolta meg. A teljes beszélgetés: {{url}}",
-    confirmSubject: "Erősítsd meg az e-mail-címedet a Novogenthez",
+    answer: "{{name}} ezt a Helpoviban válaszolta meg. A teljes beszélgetés: {{url}}",
+    confirmSubject: "Erősítsd meg az e-mail-címedet a Helpovihoz",
     confirm:
-      "Szia,\n\nha megerősíted ezt a címet: {{address}}, arról továbbíthatsz levelet {{name}} Botnak, és itt kapod meg a választ.\n\nNyisd meg ezt a linket a saját Novogent-fiókodba bejelentkezve. Egy napig érvényes:\n{{url}}\n\nHa nem tudod, miről van szó, ne tegyél semmit.",
+      "Szia,\n\nha megerősíted ezt a címet: {{address}}, arról továbbíthatsz levelet {{name}} Botnak, és itt kapod meg a választ.\n\nNyisd meg ezt a linket a saját Helpovi-fiókodba bejelentkezve. Egy napig érvényes:\n{{url}}\n\nHa nem tudod, miről van szó, ne tegyél semmit.",
   },
 };

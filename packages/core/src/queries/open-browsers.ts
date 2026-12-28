@@ -1,5 +1,5 @@
-import type { OpenBrowser } from "@novogent/api/schemas/repairs";
-import { useTranslation } from "@novogent/i18n";
+import type { OpenBrowser } from "@helpovi/api/schemas/repairs";
+import { useTranslation } from "@helpovi/i18n";
 import { useQuery } from "@tanstack/react-query";
 
 import { useApi } from "./api.ts";

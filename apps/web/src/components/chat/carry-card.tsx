@@ -1,8 +1,8 @@
-import type { CarryOn } from "@novogent/api/schemas/carry-on";
-import type { Reader } from "@novogent/core";
-import { useCarryOn } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { CarryOn } from "@helpovi/api/schemas/carry-on";
+import type { Reader } from "@helpovi/core";
+import { useCarryOn } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Hourglass, RotateCw } from "lucide-react";
 
 import { Notice } from "@/components/states";

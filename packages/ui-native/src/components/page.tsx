@@ -1,4 +1,4 @@
-import { useTranslation } from "@novogent/i18n";
+import { useTranslation } from "@helpovi/i18n";
 import { ArrowLeft, ArrowRight } from "lucide-react-native";
 import { type ReactNode, useState } from "react";
 import { I18nManager, View } from "react-native";

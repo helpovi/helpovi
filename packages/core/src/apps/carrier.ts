@@ -1,8 +1,8 @@
-import { APP_UPLOAD_LIMITS } from "@novogent/api/schemas/apps";
+import { APP_UPLOAD_LIMITS } from "@helpovi/api/schemas/apps";
 
 import type { AppHostMessage } from "./bridge.ts";
 
-// How a phone draws a company app (ADR-028). Its web view holds one small page of Novogent's own, the
+// How a phone draws a company app (ADR-028). Its web view holds one small page of Helpovi's own, the
 // carrier, and the app's page stands in a sandboxed frame inside it, exactly as in a browser: without
 // an origin, a cookie or a way to the web view around it. The carrier hands messages between the
 // frame's private port and the phone, where only text crosses, so a file goes as base64 beside its
@@ -70,10 +70,10 @@ export function appCarrier({
 const carrierScript = (token: string, address: string) => `(function(){
 var T=${inScript(token)},MAX=${APP_UPLOAD_LIMITS.fileBytes},F=document.getElementById("app"),port=null;
 function say(m){m.token=T;window.ReactNativeWebView.postMessage(JSON.stringify(m));}
-function refuse(m,code,text){if(typeof m.id==="number")port.postMessage({type:"novogent:result",id:m.id,ok:false,error:{code:code,message:text}});
-else say({message:{type:"novogent:problem",kind:"error",message:text}});}
+function refuse(m,code,text){if(typeof m.id==="number")port.postMessage({type:"helpovi:result",id:m.id,ok:false,error:{code:code,message:text}});
+else say({message:{type:"helpovi:problem",kind:"error",message:text}});}
 function tell(m,f){try{say({message:m,file:f});}catch(x){refuse(m,"BAD_REQUEST","Only what JSON can hold reaches the app: "+x);}}
-function out(e){var m=e.data;if(!m||typeof m!=="object"||m.type==="novogent:ready")return;
+function out(e){var m=e.data;if(!m||typeof m!=="object"||m.type==="helpovi:ready")return;
 if(!(m.file instanceof Blob))return tell(m);
 var file=m.file,rest=Object.assign({},m);delete rest.file;
 if(file.size>MAX)return refuse(m,"PAYLOAD_TOO_LARGE","A file holds at most "+MAX/1048576+" MB.");
@@ -83,8 +83,8 @@ function open(f){var b=atob(f.data),a=new Uint8Array(b.length);for(var i=0;i<b.l
 function take(e){if(!port||typeof e.data!=="string")return;var d;try{d=JSON.parse(e.data);}catch(x){return;}
 if(!d||d.token!==T)return;if(d.file)d.message.value=open(d.file);port.postMessage(d.message);}
 window.addEventListener("message",function(e){
-if(port||e.source!==F.contentWindow||e.origin!=="null"||!e.data||e.data.type!=="novogent:ready"||e.ports.length!==1)return take(e);
-port=e.ports[0];port.onmessage=out;tell({type:"novogent:ready"});});
+if(port||e.source!==F.contentWindow||e.origin!=="null"||!e.data||e.data.type!=="helpovi:ready"||e.ports.length!==1)return take(e);
+port=e.ports[0];port.onmessage=out;tell({type:"helpovi:ready"});});
 document.addEventListener("message",take);
 F.addEventListener("load",function(){setTimeout(function(){if(!port)say({broken:true});},500);});
 F.src=${inScript(address)};

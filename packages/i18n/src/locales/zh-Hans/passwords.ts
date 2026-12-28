@@ -99,7 +99,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "密钥",
-    note: "连接器和服务交给 {{name}} 的密钥，以及你为它的命令添加的密钥，都保存在这里。Novogent 从不显示密钥内容。",
+    note: "连接器和服务交给 {{name}} 的密钥，以及你为它的命令添加的密钥，都保存在这里。Helpovi 从不显示密钥内容。",
     empty:
       "还没有密钥。{{name}} 添加需要密钥的连接器后，密钥会显示在这里。你也可以自己为脚本或命令添加密钥。",
     add: "添加密钥",

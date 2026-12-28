@@ -109,7 +109,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Klíče",
-    note: "Tady jsou klíče, které {{name}} má z propojení a služeb, i ty, které přidáte pro příkazy. Hodnotu klíče Novogent nikdy nezobrazí.",
+    note: "Tady jsou klíče, které {{name}} má z propojení a služeb, i ty, které přidáte pro příkazy. Hodnotu klíče Helpovi nikdy nezobrazí.",
     empty:
       "Zatím žádné klíče. Když {{name}} přidá propojení, které klíč potřebuje, objeví se tady. Klíč pro skript nebo příkaz přidejte ručně.",
     add: "Přidat klíč",

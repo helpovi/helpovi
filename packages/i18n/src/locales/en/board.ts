@@ -7,7 +7,7 @@ export const board = {
   dropHere: "Drop here",
   cardMenu: "Options for {{title}}",
   loadError: "Couldn't read the board.",
-  unreachable: "The board is out of reach right now. Novogent keeps trying.",
+  unreachable: "The board is out of reach right now. Helpovi keeps trying.",
   offline: "Some boards are unavailable. The task list may be incomplete.",
   tasksUnavailable: "Tasks unavailable",
   unknownBot: "Unknown Bot",
@@ -313,7 +313,7 @@ export const board = {
       "Sent back. Undo puts the tasks back where they were, but doesn’t resume work that was stopped.",
     undone: "The tasks are back where they were",
     undoUnread:
-      "This task is done again. Novogent couldn’t see which later tasks started over, so check the board.",
+      "This task is done again. Helpovi couldn’t see which later tasks started over, so check the board.",
     undoPart_one: "One task couldn’t be put back. Check it on the board.",
     undoPart_other: "{{count}} tasks couldn’t be put back. Check them on the board.",
   },

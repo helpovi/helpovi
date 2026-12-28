@@ -9,23 +9,23 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
-import { accessFor } from "@novogent/api/access/access";
-import { bindPrimary, botIdOf, discoverBots } from "@novogent/api/company/identity";
-import type { Context } from "@novogent/api/context";
-import { startNotifications } from "@novogent/api/push/notifier";
-import { appRouter } from "@novogent/api/routers/index";
-import { newProfileNameSchema } from "@novogent/api/schemas/bots";
-import { companyManifestSchema, PLAN_MAIN } from "@novogent/api/schemas/template-format";
-import { botFields, planBindings, type ApplyContext } from "@novogent/api/templates/apply";
-import { RECORDS_COMMAND, templateCatalog } from "@novogent/api/templates/catalog";
-import { isReady, PLAN_FOLDER, readDraft, startDraft } from "@novogent/api/templates/draft";
-import { applyInstall, currentPlan, recordInstall } from "@novogent/api/templates/installs";
-import { planOfRole, startingPlan, type Plan } from "@novogent/api/templates/plan";
-import { NOVOGENT_VERSION } from "@novogent/api/version";
-import { grantSoleOwner } from "@novogent/auth/bot-access";
-import { createDb } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { HermesHub } from "@novogent/hermes";
+import { accessFor } from "@helpovi/api/access/access";
+import { bindPrimary, botIdOf, discoverBots } from "@helpovi/api/company/identity";
+import type { Context } from "@helpovi/api/context";
+import { startNotifications } from "@helpovi/api/push/notifier";
+import { appRouter } from "@helpovi/api/routers/index";
+import { newProfileNameSchema } from "@helpovi/api/schemas/bots";
+import { companyManifestSchema, PLAN_MAIN } from "@helpovi/api/schemas/template-format";
+import { botFields, planBindings, type ApplyContext } from "@helpovi/api/templates/apply";
+import { RECORDS_COMMAND, templateCatalog } from "@helpovi/api/templates/catalog";
+import { isReady, PLAN_FOLDER, readDraft, startDraft } from "@helpovi/api/templates/draft";
+import { applyInstall, currentPlan, recordInstall } from "@helpovi/api/templates/installs";
+import { planOfRole, startingPlan, type Plan } from "@helpovi/api/templates/plan";
+import { HELPOVI_VERSION } from "@helpovi/api/version";
+import { grantSoleOwner } from "@helpovi/auth/bot-access";
+import { createDb } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { HermesHub } from "@helpovi/hermes";
 import { createRouterClient } from "@orpc/server";
 import { z } from "zod";
 
@@ -60,7 +60,7 @@ const env = z
     HERMES_GATEWAY_LOCK_DIR: z.string().min(1),
     HERMES_BIN: z.string().optional(),
     HERMES_AGENT_DIR: z.string().optional(),
-    NOVOGENT_WORKSPACE: z.string().min(1),
+    HELPOVI_WORKSPACE: z.string().min(1),
     DATABASE_URL: z.string().min(1),
   })
   .parse(process.env);
@@ -77,7 +77,7 @@ if (!template) {
 }
 const log = (line: string) => console.log(`template ${id}: ${line}`);
 const today = new Date();
-const workspace = env.NOVOGENT_WORKSPACE;
+const workspace = env.HELPOVI_WORKSPACE;
 const demoDir = resolve(import.meta.dirname, "../../../scripts/dev/demo", id);
 const demo = existsSync(demoDir)
   ? demoSchema.parse(JSON.parse(dated(readFileSync(join(demoDir, "demo.json"), "utf8"))))
@@ -86,7 +86,7 @@ if (demo) copyWorkspace(join(demoDir, "workspace"), workspace);
 
 const db = createDb({ DATABASE_URL: env.DATABASE_URL });
 const hub = await HermesHub.fromEnv(env, {
-  client: { name: "novogent-template", version: NOVOGENT_VERSION },
+  client: { name: "helpovi-template", version: HELPOVI_VERSION },
   cwd: workspace,
   log,
 });
@@ -114,7 +114,7 @@ const notifications = startNotifications({
   db,
   hermes: context.hermes,
   compose: () => null,
-  subject: "https://novogent.invalid",
+  subject: "https://helpovi.invalid",
   watch: async () => ({ stop() {} }),
   log,
 });
@@ -161,7 +161,7 @@ async function addStandIn() {
     .values({
       id: STAND_IN,
       name: "Template",
-      email: `${STAND_IN}@novogent.invalid`,
+      email: `${STAND_IN}@helpovi.invalid`,
       superadmin: true,
     })
     .returning();
@@ -292,9 +292,9 @@ function startRepository(dir: string): void {
   git("add", ".");
   git(
     "-c",
-    "user.name=Novogent template",
+    "user.name=Helpovi template",
     "-c",
-    "user.email=template@novogent.invalid",
+    "user.email=template@helpovi.invalid",
     "commit",
     "-q",
     "-m",

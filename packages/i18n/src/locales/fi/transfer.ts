@@ -2,18 +2,18 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Siirrä työtila",
-  intro: "Vie asetukset ja Botit toiseen Novogentiin tai tuo ne sellaisesta.",
+  intro: "Vie asetukset ja Botit toiseen Helpoviin tai tuo ne sellaisesta.",
   settings: {
     title: "Työtilan asetukset",
     explain:
-      "Toimintaperiaatteet, tavoitteet ja projektit, kunkin Botin raportointisuhde ja vastuualueet sekä budjetit yhdessä tiedostossa. Toisessa Novogentissa ne tulevat voimaan omistajan muutoksina, ja jokaisen voi kumota muutoshistoriassa. Ihmiset, tittelit ja historia jäävät tänne.",
+      "Toimintaperiaatteet, tavoitteet ja projektit, kunkin Botin raportointisuhde ja vastuualueet sekä budjetit yhdessä tiedostossa. Toisessa Helpovissa ne tulevat voimaan omistajan muutoksina, ja jokaisen voi kumota muutoshistoriassa. Ihmiset, tittelit ja historia jäävät tänne.",
     export: "Vie asetukset",
     exporting: "Viedään…",
     exportFailed: "Asetuksia ei voitu viedä. Yritä uudelleen.",
     import: "Tuo asetukset",
     importing: "Tuodaan…",
     ownerOnly: "Vain omistaja voi viedä asetukset ja Botit tästä työtilasta tai tuoda ne.",
-    notSettings: "Tämä ei ole Novogentin asetustiedosto.",
+    notSettings: "Tämä ei ole Helpovin asetustiedosto.",
     tooLong: "Tiedoston toimintaperiaatteet ovat liian pitkät Bottien ohjeisiin.",
     unreachable:
       "Botteja ei voi lukea juuri nyt, joten mitään ei tuotu. Yritä hetken päästä uudelleen.",

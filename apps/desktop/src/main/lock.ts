@@ -12,7 +12,7 @@ export interface LockHost {
 }
 
 /**
- * Keeps Novogent's windows, notes and tray lines from whoever sits down at an unlocked computer.
+ * Keeps Helpovi's windows, notes and tray lines from whoever sits down at an unlocked computer.
  * It protects what is on the screen, not the files on the disk: the computer's own account does that.
  */
 export class AppLock {

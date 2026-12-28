@@ -8,7 +8,7 @@ import { pictureAddress } from "../shared/channels.ts";
 import { insideFolder } from "./companies.ts";
 import { answerPicture } from "./pictures.ts";
 
-const folder = mkdtempSync(join(tmpdir(), "novogent-pictures-"));
+const folder = mkdtempSync(join(tmpdir(), "helpovi-pictures-"));
 after(() => rmSync(folder, { recursive: true, force: true }));
 
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d]);
@@ -57,7 +57,7 @@ test("only a picture file is read: not by a relative path, another name, a folde
   assert.equal((await answerPicture(ask(join(folder, "gone.png")), here)).status, 404);
   assert.equal((await answerPicture(ask(`${shot}\0.png`), here)).status, 404);
   assert.equal(
-    (await answerPicture({ url: "novogent-picture://other/", initiatorOrigin: SERVER }, here))
+    (await answerPicture({ url: "helpovi-picture://other/", initiatorOrigin: SERVER }, here))
       .status,
     404,
   );

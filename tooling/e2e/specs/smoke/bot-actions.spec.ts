@@ -11,8 +11,8 @@ import {
 } from "../../src/account.ts";
 import { expect, test } from "../../src/test.ts";
 
-// A Bot changes Novogent's settings when a person asks it in chat, through the plugin's
-// run_novogent_action on the development Hermes: the owner's request changes the company's colour
+// A Bot changes Helpovi's settings when a person asks it in chat, through the plugin's
+// run_helpovi_action on the development Hermes: the owner's request changes the company's colour
 // and saves a goal, which the reply shows as a line opening the goals and the change log names
 // under the Bot, and a member's request for the owner's setting is refused with the reason. The
 // spec puts the colour back and archives its goal.

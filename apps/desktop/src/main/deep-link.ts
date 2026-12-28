@@ -1,26 +1,26 @@
-import { COMPANY_BOT_ID } from "@novogent/api/schemas/bot-id";
-import { botIdSchema } from "@novogent/api/schemas/bots";
-import { memberKeySchema } from "@novogent/api/schemas/company";
-import { topicIdSchema } from "@novogent/api/schemas/topics";
+import { COMPANY_BOT_ID } from "@helpovi/api/schemas/bot-id";
+import { botIdSchema } from "@helpovi/api/schemas/bots";
+import { memberKeySchema } from "@helpovi/api/schemas/company";
+import { topicIdSchema } from "@helpovi/api/schemas/topics";
 
 import { isServerPath, plainPath } from "./navigation.ts";
-import { isAllowedOrigin } from "@novogent/core/server-address";
+import { isAllowedOrigin } from "@helpovi/core/server-address";
 import type { Company } from "./state.ts";
 
 /**
- * The scheme the operating system hands to Novogent: `novogent://bots/<id>` (with `?text=` the chat
- * opens with that text in the composer), `novogent://connect?server=…`.
+ * The scheme the operating system hands to Helpovi: `helpovi://bots/<id>` (with `?text=` the chat
+ * opens with that text in the composer), `helpovi://connect?server=…`.
  */
-export const SCHEME = "novogent";
+export const SCHEME = "helpovi";
 
 export type DeepLink =
-  /** A page of the company's Novogent, as a path of the web app. */
+  /** A page of the company's Helpovi, as a path of the web app. */
   | { kind: "open"; path: string; server?: string }
   /** An address to fill into the address page; the person still presses Connect. */
   | { kind: "connect"; address: string };
 
 const MAX_LINK = 2048;
-const PROBE_ORIGIN = "https://novogent.invalid";
+const PROBE_ORIGIN = "https://helpovi.invalid";
 
 /**
  * A path inside the web app, or null: it must stay on the app's own origin once resolved, so
@@ -86,7 +86,7 @@ export function parseDeepLink(raw: string): DeepLink | null {
     if (!isAllowedOrigin(server)) return null;
     url.searchParams.delete("server");
   }
-  // `novogent://bots/<id>` has host "bots". `novogent:///bots/<id>` has an empty host.
+  // `helpovi://bots/<id>` has host "bots". `helpovi:///bots/<id>` has an empty host.
   const path = linkPath(`/${url.host}${url.pathname}`.replace(/^\/\//, "/") + url.search);
   return path ? { kind: "open", path, ...(server ? { server } : {}) } : null;
 }
@@ -97,7 +97,7 @@ export function linkCompany(companies: readonly Company[], server?: string): Com
   return companies.length === 1 ? companies[0] : undefined;
 }
 
-/** The first `novogent://` link among command-line arguments (Windows and Linux hand links over so). */
+/** The first `helpovi://` link among command-line arguments (Windows and Linux hand links over so). */
 export function linkInArguments(argv: readonly string[]): string | null {
   return argv.find((arg) => arg.startsWith(`${SCHEME}://`)) ?? null;
 }

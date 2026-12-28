@@ -62,7 +62,7 @@ function makeCard(title: string, options: { assignee?: string; parent?: string }
         "create",
         title,
         "--created-by",
-        "novogent-e2e",
+        "helpovi-e2e",
         ...(options.assignee ? ["--assignee", options.assignee] : []),
         ...(options.parent ? ["--parent", options.parent] : []),
         "--json",
@@ -340,14 +340,14 @@ test("the Bot is told about at its warning share and stopped at its limit, and i
     const stopped = await budgetNow(stack, cookies);
     expect(botSpend(stopped)?.stoppedBy, "the budget stopped the Bot").toBe("bot");
     expect(warned, "people were told at the warning share before the stop").toBe(true);
-    expect(botSpend(stopped)?.byModel.map((row) => row.model)).toContain("novogent-fake-1");
+    expect(botSpend(stopped)?.byModel.map((row) => row.model)).toContain("helpovi-fake-1");
 
     // A note at the warning share and one at the stop, both opening the Budget screen.
     const notes = () =>
       service.received
         .map((push) => keys.open(push.body))
         .filter(isRecord)
-        .filter((opened) => opened.tag === `novogent-budget-${testBotId}`);
+        .filter((opened) => opened.tag === `helpovi-budget-${testBotId}`);
     await expect.poll(() => notes().length, { timeout: 60_000 }).toBeGreaterThanOrEqual(2);
     expect(notes().at(-1)).toMatchObject({ href: "/company/budget" });
     expect(String(notes()[0]?.title)).toContain(`Purse ${tag}`);
@@ -680,7 +680,7 @@ test("a model Hermes bills at nothing is named as not counted, and no budget sto
   capture,
 }, info) => {
   const { cookies } = await owner.session();
-  // The fake model lists `novogent-fake-free` without a price, which Hermes reads as it reads a
+  // The fake model lists `helpovi-fake-free` without a price, which Hermes reads as it reads a
   // subscription route: every call costs nothing.
   const options = await rpc(
     stack,
@@ -690,13 +690,13 @@ test("a model Hermes bills at nothing is named as not counted, and no budget sto
     120_000,
   );
   const groups = isRecord(options) && Array.isArray(options.groups) ? options.groups : [];
-  const fake = groups.find((group) => isRecord(group) && group.service === "novogent-fake");
+  const fake = groups.find((group) => isRecord(group) && group.service === "helpovi-fake");
   const ids = isRecord(fake) && Array.isArray(fake.models) ? fake.models : [];
-  expect(ids.map((model) => (isRecord(model) ? model.id : null))).toContain("novogent-fake-free");
+  expect(ids.map((model) => (isRecord(model) ? model.id : null))).toContain("helpovi-fake-free");
   await rpc(
     stack,
     "models/set",
-    { botId: testBotId, service: "novogent-fake", model: "novogent-fake-free" },
+    { botId: testBotId, service: "helpovi-fake", model: "helpovi-fake-free" },
     cookies,
     120_000,
   );
@@ -712,7 +712,7 @@ test("a model Hermes bills at nothing is named as not counted, and no budget sto
       message: "the budget reads the free calls",
     })
     // Hermes bills every custom endpoint to `custom`, whatever the endpoint's own name.
-    .toEqual([{ model: "novogent-fake-free", service: "custom" }]);
+    .toEqual([{ model: "helpovi-fake-free", service: "custom" }]);
   const after = botSpend(await budgetNow(stack, cookies));
   expect([after?.spent, after?.stoppedBy]).toEqual([before?.spent, null]);
 
@@ -725,7 +725,7 @@ test("a model Hermes bills at nothing is named as not counted, and no budget sto
   const openSheet = async (each: Page) => {
     await openBudget(each);
     await botRow(each).locator('[data-action="edit-budget"]').click();
-    await expect(editor(each).locator('[data-unpriced="novogent-fake-free"]')).toBeVisible();
+    await expect(editor(each).locator('[data-unpriced="helpovi-fake-free"]')).toBeVisible();
   };
   await openSheet(page);
   await capture("budget-unpriced-sheet", openSheet);

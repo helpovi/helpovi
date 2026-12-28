@@ -1,4 +1,4 @@
-import { SETTINGS_PLACES, settingsPlaceAt, type SettingsPlace } from "@novogent/core";
+import { SETTINGS_PLACES, settingsPlaceAt, type SettingsPlace } from "@helpovi/core";
 import {
   Archive,
   Bell,

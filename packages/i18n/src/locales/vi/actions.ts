@@ -6,7 +6,7 @@ export const actions: Translated = {
   openNote_other: "{{count}} ngày qua",
   title: "{{name}} đã làm gì",
   intro:
-    "Từng công cụ {{name}} đã dùng và thời điểm dùng, mới nhất ở trên cùng. Novogent chỉ giữ một bản tóm tắt ngắn trong {{count}} ngày.",
+    "Từng công cụ {{name}} đã dùng và thời điểm dùng, mới nhất ở trên cùng. Helpovi chỉ giữ một bản tóm tắt ngắn trong {{count}} ngày.",
   empty_one: "{{name}} không dùng công cụ nào trong {{count}} ngày qua.",
   empty_other: "{{name}} không dùng công cụ nào trong {{count}} ngày qua.",
   loadFailed: "Hiện không tải được những gì {{name}} đã làm.",

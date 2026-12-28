@@ -7,11 +7,11 @@ export const actions: Translated = {
   openNote_other: "Les {{count}} derniers jours",
   title: "Ce qu’a fait {{name}}",
   intro_one:
-    "Les outils utilisés par {{name}} et le moment de chaque utilisation, du plus récent au plus ancien. Novogent n’en garde qu’un court résumé, pendant {{count}} jour.",
+    "Les outils utilisés par {{name}} et le moment de chaque utilisation, du plus récent au plus ancien. Helpovi n’en garde qu’un court résumé, pendant {{count}} jour.",
   intro_many:
-    "Les outils utilisés par {{name}} et le moment de chaque utilisation, du plus récent au plus ancien. Novogent n’en garde qu’un court résumé, pendant {{count}} de jours.",
+    "Les outils utilisés par {{name}} et le moment de chaque utilisation, du plus récent au plus ancien. Helpovi n’en garde qu’un court résumé, pendant {{count}} de jours.",
   intro_other:
-    "Les outils utilisés par {{name}} et le moment de chaque utilisation, du plus récent au plus ancien. Novogent n’en garde qu’un court résumé, pendant {{count}} jours.",
+    "Les outils utilisés par {{name}} et le moment de chaque utilisation, du plus récent au plus ancien. Helpovi n’en garde qu’un court résumé, pendant {{count}} jours.",
   empty_one: "{{name}} n’a utilisé aucun outil ces dernières 24 heures.",
   empty_many: "{{name}} n’a utilisé aucun outil ces derniers {{count}} de jours.",
   empty_other: "{{name}} n’a utilisé aucun outil ces {{count}} derniers jours.",

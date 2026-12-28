@@ -46,7 +46,7 @@ export const botSettings: Translated = {
       "Zacznie działać po ponownym uruchomieniu komunikatorów. Obsługują to tylko niektóre z nich.",
     interim: "Informuj w trakcie pracy",
     interimNote:
-      "Krótkie wiadomości w trakcie pracy Bota, przed ostateczną odpowiedzią. Także w aplikacji Novogent.",
+      "Krótkie wiadomości w trakcie pracy Bota, przed ostateczną odpowiedzią. Także w aplikacji Helpovi.",
     footer: "Dodawaj szczegóły pod odpowiedziami",
     footerNote: "Wiersz z nazwą modelu i informacją, w jakim stopniu zapełniła się jego pamięć.",
   },
@@ -104,7 +104,7 @@ export const botSettings: Translated = {
     save: "Zapisz",
     openPage: "Przejdź do tej strony",
     held: {
-      action: "To ustawienie ma w aplikacji Novogent własne miejsce i tam się je zmienia.",
+      action: "To ustawienie ma w aplikacji Helpovi własne miejsce i tam się je zmienia.",
       secret:
         "Jest tu hasło lub klucz, dlatego nigdy tego nie widać. Hasła dodasz na stronie „Hasła” tego Bota.",
       shape: "To ustawienie składa się z kilku wartości, więc nie można go tu zmienić.",
@@ -116,12 +116,12 @@ export const botSettings: Translated = {
         "Polecenia z tej listy działają bez pytania. Dodajesz je, gdy odpowiadasz na prośbę Bota.",
       container: "Polecenia Bota mogłyby wtedy wyjść poza zamkniętą przestrzeń, w której działają.",
       suggestions:
-        "Novogent nie pokazuje proponowanych wiadomości, więc każda byłaby tylko niepotrzebnym kosztem.",
-      apiHost: "Z tej części Hermesa korzysta sam Novogent.",
+        "Helpovi nie pokazuje proponowanych wiadomości, więc każda byłaby tylko niepotrzebnym kosztem.",
+      apiHost: "Z tej części Hermesa korzysta sam Helpovi.",
       remoteAccess:
         "To otworzyłoby kolejną drogę do komputera. O tym, kto ma dostęp, decyduje dostęp zdalny w ustawieniach.",
       skillWords:
-        "Novogent zostawia tu tyle miejsca, żeby Bot wiedział, kiedy użyć każdej umiejętności.",
+        "Helpovi zostawia tu tyle miejsca, żeby Bot wiedział, kiedy użyć każdej umiejętności.",
     },
   },
 };

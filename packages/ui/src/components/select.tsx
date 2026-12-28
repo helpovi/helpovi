@@ -2,9 +2,9 @@
 
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
-import { useDialogContainer } from "@novogent/ui/hooks/use-dialog-container";
-import { useUiWords } from "@novogent/ui/hooks/use-ui-words";
-import { cn } from "@novogent/ui/lib/utils";
+import { useDialogContainer } from "@helpovi/ui/hooks/use-dialog-container";
+import { useUiWords } from "@helpovi/ui/hooks/use-ui-words";
+import { cn } from "@helpovi/ui/lib/utils";
 import { CheckIcon, ChevronDownIcon, SearchIcon } from "lucide-react";
 import { useId, useMemo, useState, type ReactNode } from "react";
 
@@ -50,7 +50,7 @@ type VariantProps<Value extends string> = SelectProps<Value> & {
 const SEARCH_FROM = 8;
 
 /**
- * A choice of one value from a list, drawn by Novogent on its elevated surface: a native `<select>`
+ * A choice of one value from a list, drawn by Helpovi on its elevated surface: a native `<select>`
  * opens a list the browser and the system draw, outside the theme (the `native-picker` validator).
  * A long list opens with a search field that narrows it by label and detail, ignoring case and
  * accents. A choice may carry a picture (`lead`), shown in the list and the trigger. The trigger

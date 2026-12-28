@@ -30,7 +30,7 @@ export const data: Translated = {
     place: "Cá bhfuil sé",
     file: "{{file}} sna Comhaid",
     app: "Taifid na haipe “{{app}}”",
-    outside: "Lasmuigh de Novogent",
+    outside: "Lasmuigh de Helpovi",
     source: "Cad as a dtagann sé",
     freshAt: "Ceart go deireanach",
     keeper: "I mbun an liosta",

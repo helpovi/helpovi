@@ -1,12 +1,12 @@
 /**
  * The page's side of the desktop app (apps/desktop). There the preload exposes
- * `window.novogentDesktop` (apps/desktop/src/preload/index.ts, which validates nothing: the shell's
+ * `window.helpoviDesktop` (apps/desktop/src/preload/index.ts, which validates nothing: the shell's
  * main process checks every message); in a browser it is absent and nothing here runs.
  *
  * The shell shows on its tray and Dock or taskbar badge what the roster says waits for the
  * person, shows a native note when a Bot starts waiting or replies while the window is not in
  * front, follows the person's language and theme for its menus and window, and asks the page to
- * open a page (a note, a tray item, a `novogent://` link or the quick-chat shortcut). It reports
+ * open a page (a note, a tray item, a `helpovi://` link or the quick-chat shortcut). It reports
  * its own update, which the rail, the phone home and Settings offer to install.
  *
  * The desktop app never signs up for Web Push, so its notes follow the person's notification
@@ -29,10 +29,10 @@ import {
   type NoteChoices,
   type NoteTranslate,
   type RosterState,
-} from "@novogent/core";
-import type { RingingCall } from "@novogent/api/schemas/calls";
-import type { SentFrom } from "@novogent/api/schemas/devices";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/core";
+import type { RingingCall } from "@helpovi/api/schemas/calls";
+import type { SentFrom } from "@helpovi/api/schemas/devices";
+import { useTranslation } from "@helpovi/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { useTheme } from "next-themes";
@@ -48,7 +48,7 @@ import {
   useDecisionNews,
   useNoteRules,
   usePutOffs,
-} from "@novogent/core/queries";
+} from "@helpovi/core/queries";
 import { useRosterWords } from "@/components/roster/words";
 import { usePageHeld } from "@/lib/page-hold";
 import { sessionQuery } from "@/lib/session";
@@ -91,8 +91,8 @@ export interface DesktopCompany {
 }
 
 /**
- * Whether Novogent opens when the person signs in to this computer, as the system holds it.
- * `approval`: macOS keeps Novogent as a login item and waits for the person to allow it.
+ * Whether Helpovi opens when the person signs in to this computer, as the system holds it.
+ * `approval`: macOS keeps Helpovi as a login item and waits for the person to allow it.
  */
 export type OpenAtLogin = "on" | "off" | "approval";
 
@@ -111,7 +111,7 @@ export interface LockState {
 }
 
 /**
- * What the desktop app tells the page about updates. `local` is set while this computer's Novogent
+ * What the desktop app tells the page about updates. `local` is set while this computer's Helpovi
  * runs an older build than the app carries; the page offers an update when `phase` is `ready` or
  * `local` is set.
  */
@@ -127,7 +127,7 @@ export interface UpdateStatus {
   percent: number | null;
   /** When the last check ended, in milliseconds since the epoch. */
   checkedAt: number | null;
-  /** A Novogent server is installed on this computer; the app updates it right after it restarts. */
+  /** A Helpovi server is installed on this computer; the app updates it right after it restarts. */
   installed: boolean;
   local: { from: string; to: string } | null;
 }
@@ -141,7 +141,7 @@ export interface DesktopBridge {
   readonly platform: "mac" | "windows" | "linux";
   readonly version: string;
   /**
-   * On this computer's Novogent, the address of a picture on this computer, which an `<img>` shows
+   * On this computer's Helpovi, the address of a picture on this computer, which an `<img>` shows
    * and the page cannot read; null elsewhere, and absent in an app from before it.
    */
   readonly pictureAddress?: ((path: string) => string) | null;
@@ -158,7 +158,7 @@ export interface DesktopBridge {
   setLanguage(language: string): void;
   /** The theme this page shows, for its own window's ground and buttons. */
   setTheme(theme: "light" | "dark"): void;
-  /** Opens a path of this Novogent in the person's browser. */
+  /** Opens a path of this Helpovi in the person's browser. */
   openInBrowser(path: string): void;
   openFile(request: OpenFileRequest): Promise<OpenFileResult>;
   /**
@@ -225,7 +225,7 @@ export interface DesktopBridge {
   }): Promise<SentFrom | { missed: true } | null>;
   /**
    * Opens the app's own window about Bots on this computer; the page learns nothing of it. Null on
-   * this computer's own Novogent, whose Bots run here already.
+   * this computer's own Helpovi, whose Bots run here already.
    */
   readonly openComputer?: (() => void) | null;
   /**
@@ -239,7 +239,7 @@ export interface DesktopBridge {
   onPicture?(listener: (png: Uint8Array) => void): () => void;
   /**
    * Installs what waits: a `ready` update quits, installs and reopens the app; with only `local`
-   * the window turns to the installer page updating this computer's Novogent. False when there
+   * the window turns to the installer page updating this computer's Helpovi. False when there
    * was nothing to install.
    */
   installUpdate(): Promise<boolean>;
@@ -269,12 +269,12 @@ export interface DesktopBridge {
 
 declare global {
   interface Window {
-    novogentDesktop?: DesktopBridge;
+    helpoviDesktop?: DesktopBridge;
   }
 }
 
 const bridge: DesktopBridge | undefined =
-  typeof window === "undefined" ? undefined : window.novogentDesktop;
+  typeof window === "undefined" ? undefined : window.helpoviDesktop;
 
 /** The small chat window of the desktop app this page is in, else null. */
 export const asideWindow = bridge?.aside ?? null;
@@ -319,7 +319,7 @@ export function useAsideWindow(): void {
 }
 
 /**
- * The address of a picture on the computer Novogent runs on, for an `<img>`: only in the desktop app
+ * The address of a picture on the computer Helpovi runs on, for an `<img>`: only in the desktop app
  * on that same computer, where the person can open the file anyway. Null everywhere else.
  */
 export const pictureOnComputer: ((path: string) => string) | null = bridge?.pictureAddress ?? null;
@@ -380,7 +380,7 @@ export async function openWorkspace(url: string): Promise<void> {
   if (!(await bridge.openWorkspace(url))) throw new Error("Cannot open workspace");
 }
 
-/** Reads and changes whether Novogent opens at login on this computer; null in a browser. */
+/** Reads and changes whether Helpovi opens at login on this computer; null in a browser. */
 export const openAtLogin: Pick<DesktopBridge, "openAtLogin" | "setOpenAtLogin"> | null = bridge
   ? {
       openAtLogin: () => bridge.openAtLogin(),

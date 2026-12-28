@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { plainLook } from "@novogent/avatar";
+import { plainLook } from "@helpovi/avatar";
 
 import { followMaking, type MakeStepper } from "./bot-making.ts";
 import type { BotMakeEvent, BotMakeStep, BotSaved } from "./schemas/bots.ts";

@@ -153,7 +153,7 @@ export const roster: Translated = {
     unreachableTitle: "Hermekseen ei saada yhteyttä",
     unreachableText: "Tarkista, että se on käynnissä, ja yritä uudelleen.",
     offlineTitle: "Olet offline-tilassa",
-    offlineText: "Novogent palaa, kun yhteytesi palaa.",
+    offlineText: "Helpovi palaa, kun yhteytesi palaa.",
     noneTitle: "Et voi vielä käyttää yhtäkään Bottia",
     noneText: "Pyydä omistajaa antamaan sinulle Botti. Se ilmestyy tänne heti.",
     noneAction: "Katso, ketkä ovat omistajia",

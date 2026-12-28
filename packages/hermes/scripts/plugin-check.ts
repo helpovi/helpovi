@@ -1,4 +1,4 @@
-// Checks Novogent's Hermes plugin (`hermes-plugin/`) with the installed Hermes: Hermes's own plugin
+// Checks Helpovi's Hermes plugin (`hermes-plugin/`) with the installed Hermes: Hermes's own plugin
 // doctor, then the plugin's tests on the Python that Hermes runs it with. Run from the repository
 // root: pnpm hermes:plugin
 import { spawnSync } from "node:child_process";

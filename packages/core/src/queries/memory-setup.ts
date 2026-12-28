@@ -1,10 +1,10 @@
-import type { ModelChoice } from "@novogent/api/schemas/accounts";
+import type { ModelChoice } from "@helpovi/api/schemas/accounts";
 import type {
   EmbeddingModel,
   EmbeddingModels,
   MemoryHostProblem,
-} from "@novogent/api/schemas/memory";
-import { joinList, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/memory";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
@@ -39,7 +39,7 @@ export function useKeptWords(botName: NameOfBot): (failed: string[]) => string |
         });
 }
 
-/** Where a Honcho that Novogent runs could stand: ready, set up already, or what is in its way. */
+/** Where a Honcho that Helpovi runs could stand: ready, set up already, or what is in its way. */
 export function useMemoryHost() {
   const { orpc } = useApi();
   return useQuery({ ...orpc.memory.host.queryOptions(), meta: { ownErrorState: true } });

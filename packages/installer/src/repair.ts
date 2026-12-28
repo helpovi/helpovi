@@ -23,9 +23,9 @@ export interface RepairResult {
 }
 
 /**
- * `novogent repair`: finds this installation's Hermes again and puts back what the server needs to
+ * `helpovi repair`: finds this installation's Hermes again and puts back what the server needs to
  * reach it: a usable Hermes (Hermes's own update or installer when there is none), the Node
- * launcher, the Hermes home, Novogent's plugin, an existing gateway service brought up to date
+ * launcher, the Hermes home, Helpovi's plugin, an existing gateway service brought up to date
  * with the installed Hermes, and the server's settings. Every step is one `onboard` runs and leaves
  * what is already right as it is; the company's data, address and Hermes home stay. With `restart`
  * the server restarts here when its settings changed, Hermes answers or it does not run; without it
@@ -64,7 +64,7 @@ export async function repair(
     mkdirSync(state.workspace, { recursive: true, mode: 0o700 });
     await readyHome(ui, choice, state.workspace, layout.current);
 
-    // Novogent installs a gateway service only for the person's own home (see `onboard`); one it
+    // Helpovi installs a gateway service only for the person's own home (see `onboard`); one it
     // finds there is brought up to date, and a home without one keeps it so.
     const services = servicesFor(state.service);
     let gatewayService = state.gatewayService;

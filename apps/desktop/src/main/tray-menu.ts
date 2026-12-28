@@ -63,7 +63,7 @@ export function trayTooltip(
 
 /**
  * The tray menu: how many Bots need the person, each of them with what it needs or its last
- * line (a click opens its chat), then opening Novogent, quick chat with the main Bot of the
+ * line (a click opens its chat), then opening Helpovi, quick chat with the main Bot of the
  * company in front and quit. With several companies each company's Bots sit under its name and
  * each company gets its own "Open" item. Locked, it names nobody and offers to unlock. While a Bot
  * runs a command on this computer the menu says so first and ends it, locked or not.

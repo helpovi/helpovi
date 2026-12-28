@@ -1,4 +1,4 @@
-import { useTranslation } from "@novogent/i18n";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -57,7 +57,7 @@ export function useProfileName(name: string, rename: (next: string) => Promise<u
   };
 }
 
-/** What runs here: Novogent's and Hermes's versions, and whether Hermes answers. */
+/** What runs here: Helpovi's and Hermes's versions, and whether Hermes answers. */
 export function useAbout() {
   const { orpc } = useApi();
   const about = useQuery({ ...orpc.settings.about.queryOptions(), meta: { ownErrorState: true } });
@@ -67,7 +67,7 @@ export function useAbout() {
     meta: { ownErrorState: true },
   });
   return {
-    novogent: about.data?.novogentVersion,
+    helpovi: about.data?.helpoviVersion,
     hermes: server.data?.hermesVersion,
     checking: server.isPending,
     connected: server.isSuccess,

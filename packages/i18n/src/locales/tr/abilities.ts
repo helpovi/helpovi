@@ -80,7 +80,7 @@ export const abilities: Catalog["abilities"] = {
     installFailed: "Yüklenemedi. Tekrar dene.",
     blocked: "Hermes içinde tehlikeli bir şey buldu, bu yüzden yüklenemez.",
     ownerOnly:
-      "Beceriyi yalnız Novogent’i kuran kişi yükleyebilir, çünkü başkalarının yazdığı dosyaları ekler.",
+      "Beceriyi yalnız Helpovi’yi kuran kişi yükleyebilir, çünkü başkalarının yazdığı dosyaları ekler.",
     trust: {
       builtin: "Hermes’le gelir",
       trusted: "Güvenilir bir kaynaktan",
@@ -104,7 +104,7 @@ export const abilities: Catalog["abilities"] = {
     empty: "Henüz eklenti yok. Hermes kataloğundaki eklentiler {{name}} için yeni araçlar ekler.",
     open: "Eklenti bul",
     ownerOnly:
-      "Eklentileri yalnız Novogent’i kuran kişi açıp kapatabilir, çünkü sunucuda kendi kodlarını çalıştırırlar.",
+      "Eklentileri yalnız Helpovi’yi kuran kişi açıp kapatabilir, çünkü sunucuda kendi kodlarını çalıştırırlar.",
     changeFailed: "{{plugin}} değiştirilemedi. Tekrar dene.",
     removed: "Yüklendikten sonra Hermes kataloğundan çıkarıldı",
     fromGit: "Katalogdan değil, kendi adresinden yüklendi",
@@ -173,7 +173,7 @@ export const abilities: Catalog["abilities"] = {
         "Yüklenemedi. Hermes denetimden sonra reddetmiş ya da indirme başarısız olmuş olabilir.",
       tooNew: "Bu sunucudaki Hermes’ten daha yeni bir sürüm gerekiyor.",
       ownerOnly:
-        "Eklentiyi yalnız Novogent’i kuran kişi yükleyebilir, çünkü başkalarının yazdığı kodu çalıştırır.",
+        "Eklentiyi yalnız Helpovi’yi kuran kişi yükleyebilir, çünkü başkalarının yazdığı kodu çalıştırır.",
       tier: {
         official: "Hermes yaptı",
         verified: "Hermes denetledi",
@@ -233,7 +233,7 @@ export const abilities: Catalog["abilities"] = {
     shared: "Tek metindir: değişiklik kullanan her Bot’a ulaşır.",
     sharedByOwner:
       "Kullanan her Bot için tek metindir, bu yüzden onu yalnız çalışma alanının bir sahibi değiştirir. Kendi Bot’larında yine açıp kapatabilirsin.",
-    ownerOnly: "Başkaları yazdığı için bunu diğer Bot’larda yalnız Novogent’i kuran kişi açabilir.",
+    ownerOnly: "Başkaları yazdığı için bunu diğer Bot’larda yalnız Helpovi’yi kuran kişi açabilir.",
   },
   skill: {
     content: "İçeriği",
@@ -268,7 +268,7 @@ export const abilities: Catalog["abilities"] = {
     blocked: "Bu Bot’un bilgisayarında henüz çalışmıyor",
     setUp: "Kur",
     setUpInModels: "Modeller’de kur",
-    ownerOnly: "Bunu yalnız Novogent’i kuran kişi açabilir, çünkü sunucuya bir program kurar.",
+    ownerOnly: "Bunu yalnız Helpovi’yi kuran kişi açabilir, çünkü sunucuya bir program kurar.",
     settingUp: "{{name}}, {{tool}} aracını hazırlıyor. Bu birkaç dakika sürebilir.",
     changeFailed: "{{tool}} değiştirilemedi. Tekrar dene.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -287,8 +287,8 @@ export const abilities: Catalog["abilities"] = {
     loadFailed: "Servisler şu an yüklenemiyor.",
     none: "Bu araç için seçilecek bir servis yok.",
     onlyElsewhere:
-      "Bunun için her servis, Novogent’in burada açamayacağı bir oturum istiyor: {{services}}.",
-    elsewhere: "Novogent’in burada açamayacağı bir oturumla şunlar da var: {{services}}.",
+      "Bunun için her servis, Helpovi’nin burada açamayacağı bir oturum istiyor: {{services}}.",
+    elsewhere: "Helpovi’nin burada açamayacağı bir oturumla şunlar da var: {{services}}.",
     state: {
       ready: "Kullanıma hazır.",
       values: "Anahtarları gerekiyor.",
@@ -302,7 +302,7 @@ export const abilities: Catalog["abilities"] = {
     save: "Kaydet",
     saving: "Kaydediliyor…",
     ownerOnly:
-      "Servis anahtarlarını kullanmak ücretli olabilir. Bu yüzden servisi yalnızca Novogent’i kuran kişi bağlayabilir.",
+      "Servis anahtarlarını kullanmak ücretli olabilir. Bu yüzden servisi yalnızca Helpovi’yi kuran kişi bağlayabilir.",
     refused: "Hermes değerlerden birini kabul etmedi. Kontrol edip tekrar dene.",
     failed: "Kurulamadı. Tekrar dene.",
     stillNeeds: "{{service}} hâlâ anahtarlarını bekliyor.",

@@ -1,10 +1,10 @@
-import type { LiveGrant, LiveGrantBody } from "@novogent/api/schemas/voice";
+import type { LiveGrant, LiveGrantBody } from "@helpovi/api/schemas/voice";
 
 import type { VoicePlatform } from "../platform.ts";
 import type { LiveEngineMode } from "./voice-live.ts";
 
 /**
- * One Bot's line to the Novogent server for a live call: the server asks Hermes, which holds the
+ * One Bot's line to the Helpovi server for a live call: the server asks Hermes, which holds the
  * vendor keys, to open the vendor session, and to end the one it opened when the call hangs up.
  */
 export interface LiveLine {

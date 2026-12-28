@@ -354,7 +354,7 @@ export function signInFailure(raw: string): SignInFailure {
   return "failed";
 }
 
-/** A sign-in that Novogent started for one person, held until its browser leg comes back. */
+/** A sign-in that Helpovi started for one person, held until its browser leg comes back. */
 interface PendingSignIn {
   id: string;
   flowId: string;
@@ -391,8 +391,8 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * Server sign-ins through Hermes's dashboard OAuth flow, with the browser's return routed through
- * Novogent: Hermes's own callback address is a loopback port no browser can reach, so the server's
- * `oauth.redirect_uri` (Hermes's proxy callback) points at Novogent's return page, and the signed-in
+ * Helpovi: Hermes's own callback address is a loopback port no browser can reach, so the server's
+ * `oauth.redirect_uri` (Hermes's proxy callback) points at Helpovi's return page, and the signed-in
  * person who started the sign-in forwards it. A return whose `state` and person do not match a
  * pending sign-in reaches nothing, so the return path is never an open proxy to Hermes.
  */

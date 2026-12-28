@@ -7,7 +7,7 @@ export const isPressed = () => navigator.userActivation?.isActive !== false;
 
 /** How long a press counts in every browser engine (5 s), and a little more. */
 const PRESS_MS = 5_200;
-/** The last press in Novogent's own page. The one that loaded this module came before it. */
+/** The last press in Helpovi's own page. The one that loaded this module came before it. */
 let ownPress = performance.now();
 for (const type of ["pointerdown", "pointerup", "mousedown", "touchend", "keydown"])
   window.addEventListener(
@@ -20,7 +20,7 @@ for (const type of ["pointerdown", "pointerup", "mousedown", "touchend", "keydow
 
 /**
  * Whether the person pressed something inside `frame` just now. The browser counts a press in a
- * frame for the page around it, and says of neither where it was; Novogent's own presses, such as
+ * frame for the page around it, and says of neither where it was; Helpovi's own presses, such as
  * the one that opened the frame, are the ones it hears itself. After one of those the answer waits
  * until it counts no more: a press that still counts then came later, inside a frame.
  */

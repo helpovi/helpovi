@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "모든 봇이 쓸 모델 서버를 저장해요",
       },
       backups: {
-        restore: "이 Novogent의 모든 내용을 백업으로 바꾸고 다시 시작해요",
+        restore: "이 Helpovi의 모든 내용을 백업으로 바꾸고 다시 시작해요",
         setS3: "백업을 업로드할 저장소를 설정해요",
       },
       computer: {
@@ -74,7 +74,7 @@ export const asks: Translated = {
       },
       messaging: {
         savePlatform: "봇이 쓸 메신저 앱을 설정해요",
-        telegramLink: "Telegram 봇을 Novogent 봇에 연결해요",
+        telegramLink: "Telegram 봇을 Helpovi 봇에 연결해요",
       },
       passwords: {
         add: "봇의 보관함에 로그인 정보나 결제 카드를 저장해요",
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "비밀번호 관리 앱의 잠금을 풀어요",
       },
       remoteAccess: {
-        change: "외부에서 Novogent에 접속하는 방식을 변경해요",
+        change: "외부에서 Helpovi에 접속하는 방식을 변경해요",
       },
       routines: {
         saveHook: "루틴의 웹훅과 시크릿을 설정해요",
@@ -98,7 +98,7 @@ export const asks: Translated = {
     answered: "이미 입력됨",
     answeredLine: "{{name}} 봇이 여기서 요청한 것을 이미 받았어요.",
     forbidden: "소유자만 입력할 수 있어요",
-    forbiddenLine: "Novogent 전체에 적용되는 설정이에요. 소유자에게 이 채팅을 열어 달라고 하세요.",
+    forbiddenLine: "Helpovi 전체에 적용되는 설정이에요. 소유자에게 이 채팅을 열어 달라고 하세요.",
     failed: "처리하지 못했어요. 다시 시도해 주세요.",
   },
   scan: {

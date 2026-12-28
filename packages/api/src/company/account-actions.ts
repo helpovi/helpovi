@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { accounts, HermesApiError, plansOnly, signInEnds, type HermesHub } from "@novogent/hermes";
+import { accounts, HermesApiError, plansOnly, signInEnds, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { modelCommand, ModelRefusal } from "./model-command";
@@ -48,7 +48,7 @@ const SIGN_IN_WAIT_SECONDS = 20;
 /** Services offered first in "Add a service"; every other one Hermes knows follows by name. */
 const FIRST_KEYS = ["openrouter", "openai-api", "anthropic", "gemini", "xai", "deepseek"];
 
-/** Claude Code's own sign-in, the one a Claude plan allows; Novogent never runs it. */
+/** Claude Code's own sign-in, the one a Claude plan allows; Helpovi never runs it. */
 const CLAUDE_SIGN_IN = "claude auth login";
 
 const date = (value: string | null | undefined): Date | null => {
@@ -163,7 +163,7 @@ const isPrivateUrl = (url: string) => {
   }
 };
 
-/** The connected services as Novogent shows them, the one the main Bot uses first. */
+/** The connected services as Helpovi shows them, the one the main Bot uses first. */
 export function toServices(found: accounts.HermesAccounts, now = Date.now()): Service[] {
   return accounts
     .connectedProviders(found.options)
@@ -263,12 +263,12 @@ function keyOptions(found: accounts.HermesAccounts): KeyOption[] {
 }
 
 /**
- * Sign-ins Novogent does not offer: they use a Claude plan's sign-in outside the Claude Code
+ * Sign-ins Helpovi does not offer: they use a Claude plan's sign-in outside the Claude Code
  * program, which Anthropic's terms do not allow. A Claude plan connects through `CLAUDE_PLAN`.
  */
 const UNOFFERED_SIGN_INS = new Set(["anthropic", "claude-code"]);
 
-/** Every sign-in Novogent offers, under the name Novogent shows. */
+/** Every sign-in Helpovi offers, under the name Helpovi shows. */
 function offeredSignIns(found: accounts.HermesAccounts) {
   return found.signIns
     .filter((s) => !UNOFFERED_SIGN_INS.has(s.id))
@@ -333,7 +333,7 @@ async function servicesChanged(hub: HermesHub, prefer?: string): Promise<void> {
   await accounts.adoptIfNone(hub, prefer, (service) => plansOnly.allows(plans, service));
 }
 
-/** The backup models as Novogent shows them, each marked by whether a connected service offers it. */
+/** The backup models as Helpovi shows them, each marked by whether a connected service offers it. */
 export function toBackups(
   backups: accounts.HermesBackups,
   options: accounts.HermesModelOptions,
@@ -355,7 +355,7 @@ export function toBackups(
   };
 }
 
-/** Hermes's default for waiting out a limit instead of switching, when Novogent turns it on. */
+/** Hermes's default for waiting out a limit instead of switching, when Helpovi turns it on. */
 const SHORT_LIMIT_SECONDS = 120;
 
 const STRATEGY_OF: Record<KeyOrder, accounts.PoolStrategy> = {
@@ -371,7 +371,7 @@ const ORDER_OF: Record<accounts.PoolStrategy, KeyOrder> = {
   random: "random",
 };
 
-/** One pool entry as Novogent shows it; Hermes's own preview gives a key's last characters. */
+/** One pool entry as Helpovi shows it; Hermes's own preview gives a key's last characters. */
 export function toCredential(entry: accounts.HermesPoolEntry): Credential {
   const account = entry.auth_type === "oauth";
   return {

@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Suelta aquí",
   cardMenu: "Opciones de “{{title}}”",
   loadError: "No se pudo cargar el tablero.",
-  unreachable: "Ahora no hay conexión con el tablero. Novogent sigue intentándolo.",
+  unreachable: "Ahora no hay conexión con el tablero. Helpovi sigue intentándolo.",
   offline: "Algunos tableros no están disponibles. Es posible que falten tareas en la lista.",
   tasksUnavailable: "Tareas no disponibles",
   unknownBot: "Bot desconocido",
@@ -328,7 +328,7 @@ export const board: Translated = {
       "Devuelta. Deshacer pone las tareas donde estaban, pero no reanuda el trabajo que se detuvo.",
     undone: "Las tareas volvieron a donde estaban",
     undoUnread:
-      "Esta tarea vuelve a estar hecha. Novogent no pudo ver qué tareas posteriores empezaron de nuevo, así que revisa el tablero.",
+      "Esta tarea vuelve a estar hecha. Helpovi no pudo ver qué tareas posteriores empezaron de nuevo, así que revisa el tablero.",
     undoPart_one: "No se pudo devolver una tarea a su lugar. Revísala en el tablero.",
     undoPart_many:
       "No se pudieron devolver {{count}} de tareas a su lugar. Revísalas en el tablero.",

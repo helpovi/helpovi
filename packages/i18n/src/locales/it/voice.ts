@@ -55,11 +55,11 @@ export const voice: Translated = {
   listenTo: "Ascolta {{name}}",
   problems: {
     micDenied:
-      "Novogent non può usare il microfono. Consentilo per questo sito nelle impostazioni del browser e riprova.",
+      "Helpovi non può usare il microfono. Consentilo per questo sito nelle impostazioni del browser e riprova.",
     micMissing: "Nessun microfono trovato. Collegane uno e riprova.",
     micBusy: "Un’altra app sta usando il microfono. Chiudila e riprova.",
     micInsecure:
-      "I browser concedono il microfono solo alle pagine sicure. Apri Novogent con https e riprova.",
+      "I browser concedono il microfono solo alle pagine sicure. Apri Helpovi con https e riprova.",
     micFailed: "Impossibile avviare il microfono. Riprova.",
     notSetUp: "La dettatura non è ancora configurata. Puoi comunque scrivere.",
     nothingHeard: "Non si è sentito nulla. Riprova parlando più vicino al microfono.",
@@ -138,9 +138,9 @@ export const voice: Translated = {
     useKey: "Usa questa chiave",
     useKeyAll: "Usa per tutti i Bot",
     checking: "Controllo…",
-    keyPrivacy: "Hermes salva questa chiave solo per {{name}}. Novogent non la mostrerà più.",
+    keyPrivacy: "Hermes salva questa chiave solo per {{name}}. Helpovi non la mostrerà più.",
     keyPrivacyAll:
-      "Hermes salva questa chiave per tutti i Bot su ogni computer. Novogent non la mostrerà più.",
+      "Hermes salva questa chiave per tutti i Bot su ogni computer. Helpovi non la mostrerà più.",
     keyRejected: "La chiave non funziona. Controllala e incollala di nuovo.",
     keyNeeded: "Prima incolla una chiave per questa voce.",
     failed: "Impossibile cambiare la voce. Riprova.",
@@ -150,7 +150,7 @@ export const voice: Translated = {
     saved: "Voce salvata per {{name}} · {{voice}}",
     savedAll: "Voce salvata per tutti i Bot · {{voice}}",
     hello: "Ciao, sono {{name}}. Questa è la mia voce.",
-    member: "La voce la sceglie chi ha installato Novogent.",
+    member: "La voce la sceglie chi ha installato Helpovi.",
     loadError:
       "Impossibile leggere le impostazioni della voce. Controlla che Hermes sia in esecuzione e riprova.",
   },

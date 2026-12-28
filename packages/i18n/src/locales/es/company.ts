@@ -276,7 +276,7 @@ export const company: Translated = {
       "Ahora no se pueden cargar las decisiones. Revisa que el servidor esté en marcha e inténtalo de nuevo.",
     search: "Buscar una decisión",
     searchHint: "Los Bots buscan aquí casos parecidos antes de consultarte.",
-    forOwner: "Solo puede responderla un propietario de este Novogent.",
+    forOwner: "Solo puede responderla un propietario de este Helpovi.",
     waiting: "Te esperan",
     waitingEmpty:
       "No tienes nada pendiente. Cuando un Bot necesite que decidas algo, lo verás aquí y en una notificación.",
@@ -559,7 +559,7 @@ export const company: Translated = {
     introShort: "Todos los Bots trabajan con estas reglas.",
     loadError:
       "Ahora no se puede cargar la política. Revisa que el servidor esté en marcha e inténtalo de nuevo.",
-    neverChanged: "Valores predeterminados de Novogent. Nadie los ha cambiado aún.",
+    neverChanged: "Valores predeterminados de Helpovi. Nadie los ha cambiado aún.",
     changedBy: "Último cambio: {{name}}, {{when}}",
     changedBySomeone: "Último cambio: {{when}}",
     changes: "Ver todos los cambios",
@@ -591,8 +591,8 @@ export const company: Translated = {
       personDetail:
         "Todo lo que siempre pasa por una persona, más abajo. El Bot termina antes el resto del trabajo y luego te presenta las opciones, su recomendación, lo que cuesta esperar y qué hará si no respondes.",
       ownWords: "Tus palabras",
-      novogentWords: "Texto de Novogent",
-      footer: "Deja un nivel vacío para mantener el texto de Novogent.",
+      helpoviWords: "Texto de Helpovi",
+      footer: "Deja un nivel vacío para mantener el texto de Helpovi.",
     },
     spend: {
       title: "Gasto",
@@ -702,7 +702,7 @@ export const company: Translated = {
         people: "Cualquiera",
         peopleName: "Cualquiera, también las computadoras de las personas",
         peopleFooter:
-          "En la app de escritorio, cada persona puede darle acceso a su computadora a un Bot para que trabaje en ella. Novogent se lo pregunta una vez por cada Bot.",
+          "En la app de escritorio, cada persona puede darle acceso a su computadora a un Bot para que trabaje en ella. Helpovi se lo pregunta una vez por cada Bot.",
         workspace: "Espacio",
         workspaceName: "Solo las computadoras del espacio de trabajo",
         workspaceFooter:
@@ -714,7 +714,7 @@ export const company: Translated = {
       },
       lead: "Mira qué se detiene antes de activarlo.",
       promise:
-        "Novogent no les da a los Bots otra computadora, ni un sandbox remoto, ni un navegador en la nube. Los servicios de búsqueda, los servicios conectados y un proxy usan sus propias direcciones, y un comando aún puede conectarse a otro lugar.",
+        "Helpovi no les da a los Bots otra computadora, ni un sandbox remoto, ni un navegador en la nube. Los servicios de búsqueda, los servicios conectados y un proxy usan sus propias direcciones, y un comando aún puede conectarse a otro lugar.",
       container:
         "Usa la dirección de internet de esta computadora, pero tiene su propio navegador y parece otro dispositivo.",
       stops: "Qué se detiene ahora",
@@ -734,35 +734,35 @@ export const company: Translated = {
       cards_other: "Quedan en espera {{count}} tarjetas abiertas.",
       machine: "Ningún Bot podrá acceder a esta computadora guardada.",
       unguarded:
-        "Con el plugin de Novogent desactivado, la regla no puede frenar los comandos ni el navegador de: {{names}}.",
+        "Con el plugin de Helpovi desactivado, la regla no puede frenar los comandos ni el navegador de: {{names}}.",
       unchecked:
-        "No se pudo revisar dónde están los comandos y el navegador de: {{names}}. Si el plugin de Novogent no puede saber el lugar, rechaza la llamada.",
+        "No se pudo revisar dónde están los comandos y el navegador de: {{names}}. Si el plugin de Helpovi no puede saber el lugar, rechaza la llamada.",
       proxy: "Lo que sale de esta computadora pasa por un proxy. La regla no cambia eso.",
       turnOn: "Activar",
       on: "Ahora los Bots solo trabajan en su propia computadora.",
       onWorkspace: "Los Bots ya no trabajan en las computadoras de las personas.",
       off: "La regla está desactivada. No se trasladó ni se reinició nada.",
       offLater:
-        "La regla está desactivada, pero Hermes no recibió el cambio. Tus Bots seguirán rechazando ese trabajo hasta que Novogent recupere la conexión con Hermes.",
+        "La regla está desactivada, pero Hermes no recibió el cambio. Tus Bots seguirán rechazando ese trabajo hasta que Helpovi recupere la conexión con Hermes.",
       changed: "Cambió lo que se detendría. Mira la nueva lista y luego activa la regla.",
       failed: "No se pudo cambiar la regla. Todo sigue como estaba. Inténtalo de nuevo.",
       loadFailed: "No se pudo consultar qué se detendría.",
       inForce: "En este espacio de trabajo, los Bots solo trabajan en su propia computadora.",
       open: "Ver la regla",
-      held: "Tus Bots siguen trabajando solo en su propia computadora. La regla de este espacio de trabajo permite más, pero su Hermes aún tiene otra, puesta por otro Novogent o de origen desconocido.",
+      held: "Tus Bots siguen trabajando solo en su propia computadora. La regla de este espacio de trabajo permite más, pero su Hermes aún tiene otra, puesta por otro Helpovi o de origen desconocido.",
       heldWorkspace:
-        "Tus Bots siguen sin poder trabajar en las computadoras de las personas. La regla de este espacio de trabajo está desactivada, pero su Hermes aún tiene otra, puesta por otro Novogent o de origen desconocido.",
+        "Tus Bots siguen sin poder trabajar en las computadoras de las personas. La regla de este espacio de trabajo está desactivada, pero su Hermes aún tiene otra, puesta por otro Helpovi o de origen desconocido.",
       heldAdvice:
-        "Quítala solo si ningún otro espacio de trabajo la necesita. Si otro Novogent todavía usa este Hermes, volverá a poner su regla la próxima vez que se inicie.",
+        "Quítala solo si ningún otro espacio de trabajo la necesita. Si otro Helpovi todavía usa este Hermes, volverá a poner su regla la próxima vez que se inicie.",
       lift: "Quitar esa regla",
       missing:
         "La regla de este espacio de trabajo está activada, pero el Hermes de tus Bots no la tiene, así que no frena sus comandos ni su navegador.",
       missingOthers:
-        "La regla de este espacio de trabajo está activada, pero el Hermes de tus Bots no la tiene. Ahora solo los frena una regla de otro Novogent o de origen desconocido.",
+        "La regla de este espacio de trabajo está activada, pero el Hermes de tus Bots no la tiene. Ahora solo los frena una regla de otro Helpovi o de origen desconocido.",
       missingAdvice:
-        "Si es este Novogent el que ejecuta estos Bots, la repone en menos de un minuto. Si el aviso no desaparece, ahora los ejecuta otro Novogent: detenlo o activa la regla también allí.",
+        "Si es este Helpovi el que ejecuta estos Bots, la repone en menos de un minuto. Si el aviso no desaparece, ahora los ejecuta otro Helpovi: detenlo o activa la regla también allí.",
       unseen:
-        "La regla de este espacio de trabajo está activada, pero no hay conexión con el Hermes de tus Bots y Novogent no puede ver si la tiene.",
+        "La regla de este espacio de trabajo está activada, pero no hay conexión con el Hermes de tus Bots y Helpovi no puede ver si la tiene.",
       unseenAdvice: "Revisa que Hermes esté instalado y en marcha en el servidor.",
       lifted: "Esa regla ya no está. Tus Bots pueden volver a trabajar en otras computadoras.",
     },
@@ -784,10 +784,10 @@ export const company: Translated = {
       remove: "Quitar “{{rule}}”",
       removed: "Regla quitada. Los Bots pueden volver a hacerlo.",
       removedLater:
-        "Se quitó aquí. Sigue vigente donde no hay conexión con Hermes, hasta que Novogent vuelva a alcanzarlo.",
+        "Se quitó aquí. Sigue vigente donde no hay conexión con Hermes, hasta que Helpovi vuelva a alcanzarlo.",
       added: "Regla agregada. Vale desde la próxima llamada.",
       later:
-        "Se agregó aquí. Aún no vale en todas partes: no hay conexión con una computadora donde trabajan tus Bots. Valdrá ahí cuando Novogent la alcance.",
+        "Se agregó aquí. Aún no vale en todas partes: no hay conexión con una computadora donde trabajan tus Bots. Valdrá ahí cuando Helpovi la alcance.",
       failed: "No se pudo guardar. Inténtalo de nuevo.",
       full: "Ya hay 100 reglas. Primero quita una.",
       save: "Guardar la regla",
@@ -856,7 +856,7 @@ export const company: Translated = {
         goes: "Esto pasaría. Ninguna regla lo detiene.",
         refused: "Esto lo rechazaría la regla “{{rule}}”.",
         unread:
-          "Esto se rechazaría, porque las reglas no se pueden leer en la computadora de los Bots. Novogent las vuelve a escribir la próxima vez que se conecte.",
+          "Esto se rechazaría, porque las reglas no se pueden leer en la computadora de los Bots. Helpovi las vuelve a escribir la próxima vez que se conecte.",
         failed: "Hermes no respondió. Inténtalo de nuevo.",
       },
     },
@@ -1042,7 +1042,7 @@ export const company: Translated = {
     by: "Pausa iniciada por {{name}}.",
     at: "Pausa iniciada en el servidor · {{time}}.",
     onServer: "Pausa iniciada en el servidor.",
-    holds: "Novogent bloquea el trabajo nuevo. El que ya está en curso puede terminar.",
+    holds: "Helpovi bloquea el trabajo nuevo. El que ya está en curso puede terminar.",
     paused: "Se pidió pausar el espacio de trabajo.",
     resumed: "El espacio de trabajo ya no está en pausa.",
     requested: "Pausa solicitada",
@@ -1087,7 +1087,7 @@ export const company: Translated = {
     lastFooter: "Cada límite es el presupuesto que estaba vigente al terminar {{month}}.",
     notRecordedTitle: "No hay registro del mes pasado",
     notRecorded:
-      "Novogent guarda el gasto mensual desde el mes en que consultó por primera vez el gasto de los Bots.",
+      "Helpovi guarda el gasto mensual desde el mes en que consultó por primera vez el gasto de los Bots.",
     loadError:
       "Ahora no se puede cargar el presupuesto. Revisa que el servidor esté en marcha e inténtalo de nuevo.",
     month: "{{month}}, hasta ahora",
@@ -1132,7 +1132,7 @@ export const company: Translated = {
       "Su modelo funciona con una suscripción o no tiene precio, así que este presupuesto no puede detenerlo.",
     onPlan: "Plan de {{service}}:",
     footer:
-      "El gasto es una estimación de Hermes según los precios de cada modelo y cuenta desde que Novogent lo consultó por primera vez. Solo el propietario cambia los presupuestos y permite que un Bot detenido continúe.",
+      "El gasto es una estimación de Hermes según los precios de cada modelo y cuenta desde que Helpovi lo consultó por primera vez. Solo el propietario cambia los presupuestos y permite que un Bot detenido continúe.",
     set: "Definir",
     change: "Cambiar",
     resume: "Reanudar",
@@ -1902,13 +1902,13 @@ export const company: Translated = {
       turnedOff: "{{name}} le quitó a {{bot}} el acceso a su computadora",
       used: "{{bot}} usó la computadora de {{name}} para atender un mensaje",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} activó las actualizaciones de seguridad automáticas de Novogent",
-      automaticOff: "{{name}} desactivó las actualizaciones de seguridad automáticas de Novogent",
-      postponed: "{{name}} aplazó la instalación de Novogent {{version}}",
-      asked: "{{name}} inició la instalación de Novogent {{version}}",
-      installed: "Se instaló Novogent {{version}} en lugar de {{from}}",
-      failed: "No se pudo instalar Novogent {{version}}; {{from}} sigue en marcha",
+    helpoviUpdate: {
+      automaticOn: "{{name}} activó las actualizaciones de seguridad automáticas de Helpovi",
+      automaticOff: "{{name}} desactivó las actualizaciones de seguridad automáticas de Helpovi",
+      postponed: "{{name}} aplazó la instalación de Helpovi {{version}}",
+      asked: "{{name}} inició la instalación de Helpovi {{version}}",
+      installed: "Se instaló Helpovi {{version}} en lugar de {{from}}",
+      failed: "No se pudo instalar Helpovi {{version}}; {{from}} sigue en marcha",
     },
     undoneOwnComputerToast:
       "Cambio deshecho. La regla de este espacio de trabajo está desactivada.",
@@ -1931,7 +1931,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} partes cambiaron después o no estaban disponibles, así que quedaron como están.",
     someone: "Alguien",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "quién decide",
       spendLimitCents: "límite de gasto",

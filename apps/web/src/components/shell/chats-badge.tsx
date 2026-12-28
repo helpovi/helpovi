@@ -1,6 +1,6 @@
-import { groupWaits } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { groupWaits } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import type { ComponentProps } from "react";
 
 import { RAIL_COUNT } from "./rail-item";

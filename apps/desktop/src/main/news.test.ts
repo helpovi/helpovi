@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { DecisionView } from "@novogent/api/schemas/company";
+import type { DecisionView } from "@helpovi/api/schemas/company";
 
 import {
   DecisionNews,
@@ -10,7 +10,7 @@ import {
   rosterWords,
   type NoteChoices,
   type RosterRow,
-} from "@novogent/core/desktop";
+} from "@helpovi/core/desktop";
 
 const say = (key: string, values?: Record<string, string | number>) =>
   values ? `${key} ${Object.values(values).join("|")}` : key;

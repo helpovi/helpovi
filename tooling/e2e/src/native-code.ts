@@ -28,7 +28,7 @@ export async function testCertificate(): Promise<string> {
     mkdirSync(signer, { recursive: true, mode: 0o700 });
     const into = ["--key-output-directory", join(signer, "key")];
     const beside = ["--certificate-output-directory", join(signer, "certificate")];
-    const named = ["--certificate-common-name", "Novogent test"];
+    const named = ["--certificate-common-name", "Helpovi test"];
     const lasting = ["--certificate-validity-duration-years", "10"];
     const make = ["codesigning:generate", ...into, ...beside, ...lasting, ...named];
     await run(join(app, "node_modules/.bin/expo-updates"), make, { cwd: app });
@@ -50,8 +50,8 @@ async function compile(mark: string, out: string): Promise<void> {
     maxBuffer: 64 * 1024 * 1024,
     env: {
       ...process.env,
-      NOVOGENT_PHONE_CERTIFICATE: await testCertificate(),
-      NOVOGENT_PHONE_MARK: mark,
+      HELPOVI_PHONE_CERTIFICATE: await testCertificate(),
+      HELPOVI_PHONE_MARK: mark,
       EXPO_OVERRIDE_METRO_CONFIG: resolve(repository, "tooling/e2e/native/code/metro.config.cjs"),
     },
   });
@@ -65,7 +65,7 @@ function spoil(from: string, to: string, pick: RegExp, change: (old: Buffer) => 
 }
 
 export interface Offers {
-  /** The folder the server hands out, for NOVOGENT_PHONE_DIR. */
+  /** The folder the server hands out, for HELPOVI_PHONE_DIR. */
   readonly folder: string;
   readonly url: string;
   /** Offers the code named `name`: none, unsigned, altered, replaced, changed or crashing. */
@@ -81,7 +81,7 @@ export async function codeOffers(dir: string): Promise<Offers> {
   await compile("changed.js", join(all, "changed"));
   // Later, so the app takes it for newer than the changed code.
   await compile("crashing.js", join(all, "crashing"));
-  spoil(join(all, "changed"), join(all, "unsigned"), /\.sig$/, () => 'keyid="novogent"');
+  spoil(join(all, "changed"), join(all, "unsigned"), /\.sig$/, () => 'keyid="helpovi"');
   spoil(join(all, "changed"), join(all, "altered"), /\d\/(?:ios|android)\.json$/, (old) =>
     old.toString().replace(/"createdAt":"\d+/, '"createdAt":"2999'),
   );

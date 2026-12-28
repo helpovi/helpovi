@@ -94,9 +94,9 @@ export const apps: Translated = {
     preview: "Twoje zdjęcie",
     limit: "Nagranie może trwać najwyżej 10 minut.",
     refused:
-      "Novogent nie ma na to zgody na tym urządzeniu. Zezwól na dostęp w ustawieniach przeglądarki lub urządzenia i spróbuj ponownie.",
+      "Helpovi nie ma na to zgody na tym urządzeniu. Zezwól na dostęp w ustawieniach przeglądarki lub urządzenia i spróbuj ponownie.",
     missing: "Na tym urządzeniu nie ma potrzebnego aparatu lub mikrofonu.",
-    insecure: "Działa tylko wtedy, gdy Novogent jest otwarty pod adresem https.",
+    insecure: "Działa tylko wtedy, gdy Helpovi jest otwarty pod adresem https.",
     failed: "Nie udało się uruchomić. Być może używa tego inna aplikacja.",
     retry: "Spróbuj ponownie",
   },

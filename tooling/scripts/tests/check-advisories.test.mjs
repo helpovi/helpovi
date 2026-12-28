@@ -29,7 +29,7 @@ const report = {
 };
 
 function fixture(t, baseline) {
-  const root = mkdtempSync(join(tmpdir(), "novogent-advisories-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-advisories-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, dirname(baselinePath)), { recursive: true });
   if (baseline) writeFileSync(join(root, baselinePath), JSON.stringify(baseline));

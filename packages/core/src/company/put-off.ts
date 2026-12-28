@@ -1,11 +1,11 @@
-import type { Ask } from "@novogent/api/schemas/chat";
-import type { DecisionView } from "@novogent/api/schemas/company";
-import type { StalledGoal } from "@novogent/api/schemas/goals";
-import type { BlockedCard } from "@novogent/api/schemas/hub";
-import type { AccessRequest } from "@novogent/api/schemas/messaging";
-import type { WorkPlea } from "@novogent/api/schemas/pleas";
-import { awayUntil, type PutOff } from "@novogent/api/schemas/put-off";
-import type { OpenBrowser, Repair } from "@novogent/api/schemas/repairs";
+import type { Ask } from "@helpovi/api/schemas/chat";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import type { StalledGoal } from "@helpovi/api/schemas/goals";
+import type { BlockedCard } from "@helpovi/api/schemas/hub";
+import type { AccessRequest } from "@helpovi/api/schemas/messaging";
+import type { WorkPlea } from "@helpovi/api/schemas/pleas";
+import { awayUntil, type PutOff } from "@helpovi/api/schemas/put-off";
+import type { OpenBrowser, Repair } from "@helpovi/api/schemas/repairs";
 
 import { waitingCards, type RosterRow } from "../roster.ts";
 

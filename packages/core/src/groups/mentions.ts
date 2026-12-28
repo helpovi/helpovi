@@ -5,7 +5,7 @@ import {
   QUOTED,
   wordPattern,
   type Nameable,
-} from "@novogent/api/schemas/named-people";
+} from "@helpovi/api/schemas/named-people";
 
 /**
  * Mentions in a group. People write a Bot's name ("@Nova"); Hermes routes a group's message on the

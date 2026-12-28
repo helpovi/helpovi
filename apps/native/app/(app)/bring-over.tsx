@@ -1,10 +1,10 @@
-import { mainRosterRow } from "@novogent/core";
-import { useBringOver } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Page } from "@novogent/ui-native/components/page";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import { mainRosterRow } from "@helpovi/core";
+import { useBringOver } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Page } from "@helpovi/ui-native/components/page";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useState } from "react";
 
 import { AskCard, PasteCard } from "@/components/bring-over/ask-and-paste";

@@ -5,12 +5,12 @@ import {
   type MarkedFile,
   type MarkPlace,
   type SentMark,
-} from "@novogent/core";
-import { usePlaceText } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core";
+import { usePlaceText } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
 import { MessageSquarePlus } from "lucide-react-native";
 import { createContext, type ReactNode, useContext, useEffect, useMemo } from "react";
 import { type StyleProp, View, type ViewStyle } from "react-native";

@@ -1,8 +1,8 @@
-import { useAllBots } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { mainActionClass, MainActionIcon } from "@novogent/ui/components/button";
-import { SearchField } from "@novogent/ui/components/search-field";
-import { SkeletonGroup } from "@novogent/ui/components/skeleton";
+import { useAllBots } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { mainActionClass, MainActionIcon } from "@helpovi/ui/components/button";
+import { SearchField } from "@helpovi/ui/components/search-field";
+import { SkeletonGroup } from "@helpovi/ui/components/skeleton";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { useState } from "react";

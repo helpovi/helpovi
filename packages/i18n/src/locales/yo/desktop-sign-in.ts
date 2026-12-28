@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Wọlé sínú áàpù náà",
     signInFirst: "Kọ́kọ́ wọlé níbí. Lẹ́yìn náà, fọwọ́ sí kóòdù tí áàpù náà fi hàn.",
-    body: "Áàpù Novogent fẹ́ wọlé gẹ́gẹ́ bí {{name}}. Fọwọ́ sí i nìkan tí áàpù rẹ bá ń fi kóòdù yìí gan-an hàn báyìí.",
+    body: "Áàpù Helpovi fẹ́ wọlé gẹ́gẹ́ bí {{name}}. Fọwọ́ sí i nìkan tí áàpù rẹ bá ń fi kóòdù yìí gan-an hàn báyìí.",
     approve: "Fọwọ́ sí i",
     deny: "Kọ̀ ọ́",
     working: "Ń fi pamọ́…",

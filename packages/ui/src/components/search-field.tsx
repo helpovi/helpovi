@@ -1,4 +1,4 @@
-import { cn } from "@novogent/ui/lib/utils";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Search } from "lucide-react";
 import { useId, type ReactNode, type Ref } from "react";
 

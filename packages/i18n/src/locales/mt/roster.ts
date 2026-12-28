@@ -159,7 +159,7 @@ export const roster: Translated = {
     unreachableTitle: "Hermes mhux qed jirrispondi",
     unreachableText: "Ara li qed jaħdem u erġa’ pprova.",
     offlineTitle: "M’għandekx konnessjoni",
-    offlineText: "Novogent jerġa’ jaħdem malli tiġi l-konnessjoni.",
+    offlineText: "Helpovi jerġa’ jaħdem malli tiġi l-konnessjoni.",
     noneTitle: "Għad m’għandek aċċess għal ebda Bot",
     noneText: "Itlob lil wieħed mis-sidien jagħtik wieħed. Jidher hawn mill-ewwel.",
     noneAction: "Ara min huma s-sidien",

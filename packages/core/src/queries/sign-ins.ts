@@ -1,5 +1,5 @@
-import type { ComputerSignIn } from "@novogent/api/schemas/computer";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { ComputerSignIn } from "@helpovi/api/schemas/computer";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { dateFormat } from "../reader-clock.ts";

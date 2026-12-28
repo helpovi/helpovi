@@ -7,10 +7,10 @@ import {
   type CalloutKind,
   type CodeTokenKind,
   type Inline,
-} from "@novogent/core";
-import { useHighlightedCode } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+} from "@helpovi/core";
+import { useHighlightedCode } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import {
   Check,
   ChevronRight,
@@ -46,7 +46,7 @@ import { WidgetGrid } from "./widgets";
 const NoteScope = createContext("");
 
 /**
- * A Bot's Markdown, drawn from Novogent's own tree: nothing in it becomes markup. `at` is when it
+ * A Bot's Markdown, drawn from Helpovi's own tree: nothing in it becomes markup. `at` is when it
  * was written, so its views draw as they stood then; without it they draw as they stand now.
  */
 export const Markdown = memo(function Markdown({

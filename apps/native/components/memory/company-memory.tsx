@@ -1,14 +1,14 @@
-import { useMemoryTeams, useTeamOfMemory } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
+import { useMemoryTeams, useTeamOfMemory } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
 import {
   EmptyState,
   ListSkeleton,
   Loaded,
   LoadError,
   Notice,
-} from "@novogent/ui-native/components/states";
+} from "@helpovi/ui-native/components/states";
 import { Info } from "lucide-react-native";
 
 import { MemberMark } from "@/components/company/organization";

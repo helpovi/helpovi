@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { CompanyChange } from "@novogent/api/schemas/company";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { CompanyChange } from "@helpovi/api/schemas/company";
 import { useEffect, useRef } from "react";
 
 import { followLive } from "../live-feed.ts";

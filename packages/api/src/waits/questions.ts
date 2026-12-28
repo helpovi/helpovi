@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { chatWait, openQuestion, type KeptQuestion } from "@novogent/db/schema/chat-waits";
+import type { Database } from "@helpovi/db";
+import { chatWait, openQuestion, type KeptQuestion } from "@helpovi/db/schema/chat-waits";
 import { and, desc, eq, gt, inArray, isNull, lt, or, sql } from "drizzle-orm";
 
 import { quoted } from "../company/turn";
@@ -15,7 +15,7 @@ const BACK_MS = 86_400_000;
 const LABEL_MAX = 300;
 
 /** The first line of the side question about a chat's open questions. */
-export const OPEN_QUESTIONS_HEADER = "[Novogent open questions]";
+export const OPEN_QUESTIONS_HEADER = "[Helpovi open questions]";
 
 export type OpenQuestionRow = typeof openQuestion.$inferSelect;
 
@@ -55,7 +55,7 @@ export function settledPrompt(news: string, open: readonly KeptQuestion[][]): st
     })
     .join("\n");
   return `${OPEN_QUESTIONS_HEADER}
-You asked the person in this chat the questions below. Nobody answered in time, so Novogent still shows them as open. ${news}
+You asked the person in this chat the questions below. Nobody answered in time, so Helpovi still shows them as open. ${news}
 Do nothing about it here. Answer only with the numbers of the questions this settles, separated by commas: those it answers, takes back or asks anew. Answer none when it is about something else or you are not sure.
 
 ${listed}`;

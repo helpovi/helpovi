@@ -19,7 +19,7 @@ class ChannelRoutesTest(unittest.TestCase):
     def setUp(self):
         self.home = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.enterContext(mock.patch.dict(os.environ, {"HERMES_HOME": str(self.home)}))
-        spec = importlib.util.spec_from_file_location("novogent_plugin_channels", ROUTES)
+        spec = importlib.util.spec_from_file_location("helpovi_plugin_channels", ROUTES)
         self.routes = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.routes)
         app = FastAPI()
@@ -69,7 +69,7 @@ class ChannelRoutesTest(unittest.TestCase):
         self.assertIsNone(self.ask("chat", session="own1")["chat"])
         self.assertIsNone(self.ask("chat", session="gone")["chat"])
 
-    def test_a_copy_made_in_an_app_of_a_conversation_begun_in_novogent_is_never_served(self):
+    def test_a_copy_made_in_an_app_of_a_conversation_begun_in_helpovi_is_never_served(self):
         from persistence.conversation.sessions import SessionLineageKind
 
         self.write("own1", "tui", (10, "user", "my zebra"))

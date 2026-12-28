@@ -25,7 +25,7 @@ test.afterAll(async ({ stack, owner }) => {
 // The fake model plays them for "[[scenario: approval]]", "[[scenario: question]]" and
 // "[[scenario: questions]]" (scripts/dev/fake-model.mjs). A request for a secret
 // ("[[scenario: secret ...]]") or for a code to scan ("[[scenario: scan ...]]") is asked by a Bot
-// the spec makes, which carries Novogent's plugin.
+// the spec makes, which carries Helpovi's plugin.
 
 const composer = (page: Page) => page.locator("#composer");
 const log = (page: Page) => page.getByRole("log");
@@ -49,7 +49,7 @@ test("an approval card shows the command and its reason; Allow lets the step run
   const parts = Array.from({ length: 40 }, (_, index) => `Part ${index + 1}`).join("\n");
   await say(page, `Clean up the old build [[scenario: approval]]\n${parts}`);
   await expect(card(page)).toBeVisible({ timeout: 60_000 });
-  await expect(card(page).locator("pre")).toHaveText("rm -rf ./novogent-scratch/old-build");
+  await expect(card(page).locator("pre")).toHaveText("rm -rf ./helpovi-scratch/old-build");
 
   // Scrolled out of view, the card is still told of over the message box, and a press goes to it.
   await log(page).hover();
@@ -269,7 +269,7 @@ test("a Bot's request for a secret is a masked card; what is typed is saved from
     // The turn that told the Bot is an event in the chat: who gave what, never the turn's words.
     const given = log(page).locator('[data-wake="secret"][data-outcome="done"]');
     await expect(given).toContainText(label, { timeout: 60_000 });
-    await expect(log(page)).not.toContainText("[Novogent secret");
+    await expect(log(page)).not.toContainText("[Helpovi secret");
     await expect(log(page)).not.toContainText(value);
 
     // The answer is kept in the chat itself: the card reads as answered when the chat is opened again.

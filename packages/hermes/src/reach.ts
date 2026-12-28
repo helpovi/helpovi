@@ -5,7 +5,7 @@ import { assertProfileName } from "./profile-name";
 
 /**
  * What a Bot may use in a conversation: its computer, its signed-in accounts and the working folder.
- * Novogent's plugin reads it before each tool call (`hermes-plugin/reach.py`).
+ * Helpovi's plugin reads it before each tool call (`hermes-plugin/reach.py`).
  */
 const reachSchema = z.strictObject({
   computer: z.boolean(),
@@ -19,7 +19,7 @@ const configSchema = z.object({
     .object({
       entries: z
         .object({
-          novogent: z
+          helpovi: z
             .object({
               settings: z
                 .object({ chat_reach: reachSchema.nullish().catch(null) })
@@ -35,7 +35,7 @@ const configSchema = z.object({
 
 const isSet = async (api: Pick<HermesApi, "request">, profile: string, reach: ChatReach) => {
   const { plugins } = await api.request("GET", "/api/config", { profile, schema: configSchema });
-  const held = plugins?.entries?.novogent?.settings?.chat_reach;
+  const held = plugins?.entries?.helpovi?.settings?.chat_reach;
   return (
     held?.computer === reach.computer &&
     held.accounts === reach.accounts &&
@@ -54,7 +54,7 @@ export async function setChatReach(
   await api.request("PUT", "/api/config", {
     profile,
     body: {
-      config: { plugins: { entries: { novogent: { settings: { chat_reach: reach } } } } },
+      config: { plugins: { entries: { helpovi: { settings: { chat_reach: reach } } } } },
     },
     schema: z.object({ ok: z.literal(true) }),
   });

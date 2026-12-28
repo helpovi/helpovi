@@ -1,1 +1,1 @@
-export { useIsTalking } from "@novogent/core";
+export { useIsTalking } from "@helpovi/core";

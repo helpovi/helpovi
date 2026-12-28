@@ -129,7 +129,7 @@ function originOf(text: string): string | null {
 }
 
 const tunnelName = (host: string) =>
-  `novogent-${host.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`.slice(0, 60);
+  `helpovi-${host.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`.slice(0, 60);
 
 const failure = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
@@ -322,7 +322,7 @@ export async function chooseAccess(
 async function askHostname(ui: Ui, flags: AccessFlags, initial?: string): Promise<string> {
   const value = await ui.text(ui.t("access.cloudflare.hostname"), {
     ...((flags.hostname ?? initial) ? { initial: flags.hostname ?? initial } : {}),
-    placeholder: "novogent.example.com",
+    placeholder: "helpovi.example.com",
     validate: (text) => (isHostname(text) ? undefined : ui.t("access.invalidHostname")),
   });
   return value.trim().toLowerCase();
@@ -354,7 +354,7 @@ async function askChoice(
       const service = socket ? `unix:${socket}` : `http://127.0.0.1:${context.port}`;
       ui.note(t("access.cloudflareToken.steps", { service }), t("access.cloudflareToken.label"));
       const token =
-        process.env.NOVOGENT_TUNNEL_TOKEN ??
+        process.env.HELPOVI_TUNNEL_TOKEN ??
         (await ui.secret(t("access.cloudflareToken.token"), (text) =>
           isTunnelToken(text) ? undefined : t("access.cloudflareToken.invalid"),
         ));
@@ -364,7 +364,7 @@ async function askChoice(
       const previous = current?.kind === "proxy" ? current.url : undefined;
       const url = await ui.text(t("access.proxy.url"), {
         ...((flags.url ?? previous) ? { initial: flags.url ?? previous } : {}),
-        placeholder: "https://novogent.example.com",
+        placeholder: "https://helpovi.example.com",
         validate: (text) => (originOf(text) ? undefined : t("access.proxy.invalid")),
       });
       const remote =
@@ -461,7 +461,7 @@ export const tailscaleServe = (port: number) => [
 ];
 export const TAILSCALE_OFF = ["serve", "--https=443", "off"];
 
-/** Undoes what an access set up outside Novogent's own folder: Tailscale keeps serving otherwise. */
+/** Undoes what an access set up outside Helpovi's own folder: Tailscale keeps serving otherwise. */
 export async function releaseAccess(previous: Access): Promise<void> {
   if (previous.kind === "tailscale") await run("tailscale", TAILSCALE_OFF, { timeoutMs: 30_000 });
 }

@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "Logget inn som {{name}}",
     workspaces: "Arbeidsområdene dine",
     remove: "Fjern fra denne telefonen",
-    connected: "{{host}} er Novogent.",
+    connected: "{{host}} er Helpovi.",
     offline: "{{host}} svarte ikke. Sjekk nettforbindelsen din, eller om serveren er på.",
     serverTooOld: {
       title: "Dette arbeidsområdet trenger en oppdatering",
-      body: "{{host}} kjører en eldre Novogent enn denne appen virker med. Eieren kan oppdatere den på nettet, under Innstillinger, Server.",
+      body: "{{host}} kjører en eldre Helpovi enn denne appen virker med. Eieren kan oppdatere den på nettet, under Innstillinger, Server.",
     },
     appTooOld: {
       title: "Denne appen trenger en oppdatering",
       reopen:
-        "{{host}} kjører en nyere Novogent og har oppdateringen. Lukk appen og åpne den igjen.",
+        "{{host}} kjører en nyere Helpovi og har oppdateringen. Lukk appen og åpne den igjen.",
       install:
-        "{{host}} kjører en nyere Novogent enn denne appen virker med. Installer den nyeste appen, og åpne den igjen.",
+        "{{host}} kjører en nyere Helpovi enn denne appen virker med. Installer den nyeste appen, og åpne den igjen.",
     },
   },
   signIn: {
@@ -32,7 +32,7 @@ export const phone: Translated = {
     scan: "Skann en kode",
     where:
       "På en datamaskin der du er logget inn, åpne Innstillinger, Innlogging og sikkerhet, og vis en kode.",
-    body: "Fortsett bare hvis du nettopp har skannet en kode fra din egen Novogent.",
+    body: "Fortsett bare hvis du nettopp har skannet en kode fra din egen Helpovi.",
     noCamera:
       "Appen har ikke lov til å bruke kameraet. Tillat det i innstillingene på telefonen, eller skriv inn adressen.",
     unreachable: "{{host}} svarte ikke. Sjekk at telefonen er på nett og kan nå den.",
@@ -47,9 +47,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Appen ber om ansikt, fingeravtrykk eller skjermlås når du kommer tilbake til den. Appvelgeren skjuler det som vises, og skjermbilder av appen er slått av.",
     noPasscode: "Sett opp en skjermlås i innstillingene på telefonen først.",
-    locked: "Novogent er låst",
+    locked: "Helpovi er låst",
     unlock: "Lås opp",
-    ask: "Lås opp Novogent",
+    ask: "Lås opp Helpovi",
   },
   files: {
     from: "Hvor fra?",
@@ -72,11 +72,11 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Telefonen blokkerer varslene fra Novogent. Tillat dem i innstillingene på telefonen, og slå så på dette.",
+      "Telefonen blokkerer varslene fra Helpovi. Tillat dem i innstillingene på telefonen, og slå så på dette.",
     noPush: "Telefonen kunne ikke melde seg på varsler hos Google Play. Prøv igjen senere.",
-    general: "Du har nyheter. Åpne Novogent for å se dem.",
+    general: "Du har nyheter. Åpne Helpovi for å se dem.",
     sending: "Sender svaret ditt",
-    failed: "Svaret ditt ble ikke tatt imot. Åpne Novogent for å svare.",
+    failed: "Svaret ditt ble ikke tatt imot. Åpne Helpovi for å svare.",
     gone: "Det dette varselet gjaldt, finnes ikke her lenger.",
     channel: {
       requests: "Forespørsler og beslutninger",
@@ -89,7 +89,7 @@ export const phone: Translated = {
   progress: {
     channel: "Boter i arbeid",
     stopping: "Stopper",
-    failed: "Kunne ikke stoppe. Åpne Novogent",
+    failed: "Kunne ikke stoppe. Åpne Helpovi",
   },
   board: {
     choose: "Velg",
@@ -131,9 +131,9 @@ export const phone: Translated = {
     sendLink: "Send lenken",
     openPhoneSettings: "Åpne innstillingene på telefonen",
     notifyAlways:
-      "Novogent sier fra når en Bot er ferdig, trenger deg eller har nytt fra en rutine, også når appen er lukket.",
+      "Helpovi sier fra når en Bot er ferdig, trenger deg eller har nytt fra en rutine, også når appen er lukket.",
     notifyWhileOpen:
-      "Novogent sier fra når en Bot er ferdig, trenger deg eller har nytt fra en rutine, mens appen er åpen. Når den er lukket, kommer ingenting hit.",
+      "Helpovi sier fra når en Bot er ferdig, trenger deg eller har nytt fra en rutine, mens appen er åpen. Når den er lukket, kommer ingenting hit.",
     notifyUnsupported:
       "Denne telefonen har ikke Google Play-tjenester, som leverer varsler, så ingen kommer hit.",
     menuHint: "Flytt en side eller en gruppe med valgknappen. Skjulte sider blir under Mer.",
@@ -174,8 +174,8 @@ export const phone: Translated = {
       "Denne telefonen mister arbeidsområdet på {{address}}. Etterpå åpner du det her på {{next}}.",
     leavingPhoneThere:
       "Denne telefonen mister arbeidsområdet. Etterpå åpnes det bare på datamaskinen til serveren, på http://localhost:{{port}}.",
-    elsewhere: "Novogent flytter til en ny adresse. Åpne den der om et øyeblikk.",
-    onlyThere: "Novogent åpnes nå bare på datamaskinen til serveren. Bruk denne adressen der.",
+    elsewhere: "Helpovi flytter til en ny adresse. Åpne den der om et øyeblikk.",
+    onlyThere: "Helpovi åpnes nå bare på datamaskinen til serveren. Bruk denne adressen der.",
     notThereYet:
       "Ingenting svarer på den nye adressen fra denne telefonen ennå. Prøv igjen om et øyeblikk.",
   },

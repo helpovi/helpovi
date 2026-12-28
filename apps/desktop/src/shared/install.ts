@@ -1,9 +1,9 @@
 /**
  * What the installer page and the main process say to each other while an installer flow of
- * `@novogent/installer` runs for the Novogent on this computer: the main process runs the flow and
+ * `@helpovi/installer` runs for the Helpovi on this computer: the main process runs the flow and
  * sends what it shows as events; the page answers its questions.
  */
-import type { en } from "@novogent/i18n";
+import type { en } from "@helpovi/i18n";
 
 /** The installer's flows the app runs, in the order the menu lists them. */
 export const INSTALL_FLOWS = [

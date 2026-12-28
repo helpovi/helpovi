@@ -17,7 +17,7 @@ const EXPIRED_KEPT_MS = 60 * 60 * 1000;
  */
 export function desktopSignIn(webOrigin: string): BetterAuthPlugin[] {
   const deliver: BetterAuthPlugin = {
-    id: "novogent-desktop-sign-in",
+    id: "helpovi-desktop-sign-in",
     // Anyone may ask for a code, and each one is a row.
     rateLimit: [{ pathMatcher: (path) => path === "/device/code", window: 600, max: 20 }],
     hooks: {

@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "Prijavljeni kao {{name}}",
     workspaces: "Vaši radni prostori",
     remove: "Ukloni s ovog telefona",
-    connected: "Na adresi {{host}} je Novogent.",
+    connected: "Na adresi {{host}} je Helpovi.",
     offline: "Nema odgovora s adrese {{host}}. Provjerite svoju vezu ili je li server uključen.",
     serverTooOld: {
       title: "Ovaj radni prostor treba ažurirati",
-      body: "Na adresi {{host}} radi stariji Novogent od onog s kojim radi ova aplikacija. Vlasnik ga može ažurirati na webu, u „Postavke”, „Server”.",
+      body: "Na adresi {{host}} radi stariji Helpovi od onog s kojim radi ova aplikacija. Vlasnik ga može ažurirati na webu, u „Postavke”, „Server”.",
     },
     appTooOld: {
       title: "Ovu aplikaciju treba ažurirati",
       reopen:
-        "Na adresi {{host}} radi noviji Novogent i ima ažuriranje. Zatvorite aplikaciju i ponovo je otvorite.",
+        "Na adresi {{host}} radi noviji Helpovi i ima ažuriranje. Zatvorite aplikaciju i ponovo je otvorite.",
       install:
-        "Na adresi {{host}} radi noviji Novogent od onog s kojim radi ova aplikacija. Instalirajte najnoviju aplikaciju, pa je ponovo otvorite.",
+        "Na adresi {{host}} radi noviji Helpovi od onog s kojim radi ova aplikacija. Instalirajte najnoviju aplikaciju, pa je ponovo otvorite.",
     },
   },
   signIn: {
@@ -32,7 +32,7 @@ export const phone: Translated = {
     scan: "Skeniraj kod",
     where:
       "Na računaru na kojem ste prijavljeni otvorite „Postavke”, „Prijava i sigurnost” i prikažite kod.",
-    body: "Nastavite samo ako ste upravo skenirali kod iz vlastitog Novogenta.",
+    body: "Nastavite samo ako ste upravo skenirali kod iz vlastitog Helpovija.",
     noCamera:
       "Aplikacija ne smije koristiti kameru. Dozvolite to u postavkama telefona ili unesite adresu.",
     unreachable:
@@ -48,9 +48,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Kad se vratite u aplikaciju, traži lice, otisak prsta ili zaključavanje ekrana. U prikazu otvorenih aplikacija sadržaj je sakriven, a snimci ekrana aplikacije su isključeni.",
     noPasscode: "Prvo postavite zaključavanje ekrana u postavkama telefona.",
-    locked: "Novogent je zaključan",
+    locked: "Helpovi je zaključan",
     unlock: "Otključaj",
-    ask: "Otključaj Novogent",
+    ask: "Otključaj Helpovi",
   },
   files: {
     from: "Odakle?",
@@ -73,12 +73,12 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Telefon blokira obavještenja Novogenta. Dozvolite ih u postavkama telefona, pa uključite ovo.",
+      "Telefon blokira obavještenja Helpovija. Dozvolite ih u postavkama telefona, pa uključite ovo.",
     noPush:
       "Ovaj telefon nije se mogao prijaviti za obavještenja preko Google Playa. Pokušajte ponovo kasnije.",
-    general: "Imate novosti. Otvorite Novogent da ih vidite.",
+    general: "Imate novosti. Otvorite Helpovi da ih vidite.",
     sending: "Vaš odgovor se šalje",
-    failed: "Vaš odgovor nije primljen. Otvorite Novogent da odgovorite.",
+    failed: "Vaš odgovor nije primljen. Otvorite Helpovi da odgovorite.",
     gone: "Ono o čemu je bilo ovo obavještenje više nije ovdje.",
     channel: {
       requests: "Zahtjevi i odluke",
@@ -91,7 +91,7 @@ export const phone: Translated = {
   progress: {
     channel: "Botovi na poslu",
     stopping: "Zaustavljanje",
-    failed: "Nije zaustavljeno. Otvorite Novogent",
+    failed: "Nije zaustavljeno. Otvorite Helpovi",
   },
   board: {
     choose: "Odaberi",
@@ -133,9 +133,9 @@ export const phone: Translated = {
     sendLink: "Pošalji link",
     openPhoneSettings: "Otvori postavke telefona",
     notifyAlways:
-      "Novogent javlja kad Bot završi, kad vas treba ili ima novosti iz rutine, i kad je zatvoren.",
+      "Helpovi javlja kad Bot završi, kad vas treba ili ima novosti iz rutine, i kad je zatvoren.",
     notifyWhileOpen:
-      "Novogent javlja kad Bot završi, kad vas treba ili ima novosti iz rutine, dok je aplikacija otvorena. Kad se zatvori, ovdje ništa ne stiže.",
+      "Helpovi javlja kad Bot završi, kad vas treba ili ima novosti iz rutine, dok je aplikacija otvorena. Kad se zatvori, ovdje ništa ne stiže.",
     notifyUnsupported:
       "Ovaj telefon nema Google Play usluge, koje prenose obavještenja, pa ovdje ne stiže nijedno.",
     menuHint:
@@ -177,8 +177,8 @@ export const phone: Translated = {
       "Ovaj telefon izgubit će radni prostor na adresi {{address}}. Poslije ga ovdje otvorite na adresi {{next}}.",
     leavingPhoneThere:
       "Ovaj telefon izgubit će radni prostor. Poslije se otvara samo na računaru servera, na adresi http://localhost:{{port}}.",
-    elsewhere: "Novogent prelazi na novu adresu. Otvorite ga tamo za koji trenutak.",
-    onlyThere: "Novogent se sada otvara samo na računaru servera. Tamo koristite ovu adresu.",
+    elsewhere: "Helpovi prelazi na novu adresu. Otvorite ga tamo za koji trenutak.",
+    onlyThere: "Helpovi se sada otvara samo na računaru servera. Tamo koristite ovu adresu.",
     notThereYet:
       "Na novoj adresi još ništa ne odgovara s ovog telefona. Pokušajte ponovo za koji trenutak.",
   },

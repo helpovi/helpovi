@@ -146,23 +146,23 @@ export const notifications: Translated = {
     title: "Arifa",
     toggle: "Arifa",
     about:
-      "Novogent hukuarifu Bot akimaliza, akikuhitaji au utaratibu ukiwa na habari mpya, hata programu ikiwa imefungwa.",
+      "Helpovi hukuarifu Bot akimaliza, akikuhitaji au utaratibu ukiwa na habari mpya, hata programu ikiwa imefungwa.",
     android:
       "Ili uzipate papo hapo, weka matumizi ya betri ya kivinjari chako kuwa “Yasiyodhibitiwa” kwenye mipangilio ya Android.",
     blocked:
-      "Arifa za Novogent zimezuiwa. Ziruhusu kwenye mipangilio ya kivinjari ya tovuti hii, kisha uwashe hapa.",
+      "Arifa za Helpovi zimezuiwa. Ziruhusu kwenye mipangilio ya kivinjari ya tovuti hii, kisha uwashe hapa.",
     insecure:
-      "Arifa zinahitaji anwani salama. Fungua Novogent kwa anwani yake ya https ili uziwashe.",
+      "Arifa zinahitaji anwani salama. Fungua Helpovi kwa anwani yake ya https ili uziwashe.",
     desktop:
       "Programu ya kompyuta huonyesha arifa yenyewe ikiwa inafanya kazi, kwa kufuata machaguo yako ya hapa.",
-    unsupported: "Kivinjari hiki hakiwezi kupokea arifa kutoka Novogent.",
-    homeScreenPhone: "Ili uzipate kwenye iPhone hii, ongeza Novogent kwenye Skrini ya kwanza.",
-    homeScreenPad: "Ili uzipate kwenye iPad hii, ongeza Novogent kwenye Skrini ya kwanza.",
+    unsupported: "Kivinjari hiki hakiwezi kupokea arifa kutoka Helpovi.",
+    homeScreenPhone: "Ili uzipate kwenye iPhone hii, ongeza Helpovi kwenye Skrini ya kwanza.",
+    homeScreenPad: "Ili uzipate kwenye iPad hii, ongeza Helpovi kwenye Skrini ya kwanza.",
     homeScreenSteps:
-      "Gusa Shiriki (Share), kisha Ongeza kwenye Skrini ya kwanza (Add to Home Screen). Fungua Novogent kutoka Skrini ya kwanza na uwashe arifa hapa.",
+      "Gusa Shiriki (Share), kisha Ongeza kwenye Skrini ya kwanza (Add to Home Screen). Fungua Helpovi kutoka Skrini ya kwanza na uwashe arifa hapa.",
     noPush:
       "Kivinjari hiki kimeshindwa kujisajili kupokea arifa. Ikiwa ni dirisha la faragha, jaribu la kawaida.",
-    unreachable: "Imeshindwa kufikia Novogent ili kuziwasha. Angalia intaneti, kisha ujaribu tena.",
+    unreachable: "Imeshindwa kufikia Helpovi ili kuziwasha. Angalia intaneti, kisha ujaribu tena.",
     loadError: "Imeshindwa kupakia mipangilio yako ya arifa.",
     test: "Tuma arifa ya majaribio",
     testNote: "Kwenye kifaa hiki, ili uone kama arifa zinafika.",
@@ -216,9 +216,9 @@ export const notifications: Translated = {
       title: "Simu",
       toggle: "Bot wanaweza kunipigia simu",
       off: "Hakuna Bot anayekupigia simu hapa.",
-      on: "Simu huita pale Novogent ilipo wazi. Haiiti kamwe wakati wa saa za utulivu.",
+      on: "Simu huita pale Helpovi ilipo wazi. Haiiti kamwe wakati wa saa za utulivu.",
       onOwnQuiet:
-        "Simu huita pale Novogent ilipo wazi. Wakati wa saa za utulivu, huita kwa jambo muhimu tu.",
+        "Simu huita pale Helpovi ilipo wazi. Wakati wa saa za utulivu, huita kwa jambo muhimu tu.",
       asked: "Nikiomba nipigiwe simu",
       askedNote: "Kwa mfano, “nipigie simu ukimaliza”.",
       notAskedBots: "Bot wasiopiga simu tena hata ukiwaomba",

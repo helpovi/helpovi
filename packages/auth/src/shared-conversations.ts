@@ -1,16 +1,16 @@
 import { createHash } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { user } from "@novogent/db/schema/auth";
-import { memoryTrace } from "@novogent/db/schema/memory-notes";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { user } from "@helpovi/db/schema/auth";
+import { memoryTrace } from "@helpovi/db/schema/memory-notes";
 import {
   groupMessage,
   sharedConversation,
   sharedConversationBot,
   sharedConversationPerson,
   type NamedPerson,
-} from "@novogent/db/schema/shared";
+} from "@helpovi/db/schema/shared";
 import { and, eq, inArray, isNotNull, isNull } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 

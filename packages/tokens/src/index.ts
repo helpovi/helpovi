@@ -194,7 +194,7 @@ export const BOT_STATES = [
 ] as const;
 export type BotFaceState = (typeof BOT_STATES)[number];
 
-/** Motion tokens in milliseconds and cubic-bezier control points (see .agents/skills/novogent/references/web-ui/motion.md). */
+/** Motion tokens in milliseconds and cubic-bezier control points (see .agents/skills/helpovi/references/web-ui/motion.md). */
 export const motion = {
   duration: { press: 90, fast: 160, base: 280, enter: 400, sheet: 300 },
   ease: {
@@ -242,10 +242,10 @@ export const radius = {
 } as const;
 
 /**
- * The colours of Novogent's mark: its body in the ink of the ground it stands on, its antenna's ball
+ * The colours of Helpovi's mark: its body in the ink of the ground it stands on, its antenna's ball
  * in the highlight's lime. The drawing is a Bot's face, `MARK_PATHS` in packages/avatar.
  */
-export const NOVOGENT_MARK = {
+export const HELPOVI_MARK = {
   /** The highlight's lime (`--ng-highlight`): the ball on a dark ground, and the app icon's tile. */
   lime: { l: 0.913, c: 0.185, h: 118 },
   /** The lime darkened to 3:1 on white, so the ball reads on a light ground: `--ng-mark` there. */

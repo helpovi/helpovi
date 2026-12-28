@@ -219,7 +219,7 @@ export const shell: Translated = {
     apps: "앱",
     account: "계정과 워크스페이스",
     lost: "연결 끊김",
-    lostHint: "Novogent 서버가 응답하지 않아요. 이 페이지는 자동으로 다시 연결해요.",
+    lostHint: "Helpovi 서버가 응답하지 않아요. 이 페이지는 자동으로 다시 연결해요.",
     offline: "오프라인이에요",
     offlineHint: "이 기기의 연결이 없어요. 다시 연결되면 페이지가 이어져요.",
     fold: "메뉴 접기",

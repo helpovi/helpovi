@@ -1,5 +1,5 @@
-import { useModelSourceLine } from "@novogent/core/queries";
-import { Text } from "@novogent/ui-native/components/text";
+import { useModelSourceLine } from "@helpovi/core/queries";
+import { Text } from "@helpovi/ui-native/components/text";
 
 /** Under a Bot's model: whether it is the Bot's own, its team's or the workspace's. */
 export function ModelSource({ botId, isDefault }: { botId: string; isDefault: boolean }) {

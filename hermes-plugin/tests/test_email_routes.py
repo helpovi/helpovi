@@ -31,7 +31,7 @@ class EmailRoutesTest(unittest.TestCase):
     def setUp(self):
         home = self.enterContext(tempfile.TemporaryDirectory())
         self.enterContext(mock.patch.dict(os.environ, {"HERMES_HOME": home, **ACCOUNT}))
-        spec = importlib.util.spec_from_file_location("novogent_plugin_email", ROUTES)
+        spec = importlib.util.spec_from_file_location("helpovi_plugin_email", ROUTES)
         self.routes = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.routes)
         app = FastAPI()

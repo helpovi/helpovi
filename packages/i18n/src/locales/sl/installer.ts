@@ -7,7 +7,7 @@ export const installer: Translated = {
     cancelled:
       "Ustavljeno. Že dokončani koraki ostanejo, kot so. Za nadaljevanje znova zaženite ukaz.",
     needsAnswer:
-      "Ni odgovora na vprašanje »{{question}}«. Zaženite ukaz v terminalu ali podajte odgovor kot možnost (novogent help).",
+      "Ni odgovora na vprašanje »{{question}}«. Zaženite ukaz v terminalu ali podajte odgovor kot možnost (helpovi help).",
   },
   companion: {
     title: "Povezava Hermesa z obstoječim delovnim prostorom",
@@ -39,7 +39,7 @@ export const installer: Translated = {
     foreign: "To ime pripada drugemu delovnemu prostoru. Izberite novo ime.",
     busy: "Seznanjanje ali vzdrževanje te namestitve Hermesa že poteka. Počakajte, da se konča.",
     protected:
-      "V tej mapi so ločene namestitve Hermesa. Odstranite Novogent, ne da bi izbrisali njegove podatke.",
+      "V tej mapi so ločene namestitve Hermesa. Odstranite Helpovi, ne da bi izbrisali njegove podatke.",
     options:
       "To povezavo lahko vzdržujete brez posodobitve Hermesa in brez brisanja podatkov. Izpustite --hermes in --purge.",
     missing: "Pod tem imenom ni seznanjene namestitve. Preverite ime ali znova seznanite Hermes.",
@@ -51,7 +51,7 @@ export const installer: Translated = {
       "Ta paket je starejši od nameščene različice. Uporabite rollback z istim imenom namestitve.",
     affected: "Ta sprememba v namestitvi {{name}} vpliva na te Bote: {{bots}}.",
     maintained:
-      "Namestitev {{name}} je znova povezana z delovnim prostorom, različica Novogenta: {{version}}.",
+      "Namestitev {{name}} je znova povezana z delovnim prostorom, različica Helpovija: {{version}}.",
     removed:
       "Storitev za povezavo in nameščene različice so odstranjene. Mapa Hermesa, seznanitev in delovni prostor so ostali nedotaknjeni.",
     maintenanceFailed:
@@ -68,10 +68,10 @@ export const installer: Translated = {
   },
   help: {
     companion: "Poveže ločeno namestitev Hermesa z obstoječim delovnim prostorom",
-    usage: "Uporaba: novogent <command> [možnosti]",
-    onboard: "Namesti Novogent na ta računalnik ali znova zažene namestitev",
+    usage: "Uporaba: helpovi <command> [možnosti]",
+    onboard: "Namesti Helpovi na ta računalnik ali znova zažene namestitev",
     doctor: "Preveri ta računalnik, Hermes in namestitev, ne da bi kaj spremenil",
-    repair: "Znova poišče Hermes in odpravi, kar Novogentu preprečuje dostop do njega",
+    repair: "Znova poišče Hermes in odpravi, kar Helpoviju preprečuje dostop do njega",
     status: "Pokaže namestitev in pove, ali se odziva",
     control: "Zažene, ustavi ali znova zažene strežnik (in njegov tunel)",
     logs: "Pokaže izpis strežnika; -f ga spremlja sproti, --tunnel pokaže izpis tunela",
@@ -80,17 +80,17 @@ export const installer: Translated = {
     updateCheck:
       "Preizkusi posodobitev na kopiji podatkov in pove, kaj bi naredila; delujoča različica ostane, kot je",
     rollback: "Vrne različico, ki je bila nameščena pred to",
-    connect: "Spremeni, kako ljudje dostopajo do Novogenta",
+    connect: "Spremeni, kako ljudje dostopajo do Helpovija",
     quick: "Odpre začasen javni naslov brez računa Cloudflare, do Ctrl+C",
     serve: "Zažene strežnik v tem terminalu (ta ukaz izvaja storitev)",
     uninstall: "Odstrani storitve in nameščene različice; --purge izbriše tudi podatke",
     backup: "Takoj ustvari varnostno kopijo celotne namestitve, enako kot po urniku",
     restore: "Podatke te namestitve nadomesti z varnostno kopijo; vpraša za njen obnovitveni ključ",
     options: "Možnosti:",
-    home: "Mapa namestitve (privzeto ~/.novogent)",
+    home: "Mapa namestitve (privzeto ~/.helpovi)",
     lang: "Jezik teh sporočil",
     yes: "Brez vprašanj, povsod s privzetim odgovorom",
-    access: "Kako ljudje dostopajo do Novogenta, brez vprašanja",
+    access: "Kako ljudje dostopajo do Helpovija, brez vprašanja",
     memory: "Ali naj se v Dockerju pripravi Honcho za spomin, brez vprašanja",
   },
   system: {
@@ -101,10 +101,10 @@ export const installer: Translated = {
       "Ta računalnik ima manj kot 2 GB pomnilnika. Boti bodo morda delali počasi ali se ustavljali.",
     lowDisk: "Na disku je manj kot 5 GB prostega prostora.",
     inContainer:
-      "Videti je, da je to vsebnik. V vsebniku je preprosteje uporabiti sliko Novogenta (deploy/docker).",
+      "Videti je, da je to vsebnik. V vsebniku je preprosteje uporabiti sliko Helpovija (deploy/docker).",
   },
   node: {
-    looking: "Iskanje okolja Node, ki poganja strežnik Novogenta",
+    looking: "Iskanje okolja Node, ki poganja strežnik Helpovija",
     hermes: "Node {{version}} iz Hermesa",
     system: "Node {{version}} na tem računalniku ({{path}})",
     installing: "Hermes namešča svoj Node",
@@ -117,19 +117,18 @@ export const installer: Translated = {
     memory: "Pomnilnik: prosto {{free}} GB od {{total}} GB",
     disk: "Disk: prosto {{free}} GB",
     service: "Storitve v ozadju: {{manager}}",
-    serviceNone:
-      "Ni upravitelja storitev v ozadju; Novogent deluje le, dokler je odprt v terminalu",
+    serviceNone: "Ni upravitelja storitev v ozadju; Helpovi deluje le, dokler je odprt v terminalu",
     linger:
-      "Storitve računa {{user}} se ob odjavi ustavijo. Da bo Novogent deloval naprej, enkrat zaženite: sudo loginctl enable-linger {{user}}",
+      "Storitve računa {{user}} se ob odjavi ustavijo. Da bo Helpovi deloval naprej, enkrat zaženite: sudo loginctl enable-linger {{user}}",
     container: "Deluje v vsebniku",
     root: "Deluje kot root. Za Bote je varnejši navaden uporabniški račun.",
     tools: "Najdeno: {{tools}}",
     hermesNone: "Na tem računalniku ni Hermesa",
     hermesWsl:
-      "Na tem računalniku je Hermes nameščen znotraj Linuxa (WSL): {{path}}. Novogent ga potrebuje v samem sistemu Windows. Njegove agente prenesete tako, da v Linuxu zaženete hermes backup, in ko je Hermes nameščen v Windowsu, tam z ustvarjeno datoteko zaženete hermes import.",
+      "Na tem računalniku je Hermes nameščen znotraj Linuxa (WSL): {{path}}. Helpovi ga potrebuje v samem sistemu Windows. Njegove agente prenesete tako, da v Linuxu zaženete hermes backup, in ko je Hermes nameščen v Windowsu, tam z ustvarjeno datoteko zaženete hermes import.",
     hermesBroken: "ne deluje: {{error}}",
     hermesMethod: "način namestitve: {{method}}, mapa: {{dir}}",
-    hermesOld: "starejši od {{min}}, najstarejše različice Hermesa, s katero deluje Novogent",
+    hermesOld: "starejši od {{min}}, najstarejše različice Hermesa, s katero deluje Helpovi",
     hermesNoClient: "ta Hermes nima odjemalca prehoda za Node; posodobite ga",
     hermesDesktop: "Hermesova namizna aplikacija je nameščena: {{path}}",
     hermesContainer: "Deluje vsebnik s Hermesom: {{name}}",
@@ -143,9 +142,9 @@ export const installer: Translated = {
     homeNoModel: "Model še ni izbran",
     homeGatewayUp: "Prehod deluje (v{{version}})",
     homeGatewayDown: "Prehod ne deluje",
-    homePluginOn: "Novogentov vtičnik je vklopljen ({{target}})",
-    homePluginOff: "Novogentov vtičnik je povezan, a izklopljen ({{target}})",
-    homeBotMode: "V njej so že Novogentovi Boti",
+    homePluginOn: "Helpovijev vtičnik je vklopljen ({{target}})",
+    homePluginOff: "Helpovijev vtičnik je povezan, a izklopljen ({{target}})",
+    homeBotMode: "V njej so že Helpovijevi Boti",
   },
   hermes: {
     title: "Hermes",
@@ -164,34 +163,34 @@ export const installer: Translated = {
     folderQuestion: "V kateri mapi je vaš Hermes?",
     folderEmpty:
       "V tej mapi ni Hermesa. Izberite tisto, v kateri je Hermesova datoteka config.yaml.",
-    folderTaken: "Ta mapa pripada Novogentu, nameščenemu na tem računalniku. Izberite drugo mapo.",
+    folderTaken: "Ta mapa pripada Helpoviju, nameščenemu na tem računalniku. Izberite drugo mapo.",
     folderNoProgram:
       "V tej mapi so Hermesovi agenti, ni pa programa, ki jih poganja. Izberite drugo mapo. Če želite te agente obdržati, prekličite, začnite znova, namestite nov Hermes in ob vprašanju, kje živijo Boti, navedite to mapo.",
     stop: "Ustavi tukaj",
     stopHint: "Namestite Hermes sami in nato to zaženite znova",
     missingQuestion:
-      "Na tem računalniku ni Hermesa, ki bi ga Novogent lahko uporabljal. Ga želite namestiti zdaj?",
+      "Na tem računalniku ni Hermesa, ki bi ga Helpovi lahko uporabljal. Ga želite namestiti zdaj?",
     namedBroken:
-      "Hermes, izbran za Novogent, ne deluje ({{bin}}: {{problem}}). Nič ni spremenjeno. Popravite ga ali izberite drugega in nato to zaženite znova.",
+      "Hermes, izbran za Helpovi, ne deluje ({{bin}}: {{problem}}). Nič ni spremenjeno. Popravite ga ali izberite drugega in nato to zaženite znova.",
     namedNoClient:
-      "Hermes, izbran za Novogent ({{bin}}), nima odjemalca prehoda za Novogent. Nič ni spremenjeno. Posodobite ga ali izberite drugega in nato to zaženite znova.",
-    stopped: "Ustavljeno. Namestite Hermes ({{url}}) in nato znova zaženite novogent onboard.",
+      "Hermes, izbran za Helpovi ({{bin}}), nima odjemalca prehoda za Helpovi. Nič ni spremenjeno. Posodobite ga ali izberite drugega in nato to zaženite znova.",
+    stopped: "Ustavljeno. Namestite Hermes ({{url}}) in nato znova zaženite helpovi onboard.",
     stopped_app:
-      "Ustavljeno. Namestite Hermes ({{url}}) in nato znova namestite Novogent na ta računalnik.",
+      "Ustavljeno. Namestite Hermes ({{url}}) in nato znova namestite Helpovi na ta računalnik.",
     updating: "Posodabljanje Hermesa z njegovim programom za posodobitve",
     updateFailed: "Posodobitev Hermesa se je končala s kodo {{code}}.",
     installing: "Izvajanje Hermesovega namestitvenega programa ({{url}})",
     installFailed: "Hermesov namestitveni program se je končal s kodo {{code}}.",
     installerChanged:
-      "Preneseni namestitveni program za Hermes ni tak, kot ga Novogent pričakuje ({{url}}). Nič se ni zagnalo.",
+      "Preneseni namestitveni program za Hermes ni tak, kot ga Helpovi pričakuje ({{url}}). Nič se ni zagnalo.",
     installerUnreachable:
       "Namestitvenega programa za Hermes ni bilo mogoče prenesti ({{url}}). Nič se ni zagnalo. Preverite internetno povezavo tega računalnika.",
     retry: "Poskusi znova",
     installed: "Hermes je nameščen",
     notSettled:
-      "Tudi po namestitvi in posodobitvi ni Hermesa, ki bi ga Novogent lahko uporabljal. Zaženite novogent doctor.",
+      "Tudi po namestitvi in posodobitvi ni Hermesa, ki bi ga Helpovi lahko uporabljal. Zaženite helpovi doctor.",
     notSettled_app:
-      "Tudi po namestitvi in posodobitvi ni Hermesa, ki bi ga Novogent lahko uporabljal. V meniju izberite Novogent na tem računalniku > Preveri ta računalnik.",
+      "Tudi po namestitvi in posodobitvi ni Hermesa, ki bi ga Helpovi lahko uporabljal. V meniju izberite Helpovi na tem računalniku > Preveri ta računalnik.",
     preparing: "Priprava Hermesa za delovni prostor",
     prepared: "Hermes je pripravljen",
   },
@@ -207,7 +206,7 @@ export const installer: Translated = {
     existingHint_other: "{{path}}; iz {{count}} agentov v njej nastanejo Boti",
     existingNew: "{{path}}, ustvari se zdaj",
     folder: "V Hermesu v drugi mapi",
-    sharedGateway: "Prehod vašega Hermesa deluje; uporablja ga tudi Novogent.",
+    sharedGateway: "Prehod vašega Hermesa deluje; uporablja ga tudi Helpovi.",
   },
   workspace: {
     question: "Mapa za datoteke in projekte Botov",
@@ -217,18 +216,18 @@ export const installer: Translated = {
   },
   port: {
     invalid: "{{port}} ni številka vrat (od 1 do 65535).",
-    moved: "Vrata {{from}} so zasedena; Novogent uporablja vrata {{to}}.",
+    moved: "Vrata {{from}} so zasedena; Helpovi uporablja vrata {{to}}.",
     busy: "Vrata {{port}} uporablja drug program.",
   },
   access: {
-    question: "Kako bodo ljudje dostopali do Novogenta?",
+    question: "Kako bodo ljudje dostopali do Helpovija?",
     addressUsed: "Ta naslov uporablja drug delovni prostor. Izberite drugo ime gostitelja.",
-    invalidHostname: "Vnesite ime gostitelja, na primer novogent.example.com, brez https://.",
+    invalidHostname: "Vnesite ime gostitelja, na primer helpovi.example.com, brez https://.",
     local: {
       label: "Samo ta računalnik",
-      hint: "http://localhost; dostop od drugod lahko kadar koli dodate pod Nastavitve > Oddaljeni dostop ali z ukazom novogent connect",
+      hint: "http://localhost; dostop od drugod lahko kadar koli dodate pod Nastavitve > Oddaljeni dostop ali z ukazom helpovi connect",
       hint_app:
-        "http://localhost; dostop od drugod lahko kadar koli dodate v meniju Novogent na tem računalniku",
+        "http://localhost; dostop od drugod lahko kadar koli dodate v meniju Helpovi na tem računalniku",
     },
     lan: {
       label: "Lokalno omrežje",
@@ -244,7 +243,7 @@ export const installer: Translated = {
       downloading: "Prenašanje programa cloudflared",
       downloaded: "Program cloudflared je prenesen",
       needsLogin:
-        "Za prijavo v Cloudflare je potreben brskalnik. V terminalu zaženite novogent connect ali izberite način z žetonom (cloudflare-token).",
+        "Za prijavo v Cloudflare je potreben brskalnik. V terminalu zaženite helpovi connect ali izberite način z žetonom (cloudflare-token).",
       loginNote:
         "V brskalniku se odpre stran Cloudflare: prijavite se, izberite domeno in potrdite. Če se brskalnik ne odpre, odprite povezavo, ki jo izpiše cloudflared.",
       loginFailed: "Prijava v Cloudflare ni bila dokončana.",
@@ -274,27 +273,27 @@ export const installer: Translated = {
     },
     proxy: {
       address:
-        "Naslov IP računalnika s proxyjem (Novogent samo od njega sprejme podatek, kdo je obiskovalec)",
+        "Naslov IP računalnika s proxyjem (Helpovi samo od njega sprejme podatek, kdo je obiskovalec)",
       invalidAddress: "Vnesite naslov IP, na primer 192.168.1.10.",
       label: "Lastna domena in reverse proxy",
       hint: "Caddy, nginx, Traefik ali drug proxy pred tem računalnikom",
       url: "Naslov, ki ga odprejo ljudje",
-      invalid: "Vnesite celoten naslov, na primer https://novogent.example.com.",
+      invalid: "Vnesite celoten naslov, na primer https://helpovi.example.com.",
       remote:
-        "Ali proxy deluje na drugem računalniku? Potem je Novogent dosegljiv iz omrežja, ne samo s tega računalnika.",
+        "Ali proxy deluje na drugem računalniku? Potem je Helpovi dosegljiv iz omrežja, ne samo s tega računalnika.",
       snippet: "Nastavitve proxyja (shranjene tudi v mapi {{folder}})",
     },
   },
   app: {
-    installing: "Nameščanje Novogenta",
-    installed: "Novogent {{folder}} je nameščen",
+    installing: "Nameščanje Helpovija",
+    installed: "Helpovi {{folder}} je nameščen",
   },
   plugin: {
-    enabling: "Vklapljanje Novogentovega vtičnika za Hermes",
+    enabling: "Vklapljanje Helpovijevega vtičnika za Hermes",
     enabled: "Vtičnik je vklopljen",
     keptFolder: "Mapa vtičnika ostane, kot je",
     keptFolderNote:
-      "Hermes že ima svojo mapo plugins/novogent, zato je ostala, kot je. Če želite uporabljati vtičnik te različice, jo odstranite in to zaženite znova.",
+      "Hermes že ima svojo mapo plugins/helpovi, zato je ostala, kot je. Če želite uporabljati vtičnik te različice, jo odstranite in to zaženite znova.",
     reloading: "Nalaganje novega vtičnika v Hermes",
     reloaded_one: "Hermes uporablja novi vtičnik za {{count}} Bota",
     reloaded_two: "Hermes uporablja novi vtičnik za {{count}} Bota",
@@ -311,39 +310,39 @@ export const installer: Translated = {
     installing: "Nastavljanje Hermesovega prehoda kot storitve",
     installed: "Storitev Hermesovega prehoda je pripravljena",
     failed:
-      "Storitve Hermesovega prehoda ni bilo mogoče nastaviti; strežnik Novogenta prehod zažene, ko ga potrebuje",
-    stopping: "Ustavljanje Hermesovega prehoda za Novogentove Bote",
+      "Storitve Hermesovega prehoda ni bilo mogoče nastaviti; strežnik Helpovija prehod zažene, ko ga potrebuje",
+    stopping: "Ustavljanje Hermesovega prehoda za Helpovijeve Bote",
     stopped: "Hermesov prehod je ustavljen",
     notStopped: "Hermesov prehod se ni ustavil; njegovi Boti delajo, dokler se ne konča",
-    checking: "Preverjanje povezave Novogenta s Hermesom",
-    reachable: "Novogent je povezan s Hermesom",
-    unreachable: "Novogent se ne more povezati s Hermesom",
+    checking: "Preverjanje povezave Helpovija s Hermesom",
+    reachable: "Helpovi je povezan s Hermesom",
+    unreachable: "Helpovi se ne more povezati s Hermesom",
     reasonTitle: "Hermes sporoča",
     repairLater:
-      "Boti ne morejo odgovarjati, dokler Novogent nima povezave s Hermesom. Ko odpravite zgornji vzrok, novogent repair preveri in popravi povezavo.",
+      "Boti ne morejo odgovarjati, dokler Helpovi nima povezave s Hermesom. Ko odpravite zgornji vzrok, helpovi repair preveri in popravi povezavo.",
     repairLater_app:
-      "Boti ne morejo odgovarjati, dokler Novogent nima povezave s Hermesom. Ko odpravite zgornji vzrok, v meniju izberite Novogent na tem računalniku > Popravi povezavo s Hermesom.",
+      "Boti ne morejo odgovarjati, dokler Helpovi nima povezave s Hermesom. Ko odpravite zgornji vzrok, v meniju izberite Helpovi na tem računalniku > Popravi povezavo s Hermesom.",
   },
   service: {
     installing: "Nastavljanje storitve v ozadju",
     installed: "Storitev je pripravljena ({{manager}})",
-    starting: "Zaganjanje Novogenta",
-    started: "Novogent je zagnan",
-    unavailable: "Ta računalnik nima upravitelja storitev v ozadju; Novogent zaženite sami.",
+    starting: "Zaganjanje Helpovija",
+    started: "Helpovi je zagnan",
+    unavailable: "Ta računalnik nima upravitelja storitev v ozadju; Helpovi zaženite sami.",
     linger:
-      "Storitve računa {{user}} se ob odjavi ustavijo. Da bo Novogent deloval naprej, enkrat zaženite: sudo loginctl enable-linger {{user}}",
-    lingerOn: "Novogent deluje tudi po odjavi",
-    runYourself: "Novogent zaženete z ukazom",
+      "Storitve računa {{user}} se ob odjavi ustavijo. Da bo Helpovi deloval naprej, enkrat zaženite: sudo loginctl enable-linger {{user}}",
+    lingerOn: "Helpovi deluje tudi po odjavi",
+    runYourself: "Helpovi zaženete z ukazom",
   },
   health: {
     waiting: "Čakanje na odziv strežnika",
     up: "Strežnik se odziva (v{{version}})",
     timeout: "Strežnik se ni odzval v 90 sekundah",
-    failed: "Novogent se ni zagnal.",
+    failed: "Helpovi se ni zagnal.",
     logsTitle: "Vzrok pokaže ukaz",
   },
   done: {
-    title: "Novogent je pripravljen",
+    title: "Helpovi je pripravljen",
     open: "Odprite {{url}}",
     addresses: "Dosegljiv je tudi na naslovih:",
     ownerLink:
@@ -351,20 +350,20 @@ export const installer: Translated = {
     ownerCode: "Koda za nastavitev, če naslov vtipkate sami: {{code}}",
     model:
       "Aplikacija nato zahteva račun pri storitvi z modeli, prvi Bot pa vas že čaka v klepetu.",
-    connectLater: "Za dostop s telefona ali od drugod: novogent connect",
+    connectLater: "Za dostop s telefona ali od drugod: helpovi connect",
     outro: "Končano.",
   },
   onboard: {
-    title: "Novogent {{version}}",
+    title: "Helpovi {{version}}",
     again:
-      "Novogent {{version}} je že nameščen v mapi {{home}}. Ta zagon ohrani podatke delovnega prostora in spremeni samo to, kar izberete.",
+      "Helpovi {{version}} je že nameščen v mapi {{home}}. Ta zagon ohrani podatke delovnega prostora in spremeni samo to, kar izberete.",
     applying: "Nameščanje",
     stopped: "Namestitev je ustavljena.",
   },
   doctor: {
-    title: "Preverjanje Novogenta",
-    noInstall: "Novogent v mapi {{home}} še ni nameščen (novogent onboard).",
-    noInstall_app: "Novogent v mapi {{home}} še ni nameščen.",
+    title: "Preverjanje Helpovija",
+    noInstall: "Helpovi v mapi {{home}} še ni nameščen (helpovi onboard).",
+    noInstall_app: "Helpovi v mapi {{home}} še ni nameščen.",
     done: "Preverjanje je končano; nič ni spremenjeno.",
   },
   status: {
@@ -394,25 +393,25 @@ export const installer: Translated = {
     },
   },
   manage: {
-    notInstalled: "Novogent v mapi {{home}} ni nameščen (novogent onboard).",
-    notInstalled_app: "Novogent v mapi {{home}} ni nameščen.",
-    noService: "Ta namestitev nima storitve v ozadju; zaženite jo z novogent serve.",
+    notInstalled: "Helpovi v mapi {{home}} ni nameščen (helpovi onboard).",
+    notInstalled_app: "Helpovi v mapi {{home}} ni nameščen.",
+    noService: "Ta namestitev nima storitve v ozadju; zaženite jo z helpovi serve.",
     noService_app:
       "Ta namestitev deluje brez storitve v ozadju, zato je aplikacija ne more zagnati ali ustaviti.",
     started: "Zagnano",
     stopped: "Ustavljeno",
     restarted: "Znova zagnano",
-    restartYourself: "Za uporabo nove različice znova zaženite novogent serve.",
-    restartYourself_app: "Za uporabo nove različice znova zaženite Novogent tam, kjer deluje.",
+    restartYourself: "Za uporabo nove različice znova zaženite helpovi serve.",
+    restartYourself_app: "Za uporabo nove različice znova zaženite Helpovi tam, kjer deluje.",
   },
   memory: {
-    ask: "Želite nastaviti spomin na tem računalniku? Novogent zdaj v Docker prenese Honcho, storitev za spomin, in jo zažene, ko v aplikaciji izberete modele za spomin.",
+    ask: "Želite nastaviti spomin na tem računalniku? Helpovi zdaj v Docker prenese Honcho, storitev za spomin, in jo zažene, ko v aplikaciji izberete modele za spomin.",
     preparing: "Prenašanje Honcha za spomin (prvič traja nekaj minut)",
     prepared: "Honcho za spomin je prenesen",
     turnOn:
       "Za vklop spomina v aplikaciji odprite Nastavitve > Spomin, izberite modele in nato tapnite »Nastavi spomin«.",
     elsewhere:
-      "Spomin deluje s Honchem. V sistemih Linux in macOS ga Novogent nastavi sam; tukaj v aplikaciji pod Nastavitve > Spomin povežite Honcho, ki ga poganjate sami.",
+      "Spomin deluje s Honchem. V sistemih Linux in macOS ga Helpovi nastavi sam; tukaj v aplikaciji pod Nastavitve > Spomin povežite Honcho, ki ga poganjate sami.",
     docker: {
       missing:
         "Spomin deluje s Honchem v Dockerju, ki ga ta računalnik nima. Namestite Docker s Compose, nato spomin nastavite v aplikaciji pod Nastavitve > Spomin.",
@@ -422,7 +421,7 @@ export const installer: Translated = {
         "Spomin deluje s Honchem v Dockerju, ki temu uporabniškemu računu ne dovoli dostopa. Dodajte račun v skupino docker, nato spomin nastavite v aplikaciji pod Nastavitve > Spomin.",
     },
     problems: {
-      unsupported: "Novogent sam nastavi Honcho za spomin samo v sistemih Linux in macOS.",
+      unsupported: "Helpovi sam nastavi Honcho za spomin samo v sistemih Linux in macOS.",
       noDocker: "Docker s Compose ni nameščen.",
       dockerStopped: "Docker ne deluje.",
       dockerDenied: "Docker temu uporabniškemu računu ne dovoli dostopa.",
@@ -442,36 +441,36 @@ export const installer: Translated = {
       "Honcho za spomin še naprej deluje v prejšnji različici. Preverite, ali Docker deluje, in znova zaženite posodobitev.",
   },
   update: {
-    title: "Posodabljanje Novogenta",
+    title: "Posodabljanje Helpovija",
     done: "Posodobljeno.",
-    same: "Novogent {{version}} že uporablja to izdajo.",
+    same: "Helpovi {{version}} že uporablja to izdajo.",
     older:
-      "Ta paket vsebuje različico {{version}}, ki je starejša od nameščene {{installed}}. Na prejšnjo različico se vrnete z novogent rollback.",
+      "Ta paket vsebuje različico {{version}}, ki je starejša od nameščene {{installed}}. Na prejšnjo različico se vrnete z helpovi rollback.",
     older_app:
-      "Ta aplikacija vsebuje različico {{version}}, ki je starejša od nameščene {{installed}}. Za vrnitev na prejšnjo različico v meniju izberite Novogent na tem računalniku > Vrni prejšnjo različico.",
+      "Ta aplikacija vsebuje različico {{version}}, ki je starejša od nameščene {{installed}}. Za vrnitev na prejšnjo različico v meniju izberite Helpovi na tem računalniku > Vrni prejšnjo različico.",
     busy: "Varnostno kopiranje ali obnovitev še poteka. Posodobite, ko se konča.",
-    checkTitle: "Preizkušanje posodobitve na Novogent {{version}}",
+    checkTitle: "Preizkušanje posodobitve na Helpovi {{version}}",
     checkInstalled: "Paketi nove različice se namestijo brez napak",
     checkBefore: "Pred posodobitvijo",
     checkOneWay:
-      "Ta posodobitev da Botom nove identitete in po uspešnem koncu je novogent rollback ne more razveljaviti. Najprej naredite kopijo diska tega računalnika.",
+      "Ta posodobitev da Botom nove identitete in po uspešnem koncu je helpovi rollback ne more razveljaviti. Najprej naredite kopijo diska tega računalnika.",
     checkHermes:
       "S to posodobitvijo dobi najnovejšo različico tudi Hermes, tega pa ni mogoče razveljaviti.",
     checkUntried:
       "Preizkus ne more preveriti zagona nove različice. Če se ne zažene, posodobitev vrne sedanjo.",
     checkDone:
-      "Posodobitev na kopiji vaših podatkov uspe. Nič ni spremenjeno: Novogent {{version}} je ves čas deloval. Za namestitev zaženite novogent update.",
+      "Posodobitev na kopiji vaših podatkov uspe. Nič ni spremenjeno: Helpovi {{version}} je ves čas deloval. Za namestitev zaženite helpovi update.",
     checkFailed:
-      "Posodobitev bi se tukaj ustavila. Nič ni spremenjeno: Novogent {{version}} je ves čas deloval.",
+      "Posodobitev bi se tukaj ustavila. Nič ni spremenjeno: Helpovi {{version}} je ves čas deloval.",
     diskFilled:
       "Med shranjevanjem podatkovne zbirke spomina je zmanjkalo prostora na disku. Sprostite nekaj prostora in znova zaženite posodobitev.",
     noRoom: "Posodobitev na tem disku potrebuje {{needed}} prostora, na voljo pa je {{free}}.",
     hermesNeeded:
       "Ta različica potrebuje Hermes {{min}} ali novejši, nameščen pa je {{version}}. Hermes se posodobi, ko je nova različica preizkušena na kopiji vaših podatkov.",
     hermesOld:
-      "Hermes je še vedno v različici {{version}}, ta različica Novogenta pa potrebuje {{min}} ali novejšo. Novogent ni spremenjen. Posodobite Hermes in nato znova Novogent.",
+      "Hermes je še vedno v različici {{version}}, ta različica Helpovija pa potrebuje {{min}} ali novejšo. Helpovi ni spremenjen. Posodobite Hermes in nato znova Helpovi.",
     hermesUntested:
-      "Ta različica Novogenta še ni preizkušena s Hermesom {{version}}; najnovejša preizkušena je {{tested}}. Ali to vpliva na kateri del Novogenta, piše pod Nastavitve > Strežnik.",
+      "Ta različica Helpovija še ni preizkušena s Hermesom {{version}}; najnovejša preizkušena je {{tested}}. Ali to vpliva na kateri del Helpovija, piše pod Nastavitve > Strežnik.",
     stopping: "Ustavljanje strežnika",
     stopped: "Strežnik je ustavljen",
     saving: "Shranjevanje podatkovne zbirke, kakršna je",
@@ -526,45 +525,44 @@ export const installer: Translated = {
       "Ni znano, kdo je nastavil {{count}} rutin in kartic, zato za zdaj samo berejo. Odprite vsako in jo shranite, da bodo delale v vašem imenu.",
     trialFailed: "Spremembe podatkovne zbirke na kopiji niso uspele",
     stoppedBy: "Kaj je ustavilo posodobitev",
-    unchanged: "Nič ni spremenjeno: Novogent {{version}} znova deluje s podatki, kakršni so bili.",
+    unchanged: "Nič ni spremenjeno: Helpovi {{version}} znova deluje s podatki, kakršni so bili.",
     stillDown:
-      "Nič ni spremenjeno, vendar se Novogent {{version}} po vnovičnem zagonu ni odzval. Vzrok pokaže novogent logs.",
+      "Nič ni spremenjeno, vendar se Helpovi {{version}} po vnovičnem zagonu ni odzval. Vzrok pokaže helpovi logs.",
     stillDown_app:
-      "Nič ni spremenjeno, vendar se Novogent {{version}} po vnovičnem zagonu ni odzval. Za vzrok v meniju izberite Novogent na tem računalniku > Izpis strežnika.",
-    waiting: "Čakanje na odziv: Novogent {{version}}",
-    noAnswer: "Novogent {{version}} se ni odzval",
-    didNotStart: "Novogent {{version}} se ni zagnal.",
+      "Nič ni spremenjeno, vendar se Helpovi {{version}} po vnovičnem zagonu ni odzval. Za vzrok v meniju izberite Helpovi na tem računalniku > Izpis strežnika.",
+    waiting: "Čakanje na odziv: Helpovi {{version}}",
+    noAnswer: "Helpovi {{version}} se ni odzval",
+    didNotStart: "Helpovi {{version}} se ni zagnal.",
     serverOutput: "Zadnji izpis strežnika:",
     reverting: "Vračanje na {{version}} s podatkovno zbirko, kakršna je bila pred posodobitvijo",
     reverted:
-      "Novogent {{version}} znova deluje s podatki, kakršni so bili pred posodobitvijo. Posodobitev ni bila izvedena.",
+      "Helpovi {{version}} znova deluje s podatki, kakršni so bili pred posodobitvijo. Posodobitev ni bila izvedena.",
     revertFailed:
-      "Tudi Novogent {{version}} se ni zagnal. Podatkovna zbirka, kakršna je bila pred posodobitvijo, je v {{file}}. Vzrok pokaže novogent logs.",
+      "Tudi Helpovi {{version}} se ni zagnal. Podatkovna zbirka, kakršna je bila pred posodobitvijo, je v {{file}}. Vzrok pokaže helpovi logs.",
     revertFailed_app:
-      "Tudi Novogent {{version}} se ni zagnal. Podatkovna zbirka, kakršna je bila pred posodobitvijo, je v {{file}}. Za vzrok v meniju izberite Novogent na tem računalniku > Izpis strežnika.",
-    cannotRevert:
-      "Ni prejšnje različice, na katero bi se lahko vrnili. Vzrok pokaže novogent logs.",
+      "Tudi Helpovi {{version}} se ni zagnal. Podatkovna zbirka, kakršna je bila pred posodobitvijo, je v {{file}}. Za vzrok v meniju izberite Helpovi na tem računalniku > Izpis strežnika.",
+    cannotRevert: "Ni prejšnje različice, na katero bi se lahko vrnili. Vzrok pokaže helpovi logs.",
     cannotRevert_app:
-      "Ni prejšnje različice, na katero bi se lahko vrnili. Za vzrok v meniju izberite Novogent na tem računalniku > Izpis strežnika.",
+      "Ni prejšnje različice, na katero bi se lahko vrnili. Za vzrok v meniju izberite Helpovi na tem računalniku > Izpis strežnika.",
   },
   connect: {
-    title: "Kako ljudje dostopajo do Novogenta",
+    title: "Kako ljudje dostopajo do Helpovija",
     address: "Nov naslov",
-    done: "Novogent je dosegljiv na naslovu {{url}}.",
+    done: "Helpovi je dosegljiv na naslovu {{url}}.",
   },
   quick: {
     starting: "Odpiranje začasnega naslova",
     ready: "Začasni naslov (do Ctrl+C)",
     temporary:
-      "Kdor ima ta naslov, lahko odpre stran za prijavo. Ob vsakem zagonu je drugačen; za stalnega uporabite novogent connect.",
+      "Kdor ima ta naslov, lahko odpre stran za prijavo. Ob vsakem zagonu je drugačen; za stalnega uporabite helpovi connect.",
     closed: "Začasni naslov je zaprt.",
   },
   backup: {
-    title: "Ustvarjanje varnostne kopije Novogenta",
+    title: "Ustvarjanje varnostne kopije Helpovija",
     off: "Varnostne kopije še nimajo obnovitvenega ključa. Vklopite jih v aplikaciji pod Nastavitve > Varnostne kopije; ključ se pokaže samo enkrat.",
     steps: {
       hermes: "Kopiranje Hermesa: vsi Boti, njihovi pogovori, spomin, veščine, rutine in prijave",
-      database: "Kopiranje Novogentove podatkovne zbirke in skrivnih ključev",
+      database: "Kopiranje Helpovijeve podatkovne zbirke in skrivnih ključev",
       memory: "Kopiranje podatkovne zbirke spomina",
       archive: "Šifriranje kopije z obnovitvenim ključem, skupaj z delovno mapo",
       folder: "Kopiranje v mapo za varnostne kopije",
@@ -572,11 +570,11 @@ export const installer: Translated = {
     },
     problems: {
       off: "Varnostne kopije še nimajo obnovitvenega ključa.",
-      notInstalled: "Novogent tukaj ni nameščen.",
+      notInstalled: "Helpovi tukaj ni nameščen.",
       busy: "Že poteka drugo varnostno kopiranje ali obnovitev.",
       changed: "Med ustvarjanjem varnostne kopije so Boti delali. Poskusite znova, ko končajo.",
       hermes: "Hermes ni mogel ustvariti svoje varnostne kopije.",
-      database: "Novogentove podatkovne zbirke ni bilo mogoče prebrati.",
+      database: "Helpovijeve podatkovne zbirke ni bilo mogoče prebrati.",
       archive: "Datoteke z varnostno kopijo ni bilo mogoče zapisati. Preverite prostor na disku.",
     },
     done: "Varnostna kopija je ustvarjena: {{file}} ({{size}})",
@@ -586,9 +584,9 @@ export const installer: Translated = {
     missingHermesFiles:
       "Hermes je v svojem delu izpustil nekaj datotek; vse drugo je v varnostni kopiji.",
     missingMemoryElsewhere:
-      "Zbirke spomina ni v tej varnostni kopiji: njena storitev teče ločeno od Novogenta. Varnostno kopijo zanjo ustvarite tam, kjer teče.",
+      "Zbirke spomina ni v tej varnostni kopiji: njena storitev teče ločeno od Helpovija. Varnostno kopijo zanjo ustvarite tam, kjer teče.",
     otherUser:
-      "Ta ukaz mora zagnati uporabniški račun, pod katerim teče Novogent, sicer pusti datoteke, ki jih Novogent ne more prebrati. V vsebniku takoj za docker exec ali docker compose exec dodajte --user hermes.",
+      "Ta ukaz mora zagnati uporabniški račun, pod katerim teče Helpovi, sicer pusti datoteke, ki jih Helpovi ne more prebrati. V vsebniku takoj za docker exec ali docker compose exec dodajte --user hermes.",
     folderFailed: "Kopiranje v mapo za varnostne kopije ni uspelo.",
     s3Failed: "Nalaganje v shrambo ni uspelo.",
   },
@@ -601,33 +599,33 @@ export const installer: Translated = {
     opening: "Odpiranje varnostne kopije",
     opened: "Varnostna kopija je odprta, ustvarjena: {{date}}",
     wrongKey: "Ta obnovitveni ključ ne odpre varnostne kopije.",
-    notABackup: "Ta datoteka ni varnostna kopija Novogenta ali pa je poškodovana.",
+    notABackup: "Ta datoteka ni varnostna kopija Helpovija ali pa je poškodovana.",
     otherVersion:
-      "To varnostno kopijo je ustvarila druga različica Novogenta ali Hermesa, zato ni bilo nič spremenjeno. Obnovite jo z različico, ki jo je ustvarila, in posodobite pozneje.",
+      "To varnostno kopijo je ustvarila druga različica Helpovija ali Hermesa, zato ni bilo nič spremenjeno. Obnovite jo z različico, ki jo je ustvarila, in posodobite pozneje.",
     otherAccess:
-      "Ta Novogent že ima račune, ki se razlikujejo od tistih v varnostni kopiji, zato ni bilo nič spremenjeno. Kopijo obnovite v nov, prazen Novogent, preden tam kdo ustvari račun.",
+      "Ta Helpovi že ima račune, ki se razlikujejo od tistih v varnostni kopiji, zato ni bilo nič spremenjeno. Kopijo obnovite v nov, prazen Helpovi, preden tam kdo ustvari račun.",
     nextStart:
-      "Varnostna kopija je preverjena in pripravljena. Novogent se zdaj ustavi in jo postavi na mesto, ko se njegov vsebnik znova zažene. Če se vsebnik v eni minuti ne zažene sam, ga zaženite. Njegov dnevnik pove, kdaj je obnovitev končana.",
+      "Varnostna kopija je preverjena in pripravljena. Helpovi se zdaj ustavi in jo postavi na mesto, ko se njegov vsebnik znova zažene. Če se vsebnik v eni minuti ne zažene sam, ga zaženite. Njegov dnevnik pove, kdaj je obnovitev končana.",
     nextStartUndo:
       "Če to pozneje želite razveljaviti, obnovite {{file}} z istim obnovitvenim ključem.",
     summaryTitle: "V varnostni kopiji",
-    summary: "Ustvarjena: {{date}}. Novogent {{novogent}}, Hermes {{hermes}}.",
+    summary: "Ustvarjena: {{date}}. Helpovi {{helpovi}}, Hermes {{hermes}}.",
     summaryMemory: "Vsebuje podatkovno zbirko spomina.",
     summaryNoMemory: "Ne vsebuje podatkovne zbirke spomina.",
     undoPoint: "Ustvarjanje varnostne kopije te namestitve, da bo obnovitev mogoče razveljaviti",
     undoPointMade: "Varnostna kopija te namestitve: {{file}}",
-    stopping: "Ustavljanje Novogenta in njegovih Botov",
+    stopping: "Ustavljanje Helpovija in njegovih Botov",
     steps: {
       hermes: "Obnavljanje Hermesa: vsi Boti, njihovi pogovori, spomin in prijave",
-      database: "Obnavljanje Novogentove podatkovne zbirke in skrivnega ključa",
+      database: "Obnavljanje Helpovijeve podatkovne zbirke in skrivnega ključa",
       workspace: "Obnavljanje delovne mape",
       memory: "Obnavljanje podatkovne zbirke spomina in zagon Honcha",
     },
     hermesNote: "Hermes je izpustil nekaj datotek:",
     hermesRefused:
       "Hermes je varnostno kopijo zavrnil in ni obnovil ničesar. Ta namestitev je nespremenjena.",
-    unchanged: "Novogent znova deluje, kot je prej.",
-    startYourself: "Znova zaženite Novogent: ta namestitev nima storitve, ki bi ga zagnala.",
+    unchanged: "Helpovi znova deluje, kot je prej.",
+    startYourself: "Znova zaženite Helpovi: ta namestitev nima storitve, ki bi ga zagnala.",
     workspaceAside: "Prejšnja delovna mapa je zdaj {{folder}}.",
     memoryFailed:
       "Honcha za spomin ni bilo mogoče obnoviti: {{problem}} Dokler znova ne deluje, Boti nimajo dostopa do spomina.",
@@ -641,33 +639,33 @@ export const installer: Translated = {
     newerData:
       "Nič ni bilo spremenjeno. Različica, ki zdaj teče, je spremenila podatkovno zbirko, zato je prejšnja različica ne more odpreti.",
     savedData:
-      "Podatkovna zbirka, kakršna je bila pred to posodobitvijo, je na {{saved}}. Če se želite vrniti nanjo, zaženite novogent stop, datoteko {{file}} in datoteke ob njej, ki se končajo na -wal, -shm in -journal, premaknite v drugo mapo, shranjeno zbirko kopirajte v {{file}} in znova zaženite novogent rollback. Kar je bilo v Novogentu zabeleženo po posodobitvi, potem manjka.",
+      "Podatkovna zbirka, kakršna je bila pred to posodobitvijo, je na {{saved}}. Če se želite vrniti nanjo, zaženite helpovi stop, datoteko {{file}} in datoteke ob njej, ki se končajo na -wal, -shm in -journal, premaknite v drugo mapo, shranjeno zbirko kopirajte v {{file}} in znova zaženite helpovi rollback. Kar je bilo v Helpoviju zabeleženo po posodobitvi, potem manjka.",
     none: "Ni prejšnje različice, na katero bi se lahko vrnili.",
     done: "Znova v uporabi: {{folder}}.",
   },
   repair: {
-    title: "Popravljanje Novogentove povezave s Hermesom",
+    title: "Popravljanje Helpovijeve povezave s Hermesom",
     noVersion:
-      "V tej namestitvi ni različice, ki bi jo bilo mogoče popraviti; znova jo namestite z novogent onboard.",
+      "V tej namestitvi ni različice, ki bi jo bilo mogoče popraviti; znova jo namestite z helpovi onboard.",
     noVersion_app:
-      "V tej namestitvi ni različice, ki bi jo bilo mogoče popraviti. V meniju izberite Novogent na tem računalniku > Znova zaženi namestitev.",
-    moved: "Novogent zdaj zaganja Hermes iz {{to}} (prej {{from}})",
+      "V tej namestitvi ni različice, ki bi jo bilo mogoče popraviti. V meniju izberite Helpovi na tem računalniku > Znova zaženi namestitev.",
+    moved: "Helpovi zdaj zaganja Hermes iz {{to}} (prej {{from}})",
     gateway: "Posodabljanje storitve Hermesovega prehoda",
     gatewayStarted: "Storitev Hermesovega prehoda je posodobljena in deluje",
     gatewayFailed: "Storitev Hermesovega prehoda se ni zagnala",
-    noGatewayService: "V tej mapi Hermesa ni storitve prehoda; prehod zažene strežnik Novogenta",
-    done: "Popravljeno: Novogent je povezan s Hermesom.",
+    noGatewayService: "V tej mapi Hermesa ni storitve prehoda; prehod zažene strežnik Helpovija",
+    done: "Popravljeno: Helpovi je povezan s Hermesom.",
     notDone:
-      "Novogent se še vedno ne more povezati s Hermesom; vzrok je v zgornjem sporočilu Hermesa.",
+      "Helpovi se še vedno ne more povezati s Hermesom; vzrok je v zgornjem sporočilu Hermesa.",
     stopped: "Popravilo je ustavljeno.",
   },
   uninstall: {
     purgeQuestion:
-      "Želite izbrisati mapo {{home}} s podatkovno zbirko delovnega prostora, njenim skrivnim ključem in Novogentovo mapo Hermesa? Tega ni mogoče razveljaviti.",
+      "Želite izbrisati mapo {{home}} s podatkovno zbirko delovnega prostora, njenim skrivnim ključem in Helpovijevo mapo Hermesa? Tega ni mogoče razveljaviti.",
     keptData:
-      "Odstranjeno. Podatki delovnega prostora ostanejo v mapi {{home}}; novogent onboard jih znova najde.",
+      "Odstranjeno. Podatki delovnega prostora ostanejo v mapi {{home}}; helpovi onboard jih znova najde.",
     keptData_app:
-      "Odstranjeno. Podatki delovnega prostora ostanejo v mapi {{home}}; ko Novogent znova namestite na ta računalnik, jih najde.",
+      "Odstranjeno. Podatki delovnega prostora ostanejo v mapi {{home}}; ko Helpovi znova namestite na ta računalnik, jih najde.",
     purged: "Odstranjeno, skupaj z vsemi podatki.",
   },
 };

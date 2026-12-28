@@ -50,16 +50,16 @@ test("the registered command validates the skill and emits blind evaluation inpu
   assert.equal(read(values), before);
 });
 
-test("refuses a second Novogent skill, and a vendor skill's broken link into this one", (t) => {
+test("refuses a second Helpovi skill, and a vendor skill's broken link into this one", (t) => {
   const { put, errors } = fixture(t);
   put(".agents/skills/ng-data/SKILL.md", "---\nname: ng-data\ndescription: x\n---\n# Data\n");
   put(
     ".agents/skills/vendor/SKILL.md",
-    "# Vendor\n\n[moved](../novogent/references/moved.md) and [its own](missing.md)\n",
+    "# Vendor\n\n[moved](../helpovi/references/moved.md) and [its own](missing.md)\n",
   );
   const found = errors();
-  assert.match(found, /skills\/ng-data: Novogent has one skill/);
-  assert.match(found, /skills\/vendor\/SKILL\.md: Invalid link \.\.\/novogent\/references\/moved/);
+  assert.match(found, /skills\/ng-data: Helpovi has one skill/);
+  assert.match(found, /skills\/vendor\/SKILL\.md: Invalid link \.\.\/helpovi\/references\/moved/);
   assert.doesNotMatch(found, /missing\.md/);
 });
 
@@ -113,11 +113,11 @@ test("rejects a broken local link instead of emitting evaluation inputs", (t) =>
 test("rejects duplicate YAML keys and aliases rather than selecting a convenient value", (t) => {
   const { change, errors } = fixture(t);
   const path = `${SKILL}/SKILL.md`;
-  change(path, (text) => text.replace("name: novogent", "name: novogent\nname: other"));
+  change(path, (text) => text.replace("name: helpovi", "name: helpovi\nname: other"));
   assert.match(errors(), /DUPLICATE_KEY/);
   change(path, (text) =>
     text
-      .replace("name: novogent\nname: other", "name: &name novogent")
+      .replace("name: helpovi\nname: other", "name: &name helpovi")
       .replace(/description: .*/, "description: *name"),
   );
   assert.match(errors(), /alias/i);
@@ -141,8 +141,8 @@ test("rejects a mislabelled decision, a wrong catalog area and an unknown refere
   );
   change(".agents/README.md", (text) =>
     text.replace(
-      "[values](skills/novogent/references/values.md)",
-      () => "[delivery](skills/novogent/references/delivery.md)",
+      "[values](skills/helpovi/references/values.md)",
+      () => "[delivery](skills/helpovi/references/delivery.md)",
     ),
   );
   change(`${SKILL}/evals/values.json`, (text) =>
@@ -166,7 +166,7 @@ test("rejects a superseded record, catalog drift and a record in another skill",
   const found = errors();
   assert.match(found, /status must be Proposed or Accepted, not Superseded/);
   assert.match(found, /Catalog row disagrees with record: ADR-001/);
-  assert.match(found, /Only the novogent skill holds decisions/);
+  assert.match(found, /Only the helpovi skill holds decisions/);
 });
 
 test("rejects a record missing from the catalog and a duplicate ID", (t) => {

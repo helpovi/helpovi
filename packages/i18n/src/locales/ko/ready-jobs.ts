@@ -13,7 +13,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Google 캘린더 필요",
     signInMail: "Gmail 계정 다시 로그인 필요",
     signInCalendar: "Google 캘린더 다시 로그인 필요",
-    askOwner: "이 Novogent의 소유자에게 연결을 요청하세요.",
+    askOwner: "이 Helpovi의 소유자에게 연결을 요청하세요.",
     unread: "계정을 확인하지 못했어요",
     done: "{{bots}} 설정 완료",
   },
@@ -88,7 +88,7 @@ export const readyJobs: Translated = {
     question: "이 봇이 연결한 계정을 가끔 살펴보고 확인할 일을 알려 줄까요?",
     does: "연결된 메일과 캘린더를 읽고 한 번에 최대 1개의 카드만 나에게 올려요.",
     never:
-      "살펴볼 때 Novogent는 그 밖의 모든 것을 거절해요. 아무것도 보내거나 바꾸지 않고 웹사이트도 열지 않아요. 메일함에 초안을 남길 수는 있어요.",
+      "살펴볼 때 Helpovi는 그 밖의 모든 것을 거절해요. 아무것도 보내거나 바꾸지 않고 웹사이트도 열지 않아요. 메일함에 초안을 남길 수는 있어요.",
     cost: "살펴볼 때마다 매일 AI 계정을 조금씩 사용해요.",
     often: "하루에 몇 번?",
     times_other: "{{count}}번",
@@ -130,9 +130,9 @@ export const readyJobs: Translated = {
     loadError: "지금은 이 페이지를 불러올 수 없어요. 다시 시도해 주세요.",
     learn: {
       title: "보낸 메일에서 배우기",
-      text: "Novogent가 내가 답한 대화 {{count}}개를 읽고 멈춘 뒤 배운 것을 보여 줘요. 각 항목을 남기거나 바꾸거나 삭제해요. 남기지 않은 것은 어떤 봇도 쓰지 않아요.",
+      text: "Helpovi가 내가 답한 대화 {{count}}개를 읽고 멈춘 뒤 배운 것을 보여 줘요. 각 항목을 남기거나 바꾸거나 삭제해요. 남기지 않은 것은 어떤 봇도 쓰지 않아요.",
       privacy:
-        "{{bot}}의 AI 서비스가 이 메일을 읽어요. Novogent가 먼저 주소, 긴 숫자, 알아보는 이름을 가리고 메일은 보관하지 않아요.",
+        "{{bot}}의 AI 서비스가 이 메일을 읽어요. Helpovi가 먼저 주소, 긴 숫자, 알아보는 이름을 가리고 메일은 보관하지 않아요.",
       mailbox: "메일함",
       by: "어떤 대화?",
       byLabel: "라벨",
@@ -153,7 +153,7 @@ export const readyJobs: Translated = {
       ask: "아직 메일함이 있는 봇이 없어요. 워크스페이스 소유자에게 연결을 요청하세요.",
       open: "연결 열기",
       notOwn:
-        "Novogent는 {{mailbox}} 메일함이 내 것인지 알 수 없어요. 메일함에 로그인한 본인만 읽게 할 수 있어요. 내 것이라면 연결에서 제거하고 직접 다시 로그인하세요.",
+        "Helpovi는 {{mailbox}} 메일함이 내 것인지 알 수 없어요. 메일함에 로그인한 본인만 읽게 할 수 있어요. 내 것이라면 연결에서 제거하고 직접 다시 로그인하세요.",
       notOwnAsk:
         "다른 사람이 봇이 쓰는 메일함에 로그인했고, 그 사람만 읽게 할 수 있어요. 메일함은 워크스페이스 소유자가 연결해요.",
       nameless:
@@ -191,15 +191,15 @@ export const readyJobs: Translated = {
     forgotten: "메일에서 배운 것을 모두 삭제했어요.",
     offer: {
       title: "내 답장 방식을 배울까요?",
-      text: "Novogent가 내가 답한 대화 30개를 읽고 초안이 나답게 들리도록 할 수 있어요. 어떤 대화인지 고르고 배운 것을 확인해요. 봇의 AI 서비스가 그 메일을 읽어요.",
+      text: "Helpovi가 내가 답한 대화 30개를 읽고 초안이 나답게 들리도록 할 수 있어요. 어떤 대화인지 고르고 배운 것을 확인해요. 봇의 AI 서비스가 그 메일을 읽어요.",
       open: "작동 방식 보기",
       notNow: "지금은 안 함",
     },
     trouble: {
       signIn: "이 메일함의 로그인이 끝났어요. 봇의 연결에서 다시 로그인하세요.",
-      unreadable: "메일 서비스가 Novogent가 읽을 수 있는 답을 주지 않았어요. 다시 시도해 주세요.",
+      unreadable: "메일 서비스가 Helpovi가 읽을 수 있는 답을 주지 않았어요. 다시 시도해 주세요.",
       account:
-        "고른 메일함이 아닌 다른 메일함이 응답해 Novogent가 멈추고 아무것도 보관하지 않았어요.",
+        "고른 메일함이 아닌 다른 메일함이 응답해 Helpovi가 멈추고 아무것도 보관하지 않았어요.",
       signedOut: "이 봇의 AI 계정이 로그인되어 있지 않아요. 설정 > 모델에서 다시 로그인하세요.",
       model: "봇의 AI 서비스가 쓸 수 있는 답을 주지 않았어요. 다시 시도해 주세요.",
       interrupted: "읽기가 중단됐어요. 다시 시도해 주세요.",

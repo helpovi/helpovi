@@ -1,7 +1,7 @@
-import { type OlderMessages, workingOn, siteOf, type TimelineEntry } from "@novogent/core";
-import { useComputerStatus } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { type OlderMessages, workingOn, siteOf, type TimelineEntry } from "@helpovi/core";
+import { useComputerStatus } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ExternalLink, FilePen, FileText, Monitor } from "lucide-react";
 import { lazy, Suspense, useMemo } from "react";

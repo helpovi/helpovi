@@ -1,23 +1,23 @@
 import { randomUUID } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { grantSoleOwner } from "@novogent/auth/bot-access";
-import { newBotId, unboundBot } from "@novogent/db/binding-schema";
+import type { Database } from "@helpovi/db";
+import { grantSoleOwner } from "@helpovi/auth/bot-access";
+import { newBotId, unboundBot } from "@helpovi/db/binding-schema";
 import {
   botBinding,
   hermesDirectory,
   hermesInstallation,
   hermesPeer,
-} from "@novogent/db/schema/installations";
-import { trash } from "@novogent/db/schema/trash";
-import type { DiscoveredHome, HermesHub, HermesProfile } from "@novogent/hermes";
+} from "@helpovi/db/schema/installations";
+import { trash } from "@helpovi/db/schema/trash";
+import type { DiscoveredHome, HermesHub, HermesProfile } from "@helpovi/hermes";
 import { and, eq, inArray, isNotNull, isNull, or } from "drizzle-orm";
 
 import { z } from "zod";
 
 import { publicProfile } from "./presentation";
 import { COMPANY_BOT_ID } from "../schemas/bot-id";
-import type { Tx } from "@novogent/db/audit";
+import type { Tx } from "@helpovi/db/audit";
 
 type Installation = typeof hermesInstallation.$inferSelect;
 type Discovery = Pick<HermesHub, "discover">;

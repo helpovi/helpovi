@@ -160,24 +160,24 @@ export const notifications: Translated = {
     title: "Obavještenja",
     toggle: "Obavještenja",
     about:
-      "Novogent vam javlja kad Bot završi, kad vas nešto čeka ili kad rutina donese novosti, i dok je zatvoren.",
+      "Helpovi vam javlja kad Bot završi, kad vas nešto čeka ili kad rutina donese novosti, i dok je zatvoren.",
     android:
       "Da stižu odmah, u postavkama Androida korištenje baterije za preglednik postavite na „Neograničeno”.",
     blocked:
-      "Obavještenja su blokirana za Novogent. Dozvolite ih u postavkama preglednika za ovu stranicu pa ih uključite ovdje.",
+      "Obavještenja su blokirana za Helpovi. Dozvolite ih u postavkama preglednika za ovu stranicu pa ih uključite ovdje.",
     insecure:
-      "Obavještenja traže sigurnu adresu. Otvorite Novogent na https adresi da ih uključite.",
+      "Obavještenja traže sigurnu adresu. Otvorite Helpovi na https adresi da ih uključite.",
     desktop:
       "Aplikacija za računar sama prikazuje obavještenja dok radi, prema onome što odaberete ovdje.",
-    unsupported: "Ovaj preglednik ne može primati obavještenja od Novogenta.",
-    homeScreenPhone: "Da ih primate na ovom iPhoneu, dodajte Novogent na početni ekran.",
-    homeScreenPad: "Da ih primate na ovom iPadu, dodajte Novogent na početni ekran.",
+    unsupported: "Ovaj preglednik ne može primati obavještenja od Helpovija.",
+    homeScreenPhone: "Da ih primate na ovom iPhoneu, dodajte Helpovi na početni ekran.",
+    homeScreenPad: "Da ih primate na ovom iPadu, dodajte Helpovi na početni ekran.",
     homeScreenSteps:
-      "Dodirnite dugme za dijeljenje pa opciju za dodavanje na početni ekran. Otvorite Novogent s početnog ekrana i ovdje uključite obavještenja.",
+      "Dodirnite dugme za dijeljenje pa opciju za dodavanje na početni ekran. Otvorite Helpovi s početnog ekrana i ovdje uključite obavještenja.",
     noPush:
       "Ovaj preglednik se nije uspio prijaviti za obavještenja. Ako ste u privatnom prozoru, pokušajte u običnom.",
     unreachable:
-      "Obavještenja nisu uključena jer Novogent nije dostupan. Provjerite vezu pa pokušajte ponovo.",
+      "Obavještenja nisu uključena jer Helpovi nije dostupan. Provjerite vezu pa pokušajte ponovo.",
     loadError: "Postavke obavještenja nisu učitane.",
     test: "Pošalji probno obavještenje",
     testNote: "Na ovaj uređaj, da vidite stižu li.",
@@ -235,9 +235,9 @@ export const notifications: Translated = {
       title: "Pozivi",
       toggle: "Botovi me mogu zvati",
       off: "Nijedan Bot vas ovdje ne zove.",
-      on: "Poziv zvoni gdje god je Novogent otvoren, ali nikad tokom tihih sati.",
+      on: "Poziv zvoni gdje god je Helpovi otvoren, ali nikad tokom tihih sati.",
       onOwnQuiet:
-        "Poziv zvoni gdje god je Novogent otvoren. Tokom tihih sati zvoni samo zbog nečeg važnog.",
+        "Poziv zvoni gdje god je Helpovi otvoren. Tokom tihih sati zvoni samo zbog nečeg važnog.",
       asked: "Kad zatražim poziv",
       askedNote: "Npr. „pozovi me kad završiš”.",
       notAskedBots: "Botovi koji vas više ne zovu na vaš zahtjev",

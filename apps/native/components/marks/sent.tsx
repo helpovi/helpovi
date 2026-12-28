@@ -1,8 +1,8 @@
-import { type FileMark, type SentMark, sentMarkFile, type TimelineEntry } from "@novogent/core";
-import { useApi, usePlaceText } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
+import { type FileMark, type SentMark, sentMarkFile, type TimelineEntry } from "@helpovi/core";
+import { useApi, usePlaceText } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useCallback, useContext, useEffect, useRef } from "react";
 import { View } from "react-native";
 

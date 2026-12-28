@@ -1,6 +1,6 @@
 """What Bots here never do, whatever they read or decide: one action, or one recipient.
 
-The Novogent server writes the company's rules to `novogent/never.json` (`packages/api/src/company/
+The Helpovi server writes the company's rules to `helpovi/never.json` (`packages/api/src/company/
 never-rules.ts`), with the names Hermes gives each connection's tools. This `pre_tool_call` hook
 refuses the calls a rule names. Hermes's own `approvals.tools` only matches patterns, so it cannot say
 "nobody but these addresses". A rule adds no question, so a routine at night goes on without the call.
@@ -46,7 +46,7 @@ PHONE_ENDS = 9
 def rules_of(root: Path) -> list[dict] | None:
     """The company's rules; none for a Hermes without the file, None for a file nobody can read."""
     try:
-        stored = json.loads((root / "novogent" / RULES_FILE).read_text(encoding="utf-8"))
+        stored = json.loads((root / "helpovi" / RULES_FILE).read_text(encoding="utf-8"))
         rules = stored["rules"]
         return rules if all(isinstance(rule, dict) for rule in rules) else None
     except FileNotFoundError:
@@ -186,7 +186,7 @@ def stopped(tool_name: str, args) -> dict | None:
     from . import company
 
     root = company._root()
-    if not (root / "novogent" / RULES_FILE).exists():
+    if not (root / "helpovi" / RULES_FILE).exists():
         return None
     bot_id, _ = files.workspace_for(root, company._profile())
     return refusal(root, bot_id, tool_name, args if isinstance(args, dict) else {})

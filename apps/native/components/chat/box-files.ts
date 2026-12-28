@@ -1,4 +1,4 @@
-import type { StagedFile } from "@novogent/core";
+import type { StagedFile } from "@helpovi/core";
 import { File as StoredFile } from "expo-file-system";
 
 import { outgoingFile, removeTemporary } from "@/lib/temporary-files";

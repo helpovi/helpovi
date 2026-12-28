@@ -1,4 +1,4 @@
-import { appModel, HermesApiError, type HermesHub } from "@novogent/hermes";
+import { appModel, HermesApiError, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { APP_ASK_MAX, APP_TITLE_MAX, askSchemaSchema } from "../schemas/apps";

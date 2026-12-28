@@ -1,8 +1,8 @@
-import { dateFormat, dayKey } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Select } from "@novogent/ui/components/select";
-import { Switch } from "@novogent/ui/components/switch";
+import { dateFormat, dayKey } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Select } from "@helpovi/ui/components/select";
+import { Switch } from "@helpovi/ui/components/switch";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowDownToLine, Lock, Power, ScanEye } from "lucide-react";
 import { useState } from "react";
@@ -29,7 +29,7 @@ const LOCK_KEY = ["desktop", "lock"] as const;
 
 /**
  * Settings of this computer, which only the desktop app has: the app's version with its update,
- * whether Novogent opens when the person signs in to the computer, the keys that show the screen, and
+ * whether Helpovi opens when the person signs in to the computer, the keys that show the screen, and
  * when it locks, each where the app can do that. Nothing in a browser.
  */
 export function ComputerSettings() {

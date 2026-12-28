@@ -1,4 +1,4 @@
-import type { FileCategory } from "@novogent/api/schemas/file-kinds";
+import type { FileCategory } from "@helpovi/api/schemas/file-kinds";
 import {
   FILE_KINDS,
   FILE_SORTS,
@@ -6,11 +6,11 @@ import {
   type FileSort,
   type FileSpan,
   type FilesSearch,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { cn } from "@helpovi/ui/lib/utils";
 import {
   ArrowUpDown,
   ChevronDown,
@@ -32,7 +32,7 @@ import {
 } from "@/components/shell/menu";
 
 export type FilesView = "list" | "grid";
-const VIEW_KEY = "novogent.files.view";
+const VIEW_KEY = "helpovi.files.view";
 
 /** List or grid, kept on this device. */
 export function useFilesView(): [FilesView, (view: FilesView) => void] {

@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { SignInReturn } from "@novogent/api/schemas/connections";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { SignInReturn } from "@helpovi/api/schemas/connections";
 import { ORPCError } from "@orpc/client";
 
 /** What a service adds to the return address: its one-time answer to a connection's sign-in. */
@@ -29,7 +29,7 @@ export const signInAnswer = (search: Record<string, unknown>): SignInAnswer => (
 const handed = new Map<string, Promise<SignInOutcome>>();
 
 /**
- * Hands a service's answer to Novogent's server, which forwards it to Hermes only for a sign-in the
+ * Hands a service's answer to Helpovi's server, which forwards it to Hermes only for a sign-in the
  * signed-in caller started.
  */
 export function finishSignIn(
@@ -68,7 +68,7 @@ export const SIGN_IN_OUTCOME_KEYS = {
 } as const satisfies Record<SignInOutcome, string>;
 
 /** Where the phone app takes a sign-in back from the phone's browser, which has no sign-in of its own. */
-export const APP_RETURN = "novogent://connection-return/";
+export const APP_RETURN = "helpovi://connection-return/";
 
 /**
  * The link that takes a service's answer from the phone's browser to the app. Whoever else reads it

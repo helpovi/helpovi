@@ -1,5 +1,5 @@
 {
-  "name": "@novogent/core",
+  "name": "@helpovi/core",
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -23,11 +23,11 @@
     "test": "heavy-lock node --test \"src/**/*.test.ts\""
   },
   "dependencies": {
+    "@helpovi/api": "workspace:*",
+    "@helpovi/avatar": "workspace:*",
+    "@helpovi/i18n": "workspace:*",
+    "@helpovi/tokens": "workspace:*",
     "@noble/hashes": "catalog:",
-    "@novogent/api": "workspace:*",
-    "@novogent/avatar": "workspace:*",
-    "@novogent/i18n": "workspace:*",
-    "@novogent/tokens": "workspace:*",
     "@orpc/client": "catalog:",
     "@orpc/tanstack-query": "catalog:",
     "@tanstack/react-query": "catalog:",
@@ -37,7 +37,7 @@
     "toqr": "catalog:"
   },
   "devDependencies": {
-    "@novogent/config": "workspace:*",
+    "@helpovi/config": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "19.3.3",
     "react": "^19.3.1",

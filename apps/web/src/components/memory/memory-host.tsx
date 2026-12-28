@@ -1,8 +1,8 @@
-import { useMemoryHost, useMemoryHostSetup } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Spinner } from "@novogent/ui/components/spinner";
-import { cn } from "@novogent/ui/lib/utils";
+import { useMemoryHost, useMemoryHostSetup } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 import { toast } from "sonner";
 
@@ -13,7 +13,7 @@ import { useKeptNote } from "./turning-on";
 const DOCKER_INSTALL = "https://docs.docker.com/get-started/get-docker/";
 
 /**
- * Memory run by Novogent itself (ADR-026): one press sets Honcho up in Docker on the server's
+ * Memory run by Helpovi itself (ADR-026): one press sets Honcho up in Docker on the server's
  * machine and turns memory on with it, once memory's models are picked. A setup goes on when the
  * page closes, and the page follows it again when it opens.
  */

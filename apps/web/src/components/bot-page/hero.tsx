@@ -1,8 +1,8 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { prettyModel } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import type { BotFaceState } from "@novogent/tokens";
-import { Button } from "@novogent/ui/components/button";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { prettyModel } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import type { BotFaceState } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui/components/button";
 import { ChevronDown } from "lucide-react";
 import type { Ref } from "react";
 

@@ -16,7 +16,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { GATEWAY_CLIENT_PATH } from "@novogent/hermes/install";
+import { GATEWAY_CLIENT_PATH } from "@helpovi/hermes/install";
 
 import { companionLayout, markCompanionConnected, saveCompanion } from "./companion-config.ts";
 import { maintainCompanion } from "./companion-maintenance.ts";
@@ -58,7 +58,7 @@ async function recordingUi(front: "terminal" | "app") {
 }
 
 async function pairedMachine(t: TestContext) {
-  const home = realpathSync(mkdtempSync(join(tmpdir(), "novogent-maintain-")));
+  const home = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-maintain-")));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const { ui, said } = await recordingUi("terminal");
   const address = "studio";
@@ -90,7 +90,7 @@ echo "Install directory: ${home}"
     const root = installedRoot(layout, version);
     mkdirSync(join(root, "hermes-plugin"), { recursive: true });
     mkdirSync(join(root, "server"));
-    writeFileSync(join(root, "package.json"), JSON.stringify({ name: "novogent", version }));
+    writeFileSync(join(root, "package.json"), JSON.stringify({ name: "helpovi", version }));
     writeFileSync(
       join(root, "server", "companion.mjs"),
       `
@@ -171,7 +171,7 @@ test(
       await pairedMachine(t);
     assert.equal(await maintainCompanion(ui, { ...options, action: "repair" }, services), 0);
     assert.equal(
-      realpathSync(join(layout.hermesHome, "plugins", "novogent")),
+      realpathSync(join(layout.hermesHome, "plugins", "helpovi")),
       realpathSync(join(layout.current, "hermes-plugin")),
     );
     assert.equal(await maintainCompanion(ui, { ...options, action: "update" }, services), 0);
@@ -202,7 +202,7 @@ test(
       assert.ok(call.startsWith(prefix));
       assert.match(
         call.slice(prefix.length),
-        /^(--version|plugins enable novogent|gateway stop --yes)$/,
+        /^(--version|plugins enable helpovi|gateway stop --yes)$/,
       );
     }
   },
@@ -266,11 +266,11 @@ test(
   },
 );
 
-test("an uninstalled Novogent keeps its state for onboard but is no longer installed", async (t) => {
-  const home = mkdtempSync(join(tmpdir(), "novogent-installer-"));
+test("an uninstalled Helpovi keeps its state for onboard but is no longer installed", async (t) => {
+  const home = mkdtempSync(join(tmpdir(), "helpovi-installer-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const layout = layoutOf(home);
-  const version = join(layout.versions, "0.0.1", "node_modules", "novogent");
+  const version = join(layout.versions, "0.0.1", "node_modules", "helpovi");
   mkdirSync(version, { recursive: true });
   symlinkSync(version, layout.current);
   const now = new Date().toISOString();
@@ -309,32 +309,32 @@ test("an uninstalled Novogent keeps its state for onboard but is no longer insta
   assert.equal(readFileSync(join(peer, "draft"), "utf8"), "kept");
   assert.equal(readInstallation(layout), null);
   assert.equal(readState(layout)?.workspace, state.workspace);
-  assert.match(app.said.at(-1) ?? "", /installing Novogent on this computer again finds it/);
+  assert.match(app.said.at(-1) ?? "", /installing Helpovi on this computer again finds it/);
 
   const terminal = await recordingUi("terminal");
   assert.equal(await status(terminal.ui, home), 1);
-  assert.match(terminal.said.at(-1) ?? "", /is not installed in .* \(novogent onboard\)/);
+  assert.match(terminal.said.at(-1) ?? "", /is not installed in .* \(helpovi onboard\)/);
 });
 
 test("a rollback has the running gateway load the plugin again for the Bots that have it", async (t) => {
-  const home = mkdtempSync(join(tmpdir(), "novogent-installer-"));
-  const hermes = mkdtempSync(join(tmpdir(), "novogent-hermes-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-installer-"));
+  const hermes = mkdtempSync(join(tmpdir(), "helpovi-hermes-"));
   t.after(() => {
     rmSync(home, { recursive: true, force: true });
     rmSync(hermes, { recursive: true, force: true });
   });
   const layout = layoutOf(home);
   for (const version of ["0.0.1", "0.0.2"]) {
-    const root = join(layout.versions, version, "node_modules", "novogent");
+    const root = join(layout.versions, version, "node_modules", "helpovi");
     mkdirSync(join(root, "hermes-plugin"), { recursive: true });
-    writeFileSync(join(root, "package.json"), JSON.stringify({ name: "novogent", version }));
+    writeFileSync(join(root, "package.json"), JSON.stringify({ name: "helpovi", version }));
   }
   const older = new Date(Date.now() - 60_000);
   utimesSync(join(layout.versions, "0.0.1"), older, older);
-  symlinkSync(join(layout.versions, "0.0.2", "node_modules", "novogent"), layout.current);
+  symlinkSync(join(layout.versions, "0.0.2", "node_modules", "helpovi"), layout.current);
   writeFileSync(join(hermes, "config.yaml"), "");
   mkdirSync(join(hermes, "plugins"));
-  symlinkSync(join(layout.current, "hermes-plugin"), join(hermes, "plugins", "novogent"));
+  symlinkSync(join(layout.current, "hermes-plugin"), join(hermes, "plugins", "helpovi"));
   mkdirSync(join(hermes, "profiles", "bora"), { recursive: true });
 
   // The gateway's control socket as Hermes answers `reload-plugins`, one line each way.
@@ -383,8 +383,8 @@ test("a rollback has the running gateway load the plugin again for the Bots that
   ]);
 });
 
-test("removing Novogent stops the gateway of its own Hermes home, never a person's own", async (t) => {
-  const home = mkdtempSync(join(tmpdir(), "novogent-installer-"));
+test("removing Helpovi stops the gateway of its own Hermes home, never a person's own", async (t) => {
+  const home = mkdtempSync(join(tmpdir(), "helpovi-installer-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const layout = layoutOf(home);
   // Stands in for `hermes`: notes the home, the lock folder and the arguments of every run.
@@ -396,7 +396,7 @@ test("removing Novogent stops the gateway of its own Hermes home, never a person
   const locks = join(home, "hermes-locks");
   const now = new Date().toISOString();
   for (const mode of ["existing", "separate"] as const) {
-    const version = join(layout.versions, "0.0.1", "node_modules", "novogent");
+    const version = join(layout.versions, "0.0.1", "node_modules", "helpovi");
     mkdirSync(version, { recursive: true });
     symlinkSync(version, layout.current);
     writeState(layout, {

@@ -43,7 +43,7 @@ export const security: Translated = {
   authenticator: {
     title: "認証アプリ",
     footer:
-      "パスワードのあと、スマートフォンのアプリに表示されるコードをNovogentが求めます。パスキーならコードは不要です。",
+      "パスワードのあと、スマートフォンのアプリに表示されるコードをHelpoviが求めます。パスキーならコードは不要です。",
     on: "オン",
     off: "オフ",
     needsPassword: "先にパスワードを設定してください。パスキーならコードは不要です。",
@@ -62,11 +62,11 @@ export const security: Translated = {
     download: "ダウンロード",
     share: "保存または共有",
     saved: "保存しました",
-    fileName: "novogent-backup-codes",
-    appTitle: "アプリにNovogentを追加",
+    fileName: "helpovi-backup-codes",
+    appTitle: "アプリにHelpoviを追加",
     appBody: "認証アプリでこれをスキャンして、表示される6桁の数字を入力してください。",
     appHere:
-      "このスマートフォンの認証アプリにNovogentを追加して、表示される6桁の数字を入力してください。",
+      "このスマートフォンの認証アプリにHelpoviを追加して、表示される6桁の数字を入力してください。",
     openApp: "アプリで開く",
     noApp:
       "このスマートフォンにキーを受け取るアプリがありません。コピーして手動で追加してください。",
@@ -84,17 +84,17 @@ export const security: Translated = {
     scan: "このコードをスマートフォンでスキャンしてください。5分間、1回だけ使え、自分としてログインするため、ほかの人に見せないでください。",
     done: "スマートフォンがログインしました。",
     unreachable:
-      "このNovogentは本体のコンピューターでしか応答しないため、スマートフォンからはまだ接続できません。オーナーが「設定」の「リモートアクセス」で変更できます。",
+      "このHelpoviは本体のコンピューターでしか応答しないため、スマートフォンからはまだ接続できません。オーナーが「設定」の「リモートアクセス」で変更できます。",
     failed: "コードを作成できませんでした。接続を確認して、もう一度お試しください。",
   },
   devices: {
-    phoneApp: "Novogentスマートフォンアプリ",
+    phoneApp: "Helpoviスマートフォンアプリ",
     title: "デバイス",
     footer:
       "ログアウトすると、そのデバイスでのログインが終了します。あとでもう一度ログインできます。",
     thisDevice: "このデバイス",
     lastActive: "最終使用: {{time}}",
-    desktop: "Novogentデスクトップアプリ",
+    desktop: "Helpoviデスクトップアプリ",
     unknown: "不明なデバイス",
     signOut: "ログアウト",
     signOutOthers: "ほかのすべてのデバイスからログアウト",

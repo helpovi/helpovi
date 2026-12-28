@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Mexxi l-ispazju tax-xogħol",
-  intro: "Ħu s-settings u l-Bots f’Novogent ieħor, jew ġibhom hawn minn wieħed.",
+  intro: "Ħu s-settings u l-Bots f’Helpovi ieħor, jew ġibhom hawn minn wieħed.",
   settings: {
     title: "Settings tal-ispazju tax-xogħol",
     explain:
-      "Il-politika operattiva, l-għanijiet u l-proġetti, lil min jirrapporta kull Bot u x’jieħu ħsieb, u l-baġits, f’fajl wieħed. Meta timportah f’Novogent ieħor, jidħol bħala bidliet tas-sid, kull waħda fil-kronoloġija tal-bidliet u tista’ treġġagħha lura. In-nies, ir-rwoli u l-kronoloġija jibqgħu hawn.",
+      "Il-politika operattiva, l-għanijiet u l-proġetti, lil min jirrapporta kull Bot u x’jieħu ħsieb, u l-baġits, f’fajl wieħed. Meta timportah f’Helpovi ieħor, jidħol bħala bidliet tas-sid, kull waħda fil-kronoloġija tal-bidliet u tista’ treġġagħha lura. In-nies, ir-rwoli u l-kronoloġija jibqgħu hawn.",
     export: "Esporta s-settings",
     exporting: "Qed jesporta…",
     exportFailed: "Is-settings ma ġewx esportati. Erġa’ pprova.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Qed jimporta…",
     ownerOnly:
       "Is-settings u l-Bots joħroġhom minn dan l-ispazju tax-xogħol jew idaħħalhom biss wieħed mis-sidien.",
-    notSettings: "Dan mhux fajl tas-settings ta’ Novogent.",
+    notSettings: "Dan mhux fajl tas-settings ta’ Helpovi.",
     tooLong: "Il-politika operattiva f’dak il-fajl twila wisq għall-istruzzjonijiet tal-Bots.",
     unreachable:
       "Bħalissa l-Bots mhux qed jirrispondu, u għalhekk ma ġie importat xejn. Erġa’ pprova ftit ieħor.",

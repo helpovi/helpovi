@@ -9,7 +9,7 @@ export const board: Catalog["board"] = {
   dropHere: "Buraya bırak",
   cardMenu: "{{title}} için seçenekler",
   loadError: "Pano okunamadı.",
-  unreachable: "Pano şu an ulaşılamıyor. Novogent denemeyi sürdürüyor.",
+  unreachable: "Pano şu an ulaşılamıyor. Helpovi denemeyi sürdürüyor.",
   offline: "Bazı panolara ulaşılamıyor. Görev listesi eksik olabilir.",
   tasksUnavailable: "Görevlere ulaşılamıyor",
   unknownBot: "Bilinmeyen Bot",

@@ -1,10 +1,10 @@
-import type { VoiceChoice, VoiceOption } from "@novogent/api/schemas/voice";
-import { useVoiceChoices } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { Spinner } from "@novogent/ui/components/spinner";
-import { Switch } from "@novogent/ui/components/switch";
+import type { VoiceChoice, VoiceOption } from "@helpovi/api/schemas/voice";
+import { useVoiceChoices } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { Switch } from "@helpovi/ui/components/switch";
 import { Check, Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 

@@ -10,7 +10,7 @@ import type { NodeChoice } from "../state";
 import { Stop, type Ui } from "../ui";
 
 // The server runs on the Node Hermes's own package manager keeps (`hermes pm`), which Hermes pins,
-// checks and updates; Novogent never downloads a Node of its own (AGENTS.md "Hermes first, for
+// checks and updates; Helpovi never downloads a Node of its own (AGENTS.md "Hermes first, for
 // capabilities"). A Node already on the computer serves only where Hermes has none.
 
 const isWindows = process.platform === "win32";

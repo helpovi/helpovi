@@ -1,11 +1,11 @@
-import type { AllowedPerson } from "@novogent/api/schemas/messaging";
-import type { AccessRequestsState } from "@novogent/core";
-import { useAllowedPerson } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { AllowedPerson } from "@helpovi/api/schemas/messaging";
+import type { AccessRequestsState } from "@helpovi/core";
+import { useAllowedPerson } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { TriangleAlert } from "lucide-react-native";
 import { View } from "react-native";
 

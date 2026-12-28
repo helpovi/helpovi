@@ -1,4 +1,4 @@
-import type { AccessErrorCode } from "@novogent/api/schemas/access";
+import type { AccessErrorCode } from "@helpovi/api/schemas/access";
 
 /** Every code the sign-up rules refuse with; typed against the server's list so none is missed. */
 const ACCESS_KEYS = {

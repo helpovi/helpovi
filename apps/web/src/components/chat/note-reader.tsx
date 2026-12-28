@@ -1,8 +1,8 @@
-import { writtenOut } from "@novogent/api/schemas/written-out";
-import { readableName, splitSkillDocument } from "@novogent/core";
-import { useSkillPage } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { buttonVariants, iconButtonVariants } from "@novogent/ui/components/button";
+import { writtenOut } from "@helpovi/api/schemas/written-out";
+import { readableName, splitSkillDocument } from "@helpovi/core";
+import { useSkillPage } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants, iconButtonVariants } from "@helpovi/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
 import { useEffect, useRef } from "react";

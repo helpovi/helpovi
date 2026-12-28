@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { putOff } from "@novogent/db/schema/put-off";
+import type { Database } from "@helpovi/db";
+import { putOff } from "@helpovi/db/schema/put-off";
 import { and, eq, like, lt, not, or } from "drizzle-orm";
 
 import { PUT_OFF_MAX_MS, REMOVED_UNTIL, type PutOff } from "../schemas/put-off";

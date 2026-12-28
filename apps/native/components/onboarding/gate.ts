@@ -1,4 +1,4 @@
-import { welcomeFirst } from "@novogent/core/queries";
+import { welcomeFirst } from "@helpovi/core/queries";
 import { useQueryClient } from "@tanstack/react-query";
 import { useFocusEffect } from "expo-router";
 import { useCallback } from "react";

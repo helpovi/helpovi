@@ -153,7 +153,7 @@ export const memory: Translated = {
       undated: "{{who}}: an cire ranar ƙarshe",
       forgot: "{{who}}: an manta",
       undid: "{{who}}: an warware canji",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "An warware",
     },
   },
@@ -199,13 +199,13 @@ export const memory: Translated = {
     offSteps:
       "Don kunna ta, ku zaɓi models na ƙwaƙwalwa, sannan ku kafa ta a wannan kwamfutar, ko ku yi amfani da Honcho da kuka riga kuka kunna.",
     ownHoncho: "Yi amfani da Honcho da kuke da shi",
-    offNotAdmin: "Ƙwaƙwalwa na kashe. Wanda ya kafa Novogent zai iya kunna ta a nan.",
+    offNotAdmin: "Ƙwaƙwalwa na kashe. Wanda ya kafa Helpovi zai iya kunna ta a nan.",
     connect: "Kunna",
     address: "Adireshin Honcho",
     addressHint: "Inda Honcho ɗinku ke amsawa, kamar https://honcho.example.com.",
     companyWorkspace: "Wurin aikin Honcho na tarayya",
     companyWorkspaceHint:
-      "Wurin aikin Honcho da dukan kwamfutocin da ke haɗe da wannan server na Novogent ke amfani da shi tare.",
+      "Wurin aikin Honcho da dukan kwamfutocin da ke haɗe da wannan server na Helpovi ke amfani da shi tare.",
     companyKey: "Mabuɗin wurin aiki na tarayya",
     privateWorkspace: "Wurin aikin wannan kwamfutar",
     privateWorkspaceHint:
@@ -225,7 +225,7 @@ export const memory: Translated = {
       "Ba za a iya amfani da waɗannan wuraren aiki tare ba. Kowane ɓangaren ƙwaƙwalwa na buƙatar nasa wurin aiki.",
     notReachable: "Babu Honcho da ya amsa a wannan adireshin.",
     ownAddress:
-      "Wannan adireshin Novogent ne, wanda ake ba Honcho. Ku shigar da adireshin da Honcho kansa ke amsawa.",
+      "Wannan adireshin Helpovi ne, wanda ake ba Honcho. Ku shigar da adireshin da Honcho kansa ke amsawa.",
     failed: "An kasa kunna ƙwaƙwalwa. Ku sake gwadawa.",
     linked: {
       title: "Sauran kwamfutoci",
@@ -322,7 +322,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Ƙwaƙwalwa a wannan kwamfutar",
-    body: "Novogent na kafa Honcho a cikin Docker a kwamfutar da yake aiki a kanta, ya haɗa shi, sannan ya kunna ƙwaƙwalwa. Babu wani ɓangarensa da ake iya shiga daga waje.",
+    body: "Helpovi na kafa Honcho a cikin Docker a kwamfutar da yake aiki a kanta, ya haɗa shi, sannan ya kunna ƙwaƙwalwa. Babu wani ɓangarensa da ake iya shiga daga waje.",
     action: "Kafa ƙwaƙwalwa",
     again: "Sake gwadawa",
     needsModels: "Ku fara zaɓar model na tunani da model na bincike na ƙwaƙwalwa a sama.",
@@ -338,27 +338,27 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Wannan Novogent na aiki ba tare da foldar girkawa ba, don haka ba zai iya kafa Honcho da kansa ba. Ku yi amfani da Honcho naku a ƙasa.",
+        "Wannan Helpovi na aiki ba tare da foldar girkawa ba, don haka ba zai iya kafa Honcho da kansa ba. Ku yi amfani da Honcho naku a ƙasa.",
       unsupported:
-        "A Linux da macOS ne Novogent ke kafa Honcho da kansa. A wannan kwamfutar, ku yi amfani da Honcho naku a ƙasa.",
+        "A Linux da macOS ne Helpovi ke kafa Honcho da kansa. A wannan kwamfutar, ku yi amfani da Honcho naku a ƙasa.",
       noDocker:
         "Ƙwaƙwalwa na aiki a kan Honcho a cikin Docker, amma babu Docker tare da Compose a wannan kwamfutar. Ku sa babban Bot ɗinku ya kafa ƙwaƙwalwa, ko ku girka Docker da kanku, sannan ku sake dubawa.",
       dockerStopped: "An girka Docker amma ba ya aiki. Ku kunna shi, sannan ku sake dubawa.",
       dockerDenied:
-        "Docker ya hana mai amfanin da Novogent ke aiki da shi. Ku ƙara mai amfanin a rukunin docker, ku sake kunna Novogent, sannan ku sake dubawa.",
+        "Docker ya hana mai amfanin da Helpovi ke aiki da shi. Ku ƙara mai amfanin a rukunin docker, ku sake kunna Helpovi, sannan ku sake dubawa.",
     },
     problems: {
-      notInstalled: "Wannan Novogent na aiki ba tare da foldar girkawa ba.",
-      unsupported: "A Linux da macOS kaɗai ne Novogent ke kafa Honcho da kansa.",
+      notInstalled: "Wannan Helpovi na aiki ba tare da foldar girkawa ba.",
+      unsupported: "A Linux da macOS kaɗai ne Helpovi ke kafa Honcho da kansa.",
       noDocker: "Babu Docker tare da Compose a wannan kwamfutar.",
       dockerStopped: "Docker ba ya aiki. Ku kunna shi, ku sake gwadawa.",
-      dockerDenied: "Docker ya hana mai amfanin da Novogent ke aiki da shi.",
+      dockerDenied: "Docker ya hana mai amfanin da Helpovi ke aiki da shi.",
       memoryOn: "Ƙwaƙwalwa na kunne tuni.",
       noModels: "Ku fara zaɓar model na tunani da model na bincike na ƙwaƙwalwa.",
       portsBusy:
         "Wani shirin kwamfuta na amfani da ports ɗin da Honcho ke buƙata a wannan kwamfutar. Ku rufe shirin, ku sake gwadawa.",
       download: "An kasa sauke Honcho. Ku duba intanet, ku sake gwadawa.",
-      start: "Honcho bai fara ba. Ku sake gwadawa; dalilin yana cikin log na Novogent.",
+      start: "Honcho bai fara ba. Ku sake gwadawa; dalilin yana cikin log na Helpovi.",
       timeout: "Honcho bai amsa a kan lokaci ba. Ku sake gwadawa.",
       connect: "Honcho na aiki, amma an kasa kunna ƙwaƙwalwa. Ku sake gwadawa.",
       failed: "Kafawar ta tsaya. Ku sake gwadawa.",
@@ -391,7 +391,7 @@ export const memory: Translated = {
     perMillion: "{{price}} a kowane token miliyan ɗaya",
     reads: "yana karanta har tokens {{tokens}}",
     sizeNote:
-      "Ƙwaƙwalwa na bincike da vectors masu lambobi {{dimensions}}. Novogent zai fara gwada model ɗin da kuka zaɓa, zai kuma riƙe shi ne kawai idan ya amsa a wannan girman.",
+      "Ƙwaƙwalwa na bincike da vectors masu lambobi {{dimensions}}. Helpovi zai fara gwada model ɗin da kuka zaɓa, zai kuma riƙe shi ne kawai idan ya amsa a wannan girman.",
     typeOne: "Yi amfani da model da ba ya cikin jerin",
     embeddingNote:
       "Ku zaɓa sau ɗaya: an jera abin da ƙwaƙwalwa ta riga ta ajiye da tsohon model, don haka sabon model ba zai nemo shi da kyau haka ba.",

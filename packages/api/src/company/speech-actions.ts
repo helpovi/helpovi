@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { accounts, audio, voiceLive, type BotConnection, type HermesHub } from "@novogent/hermes";
+import { accounts, audio, voiceLive, type BotConnection, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import {

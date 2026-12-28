@@ -1,8 +1,8 @@
-import { BOT_NAME_MAX } from "@novogent/api/schemas/bots";
-import { botNameIssue, type BotDraft } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+import { BOT_NAME_MAX } from "@helpovi/api/schemas/bots";
+import { botNameIssue, type BotDraft } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 import { useState, type CSSProperties } from "react";
 
 import { BotFace } from "@/components/bot-face";

@@ -5,13 +5,13 @@ import {
   type ToolFamily,
   type ToolService,
   type ToolSetup,
-} from "@novogent/api/schemas/abilities";
+} from "@helpovi/api/schemas/abilities";
 
 import { plainName } from "../bots/names.ts";
 import { splitFrontMatter, unquoteYaml } from "../files/front-matter.ts";
 
 /**
- * Tool families with Novogent's own words (translation keys `abilities.families.<key>`), each in
+ * Tool families with Helpovi's own words (translation keys `abilities.families.<key>`), each in
  * the group a screen shows it under. Keys are Hermes toolset names at 0.23.4; a toolset missing
  * here (a plugin's, a newer Hermes's) keeps Hermes's English title under "Outside services".
  */
@@ -59,7 +59,7 @@ export const TOOL_GROUPS = [
 
 const isFamilyKey = (name: string): name is ToolFamilyKey => Object.hasOwn(FAMILIES, name);
 
-/** The family's own words key, or null for a toolset Novogent has no words for. */
+/** The family's own words key, or null for a toolset Helpovi has no words for. */
 export function toolFamilyKey(name: string): ToolFamilyKey | null {
   return isFamilyKey(name) ? name : null;
 }
@@ -161,7 +161,7 @@ export type PickableService = ToolService & {
 export interface ServiceChoices {
   /** The services a person can pick here, in Hermes's order. */
   choices: PickableService[];
-  /** Those that need a sign-in Novogent does not make, named so nothing is hidden. */
+  /** Those that need a sign-in Helpovi does not make, named so nothing is hidden. */
   elsewhere: ToolService[];
   /** The one picked first: the one in use when it can be picked, else the first ready, else the first. */
   first: string | null;

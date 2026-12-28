@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { templates } from "@novogent/hermes";
+import { templates } from "@helpovi/hermes";
 
 import { runTemplateAction } from "./ability-dispatch";
 import { enrollmentFixture } from "./enrollment.fixtures";
@@ -130,7 +130,7 @@ test("the installer reuses a matching skill only on the chosen companion", async
   await installations.attachRemote(connect());
   const [, bot] = await roster();
   assert.ok(bot);
-  const root = await mkdtemp(join(tmpdir(), "novogent-template-"));
+  const root = await mkdtemp(join(tmpdir(), "helpovi-template-"));
   t.after(() => rm(root, { force: true, recursive: true }));
   Object.assign(second.install, { home: root });
   await mkdir(join(root, "skills", "brief"), { recursive: true });

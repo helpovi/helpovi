@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { accessRecord, BOT_ACCESS, firstWithBot, NO_RIGHTS } from "@novogent/auth/bot-access";
-import { auditEntry } from "@novogent/db/schema/company";
-import { channelOwner } from "@novogent/db/schema/routines";
-import { apart } from "@novogent/hermes";
+import { accessRecord, BOT_ACCESS, firstWithBot, NO_RIGHTS } from "@helpovi/auth/bot-access";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { channelOwner } from "@helpovi/db/schema/routines";
+import { apart } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 import { eq } from "drizzle-orm";
 
@@ -44,7 +44,7 @@ test("a turn waits until the Bot's Hermes holds what an owner turned off in conv
   assert.deepEqual(limits, [{ botId: bot.id, reach }]);
   await requireApart(source, bot.id);
   assert.deepEqual(settings, {
-    plugins: { entries: { novogent: { settings: { chat_reach: reach } } } },
+    plugins: { entries: { helpovi: { settings: { chat_reach: reach } } } },
   });
   assert.equal(await mayWatch(db, testAccess([bot.id]), bot.id), true, "a manager still watches");
   const talker = new Access({ id: "ada" } as Person, null, new Map([[bot.id, TALKS]]));
@@ -82,7 +82,7 @@ test("a second person's turn waits until the Bot's Hermes keeps people apart", a
   const config = {
     memory: { memory_enabled: false, user_profile_enabled: false },
     auxiliary: { background_review: { enabled: false } },
-    plugins: { entries: { novogent: { settings: { kept_apart: "on" } } } },
+    plugins: { entries: { helpovi: { settings: { kept_apart: "on" } } } },
   };
   hub.api.request = async (_method, _path, input) => input.schema.parse(config);
   assert.equal(await apart.isKeptApart(hub.api, "default"), true);

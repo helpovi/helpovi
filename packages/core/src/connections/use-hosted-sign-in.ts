@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { HostedConnectResult, HostedRefusal } from "@novogent/api/schemas/hosted-apps";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { HostedConnectResult, HostedRefusal } from "@helpovi/api/schemas/hosted-apps";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { SignInWindow } from "./use-connect";
@@ -30,7 +30,7 @@ const GIVE_UP_MS = 11 * 60_000;
 
 /**
  * Signing in to one app Hermes connects through its maker. The service sends the browser back to
- * Hermes's own page, never to Novogent, so the end is read by asking.
+ * Hermes's own page, never to Helpovi, so the end is read by asking.
  */
 export function useHostedSignIn({
   client,

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { boardRoute } from "@novogent/db/schema/goals";
-import { workPlan } from "@novogent/db/schema/work-plans";
+import { boardRoute } from "@helpovi/db/schema/goals";
+import { workPlan } from "@helpovi/db/schema/work-plans";
 import { call, ORPCError } from "@orpc/server";
 import { eq } from "drizzle-orm";
 

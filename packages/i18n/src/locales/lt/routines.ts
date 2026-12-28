@@ -82,7 +82,7 @@ export const routines: Translated = {
     unread: "Paleidžiama rečiau, nes nuo {{date}} niekas neskaitė",
     unreadPaused: "Pristabdyta, nes nuo {{date}} niekas neskaitė",
     unreadHelp:
-      "Įprastu laiku vėl veiks, kai kas nors atidarys rezultatą arba Boto pokalbį, o tada dar kartą iš karto už tai, kas praleista. „Novogent“ saugo tik tai, kad kažkas perskaitė, niekada kas.",
+      "Įprastu laiku vėl veiks, kai kas nors atidarys rezultatą arba Boto pokalbį, o tada dar kartą iš karto už tai, kas praleista. „Helpovi“ saugo tik tai, kad kažkas perskaitė, niekada kas.",
     asBefore: "Paleisti kaip anksčiau",
     skip: "Praleisti šį paleidimą",
     skipFor: "Praleisti šį rutinos {{routine}} paleidimą",
@@ -378,7 +378,7 @@ export const routines: Translated = {
     watches: "Stebi",
     watchesPage: "{{page}}. Paleidimas pažadina Botą tik tada, kai šis puslapis pasikeitė.",
     runsFirst: "Pirma paleidžiama",
-    runsFirstOutside: "{{file}} (nustatyta ne per „Novogent“)",
+    runsFirstOutside: "{{file}} (nustatyta ne per „Helpovi“)",
     runsFirstChanged:
       "Failas arba kitas failas šalia jo pasikeitė po to, kai buvo nustatytas, todėl nebus paleidžiamas, kol savininkas jo vėl neišsaugos.",
     afterChanges: {

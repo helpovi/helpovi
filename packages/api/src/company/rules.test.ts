@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { userAppearance } from "@novogent/db/schema/appearance";
-import { auditEntry, decision } from "@novogent/db/schema/company";
-import { orgMember } from "@novogent/db/schema/organization";
-import { workRule } from "@novogent/db/schema/rules";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { userAppearance } from "@helpovi/db/schema/appearance";
+import { auditEntry, decision } from "@helpovi/db/schema/company";
+import { orgMember } from "@helpovi/db/schema/organization";
+import { workRule } from "@helpovi/db/schema/rules";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { and, eq } from "drizzle-orm";
 
 import { testConversation, testGrant, testPerson } from "../access/access.fixtures";
@@ -91,7 +91,7 @@ const tool = async (
       },
       { route: { kind: "tool", name }, args, ...at },
     );
-  // Novogent records whose conversation it is before it sends the message.
+  // Helpovi records whose conversation it is before it sends the message.
   if (person) await testConversation(store.db, person, ada, at.session);
   // The rules are asked for as the turn starts, before Hermes checks a first tool. A run has no
   // message to tie, and its check asks Hermes itself (origin.test.ts).
@@ -177,7 +177,7 @@ const run = async <T>(
   input: unknown,
   work?: Run,
 ): Promise<T> => {
-  const answer = await tool(person, "run_novogent_action", { action, input }, work);
+  const answer = await tool(person, "run_helpovi_action", { action, input }, work);
   if (!answer.ok) throw new Error(answer.error);
   const { result } = answer.body as { result: { result?: T } & T };
   return result.result ?? result;

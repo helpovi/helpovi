@@ -1,13 +1,13 @@
-import type { ViewUse } from "@novogent/core";
-import { useReplyView } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Text } from "@novogent/ui-native/components/text";
+import type { ViewUse } from "@helpovi/core";
+import { useReplyView } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { LiveFramePage, LiveFramePlaceholder } from "./live-frame";
 import { usePreviewChat } from "./preview-card";
 
-export { ViewMomentProvider } from "@novogent/core/queries";
+export { ViewMomentProvider } from "@helpovi/core/queries";
 
 const START_HEIGHT = 240;
 

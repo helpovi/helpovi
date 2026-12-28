@@ -109,7 +109,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Schlüssel",
-    note: "Hier liegen die Schlüssel, die {{name}} von Verbindungen und Diensten bekommen hat, und die, die du für Befehle hinzufügst. Novogent zeigt nie den Wert eines Schlüssels.",
+    note: "Hier liegen die Schlüssel, die {{name}} von Verbindungen und Diensten bekommen hat, und die, die du für Befehle hinzufügst. Helpovi zeigt nie den Wert eines Schlüssels.",
     empty:
       "Noch keine Schlüssel. Fügt {{name}} eine Verbindung hinzu, die einen braucht, erscheint er hier. Für ein Skript oder einen Befehl kannst du selbst einen hinzufügen.",
     add: "Schlüssel hinzufügen",

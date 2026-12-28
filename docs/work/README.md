@@ -39,7 +39,7 @@ plan: null
 reason: null
 history:
   - at: 2026-11-28T12:00:00.000Z
-    actor: novogent-setup
+    actor: helpovi-setup
     action: create
     from: null
     to: draft
@@ -119,9 +119,9 @@ A plan closes only after all member tasks are terminal. `done` additionally requ
 Run from the repository root. Commands operate on the repository containing the CLI, not an inferred current-directory target.
 
 ```sh
-pnpm task:create --name "Add Bot budget alerts" --actor novogent-setup
-pnpm plan:create --name "Bot budget enforcement" --actor novogent-setup
-pnpm work create --kind task --name "Wire alert consumer" --actor novogent-setup --plan PLAN_ID --depends-on TASK_ID
+pnpm task:create --name "Add Bot budget alerts" --actor helpovi-setup
+pnpm plan:create --name "Bot budget enforcement" --actor helpovi-setup
+pnpm work create --kind task --name "Wire alert consumer" --actor helpovi-setup --plan PLAN_ID --depends-on TASK_ID
 pnpm work list --kind task --status ready
 pnpm work list --plan PLAN_ID --limit 50 --offset 0
 pnpm work next
@@ -143,11 +143,11 @@ Creation prints the repository-relative path by default. Each creation request p
 Read the record with `show --json`; keep its `data.hash`. Prepare a UTF-8 file containing the complete Markdown **body**, starting with the H1 and excluding frontmatter. Then:
 
 ```sh
-pnpm work edit --id TASK_ID --actor novogent-setup --expect HASH --body-file /path/to/brief.md
-pnpm work transition --id TASK_ID --actor novogent-setup --expect HASH --to ready
-pnpm work transition --id TASK_ID --actor novogent-setup --expect HASH --to in_progress
-pnpm work transition --id TASK_ID --actor novogent-setup --expect HASH --to blocked --reason "Waiting for the maintainer Expo account"
-pnpm work transition --id TASK_ID --actor novogent-setup --expect HASH --to done
+pnpm work edit --id TASK_ID --actor helpovi-setup --expect HASH --body-file /path/to/brief.md
+pnpm work transition --id TASK_ID --actor helpovi-setup --expect HASH --to ready
+pnpm work transition --id TASK_ID --actor helpovi-setup --expect HASH --to in_progress
+pnpm work transition --id TASK_ID --actor helpovi-setup --expect HASH --to blocked --reason "Waiting for the maintainer Expo account"
+pnpm work transition --id TASK_ID --actor helpovi-setup --expect HASH --to done
 ```
 
 **Use the new hash returned by each successful edit/transition for the next operation.** Hashes cover the entire file, including manual prose edits and comments. A stale hash refuses the update rather than overwriting newer work. If an operation might already have succeeded, reread its state/history; do not blindly retry with the old hash.
@@ -155,11 +155,11 @@ pnpm work transition --id TASK_ID --actor novogent-setup --expect HASH --to done
 Other edits:
 
 ```sh
-pnpm work edit --id TASK_ID --actor novogent-setup --expect HASH --priority high
-pnpm work edit --id TASK_ID --actor novogent-setup --expect HASH --plan PLAN_ID
-pnpm work edit --id TASK_ID --actor novogent-setup --expect HASH --plan none
-pnpm work edit --id TASK_ID --actor novogent-setup --expect HASH --depends-on FIRST_ID --depends-on SECOND_ID
-pnpm work edit --id TASK_ID --actor novogent-setup --expect HASH --clear-dependencies
+pnpm work edit --id TASK_ID --actor helpovi-setup --expect HASH --priority high
+pnpm work edit --id TASK_ID --actor helpovi-setup --expect HASH --plan PLAN_ID
+pnpm work edit --id TASK_ID --actor helpovi-setup --expect HASH --plan none
+pnpm work edit --id TASK_ID --actor helpovi-setup --expect HASH --depends-on FIRST_ID --depends-on SECOND_ID
+pnpm work edit --id TASK_ID --actor helpovi-setup --expect HASH --clear-dependencies
 ```
 
 Hand-editing Markdown is supported; run `pnpm work:check` afterwards. Prefer the CLI for metadata/lifecycle changes so history, ownership and transition rules are enforced. A structurally invalid store refuses ordinary reads and mutations; repair the named file explicitly in an editor, then check again. Every record requires valid version-1 frontmatter and the required body sections.
@@ -211,7 +211,7 @@ Process-kill tests establish old-or-complete-new file behavior at the tested loc
 
 Exceeding a limit is a visible error. Do not truncate history, silently drop records or bypass validation to fit. A larger storage/history design needs a deliberate versioned contract change.
 
-`pnpm work:check` validates the working tree; there is no hosted CI, so `pnpm run ci` runs it locally. Pre-commit uses `pnpm work:check --staged` so unstaged fixes cannot hide an invalid staged record or missing dependency. The index reader bounds Git object reads and rechecks its snapshot before reporting success. The repository tooling tests run through `pnpm --filter @novogent/scripts test` and use temporary repositories. They cover the actual package commands, valid/invalid lifecycle paths, schema/graph errors, stale edits, competing processes, atomic publication, partial staging and explicit crash recovery.
+`pnpm work:check` validates the working tree; there is no hosted CI, so `pnpm run ci` runs it locally. Pre-commit uses `pnpm work:check --staged` so unstaged fixes cannot hide an invalid staged record or missing dependency. The index reader bounds Git object reads and rechecks its snapshot before reporting success. The repository tooling tests run through `pnpm --filter @helpovi/scripts test` and use temporary repositories. They cover the actual package commands, valid/invalid lifecycle paths, schema/graph errors, stale edits, competing processes, atomic publication, partial staging and explicit crash recovery.
 
 ## Implementation ownership
 

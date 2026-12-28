@@ -5,7 +5,7 @@ import { rolldown } from "rolldown";
 
 // The page inside the phone's web view has no server to load chunks from, so the skins come along.
 const bundle = await rolldown({
-  input: fileURLToPath(import.meta.resolve("@novogent/avatar/element")),
+  input: fileURLToPath(import.meta.resolve("@helpovi/avatar/element")),
   logLevel: "warn",
 });
 const { output } = await bundle.generate({

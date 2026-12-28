@@ -4,9 +4,9 @@ import {
   parseLanguage,
   parseTheme,
   setReaderZone,
-} from "@novogent/core";
-import { useSynced } from "@novogent/core/queries";
-import { changeLanguage, type Language, languages, useTranslation } from "@novogent/i18n";
+} from "@helpovi/core";
+import { useSynced } from "@helpovi/core/queries";
+import { changeLanguage, type Language, languages, useTranslation } from "@helpovi/i18n";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { Uniwind, useUniwind } from "uniwind";
 

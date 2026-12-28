@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { SettingChoice, SettingsOffer } from "@novogent/api/schemas/settings-offers";
+import type { SettingChoice, SettingsOffer } from "@helpovi/api/schemas/settings-offers";
 
 import { EMPTY_OFFER_DRAFT, offerCardView, offerChoices, offeredSpend } from "./offers.ts";
 

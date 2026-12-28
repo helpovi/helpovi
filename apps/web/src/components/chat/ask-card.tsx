@@ -1,5 +1,5 @@
-import { writtenOut } from "@novogent/api/schemas/written-out";
-import type { Ask, AskQuestion } from "@novogent/api/schemas/chat";
+import { writtenOut } from "@helpovi/api/schemas/written-out";
+import type { Ask, AskQuestion } from "@helpovi/api/schemas/chat";
 import {
   approvalPreview,
   approvalReason,
@@ -13,7 +13,7 @@ import {
   readableAnswer,
   withFiles,
   type Receipt,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   answeredHere,
   answeredQuestion,
@@ -35,11 +35,11 @@ import {
   type RespondToAsk,
   type Written,
   type ValueAsk,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, iconButtonVariants } from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, iconButtonVariants } from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Check, CircleSlash, Clock, Ellipsis, MessageSquareText, PenLine, X } from "lucide-react";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 

@@ -3,10 +3,10 @@ import type {
   ChannelSetups,
   MessagingOverview,
   Platform,
-} from "@novogent/api/schemas/messaging";
-import { channelStatus, orderPlatforms } from "@novogent/core";
-import { useChannelLine } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/messaging";
+import { channelStatus, orderPlatforms } from "@helpovi/core";
+import { useChannelLine } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";

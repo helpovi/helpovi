@@ -1,5 +1,5 @@
-import type { BotAvatar, BotMakeStep, BotSaved } from "@novogent/api/schemas/bots";
-import { joinList, useLanguage, useTranslation } from "@novogent/i18n";
+import type { BotAvatar, BotMakeStep, BotSaved } from "@helpovi/api/schemas/bots";
+import { joinList, useLanguage, useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";

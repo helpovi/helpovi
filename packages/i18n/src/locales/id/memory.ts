@@ -147,7 +147,7 @@ export const memory: Translated = {
       undated: "{{who}} menghapus hari terakhir",
       forgot: "{{who}} melupakan",
       undid: "{{who}} mengurungkan perubahan",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Diurungkan",
     },
   },
@@ -193,13 +193,13 @@ export const memory: Translated = {
     offSteps:
       "Untuk mengaktifkannya, pilih model memori, lalu siapkan memori di komputer ini atau pakai Honcho yang sudah Anda jalankan.",
     ownHoncho: "Pakai Honcho yang sudah berjalan",
-    offNotAdmin: "Memori nonaktif. Orang yang menyiapkan Novogent bisa mengaktifkannya di sini.",
+    offNotAdmin: "Memori nonaktif. Orang yang menyiapkan Helpovi bisa mengaktifkannya di sini.",
     connect: "Aktifkan",
     address: "Alamat Honcho",
     addressHint: "Alamat tempat Honcho Anda menjawab, misalnya https://honcho.example.com.",
     companyWorkspace: "Ruang kerja Honcho bersama",
     companyWorkspaceHint:
-      "Ruang kerja Honcho yang dipakai semua komputer yang terhubung ke server Novogent ini.",
+      "Ruang kerja Honcho yang dipakai semua komputer yang terhubung ke server Helpovi ini.",
     companyKey: "Kunci ruang kerja bersama",
     privateWorkspace: "Ruang kerja Honcho komputer ini",
     privateWorkspaceHint:
@@ -218,7 +218,7 @@ export const memory: Translated = {
       "Ruang kerja itu tidak bisa dipakai bersamaan. Setiap area memori perlu ruang kerja sendiri.",
     notReachable: "Tidak ada Honcho yang menjawab di alamat itu.",
     ownAddress:
-      "Itu alamat Novogent yang diberikan kepada Honcho. Masukkan alamat tempat Honcho sendiri menjawab.",
+      "Itu alamat Helpovi yang diberikan kepada Honcho. Masukkan alamat tempat Honcho sendiri menjawab.",
     failed: "Gagal mengaktifkan memori. Coba lagi.",
     linked: {
       title: "Komputer lain",
@@ -308,7 +308,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Memori di komputer ini",
-    body: "Novogent menyiapkan Honcho di Docker pada komputer tempatnya berjalan, menghubungkannya, dan mengaktifkan memori. Tidak ada bagiannya yang bisa dijangkau dari luar.",
+    body: "Helpovi menyiapkan Honcho di Docker pada komputer tempatnya berjalan, menghubungkannya, dan mengaktifkan memori. Tidak ada bagiannya yang bisa dijangkau dari luar.",
     action: "Siapkan memori",
     again: "Coba lagi",
     needsModels: "Pilih dulu model berpikir dan model pencarian memori di atas.",
@@ -324,27 +324,27 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Novogent ini berjalan tanpa folder instalasi, jadi tidak bisa menyiapkan Honcho sendiri. Pakai Honcho yang Anda jalankan di bawah.",
+        "Helpovi ini berjalan tanpa folder instalasi, jadi tidak bisa menyiapkan Honcho sendiri. Pakai Honcho yang Anda jalankan di bawah.",
       unsupported:
-        "Di Linux dan macOS, Novogent menyiapkan Honcho sendiri. Di komputer ini, pakai Honcho yang Anda jalankan di bawah.",
+        "Di Linux dan macOS, Helpovi menyiapkan Honcho sendiri. Di komputer ini, pakai Honcho yang Anda jalankan di bawah.",
       noDocker:
         "Memori berjalan dengan Honcho di Docker, dan Docker dengan Compose belum ada di komputer ini. Minta Bot utama untuk menyiapkan memori, atau instal Docker sendiri, lalu periksa lagi.",
       dockerStopped: "Docker sudah terinstal tetapi tidak berjalan. Jalankan, lalu periksa lagi.",
       dockerDenied:
-        "Docker menolak akun yang menjalankan Novogent. Tambahkan akun itu ke grup docker, mulai ulang Novogent, lalu periksa lagi.",
+        "Docker menolak akun yang menjalankan Helpovi. Tambahkan akun itu ke grup docker, mulai ulang Helpovi, lalu periksa lagi.",
     },
     problems: {
-      notInstalled: "Novogent ini berjalan tanpa folder instalasi.",
-      unsupported: "Novogent hanya bisa menyiapkan Honcho sendiri di Linux dan macOS.",
+      notInstalled: "Helpovi ini berjalan tanpa folder instalasi.",
+      unsupported: "Helpovi hanya bisa menyiapkan Honcho sendiri di Linux dan macOS.",
       noDocker: "Docker dengan Compose belum ada di komputer ini.",
       dockerStopped: "Docker tidak berjalan. Jalankan, lalu coba lagi.",
-      dockerDenied: "Docker menolak akun yang menjalankan Novogent.",
+      dockerDenied: "Docker menolak akun yang menjalankan Helpovi.",
       memoryOn: "Memori sudah aktif.",
       noModels: "Pilih dulu model berpikir dan model pencarian memori.",
       portsBusy:
         "Port yang diperlukan Honcho di komputer ini dipakai program lain. Bebaskan port itu, lalu coba lagi.",
       download: "Gagal mengunduh Honcho. Periksa koneksi internet, lalu coba lagi.",
-      start: "Honcho gagal berjalan. Coba lagi. Penyebabnya tercatat di log Novogent.",
+      start: "Honcho gagal berjalan. Coba lagi. Penyebabnya tercatat di log Helpovi.",
       timeout: "Honcho tidak menjawab tepat waktu. Coba lagi.",
       connect: "Honcho berjalan, tetapi memori gagal diaktifkan. Coba lagi.",
       failed: "Penyiapan terhenti. Coba lagi.",
@@ -376,7 +376,7 @@ export const memory: Translated = {
     perMillion: "{{price}} per sejuta token",
     reads: "membaca hingga {{tokens}} token",
     sizeNote:
-      "Memori mencari dengan vektor berisi {{dimensions}} angka. Novogent mencoba dulu model yang Anda pilih dan hanya menyimpannya jika model itu menjawab dalam ukuran tersebut.",
+      "Memori mencari dengan vektor berisi {{dimensions}} angka. Helpovi mencoba dulu model yang Anda pilih dan hanya menyimpannya jika model itu menjawab dalam ukuran tersebut.",
     typeOne: "Pakai model yang tidak ada di daftar",
     embeddingNote:
       "Pilih sekali saja: yang sudah tersimpan diindeks dengan model sebelumnya, dan model baru lebih sulit menemukannya.",

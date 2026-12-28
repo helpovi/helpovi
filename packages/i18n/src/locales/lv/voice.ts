@@ -55,11 +55,11 @@ export const voice: Translated = {
   listenTo: "Klausīties: {{name}}",
   problems: {
     micDenied:
-      "Novogent nevar izmantot mikrofonu. Atļaujiet to šai vietnei pārlūka iestatījumos un mēģiniet vēlreiz.",
+      "Helpovi nevar izmantot mikrofonu. Atļaujiet to šai vietnei pārlūka iestatījumos un mēģiniet vēlreiz.",
     micMissing: "Mikrofons nav atrasts. Pievienojiet to un mēģiniet vēlreiz.",
     micBusy: "Mikrofonu izmanto cita lietotne. Aizveriet to un mēģiniet vēlreiz.",
     micInsecure:
-      "Pārlūki ļauj izmantot mikrofonu tikai drošās lapās. Atveriet Novogent https adresē un mēģiniet vēlreiz.",
+      "Pārlūki ļauj izmantot mikrofonu tikai drošās lapās. Atveriet Helpovi https adresē un mēģiniet vēlreiz.",
     micFailed: "Neizdevās ieslēgt mikrofonu. Mēģiniet vēlreiz.",
     notSetUp: "Diktēšana vēl nav iestatīta. Pagaidām varat rakstīt.",
     nothingHeard: "Neko nevarēja sadzirdēt. Mēģiniet vēlreiz, nedaudz tuvāk mikrofonam.",
@@ -134,9 +134,9 @@ export const voice: Translated = {
     useKey: "Izmantot šo atslēgu",
     useKeyAll: "Izmantot visiem Botiem",
     checking: "Pārbauda…",
-    keyPrivacy: "Hermes saglabā šo atslēgu tikai Botam {{name}}. Novogent to vairs nerādīs.",
+    keyPrivacy: "Hermes saglabā šo atslēgu tikai Botam {{name}}. Helpovi to vairs nerādīs.",
     keyPrivacyAll:
-      "Hermes saglabā šo atslēgu visiem Botiem visos datoros. Novogent to vairs nerādīs.",
+      "Hermes saglabā šo atslēgu visiem Botiem visos datoros. Helpovi to vairs nerādīs.",
     keyRejected: "Šī atslēga nedarbojas. Pārbaudiet to un ielīmējiet vēlreiz.",
     keyNeeded: "Vispirms ielīmējiet šīs balss atslēgu.",
     failed: "Neizdevās nomainīt balsi. Mēģiniet vēlreiz.",
@@ -145,7 +145,7 @@ export const voice: Translated = {
     saved: "Balss saglabāta Botam {{name}} · {{voice}}",
     savedAll: "Balss saglabāta visiem Botiem · {{voice}}",
     hello: "Sveiki, es esmu {{name}}. Šādi es skanu.",
-    member: "Balsi izvēlas cilvēks, kurš instalēja Novogent.",
+    member: "Balsi izvēlas cilvēks, kurš instalēja Helpovi.",
     loadError:
       "Nevar ielādēt balss iestatījumus. Pārbaudiet, vai Hermes darbojas, un mēģiniet vēlreiz.",
   },

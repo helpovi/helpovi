@@ -1,11 +1,11 @@
-import type { BroughtLine } from "@novogent/api/schemas/bring-over";
-import { describeWhen, type RosterRow } from "@novogent/core";
-import { type ReviewLine, type useBringOver, useRoutineWords } from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
-import { cn } from "@novogent/ui/lib/utils";
+import type { BroughtLine } from "@helpovi/api/schemas/bring-over";
+import { describeWhen, type RosterRow } from "@helpovi/core";
+import { type ReviewLine, type useBringOver, useRoutineWords } from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Check } from "lucide-react";
 import { useMemo, useState } from "react";
 

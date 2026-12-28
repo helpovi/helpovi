@@ -1,4 +1,4 @@
-import type { Channel, ChannelId, Platform } from "@novogent/api/schemas/messaging";
+import type { Channel, ChannelId, Platform } from "@helpovi/api/schemas/messaging";
 
 import { errorCode } from "../voice/problems.ts";
 import { telegramBotLink, whatsAppChatLink } from "./words.ts";

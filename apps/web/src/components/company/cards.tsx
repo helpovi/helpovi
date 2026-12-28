@@ -3,13 +3,13 @@ import {
   CARD_REASONS,
   type BotCard,
   type CardRating,
-} from "@novogent/api/schemas/cards";
-import { HUB_CARD_FOLD, useHubCard, useHubCards } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { DEFAULT_BOT_HUE, hueForBot } from "@novogent/tokens";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/api/schemas/cards";
+import { HUB_CARD_FOLD, useHubCard, useHubCards } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { DEFAULT_BOT_HUE, hueForBot } from "@helpovi/tokens";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Check, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useId, useState } from "react";

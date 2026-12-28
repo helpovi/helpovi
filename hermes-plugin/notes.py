@@ -120,5 +120,5 @@ def keep(request=None, turn_id="", **_kwargs):
         return None
     for row in reversed(rows):
         if _sent(row) and _add(row, "\n\n".join(lost)):
-            return {"request": request, "source": "novogent", "reason": "notes a summary took out"}
+            return {"request": request, "source": "helpovi", "reason": "notes a summary took out"}
     return None

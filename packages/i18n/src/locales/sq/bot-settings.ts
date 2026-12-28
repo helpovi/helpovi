@@ -48,7 +48,7 @@ export const botSettings: Translated = {
       "Hyn në fuqi kur të riniset shërbimi i mesazheve. E shfaqin vetëm disa aplikacione.",
     interim: "Trego çfarë po bën",
     interimNote:
-      "Mesazhe të shkurtra ndërsa Boti punon, para përgjigjes përfundimtare. Vlen edhe në Novogent.",
+      "Mesazhe të shkurtra ndërsa Boti punon, para përgjigjes përfundimtare. Vlen edhe në Helpovi.",
     footer: "Shto detaje poshtë përgjigjeve",
     footerNote: "Një rresht me modelin dhe sa është mbushur konteksti i tij.",
   },
@@ -100,7 +100,7 @@ export const botSettings: Translated = {
     save: "Ruaj",
     openPage: "Hap atë faqe",
     held: {
-      action: "Ky cilësim ka vendin e vet në Novogent dhe ndryshohet atje.",
+      action: "Ky cilësim ka vendin e vet në Helpovi dhe ndryshohet atje.",
       secret:
         "Këtu ruhet një fjalëkalim ose një çelës, ndaj nuk shfaqet kurrë. Fjalëkalimet shtohen te faqja Fjalëkalimet e Botit.",
       shape: "Ky cilësim përbëhet nga disa vlera, ndaj nuk ndryshohet dot këtu.",
@@ -113,12 +113,12 @@ export const botSettings: Translated = {
         "Komandat në këtë listë ekzekutohen pa pyetur. Një komandë e shton kur i përgjigjesh kërkesës së Botit.",
       container:
         "Kjo do t’i lejonte komandat e Botit të dilnin nga mjedisi i izoluar ku ekzekutohen.",
-      suggestions: "Novogent nuk shfaq mesazhe të sugjeruara, ndaj secili do të kushtonte kot.",
-      apiHost: "Këtë pjesë të Hermes e përdor vetë Novogent.",
+      suggestions: "Helpovi nuk shfaq mesazhe të sugjeruara, ndaj secili do të kushtonte kot.",
+      apiHost: "Këtë pjesë të Hermes e përdor vetë Helpovi.",
       remoteAccess:
         "Kjo do të hapte një rrugë tjetër për të hyrë në kompjuter. Kush mund të hyjë vendoset te qasja në distancë, te Cilësimet.",
       skillWords:
-        "Novogent e mban këtë mjaft të gjerë, që Boti të dijë kur ta përdorë secilën aftësi.",
+        "Helpovi e mban këtë mjaft të gjerë, që Boti të dijë kur ta përdorë secilën aftësi.",
     },
   },
 };

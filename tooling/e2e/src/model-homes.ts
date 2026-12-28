@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { plainLook } from "@novogent/avatar";
+import { plainLook } from "@helpovi/avatar";
 import { expect, type Page } from "@playwright/test";
 
 import { choose, selectNamed } from "./controls.ts";

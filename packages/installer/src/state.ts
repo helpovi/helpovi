@@ -11,8 +11,8 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 
-import { newOwnerCode } from "@novogent/auth/owner-code";
-import { languages } from "@novogent/i18n/languages";
+import { newOwnerCode } from "@helpovi/auth/owner-code";
+import { languages } from "@helpovi/i18n/languages";
 
 import { z } from "zod";
 
@@ -41,7 +41,7 @@ export const accessSchema = z.discriminatedUnion("kind", [
 export type Access = z.infer<typeof accessSchema>;
 
 export const hermesChoiceSchema = z.object({
-  /** `existing`: a Hermes home already on the machine; `separate`: Novogent's own home. */
+  /** `existing`: a Hermes home already on the machine; `separate`: Helpovi's own home. */
   mode: z.enum(["existing", "separate"]),
   bin: z.string().min(1),
   agentDir: z.string().min(1),
@@ -84,7 +84,7 @@ export function readState(layout: Layout): InstallState | null {
 }
 
 /**
- * The installation in `layout` while a version of Novogent is installed there. Uninstalling keeps
+ * The installation in `layout` while a version of Helpovi is installed there. Uninstalling keeps
  * the state with the company's data so the next onboard finds it, so the state alone is not one.
  */
 export function readInstallation(layout: Layout): InstallState | null {
@@ -167,7 +167,7 @@ export function readEnvFile(file: string): Record<string, string> {
 export function writeEnvFile(
   file: string,
   values: Record<string, string | undefined>,
-  header = "Written by `novogent`; `novogent connect` and `novogent onboard` rewrite it.",
+  header = "Written by `helpovi`; `helpovi connect` and `helpovi onboard` rewrite it.",
 ): void {
   writeAtomic(file, renderEnv(values, header), 0o600);
 }
@@ -178,7 +178,7 @@ export function readOwnerCode(file: string): string | null {
 }
 
 /**
- * The code the first account's sign-up needs (`NOVOGENT_OWNER_CODE`): read from its file, or made
+ * The code the first account's sign-up needs (`HELPOVI_OWNER_CODE`): read from its file, or made
  * once and kept owner-only. It stops mattering once the first account exists.
  */
 export function ensureOwnerCode(file: string): string {

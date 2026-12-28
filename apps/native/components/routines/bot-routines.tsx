@@ -1,9 +1,9 @@
-import { groupRoutines, routineKey } from "@novogent/core";
-import { useBotRoutines, useRoutineToggle, useRoutineWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton, MainAction } from "@novogent/ui-native/components/button";
-import { Page } from "@novogent/ui-native/components/page";
-import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
+import { groupRoutines, routineKey } from "@helpovi/core";
+import { useBotRoutines, useRoutineToggle, useRoutineWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton, MainAction } from "@helpovi/ui-native/components/button";
+import { Page } from "@helpovi/ui-native/components/page";
+import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
 import { Plus } from "lucide-react-native";
 import { View } from "react-native";
 

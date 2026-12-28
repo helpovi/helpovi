@@ -12,13 +12,13 @@ export const settings: Translated = {
     start: "Khắc phục kết nối",
     running: "Đang khắc phục…",
     reason: "Hermes báo gì",
-    done: "Đã khắc phục. Novogent kết nối lại được với Hermes.",
-    restarting: "Đã khắc phục. Novogent đang khởi động lại để áp dụng…",
-    notDone: "Novogent vẫn chưa kết nối được với Hermes. Các bước cuối ở trên cho biết lý do.",
+    done: "Đã khắc phục. Helpovi kết nối lại được với Hermes.",
+    restarting: "Đã khắc phục. Helpovi đang khởi động lại để áp dụng…",
+    notDone: "Helpovi vẫn chưa kết nối được với Hermes. Các bước cuối ở trên cho biết lý do.",
     failed: "Quá trình khắc phục bị dừng giữa chừng. Hãy thử lại.",
-    notInstalled: "Máy chủ này không chạy từ bản cài đặt mà Novogent khắc phục được.",
+    notInstalled: "Máy chủ này không chạy từ bản cài đặt mà Helpovi khắc phục được.",
   },
-  readOnly: "Chỉ người thiết lập Novogent mới thay đổi được phần này.",
+  readOnly: "Chỉ người thiết lập Helpovi mới thay đổi được phần này.",
   mainBot: {
     fallback: "Bot chính",
   },
@@ -134,7 +134,7 @@ export const settings: Translated = {
     change: "Đổi",
     remove: "Xóa",
     unreadable:
-      "Novogent không đọc được tệp này dưới dạng ảnh. Hãy chọn tệp PNG, JPEG, WebP hoặc SVG.",
+      "Helpovi không đọc được tệp này dưới dạng ảnh. Hãy chọn tệp PNG, JPEG, WebP hoặc SVG.",
   },
   profile: {
     title: "Hồ sơ",
@@ -165,27 +165,27 @@ export const settings: Translated = {
   backups: {
     title: "Sao lưu",
     intro:
-      "Theo lịch bạn đặt, Novogent sao lưu bản ghi, tài khoản, thư mục làm việc và bộ nhớ của không gian làm việc, cùng với Bot, cuộc trò chuyện và việc định kỳ trên từng máy tính đã kết nối.",
+      "Theo lịch bạn đặt, Helpovi sao lưu bản ghi, tài khoản, thư mục làm việc và bộ nhớ của không gian làm việc, cùng với Bot, cuộc trò chuyện và việc định kỳ trên từng máy tính đã kết nối.",
     unavailable:
-      "Máy chủ này chạy không có thư mục cài đặt nên không sao lưu. Dừng Novogent rồi tự sao chép thư mục dữ liệu.",
+      "Máy chủ này chạy không có thư mục cài đặt nên không sao lưu. Dừng Helpovi rồi tự sao chép thư mục dữ liệu.",
     unavailableRestore:
-      "Để quay về trạng thái trước, dừng Novogent, đặt lại thư mục dữ liệu từ bản sao của bạn rồi khởi động lại.",
+      "Để quay về trạng thái trước, dừng Helpovi, đặt lại thư mục dữ liệu từ bản sao của bạn rồi khởi động lại.",
     off: {
       title: "Sao lưu không gian làm việc theo lịch",
-      body: "Mỗi bản sao lưu được mã hóa bằng một khóa khôi phục chỉ bạn giữ. Không có khóa thì không ai mở được bản sao lưu, kể cả Novogent.",
+      body: "Mỗi bản sao lưu được mã hóa bằng một khóa khôi phục chỉ bạn giữ. Không có khóa thì không ai mở được bản sao lưu, kể cả Helpovi.",
       start: "Bật sao lưu",
     },
     key: {
       title: "Khóa khôi phục của bạn",
-      body: "Lưu khóa trong trình quản lý mật khẩu, hoặc in ra và cất ở nơi an toàn. Khóa này mở được mọi bản sao lưu tạo từ bây giờ. Novogent không giữ khóa và không hiện lại được.",
+      body: "Lưu khóa trong trình quản lý mật khẩu, hoặc in ra và cất ở nơi an toàn. Khóa này mở được mọi bản sao lưu tạo từ bây giờ. Helpovi không giữ khóa và không hiện lại được.",
       replacing:
         "Các bản sao lưu trước đây vẫn chỉ mở được bằng khóa cũ. Hãy giữ khóa cũ cho đến khi không còn bản nào.",
       copy: "Sao chép",
       copied: "Đã sao chép",
       save: "Lưu thành tệp",
-      fileName: "novogent-khoa-khoi-phuc.txt",
+      fileName: "helpovi-khoa-khoi-phuc.txt",
       fileText:
-        "# Khóa khôi phục Novogent\n# Mở được các bản sao lưu tạo bằng khóa này: novogent restore --key-file <tệp này>, hoặc age -d -i <tệp này>.\n{{key}}\n",
+        "# Khóa khôi phục Helpovi\n# Mở được các bản sao lưu tạo bằng khóa này: helpovi restore --key-file <tệp này>, hoặc age -d -i <tệp này>.\n{{key}}\n",
       saved: "Tôi đã lưu khóa khôi phục",
       turnOn: "Bật sao lưu",
       useNew: "Dùng khóa mới",
@@ -203,7 +203,7 @@ export const settings: Translated = {
     },
     steps: {
       hermes: "Đang sao lưu các Bot",
-      database: "Đang sao lưu bản ghi của Novogent",
+      database: "Đang sao lưu bản ghi của Helpovi",
       memory: "Đang sao lưu bộ nhớ",
       archive: "Đang mã hóa bản sao lưu",
       folder: "Đang sao chép vào thư mục",
@@ -216,7 +216,7 @@ export const settings: Translated = {
       changed:
         "Bot đang làm việc khi sao lưu nên không giữ bản sao lưu nào. Hãy thử lại khi Bot xong.",
       hermes: "Hermes không tự sao lưu được. Kiểm tra xem Hermes có đang chạy không rồi thử lại.",
-      database: "Không đọc được bản ghi của Novogent.",
+      database: "Không đọc được bản ghi của Helpovi.",
       archive: "Không ghi được bản sao lưu. Hãy kiểm tra dung lượng ổ đĩa còn trống trên máy chủ.",
     },
     missingMachines:
@@ -225,16 +225,16 @@ export const settings: Translated = {
       "Bản sao lưu gần nhất không có cơ sở dữ liệu của bộ nhớ vì dịch vụ bộ nhớ không chạy. Xem trong Cài đặt > Bộ nhớ.",
     missingHermesFiles: "Hermes bỏ sót vài tệp trong bản sao lưu gần nhất, phần còn lại đều có.",
     missingMemoryElsewhere:
-      "Bộ nhớ chạy như một dịch vụ riêng mà Novogent không sao lưu được từ đây nên cơ sở dữ liệu của dịch vụ không có trong bản sao lưu. Hãy sao lưu ở nơi dịch vụ chạy. Khôi phục giữ nguyên bộ nhớ.",
+      "Bộ nhớ chạy như một dịch vụ riêng mà Helpovi không sao lưu được từ đây nên cơ sở dữ liệu của dịch vụ không có trong bản sao lưu. Hãy sao lưu ở nơi dịch vụ chạy. Khôi phục giữ nguyên bộ nhớ.",
     sameVolume:
-      "Novogent chạy trong container, và các bản sao lưu nằm cùng ổ với không gian làm việc. Mất ổ đó thì mất cả chúng. Thiết lập “Sao chép lên kho lưu trữ S3” bên dưới, hoặc tải bản sao lưu về cất ở nơi khác.",
+      "Helpovi chạy trong container, và các bản sao lưu nằm cùng ổ với không gian làm việc. Mất ổ đó thì mất cả chúng. Thiết lập “Sao chép lên kho lưu trữ S3” bên dưới, hoặc tải bản sao lưu về cất ở nơi khác.",
     leftOut: {
       title: "Không có trong bản sao lưu",
       signIns:
         "Các trang Bot đã đăng nhập trong trình duyệt. Sau khi khôi phục, hãy đăng nhập lại.",
       downloads:
         "Những gì công cụ của Bot tải lại được, như mô hình cục bộ, chương trình và bộ nhớ đệm. Lần dùng đầu sau khi khôi phục sẽ lâu hơn.",
-      memory: "Cơ sở dữ liệu của dịch vụ bộ nhớ mà Novogent không tự chạy.",
+      memory: "Cơ sở dữ liệu của dịch vụ bộ nhớ mà Helpovi không tự chạy.",
     },
     folderFailed: "Không sao chép được bản sao lưu gần nhất vào thư mục.",
     s3Failed: "Không tải được bản sao lưu gần nhất lên kho lưu trữ.",
@@ -279,12 +279,12 @@ export const settings: Translated = {
       footer:
         "Một thư mục trên máy tính chạy máy chủ, ví dụ ở ổ đĩa khác hoặc thư mục được một ứng dụng đồng bộ tải lên. Mỗi bản sao lưu cũng được sao chép vào đó.",
       label: "Thư mục",
-      hint: "Đường dẫn đầy đủ của một thư mục có sẵn, ví dụ /mnt/backup/novogent",
+      hint: "Đường dẫn đầy đủ của một thư mục có sẵn, ví dụ /mnt/backup/helpovi",
       none: "Không có",
       save: "Lưu",
       remove: "Ngừng sao chép",
       unwritable:
-        "Novogent không ghi được vào thư mục này. Hãy kiểm tra xem thư mục có tồn tại và máy chủ có quyền ghi không.",
+        "Helpovi không ghi được vào thư mục này. Hãy kiểm tra xem thư mục có tồn tại và máy chủ có quyền ghi không.",
     },
     s3: {
       title: "Sao chép vào kho S3",
@@ -297,7 +297,7 @@ export const settings: Translated = {
       regionHint: "auto cho Cloudflare R2",
       bucket: "Bucket",
       prefix: "Thư mục trong bucket",
-      prefixHint: "Không bắt buộc, kết thúc bằng /, ví dụ novogent/",
+      prefixHint: "Không bắt buộc, kết thúc bằng /, ví dụ helpovi/",
       accessKeyId: "ID khóa (Access key ID)",
       secretAccessKey: "Khóa bí mật (Secret access key)",
       secretKept: "Để trống để giữ khóa đã lưu",
@@ -316,31 +316,31 @@ export const settings: Translated = {
     restore: {
       title: "Khôi phục",
       footer:
-        "Novogent sao lưu máy chủ này trước để bạn hoàn tác được. Khôi phục sẽ thay dữ liệu của không gian làm việc và đăng xuất mọi người. Bot đã rút khỏi một người sau thời điểm sao lưu sẽ không trở về với người đó. Trên máy tính mới, lúc đầu chỉ chủ sở hữu giữ được Bot của mình. Hoàn tác trong phần “Thay đổi gần đây trong sơ đồ” ở Sơ đồ tổ chức sẽ trả lại Bot cho mọi người cùng lúc.",
+        "Helpovi sao lưu máy chủ này trước để bạn hoàn tác được. Khôi phục sẽ thay dữ liệu của không gian làm việc và đăng xuất mọi người. Bot đã rút khỏi một người sau thời điểm sao lưu sẽ không trở về với người đó. Trên máy tính mới, lúc đầu chỉ chủ sở hữu giữ được Bot của mình. Hoàn tác trong phần “Thay đổi gần đây trong sơ đồ” ở Sơ đồ tổ chức sẽ trả lại Bot cho mọi người cùng lúc.",
       pairing:
-        "Trên từng máy tính đã ghép nối, mở ứng dụng Novogent. Dùng tệp lưu trữ của chính máy đó trong bản sao lưu vừa khôi phục và một mã ghép nối mới từ không gian làm việc.",
+        "Trên từng máy tính đã ghép nối, mở ứng dụng Helpovi. Dùng tệp lưu trữ của chính máy đó trong bản sao lưu vừa khôi phục và một mã ghép nối mới từ không gian làm việc.",
       start: "Khôi phục bản sao lưu",
       startHint: "Từ máy chủ, thư mục, kho lưu trữ hoặc một tệp trên thiết bị này",
       container:
-        "Ở đây Novogent chạy trong container. Khôi phục sẽ dừng container và đưa bản sao lưu vào khi khởi động lại. Docker và Coolify tự khởi động, trừ khi đã tắt chính sách khởi động lại. Khi đó hãy tự khởi động.",
+        "Ở đây Helpovi chạy trong container. Khôi phục sẽ dừng container và đưa bản sao lưu vào khi khởi động lại. Docker và Coolify tự khởi động, trừ khi đã tắt chính sách khởi động lại. Khi đó hãy tự khởi động.",
       noService: {
         title: "Máy chủ này không tự khởi động lại được",
-        body: "Novogent phải dừng để đưa bản sao lưu vào, nhưng ở đây không có dịch vụ nào khởi động lại. Chạy lệnh novogent restore với tệp sao lưu trên máy tính chạy máy chủ.",
+        body: "Helpovi phải dừng để đưa bản sao lưu vào, nhưng ở đây không có dịch vụ nào khởi động lại. Chạy lệnh helpovi restore với tệp sao lưu trên máy tính chạy máy chủ.",
       },
       last: "Lần khôi phục gần nhất",
       stages: {
         fetching: "Đang tải xuống bản sao lưu từ kho lưu trữ",
         opening: "Đang mở bản sao lưu",
         undoPoint: "Đang sao lưu dữ liệu hiện tại để hoàn tác được",
-        stopping: "Đang dừng Novogent và các Bot",
+        stopping: "Đang dừng Helpovi và các Bot",
         hermes: "Đang khôi phục các Bot",
-        database: "Đang khôi phục bản ghi của Novogent",
+        database: "Đang khôi phục bản ghi của Helpovi",
         workspace: "Đang khôi phục thư mục làm việc",
         memory: "Đang khôi phục bộ nhớ",
-        starting: "Đang khởi động lại Novogent",
+        starting: "Đang khởi động lại Helpovi",
       },
       restarting:
-        "Novogent tạm dừng trong lúc khôi phục. Khi Novogent chạy lại, trang này sẽ tự tiếp tục.",
+        "Helpovi tạm dừng trong lúc khôi phục. Khi Helpovi chạy lại, trang này sẽ tự tiếp tục.",
       done: "Máy chủ này đã được khôi phục từ bản sao lưu {{date}}.",
       undo: "Để hoàn tác, khôi phục bản sao lưu tạo ngay trước đó ({{backup}}) bằng cùng khóa khôi phục.",
       changedUndo:
@@ -350,27 +350,27 @@ export const settings: Translated = {
       workspaceAside: "Thư mục làm việc trước đây giờ nằm ở {{folder}} trên máy chủ.",
       memoryFailed: "Không khôi phục được bộ nhớ. Xem cần làm gì trong Cài đặt > Bộ nhớ.",
       signIn:
-        "Novogent đã chạy lại với các tài khoản trong bản sao lưu. Đăng nhập bằng một tài khoản như ở thời điểm đó để xem kết quả khôi phục.",
+        "Helpovi đã chạy lại với các tài khoản trong bản sao lưu. Đăng nhập bằng một tài khoản như ở thời điểm đó để xem kết quả khôi phục.",
       signInAction: "Đăng nhập",
       notBack:
-        "Novogent chưa trở lại. Tải lại trang này sau vài phút. Nếu vẫn chưa có, khởi động Novogent hoặc container chạy Novogent trên máy chủ.",
+        "Helpovi chưa trở lại. Tải lại trang này sau vài phút. Nếu vẫn chưa có, khởi động Helpovi hoặc container chạy Helpovi trên máy chủ.",
       problems: {
         notInstalled: "Máy chủ này không có bản cài đặt nào để khôi phục.",
         noService:
-          "Không có dịch vụ nào khởi động lại máy chủ này sau khi khôi phục. Chạy lệnh novogent restore trên máy tính chạy máy chủ.",
+          "Không có dịch vụ nào khởi động lại máy chủ này sau khi khôi phục. Chạy lệnh helpovi restore trên máy tính chạy máy chủ.",
         busy: "Đang có một lần sao lưu hoặc khôi phục khác. Hãy thử lại khi xong.",
         updating: "Hermes đang cập nhật. Hãy khôi phục khi cập nhật xong.",
         noFile: "Bản sao lưu không còn ở chỗ cũ. Hãy chọn lại.",
         fetch:
           "Không tải được bản sao lưu từ kho lưu trữ. Hãy kiểm tra phần “Sao chép vào kho S3” rồi thử lại.",
         wrongKey: "Khóa khôi phục này không mở được bản sao lưu.",
-        notABackup: "Novogent không xác minh được bản sao lưu này. Hãy chọn một bản đầy đủ khác.",
+        notABackup: "Helpovi không xác minh được bản sao lưu này. Hãy chọn một bản đầy đủ khác.",
         otherVersion:
-          "Bản sao lưu này do phiên bản Novogent hoặc Hermes khác tạo nên không thay đổi gì. Khôi phục bằng phiên bản đã tạo bản sao lưu, rồi cập nhật sau.",
+          "Bản sao lưu này do phiên bản Helpovi hoặc Hermes khác tạo nên không thay đổi gì. Khôi phục bằng phiên bản đã tạo bản sao lưu, rồi cập nhật sau.",
         otherAccess:
-          "Tài khoản hoặc quyền ở đây đã đổi từ khi sao lưu, hoặc bản sao lưu từ không gian làm việc khác, nên không thay đổi gì. Khôi phục vào Novogent mới, trống trước khi có người tạo tài khoản ở đó.",
+          "Tài khoản hoặc quyền ở đây đã đổi từ khi sao lưu, hoặc bản sao lưu từ không gian làm việc khác, nên không thay đổi gì. Khôi phục vào Helpovi mới, trống trước khi có người tạo tài khoản ở đó.",
         undoPoint: "Không sao lưu trước được dữ liệu hiện tại nên chưa khôi phục gì.",
-        hermesRefused: "Hermes từ chối bản sao lưu và không khôi phục gì. Novogent này vẫn như cũ.",
+        hermesRefused: "Hermes từ chối bản sao lưu và không khôi phục gì. Helpovi này vẫn như cũ.",
         failed: "Quá trình khôi phục bị dừng giữa chừng.",
         lost: "Quá trình khôi phục đã kết thúc mà không báo kết quả.",
       },
@@ -385,7 +385,7 @@ export const settings: Translated = {
           "Cần một bản sao lưu đầy đủ để khôi phục không gian làm việc. Hãy chọn bản khác hoặc tải tệp lên.",
         unverified: "Chưa xác minh",
         checkOnOpen:
-          "Tệp này chưa được xác minh. Novogent sẽ kiểm tra tệp bằng khóa khôi phục trước khi thay dữ liệu.",
+          "Tệp này chưa được xác minh. Helpovi sẽ kiểm tra tệp bằng khóa khôi phục trước khi thay dữ liệu.",
         places: {
           here: "Trên máy chủ",
           folder: "Trong thư mục",
@@ -406,20 +406,20 @@ export const settings: Translated = {
         key: "Khóa khôi phục",
         keyHint: "Khóa bạn đã lưu khi bật sao lưu, bắt đầu bằng AGE-SECRET-KEY-PQ-1.",
         warning:
-          "Novogent sẽ sao lưu dữ liệu hiện tại, thay bằng bản này và đăng xuất mọi người. Sau khi khởi động lại, đăng nhập bằng một tài khoản có trong bản sao lưu.",
+          "Helpovi sẽ sao lưu dữ liệu hiện tại, thay bằng bản này và đăng xuất mọi người. Sau khi khởi động lại, đăng nhập bằng một tài khoản có trong bản sao lưu.",
         run: "Khôi phục",
       },
     },
     moving: {
       title: "Chuyển sang máy tính khác",
       steps:
-        "Tạo một bản sao lưu đầy đủ và tắt máy chủ cũ để Bot chỉ chạy ở một nơi. Cài cùng phiên bản Novogent trên máy tính mới. Trước khi có người tạo tài khoản ở đó, chạy novogent restore với tệp sao lưu và khóa khôi phục.",
+        "Tạo một bản sao lưu đầy đủ và tắt máy chủ cũ để Bot chỉ chạy ở một nơi. Cài cùng phiên bản Helpovi trên máy tính mới. Trước khi có người tạo tài khoản ở đó, chạy helpovi restore với tệp sao lưu và khóa khôi phục.",
     },
   },
   remoteAccess: {
     title: "Truy cập từ xa",
     intro:
-      "Cách điện thoại và máy tính khác truy cập Novogent này, ở nhà, ở văn phòng hay bất cứ đâu.",
+      "Cách điện thoại và máy tính khác truy cập Helpovi này, ở nhà, ở văn phòng hay bất cứ đâu.",
     now: "Hiện tại",
     alsoAt: "Cũng mở được tại {{addresses}}.",
     choose: "Đổi thành",
@@ -447,7 +447,7 @@ export const settings: Translated = {
     },
     hostname: "Địa chỉ trên tên miền của bạn",
     hostnameHint:
-      "Ví dụ novogent.example.com, không có https://. Tên miền phải nằm trong tài khoản Cloudflare của bạn.",
+      "Ví dụ helpovi.example.com, không có https://. Tên miền phải nằm trong tài khoản Cloudflare của bạn.",
     signedIn: "Máy tính này đã đăng nhập Cloudflare.",
     signInFirst:
       "Cloudflare cần bạn đăng nhập trước: một liên kết sẽ hiện ở đây, bạn chọn tên miền rồi chấp thuận.",
@@ -456,14 +456,14 @@ export const settings: Translated = {
     tokenStepsSocket:
       "Trong bảng điều khiển Cloudflare, mở Zero Trust, Networks, Tunnels và tạo một tunnel (Cloudflared). Thêm một public hostname có service là unix:{{socket}}, rồi sao chép token từ lệnh cài đặt hiện ở đó: đoạn dài sau --token.",
     token: "Token của tunnel",
-    tokenHint: "Token nằm lại trên máy tính này và chỉ Novogent đọc được.",
+    tokenHint: "Token nằm lại trên máy tính này và chỉ Helpovi đọc được.",
     proxyUrl: "Địa chỉ mọi người sẽ mở",
-    proxyUrlHint: "Ví dụ https://novogent.example.com.",
+    proxyUrlHint: "Ví dụ https://helpovi.example.com.",
     remoteProxy: "Proxy chạy trên máy tính khác",
-    remoteProxyHint: "Khi đó Novogent nhận kết nối từ mạng, không chỉ từ máy tính này.",
+    remoteProxyHint: "Khi đó Helpovi nhận kết nối từ mạng, không chỉ từ máy tính này.",
     proxyAddress: "Địa chỉ IP của máy tính chạy proxy",
     proxyAddressHint:
-      "Ví dụ 192.168.1.10. Novogent giới hạn số lần thử đăng nhập của từng người truy cập và chỉ nhận biết họ qua địa chỉ này.",
+      "Ví dụ 192.168.1.10. Helpovi giới hạn số lần thử đăng nhập của từng người truy cập và chỉ nhận biết họ qua địa chỉ này.",
     leaving:
       "Sau khi thay đổi, địa chỉ của trang này ({{address}}) sẽ ngừng hoạt động. Khi đó hãy mở {{next}}. Máy tính này luôn mở được http://localhost:{{port}}.",
     passkeys:
@@ -484,26 +484,26 @@ export const settings: Translated = {
     signInBody:
       "Mở trang đăng nhập, chọn tên miền rồi chấp thuận. Khi bạn chấp thuận, trang này sẽ tự tiếp tục. Liên kết mở được trên mọi thiết bị.",
     signInOpen: "Mở trang đăng nhập Cloudflare",
-    restarting: "Đã lưu. Novogent đang khởi động lại với địa chỉ mới…",
-    back: "Đã đổi truy cập từ xa. Novogent mở được tại {{address}}.",
-    elsewhere: "Đã lưu. Địa chỉ này ngừng hoạt động từ bây giờ, hãy mở Novogent ở địa chỉ mới.",
+    restarting: "Đã lưu. Helpovi đang khởi động lại với địa chỉ mới…",
+    back: "Đã đổi truy cập từ xa. Helpovi mở được tại {{address}}.",
+    elsewhere: "Đã lưu. Địa chỉ này ngừng hoạt động từ bây giờ, hãy mở Helpovi ở địa chỉ mới.",
     openNew: "Mở {{address}}",
-    later: "Đã lưu. Thay đổi có hiệu lực từ lần khởi động Novogent tiếp theo.",
-    timeout: "Novogent chưa chạy lại. Chờ một lát rồi tải lại trang này.",
+    later: "Đã lưu. Thay đổi có hiệu lực từ lần khởi động Helpovi tiếp theo.",
+    timeout: "Helpovi chưa chạy lại. Chờ một lát rồi tải lại trang này.",
     proxySettings: "Đưa các cài đặt này vào proxy của bạn. Chúng cũng được lưu trong {{folder}}.",
     done: "Xong",
     tryAgain: "Thử lại",
     replaceRecord: "Trỏ về đây",
     notInstalled:
-      "Novogent này chạy không qua trình cài đặt, ví dụ trong container, nên địa chỉ được đặt ở nơi đang chạy.",
+      "Helpovi này chạy không qua trình cài đặt, ví dụ trong container, nên địa chỉ được đặt ở nơi đang chạy.",
     answersAt: "Mở được tại {{addresses}}.",
     problems: {
       busy: "Đang có một thay đổi khác. Hãy thử lại khi xong.",
       notInstalled:
-        "Novogent này chạy không qua trình cài đặt, nên địa chỉ được đặt ở nơi đang chạy.",
-      hostname: "Nhập địa chỉ như novogent.example.com, không có https://.",
+        "Helpovi này chạy không qua trình cài đặt, nên địa chỉ được đặt ở nơi đang chạy.",
+      hostname: "Nhập địa chỉ như helpovi.example.com, không có https://.",
       token: "Có vẻ đây không phải là token của tunnel.",
-      proxyUrl: "Nhập địa chỉ đầy đủ, ví dụ https://novogent.example.com.",
+      proxyUrl: "Nhập địa chỉ đầy đủ, ví dụ https://helpovi.example.com.",
       proxyAddress: "Nhập địa chỉ IP, ví dụ 192.168.1.10.",
       noLanAddress: "Máy tính này không có địa chỉ mạng nội bộ.",
       download:
@@ -530,12 +530,12 @@ export const settings: Translated = {
     working: "Khi Bot làm việc",
     workingHint: "Máy tính không ngủ khi có Bot đang làm việc trên máy.",
     always: "Luôn luôn",
-    alwaysHint: "Máy tính không ngủ chừng nào Novogent còn chạy.",
+    alwaysHint: "Máy tính không ngủ chừng nào Helpovi còn chạy.",
     holding: "Hiện máy sẽ không ngủ.",
     resting: "Hiện máy vẫn có thể ngủ.",
     lid: "Gập máy tính xách tay lại thì máy vẫn ngủ.",
     notHere:
-      "Novogent ở đây chạy trong container nên không ngăn được máy tính ngủ. Hãy chỉnh chế độ ngủ trên máy tính chạy container.",
+      "Helpovi ở đây chạy trong container nên không ngăn được máy tính ngủ. Hãy chỉnh chế độ ngủ trên máy tính chạy container.",
     failed: "Không thay đổi được. Hãy thử lại.",
   },
   health: {
@@ -549,7 +549,7 @@ export const settings: Translated = {
     issuesCount_other: "{{count}} vấn đề",
     issuesFailed: "Không đọc được các vấn đề về cài đặt.",
     codex:
-      "Với mô hình của OpenAI, Codex đang trả lời thay Hermes cho Bot này. Novogent không hỗ trợ cách này: khi đó Bot không dùng được bộ nhớ của mình và các công cụ của Novogent.",
+      "Với mô hình của OpenAI, Codex đang trả lời thay Hermes cho Bot này. Helpovi không hỗ trợ cách này: khi đó Bot không dùng được bộ nhớ của mình và các công cụ của Helpovi.",
     codexLeave: "Dùng Hermes",
     codexLeaveFor: "Dùng Hermes cho {{name}}",
     codexLeft: "Từ câu trả lời tiếp theo, {{name}} sẽ dùng Hermes",
@@ -633,7 +633,7 @@ export const settings: Translated = {
       gateway: "Gateway",
       mcp: "Kết nối",
       update: "Cập nhật Hermes",
-      server: "Máy chủ Novogent",
+      server: "Máy chủ Helpovi",
     },
     levels: {
       all: "Tất cả",
@@ -644,7 +644,7 @@ export const settings: Translated = {
     lines: "Các dòng nhật ký",
     empty: "Không có dòng nào khớp.",
     noServerLog:
-      "Máy chủ này không được cài đặt dưới dạng dịch vụ, nên nhật ký nằm ở nơi đã khởi động Novogent.",
+      "Máy chủ này không được cài đặt dưới dạng dịch vụ, nên nhật ký nằm ở nơi đã khởi động Helpovi.",
     failed: "Không đọc được nhật ký.",
   },
   server: {
@@ -654,10 +654,10 @@ export const settings: Translated = {
     healthy: "Đang chạy tốt",
     degraded: "Cần chú ý",
     hermes: "Hermes",
-    plugin: "Plugin Novogent",
+    plugin: "Plugin Helpovi",
     pluginOff: "Chưa bật",
     pluginStopped:
-      "Các tính năng của không gian làm việc bị ẩn cho đến khi plugin được bật. Trong đoạn chat, hãy nhờ {{name}} bật plugin novogent trong Hermes.",
+      "Các tính năng của không gian làm việc bị ẩn cho đến khi plugin được bật. Trong đoạn chat, hãy nhờ {{name}} bật plugin helpovi trong Hermes.",
     background: "Nhắn tin và việc định kỳ",
     running: "Đang chạy",
     stopped: "Đã dừng",
@@ -701,7 +701,7 @@ export const settings: Translated = {
       "Việc này có thể mất khoảng một phút, sau đó không gian sẽ tự mở. Nếu bạn rời trang này, quá trình thiết lập vẫn tiếp tục và bạn có thể mở không gian làm việc từ Cài đặt.",
     steps: {
       hermes: "Chỗ riêng trong Hermes",
-      plugin: "Kết nối giữa Hermes và Novogent",
+      plugin: "Kết nối giữa Hermes và Helpovi",
       start: "Cơ sở dữ liệu và lần khởi động đầu tiên",
     },
     createFailed:
@@ -727,7 +727,7 @@ export const settings: Translated = {
       unpaired: "Cần ghép nối",
     },
     pending:
-      "Máy tính này chưa nhận việc cho đến khi Novogent kiểm tra xong quy tắc, ngân sách, plugin và quyền truy cập tệp của không gian làm việc.",
+      "Máy tính này chưa nhận việc cho đến khi Helpovi kiểm tra xong quy tắc, ngân sách, plugin và quyền truy cập tệp của không gian làm việc.",
     paused: "Kết nối lại để máy tính này truy cập được không gian làm việc.",
     unpaired: "Tạo mã ghép nối mới để kết nối lại máy tính này.",
     address: "Địa chỉ máy tính",
@@ -736,7 +736,7 @@ export const settings: Translated = {
     seen: "Kết nối lần cuối",
     never: "Chưa lần nào",
     capabilities: "Tính năng có trên máy",
-    pluginFailed: "Không kiểm tra được plugin Novogent.",
+    pluginFailed: "Không kiểm tra được plugin Helpovi.",
     noModules: "Không có mô-đun nào",
     roster: "Danh sách Bot",
     busyInput: "Nhắn tin khi Bot đang làm việc",
@@ -773,7 +773,7 @@ export const settings: Translated = {
     "Việc bảo trì có thể làm gián đoạn cả {{names}}. Hãy kết nối lại các máy tính ngoại tuyến và cập nhật hoặc khắc phục cùng lúc trên những máy dùng chung Hermes.",
   unknownMachine: "máy tính không xác định",
   updates: {
-    title: "Cập nhật Novogent",
+    title: "Cập nhật Helpovi",
     notSetUp: "Phiên bản này chưa có tính năng tự động cập nhật nên không tự tìm phiên bản mới.",
     neverChecked: "Chưa kiểm tra lần nào",
     checked: "Đang dùng bản mới nhất. Kiểm tra lần cuối lúc {{time}}.",
@@ -781,23 +781,23 @@ export const settings: Translated = {
     check: "Kiểm tra ngay",
     checking: "Đang kiểm tra…",
     checkFailed: "Không kiểm tra được. Hãy thử lại.",
-    loadFailed: "Không tải được thông tin cập nhật Novogent.",
+    loadFailed: "Không tải được thông tin cập nhật Helpovi.",
     problem: {
       unreachable:
-        "Lần kiểm tra gần nhất không nhận được phản hồi. Novogent sẽ thử lại trong khoảng một giờ tới.",
+        "Lần kiểm tra gần nhất không nhận được phản hồi. Helpovi sẽ thử lại trong khoảng một giờ tới.",
       refused:
-        "Lần kiểm tra gần nhất tìm thấy nội dung không có chữ ký của nhà phát triển Novogent. Nội dung đó không được sử dụng và phiên bản này vẫn chạy bình thường.",
+        "Lần kiểm tra gần nhất tìm thấy nội dung không có chữ ký của nhà phát triển Helpovi. Nội dung đó không được sử dụng và phiên bản này vẫn chạy bình thường.",
       tooNew:
-        "Có phiên bản mới mà phiên bản này không đọc được. Hãy chạy lệnh novogent update trên máy chủ hoặc cài đặt ứng dụng máy tính mới nhất.",
+        "Có phiên bản mới mà phiên bản này không đọc được. Hãy chạy lệnh helpovi update trên máy chủ hoặc cài đặt ứng dụng máy tính mới nhất.",
       older:
         "Lần kiểm tra gần nhất tìm thấy một phiên bản cũ hơn phiên bản đã thấy trước đó. Phiên bản cũ này không được sử dụng.",
     },
     quiet: {
       unreached:
-        "Đã hai tuần Novogent không kết nối được với địa chỉ cập nhật nên có thể đang thiếu bản cập nhật bảo mật. Hãy kiểm tra kết nối internet của máy chủ.",
-      old: "Đã nhiều tháng Novogent không thấy gì mới. Nếu bạn biết có phiên bản mới hơn, có thể máy chủ này không nhận được bản đó.",
+        "Đã hai tuần Helpovi không kết nối được với địa chỉ cập nhật nên có thể đang thiếu bản cập nhật bảo mật. Hãy kiểm tra kết nối internet của máy chủ.",
+      old: "Đã nhiều tháng Helpovi không thấy gì mới. Nếu bạn biết có phiên bản mới hơn, có thể máy chủ này không nhận được bản đó.",
     },
-    waitingTitle: "Novogent {{version}}",
+    waitingTitle: "Helpovi {{version}}",
     urgency: {
       urgent: "Bản cập nhật bảo mật khẩn cấp",
       security: "Bản cập nhật bảo mật",
@@ -808,18 +808,18 @@ export const settings: Translated = {
     hold: {
       ordinary: "Bản này chờ đến khi bạn cài đặt.",
       hermes:
-        "Bản này cần Hermes {{hermes}} trở lên. Hãy cập nhật Hermes ở bên dưới trước. Cập nhật Hermes thì không hoàn tác được nên Novogent không tự làm bước này.",
+        "Bản này cần Hermes {{hermes}} trở lên. Hãy cập nhật Hermes ở bên dưới trước. Cập nhật Hermes thì không hoàn tác được nên Helpovi không tự làm bước này.",
       shared:
-        "Một Novogent khác trên máy tính này dùng chung Hermes nên bản này không tự cài đặt. Hãy chọn lúc thuận tiện rồi cài đặt ở đây.",
+        "Một Helpovi khác trên máy tính này dùng chung Hermes nên bản này không tự cài đặt. Hãy chọn lúc thuận tiện rồi cài đặt ở đây.",
       off: "Tính năng tự động cài đặt đang tắt nên bản này đang chờ bạn.",
       takenBack: "Có người đã quay lại phiên bản trước nên bản này không tự cài đặt.",
-      failed: "Đã nhiều lần không cài đặt được nên Novogent không tự thử lại bản này.",
+      failed: "Đã nhiều lần không cài đặt được nên Helpovi không tự thử lại bản này.",
     },
     way: {
       container:
-        "Novogent này chạy từ image Docker. Trước khi cập nhật, hãy sao lưu rồi tải về hoặc sao chép lên kho lưu trữ S3. Sau đó cập nhật image ở nơi bạn lưu trữ.",
+        "Helpovi này chạy từ image Docker. Trước khi cập nhật, hãy sao lưu rồi tải về hoặc sao chép lên kho lưu trữ S3. Sau đó cập nhật image ở nơi bạn lưu trữ.",
       noService:
-        "Máy chủ này không có dịch vụ nền nên không tự khởi động lại được. Để có phiên bản mới, hãy chạy lệnh novogent update trên máy chủ.",
+        "Máy chủ này không có dịch vụ nền nên không tự khởi động lại được. Để có phiên bản mới, hãy chạy lệnh helpovi update trên máy chủ.",
       development: "Đây là bản dành cho phát triển. Phiên bản mới đi kèm với mã nguồn.",
       workspace:
         "Không gian làm việc đầu tiên trên máy chủ này phụ trách cập nhật cho tất cả. Mở phần cài đặt của không gian đó để xem.",
@@ -829,18 +829,18 @@ export const settings: Translated = {
     install: "Cài đặt ngay",
     postpone: "Hoãn một ngày",
     installHint:
-      "Novogent sẽ tạm ngừng khoảng một, hai phút trong lúc cài đặt. Các Bot vẫn làm việc bình thường.",
+      "Helpovi sẽ tạm ngừng khoảng một, hai phút trong lúc cài đặt. Các Bot vẫn làm việc bình thường.",
     failedAction: "Không thực hiện được. Trang này đang hiện tình trạng mới nhất.",
     running: {
-      starting: "Đang cài đặt Novogent {{version}}. Đang chuẩn bị…",
-      downloading: "Đang cài đặt Novogent {{version}}. Đang tải xuống…",
-      checking: "Đang cài đặt Novogent {{version}}. Đang kiểm tra tệp đã tải xuống…",
-      installing: "Đang cài đặt Novogent {{version}}. Novogent sẽ tạm ngừng khoảng một, hai phút…",
+      starting: "Đang cài đặt Helpovi {{version}}. Đang chuẩn bị…",
+      downloading: "Đang cài đặt Helpovi {{version}}. Đang tải xuống…",
+      checking: "Đang cài đặt Helpovi {{version}}. Đang kiểm tra tệp đã tải xuống…",
+      installing: "Đang cài đặt Helpovi {{version}}. Helpovi sẽ tạm ngừng khoảng một, hai phút…",
     },
-    lastDone: "Đã cài đặt Novogent {{version}} lúc {{time}}.",
-    lastFailed: "Không cài đặt được Novogent {{version}} lúc {{time}}. {{why}}",
+    lastDone: "Đã cài đặt Helpovi {{version}} lúc {{time}}.",
+    lastFailed: "Không cài đặt được Helpovi {{version}} lúc {{time}}. {{why}}",
     why: {
-      busy: "Khi đó đang có một lần sao lưu hoặc thay đổi khác. Novogent sẽ thử lại.",
+      busy: "Khi đó đang có một lần sao lưu hoặc thay đổi khác. Helpovi sẽ thử lại.",
       download: "Quá trình tải xuống chưa hoàn tất.",
       refused: "Tệp tải xuống không phải là phiên bản có chữ ký nên không được sử dụng.",
       hermes: "Hermes cũ hơn phiên bản cần có.",
@@ -852,30 +852,30 @@ export const settings: Translated = {
       "Bạn sẽ nhận tin nhắn trước và sau mỗi lần cài đặt. Các bản cập nhật khác chờ đến khi bạn cài đặt.",
     automaticFailed: "Không thay đổi được mục này. Hãy thử lại.",
     tell: {
-      willTitle: "Novogent {{version}} sửa một lỗi bảo mật",
+      willTitle: "Helpovi {{version}} sửa một lỗi bảo mật",
       willBody:
         "Bản này tự cài đặt khi các Bot làm xong việc đang dở, sớm nhất {{from}} và muộn nhất {{latest}}. Bạn có thể hoãn trong Cài đặt > Máy chủ.\n\n{{notes}}",
-      newTitle: "Đã có Novogent {{version}}",
+      newTitle: "Đã có Helpovi {{version}}",
       newBody: "Khi nào tiện, hãy vào Cài đặt > Máy chủ để cài đặt.\n\n{{notes}}",
-      needsTitle: "Novogent {{version}} sửa một lỗi bảo mật và đang chờ bạn",
+      needsTitle: "Helpovi {{version}} sửa một lỗi bảo mật và đang chờ bạn",
       needs: {
         hermes:
-          "Bản này cần Hermes {{hermes}} trở lên. Cập nhật Hermes thì không hoàn tác được. Hãy vào Cài đặt > Máy chủ, cập nhật Hermes trước rồi cài đặt Novogent.",
+          "Bản này cần Hermes {{hermes}} trở lên. Cập nhật Hermes thì không hoàn tác được. Hãy vào Cài đặt > Máy chủ, cập nhật Hermes trước rồi cài đặt Helpovi.",
         shared:
-          "Một Novogent khác trên máy tính này dùng chung Hermes nên bản này không tự cài đặt. Hãy chọn lúc thuận tiện rồi vào Cài đặt > Máy chủ để cài đặt.",
+          "Một Helpovi khác trên máy tính này dùng chung Hermes nên bản này không tự cài đặt. Hãy chọn lúc thuận tiện rồi vào Cài đặt > Máy chủ để cài đặt.",
         off: "Tính năng tự động cài đặt đang tắt. Hãy vào Cài đặt > Máy chủ để cài đặt bản này.",
         container:
-          "Novogent này chạy từ image Docker. Trước hết hãy sao lưu trong Cài đặt > Sao lưu và tải về. Sau đó cập nhật image ở nơi bạn lưu trữ.",
-        noService: "Để cài đặt, hãy chạy lệnh novogent update trên máy chủ.",
+          "Helpovi này chạy từ image Docker. Trước hết hãy sao lưu trong Cài đặt > Sao lưu và tải về. Sau đó cập nhật image ở nơi bạn lưu trữ.",
+        noService: "Để cài đặt, hãy chạy lệnh helpovi update trên máy chủ.",
       },
-      doneTitle: "Đã cài đặt Novogent {{version}}",
+      doneTitle: "Đã cài đặt Helpovi {{version}}",
       doneBody: "Bản này thay cho phiên bản {{from}}. Mọi thứ đã chạy lại.",
-      failedTitle: "Không cài đặt được Novogent {{version}}",
+      failedTitle: "Không cài đặt được Helpovi {{version}}",
       failedBody:
-        "Phiên bản {{from}} vẫn đang chạy và Novogent sẽ không tự thử lại. Xem chuyện gì đã xảy ra trong Cài đặt > Máy chủ.",
+        "Phiên bản {{from}} vẫn đang chạy và Helpovi sẽ không tự thử lại. Xem chuyện gì đã xảy ra trong Cài đặt > Máy chủ.",
       failedAgain:
-        "Phiên bản {{from}} vẫn đang chạy. Novogent sẽ tự thử lại. Xem chuyện gì đã xảy ra trong Cài đặt > Máy chủ.",
-      quietTitle: "Novogent có thể đang thiếu bản cập nhật",
+        "Phiên bản {{from}} vẫn đang chạy. Helpovi sẽ tự thử lại. Xem chuyện gì đã xảy ra trong Cài đặt > Máy chủ.",
+      quietTitle: "Helpovi có thể đang thiếu bản cập nhật",
       quietBody:
         "Đã lâu máy chủ này không nhận được thông tin cập nhật mới. Xem lý do trong Cài đặt > Máy chủ.",
     },
@@ -883,19 +883,19 @@ export const settings: Translated = {
   hermesUpdate: {
     start: "Cập nhật",
     startUntested: "Vẫn cập nhật",
-    untested: "Đã có Hermes {{version}}, chưa được thử với Novogent này",
-    untestedAny: "Đã có Hermes mới hơn, chưa được thử với Novogent này",
+    untested: "Đã có Hermes {{version}}, chưa được thử với Helpovi này",
+    untestedAny: "Đã có Hermes mới hơn, chưa được thử với Helpovi này",
     untestedHint:
-      "Phiên bản đã thử sẽ đến cùng một bản cập nhật Novogent. Nếu cập nhật Hermes ngay, một số phần của Novogent có thể ngừng hoạt động, và Novogent không đưa Hermes về bản cũ được.",
-    ahead: "Hermes {{version}} mới hơn bản đã thử với Novogent này",
+      "Phiên bản đã thử sẽ đến cùng một bản cập nhật Helpovi. Nếu cập nhật Hermes ngay, một số phần của Helpovi có thể ngừng hoạt động, và Helpovi không đưa Hermes về bản cũ được.",
+    ahead: "Hermes {{version}} mới hơn bản đã thử với Helpovi này",
     aheadFine:
-      "Mọi thứ Novogent cần ở Hermes vẫn còn đủ. Nếu Hermes thay đổi cách hoạt động, thay đổi đó không hiện ở đây.",
-    aheadUnknown: "Novogent chưa kiểm tra được Hermes có còn đủ những gì Novogent cần không.",
+      "Mọi thứ Helpovi cần ở Hermes vẫn còn đủ. Nếu Hermes thay đổi cách hoạt động, thay đổi đó không hiện ở đây.",
+    aheadUnknown: "Helpovi chưa kiểm tra được Hermes có còn đủ những gì Helpovi cần không.",
     aheadAffected:
-      "Các phần sau có thể không hoạt động cho đến khi Novogent được cập nhật: {{parts}}. Hermes không còn cung cấp một thứ mà chúng cần.",
+      "Các phần sau có thể không hoạt động cho đến khi Helpovi được cập nhật: {{parts}}. Hermes không còn cung cấp một thứ mà chúng cần.",
     part: {
       connection: "kết nối với Hermes",
-      plugin: "plugin của Novogent trong Hermes",
+      plugin: "plugin của Helpovi trong Hermes",
       chat: "đoạn chat",
       bots: "Bot",
       groups: "nhóm",
@@ -924,33 +924,32 @@ export const settings: Translated = {
     cancel: "Hủy cập nhật",
     cancelling: "Đang hủy cập nhật…",
     updating: "Đang cập nhật Hermes…",
-    fitting: "Đã cập nhật Hermes. Novogent đang chuẩn bị để dùng bản mới…",
+    fitting: "Đã cập nhật Hermes. Helpovi đang chuẩn bị để dùng bản mới…",
     steps: "Các bước của Hermes",
     passed: "Lựa chọn này không còn nữa.",
-    restarting: "Đã cài đặt Hermes mới. Novogent đang khởi động lại để dùng bản này…",
-    restartingVersion:
-      "Đã cài đặt Hermes {{version}}. Novogent đang khởi động lại để dùng bản này…",
+    restarting: "Đã cài đặt Hermes mới. Helpovi đang khởi động lại để dùng bản này…",
+    restartingVersion: "Đã cài đặt Hermes {{version}}. Helpovi đang khởi động lại để dùng bản này…",
     done: "Hermes mới đã sẵn sàng và các Bot đã hoạt động trở lại.",
     doneVersion: "Hermes {{version}} đã sẵn sàng và các Bot đã hoạt động trở lại.",
     note: "Hermes còn một việc cần bạn làm:",
     notReached:
-      "Đã cập nhật Hermes nhưng Novogent chưa kết nối được. Hãy khắc phục kết nối để dùng lại.",
+      "Đã cập nhật Hermes nhưng Helpovi chưa kết nối được. Hãy khắc phục kết nối để dùng lại.",
     failed: "Chưa cập nhật xong. Nếu có Bot không trả lời, hãy khắc phục kết nối.",
     refused: "Hermes không bắt đầu cập nhật.",
-    lost: "Novogent không theo dõi được quá trình cập nhật nữa. Hãy kiểm tra lại sau giây lát, và khắc phục kết nối nếu có Bot không trả lời.",
+    lost: "Helpovi không theo dõi được quá trình cập nhật nữa. Hãy kiểm tra lại sau giây lát, và khắc phục kết nối nếu có Bot không trả lời.",
     cancelled: "Đã hủy cập nhật. Không có gì thay đổi.",
     notInstalled:
-      "Máy chủ này không chạy từ bản cài đặt mà Novogent cập nhật được, nên hãy cập nhật Hermes ở nơi đã cài đặt.",
+      "Máy chủ này không chạy từ bản cài đặt mà Helpovi cập nhật được, nên hãy cập nhật Hermes ở nơi đã cài đặt.",
     elsewhere:
       "Hermes này được cập nhật cùng nền tảng đang chạy, ví dụ image của container, chứ không phải từ đây.",
     hermesSays: "Hermes báo gì",
   },
   whatsNew: {
     title: "Có gì mới",
-    heading: "Có gì mới trong Novogent {{version}}",
-    intro: "Novogent đã được cập nhật. Đây là những điểm mới.",
+    heading: "Có gì mới trong Helpovi {{version}}",
+    intro: "Helpovi đã được cập nhật. Đây là những điểm mới.",
     row: "Có gì mới",
-    rowHint: "Điểm mới trong phiên bản Novogent này",
+    rowHint: "Điểm mới trong phiên bản Helpovi này",
     done: "Đã hiểu",
     open: "Mở",
     notes: {
@@ -1020,11 +1019,11 @@ export const settings: Translated = {
       },
       securityUpdates: {
         title: "Bản cập nhật bảo mật tự cài đặt",
-        body: "Novogent giờ tự cài đặt bản cập nhật bảo mật và báo cho chủ sở hữu. Ở nơi không tự cài đặt được, chẳng hạn trong Docker, chủ sở hữu sẽ thấy thông báo cho biết cần làm gì. Chủ sở hữu có thể tắt tính năng này trong Cài đặt > Máy chủ.",
+        body: "Helpovi giờ tự cài đặt bản cập nhật bảo mật và báo cho chủ sở hữu. Ở nơi không tự cài đặt được, chẳng hạn trong Docker, chủ sở hữu sẽ thấy thông báo cho biết cần làm gì. Chủ sở hữu có thể tắt tính năng này trong Cài đặt > Máy chủ.",
       },
       botsCall: {
         title: "Bot có thể gọi cho bạn",
-        body: "Bot gọi cho bạn ngay trong Novogent khi bạn đã yêu cầu hoặc khi có chuyện quan trọng. Bạn chọn Bot nào được gọi và gọi vào lúc nào.",
+        body: "Bot gọi cho bạn ngay trong Helpovi khi bạn đã yêu cầu hoặc khi có chuyện quan trọng. Bạn chọn Bot nào được gọi và gọi vào lúc nào.",
       },
       setupInChat: {
         title: "Thiết lập bằng cách chat với Bot",
@@ -1036,7 +1035,7 @@ export const settings: Translated = {
       },
       cardsEverywhere: {
         title: "Thẻ do Bot vẽ hiện ra ngay",
-        body: "Thẻ do Bot vẽ không còn phải chờ phông chữ hay kiểu dáng từ trang web khác, và vẫn hiện khi bạn mở Novogent ở địa chỉ không có https.",
+        body: "Thẻ do Bot vẽ không còn phải chờ phông chữ hay kiểu dáng từ trang web khác, và vẫn hiện khi bạn mở Helpovi ở địa chỉ không có https.",
       },
       repliesStay: {
         title: "Câu trả lời nằm yên tại chỗ",
@@ -1044,7 +1043,7 @@ export const settings: Translated = {
       },
       onAMac: {
         title: "Đã thử trên máy Mac",
-        body: "Novogent đã chạy thử trên máy Mac dùng chip Apple: ứng dụng máy tính, máy chủ chạy nền, các bản cập nhật và Cloudflare Tunnel.",
+        body: "Helpovi đã chạy thử trên máy Mac dùng chip Apple: ứng dụng máy tính, máy chủ chạy nền, các bản cập nhật và Cloudflare Tunnel.",
       },
       pullToRefresh: {
         title: "Kéo để tải lại trên điện thoại",
@@ -1131,7 +1130,7 @@ export const settings: Translated = {
     chatsLine: "Trong Hermes trên máy chủ này.",
     license: "Giấy phép",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Dùng cho mục đích thương mại cần giấy phép thương mại từ Novogent.",
+      "PolyForm Noncommercial 1.0.0. Dùng cho mục đích thương mại cần giấy phép thương mại từ Helpovi.",
     diagnostics: "Tải xuống tệp chẩn đoán",
     diagnosticsPreparing: "Đang chuẩn bị…",
     diagnosticsFooter:

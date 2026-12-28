@@ -6,8 +6,8 @@ import {
   type ColleagueState,
   type ReceivedRequest,
   type SentRequest,
-} from "@novogent/api/schemas/colleagues";
-import type { HistoryItem } from "@novogent/api/schemas/chat";
+} from "@helpovi/api/schemas/colleagues";
+import type { HistoryItem } from "@helpovi/api/schemas/chat";
 
 import { addDays, weekdayOf } from "../reader-clock.ts";
 

@@ -1,9 +1,5 @@
-import type {
-  PrivateChoice,
-  TemplateShare,
-  TemplateSources,
-} from "@novogent/api/schemas/templates";
-import { joinList, useLanguage, useTranslation } from "@novogent/i18n";
+import type { PrivateChoice, TemplateShare, TemplateSources } from "@helpovi/api/schemas/templates";
+import { joinList, useLanguage, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 

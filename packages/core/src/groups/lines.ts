@@ -1,6 +1,6 @@
-import type { Group, GroupItem, GroupSettings, GroupStatus } from "@novogent/api/schemas/groups";
-import type { Nameable } from "@novogent/api/schemas/named-people";
-import { MARKED_UNREAD } from "@novogent/api/schemas/seen";
+import type { Group, GroupItem, GroupSettings, GroupStatus } from "@helpovi/api/schemas/groups";
+import type { Nameable } from "@helpovi/api/schemas/named-people";
+import { MARKED_UNREAD } from "@helpovi/api/schemas/seen";
 
 import { readableLine } from "../chat/markdown.ts";
 import { addressed, toNames, type Mentionable } from "./mentions.ts";

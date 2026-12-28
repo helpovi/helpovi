@@ -1,11 +1,11 @@
-import type { DocumentsState } from "@novogent/api/schemas/documents";
-import { fileSize } from "@novogent/core";
-import { useDocuments, useReadiness, useSetUpDocuments } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { DocumentsState } from "@helpovi/api/schemas/documents";
+import { fileSize } from "@helpovi/core";
+import { useDocuments, useReadiness, useSetUpDocuments } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { CircleCheck, Info, TriangleAlert } from "lucide-react-native";
 import { useRef } from "react";
 import { View } from "react-native";
@@ -46,7 +46,7 @@ function SetupProgress({ setup }: { setup: Running }) {
   );
 }
 
-/** The way to the main Bot where Novogent has no program to bring to this server. */
+/** The way to the main Bot where Helpovi has no program to bring to this server. */
 function AskMainBot({ onAsk }: { onAsk: (botId: string) => void }) {
   const { t } = useTranslation();
   const { main, mainName } = useReadiness();

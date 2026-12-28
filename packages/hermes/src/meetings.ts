@@ -14,14 +14,14 @@ import { assertProfileName } from "./profile-name";
 import { refreshPromptsAfterSave } from "./profiles";
 
 // The notes of one Google Meet call. Hermes's official plugin joins the call and reads Google's
-// captions, but tells nobody in it; Novogent's own plugin runs that bot, holds it until the notice
+// captions, but tells nobody in it; Helpovi's own plugin runs that bot, holds it until the notice
 // stands in the call's chat, and answers these routes.
 
 const run = promisify(execFile);
 
 /** Hermes's official plugin, by its name in the catalog. */
 const MEET_PLUGIN = "google-meet";
-const COMMAND = "novogent-meeting";
+const COMMAND = "helpovi-meeting";
 const STEP_TIMEOUT_MS = 15 * 60_000;
 const CHECK_TIMEOUT_MS = 60_000;
 /** The plugin waits up to ten seconds for the Bot to leave before it ends its process. */

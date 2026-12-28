@@ -20,7 +20,7 @@ async function ask(page: Page, input: object): Promise<void> {
   const action = JSON.stringify({ action: "waits.set", input });
   const composer = page.locator("#composer");
   await expect(composer).toBeVisible({ timeout: 60_000 });
-  await composer.fill(`Tell me when [[scenario: call run_novogent_action|${action}]]`);
+  await composer.fill(`Tell me when [[scenario: call run_helpovi_action|${action}]]`);
   await composer.press("Enter");
 }
 

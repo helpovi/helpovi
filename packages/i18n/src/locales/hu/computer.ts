@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Állíts be számítógépet a Botjaidnak",
     body: "Minden Bot kap egy kis saját asztalt a szerveren, ez körülbelül 200 MB, és csak egyszer kell telepíteni. Utána nézheted, hogyan dolgoznak, és átveheted az irányítást, ha szükségük van rád.",
     member:
-      "{{name}} még nem kapott számítógépet. Aki a Novogentet telepítette, ezen az oldalon hozzáadhatja.",
+      "{{name}} még nem kapott számítógépet. Aki a Helpovit telepítette, ezen az oldalon hozzáadhatja.",
     whatTitle: "Mit telepít",
     what: "Egy virtuális képernyőt és egy könnyű asztali környezetet (TigerVNC és Xfce) a szerver saját csomagkezelőjéből. Semmi sem fut, amíg be nem kapcsolod egy Bot számítógépét.",
     start: "Beállítás",
@@ -186,7 +186,7 @@ export const computer: Translated = {
     needs: {
       docker: "Ehhez a szerveren telepített és futó Docker vagy Podman kell.",
       dockerUnreachable:
-        "A Docker nem érhető el onnan, ahol a Novogent fut, például egy olyan konténerből, amelynek nincs saját Dockere.",
+        "A Docker nem érhető el onnan, ahol a Helpovi fut, például egy olyan konténerből, amelynek nincs saját Dockere.",
       ssh: "Ehhez a másik számítógép címe és egy felhasználónév kell, amellyel bejelentkezik.",
       modal: "Ehhez Modal-fiókkulcs kell a szerveren.",
       daytona: "Ehhez Daytona-fiókkulcs kell a szerveren.",

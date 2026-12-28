@@ -1,6 +1,6 @@
-import { useTranslation } from "@novogent/i18n";
-import { Page } from "@novogent/ui-native/components/page";
-import { Segmented } from "@novogent/ui-native/components/segmented";
+import { useTranslation } from "@helpovi/i18n";
+import { Page } from "@helpovi/ui-native/components/page";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
 import { router, useLocalSearchParams } from "expo-router";
 
 import { BetweenBots } from "@/components/activity/between-bots";

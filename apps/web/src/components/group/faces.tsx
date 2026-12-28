@@ -1,5 +1,5 @@
-import type { BotFaceState } from "@novogent/tokens";
-import { cn } from "@novogent/ui/lib/utils";
+import type { BotFaceState } from "@helpovi/tokens";
+import { cn } from "@helpovi/ui/lib/utils";
 
 import { BotFace } from "@/components/bot-face";
 

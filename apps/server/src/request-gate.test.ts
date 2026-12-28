@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { BOT_FILE_MAX_BYTES } from "@novogent/api/schemas/bots";
-import { UPLOAD_CHUNK_BYTES } from "@novogent/api/schemas/files";
+import { BOT_FILE_MAX_BYTES } from "@helpovi/api/schemas/bots";
+import { UPLOAD_CHUNK_BYTES } from "@helpovi/api/schemas/files";
 import { onError, ORPCError, os, ValidationError } from "@orpc/server";
 
 import { RPCHandler } from "@orpc/server/fetch";

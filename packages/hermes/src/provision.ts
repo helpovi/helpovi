@@ -35,7 +35,7 @@ async function change<T>(
   assertProfileName(name);
   if (name === "default") throw conflict();
   const root = await realpath(hermesRoot(hub.install));
-  const dir = join(root, "novogent");
+  const dir = join(root, "helpovi");
   const path = join(dir, `making-${name}.json`);
   return writeInOrder(path, async () => {
     await mkdir(dir, { recursive: true });
@@ -93,7 +93,7 @@ export async function begin(
   });
 }
 
-/** Whether Novogent is still making this Bot, whose own steps give it the plugin. */
+/** Whether Helpovi is still making this Bot, whose own steps give it the plugin. */
 export const beingMade = (hub: HermesHub, name: string, expected: string): Promise<boolean> =>
   name === "default"
     ? Promise.resolve(false)
@@ -102,7 +102,7 @@ export const beingMade = (hub: HermesHub, name: string, expected: string): Promi
         value: previous?.proof === expected && !previous.done.includes("company"),
       }));
 
-/** Only a profile Novogent was creating can finish plugin setup before the peer is admitted. */
+/** Only a profile Helpovi was creating can finish plugin setup before the peer is admitted. */
 export async function finishPlugin(
   hub: HermesHub,
   name: string,

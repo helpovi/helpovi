@@ -67,19 +67,19 @@ test("a linked picture offers both, and one from this computer is copied, never 
   const picture = { mediaType: "image", hasImageContents: true } as const;
   const linked = await menuOn({
     ...picture,
-    linkURL: "https://novogent.test/a",
-    srcURL: "https://novogent.test/a.png",
+    linkURL: "https://helpovi.test/a",
+    srcURL: "https://helpovi.test/a.png",
   });
   assert.deepEqual(linked.labels, ["Copy link", "-", "Copy image", "Save image…"]);
   linked.press("Copy link");
   linked.press("Copy image");
   linked.press("Save image…");
   assert.deepEqual(linked.done, [
-    "text https://novogent.test/a",
+    "text https://helpovi.test/a",
     "image 4,8",
-    "save https://novogent.test/a.png",
+    "save https://helpovi.test/a.png",
   ]);
-  const local = await menuOn({ ...picture, srcURL: "novogent-picture://picture?path=/a.png" });
+  const local = await menuOn({ ...picture, srcURL: "helpovi-picture://picture?path=/a.png" });
   assert.deepEqual(local.labels, ["Copy image"]);
 });
 

@@ -1,6 +1,6 @@
-import { messageClock } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Text } from "@novogent/ui-native/components/text";
+import { messageClock } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useMemo } from "react";
 import { View } from "react-native";
 
@@ -8,7 +8,7 @@ import { BotFace } from "@/components/bot-face";
 import { PersonMark } from "@/components/marks";
 import { useSession } from "@/lib/session";
 
-export { usePeoplePictures } from "@novogent/core/queries";
+export { usePeoplePictures } from "@helpovi/core/queries";
 
 /**
  * What opens a run of a Bot's replies in a chat or a group: its face, its name, then the clock the

@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Slipp her",
   cardMenu: "Valg for {{title}}",
   loadError: "Kunne ikke laste inn tavlen.",
-  unreachable: "Får ikke kontakt med tavlen akkurat nå. Novogent prøver igjen.",
+  unreachable: "Får ikke kontakt med tavlen akkurat nå. Helpovi prøver igjen.",
   offline: "Noen tavler er ikke tilgjengelige. Oppgavelisten kan være ufullstendig.",
   tasksUnavailable: "Oppgavene er ikke tilgjengelige",
   unknownBot: "Ukjent Bot",
@@ -307,7 +307,7 @@ export const board: Translated = {
       "Sendt tilbake. Angre legger oppgavene tilbake der de var, men fortsetter ikke arbeid som ble stoppet.",
     undone: "Oppgavene er tilbake der de var",
     undoUnread:
-      "Oppgaven er ferdig igjen. Novogent kunne ikke se hvilke senere oppgaver som begynte på nytt, så sjekk tavlen.",
+      "Oppgaven er ferdig igjen. Helpovi kunne ikke se hvilke senere oppgaver som begynte på nytt, så sjekk tavlen.",
     undoPart_one: "Én oppgave kunne ikke legges tilbake. Sjekk den på tavlen.",
     undoPart_other: "{{count}} oppgaver kunne ikke legges tilbake. Sjekk dem på tavlen.",
   },

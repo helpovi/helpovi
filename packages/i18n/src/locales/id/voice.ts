@@ -53,11 +53,11 @@ export const voice: Translated = {
   listenTo: "Dengarkan {{name}}",
   problems: {
     micDenied:
-      "Novogent tidak bisa memakai mikrofon. Izinkan untuk situs ini di pengaturan browser, lalu coba lagi.",
+      "Helpovi tidak bisa memakai mikrofon. Izinkan untuk situs ini di pengaturan browser, lalu coba lagi.",
     micMissing: "Mikrofon tidak ditemukan. Sambungkan mikrofon, lalu coba lagi.",
     micBusy: "Mikrofon sedang dipakai aplikasi lain. Tutup aplikasi itu, lalu coba lagi.",
     micInsecure:
-      "Browser hanya mengizinkan mikrofon di halaman yang aman. Buka Novogent lewat https, lalu coba lagi.",
+      "Browser hanya mengizinkan mikrofon di halaman yang aman. Buka Helpovi lewat https, lalu coba lagi.",
     micFailed: "Gagal menyalakan mikrofon. Coba lagi.",
     notSetUp: "Ketik dengan suara belum disiapkan. Anda tetap bisa mengetik.",
     nothingHeard: "Tidak ada suara yang terdengar. Coba lagi, sedikit lebih dekat ke mikrofon.",
@@ -138,9 +138,9 @@ export const voice: Translated = {
     useKeyAll: "Pakai untuk semua Bot",
     checking: "Memeriksa…",
     keyPrivacy:
-      "Hermes menyimpan kunci ini hanya untuk {{name}}. Novogent tidak akan menampilkannya lagi.",
+      "Hermes menyimpan kunci ini hanya untuk {{name}}. Helpovi tidak akan menampilkannya lagi.",
     keyPrivacyAll:
-      "Hermes menyimpan kunci ini untuk semua Bot di semua komputer. Novogent tidak akan menampilkannya lagi.",
+      "Hermes menyimpan kunci ini untuk semua Bot di semua komputer. Helpovi tidak akan menampilkannya lagi.",
     keyRejected: "Kunci itu tidak berfungsi. Periksa, lalu tempel lagi.",
     keyNeeded: "Tempel kunci untuk suara ini dulu.",
     failed: "Gagal mengganti suara. Coba lagi.",
@@ -150,7 +150,7 @@ export const voice: Translated = {
     saved: "Suara {{name}} disimpan · {{voice}}",
     savedAll: "Suara semua Bot disimpan · {{voice}}",
     hello: "Hai, saya {{name}}. Seperti ini suara saya.",
-    member: "Suara dipilih oleh orang yang menyiapkan Novogent.",
+    member: "Suara dipilih oleh orang yang menyiapkan Helpovi.",
     loadError: "Tidak bisa membaca pengaturan suara. Pastikan Hermes berjalan, lalu coba lagi.",
   },
 };

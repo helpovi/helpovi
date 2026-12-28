@@ -7,7 +7,7 @@ export const installer: Translated = {
     cancelled:
       "Dihentikan. Langkah yang sudah selesai tetap tersimpan. Jalankan lagi perintah ini untuk melanjutkan.",
     needsAnswer:
-      "Belum ada jawaban untuk “{{question}}”. Jalankan perintah ini di terminal, atau berikan jawabannya sebagai opsi (novogent help).",
+      "Belum ada jawaban untuk “{{question}}”. Jalankan perintah ini di terminal, atau berikan jawabannya sebagai opsi (helpovi help).",
   },
   companion: {
     title: "Hubungkan Hermes ke ruang kerja yang sudah ada",
@@ -36,7 +36,7 @@ export const installer: Translated = {
     foreign: "Nama ini milik ruang kerja lain. Pilih nama baru.",
     busy: "Instalasi Hermes ini sedang ditautkan atau dalam pemeliharaan. Tunggu sampai selesai.",
     protected:
-      "Folder ini berisi instalasi Hermes yang terpisah. Hapus Novogent tanpa menghapus datanya.",
+      "Folder ini berisi instalasi Hermes yang terpisah. Hapus Helpovi tanpa menghapus datanya.",
     options:
       "Pemeliharaan koneksi ini tidak perlu memperbarui Hermes atau menghapus datanya. Jangan sertakan --hermes dan --purge.",
     missing:
@@ -48,7 +48,7 @@ export const installer: Translated = {
     older:
       "Paket ini lebih lama daripada versi yang terinstal. Jalankan rollback dengan nama instalasi yang sama.",
     affected: "Perubahan ini berdampak pada {{bots}} di instalasi {{name}}.",
-    maintained: "{{name}} terhubung kembali ke ruang kerja dengan Novogent {{version}}.",
+    maintained: "{{name}} terhubung kembali ke ruang kerja dengan Helpovi {{version}}.",
     removed:
       "Layanan koneksi dan versi yang terinstal sudah dihapus. Folder data Hermes, penautan, dan ruang kerja tetap utuh.",
     maintenanceFailed:
@@ -65,10 +65,10 @@ export const installer: Translated = {
   },
   help: {
     companion: "Hubungkan instalasi Hermes terpisah ke ruang kerja yang sudah ada",
-    usage: "Cara pakai: novogent <command> [opsi]",
-    onboard: "Instal Novogent di komputer ini, atau jalankan ulang instalasinya",
+    usage: "Cara pakai: helpovi <command> [opsi]",
+    onboard: "Instal Helpovi di komputer ini, atau jalankan ulang instalasinya",
     doctor: "Periksa komputer ini, Hermes, dan instalasinya tanpa mengubah apa pun",
-    repair: "Cari Hermes lagi dan atasi yang menghalangi koneksi Novogent ke sana",
+    repair: "Cari Hermes lagi dan atasi yang menghalangi koneksi Helpovi ke sana",
     status: "Tampilkan info instalasi, termasuk apakah server merespons",
     control: "Jalankan, hentikan, atau mulai ulang server (beserta tunnel-nya)",
     logs: "Tampilkan output server; -f untuk terus mengikutinya, --tunnel untuk output tunnel",
@@ -77,17 +77,17 @@ export const installer: Translated = {
     updateCheck:
       "Coba pembaruan pada salinan data dan tampilkan apa yang akan terjadi; versi yang berjalan tidak diubah",
     rollback: "Kembali ke versi yang terinstal sebelum ini",
-    connect: "Ubah cara orang membuka Novogent",
+    connect: "Ubah cara orang membuka Helpovi",
     quick: "Buka alamat publik sementara tanpa akun Cloudflare, sampai Ctrl+C ditekan",
     serve: "Jalankan server di terminal ini (perintah yang dipakai layanan)",
     uninstall: "Hapus layanan dan versi yang terinstal; --purge juga menghapus datanya",
     backup: "Cadangkan seluruh instalasi sekarang, sama seperti pencadangan terjadwal",
     restore: "Ganti data instalasi ini dengan isi cadangan; kunci pemulihannya akan diminta",
     options: "Opsi:",
-    home: "Folder instalasi (default ~/.novogent)",
+    home: "Folder instalasi (default ~/.helpovi)",
     lang: "Bahasa pesan di terminal",
     yes: "Jangan tanyakan apa pun, pakai jawaban default untuk setiap pertanyaan",
-    access: "Cara orang membuka Novogent, tanpa ditanya",
+    access: "Cara orang membuka Helpovi, tanpa ditanya",
     memory: "Siapkan Honcho untuk memori di Docker, atau tidak, tanpa ditanya",
   },
   system: {
@@ -97,10 +97,10 @@ export const installer: Translated = {
     lowMemory: "RAM komputer ini kurang dari 2 GB. Bot bisa berjalan lambat atau berhenti.",
     lowDisk: "Ruang disk yang kosong kurang dari 5 GB.",
     inContainer:
-      "Tampaknya ini container. Di dalam container, image Novogent (deploy/docker) lebih mudah dipakai.",
+      "Tampaknya ini container. Di dalam container, image Helpovi (deploy/docker) lebih mudah dipakai.",
   },
   node: {
-    looking: "Mencari Node untuk menjalankan server Novogent",
+    looking: "Mencari Node untuk menjalankan server Helpovi",
     hermes: "Node {{version}} dari Hermes",
     system: "Node {{version}} di komputer ini ({{path}})",
     installing: "Meminta Hermes menginstal Node miliknya",
@@ -114,18 +114,18 @@ export const installer: Translated = {
     disk: "Disk: {{free}} GB kosong",
     service: "Layanan latar belakang: {{manager}}",
     serviceNone:
-      "Tidak ada pengelola layanan latar belakang; Novogent hanya berjalan selama terminalnya terbuka",
+      "Tidak ada pengelola layanan latar belakang; Helpovi hanya berjalan selama terminalnya terbuka",
     linger:
-      "Layanan milik {{user}} berhenti saat keluar dari sesi. Agar Novogent tetap berjalan, jalankan sekali: sudo loginctl enable-linger {{user}}",
+      "Layanan milik {{user}} berhenti saat keluar dari sesi. Agar Helpovi tetap berjalan, jalankan sekali: sudo loginctl enable-linger {{user}}",
     container: "Berjalan di dalam container",
     root: "Berjalan sebagai root. Akun biasa lebih aman untuk Bot.",
     tools: "Ditemukan: {{tools}}",
     hermesNone: "Tidak ada Hermes di komputer ini",
     hermesWsl:
-      "Ada Hermes yang terinstal di dalam Linux di komputer ini (WSL): {{path}}. Novogent memerlukan Hermes di Windows sendiri. Untuk memindahkan agennya, jalankan hermes backup di Linux, lalu setelah Hermes terinstal di Windows, jalankan hermes import di sana dengan file yang dibuatnya.",
+      "Ada Hermes yang terinstal di dalam Linux di komputer ini (WSL): {{path}}. Helpovi memerlukan Hermes di Windows sendiri. Untuk memindahkan agennya, jalankan hermes backup di Linux, lalu setelah Hermes terinstal di Windows, jalankan hermes import di sana dengan file yang dibuatnya.",
     hermesBroken: "tidak bisa berjalan: {{error}}",
     hermesMethod: "diinstal dengan {{method}} di {{dir}}",
-    hermesOld: "lebih lama dari {{min}}, versi Hermes terlama yang didukung Novogent",
+    hermesOld: "lebih lama dari {{min}}, versi Hermes terlama yang didukung Helpovi",
     hermesNoClient: "Hermes ini tidak punya klien gateway untuk Node; perbarui dulu",
     hermesDesktop: "Aplikasi desktop Hermes terinstal: {{path}}",
     hermesContainer: "Ada container Hermes yang berjalan: {{name}}",
@@ -136,9 +136,9 @@ export const installer: Translated = {
     homeNoModel: "Belum ada model yang dipilih",
     homeGatewayUp: "Gateway berjalan (v{{version}})",
     homeGatewayDown: "Gateway tidak berjalan",
-    homePluginOn: "Plugin Novogent aktif ({{target}})",
-    homePluginOff: "Plugin Novogent sudah tertaut tetapi nonaktif ({{target}})",
-    homeBotMode: "Sudah berisi Bot Novogent",
+    homePluginOn: "Plugin Helpovi aktif ({{target}})",
+    homePluginOff: "Plugin Helpovi sudah tertaut tetapi nonaktif ({{target}})",
+    homeBotMode: "Sudah berisi Bot Helpovi",
   },
   hermes: {
     title: "Hermes",
@@ -154,34 +154,33 @@ export const installer: Translated = {
     folderQuestion: "Hermes Anda ada di folder mana?",
     folderEmpty:
       "Folder ini tidak berisi Hermes. Pilih folder yang berisi config.yaml milik Hermes.",
-    folderTaken: "Folder ini milik Novogent yang terinstal di komputer ini. Pilih folder lain.",
+    folderTaken: "Folder ini milik Helpovi yang terinstal di komputer ini. Pilih folder lain.",
     folderNoProgram:
       "Folder ini berisi agen sebuah Hermes, tetapi tidak berisi program yang menjalankannya. Pilih folder lain. Untuk mempertahankan agen ini, batalkan, mulai lagi, instal Hermes baru, dan sebutkan folder ini saat ditanya tempat tinggal Bot.",
     stop: "Berhenti di sini",
     stopHint: "Instal Hermes sendiri, lalu jalankan lagi",
-    missingQuestion:
-      "Tidak ada Hermes yang bisa dipakai Novogent di komputer ini. Instal sekarang?",
+    missingQuestion: "Tidak ada Hermes yang bisa dipakai Helpovi di komputer ini. Instal sekarang?",
     namedBroken:
-      "Hermes yang dipilih untuk Novogent tidak bisa berjalan ({{bin}}: {{problem}}). Tidak ada yang diubah. Perbaiki Hermes itu atau pilih yang lain, lalu jalankan lagi.",
+      "Hermes yang dipilih untuk Helpovi tidak bisa berjalan ({{bin}}: {{problem}}). Tidak ada yang diubah. Perbaiki Hermes itu atau pilih yang lain, lalu jalankan lagi.",
     namedNoClient:
-      "Hermes yang dipilih untuk Novogent ({{bin}}) tidak punya klien gateway untuk Novogent. Tidak ada yang diubah. Perbarui Hermes itu atau pilih yang lain, lalu jalankan lagi.",
-    stopped: "Dihentikan. Instal Hermes ({{url}}), lalu jalankan lagi novogent onboard.",
+      "Hermes yang dipilih untuk Helpovi ({{bin}}) tidak punya klien gateway untuk Helpovi. Tidak ada yang diubah. Perbarui Hermes itu atau pilih yang lain, lalu jalankan lagi.",
+    stopped: "Dihentikan. Instal Hermes ({{url}}), lalu jalankan lagi helpovi onboard.",
     stopped_app:
-      "Dihentikan. Instal Hermes ({{url}}), lalu ulangi instalasi Novogent di komputer ini.",
+      "Dihentikan. Instal Hermes ({{url}}), lalu ulangi instalasi Helpovi di komputer ini.",
     updating: "Memperbarui Hermes dengan pembaru bawaannya",
     updateFailed: "Pembaruan Hermes berakhir dengan kode {{code}}.",
     installing: "Menjalankan penginstal Hermes ({{url}})",
     installFailed: "Penginstal Hermes berakhir dengan kode {{code}}.",
     installerChanged:
-      "Unduhan penginstal Hermes bukan yang diharapkan Novogent ({{url}}). Tidak ada yang dijalankan.",
+      "Unduhan penginstal Hermes bukan yang diharapkan Helpovi ({{url}}). Tidak ada yang dijalankan.",
     installerUnreachable:
       "Penginstal Hermes gagal diunduh ({{url}}). Tidak ada yang dijalankan. Periksa koneksi internet komputer ini.",
     retry: "Coba lagi",
     installed: "Hermes terinstal",
     notSettled:
-      "Masih belum ada Hermes yang bisa dipakai Novogent, bahkan setelah instalasi dan pembaruan. Periksa dengan novogent doctor.",
+      "Masih belum ada Hermes yang bisa dipakai Helpovi, bahkan setelah instalasi dan pembaruan. Periksa dengan helpovi doctor.",
     notSettled_app:
-      "Masih belum ada Hermes yang bisa dipakai Novogent, bahkan setelah instalasi dan pembaruan. Di menu, buka Novogent di komputer ini > Periksa komputer ini.",
+      "Masih belum ada Hermes yang bisa dipakai Helpovi, bahkan setelah instalasi dan pembaruan. Di menu, buka Helpovi di komputer ini > Periksa komputer ini.",
     preparing: "Menyiapkan Hermes untuk ruang kerja",
     prepared: "Hermes siap",
   },
@@ -194,7 +193,7 @@ export const installer: Translated = {
     existingHint_other: "{{path}}; {{count}} agen di dalamnya menjadi Bot",
     existingNew: "{{path}}, dibuat sekarang",
     folder: "Di Hermes pada folder lain",
-    sharedGateway: "Gateway Hermes Anda sedang berjalan; Novogent ikut memakainya.",
+    sharedGateway: "Gateway Hermes Anda sedang berjalan; Helpovi ikut memakainya.",
   },
   workspace: {
     question: "Folder untuk file dan proyek Bot",
@@ -204,18 +203,18 @@ export const installer: Translated = {
   },
   port: {
     invalid: "{{port}} bukan nomor port (1 sampai 65535).",
-    moved: "Port {{from}} sudah dipakai; Novogent memakai {{to}}.",
+    moved: "Port {{from}} sudah dipakai; Helpovi memakai {{to}}.",
     busy: "Port {{port}} sedang dipakai program lain.",
   },
   access: {
-    question: "Bagaimana orang akan membuka Novogent?",
+    question: "Bagaimana orang akan membuka Helpovi?",
     addressUsed: "Alamat ini dipakai ruang kerja lain. Pilih hostname lain.",
-    invalidHostname: "Masukkan hostname seperti novogent.example.com, tanpa https://.",
+    invalidHostname: "Masukkan hostname seperti helpovi.example.com, tanpa https://.",
     local: {
       label: "Hanya komputer ini",
-      hint: "http://localhost; akses dari tempat lain bisa ditambahkan kapan saja di Pengaturan > Akses jarak jauh, atau dengan novogent connect",
+      hint: "http://localhost; akses dari tempat lain bisa ditambahkan kapan saja di Pengaturan > Akses jarak jauh, atau dengan helpovi connect",
       hint_app:
-        "http://localhost; akses dari tempat lain bisa ditambahkan kapan saja lewat menu “Novogent di komputer ini”",
+        "http://localhost; akses dari tempat lain bisa ditambahkan kapan saja lewat menu “Helpovi di komputer ini”",
     },
     lan: {
       label: "Jaringan lokal",
@@ -231,7 +230,7 @@ export const installer: Translated = {
       downloading: "Mengunduh cloudflared",
       downloaded: "cloudflared terunduh",
       needsLogin:
-        "Masuk ke Cloudflare perlu browser. Jalankan novogent connect di terminal, atau pilih cara dengan token (cloudflare-token).",
+        "Masuk ke Cloudflare perlu browser. Jalankan helpovi connect di terminal, atau pilih cara dengan token (cloudflare-token).",
       loginNote:
         "Halaman Cloudflare akan terbuka di browser: masuk, pilih domainnya, lalu setujui. Jika browser tidak terbuka, buka tautan yang ditampilkan cloudflared.",
       loginFailed: "Login Cloudflare belum selesai.",
@@ -261,27 +260,27 @@ export const installer: Translated = {
     },
     proxy: {
       address:
-        "Alamat IP komputer proxy (hanya alamat ini yang dipercaya Novogent soal siapa yang berkunjung)",
+        "Alamat IP komputer proxy (hanya alamat ini yang dipercaya Helpovi soal siapa yang berkunjung)",
       invalidAddress: "Masukkan alamat IP, misalnya 192.168.1.10.",
       label: "Domain dan reverse proxy sendiri",
       hint: "Caddy, nginx, Traefik, atau proxy lain di depan komputer ini",
       url: "Alamat yang dibuka orang",
-      invalid: "Masukkan alamat lengkap, misalnya https://novogent.example.com.",
+      invalid: "Masukkan alamat lengkap, misalnya https://helpovi.example.com.",
       remote:
-        "Apakah proxy berjalan di komputer lain? Jika ya, Novogent akan menerima koneksi dari jaringan, tidak hanya dari komputer ini.",
+        "Apakah proxy berjalan di komputer lain? Jika ya, Helpovi akan menerima koneksi dari jaringan, tidak hanya dari komputer ini.",
       snippet: "Pengaturan proxy (juga disimpan di {{folder}})",
     },
   },
   app: {
-    installing: "Menginstal Novogent",
-    installed: "Novogent {{folder}} terinstal",
+    installing: "Menginstal Helpovi",
+    installed: "Helpovi {{folder}} terinstal",
   },
   plugin: {
-    enabling: "Mengaktifkan plugin Hermes milik Novogent",
+    enabling: "Mengaktifkan plugin Hermes milik Helpovi",
     enabled: "Plugin aktif",
     keptFolder: "Folder plugin tidak diubah",
     keptFolderNote:
-      "Hermes sudah punya folder plugins/novogent sendiri, jadi folder itu tidak diubah. Hapus folder itu lalu jalankan lagi untuk memakai plugin versi ini.",
+      "Hermes sudah punya folder plugins/helpovi sendiri, jadi folder itu tidak diubah. Hapus folder itu lalu jalankan lagi untuk memakai plugin versi ini.",
     reloading: "Memuat plugin baru ke Hermes",
     reloaded_other: "Hermes menjalankan plugin baru untuk {{count}} Bot",
     noGateway: "Gateway Hermes tidak berjalan; plugin baru akan dimuat saat gateway dijalankan",
@@ -295,61 +294,61 @@ export const installer: Translated = {
     installing: "Menyiapkan gateway Hermes sebagai layanan",
     installed: "Layanan gateway Hermes siap",
     failed:
-      "Gagal menyiapkan layanan gateway Hermes; server Novogent akan menjalankan gateway saat diperlukan",
-    stopping: "Menghentikan gateway Hermes untuk Bot Novogent",
+      "Gagal menyiapkan layanan gateway Hermes; server Helpovi akan menjalankan gateway saat diperlukan",
+    stopping: "Menghentikan gateway Hermes untuk Bot Helpovi",
     stopped: "Gateway Hermes berhenti",
     notStopped:
       "Gateway Hermes belum berhenti; semua Bot di sana tetap bekerja sampai gateway berhenti",
-    checking: "Memeriksa koneksi Novogent ke Hermes",
-    reachable: "Novogent terhubung ke Hermes",
-    unreachable: "Novogent tidak bisa terhubung ke Hermes",
+    checking: "Memeriksa koneksi Helpovi ke Hermes",
+    reachable: "Helpovi terhubung ke Hermes",
+    unreachable: "Helpovi tidak bisa terhubung ke Hermes",
     reasonTitle: "Pesan dari Hermes",
     repairLater:
-      "Bot tidak bisa menjawab sampai Novogent terhubung ke Hermes. Setelah penyebab di atas teratasi, jalankan novogent repair untuk memeriksa dan memperbaiki koneksinya.",
+      "Bot tidak bisa menjawab sampai Helpovi terhubung ke Hermes. Setelah penyebab di atas teratasi, jalankan helpovi repair untuk memeriksa dan memperbaiki koneksinya.",
     repairLater_app:
-      "Bot tidak bisa menjawab sampai Novogent terhubung ke Hermes. Setelah penyebab di atas teratasi, pilih Novogent di komputer ini > Perbaiki koneksi ke Hermes di menu untuk memeriksa dan memperbaikinya.",
+      "Bot tidak bisa menjawab sampai Helpovi terhubung ke Hermes. Setelah penyebab di atas teratasi, pilih Helpovi di komputer ini > Perbaiki koneksi ke Hermes di menu untuk memeriksa dan memperbaikinya.",
   },
   service: {
     installing: "Menyiapkan layanan latar belakang",
     installed: "Layanan siap ({{manager}})",
-    starting: "Menjalankan Novogent",
-    started: "Novogent berjalan",
+    starting: "Menjalankan Helpovi",
+    started: "Helpovi berjalan",
     unavailable:
-      "Komputer ini tidak punya pengelola layanan latar belakang; jalankan Novogent sendiri.",
+      "Komputer ini tidak punya pengelola layanan latar belakang; jalankan Helpovi sendiri.",
     linger:
-      "Layanan milik {{user}} berhenti saat keluar dari sesi. Agar Novogent tetap berjalan, jalankan sekali: sudo loginctl enable-linger {{user}}",
-    lingerOn: "Novogent tetap berjalan setelah Anda keluar dari sesi",
-    runYourself: "Jalankan Novogent dengan",
+      "Layanan milik {{user}} berhenti saat keluar dari sesi. Agar Helpovi tetap berjalan, jalankan sekali: sudo loginctl enable-linger {{user}}",
+    lingerOn: "Helpovi tetap berjalan setelah Anda keluar dari sesi",
+    runYourself: "Jalankan Helpovi dengan",
   },
   health: {
     waiting: "Menunggu server merespons",
     up: "Server merespons (v{{version}})",
     timeout: "Server tidak merespons dalam 90 detik",
-    failed: "Novogent gagal dijalankan.",
+    failed: "Helpovi gagal dijalankan.",
     logsTitle: "Lihat penyebabnya dengan",
   },
   done: {
-    title: "Novogent siap",
+    title: "Helpovi siap",
     open: "Buka {{url}}",
     addresses: "Bisa juga dibuka di:",
     ownerLink:
       "Buat akun pemilik ruang kerja lewat tautan ini; kode penyiapannya sudah disertakan:",
     ownerCode: "Kode penyiapan, jika Anda mengetik alamatnya sendiri: {{code}}",
     model: "Setelah itu aplikasi akan meminta akun model, dan Bot pertama menunggu di chat-nya.",
-    connectLater: "Untuk membukanya dari ponsel atau tempat lain: novogent connect",
+    connectLater: "Untuk membukanya dari ponsel atau tempat lain: helpovi connect",
     outro: "Selesai.",
   },
   onboard: {
-    title: "Novogent {{version}}",
+    title: "Helpovi {{version}}",
     again:
-      "Novogent {{version}} sudah terinstal di {{home}}. Kali ini data ruang kerja tetap dipertahankan dan hanya pilihan Anda yang diubah.",
+      "Helpovi {{version}} sudah terinstal di {{home}}. Kali ini data ruang kerja tetap dipertahankan dan hanya pilihan Anda yang diubah.",
     applying: "Menginstal",
     stopped: "Instalasi dihentikan.",
   },
   doctor: {
-    title: "Pemeriksaan Novogent",
-    noInstall: "Novogent belum terinstal di {{home}} (novogent onboard).",
-    noInstall_app: "Novogent belum terinstal di {{home}}.",
+    title: "Pemeriksaan Helpovi",
+    noInstall: "Helpovi belum terinstal di {{home}} (helpovi onboard).",
+    noInstall_app: "Helpovi belum terinstal di {{home}}.",
     done: "Pemeriksaan selesai; tidak ada yang diubah.",
   },
   status: {
@@ -379,25 +378,25 @@ export const installer: Translated = {
     },
   },
   manage: {
-    notInstalled: "Novogent tidak terinstal di {{home}} (novogent onboard).",
-    notInstalled_app: "Novogent tidak terinstal di {{home}}.",
-    noService: "Instalasi ini tidak punya layanan latar belakang; jalankan dengan novogent serve.",
+    notInstalled: "Helpovi tidak terinstal di {{home}} (helpovi onboard).",
+    notInstalled_app: "Helpovi tidak terinstal di {{home}}.",
+    noService: "Instalasi ini tidak punya layanan latar belakang; jalankan dengan helpovi serve.",
     noService_app:
       "Instalasi ini berjalan tanpa layanan latar belakang, jadi aplikasi tidak bisa menjalankan atau menghentikannya.",
     started: "Dijalankan",
     stopped: "Dihentikan",
     restarted: "Dimulai ulang",
-    restartYourself: "Mulai ulang novogent serve yang sedang berjalan untuk memakai versi baru.",
-    restartYourself_app: "Mulai ulang Novogent di tempatnya berjalan untuk memakai versi baru.",
+    restartYourself: "Mulai ulang helpovi serve yang sedang berjalan untuk memakai versi baru.",
+    restartYourself_app: "Mulai ulang Helpovi di tempatnya berjalan untuk memakai versi baru.",
   },
   memory: {
-    ask: "Siapkan memori di komputer ini? Novogent akan mengunduh Honcho, layanan yang menjalankan memori, ke Docker sekarang, lalu menjalankannya setelah Anda memilih model untuk memori di aplikasi.",
+    ask: "Siapkan memori di komputer ini? Helpovi akan mengunduh Honcho, layanan yang menjalankan memori, ke Docker sekarang, lalu menjalankannya setelah Anda memilih model untuk memori di aplikasi.",
     preparing: "Mengunduh Honcho untuk memori (pertama kali perlu beberapa menit)",
     prepared: "Honcho untuk memori sudah diunduh",
     turnOn:
       "Untuk mengaktifkan memori, buka Pengaturan > Memori di aplikasi, pilih modelnya, lalu pilih “Siapkan memori”.",
     elsewhere:
-      "Memori berjalan di Honcho. Di Linux dan macOS, Novogent menyiapkannya sendiri; di sini, hubungkan Honcho yang Anda jalankan lewat Pengaturan > Memori di aplikasi.",
+      "Memori berjalan di Honcho. Di Linux dan macOS, Helpovi menyiapkannya sendiri; di sini, hubungkan Honcho yang Anda jalankan lewat Pengaturan > Memori di aplikasi.",
     docker: {
       missing:
         "Memori berjalan di Honcho dalam Docker, dan komputer ini tidak punya Docker. Instal Docker beserta Compose, lalu siapkan memori lewat Pengaturan > Memori di aplikasi.",
@@ -407,7 +406,7 @@ export const installer: Translated = {
         "Memori berjalan di Honcho dalam Docker, dan Docker menolak akun sistem ini. Tambahkan akunnya ke grup docker, lalu siapkan memori lewat Pengaturan > Memori di aplikasi.",
     },
     problems: {
-      unsupported: "Novogent hanya bisa menyiapkan sendiri Honcho untuk memori di Linux dan macOS.",
+      unsupported: "Helpovi hanya bisa menyiapkan sendiri Honcho untuk memori di Linux dan macOS.",
       noDocker: "Docker beserta Compose tidak ada.",
       dockerStopped: "Docker tidak berjalan.",
       dockerDenied: "Docker menolak akun sistem ini.",
@@ -427,27 +426,27 @@ export const installer: Translated = {
       "Honcho untuk memori tetap berjalan dengan versi sebelumnya. Pastikan Docker berjalan, lalu perbarui lagi.",
   },
   update: {
-    title: "Memperbarui Novogent",
+    title: "Memperbarui Helpovi",
     done: "Diperbarui.",
-    same: "Novogent {{version}} sudah menjalankan build ini.",
+    same: "Helpovi {{version}} sudah menjalankan build ini.",
     older:
-      "Paket ini berisi versi {{version}}, lebih lama dari {{installed}} yang terinstal. Untuk kembali ke versi sebelumnya, pakai novogent rollback.",
+      "Paket ini berisi versi {{version}}, lebih lama dari {{installed}} yang terinstal. Untuk kembali ke versi sebelumnya, pakai helpovi rollback.",
     older_app:
-      "Aplikasi ini berisi versi {{version}}, lebih lama dari {{installed}} yang terinstal. Untuk kembali ke versi sebelumnya, pilih Novogent di komputer ini > Kembali ke versi sebelumnya di menu.",
+      "Aplikasi ini berisi versi {{version}}, lebih lama dari {{installed}} yang terinstal. Untuk kembali ke versi sebelumnya, pilih Helpovi di komputer ini > Kembali ke versi sebelumnya di menu.",
     busy: "Pencadangan atau pemulihan sedang berjalan. Perbarui setelah selesai.",
-    checkTitle: "Memeriksa pembaruan ke Novogent {{version}}",
+    checkTitle: "Memeriksa pembaruan ke Helpovi {{version}}",
     checkInstalled: "Paket versi baru berhasil diinstal",
     checkBefore: "Sebelum memperbarui",
     checkOneWay:
-      "Pembaruan ini memberi Bot identitas baru, dan novogent rollback tidak bisa mengembalikannya setelah pembaruan berhasil. Buat dulu salinan disk komputer ini.",
+      "Pembaruan ini memberi Bot identitas baru, dan helpovi rollback tidak bisa mengembalikannya setelah pembaruan berhasil. Buat dulu salinan disk komputer ini.",
     checkHermes:
       "Pembaruan ini juga membawa Hermes ke versi terbaru, dan itu tidak bisa dikembalikan.",
     checkUntried:
       "Pemeriksaan ini tidak bisa mencoba menjalankan versi baru. Jika versi baru gagal dijalankan, pembaruan memulihkan versi sekarang.",
     checkDone:
-      "Pembaruan berhasil pada salinan data Anda. Tidak ada yang berubah: Novogent {{version}} tetap berjalan. Jalankan novogent update untuk menginstalnya.",
+      "Pembaruan berhasil pada salinan data Anda. Tidak ada yang berubah: Helpovi {{version}} tetap berjalan. Jalankan helpovi update untuk menginstalnya.",
     checkFailed:
-      "Pembaruan akan berhenti di sini. Tidak ada yang berubah: Novogent {{version}} tetap berjalan.",
+      "Pembaruan akan berhenti di sini. Tidak ada yang berubah: Helpovi {{version}} tetap berjalan.",
     diskFilled:
       "Disk penuh saat database memori sedang disimpan. Kosongkan sebagian ruang disk, lalu perbarui lagi.",
     noRoom:
@@ -455,9 +454,9 @@ export const installer: Translated = {
     hermesNeeded:
       "Versi ini perlu Hermes {{min}} atau yang lebih baru, sedangkan yang terinstal {{version}}. Hermes diperbarui setelah versi baru dicoba pada salinan data Anda.",
     hermesOld:
-      "Hermes masih versi {{version}}, sedangkan versi Novogent ini perlu {{min}} atau yang lebih baru. Novogent tidak diubah. Perbarui Hermes, lalu perbarui Novogent lagi.",
+      "Hermes masih versi {{version}}, sedangkan versi Helpovi ini perlu {{min}} atau yang lebih baru. Helpovi tidak diubah. Perbarui Hermes, lalu perbarui Helpovi lagi.",
     hermesUntested:
-      "Versi Novogent ini belum diuji dengan Hermes {{version}}; versi terbaru yang sudah diuji {{tested}}. Lihat Pengaturan > Server untuk mengetahui apakah ada bagian Novogent yang terdampak.",
+      "Versi Helpovi ini belum diuji dengan Hermes {{version}}; versi terbaru yang sudah diuji {{tested}}. Lihat Pengaturan > Server untuk mengetahui apakah ada bagian Helpovi yang terdampak.",
     stopping: "Menghentikan server",
     stopped: "Server berhenti",
     saving: "Menyimpan database dalam kondisi sekarang",
@@ -500,46 +499,46 @@ export const installer: Translated = {
     trialFailed: "Perubahan database versi baru gagal pada salinannya",
     stoppedBy: "Penyebab pembaruan berhenti",
     unchanged:
-      "Tidak ada yang berubah: Novogent {{version}} berjalan lagi dengan data seperti semula.",
+      "Tidak ada yang berubah: Helpovi {{version}} berjalan lagi dengan data seperti semula.",
     stillDown:
-      "Tidak ada yang berubah, tetapi Novogent {{version}} tidak merespons saat dijalankan lagi. Lihat penyebabnya dengan novogent logs.",
+      "Tidak ada yang berubah, tetapi Helpovi {{version}} tidak merespons saat dijalankan lagi. Lihat penyebabnya dengan helpovi logs.",
     stillDown_app:
-      "Tidak ada yang berubah, tetapi Novogent {{version}} tidak merespons saat dijalankan lagi. Lihat penyebabnya lewat Novogent di komputer ini > Output server di menu.",
-    waiting: "Menunggu Novogent {{version}} merespons",
-    noAnswer: "Novogent {{version}} tidak merespons",
-    didNotStart: "Novogent {{version}} gagal dijalankan.",
+      "Tidak ada yang berubah, tetapi Helpovi {{version}} tidak merespons saat dijalankan lagi. Lihat penyebabnya lewat Helpovi di komputer ini > Output server di menu.",
+    waiting: "Menunggu Helpovi {{version}} merespons",
+    noAnswer: "Helpovi {{version}} tidak merespons",
+    didNotStart: "Helpovi {{version}} gagal dijalankan.",
     serverOutput: "Output terakhir server:",
     reverting: "Mengembalikan ke {{version}}, dengan database seperti sebelum pembaruan",
     reverted:
-      "Novogent {{version}} berjalan lagi dengan data seperti sebelum pembaruan. Pembaruan tidak diterapkan.",
+      "Helpovi {{version}} berjalan lagi dengan data seperti sebelum pembaruan. Pembaruan tidak diterapkan.",
     revertFailed:
-      "Novogent {{version}} juga gagal dijalankan. Database seperti sebelum pembaruan ada di {{file}}. Lihat penyebabnya dengan novogent logs.",
+      "Helpovi {{version}} juga gagal dijalankan. Database seperti sebelum pembaruan ada di {{file}}. Lihat penyebabnya dengan helpovi logs.",
     revertFailed_app:
-      "Novogent {{version}} juga gagal dijalankan. Database seperti sebelum pembaruan ada di {{file}}. Lihat penyebabnya lewat Novogent di komputer ini > Output server di menu.",
+      "Helpovi {{version}} juga gagal dijalankan. Database seperti sebelum pembaruan ada di {{file}}. Lihat penyebabnya lewat Helpovi di komputer ini > Output server di menu.",
     cannotRevert:
-      "Tidak ada versi sebelumnya yang bisa dipulihkan. Lihat penyebabnya dengan novogent logs.",
+      "Tidak ada versi sebelumnya yang bisa dipulihkan. Lihat penyebabnya dengan helpovi logs.",
     cannotRevert_app:
-      "Tidak ada versi sebelumnya yang bisa dipulihkan. Lihat penyebabnya lewat Novogent di komputer ini > Output server di menu.",
+      "Tidak ada versi sebelumnya yang bisa dipulihkan. Lihat penyebabnya lewat Helpovi di komputer ini > Output server di menu.",
   },
   connect: {
-    title: "Cara orang membuka Novogent",
+    title: "Cara orang membuka Helpovi",
     address: "Alamat baru",
-    done: "Novogent kini bisa dibuka di {{url}}.",
+    done: "Helpovi kini bisa dibuka di {{url}}.",
   },
   quick: {
     starting: "Membuka alamat sementara",
     ready: "Alamat sementara (sampai Ctrl+C ditekan)",
     temporary:
-      "Siapa pun yang tahu alamat ini bisa membuka halaman login. Alamatnya berganti setiap kali dijalankan; untuk alamat tetap, pakai novogent connect.",
+      "Siapa pun yang tahu alamat ini bisa membuka halaman login. Alamatnya berganti setiap kali dijalankan; untuk alamat tetap, pakai helpovi connect.",
     closed: "Alamat sementara sudah ditutup.",
   },
   backup: {
-    title: "Mencadangkan Novogent",
+    title: "Mencadangkan Helpovi",
     off: "Cadangan belum punya kunci pemulihan. Aktifkan lewat Pengaturan > Cadangan di aplikasi; kuncinya hanya ditampilkan sekali.",
     steps: {
       hermes:
         "Mencadangkan Hermes: setiap Bot beserta percakapan, memori, keahlian, rutinitas, dan info login",
-      database: "Mencadangkan database dan data rahasia Novogent",
+      database: "Mencadangkan database dan data rahasia Helpovi",
       memory: "Mencadangkan database memori",
       archive: "Mengenkripsi cadangan dengan kunci pemulihan, termasuk folder kerja",
       folder: "Menyalinnya ke folder cadangan",
@@ -547,11 +546,11 @@ export const installer: Translated = {
     },
     problems: {
       off: "Cadangan belum punya kunci pemulihan.",
-      notInstalled: "Novogent tidak terinstal di sini.",
+      notInstalled: "Helpovi tidak terinstal di sini.",
       busy: "Pencadangan atau pemulihan lain sedang berjalan.",
       changed: "Bot sedang bekerja saat cadangan dibuat. Coba lagi setelah selesai.",
       hermes: "Hermes gagal mencadangkan datanya.",
-      database: "Database Novogent tidak bisa dibaca.",
+      database: "Database Helpovi tidak bisa dibaca.",
       archive: "Gagal menulis file cadangan. Periksa ruang disk yang kosong.",
     },
     done: "Dicadangkan: {{file}} ({{size}})",
@@ -560,9 +559,9 @@ export const installer: Translated = {
     missingMemory: "Database memori tidak ada di cadangan ini: Honcho sedang tidak berjalan.",
     missingHermesFiles: "Hermes tidak menyertakan sebagian filenya; sisanya ada di cadangan.",
     missingMemoryElsewhere:
-      "Basis data memori tidak ada di cadangan ini: layanannya berjalan terpisah dari Novogent. Cadangkan di tempat layanan itu berjalan.",
+      "Basis data memori tidak ada di cadangan ini: layanannya berjalan terpisah dari Helpovi. Cadangkan di tempat layanan itu berjalan.",
     otherUser:
-      "Perintah ini harus dijalankan sebagai pengguna yang menjalankan Novogent, jika tidak, file yang ditinggalkannya tidak bisa dibaca Novogent. Di container, tambahkan --user hermes tepat setelah docker exec atau docker compose exec.",
+      "Perintah ini harus dijalankan sebagai pengguna yang menjalankan Helpovi, jika tidak, file yang ditinggalkannya tidak bisa dibaca Helpovi. Di container, tambahkan --user hermes tepat setelah docker exec atau docker compose exec.",
     folderFailed: "Gagal menyalin ke folder cadangan.",
     s3Failed: "Gagal mengunggah ke penyimpanan.",
   },
@@ -575,33 +574,33 @@ export const installer: Translated = {
     opening: "Membuka cadangan",
     opened: "Cadangan yang dibuat {{date}} sudah dibuka",
     wrongKey: "Kunci pemulihan ini tidak cocok dengan cadangannya.",
-    notABackup: "File ini bukan cadangan Novogent, atau filenya rusak.",
+    notABackup: "File ini bukan cadangan Helpovi, atau filenya rusak.",
     otherVersion:
-      "Cadangan ini dibuat oleh versi Novogent atau Hermes yang lain, jadi tidak ada yang diubah. Pulihkan dengan versi yang membuatnya, lalu perbarui setelah itu.",
+      "Cadangan ini dibuat oleh versi Helpovi atau Hermes yang lain, jadi tidak ada yang diubah. Pulihkan dengan versi yang membuatnya, lalu perbarui setelah itu.",
     otherAccess:
-      "Novogent ini sudah punya akun, dan berbeda dari yang ada di cadangan, jadi tidak ada yang diubah. Pulihkan cadangan ke Novogent baru yang kosong sebelum ada yang membuat akun di sana.",
+      "Helpovi ini sudah punya akun, dan berbeda dari yang ada di cadangan, jadi tidak ada yang diubah. Pulihkan cadangan ke Helpovi baru yang kosong sebelum ada yang membuat akun di sana.",
     nextStart:
-      "Cadangan sudah diperiksa dan siap. Novogent berhenti sekarang dan memasangnya saat container dijalankan lagi. Jika container tidak berjalan sendiri dalam semenit, jalankan. Log-nya menunjukkan kapan pemulihan selesai.",
+      "Cadangan sudah diperiksa dan siap. Helpovi berhenti sekarang dan memasangnya saat container dijalankan lagi. Jika container tidak berjalan sendiri dalam semenit, jalankan. Log-nya menunjukkan kapan pemulihan selesai.",
     nextStartUndo:
       "Untuk mengurungkannya nanti, pulihkan {{file}} dengan kunci pemulihan yang sama.",
     summaryTitle: "Isi cadangan",
-    summary: "Dibuat {{date}} oleh Novogent {{novogent}}, dengan Hermes {{hermes}}.",
+    summary: "Dibuat {{date}} oleh Helpovi {{helpovi}}, dengan Hermes {{hermes}}.",
     summaryMemory: "Database memori ada di dalamnya.",
     summaryNoMemory: "Database memori tidak ada di dalamnya.",
     undoPoint: "Mencadangkan instalasi ini dulu agar pemulihan bisa diurungkan",
     undoPointMade: "Cadangan instalasi ini ada di {{file}}",
-    stopping: "Menghentikan Novogent beserta semua Bot",
+    stopping: "Menghentikan Helpovi beserta semua Bot",
     steps: {
       hermes: "Memulihkan Hermes: setiap Bot beserta percakapan, memori, dan info login",
-      database: "Memulihkan database dan data rahasia Novogent",
+      database: "Memulihkan database dan data rahasia Helpovi",
       workspace: "Memulihkan folder kerja",
       memory: "Memulihkan database memori dan menjalankan Honcho",
     },
     hermesNote: "File yang tidak disertakan Hermes:",
     hermesRefused:
       "Hermes menolak cadangan ini dan tidak memulihkan apa pun. Instalasi ini tidak berubah.",
-    unchanged: "Novogent berjalan lagi seperti semula.",
-    startYourself: "Jalankan lagi Novogent: instalasi ini tidak punya layanan yang menjalankannya.",
+    unchanged: "Helpovi berjalan lagi seperti semula.",
+    startYourself: "Jalankan lagi Helpovi: instalasi ini tidak punya layanan yang menjalankannya.",
     workspaceAside: "Folder kerja yang tadinya di sini sekarang ada di {{folder}}.",
     memoryFailed:
       "Gagal memulihkan Honcho untuk memori: {{problem}} Bot tidak bisa membuka memori sampai Honcho berjalan lagi.",
@@ -615,34 +614,34 @@ export const installer: Translated = {
     newerData:
       "Tidak ada yang diubah. Versi yang Anda jalankan sekarang sudah mengubah basis data, jadi versi lama tidak bisa membukanya.",
     savedData:
-      "Basis data sebelum pembaruan itu ada di {{saved}}. Untuk kembali ke sana, jalankan novogent stop, pindahkan {{file}} beserta file di sebelahnya yang berakhiran -wal, -shm, dan -journal ke folder lain, salin basis data yang tersimpan ke {{file}}, lalu jalankan lagi novogent rollback. Yang tercatat di Novogent sejak pembaruan itu akan hilang.",
+      "Basis data sebelum pembaruan itu ada di {{saved}}. Untuk kembali ke sana, jalankan helpovi stop, pindahkan {{file}} beserta file di sebelahnya yang berakhiran -wal, -shm, dan -journal ke folder lain, salin basis data yang tersimpan ke {{file}}, lalu jalankan lagi helpovi rollback. Yang tercatat di Helpovi sejak pembaruan itu akan hilang.",
     none: "Tidak ada versi sebelumnya yang bisa dipulihkan.",
     done: "Sudah kembali ke {{folder}}.",
   },
   repair: {
-    title: "Memperbaiki koneksi Novogent ke Hermes",
+    title: "Memperbaiki koneksi Helpovi ke Hermes",
     noVersion:
-      "Instalasi ini tidak punya versi yang bisa diperbaiki; jalankan novogent onboard untuk menginstalnya lagi.",
+      "Instalasi ini tidak punya versi yang bisa diperbaiki; jalankan helpovi onboard untuk menginstalnya lagi.",
     noVersion_app:
-      "Instalasi ini tidak punya versi yang bisa diperbaiki; instal lagi lewat Novogent di komputer ini > Jalankan ulang instalasi di menu.",
-    moved: "Novogent kini menjalankan Hermes dari {{to}} (sebelumnya {{from}})",
+      "Instalasi ini tidak punya versi yang bisa diperbaiki; instal lagi lewat Helpovi di komputer ini > Jalankan ulang instalasi di menu.",
+    moved: "Helpovi kini menjalankan Hermes dari {{to}} (sebelumnya {{from}})",
     gateway: "Memperbarui layanan gateway Hermes",
     gatewayStarted: "Layanan gateway Hermes sudah terbaru dan berjalan",
     gatewayFailed: "Layanan gateway Hermes gagal dijalankan",
     noGatewayService:
-      "Tidak ada layanan gateway di folder data Hermes ini; server Novogent yang menjalankan gateway",
-    done: "Diperbaiki: Novogent terhubung ke Hermes.",
+      "Tidak ada layanan gateway di folder data Hermes ini; server Helpovi yang menjalankan gateway",
+    done: "Diperbaiki: Helpovi terhubung ke Hermes.",
     notDone:
-      "Novogent masih tidak bisa terhubung ke Hermes; penyebabnya ada di pesan Hermes di atas.",
+      "Helpovi masih tidak bisa terhubung ke Hermes; penyebabnya ada di pesan Hermes di atas.",
     stopped: "Perbaikan dihentikan.",
   },
   uninstall: {
     purgeQuestion:
-      "Hapus {{home}} beserta database ruang kerja, data rahasianya, dan folder data Hermes milik Novogent? Tindakan ini tidak bisa diurungkan.",
+      "Hapus {{home}} beserta database ruang kerja, data rahasianya, dan folder data Hermes milik Helpovi? Tindakan ini tidak bisa diurungkan.",
     keptData:
-      "Novogent dihapus. Data ruang kerja tetap ada di {{home}}; novogent onboard akan menemukannya lagi.",
+      "Helpovi dihapus. Data ruang kerja tetap ada di {{home}}; helpovi onboard akan menemukannya lagi.",
     keptData_app:
-      "Novogent dihapus. Data ruang kerja tetap ada di {{home}} dan akan ditemukan lagi jika Novogent diinstal ulang di komputer ini.",
-    purged: "Novogent dihapus beserta semua datanya.",
+      "Helpovi dihapus. Data ruang kerja tetap ada di {{home}} dan akan ditemukan lagi jika Helpovi diinstal ulang di komputer ini.",
+    purged: "Helpovi dihapus beserta semua datanya.",
   },
 };

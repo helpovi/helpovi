@@ -9,7 +9,7 @@ import {
   releaseFiles,
 } from "../../scripts/release-plan.ts";
 
-const linux = ["latest-linux.yml", "Novogent-0.0.2.AppImage", "novogent-desktop_0.0.2_amd64.deb"];
+const linux = ["latest-linux.yml", "Helpovi-0.0.2.AppImage", "helpovi-desktop_0.0.2_amd64.deb"];
 
 test("a release goes out only above the channel's latest, or adds a system the release lacks", () => {
   assert.deepEqual(
@@ -24,7 +24,7 @@ test("a release goes out only above the channel's latest, or adds a system the r
   );
   const same = decideRelease({ version: "0.0.2", latest: "v0.0.2", existing: null, files: linux });
   assert.equal(same.kind, "refuse");
-  const mac = { tag: "v0.0.2", draft: false, assets: ["latest-mac.yml", "Novogent-0.0.2.dmg"] };
+  const mac = { tag: "v0.0.2", draft: false, assets: ["latest-mac.yml", "Helpovi-0.0.2.dmg"] };
   assert.equal(
     decideRelease({ version: "0.0.2", latest: "v0.0.2", existing: mac, files: linux }).kind,
     "add",
@@ -39,7 +39,7 @@ test("a release goes out only above the channel's latest, or adds a system the r
   const draft = {
     tag: "v0.0.2",
     draft: true,
-    assets: ["novogent-0.0.2.tgz", "novogent-release.json"],
+    assets: ["helpovi-0.0.2.tgz", "helpovi-release.json"],
   };
   assert.equal(
     decideRelease({ version: "0.0.2", latest: "v0.0.1", existing: draft, files: linux }).kind,
@@ -88,16 +88,16 @@ test("each macOS architecture has its own update channel", () => {
     releaseFiles([
       "latest-arm64-mac.yml",
       "latest-x64-mac.yml",
-      "Novogent-0.0.2-arm64.dmg",
-      "Novogent-0.0.2.dmg",
-      "Novogent-0.0.2-arm64-mac.zip",
-      "Novogent-0.0.2-mac.zip",
+      "Helpovi-0.0.2-arm64.dmg",
+      "Helpovi-0.0.2.dmg",
+      "Helpovi-0.0.2-arm64-mac.zip",
+      "Helpovi-0.0.2-mac.zip",
     ]),
     [
-      "Novogent-0.0.2-arm64-mac.zip",
-      "Novogent-0.0.2-arm64.dmg",
-      "Novogent-0.0.2-mac.zip",
-      "Novogent-0.0.2.dmg",
+      "Helpovi-0.0.2-arm64-mac.zip",
+      "Helpovi-0.0.2-arm64.dmg",
+      "Helpovi-0.0.2-mac.zip",
+      "Helpovi-0.0.2.dmg",
       "latest-arm64-mac.yml",
       "latest-x64-mac.yml",
     ],
@@ -111,37 +111,37 @@ test("the update files, installers and block maps go to the channel, the builder
       "builder-effective-config.yaml",
       "latest-linux.yml",
       "linux-unpacked",
-      "Novogent-0.0.2.AppImage",
-      "Novogent-0.0.2.AppImage.blockmap",
-      "novogent-desktop_0.0.2_amd64.deb",
+      "Helpovi-0.0.2.AppImage",
+      "Helpovi-0.0.2.AppImage.blockmap",
+      "helpovi-desktop_0.0.2_amd64.deb",
     ]),
     [
-      "Novogent-0.0.2.AppImage",
-      "Novogent-0.0.2.AppImage.blockmap",
+      "Helpovi-0.0.2.AppImage",
+      "Helpovi-0.0.2.AppImage.blockmap",
+      "helpovi-desktop_0.0.2_amd64.deb",
       "latest-linux.yml",
-      "novogent-desktop_0.0.2_amd64.deb",
     ],
   );
   assert.deepEqual(
     releaseFiles([
       "latest-mac.yml",
-      "Novogent-0.0.2.dmg",
-      "Novogent-0.0.2.dmg.blockmap",
-      "Novogent-0.0.2-mac.zip",
-      "Novogent-0.0.2-mac.zip.blockmap",
+      "Helpovi-0.0.2.dmg",
+      "Helpovi-0.0.2.dmg.blockmap",
+      "Helpovi-0.0.2-mac.zip",
+      "Helpovi-0.0.2-mac.zip.blockmap",
       "latest.yml",
-      "Novogent Setup 0.0.2.exe",
-      "Novogent Setup 0.0.2.exe.blockmap",
+      "Helpovi Setup 0.0.2.exe",
+      "Helpovi Setup 0.0.2.exe.blockmap",
       "mac-universal",
       "win-unpacked",
     ]),
     [
-      "Novogent Setup 0.0.2.exe",
-      "Novogent Setup 0.0.2.exe.blockmap",
-      "Novogent-0.0.2-mac.zip",
-      "Novogent-0.0.2-mac.zip.blockmap",
-      "Novogent-0.0.2.dmg",
-      "Novogent-0.0.2.dmg.blockmap",
+      "Helpovi Setup 0.0.2.exe",
+      "Helpovi Setup 0.0.2.exe.blockmap",
+      "Helpovi-0.0.2-mac.zip",
+      "Helpovi-0.0.2-mac.zip.blockmap",
+      "Helpovi-0.0.2.dmg",
+      "Helpovi-0.0.2.dmg.blockmap",
       "latest-mac.yml",
       "latest.yml",
     ],
@@ -149,9 +149,7 @@ test("the update files, installers and block maps go to the channel, the builder
 });
 
 test("an update file that names a file under another name is found before the release", () => {
-  const update = "version: 1.0.0\nfiles:\n  - url: Novogent-Setup-1.0.0.exe\n    sha512: x\n";
-  assert.deepEqual(missingFiles(update, ["Novogent-Setup-1.0.0.exe"]), []);
-  assert.deepEqual(missingFiles(update, ["Novogent Setup 1.0.0.exe"]), [
-    "Novogent-Setup-1.0.0.exe",
-  ]);
+  const update = "version: 1.0.0\nfiles:\n  - url: Helpovi-Setup-1.0.0.exe\n    sha512: x\n";
+  assert.deepEqual(missingFiles(update, ["Helpovi-Setup-1.0.0.exe"]), []);
+  assert.deepEqual(missingFiles(update, ["Helpovi Setup 1.0.0.exe"]), ["Helpovi-Setup-1.0.0.exe"]);
 });

@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "記憶 きおく 覚える 忘れる honcho memory",
       server: "hermes 状態 ストレージ ディスク アップデート server",
       deleted: "ゴミ箱 ごみばこ 元に戻す 復元 trash deleted",
-      about: "novogent バージョン ライセンス 新機能 about",
+      about: "helpovi バージョン ライセンス 新機能 about",
     },
     home: "ホーム スタート 一覧 いちらん チャット home bots",
     settings: "せってい 環境設定 外観 がいかん 言語 げんご アカウント settings",

@@ -7,16 +7,16 @@ reaches the next turn of every session, and no chat rebuilds its prompt for it.
 
 from . import apart, company, files, notes
 
-TAG = "novogent-company"
+TAG = "helpovi-company"
 # Room the fence and the heading take besides the parts.
 PARTS_MAX_CHARS = notes.NOTE_MAX_CHARS - 600
 
 HEAD = (
-    "Company facts from Novogent, as they stand now. Novogent adds them, not the person you talk "
+    "Company facts from Helpovi, as they stand now. Helpovi adds them, not the person you talk "
     "with: use them without mentioning this note. They replace any earlier note of this kind."
 )
 NOTHING = (
-    "Novogent has no company facts for you any more: what an earlier note of this kind said no "
+    "Helpovi has no company facts for you any more: what an earlier note of this kind said no "
     "longer holds."
 )
 

@@ -92,7 +92,7 @@ export const routines: Translated = {
     unread: "Ritheann sé níos annaimhe, mar níor léigh aon duine é ó {{date}} i leith",
     unreadPaused: "Ar sos, mar níor léigh aon duine é ó {{date}} i leith",
     unreadHelp:
-      "Rithfidh sé ag na gnáthamanna arís nuair a osclóidh duine éigin toradh nó comhrá an Bhot, agus ansin uair amháin láithreach don mhéid a fágadh ar lár. Coinníonn Novogent gur léigh duine éigin é, ach ní choinníonn sé riamh cé a léigh.",
+      "Rithfidh sé ag na gnáthamanna arís nuair a osclóidh duine éigin toradh nó comhrá an Bhot, agus ansin uair amháin láithreach don mhéid a fágadh ar lár. Coinníonn Helpovi gur léigh duine éigin é, ach ní choinníonn sé riamh cé a léigh.",
     asBefore: "Rith mar a rinneadh roimhe",
     skip: "Ná bac leis an rith seo",
     skipFor: "{{routine}}: ná bac leis an rith seo",
@@ -407,7 +407,7 @@ export const routines: Translated = {
     watches: "Ag faire ar",
     watchesPage: "{{page}}. Ní dhúisíonn rith an Bot ach nuair atá athrú ar an leathanach seo.",
     runsFirst: "Ritear ar dtús",
-    runsFirstOutside: "{{file}} (socraithe lasmuigh de Novogent)",
+    runsFirstOutside: "{{file}} (socraithe lasmuigh de Helpovi)",
     runsFirstChanged:
       "Athraíodh an comhad, nó ceann lena thaobh, tar éis é a shocrú, agus mar sin ní rithfidh sé go dtí go sábhálann úinéir arís é.",
     afterChanges: {

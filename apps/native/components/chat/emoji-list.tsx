@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { Field } from "@novogent/ui-native/components/field";
+import { useTranslation } from "@helpovi/i18n";
+import { Field } from "@helpovi/ui-native/components/field";
 import { useState } from "react";
 
 /** One emoji with its skin tone, its joined parts or its flag; digits and marks are not one. */

@@ -1,21 +1,21 @@
-import type { PersonStorage } from "@novogent/core";
+import type { PersonStorage } from "@helpovi/core";
 import { File, Paths } from "expo-file-system";
 
 /** What stays on the phone after the app closes: marks and looks, and nothing anyone wrote. */
 const LASTING = [
-  "novogent:person",
-  "novogent:appearance",
-  "novogent:roster:",
-  "novogent:read-aloud:",
-  "novogent.files.view",
-  "novogent:welcome",
+  "helpovi:person",
+  "helpovi:appearance",
+  "helpovi:roster:",
+  "helpovi:read-aloud:",
+  "helpovi.files.view",
+  "helpovi:welcome",
 ];
 
 /**
  * What names the company's Bots, chats and pages, and so goes with the sign-in. It lies in the cache
  * folder, which no backup of the phone takes to an outside cloud.
  */
-const SIGNED_IN = ["novogent:roster:kept", "novogent:palette-recent"];
+const SIGNED_IN = ["helpovi:roster:kept", "helpovi:palette-recent"];
 
 const fileOf = (id: string) => new File(Paths.document, `workspace-${id}.json`);
 const listOf = (id: string) => new File(Paths.cache, `workspace-${id}.json`);

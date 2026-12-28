@@ -9,14 +9,14 @@ import { assertProfileName } from "./profile-name";
 // The stop a budget puts on a Bot (ADR-024); its spend is `botUsage` in models.ts. Hermes has no
 // spending limit. Its own stop is the ESTOP sentinel `hermes pause`
 // writes in a home, which holds that home's cron, goal loops and messaging turns; a sentinel in the
-// root every profile shares holds every Bot, so the main profile gets none. Novogent's plugin refuses
-// a turn of a Bot whose home holds `novogent/budget-stop.json`, whatever started the turn.
+// root every profile shares holds every Bot, so the main profile gets none. Helpovi's plugin refuses
+// a turn of a Bot whose home holds `helpovi/budget-stop.json`, whatever started the turn.
 
-/** The file Novogent's plugin reads before each turn of the profile whose home holds it. */
+/** The file Helpovi's plugin reads before each turn of the profile whose home holds it. */
 export const BUDGET_STOP_FILE = "budget-stop.json";
 const SENTINEL = "ESTOP";
-/** Marks a sentinel as Novogent's, so lifting a stop never removes one a person wrote. */
-const SENTINEL_BY = "novogent-budget";
+/** Marks a sentinel as Helpovi's, so lifting a stop never removes one a person wrote. */
+const SENTINEL_BY = "helpovi-budget";
 const budgetSentinel = z.object({ owner: z.literal(SENTINEL_BY) });
 
 async function createSentinel(path: string, body: object) {
@@ -72,9 +72,9 @@ export async function stopBot(
 ): Promise<{ sentinel: boolean }> {
   const { home, shared } = await profileHome(hub, profile);
   const at = new Date().toISOString();
-  await mkdir(join(home, "novogent"), { recursive: true, mode: 0o700 });
+  await mkdir(join(home, "helpovi"), { recursive: true, mode: 0o700 });
   await writeFile(
-    join(home, "novogent", BUDGET_STOP_FILE),
+    join(home, "helpovi", BUDGET_STOP_FILE),
     `${JSON.stringify({ reason, at }, null, 2)}\n`,
   );
   if (shared) return { sentinel: false };
@@ -84,10 +84,10 @@ export async function stopBot(
   return { sentinel: created || (await ownedByBudget(path)) };
 }
 
-/** Lifts a Bot's budget stop: the refusal file and the sentinel Novogent wrote, nothing else. */
+/** Lifts a Bot's budget stop: the refusal file and the sentinel Helpovi wrote, nothing else. */
 export async function resumeBot(hub: HermesHub, profile: string): Promise<void> {
   const { home, shared } = await profileHome(hub, profile);
-  await rm(join(home, "novogent", BUDGET_STOP_FILE), { force: true });
+  await rm(join(home, "helpovi", BUDGET_STOP_FILE), { force: true });
   if (shared) return;
   const sentinel = join(home, SENTINEL);
   if (await ownedByBudget(sentinel)) await rm(sentinel, { force: true });
@@ -95,7 +95,7 @@ export async function resumeBot(hub: HermesHub, profile: string): Promise<void> 
 
 // The company-wide pause is the sentinel in the root every profile shares: Hermes reads a profile's
 // home and then the root, so it holds every Bot's cron, Kanban and goal dispatch and new turns, and
-// lets work already running finish. `hermes pause`, `/pause` in a messaging chat and Novogent write
+// lets work already running finish. `hermes pause`, `/pause` in a messaging chat and Helpovi write
 // the same file. A company resume can lift only the stop written for that company.
 
 /** The company-wide pause in force: since when and by whom (`person:<id>`, `bot:<id>`), when known. */
@@ -105,12 +105,12 @@ export interface CompanyPause {
   company: string | null;
 }
 
-/** The body `hermes pause` writes, and the writer Novogent adds; Hermes reads only the first two. */
+/** The body `hermes pause` writes, and the writer Helpovi adds; Hermes reads only the first two. */
 const pauseBodySchema = z.object({
   engaged_at: z.string().nullish(),
   reason: z.string().nullish(),
   by: z.string().nullish(),
-  novogent_company: z.string().min(1).nullish(),
+  helpovi_company: z.string().min(1).nullish(),
 });
 
 const roots = new WeakMap<HermesHub, string>();
@@ -150,7 +150,7 @@ export async function companyPause(hub: HermesHub): Promise<CompanyPause | null>
   return {
     since: read.data?.engaged_at ?? null,
     by: read.data?.by ?? null,
-    company: read.data?.novogent_company ?? null,
+    company: read.data?.helpovi_company ?? null,
   };
 }
 
@@ -165,8 +165,8 @@ export async function pauseCompany(
 ): Promise<boolean> {
   const body = {
     engaged_at: new Date().toISOString(),
-    reason: "paused from Novogent",
-    novogent_company: company,
+    reason: "paused from Helpovi",
+    helpovi_company: company,
     ...(by ? { by } : {}),
   };
   return createSentinel(join(await rootHome(hub), SENTINEL), body);

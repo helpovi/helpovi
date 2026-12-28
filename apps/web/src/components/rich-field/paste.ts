@@ -1,4 +1,4 @@
-import { hasFormatting } from "@novogent/core";
+import { hasFormatting } from "@helpovi/core";
 import { gfm } from "@joplin/turndown-plugin-gfm";
 import TurndownService from "turndown";
 

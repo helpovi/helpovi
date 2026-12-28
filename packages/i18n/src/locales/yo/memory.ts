@@ -148,7 +148,7 @@ export const memory: Translated = {
       undated: "{{who}} yọ ọjọ́ tó kẹ́yìn kúrò",
       forgot: "{{who}} gbàgbé rẹ̀",
       undid: "{{who}} dá àyípadà kan padà",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Ó ti padà sí bó ṣe wà",
     },
   },
@@ -194,12 +194,12 @@ export const memory: Translated = {
     offSteps:
       "Láti tan án, yan módẹ́lì ìrántí, lẹ́yìn náà ṣètò ìrántí sórí kọ̀ǹpútà yìí, tàbí lo Honcho tó ti ń ṣiṣẹ́ lọ́dọ̀ rẹ.",
     ownHoncho: "Lo Honcho tó ti ń ṣiṣẹ́ lọ́dọ̀ rẹ",
-    offNotAdmin: "Ìrántí wà ní pípa. Ẹni tó ṣètò Novogent lè tan án níbí.",
+    offNotAdmin: "Ìrántí wà ní pípa. Ẹni tó ṣètò Helpovi lè tan án níbí.",
     connect: "Tan",
     address: "Àdírẹ́sì Honcho",
     addressHint: "Ibi tí Honcho rẹ ti ń dáhùn, bíi https://honcho.example.com.",
     companyWorkspace: "Ibi iṣẹ́ Honcho àjọpín",
-    companyWorkspaceHint: "Ibi iṣẹ́ Honcho tí gbogbo kọ̀ǹpútà tó so mọ́ sáfà Novogent yìí jọ ń lò.",
+    companyWorkspaceHint: "Ibi iṣẹ́ Honcho tí gbogbo kọ̀ǹpútà tó so mọ́ sáfà Helpovi yìí jọ ń lò.",
     companyKey: "Kọ́kọ́rọ́ ibi iṣẹ́ àjọpín",
     privateWorkspace: "Ibi iṣẹ́ kọ̀ǹpútà yìí",
     privateWorkspaceHint:
@@ -217,7 +217,7 @@ export const memory: Translated = {
     conflict: "Àwọn ibi iṣẹ́ yẹn kò lè ṣiṣẹ́ pọ̀. Apá ìrántí kọ̀ọ̀kan nílò ibi iṣẹ́ tirẹ̀.",
     notReachable: "Kò sí Honcho tó dáhùn ní àdírẹ́sì yẹn.",
     ownAddress:
-      "Àdírẹ́sì Novogent nìyẹn, èyí tí Honcho máa ń gbà. Kọ àdírẹ́sì tí Honcho fúnra rẹ̀ ti ń dáhùn.",
+      "Àdírẹ́sì Helpovi nìyẹn, èyí tí Honcho máa ń gbà. Kọ àdírẹ́sì tí Honcho fúnra rẹ̀ ti ń dáhùn.",
     failed: "Ìrántí ṣì wà ní pípa. Tún gbìyànjú.",
     linked: {
       title: "Kọ̀ǹpútà mìíràn",
@@ -307,7 +307,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Ìrántí lórí kọ̀ǹpútà yìí",
-    body: "Novogent máa ṣètò Honcho nínú Docker lórí kọ̀ǹpútà tó ti ń ṣiṣẹ́, á so ó pọ̀, á sì tan ìrántí. Kò sí apá rẹ̀ kankan tó ṣeé dé láti ìta.",
+    body: "Helpovi máa ṣètò Honcho nínú Docker lórí kọ̀ǹpútà tó ti ń ṣiṣẹ́, á so ó pọ̀, á sì tan ìrántí. Kò sí apá rẹ̀ kankan tó ṣeé dé láti ìta.",
     action: "Ṣètò ìrántí",
     again: "Tún gbìyànjú",
     needsModels: "Kọ́kọ́ yan módẹ́lì ìrònú àti módẹ́lì àwárí ìrántí lókè yìí.",
@@ -323,27 +323,27 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Novogent yìí ń ṣiṣẹ́ láìní fódà ìfisórí-ẹ̀rọ, nítorí náà kò lè dá ṣètò Honcho. Lo Honcho tìrẹ nísàlẹ̀.",
+        "Helpovi yìí ń ṣiṣẹ́ láìní fódà ìfisórí-ẹ̀rọ, nítorí náà kò lè dá ṣètò Honcho. Lo Honcho tìrẹ nísàlẹ̀.",
       unsupported:
-        "Orí Linux àti macOS ni Novogent ti lè dá ṣètò Honcho. Lórí kọ̀ǹpútà yìí, lo Honcho tìrẹ nísàlẹ̀.",
+        "Orí Linux àti macOS ni Helpovi ti lè dá ṣètò Honcho. Lórí kọ̀ǹpútà yìí, lo Honcho tìrẹ nísàlẹ̀.",
       noDocker:
         "Orí Honcho nínú Docker ni ìrántí ti ń ṣiṣẹ́, àmọ́ Docker pẹ̀lú Compose kò sí lórí kọ̀ǹpútà yìí. Ní kí Bot gbòógì rẹ ṣètò ìrántí, tàbí kí ìwọ fúnra rẹ fi Docker sórí ẹ̀rọ, kí o sì tún yẹ̀ ẹ́ wò.",
       dockerStopped: "Docker wà lórí ẹ̀rọ, àmọ́ kò ṣiṣẹ́. Bẹ̀rẹ̀ rẹ̀, kí o sì tún yẹ̀ ẹ́ wò.",
       dockerDenied:
-        "Docker kò gba àkáǹtì tí Novogent fi ń ṣiṣẹ́ láàyè. Fi àkáǹtì náà sínú ẹgbẹ́ docker, tún Novogent bẹ̀rẹ̀, kí o sì tún yẹ̀ ẹ́ wò.",
+        "Docker kò gba àkáǹtì tí Helpovi fi ń ṣiṣẹ́ láàyè. Fi àkáǹtì náà sínú ẹgbẹ́ docker, tún Helpovi bẹ̀rẹ̀, kí o sì tún yẹ̀ ẹ́ wò.",
     },
     problems: {
-      notInstalled: "Novogent yìí ń ṣiṣẹ́ láìní fódà ìfisórí-ẹ̀rọ.",
-      unsupported: "Orí Linux àti macOS nìkan ni Novogent ti lè dá ṣètò Honcho.",
+      notInstalled: "Helpovi yìí ń ṣiṣẹ́ láìní fódà ìfisórí-ẹ̀rọ.",
+      unsupported: "Orí Linux àti macOS nìkan ni Helpovi ti lè dá ṣètò Honcho.",
       noDocker: "Docker pẹ̀lú Compose kò sí lórí kọ̀ǹpútà yìí.",
       dockerStopped: "Docker kò ṣiṣẹ́. Bẹ̀rẹ̀ rẹ̀, kí o sì tún gbìyànjú.",
-      dockerDenied: "Docker kò gba àkáǹtì tí Novogent fi ń ṣiṣẹ́ láàyè.",
+      dockerDenied: "Docker kò gba àkáǹtì tí Helpovi fi ń ṣiṣẹ́ láàyè.",
       memoryOn: "Ìrántí ti wà ní títàn tẹ́lẹ̀.",
       noModels: "Kọ́kọ́ yan módẹ́lì ìrònú àti módẹ́lì àwárí ìrántí.",
       portsBusy:
         "Áàpù mìíràn ń lo àwọn port tí Honcho nílò lórí kọ̀ǹpútà yìí. Dá a dúró, kí o sì tún gbìyànjú.",
       download: "Honcho kò ṣeé gbà sílẹ̀. Yẹ ìsopọ̀ ayélujára wò, kí o sì tún gbìyànjú.",
-      start: "Honcho kò bẹ̀rẹ̀. Tún gbìyànjú. Ìdí rẹ̀ wà nínú àkọsílẹ̀ Novogent.",
+      start: "Honcho kò bẹ̀rẹ̀. Tún gbìyànjú. Ìdí rẹ̀ wà nínú àkọsílẹ̀ Helpovi.",
       timeout: "Honcho kò dáhùn lásìkò. Tún gbìyànjú.",
       connect: "Honcho ń ṣiṣẹ́, àmọ́ ìrántí kò tàn. Tún gbìyànjú.",
       failed: "Ìṣètò náà dúró. Tún gbìyànjú.",
@@ -375,7 +375,7 @@ export const memory: Translated = {
     perMillion: "{{price}} fún mílíọ̀nù token kan",
     reads: "ó lè ka tó token {{tokens}}",
     sizeNote:
-      "Vector tó ní nọ́ńbà {{dimensions}} ni ìrántí fi ń ṣàwárí. Novogent máa kọ́kọ́ dán módẹ́lì tí o yàn wò, á sì tọ́jú rẹ̀ tó bá dáhùn ní ìwọ̀n yẹn nìkan.",
+      "Vector tó ní nọ́ńbà {{dimensions}} ni ìrántí fi ń ṣàwárí. Helpovi máa kọ́kọ́ dán módẹ́lì tí o yàn wò, á sì tọ́jú rẹ̀ tó bá dáhùn ní ìwọ̀n yẹn nìkan.",
     typeOne: "Lo módẹ́lì tí kò sí nínú àtòjọ",
     embeddingNote:
       "Yan án lẹ́ẹ̀kan péré: módẹ́lì àtijọ́ ni ìrántí fi to ohun tó ti tọ́jú, módẹ́lì tuntun kò sì ní rí wọn dáadáa.",

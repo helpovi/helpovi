@@ -8,7 +8,7 @@ test("a Hermes child never receives the server's own secrets", () => {
     { home: "/srv/company/hermes" },
     {
       PATH: "/usr/bin",
-      HOME: "/home/novogent",
+      HOME: "/home/helpovi",
       LC_ALL: "tr_TR.UTF-8",
       NODE_USE_SYSTEM_CA: "1",
       HERMES_BIN: "/opt/hermes/bin/hermes",
@@ -16,12 +16,12 @@ test("a Hermes child never receives the server's own secrets", () => {
       HERMES_ACTION_ID: "action-of-another-process",
       BETTER_AUTH_SECRET: "server-only",
       DATABASE_URL: "file:company.db",
-      CORS_ORIGIN: "https://novogent.example",
+      CORS_ORIGIN: "https://helpovi.example",
     },
   );
   assert.deepEqual(env, {
     PATH: "/usr/bin",
-    HOME: "/home/novogent",
+    HOME: "/home/helpovi",
     LC_ALL: "tr_TR.UTF-8",
     NODE_USE_SYSTEM_CA: "1",
     HERMES_BIN: "/opt/hermes/bin/hermes",
@@ -30,8 +30,8 @@ test("a Hermes child never receives the server's own secrets", () => {
 });
 
 test("without a configured home the inherited HERMES_HOME stays", () => {
-  const env = hermesProcessEnv({}, { PATH: "/usr/bin", HERMES_HOME: "/home/novogent/.hermes" });
-  assert.equal(env.HERMES_HOME, "/home/novogent/.hermes");
+  const env = hermesProcessEnv({}, { PATH: "/usr/bin", HERMES_HOME: "/home/helpovi/.hermes" });
+  assert.equal(env.HERMES_HOME, "/home/helpovi/.hermes");
 });
 
 test("hermes --version gives the version, channel and installation", () => {

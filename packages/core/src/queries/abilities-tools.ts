@@ -6,8 +6,8 @@ import type {
   PluginUpdate,
   ToolFamily,
   ToolSetup,
-} from "@novogent/api/schemas/abilities";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/abilities";
+import { useTranslation } from "@helpovi/i18n";
 import {
   type QueryKey,
   useMutation,

@@ -10,13 +10,13 @@ export const settings: Translated = {
     start: "Reparera anslutningen",
     running: "Reparerar…",
     reason: "Hermes svarade",
-    done: "Reparerat. Novogent når Hermes igen.",
-    restarting: "Reparerat. Novogent startar om för att använda anslutningen…",
-    notDone: "Novogent når fortfarande inte Hermes. De sista stegen ovan visar varför.",
+    done: "Reparerat. Helpovi når Hermes igen.",
+    restarting: "Reparerat. Helpovi startar om för att använda anslutningen…",
+    notDone: "Helpovi når fortfarande inte Hermes. De sista stegen ovan visar varför.",
     failed: "Reparationen avbröts innan den var klar. Försök igen.",
-    notInstalled: "Servern körs inte från en installation som Novogent kan reparera.",
+    notInstalled: "Servern körs inte från en installation som Helpovi kan reparera.",
   },
-  readOnly: "Bara den som installerade Novogent kan ändra det här.",
+  readOnly: "Bara den som installerade Helpovi kan ändra det här.",
   mainBot: {
     fallback: "Din huvudbot",
   },
@@ -130,7 +130,7 @@ export const settings: Translated = {
     choose: "Välj en bild",
     change: "Ändra",
     remove: "Ta bort",
-    unreadable: "Novogent kan inte läsa filen som en bild. Välj en PNG, JPEG, WebP eller SVG.",
+    unreadable: "Helpovi kan inte läsa filen som en bild. Välj en PNG, JPEG, WebP eller SVG.",
   },
   profile: {
     title: "Profil",
@@ -161,27 +161,27 @@ export const settings: Translated = {
   backups: {
     title: "Säkerhetskopior",
     intro:
-      "Novogent säkerhetskopierar arbetsytans data, konton, arbetsmapp och minne enligt ditt schema. Botarna, konversationerna och rutinerna på varje ansluten dator kommer också med.",
+      "Helpovi säkerhetskopierar arbetsytans data, konton, arbetsmapp och minne enligt ditt schema. Botarna, konversationerna och rutinerna på varje ansluten dator kommer också med.",
     unavailable:
-      "Servern körs utan installationsmapp och gör därför inga säkerhetskopior. Stoppa Novogent och kopiera datamappen själv.",
+      "Servern körs utan installationsmapp och gör därför inga säkerhetskopior. Stoppa Helpovi och kopiera datamappen själv.",
     unavailableRestore:
-      "Vill du gå tillbaka till ett tidigare läge, stoppa Novogent, lägg tillbaka datamappen från din egen kopia och starta igen.",
+      "Vill du gå tillbaka till ett tidigare läge, stoppa Helpovi, lägg tillbaka datamappen från din egen kopia och starta igen.",
     off: {
       title: "Säkerhetskopiera arbetsytan enligt schema",
-      body: "Varje säkerhetskopia krypteras med en återställningsnyckel som bara du har. Utan nyckeln kan ingen öppna den, inte ens Novogent.",
+      body: "Varje säkerhetskopia krypteras med en återställningsnyckel som bara du har. Utan nyckeln kan ingen öppna den, inte ens Helpovi.",
       start: "Slå på säkerhetskopiering",
     },
     key: {
       title: "Din återställningsnyckel",
-      body: "Spara nyckeln i en lösenordshanterare, eller skriv ut den och förvara den säkert. Den öppnar alla säkerhetskopior som görs från och med nu. Novogent sparar den inte och kan inte visa den igen.",
+      body: "Spara nyckeln i en lösenordshanterare, eller skriv ut den och förvara den säkert. Den öppnar alla säkerhetskopior som görs från och med nu. Helpovi sparar den inte och kan inte visa den igen.",
       replacing:
         "Tidigare säkerhetskopior går bara att öppna med den gamla nyckeln. Behåll den tills de är borta.",
       copy: "Kopiera",
       copied: "Kopierat",
       save: "Spara som fil",
-      fileName: "novogent-aterstallningsnyckel.txt",
+      fileName: "helpovi-aterstallningsnyckel.txt",
       fileText:
-        "# Återställningsnyckel för Novogent\n# Den öppnar säkerhetskopiorna som har gjorts med den: novogent restore --key-file <den här filen>, eller age -d -i <den här filen>.\n{{key}}\n",
+        "# Återställningsnyckel för Helpovi\n# Den öppnar säkerhetskopiorna som har gjorts med den: helpovi restore --key-file <den här filen>, eller age -d -i <den här filen>.\n{{key}}\n",
       saved: "Jag har sparat återställningsnyckeln",
       turnOn: "Slå på säkerhetskopiering",
       useNew: "Använd den nya nyckeln",
@@ -199,7 +199,7 @@ export const settings: Translated = {
     },
     steps: {
       hermes: "Säkerhetskopierar Botarna",
-      database: "Säkerhetskopierar Novogents data",
+      database: "Säkerhetskopierar Helpovis data",
       memory: "Säkerhetskopierar minnet",
       archive: "Krypterar säkerhetskopian",
       folder: "Kopierar den till mappen",
@@ -213,7 +213,7 @@ export const settings: Translated = {
         "Botar jobbade medan säkerhetskopian togs, så ingen kopia sparades. Försök igen när de är klara.",
       hermes:
         "Hermes kunde inte säkerhetskopieras. Kontrollera att Hermes är igång och försök igen.",
-      database: "Novogents data gick inte att läsa.",
+      database: "Helpovis data gick inte att läsa.",
       archive:
         "Säkerhetskopian gick inte att skriva. Kontrollera det lediga diskutrymmet på servern.",
     },
@@ -224,16 +224,16 @@ export const settings: Translated = {
     missingHermesFiles:
       "Hermes utelämnade några filer ur den senaste säkerhetskopian. Resten finns med.",
     missingMemoryElsewhere:
-      "Minnet körs som en egen tjänst som Novogent inte kan säkerhetskopiera härifrån, så dess databas finns inte med. Säkerhetskopiera den där den körs. En återställning lämnar den som den är.",
+      "Minnet körs som en egen tjänst som Helpovi inte kan säkerhetskopiera härifrån, så dess databas finns inte med. Säkerhetskopiera den där den körs. En återställning lämnar den som den är.",
     sameVolume:
-      "Novogent körs i en container och säkerhetskopiorna ligger i samma volym som arbetsytan. Försvinner volymen försvinner de också. Ställ in Kopiera till S3-lagring nedan, eller ladda ner en säkerhetskopia och förvara den någon annanstans.",
+      "Helpovi körs i en container och säkerhetskopiorna ligger i samma volym som arbetsytan. Försvinner volymen försvinner de också. Ställ in Kopiera till S3-lagring nedan, eller ladda ner en säkerhetskopia och förvara den någon annanstans.",
     leftOut: {
       title: "Finns inte i en säkerhetskopia",
       signIns:
         "Webbplatserna som Botarna är inloggade på i sin webbläsare. Logga in på dem igen efter en återställning.",
       downloads:
         "Det Botarnas verktyg kan ladda ner igen, som lokala modeller, program och cache. Första användningen efter en återställning tar längre tid.",
-      memory: "Databasen för en minnestjänst som Novogent inte kör själv.",
+      memory: "Databasen för en minnestjänst som Helpovi inte kör själv.",
     },
     folderFailed: "Den senaste säkerhetskopian gick inte att kopiera till mappen.",
     s3Failed: "Den senaste säkerhetskopian gick inte att ladda upp till lagringen.",
@@ -279,12 +279,12 @@ export const settings: Translated = {
       footer:
         "En mapp på serverns dator, till exempel på en annan disk eller en som en synkapp laddar upp. Varje säkerhetskopia kopieras också dit.",
       label: "Mapp",
-      hint: "Hela sökvägen till en mapp som finns, till exempel /mnt/backup/novogent",
+      hint: "Hela sökvägen till en mapp som finns, till exempel /mnt/backup/helpovi",
       none: "Ingen",
       save: "Spara",
       remove: "Sluta kopiera",
       unwritable:
-        "Novogent kan inte skriva till mappen. Kontrollera att den finns och att servern får skriva i den.",
+        "Helpovi kan inte skriva till mappen. Kontrollera att den finns och att servern får skriva i den.",
     },
     s3: {
       title: "Kopiera till S3-lagring",
@@ -297,7 +297,7 @@ export const settings: Translated = {
       regionHint: "auto för Cloudflare R2",
       bucket: "Bucket",
       prefix: "Mapp i bucketen",
-      prefixHint: "Valfritt, ska sluta med /, till exempel novogent/",
+      prefixHint: "Valfritt, ska sluta med /, till exempel helpovi/",
       accessKeyId: "Access key ID",
       secretAccessKey: "Secret access key",
       secretKept: "Lämna tomt för att behålla den sparade",
@@ -317,31 +317,31 @@ export const settings: Translated = {
     restore: {
       title: "Återställning",
       footer:
-        "Novogent säkerhetskopierar servern först, så att du kan ångra återställningen. Återställningen ersätter arbetsytans data och loggar ut alla. En Bot som någon har blivit av med efter säkerhetskopian får personen inte tillbaka. På en ny dator behåller till en början bara ägarna sina Botar. Ångra under ”Senaste ändringarna i organisationen” på sidan Organisation, så får alla tillbaka sina på en gång.",
+        "Helpovi säkerhetskopierar servern först, så att du kan ångra återställningen. Återställningen ersätter arbetsytans data och loggar ut alla. En Bot som någon har blivit av med efter säkerhetskopian får personen inte tillbaka. På en ny dator behåller till en början bara ägarna sina Botar. Ångra under ”Senaste ändringarna i organisationen” på sidan Organisation, så får alla tillbaka sina på en gång.",
       pairing:
-        "Öppna Novogents datorapp på varje parkopplad dator. Använd datorns eget arkiv från den återställda säkerhetskopian och en ny parkopplingskod från arbetsytan.",
+        "Öppna Helpovis datorapp på varje parkopplad dator. Använd datorns eget arkiv från den återställda säkerhetskopian och en ny parkopplingskod från arbetsytan.",
       start: "Återställ en säkerhetskopia",
       startHint: "Från servern, mappen, lagringen eller en fil på den här enheten",
       container:
-        "Novogent körs i en container här. En återställning stoppar containern och lägger säkerhetskopian på plats när den startar igen. Docker och Coolify startar den av sig själva om inte omstartspolicyn är avstängd. Då startar du den själv.",
+        "Helpovi körs i en container här. En återställning stoppar containern och lägger säkerhetskopian på plats när den startar igen. Docker och Coolify startar den av sig själva om inte omstartspolicyn är avstängd. Då startar du den själv.",
       noService: {
         title: "Servern kan inte starta om sig själv",
-        body: "Novogent stannar för att lägga in en säkerhetskopia, och här finns ingen bakgrundstjänst som startar det igen. Kör novogent restore med säkerhetskopians fil på serverns dator.",
+        body: "Helpovi stannar för att lägga in en säkerhetskopia, och här finns ingen bakgrundstjänst som startar det igen. Kör helpovi restore med säkerhetskopians fil på serverns dator.",
       },
       last: "Senaste återställningen",
       stages: {
         fetching: "Laddar ner säkerhetskopian från lagringen",
         opening: "Öppnar säkerhetskopian",
         undoPoint: "Säkerhetskopierar det som finns här nu, så att återställningen går att ångra",
-        stopping: "Stoppar Novogent och Botarna",
+        stopping: "Stoppar Helpovi och Botarna",
         hermes: "Återställer Botarna",
-        database: "Återställer Novogents data",
+        database: "Återställer Helpovis data",
         workspace: "Återställer arbetsmappen",
         memory: "Återställer minnet",
-        starting: "Startar Novogent igen",
+        starting: "Startar Helpovi igen",
       },
       restarting:
-        "Novogent är stoppat medan säkerhetskopian läggs in. Sidan fortsätter av sig själv när det är igång igen.",
+        "Helpovi är stoppat medan säkerhetskopian läggs in. Sidan fortsätter av sig själv när det är igång igen.",
       done: "Servern har återställts från säkerhetskopian från {{date}}.",
       undo: "För att ångra återställer du säkerhetskopian som gjordes strax innan ({{backup}}) med samma återställningsnyckel.",
       changedUndo:
@@ -351,14 +351,14 @@ export const settings: Translated = {
       workspaceAside: "Arbetsmappen som fanns här ligger nu i {{folder}} på servern.",
       memoryFailed: "Minnet gick inte att återställa. Inställningar > Minne visar vad som behövs.",
       signIn:
-        "Novogent är igång igen med kontona från säkerhetskopian. Logga in med ett av dem, med uppgifterna som gällde då, för att se hur återställningen gick.",
+        "Helpovi är igång igen med kontona från säkerhetskopian. Logga in med ett av dem, med uppgifterna som gällde då, för att se hur återställningen gick.",
       signInAction: "Logga in",
       notBack:
-        "Novogent har inte kommit tillbaka än. Ladda om sidan om några minuter. Uteblir det, starta Novogent, eller containern det körs i, på serverns dator.",
+        "Helpovi har inte kommit tillbaka än. Ladda om sidan om några minuter. Uteblir det, starta Helpovi, eller containern det körs i, på serverns dator.",
       problems: {
         notInstalled: "Den här servern har ingen installation att återställa.",
         noService:
-          "Ingen bakgrundstjänst startar servern igen efter en återställning. Kör novogent restore på serverns dator.",
+          "Ingen bakgrundstjänst startar servern igen efter en återställning. Kör helpovi restore på serverns dator.",
         busy: "En säkerhetskopiering eller en annan återställning pågår. Försök igen när den är klar.",
         updating: "Hermes uppdateras. Återställ när uppdateringen är klar.",
         noFile: "Säkerhetskopian finns inte kvar där den låg. Välj den igen.",
@@ -366,15 +366,15 @@ export const settings: Translated = {
           "Säkerhetskopian gick inte att ladda ner från lagringen. Kontrollera Kopiera till S3-lagring och försök igen.",
         wrongKey: "Återställningsnyckeln öppnar inte säkerhetskopian.",
         notABackup:
-          "Novogent kunde inte verifiera säkerhetskopian. Välj en annan fullständig säkerhetskopia.",
+          "Helpovi kunde inte verifiera säkerhetskopian. Välj en annan fullständig säkerhetskopia.",
         otherVersion:
-          "Säkerhetskopian togs av en annan version av Novogent eller Hermes, så inget ändrades. Återställ den med versionen som tog den och uppdatera efter det.",
+          "Säkerhetskopian togs av en annan version av Helpovi eller Hermes, så inget ändrades. Återställ den med versionen som tog den och uppdatera efter det.",
         otherAccess:
-          "Kontona eller rättigheterna här har ändrats sedan säkerhetskopian, eller så kommer den från en annan arbetsyta, så inget ändrades. Återställ den i ett nytt, tomt Novogent innan någon skapar ett konto där.",
+          "Kontona eller rättigheterna här har ändrats sedan säkerhetskopian, eller så kommer den från en annan arbetsyta, så inget ändrades. Återställ den i ett nytt, tomt Helpovi innan någon skapar ett konto där.",
         undoPoint:
           "Det som finns här nu gick inte att säkerhetskopiera först, så inget har återställts.",
         hermesRefused:
-          "Hermes godtog inte säkerhetskopian och återställde inget. Novogent är oförändrat.",
+          "Hermes godtog inte säkerhetskopian och återställde inget. Helpovi är oförändrat.",
         failed: "Återställningen avbröts innan den var klar.",
         lost: "Återställningen tog slut utan besked om hur den gick.",
       },
@@ -389,7 +389,7 @@ export const settings: Translated = {
           "Arbetsytan kan bara återställas från en fullständig säkerhetskopia. Välj en annan eller ladda upp en fil.",
         unverified: "Inte verifierad",
         checkOnOpen:
-          "Filen har inte verifierats. Novogent kontrollerar den med din återställningsnyckel innan data ersätts.",
+          "Filen har inte verifierats. Helpovi kontrollerar den med din återställningsnyckel innan data ersätts.",
         places: {
           here: "På servern",
           folder: "I mappen",
@@ -411,19 +411,19 @@ export const settings: Translated = {
         keyHint:
           "Nyckeln du sparade när säkerhetskopieringen slogs på. Den börjar med AGE-SECRET-KEY-PQ-1.",
         warning:
-          "Novogent säkerhetskopierar nuvarande data, ersätter dem och loggar ut alla. Efter omstarten loggar du in med ett konto från säkerhetskopian.",
+          "Helpovi säkerhetskopierar nuvarande data, ersätter dem och loggar ut alla. Efter omstarten loggar du in med ett konto från säkerhetskopian.",
         run: "Återställ",
       },
     },
     moving: {
       title: "Flytta till en annan dator",
       steps:
-        "Gör en fullständig säkerhetskopia och stäng av den gamla servern, så att Botarna bara körs på ett ställe. Installera samma version av Novogent på den nya datorn. Innan någon skapar ett konto där, kör novogent restore med säkerhetskopians fil och din återställningsnyckel.",
+        "Gör en fullständig säkerhetskopia och stäng av den gamla servern, så att Botarna bara körs på ett ställe. Installera samma version av Helpovi på den nya datorn. Innan någon skapar ett konto där, kör helpovi restore med säkerhetskopians fil och din återställningsnyckel.",
     },
   },
   remoteAccess: {
     title: "Fjärråtkomst",
-    intro: "Så når telefoner och andra datorer Novogent, hemma, på kontoret eller var som helst.",
+    intro: "Så når telefoner och andra datorer Helpovi, hemma, på kontoret eller var som helst.",
     now: "Nu",
     alsoAt: "Svarar också på {{addresses}}.",
     choose: "Ändra till",
@@ -450,7 +450,7 @@ export const settings: Translated = {
     },
     hostname: "Adress på din domän",
     hostnameHint:
-      "Till exempel novogent.example.com, utan https://. Domänen måste finnas i ditt Cloudflare-konto.",
+      "Till exempel helpovi.example.com, utan https://. Domänen måste finnas i ditt Cloudflare-konto.",
     signedIn: "Datorn är inloggad på Cloudflare.",
     signInFirst:
       "Du behöver logga in på Cloudflare först: en länk visas här, och där väljer du domän och godkänner.",
@@ -459,14 +459,14 @@ export const settings: Translated = {
     tokenStepsSocket:
       "Öppna Zero Trust, Networks, Tunnels i Cloudflares kontrollpanel och skapa en tunnel (Cloudflared). Lägg till ett public hostname med tjänsten unix:{{socket}}. Kopiera tokenen från installationskommandot som visas där: den långa texten efter --token.",
     token: "Tunnelns token",
-    tokenHint: "Den stannar på datorn och kan bara läsas av Novogent.",
-    proxyUrl: "Adressen där Novogent öppnas",
-    proxyUrlHint: "Till exempel https://novogent.example.com.",
+    tokenHint: "Den stannar på datorn och kan bara läsas av Helpovi.",
+    proxyUrl: "Adressen där Helpovi öppnas",
+    proxyUrlHint: "Till exempel https://helpovi.example.com.",
     remoteProxy: "Proxyn körs på en annan dator",
-    remoteProxyHint: "Då lyssnar Novogent på nätverket, inte bara på den här datorn.",
+    remoteProxyHint: "Då lyssnar Helpovi på nätverket, inte bara på den här datorn.",
     proxyAddress: "IP-adress till proxyns dator",
     proxyAddressHint:
-      "Till exempel 192.168.1.10. Novogent begränsar antalet inloggningsförsök per besökare och litar bara på den här adressen när det gäller vem besökaren är.",
+      "Till exempel 192.168.1.10. Helpovi begränsar antalet inloggningsförsök per besökare och litar bara på den här adressen när det gäller vem besökaren är.",
     leaving:
       "Sidans adress, {{address}}, slutar fungera efter ändringen. Öppna {{next}} efteråt. På den här datorn fungerar alltid http://localhost:{{port}}.",
     passkeys:
@@ -487,27 +487,27 @@ export const settings: Translated = {
     signInBody:
       "Öppna inloggningen, välj domän och godkänn. Sidan går vidare av sig själv när du har godkänt. Länken fungerar på alla enheter.",
     signInOpen: "Öppna Cloudflares inloggning",
-    restarting: "Sparat. Novogent startar om med den nya adressen…",
-    back: "Fjärråtkomsten har ändrats. Novogent svarar på {{address}}.",
-    elsewhere: "Sparat. Den här adressen slutar fungera nu. Öppna Novogent på den nya adressen.",
+    restarting: "Sparat. Helpovi startar om med den nya adressen…",
+    back: "Fjärråtkomsten har ändrats. Helpovi svarar på {{address}}.",
+    elsewhere: "Sparat. Den här adressen slutar fungera nu. Öppna Helpovi på den nya adressen.",
     openNew: "Öppna {{address}}",
-    later: "Sparat. Det börjar gälla nästa gång Novogent startar.",
-    timeout: "Novogent är inte igång igen än. Vänta en stund och ladda om sidan.",
+    later: "Sparat. Det börjar gälla nästa gång Helpovi startar.",
+    timeout: "Helpovi är inte igång igen än. Vänta en stund och ladda om sidan.",
     proxySettings:
       "Lägg in de här inställningarna i din proxy. De finns också sparade i {{folder}}.",
     done: "Klar",
     tryAgain: "Försök igen",
     replaceRecord: "Peka den hit",
     notInstalled:
-      "Novogent körs här utan installationsprogrammet, till exempel i en container, så adressen ställs in där det körs.",
+      "Helpovi körs här utan installationsprogrammet, till exempel i en container, så adressen ställs in där det körs.",
     answersAt: "Det svarar på {{addresses}}.",
     problems: {
       busy: "En annan ändring pågår. Försök igen när den är klar.",
       notInstalled:
-        "Novogent körs här utan installationsprogrammet, så adressen ställs in där det körs.",
-      hostname: "Skriv en adress, till exempel novogent.example.com, utan https://.",
+        "Helpovi körs här utan installationsprogrammet, så adressen ställs in där det körs.",
+      hostname: "Skriv en adress, till exempel helpovi.example.com, utan https://.",
       token: "Det ser inte ut som en tunneltoken.",
-      proxyUrl: "Skriv en fullständig adress, till exempel https://novogent.example.com.",
+      proxyUrl: "Skriv en fullständig adress, till exempel https://helpovi.example.com.",
       proxyAddress: "Skriv en IP-adress, till exempel 192.168.1.10.",
       noLanAddress: "Datorn har ingen adress i det lokala nätverket.",
       download:
@@ -535,12 +535,12 @@ export const settings: Translated = {
     working: "Medan Botar jobbar",
     workingHint: "Datorn håller sig vaken så länge någon Bot på den jobbar.",
     always: "Alltid",
-    alwaysHint: "Datorn håller sig vaken så länge Novogent är igång.",
+    alwaysHint: "Datorn håller sig vaken så länge Helpovi är igång.",
     holding: "Hålls vaken just nu.",
     resting: "Hålls inte vaken just nu.",
     lid: "En bärbar dator går ändå in i viloläge när du stänger locket.",
     notHere:
-      "Novogent körs i en container här och kan inte hålla datorn vaken. Ställ in viloläget på datorn som kör containern.",
+      "Helpovi körs i en container här och kan inte hålla datorn vaken. Ställ in viloläget på datorn som kör containern.",
     failed: "Det gick inte att ändra. Försök igen.",
   },
   health: {
@@ -554,7 +554,7 @@ export const settings: Translated = {
     issuesCount_other: "{{count}} problem",
     issuesFailed: "Det gick inte att läsa problemen i inställningarna.",
     codex:
-      "Med OpenAI-modeller är det Codex som svarar för den här Boten i stället för Hermes. Novogent stöder inte det: Boten kan då varken använda sitt minne eller Novogents verktyg.",
+      "Med OpenAI-modeller är det Codex som svarar för den här Boten i stället för Hermes. Helpovi stöder inte det: Boten kan då varken använda sitt minne eller Helpovis verktyg.",
     codexLeave: "Använd Hermes",
     codexLeaveFor: "Använd Hermes för {{name}}",
     codexLeft: "Hermes svarar för {{name}} från och med nästa svar",
@@ -638,7 +638,7 @@ export const settings: Translated = {
       gateway: "Gateway",
       mcp: "Anslutningar",
       update: "Hermes-uppdateringar",
-      server: "Novogents server",
+      server: "Helpovis server",
     },
     levels: {
       all: "Alla",
@@ -649,7 +649,7 @@ export const settings: Translated = {
     lines: "Loggrader",
     empty: "Inga rader matchar.",
     noServerLog:
-      "Servern är inte installerad som en bakgrundstjänst här, så loggen finns där Novogent startades.",
+      "Servern är inte installerad som en bakgrundstjänst här, så loggen finns där Helpovi startades.",
     failed: "Det gick inte att läsa loggen.",
   },
   server: {
@@ -659,10 +659,10 @@ export const settings: Translated = {
     healthy: "Fungerar bra",
     degraded: "Behöver ses över",
     hermes: "Hermes",
-    plugin: "Novogents tillägg",
+    plugin: "Helpovis tillägg",
     pluginOff: "Inte påslaget",
     pluginStopped:
-      "Arbetsytans funktioner är dolda tills tillägget är på. Be {{name}} i chatten att slå på tillägget novogent i Hermes.",
+      "Arbetsytans funktioner är dolda tills tillägget är på. Be {{name}} i chatten att slå på tillägget helpovi i Hermes.",
     background: "Meddelandeappar och rutiner",
     running: "Igång",
     stopped: "Stoppat",
@@ -704,7 +704,7 @@ export const settings: Translated = {
       "Det kan ta ungefär en minut, sedan öppnas den av sig själv. Om du lämnar sidan fortsätter förberedelsen, och du kan öppna arbetsytan från Inställningar.",
     steps: {
       hermes: "En egen plats i Hermes",
-      plugin: "Anslutningen mellan Hermes och Novogent",
+      plugin: "Anslutningen mellan Hermes och Helpovi",
       start: "Databasen och den första starten",
     },
     createFailed:
@@ -730,7 +730,7 @@ export const settings: Translated = {
       unpaired: "Behöver parkopplas",
     },
     pending:
-      "Arbetet väntar tills Novogent har kontrollerat arbetsytans regler, budgetar, tillägg och filåtkomst.",
+      "Arbetet väntar tills Helpovi har kontrollerat arbetsytans regler, budgetar, tillägg och filåtkomst.",
     paused: "Återanslut för att datorn ska nå arbetsytan igen.",
     unpaired: "Skapa en ny parkopplingskod för att ansluta datorn igen.",
     address: "Datorns adress",
@@ -739,7 +739,7 @@ export const settings: Translated = {
     seen: "Senast ansluten",
     never: "Aldrig",
     capabilities: "Rapporterade funktioner",
-    pluginFailed: "Det gick inte att kontrollera Novogents tillägg.",
+    pluginFailed: "Det gick inte att kontrollera Helpovis tillägg.",
     noModules: "Inga moduler",
     roster: "Lista över Botar",
     busyInput: "Meddelanden medan en Bot jobbar",
@@ -777,7 +777,7 @@ export const settings: Translated = {
     "Underhållet kan också avbryta arbetet på {{names}}. Återanslut datorer som är offline och samordna uppdateringen eller reparationen på datorer som delar Hermes.",
   unknownMachine: "okänd dator",
   updates: {
-    title: "Novogent-uppdateringar",
+    title: "Helpovi-uppdateringar",
     notSetUp:
       "Automatiska uppdateringar är inte inställda i den här versionen. Den söker inte efter nya versioner av sig själv.",
     neverChecked: "Inte kontrollerat än",
@@ -786,23 +786,23 @@ export const settings: Translated = {
     check: "Sök nu",
     checking: "Söker…",
     checkFailed: "Det gick inte att söka efter uppdateringar. Försök igen.",
-    loadFailed: "Det gick inte att ladda Novogents uppdateringar.",
+    loadFailed: "Det gick inte att ladda Helpovis uppdateringar.",
     problem: {
       unreachable:
-        "Den senaste sökningen fick inget svar. Novogent försöker igen inom ungefär en timme.",
+        "Den senaste sökningen fick inget svar. Helpovi försöker igen inom ungefär en timme.",
       refused:
-        "Den senaste sökningen hittade något som inte är signerat av Novogents utvecklare. Det användes inte, och den här versionen är fortfarande igång.",
+        "Den senaste sökningen hittade något som inte är signerat av Helpovis utvecklare. Det användes inte, och den här versionen är fortfarande igång.",
       tooNew:
-        "Det finns en ny version som den här inte kan läsa. Kör novogent update på servern eller installera den senaste datorappen.",
+        "Det finns en ny version som den här inte kan läsa. Kör helpovi update på servern eller installera den senaste datorappen.",
       older:
         "Den senaste sökningen hittade en version som är äldre än den senast kända. Den användes inte.",
     },
     quiet: {
       unreached:
-        "Novogent har inte nått sin uppdateringsadress på två veckor och kan därför sakna säkerhetsuppdateringar. Kontrollera serverns internetuppkoppling.",
-      old: "Novogent har inte sett något nytt på flera månader. Om du känner till en nyare version kan det bero på att servern inte når den.",
+        "Helpovi har inte nått sin uppdateringsadress på två veckor och kan därför sakna säkerhetsuppdateringar. Kontrollera serverns internetuppkoppling.",
+      old: "Helpovi har inte sett något nytt på flera månader. Om du känner till en nyare version kan det bero på att servern inte når den.",
     },
-    waitingTitle: "Novogent {{version}}",
+    waitingTitle: "Helpovi {{version}}",
     urgency: {
       urgent: "Brådskande säkerhetsuppdatering",
       security: "Säkerhetsuppdatering",
@@ -813,20 +813,20 @@ export const settings: Translated = {
     hold: {
       ordinary: "Den installeras när du vill.",
       hermes:
-        "Den kräver Hermes {{hermes}} eller senare. Uppdatera Hermes här nedanför först. En uppdatering av Hermes går inte att ångra, så Novogent gör det inte på egen hand.",
+        "Den kräver Hermes {{hermes}} eller senare. Uppdatera Hermes här nedanför först. En uppdatering av Hermes går inte att ångra, så Helpovi gör det inte på egen hand.",
       shared:
-        "Ett annat Novogent på serverns dator använder samma Hermes, så versionen installeras inte av sig själv. Välj ett tillfälle som passar och installera den här.",
+        "Ett annat Helpovi på serverns dator använder samma Hermes, så versionen installeras inte av sig själv. Välj ett tillfälle som passar och installera den här.",
       off: "Automatisk installation är avstängd, så versionen väntar på dig.",
       takenBack:
         "Någon gick tillbaka till versionen före den här, så den installeras inte av sig själv.",
       failed:
-        "Installationen har misslyckats flera gånger, så Novogent försöker inte igen på egen hand.",
+        "Installationen har misslyckats flera gånger, så Helpovi försöker inte igen på egen hand.",
     },
     way: {
       container:
-        "Det här Novogent körs från en Docker-avbildning. Gör en säkerhetskopia innan du uppdaterar och ladda ner den eller kopiera den till S3-lagring. Uppdatera sedan avbildningen där du kör den.",
+        "Det här Helpovi körs från en Docker-avbildning. Gör en säkerhetskopia innan du uppdaterar och ladda ner den eller kopiera den till S3-lagring. Uppdatera sedan avbildningen där du kör den.",
       noService:
-        "Servern har ingen bakgrundstjänst och kan därför inte starta om sig själv. Kör novogent update på servern för att få nya versioner.",
+        "Servern har ingen bakgrundstjänst och kan därför inte starta om sig själv. Kör helpovi update på servern för att få nya versioner.",
       development: "Det här är en utvecklingskopia. Nya versioner kommer med koden.",
       workspace:
         "Den första arbetsytan på servern sköter uppdateringarna för alla arbetsytor där. Öppna inställningarna i den arbetsytan för att se dem.",
@@ -836,18 +836,18 @@ export const settings: Translated = {
     install: "Installera nu",
     postpone: "Skjut upp en dag",
     installHint:
-      "Novogent är borta en minut eller två under installationen. Dina Botar fortsätter att jobba.",
+      "Helpovi är borta en minut eller två under installationen. Dina Botar fortsätter att jobba.",
     failedAction: "Det gick inte. Sidan visar nu hur läget är.",
     running: {
-      starting: "Installerar Novogent {{version}}. Förbereder…",
-      downloading: "Installerar Novogent {{version}}. Laddar ner…",
-      checking: "Installerar Novogent {{version}}. Kontrollerar den nedladdade filen…",
-      installing: "Installerar Novogent {{version}}. Novogent är borta en minut eller två…",
+      starting: "Installerar Helpovi {{version}}. Förbereder…",
+      downloading: "Installerar Helpovi {{version}}. Laddar ner…",
+      checking: "Installerar Helpovi {{version}}. Kontrollerar den nedladdade filen…",
+      installing: "Installerar Helpovi {{version}}. Helpovi är borta en minut eller två…",
     },
-    lastDone: "Novogent {{version}} installerades {{time}}.",
-    lastFailed: "Installationen av Novogent {{version}} misslyckades {{time}}. {{why}}",
+    lastDone: "Helpovi {{version}} installerades {{time}}.",
+    lastFailed: "Installationen av Helpovi {{version}} misslyckades {{time}}. {{why}}",
     why: {
-      busy: "En säkerhetskopiering eller en annan ändring pågick. Novogent försöker igen.",
+      busy: "En säkerhetskopiering eller en annan ändring pågick. Helpovi försöker igen.",
       download: "Nedladdningen blev inte klar.",
       refused: "Den nedladdade filen var inte den signerade versionen, så den användes inte.",
       hermes: "Hermes är äldre än vad versionen kräver.",
@@ -859,30 +859,30 @@ export const settings: Translated = {
       "Du får ett meddelande före och efter varje uppdatering. Andra uppdateringar väntar tills du installerar dem.",
     automaticFailed: "Det gick inte att ändra. Försök igen.",
     tell: {
-      willTitle: "Novogent {{version}} åtgärdar ett säkerhetsproblem",
+      willTitle: "Helpovi {{version}} åtgärdar ett säkerhetsproblem",
       willBody:
         "Versionen installeras av sig själv tidigast {{from}}, när dina Botar har jobbat klart, och senast {{latest}}. Du kan skjuta upp den under Inställningar > Server.\n\n{{notes}}",
-      newTitle: "Novogent {{version}} är här",
+      newTitle: "Helpovi {{version}} är här",
       newBody: "Installera versionen under Inställningar > Server när det passar dig.\n\n{{notes}}",
-      needsTitle: "Novogent {{version}} åtgärdar ett säkerhetsproblem och väntar på dig",
+      needsTitle: "Helpovi {{version}} åtgärdar ett säkerhetsproblem och väntar på dig",
       needs: {
         hermes:
-          "Versionen kräver Hermes {{hermes}} eller senare. En uppdatering av Hermes går inte att ångra. Uppdatera därför Hermes först under Inställningar > Server och installera Novogent där efteråt.",
+          "Versionen kräver Hermes {{hermes}} eller senare. En uppdatering av Hermes går inte att ångra. Uppdatera därför Hermes först under Inställningar > Server och installera Helpovi där efteråt.",
         shared:
-          "Ett annat Novogent på serverns dator använder samma Hermes, så versionen installeras inte av sig själv. Välj ett tillfälle som passar och installera den under Inställningar > Server.",
+          "Ett annat Helpovi på serverns dator använder samma Hermes, så versionen installeras inte av sig själv. Välj ett tillfälle som passar och installera den under Inställningar > Server.",
         off: "Automatisk installation är avstängd. Installera versionen under Inställningar > Server.",
         container:
-          "Det här Novogent körs från en Docker-avbildning. Gör först en säkerhetskopia under Inställningar, Säkerhetskopior och ladda ner den. Uppdatera sedan avbildningen där du kör den.",
-        noService: "Kör novogent update på servern för att installera versionen.",
+          "Det här Helpovi körs från en Docker-avbildning. Gör först en säkerhetskopia under Inställningar, Säkerhetskopior och ladda ner den. Uppdatera sedan avbildningen där du kör den.",
+        noService: "Kör helpovi update på servern för att installera versionen.",
       },
-      doneTitle: "Novogent {{version}} har installerats",
+      doneTitle: "Helpovi {{version}} har installerats",
       doneBody: "Den ersatte version {{from}}. Allt är igång igen.",
-      failedTitle: "Novogent {{version}} gick inte att installera",
+      failedTitle: "Helpovi {{version}} gick inte att installera",
       failedBody:
-        "Version {{from}} är fortfarande igång, och Novogent försöker inte igen på egen hand. Under Inställningar > Server ser du vad som hände.",
+        "Version {{from}} är fortfarande igång, och Helpovi försöker inte igen på egen hand. Under Inställningar > Server ser du vad som hände.",
       failedAgain:
-        "Version {{from}} är fortfarande igång. Novogent försöker igen på egen hand. Under Inställningar > Server ser du vad som hände.",
-      quietTitle: "Novogent kan sakna uppdateringar",
+        "Version {{from}} är fortfarande igång. Helpovi försöker igen på egen hand. Under Inställningar > Server ser du vad som hände.",
+      quietTitle: "Helpovi kan sakna uppdateringar",
       quietBody:
         "Det var länge sedan servern fick ny information om uppdateringar. Under Inställningar > Server ser du varför.",
     },
@@ -890,21 +890,20 @@ export const settings: Translated = {
   hermesUpdate: {
     start: "Uppdatera",
     startUntested: "Uppdatera ändå",
-    untested:
-      "Hermes {{version}} finns ute men är inte testad med den här versionen av Novogent än",
+    untested: "Hermes {{version}} finns ute men är inte testad med den här versionen av Helpovi än",
     untestedAny:
-      "En nyare version av Hermes finns ute men är inte testad med den här versionen av Novogent än",
+      "En nyare version av Hermes finns ute men är inte testad med den här versionen av Helpovi än",
     untestedHint:
-      "Den testade versionen kommer med en uppdatering av Novogent. Om du uppdaterar Hermes nu kan delar av Novogent sluta fungera, och Novogent kan inte gå tillbaka till den gamla versionen av Hermes.",
-    ahead: "Hermes {{version}} är nyare än versionerna som Novogent har testats med",
+      "Den testade versionen kommer med en uppdatering av Helpovi. Om du uppdaterar Hermes nu kan delar av Helpovi sluta fungera, och Helpovi kan inte gå tillbaka till den gamla versionen av Hermes.",
+    ahead: "Hermes {{version}} är nyare än versionerna som Helpovi har testats med",
     aheadFine:
-      "Allt som Novogent anropar finns kvar. Om Hermes beter sig annorlunda syns det däremot inte här.",
-    aheadUnknown: "Novogent kunde inte kontrollera om allt det anropar finns kvar.",
+      "Allt som Helpovi anropar finns kvar. Om Hermes beter sig annorlunda syns det däremot inte här.",
+    aheadUnknown: "Helpovi kunde inte kontrollera om allt det anropar finns kvar.",
     aheadAffected:
-      "De här delarna kanske inte fungerar förrän Novogent uppdateras: {{parts}}. Hermes erbjuder inte längre något som de anropar.",
+      "De här delarna kanske inte fungerar förrän Helpovi uppdateras: {{parts}}. Hermes erbjuder inte längre något som de anropar.",
     part: {
       connection: "anslutningen till Hermes",
-      plugin: "Novogents tillägg i Hermes",
+      plugin: "Helpovis tillägg i Hermes",
       chat: "chatt",
       bots: "Botar",
       groups: "grupper",
@@ -933,32 +932,32 @@ export const settings: Translated = {
     cancel: "Avbryt uppdateringen",
     cancelling: "Avbryter uppdateringen…",
     updating: "Uppdaterar Hermes…",
-    fitting: "Hermes är uppdaterat. Novogent gör sig redo att använda den nya versionen…",
+    fitting: "Hermes är uppdaterat. Helpovi gör sig redo att använda den nya versionen…",
     steps: "Stegen i Hermes",
     passed: "Det valet finns inte längre.",
-    restarting: "Nya Hermes är på plats. Novogent startar om för att använda den…",
-    restartingVersion: "Hermes {{version}} är på plats. Novogent startar om för att använda den…",
+    restarting: "Nya Hermes är på plats. Helpovi startar om för att använda den…",
+    restartingVersion: "Hermes {{version}} är på plats. Helpovi startar om för att använda den…",
     done: "Nya Hermes är redo, och dina Botar går att nå igen.",
     doneVersion: "Hermes {{version}} är redo, och dina Botar går att nå igen.",
     note: "Hermes lämnade en sak åt dig att göra:",
     notReached:
-      "Hermes har uppdaterats, men Novogent når det inte än. Reparera anslutningen så kommer det tillbaka.",
+      "Hermes har uppdaterats, men Helpovi når det inte än. Reparera anslutningen så kommer det tillbaka.",
     failed: "Uppdateringen blev inte klar. Reparera anslutningen om en Bot inte svarar.",
     refused: "Hermes startade inte uppdateringen.",
-    lost: "Novogent tappade kontakten med uppdateringen. Titta igen om en stund och reparera anslutningen om en Bot inte svarar.",
+    lost: "Helpovi tappade kontakten med uppdateringen. Titta igen om en stund och reparera anslutningen om en Bot inte svarar.",
     cancelled: "Uppdateringen avbröts. Inget har ändrats.",
     notInstalled:
-      "Servern körs inte från en installation som Novogent kan uppdatera, så Hermes uppdateras där det installerades.",
+      "Servern körs inte från en installation som Helpovi kan uppdatera, så Hermes uppdateras där det installerades.",
     elsewhere:
       "Hermes uppdateras här tillsammans med det som kör det, till exempel containeravbildningen, inte från den här sidan.",
     hermesSays: "Hermes svarade",
   },
   whatsNew: {
     title: "Nyheter",
-    heading: "Nytt i Novogent {{version}}",
-    intro: "Novogent har uppdaterats. Det här är nytt.",
+    heading: "Nytt i Helpovi {{version}}",
+    intro: "Helpovi har uppdaterats. Det här är nytt.",
     row: "Nyheter",
-    rowHint: "Det här är nytt i din version av Novogent",
+    rowHint: "Det här är nytt i din version av Helpovi",
     done: "Jag förstår",
     open: "Öppna",
     notes: {
@@ -1028,11 +1027,11 @@ export const settings: Translated = {
       },
       securityUpdates: {
         title: "Säkerhetsuppdateringar installeras av sig själva",
-        body: "Novogent installerar nu sina egna säkerhetsuppdateringar och meddelar ägaren. Där det inte går, till exempel i Docker, visas ett meddelande för ägaren om vad som behöver göras. Ägaren kan stänga av automatisk installation under Inställningar > Server.",
+        body: "Helpovi installerar nu sina egna säkerhetsuppdateringar och meddelar ägaren. Där det inte går, till exempel i Docker, visas ett meddelande för ägaren om vad som behöver göras. Ägaren kan stänga av automatisk installation under Inställningar > Server.",
       },
       botsCall: {
         title: "Botar kan ringa dig",
-        body: "En Bot kan ringa dig i Novogent när du har bett om det eller när det gäller något viktigt. Du väljer vilka Botar som får ringa och när.",
+        body: "En Bot kan ringa dig i Helpovi när du har bett om det eller när det gäller något viktigt. Du väljer vilka Botar som får ringa och när.",
       },
       setupInChat: {
         title: "Kom igång genom att chatta med en Bot",
@@ -1044,7 +1043,7 @@ export const settings: Translated = {
       },
       cardsEverywhere: {
         title: "Ritade kort väntar inte på något utifrån",
-        body: "Ett kort som en Bot ritar väntar inte längre på typsnitt eller stilar från en annan webbplats. Det visas också när du öppnar Novogent på en adress utan https.",
+        body: "Ett kort som en Bot ritar väntar inte längre på typsnitt eller stilar från en annan webbplats. Det visas också när du öppnar Helpovi på en adress utan https.",
       },
       repliesStay: {
         title: "Svaren stannar där de är",
@@ -1052,7 +1051,7 @@ export const settings: Translated = {
       },
       onAMac: {
         title: "Testat på Mac",
-        body: "Novogent har nu körts på en Mac med Apple-chip: datorappen, servern i bakgrunden, uppdateringarna och Cloudflare Tunnel.",
+        body: "Helpovi har nu körts på en Mac med Apple-chip: datorappen, servern i bakgrunden, uppdateringarna och Cloudflare Tunnel.",
       },
       pullToRefresh: {
         title: "Dra för att uppdatera på telefonen",
@@ -1139,7 +1138,7 @@ export const settings: Translated = {
     chatsLine: "I Hermes på den här servern.",
     license: "Licens",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Kommersiell användning kräver en kommersiell licens från Novogent.",
+      "PolyForm Noncommercial 1.0.0. Kommersiell användning kräver en kommersiell licens från Helpovi.",
     diagnostics: "Ladda ner en diagnosfil",
     diagnosticsPreparing: "Förbereder…",
     diagnosticsFooter:

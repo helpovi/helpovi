@@ -39,9 +39,9 @@ const PERSON = `Smoke reports ${tag}`;
 const GOAL = `Smoke orders ${tag}`;
 const SOURCE = `sales/orders-${tag}.md`;
 const MARKS = {
-  weekly: "Novogent weekly review.",
-  nightly: "Novogent nightly review.",
-  brief: "Novogent morning brief.",
+  weekly: "Helpovi weekly review.",
+  nightly: "Helpovi nightly review.",
+  brief: "Helpovi morning brief.",
 } as const;
 
 let member: StateCookie[] = [];
@@ -80,7 +80,7 @@ async function reportsState(
   return state as unknown as ReportsState;
 }
 
-/** Novogent's reviews on a Bot, by the mark on their instruction's first line. */
+/** Helpovi's reviews on a Bot, by the mark on their instruction's first line. */
 async function reviewsOn(
   stack: StackUrls,
   cookies: readonly StateCookie[],

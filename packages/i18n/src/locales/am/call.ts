@@ -45,7 +45,7 @@ export const call: Translated = {
     notAsked: "ደውልልኝ አላልኩም",
     notAskedDone: "{{name}} ከእንግዲህ «ደውል ብለውኛል» በሚል አይደውልም። በቅንብሮች ውስጥ እንደገና መፍቀድ ይችላሉ።",
     over: "ይህ ጥሪ አስቀድሞ አልቋል።",
-    failed: "ምርጫዎ ለNovogent አልደረሰም። እንደገና ይሞክሩ።",
+    failed: "ምርጫዎ ለHelpovi አልደረሰም። እንደገና ይሞክሩ።",
   },
   why: {
     question: "ሥራዬን ለመቀጠል መልስዎን እፈልጋለሁ።",

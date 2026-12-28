@@ -1,7 +1,7 @@
-import type { Rules, RuleView } from "@novogent/api/schemas/rules";
-import { useBotRules } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { Rules, RuleView } from "@helpovi/api/schemas/rules";
+import { useBotRules } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { useState } from "react";

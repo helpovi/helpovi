@@ -17,7 +17,7 @@ import {
   WidgetType,
   type DecorationSet,
 } from "@codemirror/view";
-import { useTranslation } from "@novogent/i18n";
+import { useTranslation } from "@helpovi/i18n";
 import { forwardRef, useImperativeHandle, useLayoutEffect, useRef } from "react";
 import { flushSync } from "react-dom";
 

@@ -7,7 +7,7 @@ export const readiness: Translated = {
     "Co jest już gotowe w tej instalacji, a czego jeszcze brakuje. Resztę dokończy właściciel.",
   ask: "Poproś Bota {{main}} o dokończenie konfiguracji",
   draft:
-    "Dokończ konfigurację aplikacji Novogent: sprawdź, co jest już gotowe, ustaw to, co możesz, i powiedz mi, co mogę zrobić tylko ja.",
+    "Dokończ konfigurację aplikacji Helpovi: sprawdź, co jest już gotowe, ustaw to, co możesz, i powiedz mi, co mogę zrobić tylko ja.",
   failed: "Teraz nie można sprawdzić, czy instalacja jest gotowa.",
   allSet: "Wszystko, co trzeba, jest skonfigurowane.",
   todo_one: "{{count}} do zrobienia",
@@ -34,7 +34,7 @@ export const readiness: Translated = {
     again: "Zacznij konfigurację od nowa",
     startLine:
       "{{main}} zaczyna od pracy dla ciebie, a resztę proponuje, gdy zaczyna mieć znaczenie.",
-    draft: "Przejdźmy dalej z konfiguracją aplikacji Novogent.",
+    draft: "Przejdźmy dalej z konfiguracją aplikacji Helpovi.",
     failed: "Konfiguracja się nie zmieniła. Spróbuj ponownie.",
   },
   groups: {
@@ -92,9 +92,9 @@ export const readiness: Translated = {
     memoryOutside: "Wyłączona. Ten serwer łączy się z usługą pamięci, która działa gdzie indziej.",
     memorySettingUp: "Trwa konfiguracja na tym serwerze.",
     memorySetupFailed: "Nie udało się jej skonfigurować na tym serwerze.",
-    remoteReady: "Novogent jest dostępny z każdego miejsca.",
+    remoteReady: "Helpovi jest dostępny z każdego miejsca.",
     remoteLan: "Tylko w tej sieci.",
-    remoteLocal: "Novogent jest dostępny tylko na tym komputerze.",
+    remoteLocal: "Helpovi jest dostępny tylko na tym komputerze.",
     remoteNotInstalled: "Ustawia się go tam, gdzie działa ten serwer.",
     backupsReady: "Włączone, z kopią poza tym komputerem.",
     backupsNoKey: "Wyłączone, dopóki nie utworzysz klucza odzyskiwania.",
@@ -120,8 +120,8 @@ export const readiness: Translated = {
     hermesUpdateElsewhere:
       "Jest nowsza wersja. Aktualizuje się ją tam, skąd uruchamiany jest Hermes.",
     hermesUntested:
-      "Aktualny dla tej wersji Novogent. Jest już nowszy, ale jeszcze nieprzetestowany.",
-    hermesAffects: "Przez zainstalowaną wersję niektóre funkcje aplikacji Novogent nie działają.",
+      "Aktualny dla tej wersji Helpovi. Jest już nowszy, ale jeszcze nieprzetestowany.",
+    hermesAffects: "Przez zainstalowaną wersję niektóre funkcje aplikacji Helpovi nie działają.",
     messagingNone: "Żaden nie jest połączony.",
     messagingConnected_one: "{{count}} połączony komunikator.",
     messagingConnected_few: "{{count}} połączone komunikatory.",

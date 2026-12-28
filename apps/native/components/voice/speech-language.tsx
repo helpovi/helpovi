@@ -1,11 +1,11 @@
-import type { SpeechLanguage } from "@novogent/api/schemas/appearance";
-import { languageName, speechLanguageChoices } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Row } from "@novogent/ui-native/components/list";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { type Option, Select } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
+import type { SpeechLanguage } from "@helpovi/api/schemas/appearance";
+import { languageName, speechLanguageChoices } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Row } from "@helpovi/ui-native/components/list";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { type Option, Select } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronDown, Languages } from "lucide-react-native";
 
 import { useShell } from "@/components/shell/shell-context";

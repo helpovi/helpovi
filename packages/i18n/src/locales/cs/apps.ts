@@ -93,9 +93,9 @@ export const apps: Translated = {
     preview: "Pořízená fotka",
     limit: "Nahrávka může mít nejvýš 10 minut.",
     refused:
-      "Novogent k tomu na tomto zařízení nemá přístup. Povolte ho v nastavení prohlížeče nebo zařízení a zkuste to znovu.",
-    missing: "Na tomto zařízení není nic, co by k tomu Novogent mohl použít.",
-    insecure: "Funguje to, jen když je Novogent otevřený na adrese s https.",
+      "Helpovi k tomu na tomto zařízení nemá přístup. Povolte ho v nastavení prohlížeče nebo zařízení a zkuste to znovu.",
+    missing: "Na tomto zařízení není nic, co by k tomu Helpovi mohl použít.",
+    insecure: "Funguje to, jen když je Helpovi otevřený na adrese s https.",
     failed: "Nepodařilo se to spustit. Možná to používá jiná aplikace.",
     retry: "Zkusit znovu",
   },

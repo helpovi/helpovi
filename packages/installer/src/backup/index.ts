@@ -1,5 +1,5 @@
 // The installation's backups: made by the server on the owner's schedule and on demand from Settings
-// or the `novogent` command, and restored from Settings or by `novogent restore`, on this computer or
+// or the `helpovi` command, and restored from Settings or by `helpovi restore`, on this computer or
 // another one.
 
 export {

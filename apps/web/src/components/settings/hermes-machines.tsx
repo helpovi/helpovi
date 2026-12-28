@@ -1,8 +1,8 @@
-import type { Machine } from "@novogent/api/schemas/enrollment";
-import { useMachinePanel, useMachines, usePluginLine } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+import type { Machine } from "@helpovi/api/schemas/enrollment";
+import { useMachinePanel, useMachines, usePluginLine } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 import { Monitor, Plus, RefreshCw, Server } from "lucide-react";
 import { useState } from "react";
 

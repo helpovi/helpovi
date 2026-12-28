@@ -1,13 +1,13 @@
-import type { Bot } from "@novogent/api/schemas/bots";
+import type { Bot } from "@helpovi/api/schemas/bots";
 import {
   useConfigIssues,
   useProblemActions,
   useProblemWords,
   useSecurityAudit,
   useServerHomeOf,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useNavigate } from "@tanstack/react-router";
 import { ScrollText } from "lucide-react";
 import type { ReactNode } from "react";
@@ -20,7 +20,7 @@ import { useShell } from "@/components/shell/shell-context";
 import { LoadError } from "@/components/states";
 import { useSentFrom } from "@/lib/sent-from";
 
-/** The primary's repair and Novogent log still work when its Hermes cannot supply a roster. */
+/** The primary's repair and Helpovi log still work when its Hermes cannot supply a roster. */
 export const useServerHome = (home: string) =>
   useServerHomeOf(home, useShell().roster, useHomeChoice(home));
 

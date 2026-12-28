@@ -1,4 +1,4 @@
-import type { PageFindings, PageProof } from "@novogent/api/schemas/pages";
+import type { PageFindings, PageProof } from "@helpovi/api/schemas/pages";
 import { useCallback, useEffect, useEffectEvent, useState } from "react";
 
 import { followLive } from "../index.ts";

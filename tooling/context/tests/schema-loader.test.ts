@@ -3,7 +3,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { createWorkspace, linkDrizzle, manifest, removeWorkspace } from "./helpers/workspace";
 
 const root = createWorkspace({
-  "packages/db/package.json": manifest("@novogent/db"),
+  "packages/db/package.json": manifest("@helpovi/db"),
   "packages/db/src/schema/index.ts": `import { integer, sqliteTable, text, unique } from "drizzle-orm/sqlite-core";
 
 export const forecast = sqliteTable(
@@ -21,7 +21,7 @@ export const notATable = { name: "forecast" };
 `,
 });
 linkDrizzle(root, "packages/db");
-process.env.NOVOGENT_CTX_ROOT = root;
+process.env.HELPOVI_CTX_ROOT = root;
 
 const { loadRuntimeTables } = await import("../src/index/schema");
 

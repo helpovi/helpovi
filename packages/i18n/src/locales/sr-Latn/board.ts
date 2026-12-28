@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Pustite ovde",
   cardMenu: "Opcije za „{{title}}“",
   loadError: "Tabla nije učitana.",
-  unreachable: "Tabla trenutno nije dostupna. Novogent i dalje pokušava.",
+  unreachable: "Tabla trenutno nije dostupna. Helpovi i dalje pokušava.",
   offline: "Neke table nisu dostupne. Lista zadataka je možda nepotpuna.",
   tasksUnavailable: "Zadaci nisu dostupni",
   unknownBot: "Nepoznat Bot",
@@ -327,7 +327,7 @@ export const board: Translated = {
       "Vraćeno na doradu. Opozivom se zadaci vraćaju tamo gde su bili, ali zaustavljeni rad se ne nastavlja.",
     undone: "Zadaci su opet tamo gde su bili",
     undoUnread:
-      "Ovaj zadatak je opet završen. Novogent nije mogao da vidi koji su kasniji zadaci počeli iznova, zato proverite tablu.",
+      "Ovaj zadatak je opet završen. Helpovi nije mogao da vidi koji su kasniji zadaci počeli iznova, zato proverite tablu.",
     undoPart_one: "{{count}} zadatak nije mogao da se vrati. Proverite ga na tabli.",
     undoPart_few: "{{count}} zadatka nisu mogla da se vrate. Proverite ih na tabli.",
     undoPart_other: "{{count}} zadataka nije moglo da se vrati. Proverite ih na tabli.",

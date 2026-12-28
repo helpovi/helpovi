@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} nie może tu dołączać do rozmów",
-    body: "Jego komputer albo zainstalowana na nim wersja dodatku Google Meet z tym nie działa. Aktualizacja Novogent może to przywrócić.",
+    body: "Jego komputer albo zainstalowana na nim wersja dodatku Google Meet z tym nie działa. Aktualizacja Helpovi może to przywrócić.",
   },
   away: "Komputer Bota {{name}} teraz nie odpowiada, więc Bot nie może dołączyć do rozmowy.",
   noRight:

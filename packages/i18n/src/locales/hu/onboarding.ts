@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Kihagyás",
   welcome: {
-    title: "Ismerd meg a Novogentet",
+    title: "Ismerd meg a Helpovit",
     body: "Botok, akik neked dolgoznak a saját gépeden.",
     start: "Kezdés",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Szabd magadra",
     body: "Válassz nyelvet és megjelenést. A „Beállítások” oldalon bármikor módosíthatod őket.",
     detected: "A készülék nyelve alapján.",
-    fallback: "A Novogent még nem beszéli a készülék nyelvét, ezért angolul indul.",
+    fallback: "A Helpovi még nem beszéli a készülék nyelvét, ezért angolul indul.",
     continue: "Folytatás",
   },
   ready: {
     title: "Előkészítés",
-    body: "A Novogent csatlakozik a Hermeshez.",
+    body: "A Helpovi csatlakozik a Hermeshez.",
     slow: "Még dolgozik. Az első indítás eltarthat egy-két percig.",
     failedTitle: "A Hermes nem érhető el",
     failedBody:
-      "A Novogent szervere nem éri el a Hermest. Ellenőrizd, hogy fut-e a Hermes, majd próbáld újra.",
+      "A Helpovi szervere nem éri el a Hermest. Ellenőrizd, hogy fut-e a Hermes, majd próbáld újra.",
     retry: "Újra",
     later: "Kihagyás egyelőre",
   },
@@ -44,7 +44,7 @@ export const onboarding: Translated = {
     body: "Ezzel a Bottal beszélgetsz majd először. A nevét bármikor módosíthatod.",
   },
   purpose: {
-    title: "Mire szeretnéd használni a Novogentet?",
+    title: "Mire szeretnéd használni a Helpovit?",
     body: "A választásod szerint alakul a menü és az első csevegés a Botoddal. Minden funkciót használhatsz.",
     personal: {
       title: "Személyes asszisztens",
@@ -99,7 +99,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "A munkaterületed még készül",
-    body: "Aki a Novogentet telepítette, még nem végzett. Amint kész, ez az oldal magától továbblép.",
+    body: "Aki a Helpovit telepítette, még nem végzett. Amint kész, ez az oldal magától továbblép.",
     model: "Még hátravan: egy modell, amellyel a Botok gondolkodnak.",
     bot: "A fő Bot még készülődik.",
     lookAround: "Körülnézés addig is",

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import { hermesHealth, hermesSettings, type HermesHub } from "@novogent/hermes";
+import { hermesHealth, hermesSettings, type HermesHub } from "@helpovi/hermes";
 
 import { settingValueSchema } from "../schemas/hermes-settings";
 import { settingProblemSchema, type SettingProblem } from "../schemas/health";

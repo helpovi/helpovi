@@ -1,4 +1,4 @@
-import type { Checkpoint, RestoreResult } from "@novogent/api/schemas/checkpoints";
+import type { Checkpoint, RestoreResult } from "@helpovi/api/schemas/checkpoints";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useState } from "react";
 

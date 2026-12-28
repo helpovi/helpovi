@@ -108,7 +108,7 @@ export function createInstaller({ bridge, t, open, close, ended }: InstallerOpti
   element("details-label", HTMLSpanElement).textContent = t("details");
   cancel.textContent = t("cancel");
   closeButton.textContent = t("close");
-  openButton.textContent = t("openNovogent");
+  openButton.textContent = t("openHelpovi");
 
   let flow: InstallFlow | null = null;
   let asking: number | null = null;

@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Jissejvja server tal-mudelli għall-Bots kollha",
       },
       backups: {
-        restore: "Jibdel dak kollu li hemm f’dan Novogent b’backup u jirristartjah",
+        restore: "Jibdel dak kollu li hemm f’dan Helpovi b’backup u jirristartjah",
         setS3: "Jissettja l-ħażna fejn jittellgħu l-backups",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Jiftaħ password manager",
       },
       remoteAccess: {
-        change: "Ibiddel kif tidħol f’Novogent minn barra",
+        change: "Ibiddel kif tidħol f’Helpovi minn barra",
       },
       routines: {
         saveHook: "Jissettja l-webhook ta’ rutina u s-sigriet tiegħu",

@@ -7,7 +7,7 @@ export const readiness: Translated = {
     "X’għandha din l-installazzjoni u x’għad jonqosha. Dak li hu nieqes ilestih wieħed mis-sidien.",
   ask: "Lesti l-issettjar ma’ {{main}}",
   draft:
-    "Lesti l-issettjar ta’ Novogent: ara kemm hi lesta l-installazzjoni, issettja dak li tista’, u għidli x’nista’ nagħmel jien biss.",
+    "Lesti l-issettjar ta’ Helpovi: ara kemm hi lesta l-installazzjoni, issettja dak li tista’, u għidli x’nista’ nagħmel jien biss.",
   failed: "Bħalissa ma jistax jidher kemm hi lesta l-installazzjoni.",
   allSet: "Kull ma hemm bżonn diġà ssettjat.",
   todo_one: "Fadal ħaġa waħda",
@@ -33,7 +33,7 @@ export const readiness: Translated = {
     start: "Ibda l-issettjar fiċ-chat",
     again: "Erġa’ ibda l-issettjar",
     startLine: "Il-Bot {{main}} jibda b’biċċa xogħol għalik u jsemmi l-bqija meta jkun importanti.",
-    draft: "Ejja nkomplu bl-issettjar ta’ Novogent.",
+    draft: "Ejja nkomplu bl-issettjar ta’ Helpovi.",
     failed: "L-issettjar ma nbidilx. Erġa’ pprova.",
   },
   groups: {
@@ -95,9 +95,9 @@ export const readiness: Translated = {
       "Mitfija. Dan is-server jaqbad ma’ servizz tal-memorja li jaħdem x’imkien ieħor.",
     memorySettingUp: "Qed tiġi ssettjata fuq dan is-server.",
     memorySetupFailed: "L-issettjar fuq dan is-server ma rnexxiex.",
-    remoteReady: "In-nies jidħlu f’Novogent minn kullimkien.",
+    remoteReady: "In-nies jidħlu f’Helpovi minn kullimkien.",
     remoteLan: "Fuq dan in-netwerk biss.",
-    remoteLocal: "Novogent jinfetaħ minn dan il-kompjuter biss.",
+    remoteLocal: "Helpovi jinfetaħ minn dan il-kompjuter biss.",
     remoteNotInstalled: "Jiġi ssettjat fejn jaħdem dan is-server.",
     backupsReady: "Mixgħulin, b’kopja barra minn dan il-kompjuter.",
     backupsNoKey: "Mitfijin sakemm tinħoloq iċ-ċavetta tal-irkupru.",
@@ -122,9 +122,8 @@ export const readiness: Translated = {
     hermesOutlived:
       "Aġġornat, imma għadha taħdem il-verżjoni l-antika. Jirristartja meta l-ebda Bot ma jkun qed jaħdem.",
     hermesUpdateElsewhere: "Ħarġet verżjoni ġdida; taġġornah is-sistema li tħaddem Hermes.",
-    hermesUntested:
-      "Aġġornat għal dan Novogent. Ħarġet verżjoni ġdida imma għadha mhix ittestjata.",
-    hermesAffects: "Bil-verżjoni installata, xi partijiet ta’ Novogent ma jaħdmux.",
+    hermesUntested: "Aġġornat għal dan Helpovi. Ħarġet verżjoni ġdida imma għadha mhix ittestjata.",
+    hermesAffects: "Bil-verżjoni installata, xi partijiet ta’ Helpovi ma jaħdmux.",
     messagingNone: "Għad m’hemm xejn konness.",
     messagingConnected_one: "App waħda konnessa.",
     messagingConnected_two: "Żewġ apps konnessi.",

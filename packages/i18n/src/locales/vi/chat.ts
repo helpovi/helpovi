@@ -465,7 +465,7 @@ export const chat: Translated = {
   picture: "Ảnh từ {{name}}",
   pictureFailed: "Không hiện được ảnh này",
   pictureElsewhere:
-    "{{name}} nằm trên máy tính đang chạy Novogent nên không hiện được ở đây. Hãy xem trong ứng dụng Novogent trên máy tính đó.",
+    "{{name}} nằm trên máy tính đang chạy Helpovi nên không hiện được ở đây. Hãy xem trong ứng dụng Helpovi trên máy tính đó.",
   pictureGone: "{{name}} không còn trên máy tính này nữa.",
   replyFile: {
     download: "Tải xuống",
@@ -922,7 +922,7 @@ export const chat: Translated = {
       paused: "Không gian làm việc đã bị tạm dừng.",
       budget: "Bot đã chạm ngân sách.",
       unreachable: "Không liên lạc được với Bot.",
-      missed: "Novogent bị tắt vào lúc đó và cả một ngày sau.",
+      missed: "Helpovi bị tắt vào lúc đó và cả một ngày sau.",
       refused: "Đoạn chat không nhận tin nhắn.",
       unknown: "Kết nối bị ngắt khi đang gửi. Xem đoạn chat trước khi gửi lại.",
       old: "Bot đã làm việc trở lại, nhưng tin nhắn đã cũ hơn một ngày.",

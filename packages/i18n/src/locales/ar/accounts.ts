@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "البوت الافتراضي",
   },
   loadError: "يتعذّر تحميل النماذج حاليًا. تأكّد من أن Hermes يعمل، ثم حاول مرة أخرى.",
-  readOnly: "تغيير النماذج والخدمات متاح فقط لمن أعدّ Novogent.",
+  readOnly: "تغيير النماذج والخدمات متاح فقط لمن أعدّ Helpovi.",
   defaultTitle: "النموذج الافتراضي",
   defaultNone: "لا يوجد بعد",
   defaultFooter:
@@ -154,7 +154,7 @@ export const accounts: Translated = {
     credentialsTitle: "المفاتيح والحسابات",
     credentialsFooter:
       "يستخدمها Hermes للوصول إلى {{name}}. عندما يبلغ أحدها حدّه، ينتقل إلى التالي تلقائيًا.",
-    credentialsNone: "أُعدّت خارج Novogent، وتُدار من هناك.",
+    credentialsNone: "أُعدّت خارج Helpovi، وتُدار من هناك.",
     account: "الحساب الذي سُجّل الدخول به",
     credentialState: {
       ok: "جاهز",
@@ -218,7 +218,7 @@ export const accounts: Translated = {
   disconnectTitle: "إلغاء ربط {{name}}؟",
   disconnectBody:
     "لن تتمكّن البوتات على هذا الكمبيوتر من استخدام نماذج هذه الخدمة حتى تربطها من جديد.",
-  disconnectBodyCurrent: "يستخدمها البوت {{bot}} الآن. سينقله Novogent إلى خدمة أخرى سبق ربطها.",
+  disconnectBodyCurrent: "يستخدمها البوت {{bot}} الآن. سينقله Helpovi إلى خدمة أخرى سبق ربطها.",
   disconnectFailed: "تعذّر إلغاء ربط {{name}}. حاول مرة أخرى.",
   disconnected: "تم إلغاء ربط {{name}}",
   pictures: "السماح للبوتات بإنشاء الصور",
@@ -284,7 +284,7 @@ export const accounts: Translated = {
     show: "إظهار المفتاح",
     hide: "إخفاء المفتاح",
     getAt: "احصل على مفتاح من {{host}}",
-    privacy: "يُرسل المفتاح إلى Hermes على الكمبيوتر الذي تُعدّه، ولا يعرضه Novogent مرة أخرى.",
+    privacy: "يُرسل المفتاح إلى Hermes على الكمبيوتر الذي تُعدّه، ولا يعرضه Helpovi مرة أخرى.",
     connect: "ربط",
     checking: "جارٍ التحقق من المفتاح…",
     rejected: "لم يعمل هذا المفتاح. راجعه وحاول مرة أخرى.",

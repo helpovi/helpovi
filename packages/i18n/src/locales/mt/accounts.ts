@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "Bot default",
   },
   loadError: "Il-mudelli ma llowdjawx. Ara li Hermes qed jaħdem u erġa’ pprova.",
-  readOnly: "Jista’ jibdel il-mudelli u s-servizzi biss min installa Novogent.",
+  readOnly: "Jista’ jibdel il-mudelli u s-servizzi biss min installa Helpovi.",
   defaultTitle: "Mudell default",
   defaultNone: "Għad m’hemm xejn",
   defaultFooter:
@@ -156,7 +156,7 @@ export const accounts: Translated = {
     credentialsTitle: "Ċwievet u kontijiet",
     credentialsFooter:
       "Hermes juża dawn għal {{name}}. Meta wieħed minnhom jilħaq il-limitu, Hermes jgħaddi waħdu għal li jmiss.",
-    credentialsNone: "Issettjat barra minn Novogent, u minn hemm jitmexxa.",
+    credentialsNone: "Issettjat barra minn Helpovi, u minn hemm jitmexxa.",
     account: "Kont li dħalt bih",
     credentialState: {
       ok: "Disponibbli",
@@ -223,7 +223,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Il-Bots fuq dan il-kompjuter ma jkunux jistgħu jużaw il-mudelli tiegħu sakemm terġa’ tikkonnettjah.",
   disconnectBodyCurrent:
-    "Bħalissa qed jużah il-Bot {{bot}}. Novogent jaqilbu għal servizz ieħor li kkonnettjajt.",
+    "Bħalissa qed jużah il-Bot {{bot}}. Helpovi jaqilbu għal servizz ieħor li kkonnettjajt.",
   disconnectFailed: "{{name}} ma ġiex skonnettjat. Erġa’ pprova.",
   disconnected: "Skonnettjajt {{name}}",
   pictures: "Ħalli l-Bots jagħmlu stampi",
@@ -292,7 +292,7 @@ export const accounts: Translated = {
     hide: "Aħbi ċ-ċavetta",
     getAt: "Ġib ċavetta minn {{host}}",
     privacy:
-      "Iċ-ċavetta tmur għand Hermes fuq il-kompjuter li qed tissettja. Novogent ma jerġax juriha.",
+      "Iċ-ċavetta tmur għand Hermes fuq il-kompjuter li qed tissettja. Helpovi ma jerġax juriha.",
     connect: "Ikkonnettja",
     checking: "Qed jiċċekkja ċ-ċavetta…",
     rejected: "Iċ-ċavetta ma ħadmitx. Iċċekkjaha u erġa’ pprova.",

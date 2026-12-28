@@ -16,16 +16,16 @@ import {
   writeAccessIn,
   writeReaderIn,
   type BotRights,
-} from "@novogent/auth/bot-access";
-import { NO_PERMISSIONS, permissionsOf } from "@novogent/auth/people";
-import { aloneUntil, BOT_CHAT, holderOf } from "@novogent/auth/conversations";
-import { user } from "@novogent/db/schema/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { sharedConversationPerson } from "@novogent/db/schema/shared";
-import { appAccess, appReader } from "@novogent/db/schema/apps";
-import { auditEntry } from "@novogent/db/schema/company";
-import { openSharedIn, readSharedOne } from "@novogent/auth/shared-conversations";
-import { HermesHub } from "@novogent/hermes";
+} from "@helpovi/auth/bot-access";
+import { NO_PERMISSIONS, permissionsOf } from "@helpovi/auth/people";
+import { aloneUntil, BOT_CHAT, holderOf } from "@helpovi/auth/conversations";
+import { user } from "@helpovi/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { sharedConversationPerson } from "@helpovi/db/schema/shared";
+import { appAccess, appReader } from "@helpovi/db/schema/apps";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { openSharedIn, readSharedOne } from "@helpovi/auth/shared-conversations";
+import { HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { listAudit, NotUndoable, undoChange } from "../company/audit";

@@ -81,7 +81,7 @@ export const abilities: Translated = {
     installFailed: "Ekki tókst að setja þetta upp. Reyndu aftur.",
     blocked: "Hermes fann eitthvað hættulegt í þessu og því er ekki hægt að setja það upp.",
     ownerOnly:
-      "Aðeins sá sem setti Novogent upp getur sett upp færni því henni fylgja skrár eftir aðra.",
+      "Aðeins sá sem setti Helpovi upp getur sett upp færni því henni fylgja skrár eftir aðra.",
     trust: {
       builtin: "Fylgir með Hermes",
       trusted: "Frá traustum aðila",
@@ -105,7 +105,7 @@ export const abilities: Translated = {
     empty: "Engar viðbætur enn. {{name}} fær ný verkfæri með viðbótum úr safni Hermes.",
     open: "Finna viðbætur",
     ownerOnly:
-      "Aðeins sá sem setti Novogent upp getur kveikt og slökkt á viðbótum því þær keyra sinn eigin kóða á netþjóninum.",
+      "Aðeins sá sem setti Helpovi upp getur kveikt og slökkt á viðbótum því þær keyra sinn eigin kóða á netþjóninum.",
     changeFailed: "Ekki tókst að breyta viðbótinni „{{plugin}}“. Reyndu aftur.",
     removed: "Tekin úr safni Hermes eftir að hún var sett upp",
     fromGit: "Sett upp af eigin veffangi, ekki úr safninu",
@@ -174,7 +174,7 @@ export const abilities: Translated = {
         "Ekki tókst að setja viðbótina upp. Hermes gæti hafa hafnað henni við yfirferð eða niðurhalið mistekist.",
       tooNew: "Hún þarf nýrra Hermes en er á þessum netþjóni.",
       ownerOnly:
-        "Aðeins sá sem setti Novogent upp getur sett upp viðbætur því þær keyra kóða eftir aðra.",
+        "Aðeins sá sem setti Helpovi upp getur sett upp viðbætur því þær keyra kóða eftir aðra.",
       tier: {
         official: "Frá Hermes",
         verified: "Yfirfarið af Hermes",
@@ -237,7 +237,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Textinn er einn og sami hjá öllum Bottum sem nota hana og því getur aðeins eigandi vinnusvæðisins breytt honum. Þú getur samt kveikt og slökkt á henni hjá þínum Bottum.",
     ownerOnly:
-      "Aðeins sá sem setti Novogent upp getur kveikt á þessari færni hjá fleiri Bottum því aðrir skrifuðu hana.",
+      "Aðeins sá sem setti Helpovi upp getur kveikt á þessari færni hjá fleiri Bottum því aðrir skrifuðu hana.",
   },
   skill: {
     content: "Innihald",
@@ -274,7 +274,7 @@ export const abilities: Translated = {
     setUp: "Setja upp",
     setUpInModels: "Setja upp undir „Líkön“",
     ownerOnly:
-      "Aðeins sá sem setti Novogent upp getur kveikt á þessu því það setur upp forrit á netþjóninum.",
+      "Aðeins sá sem setti Helpovi upp getur kveikt á þessu því það setur upp forrit á netþjóninum.",
     settingUp: "{{name}} undirbýr verkfærið „{{tool}}“. Þetta getur tekið nokkrar mínútur.",
     changeFailed: "Ekki tókst að breyta „{{tool}}“. Reyndu aftur.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -293,8 +293,8 @@ export const abilities: Translated = {
     loadFailed: "Ekki er hægt að sækja þjónusturnar núna.",
     none: "Engin þjónusta er í boði fyrir þetta verkfæri.",
     onlyElsewhere:
-      "Allar þjónustur fyrir þetta þurfa innskráningu sem Novogent ræður ekki við hér: {{services}}.",
-    elsewhere: "Einnig í boði með innskráningu sem Novogent ræður ekki við hér: {{services}}.",
+      "Allar þjónustur fyrir þetta þurfa innskráningu sem Helpovi ræður ekki við hér: {{services}}.",
+    elsewhere: "Einnig í boði með innskráningu sem Helpovi ræður ekki við hér: {{services}}.",
     state: {
       ready: "Tilbúið til notkunar.",
       values: "Lykla vantar.",
@@ -309,7 +309,7 @@ export const abilities: Translated = {
     save: "Vista",
     saving: "Vistar…",
     ownerOnly:
-      "Aðeins sá sem setti Novogent upp getur tengt þjónustu því notkun á lyklum hennar getur kostað peninga.",
+      "Aðeins sá sem setti Helpovi upp getur tengt þjónustu því notkun á lyklum hennar getur kostað peninga.",
     refused: "Hermes hafnaði einu gildinu. Farðu yfir það og reyndu aftur.",
     failed: "Uppsetningin tókst ekki. Reyndu aftur.",
     stillNeeds: "{{service}} þarf enn sína lykla.",

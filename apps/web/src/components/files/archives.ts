@@ -1,4 +1,4 @@
-import { type ArchiveProgress, useArchives } from "@novogent/core/queries";
+import { type ArchiveProgress, useArchives } from "@helpovi/core/queries";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 

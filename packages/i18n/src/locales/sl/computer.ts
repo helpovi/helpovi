@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Nastavite računalnike za Bote",
     body: "Vsak Bot dobi na strežniku svoje majhno namizje. Namesti se enkrat in zasede približno 200 MB. Nato lahko opazujete delo Botov in prevzamete nadzor, ko vas potrebujejo.",
     member:
-      "{{name}} še nima računalnika. Na tej strani ga lahko doda oseba, ki je namestila Novogent.",
+      "{{name}} še nima računalnika. Na tej strani ga lahko doda oseba, ki je namestila Helpovi.",
     whatTitle: "Kaj se namesti",
     what: "Navidezni zaslon in preprosto namizje (TigerVNC in Xfce) iz upravitelja paketov strežnika. Nič se ne zažene, dokler ne vklopite računalnika katerega od Botov.",
     start: "Nastavi",
@@ -184,7 +184,7 @@ export const computer: Translated = {
     needs: {
       docker: "Na strežniku mora biti nameščen in zagnan Docker ali Podman.",
       dockerUnreachable:
-        "Docker ni dosegljiv od tam, kjer deluje Novogent, na primer iz vsebnika brez svojega Dockerja.",
+        "Docker ni dosegljiv od tam, kjer deluje Helpovi, na primer iz vsebnika brez svojega Dockerja.",
       ssh: "Potrebna sta naslov drugega računalnika in uporabniško ime za prijavo.",
       modal: "Na strežniku je potreben ključ računa Modal.",
       daytona: "Na strežniku je potreben ključ računa Daytona.",

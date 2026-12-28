@@ -1,8 +1,8 @@
-import type { ChoiceSet } from "@novogent/api/schemas/card-choices";
-import { useChoiceWords, usePressChoice, useWhen } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
+import type { ChoiceSet } from "@helpovi/api/schemas/card-choices";
+import { useChoiceWords, usePressChoice, useWhen } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { useBoardBots } from "./live";

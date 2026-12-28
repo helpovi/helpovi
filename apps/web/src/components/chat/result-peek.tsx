@@ -1,5 +1,5 @@
-import { openingLine, readableLine } from "@novogent/core";
-import { cn } from "@novogent/ui/lib/utils";
+import { openingLine, readableLine } from "@helpovi/core";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useLayoutEffect, useMemo, useRef } from "react";
 
 import { Markdown } from "./markdown";

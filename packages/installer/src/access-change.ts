@@ -22,7 +22,7 @@ import { workspaceAddress } from "./workspaces";
 export { serviceHome } from "./layout";
 
 // The server's side of changing how people reach an installation (Settings, Remote access): the
-// same steps as `novogent connect`, with the answers from the app's form instead of questions.
+// same steps as `helpovi connect`, with the answers from the app's form instead of questions.
 
 export {
   AccessError,
@@ -114,7 +114,7 @@ export async function changeAccess(
 ): Promise<{ plan: AccessPlan; addresses: string[]; restarts: boolean }> {
   const layout = layoutOf(home);
   const state = readInstallation(layout);
-  if (!state) throw new Error(`No Novogent is installed at ${home}`);
+  if (!state) throw new Error(`No Helpovi is installed at ${home}`);
   const plan = await planAccess(choice, { ...run, layout, port: state.port });
   signal?.throwIfAborted();
   await commitAccess(layout, state, plan);
@@ -130,7 +130,7 @@ export async function changeAccess(
 }
 
 /**
- * Restarts the installation's server from a process of its own, which `novogent restart` runs
+ * Restarts the installation's server from a process of its own, which `helpovi restart` runs
  * apart from the server: the service manager stops the server that asked, so it cannot wait.
  * Settles once that process started.
  */
@@ -139,7 +139,7 @@ export function restartLater(home: string): Promise<void> {
   return new Promise((started, failed) => {
     const child = spawn(
       process.execPath,
-      [join(layout.current, "bin", "novogent.mjs"), "restart", "--home", layout.home],
+      [join(layout.current, "bin", "helpovi.mjs"), "restart", "--home", layout.home],
       { detached: true, stdio: "ignore", windowsHide: true },
     );
     child.once("error", failed);

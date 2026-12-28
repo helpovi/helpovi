@@ -1,4 +1,4 @@
-import { settingAt } from "@novogent/core";
+import { settingAt } from "@helpovi/core";
 import { useLocation } from "@tanstack/react-router";
 import { useEffect } from "react";
 

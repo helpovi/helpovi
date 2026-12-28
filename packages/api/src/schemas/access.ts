@@ -12,7 +12,7 @@ export {
   endProofText,
   DESKTOP_CLIENT_ID,
   PHONE_CLIENT_ID,
-} from "@novogent/auth/codes";
+} from "@helpovi/auth/codes";
 
 /** Where a container keeps the company's data: `lost` when a new container would not have it. */
 export const dataFolderSchema = z.enum(["kept", "lost", "unknown"]);

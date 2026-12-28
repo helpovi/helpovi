@@ -7,9 +7,9 @@ import type { LookoutDepth, LookoutTag } from "../schemas/lookout";
 // sent to Bots stays English; the note itself is in the person's language.
 
 /** The first line of the check's question; the development model answers a check by it. */
-export const CHECK_HEADER = "[Novogent lookout check]";
+export const CHECK_HEADER = "[Helpovi lookout check]";
 /** The first line of the question that rewrites an explanation. */
-export const EXPLAIN_HEADER = "[Novogent lookout explanation]";
+export const EXPLAIN_HEADER = "[Helpovi lookout explanation]";
 
 /** Lines of each list the check names; older ones fall off. */
 const LIST_MAX = 15;
@@ -23,7 +23,7 @@ const EXPLANATION_MAX = 2000;
 /** What the check is told about the person it writes for. */
 export interface CheckFor {
   name: string;
-  /** The language the person reads Novogent in; null leaves it to the language they write in. */
+  /** The language the person reads Helpovi in; null leaves it to the language they write in. */
   language: string | null;
   /** What they said they knew already. */
   known: string[];
@@ -66,7 +66,7 @@ Rules: at most ${words} words after the title. Plain sentences: for a simple ide
 export function checkPrompt(to: CheckFor): string {
   const name = oneLine(to.name) || "the person";
   return `${CHECK_HEADER}
-This side question comes from Novogent's lookout, not from ${name}. The lookout reads the work above while ${name} is busy with other things and, rarely, points out the one thing they would be sorry to miss. Its note shows beside the chat, where ${name} glances at it between other tasks with none of this conversation in mind.
+This side question comes from Helpovi's lookout, not from ${name}. The lookout reads the work above while ${name} is busy with other things and, rarely, points out the one thing they would be sorry to miss. Its note shows beside the chat, where ${name} glances at it between other tasks with none of this conversation in mind.
 
 Decide whether there is such a thing. Default to nothing: most checks end with nothing to say, and a note that is not worth a busy person's attention makes them ignore the next one.
 
@@ -178,7 +178,7 @@ export function explainPrompt(of: ExplainOf): string {
       ? "It is about the work in this chat, so say what the Bot did and what it costs if missed."
       : "It is about how something the work rests on works, so say how it works and why it matters for their work.";
   return `${EXPLAIN_HEADER}
-This side question comes from Novogent's lookout, not from ${name}. The lookout showed ${name} this note beside the chat, with an explanation:
+This side question comes from Helpovi's lookout, not from ${name}. The lookout showed ${name} this note beside the chat, with an explanation:
 "${oneLine(of.learn)}"
 ${kind}
 

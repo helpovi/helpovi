@@ -97,9 +97,9 @@ export const apps: Translated = {
     preview: "Ir-ritratt li ħadt",
     limit: "Recording jista’ jdum sa 10 minuti.",
     refused:
-      "Dan l-apparat mhux qed iħalli lil Novogent jużah. Agħti l-permess fis-settings tal-browser jew tal-apparat u erġa’ pprova.",
+      "Dan l-apparat mhux qed iħalli lil Helpovi jużah. Agħti l-permess fis-settings tal-browser jew tal-apparat u erġa’ pprova.",
     missing: "Dan l-apparat m’għandux dak li hemm bżonn għal dan.",
-    insecure: "Jaħdem biss meta Novogent ikun miftuħ f’indirizz https.",
+    insecure: "Jaħdem biss meta Helpovi ikun miftuħ f’indirizz https.",
     failed: "Ma nfetaħx. Jista’ jkun li qed tużah app oħra.",
     retry: "Erġa’ pprova",
   },

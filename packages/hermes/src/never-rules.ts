@@ -9,7 +9,7 @@ export function tryCall(
   hub: HermesHub,
   call: { bot: string; tool: string; args: Record<string, string> },
 ): Promise<z.infer<typeof triedSchema>> {
-  return hub.api.request("POST", "/api/plugins/novogent/never/try", {
+  return hub.api.request("POST", "/api/plugins/helpovi/never/try", {
     body: call,
     schema: triedSchema,
   });

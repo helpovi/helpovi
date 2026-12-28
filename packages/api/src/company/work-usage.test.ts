@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import type { Database } from "@novogent/db";
-import { boardRoute, workLink } from "@novogent/db/schema/goals";
-import { hermesTrial } from "@novogent/db/schema/hermes-trials";
-import { botBinding, hermesInstallation } from "@novogent/db/schema/installations";
-import { workHour } from "@novogent/db/schema/limits";
-import { workUsage as record } from "@novogent/db/schema/work-usage";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesApiError, HermesHub } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { boardRoute, workLink } from "@helpovi/db/schema/goals";
+import { hermesTrial } from "@helpovi/db/schema/hermes-trials";
+import { botBinding, hermesInstallation } from "@helpovi/db/schema/installations";
+import { workHour } from "@helpovi/db/schema/limits";
+import { workUsage as record } from "@helpovi/db/schema/work-usage";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesApiError, HermesHub } from "@helpovi/hermes";
 import type { z } from "zod";
 
 import { testAccess, testConversation, testPerson } from "../access/access.fixtures";
@@ -79,7 +79,7 @@ async function fixture(t: TestContext) {
     if (path === "/api/plugins/kanban/tasks/t-1" && state.card)
       return request.schema.parse(state.card);
     if (path === "/api/sessions/telegram") return request.schema.parse({ id: "telegram" });
-    if (path !== "/api/plugins/novogent/usage/work" || state.down)
+    if (path !== "/api/plugins/helpovi/usage/work" || state.down)
       throw new HermesApiError("not here", 404);
     const { profile, since } = request.body as { profile: string; since: number };
     if (profile === "ada") state.asked.push(since);

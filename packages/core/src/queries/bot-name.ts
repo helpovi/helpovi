@@ -1,5 +1,5 @@
-import { COMPANY_BOT_ID } from "@novogent/api/schemas/bot-id";
-import { useTranslation } from "@novogent/i18n";
+import { COMPANY_BOT_ID } from "@helpovi/api/schemas/bot-id";
+import { useTranslation } from "@helpovi/i18n";
 import { useCallback } from "react";
 
 /**

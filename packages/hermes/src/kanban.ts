@@ -232,10 +232,10 @@ export async function park(
 
 /**
  * Ends what Hermes tells the chats that follow a card. Hermes's routes only read who follows one,
- * so Novogent's plugin serves this.
+ * so Helpovi's plugin serves this.
  */
 export async function unfollow(api: Pick<HermesApi, "request">, id: string): Promise<void> {
-  await api.request("POST", `/api/plugins/novogent/cards/${encodeURIComponent(id)}/unfollow`, {
+  await api.request("POST", `/api/plugins/helpovi/cards/${encodeURIComponent(id)}/unfollow`, {
     schema: z.object({ ended: z.number() }),
   });
 }

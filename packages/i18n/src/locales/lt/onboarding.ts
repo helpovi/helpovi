@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Praleisti",
   welcome: {
-    title: "Susipažinkite su „Novogent“",
+    title: "Susipažinkite su „Helpovi“",
     body: "Botai, kurie dirba jums jūsų kompiuteryje.",
     start: "Pradėti",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Pritaikykite sau",
     body: "Pasirinkite kalbą ir išvaizdą. Bet kada galėsite pakeisti nustatymuose.",
     detected: "Parinkta pagal šio įrenginio kalbą.",
-    fallback: "„Novogent“ šio įrenginio kalbos dar nemoka, todėl pradedama anglų kalba.",
+    fallback: "„Helpovi“ šio įrenginio kalbos dar nemoka, todėl pradedama anglų kalba.",
     continue: "Tęsti",
   },
   ready: {
     title: "Ruošiama",
-    body: "„Novogent“ jungiasi prie „Hermes“.",
+    body: "„Helpovi“ jungiasi prie „Hermes“.",
     slow: "Dar jungiamasi. Pirmas paleidimas gali užtrukti minutę ar dvi.",
     failedTitle: "Nepavyko pasiekti „Hermes“",
     failedBody:
-      "„Novogent“ serveris nepasiekia „Hermes“. Patikrinkite, ar „Hermes“ veikia, ir bandykite dar kartą.",
+      "„Helpovi“ serveris nepasiekia „Hermes“. Patikrinkite, ar „Hermes“ veikia, ir bandykite dar kartą.",
     retry: "Bandyti dar kartą",
     later: "Kol kas praleisti",
   },
@@ -44,7 +44,7 @@ export const onboarding: Translated = {
     body: "Su šiuo Botu kalbėsitės pirmiausia. Vardą galėsite pakeisti bet kada.",
   },
   purpose: {
-    title: "Kam norite naudoti „Novogent“?",
+    title: "Kam norite naudoti „Helpovi“?",
     body: "Pagal jūsų pasirinkimą pritaikomas meniu ir pirmas pokalbis su Botu. Naudotis galėsite visomis funkcijomis.",
     personal: {
       title: "Asmeninis pagalbininkas",
@@ -108,7 +108,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Darbo erdvė dar ruošiama",
-    body: "„Novogent“ įdiegęs žmogus dar nebaigė sąrankos. Kai baigs, šis puslapis persijungs pats.",
+    body: "„Helpovi“ įdiegęs žmogus dar nebaigė sąrankos. Kai baigs, šis puslapis persijungs pats.",
     model: "Dar trūksta modelio, kurį naudos Botai.",
     bot: "Pagrindinis Botas dar ruošiamas.",
     lookAround: "Apsidairyti jau dabar",

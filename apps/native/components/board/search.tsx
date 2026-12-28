@@ -1,6 +1,6 @@
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui-native/components/button";
-import { SearchField } from "@novogent/ui-native/components/search-field";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui-native/components/button";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
 import { Search, X } from "lucide-react-native";
 import { type ReactNode, useState } from "react";
 

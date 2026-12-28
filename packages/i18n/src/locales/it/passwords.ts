@@ -107,7 +107,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Chiavi",
-    note: "Qui trovi le chiavi che connessioni e servizi hanno dato a {{name}}, insieme a quelle che aggiungi tu per i suoi comandi. Novogent non mostra mai il valore di una chiave.",
+    note: "Qui trovi le chiavi che connessioni e servizi hanno dato a {{name}}, insieme a quelle che aggiungi tu per i suoi comandi. Helpovi non mostra mai il valore di una chiave.",
     empty:
       "Non ci sono ancora chiavi. Quando {{name}} aggiunge una connessione che ne richiede una, la chiave compare qui. Per uno script o un comando, aggiungine una tu.",
     add: "Aggiungi chiave",

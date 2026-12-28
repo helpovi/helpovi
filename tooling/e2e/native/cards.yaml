@@ -1,6 +1,6 @@
 # What waits for the person: a question answered in the chat, a decision a Bot brought answered on
 # For you, and the same decision read again on the Decisions page.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -65,7 +65,7 @@ appId: com.novogent.bot
       id: "escalation-waiting"
     direction: UP
 - takeScreenshot: cards-escalation
-- openLink: novogent://waiting
+- openLink: helpovi://waiting
 - tapOn:
     text: "Open|Aç"
     optional: true
@@ -96,7 +96,7 @@ appId: com.novogent.bot
 - assertTrue: ${output.waiting === 0}
 
 # The record keeps it, with the way to reverse it.
-- openLink: novogent://company/decisions
+- openLink: helpovi://company/decisions
 - tapOn:
     text: "Open|Aç"
     optional: true

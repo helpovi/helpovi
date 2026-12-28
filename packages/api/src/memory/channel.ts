@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { memoryReceipt } from "@novogent/db/schema/memory";
-import { teammateReceipt } from "@novogent/db/schema/installations";
+import { memoryReceipt } from "@helpovi/db/schema/memory";
+import { teammateReceipt } from "@helpovi/db/schema/installations";
 import { eq } from "drizzle-orm";
 import { activeBinding, BindingError } from "../company/bindings";
 import { directoryParts, type CompanySource as Options } from "../company/installations";
@@ -8,7 +8,7 @@ import { relayDigest, teammateMessage } from "../company/teammate-message";
 import { turnMoment, type TurnMoment } from "../company/turn";
 import { seatBotId } from "../live/group-live";
 import { COMPANY_BOT_ID } from "../schemas/bot-id";
-import { fromMessagingApp, groups, NoSuchBot, ROOM_SOURCE, unlabelled } from "@novogent/hermes";
+import { fromMessagingApp, groups, NoSuchBot, ROOM_SOURCE, unlabelled } from "@helpovi/hermes";
 import {
   groupOfTitle,
   isHealthFact,
@@ -20,7 +20,7 @@ import {
   type Behind,
   type CallSession,
   type TurnAuthor,
-} from "@novogent/memory";
+} from "@helpovi/memory";
 import { z } from "zod";
 
 import { ToolRefusal } from "../company/desk";
@@ -40,7 +40,7 @@ import { askToShare } from "./sharing";
 import { keepTrace } from "./traces";
 import { recordMemoryWrite } from "./writes";
 
-// What Novogent's memory provider and the Bots' memory tools ask the server (ADR-026). The provider
+// What Helpovi's memory provider and the Bots' memory tools ask the server (ADR-026). The provider
 // calls `/plugin/memory/<op>` around each turn, and the tools arrive through the company channel's
 // tool route; both carry the channel's token and the calling profile.
 
@@ -235,7 +235,7 @@ async function checkedSession(
   if (!sessionId || behind.kind === "guest") return { ...session, title: null };
   const source = await sourceOf(options, botId, sessionId).catch(() => {
     throw new ToolRefusal(
-      "Novogent could not check this conversation with Hermes, so carry on without memory.",
+      "Helpovi could not check this conversation with Hermes, so carry on without memory.",
     );
   });
   if (source !== ROOM_SOURCE) return { ...session, title: null };

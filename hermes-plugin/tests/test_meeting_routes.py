@@ -24,7 +24,7 @@ async def in_scope(_profile, work):
 
 class MeetingRoutesTest(unittest.TestCase):
     def setUp(self):
-        spec = importlib.util.spec_from_file_location("novogent_plugin_meetings_test", ROUTES)
+        spec = importlib.util.spec_from_file_location("helpovi_plugin_meetings_test", ROUTES)
         self.routes = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.routes)
         app = FastAPI()

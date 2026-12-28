@@ -1,11 +1,11 @@
-# Novogent on Coolify, as a Docker Compose resource built from this repository:
+# Helpovi on Coolify, as a Docker Compose resource built from this repository:
 #   Base Directory: /deploy/coolify    Docker Compose Location: /compose.yaml
-# Coolify gives the service a domain and passes it as NOVOGENT_URL, and makes the owner code the
+# Coolify gives the service a domain and passes it as HELPOVI_URL, and makes the owner code the
 # first account's sign-up needs (shown as SERVICE_PASSWORD_OWNER in the resource's variables).
 # The company lives in the volume below. A new name for it here or in Coolify's storages starts an
 # empty one; deploy/README.md has the steps for backups and for a move.
 services:
-  novogent:
+  helpovi:
     build:
       context: ../..
       dockerfile: deploy/docker/Dockerfile
@@ -14,15 +14,15 @@ services:
     # The server ends its work and closes its database within 30 seconds; Hermes stops after it.
     stop_grace_period: 60s
     environment:
-      - SERVICE_URL_NOVOGENT_5831
-      - NOVOGENT_URL=${SERVICE_URL_NOVOGENT_5831}
-      # Coolify's proxy reaches Novogent over Docker's networks and names each visitor's address.
+      - SERVICE_URL_HELPOVI_5831
+      - HELPOVI_URL=${SERVICE_URL_HELPOVI_5831}
+      # Coolify's proxy reaches Helpovi over Docker's networks and names each visitor's address.
       - TRUSTED_PROXIES=10.0.0.0/8,172.16.0.0/12
-      - NOVOGENT_OWNER_CODE=${SERVICE_PASSWORD_OWNER}
-      # Novogent refuses to start when its company's data is missing. `yes` starts a new, empty one.
-      - NOVOGENT_START_NEW=${NOVOGENT_START_NEW:-}
+      - HELPOVI_OWNER_CODE=${SERVICE_PASSWORD_OWNER}
+      # Helpovi refuses to start when its company's data is missing. `yes` starts a new, empty one.
+      - HELPOVI_START_NEW=${HELPOVI_START_NEW:-}
     volumes:
-      - novogent-data:/opt/data
+      - helpovi-data:/opt/data
 
 volumes:
-  novogent-data:
+  helpovi-data:

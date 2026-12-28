@@ -1,4 +1,4 @@
-import { useWorkspaceOwner } from "@novogent/core/queries";
+import { useWorkspaceOwner } from "@helpovi/core/queries";
 import { createFileRoute, Navigate, useNavigate } from "@tanstack/react-router";
 
 import { WorkspaceStep } from "@/components/onboarding/workspace-step";

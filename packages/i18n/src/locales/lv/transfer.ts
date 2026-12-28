@@ -2,18 +2,18 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Pārcelt darbvietu",
-  intro: "Pārnesiet iestatījumus un Botus uz citu Novogent vai atnesiet tos no tāda.",
+  intro: "Pārnesiet iestatījumus un Botus uz citu Helpovi vai atnesiet tos no tāda.",
   settings: {
     title: "Darbvietas iestatījumi",
     explain:
-      "Vienā failā: darbības politika, mērķi un projekti, Botu pakļautība, tas, ko katrs Bots pārzina, un budžeti. Citā Novogent tie tiek importēti kā īpašnieka izmaiņas, un katru var atsaukt izmaiņu vēsturē. Cilvēki, amati un vēsture paliek šeit.",
+      "Vienā failā: darbības politika, mērķi un projekti, Botu pakļautība, tas, ko katrs Bots pārzina, un budžeti. Citā Helpovi tie tiek importēti kā īpašnieka izmaiņas, un katru var atsaukt izmaiņu vēsturē. Cilvēki, amati un vēsture paliek šeit.",
     export: "Eksportēt iestatījumus",
     exporting: "Eksportē…",
     exportFailed: "Neizdevās eksportēt iestatījumus. Mēģiniet vēlreiz.",
     import: "Importēt iestatījumus",
     importing: "Importē…",
     ownerOnly: "Tikai īpašnieks var iznest iestatījumus un Botus no šīs darbvietas vai tos ienest.",
-    notSettings: "Tas nav Novogent iestatījumu fails.",
+    notSettings: "Tas nav Helpovi iestatījumu fails.",
     tooLong: "Darbības politika šajā failā ir pārāk gara, lai to iekļautu Botu norādījumos.",
     unreachable:
       "Pašlaik nevar nolasīt Botu datus, tāpēc nekas nav importēts. Pēc brīža mēģiniet vēlreiz.",

@@ -1,8 +1,8 @@
-import type { BackupStatus } from "@novogent/api/schemas/backups";
-import { useBackupFolder, useBackupStorage } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+import type { BackupStatus } from "@helpovi/api/schemas/backups";
+import { useBackupFolder, useBackupStorage } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 import type { ComponentProps } from "react";
 
 export function TextInput({

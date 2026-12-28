@@ -1,4 +1,4 @@
-import { type ArchiveProgress, useApi, useArchives } from "@novogent/core/queries";
+import { type ArchiveProgress, useApi, useArchives } from "@helpovi/core/queries";
 import { FileMode } from "expo-file-system";
 import { shareAsync } from "expo-sharing";
 import { fetch } from "expo/fetch";

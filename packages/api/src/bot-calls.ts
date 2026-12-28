@@ -1,5 +1,5 @@
 import { botIdSchema } from "./schemas/bots";
-import { BotConnection } from "@novogent/hermes";
+import { BotConnection } from "@helpovi/hermes";
 import {
   call,
   DecoratedProcedure,
@@ -70,8 +70,8 @@ import {
   type SecretRequest,
 } from "./schemas/secret-requests";
 
-// A Bot reads and changes Novogent through the same procedures people call from the apps: the plugin
-// finds them by words (`find_novogent_action`) and runs one by name (`run_novogent_action`). A value
+// A Bot reads and changes Helpovi through the same procedures people call from the apps: the plugin
+// finds them by words (`find_helpovi_action`) and runs one by name (`run_helpovi_action`). A value
 // only a person gives (a field its schema marks secret) never comes from a Bot's input: the Bot
 // asks for it with `request_secret`, and the person's own device sends it with their sign-in. A key
 // the Bot made itself with code comes from a file, beside the input, for the fields that allow it. A
@@ -379,7 +379,7 @@ export function findActions(
     return {
       actions,
       message:
-        "Nothing matches; call with no words to see every area. This searches Novogent's actions, not " +
+        "Nothing matches; call with no words to see every area. This searches Helpovi's actions, not " +
         "the services it can work with: for a service or an app somebody named, read " +
         "references/connect.md of your guide before you say that there is no way.",
     };
@@ -396,14 +396,14 @@ export function findActions(
     actions,
     ...(also.length > 0 ? { also } : {}),
     message: [
-      "Run one with run_novogent_action and an input that follows its schema.",
+      "Run one with run_helpovi_action and an input that follows its schema.",
       ...(also.length > 0
         ? ["`also` names the area's other actions: search a name to see its input."]
         : []),
       ...(some((action) => action.read !== undefined)
         ? [
             "An action with `read` needs that file of your guide first: open it with skill_view " +
-              "(name novogent:guide, file_path the path), unless this conversation still holds its text.",
+              "(name helpovi:guide, file_path the path), unless this conversation still holds its text.",
           ]
         : []),
       ...(some((action) => action.access !== "anyone")
@@ -543,7 +543,7 @@ export async function runAction(
   const entry = catalog().get(args.action);
   if (!entry)
     throw new ToolRefusal(
-      `No action named ${args.action}. Find it with find_novogent_action first.`,
+      `No action named ${args.action}. Find it with find_helpovi_action first.`,
     );
   if (!("action" in entry)) throw new ToolRefusal(`${args.action}: ${entry.refusal}`);
   const secrets = filledSecrets(entry.action.input, args.input);
@@ -653,7 +653,7 @@ export async function runPageAction(
   if (!entry) throw refuse(`No action named ${name}.`);
   if (!("action" in entry)) throw refuse(`${name}: ${entry.refusal}`);
   if (!pageMay(name))
-    throw refuse(`${name}: an app does not do this; a person does it in Novogent itself.`);
+    throw refuse(`${name}: an app does not do this; a person does it in Helpovi itself.`);
   const secrets = filledSecrets(entry.action.input, input);
   if (secrets.length > 0) throw refuse(`${name}: ${secretRefusal(secrets)}`);
   const signal = AbortSignal.timeout(RUN_MS);
@@ -735,7 +735,7 @@ function refusalOf(
       if (!person)
         return `${name}: only an owner of the installation changes this, while their own message in your Bot Chat or a topic asks you to.`;
       const who = shownName(person.name);
-      return `${name}: only an owner of the installation changes this, and ${who} is not an owner. Ask the owners with the escalate tool and for_owner true: give this action as \`action\` and its input as \`input\`, say in the title what it does and for whom, and tell ${who} you asked. When an owner allows it, Novogent runs it once; do not run it yourself. An owner can also allow you the action from now on, and the answer says so; then you run it yourself.`;
+      return `${name}: only an owner of the installation changes this, and ${who} is not an owner. Ask the owners with the escalate tool and for_owner true: give this action as \`action\` and its input as \`input\`, say in the title what it does and for whom, and tell ${who} you asked. When an owner allows it, Helpovi runs it once; do not run it yourself. An owner can also allow you the action from now on, and the answer says so; then you run it yourself.`;
     }
     if (error.code === "FORBIDDEN" && !person && error.message) return `${name}: ${error.message}`;
     return `${name}: ${problemOf(error)}`;
@@ -819,7 +819,7 @@ function askedAction(
 ): (Extract<Entry, { action: BotAction }> & { named: SecretAction }) | { problem: string } {
   const entry = actions.get(ask.action);
   if (!entry)
-    return { problem: `No action named ${ask.action}. Find it with find_novogent_action first.` };
+    return { problem: `No action named ${ask.action}. Find it with find_helpovi_action first.` };
   if (!("action" in entry)) return { problem: `${ask.action}: ${entry.refusal}` };
   const fields = secretFields(entry.action.input);
   const plain = ask.fields.map((field) => field.name).filter((name) => !askable(fields, name));
@@ -843,7 +843,7 @@ function askedAction(
     return {
       problem:
         `${ask.action}: leave ${given.join(", ")} out of input. The card fills what you list in ` +
-        "fields; set a value that is not a secret with run_novogent_action in a call of its own.",
+        "fields; set a value that is not a secret with run_helpovi_action in a call of its own.",
     };
   // Without a host to name, the card would keep from the person where their value goes.
   const { unread } = addressesIn(entry.action.input, ask.input);
@@ -934,7 +934,7 @@ export function requestSecret(
   if ("problem" in asked) throw new ToolRefusal(asked.problem);
   const { person } = caller;
   const who = !person
-    ? "whoever opens this chat in Novogent (no person's message started this turn; in a card's or a routine's own run nobody sees the card, so name what you need in your summary instead)"
+    ? "whoever opens this chat in Helpovi (no person's message started this turn; in a card's or a routine's own run nobody sees the card, so name what you need in your summary instead)"
     : asked.action.access === "owner" && person.superadmin !== true
       ? `an owner of the installation (${shownName(person.name)} is not one, so tell them an owner types it in this chat)`
       : shownName(person.name);
@@ -1165,7 +1165,7 @@ export function requestScan(
   if ("problem" in asked) throw new ToolRefusal(asked.problem);
   const { person } = caller;
   const who = !person
-    ? "whoever opens this chat in Novogent (no person's message started this turn; in a card's or a routine's own run nobody sees the card, so name what you need in your summary instead)"
+    ? "whoever opens this chat in Helpovi (no person's message started this turn; in a card's or a routine's own run nobody sees the card, so name what you need in your summary instead)"
     : asked.action.access === "owner" && person.superadmin !== true
       ? `an owner of the installation (${shownName(person.name)} is not one, so tell them an owner scans it in this chat)`
       : shownName(person.name);

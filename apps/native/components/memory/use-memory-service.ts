@@ -1,1 +1,1 @@
-export { useMemoryService } from "@novogent/core/queries";
+export { useMemoryService } from "@helpovi/core/queries";

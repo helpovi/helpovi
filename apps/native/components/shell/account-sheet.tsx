@@ -1,8 +1,8 @@
-import { hostOf } from "@novogent/core/server-address";
-import { useMemberTitle } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
+import { hostOf } from "@helpovi/core/server-address";
+import { useMemberTitle } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
 import { Building2, LogOut, Plus, Settings, ShieldCheck } from "lucide-react-native";
 import { View } from "react-native";
 

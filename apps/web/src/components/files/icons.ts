@@ -1,4 +1,4 @@
-import type { FileCategory } from "@novogent/api/schemas/file-kinds";
+import type { FileCategory } from "@helpovi/api/schemas/file-kinds";
 import {
   File,
   FileArchive,

@@ -82,7 +82,7 @@ export const readerClockBypass: CheckDefinition = {
         ...getLineAndColumn(ctx.sourceFile, node.getStart(ctx.sourceFile)),
         message: `"${name}" reads the device's clock, which can differ from the one the person reads by.`,
         suggestion:
-          'Use dateFormat, wallClock, dayKey or dayStart of @novogent/core, or name the zone (timeZone: "UTC" for a date without a time).',
+          'Use dateFormat, wallClock, dayKey or dayStart of @helpovi/core, or name the zone (timeZone: "UTC" for a date without a time).',
       });
     });
     return violations;

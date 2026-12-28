@@ -2,18 +2,18 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Sún ibi iṣẹ́ yìí",
-  intro: "Kó ààtò àti àwọn Bot lọ sínú Novogent mìíràn, tàbí kó wọn wá láti inú ọ̀kan.",
+  intro: "Kó ààtò àti àwọn Bot lọ sínú Helpovi mìíràn, tàbí kó wọn wá láti inú ọ̀kan.",
   settings: {
     title: "Ààtò ibi iṣẹ́",
     explain:
-      "Ìlànà ìṣàkóso, àfojúsùn àti iṣẹ́ àkànṣe, ẹni tí Bot kọ̀ọ̀kan ń jábọ̀ fún àti ohun tó wà níkàáwọ́ rẹ̀, pẹ̀lú ìṣúná, gbogbo rẹ̀ nínú fáìlì kan. Novogent mìíràn máa kó wọn wọlé gẹ́gẹ́ bí àyípadà olùdarí rẹ̀; ọ̀kọ̀ọ̀kan á wà nínú àkọsílẹ̀ àyípadà, á sì ṣeé dá padà. Èèyàn, ipò iṣẹ́ àti ìtàn máa dúró síbí.",
+      "Ìlànà ìṣàkóso, àfojúsùn àti iṣẹ́ àkànṣe, ẹni tí Bot kọ̀ọ̀kan ń jábọ̀ fún àti ohun tó wà níkàáwọ́ rẹ̀, pẹ̀lú ìṣúná, gbogbo rẹ̀ nínú fáìlì kan. Helpovi mìíràn máa kó wọn wọlé gẹ́gẹ́ bí àyípadà olùdarí rẹ̀; ọ̀kọ̀ọ̀kan á wà nínú àkọsílẹ̀ àyípadà, á sì ṣeé dá padà. Èèyàn, ipò iṣẹ́ àti ìtàn máa dúró síbí.",
     export: "Kó ààtò jáde",
     exporting: "Ń kó o jáde…",
     exportFailed: "Ààtò náà kò ṣeé kó jáde. Tún gbìyànjú.",
     import: "Kó ààtò wọlé",
     importing: "Ń kó o wọlé…",
     ownerOnly: "Olùdarí nìkan ló lè kó ààtò àti Bot jáde kúrò ní ibi iṣẹ́ yìí tàbí kó wọn wọlé.",
-    notSettings: "Ìyẹn kì í ṣe fáìlì ààtò Novogent.",
+    notSettings: "Ìyẹn kì í ṣe fáìlì ààtò Helpovi.",
     tooLong: "Ìlànà ìṣàkóso inú fáìlì yẹn gùn jù fún ìtọ́ni àwọn Bot.",
     unreachable: "Àwọn Bot kò ṣeé kàn sí báyìí, nítorí náà kò sí ohun tó wọlé. Tún gbìyànjú láìpẹ́.",
     importFailed: "Ààtò náà kò ṣeé kó wọlé. Tún gbìyànjú.",

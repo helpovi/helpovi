@@ -1,4 +1,4 @@
-"""The chat note reaches the conversations people have in Novogent, once, and stays out of the rest."""
+"""The chat note reaches the conversations people have in Helpovi, once, and stays out of the rest."""
 
 import os
 import unittest
@@ -28,16 +28,16 @@ class ChatNote(unittest.TestCase):
         history = [{"role": "user", "content": "Hi", "api_content": f"Hi\n\n{told}"}]
         self.assertIsNone(chat.tell(platform="desktop", conversation_history=history))
 
-    def test_every_conversation_read_in_novogent_is_told_and_no_other(self):
+    def test_every_conversation_read_in_helpovi_is_told_and_no_other(self):
         for platform in ("desktop", "tui", "local", "cli", "bot_room", ""):
-            self.assertTrue(chat.read_in_novogent(platform), platform)
+            self.assertTrue(chat.read_in_helpovi(platform), platform)
         for platform in ("telegram", "cron", "api_server"):
             self.assertIsNone(chat.tell(platform=platform, conversation_history=[]), platform)
 
     def test_a_board_task_is_not_a_conversation(self):
         os.environ["HERMES_KANBAN_TASK"] = "t1"
         self.addCleanup(os.environ.pop, "HERMES_KANBAN_TASK", None)
-        self.assertFalse(chat.read_in_novogent("cli"))
+        self.assertFalse(chat.read_in_helpovi("cli"))
 
 
 if __name__ == "__main__":

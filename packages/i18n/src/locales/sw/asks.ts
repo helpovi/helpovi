@@ -57,7 +57,7 @@ export const asks: Translated = {
       },
       backups: {
         restore:
-          "Huweka nakala rudufu badala ya kila kitu kilicho kwenye Novogent hii, kisha huianzisha upya",
+          "Huweka nakala rudufu badala ya kila kitu kilicho kwenye Helpovi hii, kisha huianzisha upya",
         setS3: "Huweka mahali ambapo nakala rudufu hupakiwa",
       },
       computer: {
@@ -84,7 +84,7 @@ export const asks: Translated = {
         unlock: "Hufungua kidhibiti cha manenosiri",
       },
       remoteAccess: {
-        change: "Hubadilisha namna Novogent inavyofikiwa kutoka nje",
+        change: "Hubadilisha namna Helpovi inavyofikiwa kutoka nje",
       },
       routines: {
         saveHook: "Huweka webhook ya utaratibu na siri yake",

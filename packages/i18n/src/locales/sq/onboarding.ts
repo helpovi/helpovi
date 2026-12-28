@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Kapërce",
   welcome: {
-    title: "Njihu me Novogent",
+    title: "Njihu me Helpovi",
     body: "Botët punojnë për ty, në kompjuterin tënd.",
     start: "Fillo",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Përshtate sipas dëshirës",
     body: "Zgjidh gjuhën dhe dukjen. I ndryshon kur të duash te Cilësimet.",
     detected: "U mor nga gjuha e kësaj pajisjeje.",
-    fallback: "Novogent nuk e flet ende gjuhën e kësaj pajisjeje, ndaj nis në anglisht.",
+    fallback: "Helpovi nuk e flet ende gjuhën e kësaj pajisjeje, ndaj nis në anglisht.",
     continue: "Vazhdo",
   },
   ready: {
     title: "Po përgatitet",
-    body: "Novogent po lidhet me Hermes.",
+    body: "Helpovi po lidhet me Hermes.",
     slow: "Ende po vazhdon. Nisja e parë mund të zgjasë një a dy minuta.",
     failedTitle: "Hermes nuk u përgjigj",
     failedBody:
-      "Serveri i Novogent nuk lidhet dot me Hermes. Kontrollo nëse Hermes po punon, pastaj provo përsëri.",
+      "Serveri i Helpovi nuk lidhet dot me Hermes. Kontrollo nëse Hermes po punon, pastaj provo përsëri.",
     retry: "Provo përsëri",
     later: "Kapërce për tani",
   },
@@ -43,7 +43,7 @@ export const onboarding: Translated = {
     body: "Me këtë Bot do të flasësh së pari. Emrin ia ndryshon kur të duash.",
   },
   purpose: {
-    title: "Për çfarë do ta përdorësh Novogent?",
+    title: "Për çfarë do ta përdorësh Helpovi?",
     body: "Sipas zgjedhjes përshtaten menyja dhe biseda e parë me Botin tënd. Të gjitha veçoritë mbeten të hapura për ty.",
     personal: {
       title: "Asistent personal",
@@ -96,7 +96,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Hapësira e punës ende po konfigurohet",
-    body: "Personi që instaloi Novogent nuk ka mbaruar ende. Kur të mbarojë, kjo faqe vazhdon vetë.",
+    body: "Personi që instaloi Helpovi nuk ka mbaruar ende. Kur të mbarojë, kjo faqe vazhdon vetë.",
     model: "Mungon ende një model me të cilin të mendojnë Botët.",
     bot: "Boti kryesor ende po përgatitet.",
     lookAround: "Hidhi një sy gjithsesi",

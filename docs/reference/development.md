@@ -1,6 +1,6 @@
 # Development
 
-How to run Novogent from this repository, and where each part lives.
+How to run Helpovi from this repository, and where each part lives.
 
 ## Run it
 
@@ -43,17 +43,17 @@ The full command list is in [AGENTS.md](../../AGENTS.md#important-cli-commands).
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `apps/web`                            | Web app and PWA (React 19, TanStack Router, Vite, Tailwind v4), port 5732                                         |
 | `apps/native`                         | iOS and Android app (Expo, React Native, Uniwind)                                                                 |
-| `apps/server`                         | Novogent server (Hono on Node), port 5731 (5831 installed); API reference at `/api-reference` in development only |
+| `apps/server`                         | Helpovi server (Hono on Node), port 5731 (5831 installed); API reference at `/api-reference` in development only  |
 | `apps/desktop`                        | Desktop app (Electron)                                                                                            |
-| `apps/cli`                            | The `novogent` command: installs, updates and runs Novogent                                                       |
+| `apps/cli`                            | The `helpovi` command: installs, updates and runs Helpovi                                                         |
 | `packages/*`                          | API, auth, database, Hermes connection, installer, memory, shared client logic, translations, tokens, avatars, UI |
-| `hermes-plugin/`                      | Novogent's plugin for Hermes Agent (Python)                                                                       |
+| `hermes-plugin/`                      | Helpovi's plugin for Hermes Agent (Python)                                                                        |
 | `templates/`                          | Ready-made companies, Bots and views                                                                              |
 | `tooling/*`                           | Repository hooks and checks, work records, validators, knowledge index, smoke harness                             |
 | `deploy/`                             | The Docker image, its Compose file and the Coolify setup                                                          |
-| [`AGENTS.md`](../../AGENTS.md)        | The operating contract for the AI agents that write Novogent                                                      |
+| [`AGENTS.md`](../../AGENTS.md)        | The operating contract for the AI agents that write Helpovi                                                       |
 | [`docs/`](../README.md)               | Product, reference, standards, work records and shared memory                                                     |
-| [`.agents/`](../../.agents/README.md) | The Novogent skill, architecture decisions and their catalog                                                      |
+| [`.agents/`](../../.agents/README.md) | The Helpovi skill, architecture decisions and their catalog                                                       |
 
 The [workspace reference](workspace.md) describes every package.
 

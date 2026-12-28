@@ -1,5 +1,5 @@
 import { companyBot } from "../company/identity";
-import type { Author, HermesHub } from "@novogent/hermes";
+import type { Author, HermesHub } from "@helpovi/hermes";
 
 import { botLive } from "./bot-live";
 

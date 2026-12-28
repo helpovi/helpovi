@@ -109,7 +109,7 @@ const KNOWN = new Set([
   "text",
 ]);
 
-// marked's token union includes an open `Generic` shape for extension tokens; Novogent's own are
+// marked's token union includes an open `Generic` shape for extension tokens; Helpovi's own are
 // read by `ownToken`, and every other token is one of the named ones.
 const isMarked = (token: Token): token is MarkedToken => KNOWN.has(token.type);
 

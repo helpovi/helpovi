@@ -51,7 +51,7 @@ def site_of(address: str) -> str | None:
 
 
 def _path(home: Path) -> Path:
-    return home / "novogent" / FILE
+    return home / "helpovi" / FILE
 
 
 def read(home: Path) -> list[dict]:
@@ -139,7 +139,7 @@ class HermesBrowser:
         if computer.own_screen("browser_exec"):
             return None
         ensure_screen_for_headed_chromium()
-        key, launch, shared = _launch_target("novogent-sign-out")
+        key, launch, shared = _launch_target("helpovi-sign-out")
         if not shared:
             return None
         browser, error = launcher.launch_chromium(key, **launch)

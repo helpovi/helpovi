@@ -27,7 +27,7 @@ const hermesEnv = (state: InstallState) => ({
   HERMES_GATEWAY_LOCK_DIR: state.hermes.lockDir ?? undefined,
 });
 
-/** Writes the settings `novogent serve` gives the server: the address, the network, the workspace and the company's Hermes. */
+/** Writes the settings `helpovi serve` gives the server: the address, the network, the workspace and the company's Hermes. */
 export function writeServerEnv(
   layout: Layout,
   state: InstallState,
@@ -37,9 +37,9 @@ export function writeServerEnv(
     PORT: String(state.port),
     HOST: plan.host,
     TRUSTED_PROXIES: plan.proxyAddress,
-    NOVOGENT_URL: plan.url,
+    HELPOVI_URL: plan.url,
     TRUSTED_ORIGINS: plan.trusted.join(","),
-    NOVOGENT_WORKSPACE: state.workspace,
+    HELPOVI_WORKSPACE: state.workspace,
     ...hermesEnv(state),
   });
 }
@@ -79,7 +79,7 @@ export function writeAccessEnv(
     ...readEnvFile(layout.env),
     HOST: plan.host,
     TRUSTED_PROXIES: plan.proxyAddress,
-    NOVOGENT_URL: plan.url,
+    HELPOVI_URL: plan.url,
     TRUSTED_ORIGINS: plan.trusted.join(","),
   });
 }

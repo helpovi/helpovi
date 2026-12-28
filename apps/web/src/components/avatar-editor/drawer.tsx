@@ -1,10 +1,10 @@
-import type { BotAvatar } from "@novogent/api/schemas/bots";
-import { randomLook, sameLook } from "@novogent/avatar";
-import { useFacePreview } from "@novogent/core/queries";
-import { addAvatarWords, useLanguage, useTranslation } from "@novogent/i18n";
-import { hexHue } from "@novogent/tokens";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import type { BotAvatar } from "@helpovi/api/schemas/bots";
+import { randomLook, sameLook } from "@helpovi/avatar";
+import { useFacePreview } from "@helpovi/core/queries";
+import { addAvatarWords, useLanguage, useTranslation } from "@helpovi/i18n";
+import { hexHue } from "@helpovi/tokens";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { Shuffle, Undo2, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";

@@ -1,12 +1,12 @@
-import { companyMain } from "@novogent/api/schemas/bot-id";
-import type { Bot } from "@novogent/api/schemas/bots";
+import { companyMain } from "@helpovi/api/schemas/bot-id";
+import type { Bot } from "@helpovi/api/schemas/bots";
 import type {
   ReportKind,
   ReportSummary,
   ReportView,
   ScorecardLine,
-} from "@novogent/api/schemas/reports";
-import { joinList, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/reports";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import {
   type UseQueryResult,

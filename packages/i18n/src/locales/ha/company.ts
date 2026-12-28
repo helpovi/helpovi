@@ -252,7 +252,7 @@ export const company: Translated = {
       "Yanzu ba za a iya loda shawarwarin ba. Ku tabbatar server na aiki, sannan ku sake gwadawa.",
     search: "Nemo shawara",
     searchHint: "Bots na duba irin waɗannan batutuwan a nan kafin su kawo muku wani.",
-    forOwner: "Mai mallakar wannan Novogent ne kaɗai zai iya amsa wannan.",
+    forOwner: "Mai mallakar wannan Helpovi ne kaɗai zai iya amsa wannan.",
     waiting: "Abin da ke jiranku",
     waitingEmpty:
       "Babu abin da ke jiranku. Idan wani Bot na buƙatar ku yanke shawara, za ta bayyana a nan da kuma a sanarwa.",
@@ -531,7 +531,7 @@ export const company: Translated = {
     introShort: "Kowane Bot na aiki da waɗannan ƙa’idojin.",
     loadError:
       "Yanzu ba za a iya loda manufar aiki ba. Ku tabbatar server na aiki, sannan ku sake gwadawa.",
-    neverChanged: "Na asali daga Novogent. Babu wanda ya canza su tukuna.",
+    neverChanged: "Na asali daga Helpovi. Babu wanda ya canza su tukuna.",
     changedBy: "Canjin {{name}}, {{when}}",
     changedBySomeone: "An canza {{when}}",
     changes: "Duba duk canje-canje",
@@ -562,8 +562,8 @@ export const company: Translated = {
       personDetail:
         "Duk abin da ke zuwa ga mutum koyaushe, a ƙasa. Bot ɗin na fara gama sauran aikin, sannan ya kawo muku zaɓuɓɓukan, wanda ya fi dacewa, asarar jinkiri da abin da zai yi idan ba ku amsa ba.",
       ownWords: "Kalmominku",
-      novogentWords: "Kalmomin Novogent",
-      footer: "Ku bar mataki babu komai domin a bi kalmomin Novogent.",
+      helpoviWords: "Kalmomin Helpovi",
+      footer: "Ku bar mataki babu komai domin a bi kalmomin Helpovi.",
     },
     spend: {
       title: "Kashe kuɗi",
@@ -670,7 +670,7 @@ export const company: Translated = {
         people: "Ko’ina",
         peopleName: "Ko’ina, har da kwamfutocin mutane",
         peopleFooter:
-          "A manhajar kwamfuta, mutum na iya barin Bot ya yi aiki a tasa kwamfutar. Novogent na tambayarsa sau ɗaya kan kowane Bot.",
+          "A manhajar kwamfuta, mutum na iya barin Bot ya yi aiki a tasa kwamfutar. Helpovi na tambayarsa sau ɗaya kan kowane Bot.",
         workspace: "Wurin aiki",
         workspaceName: "A kwamfutocin wurin aiki kaɗai",
         workspaceFooter:
@@ -682,7 +682,7 @@ export const company: Translated = {
       },
       lead: "Ku ga abin da zai tsaya kafin ku kunna.",
       promise:
-        "Novogent ba zai ba Bots wata kwamfuta, sandbox na nesa ko burauzar cloud ba. Sabis na bincike, sabis da aka haɗa da proxy na amfani da nasu adireshi, kuma umarni zai iya haɗuwa da wani wuri har yanzu.",
+        "Helpovi ba zai ba Bots wata kwamfuta, sandbox na nesa ko burauzar cloud ba. Sabis na bincike, sabis da aka haɗa da proxy na amfani da nasu adireshi, kuma umarni zai iya haɗuwa da wani wuri har yanzu.",
       container:
         "Yana amfani da adireshin intanet na wannan kwamfutar, amma yana da tasa burauza kuma yana kama da wata na’ura dabam.",
       stops: "Abin da zai tsaya yanzu",
@@ -700,9 +700,9 @@ export const company: Translated = {
       cards_other: "Katuna {{count}} da ke buɗe za su jira.",
       machine: "Babu Bot da zai iya shiga wannan kwamfutar da aka ajiye.",
       unguarded:
-        "Plugin na Novogent a kashe yake, don haka ƙa’idar ba za ta iya hana umarnai da burauzar waɗannan ba: {{names}}.",
+        "Plugin na Helpovi a kashe yake, don haka ƙa’idar ba za ta iya hana umarnai da burauzar waɗannan ba: {{names}}.",
       unchecked:
-        "An kasa duba umarnai da burauzar {{names}}. Idan plugin na Novogent bai gane wurin da ake aiki ba, zai ƙi buƙatar.",
+        "An kasa duba umarnai da burauzar {{names}}. Idan plugin na Helpovi bai gane wurin da ake aiki ba, zai ƙi buƙatar.",
       proxy:
         "Abin da ke fita daga wannan kwamfutar na bi ta wani proxy. Ƙa’idar ba ta canza hakan.",
       turnOn: "Kunna",
@@ -710,26 +710,26 @@ export const company: Translated = {
       onWorkspace: "Yanzu Bots ba sa aiki a kwamfutocin mutane.",
       off: "An kashe ƙa’idar. Ba a matsar ko sake kunna komai ba.",
       offLater:
-        "An kashe ƙa’idar, amma Hermes bai karɓi canjin ba. Bots ɗinku za su ci gaba da ƙi har sai Novogent ya sake haɗuwa da shi.",
+        "An kashe ƙa’idar, amma Hermes bai karɓi canjin ba. Bots ɗinku za su ci gaba da ƙi har sai Helpovi ya sake haɗuwa da shi.",
       changed: "Abin da zai tsaya ya canza. Ku duba sabon jerin, sannan ku kunna.",
       failed: "An kasa canza ƙa’idar. Babu abin da ya canza. Ku sake gwadawa.",
       loadFailed: "An kasa karanta abin da zai tsaya.",
       inForce: "A wannan wurin aiki, kowane Bot na aiki a kwamfutarsa kaɗai.",
       open: "Duba ƙa’idar",
-      held: "Har yanzu kowane Bot na aiki a kwamfutarsa kaɗai. Ƙa’idar wannan wurin aiki ta ba da dama fiye da haka, amma akwai wata a Hermes na Bots ɗinku, wadda wani Novogent ya saka ko ba a san inda ta fito ba.",
+      held: "Har yanzu kowane Bot na aiki a kwamfutarsa kaɗai. Ƙa’idar wannan wurin aiki ta ba da dama fiye da haka, amma akwai wata a Hermes na Bots ɗinku, wadda wani Helpovi ya saka ko ba a san inda ta fito ba.",
       heldWorkspace:
-        "Har yanzu Bots ɗinku ba za su iya aiki a kwamfutocin mutane ba. Ƙa’idar wannan wurin aiki a kashe take, amma akwai wata a Hermes na Bots ɗinku, wadda wani Novogent ya saka ko ba a san inda ta fito ba.",
+        "Har yanzu Bots ɗinku ba za su iya aiki a kwamfutocin mutane ba. Ƙa’idar wannan wurin aiki a kashe take, amma akwai wata a Hermes na Bots ɗinku, wadda wani Helpovi ya saka ko ba a san inda ta fito ba.",
       heldAdvice:
-        "Ku cire ta ne kawai idan babu wani wurin aiki da ke buƙatarta. Duk Novogent da ke amfani da wannan Hermes har yanzu zai mayar da tasa ƙa’idar idan aka sake kunna shi.",
+        "Ku cire ta ne kawai idan babu wani wurin aiki da ke buƙatarta. Duk Helpovi da ke amfani da wannan Hermes har yanzu zai mayar da tasa ƙa’idar idan aka sake kunna shi.",
       lift: "Cire waccan ƙa’idar",
       missing:
         "Ƙa’idar wannan wurin aiki a kunne take, amma babu ita a Hermes na Bots ɗinku, don haka ba ta hana umarnansu da burauzarsu aiki.",
       missingOthers:
-        "Ƙa’idar wannan wurin aiki a kunne take, amma babu ita a Hermes na Bots ɗinku. Abin da ke hana su yanzu shi ne kawai wata ƙa’ida da wani Novogent ya saka ko ba a san inda ta fito ba.",
+        "Ƙa’idar wannan wurin aiki a kunne take, amma babu ita a Hermes na Bots ɗinku. Abin da ke hana su yanzu shi ne kawai wata ƙa’ida da wani Helpovi ya saka ko ba a san inda ta fito ba.",
       missingAdvice:
-        "Idan wannan Novogent ne ke gudanar da waɗannan Bots, zai mayar da ƙa’idar cikin minti ɗaya. Idan gargaɗin bai tafi ba, to yanzu wani Novogent ne ke gudanar da su: ku tsayar da shi, ko ku kunna ƙa’idar a can ma.",
+        "Idan wannan Helpovi ne ke gudanar da waɗannan Bots, zai mayar da ƙa’idar cikin minti ɗaya. Idan gargaɗin bai tafi ba, to yanzu wani Helpovi ne ke gudanar da su: ku tsayar da shi, ko ku kunna ƙa’idar a can ma.",
       unseen:
-        "Ƙa’idar wannan wurin aiki a kunne take, amma Novogent ya kasa haɗuwa da Hermes na Bots ɗinku don ganin ko tana can.",
+        "Ƙa’idar wannan wurin aiki a kunne take, amma Helpovi ya kasa haɗuwa da Hermes na Bots ɗinku don ganin ko tana can.",
       unseenAdvice: "Ku tabbatar an girka Hermes a server kuma yana aiki.",
       lifted: "An cire waccan ƙa’idar. Bots ɗinku na iya sake aiki a wasu kwamfutoci.",
     },
@@ -751,10 +751,10 @@ export const company: Translated = {
       remove: "Cire “{{rule}}”",
       removed: "An cire. Bots na iya sake yin wannan.",
       removedLater:
-        "An cire a nan. Har yanzu tana aiki inda ba a iya isa ga Hermes, sai Novogent ya sake isa gare shi.",
+        "An cire a nan. Har yanzu tana aiki inda ba a iya isa ga Hermes, sai Helpovi ya sake isa gare shi.",
       added: "An ƙara. Za ta fara aiki daga kira na gaba.",
       later:
-        "An ƙara a nan. Ba ta fara aiki a ko’ina ba tukuna: an kasa isa ga wata kwamfutar da Bots ɗinku ke aiki a kai. Za ta fara a can idan Novogent ya sake isa gare ta.",
+        "An ƙara a nan. Ba ta fara aiki a ko’ina ba tukuna: an kasa isa ga wata kwamfutar da Bots ɗinku ke aiki a kai. Za ta fara a can idan Helpovi ya sake isa gare ta.",
       failed: "An kasa ajiye wannan. Ku sake gwadawa.",
       full: "Akwai ƙa’idoji 100 tuni. Ku fara cire ɗaya.",
       save: "Ajiye ƙa’idar",
@@ -823,7 +823,7 @@ export const company: Translated = {
         goes: "Wannan zai wuce. Babu ƙa’idar da ta hana shi.",
         refused: "“{{rule}}” za ta ƙi wannan.",
         unread:
-          "Za a ƙi wannan, saboda ba a iya karanta ƙa’idojin a kwamfutar Bots. Novogent zai sake rubuta su idan ya sake haɗuwa.",
+          "Za a ƙi wannan, saboda ba a iya karanta ƙa’idojin a kwamfutar Bots. Helpovi zai sake rubuta su idan ya sake haɗuwa.",
         failed: "Hermes bai amsa ba. Ku sake gwadawa.",
       },
     },
@@ -995,7 +995,7 @@ export const company: Translated = {
     by: "Dakatarwar {{name}}.",
     at: "An dakatar daga server · {{time}}.",
     onServer: "An dakatar daga server.",
-    holds: "Novogent na hana sabon aiki. Aikin da ya riga ya fara na iya ƙarewa.",
+    holds: "Helpovi na hana sabon aiki. Aikin da ya riga ya fara na iya ƙarewa.",
     paused: "An nemi a dakatar da wurin aiki.",
     resumed: "An ɗage dakatarwar wurin aiki.",
     requested: "An nemi dakatarwa",
@@ -1039,7 +1039,7 @@ export const company: Translated = {
     lastFooter: "Kowace iyaka ita ce kasafin kuɗin da ke aiki a ƙarshen {{month}}.",
     notRecordedTitle: "Ba a ajiye bayanan watan jiya ba",
     notRecorded:
-      "Novogent na ajiye kuɗin da aka kashe a wata tun daga watan da ya fara karanta kuɗin da Bots suka kashe.",
+      "Helpovi na ajiye kuɗin da aka kashe a wata tun daga watan da ya fara karanta kuɗin da Bots suka kashe.",
     loadError:
       "Yanzu ba za a iya loda kasafin kuɗin ba. Ku tabbatar server na aiki, sannan ku sake gwadawa.",
     month: "{{month}}, zuwa yanzu",
@@ -1082,7 +1082,7 @@ export const company: Translated = {
       "Model ɗinsa na aiki da tsarin biya ko ba shi da farashi, don haka wannan kasafin kuɗin ba zai iya tsayar da shi ba.",
     onPlan: "Tsarin biya na {{service}}:",
     footer:
-      "Kuɗin da aka kashe ƙiyasin Hermes ne daga farashin kowane model, tun lokacin da Novogent ya fara karantawa. Mai mallaka ne kaɗai ke canza kasafin kuɗi, kuma shi ne ke barin Bot da ya tsaya ya koma aiki.",
+      "Kuɗin da aka kashe ƙiyasin Hermes ne daga farashin kowane model, tun lokacin da Helpovi ya fara karantawa. Mai mallaka ne kaɗai ke canza kasafin kuɗi, kuma shi ne ke barin Bot da ya tsaya ya koma aiki.",
     set: "Saita",
     change: "Canza",
     resume: "Ci gaba",
@@ -1814,13 +1814,13 @@ export const company: Translated = {
       turnedOff: "{{name}}: an janye izinin {{bot}} na aiki a kwamfutarsu",
       used: "{{bot}}: an yi amfani da kwamfutar {{name}} don wani saƙo",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}}: an kunna sabuntawar tsaro ta atomatik ta Novogent",
-      automaticOff: "{{name}}: an kashe sabuntawar tsaro ta atomatik ta Novogent",
-      postponed: "{{name}}: an jinkirta girka Novogent {{version}}",
-      asked: "{{name}}: an fara girka Novogent {{version}}",
-      installed: "An girka Novogent {{version}} a maimakon {{from}}",
-      failed: "An kasa girka Novogent {{version}}, har yanzu {{from}} ke aiki",
+    helpoviUpdate: {
+      automaticOn: "{{name}}: an kunna sabuntawar tsaro ta atomatik ta Helpovi",
+      automaticOff: "{{name}}: an kashe sabuntawar tsaro ta atomatik ta Helpovi",
+      postponed: "{{name}}: an jinkirta girka Helpovi {{version}}",
+      asked: "{{name}}: an fara girka Helpovi {{version}}",
+      installed: "An girka Helpovi {{version}} a maimakon {{from}}",
+      failed: "An kasa girka Helpovi {{version}}, har yanzu {{from}} ke aiki",
     },
     undoneOwnComputerToast: "An warware. Ƙa’idar wannan wurin aiki a kashe take.",
     undoneChannelOwnerToast: "An warware. Masu yanke shawara a can sun koma yadda suke a da.",
@@ -1837,7 +1837,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "Ɓangarori {{count}} sun canza tun lokacin ko an kasa haɗuwa da su, don haka sun zauna yadda suke.",
     someone: "Wani",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "wa ke yanke shawara",
       spendLimitCents: "iyakar kashe kuɗi",

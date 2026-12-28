@@ -173,7 +173,7 @@ export const memory: Translated = {
       undated: "إزالة آخر يوم بواسطة {{who}}",
       forgot: "نسيان بواسطة {{who}}",
       undid: "تراجع عن تغيير بواسطة {{who}}",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "تم التراجع",
     },
   },
@@ -218,13 +218,13 @@ export const memory: Translated = {
     offSteps:
       "لتفعيلها، اختر نماذج الذاكرة، ثم أعدّ الذاكرة على هذا الكمبيوتر، أو استخدم خادم Honcho الذي تشغّله بنفسك.",
     ownHoncho: "استخدام خادم Honcho لديك",
-    offNotAdmin: "الذاكرة غير مفعّلة. يمكن لمن أعدّ Novogent تفعيلها هنا.",
+    offNotAdmin: "الذاكرة غير مفعّلة. يمكن لمن أعدّ Helpovi تفعيلها هنا.",
     connect: "تفعيل",
     address: "عنوان Honcho",
     addressHint: "العنوان الذي يستجيب عليه خادم Honcho، مثل https://honcho.example.com.",
     companyWorkspace: "مساحة عمل Honcho المشتركة",
     companyWorkspaceHint:
-      "مساحة عمل Honcho التي تتشاركها كل أجهزة الكمبيوتر المتصلة بخادم Novogent هذا.",
+      "مساحة عمل Honcho التي تتشاركها كل أجهزة الكمبيوتر المتصلة بخادم Helpovi هذا.",
     companyKey: "مفتاح مساحة العمل المشتركة",
     privateWorkspace: "مساحة عمل هذا الكمبيوتر",
     privateWorkspaceHint:
@@ -242,7 +242,7 @@ export const memory: Translated = {
       "لا يمكن استخدام مساحتي العمل هاتين معًا. يحتاج كل جزء من الذاكرة إلى مساحة عمل خاصة به.",
     notReachable: "لم يستجب أي خادم Honcho على هذا العنوان.",
     ownAddress:
-      "هذا عنوان Novogent الذي يُعطى إلى Honcho. أدخل العنوان الذي يستجيب عليه Honcho نفسه.",
+      "هذا عنوان Helpovi الذي يُعطى إلى Honcho. أدخل العنوان الذي يستجيب عليه Honcho نفسه.",
     failed: "تعذّر تفعيل الذاكرة. حاول مرة أخرى.",
     linked: {
       title: "أجهزة كمبيوتر أخرى",
@@ -359,7 +359,7 @@ export const memory: Translated = {
   },
   host: {
     title: "الذاكرة على هذا الكمبيوتر",
-    body: "يُعدّ Novogent خادم Honcho في Docker على الكمبيوتر الذي يعمل عليه، ثم يربطه ويفعّل الذاكرة. لا يمكن الوصول إلى أي جزء منه من الخارج.",
+    body: "يُعدّ Helpovi خادم Honcho في Docker على الكمبيوتر الذي يعمل عليه، ثم يربطه ويفعّل الذاكرة. لا يمكن الوصول إلى أي جزء منه من الخارج.",
     action: "إعداد الذاكرة",
     again: "إعادة المحاولة",
     needsModels: "اختر أولًا نموذج التفكير ونموذج البحث للذاكرة أعلاه.",
@@ -375,27 +375,27 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "يعمل Novogent هنا دون مجلد تثبيت، لذلك لا يمكنه إعداد Honcho بنفسه. استخدم أدناه خادم Honcho الذي تشغّله بنفسك.",
+        "يعمل Helpovi هنا دون مجلد تثبيت، لذلك لا يمكنه إعداد Honcho بنفسه. استخدم أدناه خادم Honcho الذي تشغّله بنفسك.",
       unsupported:
-        "يُعدّ Novogent خادم Honcho بنفسه على Linux وmacOS. أما على هذا الكمبيوتر، فاستخدم أدناه خادم Honcho الذي تشغّله بنفسك.",
+        "يُعدّ Helpovi خادم Honcho بنفسه على Linux وmacOS. أما على هذا الكمبيوتر، فاستخدم أدناه خادم Honcho الذي تشغّله بنفسك.",
       noDocker:
         "تعمل الذاكرة على Honcho في Docker، ولا يوجد على هذا الكمبيوتر Docker مع Compose. اطلب من البوت الرئيسي إعداد الذاكرة، أو ثبّت Docker بنفسك، ثم تحقّق مرة أخرى.",
       dockerStopped: "Docker مثبّت لكنه لا يعمل. شغّله، ثم تحقّق مرة أخرى.",
       dockerDenied:
-        "يرفض Docker المستخدم الذي يعمل Novogent باسمه. أضف هذا المستخدم إلى مجموعة docker، وأعد تشغيل Novogent، ثم تحقّق مرة أخرى.",
+        "يرفض Docker المستخدم الذي يعمل Helpovi باسمه. أضف هذا المستخدم إلى مجموعة docker، وأعد تشغيل Helpovi، ثم تحقّق مرة أخرى.",
     },
     problems: {
-      notInstalled: "يعمل Novogent هنا دون مجلد تثبيت.",
-      unsupported: "لا يُعدّ Novogent خادم Honcho بنفسه إلا على Linux وmacOS.",
+      notInstalled: "يعمل Helpovi هنا دون مجلد تثبيت.",
+      unsupported: "لا يُعدّ Helpovi خادم Honcho بنفسه إلا على Linux وmacOS.",
       noDocker: "لا يوجد على هذا الكمبيوتر Docker مع Compose.",
       dockerStopped: "Docker لا يعمل. شغّله، ثم حاول مرة أخرى.",
-      dockerDenied: "يرفض Docker المستخدم الذي يعمل Novogent باسمه.",
+      dockerDenied: "يرفض Docker المستخدم الذي يعمل Helpovi باسمه.",
       memoryOn: "الذاكرة مفعّلة بالفعل.",
       noModels: "اختر أولًا نموذج التفكير ونموذج البحث للذاكرة.",
       portsBusy:
         "يشغل برنامج آخر على هذا الكمبيوتر المنافذ التي يستخدمها Honcho. أخلِها، ثم حاول مرة أخرى.",
       download: "تعذّر تنزيل Honcho. تحقّق من الاتصال بالإنترنت، ثم حاول مرة أخرى.",
-      start: "لم يبدأ Honcho. حاول مرة أخرى، وستجد السبب في سجل Novogent.",
+      start: "لم يبدأ Honcho. حاول مرة أخرى، وستجد السبب في سجل Helpovi.",
       timeout: "لم يستجب Honcho في الوقت المحدد. حاول مرة أخرى.",
       connect: "Honcho يعمل، لكن تعذّر تفعيل الذاكرة. حاول مرة أخرى.",
       failed: "توقف الإعداد. حاول مرة أخرى.",
@@ -427,7 +427,7 @@ export const memory: Translated = {
     perMillion: "{{price}} لكل مليون رمز مميز",
     reads: "الحد الأقصى للقراءة: {{tokens}} من الرموز المميزة",
     sizeNote:
-      "تبحث الذاكرة بمتجهات عدد أبعادها {{dimensions}}. يجرّب Novogent النموذج الذي تختاره أولًا، ولا يعتمده إلا إذا أجاب بهذا الحجم.",
+      "تبحث الذاكرة بمتجهات عدد أبعادها {{dimensions}}. يجرّب Helpovi النموذج الذي تختاره أولًا، ولا يعتمده إلا إذا أجاب بهذا الحجم.",
     typeOne: "استخدام نموذج غير مدرج",
     embeddingNote:
       "اختره مرة واحدة: فُهرس ما حفظته الذاكرة بالنموذج السابق، والنموذج الجديد أقل قدرة على العثور عليه.",

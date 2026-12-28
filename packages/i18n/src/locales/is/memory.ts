@@ -152,7 +152,7 @@ export const memory: Translated = {
       undated: "{{who}} fjarlægði síðasta daginn",
       forgot: "{{who}} gleymdi",
       undid: "{{who}} afturkallaði breytingu",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Afturkallað",
     },
   },
@@ -198,13 +198,13 @@ export const memory: Translated = {
     offSteps:
       "Veldu fyrst líkön fyrir minnið og settu það svo upp á þessari tölvu eða notaðu Honcho sem þú keyrir nú þegar.",
     ownHoncho: "Nota Honcho sem þú keyrir nú þegar",
-    offNotAdmin: "Slökkt er á minni. Sá sem setti Novogent upp getur kveikt á því hér.",
+    offNotAdmin: "Slökkt er á minni. Sá sem setti Helpovi upp getur kveikt á því hér.",
     connect: "Kveikja",
     address: "Veffang Honcho",
     addressHint: "Þar sem Honcho svarar, til dæmis https://honcho.example.com.",
     companyWorkspace: "Sameiginlegt vinnusvæði í Honcho",
     companyWorkspaceHint:
-      "Vinnusvæði í Honcho sem allar tölvur tengdar þessum Novogent-netþjóni deila.",
+      "Vinnusvæði í Honcho sem allar tölvur tengdar þessum Helpovi-netþjóni deila.",
     companyKey: "Lykill að sameiginlega vinnusvæðinu",
     privateWorkspace: "Vinnusvæði þessarar tölvu",
     privateWorkspaceHint:
@@ -223,7 +223,7 @@ export const memory: Translated = {
       "Ekki er hægt að nota þessi vinnusvæði saman. Hvert minnissvæði þarf sitt eigið vinnusvæði.",
     notReachable: "Ekkert Honcho svaraði á þessu veffangi.",
     ownAddress:
-      "Þetta er veffangið sem Novogent gefur Honcho upp. Sláðu inn veffangið þar sem Honcho sjálft svarar.",
+      "Þetta er veffangið sem Helpovi gefur Honcho upp. Sláðu inn veffangið þar sem Honcho sjálft svarar.",
     failed: "Ekki tókst að kveikja á minni. Reyndu aftur.",
     linked: {
       title: "Aðrar tölvur",
@@ -319,7 +319,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Minni á þessari tölvu",
-    body: "Novogent setur Honcho upp í Docker á tölvunni sem það keyrir á, tengir það og kveikir á minni. Ekkert af þessu er aðgengilegt utan frá.",
+    body: "Helpovi setur Honcho upp í Docker á tölvunni sem það keyrir á, tengir það og kveikir á minni. Ekkert af þessu er aðgengilegt utan frá.",
     action: "Setja upp minni",
     again: "Reyna aftur",
     needsModels: "Veldu fyrst hugsunarlíkan og leitarlíkan minnisins hér fyrir ofan.",
@@ -335,27 +335,27 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Þetta Novogent keyrir án uppsetningarmöppu og getur því ekki sett Honcho upp sjálft. Notaðu Honcho sem þú keyrir hér fyrir neðan.",
+        "Þetta Helpovi keyrir án uppsetningarmöppu og getur því ekki sett Honcho upp sjálft. Notaðu Honcho sem þú keyrir hér fyrir neðan.",
       unsupported:
-        "Novogent setur Honcho sjálft upp á Linux og macOS. Á þessari tölvu þarftu að tengja þitt eigið Honcho hér fyrir neðan.",
+        "Helpovi setur Honcho sjálft upp á Linux og macOS. Á þessari tölvu þarftu að tengja þitt eigið Honcho hér fyrir neðan.",
       noDocker:
         "Minnið keyrir á Honcho í Docker, en Docker með Compose er ekki á þessari tölvu. Biddu aðalbottann um að setja minnið upp eða settu Docker upp og athugaðu aftur.",
       dockerStopped: "Docker er uppsett, en ekki í gangi. Ræstu það og athugaðu aftur.",
       dockerDenied:
-        "Docker hafnar notandanum sem Novogent keyrir undir. Bættu honum í docker-hópinn, endurræstu Novogent og athugaðu aftur.",
+        "Docker hafnar notandanum sem Helpovi keyrir undir. Bættu honum í docker-hópinn, endurræstu Helpovi og athugaðu aftur.",
     },
     problems: {
-      notInstalled: "Þetta Novogent keyrir án uppsetningarmöppu.",
-      unsupported: "Novogent getur aðeins sett Honcho upp sjálft á Linux og macOS.",
+      notInstalled: "Þetta Helpovi keyrir án uppsetningarmöppu.",
+      unsupported: "Helpovi getur aðeins sett Honcho upp sjálft á Linux og macOS.",
       noDocker: "Docker með Compose er ekki á þessari tölvu.",
       dockerStopped: "Docker er ekki í gangi. Ræstu það og reyndu aftur.",
-      dockerDenied: "Docker hafnar notandanum sem Novogent keyrir undir.",
+      dockerDenied: "Docker hafnar notandanum sem Helpovi keyrir undir.",
       memoryOn: "Þegar er kveikt á minni.",
       noModels: "Veldu fyrst hugsunarlíkan og leitarlíkan minnisins.",
       portsBusy:
         "Annað forrit notar portin sem Honcho þarf á þessari tölvu. Losaðu þau og reyndu aftur.",
       download: "Ekki tókst að sækja Honcho. Athugaðu nettenginguna og reyndu aftur.",
-      start: "Honcho fór ekki í gang. Reyndu aftur. Ástæðan er í atburðaskrá Novogent.",
+      start: "Honcho fór ekki í gang. Reyndu aftur. Ástæðan er í atburðaskrá Helpovi.",
       timeout: "Honcho svaraði ekki í tæka tíð. Reyndu aftur.",
       connect: "Honcho er í gangi, en ekki tókst að kveikja á minni. Reyndu aftur.",
       failed: "Uppsetningin stöðvaðist. Reyndu aftur.",
@@ -387,7 +387,7 @@ export const memory: Translated = {
     perMillion: "{{price}} fyrir hverja milljón token",
     reads: "les allt að {{tokens}} token",
     sizeNote:
-      "Minnið leitar með vigrum. Stærð þeirra er {{dimensions}} tölur. Novogent prófar líkanið sem þú velur og heldur því aðeins ef það svarar í þeirri stærð.",
+      "Minnið leitar með vigrum. Stærð þeirra er {{dimensions}} tölur. Helpovi prófar líkanið sem þú velur og heldur því aðeins ef það svarar í þeirri stærð.",
     typeOne: "Nota líkan sem er ekki á listanum",
     embeddingNote:
       "Veldu það einu sinni: fyrri minnisatriði voru skráð með eldra líkaninu og nýtt líkan finnur þau síður.",

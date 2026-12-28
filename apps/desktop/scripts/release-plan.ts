@@ -3,7 +3,7 @@
  * which update channel it reads, whether this version may go to the release channel, and which of
  * electron-builder's files go with it.
  */
-import { compareVersions } from "@novogent/installer";
+import { compareVersions } from "@helpovi/installer";
 
 /** The channel's release of `version`. */
 export const releaseTag = (version: string): string => `v${version}`;
@@ -78,14 +78,14 @@ export function decideRelease(input: {
     if (taken.length > 0)
       return {
         kind: "refuse",
-        reason: `${existing.tag} already has ${taken.join(", ")}; raise NOVOGENT_VERSION for a new release`,
+        reason: `${existing.tag} already has ${taken.join(", ")}; raise HELPOVI_VERSION for a new release`,
       };
     if (!existing.draft) return { kind: "add" };
   }
   if (latest !== null && compareVersions(version, latest.replace(/^v/, "")) <= 0)
     return {
       kind: "refuse",
-      reason: `the channel's latest is ${latest}; raise NOVOGENT_VERSION above it for a new release`,
+      reason: `the channel's latest is ${latest}; raise HELPOVI_VERSION above it for a new release`,
     };
   return { kind: existing ? "finish" : "create" };
 }

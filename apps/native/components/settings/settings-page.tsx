@@ -1,5 +1,5 @@
-import { settingsBack } from "@novogent/core";
-import { Page } from "@novogent/ui-native/components/page";
+import { settingsBack } from "@helpovi/core";
+import { Page } from "@helpovi/ui-native/components/page";
 import { usePathname } from "expo-router";
 import type { ReactNode } from "react";
 

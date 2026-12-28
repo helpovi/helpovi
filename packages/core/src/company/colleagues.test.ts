@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { leadingCommand, type HistoryItem } from "@novogent/api/schemas/chat";
-import type { ColleagueAnswer } from "@novogent/api/schemas/colleagues";
+import { leadingCommand, type HistoryItem } from "@helpovi/api/schemas/chat";
+import type { ColleagueAnswer } from "@helpovi/api/schemas/colleagues";
 
 import { lastReply, proposedDay, requestMessage, requestSummary } from "./colleagues.ts";
 

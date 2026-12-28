@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Запазва сървър с модели за всички ботове",
       },
       backups: {
-        restore: "Заменя всичко в този Novogent с резервно копие и го рестартира",
+        restore: "Заменя всичко в този Helpovi с резервно копие и го рестартира",
         setS3: "Определя хранилището, в което се качват резервните копия",
       },
       computer: {
@@ -74,7 +74,7 @@ export const asks: Translated = {
       },
       messaging: {
         savePlatform: "Настройва приложение за съобщения за бот",
-        telegramLink: "Свързва бот в Telegram с бот в Novogent",
+        telegramLink: "Свързва бот в Telegram с бот в Helpovi",
       },
       passwords: {
         add: "Запазва данни за вход или карта в трезора на бот",
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Отключва мениджър на пароли",
       },
       remoteAccess: {
-        change: "Променя начина, по който Novogent се достига отвън",
+        change: "Променя начина, по който Helpovi се достига отвън",
       },
       routines: {
         saveHook: "Настройва уебхука на рутина и тайния му ключ",

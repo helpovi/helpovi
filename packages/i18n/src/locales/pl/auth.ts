@@ -5,24 +5,24 @@ export const auth: Translated = {
   signOut: "Wyloguj się",
   welcomeBack: "Witaj ponownie",
   signInHint:
-    "Pierwszy raz tutaj? Poproś o link z zaproszeniem osobę, która zainstalowała Novogent.",
-  ownerTitle: "Skonfiguruj Novogent",
+    "Pierwszy raz tutaj? Poproś o link z zaproszeniem osobę, która zainstalowała Helpovi.",
+  ownerTitle: "Skonfiguruj Helpovi",
   ownerIntro:
     "Jesteś tu pierwszą osobą. Możesz zarządzać tym obszarem roboczym i zapraszać innych.",
   dataMissing:
-    "Jeśli ten Novogent miał już firmę, przerwij: jej dane nie są połączone z tym serwerem.",
+    "Jeśli ten Helpovi miał już firmę, przerwij: jej dane nie są połączone z tym serwerem.",
   dataMissingCheck:
-    "W takim razie nie zakładaj tu konta. Podłącz z powrotem pod /opt/data wolumin lub folder, w którym była firma, i uruchom Novogent ponownie. Firma wróci w takim stanie, w jakim była. Jeśli to nowy Novogent, przejdź dalej.",
+    "W takim razie nie zakładaj tu konta. Podłącz z powrotem pod /opt/data wolumin lub folder, w którym była firma, i uruchom Helpovi ponownie. Firma wróci w takim stanie, w jakim była. Jeśli to nowy Helpovi, przejdź dalej.",
   dataLost:
     "Ten serwer nie przechowuje swoich danych. Wszystko na nim przepada, gdy serwer zostanie zaktualizowany lub zastąpiony. Zanim założysz konto, podłącz pod /opt/data nazwany wolumin lub folder.",
   ownerCode: "Kod konfiguracji",
-  ownerCodeHint: "Kod wyświetlony na końcu instalacji, a w kontenerze wartość NOVOGENT_OWNER_CODE.",
+  ownerCodeHint: "Kod wyświetlony na końcu instalacji, a w kontenerze wartość HELPOVI_OWNER_CODE.",
   ownerCodeMissing: "Wpisz kod konfiguracji",
   invitedTitle: "Masz zaproszenie",
   invitedIntro: "Utwórz konto, żeby pracować z Botami w tym obszarze roboczym.",
   createAccount: "Utwórz konto",
   toSignIn: "Przejdź do logowania",
-  unreachable: "Teraz nie można połączyć się z Novogent.",
+  unreachable: "Teraz nie można połączyć się z Helpovi.",
   name: "Imię",
   email: "E-mail",
   password: "Hasło",

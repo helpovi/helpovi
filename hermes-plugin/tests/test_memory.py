@@ -21,7 +21,7 @@ PLUGIN_DIR = Path(__file__).resolve().parent.parent
 
 
 def load_memory():
-    spec = importlib.util.spec_from_file_location("novogent_memory_provider", PLUGIN_DIR / "memory" / "__init__.py")
+    spec = importlib.util.spec_from_file_location("helpovi_memory_provider", PLUGIN_DIR / "memory" / "__init__.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -60,8 +60,8 @@ def unreachable(request, timeout):
 class MemoryTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
-        (self.root / "novogent").mkdir()
-        (self.root / "novogent" / "server.json").write_text(
+        (self.root / "helpovi").mkdir()
+        (self.root / "helpovi" / "server.json").write_text(
             json.dumps({"url": "http://127.0.0.1:5731", "token": TOKEN, "pid": os.getpid()})
         )
         self.home = self.root / "profiles" / "ada"
@@ -69,11 +69,11 @@ class MemoryTest(unittest.TestCase):
         self.workspace(KEEPER_ID)
 
     def provider(self, opener, *, profile="ada", context="primary", title="Bot Chat"):
-        provider = memory.NovogentMemoryProvider(opener=opener)
+        provider = memory.HelpoviMemoryProvider(opener=opener)
         provider.initialize(
             "s1",
             hermes_home=str(self.root if profile == "default" else self.root / "profiles" / profile),
-            platform="novogent",
+            platform="helpovi",
             agent_identity=profile,
             agent_context=context,
             session_title=title,
@@ -83,28 +83,28 @@ class MemoryTest(unittest.TestCase):
 
     def workspace(self, keeper_id):
         bindings = {"ada": "b~" + "2" * 32, "memory-keeper": keeper_id, "default": "b~" + "3" * 32}
-        (self.root / "novogent" / "workspace.json").write_text(json.dumps({"botIds": bindings, "root": None}))
+        (self.root / "helpovi" / "workspace.json").write_text(json.dumps({"botIds": bindings, "root": None}))
 
     def memory_bot(self, bot_id):
-        (self.root / "novogent" / "memory.json").write_text(json.dumps({"memory_bot": bot_id}))
+        (self.root / "helpovi" / "memory.json").write_text(json.dumps({"memory_bot": bot_id}))
 
     def test_hermes_loads_the_provider_linked_into_a_profile(self):
-        # As the server links it: plugins/novogent-memory -> hermes-plugin/memory, loaded by Hermes under
+        # As the server links it: plugins/helpovi-memory -> hermes-plugin/memory, loaded by Hermes under
         # its synthetic namespace, where channel.py is found by path.
         (self.root / "plugins").mkdir()
-        os.symlink(PLUGIN_DIR / "memory", self.root / "plugins" / "novogent-memory")
+        os.symlink(PLUGIN_DIR / "memory", self.root / "plugins" / "helpovi-memory")
         with mock.patch.dict(os.environ, {"HERMES_HOME": str(self.root)}):
             from plugins.memory import load_memory_provider
 
-            provider = load_memory_provider("novogent-memory")
-        self.assertEqual(type(provider).__name__, "NovogentMemoryProvider")
-        self.assertEqual(provider.name, "novogent-memory")
+            provider = load_memory_provider("helpovi-memory")
+        self.assertEqual(type(provider).__name__, "HelpoviMemoryProvider")
+        self.assertEqual(provider.name, "helpovi-memory")
 
     def test_it_is_available_once_the_server_wrote_its_channel(self):
         with mock.patch.dict(os.environ, {"HERMES_HOME": str(self.root)}):
-            self.assertTrue(memory.NovogentMemoryProvider().is_available())
-            (self.root / "novogent" / "server.json").unlink()
-            self.assertFalse(memory.NovogentMemoryProvider().is_available())
+            self.assertTrue(memory.HelpoviMemoryProvider().is_available())
+            (self.root / "helpovi" / "server.json").unlink()
+            self.assertFalse(memory.HelpoviMemoryProvider().is_available())
 
     def test_the_cards_come_at_start_with_the_profile_session_and_title(self):
         server = Server({"/plugin/memory/cards": {"ok": True, "context": "## What you know\n- Ayla runs sales."}})
@@ -113,7 +113,7 @@ class MemoryTest(unittest.TestCase):
         call = server.to("/plugin/memory/cards")[0]
         self.assertEqual(
             call["body"],
-            {"profile": "ada", "args": {"session_title": "Bot Chat", "platform": "novogent"}, "session": "s1"},
+            {"profile": "ada", "args": {"session_title": "Bot Chat", "platform": "helpovi"}, "session": "s1"},
         )
         self.assertEqual(call["timeout"], memory.CARDS_TIMEOUT_S)
         self.assertEqual(call["auth"], f"Bearer {TOKEN}")
@@ -165,7 +165,7 @@ class MemoryTest(unittest.TestCase):
                 "args": {
                     "event_id": mock.ANY,
                     "session_title": "Bot Chat",
-                    "platform": "novogent",
+                    "platform": "helpovi",
                     "author": {"id": "bot:bora", "name": "Bora", "is_bot": True},
                     "user": "Book the room.",
                     "assistant": "Booked for 10:00.",
@@ -334,12 +334,12 @@ class MemoryTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as other, mock.patch.dict(os.environ, {"HERMES_HOME": other}):
             token = set_hermes_home_override(str(self.home))
             self.addCleanup(reset_hermes_home_override, token)
-            self.assertTrue(memory.NovogentMemoryProvider().is_available())
+            self.assertTrue(memory.HelpoviMemoryProvider().is_available())
             bound = self.provider(server, profile="default")
             bound.prefetch("What is due?")
             self.assertEqual(server.to("/plugin/memory/recall")[0]["body"]["profile"], "default")
             for identity in (None, "memory-keeper"):
-                provider = memory.NovogentMemoryProvider(opener=server)
+                provider = memory.HelpoviMemoryProvider(opener=server)
                 provider.initialize("s1", hermes_home=str(self.home), agent_identity=identity)
                 self.assertEqual([tool["name"] for tool in provider.get_tool_schemas()], BOT_TOOLS)
                 self.assertFalse(provider.is_available())
@@ -350,13 +350,13 @@ class MemoryTest(unittest.TestCase):
         token = set_hermes_home_override(str(self.home))
         self.addCleanup(reset_hermes_home_override, token)
         server = Server({"/plugin/memory/recall": {"ok": True, "context": "Ayla prefers mornings."}})
-        provider = memory.NovogentMemoryProvider(opener=server)
+        provider = memory.HelpoviMemoryProvider(opener=server)
         manager = MemoryManager()
         manager.add_provider(provider)
         manager.initialize_all(
             session_id="s1",
             hermes_home=str(self.home),
-            platform="novogent",
+            platform="helpovi",
             agent_identity="ada",
             agent_context="primary",
             session_title="Bot Chat",

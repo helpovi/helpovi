@@ -1,7 +1,7 @@
 import { realpath } from "node:fs/promises";
 import { join } from "node:path";
 
-import { appBackends, folder, type HermesHub } from "@novogent/hermes";
+import { appBackends, folder, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { besideFiles, pageManifest } from "../apps/page";
@@ -22,7 +22,7 @@ import { jsonSchemaProblem } from "../schemas/views";
 
 const SKIPPED = /\.map$/i;
 const SKIPPED_BACKEND = /(?:^|\/)__pycache__\/|\.py[co]$/i;
-const RESERVED_BACKEND = /^(?:manifest\.json|novogent_entry\.py)(?:\/|$)/i;
+const RESERVED_BACKEND = /^(?:manifest\.json|helpovi_entry\.py)(?:\/|$)/i;
 
 /** Every name becomes a file key, and server files also reach the main host's filesystem. */
 function safePath(path: string): boolean {
@@ -122,7 +122,7 @@ const field = z.union([
 const messages: Record<z.infer<typeof reasonSchema>, string> = {
   missingPage: "The working folder has no page at that path.",
   largePage: `A page may be ${APP_PAGE_MAX / 1024 / 1024} MB, and ${limitMessage("it with the files beside it", APP_BUILD_LIMITS)}`,
-  invalidPage: "The page's novogent-app block: check the JSON and its fields.",
+  invalidPage: "The page's helpovi-app block: check the JSON and its fields.",
   missingManifest: `The app folder has no ${APP_MANIFEST}. Write one first.`,
   largeManifest: `${APP_MANIFEST} exceeds ${APP_MANIFEST_MAX / 1024} KB.`,
   invalidManifest: `${APP_MANIFEST}: check the JSON and the manifest fields.`,
@@ -132,7 +132,7 @@ const messages: Record<z.infer<typeof reasonSchema>, string> = {
   missingBackend: "The server folder named in the manifest does not exist.",
   largeBackend: limitMessage("The server part", APP_BACKEND_LIMITS),
   missingEntry: `The server part needs ${appBackends.APP_BACKEND_ENTRY} to define its router.`,
-  reserved: "Novogent writes manifest.json and novogent_entry.py. Rename these server files.",
+  reserved: "Helpovi writes manifest.json and helpovi_entry.py. Rename these server files.",
   invalidSource: "The app needs regular files inside the working folder.",
   unavailable: "The working folder is unavailable.",
 };
@@ -325,7 +325,7 @@ export async function executeAppSource(
 const pageRefusal = (name: string) =>
   name === "build" || name === "backend"
     ? `An app of one page has no ${name}. Give it a folder with ${APP_MANIFEST} instead.`
-    : `The page's novogent-app block: check ${name}.`;
+    : `The page's helpovi-app block: check ${name}.`;
 
 /** Recheck the whole reply before deriving stored files or installing a server part. */
 export function unpackSource(result: unknown) {

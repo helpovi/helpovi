@@ -7,7 +7,7 @@ export const localModels: Translated = {
   loadError:
     "Hermekseen ei saada yhteyttä juuri nyt. Tarkista, että se on käynnissä, ja yritä uudelleen.",
   unsupported: "Tämä Hermeksen versio ei voi käyttää malleja tällä tietokoneella.",
-  readOnly: "Vain Novogentin asentaja voi muuttaa näitä malleja.",
+  readOnly: "Vain Helpovin asentaja voi muuttaa näitä malleja.",
   empty: "Hermeksellä ei ole tarjota malleja tälle tietokoneelle.",
   machine: "Tämä tietokone",
   graphics: "Näytönohjain",

@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "Noklusējuma Bots",
   },
   loadError: "Pašlaik nevar ielādēt modeļus. Pārbaudiet, vai Hermes darbojas, un mēģiniet vēlreiz.",
-  readOnly: "Modeļus un pakalpojumus var mainīt tikai cilvēks, kurš instalēja Novogent.",
+  readOnly: "Modeļus un pakalpojumus var mainīt tikai cilvēks, kurš instalēja Helpovi.",
   defaultTitle: "Noklusējuma modelis",
   defaultNone: "Vēl nav",
   defaultFooter:
@@ -150,7 +150,7 @@ export const accounts: Translated = {
     credentialsTitle: "Atslēgas un konti",
     credentialsFooter:
       "Tos Hermes izmanto pakalpojumam {{name}}. Kad viens sasniedz limitu, Hermes pats pāriet pie nākamā.",
-    credentialsNone: "Iestatīts ārpus Novogent, tāpēc arī pārvaldāms tur.",
+    credentialsNone: "Iestatīts ārpus Helpovi, tāpēc arī pārvaldāms tur.",
     account: "Pierakstītais konts",
     credentialState: {
       ok: "Gatavs lietošanai",
@@ -212,7 +212,7 @@ export const accounts: Translated = {
   disconnectTitle: "Vai atvienot pakalpojumu {{name}}?",
   disconnectBody: "Šī datora Boti nevarēs izmantot tā modeļus, līdz to atkal savienosiet.",
   disconnectBodyCurrent:
-    "To pašlaik izmanto {{bot}}. Novogent šim Botam ieslēgs citu savienotu pakalpojumu.",
+    "To pašlaik izmanto {{bot}}. Helpovi šim Botam ieslēgs citu savienotu pakalpojumu.",
   disconnectFailed: "Neizdevās atvienot pakalpojumu {{name}}. Mēģiniet vēlreiz.",
   disconnected: "Atvienots: {{name}}",
   pictures: "Ļaut Botiem veidot attēlus",
@@ -282,7 +282,7 @@ export const accounts: Translated = {
     hide: "Paslēpt atslēgu",
     getAt: "Atslēgu var iegūt vietnē {{host}}",
     privacy:
-      "Atslēga nonāk Hermes, kas darbojas datorā, ko iestatāt. Novogent to vairs nekad nerādīs.",
+      "Atslēga nonāk Hermes, kas darbojas datorā, ko iestatāt. Helpovi to vairs nekad nerādīs.",
     connect: "Savienot",
     checking: "Pārbauda atslēgu…",
     rejected: "Atslēga nederēja. Pārbaudiet to un mēģiniet vēlreiz.",

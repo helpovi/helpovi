@@ -1,4 +1,4 @@
-import type { GroupItem } from "@novogent/api/schemas/groups";
+import type { GroupItem } from "@helpovi/api/schemas/groups";
 
 import type { TurnGroup } from "../chat/timeline.ts";
 import { mentionRanges, type Mentionable } from "./mentions.ts";

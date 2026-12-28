@@ -1,7 +1,7 @@
-import type { Repeat } from "@novogent/api/schemas/actions";
-import { useRepeat } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
+import type { Repeat } from "@helpovi/api/schemas/actions";
+import { useRepeat } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { Repeat as RepeatIcon } from "lucide-react";
 

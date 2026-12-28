@@ -1,7 +1,7 @@
-import type { SetupState } from "@novogent/api/schemas/setup";
-import { useTranslation } from "@novogent/i18n";
-import { DEFAULT_BOT_HUE } from "@novogent/tokens";
-import { Button } from "@novogent/ui/components/button";
+import type { SetupState } from "@helpovi/api/schemas/setup";
+import { useTranslation } from "@helpovi/i18n";
+import { DEFAULT_BOT_HUE } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui/components/button";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 
@@ -13,7 +13,7 @@ import { useWelcomeGo } from "./setup";
 const SLOW_MS = 20_000;
 
 /**
- * While Novogent's server asks the company Hermes what is still missing: a working face that turns
+ * While Helpovi's server asks the company Hermes what is still missing: a working face that turns
  * to an error with what happened and what to do when Hermes does not answer. No timer poses as
  * progress; the screen moves on when the answer arrives.
  */

@@ -4,10 +4,10 @@ import {
   MOMENT_EXPRESSIONS,
   type AvatarExpression,
   type ExpressionGroup,
-} from "@novogent/avatar";
-import { useTranslation } from "@novogent/i18n";
-import { BOT_STATES, type BotFaceState } from "@novogent/tokens";
-import { Select } from "@novogent/ui/components/select";
+} from "@helpovi/avatar";
+import { useTranslation } from "@helpovi/i18n";
+import { BOT_STATES, type BotFaceState } from "@helpovi/tokens";
+import { Select } from "@helpovi/ui/components/select";
 import { useId, useMemo } from "react";
 
 import { Card, ResetLink, type LookProps } from "./parts";

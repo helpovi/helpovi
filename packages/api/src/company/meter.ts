@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { budgetReading, budgetRule, COMPANY_BUDGET } from "@novogent/db/schema/budget";
-import { appAskUsage } from "@novogent/db/schema/apps";
-import { memoryUsage } from "@novogent/db/schema/memory";
+import type { Database } from "@helpovi/db";
+import { budgetReading, budgetRule, COMPANY_BUDGET } from "@helpovi/db/schema/budget";
+import { appAskUsage } from "@helpovi/db/schema/apps";
+import { memoryUsage } from "@helpovi/db/schema/memory";
 import { eq, gte } from "drizzle-orm";
 
 import { latestPause } from "./pause";

@@ -1,5 +1,5 @@
-import type { ListedRun, Routine } from "@novogent/api/schemas/routines";
-import { readableLine, routineKey, waitNeedsPerson } from "@novogent/core";
+import type { ListedRun, Routine } from "@helpovi/api/schemas/routines";
+import { readableLine, routineKey, waitNeedsPerson } from "@helpovi/core";
 import {
   runAt,
   useBotRoutines,
@@ -8,12 +8,12 @@ import {
   useRoutineWords,
   useRunWords,
   waitingOn,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { AlarmClock, Plus, TriangleAlert } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 

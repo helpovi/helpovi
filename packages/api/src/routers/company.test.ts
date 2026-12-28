@@ -16,12 +16,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, afterEach, beforeEach, test } from "node:test";
 
-import { createAuth, type Session } from "@novogent/auth";
-import { createInvitation } from "@novogent/auth/invitations";
-import { auditEntry, decision } from "@novogent/db/schema/company";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { BOT_HUES } from "@novogent/tokens";
-import { HermesHub } from "@novogent/hermes";
+import { createAuth, type Session } from "@helpovi/auth";
+import { createInvitation } from "@helpovi/auth/invitations";
+import { auditEntry, decision } from "@helpovi/db/schema/company";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { BOT_HUES } from "@helpovi/tokens";
+import { HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
@@ -69,7 +69,7 @@ const loggedSchema = z.object({
   body: z.unknown().optional(),
 });
 
-const dir = mkdtempSync(join(tmpdir(), "novogent-company-"));
+const dir = mkdtempSync(join(tmpdir(), "helpovi-company-"));
 const bin = join(dir, "hermes.mjs");
 writeFileSync(bin, FAKE_HERMES);
 chmodSync(bin, 0o755);
@@ -350,12 +350,12 @@ test("a member's change is refused; the superadmin's is recorded with its actor 
   assert.equal(result.view.updatedBy, "Owner");
   assert.deepEqual(result.applied, { written: true, everyBot: true, failed: [] });
 
-  const file = readFileSync(join(home, "novogent", "operating-policy.md"), "utf8");
+  const file = readFileSync(join(home, "helpovi", "operating-policy.md"), "utf8");
   assert.match(file, /\$120\.00/);
   assert.match(file, /Anything said to the press\./);
   assert.doesNotMatch(file, /Legal and identity/);
   assert.match(file, /waits as a draft/);
-  const held = readFileSync(join(home, "novogent", "held-sends.json"), "utf8");
+  const held = readFileSync(join(home, "helpovi", "held-sends.json"), "utf8");
   assert.deepEqual(JSON.parse(held), { hold: true });
 
   const calls = requests();
@@ -734,7 +734,7 @@ function toolCall(
 test("the channel file is the server's alone, and only a call from this machine with its token reaches a tool", async () => {
   const { hub, home } = await fakeHermes();
   const channel = await openToolChannel(hub, { port: 5731 });
-  const file = join(home, "novogent", "server.json");
+  const file = join(home, "helpovi", "server.json");
   assert.equal(statSync(file).mode & 0o777, 0o600);
   assert.deepEqual(JSON.parse(readFileSync(file, "utf8")), {
     url: "http://127.0.0.1:5731",
@@ -812,7 +812,7 @@ test("the channel file is the server's alone, and only a call from this machine 
 
 test("one running server holds the channel file: a later one waits, a test stack takes it, and a gone holder is replaced", async () => {
   const { hub, home } = await fakeHermes();
-  const file = join(home, "novogent", "server.json");
+  const file = join(home, "helpovi", "server.json");
   const quiet = { checkMs: 60_000 };
   const first = await openToolChannel(hub, { port: 5740, ...quiet });
   assert.equal(first.holding(), true);
@@ -852,7 +852,7 @@ test("one running server holds the channel file: a later one waits, a test stack
   assert.notEqual(waiting.token, previous);
   const old = await toolCall(
     waiting,
-    "find_novogent_action",
+    "find_helpovi_action",
     { profile: "ada", args: {} },
     { token: previous },
   );
@@ -1003,7 +1003,7 @@ test("hold_send answers through the channel with the draft's words and mark, and
   const first = await toolCall(channel, "hold_send", { profile: "ada", args: send });
   assert.equal(first.status, 200);
   const held = heldAnswer.parse(await first.json()).result;
-  assert.ok(held.message.includes(`[Novogent draft ${held.id}]`), held.message);
+  assert.ok(held.message.includes(`[Helpovi draft ${held.id}]`), held.message);
   const again = await toolCall(channel, "hold_send", { profile: "ada", args: send });
   assert.equal(
     heldAnswer.parse(await again.json()).result.id,
@@ -1070,7 +1070,7 @@ test("publish_report answers through the channel and the report is listed; a rep
 
 test("a slow prompt refresh keeps the Bot channel live and answering while another server waits", async () => {
   const { hub, home } = await fakeHermes();
-  const file = join(home, "novogent", "server.json");
+  const file = join(home, "helpovi", "server.json");
   const waiting = await openToolChannel(hub, { port: 5755, checkMs: 60_000 });
   const publishing = Promise.withResolvers<void>();
   const finish = Promise.withResolvers<void>();
@@ -1108,7 +1108,7 @@ test("only the server holding the channel writes the prompt files, and one takin
   const stackHub = new HermesHub({ install: { bin, agentDir: dir, home } });
   await bindTestProfiles(store.db, stackHub, ["default", "ada", "bora"]);
   hubs.push(stackHub);
-  const file = join(home, "novogent", "operating-policy.md");
+  const file = join(home, "helpovi", "operating-policy.md");
   const quiet = { checkMs: 60_000 };
   let devPolicy = "# Development server's policy";
   const dev = await openToolChannel(devHub, {
@@ -1151,8 +1151,8 @@ test("the advice setting changes what Bots volunteer without changing how they c
   for (const advice of ["asked", "always", "matters"] as const) {
     const next = withPolicy({ advice });
     await call(companyRouter.setPolicy, await revisionFor(next), { context: context(owner, hub) });
-    const conduct = readFileSync(join(home, "novogent", "conduct.md"), "utf8");
-    const policy = readFileSync(join(home, "novogent", "operating-policy.md"), "utf8");
+    const conduct = readFileSync(join(home, "helpovi", "conduct.md"), "utf8");
+    const policy = readFileSync(join(home, "helpovi", "operating-policy.md"), "utf8");
     assert.ok(conduct.length <= CONDUCT_MAX_CHARS);
     assert.match(conduct, /Always name errors. Confirm sound work when asked/);
     assert.match(conduct, /check that what it relies on is there/);

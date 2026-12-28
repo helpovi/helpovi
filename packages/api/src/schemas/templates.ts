@@ -6,7 +6,7 @@ import { startersSchema } from "./starters.ts";
 import { templateLanguageSchema } from "./template-format.ts";
 
 // Bot templates shared by link: a Bot's instructions, skills and routines as a Hermes profile
-// distribution, never its files, memory, chats or keys. A link is another Novogent's
+// distribution, never its files, memory, chats or keys. A link is another Helpovi's
 // `/api/templates/<token>` or the https address of a Hermes distribution's git repository.
 
 export const TEMPLATE_LINK_MAX = 2000;
@@ -137,8 +137,8 @@ const templateDigestSchema = z.string().regex(/^[0-9a-f]{64}$/);
 
 /** A template read from its link, every part shown whole for the person to review. */
 export const templatePreviewSchema = z.object({
-  /** `novogent` for another Novogent's link, `hermes` for a distribution's git repository. */
-  source: z.enum(["novogent", "hermes"]),
+  /** `helpovi` for another Helpovi's link, `hermes` for a distribution's git repository. */
+  source: z.enum(["helpovi", "hermes"]),
   name: z.string(),
   description: z.string(),
   instructions: z.string().nullable(),
@@ -191,9 +191,9 @@ export const installTemplateInputSchema = templateChoiceSchema.extend({
   role: botDraftSchema.shape.role,
 });
 
-/** The JSON a Novogent template link answers with. */
+/** The JSON a Helpovi template link answers with. */
 export const templateLinkPayloadSchema = z.object({
-  kind: z.literal("novogent-template"),
+  kind: z.literal("helpovi-template"),
   version: z.literal(1),
   files: z.array(z.strictObject({ path: z.string().max(512), content: z.string() })).max(400),
   replaced: z.array(privateCountSchema).max(PRIVATE_KINDS.length).default([]),

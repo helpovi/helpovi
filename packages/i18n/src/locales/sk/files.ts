@@ -321,7 +321,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF a prezentácie",
     intro:
-      "Novogent potom zobrazí snímky v aplikácii a uloží reporty ako súbory Word a PDF a Boty si dokumenty prezrú skôr, ako ich odovzdajú.",
+      "Helpovi potom zobrazí snímky v aplikácii a uloží reporty ako súbory Word a PDF a Boty si dokumenty prezrú skôr, ako ich odovzdajú.",
     open: "Nastaviť",
     size: "Na server sa stiahne približne {{size}} a treba na ňom 3 GB voľného miesta. Nič to nestojí.",
     small: "Na server sa stiahne niekoľko malých programov. Nič to nestojí.",
@@ -345,10 +345,10 @@ export const files: Translated = {
       try: "Je to tam, ale skúšobný pokus nevytvoril dokument.",
     },
     byBot:
-      "Snímky a súbory PDF potrebujú LibreOffice, bezplatný program, ktorý Novogent nevie na tento server dostať sám. {{main}} sa na to môže pozrieť.",
+      "Snímky a súbory PDF potrebujú LibreOffice, bezplatný program, ktorý Helpovi nevie na tento server dostať sám. {{main}} sa na to môže pozrieť.",
     ask: "Opýtať sa: {{main}}",
     draft:
-      "Nainštaluj na tento server LibreOffice, aby Novogent vedel zobrazovať snímky a ukladať súbory PDF. Jeho program sa volá soffice.",
+      "Nainštaluj na tento server LibreOffice, aby Helpovi vedel zobrazovať snímky a ukladať súbory PDF. Jeho program sa volá soffice.",
   },
   archive: {
     counting: "Počítajú sa súbory…",
@@ -377,7 +377,7 @@ export const files: Translated = {
       outside: "{{name}} sa pokúša zapisovať mimo vlastného priečinka, preto sa nerozbalil.",
       locked: "{{name}} je zamknutý heslom. Rozbaľte ho vo svojom počítači a súbory nahrajte.",
       broken:
-        "{{name}} je poškodený alebo to nie je zip, ktorý Novogent vie čítať. Nič sa neuchovalo.",
+        "{{name}} je poškodený alebo to nie je zip, ktorý Helpovi vie čítať. Nič sa neuchovalo.",
       failed: "{{name}} sa nepodarilo rozbaliť. Nič sa neuchovalo.",
     },
   },
@@ -511,9 +511,8 @@ export const files: Translated = {
     back: "{{name}}: návrat k verzii z času: {{when}}",
     backUnnamed: "Návrat k verzii z času: {{when}}",
     tooLarge: "príliš veľký na uchovanie, preto je len v zozname",
-    onlyListed:
-      "Tento súbor má {{size}}, preto je pre Novogent príliš veľký, aby si uchoval kópiu.",
-    note: "Novogent uchováva posledných {{max}} verzií počas {{days}} dní, aj po odstránení samotného súboru, a sú súčasťou záloh. Otvoriť ich môžu len ľudia z tohto četu.",
+    onlyListed: "Tento súbor má {{size}}, preto je pre Helpovi príliš veľký, aby si uchoval kópiu.",
+    note: "Helpovi uchováva posledných {{max}} verzií počas {{days}} dní, aj po odstránení samotného súboru, a sú súčasťou záloh. Otvoriť ich môžu len ľudia z tohto četu.",
     others: "Tiež odovzdané",
     othersNote: "Súbory s takmer rovnakým názvom, ktoré Bot uložil inde.",
     use: "Použiť túto verziu",
@@ -523,11 +522,11 @@ export const files: Translated = {
     forget: "Odstrániť verzie",
     forgotten: "Verzie sú odstránené.",
     forgetFailed: "Verzie sa nepodarilo odstrániť.",
-    missing: "Novogent už neuchováva žiadne verzie tohto súboru, alebo nemôžete otvoriť jeho čet.",
+    missing: "Helpovi už neuchováva žiadne verzie tohto súboru, alebo nemôžete otvoriť jeho čet.",
     loadError: "Verzie tohto súboru sa nepodarilo prečítať.",
     confirm: {
       title: "Odstrániť verzie súboru {{name}}?",
-      text: "Každá verzia, ktorú Novogent uchoval, sa natrvalo odstráni. Samotný súbor zostáva tam, kde ho Bot uložil. V skôr urobených zálohách verzie zostávajú.",
+      text: "Každá verzia, ktorú Helpovi uchoval, sa natrvalo odstráni. Samotný súbor zostáva tam, kde ho Bot uložil. V skôr urobených zálohách verzie zostávajú.",
       cancel: "Ponechať",
       confirm: "Odstrániť verzie",
     },
@@ -541,7 +540,7 @@ export const files: Translated = {
     },
     space: {
       title: "Miesto na verzie súborov",
-      note: "Novogent uchováva verzie súborov, ktoré Boty odovzdajú. Teraz sa využíva: {{used}}. Keď je plné, najprv odchádzajú najstaršie.",
+      note: "Helpovi uchováva verzie súborov, ktoré Boty odovzdajú. Teraz sa využíva: {{used}}. Keď je plné, najprv odchádzajú najstaršie.",
       nothing: "nič",
       failed: "Miesto sa nepodarilo zmeniť.",
     },

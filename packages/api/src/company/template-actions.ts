@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import { templates, type HermesHub } from "@novogent/hermes";
+import { templates, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { profileNameSchema } from "../schemas/bots";

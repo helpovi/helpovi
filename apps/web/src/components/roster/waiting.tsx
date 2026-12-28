@@ -1,13 +1,13 @@
-import type { WaitingCard } from "@novogent/core";
+import type { WaitingCard } from "@helpovi/core";
 import {
   useRespond,
   useWaitingEntries,
   type OnAskAnswered,
   type WaitingEntry,
-} from "@novogent/core/queries";
-import { hueForBot } from "@novogent/tokens";
+} from "@helpovi/core/queries";
+import { hueForBot } from "@helpovi/tokens";
 import { Link } from "@tanstack/react-router";
-import { useTranslation } from "@novogent/i18n";
+import { useTranslation } from "@helpovi/i18n";
 import { ArrowRight, ChevronRight } from "lucide-react";
 
 import { BotFace } from "@/components/bot-face";

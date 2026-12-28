@@ -4,7 +4,7 @@ A view is a page the company registers once and every Bot draws a reply's data w
 
 ## Draw one
 
-Check `views.list` (run_novogent_action) for a view whose use fits, write a sentence that says what it shows, then a fence of its own:
+Check `views.list` (run_helpovi_action) for a view whose use fits, write a sentence that says what it shows, then a fence of its own:
 
 ````
 ```view ad-results
@@ -16,7 +16,7 @@ The body is one JSON value, at most 64 KB, that meets the view's schema from `vi
 
 ## Add a ready-made one
 
-Novogent has views ready for common results, such as ad results, a sales funnel, stock or cash flow. When no view of the company fits, read `templates.views` and add one whose use fits with `templates.addView`, in the people's language. Then draw it like any other.
+Helpovi has views ready for common results, such as ad results, a sales funnel, stock or cash flow. When no view of the company fits, read `templates.views` and add one whose use fits with `templates.addView`, in the people's language. Then draw it like any other.
 
 ## Register one
 
@@ -24,7 +24,7 @@ An owner registers or removes a view, and so do you in an owner's turn, routine 
 
 - `name`: lowercase words joined by hyphens, such as `ad-results`; saving an existing name changes that view for new replies.
 - `title` (up to 60 characters) and `use` (up to 200): what the view shows and when to use it, read by every Bot that looks for a view.
-- `template`: one HTML page, at most 256 KB, designed as `references/live-pages.md` says under "Designing a page". Its data is `window.novogent.data`, already parsed, as in every widget there.
+- `template`: one HTML page, at most 256 KB, designed as `references/live-pages.md` says under "Designing a page". Its data is `window.helpovi.data`, already parsed, as in every widget there.
 - `schema`: the JSON Schema the data meets (at most 16 KB). Name every field the page reads, and mark the ones it needs as required. It takes no `pattern`, no `patternProperties` and no definition that refers to itself, keeps its definitions in `$defs` alone and names each type once.
 - `sample`: data that meets the schema, which the Views page shows; the save is refused when it does not.
 

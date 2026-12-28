@@ -1,5 +1,5 @@
 import { MaintenanceWarning } from "./hermes-offline";
-import type { HermesUpdateInfo } from "@novogent/api/schemas/settings";
+import type { HermesUpdateInfo } from "@helpovi/api/schemas/settings";
 import {
   type HermesEnding,
   type HermesProgress,
@@ -8,10 +8,10 @@ import {
   useHermesEndingWords,
   useHermesProgressWords,
   useHermesUpdatePanel,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { RefreshCw } from "lucide-react";
 
 import { RepairProgress, useRepair } from "@/components/settings/hermes-offline";
@@ -105,7 +105,7 @@ function UpdateEnding({ ending }: { ending: HermesEnding }) {
   );
 }
 
-/** An installed Hermes newer than this Novogent was tested with, and the parts it affects. */
+/** An installed Hermes newer than this Helpovi was tested with, and the parts it affects. */
 function AheadOfTested({
   version,
   found,
@@ -143,8 +143,8 @@ function CheckAfterUpdate() {
 
 /**
  * Settings, Server: whether a newer Hermes exists and, for the company's owner, its update from
- * here, which waits for the Bots' work or stops it on request, then restarts Novogent on it. A
- * version this Novogent was not tested with says so and is no ordinary update.
+ * here, which waits for the Bots' work or stops it on request, then restarts Helpovi on it. A
+ * version this Helpovi was not tested with says so and is no ordinary update.
  */
 export function HermesUpdatePanel() {
   const { t } = useTranslation();

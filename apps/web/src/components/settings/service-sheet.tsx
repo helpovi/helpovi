@@ -6,8 +6,8 @@ import type {
   Service,
   SignInOption,
   TerminalSignIn,
-} from "@novogent/api/schemas/accounts";
-import { prettyModel, signInEndsSoon } from "@novogent/core";
+} from "@helpovi/api/schemas/accounts";
+import { prettyModel, signInEndsSoon } from "@helpovi/core";
 import {
   useBackAt,
   useCredentials,
@@ -16,10 +16,10 @@ import {
   usePlanOverage,
   useServiceDetail,
   useServiceUsage,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { KeyRound, Plus, UserRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -36,7 +36,7 @@ import { SignInPanel, TerminalSignIns } from "./sign-in-panel";
 
 /**
  * One service up close: what is left of its plan, what it cost lately, its keys and accounts and
- * how they take turns. Everyone reads it; the person who set up Novogent also changes it.
+ * how they take turns. Everyone reads it; the person who set up Helpovi also changes it.
  */
 export function ServiceSheet({
   service,

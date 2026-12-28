@@ -6,7 +6,7 @@ export const actions: Translated = {
   openNote_other: "Az elmúlt {{count}} nap",
   title: "Amit {{name}} csinált",
   intro:
-    "Melyik eszközt mikor használta {{name}}, a legújabbal kezdve. A Novogent csak rövid összefoglalót őriz meg, {{count}} napig.",
+    "Melyik eszközt mikor használta {{name}}, a legújabbal kezdve. A Helpovi csak rövid összefoglalót őriz meg, {{count}} napig.",
   empty_one: "{{name}} az elmúlt napban nem használt eszközt.",
   empty_other: "{{name}} az elmúlt {{count}} napban nem használt eszközt.",
   loadFailed: "{{name}} tevékenysége most nem tölthető be.",

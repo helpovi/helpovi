@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Dondosha hapa",
   cardMenu: "Machaguo ya {{title}}",
   loadError: "Imeshindwa kupakia ubao.",
-  unreachable: "Ubao haupatikani kwa sasa. Novogent inaendelea kujaribu.",
+  unreachable: "Ubao haupatikani kwa sasa. Helpovi inaendelea kujaribu.",
   offline: "Baadhi ya mbao hazipatikani. Huenda orodha ya kazi haijakamilika.",
   tasksUnavailable: "Kazi hazipatikani",
   unknownBot: "Bot asiyejulikana",
@@ -308,7 +308,7 @@ export const board: Translated = {
       "Imerudishwa. “Tendua” hurudisha kazi mahali zilipokuwa, lakini haiendelezi kazi iliyosimamishwa.",
     undone: "Kazi zimerudi mahali zilipokuwa",
     undoUnread:
-      "Kazi hii imekamilika tena. Novogent imeshindwa kuona ni kazi zipi zinazofuata zilizoanza upya, kwa hiyo angalia ubao.",
+      "Kazi hii imekamilika tena. Helpovi imeshindwa kuona ni kazi zipi zinazofuata zilizoanza upya, kwa hiyo angalia ubao.",
     undoPart_one: "Imeshindwa kurudisha kazi moja. Iangalie kwenye ubao.",
     undoPart_other: "Imeshindwa kurudisha kazi {{count}}. Ziangalie kwenye ubao.",
   },

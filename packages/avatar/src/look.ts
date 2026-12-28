@@ -1,4 +1,4 @@
-import { fnv1a, hexOklch, hueHex, oklchHex, type BotFaceState } from "@novogent/tokens";
+import { fnv1a, hexOklch, hueHex, oklchHex, type BotFaceState } from "@helpovi/tokens";
 
 import type { AvatarExpression, AvatarVoiceLook } from "./expressions.ts";
 
@@ -86,7 +86,7 @@ export const plainLook = (shape: AvatarShape = "original"): AvatarLook => ({
 });
 
 /**
- * The look of a Bot nobody chose one for: a shape its id picks, in its hue. Novogent saves it when
+ * The look of a Bot nobody chose one for: a shape its id picks, in its hue. Helpovi saves it when
  * it makes a Bot, so a longer shape list later does not change it.
  */
 export const defaultAvatar = (botId: string): AvatarLook =>

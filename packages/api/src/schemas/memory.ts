@@ -146,7 +146,7 @@ export const memoryModelSchema = z.object({
 });
 export type MemoryModel = z.infer<typeof memoryModelSchema>;
 
-/** What keeps Novogent from running memory's Honcho on its own machine. */
+/** What keeps Helpovi from running memory's Honcho on its own machine. */
 export const memoryHostBlockedSchema = z.enum([
   "notInstalled",
   "unsupported",
@@ -180,10 +180,10 @@ export const memoryHostSetupSchema = z.discriminatedUnion("state", [
 ]);
 export type MemoryHostSetup = z.infer<typeof memoryHostSetupSchema>;
 
-/** Whether Novogent runs memory's Honcho on its own machine, and the setup that runs or failed. */
+/** Whether Helpovi runs memory's Honcho on its own machine, and the setup that runs or failed. */
 export const memoryHostSchema = z.object({
   blocked: memoryHostBlockedSchema.nullable(),
-  /** Novogent set a Honcho up on this machine before. */
+  /** Helpovi set a Honcho up on this machine before. */
   installed: z.boolean(),
   setup: memoryHostSetupSchema,
 });
@@ -213,7 +213,7 @@ export const embeddingModelSchema = z.object({
 export type EmbeddingModel = z.infer<typeof embeddingModelSchema>;
 
 /**
- * Whether a service makes embeddings at all, its embedding models, the one Novogent suggests, and
+ * Whether a service makes embeddings at all, its embedding models, the one Helpovi suggests, and
  * the vector size memory needs.
  */
 export const embeddingModelsSchema = z.object({

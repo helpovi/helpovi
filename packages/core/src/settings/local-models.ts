@@ -1,4 +1,4 @@
-import type { LocalJob, LocalModel, LocalModelsOverview } from "@novogent/api/schemas/local-models";
+import type { LocalJob, LocalModel, LocalModelsOverview } from "@helpovi/api/schemas/local-models";
 
 // Models on the computer the company's Hermes runs on: what fits, what each catalog row offers
 // the person now, and how far a download has come. Every client shows the same states.

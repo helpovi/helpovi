@@ -1,4 +1,4 @@
-import type { ListedRun } from "@novogent/api/schemas/routines";
+import type { ListedRun } from "@helpovi/api/schemas/routines";
 import { createContext, useContext } from "react";
 
 import type { AppPage, ChatFileDoor, TimelineEntry } from "../index.ts";

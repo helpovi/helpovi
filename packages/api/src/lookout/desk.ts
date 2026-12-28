@@ -1,11 +1,11 @@
 import type { CompanySource } from "../company/installations";
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { userAppearance } from "@novogent/db/schema/appearance";
-import { openAccount } from "@novogent/auth/people";
-import { user } from "@novogent/db/schema/auth";
-import { LOOKOUT_STATES, lookoutNote } from "@novogent/db/schema/lookout";
+import type { Database } from "@helpovi/db";
+import { userAppearance } from "@helpovi/db/schema/appearance";
+import { openAccount } from "@helpovi/auth/people";
+import { user } from "@helpovi/db/schema/auth";
+import { LOOKOUT_STATES, lookoutNote } from "@helpovi/db/schema/lookout";
 
 import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 

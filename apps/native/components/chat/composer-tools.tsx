@@ -1,9 +1,9 @@
-import type { AskFirstState } from "@novogent/api/schemas/chat";
-import { useConnectionsSummary } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Row } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+import type { AskFirstState } from "@helpovi/api/schemas/chat";
+import { useConnectionsSummary } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Row } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { useBotRights } from "@/components/bot-page/rights";

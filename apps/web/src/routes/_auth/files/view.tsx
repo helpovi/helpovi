@@ -1,4 +1,4 @@
-import { folderSearch } from "@novogent/core";
+import { folderSearch } from "@helpovi/core";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { FileView } from "@/components/files/file-view";

@@ -11,7 +11,7 @@ import { company, HermesHub, type DeviceConnection, type DeviceRequest } from ".
 import type { BotEvent } from "../src/index";
 
 /** The home the made-up computers answer; nothing on this machine is there. */
-const HOME = "/home/novogent-contract";
+const HOME = "/home/helpovi-contract";
 const TURN_MS = 90_000;
 
 class Failed extends Error {}
@@ -63,8 +63,8 @@ const inHome = (command: string) =>
 export async function computerProblems(profile: string): Promise<string[]> {
   const lines: string[] = [];
   const hub = await HermesHub.fromEnv(process.env, {
-    client: { name: "novogent", version: "0.0.1" },
-    cwd: process.env.NOVOGENT_WORKSPACE,
+    client: { name: "helpovi", version: "0.0.1" },
+    cwd: process.env.HELPOVI_WORKSPACE,
     log: (line) => lines.push(line),
   });
   const bot = hub.bot(profile);
@@ -202,7 +202,7 @@ export async function computerProblems(profile: string): Promise<string[]> {
     await calls(first, "terminal", { command: "echo again" });
     check(one.commands.join().includes("echo again"), "the computer opened again got no command");
 
-    // Under the rule Novogent's plugin refuses before Hermes chooses a computer.
+    // Under the rule Helpovi's plugin refuses before Hermes chooses a computer.
     for (const value of ["one", "workspace"]) {
       await setRule(value);
       quiet = one.asked.length;

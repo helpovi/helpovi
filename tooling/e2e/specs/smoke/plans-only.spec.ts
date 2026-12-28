@@ -15,7 +15,7 @@ import { expect, test } from "../../src/test.ts";
 
 test.describe.configure({ mode: "serial", timeout: 240_000 });
 
-const PLANS_FILE = join(devHermesHome, "novogent", "plans-only.json");
+const PLANS_FILE = join(devHermesHome, "helpovi", "plans-only.json");
 const PLAN = "openai-codex";
 
 const plansSwitch = (page: Page) => page.locator('#plans-only [role="switch"]');
@@ -54,7 +54,7 @@ test("an owner keeps Bots to the services a plan covers", async ({
   await expect(page.locator('[data-policy-status="saved"]')).toBeVisible({ timeout: 60_000 });
   const { cookies } = await owner.session();
   expect((await policyNow(stack, cookies)).policy.plansOnly).toBe(true);
-  // The file Novogent's plugin checks every request against names the company's own server.
+  // The file Helpovi's plugin checks every request against names the company's own server.
   await expect
     .poll(() => JSON.stringify(JSON.parse(readFileSync(PLANS_FILE, "utf8"))), { timeout: 60_000 })
     .toContain("127.0.0.1");

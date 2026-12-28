@@ -5,7 +5,7 @@ import {
   personWords,
   QUOTED,
   type Nameable,
-} from "@novogent/api/schemas/named-people";
+} from "@helpovi/api/schemas/named-people";
 
 import {
   foldName,

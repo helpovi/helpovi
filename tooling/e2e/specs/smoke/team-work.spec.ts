@@ -15,7 +15,7 @@ test.describe.configure({ mode: "serial", timeout: 300_000 });
 
 const tag = randomBytes(3).toString("hex");
 const bots = { lead: "", report: "", outside: "" };
-const SECOND = "novogent-fake-2";
+const SECOND = "helpovi-fake-2";
 
 const sheet = (page: Page) => page.locator("dialog[open]");
 
@@ -81,7 +81,7 @@ test("a team's model reaches its Bots without a choice of their own, and the Bot
     "true",
     { timeout: 60_000 },
   );
-  await picker.getByRole("radio", { name: "Novogent Fake 2" }).click();
+  await picker.getByRole("radio", { name: "Helpovi Fake 2" }).click();
   await expect.poll(() => modelOf(stack, cookies, bots.report)).toBe(SECOND);
   expect(await modelOf(stack, cookies, bots.lead)).toBe(SECOND);
   expect(await modelOf(stack, cookies, bots.outside)).not.toBe(SECOND);

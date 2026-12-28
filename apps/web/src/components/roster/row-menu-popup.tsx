@@ -1,5 +1,5 @@
-import type { RosterRow } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import type { RosterRow } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import { useNavigate } from "@tanstack/react-router";
 import {
   Check,

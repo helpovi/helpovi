@@ -1,8 +1,8 @@
-import type { DocumentsState } from "@novogent/api/schemas/documents";
-import { fileSize } from "@novogent/core";
-import { useDocuments, useReadiness, useSetUpDocuments } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
+import type { DocumentsState } from "@helpovi/api/schemas/documents";
+import { fileSize } from "@helpovi/core";
+import { useDocuments, useReadiness, useSetUpDocuments } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { CircleCheck, TriangleAlert } from "lucide-react";
 
@@ -38,7 +38,7 @@ function SetupProgress({ setup }: { setup: Running }) {
   );
 }
 
-/** The way to the main Bot where Novogent has no program to bring to this server. */
+/** The way to the main Bot where Helpovi has no program to bring to this server. */
 function AskMainBot() {
   const { t } = useTranslation();
   const { main, mainName } = useReadiness();

@@ -21,7 +21,7 @@ const exists = (candidate) => ["src/foo.ts", ".", "packages"].includes(candidate
 const TRACKED = new Set([
   "README.md",
   "packages/api/src/routers/connections.ts",
-  ".agents/skills/novogent/references/hermes/gateway-methods.md",
+  ".agents/skills/helpovi/references/hermes/gateway-methods.md",
 ]);
 const tracked = (paths) => paths.filter((path) => TRACKED.has(path));
 
@@ -181,7 +181,7 @@ describe("classifyCommand pushes only a green commit", () => {
   });
 
   it("reads the green marker ci.mjs writes, in a real repository", () => {
-    const directory = mkdtempSync(join(tmpdir(), "novogent-push-"));
+    const directory = mkdtempSync(join(tmpdir(), "helpovi-push-"));
     scratch.push(directory);
     const git = (...args) => spawnSync("git", args, { cwd: directory, encoding: "utf8" });
     git("init", "-q", "-b", "main");
@@ -233,11 +233,11 @@ describe("classifyCommand blocks root-wide checks, not scoped ones or the gate",
   for (const command of [
     "pnpm run ci",
     "pnpm run ci --from turbo",
-    "pnpm --filter @novogent/scripts test",
-    "pnpm --filter=@novogent/db check-types",
+    "pnpm --filter @helpovi/scripts test",
+    "pnpm --filter=@helpovi/db check-types",
     "pnpm -F web build",
     "turbo run build --filter=web",
-    "turbo run test -F @novogent/core",
+    "turbo run test -F @helpovi/core",
     "turbo run dev",
     "pnpm test:projects",
     "pnpm exec oxfmt --check x.ts",
@@ -252,7 +252,7 @@ describe("classifyCommand blocks test and typecheck runs that skip the heavy-che
   for (const command of [
     "vitest run",
     "cd tooling/context && pnpm exec vitest run tests/query.test.ts",
-    "pnpm --filter @novogent/db exec tsc --noEmit",
+    "pnpm --filter @helpovi/db exec tsc --noEmit",
     "npx tsc -p tsconfig.json",
     "pnpm vitest",
     "CI=1 vitest run",
@@ -264,8 +264,8 @@ describe("classifyCommand blocks test and typecheck runs that skip the heavy-che
       match(result.reason, /heavy-check lock/);
     });
   for (const command of [
-    "pnpm --filter @novogent/context test tests/query.test.ts",
-    "pnpm --filter @novogent/db check-types",
+    "pnpm --filter @helpovi/context test tests/query.test.ts",
+    "pnpm --filter @helpovi/db check-types",
     "pnpm exec tsc --version",
     "heavy-lock vitest run",
     "rg vitest packages",
@@ -298,7 +298,7 @@ EOF
 grep -n CatalogConnection packages/api/src/routers/connections.ts`;
   const inlinePathlib = `cd ${root} && python3 - <<'EOF'
 import re,pathlib
-p=pathlib.Path('.agents/skills/novogent/references/hermes/gateway-methods.md')
+p=pathlib.Path('.agents/skills/helpovi/references/hermes/gateway-methods.md')
 s=p.read_text()
 assert s.count("a")==1
 p.write_text(s.replace("a","b"))
@@ -379,9 +379,9 @@ describe("classifyCommand refuses a generate that would take another session's s
     "pnpm db:generate",
     "pnpm run db:generate",
     "cd packages/db && pnpm db:generate",
-    "pnpm --filter @novogent/db db:generate",
-    "turbo run db:generate -F @novogent/db",
-    "pnpm --filter @novogent/db exec drizzle-kit generate --name goals",
+    "pnpm --filter @helpovi/db db:generate",
+    "turbo run db:generate -F @helpovi/db",
+    "pnpm --filter @helpovi/db exec drizzle-kit generate --name goals",
     "cd packages/db && drizzle-kit generate",
   ])
     it(`blocks: ${command}`, () => {
@@ -490,7 +490,7 @@ describe("git-guard CLI", () => {
   });
 
   it("records the better-auth schema in the session ledger when it lets auth:generate run", () => {
-    const directory = mkdtempSync(join(tmpdir(), "novogent-ledger-"));
+    const directory = mkdtempSync(join(tmpdir(), "helpovi-ledger-"));
     scratch.push(directory);
     writeMarker(directory, "s1");
     const result = run(

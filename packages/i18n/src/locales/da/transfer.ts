@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Flyt arbejdsområdet",
-  intro: "Tag indstillingerne og Botterne med til en anden Novogent, eller hent dem ind fra en.",
+  intro: "Tag indstillingerne og Botterne med til en anden Helpovi, eller hent dem ind fra en.",
   settings: {
     title: "Arbejdsområdets indstillinger",
     explain:
-      "Retningslinjer, mål og projekter, budgetter og hver Bots plads i teamoversigten og det, den står for, i én fil. I en anden Novogent bliver det til ejerens egne ændringer, og hver af dem står i ændringsloggen og kan fortrydes. Personer, stillinger og historik bliver her.",
+      "Retningslinjer, mål og projekter, budgetter og hver Bots plads i teamoversigten og det, den står for, i én fil. I en anden Helpovi bliver det til ejerens egne ændringer, og hver af dem står i ændringsloggen og kan fortrydes. Personer, stillinger og historik bliver her.",
     export: "Eksporter indstillinger",
     exporting: "Eksporterer…",
     exportFailed: "Indstillingerne kunne ikke eksporteres. Prøv igen.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Importerer…",
     ownerOnly:
       "Kun en ejer kan tage indstillingerne og Botterne ud af arbejdsområdet eller hente dem ind.",
-    notSettings: "Det er ikke en fil med Novogent-indstillinger.",
+    notSettings: "Det er ikke en fil med Helpovi-indstillinger.",
     tooLong: "Retningslinjerne i filen er for lange til Botternes instruktioner.",
     unreachable: "Dine Bots kan ikke læses lige nu, så intet er importeret. Prøv igen om lidt.",
     importFailed: "Indstillingerne kunne ikke importeres. Prøv igen.",

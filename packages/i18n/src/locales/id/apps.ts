@@ -81,9 +81,9 @@ export const apps: Translated = {
     preview: "Foto yang Anda ambil",
     limit: "Satu rekaman paling lama 10 menit.",
     refused:
-      "Perangkat ini tidak memberi Novogent izin. Izinkan di pengaturan browser atau perangkat, lalu coba lagi.",
-    missing: "Di perangkat ini tidak ada kamera atau mikrofon yang bisa dipakai Novogent.",
-    insecure: "Fitur ini hanya berfungsi jika Novogent dibuka lewat alamat https.",
+      "Perangkat ini tidak memberi Helpovi izin. Izinkan di pengaturan browser atau perangkat, lalu coba lagi.",
+    missing: "Di perangkat ini tidak ada kamera atau mikrofon yang bisa dipakai Helpovi.",
+    insecure: "Fitur ini hanya berfungsi jika Helpovi dibuka lewat alamat https.",
     failed: "Gagal memulai. Mungkin sedang dipakai aplikasi lain.",
     retry: "Coba lagi",
   },

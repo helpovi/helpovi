@@ -117,7 +117,7 @@ test("a Bot's own rule reaches its routine, which proposes one the owner accepts
     const propose = (name: string, input: object) =>
       runOnce(
         name,
-        `Go [[scenario: call run_novogent_action|${JSON.stringify({ action: "rules.propose", input })}]]`,
+        `Go [[scenario: call run_helpovi_action|${JSON.stringify({ action: "rules.propose", input })}]]`,
       );
     // A lesson for its own work holds at once; one for the person waits for them.
     const own = {

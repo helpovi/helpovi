@@ -1,5 +1,5 @@
-import { writingStyle } from "@novogent/db/schema/routine-help";
-import { learnedWriting } from "@novogent/db/schema/sent-mail";
+import { writingStyle } from "@helpovi/db/schema/routine-help";
+import { learnedWriting } from "@helpovi/db/schema/sent-mail";
 import { ORPCError } from "@orpc/server";
 import { and, eq, inArray, ne } from "drizzle-orm";
 import { z } from "zod";
@@ -45,7 +45,7 @@ const NOT_ALLOWED =
   "This person has not allowed learning from their mail, or took it back. They start it themselves on the page /settings/writing. Keep nothing, and write as you usually do.";
 
 const OFFER =
-  "Nobody asked this person yet whether you may learn how they answer. Ask once now, in one or two sentences: Novogent can read 30 of the conversations they answered, which they pick with a label or a search, and they check everything it learned. Say that your model service reads those mails. They start it on the page /settings/writing; never read sent mail for this yourself. When they say not now, run the action style.decline.";
+  "Nobody asked this person yet whether you may learn how they answer. Ask once now, in one or two sentences: Helpovi can read 30 of the conversations they answered, which they pick with a label or a search, and they check everything it learned. Say that your model service reads those mails. They start it on the page /settings/writing; never read sent mail for this yourself. When they say not now, run the action style.decline.";
 
 /**
  * Whose page the call may use: the person's own, and for a routine or card the person it runs for.

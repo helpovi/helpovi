@@ -1,4 +1,4 @@
-import type { Bot } from "@novogent/api/schemas/bots";
+import type { Bot } from "@helpovi/api/schemas/bots";
 import type {
   GoalKind,
   GoalRhythm,
@@ -7,9 +7,9 @@ import type {
   GoalView,
   Measurement,
   WorkItem,
-} from "@novogent/api/schemas/goals";
-import { YES_NO_UNIT, type GoalStanding } from "@novogent/api/schemas/goal-state";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/goals";
+import { YES_NO_UNIT, type GoalStanding } from "@helpovi/api/schemas/goal-state";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 

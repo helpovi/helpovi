@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Lëshoje këtu",
   cardMenu: "Opsionet për: {{title}}",
   loadError: "Tabela nuk u lexua.",
-  unreachable: "Tabela nuk përgjigjet tani. Novogent vazhdon të provojë.",
+  unreachable: "Tabela nuk përgjigjet tani. Helpovi vazhdon të provojë.",
   offline: "Disa tabela nuk përgjigjen. Lista e detyrave mund të jetë e paplotë.",
   tasksUnavailable: "Detyrat nuk lexohen dot",
   unknownBot: "Bot i panjohur",
@@ -306,7 +306,7 @@ export const board: Translated = {
       "U kthye pas. Zhbëj i kthen detyrat aty ku ishin, por nuk e rinis punën e ndalur.",
     undone: "Detyrat janë përsëri aty ku ishin",
     undoUnread:
-      "Kjo detyrë është përsëri e kryer. Novogent nuk e pa dot cilat detyra të mëvonshme nisën nga e para, prandaj kontrollo tabelën.",
+      "Kjo detyrë është përsëri e kryer. Helpovi nuk e pa dot cilat detyra të mëvonshme nisën nga e para, prandaj kontrollo tabelën.",
     undoPart_one: "Një detyrë nuk u kthye dot. Kontrolloje në tabelë.",
     undoPart_other: "{{count}} detyra nuk u kthyen dot. Kontrolloji në tabelë.",
   },

@@ -10,13 +10,13 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 PLUGIN_DIR = Path(__file__).resolve().parent.parent
-PREFIX = "/api/plugins/novogent"
+PREFIX = "/api/plugins/helpovi"
 SKILL = "---\nname: overdue-invoices\ndescription: Lists unpaid invoices and words the reminders.\n---\n\n{}\n"
 
 
 def load_skills():
     spec = importlib.util.spec_from_file_location(
-        "novogent_plugin_skills", PLUGIN_DIR / "dashboard" / "skills_routes.py"
+        "helpovi_plugin_skills", PLUGIN_DIR / "dashboard" / "skills_routes.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

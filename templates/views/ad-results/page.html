@@ -1,6 +1,6 @@
 <main data-surface="card" data-width="520"></main>
 <script>
-  const { data, html, format } = window.novogent;
+  const { data, html, format } = window.helpovi;
   const { currency } = data;
   const sum = (field) => data.campaigns.reduce((total, each) => total + each[field], 0);
   const back = (each) => (each.spend > 0 ? each.revenue / each.spend : 0);

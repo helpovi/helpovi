@@ -1,4 +1,4 @@
-import { developmentPaths } from "@novogent/scripts/src/dev-hermes.mjs";
+import { developmentPaths } from "@helpovi/scripts/src/dev-hermes.mjs";
 import { readdirSync, rmSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +13,7 @@ export const cacheDir = resolve(repository, ".cache/smoke");
  * Only a checked fixture may receive a smoke run that changes every profile: the development home,
  * the second one, or the workspace `smoke-<n>` that src/smoke.ts gives each part of a run.
  */
-export const devHermesVariant = process.env.NOVOGENT_SMOKE_HERMES ?? "primary";
+export const devHermesVariant = process.env.HELPOVI_SMOKE_HERMES ?? "primary";
 const development = developmentPaths(repository, devHermesVariant);
 export const devHermesHome = development.home;
 export const devHermesLocks = development.locks;

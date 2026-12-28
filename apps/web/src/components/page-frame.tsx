@@ -1,5 +1,5 @@
-import { PREVIEW_PROMPT_MAX } from "@novogent/api/schemas/chat";
-import type { PageFindings } from "@novogent/api/schemas/pages";
+import { PREVIEW_PROMPT_MAX } from "@helpovi/api/schemas/chat";
+import type { PageFindings } from "@helpovi/api/schemas/pages";
 import {
   deliverPrompt,
   frameAck,
@@ -11,8 +11,8 @@ import {
   type FrameSend,
   type FrameTheme,
   type Pointing,
-} from "@novogent/core";
-import { pageFonts } from "@novogent/tokens/page";
+} from "@helpovi/core";
+import { pageFonts } from "@helpovi/tokens/page";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 import { isPressedIn } from "@/components/apps/pressed";
@@ -38,7 +38,7 @@ const OFFLINE =
 const attribute = (value: string) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 /**
- * The page in a frame of its own inside a small one of Novogent's, which hands messages between the
+ * The page in a frame of its own inside a small one of Helpovi's, which hands messages between the
  * two. A page may lead its own frame to any address, with its data in it, and only the policy of
  * the document around it can refuse that.
  */
@@ -139,22 +139,22 @@ export function PageFrame({
       const message = readFrameMessage(event.data);
       if (!message || message.token !== token) return;
       switch (message.type) {
-        case "novogent:ready":
+        case "helpovi:ready":
           loaded.current = true;
           link();
           void pageFontFaces(pageFonts(page)).then((fonts) => post(frameFonts(token, fonts)));
           return;
-        case "novogent:height":
+        case "helpovi:height":
           onHeight?.(Math.ceil(message.height));
           return;
-        case "novogent:check":
+        case "helpovi:check":
           onFindings?.(message.findings);
           return;
-        case "novogent:pointing":
-        case "novogent:pointed":
+        case "helpovi:pointing":
+        case "helpovi:pointed":
           hear?.(message);
           return;
-        case "novogent:send":
+        case "helpovi:send":
           void deliver(message.id, message.prompt.trim());
       }
     };

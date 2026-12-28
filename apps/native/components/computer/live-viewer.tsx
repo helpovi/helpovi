@@ -1,4 +1,4 @@
-import type { AvailableComputer } from "@novogent/api/schemas/computer";
+import type { AvailableComputer } from "@helpovi/api/schemas/computer";
 import {
   KEYSYM,
   LIVE_START,
@@ -8,13 +8,13 @@ import {
   pasteInto,
   pressKey,
   typedBetween,
-} from "@novogent/core";
-import { useApi } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
-import { SheetToast } from "@novogent/ui-native/components/toast";
-import { useOpenSheet } from "@novogent/ui-native/open-sheets";
+} from "@helpovi/core";
+import { useApi } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
+import { SheetToast } from "@helpovi/ui-native/components/toast";
+import { useOpenSheet } from "@helpovi/ui-native/open-sheets";
 import { getStringAsync } from "expo-clipboard";
 import {
   ClipboardPaste,

@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Hamisha eneo la kazi",
-  intro: "Hamishia mipangilio na Bot kwenye Novogent nyingine, au uwalete kutoka huko.",
+  intro: "Hamishia mipangilio na Bot kwenye Helpovi nyingine, au uwalete kutoka huko.",
   settings: {
     title: "Mipangilio ya eneo la kazi",
     explain:
-      "Faili moja yenye sera ya uendeshaji, malengo na miradi, kila Bot anaripoti kwa nani na anasimamia nini, pamoja na bajeti. Novogent nyingine huileta kama mabadiliko ya mmiliki wake, na kila badiliko huingia kwenye historia ya mabadiliko likiwa na njia ya kulitendua. Watu, vyeo na historia hubaki hapa.",
+      "Faili moja yenye sera ya uendeshaji, malengo na miradi, kila Bot anaripoti kwa nani na anasimamia nini, pamoja na bajeti. Helpovi nyingine huileta kama mabadiliko ya mmiliki wake, na kila badiliko huingia kwenye historia ya mabadiliko likiwa na njia ya kulitendua. Watu, vyeo na historia hubaki hapa.",
     export: "Hamishia mipangilio nje",
     exporting: "Inahamishia nje…",
     exportFailed: "Imeshindwa kuhamishia mipangilio nje. Jaribu tena.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Inaleta…",
     ownerOnly:
       "Ni mmiliki tu anayeweza kuhamishia nje mipangilio na Bot wa eneo hili la kazi au kuwaleta.",
-    notSettings: "Hiyo si faili ya mipangilio ya Novogent.",
+    notSettings: "Hiyo si faili ya mipangilio ya Helpovi.",
     tooLong:
       "Sera ya uendeshaji iliyo kwenye faili hiyo ni ndefu mno kuingia kwenye maelekezo ya Bot.",
     unreachable:

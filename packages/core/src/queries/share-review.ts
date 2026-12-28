@@ -3,8 +3,8 @@ import type {
   PrivateCount,
   PrivateFind,
   ReviewTemplateInput,
-} from "@novogent/api/schemas/templates";
-import { joinList, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/templates";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";

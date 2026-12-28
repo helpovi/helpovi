@@ -1,7 +1,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { session } from "@novogent/db/schema/auth";
+import type { Database } from "@helpovi/db";
+import { session } from "@helpovi/db/schema/auth";
 import { eq } from "drizzle-orm";
 
 import { opens, readAudience } from "./audience";
@@ -25,7 +25,7 @@ const GRANT_STEP_S = 12 * 60 * 60;
 /** The key grants are signed with: from the server's secret, or fresh for a server without one. */
 export function frameKeyOf(secret: string | undefined): Buffer {
   return secret
-    ? createHmac("sha256", secret).update("novogent app frames").digest()
+    ? createHmac("sha256", secret).update("helpovi app frames").digest()
     : randomBytes(32);
 }
 
@@ -114,7 +114,7 @@ const SANDBOX =
 
 /**
  * The page's content policy: sandboxed even when its address is opened on its own, its own version's
- * files and the origins its manifest names, and drawn only inside Novogent's own pages. Its files are
+ * files and the origins its manifest names, and drawn only inside Helpovi's own pages. Its files are
  * named by `folder`, the address it was granted, on the `host` it was asked at and on each of this
  * installation's origins, where a proxy in front of the server hides that host. `'self'` would be
  * the whole server, its API included, so the installation's own origins are no `network` either.
@@ -189,9 +189,9 @@ export async function serveAppFrame(
     now?: number;
   },
 ): Promise<Response> {
-  // The frame is where the page belongs: as a page of its own it could pass for Novogent's.
+  // The frame is where the page belongs: as a page of its own it could pass for Helpovi's.
   if (request.headers.get("sec-fetch-dest") === "document")
-    return plain(403, "This page opens only inside Novogent.");
+    return plain(403, "This page opens only inside Helpovi.");
   const url = new URL(request.url);
   const [rawVersion = "", grant = "", ...rest] = url.pathname.slice(PREFIX.length).split("/");
   const [end = "", mac = "", ...holder] = grant.split(".");

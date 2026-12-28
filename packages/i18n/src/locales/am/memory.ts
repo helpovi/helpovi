@@ -147,7 +147,7 @@ export const memory: Translated = {
       undated: "የመጨረሻ ቀኑ በ{{who}} ተወግዷል",
       forgot: "በ{{who}} ተረስቷል",
       undid: "ለውጥ በ{{who}} ተቀልብሷል",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "ተቀልብሷል",
     },
   },
@@ -191,12 +191,12 @@ export const memory: Translated = {
     offSteps:
       "ለማብራት መጀመሪያ የትውስታ ሞዴሎችን ይምረጡ። ከዚያ ትውስታን በዚህ ኮምፒውተር ላይ ያዋቅሩ ወይም ቀድሞውኑ ያለዎትን Honcho ይጠቀሙ።",
     ownHoncho: "ያለዎትን Honcho ይጠቀሙ",
-    offNotAdmin: "ትውስታ ጠፍቷል። Novogentን ያዋቀሩት ሰው እዚህ ሊያበሩት ይችላሉ።",
+    offNotAdmin: "ትውስታ ጠፍቷል። Helpoviን ያዋቀሩት ሰው እዚህ ሊያበሩት ይችላሉ።",
     connect: "አብራ",
     address: "የHoncho አድራሻ",
     addressHint: "Honcho የሚገኝበት አድራሻ፣ ለምሳሌ https://honcho.example.com።",
     companyWorkspace: "የጋራ የHoncho የሥራ ቦታ",
-    companyWorkspaceHint: "ከዚህ የNovogent ሰርቨር ጋር የተገናኙ ኮምፒውተሮች ሁሉ የሚጋሩት የHoncho የሥራ ቦታ።",
+    companyWorkspaceHint: "ከዚህ የHelpovi ሰርቨር ጋር የተገናኙ ኮምፒውተሮች ሁሉ የሚጋሩት የHoncho የሥራ ቦታ።",
     companyKey: "የጋራ የሥራ ቦታው ቁልፍ",
     privateWorkspace: "የዚህ ኮምፒውተር የሥራ ቦታ",
     privateWorkspaceHint: "የዚህ ኮምፒውተር የግል የHoncho የሥራ ቦታ። ሌሎች ኮምፒውተሮች ሊያነቡት አይችሉም።",
@@ -211,7 +211,7 @@ export const memory: Translated = {
     keyRefused: "Honcho የዚያን የሥራ ቦታ ቁልፍ አልተቀበለም።",
     conflict: "እነዚያን የሥራ ቦታዎች አብሮ መጠቀም አይቻልም። እያንዳንዱ የትውስታ ክፍል የራሱ የሥራ ቦታ ያስፈልገዋል።",
     notReachable: "በዚያ አድራሻ የመለሰ Honcho የለም።",
-    ownAddress: "ይህ ለHoncho የሚሰጠው የNovogent አድራሻ ነው። Honcho ራሱ የሚገኝበትን አድራሻ ያስገቡ።",
+    ownAddress: "ይህ ለHoncho የሚሰጠው የHelpovi አድራሻ ነው። Honcho ራሱ የሚገኝበትን አድራሻ ያስገቡ።",
     failed: "ትውስታን ማብራት አልተቻለም። እንደገና ይሞክሩ።",
     linked: {
       title: "ሌሎች ኮምፒውተሮች",
@@ -302,7 +302,7 @@ export const memory: Translated = {
   },
   host: {
     title: "ትውስታ በዚህ ኮምፒውተር ላይ",
-    body: "Novogent በሚሠራበት ኮምፒውተር ላይ Honchoን በDocker ያዋቅራል፣ ያገናኘዋል፣ ትውስታንም ያበራል። ከውጭ ማንም ሊደርስበት አይችልም።",
+    body: "Helpovi በሚሠራበት ኮምፒውተር ላይ Honchoን በDocker ያዋቅራል፣ ያገናኘዋል፣ ትውስታንም ያበራል። ከውጭ ማንም ሊደርስበት አይችልም።",
     action: "ትውስታን አዋቅር",
     again: "እንደገና ሞክር",
     needsModels: "መጀመሪያ ከላይ የትውስታውን የማሰቢያ እና የፍለጋ ሞዴል ይምረጡ።",
@@ -318,26 +318,26 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "ይህ Novogent ያለ ጭነት አቃፊ ስለሚሠራ Honchoን ራሱ ማዋቀር አይችልም። ከታች ራስዎ የሚያስኬዱትን Honcho ይጠቀሙ።",
+        "ይህ Helpovi ያለ ጭነት አቃፊ ስለሚሠራ Honchoን ራሱ ማዋቀር አይችልም። ከታች ራስዎ የሚያስኬዱትን Honcho ይጠቀሙ።",
       unsupported:
-        "Novogent Honchoን ራሱ የሚያዋቅረው Linux እና macOS ላይ ነው። በዚህ ኮምፒውተር ላይ ከታች ራስዎ የሚያስኬዱትን Honcho ይጠቀሙ።",
+        "Helpovi Honchoን ራሱ የሚያዋቅረው Linux እና macOS ላይ ነው። በዚህ ኮምፒውተር ላይ ከታች ራስዎ የሚያስኬዱትን Honcho ይጠቀሙ።",
       noDocker:
         "ትውስታ የሚሠራው በDocker ውስጥ ባለ Honcho ነው፤ በዚህ ኮምፒውተር ላይ ግን Docker ከCompose ጋር የለም። ዋና ቦትዎ ትውስታን እንዲያዋቅር ይጠይቁት፤ ወይም Dockerን ራስዎ ይጫኑና እንደገና ይፈትሹ።",
       dockerStopped: "Docker ተጭኗል፣ ግን እየሠራ አይደለም። ያስጀምሩትና እንደገና ይፈትሹ።",
       dockerDenied:
-        "Novogent የሚሠራበትን ተጠቃሚ Docker አይቀበልም። ተጠቃሚውን ወደ docker ግሩፕ ያክሉ፣ Novogentን እንደገና ያስጀምሩ፣ ከዚያ እንደገና ይፈትሹ።",
+        "Helpovi የሚሠራበትን ተጠቃሚ Docker አይቀበልም። ተጠቃሚውን ወደ docker ግሩፕ ያክሉ፣ Helpoviን እንደገና ያስጀምሩ፣ ከዚያ እንደገና ይፈትሹ።",
     },
     problems: {
-      notInstalled: "ይህ Novogent ያለ ጭነት አቃፊ ይሠራል።",
-      unsupported: "Novogent Honchoን ራሱ የሚያዋቅረው Linux እና macOS ላይ ብቻ ነው።",
+      notInstalled: "ይህ Helpovi ያለ ጭነት አቃፊ ይሠራል።",
+      unsupported: "Helpovi Honchoን ራሱ የሚያዋቅረው Linux እና macOS ላይ ብቻ ነው።",
       noDocker: "በዚህ ኮምፒውተር ላይ Docker ከCompose ጋር የለም።",
       dockerStopped: "Docker እየሠራ አይደለም። ያስጀምሩትና እንደገና ይሞክሩ።",
-      dockerDenied: "Novogent የሚሠራበትን ተጠቃሚ Docker አይቀበልም።",
+      dockerDenied: "Helpovi የሚሠራበትን ተጠቃሚ Docker አይቀበልም።",
       memoryOn: "ትውስታ ቀድሞውኑ በርቷል።",
       noModels: "መጀመሪያ የትውስታውን የማሰቢያ እና የፍለጋ ሞዴል ይምረጡ።",
       portsBusy: "Honcho በዚህ ኮምፒውተር ላይ የሚጠቀምባቸውን ፖርቶች ሌላ ፕሮግራም ይዟቸዋል። ያስለቅቋቸውና እንደገና ይሞክሩ።",
       download: "Honchoን ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።",
-      start: "Honcho አልጀመረም። እንደገና ይሞክሩ፤ ምክንያቱ በNovogent መዝገብ ውስጥ ይገኛል።",
+      start: "Honcho አልጀመረም። እንደገና ይሞክሩ፤ ምክንያቱ በHelpovi መዝገብ ውስጥ ይገኛል።",
       timeout: "Honcho በጊዜው አልመለሰም። እንደገና ይሞክሩ።",
       connect: "Honcho እየሠራ ነው፣ ግን ትውስታን ማብራት አልተቻለም። እንደገና ይሞክሩ።",
       failed: "ማዋቀሩ ቆሟል። እንደገና ይሞክሩ።",
@@ -368,7 +368,7 @@ export const memory: Translated = {
     perMillion: "{{price}} ለአንድ ሚሊዮን ቶከን",
     reads: "እስከ {{tokens}} ቶከን ያነባል",
     sizeNote:
-      "ትውስታ ለፍለጋ የሚጠቀመው {{dimensions}} ቁጥሮች ያሏቸውን ቬክተሮች ነው። Novogent የመረጡትን ሞዴል መጀመሪያ ይሞክረዋል፤ የሚያስቀምጠውም በዚያ መጠን ከመለሰ ብቻ ነው።",
+      "ትውስታ ለፍለጋ የሚጠቀመው {{dimensions}} ቁጥሮች ያሏቸውን ቬክተሮች ነው። Helpovi የመረጡትን ሞዴል መጀመሪያ ይሞክረዋል፤ የሚያስቀምጠውም በዚያ መጠን ከመለሰ ብቻ ነው።",
     typeOne: "ዝርዝሩ ውስጥ የሌለ ሞዴል ተጠቀም",
     embeddingNote: "አንዴ ብቻ ይምረጡት፦ ትውስታው እስካሁን ያስቀመጠው በቀድሞው ሞዴል የተደራጀ ስለሆነ አዲስ ሞዴል በደንብ አያገኘውም።",
     embeddingRefused:

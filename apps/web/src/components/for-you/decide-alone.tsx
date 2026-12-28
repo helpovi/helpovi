@@ -1,5 +1,5 @@
-import type { DecideAloneOffer } from "@novogent/api/schemas/decide-alone";
-import { useDecideAloneOffer } from "@novogent/core/queries";
+import type { DecideAloneOffer } from "@helpovi/api/schemas/decide-alone";
+import { useDecideAloneOffer } from "@helpovi/core/queries";
 import { Signpost } from "lucide-react";
 
 import { Notice } from "@/components/states";

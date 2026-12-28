@@ -1,4 +1,4 @@
-import { accounts, hermesSettings, type HermesHub } from "@novogent/hermes";
+import { accounts, hermesSettings, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import {
@@ -59,13 +59,13 @@ export const SETTING_RULES: readonly SettingRule[] = [
     keys: ["display.prompt_suggestions"],
     guard: "suggestions",
     guarded:
-      "Novogent's chats show no suggested next message, so each one would only cost a request to the Bot's model.",
+      "Helpovi's chats show no suggested next message, so each one would only cost a request to the Bot's model.",
   },
   {
     keys: ["dashboard"],
     guard: "apiHost",
     guarded:
-      "the Novogent server runs this part of Hermes for itself, and its access settings are Novogent's.",
+      "the Helpovi server runs this part of Hermes for itself, and its access settings are Helpovi's.",
   },
   {
     keys: ["webapp", "gateway.api_port"],
@@ -105,7 +105,7 @@ export const SETTING_RULES: readonly SettingRule[] = [
     keys: ["skills.index_desc_limit"],
     guard: "skillWords",
     guarded:
-      "it is how much of each skill's description a Bot reads before it picks one, and Novogent keeps every Bot's list wide enough to say when to use each skill.",
+      "it is how much of each skill's description a Bot reads before it picks one, and Helpovi keeps every Bot's list wide enough to say when to use each skill.",
   },
   { owner: "company.joinBot", keys: ["skills.external_dirs"] },
   { owner: "company.setPolicy", keys: ["skills.create_dir", "checkpoints.enabled"] },
@@ -261,7 +261,7 @@ function heldBack(key: string, actor: SettingActor): { held: SettingHeld; refuse
       refused:
         `${key} is not a Bot's to change, whoever asked: it can decide what a Bot runs, reaches or ` +
         "lets in. Look for an action that covers what the person wants, or a page under the Bot's " +
-        "page or Settings in Novogent. If there is none, say that Novogent does not change it.",
+        "page or Settings in Helpovi. If there is none, say that Helpovi does not change it.",
     };
   return null;
 }

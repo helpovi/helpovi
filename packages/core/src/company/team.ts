@@ -1,4 +1,4 @@
-import type { AccessState } from "@novogent/api/schemas/bot-access";
+import type { AccessState } from "@helpovi/api/schemas/bot-access";
 
 /** Whether the Bot `from` may write to the Bot `to`. */
 export const linked = (state: AccessState, from: string, to: string) =>

@@ -28,9 +28,9 @@ import { savedCopies } from "./saved-copies.ts";
 const committed = join(dirname(fileURLToPath(import.meta.url)), "migrations");
 
 test("the committed migrations build a sound database, and a second trial applies nothing", async (t) => {
-  const folder = mkdtempSync(join(tmpdir(), "novogent-trial-"));
+  const folder = mkdtempSync(join(tmpdir(), "helpovi-trial-"));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
-  const file = join(folder, "novogent.db");
+  const file = join(folder, "helpovi.db");
 
   const first = await trialMigrations(file, committed);
   assert.equal(
@@ -44,9 +44,9 @@ test("the committed migrations build a sound database, and a second trial applie
 });
 
 test("a migration that fails throws and leaves the database as it was", async (t) => {
-  const folder = mkdtempSync(join(tmpdir(), "novogent-trial-"));
+  const folder = mkdtempSync(join(tmpdir(), "helpovi-trial-"));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
-  const file = join(folder, "novogent.db");
+  const file = join(folder, "helpovi.db");
   await trialMigrations(file, committed);
 
   const broken = join(folder, "migrations");
@@ -68,9 +68,9 @@ test("a migration that fails throws and leaves the database as it was", async (t
 });
 
 test("a start keeps the database as it was before a migration, and one that fails its trial changes nothing", async (t) => {
-  const folder = realpathSync(mkdtempSync(join(tmpdir(), "novogent-start-")));
+  const folder = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-start-")));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
-  const file = join(folder, "novogent.db");
+  const file = join(folder, "helpovi.db");
   const db = createDb({ DATABASE_URL: `file:${file}` });
   t.after(() => db.$client.close());
   const tables = async (path: string) => {
@@ -120,9 +120,9 @@ test("a start keeps the database as it was before a migration, and one that fail
 
 /** A database at the committed schema with a folder of migrations a test adds to. */
 async function growing(t: TestContext) {
-  const folder = realpathSync(mkdtempSync(join(tmpdir(), "novogent-grow-")));
+  const folder = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-grow-")));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
-  const file = join(folder, "novogent.db");
+  const file = join(folder, "helpovi.db");
   const db = createDb({ DATABASE_URL: `file:${file}` });
   t.after(() => db.$client.close());
   await startMigrations(db, committed);
@@ -170,7 +170,7 @@ test("a version refuses a database a newer one changed and names the copy it can
   const before = readFileSync(file);
   await assert.rejects(startMigrations(db, committed), (error: unknown) => {
     assert.ok(error instanceof Error);
-    assert.match(error.message, /newer version of Novogent changed this database/);
+    assert.match(error.message, /newer version of Helpovi changed this database/);
     assert.ok(error.message.includes(newer));
     assert.ok(error.message.includes(saved));
     return true;
@@ -180,9 +180,9 @@ test("a version refuses a database a newer one changed and names the copy it can
 });
 
 test("trial and startup refuse a populated pre-binding store before changing it", async (t) => {
-  const folder = mkdtempSync(join(tmpdir(), "novogent-pre-binding-"));
+  const folder = mkdtempSync(join(tmpdir(), "helpovi-pre-binding-"));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
-  const file = join(folder, "novogent.db");
+  const file = join(folder, "helpovi.db");
   const db = createDb({ DATABASE_URL: `file:${file}` });
   t.after(() => db.$client.close());
   await db.$client.execute("CREATE TABLE org_member (id TEXT PRIMARY KEY)");
@@ -200,9 +200,9 @@ test("trial and startup refuse a populated pre-binding store before changing it"
 });
 
 test("a database of every earlier version opens, and its unbound records are still found", async (t) => {
-  const folder = mkdtempSync(join(tmpdir(), "novogent-earlier-"));
+  const folder = mkdtempSync(join(tmpdir(), "helpovi-earlier-"));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
-  const db = createDb({ DATABASE_URL: `file:${join(folder, "novogent.db")}` });
+  const db = createDb({ DATABASE_URL: `file:${join(folder, "helpovi.db")}` });
   t.after(() => db.$client.close());
   const shipped = join(folder, "migrations");
   mkdirSync(shipped);
@@ -226,9 +226,9 @@ test("a database of every earlier version opens, and its unbound records are sti
 });
 
 test("trial and startup refuse unbound records even with the current schema", async (t) => {
-  const folder = mkdtempSync(join(tmpdir(), "novogent-unbound-"));
+  const folder = mkdtempSync(join(tmpdir(), "helpovi-unbound-"));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
-  const file = join(folder, "novogent.db");
+  const file = join(folder, "helpovi.db");
   const db = createDb({ DATABASE_URL: `file:${file}` });
   t.after(() => db.$client.close());
   await applyMigrations(db, committed);

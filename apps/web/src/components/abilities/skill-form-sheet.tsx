@@ -1,9 +1,9 @@
-import { SKILL_BODY_MAX, SKILL_NEW_NAME_MAX } from "@novogent/api/schemas/abilities";
-import { readableName } from "@novogent/core";
-import { type SavedSkill, useSkillForm } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
+import { SKILL_BODY_MAX, SKILL_NEW_NAME_MAX } from "@helpovi/api/schemas/abilities";
+import { readableName } from "@helpovi/core";
+import { type SavedSkill, useSkillForm } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
 import { useId } from "react";
 
 import { Sheet } from "@/components/bot-page/sheet";

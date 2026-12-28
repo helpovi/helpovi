@@ -158,7 +158,7 @@ export const memory: Translated = {
       undated: "{{who}} retirou o último dia",
       forgot: "{{who}} esqueceu",
       undid: "{{who}} anulou uma alteração",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Anulada",
     },
   },
@@ -204,13 +204,13 @@ export const memory: Translated = {
     offSteps:
       "Para a ativares, escolhe os modelos da memória e depois configura-a neste computador ou usa um Honcho que já tenhas a funcionar.",
     ownHoncho: "Usar um Honcho que já tenhas",
-    offNotAdmin: "A memória está desativada. Quem instalou o Novogent pode ativá-la aqui.",
+    offNotAdmin: "A memória está desativada. Quem instalou o Helpovi pode ativá-la aqui.",
     connect: "Ativar",
     address: "Endereço do Honcho",
     addressHint: "Onde o teu Honcho responde, como https://honcho.example.com.",
     companyWorkspace: "Espaço de trabalho partilhado do Honcho",
     companyWorkspaceHint:
-      "O espaço de trabalho do Honcho partilhado por todos os computadores ligados a este servidor do Novogent.",
+      "O espaço de trabalho do Honcho partilhado por todos os computadores ligados a este servidor do Helpovi.",
     companyKey: "Chave do espaço partilhado",
     privateWorkspace: "Espaço de trabalho deste computador",
     privateWorkspaceHint:
@@ -229,7 +229,7 @@ export const memory: Translated = {
       "Esses espaços de trabalho não podem ser usados em conjunto. Cada área da memória precisa do seu.",
     notReachable: "Nenhum Honcho respondeu nesse endereço.",
     ownAddress:
-      "Esse é o endereço do Novogent, que é dado ao Honcho. Indica o endereço em que o próprio Honcho responde.",
+      "Esse é o endereço do Helpovi, que é dado ao Honcho. Indica o endereço em que o próprio Honcho responde.",
     failed: "Não foi possível ativar a memória. Tenta novamente.",
     linked: {
       title: "Outros computadores",
@@ -333,7 +333,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Memória neste computador",
-    body: "O Novogent configura o Honcho em Docker no computador onde está a funcionar, liga-o e ativa a memória. Nada disto fica acessível a partir do exterior.",
+    body: "O Helpovi configura o Honcho em Docker no computador onde está a funcionar, liga-o e ativa a memória. Nada disto fica acessível a partir do exterior.",
     action: "Configurar memória",
     again: "Tentar novamente",
     needsModels:
@@ -350,29 +350,29 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Este Novogent funciona sem pasta de instalação, por isso não consegue configurar o Honcho. Usa, mais abaixo, um Honcho que já tenhas a funcionar.",
+        "Este Helpovi funciona sem pasta de instalação, por isso não consegue configurar o Honcho. Usa, mais abaixo, um Honcho que já tenhas a funcionar.",
       unsupported:
-        "O Novogent configura o Honcho automaticamente em Linux e macOS. Neste computador, usa, mais abaixo, um Honcho que já tenhas a funcionar.",
+        "O Helpovi configura o Honcho automaticamente em Linux e macOS. Neste computador, usa, mais abaixo, um Honcho que já tenhas a funcionar.",
       noDocker:
         "A memória usa o Honcho em Docker, e este computador não tem o Docker com o Compose. Pede ao teu Bot principal que configure a memória, ou instala tu o Docker e verifica novamente.",
       dockerStopped:
         "O Docker está instalado, mas não está a funcionar. Inicia-o e verifica novamente.",
       dockerDenied:
-        "O Docker recusa o utilizador com que o Novogent funciona. Adiciona esse utilizador ao grupo docker, reinicia o Novogent e verifica novamente.",
+        "O Docker recusa o utilizador com que o Helpovi funciona. Adiciona esse utilizador ao grupo docker, reinicia o Helpovi e verifica novamente.",
     },
     problems: {
-      notInstalled: "Este Novogent funciona sem pasta de instalação.",
-      unsupported: "O Novogent só configura o Honcho automaticamente em Linux e macOS.",
+      notInstalled: "Este Helpovi funciona sem pasta de instalação.",
+      unsupported: "O Helpovi só configura o Honcho automaticamente em Linux e macOS.",
       noDocker: "Este computador não tem o Docker com o Compose.",
       dockerStopped: "O Docker não está a funcionar. Inicia-o e tenta novamente.",
-      dockerDenied: "O Docker recusa o utilizador com que o Novogent funciona.",
+      dockerDenied: "O Docker recusa o utilizador com que o Helpovi funciona.",
       memoryOn: "A memória já está ativa.",
       noModels: "Primeiro, escolhe o modelo de raciocínio e o modelo de pesquisa da memória.",
       portsBusy:
         "Outro programa está a ocupar as portas que o Honcho usa neste computador. Liberta-as e tenta novamente.",
       download:
         "Não foi possível transferir o Honcho. Verifica a ligação à internet e tenta novamente.",
-      start: "O Honcho não arrancou. Tenta novamente. O motivo está no registo do Novogent.",
+      start: "O Honcho não arrancou. Tenta novamente. O motivo está no registo do Helpovi.",
       timeout: "O Honcho não respondeu a tempo. Tenta novamente.",
       connect: "O Honcho está a funcionar, mas não foi possível ativar a memória. Tenta novamente.",
       failed: "A configuração parou. Tenta novamente.",
@@ -405,7 +405,7 @@ export const memory: Translated = {
     perMillion: "{{price}} por milhão de tokens",
     reads: "lê até {{tokens}} tokens",
     sizeNote:
-      "A memória pesquisa com vetores de {{dimensions}} números. O Novogent testa primeiro o modelo que escolheres e só fica com ele se responder nesse tamanho.",
+      "A memória pesquisa com vetores de {{dimensions}} números. O Helpovi testa primeiro o modelo que escolheres e só fica com ele se responder nesse tamanho.",
     typeOne: "Usar um modelo que não está na lista",
     embeddingNote:
       "Escolhe-o de uma vez por todas: o que a memória já guardou foi indexado com o modelo anterior e um novo tem mais dificuldade em encontrá-lo.",

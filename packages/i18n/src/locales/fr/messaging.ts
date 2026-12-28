@@ -253,7 +253,7 @@ export const messaging: Translated = {
     tokenOpen: "Vous avez déjà un bot créé avec BotFather ?",
     tokenLabel: "Token du bot",
     tokenHint:
-      "BotFather vous donne ce token quand vous créez un bot. Novogent ne l’affichera plus.",
+      "BotFather vous donne ce token quand vous créez un bot. Helpovi ne l’affichera plus.",
     tokenInvalid: "Cela ne ressemble pas à un token de bot. Copiez-le à nouveau depuis BotFather.",
     tokenRefused: "Hermes n’a pas accepté ce token. Copiez-le à nouveau depuis BotFather.",
     tokenSave: "Connecter ce bot",
@@ -279,8 +279,7 @@ export const messaging: Translated = {
     stepSettings: "Dans WhatsApp, ouvrez Paramètres.",
     stepLinked: "Appuyez sur Appareils connectés, puis sur Connecter un appareil.",
     stepScan: "Pointez l’appareil photo vers ce code.",
-    ownPhone:
-      "Vous êtes sur ce téléphone ? Ouvrez Novogent sur un ordinateur et scannez depuis là.",
+    ownPhone: "Vous êtes sur ce téléphone ? Ouvrez Helpovi sur un ordinateur et scannez depuis là.",
     waiting: "En attente de WhatsApp",
     saving: "Association : {{name}}",
     savingAs: "Vérification de la connexion à {{account}}…",

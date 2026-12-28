@@ -1,16 +1,16 @@
-import type { CompanySummary } from "@novogent/api/schemas/plans";
+import type { CompanySummary } from "@helpovi/api/schemas/plans";
 import {
   useAccessStatus,
   useCompanyTemplate,
   useTemplateCatalog,
   useTemplateTeam,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { MainAction } from "@novogent/ui-native/components/button";
-import { Page } from "@novogent/ui-native/components/page";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { EmptyState, ListSkeleton, Loaded, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { MainAction } from "@helpovi/ui-native/components/button";
+import { Page } from "@helpovi/ui-native/components/page";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { EmptyState, ListSkeleton, Loaded, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { router, useLocalSearchParams } from "expo-router";
 import { ArrowUpRight } from "lucide-react-native";
 import { View } from "react-native";

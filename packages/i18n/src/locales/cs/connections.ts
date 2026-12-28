@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Propojení",
   intro: "Služby, které pro vás {{name}} může používat. Ke každé se přihlásíte jen jednou.",
   insecure:
-    "K většině služeb se jde přihlásit jen přes https nebo na tomto počítači. Pokud je chcete propojit, otevřete Novogent přes https.",
+    "K většině služeb se jde přihlásit jen přes https nebo na tomto počítači. Pokud je chcete propojit, otevřete Helpovi přes https.",
   search: "Hledat propojení",
   noMatch: "Pro „{{query}}“ se nic nenašlo.",
   onBot: "{{name}} používá",
@@ -40,7 +40,7 @@ export const connections: Translated = {
   detail: {
     opening: "Otevírání služby {{service}}…",
     signInNote:
-      "Přihlásíte se přímo na stránce služby {{service}}. Novogent vaše heslo nikdy neuvidí.",
+      "Přihlásíte se přímo na stránce služby {{service}}. Helpovi vaše heslo nikdy neuvidí.",
     openNote: "{{service}} funguje hned po přidání, přihlašovat se nemusíte.",
     signingIn: "Přihlaste se na stránce služby {{service}} a pak se vraťte sem.",
     openAgain: "Znovu otevřít přihlášení",
@@ -75,7 +75,7 @@ export const connections: Translated = {
     partner:
       "{{app}} se propojuje přes Nous Research, tvůrce Hermesu. Co tam Bot čte nebo mění, prochází přes jejich servery. Propojení je zdarma.",
     asked:
-      "Dokud je účet propojený, Novogent se přibližně jednou za hodinu a krátce před rutinou, která ho používá, ptá služby Nous Research, jestli je pořád přihlášený. Nečte žádnou vaši poštu, kalendář ani zprávy.",
+      "Dokud je účet propojený, Helpovi se přibližně jednou za hodinu a krátce před rutinou, která ho používá, ptá služby Nous Research, jestli je pořád přihlášený. Nečte žádnou vaši poštu, kalendář ani zprávy.",
     signInWith: "Přihlásit se přes {{service}}",
     asking: "Žádá se o přihlašovací stránku…",
     waiting:
@@ -177,8 +177,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Tato služba Hermesu přihlášení zatím nedovoluje.",
     insecure:
-      "Tato služba dovolí přihlášení jen ze zabezpečené adresy. Pokud ji chcete propojit, otevřete Novogent přes https.",
-    returnRefused: "Tato služba nepřijala adresu Novogentu.",
+      "Tato služba dovolí přihlášení jen ze zabezpečené adresy. Pokud ji chcete propojit, otevřete Helpovi přes https.",
+    returnRefused: "Tato služba nepřijala adresu Helpovi.",
     expired: "Přihlášení trvalo moc dlouho. Zkuste to znovu.",
     rejected: "Přihlášení bylo na stránce služby zrušeno.",
     failed: "Službu se nepodařilo propojit. Zkuste to za chvíli znovu.",
@@ -213,16 +213,14 @@ export const connections: Translated = {
     title: "Přihlašování",
     finishing: "Dokončování přihlášení…",
     received:
-      "Přihlášení ke službě {{service}} je hotové. Kartu můžete zavřít a vrátit se do Novogentu.",
-    expired:
-      "Toto přihlášení skončilo. Vraťte se do Novogentu a propojte službu {{service}} znovu.",
+      "Přihlášení ke službě {{service}} je hotové. Kartu můžete zavřít a vrátit se do Helpovi.",
+    expired: "Toto přihlášení skončilo. Vraťte se do Helpovi a propojte službu {{service}} znovu.",
     used: "Toto přihlášení už je dokončené. Kartu můžete zavřít.",
     refused: "Toto přihlášení začal někdo jiný. Propojte službu {{service}} ze svého účtu.",
-    signedOut:
-      "Přihlaste se v tomto prohlížeči k Novogentu a pak propojte službu {{service}} znovu.",
-    failed: "Přihlášení se nepodařilo dokončit. Vraťte se do Novogentu a zkuste to znovu.",
+    signedOut: "Přihlaste se v tomto prohlížeči k Helpovi a pak propojte službu {{service}} znovu.",
+    failed: "Přihlášení se nepodařilo dokončit. Vraťte se do Helpovi a zkuste to znovu.",
     denied: "Přihlášení bylo na stránce služby {{service}} zrušeno.",
-    goBack: "Zpět do Novogentu",
+    goBack: "Zpět do Helpovi",
   },
   card: {
     title_one: "{{name}} chce přidat propojení",

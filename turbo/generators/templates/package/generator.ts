@@ -3,7 +3,7 @@ import type { PlopTypes } from "@turbo/gen";
 
 const NAME = /^[a-z][a-z0-9-]*$/;
 
-/** `pnpm gen package`: a workspace package with Novogent's manifest, tsconfig and test conventions. */
+/** `pnpm gen package`: a workspace package with Helpovi's manifest, tsconfig and test conventions. */
 export function createPackageGenerator(plop: PlopTypes.NodePlopAPI): void {
   plop.setGenerator("package", {
     description: "Create a workspace package under packages/",
@@ -11,9 +11,9 @@ export function createPackageGenerator(plop: PlopTypes.NodePlopAPI): void {
       {
         type: "input",
         name: "name",
-        message: "Package name without the @novogent/ prefix (kebab-case):",
+        message: "Package name without the @helpovi/ prefix (kebab-case):",
         validate: (value: string) =>
-          NAME.test(value.replace(/^@novogent\//, "")) ||
+          NAME.test(value.replace(/^@helpovi\//, "")) ||
           "Use lowercase letters, digits and dashes.",
       },
       {
@@ -25,7 +25,7 @@ export function createPackageGenerator(plop: PlopTypes.NodePlopAPI): void {
     actions: [
       (answers) => {
         if (typeof answers.name === "string")
-          answers.name = answers.name.replace(/^@novogent\//, "");
+          answers.name = answers.name.replace(/^@helpovi\//, "");
         return "Name normalized";
       },
       {

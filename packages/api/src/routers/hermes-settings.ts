@@ -1,6 +1,6 @@
-import { hermesSettings } from "@novogent/hermes";
+import { hermesSettings } from "@helpovi/hermes";
 import type { Context } from "../context";
-import type { Actor } from "@novogent/db/audit";
+import type { Actor } from "@helpovi/db/audit";
 import { ORPCError } from "@orpc/server";
 import { BindingError } from "../company/bindings";
 import { applySetting, type SettingAction } from "../company/setting-actions";

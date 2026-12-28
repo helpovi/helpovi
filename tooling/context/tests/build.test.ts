@@ -37,19 +37,19 @@ export const session = sqliteTable(
 );
 `;
 
-// A small Novogent-shaped workspace: wildcard export maps, tsconfig paths, an oRPC root and a SQLite schema.
+// A small Helpovi-shaped workspace: wildcard export maps, tsconfig paths, an oRPC root and a SQLite schema.
 const FILES: Record<string, string> = {
   "pnpm-workspace.yaml": "packages:\n  - apps/*\n  - packages/*\n  - tooling/*\n",
-  "packages/db/package.json": manifest("@novogent/db", {
+  "packages/db/package.json": manifest("@helpovi/db", {
     exports: { ".": "./src/index.ts", "./*": "./src/*.ts" },
   }),
   "packages/db/src/index.ts": `export const createDb = () => ({});\n`,
   "packages/db/src/schema/index.ts": `export * from "./auth";\n`,
   "packages/db/src/schema/auth.ts": AUTH_SCHEMA(),
-  "packages/api/package.json": manifest("@novogent/api", {
+  "packages/api/package.json": manifest("@helpovi/api", {
     exports: { ".": "./src/index.ts", "./*": "./src/*.ts" },
     scripts: { "check-types": "tsc -b" },
-    dependencies: { "@novogent/db": "workspace:*" },
+    dependencies: { "@helpovi/db": "workspace:*" },
   }),
   "packages/api/src/index.ts": `import { os } from "@orpc/server";
 export const publicProcedure = os;
@@ -82,17 +82,17 @@ export const botsRouter = {
 
 export const orphanRouter = { lost: publicProcedure.handler(() => null) };
 `,
-  "packages/api/src/writer.ts": `import { user } from "@novogent/db/schema/auth";
+  "packages/api/src/writer.ts": `import { user } from "@helpovi/db/schema/auth";
 export const addUser = (db: any) => db.insert(user).values({});
 `,
-  "apps/web/package.json": manifest("web", { dependencies: { "@novogent/api": "workspace:*" } }),
+  "apps/web/package.json": manifest("web", { dependencies: { "@helpovi/api": "workspace:*" } }),
   "apps/web/tsconfig.json": `{
   // comments and trailing commas are allowed here
   "compilerOptions": { "paths": { "@/*": ["./src/*"], }, },
 }
 `,
   "apps/web/src/utils/orpc.ts": `export const orpc: any = {};\n`,
-  "apps/web/src/routes/index.tsx": `import type { Bot } from "@novogent/api/schemas/bots";
+  "apps/web/src/routes/index.tsx": `import type { Bot } from "@helpovi/api/schemas/bots";
 import { orpc } from "@/utils/orpc";
 
 export const Page = (bot: Bot) => orpc.bots.list.queryOptions(bot);
@@ -103,17 +103,17 @@ export const Page = (bot: Bot) => orpc.bots.list.queryOptions(bot);
 
 | ID | Decision | Status | Area |
 | --- | --- | --- | --- |
-| [ADR-002](skills/novogent/decisions/002-not-written-yet.md) | Catalogued before its record | Proposed | [api](skills/novogent/references/api.md) |
+| [ADR-002](skills/helpovi/decisions/002-not-written-yet.md) | Catalogued before its record | Proposed | [api](skills/helpovi/references/api.md) |
 
 <!-- decision-catalog:end -->
 `,
-  ".agents/skills/novogent/references/data.md": `# Data
+  ".agents/skills/helpovi/references/data.md": `# Data
 
 ## Decisions
 
 - [ADR-001: SQLite storage](../decisions/001-sqlite-storage.md), Accepted
 `,
-  ".agents/skills/novogent/decisions/001-sqlite-storage.md": `# ADR-001: SQLite storage
+  ".agents/skills/helpovi/decisions/001-sqlite-storage.md": `# ADR-001: SQLite storage
 
 > Status: Accepted
 > Date: 2026-11-28
@@ -122,7 +122,7 @@ export const Page = (bot: Bot) => orpc.bots.list.queryOptions(bot);
 
 const root = createWorkspace(FILES);
 linkDrizzle(root, "packages/db");
-process.env.NOVOGENT_CTX_ROOT = root;
+process.env.HELPOVI_CTX_ROOT = root;
 
 // Loaded after the root is set: paths.ts reads it once, at import.
 const { buildIndex } = await import("../src/index/build");
@@ -136,17 +136,17 @@ const first = await buildIndex();
 describe("index build over a fixture workspace", () => {
   it("discovers units from the workspace manifests with their tsconfig paths", () => {
     const { units } = first.index;
-    expect(Object.keys(units).sort()).toEqual(["@novogent/api", "@novogent/db", "web"]);
+    expect(Object.keys(units).sort()).toEqual(["@helpovi/api", "@helpovi/db", "web"]);
     expect(units.web).toMatchObject({ kind: "app", dir: "apps/web" });
     expect(units.web?.paths).toEqual({ "@/*": ["apps/web/src/*"] });
-    expect(units["@novogent/db"]?.dependents).toEqual(["@novogent/api"]);
-    expect(units["@novogent/db"]?.schemaEntry).toBe("packages/db/src/schema/index.ts");
+    expect(units["@helpovi/db"]?.dependents).toEqual(["@helpovi/api"]);
+    expect(units["@helpovi/db"]?.schemaEntry).toBe("packages/db/src/schema/index.ts");
   });
 
   it("resolves imports through tsconfig paths and wildcard export maps", () => {
     const page = first.index.files["apps/web/src/routes/index.tsx"];
     expect(page?.imports.map((entry) => [entry.specifier, entry.resolved])).toEqual([
-      ["@novogent/api/schemas/bots", "packages/api/src/schemas/bots.ts"],
+      ["@helpovi/api/schemas/bots", "packages/api/src/schemas/bots.ts"],
       ["@/utils/orpc", "apps/web/src/utils/orpc.ts"],
     ]);
     expect(first.index.files["packages/api/src/writer.ts"]?.imports[0]?.resolved).toBe(
@@ -213,7 +213,7 @@ describe("index build over a fixture workspace", () => {
         status: "Accepted",
         owner: "data",
         references: ["data"],
-        file: ".agents/skills/novogent/decisions/001-sqlite-storage.md",
+        file: ".agents/skills/helpovi/decisions/001-sqlite-storage.md",
       }),
       expect.objectContaining({ id: "ADR-002", status: "Proposed", owner: "api" }),
     ]);
@@ -238,7 +238,7 @@ describe("index build over a fixture workspace", () => {
     const { stdout } = await promisify(execFile)(
       process.execPath,
       ["--import", "tsx", "src/cli.ts", "stats", "--json"],
-      { cwd: packageDir, env: { ...process.env, NOVOGENT_CTX_ROOT: root } },
+      { cwd: packageDir, env: { ...process.env, HELPOVI_CTX_ROOT: root } },
     );
     expect(JSON.parse(stdout)).toMatchObject({ units: 3, tables: 2, procedures: 7, mounted: 6 });
   });

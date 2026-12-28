@@ -5,7 +5,7 @@ import type { HermesHub } from "./hub";
 
 // Models that run on the machine Hermes runs on, through Hermes's own local runtime
 // (`/api/local-models/*`). Hermes prices every catalog model for this machine, downloads it as a
-// job that survives a page reload, and makes a downloaded model the main Bot's model. Novogent
+// job that survives a page reload, and makes a downloaded model the main Bot's model. Helpovi
 // drives the separate legs (engine, download, switch) rather than Hermes's one-call quickstart:
 // a paused quickstart keeps Hermes's setup lock, so it would block every other model until a
 // restart, while a paused download blocks nothing.
@@ -82,7 +82,7 @@ export interface HermesLocalModels {
 
 /**
  * Jobs a person cancelled. Hermes has no cancel, only pause, and keeps a paused job until it
- * restarts; Novogent's server owns that `hermes serve` process, so this set lives exactly as long.
+ * restarts; Helpovi's server owns that `hermes serve` process, so this set lives exactly as long.
  */
 const cancelled = new WeakMap<HermesApi, Set<string>>();
 

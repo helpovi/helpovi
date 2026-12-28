@@ -1,7 +1,7 @@
-import { headPaint, type ShapeSettingId } from "@novogent/avatar";
-import { useTranslation } from "@novogent/i18n";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Text } from "@novogent/ui-native/components/text";
+import { headPaint, type ShapeSettingId } from "@helpovi/avatar";
+import { useTranslation } from "@helpovi/i18n";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Text } from "@helpovi/ui-native/components/text";
 
 import { ColourEntry } from "@/components/colour-entry";
 

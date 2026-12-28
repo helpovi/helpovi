@@ -2,10 +2,10 @@ import {
   STARTER_LABEL_MAX,
   STARTER_MESSAGE_MAX,
   type Starter,
-} from "@novogent/api/schemas/starters";
-import { editStarter, halfWritten, starterRows } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Input, Textarea } from "@novogent/ui/components/field";
+} from "@helpovi/api/schemas/starters";
+import { editStarter, halfWritten, starterRows } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Input, Textarea } from "@helpovi/ui/components/field";
 import { useId } from "react";
 
 /** The ways to start a chat with the Bot: three buttons, each with the message it puts in the box. */

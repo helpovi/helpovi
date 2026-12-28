@@ -1,9 +1,9 @@
-import type { ServerStatus } from "@novogent/api/schemas/settings";
-import { type ServerHome, useAccessStatus, useDiagnosis } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+import type { ServerStatus } from "@helpovi/api/schemas/settings";
+import { type ServerHome, useAccessStatus, useDiagnosis } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
   Activity,
@@ -23,7 +23,7 @@ import { HermesOffline } from "@/components/settings/hermes-offline";
 import { HermesUpdatePanel } from "@/components/settings/hermes-update";
 import { KeepAwake } from "@/components/settings/keep-awake";
 import { modelSearch } from "@/components/settings/model-home";
-import { NovogentUpdatePanel } from "@/components/settings/novogent-update";
+import { HelpoviUpdatePanel } from "@/components/settings/helpovi-update";
 import { AccessUnread } from "@/components/settings/owner-only";
 import { ServerHealth, useServerHome } from "@/components/settings/server-health";
 import { NoteRow, ToolText } from "@/components/settings/server-parts";
@@ -44,7 +44,7 @@ export default function ServerScreen() {
       {owner ? <Workspaces /> : null}
       <OwnComputerNotice />
       {access.unread ? <AccessUnread retry={access.retry} /> : null}
-      {owner ? <NovogentUpdatePanel /> : null}
+      {owner ? <HelpoviUpdatePanel /> : null}
       {owner ? (
         <HomeChoice
           id="server-home"
@@ -123,7 +123,7 @@ function Diagnostics({ selection, owner }: { selection: ServerHome; owner: boole
           trailing={data ? <StatusDot tone={data.healthy ? "success" : "warning"} /> : undefined}
         />
         <Row
-          testID="novogent-plugin"
+          testID="helpovi-plugin"
           leading={<Tile icon={Blocks} />}
           title={t("settings.server.plugin")}
           detail={

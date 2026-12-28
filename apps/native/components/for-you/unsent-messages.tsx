@@ -1,8 +1,8 @@
-import type { LaterMessage } from "@novogent/api/schemas/later";
-import { readableText } from "@novogent/core";
-import { useApi, useLater, useLaterWhy, useRoutineWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
+import type { LaterMessage } from "@helpovi/api/schemas/later";
+import { readableText } from "@helpovi/core";
+import { useApi, useLater, useLaterWhy, useRoutineWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
 import { SendHorizontal } from "lucide-react-native";
 
 import { useCopy } from "@/components/chat/use-copy";

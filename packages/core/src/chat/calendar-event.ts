@@ -2,7 +2,7 @@ import { addDays, dateFormat, dayKey, dayStart, wallClock } from "../reader-cloc
 
 /**
  * An appointment or a deadline a Bot's reply offers for the person's own calendar, written as
- * `::event{title="Dentist" start="2026-12-31T15:00+03:00"}`. Novogent only fills the form or the
+ * `::event{title="Dentist" start="2026-12-31T15:00+03:00"}`. Helpovi only fills the form or the
  * file in: the person saves it, and nothing of their calendar is read.
  */
 export interface CalendarEvent {
@@ -162,9 +162,9 @@ export function calendarFile({ title, when, place, note, remind }: CalendarEvent
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Novogent//Novogent//EN",
+    "PRODID:-//Helpovi//Helpovi//EN",
     "BEGIN:VEVENT",
-    `UID:${start}-${hash.toString(36)}@novogent`,
+    `UID:${start}-${hash.toString(36)}@helpovi`,
     `DTSTAMP:${utc(now)}`,
     ...(when.allDay
       ? [`DTSTART;VALUE=DATE:${start}`, `DTEND;VALUE=DATE:${compact(addDays(when.last, 1))}`]

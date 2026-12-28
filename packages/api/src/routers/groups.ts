@@ -1,6 +1,6 @@
 import { randomBytes, randomUUID } from "node:crypto";
 
-import { BotConnection, groups, labelled, type HermesHub } from "@novogent/hermes";
+import { BotConnection, groups, labelled, type HermesHub } from "@helpovi/hermes";
 import { ORPCError, eventIterator } from "@orpc/server";
 import { z } from "zod";
 
@@ -16,7 +16,7 @@ import {
   keepAuthor,
   readAuthors,
   readSharedOne,
-} from "@novogent/auth/shared-conversations";
+} from "@helpovi/auth/shared-conversations";
 import { requireApart } from "../company/apart";
 import { addLine, markTold, untold } from "../company/group-lines";
 import { peopleNamed, tellNamed } from "../company/group-named";
@@ -108,7 +108,7 @@ function refuseFilesElsewhere(room: groups.HermesRoom): void {
     });
 }
 
-/** A new room id: Novogent's own prefix, a time and randomness, never reused (Hermes forbids it). */
+/** A new room id: Helpovi's own prefix, a time and randomness, never reused (Hermes forbids it). */
 const newRoomId = () => `g-${Date.now().toString(36)}${randomBytes(5).toString("hex")}`;
 
 export const groupsRouter = {

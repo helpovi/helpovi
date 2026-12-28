@@ -17,7 +17,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Innskráning í forritið",
     signInFirst: "Skráðu þig fyrst inn hér. Samþykktu svo kóðann sem forritið sýnir.",
-    body: "Novogent-forritið biður um innskráningu á reikninginn: {{name}}. Samþykktu aðeins ef forritið þitt sýnir þennan sama kóða núna.",
+    body: "Helpovi-forritið biður um innskráningu á reikninginn: {{name}}. Samþykktu aðeins ef forritið þitt sýnir þennan sama kóða núna.",
     approve: "Samþykkja",
     deny: "Hafna",
     working: "Vistar…",

@@ -1,4 +1,4 @@
-import type { ChatInfo } from "@novogent/api/schemas/chat";
+import type { ChatInfo } from "@helpovi/api/schemas/chat";
 
 import { fullness } from "./info.ts";
 

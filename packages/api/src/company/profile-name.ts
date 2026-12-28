@@ -1,4 +1,4 @@
-import { groups, kanban, profiles, routineHooks, type HermesHub } from "@novogent/hermes";
+import { groups, kanban, profiles, routineHooks, type HermesHub } from "@helpovi/hermes";
 
 import { namedRecords, nameToTake } from "../bot-record";
 import { profileNameFor } from "../schemas/bots";

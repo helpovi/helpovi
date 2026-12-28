@@ -11,7 +11,7 @@ export function callRequests(stack: StackUrls, botId: string, cookies: readonly 
   let asked = 0;
   const answers = async () =>
     JSON.stringify(await rpc(stack, "bots/history", { botId, limit: 40 }, cookies)).split(
-      "Novogent says:",
+      "Helpovi says:",
     ).length - 1;
   return async (input: object): Promise<void> => {
     if (asked > 0)

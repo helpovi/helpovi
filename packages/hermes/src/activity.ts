@@ -96,13 +96,13 @@ export async function activeSessions(bot: BotConnection): Promise<ActiveSession[
 // ── Sections ────────────────────────────────────────────────────────────────
 // A Bot's section lives where Hermes Bot Mode keeps it, on the Bot: ui_meta['hermes-bots'] with
 // sectionId and sectionName, so every app reading Bot Mode files it the same way. The list of
-// sections, in the order they were made, is Novogent's own record on the main profile
-// (ui_meta['novogent-sections']); each person's order of them is part of their appearance in
-// Novogent's database. The records are written through `profiles.configureProfile`, the one owner
+// sections, in the order they were made, is Helpovi's own record on the main profile
+// (ui_meta['helpovi-sections']); each person's order of them is part of their appearance in
+// Helpovi's database. The records are written through `profiles.configureProfile`, the one owner
 // of ui_meta's compare-and-swap.
 
 const BOT_MODE_KEY = "hermes-bots";
-const SECTION_LIST_KEY = "novogent-sections";
+const SECTION_LIST_KEY = "helpovi-sections";
 
 export interface SectionRef {
   id: string;
@@ -210,7 +210,7 @@ const recentSchema = z.object({
   ),
 });
 
-/** A passage as Novogent's plugin gives it (`dashboard/search_routes.py`). */
+/** A passage as Helpovi's plugin gives it (`dashboard/search_routes.py`). */
 const passageSchema = z.object({
   id: z.string(),
   title: z.string().nullable(),
@@ -226,7 +226,7 @@ const passageSchema = z.object({
 /** Who wrote a person's message, as its stored label and its submissions name them. */
 export interface PassageWriter {
   name: string | null;
-  /** Author ids (`person:<user id>`); none for a message Novogent did not send. */
+  /** Author ids (`person:<user id>`); none for a message Helpovi did not send. */
   ids: string[];
 }
 
@@ -266,7 +266,7 @@ type Asks = Pick<HermesApi, "request">;
 
 /**
  * Full-text search of one Bot's Bot Chat and topics, newest first, with up to three passages of
- * each writer in a chat, through Novogent's plugin: Hermes's own route gives one passage a chat and
+ * each writer in a chat, through Helpovi's plugin: Hermes's own route gives one passage a chat and
  * takes neither a writer nor a date. Routine runs, messaging chats and group seats are left out.
  */
 async function searchPassages(
@@ -275,7 +275,7 @@ async function searchPassages(
   query: string,
   filter: PassageFilter = {},
 ): Promise<ChatSearchHit[]> {
-  const { passages } = await api.request("POST", "/api/plugins/novogent/search/passages", {
+  const { passages } = await api.request("POST", "/api/plugins/helpovi/search/passages", {
     body: { profile, query, sources: [...PERSON_SOURCES], ...filter },
     schema: z.object({ passages: z.array(passageSchema) }),
   });

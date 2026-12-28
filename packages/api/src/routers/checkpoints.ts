@@ -5,8 +5,8 @@ import type { CompanySource } from "../company/installations";
 import { inspectSnapshot, type SnapshotAction } from "../files/snapshots";
 import { randomUUID } from "node:crypto";
 
-import { user } from "@novogent/db/schema/auth";
-import { fileRestore } from "@novogent/db/schema/restores";
+import { user } from "@helpovi/db/schema/auth";
+import { fileRestore } from "@helpovi/db/schema/restores";
 import { ORPCError } from "@orpc/server";
 import { and, asc, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
@@ -55,7 +55,7 @@ const chatOf = (botId: string, topic: string | null | undefined) =>
 /**
  * File snapshots of a Bot's chat (the Bot Chat or a topic): the ones Hermes keeps, how the working
  * folder differs from one now, and putting files back from one. Hermes keeps no record of a
- * restore, so each is Novogent's own, shown in the chat to everyone who opens it.
+ * restore, so each is Helpovi's own, shown in the chat to everyone who opens it.
  *
  * A snapshot holds the whole working folder, with every Bot's and everybody's files, so only an
  * owner, who browses that folder, sees or changes files through one.

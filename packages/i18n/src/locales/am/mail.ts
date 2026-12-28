@@ -163,9 +163,9 @@ export const mail: Translated = {
     files: "አብሮት ያለ፦ {{files}}",
   },
   letter: {
-    answer: "{{name}} ይህን በNovogent ውስጥ መልሷል። ሙሉ ውይይቱ፦ {{url}}",
-    confirmSubject: "የኢሜይል አድራሻዎን ለNovogent ያረጋግጡ",
+    answer: "{{name}} ይህን በHelpovi ውስጥ መልሷል። ሙሉ ውይይቱ፦ {{url}}",
+    confirmSubject: "የኢሜይል አድራሻዎን ለHelpovi ያረጋግጡ",
     confirm:
-      "ሰላም፣\n\n{{address}}ን ካረጋገጡ ከእሱ ለ{{name}} ኢሜይል ማስተላለፍ እና መልሱን እዚሁ ማግኘት ይችላሉ።\n\nወደ ራስዎ የNovogent መለያ ገብተው ይህን ሊንክ ይክፈቱ። ለአንድ ቀን ይሠራል፦\n{{url}}\n\nይህ ስለምን እንደሆነ ካላወቁ ምንም አያድርጉ።",
+      "ሰላም፣\n\n{{address}}ን ካረጋገጡ ከእሱ ለ{{name}} ኢሜይል ማስተላለፍ እና መልሱን እዚሁ ማግኘት ይችላሉ።\n\nወደ ራስዎ የHelpovi መለያ ገብተው ይህን ሊንክ ይክፈቱ። ለአንድ ቀን ይሠራል፦\n{{url}}\n\nይህ ስለምን እንደሆነ ካላወቁ ምንም አያድርጉ።",
   },
 };

@@ -1,6 +1,6 @@
-import { parseLanguage, parseTheme, type AppearanceState } from "@novogent/core";
-import { useSynced } from "@novogent/core/queries";
-import { languages } from "@novogent/i18n";
+import { parseLanguage, parseTheme, type AppearanceState } from "@helpovi/core";
+import { useSynced } from "@helpovi/core/queries";
+import { languages } from "@helpovi/i18n";
 import { useTheme } from "@/components/theme-provider";
 
 import { storedLanguage, useLanguage, useTextSize } from "./preferences";

@@ -1,6 +1,6 @@
-import type { WorkedDays } from "@novogent/api/schemas/worked";
-import { useTranslation } from "@novogent/i18n";
-import { Segmented } from "@novogent/ui/components/segmented";
+import type { WorkedDays } from "@helpovi/api/schemas/worked";
+import { useTranslation } from "@helpovi/i18n";
+import { Segmented } from "@helpovi/ui/components/segmented";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { BetweenBots } from "@/components/activity/between-bots";

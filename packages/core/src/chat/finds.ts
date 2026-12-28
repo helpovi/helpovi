@@ -1,5 +1,5 @@
-import type { AskedMessage, ChatFinds } from "@novogent/api/schemas/chat-finds";
-import { fileRefKey } from "@novogent/api/schemas/file-ref";
+import type { AskedMessage, ChatFinds } from "@helpovi/api/schemas/chat-finds";
+import { fileRefKey } from "@helpovi/api/schemas/file-ref";
 
 import { dayKey } from "../reader-clock.ts";
 import { safeHref } from "./markdown.ts";

@@ -36,7 +36,7 @@
   "known.streaming": "347b704f",
   "known.streamingNote": "034b0325",
   "known.interim": "4099a480",
-  "known.interimNote": "31cd3d17",
+  "known.interimNote": "77482584",
   "known.footer": "40b25f1d",
   "known.footerNote": "c9c57e10",
   "fast.off": "50accd74",
@@ -78,15 +78,15 @@
   "advanced.notNumber": "c02dc322",
   "advanced.save": "c1db83d1",
   "advanced.openPage": "e00259e9",
-  "advanced.held.action": "d3d5c5ea",
+  "advanced.held.action": "a51ff8af",
   "advanced.held.secret": "61e5e22b",
   "advanced.held.shape": "7e0c7ea9",
   "advanced.held.bot": "e22afcea",
   "advanced.guard.approvals": "748cf1c5",
   "advanced.guard.allowedCommands": "cf9eea5f",
   "advanced.guard.container": "e9391b57",
-  "advanced.guard.suggestions": "4001e563",
-  "advanced.guard.apiHost": "e18830c1",
+  "advanced.guard.suggestions": "a0c8e6ff",
+  "advanced.guard.apiHost": "7dd35503",
   "advanced.guard.remoteAccess": "df1d497f",
-  "advanced.guard.skillWords": "8a228a72"
+  "advanced.guard.skillWords": "62db6c01"
 }

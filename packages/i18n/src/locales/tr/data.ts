@@ -23,7 +23,7 @@ export const data: Catalog["data"] = {
     place: "Nerede",
     file: "Dosyalar içinde {{file}}",
     app: "{{app}} uygulamasının kayıtları",
-    outside: "Novogent dışında",
+    outside: "Helpovi dışında",
     source: "Nereden geliyor",
     freshAt: "En son doğru olduğu an",
     keeper: "Tutan Bot",

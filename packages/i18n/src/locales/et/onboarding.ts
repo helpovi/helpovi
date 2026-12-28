@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Jäta vahele",
   welcome: {
-    title: "Saa tuttavaks: Novogent",
+    title: "Saa tuttavaks: Helpovi",
     body: "Botid teevad töö sinu eest ära, sinu enda arvutis.",
     start: "Alusta",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Sea enda järgi",
     body: "Vali keel ja kujundus. Saad neid seadetes igal ajal muuta.",
     detected: "Võetud selle seadme keelest.",
-    fallback: "Novogent ei räägi veel selle seadme keelt, seega on alguses inglise keel.",
+    fallback: "Helpovi ei räägi veel selle seadme keelt, seega on alguses inglise keel.",
     continue: "Jätka",
   },
   ready: {
     title: "Ettevalmistamine",
-    body: "Novogent ühendub Hermesega.",
+    body: "Helpovi ühendub Hermesega.",
     slow: "Veel käib. Esimene käivitus võib võtta minuti või paar.",
     failedTitle: "Hermesega ei saanud ühendust",
     failedBody:
-      "Novogenti server ei saa Hermesega ühendust. Kontrolli, kas Hermes töötab, ja proovi uuesti.",
+      "Helpovi server ei saa Hermesega ühendust. Kontrolli, kas Hermes töötab, ja proovi uuesti.",
     retry: "Proovi uuesti",
     later: "Jäta praegu vahele",
   },
@@ -43,7 +43,7 @@ export const onboarding: Translated = {
     body: "Sinu esimene vestlus on selle Botiga. Tema nime saad igal ajal muuta.",
   },
   purpose: {
-    title: "Milleks tahad Novogenti kasutada?",
+    title: "Milleks tahad Helpovi kasutada?",
     body: "Sinu valikust sõltuvad menüü ja esimene vestlus Botiga. Kasutada saad kõiki võimalusi.",
     personal: {
       title: "Isiklik abiline",
@@ -96,7 +96,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Sinu tööruumi alles seadistatakse",
-    body: "Novogenti seadistaja pole veel lõpetanud. Kui ta on valmis, läheb see leht ise edasi.",
+    body: "Helpovi seadistaja pole veel lõpetanud. Kui ta on valmis, läheb see leht ise edasi.",
     model: "Veel puudu: mudel, millega Botid mõtlevad.",
     bot: "Põhibot valmistub alles.",
     lookAround: "Vaata ikkagi ringi",

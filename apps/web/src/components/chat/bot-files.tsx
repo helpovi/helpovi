@@ -1,9 +1,9 @@
-import { fileCategory } from "@novogent/api/schemas/file-kinds";
-import type { FolderEntry } from "@novogent/api/schemas/files";
-import { fileSize, nameOf, parentOf, sortEntries, stepToward } from "@novogent/core";
-import { useBotFolder, useCollator } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton, iconButtonVariants } from "@novogent/ui/components/button";
+import { fileCategory } from "@helpovi/api/schemas/file-kinds";
+import type { FolderEntry } from "@helpovi/api/schemas/files";
+import { fileSize, nameOf, parentOf, sortEntries, stepToward } from "@helpovi/core";
+import { useBotFolder, useCollator } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton, iconButtonVariants } from "@helpovi/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Folder, FolderOpen } from "lucide-react";
 import { useEffect, useRef } from "react";

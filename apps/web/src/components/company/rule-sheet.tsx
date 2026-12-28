@@ -4,14 +4,14 @@ import {
   RULE_WHEN_MAX,
   type Rules,
   type RuleView,
-} from "@novogent/api/schemas/rules";
-import { useRuleAuthor, useRuleForm, useWholeRule } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Select } from "@novogent/ui/components/select";
-import { Switch } from "@novogent/ui/components/switch";
+} from "@helpovi/api/schemas/rules";
+import { useRuleAuthor, useRuleForm, useWholeRule } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Select } from "@helpovi/ui/components/select";
+import { Switch } from "@helpovi/ui/components/switch";
 import { Link } from "@tanstack/react-router";
 import { useId } from "react";
 
@@ -22,7 +22,7 @@ import { useRosterWords } from "@/components/roster/words";
 import { ListSkeleton, LoadError, Notice } from "@/components/states";
 import { useBotNames } from "@/lib/use-bot-names";
 
-export { useRuleError } from "@novogent/core/queries";
+export { useRuleError } from "@helpovi/core/queries";
 
 /** One rule in a sheet: a new one, one to change, or one to read when somebody else answers for it. */
 export function RuleSheet({

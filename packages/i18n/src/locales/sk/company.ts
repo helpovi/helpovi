@@ -298,7 +298,7 @@ export const company: Translated = {
       "Rozhodnutia sa teraz nedajú načítať. Skontrolujte, či server beží, a skúste to znova.",
     search: "Nájsť rozhodnutie",
     searchHint: "Boty tu hľadajú podobné prípady, skôr než sa na vás s niečím obrátia.",
-    forOwner: "Na toto môže odpovedať iba vlastník tohto Novogentu.",
+    forOwner: "Na toto môže odpovedať iba vlastník tohto Helpovi.",
     waiting: "Čaká na vás",
     waitingEmpty:
       "Nič na vás nečaká. Keď bude Bot potrebovať vaše rozhodnutie, uvidíte ho tu a príde vám upozornenie.",
@@ -582,7 +582,7 @@ export const company: Translated = {
     intro: "Týmito zásadami sa riadi každý Bot. Zmena preň platí od jeho najbližšej správy.",
     introShort: "Týmito zásadami sa riadi každý Bot.",
     loadError: "Zásady sa teraz nedajú načítať. Skontrolujte, či server beží, a skúste to znova.",
-    neverChanged: "Predvolené nastavenie Novogentu. Zatiaľ ho nikto nezmenil.",
+    neverChanged: "Predvolené nastavenie Helpovi. Zatiaľ ho nikto nezmenil.",
     changedBy: "Posledná zmena: {{name}}, {{when}}",
     changedBySomeone: "Zmenené: {{when}}",
     changes: "Zobraziť všetky zmeny",
@@ -615,8 +615,8 @@ export const company: Translated = {
       personDetail:
         "Všetko, čo je nižšie v časti „Vždy rozhoduje človek“. Bot najprv dokončí ostatnú prácu a potom vám predloží možnosti, svoje odporúčanie, cenu čakania a to, čo urobí, ak neodpoviete.",
       ownWords: "Vaše slová",
-      novogentWords: "Znenie od Novogentu",
-      footer: "Ak chcete ponechať znenie od Novogentu, nechajte úroveň prázdnu.",
+      helpoviWords: "Znenie od Helpovi",
+      footer: "Ak chcete ponechať znenie od Helpovi, nechajte úroveň prázdnu.",
     },
     spend: {
       title: "Výdavky",
@@ -728,7 +728,7 @@ export const company: Translated = {
         people: "Kdekoľvek",
         peopleName: "Kdekoľvek, aj na počítačoch ľudí",
         peopleFooter:
-          "V aplikácii pre počítač môže každý povoliť Botovi prácu na svojom počítači. Novogent sa pri každom Botovi spýta iba raz.",
+          "V aplikácii pre počítač môže každý povoliť Botovi prácu na svojom počítači. Helpovi sa pri každom Botovi spýta iba raz.",
         workspace: "Priestor",
         workspaceName: "Iba na počítačoch pracovného priestoru",
         workspaceFooter:
@@ -740,7 +740,7 @@ export const company: Translated = {
       },
       lead: "Skôr než to zapnete, pozrite si, čo sa zastaví.",
       promise:
-        "Novogent nedá Botom iný počítač, vzdialený sandbox ani cloudový prehliadač. Služby na vyhľadávanie, pripojené služby a proxy používajú vlastné adresy a príkaz sa stále môže pripojiť aj inam.",
+        "Helpovi nedá Botom iný počítač, vzdialený sandbox ani cloudový prehliadač. Služby na vyhľadávanie, pripojené služby a proxy používajú vlastné adresy a príkaz sa stále môže pripojiť aj inam.",
       container:
         "Používa internetovú adresu tohto počítača, ale má vlastný prehliadač a navonok vyzerá ako iné zariadenie.",
       stops: "Čo sa teraz zastaví",
@@ -762,36 +762,36 @@ export const company: Translated = {
       cards_other: "Čakať bude {{count}} otvorených kariet.",
       machine: "Na tento uložený počítač sa nedostane žiadny Bot.",
       unguarded:
-        "Doplnok Novogentu je vypnutý, preto pravidlo nezastaví príkazy ani prehliadač: {{names}}.",
+        "Doplnok Helpovi je vypnutý, preto pravidlo nezastaví príkazy ani prehliadač: {{names}}.",
       unchecked:
-        "Nepodarilo sa zistiť, kde bežia príkazy a prehliadač: {{names}}. Keď to nevie určiť ani doplnok Novogentu, volanie odmietne.",
+        "Nepodarilo sa zistiť, kde bežia príkazy a prehliadač: {{names}}. Keď to nevie určiť ani doplnok Helpovi, volanie odmietne.",
       proxy: "Čo z tohto počítača odchádza, ide cez proxy. Pravidlo na tom nič nemení.",
       turnOn: "Zapnúť",
       on: "Boty odteraz pracujú iba na vlastnom počítači.",
       onWorkspace: "Boty už nepracujú na počítačoch ľudí.",
       off: "Pravidlo je vypnuté. Nič sa nepresunulo ani nereštartovalo.",
       offLater:
-        "Pravidlo je vypnuté, ale Hermes zmenu neprevzal. Kým sa s ním Novogent znova nespojí, vaše Boty budú iné počítače ďalej odmietať.",
+        "Pravidlo je vypnuté, ale Hermes zmenu neprevzal. Kým sa s ním Helpovi znova nespojí, vaše Boty budú iné počítače ďalej odmietať.",
       changed:
         "Medzitým sa zmenilo, čo by sa zastavilo. Pozrite si nový zoznam a potom pravidlo zapnite.",
       failed: "Nepodarilo sa zmeniť pravidlo. Všetko ostáva po starom. Skúste to znova.",
       loadFailed: "Nepodarilo sa zistiť, čo by sa zastavilo.",
       inForce: "V tomto pracovnom priestore pracujú Boty iba na vlastnom počítači.",
       open: "Zobraziť pravidlo",
-      held: "Vaše Boty ďalej pracujú iba na vlastnom počítači. Pravidlo tohto pracovného priestoru povoľuje viac, ale v ich Hermese ešte platí pravidlo z iného Novogentu alebo pravidlo neznámeho pôvodu.",
+      held: "Vaše Boty ďalej pracujú iba na vlastnom počítači. Pravidlo tohto pracovného priestoru povoľuje viac, ale v ich Hermese ešte platí pravidlo z iného Helpovi alebo pravidlo neznámeho pôvodu.",
       heldWorkspace:
-        "Vaše Boty stále nemôžu pracovať na počítačoch ľudí. Pravidlo tohto pracovného priestoru je vypnuté, ale v ich Hermese ešte platí pravidlo z iného Novogentu alebo pravidlo neznámeho pôvodu.",
+        "Vaše Boty stále nemôžu pracovať na počítačoch ľudí. Pravidlo tohto pracovného priestoru je vypnuté, ale v ich Hermese ešte platí pravidlo z iného Helpovi alebo pravidlo neznámeho pôvodu.",
       heldAdvice:
-        "Odstráňte ho, iba ak ho nepotrebuje žiadny iný pracovný priestor. Ak tento Hermes ešte používa iný Novogent, pri najbližšom spustení si svoje pravidlo znova nastaví.",
+        "Odstráňte ho, iba ak ho nepotrebuje žiadny iný pracovný priestor. Ak tento Hermes ešte používa iný Helpovi, pri najbližšom spustení si svoje pravidlo znova nastaví.",
       lift: "Odstrániť toto pravidlo",
       missing:
         "Pravidlo tohto pracovného priestoru je zapnuté, ale v Hermese vašich Botov chýba, preto nezastaví ich príkazy ani prehliadač.",
       missingOthers:
-        "Pravidlo tohto pracovného priestoru je zapnuté, ale v Hermese vašich Botov chýba. Teraz ich obmedzuje iba pravidlo z iného Novogentu alebo pravidlo neznámeho pôvodu.",
+        "Pravidlo tohto pracovného priestoru je zapnuté, ale v Hermese vašich Botov chýba. Teraz ich obmedzuje iba pravidlo z iného Helpovi alebo pravidlo neznámeho pôvodu.",
       missingAdvice:
-        "Ak tieto Boty spúšťa tento Novogent, do minúty tam pravidlo vráti. Ak varovanie nezmizne, spúšťa ich už iný Novogent: zastavte ho alebo zapnite pravidlo aj tam.",
+        "Ak tieto Boty spúšťa tento Helpovi, do minúty tam pravidlo vráti. Ak varovanie nezmizne, spúšťa ich už iný Helpovi: zastavte ho alebo zapnite pravidlo aj tam.",
       unseen:
-        "Pravidlo tohto pracovného priestoru je zapnuté, ale Novogent sa nevie spojiť s Hermesom vašich Botov, a tak nevidí, či tam pravidlo je.",
+        "Pravidlo tohto pracovného priestoru je zapnuté, ale Helpovi sa nevie spojiť s Hermesom vašich Botov, a tak nevidí, či tam pravidlo je.",
       unseenAdvice: "Skontrolujte, či je Hermes na serveri nainštalovaný a či beží.",
       lifted: "Pravidlo je odstránené. Vaše Boty môžu znova pracovať aj na iných počítačoch.",
     },
@@ -813,10 +813,10 @@ export const company: Translated = {
       remove: "Odstrániť pravidlo „{{rule}}“",
       removed: "Odstránené. Boty to znova môžu robiť.",
       removedLater:
-        "Tu odstránené. Kde sa Hermes nedá dosiahnuť, platí ďalej, kým sa k nemu Novogent znova nedostane.",
+        "Tu odstránené. Kde sa Hermes nedá dosiahnuť, platí ďalej, kým sa k nemu Helpovi znova nedostane.",
       added: "Pridané. Platí od ďalšieho volania.",
       later:
-        "Pridané tu. Zatiaľ neplatí všade: k počítaču, na ktorom pracujú vaše Boty, sa nedá dostať. Tam bude platiť, keď sa k nemu Novogent dostane.",
+        "Pridané tu. Zatiaľ neplatí všade: k počítaču, na ktorom pracujú vaše Boty, sa nedá dostať. Tam bude platiť, keď sa k nemu Helpovi dostane.",
       failed: "Nepodarilo sa uložiť. Skúste to znova.",
       full: "Už je tu 100 pravidiel. Najprv niektoré odstráňte.",
       save: "Uložiť pravidlo",
@@ -884,7 +884,7 @@ export const company: Translated = {
         goes: "Toto by prešlo. Žiadne pravidlo to nezastaví.",
         refused: "Toto by odmietlo pravidlo „{{rule}}“.",
         unread:
-          "Toto by sa odmietlo, lebo pravidlá sa na počítači Botov nedajú prečítať. Novogent ich zapíše znova, keď sa nabudúce pripojí.",
+          "Toto by sa odmietlo, lebo pravidlá sa na počítači Botov nedajú prečítať. Helpovi ich zapíše znova, keď sa nabudúce pripojí.",
         failed: "Hermes neodpovedal. Skúste to znova.",
       },
     },
@@ -1077,7 +1077,7 @@ export const company: Translated = {
     by: "Pozastavenie: {{name}}.",
     at: "Pozastavené na serveri · {{time}}.",
     onServer: "Pozastavené na serveri.",
-    holds: "Novogent nepúšťa novú prácu. Čo už beží, sa môže dokončiť.",
+    holds: "Helpovi nepúšťa novú prácu. Čo už beží, sa môže dokončiť.",
     paused: "Pracovný priestor sa pozastavuje.",
     resumed: "Pozastavenie pracovného priestoru je zrušené.",
     requested: "Práca sa pozastavuje",
@@ -1120,7 +1120,7 @@ export const company: Translated = {
     stoppedCount_other: "{{count}} Botov sa zastavilo pre vyčerpaný rozpočet",
     lastFooter: "Každý limit je rozpočet platný na konci mesiaca {{month}}.",
     notRecordedTitle: "Minulý mesiac nie je zaznamenaný",
-    notRecorded: "Novogent uchováva mesačné výdavky od mesiaca, keď ich od Botov prvýkrát načítal.",
+    notRecorded: "Helpovi uchováva mesačné výdavky od mesiaca, keď ich od Botov prvýkrát načítal.",
     loadError: "Rozpočet sa teraz nedá načítať. Skontrolujte, či server beží, a skúste to znova.",
     month: "{{month}}, doteraz",
     companyMonth: "Rozpočet pracovného priestoru · {{month}}",
@@ -1164,7 +1164,7 @@ export const company: Translated = {
     unpriced: "Jeho model využíva predplatné alebo nemá cenu, takže ho tento rozpočet nezastaví.",
     onPlan: "Plán {{service}}:",
     footer:
-      "Výdavky odhaduje Hermes podľa cien jednotlivých modelov, odkedy ich Novogent prvýkrát načítal. Meniť rozpočty a znova spustiť zastaveného Bota môže iba vlastník.",
+      "Výdavky odhaduje Hermes podľa cien jednotlivých modelov, odkedy ich Helpovi prvýkrát načítal. Meniť rozpočty a znova spustiť zastaveného Bota môže iba vlastník.",
     set: "Nastaviť",
     change: "Zmeniť",
     resume: "Znova spustiť",
@@ -1942,13 +1942,13 @@ export const company: Translated = {
       turnedOff: "{{name}}: Bot {{bot}} už nemôže pracovať na počítači tejto osoby",
       used: "{{name}}: Bot {{bot}} použil počítač tejto osoby pri práci na jej správe",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}}: zapnuté automatické bezpečnostné aktualizácie Novogentu",
-      automaticOff: "{{name}}: vypnuté automatické bezpečnostné aktualizácie Novogentu",
-      postponed: "{{name}}: odložená aktualizácia na Novogent {{version}}",
-      asked: "{{name}}: spustená aktualizácia na Novogent {{version}}",
-      installed: "Novogent {{version}} sa nainštaloval namiesto verzie {{from}}",
-      failed: "Novogent {{version}} sa nepodarilo nainštalovať, ďalej beží verzia {{from}}",
+    helpoviUpdate: {
+      automaticOn: "{{name}}: zapnuté automatické bezpečnostné aktualizácie Helpovi",
+      automaticOff: "{{name}}: vypnuté automatické bezpečnostné aktualizácie Helpovi",
+      postponed: "{{name}}: odložená aktualizácia na Helpovi {{version}}",
+      asked: "{{name}}: spustená aktualizácia na Helpovi {{version}}",
+      installed: "Helpovi {{version}} sa nainštaloval namiesto verzie {{from}}",
+      failed: "Helpovi {{version}} sa nepodarilo nainštalovať, ďalej beží verzia {{from}}",
     },
     undoneOwnComputerToast: "Vrátené späť. Pravidlo tohto pracovného priestoru je vypnuté.",
     undoneChannelOwnerToast: "Vrátené späť. Rozhodujú tam tí istí ľudia ako predtým.",
@@ -1973,7 +1973,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} častí sa medzitým zmenilo alebo bolo nedostupných, preto zostali tak, ako sú.",
     someone: "Niekto",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "kto rozhoduje",
       spendLimitCents: "limit výdavkov",

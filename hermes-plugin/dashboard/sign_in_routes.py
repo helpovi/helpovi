@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 router = APIRouter()
 
 _spec = importlib.util.spec_from_file_location(
-    "novogent_plugin_sign_ins", Path(__file__).resolve().parent.parent / "sign_ins.py"
+    "helpovi_plugin_sign_ins", Path(__file__).resolve().parent.parent / "sign_ins.py"
 )
 sign_ins = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sign_ins)

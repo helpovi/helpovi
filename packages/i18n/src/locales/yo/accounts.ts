@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "Bot àtilẹ̀wá",
   },
   loadError: "Módẹ́lì kò ṣí báyìí. Rí i dájú pé Hermes ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
-  readOnly: "Ẹni tó ṣètò Novogent nìkan ló lè yí módẹ́lì àti olùpèsè padà.",
+  readOnly: "Ẹni tó ṣètò Helpovi nìkan ló lè yí módẹ́lì àti olùpèsè padà.",
   defaultTitle: "Módẹ́lì àtilẹ̀wá",
   defaultNone: "Kò tíì sí",
   defaultFooter:
@@ -141,7 +141,7 @@ export const accounts: Translated = {
     credentialsTitle: "Kọ́kọ́rọ́ àti àkáǹtì",
     credentialsFooter:
       "Àwọn yìí ni Hermes ń lò fún {{name}}. Tí ọ̀kan bá dé ààlà, á bọ́ sórí èyí tó kàn fúnra rẹ̀.",
-    credentialsNone: "Kì í ṣe inú Novogent ni a ti ṣètò rẹ̀, ibi tí a ti ṣe é ni a ti ń ṣàkóso rẹ̀.",
+    credentialsNone: "Kì í ṣe inú Helpovi ni a ti ṣètò rẹ̀, ibi tí a ti ṣe é ni a ti ń ṣàkóso rẹ̀.",
     account: "Àkáǹtì tó wọlé",
     credentialState: {
       ok: "Ó ti ṣe tán",
@@ -201,7 +201,7 @@ export const accounts: Translated = {
   disconnectTitle: "Ṣé o fẹ́ já ìsopọ̀ {{name}}?",
   disconnectBody: "Àwọn Bot lórí kọ̀ǹpútà yìí kò ní lè lo módẹ́lì rẹ̀ títí o fi máa tún un so pọ̀.",
   disconnectBodyCurrent:
-    "{{bot}} ń lò ó báyìí. Novogent máa gbé {{bot}} lọ sórí olùpèsè mìíràn tí o ti so pọ̀.",
+    "{{bot}} ń lò ó báyìí. Helpovi máa gbé {{bot}} lọ sórí olùpèsè mìíràn tí o ti so pọ̀.",
   disconnectFailed: "Ìsopọ̀ {{name}} kò já. Tún gbìyànjú.",
   disconnected: "Ìsopọ̀ {{name}} ti já",
   pictures: "Jẹ́ kí àwọn Bot máa ya àwòrán",
@@ -267,7 +267,7 @@ export const accounts: Translated = {
     show: "Fi kọ́kọ́rọ́ hàn",
     hide: "Bo kọ́kọ́rọ́ mọ́lẹ̀",
     getAt: "Gba kọ́kọ́rọ́ ní {{host}}",
-    privacy: "Kọ́kọ́rọ́ náà máa lọ sọ́dọ̀ Hermes lórí kọ̀ǹpútà tí ò ń ṣètò. Novogent kò ní fi í hàn mọ́.",
+    privacy: "Kọ́kọ́rọ́ náà máa lọ sọ́dọ̀ Hermes lórí kọ̀ǹpútà tí ò ń ṣètò. Helpovi kò ní fi í hàn mọ́.",
     connect: "So pọ̀",
     checking: "Ń yẹ kọ́kọ́rọ́ náà wò…",
     rejected: "Kọ́kọ́rọ́ yẹn kò ṣiṣẹ́. Yẹ̀ ẹ́ wò, kí o sì tún gbìyànjú.",

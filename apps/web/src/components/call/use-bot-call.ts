@@ -1,6 +1,6 @@
-import { spokenLog } from "@novogent/core";
-import { useBotCall as useSharedBotCall } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { spokenLog } from "@helpovi/core";
+import { useBotCall as useSharedBotCall } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { useEffect, useRef } from "react";
 
 import { useShell } from "@/components/shell/shell-context";

@@ -13,7 +13,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Kërkon një kalendar Google",
     signInMail: "Llogaria Gmail kërkon hyrje të re",
     signInCalendar: "Kalendari Google kërkon hyrje të re",
-    askOwner: "Kërkoji një pronari të këtij Novogent ta lidhë.",
+    askOwner: "Kërkoji një pronari të këtij Helpovi ta lidhë.",
     unread: "Llogaritë nuk u kontrolluan dot",
     done: "E konfiguruar tashmë me {{bots}}",
   },
@@ -94,7 +94,7 @@ export const readyJobs: Translated = {
       "T’i shikojë ky Bot herë pas here llogaritë e tua të lidhura dhe të të thotë çfarë të pret?",
     does: "I lexon emailet dhe kalendarin e lidhur dhe çdo herë ngre e shumta një kartë, vetëm për ty.",
     never:
-      "Gjatë një kontrolli Novogent refuzon gjithçka tjetër: nuk dërgon asgjë, nuk ndryshon asgjë dhe nuk hap asnjë sajt. Mund të lërë një draft në kutinë tënde postare.",
+      "Gjatë një kontrolli Helpovi refuzon gjithçka tjetër: nuk dërgon asgjë, nuk ndryshon asgjë dhe nuk hap asnjë sajt. Mund të lërë një draft në kutinë tënde postare.",
     cost: "Çdo kontroll përdor pak nga llogaria jote AI, çdo ditë.",
     often: "Sa herë në ditë?",
     times_one: "Një herë",
@@ -139,9 +139,9 @@ export const readyJobs: Translated = {
     loadError: "Kjo faqe nuk ngarkohet dot tani. Provo përsëri.",
     learn: {
       title: "Mëso nga emailet që ke dërguar",
-      text: "Novogent lexon {{count}} biseda ku je përgjigjur, ndalet dhe të tregon çfarë mësoi. Ti e mban, e ndryshon a e fshin çdo pjesë. Asnjë Bot nuk përdor diçka që nuk e ke mbajtur.",
+      text: "Helpovi lexon {{count}} biseda ku je përgjigjur, ndalet dhe të tregon çfarë mësoi. Ti e mban, e ndryshon a e fshin çdo pjesë. Asnjë Bot nuk përdor diçka që nuk e ke mbajtur.",
       privacy:
-        "Këto emaile i lexon shërbimi AI që përdor {{bot}}. Novogent më parë fsheh adresat, numrat e gjatë dhe emrat që njeh, dhe nuk ruan asnjë email.",
+        "Këto emaile i lexon shërbimi AI që përdor {{bot}}. Helpovi më parë fsheh adresat, numrat e gjatë dhe emrat që njeh, dhe nuk ruan asnjë email.",
       mailbox: "Kutia postare",
       by: "Cilat biseda?",
       byLabel: "Një etiketë",
@@ -163,7 +163,7 @@ export const readyJobs: Translated = {
       ask: "Asnjë nga Botët e tu nuk ka ende kuti postare. Kërkoji një pronari të kësaj hapësire pune ta lidhë.",
       open: "Hap lidhjet",
       notOwn:
-        "Novogent nuk e dallon dot nëse {{mailbox}} është e jotja, dhe leximin e lejon vetëm personi që hyri në kutinë postare. Nëse është e jotja, hiqe te Lidhjet dhe hyr përsëri vetë.",
+        "Helpovi nuk e dallon dot nëse {{mailbox}} është e jotja, dhe leximin e lejon vetëm personi që hyri në kutinë postare. Nëse është e jotja, hiqe te Lidhjet dhe hyr përsëri vetë.",
       notOwnAsk:
         "Në kutinë postare që përdorin Botët e tu hyri dikush tjetër, dhe leximin e lejon vetëm ai person. Kutitë postare i lidhin pronarët e kësaj hapësire pune.",
       nameless:
@@ -205,16 +205,16 @@ export const readyJobs: Translated = {
     forgotten: "U fshi gjithçka e mësuar nga emailet e tua.",
     offer: {
       title: "Të mësojë si përgjigjesh?",
-      text: "Novogent mund të lexojë 30 biseda ku je përgjigjur, që draftet të tingëllojnë si ti. Ti zgjedh cilat dhe kontrollon çfarë mësoi. Ato emaile i lexon shërbimi AI i Botit.",
+      text: "Helpovi mund të lexojë 30 biseda ku je përgjigjur, që draftet të tingëllojnë si ti. Ti zgjedh cilat dhe kontrollon çfarë mësoi. Ato emaile i lexon shërbimi AI i Botit.",
       open: "Shiko si punon",
       notNow: "Jo tani",
     },
     trouble: {
       signIn: "Hyrja në këtë kuti postare ka mbaruar. Hyr përsëri te Lidhjet e Botit.",
       unreadable:
-        "Shërbimi i emailit nuk dha një përgjigje që Novogent mund ta lexonte. Provo përsëri.",
+        "Shërbimi i emailit nuk dha një përgjigje që Helpovi mund ta lexonte. Provo përsëri.",
       account:
-        "U përgjigj një kuti postare tjetër nga ajo që zgjodhe, prandaj Novogent u ndal dhe nuk ruajti asgjë.",
+        "U përgjigj një kuti postare tjetër nga ajo që zgjodhe, prandaj Helpovi u ndal dhe nuk ruajti asgjë.",
       signedOut:
         "Llogaria AI e këtij Boti nuk ka hyrje të vlefshme. Hyr përsëri te Cilësimet > Modelet.",
       model: "Shërbimi AI i Botit nuk dha një përgjigje të përdorshme. Provo përsëri.",

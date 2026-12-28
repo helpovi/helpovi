@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Hoppa över",
   welcome: {
-    title: "Möt Novogent",
+    title: "Möt Helpovi",
     body: "Botar som jobbar åt dig, på din egen dator.",
     start: "Kom igång",
   },
@@ -11,16 +11,15 @@ export const onboarding: Translated = {
     title: "Gör det till ditt",
     body: "Välj språk och utseende. Du kan ändra dem när som helst i Inställningar.",
     detected: "Hämtat från enhetens språk.",
-    fallback: "Novogent finns inte på enhetens språk än, så det börjar på engelska.",
+    fallback: "Helpovi finns inte på enhetens språk än, så det börjar på engelska.",
     continue: "Fortsätt",
   },
   ready: {
     title: "Förbereder…",
-    body: "Novogent ansluter till Hermes.",
+    body: "Helpovi ansluter till Hermes.",
     slow: "Det pågår fortfarande. Första starten kan ta någon minut.",
     failedTitle: "Hermes gick inte att nå",
-    failedBody:
-      "Novogents server når inte Hermes. Kontrollera att Hermes är igång och försök igen.",
+    failedBody: "Helpovis server når inte Hermes. Kontrollera att Hermes är igång och försök igen.",
     retry: "Försök igen",
     later: "Hoppa över så länge",
   },
@@ -43,7 +42,7 @@ export const onboarding: Translated = {
     body: "Det är den här Boten du chattar med först. Du kan ändra namnet när som helst.",
   },
   purpose: {
-    title: "Vad vill du använda Novogent till?",
+    title: "Vad vill du använda Helpovi till?",
     body: "Ditt val formar menyn och den första chatten med din Bot. Du kan använda alla funktioner oavsett vad du väljer.",
     personal: {
       title: "Personlig assistent",
@@ -97,7 +96,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Arbetsytan görs fortfarande i ordning",
-    body: "Den som installerade Novogent är inte klar än. Sidan går vidare av sig själv när allt är på plats.",
+    body: "Den som installerade Helpovi är inte klar än. Sidan går vidare av sig själv när allt är på plats.",
     model: "Återstår: en modell som Botarna kan tänka med.",
     bot: "Huvudboten görs fortfarande i ordning.",
     lookAround: "Se dig omkring ändå",

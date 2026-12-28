@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "ingat honcho mengingat lupakan",
       server: "hermes kondisi penyimpanan disk pembaruan",
       deleted: "sampah urungkan kembalikan pulihkan",
-      about: "novogent versi lisensi yang baru",
+      about: "helpovi versi lisensi yang baru",
     },
     home: "beranda awal utama daftar chat home",
     settings: "preferensi opsi penampilan setelan",

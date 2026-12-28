@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { decision } from "@novogent/db/schema/company";
-import { orgMember } from "@novogent/db/schema/organization";
+import { decision } from "@helpovi/db/schema/company";
+import { orgMember } from "@helpovi/db/schema/organization";
 
 import { testGrant, testPerson } from "../access/access.fixtures";
 import { recordAuthority } from "../access/authority";

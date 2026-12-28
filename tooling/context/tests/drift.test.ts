@@ -9,7 +9,7 @@ const EXEMPLAR = "packages/widgets/src/router.ts";
 
 const root = createWorkspace({
   [EXEMPLAR]: "export const widgetsRouter = {};\n",
-  ".agents/skills/novogent/references/api.md": "# API\n",
+  ".agents/skills/helpovi/references/api.md": "# API\n",
   "tooling/context/patterns.yaml": `- id: two-paths
   title: two paths
   applies: ["packages/*/src/**"]
@@ -25,7 +25,7 @@ const root = createWorkspace({
   reference: missing
 `,
 });
-process.env.NOVOGENT_CTX_ROOT = root;
+process.env.HELPOVI_CTX_ROOT = root;
 
 const { runCheck } = await import("../src/check");
 const { readMemories, today, writeMemory, writeMemoryForced } = await import("../src/memory/store");
@@ -68,7 +68,7 @@ describe("drift gate", () => {
       writeMemory({
         id: "unknown-scope",
         type: "trap",
-        scope: ["@novogent/nowhere", "packages/nowhere/**"],
+        scope: ["@helpovi/nowhere", "packages/nowhere/**"],
         title: "Unknown scope",
         fact: "A fact.",
         why: "Because.",
@@ -77,7 +77,7 @@ describe("drift gate", () => {
     ).toEqual([]);
     const { errors } = runCheck(index);
     expect(errors).toContain(
-      "docs/memory/unknown-scope.md: scope names unknown package @novogent/nowhere",
+      "docs/memory/unknown-scope.md: scope names unknown package @helpovi/nowhere",
     );
     expect(errors).toContain(
       "docs/memory/unknown-scope.md: scope path does not exist packages/nowhere",

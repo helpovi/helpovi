@@ -19,7 +19,7 @@ export const computer: Translated = {
   setup: {
     title: "Ṣètò kọ̀ǹpútà fún àwọn Bot rẹ",
     body: "Bot kọ̀ọ̀kan máa ní desktop kékeré tirẹ̀ lórí sáfà, bíi 200 MB, ẹ̀ẹ̀kan péré la máa fi sórí ẹ̀rọ. Lẹ́yìn náà, wàá lè máa wo bí wọ́n ṣe ń ṣiṣẹ́, kí o sì gba ìṣàkóso nígbà tí wọ́n bá nílò rẹ.",
-    member: "{{name}} kò tíì ní kọ̀ǹpútà. Ẹni tó ṣètò Novogent lè fi í kún un láti ojú ìwé yìí.",
+    member: "{{name}} kò tíì ní kọ̀ǹpútà. Ẹni tó ṣètò Helpovi lè fi í kún un láti ojú ìwé yìí.",
     whatTitle: "Ohun tó máa wọ sáfà",
     what: "Ojú ẹ̀rọ àfarawé àti desktop fẹ́ẹ́rẹ́ (TigerVNC àti Xfce) láti ọ̀dọ̀ package manager sáfà náà fúnra rẹ̀. Kò sí ohun tó máa ṣiṣẹ́ títí kọ̀ǹpútà Bot kan á fi wà ní títàn.",
     start: "Ṣètò",
@@ -182,7 +182,7 @@ export const computer: Translated = {
     needs: {
       docker: "Ó nílò Docker tàbí Podman tó ń ṣiṣẹ́ lórí sáfà.",
       dockerUnreachable:
-        "Docker kò ṣeé dé láti ibi tí Novogent ti ń ṣiṣẹ́ níbí, bí àpẹẹrẹ láti inú container tí kò ní Docker tirẹ̀.",
+        "Docker kò ṣeé dé láti ibi tí Helpovi ti ń ṣiṣẹ́ níbí, bí àpẹẹrẹ láti inú container tí kò ní Docker tirẹ̀.",
       ssh: "Ó nílò àdírẹ́sì kọ̀ǹpútà kejì àti orúkọ àkáǹtì tó máa fi wọlé.",
       modal: "Ó nílò kọ́kọ́rọ́ àkáǹtì Modal lórí sáfà.",
       daytona: "Ó nílò kọ́kọ́rọ́ àkáǹtì Daytona lórí sáfà.",

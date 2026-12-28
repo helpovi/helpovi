@@ -1,6 +1,6 @@
-import { hostOf, isAllowedOrigin } from "@novogent/core/server-address";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
+import { hostOf, isAllowedOrigin } from "@helpovi/core/server-address";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
 import { type Href, router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 

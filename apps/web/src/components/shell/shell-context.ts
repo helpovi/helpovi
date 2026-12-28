@@ -1,12 +1,12 @@
-import type { ChatWidth, SpeechLanguage } from "@novogent/api/schemas/appearance";
+import type { ChatWidth, SpeechLanguage } from "@helpovi/api/schemas/appearance";
 import type {
   AccessRequestsState,
   GroupsState,
   RosterFilter,
   RosterLayout,
   RosterState,
-} from "@novogent/core";
-import type { GiveStart, Naming } from "@novogent/core/queries";
+} from "@helpovi/core";
+import type { GiveStart, Naming } from "@helpovi/core/queries";
 import { createContext, useContext } from "react";
 
 import type { MentionMember } from "@/components/chat/mention";

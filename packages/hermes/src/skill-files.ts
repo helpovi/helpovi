@@ -132,7 +132,7 @@ export async function skillFileEntries(folder: string): Promise<SkillFileEntry[]
 }
 
 /** The file in a company skill's folder that says it is for chosen Bots: a new Bot starts with it off. */
-export const CHOSEN_BOTS = ".novogent-chosen-bots";
+export const CHOSEN_BOTS = ".helpovi-chosen-bots";
 
 /** Whether a company skill is for chosen Bots, by its folder. */
 export const isForChosenBots = (folder: string): Promise<boolean> =>

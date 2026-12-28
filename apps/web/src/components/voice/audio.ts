@@ -1,4 +1,4 @@
-import { Meter } from "@novogent/core";
+import { Meter } from "@helpovi/core";
 import { useEffect, useState } from "react";
 
 /** Browsers lend the microphone only to secure pages (https, or this computer). */

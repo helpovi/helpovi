@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Measurement } from "@novogent/api/schemas/goals";
+import type { Measurement } from "@helpovi/api/schemas/goals";
 
 import { scorecardShare } from "./reports.ts";
 

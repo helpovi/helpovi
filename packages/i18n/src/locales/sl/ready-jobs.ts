@@ -13,7 +13,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Potrebuje Google Koledar",
     signInMail: "Račun Gmail potrebuje novo prijavo",
     signInCalendar: "Google Koledar potrebuje novo prijavo",
-    askOwner: "Prosite lastnika tega Novogenta, naj ga poveže.",
+    askOwner: "Prosite lastnika tega Helpovija, naj ga poveže.",
     unread: "Računov ni bilo mogoče preveriti",
     done: "Že nastavljeno: {{bots}}",
   },
@@ -99,7 +99,7 @@ export const readyJobs: Translated = {
     question: "Naj ta Bot občasno pregleda vaše povezane račune in vam pove, kaj vas čaka?",
     does: "Bere povezano pošto in koledar ter vsakič predlaga največ eno kartico, samo za vas.",
     never:
-      "Novogent pri pregledu zavrne vse drugo: nič ne pošlje, ničesar ne spremeni in ne odpre nobene spletne strani. V vašem nabiralniku lahko pusti osnutek.",
+      "Helpovi pri pregledu zavrne vse drugo: nič ne pošlje, ničesar ne spremeni in ne odpre nobene spletne strani. V vašem nabiralniku lahko pusti osnutek.",
     cost: "Vsak pregled vsak dan porabi nekaj vašega računa umetne inteligence.",
     often: "Kako pogosto na dan?",
     times_one: "{{count}}-krat",
@@ -148,9 +148,9 @@ export const readyJobs: Translated = {
     loadError: "Te strani trenutno ni mogoče naložiti. Poskusite znova.",
     learn: {
       title: "Učenje iz poslane pošte",
-      text: "Novogent prebere pogovore, v katerih ste odgovorili ({{count}}), se ustavi in pokaže, kaj se je naučil. Vsak del obdržite, spremenite ali izbrišete. Noben Bot ne uporabi ničesar, česar niste obdržali.",
+      text: "Helpovi prebere pogovore, v katerih ste odgovorili ({{count}}), se ustavi in pokaže, kaj se je naučil. Vsak del obdržite, spremenite ali izbrišete. Noben Bot ne uporabi ničesar, česar niste obdržali.",
       privacy:
-        "Ta sporočila prebere storitev umetne inteligence, ki jo uporablja {{bot}}. Novogent najprej skrije naslove, dolge številke in imena, ki jih prepozna, in ne shrani nobenega sporočila.",
+        "Ta sporočila prebere storitev umetne inteligence, ki jo uporablja {{bot}}. Helpovi najprej skrije naslove, dolge številke in imena, ki jih prepozna, in ne shrani nobenega sporočila.",
       mailbox: "Nabiralnik",
       by: "Kateri pogovori?",
       byLabel: "Oznaka",
@@ -171,7 +171,7 @@ export const readyJobs: Translated = {
       ask: "Noben od vaših Botov še nima nabiralnika. Prosite lastnika tega delovnega prostora, naj ga poveže.",
       open: "Odpri povezave",
       notOwn:
-        "Novogent ne more ugotoviti, da je {{mailbox}} vaš, prebrati pa ga lahko dovoli samo tisti, ki se je prijavil vanj. Če je vaš, ga odstranite pod »Povezave« in se prijavite sami.",
+        "Helpovi ne more ugotoviti, da je {{mailbox}} vaš, prebrati pa ga lahko dovoli samo tisti, ki se je prijavil vanj. Če je vaš, ga odstranite pod »Povezave« in se prijavite sami.",
       notOwnAsk:
         "V nabiralnik, ki ga uporabljajo vaši Boti, se je prijavil nekdo drug in le ta oseba lahko dovoli branje. Nabiralnike povezujejo lastniki tega delovnega prostora.",
       nameless:
@@ -217,16 +217,16 @@ export const readyJobs: Translated = {
     forgotten: "Vse, naučeno iz vaše pošte, je izbrisano.",
     offer: {
       title: "Naj se nauči, kako odgovarjate?",
-      text: "Novogent lahko prebere 30 pogovorov, v katerih ste odgovorili, da bodo osnutki zveneli kot vi. Izberete, katere, in preverite, kaj se je naučil. Ta sporočila prebere storitev umetne inteligence Bota.",
+      text: "Helpovi lahko prebere 30 pogovorov, v katerih ste odgovorili, da bodo osnutki zveneli kot vi. Izberete, katere, in preverite, kaj se je naučil. Ta sporočila prebere storitev umetne inteligence Bota.",
       open: "Poglejte, kako deluje",
       notNow: "Ne zdaj",
     },
     trouble: {
       signIn: "Prijava v ta nabiralnik je potekla. Znova se prijavite pri Botu pod »Povezave«.",
       unreadable:
-        "E-poštna storitev ni dala odgovora, ki bi ga Novogent lahko prebral. Poskusite znova.",
+        "E-poštna storitev ni dala odgovora, ki bi ga Helpovi lahko prebral. Poskusite znova.",
       account:
-        "Odzval se je drug nabiralnik, kot ste ga izbrali, zato se je Novogent ustavil in ni ničesar obdržal.",
+        "Odzval se je drug nabiralnik, kot ste ga izbrali, zato se je Helpovi ustavil in ni ničesar obdržal.",
       signedOut:
         "Račun umetne inteligence tega Bota ni prijavljen. Znova se prijavite v Nastavitve > Modeli.",
       model: "Storitev umetne inteligence Bota ni dala uporabnega odgovora. Poskusite znova.",

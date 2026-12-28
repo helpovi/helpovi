@@ -1,5 +1,5 @@
-import type { CompanySummary, PlanView, TemplateCatalogView } from "@novogent/api/schemas/plans";
-import { useLanguage, useTranslation } from "@novogent/i18n";
+import type { CompanySummary, PlanView, TemplateCatalogView } from "@helpovi/api/schemas/plans";
+import { useLanguage, useTranslation } from "@helpovi/i18n";
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 
 import { useApi } from "./api.ts";

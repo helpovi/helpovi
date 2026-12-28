@@ -1,7 +1,7 @@
-import type { MessagingOverview } from "@novogent/api/schemas/messaging";
-import { useMessagingGateway } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { buttonVariants } from "@novogent/ui/components/button";
+import type { MessagingOverview } from "@helpovi/api/schemas/messaging";
+import { useMessagingGateway } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants } from "@helpovi/ui/components/button";
 import { Power, RotateCw } from "lucide-react";
 import type { ReactNode } from "react";
 

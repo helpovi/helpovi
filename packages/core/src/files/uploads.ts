@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { FolderEntry } from "@novogent/api/schemas/files";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { FolderEntry } from "@helpovi/api/schemas/files";
 
 import { uploadFile } from "./upload.ts";
 

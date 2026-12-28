@@ -251,7 +251,7 @@ export const company: Translated = {
       "Vendimet nuk ngarkohen dot tani. Kontrollo nëse serveri po punon, pastaj provo përsëri.",
     search: "Kërko një vendim",
     searchHint: "Botët kërkojnë këtu raste të ngjashme para se të të sjellin një vendim.",
-    forOwner: "Vetëm një pronar i këtij Novogent mund t’i përgjigjet këtij vendimi.",
+    forOwner: "Vetëm një pronar i këtij Helpovi mund t’i përgjigjet këtij vendimi.",
     waiting: "Në pritje për ty",
     waitingEmpty:
       "Nuk të pret asgjë. Kur një Bot ka nevojë për vendimin tënd, do ta shohësh këtu dhe si njoftim.",
@@ -529,7 +529,7 @@ export const company: Translated = {
     introShort: "Çdo Bot punon sipas këtyre rregullave.",
     loadError:
       "Politika nuk ngarkohet dot tani. Kontrollo nëse serveri po punon, pastaj provo përsëri.",
-    neverChanged: "Vlerat e parazgjedhura të Novogent. Ende nuk i ka ndryshuar askush.",
+    neverChanged: "Vlerat e parazgjedhura të Helpovi. Ende nuk i ka ndryshuar askush.",
     changedBy: "E ndryshoi {{name}}, {{when}}",
     changedBySomeone: "U ndryshua, {{when}}",
     changes: "Shiko të gjitha ndryshimet",
@@ -560,8 +560,8 @@ export const company: Translated = {
       personDetail:
         "Gjithçka në listën më poshtë shkon gjithmonë te një njeri. Boti mbaron më parë pjesën tjetër të punës, pastaj të sjell mundësitë, rekomandimin e vet, sa kushton pritja dhe çfarë do të bëjë nëse nuk përgjigjesh.",
       ownWords: "Fjalët e tua",
-      novogentWords: "Teksti i Novogent",
-      footer: "Lëre bosh një nivel për të mbajtur tekstin e Novogent.",
+      helpoviWords: "Teksti i Helpovi",
+      footer: "Lëre bosh një nivel për të mbajtur tekstin e Helpovi.",
     },
     spend: {
       title: "Shpenzimet",
@@ -668,7 +668,7 @@ export const company: Translated = {
         people: "Kudo",
         peopleName: "Kudo, edhe në kompjuterët personalë të njerëzve",
         peopleFooter:
-          "Në aplikacionin për kompjuter, çdo njeri mund të lejojë një Bot të punojë në kompjuterin e tij personal. Novogent e pyet një herë për çdo Bot.",
+          "Në aplikacionin për kompjuter, çdo njeri mund të lejojë një Bot të punojë në kompjuterin e tij personal. Helpovi e pyet një herë për çdo Bot.",
         workspace: "Hapësira",
         workspaceName: "Vetëm në kompjuterët e hapësirës së punës",
         workspaceFooter:
@@ -680,7 +680,7 @@ export const company: Translated = {
       },
       lead: "Shiko çfarë ndalet para se ta aktivizosh.",
       promise:
-        "Novogent nuk u jep Botëve as kompjuter tjetër, as mjedis të izoluar në distancë, as shfletues në cloud. Shërbimet e kërkimit, shërbimet e lidhura dhe një proxy përdorin adresat e veta, ndërsa një komandë mund të lidhet ende diku tjetër.",
+        "Helpovi nuk u jep Botëve as kompjuter tjetër, as mjedis të izoluar në distancë, as shfletues në cloud. Shërbimet e kërkimit, shërbimet e lidhura dhe një proxy përdorin adresat e veta, ndërsa një komandë mund të lidhet ende diku tjetër.",
       container:
         "Përdor adresën e internetit të këtij kompjuteri, por ka shfletuesin e vet dhe duket si një pajisje tjetër.",
       stops: "Çfarë ndalet tani",
@@ -698,35 +698,35 @@ export const company: Translated = {
       cards_other: "Mbeten në pritje {{count}} karta të hapura.",
       machine: "Asnjë Bot nuk lidhet dot me këtë kompjuter të ruajtur.",
       unguarded:
-        "Plugini i Novogent është joaktiv, ndaj rregulli nuk i ndal dot komandat dhe shfletuesin te: {{names}}.",
+        "Plugini i Helpovi është joaktiv, ndaj rregulli nuk i ndal dot komandat dhe shfletuesin te: {{names}}.",
       unchecked:
-        "Nuk u kontrollua dot ku punojnë komandat dhe shfletuesi te: {{names}}. Kur plugini i Novogent nuk e dallon dot vendin, e refuzon thirrjen.",
+        "Nuk u kontrollua dot ku punojnë komandat dhe shfletuesi te: {{names}}. Kur plugini i Helpovi nuk e dallon dot vendin, e refuzon thirrjen.",
       proxy: "Çdo gjë që del nga ky kompjuter kalon nga një proxy. Rregulli nuk e ndryshon këtë.",
       turnOn: "Aktivizoje",
       on: "Tani Botët punojnë vetëm në kompjuterin e vet.",
       onWorkspace: "Botët nuk punojnë më në kompjuterët personalë të njerëzve.",
       off: "Rregulli u çaktivizua. Asgjë nuk u zhvendos dhe asgjë nuk u rinis.",
       offLater:
-        "Rregulli u çaktivizua, por Hermes nuk e mori ndryshimin. Botët vazhdojnë ta zbatojnë derisa Novogent të lidhet përsëri me Hermes.",
+        "Rregulli u çaktivizua, por Hermes nuk e mori ndryshimin. Botët vazhdojnë ta zbatojnë derisa Helpovi të lidhet përsëri me Hermes.",
       changed: "Ajo që ndalet ka ndryshuar. Shiko listën e re, pastaj aktivizoje rregullin.",
       failed: "Rregulli nuk u ndryshua dhe gjithçka mbeti si më parë. Provo përsëri.",
       loadFailed: "Nuk u lexua dot çfarë do të ndalej.",
       inForce: "Në këtë hapësirë pune, Botët punojnë vetëm në kompjuterin e vet.",
       open: "Shiko rregullin",
-      held: "Botët e tu punojnë ende vetëm në kompjuterin e vet. Rregulli i kësaj hapësire pune lejon më shumë, por te Hermes i tyre ka ende një rregull nga një Novogent tjetër ose me origjinë të panjohur.",
+      held: "Botët e tu punojnë ende vetëm në kompjuterin e vet. Rregulli i kësaj hapësire pune lejon më shumë, por te Hermes i tyre ka ende një rregull nga një Helpovi tjetër ose me origjinë të panjohur.",
       heldWorkspace:
-        "Botët e tu ende nuk punojnë dot në kompjuterët personalë të njerëzve. Rregulli i kësaj hapësire pune është joaktiv, por te Hermes i tyre ka ende një rregull nga një Novogent tjetër ose me origjinë të panjohur.",
+        "Botët e tu ende nuk punojnë dot në kompjuterët personalë të njerëzve. Rregulli i kësaj hapësire pune është joaktiv, por te Hermes i tyre ka ende një rregull nga një Helpovi tjetër ose me origjinë të panjohur.",
       heldAdvice:
-        "Hiqe vetëm nëse nuk i duhet asnjë hapësire tjetër pune. Një Novogent që e përdor ende këtë Hermes e vendos përsëri rregullin e vet herën tjetër që niset.",
+        "Hiqe vetëm nëse nuk i duhet asnjë hapësire tjetër pune. Një Helpovi që e përdor ende këtë Hermes e vendos përsëri rregullin e vet herën tjetër që niset.",
       lift: "Hiq atë rregull",
       missing:
         "Rregulli i kësaj hapësire pune është aktiv, por mungon te Hermes i Botëve të tu, ndaj nuk i ndal komandat dhe shfletuesin e tyre.",
       missingOthers:
-        "Rregulli i kësaj hapësire pune është aktiv, por mungon te Hermes i Botëve të tu. Tani ata i ndal vetëm një rregull nga një Novogent tjetër ose me origjinë të panjohur.",
+        "Rregulli i kësaj hapësire pune është aktiv, por mungon te Hermes i Botëve të tu. Tani ata i ndal vetëm një rregull nga një Helpovi tjetër ose me origjinë të panjohur.",
       missingAdvice:
-        "Nëse këta Botë punojnë me këtë Novogent, rregulli kthehet brenda një minute. Nëse ky paralajmërim nuk zhduket, Botët tani punojnë me një Novogent tjetër: ndale atë ose aktivizoje rregullin edhe atje.",
+        "Nëse këta Botë punojnë me këtë Helpovi, rregulli kthehet brenda një minute. Nëse ky paralajmërim nuk zhduket, Botët tani punojnë me një Helpovi tjetër: ndale atë ose aktivizoje rregullin edhe atje.",
       unseen:
-        "Rregulli i kësaj hapësire pune është aktiv, por Hermes i Botëve të tu nuk i përgjigjet Novogent, ndaj nuk dihet nëse rregulli është edhe atje.",
+        "Rregulli i kësaj hapësire pune është aktiv, por Hermes i Botëve të tu nuk i përgjigjet Helpovi, ndaj nuk dihet nëse rregulli është edhe atje.",
       unseenAdvice: "Kontrollo nëse Hermes është i instaluar dhe po punon në server.",
       lifted: "Ai rregull u hoq. Botët e tu mund të punojnë përsëri në kompjuterë të tjerë.",
     },
@@ -748,10 +748,10 @@ export const company: Translated = {
       remove: "Hiq “{{rule}}”",
       removed: "U hoq. Botët mund ta bëjnë përsëri këtë.",
       removedLater:
-        "U hoq këtu. Vlen ende aty ku Hermes nuk përgjigjet, derisa Novogent të lidhet përsëri me të.",
+        "U hoq këtu. Vlen ende aty ku Hermes nuk përgjigjet, derisa Helpovi të lidhet përsëri me të.",
       added: "U shtua. Vlen që nga thirrja tjetër.",
       later:
-        "U shtua këtu. Nuk vlen ende kudo: një kompjuter ku punojnë Botët e tu nuk përgjigjet. Atje vlen sapo Novogent të lidhet me të.",
+        "U shtua këtu. Nuk vlen ende kudo: një kompjuter ku punojnë Botët e tu nuk përgjigjet. Atje vlen sapo Helpovi të lidhet me të.",
       failed: "Kjo nuk u ruajt. Provo përsëri.",
       full: "Ka tashmë 100 rregulla. Hiq një më parë.",
       save: "Ruaj rregullin",
@@ -819,7 +819,7 @@ export const company: Translated = {
         goes: "Kjo do të kalonte. Nuk e ndal asnjë rregull.",
         refused: "Këtë do ta refuzonte “{{rule}}”.",
         unread:
-          "Kjo do të refuzohej, sepse rregullat nuk lexohen dot në kompjuterin e Botëve. Novogent i shkruan përsëri kur të lidhet herën tjetër.",
+          "Kjo do të refuzohej, sepse rregullat nuk lexohen dot në kompjuterin e Botëve. Helpovi i shkruan përsëri kur të lidhet herën tjetër.",
         failed: "Hermes nuk u përgjigj. Provo përsëri.",
       },
     },
@@ -987,7 +987,7 @@ export const company: Translated = {
     by: "E vuri në pauzë {{name}}.",
     at: "U vu në pauzë nga serveri · {{time}}.",
     onServer: "U vu në pauzë nga serveri.",
-    holds: "Novogent nuk lejon punë të reja. Puna e nisur mund të mbarojë.",
+    holds: "Helpovi nuk lejon punë të reja. Puna e nisur mund të mbarojë.",
     paused: "U kërkua pauzë për hapësirën e punës.",
     resumed: "Pauza e hapësirës së punës u hoq.",
     requested: "Pauza u kërkua",
@@ -1029,7 +1029,7 @@ export const company: Translated = {
     lastFooter: "Çdo kufi është buxheti siç ishte kur mbaroi muaji {{month}}.",
     notRecordedTitle: "Muaji i kaluar nuk u regjistrua",
     notRecorded:
-      "Novogent i ruan shpenzimet mujore që nga muaji kur i lexoi për herë të parë te Botët.",
+      "Helpovi i ruan shpenzimet mujore që nga muaji kur i lexoi për herë të parë te Botët.",
     loadError:
       "Buxheti nuk ngarkohet dot tani. Kontrollo nëse serveri po punon, pastaj provo përsëri.",
     month: "{{month}}, deri tani",
@@ -1071,7 +1071,7 @@ export const company: Translated = {
     unpriced: "Modeli i tij punon me abonim ose nuk ka çmim, ndaj ky buxhet nuk e ndal dot.",
     onPlan: "Abonimi {{service}}:",
     footer:
-      "Shpenzimet janë vlerësim i Hermes sipas çmimeve të çdo modeli, që nga koha kur Novogent i lexoi për herë të parë. Vetëm pronari i ndryshon buxhetet dhe e lë një Bot të ndalur të punojë përsëri.",
+      "Shpenzimet janë vlerësim i Hermes sipas çmimeve të çdo modeli, që nga koha kur Helpovi i lexoi për herë të parë. Vetëm pronari i ndryshon buxhetet dhe e lë një Bot të ndalur të punojë përsëri.",
     set: "Cakto",
     change: "Ndrysho",
     resume: "Vazhdo",
@@ -1813,13 +1813,13 @@ export const company: Translated = {
       turnedOff: "{{name}} nuk e lejon më Botin {{bot}} në kompjuterin e vet personal",
       used: "Për një mesazh, {{bot}} përdori kompjuterin personal që ka {{name}}",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} aktivizoi përditësimet automatike të sigurisë për Novogent",
-      automaticOff: "{{name}} çaktivizoi përditësimet automatike të sigurisë për Novogent",
-      postponed: "{{name}} shtyu përditësimin në Novogent {{version}}",
-      asked: "{{name}} nisi instalimin e Novogent {{version}}",
-      installed: "Novogent {{version}} u instalua në vend të versionit {{from}}",
-      failed: "Novogent {{version}} nuk u instalua, vazhdon të punojë versioni {{from}}",
+    helpoviUpdate: {
+      automaticOn: "{{name}} aktivizoi përditësimet automatike të sigurisë për Helpovi",
+      automaticOff: "{{name}} çaktivizoi përditësimet automatike të sigurisë për Helpovi",
+      postponed: "{{name}} shtyu përditësimin në Helpovi {{version}}",
+      asked: "{{name}} nisi instalimin e Helpovi {{version}}",
+      installed: "Helpovi {{version}} u instalua në vend të versionit {{from}}",
+      failed: "Helpovi {{version}} nuk u instalua, vazhdon të punojë versioni {{from}}",
     },
     undoneOwnComputerToast: "Ndryshimi u zhbë. Rregulli i kësaj hapësire pune është joaktiv.",
     undoneChannelOwnerToast: "Ndryshimi u zhbë. Atje vendosin të njëjtët njerëz si më parë.",
@@ -1836,7 +1836,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} pjesë kanë ndryshuar ndërkohë ose nuk u arritën, ndaj mbetën siç janë.",
     someone: "Dikush",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "kush vendos",
       spendLimitCents: "kufiri i shpenzimeve",

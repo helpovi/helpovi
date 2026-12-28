@@ -1,5 +1,5 @@
-import { writtenOut } from "@novogent/api/schemas/written-out";
-import { useTranslation } from "@novogent/i18n";
+import { writtenOut } from "@helpovi/api/schemas/written-out";
+import { useTranslation } from "@helpovi/i18n";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 

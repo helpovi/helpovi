@@ -67,7 +67,7 @@ export const notifications: Catalog["notifications"] = {
     },
     serverOff: {
       title: "{{name}} saat {{time}} itibarıyla yanıt vermiyor",
-      unnamed: "Novogent’in saat {{time}} itibarıyla yanıt vermiyor",
+      unnamed: "Helpovi’nin saat {{time}} itibarıyla yanıt vermiyor",
       body: "Sunucusu kapanmış ya da internetsiz kalmış olabilir.",
     },
     decisionTitle: "{{bot}} senin kararını bekliyor",
@@ -154,23 +154,23 @@ export const notifications: Catalog["notifications"] = {
     title: "Bildirimler",
     toggle: "Bildirimler",
     about:
-      "Bir Bot işini bitirdiğinde, seni beklediğinde ya da bir rutinden haber getirdiğinde Novogent sana haber verir; uygulama kapalıyken de.",
+      "Bir Bot işini bitirdiğinde, seni beklediğinde ya da bir rutinden haber getirdiğinde Helpovi sana haber verir; uygulama kapalıyken de.",
     android:
       "Anında gelmeleri için Android ayarlarında tarayıcının pil kullanımını Kısıtlanmamış yap.",
     blocked:
-      "Novogent’in bildirimleri engelli. Tarayıcının bu siteye ait ayarlarından izin ver, sonra burayı aç.",
-    insecure: "Bildirimler güvenli bir adres ister. Açmak için Novogent’i https adresinden aç.",
+      "Helpovi’nin bildirimleri engelli. Tarayıcının bu siteye ait ayarlarından izin ver, sonra burayı aç.",
+    insecure: "Bildirimler güvenli bir adres ister. Açmak için Helpovi’yi https adresinden aç.",
     desktop:
       "Masaüstü uygulaması, açıkken bildirimleri buradaki seçimlerine göre kendisi gösterir.",
-    unsupported: "Bu tarayıcı Novogent’ten bildirim alamıyor.",
-    homeScreenPhone: "Bu iPhone’da almak için Novogent’i Ana Ekran’a ekle.",
-    homeScreenPad: "Bu iPad’de almak için Novogent’i Ana Ekran’a ekle.",
+    unsupported: "Bu tarayıcı Helpovi’den bildirim alamıyor.",
+    homeScreenPhone: "Bu iPhone’da almak için Helpovi’yi Ana Ekran’a ekle.",
+    homeScreenPad: "Bu iPad’de almak için Helpovi’yi Ana Ekran’a ekle.",
     homeScreenSteps:
-      "Paylaş’a, sonra Ana Ekrana Ekle’ye dokun. Novogent’i Ana Ekran’dan aç ve bildirimleri buradan aç.",
+      "Paylaş’a, sonra Ana Ekrana Ekle’ye dokun. Helpovi’yi Ana Ekran’dan aç ve bildirimleri buradan aç.",
     noPush:
       "Bu tarayıcı bildirimlere kaydolamadı. Gizli bir penceredeysen normal bir pencerede dene.",
     unreachable:
-      "Bildirimleri açmak için Novogent’e ulaşılamadı. Bağlantını kontrol et, sonra tekrar dene.",
+      "Bildirimleri açmak için Helpovi’ye ulaşılamadı. Bağlantını kontrol et, sonra tekrar dene.",
     loadError: "Bildirim ayarların yüklenemedi.",
     test: "Deneme bildirimi gönder",
     testNote: "Geldiklerini görmek için bu cihaza gider.",
@@ -224,9 +224,9 @@ export const notifications: Catalog["notifications"] = {
       title: "Aramalar",
       toggle: "Bot’lar beni arayabilir",
       off: "Hiçbir Bot burada seni aramaz.",
-      on: "Novogent’in açık olduğu yerde çalar, sessiz saatlerde hiç çalmaz.",
+      on: "Helpovi’nin açık olduğu yerde çalar, sessiz saatlerde hiç çalmaz.",
       onOwnQuiet:
-        "Novogent’in açık olduğu yerde çalar. Sessiz saatlerde yalnız önemli bir şey için.",
+        "Helpovi’nin açık olduğu yerde çalar. Sessiz saatlerde yalnız önemli bir şey için.",
       asked: "Aramasını istediğimde",
       askedNote: "Örneğin “bitince beni ara”.",
       notAskedBots: "İstediğini söyleyerek artık arayamayan Bot’lar",
@@ -259,11 +259,11 @@ export const notifications: Catalog["notifications"] = {
     serverOff: {
       title: "Sunucu kapalıyken",
       toggle: "Sunucu kapanınca iPhone’uma haber ver",
-      off: "Novogent yaklaşık 17 dakika yanıt vermezse iPhone’un ya da iPad’in haber verir.",
+      off: "Helpovi yaklaşık 17 dakika yanıt vermezse iPhone’un ya da iPad’in haber verir.",
       on: "Açık. Yaklaşık 17 dakika yanıt gelmezse iPhone’un ya da iPad’in haber verir.",
       starting: "Açık. Bildirim hizmeti ilk mesajı henüz almadı.",
       noPhone:
-        "Bunun için bir iPhone ya da iPad’de Novogent uygulaması gerekir; orada bildirimler açık olmalı.",
+        "Bunun için bir iPhone ya da iPad’de Helpovi uygulaması gerekir; orada bildirimler açık olmalı.",
       missing: "iPhone bildirim hizmeti bunu henüz sunmuyor.",
       unreachable: "iPhone bildirim hizmeti şu anda yanıt vermiyor.",
       sleeps:

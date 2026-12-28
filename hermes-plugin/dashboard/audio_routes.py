@@ -30,7 +30,7 @@ router = APIRouter(prefix="/audio")
 def _load_voice():
     # Hermes loads this file by its path, so the plugin's voice module loads the same way.
     path = Path(__file__).resolve().parent.parent / "voice.py"
-    spec = importlib.util.spec_from_file_location("novogent_plugin_voice", path)
+    spec = importlib.util.spec_from_file_location("helpovi_plugin_voice", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -95,7 +95,7 @@ async def transcribe(recording: Recording) -> dict:
         raise HTTPException(status_code=413, detail="Audio recording is too large")
 
     with tempfile.NamedTemporaryFile(
-        prefix="novogent-voice-", suffix=_audio_extension_for_mime(mime), delete=False
+        prefix="helpovi-voice-", suffix=_audio_extension_for_mime(mime), delete=False
     ) as file:
         file.write(audio)
         path = file.name

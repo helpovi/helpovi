@@ -1,8 +1,8 @@
-import type { AppAskState, AppSummary } from "@novogent/api/schemas/apps";
-import { useAppAsking, useAskLimitsForm } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+import type { AppAskState, AppSummary } from "@helpovi/api/schemas/apps";
+import { useAppAsking, useAskLimitsForm } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 import { Coins, Sparkles } from "lucide-react";
 import { useState, type FormEvent } from "react";
 

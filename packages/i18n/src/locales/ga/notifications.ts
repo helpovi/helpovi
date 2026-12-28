@@ -169,24 +169,24 @@ export const notifications: Translated = {
     title: "Fógraí",
     toggle: "Fógraí",
     about:
-      "Cuireann Novogent in iúl duit nuair a chríochnaíonn Bot, nuair a bhíonn sé ag fanacht leat nó nuair a bhíonn scéal nua ó ghnáthamh, fiú agus an aip dúnta.",
+      "Cuireann Helpovi in iúl duit nuair a chríochnaíonn Bot, nuair a bhíonn sé ag fanacht leat nó nuair a bhíonn scéal nua ó ghnáthamh, fiú agus an aip dúnta.",
     android:
       "Chun iad a fháil láithreach, téigh go socruithe Android agus roghnaigh “Unrestricted” d’úsáid ceallraí do bhrabhsálaí.",
     blocked:
-      "Tá cosc ar fhógraí ó Novogent. Ceadaigh iad i socruithe do bhrabhsálaí don suíomh seo, agus cuir é seo ar siúl ansin.",
+      "Tá cosc ar fhógraí ó Helpovi. Ceadaigh iad i socruithe do bhrabhsálaí don suíomh seo, agus cuir é seo ar siúl ansin.",
     insecure:
-      "Teastaíonn seoladh slán d’fhógraí. Oscail Novogent ag a sheoladh https chun iad a chur ar siúl.",
+      "Teastaíonn seoladh slán d’fhógraí. Oscail Helpovi ag a sheoladh https chun iad a chur ar siúl.",
     desktop:
       "Taispeánann an aip deisce fógraí í féin fad atá sí ag rith, de réir do roghanna anseo.",
-    unsupported: "Ní féidir leis an mbrabhsálaí seo fógraí a fháil ó Novogent.",
-    homeScreenPhone: "Chun iad a fháil ar an iPhone seo, cuir Novogent ar do scáileán baile.",
-    homeScreenPad: "Chun iad a fháil ar an iPad seo, cuir Novogent ar do scáileán baile.",
+    unsupported: "Ní féidir leis an mbrabhsálaí seo fógraí a fháil ó Helpovi.",
+    homeScreenPhone: "Chun iad a fháil ar an iPhone seo, cuir Helpovi ar do scáileán baile.",
+    homeScreenPad: "Chun iad a fháil ar an iPad seo, cuir Helpovi ar do scáileán baile.",
     homeScreenSteps:
-      "Tapáil “Share”, ansin “Add to Home Screen”. Oscail Novogent ón scáileán baile agus cuir fógraí ar siúl anseo.",
+      "Tapáil “Share”, ansin “Add to Home Screen”. Oscail Helpovi ón scáileán baile agus cuir fógraí ar siúl anseo.",
     noPush:
       "Níorbh fhéidir leis an mbrabhsálaí seo clárú le haghaidh fógraí. Má tá tú i bhfuinneog phríobháideach, triail gnáthfhuinneog.",
     unreachable:
-      "Níl Novogent ag freagairt, mar sin níor cuireadh ar siúl iad. Féach an bhfuil ceangal agat agus bain triail eile as.",
+      "Níl Helpovi ag freagairt, mar sin níor cuireadh ar siúl iad. Féach an bhfuil ceangal agat agus bain triail eile as.",
     loadError: "Níorbh fhéidir na socruithe fógraí a lódáil.",
     test: "Seol fógra trialach",
     testNote: "Chuig an ngléas seo, chun a fheiceáil an dtagann siad.",
@@ -247,9 +247,9 @@ export const notifications: Translated = {
       title: "Glaonna",
       toggle: "Lig do Bhotanna glaoch orm",
       off: "Ní ghlaonn aon Bhot ort anseo.",
-      on: "Tagann glaonna cibé áit a bhfuil Novogent oscailte, ach ní thagann siad riamh le linn uaireanta ciúnais.",
+      on: "Tagann glaonna cibé áit a bhfuil Helpovi oscailte, ach ní thagann siad riamh le linn uaireanta ciúnais.",
       onOwnQuiet:
-        "Tagann glaonna cibé áit a bhfuil Novogent oscailte. Le linn uaireanta ciúnais, ní thagann siad ach faoi rud tábhachtach.",
+        "Tagann glaonna cibé áit a bhfuil Helpovi oscailte. Le linn uaireanta ciúnais, ní thagann siad ach faoi rud tábhachtach.",
       asked: "Nuair a iarraim glao",
       askedNote: "Mar shampla, “glaoigh orm nuair a bheidh sé déanta”.",
       notAskedBots: "Botanna nach nglaonn a thuilleadh nuair a iarrann tú",

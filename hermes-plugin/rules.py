@@ -1,7 +1,7 @@
 """How the people of a workspace want their Bots to work, told to a Bot in its conversation.
 
 People write working rules for everyone, for a team, for one Bot or for themselves (ADR-030). Which of
-them hold depends on whose turn it is, so the Novogent server answers for each one, and the note
+them hold depends on whose turn it is, so the Helpovi server answers for each one, and the note
 (notes.py) goes in again only when that answer changed. A routine's run and a card's get them too, and
 so does a helper a Bot hands a step to: it holds what its Bot's turn holds.
 
@@ -17,10 +17,10 @@ from pathlib import Path
 
 from . import company, notes, turns
 
-TAG = "novogent-rules"
+TAG = "helpovi-rules"
 WAIT_S = 5
 COPIES = "rules"
-AWAY = "The Novogent server does not answer. These are the rules as of {when}.\n\n"
+AWAY = "The Helpovi server does not answer. These are the rules as of {when}.\n\n"
 
 # What the helpers of each running session hold, by session: a helper's own session is new to the
 # server, and it starts in the process of the session that briefed it.
@@ -45,7 +45,7 @@ def ask(session_id="", turn_id="") -> dict | None:
 
 
 def _copy() -> Path:
-    return company._root() / "novogent" / COPIES / f"{company._profile()}.md"
+    return company._root() / "helpovi" / COPIES / f"{company._profile()}.md"
 
 
 def keep_copy(text: str) -> None:

@@ -1,4 +1,4 @@
-import { BOT_CHAT, readConversationsWith } from "@novogent/auth/conversations";
+import { BOT_CHAT, readConversationsWith } from "@helpovi/auth/conversations";
 
 import type { CompanySource } from "../company/installations";
 import type { SharedRoster } from "../schemas/roster";

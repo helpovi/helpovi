@@ -2,8 +2,8 @@ import {
   startsWhenSchema,
   type StartKind,
   type StartsWhen,
-} from "@novogent/api/schemas/routine-starts";
-import { routineWatchSchema, type Routine } from "@novogent/api/schemas/routines";
+} from "@helpovi/api/schemas/routine-starts";
+import { routineWatchSchema, type Routine } from "@helpovi/api/schemas/routines";
 
 // What starts a routine besides its time, as the new-routine and edit forms pick it: a ready start
 // at a connected app, a watched page or a call of another service. The form keeps what was typed;

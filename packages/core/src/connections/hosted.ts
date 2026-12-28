@@ -1,5 +1,5 @@
-import { foldText } from "@novogent/api/schemas/fold-text";
-import type { HostedAccount, HostedApp, HostedTool } from "@novogent/api/schemas/hosted-apps";
+import { foldText } from "@helpovi/api/schemas/fold-text";
+import type { HostedAccount, HostedApp, HostedTool } from "@helpovi/api/schemas/hosted-apps";
 
 /**
  * Apps most people look for, first. It only orders what Hermes lists: an app missing there never

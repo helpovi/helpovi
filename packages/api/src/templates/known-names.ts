@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { appRecord } from "@novogent/db/schema/apps";
-import { user } from "@novogent/db/schema/auth";
+import type { Database } from "@helpovi/db";
+import { appRecord } from "@helpovi/db/schema/apps";
+import { user } from "@helpovi/db/schema/auth";
 import { and, desc, eq } from "drizzle-orm";
 
 import type { KnownNames } from "./private-details";

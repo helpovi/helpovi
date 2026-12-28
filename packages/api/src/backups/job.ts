@@ -7,7 +7,7 @@ import {
   dueAt,
   readBackupSettings,
   runBackup,
-} from "@novogent/installer/backup";
+} from "@helpovi/installer/backup";
 
 import type { CompanyHermes } from "../company/installations";
 import { streamFrom } from "../live/stream";

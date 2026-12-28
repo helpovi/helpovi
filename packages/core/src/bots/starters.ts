@@ -1,4 +1,4 @@
-import { STARTERS_MAX, type Starter } from "@novogent/api/schemas/starters";
+import { STARTERS_MAX, type Starter } from "@helpovi/api/schemas/starters";
 
 const BLANK: Starter = { label: "", message: "" };
 

@@ -1,5 +1,5 @@
-import { type Editing, useEntryEdit } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { type Editing, useEntryEdit } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 
 import { MoveSheet, NameSheet } from "./sheets";
 

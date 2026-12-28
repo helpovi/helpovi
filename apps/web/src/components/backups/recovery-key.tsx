@@ -1,6 +1,6 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Switch } from "@novogent/ui/components/switch";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Switch } from "@helpovi/ui/components/switch";
 import { Check, Copy, Download, TriangleAlert } from "lucide-react";
 import { useId, useState } from "react";
 

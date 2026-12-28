@@ -3,8 +3,8 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
-import { goal, project } from "@novogent/db/schema/goals";
-import { groups, profiles, skillWriting, type HermesHub } from "@novogent/hermes";
+import { goal, project } from "@helpovi/db/schema/goals";
+import { groups, profiles, skillWriting, type HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 import { and, eq, isNull } from "drizzle-orm";
 
@@ -22,7 +22,7 @@ import { budgetDesk } from "../company/budget";
 import { goalDesk } from "../company/goals";
 import { discoverBots, profileName } from "../company/identity";
 import { organizationDesk } from "../company/organization";
-import { type Actor } from "@novogent/db/audit";
+import { type Actor } from "@helpovi/db/audit";
 import {
   ApprovalsNeedAPerson,
   changePolicy,

@@ -1,5 +1,5 @@
 /*
- * Novogent design tokens (.agents/skills/novogent/references/web-ui/design-system.md, motion.md).
+ * Helpovi design tokens (.agents/skills/helpovi/references/web-ui/design-system.md, motion.md).
  * Raw tokens are --ng-*; Tailwind utilities are mapped in @theme below (bg-bg, text-ink, bg-accent, …).
  * Dark: the system setting, unless html has class "light"/"dark" or data-theme="light"/"dark".
  * `.scheme-dark` gives a subtree the dark palette in either theme: the navigation frame is black in
@@ -69,7 +69,7 @@
   --ng-highlight: oklch(0.913 0.185 118);
   --ng-highlight-ink: oklch(0.179 0.006 286);
   /*
-   * The antenna ball of Novogent's mark (NOVOGENT_MARK in index.ts): the highlight's lime on a dark
+   * The antenna ball of Helpovi's mark (HELPOVI_MARK in index.ts): the highlight's lime on a dark
    * ground; on a light one the lime fades, so the ball takes it darkened to 3:1 on white.
    */
   --ng-mark: oklch(0.64 0.17 126);
@@ -276,7 +276,7 @@
 /*
  * The tokens derived from the ink. A custom property resolves where it is declared, so these are
  * declared again wherever the ink changes (a `.scheme-dark` or `.scheme-page` subtree, say);
- * otherwise a subtree would inherit the page's ink. The accent is the ink: Novogent's controls are
+ * otherwise a subtree would inherit the page's ink. The accent is the ink: Helpovi's controls are
  * monochrome, and the only colours on screen are the Bots' faces, the lime highlight, the status
  * colours, the focus blue and the mark.
  */
@@ -590,7 +590,7 @@
 }
 
 /*
- * Novogent's own utilities. `@utility` (not plain classes) so variants work on them:
+ * Helpovi's own utilities. `@utility` (not plain classes) so variants work on them:
  * `not-first:separator-t` draws the separator between rows of a list.
  */
 @utility text-shimmer {

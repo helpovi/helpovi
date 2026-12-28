@@ -1,4 +1,4 @@
-import { meetings, type HermesHub } from "@novogent/hermes";
+import { meetings, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 // One call a person sent a Bot to, run on the home of that Bot. The company server decided who may,

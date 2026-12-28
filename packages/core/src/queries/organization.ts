@@ -1,7 +1,7 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { BudgetRule, BudgetState } from "@novogent/api/schemas/budget";
-import type { HandOverResult, Organization, OrgMember } from "@novogent/api/schemas/organization";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { BudgetRule, BudgetState } from "@helpovi/api/schemas/budget";
+import type { HandOverResult, Organization, OrgMember } from "@helpovi/api/schemas/organization";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { generateOperationKey } from "@orpc/tanstack-query";
 import { type QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";

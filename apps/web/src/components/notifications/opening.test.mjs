@@ -155,11 +155,11 @@ test("a missed call's note denies the claim for its Bot without opening the app"
 
 test("activation and sign-out discard unbound or pending taps", async (t) => {
   const { start, shown } = browser(t);
-  const old = await caches.open("novogent-opening");
-  await old.put("/novogent-opening", Response.json({ id: "old", href, at: Date.now() }));
+  const old = await caches.open("helpovi-opening");
+  await old.put("/helpovi-opening", Response.json({ id: "old", href, at: Date.now() }));
   const worker = start();
   await worker.activate();
-  assert.equal(await (await caches.open("novogent-opening")).match("/novogent-opening"), undefined);
+  assert.equal(await (await caches.open("helpovi-opening")).match("/helpovi-opening"), undefined);
   await worker.push(note);
   await worker.click(shown[0]);
   await forgetOpenings();

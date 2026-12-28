@@ -6,7 +6,7 @@ export const readiness: Translated = {
   introMember: "Wat deze installatie heeft en wat er nog ontbreekt. Een eigenaar maakt de rest af.",
   ask: "{{main}} de rest laten instellen",
   draft:
-    "Maak de installatie van Novogent af: controleer hoe ver alles is, stel in wat je kunt en vertel me wat alleen ik kan doen.",
+    "Maak de installatie van Helpovi af: controleer hoe ver alles is, stel in wat je kunt en vertel me wat alleen ik kan doen.",
   failed: "Het overzicht van de installatie laden lukt nu niet.",
   allSet: "Alles wat nodig is, is ingesteld.",
   todo_one: "{{count}} te doen",
@@ -30,7 +30,7 @@ export const readiness: Translated = {
     again: "Opnieuw beginnen met instellen",
     startLine:
       "{{main}} begint met een stuk werk voor je en brengt de rest naar voren als het ertoe doet.",
-    draft: "Laten we verdergaan met het instellen van Novogent.",
+    draft: "Laten we verdergaan met het instellen van Helpovi.",
     failed: "Dat is niet gelukt en er is niets gewijzigd. Probeer het opnieuw.",
   },
   groups: {
@@ -84,9 +84,9 @@ export const readiness: Translated = {
     memoryOutside: "Uit. Op deze server koppel je een geheugendienst die ergens anders draait.",
     memorySettingUp: "Wordt ingesteld op deze server.",
     memorySetupFailed: "Instellen op deze server is mislukt.",
-    remoteReady: "Novogent is overal bereikbaar.",
+    remoteReady: "Helpovi is overal bereikbaar.",
     remoteLan: "Alleen op dit netwerk.",
-    remoteLocal: "Novogent is alleen op deze computer bereikbaar.",
+    remoteLocal: "Helpovi is alleen op deze computer bereikbaar.",
     remoteNotInstalled: "Dit stel je in op de plek waar deze server draait.",
     backupsReady: "Aan, met een kopie buiten deze computer.",
     backupsNoKey: "Uit tot de herstelsleutel is gemaakt.",
@@ -111,8 +111,8 @@ export const readiness: Translated = {
     hermesUpdateElsewhere:
       "Er is een nieuwere versie. Bijwerken gebeurt op de plek waar Hermes draait.",
     hermesUntested:
-      "Up-to-date voor deze Novogent. Er is een nieuwere versie, maar die is nog niet getest.",
-    hermesAffects: "Met de geïnstalleerde versie werken sommige onderdelen van Novogent niet.",
+      "Up-to-date voor deze Helpovi. Er is een nieuwere versie, maar die is nog niet getest.",
+    hermesAffects: "Met de geïnstalleerde versie werken sommige onderdelen van Helpovi niet.",
     messagingNone: "Niets gekoppeld.",
     messagingConnected_one: "{{count}} app gekoppeld.",
     messagingConnected_other: "{{count}} apps gekoppeld.",

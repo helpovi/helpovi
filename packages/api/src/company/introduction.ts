@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { invitation } from "@novogent/db/schema/invitations";
+import type { Database } from "@helpovi/db";
+import { invitation } from "@helpovi/db/schema/invitations";
 import { and, eq } from "drizzle-orm";
 
 import type { Person, ServerContext } from "../context";

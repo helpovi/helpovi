@@ -1,8 +1,8 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
-import { loadDiagram } from "@novogent/ui-native/frame-code";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
+import { loadDiagram } from "@helpovi/ui-native/frame-code";
 import { Check, Code, Copy, Workflow } from "lucide-react-native";
 import { memo, useEffect, useMemo, useState } from "react";
 import { Pressable, View } from "react-native";

@@ -8,13 +8,13 @@ export const settings = {
     start: "Repair the connection",
     running: "Repairing…",
     reason: "What Hermes says",
-    done: "Repaired. Novogent reaches Hermes again.",
-    restarting: "Repaired. Novogent is restarting to use it…",
-    notDone: "Novogent still can’t reach Hermes. The last steps above say why.",
+    done: "Repaired. Helpovi reaches Hermes again.",
+    restarting: "Repaired. Helpovi is restarting to use it…",
+    notDone: "Helpovi still can’t reach Hermes. The last steps above say why.",
     failed: "The repair stopped before it finished. Try it again.",
-    notInstalled: "This server doesn’t run from an installation Novogent can repair.",
+    notInstalled: "This server doesn’t run from an installation Helpovi can repair.",
   },
-  readOnly: "Only the person who set up Novogent can change this.",
+  readOnly: "Only the person who set up Helpovi can change this.",
   mainBot: {
     fallback: "Your main Bot",
   },
@@ -128,7 +128,7 @@ export const settings = {
     choose: "Choose a picture",
     change: "Change",
     remove: "Remove",
-    unreadable: "Novogent can’t read that file as a picture. Choose a PNG, JPEG, WebP or SVG.",
+    unreadable: "Helpovi can’t read that file as a picture. Choose a PNG, JPEG, WebP or SVG.",
   },
   profile: {
     title: "Profile",
@@ -159,27 +159,27 @@ export const settings = {
   backups: {
     title: "Backups",
     intro:
-      "On your schedule, Novogent backs up the workspace’s records, accounts, working folder and memory. It also backs up the Bots, conversations and routines on each connected computer.",
+      "On your schedule, Helpovi backs up the workspace’s records, accounts, working folder and memory. It also backs up the Bots, conversations and routines on each connected computer.",
     unavailable:
-      "This server runs without an installation folder, so it makes no backups. Stop Novogent and copy its data folder yourself.",
+      "This server runs without an installation folder, so it makes no backups. Stop Helpovi and copy its data folder yourself.",
     unavailableRestore:
-      "To go back to an earlier state, stop Novogent, put the data folder back from your own copy, and start it again.",
+      "To go back to an earlier state, stop Helpovi, put the data folder back from your own copy, and start it again.",
     off: {
       title: "Back up the workspace on a schedule",
-      body: "Each backup is encrypted with a recovery key that only you keep. Without the key nobody opens a backup, Novogent included.",
+      body: "Each backup is encrypted with a recovery key that only you keep. Without the key nobody opens a backup, Helpovi included.",
       start: "Turn on backups",
     },
     key: {
       title: "Your recovery key",
-      body: "Keep it in a password manager, or print it and store it safely. It opens every backup made from now on. Novogent doesn’t keep it and can’t show it again.",
+      body: "Keep it in a password manager, or print it and store it safely. It opens every backup made from now on. Helpovi doesn’t keep it and can’t show it again.",
       replacing:
         "Backups made before keep opening only with the old key. Keep the old one until they’re gone.",
       copy: "Copy",
       copied: "Copied",
       save: "Save as file",
-      fileName: "novogent-recovery-key.txt",
+      fileName: "helpovi-recovery-key.txt",
       fileText:
-        "# Novogent recovery key\n# It opens the backups made with it: novogent restore --key-file <this file>, or age -d -i <this file>.\n{{key}}\n",
+        "# Helpovi recovery key\n# It opens the backups made with it: helpovi restore --key-file <this file>, or age -d -i <this file>.\n{{key}}\n",
       saved: "I saved the recovery key",
       turnOn: "Turn on backups",
       useNew: "Use the new key",
@@ -197,7 +197,7 @@ export const settings = {
     },
     steps: {
       hermes: "Backing up the Bots",
-      database: "Backing up Novogent’s records",
+      database: "Backing up Helpovi’s records",
       memory: "Backing up memory",
       archive: "Encrypting the backup",
       folder: "Copying it to the folder",
@@ -210,7 +210,7 @@ export const settings = {
       changed:
         "Bots were working while the backup was made, so no backup was kept. Try again when they’re done.",
       hermes: "Hermes couldn’t back itself up. Check that it’s running, then try again.",
-      database: "Novogent’s records couldn’t be read.",
+      database: "Helpovi’s records couldn’t be read.",
       archive: "The backup couldn’t be written. Check the free disk space on the server.",
     },
     missingMachines:
@@ -219,16 +219,16 @@ export const settings = {
       "Memory’s database isn’t in the last backup because memory’s service wasn’t running. Settings, Memory shows it.",
     missingHermesFiles: "Hermes left a few files out of the last backup; the rest is in it.",
     missingMemoryElsewhere:
-      "Memory runs as a service of its own that Novogent can’t back up from here, so its database isn’t in the backup. Back it up where it runs. A restore leaves it as it is.",
+      "Memory runs as a service of its own that Helpovi can’t back up from here, so its database isn’t in the backup. Back it up where it runs. A restore leaves it as it is.",
     sameVolume:
-      "Novogent runs in a container, and these backups are in the same volume as the workspace. If that volume is lost, so are they. Set up Copy to S3 storage below, or download a backup and keep it somewhere else.",
+      "Helpovi runs in a container, and these backups are in the same volume as the workspace. If that volume is lost, so are they. Set up Copy to S3 storage below, or download a backup and keep it somewhere else.",
     leftOut: {
       title: "Not in a backup",
       signIns:
         "The sites Bots are signed in to in their browser. After a restore, sign them in again.",
       downloads:
         "What Bots’ tools can download again, such as local models, programs and caches. The first use after a restore takes longer.",
-      memory: "The database of a memory service that Novogent doesn’t run itself.",
+      memory: "The database of a memory service that Helpovi doesn’t run itself.",
     },
     folderFailed: "The last backup couldn’t be copied into the folder.",
     s3Failed: "The last backup couldn’t be uploaded to the storage.",
@@ -273,12 +273,12 @@ export const settings = {
       footer:
         "A folder on the server’s computer, such as another disk or a folder a sync app uploads. Each backup is copied there too.",
       label: "Folder",
-      hint: "The full path of a folder that exists, as /mnt/backup/novogent",
+      hint: "The full path of a folder that exists, as /mnt/backup/helpovi",
       none: "None",
       save: "Save",
       remove: "Stop copying",
       unwritable:
-        "Novogent can’t write to this folder. Check that it exists and that the server may write to it.",
+        "Helpovi can’t write to this folder. Check that it exists and that the server may write to it.",
     },
     s3: {
       title: "Copy to S3 storage",
@@ -291,7 +291,7 @@ export const settings = {
       regionHint: "auto for Cloudflare R2",
       bucket: "Bucket",
       prefix: "Folder in the bucket",
-      prefixHint: "Optional, ending with /, as novogent/",
+      prefixHint: "Optional, ending with /, as helpovi/",
       accessKeyId: "Access key ID",
       secretAccessKey: "Secret access key",
       secretKept: "Leave empty to keep the saved one",
@@ -311,31 +311,31 @@ export const settings = {
     restore: {
       title: "Restore",
       footer:
-        "Novogent backs up this server first so you can undo the restore. Restoring replaces workspace data and signs everyone out. A Bot taken from someone after the backup stays taken from them. On a new computer only owners keep their Bots at first. Undo under “Recent changes to the chart” in Organization gives everyone theirs back at once.",
+        "Helpovi backs up this server first so you can undo the restore. Restoring replaces workspace data and signs everyone out. A Bot taken from someone after the backup stays taken from them. On a new computer only owners keep their Bots at first. Undo under “Recent changes to the chart” in Organization gives everyone theirs back at once.",
       pairing:
-        "On each paired computer, open the Novogent desktop app. Use that computer’s own archive from the restored backup and a new pairing code from the workspace.",
+        "On each paired computer, open the Helpovi desktop app. Use that computer’s own archive from the restored backup and a new pairing code from the workspace.",
       start: "Restore a backup",
       startHint: "From the server, the folder, the storage or a file on this device",
       container:
-        "Novogent runs in a container here. A restore stops the container and puts the backup in place when it starts again. Docker and Coolify start it by themselves, unless its restart policy is off. Then start it yourself.",
+        "Helpovi runs in a container here. A restore stops the container and puts the backup in place when it starts again. Docker and Coolify start it by themselves, unless its restart policy is off. Then start it yourself.",
       noService: {
         title: "This server can’t restart itself",
-        body: "Novogent stops to put a backup in place, and here no service starts it again. Run novogent restore with the backup’s file on the server’s computer.",
+        body: "Helpovi stops to put a backup in place, and here no service starts it again. Run helpovi restore with the backup’s file on the server’s computer.",
       },
       last: "Last restore",
       stages: {
         fetching: "Downloading the backup from the storage",
         opening: "Opening the backup",
         undoPoint: "Backing up what’s here now, so the restore can be undone",
-        stopping: "Stopping Novogent and its Bots",
+        stopping: "Stopping Helpovi and its Bots",
         hermes: "Putting the Bots back",
-        database: "Putting Novogent’s records back",
+        database: "Putting Helpovi’s records back",
         workspace: "Putting the working folder back",
         memory: "Putting memory back",
-        starting: "Starting Novogent again",
+        starting: "Starting Helpovi again",
       },
       restarting:
-        "Novogent is stopped while the backup goes in. This page carries on by itself when it’s back.",
+        "Helpovi is stopped while the backup goes in. This page carries on by itself when it’s back.",
       done: "This server was restored from the backup of {{date}}.",
       undo: "To undo it, restore the backup taken before it ({{backup}}) with the same recovery key.",
       changedUndo:
@@ -345,28 +345,27 @@ export const settings = {
       workspaceAside: "The working folder that was here is now {{folder}} on the server.",
       memoryFailed: "Memory couldn’t be put back. Settings, Memory shows what it needs.",
       signIn:
-        "Novogent is back with the accounts of the backup. Sign in with one as it was then to see how the restore ended.",
+        "Helpovi is back with the accounts of the backup. Sign in with one as it was then to see how the restore ended.",
       signInAction: "Sign in",
       notBack:
-        "Novogent hasn’t come back yet. Reload this page in a few minutes. If it stays away, start Novogent, or the container it runs in, on the server’s computer.",
+        "Helpovi hasn’t come back yet. Reload this page in a few minutes. If it stays away, start Helpovi, or the container it runs in, on the server’s computer.",
       problems: {
         notInstalled: "This server has no installation to restore.",
         noService:
-          "No service starts this server again after a restore. Run novogent restore on the server’s computer.",
+          "No service starts this server again after a restore. Run helpovi restore on the server’s computer.",
         busy: "A backup or another restore is running. Try again when it ends.",
         updating: "Hermes is being updated. Restore once the update ends.",
         noFile: "The backup isn’t where it was. Choose it again.",
         fetch:
           "The backup couldn’t be downloaded from the storage. Check Copy to S3 storage, then try again.",
         wrongKey: "This recovery key doesn’t open the backup.",
-        notABackup: "Novogent couldn’t verify this backup. Choose another complete backup.",
+        notABackup: "Helpovi couldn’t verify this backup. Choose another complete backup.",
         otherVersion:
-          "Another version of Novogent or Hermes made this backup, so nothing was changed. Restore it with the version that made it, and update after that.",
+          "Another version of Helpovi or Hermes made this backup, so nothing was changed. Restore it with the version that made it, and update after that.",
         otherAccess:
-          "The accounts or permissions here have changed since this backup, or it’s from another workspace, so nothing was changed. Restore it into a new, empty Novogent before anyone creates an account there.",
+          "The accounts or permissions here have changed since this backup, or it’s from another workspace, so nothing was changed. Restore it into a new, empty Helpovi before anyone creates an account there.",
         undoPoint: "What’s here now couldn’t be backed up first, so nothing was restored.",
-        hermesRefused:
-          "Hermes refused the backup and restored nothing. This Novogent is unchanged.",
+        hermesRefused: "Hermes refused the backup and restored nothing. This Helpovi is unchanged.",
         failed: "The restore stopped before it finished.",
         lost: "The restore ended without saying how.",
       },
@@ -381,7 +380,7 @@ export const settings = {
           "You need a complete backup to restore the workspace. Choose another backup or upload a file.",
         unverified: "Unverified",
         checkOnOpen:
-          "This file hasn’t been verified. Novogent checks it with your recovery key before replacing any data.",
+          "This file hasn’t been verified. Helpovi checks it with your recovery key before replacing any data.",
         places: {
           here: "On the server",
           folder: "In the folder",
@@ -403,20 +402,19 @@ export const settings = {
         keyHint:
           "The key you saved when backups were turned on. It starts with AGE-SECRET-KEY-PQ-1.",
         warning:
-          "Novogent backs up the current data, replaces it and signs everyone out. After the restart, sign in with an account from the backup.",
+          "Helpovi backs up the current data, replaces it and signs everyone out. After the restart, sign in with an account from the backup.",
         run: "Restore",
       },
     },
     moving: {
       title: "Moving to another computer",
       steps:
-        "Make a complete backup and turn off the old server so the Bots run in only one place. Install the same version of Novogent on the new computer. Before anyone creates an account there, run novogent restore with the backup’s file and your recovery key.",
+        "Make a complete backup and turn off the old server so the Bots run in only one place. Install the same version of Helpovi on the new computer. Before anyone creates an account there, run helpovi restore with the backup’s file and your recovery key.",
     },
   },
   remoteAccess: {
     title: "Remote access",
-    intro:
-      "How phones and other computers reach this Novogent, at home, in the office or anywhere.",
+    intro: "How phones and other computers reach this Helpovi, at home, in the office or anywhere.",
     now: "Now",
     alsoAt: "Also answers at {{addresses}}.",
     choose: "Change it to",
@@ -442,7 +440,7 @@ export const settings = {
     },
     hostname: "Address on your domain",
     hostnameHint:
-      "Such as novogent.example.com, without https://. The domain must be in your Cloudflare account.",
+      "Such as helpovi.example.com, without https://. The domain must be in your Cloudflare account.",
     signedIn: "This computer is signed in to Cloudflare.",
     signInFirst:
       "Cloudflare asks you to sign in first: a link shows up here, and you choose the domain and approve.",
@@ -451,14 +449,14 @@ export const settings = {
     tokenStepsSocket:
       "In Cloudflare’s dashboard, open Zero Trust, Networks, Tunnels and create a tunnel (Cloudflared). Add a public hostname whose service is unix:{{socket}}, then copy the token from the install command shown there: the long text after --token.",
     token: "Tunnel token",
-    tokenHint: "It stays on this computer, readable only by Novogent.",
+    tokenHint: "It stays on this computer, readable only by Helpovi.",
     proxyUrl: "The address people open",
-    proxyUrlHint: "Such as https://novogent.example.com.",
+    proxyUrlHint: "Such as https://helpovi.example.com.",
     remoteProxy: "The proxy runs on another computer",
-    remoteProxyHint: "Then Novogent listens on the network, not only on this computer.",
+    remoteProxyHint: "Then Helpovi listens on the network, not only on this computer.",
     proxyAddress: "The proxy computer’s IP address",
     proxyAddressHint:
-      "Such as 192.168.1.10. Novogent limits sign-in attempts per visitor and learns who is visiting only from this address.",
+      "Such as 192.168.1.10. Helpovi limits sign-in attempts per visitor and learns who is visiting only from this address.",
     leaving:
       "This page’s address, {{address}}, stops working after the change. Open {{next}} afterwards; this computer always opens http://localhost:{{port}}.",
     passkeys:
@@ -479,26 +477,25 @@ export const settings = {
     signInBody:
       "Open the sign-in, choose the domain and approve. This page goes on by itself once you approve; the link works on any device.",
     signInOpen: "Open Cloudflare sign-in",
-    restarting: "Saved. Novogent is restarting with the new address…",
-    back: "Remote access changed. Novogent answers at {{address}}.",
-    elsewhere: "Saved. This address stops working now: open Novogent at its new address.",
+    restarting: "Saved. Helpovi is restarting with the new address…",
+    back: "Remote access changed. Helpovi answers at {{address}}.",
+    elsewhere: "Saved. This address stops working now: open Helpovi at its new address.",
     openNew: "Open {{address}}",
-    later: "Saved. It applies the next time Novogent starts.",
-    timeout: "Novogent hasn’t come back yet. Wait a moment, then reload this page.",
+    later: "Saved. It applies the next time Helpovi starts.",
+    timeout: "Helpovi hasn’t come back yet. Wait a moment, then reload this page.",
     proxySettings: "Put these settings in your proxy. They’re also saved in {{folder}}.",
     done: "Done",
     tryAgain: "Try again",
     replaceRecord: "Point it here",
     notInstalled:
-      "This Novogent runs without the installer, in a container for example, so its address is set where it runs.",
+      "This Helpovi runs without the installer, in a container for example, so its address is set where it runs.",
     answersAt: "It answers at {{addresses}}.",
     problems: {
       busy: "Another change is under way. Try again when it ends.",
-      notInstalled:
-        "This Novogent runs without the installer, so its address is set where it runs.",
-      hostname: "Give an address such as novogent.example.com, without https://.",
+      notInstalled: "This Helpovi runs without the installer, so its address is set where it runs.",
+      hostname: "Give an address such as helpovi.example.com, without https://.",
       token: "That doesn’t look like a tunnel token.",
-      proxyUrl: "Give a full address, such as https://novogent.example.com.",
+      proxyUrl: "Give a full address, such as https://helpovi.example.com.",
       proxyAddress: "Give an IP address, such as 192.168.1.10.",
       noLanAddress: "This computer has no local network address.",
       download:
@@ -524,12 +521,12 @@ export const settings = {
     working: "While Bots work",
     workingHint: "The computer stays awake while any Bot on it is working.",
     always: "Always",
-    alwaysHint: "The computer stays awake as long as Novogent runs.",
+    alwaysHint: "The computer stays awake as long as Helpovi runs.",
     holding: "Kept awake now.",
     resting: "Not kept awake now.",
     lid: "Closing a laptop’s lid still puts it to sleep.",
     notHere:
-      "Novogent runs in a container here, so it can’t keep the computer awake. Set sleep on the computer that runs the container.",
+      "Helpovi runs in a container here, so it can’t keep the computer awake. Set sleep on the computer that runs the container.",
     failed: "Couldn’t change it. Try again.",
   },
   health: {
@@ -543,7 +540,7 @@ export const settings = {
     issuesCount_other: "{{count}} problems",
     issuesFailed: "Couldn’t read the settings problems.",
     codex:
-      "On OpenAI models, Codex answers for this Bot instead of Hermes. Novogent doesn’t support that: the Bot can’t use its memory or Novogent’s tools there.",
+      "On OpenAI models, Codex answers for this Bot instead of Hermes. Helpovi doesn’t support that: the Bot can’t use its memory or Helpovi’s tools there.",
     codexLeave: "Use Hermes",
     codexLeaveFor: "Use Hermes for {{name}}",
     codexLeft: "Hermes answers for {{name}} from its next reply",
@@ -627,7 +624,7 @@ export const settings = {
       gateway: "Gateway",
       mcp: "Connections",
       update: "Hermes updates",
-      server: "Novogent server",
+      server: "Helpovi server",
     },
     levels: {
       all: "All",
@@ -638,7 +635,7 @@ export const settings = {
     lines: "Log lines",
     empty: "No lines match.",
     noServerLog:
-      "This server isn’t installed as a service here, so its log is wherever Novogent was started.",
+      "This server isn’t installed as a service here, so its log is wherever Helpovi was started.",
     failed: "Couldn’t read the log.",
   },
   server: {
@@ -648,10 +645,10 @@ export const settings = {
     healthy: "Running well",
     degraded: "Needs attention",
     hermes: "Hermes",
-    plugin: "Novogent plugin",
+    plugin: "Helpovi plugin",
     pluginOff: "Not turned on",
     pluginStopped:
-      "Workspace features stay hidden until the plugin is on. In chat, ask {{name}} to turn on the novogent plugin in Hermes.",
+      "Workspace features stay hidden until the plugin is on. In chat, ask {{name}} to turn on the helpovi plugin in Hermes.",
     background: "Messaging and Routines",
     running: "Running",
     stopped: "Stopped",
@@ -693,7 +690,7 @@ export const settings = {
       "This can take about a minute, then it opens by itself. If you leave this page, setup goes on and you can open the workspace from Settings.",
     steps: {
       hermes: "Its own home in Hermes",
-      plugin: "The connection between Hermes and Novogent",
+      plugin: "The connection between Hermes and Helpovi",
       start: "Its database and first start",
     },
     createFailed: "Couldn’t confirm the new workspace. Check the list before trying again.",
@@ -718,7 +715,7 @@ export const settings = {
       unpaired: "Needs pairing",
     },
     pending:
-      "Work is on hold until Novogent checks the workspace rules, budgets, plugins and file access.",
+      "Work is on hold until Helpovi checks the workspace rules, budgets, plugins and file access.",
     paused: "Reconnect to let this computer reach the workspace again.",
     unpaired: "Create a new pairing code to connect this computer again.",
     address: "Computer address",
@@ -727,7 +724,7 @@ export const settings = {
     seen: "Last connected",
     never: "Never",
     capabilities: "Reported features",
-    pluginFailed: "Couldn’t check the Novogent plugin.",
+    pluginFailed: "Couldn’t check the Helpovi plugin.",
     noModules: "No modules",
     roster: "Bot list",
     busyInput: "Messages while a Bot is working",
@@ -763,7 +760,7 @@ export const settings = {
     "Maintenance may also interrupt {{names}}. Reconnect any offline machines and coordinate the update or repair on machines that share Hermes.",
   unknownMachine: "unidentified machine",
   updates: {
-    title: "Novogent updates",
+    title: "Helpovi updates",
     notSetUp:
       "Automatic updates are not set up in this version. It does not look for new versions by itself.",
     neverChecked: "Not checked yet",
@@ -772,21 +769,21 @@ export const settings = {
     check: "Check now",
     checking: "Checking…",
     checkFailed: "Couldn’t check. Try again.",
-    loadFailed: "Couldn’t load Novogent’s updates.",
+    loadFailed: "Couldn’t load Helpovi’s updates.",
     problem: {
-      unreachable: "The last check got no answer. Novogent tries again within about an hour.",
+      unreachable: "The last check got no answer. Helpovi tries again within about an hour.",
       refused:
-        "The last check found something Novogent’s makers did not sign. It was not used, and this version keeps running.",
+        "The last check found something Helpovi’s makers did not sign. It was not used, and this version keeps running.",
       tooNew:
-        "There is a new version this one can’t read. Run novogent update on the server, or install the newest desktop app.",
+        "There is a new version this one can’t read. Run helpovi update on the server, or install the newest desktop app.",
       older: "The last check found an older version than one already seen. It was not used.",
     },
     quiet: {
       unreached:
-        "Novogent has not reached its update address for two weeks, so it may be missing security updates. Check the server’s internet connection.",
-      old: "Novogent has seen nothing new for months. If you know of a newer version, this server may not be reaching it.",
+        "Helpovi has not reached its update address for two weeks, so it may be missing security updates. Check the server’s internet connection.",
+      old: "Helpovi has seen nothing new for months. If you know of a newer version, this server may not be reaching it.",
     },
-    waitingTitle: "Novogent {{version}}",
+    waitingTitle: "Helpovi {{version}}",
     urgency: {
       urgent: "Urgent security update",
       security: "Security update",
@@ -798,18 +795,18 @@ export const settings = {
     hold: {
       ordinary: "It installs when you choose to.",
       hermes:
-        "It needs Hermes {{hermes}} or newer. Update Hermes below first. A Hermes update can’t be undone, so Novogent does not do it by itself.",
+        "It needs Hermes {{hermes}} or newer. Update Hermes below first. A Hermes update can’t be undone, so Helpovi does not do it by itself.",
       shared:
-        "Another Novogent on this computer uses the same Hermes, so it does not install by itself. Pick a good time and install it here.",
+        "Another Helpovi on this computer uses the same Hermes, so it does not install by itself. Pick a good time and install it here.",
       off: "Automatic installation is off, so it waits for you.",
       takenBack: "Someone went back to the version before it, so it does not install by itself.",
       failed: "It couldn’t be installed several times, so it does not try again by itself.",
     },
     way: {
       container:
-        "This Novogent runs from a Docker image. Before you update it, make a backup and download it or copy it to S3 storage. Then update the image where you host it.",
+        "This Helpovi runs from a Docker image. Before you update it, make a backup and download it or copy it to S3 storage. Then update the image where you host it.",
       noService:
-        "This server has no background service, so it can’t restart itself. Run novogent update on the server to get new versions.",
+        "This server has no background service, so it can’t restart itself. Run helpovi update on the server to get new versions.",
       development: "This is a development copy. It gets new versions with its code.",
       workspace:
         "The first workspace on this server takes care of updates for all of them. Open its settings to see them.",
@@ -818,18 +815,18 @@ export const settings = {
     notes: "What changes",
     install: "Install now",
     postpone: "Put off a day",
-    installHint: "Novogent is away for a minute or two while it installs. Your Bots keep working.",
+    installHint: "Helpovi is away for a minute or two while it installs. Your Bots keep working.",
     failedAction: "That didn’t work. The page now shows where things stand.",
     running: {
-      starting: "Installing Novogent {{version}}. Getting ready…",
-      downloading: "Installing Novogent {{version}}. Downloading…",
-      checking: "Installing Novogent {{version}}. Checking the download…",
-      installing: "Installing Novogent {{version}}. Novogent will be away for a minute or two…",
+      starting: "Installing Helpovi {{version}}. Getting ready…",
+      downloading: "Installing Helpovi {{version}}. Downloading…",
+      checking: "Installing Helpovi {{version}}. Checking the download…",
+      installing: "Installing Helpovi {{version}}. Helpovi will be away for a minute or two…",
     },
-    lastDone: "Novogent {{version}} was installed on {{time}}.",
-    lastFailed: "Novogent {{version}} couldn’t be installed on {{time}}. {{why}}",
+    lastDone: "Helpovi {{version}} was installed on {{time}}.",
+    lastFailed: "Helpovi {{version}} couldn’t be installed on {{time}}. {{why}}",
     why: {
-      busy: "A backup or another change was running. Novogent tries again.",
+      busy: "A backup or another change was running. Helpovi tries again.",
       download: "The download did not finish.",
       refused: "The download was not the signed version, so it was not used.",
       hermes: "Hermes is older than it needs.",
@@ -841,30 +838,30 @@ export const settings = {
       "You get a message before and after each one. Other updates wait until you install them.",
     automaticFailed: "Couldn’t change this. Try again.",
     tell: {
-      willTitle: "Novogent {{version}} fixes a security problem",
+      willTitle: "Helpovi {{version}} fixes a security problem",
       willBody:
         "It installs by itself after {{from}}, once your Bots finish what they are doing, and by {{latest}} at the latest. You can put it off in Settings, Server.\n\n{{notes}}",
-      newTitle: "Novogent {{version}} is out",
+      newTitle: "Helpovi {{version}} is out",
       newBody: "Install it in Settings, Server when it suits you.\n\n{{notes}}",
-      needsTitle: "Novogent {{version}} fixes a security problem and needs you",
+      needsTitle: "Helpovi {{version}} fixes a security problem and needs you",
       needs: {
         hermes:
-          "It needs Hermes {{hermes}} or newer. A Hermes update can’t be undone, so update Hermes in Settings, Server first, then install Novogent there.",
+          "It needs Hermes {{hermes}} or newer. A Hermes update can’t be undone, so update Hermes in Settings, Server first, then install Helpovi there.",
         shared:
-          "Another Novogent on this computer uses the same Hermes, so it does not install by itself. Pick a good time and install it in Settings, Server.",
+          "Another Helpovi on this computer uses the same Hermes, so it does not install by itself. Pick a good time and install it in Settings, Server.",
         off: "Automatic installation is off. Install it in Settings, Server.",
         container:
-          "This Novogent runs from a Docker image. Make a backup in Settings, Backups first and download it. Then update the image where you host it.",
-        noService: "Run novogent update on the server to install it.",
+          "This Helpovi runs from a Docker image. Make a backup in Settings, Backups first and download it. Then update the image where you host it.",
+        noService: "Run helpovi update on the server to install it.",
       },
-      doneTitle: "Novogent {{version}} is installed",
+      doneTitle: "Helpovi {{version}} is installed",
       doneBody: "It replaced version {{from}}. Everything runs again.",
-      failedTitle: "Novogent {{version}} couldn’t be installed",
+      failedTitle: "Helpovi {{version}} couldn’t be installed",
       failedBody:
-        "Version {{from}} still runs, and Novogent does not try again by itself. Settings, Server shows what happened.",
+        "Version {{from}} still runs, and Helpovi does not try again by itself. Settings, Server shows what happened.",
       failedAgain:
-        "Version {{from}} still runs. Novogent tries again by itself. Settings, Server shows what happened.",
-      quietTitle: "Novogent may be missing updates",
+        "Version {{from}} still runs. Helpovi tries again by itself. Settings, Server shows what happened.",
+      quietTitle: "Helpovi may be missing updates",
       quietBody:
         "This server has not seen a fresh update notice for a long time. Settings, Server shows why.",
     },
@@ -887,19 +884,19 @@ export const settings = {
   hermesUpdate: {
     start: "Update",
     startUntested: "Update anyway",
-    untested: "Hermes {{version}} is out, not tested with this Novogent yet",
-    untestedAny: "A newer Hermes is out, not tested with this Novogent yet",
+    untested: "Hermes {{version}} is out, not tested with this Helpovi yet",
+    untestedAny: "A newer Hermes is out, not tested with this Helpovi yet",
     untestedHint:
-      "A Novogent update will bring the tested version. If you update Hermes now, parts of Novogent may stop working, and Novogent can’t take Hermes back.",
-    ahead: "Hermes {{version}} is newer than this Novogent was tested with",
+      "A Helpovi update will bring the tested version. If you update Hermes now, parts of Helpovi may stop working, and Helpovi can’t take Hermes back.",
+    ahead: "Hermes {{version}} is newer than this Helpovi was tested with",
     aheadFine:
-      "Everything Novogent calls is still there. A change in how Hermes behaves would not show here.",
-    aheadUnknown: "Novogent couldn’t check whether everything it calls is still there.",
+      "Everything Helpovi calls is still there. A change in how Hermes behaves would not show here.",
+    aheadUnknown: "Helpovi couldn’t check whether everything it calls is still there.",
     aheadAffected:
-      "These parts may not work until Novogent is updated: {{parts}}. Hermes no longer offers something they call.",
+      "These parts may not work until Helpovi is updated: {{parts}}. Hermes no longer offers something they call.",
     part: {
       connection: "the connection to Hermes",
-      plugin: "Novogent’s plugin in Hermes",
+      plugin: "Helpovi’s plugin in Hermes",
       chat: "chat",
       bots: "Bots",
       groups: "groups",
@@ -928,32 +925,32 @@ export const settings = {
     cancel: "Cancel the update",
     cancelling: "Cancelling the update…",
     updating: "Updating Hermes…",
-    fitting: "Hermes is updated. Novogent is getting ready to use it…",
+    fitting: "Hermes is updated. Helpovi is getting ready to use it…",
     steps: "Hermes’s steps",
     passed: "That choice isn’t available anymore.",
-    restarting: "The new Hermes is in. Novogent is restarting to use it…",
-    restartingVersion: "Hermes {{version}} is in. Novogent is restarting to use it…",
+    restarting: "The new Hermes is in. Helpovi is restarting to use it…",
+    restartingVersion: "Hermes {{version}} is in. Helpovi is restarting to use it…",
     done: "The new Hermes is ready, and your Bots are reachable again.",
     doneVersion: "Hermes {{version}} is ready, and your Bots are reachable again.",
     note: "Hermes left one thing for you to do:",
     notReached:
-      "Hermes was updated, but Novogent can’t reach it yet. Repairing the connection brings it back.",
+      "Hermes was updated, but Helpovi can’t reach it yet. Repairing the connection brings it back.",
     failed: "The update didn’t finish. If a Bot doesn’t answer, repair the connection.",
     refused: "Hermes didn’t start the update.",
-    lost: "Novogent lost track of the update. Check again in a moment, and repair the connection if a Bot doesn’t answer.",
+    lost: "Helpovi lost track of the update. Check again in a moment, and repair the connection if a Bot doesn’t answer.",
     cancelled: "The update was cancelled. Nothing changed.",
     notInstalled:
-      "This server doesn’t run from an installation Novogent can update, so Hermes is updated where it was installed.",
+      "This server doesn’t run from an installation Helpovi can update, so Hermes is updated where it was installed.",
     elsewhere:
       "This Hermes is updated with what runs it, such as its container image, not from here.",
     hermesSays: "What Hermes says",
   },
   whatsNew: {
     title: "What’s new",
-    heading: "New in Novogent {{version}}",
-    intro: "Novogent was updated. Here is what it brought.",
+    heading: "New in Helpovi {{version}}",
+    intro: "Helpovi was updated. Here is what it brought.",
     row: "What’s new",
-    rowHint: "What this version of Novogent brought",
+    rowHint: "What this version of Helpovi brought",
     done: "Got it",
     open: "Open",
     notes: {
@@ -1023,11 +1020,11 @@ export const settings = {
       },
       securityUpdates: {
         title: "Security updates install themselves",
-        body: "Novogent now installs its own security updates and tells the owner. Where it can’t, as in Docker, the owner sees a notice with what to do. The owner can switch this off under Settings, Server.",
+        body: "Helpovi now installs its own security updates and tells the owner. Where it can’t, as in Docker, the owner sees a notice with what to do. The owner can switch this off under Settings, Server.",
       },
       botsCall: {
         title: "Bots can call you",
-        body: "A Bot can ring you in Novogent when you asked it to or when something is important. You choose which Bots may call, and when.",
+        body: "A Bot can ring you in Helpovi when you asked it to or when something is important. You choose which Bots may call, and when.",
       },
       setupInChat: {
         title: "Set up by talking to a Bot",
@@ -1039,7 +1036,7 @@ export const settings = {
       },
       cardsEverywhere: {
         title: "Drawn cards wait for nothing outside",
-        body: "A card a Bot draws no longer waits for fonts or styles from another site, and it also shows when you open Novogent at an address without https.",
+        body: "A card a Bot draws no longer waits for fonts or styles from another site, and it also shows when you open Helpovi at an address without https.",
       },
       repliesStay: {
         title: "Replies stay where they are",
@@ -1047,7 +1044,7 @@ export const settings = {
       },
       onAMac: {
         title: "Tested on a Mac",
-        body: "Novogent has now run on a Mac with Apple silicon: the desktop app, the server in the background, its updates and Cloudflare Tunnel.",
+        body: "Helpovi has now run on a Mac with Apple silicon: the desktop app, the server in the background, its updates and Cloudflare Tunnel.",
       },
       pullToRefresh: {
         title: "Pull to refresh on a phone",
@@ -1134,7 +1131,7 @@ export const settings = {
     chatsLine: "In Hermes on this server.",
     license: "License",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Commercial use needs a commercial license from Novogent.",
+      "PolyForm Noncommercial 1.0.0. Commercial use needs a commercial license from Helpovi.",
     diagnostics: "Download a diagnostics file",
     diagnosticsPreparing: "Preparing…",
     diagnosticsFooter:

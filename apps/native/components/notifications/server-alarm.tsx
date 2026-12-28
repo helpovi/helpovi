@@ -1,8 +1,8 @@
-import { useServerAlarm } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
+import { useServerAlarm } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
 import { Coffee, PowerOff } from "lucide-react-native";
 
 import { go } from "@/lib/go";

@@ -1,7 +1,7 @@
-import { deviceZone, setReaderZone, type AppearanceState } from "@novogent/core";
-import { useCompanyZoneChoice, usePersonZones } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Select } from "@novogent/ui/components/select";
+import { deviceZone, setReaderZone, type AppearanceState } from "@helpovi/core";
+import { useCompanyZoneChoice, usePersonZones } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Select } from "@helpovi/ui/components/select";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 
 import { ListGroup, Row } from "@/components/settings/list";

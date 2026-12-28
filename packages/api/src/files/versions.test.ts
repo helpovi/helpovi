@@ -4,10 +4,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { botReach } from "@novogent/db/schema/access";
-import { fileContent, fileVersion, handedFile } from "@novogent/db/schema/file-versions";
-import { hermesInstallation, hermesPeer } from "@novogent/db/schema/installations";
-import { trash } from "@novogent/db/schema/trash";
+import { botReach } from "@helpovi/db/schema/access";
+import { fileContent, fileVersion, handedFile } from "@helpovi/db/schema/file-versions";
+import { hermesInstallation, hermesPeer } from "@helpovi/db/schema/installations";
+import { trash } from "@helpovi/db/schema/trash";
 import { call } from "@orpc/server";
 import { eq } from "drizzle-orm";
 
@@ -36,7 +36,7 @@ async function workspace(t: TestContext) {
   const [bot] = await roster();
   assert.ok(bot);
   const botId = bot.id;
-  const folder = await mkdtemp(join(tmpdir(), "novogent-versions-"));
+  const folder = await mkdtemp(join(tmpdir(), "helpovi-versions-"));
   t.after(() => rm(folder, { recursive: true, force: true }));
   const hub = await installations.resolve();
   Object.assign(hub.install, { home: folder });

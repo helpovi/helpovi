@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Nastavte počítače pre svoje Boty",
     body: "Každý Bot dostane na serveri vlastnú malú plochu. Zaberie asi 200 MB a inštaluje sa raz. Potom môžete Boty sledovať pri práci a prevziať ovládanie, keď vás potrebujú.",
     member:
-      "{{name}} ešte nemá počítač. Na tejto stránke ho môže pridať ten, kto nainštaloval Novogent.",
+      "{{name}} ešte nemá počítač. Na tejto stránke ho môže pridať ten, kto nainštaloval Helpovi.",
     whatTitle: "Čo sa nainštaluje",
     what: "Virtuálna obrazovka a nenáročné pracovné prostredie (TigerVNC a Xfce) zo správcu balíkov na serveri. Kým počítač niektorého Bota nezapnete, nič z toho nebeží.",
     start: "Nastaviť",
@@ -121,7 +121,7 @@ export const computer: Translated = {
     connecting: "Pripája sa…",
     reconnecting: "Spojenie sa prerušilo. Pripája sa znova…",
     off: "Počítač je vypnutý.",
-    signedOut: "Novogent vás odhlásil. Ak chcete sledovať ďalej, znova sa prihláste.",
+    signedOut: "Helpovi vás odhlásil. Ak chcete sledovať ďalej, znova sa prihláste.",
     refused: "Tento pohľad sa tu nedá otvoriť.",
     unavailable: "Tento Hermes nemá žiadne počítače.",
     waits: "Kým ovládate počítač vy, {{name}} čaká a na obrazovku nevidí.",
@@ -186,7 +186,7 @@ export const computer: Translated = {
     needs: {
       docker: "Na serveri musí byť nainštalovaný a spustený Docker alebo Podman.",
       dockerUnreachable:
-        "Odtiaľ, kde tu Novogent beží, sa k Dockeru nedá dostať, napríklad preto, že je v kontajneri bez vlastného Dockera.",
+        "Odtiaľ, kde tu Helpovi beží, sa k Dockeru nedá dostať, napríklad preto, že je v kontajneri bez vlastného Dockera.",
       ssh: "Treba adresu druhého počítača a používateľa, pod ktorým sa prihlási.",
       modal: "Na serveri treba kľúč k účtu Modal.",
       daytona: "Na serveri treba kľúč k účtu Daytona.",

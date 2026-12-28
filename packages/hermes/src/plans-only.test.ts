@@ -96,7 +96,7 @@ function hermes(home: string) {
 }
 
 test("only plans are left to back up and help, and switching it off puts the rest back", async (t) => {
-  const home = await mkdtemp(join(tmpdir(), "novogent-plans-"));
+  const home = await mkdtemp(join(tmpdir(), "helpovi-plans-"));
   t.after(() => rm(home, { recursive: true, force: true }));
   const { hub, config, helpers, main } = hermes(home);
   const before = [...config.fallback_providers];

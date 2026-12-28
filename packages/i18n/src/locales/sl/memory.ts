@@ -163,7 +163,7 @@ export const memory: Translated = {
       undated: "{{who}}: odstranjen zadnji dan",
       forgot: "{{who}}: pozabljeno",
       undid: "{{who}}: sprememba razveljavljena",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Razveljavljeno",
     },
   },
@@ -209,13 +209,13 @@ export const memory: Translated = {
     offSteps:
       "Izberite modele za spomin, nato ga nastavite na tem računalniku ali uporabite Honcho, ki že deluje pri vas.",
     ownHoncho: "Uporabi svoj Honcho",
-    offNotAdmin: "Spomin je izklopljen. Tukaj ga lahko vklopi oseba, ki je namestila Novogent.",
+    offNotAdmin: "Spomin je izklopljen. Tukaj ga lahko vklopi oseba, ki je namestila Helpovi.",
     connect: "Vklopi",
     address: "Naslov Honcha",
     addressHint: "Naslov, na katerem se odziva vaš Honcho, na primer https://honcho.example.com.",
     companyWorkspace: "Skupni delovni prostor v Honchu",
     companyWorkspaceHint:
-      "Delovni prostor v Honchu, ki si ga delijo vsi računalniki, povezani s tem strežnikom Novogent.",
+      "Delovni prostor v Honchu, ki si ga delijo vsi računalniki, povezani s tem strežnikom Helpovi.",
     companyKey: "Ključ skupnega delovnega prostora",
     privateWorkspace: "Delovni prostor tega računalnika",
     privateWorkspaceHint:
@@ -234,7 +234,7 @@ export const memory: Translated = {
       "Teh delovnih prostorov ni mogoče uporabljati skupaj. Vsako območje spomina potrebuje svoj delovni prostor.",
     notReachable: "Na tem naslovu se Honcho ne odziva.",
     ownAddress:
-      "To je naslov Novogenta, ki ga dobi Honcho. Vnesite naslov, na katerem se odziva sam Honcho.",
+      "To je naslov Helpovija, ki ga dobi Honcho. Vnesite naslov, na katerem se odziva sam Honcho.",
     failed: "Spomina ni bilo mogoče vklopiti. Poskusite znova.",
     linked: {
       title: "Drugi računalniki",
@@ -341,7 +341,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Spomin na tem računalniku",
-    body: "Novogent na računalniku, na katerem deluje, nastavi Honcho v Dockerju, ga poveže in vklopi spomin. Nič od tega ni dosegljivo od zunaj.",
+    body: "Helpovi na računalniku, na katerem deluje, nastavi Honcho v Dockerju, ga poveže in vklopi spomin. Nič od tega ni dosegljivo od zunaj.",
     action: "Nastavi spomin",
     again: "Poskusi znova",
     needsModels: "Najprej zgoraj izberite model za razmišljanje in model za iskanje.",
@@ -357,27 +357,27 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Ta Novogent deluje brez namestitvene mape, zato ne more sam nastaviti Honcha. Spodaj povežite svoj Honcho.",
+        "Ta Helpovi deluje brez namestitvene mape, zato ne more sam nastaviti Honcha. Spodaj povežite svoj Honcho.",
       unsupported:
-        "Novogent sam nastavi Honcho v sistemih Linux in macOS. Na tem računalniku spodaj povežite Honcho, ki ga poganjate sami.",
+        "Helpovi sam nastavi Honcho v sistemih Linux in macOS. Na tem računalniku spodaj povežite Honcho, ki ga poganjate sami.",
       noDocker:
         "Spomin uporablja Honcho v Dockerju, na tem računalniku pa ni Dockerja z orodjem Compose. Prosite glavnega Bota, naj nastavi spomin, ali pa Docker namestite sami in preverite znova.",
       dockerStopped: "Docker je nameščen, vendar ne deluje. Zaženite ga in preverite znova.",
       dockerDenied:
-        "Docker zavrača uporabniški račun, pod katerim deluje Novogent. Račun dodajte v skupino docker, znova zaženite Novogent in preverite znova.",
+        "Docker zavrača uporabniški račun, pod katerim deluje Helpovi. Račun dodajte v skupino docker, znova zaženite Helpovi in preverite znova.",
     },
     problems: {
-      notInstalled: "Ta Novogent deluje brez namestitvene mape.",
-      unsupported: "Novogent sam nastavi Honcho samo v sistemih Linux in macOS.",
+      notInstalled: "Ta Helpovi deluje brez namestitvene mape.",
+      unsupported: "Helpovi sam nastavi Honcho samo v sistemih Linux in macOS.",
       noDocker: "Na tem računalniku ni Dockerja z orodjem Compose.",
       dockerStopped: "Docker ne deluje. Zaženite ga in poskusite znova.",
-      dockerDenied: "Docker zavrača uporabniški račun, pod katerim deluje Novogent.",
+      dockerDenied: "Docker zavrača uporabniški račun, pod katerim deluje Helpovi.",
       memoryOn: "Spomin je že vklopljen.",
       noModels: "Najprej izberite model za razmišljanje in model za iskanje.",
       portsBusy:
         "Vrata, ki jih Honcho potrebuje na tem računalniku, zaseda drug program. Sprostite jih in poskusite znova.",
       download: "Honcha ni bilo mogoče prenesti. Preverite internetno povezavo in poskusite znova.",
-      start: "Honcho se ni zagnal. Poskusite znova. Razlog je zapisan v dnevniku Novogenta.",
+      start: "Honcho se ni zagnal. Poskusite znova. Razlog je zapisan v dnevniku Helpovija.",
       timeout: "Honcho se ni pravočasno odzval. Poskusite znova.",
       connect: "Honcho deluje, vendar spomina ni bilo mogoče vklopiti. Poskusite znova.",
       failed: "Nastavitev se je ustavila. Poskusite znova.",
@@ -409,7 +409,7 @@ export const memory: Translated = {
     perMillion: "{{price}} na milijon žetonov",
     reads: "prebere do {{tokens}} žetonov",
     sizeNote:
-      "Spomin išče z vektorji velikosti {{dimensions}}. Novogent izbrani model najprej preizkusi in ga ohrani samo, če odgovarja v tej velikosti.",
+      "Spomin išče z vektorji velikosti {{dimensions}}. Helpovi izbrani model najprej preizkusi in ga ohrani samo, če odgovarja v tej velikosti.",
     typeOne: "Uporabi model, ki ni na seznamu",
     embeddingNote:
       "Izberite ga enkrat: kar je že v spominu, je indeksirano s prejšnjim modelom, zato novi to slabše najde.",

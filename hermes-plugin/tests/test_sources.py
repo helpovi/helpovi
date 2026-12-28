@@ -35,8 +35,8 @@ class SourcesTest(unittest.TestCase):
     def setUp(self):
         sources._conversations.clear()
         root = Path(tempfile.mkdtemp())
-        (root / "novogent").mkdir()
-        self.file = root / "novogent" / sources.CHECK_FILE
+        (root / "helpovi").mkdir()
+        self.file = root / "helpovi" / sources.CHECK_FILE
         self.switch(True)
         for name, answer in (("_root", root), ("_profile", "ada")):
             patch = mock.patch.object(company, name, return_value=answer)

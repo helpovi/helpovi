@@ -152,24 +152,24 @@ export const notifications: Translated = {
     title: "Ilmoitukset",
     toggle: "Ilmoitukset",
     about:
-      "Novogent ilmoittaa, kun Botti saa työn valmiiksi, tarvitsee sinua tai kertoo rutiinin tuloksista, vaikka sovellus olisi kiinni.",
+      "Helpovi ilmoittaa, kun Botti saa työn valmiiksi, tarvitsee sinua tai kertoo rutiinin tuloksista, vaikka sovellus olisi kiinni.",
     android:
       "Jos haluat ilmoitukset heti, salli selaimelle rajoittamaton akun käyttö Androidin asetuksissa.",
     blocked:
-      "Novogentin ilmoitukset on estetty. Salli ne tälle sivustolle selaimen asetuksissa ja ota ne sitten käyttöön tästä.",
+      "Helpovin ilmoitukset on estetty. Salli ne tälle sivustolle selaimen asetuksissa ja ota ne sitten käyttöön tästä.",
     insecure:
-      "Ilmoitukset vaativat suojatun osoitteen. Ota ne käyttöön avaamalla Novogent sen https-osoitteessa.",
+      "Ilmoitukset vaativat suojatun osoitteen. Ota ne käyttöön avaamalla Helpovi sen https-osoitteessa.",
     desktop:
       "Työpöytäsovellus näyttää ilmoitukset itse, kun se on käynnissä, ja noudattaa näitä valintojasi.",
-    unsupported: "Tämä selain ei voi vastaanottaa Novogentin ilmoituksia.",
-    homeScreenPhone: "Jos haluat ilmoitukset tähän iPhoneen, lisää Novogent Koti-valikkoon.",
-    homeScreenPad: "Jos haluat ilmoitukset tähän iPadiin, lisää Novogent Koti-valikkoon.",
+    unsupported: "Tämä selain ei voi vastaanottaa Helpovin ilmoituksia.",
+    homeScreenPhone: "Jos haluat ilmoitukset tähän iPhoneen, lisää Helpovi Koti-valikkoon.",
+    homeScreenPad: "Jos haluat ilmoitukset tähän iPadiin, lisää Helpovi Koti-valikkoon.",
     homeScreenSteps:
-      "Napauta ”Jaa” ja sitten ”Lisää Koti-valikkoon”. Avaa Novogent Koti-valikosta ja ota ilmoitukset käyttöön täällä.",
+      "Napauta ”Jaa” ja sitten ”Lisää Koti-valikkoon”. Avaa Helpovi Koti-valikosta ja ota ilmoitukset käyttöön täällä.",
     noPush:
       "Selain ei saanut ilmoituksia käyttöön. Jos käytät yksityistä ikkunaa, kokeile tavallista.",
     unreachable:
-      "Ilmoituksia ei voitu ottaa käyttöön, koska Novogentiin ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.",
+      "Ilmoituksia ei voitu ottaa käyttöön, koska Helpoviin ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.",
     loadError: "Ilmoitusasetuksiasi ei voitu ladata.",
     test: "Lähetä testi-ilmoitus",
     testNote: "Tulee tälle laitteelle, niin näet, että ilmoitukset saapuvat perille.",
@@ -228,9 +228,9 @@ export const notifications: Translated = {
       title: "Puhelut",
       toggle: "Salli Bottien soittaa sinulle",
       off: "Yksikään Botti ei soita sinulle täällä.",
-      on: "Puhelu soi siellä, missä Novogent on auki, mutta ei koskaan hiljaisena aikana.",
+      on: "Puhelu soi siellä, missä Helpovi on auki, mutta ei koskaan hiljaisena aikana.",
       onOwnQuiet:
-        "Puhelu soi siellä, missä Novogent on auki. Hiljaisena aikana se soi vain, jos asia on tärkeä.",
+        "Puhelu soi siellä, missä Helpovi on auki. Hiljaisena aikana se soi vain, jos asia on tärkeä.",
       asked: "Kun pyydät puhelua",
       askedNote: "Esimerkiksi ”soita, kun se on valmis”.",
       notAskedBots: "Botit, jotka eivät enää soita pyynnöstäsi",

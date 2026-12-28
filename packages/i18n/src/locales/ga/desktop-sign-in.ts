@@ -17,7 +17,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Logáil isteach san aip",
     signInFirst: "Logáil isteach anseo ar dtús. Ansin faomh an cód a thaispeánann an aip.",
-    body: "Tá aip Novogent ag iarraidh logáil isteach mar {{name}}. Ná faomh é ach má tá an cód céanna seo le feiceáil san aip agat anois.",
+    body: "Tá aip Helpovi ag iarraidh logáil isteach mar {{name}}. Ná faomh é ach má tá an cód céanna seo le feiceáil san aip agat anois.",
     approve: "Faomh",
     deny: "Diúltaigh",
     working: "Á shábháil…",

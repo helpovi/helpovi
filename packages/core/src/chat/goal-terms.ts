@@ -1,4 +1,4 @@
-import type { Goal } from "@novogent/api/schemas/chat";
+import type { Goal } from "@helpovi/api/schemas/chat";
 
 export type GoalTerms = Goal["terms"];
 

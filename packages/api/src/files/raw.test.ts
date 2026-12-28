@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { HermesApiError, type HermesHub } from "@novogent/hermes";
+import { HermesApiError, type HermesHub } from "@helpovi/hermes";
 
 import { testAccess } from "../access/access.fixtures";
 import { serveFolderFile } from "./raw";
@@ -99,7 +99,7 @@ test("a file over Hermes's 100 MB cap is read through the plugin", async () => {
   assert.equal(await answer.text(), "big");
   assert.deepEqual(
     calls.map((call) => call.path),
-    ["/api/files/download", "/api/plugins/novogent/files/raw"],
+    ["/api/files/download", "/api/plugins/helpovi/files/raw"],
   );
 });
 

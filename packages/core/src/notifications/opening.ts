@@ -1,6 +1,6 @@
-import { COMPANY_BOT_ID } from "@novogent/api/schemas/bot-id";
-import { GROUP_ID_PATTERN, groupView } from "@novogent/api/schemas/group-id";
-import { TOPIC_ID_PATTERN, topicView } from "@novogent/api/schemas/topic-id";
+import { COMPANY_BOT_ID } from "@helpovi/api/schemas/bot-id";
+import { GROUP_ID_PATTERN, groupView } from "@helpovi/api/schemas/group-id";
+import { TOPIC_ID_PATTERN, topicView } from "@helpovi/api/schemas/topic-id";
 
 /** A request older than this is from an earlier tap, not the one that brought the app forward. */
 const FRESH_MS = 2 * 60_000;

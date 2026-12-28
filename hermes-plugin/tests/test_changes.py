@@ -14,7 +14,7 @@ from unittest import mock
 from registrations import module, registrations
 
 changes = module("changes")
-SCRIPT = "novogent-changes-0123456789abcdef.py"
+SCRIPT = "helpovi-changes-0123456789abcdef.py"
 ASLEEP = {"wakeAgent": False}
 
 

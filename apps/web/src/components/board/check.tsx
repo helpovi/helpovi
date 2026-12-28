@@ -1,11 +1,11 @@
-import type { CardVerdict, CardView } from "@novogent/api/schemas/board";
-import type { Bot } from "@novogent/api/schemas/bots";
-import { checkStory, doneLines, doneProblem, type CheckDraft } from "@novogent/core";
-import { useProposedChecker, useWhen } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Field, Textarea } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
+import type { CardVerdict, CardView } from "@helpovi/api/schemas/board";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { checkStory, doneLines, doneProblem, type CheckDraft } from "@helpovi/core";
+import { useProposedChecker, useWhen } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Field, Textarea } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
 import { Check, TriangleAlert, X } from "lucide-react";
 
 import { BotFace } from "@/components/bot-face";

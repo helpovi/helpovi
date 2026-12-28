@@ -1,8 +1,8 @@
-import type { MessagingOverview } from "@novogent/api/schemas/messaging";
-import { useChannelOwners } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+import type { MessagingOverview } from "@helpovi/api/schemas/messaging";
+import { useChannelOwners } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 
 import { Row } from "@/components/settings/list";
 

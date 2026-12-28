@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { ConnectionOperation, ConnectionTarget } from "@novogent/api/schemas/connections";
+import type { ConnectionOperation, ConnectionTarget } from "@helpovi/api/schemas/connections";
 
 import { isConnecting, isOperationDone, newerOperation, rowNeed } from "./connection.ts";
 

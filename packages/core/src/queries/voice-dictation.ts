@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { SpeechLanguage } from "@novogent/api/schemas/appearance";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { SpeechLanguage } from "@helpovi/api/schemas/appearance";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { Recording, VoicePlatform } from "../voice/platform.ts";

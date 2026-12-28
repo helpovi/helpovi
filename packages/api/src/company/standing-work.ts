@@ -1,8 +1,8 @@
-import { followAccess, readAccess } from "@novogent/auth/bot-access";
-import { solePerson } from "@novogent/auth/conversations";
-import type { Database } from "@novogent/db";
-import { workAuthority } from "@novogent/db/schema/access";
-import { boardRoute } from "@novogent/db/schema/goals";
+import { followAccess, readAccess } from "@helpovi/auth/bot-access";
+import { solePerson } from "@helpovi/auth/conversations";
+import type { Database } from "@helpovi/db";
+import { workAuthority } from "@helpovi/db/schema/access";
+import { boardRoute } from "@helpovi/db/schema/goals";
 import { and, eq, isNotNull } from "drizzle-orm";
 
 import { accessFor, type Access } from "../access/access";
@@ -15,7 +15,7 @@ import { companyHomes, type CompanySource } from "./installations";
 import { withdrawing } from "./withdrawn";
 
 // Work that waits or repeats runs with the rights of the person who set it (ADR-029). When that
-// person may no longer give the Bot work, Novogent parks the card and pauses the routine, because
+// person may no longer give the Bot work, Helpovi parks the card and pauses the routine, because
 // Hermes would go on starting them. Nothing here starts work again: somebody with the right does.
 
 const PARKED =

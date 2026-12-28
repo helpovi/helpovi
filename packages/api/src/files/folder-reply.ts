@@ -1,4 +1,4 @@
-import { folder } from "@novogent/hermes";
+import { folder } from "@helpovi/hermes";
 
 import type { Access } from "../access/access";
 

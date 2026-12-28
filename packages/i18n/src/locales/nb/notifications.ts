@@ -150,22 +150,22 @@ export const notifications: Translated = {
     title: "Varsler",
     toggle: "Varsler",
     about:
-      "Novogent sier fra når en Bot er ferdig, trenger deg eller har nytt fra en rutine, også når appen er lukket.",
+      "Helpovi sier fra når en Bot er ferdig, trenger deg eller har nytt fra en rutine, også når appen er lukket.",
     android:
       "For å få dem med en gang setter du batteribruken for nettleseren til «Ubegrenset» i Android-innstillingene.",
     blocked:
-      "Varsler er blokkert for Novogent. Tillat dem for dette nettstedet i nettleserens innstillinger, og slå dem på her.",
-    insecure: "Varsler krever en sikker adresse. Åpne Novogent på https-adressen for å slå dem på.",
+      "Varsler er blokkert for Helpovi. Tillat dem for dette nettstedet i nettleserens innstillinger, og slå dem på her.",
+    insecure: "Varsler krever en sikker adresse. Åpne Helpovi på https-adressen for å slå dem på.",
     desktop: "Skrivebordsappen viser varsler selv mens den kjører, etter valgene dine her.",
-    unsupported: "Denne nettleseren kan ikke få varsler fra Novogent.",
-    homeScreenPhone: "Legg Novogent til på Hjem-skjermen for å få varsler på denne iPhonen.",
-    homeScreenPad: "Legg Novogent til på Hjem-skjermen for å få varsler på denne iPaden.",
+    unsupported: "Denne nettleseren kan ikke få varsler fra Helpovi.",
+    homeScreenPhone: "Legg Helpovi til på Hjem-skjermen for å få varsler på denne iPhonen.",
+    homeScreenPad: "Legg Helpovi til på Hjem-skjermen for å få varsler på denne iPaden.",
     homeScreenSteps:
-      "Trykk på «Del» og så på «Legg til på Hjem-skjerm». Åpne Novogent fra Hjem-skjermen og slå på varsler her.",
+      "Trykk på «Del» og så på «Legg til på Hjem-skjerm». Åpne Helpovi fra Hjem-skjermen og slå på varsler her.",
     noPush:
       "Denne nettleseren kunne ikke registreres for varsler. Er du i et privat vindu, prøver du et vanlig.",
     unreachable:
-      "Fikk ikke kontakt med Novogent for å slå dem på. Sjekk nettforbindelsen og prøv igjen.",
+      "Fikk ikke kontakt med Helpovi for å slå dem på. Sjekk nettforbindelsen og prøv igjen.",
     loadError: "Kunne ikke laste inn varselinnstillingene dine.",
     test: "Send et testvarsel",
     testNote: "Til denne enheten, så du ser at varslene kommer frem.",
@@ -220,9 +220,9 @@ export const notifications: Translated = {
       title: "Anrop",
       toggle: "La Botene ringe meg",
       off: "Ingen Bot ringer deg her.",
-      on: "Det ringer der du har Novogent åpen, men aldri i stilletiden.",
+      on: "Det ringer der du har Helpovi åpen, men aldri i stilletiden.",
       onOwnQuiet:
-        "Det ringer der du har Novogent åpen. I stilletiden ringer det bare når noe er viktig.",
+        "Det ringer der du har Helpovi åpen. I stilletiden ringer det bare når noe er viktig.",
       asked: "Når jeg ber om det",
       askedNote: "For eksempel «ring meg når du er ferdig».",
       notAskedBots: "Boter som ikke lenger ringer når du ber om det",

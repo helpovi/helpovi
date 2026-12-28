@@ -90,9 +90,9 @@ export const apps: Translated = {
     preview: "La photo que vous avez prise",
     limit: "Un enregistrement dure au maximum 10 minutes.",
     refused:
-      "L’accès est bloqué sur cet appareil. Autorisez Novogent dans les paramètres du navigateur ou de l’appareil, puis réessayez.",
+      "L’accès est bloqué sur cet appareil. Autorisez Helpovi dans les paramètres du navigateur ou de l’appareil, puis réessayez.",
     missing: "Cet appareil n’a pas l’équipement nécessaire.",
-    insecure: "Cela ne fonctionne que si Novogent est ouvert à une adresse https.",
+    insecure: "Cela ne fonctionne que si Helpovi est ouvert à une adresse https.",
     failed: "Impossible de démarrer. Une autre appli utilise peut-être déjà la caméra ou le micro.",
     retry: "Réessayer",
   },

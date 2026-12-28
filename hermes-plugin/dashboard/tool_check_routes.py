@@ -66,7 +66,7 @@ def _own_screen() -> str | None:
     if runtime.installable():
         return "The Bot's own screen is not set up on this server. computer.status says how."
     return (
-        "This server has no screen, and its image cannot add one. An owner starts Novogent from the "
+        "This server has no screen, and its image cannot add one. An owner starts Helpovi from the "
         "image with a desktop (HERMES_IMAGE in deploy/README.md)."
     )
 

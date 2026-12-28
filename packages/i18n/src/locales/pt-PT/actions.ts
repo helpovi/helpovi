@@ -7,11 +7,11 @@ export const actions: Translated = {
   openNote_other: "Nos últimos {{count}} dias",
   title: "O que {{name}} fez",
   intro_one:
-    "As ferramentas que {{name}} usou e quando, das mais recentes para as mais antigas. O Novogent guarda só um breve resumo, durante {{count}} dia.",
+    "As ferramentas que {{name}} usou e quando, das mais recentes para as mais antigas. O Helpovi guarda só um breve resumo, durante {{count}} dia.",
   intro_many:
-    "As ferramentas que {{name}} usou e quando, das mais recentes para as mais antigas. O Novogent guarda só um breve resumo, durante {{count}} de dias.",
+    "As ferramentas que {{name}} usou e quando, das mais recentes para as mais antigas. O Helpovi guarda só um breve resumo, durante {{count}} de dias.",
   intro_other:
-    "As ferramentas que {{name}} usou e quando, das mais recentes para as mais antigas. O Novogent guarda só um breve resumo, durante {{count}} dias.",
+    "As ferramentas que {{name}} usou e quando, das mais recentes para as mais antigas. O Helpovi guarda só um breve resumo, durante {{count}} dias.",
   empty_one: "{{name}} não usou ferramentas no último dia.",
   empty_many: "{{name}} não usou ferramentas nos últimos {{count}} de dias.",
   empty_other: "{{name}} não usou ferramentas nos últimos {{count}} dias.",

@@ -7,22 +7,22 @@ import type {
   HistoryItem,
   PlanItem,
   SecretAnswer,
-} from "@novogent/api/schemas/chat";
-import type { BackupReply } from "@novogent/api/schemas/backup-replies";
-import type { CarryReason } from "@novogent/api/schemas/carry-on";
-import type { Claim } from "@novogent/api/schemas/claims";
-import type { MissingPart } from "@novogent/api/schemas/missing-parts";
-import type { FileRestore } from "@novogent/api/schemas/checkpoints";
-import type { ConnectionOperation } from "@novogent/api/schemas/connections";
-import type { Learned } from "@novogent/api/schemas/learned";
-import { personId } from "@novogent/api/schemas/person";
-import type { ListedRun } from "@novogent/api/schemas/routines";
-import type { ScanEnd } from "@novogent/api/schemas/scan-requests";
-import type { OfferAnswer } from "@novogent/api/schemas/settings-offers";
-import type { PlanEnd } from "@novogent/api/schemas/plan-end";
-import type { MailCame } from "@novogent/api/schemas/mail-came";
-import type { WaitEnd } from "@novogent/api/schemas/wait-end";
-import type { TurnFailure } from "@novogent/api/schemas/turn-failure";
+} from "@helpovi/api/schemas/chat";
+import type { BackupReply } from "@helpovi/api/schemas/backup-replies";
+import type { CarryReason } from "@helpovi/api/schemas/carry-on";
+import type { Claim } from "@helpovi/api/schemas/claims";
+import type { MissingPart } from "@helpovi/api/schemas/missing-parts";
+import type { FileRestore } from "@helpovi/api/schemas/checkpoints";
+import type { ConnectionOperation } from "@helpovi/api/schemas/connections";
+import type { Learned } from "@helpovi/api/schemas/learned";
+import { personId } from "@helpovi/api/schemas/person";
+import type { ListedRun } from "@helpovi/api/schemas/routines";
+import type { ScanEnd } from "@helpovi/api/schemas/scan-requests";
+import type { OfferAnswer } from "@helpovi/api/schemas/settings-offers";
+import type { PlanEnd } from "@helpovi/api/schemas/plan-end";
+import type { MailCame } from "@helpovi/api/schemas/mail-came";
+import type { WaitEnd } from "@helpovi/api/schemas/wait-end";
+import type { TurnFailure } from "@helpovi/api/schemas/turn-failure";
 
 import {
   sameWords,

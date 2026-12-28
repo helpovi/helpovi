@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Postavite računala za svoje Botove",
     body: "Svaki Bot dobiva malu vlastitu radnu površinu na poslužitelju, oko 200 MB, a instalira se samo jednom. Zatim možete gledati kako rade i preuzeti upravljanje kad vas zatrebaju.",
     member:
-      "{{name}} još nema računalo. Može ga dodati osoba koja je postavila Novogent, s ove stranice.",
+      "{{name}} još nema računalo. Može ga dodati osoba koja je postavila Helpovi, s ove stranice.",
     whatTitle: "Što se instalira",
     what: "Virtualni zaslon i lagana radna površina (TigerVNC i Xfce) iz upravitelja paketa na poslužitelju. Ništa ne radi dok se ne uključi računalo nekog Bota.",
     start: "Postavi",
@@ -186,7 +186,7 @@ export const computer: Translated = {
     needs: {
       docker: "Na poslužitelju mora biti instaliran i pokrenut Docker ili Podman.",
       dockerUnreachable:
-        "Docker nije dostupan s mjesta na kojem Novogent ovdje radi, npr. iz spremnika koji nema vlastiti Docker.",
+        "Docker nije dostupan s mjesta na kojem Helpovi ovdje radi, npr. iz spremnika koji nema vlastiti Docker.",
       ssh: "Potrebni su adresa drugog računala i korisničko ime za prijavu.",
       modal: "Na poslužitelju je potreban ključ Modalova računa.",
       daytona: "Na poslužitelju je potreban ključ Daytonina računa.",

@@ -147,7 +147,7 @@ export const memory: Translated = {
       undated: "{{who}}が最終日を削除",
       forgot: "{{who}}が削除しました",
       undid: "{{who}}が変更を元に戻しました",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "元に戻し済み",
     },
   },
@@ -192,13 +192,13 @@ export const memory: Translated = {
     offSteps:
       "オンにするには、メモリのモデルを選んでから、このコンピューターにメモリをセットアップするか、すでに運用しているHonchoを使ってください。",
     ownHoncho: "運用中のHonchoを使う",
-    offNotAdmin: "メモリはオフです。Novogentをセットアップした人が、ここでオンにできます。",
+    offNotAdmin: "メモリはオフです。Helpoviをセットアップした人が、ここでオンにできます。",
     connect: "オンにする",
     address: "Honchoのアドレス",
     addressHint: "Honchoに接続できるアドレスです。例: https://honcho.example.com",
     companyWorkspace: "共有のHonchoワークスペース",
     companyWorkspaceHint:
-      "このNovogentサーバーに接続しているすべてのコンピューターで共有するHonchoワークスペースです。",
+      "このHelpoviサーバーに接続しているすべてのコンピューターで共有するHonchoワークスペースです。",
     companyKey: "共有ワークスペースのキー",
     privateWorkspace: "このコンピューターのワークスペース",
     privateWorkspaceHint:
@@ -217,7 +217,7 @@ export const memory: Translated = {
       "これらのワークスペースは一緒に使えません。メモリの領域ごとに別のワークスペースが必要です。",
     notReachable: "このアドレスからHonchoの応答がありません。",
     ownAddress:
-      "これは、Honchoに設定するNovogentのアドレスです。Honcho自体のアドレスを入力してください。",
+      "これは、Honchoに設定するHelpoviのアドレスです。Honcho自体のアドレスを入力してください。",
     failed: "メモリをオンにできませんでした。もう一度お試しください。",
     linked: {
       title: "ほかのコンピューター",
@@ -307,7 +307,7 @@ export const memory: Translated = {
   },
   host: {
     title: "このコンピューターのメモリ",
-    body: "Novogentが動いているコンピューターのDockerにHonchoをセットアップし、接続してメモリをオンにします。外部からは一切アクセスできません。",
+    body: "Helpoviが動いているコンピューターのDockerにHonchoをセットアップし、接続してメモリをオンにします。外部からは一切アクセスできません。",
     action: "メモリをセットアップ",
     again: "再試行",
     needsModels: "先に、上でメモリの思考モデルと検索モデルを選んでください。",
@@ -323,22 +323,22 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "このNovogentはインストールフォルダなしで動いているため、Honchoをセットアップできません。下で、自分で運用しているHonchoを指定してください。",
+        "このHelpoviはインストールフォルダなしで動いているため、Honchoをセットアップできません。下で、自分で運用しているHonchoを指定してください。",
       unsupported:
-        "NovogentがHonchoをセットアップできるのは、LinuxとmacOSです。このコンピューターでは、自分で運用しているHonchoを下で指定してください。",
+        "HelpoviがHonchoをセットアップできるのは、LinuxとmacOSです。このコンピューターでは、自分で運用しているHonchoを下で指定してください。",
       noDocker:
         "メモリはDocker上のHonchoで動きますが、このコンピューターにはComposeを含むDockerがありません。メインボットにメモリのセットアップを依頼するか、自分でDockerをインストールしてから、もう一度確認してください。",
       dockerStopped:
         "Dockerはインストールされていますが、起動していません。起動してから、もう一度確認してください。",
       dockerDenied:
-        "Novogentを実行しているユーザーにDockerの権限がありません。そのユーザーをdockerグループに追加し、Novogentを再起動してから、もう一度確認してください。",
+        "Helpoviを実行しているユーザーにDockerの権限がありません。そのユーザーをdockerグループに追加し、Helpoviを再起動してから、もう一度確認してください。",
     },
     problems: {
-      notInstalled: "このNovogentはインストールフォルダなしで動いています。",
-      unsupported: "NovogentがHonchoをセットアップできるのは、LinuxとmacOSだけです。",
+      notInstalled: "このHelpoviはインストールフォルダなしで動いています。",
+      unsupported: "HelpoviがHonchoをセットアップできるのは、LinuxとmacOSだけです。",
       noDocker: "このコンピューターにはComposeを含むDockerがありません。",
       dockerStopped: "Dockerが起動していません。起動して、もう一度お試しください。",
-      dockerDenied: "Novogentを実行しているユーザーにDockerの権限がありません。",
+      dockerDenied: "Helpoviを実行しているユーザーにDockerの権限がありません。",
       memoryOn: "メモリはすでにオンです。",
       noModels: "先に、メモリの思考モデルと検索モデルを選んでください。",
       portsBusy:
@@ -346,7 +346,7 @@ export const memory: Translated = {
       download:
         "Honchoをダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。",
       start:
-        "Honchoを起動できませんでした。もう一度お試しください。原因はNovogentのログで確認できます。",
+        "Honchoを起動できませんでした。もう一度お試しください。原因はHelpoviのログで確認できます。",
       timeout: "Honchoから時間内に応答がありませんでした。もう一度お試しください。",
       connect: "Honchoは動いていますが、メモリをオンにできませんでした。もう一度お試しください。",
       failed: "セットアップが途中で止まりました。もう一度お試しください。",
@@ -378,7 +378,7 @@ export const memory: Translated = {
     perMillion: "100万トークンあたり{{price}}",
     reads: "最大{{tokens}}トークン",
     sizeNote:
-      "メモリの検索には{{dimensions}}次元のベクトルを使います。選んだモデルは先にNovogentがテストし、このサイズで応答した場合だけ保存します。",
+      "メモリの検索には{{dimensions}}次元のベクトルを使います。選んだモデルは先にHelpoviがテストし、このサイズで応答した場合だけ保存します。",
     typeOne: "一覧にないモデルを使う",
     embeddingNote:
       "あとから変えずに使うことをおすすめします。これまでの記憶は以前のモデルで索引付けされているため、モデルを変えると見つかりにくくなります。",

@@ -1,8 +1,8 @@
-import type { RoleView } from "@novogent/api/schemas/plans";
-import { describeWhen, readableName } from "@novogent/core";
-import { type KeptParts, useRoutineWords } from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Switch } from "@novogent/ui/components/switch";
+import type { RoleView } from "@helpovi/api/schemas/plans";
+import { describeWhen, readableName } from "@helpovi/core";
+import { type KeptParts, useRoutineWords } from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Switch } from "@helpovi/ui/components/switch";
 import { AlarmClock, BookOpen, ClipboardList, KeyRound, LayoutTemplate } from "lucide-react";
 
 import { ListGroup, Row, Tile } from "@/components/settings/list";

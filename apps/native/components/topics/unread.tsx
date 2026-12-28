@@ -1,6 +1,6 @@
-import { MARKED_UNREAD } from "@novogent/api/schemas/seen";
-import { topicView } from "@novogent/api/schemas/topic-id";
-import type { Topic } from "@novogent/api/schemas/topics";
+import { MARKED_UNREAD } from "@helpovi/api/schemas/seen";
+import { topicView } from "@helpovi/api/schemas/topic-id";
+import type { Topic } from "@helpovi/api/schemas/topics";
 import { View } from "react-native";
 
 import { useShell } from "@/components/shell/shell-context";

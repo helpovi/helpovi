@@ -1,15 +1,15 @@
-import { MENU_GROUPS_MAX, MENU_GROUP_TITLE_MAX, type MenuState } from "@novogent/api/schemas/menu";
-import type { MenuSpot } from "@novogent/core";
+import { MENU_GROUPS_MAX, MENU_GROUP_TITLE_MAX, type MenuState } from "@helpovi/api/schemas/menu";
+import type { MenuSpot } from "@helpovi/core";
 import {
   useMenuDraft,
   useRailMenu,
   type MenuChoice,
   type MenuDraftGroup,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import {
   ChevronDown,
   ChevronUp,

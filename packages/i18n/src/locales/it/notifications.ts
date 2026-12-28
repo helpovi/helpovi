@@ -157,24 +157,24 @@ export const notifications: Translated = {
     title: "Notifiche",
     toggle: "Notifiche",
     about:
-      "Novogent ti avvisa quando un Bot finisce, ha bisogno di te o ha novità da una routine, anche quando è chiuso.",
+      "Helpovi ti avvisa quando un Bot finisce, ha bisogno di te o ha novità da una routine, anche quando è chiuso.",
     android:
       "Per riceverle subito, nelle impostazioni di Android imposta l’utilizzo della batteria del browser su “Senza restrizioni”.",
     blocked:
-      "Le notifiche di Novogent sono bloccate. Consentile per questo sito nelle impostazioni del browser, poi attivale qui.",
+      "Le notifiche di Helpovi sono bloccate. Consentile per questo sito nelle impostazioni del browser, poi attivale qui.",
     insecure:
-      "Le notifiche richiedono un indirizzo sicuro. Per attivarle, apri Novogent dal suo indirizzo https.",
+      "Le notifiche richiedono un indirizzo sicuro. Per attivarle, apri Helpovi dal suo indirizzo https.",
     desktop:
       "Quando è aperta, l’app desktop mostra da sé le notifiche, secondo le scelte che fai qui.",
-    unsupported: "Questo browser non può ricevere notifiche da Novogent.",
-    homeScreenPhone: "Per riceverle su questo iPhone, aggiungi Novogent alla schermata Home.",
-    homeScreenPad: "Per riceverle su questo iPad, aggiungi Novogent alla schermata Home.",
+    unsupported: "Questo browser non può ricevere notifiche da Helpovi.",
+    homeScreenPhone: "Per riceverle su questo iPhone, aggiungi Helpovi alla schermata Home.",
+    homeScreenPad: "Per riceverle su questo iPad, aggiungi Helpovi alla schermata Home.",
     homeScreenSteps:
-      "Tocca Condividi, poi Aggiungi alla schermata Home. Apri Novogent dalla schermata Home e attiva qui le notifiche.",
+      "Tocca Condividi, poi Aggiungi alla schermata Home. Apri Helpovi dalla schermata Home e attiva qui le notifiche.",
     noPush:
       "Impossibile attivare le notifiche in questo browser. Se è una finestra privata, prova con una normale.",
     unreachable:
-      "Impossibile attivare le notifiche: Novogent non risponde. Controlla la connessione e riprova.",
+      "Impossibile attivare le notifiche: Helpovi non risponde. Controlla la connessione e riprova.",
     loadError: "Impossibile caricare le impostazioni delle notifiche.",
     test: "Invia una notifica di prova",
     testNote: "Arriva su questo dispositivo, per controllare che funzioni.",
@@ -233,9 +233,9 @@ export const notifications: Translated = {
       title: "Chiamate",
       toggle: "I Bot possono chiamarmi",
       off: "Qui non ti chiama nessun Bot.",
-      on: "Le chiamate squillano dove Novogent è aperto, mai durante Non disturbare.",
+      on: "Le chiamate squillano dove Helpovi è aperto, mai durante Non disturbare.",
       onOwnQuiet:
-        "Le chiamate squillano dove Novogent è aperto. Durante Non disturbare, solo per qualcosa di importante.",
+        "Le chiamate squillano dove Helpovi è aperto. Durante Non disturbare, solo per qualcosa di importante.",
       asked: "Quando chiedo una chiamata",
       askedNote: "Per esempio, “chiamami quando hai finito”.",
       notAskedBots: "Bot che non chiamano più su tua richiesta",

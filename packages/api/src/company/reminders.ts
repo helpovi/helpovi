@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 
-import { readSharedOne } from "@novogent/auth/shared-conversations";
-import type { Database } from "@novogent/db";
-import { reminder } from "@novogent/db/schema/reminders";
+import { readSharedOne } from "@helpovi/auth/shared-conversations";
+import type { Database } from "@helpovi/db";
+import { reminder } from "@helpovi/db/schema/reminders";
 import { and, asc, count, eq, isNotNull, isNull, lt, lte } from "drizzle-orm";
 import type { z } from "zod";
 

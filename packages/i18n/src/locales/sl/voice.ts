@@ -56,11 +56,11 @@ export const voice: Translated = {
   listenTo: "Poslušaj Bota {{name}}",
   problems: {
     micDenied:
-      "Novogent nima dostopa do mikrofona. V nastavitvah brskalnika ga dovolite za to spletno mesto in poskusite znova.",
+      "Helpovi nima dostopa do mikrofona. V nastavitvah brskalnika ga dovolite za to spletno mesto in poskusite znova.",
     micMissing: "Mikrofona ni mogoče najti. Priključite ga in poskusite znova.",
     micBusy: "Mikrofon uporablja druga aplikacija. Zaprite jo in poskusite znova.",
     micInsecure:
-      "Brskalniki dovolijo mikrofon samo varnim stranem. Odprite Novogent prek https in poskusite znova.",
+      "Brskalniki dovolijo mikrofon samo varnim stranem. Odprite Helpovi prek https in poskusite znova.",
     micFailed: "Mikrofona ni bilo mogoče vklopiti. Poskusite znova.",
     notSetUp: "Narekovanje še ni nastavljeno. Še vedno lahko tipkate.",
     nothingHeard: "Nič se ni slišalo. Poskusite znova, malo bližje mikrofonu.",
@@ -139,9 +139,9 @@ export const voice: Translated = {
     useKey: "Uporabi ta ključ",
     useKeyAll: "Uporabi za vse Bote",
     checking: "Preverjanje…",
-    keyPrivacy: "Hermes ta ključ shrani samo za Bota {{name}}. Novogent ga ne pokaže več.",
+    keyPrivacy: "Hermes ta ključ shrani samo za Bota {{name}}. Helpovi ga ne pokaže več.",
     keyPrivacyAll:
-      "Hermes ta ključ shrani za vse Bote na vseh računalnikih. Novogent ga ne pokaže več.",
+      "Hermes ta ključ shrani za vse Bote na vseh računalnikih. Helpovi ga ne pokaže več.",
     keyRejected: "Ta ključ ne deluje. Preverite ga in ga prilepite znova.",
     keyNeeded: "Najprej prilepite ključ za ta glas.",
     failed: "Glasu ni bilo mogoče zamenjati. Poskusite znova.",
@@ -151,7 +151,7 @@ export const voice: Translated = {
     saved: "Glas za Bota {{name}} je shranjen · {{voice}}",
     savedAll: "Glas za vse Bote je shranjen · {{voice}}",
     hello: "Živjo, jaz sem {{name}}. Tako zveni moj glas.",
-    member: "Glas izbere oseba, ki je namestila Novogent.",
+    member: "Glas izbere oseba, ki je namestila Helpovi.",
     loadError:
       "Nastavitev glasu ni mogoče prebrati. Preverite, ali Hermes deluje, in poskusite znova.",
   },

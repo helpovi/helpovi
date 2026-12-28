@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { cardCeiling } from "@novogent/db/schema/card-runs";
+import type { Database } from "@helpovi/db";
+import { cardCeiling } from "@helpovi/db/schema/card-runs";
 import { and, eq, isNotNull, isNull } from "drizzle-orm";
 
 import type { CardView } from "../schemas/board";

@@ -118,7 +118,7 @@ export const waitsRouter = {
       const topic = await chatOfSession(context, bot.profile, bot.session);
       if (topic === undefined)
         throw new ORPCError("BAD_REQUEST", {
-          message: "You can only wait in your own chat with a person in Novogent.",
+          message: "You can only wait in your own chat with a person in Helpovi.",
         });
       const place = { botId: bot.profile, topic };
       if (!(await inChat(context.db, access, { ...place, userId: person.id })))

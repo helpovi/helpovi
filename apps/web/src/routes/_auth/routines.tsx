@@ -1,5 +1,5 @@
-import { COMPANY_BOT_ID } from "@novogent/api/schemas/bot-id";
-import type { CalendarSpan } from "@novogent/core";
+import { COMPANY_BOT_ID } from "@helpovi/api/schemas/bot-id";
+import type { CalendarSpan } from "@helpovi/core";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { WorkSection } from "@/components/board/work-switch";

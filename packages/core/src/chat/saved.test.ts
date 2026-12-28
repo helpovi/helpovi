@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { SavedMessage } from "@novogent/api/schemas/saved-messages";
+import type { SavedMessage } from "@helpovi/api/schemas/saved-messages";
 
 import { savedFor, savedName, savedQuery, searchSaved, withSaved } from "./saved.ts";
 

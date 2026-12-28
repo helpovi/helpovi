@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Thả vào đây",
   cardMenu: "Tùy chọn cho {{title}}",
   loadError: "Không đọc được bảng công việc.",
-  unreachable: "Hiện không truy cập được bảng công việc. Novogent vẫn đang thử lại.",
+  unreachable: "Hiện không truy cập được bảng công việc. Helpovi vẫn đang thử lại.",
   offline: "Một số bảng không truy cập được. Danh sách công việc có thể chưa đầy đủ.",
   tasksUnavailable: "Không xem được công việc",
   unknownBot: "Bot không xác định",
@@ -309,7 +309,7 @@ export const board: Translated = {
       "Đã trả lại. Hoàn tác đưa các công việc về chỗ cũ nhưng không chạy tiếp việc đã dừng.",
     undone: "Các công việc đã về chỗ cũ",
     undoUnread:
-      "Công việc này đã xong lại. Novogent không thấy được những việc sau nào đã làm lại, nên hãy kiểm tra bảng.",
+      "Công việc này đã xong lại. Helpovi không thấy được những việc sau nào đã làm lại, nên hãy kiểm tra bảng.",
     undoPart_one: "Không đưa lại được {{count}} công việc. Hãy kiểm tra trên bảng.",
     undoPart_other: "Không đưa lại được {{count}} công việc. Hãy kiểm tra trên bảng.",
   },

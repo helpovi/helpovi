@@ -1,5 +1,5 @@
-import { BOTS_FOLDER, type FolderEntry } from "@novogent/api/schemas/files";
-import { botOfFolder, errorCode, type FilesSearch, nameOf } from "@novogent/core";
+import { BOTS_FOLDER, type FolderEntry } from "@helpovi/api/schemas/files";
+import { botOfFolder, errorCode, type FilesSearch, nameOf } from "@helpovi/core";
 import {
   type Editing,
   notMoved,
@@ -9,12 +9,12 @@ import {
   useFilesSummary,
   useFolderLabel,
   useFolderWrites,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants, IconButton, MainAction } from "@novogent/ui/components/button";
-import { SearchField } from "@novogent/ui/components/search-field";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants, IconButton, MainAction } from "@helpovi/ui/components/button";
+import { SearchField } from "@helpovi/ui/components/search-field";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowUp, ChevronRight, FolderPlus, Search, Upload } from "lucide-react";
 import {

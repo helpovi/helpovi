@@ -48,7 +48,7 @@ export const botSettings: Translated = {
     streamingNote: "Se aplică după repornirea mesageriei. Doar unele aplicații pot face asta.",
     interim: "Spune ce faci",
     interimNote:
-      "Mesaje scurte cât timp Botul lucrează, înainte de răspunsul final. Apar și în Novogent.",
+      "Mesaje scurte cât timp Botul lucrează, înainte de răspunsul final. Apar și în Helpovi.",
     footer: "Adaugă detalii sub răspunsuri",
     footerNote: "Un rând cu modelul și cât de plină îi este memoria.",
   },
@@ -104,7 +104,7 @@ export const botSettings: Translated = {
     save: "Salvează",
     openPage: "Deschide pagina respectivă",
     held: {
-      action: "Setarea are locul ei în Novogent și se modifică acolo.",
+      action: "Setarea are locul ei în Helpovi și se modifică acolo.",
       secret:
         "Aici se află o parolă sau o cheie, așa că nu se afișează niciodată. Parolele se adaugă pe pagina Parole a Botului.",
       shape: "Setarea este formată din mai multe valori, așa că nu poate fi modificată aici.",
@@ -116,12 +116,12 @@ export const botSettings: Translated = {
       allowedCommands:
         "O comandă din această listă rulează fără să ți se mai ceară acordul. O adaugi când răspunzi la cererea Botului.",
       container: "Asta ar lăsa comenzile Botului să iasă din spațiul închis în care rulează.",
-      suggestions: "Novogent nu afișează mesaje sugerate, așa că fiecare ar costa bani degeaba.",
-      apiHost: "Novogent folosește chiar el această parte din Hermes.",
+      suggestions: "Helpovi nu afișează mesaje sugerate, așa că fiecare ar costa bani degeaba.",
+      apiHost: "Helpovi folosește chiar el această parte din Hermes.",
       remoteAccess:
         "Asta ar deschide încă o cale de acces la computer. Cine poate intra se stabilește în Setări, la accesul la distanță.",
       skillWords:
-        "Novogent păstrează aici destul loc ca Botul să știe când să folosească fiecare competență.",
+        "Helpovi păstrează aici destul loc ca Botul să știe când să folosească fiecare competență.",
     },
   },
 };

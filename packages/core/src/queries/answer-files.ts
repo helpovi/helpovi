@@ -2,8 +2,8 @@ import {
   ATTACHMENTS_FOLDER,
   UPLOAD_CHUNK_BYTES,
   UPLOAD_MAX_BYTES,
-} from "@novogent/api/schemas/files";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/files";
+import { useTranslation } from "@helpovi/i18n";
 import { useEffect, useRef, useState } from "react";
 
 import { uploadFile, type AnswerFile } from "../index.ts";

@@ -91,7 +91,7 @@ test("a task's result is for whoever may give its Bot work, and talking with the
     await say(
       talker.page,
       botId,
-      `Do it [[scenario: call run_novogent_action|${action}]]`,
+      `Do it [[scenario: call run_helpovi_action|${action}]]`,
       /The tool says: .*FORBIDDEN/,
     );
     // The chat says nothing was opened, also from the stored history.

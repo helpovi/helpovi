@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Nometiet šeit",
   cardMenu: "Uzdevuma „{{title}}” darbības",
   loadError: "Neizdevās ielādēt dēli.",
-  unreachable: "Dēlis pašlaik nav sasniedzams. Novogent turpina mēģināt.",
+  unreachable: "Dēlis pašlaik nav sasniedzams. Helpovi turpina mēģināt.",
   offline: "Daži dēļi nav pieejami. Uzdevumu saraksts var būt nepilnīgs.",
   tasksUnavailable: "Uzdevumi nav pieejami",
   unknownBot: "Nezināms Bots",
@@ -326,7 +326,7 @@ export const board: Translated = {
       "Atdots atpakaļ. Atsaukšana atliek uzdevumus, kur tie bija, bet neatsāk apturēto darbu.",
     undone: "Uzdevumi ir atkal savās vietās",
     undoUnread:
-      "Šis uzdevums atkal ir pabeigts. Novogent nevarēja redzēt, kuri turpmākie uzdevumi sākās no jauna, tāpēc pārbaudiet dēli.",
+      "Šis uzdevums atkal ir pabeigts. Helpovi nevarēja redzēt, kuri turpmākie uzdevumi sākās no jauna, tāpēc pārbaudiet dēli.",
     undoPart_zero: "Neizdevās atlikt atpakaļ {{count}} uzdevumus. Pārbaudiet tos uz dēļa.",
     undoPart_one: "Neizdevās atlikt atpakaļ {{count}} uzdevumu. Pārbaudiet to uz dēļa.",
     undoPart_other: "Neizdevās atlikt atpakaļ {{count}} uzdevumus. Pārbaudiet tos uz dēļa.",

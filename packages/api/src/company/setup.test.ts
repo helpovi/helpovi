@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { after, test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { goal } from "@novogent/db/schema/goals";
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub, type SubmitOptions } from "@novogent/hermes";
+import { user } from "@helpovi/db/schema/auth";
+import { goal } from "@helpovi/db/schema/goals";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub, type SubmitOptions } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { readMenu } from "../menu";

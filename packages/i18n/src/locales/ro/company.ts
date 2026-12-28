@@ -277,7 +277,7 @@ export const company: Translated = {
       "Deciziile nu pot fi încărcate momentan. Verifică dacă serverul rulează, apoi încearcă din nou.",
     search: "Caută o decizie",
     searchHint: "Boții caută aici cazuri asemănătoare înainte să îți aducă unul.",
-    forOwner: "Aici poate răspunde doar un proprietar al acestui Novogent.",
+    forOwner: "Aici poate răspunde doar un proprietar al acestui Helpovi.",
     waiting: "Te așteaptă",
     waitingEmpty:
       "Nu te așteaptă nimic. Când un Bot are nevoie de decizia ta, apare aici și primești o notificare.",
@@ -560,7 +560,7 @@ export const company: Translated = {
     introShort: "Toți Boții lucrează după aceste reguli.",
     loadError:
       "Politica nu poate fi încărcată momentan. Verifică dacă serverul rulează, apoi încearcă din nou.",
-    neverChanged: "Setările implicite Novogent. Nu le-a modificat încă nimeni.",
+    neverChanged: "Setările implicite Helpovi. Nu le-a modificat încă nimeni.",
     changedBy: "Modificată de {{name}}, {{when}}",
     changedBySomeone: "Modificată: {{when}}",
     changes: "Vezi toate modificările",
@@ -592,8 +592,8 @@ export const company: Translated = {
       personDetail:
         "Tot ce ajunge mereu la un om, mai jos. Botul termină întâi restul muncii, apoi îți aduce variantele, recomandarea lui, ce se pierde dacă amâni și ce face dacă nu răspunzi.",
       ownWords: "Cuvintele tale",
-      novogentWords: "Formularea Novogent",
-      footer: "Lasă un nivel gol ca să păstrezi formularea Novogent.",
+      helpoviWords: "Formularea Helpovi",
+      footer: "Lasă un nivel gol ca să păstrezi formularea Helpovi.",
     },
     spend: {
       title: "Cheltuieli",
@@ -702,7 +702,7 @@ export const company: Translated = {
         people: "Oriunde",
         peopleName: "Oriunde, inclusiv pe computerele personale",
         peopleFooter:
-          "Din aplicația desktop, oricine îi poate permite unui Bot să lucreze pe computerul personal. Novogent întreabă o singură dată pentru fiecare Bot.",
+          "Din aplicația desktop, oricine îi poate permite unui Bot să lucreze pe computerul personal. Helpovi întreabă o singură dată pentru fiecare Bot.",
         workspace: "Spațiu",
         workspaceName: "Doar pe computerele spațiului de lucru",
         workspaceFooter:
@@ -714,7 +714,7 @@ export const company: Translated = {
       },
       lead: "Vezi ce se oprește înainte să activezi regula.",
       promise:
-        "Novogent nu le dă Boților alt computer, sandbox la distanță sau browser în cloud. Serviciile de căutare, serviciile conectate și un proxy folosesc propriile adrese, iar o comandă se poate conecta în continuare în altă parte.",
+        "Helpovi nu le dă Boților alt computer, sandbox la distanță sau browser în cloud. Serviciile de căutare, serviciile conectate și un proxy folosesc propriile adrese, iar o comandă se poate conecta în continuare în altă parte.",
       container:
         "Folosește adresa de internet a acestui computer, dar are propriul browser și pare alt dispozitiv.",
       stops: "Ce se oprește acum",
@@ -735,35 +735,35 @@ export const company: Translated = {
       cards_other: "{{count}} de carduri deschise rămân în așteptare.",
       machine: "Niciun Bot nu poate ajunge la acest computer salvat.",
       unguarded:
-        "Pluginul Novogent este dezactivat, așa că regula nu poate opri comenzile și browserul pentru: {{names}}.",
+        "Pluginul Helpovi este dezactivat, așa că regula nu poate opri comenzile și browserul pentru: {{names}}.",
       unchecked:
-        "Nu s-au putut verifica comenzile și browserul pentru: {{names}}. Când nu își dă seama unde ar rula ceva, pluginul Novogent refuză cererea.",
+        "Nu s-au putut verifica comenzile și browserul pentru: {{names}}. Când nu își dă seama unde ar rula ceva, pluginul Helpovi refuză cererea.",
       proxy: "Ce iese de pe acest computer trece printr-un proxy. Regula nu schimbă asta.",
       turnOn: "Activează",
       on: "Boții lucrează acum doar pe computerul lor.",
       onWorkspace: "Boții nu mai lucrează pe computerele personale.",
       off: "Regula este dezactivată. Nu s-a mutat și nu s-a repornit nimic.",
       offLater:
-        "Regula este dezactivată, dar Hermes nu a preluat modificarea. Boții tăi refuză în continuare până când Novogent ajunge din nou la el.",
+        "Regula este dezactivată, dar Hermes nu a preluat modificarea. Boții tăi refuză în continuare până când Helpovi ajunge din nou la el.",
       changed: "S-a schimbat ce se oprește. Verifică lista nouă, apoi activează regula.",
       failed: "Regula nu s-a putut modifica. Totul a rămas ca înainte. Încearcă din nou.",
       loadFailed: "Nu s-a putut verifica ce se oprește.",
       inForce: "În acest spațiu de lucru, Boții lucrează doar pe computerul lor.",
       open: "Vezi regula",
-      held: "Boții tăi lucrează în continuare doar pe computerul lor. Regula acestui spațiu de lucru permite mai mult, dar în Hermes a rămas o regulă de la alt Novogent sau de proveniență necunoscută.",
+      held: "Boții tăi lucrează în continuare doar pe computerul lor. Regula acestui spațiu de lucru permite mai mult, dar în Hermes a rămas o regulă de la alt Helpovi sau de proveniență necunoscută.",
       heldWorkspace:
-        "Boții tăi tot nu pot lucra pe computerele personale. Regula acestui spațiu de lucru este dezactivată, dar în Hermes a rămas o regulă de la alt Novogent sau de proveniență necunoscută.",
+        "Boții tăi tot nu pot lucra pe computerele personale. Regula acestui spațiu de lucru este dezactivată, dar în Hermes a rămas o regulă de la alt Helpovi sau de proveniență necunoscută.",
       heldAdvice:
-        "Elimin-o doar dacă niciun alt spațiu de lucru nu are nevoie de ea. Un Novogent care încă folosește acest Hermes își pune regula la loc la următoarea pornire.",
+        "Elimin-o doar dacă niciun alt spațiu de lucru nu are nevoie de ea. Un Helpovi care încă folosește acest Hermes își pune regula la loc la următoarea pornire.",
       lift: "Elimină regula respectivă",
       missing:
         "Regula acestui spațiu de lucru este activată, dar lipsește din Hermes, așa că nu oprește comenzile și browserul Boților tăi.",
       missingOthers:
-        "Regula acestui spațiu de lucru este activată, dar lipsește din Hermes. Boții tăi sunt opriți acum doar de o regulă de la alt Novogent sau de proveniență necunoscută.",
+        "Regula acestui spațiu de lucru este activată, dar lipsește din Hermes. Boții tăi sunt opriți acum doar de o regulă de la alt Helpovi sau de proveniență necunoscută.",
       missingAdvice:
-        "Dacă Boții rulează prin acest Novogent, regula revine în cel mult un minut. Dacă avertismentul nu dispare, înseamnă că rulează acum prin alt Novogent: oprește-l sau activează regula și acolo.",
+        "Dacă Boții rulează prin acest Helpovi, regula revine în cel mult un minut. Dacă avertismentul nu dispare, înseamnă că rulează acum prin alt Helpovi: oprește-l sau activează regula și acolo.",
       unseen:
-        "Regula acestui spațiu de lucru este activată, dar Novogent nu poate ajunge la Hermes ca să verifice dacă regula se aplică Boților tăi.",
+        "Regula acestui spațiu de lucru este activată, dar Helpovi nu poate ajunge la Hermes ca să verifice dacă regula se aplică Boților tăi.",
       unseenAdvice: "Verifică dacă Hermes este instalat și rulează pe server.",
       lifted: "Ai eliminat regula respectivă. Boții tăi pot lucra din nou și pe alte computere.",
     },
@@ -785,10 +785,10 @@ export const company: Translated = {
       remove: "Elimină „{{rule}}”",
       removed: "Eliminată. Boții pot face din nou asta.",
       removedLater:
-        "Eliminată aici. Rămâne valabilă unde Hermes nu poate fi contactat, până îl contactează Novogent din nou.",
+        "Eliminată aici. Rămâne valabilă unde Hermes nu poate fi contactat, până îl contactează Helpovi din nou.",
       added: "Adăugată. Este valabilă de la următorul apel.",
       later:
-        "Adăugată aici. Nu este încă valabilă peste tot: un computer pe care lucrează Boții tăi nu poate fi contactat. Va fi valabilă acolo după ce Novogent îl contactează.",
+        "Adăugată aici. Nu este încă valabilă peste tot: un computer pe care lucrează Boții tăi nu poate fi contactat. Va fi valabilă acolo după ce Helpovi îl contactează.",
       failed: "Nu s-a putut salva. Încearcă din nou.",
       full: "Sunt deja 100 de reguli. Elimină mai întâi una.",
       save: "Salvează regula",
@@ -857,7 +857,7 @@ export const company: Translated = {
         goes: "Ar trece. Nicio regulă nu îl oprește.",
         refused: "Ar fi refuzat de „{{rule}}”.",
         unread:
-          "Ar fi refuzat, pentru că regulile nu pot fi citite pe computerul Boților. Novogent le scrie din nou la următoarea conectare.",
+          "Ar fi refuzat, pentru că regulile nu pot fi citite pe computerul Boților. Helpovi le scrie din nou la următoarea conectare.",
         failed: "Hermes nu a răspuns. Încearcă din nou.",
       },
     },
@@ -1040,7 +1040,7 @@ export const company: Translated = {
     by: "{{name}} a pus totul pe pauză.",
     at: "Pauza a fost pornită de pe server · {{time}}.",
     onServer: "Pauza a fost pornită de pe server.",
-    holds: "Novogent nu lasă să înceapă nimic nou. Ce rulează deja se poate termina.",
+    holds: "Helpovi nu lasă să înceapă nimic nou. Ce rulează deja se poate termina.",
     paused: "Ai cerut o pauză pentru tot spațiul de lucru.",
     resumed: "Spațiul de lucru nu mai este pe pauză.",
     requested: "Pauză cerută",
@@ -1083,7 +1083,7 @@ export const company: Translated = {
     stoppedCount_other: "{{count}} de Boți s-au oprit din cauza unui buget epuizat",
     lastFooter: "Fiecare limită este cea valabilă la sfârșitul lunii {{month}}.",
     notRecordedTitle: "Luna trecută nu a fost înregistrată",
-    notRecorded: "Novogent păstrează cheltuielile începând cu luna în care le-a citit prima dată.",
+    notRecorded: "Helpovi păstrează cheltuielile începând cu luna în care le-a citit prima dată.",
     loadError:
       "Bugetul nu poate fi încărcat momentan. Verifică dacă serverul rulează, apoi încearcă din nou.",
     month: "Până acum în {{month}}",
@@ -1128,7 +1128,7 @@ export const company: Translated = {
       "Modelul lui este inclus într-un abonament sau nu are preț, așa că acest buget nu îl poate opri.",
     onPlan: "Abonament {{service}}:",
     footer:
-      "Cheltuielile sunt estimarea Hermes după prețul fiecărui model, numărate de când Novogent le-a citit prima dată. Doar proprietarul modifică bugetele și lasă un Bot oprit să lucreze din nou.",
+      "Cheltuielile sunt estimarea Hermes după prețul fiecărui model, numărate de când Helpovi le-a citit prima dată. Doar proprietarul modifică bugetele și lasă un Bot oprit să lucreze din nou.",
     set: "Stabilește",
     change: "Modifică",
     resume: "Reia",
@@ -1910,13 +1910,13 @@ export const company: Translated = {
       turnedOff: "{{name}} nu îi mai permite Botului {{bot}} să lucreze pe computerul personal",
       used: "{{bot}} a folosit computerul de la care {{name}} a trimis un mesaj",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} a activat actualizările automate de securitate Novogent",
-      automaticOff: "{{name}} a dezactivat actualizările automate de securitate Novogent",
-      postponed: "{{name}} a amânat actualizarea la Novogent {{version}}",
-      asked: "{{name}} a pornit instalarea Novogent {{version}}",
-      installed: "S-a instalat Novogent {{version}} în locul versiunii {{from}}",
-      failed: "Novogent {{version}} nu s-a putut instala, versiunea {{from}} rulează în continuare",
+    helpoviUpdate: {
+      automaticOn: "{{name}} a activat actualizările automate de securitate Helpovi",
+      automaticOff: "{{name}} a dezactivat actualizările automate de securitate Helpovi",
+      postponed: "{{name}} a amânat actualizarea la Helpovi {{version}}",
+      asked: "{{name}} a pornit instalarea Helpovi {{version}}",
+      installed: "S-a instalat Helpovi {{version}} în locul versiunii {{from}}",
+      failed: "Helpovi {{version}} nu s-a putut instala, versiunea {{from}} rulează în continuare",
     },
     undoneOwnComputerToast: "Modificare anulată. Regula acestui spațiu de lucru este dezactivată.",
     undoneChannelOwnerToast:
@@ -1939,7 +1939,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} de părți s-au modificat între timp sau nu au răspuns, așa că au rămas cum sunt.",
     someone: "Cineva",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "cine decide",
       spendLimitCents: "limita de cheltuieli",

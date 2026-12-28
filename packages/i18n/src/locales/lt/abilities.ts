@@ -85,7 +85,7 @@ export const abilities: Translated = {
     installFailed: "Nepavyko įdiegti. Bandykite dar kartą.",
     blocked: "„Hermes“ čia rado kažką pavojingo, todėl įdiegti negalima.",
     ownerOnly:
-      "Įgūdžius įdiegti gali tik „Novogent“ įdiegęs žmogus, nes kartu pridedami kitų parašyti failai.",
+      "Įgūdžius įdiegti gali tik „Helpovi“ įdiegęs žmogus, nes kartu pridedami kitų parašyti failai.",
     trust: {
       builtin: "Iš „Hermes“",
       trusted: "Iš patikimo šaltinio",
@@ -110,7 +110,7 @@ export const abilities: Translated = {
       "Papildinių dar nėra. Iš „Hermes“ katalogo įdiegus papildinį, {{name}} gauna naujų įrankių.",
     open: "Rasti papildinių",
     ownerOnly:
-      "Įjungti ir išjungti papildinius gali tik „Novogent“ įdiegęs žmogus, nes jie serveryje vykdo savo kodą.",
+      "Įjungti ir išjungti papildinius gali tik „Helpovi“ įdiegęs žmogus, nes jie serveryje vykdo savo kodą.",
     changeFailed: "Nepavyko pakeisti papildinio „{{plugin}}“. Bandykite dar kartą.",
     removed: "Po įdiegimo pašalinta iš „Hermes“ katalogo",
     fromGit: "Įdiegta iš atskiro adreso, ne iš katalogo",
@@ -185,7 +185,7 @@ export const abilities: Translated = {
         "Nepavyko įdiegti. Gali būti, kad „Hermes“ patikrino ir jį atmetė arba nepavyko atsisiųsti.",
       tooNew: "Reikia naujesnės „Hermes“ versijos, nei veikia šiame serveryje.",
       ownerOnly:
-        "Papildinius įdiegti gali tik „Novogent“ įdiegęs žmogus, nes jie vykdo kitų parašytą kodą.",
+        "Papildinius įdiegti gali tik „Helpovi“ įdiegęs žmogus, nes jie vykdo kitų parašytą kodą.",
       tier: {
         official: "Sukūrė „Hermes“",
         verified: "Patikrino „Hermes“",
@@ -246,8 +246,7 @@ export const abilities: Translated = {
     shared: "Tekstas vienas: pakeitimą pamatys visi Botai, kurie juo naudojasi.",
     sharedByOwner:
       "Tekstas bendras visiems juo besinaudojantiems Botams, todėl jį keisti gali tik šios darbo erdvės savininkas. Savo Botams vis tiek galite jį įjungti arba išjungti.",
-    ownerOnly:
-      "Įjungti tai kitiems Botams gali tik „Novogent“ įdiegęs žmogus, nes tai parašė kiti.",
+    ownerOnly: "Įjungti tai kitiems Botams gali tik „Helpovi“ įdiegęs žmogus, nes tai parašė kiti.",
   },
   skill: {
     content: "Tekstas",
@@ -285,7 +284,7 @@ export const abilities: Translated = {
     blocked: "Šio Boto kompiuteryje dar neveikia",
     setUp: "Nustatyti",
     setUpInModels: "Nustatyti puslapyje „Modeliai“",
-    ownerOnly: "Tai įjungti gali tik „Novogent“ įdiegęs žmogus, nes serveryje įdiegiama programa.",
+    ownerOnly: "Tai įjungti gali tik „Helpovi“ įdiegęs žmogus, nes serveryje įdiegiama programa.",
     settingUp: "{{name}} ruošia įrankį „{{tool}}“. Tai gali užtrukti kelias minutes.",
     changeFailed: "Nepavyko pakeisti įrankio „{{tool}}“. Bandykite dar kartą.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -304,9 +303,9 @@ export const abilities: Translated = {
     loadFailed: "Šiuo metu nepavyksta įkelti paslaugų.",
     none: "Šiam įrankiui paslaugos rinktis nereikia.",
     onlyElsewhere:
-      "Visoms tam tinkamoms paslaugoms reikia prisijungimo, kurio „Novogent“ čia atlikti negali: {{services}}.",
+      "Visoms tam tinkamoms paslaugoms reikia prisijungimo, kurio „Helpovi“ čia atlikti negali: {{services}}.",
     elsewhere:
-      "Tinka ir šios paslaugos, bet joms reikia prisijungimo, kurio „Novogent“ čia atlikti negali: {{services}}.",
+      "Tinka ir šios paslaugos, bet joms reikia prisijungimo, kurio „Helpovi“ čia atlikti negali: {{services}}.",
     state: {
       ready: "Galima naudoti.",
       values: "Reikia raktų.",
@@ -321,7 +320,7 @@ export const abilities: Translated = {
     save: "Išsaugoti",
     saving: "Išsaugoma…",
     ownerOnly:
-      "Prijungti paslaugą gali tik „Novogent“ įdiegęs žmogus, nes jos raktų naudojimas gali kainuoti.",
+      "Prijungti paslaugą gali tik „Helpovi“ įdiegęs žmogus, nes jos raktų naudojimas gali kainuoti.",
     refused: "„Hermes“ nepriėmė vienos iš reikšmių. Patikrinkite ją ir bandykite dar kartą.",
     failed: "Nepavyko nustatyti. Bandykite dar kartą.",
     stillNeeds: "Paslaugai „{{service}}“ vis dar trūksta raktų.",

@@ -1,4 +1,4 @@
-import type { GroupItem, GroupStatus } from "@novogent/api/schemas/groups";
+import type { GroupItem, GroupStatus } from "@helpovi/api/schemas/groups";
 
 import { nextSpeakers } from "./lines.ts";
 import type { Mentionable } from "./mentions.ts";

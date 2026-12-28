@@ -1,13 +1,13 @@
 import { randomBytes, randomUUID } from "node:crypto";
 
-import { kanban } from "@novogent/hermes";
+import { kanban } from "@helpovi/hermes";
 import {
   boardRoute,
   workLink,
   type CardHandoff,
   type CardLocation,
-} from "@novogent/db/schema/goals";
-import { planPart } from "@novogent/db/schema/work-plans";
+} from "@helpovi/db/schema/goals";
+import { planPart } from "@helpovi/db/schema/work-plans";
 import { ORPCError } from "@orpc/server";
 import { and, eq } from "drizzle-orm";
 import {

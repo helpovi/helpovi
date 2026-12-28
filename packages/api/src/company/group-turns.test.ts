@@ -4,10 +4,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { audienceOf } from "@novogent/auth/shared-conversations";
-import { groupHold } from "@novogent/db/schema/shared";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub, ROOM_SOURCE } from "@novogent/hermes";
+import { audienceOf } from "@helpovi/auth/shared-conversations";
+import { groupHold } from "@helpovi/db/schema/shared";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub, ROOM_SOURCE } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 
 import { testGrant, testPerson } from "../access/access.fixtures";
@@ -48,7 +48,7 @@ const post = (kind: string, id: string, payload: Record<string, unknown>) =>
 
 beforeEach(async () => {
   store = createTestDatabase();
-  root = await mkdtemp(join(tmpdir(), "novogent-turns-"));
+  root = await mkdtemp(join(tmpdir(), "helpovi-turns-"));
   hub = new HermesHub({ install: { home: root, agentDir: root, bin: "/usr/bin/true" } });
   await bindTestProfiles(store.db, hub, ["default", "ada", "bora"]);
   [ada, bora] = [botIdOf(hub, "ada"), botIdOf(hub, "bora")];
@@ -153,7 +153,7 @@ const send = (id: string, text: string) =>
 const items = async () =>
   (await call(appRouter.groups.history, { groupId: "g-1" }, as(deniz))).items;
 const holds = async () =>
-  JSON.parse(await readFile(join(root, "novogent", "group-holds.json"), "utf8")).rooms;
+  JSON.parse(await readFile(join(root, "helpovi", "group-holds.json"), "utf8")).rooms;
 
 test("a message naming only a person asks no Bot, marks the group for them and reaches the Bots later", async () => {
   await send("message-0001", "@ece can you check the hall?");

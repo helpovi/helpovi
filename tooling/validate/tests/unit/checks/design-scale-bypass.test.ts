@@ -44,8 +44,8 @@ describe("design-scale-bypass", () => {
       'Text size "text-[13px]" steps off the type scale.',
       'Text size "md:text-xs" steps off the type scale.',
       'Arbitrary letter spacing "tracking-[-0.02em]" overrides the type scale\'s tracking.',
-      'Shadow "shadow-md" is not one of Novogent\'s elevations.',
-      'Shadow "shadow-[inset_0_0_0_2px_var(--ng-focus)]" is not one of Novogent\'s elevations.',
+      'Shadow "shadow-md" is not one of Helpovi\'s elevations.',
+      'Shadow "shadow-[inset_0_0_0_2px_var(--ng-focus)]" is not one of Helpovi\'s elevations.',
       '"bg-muted" uses a colour name of the replaced component scaffold.',
       '"text-muted-foreground" uses a colour name of the replaced component scaffold.',
     ]);

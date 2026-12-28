@@ -15,7 +15,7 @@ const gitGuard = join(repository, "tooling/scripts/src/hooks/git-guard.mjs");
 const writeGuard = join(repository, "tooling/scripts/src/hooks/write-guard.mjs");
 
 function root(t) {
-  const directory = mkdtempSync(join(tmpdir(), "novogent-hook-telemetry-"));
+  const directory = mkdtempSync(join(tmpdir(), "helpovi-hook-telemetry-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   return directory;
 }

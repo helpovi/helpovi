@@ -1,17 +1,17 @@
-import type { Release } from "@novogent/core";
-import { useWhatsNew } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Card, Tile } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Release } from "@helpovi/core";
+import { useWhatsNew } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Card, Tile } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Sparkles } from "lucide-react-native";
 import { useRef } from "react";
 import { View } from "react-native";
 
 import { go, type Path } from "@/lib/go";
 
-/** Opens "What's new" once after Novogent is updated, on whichever device the person uses next. */
+/** Opens "What's new" once after Helpovi is updated, on whichever device the person uses next. */
 export function WhatsNewOnUpdate() {
   const news = useWhatsNew();
   if (!news) return null;

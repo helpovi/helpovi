@@ -13,7 +13,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Cần lịch Google",
     signInMail: "Tài khoản Gmail cần đăng nhập lại",
     signInCalendar: "Lịch Google cần đăng nhập lại",
-    askOwner: "Nhờ chủ sở hữu của Novogent này kết nối.",
+    askOwner: "Nhờ chủ sở hữu của Helpovi này kết nối.",
     unread: "Không kiểm tra được tài khoản",
     done: "Đã thiết lập với {{bots}}",
   },
@@ -92,7 +92,7 @@ export const readyJobs: Translated = {
       "Bot này có nên thỉnh thoảng xem qua các tài khoản đã kết nối và cho bạn biết điều gì cần bạn không?",
     does: "Bot đọc email và lịch đã kết nối và mỗi lần nêu tối đa một thẻ, chỉ cho bạn.",
     never:
-      "Novogent từ chối mọi việc khác trong lần xem: không gửi gì, không đổi gì và không mở trang web nào. Bot có thể để một bản nháp trong hộp thư.",
+      "Helpovi từ chối mọi việc khác trong lần xem: không gửi gì, không đổi gì và không mở trang web nào. Bot có thể để một bản nháp trong hộp thư.",
     cost: "Mỗi lần xem dùng một ít tài khoản AI của bạn, hằng ngày.",
     often: "Mỗi ngày mấy lần?",
     times_one: "{{count}} lần",
@@ -136,9 +136,9 @@ export const readyJobs: Translated = {
     loadError: "Hiện không tải được trang này. Hãy thử lại.",
     learn: {
       title: "Học từ email bạn đã gửi",
-      text: "Novogent đọc {{count}} cuộc trao đổi bạn đã trả lời, dừng lại rồi cho bạn xem đã học được gì. Bạn giữ, đổi hoặc xóa từng phần. Không Bot nào dùng những gì bạn chưa giữ.",
+      text: "Helpovi đọc {{count}} cuộc trao đổi bạn đã trả lời, dừng lại rồi cho bạn xem đã học được gì. Bạn giữ, đổi hoặc xóa từng phần. Không Bot nào dùng những gì bạn chưa giữ.",
       privacy:
-        "Dịch vụ AI mà {{bot}} dùng đọc các email này. Novogent ẩn trước địa chỉ, số dài và những tên nhận ra được, và không giữ email nào.",
+        "Dịch vụ AI mà {{bot}} dùng đọc các email này. Helpovi ẩn trước địa chỉ, số dài và những tên nhận ra được, và không giữ email nào.",
       mailbox: "Hộp thư",
       by: "Cuộc trao đổi nào?",
       byLabel: "Một nhãn",
@@ -159,7 +159,7 @@ export const readyJobs: Translated = {
       ask: "Chưa Bot nào của bạn có hộp thư. Nhờ chủ sở hữu của không gian làm việc này kết nối.",
       open: "Mở kết nối",
       notOwn:
-        "Novogent không xác định được {{mailbox}} là của bạn, và chỉ người đã đăng nhập hộp thư mới được cho đọc. Nếu là của bạn, hãy gỡ trong mục Kết nối rồi tự đăng nhập lại.",
+        "Helpovi không xác định được {{mailbox}} là của bạn, và chỉ người đã đăng nhập hộp thư mới được cho đọc. Nếu là của bạn, hãy gỡ trong mục Kết nối rồi tự đăng nhập lại.",
       notOwnAsk:
         "Người khác đã đăng nhập hộp thư mà Bot của bạn dùng, và chỉ người đó mới được cho đọc. Hộp thư do chủ sở hữu không gian làm việc này kết nối.",
       nameless:
@@ -200,14 +200,14 @@ export const readyJobs: Translated = {
     forgotten: "Đã xóa mọi thứ học được từ email.",
     offer: {
       title: "Học cách bạn trả lời?",
-      text: "Novogent có thể đọc 30 cuộc trao đổi bạn đã trả lời để bản nháp nghe giống bạn. Bạn chọn cuộc nào và kiểm tra những gì đã học. Dịch vụ AI của Bot đọc các email đó.",
+      text: "Helpovi có thể đọc 30 cuộc trao đổi bạn đã trả lời để bản nháp nghe giống bạn. Bạn chọn cuộc nào và kiểm tra những gì đã học. Dịch vụ AI của Bot đọc các email đó.",
       open: "Xem cách hoạt động",
       notNow: "Để sau",
     },
     trouble: {
       signIn: "Đăng nhập hộp thư này đã hết. Đăng nhập lại trong mục Kết nối của Bot.",
-      unreadable: "Dịch vụ email không trả về câu trả lời mà Novogent đọc được. Hãy thử lại.",
-      account: "Hộp thư khác với hộp bạn chọn đã phản hồi, nên Novogent dừng và không giữ gì.",
+      unreadable: "Dịch vụ email không trả về câu trả lời mà Helpovi đọc được. Hãy thử lại.",
+      account: "Hộp thư khác với hộp bạn chọn đã phản hồi, nên Helpovi dừng và không giữ gì.",
       signedOut: "Tài khoản AI của Bot này chưa đăng nhập. Đăng nhập lại trong Cài đặt > Mô hình.",
       model: "Dịch vụ AI của Bot không đưa ra câu trả lời dùng được. Hãy thử lại.",
       interrupted: "Việc đọc bị gián đoạn. Hãy thử lại.",

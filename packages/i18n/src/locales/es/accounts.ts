@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Ahora no se pueden cargar los modelos. Revisa que Hermes esté en marcha e inténtalo de nuevo.",
-  readOnly: "Solo la persona que instaló Novogent puede cambiar los modelos y los servicios.",
+  readOnly: "Solo la persona que instaló Helpovi puede cambiar los modelos y los servicios.",
   defaultTitle: "Modelo predeterminado",
   defaultNone: "Aún no hay",
   defaultFooter:
@@ -150,7 +150,7 @@ export const accounts: Translated = {
     credentialsTitle: "Claves y cuentas",
     credentialsFooter:
       "Hermes las usa para {{name}}. Cuando una llega a su límite, pasa sola a la siguiente.",
-    credentialsNone: "Se configuró fuera de Novogent y se administra ahí.",
+    credentialsNone: "Se configuró fuera de Helpovi y se administra ahí.",
     account: "Cuenta con sesión iniciada",
     credentialState: {
       ok: "Lista",
@@ -213,7 +213,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Los Bots de esta computadora no podrán usar sus modelos hasta que lo vuelvas a conectar.",
   disconnectBodyCurrent:
-    "{{bot}} lo está usando ahora. Novogent hará que {{bot}} use otro de los servicios que conectaste.",
+    "{{bot}} lo está usando ahora. Helpovi hará que {{bot}} use otro de los servicios que conectaste.",
   disconnectFailed: "No se pudo desconectar {{name}}. Inténtalo de nuevo.",
   disconnected: "Se desconectó {{name}}",
   pictures: "Permitir que los Bots creen imágenes",
@@ -283,7 +283,7 @@ export const accounts: Translated = {
     hide: "Ocultar la clave",
     getAt: "Obtener una clave en {{host}}",
     privacy:
-      "La clave va a Hermes, en la computadora que estás configurando. Novogent no vuelve a mostrarla.",
+      "La clave va a Hermes, en la computadora que estás configurando. Helpovi no vuelve a mostrarla.",
     connect: "Conectar",
     checking: "Revisando la clave…",
     rejected: "Esa clave no funcionó. Revísala e inténtalo de nuevo.",

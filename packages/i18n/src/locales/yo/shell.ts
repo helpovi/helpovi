@@ -220,7 +220,7 @@ export const shell: Translated = {
     apps: "Áàpù",
     account: "Àkáǹtì àti ibi iṣẹ́",
     lost: "Ìsopọ̀ ti já",
-    lostHint: "Sáfà Novogent kò dáhùn. Ojú ìwé yìí máa tún so pọ̀ fúnra rẹ̀.",
+    lostHint: "Sáfà Helpovi kò dáhùn. Ojú ìwé yìí máa tún so pọ̀ fúnra rẹ̀.",
     offline: "O kò sí lórí ayélujára",
     offlineHint: "Ẹ̀rọ yìí kò ní ìsopọ̀. Ojú ìwé náà máa tẹ̀síwájú tó bá ti padà.",
     fold: "Dín mẹ́nù kù",

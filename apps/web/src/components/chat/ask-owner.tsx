@@ -1,6 +1,6 @@
-import { useAskOwner } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { useAskOwner } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 
 /**
  * What a stopped Bot's notice adds for the person writing to it: that what they send waits here,

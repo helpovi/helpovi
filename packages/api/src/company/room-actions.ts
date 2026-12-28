@@ -1,4 +1,4 @@
-import { groups, type HermesHub } from "@novogent/hermes";
+import { groups, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 export const roomAction = z.discriminatedUnion("op", [

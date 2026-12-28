@@ -1,5 +1,5 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
-import { Meter, PeerLine, type LivePeer, type LivePeerEvents } from "@novogent/core";
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+import { Meter, PeerLine, type LivePeer, type LivePeerEvents } from "@helpovi/core";
 
 import { listenTo, VOICE_CONSTRAINTS } from "../audio";
 import { openTalkOverTap, type TalkOverTap } from "./voice-talk-over";

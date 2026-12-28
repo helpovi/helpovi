@@ -1,17 +1,17 @@
-import type { MaintenanceRisk } from "@novogent/api/schemas/settings";
+import type { MaintenanceRisk } from "@helpovi/api/schemas/settings";
 import {
   type RepairLine,
   useHermesOffline,
   useRepair,
   useRepairOffer,
   useRiskText,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 
-export { useRepair } from "@novogent/core/queries";
+export { useRepair } from "@helpovi/core/queries";
 
 const TONE: Record<Extract<RepairLine, { type: "line" }>["tone"], string> = {
   step: "text-ink",

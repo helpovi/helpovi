@@ -4,7 +4,7 @@
 import "@formatjs/intl-locale/polyfill.js";
 import "@formatjs/intl-pluralrules/polyfill.js";
 import "@formatjs/intl-listformat/polyfill.js";
-import { fallbackLanguage, type Language } from "@novogent/i18n";
+import { fallbackLanguage, type Language } from "@helpovi/i18n";
 
 import ownNames from "./language-names.json";
 

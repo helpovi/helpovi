@@ -1,5 +1,5 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
-import { EchoRoute, resampleLinear } from "@novogent/core";
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+import { EchoRoute, resampleLinear } from "@helpovi/core";
 
 // Reads talk-over off two captures of the same microphone; `EchoRoute` says which one to trust.
 

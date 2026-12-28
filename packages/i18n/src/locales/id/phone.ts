@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "Masuk sebagai {{name}}",
     workspaces: "Ruang kerja Anda",
     remove: "Hapus dari ponsel ini",
-    connected: "{{host}} adalah Novogent.",
+    connected: "{{host}} adalah Helpovi.",
     offline: "{{host}} tidak menjawab. Periksa koneksi Anda, atau apakah server menyala.",
     serverTooOld: {
       title: "Ruang kerja ini perlu diperbarui",
-      body: "{{host}} menjalankan Novogent yang lebih lama daripada yang didukung aplikasi ini. Pemiliknya bisa memperbaruinya di web, di Pengaturan, Server.",
+      body: "{{host}} menjalankan Helpovi yang lebih lama daripada yang didukung aplikasi ini. Pemiliknya bisa memperbaruinya di web, di Pengaturan, Server.",
     },
     appTooOld: {
       title: "Aplikasi ini perlu diperbarui",
       reopen:
-        "{{host}} menjalankan Novogent yang lebih baru dan menyediakan pembaruannya. Tutup aplikasi lalu buka lagi.",
+        "{{host}} menjalankan Helpovi yang lebih baru dan menyediakan pembaruannya. Tutup aplikasi lalu buka lagi.",
       install:
-        "{{host}} menjalankan Novogent yang lebih baru daripada yang didukung aplikasi ini. Instal aplikasi terbaru, lalu buka lagi.",
+        "{{host}} menjalankan Helpovi yang lebih baru daripada yang didukung aplikasi ini. Instal aplikasi terbaru, lalu buka lagi.",
     },
   },
   signIn: {
@@ -32,7 +32,7 @@ export const phone: Translated = {
     scan: "Pindai kode",
     where:
       "Di komputer tempat Anda sudah masuk, buka Pengaturan, Login dan keamanan, lalu tampilkan kode.",
-    body: "Lanjutkan hanya jika Anda baru saja memindai kode dari Novogent milik Anda sendiri.",
+    body: "Lanjutkan hanya jika Anda baru saja memindai kode dari Helpovi milik Anda sendiri.",
     noCamera:
       "Aplikasi tidak boleh memakai kamera. Izinkan di pengaturan ponsel, atau masukkan alamatnya.",
     unreachable: "{{host}} tidak menjawab. Pastikan ponsel online dan bisa menjangkaunya.",
@@ -47,9 +47,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Aplikasi meminta wajah, sidik jari, atau kunci layar saat Anda kembali. Pengalih aplikasi menyembunyikan isinya, dan tangkapan layar aplikasi dinonaktifkan.",
     noPasscode: "Atur dulu kunci layar di pengaturan ponsel.",
-    locked: "Novogent terkunci",
+    locked: "Helpovi terkunci",
     unlock: "Buka kunci",
-    ask: "Buka kunci Novogent",
+    ask: "Buka kunci Helpovi",
   },
   files: {
     from: "Dari mana?",
@@ -72,11 +72,11 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Ponsel Anda memblokir notifikasi Novogent. Izinkan di pengaturan ponsel, lalu aktifkan ini.",
+      "Ponsel Anda memblokir notifikasi Helpovi. Izinkan di pengaturan ponsel, lalu aktifkan ini.",
     noPush: "Ponsel ini gagal mendaftar notifikasi ke Google Play. Coba lagi nanti.",
-    general: "Ada kabar untuk Anda. Buka Novogent untuk melihatnya.",
+    general: "Ada kabar untuk Anda. Buka Helpovi untuk melihatnya.",
     sending: "Mengirim jawaban Anda",
-    failed: "Jawaban Anda tidak diterima. Buka Novogent untuk menjawab.",
+    failed: "Jawaban Anda tidak diterima. Buka Helpovi untuk menjawab.",
     gone: "Hal yang dimaksud notifikasi ini sudah tidak ada.",
     channel: {
       requests: "Permintaan dan keputusan",
@@ -89,7 +89,7 @@ export const phone: Translated = {
   progress: {
     channel: "Bot yang bekerja",
     stopping: "Berhenti",
-    failed: "Gagal menghentikan. Buka Novogent",
+    failed: "Gagal menghentikan. Buka Helpovi",
   },
   board: {
     choose: "Pilih",
@@ -131,9 +131,9 @@ export const phone: Translated = {
     sendLink: "Kirim tautan",
     openPhoneSettings: "Buka pengaturan ponsel",
     notifyAlways:
-      "Novogent memberi tahu Anda saat Bot selesai, menunggu Anda, atau punya kabar dari rutinitas, meski aplikasi ditutup.",
+      "Helpovi memberi tahu Anda saat Bot selesai, menunggu Anda, atau punya kabar dari rutinitas, meski aplikasi ditutup.",
     notifyWhileOpen:
-      "Novogent memberi tahu Anda saat Bot selesai, menunggu Anda, atau punya kabar dari rutinitas, selama aplikasi terbuka. Setelah ditutup, tidak ada yang masuk di sini.",
+      "Helpovi memberi tahu Anda saat Bot selesai, menunggu Anda, atau punya kabar dari rutinitas, selama aplikasi terbuka. Setelah ditutup, tidak ada yang masuk di sini.",
     notifyUnsupported:
       "Ponsel ini tidak punya layanan Google Play yang mengantarkan notifikasi, jadi tidak ada yang masuk di sini.",
     menuHint:
@@ -175,9 +175,9 @@ export const phone: Translated = {
       "Ponsel ini akan kehilangan ruang kerja di {{address}}. Setelahnya, buka di sini lewat {{next}}.",
     leavingPhoneThere:
       "Ponsel ini akan kehilangan ruang kerja. Setelahnya ruang kerja hanya terbuka di komputer server itu sendiri, di http://localhost:{{port}}.",
-    elsewhere: "Novogent pindah ke alamat baru. Buka di sana sebentar lagi.",
+    elsewhere: "Helpovi pindah ke alamat baru. Buka di sana sebentar lagi.",
     onlyThere:
-      "Novogent sekarang hanya terbuka di komputer server itu sendiri. Pakai alamat ini di sana.",
+      "Helpovi sekarang hanya terbuka di komputer server itu sendiri. Pakai alamat ini di sana.",
     notThereYet: "Belum ada yang menjawab di alamat baru dari ponsel ini. Coba lagi sebentar lagi.",
   },
   notFound: {

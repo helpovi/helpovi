@@ -44,7 +44,7 @@ import {
 // folder and is never copied: it is a Bot's own, or it is in the company's skills folder, which every
 // Bot reads, each with the skill on or off. Turning a Bot's own skill on for another Bot moves its
 // folder there. Hermes's HTTP routes write SKILL.md in either place; a change that also writes the
-// files beside it goes through Novogent's plugin, which runs Hermes's own skill writer, because those
+// files beside it goes through Helpovi's plugin, which runs Hermes's own skill writer, because those
 // routes take no files. Its curator archives a Bot's own skill and the working folder's trash keeps a
 // company one, so a removal can be undone.
 
@@ -260,7 +260,7 @@ async function filesNow(folder: string, paths: readonly string[]): Promise<Skill
 
 /**
  * Writes a skill's SKILL.md (`content`; a new skill with `create`) and the files beside it as one
- * change, through Novogent's plugin, which runs Hermes's own skill writer: it scans each file and
+ * change, through Helpovi's plugin, which runs Hermes's own skill writer: it scans each file and
  * leaves the skill as it was when one is refused.
  */
 async function writeWithFiles(

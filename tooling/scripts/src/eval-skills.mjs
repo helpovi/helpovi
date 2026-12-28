@@ -9,14 +9,14 @@ const repository = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const caseLimit = 200;
 
 const instructions = [
-  "You have loaded the Novogent skill below and choose which of its references to read before starting a task.",
+  "You have loaded the Helpovi skill below and choose which of its references to read before starting a task.",
   "Select the minimum set the first phase of the task needs; an empty selection is valid when no row covers the work.",
   "Name a reference by its link label in the tables. Answer with JSON only.",
 ].join(" ");
 
 /** The router exactly as an agent reads it: the whole body of SKILL.md. */
 export function buildSystem(body) {
-  return `${instructions}\n\n<skill name="novogent">\n${body.trim()}\n</skill>`;
+  return `${instructions}\n\n<skill name="helpovi">\n${body.trim()}\n</skill>`;
 }
 
 export function buildPrompt(item) {
@@ -317,7 +317,7 @@ function parseArguments(args) {
 
 const usage = `Usage: pnpm skills:eval [--model ID] [--reference NAME]... [--case ID]... [--dry-run] [--json]
                        [--concurrency N] [--no-cache] [--yes] [--allow-unchecked] [--root PATH]
-Replays the selection prompts in the Novogent skill's evals/ against a model that reads only
+Replays the selection prompts in the Helpovi skill's evals/ against a model that reads only
 SKILL.md, then scores select/reject compliance of the references it picks.
 Selection requires a skill that passes pnpm skills:check; --allow-unchecked downgrades those
 errors to a warning so unrelated structural debt cannot block the measurement.

@@ -1,5 +1,5 @@
-import { MOST_GROWTH } from "@novogent/ui-native/large-text";
-import { Text } from "@novogent/ui-native/components/text";
+import { MOST_GROWTH } from "@helpovi/ui-native/large-text";
+import { Text } from "@helpovi/ui-native/components/text";
 import { TextInput, View } from "react-native";
 
 /** The limit per decision in dollars, as the person types it. */

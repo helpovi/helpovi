@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "חיבורים",
   intro: "חיבורים שהבוט {{name}} יכול להשתמש בהם בשבילכם. לכל אחד נכנסים פעם אחת.",
   insecure:
-    "ברוב החיבורים אפשר להיכנס רק דרך https או במחשב הזה. כדי לחבר אותם, פתחו את Novogent דרך https.",
+    "ברוב החיבורים אפשר להיכנס רק דרך https או במחשב הזה. כדי לחבר אותם, פתחו את Helpovi דרך https.",
   search: "חיפוש חיבורים",
   noMatch: "לא נמצאו חיבורים עבור ״{{query}}״.",
   onBot: "אצל {{name}}",
@@ -38,7 +38,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "פותח את {{service}}…",
-    signInNote: "הכניסה היא בדף של {{service}} עצמו. הסיסמה שלכם אף פעם לא מגיעה אל Novogent.",
+    signInNote: "הכניסה היא בדף של {{service}} עצמו. הסיסמה שלכם אף פעם לא מגיעה אל Helpovi.",
     openNote: "השירות {{service}} פועל ברגע שמוסיפים אותו, בלי כניסה לחשבון.",
     signingIn: "היכנסו בדף של {{service}} וחזרו לכאן.",
     openAgain: "פתיחת דף הכניסה שוב",
@@ -72,7 +72,7 @@ export const connections: Translated = {
     partner:
       "האפליקציה {{app}} מתחברת דרך Nous Research, היוצרים של Hermes. מה שבוט קורא או משנה שם עובר בשרתים שלהם. החיבור בחינם.",
     asked:
-      "כל עוד חשבון מחובר, Novogent שואל את Nous Research בערך פעם בשעה, וקצת לפני שגרה שמשתמשת בו, אם הוא עדיין מחובר. הוא לא קורא אימייל, יומן או הודעות שלכם.",
+      "כל עוד חשבון מחובר, Helpovi שואל את Nous Research בערך פעם בשעה, וקצת לפני שגרה שמשתמשת בו, אם הוא עדיין מחובר. הוא לא קורא אימייל, יומן או הודעות שלכם.",
     signInWith: "כניסה עם {{service}}",
     asking: "מבקש את דף הכניסה…",
     waiting: "סיימו את הכניסה בדף שנפתח וחזרו לכאן. הדף הזה מתעדכן מעצמו.",
@@ -167,8 +167,8 @@ export const connections: Translated = {
   },
   failure: {
     notAllowed: "השירות הזה עדיין לא מאפשר ל-Hermes להיכנס אליו.",
-    insecure: "אל השירות הזה נכנסים רק מכתובת מאובטחת. כדי לחבר אותו, פתחו את Novogent דרך https.",
-    returnRefused: "השירות הזה לא קיבל את הכתובת של Novogent.",
+    insecure: "אל השירות הזה נכנסים רק מכתובת מאובטחת. כדי לחבר אותו, פתחו את Helpovi דרך https.",
+    returnRefused: "השירות הזה לא קיבל את הכתובת של Helpovi.",
     expired: "הכניסה נמשכה יותר מדי זמן. נסו שוב.",
     rejected: "הכניסה בוטלה בדף של השירות.",
     failed: "החיבור נכשל. נסו שוב בעוד רגע.",
@@ -202,14 +202,14 @@ export const connections: Translated = {
   return: {
     title: "כניסה",
     finishing: "משלים את הכניסה…",
-    received: "נכנסתם אל {{service}}. אפשר לסגור את הכרטיסייה ולחזור אל Novogent.",
-    expired: "הכניסה הזאת כבר לא בתוקף. חזרו אל Novogent וחברו שוב את {{service}}.",
+    received: "נכנסתם אל {{service}}. אפשר לסגור את הכרטיסייה ולחזור אל Helpovi.",
+    expired: "הכניסה הזאת כבר לא בתוקף. חזרו אל Helpovi וחברו שוב את {{service}}.",
     used: "הכניסה הזאת כבר הושלמה. אפשר לסגור את הכרטיסייה.",
     refused: "מישהו אחר התחיל את הכניסה הזאת. חברו את {{service}} מהחשבון שלכם.",
-    signedOut: "היכנסו אל Novogent בדפדפן הזה וחברו שוב את {{service}}.",
-    failed: "הכניסה לא הושלמה. חזרו אל Novogent ונסו שוב.",
+    signedOut: "היכנסו אל Helpovi בדפדפן הזה וחברו שוב את {{service}}.",
+    failed: "הכניסה לא הושלמה. חזרו אל Helpovi ונסו שוב.",
     denied: "הכניסה בוטלה בדף של {{service}}.",
-    goBack: "חזרה אל Novogent",
+    goBack: "חזרה אל Helpovi",
   },
   card: {
     title_one: "הבוט {{name}} רוצה להוסיף חיבור",

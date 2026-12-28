@@ -3,7 +3,7 @@ import {
   addPaletteRecent,
   isApplePlatform,
   readPaletteRecents,
-} from "@novogent/core";
+} from "@helpovi/core";
 import { useSyncExternalStore } from "react";
 
 // Which of the palette's two layers is up, shared by the frame's shortcut listener, the triggers

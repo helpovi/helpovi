@@ -1,4 +1,4 @@
-import { hosted, type HermesHub } from "@novogent/hermes";
+import { hosted, type HermesHub } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 

@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { botBinding, hermesInstallation, hermesPeer } from "@novogent/db/schema/installations";
-import type { HermesHub } from "@novogent/hermes";
-import { HERMES_MIN_VERSION } from "@novogent/hermes/install";
-import { compareVersions } from "@novogent/installer";
+import type { Database } from "@helpovi/db";
+import { botBinding, hermesInstallation, hermesPeer } from "@helpovi/db/schema/installations";
+import type { HermesHub } from "@helpovi/hermes";
+import { HERMES_MIN_VERSION } from "@helpovi/hermes/install";
+import { compareVersions } from "@helpovi/installer";
 import { and, eq, isNotNull, isNull, or } from "drizzle-orm";
 
 import { toBot } from "../bot-record";

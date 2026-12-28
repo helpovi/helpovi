@@ -471,7 +471,7 @@ export const chat: Translated = {
   picture: "Picha kutoka kwa {{name}}",
   pictureFailed: "Imeshindwa kuonyesha picha hii",
   pictureElsewhere:
-    "{{name}} iko kwenye kompyuta inayoendesha Novogent na haiwezi kuonyeshwa hapa. Utaiona kwenye programu ya Novogent ya kompyuta hiyo.",
+    "{{name}} iko kwenye kompyuta inayoendesha Helpovi na haiwezi kuonyeshwa hapa. Utaiona kwenye programu ya Helpovi ya kompyuta hiyo.",
   pictureGone: "{{name}} haipo tena kwenye kompyuta hii.",
   replyFile: {
     download: "Pakua",
@@ -936,7 +936,7 @@ export const chat: Translated = {
       paused: "Eneo la kazi lilikuwa limesitishwa.",
       budget: "Bot alikuwa amefikia bajeti yake.",
       unreachable: "Bot hakupatikana.",
-      missed: "Novogent ilikuwa imezimwa wakati huo na kwa siku nzima baadaye.",
+      missed: "Helpovi ilikuwa imezimwa wakati huo na kwa siku nzima baadaye.",
       refused: "Gumzo halikupokea ujumbe.",
       unknown:
         "Muunganisho ulikatika ulipokuwa unatumwa. Angalia kwenye gumzo kabla ya kuutuma tena.",

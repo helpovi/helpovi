@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesApiError, HermesHub } from "@novogent/hermes";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesApiError, HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 
 import { testPerson } from "../access/access.fixtures";
@@ -97,7 +97,7 @@ test("nobody reads the working folder's pictures, sets the server up or switches
 });
 
 test("a person has no document of a Bot's turn to look at", async () => {
-  const home = await mkdtemp(join(tmpdir(), "novogent-look-"));
+  const home = await mkdtemp(join(tmpdir(), "helpovi-look-"));
   const deniz = as(await testPerson(store.db, "deniz", { on: [ada] }));
   await assert.rejects(
     call(appRouter.documents.look, { path: join(home, "plan.pdf") }, deniz),

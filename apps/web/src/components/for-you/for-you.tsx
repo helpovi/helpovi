@@ -1,5 +1,5 @@
-import type { DecisionView } from "@novogent/api/schemas/company";
-import type { BlockedCard } from "@novogent/api/schemas/hub";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import type { BlockedCard } from "@helpovi/api/schemas/hub";
 import {
   limitStanding,
   openBrowserStanding,
@@ -9,7 +9,7 @@ import {
   type Away,
   type ShownRequest,
   type Standing,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   answeredKey,
   ASK_KINDS,
@@ -27,12 +27,12 @@ import {
   type OnAskAnswered as OnAnswered,
   type WaitingEntry,
   type Waits,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { FilterPills } from "@novogent/ui/components/filter-pills";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { FilterPills } from "@helpovi/ui/components/filter-pills";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link, Navigate } from "@tanstack/react-router";
 import { ChevronRight, CircleAlert, KanbanSquare } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
@@ -103,7 +103,7 @@ type Opened = Waits | { type: "decision"; key: string; id: string; view?: Decisi
  * and mail in their name that started nothing; reminders still to come fold under it.
  * Later puts an open item off for this person alone and Remove takes it off their list, as it does a
  * repair, a reached limit, a stopped Bot or an open browser over the list; both fold under the list.
- * What Novogent proposes and nobody waits on (sending without asking, a routine) stands under it,
+ * What Helpovi proposes and nobody waits on (sending without asking, a routine) stands under it,
  * after what people let their colleagues know, which an owner can take back.
  * A warning follows while the company's spending nears its budget; when nothing waits, neither in
  * the list nor over or under it, the Bots look back happy.

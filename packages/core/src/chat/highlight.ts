@@ -23,7 +23,7 @@ export interface CodeToken {
 /** Longer code is shown as plain text: highlighting it would stall a phone. */
 export const HIGHLIGHT_MAX_CHARS = 20_000;
 
-// highlight.js scope names (its `hljs-` classes) by Novogent's roles; unnamed scopes inherit.
+// highlight.js scope names (its `hljs-` classes) by Helpovi's roles; unnamed scopes inherit.
 const KINDS: Record<string, CodeTokenKind> = {
   keyword: "keyword",
   "selector-tag": "keyword",
@@ -87,7 +87,7 @@ function collect(nodes: readonly Node[], kind: CodeTokenKind, out: CodeToken[]):
 
 /**
  * Code as coloured runs for a fenced block in a reply, or null when the block names no language
- * Novogent knows (a guessed language colours wrongly) or is too long.
+ * Helpovi knows (a guessed language colours wrongly) or is too long.
  */
 export async function highlightCode(lang: string, code: string): Promise<CodeToken[] | null> {
   const name = lang.trim().toLowerCase();

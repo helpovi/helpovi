@@ -7,14 +7,9 @@ export interface PersonStorage {
   removeItem(key: string): void;
 }
 
-const PERSON = "novogent:person";
+const PERSON = "helpovi:person";
 /** What one person wrote, said, saw or opened here; how the app looks and sounds stays the device's. */
-const THEIRS = [
-  "novogent:draft:",
-  "novogent:spoken:",
-  "novogent:roster:",
-  "novogent:palette-recent",
-];
+const THEIRS = ["helpovi:draft:", "helpovi:spoken:", "helpovi:roster:", "helpovi:palette-recent"];
 
 /**
  * Keeps what a device stores for one person from the next one to sign in on it: unsent messages,

@@ -1,7 +1,7 @@
-import type { SettingChoice, OfferOutcome } from "@novogent/api/schemas/settings-offers";
-import type { ScanStart } from "@novogent/api/schemas/scan-requests";
-import type { SecretOutcome } from "@novogent/api/schemas/secret-requests";
-import { useTranslation } from "@novogent/i18n";
+import type { SettingChoice, OfferOutcome } from "@helpovi/api/schemas/settings-offers";
+import type { ScanStart } from "@helpovi/api/schemas/scan-requests";
+import type { SecretOutcome } from "@helpovi/api/schemas/secret-requests";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useContext, useEffect, useState } from "react";
 

@@ -1,4 +1,4 @@
-import { IconButton } from "@novogent/ui/components/button";
+import { IconButton } from "@helpovi/ui/components/button";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 

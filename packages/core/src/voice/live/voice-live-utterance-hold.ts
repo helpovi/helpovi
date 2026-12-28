@@ -1,4 +1,4 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Live voice engines".
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Live voice engines".
 import type { LiveTranscriptFragment, VoiceLiveDelegationOptions } from "./voice-live.ts";
 import { promisesWork } from "./voice-live-promise.ts";
 import { isVoiceRequestWords } from "./voice-stop-word.ts";

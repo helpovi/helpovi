@@ -28,7 +28,7 @@ def message(thread: str, sent: bool, text: str, at: int = NOW, sender: str = "Le
 
 class SentMailTest(unittest.TestCase):
     def setUp(self):
-        spec = importlib.util.spec_from_file_location("novogent_plugin_sent_mail", ROUTES)
+        spec = importlib.util.spec_from_file_location("helpovi_plugin_sent_mail", ROUTES)
         self.routes = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.routes)
         app = FastAPI()

@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { neverRule } from "@novogent/db/schema/never-rules";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { neverRule } from "@helpovi/db/schema/never-rules";
 import { asc, eq } from "drizzle-orm";
 import { z } from "zod";
 

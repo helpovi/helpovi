@@ -1,17 +1,17 @@
-import type { Database } from "@novogent/db";
-import type { Tx } from "@novogent/db/audit";
-import { user } from "@novogent/db/schema/auth";
-import { auditEntry } from "@novogent/db/schema/company";
-import { botConversation } from "@novogent/db/schema/conversations";
-import { invitation } from "@novogent/db/schema/invitations";
-import { trash } from "@novogent/db/schema/trash";
+import type { Database } from "@helpovi/db";
+import type { Tx } from "@helpovi/db/audit";
+import { user } from "@helpovi/db/schema/auth";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { botConversation } from "@helpovi/db/schema/conversations";
+import { invitation } from "@helpovi/db/schema/invitations";
+import { trash } from "@helpovi/db/schema/trash";
 import { and, eq, isNotNull, min, ne } from "drizzle-orm";
 
 import { accessRecord, BOT_ACCESS } from "./bot-access";
 import { hasPart, readTopicParts } from "./shared-conversations";
 
 // Whose conversation each session of a Bot is (ADR-029). Hermes keeps one `Bot Chat` per profile
-// and does not know people, so Novogent records the person of each session here. A row is written
+// and does not know people, so Helpovi records the person of each session here. A row is written
 // once and never moves to another person.
 
 /** The session Hermes finds by its title, in place of a session id. */

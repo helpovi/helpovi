@@ -83,7 +83,7 @@ export const abilities: Translated = {
     installFailed: "Vještina nije instalirana. Pokušajte ponovno.",
     blocked: "Hermes je u njoj pronašao nešto opasno pa se ne može instalirati.",
     ownerOnly:
-      "Vještine može instalirati samo osoba koja je postavila Novogent jer dodaju datoteke koje su napisali drugi.",
+      "Vještine može instalirati samo osoba koja je postavila Helpovi jer dodaju datoteke koje su napisali drugi.",
     trust: {
       builtin: "Dolazi s Hermesom",
       trusted: "Iz pouzdanog izvora",
@@ -107,7 +107,7 @@ export const abilities: Translated = {
     empty: "Još nema dodataka. Uz dodatke iz Hermesova kataloga {{name}} dobiva nove alate.",
     open: "Pronađi dodatke",
     ownerOnly:
-      "Dodatke može uključiti ili isključiti samo osoba koja je postavila Novogent jer izvršavaju vlastiti kod na poslužitelju.",
+      "Dodatke može uključiti ili isključiti samo osoba koja je postavila Helpovi jer izvršavaju vlastiti kod na poslužitelju.",
     changeFailed: "Dodatak {{plugin}} nije promijenjen. Pokušajte ponovno.",
     removed: "Nakon instalacije uklonjen iz Hermesova kataloga",
     fromGit: "Instaliran s vlastite adrese, ne iz kataloga",
@@ -179,7 +179,7 @@ export const abilities: Translated = {
         "Dodatak nije instaliran. Hermes ga je možda odbio nakon provjere ili preuzimanje nije uspjelo.",
       tooNew: "Treba noviji Hermes od onoga na ovom poslužitelju.",
       ownerOnly:
-        "Dodatke može instalirati samo osoba koja je postavila Novogent jer izvršavaju kod koji su napisali drugi.",
+        "Dodatke može instalirati samo osoba koja je postavila Helpovi jer izvršavaju kod koji su napisali drugi.",
       tier: {
         official: "Izradio Hermes",
         verified: "Provjerio Hermes",
@@ -241,7 +241,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Tekst je isti za svakog Bota koji ga koristi pa ga mijenja samo vlasnik ovog radnog prostora. Svojim je Botovima i dalje možete uključiti ili isključiti.",
     ownerOnly:
-      "Ovo drugim Botovima može uključiti samo osoba koja je postavila Novogent jer su ga napisali drugi.",
+      "Ovo drugim Botovima može uključiti samo osoba koja je postavila Helpovi jer su ga napisali drugi.",
   },
   skill: {
     content: "Sadržaj",
@@ -279,7 +279,7 @@ export const abilities: Translated = {
     setUp: "Postavi",
     setUpInModels: "Postavi na stranici „Modeli”",
     ownerOnly:
-      "Ovo može uključiti samo osoba koja je postavila Novogent jer instalira program na poslužitelj.",
+      "Ovo može uključiti samo osoba koja je postavila Helpovi jer instalira program na poslužitelj.",
     settingUp: "{{name}} priprema alat {{tool}}. To može potrajati nekoliko minuta.",
     changeFailed: "Alat {{tool}} nije promijenjen. Pokušajte ponovno.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -298,8 +298,8 @@ export const abilities: Translated = {
     loadFailed: "Usluge se trenutačno ne mogu učitati.",
     none: "Za ovaj alat nema usluge koju biste mogli odabrati.",
     onlyElsewhere:
-      "Svaka usluga za ovo traži prijavu koju Novogent ovdje ne može obaviti: {{services}}.",
-    elsewhere: "Dostupno i uz prijavu koju Novogent ovdje ne može obaviti: {{services}}.",
+      "Svaka usluga za ovo traži prijavu koju Helpovi ovdje ne može obaviti: {{services}}.",
+    elsewhere: "Dostupno i uz prijavu koju Helpovi ovdje ne može obaviti: {{services}}.",
     state: {
       ready: "Spremno za korištenje.",
       values: "Trebaju ključevi.",
@@ -314,7 +314,7 @@ export const abilities: Translated = {
     save: "Spremi",
     saving: "Spremanje…",
     ownerOnly:
-      "Uslugu može povezati samo osoba koja je postavila Novogent jer se korištenje njezinih ključeva može naplaćivati.",
+      "Uslugu može povezati samo osoba koja je postavila Helpovi jer se korištenje njezinih ključeva može naplaćivati.",
     refused: "Hermes nije prihvatio jednu vrijednost. Provjerite je pa pokušajte ponovno.",
     failed: "Alat nije postavljen. Pokušajte ponovno.",
     stillNeeds: "{{service}} još treba svoje ključeve.",

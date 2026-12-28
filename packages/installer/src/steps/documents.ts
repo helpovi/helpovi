@@ -10,7 +10,7 @@ import { layoutOf, serviceHome } from "../layout";
 import { run, which } from "../run";
 
 // LibreOffice draws slides and Word files for the app (ADR-022). A computer that has it is used as
-// it is; elsewhere an owner has Novogent bring a pinned build of its own, which needs no
+// it is; elsewhere an owner has Helpovi bring a pinned build of its own, which needs no
 // administrator and touches nothing outside the installation's folder.
 
 const VERSION = "26.8.3.1";
@@ -105,7 +105,7 @@ export function findOffice(home?: string): string | null {
 
 /**
  * The bytes a set-up of the installation at `home` downloads, or null where there is no build
- * Novogent can unpack. A container's folder holds only its data: its programs come with its image.
+ * Helpovi can unpack. A container's folder holds only its data: its programs come with its image.
  */
 export function officeDownload(home: string): number | null {
   if (!existsSync(layoutOf(serviceHome(home)).state)) return null;

@@ -17,7 +17,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Bejelentkezés az alkalmazásba",
     signInFirst: "Előbb itt jelentkezz be. Utána hagyd jóvá az alkalmazásban látható kódot.",
-    body: "A Novogent alkalmazás be szeretne jelentkezni ezzel a fiókkal: {{name}}. Csak akkor hagyd jóvá, ha az alkalmazásod most pontosan ezt a kódot mutatja.",
+    body: "A Helpovi alkalmazás be szeretne jelentkezni ezzel a fiókkal: {{name}}. Csak akkor hagyd jóvá, ha az alkalmazásod most pontosan ezt a kódot mutatja.",
     approve: "Jóváhagyás",
     deny: "Elutasítás",
     working: "Mentés…",

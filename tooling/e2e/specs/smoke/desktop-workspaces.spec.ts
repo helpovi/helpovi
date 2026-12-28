@@ -51,8 +51,8 @@ async function asDesktop(page: Page, list: Workspace[]): Promise<void> {
     const asked: string[] = [];
     const listeners = new Set<(companies: unknown[]) => void>();
     const none = () => () => {};
-    Object.defineProperty(window, "novogentAsked", { value: asked });
-    Object.defineProperty(window, "novogentDesktop", {
+    Object.defineProperty(window, "helpoviAsked", { value: asked });
+    Object.defineProperty(window, "helpoviDesktop", {
       value: Object.freeze({
         platform: "linux",
         version: "0.0.1",
@@ -87,7 +87,7 @@ async function asDesktop(page: Page, list: Workspace[]): Promise<void> {
 }
 
 const asked = (page: Page) =>
-  page.evaluate(() => [...(Reflect.get(window, "novogentAsked") as string[])]);
+  page.evaluate(() => [...(Reflect.get(window, "helpoviAsked") as string[])]);
 const panel = (page: Page) => page.locator("[data-account-card]");
 const rows = (page: Page) => panel(page).locator("button[data-company]");
 const names = (page: Page) =>

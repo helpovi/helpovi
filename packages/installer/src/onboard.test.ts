@@ -13,7 +13,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { GATEWAY_CLIENT_PATH, HERMES_TESTED_INSTALL } from "@novogent/hermes/install";
+import { GATEWAY_CLIENT_PATH, HERMES_TESTED_INSTALL } from "@helpovi/hermes/install";
 
 import { holdRunning } from "./backup/running.ts";
 import { pairCompanion } from "./companion.ts";
@@ -61,7 +61,7 @@ async function unattendedUi() {
  * only under that home, as a launcher whose tools live in its home does.
  */
 function machine(t: TestContext, { runs }: { runs: boolean }) {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), "novogent-settle-")));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-settle-")));
   const saved = {
     HOME: process.env.HOME,
     PATH: process.env.PATH,
@@ -177,7 +177,7 @@ test("a Hermes in a folder nothing leads to is used once the person names it", a
   assert.equal(hermes.source, "folder");
   assert.deepEqual(attached, [], "nothing was installed or updated");
 
-  const layout = layoutOf(join(home, "..", "novogent"));
+  const layout = layoutOf(join(home, "..", "helpovi"));
   const choice = await chooseHome(ui, { hermes: "existing" }, layout, hermes, undefined);
   assert.equal(choice.mode, "existing");
   assert.equal(choice.home, home);
@@ -191,7 +191,7 @@ test("a Hermes in a folder nothing leads to is used once the person names it", a
   assert.equal(again.home, home, "running it again stays in that folder");
 });
 
-test("the company moves into the home the person names, never into another Novogent's", async (t) => {
+test("the company moves into the home the person names, never into another Helpovi's", async (t) => {
   const { home, bin } = machine(t, { runs: true });
   const { ui } = await unattendedUi();
   const hermes = await settleHermes(ui, { hermesBin: bin, skipBrowser: true });
@@ -200,7 +200,7 @@ test("the company moves into the home the person names, never into another Novog
   writeFileSync(join(taken, "config.yaml"), "");
   writeFileSync(join(taken, "..", "install.json"), "{}");
   const refused = inAnotherFolder(ui, [taken, home]);
-  const layout = layoutOf(join(home, "..", "novogent"));
+  const layout = layoutOf(join(home, "..", "helpovi"));
   const choice = await chooseHome(ui, {}, layout, hermes, undefined);
   assert.deepEqual(refused, [ui.t("hermes.folderTaken")]);
   assert.deepEqual(choice, {
@@ -214,7 +214,7 @@ test("the company moves into the home the person names, never into another Novog
 });
 
 test("a competing pair stops before changing the home or requesting a code", async (t) => {
-  const home = mkdtempSync(join(tmpdir(), "novogent-pair-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-pair-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const { layout } = companionLayout(home, "studio");
   mkdirSync(layout.home, { recursive: true });

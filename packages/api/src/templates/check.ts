@@ -1,4 +1,4 @@
-import { skillFacts } from "@novogent/hermes";
+import { skillFacts } from "@helpovi/hermes";
 
 import { SKILL_DESCRIPTION_MAX } from "../schemas/abilities";
 import { cronFields } from "../schemas/cron-line";

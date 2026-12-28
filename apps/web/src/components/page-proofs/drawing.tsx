@@ -1,5 +1,5 @@
-import type { PageFindings, PageProof } from "@novogent/api/schemas/pages";
-import { pageWidth } from "@novogent/core";
+import type { PageFindings, PageProof } from "@helpovi/api/schemas/pages";
+import { pageWidth } from "@helpovi/core";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { PageFrame } from "@/components/page-frame";

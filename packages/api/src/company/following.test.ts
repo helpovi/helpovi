@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { chatWait } from "@novogent/db/schema/chat-waits";
+import { chatWait } from "@helpovi/db/schema/chat-waits";
 
 import { testAccess, testPerson } from "../access/access.fixtures";
 import { createCompanyCard } from "./company-board";
@@ -50,7 +50,7 @@ async function setup(t: TestContext) {
     if (path === "/api/profiles") return input.schema.parse({ profiles: [] });
     if (path === "/api/status")
       return input.schema.parse({ version: "1.0.7", gateway_running: true });
-    if (path === "/api/plugins/novogent/routines/followed")
+    if (path === "/api/plugins/helpovi/routines/followed")
       return input.schema.parse({
         since: NOW / 1000 - 7 * DAY_S,
         routines: jobs.map(({ id }) => ({

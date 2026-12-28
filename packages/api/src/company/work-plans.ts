@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 
-import { planPart, workKind, workPlan } from "@novogent/db/schema/work-plans";
-import { kanban } from "@novogent/hermes";
+import { planPart, workKind, workPlan } from "@helpovi/db/schema/work-plans";
+import { kanban } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import { and, asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { z } from "zod";
@@ -51,7 +51,7 @@ import { companyDirectory, type CompanySource } from "./installations";
 
 // Several cards handed over as one piece of work (ADR-024, rung 1 for the work itself: Hermes keeps
 // each part as a card, starts it once the cards it is linked to are done, and hands it their
-// results). Novogent keeps which cards belong together, says once how they all ended, and holds or
+// results). Helpovi keeps which cards belong together, says once how they all ended, and holds or
 // goes on with them together, because Hermes tells a chat of every card by itself.
 
 type PlanRow = typeof workPlan.$inferSelect;
@@ -219,10 +219,10 @@ export function partTail(
   { title, why, from }: { title: string; why: string; from: string },
 ): string {
   const order = after.length
-    ? ` It starts after ${after.length > 1 ? "parts" : "part"} ${after.join(" and ")}, whose results you are given. If one of those is not good enough to go on with, do not repair it: call workPlans.sendBack through run_novogent_action with this card's id, the part's number and what is wrong. That part is then done again, and yours after it.`
+    ? ` It starts after ${after.length > 1 ? "parts" : "part"} ${after.join(" and ")}, whose results you are given. If one of those is not good enough to go on with, do not repair it: call workPlans.sendBack through run_helpovi_action with this card's id, the part's number and what is wrong. That part is then done again, and yours after it.`
     : "";
   return (
-    `\n\n---\n${why}\nThis is part ${number} of ${total} of ${typed(title)}, handed over by ${from} through Novogent.${order} ` +
+    `\n\n---\n${why}\nThis is part ${number} of ${total} of ${typed(title)}, handed over by ${from} through Helpovi.${order} ` +
     "Put the result in the card's completion summary when you finish: a later part starts from it, and whoever handed the work over is told once, when every part has stopped, so it needs no separate message."
   );
 }

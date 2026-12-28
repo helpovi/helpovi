@@ -1,5 +1,5 @@
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Check, Circle, CircleAlert } from "lucide-react-native";
 import { ActivityIndicator, View } from "react-native";
 import { useCSSVariable } from "uniwind";

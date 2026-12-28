@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { chatReducer, initialChatState, type ChatState } from "../chat.ts";
 import { timeline } from "../chat/timeline.ts";
-import type { ChatEvent } from "@novogent/api/schemas/chat";
+import type { ChatEvent } from "@helpovi/api/schemas/chat";
 import { replyToRead } from "./auto-read.ts";
 
 const heard = (state: ChatState, at: number, ...events: ChatEvent[]): ChatState =>

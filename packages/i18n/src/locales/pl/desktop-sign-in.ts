@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Zaloguj się w aplikacji",
     signInFirst: "Najpierw zaloguj się tutaj. Potem zatwierdź kod, który pokazuje aplikacja.",
-    body: "Aplikacja Novogent chce się zalogować jako {{name}}. Zatwierdź tylko wtedy, gdy twoja aplikacja pokazuje teraz ten sam kod.",
+    body: "Aplikacja Helpovi chce się zalogować jako {{name}}. Zatwierdź tylko wtedy, gdy twoja aplikacja pokazuje teraz ten sam kod.",
     approve: "Zatwierdź",
     deny: "Odrzuć",
     working: "Zapisywanie…",

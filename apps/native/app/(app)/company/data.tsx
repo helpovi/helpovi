@@ -1,8 +1,8 @@
-import { useDataPage, useDatasetLine } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
-import { EmptyState, Loaded } from "@novogent/ui-native/components/states";
+import { useDataPage, useDatasetLine } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
+import { EmptyState, Loaded } from "@helpovi/ui-native/components/states";
 
 import { DatasetSheet } from "@/components/company/data-sheet";
 import { useBotNames } from "@/components/company/rule-change";

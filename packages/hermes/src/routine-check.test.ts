@@ -14,7 +14,7 @@ import type { CronJob } from "./routines";
 
 /** A hub over a temporary working folder and one profile home. */
 async function setup() {
-  const root = await mkdtemp(join(tmpdir(), "novogent-check-"));
+  const root = await mkdtemp(join(tmpdir(), "helpovi-check-"));
   const workspace = join(root, "work");
   const home = join(root, "home");
   await mkdir(join(workspace, "bin"), { recursive: true });
@@ -38,7 +38,7 @@ test("a check becomes a script in the Bot's home that runs the file, and reads b
   try {
     const check = { file: "bin/gate.sh", args: ["it's here"] };
     const { script, workdir } = await writeCheck(hub, "ada", check);
-    assert.match(script, /^novogent-check-[0-9a-f]{16}\.sh$/);
+    assert.match(script, /^helpovi-check-[0-9a-f]{16}\.sh$/);
     assert.equal(workdir.endsWith("work"), true);
     const { stdout } = await promisify(execFile)("bash", [join(home, "scripts", script)]);
     assert.equal(stdout, `it's here\n{"wakeAgent": false}\n`);
@@ -74,7 +74,7 @@ test("a file replaced after an owner set it does not run until it is set again",
     assert.equal((await checksOf(hub, [held])).get(held)?.changed, true);
     const again = await writeCheck(hub, "ada", check);
     assert.equal(await run(again.script), "replaced\n");
-    // A wrapper somebody else rewrote under Novogent's name is shown as a script from outside.
+    // A wrapper somebody else rewrote under Helpovi's name is shown as a script from outside.
     await writeFile(join(home, "scripts", again.script), "echo other\n");
     const rewritten = job(again.script);
     assert.equal((await checksOf(hub, [rewritten])).get(rewritten)?.managed, false);

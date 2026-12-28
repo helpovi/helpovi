@@ -1,14 +1,14 @@
 import { companionRelay } from "./plugin-routes";
 import { once } from "node:events";
 
-import { greetCompany } from "@novogent/api/company/handshake";
-import { PeerHost, peerRouter } from "@novogent/api/company/peer";
-import type { HermesHub } from "@novogent/hermes";
+import { greetCompany } from "@helpovi/api/company/handshake";
+import { PeerHost, peerRouter } from "@helpovi/api/company/peer";
+import type { HermesHub } from "@helpovi/hermes";
 import {
   companionOrigin,
   type CompanionConfig,
   type ReplacementProof,
-} from "@novogent/installer/companion-config";
+} from "@helpovi/installer/companion-config";
 import { RPCHandler } from "@orpc/server/websocket";
 import { WebSocket } from "ws";
 

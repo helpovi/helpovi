@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import { MARKED_UNREAD, type SeenMarks } from "@novogent/api/schemas/seen";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import { MARKED_UNREAD, type SeenMarks } from "@helpovi/api/schemas/seen";
 
 import { restartLive } from "./live-feed.ts";
 import { mergeMarks, SeenStore } from "./seen.ts";

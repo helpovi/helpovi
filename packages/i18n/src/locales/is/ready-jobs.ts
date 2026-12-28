@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Þarf Google-dagatal",
     signInMail: "Skrá þarf aftur inn á Gmail-reikninginn",
     signInCalendar: "Skrá þarf aftur inn á Google-dagatalið",
-    askOwner: "Biddu eiganda þessa Novogent að tengja það.",
+    askOwner: "Biddu eiganda þessa Helpovi að tengja það.",
     unread: "Ekki tókst að athuga reikningana",
     done: "Þegar sett upp: {{bots}}",
   },
@@ -98,7 +98,7 @@ export const readyJobs: Translated = {
       "Á þessi Botti að líta yfir tengdu reikningana þína öðru hverju og segja þér hvað bíður þín?",
     does: "Tengdi pósturinn og dagatalið eru lesin og í hvert sinn er mest eitt kort búið til, aðeins fyrir þig.",
     never:
-      "Novogent hafnar öllu öðru við slíka athugun: ekkert er sent, engu breytt og engin vefsíða opnuð. Drög geta verið skilin eftir í pósthólfinu þínu.",
+      "Helpovi hafnar öllu öðru við slíka athugun: ekkert er sent, engu breytt og engin vefsíða opnuð. Drög geta verið skilin eftir í pósthólfinu þínu.",
     cost: "Hver athugun notar svolítið af gervigreindarreikningnum þínum, daglega.",
     often: "Hve oft á dag?",
     times_one: "{{count}} sinni",
@@ -144,11 +144,11 @@ export const readyJobs: Translated = {
     learn: {
       title: "Læra af pósti sem þú sendir",
       text_one:
-        "Novogent les {{count}} samtal sem þú svaraðir, stoppar og sýnir þér hvað lærðist. Þú geymir, breytir eða eyðir hverjum hluta. Enginn Botti notar neitt sem þú hefur ekki haldið.",
+        "Helpovi les {{count}} samtal sem þú svaraðir, stoppar og sýnir þér hvað lærðist. Þú geymir, breytir eða eyðir hverjum hluta. Enginn Botti notar neitt sem þú hefur ekki haldið.",
       text_other:
-        "Novogent les {{count}} samtöl sem þú svaraðir, stoppar og sýnir þér hvað lærðist. Þú geymir, breytir eða eyðir hverjum hluta. Enginn Botti notar neitt sem þú hefur ekki haldið.",
+        "Helpovi les {{count}} samtöl sem þú svaraðir, stoppar og sýnir þér hvað lærðist. Þú geymir, breytir eða eyðir hverjum hluta. Enginn Botti notar neitt sem þú hefur ekki haldið.",
       privacy:
-        "Gervigreindarþjónustan sem {{bot}} notar les þennan póst. Novogent felur fyrst netföng, langar tölur og nöfn sem það þekkir og geymir engan póst.",
+        "Gervigreindarþjónustan sem {{bot}} notar les þennan póst. Helpovi felur fyrst netföng, langar tölur og nöfn sem það þekkir og geymir engan póst.",
       mailbox: "Pósthólf",
       by: "Hvaða samtöl?",
       byLabel: "Merkimiði",
@@ -170,7 +170,7 @@ export const readyJobs: Translated = {
       ask: "Enginn Bottanna þinna hefur pósthólf enn. Biddu eiganda þessa vinnusvæðis að tengja eitt.",
       open: "Opna tengingar",
       notOwn:
-        "Novogent getur ekki séð að þú eigir {{mailbox}} og aðeins sá sem skráði sig inn í pósthólf má leyfa að það sé lesið. Ef þú átt það skaltu fjarlægja það undir „Tengingar“ og skrá þig aftur inn á eigin spýtur.",
+        "Helpovi getur ekki séð að þú eigir {{mailbox}} og aðeins sá sem skráði sig inn í pósthólf má leyfa að það sé lesið. Ef þú átt það skaltu fjarlægja það undir „Tengingar“ og skrá þig aftur inn á eigin spýtur.",
       notOwnAsk:
         "Einhver annar skráði sig inn í pósthólfið sem Bottarnir þínir nota og aðeins sú manneskja má leyfa að það sé lesið. Eigendur þessa vinnusvæðis tengja pósthólf.",
       nameless:
@@ -211,15 +211,15 @@ export const readyJobs: Translated = {
     forgotten: "Öllu sem lærðist af póstinum þínum var eytt.",
     offer: {
       title: "Læra hvernig þú svarar?",
-      text: "Novogent getur lesið 30 samtöl sem þú svaraðir, svo drögin hljómi eins og þú. Þú velur hver og yfirferð á því sem lærðist er þín. Gervigreindarþjónusta Bottans les þennan póst.",
+      text: "Helpovi getur lesið 30 samtöl sem þú svaraðir, svo drögin hljómi eins og þú. Þú velur hver og yfirferð á því sem lærðist er þín. Gervigreindarþjónusta Bottans les þennan póst.",
       open: "Sjá hvernig þetta virkar",
       notNow: "Ekki núna",
     },
     trouble: {
       signIn:
         "Innskráningunni á þetta pósthólf er lokið. Skráðu þig aftur inn undir „Tengingar“ hjá Bottanum.",
-      unreadable: "Póstþjónustan gaf ekkert svar sem Novogent gat lesið. Reyndu aftur.",
-      account: "Annað pósthólf svaraði en það sem þú valdir, svo Novogent hætti og geymdi ekkert.",
+      unreadable: "Póstþjónustan gaf ekkert svar sem Helpovi gat lesið. Reyndu aftur.",
+      account: "Annað pósthólf svaraði en það sem þú valdir, svo Helpovi hætti og geymdi ekkert.",
       signedOut:
         "Gervigreindarreikningur þessa Botta er ekki innskráður. Skráðu þig aftur inn undir Stillingar > Líkön.",
       model: "Gervigreindarþjónusta Bottans gaf ekkert nothæft svar. Reyndu aftur.",

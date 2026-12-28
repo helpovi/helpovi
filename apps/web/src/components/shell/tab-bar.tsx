@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link, useMatch } from "@tanstack/react-router";
 import {
   PanelsTopLeft,

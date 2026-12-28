@@ -2,12 +2,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
-import { grantEarlierAccounts } from "@novogent/auth/bot-access";
-import { solePerson } from "@novogent/auth/conversations";
-import type { Database } from "@novogent/db";
-import { operatingPolicy } from "@novogent/db/schema/company";
-import { botBinding } from "@novogent/db/schema/installations";
-import { profileFolder } from "@novogent/hermes/install";
+import { grantEarlierAccounts } from "@helpovi/auth/bot-access";
+import { solePerson } from "@helpovi/auth/conversations";
+import type { Database } from "@helpovi/db";
+import { operatingPolicy } from "@helpovi/db/schema/company";
+import { botBinding } from "@helpovi/db/schema/installations";
+import { profileFolder } from "@helpovi/hermes/install";
 import { isNull } from "drizzle-orm";
 import { z } from "zod";
 
@@ -23,7 +23,7 @@ const cronSchema = z.object({
   jobs: z.array(z.object({ id: z.string().min(1), prompt: z.string().nullish() })),
 });
 
-/** The Bot's routines a person set, without Novogent's own reviews, which nobody is on record for. */
+/** The Bot's routines a person set, without Helpovi's own reviews, which nobody is on record for. */
 function routinesOf(root: string, profile: string): string[] {
   const file = join(profileFolder({ home: root }, profile), "cron", "jobs.json");
   if (!existsSync(file)) return [];

@@ -137,7 +137,7 @@ export const shell: Catalog["shell"] = {
       },
       hermesSays: "Hermes’in söylediği: {{reason}}",
       hermesNext:
-        "Yeni bir Novogent güncellemesi var mı bak ya da Hermes bağlantısını onar, sonra yeniden dene.",
+        "Yeni bir Helpovi güncellemesi var mı bak ya da Hermes bağlantısını onar, sonra yeniden dene.",
       endsOn: "Bitiş günü: {{date}}. Ondan sonra Bot’lar bu hesapla çalışamaz.",
       checkAgain: "Yeniden dene",
       check: {
@@ -242,7 +242,7 @@ export const shell: Catalog["shell"] = {
     apps: "Uygulamalar",
     account: "Hesap ve çalışma alanı",
     lost: "Bağlantı koptu",
-    lostHint: "Novogent’in sunucusu cevap vermiyor. Sayfa kendiliğinden yeniden bağlanır.",
+    lostHint: "Helpovi’nin sunucusu cevap vermiyor. Sayfa kendiliğinden yeniden bağlanır.",
     offline: "Çevrimdışısın",
     offlineHint: "Bu cihazın bağlantısı yok. Bağlantı gelince sayfa devam eder.",
     fold: "Menüyü daralt",

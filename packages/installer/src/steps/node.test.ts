@@ -23,7 +23,7 @@ test(
   "the launcher runs the Node Hermes reports now, else the one found at install",
   { skip: !posix },
   () => {
-    const root = mkdtempSync(join(tmpdir(), "novogent-node-"));
+    const root = mkdtempSync(join(tmpdir(), "helpovi-node-"));
     const installed = fakeNode(root, "node-26.12.1");
     const moved = fakeNode(root, "node-26.13.0");
     const hermes = join(root, "hermes");

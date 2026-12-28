@@ -1,4 +1,4 @@
-import { BotConnection } from "@novogent/hermes";
+import { BotConnection } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -50,7 +50,7 @@ export function offerSettings(
   const { person } = caller;
   const owners = settings.some(({ setting }) => !OWN.has(setting));
   const who = !person
-    ? "whoever opens this chat in Novogent (in a card's or a routine's own run nobody sees the card)"
+    ? "whoever opens this chat in Helpovi (in a card's or a routine's own run nobody sees the card)"
     : owners && person.superadmin !== true
       ? `an owner of the installation (${shownName(person.name)} is not one, so tell them an owner answers it in this chat)`
       : shownName(person.name);

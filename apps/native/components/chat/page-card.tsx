@@ -1,9 +1,9 @@
-import { type AppPage, type AppPageKind, PAGE_TITLES } from "@novogent/core";
-import { panelApp, useApi, useNamesOfBots, usePanelFile } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
+import { type AppPage, type AppPageKind, PAGE_TITLES } from "@helpovi/core";
+import { panelApp, useApi, useNamesOfBots, usePanelFile } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useQuery } from "@tanstack/react-query";
 import {
   Activity,
@@ -150,7 +150,7 @@ const ICONS: Record<AppPageKind, LucideIcon> = {
   "bot-settings": Settings,
 };
 
-/** Opens the page inside Novogent, a company app over the chat where the chat can show it. */
+/** Opens the page inside Helpovi, a company app over the chat where the chat can show it. */
 function useOpen(page: AppPage) {
   const beside = usePanelFile();
   return () => {

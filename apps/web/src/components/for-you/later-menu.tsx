@@ -1,9 +1,9 @@
-import { PUT_OFF_MAX_MS } from "@novogent/api/schemas/put-off";
-import { dayKey, postponeChoices } from "@novogent/core";
-import { instantOf, tomorrowMorning, useWhenBack, type Moment } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { PUT_OFF_MAX_MS } from "@helpovi/api/schemas/put-off";
+import { dayKey, postponeChoices } from "@helpovi/core";
+import { instantOf, tomorrowMorning, useWhenBack, type Moment } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 

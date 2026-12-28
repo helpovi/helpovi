@@ -471,7 +471,7 @@ test("a Bot made by chat asks what it should do, sets itself up and its next tur
     id = created.id;
     const profile = join(devHermesHome, "profiles", created.profileName);
     expect(readFileSync(join(profile, "config.yaml"), "utf8"), "the plugin is on").toMatch(
-      /enabled:[\s\S]*- novogent/,
+      /enabled:[\s\S]*- helpovi/,
     );
     await expectComputerReady(stack, id, cookies);
     await expect(page.locator("[data-setup]"), "it asks what it should do").toBeVisible({

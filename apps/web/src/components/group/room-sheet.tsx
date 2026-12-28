@@ -1,17 +1,17 @@
-import type { Audience } from "@novogent/api/schemas/shared";
+import type { Audience } from "@helpovi/api/schemas/shared";
 import {
   GROUP_NAME_MAX,
   GROUP_PURPOSE_MAX,
   type GroupAnswers,
   type GroupSettings,
   type GroupStatus,
-} from "@novogent/api/schemas/groups";
-import { useGroupSetup, type LabelledMember } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/api/schemas/groups";
+import { useGroupSetup, type LabelledMember } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import {
   ChevronRight,

@@ -5,7 +5,7 @@ export const actions: Translated = {
   openNote_other: "Ọjọ́ {{count}} tó kọjá",
   title: "Ohun tí {{name}} ṣe",
   intro:
-    "Irinṣẹ́ tí {{name}} lò àti ìgbà tó lò ó, tuntun ló ṣáájú. Àkópọ̀ kúkúrú nìkan ni Novogent ń tọ́jú, fún ọjọ́ {{count}}.",
+    "Irinṣẹ́ tí {{name}} lò àti ìgbà tó lò ó, tuntun ló ṣáájú. Àkópọ̀ kúkúrú nìkan ni Helpovi ń tọ́jú, fún ọjọ́ {{count}}.",
   empty_other: "{{name}} kò lo irinṣẹ́ kankan láti ọjọ́ {{count}} sẹ́yìn.",
   loadFailed: "Ohun tí {{name}} ṣe kò ṣeé ṣí báyìí.",
   error: "Ó kùnà",

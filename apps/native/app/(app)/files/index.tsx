@@ -1,5 +1,5 @@
-import { filesSearch } from "@novogent/core";
-import { useAccessStatus } from "@novogent/core/queries";
+import { filesSearch } from "@helpovi/core";
+import { useAccessStatus } from "@helpovi/core/queries";
 import { useLocalSearchParams } from "expo-router";
 
 import { HandedOver } from "@/components/files/handed-over";

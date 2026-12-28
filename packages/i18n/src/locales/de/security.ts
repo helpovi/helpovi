@@ -44,7 +44,7 @@ export const security: Translated = {
   authenticator: {
     title: "Authenticator-App",
     footer:
-      "Nach deinem Passwort fragt Novogent nach dem Code, den eine App auf deinem Handy anzeigt. Ein Passkey braucht keinen Code.",
+      "Nach deinem Passwort fragt Helpovi nach dem Code, den eine App auf deinem Handy anzeigt. Ein Passkey braucht keinen Code.",
     on: "An",
     off: "Aus",
     needsPassword: "Lege zuerst ein Passwort fest. Ein Passkey braucht keinen Code.",
@@ -63,12 +63,12 @@ export const security: Translated = {
     download: "Herunterladen",
     share: "Speichern oder teilen",
     saved: "Ich habe sie gespeichert",
-    fileName: "novogent-ersatzcodes",
-    appTitle: "Novogent zu deiner App hinzufügen",
+    fileName: "helpovi-ersatzcodes",
+    appTitle: "Helpovi zu deiner App hinzufügen",
     appBody:
       "Scanne das mit deiner Authenticator-App und gib dann die sechs angezeigten Ziffern ein.",
     appHere:
-      "Füge Novogent zur Authenticator-App auf diesem Handy hinzu und gib dann die sechs angezeigten Ziffern ein.",
+      "Füge Helpovi zur Authenticator-App auf diesem Handy hinzu und gib dann die sechs angezeigten Ziffern ein.",
     openApp: "In der App öffnen",
     noApp:
       "Keine App auf diesem Handy nimmt den Schlüssel an. Kopiere ihn und füge ihn von Hand hinzu.",
@@ -86,18 +86,18 @@ export const security: Translated = {
     scan: "Scanne diesen Code mit deinem Handy. Er funktioniert einmal, fünf Minuten lang, und meldet das Handy als dich an, also zeig ihn niemandem.",
     done: "Dein Handy ist angemeldet.",
     unreachable:
-      "Ein Handy kann dieses Novogent noch nicht erreichen, weil es nur auf dem eigenen Computer antwortet. Der Admin kann das unter Einstellungen > Fernzugriff ändern.",
+      "Ein Handy kann dieses Helpovi noch nicht erreichen, weil es nur auf dem eigenen Computer antwortet. Der Admin kann das unter Einstellungen > Fernzugriff ändern.",
     failed:
       "Der Code konnte nicht erstellt werden. Prüfe die Verbindung und versuch es noch einmal.",
   },
   devices: {
-    phoneApp: "Novogent-Handy-App",
+    phoneApp: "Helpovi-Handy-App",
     title: "Geräte",
     footer:
       "Wenn du ein Gerät abmeldest, endet die Anmeldung dort. Du kannst dich auf dem Gerät wieder anmelden.",
     thisDevice: "Dieses Gerät",
     lastActive: "Zuletzt aktiv: {{time}}",
-    desktop: "Novogent-Desktop-App",
+    desktop: "Helpovi-Desktop-App",
     unknown: "Unbekanntes Gerät",
     signOut: "Abmelden",
     signOutOthers: "Alle anderen Geräte abmelden",

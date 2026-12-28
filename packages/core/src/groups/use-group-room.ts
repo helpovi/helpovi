@@ -1,6 +1,6 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { GroupAnswers, GroupFile, GroupHold } from "@novogent/api/schemas/groups";
-import type { Nameable } from "@novogent/api/schemas/named-people";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { GroupAnswers, GroupFile, GroupHold } from "@helpovi/api/schemas/groups";
+import type { Nameable } from "@helpovi/api/schemas/named-people";
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 
 import { audienceChanged } from "../chat.ts";

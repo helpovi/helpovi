@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Savienojumi",
   intro: "Savienojumi, ko {{name}} var izmantot jūsu labā. Katrā jāpierakstās vienreiz.",
   insecure:
-    "Lielākajā daļā savienojumu var pierakstīties tikai ar https vai šajā datorā. Lai tos savienotu, atveriet Novogent ar https.",
+    "Lielākajā daļā savienojumu var pierakstīties tikai ar https vai šajā datorā. Lai tos savienotu, atveriet Helpovi ar https.",
   search: "Meklēt savienojumus",
   noMatch: "Meklējot „{{query}}”, nekas nav atrasts.",
   onBot: "Izmanto {{name}}",
@@ -39,7 +39,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "Atver {{service}}…",
-    signInNote: "Pierakstīšanās notiek pakalpojuma {{service}} lapā. Novogent jūsu paroli neredz.",
+    signInNote: "Pierakstīšanās notiek pakalpojuma {{service}} lapā. Helpovi jūsu paroli neredz.",
     openNote: "{{service}} darbojas uzreiz pēc pievienošanas, pierakstīties nevajag.",
     signingIn: "Pierakstieties pakalpojuma {{service}} lapā un tad atgriezieties šeit.",
     openAgain: "Vēlreiz atvērt pierakstīšanās lapu",
@@ -73,7 +73,7 @@ export const connections: Translated = {
     partner:
       "{{app}} savieno caur Nous Research, Hermes veidotājiem. Tas, ko Bots tur lasa vai maina, iet caur viņu serveriem. Savienošana ir bez maksas.",
     asked:
-      "Kamēr konts ir savienots, Novogent aptuveni reizi stundā un neilgi pirms rutīnas, kas to izmanto, pajautā Nous Research, vai tajā joprojām ir pierakstīts. Jūsu pastu, kalendāru un ziņas tas nelasa.",
+      "Kamēr konts ir savienots, Helpovi aptuveni reizi stundā un neilgi pirms rutīnas, kas to izmanto, pajautā Nous Research, vai tajā joprojām ir pierakstīts. Jūsu pastu, kalendāru un ziņas tas nelasa.",
     signInWith: "Pierakstīties ar {{service}}",
     asking: "Pieprasa pierakstīšanās lapu…",
     waiting:
@@ -172,8 +172,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Šis pakalpojums vēl neļauj Hermes tajā pierakstīties.",
     insecure:
-      "Šajā pakalpojumā var pierakstīties tikai no drošas adreses. Lai to savienotu, atveriet Novogent ar https.",
-    returnRefused: "Šis pakalpojums nepieņēma Novogent adresi.",
+      "Šajā pakalpojumā var pierakstīties tikai no drošas adreses. Lai to savienotu, atveriet Helpovi ar https.",
+    returnRefused: "Šis pakalpojums nepieņēma Helpovi adresi.",
     expired: "Pierakstīšanās ilga pārāk ilgi. Mēģiniet vēlreiz.",
     rejected: "Pierakstīšanās tika atcelta pakalpojuma lapā.",
     failed: "Neizdevās savienot. Pēc brīža mēģiniet vēlreiz.",
@@ -208,17 +208,16 @@ export const connections: Translated = {
     title: "Pierakstīšanās",
     finishing: "Pabeidz pierakstīšanos…",
     received:
-      "Pierakstīšanās pakalpojumā {{service}} ir pabeigta. Varat aizvērt šo cilni un atgriezties lietotnē Novogent.",
+      "Pierakstīšanās pakalpojumā {{service}} ir pabeigta. Varat aizvērt šo cilni un atgriezties lietotnē Helpovi.",
     expired:
-      "Šī pierakstīšanās vairs nav derīga. Atgriezieties lietotnē Novogent un savienojiet {{service}} no jauna.",
+      "Šī pierakstīšanās vairs nav derīga. Atgriezieties lietotnē Helpovi un savienojiet {{service}} no jauna.",
     used: "Šī pierakstīšanās jau ir pabeigta. Varat aizvērt šo cilni.",
     refused: "Šo pierakstīšanos sāka kāds cits. Savienojiet {{service}} no sava konta.",
     signedOut:
-      "Šajā pārlūkā pierakstieties lietotnē Novogent un tad savienojiet {{service}} no jauna.",
-    failed:
-      "Neizdevās pabeigt pierakstīšanos. Atgriezieties lietotnē Novogent un mēģiniet vēlreiz.",
+      "Šajā pārlūkā pierakstieties lietotnē Helpovi un tad savienojiet {{service}} no jauna.",
+    failed: "Neizdevās pabeigt pierakstīšanos. Atgriezieties lietotnē Helpovi un mēģiniet vēlreiz.",
     denied: "Pierakstīšanās tika atcelta pakalpojuma {{service}} lapā.",
-    goBack: "Atgriezties lietotnē Novogent",
+    goBack: "Atgriezties lietotnē Helpovi",
   },
   card: {
     title_zero: "{{name}} grib pievienot {{count}} savienojumus",

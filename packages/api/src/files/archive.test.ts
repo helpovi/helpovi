@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { HermesApiError, type HermesHub } from "@novogent/hermes";
+import { HermesApiError, type HermesHub } from "@helpovi/hermes";
 
 import { testAccess } from "../access/access.fixtures";
 import { serveFolderArchive } from "./archive";

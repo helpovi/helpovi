@@ -14,9 +14,9 @@ import {
 import { dirname, join } from "node:path";
 import { once } from "node:events";
 
-import { HermesHub, learning } from "@novogent/hermes";
-import { companionConfig, companionKey } from "@novogent/installer/companion-config";
-import { developmentHome, requireContractModel } from "@novogent/scripts/src/dev-hermes.mjs";
+import { HermesHub, learning } from "@helpovi/hermes";
+import { companionConfig, companionKey } from "@helpovi/installer/companion-config";
+import { developmentHome, requireContractModel } from "@helpovi/scripts/src/dev-hermes.mjs";
 import { z } from "zod";
 
 import { connectCompanion } from "../src/companion-link";
@@ -25,7 +25,7 @@ const lab = developmentHome("second");
 if (!process.send || lab.port !== 5734) throw new Error("Missing two-home smoke environment");
 await requireContractModel(lab.port);
 const { home } = lab;
-const promptDir = join(home, "novogent");
+const promptDir = join(home, "helpovi");
 const scripts = [
   "workspace.json",
   "roles.json",
@@ -59,7 +59,7 @@ const saved = mkdtempSync(join(dirname(home), "smoke-"));
 const prior = new Map<string, string>();
 const hub = await HermesHub.fromEnv(
   { HERMES_HOME: home, HERMES_GATEWAY_LOCK_DIR: lab.locks },
-  { client: { name: "novogent-contract", version: "0.0.1" }, cwd: lab.outside },
+  { client: { name: "helpovi-contract", version: "0.0.1" }, cwd: lab.outside },
 );
 const lifetime = new AbortController();
 process.once("disconnect", () => lifetime.abort());

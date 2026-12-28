@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { ArrowDownToLine, ImageOff } from "lucide-react";
 import { useState } from "react";

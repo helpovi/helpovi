@@ -1,4 +1,4 @@
-import type { BotFaceState } from "@novogent/tokens";
+import type { BotFaceState } from "@helpovi/tokens";
 
 import type { CallPhase, CallProblem, CallState } from "./call.ts";
 

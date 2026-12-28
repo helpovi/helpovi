@@ -7,7 +7,7 @@ export const readiness: Translated = {
     "Ami már megvan ebben a telepítésben, és ami még hiányzik. A hiányzó részeket egy tulajdonos állítja be.",
   ask: "Beállítás befejezése {{main}} Bottal",
   draft:
-    "Fejezd be a Novogent beállítását: nézd meg, mennyire áll készen a telepítés, állítsd be, amit tudsz, és mondd el, mi az, amit csak én tudok megtenni.",
+    "Fejezd be a Helpovi beállítását: nézd meg, mennyire áll készen a telepítés, állítsd be, amit tudsz, és mondd el, mi az, amit csak én tudok megtenni.",
   failed: "Most nem állapítható meg, mennyire áll készen a telepítés.",
   allSet: "Minden be van állítva, amit be kell állítani.",
   todo_one: "{{count}} teendő",
@@ -30,7 +30,7 @@ export const readiness: Translated = {
     start: "Beállítás indítása a csevegésben",
     again: "Beállítás újrakezdése",
     startLine: "{{main}} egy neked szóló munkával kezd, a többit akkor veszi elő, amikor számít.",
-    draft: "Folytassuk a Novogent beállítását.",
+    draft: "Folytassuk a Helpovi beállítását.",
     failed: "A beállítás állapota nem változott. Próbáld újra.",
   },
   groups: {
@@ -84,9 +84,9 @@ export const readiness: Translated = {
     memoryOutside: "Kikapcsolva. Ez a szerver egy máshol futó memóriaszolgáltatáshoz csatlakozik.",
     memorySettingUp: "A beállítás folyamatban van ezen a szerveren.",
     memorySetupFailed: "Nem sikerült beállítani ezen a szerveren.",
-    remoteReady: "A Novogent bárhonnan elérhető.",
+    remoteReady: "A Helpovi bárhonnan elérhető.",
     remoteLan: "Csak ezen a hálózaton.",
-    remoteLocal: "A Novogent csak erről a számítógépről érhető el.",
+    remoteLocal: "A Helpovi csak erről a számítógépről érhető el.",
     remoteNotInstalled: "Ott állítható be, ahol ez a szerver fut.",
     backupsReady: "Bekapcsolva, egy másolat a gépen kívül is megvan.",
     backupsNoKey: "Kikapcsolva, amíg el nem készül a helyreállítási kulcs.",
@@ -110,8 +110,8 @@ export const readiness: Translated = {
     hermesUpdateElsewhere:
       "Megjelent egy újabb verzió. A frissítést az a rendszer végzi, amely a Hermest futtatja.",
     hermesUntested:
-      "Ehhez a Novogenthez naprakész. Megjelent egy újabb verzió, de még nem próbálták ki vele.",
-    hermesAffects: "A telepített verzióval a Novogent egyes részei nem működnek.",
+      "Ehhez a Helpovihoz naprakész. Megjelent egy újabb verzió, de még nem próbálták ki vele.",
+    hermesAffects: "A telepített verzióval a Helpovi egyes részei nem működnek.",
     messagingNone: "Nincs csatlakoztatva.",
     messagingConnected_one: "{{count}} üzenetküldő csatlakoztatva.",
     messagingConnected_other: "{{count}} üzenetküldő csatlakoztatva.",

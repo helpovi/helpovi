@@ -97,7 +97,7 @@ export function useCodeStep({
 
 /** Under which name an app lists the account: each workspace is one of its own there. */
 export const authenticatorIssuer = (workspace: string) =>
-  `Novogent ${workspace.replaceAll(":", " ")}`;
+  `Helpovi ${workspace.replaceAll(":", " ")}`;
 
 /** The key in a setup's address in groups of four, for typing it where no camera reads the code. */
 export const setupKeyOf = (uri: string): string =>

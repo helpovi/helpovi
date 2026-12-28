@@ -1,6 +1,6 @@
 """A trial run of a routine: it reads as usual, and every message and every change is held.
 
-The Novogent server copies the routine to a Hermes job named with `MARK`, runs it once and reads the
+The Helpovi server copies the routine to a Hermes job named with `MARK`, runs it once and reads the
 held calls back from the run's own session (`packages/hermes/src/routine-trials.ts`). This
 `pre_tool_call` hook holds them. A tool nobody placed here counts as a change. Commands, code, the
 browser and helpers can do anything unseen, so a trial does not run them and says so.
@@ -11,7 +11,7 @@ import re
 from . import sends
 
 # The same words as in packages/hermes/src/routine-trials.ts, which reads the held calls by them.
-MARK = "[novogent:trial:"
+MARK = "[helpovi:trial:"
 SEND = "Held in the trial: this message was not sent."
 CHANGE = "Held in the trial: this changed nothing."
 UNTRIED = "Not tried in the trial: commands, code, the browser and helpers are off here."
@@ -30,9 +30,9 @@ READS = frozenset({
     "tool_search", "tool_describe", "tool_call",
     "kanban_show", "kanban_list", "kanban_attachments",
     "memory_search", "memory_ask", "memory_sessions", "memory_read_session",
-    "find_precedent", "find_novogent_action",
+    "find_precedent", "find_helpovi_action",
 })
-# A teammate reads what these carry: Novogent's tool in a routine, Hermes's in a Bot Chat.
+# A teammate reads what these carry: Helpovi's tool in a routine, Hermes's in a Bot Chat.
 TEAMMATES = frozenset({"ask_teammate", "message_agent"})
 UNSEEN = frozenset({"terminal", "process", "process_manage", "execute_code", "computer_use", "delegate_task"})
 
@@ -47,7 +47,7 @@ DOES = sends.SENDS | sends.POSTS | sends.MAKES | frozenset(
 # These name nothing a tool could look at, so they change something wherever they stand.
 ALWAYS = frozenset("replace delete remove update insert append upsert rename".split())
 
-# The last part of the names of Novogent's own actions that only read.
+# The last part of the names of Helpovi's own actions that only read.
 READING_ACTIONS = frozenset(
     "all audit calls card catalog chart choices decision decisions facts get history list options "
     "overview policy recentRuns runs scorecard search searchFacts state status summary usage "
@@ -93,7 +93,7 @@ def reads(tool_name: str, args: dict) -> bool:
         return True
     if tool_name == "cronjob_manage":
         return str(args.get("action") or "").strip().lower() == "list"
-    if tool_name == "run_novogent_action":
+    if tool_name == "run_helpovi_action":
         name = args.get("action")
         return isinstance(name, str) and name.rsplit(".", 1)[-1] in READING_ACTIONS
     return tool_name.startswith(sends.CONNECTED) and _connection_reads(tool_name)

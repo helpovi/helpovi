@@ -1,6 +1,6 @@
-import type { Participant } from "@novogent/api/schemas/participant";
-import type { Audience } from "@novogent/api/schemas/shared";
-import { useTranslation } from "@novogent/i18n";
+import type { Participant } from "@helpovi/api/schemas/participant";
+import type { Audience } from "@helpovi/api/schemas/shared";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";

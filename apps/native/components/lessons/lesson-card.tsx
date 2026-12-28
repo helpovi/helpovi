@@ -1,4 +1,4 @@
-import type { Lesson } from "@novogent/api/schemas/lessons";
+import type { Lesson } from "@helpovi/api/schemas/lessons";
 import {
   differenceParts,
   lessonItemTitle,
@@ -6,15 +6,15 @@ import {
   useLesson,
   useLessonDifference,
   useSourceWords,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Card } from "@novogent/ui-native/components/list";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, Loaded, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, Loaded, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Check, GraduationCap, Lightbulb, type LucideIcon, NotebookPen } from "lucide-react-native";
 import { Fragment, type ReactNode, useState } from "react";
 import { Pressable, View } from "react-native";

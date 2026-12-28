@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { ACTOR_KINDS } from "@novogent/api/schemas/company";
+import { ACTOR_KINDS } from "@helpovi/api/schemas/company";
 
 // A view: a page a Bot registered once and every Bot draws a reply's data with, as a fence of its
 // own (```view <name>, then the data as JSON). Every client imports these, so they hold zod only.
@@ -203,8 +203,8 @@ export const saveViewInputSchema = z
     /** When a Bot should draw a reply with it: `Results of ad campaigns by period and platform`. */
     use: z.string().trim().min(1).max(VIEW_USE_MAX),
     /**
-     * The HTML page. It reads the reply's data from `window.novogent.data`, and may use the kit's
-     * classes, `window.novogent.format` and `window.hermes.send` as a `::preview` page does.
+     * The HTML page. It reads the reply's data from `window.helpovi.data`, and may use the kit's
+     * classes, `window.helpovi.format` and `window.hermes.send` as a `::preview` page does.
      */
     template: z.string().min(1).max(VIEW_TEMPLATE_MAX),
     /** The JSON Schema every reply's data must meet. */
@@ -268,5 +268,5 @@ export const viewHistorySchema = z.array(
 );
 export type ViewHistory = z.infer<typeof viewHistorySchema>;
 
-export { viewValuesSchema } from "@novogent/api/schemas/company";
-export type { ViewValues } from "@novogent/api/schemas/company";
+export { viewValuesSchema } from "@helpovi/api/schemas/company";
+export type { ViewValues } from "@helpovi/api/schemas/company";

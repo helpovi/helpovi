@@ -1,6 +1,6 @@
-import type { OpenQuestion } from "@novogent/api/schemas/open-questions";
-import { useOpenQuestionCard, useOpenQuestionsIn } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { OpenQuestion } from "@helpovi/api/schemas/open-questions";
+import { useOpenQuestionCard, useOpenQuestionsIn } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { View } from "react-native";
 
 import { useAsker } from "@/components/for-you/ask-card";

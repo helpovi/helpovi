@@ -1,9 +1,9 @@
-import type { BotCard } from "@novogent/api/schemas/cards";
-import { sourceList, useCardReply } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Textarea } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+import type { BotCard } from "@helpovi/api/schemas/cards";
+import { sourceList, useCardReply } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Textarea } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useNavigate } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";

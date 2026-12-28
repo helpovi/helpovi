@@ -25,7 +25,7 @@ history:
 
 ## Objective
 
-People install Novogent from the App Store and Google Play, hear from their Bots while the app is closed, and keep a working app when their server updates.
+People install Helpovi from the App Store and Google Play, hear from their Bots while the app is closed, and keep a working app when their server updates.
 
 ## Scope
 

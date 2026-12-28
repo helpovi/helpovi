@@ -1,6 +1,6 @@
 # The server away and back: an update that restarts it ends on the page that started it, and when the
 # address in use goes away the phone keeps its sign-in at the other one.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
@@ -29,20 +29,20 @@ appId: com.novogent.bot
     timeout: 40000
 
 # Installed from the phone; the server really restarts under it.
-- openLink: novogent://settings/server
+- openLink: helpovi://settings/server
 - tapOn:
     text: "Open|Aç"
     optional: true
 - extendedWaitUntil:
     visible:
-      id: "novogent-update-install"
+      id: "helpovi-update-install"
     timeout: 20000
 - takeScreenshot: moving-update
 - tapOn:
-    id: "novogent-update-install"
+    id: "helpovi-update-install"
 - extendedWaitUntil:
     visible:
-      id: "novogent-update-running"
+      id: "helpovi-update-running"
     timeout: 20000
 - extendedWaitUntil:
     visible:
@@ -50,12 +50,12 @@ appId: com.novogent.bot
     timeout: 120000
 - extendedWaitUntil:
     notVisible:
-      id: "novogent-update-running"
+      id: "helpovi-update-running"
     timeout: 120000
 - takeScreenshot: moving-updated
 
 # Another restart while a chat is open: the next message arrives with nothing pressed first.
-- openLink: novogent://
+- openLink: helpovi://
 - stopApp
 - launchApp
 - extendedWaitUntil:

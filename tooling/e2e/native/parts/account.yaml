@@ -1,5 +1,5 @@
 # Opens the account sheet: from the menu on a phone, beside the page on an iPad.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - runFlow:
     when:

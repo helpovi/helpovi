@@ -1,6 +1,6 @@
-import { spokenLog } from "@novogent/core";
-import { useBotCall as useSharedBotCall } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { spokenLog } from "@helpovi/core";
+import { useBotCall as useSharedBotCall } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { Platform } from "react-native";

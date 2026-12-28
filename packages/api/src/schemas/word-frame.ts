@@ -10,13 +10,13 @@ const at = z.number().int().nonnegative();
 export const wordFrameMessageSchema = z.discriminatedUnion("type", [
   /** The document's whole text, once it is drawn. */
   z.object({
-    type: z.literal("novogent:words"),
+    type: z.literal("helpovi:words"),
     token: z.string(),
     text: z.string().max(5_000_000),
   }),
   /** The words selected in it, where they stand in that text and on the frame; null for none. */
   z.object({
-    type: z.literal("novogent:picked"),
+    type: z.literal("helpovi:picked"),
     token: z.string(),
     picked: z
       .object({
@@ -32,7 +32,7 @@ export const wordFrameMessageSchema = z.discriminatedUnion("type", [
   }),
   /** Where the marked words end on the frame, by their comment. */
   z.object({
-    type: z.literal("novogent:pins"),
+    type: z.literal("helpovi:pins"),
     token: z.string(),
     pins: z.array(z.object({ id: z.string().max(64), x: px, y: px })).max(64),
   }),

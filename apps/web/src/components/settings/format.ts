@@ -1,2 +1,2 @@
-export { useFormat } from "@novogent/core/queries";
-export { hostOf } from "@novogent/core/server-address";
+export { useFormat } from "@helpovi/core/queries";
+export { hostOf } from "@helpovi/core/server-address";

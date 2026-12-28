@@ -1,12 +1,12 @@
 import { readdirSync, rmSync, realpathSync } from "node:fs";
 import { isAbsolute, join, relative, sep } from "node:path";
 
-import { workspaceIdSchema, workspaceLinkSchema } from "@novogent/api/schemas/workspaces";
-import { isPicture } from "@novogent/api/schemas/picture";
-import { BOT_HUES } from "@novogent/tokens";
+import { workspaceIdSchema, workspaceLinkSchema } from "@helpovi/api/schemas/workspaces";
+import { isPicture } from "@helpovi/api/schemas/picture";
+import { BOT_HUES } from "@helpovi/tokens";
 
 import type { CompanyLook } from "../shared/channels.ts";
-import { hostOf } from "@novogent/core/server-address";
+import { hostOf } from "@helpovi/core/server-address";
 import type { Capture, Company, Settings } from "./state.ts";
 
 /*
@@ -78,7 +78,7 @@ export function withCapture(
   );
 }
 
-/** The list with `id` as this computer's Novogent, the one company marked so. */
+/** The list with `id` as this computer's Helpovi, the one company marked so. */
 export function markLocal(list: readonly Company[], id: string): Company[] {
   return list.map(({ local: _local, ...company }) =>
     company.id === id ? { ...company, local: true as const } : company,
@@ -86,7 +86,7 @@ export function markLocal(list: readonly Company[], id: string): Company[] {
 }
 
 /**
- * The list with this computer's Novogent at `server`, where its installation answers now: a
+ * The list with this computer's Helpovi at `server`, where its installation answers now: a
  * reinstall can move its port and a new way in its address. Unchanged while another company of
  * the app is already at that address.
  */

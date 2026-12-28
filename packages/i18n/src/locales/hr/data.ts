@@ -26,7 +26,7 @@ export const data: Translated = {
     place: "Gdje je",
     file: "{{file}} u datotekama",
     app: "Zapisi aplikacije {{app}}",
-    outside: "Izvan Novogenta",
+    outside: "Izvan Helpovija",
     source: "Otkud dolazi",
     freshAt: "Zadnji put točno",
     keeper: "Održava",

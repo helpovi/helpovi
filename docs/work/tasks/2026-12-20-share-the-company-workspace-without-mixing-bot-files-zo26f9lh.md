@@ -81,4 +81,4 @@ Use two distinct absolute roots. Send an attachment, edit it remotely, read it f
 
 Keep credentials, home configuration, and unrelated computer files out of the company namespace. Use this same file contract for shared skills, templates, apps, and goal measurements.
 
-The two roots ran on one Mac with the fake model. External editors do not participate in Novogent's save queue. Grants are connection scoped. The chat task owns renewed offers when replaying a remote topic after reconnect. The rich output task owns its embedded previews. The recovery gate still needs a second physical host.
+The two roots ran on one Mac with the fake model. External editors do not participate in Helpovi's save queue. Grants are connection scoped. The chat task owns renewed offers when replaying a remote topic after reconnect. The rich output task owns its embedded previews. The recovery gate still needs a second physical host.

@@ -2,11 +2,11 @@ import type { Rectangle } from "electron";
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-import { languages } from "@novogent/i18n";
+import { languages } from "@helpovi/i18n";
 import { z } from "zod";
 
 import { isLockAfter, type LockAfter } from "../shared/channels.ts";
-import { isAllowedOrigin } from "@novogent/core/server-address";
+import { isAllowedOrigin } from "@helpovi/core/server-address";
 
 const boundsSchema = z.object({
   x: z.number().int(),
@@ -35,8 +35,8 @@ export const CAPTURES = ["microphone", "camera"] as const;
 export type Capture = (typeof CAPTURES)[number];
 
 /**
- * One company's Novogent in the app: its address, where its window was, and whether it is the
- * Novogent installed on this computer, whose address follows the installation (`followLocal`).
+ * One company's Helpovi in the app: its address, where its window was, and whether it is the
+ * Helpovi installed on this computer, whose address follows the installation (`followLocal`).
  */
 const companySchema = z.object({
   id: companyIdSchema,
@@ -68,8 +68,8 @@ const companiesSchema = z
 
 /**
  * What the shell keeps between launches, in `desktop.json` in the app's data folder: every
- * company's Novogent the person added, the one last in front, and that company's language for the
- * menus at the next start, whether the app restarts into an update that this computer's Novogent
+ * company's Helpovi the person added, the one last in front, and that company's language for the
+ * menus at the next start, whether the app restarts into an update that this computer's Helpovi
  * follows, and when the app locks. No message content is stored. A field that no longer reads is dropped alone.
  */
 const settingsSchema = z.object({
@@ -116,7 +116,7 @@ export function settingsStore(file: string, warn: (message: string) => void): Se
         writeFileSync(temporary, `${JSON.stringify(next, null, 2)}\n`);
         renameSync(temporary, file);
       } catch (error) {
-        warn(`Novogent could not save ${file}: ${error instanceof Error ? error.message : error}`);
+        warn(`Helpovi could not save ${file}: ${error instanceof Error ? error.message : error}`);
       }
       return next;
     },

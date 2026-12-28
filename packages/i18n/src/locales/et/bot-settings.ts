@@ -47,7 +47,7 @@ export const botSettings: Translated = {
       "Hakkab kehtima, kui sõnumirakenduste ühendus taaskäivitub. Seda oskavad näidata ainult mõned rakendused.",
     interim: "Anna töö käigust teada",
     interimNote:
-      "Lühikesed sõnumid sel ajal, kui Bot töötab, enne lõplikku vastust. Kehtib ka Novogentis.",
+      "Lühikesed sõnumid sel ajal, kui Bot töötab, enne lõplikku vastust. Kehtib ka Helpovis.",
     footer: "Lisa vastuste alla üksikasjad",
     footerNote: "Rida, millel on mudel ja see, kui täis on selle mälu.",
   },
@@ -100,7 +100,7 @@ export const botSettings: Translated = {
     save: "Salvesta",
     openPage: "Ava see leht",
     held: {
-      action: "Sellel seadel on Novogentis oma koht ja seda saab muuta seal.",
+      action: "Sellel seadel on Helpovis oma koht ja seda saab muuta seal.",
       secret:
         "Siin on parool või võti, seega ei näidata seda kunagi. Paroole saab lisada Boti lehel „Paroolid“.",
       shape: "See seade koosneb mitmest väärtusest, seega ei saa seda siin muuta.",
@@ -113,12 +113,11 @@ export const botSettings: Translated = {
         "Siin loetletud käsud käivituvad küsimata. Uue käsu saad lisada siis, kui vastad Boti küsimusele.",
       container: "See laseks Boti käskudel väljuda suletud keskkonnast, kus need töötavad.",
       suggestions:
-        "Novogent ei näita sõnumisoovitusi, seega kuluks iga soovituse peale ainult raha.",
-      apiHost: "Seda Hermese osa kasutab Novogent ise.",
+        "Helpovi ei näita sõnumisoovitusi, seega kuluks iga soovituse peale ainult raha.",
+      apiHost: "Seda Hermese osa kasutab Helpovi ise.",
       remoteAccess:
         "See avaks arvutisse veel ühe sissepääsu. Kes ligi pääseb, on määratud seadetes kaugjuurdepääsu all.",
-      skillWords:
-        "Novogent jätab siia piisavalt ruumi, et Bot teaks, millal mõnda oskust kasutada.",
+      skillWords: "Helpovi jätab siia piisavalt ruumi, et Bot teaks, millal mõnda oskust kasutada.",
     },
   },
 };

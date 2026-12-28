@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { ServerAlarm } from "@novogent/api/schemas/server-alarm";
+import type { ServerAlarm } from "@helpovi/api/schemas/server-alarm";
 
 import { alarmStanding, touchedRoutines } from "./server-alarm.ts";
 

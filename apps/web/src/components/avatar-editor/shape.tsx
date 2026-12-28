@@ -5,10 +5,10 @@ import {
   withShape,
   type AvatarShape,
   type ShapeSettingId,
-} from "@novogent/avatar";
-import { useTranslation } from "@novogent/i18n";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Slider } from "@novogent/ui/components/slider";
+} from "@helpovi/avatar";
+import { useTranslation } from "@helpovi/i18n";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Slider } from "@helpovi/ui/components/slider";
 
 import { BotFace } from "@/components/bot-face";
 import { RadioGrid } from "@/components/radio-grid";

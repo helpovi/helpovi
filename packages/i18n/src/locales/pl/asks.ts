@@ -57,7 +57,7 @@ export const asks: Translated = {
       },
       backups: {
         restore:
-          "Zastępuje całą zawartość aplikacji Novogent kopią zapasową i uruchamia aplikację ponownie",
+          "Zastępuje całą zawartość aplikacji Helpovi kopią zapasową i uruchamia aplikację ponownie",
         setS3: "Ustawia miejsce, do którego trafiają kopie zapasowe",
       },
       computer: {
@@ -84,7 +84,7 @@ export const asks: Translated = {
         unlock: "Odblokowuje menedżer haseł",
       },
       remoteAccess: {
-        change: "Zmienia sposób łączenia się z aplikacją Novogent z zewnątrz",
+        change: "Zmienia sposób łączenia się z aplikacją Helpovi z zewnątrz",
       },
       routines: {
         saveHook: "Ustawia webhook rutyny i jego sekret",

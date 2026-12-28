@@ -1,6 +1,6 @@
-import { DRAFT_MAX_CHARS } from "@novogent/api/schemas/drafts";
-import { NO_DRAFT, syncedDrafts } from "@novogent/core";
-import { useSyncedDraft } from "@novogent/core/queries";
+import { DRAFT_MAX_CHARS } from "@helpovi/api/schemas/drafts";
+import { NO_DRAFT, syncedDrafts } from "@helpovi/core";
+import { useSyncedDraft } from "@helpovi/core/queries";
 import { useCallback } from "react";
 import { AppState } from "react-native";
 

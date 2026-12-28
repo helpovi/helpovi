@@ -1,7 +1,7 @@
-import type { Service } from "@novogent/api/schemas/accounts";
-import type { BotSpend } from "@novogent/api/schemas/budget";
-import { usePlanOfBot } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import type { Service } from "@helpovi/api/schemas/accounts";
+import type { BotSpend } from "@helpovi/api/schemas/budget";
+import { usePlanOfBot } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 
 import { PlanLine } from "@/components/settings/plan-line";
 import { useShell } from "@/components/shell/shell-context";

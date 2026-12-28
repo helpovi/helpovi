@@ -1,4 +1,4 @@
-import { cn } from "@novogent/ui/lib/utils";
+import { cn } from "@helpovi/ui/lib/utils";
 import { LoaderCircle } from "lucide-react";
 
 /** Work in progress, at the size of the icon it stands in for. Decorative: say what loads in words. */

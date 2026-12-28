@@ -25,10 +25,10 @@ def rule(**parts):
 class NeverTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
-        (self.root / "novogent").mkdir()
+        (self.root / "helpovi").mkdir()
 
     def write(self, *rules):
-        (self.root / "novogent" / never.RULES_FILE).write_text(json.dumps({"rules": rules}), encoding="utf-8")
+        (self.root / "helpovi" / never.RULES_FILE).write_text(json.dumps({"rules": rules}), encoding="utf-8")
 
     def refused(self, tool, args, bot=ADA):
         return never.refusal(self.root, bot, tool, args) is not None
@@ -68,7 +68,7 @@ class NeverTest(unittest.TestCase):
 
     def test_rules_nobody_can_read_stop_what_cannot_be_undone(self):
         self.assertFalse(self.refused(SEND, {"to": "a@b.example"}))
-        (self.root / "novogent" / never.RULES_FILE).write_text("{", encoding="utf-8")
+        (self.root / "helpovi" / never.RULES_FILE).write_text("{", encoding="utf-8")
         self.assertTrue(self.refused(SEND, {"to": "a@b.example"}))
         self.assertFalse(self.refused("mcp__gmail__search_mail", {"query": "x"}))
 

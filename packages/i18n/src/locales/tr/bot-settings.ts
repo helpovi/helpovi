@@ -43,7 +43,7 @@ export const botSettings: Catalog["botSettings"] = {
     streaming: "Cevapları yazılırken göster",
     streamingNote: "Mesajlaşma yeniden başlayınca başlar. Yalnızca bazı uygulamalar gösterebilir.",
     interim: "Ne yaptığını söylesin",
-    interimNote: "Bot çalışırken, son cevabından önce gelen kısa mesajlar. Novogent’te de geçerli.",
+    interimNote: "Bot çalışırken, son cevabından önce gelen kısa mesajlar. Helpovi’de de geçerli.",
     footer: "Cevapların altına ayrıntı ekle",
     footerNote: "Modeli ve belleğinin ne kadar dolu olduğunu gösteren bir satır.",
   },
@@ -95,7 +95,7 @@ export const botSettings: Catalog["botSettings"] = {
     save: "Kaydet",
     openPage: "O sayfayı aç",
     held: {
-      action: "Bu ayarın Novogent’te kendi yeri var, oradan değiştirilir.",
+      action: "Bu ayarın Helpovi’de kendi yeri var, oradan değiştirilir.",
       secret:
         "Burada bir şifre ya da anahtar durduğu için hiç gösterilmez. Şifreler Bot’un Şifreler sayfasından eklenir.",
       shape: "Bu ayar birden çok değerden oluştuğu için buradan değiştirilemez.",
@@ -107,11 +107,11 @@ export const botSettings: Catalog["botSettings"] = {
       allowedCommands:
         "Buradaki bir komut sormadan çalışır. Komutu, Bot’un isteğine cevap verirken eklersin.",
       container: "Bu, Bot’un komutlarının çalıştığı kapalı alandan çıkmasına izin verirdi.",
-      suggestions: "Novogent önerilen mesaj göstermez, bu yüzden her biri boşuna para harcardı.",
-      apiHost: "Hermes’in bu bölümünü Novogent kendisi kullanır.",
+      suggestions: "Helpovi önerilen mesaj göstermez, bu yüzden her biri boşuna para harcardı.",
+      apiHost: "Hermes’in bu bölümünü Helpovi kendisi kullanır.",
       remoteAccess:
         "Bu, bilgisayara başka bir giriş açardı. Kimin girebileceğini Ayarlar’daki uzaktan erişim belirler.",
-      skillWords: "Novogent bunu, Bot her beceriyi ne zaman kullanacağını bilsin diye geniş tutar.",
+      skillWords: "Helpovi bunu, Bot her beceriyi ne zaman kullanacağını bilsin diye geniş tutar.",
     },
   },
 };

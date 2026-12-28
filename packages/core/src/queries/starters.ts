@@ -1,6 +1,6 @@
-import type { FirstWork } from "@novogent/api/schemas/setup";
-import type { Starter } from "@novogent/api/schemas/starters";
-import { useLanguage, useTranslation } from "@novogent/i18n";
+import type { FirstWork } from "@helpovi/api/schemas/setup";
+import type { Starter } from "@helpovi/api/schemas/starters";
+import { useLanguage, useTranslation } from "@helpovi/i18n";
 import { useQuery } from "@tanstack/react-query";
 
 import { useApi } from "./api.ts";
@@ -17,7 +17,7 @@ const JOBS = ["news", "email", "week"] as const;
 const PLACES = ["first", "second", "third"] as const;
 const READS = { mail: "email", calendar: "plan" } as const;
 
-/** Three pieces of work that fit what the owner uses Novogent for, first one from what is connected. */
+/** Three pieces of work that fit what the owner uses Helpovi for, first one from what is connected. */
 function workFor(
   { purpose, reads }: FirstWork,
   t: ReturnType<typeof useTranslation>["t"],

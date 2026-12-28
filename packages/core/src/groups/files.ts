@@ -2,7 +2,7 @@ import {
   GROUP_MAX_FILE_BYTES,
   GROUP_MAX_FILES,
   GROUP_MAX_FILES_BYTES,
-} from "@novogent/api/schemas/group-limits";
+} from "@helpovi/api/schemas/group-limits";
 
 import { checkAttachments, type AttachmentProblem } from "../chat/attachments.ts";
 

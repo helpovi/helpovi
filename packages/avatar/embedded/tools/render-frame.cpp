@@ -1,17 +1,17 @@
 // Adapted code; its license notice is in THIRD_PARTY_NOTICES.md under "Bot avatar engine".
 // Host-only diagnostic: render a deterministic frame to a PBM file on stdout.
-#include "NovogentEyes.h"
+#include "HelpoviEyes.h"
 #include <cstdio>
 #include <cstdlib>
 #include <vector>
 int main(int argc, char** argv) {
   if (argc != 3) { std::fputs("Usage: render-frame ACTION ELAPSED_MS > frame.pbm\n",stderr); return 1; }
-  novogent::Action action;
-  if (!novogent::Eyes::parseAction(argv[1],action)) return 1;
-  novogent::EyesConfig config;
+  helpovi::Action action;
+  if (!helpovi::Eyes::parseAction(argv[1],action)) return 1;
+  helpovi::EyesConfig config;
   config.autoBlink = false;
-  std::vector<uint8_t> buffer(novogent::Eyes::requiredBytes(config.width,config.height));
-  novogent::Eyes eyes;
+  std::vector<uint8_t> buffer(helpovi::Eyes::requiredBytes(config.width,config.height));
+  helpovi::Eyes eyes;
   if (!eyes.begin(config,buffer.data(),buffer.size(),0)) return 1;
   eyes.play(action,0);
   eyes.update(static_cast<uint32_t>(std::strtoul(argv[2],nullptr,10)));

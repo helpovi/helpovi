@@ -47,7 +47,7 @@ export const botSettings: Translated = {
     streamingNote: "Jibda jgħodd meta s-servizz tal-messaġġi jirristartja. Jaħdem f’xi apps biss.",
     interim: "Għid x’qed isir",
     interimNote:
-      "Messaġġi qosra waqt li l-Bot ikun qed jaħdem, qabel l-aħħar risposta. Jgħodd f’Novogent ukoll.",
+      "Messaġġi qosra waqt li l-Bot ikun qed jaħdem, qabel l-aħħar risposta. Jgħodd f’Helpovi ukoll.",
     footer: "Żid id-dettalji taħt ir-risposti",
     footerNote: "Linja bil-mudell u b’kemm hi mimlija l-memorja tiegħu.",
   },
@@ -108,7 +108,7 @@ export const botSettings: Translated = {
     save: "Issejvja",
     openPage: "Iftaħ dik il-paġna",
     held: {
-      action: "Dan għandu postu f’Novogent, u jinbidel minn hemm.",
+      action: "Dan għandu postu f’Helpovi, u jinbidel minn hemm.",
       secret:
         "Hawn hemm password jew ċavetta, għalhekk qatt ma tidher. Il-passwords jiżdiedu mill-paġna Passwords tal-Bot.",
       shape: "Dan magħmul minn diversi valuri, għalhekk ma jistax jinbidel minn hawn.",
@@ -120,11 +120,11 @@ export const botSettings: Translated = {
       allowedCommands:
         "Kmand f’din il-lista jitħaddem mingħajr ma jistaqsi l-Bot. Iżżid wieħed meta twieġeb it-talba tal-Bot.",
       container: "Dan iħalli l-kmandi tal-Bot joħorġu mill-ispazju magħluq li jitħaddmu fih.",
-      suggestions: "Novogent ma jurix messaġġi ssuġġeriti, għalhekk kull wieħed ikun flus moħlija.",
-      apiHost: "Din il-parti ta’ Hermes jużaha Novogent stess.",
+      suggestions: "Helpovi ma jurix messaġġi ssuġġeriti, għalhekk kull wieħed ikun flus moħlija.",
+      apiHost: "Din il-parti ta’ Hermes jużaha Helpovi stess.",
       remoteAccess:
         "Dan jiftaħ triq oħra għal ġol-kompjuter. Min jista’ jidħol jiddeċidih l-aċċess mill-bogħod fis-Settings.",
-      skillWords: "Novogent iżomm dan wiesa’ biżżejjed biex il-Bot ikun jaf meta juża kull ħila.",
+      skillWords: "Helpovi iżomm dan wiesa’ biżżejjed biex il-Bot ikun jaf meta juża kull ħila.",
     },
   },
 };

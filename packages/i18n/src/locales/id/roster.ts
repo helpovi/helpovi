@@ -152,7 +152,7 @@ export const roster: Translated = {
     unreachableTitle: "Tidak bisa terhubung ke Hermes",
     unreachableText: "Pastikan Hermes berjalan, lalu coba lagi.",
     offlineTitle: "Anda sedang offline",
-    offlineText: "Novogent kembali begitu Anda online lagi.",
+    offlineText: "Helpovi kembali begitu Anda online lagi.",
     noneTitle: "Belum ada Bot yang bisa Anda akses",
     noneText: "Minta pemilik untuk memberi Anda akses. Bot-nya akan langsung muncul di sini.",
     noneAction: "Lihat siapa pemiliknya",

@@ -1,6 +1,6 @@
-import type { RosterRow } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { buttonVariants } from "@novogent/ui/components/button";
+import type { RosterRow } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants } from "@helpovi/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
@@ -43,7 +43,7 @@ export function MakerGate({
       <h1 className="sr-only">{title}</h1>
       <EmptyState
         quiet
-        art={<BotFace botId="novogent" size={64} />}
+        art={<BotFace botId="helpovi" size={64} />}
         title={t("botEditor.ownerOnly.title")}
         action={
           <div className="flex items-center gap-2">

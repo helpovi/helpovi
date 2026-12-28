@@ -242,7 +242,7 @@ export const shell: Translated = {
     apps: "Aplikácie",
     account: "Účet a pracovný priestor",
     lost: "Spojenie sa prerušilo",
-    lostHint: "Server Novogentu neodpovedá. Táto stránka sa znova pripojí sama.",
+    lostHint: "Server Helpovi neodpovedá. Táto stránka sa znova pripojí sama.",
     offline: "Ste offline",
     offlineHint: "Toto zariadenie nemá pripojenie. Stránka bude pokračovať, keď sa obnoví.",
     fold: "Zbaliť ponuku",

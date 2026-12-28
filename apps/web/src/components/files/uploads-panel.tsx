@@ -1,9 +1,9 @@
-import { UPLOAD_MAX_BYTES } from "@novogent/api/schemas/files";
-import type { UploadItem } from "@novogent/core";
-import { useUploadWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { UPLOAD_MAX_BYTES } from "@helpovi/api/schemas/files";
+import type { UploadItem } from "@helpovi/core";
+import { useUploadWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { RotateCw, X } from "lucide-react";
 
 import { uploads, useUploads } from "./shared";

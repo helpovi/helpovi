@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Wymaga kalendarza Google",
     signInMail: "Konto Gmail wymaga nowego logowania",
     signInCalendar: "Kalendarz Google wymaga nowego logowania",
-    askOwner: "Poproś właściciela tego Novogent o połączenie.",
+    askOwner: "Poproś właściciela tego Helpovi o połączenie.",
     unread: "Nie udało się sprawdzić kont",
     done: "Już skonfigurowane, Boty: {{bots}}",
   },
@@ -101,7 +101,7 @@ export const readyJobs: Translated = {
       "Czy ten Bot ma co pewien czas przeglądać połączone konta i mówić ci, co wymaga twojej uwagi?",
     does: "Czyta połączoną pocztę i kalendarz i za każdym razem zgłasza najwyżej jedną kartę, tylko dla ciebie.",
     never:
-      "Podczas przeglądu Novogent odmawia wszystkiego innego: niczego nie wysyła, niczego nie zmienia i nie otwiera żadnej strony. Może zostawić wersję roboczą w twojej skrzynce.",
+      "Podczas przeglądu Helpovi odmawia wszystkiego innego: niczego nie wysyła, niczego nie zmienia i nie otwiera żadnej strony. Może zostawić wersję roboczą w twojej skrzynce.",
     cost: "Każdy przegląd codziennie trochę zużywa twoje konto AI.",
     often: "Ile razy dziennie?",
     times_one: "Raz",
@@ -152,15 +152,15 @@ export const readyJobs: Translated = {
     learn: {
       title: "Nauka z wysłanej poczty",
       text_one:
-        "Novogent czyta {{count}} rozmowę, w której jest twoja odpowiedź, zatrzymuje się i pokazuje, czego się nauczył. Każdą część zachowujesz, zmieniasz lub usuwasz. Żaden Bot nie używa niczego, czego nie zachowasz.",
+        "Helpovi czyta {{count}} rozmowę, w której jest twoja odpowiedź, zatrzymuje się i pokazuje, czego się nauczył. Każdą część zachowujesz, zmieniasz lub usuwasz. Żaden Bot nie używa niczego, czego nie zachowasz.",
       text_few:
-        "Novogent czyta {{count}} rozmowy, w których jest twoja odpowiedź, zatrzymuje się i pokazuje, czego się nauczył. Każdą część zachowujesz, zmieniasz lub usuwasz. Żaden Bot nie używa niczego, czego nie zachowasz.",
+        "Helpovi czyta {{count}} rozmowy, w których jest twoja odpowiedź, zatrzymuje się i pokazuje, czego się nauczył. Każdą część zachowujesz, zmieniasz lub usuwasz. Żaden Bot nie używa niczego, czego nie zachowasz.",
       text_many:
-        "Novogent czyta {{count}} rozmów, w których jest twoja odpowiedź, zatrzymuje się i pokazuje, czego się nauczył. Każdą część zachowujesz, zmieniasz lub usuwasz. Żaden Bot nie używa niczego, czego nie zachowasz.",
+        "Helpovi czyta {{count}} rozmów, w których jest twoja odpowiedź, zatrzymuje się i pokazuje, czego się nauczył. Każdą część zachowujesz, zmieniasz lub usuwasz. Żaden Bot nie używa niczego, czego nie zachowasz.",
       text_other:
-        "Novogent czyta {{count}} rozmowy, w których jest twoja odpowiedź, zatrzymuje się i pokazuje, czego się nauczył. Każdą część zachowujesz, zmieniasz lub usuwasz. Żaden Bot nie używa niczego, czego nie zachowasz.",
+        "Helpovi czyta {{count}} rozmowy, w których jest twoja odpowiedź, zatrzymuje się i pokazuje, czego się nauczył. Każdą część zachowujesz, zmieniasz lub usuwasz. Żaden Bot nie używa niczego, czego nie zachowasz.",
       privacy:
-        "Usługa AI, której używa {{bot}}, czyta te e-maile. Novogent najpierw ukrywa adresy, długie liczby i rozpoznane imiona i nazwy, i nie zachowuje żadnej poczty.",
+        "Usługa AI, której używa {{bot}}, czyta te e-maile. Helpovi najpierw ukrywa adresy, długie liczby i rozpoznane imiona i nazwy, i nie zachowuje żadnej poczty.",
       mailbox: "Skrzynka",
       by: "Które rozmowy?",
       byLabel: "Etykieta",
@@ -184,7 +184,7 @@ export const readyJobs: Translated = {
       ask: "Żaden z twoich Botów nie ma jeszcze skrzynki. Poproś właściciela tego obszaru roboczego o połączenie.",
       open: "Otwórz połączenia",
       notOwn:
-        "Novogent nie może stwierdzić, że {{mailbox}} jest twoja, a tylko osoba, która się do skrzynki zalogowała, może pozwolić ją czytać. Jeśli to twoja skrzynka, usuń ją w Połączeniach i zaloguj się ponownie samodzielnie.",
+        "Helpovi nie może stwierdzić, że {{mailbox}} jest twoja, a tylko osoba, która się do skrzynki zalogowała, może pozwolić ją czytać. Jeśli to twoja skrzynka, usuń ją w Połączeniach i zaloguj się ponownie samodzielnie.",
       notOwnAsk:
         "Do skrzynki używanej przez twoje Boty zalogowała się inna osoba i tylko ona może pozwolić ją czytać. Skrzynki łączą właściciele tego obszaru roboczego.",
       nameless:
@@ -233,16 +233,15 @@ export const readyJobs: Translated = {
     forgotten: "Usunięto wszystko, czego nauczono się z twojej poczty.",
     offer: {
       title: "Nauczyć się, jak odpowiadasz?",
-      text: "Novogent może przeczytać 30 rozmów z twoimi odpowiedziami, żeby wersje robocze brzmiały jak ty. Wybierasz, które, i sprawdzasz, czego się nauczył. Usługa AI Bota czyta te e-maile.",
+      text: "Helpovi może przeczytać 30 rozmów z twoimi odpowiedziami, żeby wersje robocze brzmiały jak ty. Wybierasz, które, i sprawdzasz, czego się nauczył. Usługa AI Bota czyta te e-maile.",
       open: "Zobacz, jak to działa",
       notNow: "Nie teraz",
     },
     trouble: {
       signIn: "Logowanie do tej skrzynki wygasło. Zaloguj się ponownie w Połączeniach Bota.",
       unreadable:
-        "Usługa poczty nie dała odpowiedzi, którą Novogent mógłby odczytać. Spróbuj ponownie.",
-      account:
-        "Odpowiedziała inna skrzynka niż wybrana, więc Novogent przerwał i nic nie zachował.",
+        "Usługa poczty nie dała odpowiedzi, którą Helpovi mógłby odczytać. Spróbuj ponownie.",
+      account: "Odpowiedziała inna skrzynka niż wybrana, więc Helpovi przerwał i nic nie zachował.",
       signedOut:
         "Konto AI tego Bota nie jest zalogowane. Zaloguj się ponownie w Ustawieniach, Modele.",
       model: "Usługa AI Bota nie dała przydatnej odpowiedzi. Spróbuj ponownie.",

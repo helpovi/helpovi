@@ -1,5 +1,5 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { useComputerTile as useTile } from "@novogent/core/queries";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { useComputerTile as useTile } from "@helpovi/core/queries";
 
 import { PAGE_VIEWER } from "./screen-stream";
 

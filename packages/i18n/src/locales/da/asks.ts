@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Gemmer en modelserver til alle Bots",
       },
       backups: {
-        restore: "Erstatter alt i Novogent med en backup og genstarter",
+        restore: "Erstatter alt i Helpovi med en backup og genstarter",
         setS3: "Vælger, hvor backupperne uploades til",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Låser en adgangskodeadministrator op",
       },
       remoteAccess: {
-        change: "Ændrer, hvordan Novogent nås udefra",
+        change: "Ændrer, hvordan Helpovi nås udefra",
       },
       routines: {
         saveHook: "Indstiller en rutines webhook og dens hemmelighed",

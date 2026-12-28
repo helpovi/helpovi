@@ -72,7 +72,7 @@ export function readBackupSettings(home: string): BackupSettings {
 
 /**
  * Changes the settings; the file holds the storage's secret key, so only the installation's user
- * reads it, as with `novogent.env`.
+ * reads it, as with `helpovi.env`.
  */
 export function changeBackupSettings(
   home: string,

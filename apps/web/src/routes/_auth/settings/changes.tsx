@@ -1,6 +1,6 @@
-import { useAccessStatus, useChangeLog } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { useAccessStatus, useChangeLog } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { ScrollText, Undo2 } from "lucide-react";
 

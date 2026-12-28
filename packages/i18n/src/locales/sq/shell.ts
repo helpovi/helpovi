@@ -229,7 +229,7 @@ export const shell: Translated = {
     apps: "Aplikacionet",
     account: "Llogaria dhe hapësira e punës",
     lost: "Lidhja u ndërpre",
-    lostHint: "Serveri i Novogent nuk përgjigjet. Kjo faqe lidhet përsëri vetë.",
+    lostHint: "Serveri i Helpovi nuk përgjigjet. Kjo faqe lidhet përsëri vetë.",
     offline: "Je pa internet",
     offlineHint: "Kjo pajisje nuk ka lidhje. Faqja vazhdon sapo të kthehet.",
     fold: "Palos menynë",

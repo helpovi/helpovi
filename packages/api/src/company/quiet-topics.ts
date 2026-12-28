@@ -1,13 +1,13 @@
-import type { Database } from "@novogent/db";
-import { carryOn } from "@novogent/db/schema/carry-on";
-import { chatWait, openQuestion } from "@novogent/db/schema/chat-waits";
-import { colleagueAnswer } from "@novogent/db/schema/colleague-requests";
-import { decision } from "@novogent/db/schema/company";
-import { botConversation } from "@novogent/db/schema/conversations";
-import { laterMessage } from "@novogent/db/schema/later-messages";
-import { reminder } from "@novogent/db/schema/reminders";
-import { sharedConversation } from "@novogent/db/schema/shared";
-import { workPlan } from "@novogent/db/schema/work-plans";
+import type { Database } from "@helpovi/db";
+import { carryOn } from "@helpovi/db/schema/carry-on";
+import { chatWait, openQuestion } from "@helpovi/db/schema/chat-waits";
+import { colleagueAnswer } from "@helpovi/db/schema/colleague-requests";
+import { decision } from "@helpovi/db/schema/company";
+import { botConversation } from "@helpovi/db/schema/conversations";
+import { laterMessage } from "@helpovi/db/schema/later-messages";
+import { reminder } from "@helpovi/db/schema/reminders";
+import { sharedConversation } from "@helpovi/db/schema/shared";
+import { workPlan } from "@helpovi/db/schema/work-plans";
 import { and, eq, isNull } from "drizzle-orm";
 
 import { topicView } from "../schemas/topic-id";

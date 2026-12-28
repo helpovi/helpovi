@@ -21,7 +21,7 @@ function fakeHost() {
 }
 
 test("a host whose server is gone is stopped, and one whose server runs is left alone", async () => {
-  const home = mkdtempSync(join(tmpdir(), "novogent-api-hosts-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-api-hosts-"));
   const orphan = fakeHost();
   const kept = fakeHost();
   try {
@@ -30,7 +30,7 @@ test("a host whose server is gone is stopped, and one whose server runs is left 
     recordHost({ home }, orphan.pid ?? 0);
     recordHost({ home }, kept.pid ?? 0);
     // The orphan's record names a server that already exited; the other names this test.
-    const records = join(home, "novogent", "api-hosts");
+    const records = join(home, "helpovi", "api-hosts");
     writeFileSync(join(records, `${orphan.pid}.json`), JSON.stringify({ owner: gone.pid }));
 
     const stopped = once(orphan, "exit");

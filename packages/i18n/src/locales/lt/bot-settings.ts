@@ -50,7 +50,7 @@ export const botSettings: Translated = {
       "Įsigalios, kai žinučių paslauga pasileis iš naujo. Tai rodo tik kai kurios programėlės.",
     interim: "Pranešti, ką daro",
     interimNote:
-      "Trumpos žinutės, kurias Botas rašo dirbdamas, prieš galutinį atsakymą. Galioja ir „Novogent“.",
+      "Trumpos žinutės, kurias Botas rašo dirbdamas, prieš galutinį atsakymą. Galioja ir „Helpovi“.",
     footer: "Po atsakymais rodyti papildomą informaciją",
     footerNote: "Eilutė, kurioje nurodytas modelis ir kiek užpildyta jo atmintis.",
   },
@@ -108,7 +108,7 @@ export const botSettings: Translated = {
     save: "Išsaugoti",
     openPage: "Atidaryti tą puslapį",
     held: {
-      action: "Šis nustatymas turi savo vietą „Novogent“ ir keičiamas ten.",
+      action: "Šis nustatymas turi savo vietą „Helpovi“ ir keičiamas ten.",
       secret:
         "Čia laikomas slaptažodis arba raktas, todėl jis niekada nerodomas. Slaptažodžiai pridedami Boto puslapyje „Slaptažodžiai“.",
       shape: "Šį nustatymą sudaro kelios reikšmės, todėl čia jo pakeisti negalima.",
@@ -121,12 +121,12 @@ export const botSettings: Translated = {
         "Čia įrašyta komanda vykdoma neklausiant. Ji pridedama, kai atsakote į Boto prašymą.",
       container:
         "Tai leistų Boto komandoms išeiti už izoliuotos aplinkos, kurioje jos vykdomos, ribų.",
-      suggestions: "„Novogent“ siūlomų žinučių nerodo, todėl kiekviena jų tik kainuotų.",
-      apiHost: "Šią „Hermes“ dalį naudoja pats „Novogent“.",
+      suggestions: "„Helpovi“ siūlomų žinučių nerodo, todėl kiekviena jų tik kainuotų.",
+      apiHost: "Šią „Hermes“ dalį naudoja pats „Helpovi“.",
       remoteAccess:
         "Tai atvertų dar vieną kelią į kompiuterį. Kas gali prisijungti, nustatoma nustatymų puslapyje „Nuotolinė prieiga“.",
       skillWords:
-        "„Novogent“ palieka čia pakankamai vietos, kad Botas žinotų, kada kurį įgūdį naudoti.",
+        "„Helpovi“ palieka čia pakankamai vietos, kad Botas žinotų, kada kurį įgūdį naudoti.",
     },
   },
 };

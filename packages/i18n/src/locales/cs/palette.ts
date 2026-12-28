@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "pamatovat honcho vybavit zapomenout",
       server: "hermes stav úložiště disk aktualizace",
       deleted: "koš smazané vrátit obnovit",
-      about: "novogent verze licence co je nového",
+      about: "helpovi verze licence co je nového",
     },
     home: "domů začátek seznam chaty",
     settings: "volby nastavení vzhled",

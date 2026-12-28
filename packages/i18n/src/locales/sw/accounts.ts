@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Imeshindwa kupakia modeli kwa sasa. Hakikisha Hermes inafanya kazi, kisha ujaribu tena.",
-  readOnly: "Ni mtu aliyesakinisha Novogent pekee anayeweza kubadilisha modeli na huduma.",
+  readOnly: "Ni mtu aliyesakinisha Helpovi pekee anayeweza kubadilisha modeli na huduma.",
   defaultTitle: "Modeli chaguomsingi",
   defaultNone: "Bado hakuna",
   defaultFooter:
@@ -147,7 +147,7 @@ export const accounts: Translated = {
     credentialsTitle: "Funguo na akaunti",
     credentialsFooter:
       "Hermes hutumia hizi kwa {{name}}. Moja ikifikia kikomo, huhamia inayofuata yenyewe.",
-    credentialsNone: "Imewekwa nje ya Novogent, kwa hiyo inadhibitiwa huko.",
+    credentialsNone: "Imewekwa nje ya Helpovi, kwa hiyo inadhibitiwa huko.",
     account: "Akaunti iliyoingia",
     credentialState: {
       ok: "Iko tayari",
@@ -208,7 +208,7 @@ export const accounts: Translated = {
   disconnectTitle: "Ungependa kutenganisha {{name}}?",
   disconnectBody: "Bot wa kompyuta hii hawataweza kutumia modeli zake hadi uiunganishe tena.",
   disconnectBodyCurrent:
-    "{{bot}} anaitumia sasa hivi. Novogent itamhamishia kwenye huduma nyingine uliyounganisha.",
+    "{{bot}} anaitumia sasa hivi. Helpovi itamhamishia kwenye huduma nyingine uliyounganisha.",
   disconnectFailed: "Imeshindwa kutenganisha {{name}}. Jaribu tena.",
   disconnected: "{{name}} imetenganishwa",
   pictures: "Ruhusu Bot watengeneze picha",
@@ -276,7 +276,7 @@ export const accounts: Translated = {
     hide: "Ficha ufunguo",
     getAt: "Pata ufunguo kwenye {{host}}",
     privacy:
-      "Ufunguo huenda kwa Hermes kwenye kompyuta unayoiandaa. Novogent haitauonyesha tena kamwe.",
+      "Ufunguo huenda kwa Hermes kwenye kompyuta unayoiandaa. Helpovi haitauonyesha tena kamwe.",
     connect: "Unganisha",
     checking: "Inakagua ufunguo…",
     rejected: "Ufunguo huo haukufanya kazi. Uangalie, kisha ujaribu tena.",

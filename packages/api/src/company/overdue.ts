@@ -1,5 +1,5 @@
-import { quietAsk } from "@novogent/db/schema/card-runs";
-import { goal, goalMeasurement } from "@novogent/db/schema/goals";
+import { quietAsk } from "@helpovi/db/schema/card-runs";
+import { goal, goalMeasurement } from "@helpovi/db/schema/goals";
 import { desc, eq, isNull } from "drizzle-orm";
 
 import type { Asker } from "../access/authority";

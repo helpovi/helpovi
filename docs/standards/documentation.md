@@ -1,20 +1,20 @@
 # Documentation standard
 
-This document owns the maintenance contract for ordinary Novogent documentation. The [root contract](../../AGENTS.md) owns execution authority. The formats of skill references, ADRs and work records belong to their own contracts.
+This document owns the maintenance contract for ordinary Helpovi documentation. The [root contract](../../AGENTS.md) owns execution authority. The formats of skill references, ADRs and work records belong to their own contracts.
 
 ## Place information by its purpose
 
-| Information                                              | Maintained owner                                            | Boundary                                                                                                                                     |
-| -------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Product purpose, actor workflows and capability meaning  | `docs/product/`                                             | Describe user outcomes and material support limits. Do not redefine implementation procedures.                                               |
-| Current component relationships and execution paths      | `.agents/skills/novogent/references/<area>/architecture.md` | Explain how current owners connect. Link decision rationale rather than copying it.                                                          |
-| Architectural decision and unresolved choice             | `.agents/skills/novogent/decisions/`                        | Follow the [ADR contract](../../.agents/README.md#architecture-decisions).                                                                   |
-| Terms used across domains                                | [Glossary](../glossary.md)                                  | Keep one meaning per term and distinguish context-dependent identifiers.                                                                     |
-| Technical names, commands, configuration and inventories | `docs/reference/`                                           | Link authoritative manifests, schemas and generators. Avoid a parallel API schema; the oRPC routers and zod schemas are the API description. |
-| Detailed coding rules and repeatable work procedures     | `.agents/skills/novogent/references/`                       | Follow the [authoring contract](../../.agents/README.md).                                                                                    |
-| Current execution state, acceptance and handoff          | `docs/work/`                                                | Follow the [work contract](../work/README.md). Create records only when requested.                                                           |
-| Non-derivable knowledge: decisions, traps, environment   | `docs/memory/`                                              | Follow the [memory contract](../memory/README.md). Derivable facts belong to `pnpm ctx`.                                                     |
-| Repository-wide agent operation and authorization        | [AGENTS.md](../../AGENTS.md)                                | Keep affected critical reminders aligned; never add an instruction alias file.                                                               |
+| Information                                              | Maintained owner                                           | Boundary                                                                                                                                     |
+| -------------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product purpose, actor workflows and capability meaning  | `docs/product/`                                            | Describe user outcomes and material support limits. Do not redefine implementation procedures.                                               |
+| Current component relationships and execution paths      | `.agents/skills/helpovi/references/<area>/architecture.md` | Explain how current owners connect. Link decision rationale rather than copying it.                                                          |
+| Architectural decision and unresolved choice             | `.agents/skills/helpovi/decisions/`                        | Follow the [ADR contract](../../.agents/README.md#architecture-decisions).                                                                   |
+| Terms used across domains                                | [Glossary](../glossary.md)                                 | Keep one meaning per term and distinguish context-dependent identifiers.                                                                     |
+| Technical names, commands, configuration and inventories | `docs/reference/`                                          | Link authoritative manifests, schemas and generators. Avoid a parallel API schema; the oRPC routers and zod schemas are the API description. |
+| Detailed coding rules and repeatable work procedures     | `.agents/skills/helpovi/references/`                       | Follow the [authoring contract](../../.agents/README.md).                                                                                    |
+| Current execution state, acceptance and handoff          | `docs/work/`                                               | Follow the [work contract](../work/README.md). Create records only when requested.                                                           |
+| Non-derivable knowledge: decisions, traps, environment   | `docs/memory/`                                             | Follow the [memory contract](../memory/README.md). Derivable facts belong to `pnpm ctx`.                                                     |
+| Repository-wide agent operation and authorization        | [AGENTS.md](../../AGENTS.md)                               | Keep affected critical reminders aligned; never add an instruction alias file.                                                               |
 
 ## Write a bounded document
 
@@ -61,4 +61,4 @@ The author of the implementation change updates the affected documentation in th
 
 Before completion, check both directions: each promised topic has an explanation and each new document serves a requested topic. Verify relative paths and heading links, commands, package names and counts, and that no instruction alias file was added. Check for duplicated authorities, unsupported implementation claims and missing failure information.
 
-Run `pnpm exec oxfmt --check` on the explicit changed files. Run `pnpm skills:check` when the Novogent skill or an ADR changes and `pnpm work:check` when a work record changes. These structural checks do not validate architectural truth or runtime behavior. For a failed link or unsupported claim, correct the responsible document and recheck the affected scope. Do not weaken a verifier or invent a target to make it pass.
+Run `pnpm exec oxfmt --check` on the explicit changed files. Run `pnpm skills:check` when the Helpovi skill or an ADR changes and `pnpm work:check` when a work record changes. These structural checks do not validate architectural truth or runtime behavior. For a failed link or unsupported claim, correct the responsible document and recheck the affected scope. Do not weaken a verifier or invent a target to make it pass.

@@ -1,21 +1,21 @@
-import type { OrgMember } from "@novogent/api/schemas/organization";
-import { type CompanyPerson, PERMISSIONS } from "@novogent/api/schemas/people";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
+import { type CompanyPerson, PERMISSIONS } from "@helpovi/api/schemas/people";
 import {
   accessOthers,
   useAccessState,
   useAccountOpen,
   useOwnerSwitch,
   usePersonPermissions,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { SearchField } from "@novogent/ui-native/components/search-field";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Loaded } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Loaded } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useState } from "react";
 import { View } from "react-native";
 

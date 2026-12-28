@@ -1,10 +1,10 @@
-import type { DecisionView } from "@novogent/api/schemas/company";
-import type { TakeoverState } from "@novogent/core";
-import { useTakeover } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import type { TakeoverState } from "@helpovi/core";
+import { useTakeover } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Monitor } from "lucide-react-native";
 import { View } from "react-native";
 

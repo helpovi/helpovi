@@ -9,10 +9,10 @@ import {
   writeAccessIn,
   writeLinkIn,
   writeReaderIn,
-} from "@novogent/auth/bot-access";
-import { readLimits, writeReachIn } from "@novogent/auth/bot-reach";
-import type { Database } from "@novogent/db";
-import type { Tx } from "@novogent/db/audit";
+} from "@helpovi/auth/bot-access";
+import { readLimits, writeReachIn } from "@helpovi/auth/bot-reach";
+import type { Database } from "@helpovi/db";
+import type { Tx } from "@helpovi/db/audit";
 
 import { requireApart } from "../company/apart";
 import { signedInOwnerProcedure, superadminProcedure } from "../index";

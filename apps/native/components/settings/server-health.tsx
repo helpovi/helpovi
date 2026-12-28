@@ -1,4 +1,4 @@
-import type { Bot } from "@novogent/api/schemas/bots";
+import type { Bot } from "@helpovi/api/schemas/bots";
 import {
   type ServerHome,
   useConfigIssues,
@@ -6,12 +6,12 @@ import {
   useProblemWords,
   useSecurityAudit,
   useServerHomeOf,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ScrollText } from "lucide-react-native";
 import { View } from "react-native";
 
@@ -26,7 +26,7 @@ import { Block, Folded, NoteRow, ToolText } from "./server-parts";
 /** A message from the phone names no computer: a Bot works only on the desktop app's. */
 const unmarked = async () => ({});
 
-/** The primary's repair and Novogent log still work when its Hermes cannot supply a roster. */
+/** The primary's repair and Helpovi log still work when its Hermes cannot supply a roster. */
 export const useServerHome = (home: string): ServerHome =>
   useServerHomeOf(home, useShell().roster, useHomeChoice(home));
 

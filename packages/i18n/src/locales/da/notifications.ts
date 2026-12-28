@@ -144,23 +144,23 @@ export const notifications: Translated = {
     title: "Notifikationer",
     toggle: "Notifikationer",
     about:
-      "Novogent giver dig besked, når en Bot er færdig, har brug for dig eller har nyt fra en rutine, også når appen er lukket.",
+      "Helpovi giver dig besked, når en Bot er færdig, har brug for dig eller har nyt fra en rutine, også når appen er lukket.",
     android:
       "Vil du have dem med det samme, så sæt browserens batteriforbrug til Ubegrænset i Androids indstillinger.",
     blocked:
-      "Notifikationer er blokeret for Novogent. Tillad dem for webstedet i browserens indstillinger, og slå dem til her.",
+      "Notifikationer er blokeret for Helpovi. Tillad dem for webstedet i browserens indstillinger, og slå dem til her.",
     insecure:
-      "Notifikationer kræver en sikker adresse. Åbn Novogent på https-adressen for at slå dem til.",
+      "Notifikationer kræver en sikker adresse. Åbn Helpovi på https-adressen for at slå dem til.",
     desktop: "Desktopappen viser selv notifikationer, mens den kører, og følger dine valg her.",
-    unsupported: "Browseren kan ikke modtage notifikationer fra Novogent.",
-    homeScreenPhone: "Føj Novogent til hjemmeskærmen for at få dem på denne iPhone.",
-    homeScreenPad: "Føj Novogent til hjemmeskærmen for at få dem på denne iPad.",
+    unsupported: "Browseren kan ikke modtage notifikationer fra Helpovi.",
+    homeScreenPhone: "Føj Helpovi til hjemmeskærmen for at få dem på denne iPhone.",
+    homeScreenPad: "Føj Helpovi til hjemmeskærmen for at få dem på denne iPad.",
     homeScreenSteps:
-      "Tryk på Del og så på Føj til hjemmeskærm. Åbn Novogent fra hjemmeskærmen, og slå notifikationer til her.",
+      "Tryk på Del og så på Føj til hjemmeskærm. Åbn Helpovi fra hjemmeskærmen, og slå notifikationer til her.",
     noPush:
       "Browseren kunne ikke tilmeldes notifikationer. Er du i et privat vindue, så prøv et almindeligt.",
     unreachable:
-      "De kunne ikke slås til, fordi der ikke er forbindelse til Novogent. Tjek din internetforbindelse, og prøv igen.",
+      "De kunne ikke slås til, fordi der ikke er forbindelse til Helpovi. Tjek din internetforbindelse, og prøv igen.",
     loadError: "Dine indstillinger for notifikationer kunne ikke hentes.",
     test: "Send en testnotifikation",
     testNote: "Til denne enhed, så du kan se, at de når frem.",
@@ -216,9 +216,9 @@ export const notifications: Translated = {
       title: "Opkald",
       toggle: "Bots må ringe til mig",
       off: "Ingen Bots ringer til dig her.",
-      on: "Det ringer dér, hvor Novogent er åben, men aldrig i de stille timer.",
+      on: "Det ringer dér, hvor Helpovi er åben, men aldrig i de stille timer.",
       onOwnQuiet:
-        "Det ringer dér, hvor Novogent er åben. I de stille timer ringer det kun, hvis det er vigtigt.",
+        "Det ringer dér, hvor Helpovi er åben. I de stille timer ringer det kun, hvis det er vigtigt.",
       asked: "Når jeg beder om et opkald",
       askedNote: "For eksempel “ring til mig, når du er færdig”.",
       notAskedBots: "Bots, der ikke længere ringer, når du beder om det",

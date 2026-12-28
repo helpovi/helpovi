@@ -69,7 +69,7 @@ export const routines: Translated = {
     unread: "Kì í ṣiṣẹ́ lóòrèkóòrè bíi ti tẹ́lẹ̀, nítorí ẹnikẹ́ni kò kà á láti {{date}}",
     unreadPaused: "Ó dúró ná, nítorí ẹnikẹ́ni kò kà á láti {{date}}",
     unreadHelp:
-      "Ó máa tún ṣiṣẹ́ ní àkókò tó máa ń ṣiṣẹ́ tí ẹnì kan bá ṣí àbájáde kan tàbí ìtàkùrọ̀sọ Bot náà, á sì ṣiṣẹ́ lẹ́ẹ̀kan lójú ẹsẹ̀ fún ohun tó fò kọjá. Novogent ń tọ́jú pé ẹnì kan kà á, kì í tọ́jú orúkọ ẹni náà láé.",
+      "Ó máa tún ṣiṣẹ́ ní àkókò tó máa ń ṣiṣẹ́ tí ẹnì kan bá ṣí àbájáde kan tàbí ìtàkùrọ̀sọ Bot náà, á sì ṣiṣẹ́ lẹ́ẹ̀kan lójú ẹsẹ̀ fún ohun tó fò kọjá. Helpovi ń tọ́jú pé ẹnì kan kà á, kì í tọ́jú orúkọ ẹni náà láé.",
     asBefore: "Máa ṣiṣẹ́ bíi ti tẹ́lẹ̀",
     skip: "Fo ìgbà yìí",
     skipFor: "Fo ìgbà yìí fún {{routine}}",
@@ -316,7 +316,7 @@ export const routines: Translated = {
     watches: "Ó ń ṣọ́",
     watchesPage: "{{page}}. Ó máa jí Bot kìkì tí ojú ìwé yìí bá yí padà.",
     runsFirst: "Ohun tó ń kọ́kọ́ ṣiṣẹ́",
-    runsFirstOutside: "{{file}} (a yàn án ní ìta Novogent)",
+    runsFirstOutside: "{{file}} (a yàn án ní ìta Helpovi)",
     runsFirstChanged:
       "Fáìlì náà, tàbí èyí tó wà lẹ́gbẹ̀ẹ́ rẹ̀, yí padà lẹ́yìn tí a yàn án. Kò ní ṣiṣẹ́ títí olùdarí kan á fi tún un fi pamọ́.",
     afterChanges: {

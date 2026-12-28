@@ -54,11 +54,11 @@ export const voice: Translated = {
   listenTo: "Kuula: {{name}}",
   problems: {
     micDenied:
-      "Novogent ei saa mikrofoni kasutada. Luba see brauseri seadetes sellele saidile ja proovi uuesti.",
+      "Helpovi ei saa mikrofoni kasutada. Luba see brauseri seadetes sellele saidile ja proovi uuesti.",
     micMissing: "Mikrofoni ei leitud. Ühenda mikrofon ja proovi uuesti.",
     micBusy: "Mikrofoni kasutab teine rakendus. Sulge see ja proovi uuesti.",
     micInsecure:
-      "Brauser lubab mikrofoni kasutada ainult turvalistel lehtedel. Ava Novogent https-aadressil ja proovi uuesti.",
+      "Brauser lubab mikrofoni kasutada ainult turvalistel lehtedel. Ava Helpovi https-aadressil ja proovi uuesti.",
     micFailed: "Mikrofoni ei õnnestunud käivitada. Proovi uuesti.",
     notSetUp: "Dikteerimine pole veel seadistatud. Kirjutada saad ikka.",
     nothingHeard: "Midagi polnud kuulda. Proovi uuesti, natuke mikrofonile lähemal.",
@@ -135,9 +135,9 @@ export const voice: Translated = {
     useKey: "Kasuta seda võtit",
     useKeyAll: "Kasuta kõigi Bottide jaoks",
     checking: "Kontrollimine…",
-    keyPrivacy: "Hermes salvestab selle võtme ainult Botile {{name}}. Novogent seda enam ei näita.",
+    keyPrivacy: "Hermes salvestab selle võtme ainult Botile {{name}}. Helpovi seda enam ei näita.",
     keyPrivacyAll:
-      "Hermes salvestab selle võtme kõigi arvutite kõigile Bottidele. Novogent seda enam ei näita.",
+      "Hermes salvestab selle võtme kõigi arvutite kõigile Bottidele. Helpovi seda enam ei näita.",
     keyRejected: "See võti ei töötanud. Kontrolli seda ja kleebi uuesti.",
     keyNeeded: "Kleebi enne selle hääle võti.",
     failed: "Häält ei õnnestunud vahetada. Proovi uuesti.",
@@ -148,7 +148,7 @@ export const voice: Translated = {
     saved: "Hääl salvestatud: {{name}} · {{voice}}",
     savedAll: "Hääl salvestatud kõigile Bottidele · {{voice}}",
     hello: "Tere, mina olen {{name}}. Selline on minu hääl.",
-    member: "Hääle valib Novogenti seadistaja.",
+    member: "Hääle valib Helpovi seadistaja.",
     loadError: "Hääle seadeid ei saa laadida. Kontrolli, kas Hermes töötab, ja proovi uuesti.",
   },
 };

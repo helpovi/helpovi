@@ -1,6 +1,6 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import { machineLabel, type Machine, type PairingRequest } from "@novogent/api/schemas/enrollment";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import { machineLabel, type Machine, type PairingRequest } from "@helpovi/api/schemas/enrollment";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
@@ -31,7 +31,7 @@ export function useMachines() {
   };
 }
 
-/** Which Novogent plugin another computer runs and what of it is on. */
+/** Which Helpovi plugin another computer runs and what of it is on. */
 export function usePluginLine(machine: Machine): string {
   const { t, i18n } = useTranslation();
   const { orpc } = useApi();

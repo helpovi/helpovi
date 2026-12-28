@@ -147,7 +147,7 @@ test("scores stubbed model replies and caches them without a second request", as
     assert.equal("temperature" in body, false);
     assert.equal(body.model, "claude-sonnet-5-5");
     assert.equal(body.max_tokens, maxTokens);
-    assert.match(body.system, /<skill name="novogent">/);
+    assert.match(body.system, /<skill name="helpovi">/);
     const select = body.messages[0].content.includes("README typo") ? [] : ["values"];
     return {
       ok: true,

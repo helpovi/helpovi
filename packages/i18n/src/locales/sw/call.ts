@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} hatakupigia tena kwa kusema kuwa uliomba simu. Unaweza kumruhusu tena kwenye Mipangilio.",
     over: "Simu hiyo imeshakwisha.",
-    failed: "Chaguo lako halikuifikia Novogent. Jaribu tena.",
+    failed: "Chaguo lako halikuifikia Helpovi. Jaribu tena.",
   },
   why: {
     question: "Nahitaji jibu lako ili niendelee.",

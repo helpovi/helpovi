@@ -1,8 +1,8 @@
-import type { HelperTask, ModelChoice } from "@novogent/api/schemas/accounts";
-import { useModelPick, usePickerOptions } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
+import type { HelperTask, ModelChoice } from "@helpovi/api/schemas/accounts";
+import { useModelPick, usePickerOptions } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 

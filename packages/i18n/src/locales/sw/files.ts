@@ -284,7 +284,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF na mawasilisho",
     intro:
-      "Kisha Novogent huonyesha mawasilisho ndani ya programu na kuhifadhi ripoti kama faili za Word na PDF, na Bot huangalia hati zao kabla ya kuzikabidhi.",
+      "Kisha Helpovi huonyesha mawasilisho ndani ya programu na kuhifadhi ripoti kama faili za Word na PDF, na Bot huangalia hati zao kabla ya kuzikabidhi.",
     open: "Andaa",
     size: "Hii hupakua takriban {{size}} kwenye seva na inahitaji nafasi ya GB 3 huko. Haigharimu chochote.",
     small: "Hii hupakua programu chache ndogo kwenye seva. Haigharimu chochote.",
@@ -307,10 +307,10 @@ export const files: Translated = {
       try: "Ipo, lakini jaribio halikutoa hati.",
     },
     byBot:
-      "Mawasilisho na faili za PDF zinahitaji LibreOffice, programu ya bure ambayo Novogent haiwezi kuileta yenyewe kwenye seva hii. {{main}} anaweza kulishughulikia.",
+      "Mawasilisho na faili za PDF zinahitaji LibreOffice, programu ya bure ambayo Helpovi haiwezi kuileta yenyewe kwenye seva hii. {{main}} anaweza kulishughulikia.",
     ask: "Mwombe {{main}}",
     draft:
-      "Sakinisha LibreOffice kwenye seva hii, ili Novogent iweze kuonyesha mawasilisho na kuhifadhi faili za PDF. Programu yake inaitwa soffice.",
+      "Sakinisha LibreOffice kwenye seva hii, ili Helpovi iweze kuonyesha mawasilisho na kuhifadhi faili za PDF. Programu yake inaitwa soffice.",
   },
   archive: {
     counting: "Inahesabu faili…",
@@ -337,7 +337,7 @@ export const files: Translated = {
       locked:
         "{{name}} imefungwa kwa nenosiri. Ifungue kwenye kompyuta yako, kisha upakie faili zake.",
       broken:
-        "{{name}} imeharibika au si zip ambayo Novogent inaweza kuisoma. Hakuna kilichohifadhiwa.",
+        "{{name}} imeharibika au si zip ambayo Helpovi inaweza kuisoma. Hakuna kilichohifadhiwa.",
       failed: "Imeshindwa kufungua {{name}}. Hakuna kilichohifadhiwa.",
     },
   },
@@ -463,8 +463,8 @@ export const files: Translated = {
     back: "{{name}} alirudi kwenye toleo la {{when}}",
     backUnnamed: "Imerudishwa kwenye toleo la {{when}}",
     tooLarge: "ni kubwa mno kuhifadhiwa, kwa hiyo imeorodheshwa tu",
-    onlyListed: "Kwa {{size}} faili hii ni kubwa mno kwa Novogent kuhifadhi nakala.",
-    note: "Novogent huhifadhi matoleo {{max}} ya mwisho kwa siku {{days}}, hata baada ya faili yenyewe kufutwa, na nakala rudufu huyajumuisha. Ni watu wa gumzo hili tu wanaoweza kuyafungua.",
+    onlyListed: "Kwa {{size}} faili hii ni kubwa mno kwa Helpovi kuhifadhi nakala.",
+    note: "Helpovi huhifadhi matoleo {{max}} ya mwisho kwa siku {{days}}, hata baada ya faili yenyewe kufutwa, na nakala rudufu huyajumuisha. Ni watu wa gumzo hili tu wanaoweza kuyafungua.",
     others: "Zilizokabidhiwa pia",
     othersNote: "Faili zenye karibu jina lilelile ambazo Bot alizihifadhi mahali pengine.",
     use: "Tumia toleo hili",
@@ -474,11 +474,11 @@ export const files: Translated = {
     forget: "Futa matoleo",
     forgotten: "Matoleo yamefutwa.",
     forgetFailed: "Imeshindwa kufuta matoleo.",
-    missing: "Novogent haihifadhi tena matoleo ya faili hii, au huwezi kufungua gumzo lake.",
+    missing: "Helpovi haihifadhi tena matoleo ya faili hii, au huwezi kufungua gumzo lake.",
     loadError: "Imeshindwa kusoma matoleo ya faili hii.",
     confirm: {
       title: "Ungependa kufuta matoleo ya {{name}}?",
-      text: "Kila toleo ambalo Novogent ilihifadhi linafutwa kabisa. Faili yenyewe inabaki pale Bot alipoihifadhi. Nakala rudufu zilizotengenezwa awali bado zina matoleo hayo.",
+      text: "Kila toleo ambalo Helpovi ilihifadhi linafutwa kabisa. Faili yenyewe inabaki pale Bot alipoihifadhi. Nakala rudufu zilizotengenezwa awali bado zina matoleo hayo.",
       cancel: "Yabaki",
       confirm: "Futa matoleo",
     },
@@ -492,7 +492,7 @@ export const files: Translated = {
     },
     space: {
       title: "Nafasi ya matoleo ya faili",
-      note: "Novogent huhifadhi matoleo ya faili wanazokabidhi Bot. Inayotumika sasa: {{used}}. Ikijaa, ya zamani zaidi huondolewa kwanza.",
+      note: "Helpovi huhifadhi matoleo ya faili wanazokabidhi Bot. Inayotumika sasa: {{used}}. Ikijaa, ya zamani zaidi huondolewa kwanza.",
       nothing: "hakuna",
       failed: "Imeshindwa kubadilisha nafasi.",
     },

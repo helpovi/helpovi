@@ -6,7 +6,7 @@ export const installer: Translated = {
     no: "nu",
     cancelled: "Oprit. Pașii încheiați rămân așa cum sunt. Rulează din nou comanda ca să continui.",
     needsAnswer:
-      "Lipsește răspunsul la „{{question}}”. Rulează comanda într-un terminal sau dă răspunsul ca opțiune (novogent help).",
+      "Lipsește răspunsul la „{{question}}”. Rulează comanda într-un terminal sau dă răspunsul ca opțiune (helpovi help).",
   },
   companion: {
     title: "Conectează Hermes la un spațiu de lucru existent",
@@ -38,7 +38,7 @@ export const installer: Translated = {
     foreign: "Numele aparține altui spațiu de lucru. Alege unul nou.",
     busy: "Această instalare Hermes este deja în curs de asociere sau de întreținere. Așteaptă să se termine.",
     protected:
-      "Folderul conține instalări Hermes separate. Elimină Novogent fără să îi ștergi datele.",
+      "Folderul conține instalări Hermes separate. Elimină Helpovi fără să îi ștergi datele.",
     options:
       "Conexiunea se poate întreține fără să actualizezi Hermes sau să îi ștergi datele. Renunță la --hermes și --purge.",
     missing:
@@ -50,7 +50,7 @@ export const installer: Translated = {
     older:
       "Pachetul este mai vechi decât versiunea instalată. Folosește rollback cu același nume de instalare.",
     affected: "Modificarea afectează Boții de pe {{name}}: {{bots}}.",
-    maintained: "{{name}} s-a reconectat la spațiul de lucru, cu Novogent {{version}}.",
+    maintained: "{{name}} s-a reconectat la spațiul de lucru, cu Helpovi {{version}}.",
     removed:
       "Serviciul de conectare și versiunile instalate au fost eliminate. Folderul Hermes, asocierea și spațiul de lucru au rămas neatinse.",
     maintenanceFailed:
@@ -67,10 +67,10 @@ export const installer: Translated = {
   },
   help: {
     companion: "Conectează o instalare Hermes separată la un spațiu de lucru existent",
-    usage: "Utilizare: novogent <command> [opțiuni]",
-    onboard: "Instalează Novogent pe acest computer sau reia instalarea",
+    usage: "Utilizare: helpovi <command> [opțiuni]",
+    onboard: "Instalează Helpovi pe acest computer sau reia instalarea",
     doctor: "Verifică acest computer, Hermes și instalarea, fără să modifice nimic",
-    repair: "Găsește din nou Hermes și repară ce împiedică Novogent să ajungă la el",
+    repair: "Găsește din nou Hermes și repară ce împiedică Helpovi să ajungă la el",
     status: "Arată instalarea și dacă răspunde",
     control: "Pornește, oprește sau repornește serverul (și tunelul lui)",
     logs: "Arată jurnalul serverului; -f îl urmărește în continuare, --tunnel îl arată pe cel al tunelului",
@@ -79,17 +79,17 @@ export const installer: Translated = {
     updateCheck:
       "Încearcă actualizarea pe o copie a datelor și spune ce ar face; versiunea care rulează rămâne așa cum este",
     rollback: "Revine la versiunea instalată înainte de aceasta",
-    connect: "Schimbă modul în care se ajunge la Novogent",
+    connect: "Schimbă modul în care se ajunge la Helpovi",
     quick: "Deschide o adresă publică temporară, fără cont Cloudflare, până la Ctrl+C",
     serve: "Rulează serverul în acest terminal (comanda folosită de serviciu)",
     uninstall: "Elimină serviciile și versiunile instalate; --purge șterge și datele",
     backup: "Face acum backup întregii instalări, la fel ca un backup programat",
     restore: "Pune un backup în locul datelor acestei instalări și cere cheia lui de recuperare",
     options: "Opțiuni:",
-    home: "Folderul instalării (implicit ~/.novogent)",
+    home: "Folderul instalării (implicit ~/.helpovi)",
     lang: "Limba acestor mesaje",
     yes: "Nu întreabă nimic și ia răspunsul implicit la fiecare întrebare",
-    access: "Cum se ajunge la Novogent, fără să întrebe",
+    access: "Cum se ajunge la Helpovi, fără să întrebe",
     memory: "Pregătește sau nu Honcho pentru memorie în Docker, fără să întrebe",
   },
   system: {
@@ -100,10 +100,10 @@ export const installer: Translated = {
       "Computerul are mai puțin de 2 GB de memorie RAM. Boții pot merge încet sau se pot opri.",
     lowDisk: "Pe disc sunt liberi mai puțin de 5 GB.",
     inContainer:
-      "Pare să fie un container. Într-un container, imaginea Novogent (deploy/docker) este calea mai simplă.",
+      "Pare să fie un container. Într-un container, imaginea Helpovi (deploy/docker) este calea mai simplă.",
   },
   node: {
-    looking: "Se caută versiunea Node care rulează serverul Novogent",
+    looking: "Se caută versiunea Node care rulează serverul Helpovi",
     hermes: "Node {{version}} de la Hermes",
     system: "Node {{version}} de pe acest computer ({{path}})",
     installing: "Hermes își instalează Node",
@@ -117,19 +117,19 @@ export const installer: Translated = {
     disk: "Disc: {{free}} GB liberi",
     service: "Servicii în fundal: {{manager}}",
     serviceNone:
-      "Fără manager de servicii în fundal; Novogent rulează doar cât timp este deschis un terminal",
+      "Fără manager de servicii în fundal; Helpovi rulează doar cât timp este deschis un terminal",
     linger:
-      "Serviciile contului {{user}} se opresc la deconectare. Ca Novogent să rămână pornit, rulează o dată: sudo loginctl enable-linger {{user}}",
+      "Serviciile contului {{user}} se opresc la deconectare. Ca Helpovi să rămână pornit, rulează o dată: sudo loginctl enable-linger {{user}}",
     container: "Comanda rulează într-un container",
     root: "Comanda rulează ca root. Pentru Boți este mai sigur un cont obișnuit.",
     tools: "Găsite: {{tools}}",
     hermesNone: "Hermes nu există pe acest computer",
     hermesWsl:
-      "Pe acest computer există un Hermes instalat în Linux (WSL): {{path}}. Novogent are nevoie de unul în Windows. Ca să îi aduci agenții, rulează hermes backup în Linux, iar după ce Hermes este instalat în Windows, rulează acolo hermes import cu fișierul creat.",
+      "Pe acest computer există un Hermes instalat în Linux (WSL): {{path}}. Helpovi are nevoie de unul în Windows. Ca să îi aduci agenții, rulează hermes backup în Linux, iar după ce Hermes este instalat în Windows, rulează acolo hermes import cu fișierul creat.",
     hermesBroken: "nu rulează: {{error}}",
     hermesMethod: "instalat cu {{method}} în {{dir}}",
     hermesOld:
-      "mai vechi decât {{min}}, cea mai veche versiune Hermes cu care funcționează Novogent",
+      "mai vechi decât {{min}}, cea mai veche versiune Hermes cu care funcționează Helpovi",
     hermesNoClient: "acest Hermes nu are client de gateway pentru Node; actualizează-l",
     hermesDesktop: "Aplicația desktop Hermes este instalată: {{path}}",
     hermesContainer: "Un container Hermes rulează: {{name}}",
@@ -142,9 +142,9 @@ export const installer: Translated = {
     homeNoModel: "Încă nu este ales niciun model",
     homeGatewayUp: "Gateway-ul rulează (v{{version}})",
     homeGatewayDown: "Gateway-ul nu rulează",
-    homePluginOn: "Pluginul Novogent este activat ({{target}})",
-    homePluginOff: "Pluginul Novogent este legat, dar dezactivat ({{target}})",
-    homeBotMode: "Conține deja Boții Novogent",
+    homePluginOn: "Pluginul Helpovi este activat ({{target}})",
+    homePluginOff: "Pluginul Helpovi este legat, dar dezactivat ({{target}})",
+    homeBotMode: "Conține deja Boții Helpovi",
   },
   hermes: {
     title: "Hermes",
@@ -162,34 +162,34 @@ export const installer: Translated = {
     folderQuestion: "În ce folder este Hermes?",
     folderEmpty:
       "Folderul nu conține niciun Hermes. Alege folderul în care se află config.yaml al lui Hermes.",
-    folderTaken: "Folderul aparține unui Novogent instalat pe acest computer. Alege alt folder.",
+    folderTaken: "Folderul aparține unui Helpovi instalat pe acest computer. Alege alt folder.",
     folderNoProgram:
       "Folderul conține agenții unui Hermes, dar nu și programul care îi rulează. Alege alt folder. Ca să păstrezi acești agenți, anulează, ia-o de la capăt, instalează un Hermes nou și numește acest folder când ți se cere unde stau Boții.",
     stop: "Oprește-te aici",
     stopHint: "Instalează tu Hermes, apoi rulează din nou",
     missingQuestion:
-      "Pe acest computer nu există o instalare Hermes pe care Novogent să o poată folosi. Instalezi Hermes acum?",
+      "Pe acest computer nu există o instalare Hermes pe care Helpovi să o poată folosi. Instalezi Hermes acum?",
     namedBroken:
-      "Instalarea Hermes aleasă pentru Novogent nu rulează ({{bin}}: {{problem}}). Nu s-a modificat nimic. Repar-o sau alege alta, apoi rulează din nou.",
+      "Instalarea Hermes aleasă pentru Helpovi nu rulează ({{bin}}: {{problem}}). Nu s-a modificat nimic. Repar-o sau alege alta, apoi rulează din nou.",
     namedNoClient:
-      "Instalarea Hermes aleasă pentru Novogent ({{bin}}) nu are client de gateway pentru Novogent. Nu s-a modificat nimic. Actualizeaz-o sau alege alta, apoi rulează din nou.",
-    stopped: "Oprit. Instalează Hermes ({{url}}), apoi rulează din nou novogent onboard.",
+      "Instalarea Hermes aleasă pentru Helpovi ({{bin}}) nu are client de gateway pentru Helpovi. Nu s-a modificat nimic. Actualizeaz-o sau alege alta, apoi rulează din nou.",
+    stopped: "Oprit. Instalează Hermes ({{url}}), apoi rulează din nou helpovi onboard.",
     stopped_app:
-      "Oprit. Instalează Hermes ({{url}}), apoi instalează din nou Novogent pe acest computer.",
+      "Oprit. Instalează Hermes ({{url}}), apoi instalează din nou Helpovi pe acest computer.",
     updating: "Hermes se actualizează cu propriul program de actualizare",
     updateFailed: "Actualizarea Hermes s-a încheiat cu codul {{code}}.",
     installing: "Se rulează programul de instalare Hermes ({{url}})",
     installFailed: "Programul de instalare Hermes s-a încheiat cu codul {{code}}.",
     installerChanged:
-      "Descărcarea programului de instalare Hermes nu este cea așteptată de Novogent ({{url}}). Nu a rulat nimic.",
+      "Descărcarea programului de instalare Hermes nu este cea așteptată de Helpovi ({{url}}). Nu a rulat nimic.",
     installerUnreachable:
       "Programul de instalare Hermes nu a putut fi descărcat ({{url}}). Nu a rulat nimic. Verifică conexiunea la internet a acestui computer.",
     retry: "Reîncearcă",
     installed: "Hermes este instalat",
     notSettled:
-      "Nici după instalare și actualizare nu există o instalare Hermes pe care Novogent să o poată folosi. Vezi novogent doctor.",
+      "Nici după instalare și actualizare nu există o instalare Hermes pe care Helpovi să o poată folosi. Vezi helpovi doctor.",
     notSettled_app:
-      "Nici după instalare și actualizare nu există o instalare Hermes pe care Novogent să o poată folosi. Vezi în meniu Novogent de pe acest computer > Verifică acest computer.",
+      "Nici după instalare și actualizare nu există o instalare Hermes pe care Helpovi să o poată folosi. Vezi în meniu Helpovi de pe acest computer > Verifică acest computer.",
     preparing: "Se pregătește Hermes pentru spațiul de lucru",
     prepared: "Hermes este gata",
   },
@@ -204,7 +204,7 @@ export const installer: Translated = {
     existingHint_other: "{{path}}; cei {{count}} de agenți de acolo devin Boți",
     existingNew: "{{path}}, se creează acum",
     folder: "Într-un Hermes din alt folder",
-    sharedGateway: "Gateway-ul propriului tău Hermes rulează; îl folosește și Novogent.",
+    sharedGateway: "Gateway-ul propriului tău Hermes rulează; îl folosește și Helpovi.",
   },
   workspace: {
     question: "Folder pentru fișierele și proiectele Boților",
@@ -215,18 +215,18 @@ export const installer: Translated = {
   },
   port: {
     invalid: "{{port}} nu este un număr de port (de la 1 la 65535).",
-    moved: "Portul {{from}} este ocupat; Novogent folosește {{to}}.",
+    moved: "Portul {{from}} este ocupat; Helpovi folosește {{to}}.",
     busy: "Alt program folosește portul {{port}}.",
   },
   access: {
-    question: "Cum vrei să se ajungă la Novogent?",
+    question: "Cum vrei să se ajungă la Helpovi?",
     addressUsed: "Alt spațiu de lucru folosește această adresă. Alege altă adresă.",
-    invalidHostname: "Scrie o adresă, de exemplu novogent.example.com, fără https://.",
+    invalidHostname: "Scrie o adresă, de exemplu helpovi.example.com, fără https://.",
     local: {
       label: "Doar acest computer",
-      hint: "http://localhost; accesul din altă parte îl adaugi oricând din Setări > Acces la distanță sau cu novogent connect",
+      hint: "http://localhost; accesul din altă parte îl adaugi oricând din Setări > Acces la distanță sau cu helpovi connect",
       hint_app:
-        "http://localhost; accesul din altă parte îl adaugi oricând din meniu, la Novogent de pe acest computer",
+        "http://localhost; accesul din altă parte îl adaugi oricând din meniu, la Helpovi de pe acest computer",
     },
     lan: {
       label: "Rețea locală",
@@ -242,7 +242,7 @@ export const installer: Translated = {
       downloading: "Se descarcă cloudflared",
       downloaded: "cloudflared s-a descărcat",
       needsLogin:
-        "Conectarea la Cloudflare are nevoie de un browser. Rulează novogent connect într-un terminal sau alege varianta cu token (cloudflare-token).",
+        "Conectarea la Cloudflare are nevoie de un browser. Rulează helpovi connect într-un terminal sau alege varianta cu token (cloudflare-token).",
       loginNote:
         "În browser se deschide o pagină Cloudflare: conectează-te, alege domeniul și aprobă. Dacă nu se deschide niciun browser, folosește linkul afișat de cloudflared.",
       loginFailed: "Conectarea la Cloudflare nu s-a încheiat.",
@@ -272,27 +272,27 @@ export const installer: Translated = {
     },
     proxy: {
       address:
-        "Adresa IP a computerului cu proxy-ul (doar de la el acceptă Novogent informația despre cine se conectează)",
+        "Adresa IP a computerului cu proxy-ul (doar de la el acceptă Helpovi informația despre cine se conectează)",
       invalidAddress: "Scrie o adresă IP, de exemplu 192.168.1.10.",
       label: "Domeniul meu și un reverse proxy",
       hint: "Caddy, nginx, Traefik sau alt proxy în fața acestui computer",
       url: "Adresa pe care o deschid oamenii",
-      invalid: "Scrie o adresă completă, de exemplu https://novogent.example.com.",
+      invalid: "Scrie o adresă completă, de exemplu https://helpovi.example.com.",
       remote:
-        "Proxy-ul rulează pe alt computer? Atunci Novogent ascultă în rețea, nu doar pe acest computer.",
+        "Proxy-ul rulează pe alt computer? Atunci Helpovi ascultă în rețea, nu doar pe acest computer.",
       snippet: "Setări pentru proxy (salvate și în {{folder}})",
     },
   },
   app: {
-    installing: "Se instalează Novogent",
-    installed: "Novogent {{folder}} este instalat",
+    installing: "Se instalează Helpovi",
+    installed: "Helpovi {{folder}} este instalat",
   },
   plugin: {
-    enabling: "Se activează pluginul Novogent pentru Hermes",
+    enabling: "Se activează pluginul Helpovi pentru Hermes",
     enabled: "Plugin activat",
     keptFolder: "Folderul pluginului a rămas neschimbat",
     keptFolderNote:
-      "Hermes are deja propriul folder plugins/novogent, așa că a rămas neschimbat. Elimină-l și rulează din nou ca să folosești pluginul acestei versiuni.",
+      "Hermes are deja propriul folder plugins/helpovi, așa că a rămas neschimbat. Elimină-l și rulează din nou ca să folosești pluginul acestei versiuni.",
     reloading: "Se încarcă noul plugin în Hermes",
     reloaded_one: "Hermes rulează noul plugin pentru un Bot",
     reloaded_few: "Hermes rulează noul plugin pentru {{count}} Boți",
@@ -308,40 +308,39 @@ export const installer: Translated = {
     installing: "Se configurează gateway-ul Hermes ca serviciu",
     installed: "Serviciul gateway-ului Hermes este gata",
     failed:
-      "Nu s-a putut configura serviciul gateway-ului Hermes; serverul Novogent pornește gateway-ul când are nevoie de el",
-    stopping: "Se oprește gateway-ul Hermes pentru Boții Novogent",
+      "Nu s-a putut configura serviciul gateway-ului Hermes; serverul Helpovi pornește gateway-ul când are nevoie de el",
+    stopping: "Se oprește gateway-ul Hermes pentru Boții Helpovi",
     stopped: "Gateway-ul Hermes s-a oprit",
     notStopped: "Gateway-ul Hermes nu s-a oprit; Boții lui lucrează în continuare până se închide",
-    checking: "Se verifică dacă Novogent ajunge la Hermes",
-    reachable: "Novogent ajunge la Hermes",
-    unreachable: "Novogent nu ajunge la Hermes",
+    checking: "Se verifică dacă Helpovi ajunge la Hermes",
+    reachable: "Helpovi ajunge la Hermes",
+    unreachable: "Helpovi nu ajunge la Hermes",
     reasonTitle: "Mesaj de la Hermes",
     repairLater:
-      "Boții nu pot răspunde până când Novogent nu ajunge la Hermes. După ce rezolvi cauza de mai sus, novogent repair verifică și repară conexiunea.",
+      "Boții nu pot răspunde până când Helpovi nu ajunge la Hermes. După ce rezolvi cauza de mai sus, helpovi repair verifică și repară conexiunea.",
     repairLater_app:
-      "Boții nu pot răspunde până când Novogent nu ajunge la Hermes. După ce rezolvi cauza de mai sus, alege în meniu Novogent de pe acest computer > Repară conexiunea cu Hermes.",
+      "Boții nu pot răspunde până când Helpovi nu ajunge la Hermes. După ce rezolvi cauza de mai sus, alege în meniu Helpovi de pe acest computer > Repară conexiunea cu Hermes.",
   },
   service: {
     installing: "Se configurează serviciul în fundal",
     installed: "Serviciul este gata ({{manager}})",
-    starting: "Se pornește Novogent",
-    started: "Novogent a pornit",
-    unavailable:
-      "Acest computer nu are un manager de servicii în fundal; pornește Novogent manual.",
+    starting: "Se pornește Helpovi",
+    started: "Helpovi a pornit",
+    unavailable: "Acest computer nu are un manager de servicii în fundal; pornește Helpovi manual.",
     linger:
-      "Serviciile contului {{user}} se opresc la deconectare. Ca Novogent să rămână pornit, rulează o dată: sudo loginctl enable-linger {{user}}",
-    lingerOn: "Novogent rulează și după ce te deconectezi",
-    runYourself: "Pornește Novogent cu",
+      "Serviciile contului {{user}} se opresc la deconectare. Ca Helpovi să rămână pornit, rulează o dată: sudo loginctl enable-linger {{user}}",
+    lingerOn: "Helpovi rulează și după ce te deconectezi",
+    runYourself: "Pornește Helpovi cu",
   },
   health: {
     waiting: "Se așteaptă răspunsul serverului",
     up: "Serverul răspunde (v{{version}})",
     timeout: "Serverul nu a răspuns în 90 de secunde",
-    failed: "Novogent nu a pornit.",
+    failed: "Helpovi nu a pornit.",
     logsTitle: "Vezi cauza cu",
   },
   done: {
-    title: "Novogent este gata",
+    title: "Helpovi este gata",
     open: "Deschide {{url}}",
     addresses: "Răspunde și la:",
     ownerLink:
@@ -349,20 +348,20 @@ export const installer: Translated = {
     ownerCode: "Codul de configurare, dacă scrii tu adresa: {{code}}",
     model:
       "Apoi aplicația cere un cont pentru model, iar primul Bot te așteaptă în conversația lui.",
-    connectLater: "Ca să îl deschizi de pe telefon sau din altă parte: novogent connect",
+    connectLater: "Ca să îl deschizi de pe telefon sau din altă parte: helpovi connect",
     outro: "Gata.",
   },
   onboard: {
-    title: "Novogent {{version}}",
+    title: "Helpovi {{version}}",
     again:
-      "Novogent {{version}} este deja instalat în {{home}}. Rularea aceasta păstrează datele spațiului de lucru și modifică doar ce alegi.",
+      "Helpovi {{version}} este deja instalat în {{home}}. Rularea aceasta păstrează datele spațiului de lucru și modifică doar ce alegi.",
     applying: "Se instalează",
     stopped: "Instalarea s-a oprit.",
   },
   doctor: {
-    title: "Verificare Novogent",
-    noInstall: "Novogent nu este încă instalat în {{home}} (novogent onboard).",
-    noInstall_app: "Novogent nu este încă instalat în {{home}}.",
+    title: "Verificare Helpovi",
+    noInstall: "Helpovi nu este încă instalat în {{home}} (helpovi onboard).",
+    noInstall_app: "Helpovi nu este încă instalat în {{home}}.",
     done: "Verificarea s-a încheiat; nu s-a modificat nimic.",
   },
   status: {
@@ -392,26 +391,26 @@ export const installer: Translated = {
     },
   },
   manage: {
-    notInstalled: "Novogent nu este instalat în {{home}} (novogent onboard).",
-    notInstalled_app: "Novogent nu este instalat în {{home}}.",
-    noService: "Această instalare nu are serviciu în fundal; pornește-o cu novogent serve.",
+    notInstalled: "Helpovi nu este instalat în {{home}} (helpovi onboard).",
+    notInstalled_app: "Helpovi nu este instalat în {{home}}.",
+    noService: "Această instalare nu are serviciu în fundal; pornește-o cu helpovi serve.",
     noService_app:
       "Această instalare rulează fără serviciu în fundal, așa că aplicația nu o poate porni sau opri.",
     started: "Pornit",
     stopped: "Oprit",
     restarted: "Repornit",
     restartYourself:
-      "Repornește comanda novogent serve care rulează, ca să folosești versiunea nouă.",
-    restartYourself_app: "Repornește Novogent acolo unde rulează, ca să folosești versiunea nouă.",
+      "Repornește comanda helpovi serve care rulează, ca să folosești versiunea nouă.",
+    restartYourself_app: "Repornește Helpovi acolo unde rulează, ca să folosești versiunea nouă.",
   },
   memory: {
-    ask: "Configurezi memoria pe acest computer? Novogent descarcă acum Honcho, serviciul de memorie, în Docker și îl pornește după ce alegi în aplicație modelele pentru memorie.",
+    ask: "Configurezi memoria pe acest computer? Helpovi descarcă acum Honcho, serviciul de memorie, în Docker și îl pornește după ce alegi în aplicație modelele pentru memorie.",
     preparing: "Se descarcă Honcho pentru memorie (prima dată durează câteva minute)",
     prepared: "Honcho pentru memorie s-a descărcat",
     turnOn:
       "Ca să activezi memoria, alege modelele ei în aplicație, în Setări > Memorie, apoi apasă Configurează memoria.",
     elsewhere:
-      "Memoria funcționează cu Honcho. Pe Linux și macOS, Novogent îl configurează automat. Aici, conectează în aplicație un Honcho pe care îl rulezi tu, în Setări > Memorie.",
+      "Memoria funcționează cu Honcho. Pe Linux și macOS, Helpovi îl configurează automat. Aici, conectează în aplicație un Honcho pe care îl rulezi tu, în Setări > Memorie.",
     docker: {
       missing:
         "Memoria funcționează cu Honcho în Docker, care nu există pe acest computer. Instalează Docker cu Compose, apoi configurează memoria în aplicație, în Setări > Memorie.",
@@ -421,7 +420,7 @@ export const installer: Translated = {
         "Memoria funcționează cu Honcho în Docker, care refuză acest cont. Adaugă contul în grupul docker, apoi configurează memoria în aplicație, în Setări > Memorie.",
     },
     problems: {
-      unsupported: "Novogent configurează automat Honcho pentru memorie doar pe Linux și macOS.",
+      unsupported: "Helpovi configurează automat Honcho pentru memorie doar pe Linux și macOS.",
       noDocker: "Lipsește Docker cu Compose.",
       dockerStopped: "Docker nu rulează.",
       dockerDenied: "Docker refuză acest cont.",
@@ -441,36 +440,36 @@ export const installer: Translated = {
       "Honcho pentru memorie rulează în continuare cu versiunea anterioară. Verifică dacă Docker rulează, apoi actualizează din nou.",
   },
   update: {
-    title: "Se actualizează Novogent",
+    title: "Se actualizează Helpovi",
     done: "Actualizat.",
-    same: "Novogent {{version}} rulează deja acest build.",
+    same: "Helpovi {{version}} rulează deja acest build.",
     older:
-      "Pachetul conține versiunea {{version}}, mai veche decât cea instalată, {{installed}}. Revino la o versiune anterioară cu novogent rollback.",
+      "Pachetul conține versiunea {{version}}, mai veche decât cea instalată, {{installed}}. Revino la o versiune anterioară cu helpovi rollback.",
     older_app:
-      "Aplicația conține versiunea {{version}}, mai veche decât cea instalată, {{installed}}. Ca să revii la o versiune anterioară, alege în meniu Novogent de pe acest computer > Revino la versiunea anterioară.",
+      "Aplicația conține versiunea {{version}}, mai veche decât cea instalată, {{installed}}. Ca să revii la o versiune anterioară, alege în meniu Helpovi de pe acest computer > Revino la versiunea anterioară.",
     busy: "Un backup sau o restaurare este în curs. Actualizează după ce se termină.",
-    checkTitle: "Se verifică actualizarea la Novogent {{version}}",
+    checkTitle: "Se verifică actualizarea la Helpovi {{version}}",
     checkInstalled: "Pachetele versiunii noi se pot instala",
     checkBefore: "Înainte să actualizezi",
     checkOneWay:
-      "Actualizarea dă Boților identități noi, iar după ce se încheie cu bine, novogent rollback nu o mai poate anula. Fă întâi o copie a discului acestui computer.",
+      "Actualizarea dă Boților identități noi, iar după ce se încheie cu bine, helpovi rollback nu o mai poate anula. Fă întâi o copie a discului acestui computer.",
     checkHermes:
       "Actualizarea aduce și Hermes la cea mai nouă versiune, iar acest pas nu poate fi anulat.",
     checkUntried:
       "Verificarea nu poate încerca și pornirea versiunii noi. Dacă aceasta nu pornește, actualizarea revine la versiunea de acum.",
     checkDone:
-      "Actualizarea merge fără probleme pe o copie a datelor tale. Nu s-a modificat nimic: Novogent {{version}} a rulat în continuare. Ca să o instalezi, rulează novogent update.",
+      "Actualizarea merge fără probleme pe o copie a datelor tale. Nu s-a modificat nimic: Helpovi {{version}} a rulat în continuare. Ca să o instalezi, rulează helpovi update.",
     checkFailed:
-      "Actualizarea s-ar opri aici. Nu s-a modificat nimic: Novogent {{version}} a rulat în continuare.",
+      "Actualizarea s-ar opri aici. Nu s-a modificat nimic: Helpovi {{version}} a rulat în continuare.",
     diskFilled:
       "Discul s-a umplut în timp ce se salva baza de date a memoriei. Eliberează spațiu, apoi actualizează din nou.",
     noRoom: "Actualizarea are nevoie de {{needed}} liberi pe acest disc, iar acum sunt {{free}}.",
     hermesNeeded:
       "Această versiune are nevoie de Hermes {{min}} sau mai nou, iar acum este instalat {{version}}. Hermes se actualizează după ce versiunea nouă este încercată pe o copie a datelor tale.",
     hermesOld:
-      "Hermes este tot la {{version}}, iar această versiune Novogent are nevoie de {{min}} sau mai nou. Novogent nu s-a modificat. Actualizează Hermes, apoi din nou Novogent.",
+      "Hermes este tot la {{version}}, iar această versiune Helpovi are nevoie de {{min}} sau mai nou. Helpovi nu s-a modificat. Actualizează Hermes, apoi din nou Helpovi.",
     hermesUntested:
-      "Această versiune Novogent nu a fost încă testată cu Hermes {{version}}; cea mai nouă versiune testată este {{tested}}. În Setări > Server vezi dacă este afectată vreo parte din Novogent.",
+      "Această versiune Helpovi nu a fost încă testată cu Hermes {{version}}; cea mai nouă versiune testată este {{tested}}. În Setări > Server vezi dacă este afectată vreo parte din Helpovi.",
     stopping: "Se oprește serverul",
     stopped: "Serverul s-a oprit",
     saving: "Se salvează baza de date așa cum este",
@@ -522,45 +521,45 @@ export const installer: Translated = {
     trialFailed: "Modificările bazei de date din versiunea nouă nu au reușit pe copie",
     stoppedBy: "Ce a oprit actualizarea",
     unchanged:
-      "Nu s-a modificat nimic: Novogent {{version}} rulează din nou, cu datele neschimbate.",
+      "Nu s-a modificat nimic: Helpovi {{version}} rulează din nou, cu datele neschimbate.",
     stillDown:
-      "Nu s-a modificat nimic, dar Novogent {{version}} nu a răspuns după repornire. Vezi cauza cu novogent logs.",
+      "Nu s-a modificat nimic, dar Helpovi {{version}} nu a răspuns după repornire. Vezi cauza cu helpovi logs.",
     stillDown_app:
-      "Nu s-a modificat nimic, dar Novogent {{version}} nu a răspuns după repornire. Vezi cauza în meniu, la Novogent de pe acest computer > Jurnalul serverului.",
-    waiting: "Se așteaptă răspunsul de la Novogent {{version}}",
-    noAnswer: "Novogent {{version}} nu a răspuns",
-    didNotStart: "Novogent {{version}} nu a pornit.",
+      "Nu s-a modificat nimic, dar Helpovi {{version}} nu a răspuns după repornire. Vezi cauza în meniu, la Helpovi de pe acest computer > Jurnalul serverului.",
+    waiting: "Se așteaptă răspunsul de la Helpovi {{version}}",
+    noAnswer: "Helpovi {{version}} nu a răspuns",
+    didNotStart: "Helpovi {{version}} nu a pornit.",
     serverOutput: "Ultimele mesaje ale serverului:",
     reverting: "Se revine la {{version}}, cu baza de date dinainte de actualizare",
     reverted:
-      "Novogent {{version}} rulează din nou, cu datele dinainte de actualizare. Actualizarea nu s-a aplicat.",
+      "Helpovi {{version}} rulează din nou, cu datele dinainte de actualizare. Actualizarea nu s-a aplicat.",
     revertFailed:
-      "Nici Novogent {{version}} nu a pornit. Baza de date dinainte de actualizare este în {{file}}. Vezi cauza cu novogent logs.",
+      "Nici Helpovi {{version}} nu a pornit. Baza de date dinainte de actualizare este în {{file}}. Vezi cauza cu helpovi logs.",
     revertFailed_app:
-      "Nici Novogent {{version}} nu a pornit. Baza de date dinainte de actualizare este în {{file}}. Vezi cauza în meniu, la Novogent de pe acest computer > Jurnalul serverului.",
-    cannotRevert: "Nu există o versiune anterioară la care să revii. Vezi cauza cu novogent logs.",
+      "Nici Helpovi {{version}} nu a pornit. Baza de date dinainte de actualizare este în {{file}}. Vezi cauza în meniu, la Helpovi de pe acest computer > Jurnalul serverului.",
+    cannotRevert: "Nu există o versiune anterioară la care să revii. Vezi cauza cu helpovi logs.",
     cannotRevert_app:
-      "Nu există o versiune anterioară la care să revii. Vezi cauza în meniu, la Novogent de pe acest computer > Jurnalul serverului.",
+      "Nu există o versiune anterioară la care să revii. Vezi cauza în meniu, la Helpovi de pe acest computer > Jurnalul serverului.",
   },
   connect: {
-    title: "Cum se ajunge la Novogent",
+    title: "Cum se ajunge la Helpovi",
     address: "Adresa nouă",
-    done: "Novogent se deschide acum la {{url}}.",
+    done: "Helpovi se deschide acum la {{url}}.",
   },
   quick: {
     starting: "Se deschide o adresă temporară",
     ready: "Adresă temporară (până la Ctrl+C)",
     temporary:
-      "Oricine are această adresă ajunge la pagina de conectare. Se schimbă la fiecare rulare; pentru una fixă, folosește novogent connect.",
+      "Oricine are această adresă ajunge la pagina de conectare. Se schimbă la fiecare rulare; pentru una fixă, folosește helpovi connect.",
     closed: "Adresa temporară s-a închis.",
   },
   backup: {
-    title: "Se face backup pentru Novogent",
+    title: "Se face backup pentru Helpovi",
     off: "Backupurile nu au încă o cheie de recuperare. Activează-le în aplicație, în Setări > Backupuri; cheia se afișează o singură dată.",
     steps: {
       hermes:
         "Se face backup pentru Hermes: toți Boții, cu conversațiile, memoria, competențele, rutinele și conturile conectate",
-      database: "Se face backup pentru baza de date și secretele Novogent",
+      database: "Se face backup pentru baza de date și secretele Helpovi",
       memory: "Se face backup pentru baza de date a memoriei",
       archive: "Se criptează backupul cu cheia de recuperare, inclusiv folderul de lucru",
       folder: "Se copiază în folderul de backup",
@@ -568,11 +567,11 @@ export const installer: Translated = {
     },
     problems: {
       off: "Backupurile nu au încă o cheie de recuperare.",
-      notInstalled: "Novogent nu este instalat aici.",
+      notInstalled: "Helpovi nu este instalat aici.",
       busy: "Alt backup sau o restaurare este deja în curs.",
       changed: "Boții lucrau în timp ce se făcea backupul. Încearcă din nou după ce termină.",
       hermes: "Hermes nu și-a putut face backup.",
-      database: "Nu s-a putut citi baza de date Novogent.",
+      database: "Nu s-a putut citi baza de date Helpovi.",
       archive: "Nu s-a putut scrie fișierul de backup. Verifică spațiul liber pe disc.",
     },
     done: "Backup făcut: {{file}} ({{size}})",
@@ -582,9 +581,9 @@ export const installer: Translated = {
     missingHermesFiles:
       "Hermes a lăsat pe dinafară câteva fișiere din partea lui; restul este în backup.",
     missingMemoryElsewhere:
-      "Baza de date a memoriei nu este în acest backup: serviciul ei rulează separat de Novogent. Fă backup unde rulează.",
+      "Baza de date a memoriei nu este în acest backup: serviciul ei rulează separat de Helpovi. Fă backup unde rulează.",
     otherUser:
-      "Comanda trebuie rulată din contul sub care rulează Novogent, altfel lasă fișiere pe care Novogent nu le poate citi. Într-un container, adaugă --user hermes imediat după docker exec sau docker compose exec.",
+      "Comanda trebuie rulată din contul sub care rulează Helpovi, altfel lasă fișiere pe care Helpovi nu le poate citi. Într-un container, adaugă --user hermes imediat după docker exec sau docker compose exec.",
     folderFailed: "Copierea în folderul de backup nu a reușit.",
     s3Failed: "Încărcarea în spațiul de stocare nu a reușit.",
   },
@@ -597,32 +596,32 @@ export const installer: Translated = {
     opening: "Se deschide backupul",
     opened: "S-a deschis backupul. Data lui: {{date}}",
     wrongKey: "Această cheie de recuperare nu deschide backupul.",
-    notABackup: "Fișierul nu este un backup Novogent sau este deteriorat.",
+    notABackup: "Fișierul nu este un backup Helpovi sau este deteriorat.",
     otherVersion:
-      "Backupul a fost făcut de altă versiune de Novogent sau Hermes, deci nu s-a schimbat nimic. Restaurează-l cu versiunea care l-a făcut și actualizează după aceea.",
+      "Backupul a fost făcut de altă versiune de Helpovi sau Hermes, deci nu s-a schimbat nimic. Restaurează-l cu versiunea care l-a făcut și actualizează după aceea.",
     otherAccess:
-      "Acest Novogent are deja conturi, diferite de cele din backup, deci nu s-a schimbat nimic. Restaurează backupul într-un Novogent nou și gol, înainte să creeze cineva un cont acolo.",
+      "Acest Helpovi are deja conturi, diferite de cele din backup, deci nu s-a schimbat nimic. Restaurează backupul într-un Helpovi nou și gol, înainte să creeze cineva un cont acolo.",
     nextStart:
-      "Backupul este verificat și pregătit. Novogent se oprește acum și îl pune la loc când containerul pornește din nou. Dacă containerul nu pornește automat într-un minut, pornește-l. Jurnalul lui spune când s-a terminat restaurarea.",
+      "Backupul este verificat și pregătit. Helpovi se oprește acum și îl pune la loc când containerul pornește din nou. Dacă containerul nu pornește automat într-un minut, pornește-l. Jurnalul lui spune când s-a terminat restaurarea.",
     nextStartUndo: "Ca să anulezi după aceea, restaurează {{file}} cu aceeași cheie de recuperare.",
     summaryTitle: "În backup",
-    summary: "Data: {{date}}. Făcut de Novogent {{novogent}}, cu Hermes {{hermes}}.",
+    summary: "Data: {{date}}. Făcut de Helpovi {{helpovi}}, cu Hermes {{hermes}}.",
     summaryMemory: "Conține baza de date a memoriei.",
     summaryNoMemory: "Nu conține baza de date a memoriei.",
     undoPoint: "Se face întâi backup acestei instalări, ca restaurarea să poată fi anulată",
     undoPointMade: "Backupul acestei instalări este în {{file}}",
-    stopping: "Se opresc Novogent și Boții",
+    stopping: "Se opresc Helpovi și Boții",
     steps: {
       hermes: "Se restaurează Hermes: toți Boții, cu conversațiile, memoria și conturile conectate",
-      database: "Se restaurează baza de date și secretul Novogent",
+      database: "Se restaurează baza de date și secretul Helpovi",
       workspace: "Se restaurează folderul de lucru",
       memory: "Se restaurează baza de date a memoriei și se pornește Honcho",
     },
     hermesNote: "Hermes a lăsat pe dinafară câteva fișiere:",
     hermesRefused:
       "Hermes a refuzat backupul și nu a restaurat nimic. Instalarea a rămas neschimbată.",
-    unchanged: "Novogent rulează din nou, ca înainte.",
-    startYourself: "Pornește din nou Novogent: instalarea nu are un serviciu care să îl pornească.",
+    unchanged: "Helpovi rulează din nou, ca înainte.",
+    startYourself: "Pornește din nou Helpovi: instalarea nu are un serviciu care să îl pornească.",
     workspaceAside: "Folderul de lucru care era aici este acum {{folder}}.",
     memoryFailed:
       "Nu s-a putut restaura Honcho pentru memorie: {{problem}} Boții nu ajung la memorie până când nu rulează din nou.",
@@ -636,33 +635,33 @@ export const installer: Translated = {
     newerData:
       "Nu s-a schimbat nimic. Versiunea pe care o rulezi acum a modificat baza de date, deci versiunea anterioară nu o poate deschide.",
     savedData:
-      "Baza de date de dinainte de actualizare este la {{saved}}. Ca să revii la ea, rulează novogent stop, mută {{file}} și fișierele de lângă el care se termină în -wal, -shm și -journal în alt folder, copiază baza de date salvată în {{file}} și rulează din nou novogent rollback. Ce s-a înregistrat în Novogent de la actualizare lipsește apoi.",
+      "Baza de date de dinainte de actualizare este la {{saved}}. Ca să revii la ea, rulează helpovi stop, mută {{file}} și fișierele de lângă el care se termină în -wal, -shm și -journal în alt folder, copiază baza de date salvată în {{file}} și rulează din nou helpovi rollback. Ce s-a înregistrat în Helpovi de la actualizare lipsește apoi.",
     none: "Nu există o versiune anterioară la care să revii.",
     done: "Ai revenit la {{folder}}.",
   },
   repair: {
-    title: "Se repară conexiunea dintre Novogent și Hermes",
+    title: "Se repară conexiunea dintre Helpovi și Hermes",
     noVersion:
-      "Instalarea nu are nicio versiune care să poată fi reparată; rulează novogent onboard ca să o instalezi din nou.",
+      "Instalarea nu are nicio versiune care să poată fi reparată; rulează helpovi onboard ca să o instalezi din nou.",
     noVersion_app:
-      "Instalarea nu are nicio versiune care să poată fi reparată. Instaleaz-o din nou din meniu, cu Novogent de pe acest computer > Reia instalarea.",
-    moved: "Novogent rulează acum Hermes din {{to}} (înainte din {{from}})",
+      "Instalarea nu are nicio versiune care să poată fi reparată. Instaleaz-o din nou din meniu, cu Helpovi de pe acest computer > Reia instalarea.",
+    moved: "Helpovi rulează acum Hermes din {{to}} (înainte din {{from}})",
     gateway: "Se actualizează serviciul gateway-ului Hermes",
     gatewayStarted: "Serviciul gateway-ului Hermes este actualizat și rulează",
     gatewayFailed: "Serviciul gateway-ului Hermes nu a pornit",
     noGatewayService:
-      "Acest folder Hermes nu are serviciu pentru gateway; gateway-ul este pornit de serverul Novogent",
-    done: "Reparat: Novogent ajunge la Hermes.",
-    notDone: "Novogent tot nu ajunge la Hermes; mesajul de la Hermes de mai sus arată cauza.",
+      "Acest folder Hermes nu are serviciu pentru gateway; gateway-ul este pornit de serverul Helpovi",
+    done: "Reparat: Helpovi ajunge la Hermes.",
+    notDone: "Helpovi tot nu ajunge la Hermes; mesajul de la Hermes de mai sus arată cauza.",
     stopped: "Repararea s-a oprit.",
   },
   uninstall: {
     purgeQuestion:
-      "Ștergi {{home}}, cu baza de date a spațiului de lucru, secretul lui și folderul Hermes folosit de Novogent? Acțiunea nu poate fi anulată.",
+      "Ștergi {{home}}, cu baza de date a spațiului de lucru, secretul lui și folderul Hermes folosit de Helpovi? Acțiunea nu poate fi anulată.",
     keptData:
-      "Eliminat. Datele spațiului de lucru rămân în {{home}}; novogent onboard le găsește din nou.",
+      "Eliminat. Datele spațiului de lucru rămân în {{home}}; helpovi onboard le găsește din nou.",
     keptData_app:
-      "Eliminat. Datele spațiului de lucru rămân în {{home}}; le regăsești dacă instalezi din nou Novogent pe acest computer.",
+      "Eliminat. Datele spațiului de lucru rămân în {{home}}; le regăsești dacă instalezi din nou Helpovi pe acest computer.",
     purged: "Eliminat, împreună cu toate datele.",
   },
 };

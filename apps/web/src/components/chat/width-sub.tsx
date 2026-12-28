@@ -1,6 +1,6 @@
-import { CHAT_WIDTHS } from "@novogent/api/schemas/appearance";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { CHAT_WIDTHS } from "@helpovi/api/schemas/appearance";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Check } from "lucide-react";
 
 import { MenuItem, MenuSub, MenuSubContent, MenuSubTrigger } from "@/components/shell/menu";

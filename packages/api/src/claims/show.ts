@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { botAction } from "@novogent/db/schema/actions";
-import { workClaim, type KeptClaim } from "@novogent/db/schema/claims";
+import type { Database } from "@helpovi/db";
+import { botAction } from "@helpovi/db/schema/actions";
+import { workClaim, type KeptClaim } from "@helpovi/db/schema/claims";
 import { and, desc, eq, inArray } from "drizzle-orm";
 
 import { onReplies } from "../company/reply-rows";

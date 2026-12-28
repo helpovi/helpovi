@@ -1,13 +1,13 @@
-import { FAKE_HERMES } from "@novogent/api/company/policy.fixtures";
-import { budgetRouter } from "@novogent/api/routers/budget";
-import { companyRouter } from "@novogent/api/routers/company";
+import { FAKE_HERMES } from "@helpovi/api/company/policy.fixtures";
+import { budgetRouter } from "@helpovi/api/routers/budget";
+import { companyRouter } from "@helpovi/api/routers/company";
 import { call } from "@orpc/server";
 import { existsSync, watch } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { hermesPeer } from "@novogent/db/schema/installations";
-import { decision, companyAppearance } from "@novogent/db/schema/company";
+import { hermesPeer } from "@helpovi/db/schema/installations";
+import { decision, companyAppearance } from "@helpovi/db/schema/company";
 import { z } from "zod";
 import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
@@ -16,8 +16,8 @@ import { createServer } from "node:http";
 import { test, type TestContext } from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
 
-import { enrollmentFixture } from "@novogent/api/company/enrollment.fixtures";
-import { enrolledKey, greetCompany, pairingKeys } from "@novogent/api/company/handshake";
+import { enrollmentFixture } from "@helpovi/api/company/enrollment.fixtures";
+import { enrolledKey, greetCompany, pairingKeys } from "@helpovi/api/company/handshake";
 import { WebSocket, WebSocketServer } from "ws";
 
 import { connectCompanion } from "./companion-link";
@@ -310,7 +310,7 @@ test(
   async (t) => {
     const { db, owner, issue, connect, machines, second, authority, installations } =
       await setup(t);
-    const home = await mkdtemp(join(tmpdir(), "novogent-unready-"));
+    const home = await mkdtemp(join(tmpdir(), "helpovi-unready-"));
     const bin = join(home, "hermes.mjs");
     const main = await installations.resolve();
     main.install.home = join(home, "primary");
@@ -339,8 +339,8 @@ test(
       assert.equal(await session.admitted, false);
       assert.equal((await db.select().from(hermesPeer))[0]?.admittedAt, null);
       assert.equal(installations.destination(machine.id), undefined);
-      assert.equal(existsSync(join(home, "novogent", "server.json")), false);
-      assert.equal(existsSync(join(home, "novogent", "authority.json")), false);
+      assert.equal(existsSync(join(home, "helpovi", "server.json")), false);
+      assert.equal(existsSync(join(home, "helpovi", "authority.json")), false);
     };
     await check();
     await writeFile(bin, FAKE_HERMES.replace("{daily:[]}", "{daily:null}"));
@@ -354,7 +354,7 @@ test(
   async (t) => {
     const { db, owner, issue, connect, machines, second, authority, installations } =
       await setup(t);
-    const home = await mkdtemp(join(tmpdir(), "novogent-peer-plugin-"));
+    const home = await mkdtemp(join(tmpdir(), "helpovi-peer-plugin-"));
     const main = await installations.resolve();
     const bin = join(home, "hermes.mjs");
     await writeFile(bin, FAKE_HERMES, { mode: 0o700 });
@@ -371,7 +371,7 @@ test(
       trustedOrigins: [],
     };
     t.after(() => rm(home, { recursive: true, force: true }));
-    const directory = join(home, "novogent");
+    const directory = join(home, "helpovi");
     const file = join(directory, "server.json");
     await mkdir(directory);
     const pair = await connect(await issue());
@@ -440,13 +440,13 @@ test(
       422,
     );
     assert.equal((await submit(first, "record_decision", valid, { profile: "other" })).status, 403);
-    const search = await submit(first, "find_novogent_action", { words: "company.setAppearance" });
+    const search = await submit(first, "find_helpovi_action", { words: "company.setAppearance" });
     assert.equal(search.status, 200);
     assert.ok((await db.select().from(hermesPeer))[0]?.admittedAt);
     assert.equal(await first.link.admitted, true);
     assert.equal((await machines())[1]?.state, "online");
     assert.match(await search.text(), /company\.setAppearance/);
-    const change = await submit(first, "run_novogent_action", {
+    const change = await submit(first, "run_helpovi_action", {
       action: "company.setAppearance",
       input: { hue: 40, colour: null },
     });
@@ -457,7 +457,7 @@ test(
     const workspace = async (root: string) =>
       z
         .object({ shared: z.boolean() })
-        .parse(JSON.parse(await readFile(join(root, "novogent", "workspace.json"), "utf8")));
+        .parse(JSON.parse(await readFile(join(root, "helpovi", "workspace.json"), "utf8")));
     assert.equal((await workspace(home)).shared, false);
     assert.equal((await workspace(main.install.home)).shared, true);
     const old = await readRevision();
@@ -485,7 +485,7 @@ test(
       hold: false,
     });
     assert.deepEqual(
-      JSON.parse(await readFile(join(main.install.home, "novogent", "held-sends.json"), "utf8")),
+      JSON.parse(await readFile(join(main.install.home, "helpovi", "held-sends.json"), "utf8")),
       { hold: true },
     );
     const again = await open();

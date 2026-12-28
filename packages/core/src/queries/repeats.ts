@@ -1,5 +1,5 @@
-import type { Repeat } from "@novogent/api/schemas/actions";
-import { useTranslation } from "@novogent/i18n";
+import type { Repeat } from "@helpovi/api/schemas/actions";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { doneLabel } from "../index.ts";

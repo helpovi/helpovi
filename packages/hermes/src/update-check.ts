@@ -20,9 +20,9 @@ import { isFailureNotice } from "./turn-failure";
 /** What the trial's job is marked as a trial of, in place of a routine's id. */
 const CHECK = "hermes-update";
 const CHAT_WORDS =
-  "Novogent checks that messages work after an update. Reply with the word OK and do nothing else.";
+  "Helpovi checks that messages work after an update. Reply with the word OK and do nothing else.";
 const ROUTINE_WORDS =
-  "Novogent checks that routines work after an update. Reply with the word OK, use no tool and do nothing else.";
+  "Helpovi checks that routines work after an update. Reply with the word OK, use no tool and do nothing else.";
 /** Far enough ahead for the scheduler to find the job before its time. */
 const AHEAD_MS = 60_000;
 /** Hermes's placeholder for the text of a turn that a plugin's hook stopped before the model. */

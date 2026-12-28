@@ -1,5 +1,5 @@
-import type { SavedMessage } from "@novogent/api/schemas/saved-messages";
-import { SAVED_NAME_MAX } from "@novogent/api/schemas/saved-messages";
+import type { SavedMessage } from "@helpovi/api/schemas/saved-messages";
+import { SAVED_NAME_MAX } from "@helpovi/api/schemas/saved-messages";
 
 import { foldText } from "./find.ts";
 import { readableLine } from "./markdown.ts";

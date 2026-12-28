@@ -1,13 +1,13 @@
-import { toneOf, type AvatarLook, type HeadTone } from "@novogent/avatar";
+import { toneOf, type AvatarLook, type HeadTone } from "@helpovi/avatar";
 import { useEffect, useState } from "react";
 
-type Engine = typeof import("@novogent/avatar/element");
+type Engine = typeof import("@helpovi/avatar/element");
 
 let loading: Promise<Engine> | null = null;
 
 /** The live face's engine, loaded the first time a face needs it; a failed load is tried again. */
 export function avatarEngine(): Promise<Engine> {
-  loading ??= import("@novogent/avatar/element").catch((error: unknown) => {
+  loading ??= import("@helpovi/avatar/element").catch((error: unknown) => {
     loading = null;
     throw error;
   });

@@ -144,26 +144,26 @@ export const notifications: Translated = {
     title: "Értesítések",
     toggle: "Értesítések",
     about:
-      "A Novogent szól, ha egy Bot végzett, szüksége van rád, vagy egy rutin újdonságot hozott, akkor is, ha be van zárva.",
+      "A Helpovi szól, ha egy Bot végzett, szüksége van rád, vagy egy rutin újdonságot hozott, akkor is, ha be van zárva.",
     android:
       "Ha azonnal meg szeretnéd kapni őket, az Android beállításaiban állítsd a böngésző akkumulátorhasználatát „Korlátlan” értékre.",
     blocked:
-      "A Novogent értesítései le vannak tiltva. Engedélyezd őket ennél a webhelynél a böngésző beállításaiban, majd kapcsold be itt.",
+      "A Helpovi értesítései le vannak tiltva. Engedélyezd őket ennél a webhelynél a böngésző beállításaiban, majd kapcsold be itt.",
     insecure:
-      "Az értesítésekhez biztonságos cím kell. A bekapcsolásukhoz nyisd meg a Novogentet a https-címén.",
+      "Az értesítésekhez biztonságos cím kell. A bekapcsolásukhoz nyisd meg a Helpovit a https-címén.",
     desktop:
       "Amíg fut, az asztali alkalmazás maga jeleníti meg az értesítéseket, az itteni beállításaid szerint.",
-    unsupported: "Ez a böngésző nem tud értesítéseket fogadni a Novogenttől.",
+    unsupported: "Ez a böngésző nem tud értesítéseket fogadni a Helpovitól.",
     homeScreenPhone:
-      "Ha ezen az iPhone-on is kérsz értesítéseket, add hozzá a Novogentet a Főképernyőhöz.",
+      "Ha ezen az iPhone-on is kérsz értesítéseket, add hozzá a Helpovit a Főképernyőhöz.",
     homeScreenPad:
-      "Ha ezen az iPaden is kérsz értesítéseket, add hozzá a Novogentet a Főképernyőhöz.",
+      "Ha ezen az iPaden is kérsz értesítéseket, add hozzá a Helpovit a Főképernyőhöz.",
     homeScreenSteps:
-      "Koppints a „Megosztás”, majd a „Hozzáadás a Főképernyőhöz” gombra. Nyisd meg a Novogentet a Főképernyőről, és itt kapcsold be az értesítéseket.",
+      "Koppints a „Megosztás”, majd a „Hozzáadás a Főképernyőhöz” gombra. Nyisd meg a Helpovit a Főképernyőről, és itt kapcsold be az értesítéseket.",
     noPush:
       "Ez a böngésző nem tudott feliratkozni az értesítésekre. Ha privát ablakban vagy, próbáld meg egy normál ablakban.",
     unreachable:
-      "Nem sikerült bekapcsolni őket, mert a Novogent nem érhető el. Ellenőrizd a kapcsolatot, majd próbáld újra.",
+      "Nem sikerült bekapcsolni őket, mert a Helpovi nem érhető el. Ellenőrizd a kapcsolatot, majd próbáld újra.",
     loadError: "Az értesítési beállításaid nem tölthetők be.",
     test: "Próbaértesítés küldése",
     testNote: "Erre a készülékre, hogy lásd, megérkezik-e.",
@@ -220,9 +220,9 @@ export const notifications: Translated = {
       title: "Hívások",
       toggle: "A Botok felhívhatnak",
       off: "Itt egyik Bot sem hív.",
-      on: "Ott csörög, ahol a Novogent nyitva van, csendes időszakban soha.",
+      on: "Ott csörög, ahol a Helpovi nyitva van, csendes időszakban soha.",
       onOwnQuiet:
-        "Ott csörög, ahol a Novogent nyitva van. Csendes időszakban csak fontos dolog miatt.",
+        "Ott csörög, ahol a Helpovi nyitva van. Csendes időszakban csak fontos dolog miatt.",
       asked: "Ha hívást kérek",
       askedNote: "Például: „hívj fel, ha kész”.",
       notAskedBots: "Botok, akik kérésre már nem hívnak",

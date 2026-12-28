@@ -8,7 +8,7 @@ const now = sql`(cast(unixepoch('subsecond') * 1000 as integer))`;
 /**
  * A person put a Bot's files back as a file snapshot of Hermes held them, from one of the Bot's
  * chats; the chat shows the record to everyone who opens it. Hermes keeps the snapshots and no
- * record of a restore, so this is Novogent's own. `file` is the one file restored, null for every
+ * record of a restore, so this is Helpovi's own. `file` is the one file restored, null for every
  * file the Bot changed.
  */
 export const fileRestore = sqliteTable(

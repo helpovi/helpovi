@@ -285,7 +285,7 @@ test("a running reply takes a change of course, a message at its next step, a qu
   await expect(live).toHaveCount(0, { timeout: 30_000 });
 
   // A reply's files: the picture shows in place and the sheet is a card, as in the browser.
-  const folder = join(workingFolder(), "novogent-scratch");
+  const folder = join(workingFolder(), "helpovi-scratch");
   mkdirSync(folder, { recursive: true });
   const picture = join(folder, "desktop-picture.png");
   const sheet = join(folder, `desktop-sheet-${tag()}.csv`);
@@ -311,7 +311,7 @@ test("a 300 MB file uploads in the window through dropped connections and shows 
 }, info) => {
   const folder = `desktop-files-${Date.now().toString(36)}`;
   const here = join(workingFolder(), folder);
-  const files = mkdtempSync(join(tmpdir(), "novogent-desktop-files-"));
+  const files = mkdtempSync(join(tmpdir(), "helpovi-desktop-files-"));
   scratch.push(files);
   mkdirSync(here);
   try {
@@ -497,7 +497,7 @@ test("in the window: a link brings text to a chat, a message is pinned, two chat
   const tag = Date.now().toString(36);
   const bot = fixtures.bora;
   const routine = `Smoke calendar ${tag}`;
-  const folder = join(workingFolder(), "novogent-scratch");
+  const folder = join(workingFolder(), "helpovi-scratch");
   mkdirSync(folder, { recursive: true });
   writeFileSync(
     join(folder, `desktop-card-${tag}.html`),
@@ -531,8 +531,8 @@ test("in the window: a link brings text to a chat, a message is pinned, two chat
     // A link the system hands to the running app.
     const brought = `From a link ${tag}`;
     await shell.evaluate(
-      ({ app }, link) => app.emit("second-instance", {}, ["novogent", link], "/"),
-      `novogent://bots/${bot}?text=${encodeURIComponent(brought)}`,
+      ({ app }, link) => app.emit("second-instance", {}, ["helpovi", link], "/"),
+      `helpovi://bots/${bot}?text=${encodeURIComponent(brought)}`,
     );
     await page.waitForURL(`${stack.web}/bots/${bot}**`, { timeout: 30_000 });
     await expectWritten(composer, brought, { timeout: 60_000 });
@@ -558,7 +558,7 @@ test("in the window: a link brings text to a chat, a message is pinned, two chat
     // Maths, a diagram and a live page whose button sends a turn.
     const rich = `rich ${tag}`;
     await composer.fill(
-      `${rich} $E=mc^2$\n\n\`\`\`mermaid\ngraph TD; A-->B\n\`\`\`\n\n::preview{file="novogent-scratch/desktop-card-${tag}.html"}`,
+      `${rich} $E=mc^2$\n\n\`\`\`mermaid\ngraph TD; A-->B\n\`\`\`\n\n::preview{file="helpovi-scratch/desktop-card-${tag}.html"}`,
     );
     await composer.press("Enter");
     const richReply = log.locator("article", { hasText: `Fake reply: ${rich}` });

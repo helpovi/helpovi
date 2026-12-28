@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Yanzu ba za a iya loda models ba. Ku tabbatar Hermes na aiki, sannan ku sake gwadawa.",
-  readOnly: "Wanda ya kafa Novogent ne kaɗai zai iya canza models da sabis.",
+  readOnly: "Wanda ya kafa Helpovi ne kaɗai zai iya canza models da sabis.",
   defaultTitle: "Model na asali",
   defaultNone: "Babu tukuna",
   defaultFooter:
@@ -148,7 +148,7 @@ export const accounts: Translated = {
     credentialsTitle: "Mabuɗai da asusai",
     credentialsFooter:
       "Hermes na amfani da waɗannan don {{name}}. Idan ɗaya ya kai iyaka, zai koma na gaba da kansa.",
-    credentialsNone: "Ba a cikin Novogent aka kafa shi ba, don haka a can ake sarrafa shi.",
+    credentialsNone: "Ba a cikin Helpovi aka kafa shi ba, don haka a can ake sarrafa shi.",
     account: "Asusun da aka shiga",
     credentialState: {
       ok: "A shirye",
@@ -212,7 +212,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Bots na wannan kwamfutar ba za su iya amfani da models ɗinsa ba sai kun sake haɗa shi.",
   disconnectBodyCurrent:
-    "{{bot}} na amfani da shi yanzu haka. Novogent zai mayar da {{bot}} zuwa wani sabis da kuka haɗa.",
+    "{{bot}} na amfani da shi yanzu haka. Helpovi zai mayar da {{bot}} zuwa wani sabis da kuka haɗa.",
   disconnectFailed: "An kasa katse haɗin {{name}}. Ku sake gwadawa.",
   disconnected: "An katse haɗin {{name}}",
   pictures: "Bari Bots su yi hotuna",
@@ -282,7 +282,7 @@ export const accounts: Translated = {
     hide: "Ɓoye mabuɗi",
     getAt: "Karɓi mabuɗi a {{host}}",
     privacy:
-      "Mabuɗin zai tafi wajen Hermes a kwamfutar da kuke kafawa. Novogent ba zai sake nuna shi ba.",
+      "Mabuɗin zai tafi wajen Hermes a kwamfutar da kuke kafawa. Helpovi ba zai sake nuna shi ba.",
     connect: "Haɗa",
     checking: "Ana duba mabuɗin…",
     rejected: "Mabuɗin bai yi aiki ba. Ku duba shi, sannan ku sake gwadawa.",

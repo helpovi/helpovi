@@ -6,9 +6,9 @@ export const actions: Translated = {
   openNote_other: "Siku {{count}} zilizopita",
   title: "Alichofanya {{name}}",
   intro_one:
-    "Kila zana aliyotumia {{name}} na wakati alioitumia, za karibuni zikiwa juu. Novogent huweka muhtasari mfupi tu, kwa siku {{count}}.",
+    "Kila zana aliyotumia {{name}} na wakati alioitumia, za karibuni zikiwa juu. Helpovi huweka muhtasari mfupi tu, kwa siku {{count}}.",
   intro_other:
-    "Kila zana aliyotumia {{name}} na wakati alioitumia, za karibuni zikiwa juu. Novogent huweka muhtasari mfupi tu, kwa siku {{count}}.",
+    "Kila zana aliyotumia {{name}} na wakati alioitumia, za karibuni zikiwa juu. Helpovi huweka muhtasari mfupi tu, kwa siku {{count}}.",
   empty_one: "{{name}} hajatumia zana yoyote kwa saa 24 zilizopita.",
   empty_other: "{{name}} hajatumia zana yoyote kwa siku {{count}} zilizopita.",
   loadFailed: "Imeshindwa kupakia alichofanya {{name}}. Jaribu tena baadaye.",

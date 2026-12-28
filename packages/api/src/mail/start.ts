@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { deliveredReply, NoSuchTopic, teammates, type mailAddress } from "@novogent/hermes";
-import { loadFixedT } from "@novogent/i18n/catalog";
+import type { Database } from "@helpovi/db";
+import { deliveredReply, NoSuchTopic, teammates, type mailAddress } from "@helpovi/hermes";
+import { loadFixedT } from "@helpovi/i18n/catalog";
 
 import { accessFor } from "../access/access";
 import { runMailAction, runTeammateAction } from "../company/ability-dispatch";
@@ -23,7 +23,7 @@ type Server = Pick<
 
 const CREATE_TRIES = 3;
 
-/** Where people outside the house open Novogent, for a link in a mail. */
+/** Where people outside the house open Helpovi, for a link in a mail. */
 const webOrigin = ({ trustedOrigins }: Server): string =>
   trustedOrigins.find((each) => each.startsWith("https://")) ?? trustedOrigins[0] ?? "";
 

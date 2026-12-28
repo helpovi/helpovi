@@ -54,11 +54,11 @@ export const voice: Translated = {
   listenTo: "Lyssna på {{name}}",
   problems: {
     micDenied:
-      "Novogent får inte använda mikrofonen. Tillåt den för webbplatsen i webbläsarens inställningar och försök igen.",
+      "Helpovi får inte använda mikrofonen. Tillåt den för webbplatsen i webbläsarens inställningar och försök igen.",
     micMissing: "Ingen mikrofon hittades. Koppla in en och försök igen.",
     micBusy: "En annan app använder mikrofonen. Stäng den och försök igen.",
     micInsecure:
-      "Webbläsare tillåter bara mikrofonen på säkra sidor. Öppna Novogent via https och försök igen.",
+      "Webbläsare tillåter bara mikrofonen på säkra sidor. Öppna Helpovi via https och försök igen.",
     micFailed: "Det gick inte att starta mikrofonen. Försök igen.",
     notSetUp: "Dikteringen är inte inställd än. Det går fortfarande att skriva.",
     nothingHeard: "Inget hördes. Försök igen, lite närmare mikrofonen.",
@@ -134,9 +134,9 @@ export const voice: Translated = {
     useKey: "Använd nyckeln",
     useKeyAll: "Använd för alla Botar",
     checking: "Kontrollerar…",
-    keyPrivacy: "Hermes sparar nyckeln bara för {{name}}. Novogent visar den inte igen.",
+    keyPrivacy: "Hermes sparar nyckeln bara för {{name}}. Helpovi visar den inte igen.",
     keyPrivacyAll:
-      "Hermes sparar nyckeln för alla Botar på alla datorer. Novogent visar den inte igen.",
+      "Hermes sparar nyckeln för alla Botar på alla datorer. Helpovi visar den inte igen.",
     keyRejected: "Nyckeln fungerade inte. Kontrollera den och klistra in den igen.",
     keyNeeded: "Klistra in en nyckel för den här rösten först.",
     failed: "Det gick inte att byta röst. Försök igen.",
@@ -145,7 +145,7 @@ export const voice: Translated = {
     saved: "Rösten för {{name}} har sparats · {{voice}}",
     savedAll: "Rösten för alla Botar har sparats · {{voice}}",
     hello: "Hej, jag heter {{name}}. Så här låter jag.",
-    member: "Den som installerade Novogent väljer rösten.",
+    member: "Den som installerade Helpovi väljer rösten.",
     loadError:
       "Det går inte att läsa röstinställningarna. Kontrollera att Hermes är igång och försök igen.",
   },

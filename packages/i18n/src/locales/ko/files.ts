@@ -262,7 +262,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF, 슬라이드",
     intro:
-      "설정하면 Novogent가 앱에서 슬라이드를 보여 주고 보고서를 Word와 PDF 파일로 저장해요. 봇은 문서를 전달하기 전에 직접 살펴봐요.",
+      "설정하면 Helpovi가 앱에서 슬라이드를 보여 주고 보고서를 Word와 PDF 파일로 저장해요. 봇은 문서를 전달하기 전에 직접 살펴봐요.",
     open: "설정",
     size: "서버에 다운로드하는 크기는 약 {{size}}이며, 여유 공간이 3 GB 필요해요. 비용은 없어요.",
     small: "서버에 작은 프로그램 몇 개를 다운로드해요. 비용은 없어요.",
@@ -285,10 +285,10 @@ export const files: Translated = {
       try: "설치는 됐지만 시험에서 문서가 만들어지지 않았어요.",
     },
     byBot:
-      "슬라이드와 PDF 파일에는 LibreOffice가 필요해요. 무료 프로그램이지만 Novogent가 이 서버에 직접 가져올 수는 없어요. {{main}}에게 살펴보게 할 수 있어요.",
+      "슬라이드와 PDF 파일에는 LibreOffice가 필요해요. 무료 프로그램이지만 Helpovi가 이 서버에 직접 가져올 수는 없어요. {{main}}에게 살펴보게 할 수 있어요.",
     ask: "{{main}}에게 부탁",
     draft:
-      "이 서버에 LibreOffice를 설치해 줘. Novogent가 슬라이드를 보여 주고 PDF 파일을 저장할 수 있게. 프로그램 이름은 soffice야.",
+      "이 서버에 LibreOffice를 설치해 줘. Helpovi가 슬라이드를 보여 주고 PDF 파일을 저장할 수 있게. 프로그램 이름은 soffice야.",
   },
   archive: {
     counting: "파일을 세는 중…",
@@ -311,7 +311,7 @@ export const files: Translated = {
       outside: "{{name}} 파일이 자기 폴더 밖에 쓰려고 해서 압축을 풀지 않았어요.",
       locked: "{{name}} 파일은 비밀번호로 잠겨 있어요. 컴퓨터에서 압축을 풀고 파일을 업로드하세요.",
       broken:
-        "{{name}} 파일이 손상됐거나 Novogent가 읽을 수 있는 zip이 아니에요. 아무것도 남기지 않았어요.",
+        "{{name}} 파일이 손상됐거나 Helpovi가 읽을 수 있는 zip이 아니에요. 아무것도 남기지 않았어요.",
       failed: "{{name}} 압축을 풀지 못했어요. 아무것도 남기지 않았어요.",
     },
   },
@@ -432,8 +432,8 @@ export const files: Translated = {
     back: "{{name}} 파일을 되돌린 버전 시각: {{when}}",
     backUnnamed: "되돌린 버전 시각: {{when}}",
     tooLarge: "너무 커서 보관하지 않고 목록에만 표시",
-    onlyListed: "이 파일은 크기가 {{size}}여서 Novogent가 사본을 보관할 수 없어요.",
-    note: "Novogent는 최근 {{max}}개 버전을 {{days}}일 동안 보관해요. 파일을 삭제해도 보관하며 백업에도 포함돼요. 이 채팅의 사람만 열 수 있어요.",
+    onlyListed: "이 파일은 크기가 {{size}}여서 Helpovi가 사본을 보관할 수 없어요.",
+    note: "Helpovi는 최근 {{max}}개 버전을 {{days}}일 동안 보관해요. 파일을 삭제해도 보관하며 백업에도 포함돼요. 이 채팅의 사람만 열 수 있어요.",
     others: "함께 전달된 파일",
     othersNote: "봇이 다른 곳에 저장한 거의 같은 이름의 파일이에요.",
     use: "이 버전 사용",
@@ -443,11 +443,11 @@ export const files: Translated = {
     forget: "버전 삭제",
     forgotten: "버전을 삭제했어요.",
     forgetFailed: "버전을 삭제하지 못했어요.",
-    missing: "Novogent에 이 파일의 버전이 더 이상 없거나, 그 채팅을 열 수 없어요.",
+    missing: "Helpovi에 이 파일의 버전이 더 이상 없거나, 그 채팅을 열 수 없어요.",
     loadError: "이 파일의 버전을 읽지 못했어요.",
     confirm: {
       title: "{{name}}의 버전을 삭제할까요?",
-      text: "Novogent가 보관한 모든 버전이 완전히 삭제돼요. 파일 자체는 봇이 저장한 곳에 그대로 있어요. 이전에 만든 백업에는 버전이 남아 있어요.",
+      text: "Helpovi가 보관한 모든 버전이 완전히 삭제돼요. 파일 자체는 봇이 저장한 곳에 그대로 있어요. 이전에 만든 백업에는 버전이 남아 있어요.",
       cancel: "보관하기",
       confirm: "버전 삭제",
     },
@@ -461,7 +461,7 @@ export const files: Translated = {
     },
     space: {
       title: "파일 버전 저장 공간",
-      note: "Novogent는 봇이 전달한 파일의 버전을 보관해요. 현재 사용량: {{used}}. 가득 차면 오래된 것부터 없어져요.",
+      note: "Helpovi는 봇이 전달한 파일의 버전을 보관해요. 현재 사용량: {{used}}. 가득 차면 오래된 것부터 없어져요.",
       nothing: "없음",
       failed: "저장 공간을 바꾸지 못했어요.",
     },

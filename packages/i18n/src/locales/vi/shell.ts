@@ -228,7 +228,7 @@ export const shell: Translated = {
     apps: "Ứng dụng",
     account: "Tài khoản và không gian làm việc",
     lost: "Mất kết nối",
-    lostHint: "Máy chủ Novogent không phản hồi. Trang này tự kết nối lại.",
+    lostHint: "Máy chủ Helpovi không phản hồi. Trang này tự kết nối lại.",
     offline: "Bạn đang ngoại tuyến",
     offlineHint: "Thiết bị này không có kết nối. Trang tiếp tục khi có lại.",
     fold: "Thu gọn menu",

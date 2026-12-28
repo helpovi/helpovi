@@ -171,7 +171,7 @@ export const scopeCovers = (scope: string, query: string): boolean => {
 
 /**
  * Entries whose scope covers the path or names the topic (id, tags, title
- * words, package). `packageDir` maps a `@novogent/…` name to its directory so
+ * words, package). `packageDir` maps a `@helpovi/…` name to its directory so
  * package-name scopes and queries compare as paths.
  */
 export const recallMemories = (

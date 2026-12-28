@@ -1,8 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed:
-    "Za novi račun treba pozivnica. Zatražite link od osobe koja je postavila Novogent.",
+  signUpClosed: "Za novi račun treba pozivnica. Zatražite link od osobe koja je postavila Helpovi.",
   invitationInvalid:
     "Ovaj link pozivnice ne radi. Provjerite jeste li ga kopirali cijelog ili zatražite novi.",
   invitationExpired: "Ova pozivnica je istekla. Zatražite novi link.",
@@ -19,7 +18,7 @@ export const errors: Translated = {
   passwordAlreadySet: "Ovaj račun već ima lozinku. Ponovo učitajte stranicu da je promijenite.",
   passkeyCancelled: "Prozor za pristupni ključ je zatvoren. Pokušajte ponovo kad budete spremni.",
   passkeyWrongAddress:
-    "Pristupni ključevi rade na glavnoj adresi ovog radnog prostora. Otvorite Novogent tamo ili upišite lozinku.",
+    "Pristupni ključevi rade na glavnoj adresi ovog radnog prostora. Otvorite Helpovi tamo ili upišite lozinku.",
   passkeyExists: "Ovaj uređaj već ima pristupni ključ za ovaj račun.",
   passkeyNotRecognized:
     "Ovaj pristupni ključ više nije registriran ovdje. Prijavite se lozinkom pa dodajte novi.",
@@ -35,7 +34,7 @@ export const errors: Translated = {
   forbidden: "Vaš račun ovo ne smije. Zamolite vlasnika.",
   unknown: "Došlo je do greške. Pokušajte ponovo.",
   page: "Ova stranica se nije otvorila.",
-  pageUpdated: "Novogent je ažuriran. Učitavanje nove verzije…",
+  pageUpdated: "Helpovi je ažuriran. Učitavanje nove verzije…",
   pageRetry: "Ponovo učitaj",
   noPage: "Na ovoj adresi nema ničega.",
   noPageBody: "Link je možda star ili mu nedostaje jedan dio.",

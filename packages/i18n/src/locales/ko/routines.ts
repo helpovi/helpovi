@@ -68,7 +68,7 @@ export const routines: Translated = {
     unread: "{{date}} 이후 아무도 읽지 않아 덜 자주 실행",
     unreadPaused: "{{date}} 이후 아무도 읽지 않아 일시 중지됨",
     unreadHelp:
-      "누군가 결과나 봇 채팅을 열면 원래 시각에 다시 실행하고, 빠진 것은 바로 한 번 실행해요. Novogent는 누가 읽었는지는 남기지 않고 읽었다는 것만 남겨요.",
+      "누군가 결과나 봇 채팅을 열면 원래 시각에 다시 실행하고, 빠진 것은 바로 한 번 실행해요. Helpovi는 누가 읽었는지는 남기지 않고 읽었다는 것만 남겨요.",
     asBefore: "전처럼 실행",
     skip: "이번 실행 건너뛰기",
     skipFor: "{{routine}}의 이번 실행 건너뛰기",
@@ -311,7 +311,7 @@ export const routines: Translated = {
     watches: "지켜보는 대상",
     watchesPage: "{{page}}. 이 페이지가 바뀌었을 때만 실행이 봇을 깨워요.",
     runsFirst: "먼저 실행되는 파일",
-    runsFirstOutside: "{{file}} (Novogent 밖에서 설정됨)",
+    runsFirstOutside: "{{file}} (Helpovi 밖에서 설정됨)",
     runsFirstChanged:
       "설정한 뒤에 이 파일이나 같은 폴더의 파일이 바뀌어서, 소유자가 다시 저장할 때까지 실행되지 않아요.",
     afterChanges: {

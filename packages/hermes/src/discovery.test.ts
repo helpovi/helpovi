@@ -12,7 +12,7 @@ import { HermesHub } from "./hub";
 import { profilesListSchema } from "./schemas";
 
 async function setup(t: TestContext) {
-  const home = await mkdtemp(join(tmpdir(), "novogent-discovery-"));
+  const home = await mkdtemp(join(tmpdir(), "helpovi-discovery-"));
   t.after(() => rm(home, { recursive: true, force: true }));
   const identity = "1".repeat(32);
   await writeFile(join(home, "install_id"), identity);

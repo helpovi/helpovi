@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { holderOf } from "@novogent/auth/conversations";
-import { decision } from "@novogent/db/schema/company";
-import { botMail, botMailbox } from "@novogent/db/schema/mail";
-import { chatPin } from "@novogent/db/schema/pins";
-import { chatSeen } from "@novogent/db/schema/seen";
-import { topicIcon, topicOrder } from "@novogent/db/schema/topics";
-import { createTestDatabase } from "@novogent/db/testing";
-import { ChatBusy, HermesHub } from "@novogent/hermes";
+import { holderOf } from "@helpovi/auth/conversations";
+import { decision } from "@helpovi/db/schema/company";
+import { botMail, botMailbox } from "@helpovi/db/schema/mail";
+import { chatPin } from "@helpovi/db/schema/pins";
+import { chatSeen } from "@helpovi/db/schema/seen";
+import { topicIcon, topicOrder } from "@helpovi/db/schema/topics";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { ChatBusy, HermesHub } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { testConversation, testGrant, testPerson } from "../access/access.fixtures";
@@ -18,7 +18,7 @@ import { appRouter } from "../routers/index";
 import { botIdOf } from "./identity";
 import { bindTestProfiles } from "./identity.fixtures";
 
-test("whoever holds an empty topic deletes it with what Novogent keeps of it, and nobody else can", async (t) => {
+test("whoever holds an empty topic deletes it with what Helpovi keeps of it, and nobody else can", async (t) => {
   const store = createTestDatabase();
   t.after(() => store.close());
   const { db } = store;

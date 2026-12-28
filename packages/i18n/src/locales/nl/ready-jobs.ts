@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Heeft een Google-agenda nodig",
     signInMail: "Het Gmail-account moet opnieuw inloggen",
     signInCalendar: "De Google-agenda moet opnieuw inloggen",
-    askOwner: "Vraag een eigenaar van deze Novogent het te koppelen.",
+    askOwner: "Vraag een eigenaar van deze Helpovi het te koppelen.",
     unread: "De accounts konden niet worden gecontroleerd",
     done: "Al ingesteld met {{bots}}",
   },
@@ -99,7 +99,7 @@ export const readyJobs: Translated = {
       "Moet deze Bot af en toe door je gekoppelde accounts kijken en zeggen wat je aandacht vraagt?",
     does: "Leest de gekoppelde e-mail en agenda en kaart hooguit één ding per keer aan, alleen voor jou.",
     never:
-      "Novogent weigert al het andere bij een controle: er wordt niets verstuurd, niets gewijzigd en geen website geopend. Er kan wel een concept in je postvak worden gezet.",
+      "Helpovi weigert al het andere bij een controle: er wordt niets verstuurd, niets gewijzigd en geen website geopend. Er kan wel een concept in je postvak worden gezet.",
     cost: "Elke controle gebruikt elke dag een beetje van je AI-account.",
     often: "Hoe vaak per dag?",
     times_one: "Eén keer",
@@ -145,9 +145,9 @@ export const readyJobs: Translated = {
     loadError: "Deze pagina laden lukt nu niet. Probeer het opnieuw.",
     learn: {
       title: "Leren van e-mail die je hebt verstuurd",
-      text: "Novogent leest {{count}} gesprekken die je hebt beantwoord, stopt en toont wat het heeft geleerd. Je houdt, wijzigt of verwijdert elk deel. Geen Bot gebruikt iets wat je niet hebt bewaard.",
+      text: "Helpovi leest {{count}} gesprekken die je hebt beantwoord, stopt en toont wat het heeft geleerd. Je houdt, wijzigt of verwijdert elk deel. Geen Bot gebruikt iets wat je niet hebt bewaard.",
       privacy:
-        "De AI-dienst die {{bot}} gebruikt, leest deze e-mails. Novogent verbergt eerst adressen, lange getallen en de namen die het herkent, en bewaart geen e-mail.",
+        "De AI-dienst die {{bot}} gebruikt, leest deze e-mails. Helpovi verbergt eerst adressen, lange getallen en de namen die het herkent, en bewaart geen e-mail.",
       mailbox: "Postvak",
       by: "Welke gesprekken?",
       byLabel: "Een label",
@@ -169,7 +169,7 @@ export const readyJobs: Translated = {
       ask: "Nog geen van je Bots heeft een postvak. Vraag een eigenaar van deze werkruimte er een te koppelen.",
       open: "Koppelingen openen",
       notOwn:
-        "Novogent kan niet zien dat {{mailbox}} van jou is, en alleen wie op een postvak is ingelogd, mag het laten lezen. Is het van jou, verwijder het dan onder Koppelingen en log zelf opnieuw in.",
+        "Helpovi kan niet zien dat {{mailbox}} van jou is, en alleen wie op een postvak is ingelogd, mag het laten lezen. Is het van jou, verwijder het dan onder Koppelingen en log zelf opnieuw in.",
       notOwnAsk:
         "Iemand anders is ingelogd op het postvak dat je Bots gebruiken, en alleen die persoon mag het laten lezen. Postvakken worden gekoppeld door de eigenaren van deze werkruimte.",
       nameless:
@@ -211,15 +211,15 @@ export const readyJobs: Translated = {
     forgotten: "Alles wat uit je e-mail is geleerd, is verwijderd.",
     offer: {
       title: "Leren hoe je antwoordt?",
-      text: "Novogent kan 30 gesprekken lezen die je hebt beantwoord, zodat concepten naar jou klinken. Jij kiest welke en controleert wat er is geleerd. De AI-dienst van de Bot leest die e-mails.",
+      text: "Helpovi kan 30 gesprekken lezen die je hebt beantwoord, zodat concepten naar jou klinken. Jij kiest welke en controleert wat er is geleerd. De AI-dienst van de Bot leest die e-mails.",
       open: "Kijk hoe het werkt",
       notNow: "Niet nu",
     },
     trouble: {
       signIn: "De inlog bij dit postvak is verlopen. Log opnieuw in bij de Koppelingen van de Bot.",
-      unreadable: "De e-maildienst gaf geen antwoord dat Novogent kon lezen. Probeer het opnieuw.",
+      unreadable: "De e-maildienst gaf geen antwoord dat Helpovi kon lezen. Probeer het opnieuw.",
       account:
-        "Een ander postvak antwoordde dan je koos, dus Novogent is gestopt en heeft niets bewaard.",
+        "Een ander postvak antwoordde dan je koos, dus Helpovi is gestopt en heeft niets bewaard.",
       signedOut:
         "Het AI-account van deze Bot is niet ingelogd. Log opnieuw in onder Instellingen, Modellen.",
       model: "De AI-dienst van de Bot gaf geen bruikbaar antwoord. Probeer het opnieuw.",

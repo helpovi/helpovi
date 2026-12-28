@@ -4,16 +4,16 @@ import {
   useAuthenticator,
   useCodeStep,
   useCompanyLook,
-} from "@novogent/core/queries";
-import { hostOf } from "@novogent/core/server-address";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
-import { useToast } from "@novogent/ui-native/components/toast";
+} from "@helpovi/core/queries";
+import { hostOf } from "@helpovi/core/server-address";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
+import { useToast } from "@helpovi/ui-native/components/toast";
 import { Copy, ExternalLink, Share, ShieldCheck } from "lucide-react-native";
 import { useState } from "react";
 import { Linking, View } from "react-native";

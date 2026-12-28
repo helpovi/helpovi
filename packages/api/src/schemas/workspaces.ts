@@ -2,7 +2,7 @@ import {
   createWorkspaceSchema,
   workspaceIdSchema,
   workspaceStepSchema,
-} from "@novogent/installer/workspace-schemas";
+} from "@helpovi/installer/workspace-schemas";
 import { z } from "zod";
 
 export { createWorkspaceSchema, workspaceIdSchema, workspaceStepSchema };

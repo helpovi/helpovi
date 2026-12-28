@@ -54,11 +54,11 @@ export const voice: Translated = {
   listenTo: "Luisteren naar {{name}}",
   problems: {
     micDenied:
-      "Novogent kan de microfoon niet gebruiken. Sta die voor deze site toe in de instellingen van je browser en probeer het opnieuw.",
+      "Helpovi kan de microfoon niet gebruiken. Sta die voor deze site toe in de instellingen van je browser en probeer het opnieuw.",
     micMissing: "Geen microfoon gevonden. Sluit er een aan en probeer het opnieuw.",
     micBusy: "Een andere app gebruikt de microfoon. Sluit die app en probeer het opnieuw.",
     micInsecure:
-      "Browsers geven alleen beveiligde pagina’s toegang tot de microfoon. Open Novogent via https en probeer het opnieuw.",
+      "Browsers geven alleen beveiligde pagina’s toegang tot de microfoon. Open Helpovi via https en probeer het opnieuw.",
     micFailed: "De microfoon starten is niet gelukt. Probeer het opnieuw.",
     notSetUp: "Dicteren is nog niet ingesteld. Typen kan wel.",
     nothingHeard: "Er was niets te horen. Probeer het opnieuw, iets dichter bij de microfoon.",
@@ -136,9 +136,9 @@ export const voice: Translated = {
     useKey: "Deze sleutel gebruiken",
     useKeyAll: "Voor alle Bots gebruiken",
     checking: "Controleren…",
-    keyPrivacy: "Hermes bewaart deze sleutel alleen voor {{name}}. Novogent toont die niet meer.",
+    keyPrivacy: "Hermes bewaart deze sleutel alleen voor {{name}}. Helpovi toont die niet meer.",
     keyPrivacyAll:
-      "Hermes bewaart deze sleutel voor alle Bots op elke computer. Novogent toont die niet meer.",
+      "Hermes bewaart deze sleutel voor alle Bots op elke computer. Helpovi toont die niet meer.",
     keyRejected: "Die sleutel werkt niet. Controleer de sleutel en plak die opnieuw.",
     keyNeeded: "Plak eerst een sleutel voor deze stem.",
     failed: "Van stem wisselen is niet gelukt. Probeer het opnieuw.",
@@ -149,7 +149,7 @@ export const voice: Translated = {
     saved: "Stem opgeslagen voor {{name}} · {{voice}}",
     savedAll: "Stem opgeslagen voor alle Bots · {{voice}}",
     hello: "Hoi, ik ben {{name}}. Zo klink ik.",
-    member: "Degene die Novogent heeft geïnstalleerd, kiest de stem.",
+    member: "Degene die Helpovi heeft geïnstalleerd, kiest de stem.",
     loadError:
       "De spraakinstellingen laden lukt nu niet. Controleer of Hermes draait en probeer het opnieuw.",
   },

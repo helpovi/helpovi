@@ -1,9 +1,9 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import { useHelpersNote } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { type BotFaceState, hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { useHelpersNote } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { type BotFaceState, hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 

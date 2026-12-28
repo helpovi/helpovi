@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { type Auth, createAuth } from "@novogent/auth";
-import { DESKTOP_CLIENT_ID } from "@novogent/auth/codes";
-import { deviceCode, session } from "@novogent/db/schema/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { type Auth, createAuth } from "@helpovi/auth";
+import { DESKTOP_CLIENT_ID } from "@helpovi/auth/codes";
+import { deviceCode, session } from "@helpovi/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import z from "zod";
 
 import { AuthWindow, env, ownerBrowser, sessionSchema } from "./auth-window.fixtures";
@@ -13,7 +13,7 @@ import { AuthWindow, env, ownerBrowser, sessionSchema } from "./auth-window.fixt
 // person's browser approves it, and the desktop's next poll signs it in with a session of its own.
 
 const DESKTOP_AGENT =
-  "Mozilla/5.0 (X11; Linux x86_64) Novogent/0.0.0 Chrome/140.0.0.0 Electron/45.0.0";
+  "Mozilla/5.0 (X11; Linux x86_64) Helpovi/0.0.0 Chrome/140.0.0.0 Electron/45.0.0";
 const GRANT = "urn:ietf:params:oauth:grant-type:device_code";
 
 let store: TestDatabase;

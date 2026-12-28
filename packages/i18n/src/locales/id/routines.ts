@@ -70,7 +70,7 @@ export const routines: Translated = {
     unread: "Berjalan lebih jarang, karena tidak ada yang membacanya sejak {{date}}",
     unreadPaused: "Dijeda, karena tidak ada yang membacanya sejak {{date}}",
     unreadHelp:
-      "Rutinitas berjalan pada jam biasa lagi setelah ada yang membuka hasil atau chat Bot, lalu sekali langsung untuk yang dilewati. Novogent hanya mencatat bahwa ada yang membaca, tidak pernah siapa.",
+      "Rutinitas berjalan pada jam biasa lagi setelah ada yang membuka hasil atau chat Bot, lalu sekali langsung untuk yang dilewati. Helpovi hanya mencatat bahwa ada yang membaca, tidak pernah siapa.",
     asBefore: "Jalankan seperti dulu",
     skip: "Lewati kali ini",
     skipFor: "Lewati kali ini untuk {{routine}}",
@@ -317,7 +317,7 @@ export const routines: Translated = {
     watches: "Memantau",
     watchesPage: "{{page}}. Bot hanya dibangunkan jika halaman ini berubah.",
     runsFirst: "Dijalankan lebih dulu",
-    runsFirstOutside: "{{file}} (diatur di luar Novogent)",
+    runsFirstOutside: "{{file}} (diatur di luar Helpovi)",
     runsFirstChanged:
       "File ini, atau file lain di sebelahnya, berubah setelah diatur, jadi tidak dijalankan sampai pemilik menyimpannya lagi.",
     afterChanges: {

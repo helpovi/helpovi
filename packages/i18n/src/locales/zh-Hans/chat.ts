@@ -436,7 +436,7 @@ export const chat: Translated = {
   picture: "{{name}} 发来的图片",
   pictureFailed: "无法显示这张图片",
   pictureElsewhere:
-    "{{name}} 保存在运行 Novogent 的电脑上，无法在这里显示，请在那台电脑的 Novogent 应用中查看。",
+    "{{name}} 保存在运行 Helpovi 的电脑上，无法在这里显示，请在那台电脑的 Helpovi 应用中查看。",
   pictureGone: "{{name}} 已不在这台电脑上。",
   replyFile: {
     download: "下载",
@@ -881,7 +881,7 @@ export const chat: Translated = {
       paused: "工作区当时已暂停。",
       budget: "Bot 已达预算上限。",
       unreachable: "无法连接到 Bot。",
-      missed: "Novogent 在那个时间以及之后一天内都处于关闭状态。",
+      missed: "Helpovi 在那个时间以及之后一天内都处于关闭状态。",
       refused: "聊天没有接收这条消息。",
       unknown: "发送时连接中断。重新发送前请先看看聊天。",
       old: "Bot 已恢复工作，但这条消息已超过一天。",

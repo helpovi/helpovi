@@ -41,7 +41,7 @@ An iPhone receives a Bot's message while the app is closed, and nobody between t
 
 ## Scope
 
-Choose who holds the Apple push key. A key shipped to every installation would let anyone send as Novogent, so the choice is between the Expo push service of ADR-018 and a small Novogent relay that forwards encrypted notes. Then build the sender, the Swift notification service extension that decrypts, and the action buttons. Amend ADR-018 with the result.
+Choose who holds the Apple push key. A key shipped to every installation would let anyone send as Helpovi, so the choice is between the Expo push service of ADR-018 and a small Helpovi relay that forwards encrypted notes. Then build the sender, the Swift notification service extension that decrypts, and the action buttons. Amend ADR-018 with the result.
 
 ## Acceptance criteria
 
@@ -69,4 +69,4 @@ Open: the same on a physical iPhone, and the general text there after a failed d
 
 ## Notes
 
-Needs a physical iPhone and a build made with `NOVOGENT_RELAY` (apps/relay/README.md).
+Needs a physical iPhone and a build made with `HELPOVI_RELAY` (apps/relay/README.md).

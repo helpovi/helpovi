@@ -85,7 +85,7 @@ export const abilities: Translated = {
     installFailed: "Dovednost se nepodařilo nainstalovat. Zkuste to znovu.",
     blocked: "Hermes v ní našel něco nebezpečného, takže ji nainstalovat nejde.",
     ownerOnly:
-      "Dovednosti může instalovat jen ten, kdo nainstaloval Novogent, protože přidávají soubory od cizích autorů.",
+      "Dovednosti může instalovat jen ten, kdo nainstaloval Helpovi, protože přidávají soubory od cizích autorů.",
     trust: {
       builtin: "Součást Hermesu",
       trusted: "Z důvěryhodného zdroje",
@@ -109,7 +109,7 @@ export const abilities: Translated = {
     empty: "Zatím žádné pluginy. S pluginy z katalogu Hermesu získá {{name}} nové nástroje.",
     open: "Najít pluginy",
     ownerOnly:
-      "Pluginy může zapínat a vypínat jen ten, kdo nainstaloval Novogent, protože na serveru spouštějí vlastní kód.",
+      "Pluginy může zapínat a vypínat jen ten, kdo nainstaloval Helpovi, protože na serveru spouštějí vlastní kód.",
     changeFailed: "Plugin {{plugin}} se nepodařilo změnit. Zkuste to znovu.",
     removed: "Od instalace zmizel z katalogu Hermesu",
     fromGit: "Nainstalováno z vlastní adresy, ne z katalogu",
@@ -184,7 +184,7 @@ export const abilities: Translated = {
         "Plugin se nepodařilo nainstalovat. Možná ho Hermes po kontrole odmítl, nebo selhalo stahování.",
       tooNew: "Potřebuje novější Hermes, než jaký běží na tomto serveru.",
       ownerOnly:
-        "Pluginy může instalovat jen ten, kdo nainstaloval Novogent, protože spouštějí kód od cizích autorů.",
+        "Pluginy může instalovat jen ten, kdo nainstaloval Helpovi, protože spouštějí kód od cizích autorů.",
       tier: {
         official: "Přímo od Hermesu",
         verified: "Zkontrolováno Hermesem",
@@ -245,7 +245,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Text je jen jeden pro všechny Boty, kteří ji používají, takže ho mění jen vlastník pracovního prostoru. U svých Botů ji ale můžete zapnout nebo vypnout.",
     ownerOnly:
-      "Zapnout ji dalším Botům může jen ten, kdo nainstaloval Novogent, protože ji napsal cizí autor.",
+      "Zapnout ji dalším Botům může jen ten, kdo nainstaloval Helpovi, protože ji napsal cizí autor.",
   },
   skill: {
     content: "Co v ní je",
@@ -283,7 +283,7 @@ export const abilities: Translated = {
     setUp: "Nastavit",
     setUpInModels: "Nastavit v Modelech",
     ownerOnly:
-      "Zapnout to může jen ten, kdo nainstaloval Novogent, protože se tím na server nainstaluje program.",
+      "Zapnout to může jen ten, kdo nainstaloval Helpovi, protože se tím na server nainstaluje program.",
     settingUp: "{{name}} připravuje nástroj {{tool}}. Může to trvat několik minut.",
     changeFailed: "Nástroj {{tool}} se nepodařilo změnit. Zkuste to znovu.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -302,8 +302,8 @@ export const abilities: Translated = {
     loadFailed: "Služby teď nejdou načíst.",
     none: "Pro tento nástroj není žádná služba na výběr.",
     onlyElsewhere:
-      "Všechny služby pro tento nástroj vyžadují přihlášení, které Novogent odsud neumí: {{services}}.",
-    elsewhere: "Na výběr jsou i služby s přihlášením, které Novogent odsud neumí: {{services}}.",
+      "Všechny služby pro tento nástroj vyžadují přihlášení, které Helpovi odsud neumí: {{services}}.",
+    elsewhere: "Na výběr jsou i služby s přihlášením, které Helpovi odsud neumí: {{services}}.",
     state: {
       ready: "Připraveno k použití.",
       values: "Potřebuje své klíče.",
@@ -317,7 +317,7 @@ export const abilities: Translated = {
     save: "Uložit",
     saving: "Ukládání…",
     ownerOnly:
-      "Službu může propojit jen ten, kdo nainstaloval Novogent, protože používání jejích klíčů může něco stát.",
+      "Službu může propojit jen ten, kdo nainstaloval Helpovi, protože používání jejích klíčů může něco stát.",
     refused: "Hermes jednu z hodnot nepřijal. Zkontrolujte ji a zkuste to znovu.",
     failed: "Nástroj se nepodařilo nastavit. Zkuste to znovu.",
     stillNeeds: "{{service}} pořád potřebuje své klíče.",

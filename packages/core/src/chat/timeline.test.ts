@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { ChatEvent, HistoryItem } from "@novogent/api/schemas/chat";
-import type { ListedRun } from "@novogent/api/schemas/routines";
+import type { ChatEvent, HistoryItem } from "@helpovi/api/schemas/chat";
+import type { ListedRun } from "@helpovi/api/schemas/routines";
 
 import { chatReducer, initialChatState, type ChatAction, type ChatState } from "../chat.ts";
 import { entryOfRow, lastUserRow, splitFailure, tellsStop, timeline } from "./timeline.ts";

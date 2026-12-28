@@ -1,7 +1,7 @@
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { useToast } from "@novogent/ui-native/components/toast";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { useToast } from "@helpovi/ui-native/components/toast";
 import { useState } from "react";
 import { Platform } from "react-native";
 

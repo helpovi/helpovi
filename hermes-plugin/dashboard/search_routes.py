@@ -1,7 +1,7 @@
 """The passages of a Bot's chats that hold some words, by writer and by when they were written.
 
 Hermes's own search route gives one passage a chat and takes neither a writer nor a date, and a Bot
-has one chat without an end. The Novogent server asks here instead; it decides whose words each
+has one chat without an end. The Helpovi server asks here instead; it decides whose words each
 passage is and who may read it.
 """
 

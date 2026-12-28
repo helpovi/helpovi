@@ -1,6 +1,6 @@
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Maximize, Minus, Plus, X } from "lucide-react-native";
 import { type ReactNode, useEffect, useEffectEvent, useRef, useState } from "react";
 import { I18nManager, ScrollView, useWindowDimensions, View } from "react-native";

@@ -1,9 +1,9 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { auditEntry } from "@novogent/db/schema/company";
-import { severalPeople } from "@novogent/auth/bot-access";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { severalPeople } from "@helpovi/auth/bot-access";
 import {
   parseMemoryKey,
   peerOf,
@@ -11,17 +11,17 @@ import {
   type MemoryRef,
   type MemoryService,
   type MemoryWrite,
-} from "@novogent/memory";
+} from "@helpovi/memory";
 import { ORPCError } from "@orpc/server";
 import { and, count, desc, eq, gte, inArray, or, sql } from "drizzle-orm";
 import { z } from "zod";
 
-import type { Actor } from "@novogent/db/audit";
+import type { Actor } from "@helpovi/db/audit";
 import { readEnds, writeEndIn, type FactEnd } from "./ends";
 
 // The audit trail of memory writes (ADR-004, ADR-026). Honcho gives a fact a new id on every
 // change, so a record's subject id is `<memory>|<lineage>`: the memory, and the id the fact had
-// when Novogent first saw it. Only a lineage's latest change can be undone, as with every record.
+// when Helpovi first saw it. Only a lineage's latest change can be undone, as with every record.
 
 export const MEMORY_SUBJECT = "memory";
 

@@ -1,4 +1,4 @@
-import { useOpenSheet, useSheetTurn } from "@novogent/ui-native/open-sheets";
+import { useOpenSheet, useSheetTurn } from "@helpovi/ui-native/open-sheets";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { I18nManager, Modal, Platform, Pressable, useWindowDimensions, View } from "react-native";
 import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";

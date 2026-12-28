@@ -4,25 +4,25 @@ export const auth: Translated = {
   signIn: "Iniciar sessão",
   signOut: "Terminar sessão",
   welcomeBack: "Que bom ver-te de novo",
-  signInHint: "É a primeira vez aqui? Pede um link de convite a quem instalou o Novogent.",
-  ownerTitle: "Configurar o Novogent",
+  signInHint: "É a primeira vez aqui? Pede um link de convite a quem instalou o Helpovi.",
+  ownerTitle: "Configurar o Helpovi",
   ownerIntro:
     "Ainda não há mais ninguém aqui. Podes gerir este espaço de trabalho e convidar outras pessoas.",
   dataMissing:
-    "Se este Novogent já tinha uma empresa, pára aqui: os dados dela não estão ligados a este servidor.",
+    "Se este Helpovi já tinha uma empresa, pára aqui: os dados dela não estão ligados a este servidor.",
   dataMissingCheck:
-    "Nesse caso, não cries uma conta aqui. Volta a ligar em /opt/data o volume ou a pasta que continha a empresa e reinicia o Novogent. A empresa regressa tal como estava. Se este é um Novogent novo, continua abaixo.",
+    "Nesse caso, não cries uma conta aqui. Volta a ligar em /opt/data o volume ou a pasta que continha a empresa e reinicia o Helpovi. A empresa regressa tal como estava. Se este é um Helpovi novo, continua abaixo.",
   dataLost:
     "Este servidor não conserva os seus dados. Tudo o que tem perde-se quando o servidor for atualizado ou substituído. Liga um volume com nome ou uma pasta em /opt/data antes de criares a conta.",
   ownerCode: "Código de configuração",
   ownerCodeHint:
-    "O código que apareceu no fim da instalação ou, num container, o valor de NOVOGENT_OWNER_CODE.",
+    "O código que apareceu no fim da instalação ou, num container, o valor de HELPOVI_OWNER_CODE.",
   ownerCodeMissing: "Introduz o código de configuração",
   invitedTitle: "Recebeste um convite",
   invitedIntro: "Cria uma conta para trabalhares com os Bots deste espaço de trabalho.",
   createAccount: "Criar conta",
   toSignIn: "Ir para o início de sessão",
-  unreachable: "De momento, o Novogent não responde.",
+  unreachable: "De momento, o Helpovi não responde.",
   name: "Nome",
   email: "Email",
   password: "Palavra-passe",

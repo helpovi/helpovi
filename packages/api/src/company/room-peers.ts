@@ -1,7 +1,7 @@
 import { setTimeout as delay } from "node:timers/promises";
 import { isDeepStrictEqual } from "node:util";
 
-import { groups, NoSuchBot, type HermesHub } from "@novogent/hermes";
+import { groups, NoSuchBot, type HermesHub } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 
 import { activeMembers, roomMemberId, seatBotId } from "../live/group-live";

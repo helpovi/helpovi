@@ -55,11 +55,11 @@ export const voice: Translated = {
   listenTo: "Ascultă: {{name}}",
   problems: {
     micDenied:
-      "Novogent nu poate folosi microfonul. Permite-l pentru acest site din setările browserului, apoi încearcă din nou.",
+      "Helpovi nu poate folosi microfonul. Permite-l pentru acest site din setările browserului, apoi încearcă din nou.",
     micMissing: "Nu s-a găsit niciun microfon. Conectează unul, apoi încearcă din nou.",
     micBusy: "Altă aplicație folosește microfonul. Închide-o, apoi încearcă din nou.",
     micInsecure:
-      "Browserele permit microfonul doar pe pagini securizate. Deschide Novogent prin https, apoi încearcă din nou.",
+      "Browserele permit microfonul doar pe pagini securizate. Deschide Helpovi prin https, apoi încearcă din nou.",
     micFailed: "Microfonul nu s-a putut porni. Încearcă din nou.",
     notSetUp: "Dictarea nu este configurată încă. Poți scrie în continuare.",
     nothingHeard: "Nu s-a auzit nimic. Încearcă din nou, puțin mai aproape de microfon.",
@@ -140,9 +140,9 @@ export const voice: Translated = {
     useKey: "Folosește această cheie",
     useKeyAll: "Folosește pentru toți Boții",
     checking: "Se verifică…",
-    keyPrivacy: "Hermes salvează cheia doar pentru {{name}}. Novogent nu o mai afișează.",
+    keyPrivacy: "Hermes salvează cheia doar pentru {{name}}. Helpovi nu o mai afișează.",
     keyPrivacyAll:
-      "Hermes salvează cheia pentru toți Boții de pe toate computerele. Novogent nu o mai afișează.",
+      "Hermes salvează cheia pentru toți Boții de pe toate computerele. Helpovi nu o mai afișează.",
     keyRejected: "Cheia nu a funcționat. Verific-o și lipește-o din nou.",
     keyNeeded: "Lipește întâi o cheie pentru această voce.",
     failed: "Vocea nu s-a putut schimba. Încearcă din nou.",
@@ -153,7 +153,7 @@ export const voice: Translated = {
     saved: "Vocea s-a salvat pentru {{name}} · {{voice}}",
     savedAll: "Vocea s-a salvat pentru toți Boții · {{voice}}",
     hello: "Bună, sunt {{name}}. Așa sună vocea mea.",
-    member: "Vocea o alege persoana care a instalat Novogent.",
+    member: "Vocea o alege persoana care a instalat Helpovi.",
     loadError:
       "Setările de voce nu se pot citi. Verifică dacă Hermes rulează, apoi încearcă din nou.",
   },

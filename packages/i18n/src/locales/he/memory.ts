@@ -155,7 +155,7 @@ export const memory: Translated = {
       undated: "{{who}}: הסרת היום האחרון",
       forgot: "נמחק על ידי {{who}}",
       undid: "שינוי בוטל על ידי {{who}}",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "בוטל",
     },
   },
@@ -200,13 +200,12 @@ export const memory: Translated = {
     offSteps:
       "כדי להפעיל, בחרו את המודלים של הזיכרון ואז התקינו את הזיכרון במחשב הזה, או השתמשו ב-Honcho שכבר פועל אצלכם.",
     ownHoncho: "שימוש ב-Honcho שכבר פועל אצלכם",
-    offNotAdmin: "הזיכרון כבוי. מי שהתקין את Novogent יכול להפעיל אותו כאן.",
+    offNotAdmin: "הזיכרון כבוי. מי שהתקין את Helpovi יכול להפעיל אותו כאן.",
     connect: "הפעלה",
     address: "הכתובת של Honcho",
     addressHint: "הכתובת שבה Honcho עונה, למשל https://honcho.example.com.",
     companyWorkspace: "סביבת עבודה משותפת ב-Honcho",
-    companyWorkspaceHint:
-      "סביבת העבודה ב-Honcho שמשותפת לכל המחשבים שמחוברים לשרת הזה של Novogent.",
+    companyWorkspaceHint: "סביבת העבודה ב-Honcho שמשותפת לכל המחשבים שמחוברים לשרת הזה של Helpovi.",
     companyKey: "המפתח של הסביבה המשותפת",
     privateWorkspace: "הסביבה של המחשב הזה",
     privateWorkspaceHint:
@@ -222,7 +221,7 @@ export const memory: Translated = {
     keyRefused: "Honcho דחה את המפתח של הסביבה הזאת.",
     conflict: "אי אפשר להשתמש בסביבות האלה יחד. לכל אזור בזיכרון צריכה להיות סביבה משלו.",
     notReachable: "שום Honcho לא ענה בכתובת הזאת.",
-    ownAddress: "זאת הכתובת של Novogent שנותנים ל-Honcho. הזינו את הכתובת שבה Honcho עצמו עונה.",
+    ownAddress: "זאת הכתובת של Helpovi שנותנים ל-Honcho. הזינו את הכתובת שבה Honcho עצמו עונה.",
     failed: "הזיכרון לא הופעל. נסו שוב.",
     linked: {
       title: "מחשבים אחרים",
@@ -320,7 +319,7 @@ export const memory: Translated = {
   },
   host: {
     title: "זיכרון במחשב הזה",
-    body: "Novogent מתקין את Honcho ב-Docker במחשב שהוא פועל בו, מחבר אותו ומפעיל את הזיכרון. אי אפשר לגשת אליו מבחוץ.",
+    body: "Helpovi מתקין את Honcho ב-Docker במחשב שהוא פועל בו, מחבר אותו ומפעיל את הזיכרון. אי אפשר לגשת אליו מבחוץ.",
     action: "התקנת הזיכרון",
     again: "ניסיון נוסף",
     needsModels: "בחרו קודם למעלה את מודל החשיבה ואת מודל החיפוש של הזיכרון.",
@@ -336,26 +335,26 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Novogent פועל כאן בלי תיקיית התקנה, ולכן הוא לא יכול להתקין את Honcho בעצמו. השתמשו למטה ב-Honcho שפועל אצלכם.",
+        "Helpovi פועל כאן בלי תיקיית התקנה, ולכן הוא לא יכול להתקין את Honcho בעצמו. השתמשו למטה ב-Honcho שפועל אצלכם.",
       unsupported:
         "התקנה אוטומטית של Honcho אפשרית ב-Linux וב-macOS. במחשב הזה, השתמשו למטה ב-Honcho שפועל אצלכם.",
       noDocker:
         "הזיכרון פועל על Honcho בתוך Docker, ובמחשב הזה אין Docker עם Compose. בקשו מהבוט הראשי להתקין את הזיכרון, או התקינו את Docker בעצמכם ובדקו שוב.",
       dockerStopped: "יש Docker במחשב, אבל הוא לא פועל. הפעילו אותו ובדקו שוב.",
       dockerDenied:
-        "הגישה ל-Docker נדחית עבור המשתמש שמריץ את Novogent. הוסיפו את המשתמש לקבוצה docker, הפעילו מחדש את Novogent ובדקו שוב.",
+        "הגישה ל-Docker נדחית עבור המשתמש שמריץ את Helpovi. הוסיפו את המשתמש לקבוצה docker, הפעילו מחדש את Helpovi ובדקו שוב.",
     },
     problems: {
-      notInstalled: "Novogent פועל כאן בלי תיקיית התקנה.",
+      notInstalled: "Helpovi פועל כאן בלי תיקיית התקנה.",
       unsupported: "התקנה אוטומטית של Honcho אפשרית רק ב-Linux וב-macOS.",
       noDocker: "אין במחשב הזה Docker עם Compose.",
       dockerStopped: "התוכנה Docker לא פועלת. הפעילו אותה ונסו שוב.",
-      dockerDenied: "הגישה ל-Docker נדחית עבור המשתמש שמריץ את Novogent.",
+      dockerDenied: "הגישה ל-Docker נדחית עבור המשתמש שמריץ את Helpovi.",
       memoryOn: "הזיכרון כבר פעיל.",
       noModels: "בחרו קודם את מודל החשיבה ואת מודל החיפוש של הזיכרון.",
       portsBusy: "תוכנה אחרת תופסת את הפורטים ש-Honcho צריך במחשב הזה. פנו אותם ונסו שוב.",
       download: "ההורדה של Honcho נכשלה. בדקו את החיבור לאינטרנט ונסו שוב.",
-      start: "ההפעלה של Honcho נכשלה. נסו שוב. הסיבה מופיעה בלוג של Novogent.",
+      start: "ההפעלה של Honcho נכשלה. נסו שוב. הסיבה מופיעה בלוג של Helpovi.",
       timeout: "לא הגיעה תשובה מ-Honcho בזמן. נסו שוב.",
       connect: "השירות Honcho פועל, אבל הזיכרון לא הופעל. נסו שוב.",
       failed: "ההתקנה נעצרה. נסו שוב.",
@@ -387,7 +386,7 @@ export const memory: Translated = {
     perMillion: "{{price}} למיליון טוקנים",
     reads: "קורא עד {{tokens}} טוקנים",
     sizeNote:
-      "החיפוש בזיכרון משתמש בווקטורים של {{dimensions}} מספרים. Novogent בודק קודם את המודל שבחרתם, ושומר אותו רק אם הוא עונה בגודל הזה.",
+      "החיפוש בזיכרון משתמש בווקטורים של {{dimensions}} מספרים. Helpovi בודק קודם את המודל שבחרתם, ושומר אותו רק אם הוא עונה בגודל הזה.",
     typeOne: "שימוש במודל שלא ברשימה",
     embeddingNote:
       "כדאי לבחור פעם אחת: מה שכבר נשמר בזיכרון נוסף לאינדקס עם המודל הקודם, ומודל חדש ימצא אותו פחות טוב.",

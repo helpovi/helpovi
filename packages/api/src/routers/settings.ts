@@ -6,13 +6,13 @@ import { clockSchema } from "../schemas/company";
 import { isZone } from "../schemas/time-zone";
 import { arch, platform, release } from "node:os";
 
-import type { Database } from "@novogent/db";
-import { userAppearance } from "@novogent/db/schema/appearance";
-import { user } from "@novogent/db/schema/auth";
-import { whatsNewSeen } from "@novogent/db/schema/whats-new";
-import { hermesStatus } from "@novogent/hermes";
-import { languages } from "@novogent/i18n/languages";
-import { serverLog } from "@novogent/installer/server-log";
+import type { Database } from "@helpovi/db";
+import { userAppearance } from "@helpovi/db/schema/appearance";
+import { user } from "@helpovi/db/schema/auth";
+import { whatsNewSeen } from "@helpovi/db/schema/whats-new";
+import { hermesStatus } from "@helpovi/hermes";
+import { languages } from "@helpovi/i18n/languages";
+import { serverLog } from "@helpovi/installer/server-log";
 import { eventIterator, ORPCError } from "@orpc/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
@@ -70,7 +70,7 @@ import {
   whatsNewSchema,
   type WhatsNew,
 } from "../schemas/settings";
-import { NOVOGENT_VERSION } from "../version";
+import { HELPOVI_VERSION } from "../version";
 import { hermesTrialDesk } from "../waiting/start";
 
 async function whatsNew(db: Database, userId: string): Promise<WhatsNew> {
@@ -78,7 +78,7 @@ async function whatsNew(db: Database, userId: string): Promise<WhatsNew> {
     .select({ version: whatsNewSeen.version })
     .from(whatsNewSeen)
     .where(eq(whatsNewSeen.userId, userId));
-  return { current: NOVOGENT_VERSION, seen: row?.version ?? null };
+  return { current: HELPOVI_VERSION, seen: row?.version ?? null };
 }
 
 /** A stored value the schema still takes, else the default: a removed choice reads as none made. */
@@ -145,7 +145,7 @@ export const settingsRouter = {
     .handler(({ context }) => maintenanceInfo(context, hermesReach(context))),
 
   /**
-   * Repairs the server's connection to Hermes as `novogent repair` does, step by step; a repair
+   * Repairs the server's connection to Hermes as `helpovi repair` does, step by step; a repair
    * already running is followed instead. The owner asking for it is the answer to its questions.
    */
   repairHermes: superadminProcedure
@@ -170,9 +170,9 @@ export const settingsRouter = {
     .handler(({ context }) => hermesTrialDesk(context).state()),
 
   /**
-   * Hermes's own update, step by step, ending with Novogent restarted on the new Hermes. With
+   * Hermes's own update, step by step, ending with Helpovi restarted on the new Hermes. With
    * `start` it starts one when none runs; without, it only follows the one running. A Hermes this
-   * Novogent was not tested with is refused unless `untested` accepts it.
+   * Helpovi was not tested with is refused unless `untested` accepts it.
    */
   updateHermes: superadminProcedure
     .input(
@@ -183,7 +183,7 @@ export const settingsRouter = {
           .boolean()
           .optional()
           .describe(
-            "Install a Hermes this Novogent was not tested with; only after an owner heard that and asked for it.",
+            "Install a Hermes this Helpovi was not tested with; only after an owner heard that and asked for it.",
           ),
       }),
     )
@@ -269,7 +269,7 @@ export const settingsRouter = {
 
   /**
    * Has Hermes answer for the Bot on OpenAI models again instead of Codex, where it has none of
-   * Novogent's tools; its next reply is the first. Returns the problems that are left.
+   * Helpovi's tools; its next reply is the first. Returns the problems that are left.
    */
   leaveCodex: superadminProcedure
     .input(z.object({ botId: botIdSchema }))
@@ -294,7 +294,7 @@ export const settingsRouter = {
 
   about: protectedProcedure
     .output(aboutSchema)
-    .handler(() => ({ novogentVersion: NOVOGENT_VERSION })),
+    .handler(() => ({ helpoviVersion: HELPOVI_VERSION })),
 
   /** Which release notes the signed-in person still has to read; the notes are each client's. */
   whatsNew: personProcedure
@@ -317,7 +317,7 @@ export const settingsRouter = {
       changeMenu(context.db, context.person.id, context.actor, input),
     ),
 
-  /** How Novogent looks to the signed-in person, on every device. */
+  /** How Helpovi looks to the signed-in person, on every device. */
   appearance: personProcedure
     .output(appearanceSchema)
     .handler(({ context }) => appearance(context.db, context.person.id)),
@@ -377,7 +377,7 @@ export const settingsRouter = {
     }),
 
   /**
-   * A text file for support: Novogent's version and the server's system, then Hermes's own setup
+   * A text file for support: Helpovi's version and the server's system, then Hermes's own setup
    * summary. Keys appear only as set or not set; no message, memory or file is in it, and nothing
    * is sent anywhere. The superadmin's, because it describes the whole installation.
    */
@@ -386,8 +386,8 @@ export const settingsRouter = {
     .handler(async ({ context }) => {
       const dump = await hermesStatus.readDump(await context.hermes());
       const text = [
-        "--- novogent ---",
-        `version:          ${NOVOGENT_VERSION}`,
+        "--- helpovi ---",
+        `version:          ${HELPOVI_VERSION}`,
         `node:             ${process.version}`,
         `os:               ${platform()} ${release()} ${arch()}`,
         `created:          ${new Date().toISOString()}`,
@@ -397,7 +397,7 @@ export const settingsRouter = {
       ].join("\n");
       const day = new Date().toISOString().slice(0, 10);
       return {
-        file: new File([text], `novogent-diagnostics-${day}.txt`, { type: "text/plain" }),
+        file: new File([text], `helpovi-diagnostics-${day}.txt`, { type: "text/plain" }),
       };
     }),
 };

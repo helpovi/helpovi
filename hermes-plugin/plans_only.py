@@ -1,6 +1,6 @@
 """Only services that a plan covers: a request that would be billed on its own never leaves.
 
-While the operating policy says so, the Novogent server keeps `novogent/plans-only.json` in the
+While the operating policy says so, the Helpovi server keeps `helpovi/plans-only.json` in the
 Hermes root with every name of the services a plan covers. This `llm_request` middleware sees each
 request of a turn just before it is sent, whatever chose its service: the Bot's own model, a chat's,
 a routine's, a helper's or a backup's. The routes that ask a model outside a turn check it too.
@@ -16,7 +16,7 @@ PLANS_FILE = "plans-only.json"
 REFUSAL = (
     "This workspace only uses services that a plan covers, and {service} is billed for each call, so "
     "nothing was sent. Choose a model a plan covers for this Bot, or let an owner turn that off in "
-    "Novogent's operating policy."
+    "Helpovi's operating policy."
 )
 
 
@@ -25,7 +25,7 @@ def _plans() -> dict | None:
     from hermes_constants import get_default_hermes_root
 
     try:
-        path = Path(get_default_hermes_root()) / "novogent" / PLANS_FILE
+        path = Path(get_default_hermes_root()) / "helpovi" / PLANS_FILE
         stored = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None

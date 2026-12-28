@@ -1,8 +1,8 @@
-import { grantMaker } from "@novogent/auth/bot-access";
-import { defaultAvatar } from "@novogent/avatar";
-import { profiles, type provision } from "@novogent/hermes";
-import type { Database } from "@novogent/db";
-import { trash } from "@novogent/db/schema/trash";
+import { grantMaker } from "@helpovi/auth/bot-access";
+import { defaultAvatar } from "@helpovi/avatar";
+import { profiles, type provision } from "@helpovi/hermes";
+import type { Database } from "@helpovi/db";
+import { trash } from "@helpovi/db/schema/trash";
 import { ORPCError } from "@orpc/server";
 import { and, eq } from "drizzle-orm";
 import type { z } from "zod";
@@ -102,7 +102,7 @@ async function readArrival(
   if (reviewed === undefined)
     throw new ORPCError("CONFLICT", {
       message:
-        "This Bot comes from elsewhere, so an owner reads what it brings in Novogent first and brings it in there.",
+        "This Bot comes from elsewhere, so an owner reads what it brings in Helpovi first and brings it in there.",
     });
   const arrived = await arriving(bytes, mode);
   if (arrived.review.digest !== reviewed)

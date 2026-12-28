@@ -4,8 +4,8 @@ import {
   type NeverRuleValues,
   type NeverTo,
   type NeverWhat,
-} from "@novogent/api/schemas/never-rules";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/never-rules";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";

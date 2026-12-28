@@ -153,7 +153,7 @@ export const roster: Translated = {
     unreachableTitle: "A Hermes nem érhető el",
     unreachableText: "Ellenőrizd, hogy fut-e, majd próbáld újra.",
     offlineTitle: "Offline vagy",
-    offlineText: "A Novogent visszatér, amint újra van kapcsolat.",
+    offlineText: "A Helpovi visszatér, amint újra van kapcsolat.",
     noneTitle: "Még egyik Bothoz sincs hozzáférésed",
     noneText: "Kérj meg egy tulajdonost, hogy adjon hozzáférést egyhez. Azonnal megjelenik itt.",
     noneAction: "Kik a tulajdonosok?",

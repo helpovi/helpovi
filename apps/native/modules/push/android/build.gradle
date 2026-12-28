@@ -3,11 +3,11 @@ plugins {
   id 'expo-module-gradle-plugin'
 }
 
-group = 'com.novogent.push'
+group = 'com.helpovi.push'
 version = '1.0.0'
 
 android {
-  namespace "com.novogent.push"
+  namespace "com.helpovi.push"
   defaultConfig {
     versionCode 1
     versionName '1.0.0'

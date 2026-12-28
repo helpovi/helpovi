@@ -1,9 +1,9 @@
-import { PINNED_PLACE, type RosterBlock } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { IconButton, iconButtonVariants } from "@novogent/ui/components/button";
-import { fieldClass } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+import { PINNED_PLACE, type RosterBlock } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { IconButton, iconButtonVariants } from "@helpovi/ui/components/button";
+import { fieldClass } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Check, ChevronRight, Ellipsis } from "lucide-react";
 import { useId, useState, type FormEvent, type MouseEventHandler } from "react";
 

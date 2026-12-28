@@ -2,7 +2,7 @@ import type {
   BotConnection,
   CatalogConnection,
   ConnectionHealth,
-} from "@novogent/api/schemas/connections";
+} from "@helpovi/api/schemas/connections";
 import {
   arrangeConnections,
   CONNECTION_ROW_STATUS_KEYS,
@@ -10,14 +10,14 @@ import {
   connectionName,
   connectionRowStatus,
   type DescribedConnection,
-} from "@novogent/core";
-import { isSigningIn, useHostedApps } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { SearchField } from "@novogent/ui-native/components/search-field";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core";
+import { isSigningIn, useHostedApps } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Plus } from "lucide-react-native";
 import { useState } from "react";
 

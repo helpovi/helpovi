@@ -7,7 +7,7 @@ export const accounts: Catalog["accounts"] = {
     defaultBot: "Varsayılan Bot",
   },
   loadError: "Modeller şu an yüklenemiyor. Hermes’in çalıştığından emin ol, sonra tekrar dene.",
-  readOnly: "Modelleri ve servisleri yalnız Novogent’i kuran kişi değiştirebilir.",
+  readOnly: "Modelleri ve servisleri yalnız Helpovi’yi kuran kişi değiştirebilir.",
   defaultTitle: "Varsayılan model",
   defaultNone: "Henüz yok",
   defaultFooter:
@@ -146,7 +146,7 @@ export const accounts: Catalog["accounts"] = {
     credentialsTitle: "Anahtarlar ve hesaplar",
     credentialsFooter:
       "Hermes {{name}} için bunları kullanır. Biri sınırına gelince kendiliğinden sıradakine geçer.",
-    credentialsNone: "Novogent dışında kuruldu, oradan yönetilir.",
+    credentialsNone: "Helpovi dışında kuruldu, oradan yönetilir.",
     account: "Giriş yapılan hesap",
     credentialState: {
       ok: "Hazır",
@@ -207,7 +207,7 @@ export const accounts: Catalog["accounts"] = {
   disconnectBody:
     "Yeniden bağlayana kadar bu bilgisayardaki Bot’lar servisin modellerini kullanamaz.",
   disconnectBodyCurrent:
-    "{{bot}} şu an bunu kullanıyor. Novogent {{bot}} için bağladığın başka bir servise geçer.",
+    "{{bot}} şu an bunu kullanıyor. Helpovi {{bot}} için bağladığın başka bir servise geçer.",
   disconnectFailed: "{{name}} bağlantısı kesilemedi. Tekrar dene.",
   disconnected: "{{name}} bağlantısı kesildi",
   pictures: "Bot’lar resim yapabilsin",
@@ -274,7 +274,7 @@ export const accounts: Catalog["accounts"] = {
     show: "Anahtarı göster",
     hide: "Anahtarı gizle",
     getAt: "Anahtarı {{host}} adresinden al",
-    privacy: "Anahtar, ayarladığın bilgisayardaki Hermes’e gider. Novogent onu bir daha göstermez.",
+    privacy: "Anahtar, ayarladığın bilgisayardaki Hermes’e gider. Helpovi onu bir daha göstermez.",
     connect: "Bağla",
     checking: "Anahtar deneniyor…",
     rejected: "Bu anahtar çalışmadı. Denetle ve tekrar dene.",

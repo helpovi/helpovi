@@ -1,6 +1,6 @@
-import { SHORTCUT_KEYS, keyHint } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { iconButtonVariants } from "@novogent/ui/components/button";
+import { SHORTCUT_KEYS, keyHint } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { iconButtonVariants } from "@helpovi/ui/components/button";
 import { Command, Search } from "lucide-react";
 
 import { RAIL_ICON, railItem, railName, useRailPlace } from "@/components/shell/rail-item";

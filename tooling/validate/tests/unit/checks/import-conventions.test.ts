@@ -4,8 +4,8 @@ import { importConventions } from "../../../src/checks/import-conventions";
 import { filterAccepts, messages, runCheckInTree, withTree } from "../../helpers/run-check";
 
 const MANIFESTS = {
-  "packages/core/package.json": JSON.stringify({ name: "@novogent/core" }),
-  "packages/api/package.json": JSON.stringify({ name: "@novogent/api" }),
+  "packages/core/package.json": JSON.stringify({ name: "@helpovi/core" }),
+  "packages/api/package.json": JSON.stringify({ name: "@helpovi/api" }),
   "apps/web/package.json": JSON.stringify({ name: "web" }),
 };
 
@@ -25,7 +25,7 @@ describe("import-conventions", () => {
     expect(
       check(
         "packages/core/src/react/use-bot-chat.ts",
-        'import { chatReducer } from "../chat";\nimport type { AppRouterClient } from "@novogent/api/routers/index";\n',
+        'import { chatReducer } from "../chat";\nimport type { AppRouterClient } from "@helpovi/api/routers/index";\n',
       ),
     ).toEqual([]);
     expect(
@@ -48,7 +48,7 @@ describe("import-conventions", () => {
         ),
       ),
     ).toEqual([
-      'Relative import "../../../../packages/api/src/routers/index" reaches into @novogent/api.',
+      'Relative import "../../../../packages/api/src/routers/index" reaches into @helpovi/api.',
     ]);
     expect(
       messages(

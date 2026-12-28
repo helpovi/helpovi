@@ -1,9 +1,9 @@
-import type { NewPassword } from "@novogent/api/schemas/passwords";
-import { expiryYears } from "@novogent/core";
-import { useSavedPasswordForm } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Select } from "@novogent/ui/components/select";
+import type { NewPassword } from "@helpovi/api/schemas/passwords";
+import { expiryYears } from "@helpovi/core";
+import { useSavedPasswordForm } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Select } from "@helpovi/ui/components/select";
 
 import { SecretField, Segmented, TextField } from "@/components/connections/fields";
 

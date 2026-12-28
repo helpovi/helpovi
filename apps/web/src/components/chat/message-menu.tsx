@@ -1,6 +1,6 @@
-import { conversationPlace } from "@novogent/api/schemas/conversation";
-import { useTranslation } from "@novogent/i18n";
-import { iconButtonVariants } from "@novogent/ui/components/button";
+import { conversationPlace } from "@helpovi/api/schemas/conversation";
+import { useTranslation } from "@helpovi/i18n";
+import { iconButtonVariants } from "@helpovi/ui/components/button";
 import { Ellipsis } from "lucide-react";
 import { createContext, useContext } from "react";
 

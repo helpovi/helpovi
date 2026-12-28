@@ -79,7 +79,7 @@ history:
 
 ## Objective
 
-A person saves a Bot Chat or topic as a file (Markdown, HTML or JSON) to keep or share it outside Novogent.
+A person saves a Bot Chat or topic as a file (Markdown, HTML or JSON) to keep or share it outside Helpovi.
 
 ## Scope
 
@@ -105,8 +105,8 @@ The Hermes-first check confirms `session.export` on the shared gateway of the de
 Commit 2f44688 (`feat(api,web): export a chat as Markdown, HTML or JSON`). Hermes-first rung 1: `session.export` on the shared gateway at Hermes 1.0.5 renders and redacts the file.
 
 - `pnpm hermes:contract` passed against the development Hermes with the fake model: the Bot Chat exports as Markdown, HTML and JSON; a `ghp_` secret sent in the chat is absent with `redact` and present without it; a topic's export holds the topic and not the Bot Chat.
-- `pnpm --filter @novogent/api test` 339 pass, among them `bots.test.ts`: the format and `redact` reach the Bot, `TOO_LARGE` and `EMPTY` come back by name.
-- `pnpm --filter @novogent/core test` 378 pass (`exportFileName` with each extension); check-types of `@novogent/hermes`, `@novogent/api`, `@novogent/core` and `web` exit 0; `pnpm lint` exit 0.
+- `pnpm --filter @helpovi/api test` 339 pass, among them `bots.test.ts`: the format and `redact` reach the Bot, `TOO_LARGE` and `EMPTY` come back by name.
+- `pnpm --filter @helpovi/core test` 378 pass (`exportFileName` with each extension); check-types of `@helpovi/hermes`, `@helpovi/api`, `@helpovi/core` and `web` exit 0; `pnpm lint` exit 0.
 - `pnpm smoke chat-composer.spec.ts -g "exports as a file"` passed: a Markdown export named `<Bot> - <chat>.md` holds the reply and hides the secret; a JSON export with hiding turned off holds it; the sheet is captured with the accessibility scan.
 - Desktop on macOS: `pnpm smoke --config desktop.config.ts -g "first run asks|exports from the window"` passed (commit aa19c9a). The window hands the export to Electron's download, which the test answers in the main process as the save dialog would; the saved `<Bot> - <chat>.md` holds the message the run sent. Running it needed commit 6b6246b, which fixed two first-run assertions that no longer matched the shell (the frame ground, the development name).
 - Gap: iOS and Android.

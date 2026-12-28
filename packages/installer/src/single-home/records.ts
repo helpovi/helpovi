@@ -1,7 +1,7 @@
 import type { SQLOutputValue } from "node:sqlite";
 
-import { newBotId } from "@novogent/db/binding-schema";
-import { PROFILE_NAME } from "@novogent/hermes";
+import { newBotId } from "@helpovi/db/binding-schema";
+import { PROFILE_NAME } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { type Origin, uncertain } from "./identity";

@@ -4,7 +4,7 @@ import type { HermesApi } from "./api";
 import { assertProfileName } from "./profile-name";
 
 /**
- * How a Bot answers, as its profile stores it for Novogent's plugin (`hermes-plugin/style.py`): the
+ * How a Bot answers, as its profile stores it for Helpovi's plugin (`hermes-plugin/style.py`): the
  * names of a tone and a length, and rules in the person's words; "" for none. The API owns which
  * names there are.
  */
@@ -26,7 +26,7 @@ const configSchema = z.object({
     .object({
       entries: z
         .object({
-          novogent: z
+          helpovi: z
             .object({ settings: z.object({ answer_style: z.unknown() }).partial().nullish() })
             .nullish(),
         })
@@ -42,7 +42,7 @@ export async function readAnswerStyle(
 ): Promise<StoredAnswerStyle> {
   assertProfileName(profile);
   const config = await api.request("GET", "/api/config", { profile, schema: configSchema });
-  return storedAnswerStyleSchema.parse(config.plugins?.entries?.novogent?.settings?.answer_style);
+  return storedAnswerStyleSchema.parse(config.plugins?.entries?.helpovi?.settings?.answer_style);
 }
 
 /** Saves how the Bot answers; Hermes merges the body into the profile's configuration. */
@@ -56,7 +56,7 @@ export async function saveAnswerStyle(
     profile,
     body: {
       config: {
-        plugins: { entries: { novogent: { settings: { answer_style: { tone, length, rules } } } } },
+        plugins: { entries: { helpovi: { settings: { answer_style: { tone, length, rules } } } } },
       },
     },
     schema: z.object({ ok: z.literal(true) }),

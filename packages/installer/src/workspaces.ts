@@ -11,7 +11,7 @@ import {
 import { basename, dirname, join, relative, sep } from "node:path";
 import { z } from "zod";
 
-import { resolveHermesInstall } from "@novogent/hermes/install";
+import { resolveHermesInstall } from "@helpovi/hermes/install";
 import { holdService } from "./backup/running";
 import { portFree } from "./detect/system";
 import { hookPortFor, layoutOf, physicalPath, serviceHome, type Layout } from "./layout";
@@ -233,15 +233,15 @@ export function workspaceSettings(layout: Layout, record: WorkspaceEntry, primar
     PORT: state.port,
     HOST: env.HOST === "0.0.0.0" ? "0.0.0.0" : "127.0.0.1",
     TRUSTED_PROXIES: env.TRUSTED_PROXIES,
-    NOVOGENT_HOOK_PORT: hookPortFor(state.port),
-    NOVOGENT_HOME: layout.home,
-    NOVOGENT_WORKSPACE: state.workspace,
+    HELPOVI_HOOK_PORT: hookPortFor(state.port),
+    HELPOVI_HOME: layout.home,
+    HELPOVI_WORKSPACE: state.workspace,
     DATABASE_URL: `file:${layout.database}`,
     HERMES_HOME: layout.hermesHome,
     HERMES_GATEWAY_LOCK_DIR: layout.hermesLocks,
     HERMES_BIN: state.hermes.bin,
     HERMES_AGENT_DIR: state.hermes.agentDir,
-    NOVOGENT_OWNER_CODE: code,
+    HELPOVI_OWNER_CODE: code,
     BETTER_AUTH_SECRET: secret,
     BETTER_AUTH_URL: url,
     CORS_ORIGIN: url,
@@ -288,7 +288,7 @@ async function createWorkspace(
   at: (step: WorkspaceStep) => void,
 ) {
   const { home, port, runtime } = source;
-  if (!existsSync(source.plugin)) throw new Error("Missing Novogent plugin");
+  if (!existsSync(source.plugin)) throw new Error("Missing Helpovi plugin");
   at("hermes");
   const previous = adoptWorkspaces(home, port);
   const used = new Set([port, ...previous.map((one) => one.port)].flatMap(ports));

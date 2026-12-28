@@ -25,7 +25,7 @@ async function limitHome(source: CompanySource, home: RosterReader): Promise<unk
 }
 
 /**
- * Limits the senders of every Bot whose messaging was on before Novogent knew the limits, once per
+ * Limits the senders of every Bot whose messaging was on before Helpovi knew the limits, once per
  * computer while the server runs and without holding its start up. A computer that is away is tried
  * again when one connects, and with growing pauses in between. Returns what stops it.
  */

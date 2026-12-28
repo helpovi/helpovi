@@ -53,7 +53,7 @@ const run = promisify(execFile);
 
 /** What the command finds wrong with `records`, a sentence each. */
 export async function recordsProblems(command: string, records: RecordsPart): Promise<string[]> {
-  const folder = await mkdtemp(join(tmpdir(), "novogent-records-"));
+  const folder = await mkdtemp(join(tmpdir(), "helpovi-records-"));
   try {
     const file = join(folder, "records.json");
     await writeFile(file, recordsText(records));

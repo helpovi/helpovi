@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "現在、モデルを読み込めません。Hermesが起動しているか確認して、もう一度お試しください。",
-  readOnly: "モデルとサービスを変更できるのは、Novogentをセットアップした人だけです。",
+  readOnly: "モデルとサービスを変更できるのは、Helpoviをセットアップした人だけです。",
   defaultTitle: "デフォルトのモデル",
   defaultNone: "まだありません",
   defaultFooter:
@@ -144,7 +144,7 @@ export const accounts: Translated = {
     credentialsTitle: "キーとアカウント",
     credentialsFooter:
       "Hermesが{{name}}で使うキーとアカウントです。上限に達すると、自動で次のものに切り替わります。",
-    credentialsNone: "Novogentの外で設定されたため、管理も設定した場所で行います。",
+    credentialsNone: "Helpoviの外で設定されたため、管理も設定した場所で行います。",
     account: "ログイン中のアカウント",
     credentialState: {
       ok: "準備完了",
@@ -276,7 +276,7 @@ export const accounts: Translated = {
     hide: "キーを非表示",
     getAt: "{{host}}でキーを取得",
     privacy:
-      "キーは、セットアップ中のコンピューターのHermesに送られます。Novogentに再び表示されることはありません。",
+      "キーは、セットアップ中のコンピューターのHermesに送られます。Helpoviに再び表示されることはありません。",
     connect: "接続",
     checking: "キーを確認中…",
     rejected: "このキーは使えませんでした。確認して、もう一度お試しください。",

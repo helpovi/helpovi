@@ -20,7 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Seadista Bottidele arvutid",
     body: "Iga Bot saab serveris oma väikese töölaua, umbes 200 MB, mis installitakse üks kord. Siis saad vaadata, kuidas nad töötavad, ja juhtimise üle võtta, kui sind vajatakse.",
-    member: "Botil {{name}} pole veel arvutit. Selle saab siit lehelt lisada Novogenti seadistaja.",
+    member: "Botil {{name}} pole veel arvutit. Selle saab siit lehelt lisada Helpovi seadistaja.",
     whatTitle: "Mida installitakse",
     what: "Virtuaalne ekraan ja kerge töölaud (TigerVNC ja Xfce) serveri enda paketihaldurist. Midagi ei tööta enne, kui mõne Boti arvuti sisse lülitatakse.",
     start: "Seadista",
@@ -182,7 +182,7 @@ export const computer: Translated = {
     needs: {
       docker: "Serverisse peab olema installitud Docker või Podman ja see peab töötama.",
       dockerUnreachable:
-        "Kohast, kus Novogent siin töötab, ei pääse Dockerile ligi, näiteks konteinerist, millel oma Dockerit pole.",
+        "Kohast, kus Helpovi siin töötab, ei pääse Dockerile ligi, näiteks konteinerist, millel oma Dockerit pole.",
       ssh: "Vaja on teise arvuti aadressi ja kasutajat, kellena sisse logida.",
       modal: "Serveris peab olema Modali konto võti.",
       daytona: "Serveris peab olema Daytona konto võti.",

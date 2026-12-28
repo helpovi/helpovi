@@ -55,11 +55,11 @@ export const voice: Translated = {
   listenTo: "{{name}} anhören",
   problems: {
     micDenied:
-      "Novogent darf das Mikrofon nicht verwenden. Erlaube es für diese Website in den Browser-Einstellungen und versuch es noch einmal.",
+      "Helpovi darf das Mikrofon nicht verwenden. Erlaube es für diese Website in den Browser-Einstellungen und versuch es noch einmal.",
     micMissing: "Kein Mikrofon gefunden. Schließ eins an und versuch es noch einmal.",
     micBusy: "Eine andere App verwendet das Mikrofon. Schließ sie und versuch es noch einmal.",
     micInsecure:
-      "Browser geben das Mikrofon nur für sichere Seiten frei. Öffne Novogent über https und versuch es noch einmal.",
+      "Browser geben das Mikrofon nur für sichere Seiten frei. Öffne Helpovi über https und versuch es noch einmal.",
     micFailed: "Das Mikrofon konnte nicht gestartet werden. Versuch es noch einmal.",
     notSetUp: "Diktieren ist noch nicht eingerichtet. Tippen geht weiterhin.",
     nothingHeard: "Es war nichts zu hören. Versuch es noch einmal, etwas näher am Mikrofon.",
@@ -143,9 +143,9 @@ export const voice: Translated = {
     useKeyAll: "Für alle Bots verwenden",
     checking: "Wird geprüft…",
     keyPrivacy:
-      "Hermes speichert diesen Schlüssel nur für {{name}}. Novogent zeigt ihn nicht noch einmal an.",
+      "Hermes speichert diesen Schlüssel nur für {{name}}. Helpovi zeigt ihn nicht noch einmal an.",
     keyPrivacyAll:
-      "Hermes speichert diesen Schlüssel für alle Bots auf allen Computern. Novogent zeigt ihn nicht noch einmal an.",
+      "Hermes speichert diesen Schlüssel für alle Bots auf allen Computern. Helpovi zeigt ihn nicht noch einmal an.",
     keyRejected: "Dieser Schlüssel hat nicht funktioniert. Prüfe ihn und füge ihn noch einmal ein.",
     keyNeeded: "Füge zuerst einen Schlüssel für diese Stimme ein.",
     failed: "Die Stimme konnte nicht gewechselt werden. Versuch es noch einmal.",
@@ -156,7 +156,7 @@ export const voice: Translated = {
     saved: "Stimme für {{name}} gespeichert · {{voice}}",
     savedAll: "Stimme für alle Bots gespeichert · {{voice}}",
     hello: "Hallo, ich bin {{name}}. So klinge ich.",
-    member: "Die Stimme wählt die Person, die Novogent eingerichtet hat.",
+    member: "Die Stimme wählt die Person, die Helpovi eingerichtet hat.",
     loadError:
       "Die Einstellungen der Stimme können nicht geladen werden. Prüfe, ob Hermes läuft, und versuch es noch einmal.",
   },

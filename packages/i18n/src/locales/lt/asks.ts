@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Išsaugo modelių serverį visiems Botams",
       },
       backups: {
-        restore: "Viską šiame „Novogent“ pakeičia atsargine kopija ir paleidžia jį iš naujo",
+        restore: "Viską šiame „Helpovi“ pakeičia atsargine kopija ir paleidžia jį iš naujo",
         setS3: "Nustato saugyklą, į kurią įkeliamos atsarginės kopijos",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Atrakina slaptažodžių tvarkyklę",
       },
       remoteAccess: {
-        change: "Pakeičia, kaip „Novogent“ pasiekiamas iš išorės",
+        change: "Pakeičia, kaip „Helpovi“ pasiekiamas iš išorės",
       },
       routines: {
         saveHook: "Nustato rutinos webhooką ir jo slaptąjį raktą",

@@ -21,7 +21,7 @@ export const meetings: Catalog["meetings"] = {
   },
   unfit: {
     title: "{{name}} burada görüşmelere katılamıyor",
-    body: "Bilgisayarı ya da oradaki Google Meet eklentisinin sürümü buna uygun değil. Bir Novogent güncellemesi bunu düzeltebilir.",
+    body: "Bilgisayarı ya da oradaki Google Meet eklentisinin sürümü buna uygun değil. Bir Helpovi güncellemesi bunu düzeltebilir.",
   },
   away: "{{name}} için kullanılan bilgisayar şu anda yanıt vermiyor, bu yüzden bir görüşmeye katılamaz.",
   noRight:

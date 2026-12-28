@@ -1,4 +1,4 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Commands on a person's computer".
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Commands on a person's computer".
 import { statSync } from "node:fs";
 import { win32 } from "node:path";
 

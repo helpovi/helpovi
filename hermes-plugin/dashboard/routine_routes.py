@@ -2,7 +2,7 @@
 
 `result-of` names the routine whose result started a turn in its Bot's own chat. Hermes admits a
 result into the Bot Chat under a delivery id made from the routine and its run
-(`cron/scheduler_delivery.py`). The Novogent server asks here, so that the turn acts for the person
+(`cron/scheduler_delivery.py`). The Helpovi server asks here, so that the turn acts for the person
 the routine runs for. `due` says when each run was due, so that a late one and a missed one can say so,
 and why a run failed, which Hermes's run history leaves out.
 `followed` counts how often routines looked and woke the Bot, and lists the runs that did.
@@ -200,7 +200,7 @@ class Preview(BaseModel):
 
 def _events():
     place = Path(__file__).resolve().parent.parent / "events.py"
-    spec = importlib.util.spec_from_file_location("novogent_plugin_events", place)
+    spec = importlib.util.spec_from_file_location("helpovi_plugin_events", place)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

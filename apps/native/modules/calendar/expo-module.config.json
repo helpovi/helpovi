@@ -4,6 +4,6 @@
     "modules": ["CalendarFormModule"]
   },
   "android": {
-    "modules": ["com.novogent.calendar.CalendarFormModule"]
+    "modules": ["com.helpovi.calendar.CalendarFormModule"]
   }
 }

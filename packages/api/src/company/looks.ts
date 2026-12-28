@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { botCard } from "@novogent/db/schema/cards";
-import { everLook, leftOut, personalLook } from "@novogent/db/schema/routine-help";
+import type { Database } from "@helpovi/db";
+import { botCard } from "@helpovi/db/schema/cards";
+import { everLook, leftOut, personalLook } from "@helpovi/db/schema/routine-help";
 import { and, desc, eq, isNotNull, isNull, notInArray } from "drizzle-orm";
 import type { z } from "zod";
 
@@ -21,7 +21,7 @@ import type { CompanySource } from "./installations";
 import { jobOf } from "./routine-jobs";
 
 // A person's look: a routine of theirs that reads the accounts of its Bot a few times a day, by their
-// own yes, and raises what needs them (ADR-024). Novogent's plugin keeps its runs from acting
+// own yes, and raises what needs them (ADR-024). Helpovi's plugin keeps its runs from acting
 // (`hermes-plugin/fence.py`); here is whose look a routine is and what it left out.
 
 /** Ratings a look reads back, the newest first. */

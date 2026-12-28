@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
 import { isDefinedError } from "@orpc/client";
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
@@ -9,7 +9,7 @@ import { AuthForm } from "@/components/auth-form";
 import Loader from "@/components/loader";
 import { SignInFrame } from "@/components/sign-in-frame";
 import { DesktopSignedOut } from "@/lib/desktop";
-import { errorKey } from "@novogent/core/queries";
+import { errorKey } from "@helpovi/core/queries";
 import { returnTo, sessionQuery } from "@/lib/session";
 import { orpc } from "@/utils/orpc";
 
@@ -21,7 +21,7 @@ const Workspaces = lazy(() =>
 
 /** The desktop app's other workspaces, which a browser neither has nor downloads the list for. */
 const otherWorkspaces = () =>
-  "novogentDesktop" in window ? (
+  "helpoviDesktop" in window ? (
     <Suspense fallback={null}>
       <Workspaces />
     </Suspense>

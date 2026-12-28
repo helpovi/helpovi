@@ -5,7 +5,7 @@ import {
   BUILT_IN_TOPICS,
   operatingPolicySchema,
   type OperatingPolicy,
-} from "@novogent/api/schemas/company";
+} from "@helpovi/api/schemas/company";
 
 import {
   addTopic,

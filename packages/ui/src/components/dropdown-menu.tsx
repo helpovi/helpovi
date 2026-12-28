@@ -1,13 +1,13 @@
 "use client";
 
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
-import { usePopupLayer } from "@novogent/ui/hooks/use-popup-layer";
-import { cn } from "@novogent/ui/lib/utils";
+import { usePopupLayer } from "@helpovi/ui/hooks/use-popup-layer";
+import { cn } from "@helpovi/ui/lib/utils";
 import { CheckIcon, ChevronRightIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 
 /**
- * Novogent's menus: an `elevated` popup with a 20 px radius, a hairline ring and 6 px padding, and
+ * Helpovi's menus: an `elevated` popup with a 20 px radius, a hairline ring and 6 px padding, and
  * 44 px rows (14 px radius, concentric with the popup) that turn `fill-2` when highlighted. A row
  * reads its words on the left and its icon, check or chevron on the right.
  */

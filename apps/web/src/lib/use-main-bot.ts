@@ -1,4 +1,4 @@
-import { mainRosterRow } from "@novogent/core";
+import { mainRosterRow } from "@helpovi/core";
 
 import { useShell } from "@/components/shell/shell-context";
 

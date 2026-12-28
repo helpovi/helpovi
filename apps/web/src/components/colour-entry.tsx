@@ -1,7 +1,7 @@
-import { useTranslation } from "@novogent/i18n";
-import { fieldClass } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
-import { HUE_WHEEL, readColor } from "@novogent/tokens";
+import { useTranslation } from "@helpovi/i18n";
+import { fieldClass } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
+import { HUE_WHEEL, readColor } from "@helpovi/tokens";
 import { useId, useState } from "react";
 
 /**

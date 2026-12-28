@@ -43,7 +43,7 @@ export const botSettings = {
     streaming: "Show replies as they’re written",
     streamingNote: "Starts when messaging restarts. Only some apps can show it.",
     interim: "Say what it’s doing",
-    interimNote: "Short messages while the Bot works, before its final answer. Also in Novogent.",
+    interimNote: "Short messages while the Bot works, before its final answer. Also in Helpovi.",
     footer: "Add details under replies",
     footerNote: "A line with the model and how full its memory is.",
   },
@@ -95,7 +95,7 @@ export const botSettings = {
     save: "Save",
     openPage: "Open that page",
     held: {
-      action: "This setting has its own place in Novogent, so it’s changed there.",
+      action: "This setting has its own place in Helpovi, so it’s changed there.",
       secret:
         "This holds a password or a key, so it’s never shown. Passwords are added on the Bot’s Passwords page.",
       shape: "This setting is made of several values, so it can’t be changed here.",
@@ -106,11 +106,11 @@ export const botSettings = {
       allowedCommands:
         "A command listed here runs without asking. You add one when you answer the Bot’s request.",
       container: "This would let the Bot’s commands leave the closed space they run in.",
-      suggestions: "Novogent doesn’t show suggested messages, so each one would only cost money.",
-      apiHost: "Novogent uses this part of Hermes itself.",
+      suggestions: "Helpovi doesn’t show suggested messages, so each one would only cost money.",
+      apiHost: "Helpovi uses this part of Hermes itself.",
       remoteAccess:
         "This would open another way into the computer. Remote access in Settings decides who gets in.",
-      skillWords: "Novogent keeps this wide enough for the Bot to know when to use each skill.",
+      skillWords: "Helpovi keeps this wide enough for the Bot to know when to use each skill.",
     },
   },
 } as const;

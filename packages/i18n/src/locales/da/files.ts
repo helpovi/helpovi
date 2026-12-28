@@ -279,7 +279,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF og slides",
     intro:
-      "Så viser Novogent slides i appen og gemmer rapporter som Word- og PDF-filer, og Bots ser deres dokumenter igennem, før de afleverer dem.",
+      "Så viser Helpovi slides i appen og gemmer rapporter som Word- og PDF-filer, og Bots ser deres dokumenter igennem, før de afleverer dem.",
     open: "Sæt op",
     size: "Det downloader omkring {{size}} til serveren og kræver 3 GB ledig plads dér. Det koster ikke noget.",
     small: "Det downloader nogle få små programmer til serveren. Det koster ikke noget.",
@@ -302,10 +302,10 @@ export const files: Translated = {
       try: "Det er der, men en prøve gav ikke et dokument.",
     },
     byBot:
-      "Slides og PDF-filer kræver LibreOffice, et gratis program, som Novogent ikke selv kan lægge på denne server. {{main}} kan se på det.",
+      "Slides og PDF-filer kræver LibreOffice, et gratis program, som Helpovi ikke selv kan lægge på denne server. {{main}} kan se på det.",
     ask: "Spørg {{main}}",
     draft:
-      "Installer LibreOffice på denne server, så Novogent kan vise slides og gemme PDF-filer. Programmet hedder soffice.",
+      "Installer LibreOffice på denne server, så Helpovi kan vise slides og gemme PDF-filer. Programmet hedder soffice.",
   },
   archive: {
     counting: "Tæller filerne…",
@@ -330,7 +330,7 @@ export const files: Translated = {
         "{{name}} rummer mere end 2.000 filer eller 500 MB, så den blev ikke pakket ud. Intet blev beholdt.",
       outside: "{{name}} forsøger at skrive uden for sin egen mappe, så den blev ikke pakket ud.",
       locked: "{{name}} er låst med en adgangskode. Pak den ud på din computer, og upload filerne.",
-      broken: "{{name}} er beskadiget eller ikke en zip, Novogent kan læse. Intet blev beholdt.",
+      broken: "{{name}} er beskadiget eller ikke en zip, Helpovi kan læse. Intet blev beholdt.",
       failed: "{{name}} kunne ikke pakkes ud. Intet blev beholdt.",
     },
   },
@@ -454,8 +454,8 @@ export const files: Translated = {
     back: "{{name}} gik tilbage til versionen fra {{when}}",
     backUnnamed: "Gik tilbage til versionen fra {{when}}",
     tooLarge: "for stor til at gemme, så den står kun på listen",
-    onlyListed: "Filen på {{size}} er for stor til, at Novogent gemmer en kopi.",
-    note: "Novogent gemmer de seneste {{max}} versioner i {{days}} dage, også efter filen selv er slettet, og backupper indeholder dem. Kun personerne i denne chat kan åbne dem.",
+    onlyListed: "Filen på {{size}} er for stor til, at Helpovi gemmer en kopi.",
+    note: "Helpovi gemmer de seneste {{max}} versioner i {{days}} dage, også efter filen selv er slettet, og backupper indeholder dem. Kun personerne i denne chat kan åbne dem.",
     others: "Også afleveret",
     othersNote: "Filer med næsten samme navn, som Botten har gemt et andet sted.",
     use: "Brug denne version",
@@ -465,11 +465,11 @@ export const files: Translated = {
     forget: "Slet versioner",
     forgotten: "Versionerne er slettet.",
     forgetFailed: "Versionerne kunne ikke slettes.",
-    missing: "Novogent gemmer ikke længere versioner af filen, eller du kan ikke åbne dens chat.",
+    missing: "Helpovi gemmer ikke længere versioner af filen, eller du kan ikke åbne dens chat.",
     loadError: "Filens versioner kunne ikke læses.",
     confirm: {
       title: "Vil du slette versionerne af {{name}}?",
-      text: "Alle versioner, Novogent har gemt, slettes for altid. Selve filen bliver, hvor Botten gemte den. Tidligere backupper har stadig versionerne.",
+      text: "Alle versioner, Helpovi har gemt, slettes for altid. Selve filen bliver, hvor Botten gemte den. Tidligere backupper har stadig versionerne.",
       cancel: "Behold dem",
       confirm: "Slet versioner",
     },
@@ -483,7 +483,7 @@ export const files: Translated = {
     },
     space: {
       title: "Plads til filversioner",
-      note: "Novogent gemmer versioner af de filer, Bots afleverer. I brug nu: {{used}}. Når det er fyldt, slettes de ældste først.",
+      note: "Helpovi gemmer versioner af de filer, Bots afleverer. I brug nu: {{used}}. Når det er fyldt, slettes de ældste først.",
       nothing: "intet",
       failed: "Pladsen kunne ikke ændres.",
     },

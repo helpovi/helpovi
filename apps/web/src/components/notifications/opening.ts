@@ -1,5 +1,5 @@
 // The part of core that imports no React: `opening.test.mjs` runs this file in plain Node.
-import { noteOpeningOf } from "@novogent/core/note-opening";
+import { noteOpeningOf } from "@helpovi/core/note-opening";
 
 /**
  * The page a clicked notification asked for, as the service worker keeps it (public/push-worker.js,
@@ -9,8 +9,8 @@ import { noteOpeningOf } from "@novogent/core/note-opening";
  * opens its page once, by whichever way reaches the app first.
  */
 
-const CACHE = "novogent-opening-v2";
-const KEY = "/novogent-opening";
+const CACHE = "helpovi-opening-v2";
+const KEY = "/helpovi-opening";
 
 /** Signing out or turning notifications off discards both pending taps and delivered ids. */
 export async function forgetOpenings(): Promise<void> {

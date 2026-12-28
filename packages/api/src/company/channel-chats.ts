@@ -1,7 +1,7 @@
-import { mayReadChannels } from "@novogent/auth/bot-access";
-import type { Database } from "@novogent/db";
-import { auditEntry } from "@novogent/db/schema/company";
-import { messagingAccount } from "@novogent/db/schema/messaging";
+import { mayReadChannels } from "@helpovi/auth/bot-access";
+import type { Database } from "@helpovi/db";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { messagingAccount } from "@helpovi/db/schema/messaging";
 import { and, eq, sql } from "drizzle-orm";
 
 import type {

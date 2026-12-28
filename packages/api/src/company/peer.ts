@@ -57,21 +57,21 @@ import {
   setup,
   workUsage,
   type HermesHub,
-} from "@novogent/hermes";
-import { captureCompanion, captureRequestSchema, companionMark } from "@novogent/installer/backup";
+} from "@helpovi/hermes";
+import { captureCompanion, captureRequestSchema, companionMark } from "@helpovi/installer/backup";
 import { eventIterator, ORPCError, os, type RouterClient } from "@orpc/server";
 import { z } from "zod";
 
 import { publicProfile } from "./presentation";
 import { busyInputSchema, profileNameSchema, type BusyInput } from "../schemas/bots";
-import { NOVOGENT_VERSION } from "../version";
+import { HELPOVI_VERSION } from "../version";
 
 // Both ends receive these values from the authenticated connection. No request chooses a home.
 export const peerSessionSchema = z.strictObject({
   company: z.uuid(),
   connection: z.uuid(),
   installation: installIdSchema,
-  version: z.literal(NOVOGENT_VERSION),
+  version: z.literal(HELPOVI_VERSION),
   hermes: z.string().min(1).max(64),
 });
 export type PeerSession = z.infer<typeof peerSessionSchema>;

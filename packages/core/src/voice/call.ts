@@ -1,4 +1,4 @@
-import type { SpeechLanguage } from "@novogent/api/schemas/appearance";
+import type { SpeechLanguage } from "@helpovi/api/schemas/appearance";
 
 /**
  * A call with a Bot, as every client shows it. The person talks, the Bot answers out loud, and each

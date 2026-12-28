@@ -20,7 +20,7 @@ export const computer: Translated = {
     title: "Siapkan komputer untuk Bot Anda",
     body: "Setiap Bot mendapat desktop kecil sendiri di server, sekitar 200 MB, cukup diinstal sekali. Setelah itu, Anda bisa memantau Bot bekerja dan mengambil alih saat diperlukan.",
     member:
-      "{{name}} belum punya komputer. Orang yang menyiapkan Novogent bisa menambahkannya dari halaman ini.",
+      "{{name}} belum punya komputer. Orang yang menyiapkan Helpovi bisa menambahkannya dari halaman ini.",
     whatTitle: "Yang diinstal",
     what: "Layar virtual dan desktop ringan (TigerVNC dan Xfce) dari pengelola paket server. Tidak ada yang berjalan sampai komputer salah satu Bot dinyalakan.",
     start: "Siapkan",
@@ -185,7 +185,7 @@ export const computer: Translated = {
     needs: {
       docker: "Perlu Docker atau Podman yang terinstal dan berjalan di server.",
       dockerUnreachable:
-        "Novogent yang berjalan di sini tidak bisa menjangkau Docker, misalnya karena ada di dalam container yang tidak punya Docker sendiri.",
+        "Helpovi yang berjalan di sini tidak bisa menjangkau Docker, misalnya karena ada di dalam container yang tidak punya Docker sendiri.",
       ssh: "Perlu alamat komputer lain itu dan nama pengguna untuk masuk.",
       modal: "Perlu kunci akun Modal di server.",
       daytona: "Perlu kunci akun Daytona di server.",

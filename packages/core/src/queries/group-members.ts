@@ -1,7 +1,7 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { GroupItem, GroupMember } from "@novogent/api/schemas/groups";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { GroupItem, GroupMember } from "@helpovi/api/schemas/groups";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
 import { useCallback, useMemo } from "react";
 
 import { stepLabel } from "../chat/steps.ts";

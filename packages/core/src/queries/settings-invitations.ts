@@ -1,6 +1,6 @@
-import type { Invitation, InvitedBot } from "@novogent/api/schemas/access";
-import type { BotRights } from "@novogent/api/schemas/company";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { Invitation, InvitedBot } from "@helpovi/api/schemas/access";
+import type { BotRights } from "@helpovi/api/schemas/company";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";

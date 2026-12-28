@@ -5,7 +5,7 @@ export const connections: Translated = {
   intro:
     "Jungtys, kuriomis {{name}} gali naudotis jūsų darbui. Prie kiekvienos prisijungiate vieną kartą.",
   insecure:
-    "Prie daugumos paslaugų galima prisijungti tik per https arba šiame kompiuteryje. Jei norite jas prijungti, atidarykite „Novogent“ per https.",
+    "Prie daugumos paslaugų galima prisijungti tik per https arba šiame kompiuteryje. Jei norite jas prijungti, atidarykite „Helpovi“ per https.",
   search: "Ieškoti jungčių",
   noMatch: "Pagal „{{query}}“ nieko nerasta.",
   onBot: "Kuo naudojasi {{name}}",
@@ -41,7 +41,7 @@ export const connections: Translated = {
   detail: {
     opening: "Atidaroma „{{service}}“…",
     signInNote:
-      "Prisijungiate pačios „{{service}}“ puslapyje. Slaptažodžio „Novogent“ niekada nemato.",
+      "Prisijungiate pačios „{{service}}“ puslapyje. Slaptažodžio „Helpovi“ niekada nemato.",
     openNote: "„{{service}}“ veiks vos pridėjus, prisijungti nereikia.",
     signingIn: "Prisijunkite „{{service}}“ puslapyje ir grįžkite čia.",
     openAgain: "Vėl atidaryti prisijungimą",
@@ -76,7 +76,7 @@ export const connections: Translated = {
     partner:
       "„{{app}}“ jungiamasi per „Nous Research“, „Hermes“ kūrėjus. Tai, ką Botas ten skaito ar keičia, eina per jų serverius. Prijungti nemokama.",
     asked:
-      "Kol paskyra prijungta, „Novogent“ maždaug kartą per valandą ir prieš pat ją naudojančią rutiną paklausia „Nous Research“, ar prisijungimas tebegalioja. Jis neskaito jūsų pašto, kalendoriaus ar žinučių.",
+      "Kol paskyra prijungta, „Helpovi“ maždaug kartą per valandą ir prieš pat ją naudojančią rutiną paklausia „Nous Research“, ar prisijungimas tebegalioja. Jis neskaito jūsų pašto, kalendoriaus ar žinučių.",
     signInWith: "Prisijungti su „{{service}}“",
     asking: "Prašoma prisijungimo puslapio…",
     waiting:
@@ -178,8 +178,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Ši paslauga dar neleidžia „Hermes“ prie jos prisijungti.",
     insecure:
-      "Prie šios paslaugos galima prisijungti tik saugiu adresu. Jei norite ją prijungti, atidarykite „Novogent“ per https.",
-    returnRefused: "Ši paslauga nepriėmė „Novogent“ adreso.",
+      "Prie šios paslaugos galima prisijungti tik saugiu adresu. Jei norite ją prijungti, atidarykite „Helpovi“ per https.",
+    returnRefused: "Ši paslauga nepriėmė „Helpovi“ adreso.",
     expired: "Prisijungimas užtruko per ilgai. Bandykite dar kartą.",
     rejected: "Prisijungimas atšauktas paslaugos puslapyje.",
     failed: "Nepavyko prijungti. Netrukus bandykite dar kartą.",
@@ -213,17 +213,15 @@ export const connections: Translated = {
   return: {
     title: "Prisijungiama",
     finishing: "Baigiama prisijungti…",
-    received:
-      "Prisijungėte prie „{{service}}“. Galite uždaryti šį skirtuką ir grįžti į „Novogent“.",
+    received: "Prisijungėte prie „{{service}}“. Galite uždaryti šį skirtuką ir grįžti į „Helpovi“.",
     expired:
-      "Šis prisijungimas nebegalioja. Grįžkite į „Novogent“ ir prijunkite „{{service}}“ iš naujo.",
+      "Šis prisijungimas nebegalioja. Grįžkite į „Helpovi“ ir prijunkite „{{service}}“ iš naujo.",
     used: "Šis prisijungimas jau baigtas. Skirtuką galite uždaryti.",
     refused: "Šį prisijungimą pradėjo kažkas kitas. Prijunkite „{{service}}“ iš savo paskyros.",
-    signedOut:
-      "Prisijunkite šioje naršyklėje prie „Novogent“ ir prijunkite „{{service}}“ iš naujo.",
-    failed: "Nepavyko baigti prisijungimo. Grįžkite į „Novogent“ ir bandykite dar kartą.",
+    signedOut: "Prisijunkite šioje naršyklėje prie „Helpovi“ ir prijunkite „{{service}}“ iš naujo.",
+    failed: "Nepavyko baigti prisijungimo. Grįžkite į „Helpovi“ ir bandykite dar kartą.",
     denied: "Prisijungimas atšauktas „{{service}}“ puslapyje.",
-    goBack: "Grįžti į „Novogent“",
+    goBack: "Grįžti į „Helpovi“",
   },
   card: {
     title_one: "{{name}} nori pridėti {{count}} jungtį",

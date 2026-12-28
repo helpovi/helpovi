@@ -1,6 +1,6 @@
-import type { BotChoices, BotNotifyLevel } from "@novogent/api/schemas/notifications";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
+import type { BotChoices, BotNotifyLevel } from "@helpovi/api/schemas/notifications";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
 import { useQuery } from "@tanstack/react-query";
 import { Bot as BotIcon } from "lucide-react";
 

@@ -1,12 +1,12 @@
-import { filePageAddress, nameOf, viewerOf } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+import { filePageAddress, nameOf, viewerOf } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import {
   Button,
   buttonVariants,
   IconButton,
   iconButtonVariants,
-} from "@novogent/ui/components/button";
-import { Spinner } from "@novogent/ui/components/spinner";
+} from "@helpovi/ui/components/button";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { useMutation } from "@tanstack/react-query";
 import {
   AppWindow,

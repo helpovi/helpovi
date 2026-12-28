@@ -8,12 +8,12 @@ import {
   timingSafeEqual,
 } from "node:crypto";
 
-import { installIdSchema } from "@novogent/hermes";
-import { replacementProofSchema } from "@novogent/installer/companion-config";
+import { installIdSchema } from "@helpovi/hermes";
+import { replacementProofSchema } from "@helpovi/installer/companion-config";
 import { z } from "zod";
 
 import { machineLabel } from "../schemas/enrollment";
-import { NOVOGENT_VERSION } from "../version";
+import { HELPOVI_VERSION } from "../version";
 import type { PeerSession } from "./peer";
 
 // The first frames of a machine's link. The machine greets with a nonce, the company answers with
@@ -26,7 +26,7 @@ const secret = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
 const digest = z.string().regex(/^[a-f0-9]{64}$/);
 
 export const greetingSchema = z.strictObject({
-  version: z.literal(NOVOGENT_VERSION),
+  version: z.literal(HELPOVI_VERSION),
   installation: installIdSchema,
   nonce: secret,
   /** Names the pairing code without telling it. */
@@ -201,7 +201,7 @@ export function greetCompany(
   const pairing = grant === undefined ? undefined : pairingKeys(grant);
   const key = pairing?.key ?? kept;
   const greeting: Greeting = {
-    version: NOVOGENT_VERSION,
+    version: HELPOVI_VERSION,
     installation,
     nonce: freshNonce(),
     pairing: pairing?.id,
@@ -225,7 +225,7 @@ export function greetCompany(
         company,
         connection,
         installation,
-        version: NOVOGENT_VERSION,
+        version: HELPOVI_VERSION,
         hermes,
       };
       return {

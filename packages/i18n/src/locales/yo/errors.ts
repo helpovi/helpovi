@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "O nílò ìwé ìpè láti ṣí àkáǹtì tuntun. Gba líǹkì lọ́wọ́ ẹni tó ṣètò Novogent.",
+  signUpClosed: "O nílò ìwé ìpè láti ṣí àkáǹtì tuntun. Gba líǹkì lọ́wọ́ ẹni tó ṣètò Helpovi.",
   invitationInvalid:
     "Líǹkì ìwé ìpè yìí kò ṣiṣẹ́. Rí i dájú pé o ṣàdàkọ gbogbo rẹ̀, tàbí kí o béèrè líǹkì tuntun.",
   invitationExpired: "Àkókò ìwé ìpè yìí ti kọjá. Béèrè líǹkì tuntun.",
@@ -18,7 +18,7 @@ export const errors: Translated = {
   passwordAlreadySet: "Àkáǹtì yìí ti ní ọ̀rọ̀ aṣínà. Tún ojú ìwé yìí ṣí láti yí i padà.",
   passkeyCancelled: "Fèrèsé kọ́kọ́rọ́ ìwọlé ti pa dé. Tún gbìyànjú nígbà tí o bá ṣe tán.",
   passkeyWrongAddress:
-    "Àdírẹ́sì gbòógì ibi iṣẹ́ yìí ni kọ́kọ́rọ́ ìwọlé ti ń ṣiṣẹ́. Ṣí Novogent níbẹ̀, tàbí lo ọ̀rọ̀ aṣínà rẹ.",
+    "Àdírẹ́sì gbòógì ibi iṣẹ́ yìí ni kọ́kọ́rọ́ ìwọlé ti ń ṣiṣẹ́. Ṣí Helpovi níbẹ̀, tàbí lo ọ̀rọ̀ aṣínà rẹ.",
   passkeyExists: "Ẹ̀rọ yìí ti ní kọ́kọ́rọ́ ìwọlé fún àkáǹtì yìí.",
   passkeyNotRecognized:
     "Kọ́kọ́rọ́ ìwọlé yìí kò sí níbí mọ́. Fi ọ̀rọ̀ aṣínà rẹ wọlé, lẹ́yìn náà fi tuntun kún un.",
@@ -34,7 +34,7 @@ export const errors: Translated = {
   forbidden: "Àkáǹtì rẹ kò ní ìyọ̀ǹda láti ṣe èyí. Béèrè lọ́wọ́ olùdarí kan.",
   unknown: "Ìṣòro kan wáyé. Tún gbìyànjú.",
   page: "Ojú ìwé yìí kò ṣí.",
-  pageUpdated: "Novogent ti dójú ìwọ̀n. Ń ṣí ẹ̀yà tuntun…",
+  pageUpdated: "Helpovi ti dójú ìwọ̀n. Ń ṣí ẹ̀yà tuntun…",
   pageRetry: "Tún ṣí",
   noPage: "Kò sí nǹkan ní àdírẹ́sì yìí.",
   noPageBody: "Líǹkì náà lè ti pẹ́, tàbí kí apá kan rẹ̀ má sí.",

@@ -43,7 +43,7 @@ export const security: Translated = {
   authenticator: {
     title: "Autentiseringsapp",
     footer:
-      "Efter lösenordet frågar Novogent efter koden som en app i telefonen visar. En lösennyckel behöver ingen kod.",
+      "Efter lösenordet frågar Helpovi efter koden som en app i telefonen visar. En lösennyckel behöver ingen kod.",
     on: "På",
     off: "Av",
     needsPassword: "Ange ett lösenord först. En lösennyckel behöver ingen kod.",
@@ -62,11 +62,11 @@ export const security: Translated = {
     download: "Ladda ner",
     share: "Spara eller dela",
     saved: "Jag har sparat dem",
-    fileName: "novogent-reservkoder",
-    appTitle: "Lägg till Novogent i din app",
+    fileName: "helpovi-reservkoder",
+    appTitle: "Lägg till Helpovi i din app",
     appBody: "Skanna den här med autentiseringsappen och ange sedan de sex siffrorna den visar.",
     appHere:
-      "Lägg till Novogent i autentiseringsappen på den här telefonen och ange sedan de sex siffrorna den visar.",
+      "Lägg till Helpovi i autentiseringsappen på den här telefonen och ange sedan de sex siffrorna den visar.",
     openApp: "Öppna i appen",
     noApp: "Ingen app på telefonen tar emot nyckeln. Kopiera den och lägg till den för hand.",
     key: "Eller skriv den här nyckeln",
@@ -83,17 +83,17 @@ export const security: Translated = {
     scan: "Skanna koden med telefonen. Den fungerar en gång, i fem minuter, och loggar in telefonen som du, så visa den inte för någon annan.",
     done: "Telefonen är inloggad.",
     unreachable:
-      "En telefon kan inte nå det här Novogent än, eftersom det bara svarar på sin egen dator. Ägaren kan ändra det under Inställningar, Fjärråtkomst.",
+      "En telefon kan inte nå det här Helpovi än, eftersom det bara svarar på sin egen dator. Ägaren kan ändra det under Inställningar, Fjärråtkomst.",
     failed: "Det gick inte att skapa koden. Kontrollera uppkopplingen och försök igen.",
   },
   devices: {
-    phoneApp: "Novogents telefonapp",
+    phoneApp: "Helpovis telefonapp",
     title: "Enheter",
     footer:
       "När du loggar ut en enhet avslutas inloggningen där. Det går att logga in på den igen.",
     thisDevice: "Den här enheten",
     lastActive: "Senast aktiv: {{time}}",
-    desktop: "Novogents datorapp",
+    desktop: "Helpovis datorapp",
     unknown: "Okänd enhet",
     signOut: "Logga ut",
     signOutOthers: "Logga ut alla andra enheter",

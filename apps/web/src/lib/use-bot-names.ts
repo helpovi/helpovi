@@ -1,4 +1,4 @@
-import { useNamesOfBots } from "@novogent/core/queries";
+import { useNamesOfBots } from "@helpovi/core/queries";
 import { useContext } from "react";
 
 import { ShellContext } from "@/components/shell/shell-context";

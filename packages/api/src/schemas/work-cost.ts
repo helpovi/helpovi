@@ -8,7 +8,7 @@ import { cardIdSchema } from "./hub.ts";
 import { routineIdSchema } from "./routines.ts";
 import { topicIdSchema } from "./topics.ts";
 
-// What one piece of work cost (ADR-024), from the record Novogent keeps of each Hermes session.
+// What one piece of work cost (ADR-024), from the record Helpovi keeps of each Hermes session.
 
 /** The days a routine's cost looks back. */
 export const ROUTINE_COST_DAYS = 30;
@@ -35,7 +35,7 @@ export const costlyWorkSchema = workLineSchema.extend({
   id: z.string().nullable(),
   /** Its name; null for a main chat, a topic without a title and work that is gone. */
   name: z.string().nullable(),
-  /** The company review a routine runs under Novogent's own name for it. */
+  /** The company review a routine runs under Helpovi's own name for it. */
   review: z.enum(["weekly_review", "nightly_review", "morning_brief"]).nullable(),
   /** `open`: the caller may open it; `private`: it is not theirs to read; `gone`: nothing opens it. */
   state: z.enum(["open", "private", "gone"]),

@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Šiuo metu nepavyksta įkelti modelių. Patikrinkite, ar „Hermes“ veikia, ir bandykite dar kartą.",
-  readOnly: "Modelius ir paslaugas keisti gali tik „Novogent“ įdiegęs žmogus.",
+  readOnly: "Modelius ir paslaugas keisti gali tik „Helpovi“ įdiegęs žmogus.",
   defaultTitle: "Numatytasis modelis",
   defaultNone: "Dar nėra",
   defaultFooter:
@@ -153,7 +153,7 @@ export const accounts: Translated = {
     credentialsTitle: "Raktai ir paskyros",
     credentialsFooter:
       "Juos „Hermes“ naudoja paslaugai „{{name}}“. Kai vieno limitas pasiekiamas, pats pereina prie kito.",
-    credentialsNone: "Nustatyta ne per „Novogent“, todėl ten ir tvarkoma.",
+    credentialsNone: "Nustatyta ne per „Helpovi“, todėl ten ir tvarkoma.",
     account: "Prijungta paskyra",
     credentialState: {
       ok: "Paruošta",
@@ -217,7 +217,7 @@ export const accounts: Translated = {
   disconnectTitle: "Atjungti „{{name}}“?",
   disconnectBody: "Šio kompiuterio Botai negalės naudoti jos modelių, kol vėl neprijungsite.",
   disconnectBodyCurrent:
-    "Dabar ją naudoja {{bot}}. „Novogent“ parinks kitą jūsų prijungtą paslaugą.",
+    "Dabar ją naudoja {{bot}}. „Helpovi“ parinks kitą jūsų prijungtą paslaugą.",
   disconnectFailed: "Nepavyko atjungti „{{name}}“. Bandykite dar kartą.",
   disconnected: "Atjungta: {{name}}",
   pictures: "Leisti Botams kurti paveikslėlius",
@@ -287,7 +287,7 @@ export const accounts: Translated = {
     hide: "Slėpti raktą",
     getAt: "Gauti raktą svetainėje {{host}}",
     privacy:
-      "Raktas perduodamas „Hermes“ kompiuteryje, kurį nustatote. „Novogent“ jo daugiau neparodys.",
+      "Raktas perduodamas „Hermes“ kompiuteryje, kurį nustatote. „Helpovi“ jo daugiau neparodys.",
     connect: "Prijungti",
     checking: "Tikrinamas raktas…",
     rejected: "Raktas netiko. Patikrinkite jį ir bandykite dar kartą.",

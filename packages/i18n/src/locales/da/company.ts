@@ -249,7 +249,7 @@ export const company: Translated = {
     loadError: "Beslutningerne kan ikke hentes lige nu. Tjek, at serveren kører, og prøv igen.",
     search: "Find en beslutning",
     searchHint: "Dine Bots leder her efter lignende sager, før de spørger dig.",
-    forOwner: "Kun en ejer af denne Novogent kan svare på den.",
+    forOwner: "Kun en ejer af denne Helpovi kan svare på den.",
     waiting: "Venter på dig",
     waitingEmpty:
       "Intet venter på dig. Når en Bot har brug for din beslutning, ser du det her og som en notifikation.",
@@ -525,7 +525,7 @@ export const company: Translated = {
       "Alle Bots arbejder efter retningslinjerne. En ændring gælder for en Bot fra dens næste besked.",
     introShort: "Alle Bots arbejder efter retningslinjerne.",
     loadError: "Retningslinjerne kan ikke hentes lige nu. Tjek, at serveren kører, og prøv igen.",
-    neverChanged: "Novogents standard. Ingen har ændret den endnu.",
+    neverChanged: "Helpovis standard. Ingen har ændret den endnu.",
     changedBy: "Ændret af {{name}}, {{when}}",
     changedBySomeone: "Ændret: {{when}}",
     changes: "Se alle ændringer",
@@ -556,8 +556,8 @@ export const company: Translated = {
       personDetail:
         "Alt det, der altid går til en person, se nedenfor. Botten gør først resten af arbejdet færdigt. Så får du mulighederne, dens anbefaling, hvad det koster at vente, og hvad den gør, hvis du ikke svarer.",
       ownWords: "Dine ord",
-      novogentWords: "Novogents formulering",
-      footer: "Lad et niveau stå tomt for at beholde Novogents formulering.",
+      helpoviWords: "Helpovis formulering",
+      footer: "Lad et niveau stå tomt for at beholde Helpovis formulering.",
     },
     spend: {
       title: "Forbrug",
@@ -663,7 +663,7 @@ export const company: Translated = {
         people: "Alle",
         peopleName: "Alle, også folks egne computere",
         peopleFooter:
-          "I desktopappen kan man lade en Bot arbejde på sin egen computer. Novogent spørger én gang for hver Bot.",
+          "I desktopappen kan man lade en Bot arbejde på sin egen computer. Helpovi spørger én gang for hver Bot.",
         workspace: "Fælles",
         workspaceName: "Kun arbejdsområdets fælles computere",
         workspaceFooter:
@@ -675,7 +675,7 @@ export const company: Translated = {
       },
       lead: "Se, hvad der stopper, før du slår det til.",
       promise:
-        "Novogent giver ikke Bots en anden computer eller en sandbox eller browser i skyen. Søgetjenester, forbundne tjenester og en proxy bruger deres egne adresser, og en kommando kan stadig oprette forbindelse til andre steder.",
+        "Helpovi giver ikke Bots en anden computer eller en sandbox eller browser i skyen. Søgetjenester, forbundne tjenester og en proxy bruger deres egne adresser, og en kommando kan stadig oprette forbindelse til andre steder.",
       container:
         "Bruger denne computers internetadresse, men har sin egen browser og ligner en anden enhed.",
       stops: "Det stopper nu",
@@ -693,35 +693,35 @@ export const company: Translated = {
       cards_other: "{{count}} åbne kort venter.",
       machine: "Ingen Bot kan få forbindelse til denne gemte computer.",
       unguarded:
-        "Novogents plugin er slået fra for {{names}}, så reglen kan ikke stoppe kommandoer og browser dér.",
+        "Helpovis plugin er slået fra for {{names}}, så reglen kan ikke stoppe kommandoer og browser dér.",
       unchecked:
-        "Kommandoer og browser kunne ikke tjekkes for {{names}}. Når Novogents plugin ikke kan se, hvor noget kører, afviser det kaldet.",
+        "Kommandoer og browser kunne ikke tjekkes for {{names}}. Når Helpovis plugin ikke kan se, hvor noget kører, afviser det kaldet.",
       proxy: "Trafikken fra denne computer går gennem en proxy. Det ændrer reglen ikke på.",
       turnOn: "Slå til",
       on: "Bots arbejder nu kun på deres egen computer.",
       onWorkspace: "Bots arbejder ikke længere på folks egne computere.",
       off: "Reglen er slået fra. Intet er flyttet eller genstartet.",
       offLater:
-        "Reglen er slået fra, men Hermes tog ikke imod ændringen. Dine Bots bliver ved med at afvise, til Novogent får forbindelse til Hermes igen.",
+        "Reglen er slået fra, men Hermes tog ikke imod ændringen. Dine Bots bliver ved med at afvise, til Helpovi får forbindelse til Hermes igen.",
       changed: "Der er ændret på, hvad der stopper. Se den nye liste, og slå så reglen til.",
       failed: "Reglen kunne ikke ændres. Alt er, som det var. Prøv igen.",
       loadFailed: "Det kunne ikke hentes, hvad der stopper.",
       inForce: "I dette arbejdsområde arbejder Bots kun på deres egen computer.",
       open: "Se reglen",
-      held: "Dine Bots arbejder stadig kun på deres egen computer. Reglen for dette arbejdsområde tillader mere, men i deres Hermes ligger der stadig en regel, som kommer fra en anden Novogent eller har ukendt oprindelse.",
+      held: "Dine Bots arbejder stadig kun på deres egen computer. Reglen for dette arbejdsområde tillader mere, men i deres Hermes ligger der stadig en regel, som kommer fra en anden Helpovi eller har ukendt oprindelse.",
       heldWorkspace:
-        "Dine Bots kan stadig ikke arbejde på folks egne computere. Reglen for dette arbejdsområde er slået fra, men i deres Hermes ligger der stadig en regel, som kommer fra en anden Novogent eller har ukendt oprindelse.",
+        "Dine Bots kan stadig ikke arbejde på folks egne computere. Reglen for dette arbejdsområde er slået fra, men i deres Hermes ligger der stadig en regel, som kommer fra en anden Helpovi eller har ukendt oprindelse.",
       heldAdvice:
-        "Slet den kun, hvis ingen andre arbejdsområder har brug for den. En Novogent, der stadig bruger denne Hermes, lægger sin regel ind igen, næste gang den starter.",
+        "Slet den kun, hvis ingen andre arbejdsområder har brug for den. En Helpovi, der stadig bruger denne Hermes, lægger sin regel ind igen, næste gang den starter.",
       lift: "Slet den regel",
       missing:
         "Reglen for dette arbejdsområde er slået til, men den mangler i den Hermes, dine Bots kører på. Derfor stopper den ikke deres kommandoer og browser.",
       missingOthers:
-        "Reglen for dette arbejdsområde er slået til, men den mangler i den Hermes, dine Bots kører på. Lige nu er det kun en regel fra en anden Novogent eller af ukendt oprindelse, der holder dem tilbage.",
+        "Reglen for dette arbejdsområde er slået til, men den mangler i den Hermes, dine Bots kører på. Lige nu er det kun en regel fra en anden Helpovi eller af ukendt oprindelse, der holder dem tilbage.",
       missingAdvice:
-        "Hvis det er denne Novogent, der kører dine Bots, lægger den reglen ind igen inden for et minut. Bliver advarslen stående, er det nu en anden Novogent, der kører dem: Stop den, eller slå også reglen til dér.",
+        "Hvis det er denne Helpovi, der kører dine Bots, lægger den reglen ind igen inden for et minut. Bliver advarslen stående, er det nu en anden Helpovi, der kører dem: Stop den, eller slå også reglen til dér.",
       unseen:
-        "Reglen for dette arbejdsområde er slået til, men Novogent har ingen forbindelse til den Hermes, dine Bots kører på, og kan ikke se, om reglen findes dér.",
+        "Reglen for dette arbejdsområde er slået til, men Helpovi har ingen forbindelse til den Hermes, dine Bots kører på, og kan ikke se, om reglen findes dér.",
       unseenAdvice: "Tjek, at Hermes er installeret og kører på serveren.",
       lifted: "Den regel er slettet. Dine Bots må igen arbejde på andre computere.",
     },
@@ -743,10 +743,10 @@ export const company: Translated = {
       remove: "Fjern “{{rule}}”",
       removed: "Fjernet. Botterne må gøre det igen.",
       removedLater:
-        "Fjernet her. Den gælder stadig dér, hvor Hermes ikke kan nås, indtil Novogent når den igen.",
+        "Fjernet her. Den gælder stadig dér, hvor Hermes ikke kan nås, indtil Helpovi når den igen.",
       added: "Tilføjet. Den gælder fra næste kald.",
       later:
-        "Tilføjet her. Den gælder ikke overalt endnu: en computer, dine Bots arbejder på, kan ikke nås. Den gælder dér, når Novogent når den.",
+        "Tilføjet her. Den gælder ikke overalt endnu: en computer, dine Bots arbejder på, kan ikke nås. Den gælder dér, når Helpovi når den.",
       failed: "Det kunne ikke gemmes. Prøv igen.",
       full: "Der er allerede 100 regler. Fjern en først.",
       save: "Gem reglen",
@@ -814,7 +814,7 @@ export const company: Translated = {
         goes: "Det ville gå igennem. Ingen regel stopper det.",
         refused: "Det ville blive afvist af “{{rule}}”.",
         unread:
-          "Det ville blive afvist, fordi reglerne ikke kan læses på computeren hos Botterne. Novogent skriver dem igen, næste gang den forbinder.",
+          "Det ville blive afvist, fordi reglerne ikke kan læses på computeren hos Botterne. Helpovi skriver dem igen, næste gang den forbinder.",
         failed: "Hermes svarede ikke. Prøv igen.",
       },
     },
@@ -983,7 +983,7 @@ export const company: Translated = {
     by: "Sat på pause af {{name}}.",
     at: "Sat på pause på serveren · {{time}}.",
     onServer: "Sat på pause på serveren.",
-    holds: "Novogent blokerer nyt arbejde. Det, der allerede er i gang, kan blive gjort færdigt.",
+    holds: "Helpovi blokerer nyt arbejde. Det, der allerede er i gang, kan blive gjort færdigt.",
     paused: "Arbejdsområdet er ved at blive sat på pause.",
     resumed: "Arbejdsområdet er ikke længere på pause.",
     requested: "Pause på vej",
@@ -1027,7 +1027,7 @@ export const company: Translated = {
     lastFooter: "Hver grænse er budgettet, som det var, da {{month}} sluttede.",
     notRecordedTitle: "Sidste måned blev ikke registreret",
     notRecorded:
-      "Novogent gemmer forbruget fra og med den måned, det første gang blev hentet fra dine Bots.",
+      "Helpovi gemmer forbruget fra og med den måned, det første gang blev hentet fra dine Bots.",
     loadError: "Budgettet kan ikke hentes lige nu. Tjek, at serveren kører, og prøv igen.",
     month: "Indtil nu i {{month}}",
     companyMonth: "Budget for arbejdsområdet · {{month}}",
@@ -1069,7 +1069,7 @@ export const company: Translated = {
       "Modellen kører på et abonnement eller har ingen pris, så budgettet kan ikke stoppe den.",
     onPlan: "Abonnement hos {{service}}:",
     footer:
-      "Forbruget er Hermes’ skøn ud fra hver models priser, talt fra første gang Novogent hentede det. Kun ejeren kan ændre budgetter og lade en stoppet Bot arbejde igen.",
+      "Forbruget er Hermes’ skøn ud fra hver models priser, talt fra første gang Helpovi hentede det. Kun ejeren kan ændre budgetter og lade en stoppet Bot arbejde igen.",
     set: "Sæt",
     change: "Ændr",
     resume: "Genoptag",
@@ -1804,13 +1804,13 @@ export const company: Translated = {
       turnedOff: "{{name}} fjernede adgangen til sin computer for {{bot}}",
       used: "{{bot}} brugte computeren hos {{name}} i forbindelse med en besked",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} slog automatiske sikkerhedsopdateringer af Novogent til",
-      automaticOff: "{{name}} slog automatiske sikkerhedsopdateringer af Novogent fra",
-      postponed: "{{name}} udsatte opdateringen til Novogent {{version}}",
-      asked: "{{name}} startede installationen af Novogent {{version}}",
-      installed: "Novogent {{version}} blev installeret og afløste {{from}}",
-      failed: "Novogent {{version}} kunne ikke installeres, og {{from}} kører stadig",
+    helpoviUpdate: {
+      automaticOn: "{{name}} slog automatiske sikkerhedsopdateringer af Helpovi til",
+      automaticOff: "{{name}} slog automatiske sikkerhedsopdateringer af Helpovi fra",
+      postponed: "{{name}} udsatte opdateringen til Helpovi {{version}}",
+      asked: "{{name}} startede installationen af Helpovi {{version}}",
+      installed: "Helpovi {{version}} blev installeret og afløste {{from}}",
+      failed: "Helpovi {{version}} kunne ikke installeres, og {{from}} kører stadig",
     },
     undoneOwnComputerToast: "Fortrudt. Reglen for dette arbejdsområde er slået fra.",
     undoneChannelOwnerToast:
@@ -1829,7 +1829,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} dele er ændret siden eller kunne ikke nås, så de er ikke rullet tilbage.",
     someone: "Nogen",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "hvem der beslutter",
       spendLimitCents: "forbrugsgrænse",

@@ -1,10 +1,10 @@
-import type { ToolPrices } from "@novogent/api/schemas/tool-prices";
-import { connectionName } from "@novogent/core";
-import { useConnectionTools, useToolPriceForm, useToolPrices } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { cn } from "@novogent/ui/lib/utils";
+import type { ToolPrices } from "@helpovi/api/schemas/tool-prices";
+import { connectionName } from "@helpovi/core";
+import { useConnectionTools, useToolPriceForm, useToolPrices } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useId, useState } from "react";
 
 import { ButtonRow, ListGroup, Row } from "@/components/settings/list";

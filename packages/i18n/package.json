@@ -1,5 +1,5 @@
 {
-  "name": "@novogent/i18n",
+  "name": "@helpovi/i18n",
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -19,7 +19,7 @@
     "react-i18next": "catalog:"
   },
   "devDependencies": {
-    "@novogent/config": "workspace:*",
+    "@helpovi/config": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "19.3.3",
     "typescript": "^6.0.3"

@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Koppelingen",
   intro: "Koppelingen die {{name}} voor je kan gebruiken. Je logt bij elke koppeling één keer in.",
   insecure:
-    "Bij de meeste koppelingen kun je alleen inloggen via https of op deze computer. Open Novogent via https om ze te koppelen.",
+    "Bij de meeste koppelingen kun je alleen inloggen via https of op deze computer. Open Helpovi via https om ze te koppelen.",
   search: "Koppelingen zoeken",
   noMatch: "Geen koppelingen gevonden voor “{{query}}”.",
   onBot: "Bij {{name}}",
@@ -38,7 +38,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "{{service}} openen…",
-    signInNote: "Je logt in op de pagina van {{service}} zelf. Novogent ziet je wachtwoord nooit.",
+    signInNote: "Je logt in op de pagina van {{service}} zelf. Helpovi ziet je wachtwoord nooit.",
     openNote: "{{service}} werkt zodra je het toevoegt. Inloggen hoeft niet.",
     signingIn: "Log in op de pagina van {{service}} en kom hier terug.",
     openAgain: "Inlogpagina opnieuw openen",
@@ -71,7 +71,7 @@ export const connections: Translated = {
     partner:
       "{{app}} wordt gekoppeld via Nous Research, de makers van Hermes. Wat een Bot daar leest of wijzigt, loopt via hun servers. Koppelen is gratis.",
     asked:
-      "Zolang een account gekoppeld is, vraagt Novogent ongeveer één keer per uur, en kort voor een routine die het gebruikt, aan Nous Research of het nog is ingelogd. Het leest niets van je e-mail, agenda of berichten.",
+      "Zolang een account gekoppeld is, vraagt Helpovi ongeveer één keer per uur, en kort voor een routine die het gebruikt, aan Nous Research of het nog is ingelogd. Het leest niets van je e-mail, agenda of berichten.",
     signInWith: "Inloggen met {{service}}",
     asking: "Inlogpagina opvragen…",
     waiting:
@@ -169,8 +169,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Bij deze dienst mag Hermes nog niet inloggen.",
     insecure:
-      "Bij deze dienst kun je alleen inloggen via een beveiligd adres. Open Novogent via https om de dienst te koppelen.",
-    returnRefused: "Deze dienst accepteert het adres van Novogent niet.",
+      "Bij deze dienst kun je alleen inloggen via een beveiligd adres. Open Helpovi via https om de dienst te koppelen.",
+    returnRefused: "Deze dienst accepteert het adres van Helpovi niet.",
     expired: "Het inloggen duurde te lang. Probeer het opnieuw.",
     rejected: "Het inloggen is geannuleerd op de pagina van de dienst.",
     failed: "Koppelen is niet gelukt. Probeer het zo opnieuw.",
@@ -205,15 +205,15 @@ export const connections: Translated = {
     title: "Inloggen",
     finishing: "Inloggen afronden…",
     received:
-      "Je bent ingelogd bij {{service}}. Je kunt dit tabblad sluiten en teruggaan naar Novogent.",
-    expired: "Deze inlogpoging is verlopen. Ga terug naar Novogent en koppel {{service}} opnieuw.",
+      "Je bent ingelogd bij {{service}}. Je kunt dit tabblad sluiten en teruggaan naar Helpovi.",
+    expired: "Deze inlogpoging is verlopen. Ga terug naar Helpovi en koppel {{service}} opnieuw.",
     used: "Je was hier al ingelogd. Je kunt dit tabblad sluiten.",
     refused:
       "Iemand anders heeft deze inlogpoging gestart. Koppel {{service}} vanuit je eigen account.",
-    signedOut: "Log in deze browser in bij Novogent en koppel {{service}} opnieuw.",
-    failed: "Het inloggen afronden is niet gelukt. Ga terug naar Novogent en probeer het opnieuw.",
+    signedOut: "Log in deze browser in bij Helpovi en koppel {{service}} opnieuw.",
+    failed: "Het inloggen afronden is niet gelukt. Ga terug naar Helpovi en probeer het opnieuw.",
     denied: "Het inloggen is geannuleerd op de pagina van {{service}}.",
-    goBack: "Terug naar Novogent",
+    goBack: "Terug naar Helpovi",
   },
   card: {
     title_one: "{{name}} wil een koppeling toevoegen",

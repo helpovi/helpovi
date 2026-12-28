@@ -22,7 +22,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "Bot {{name}} ba zai iya shiga taruka a nan ba",
-    body: "Kwamfutarsa, ko sigar add-on na Google Meet da ke ciki, ba ta aiki da wannan. Sabuntawar Novogent na iya dawo da shi.",
+    body: "Kwamfutarsa, ko sigar add-on na Google Meet da ke ciki, ba ta aiki da wannan. Sabuntawar Helpovi na iya dawo da shi.",
   },
   away: "Kwamfutar {{name}} ba ta amsawa yanzu, don haka ba zai iya shiga taro ba.",
   noRight:

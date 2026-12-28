@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Kafa kwamfutoci don Bots ɗinku",
     body: "Kowane Bot zai sami ƙaramar kwamfutarsa a server, kusan 200 MB, wadda ake girkawa sau ɗaya. Sannan za ku iya kallon aikinsu, ku karɓi ragama idan suna buƙatar ku.",
     member:
-      "Bot {{name}} ba shi da kwamfuta tukuna. Wanda ya kafa Novogent zai iya ƙara ta daga wannan shafin.",
+      "Bot {{name}} ba shi da kwamfuta tukuna. Wanda ya kafa Helpovi zai iya ƙara ta daga wannan shafin.",
     whatTitle: "Abin da za a girka",
     what: "Sikirin na kwaikwayo da desktop mai sauƙi (TigerVNC da Xfce) daga package manager na server ɗin kansa. Babu abin da zai fara aiki sai an kunna kwamfutar wani Bot.",
     start: "Kafa",
@@ -186,7 +186,7 @@ export const computer: Translated = {
     needs: {
       docker: "Ana buƙatar Docker ko Podman da aka girka kuma yake aiki a server.",
       dockerUnreachable:
-        "An kasa haɗuwa da Docker daga inda Novogent ke aiki a nan, misali cikin container marar Docker nasa.",
+        "An kasa haɗuwa da Docker daga inda Helpovi ke aiki a nan, misali cikin container marar Docker nasa.",
       ssh: "Ana buƙatar adireshin ɗayar kwamfutar da sunan da za a shiga da shi.",
       modal: "Ana buƙatar mabuɗin asusun Modal a server.",
       daytona: "Ana buƙatar mabuɗin asusun Daytona a server.",

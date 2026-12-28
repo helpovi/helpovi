@@ -1,8 +1,8 @@
-import type { Topic } from "@novogent/api/schemas/topics";
-import { topicsWaiting } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Topic } from "@helpovi/api/schemas/topics";
+import { topicsWaiting } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { ArchiveRestore, ChevronDown, Ellipsis, MessagesSquare, Plus, Trash2 } from "lucide-react";
 import { useRef, useState, type KeyboardEvent } from "react";
@@ -18,7 +18,7 @@ import { TopicFilter } from "./filter";
 import { TopicDrag, useTopicSort } from "./order";
 import { PinMark, SharedMark, StopMark, stopOf, UnreadMark } from "./rail";
 import { TopicRenameField } from "./rename-field";
-import { usePinOrder, useTopicFilter, useTopicName, useTopics } from "@novogent/core/queries";
+import { usePinOrder, useTopicFilter, useTopicName, useTopics } from "@helpovi/core/queries";
 import { useKeeps, useTopicActions } from "./use-topics";
 
 const TopicMenu = deferPopup("menu", () =>

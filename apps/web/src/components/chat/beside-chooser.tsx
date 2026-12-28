@@ -1,6 +1,6 @@
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui/components/button";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui/components/button";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronRight, MessagesSquare, Plus } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
@@ -10,7 +10,7 @@ import { Sheet } from "@/components/bot-page/sheet";
 import { useShell } from "@/components/shell/shell-context";
 import { ListSkeleton, LoadError } from "@/components/states";
 import { SharedMark, StopMark, stopOf } from "@/components/topics/rail";
-import { useTopics, NAMELESS_BOT } from "@novogent/core/queries";
+import { useTopics, NAMELESS_BOT } from "@helpovi/core/queries";
 import { useStartTopic, useTopicName } from "@/components/topics/use-topics";
 import { orpc } from "@/utils/orpc";
 

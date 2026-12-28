@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
 import { inArray } from "drizzle-orm";
 
 /** The names of the people behind `ids`, by id; an empty id and an account that is gone have none. */

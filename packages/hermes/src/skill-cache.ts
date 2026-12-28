@@ -26,8 +26,8 @@ import { inTurn } from "./skills";
 // Hermes scans hidden directories too. Its distribution swap directory is explicitly excluded
 // from skills.external_dirs discovery (agent/skill_utils.py).
 const STAGING = ".hermes-dist";
-const CACHE = "novogent-company";
-const OWNER = ".novogent-skill-cache";
+const CACHE = "helpovi-company";
+const OWNER = ".helpovi-skill-cache";
 const DOCUMENT = "SKILL.md";
 const digest = (content: string) => createHash("sha256").update(content).digest("hex");
 const unsafe = () => new SkillRefused("The skill folder cannot be shared safely.");
@@ -286,7 +286,7 @@ export async function applySkillCache(hub: HermesHub, bundles: SkillBundle[]): P
     if (previous === version || (!previous && !incoming.length)) return;
     const staging = join(root, STAGING);
     if (!(await directory(staging))) await mkdir(staging);
-    const swap = await mkdtemp(join(staging, "novogent-"));
+    const swap = await mkdtemp(join(staging, "helpovi-"));
     const next = join(swap, "next");
     const backup = join(swap, "previous");
     let recover = false;

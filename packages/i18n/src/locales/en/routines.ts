@@ -74,7 +74,7 @@ export const routines = {
     unread: "Runs less often, because nobody has read it since {{date}}",
     unreadPaused: "Paused, because nobody has read it since {{date}}",
     unreadHelp:
-      "It runs at its usual times again once somebody opens a result or the Bot’s chat, and then once at once for what was left out. Novogent keeps that somebody read, never who.",
+      "It runs at its usual times again once somebody opens a result or the Bot’s chat, and then once at once for what was left out. Helpovi keeps that somebody read, never who.",
     asBefore: "Run as before",
     skip: "Skip this run",
     skipFor: "Skip this run of {{routine}}",
@@ -323,7 +323,7 @@ export const routines = {
     watches: "Watches",
     watchesPage: "{{page}}. A run wakes the Bot only when this page changed.",
     runsFirst: "Runs first",
-    runsFirstOutside: "{{file}} (set outside Novogent)",
+    runsFirstOutside: "{{file}} (set outside Helpovi)",
     runsFirstChanged:
       "The file, or one beside it, changed after it was set, so it doesn’t run until an owner saves it again.",
     afterChanges: {

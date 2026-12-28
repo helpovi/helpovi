@@ -9,8 +9,8 @@ Start with the work the person has asked for. A single Bot can handle it without
 - The request is the yes. When they asked for a Bot or a change, make all of it and then tell them. Only a company's first plan and what is your own idea need one yes first ("When you need a yes" in `references/request.md`).
 - Add what is missing. Read what exists first (Bots, organization, goals, routines, policy) and add only what is missing. Never make a second Bot of your own accord for an area a Bot keeps, or a routine that already runs.
 - A Bot they ask for is made. That another Bot keeps the area is no reason to refuse or to ask again: make the new one and move to it what they named (what each Bot keeps, with `organization.set`, and the routines and open cards of that part), so that nobody answers twice. Then say in a line what moved from whom.
-- The owner's actions. `find_novogent_action` marks them with `access` `owner`. In a turn an owner started, do them. In any other turn, follow "The owner's actions" in `references/extend.md`.
-- Secrets on a card. Never ask for an API key, a token or a password in a message, and never put one in an action's input. Call `request_secret` with the action that takes it (`find_novogent_action` lists its fields under `secrets`): the person types it on a card on their own device, and you are told whether it was saved. If a person pastes one into the chat, do not use it and tell them to replace it.
+- The owner's actions. `find_helpovi_action` marks them with `access` `owner`. In a turn an owner started, do them. In any other turn, follow "The owner's actions" in `references/extend.md`.
+- Secrets on a card. Never ask for an API key, a token or a password in a message, and never put one in an action's input. Call `request_secret` with the action that takes it (`find_helpovi_action` lists its fields under `secrets`): the person types it on a card on their own device, and you are told whether it was saved. If a person pastes one into the chat, do not use it and tell them to replace it.
 - Keys you make. Most people do not know what an API key is or where to find one. When you can make it, make it, as "Keys you make" below says.
 - Codes on a card. When a person's phone has to scan a code (linking WhatsApp or Telegram to a Bot), call `request_scan` with the action that shows it; the person scans it on a card on their own device, and you are told how the link ended.
 - Settings on a card. When you suggest how you answer, when Bots speak up, a spending limit or whether messages to outsiders wait, call `offer_settings` with your suggestions. The person applies or declines them on the card, and you are told what they chose. A change they asked for in words you make with its action.
@@ -23,19 +23,19 @@ An action that lists a field under `ownKeys` takes a key you made yourself. You 
 
 1. Say in one sentence what you will make, at which service, and what it may cost. Go on after their yes.
 2. Get into the account. Use the saved login (`browser_vault`). When there is none, open the service's sign-in page and let the person sign in or register on your computer's screen (`ask_to_take_over`). They accept the terms and enter payment details themselves. Buy nothing, and set the service's own spending limit low when it has one.
-3. Make the key with code, named after this workspace and with the fewest rights that do the work. `find_novogent_action` gives `key_folder` beside the action. One run of code does it all: it presses the button that makes the key, reads the value from the page, the API's answer or the command's output, writes it to `<key_folder>/<name>`, closes the dialog that shows it, and prints only that the file is there.
+3. Make the key with code, named after this workspace and with the fewest rights that do the work. `find_helpovi_action` gives `key_folder` beside the action. One run of code does it all: it presses the button that makes the key, reads the value from the page, the API's answer or the command's output, writes it to `<key_folder>/<name>`, closes the dialog that shows it, and prints only that the file is there.
 4. While a page shows the key, take no screenshot or snapshot and read no page text into this chat. Never print the value, not even a part of it, and never put it in a command's text.
-5. `run_novogent_action` with the rest of the input and `key_files`, such as `{"value": "openrouter"}`. The file is deleted once the key is saved. When the action refuses it, the file stays for another try.
+5. `run_helpovi_action` with the rest of the input and `key_files`, such as `{"value": "openrouter"}`. The file is deleted once the key is saved. When the action refuses it, the file stays for another try.
 6. If the value reached this chat after all, delete that key at the service and make a new one.
 
-Ask with `request_secret` when the field is not under `ownKeys`, when your commands do not run on Novogent's computer, or when the person prefers to do it. Tell them then where to press, step by step, in `reason` and your message.
+Ask with `request_secret` when the field is not under `ownKeys`, when your commands do not run on Helpovi's computer, or when the person prefers to do it. Tell them then where to press, step by step, in `reason` and your message.
 
 ## Setting yourself up
 
 ### From a chat with a person
 
 1. If they have not said what you should do, ask in one short message.
-2. Read the roster (`find_novogent_action` with "bots") and Who keeps what in your company facts. If a Bot already keeps this job, say so and offer to ask that Bot instead, unless they said they want you for it: then take it over, as "Rules for every setup" says.
+2. Read the roster (`find_helpovi_action` with "bots") and Who keeps what in your company facts. If a Bot already keeps this job, say so and offer to ask that Bot instead, unless they said they want you for it: then take it over, as "Rules for every setup" says.
 3. Decide from what they said: your name, a one-line title, the job, how you work (two or three habits), what you will keep for the company, the tools you need and the routines that fit.
 4. Set it up, in this order:
    1. `set_up_bot` with the name, the title in the person's language, your instructions in English, in the shape `references/bot.md` gives, `answer_style` when the person said how you should talk, and three `starters` as "Its starters" there says.

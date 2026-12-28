@@ -21,7 +21,7 @@ class RulesTest(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
-        (self.root / "novogent").mkdir()
+        (self.root / "helpovi").mkdir()
         self.server = mock.Mock(return_value=answer("- Prices: with VAT"))
         self.run_of = mock.Mock(return_value=None)
         for owner, name, value in (

@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} šeit nevar pievienoties zvaniem",
-    body: "Tā dators vai Google Meet spraudņa versija tajā ar to nedarbojas. Novogent atjauninājums to var atgriezt.",
+    body: "Tā dators vai Google Meet spraudņa versija tajā ar to nedarbojas. Helpovi atjauninājums to var atgriezt.",
   },
   away: "Dators, kurā strādā {{name}}, pašlaik neatbild, tāpēc Bots nevar pievienoties zvanam.",
   noRight:

@@ -5,7 +5,7 @@ export const localModels: Translated = {
   intro: "በሚያዋቅሩት ኮምፒውተር ላይ ሞዴል ያስኬዱ። የግል እና ነፃ ነው፤ ግን ከአብዛኞቹ የመስመር ላይ አገልግሎቶች ይዘገያል።",
   loadError: "አሁን ከHermes ጋር መገናኘት አልተቻለም። እየሠራ መሆኑን ያረጋግጡና እንደገና ይሞክሩ።",
   unsupported: "ይህ የHermes ስሪት በዚህ ኮምፒውተር ላይ ሞዴሎችን ማስኬድ አይችልም።",
-  readOnly: "እነዚህን ሞዴሎች መቀየር የሚችሉት Novogentን ያዋቀሩት ሰው ብቻ ናቸው።",
+  readOnly: "እነዚህን ሞዴሎች መቀየር የሚችሉት Helpoviን ያዋቀሩት ሰው ብቻ ናቸው።",
   empty: "Hermes ለዚህ ኮምፒውተር የሚያቀርበው ሞዴል የለውም።",
   machine: "ይህ ኮምፒውተር",
   graphics: "ግራፊክስ",

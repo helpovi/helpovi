@@ -1,5 +1,5 @@
-import type { Rules, RuleSaved, RuleScope, RuleView } from "@novogent/api/schemas/rules";
-import { useTranslation } from "@novogent/i18n";
+import type { Rules, RuleSaved, RuleScope, RuleView } from "@helpovi/api/schemas/rules";
+import { useTranslation } from "@helpovi/i18n";
 import { isDefinedError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
 import { useState } from "react";

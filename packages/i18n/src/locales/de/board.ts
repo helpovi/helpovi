@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Hier ablegen",
   cardMenu: "Optionen für {{title}}",
   loadError: "Das Board konnte nicht geladen werden.",
-  unreachable: "Das Board ist gerade nicht erreichbar. Novogent versucht es weiter.",
+  unreachable: "Das Board ist gerade nicht erreichbar. Helpovi versucht es weiter.",
   offline: "Einige Boards sind nicht erreichbar. Es fehlen vielleicht Aufgaben in der Liste.",
   tasksUnavailable: "Aufgaben nicht verfügbar",
   unknownBot: "Unbekannter Bot",
@@ -313,7 +313,7 @@ export const board: Translated = {
       "Zurückgeschickt. Rückgängig stellt die Aufgaben wieder an ihren alten Platz, setzt aber angehaltene Arbeit nicht fort.",
     undone: "Die Aufgaben sind wieder an ihrem alten Platz",
     undoUnread:
-      "Diese Aufgabe ist wieder erledigt. Novogent konnte nicht sehen, welche späteren Aufgaben von vorn begonnen haben, also prüfe das Board.",
+      "Diese Aufgabe ist wieder erledigt. Helpovi konnte nicht sehen, welche späteren Aufgaben von vorn begonnen haben, also prüfe das Board.",
     undoPart_one: "Eine Aufgabe konnte nicht zurückgesetzt werden. Prüfe sie auf dem Board.",
     undoPart_other:
       "{{count}} Aufgaben konnten nicht zurückgesetzt werden. Prüfe sie auf dem Board.",

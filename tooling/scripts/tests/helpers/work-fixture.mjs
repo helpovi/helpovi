@@ -24,7 +24,7 @@ afterEach(() => {
 });
 
 export const fixture = () => {
-  const root = mkdtempSync(join(tmpdir(), "novogent-work-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-work-"));
   roots.push(root);
   mkdirSync(join(root, "docs/work/tasks"), { recursive: true });
   mkdirSync(join(root, "docs/work/plans"), { recursive: true });

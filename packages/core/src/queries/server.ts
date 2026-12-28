@@ -1,7 +1,7 @@
-import { companyMain } from "@novogent/api/schemas/bot-id";
-import type { ConfigIssues, LogLevelChoice, LogSource } from "@novogent/api/schemas/health";
-import type { Pressure, ServerStatus } from "@novogent/api/schemas/settings";
-import { useTranslation } from "@novogent/i18n";
+import { companyMain } from "@helpovi/api/schemas/bot-id";
+import type { ConfigIssues, LogLevelChoice, LogSource } from "@helpovi/api/schemas/health";
+import type { Pressure, ServerStatus } from "@helpovi/api/schemas/settings";
+import { useTranslation } from "@helpovi/i18n";
 import {
   onlineManager,
   skipToken,
@@ -21,7 +21,7 @@ import { useAccessStatus, useFormat, type HealthTone } from "./settings.ts";
 
 const quietly = { meta: { ownErrorState: true } } as const;
 
-/** The primary's repair and Novogent log still work when its Hermes cannot supply a roster. */
+/** The primary's repair and Helpovi log still work when its Hermes cannot supply a roster. */
 export function useServerHomeOf(home: string, roster: RosterState, choice: HomeChoiceState) {
   const primary = home === "primary";
   const options = new Map(choice.options);
@@ -272,7 +272,7 @@ const SEARCH_REST_MS = 300;
 export const isErrorLine = (line: string) => / (ERROR|CRITICAL) /.test(line);
 
 /**
- * The newest lines of Hermes's logs, each Bot's, and of Novogent's own server where its
+ * The newest lines of Hermes's logs, each Bot's, and of Helpovi's own server where its
  * installation keeps one: the log, the Bot, the lowest level and words to look for narrow them.
  */
 export function useServerLog({ choice, primary, bots, defaultBot }: ServerHome) {

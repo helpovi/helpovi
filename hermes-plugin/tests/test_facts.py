@@ -17,7 +17,7 @@ BORA = "b~" + "b" * 32
 class FactsTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
-        self.folder = self.root / "novogent"
+        self.folder = self.root / "helpovi"
         self.folder.mkdir()
         before = (company._root, company._profile)
         company._root, company._profile = lambda: self.root, lambda: "ada"

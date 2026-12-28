@@ -1,24 +1,24 @@
 import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 
-import type { Session } from "@novogent/auth";
-import { grantSoleOwner } from "@novogent/auth/bot-access";
-import { deleteShared } from "@novogent/auth/shared-conversations";
-import type { Database } from "@novogent/db";
-import { openOwner } from "@novogent/auth/people";
-import { session, user } from "@novogent/db/schema/auth";
-import { decision, operatingPolicy } from "@novogent/db/schema/company";
-import { workLink } from "@novogent/db/schema/goals";
+import type { Session } from "@helpovi/auth";
+import { grantSoleOwner } from "@helpovi/auth/bot-access";
+import { deleteShared } from "@helpovi/auth/shared-conversations";
+import type { Database } from "@helpovi/db";
+import { openOwner } from "@helpovi/auth/people";
+import { session, user } from "@helpovi/db/schema/auth";
+import { decision, operatingPolicy } from "@helpovi/db/schema/company";
+import { workLink } from "@helpovi/db/schema/goals";
 import {
   botBinding,
   hermesDirectory,
   hermesInstallation,
   hermesPeer,
   hermesTrustEvent,
-} from "@novogent/db/schema/installations";
-import { orgMember } from "@novogent/db/schema/organization";
-import { sharedConversation, sharedConversationBot } from "@novogent/db/schema/shared";
-import { groups } from "@novogent/hermes";
-import type { ReplacementProof } from "@novogent/installer/companion-config";
+} from "@helpovi/db/schema/installations";
+import { orgMember } from "@helpovi/db/schema/organization";
+import { sharedConversation, sharedConversationBot } from "@helpovi/db/schema/shared";
+import { groups } from "@helpovi/hermes";
+import type { ReplacementProof } from "@helpovi/installer/companion-config";
 import { ORPCError } from "@orpc/server";
 import { and, eq, gt, inArray, isNull, or } from "drizzle-orm";
 
@@ -28,7 +28,7 @@ import { BindingError, registerPeer } from "./bindings";
 import { hostTarget } from "./callbacks";
 import { enrolledKey, pairingKeys, type Greeting, type MachineEntry } from "./handshake";
 import type { CompanyHermes, CompanySource } from "./installations";
-import type { Tx } from "@novogent/db/audit";
+import type { Tx } from "@helpovi/db/audit";
 import type { RemoteHome } from "./remote";
 import { revokeRoomPeers } from "./room-peers";
 import { requireNoOtherComputer } from "./work-place";
@@ -592,7 +592,7 @@ export class Enrollment {
 
   /**
    * Stops the rounds of every group with a Bot of the machine. Hermes sends a round's turns to the
-   * machine itself, so closing Novogent's link does not end them.
+   * machine itself, so closing Helpovi's link does not end them.
    */
   private async stopGroups(id: string): Promise<groups.HermesRoom[]> {
     const [seated] = await this.db

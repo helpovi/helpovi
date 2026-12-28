@@ -159,7 +159,7 @@ test("setting a service up writes its values, picks it and turns the toolset on 
       ["PUT", "/api/tools/toolsets/browser", "bora", { enabled: true }],
       [
         "POST",
-        "/api/plugins/novogent/tools/routines",
+        "/api/plugins/helpovi/tools/routines",
         undefined,
         { profile: "bora", name: "browser", enabled: true },
       ],

@@ -12,9 +12,9 @@ import {
 import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
-import { reloadPlugins } from "@novogent/hermes/control";
-import { HERMES_TESTED_INSTALL, hermesProcessEnv, hermesRoot } from "@novogent/hermes/install";
-import { relinkPlugins } from "@novogent/hermes/plugin-links";
+import { reloadPlugins } from "@helpovi/hermes/control";
+import { HERMES_TESTED_INSTALL, hermesProcessEnv, hermesRoot } from "@helpovi/hermes/install";
+import { relinkPlugins } from "@helpovi/hermes/plugin-links";
 import { z } from "zod";
 
 import { inspectHome } from "../detect/hermes";
@@ -24,7 +24,7 @@ import type { HermesChoice } from "../state";
 import type { Ui } from "../ui";
 
 // Hermes is installed and updated only through its own installer and `hermes update`
-// (AGENTS.md "Hermes first, for capabilities"); Novogent never copies or patches it.
+// (AGENTS.md "Hermes first, for capabilities"); Helpovi never copies or patches it.
 
 /** Hermes's own page of its installer, for a person who installs Hermes themselves. */
 const INSTALLER = {
@@ -40,11 +40,11 @@ type InstallScript = keyof typeof HERMES_TESTED_INSTALL.sha256;
 const installScript = (): InstallScript =>
   process.platform === "win32" ? "install.ps1" : "install.sh";
 
-/** The install script of the Hermes release Novogent was tested with, which Novogent itself runs. */
+/** The install script of the Hermes release Helpovi was tested with, which Helpovi itself runs. */
 export const testedInstallerUrl = () =>
   `https://raw.githubusercontent.com/NousResearch/hermes-agent/${HERMES_TESTED_INSTALL.commit}/scripts/${installScript()}`;
 
-/** Hermes's install script could not be had, or is not the one Novogent expects; nothing ran. */
+/** Hermes's install script could not be had, or is not the one Helpovi expects; nothing ran. */
 export class InstallerDownloadError extends Error {
   override name = "InstallerDownloadError";
   constructor(
@@ -84,7 +84,7 @@ function hermesInPlace(env: NodeJS.ProcessEnv = process.env): boolean {
 
 /**
  * Runs Hermes's own installer where the person follows it (`ui.attach`), so its progress and any
- * question it asks reach them. `--non-interactive` leaves the model sign-in to Novogent's welcome.
+ * question it asks reach them. `--non-interactive` leaves the model sign-in to Helpovi's welcome.
  * A new Hermes gets the tested release. One already in that folder is never pinned, because a pin
  * would move a newer one back: there Hermes's installer decides, and it only moves forward.
  */
@@ -96,7 +96,7 @@ export async function installHermes(
   const script = await downloadInstaller(sha256[installScript()]);
   const pin = hermesInPlace() ? null : HERMES_TESTED_INSTALL.commit;
   // A new folder of this account each time: a name another account can guess, it can fill first.
-  const folder = mkdtempSync(join(tmpdir(), "novogent-hermes-installer-"));
+  const folder = mkdtempSync(join(tmpdir(), "helpovi-hermes-installer-"));
   try {
     if (process.platform === "win32") {
       const file = join(folder, "install.ps1");
@@ -203,8 +203,8 @@ export async function prepareHome(choice: HermesChoice, cwd: string): Promise<vo
 }
 
 /**
- * Links the package's `hermes-plugin/` into the home's main profile as `plugins/novogent` and turns
- * it on, as `pnpm dev:setup-hermes` does for the development home. A link Novogent made before is
+ * Links the package's `hermes-plugin/` into the home's main profile as `plugins/helpovi` and turns
+ * it on, as `pnpm dev:setup-hermes` does for the development home. A link Helpovi made before is
  * repointed; a real folder there (someone's own copy) is left alone and reported.
  */
 export async function installPlugin(
@@ -212,7 +212,7 @@ export async function installPlugin(
   source: string,
   cwd?: string,
 ): Promise<"linked" | "kept-folder"> {
-  const link = join(hermesRoot({ home: choice.home ?? undefined }), "plugins", "novogent");
+  const link = join(hermesRoot({ home: choice.home ?? undefined }), "plugins", "helpovi");
   if (choice.mode === "existing") assertCompanyPath(dirname(link));
   mkdirSync(dirname(link), { recursive: true });
   let state: "absent" | "link" | "folder" = "absent";
@@ -228,7 +228,7 @@ export async function installPlugin(
   }
   if (state === "absent")
     symlinkSync(source, link, process.platform === "win32" ? "junction" : "dir");
-  const result = await run(choice.bin, ["plugins", "enable", "novogent"], {
+  const result = await run(choice.bin, ["plugins", "enable", "helpovi"], {
     env: envOf(choice),
     cwd,
     timeoutMs: 120_000,
@@ -238,9 +238,9 @@ export async function installPlugin(
   return "linked";
 }
 
-/** The Bots whose running gateway loaded Novogent's plugin again, had none, or kept the old one. */
+/** The Bots whose running gateway loaded Helpovi's plugin again, had none, or kept the old one. */
 /**
- * Prepares the Hermes home and turns Novogent's plugin on in it from the installed version
+ * Prepares the Hermes home and turns Helpovi's plugin on in it from the installed version
  * (`current`), where the person follows both, as onboard and repair do.
  */
 export async function readyHome(ui: Ui, choice: HermesChoice, workspace: string, current: string) {
@@ -270,7 +270,7 @@ export interface PluginReloads {
  * plugin again (Hermes's `reload-plugins`), so its new hooks serve now instead of after the
  * gateway's next restart.
  */
-export async function reloadNovogentPlugin(
+export async function reloadHelpoviPlugin(
   home: string | null,
   lockDir?: string | null,
 ): Promise<PluginReloads> {
@@ -293,15 +293,15 @@ function readlinkSafe(link: string): string | null {
   }
 }
 
-/** Whether the Hermes home is Novogent's own, whose gateway stops when Novogent stops. */
+/** Whether the Hermes home is Helpovi's own, whose gateway stops when Helpovi stops. */
 export const isOwnHome = (choice: Pick<HermesChoice, "mode" | "home">) =>
   choice.mode === "separate" && choice.home !== null;
 
 /**
- * Stops the gateway of Novogent's own Hermes home through Hermes (`gateway stop`), live turns
- * included, as stopping or removing Novogent means; a restart leaves it running. A person's own
+ * Stops the gateway of Helpovi's own Hermes home through Hermes (`gateway stop`), live turns
+ * included, as stopping or removing Helpovi means; a restart leaves it running. A person's own
  * home keeps its gateway: their own clients may use it, and Hermes ends one it started once idle.
- * Null when the home is not Novogent's own.
+ * Null when the home is not Helpovi's own.
  */
 export async function stopOwnGateway(choice: HermesChoice) {
   if (!isOwnHome(choice)) return null;
@@ -378,7 +378,7 @@ export async function refreshGatewayService(
 
 /**
  * Hermes's gateway as a service of its own (`hermes gateway install`), so routines keep running and
- * a Novogent restart never ends a turn. `--if-missing` keeps a service the home already has and a
+ * a Helpovi restart never ends a turn. `--if-missing` keeps a service the home already has and a
  * decline the person recorded; the refresh then updates a service an older Hermes installed.
  */
 export async function settleGatewayService(choice: HermesChoice) {

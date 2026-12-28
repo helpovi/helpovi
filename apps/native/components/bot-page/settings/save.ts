@@ -1,4 +1,4 @@
-import { useApi, useSettingSave } from "@novogent/core/queries";
+import { useApi, useSettingSave } from "@helpovi/core/queries";
 
 /** Saves one setting of a Bot, says when it starts, and takes it back from the receipt. */
 export function useSaveSetting(botId: string) {

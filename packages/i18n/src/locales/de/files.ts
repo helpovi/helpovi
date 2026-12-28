@@ -290,7 +290,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF und Folien",
     intro:
-      "Dann zeigt Novogent Folien in der App und speichert Berichte als Word- und PDF-Dateien, und Bots sehen sich ihre Dokumente an, bevor sie sie übergeben.",
+      "Dann zeigt Helpovi Folien in der App und speichert Berichte als Word- und PDF-Dateien, und Bots sehen sich ihre Dokumente an, bevor sie sie übergeben.",
     open: "Einrichten",
     size: "Dabei werden etwa {{size}} auf den Server geladen, und dort müssen 3 GB frei sein. Es kostet nichts.",
     small: "Dabei werden ein paar kleine Programme auf den Server geladen. Es kostet nichts.",
@@ -315,10 +315,10 @@ export const files: Translated = {
       try: "Es ist da, aber ein Probelauf hat kein Dokument ergeben.",
     },
     byBot:
-      "Folien und PDF-Dateien brauchen LibreOffice, ein kostenloses Programm, das Novogent nicht selbst auf diesen Server bringen kann. {{main}} kann sich darum kümmern.",
+      "Folien und PDF-Dateien brauchen LibreOffice, ein kostenloses Programm, das Helpovi nicht selbst auf diesen Server bringen kann. {{main}} kann sich darum kümmern.",
     ask: "{{main}} fragen",
     draft:
-      "Installiere LibreOffice auf diesem Server, damit Novogent Folien anzeigen und PDF-Dateien speichern kann. Das Programm heißt soffice.",
+      "Installiere LibreOffice auf diesem Server, damit Helpovi Folien anzeigen und PDF-Dateien speichern kann. Das Programm heißt soffice.",
   },
   archive: {
     counting: "Die Dateien werden gezählt…",
@@ -346,7 +346,7 @@ export const files: Translated = {
       locked:
         "{{name}} ist mit einem Passwort geschützt. Entpacke die Datei auf deinem Computer und lade die Dateien hoch.",
       broken:
-        "{{name}} ist beschädigt oder kein ZIP, das Novogent lesen kann. Nichts wurde behalten.",
+        "{{name}} ist beschädigt oder kein ZIP, das Helpovi lesen kann. Nichts wurde behalten.",
       failed: "{{name}} konnte nicht entpackt werden. Nichts wurde behalten.",
     },
   },
@@ -476,8 +476,8 @@ export const files: Translated = {
     backUnnamed: "Zur Version zurückgekehrt ({{when}})",
     tooLarge: "zu groß zum Aufbewahren, daher nur aufgelistet",
     onlyListed:
-      "Mit {{size}} ist diese Datei zu groß, als dass Novogent eine Kopie behalten könnte.",
-    note: "Novogent behält die letzten {{max}} Versionen {{days}} Tage lang, auch nachdem die Datei selbst gelöscht wurde, und Backups enthalten sie. Nur die Personen dieses Chats können sie öffnen.",
+      "Mit {{size}} ist diese Datei zu groß, als dass Helpovi eine Kopie behalten könnte.",
+    note: "Helpovi behält die letzten {{max}} Versionen {{days}} Tage lang, auch nachdem die Datei selbst gelöscht wurde, und Backups enthalten sie. Nur die Personen dieses Chats können sie öffnen.",
     others: "Auch übergeben",
     othersNote: "Dateien mit fast gleichem Namen, die der Bot an anderer Stelle gespeichert hat.",
     use: "Diese Version nutzen",
@@ -487,12 +487,11 @@ export const files: Translated = {
     forget: "Versionen löschen",
     forgotten: "Die Versionen sind gelöscht.",
     forgetFailed: "Die Versionen konnten nicht gelöscht werden.",
-    missing:
-      "Novogent hat keine Versionen dieser Datei mehr, oder du kannst den Chat nicht öffnen.",
+    missing: "Helpovi hat keine Versionen dieser Datei mehr, oder du kannst den Chat nicht öffnen.",
     loadError: "Die Versionen dieser Datei konnten nicht gelesen werden.",
     confirm: {
       title: "Versionen von {{name}} löschen?",
-      text: "Jede Version, die Novogent behalten hat, wird endgültig gelöscht. Die Datei selbst bleibt, wo der Bot sie gespeichert hat. Früher erstellte Backups haben die Versionen noch.",
+      text: "Jede Version, die Helpovi behalten hat, wird endgültig gelöscht. Die Datei selbst bleibt, wo der Bot sie gespeichert hat. Früher erstellte Backups haben die Versionen noch.",
       cancel: "Behalten",
       confirm: "Versionen löschen",
     },
@@ -506,7 +505,7 @@ export const files: Translated = {
     },
     space: {
       title: "Platz für Dateiversionen",
-      note: "Novogent behält Versionen der Dateien, die Bots übergeben. Gerade belegt: {{used}}. Ist der Platz voll, verschwinden die ältesten zuerst.",
+      note: "Helpovi behält Versionen der Dateien, die Bots übergeben. Gerade belegt: {{used}}. Ist der Platz voll, verschwinden die ältesten zuerst.",
       nothing: "nichts",
       failed: "Der Platz konnte nicht geändert werden.",
     },

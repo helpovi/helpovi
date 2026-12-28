@@ -1,7 +1,7 @@
-import * as zones from "@novogent/api/schemas/time-zone";
-import { addDays, isZone, weekdayOf, type WallClock } from "@novogent/api/schemas/time-zone";
+import * as zones from "@helpovi/api/schemas/time-zone";
+import { addDays, isZone, weekdayOf, type WallClock } from "@helpovi/api/schemas/time-zone";
 
-// The clock of the person reading. Every time Novogent shows, and every time a person types, is on
+// The clock of the person reading. Every time Helpovi shows, and every time a person types, is on
 // it: their own time zone when they chose one, the device's otherwise. The app sets it once, from
 // the person's account; formats made here follow a later change by themselves, and what already
 // stands on screen is drawn again by `onReaderZone`. A time on another clock (a routine's own zone,

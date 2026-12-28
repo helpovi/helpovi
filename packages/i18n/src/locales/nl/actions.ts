@@ -6,9 +6,9 @@ export const actions: Translated = {
   openNote_other: "De afgelopen {{count}} dagen",
   title: "Wat {{name}} heeft gedaan",
   intro_one:
-    "Welke tools {{name}} heeft gebruikt en wanneer, met de nieuwste bovenaan. Novogent bewaart alleen een korte samenvatting, {{count}} dag lang.",
+    "Welke tools {{name}} heeft gebruikt en wanneer, met de nieuwste bovenaan. Helpovi bewaart alleen een korte samenvatting, {{count}} dag lang.",
   intro_other:
-    "Welke tools {{name}} heeft gebruikt en wanneer, met de nieuwste bovenaan. Novogent bewaart alleen een korte samenvatting, {{count}} dagen lang.",
+    "Welke tools {{name}} heeft gebruikt en wanneer, met de nieuwste bovenaan. Helpovi bewaart alleen een korte samenvatting, {{count}} dagen lang.",
   empty_one: "{{name}} heeft de afgelopen dag geen tools gebruikt.",
   empty_other: "{{name}} heeft de afgelopen {{count}} dagen geen tools gebruikt.",
   loadFailed: "Het lukt nu niet om te laden wat {{name}} heeft gedaan.",

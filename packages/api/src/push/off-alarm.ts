@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 
-import { openOwner } from "@novogent/auth/people";
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { notificationSetting } from "@novogent/db/schema/notifications";
-import { serverBeat, serverOutage } from "@novogent/db/schema/server";
+import { openOwner } from "@helpovi/auth/people";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { notificationSetting } from "@helpovi/db/schema/notifications";
+import { serverBeat, serverOutage } from "@helpovi/db/schema/server";
 import { and, desc, eq, gt, lt } from "drizzle-orm";
 
 import { readAppearance } from "../company/appearance";

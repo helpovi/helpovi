@@ -1,18 +1,18 @@
-import { ANSWER_LENGTHS, ANSWER_TONES } from "@novogent/api/schemas/bots";
-import { adviceSchema } from "@novogent/api/schemas/company";
+import { ANSWER_LENGTHS, ANSWER_TONES } from "@helpovi/api/schemas/bots";
+import { adviceSchema } from "@helpovi/api/schemas/company";
 import {
   OPEN_ANSWERS,
   type OfferAnswer,
   type SettingChoice,
-} from "@novogent/api/schemas/settings-offers";
-import { offeredSpend } from "@novogent/core";
-import { useNumbers, useOfferRequest } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Select } from "@novogent/ui-native/components/select";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/api/schemas/settings-offers";
+import { offeredSpend } from "@helpovi/core";
+import { useNumbers, useOfferRequest } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { SlidersHorizontal } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { View } from "react-native";

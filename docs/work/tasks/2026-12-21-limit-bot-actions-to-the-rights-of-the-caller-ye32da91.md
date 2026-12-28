@@ -68,17 +68,17 @@ Keep autonomous routines within their own recorded scope. Preserve existing budg
 
 ## Verification
 
-Test the real `find_novogent_action` and `run_novogent_action` entry points with independent turns, a queued retry and an owner-only operation. Assert the resulting change on success and count downstream calls on denial. Run the affected API tests and `pnpm hermes:plugin` with the development fixtures.
+Test the real `find_helpovi_action` and `run_helpovi_action` entry points with independent turns, a queued retry and an owner-only operation. Assert the resulting change on success and count downstream calls on denial. Run the affected API tests and `pnpm hermes:plugin` with the development fixtures.
 
 ## Evidence
 
-- **Identity and target.** `packages/api/src/company/origin.test.ts` calls the plugin's entry (`executePlugin`) for `find_novogent_action`, `run_novogent_action`, `assign_work`, `check_authority` and `note_work`. Two people's turns on one Bot, sent together, each change their own setting. `pnpm smoke bot-actions` (3 of 3) does the same on the development Hermes: the owner's request changes the company's colour and is recorded as asked by them.
+- **Identity and target.** `packages/api/src/company/origin.test.ts` calls the plugin's entry (`executePlugin`) for `find_helpovi_action`, `run_helpovi_action`, `assign_work`, `check_authority` and `note_work`. Two people's turns on one Bot, sent together, each change their own setting. `pnpm smoke bot-actions` (3 of 3) does the same on the development Hermes: the owner's request changes the company's colour and is recorded as asked by them.
 - **Discovery and direct execution.** The same file searches as a member: an owner's action comes back without its input and with the reason, an action leaves the search as soon as the right is taken away, and running it by name is refused. The smoke spec refuses a member's request for the owner's setting.
 - **Concurrent turns and hand-over.** A call from the owner's ended turn that arrives in a member's turn acts for nobody. A card records who gave it (`board.test.ts`), and its worker has that person's rights only while the card is that Bot's.
 - **Missing, stale or mismatched origin.** A turn that is unknown, ended or not named writes no goal and hands over no card; the test counts zero requests to Hermes.
 - **Scheduled runs.** In the smoke spec a member's routine saves a goal, the owner takes the member's right to assign, and the next run saves nothing. The member's chat then cannot make a routine with Hermes's own `cronjob_manage`.
-- **Checks.** `pnpm hermes:plugin` passed with 189 plugin tests. The API's access, company, router, template and Bot call tests passed (266), and so did `check-types` of `@novogent/api`, `@novogent/e2e` and `server`, `pnpm lint`, `pnpm validate`, `pnpm db:check`, `pnpm skills:check` and `pnpm agents:check`.
-- **Not exercised.** A card's worker on a running Hermes, a queued turn after a server restart, and a companion computer's turn; their paths have unit tests or share the code above. On a single home a routine's withdrawn right stops its run only while Novogent's server runs. Hermes's `message_agent` and the plugin's `ask_teammate` are `oyac0jsj`.
+- **Checks.** `pnpm hermes:plugin` passed with 189 plugin tests. The API's access, company, router, template and Bot call tests passed (266), and so did `check-types` of `@helpovi/api`, `@helpovi/e2e` and `server`, `pnpm lint`, `pnpm validate`, `pnpm db:check`, `pnpm skills:check` and `pnpm agents:check`.
+- **Not exercised.** A card's worker on a running Hermes, a queued turn after a server restart, and a companion computer's turn; their paths have unit tests or share the code above. On a single home a routine's withdrawn right stops its run only while Helpovi's server runs. Hermes's `message_agent` and the plugin's `ask_teammate` are `oyac0jsj`.
 
 ## Notes
 

@@ -3,14 +3,14 @@ import type {
   TELEGRAM_START_ERRORS,
   TelegramSetup,
   WhatsAppLink,
-} from "@novogent/api/schemas/messaging";
+} from "@helpovi/api/schemas/messaging";
 import type {
   ScanAction,
   ScanEnd,
   ScanFailure,
   ScanRequest,
   ScanStart,
-} from "@novogent/api/schemas/scan-requests";
+} from "@helpovi/api/schemas/scan-requests";
 
 import { effectiveTelegram, effectiveWhatsApp } from "../messaging/words.ts";
 

@@ -5,11 +5,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { budgetEvent, companyPauseEvent } from "@novogent/db/schema/budget";
-import { decision } from "@novogent/db/schema/company";
-import { workHold } from "@novogent/db/schema/waiting";
+import { budgetEvent, companyPauseEvent } from "@helpovi/db/schema/budget";
+import { decision } from "@helpovi/db/schema/company";
+import { workHold } from "@helpovi/db/schema/waiting";
 import { eq } from "drizzle-orm";
-import { budget } from "@novogent/hermes";
+import { budget } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { appRouter } from "../routers";
@@ -39,7 +39,7 @@ async function setup(t: TestContext) {
   const costs = [0.6, 0.5];
   const interrupted: number[] = [];
   for (const [index, hub] of [primary, second].entries()) {
-    const root = await mkdtemp(join(tmpdir(), "novogent-budget-home-"));
+    const root = await mkdtemp(join(tmpdir(), "helpovi-budget-home-"));
     roots.push(root);
     Object.assign(hub.bot("default"), {
       listTopics: async () => [],
@@ -72,7 +72,7 @@ async function setup(t: TestContext) {
   }
   const desk = budgetDesk(context);
   const flags = () =>
-    roots.map((root) => existsSync(join(root, "novogent", budget.BUDGET_STOP_FILE)));
+    roots.map((root) => existsSync(join(root, "helpovi", budget.BUDGET_STOP_FILE)));
   const rule = (botId: string | null, team: string | null, limitCents: number | null) =>
     call(appRouter.budget.set, { botId, team, limitCents, warnPercent: 80 }, { context });
   return {

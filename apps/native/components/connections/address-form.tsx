@@ -1,10 +1,10 @@
-import { nameFromAddress } from "@novogent/core";
-import { connectionAddressProblems } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Card } from "@novogent/ui-native/components/list";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Text } from "@novogent/ui-native/components/text";
+import { nameFromAddress } from "@helpovi/core";
+import { connectionAddressProblems } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Text } from "@helpovi/ui-native/components/text";
 import { useState } from "react";
 import { View } from "react-native";
 

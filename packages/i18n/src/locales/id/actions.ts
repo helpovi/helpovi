@@ -5,7 +5,7 @@ export const actions: Translated = {
   openNote_other: "{{count}} hari terakhir",
   title: "Yang dilakukan {{name}}",
   intro:
-    "Alat yang dipakai {{name}} beserta waktunya, terbaru di atas. Novogent hanya menyimpan ringkasan singkat, selama {{count}} hari.",
+    "Alat yang dipakai {{name}} beserta waktunya, terbaru di atas. Helpovi hanya menyimpan ringkasan singkat, selama {{count}} hari.",
   empty_other: "{{name}} tidak memakai alat apa pun dalam {{count}} hari terakhir.",
   loadFailed: "Saat ini tidak bisa memuat aktivitas {{name}}.",
   error: "Gagal",

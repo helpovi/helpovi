@@ -1,5 +1,5 @@
-import type { Routine } from "@novogent/api/schemas/routines";
-import { checkLine, prettyModel } from "@novogent/core";
+import type { Routine } from "@helpovi/api/schemas/routines";
+import { checkLine, prettyModel } from "@helpovi/core";
 import {
   useBotOf,
   useResultWords,
@@ -9,11 +9,11 @@ import {
   useRoutineTrial,
   useRoutineWords,
   useStopRun,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Switch } from "@novogent/ui/components/switch";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Switch } from "@helpovi/ui/components/switch";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ChevronRight, FlaskConical, Pencil, Play, Square, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";

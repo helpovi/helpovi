@@ -1,5 +1,5 @@
-import { useMeetMainBot } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useMeetMainBot } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 
 import { DoneScene } from "@/components/onboarding/done-scene";

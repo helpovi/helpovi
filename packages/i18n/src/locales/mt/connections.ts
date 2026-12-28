@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Konnessjonijiet",
   intro: "Konnessjonijiet li l-Bot {{name}} jista’ juża għalik. Tidħol f’kull waħda darba biss.",
   insecure:
-    "Il-biċċa l-kbira tal-konnessjonijiet jippermettu d-dħul biss bil-https jew fuq dan il-kompjuter. Iftaħ Novogent bil-https biex tikkonnettjahom.",
+    "Il-biċċa l-kbira tal-konnessjonijiet jippermettu d-dħul biss bil-https jew fuq dan il-kompjuter. Iftaħ Helpovi bil-https biex tikkonnettjahom.",
   search: "Fittex fil-konnessjonijiet",
   noMatch: "Ma nstabet l-ebda konnessjoni għal “{{query}}”.",
   onBot: "Għand {{name}}",
@@ -40,8 +40,7 @@ export const connections: Translated = {
   },
   detail: {
     opening: "Qed jinfetaħ {{service}}…",
-    signInNote:
-      "Tidħol mill-paġna ta’ {{service}} stess. Novogent qatt ma jara l-password tiegħek.",
+    signInNote: "Tidħol mill-paġna ta’ {{service}} stess. Helpovi qatt ma jara l-password tiegħek.",
     openNote: "{{service}} jaħdem malli żżidu; m’hemmx għalfejn tidħol fih.",
     signingIn: "Idħol mill-paġna ta’ {{service}}, imbagħad erġa’ lura hawn.",
     openAgain: "Erġa’ iftaħ il-paġna tad-dħul",
@@ -77,7 +76,7 @@ export const connections: Translated = {
     partner:
       "{{app}} tikkonnettja permezz ta’ Nous Research, li għamlu Hermes. Dak li Bot jaqra jew ibiddel hemm jgħaddi mis-servers tagħhom. Il-konnessjoni hi b’xejn.",
     asked:
-      "Sakemm ikun hemm kont konness, Novogent jistaqsi lil Nous Research madwar darba fis-siegħa, u ftit qabel rutina li tużah, jekk id-dħul għadux tajjeb. Ma jaqra xejn mill-emails, mill-kalendarju jew mill-messaġġi tiegħek.",
+      "Sakemm ikun hemm kont konness, Helpovi jistaqsi lil Nous Research madwar darba fis-siegħa, u ftit qabel rutina li tużah, jekk id-dħul għadux tajjeb. Ma jaqra xejn mill-emails, mill-kalendarju jew mill-messaġġi tiegħek.",
     signInWith: "Idħol b’{{service}}",
     asking: "Qed jitlob il-paġna tad-dħul…",
     waiting:
@@ -180,8 +179,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Dan is-servizz għadu ma jħallix lil Hermes jidħol fih.",
     insecure:
-      "Dan is-servizz jippermetti d-dħul biss minn indirizz sigur. Iftaħ Novogent bil-https biex tikkonnettjah.",
-    returnRefused: "Dan is-servizz ma aċċettax l-indirizz ta’ Novogent.",
+      "Dan is-servizz jippermetti d-dħul biss minn indirizz sigur. Iftaħ Helpovi bil-https biex tikkonnettjah.",
+    returnRefused: "Dan is-servizz ma aċċettax l-indirizz ta’ Helpovi.",
     expired: "Id-dħul dam wisq. Erġa’ pprova.",
     rejected: "Id-dħul ġie kkanċellat fuq il-paġna tas-servizz.",
     failed: "Is-servizz ma kkonnettjax. Erġa’ pprova ftit ieħor.",
@@ -215,14 +214,14 @@ export const connections: Translated = {
   return: {
     title: "Dħul",
     finishing: "Id-dħul qed jitlesta…",
-    received: "Dħalt f’{{service}}. Tista’ tagħlaq dan it-tab u tmur lura f’Novogent.",
-    expired: "Dan id-dħul intemm. Mur lura f’Novogent u erġa’ kkonnettja {{service}}.",
+    received: "Dħalt f’{{service}}. Tista’ tagħlaq dan it-tab u tmur lura f’Helpovi.",
+    expired: "Dan id-dħul intemm. Mur lura f’Helpovi u erġa’ kkonnettja {{service}}.",
     used: "Dan id-dħul diġà tlesta. Tista’ tagħlaq dan it-tab.",
     refused: "Dan id-dħul bdieh xi ħadd ieħor. Ikkonnettja {{service}} mill-kont tiegħek.",
-    signedOut: "Idħol f’Novogent minn dan il-browser, imbagħad erġa’ kkonnettja {{service}}.",
-    failed: "Id-dħul ma tlestiex. Mur lura f’Novogent u erġa’ pprova.",
+    signedOut: "Idħol f’Helpovi minn dan il-browser, imbagħad erġa’ kkonnettja {{service}}.",
+    failed: "Id-dħul ma tlestiex. Mur lura f’Helpovi u erġa’ pprova.",
     denied: "Id-dħul ġie kkanċellat fuq il-paġna ta’ {{service}}.",
-    goBack: "Lura għal Novogent",
+    goBack: "Lura għal Helpovi",
   },
   card: {
     title_one: "Il-Bot {{name}} irid iżid konnessjoni",

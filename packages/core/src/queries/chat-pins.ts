@@ -1,5 +1,5 @@
-import type { ChatPin } from "@novogent/api/schemas/pins";
-import { useTranslation } from "@novogent/i18n";
+import type { ChatPin } from "@helpovi/api/schemas/pins";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useMemo } from "react";
 

@@ -1,6 +1,6 @@
-import { quietAsk } from "@novogent/db/schema/card-runs";
-import { decision } from "@novogent/db/schema/company";
-import { goal, goalDrive, goalMeasurement, workLink } from "@novogent/db/schema/goals";
+import { quietAsk } from "@helpovi/db/schema/card-runs";
+import { decision } from "@helpovi/db/schema/company";
+import { goal, goalDrive, goalMeasurement, workLink } from "@helpovi/db/schema/goals";
 import { and, desc, eq, gte, inArray, isNotNull, isNull, lte, notInArray } from "drizzle-orm";
 
 import { goalStanding } from "../schemas/goal-state";
@@ -82,16 +82,16 @@ function lookBody(
     ...cards,
     ...(cards.length
       ? [
-          "Read what those cards found with board.card through run_novogent_action before you decide.",
+          "Read what those cards found with board.card through run_helpovi_action before you decide.",
         ]
       : []),
     [
       "End this card with one of these on record:",
       `1. Work handed over with assign_work, with goal ${row.id}. For this card you may name yourself when the work is yours.`,
       "2. A question only a person can answer, sent with escalate and this card as card_id.",
-      `3. When nothing can be done before a date, goals.wait through run_novogent_action with id ${row.id}, until and reason.`,
+      `3. When nothing can be done before a date, goals.wait through run_helpovi_action with id ${row.id}, until and reason.`,
     ].join("\n"),
-    "A look that ends with none of them counts as no step found. After three in a row Novogent tells the owners.",
+    "A look that ends with none of them counts as no step found. After three in a row Helpovi tells the owners.",
   ].join("\n\n");
 }
 

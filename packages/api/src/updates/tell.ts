@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { openOwner } from "@novogent/auth/people";
-import { user } from "@novogent/db/schema/auth";
-import { loadFixedT, type Language } from "@novogent/i18n/catalog";
+import type { Database } from "@helpovi/db";
+import { openOwner } from "@helpovi/auth/people";
+import { user } from "@helpovi/db/schema/auth";
+import { loadFixedT, type Language } from "@helpovi/i18n/catalog";
 
 import { cardDesk } from "../company/cards";
 import { personZone, serverZone } from "../company/clock";
@@ -10,7 +10,7 @@ import { directoryParts } from "../company/installations";
 import { personLanguage } from "../company/person-language";
 import { companyMain } from "../schemas/bot-id";
 
-// The main Bot's messages about Novogent's own updates. The server writes them as the Bot's cards,
+// The main Bot's messages about Helpovi's own updates. The server writes them as the Bot's cards,
 // which reach the person's phone and stay until read: no model runs, so nothing is spent, a Bot
 // that cannot answer still tells it, and no text a Bot read can change what it says.
 

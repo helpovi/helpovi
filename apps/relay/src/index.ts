@@ -16,7 +16,7 @@ const env = z
     APNS_KEY_FILE: z.string().min(1),
     APNS_KEY_ID: z.string().regex(/^[A-Z0-9]{10}$/),
     APNS_TEAM_ID: z.string().regex(/^[A-Z0-9]{10}$/),
-    APNS_TOPIC: z.string().default("com.novogent.bot"),
+    APNS_TOPIC: z.string().default("com.helpovi.bot"),
     PORT: z.coerce.number().int().default(5760),
     HOST: z.string().default("127.0.0.1"),
   })

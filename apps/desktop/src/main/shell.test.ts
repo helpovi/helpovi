@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { NOVOGENT_MARK } from "@novogent/tokens";
+import { HELPOVI_MARK } from "@helpovi/tokens";
 import type { MenuItemConstructorOptions as Item } from "electron";
 
 import { isOpenRequest, isWake } from "../shared/channels.ts";
@@ -199,7 +199,7 @@ test("the tray lists who needs the person, folds the rest and offers quick chat"
     item(`b~${index.toString(16).padStart(32, "0")}`, `Bot ${index}`, "Asks you a question"),
   );
   const attention = { waiting, unread: [], quickChat: { id: MAIN, name: "Neo" } };
-  const one = [{ id: ACME, label: "novogent.acme.com", attention }];
+  const one = [{ id: ACME, label: "helpovi.acme.com", attention }];
   const template = trayTemplate({
     companies: one,
     front: ACME,
@@ -216,10 +216,10 @@ test("the tray lists who needs the person, folds the rest and offers quick chat"
     "one company lists its Bots without its name",
   );
   assert.ok(labels.includes("2 more"));
-  assert.ok(labels.includes("Open Novogent"));
+  assert.ok(labels.includes("Open Helpovi"));
   assert.ok(labels.includes("Chat with Neo"));
-  assert.equal(trayTooltip(one, t, "Novogent"), "10 Bots need you");
-  assert.equal(trayTooltip([], t, "Novogent Dev"), "Novogent Dev");
+  assert.equal(trayTooltip(one, t, "Helpovi"), "10 Bots need you");
+  assert.equal(trayTooltip([], t, "Helpovi Dev"), "Helpovi Dev");
   const empty = trayTemplate({
     companies: [],
     front: null,
@@ -248,7 +248,7 @@ test("a locked app's tray says how many wait and names nobody", async () => {
   });
   assert.deepEqual(
     template.map((entry) => entry.label ?? entry.type),
-    ["1 Bot needs you", "separator", "Unlock Novogent", "separator", "Quit Novogent"],
+    ["1 Bot needs you", "separator", "Unlock Helpovi", "separator", "Quit Helpovi"],
   );
   press(template.find((entry) => entry.id === "unlock"));
   assert.equal(unlocked, 1);
@@ -271,7 +271,7 @@ test("a command of a Bot on this computer can be ended from the tray, also behin
     press(template.find((entry) => entry.id === "stop-work"));
   }
   assert.equal(stopped, 2);
-  assert.match(trayTooltip([], t, "Novogent", 1), /^1 command/);
+  assert.match(trayTooltip([], t, "Helpovi", 1), /^1 command/);
   assert.notDeepEqual(templateIcon(18, 0, true).data, templateIcon(18).data);
   assert.notDeepEqual(trayIcon(16, 0, true).data, trayIcon(16, 0).data);
 });
@@ -369,7 +369,7 @@ test("with several companies the tray counts them all and names each company's B
   const companies = [
     {
       id: ACME,
-      label: "novogent.acme.com",
+      label: "helpovi.acme.com",
       attention: { waiting: [item(ADA, "Ada", "Wants your OK")], unread: [], quickChat: null },
     },
     { id: "quiet", label: "quiet.example.com", attention: EMPTY_ATTENTION },
@@ -399,18 +399,18 @@ test("with several companies the tray counts them all and names each company's B
     template.map((entry) => entry.label ?? entry.type),
     [
       "3 Bots need you",
-      "novogent.acme.com",
+      "helpovi.acme.com",
       "Ada: Wants your OK",
       "192.168.1.5:5732",
       "Ada: Done",
       "Bora",
       "separator",
-      "Open novogent.acme.com",
+      "Open helpovi.acme.com",
       "Open quiet.example.com",
       "Open 192.168.1.5:5732",
       "Chat with Bora",
       "separator",
-      "Quit Novogent",
+      "Quit Helpovi",
     ],
   );
   press(template.find((entry) => entry.label === "Ada: Done"));
@@ -422,7 +422,7 @@ const labelsOf = (items: Item[]): string[] => items.map((entry) => entry.label ?
 test("the menus speak the person's language on every system", async () => {
   const en = await createStrings("en");
   const tr = await createStrings("tr");
-  const acme: MenuCompany = { id: ACME, label: "novogent.acme.com", front: true };
+  const acme: MenuCompany = { id: ACME, label: "helpovi.acme.com", front: true };
   const linux = menuTemplate({
     platform: "linux",
     t: tr.t,
@@ -447,7 +447,7 @@ test("the menus speak the person's language on every system", async () => {
     actions,
   });
   // A development run names its app menu apart from the installed app's.
-  assert.deepEqual(labelsOf(mac), ["Novogent Dev", "File", "Edit", "View", "Go", "Window"]);
+  assert.deepEqual(labelsOf(mac), ["Helpovi Dev", "File", "Edit", "View", "Go", "Window"]);
   const all = (items: Item[]): Item[] =>
     items.flatMap((entry) => [entry, ...(Array.isArray(entry.submenu) ? all(entry.submenu) : [])]);
   for (const entry of all(mac)) {
@@ -466,7 +466,7 @@ test("the menus speak the person's language on every system", async () => {
   assert.equal(all(mac).find((entry) => entry.id === "remove-company")?.visible, false);
   assert.equal(
     all(linux).find((entry) => entry.id === "remove-company")?.label,
-    "novogent.acme.com adresini uygulamadan kaldır",
+    "helpovi.acme.com adresini uygulamadan kaldır",
   );
   assert.ok(
     !all(linux).some((entry) => entry.id?.startsWith("company:")),
@@ -474,7 +474,7 @@ test("the menus speak the person's language on every system", async () => {
   );
 });
 
-test("the menu runs the installer for this computer's Novogent, or offers to install it", async () => {
+test("the menu runs the installer for this computer's Helpovi, or offers to install it", async () => {
   const { t } = await createStrings("en");
   const ran: string[] = [];
   const submenu = (installedHere: boolean) => {
@@ -498,13 +498,13 @@ test("the menu runs the installer for this computer's Novogent, or offers to ins
   assert.deepEqual(
     submenu(false).map((entry) => entry.label),
     [
-      "Install Novogent on this computer",
+      "Install Helpovi on this computer",
       "Connect Hermes to an existing workspace",
       "Check this computer",
     ],
   );
   const installed = submenu(true);
-  assert.ok(installed.some((entry) => entry.label === "Remove Novogent from this computer"));
+  assert.ok(installed.some((entry) => entry.label === "Remove Helpovi from this computer"));
   press(installed.find((entry) => entry.id === "computer:restart"));
   press(installed.find((entry) => entry.id === "computer:companion"));
   assert.deepEqual(ran, ["restart", "companion"]);
@@ -528,8 +528,8 @@ test("the menu checks for an update, or installs the one waiting, where the app 
     const menu = template.find((entry) => entry.label === "Help");
     return Array.isArray(menu?.submenu) ? menu.submenu : [];
   };
-  assert.deepEqual(labelsOf(help(null)), ["About Novogent"]);
-  assert.deepEqual(labelsOf(help("check")), ["About Novogent", "Check for updates…"]);
+  assert.deepEqual(labelsOf(help(null)), ["About Helpovi"]);
+  assert.deepEqual(labelsOf(help("check")), ["About Helpovi", "Check for updates…"]);
   press(help("install").find((entry) => entry.id === "updates"));
   assert.deepEqual(pressed, ["install"]);
 });
@@ -584,18 +584,18 @@ test("the shell starts in the stored language, else the system's", () => {
 });
 
 test("settings survive a restart, and a field that no longer reads is dropped alone", () => {
-  const directory = mkdtempSync(join(tmpdir(), "novogent-desktop-settings-"));
+  const directory = mkdtempSync(join(tmpdir(), "helpovi-desktop-settings-"));
   try {
     const file = join(directory, "desktop.json");
     const store = settingsStore(file, noop);
     assert.deepEqual(store.read(), { companies: [] });
     store.update({
-      companies: [{ id: ACME, server: "https://novogent.example.com" }],
+      companies: [{ id: ACME, server: "https://helpovi.example.com" }],
       front: ACME,
       language: "tr",
     });
     assert.deepEqual(settingsStore(file, noop).read(), {
-      companies: [{ id: ACME, server: "https://novogent.example.com" }],
+      companies: [{ id: ACME, server: "https://helpovi.example.com" }],
       front: ACME,
       language: "tr",
     });
@@ -651,7 +651,7 @@ test("a window opened from another sits a step beside it, and inside the screen 
 });
 
 test("companies are added, moved and removed by id, and the one in front is the last used", () => {
-  const one = withCompany([], ACME, "https://novogent.acme.com");
+  const one = withCompany([], ACME, "https://helpovi.acme.com");
   const two = withCompany(one, NORTH, "https://north.example.com");
   assert.deepEqual(
     two.map((company) => company.id),
@@ -682,7 +682,7 @@ test("companies are added, moved and removed by id, and the one in front is the 
 });
 
 test("what a company may record with is kept for its address and not for the next one", () => {
-  const server = "https://novogent.acme.com";
+  const server = "https://helpovi.acme.com";
   const allowed = withCapture(withCompany([], ACME, server), ACME, ["microphone"]);
   assert.deepEqual(withCapture(allowed, ACME, ["microphone", "camera"])[0]?.capture, [
     "microphone",
@@ -706,7 +706,7 @@ test("with several companies the shell names each by its host too, so none passe
     assert.equal(shellLabel(north, name, true), "north.example.com");
 });
 
-test("this computer's Novogent follows its installation to a new port, unless another company is there", () => {
+test("this computer's Helpovi follows its installation to a new port, unless another company is there", () => {
   const both = withCompany(
     withCompany([], ACME, "http://localhost:5731"),
     NORTH,
@@ -741,7 +741,7 @@ test("only a local installation can open a workspace link on its own port", () =
 });
 
 test("only the stored sessions of companies no longer in the app are removed", () => {
-  const userData = mkdtempSync(join(tmpdir(), "novogent-desktop-partitions-"));
+  const userData = mkdtempSync(join(tmpdir(), "helpovi-desktop-partitions-"));
   try {
     const root = join(userData, "Partitions");
     for (const name of [`company-${ACME}`, `company-${NORTH}`, "company-notes", "other"])
@@ -754,13 +754,13 @@ test("only the stored sessions of companies no longer in the app are removed", (
   }
 });
 
-test("the probe takes the first origin that serves Novogent's manifest, where it lands", async () => {
+test("the probe takes the first origin that serves Helpovi's manifest, where it lands", async () => {
   const answers: Record<string, () => Response> = {
     "https://box.local/manifest.webmanifest": () => {
       throw new TypeError("refused");
     },
     "http://box.local/manifest.webmanifest": () =>
-      Object.defineProperty(Response.json({ name: "Novogent" }), "url", {
+      Object.defineProperty(Response.json({ name: "Helpovi" }), "url", {
         value: "http://box.local/manifest.webmanifest",
       }),
     "https://other.example.com/manifest.webmanifest": () => Response.json({ name: "Other" }),
@@ -776,7 +776,7 @@ test("the probe takes the first origin that serves Novogent's manifest, where it
   });
   assert.deepEqual(await probeServer(["https://other.example.com"], fetcher), {
     ok: false,
-    problem: "not-novogent",
+    problem: "not-helpovi",
   });
   assert.deepEqual(await probeServer(["https://nowhere.example.com"], fetcher), {
     ok: false,
@@ -810,9 +810,9 @@ test("the mark's eyes are cut out of its body", () => {
   // on pixel (32, 43) of 64, and (23, 36) in the left eye on pixel (26, 34).
   const icon = appIcon(64);
   const [r, g, b] = oklchToRgb(
-    NOVOGENT_MARK.tileInk.l,
-    NOVOGENT_MARK.tileInk.c,
-    NOVOGENT_MARK.tileInk.h,
+    HELPOVI_MARK.tileInk.l,
+    HELPOVI_MARK.tileInk.c,
+    HELPOVI_MARK.tileInk.h,
   );
   assert.deepEqual(pixel(icon, 32, 43), [b, g, r, 255], "the body is the tile's ink");
   assert.notDeepEqual(pixel(icon, 26, 34), [b, g, r, 255], "the eye shows the tile");

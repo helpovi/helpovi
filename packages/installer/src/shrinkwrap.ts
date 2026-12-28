@@ -1,7 +1,7 @@
 import { parse } from "yaml";
 import { z } from "zod";
 
-// The `novogent` package's npm-shrinkwrap.json, written when the package is built: every package its
+// The `helpovi` package's npm-shrinkwrap.json, written when the package is built: every package its
 // server loads, at the version and content hash the repository's own lockfile holds, so an
 // installation gets what was reviewed instead of what npm serves that day. npm follows it when it
 // runs `npm ci` inside the package; `npm install` of a tarball ignores it.

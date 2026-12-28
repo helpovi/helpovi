@@ -1,10 +1,10 @@
-import type { GroupHold } from "@novogent/api/schemas/groups";
-import type { MemberTurn } from "@novogent/core";
-import type { MemberView } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Menu, type MenuAction } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
+import type { GroupHold } from "@helpovi/api/schemas/groups";
+import type { MemberTurn } from "@helpovi/core";
+import type { MemberView } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Menu, type MenuAction } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   ChevronDown,
   CornerDownRight,

@@ -1,7 +1,7 @@
-import { companyMain } from "@novogent/api/schemas/bot-id";
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { ConfigIssues } from "@novogent/api/schemas/health";
-import { joinList, useTranslation } from "@novogent/i18n";
+import { companyMain } from "@helpovi/api/schemas/bot-id";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { ConfigIssues } from "@helpovi/api/schemas/health";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 

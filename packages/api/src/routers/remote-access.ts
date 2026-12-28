@@ -5,7 +5,7 @@ import {
   readAccess,
   restartLater,
   serviceHome,
-} from "@novogent/installer/access";
+} from "@helpovi/installer/access";
 import { eventIterator } from "@orpc/server";
 import { z } from "zod";
 
@@ -130,7 +130,7 @@ async function* changeEvents(
 }
 
 export const remoteAccessRouter = {
-  /** How people reach this Novogent now, and what this machine has for the other ways. */
+  /** How people reach this Helpovi now, and what this machine has for the other ways. */
   status: superadminProcedure.output(remoteAccessSchema).handler(async ({ context }) => {
     const found = context.installation ? await readAccess(context.installation) : null;
     if (!found) return { installed: false as const, addresses: [...context.trustedOrigins] };
@@ -156,7 +156,7 @@ export const remoteAccessRouter = {
   }),
 
   /**
-   * Sets up another way of access step by step, as `novogent connect` does, saves it and restarts
+   * Sets up another way of access step by step, as `helpovi connect` does, saves it and restarts
    * the server with it. The owner's explicit choice on their own device is the authorization
    * ADR-013 asks for; a Bot only opens the card that takes the tunnel's token from them.
    */

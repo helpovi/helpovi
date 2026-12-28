@@ -1,7 +1,7 @@
-import { stepFamily, type WorkGroup } from "@novogent/core";
-import { stepSeconds, useChatWords, workSummary } from "@novogent/core/queries";
-import { Spinner } from "@novogent/ui/components/spinner";
-import { cn } from "@novogent/ui/lib/utils";
+import { stepFamily, type WorkGroup } from "@helpovi/core";
+import { stepSeconds, useChatWords, workSummary } from "@helpovi/core/queries";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Check, ChevronDown, ShieldAlert, X } from "lucide-react";
 import { memo, useId, useState } from "react";
 

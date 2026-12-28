@@ -1,11 +1,11 @@
-import { skills, skillCache } from "@novogent/hermes";
+import { skills, skillCache } from "@helpovi/hermes";
 import { choicesFor } from "./skill-choices";
 import { knowledgeRevision, applyKnowledge } from "./knowledge";
 import { randomUUID } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { auditEntry } from "@novogent/db/schema/company";
-import { hermesPeer } from "@novogent/db/schema/installations";
+import type { Database } from "@helpovi/db";
+import { auditEntry } from "@helpovi/db/schema/company";
+import { hermesPeer } from "@helpovi/db/schema/installations";
 import { and, eq, isNotNull } from "drizzle-orm";
 
 import type { PolicyApplied } from "../schemas/company";

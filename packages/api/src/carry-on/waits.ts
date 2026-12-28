@@ -1,4 +1,4 @@
-import type { Database } from "@novogent/db";
+import type { Database } from "@helpovi/db";
 
 /** A chat whose Bot goes on by itself at `until` (ms) with the reply it owes `userId`. */
 interface Wait {

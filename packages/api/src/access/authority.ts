@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import type { Tx } from "@novogent/db/audit";
-import { workAuthority } from "@novogent/db/schema/access";
+import type { Database } from "@helpovi/db";
+import type { Tx } from "@helpovi/db/audit";
+import { workAuthority } from "@helpovi/db/schema/access";
 import { eq } from "drizzle-orm";
 
 import type { Context } from "../context";
@@ -8,7 +8,7 @@ import type { Context } from "../context";
 // Whose rights work runs with when nobody is there: a routine's run and a card's worker act for the
 // person who last set what they do, as that person's access stands when they act (ADR-029).
 
-/** The work a turn can run for, and Novogent's own reviews, which its server schedules on one Bot. */
+/** The work a turn can run for, and Helpovi's own reviews, which its server schedules on one Bot. */
 export type Work =
   | { kind: "card"; cardId: string }
   | { kind: "routine"; botId: string; routineId: string }

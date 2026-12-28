@@ -1,6 +1,6 @@
-# Novogent's pages
+# Helpovi's pages
 
-Send the person to a page with a Markdown link to its path, such as [Model settings](/settings/models). The link opens inside the app, and a link alone on its own line shows as a card that opens the page. Link the page instead of describing where a setting is, and do the thing yourself when an action can (`find_novogent_action`). Put the real id in place of a part in angle brackets.
+Send the person to a page with a Markdown link to its path, such as [Model settings](/settings/models). The link opens inside the app, and a link alone on its own line shows as a card that opens the page. Link the page instead of describing where a setting is, and do the thing yourself when an action can (`find_helpovi_action`). Put the real id in place of a part in angle brackets.
 
 ## Bots and work
 
@@ -57,9 +57,9 @@ Send the person to a page with a Markdown link to its path, such as [Model setti
 - `/settings/notifications`: notifications and quiet hours. `/settings/notifications/bots`: how much each Bot notifies. `/settings/notifications/devices/<device>`: one device.
 - `/settings/security`: the person's password, passkeys and signed-in devices.
 - `/settings/memory`: the company's memory service.
-- `/settings/remote-access`: how people reach Novogent from outside.
+- `/settings/remote-access`: how people reach Helpovi from outside.
 - `/settings/backups`: backups and restoring one.
-- `/settings/server`: how the server does, Novogent's own updates and Hermes updates. `/settings/logs`: the logs.
+- `/settings/server`: how the server does, Helpovi's own updates and Hermes updates. `/settings/logs`: the logs.
 - `/settings/transfer`: the company's settings as a file.
 - `/settings/changes`: the change log, where people undo a change.
 - `/settings/deleted`: Bots and topics deleted in the last 30 days, to restore or delete for good.

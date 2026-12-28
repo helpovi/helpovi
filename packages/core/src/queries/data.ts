@@ -1,5 +1,5 @@
-import type { DatasetView } from "@novogent/api/schemas/data";
-import { useTranslation } from "@novogent/i18n";
+import type { DatasetView } from "@helpovi/api/schemas/data";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -112,7 +112,7 @@ export function useDatasetForm(dataset: DatasetView, onDone: () => void) {
     ],
     wakes,
     setWakes,
-    /** Only a place Novogent can look at shows when somebody changes it. */
+    /** Only a place Helpovi can look at shows when somebody changes it. */
     mayWake: dataset.file !== null || dataset.app !== null,
     failure: failed
       ? t((failed as { code?: unknown }).code === "NOT_FOUND" ? "data.gone" : "data.failed")

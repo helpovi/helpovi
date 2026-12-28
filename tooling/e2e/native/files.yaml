@@ -1,11 +1,11 @@
 # The working folder: a folder made, renamed and deleted with its undo, and the pages beside it.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true
     clearKeychain: true
 - runFlow: parts/pair.yaml
-- openLink: novogent://files
+- openLink: helpovi://files
 - tapOn:
     text: "Open|Aç"
     optional: true

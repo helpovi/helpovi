@@ -3,19 +3,19 @@ import type {
   RestoreEnd,
   RestoreSource,
   RestoreStage,
-} from "@novogent/api/schemas/backups";
+} from "@helpovi/api/schemas/backups";
 import {
   type RestoreAnswer as Answer,
   useBackupDate,
   useRestore,
   useRestoreEnd,
   useRestoreForm,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
-import { Spinner } from "@novogent/ui/components/spinner";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
+import { Spinner } from "@helpovi/ui/components/spinner";
 import { Check, CircleAlert, History, TriangleAlert, Upload } from "lucide-react";
 import { useRef, useState } from "react";
 
@@ -66,7 +66,7 @@ function LastRestore({ end }: { end: RestoreEnd }) {
 
 /**
  * Restoring a backup from the app: the owner picks one the installation lists or uploads a file,
- * gives the recovery key, and follows the restore through Novogent's stop and start. Where no
+ * gives the recovery key, and follows the restore through Helpovi's stop and start. Where no
  * service starts the server again, it says how to restore on the server's computer instead; in a
  * container, that the container has to start again.
  */

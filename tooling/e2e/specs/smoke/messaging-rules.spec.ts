@@ -49,7 +49,7 @@ async function onTwoApps(page: Page) {
       canManage: true,
       gateway: "running",
       restartNeeded: false,
-      channels: { telegram: { ...off, state: "on", username: "ada_novogent_bot" }, whatsapp: off },
+      channels: { telegram: { ...off, state: "on", username: "ada_helpovi_bot" }, whatsapp: off },
       platforms: [discord],
       rules,
       owners: {},

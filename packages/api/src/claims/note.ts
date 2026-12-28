@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { workClaim } from "@novogent/db/schema/claims";
+import type { Database } from "@helpovi/db";
+import { workClaim } from "@helpovi/db/schema/claims";
 import { and, desc, eq, isNull, or } from "drizzle-orm";
 
 import { authorityOf } from "../access/authority";

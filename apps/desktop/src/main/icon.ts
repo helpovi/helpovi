@@ -1,6 +1,6 @@
 /**
  * The shell's icons, drawn in code so the count on the tray and the taskbar can be any number
- * and every size stays sharp: the Novogent mark (`MARK_PATHS` in packages/avatar) on its tile, a
+ * and every size stays sharp: the Helpovi mark (`MARK_PATHS` in packages/avatar) on its tile, a
  * template version for the macOS menu bar, and a count badge, drawn by `rasterize` in
  * packages/avatar into premultiplied BGRA, the layout `nativeImage.createFromBitmap` takes.
  */
@@ -11,8 +11,8 @@ import {
   type RasterLayer,
   type RasterShape,
   type Rgb,
-} from "@novogent/avatar";
-import { APP_ICON, GROUNDS, NOVOGENT_MARK, type Oklch } from "@novogent/tokens";
+} from "@helpovi/avatar";
+import { APP_ICON, GROUNDS, HELPOVI_MARK, type Oklch } from "@helpovi/tokens";
 
 export type { Bitmap, Rgb };
 
@@ -42,12 +42,8 @@ export function toHex([r, g, b]: Rgb): string {
 
 const hexOf = ({ l, c, h }: Oklch): string => toHex(oklchToRgb(l, c, h));
 
-const TILE = oklchToRgb(NOVOGENT_MARK.lime.l, NOVOGENT_MARK.lime.c, NOVOGENT_MARK.lime.h);
-const TILE_INK = oklchToRgb(
-  NOVOGENT_MARK.tileInk.l,
-  NOVOGENT_MARK.tileInk.c,
-  NOVOGENT_MARK.tileInk.h,
-);
+const TILE = oklchToRgb(HELPOVI_MARK.lime.l, HELPOVI_MARK.lime.c, HELPOVI_MARK.lime.h);
+const TILE_INK = oklchToRgb(HELPOVI_MARK.tileInk.l, HELPOVI_MARK.tileInk.c, HELPOVI_MARK.tileInk.h);
 const WHITE: Rgb = [255, 255, 255];
 const BLACK: Rgb = [0, 0, 0];
 /** `--ng-danger` in light mode: badges read the same on light and dark bars. */

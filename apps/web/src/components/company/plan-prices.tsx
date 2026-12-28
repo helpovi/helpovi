@@ -1,8 +1,8 @@
-import { usePlanPriceForm, usePlanPrices, type PricedPlan } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Select } from "@novogent/ui/components/select";
-import { cn } from "@novogent/ui/lib/utils";
+import { usePlanPriceForm, usePlanPrices, type PricedPlan } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Select } from "@helpovi/ui/components/select";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useId, useState } from "react";
 
 /** What the plans cost each month, beside the estimated spend; no budget counts it. */

@@ -1,5 +1,5 @@
-import { useDataPage, useDatasetLine } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useDataPage, useDatasetLine } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { Database } from "lucide-react";
 

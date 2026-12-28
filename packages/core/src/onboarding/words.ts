@@ -1,5 +1,5 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { SetupState } from "@novogent/api/schemas/setup";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { SetupState } from "@helpovi/api/schemas/setup";
 
 // The rules behind the welcome's words and the arrival of the Bots already here. Clients format
 // the result in the person's language (Intl.ListFormat and the i18n catalog).

@@ -138,24 +138,24 @@ export const notifications: Translated = {
     title: "Notifikasi",
     toggle: "Notifikasi",
     about:
-      "Novogent memberi tahu Anda saat Bot selesai, menunggu Anda, atau membawa kabar dari rutinitas, bahkan saat aplikasi ditutup.",
+      "Helpovi memberi tahu Anda saat Bot selesai, menunggu Anda, atau membawa kabar dari rutinitas, bahkan saat aplikasi ditutup.",
     android:
       "Agar notifikasi langsung masuk, atur penggunaan baterai browser Anda ke “Tidak dibatasi” di Setelan Android.",
     blocked:
-      "Notifikasi Novogent diblokir. Izinkan di pengaturan browser untuk situs ini, lalu aktifkan di sini.",
+      "Notifikasi Helpovi diblokir. Izinkan di pengaturan browser untuk situs ini, lalu aktifkan di sini.",
     insecure:
-      "Notifikasi perlu alamat yang aman. Buka Novogent di alamat https untuk mengaktifkannya.",
+      "Notifikasi perlu alamat yang aman. Buka Helpovi di alamat https untuk mengaktifkannya.",
     desktop:
       "Selama berjalan, aplikasi desktop menampilkan notifikasi sendiri sesuai pilihan Anda di sini.",
-    unsupported: "Browser ini tidak bisa menerima notifikasi dari Novogent.",
-    homeScreenPhone: "Untuk menerimanya di iPhone ini, tambahkan Novogent ke Layar Utama.",
-    homeScreenPad: "Untuk menerimanya di iPad ini, tambahkan Novogent ke Layar Utama.",
+    unsupported: "Browser ini tidak bisa menerima notifikasi dari Helpovi.",
+    homeScreenPhone: "Untuk menerimanya di iPhone ini, tambahkan Helpovi ke Layar Utama.",
+    homeScreenPad: "Untuk menerimanya di iPad ini, tambahkan Helpovi ke Layar Utama.",
     homeScreenSteps:
-      "Ketuk “Bagikan”, lalu “Tambah ke Layar Utama”. Buka Novogent dari Layar Utama dan aktifkan notifikasi di sini.",
+      "Ketuk “Bagikan”, lalu “Tambah ke Layar Utama”. Buka Helpovi dari Layar Utama dan aktifkan notifikasi di sini.",
     noPush:
       "Browser ini gagal didaftarkan untuk notifikasi. Jika Anda memakai jendela pribadi, coba jendela biasa.",
     unreachable:
-      "Tidak bisa terhubung ke Novogent untuk mengaktifkannya. Periksa koneksi, lalu coba lagi.",
+      "Tidak bisa terhubung ke Helpovi untuk mengaktifkannya. Periksa koneksi, lalu coba lagi.",
     loadError: "Gagal memuat pengaturan notifikasi Anda.",
     test: "Kirim notifikasi percobaan",
     testNote: "Ke perangkat ini, untuk memastikan notifikasi masuk.",
@@ -212,9 +212,9 @@ export const notifications: Translated = {
       title: "Panggilan",
       toggle: "Bot boleh menelepon saya",
       off: "Tidak ada Bot yang menelepon Anda di sini.",
-      on: "Berdering di mana pun Novogent terbuka, tetapi tidak pernah saat jam tenang.",
+      on: "Berdering di mana pun Helpovi terbuka, tetapi tidak pernah saat jam tenang.",
       onOwnQuiet:
-        "Berdering di mana pun Novogent terbuka. Saat jam tenang, hanya untuk hal penting.",
+        "Berdering di mana pun Helpovi terbuka. Saat jam tenang, hanya untuk hal penting.",
       asked: "Saat saya minta ditelepon",
       askedNote: "Misalnya, “telepon saya kalau sudah selesai”.",
       notAskedBots: "Bot yang tidak lagi menelepon atas permintaan Anda",

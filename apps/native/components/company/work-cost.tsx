@@ -1,7 +1,7 @@
-import type { CardView } from "@novogent/api/schemas/board";
-import type { UsageWindow } from "@novogent/api/schemas/budget";
-import type { ListedRun, Routine } from "@novogent/api/schemas/routines";
-import type { WorkLine } from "@novogent/api/schemas/work-cost";
+import type { CardView } from "@helpovi/api/schemas/board";
+import type { UsageWindow } from "@helpovi/api/schemas/budget";
+import type { ListedRun, Routine } from "@helpovi/api/schemas/routines";
+import type { WorkLine } from "@helpovi/api/schemas/work-cost";
 import {
   costSomething,
   errorCodeOf,
@@ -15,12 +15,12 @@ import {
   useWorkUsage,
   useWorkUsageWords,
   type WorkRow,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { RawText, Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { RawText, Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";

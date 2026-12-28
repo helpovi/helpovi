@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "登录应用",
     signInFirst: "请先在这里登录，然后批准应用显示的验证码。",
-    body: "Novogent 应用请求以 {{name}} 的身份登录。只有当你的应用此刻显示的正是这个验证码时才批准。",
+    body: "Helpovi 应用请求以 {{name}} 的身份登录。只有当你的应用此刻显示的正是这个验证码时才批准。",
     approve: "批准",
     deny: "拒绝",
     working: "正在保存…",

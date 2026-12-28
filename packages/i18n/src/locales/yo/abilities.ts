@@ -77,7 +77,7 @@ export const abilities: Translated = {
     installFailed: "Kò wọlé. Tún gbìyànjú.",
     blocked: "Hermes rí ohun eléwu nínú rẹ̀, nítorí náà kò ṣeé fi sórí ẹ̀rọ.",
     ownerOnly:
-      "Ẹni tó ṣètò Novogent nìkan ló lè fi ìmọ̀ iṣẹ́ sórí ẹ̀rọ, nítorí fáìlì tí ẹlòmíràn kọ ló máa ń mú wá.",
+      "Ẹni tó ṣètò Helpovi nìkan ló lè fi ìmọ̀ iṣẹ́ sórí ẹ̀rọ, nítorí fáìlì tí ẹlòmíràn kọ ló máa ń mú wá.",
     trust: {
       builtin: "Ó bá Hermes wá",
       trusted: "Láti ibi tó ṣeé fọkàn tán",
@@ -101,7 +101,7 @@ export const abilities: Translated = {
     empty: "Kò tíì sí plugin. Plugin láti inú àkójọ Hermes máa ń fún {{name}} ní irinṣẹ́ tuntun.",
     open: "Wá plugin",
     ownerOnly:
-      "Ẹni tó ṣètò Novogent nìkan ló lè tan plugin tàbí pa á, nítorí wọ́n ń mú kóòdù tiwọn ṣiṣẹ́ lórí sáfà.",
+      "Ẹni tó ṣètò Helpovi nìkan ló lè tan plugin tàbí pa á, nítorí wọ́n ń mú kóòdù tiwọn ṣiṣẹ́ lórí sáfà.",
     changeFailed: "{{plugin}} kò yí padà. Tún gbìyànjú.",
     removed: "Ó ti kúrò nínú àkójọ Hermes lẹ́yìn tó wọ orí ẹ̀rọ yìí",
     fromGit: "Láti àdírẹ́sì tirẹ̀ ló ti wá, kì í ṣe inú àkójọ",
@@ -166,7 +166,7 @@ export const abilities: Translated = {
       installFailed: "Kò wọlé. Ó lè jẹ́ pé Hermes kọ̀ ọ́ lẹ́yìn àyẹ̀wò, tàbí pé kò ṣeé gbà sílẹ̀.",
       tooNew: "Ó nílò Hermes tó tuntun ju èyí tó wà lórí sáfà yìí lọ.",
       ownerOnly:
-        "Ẹni tó ṣètò Novogent nìkan ló lè fi plugin sórí ẹ̀rọ, nítorí kóòdù tí ẹlòmíràn kọ ló ń ṣiṣẹ́.",
+        "Ẹni tó ṣètò Helpovi nìkan ló lè fi plugin sórí ẹ̀rọ, nítorí kóòdù tí ẹlòmíràn kọ ló ń ṣiṣẹ́.",
       tier: {
         official: "Hermes ló ṣe é",
         verified: "Hermes ti yẹ̀ ẹ́ wò",
@@ -227,7 +227,7 @@ export const abilities: Translated = {
     shared: "Ọ̀rọ̀ kan ṣoṣo ni: àyípadà máa dé ọ̀dọ̀ gbogbo Bot tó ń lò ó.",
     sharedByOwner:
       "Ọ̀rọ̀ kan ṣoṣo ni fún gbogbo Bot tó ń lò ó, nítorí náà olùdarí ibi iṣẹ́ yìí nìkan ló lè yí i padà. O ṣì lè tan án tàbí pa á fún àwọn Bot rẹ.",
-    ownerOnly: "Ẹni tó ṣètò Novogent nìkan ló lè tan èyí fún Bot mìíràn, nítorí ẹlòmíràn ló kọ ọ́.",
+    ownerOnly: "Ẹni tó ṣètò Helpovi nìkan ló lè tan èyí fún Bot mìíràn, nítorí ẹlòmíràn ló kọ ọ́.",
   },
   skill: {
     content: "Ohun tó sọ",
@@ -261,7 +261,7 @@ export const abilities: Translated = {
     blocked: "Kò tíì ṣiṣẹ́ lórí kọ̀ǹpútà Bot yìí",
     setUp: "Ṣètò rẹ̀",
     setUpInModels: "Ṣètò rẹ̀ nínú Módẹ́lì",
-    ownerOnly: "Ẹni tó ṣètò Novogent nìkan ló lè tan èyí, nítorí ó ń fi áàpù kan sórí sáfà.",
+    ownerOnly: "Ẹni tó ṣètò Helpovi nìkan ló lè tan èyí, nítorí ó ń fi áàpù kan sórí sáfà.",
     settingUp: "{{name}} ń ṣètò {{tool}}. Èyí lè gba ìṣẹ́jú díẹ̀.",
     changeFailed: "{{tool}} kò yí padà. Tún gbìyànjú.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -279,8 +279,8 @@ export const abilities: Translated = {
     service: "Olùpèsè",
     loadFailed: "Àwọn olùpèsè kò ṣí báyìí.",
     none: "Kò sí olùpèsè láti yàn fún irinṣẹ́ yìí.",
-    onlyElsewhere: "Gbogbo olùpèsè fún èyí ló nílò ìwọlé tí Novogent kò lè ṣe níbí: {{services}}.",
-    elsewhere: "Àwọn yìí náà wà, àmọ́ wọ́n nílò ìwọlé tí Novogent kò lè ṣe níbí: {{services}}.",
+    onlyElsewhere: "Gbogbo olùpèsè fún èyí ló nílò ìwọlé tí Helpovi kò lè ṣe níbí: {{services}}.",
+    elsewhere: "Àwọn yìí náà wà, àmọ́ wọ́n nílò ìwọlé tí Helpovi kò lè ṣe níbí: {{services}}.",
     state: {
       ready: "Ó ti ṣe tán fún lílò.",
       values: "Ó nílò àwọn kọ́kọ́rọ́ rẹ̀.",
@@ -294,7 +294,7 @@ export const abilities: Translated = {
     save: "Fi pamọ́",
     saving: "Ń fi pamọ́…",
     ownerOnly:
-      "Ẹni tó ṣètò Novogent nìkan ló lè so olùpèsè pọ̀, nítorí lílo àwọn kọ́kọ́rọ́ rẹ̀ lè ná owó.",
+      "Ẹni tó ṣètò Helpovi nìkan ló lè so olùpèsè pọ̀, nítorí lílo àwọn kọ́kọ́rọ́ rẹ̀ lè ná owó.",
     refused: "Hermes kò gba ọ̀kan nínú ohun tí o kọ. Yẹ̀ ẹ́ wò, kí o sì tún gbìyànjú.",
     failed: "Ìṣètò kò parí. Tún gbìyànjú.",
     stillNeeds: "{{service}} ṣì nílò àwọn kọ́kọ́rọ́ rẹ̀.",

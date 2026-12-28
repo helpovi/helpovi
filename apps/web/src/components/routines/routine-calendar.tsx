@@ -1,5 +1,5 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { Routine } from "@novogent/api/schemas/routines";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { Routine } from "@helpovi/api/schemas/routines";
 import {
   dateFormat,
   routineKey,
@@ -9,12 +9,12 @@ import {
   type CalendarRepeat,
   type CalendarRun,
   type CalendarSpan,
-} from "@novogent/core";
-import { useCalendarView, keyDate } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { hueForBot } from "@novogent/tokens";
+} from "@helpovi/core";
+import { useCalendarView, keyDate } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { hueForBot } from "@helpovi/tokens";
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 

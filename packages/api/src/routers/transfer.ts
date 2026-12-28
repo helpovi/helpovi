@@ -1,4 +1,4 @@
-import { accessChanged } from "@novogent/auth/bot-access";
+import { accessChanged } from "@helpovi/auth/bot-access";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -25,7 +25,7 @@ import {
 } from "../schemas/transfer";
 
 // Moving a company and its owners (ADR-024, ADR-023): the company's settings as a file one
-// Novogent exports and another brings in, and who owns the installation. Bots move
+// Helpovi exports and another brings in, and who owns the installation. Bots move
 // as their own Bot files (`botAdmin.export` and `botAdmin.import`).
 
 export const transferRouter = {
@@ -35,7 +35,7 @@ export const transferRouter = {
     .handler(async ({ context }) => {
       const settings = await exportSettings(context.db);
       return {
-        file: new File([JSON.stringify(settings, null, 2)], "novogent-settings.json", {
+        file: new File([JSON.stringify(settings, null, 2)], "helpovi-settings.json", {
           type: "application/json",
         }),
       };

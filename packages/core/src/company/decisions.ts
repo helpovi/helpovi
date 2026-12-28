@@ -1,10 +1,10 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 import {
   FROM_NOW_ON,
   lastsUntil,
   OWN_ANSWER,
   type DecisionView,
-} from "@novogent/api/schemas/company";
+} from "@helpovi/api/schemas/company";
 
 import { widgetFigure } from "../chat/widgets.ts";
 import { useCompanyTicks } from "./ticks.ts";

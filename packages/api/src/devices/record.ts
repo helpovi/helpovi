@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange } from "@novogent/db/audit";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange } from "@helpovi/db/audit";
 import { z } from "zod";
 
 /** What the change log says about people's computers (ADR-031). It never holds a command or a path. */

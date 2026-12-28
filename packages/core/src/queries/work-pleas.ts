@@ -1,6 +1,6 @@
-import type { BudgetStopper } from "@novogent/api/schemas/budget";
-import type { MissedRoutines, WorkPlea } from "@novogent/api/schemas/pleas";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { BudgetStopper } from "@helpovi/api/schemas/budget";
+import type { MissedRoutines, WorkPlea } from "@helpovi/api/schemas/pleas";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
 

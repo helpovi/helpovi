@@ -275,7 +275,7 @@ export const company: Translated = {
       "Odluke trenutno ne mogu da se učitaju. Proverite da li server radi i pokušajte ponovo.",
     search: "Pretraži odluke",
     searchHint: "Botovi ovde traže slične slučajeve pre nego što vam donesu novi.",
-    forOwner: "Na ovo može da odgovori samo vlasnik ovog Novogenta.",
+    forOwner: "Na ovo može da odgovori samo vlasnik ovog Helpovija.",
     waiting: "Čeka vas",
     waitingEmpty:
       "Ništa vas ne čeka. Kad Botu zatreba vaša odluka, videćete je ovde i dobićete obaveštenje.",
@@ -589,8 +589,8 @@ export const company: Translated = {
       personDetail:
         "Sve što uvek ide čoveku, navedeno ispod. Bot prvo završi ostatak posla, pa vam donese opcije, svoju preporuku, cenu čekanja i šta će uraditi ako ne odgovorite.",
       ownWords: "Vaše reči",
-      novogentWords: "Tekst Novogenta",
-      footer: "Ostavite nivo prazan da zadržite tekst Novogenta.",
+      helpoviWords: "Tekst Helpovija",
+      footer: "Ostavite nivo prazan da zadržite tekst Helpovija.",
     },
     spend: {
       title: "Potrošnja",
@@ -698,7 +698,7 @@ export const company: Translated = {
         people: "Sve",
         peopleName: "Sve računare, pa i lične računare ljudi",
         peopleFooter:
-          "U aplikaciji za računar svako može Botu da dozvoli rad na svom ličnom računaru. Novogent to pita jednom za svakog Bota.",
+          "U aplikaciji za računar svako može Botu da dozvoli rad na svom ličnom računaru. Helpovi to pita jednom za svakog Bota.",
         workspace: "Iz prostora",
         workspaceName: "Samo računare radnog prostora",
         workspaceFooter:
@@ -710,7 +710,7 @@ export const company: Translated = {
       },
       lead: "Pre uključivanja pogledajte šta će stati.",
       promise:
-        "Novogent Botovima ne daje drugi računar, udaljeni sandbox ni pregledač u oblaku. Usluge pretrage, povezane usluge i proxy koriste svoje adrese, a komanda i dalje može da se poveže na neko drugo mesto.",
+        "Helpovi Botovima ne daje drugi računar, udaljeni sandbox ni pregledač u oblaku. Usluge pretrage, povezane usluge i proxy koriste svoje adrese, a komanda i dalje može da se poveže na neko drugo mesto.",
       container:
         "Kontejner koristi internet adresu ovog računara, ali ima svoj pregledač i izgleda kao drugi uređaj.",
       stops: "Šta sada staje",
@@ -731,9 +731,9 @@ export const company: Translated = {
       cards_other: "{{count}} otvorenih kartica čeka.",
       machine: "Nijedan Bot neće moći da pristupi ovom sačuvanom računaru.",
       unguarded:
-        "Botovi kod kojih je Novogentov dodatak isključen: {{names}}. Pravilo ne može da zaustavi njihove komande i pregledač.",
+        "Botovi kod kojih je Helpovijev dodatak isključen: {{names}}. Pravilo ne može da zaustavi njihove komande i pregledač.",
       unchecked:
-        "Botovi kod kojih nije provereno gde rade komande i pregledač: {{names}}. Kad Novogentov dodatak ne može da utvrdi mesto, odbija poziv.",
+        "Botovi kod kojih nije provereno gde rade komande i pregledač: {{names}}. Kad Helpovijev dodatak ne može da utvrdi mesto, odbija poziv.",
       proxy: "Sve što izlazi sa ovog računara ide preko proxy servera. Pravilo to ne menja.",
       turnOn: "Uključi",
       on: "Botovi sada rade samo na svom računaru.",
@@ -746,20 +746,20 @@ export const company: Translated = {
       loadFailed: "Lista onoga što bi stalo nije učitana.",
       inForce: "U ovom radnom prostoru Botovi rade samo na svom računaru.",
       open: "Pogledaj pravilo",
-      held: "Vaši Botovi i dalje rade samo na svom računaru. Pravilo ovog radnog prostora dozvoljava više, ali u njihovom Hermesu i dalje stoji pravilo koje je postavio drugi Novogent ili pravilo nepoznatog porekla.",
+      held: "Vaši Botovi i dalje rade samo na svom računaru. Pravilo ovog radnog prostora dozvoljava više, ali u njihovom Hermesu i dalje stoji pravilo koje je postavio drugi Helpovi ili pravilo nepoznatog porekla.",
       heldWorkspace:
-        "Vaši Botovi i dalje ne mogu da rade na ličnim računarima ljudi. Pravilo ovog radnog prostora je isključeno, ali u njihovom Hermesu i dalje stoji pravilo koje je postavio drugi Novogent ili pravilo nepoznatog porekla.",
+        "Vaši Botovi i dalje ne mogu da rade na ličnim računarima ljudi. Pravilo ovog radnog prostora je isključeno, ali u njihovom Hermesu i dalje stoji pravilo koje je postavio drugi Helpovi ili pravilo nepoznatog porekla.",
       heldAdvice:
-        "Uklonite ga samo ako nije potrebno nijednom drugom radnom prostoru. Novogent koji i dalje koristi ovaj Hermes vratiće svoje pravilo kad se sledeći put pokrene.",
+        "Uklonite ga samo ako nije potrebno nijednom drugom radnom prostoru. Helpovi koji i dalje koristi ovaj Hermes vratiće svoje pravilo kad se sledeći put pokrene.",
       lift: "Ukloni to pravilo",
       missing:
         "Pravilo ovog radnog prostora je uključeno, ali ga nema u Hermesu vaših Botova, pa ne zaustavlja njihove komande i pregledač.",
       missingOthers:
-        "Pravilo ovog radnog prostora je uključeno, ali ga nema u Hermesu vaših Botova. Trenutno ih ograničava samo pravilo koje je postavio drugi Novogent ili pravilo nepoznatog porekla.",
+        "Pravilo ovog radnog prostora je uključeno, ali ga nema u Hermesu vaših Botova. Trenutno ih ograničava samo pravilo koje je postavio drugi Helpovi ili pravilo nepoznatog porekla.",
       missingAdvice:
-        "Ako Botovi rade preko ovog Novogenta, pravilo će se vratiti u roku od jednog minuta. Ako ovo upozorenje ostane, Botovi sada rade preko drugog Novogenta: zaustavite ga ili i tamo uključite pravilo.",
+        "Ako Botovi rade preko ovog Helpovija, pravilo će se vratiti u roku od jednog minuta. Ako ovo upozorenje ostane, Botovi sada rade preko drugog Helpovija: zaustavite ga ili i tamo uključite pravilo.",
       unseen:
-        "Pravilo ovog radnog prostora je uključeno, ali Hermes vaših Botova nije dostupan, pa Novogent ne može da proveri da li je pravilo tamo.",
+        "Pravilo ovog radnog prostora je uključeno, ali Hermes vaših Botova nije dostupan, pa Helpovi ne može da proveri da li je pravilo tamo.",
       unseenAdvice: "Proverite da li je Hermes instaliran na serveru i da li radi.",
       lifted: "To pravilo je uklonjeno. Vaši Botovi ponovo mogu da rade i na drugim računarima.",
     },
@@ -781,10 +781,10 @@ export const company: Translated = {
       remove: "Ukloni pravilo „{{rule}}“",
       removed: "Uklonjeno. Botovi ovo opet mogu.",
       removedLater:
-        "Uklonjeno ovde. I dalje važi tamo gde Hermes nije dostupan, dok Novogent opet ne stigne do njega.",
+        "Uklonjeno ovde. I dalje važi tamo gde Hermes nije dostupan, dok Helpovi opet ne stigne do njega.",
       added: "Dodato. Važi od sledećeg poziva.",
       later:
-        "Dodato ovde. Još ne važi svuda: jedan računar na kom rade vaši Botovi nije dostupan. Važiće tamo čim Novogent stigne do njega.",
+        "Dodato ovde. Još ne važi svuda: jedan računar na kom rade vaši Botovi nije dostupan. Važiće tamo čim Helpovi stigne do njega.",
       failed: "To nije sačuvano. Pokušajte ponovo.",
       full: "Već ima 100 pravila. Prvo uklonite neko.",
       save: "Sačuvaj pravilo",
@@ -852,7 +852,7 @@ export const company: Translated = {
         goes: "Ovo bi prošlo. Nijedno pravilo ga ne zaustavlja.",
         refused: "Ovo bi odbilo pravilo „{{rule}}“.",
         unread:
-          "Ovo bi bilo odbijeno jer pravila ne mogu da se pročitaju na računaru Botova. Novogent ih ponovo upisuje kad se sledeći put poveže.",
+          "Ovo bi bilo odbijeno jer pravila ne mogu da se pročitaju na računaru Botova. Helpovi ih ponovo upisuje kad se sledeći put poveže.",
         failed: "Hermes nije odgovorio. Pokušajte ponovo.",
       },
     },
@@ -1075,7 +1075,7 @@ export const company: Translated = {
     stoppedCount_other: "{{count}} Botova je stalo zbog potrošenog budžeta",
     lastFooter: "Svaki limit je budžet koji je važio na kraju meseca ({{month}}).",
     notRecordedTitle: "Prošli mesec nije zabeležen",
-    notRecorded: "Novogent čuva mesečnu potrošnju od meseca u kom ju je prvi put očitao.",
+    notRecorded: "Helpovi čuva mesečnu potrošnju od meseca u kom ju je prvi put očitao.",
     loadError:
       "Budžet trenutno ne može da se učita. Proverite da li server radi i pokušajte ponovo.",
     month: "{{month}}, do sada",
@@ -1119,7 +1119,7 @@ export const company: Translated = {
       "Njegov model radi na pretplati ili nema cenu, pa ovaj budžet ne može da ga zaustavi.",
     onPlan: "Pretplata {{service}}:",
     footer:
-      "Potrošnja je Hermesova procena prema cenama modela, od trenutka kad ju je Novogent prvi put očitao. Samo vlasnik menja budžete i dozvoljava zaustavljenom Botu da nastavi.",
+      "Potrošnja je Hermesova procena prema cenama modela, od trenutka kad ju je Helpovi prvi put očitao. Samo vlasnik menja budžete i dozvoljava zaustavljenom Botu da nastavi.",
     set: "Postavi",
     change: "Promeni",
     resume: "Nastavi",
@@ -1879,13 +1879,13 @@ export const company: Translated = {
       turnedOff: "{{name}} više ne dozvoljava Botu {{bot}} rad na svom ličnom računaru",
       used: "{{bot}} za jednu poruku koristi lični računar osobe {{name}}",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} uključuje automatska bezbednosna ažuriranja Novogenta",
-      automaticOff: "{{name}} isključuje automatska bezbednosna ažuriranja Novogenta",
-      postponed: "{{name}} odlaže ažuriranje na Novogent {{version}}",
-      asked: "{{name}} pokreće ažuriranje na Novogent {{version}}",
-      installed: "Novogent {{version}} je instaliran umesto verzije {{from}}",
-      failed: "Novogent {{version}} nije instaliran, a verzija {{from}} i dalje radi",
+    helpoviUpdate: {
+      automaticOn: "{{name}} uključuje automatska bezbednosna ažuriranja Helpovija",
+      automaticOff: "{{name}} isključuje automatska bezbednosna ažuriranja Helpovija",
+      postponed: "{{name}} odlaže ažuriranje na Helpovi {{version}}",
+      asked: "{{name}} pokreće ažuriranje na Helpovi {{version}}",
+      installed: "Helpovi {{version}} je instaliran umesto verzije {{from}}",
+      failed: "Helpovi {{version}} nije instaliran, a verzija {{from}} i dalje radi",
     },
     undoneOwnComputerToast: "Promena je opozvana. Pravilo ovog radnog prostora je isključeno.",
     undoneChannelOwnerToast: "Promena je opozvana. Tamo ponovo odlučuju isti ljudi kao ranije.",
@@ -1907,7 +1907,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} delova je u međuvremenu promenjeno ili nije bilo dostupno, pa je ostalo kakvo jeste.",
     someone: "Neko",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "ko odlučuje",
       spendLimitCents: "limit potrošnje",

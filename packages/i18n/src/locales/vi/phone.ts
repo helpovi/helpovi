@@ -5,17 +5,17 @@ export const phone: Translated = {
     signedIn: "Đã đăng nhập với tên {{name}}",
     workspaces: "Không gian làm việc của bạn",
     remove: "Gỡ khỏi điện thoại này",
-    connected: "{{host}} là Novogent.",
+    connected: "{{host}} là Helpovi.",
     offline: "{{host}} không phản hồi. Kiểm tra kết nối, hoặc xem máy chủ có bật không.",
     serverTooOld: {
       title: "Không gian làm việc này cần cập nhật",
-      body: "{{host}} chạy Novogent cũ hơn phiên bản ứng dụng này dùng được. Chủ sở hữu có thể cập nhật trên web, trong Cài đặt > Máy chủ.",
+      body: "{{host}} chạy Helpovi cũ hơn phiên bản ứng dụng này dùng được. Chủ sở hữu có thể cập nhật trên web, trong Cài đặt > Máy chủ.",
     },
     appTooOld: {
       title: "Ứng dụng này cần cập nhật",
-      reopen: "{{host}} chạy Novogent mới hơn và có bản cập nhật. Đóng ứng dụng rồi mở lại.",
+      reopen: "{{host}} chạy Helpovi mới hơn và có bản cập nhật. Đóng ứng dụng rồi mở lại.",
       install:
-        "{{host}} chạy Novogent mới hơn ứng dụng này dùng được. Cài ứng dụng mới nhất rồi mở lại.",
+        "{{host}} chạy Helpovi mới hơn ứng dụng này dùng được. Cài ứng dụng mới nhất rồi mở lại.",
     },
   },
   signIn: {
@@ -30,7 +30,7 @@ export const phone: Translated = {
   pair: {
     scan: "Quét mã",
     where: "Trên máy tính đã đăng nhập, mở Cài đặt > Đăng nhập và bảo mật rồi hiện một mã.",
-    body: "Chỉ tiếp tục nếu bạn vừa quét mã từ Novogent của chính mình.",
+    body: "Chỉ tiếp tục nếu bạn vừa quét mã từ Helpovi của chính mình.",
     noCamera:
       "Ứng dụng không được dùng camera. Cho phép trong cài đặt điện thoại, hoặc nhập địa chỉ.",
     unreachable:
@@ -46,9 +46,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Khi bạn quay lại, ứng dụng hỏi khuôn mặt, vân tay hoặc khóa màn hình. Trình chuyển ứng dụng ẩn nội dung, và không chụp màn hình ứng dụng được.",
     noPasscode: "Trước hết hãy đặt khóa màn hình trong cài đặt điện thoại.",
-    locked: "Novogent đã khóa",
+    locked: "Helpovi đã khóa",
     unlock: "Mở khóa",
-    ask: "Mở khóa Novogent",
+    ask: "Mở khóa Helpovi",
   },
   files: {
     from: "Lấy từ đâu?",
@@ -71,11 +71,11 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Điện thoại đang chặn thông báo của Novogent. Cho phép trong cài đặt điện thoại rồi bật mục này.",
+      "Điện thoại đang chặn thông báo của Helpovi. Cho phép trong cài đặt điện thoại rồi bật mục này.",
     noPush: "Điện thoại này không đăng ký nhận thông báo được với Google Play. Thử lại sau.",
-    general: "Bạn có tin mới. Mở Novogent để xem.",
+    general: "Bạn có tin mới. Mở Helpovi để xem.",
     sending: "Đang gửi câu trả lời",
-    failed: "Câu trả lời chưa được nhận. Mở Novogent để trả lời.",
+    failed: "Câu trả lời chưa được nhận. Mở Helpovi để trả lời.",
     gone: "Nội dung của thông báo này không còn ở đây.",
     channel: {
       requests: "Yêu cầu và quyết định",
@@ -88,7 +88,7 @@ export const phone: Translated = {
   progress: {
     channel: "Bot đang làm việc",
     stopping: "Đang dừng",
-    failed: "Không dừng được. Mở Novogent",
+    failed: "Không dừng được. Mở Helpovi",
   },
   board: {
     choose: "Chọn",
@@ -130,9 +130,9 @@ export const phone: Translated = {
     sendLink: "Gửi liên kết",
     openPhoneSettings: "Mở cài đặt điện thoại",
     notifyAlways:
-      "Novogent báo cho bạn khi Bot làm xong, cần bạn hoặc có tin từ việc định kỳ, kể cả khi đã đóng.",
+      "Helpovi báo cho bạn khi Bot làm xong, cần bạn hoặc có tin từ việc định kỳ, kể cả khi đã đóng.",
     notifyWhileOpen:
-      "Novogent báo cho bạn khi Bot làm xong, cần bạn hoặc có tin từ việc định kỳ, khi ứng dụng đang mở. Sau khi đóng, sẽ không có gì đến đây.",
+      "Helpovi báo cho bạn khi Bot làm xong, cần bạn hoặc có tin từ việc định kỳ, khi ứng dụng đang mở. Sau khi đóng, sẽ không có gì đến đây.",
     notifyUnsupported:
       "Điện thoại này không có dịch vụ Google Play để chuyển thông báo nên không nhận được.",
     menuHint: "Chuyển trang hoặc nhóm bằng nút tùy chọn. Trang bị ẩn vẫn nằm trong Xem thêm.",
@@ -172,8 +172,8 @@ export const phone: Translated = {
       "Điện thoại này sẽ mất không gian làm việc ở {{address}}. Sau đó mở tại đây ở {{next}}.",
     leavingPhoneThere:
       "Điện thoại này sẽ mất không gian làm việc. Sau đó chỉ mở được trên chính máy chủ, tại http://localhost:{{port}}.",
-    elsewhere: "Novogent đang chuyển sang địa chỉ mới. Mở ở đó sau giây lát.",
-    onlyThere: "Novogent giờ chỉ mở trên chính máy chủ. Dùng địa chỉ này ở đó.",
+    elsewhere: "Helpovi đang chuyển sang địa chỉ mới. Mở ở đó sau giây lát.",
+    onlyThere: "Helpovi giờ chỉ mở trên chính máy chủ. Dùng địa chỉ này ở đó.",
     notThereYet: "Chưa có gì phản hồi ở địa chỉ mới từ điện thoại này. Thử lại sau giây lát.",
   },
   notFound: {

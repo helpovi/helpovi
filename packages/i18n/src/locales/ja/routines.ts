@@ -71,7 +71,7 @@ export const routines: Translated = {
     unread: "{{date}}から誰も読んでいないため、実行の頻度を下げています",
     unreadPaused: "{{date}}から誰も読んでいないため、一時停止中",
     unreadHelp:
-      "誰かが結果やボットのチャットを開くと、ふだんの時刻に戻り、省いた分をすぐに1回実行します。Novogentは誰かが読んだことだけを記録し、誰かは記録しません。",
+      "誰かが結果やボットのチャットを開くと、ふだんの時刻に戻り、省いた分をすぐに1回実行します。Helpoviは誰かが読んだことだけを記録し、誰かは記録しません。",
     asBefore: "以前のとおりに実行",
     skip: "この回をスキップ",
     skipFor: "{{routine}}のこの回をスキップ",
@@ -318,7 +318,7 @@ export const routines: Translated = {
     watches: "監視対象",
     watchesPage: "{{page}}。このページが変わったときだけ、実行がボットを起こします。",
     runsFirst: "先に実行",
-    runsFirstOutside: "{{file}}（Novogentの外で設定）",
+    runsFirstOutside: "{{file}}（Helpoviの外で設定）",
     runsFirstChanged:
       "設定したあとで、このファイルか同じ場所のファイルが変更されました。オーナーが保存し直すまで実行されません。",
     afterChanges: {

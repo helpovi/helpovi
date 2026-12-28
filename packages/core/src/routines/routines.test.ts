@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Preset, Routine } from "@novogent/api/schemas/routines";
+import type { Preset, Routine } from "@helpovi/api/schemas/routines";
 
 import { readerZone, setReaderZone, wallClock } from "../reader-clock.ts";
 import {

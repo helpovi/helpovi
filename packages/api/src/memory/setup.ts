@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 
-import { memoryService, memorySpace } from "@novogent/db/schema/memory";
-import { routines, type HermesHub } from "@novogent/hermes";
+import { memoryService, memorySpace } from "@helpovi/db/schema/memory";
+import { routines, type HermesHub } from "@helpovi/hermes";
 import {
   DEFAULT_RECALL_TOKENS,
   Honcho,
@@ -10,7 +10,7 @@ import {
   checkWorkspaceKey,
   createWorkspaceKey,
   signedWith,
-} from "@novogent/memory";
+} from "@helpovi/memory";
 import { eq } from "drizzle-orm";
 
 import { freshBots } from "../bot-record";
@@ -29,7 +29,7 @@ import {
   writeMemoryFile,
 } from "./runtime";
 
-// Turning memory on and off for the installation (ADR-026): the connection row, Novogent's memory
+// Turning memory on and off for the installation (ADR-026): the connection row, Helpovi's memory
 // provider in every Bot, and the memory Bot with its daily review.
 
 /** The memory Bot's profile name, when it is free. */
@@ -66,7 +66,7 @@ async function changeMemory<T>(source: CompanySource, run: () => Promise<T>): Pr
  */
 export const KEEPER_SOUL = `You are the company's memory keeper. You do not do the company's work: you keep what the company and its Bots remember correct, current and short, so every Bot recalls the right facts at the right moment.
 
-Novogent gives you the memory keys, your review steps and your rules at the start of every conversation, as the installed version has them. What the company writes here adds to them.`;
+Helpovi gives you the memory keys, your review steps and your rules at the start of every conversation, as the installed version has them. What the company writes here adds to them.`;
 
 export class MemoryNotReachable extends Error {
   override name = "MemoryNotReachable";
@@ -300,7 +300,7 @@ async function configureMemory(
 }
 
 /**
- * Connects a Honcho Novogent runs itself: makes the company and private workspaces with the
+ * Connects a Honcho Helpovi runs itself: makes the company and private workspaces with the
  * installer's admin key, mints one workspace-scoped key for each, then connects with those keys.
  * The admin key is not stored. A key this Honcho's own secret did not sign is refused, so another
  * program that answers on its port cannot become the company's memory.
@@ -313,8 +313,8 @@ export async function connectLocalMemory(
 ): Promise<{ failed: string[] }> {
   const base = url.trim().replace(/\/+$/, "");
   const suffix = randomBytes(6).toString("hex");
-  const companyWorkspace = `novogent-${suffix}-company`;
-  const privateWorkspace = `novogent-${suffix}-private`;
+  const companyWorkspace = `helpovi-${suffix}-company`;
+  const privateWorkspace = `helpovi-${suffix}-private`;
   const admin = { url: base, key: adminKey };
   try {
     await new Honcho(admin, companyWorkspace, { timeoutMs: 10_000 }).ensureWorkspace();

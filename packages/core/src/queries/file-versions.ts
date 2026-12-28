@@ -1,4 +1,4 @@
-import type { FileNow } from "@novogent/api/schemas/files";
+import type { FileNow } from "@helpovi/api/schemas/files";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";
 

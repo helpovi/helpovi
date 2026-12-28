@@ -2,14 +2,14 @@ import {
   REQUEST_PROMPT_MAX,
   REQUEST_TITLE_MAX,
   type SentRequest,
-} from "@novogent/api/schemas/colleagues";
-import { personId } from "@novogent/api/schemas/person";
-import { dayKey } from "@novogent/core";
-import { useAskColleagues, usePeoplePictures } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input, Textarea } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/api/schemas/colleagues";
+import { personId } from "@helpovi/api/schemas/person";
+import { dayKey } from "@helpovi/core";
+import { useAskColleagues, usePeoplePictures } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input, Textarea } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Check } from "lucide-react";
 import { useId, type ReactNode } from "react";
 

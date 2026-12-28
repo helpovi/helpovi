@@ -5,7 +5,7 @@ import {
   pairing,
   type BotConnection,
   type HermesHub,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 import { z } from "zod";
 
 import {
@@ -137,7 +137,7 @@ const restartedAt = new WeakMap<BotConnection, number>();
 
 const STARTING = new Set(["pending_restart", "connecting", "starting", "retrying", "draining"]);
 
-/** One channel in Novogent's terms, from Hermes's card, its gateway's own state and Novogent's notes. */
+/** One channel in Helpovi's terms, from Hermes's card, its gateway's own state and Helpovi's notes. */
 export function toChannel(
   id: ChannelId,
   report: messaging.ChannelReport | null,
@@ -185,7 +185,7 @@ export function toChannel(
 /**
  * Platforms the Bot's Messaging page does not set up from Hermes's fields: Telegram and WhatsApp
  * have their own guided setups; the relay belongs to the team gateway, webhooks to routines, and
- * the API server would open a way to the Bot past Novogent's sign-in.
+ * the API server would open a way to the Bot past Helpovi's sign-in.
  */
 const NOT_LISTED = new Set([
   "telegram",
@@ -201,7 +201,7 @@ const isChannel = (platform: string): boolean =>
 
 /**
  * Platforms whose sender proves nothing: anyone takes an IRC nickname, and on ntfy everyone who
- * knows the topic is the same sender. Whoever is let in is let in for all of them, so Novogent
+ * knows the topic is the same sender. Whoever is let in is let in for all of them, so Helpovi
  * neither sets one up nor lets anyone in on it; one that is on can still be turned off.
  */
 const UNPROVEN_SENDERS = new Set(["irc", "ntfy"]);
@@ -215,7 +215,7 @@ const webAddress = (value: string | null): string | null => {
   return new URL(value).protocol === "https:" ? value : null;
 };
 
-/** A platform in Novogent's terms; its settings only for the person who may change them. */
+/** A platform in Helpovi's terms; its settings only for the person who may change them. */
 export function toPlatform(
   report: messaging.PlatformReport,
   gateway: messaging.GatewayReport,
@@ -275,7 +275,7 @@ export function refusedField(
   return sent.length === 1 ? (sent[0] ?? null) : null;
 }
 
-/** Hermes's check in Novogent's words, without Hermes's English message. */
+/** Hermes's check in Helpovi's words, without Hermes's English message. */
 export function toCheck(check: messaging.ChannelCheck): ChannelCheck {
   if (check.ok) {
     const posture = check.posture;

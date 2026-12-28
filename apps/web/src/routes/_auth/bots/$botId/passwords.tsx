@@ -1,6 +1,6 @@
-import { useBotPasswords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { MainAction } from "@novogent/ui/components/button";
+import { useBotPasswords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { MainAction } from "@helpovi/ui/components/button";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Plus, ShieldCheck } from "lucide-react";
 

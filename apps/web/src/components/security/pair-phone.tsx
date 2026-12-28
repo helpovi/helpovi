@@ -1,6 +1,6 @@
-import { usePairPhone } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { usePairPhone } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { Smartphone } from "lucide-react";
 
 import { CodeFrame } from "@/components/messaging/qr-code";

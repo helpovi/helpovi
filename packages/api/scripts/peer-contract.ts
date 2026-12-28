@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { once } from "node:events";
 import type { IncomingMessage } from "node:http";
 
-import { profiles, type HermesHub } from "@novogent/hermes";
+import { profiles, type HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/ws";
 import { WebSocketServer } from "ws";
@@ -14,7 +14,7 @@ import { PeerHost, peerRouter, type PeerSession } from "../src/company/peer";
 import { RemoteHome } from "../src/company/remote";
 import type { Context } from "../src/context";
 import { appRouter } from "../src/routers/index";
-import { NOVOGENT_VERSION } from "../src/version";
+import { HELPOVI_VERSION } from "../src/version";
 
 // This isolated loopback socket tests the transport after authentication. It admits one test client.
 export async function checkPeer(
@@ -49,7 +49,7 @@ export async function checkPeer(
       company: randomUUID(),
       installation: identity,
       connection: randomUUID(),
-      version: NOVOGENT_VERSION,
+      version: HELPOVI_VERSION,
       hermes: version,
     };
     const handler = new RPCHandler(peerRouter);
@@ -99,8 +99,8 @@ export async function checkPeer(
       watching.abort();
     }
     const options = await call(appRouter.models.options, { botId }, { context });
-    const fake = options.groups.find((service) => service.service === "novogent-fake");
-    assert.ok(fake?.models.some(({ id }) => id === "novogent-fake-free"));
+    const fake = options.groups.find((service) => service.service === "helpovi-fake");
+    assert.ok(fake?.models.some(({ id }) => id === "helpovi-fake-free"));
     await checkSetting();
     const roster = await directoryOf(context.db).refresh(id, home, home.signal);
     const target = roster.bots.find((row) => row.botId === botId);

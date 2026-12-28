@@ -31,7 +31,7 @@ async function schedule(page: Page, until: number): Promise<void> {
     until: new Date(until).toISOString(),
   };
   const call = JSON.stringify({ action: "waits.set", input });
-  await say(page, `Remind me [[scenario: claim ${SAID}|run_novogent_action|${call}]]`);
+  await say(page, `Remind me [[scenario: claim ${SAID}|run_helpovi_action|${call}]]`);
 }
 
 test("a reply says whether what it claims has a successful call behind it", async ({

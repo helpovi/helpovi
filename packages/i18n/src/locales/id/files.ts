@@ -264,7 +264,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF, dan slide",
     intro:
-      "Novogent lalu menampilkan slide di aplikasi dan menyimpan laporan sebagai file Word dan PDF, dan Bot memeriksa dokumennya sebelum menyerahkannya.",
+      "Helpovi lalu menampilkan slide di aplikasi dan menyimpan laporan sebagai file Word dan PDF, dan Bot memeriksa dokumennya sebelum menyerahkannya.",
     open: "Siapkan",
     size: "Ini mengunduh sekitar {{size}} ke server dan perlu 3 GB ruang kosong di sana. Tidak dipungut biaya.",
     small: "Ini mengunduh beberapa program kecil ke server. Tidak dipungut biaya.",
@@ -287,10 +287,10 @@ export const files: Translated = {
       try: "Sudah ada, tetapi uji coba tidak menghasilkan dokumen.",
     },
     byBot:
-      "Slide dan file PDF memerlukan LibreOffice, program gratis yang tidak bisa dibawa Novogent sendiri ke server ini. {{main}} bisa memeriksanya.",
+      "Slide dan file PDF memerlukan LibreOffice, program gratis yang tidak bisa dibawa Helpovi sendiri ke server ini. {{main}} bisa memeriksanya.",
     ask: "Tanya {{main}}",
     draft:
-      "Instal LibreOffice di server ini agar Novogent bisa menampilkan slide dan menyimpan file PDF. Nama programnya soffice.",
+      "Instal LibreOffice di server ini agar Helpovi bisa menampilkan slide dan menyimpan file PDF. Nama programnya soffice.",
   },
   archive: {
     counting: "Menghitung file…",
@@ -313,7 +313,7 @@ export const files: Translated = {
         "{{name}} berisi lebih dari 2.000 file atau 500 MB, jadi tidak diekstrak. Tidak ada yang disimpan.",
       outside: "{{name}} mencoba menulis di luar foldernya sendiri, jadi tidak diekstrak.",
       locked: "{{name}} dikunci dengan kata sandi. Ekstrak di komputer Anda, lalu unggah filenya.",
-      broken: "{{name}} rusak atau bukan zip yang bisa dibaca Novogent. Tidak ada yang disimpan.",
+      broken: "{{name}} rusak atau bukan zip yang bisa dibaca Helpovi. Tidak ada yang disimpan.",
       failed: "Gagal mengekstrak {{name}}. Tidak ada yang disimpan.",
     },
   },
@@ -435,8 +435,8 @@ export const files: Translated = {
     backUnnamed: "Kembali ke versi {{when}}",
     tooLarge: "terlalu besar untuk disimpan, jadi hanya dicantumkan",
     onlyListed:
-      "Dengan ukuran {{size}}, file ini terlalu besar untuk disimpan salinannya oleh Novogent.",
-    note: "Novogent menyimpan {{max}} versi terakhir selama {{days}} hari, juga setelah filenya dihapus, dan cadangan menyertakannya. Hanya orang di chat ini yang bisa membukanya.",
+      "Dengan ukuran {{size}}, file ini terlalu besar untuk disimpan salinannya oleh Helpovi.",
+    note: "Helpovi menyimpan {{max}} versi terakhir selama {{days}} hari, juga setelah filenya dihapus, dan cadangan menyertakannya. Hanya orang di chat ini yang bisa membukanya.",
     others: "Juga diserahkan",
     othersNote: "File dengan nama hampir sama yang disimpan Bot di tempat lain.",
     use: "Pakai versi ini",
@@ -446,11 +446,11 @@ export const files: Translated = {
     forget: "Hapus versi",
     forgotten: "Versi sudah dihapus.",
     forgetFailed: "Gagal menghapus versi.",
-    missing: "Novogent tidak lagi menyimpan versi file ini, atau Anda tidak bisa membuka chatnya.",
+    missing: "Helpovi tidak lagi menyimpan versi file ini, atau Anda tidak bisa membuka chatnya.",
     loadError: "Gagal membaca versi file ini.",
     confirm: {
       title: "Hapus versi {{name}}?",
-      text: "Semua versi yang disimpan Novogent dihapus permanen. Filenya sendiri tetap di tempat Bot menyimpannya. Cadangan yang dibuat sebelumnya masih memuat versi-versinya.",
+      text: "Semua versi yang disimpan Helpovi dihapus permanen. Filenya sendiri tetap di tempat Bot menyimpannya. Cadangan yang dibuat sebelumnya masih memuat versi-versinya.",
       cancel: "Biarkan",
       confirm: "Hapus versi",
     },
@@ -464,7 +464,7 @@ export const files: Translated = {
     },
     space: {
       title: "Ruang untuk versi file",
-      note: "Novogent menyimpan versi file yang diserahkan Bot. Terpakai sekarang: {{used}}. Jika penuh, yang paling lama dihapus lebih dulu.",
+      note: "Helpovi menyimpan versi file yang diserahkan Bot. Terpakai sekarang: {{used}}. Jika penuh, yang paling lama dihapus lebih dulu.",
       nothing: "tidak ada",
       failed: "Gagal mengubah ruang.",
     },

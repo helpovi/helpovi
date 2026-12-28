@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import { useTranslation } from "@novogent/i18n";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import { useTranslation } from "@helpovi/i18n";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -10,7 +10,7 @@ import { type HomeChoiceState, usePlacement } from "./bots-home.ts";
 export type ImportProgress = { state: "working" | "done" | "failed"; text: string } | null;
 
 /**
- * Bringing in a Bot file exported from Novogent or Hermes, once the owner read it. The Bot gets the
+ * Bringing in a Bot file exported from Helpovi or Hermes, once the owner read it. The Bot gets the
  * file's name as its profile name (or the next free one), arrives with the name and colour it was
  * exported with, and `open` opens its chat.
  */

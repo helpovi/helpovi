@@ -109,7 +109,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Clés",
-    note: "Les connecteurs et les services gardent ici les clés qu’ils ont données à {{name}}, à côté de celles que vous ajoutez pour ses commandes. Novogent n’affiche jamais la valeur d’une clé.",
+    note: "Les connecteurs et les services gardent ici les clés qu’ils ont données à {{name}}, à côté de celles que vous ajoutez pour ses commandes. Helpovi n’affiche jamais la valeur d’une clé.",
     empty:
       "Aucune clé pour le moment. Quand {{name}} ajoute un connecteur qui en demande une, sa clé apparaît ici. Vous pouvez aussi en ajouter une pour un script ou une commande.",
     add: "Ajouter une clé",

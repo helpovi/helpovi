@@ -3,11 +3,11 @@ plugins {
   id 'expo-module-gradle-plugin'
 }
 
-group = 'com.novogent.progress'
+group = 'com.helpovi.progress'
 version = '1.0.0'
 
 android {
-  namespace "com.novogent.progress"
+  namespace "com.helpovi.progress"
   defaultConfig {
     versionCode 1
     versionName '1.0.0'

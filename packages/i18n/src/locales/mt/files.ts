@@ -337,7 +337,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF u slides",
     intro:
-      "Novogent imbagħad juri s-slides fl-app u jissejvja r-rapporti bħala fajls Word u PDF, u l-Bots jaraw id-dokumenti tagħhom qabel ma jgħadduhom.",
+      "Helpovi imbagħad juri s-slides fl-app u jissejvja r-rapporti bħala fajls Word u PDF, u l-Bots jaraw id-dokumenti tagħhom qabel ma jgħadduhom.",
     open: "Issettja",
     size: "Dan iniżżel madwar {{size}} fuq is-server u għandu bżonn 3 GB ta’ spazju vojt hemm. Ma jiswa xejn.",
     small: "Dan iniżżel ftit programmi żgħar fuq is-server. Ma jiswa xejn.",
@@ -361,10 +361,10 @@ export const files: Translated = {
       try: "Qiegħed hemm, imma l-prova ma tatx dokument.",
     },
     byBot:
-      "Is-slides u l-fajls PDF għandhom bżonn LibreOffice, programm b’xejn li Novogent ma jistax iġib waħdu fuq dan is-server. Il-Bot {{main}} jista’ jara x’jista’ jsir.",
+      "Is-slides u l-fajls PDF għandhom bżonn LibreOffice, programm b’xejn li Helpovi ma jistax iġib waħdu fuq dan is-server. Il-Bot {{main}} jista’ jara x’jista’ jsir.",
     ask: "Staqsi lil {{main}}",
     draft:
-      "Installa LibreOffice fuq dan is-server, biex Novogent ikun jista’ juri s-slides u jissejvja fajls PDF. Il-programm jismu soffice.",
+      "Installa LibreOffice fuq dan is-server, biex Helpovi ikun jista’ juri s-slides u jissejvja fajls PDF. Il-programm jismu soffice.",
   },
   archive: {
     counting: "Qed jgħodd il-fajls…",
@@ -398,7 +398,7 @@ export const files: Translated = {
         "{{name}} fih iktar minn 2,000 fajl jew 500 MB, għalhekk ma nfetaħx. Ma nżamm xejn.",
       outside: "{{name}} jipprova jikteb barra mill-folder tiegħu, għalhekk ma nfetaħx.",
       locked: "{{name}} hu msakkar b’password. Iftħu fuq il-kompjuter tiegħek u tella’ l-fajls.",
-      broken: "{{name}} hu bil-ħsara jew mhux zip li Novogent jista’ jaqra. Ma nżamm xejn.",
+      broken: "{{name}} hu bil-ħsara jew mhux zip li Helpovi jista’ jaqra. Ma nżamm xejn.",
       failed: "{{name}} ma nfetaħx. Ma nżamm xejn.",
     },
   },
@@ -536,8 +536,8 @@ export const files: Translated = {
     back: "{{name}}: lura għall-verżjoni ta’ {{when}}",
     backUnnamed: "Lura għall-verżjoni ta’ {{when}}",
     tooLarge: "kbira wisq biex tinżamm, għalhekk fil-lista biss",
-    onlyListed: "Dan il-fajl, {{size}}, hu kbir wisq biex Novogent iżomm kopja tiegħu.",
-    note: "Novogent iżomm l-aħħar verżjonijiet, sa {{max}}, għal {{days}} ġurnata, anki wara li l-fajl innifsu jitħassar, u l-backups jinkluduhom. Jistgħu jiftħuhom biss in-nies ta’ din iċ-chat.",
+    onlyListed: "Dan il-fajl, {{size}}, hu kbir wisq biex Helpovi iżomm kopja tiegħu.",
+    note: "Helpovi iżomm l-aħħar verżjonijiet, sa {{max}}, għal {{days}} ġurnata, anki wara li l-fajl innifsu jitħassar, u l-backups jinkluduhom. Jistgħu jiftħuhom biss in-nies ta’ din iċ-chat.",
     others: "Mogħtija wkoll",
     othersNote: "Fajls bi kważi l-istess isem li l-Bot issejvja f’post ieħor.",
     use: "Uża din il-verżjoni",
@@ -548,11 +548,11 @@ export const files: Translated = {
     forgotten: "Il-verżjonijiet tħassru.",
     forgetFailed: "Il-verżjonijiet ma tħassrux.",
     missing:
-      "Novogent m’għadux iżomm verżjonijiet ta’ dan il-fajl, jew ma tistax tiftaħ iċ-chat tiegħu.",
+      "Helpovi m’għadux iżomm verżjonijiet ta’ dan il-fajl, jew ma tistax tiftaħ iċ-chat tiegħu.",
     loadError: "Il-verżjonijiet ta’ dan il-fajl ma nqrawx.",
     confirm: {
       title: "Trid tħassar il-verżjonijiet ta’ {{name}}?",
-      text: "Kull verżjoni li żamm Novogent titħassar għal dejjem. Il-fajl innifsu jibqa’ fejn issejvjah il-Bot. Il-backups li saru qabel għad għandhom il-verżjonijiet.",
+      text: "Kull verżjoni li żamm Helpovi titħassar għal dejjem. Il-fajl innifsu jibqa’ fejn issejvjah il-Bot. Il-backups li saru qabel għad għandhom il-verżjonijiet.",
       cancel: "Żommhom",
       confirm: "Ħassar il-verżjonijiet",
     },
@@ -566,7 +566,7 @@ export const files: Translated = {
     },
     space: {
       title: "Spazju għall-verżjonijiet tal-fajls",
-      note: "Novogent iżomm verżjonijiet tal-fajls li jgħaddu l-Bots. Użat bħalissa: {{used}}. Meta jimtela, l-ewwel imorru l-iktar antiki.",
+      note: "Helpovi iżomm verżjonijiet tal-fajls li jgħaddu l-Bots. Użat bħalissa: {{used}}. Meta jimtela, l-ewwel imorru l-iktar antiki.",
       nothing: "xejn",
       failed: "L-ispazju ma nbidilx.",
     },

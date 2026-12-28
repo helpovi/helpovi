@@ -2,7 +2,7 @@ import type { SoundContext, VoicePlatform } from "./platform.ts";
 
 type Note = { at: number; hz: number; length: number; gain: number };
 
-/** The cues a call plays, each a few soft sine notes: no recorded sound ships with Novogent. */
+/** The cues a call plays, each a few soft sine notes: no recorded sound ships with Helpovi. */
 const CUES = {
   /** It can hear you: two notes going up. */
   listening: [

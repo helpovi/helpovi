@@ -217,7 +217,7 @@ export const shell: Translated = {
     apps: "应用",
     account: "账号和工作区",
     lost: "连接已断开",
-    lostHint: "Novogent 服务器没有响应。本页面会自动重新连接。",
+    lostHint: "Helpovi 服务器没有响应。本页面会自动重新连接。",
     offline: "你已离线",
     offlineHint: "这台设备没有网络连接。连上后页面会继续。",
     fold: "收起菜单",

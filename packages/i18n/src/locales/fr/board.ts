@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Déposer ici",
   cardMenu: "Options : {{title}}",
   loadError: "Impossible d’afficher le tableau.",
-  unreachable: "Le tableau est injoignable pour le moment. Novogent continue d’essayer.",
+  unreachable: "Le tableau est injoignable pour le moment. Helpovi continue d’essayer.",
   offline: "Certains tableaux sont injoignables. La liste des tâches est peut-être incomplète.",
   tasksUnavailable: "Tâches indisponibles",
   unknownBot: "Bot inconnu",
@@ -329,7 +329,7 @@ export const board: Translated = {
       "Tâche renvoyée. Annuler remet les tâches à leur place, mais ne reprend pas le travail arrêté.",
     undone: "Les tâches sont revenues à leur place",
     undoUnread:
-      "Cette tâche est de nouveau terminée. Novogent n’a pas pu voir quelles tâches suivantes ont recommencé, vérifiez le tableau.",
+      "Cette tâche est de nouveau terminée. Helpovi n’a pas pu voir quelles tâches suivantes ont recommencé, vérifiez le tableau.",
     undoPart_one: "Impossible de remettre {{count}} tâche à sa place. Vérifiez-la dans le tableau.",
     undoPart_many:
       "Impossible de remettre {{count}} de tâches à leur place. Vérifiez-les dans le tableau.",

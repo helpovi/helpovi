@@ -13,7 +13,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Trenger en Google-kalender",
     signInMail: "Gmail-kontoen trenger ny innlogging",
     signInCalendar: "Google-kalenderen trenger ny innlogging",
-    askOwner: "Be en eier av denne Novogent koble den til.",
+    askOwner: "Be en eier av denne Helpovi koble den til.",
     unread: "Kunne ikke sjekke kontoene",
     done: "Allerede satt opp med {{bots}}",
   },
@@ -94,7 +94,7 @@ export const readyJobs: Translated = {
       "Skal denne Boten se gjennom de tilkoblede kontoene dine nå og da og si hva som trenger deg?",
     does: "Den leser den tilkoblede e-posten og kalenderen og tar opp høyst ett kort hver gang, bare til deg.",
     never:
-      "Novogent avviser alt annet i en slik gjennomgang: den sender ingenting, endrer ingenting og åpner ikke noe nettsted. Den kan legge et utkast i postkassen din.",
+      "Helpovi avviser alt annet i en slik gjennomgang: den sender ingenting, endrer ingenting og åpner ikke noe nettsted. Den kan legge et utkast i postkassen din.",
     cost: "Hver gjennomgang bruker litt av KI-kontoen din, hver dag.",
     often: "Hvor ofte om dagen?",
     times_one: "Én gang",
@@ -140,9 +140,9 @@ export const readyJobs: Translated = {
     loadError: "Kan ikke laste inn denne siden akkurat nå. Prøv igjen.",
     learn: {
       title: "Lær av e-post du har sendt",
-      text: "Novogent leser {{count}} samtaler du har svart i, stopper og viser deg hva det lærte. Du beholder, endrer eller sletter hver del. Ingen Bot bruker noe du ikke har beholdt.",
+      text: "Helpovi leser {{count}} samtaler du har svart i, stopper og viser deg hva det lærte. Du beholder, endrer eller sletter hver del. Ingen Bot bruker noe du ikke har beholdt.",
       privacy:
-        "KI-tjenesten {{bot}} bruker, leser disse e-postene. Novogent skjuler adresser, lange tall og navnene det kjenner igjen, først, og beholder ingen e-post.",
+        "KI-tjenesten {{bot}} bruker, leser disse e-postene. Helpovi skjuler adresser, lange tall og navnene det kjenner igjen, først, og beholder ingen e-post.",
       mailbox: "Postkasse",
       by: "Hvilke samtaler?",
       byLabel: "En etikett",
@@ -163,7 +163,7 @@ export const readyJobs: Translated = {
       ask: "Ingen av Botene dine har en postkasse ennå. Be en eier av dette arbeidsområdet koble til en.",
       open: "Åpne tilkoblinger",
       notOwn:
-        "Novogent kan ikke se at {{mailbox}} er din, og bare den som logget inn på en postkasse, kan la den bli lest. Er den din, fjern den under Tilkoblinger og logg inn på nytt selv.",
+        "Helpovi kan ikke se at {{mailbox}} er din, og bare den som logget inn på en postkasse, kan la den bli lest. Er den din, fjern den under Tilkoblinger og logg inn på nytt selv.",
       notOwnAsk:
         "Noen andre logget inn på postkassen Botene dine bruker, og bare den personen kan la den bli lest. Postkasser kobles til av eierne av dette arbeidsområdet.",
       nameless:
@@ -203,16 +203,16 @@ export const readyJobs: Translated = {
     forgotten: "Alt som var lært av e-posten din, er slettet.",
     offer: {
       title: "Lær hvordan du svarer?",
-      text: "Novogent kan lese 30 samtaler du har svart i, så utkastene høres ut som deg. Du velger hvilke og sjekker hva det lærte. KI-tjenesten til Boten leser e-postene.",
+      text: "Helpovi kan lese 30 samtaler du har svart i, så utkastene høres ut som deg. Du velger hvilke og sjekker hva det lærte. KI-tjenesten til Boten leser e-postene.",
       open: "Se hvordan det virker",
       notNow: "Ikke nå",
     },
     trouble: {
       signIn:
         "Innloggingen til denne postkassen er avsluttet. Logg inn på nytt under Tilkoblinger for Boten.",
-      unreadable: "E-posttjenesten ga ikke noe svar Novogent kunne lese. Prøv igjen.",
+      unreadable: "E-posttjenesten ga ikke noe svar Helpovi kunne lese. Prøv igjen.",
       account:
-        "En annen postkasse enn den du valgte, svarte, så Novogent stoppet og beholdt ingenting.",
+        "En annen postkasse enn den du valgte, svarte, så Helpovi stoppet og beholdt ingenting.",
       signedOut:
         "KI-kontoen til denne Boten er ikke logget inn. Logg inn på nytt under Innstillinger, Modeller.",
       model: "KI-tjenesten til Boten ga ikke noe brukbart svar. Prøv igjen.",

@@ -1,8 +1,8 @@
 import { randomInt } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { companyAppearance } from "@novogent/db/schema/company";
-import { BOT_HUES, DEFAULT_BOT_HUE } from "@novogent/tokens";
+import type { Database } from "@helpovi/db";
+import { companyAppearance } from "@helpovi/db/schema/company";
+import { BOT_HUES, DEFAULT_BOT_HUE } from "@helpovi/tokens";
 import { eq } from "drizzle-orm";
 
 import type { Appearance, CompanyLook } from "../schemas/company";

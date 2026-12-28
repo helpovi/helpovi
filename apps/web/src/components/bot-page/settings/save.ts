@@ -1,4 +1,4 @@
-import { useSettingSave } from "@novogent/core/queries";
+import { useSettingSave } from "@helpovi/core/queries";
 import { toast } from "sonner";
 
 /** Saves one setting of a Bot, says when it starts, and takes it back from the receipt. */

@@ -4,10 +4,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 
-import type { Session } from "@novogent/auth";
-import { userAppearance } from "@novogent/db/schema/appearance";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import type { Session } from "@helpovi/auth";
+import { userAppearance } from "@helpovi/db/schema/appearance";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -41,10 +41,10 @@ beforeEach(async () => {
     db: store.db,
     hermes: () => Promise.reject(new Error("The watcher is a stand-in here")),
     compose: () => null,
-    subject: "https://novogent.test",
+    subject: "https://helpovi.test",
     watch: async () => ({ stop() {} }),
   });
-  root = await mkdtemp(join(tmpdir(), "novogent-routine-check-"));
+  root = await mkdtemp(join(tmpdir(), "helpovi-routine-check-"));
   await mkdir(join(root, "work", "bin"), { recursive: true });
   await writeFile(join(root, "work", "bin", "gate.sh"), "echo ready\n");
   hub = new HermesHub({

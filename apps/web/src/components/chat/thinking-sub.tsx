@@ -1,8 +1,8 @@
-import { THINKING_LEVELS, type Thinking } from "@novogent/api/schemas/models";
-import { prettyModel } from "@novogent/core";
-import { useChatThinking } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { THINKING_LEVELS, type Thinking } from "@helpovi/api/schemas/models";
+import { prettyModel } from "@helpovi/core";
+import { useChatThinking } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Check, Sparkles } from "lucide-react";
 
 import {

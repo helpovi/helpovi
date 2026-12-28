@@ -6,7 +6,7 @@ import { promisify } from "node:util";
 
 const run = promisify(execFile);
 
-/** Hermes ships its own Node gateway client; Novogent loads it from the installed Hermes. */
+/** Hermes ships its own Node gateway client; Helpovi loads it from the installed Hermes. */
 export const GATEWAY_CLIENT_PATH = "apps/shared/src/node/gateway-client.ts";
 export const REQUEST_CHANNEL_PATH = "apps/shared/src/json-rpc-channel.ts";
 
@@ -15,10 +15,10 @@ export interface HermesInstall {
   bin: string;
   /** The Hermes Agent checkout that holds `apps/shared`. */
   agentDir: string;
-  /** HERMES_HOME for every Hermes process Novogent starts; undefined keeps Hermes' default. */
+  /** HERMES_HOME for every Hermes process Helpovi starts; undefined keeps Hermes' default. */
   home?: string;
   /**
-   * HERMES_GATEWAY_LOCK_DIR for every Hermes process Novogent starts. Hermes keeps one machine-wide
+   * HERMES_GATEWAY_LOCK_DIR for every Hermes process Helpovi starts. Hermes keeps one machine-wide
    * registry per OS user; the development Hermes gets its own, so its API host never registers as
    * the machine's Hermes and a later `hermes dashboard` on the same account never attaches to it.
    */
@@ -35,15 +35,15 @@ export interface HermesEnv {
 }
 
 /**
- * The oldest Hermes this Novogent works with. The installer refuses an older one and offers Hermes's
- * own update, and Novogent's update runs that update before it switches.
+ * The oldest Hermes this Helpovi works with. The installer refuses an older one and offers Hermes's
+ * own update, and Helpovi's update runs that update before it switches.
  */
 export const HERMES_MIN_VERSION = "1.0.8";
 
 /**
- * The newest Hermes this Novogent was tested with: `pnpm hermes:contract` fails on any other until
+ * The newest Hermes this Helpovi was tested with: `pnpm hermes:contract` fails on any other until
  * its calls (`compatibility.ts`) and its settings are reviewed, since a setting a newer Hermes adds is
- * open to `hermesSettings.set` until a rule guards it. Novogent offers no newer Hermes as an ordinary
+ * open to `hermesSettings.set` until a rule guards it. Helpovi offers no newer Hermes as an ordinary
  * update, and checks one it finds installed.
  */
 export const HERMES_TESTED_VERSION = "1.1.1";
@@ -93,7 +93,7 @@ export class HermesNotFoundError extends Error {
 }
 
 // A Hermes child gets only what a process needs to run plus Hermes's own settings. The server's
-// environment also holds Novogent's secrets (the auth secret, the database URL), and a gateway started
+// environment also holds Helpovi's secrets (the auth secret, the database URL), and a gateway started
 // from here passes its environment on to the tools a Bot runs. Hermes keeps its own credentials in its
 // home, so nothing else needs to cross.
 const INHERITED = new Set([

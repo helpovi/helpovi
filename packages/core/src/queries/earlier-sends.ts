@@ -1,12 +1,12 @@
-import type { Routine } from "@novogent/api/schemas/routines";
-import { useTranslation } from "@novogent/i18n";
+import type { Routine } from "@helpovi/api/schemas/routines";
+import { useTranslation } from "@helpovi/i18n";
 import { useQuery } from "@tanstack/react-query";
 
 import { useApi } from "./api.ts";
 
 /**
  * Says before work is tried again that messages may have gone out already, at least as many as
- * Novogent saw; null when it saw none.
+ * Helpovi saw; null when it saw none.
  */
 export function useSentLine(): (sends: number) => string | null {
   const { t } = useTranslation();

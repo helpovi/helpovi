@@ -46,7 +46,7 @@ export const botSettings: Translated = {
     streamingNote:
       "メッセージアプリ機能が再起動すると反映されます。表示できるのは一部のアプリだけです。",
     interim: "作業の様子を伝える",
-    interimNote: "最終的な返信の前に、作業中の短いメッセージを送ります。Novogentにも適用されます。",
+    interimNote: "最終的な返信の前に、作業中の短いメッセージを送ります。Helpoviにも適用されます。",
     footer: "返信の下に詳細を追加",
     footerNote: "モデルとコンテキストの使用率を1行で表示します。",
   },
@@ -96,7 +96,7 @@ export const botSettings: Translated = {
     save: "保存",
     openPage: "そのページを開く",
     held: {
-      action: "この設定はNovogentに専用の場所があるため、そこで変更します。",
+      action: "この設定はHelpoviに専用の場所があるため、そこで変更します。",
       secret:
         "パスワードやキーが含まれるため、表示されることはありません。パスワードはボットの「パスワード」ページで追加します。",
       shape: "この設定は複数の値でできているため、ここでは変更できません。",
@@ -108,12 +108,12 @@ export const botSettings: Translated = {
       allowedCommands:
         "ここにあるコマンドは確認なしで実行されます。ボットからの確認に回答するときに追加できます。",
       container: "変更すると、ボットのコマンドが隔離された環境の外に出られるようになります。",
-      suggestions: "Novogentはメッセージの候補を表示しないため、オンにしても費用がかかるだけです。",
-      apiHost: "Hermesのこの部分は、Novogent自体が使っています。",
+      suggestions: "Helpoviはメッセージの候補を表示しないため、オンにしても費用がかかるだけです。",
+      apiHost: "Hermesのこの部分は、Helpovi自体が使っています。",
       remoteAccess:
         "変更すると、このコンピューターに別の入り口ができます。誰がアクセスできるかは、設定の「リモートアクセス」で決めます。",
       skillWords:
-        "ボットが各スキルの使いどきを判断できるように、Novogentが十分な長さに保っています。",
+        "ボットが各スキルの使いどきを判断できるように、Helpoviが十分な長さに保っています。",
     },
   },
 };

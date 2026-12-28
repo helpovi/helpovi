@@ -1,10 +1,10 @@
-import type { Claim, ClaimState } from "@novogent/api/schemas/claims";
-import { siteOf, weakestClaim } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Claim, ClaimState } from "@helpovi/api/schemas/claims";
+import { siteOf, weakestClaim } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   CircleCheck,
   CircleQuestionMark,

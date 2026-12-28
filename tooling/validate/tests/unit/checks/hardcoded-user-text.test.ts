@@ -43,7 +43,7 @@ describe("hardcoded-user-text", () => {
 
   it("allows translated text, punctuation, numbers and non-user-facing attributes", () => {
     const violations = run(`
-      import { useTranslation } from "@novogent/i18n";
+      import { useTranslation } from "@helpovi/i18n";
       export function Composer({ name, count }: { name: string; count: number }) {
         const { t } = useTranslation();
         return (

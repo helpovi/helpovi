@@ -233,7 +233,7 @@ export const cardViewSchema = boardCardSchema.extend({
     })
     .nullable(),
   /**
-   * How many messages its attempts have sent so far, or started to send, as far as Novogent saw
+   * How many messages its attempts have sent so far, or started to send, as far as Helpovi saw
    * them: a script's or the browser's are not among them.
    */
   sends: z.number().int().nonnegative(),

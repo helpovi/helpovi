@@ -5,10 +5,10 @@ import {
   type AuditEntry,
   type AuditSubject,
   type PolicyField,
-} from "@novogent/api/schemas/company";
-import { PERMISSIONS } from "@novogent/api/schemas/people";
-import { writtenOut } from "@novogent/api/schemas/written-out";
-import { joinList, useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/company";
+import { PERMISSIONS } from "@helpovi/api/schemas/people";
+import { writtenOut } from "@helpovi/api/schemas/written-out";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 
@@ -346,11 +346,11 @@ export function useChangeText({ botName, money, number, setting: known }: Change
       );
     if (entry.subject === "personComputer")
       return t(`company.changes.personComputer.${entry.kind}`, { name, bot: botName(entry.botId) });
-    if (entry.subject === "novogentUpdate") {
+    if (entry.subject === "helpoviUpdate") {
       const { change } = entry;
       if (change.kind === "automatic")
-        return t(`company.changes.novogentUpdate.automatic${change.on ? "On" : "Off"}`, { name });
-      return t(`company.changes.novogentUpdate.${change.kind}`, {
+        return t(`company.changes.helpoviUpdate.automatic${change.on ? "On" : "Off"}`, { name });
+      return t(`company.changes.helpoviUpdate.${change.kind}`, {
         name,
         version: change.version,
         from: "from" in change ? change.from : "",
@@ -461,7 +461,7 @@ export function useChangeText({ botName, money, number, setting: known }: Change
       entry.subject === "channelOwner" ||
       entry.subject === "workPlace" ||
       entry.subject === "personComputer" ||
-      entry.subject === "novogentUpdate" ||
+      entry.subject === "helpoviUpdate" ||
       entry.subject === "instructions" ||
       entry.subject === "skill" ||
       entry.subject === "view" ||

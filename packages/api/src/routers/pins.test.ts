@@ -1,19 +1,19 @@
 import { testConversation } from "../access/access.fixtures";
 import { botIdOf } from "../company/identity";
-import { HermesHub } from "@novogent/hermes";
+import { HermesHub } from "@helpovi/hermes";
 import { bindTestProfiles } from "../company/identity.fixtures";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createAuth, type Session } from "@novogent/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { createAuth, type Session } from "@helpovi/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import { call, ORPCError } from "@orpc/server";
 
 import type { Context } from "../context";
 import { appRouter } from "./index";
 
-// Pins are Novogent's records beside Hermes's chat: a signed-in person pins and unpins a message
+// Pins are Helpovi's records beside Hermes's chat: a signed-in person pins and unpins a message
 // in a conversation of theirs, and a caller without a session is refused before the table is reached.
 
 const env = {

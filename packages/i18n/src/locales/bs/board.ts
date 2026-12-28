@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Ispustite ovdje",
   cardMenu: "Opcije za zadatak „{{title}}”",
   loadError: "Ploča nije učitana.",
-  unreachable: "Ploča trenutno nije dostupna. Novogent i dalje pokušava.",
+  unreachable: "Ploča trenutno nije dostupna. Helpovi i dalje pokušava.",
   offline: "Neke ploče nisu dostupne. Lista zadataka je možda nepotpuna.",
   tasksUnavailable: "Zadaci nisu dostupni",
   unknownBot: "Nepoznat Bot",
@@ -327,7 +327,7 @@ export const board: Translated = {
       "Vraćeno na doradu. Opozivom se zadaci vraćaju tamo gdje su bili, ali zaustavljeni rad se ne nastavlja.",
     undone: "Zadaci su opet tamo gdje su bili",
     undoUnread:
-      "Ovaj zadatak je opet završen. Novogent nije mogao vidjeti koji su kasniji zadaci počeli iznova, pa provjerite ploču.",
+      "Ovaj zadatak je opet završen. Helpovi nije mogao vidjeti koji su kasniji zadaci počeli iznova, pa provjerite ploču.",
     undoPart_one: "{{count}} zadatak nije se mogao vratiti. Provjerite ga na ploči.",
     undoPart_few: "{{count}} zadatka nisu se mogla vratiti. Provjerite ih na ploči.",
     undoPart_other: "{{count}} zadataka nije se moglo vratiti. Provjerite ih na ploči.",

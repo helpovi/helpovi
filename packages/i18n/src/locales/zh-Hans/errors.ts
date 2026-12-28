@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "注册新账号需要邀请。请向安装 Novogent 的人索取链接。",
+  signUpClosed: "注册新账号需要邀请。请向安装 Helpovi 的人索取链接。",
   invitationInvalid: "这个邀请链接无效。请检查是否复制完整，或索取新的链接。",
   invitationExpired: "这个邀请已过期，请索取新的链接。",
   invitationUsed: "这个邀请已经用过了，请索取新的链接。",
@@ -17,7 +17,7 @@ export const errors: Translated = {
   passwordAlreadySet: "这个账号已有密码。要更改密码，请重新加载页面。",
   passkeyCancelled: "通行密钥窗口已关闭。准备好后可以重试。",
   passkeyWrongAddress:
-    "通行密钥只能在这个工作区的主网址使用。请通过主网址打开 Novogent，或使用密码。",
+    "通行密钥只能在这个工作区的主网址使用。请通过主网址打开 Helpovi，或使用密码。",
   passkeyExists: "这台设备已有这个账号的通行密钥。",
   passkeyNotRecognized: "这个通行密钥在这里已失效。请用密码登录，然后添加新的通行密钥。",
   passkeyUnsupported: "这台设备无法保存通行密钥，请改用密码。",
@@ -32,7 +32,7 @@ export const errors: Translated = {
   forbidden: "你的账号无权执行此操作，请找所有者。",
   unknown: "出了点问题，请重试。",
   page: "页面打开失败。",
-  pageUpdated: "Novogent 已更新，正在加载新版本…",
+  pageUpdated: "Helpovi 已更新，正在加载新版本…",
   pageRetry: "重新加载",
   noPage: "这个网址没有内容。",
   noPageBody: "链接可能已过期，或者缺了一部分。",

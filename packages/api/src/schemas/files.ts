@@ -8,7 +8,7 @@ import { heldVersionsSchema } from "./file-versions.ts";
 import { FOLDER_PATH_MAX, isFolderPath } from "./folder-path.ts";
 
 /**
- * The folder of the working folder each Bot keeps its files under, as `bots/<botId>/`. Novogent's
+ * The folder of the working folder each Bot keeps its files under, as `bots/<botId>/`. Helpovi's
  * Hermes plugin tells every Bot the same (hermes-plugin/files.py), and the Files page lists each
  * Bot's work from it.
  */

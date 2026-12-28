@@ -1,6 +1,6 @@
 # The workspace plan
 
-The plan is a folder of files, `company/plan` in the working folder. You start it from a template or a blank plan, change it to fit this workspace and check it; the owner sees it once, and on their yes Novogent sets everything up from it. It stays there afterwards, and a review can read it. `references/company.md` says when to make one and how to decide what goes in it.
+The plan is a folder of files, `company/plan` in the working folder. You start it from a template or a blank plan, change it to fit this workspace and check it; the owner sees it once, and on their yes Helpovi sets everything up from it. It stays there afterwards, and a review can read it. `references/company.md` says when to make one and how to decide what goes in it.
 
 ## Choose what to start from
 
@@ -18,7 +18,7 @@ Run `plans.start` with the template's id, or null for an empty plan, and the own
 | `examples/`         | The same template fitted to two companies, with the reasons. Read the one nearer to this company.                      |
 | `roles/`            | For each ready-made Bot: when it is needed, when it is not and the mistakes made with it. Read those you consider.     |
 | `template.json`     | The plan: the purpose in a line, questions, team, goals, rules, budgets, routines and groups.                          |
-| `bots/<id>.md`      | Each Bot's instructions after the opening Novogent writes; `bots/main.md` is what your own instructions gain.          |
+| `bots/<id>.md`      | Each Bot's instructions after the opening Helpovi writes; `bots/main.md` is what your own instructions gain.           |
 | `skills/`, `views/` | The know-how and the views the plan brings.                                                                            |
 | `records.json`      | What the records command keeps: the datasets, each with the `title` the owner reads, the reports and the goal numbers. |
 | `files/`            | What goes into the working folder as it is.                                                                            |

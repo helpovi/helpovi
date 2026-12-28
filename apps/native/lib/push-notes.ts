@@ -2,7 +2,7 @@ import {
   conversationOnScreen,
   type DesktopNote,
   desktopNotePath,
-} from "@novogent/core/notifications";
+} from "@helpovi/core/notifications";
 import * as Notifications from "expo-notifications";
 import { z } from "zod";
 
@@ -39,7 +39,7 @@ function shows({ request }: Notifications.Notification): boolean {
 
 /** The conversation an Android note is about, from the tag the server gave it (`tagOf` there). */
 function conversationOfTag(tag: string): string | null {
-  const [, kind, about = ""] = /^novogent-(bot|topic|group)-(.+)$/.exec(tag) ?? [];
+  const [, kind, about = ""] = /^helpovi-(bot|topic|group)-(.+)$/.exec(tag) ?? [];
   if (kind === "bot") return conversationOnScreen(`/bots/${about}`, "");
   if (kind === "group") return conversationOnScreen(`/groups/${about}`, "");
   // A Bot's id has no dash.

@@ -1,12 +1,12 @@
 import { isAllowedOrigin } from "../server-address.ts";
 
-/** What a pairing code carries: where this Novogent answers, best first, and the one-time code. */
+/** What a pairing code carries: where this Helpovi answers, best first, and the one-time code. */
 export interface Pairing {
   readonly addresses: readonly string[];
   readonly code: string;
 }
 
-const START = "novogent://pair?";
+const START = "helpovi://pair?";
 const MAX_ADDRESSES = 8;
 const CODE = /^[A-Za-z0-9_-]{43}$/;
 

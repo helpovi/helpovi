@@ -238,7 +238,7 @@ export const shell: Translated = {
     apps: "Lietotnes",
     account: "Konts un darbvieta",
     lost: "Savienojums zudis",
-    lostHint: "Novogent serveris neatbild. Šī lapa pati pieslēgsies vēlreiz.",
+    lostHint: "Helpovi serveris neatbild. Šī lapa pati pieslēgsies vēlreiz.",
     offline: "Esat bezsaistē",
     offlineHint: "Šai ierīcei nav savienojuma. Lapa turpinās, kad tas atgriezīsies.",
     fold: "Sakļaut izvēlni",

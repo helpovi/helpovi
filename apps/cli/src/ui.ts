@@ -1,7 +1,7 @@
 import { styleText } from "node:util";
 
 import * as prompts from "@clack/prompts";
-import { Cancelled, NeedsAnswer, type Choice, type Translate, type Ui } from "@novogent/installer";
+import { Cancelled, NeedsAnswer, type Choice, type Translate, type Ui } from "@helpovi/installer";
 
 import { runAttached, terminalQr } from "./terminal";
 

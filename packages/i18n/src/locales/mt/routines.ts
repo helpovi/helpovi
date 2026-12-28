@@ -90,7 +90,7 @@ export const routines: Translated = {
     unread: "Taħdem inqas spiss, għax ħadd ma qraha minn {{date}}",
     unreadPaused: "Ippawżata, għax ħadd ma qraha minn {{date}}",
     unreadHelp:
-      "Terġa’ taħdem fil-ħinijiet tas-soltu meta xi ħadd jiftaħ riżultat jew iċ-chat tal-Bot, u mbagħad darba minnufih għal dak li tħalla barra. Novogent iżomm li xi ħadd qara, qatt min.",
+      "Terġa’ taħdem fil-ħinijiet tas-soltu meta xi ħadd jiftaħ riżultat jew iċ-chat tal-Bot, u mbagħad darba minnufih għal dak li tħalla barra. Helpovi iżomm li xi ħadd qara, qatt min.",
     asBefore: "Ħaddem bħal qabel",
     skip: "Aqbeż din it-tħaddima",
     skipFor: "Aqbeż din it-tħaddima ta’ {{routine}}",
@@ -397,7 +397,7 @@ export const routines: Translated = {
     watches: "Tħares lejn",
     watchesPage: "{{page}}. Tħaddima tqajjem il-Bot biss meta tinbidel din il-paġna.",
     runsFirst: "Jaħdem l-ewwel",
-    runsFirstOutside: "{{file}} (issettjat barra minn Novogent)",
+    runsFirstOutside: "{{file}} (issettjat barra minn Helpovi)",
     runsFirstChanged:
       "Il-fajl, jew ieħor ħdejh, inbidel wara li ġie ssettjat, għalhekk ma jaħdimx sakemm sid jerġa’ jissejvjah.",
     afterChanges: {

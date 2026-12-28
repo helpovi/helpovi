@@ -23,7 +23,7 @@ export const data: Translated = {
     place: "कहाँ है",
     file: "फ़ाइलों में {{file}}",
     app: "{{app}} ऐप के रिकॉर्ड",
-    outside: "Novogent के बाहर",
+    outside: "Helpovi के बाहर",
     source: "कहाँ से आता है",
     freshAt: "आखिरी बार सही था",
     keeper: "रखने वाला बॉट",

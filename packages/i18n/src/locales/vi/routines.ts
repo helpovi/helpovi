@@ -72,7 +72,7 @@ export const routines: Translated = {
     unread: "Chạy thưa hơn vì không ai đọc từ {{date}}",
     unreadPaused: "Đã tạm dừng vì không ai đọc từ {{date}}",
     unreadHelp:
-      "Việc sẽ chạy lại đúng giờ khi có người mở kết quả hoặc đoạn chat của Bot, và chạy ngay một lần cho những gì bị bỏ. Novogent chỉ ghi rằng có người đọc, không ghi ai.",
+      "Việc sẽ chạy lại đúng giờ khi có người mở kết quả hoặc đoạn chat của Bot, và chạy ngay một lần cho những gì bị bỏ. Helpovi chỉ ghi rằng có người đọc, không ghi ai.",
     asBefore: "Chạy như trước",
     skip: "Bỏ lần này",
     skipFor: "Bỏ lần chạy này của {{routine}}",
@@ -329,7 +329,7 @@ export const routines: Translated = {
     watches: "Theo dõi",
     watchesPage: "{{page}}. Chỉ khi trang này đổi, lần chạy mới đánh thức Bot.",
     runsFirst: "Chạy trước",
-    runsFirstOutside: "{{file}} (được đặt ngoài Novogent)",
+    runsFirstOutside: "{{file}} (được đặt ngoài Helpovi)",
     runsFirstChanged:
       "Tệp này hoặc một tệp bên cạnh đã thay đổi sau khi thiết lập nên không chạy cho đến khi một chủ sở hữu lưu lại.",
     afterChanges: {

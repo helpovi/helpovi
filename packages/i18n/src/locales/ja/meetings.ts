@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}}はここで通話に参加できません",
-    body: "コンピューター、またはそこにあるGoogle Meetアドオンのバージョンが対応していません。Novogentのアップデートで使えるようになる場合があります。",
+    body: "コンピューター、またはそこにあるGoogle Meetアドオンのバージョンが対応していません。Helpoviのアップデートで使えるようになる場合があります。",
   },
   away: "{{name}}のコンピューターが応答していないため、今は通話に参加できません。",
   noRight:

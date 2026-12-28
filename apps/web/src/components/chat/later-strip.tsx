@@ -1,10 +1,10 @@
-import type { LaterMessage } from "@novogent/api/schemas/later";
-import { readableLine } from "@novogent/core";
-import { useLater, useLaterMessages, useLaterWhy, useRoutineWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton, iconButtonVariants } from "@novogent/ui/components/button";
-import { Field, Textarea } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+import type { LaterMessage } from "@helpovi/api/schemas/later";
+import { readableLine } from "@helpovi/core";
+import { useLater, useLaterMessages, useLaterWhy, useRoutineWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton, iconButtonVariants } from "@helpovi/ui/components/button";
+import { Field, Textarea } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import {
   AlertCircle,
   ArrowUp,

@@ -11,7 +11,7 @@ const MB = 1024 * 1024;
 
 /** A working folder with a page's own folder in it, and a reader that serves the whole of it. */
 async function folders(t: TestContext) {
-  const root = await realpath(await mkdtemp(join(tmpdir(), "novogent-pictures-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "helpovi-pictures-")));
   t.after(() => rm(root, { recursive: true, force: true }));
   const shop = join(root, "shop");
   await mkdir(join(shop, "img"), { recursive: true });

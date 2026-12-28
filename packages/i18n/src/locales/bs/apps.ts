@@ -90,9 +90,9 @@ export const apps: Translated = {
     preview: "Vaša fotografija",
     limit: "Snimak može trajati najviše 10 minuta.",
     refused:
-      "Ovaj uređaj to ne dozvoljava Novogentu. Dozvolite u postavkama preglednika ili uređaja pa pokušajte ponovo.",
-    missing: "Ovaj uređaj nema kameru ili mikrofon koji Novogent može koristiti.",
-    insecure: "Radi samo kad je Novogent otvoren na https adresi.",
+      "Ovaj uređaj to ne dozvoljava Helpoviju. Dozvolite u postavkama preglednika ili uređaja pa pokušajte ponovo.",
+    missing: "Ovaj uređaj nema kameru ili mikrofon koji Helpovi može koristiti.",
+    insecure: "Radi samo kad je Helpovi otvoren na https adresi.",
     failed: "Pokretanje nije uspjelo. Možda ga koristi druga aplikacija.",
     retry: "Pokušaj ponovo",
   },

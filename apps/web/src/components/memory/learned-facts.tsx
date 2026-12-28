@@ -1,4 +1,4 @@
-import type { LearnedFact, MemoryChange } from "@novogent/api/schemas/memory";
+import type { LearnedFact, MemoryChange } from "@helpovi/api/schemas/memory";
 import {
   type LearnedKind,
   useAboutName,
@@ -14,12 +14,12 @@ import {
   useMemoryChanges,
   useSharedFacts,
   useUndoMemoryChange,
-} from "@novogent/core/queries";
-import { dayKey } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton, buttonVariants } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { dayKey } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton, buttonVariants } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowUp, CircleAlert, X } from "lucide-react";
@@ -36,7 +36,7 @@ import { FactSearchForm } from "./fact-search";
 import { useEditField } from "./use-edit-field";
 import { useFinePointer } from "./use-fine-pointer";
 
-export type { LearnedKind } from "@novogent/core/queries";
+export type { LearnedKind } from "@helpovi/core/queries";
 
 /**
  * The facts one memory keeps in the company's memory service (ADR-026): add, search, change and

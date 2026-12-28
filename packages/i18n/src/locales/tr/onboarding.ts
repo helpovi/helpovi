@@ -3,7 +3,7 @@ import type { Catalog } from "../en";
 export const onboarding: Catalog["onboarding"] = {
   skip: "Geç",
   welcome: {
-    title: "Novogent’le tanış",
+    title: "Helpovi’yle tanış",
     body: "Kendi makinende senin için çalışan Bot’lar.",
     start: "Başla",
   },
@@ -12,16 +12,16 @@ export const onboarding: Catalog["onboarding"] = {
     body: "Bir dil ve görünüm seç. İstediğin zaman Ayarlar’dan değiştirebilirsin.",
     detected: "Bu cihazın dilinden alındı.",
     fallback:
-      "Bu cihazın dili Novogent’in konuştuğu diller arasında henüz yok, bu yüzden İngilizce başlıyor.",
+      "Bu cihazın dili Helpovi’nin konuştuğu diller arasında henüz yok, bu yüzden İngilizce başlıyor.",
     continue: "Devam et",
   },
   ready: {
     title: "Hazırlanıyor",
-    body: "Novogent, Hermes’e bağlanıyor.",
+    body: "Helpovi, Hermes’e bağlanıyor.",
     slow: "Hâlâ sürüyor. İlk açılış bir iki dakika sürebilir.",
     failedTitle: "Hermes’e ulaşılamadı",
     failedBody:
-      "Novogent sunucusu Hermes’e ulaşamıyor. Hermes’in çalıştığından emin ol, sonra tekrar dene.",
+      "Helpovi sunucusu Hermes’e ulaşamıyor. Hermes’in çalıştığından emin ol, sonra tekrar dene.",
     retry: "Tekrar dene",
     later: "Şimdilik geç",
   },
@@ -44,7 +44,7 @@ export const onboarding: Catalog["onboarding"] = {
     body: "İlk konuşacağın Bot bu. Adını istediğin zaman değiştirebilirsin.",
   },
   purpose: {
-    title: "Novogent’i ne için kullanmak istiyorsun?",
+    title: "Helpovi’yi ne için kullanmak istiyorsun?",
     body: "Seçimin menüyü ve Bot’unla ilk sohbetini şekillendirir. Tüm özellikleri kullanabilirsin.",
     personal: { title: "Kişisel asistan", body: "Günümü planlamak ve işlerimi takip etmek." },
     study: { title: "Eğitim ve araştırma", body: "Okumalarımı düzenlemek ve gelişimimi izlemek." },
@@ -84,7 +84,7 @@ export const onboarding: Catalog["onboarding"] = {
   },
   waiting: {
     title: "Çalışma alanın hazırlanıyor",
-    body: "Novogent’i kuran kişi henüz bitirmedi. Bitirdiğinde bu sayfa kendiliğinden ilerler.",
+    body: "Helpovi’yi kuran kişi henüz bitirmedi. Bitirdiğinde bu sayfa kendiliğinden ilerler.",
     model: "Sırada: Bot’ların düşüneceği bir model.",
     bot: "Ana Bot hâlâ hazırlanıyor.",
     lookAround: "Yine de etrafa bak",

@@ -21,7 +21,7 @@ export const computer: Catalog["computer"] = {
     title: "Bot’ların için bilgisayarları kur",
     body: "Her Bot sunucuda kendine ait küçük bir masaüstü alır; yaklaşık 200 MB, bir kez kurulur. Sonra çalışmalarını izler, sana ihtiyaç duyduklarında devralırsın.",
     member:
-      "{{name}} Bot’unun henüz bilgisayarı yok. Novogent’i kuran kişi bu sayfadan ekleyebilir.",
+      "{{name}} Bot’unun henüz bilgisayarı yok. Helpovi’yi kuran kişi bu sayfadan ekleyebilir.",
     whatTitle: "Neler kurulur",
     what: "Sunucunun kendi paket yöneticisinden bir sanal ekran ve hafif bir masaüstü (TigerVNC ve Xfce). Bir Bot’un bilgisayarı açılana kadar hiçbiri çalışmaz.",
     start: "Kur",
@@ -184,7 +184,7 @@ export const computer: Catalog["computer"] = {
     needs: {
       docker: "Sunucuda kurulu ve çalışan bir Docker ya da Podman gerekir.",
       dockerUnreachable:
-        "Novogent’in burada çalıştığı yerden Docker’a ulaşılamıyor; örneğin kendi Docker’ı olmayan bir kapsayıcının içinden.",
+        "Helpovi’nin burada çalıştığı yerden Docker’a ulaşılamıyor; örneğin kendi Docker’ı olmayan bir kapsayıcının içinden.",
       ssh: "Öteki bilgisayarın adresi ve oturum açılacak kullanıcı gerekir.",
       modal: "Sunucuda bir Modal hesap anahtarı gerekir.",
       daytona: "Sunucuda bir Daytona hesap anahtarı gerekir.",
@@ -201,9 +201,9 @@ export const computer: Catalog["computer"] = {
   },
   openBrowser: {
     title: "{{name}} üzerinden sunucuya ulaşılabilir",
-    text: "{{name}} Bot’unun komutları sunucudan ayrı bir yerde çalışır, tarayıcısında çalıştırdığı kod ise sunucunun kendisinde. Bu yüzden {{people}}, {{name}} üzerinden sunucunun okuyabildiklerini okuyabilir: öteki Bot’ların sohbetlerini ve anahtarlarını, Novogent’in verilerini. Bunu istemiyorsan kimlerin kullandığını değiştir ya da tarayıcısını kapat.",
+    text: "{{name}} Bot’unun komutları sunucudan ayrı bir yerde çalışır, tarayıcısında çalıştırdığı kod ise sunucunun kendisinde. Bu yüzden {{people}}, {{name}} üzerinden sunucunun okuyabildiklerini okuyabilir: öteki Bot’ların sohbetlerini ve anahtarlarını, Helpovi’nin verilerini. Bunu istemiyorsan kimlerin kullandığını değiştir ya da tarayıcısını kapat.",
     person:
-      "Bu Bot’ların tarayıcısında çalışan kod sunucunun kendisinde çalışır: {{bots}}. Bu yüzden {{person}}, onlar üzerinden sunucunun okuyabildiklerini okuyabilir: öteki Bot’ların sohbetlerini ve anahtarlarını, Novogent’in verilerini. Bunu istemiyorsan {{person}} için verdiğin hakları değiştir ya da bu Bot’ların tarayıcısını kapat.",
+      "Bu Bot’ların tarayıcısında çalışan kod sunucunun kendisinde çalışır: {{bots}}. Bu yüzden {{person}}, onlar üzerinden sunucunun okuyabildiklerini okuyabilir: öteki Bot’ların sohbetlerini ve anahtarlarını, Helpovi’nin verilerini. Bunu istemiyorsan {{person}} için verdiğin hakları değiştir ya da bu Bot’ların tarayıcısını kapat.",
     access: "Kullananları değiştir",
     tools: "Araçlarını aç",
   },

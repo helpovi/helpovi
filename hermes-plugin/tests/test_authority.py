@@ -17,7 +17,7 @@ ALLOW = {"ok": True, "result": {"allowed": True}}
 class AuthorityTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        folder = self.root / "novogent"
+        folder = self.root / "helpovi"
         folder.mkdir()
         self.grant = folder / "authority.json"
         self.held = folder / "held-sends.json"
@@ -44,7 +44,7 @@ class AuthorityTest(unittest.TestCase):
         self.assertIn(budget.gate, hooks["pre_tool_call"])
         with mock.patch.object(budget, "_home", return_value=self.root):
             self.assertIsNone(budget.gate(tool_name="read_file"))
-            stop = self.root / "novogent" / budget.STOP_FILE
+            stop = self.root / "helpovi" / budget.STOP_FILE
             stop.write_text("{}", encoding="utf-8")
             self.blocked(budget.gate(tool_name="read_file"))
 
@@ -86,7 +86,7 @@ class AuthorityTest(unittest.TestCase):
         )
 
     def test_an_ordinary_turn_without_a_grant_waits_only_briefly(self):
-        (self.root / "novogent" / company.channel.CHANNEL_FILE).write_text("{}", encoding="utf-8")
+        (self.root / "helpovi" / company.channel.CHANNEL_FILE).write_text("{}", encoding="utf-8")
         self.assertIsNone(self.turn(session_id="warm"))
         self.assertEqual(self.server.call_args.kwargs["timeout"], 5)
 

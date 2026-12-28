@@ -1,4 +1,4 @@
-// Third-party code under the MIT license, changed for Novogent: see THIRD_PARTY_NOTICES.md, "Recovery from a failing graphics driver".
+// Third-party code under the MIT license, changed for Helpovi: see THIRD_PARTY_NOTICES.md, "Recovery from a failing graphics driver".
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -6,7 +6,7 @@ import { join } from "node:path";
  * Carried over the restart after a crash, so the app that comes back draws slowly even where the
  * mark could not be written. Without it such a computer would restart for ever.
  */
-export const SLOW_DRAWING_ARGUMENT = "--novogent-slow-drawing";
+export const SLOW_DRAWING_ARGUMENT = "--helpovi-slow-drawing";
 
 /** A driver update or a removed virtual screen may have repaired it, so normal drawing is tried again. */
 const MARK_LASTS_MS = 24 * 60 * 60_000;
@@ -60,7 +60,7 @@ export class Graphics {
   /** One of Chromium's processes ended. */
   processGone({ type, reason, exitCode }: { type: string; reason: string; exitCode: number }) {
     if (type !== "GPU" || reason === "clean-exit" || this.restarting) return;
-    this.host.warn(`Novogent: the graphics process ended (${reason}, ${exitCode}).`);
+    this.host.warn(`Helpovi: the graphics process ended (${reason}, ${exitCode}).`);
     if (this.host.platform === "darwin" || this.slow) return;
     this.write();
     if (!this.drawn) {
@@ -102,7 +102,7 @@ export class Graphics {
       mkdirSync(this.host.folder, { recursive: true });
       writeFileSync(this.mark, new Date(this.host.now()).toISOString());
     } catch (error) {
-      this.host.warn(`Novogent could not write ${this.mark}: ${String(error)}`);
+      this.host.warn(`Helpovi could not write ${this.mark}: ${String(error)}`);
     }
   }
 
@@ -110,7 +110,7 @@ export class Graphics {
     try {
       rmSync(this.mark, { force: true });
     } catch (error) {
-      this.host.warn(`Novogent could not remove ${this.mark}: ${String(error)}`);
+      this.host.warn(`Helpovi could not remove ${this.mark}: ${String(error)}`);
     }
   }
 }

@@ -1,1 +1,1 @@
-export { useChatWords } from "@novogent/core/queries";
+export { useChatWords } from "@helpovi/core/queries";

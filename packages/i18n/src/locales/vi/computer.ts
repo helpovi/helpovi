@@ -20,7 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Thiết lập máy tính cho các Bot",
     body: "Mỗi Bot có một màn hình nhỏ riêng trên máy chủ, khoảng 200 MB và chỉ cài đặt một lần. Sau đó bạn có thể xem các Bot làm việc và tiếp quản khi Bot cần bạn.",
-    member: "{{name}} chưa có máy tính. Người thiết lập Novogent có thể thêm từ trang này.",
+    member: "{{name}} chưa có máy tính. Người thiết lập Helpovi có thể thêm từ trang này.",
     whatTitle: "Những gì được cài đặt",
     what: "Một màn hình ảo và môi trường desktop gọn nhẹ (TigerVNC và Xfce) từ trình quản lý gói phần mềm của máy chủ. Không có gì chạy cho đến khi máy tính của một Bot được bật.",
     start: "Thiết lập",
@@ -181,7 +181,7 @@ export const computer: Translated = {
     needs: {
       docker: "Cần có Docker hoặc Podman đã cài đặt và đang chạy trên máy chủ.",
       dockerUnreachable:
-        "Không kết nối được với Docker từ nơi Novogent đang chạy, ví dụ bên trong một container không có Docker riêng.",
+        "Không kết nối được với Docker từ nơi Helpovi đang chạy, ví dụ bên trong một container không có Docker riêng.",
       ssh: "Cần địa chỉ của máy tính kia và tên tài khoản để đăng nhập.",
       modal: "Cần khóa tài khoản Modal trên máy chủ.",
       daytona: "Cần khóa tài khoản Daytona trên máy chủ.",

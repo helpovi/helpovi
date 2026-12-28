@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "Freastalaí samhlacha a shábháil do gach Bot",
       },
       backups: {
-        restore: "Cúltaca a chur in ionad gach ruda sa Novogent seo agus é a atosú",
+        restore: "Cúltaca a chur in ionad gach ruda sa Helpovi seo agus é a atosú",
         setS3: "An stóras a n-uaslódáiltear cúltacaí chuige a shocrú",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "Bainisteoir pasfhocal a dhíghlasáil",
       },
       remoteAccess: {
-        change: "An bealach isteach in Novogent ón taobh amuigh a athrú",
+        change: "An bealach isteach in Helpovi ón taobh amuigh a athrú",
       },
       routines: {
         saveHook: "Webhook gnáthaimh agus a rún a shocrú",

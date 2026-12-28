@@ -1,4 +1,4 @@
-import { cronFields, monthLength } from "@novogent/api/schemas/cron-line";
+import { cronFields, monthLength } from "@helpovi/api/schemas/cron-line";
 import type {
   CreateRoutineInput,
   Preset,
@@ -9,7 +9,7 @@ import type {
   UpdateRoutineInput,
   Weekday,
   When,
-} from "@novogent/api/schemas/routines";
+} from "@helpovi/api/schemas/routines";
 
 import { dayKey, isZone, readerZone, wallClock, zonedInstant } from "../reader-clock.ts";
 import {

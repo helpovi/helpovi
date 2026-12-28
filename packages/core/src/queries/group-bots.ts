@@ -1,13 +1,13 @@
-import type { Bot } from "@novogent/api/schemas/bots";
+import type { Bot } from "@helpovi/api/schemas/bots";
 import {
   GROUP_MAX_MEMBERS,
   GROUP_MIN_MEMBERS,
   GROUP_NAME_MAX,
   GROUP_NEWCOMER_READS,
   type GroupSettings,
-} from "@novogent/api/schemas/groups";
-import type { Audience } from "@novogent/api/schemas/shared";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/groups";
+import type { Audience } from "@helpovi/api/schemas/shared";
+import { useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -248,7 +248,7 @@ const PROBLEMS = [
   "PERSON_NOT_ALLOWED",
 ] as const;
 
-/** Why Novogent refused the change, when it said so. */
+/** Why Helpovi refused the change, when it said so. */
 const problemOf = (error: unknown) =>
   error instanceof ORPCError ? PROBLEMS.find((code) => code === error.code) : undefined;
 

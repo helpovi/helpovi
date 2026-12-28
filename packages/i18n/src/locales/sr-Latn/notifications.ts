@@ -160,24 +160,24 @@ export const notifications: Translated = {
     title: "Obaveštenja",
     toggle: "Obaveštenja",
     about:
-      "Novogent vam javlja kad Bot završi, kad ste mu potrebni ili kad rutina donese novosti, čak i kad je aplikacija zatvorena.",
+      "Helpovi vam javlja kad Bot završi, kad ste mu potrebni ili kad rutina donese novosti, čak i kad je aplikacija zatvorena.",
     android:
       "Da bi stizala istog trenutka, u podešavanjima Androida postavite potrošnju baterije pregledača na „Neograničeno“.",
     blocked:
-      "Obaveštenja za Novogent su blokirana. Dozvolite ih u podešavanjima pregledača za ovaj sajt, pa ih uključite ovde.",
+      "Obaveštenja za Helpovi su blokirana. Dozvolite ih u podešavanjima pregledača za ovaj sajt, pa ih uključite ovde.",
     insecure:
-      "Za obaveštenja je potrebna bezbedna adresa. Otvorite Novogent na njegovoj https adresi da biste ih uključili.",
+      "Za obaveštenja je potrebna bezbedna adresa. Otvorite Helpovi na njegovoj https adresi da biste ih uključili.",
     desktop:
       "Dok radi, aplikacija za računar sama prikazuje obaveštenja, prema onome što ovde izaberete.",
-    unsupported: "Ovaj pregledač ne može da prima obaveštenja od Novogenta.",
-    homeScreenPhone: "Da biste ih dobijali na ovom iPhone-u, dodajte Novogent na početni ekran.",
-    homeScreenPad: "Da biste ih dobijali na ovom iPad-u, dodajte Novogent na početni ekran.",
+    unsupported: "Ovaj pregledač ne može da prima obaveštenja od Helpovija.",
+    homeScreenPhone: "Da biste ih dobijali na ovom iPhone-u, dodajte Helpovi na početni ekran.",
+    homeScreenPad: "Da biste ih dobijali na ovom iPad-u, dodajte Helpovi na početni ekran.",
     homeScreenSteps:
-      "Dodirnite Share, pa Add to Home Screen. Otvorite Novogent sa početnog ekrana i ovde uključite obaveštenja.",
+      "Dodirnite Share, pa Add to Home Screen. Otvorite Helpovi sa početnog ekrana i ovde uključite obaveštenja.",
     noPush:
       "Ovaj pregledač nije uspeo da se prijavi za obaveštenja. Ako ste u privatnom prozoru, probajte u običnom.",
     unreachable:
-      "Obaveštenja nisu uključena jer Novogent nije dostupan. Proverite vezu i pokušajte ponovo.",
+      "Obaveštenja nisu uključena jer Helpovi nije dostupan. Proverite vezu i pokušajte ponovo.",
     loadError: "Podešavanja obaveštenja nisu učitana.",
     test: "Pošalji probno obaveštenje",
     testNote: "Na ovaj uređaj, da vidite da li stiže.",
@@ -235,8 +235,8 @@ export const notifications: Translated = {
       title: "Pozivi",
       toggle: "Botovi mogu da me zovu",
       off: "Nijedan Bot vas ovde ne zove.",
-      on: "Zvoni tamo gde je Novogent otvoren, nikad tokom tihih sati.",
-      onOwnQuiet: "Zvoni tamo gde je Novogent otvoren. Tokom tihih sati zvoni samo za nešto važno.",
+      on: "Zvoni tamo gde je Helpovi otvoren, nikad tokom tihih sati.",
+      onOwnQuiet: "Zvoni tamo gde je Helpovi otvoren. Tokom tihih sati zvoni samo za nešto važno.",
       asked: "Kad zatražim poziv",
       askedNote: "Na primer: „pozovi me kad završiš“.",
       notAskedBots: "Botovi koji više ne zovu na vaš zahtev",

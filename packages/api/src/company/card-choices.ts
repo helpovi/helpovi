@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 
-import { user } from "@novogent/db/schema/auth";
-import { cardChoice } from "@novogent/db/schema/work-plans";
+import { user } from "@helpovi/db/schema/auth";
+import { cardChoice } from "@helpovi/db/schema/work-plans";
 import { and, asc, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 

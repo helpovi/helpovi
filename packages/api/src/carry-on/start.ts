@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { chatWait, openQuestion } from "@novogent/db/schema/chat-waits";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { chatWait, openQuestion } from "@helpovi/db/schema/chat-waits";
 import { and, eq, gt, isNull, type AnyColumn } from "drizzle-orm";
 
 import { accessFor } from "../access/access";

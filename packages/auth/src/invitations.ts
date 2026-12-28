@@ -1,9 +1,9 @@
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { personPermission } from "@novogent/db/schema/access";
-import { user } from "@novogent/db/schema/auth";
-import { invitation, type InvitedBot } from "@novogent/db/schema/invitations";
+import type { Database } from "@helpovi/db";
+import { personPermission } from "@helpovi/db/schema/access";
+import { user } from "@helpovi/db/schema/auth";
+import { invitation, type InvitedBot } from "@helpovi/db/schema/invitations";
 import { and, eq, gt, inArray, isNotNull, isNull, or } from "drizzle-orm";
 
 import {

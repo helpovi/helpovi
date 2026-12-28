@@ -19,7 +19,7 @@ class BoardRoutesTest(unittest.TestCase):
         self.enterContext(mock.patch.dict(os.environ, {
             "HERMES_HOME": home, "HERMES_KANBAN_DB": str(Path(home) / "kanban.db"),
         }))
-        spec = importlib.util.spec_from_file_location("novogent_plugin_board", ROUTES)
+        spec = importlib.util.spec_from_file_location("helpovi_plugin_board", ROUTES)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         app = FastAPI()

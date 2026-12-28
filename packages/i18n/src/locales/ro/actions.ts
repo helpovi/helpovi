@@ -7,11 +7,11 @@ export const actions: Translated = {
   openNote_other: "Ultimele {{count}} de zile",
   title: "Ce a făcut {{name}}",
   intro_one:
-    "Fiecare instrument folosit de {{name}} și când anume, începând cu cele mai recente. Novogent păstrează doar un scurt rezumat, timp de o zi.",
+    "Fiecare instrument folosit de {{name}} și când anume, începând cu cele mai recente. Helpovi păstrează doar un scurt rezumat, timp de o zi.",
   intro_few:
-    "Fiecare instrument folosit de {{name}} și când anume, începând cu cele mai recente. Novogent păstrează doar un scurt rezumat, timp de {{count}} zile.",
+    "Fiecare instrument folosit de {{name}} și când anume, începând cu cele mai recente. Helpovi păstrează doar un scurt rezumat, timp de {{count}} zile.",
   intro_other:
-    "Fiecare instrument folosit de {{name}} și când anume, începând cu cele mai recente. Novogent păstrează doar un scurt rezumat, timp de {{count}} de zile.",
+    "Fiecare instrument folosit de {{name}} și când anume, începând cu cele mai recente. Helpovi păstrează doar un scurt rezumat, timp de {{count}} de zile.",
   empty_one: "{{name}} nu a folosit niciun instrument în ultima zi.",
   empty_few: "{{name}} nu a folosit niciun instrument în ultimele {{count}} zile.",
   empty_other: "{{name}} nu a folosit niciun instrument în ultimele {{count}} de zile.",

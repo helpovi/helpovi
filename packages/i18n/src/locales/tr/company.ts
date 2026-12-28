@@ -248,7 +248,7 @@ export const company: Catalog["company"] = {
     loadError: "Kararlar şu an yüklenemiyor. Sunucunun çalıştığından emin ol, sonra yeniden dene.",
     search: "Bir karar bul",
     searchHint: "Bot’lar bir kararı sana getirmeden önce benzer durumlara burada bakar.",
-    forOwner: "Bunu yalnızca bu Novogent’in sahiplerinden biri cevaplayabilir.",
+    forOwner: "Bunu yalnızca bu Helpovi’nin sahiplerinden biri cevaplayabilir.",
     waiting: "Seni bekleyenler",
     waitingEmpty:
       "Seni bekleyen bir şey yok. Bir Bot’un kararına ihtiyacı olduğunda burada ve bildirim olarak görünür.",
@@ -526,7 +526,7 @@ export const company: Catalog["company"] = {
     introShort: "Her Bot bu sınırlar içinde çalışır.",
     loadError:
       "Yetki sınırları şu an yüklenemiyor. Sunucunun çalıştığından emin ol, sonra tekrar dene.",
-    neverChanged: "Novogent’in varsayılanları. Henüz kimse değiştirmedi.",
+    neverChanged: "Helpovi’nin varsayılanları. Henüz kimse değiştirmedi.",
     changedBy: "{{name}} değiştirdi, {{when}}",
     changedBySomeone: "Değiştirildi, {{when}}",
     changes: "Tüm değişiklikleri gör",
@@ -557,8 +557,8 @@ export const company: Catalog["company"] = {
       personDetail:
         "Aşağıda her zaman kişiye giden her şey. Bot önce işin geri kalanını bitirir, sonra sana seçenekleri, önerisini, beklemenin neye mal olduğunu ve cevap vermezsen ne yapacağını getirir.",
       ownWords: "Senin sözlerin",
-      novogentWords: "Novogent’in ifadesi",
-      footer: "Novogent’in ifadesini korumak için bir seviyeyi boş bırak.",
+      helpoviWords: "Helpovi’nin ifadesi",
+      footer: "Helpovi’nin ifadesini korumak için bir seviyeyi boş bırak.",
     },
     spend: {
       title: "Harcama",
@@ -662,7 +662,7 @@ export const company: Catalog["company"] = {
         people: "Her yerde",
         peopleName: "Her yerde, kişilerin kendi bilgisayarlarında da",
         peopleFooter:
-          "Masaüstü uygulamasında bir kişi, bir Bot’un kendi bilgisayarında çalışmasına izin verebilir. Novogent her Bot için bir kez sorar.",
+          "Masaüstü uygulamasında bir kişi, bir Bot’un kendi bilgisayarında çalışmasına izin verebilir. Helpovi her Bot için bir kez sorar.",
         workspace: "Çalışma alanı",
         workspaceName: "Yalnızca çalışma alanının bilgisayarlarında",
         workspaceFooter:
@@ -674,7 +674,7 @@ export const company: Catalog["company"] = {
       },
       lead: "Açmadan önce nelerin duracağına bak.",
       promise:
-        "Novogent, Bot’lara başka bilgisayar, uzak kum havuzu ve bulut tarayıcısı vermez. Arama hizmetleri, bağlı hizmetler ve vekil sunucu kendi adreslerini kullanır; bir komut yine de başka yere bağlanabilir.",
+        "Helpovi, Bot’lara başka bilgisayar, uzak kum havuzu ve bulut tarayıcısı vermez. Arama hizmetleri, bağlı hizmetler ve vekil sunucu kendi adreslerini kullanır; bir komut yine de başka yere bağlanabilir.",
       container:
         "Bu bilgisayarın internet adresini kullanır ama kendi tarayıcısı vardır ve başka bir cihaz gibi görünür.",
       stops: "Şimdi duracaklar",
@@ -691,35 +691,35 @@ export const company: Catalog["company"] = {
       cards_other: "{{count}} açık kartı bekler.",
       machine: "Kayıtlı bu bilgisayara hiçbir Bot ulaşamaz.",
       unguarded:
-        "Novogent eklentisi kapalı, bu yüzden kural komutları ve tarayıcıyı durduramaz: {{names}}.",
+        "Helpovi eklentisi kapalı, bu yüzden kural komutları ve tarayıcıyı durduramaz: {{names}}.",
       unchecked:
-        "Komutların ve tarayıcının nerede çalıştığına bakılamadı: {{names}}. Novogent eklentisi yeri anlayamadığında çağrıyı reddeder.",
+        "Komutların ve tarayıcının nerede çalıştığına bakılamadı: {{names}}. Helpovi eklentisi yeri anlayamadığında çağrıyı reddeder.",
       proxy: "Bu bilgisayardan çıkanlar bir vekil sunucudan geçiyor. Kural bunu değiştirmez.",
       turnOn: "Aç",
       on: "Bot’lar artık yalnızca kendi bilgisayarında çalışıyor.",
       onWorkspace: "Bot’lar artık kişilerin kendi bilgisayarlarında çalışmıyor.",
       off: "Kural kapandı. Hiçbir şey taşınmadı ya da yeniden başlatılmadı.",
       offLater:
-        "Kural kapandı ama Hermes değişikliği almadı. Novogent ona yeniden ulaşana kadar Bot’ların reddetmeyi sürdürür.",
+        "Kural kapandı ama Hermes değişikliği almadı. Helpovi ona yeniden ulaşana kadar Bot’ların reddetmeyi sürdürür.",
       changed: "Duracaklar değişti. Yeni listeye bak, sonra aç.",
       failed: "Kural değiştirilemedi. Hiçbir şey değişmedi. Tekrar dene.",
       loadFailed: "Nelerin duracağı okunamadı.",
       inForce: "Bu çalışma alanında Bot’lar yalnızca kendi bilgisayarında çalışır.",
       open: "Kurala bak",
-      held: "Bot’ların yine yalnızca kendi bilgisayarında çalışıyor. Bu çalışma alanının kuralı daha fazlasına izin veriyor, ama Hermes’te başka bir Novogent’in koyduğu ya da nereden geldiği anlaşılamayan bir kural var.",
+      held: "Bot’ların yine yalnızca kendi bilgisayarında çalışıyor. Bu çalışma alanının kuralı daha fazlasına izin veriyor, ama Hermes’te başka bir Helpovi’nin koyduğu ya da nereden geldiği anlaşılamayan bir kural var.",
       heldWorkspace:
-        "Bot’ların yine kişilerin kendi bilgisayarlarında çalışamıyor. Bu çalışma alanının kuralı kapalı, ama Hermes’te başka bir Novogent’in koyduğu ya da nereden geldiği anlaşılamayan bir kural var.",
+        "Bot’ların yine kişilerin kendi bilgisayarlarında çalışamıyor. Bu çalışma alanının kuralı kapalı, ama Hermes’te başka bir Helpovi’nin koyduğu ya da nereden geldiği anlaşılamayan bir kural var.",
       heldAdvice:
-        "Yalnızca başka bir çalışma alanının ihtiyacı yoksa kaldır. Bu Hermes’i kullanmayı sürdüren bir Novogent, yeniden başladığında kuralını tekrar koyar.",
+        "Yalnızca başka bir çalışma alanının ihtiyacı yoksa kaldır. Bu Hermes’i kullanmayı sürdüren bir Helpovi, yeniden başladığında kuralını tekrar koyar.",
       lift: "O kuralı kaldır",
       missing:
         "Bu çalışma alanının kuralı açık, ama Bot’larının Hermes’inde yok. Bu yüzden komutlarını ve tarayıcılarını durdurmuyor.",
       missingOthers:
-        "Bu çalışma alanının kuralı açık, ama Bot’larının Hermes’inde yok. Onları şu an yalnızca başka bir Novogent’in koyduğu ya da nereden geldiği anlaşılamayan bir kural tutuyor.",
+        "Bu çalışma alanının kuralı açık, ama Bot’larının Hermes’inde yok. Onları şu an yalnızca başka bir Helpovi’nin koyduğu ya da nereden geldiği anlaşılamayan bir kural tutuyor.",
       missingAdvice:
-        "Bu Bot’ları bu Novogent çalıştırıyorsa kuralı bir dakika içinde geri koyar. Bu uyarı kalırsa Bot’ları artık başka bir Novogent çalıştırıyordur: onu durdur ya da kuralı orada da aç.",
+        "Bu Bot’ları bu Helpovi çalıştırıyorsa kuralı bir dakika içinde geri koyar. Bu uyarı kalırsa Bot’ları artık başka bir Helpovi çalıştırıyordur: onu durdur ya da kuralı orada da aç.",
       unseen:
-        "Bu çalışma alanının kuralı açık, ama Novogent Bot’larının Hermes’ine ulaşamıyor ve kuralın orada olup olmadığını göremiyor.",
+        "Bu çalışma alanının kuralı açık, ama Helpovi Bot’larının Hermes’ine ulaşamıyor ve kuralın orada olup olmadığını göremiyor.",
       unseenAdvice: "Hermes’in sunucuda kurulu ve çalışır olduğuna bak.",
       lifted: "O kural kalktı. Bot’ların yeniden başka bilgisayarlarda da çalışabilir.",
     },
@@ -741,10 +741,10 @@ export const company: Catalog["company"] = {
       remove: "“{{rule}}” kuralını kaldır",
       removed: "Kaldırıldı. Bot’lar bunu yeniden yapabilir.",
       removedLater:
-        "Burada kaldırıldı. Hermes’e ulaşılamayan yerde, Novogent ona yeniden ulaşana kadar geçerli kalır.",
+        "Burada kaldırıldı. Hermes’e ulaşılamayan yerde, Helpovi ona yeniden ulaşana kadar geçerli kalır.",
       added: "Eklendi. Bir sonraki çağrıdan itibaren geçerli.",
       later:
-        "Burada eklendi. Henüz her yerde geçerli değil: Bot’larının çalıştığı bir bilgisayara ulaşılamıyor. Novogent ona ulaşınca orada da geçerli olur.",
+        "Burada eklendi. Henüz her yerde geçerli değil: Bot’larının çalıştığı bir bilgisayara ulaşılamıyor. Helpovi ona ulaşınca orada da geçerli olur.",
       failed: "Kaydedilemedi. Tekrar dene.",
       full: "Zaten 100 kural var. Önce birini kaldır.",
       save: "Kuralı kaydet",
@@ -814,7 +814,7 @@ export const company: Catalog["company"] = {
         goes: "Bu geçerdi. Hiçbir kural durdurmuyor.",
         refused: "Bunu şu kural reddederdi: “{{rule}}”.",
         unread:
-          "Bu reddedilirdi, çünkü kurallar Bot’ların bilgisayarında okunamıyor. Novogent bir sonraki bağlanışında onları yeniden yazar.",
+          "Bu reddedilirdi, çünkü kurallar Bot’ların bilgisayarında okunamıyor. Helpovi bir sonraki bağlanışında onları yeniden yazar.",
         failed: "Hermes yanıt vermedi. Tekrar dene.",
       },
     },
@@ -982,7 +982,7 @@ export const company: Catalog["company"] = {
     by: "{{name}} duraklattı.",
     at: "Sunucuda duraklatıldı · {{time}}.",
     onServer: "Sunucuda duraklatıldı.",
-    holds: "Novogent yeni işleri engelliyor. Başlamış işler tamamlanabilir.",
+    holds: "Helpovi yeni işleri engelliyor. Başlamış işler tamamlanabilir.",
     paused: "Çalışma alanını duraklatma isteği kaydedildi.",
     resumed: "Çalışma alanındaki duraklatma kaldırıldı.",
     requested: "Duraklatma istendi",
@@ -1023,7 +1023,7 @@ export const company: Catalog["company"] = {
     lastFooter: "Her sınır, {{month}} bittiğinde geçerli olan bütçedir.",
     notRecordedTitle: "Geçen ayın kaydı yok",
     notRecorded:
-      "Novogent bir ayın harcamasını, Bot’ların harcamasını ilk okuduğu aydan itibaren saklar.",
+      "Helpovi bir ayın harcamasını, Bot’ların harcamasını ilk okuduğu aydan itibaren saklar.",
     loadError: "Bütçe şu an yüklenemiyor. Sunucunun çalıştığından emin ol, sonra tekrar dene.",
     month: "{{month}}, şu ana kadar",
     companyMonth: "Çalışma alanı bütçesi · {{month}}",
@@ -1063,7 +1063,7 @@ export const company: Catalog["company"] = {
     unpriced: "Modeli abonelikle çalışıyor ya da fiyatı yok; bu bütçe onu durduramaz.",
     onPlan: "{{service}} planı:",
     footer:
-      "Harcama, Hermes’in her modelin fiyatından yaptığı tahmindir ve Novogent’in ilk okuduğu andan itibaren sayılır. Bütçeleri yalnızca sahip değiştirir ve duran bir Bot’u yeniden çalıştırır.",
+      "Harcama, Hermes’in her modelin fiyatından yaptığı tahmindir ve Helpovi’nin ilk okuduğu andan itibaren sayılır. Bütçeleri yalnızca sahip değiştirir ve duran bir Bot’u yeniden çalıştırır.",
     set: "Belirle",
     change: "Değiştir",
     resume: "Devam ettir",
@@ -1808,13 +1808,13 @@ export const company: Catalog["company"] = {
       turnedOff: "{{name}}, kendi bilgisayarında çalışma iznini {{bot}} adlı Bot’tan geri aldı",
       used: "{{bot}}, bir mesaj için {{name}} adlı kişinin bilgisayarını kullandı",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}}, Novogent’in otomatik güvenlik güncellemelerini açtı",
-      automaticOff: "{{name}}, Novogent’in otomatik güvenlik güncellemelerini kapattı",
-      postponed: "{{name}}, Novogent {{version}} güncellemesini erteledi",
-      asked: "{{name}}, Novogent {{version}} kurulumunu başlattı",
-      installed: "Novogent {{version}}, {{from}} sürümünün yerine kuruldu",
-      failed: "Novogent {{version}} kurulamadı, {{from}} çalışmaya devam ediyor",
+    helpoviUpdate: {
+      automaticOn: "{{name}}, Helpovi’nin otomatik güvenlik güncellemelerini açtı",
+      automaticOff: "{{name}}, Helpovi’nin otomatik güvenlik güncellemelerini kapattı",
+      postponed: "{{name}}, Helpovi {{version}} güncellemesini erteledi",
+      asked: "{{name}}, Helpovi {{version}} kurulumunu başlattı",
+      installed: "Helpovi {{version}}, {{from}} sürümünün yerine kuruldu",
+      failed: "Helpovi {{version}} kurulamadı, {{from}} çalışmaya devam ediyor",
     },
     undoneOwnComputerToast: "Geri alındı. Bu çalışma alanının kuralı kapalı.",
     undoneChannelOwnerToast: "Geri alındı. Orada karar verenler eskisi gibi.",
@@ -1831,7 +1831,7 @@ export const company: Catalog["company"] = {
     undoneHandoverLeft_other:
       "{{count}} parça o zamandan beri değişti ya da ulaşılamadı, bu yüzden olduğu gibi kaldı.",
     someone: "Biri",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "kim karar verir",
       spendLimitCents: "harcama limiti",

@@ -1,5 +1,5 @@
 # The ways into a workspace, two of them side by side, and a sign-in that ends elsewhere.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true

@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 
-import { compareVersions } from "@novogent/installer";
+import { compareVersions } from "@helpovi/installer";
 
 export interface AppCopy {
   /** The `.app` folder. */
@@ -47,7 +47,7 @@ export function handOver(input: { execPath: string; version: string; appId: stri
     // The program is at Contents/MacOS inside the .app folder.
     { path: resolve(input.execPath, "../../.."), version: input.version },
     ["/Applications", join(homedir(), "Applications")].map((folder) =>
-      copyAt(join(folder, "Novogent.app"), input.appId),
+      copyAt(join(folder, "Helpovi.app"), input.appId),
     ),
   );
   if (!newer) return false;

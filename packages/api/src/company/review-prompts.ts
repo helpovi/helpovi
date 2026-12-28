@@ -4,7 +4,7 @@ import { directoryParts, type CompanySource } from "./installations";
 import { readPolicy } from "./policy";
 import { reviewOf, REVIEWS } from "./reports";
 
-/** Moves Novogent's reviews from the clock of `from` to that of `to`; one on another clock stays. */
+/** Moves Helpovi's reviews from the clock of `from` to that of `to`; one on another clock stays. */
 export async function moveReviews(source: CompanySource, from: string, to: string) {
   const { reviewBot } = (await readPolicy(source.db)).policy;
   if (!reviewBot || from === to) return;

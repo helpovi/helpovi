@@ -47,7 +47,7 @@ export const botSettings: Translated = {
     streamingNote:
       "Tekur gildi þegar skilaboðaþjónustan endurræsist. Aðeins sum forrit geta sýnt þetta.",
     interim: "Segja frá því sem er í vinnslu",
-    interimNote: "Stutt skilaboð meðan Bottinn vinnur, á undan lokasvarinu. Líka í Novogent.",
+    interimNote: "Stutt skilaboð meðan Bottinn vinnur, á undan lokasvarinu. Líka í Helpovi.",
     footer: "Sýna nánari upplýsingar undir svörum",
     footerNote: "Lína með líkaninu og því hve fullt minni þess er.",
   },
@@ -99,7 +99,7 @@ export const botSettings: Translated = {
     save: "Vista",
     openPage: "Opna þá síðu",
     held: {
-      action: "Þessi stilling á sinn eigin stað í Novogent og henni er breytt þar.",
+      action: "Þessi stilling á sinn eigin stað í Helpovi og henni er breytt þar.",
       secret:
         "Hér er geymt lykilorð eða lykill og því birtist gildið aldrei. Lykilorðum er bætt við á síðunni „Lykilorð“ hjá Bottanum.",
       shape:
@@ -113,12 +113,12 @@ export const botSettings: Translated = {
         "Skipun á þessum lista keyrir án þess að spurt sé. Þú bætir skipun við þegar þú svarar beiðni Bottans.",
       container: "Þetta myndi hleypa skipunum Bottans út úr lokaða rýminu sem þær keyra í.",
       suggestions:
-        "Novogent sýnir ekki tillögur að skilaboðum og því myndu þær aðeins kosta peninga.",
-      apiHost: "Novogent notar þennan hluta Hermes sjálft.",
+        "Helpovi sýnir ekki tillögur að skilaboðum og því myndu þær aðeins kosta peninga.",
+      apiHost: "Helpovi notar þennan hluta Hermes sjálft.",
       remoteAccess:
         "Þetta myndi opna aðra leið inn í tölvuna. Fjaraðgangur í stillingum ræður því hverjir komast inn.",
       skillWords:
-        "Novogent hefur þetta nógu rúmt til að Bottinn viti hvenær hver færniþáttur á við.",
+        "Helpovi hefur þetta nógu rúmt til að Bottinn viti hvenær hver færniþáttur á við.",
     },
   },
 };

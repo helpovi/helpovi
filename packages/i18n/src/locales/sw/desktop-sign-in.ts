@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Ingia kwenye programu",
     signInFirst: "Ingia hapa kwanza. Kisha uidhinishe msimbo unaoonyeshwa na programu.",
-    body: "Programu ya Novogent inaomba kuingia kama {{name}}. Idhinisha tu ikiwa programu yako inaonyesha msimbo huuhuu sasa hivi.",
+    body: "Programu ya Helpovi inaomba kuingia kama {{name}}. Idhinisha tu ikiwa programu yako inaonyesha msimbo huuhuu sasa hivi.",
     approve: "Idhinisha",
     deny: "Kataa",
     working: "Inahifadhi…",

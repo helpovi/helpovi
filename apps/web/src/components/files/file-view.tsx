@@ -1,5 +1,5 @@
-import { extensionOf, fileCategory } from "@novogent/api/schemas/file-kinds";
-import type { FolderEntry } from "@novogent/api/schemas/files";
+import { extensionOf, fileCategory } from "@helpovi/api/schemas/file-kinds";
+import type { FolderEntry } from "@helpovi/api/schemas/files";
 import {
   botAbove,
   filePageAddress,
@@ -8,7 +8,7 @@ import {
   parentOf,
   TEXT_EDITABLE,
   viewerOf,
-} from "@novogent/core";
+} from "@helpovi/core";
 import {
   EDIT_LIMIT,
   type Editing,
@@ -19,17 +19,17 @@ import {
   useEditing,
   useTextEdit,
   useKeptEntry,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
 import {
   Button,
   buttonVariants,
   IconButton,
   iconButtonVariants,
-} from "@novogent/ui/components/button";
-import { fieldClass } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/ui/components/button";
+import { fieldClass } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import {
@@ -296,7 +296,7 @@ function FileFacts({ entry }: { entry: FolderEntry }) {
 
 /** The preview's narrowest, widest and usual width; the list beside it keeps 22rem whatever it is. */
 const PREVIEW_WIDTH = { min: 320, max: 1400, usual: 380 } as const;
-const PREVIEW_KEY = "novogent.files.previewWidth";
+const PREVIEW_KEY = "helpovi.files.previewWidth";
 
 /** The preview's width as the person last set it, kept on this device as the list or grid is. */
 function usePreviewWidth(): [number, (width: number | null) => void] {

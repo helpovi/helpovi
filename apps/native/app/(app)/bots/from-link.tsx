@@ -1,15 +1,15 @@
-import type { TemplatePreview } from "@novogent/api/schemas/templates";
-import { writtenOut } from "@novogent/api/schemas/written-out";
-import { TEMPLATE_NAME_MAX } from "@novogent/core";
-import { useReplacedWords, useTemplateInstall, useTemplateRead } from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Card, ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
-import { EmptyState, Notice } from "@novogent/ui-native/components/states";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+import type { TemplatePreview } from "@helpovi/api/schemas/templates";
+import { writtenOut } from "@helpovi/api/schemas/written-out";
+import { TEMPLATE_NAME_MAX } from "@helpovi/core";
+import { useReplacedWords, useTemplateInstall, useTemplateRead } from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Card, ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
+import { EmptyState, Notice } from "@helpovi/ui-native/components/states";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { TriangleAlert } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
@@ -105,8 +105,8 @@ function Review({ link, template }: { link: string; template: TemplatePreview })
             </Text>
           ) : null}
           <Text size="caption" tone="ink-2">
-            {template.source === "novogent"
-              ? t("botEditor.fromLink.sourceNovogent")
+            {template.source === "helpovi"
+              ? t("botEditor.fromLink.sourceHelpovi")
               : t("botEditor.fromLink.sourceHermes")}
           </Text>
         </View>

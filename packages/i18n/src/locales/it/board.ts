@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Rilascia qui",
   cardMenu: "Opzioni di {{title}}",
   loadError: "Impossibile leggere la bacheca.",
-  unreachable: "La bacheca non è raggiungibile al momento. Novogent continua a provare.",
+  unreachable: "La bacheca non è raggiungibile al momento. Helpovi continua a provare.",
   offline:
     "Alcune bacheche non sono disponibili. L’elenco delle attività potrebbe essere incompleto.",
   tasksUnavailable: "Attività non disponibili",
@@ -332,7 +332,7 @@ export const board: Translated = {
       "Rimandata indietro. Annulla riporta le attività dov’erano, ma non riprende il lavoro interrotto.",
     undone: "Le attività sono tornate dov’erano",
     undoUnread:
-      "Questa attività è di nuovo completata. Novogent non ha potuto vedere quali attività successive sono ricominciate, quindi controlla la bacheca.",
+      "Questa attività è di nuovo completata. Helpovi non ha potuto vedere quali attività successive sono ricominciate, quindi controlla la bacheca.",
     undoPart_one: "Impossibile rimettere a posto un’attività. Controllala sulla bacheca.",
     undoPart_many:
       "Impossibile rimettere a posto {{count}} di attività. Controllale sulla bacheca.",

@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor } from "@novogent/db/audit";
-import { toolCharge, toolPrice } from "@novogent/db/schema/tool-prices";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor } from "@helpovi/db/audit";
+import { toolCharge, toolPrice } from "@helpovi/db/schema/tool-prices";
 import { and, eq, like, sql } from "drizzle-orm";
 
 import {

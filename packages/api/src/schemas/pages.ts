@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { botIdSchema } from "@novogent/api/schemas/bots";
+import { botIdSchema } from "@helpovi/api/schemas/bots";
 
 // What a page a Bot drew in a reply looks like on the person's screen, measured by the frame that
 // draws it. The page's own script can post anything, so a finding carries numbers and colours only,

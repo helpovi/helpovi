@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { HermesApiError } from "@novogent/hermes";
+import { HermesApiError } from "@helpovi/hermes";
 
 import { enrollmentFixture } from "./enrollment.fixtures";
 import {
@@ -23,7 +23,7 @@ const create = {
   result: "review",
 } satisfies RoutineAction;
 
-test("routine actions accept only Novogent fields and a workspace check", () => {
+test("routine actions accept only Helpovi fields and a workspace check", () => {
   const update = { op: "update", routineId: job.id };
   assert.ok(routineAction.safeParse({ ...update, check: { file: "checks/report.py" } }).success);
   for (const invalid of [
@@ -157,7 +157,7 @@ test("a trial is one run of a copy no list shows, and a routine that knows its l
   const copy = jobs[1];
   assert.deepEqual(
     [copy?.name, copy?.deliver, copy?.script, copy?.skills, copy?.context_from],
-    ["[novogent:trial:shared] Mail", "local", undefined, ["mail"], [job.id]],
+    ["[helpovi:trial:shared] Mail", "local", undefined, ["mail"], [job.id]],
   );
   const listed = await executeRoutine(second, job.profile, { op: "list" });
   assert.ok(listed.op === "list");

@@ -5,9 +5,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
-import { HERMES_MIN_VERSION } from "@novogent/hermes/install";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
+import { HERMES_MIN_VERSION } from "@helpovi/hermes/install";
 import { call, ORPCError } from "@orpc/server";
 
 import type { Context } from "../context";
@@ -34,7 +34,7 @@ const code = (expected: string) => (error: unknown) =>
 /** An owner whose Bot runs its commands over SSH, on a Hermes that answers the plugin's survey. */
 async function workspace(t: TestContext) {
   const fixture = await enrollmentFixture(t);
-  const home = mkdtempSync(join(tmpdir(), "novogent-work-place-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-work-place-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const survey = {
     bots: { default: { place: "ssh", commands: true, browser: false, gated: true } },
@@ -49,7 +49,7 @@ async function workspace(t: TestContext) {
         path: string,
         options: { schema: { parse(v: unknown): unknown } },
       ) => {
-        assert.equal(path, "/api/plugins/novogent/work-place/survey");
+        assert.equal(path, "/api/plugins/helpovi/work-place/survey");
         return options.schema.parse(survey);
       },
     },
@@ -68,7 +68,7 @@ async function workspace(t: TestContext) {
     session: null,
     bot: { profile: bot.id, person: fixture.owner.user },
   };
-  const file = () => JSON.parse(readFileSync(join(home, "novogent", "work-place.json"), "utf8"));
+  const file = () => JSON.parse(readFileSync(join(home, "helpovi", "work-place.json"), "utf8"));
   const turnOn = async () => {
     const { digest } = await call(companyRouter.workPlaceEffect, undefined, { context });
     return call(companyRouter.setWorkPlace, { value: "one", digest }, { context });
@@ -148,7 +148,7 @@ test("a Hermes another server holds leaves the rule as it was", async (t) => {
   assert.equal((await call(companyRouter.workPlace, undefined, { context })).value, "people");
 });
 
-/** Another Novogent on the same Hermes home, with a database of its own, that takes the channel. */
+/** Another Helpovi on the same Hermes home, with a database of its own, that takes the channel. */
 async function another(t: TestContext, home: string) {
   const store = createTestDatabase();
   const hub = new HermesHub({
@@ -221,7 +221,7 @@ test("a server that starts ends no rule but its own, and an owner may end anothe
   // A file that says no installation, or cannot be read, counts as somebody else's.
   await turnOffWorkPlace({ db, hermes: async () => hub }, system);
   for (const left of ['{"value":"one"}', "{"]) {
-    writeFileSync(join(home, "novogent", "work-place.json"), left);
+    writeFileSync(join(home, "helpovi", "work-place.json"), left);
     await other.start();
     assert.equal(file().value, "one");
     const seen = await call(companyRouter.workPlace, undefined, { context });
@@ -266,7 +266,7 @@ test("a rule Hermes no longer has never reads as held, and the server with the c
   t.after(() => layer.stop());
   assert.deepEqual(await seen(), ["one", true, null]);
   lines.length = 0;
-  rmSync(join(home, "novogent", "work-place.json"));
+  rmSync(join(home, "helpovi", "work-place.json"));
   assert.deepEqual(await seen(), ["one", false, null]);
   await layer.channel()?.check();
   assert.deepEqual(await seen(), ["one", true, null]);

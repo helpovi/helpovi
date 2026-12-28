@@ -1,8 +1,8 @@
-import { TOPIC_TITLE_MAX } from "@novogent/api/schemas/topic-id";
-import type { Topic } from "@novogent/api/schemas/topics";
-import { useTopicName } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { TOPIC_TITLE_MAX } from "@helpovi/api/schemas/topic-id";
+import type { Topic } from "@helpovi/api/schemas/topics";
+import { useTopicName } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { toast } from "sonner";
 

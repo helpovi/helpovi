@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Ruka",
   welcome: {
-    title: "Karibu Novogent",
+    title: "Karibu Helpovi",
     body: "Bot wanaokufanyia kazi, kwenye kompyuta yako mwenyewe.",
     start: "Anza",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Ifanye iwe yako",
     body: "Chagua lugha na mwonekano. Unaweza kubadilisha wakati wowote kwenye Mipangilio.",
     detected: "Imechaguliwa kulingana na lugha ya kifaa hiki.",
-    fallback: "Novogent bado haina lugha ya kifaa hiki, kwa hiyo inaanza kwa Kiingereza.",
+    fallback: "Helpovi bado haina lugha ya kifaa hiki, kwa hiyo inaanza kwa Kiingereza.",
     continue: "Endelea",
   },
   ready: {
     title: "Inajiandaa",
-    body: "Novogent inaunganishwa na Hermes.",
+    body: "Helpovi inaunganishwa na Hermes.",
     slow: "Bado inaendelea. Mara ya kwanza inaweza kuchukua dakika moja au mbili.",
     failedTitle: "Imeshindwa kufikia Hermes",
     failedBody:
-      "Seva ya Novogent haiwezi kufikia Hermes. Hakikisha Hermes inafanya kazi, kisha ujaribu tena.",
+      "Seva ya Helpovi haiwezi kufikia Hermes. Hakikisha Hermes inafanya kazi, kisha ujaribu tena.",
     retry: "Jaribu tena",
     later: "Ruka kwa sasa",
   },
@@ -43,7 +43,7 @@ export const onboarding: Translated = {
     body: "Huyu ndiye Bot utakayepiga gumzo naye kwanza. Unaweza kubadilisha jina lake wakati wowote.",
   },
   purpose: {
-    title: "Ungependa kutumia Novogent kufanya nini?",
+    title: "Ungependa kutumia Helpovi kufanya nini?",
     body: "Chaguo lako hupanga menyu na gumzo la kwanza na Bot wako. Unaweza kutumia vipengele vyote.",
     personal: {
       title: "Msaidizi binafsi",
@@ -97,7 +97,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Eneo lako la kazi bado linaandaliwa",
-    body: "Mtu aliyesakinisha Novogent bado hajamaliza. Akimaliza, ukurasa huu utaendelea wenyewe.",
+    body: "Mtu aliyesakinisha Helpovi bado hajamaliza. Akimaliza, ukurasa huu utaendelea wenyewe.",
     model: "Kilichobaki: modeli ya Bot kufikiria nayo.",
     bot: "Bot mkuu bado anaandaliwa.",
     lookAround: "Angalia tu kwa sasa",

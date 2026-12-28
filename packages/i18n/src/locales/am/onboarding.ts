@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "ዝለል",
   welcome: {
-    title: "ከNovogent ጋር ይተዋወቁ",
+    title: "ከHelpovi ጋር ይተዋወቁ",
     body: "በራስዎ ኮምፒውተር ላይ የሚሠሩልዎ ቦቶች።",
     start: "ጀምር",
   },
@@ -11,15 +11,15 @@ export const onboarding: Translated = {
     title: "እንደሚመችዎ ያስተካክሉት",
     body: "ቋንቋ እና መልክ ይምረጡ። በማንኛውም ጊዜ በቅንብሮች ውስጥ መቀየር ይችላሉ።",
     detected: "ከዚህ መሣሪያ ቋንቋ የተወሰደ።",
-    fallback: "Novogent የዚህን መሣሪያ ቋንቋ ገና ስለማይደግፍ በእንግሊዝኛ ይጀምራል።",
+    fallback: "Helpovi የዚህን መሣሪያ ቋንቋ ገና ስለማይደግፍ በእንግሊዝኛ ይጀምራል።",
     continue: "ቀጥል",
   },
   ready: {
     title: "በመዘጋጀት ላይ",
-    body: "Novogent ከHermes ጋር እየተገናኘ ነው።",
+    body: "Helpovi ከHermes ጋር እየተገናኘ ነው።",
     slow: "አሁንም በሂደት ላይ ነው። የመጀመሪያው ጅምር አንድ ወይም ሁለት ደቂቃ ሊወስድ ይችላል።",
     failedTitle: "ከHermes ጋር መገናኘት አልተቻለም",
-    failedBody: "የNovogent ሰርቨር ከHermes ጋር መገናኘት አልቻለም። Hermes እየሠራ መሆኑን ያረጋግጡና እንደገና ይሞክሩ።",
+    failedBody: "የHelpovi ሰርቨር ከHermes ጋር መገናኘት አልቻለም። Hermes እየሠራ መሆኑን ያረጋግጡና እንደገና ይሞክሩ።",
     retry: "እንደገና ሞክር",
     later: "ለአሁን ዝለል",
   },
@@ -41,7 +41,7 @@ export const onboarding: Translated = {
     body: "መጀመሪያ የሚወያዩት ከዚህ ቦት ጋር ነው። ስሙን በማንኛውም ጊዜ መቀየር ይችላሉ።",
   },
   purpose: {
-    title: "Novogentን ለምን መጠቀም ይፈልጋሉ?",
+    title: "Helpoviን ለምን መጠቀም ይፈልጋሉ?",
     body: "ምርጫዎ ምናሌውን እና ከቦትዎ ጋር የሚያደርጉትን የመጀመሪያ ውይይት ይወስናል። ሁሉንም ባህሪያት መጠቀም ይችላሉ።",
     personal: {
       title: "የግል ረዳት",
@@ -93,7 +93,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "የሥራ ቦታዎ ገና በመዋቀር ላይ ነው",
-    body: "Novogentን ያዋቀሩት ሰው ገና አልጨረሱም። ሲጨርሱ ይህ ገጽ በራሱ ይቀጥላል።",
+    body: "Helpoviን ያዋቀሩት ሰው ገና አልጨረሱም። ሲጨርሱ ይህ ገጽ በራሱ ይቀጥላል።",
     model: "የቀረው፦ ቦቶቹ የሚያስቡበት ሞዴል።",
     bot: "ዋናው ቦት ገና በመዘጋጀት ላይ ነው።",
     lookAround: "እስከዚያው ቃኘት አድርግ",

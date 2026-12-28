@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { bringOverDraft, bringOverKept } from "@novogent/db/schema/memory-notes";
-import { MemoryUnavailable } from "@novogent/memory";
+import type { Database } from "@helpovi/db";
+import { bringOverDraft, bringOverKept } from "@helpovi/db/schema/memory-notes";
+import { MemoryUnavailable } from "@helpovi/memory";
 import { call, ORPCError } from "@orpc/server";
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";

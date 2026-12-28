@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { goalMeasurement, workLink } from "@novogent/db/schema/goals";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { user } from "@helpovi/db/schema/auth";
+import { goalMeasurement, workLink } from "@helpovi/db/schema/goals";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import { goalTitleSchema, goalUnitSchema } from "../schemas/company";
 import { botFolder } from "../schemas/files";
@@ -18,7 +18,7 @@ import {
   type AssignArgs,
   type GoalHermes,
 } from "./goals";
-import type { Actor } from "@novogent/db/audit";
+import type { Actor } from "@helpovi/db/audit";
 
 let store: TestDatabase;
 beforeEach(async () => {
@@ -128,7 +128,7 @@ test("the Bots' goals list each goal and project by id, and stay within Hermes's
   }));
   const bounded = renderGoals(many);
   assert.ok(bounded.length <= GOALS_MAX_CHARS, `${bounded.length} characters`);
-  assert.match(bounded, /\d+ more goals are on Novogent's Goals screen/);
+  assert.match(bounded, /\d+ more goals are on Helpovi's Goals screen/);
 });
 
 test("a title cannot leave its quotes or its line and become a section of every Bot's prompt", () => {

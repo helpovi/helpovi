@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { botAction } from "@novogent/db/schema/actions";
-import { wentOn } from "@novogent/db/schema/carry-on";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { botAction } from "@helpovi/db/schema/actions";
+import { wentOn } from "@helpovi/db/schema/carry-on";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import type { RoutineRun } from "../schemas/routines";
 import { runBefore, withWentOn } from "./run-note";

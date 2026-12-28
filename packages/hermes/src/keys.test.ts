@@ -18,7 +18,7 @@ import {
 // a value) and `/api/config?profile=` (a server's settings name its key, as Hermes writes them).
 
 const env = {
-  MCP_NOVOGENT_NOTES_API_KEY: {
+  MCP_HELPOVI_NOTES_API_KEY: {
     is_set: true,
     is_password: true,
     description: "",
@@ -39,9 +39,9 @@ const env = {
 const config = {
   terminal: { env_passthrough: ["OLD_FEED_TOKEN"] },
   mcp_servers: {
-    "novogent-notes": {
+    "helpovi-notes": {
       url: "http://127.0.0.1:5734/mcp",
-      headers: { Authorization: "Bearer ${MCP_NOVOGENT_NOTES_API_KEY}" },
+      headers: { Authorization: "Bearer ${MCP_HELPOVI_NOTES_API_KEY}" },
     },
     linear: { url: "https://mcp.linear.app/mcp", auth: "oauth" },
     // A key under a name of its own, which no rule for the server's name finds.
@@ -94,8 +94,8 @@ test("a Bot's keys are its set secrets, each with the connection or service it o
   const { api, calls } = host();
   assert.deepEqual(await botKeys(api, "bora"), [
     {
-      name: "MCP_NOVOGENT_NOTES_API_KEY",
-      connection: "novogent-notes",
+      name: "MCP_HELPOVI_NOTES_API_KEY",
+      connection: "helpovi-notes",
       provider: null,
       description: "",
       commands: false,
@@ -126,10 +126,10 @@ test("only a key the Bot holds is replaced or removed; any other name reaches no
   }
   assert.ok(calls.every((call) => call.method === "GET"));
 
-  const replaced = await replaceBotKey(api, "bora", "MCP_NOVOGENT_NOTES_API_KEY", "nk-new");
+  const replaced = await replaceBotKey(api, "bora", "MCP_HELPOVI_NOTES_API_KEY", "nk-new");
   assert.equal(
     replaced.connection,
-    "novogent-notes",
+    "helpovi-notes",
     "the key names the connection to connect again",
   );
   const put = calls.find((call) => call.method === "PUT");
@@ -137,7 +137,7 @@ test("only a key the Bot holds is replaced or removed; any other name reaches no
     method: "PUT",
     path: "/api/env",
     profile: "bora",
-    body: { key: "MCP_NOVOGENT_NOTES_API_KEY", value: "nk-new" },
+    body: { key: "MCP_HELPOVI_NOTES_API_KEY", value: "nk-new" },
   });
   assert.equal((await removeBotKey(api, "bora", "OPENROUTER_API_KEY")).removed, true);
 });

@@ -1,7 +1,7 @@
-import { personId } from "@novogent/api/schemas/person";
-import type { Participant } from "@novogent/api/schemas/participant";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import { personId } from "@helpovi/api/schemas/person";
+import type { Participant } from "@helpovi/api/schemas/participant";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Check } from "lucide-react";
 
 import { usePeoplePictures } from "@/components/chat/speaker";

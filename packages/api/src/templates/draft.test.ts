@@ -10,7 +10,7 @@ import { templateCatalog } from "./catalog";
 import { isReady, PLAN_FOLDER, readDraft, setBotStart, startDraft } from "./draft";
 import { startingPlan } from "./plan";
 
-const workspace = await mkdtemp(join(tmpdir(), "novogent-plan-test-"));
+const workspace = await mkdtemp(join(tmpdir(), "helpovi-plan-test-"));
 after(() => rm(workspace, { recursive: true, force: true }));
 const catalog = templateCatalog();
 const manifest = join(workspace, PLAN_FOLDER, "template.json");

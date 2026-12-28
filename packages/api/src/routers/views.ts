@@ -66,7 +66,7 @@ export const viewsRouter = {
 
   /**
    * Registers a view every Bot can draw a reply's data with, or changes the one with its name. The
-   * page reads the data from `window.novogent.data`; the sample must meet the schema. Replies
+   * page reads the data from `window.helpovi.data`; the sample must meet the schema. Replies
    * already drawn keep the version they were written with. The page loads nothing from the web.
    */
   save: protectedProcedure

@@ -1,5 +1,5 @@
-import type { TrashItem } from "@novogent/api/schemas/trash";
-import { useTranslation } from "@novogent/i18n";
+import type { TrashItem } from "@helpovi/api/schemas/trash";
+import { useTranslation } from "@helpovi/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
 

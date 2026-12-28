@@ -4,11 +4,11 @@ import {
   routineHue,
   runOfResult,
   type TimelineEntry,
-} from "@novogent/core";
-import { waitingOn, useRunAgain, useRunWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import { waitingOn, useRunAgain, useRunWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { MessageSquareQuote, Play } from "lucide-react";
 import { useId, useState } from "react";
 

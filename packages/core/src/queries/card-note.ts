@@ -1,5 +1,5 @@
-import type { BoardCard } from "@novogent/api/schemas/board";
-import { useTranslation } from "@novogent/i18n";
+import type { BoardCard } from "@helpovi/api/schemas/board";
+import { useTranslation } from "@helpovi/i18n";
 
 const HOUR_MIN = 60;
 const WEEK_MS = 7 * 24 * 60 * 60_000;

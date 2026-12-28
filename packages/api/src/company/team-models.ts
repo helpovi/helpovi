@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { modelChoice } from "@novogent/db/schema/team-settings";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { modelChoice } from "@helpovi/db/schema/team-settings";
 import { eq } from "drizzle-orm";
 
 import {

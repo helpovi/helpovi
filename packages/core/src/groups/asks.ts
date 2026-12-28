@@ -1,4 +1,4 @@
-import { groupAsk, type Group } from "@novogent/api/schemas/groups";
+import { groupAsk, type Group } from "@helpovi/api/schemas/groups";
 
 import { askNeed, type RosterRow, type WaitingCard } from "../roster.ts";
 

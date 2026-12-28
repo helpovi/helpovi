@@ -1,4 +1,4 @@
-"""A question whose time ran out stays open in Novogent.
+"""A question whose time ran out stays open in Helpovi.
 
 Hermes closes a `clarify` nobody answered after a short wait, so that the chat is not held up. The
 server then keeps the question for the person whose message the turn answers, and a late answer
@@ -11,7 +11,7 @@ from . import channel, company
 
 WAIT_S = 10
 KEPT = (
-    "Nobody answered in time, and Novogent keeps the unanswered questions open for the person for 14 "
+    "Nobody answered in time, and Helpovi keeps the unanswered questions open for the person for 14 "
     "days. A late answer reaches you in this chat by itself. Go on now with what does not depend on it. "
     "Where you have to assume something, take the choice that is easiest to undo and say in your reply "
     "what you assumed. Leave a step that cannot be undone until the answer is in. Do not ask the same "
@@ -68,5 +68,5 @@ def answered(args, result):
         told["notice"] = KEPT
         return json.dumps(told, ensure_ascii=False)
     except Exception:
-        # Without Novogent the Bot goes on with Hermes's own answer.
+        # Without Helpovi the Bot goes on with Hermes's own answer.
         return result

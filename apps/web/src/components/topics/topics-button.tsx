@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { Popover, PopoverContent, PopoverTrigger } from "@novogent/ui/components/popover";
+import { useTranslation } from "@helpovi/i18n";
+import { Popover, PopoverContent, PopoverTrigger } from "@helpovi/ui/components/popover";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Settings } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -8,7 +8,7 @@ import { useChatPlace } from "@/components/chat/pane";
 
 import { TopicsIcon } from "./rail";
 import { TopicsList } from "./topics-list";
-import { useTopics } from "@novogent/core/queries";
+import { useTopics } from "@helpovi/core/queries";
 import { useStartTopic } from "./use-topics";
 
 /**

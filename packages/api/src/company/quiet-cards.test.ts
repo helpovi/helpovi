@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { orgMember } from "@novogent/db/schema/organization";
+import { orgMember } from "@helpovi/db/schema/organization";
 
 import { testPerson } from "../access/access.fixtures";
 import { recordActions } from "./actions";

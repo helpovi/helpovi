@@ -239,7 +239,7 @@ export const shell: Translated = {
     apps: "Aplicații",
     account: "Cont și spațiu de lucru",
     lost: "Conexiune pierdută",
-    lostHint: "Serverul Novogent nu răspunde. Pagina se reconectează automat.",
+    lostHint: "Serverul Helpovi nu răspunde. Pagina se reconectează automat.",
     offline: "Ești offline",
     offlineHint: "Dispozitivul nu are conexiune. Pagina continuă după ce revine.",
     fold: "Restrânge meniul",

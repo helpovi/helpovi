@@ -1,9 +1,9 @@
-import { fileRefKey } from "@novogent/api/schemas/file-ref";
-import type { HeldVersions } from "@novogent/api/schemas/file-versions";
-import type { LookoutDepth } from "@novogent/api/schemas/lookout";
-import { failureFix, type TurnFailure } from "@novogent/api/schemas/turn-failure";
-import { viewDataProblem } from "@novogent/api/schemas/views";
-import { useTranslation } from "@novogent/i18n";
+import { fileRefKey } from "@helpovi/api/schemas/file-ref";
+import type { HeldVersions } from "@helpovi/api/schemas/file-versions";
+import type { LookoutDepth } from "@helpovi/api/schemas/lookout";
+import { failureFix, type TurnFailure } from "@helpovi/api/schemas/turn-failure";
+import { viewDataProblem } from "@helpovi/api/schemas/views";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
   createContext,

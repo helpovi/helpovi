@@ -1,8 +1,8 @@
-import type { GroupHold } from "@novogent/api/schemas/groups";
-import type { MemberTurn } from "@novogent/core";
-import type { MemberView } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+import type { GroupHold } from "@helpovi/api/schemas/groups";
+import type { MemberTurn } from "@helpovi/core";
+import type { MemberView } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ChevronDown, CornerDownRight, SkipForward, Square, Undo2, VolumeX } from "lucide-react";
 
 import { BotFace } from "@/components/bot-face";

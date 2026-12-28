@@ -42,7 +42,7 @@ export const security: Translated = {
   authenticator: {
     title: "Ověřovací aplikace",
     footer:
-      "Po heslu Novogent chce kód, který ukazuje aplikace v telefonu. S přístupovým klíčem kód potřeba není.",
+      "Po heslu Helpovi chce kód, který ukazuje aplikace v telefonu. S přístupovým klíčem kód potřeba není.",
     on: "Zapnuto",
     off: "Vypnuto",
     needsPassword: "Nejdřív nastavte heslo. S přístupovým klíčem kód potřeba není.",
@@ -61,11 +61,11 @@ export const security: Translated = {
     download: "Stáhnout",
     share: "Uložit nebo sdílet",
     saved: "Mám je uložené",
-    fileName: "novogent-zalozni-kody",
-    appTitle: "Přidejte Novogent do aplikace",
+    fileName: "helpovi-zalozni-kody",
+    appTitle: "Přidejte Helpovi do aplikace",
     appBody: "Naskenujte to ověřovací aplikací a potom zadejte šest číslic, které ukazuje.",
     appHere:
-      "Přidejte Novogent do ověřovací aplikace v tomto telefonu a zadejte šest číslic, které ukazuje.",
+      "Přidejte Helpovi do ověřovací aplikace v tomto telefonu a zadejte šest číslic, které ukazuje.",
     openApp: "Otevřít v aplikaci",
     noApp: "Žádná aplikace v tomto telefonu klíč nepřijme. Zkopírujte ho a přidejte ručně.",
     key: "Nebo napište tento klíč",
@@ -82,17 +82,17 @@ export const security: Translated = {
     scan: "Naskenujte tento kód telefonem. Funguje jednou, po dobu pěti minut, a přihlásí telefon jako vás, proto ho nikomu jinému neukazujte.",
     done: "Váš telefon je přihlášený.",
     unreachable:
-      "Telefon se zatím k tomuto Novogentu nedostane, protože odpovídá jen na vlastním počítači. Vlastník to může změnit v Nastavení, „Vzdálený přístup“.",
+      "Telefon se zatím k tomuto Helpovi nedostane, protože odpovídá jen na vlastním počítači. Vlastník to může změnit v Nastavení, „Vzdálený přístup“.",
     failed: "Kód se nepodařilo vytvořit. Zkontrolujte připojení a zkuste to znovu.",
   },
   devices: {
-    phoneApp: "Aplikace Novogent pro telefon",
+    phoneApp: "Aplikace Helpovi pro telefon",
     title: "Zařízení",
     footer:
       "Když zařízení odhlásíte, přihlášení na něm skončí. Znovu se na něm můžete přihlásit kdykoli.",
     thisDevice: "Toto zařízení",
     lastActive: "Naposledy aktivní: {{time}}",
-    desktop: "Aplikace Novogent pro počítač",
+    desktop: "Aplikace Helpovi pro počítač",
     unknown: "Neznámé zařízení",
     signOut: "Odhlásit",
     signOutOthers: "Odhlásit všechna ostatní zařízení",

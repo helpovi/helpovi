@@ -3,11 +3,11 @@ import { setTimeout as wait } from "node:timers/promises";
 
 import { z } from "zod";
 
-// The Honcho calls Novogent makes, over Honcho's v3 HTTP API, each answer parsed with zod. Novogent
+// The Honcho calls Helpovi makes, over Honcho's v3 HTTP API, each answer parsed with zod. Helpovi
 // uses a small part of the API, so it keeps its own client instead of the SDK, which pins its own
 // copy of zod and covers far more than this.
 
-/** Where a Honcho is and the key Novogent calls it with. */
+/** Where a Honcho is and the key Helpovi calls it with. */
 export interface HonchoAddress {
   url: string;
   key: string;
@@ -88,7 +88,7 @@ interface HonchoOptions {
 export type KeyScopeProblem = "malformed" | "admin" | "narrow" | "wrongWorkspace";
 
 /**
- * Why `key` is not a workspace-scoped key for `workspace`, or null when it is one. Novogent refuses
+ * Why `key` is not a workspace-scoped key for `workspace`, or null when it is one. Helpovi refuses
  * admin, peer, session and named-scope keys, so one area's key cannot reach another workspace.
  */
 export function keyScopeProblem(key: string, workspace: string): KeyScopeProblem | null {
@@ -154,7 +154,7 @@ export async function createWorkspaceKey(
 
 /**
  * Checks that `address` answers and its key opens `workspace` and no other; throws HonchoError with
- * status 401 or 403 for a key Novogent does not take. A key that says nothing of its scope, as Honcho's
+ * status 401 or 403 for a key Helpovi does not take. A key that says nothing of its scope, as Honcho's
  * hosted service may give, is tried on a workspace nobody has: only a scoped key is refused there.
  */
 export async function checkWorkspaceKey(
@@ -168,7 +168,7 @@ export async function checkWorkspaceKey(
   await new Honcho(address, workspace, options).check();
   if (!problem) return;
   try {
-    await new Honcho(address, `novogent-scope-${randomUUID()}`, options).check();
+    await new Honcho(address, `helpovi-scope-${randomUUID()}`, options).check();
   } catch (error) {
     if (error instanceof HonchoError && (error.status === 401 || error.status === 403)) return;
     throw error;

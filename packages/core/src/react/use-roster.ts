@@ -1,11 +1,11 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
 import {
   callerRosterSchema,
   RESTING,
   type CallerRoster,
   type Section,
-} from "@novogent/api/schemas/roster";
-import type { SeenMarks } from "@novogent/api/schemas/seen";
+} from "@helpovi/api/schemas/roster";
+import type { SeenMarks } from "@helpovi/api/schemas/seen";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { followLive, restartLive } from "../live-feed.ts";
@@ -72,7 +72,7 @@ export interface RosterState {
 }
 
 const NO_MARKS: SeenMarks = {};
-const KEPT_KEY = "novogent:roster:kept";
+const KEPT_KEY = "helpovi:roster:kept";
 const TICK_MS = 30_000;
 
 /** Bots filed here whose new section the roster from the server does not show yet. */

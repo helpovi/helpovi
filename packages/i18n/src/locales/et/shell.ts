@@ -229,7 +229,7 @@ export const shell: Translated = {
     apps: "Rakendused",
     account: "Konto ja tööruum",
     lost: "Ühendus katkes",
-    lostHint: "Novogenti server ei vasta. See leht ühendub ise uuesti.",
+    lostHint: "Helpovi server ei vasta. See leht ühendub ise uuesti.",
     offline: "Oled võrguühenduseta",
     offlineHint: "Sellel seadmel pole ühendust. Leht jätkab, kui see taastub.",
     fold: "Ahenda menüü",

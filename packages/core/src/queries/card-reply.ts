@@ -1,5 +1,5 @@
-import type { BotCard } from "@novogent/api/schemas/cards";
-import { useTranslation } from "@novogent/i18n";
+import type { BotCard } from "@helpovi/api/schemas/cards";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef } from "react";
 

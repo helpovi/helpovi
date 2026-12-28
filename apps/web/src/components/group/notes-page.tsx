@@ -1,9 +1,9 @@
-import { useGroupNotes, type LabelledMember } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { fieldClass } from "@novogent/ui/components/field";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { cn } from "@novogent/ui/lib/utils";
+import { useGroupNotes, type LabelledMember } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { fieldClass } from "@helpovi/ui/components/field";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { cn } from "@helpovi/ui/lib/utils";
 import { PencilLine } from "lucide-react";
 
 import { Markdown } from "@/components/chat/markdown";

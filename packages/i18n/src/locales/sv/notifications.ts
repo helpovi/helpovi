@@ -145,23 +145,22 @@ export const notifications: Translated = {
     title: "Notiser",
     toggle: "Notiser",
     about:
-      "Novogent säger till när en Bot är klar, behöver dig eller har nytt från en rutin, även när appen är stängd.",
+      "Helpovi säger till när en Bot är klar, behöver dig eller har nytt från en rutin, även när appen är stängd.",
     android:
       "För att få dem direkt ställer du in webbläsarens batterianvändning på Obegränsad i Androids inställningar.",
     blocked:
-      "Notiser från Novogent är blockerade. Tillåt dem för den här webbplatsen i webbläsarens inställningar och slå på dem här.",
-    insecure:
-      "Notiser kräver en säker adress. Öppna Novogent på https-adressen för att slå på dem.",
+      "Notiser från Helpovi är blockerade. Tillåt dem för den här webbplatsen i webbläsarens inställningar och slå på dem här.",
+    insecure: "Notiser kräver en säker adress. Öppna Helpovi på https-adressen för att slå på dem.",
     desktop: "Datorappen visar själv notiser medan den är igång, enligt dina val här.",
-    unsupported: "Den här webbläsaren kan inte ta emot notiser från Novogent.",
-    homeScreenPhone: "Lägg till Novogent på hemskärmen för att få notiser på den här iPhonen.",
-    homeScreenPad: "Lägg till Novogent på hemskärmen för att få notiser på den här iPaden.",
+    unsupported: "Den här webbläsaren kan inte ta emot notiser från Helpovi.",
+    homeScreenPhone: "Lägg till Helpovi på hemskärmen för att få notiser på den här iPhonen.",
+    homeScreenPad: "Lägg till Helpovi på hemskärmen för att få notiser på den här iPaden.",
     homeScreenSteps:
-      "Tryck på Dela och välj Lägg till på hemskärmen. Öppna Novogent från hemskärmen och slå på notiserna här.",
+      "Tryck på Dela och välj Lägg till på hemskärmen. Öppna Helpovi från hemskärmen och slå på notiserna här.",
     noPush:
       "Webbläsaren kunde inte registreras för notiser. Är fönstret privat kan du prova i ett vanligt.",
     unreachable:
-      "Novogent gick inte att nå för att slå på notiserna. Kontrollera uppkopplingen och försök igen.",
+      "Helpovi gick inte att nå för att slå på notiserna. Kontrollera uppkopplingen och försök igen.",
     loadError: "Det gick inte att ladda dina notisinställningar.",
     test: "Skicka en testnotis",
     testNote: "Till den här enheten, så att du ser att notiserna kommer fram.",
@@ -215,9 +214,9 @@ export const notifications: Translated = {
       title: "Samtal",
       toggle: "Låt Botar ringa mig",
       off: "Ingen Bot ringer här.",
-      on: "Det ringer där Novogent är öppet, men aldrig under tysta timmar.",
+      on: "Det ringer där Helpovi är öppet, men aldrig under tysta timmar.",
       onOwnQuiet:
-        "Det ringer där Novogent är öppet. Under tysta timmar ringer det bara om något är viktigt.",
+        "Det ringer där Helpovi är öppet. Under tysta timmar ringer det bara om något är viktigt.",
       asked: "När jag ber om ett samtal",
       askedNote: "Till exempel ”ring mig när det är klart”.",
       notAskedBots: "Botar som inte längre får ringa på din begäran",

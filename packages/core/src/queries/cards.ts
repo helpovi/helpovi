@@ -1,12 +1,12 @@
-import { BOT_ACTION_DAYS, type BotAction } from "@novogent/api/schemas/actions";
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { AnswerView, AskAnswer } from "@novogent/api/schemas/chat";
-import type { DecisionView } from "@novogent/api/schemas/company";
-import { draftBasisOf } from "@novogent/api/schemas/draft-basis";
-import type { BlockedCard, HubBoard } from "@novogent/api/schemas/hub";
-import { REMOVED_UNTIL } from "@novogent/api/schemas/put-off";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
+import { BOT_ACTION_DAYS, type BotAction } from "@helpovi/api/schemas/actions";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { AnswerView, AskAnswer } from "@helpovi/api/schemas/chat";
+import type { DecisionView } from "@helpovi/api/schemas/company";
+import { draftBasisOf } from "@helpovi/api/schemas/draft-basis";
+import type { BlockedCard, HubBoard } from "@helpovi/api/schemas/hub";
+import { REMOVED_UNTIL } from "@helpovi/api/schemas/put-off";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
 import { ORPCError } from "@orpc/client";
 import {
   skipToken,

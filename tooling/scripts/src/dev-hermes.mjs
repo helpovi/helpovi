@@ -32,7 +32,7 @@ export function developmentPaths(root, variant = "primary", company) {
     home: join(base, "hermes"),
     locks: join(base, "locks"),
     workspace: join(base, "workspace"),
-    outside: join(data, "novogent-dev", checkout, ...relative, "workspace"),
+    outside: join(data, "helpovi-dev", checkout, ...relative, "workspace"),
   };
 }
 
@@ -59,11 +59,11 @@ function fakePort(path) {
   if (doc.errors.length || doc.warnings.length) throw new Error("Invalid development config");
   const config = doc.toJS();
   const model = config?.model;
-  const provider = config?.providers?.["novogent-fake"];
+  const provider = config?.providers?.["helpovi-fake"];
   const api = provider?.api;
   if (
-    model?.provider !== "novogent-fake" ||
-    !/^novogent-fake-(?:[12]|free)$/.test(model.default) ||
+    model?.provider !== "helpovi-fake" ||
+    !/^helpovi-fake-(?:[12]|free)$/.test(model.default) ||
     typeof api !== "string" ||
     !/^http:\/\/(127\.0\.0\.1|localhost):[0-9]+\/v1$/.test(api) ||
     (model.base_url && model.base_url !== api) ||
@@ -100,7 +100,7 @@ export function inspectDevelopmentHome(root, variant, { creating = false, profil
           throw new Error("Unexpected profile in second development home");
       }
     }
-    const plugin = join(home, "plugins", "novogent");
+    const plugin = join(home, "plugins", "helpovi");
     literalPath(dirname(plugin), creating);
     if (
       (!creating || lstatSync(plugin, { throwIfNoEntry: false })) &&
@@ -119,7 +119,7 @@ export function inspectDevelopmentHome(root, variant, { creating = false, profil
     const file = join(dir, "config.yaml");
     literalPath(dir, creating);
     if (variant === "second" && dir !== home) {
-      const plugin = join(dir, "plugins", "novogent");
+      const plugin = join(dir, "plugins", "helpovi");
       literalPath(dirname(plugin), true);
       if (
         lstatSync(plugin, { throwIfNoEntry: false }) &&
@@ -140,7 +140,7 @@ export function inspectDevelopmentHome(root, variant, { creating = false, profil
       literalPath(entry, false, true);
       if (name === "auth.json") {
         const auth = JSON.parse(readFileSync(entry, "utf8"));
-        for (const credential of auth.credential_pool?.["custom:novogent-fake"] ?? []) {
+        for (const credential of auth.credential_pool?.["custom:helpovi-fake"] ?? []) {
           if (credential.base_url && credential.base_url !== `http://127.0.0.1:${port}/v1`)
             throw new Error("Unexpected development model credential destination");
         }
@@ -172,9 +172,9 @@ export async function fakeModelAt(port) {
       redirect: "error",
     });
     const body = await response.json().catch(() => null);
-    if (!Array.isArray(body?.data) || !body.data.some((model) => model?.id === "novogent-fake-1"))
+    if (!Array.isArray(body?.data) || !body.data.some((model) => model?.id === "helpovi-fake-1"))
       return false;
-    return { source: body.novogent?.source ?? null, idleExit: body.novogent?.idleExit === true };
+    return { source: body.helpovi?.source ?? null, idleExit: body.helpovi?.idleExit === true };
   } catch {
     return undefined;
   }
@@ -189,8 +189,8 @@ export async function requireContractModel(port) {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
-      model: "novogent-fake-1",
-      messages: [{ role: "user", content: "novogent contract probe" }],
+      model: "helpovi-fake-1",
+      messages: [{ role: "user", content: "helpovi contract probe" }],
       stream: false,
     }),
     signal: AbortSignal.timeout(3000),

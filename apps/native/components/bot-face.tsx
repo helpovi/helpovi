@@ -1,10 +1,10 @@
-import type { BotAvatar } from "@novogent/api/schemas/bots";
-import { defaultAvatar, wornLook } from "@novogent/avatar";
-import { botHue } from "@novogent/tokens";
+import type { BotAvatar } from "@helpovi/api/schemas/bots";
+import { defaultAvatar, wornLook } from "@helpovi/avatar";
+import { botHue } from "@helpovi/tokens";
 import {
   BotFace as Face,
   type BotFaceProps as FaceProps,
-} from "@novogent/ui-native/components/bot-face";
+} from "@helpovi/ui-native/components/bot-face";
 import { createContext, useContext } from "react";
 
 import { useSession } from "@/lib/session";

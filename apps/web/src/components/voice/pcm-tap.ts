@@ -1,15 +1,15 @@
-import { Downsampler } from "@novogent/core";
+import { Downsampler } from "@helpovi/core";
 
 // Hands every block of microphone samples to the page.
 const TAP = `
-class NovogentTap extends AudioWorkletProcessor {
+class HelpoviTap extends AudioWorkletProcessor {
   process(inputs) {
     const channel = inputs[0] && inputs[0][0];
     if (channel) this.port.postMessage(channel.slice(0));
     return true;
   }
 }
-registerProcessor("novogent-tap", NovogentTap);
+registerProcessor("helpovi-tap", HelpoviTap);
 `;
 
 /**
@@ -32,7 +32,7 @@ export async function tapSpeech(
   const down = new Downsampler(context.sampleRate);
   const pending: number[] = [];
   const source = context.createMediaStreamSource(stream);
-  const node = new AudioWorkletNode(context, "novogent-tap");
+  const node = new AudioWorkletNode(context, "helpovi-tap");
   node.port.onmessage = (message: MessageEvent<Float32Array>) => {
     for (const sample of down.push(message.data)) pending.push(sample);
     while (pending.length >= frameSamples)

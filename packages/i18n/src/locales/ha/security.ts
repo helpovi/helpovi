@@ -42,7 +42,7 @@ export const security: Translated = {
   authenticator: {
     title: "Manhajar tantancewa",
     footer:
-      "Bayan kalmar sirrinku, Novogent na tambayar lambar da wata manhaja a wayarku ke nunawa. Mabuɗin shiga ba ya buƙatar lamba.",
+      "Bayan kalmar sirrinku, Helpovi na tambayar lambar da wata manhaja a wayarku ke nunawa. Mabuɗin shiga ba ya buƙatar lamba.",
     on: "A kunne",
     off: "A kashe",
     needsPassword: "Ku fara saita kalmar sirri. Mabuɗin shiga ba ya buƙatar lamba.",
@@ -61,12 +61,12 @@ export const security: Translated = {
     download: "Sauke",
     share: "Ajiye ko raba",
     saved: "Na ajiye su",
-    fileName: "novogent-lambobin-ko-ta-kwana",
-    appTitle: "Ku ƙara Novogent a manhajarku",
+    fileName: "helpovi-lambobin-ko-ta-kwana",
+    appTitle: "Ku ƙara Helpovi a manhajarku",
     appBody:
       "Ku duba wannan da manhajar tantancewa, sannan ku shigar da lambobi shida da take nunawa.",
     appHere:
-      "Ku ƙara Novogent a manhajar tantancewa ta wannan wayar, sannan ku shigar da lambobi shida da take nunawa.",
+      "Ku ƙara Helpovi a manhajar tantancewa ta wannan wayar, sannan ku shigar da lambobi shida da take nunawa.",
     openApp: "Buɗe a manhajar",
     noApp: "Babu manhaja a wannan wayar da ke karɓar mabuɗin. Ku kwafa shi ku ƙara da hannu.",
     key: "Ko ku rubuta wannan mabuɗin",
@@ -83,17 +83,17 @@ export const security: Translated = {
     scan: "Ku duba wannan lambar da wayarku. Tana aiki sau ɗaya, cikin minti biyar, kuma tana shigar da wayar a matsayinku, don haka kada ku nuna wa kowa.",
     done: "An shiga a wayarku.",
     unreachable:
-      "Waya ba za ta iya isa ga wannan Novogent ba tukuna, saboda yana amsawa a kwamfutarsa kaɗai. Mai mallaka zai iya canza hakan a Saituna > Shiga daga nesa.",
+      "Waya ba za ta iya isa ga wannan Helpovi ba tukuna, saboda yana amsawa a kwamfutarsa kaɗai. Mai mallaka zai iya canza hakan a Saituna > Shiga daga nesa.",
     failed: "An kasa ƙirƙirar lambar. Ku duba intanet ku sake gwadawa.",
   },
   devices: {
-    phoneApp: "Manhajar waya ta Novogent",
+    phoneApp: "Manhajar waya ta Helpovi",
     title: "Na’urori",
     footer:
-      "Idan kuka fita daga wata na’ura, sai an sake shiga kafin a yi amfani da Novogent a kanta.",
+      "Idan kuka fita daga wata na’ura, sai an sake shiga kafin a yi amfani da Helpovi a kanta.",
     thisDevice: "Wannan na’urar",
     lastActive: "Amfanin ƙarshe: {{time}}",
-    desktop: "Manhajar Novogent ta kwamfuta",
+    desktop: "Manhajar Helpovi ta kwamfuta",
     unknown: "Na’urar da ba a sani ba",
     signOut: "Fita",
     signOutOthers: "Fita daga duk sauran na’urori",

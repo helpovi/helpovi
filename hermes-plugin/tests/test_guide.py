@@ -1,4 +1,4 @@
-"""Novogent's guide stands in every session: in its prompt as Hermes loads it, or told as a note."""
+"""Helpovi's guide stands in every session: in its prompt as Hermes loads it, or told as a note."""
 
 import re
 import tempfile
@@ -44,7 +44,7 @@ class GuideTest(unittest.TestCase):
     def test_a_session_without_it_is_told_once_and_a_helper_never(self):
         history = []
         told = self.turn(history)
-        self.assertIn("# Working in Novogent", told)
+        self.assertIn("# Working in Helpovi", told)
         around = len(told) - len(guide.read()[1])
         self.assertLessEqual(around + guide.TEXT_MAX_CHARS, notes.NOTE_MAX_CHARS)
         self.assertLessEqual(len(told), notes.NOTE_MAX_CHARS)
@@ -71,7 +71,7 @@ class GuideTest(unittest.TestCase):
             "for_owner", "from_now_on", "file_path", "answer_style", "enter_code", "key_files", "hand_over",
             "done_when", "checked_by",
         }
-        # What skill_view and find_novogent_action return, Hermes's own function an app's server part
+        # What skill_view and find_helpovi_action return, Hermes's own function an app's server part
         # reads a key with, and the kind of a card blocked for a person.
         named_not_tools = {"skill_dir", "key_folder", "get_env_value_prefer_dotenv", "needs_input"}
         folder = guide.SKILL_MD.parent

@@ -3,10 +3,10 @@ import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import { afterEach, test } from "node:test";
 
-import { session, user } from "@novogent/db/schema/auth";
-import { notificationSetting } from "@novogent/db/schema/notifications";
-import { serverBeat } from "@novogent/db/schema/server";
-import { createTestDatabase } from "@novogent/db/testing";
+import { session, user } from "@helpovi/db/schema/auth";
+import { notificationSetting } from "@helpovi/db/schema/notifications";
+import { serverBeat } from "@helpovi/db/schema/server";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import { Notifier } from "./notifier";
 import { ALARM_AFTER_MS, OffAlarm, OffAlarmError, PLANNED_AFTER_MS } from "./off-alarm";
@@ -69,7 +69,7 @@ async function setup() {
       title: fact.kind,
       body: fact.kind === "serverOff" ? `${fact.since} ${fact.zone}` : "",
     }),
-    subject: "https://novogent.test",
+    subject: "https://helpovi.test",
     allowLoopback: true,
     now,
     watch: async () => ({ stop() {} }),

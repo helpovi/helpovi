@@ -1,6 +1,6 @@
-import type { PlanChangeView, PlanView } from "@novogent/api/schemas/plans";
-import { PLAN_MAIN, PLAN_OWNER } from "@novogent/api/schemas/template-format";
-import { readableName } from "@novogent/core";
+import type { PlanChangeView, PlanView } from "@helpovi/api/schemas/plans";
+import { PLAN_MAIN, PLAN_OWNER } from "@helpovi/api/schemas/template-format";
+import { readableName } from "@helpovi/core";
 import {
   planTeam,
   useGoalNumber,
@@ -14,9 +14,9 @@ import {
   usePlanRun,
   type PlanBot,
   type PlanRoutine,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ChevronDown } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 

@@ -4,7 +4,7 @@ import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 import { ACTOR_KINDS } from "./company";
 
 // Budgets (ADR-024): the company's rules and what happened under them. Spend itself stays in
-// Hermes's accounting; Novogent keeps two readings per Bot to tell a month's share of a
+// Hermes's accounting; Helpovi keeps two readings per Bot to tell a month's share of a
 // session that runs for weeks, and the closed month's spend once the month turns.
 
 const now = sql`(cast(unixepoch('subsecond') * 1000 as integer))`;

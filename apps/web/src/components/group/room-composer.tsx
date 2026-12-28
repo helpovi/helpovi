@@ -13,13 +13,13 @@ import {
   type PersonOption,
   withChosen,
   handOver,
-} from "@novogent/core";
-import { personId } from "@novogent/api/schemas/person";
-import type { Nameable } from "@novogent/api/schemas/named-people";
-import { useGroupFileCheck, type MemberView } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import { personId } from "@helpovi/api/schemas/person";
+import type { Nameable } from "@helpovi/api/schemas/named-people";
+import { useGroupFileCheck, type MemberView } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import {
   ChevronDown,
   ChevronUp,

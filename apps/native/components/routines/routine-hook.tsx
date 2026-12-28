@@ -1,4 +1,4 @@
-import type { HookSigner, RoutineHook } from "@novogent/api/schemas/routines";
+import type { HookSigner, RoutineHook } from "@helpovi/api/schemas/routines";
 import {
   HOOK_SIGNERS,
   privateAddress,
@@ -6,14 +6,14 @@ import {
   useHookForm,
   useHookTrial,
   useRoutineHook,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Field as TextField } from "@novogent/ui-native/components/field";
-import { Card } from "@novogent/ui-native/components/list";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Field as TextField } from "@helpovi/ui-native/components/field";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Check, Copy, FlaskConical, KeyRound, Webhook } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";

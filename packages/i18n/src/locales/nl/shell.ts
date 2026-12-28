@@ -229,7 +229,7 @@ export const shell: Translated = {
     apps: "Apps",
     account: "Account en werkruimte",
     lost: "Verbinding verbroken",
-    lostHint: "De server van Novogent antwoordt niet. Deze pagina verbindt vanzelf opnieuw.",
+    lostHint: "De server van Helpovi antwoordt niet. Deze pagina verbindt vanzelf opnieuw.",
     offline: "Je bent offline",
     offlineHint: "Dit apparaat heeft geen verbinding. De pagina gaat verder zodra die terug is.",
     fold: "Menu inklappen",

@@ -1,7 +1,7 @@
-import { type Pairing, readPairingLink } from "@novogent/core/pairing-link";
-import { useTranslation } from "@novogent/i18n";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+import { type Pairing, readPairingLink } from "@helpovi/core/pairing-link";
+import { useTranslation } from "@helpovi/i18n";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import { CameraView } from "expo-camera";
 import { useRef } from "react";
 import { View } from "react-native";

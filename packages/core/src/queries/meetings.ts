@@ -9,8 +9,8 @@ import {
   type MeetingRefusal,
   type MeetingTask,
   type UpcomingMeeting,
-} from "@novogent/api/schemas/meetings";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/meetings";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";
 

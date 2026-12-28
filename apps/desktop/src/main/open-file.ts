@@ -1,6 +1,6 @@
 /**
  * Opens a file of the company's working folder on the person's own computer: with the system's
- * default app, selected in the file manager, or with a program the person picks. When the Novogent
+ * default app, selected in the file manager, or with a program the person picks. When the Helpovi
  * server runs on this computer the real file is used, so an edit saves into the company's folder;
  * otherwise the file is read from the server with the person's session and a read-only copy in
  * the temp area is used. Everything Electron does comes in through `OpenFileHost`.
@@ -167,7 +167,7 @@ export function rawFileUrl(server: string, path: string): string {
   return `${new URL(server).origin}/files/raw?path=${encodeURIComponent(path)}`;
 }
 
-const COPIES_FOLDER = "Novogent files";
+const COPIES_FOLDER = "Helpovi files";
 const COPY_KEY = /^[0-9a-f]{16}$/;
 const COPY_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 /** A download that sends nothing for this long has stalled. */
@@ -228,7 +228,7 @@ export function downloadMarker(platform: NodeJS.Platform): Marker {
   if (platform === "darwin")
     return async (file) => {
       const at = Math.floor(Date.now() / 1000).toString(16);
-      const value = `0081;${at};Novogent;`;
+      const value = `0081;${at};Helpovi;`;
       return (
         (await run("/usr/bin/xattr", ["-w", "com.apple.quarantine", value, file], 10_000)) !== null
       );
@@ -643,7 +643,7 @@ async function linuxCandidates(
 export interface OpenFileHost {
   platform: NodeJS.Platform;
   env: Record<string, string | undefined>;
-  /** The configured Novogent origin. */
+  /** The configured Helpovi origin. */
   server: string;
   /** The verified local working directory, absent for remote sessions. */
   workspace?: string;

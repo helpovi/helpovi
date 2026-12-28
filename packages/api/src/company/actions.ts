@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { botAction } from "@novogent/db/schema/actions";
-import { askedQuestion } from "@novogent/db/schema/questions";
+import type { Database } from "@helpovi/db";
+import { botAction } from "@helpovi/db/schema/actions";
+import { askedQuestion } from "@helpovi/db/schema/questions";
 import { and, desc, eq, gte, inArray, isNotNull, lt, ne, or } from "drizzle-orm";
 import { z } from "zod";
 
@@ -222,7 +222,7 @@ export async function listObstacles(
       ? !ofOthers(row)
       : row.session && open.get(row.botId)?.has(row.session);
     const action =
-      row.tool === "run_novogent_action"
+      row.tool === "run_helpovi_action"
         ? (/^action: ([\w.]+)/.exec(row.summary)?.[1] ?? null)
         : null;
     const reason = shown ? row.reason : null;
@@ -244,7 +244,7 @@ export async function listObstacles(
   return { obstacles: all.slice(0, OBSTACLES_MAX), more: Math.max(0, all.length - OBSTACLES_MAX) };
 }
 
-/** The tools a Bot reaches a teammate with: Novogent's own, and Hermes's in a Bot Chat. */
+/** The tools a Bot reaches a teammate with: Helpovi's own, and Hermes's in a Bot Chat. */
 export const TEAMMATE_TOOLS = ["ask_teammate", "message_agent"];
 
 /** The calls in which `bots` reached a teammate within the retention, newest first, a page at a time. */

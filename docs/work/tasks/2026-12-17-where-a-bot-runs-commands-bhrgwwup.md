@@ -100,10 +100,10 @@ Commit 2ff3808 (`feat(api,web): choose where a Bot runs its commands`). Hermes-f
 
 - Real move on the development Hermes, Docker 29.8.2 on macOS: bora's commands ran `on-the-host` while local; after `setCommandPlace`'s two calls (write, reattach) the next command answered `in-a-container` within 2 s, while ada stayed `local`; back on local the next command answered `on-the-host`. The probe set bora's `terminal.docker_image` to a local `python:3.13-slim` so no image was pulled, and bora's `config.yaml` was restored byte for byte afterwards.
 - `pnpm hermes:contract` passed: the list marks the place in use, writing it changes nothing for the other Bot, an unknown backend is refused in Hermes's words, and a reattached Bot Chat runs a command on the host.
-- `pnpm --filter @novogent/api test` 343 pass (`computer.test.ts`: the owner moves ada to a ready place, bora keeps its own, ada's chats are reattached; a place not ready is `PLACE_NOT_READY`; an unknown one is `PLACE_REFUSED` with Hermes's reason and the earlier place kept; a member reads and is refused a move before Hermes).
-- Check-types of `@novogent/hermes`, `@novogent/api` and `web` exit 0; `pnpm lint` exit 0.
+- `pnpm --filter @helpovi/api test` 343 pass (`computer.test.ts`: the owner moves ada to a ready place, bora keeps its own, ada's chats are reattached; a place not ready is `PLACE_NOT_READY`; an unknown one is `PLACE_REFUSED` with Hermes's reason and the earlier place kept; a member reads and is refused a move before Hermes).
+- Check-types of `@helpovi/hermes`, `@helpovi/api` and `web` exit 0; `pnpm lint` exit 0.
 - `pnpm smoke computer.spec.ts -g "where ada runs commands"` passed: the real place in use (local), Hermes's answers mocked for Docker ready, SSH and Modal needing setup and a plugin's place unavailable in its own words, a move to Docker with its toast, a refusal showing Hermes's reason with Docker kept, and a place in use that stopped being ready; the section captured with the accessibility scan.
-- Gap: Novogent offers no form for an SSH address or a Modal or Daytona key; those places say what they need (out of this task's scope: setting up a cloud sandbox for the person).
+- Gap: Helpovi offers no form for an SSH address or a Modal or Daytona key; those places say what they need (out of this task's scope: setting up a cloud sandbox for the person).
 - Gap: a chat busy with a turn takes the new place when that turn completes; this path is covered by the code and not observed at runtime.
 - Gap: iOS and Android.
 

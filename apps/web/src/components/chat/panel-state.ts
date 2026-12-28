@@ -1,11 +1,11 @@
-import { PANEL_TABS, type PanelTab } from "@novogent/core/queries";
+import { PANEL_TABS, type PanelTab } from "@helpovi/core/queries";
 import { useCallback, useState } from "react";
 
 import { browserStorage } from "@/components/shell/browser";
 
 export { PANEL_TABS, type PanelTab };
 
-const KEY = "novogent.chat.panel";
+const KEY = "helpovi.chat.panel";
 
 function read(): PanelTab | null {
   const stored = browserStorage.getItem(KEY);

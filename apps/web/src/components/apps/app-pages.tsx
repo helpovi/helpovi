@@ -1,8 +1,8 @@
-import type { AppSummary } from "@novogent/api/schemas/apps";
-import { useTranslation } from "@novogent/i18n";
-import { FilterPills } from "@novogent/ui/components/filter-pills";
+import type { AppSummary } from "@helpovi/api/schemas/apps";
+import { useTranslation } from "@helpovi/i18n";
+import { FilterPills } from "@helpovi/ui/components/filter-pills";
 
-import { railAppPage } from "@novogent/core";
+import { railAppPage } from "@helpovi/core";
 
 /** The pages an app lists as pills over its frame, its home first; nothing for an app of one page. */
 export function AppPages({

@@ -172,9 +172,9 @@ export const mail: Translated = {
     files: "Disertai: {{files}}",
   },
   letter: {
-    answer: "{{name}} menjawab ini di Novogent. Seluruh percakapan: {{url}}",
-    confirmSubject: "Konfirmasi alamat email Anda untuk Novogent",
+    answer: "{{name}} menjawab ini di Helpovi. Seluruh percakapan: {{url}}",
+    confirmSubject: "Konfirmasi alamat email Anda untuk Helpovi",
     confirm:
-      "Halo,\n\njika Anda mengonfirmasi {{address}}, Anda bisa meneruskan email ke {{name}} dari alamat itu dan mendapat jawabannya di sini.\n\nBuka tautan ini dalam keadaan sudah masuk ke akun Novogent Anda sendiri. Berlaku selama sehari:\n{{url}}\n\nJika Anda tidak tahu ini tentang apa, abaikan saja.",
+      "Halo,\n\njika Anda mengonfirmasi {{address}}, Anda bisa meneruskan email ke {{name}} dari alamat itu dan mendapat jawabannya di sini.\n\nBuka tautan ini dalam keadaan sudah masuk ke akun Helpovi Anda sendiri. Berlaku selama sehari:\n{{url}}\n\nJika Anda tidak tahu ini tentang apa, abaikan saja.",
   },
 };

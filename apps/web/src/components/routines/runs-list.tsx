@@ -1,10 +1,10 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { ListedRun } from "@novogent/api/schemas/routines";
-import { useRecentRuns, waitingOn } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { Select } from "@novogent/ui/components/select";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { ListedRun } from "@helpovi/api/schemas/routines";
+import { useRecentRuns, waitingOn } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { Select } from "@helpovi/ui/components/select";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useState } from "react";
 
 import { useTwoPanes } from "@/components/shell/browser";

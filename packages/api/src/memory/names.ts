@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { MEMORY_NAMES } from "@novogent/db/binding-schema";
-import { botBinding, hermesInstallation } from "@novogent/db/schema/installations";
-import { memoryReceipt } from "@novogent/db/schema/memory";
+import type { Database } from "@helpovi/db";
+import { MEMORY_NAMES } from "@helpovi/db/binding-schema";
+import { botBinding, hermesInstallation } from "@helpovi/db/schema/installations";
+import { memoryReceipt } from "@helpovi/db/schema/memory";
 import { and, eq, isNull } from "drizzle-orm";
 
 import type { CompanySource } from "../company/installations";

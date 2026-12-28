@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { GroupItem, GroupStatus } from "@novogent/api/schemas/groups";
+import type { GroupItem, GroupStatus } from "@helpovi/api/schemas/groups";
 
 import { nextSpeakers } from "./lines.ts";
 import { outgoingText } from "./mentions.ts";

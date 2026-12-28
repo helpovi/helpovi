@@ -1,8 +1,8 @@
-import { MOST_GROWTH } from "@novogent/ui-native/large-text";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Card } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+import { MOST_GROWTH } from "@helpovi/ui-native/large-text";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 import { X } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { Pressable, TextInput, View } from "react-native";

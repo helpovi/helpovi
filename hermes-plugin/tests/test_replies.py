@@ -1,4 +1,4 @@
-"""The notes that tell a Bot how its last reply in Novogent's chat came out."""
+"""The notes that tell a Bot how its last reply in Helpovi's chat came out."""
 
 import importlib
 import unittest
@@ -6,7 +6,7 @@ import unittest
 from registrations import registrations
 
 registrations()
-replies = importlib.import_module("novogent_plugin.replies")
+replies = importlib.import_module("helpovi_plugin.replies")
 
 HISTORY = [
     {"role": "user", "content": "Show the board"},

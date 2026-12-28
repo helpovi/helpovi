@@ -33,13 +33,13 @@ export const findTables = (index: ContextIndex, query: string): TableRecord[] =>
   );
 };
 
-/** A unit by package name, by its short name (`hermes` for `@novogent/hermes`) or by directory. */
+/** A unit by package name, by its short name (`hermes` for `@helpovi/hermes`) or by directory. */
 export const findUnit = (index: ContextIndex, query: string): UnitRecord | undefined => {
   const lowered = query.toLowerCase().replace(/\/+$/, "");
   const units = Object.values(index.units);
   return (
     index.units[query] ??
-    units.find((unit) => unit.name.toLowerCase() === `@novogent/${lowered}`) ??
+    units.find((unit) => unit.name.toLowerCase() === `@helpovi/${lowered}`) ??
     units.find((unit) => unit.dir === lowered) ??
     units.find((unit) => unit.dir.endsWith(`/${lowered}`))
   );

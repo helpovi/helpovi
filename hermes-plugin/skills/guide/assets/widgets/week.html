@@ -4,7 +4,7 @@ Data: {"title": "Focus time", "value": 26.5, "unit": "hours", "note": "3.5 hours
 -->
 <main data-surface="card" data-width="360" class="bg-orange-500 text-neutral-950"></main>
 <script>
-  const { data, html, format } = window.novogent;
+  const { data, html, format } = window.helpovi;
   const most = Math.max(...data.days.map((day) => day.value), 1);
   document.querySelector("main").innerHTML = html`
     <p class="text-sm font-semibold">${data.title}</p>

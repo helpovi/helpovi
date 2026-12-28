@@ -14,7 +14,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { HERMES_TESTED_INSTALL } from "@novogent/hermes/install";
+import { HERMES_TESTED_INSTALL } from "@helpovi/hermes/install";
 
 import {
   checkGateway,
@@ -38,7 +38,7 @@ esac
 `;
 
 function fakeHermes(t: TestContext) {
-  const home = mkdtempSync(join(tmpdir(), "novogent-hermes-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-hermes-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const bin = join(home, "hermes");
   writeFileSync(bin, SCRIPT);
@@ -124,7 +124,7 @@ test(
   async (t) => {
     const { home } = fakeHermes(t);
     withEnv(t, { TMPDIR: home });
-    const planted = join(home, `novogent-hermes-installer-${process.pid}`);
+    const planted = join(home, `helpovi-hermes-installer-${process.pid}`);
     mkdirSync(planted);
     writeFileSync(join(planted, "install.sh"), "planted");
     t.mock.method(globalThis, "fetch", () => Promise.resolve(new Response("the installer")));

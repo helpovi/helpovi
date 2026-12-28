@@ -1,12 +1,12 @@
-import type { RosterWork } from "@novogent/api/schemas/roster";
-import type { RosterRow } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+import type { RosterWork } from "@helpovi/api/schemas/roster";
+import type { RosterRow } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   AlarmClock,
   ListTodo,

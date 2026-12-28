@@ -35,7 +35,7 @@ import { useDevelopmentBots, expect, test } from "../../src/test.ts";
 const fixtures = useDevelopmentBots();
 
 // The working folder on the development Hermes: Hermes's managed-files routes list it and read its
-// files, Novogent's Hermes plugin moves, trashes, searches, keeps the resumable upload and reads the
+// files, Helpovi's Hermes plugin moves, trashes, searches, keeps the resumable upload and reads the
 // history. A 300 MB file goes up through two dropped connections and lands whole; a PDF opens page
 // by page and a CSV of 100,000 rows scrolls in a window; a person searches, makes a folder,
 // renames, moves, deletes and undoes; nothing outside the folder is reachable; a project kept in
@@ -53,7 +53,7 @@ test.describe.configure({ mode: "serial", timeout: 300_000 });
 const tag = randomBytes(3).toString("hex");
 const FOLDER = `smoke-files-${tag}`;
 let here: string;
-const scratch = mkdtempSync(join(tmpdir(), "novogent-smoke-files-"));
+const scratch = mkdtempSync(join(tmpdir(), "helpovi-smoke-files-"));
 const PDF = `report-${tag}.pdf`;
 const CSV = `rows-${tag}.csv`;
 const NOTES = `notes-${tag}.txt`;

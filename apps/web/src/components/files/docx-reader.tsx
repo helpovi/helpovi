@@ -8,8 +8,8 @@ import {
   wordsAround,
   type MarkPlace,
   type WordMark,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
 import mammoth from "mammoth";
 import { Copy, MessageSquarePlus } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -82,9 +82,9 @@ export default function DocxReader({
       const from = frame.current;
       if (!from || event.source !== from.contentWindow) return;
       const message = readWordMessage(event.data, token);
-      if (message?.type === "novogent:words") setDrawn({ text: message.text });
-      else if (message?.type === "novogent:pins") setPins(message.pins);
-      else if (message?.type === "novogent:picked") {
+      if (message?.type === "helpovi:words") setDrawn({ text: message.text });
+      else if (message?.type === "helpovi:pins") setPins(message.pins);
+      else if (message?.type === "helpovi:picked") {
         const { picked: words } = message;
         const outer = from.getBoundingClientRect();
         setPicked(

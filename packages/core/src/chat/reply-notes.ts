@@ -1,4 +1,4 @@
-import type { ReplyNote } from "@novogent/api/schemas/memory";
+import type { ReplyNote } from "@helpovi/api/schemas/memory";
 
 import type { RoomEntry } from "../groups/room.ts";
 import { stepFamily, type StepFamily } from "./steps.ts";

@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { routineRhythm } from "@novogent/db/schema/routines";
-import { connectionState, repair, routineWatch, workHold } from "@novogent/db/schema/waiting";
+import type { Database } from "@helpovi/db";
+import { routineRhythm } from "@helpovi/db/schema/routines";
+import { connectionState, repair, routineWatch, workHold } from "@helpovi/db/schema/waiting";
 import { and, eq } from "drizzle-orm";
 
 import type { RoutineWait } from "../schemas/repairs";
@@ -13,7 +13,7 @@ export type RepairRow = typeof repair.$inferSelect;
 export const holdAt = ({ botId, kind, workId }: Pick<HoldRow, "botId" | "kind" | "workId">) =>
   and(eq(workHold.botId, botId), eq(workHold.kind, kind), eq(workHold.workId, workId));
 
-/** Every routine Novogent holds back, with why, by `<bot>\n<routine>`. */
+/** Every routine Helpovi holds back, with why, by `<bot>\n<routine>`. */
 export async function routineWaits(
   db: Pick<Database, "select">,
 ): Promise<Map<string, RoutineWait>> {

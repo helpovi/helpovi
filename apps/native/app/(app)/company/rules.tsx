@@ -1,10 +1,10 @@
-import type { Rules, RuleView } from "@novogent/api/schemas/rules";
-import { useRuleGroups, useRulesPage } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton, MainAction } from "@novogent/ui-native/components/button";
-import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
-import { Page } from "@novogent/ui-native/components/page";
-import { EmptyState, Loaded } from "@novogent/ui-native/components/states";
+import type { Rules, RuleView } from "@helpovi/api/schemas/rules";
+import { useRuleGroups, useRulesPage } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton, MainAction } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
+import { Page } from "@helpovi/ui-native/components/page";
+import { EmptyState, Loaded } from "@helpovi/ui-native/components/states";
 import { GraduationCap, Plus } from "lucide-react-native";
 import { useState } from "react";
 

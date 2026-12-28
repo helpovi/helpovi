@@ -3,7 +3,7 @@
 // while its moment goes on comes back now and then, and a loop already on screen keeps going.
 import { AvatarElement } from "./extension-host.js";
 import { reducedMotion } from "./shared.js";
-import { BOT_STATES } from "@novogent/tokens";
+import { BOT_STATES } from "@helpovi/tokens";
 import { MOMENT_EXPRESSIONS } from "../expressions.ts";
 
 // Milliseconds after which a loop is back at its starting pose.

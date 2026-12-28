@@ -1,9 +1,9 @@
-import { severalPeople } from "@novogent/auth/bot-access";
-import type { Database } from "@novogent/db";
-import { openAccount } from "@novogent/auth/people";
-import { user } from "@novogent/db/schema/auth";
-import { memoryService, memorySpace } from "@novogent/db/schema/memory";
-import { company, fromMessagingApp, type HermesHub } from "@novogent/hermes";
+import { severalPeople } from "@helpovi/auth/bot-access";
+import type { Database } from "@helpovi/db";
+import { openAccount } from "@helpovi/auth/people";
+import { user } from "@helpovi/db/schema/auth";
+import { memoryService, memorySpace } from "@helpovi/db/schema/memory";
+import { company, fromMessagingApp, type HermesHub } from "@helpovi/hermes";
 import {
   Honcho,
   HonchoPulse,
@@ -14,7 +14,7 @@ import {
   type PlaceSource,
   type SessionSource,
   type TeamPlace,
-} from "@novogent/memory";
+} from "@helpovi/memory";
 import { eq } from "drizzle-orm";
 
 import { companyDirectory, directoryParts, type CompanySource } from "../company/installations";
@@ -278,7 +278,7 @@ export async function memoryOf(
   return service;
 }
 
-/** Tells the provider in every Bot which Bot is the memory Bot (`novogent/memory.json`). */
+/** Tells the provider in every Bot which Bot is the memory Bot (`helpovi/memory.json`). */
 export async function writeMemoryFile(hub: HermesHub, memoryBot: string | null): Promise<void> {
   await company.writeCompanyFile(
     hub,

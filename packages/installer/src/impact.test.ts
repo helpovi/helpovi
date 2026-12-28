@@ -18,7 +18,7 @@ import { layoutOf, type Layout } from "./layout.ts";
 import { writeEnvFile, writeState } from "./state.ts";
 
 function machine(t: TestContext) {
-  const home = realpathSync(mkdtempSync(join(tmpdir(), "novogent-impact-")));
+  const home = realpathSync(mkdtempSync(join(tmpdir(), "helpovi-impact-")));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const company = layoutOf(home);
   const install = (layout: Layout) => {

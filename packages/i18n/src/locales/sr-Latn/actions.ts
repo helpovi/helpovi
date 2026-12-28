@@ -7,11 +7,11 @@ export const actions: Translated = {
   openNote_other: "Poslednjih {{count}} dana",
   title: "Šta je uradio Bot {{name}}",
   intro_one:
-    "Koje je alatke Bot {{name}} koristio i kada, od najnovije. Novogent čuva samo kratak pregled, i to {{count}} dan.",
+    "Koje je alatke Bot {{name}} koristio i kada, od najnovije. Helpovi čuva samo kratak pregled, i to {{count}} dan.",
   intro_few:
-    "Koje je alatke Bot {{name}} koristio i kada, od najnovije. Novogent čuva samo kratak pregled, i to {{count}} dana.",
+    "Koje je alatke Bot {{name}} koristio i kada, od najnovije. Helpovi čuva samo kratak pregled, i to {{count}} dana.",
   intro_other:
-    "Koje je alatke Bot {{name}} koristio i kada, od najnovije. Novogent čuva samo kratak pregled, i to {{count}} dana.",
+    "Koje je alatke Bot {{name}} koristio i kada, od najnovije. Helpovi čuva samo kratak pregled, i to {{count}} dana.",
   empty_one: "Bot {{name}} nije koristio nijednu alatku u poslednji {{count}} dan.",
   empty_few: "Bot {{name}} nije koristio nijednu alatku u poslednja {{count}} dana.",
   empty_other: "Bot {{name}} nije koristio nijednu alatku u poslednjih {{count}} dana.",

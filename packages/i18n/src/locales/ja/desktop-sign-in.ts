@@ -18,7 +18,7 @@ export const desktopSignIn: Translated = {
     title: "アプリにログイン",
     signInFirst:
       "先にここでログインしてください。そのあと、アプリに表示されているコードを承認します。",
-    body: "Novogentアプリが{{name}}としてログインしようとしています。今アプリに同じコードが表示されている場合だけ、承認してください。",
+    body: "Helpoviアプリが{{name}}としてログインしようとしています。今アプリに同じコードが表示されている場合だけ、承認してください。",
     approve: "承認",
     deny: "却下",
     working: "保存中…",

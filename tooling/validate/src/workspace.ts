@@ -9,7 +9,7 @@ interface PackageEntry {
 }
 
 /**
- * `@novogent/*` name to directory and exports map, built once per repository root. Keyed by root
+ * `@helpovi/*` name to directory and exports map, built once per repository root. Keyed by root
  * because tests materialize a fresh fixture tree per case.
  */
 const packageIndexByRoot = new Map<string, Map<string, PackageEntry>>();
@@ -39,7 +39,7 @@ export const workspacePackages = (repoRoot: string): Map<string, PackageEntry> =
     for (const name of names) {
       const manifest = readJson(join(repoRoot, parent, name, "package.json"));
       if (!isRecord(manifest) || typeof manifest.name !== "string") continue;
-      if (!manifest.name.startsWith("@novogent/")) continue;
+      if (!manifest.name.startsWith("@helpovi/")) continue;
       index.set(manifest.name, { dir: join(repoRoot, parent, name), exports: manifest.exports });
     }
   }
@@ -141,7 +141,7 @@ const unitDirOf = (repoRoot: string, absoluteFile: string): string | null => {
 
 /**
  * Resolve a specifier to a first-party file: relative paths, the owning unit's tsconfig aliases and
- * `@novogent/*` exports maps. Returns null for an external package or an unresolvable path.
+ * `@helpovi/*` exports maps. Returns null for an external package or an unresolvable path.
  */
 export const resolveSpecifier = (
   specifier: string,
@@ -159,7 +159,7 @@ export const resolveSpecifier = (
       }
     }
   }
-  if (!specifier.startsWith("@novogent/")) return null;
+  if (!specifier.startsWith("@helpovi/")) return null;
   for (const [name, entry] of workspacePackages(repoRoot)) {
     if (specifier !== name && !specifier.startsWith(`${name}/`)) continue;
     const subpath = specifier === name ? "." : `.${specifier.slice(name.length)}`;

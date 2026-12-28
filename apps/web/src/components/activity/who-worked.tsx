@@ -1,9 +1,9 @@
-import type { WhoWorked as Read, Worked, WorkedDays } from "@novogent/api/schemas/worked";
-import type { WorkBar, WorkedLine } from "@novogent/core";
-import { useWhoWorked, useWorkedWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Segmented } from "@novogent/ui/components/segmented";
-import { cn } from "@novogent/ui/lib/utils";
+import type { WhoWorked as Read, Worked, WorkedDays } from "@helpovi/api/schemas/worked";
+import type { WorkBar, WorkedLine } from "@helpovi/core";
+import { useWhoWorked, useWorkedWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Segmented } from "@helpovi/ui/components/segmented";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import type { CSSProperties } from "react";

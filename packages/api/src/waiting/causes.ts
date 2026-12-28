@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 
-import type { botAction } from "@novogent/db/schema/actions";
-import type { REPAIR_CAUSES } from "@novogent/db/schema/waiting";
-import type { routines as hermesRoutines } from "@novogent/hermes";
+import type { botAction } from "@helpovi/db/schema/actions";
+import type { REPAIR_CAUSES } from "@helpovi/db/schema/waiting";
+import type { routines as hermesRoutines } from "@helpovi/hermes";
 
 import type { BotAccount } from "../company/health-actions";
 import { failureFix, type FailureFix } from "../schemas/turn-failure";

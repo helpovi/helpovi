@@ -1,13 +1,13 @@
-import type { NewPassword } from "@novogent/api/schemas/passwords";
-import { expiryYears } from "@novogent/core";
-import { useSavedPasswordForm } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Select } from "@novogent/ui-native/components/select";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+import type { NewPassword } from "@helpovi/api/schemas/passwords";
+import { expiryYears } from "@helpovi/core";
+import { useSavedPasswordForm } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { SecretField, TextField } from "@/components/connections/fields";

@@ -23,7 +23,7 @@ export const data: Translated = {
     place: "Nằm ở đâu",
     file: "{{file}} trong Tệp",
     app: "Bản ghi của ứng dụng {{app}}",
-    outside: "Ngoài Novogent",
+    outside: "Ngoài Helpovi",
     source: "Lấy từ đâu",
     freshAt: "Đúng lần cuối",
     keeper: "Bot phụ trách",

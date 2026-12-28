@@ -158,7 +158,7 @@ export const roster: Translated = {
     unreachableTitle: "Nepavyksta pasiekti „Hermes“",
     unreachableText: "Patikrinkite, ar jis veikia, ir bandykite dar kartą.",
     offlineTitle: "Nėra interneto ryšio",
-    offlineText: "Kai ryšys grįš, „Novogent“ vėl veiks.",
+    offlineText: "Kai ryšys grįš, „Helpovi“ vėl veiks.",
     noneTitle: "Jums dar nepaskirtas nė vienas Botas",
     noneText: "Paprašykite savininko suteikti prieigą prie Boto. Jis čia atsiras iškart.",
     noneAction: "Žiūrėti savininkus",

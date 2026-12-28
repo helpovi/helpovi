@@ -162,24 +162,24 @@ export const notifications: Translated = {
     title: "Notificări",
     toggle: "Notificări",
     about:
-      "Novogent te anunță când un Bot termină, are nevoie de tine sau are noutăți dintr-o rutină, chiar dacă aplicația este închisă.",
+      "Helpovi te anunță când un Bot termină, are nevoie de tine sau are noutăți dintr-o rutină, chiar dacă aplicația este închisă.",
     android:
       "Ca să le primești pe loc, alege „Fără restricții” la utilizarea bateriei de către browser, în setările Android.",
     blocked:
-      "Notificările sunt blocate pentru Novogent. Permite-le în setările browserului pentru acest site, apoi activează opțiunea.",
+      "Notificările sunt blocate pentru Helpovi. Permite-le în setările browserului pentru acest site, apoi activează opțiunea.",
     insecure:
-      "Notificările au nevoie de o adresă sigură. Deschide Novogent la adresa https ca să le activezi.",
+      "Notificările au nevoie de o adresă sigură. Deschide Helpovi la adresa https ca să le activezi.",
     desktop:
       "Aplicația desktop afișează ea însăși notificările cât timp rulează, conform alegerilor tale de aici.",
-    unsupported: "Acest browser nu poate primi notificări de la Novogent.",
-    homeScreenPhone: "Ca să le primești pe acest iPhone, adaugă Novogent la ecranul principal.",
-    homeScreenPad: "Ca să le primești pe acest iPad, adaugă Novogent la ecranul principal.",
+    unsupported: "Acest browser nu poate primi notificări de la Helpovi.",
+    homeScreenPhone: "Ca să le primești pe acest iPhone, adaugă Helpovi la ecranul principal.",
+    homeScreenPad: "Ca să le primești pe acest iPad, adaugă Helpovi la ecranul principal.",
     homeScreenSteps:
-      "Atinge Partajează, apoi Adaugă la ecranul principal. Deschide Novogent de pe ecranul principal și activează notificările aici.",
+      "Atinge Partajează, apoi Adaugă la ecranul principal. Deschide Helpovi de pe ecranul principal și activează notificările aici.",
     noPush:
       "Browserul nu s-a putut înregistra pentru notificări. Dacă ești într-o fereastră privată, încearcă într-una obișnuită.",
     unreachable:
-      "Notificările nu s-au putut activa, pentru că Novogent nu răspunde. Verifică conexiunea, apoi încearcă din nou.",
+      "Notificările nu s-au putut activa, pentru că Helpovi nu răspunde. Verifică conexiunea, apoi încearcă din nou.",
     loadError: "Setările notificărilor nu s-au putut încărca.",
     test: "Trimite o notificare de test",
     testNote: "Pe acest dispozitiv, ca să vezi dacă ajunge.",
@@ -238,9 +238,9 @@ export const notifications: Translated = {
       title: "Apeluri",
       toggle: "Boții mă pot suna",
       off: "Niciun Bot nu te sună aici.",
-      on: "Sună acolo unde Novogent este deschis, dar niciodată în intervalul „Nu deranja”.",
+      on: "Sună acolo unde Helpovi este deschis, dar niciodată în intervalul „Nu deranja”.",
       onOwnQuiet:
-        "Sună acolo unde Novogent este deschis. În intervalul „Nu deranja”, doar pentru ceva important.",
+        "Sună acolo unde Helpovi este deschis. În intervalul „Nu deranja”, doar pentru ceva important.",
       asked: "Când cer un apel",
       askedNote: "De exemplu, „sună-mă când termini”.",
       notAskedBots: "Boți care nu te mai sună la cerere",

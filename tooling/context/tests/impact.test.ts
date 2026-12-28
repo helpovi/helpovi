@@ -43,7 +43,7 @@ const RESOLVED: Record<string, string> = {
 };
 
 const unit: UnitRecord = {
-  name: "@novogent/demo",
+  name: "@helpovi/demo",
   dir: "packages/demo",
   kind: "package",
   exports: {},
@@ -123,7 +123,7 @@ describe("analyzeImpact", () => {
     const code: Impact = analyzeImpact(index, [{ file: DURATION, lines: [[2, 2]] }]);
     expect(code.packages).toEqual([
       {
-        name: "@novogent/demo",
+        name: "@helpovi/demo",
         dir: "packages/demo",
         tests: ["tests/timing.test.ts"],
         runsFiles: true,
@@ -146,13 +146,13 @@ describe("analyzeImpact", () => {
     const ctx = { ...fixture, index };
     const result = impactCommand(ctx, { kind: "paths", paths: [TIMING] }, {}, [{ file: TIMING }]);
     expect(result.ok).toBe(true);
-    expect(result.text).toContain("pnpm --filter @novogent/demo test tests/timing.test.ts");
-    expect(result.text).not.toContain("@novogent/demo check-types");
+    expect(result.text).toContain("pnpm --filter @helpovi/demo test tests/timing.test.ts");
+    expect(result.text).not.toContain("@helpovi/demo check-types");
     const typed = {
       ...index,
       units: {
         ...index.units,
-        "@novogent/demo": {
+        "@helpovi/demo": {
           ...unit,
           scripts: { ...unit.scripts, "check-types": "tsc --noEmit" },
         },
@@ -162,10 +162,10 @@ describe("analyzeImpact", () => {
       impactCommand({ ...fixture, index: typed }, { kind: "paths", paths: [TIMING] }, {}, [
         { file: TIMING },
       ]).text,
-    ).toContain("pnpm --filter @novogent/demo check-types");
+    ).toContain("pnpm --filter @helpovi/demo check-types");
     expect(
       impactCommand(ctx, { kind: "staged" }, {}, [{ file: DURATION, lines: [[4, 4]] }]).text,
-    ).toContain("@novogent/demo: no check-types script and no affected test file");
+    ).toContain("@helpovi/demo: no check-types script and no affected test file");
     expect(
       impactCommand(ctx, { kind: "staged" }, {}, [{ file: DURATION, lines: [[3, 3]] }]).ok,
     ).toBe(false);

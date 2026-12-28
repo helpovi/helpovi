@@ -1,5 +1,5 @@
-import type { StartsWhen } from "@novogent/api/schemas/routine-starts";
-import { useTranslation } from "@novogent/i18n";
+import type { StartsWhen } from "@helpovi/api/schemas/routine-starts";
+import { useTranslation } from "@helpovi/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 

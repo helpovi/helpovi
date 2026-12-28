@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} hawezi kujiunga na mikutano hapa",
-    body: "Kompyuta yake, au toleo la programu ya nyongeza ya Google Meet iliyo humo, haifanyi kazi na hii. Sasisho la Novogent linaweza kuirudisha.",
+    body: "Kompyuta yake, au toleo la programu ya nyongeza ya Google Meet iliyo humo, haifanyi kazi na hii. Sasisho la Helpovi linaweza kuirudisha.",
   },
   away: "Kompyuta ya {{name}} haijibu sasa hivi, kwa hiyo hawezi kujiunga na mkutano.",
   noRight:

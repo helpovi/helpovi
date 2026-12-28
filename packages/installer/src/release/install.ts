@@ -32,7 +32,7 @@ import { unpackRelease } from "./unpack";
 
 // Installing a release the channel gave. The server only starts it: the update stops the server, so
 // a process of its own does the work, the installed version's code decides whether the release is
-// genuine, and the release's own `novogent update` switches to it, as one a person runs does.
+// genuine, and the release's own `helpovi update` switches to it, as one a person runs does.
 
 /** The version and build `current` names, or null when nothing whole is installed. */
 export function installedBuild(layout: Layout) {
@@ -47,7 +47,7 @@ export function installedBuild(layout: Layout) {
 }
 
 /** What the updater does not need of the server that starts it: npm and Hermes run below it. */
-const SECRETS = ["BETTER_AUTH_SECRET", "NOVOGENT_OWNER_CODE", "DATABASE_URL"];
+const SECRETS = ["BETTER_AUTH_SECRET", "HELPOVI_OWNER_CODE", "DATABASE_URL"];
 
 /**
  * Has the installation update itself to the release it saw, in a process that outlives the server
@@ -76,7 +76,7 @@ export async function startRelease(
   };
   writeRun(home, record);
   const args = [
-    join(layout.current, "bin", "novogent.mjs"),
+    join(layout.current, "bin", "helpovi.mjs"),
     "update",
     "--release",
     "--yes",
@@ -136,7 +136,7 @@ function busy(layout: Layout, state: InstallState): boolean {
   return serviceHeld(layout.home) || homes.some((home) => isHeld(backupFiles(home).running));
 }
 
-/** Runs the release's own `novogent update`, with its words in the log. */
+/** Runs the release's own `helpovi update`, with its words in the log. */
 async function runUpdate(root: string, home: string, log: string): Promise<number> {
   const out = openSync(log, "w", 0o600);
   try {
@@ -173,7 +173,7 @@ const problemOf = (error: unknown): RunProblem =>
       : "update";
 
 /**
- * The updating process (`novogent update --release`): checks the release the server saved again,
+ * The updating process (`helpovi update --release`): checks the release the server saved again,
  * from its signature on, downloads its package, checks that too, and only then runs anything of it.
  * It keeps its record until the end, which says what runs now rather than what a step reported.
  */

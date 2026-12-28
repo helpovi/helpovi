@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { NO_RIGHTS } from "@novogent/auth/bot-access";
+import { NO_RIGHTS } from "@helpovi/auth/bot-access";
 
 import type { Ask } from "../schemas/chat";
 import type { GoalsState } from "../schemas/goals";

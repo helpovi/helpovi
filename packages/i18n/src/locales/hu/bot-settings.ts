@@ -46,7 +46,7 @@ export const botSettings: Translated = {
     streamingNote:
       "Az üzenetküldők újraindulása után lép életbe. Csak néhány alkalmazás tudja megjeleníteni.",
     interim: "Beszámoló munka közben",
-    interimNote: "Rövid üzenetek a végleges válasz előtt, amíg a Bot dolgozik. A Novogentben is.",
+    interimNote: "Rövid üzenetek a végleges válasz előtt, amíg a Bot dolgozik. A Helpoviban is.",
     footer: "Részletek a válaszok alatt",
     footerNote: "Egy sor arról, melyik modell válaszolt, és mennyire telt meg a csevegés.",
   },
@@ -99,7 +99,7 @@ export const botSettings: Translated = {
     save: "Mentés",
     openPage: "Az oldal megnyitása",
     held: {
-      action: "Ennek a beállításnak saját helye van a Novogentben, ott módosíthatod.",
+      action: "Ennek a beállításnak saját helye van a Helpoviban, ott módosíthatod.",
       secret:
         "Jelszót vagy kulcsot tartalmaz, ezért sosem jelenik meg. Jelszót a Bot „Jelszavak” oldalán adhatsz hozzá.",
       shape: "Ez a beállítás több értékből áll, ezért itt nem módosítható.",
@@ -112,12 +112,12 @@ export const botSettings: Translated = {
         "Az itt felsorolt parancsok kérdés nélkül lefutnak. Akkor vehetsz fel egyet, amikor a Bot kérésére válaszolsz.",
       container: "Ezzel a Bot parancsai kijuthatnának abból a zárt térből, amelyben futnak.",
       suggestions:
-        "A Novogent nem jelenít meg javasolt üzeneteket, ezért ezek csak feleslegesen kerülnének pénzbe.",
-      apiHost: "A Hermesnek ezt a részét maga a Novogent használja.",
+        "A Helpovi nem jelenít meg javasolt üzeneteket, ezért ezek csak feleslegesen kerülnének pénzbe.",
+      apiHost: "A Hermesnek ezt a részét maga a Helpovi használja.",
       remoteAccess:
         "Ez újabb bejáratot nyitna a számítógépre. Azt, hogy ki juthat be, a Beállítások között a távoli elérésnél adhatod meg.",
       skillWords:
-        "A Novogent ezt elég magasan tartja ahhoz, hogy a Bot tudja, mikor melyik készséget használja.",
+        "A Helpovi ezt elég magasan tartja ahhoz, hogy a Bot tudja, mikor melyik készséget használja.",
     },
   },
 };

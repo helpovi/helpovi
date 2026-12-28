@@ -1,4 +1,4 @@
-import { LIVE_CLOSE } from "@novogent/api/schemas/computer";
+import { LIVE_CLOSE } from "@helpovi/api/schemas/computer";
 
 /**
  * The live view of a Bot's computer as a page holds it: connecting, live, or dropped and trying

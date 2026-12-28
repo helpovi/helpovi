@@ -1,7 +1,7 @@
-import { openAccount } from "@novogent/auth/people";
-import type { Database } from "@novogent/db";
-import { userAppearance } from "@novogent/db/schema/appearance";
-import { user } from "@novogent/db/schema/auth";
+import { openAccount } from "@helpovi/auth/people";
+import type { Database } from "@helpovi/db";
+import { userAppearance } from "@helpovi/db/schema/appearance";
+import { user } from "@helpovi/db/schema/auth";
 import { and, eq } from "drizzle-orm";
 
 import type { CompanySource } from "../company/installations";

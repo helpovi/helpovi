@@ -31,7 +31,7 @@ export const data: Translated = {
     place: "مكانها",
     file: "{{file}} في الملفات",
     app: "سجلات التطبيق {{app}}",
-    outside: "خارج Novogent",
+    outside: "خارج Helpovi",
     source: "مصدرها",
     freshAt: "آخر صحة",
     keeper: "يتولاها",

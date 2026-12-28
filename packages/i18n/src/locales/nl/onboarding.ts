@@ -3,7 +3,7 @@ import type { Translated } from "../../translation";
 export const onboarding: Translated = {
   skip: "Overslaan",
   welcome: {
-    title: "Maak kennis met Novogent",
+    title: "Maak kennis met Helpovi",
     body: "Bots die voor je werken, op je eigen computer.",
     start: "Aan de slag",
   },
@@ -11,16 +11,16 @@ export const onboarding: Translated = {
     title: "Zoals jij het wilt",
     body: "Kies een taal en een thema. Je kunt ze altijd wijzigen in Instellingen.",
     detected: "Overgenomen van de taal van dit apparaat.",
-    fallback: "Novogent spreekt de taal van dit apparaat nog niet en begint daarom in het Engels.",
+    fallback: "Helpovi spreekt de taal van dit apparaat nog niet en begint daarom in het Engels.",
     continue: "Doorgaan",
   },
   ready: {
     title: "Even voorbereiden",
-    body: "Novogent maakt verbinding met Hermes.",
+    body: "Helpovi maakt verbinding met Hermes.",
     slow: "Nog bezig. De eerste keer starten kan een paar minuten duren.",
     failedTitle: "Hermes is niet bereikbaar",
     failedBody:
-      "De Novogent-server kan Hermes niet bereiken. Controleer of Hermes draait en probeer het opnieuw.",
+      "De Helpovi-server kan Hermes niet bereiken. Controleer of Hermes draait en probeer het opnieuw.",
     retry: "Opnieuw proberen",
     later: "Nu overslaan",
   },
@@ -44,7 +44,7 @@ export const onboarding: Translated = {
     body: "Met deze Bot praat je als eerste. Je kunt de naam altijd wijzigen.",
   },
   purpose: {
-    title: "Waarvoor wil je Novogent gebruiken?",
+    title: "Waarvoor wil je Helpovi gebruiken?",
     body: "Je keuze bepaalt hoe het menu en de eerste chat met je Bot eruitzien. Je kunt altijd alles gebruiken.",
     personal: {
       title: "Persoonlijke assistent",
@@ -98,7 +98,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Je werkruimte wordt nog ingesteld",
-    body: "Degene die Novogent heeft geïnstalleerd, is nog niet klaar. Daarna gaat deze pagina vanzelf verder.",
+    body: "Degene die Helpovi heeft geïnstalleerd, is nog niet klaar. Daarna gaat deze pagina vanzelf verder.",
     model: "Nog nodig: een model waarmee de Bots kunnen nadenken.",
     bot: "De hoofdbot wordt nog klaargezet.",
     lookAround: "Toch alvast rondkijken",

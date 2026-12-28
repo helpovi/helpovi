@@ -14,12 +14,12 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 PLUGIN_DIR = Path(__file__).resolve().parent.parent
-PREFIX = "/api/plugins/novogent"
+PREFIX = "/api/plugins/helpovi"
 
 
 def load_files():
     spec = importlib.util.spec_from_file_location(
-        "novogent_plugin_files", PLUGIN_DIR / "dashboard" / "files_routes.py"
+        "helpovi_plugin_files", PLUGIN_DIR / "dashboard" / "files_routes.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -225,7 +225,7 @@ class FilesTest(unittest.TestCase):
     def test_a_cancelled_upload_leaves_nothing(self):
         started = self.post("/files/uploads", {"path": "z.bin", "size": 2}).json()
         self.assertEqual(self.client.delete(f"{PREFIX}/files/uploads/{started['id']}").status_code, 200)
-        self.assertEqual(list((self.home / "novogent" / "uploads").iterdir()), [])
+        self.assertEqual(list((self.home / "helpovi" / "uploads").iterdir()), [])
         self.assertFalse((self.root / "z.bin").exists())
 
     def test_reads_serve_any_size_with_range(self):

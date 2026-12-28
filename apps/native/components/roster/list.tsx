@@ -6,17 +6,17 @@ import {
   type RosterBlock,
   type RosterLine,
   type RosterRow,
-} from "@novogent/core";
-import { useRowTopicList, useSectionChanges } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Card } from "@novogent/ui-native/components/list";
-import { Menu, type MenuAction } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
-import { useToast } from "@novogent/ui-native/components/toast";
+} from "@helpovi/core";
+import { useRowTopicList, useSectionChanges } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Menu, type MenuAction } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
+import { useToast } from "@helpovi/ui-native/components/toast";
 import {
   ArrowDown,
   ArrowUp,

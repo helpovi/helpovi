@@ -108,7 +108,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Ključevi",
-    note: "Ovde su ključevi koje Bot {{name}} dobija od integracija i usluga, zajedno sa onima koje dodate za njegove komande. Novogent nikad ne prikazuje vrednost ključa.",
+    note: "Ovde su ključevi koje Bot {{name}} dobija od integracija i usluga, zajedno sa onima koje dodate za njegove komande. Helpovi nikad ne prikazuje vrednost ključa.",
     empty:
       "Još nema ključeva. Kad {{name}} doda integraciju kojoj je potreban ključ, videćete ga ovde. Ključ za skriptu ili komandu možete da dodate i sami.",
     add: "Dodaj ključ",

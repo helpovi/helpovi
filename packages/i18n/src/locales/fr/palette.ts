@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "retenir honcho se souvenir oublier",
       server: "hermes santé stockage disque mise à jour",
       deleted: "corbeille poubelle annuler restaurer récupérer",
-      about: "novogent version licence nouveautés",
+      about: "helpovi version licence nouveautés",
     },
     home: "accueil début liste discussions conversations tchat clavardage",
     settings: "préférences options apparence",

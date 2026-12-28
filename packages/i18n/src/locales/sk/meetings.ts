@@ -21,7 +21,7 @@ export const meetings: Translated = {
   },
   unfit: {
     title: "{{name}} sa tu nemôže pripojiť k hovorom",
-    body: "Jeho počítač alebo verzia doplnku Google Meet na ňom s tým nefunguje. Aktualizácia Novogentu to môže vrátiť.",
+    body: "Jeho počítač alebo verzia doplnku Google Meet na ňom s tým nefunguje. Aktualizácia Helpovi to môže vrátiť.",
   },
   away: "Počítač Bota {{name}} teraz neodpovedá, preto sa nemôže pripojiť k hovoru.",
   noRight:

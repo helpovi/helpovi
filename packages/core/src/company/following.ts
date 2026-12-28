@@ -1,5 +1,5 @@
-import type { Matter } from "@novogent/api/schemas/following";
-import type { PlacedWait } from "@novogent/api/schemas/waits";
+import type { Matter } from "@helpovi/api/schemas/following";
+import type { PlacedWait } from "@helpovi/api/schemas/waits";
 
 import { restoreTarget, type CardMove } from "./board.ts";
 

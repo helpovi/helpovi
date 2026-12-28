@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Futtass modellt azon a számítógépen, amelyet beállítasz. Privát és ingyenes, bár a legtöbb online szolgáltatásnál lassabb.",
   loadError: "A Hermes most nem érhető el. Ellenőrizd, hogy fut-e, majd próbáld újra.",
   unsupported: "A Hermesnek ez a verziója nem tud modellt futtatni ezen a számítógépen.",
-  readOnly: "Ezeket a modelleket csak az módosíthatja, aki a Novogentet telepítette.",
+  readOnly: "Ezeket a modelleket csak az módosíthatja, aki a Helpovit telepítette.",
   empty: "A Hermes nem kínál modellt ehhez a számítógéphez.",
   machine: "Ez a számítógép",
   graphics: "Videokártya",

@@ -1,5 +1,5 @@
-import { useKnownSettings } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { useKnownSettings } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { History } from "lucide-react";
 

@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "Predvolený Bot",
   },
   loadError: "Modely sa teraz nedajú načítať. Skontrolujte, či beží Hermes, a skúste to znova.",
-  readOnly: "Modely a služby môže zmeniť iba ten, kto nainštaloval Novogent.",
+  readOnly: "Modely a služby môže zmeniť iba ten, kto nainštaloval Helpovi.",
   defaultTitle: "Predvolený model",
   defaultNone: "Zatiaľ žiadny",
   defaultFooter:
@@ -153,7 +153,7 @@ export const accounts: Translated = {
     credentialsTitle: "Kľúče a účty",
     credentialsFooter:
       "Hermes ich používa pre službu {{name}}. Keď niektorý narazí na limit, sám prejde na ďalší.",
-    credentialsNone: "Nastavené mimo Novogentu, preto sa to spravuje tam.",
+    credentialsNone: "Nastavené mimo Helpovi, preto sa to spravuje tam.",
     account: "Prihlásený účet",
     credentialState: {
       ok: "Pripravené",
@@ -217,7 +217,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Kým ju znova nepripojíte, Boty na tomto počítači nebudú môcť používať jej modely.",
   disconnectBodyCurrent:
-    "Práve ju používa {{bot}}. Novogent prepne tohto Bota na inú službu, ktorú máte pripojenú.",
+    "Práve ju používa {{bot}}. Helpovi prepne tohto Bota na inú službu, ktorú máte pripojenú.",
   disconnectFailed: "Nepodarilo sa odpojiť službu {{name}}. Skúste to znova.",
   disconnected: "Odpojené: {{name}}",
   pictures: "Povoliť Botom vytvárať obrázky",
@@ -286,7 +286,7 @@ export const accounts: Translated = {
     hide: "Skryť kľúč",
     getAt: "Kľúč získate na {{host}}",
     privacy:
-      "Kľúč sa uloží do Hermesu na počítači, ktorý nastavujete. Novogent ho už nikdy nezobrazí.",
+      "Kľúč sa uloží do Hermesu na počítači, ktorý nastavujete. Helpovi ho už nikdy nezobrazí.",
     connect: "Pripojiť",
     checking: "Kontroluje sa kľúč…",
     rejected: "Tento kľúč nefunguje. Skontrolujte ho a skúste to znova.",

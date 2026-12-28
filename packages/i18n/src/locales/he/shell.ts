@@ -235,7 +235,7 @@ export const shell: Translated = {
     apps: "אפליקציות",
     account: "חשבון וסביבת עבודה",
     lost: "החיבור אבד",
-    lostHint: "השרת של Novogent לא עונה. הדף מתחבר שוב מעצמו.",
+    lostHint: "השרת של Helpovi לא עונה. הדף מתחבר שוב מעצמו.",
     offline: "אתם לא מחוברים",
     offlineHint: "למכשיר הזה אין חיבור. הדף ימשיך כשהחיבור יחזור.",
     fold: "כיווץ התפריט",

@@ -1,7 +1,7 @@
 """Lists what each of a Bot's sessions used, and which routine, card or conversation it was for.
 
 Hermes's session list leaves out helpers, continuations and hidden sessions, and its analytics name
-no session. The Novogent server reads both here, so that every call of a Bot counts for some work.
+no session. The Helpovi server reads both here, so that every call of a Bot counts for some work.
 """
 
 import asyncio

@@ -1,7 +1,7 @@
-import { topicView } from "@novogent/api/schemas/topic-id";
-import type { Topic } from "@novogent/api/schemas/topics";
-import { usePinOrder } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { topicView } from "@helpovi/api/schemas/topic-id";
+import type { Topic } from "@helpovi/api/schemas/topics";
+import { usePinOrder } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import {
   Archive,
   ArrowDown,

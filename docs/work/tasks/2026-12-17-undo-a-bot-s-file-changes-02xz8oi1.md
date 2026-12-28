@@ -77,7 +77,7 @@ A person working with a Bot sees which files a turn changed, reads the differenc
 
 ## Scope
 
-Included: the checkpoints Hermes took in a Bot Chat or topic, listed from the turn that made them; the difference of a checkpoint; restoring all files of a checkpoint or one file; a line in the chat that records who restored what; checkpoints on for every Bot Novogent creates unless the company turned them off.
+Included: the checkpoints Hermes took in a Bot Chat or topic, listed from the turn that made them; the difference of a checkpoint; restoring all files of a checkpoint or one file; a line in the chat that records who restored what; checkpoints on for every Bot Helpovi creates unless the company turned them off.
 
 Excluded: version control operations (commit, branch, push) and restoring anything other than files.
 
@@ -100,7 +100,7 @@ Commits: 6bbd3a1 (the capability), e996008 (a live reply keeps its change card o
 
 - `pnpm hermes:contract` against the development Hermes 1.0.5 with the fake model: the snapshot step lists a snapshot, reads and restores one file, then every file (kept 0, rewound true).
 - `pnpm hermes:plugin`: 109 tests, including the hook taking a snapshot of the folder a task's paths resolve against and none for an unknown task.
-- `pnpm --filter @novogent/api test` 338 pass (list, difference, restore, refused restore); `pnpm --filter @novogent/core test` 375 pass plus the restore placement test; `check-types` for `@novogent/hermes`, `@novogent/api`, `@novogent/core` and `web`; `pnpm lint`.
+- `pnpm --filter @helpovi/api test` 338 pass (list, difference, restore, refused restore); `pnpm --filter @helpovi/core test` 375 pass plus the restore placement test; `check-types` for `@helpovi/hermes`, `@helpovi/api`, `@helpovi/core` and `web`; `pnpm lint`.
 - `pnpm smoke restore.spec.ts` passes on the isolated stack: the live card offers the restore, the reply read back from the history offers it from its snapshot, the difference shows both lines, one file goes back from the keyboard and the chat records it, every file goes back while a hand edit stays and the reply leaves the chat, and snapshots off and a held chat each say so; the accessibility scan runs in light and dark at 390 px in Turkish.
 - Disk cost measured with Hermes's own manager: a 20,020-file, 178 MB folder took 9.8 s and 180 MB for a Bot's first snapshot, 2.1 s for the next, and a second Bot's store took the same again.
 

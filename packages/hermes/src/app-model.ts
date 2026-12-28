@@ -4,7 +4,7 @@ import type { HermesApi } from "./api";
 import { modelCallUsageSchema } from "./memory-model";
 import { PLUGIN } from "./plugin-links";
 
-// A question an app's page asks (ADR-028), answered by Novogent's Hermes plugin on the model of the
+// A question an app's page asks (ADR-028), answered by Helpovi's Hermes plugin on the model of the
 // app's Bot. Hermes's own one-shot call reports no usage, which the app's daily limits need.
 
 /** The plugin stops its own call at 90 s. */

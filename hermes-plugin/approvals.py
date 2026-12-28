@@ -1,4 +1,4 @@
-"""The command patterns a person's `always` approval made Hermes keep, sent to the Novogent server.
+"""The command patterns a person's `always` approval made Hermes keep, sent to the Helpovi server.
 
 Hermes keeps such an answer as patterns in the profile's `command_allowlist`, and the
 `post_approval_response` hook is the one place that names them; the server attaches them to the
@@ -76,5 +76,5 @@ def record(choice=None, session_key=None, request_id=None, pattern_key=None, pat
 
     threading.Thread(
         target=_send, args=(_root(), _profile(), request, patterns),
-        name="novogent-approvals", daemon=True,
+        name="helpovi-approvals", daemon=True,
     ).start()

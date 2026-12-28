@@ -24,7 +24,7 @@ export const data: Translated = {
     place: "Waar het staat",
     file: "{{file}} in Bestanden",
     app: "Items van de app {{app}}",
-    outside: "Buiten Novogent",
+    outside: "Buiten Helpovi",
     source: "Waar het vandaan komt",
     freshAt: "Laatst kloppend",
     keeper: "Beheerd door",

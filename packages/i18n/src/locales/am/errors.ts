@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "አዲስ መለያ ለመፍጠር ግብዣ ያስፈልጋል። Novogentን ያዋቀሩትን ሰው ሊንክ ይጠይቁ።",
+  signUpClosed: "አዲስ መለያ ለመፍጠር ግብዣ ያስፈልጋል። Helpoviን ያዋቀሩትን ሰው ሊንክ ይጠይቁ።",
   invitationInvalid: "ይህ የግብዣ ሊንክ አይሠራም። ሙሉውን መቅዳትዎን ይፈትሹ ወይም አዲስ ይጠይቁ።",
   invitationExpired: "የዚህ ግብዣ ጊዜ አልፏል። አዲስ ሊንክ ይጠይቁ።",
   invitationUsed: "ይህ ግብዣ አስቀድሞ ጥቅም ላይ ውሏል። አዲስ ሊንክ ይጠይቁ።",
@@ -17,7 +17,7 @@ export const errors: Translated = {
   passwordAlreadySet: "ይህ መለያ አስቀድሞ የይለፍ ቃል አለው። ለመቀየር ገጹን እንደገና ይጫኑ።",
   passkeyCancelled: "የይለፍ ቁልፍ መጠየቂያው ተዘግቷል። ዝግጁ ሲሆኑ እንደገና ይሞክሩ።",
   passkeyWrongAddress:
-    "የይለፍ ቁልፎች የሚሠሩት በዚህ የሥራ ቦታ ዋና አድራሻ ላይ ነው። Novogentን እዚያ ይክፈቱ ወይም የይለፍ ቃልዎን ይጠቀሙ።",
+    "የይለፍ ቁልፎች የሚሠሩት በዚህ የሥራ ቦታ ዋና አድራሻ ላይ ነው። Helpoviን እዚያ ይክፈቱ ወይም የይለፍ ቃልዎን ይጠቀሙ።",
   passkeyExists: "ይህ መሣሪያ ለዚህ መለያ የይለፍ ቁልፍ አስቀድሞ አለው።",
   passkeyNotRecognized: "ይህ የይለፍ ቁልፍ አሁን እዚህ የተመዘገበ አይደለም። በይለፍ ቃልዎ ይግቡ፤ ከዚያ አዲስ ያክሉ።",
   passkeyUnsupported: "ይህ መሣሪያ የይለፍ ቁልፍ ማስቀመጥ አይችልም። በምትኩ የይለፍ ቃል ይጠቀሙ።",
@@ -32,7 +32,7 @@ export const errors: Translated = {
   forbidden: "መለያዎ ይህን ለማድረግ ፈቃድ የለውም። ባለቤት ይጠይቁ።",
   unknown: "የሆነ ችግር ተፈጥሯል። እንደገና ይሞክሩ።",
   page: "ይህን ገጽ መክፈት አልተቻለም።",
-  pageUpdated: "Novogent ተዘምኗል። አዲሱን ስሪት በመጫን ላይ…",
+  pageUpdated: "Helpovi ተዘምኗል። አዲሱን ስሪት በመጫን ላይ…",
   pageRetry: "እንደገና ጫን",
   noPage: "በዚህ አድራሻ ምንም የለም።",
   noPageBody: "ሊንኩ የቆየ ሊሆን ይችላል ወይም የተወሰነ ክፍሉ ይጎድላል።",

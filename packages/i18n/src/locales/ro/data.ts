@@ -26,7 +26,7 @@ export const data: Translated = {
     place: "Unde este",
     file: "{{file}} în Fișiere",
     app: "Înregistrările aplicației {{app}}",
-    outside: "În afara Novogent",
+    outside: "În afara Helpovi",
     source: "De unde vine",
     freshAt: "Ultima dată corect",
     keeper: "Ținut de",

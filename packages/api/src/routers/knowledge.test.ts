@@ -5,10 +5,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, afterEach, beforeEach, test } from "node:test";
 
-import { createAuth, type Session } from "@novogent/auth";
-import { createInvitation } from "@novogent/auth/invitations";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { createAuth, type Session } from "@helpovi/auth";
+import { createInvitation } from "@helpovi/auth/invitations";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -91,7 +91,7 @@ const loggedSchema = z.object({
   token: z.boolean(),
 });
 
-const dir = mkdtempSync(join(tmpdir(), "novogent-knowledge-"));
+const dir = mkdtempSync(join(tmpdir(), "helpovi-knowledge-"));
 const bin = join(dir, "hermes.mjs");
 writeFileSync(bin, FAKE_HERMES);
 chmodSync(bin, 0o755);
@@ -729,9 +729,9 @@ test("a member who manages a Bot reads its tool families, and only an owner swit
   );
 });
 
-test("a Bot's plugins leave Novogent's own out, and only the superadmin switches or installs one", async () => {
+test("a Bot's plugins leave Helpovi's own out, and only the superadmin switches or installs one", async () => {
   process.env.HERMES_FAKE_PLUGINS = JSON.stringify([
-    { name: "novogent", status: "enabled", version: "0.1.0", source: "git", removed: null },
+    { name: "helpovi", status: "enabled", version: "0.1.0", source: "git", removed: null },
     {
       name: "qqbot",
       status: "enabled",

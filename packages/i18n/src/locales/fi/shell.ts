@@ -229,7 +229,7 @@ export const shell: Translated = {
     apps: "Sovellukset",
     account: "Tili ja työtila",
     lost: "Yhteys katkesi",
-    lostHint: "Novogentin palvelin ei vastaa. Sivu muodostaa yhteyden uudelleen itsestään.",
+    lostHint: "Helpovin palvelin ei vastaa. Sivu muodostaa yhteyden uudelleen itsestään.",
     offline: "Ei verkkoyhteyttä",
     offlineHint: "Tällä laitteella ei ole yhteyttä. Sivu jatkaa, kun yhteys palaa.",
     fold: "Kutista valikko",

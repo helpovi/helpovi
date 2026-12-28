@@ -4,8 +4,8 @@ import {
   errorCodeOf,
   type GivenCode,
   useAuthDevices,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import z from "zod";
 
 import { noteLanguageOf, syncDevice } from "@/components/notifications/device";

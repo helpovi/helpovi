@@ -1,13 +1,13 @@
-import type { HermesSettingView } from "@novogent/api/schemas/hermes-settings";
-import type { KnownSetting, SETTING_GROUPS } from "@novogent/core";
-import { shownSettings, useKnownSetting } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Select } from "@novogent/ui-native/components/select";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+import type { HermesSettingView } from "@helpovi/api/schemas/hermes-settings";
+import type { KnownSetting, SETTING_GROUPS } from "@helpovi/core";
+import { shownSettings, useKnownSetting } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronDown } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 

@@ -86,9 +86,9 @@ export const apps: Translated = {
     preview: "Ảnh bạn vừa chụp",
     limit: "Mỗi bản ghi âm dài tối đa 10 phút.",
     refused:
-      "Thiết bị này chưa cho Novogent dùng camera hoặc mic. Hãy cho phép trong cài đặt của trình duyệt hoặc thiết bị rồi thử lại.",
-    missing: "Thiết bị này không có camera hoặc mic nào Novogent dùng được.",
-    insecure: "Chỉ dùng được khi Novogent mở ở địa chỉ https.",
+      "Thiết bị này chưa cho Helpovi dùng camera hoặc mic. Hãy cho phép trong cài đặt của trình duyệt hoặc thiết bị rồi thử lại.",
+    missing: "Thiết bị này không có camera hoặc mic nào Helpovi dùng được.",
+    insecure: "Chỉ dùng được khi Helpovi mở ở địa chỉ https.",
     failed: "Không bật được camera hoặc mic. Có thể một ứng dụng khác đang dùng.",
     retry: "Thử lại",
   },

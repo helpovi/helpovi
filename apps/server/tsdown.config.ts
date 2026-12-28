@@ -13,6 +13,6 @@ export default defineConfig({
   outDir: "./dist",
   clean: true,
   deps: {
-    alwaysBundle: [/@novogent\/.*/],
+    alwaysBundle: [/@helpovi\/.*/],
   },
 });

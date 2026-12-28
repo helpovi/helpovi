@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { writeReachIn } from "@novogent/auth/bot-reach";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { writeReachIn } from "@helpovi/auth/bot-reach";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 
 import { testGrant, testPerson } from "../access/access.fixtures";
 import { computerResult, executeComputer } from "./computer-actions";

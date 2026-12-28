@@ -1,13 +1,13 @@
-import type { SharedFact } from "@novogent/api/schemas/memory-shares";
+import type { SharedFact } from "@helpovi/api/schemas/memory-shares";
 import {
   useChooseShare,
   useDayName,
   useSeeShares,
   useTeamOfShare,
   useUndoShare,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { BookOpen, Scale } from "lucide-react";
 import { useId, useRef, useState } from "react";
 

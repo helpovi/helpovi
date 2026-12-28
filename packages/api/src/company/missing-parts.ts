@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { replyWithout } from "@novogent/db/schema/reply-without";
-import type { mcp } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { replyWithout } from "@helpovi/db/schema/reply-without";
+import type { mcp } from "@helpovi/hermes";
 import { and, eq, inArray } from "drizzle-orm";
 
 import { chatKey, TurnDesk } from "../live/turn-desk";

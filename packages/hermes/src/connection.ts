@@ -294,7 +294,7 @@ export class NoSuchBot extends Error {}
 
 /**
  * A `/loop` of another command or a `/goal gate add`, which Hermes would run by itself later with
- * nobody's rights. A shell line is nothing a person types into Novogent, whoever they are.
+ * nobody's rights. A shell line is nothing a person types into Helpovi, whoever they are.
  */
 export class CommandRefused extends Error {}
 
@@ -1533,7 +1533,7 @@ export class BotConnection {
   /**
    * Calls a gateway method served at the installed version and validates its result. Feature
    * modules use this; the method must be confirmed as served (the
-   * Novogent skill's hermes/gateway-methods.md).
+   * Helpovi skill's hermes/gateway-methods.md).
    */
   call<T>(
     method: string,
@@ -1585,7 +1585,7 @@ export class BotConnection {
     this.closeSummaries();
     const client = this.client;
     this.client = null;
-    client?.kill("novogent: connection closed");
+    client?.kill("helpovi: connection closed");
     this.starting = null;
     this.botChat = null;
     this.chatSessionId = null;
@@ -1833,7 +1833,7 @@ export class BotConnection {
 
   /**
    * The shared gateway resolves, creates and titles a titled `session.create` as one step under the
-   * profile owner's lock, so concurrent opens (another Novogent server, Hermes's own apps) all get
+   * profile owner's lock, so concurrent opens (another Helpovi server, Hermes's own apps) all get
    * the one Bot Chat, which `session.list` finds by title before its first message.
    */
   private createBotChat(): Promise<unknown> {
@@ -1996,7 +1996,7 @@ export class BotConnection {
     const ask = askFromRequest(request);
     if (!ask) {
       this.log(`server request not answered: ${request.method}`);
-      request.fail(-32601, `Novogent does not answer ${request.method}`);
+      request.fail(-32601, `Helpovi does not answer ${request.method}`);
       return;
     }
     const approval =

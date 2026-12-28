@@ -35,7 +35,7 @@ const deck = (words: string) =>
 
 /** An installation whose LibreOffice writes a PDF, or ends without one as it does for a bad file. */
 async function installation(draws: boolean): Promise<string> {
-  const home = await mkdtemp(join(tmpdir(), "novogent-slides-"));
+  const home = await mkdtemp(join(tmpdir(), "helpovi-slides-"));
   await mkdir(join(home, "office", "program"), { recursive: true });
   await writeFile(
     join(home, "office", "program", "soffice"),

@@ -1,13 +1,7 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import {
-  botAbove,
-  homeRosterRow,
-  markedFileKey,
-  MAX_QUOTES,
-  type DraftQuote,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Select } from "@novogent/ui/components/select";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import { botAbove, homeRosterRow, markedFileKey, MAX_QUOTES, type DraftQuote } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Select } from "@helpovi/ui/components/select";
 import { ChevronDown } from "lucide-react";
 import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -19,7 +13,7 @@ import { browserStorage } from "@/components/shell/browser";
 import { useShell } from "@/components/shell/shell-context";
 import { moveQuotes } from "@/lib/use-draft";
 
-const CHOSEN_KEY = "novogent.files.commentBot";
+const CHOSEN_KEY = "helpovi.files.commentBot";
 
 /**
  * Comments on a working-folder file read outside a chat. They join the unsent message to one Bot:

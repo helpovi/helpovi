@@ -55,7 +55,7 @@ Give each eligible person a private entry into a Bot's chat that opens the same 
 
 ## Scope
 
-Preserve the unique canonical `Bot Chat` found by exact title in [Hermes chats](../../../packages/hermes/src/chats.ts). Retain the verified sole owner's entry where its history belongs to that person. Use separate Hermes sessions for other private conversations and additional topics. Bind each to the verified company, Bot and person in Novogent. Keep session IDs internal to conversation resolution.
+Preserve the unique canonical `Bot Chat` found by exact title in [Hermes chats](../../../packages/hermes/src/chats.ts). Retain the verified sole owner's entry where its history belongs to that person. Use separate Hermes sessions for other private conversations and additional topics. Bind each to the verified company, Bot and person in Helpovi. Keep session IDs internal to conversation resolution.
 
 Update routing, history, topic lists, pins, answers, cancellation, attachments and [the shared chat client](../../../packages/core/src/react/use-bot-chat.ts). Connect web and desktop entry, resume and errors. Enforce profile eligibility before the first turn and on subsequent access.
 

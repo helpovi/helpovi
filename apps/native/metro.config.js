@@ -6,7 +6,7 @@ const { wrapWithReanimatedMetroConfig } = require("react-native-reanimated/metro
 
 // The Bot face's engine, the drawing of formulas and diagrams and the readers of PDF, Excel and Word
 // files run in a web view, so Metro takes each as one string, made again on each start.
-const uiNative = dirname(require.resolve("@novogent/ui-native/package.json"));
+const uiNative = dirname(require.resolve("@helpovi/ui-native/package.json"));
 for (const script of ["face-engine.mts", "frame-code.mts", "file-readers.mts"])
   execFileSync(process.execPath, [join(uiNative, "scripts", script)], { stdio: "inherit" });
 

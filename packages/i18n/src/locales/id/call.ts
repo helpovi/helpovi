@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} tidak akan lagi menelepon dengan alasan Anda yang meminta. Anda bisa mengizinkannya lagi di Pengaturan.",
     over: "Panggilan itu sudah berakhir.",
-    failed: "Gagal mengirimnya ke Novogent. Coba lagi.",
+    failed: "Gagal mengirimnya ke Helpovi. Coba lagi.",
   },
   why: {
     question: "Saya perlu jawaban Anda untuk melanjutkan.",

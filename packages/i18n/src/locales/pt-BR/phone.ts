@@ -5,17 +5,17 @@ export const phone: Translated = {
     signedIn: "Você entrou como {{name}}",
     workspaces: "Seus espaços de trabalho",
     remove: "Remover deste celular",
-    connected: "{{host}} é um Novogent.",
+    connected: "{{host}} é um Helpovi.",
     offline: "{{host}} não respondeu. Confira sua conexão ou se o servidor está ligado.",
     serverTooOld: {
       title: "Este espaço de trabalho precisa de uma atualização",
-      body: "{{host}} usa um Novogent mais antigo do que este app aceita. O proprietário pode atualizar na web, em Configurações > Servidor.",
+      body: "{{host}} usa um Helpovi mais antigo do que este app aceita. O proprietário pode atualizar na web, em Configurações > Servidor.",
     },
     appTooOld: {
       title: "Este app precisa de uma atualização",
-      reopen: "{{host}} usa um Novogent mais novo e tem a atualização. Feche o app e abra de novo.",
+      reopen: "{{host}} usa um Helpovi mais novo e tem a atualização. Feche o app e abra de novo.",
       install:
-        "{{host}} usa um Novogent mais novo do que este app aceita. Instale o app mais recente e abra de novo.",
+        "{{host}} usa um Helpovi mais novo do que este app aceita. Instale o app mais recente e abra de novo.",
     },
   },
   signIn: {
@@ -31,7 +31,7 @@ export const phone: Translated = {
     scan: "Escanear um código",
     where:
       "Em um computador com seu login, abra Configurações > Login e segurança e mostre um código.",
-    body: "Continue só se você acabou de escanear um código do seu próprio Novogent.",
+    body: "Continue só se você acabou de escanear um código do seu próprio Helpovi.",
     noCamera:
       "O app não tem permissão para usar a câmera. Permita nas configurações do celular ou digite o endereço.",
     unreachable: "{{host}} não respondeu. Confira se o celular está online e consegue acessá-lo.",
@@ -46,9 +46,9 @@ export const phone: Translated = {
     bodyAndroid:
       "O app pede seu rosto, sua digital ou o bloqueio de tela quando você volta a ele. O seletor de apps esconde o conteúdo, e as capturas de tela do app ficam desativadas.",
     noPasscode: "Defina primeiro um bloqueio de tela nas configurações do celular.",
-    locked: "O Novogent está bloqueado",
+    locked: "O Helpovi está bloqueado",
     unlock: "Desbloquear",
-    ask: "Desbloquear o Novogent",
+    ask: "Desbloquear o Helpovi",
   },
   files: {
     from: "De onde?",
@@ -71,12 +71,12 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Seu celular bloqueia as notificações do Novogent. Permita nas configurações do celular e depois ative aqui.",
+      "Seu celular bloqueia as notificações do Helpovi. Permita nas configurações do celular e depois ative aqui.",
     noPush:
       "Este celular não conseguiu se registrar para notificações no Google Play. Tente de novo mais tarde.",
-    general: "Você tem novidades. Abra o Novogent para ver.",
+    general: "Você tem novidades. Abra o Helpovi para ver.",
     sending: "Enviando sua resposta",
-    failed: "Sua resposta não foi aceita. Abra o Novogent para responder.",
+    failed: "Sua resposta não foi aceita. Abra o Helpovi para responder.",
     gone: "Aquilo de que esta notificação tratava não está mais aqui.",
     channel: {
       requests: "Pedidos e decisões",
@@ -89,7 +89,7 @@ export const phone: Translated = {
   progress: {
     channel: "Bots trabalhando",
     stopping: "Parando",
-    failed: "Não foi possível parar. Abra o Novogent",
+    failed: "Não foi possível parar. Abra o Helpovi",
   },
   board: {
     choose: "Escolher",
@@ -131,9 +131,9 @@ export const phone: Translated = {
     sendLink: "Enviar o link",
     openPhoneSettings: "Abrir as configurações do celular",
     notifyAlways:
-      "O Novogent avisa quando um Bot termina, precisa de você ou tem novidades de uma rotina, mesmo fechado.",
+      "O Helpovi avisa quando um Bot termina, precisa de você ou tem novidades de uma rotina, mesmo fechado.",
     notifyWhileOpen:
-      "O Novogent avisa quando um Bot termina, precisa de você ou tem novidades de uma rotina, enquanto o app está aberto. Depois de fechado, nada chega aqui.",
+      "O Helpovi avisa quando um Bot termina, precisa de você ou tem novidades de uma rotina, enquanto o app está aberto. Depois de fechado, nada chega aqui.",
     notifyUnsupported:
       "Este celular não tem os serviços do Google Play, que entregam notificações, então nenhuma chega aqui.",
     menuHint:
@@ -175,8 +175,8 @@ export const phone: Translated = {
       "Este celular vai perder o espaço de trabalho em {{address}}. Depois, abra aqui em {{next}}.",
     leavingPhoneThere:
       "Este celular vai perder o espaço de trabalho. Depois ele abre só no computador do próprio servidor, em http://localhost:{{port}}.",
-    elsewhere: "O Novogent está mudando para um endereço novo. Abra lá em instantes.",
-    onlyThere: "O Novogent agora abre só no computador do próprio servidor. Use este endereço lá.",
+    elsewhere: "O Helpovi está mudando para um endereço novo. Abra lá em instantes.",
+    onlyThere: "O Helpovi agora abre só no computador do próprio servidor. Use este endereço lá.",
     notThereYet:
       "Nada responde no endereço novo a partir deste celular ainda. Tente de novo em instantes.",
   },

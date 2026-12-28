@@ -1,12 +1,12 @@
-import type { Topic } from "@novogent/api/schemas/topics";
-import { keepsTopic, useNewTopic, useTopicBranch, useTopicChanges } from "@novogent/core/queries";
+import type { Topic } from "@helpovi/api/schemas/topics";
+import { keepsTopic, useNewTopic, useTopicBranch, useTopicChanges } from "@helpovi/core/queries";
 import { useGlobalSearchParams, usePathname } from "expo-router";
 import { useCallback } from "react";
 
 import { go, type Path, swap } from "@/lib/go";
 import { useSession } from "@/lib/session";
 
-export { useTopic, useTopicName } from "@novogent/core/queries";
+export { useTopic, useTopicName } from "@helpovi/core/queries";
 
 const chatOf = (botId: string, topic: string | null): Path =>
   topic ? `/bots/${botId}?topic=${encodeURIComponent(topic)}` : `/bots/${botId}`;

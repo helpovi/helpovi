@@ -8,7 +8,7 @@ import {
   sectionListRecords,
   sectionPlacement,
   type HermesHub,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 
 import { BindingError, savedRoster, type BoundProfile } from "../company/bindings";
 import { rosterOperation, sameSection, sectionCatalog } from "../company/filing";

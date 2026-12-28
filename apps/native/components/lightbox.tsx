@@ -1,8 +1,8 @@
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui-native/components/button";
-import { Text } from "@novogent/ui-native/components/text";
-import { SheetToast } from "@novogent/ui-native/components/toast";
-import { useOpenSheet } from "@novogent/ui-native/open-sheets";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
+import { SheetToast } from "@helpovi/ui-native/components/toast";
+import { useOpenSheet } from "@helpovi/ui-native/open-sheets";
 import { Share, X } from "lucide-react-native";
 import { type ReactNode, useState } from "react";
 import { ActivityIndicator, Modal, View } from "react-native";

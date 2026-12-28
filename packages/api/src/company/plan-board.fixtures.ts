@@ -1,7 +1,7 @@
 import type { TestContext } from "node:test";
 
-import { createTestDatabase } from "@novogent/db/testing";
-import { HermesApiError, HermesHub, type HermesApi } from "@novogent/hermes";
+import { createTestDatabase } from "@helpovi/db/testing";
+import { HermesApiError, HermesHub, type HermesApi } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { testPerson } from "../access/access.fixtures";

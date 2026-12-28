@@ -1,4 +1,4 @@
-import { type Api, ApiProvider, useApi } from "@novogent/core/queries";
+import { type Api, ApiProvider, useApi } from "@helpovi/core/queries";
 import { type ReactNode, useMemo } from "react";
 
 import { useUploadClient } from "@/lib/upload";

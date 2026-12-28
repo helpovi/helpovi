@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { backupReply } from "@novogent/db/schema/backup-replies";
+import type { Database } from "@helpovi/db";
+import { backupReply } from "@helpovi/db/schema/backup-replies";
 import { and, eq, inArray } from "drizzle-orm";
 
 import type { ChatEvent, HistoryItem } from "../schemas/chat";

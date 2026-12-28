@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "minne komma ihåg honcho minnas glömma",
       server: "hermes systemstatus lagring disk uppdatera",
       deleted: "papperskorg raderat ångra ta tillbaka återställa",
-      about: "novogent version licens nyheter",
+      about: "helpovi version licens nyheter",
     },
     home: "hem start startsida botar chattar",
     settings: "inställningar alternativ utseende",

@@ -1,7 +1,7 @@
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui-native/components/button";
-import { Menu, type MenuAction } from "@novogent/ui-native/components/select";
-import { Text } from "@novogent/ui-native/components/text";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui-native/components/button";
+import { Menu, type MenuAction } from "@helpovi/ui-native/components/select";
+import { Text } from "@helpovi/ui-native/components/text";
 import { FolderPlus, Plus, UserRoundPlus, UsersRound } from "lucide-react-native";
 import { useState } from "react";
 import { RefreshControl, ScrollView, View } from "react-native";

@@ -1,4 +1,4 @@
-import { joinList, useTranslation } from "@novogent/i18n";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { useNavigate } from "@tanstack/react-router";
 import { AlarmClock, ListTodo, MessageSquarePlus, PanelRight, Plus, Users } from "lucide-react";
 import { lazy, Suspense, useState, type ReactNode } from "react";
@@ -9,7 +9,7 @@ import { useKeyboardOpen } from "@/components/shell/browser";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/shell/menu";
 import { useShell } from "@/components/shell/shell-context";
 import { TopicsIcon } from "@/components/topics/rail";
-import { useTopics } from "@novogent/core/queries";
+import { useTopics } from "@helpovi/core/queries";
 import { useStartTopic } from "@/components/topics/use-topics";
 
 import { useChatPlace } from "./pane";

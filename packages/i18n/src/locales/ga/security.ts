@@ -43,7 +43,7 @@ export const security: Translated = {
   authenticator: {
     title: "Aip fíordheimhnithe",
     footer:
-      "Tar éis do phasfhocail, iarrann Novogent an cód a thaispeánann aip ar do ghuthán. Ní theastaíonn cód le paseochair.",
+      "Tar éis do phasfhocail, iarrann Helpovi an cód a thaispeánann aip ar do ghuthán. Ní theastaíonn cód le paseochair.",
     on: "Ar siúl",
     off: "Múchta",
     needsPassword: "Socraigh pasfhocal ar dtús. Ní theastaíonn cód le paseochair.",
@@ -62,12 +62,12 @@ export const security: Translated = {
     download: "Íoslódáil",
     share: "Sábháil nó comhroinn",
     saved: "Shábháil mé iad",
-    fileName: "novogent-coid-chultaca",
-    appTitle: "Cuir Novogent le d’aip",
+    fileName: "helpovi-coid-chultaca",
+    appTitle: "Cuir Helpovi le d’aip",
     appBody:
       "Scan é seo leis an aip fíordheimhnithe, ansin scríobh na sé dhigit a thaispeánann sí.",
     appHere:
-      "Cuir Novogent leis an aip fíordheimhnithe ar an nguthán seo, ansin scríobh na sé dhigit a thaispeánann sí.",
+      "Cuir Helpovi leis an aip fíordheimhnithe ar an nguthán seo, ansin scríobh na sé dhigit a thaispeánann sí.",
     openApp: "Oscail san aip",
     noApp:
       "Ní ghlacann aon aip ar an nguthán seo leis an eochair. Cóipeáil í agus cuir leis de láimh í.",
@@ -85,18 +85,18 @@ export const security: Translated = {
     scan: "Scan an cód seo le do ghuthán. Oibríonn sé uair amháin, ar feadh cúig nóiméad, agus logálann sé an guthán isteach mar thú féin, mar sin ná taispeáin d’aon duine eile é.",
     done: "Tá do ghuthán logáilte isteach.",
     unreachable:
-      "Ní féidir le guthán teacht ar an Novogent seo fós, mar ní fhreagraíonn sé ach ar a ríomhaire féin. Tá an t-úinéir in ann é sin a athrú faoi Socruithe > Cianrochtain.",
+      "Ní féidir le guthán teacht ar an Helpovi seo fós, mar ní fhreagraíonn sé ach ar a ríomhaire féin. Tá an t-úinéir in ann é sin a athrú faoi Socruithe > Cianrochtain.",
     failed:
       "Níorbh fhéidir an cód a chruthú. Féach an bhfuil ceangal agat agus bain triail eile as.",
   },
   devices: {
-    phoneApp: "Aip ghutháin Novogent",
+    phoneApp: "Aip ghutháin Helpovi",
     title: "Gléasanna",
     footer:
       "Má logálann tú gléas amach, ní bheidh rochtain aige go dtí go logálfar isteach arís air.",
     thisDevice: "An gléas seo",
     lastActive: "Úsáid dheireanach: {{time}}",
-    desktop: "Aip deisce Novogent",
+    desktop: "Aip deisce Helpovi",
     unknown: "Gléas anaithnid",
     signOut: "Logáil amach",
     signOutOthers: "Logáil gach gléas eile amach",

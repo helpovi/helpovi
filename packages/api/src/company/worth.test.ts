@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { routineWatch } from "@novogent/db/schema/waiting";
-import { workUsage } from "@novogent/db/schema/work-usage";
-import { createTestDatabase } from "@novogent/db/testing";
+import { routineWatch } from "@helpovi/db/schema/waiting";
+import { workUsage } from "@helpovi/db/schema/work-usage";
+import { createTestDatabase } from "@helpovi/db/testing";
 
 import type { Routine } from "../schemas/routines";
 import { beginOpenings, leaveWorth, noteOpening, setWorth, worthALook } from "./worth";

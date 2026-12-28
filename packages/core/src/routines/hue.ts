@@ -1,4 +1,4 @@
-import { fnv1a } from "@novogent/tokens";
+import { fnv1a } from "@helpovi/tokens";
 
 /** The data palette's hues a routine can take; the eighth is red, which says a run failed. */
 const HUES = 7;

@@ -1,6 +1,6 @@
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { routineHookSecret } from "@novogent/db/schema/routines";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { routineHookSecret } from "@helpovi/db/schema/routines";
 import { and, asc, eq, sql } from "drizzle-orm";
 
 interface RoutineRef {

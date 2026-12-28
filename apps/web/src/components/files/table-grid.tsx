@@ -1,8 +1,8 @@
-import { cellAddress, cellAt } from "@novogent/core";
-import { usePlaceText } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { cellAddress, cellAt } from "@helpovi/core";
+import { usePlaceText } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { MessageSquarePlus } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";

@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Ekki er hægt að sækja líkönin núna. Athugaðu hvort Hermes sé í gangi og reyndu aftur.",
-  readOnly: "Aðeins sá sem setti Novogent upp getur breytt líkönum og þjónustum.",
+  readOnly: "Aðeins sá sem setti Helpovi upp getur breytt líkönum og þjónustum.",
   defaultTitle: "Sjálfgefið líkan",
   defaultNone: "Ekkert enn",
   defaultFooter:
@@ -148,7 +148,7 @@ export const accounts: Translated = {
     credentialsTitle: "Lyklar og reikningar",
     credentialsFooter:
       "Hermes notar þetta fyrir {{name}}. Þegar hámarki er náð á einum stað tekur sá næsti sjálfkrafa við.",
-    credentialsNone: "Sett upp utan Novogent og því stjórnað þaðan.",
+    credentialsNone: "Sett upp utan Helpovi og því stjórnað þaðan.",
     account: "Innskráður reikningur",
     credentialState: {
       ok: "Tilbúinn",
@@ -211,7 +211,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Bottar á þessari tölvu geta ekki notað líkön þjónustunnar fyrr en þú tengir hana aftur.",
   disconnectBodyCurrent:
-    "{{bot}} notar þessa þjónustu núna. Novogent skiptir yfir í aðra þjónustu sem þú hefur tengt.",
+    "{{bot}} notar þessa þjónustu núna. Helpovi skiptir yfir í aðra þjónustu sem þú hefur tengt.",
   disconnectFailed: "Ekki tókst að aftengja {{name}}. Reyndu aftur.",
   disconnected: "Aftengt: {{name}}",
   pictures: "Leyfa Bottum að búa til myndir",
@@ -280,7 +280,7 @@ export const accounts: Translated = {
     hide: "Fela lykil",
     getAt: "Fá lykil á {{host}}",
     privacy:
-      "Lykillinn fer í Hermes á tölvunni sem þú ert að setja upp. Novogent sýnir hann aldrei aftur.",
+      "Lykillinn fer í Hermes á tölvunni sem þú ert að setja upp. Helpovi sýnir hann aldrei aftur.",
     connect: "Tengja",
     checking: "Prófar lykilinn…",
     rejected: "Lykillinn virkaði ekki. Athugaðu hann og reyndu aftur.",

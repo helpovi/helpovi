@@ -1,7 +1,7 @@
 {
   "format": 1,
   "kind": "role",
-  "publisher": "novogent",
+  "publisher": "helpovi",
   "id": "finance",
   "version": "1.2.0",
   "needs": "0.0.8",

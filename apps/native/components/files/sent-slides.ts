@@ -1,4 +1,4 @@
-import type { SlidesView } from "@novogent/api/schemas/documents";
+import type { SlidesView } from "@helpovi/api/schemas/documents";
 import { File } from "expo-file-system";
 
 import { LocalFile, useUploadClient } from "@/lib/upload";

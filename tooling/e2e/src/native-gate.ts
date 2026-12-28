@@ -2,7 +2,7 @@ import { createServer, request as ask, type IncomingMessage, type ServerResponse
 import type { AddressInfo, Socket } from "node:net";
 import { connect } from "node:net";
 
-/** What the stand-in says of Novogent's own update; the release channel is never asked. */
+/** What the stand-in says of Helpovi's own update; the release channel is never asked. */
 const NEXT = "99.0.0";
 const HOUR = 3_600_000;
 /** The test server restarts in under a second; a real installation takes longer, and the page shows it. */
@@ -20,7 +20,7 @@ export interface Gate {
 /**
  * A second address of the run's server, as a home address stands beside the one outside; the server
  * is told of it at its start. It hands everything on as it came, the live socket too, but answers for
- * Novogent's updates itself: the test server is no installation and installs nothing. An install
+ * Helpovi's updates itself: the test server is no installation and installs nothing. An install
  * there restarts the real server.
  */
 export async function closedGate(): Promise<Gate> {

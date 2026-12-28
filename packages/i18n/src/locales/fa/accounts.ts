@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "ربات پیش‌فرض",
   },
   loadError: "مدل‌ها بارگذاری نشد. مطمئن شوید Hermes در حال اجراست و دوباره امتحان کنید.",
-  readOnly: "فقط کسی که Novogent را راه‌اندازی کرده می‌تواند مدل‌ها و سرویس‌ها را تغییر دهد.",
+  readOnly: "فقط کسی که Helpovi را راه‌اندازی کرده می‌تواند مدل‌ها و سرویس‌ها را تغییر دهد.",
   defaultTitle: "مدل پیش‌فرض",
   defaultNone: "هنوز انتخاب نشده",
   defaultFooter:
@@ -146,7 +146,7 @@ export const accounts: Translated = {
     credentialsTitle: "کلیدها و حساب‌ها",
     credentialsFooter:
       "Hermes برای {{name}} از این‌ها استفاده می‌کند. وقتی سقف یکی پر شود، خودش سراغ بعدی می‌رود.",
-    credentialsNone: "بیرون از Novogent راه‌اندازی شده و همان‌جا مدیریت می‌شود.",
+    credentialsNone: "بیرون از Helpovi راه‌اندازی شده و همان‌جا مدیریت می‌شود.",
     account: "حساب واردشده",
     credentialState: {
       ok: "آماده",
@@ -206,7 +206,7 @@ export const accounts: Translated = {
   disconnectTitle: "اتصال {{name}} قطع شود؟",
   disconnectBody: "تا وقتی دوباره متصلش نکنید، ربات‌های این کامپیوتر به مدل‌هایش دسترسی ندارند.",
   disconnectBodyCurrent:
-    "{{bot}} همین حالا از آن استفاده می‌کند. Novogent سرویس {{bot}} را به یکی دیگر از سرویس‌های متصل تغییر می‌دهد.",
+    "{{bot}} همین حالا از آن استفاده می‌کند. Helpovi سرویس {{bot}} را به یکی دیگر از سرویس‌های متصل تغییر می‌دهد.",
   disconnectFailed: "اتصال {{name}} قطع نشد. دوباره امتحان کنید.",
   disconnected: "اتصال {{name}} قطع شد",
   pictures: "اجازهٔ ساخت تصویر به ربات‌ها",
@@ -274,7 +274,7 @@ export const accounts: Translated = {
     hide: "پنهان کردن کلید",
     getAt: "دریافت کلید از {{host}}",
     privacy:
-      "کلید به Hermes روی کامپیوتری می‌رود که راه‌اندازی می‌کنید. Novogent دیگر آن را نشان نمی‌دهد.",
+      "کلید به Hermes روی کامپیوتری می‌رود که راه‌اندازی می‌کنید. Helpovi دیگر آن را نشان نمی‌دهد.",
     connect: "متصل کردن",
     checking: "در حال بررسی کلید…",
     rejected: "این کلید کار نکرد. آن را بررسی کنید و دوباره امتحان کنید.",

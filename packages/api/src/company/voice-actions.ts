@@ -1,4 +1,4 @@
-import { audio, BotConnection, type HermesHub } from "@novogent/hermes";
+import { audio, BotConnection, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { MAX_UPLOAD_BYTES, transfer, transferCommand, Transfers } from "../files/attachments";

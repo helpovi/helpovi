@@ -1,10 +1,5 @@
 import { useBotModelSearch } from "@/components/settings/model-home";
-import type {
-  ModelInfo,
-  ModelOptions,
-  ModelPick,
-  ModelWarning,
-} from "@novogent/api/schemas/models";
+import type { ModelInfo, ModelOptions, ModelPick, ModelWarning } from "@helpovi/api/schemas/models";
 import {
   arrangeModels,
   MODEL_SEARCH_FROM,
@@ -12,19 +7,19 @@ import {
   pinKey,
   prettyModel,
   samePick,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants, iconButtonVariants } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
-import { Spinner } from "@novogent/ui/components/spinner";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants, iconButtonVariants } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Check, ChevronDown, Pin, Search } from "lucide-react";
 import { useState, type KeyboardEvent } from "react";
 
 import { useBackAt } from "@/components/settings/plan-line";
 import { EmptyState } from "@/components/states";
-import { useModelPrice, useOwner, usePinModel } from "@novogent/core/queries";
+import { useModelPrice, useOwner, usePinModel } from "@helpovi/core/queries";
 
 /** A choice above every model, such as Automatic or "Same as Ada". */
 export interface LeadChoice {

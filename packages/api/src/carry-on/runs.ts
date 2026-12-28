@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { botAction } from "@novogent/db/schema/actions";
-import { wentOn } from "@novogent/db/schema/carry-on";
+import type { Database } from "@helpovi/db";
+import { botAction } from "@helpovi/db/schema/actions";
+import { wentOn } from "@helpovi/db/schema/carry-on";
 import { and, eq, gt, lt } from "drizzle-orm";
 
 import { RUN_SETTLED_MS } from "../claims/desk";

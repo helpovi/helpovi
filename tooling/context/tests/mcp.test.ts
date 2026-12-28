@@ -32,7 +32,7 @@ beforeAll(async () => {
 
 describe("ctx MCP server", () => {
   it("exposes every ctx command as a described ctx_ tool", async () => {
-    expect(client.getServerVersion()?.name).toBe("novogent-ctx");
+    expect(client.getServerVersion()?.name).toBe("helpovi-ctx");
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name).sort();
     expect(names).toEqual([

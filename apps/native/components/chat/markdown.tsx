@@ -1,5 +1,5 @@
-import { RawText as Text } from "@novogent/ui-native/components/text";
-import { useTextScale } from "@novogent/ui-native/large-text";
+import { RawText as Text } from "@helpovi/ui-native/components/text";
+import { useTextScale } from "@helpovi/ui-native/large-text";
 import {
   type Block,
   type CalloutKind,
@@ -9,12 +9,12 @@ import {
   plainText,
   tableCsv,
   tableMarkdown,
-} from "@novogent/core";
-import { useHighlightedCode } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon, type IconTone } from "@novogent/ui-native/components/icon";
-import { Sheet } from "@novogent/ui-native/components/sheet";
+} from "@helpovi/core";
+import { useHighlightedCode } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon, type IconTone } from "@helpovi/ui-native/components/icon";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
 import {
   Check,
   ChevronDown,
@@ -64,7 +64,7 @@ type Notes = Extract<Block, { t: "notes" }>["items"];
 const OpenNote = createContext<(n: number) => void>(() => undefined);
 
 /**
- * A Bot's Markdown, drawn from Novogent's own tree: nothing in it becomes markup. `at` is when it
+ * A Bot's Markdown, drawn from Helpovi's own tree: nothing in it becomes markup. `at` is when it
  * was written, so its views draw as they stood then; without it they draw as they stand now.
  */
 export const Markdown = memo(function Markdown({

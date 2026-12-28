@@ -1,5 +1,5 @@
-import type { BotChoice } from "@novogent/core/queries";
-import { hueForBot } from "@novogent/tokens";
+import type { BotChoice } from "@helpovi/core/queries";
+import { hueForBot } from "@helpovi/tokens";
 
 import { BotFace } from "@/components/bot-face";
 

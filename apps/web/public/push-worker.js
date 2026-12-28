@@ -1,4 +1,4 @@
-// Notifications in Novogent's service worker, loaded into the worker the build generates
+// Notifications in Helpovi's service worker, loaded into the worker the build generates
 // (vite.config.ts, workbox `importScripts`). The server writes every note in the device's
 // language and sends it as an encrypted push. The device id belongs to one company and sign-in.
 
@@ -13,11 +13,11 @@
 /** @param {unknown} value */
 const text = (value) => (typeof value === "string" ? value : "");
 
-const openingCache = "novogent-opening-v2";
+const openingCache = "helpovi-opening-v2";
 
 // Before device-bound payloads, a kept tap could be taken by the next person to sign in.
 self.addEventListener("activate", (event) => {
-  event.waitUntil(caches.delete("novogent-opening").catch(() => false));
+  event.waitUntil(caches.delete("helpovi-opening").catch(() => false));
 });
 
 /** Recheck with the current cookie even if the notification arrived before sign-out. */
@@ -52,7 +52,7 @@ const actionsOf = (value) => {
 };
 
 // Remember only delivery ids, through the longest push lifetime, even across a worker restart.
-const recentKey = "/novogent-deliveries";
+const recentKey = "/helpovi-deliveries";
 const lifetime = 24 * 60 * 60_000;
 let recent = new Map();
 let delivery = Promise.resolve();
@@ -77,7 +77,7 @@ const show = async (note) => {
   const decision = text(note.decision);
   const call = text(note.call);
   const actions = decision || call ? actionsOf(note.actions) : [];
-  await self.registration.showNotification(text(note.title) || "Novogent", {
+  await self.registration.showNotification(text(note.title) || "Helpovi", {
     body: text(note.body),
     ...(tag ? { tag, renotify: true } : {}),
     silent: note.silent === true,
@@ -141,7 +141,7 @@ const keepOpening = async (request) => {
   try {
     const cache = await caches.open(openingCache);
     await cache.put(
-      "/novogent-opening",
+      "/helpovi-opening",
       new Response(JSON.stringify(request), {
         headers: { "content-type": "application/json" },
       }),
@@ -166,7 +166,7 @@ const openPage = async (request) => {
     app[0] ||
     (await self.clients.openWindow("/"));
   if (!open) return;
-  open.postMessage({ type: "novogent:open", fallback: kept ? undefined : request });
+  open.postMessage({ type: "helpovi:open", fallback: kept ? undefined : request });
   // A home-screen app in the background on iOS refuses the focus; the tap brings it forward.
   return open.focus().catch(() => undefined);
 };
@@ -204,7 +204,7 @@ self.addEventListener("notificationclick", (event) => {
 self.addEventListener("pushsubscriptionchange", (event) => {
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
-      for (const client of windows) client.postMessage({ type: "novogent:resubscribe" });
+      for (const client of windows) client.postMessage({ type: "helpovi:resubscribe" });
     }),
   );
 });

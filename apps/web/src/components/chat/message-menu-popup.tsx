@@ -1,11 +1,6 @@
-import { postponeChoices } from "@novogent/core";
-import {
-  reminderText,
-  ReplyNotesContext,
-  useRemind,
-  useSaveMessages,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { postponeChoices } from "@helpovi/core";
+import { reminderText, ReplyNotesContext, useRemind, useSaveMessages } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import {
   AlarmClock,
   BookmarkPlus,

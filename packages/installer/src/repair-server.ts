@@ -1,4 +1,4 @@
-import type { Language } from "@novogent/i18n/catalog";
+import type { Language } from "@helpovi/i18n/catalog";
 
 import { layoutOf } from "./layout";
 import { repair, type RepairResult } from "./repair";
@@ -8,7 +8,7 @@ import { createTranslate } from "./strings";
 import { NeedsAnswer, type Ui } from "./ui";
 
 // The server's side of repairing its own connection to Hermes (Settings, Server): the steps of
-// `novogent repair`, unattended, where every message becomes a line for the page.
+// `helpovi repair`, unattended, where every message becomes a line for the page.
 
 export { sharedCompanions } from "./impact";
 export { sharesRuntime } from "./workspaces";

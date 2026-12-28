@@ -1,7 +1,7 @@
-import type { Database } from "@novogent/db";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { STARTS_LIMIT, unattendedStart, workHour, workLimit } from "@novogent/db/schema/limits";
-import { workHold } from "@novogent/db/schema/waiting";
+import type { Database } from "@helpovi/db";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { STARTS_LIMIT, unattendedStart, workHour, workLimit } from "@helpovi/db/schema/limits";
+import { workHold } from "@helpovi/db/schema/waiting";
 import { and, asc, desc, eq, gt, gte, inArray, lt, min, sql } from "drizzle-orm";
 
 import type { Access } from "../access/access";

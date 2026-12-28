@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { userAppearance } from "@novogent/db/schema/appearance";
+import type { Database } from "@helpovi/db";
+import { userAppearance } from "@helpovi/db/schema/appearance";
 import { ORPCError } from "@orpc/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";

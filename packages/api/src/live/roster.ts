@@ -15,7 +15,7 @@ import {
   type HermesHub,
   type RosterProfile,
   type Topic,
-} from "@novogent/hermes";
+} from "@helpovi/hermes";
 
 import { nameToTake, toBot } from "../bot-record";
 import { readBoard } from "../company/board";
@@ -207,7 +207,7 @@ const atWork = (worker: Worker | null | undefined, now: number) => {
   return Boolean(worked && now - worked * 1000 < WORKER_FRESH_MS);
 };
 
-/** The routine a run belongs to: its name and, for one of Novogent's reviews, which review. */
+/** The routine a run belongs to: its name and, for one of Helpovi's reviews, which review. */
 interface RunRoutine {
   name: string;
   review: ReviewKind | null;
@@ -833,7 +833,7 @@ export class RosterWatch {
   }
 
   /**
-   * Sections in order: Novogent's list on the main profile, then any section only its Bots know of
+   * Sections in order: Helpovi's list on the main profile, then any section only its Bots know of
    * (made in another app). A section takes the name its Bots carry when they all agree on one.
    */
   private sections(): Section[] {

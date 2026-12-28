@@ -1,4 +1,4 @@
-import { useTranslation } from "@novogent/i18n";
+import { useTranslation } from "@helpovi/i18n";
 import { Video } from "lucide-react";
 
 import { useBotRights } from "@/components/bot-page/rights";

@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Slepptu hér",
   cardMenu: "Valkostir: {{title}}",
   loadError: "Ekki tókst að sækja töfluna.",
-  unreachable: "Ekkert samband við töfluna núna. Novogent heldur áfram að reyna.",
+  unreachable: "Ekkert samband við töfluna núna. Helpovi heldur áfram að reyna.",
   offline: "Ekki næst í allar töflur. Einhver verkefni gæti vantað á listann.",
   tasksUnavailable: "Verkefni ekki tiltæk",
   unknownBot: "Óþekktur Botti",
@@ -309,7 +309,7 @@ export const board: Translated = {
       "Sent til baka. Afturköllun setur verkefnin aftur á sinn stað en heldur ekki áfram vinnu sem var stöðvuð.",
     undone: "Verkefnin eru aftur á sínum stað",
     undoUnread:
-      "Þessu verkefni er aftur lokið. Novogent sá ekki hvaða síðari verkefni byrjuðu upp á nýtt, svo skoðaðu töfluna.",
+      "Þessu verkefni er aftur lokið. Helpovi sá ekki hvaða síðari verkefni byrjuðu upp á nýtt, svo skoðaðu töfluna.",
     undoPart_one: "Ekki tókst að setja {{count}} verkefni til baka. Skoðaðu það á töflunni.",
     undoPart_other: "Ekki tókst að setja {{count}} verkefni til baka. Skoðaðu þau á töflunni.",
   },

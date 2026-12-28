@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Configurer des ordinateurs pour vos Bots",
     body: "Chaque Bot reçoit son propre petit bureau sur le serveur : environ 200 Mo, à installer une seule fois. Vous pourrez ensuite regarder les Bots travailler et prendre la main quand ils ont besoin de vous.",
     member:
-      "{{name}} n’a pas encore d’ordinateur. La personne qui a installé Novogent peut l’ajouter depuis cette page.",
+      "{{name}} n’a pas encore d’ordinateur. La personne qui a installé Helpovi peut l’ajouter depuis cette page.",
     whatTitle: "Ce qui est installé",
     what: "Un écran virtuel et un bureau léger (TigerVNC et Xfce), depuis le gestionnaire de paquets du serveur. Rien ne s’exécute tant que l’ordinateur d’un Bot n’est pas allumé.",
     start: "Configurer",
@@ -186,7 +186,7 @@ export const computer: Translated = {
     needs: {
       docker: "Docker ou Podman doit être installé et fonctionner sur le serveur.",
       dockerUnreachable:
-        "Docker est injoignable depuis l’endroit où fonctionne Novogent, par exemple un conteneur qui n’a pas son propre Docker.",
+        "Docker est injoignable depuis l’endroit où fonctionne Helpovi, par exemple un conteneur qui n’a pas son propre Docker.",
       ssh: "Il faut l’adresse de l’autre ordinateur et le nom d’utilisateur pour s’y connecter.",
       modal: "Il faut une clé de compte Modal sur le serveur.",
       daytona: "Il faut une clé de compte Daytona sur le serveur.",

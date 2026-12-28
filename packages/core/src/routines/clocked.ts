@@ -1,5 +1,5 @@
-import { cronFields, cronOnDay } from "@novogent/api/schemas/cron-line";
-import type { Schedule } from "@novogent/api/schemas/routines";
+import { cronFields, cronOnDay } from "@helpovi/api/schemas/cron-line";
+import type { Schedule } from "@helpovi/api/schemas/routines";
 
 import { weekdayOf } from "../reader-clock.ts";
 

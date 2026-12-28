@@ -45,7 +45,7 @@ export const call: Translated = {
     notAsked: "我没让它打电话",
     notAskedDone: "{{name}} 不会再以“你要求过”为由给你打电话。你可以在“设置”中重新允许。",
     over: "这个来电已经结束。",
-    failed: "操作没有传到 Novogent，请重试。",
+    failed: "操作没有传到 Helpovi，请重试。",
   },
   why: {
     question: "我需要你的回答才能继续。",

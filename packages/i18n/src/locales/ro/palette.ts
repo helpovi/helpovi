@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "ține minte honcho amintire uitare memorie",
       server: "hermes diagnosticare stocare disc actualizare server",
       deleted: "coș gunoi anulează readu restaurare șterse",
-      about: "novogent versiune licență noutăți despre",
+      about: "helpovi versiune licență noutăți despre",
     },
     home: "acasă început pagina principală listă conversații chat",
     settings: "preferințe aspect opțiuni setări",

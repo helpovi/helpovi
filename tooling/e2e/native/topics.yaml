@@ -1,6 +1,6 @@
 # Topics: one started on the phone and read on another device, a branch from one of its messages, and
 # a search that opens a message in another topic.
-appId: com.novogent.bot
+appId: com.helpovi.bot
 ---
 - launchApp:
     clearState: true

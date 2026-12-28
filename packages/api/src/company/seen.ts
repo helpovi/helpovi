@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { chatSeen } from "@novogent/db/schema/seen";
+import type { Database } from "@helpovi/db";
+import { chatSeen } from "@helpovi/db/schema/seen";
 import { eq, sql } from "drizzle-orm";
 
 import { MARKED_UNREAD, type ReadMark, type SeenMarks } from "../schemas/seen";

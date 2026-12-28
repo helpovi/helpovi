@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Släpp här",
   cardMenu: "Alternativ för ”{{title}}”",
   loadError: "Det gick inte att läsa tavlan.",
-  unreachable: "Tavlan går inte att nå just nu. Novogent fortsätter att försöka.",
+  unreachable: "Tavlan går inte att nå just nu. Helpovi fortsätter att försöka.",
   offline: "Några tavlor går inte att nå. Listan kan sakna uppgifter.",
   tasksUnavailable: "Uppgifterna är inte tillgängliga",
   unknownBot: "Okänd Bot",
@@ -307,7 +307,7 @@ export const board: Translated = {
       "Tillbakaskickad. Ångra lägger tillbaka uppgifterna där de var, men återupptar inte arbete som stoppats.",
     undone: "Uppgifterna är tillbaka där de var",
     undoUnread:
-      "Uppgiften är klar igen. Novogent kunde inte se vilka senare uppgifter som börjat om, så titta på tavlan.",
+      "Uppgiften är klar igen. Helpovi kunde inte se vilka senare uppgifter som börjat om, så titta på tavlan.",
     undoPart_one: "En uppgift gick inte att lägga tillbaka. Titta på tavlan.",
     undoPart_other: "{{count}} uppgifter gick inte att lägga tillbaka. Titta på tavlan.",
   },

@@ -165,7 +165,7 @@ export const memory: Translated = {
       undated: "{{who}} pašalino paskutinę dieną",
       forgot: "{{who}} pašalino",
       undid: "{{who}} anuliavo pakeitimą",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Anuliuota",
     },
   },
@@ -211,13 +211,13 @@ export const memory: Translated = {
     offSteps:
       "Pirma pasirinkite atminties modelius, tada nustatykite atmintį šiame kompiuteryje arba naudokite jau veikiantį savo „Honcho“.",
     ownHoncho: "Naudoti jau veikiantį savo „Honcho“",
-    offNotAdmin: "Atmintis išjungta. Ją čia įjungti gali „Novogent“ įdiegęs žmogus.",
+    offNotAdmin: "Atmintis išjungta. Ją čia įjungti gali „Helpovi“ įdiegęs žmogus.",
     connect: "Įjungti",
     address: "„Honcho“ adresas",
     addressHint: "Kur pasiekiamas jūsų „Honcho“, pvz., https://honcho.example.com.",
     companyWorkspace: "Bendra „Honcho“ darbo erdvė",
     companyWorkspaceHint:
-      "„Honcho“ darbo erdvė, bendra visiems prie šio „Novogent“ serverio prijungtiems kompiuteriams.",
+      "„Honcho“ darbo erdvė, bendra visiems prie šio „Helpovi“ serverio prijungtiems kompiuteriams.",
     companyKey: "Bendros darbo erdvės raktas",
     privateWorkspace: "Šio kompiuterio darbo erdvė",
     privateWorkspaceHint:
@@ -236,7 +236,7 @@ export const memory: Translated = {
       "Šių darbo erdvių kartu naudoti negalima. Kiekvienai atminties sričiai reikia atskiros.",
     notReachable: "Šiuo adresu joks „Honcho“ neatsako.",
     ownAddress:
-      "Tai „Novogent“ adresas, kuris nurodomas „Honcho“. Įveskite adresą, kuriuo atsako pats „Honcho“.",
+      "Tai „Helpovi“ adresas, kuris nurodomas „Honcho“. Įveskite adresą, kuriuo atsako pats „Honcho“.",
     failed: "Nepavyko įjungti atminties. Bandykite dar kartą.",
     linked: {
       title: "Kiti kompiuteriai",
@@ -345,7 +345,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Atmintis šiame kompiuteryje",
-    body: "„Novogent“ savo kompiuteryje įdiegia „Honcho“ per „Docker“, jį prijungia ir įjungia atmintį. Iš išorės ji visiškai nepasiekiama.",
+    body: "„Helpovi“ savo kompiuteryje įdiegia „Honcho“ per „Docker“, jį prijungia ir įjungia atmintį. Iš išorės ji visiškai nepasiekiama.",
     action: "Nustatyti atmintį",
     again: "Bandyti dar kartą",
     needsModels: "Pirma aukščiau pasirinkite atminties mąstymo ir paieškos modelius.",
@@ -361,27 +361,27 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Šis „Novogent“ veikia be diegimo aplanko, todėl pats „Honcho“ įdiegti negali. Žemiau nurodykite savo „Honcho“.",
+        "Šis „Helpovi“ veikia be diegimo aplanko, todėl pats „Honcho“ įdiegti negali. Žemiau nurodykite savo „Honcho“.",
       unsupported:
-        "„Novogent“ pats įdiegia „Honcho“, jei kompiuteryje veikia „Linux“ arba „macOS“. Šiame kompiuteryje naudokite savo „Honcho“: nurodykite jį žemiau.",
+        "„Helpovi“ pats įdiegia „Honcho“, jei kompiuteryje veikia „Linux“ arba „macOS“. Šiame kompiuteryje naudokite savo „Honcho“: nurodykite jį žemiau.",
       noDocker:
         "Atmintis veikia su „Honcho“ per „Docker“, o šiame kompiuteryje „Docker“ su „Compose“ nėra. Paprašykite pagrindinio Boto nustatyti atmintį arba įdiekite „Docker“ ir patikrinkite dar kartą.",
       dockerStopped: "„Docker“ įdiegta, bet neveikia. Paleiskite ir patikrinkite dar kartą.",
       dockerDenied:
-        "„Docker“ neįsileidžia sistemos paskyros, su kuria veikia „Novogent“. Pridėkite ją prie grupės docker, paleiskite „Novogent“ iš naujo ir patikrinkite dar kartą.",
+        "„Docker“ neįsileidžia sistemos paskyros, su kuria veikia „Helpovi“. Pridėkite ją prie grupės docker, paleiskite „Helpovi“ iš naujo ir patikrinkite dar kartą.",
     },
     problems: {
-      notInstalled: "Šis „Novogent“ veikia be diegimo aplanko.",
-      unsupported: "„Novogent“ pats įdiegia „Honcho“ tik „Linux“ ir „macOS“ sistemose.",
+      notInstalled: "Šis „Helpovi“ veikia be diegimo aplanko.",
+      unsupported: "„Helpovi“ pats įdiegia „Honcho“ tik „Linux“ ir „macOS“ sistemose.",
       noDocker: "Šiame kompiuteryje nėra „Docker“ su „Compose“.",
       dockerStopped: "„Docker“ neveikia. Paleiskite ir bandykite dar kartą.",
-      dockerDenied: "„Docker“ neįsileidžia sistemos paskyros, su kuria veikia „Novogent“.",
+      dockerDenied: "„Docker“ neįsileidžia sistemos paskyros, su kuria veikia „Helpovi“.",
       memoryOn: "Atmintis jau įjungta.",
       noModels: "Pirma pasirinkite atminties mąstymo ir paieškos modelius.",
       portsBusy:
         "Prievadus, kurių šiame kompiuteryje reikia „Honcho“, naudoja kita programa. Atlaisvinkite juos ir bandykite dar kartą.",
       download: "Nepavyko atsisiųsti „Honcho“. Patikrinkite interneto ryšį ir bandykite dar kartą.",
-      start: "„Honcho“ nepasileido. Bandykite dar kartą. Priežastis nurodyta „Novogent“ žurnale.",
+      start: "„Honcho“ nepasileido. Bandykite dar kartą. Priežastis nurodyta „Helpovi“ žurnale.",
       timeout: "„Honcho“ laiku neatsakė. Bandykite dar kartą.",
       connect: "„Honcho“ veikia, bet atminties įjungti nepavyko. Bandykite dar kartą.",
       failed: "Diegimas nutrūko. Bandykite dar kartą.",
@@ -413,7 +413,7 @@ export const memory: Translated = {
     perMillion: "{{price}} už milijoną tokenų",
     reads: "perskaito iki {{tokens}} tokenų",
     sizeNote:
-      "Atmintis ieško vektoriais, kurių dydis yra {{dimensions}}. „Novogent“ pirma išbando pasirinktą modelį ir jį išsaugo tik tada, jei atsakymo dydis toks pat.",
+      "Atmintis ieško vektoriais, kurių dydis yra {{dimensions}}. „Helpovi“ pirma išbando pasirinktą modelį ir jį išsaugo tik tada, jei atsakymo dydis toks pat.",
     typeOne: "Naudoti modelį, kurio nėra sąraše",
     embeddingNote:
       "Rinkitės vieną kartą: tai, kas jau įsiminta, suindeksuota ankstesniu modeliu, o naujasis tai randa prasčiau.",

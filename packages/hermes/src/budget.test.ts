@@ -15,7 +15,7 @@ import {
 import { HermesHub } from "./hub";
 
 async function profile(t: TestContext, name = "ada") {
-  const home = await mkdtemp(join(tmpdir(), "novogent-budget-"));
+  const home = await mkdtemp(join(tmpdir(), "helpovi-budget-"));
   const hub = new HermesHub({ install: { home, bin: "unused", agentDir: "unused" } });
   Object.assign(hub.api, {
     request: async () => ({ profiles: [{ name, path: home, is_default: name === "default" }] }),
@@ -41,7 +41,7 @@ test("a manual pause replacing a budget stop is still in force after resume", as
   const { hub, sentinel } = await profile(t);
   assert.deepEqual(await stopBot(hub, "ada", "limit"), { sentinel: true });
   assert.deepEqual(await stopBot(hub, "ada", "limit"), { sentinel: true });
-  const replacement = JSON.stringify({ reason: "investigating novogent-budget: limit" });
+  const replacement = JSON.stringify({ reason: "investigating helpovi-budget: limit" });
   await writeFile(sentinel, replacement);
   await resumeBot(hub, "ada");
   assert.equal(await readFile(sentinel, "utf8"), replacement);

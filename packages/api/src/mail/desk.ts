@@ -1,10 +1,10 @@
 import { createHash, randomBytes } from "node:crypto";
 
-import { openAccount } from "@novogent/auth/people";
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { botMail, botMailbox, personMail } from "@novogent/db/schema/mail";
-import type { mailAddress, teammates } from "@novogent/hermes";
+import { openAccount } from "@helpovi/auth/people";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { botMail, botMailbox, personMail } from "@helpovi/db/schema/mail";
+import type { mailAddress, teammates } from "@helpovi/hermes";
 import {
   and,
   asc,
@@ -94,8 +94,8 @@ export interface MailSources {
 }
 
 const digestOf = (key: string) => createHash("sha256").update(`mail:${key}`).digest("hex");
-const answerKey = (delivery: string) => `novogent-${delivery}`;
-const ANSWER_ID = /^<novogent-([0-9a-f]{32})@/;
+const answerKey = (delivery: string) => `helpovi-${delivery}`;
+const ANSWER_ID = /^<helpovi-([0-9a-f]{32})@/;
 const newId = () => randomBytes(12).toString("base64url");
 
 /** The person whose mail a delivery brought; undefined for any other delivery. */
@@ -659,7 +659,7 @@ export class MailDesk {
         ...letter,
         address: box.address,
         to: address,
-        key: `novogent-link-${randomBytes(16).toString("hex")}`,
+        key: `helpovi-link-${randomBytes(16).toString("hex")}`,
         answers: null,
         thread: [],
       })

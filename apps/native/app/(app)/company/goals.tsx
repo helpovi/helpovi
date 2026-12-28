@@ -1,9 +1,9 @@
-import type { GoalView } from "@novogent/api/schemas/goals";
-import { useGoals, useReadLine } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton, MainAction } from "@novogent/ui-native/components/button";
-import { Page } from "@novogent/ui-native/components/page";
-import { EmptyState, ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
+import type { GoalView } from "@helpovi/api/schemas/goals";
+import { useGoals, useReadLine } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton, MainAction } from "@helpovi/ui-native/components/button";
+import { Page } from "@helpovi/ui-native/components/page";
+import { EmptyState, ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
 import { router, useLocalSearchParams } from "expo-router";
 import { Info, Pencil, Plus } from "lucide-react-native";
 import { useState } from "react";

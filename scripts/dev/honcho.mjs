@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The development Honcho (scripts/dev/honcho.compose.yaml) for Novogent's memory: `pnpm dev:honcho`
+// The development Honcho (scripts/dev/honcho.compose.yaml) for Helpovi's memory: `pnpm dev:honcho`
 // starts it and waits until its API answers, `pnpm dev:honcho down` stops it and keeps its data,
 // `pnpm dev:honcho status` lists its services.
 //
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const home = join(root, ".dev", "honcho");
 const compose = join(root, "scripts", "dev", "honcho.compose.yaml");
-const port = Number(process.env.NOVOGENT_HONCHO_PORT ?? 5736);
+const port = Number(process.env.HELPOVI_HONCHO_PORT ?? 5736);
 const envFile = join(home, "honcho.env");
 const connectionFile = join(home, "connection.json");
 
@@ -44,7 +44,7 @@ function adminKey(jwtSecret) {
 function docker(args, inherit = true) {
   const result = spawnSync("docker", ["compose", "-f", compose, ...args], {
     stdio: inherit ? "inherit" : "pipe",
-    env: { ...process.env, NOVOGENT_HONCHO_ENV: envFile, NOVOGENT_HONCHO_PORT: String(port) },
+    env: { ...process.env, HELPOVI_HONCHO_ENV: envFile, HELPOVI_HONCHO_PORT: String(port) },
   });
   if (result.error) {
     console.error(`docker could not run: ${result.error.message}`);

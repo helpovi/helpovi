@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { templates } from "@novogent/hermes";
+import { templates } from "@helpovi/hermes";
 import { call } from "@orpc/server";
 
 import { enrollmentFixture } from "../company/enrollment.fixtures";
@@ -113,7 +113,7 @@ test("namesake Bots share their own snapshots and a stopped link stays closed wh
   assert.equal(templates.readTemplate(remaining).instructions, "Office");
 
   t.mock.method(globalThis, "fetch", async () =>
-    Response.json({ kind: "novogent-template", version: 1, files: remaining }),
+    Response.json({ kind: "helpovi-template", version: 1, files: remaining }),
   );
   const install = {
     ...choice,

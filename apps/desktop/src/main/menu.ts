@@ -16,7 +16,7 @@ export interface MenuActions {
   about(): void;
   /** Checks for an update, or installs the one waiting. */
   updates(): void;
-  /** Runs an installer flow for the Novogent on this computer. */
+  /** Runs an installer flow for the Helpovi on this computer. */
   runOnComputer(flow: InstallFlow): void;
 }
 
@@ -37,7 +37,7 @@ export interface MenuOptions {
   companies: readonly MenuCompany[];
   quickChatAccelerator: string;
   showScreenAccelerator: string;
-  /** Whether Novogent is installed on this computer, which the installer's record says. */
+  /** Whether Helpovi is installed on this computer, which the installer's record says. */
   installedHere: boolean;
   /** `install` while an update waits, `check` otherwise, null where this app cannot update. */
   update: "check" | "install" | null;
@@ -66,7 +66,7 @@ export function menuTemplate({
 }: MenuOptions): Item[] {
   const mac = platform === "darwin";
   const front = companies.find((company) => company.front) ?? null;
-  // A company's Novogent is in front, so its pages can open.
+  // A company's Helpovi is in front, so its pages can open.
   const connected = front !== null;
   const settings: Item = {
     id: "settings",
@@ -123,7 +123,7 @@ export function menuTemplate({
     label: t(key),
     click: () => actions.runOnComputer(each),
   });
-  // The Novogent on this computer, run through the same installer as the `novogent` command.
+  // The Helpovi on this computer, run through the same installer as the `helpovi` command.
   const computer: Item = {
     id: "computer",
     label: t("menu.computer"),

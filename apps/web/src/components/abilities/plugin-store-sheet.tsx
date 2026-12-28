@@ -1,9 +1,9 @@
-import type { CatalogPlugin } from "@novogent/api/schemas/abilities";
-import { usePluginInstall, usePluginSearch, useStoreWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Input } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+import type { CatalogPlugin } from "@helpovi/api/schemas/abilities";
+import { usePluginInstall, usePluginSearch, useStoreWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Input } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ChevronLeft, ChevronRight, ExternalLink, Search, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 

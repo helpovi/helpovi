@@ -1,8 +1,8 @@
-import { Icon } from "@novogent/ui-native/components/icon";
-import { ListGroup } from "@novogent/ui-native/components/list";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
-import { useLargeText } from "@novogent/ui-native/large-text";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { ListGroup } from "@helpovi/ui-native/components/list";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
+import { useLargeText } from "@helpovi/ui-native/large-text";
 import { ChevronDown, ChevronUp, type LucideIcon } from "lucide-react-native";
 import { type ReactNode, useState } from "react";
 import { View } from "react-native";

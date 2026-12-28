@@ -1,4 +1,4 @@
-import { documents, folder, type HermesApi } from "@novogent/hermes";
+import { documents, folder, type HermesApi } from "@helpovi/hermes";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { extname, join, posix } from "node:path";
@@ -29,7 +29,7 @@ export async function exportWord(
 ): Promise<{ bytes: Buffer<ArrayBuffer>; leftOut: LeftOut }> {
   const root = api.filesRoot;
   // Hermes's file routes reach only the working folder where there is one.
-  const work = await mkdtemp(join(root ?? tmpdir(), ".novogent-save-"));
+  const work = await mkdtemp(join(root ?? tmpdir(), ".helpovi-save-"));
   try {
     let total = 0;
     let count = 0;

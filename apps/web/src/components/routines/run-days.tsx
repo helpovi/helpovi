@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { ListedRun, RoutineRun } from "@novogent/api/schemas/routines";
-import { readableLine, routineKey, timeHeader } from "@novogent/core";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { ListedRun, RoutineRun } from "@helpovi/api/schemas/routines";
+import { readableLine, routineKey, timeHeader } from "@helpovi/core";
 import {
   rowsByDay,
   runAt,
@@ -8,10 +8,10 @@ import {
   useRoutineWords,
   useRunWords,
   waitingOn,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { cn } from "@helpovi/ui/lib/utils";
 import { TriangleAlert } from "lucide-react";
 import { useId } from "react";
 

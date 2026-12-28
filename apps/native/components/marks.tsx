@@ -1,5 +1,5 @@
-import { hueHex, inkOn } from "@novogent/tokens";
-import { Text } from "@novogent/ui-native/components/text";
+import { hueHex, inkOn } from "@helpovi/tokens";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Image, View } from "react-native";
 import { SvgXml } from "react-native-svg";
 import { ScopedTheme } from "uniwind";
@@ -27,7 +27,7 @@ const decoration = {
   importantForAccessibility: "no-hide-descendants",
 } as const;
 
-/** The workspace's logo on its colour, or Novogent's mark while it has none. */
+/** The workspace's logo on its colour, or Helpovi's mark while it has none. */
 export function WorkspaceMark({
   look,
   size,

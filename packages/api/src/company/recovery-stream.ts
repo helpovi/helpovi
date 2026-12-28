@@ -3,7 +3,7 @@ import type { BigIntStats } from "node:fs";
 import { lstat, open, readdir, statfs, unlink } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
-import { KEEP_FREE_BYTES, type CaptureRequest } from "@novogent/installer/backup";
+import { KEEP_FREE_BYTES, type CaptureRequest } from "@helpovi/installer/backup";
 import { z } from "zod";
 
 import { chunks, dataChunk, fileSummary } from "../files/downloads";

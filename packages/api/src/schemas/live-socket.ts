@@ -9,7 +9,7 @@ export const LIVE_SOCKET_PATH = "/rpc/socket";
  * The origin the phone app names on its requests and sockets. No page can claim it: a browser
  * writes the origin itself, and none has this one.
  */
-export const APP_ORIGIN = "novogent://";
+export const APP_ORIGIN = "helpovi://";
 
 /**
  * The procedures a client calls on its live socket, by dotted path. A stream a page keeps open

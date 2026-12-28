@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { LocalModelsOverview } from "@novogent/api/schemas/local-models";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { LocalModelsOverview } from "@helpovi/api/schemas/local-models";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { nextStep, type SetupIntent } from "./local-models";

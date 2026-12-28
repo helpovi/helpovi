@@ -1,4 +1,4 @@
-import type { Database } from "@novogent/db";
+import type { Database } from "@helpovi/db";
 import { call, ORPCError } from "@orpc/server";
 
 import { currentPerson } from "../access/access";
@@ -42,7 +42,7 @@ const PROBLEMS: Readonly<Record<string, LaterProblem>> = {
   GONE: "gone",
 };
 
-/** Refusals Novogent gives before anything reaches the Bot, and that may pass by themselves. */
+/** Refusals Helpovi gives before anything reaches the Bot, and that may pass by themselves. */
 const PASSING = new Set(["NOT_KEPT_APART"]);
 
 /** What a refusal means for the message; null for one that says nothing about whether it arrived. */

@@ -6,9 +6,9 @@ export const actions: Translated = {
   openNote_other: "Viimeiset {{count}} päivää",
   title: "Mitä {{name}} on tehnyt",
   intro_one:
-    "Työkalut, joita {{name}} on käyttänyt, ja käyttöajat, uusin ensin. Novogent säilyttää vain lyhyen yhteenvedon yhden päivän ajan.",
+    "Työkalut, joita {{name}} on käyttänyt, ja käyttöajat, uusin ensin. Helpovi säilyttää vain lyhyen yhteenvedon yhden päivän ajan.",
   intro_other:
-    "Työkalut, joita {{name}} on käyttänyt, ja käyttöajat, uusin ensin. Novogent säilyttää vain lyhyen yhteenvedon {{count}} päivän ajan.",
+    "Työkalut, joita {{name}} on käyttänyt, ja käyttöajat, uusin ensin. Helpovi säilyttää vain lyhyen yhteenvedon {{count}} päivän ajan.",
   empty_one: "{{name}} ei ole käyttänyt työkaluja viimeisen vuorokauden aikana.",
   empty_other: "{{name}} ei ole käyttänyt työkaluja viimeisten {{count}} päivän aikana.",
   loadFailed: "{{name}}-botin tekemisiä ei voi ladata juuri nyt.",

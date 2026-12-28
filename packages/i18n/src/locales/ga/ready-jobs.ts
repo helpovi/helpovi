@@ -14,7 +14,7 @@ export const readyJobs: Translated = {
     needsCalendar: "Féilire Google ag teastáil",
     signInMail: "Logáil isteach nua ag teastáil don chuntas Gmail",
     signInCalendar: "Logáil isteach nua ag teastáil don fhéilire Google",
-    askOwner: "Iarr ar úinéir den Novogent seo é a cheangal.",
+    askOwner: "Iarr ar úinéir den Helpovi seo é a cheangal.",
     unread: "Níorbh fhéidir na cuntais a sheiceáil",
     done: "Socraithe cheana: {{bots}}",
   },
@@ -110,7 +110,7 @@ export const readyJobs: Translated = {
       "Ar mhaith leat go bhféachfadh an Bot seo trí do chuntais cheangailte anois is arís agus go n-inseodh sé duit cad atá ag fanacht leat?",
     does: "Léann sé an ríomhphost agus an féilire ceangailte agus tarraingíonn sé cárta amháin anuas gach uair ar a mhéad, duitse amháin.",
     never:
-      "Diúltaíonn Novogent do gach rud eile le linn féachana: ní sheolann, ní athraíonn agus ní osclaíonn sé aon suíomh gréasáin. Tá cead aige dréacht a fhágáil i do bhosca poist.",
+      "Diúltaíonn Helpovi do gach rud eile le linn féachana: ní sheolann, ní athraíonn agus ní osclaíonn sé aon suíomh gréasáin. Tá cead aige dréacht a fhágáil i do bhosca poist.",
     cost: "Úsáideann gach féachaint beagán de do chuntas AI, gach lá.",
     often: "Cé mhéad uair sa lá?",
     times_one: "Uair amháin",
@@ -163,17 +163,17 @@ export const readyJobs: Translated = {
     learn: {
       title: "Foghlaim ó ríomhphoist a sheol tú",
       text_one:
-        "Léann Novogent comhrá amháin a d’fhreagair tú, stopann sé agus taispeánann sé duit cad a d’fhoghlaim sé. Coinníonn, athraíonn nó scriosann tú gach cuid. Ní úsáideann aon Bhot rud nár choinnigh tú.",
+        "Léann Helpovi comhrá amháin a d’fhreagair tú, stopann sé agus taispeánann sé duit cad a d’fhoghlaim sé. Coinníonn, athraíonn nó scriosann tú gach cuid. Ní úsáideann aon Bhot rud nár choinnigh tú.",
       text_two:
-        "Léann Novogent {{count}} chomhrá a d’fhreagair tú, stopann sé agus taispeánann sé duit cad a d’fhoghlaim sé. Coinníonn, athraíonn nó scriosann tú gach cuid. Ní úsáideann aon Bhot rud nár choinnigh tú.",
+        "Léann Helpovi {{count}} chomhrá a d’fhreagair tú, stopann sé agus taispeánann sé duit cad a d’fhoghlaim sé. Coinníonn, athraíonn nó scriosann tú gach cuid. Ní úsáideann aon Bhot rud nár choinnigh tú.",
       text_few:
-        "Léann Novogent {{count}} chomhrá a d’fhreagair tú, stopann sé agus taispeánann sé duit cad a d’fhoghlaim sé. Coinníonn, athraíonn nó scriosann tú gach cuid. Ní úsáideann aon Bhot rud nár choinnigh tú.",
+        "Léann Helpovi {{count}} chomhrá a d’fhreagair tú, stopann sé agus taispeánann sé duit cad a d’fhoghlaim sé. Coinníonn, athraíonn nó scriosann tú gach cuid. Ní úsáideann aon Bhot rud nár choinnigh tú.",
       text_many:
-        "Léann Novogent {{count}} gcomhrá a d’fhreagair tú, stopann sé agus taispeánann sé duit cad a d’fhoghlaim sé. Coinníonn, athraíonn nó scriosann tú gach cuid. Ní úsáideann aon Bhot rud nár choinnigh tú.",
+        "Léann Helpovi {{count}} gcomhrá a d’fhreagair tú, stopann sé agus taispeánann sé duit cad a d’fhoghlaim sé. Coinníonn, athraíonn nó scriosann tú gach cuid. Ní úsáideann aon Bhot rud nár choinnigh tú.",
       text_other:
-        "Léann Novogent {{count}} comhrá a d’fhreagair tú, stopann sé agus taispeánann sé duit cad a d’fhoghlaim sé. Coinníonn, athraíonn nó scriosann tú gach cuid. Ní úsáideann aon Bhot rud nár choinnigh tú.",
+        "Léann Helpovi {{count}} comhrá a d’fhreagair tú, stopann sé agus taispeánann sé duit cad a d’fhoghlaim sé. Coinníonn, athraíonn nó scriosann tú gach cuid. Ní úsáideann aon Bhot rud nár choinnigh tú.",
       privacy:
-        "Léann an tseirbhís AI a úsáideann {{bot}} na ríomhphoist seo. Folaíonn Novogent seoltaí, uimhreacha fada agus na hainmneacha a aithníonn sé ar dtús, agus ní choinníonn sé aon ríomhphost.",
+        "Léann an tseirbhís AI a úsáideann {{bot}} na ríomhphoist seo. Folaíonn Helpovi seoltaí, uimhreacha fada agus na hainmneacha a aithníonn sé ar dtús, agus ní choinníonn sé aon ríomhphost.",
       mailbox: "Bosca poist",
       by: "Cé na comhráite?",
       byLabel: "Lipéad",
@@ -199,7 +199,7 @@ export const readyJobs: Translated = {
       ask: "Níl bosca poist ag aon Bhot de do chuid fós. Iarr ar úinéir den spás oibre seo ceann a cheangal.",
       open: "Oscail na ceangail",
       notOwn:
-        "Níl Novogent in ann a dhéanamh amach gur leatsa {{mailbox}}, agus ní féidir ach leis an duine a logáil isteach i mbosca poist cead a thabhairt é a léamh. Más leatsa é, bain é faoi Ceangail agus logáil isteach arís tú féin.",
+        "Níl Helpovi in ann a dhéanamh amach gur leatsa {{mailbox}}, agus ní féidir ach leis an duine a logáil isteach i mbosca poist cead a thabhairt é a léamh. Más leatsa é, bain é faoi Ceangail agus logáil isteach arís tú féin.",
       notOwnAsk:
         "Logáil duine eile isteach sa bhosca poist a úsáideann do chuid Botanna, agus ní féidir ach leis an duine sin cead a thabhairt é a léamh. Is iad úinéirí an spáis oibre seo a cheanglaíonn boscaí poist.",
       nameless:
@@ -252,7 +252,7 @@ export const readyJobs: Translated = {
     forgotten: "Scriosadh gach rud a foghlaimíodh ó do ríomhphost.",
     offer: {
       title: "An chaoi a bhfreagraíonn tú a fhoghlaim?",
-      text: "Tá Novogent in ann 30 comhrá a d’fhreagair tú a léamh, ionas go mbeidh do ghuth féin ar dhréachtaí. Roghnaíonn tú cé acu agus seiceálann tú cad a d’fhoghlaim sé. Léann seirbhís AI an Bhot na ríomhphoist sin.",
+      text: "Tá Helpovi in ann 30 comhrá a d’fhreagair tú a léamh, ionas go mbeidh do ghuth féin ar dhréachtaí. Roghnaíonn tú cé acu agus seiceálann tú cad a d’fhoghlaim sé. Léann seirbhís AI an Bhot na ríomhphoist sin.",
       open: "Féach conas a oibríonn sé",
       notNow: "Ní anois",
     },
@@ -260,9 +260,9 @@ export const readyJobs: Translated = {
       signIn:
         "Tá deireadh leis an logáil isteach sa bhosca poist seo. Logáil isteach arís faoi Ceangail an Bhot.",
       unreadable:
-        "Níor thug an tseirbhís ríomhphoist freagra ab fhéidir le Novogent a léamh. Bain triail eile as.",
+        "Níor thug an tseirbhís ríomhphoist freagra ab fhéidir le Helpovi a léamh. Bain triail eile as.",
       account:
-        "D’fhreagair bosca poist eile seachas an ceann a roghnaigh tú, mar sin stop Novogent agus níor choinnigh sé aon rud.",
+        "D’fhreagair bosca poist eile seachas an ceann a roghnaigh tú, mar sin stop Helpovi agus níor choinnigh sé aon rud.",
       signedOut:
         "Níl cuntas AI an Bhot seo logáilte isteach. Logáil isteach arís faoi Socruithe > Samhlacha.",
       model: "Níor thug seirbhís AI an Bhot freagra inúsáidte. Bain triail eile as.",

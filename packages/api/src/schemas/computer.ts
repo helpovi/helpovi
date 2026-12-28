@@ -135,7 +135,7 @@ export const commandPlaceNameSchema = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,63
 /**
  * One place a Bot's commands can run: the server itself, a container, a cloud sandbox, another
  * computer or one a plugin adds. `label` and `description` are Hermes's English words, for a place
- * Novogent has none of its own for; `detail` is Hermes's note on what it still needs, or where it
+ * Helpovi has none of its own for; `detail` is Hermes's note on what it still needs, or where it
  * runs (`user@host`).
  */
 export const commandPlaceSchema = z.object({

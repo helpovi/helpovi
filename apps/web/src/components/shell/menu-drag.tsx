@@ -1,5 +1,5 @@
-import { placeMenuGroup, placeMenuPage, type MenuSpot } from "@novogent/core";
-import { cn } from "@novogent/ui/lib/utils";
+import { placeMenuGroup, placeMenuPage, type MenuSpot } from "@helpovi/core";
+import { cn } from "@helpovi/ui/lib/utils";
 import type { ReactNode } from "react";
 import { z } from "zod";
 

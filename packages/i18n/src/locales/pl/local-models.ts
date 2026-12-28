@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Uruchom model na konfigurowanym komputerze. To prywatne i bezpłatne, choć wolniejsze niż większość usług online.",
   loadError: "Brak połączenia z Hermesem. Sprawdź, czy działa, i spróbuj ponownie.",
   unsupported: "Ta wersja Hermesa nie może uruchamiać modeli na tym komputerze.",
-  readOnly: "Te modele może zmieniać tylko osoba, która zainstalowała Novogent.",
+  readOnly: "Te modele może zmieniać tylko osoba, która zainstalowała Helpovi.",
   empty: "Hermes nie ma modeli dla tego komputera.",
   machine: "Ten komputer",
   graphics: "Karta graficzna",

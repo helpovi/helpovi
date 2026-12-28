@@ -1,5 +1,5 @@
-import { matchLanguage, useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { matchLanguage, useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useState, type CSSProperties } from "react";
 
 import { ListGroup, Row } from "@/components/settings/list";
@@ -12,7 +12,7 @@ const rise = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
 /**
  * This device's language and look, the Settings controls in the welcome's frame. The language
- * starts as the device's own when Novogent speaks it, else English, and the line under it says
+ * starts as the device's own when Helpovi speaks it, else English, and the line under it says
  * which. Only a change is a choice the account keeps; kept as shown, the language goes on
  * following the device, as it does for anyone who never picks one.
  */

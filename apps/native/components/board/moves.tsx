@@ -1,10 +1,10 @@
-import type { CardStatus } from "@novogent/api/schemas/board";
-import { type CardMove, cardMoves } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import type { MenuAction } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
+import type { CardStatus } from "@helpovi/api/schemas/board";
+import { type CardMove, cardMoves } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import type { MenuAction } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
 import { Archive, ArrowRight, RotateCcw } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";

@@ -1,9 +1,9 @@
-import type { Routine } from "@novogent/api/schemas/routines";
-import { useBotRoutines, useRoutineWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Field } from "@novogent/ui/components/field";
-import { Select } from "@novogent/ui/components/select";
-import { Switch } from "@novogent/ui/components/switch";
+import type { Routine } from "@helpovi/api/schemas/routines";
+import { useBotRoutines, useRoutineWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Field } from "@helpovi/ui/components/field";
+import { Select } from "@helpovi/ui/components/select";
+import { Switch } from "@helpovi/ui/components/switch";
 import { useId } from "react";
 
 /** One line of the routine's page that says whether a run knows the last report, with its switch. */

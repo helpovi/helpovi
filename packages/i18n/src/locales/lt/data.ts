@@ -28,7 +28,7 @@ export const data: Translated = {
     place: "Kur yra",
     file: "{{file}} skiltyje „Failai“",
     app: "Programėlės „{{app}}“ įrašai",
-    outside: "Už „Novogent“ ribų",
+    outside: "Už „Helpovi“ ribų",
     source: "Iš kur gaunama",
     freshAt: "Paskutinį kartą teisinga",
     keeper: "Prižiūri",

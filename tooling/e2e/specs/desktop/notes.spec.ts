@@ -71,7 +71,7 @@ test("what waits for the person reaches the tray, the badge, a native note and q
       const tray = trayState(session);
       expect(tray.tooltip).toMatch(/Bots? needs? you/);
       expect(tray.labels).toEqual(
-        expect.arrayContaining(["Open Novogent", `Chat with ${named(mainId)}`, "Quit Novogent"]),
+        expect.arrayContaining(["Open Helpovi", `Chat with ${named(mainId)}`, "Quit Helpovi"]),
       );
       await info.attach("tray", {
         body: JSON.stringify(tray, null, 2),
@@ -182,9 +182,9 @@ test("what waits for the person reaches the tray, the badge, a native note and q
   await mainWindow.evaluate((window) => window.show());
 
   // The page's language reaches the menus.
-  await page.evaluate(() => window.novogentDesktop?.setLanguage("tr"));
+  await page.evaluate(() => window.helpoviDesktop?.setLanguage("tr"));
   await expect.poll(() => menuLabels(shell as ElectronApplication)).toContain("Düzen");
-  await page.evaluate(() => window.novogentDesktop?.setLanguage("en"));
+  await page.evaluate(() => window.helpoviDesktop?.setLanguage("en"));
   await expect.poll(() => menuLabels(shell as ElectronApplication)).toContain("Edit");
 
   unreached(info, "note-click", "the stand-in notification service does not send a click back");
@@ -238,12 +238,12 @@ test("the person's notification choices shape the desktop notes: hidden text, a 
     // What the page asks the shell to show, read beside the shell's own listener on that channel.
     await app.evaluate(({ ipcMain }) => {
       const sent: unknown[] = [];
-      Object.assign(globalThis, { novogentSent: sent });
-      ipcMain.on("novogent:notify", (_event, note: unknown) => sent.push(note));
+      Object.assign(globalThis, { helpoviSent: sent });
+      ipcMain.on("helpovi:notify", (_event, note: unknown) => sent.push(note));
     });
     const sentNotes = async () => {
       const sent = await app.evaluate(
-        () => (globalThis as { novogentSent?: unknown[] }).novogentSent ?? [],
+        () => (globalThis as { helpoviSent?: unknown[] }).helpoviSent ?? [],
       );
       return sent.flatMap((note) =>
         typeof note === "object" && note !== null && "botId" in note && "body" in note

@@ -4,7 +4,7 @@ import { rpc } from "../../src/account.ts";
 import { unreached } from "../../src/capture.ts";
 import { expect, test } from "../../src/test.ts";
 
-// Backups as the run's owner, on the stack's scratch installation (`NOVOGENT_HOME`): the owner turns
+// Backups as the run's owner, on the stack's scratch installation (`HELPOVI_HOME`): the owner turns
 // them on with a recovery key shown once, the first backup runs (Hermes's own backup of the scratch
 // installation's Hermes home and the stack's database), the server keeps it for download, and a
 // folder it cannot write to is refused. Nothing leaves the machine. Elements are found by id, role
@@ -52,7 +52,7 @@ test("turning backups on shows the key once and makes the first backup, which do
   await confirm.click(ACT);
 
   // The installation record and the server's actual development home differ in smoke.
-  const download = page.locator('a[href*="/api/backups/novogent-backup-"]').first();
+  const download = page.locator('a[href*="/api/backups/helpovi-backup-"]').first();
   await expect(download).toBeVisible({ timeout: 240_000 });
   // "Back up now" returns once the backup ended.
   await expect(page.locator("#backup-last button")).toBeVisible(ACT);
@@ -81,7 +81,7 @@ test("a folder the server cannot write to is refused and nothing changes", async
   const refuse = async (each: Page) => {
     await open(each);
     const form = each.locator("#backup-folder");
-    await form.locator("input").fill("/proc/novogent-backups", ACT);
+    await form.locator("input").fill("/proc/helpovi-backups", ACT);
     await form.locator('button[type="submit"]').click(ACT);
     await expect(form.locator('input[aria-invalid="true"]')).toHaveCount(1, ACT);
   };
@@ -177,5 +177,5 @@ test("the restore section says how to restore on a server nothing restarts, and 
   expect(listed.unread).toEqual([]);
   expect(listed.backups?.[0]?.place).toBe("here");
   expect(listed.backups?.[0]?.complete).toBe(true);
-  expect(listed.backups?.[0]?.name).toMatch(/^novogent-backup-\d{4}-\d{2}-\d{2}-\d{6}\.age$/);
+  expect(listed.backups?.[0]?.name).toMatch(/^helpovi-backup-\d{4}-\d{2}-\d{2}-\d{6}\.age$/);
 });

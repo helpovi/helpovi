@@ -1,5 +1,5 @@
-import type { MailCame } from "@novogent/api/schemas/mail-came";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { MailCame } from "@helpovi/api/schemas/mail-came";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { Mail } from "lucide-react";
 
 import { PersonBubble } from "./bubbles";

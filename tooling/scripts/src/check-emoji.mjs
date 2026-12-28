@@ -10,8 +10,8 @@ const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}\u{FE0F}|\p{Regio
 const BINARY =
   /\.(png|jpe?g|gif|webp|avif|ico|bmp|svgz|woff2?|ttf|otf|eot|pdf|zip|gz|tgz|br|mp[34]|webm|mov|wasm)$/i;
 const SKIPPED = new Set(["pnpm-lock.yaml"]);
-// The one skill Novogent owns, as in check-skills.mjs; every other skill is vendor text it does not edit.
-const OWNED_SKILL = ".agents/skills/novogent/";
+// The one skill Helpovi owns, as in check-skills.mjs; every other skill is vendor text it does not edit.
+const OWNED_SKILL = ".agents/skills/helpovi/";
 
 /** True when the path is outside the check: binary, the lockfile, or a vendor skill. */
 export const isExempt = (path) =>

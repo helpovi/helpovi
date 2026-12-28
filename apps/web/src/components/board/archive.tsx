@@ -1,15 +1,15 @@
-import type { CardView } from "@novogent/api/schemas/board";
+import type { CardView } from "@helpovi/api/schemas/board";
 import {
   useArchivedCards,
   useCardNote,
   useKeepCard,
   useMoveCard,
   useWhen,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button } from "@novogent/ui/components/button";
-import { SearchField } from "@novogent/ui/components/search-field";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button } from "@helpovi/ui/components/button";
+import { SearchField } from "@helpovi/ui/components/search-field";
 import { Link } from "@tanstack/react-router";
 import { Archive, Clock } from "lucide-react";
 import { useState } from "react";

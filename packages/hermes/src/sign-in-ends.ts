@@ -3,7 +3,7 @@ import { z } from "zod";
 import { serviceName } from "./accounts";
 import type { HermesHub } from "./hub";
 
-// Hermes's API reports no date for the end of a model account's sign-in, so Novogent's plugin reads
+// Hermes's API reports no date for the end of a model account's sign-in, so Helpovi's plugin reads
 // it where Hermes and Claude Code keep one (`hermes-plugin/dashboard/sign_in_ends_routes.py`).
 
 const endsSchema = z.object({ ends: z.record(z.string(), z.number().int().positive()) });
@@ -20,7 +20,7 @@ export async function readSignInEnds(
   hub: Pick<HermesHub, "api">,
   services: readonly string[],
 ): Promise<SignInEnd[]> {
-  const { ends } = await hub.api.request("POST", "/api/plugins/novogent/sign-in-ends", {
+  const { ends } = await hub.api.request("POST", "/api/plugins/helpovi/sign-in-ends", {
     body: { services },
     schema: endsSchema,
   });

@@ -46,7 +46,7 @@ export const call: Translated = {
     notAskedDone:
       "{{name}} kan inte längre ringa på din begäran. Du kan tillåta det igen i Inställningar.",
     over: "Samtalet är redan slut.",
-    failed: "Det nådde inte fram till Novogent. Försök igen.",
+    failed: "Det nådde inte fram till Helpovi. Försök igen.",
   },
   why: {
     question: "Jag behöver ditt svar för att komma vidare.",

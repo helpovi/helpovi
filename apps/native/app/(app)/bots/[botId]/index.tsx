@@ -1,4 +1,4 @@
-import { TOPIC_ID_PATTERN } from "@novogent/api/schemas/topic-id";
+import { TOPIC_ID_PATTERN } from "@helpovi/api/schemas/topic-id";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect } from "react";
 

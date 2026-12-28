@@ -1,7 +1,7 @@
-import type { PasswordFailure, PasswordSource } from "@novogent/api/schemas/passwords";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Switch } from "@novogent/ui/components/switch";
+import type { PasswordFailure, PasswordSource } from "@helpovi/api/schemas/passwords";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Switch } from "@helpovi/ui/components/switch";
 import { useState } from "react";
 
 import { SecretField } from "@/components/connections/fields";

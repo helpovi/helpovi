@@ -2,12 +2,12 @@ import type { Translated } from "../../translation";
 
 export const phonePermissions: Translated = {
   camera:
-    "Novogent använder kameran för att skanna en inloggningskod och ta bilder som du skickar till en Bot.",
+    "Helpovi använder kameran för att skanna en inloggningskod och ta bilder som du skickar till en Bot.",
   microphone:
-    "Novogent använder mikrofonen när du spelar in ett röstmeddelande eller pratar med en Bot.",
-  photos: "Novogent läser de foton du väljer att skicka till en Bot.",
-  savePhotos: "Novogent sparar de bilder du vill behålla bland dina foton.",
-  faceId: "Novogent använder Face ID för att låsa upp appen.",
-  localNetwork: "Novogent ansluter till din arbetsyta när den körs i ditt eget nätverk.",
-  news: "Du har nyheter. Öppna Novogent för att se dem.",
+    "Helpovi använder mikrofonen när du spelar in ett röstmeddelande eller pratar med en Bot.",
+  photos: "Helpovi läser de foton du väljer att skicka till en Bot.",
+  savePhotos: "Helpovi sparar de bilder du vill behålla bland dina foton.",
+  faceId: "Helpovi använder Face ID för att låsa upp appen.",
+  localNetwork: "Helpovi ansluter till din arbetsyta när den körs i ditt eget nätverk.",
+  news: "Du har nyheter. Öppna Helpovi för att se dem.",
 };

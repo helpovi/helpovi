@@ -1,10 +1,10 @@
-import type { PendingWrite } from "@novogent/api/schemas/memory";
-import { useLearning, useLearningSwitches, usePendingWrite } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Switch } from "@novogent/ui-native/components/switch";
-import { Text } from "@novogent/ui-native/components/text";
+import type { PendingWrite } from "@helpovi/api/schemas/memory";
+import { useLearning, useLearningSwitches, usePendingWrite } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Switch } from "@helpovi/ui-native/components/switch";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 function WriteCard({ botId, name, write }: { botId: string; name: string; write: PendingWrite }) {

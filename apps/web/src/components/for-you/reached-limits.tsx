@@ -1,7 +1,7 @@
-import { limitStanding } from "@novogent/core";
-import { useReachedLimit, type ReachedLimit } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
+import { limitStanding } from "@helpovi/core";
+import { useReachedLimit, type ReachedLimit } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { CircleAlert } from "lucide-react";
 

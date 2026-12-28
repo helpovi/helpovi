@@ -54,7 +54,7 @@ Let a person create, configure, duplicate, import, and remove a Bot on the inten
 
 ## Scope
 
-Own `botAdmin`, `setup`, `company.joinBot`, Bot creation by chat, `packages/api/src/bot-making.ts`, setup and editor screens, and profile lifecycle in `packages/hermes/src/profiles.ts`. Keep a single owner onboarding and main Bot. Offer placement when more than one home exists. Check availability, allowed profile names, and name uniqueness on the destination. Handle existing profiles created outside Novogent.
+Own `botAdmin`, `setup`, `company.joinBot`, Bot creation by chat, `packages/api/src/bot-making.ts`, setup and editor screens, and profile lifecycle in `packages/hermes/src/profiles.ts`. Keep a single owner onboarding and main Bot. Offer placement when more than one home exists. Check availability, allowed profile names, and name uniqueness on the destination. Handle existing profiles created outside Helpovi.
 
 Apply name, picture, color, role, instructions, answer style, model, tools, shared knowledge, policy, budget, memory, and plugin initialization on the correct host. Preserve weekly activity. Use the existing export contract for duplication and transfer. Keep secrets and sign-ins out of exports. Preserve audit references on removal and prevent deletion of a required main Bot.
 

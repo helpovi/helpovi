@@ -1,6 +1,6 @@
-import { matchLanguage, useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
+import { matchLanguage, useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
 import { getLocales } from "expo-localization";
 import { useState } from "react";
 
@@ -12,7 +12,7 @@ import { StepFrame } from "./step";
 
 /**
  * This phone's language and look, the Settings controls in the welcome's frame. The language starts
- * as the phone's own when Novogent speaks it, else English, and the line under it says which.
+ * as the phone's own when Helpovi speaks it, else English, and the line under it says which.
  */
 export function LookStep({ onContinue }: { onContinue: () => void }) {
   const { t, i18n } = useTranslation();

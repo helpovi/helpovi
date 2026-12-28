@@ -54,15 +54,15 @@ test("a signed macOS app may ask for each device it gives macOS a reason for", (
   }
 });
 
-test("the app carries Novogent's version, which its updates compare against the channel's", () => {
+test("the app carries Helpovi's version, which its updates compare against the channel's", () => {
   const source = readFileSync(
     new URL("../../../../packages/api/src/version.ts", import.meta.url),
     "utf8",
   );
-  assert.equal(manifest.version, /NOVOGENT_VERSION = "([^"]+)"/.exec(source)?.[1]);
+  assert.equal(manifest.version, /HELPOVI_VERSION = "([^"]+)"/.exec(source)?.[1]);
   // The app reads its channel from the app-update.yml electron-builder writes from this.
   assert.equal(manifest.build.publish.provider, "github");
   // The deb's package, its file and the updater's cache folder take this name; the workspace's own
   // name, desktop, would install a system package called "desktop".
-  assert.equal(manifest.build.extraMetadata.name, "novogent-desktop");
+  assert.equal(manifest.build.extraMetadata.name, "helpovi-desktop");
 });

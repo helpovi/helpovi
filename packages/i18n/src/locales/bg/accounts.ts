@@ -8,7 +8,7 @@ export const accounts: Translated = {
   },
   loadError:
     "В момента моделите не могат да се заредят. Проверете дали Hermes работи и опитайте отново.",
-  readOnly: "Само човекът, който е инсталирал Novogent, може да променя моделите и услугите.",
+  readOnly: "Само човекът, който е инсталирал Helpovi, може да променя моделите и услугите.",
   defaultTitle: "Модел по подразбиране",
   defaultNone: "Още няма",
   defaultFooter:
@@ -148,7 +148,7 @@ export const accounts: Translated = {
     credentialsTitle: "Ключове и акаунти",
     credentialsFooter:
       "Hermes използва тези ключове и акаунти за {{name}}. Когато един от тях достигне лимита си, Hermes сам минава на следващия.",
-    credentialsNone: "Настроена е извън Novogent и се управлява оттам.",
+    credentialsNone: "Настроена е извън Helpovi и се управлява оттам.",
     account: "Свързан акаунт",
     credentialState: {
       ok: "Готово за работа",
@@ -209,7 +209,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Ботовете на този компютър няма да могат да използват моделите ѝ, докато не я свържете отново.",
   disconnectBodyCurrent:
-    "{{bot}} я използва в момента. Novogent ще прехвърли {{bot}} на друга услуга, която сте свързали.",
+    "{{bot}} я използва в момента. Helpovi ще прехвърли {{bot}} на друга услуга, която сте свързали.",
   disconnectFailed: "Връзката с услугата {{name}} не се прекъсна. Опитайте отново.",
   disconnected: "Прекъсната връзка: {{name}}",
   pictures: "Ботовете да създават изображения",
@@ -254,7 +254,7 @@ export const accounts: Translated = {
     retry: "Опитай отново",
     done: "Връзката е готова",
     other: "Друг акаунт",
-    pageIntro: "Влезте от страницата на {{name}}. Щом приключите, Novogent ще продължи сам.",
+    pageIntro: "Влезте от страницата на {{name}}. Щом приключите, Helpovi ще продължи сам.",
     openPage: "Към входа на {{name}}",
     pasteTitle: "Страницата не се върна тук?",
     pasteHint:
@@ -279,7 +279,7 @@ export const accounts: Translated = {
     hide: "Скрий ключа",
     getAt: "Вземете ключ от {{host}}",
     privacy:
-      "Ключът отива в Hermes на компютъра, който настройвате. Novogent няма да го покаже повече.",
+      "Ключът отива в Hermes на компютъра, който настройвате. Helpovi няма да го покаже повече.",
     connect: "Свържи",
     checking: "Проверка на ключа…",
     rejected: "Този ключ не работи. Проверете го и опитайте отново.",

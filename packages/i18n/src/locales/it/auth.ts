@@ -4,25 +4,25 @@ export const auth: Translated = {
   signIn: "Accedi",
   signOut: "Esci",
   welcomeBack: "Che bello rivederti",
-  signInHint: "È la prima volta? Chiedi un link di invito a chi ha installato Novogent.",
-  ownerTitle: "Configura Novogent",
+  signInHint: "È la prima volta? Chiedi un link di invito a chi ha installato Helpovi.",
+  ownerTitle: "Configura Helpovi",
   ownerIntro:
     "Qui non c’è ancora nessun altro. Puoi gestire questo spazio di lavoro e invitare altre persone.",
   dataMissing:
-    "Se questo Novogent aveva già un’azienda, fermati qui: i suoi dati non sono collegati a questo server.",
+    "Se questo Helpovi aveva già un’azienda, fermati qui: i suoi dati non sono collegati a questo server.",
   dataMissingCheck:
-    "In questo caso non creare un account qui. Collega di nuovo in /opt/data il volume o la cartella che conteneva l’azienda e riavvia Novogent. La tua azienda torna com’era. Se è un nuovo Novogent, continua qui sotto.",
+    "In questo caso non creare un account qui. Collega di nuovo in /opt/data il volume o la cartella che conteneva l’azienda e riavvia Helpovi. La tua azienda torna com’era. Se è un nuovo Helpovi, continua qui sotto.",
   dataLost:
     "Questo server non conserva i suoi dati. Tutto ciò che contiene si perde quando il server viene aggiornato o sostituito. Collega un volume con nome o una cartella in /opt/data prima di creare l’account.",
   ownerCode: "Codice di configurazione",
   ownerCodeHint:
-    "Il codice mostrato alla fine dell’installazione oppure, in un container, NOVOGENT_OWNER_CODE.",
+    "Il codice mostrato alla fine dell’installazione oppure, in un container, HELPOVI_OWNER_CODE.",
   ownerCodeMissing: "Inserisci il codice di configurazione",
   invitedTitle: "Hai ricevuto un invito",
   invitedIntro: "Crea un account per lavorare con i Bot di questo spazio di lavoro.",
   createAccount: "Crea account",
   toSignIn: "Vai all’accesso",
-  unreachable: "Novogent non risponde al momento.",
+  unreachable: "Helpovi non risponde al momento.",
   name: "Nome",
   email: "Email",
   password: "Password",

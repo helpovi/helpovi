@@ -1,6 +1,6 @@
-import type { Bot } from "@novogent/api/schemas/bots";
-import type { GoalsState, GoalView, ProjectView, WorkItem } from "@novogent/api/schemas/goals";
-import { countsUp, dayKey, goalTrend, type GoalTrend } from "@novogent/core";
+import type { Bot } from "@helpovi/api/schemas/bots";
+import type { GoalsState, GoalView, ProjectView, WorkItem } from "@helpovi/api/schemas/goals";
+import { countsUp, dayKey, goalTrend, type GoalTrend } from "@helpovi/core";
 import {
   goalOwners,
   goalShare,
@@ -19,17 +19,17 @@ import {
   workStatus,
   workTally,
   useSayBot,
-} from "@novogent/core/queries";
-import { joinList, useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Field } from "@novogent/ui-native/components/field";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Card } from "@novogent/ui-native/components/list";
-import { Pressable as Surface } from "@novogent/ui-native/components/pressable";
-import { Menu, Select } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core/queries";
+import { joinList, useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Field } from "@helpovi/ui-native/components/field";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Card } from "@helpovi/ui-native/components/list";
+import { Pressable as Surface } from "@helpovi/ui-native/components/pressable";
+import { Menu, Select } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import {
   ArrowDownRight,
   ArrowRight,

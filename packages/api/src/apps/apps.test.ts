@@ -5,14 +5,14 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createAuth, type Session } from "@novogent/auth";
-import { writeReachIn } from "@novogent/auth/bot-reach";
-import { appVersion } from "@novogent/db/schema/apps";
-import { session } from "@novogent/db/schema/auth";
-import { goal as goalTable, workLink } from "@novogent/db/schema/goals";
-import { botBinding, hermesInstallation } from "@novogent/db/schema/installations";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub } from "@novogent/hermes";
+import { createAuth, type Session } from "@helpovi/auth";
+import { writeReachIn } from "@helpovi/auth/bot-reach";
+import { appVersion } from "@helpovi/db/schema/apps";
+import { session } from "@helpovi/db/schema/auth";
+import { goal as goalTable, workLink } from "@helpovi/db/schema/goals";
+import { botBinding, hermesInstallation } from "@helpovi/db/schema/installations";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
 import { eq } from "drizzle-orm";
 
@@ -43,8 +43,8 @@ let hub: HermesHub;
 let ada: { kind: "bot"; id: string };
 beforeEach(async () => {
   store = createTestDatabase();
-  root = mkdtempSync(join(tmpdir(), "novogent-apps-"));
-  home = mkdtempSync(join(tmpdir(), "novogent-hermes-"));
+  root = mkdtempSync(join(tmpdir(), "helpovi-apps-"));
+  home = mkdtempSync(join(tmpdir(), "helpovi-hermes-"));
   hub = new HermesHub({
     install: { bin: "/nonexistent", agentDir: "/nonexistent", home },
     cwd: root,
@@ -77,7 +77,7 @@ const PAGE = `<!doctype html><html><head><script type="module" src="./app.js"></
 /** An app folder with its manifest and a build, ready to publish. */
 function notesApp(manifest: Record<string, unknown> = {}, page = PAGE) {
   write(
-    "apps/notes/novogent-app.json",
+    "apps/notes/helpovi-app.json",
     JSON.stringify({
       name: "notes",
       title: "Notes",
@@ -151,7 +151,7 @@ test("a publish keeps the build as a version, the same build adds nothing, and a
   assert.equal(first.app.files, 2);
   assert.deepEqual(
     first.app.problems.map((problem) => problem.file),
-    ["index.html", "novogent-app.json"],
+    ["index.html", "helpovi-app.json"],
   );
   assert.equal(
     (
@@ -244,11 +244,11 @@ test("a folder without a manifest, a build or a manifest it can read is refused 
     ),
     (error: unknown) => {
       assert.ok(error instanceof AppRefused);
-      assert.match(error.message, /has no novogent-app\.json/);
+      assert.match(error.message, /has no helpovi-app\.json/);
       return true;
     },
   );
-  write("apps/notes/novogent-app.json", JSON.stringify({ name: "notes", title: "Notes" }));
+  write("apps/notes/helpovi-app.json", JSON.stringify({ name: "notes", title: "Notes" }));
   await assert.rejects(
     desk.publish(
       { db: store.db, hermes: async () => hub },
@@ -260,7 +260,7 @@ test("a folder without a manifest, a build or a manifest it can read is refused 
     /does not exist/,
   );
   write(
-    "apps/notes/novogent-app.json",
+    "apps/notes/helpovi-app.json",
     JSON.stringify({ name: "notes", title: "Notes", colour: 1 }),
   );
   await assert.rejects(
@@ -271,11 +271,11 @@ test("a folder without a manifest, a build or a manifest it can read is refused 
       [],
       ASKER,
     ),
-    /novogent-app\.json: /,
+    /helpovi-app\.json: /,
   );
   // A page is a path below the app's address, never one that leaves it.
   write(
-    "apps/notes/novogent-app.json",
+    "apps/notes/helpovi-app.json",
     JSON.stringify({ name: "notes", title: "Notes", pages: [{ path: "../board", title: "B" }] }),
   );
   await assert.rejects(
@@ -604,17 +604,17 @@ test("a publish needs its caller's own way into the working folder, to the Bot i
 test("only an owner's message publishes a server part, which Hermes runs before the version is kept and reaches as the person", async () => {
   notesApp({ backend: "server" });
   write("apps/notes/server/app.py", "from fastapi import APIRouter\nrouter = APIRouter()\n");
-  const plugin = join(home, "plugins", "novogent-app-notes");
+  const plugin = join(home, "plugins", "helpovi-app-notes");
   const asked: string[] = [];
   let place = "docker";
-  // Hermes at its HTTP boundary: it loads the entry Novogent wrote and serves its state route.
+  // Hermes at its HTTP boundary: it loads the entry Helpovi wrote and serves its state route.
   hub.api.fetch = async (method, path, init) => {
     if (path.endsWith("/orders")) {
       asked.push(`call ${path}`);
-      const person = init?.headers?.["x-novogent-person"];
+      const person = init?.headers?.["x-helpovi-person"];
       return Response.json({
         person: person ? JSON.parse(Buffer.from(person, "base64url").toString()) : null,
-        bot: init?.headers?.["x-novogent-bot"] ?? null,
+        bot: init?.headers?.["x-helpovi-bot"] ?? null,
       });
     }
     if (path.startsWith("/api/tools/terminal/backends")) {
@@ -622,8 +622,8 @@ test("only an owner's message publishes a server part, which Hermes runs before 
       return Response.json({ active: place, backends: [{ name: place, ...row }] });
     }
     asked.push(`${method} ${path}`);
-    if (path.endsWith("/_novogent/state")) {
-      const entry = readFileSync(join(plugin, "dashboard", "novogent_entry.py"), "utf8");
+    if (path.endsWith("/_helpovi/state")) {
+      const entry = readFileSync(join(plugin, "dashboard", "helpovi_entry.py"), "utf8");
       return Response.json({ digest: /^DIGEST = "(\w+)"$/m.exec(entry)?.[1], error: null });
     }
     return Response.json({ ok: true, unchanged: false });
@@ -658,7 +658,7 @@ test("only an owner's message publishes a server part, which Hermes runs before 
   assert.equal(app.backend?.files, 1);
   assert.equal(app.bot, ada.id);
   assert.ok(existsSync(join(plugin, "dashboard", "app.py")));
-  assert.ok(asked.includes("POST /api/dashboard/agent-plugins/novogent-app-notes/enable"));
+  assert.ok(asked.includes("POST /api/dashboard/agent-plugins/helpovi-app-notes/enable"));
 
   const answer = await call(
     appRouter.apps.backend,
@@ -670,7 +670,7 @@ test("only an owner's message publishes a server part, which Hermes runs before 
     person: { id: session.user.id, name: "Test owner", owner: true },
     bot: null,
   });
-  assert.ok(asked.includes("call /api/plugins/novogent-app-notes/orders"));
+  assert.ok(asked.includes("call /api/plugins/helpovi-app-notes/orders"));
 
   const routine = await call(
     appRouter.apps.backend,
@@ -693,7 +693,7 @@ test("only an owner's message publishes a server part, which Hermes runs before 
   assert.equal(await fromPage(), false);
 
   await call(appRouter.apps.remove, { name: "notes" }, { context: asOwner });
-  assert.ok(asked.includes("DELETE /api/dashboard/agent-plugins/novogent-app-notes"));
+  assert.ok(asked.includes("DELETE /api/dashboard/agent-plugins/helpovi-app-notes"));
 });
 
 test("a new app is open to the person who asked for it alone, on every way to it, until they open it to others", async () => {
@@ -821,8 +821,8 @@ test("one HTML file is an app: its name, its styles and what it cannot load come
   );
   const html = await page.text();
   assert.match(html, /^<!doctype html><html><head>/);
-  assert.match(html, /href="novogent-page\.css"/);
-  const styles = row.files["novogent-page.css"];
+  assert.match(html, /href="helpovi-page\.css"/);
+  const styles = row.files["helpovi-page.css"];
   assert.ok(styles);
   assert.match(String(await appDesk(store.db).file(styles.hash)), /\.rounded-2xl/);
 
@@ -830,7 +830,7 @@ test("one HTML file is an app: its name, its styles and what it cannot load come
   write("reports/aylik-satis.html", "<title>Other</title>");
   await assert.rejects(publish("reports/aylik-satis.html"), /is taken by the app published from/);
   const block = (said: object) =>
-    `<script type="application/json" id="novogent-app">${JSON.stringify(said)}</script><p>Hi</p>`;
+    `<script type="application/json" id="helpovi-app">${JSON.stringify(said)}</script><p>Hi</p>`;
   write("reports/aylik-satis.html", block({ name: "sales", title: "Sales" }));
   assert.equal((await publish("reports/aylik-satis.html")).app.title, "Sales");
   write("reports/aylik-satis.html", block({ name: "sales", backend: "server" }));

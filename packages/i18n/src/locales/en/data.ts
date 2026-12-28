@@ -22,7 +22,7 @@ export const data = {
     place: "Where it is",
     file: "{{file}} in Files",
     app: "Records of the app {{app}}",
-    outside: "Outside Novogent",
+    outside: "Outside Helpovi",
     source: "Where it comes from",
     freshAt: "Last right",
     keeper: "Kept by",

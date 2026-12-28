@@ -1,5 +1,5 @@
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
 import type { BetterAuthOptions } from "better-auth";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { and, eq } from "drizzle-orm";
@@ -33,7 +33,7 @@ export interface SignUpProof {
 
 /**
  * Decides, without using anything up, what a sign-up with this proof would create; refuses with an
- * access code otherwise. Where the installation has an owner code (`NOVOGENT_OWNER_CODE`), the
+ * access code otherwise. Where the installation has an owner code (`HELPOVI_OWNER_CODE`), the
  * first account needs it, so a server reachable from elsewhere before its owner signs up cannot be
  * claimed by whoever finds the address first.
  */
@@ -112,7 +112,7 @@ const NAME_MAX = 100;
  * a name as "Member", so nobody gets one; `sign-up.test.ts` in packages/api holds the two together.
  */
 const SERVER_MARK =
-  /^(?:Novogent (?:decision|answer|secret|scan|settings|carry|wait|note)\b|User message$|User sent audio|The user sent|Internal notification)/i;
+  /^(?:Helpovi (?:decision|answer|secret|scan|settings|carry|wait|note)\b|User message$|User sent audio|The user sent|Internal notification)/i;
 
 /** Characters a chat's label drops from a name, which would otherwise hide a mark's beginning. */
 const UNSHOWN = /[\p{Cs}\p{Co}\p{Cn}[\]|@~\s]+/gu;
@@ -138,7 +138,7 @@ function nameOf(value: unknown): string {
   if (SERVER_MARK.test(name.replace(UNSHOWN, " ").trim()))
     throw APIError.from("BAD_REQUEST", {
       code: "NAME_INVALID",
-      message: "This name reads as one of Novogent's own notes",
+      message: "This name reads as one of Helpovi's own notes",
     });
   return name;
 }
@@ -198,7 +198,7 @@ export function accessRules(
             await grantSoleOwner(database);
           },
         },
-        // A person's picture changes only through Novogent's settings.setPicture, which checks it is
+        // A person's picture changes only through Helpovi's settings.setPicture, which checks it is
         // a small raster picture; better-auth's own routes would store any URL every app then loads.
         update: {
           before: async (fields) => {

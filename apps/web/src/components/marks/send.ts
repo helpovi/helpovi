@@ -1,12 +1,12 @@
-import { readFileRef } from "@novogent/api/schemas/file-ref";
+import { readFileRef } from "@helpovi/api/schemas/file-ref";
 import {
   markedFileKey,
   parseSlash,
   type DraftQuote,
   type FileMark,
   type MarkSending,
-} from "@novogent/core";
-import { useMarkedSend as useSend, type MarksSending } from "@novogent/core/queries";
+} from "@helpovi/core";
+import { useMarkedSend as useSend, type MarksSending } from "@helpovi/core/queries";
 import { useCallback } from "react";
 
 import { readChatFile } from "@/components/chat/chat-file";

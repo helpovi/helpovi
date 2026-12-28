@@ -7,7 +7,7 @@ import { contextBridge, ipcRenderer } from "electron";
 import { TRAY_CHANNELS, type TrayPress } from "../shared/tray.ts";
 
 contextBridge.exposeInMainWorld(
-  "novogentTray",
+  "helpoviTray",
   Object.freeze({
     state: () => ipcRenderer.invoke(TRAY_CHANNELS.state),
     drawn: (height: number) => ipcRenderer.send(TRAY_CHANNELS.drawn, height),

@@ -1,5 +1,5 @@
-import type { LearnedFact, ReplyFact } from "@novogent/api/schemas/memory";
-import type { NotesOfReply } from "@novogent/core";
+import type { LearnedFact, ReplyFact } from "@helpovi/api/schemas/memory";
+import type { NotesOfReply } from "@helpovi/core";
 import {
   useDayName,
   useFactOrigin,
@@ -8,9 +8,9 @@ import {
   useReplyFacts,
   useUndoWrote,
   useWroteWords,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { useState } from "react";
 
 import { Sheet } from "@/components/bot-page/sheet";

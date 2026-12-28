@@ -273,7 +273,7 @@ export const company: Translated = {
       "Pašlaik nevar ielādēt lēmumus. Pārbaudiet, vai serveris darbojas, un mēģiniet vēlreiz.",
     search: "Meklēt lēmumu",
     searchHint: "Boti šeit meklē līdzīgus gadījumus, pirms vēršas pie jums.",
-    forOwner: "Uz šo var atbildēt tikai šī Novogent īpašnieks.",
+    forOwner: "Uz šo var atbildēt tikai šī Helpovi īpašnieks.",
     waiting: "Gaida jūs",
     waitingEmpty:
       "Pašlaik nekas nav jāizlemj. Kad Botam vajadzēs jūsu lēmumu, tas parādīsies šeit un paziņojumos.",
@@ -555,7 +555,7 @@ export const company: Translated = {
     introShort: "Pēc šīs politikas strādā visi Boti.",
     loadError:
       "Pašlaik nevar ielādēt politiku. Pārbaudiet, vai serveris darbojas, un mēģiniet vēlreiz.",
-    neverChanged: "Novogent noklusējums. Neviens to vēl nav mainījis.",
+    neverChanged: "Helpovi noklusējums. Neviens to vēl nav mainījis.",
     changedBy: "Mainīja {{name}}, {{when}}",
     changedBySomeone: "Mainīta: {{when}}",
     changes: "Skatīt visas izmaiņas",
@@ -586,8 +586,8 @@ export const company: Translated = {
       personDetail:
         "Viss, ko vienmēr izlemj cilvēks, ir uzskaitīts tālāk. Bots vispirms pabeidz pārējo darbu, tad parāda jums variantus un savu ieteikumu un pasaka, ko maksā gaidīšana un ko tas darīs, ja neatbildēsiet.",
       ownWords: "Jūsu vārdi",
-      novogentWords: "Novogent formulējums",
-      footer: "Atstājiet līmeni tukšu, lai paturētu Novogent formulējumu.",
+      helpoviWords: "Helpovi formulējums",
+      footer: "Atstājiet līmeni tukšu, lai paturētu Helpovi formulējumu.",
     },
     spend: {
       title: "Izdevumi",
@@ -695,7 +695,7 @@ export const company: Translated = {
         people: "Jebkur",
         peopleName: "Jebkur, arī cilvēku pašu datoros",
         peopleFooter:
-          "Cilvēks, kurš lieto datora lietotni, var ļaut Botam strādāt arī tajā datorā. Par katru Botu Novogent jautā vienreiz.",
+          "Cilvēks, kurš lieto datora lietotni, var ļaut Botam strādāt arī tajā datorā. Par katru Botu Helpovi jautā vienreiz.",
         workspace: "Darbvietā",
         workspaceName: "Tikai darbvietas datoros",
         workspaceFooter:
@@ -707,7 +707,7 @@ export const company: Translated = {
       },
       lead: "Pirms ieslēdzat, apskatiet, kas apstāsies.",
       promise:
-        "Novogent nedos Botiem ne citu datoru, ne attālu smilškasti, ne mākoņa pārlūku. Meklēšanas pakalpojumi, savienotie pakalpojumi un starpniekserveris izmanto savas adreses, un komandas joprojām var savienoties ar citām vietām.",
+        "Helpovi nedos Botiem ne citu datoru, ne attālu smilškasti, ne mākoņa pārlūku. Meklēšanas pakalpojumi, savienotie pakalpojumi un starpniekserveris izmanto savas adreses, un komandas joprojām var savienoties ar citām vietām.",
       container:
         "Konteineram ir šī datora interneta adrese, bet savs pārlūks, un no malas tas izskatās pēc citas ierīces.",
       stops: "Kas tagad apstāsies",
@@ -727,35 +727,35 @@ export const company: Translated = {
       cards_other: "Gaidīs {{count}} atvērtas kartītes.",
       machine: "Šim saglabātajam datoram nevarēs piekļūt neviens Bots.",
       unguarded:
-        "Novogent spraudnis ir izslēgts šiem Botiem: {{names}}. Tāpēc noteikums nevar aizturēt to komandas un pārlūku.",
+        "Helpovi spraudnis ir izslēgts šiem Botiem: {{names}}. Tāpēc noteikums nevar aizturēt to komandas un pārlūku.",
       unchecked:
-        "Neizdevās pārbaudīt, kur darbojas šo Botu komandas un pārlūks: {{names}}. Ja Novogent spraudnis nevar noteikt vietu, tas izsaukumu noraida.",
+        "Neizdevās pārbaudīt, kur darbojas šo Botu komandas un pārlūks: {{names}}. Ja Helpovi spraudnis nevar noteikt vietu, tas izsaukumu noraida.",
       proxy: "Viss, ko šis dators sūta uz āru, iet caur starpniekserveri. Noteikums to nemaina.",
       turnOn: "Ieslēgt",
       on: "Tagad Boti strādā tikai savā datorā.",
       onWorkspace: "Boti vairs nestrādā cilvēku pašu datoros.",
       off: "Noteikums izslēgts. Nekas netika pārcelts vai restartēts.",
       offLater:
-        "Noteikums ir izslēgts, bet Hermes izmaiņas nesaņēma. Boti to turpinās ievērot, līdz Novogent atkal sasniegs Hermes.",
+        "Noteikums ir izslēgts, bet Hermes izmaiņas nesaņēma. Boti to turpinās ievērot, līdz Helpovi atkal sasniegs Hermes.",
       changed: "Ir mainījies tas, kas apstāsies. Apskatiet jauno sarakstu un tad ieslēdziet.",
       failed: "Neizdevās mainīt noteikumu. Viss ir kā iepriekš. Mēģiniet vēlreiz.",
       loadFailed: "Neizdevās noskaidrot, kas apstāsies.",
       inForce: "Šajā darbvietā Boti strādā tikai savā datorā.",
       open: "Skatīt noteikumu",
-      held: "Boti joprojām strādā tikai savā datorā. Šīs darbvietas noteikums atļauj vairāk, bet jūsu Botu Hermes iestatījumos vēl ir cita Novogent noteikums vai noteikums, kura izcelsmi nevar noteikt.",
+      held: "Boti joprojām strādā tikai savā datorā. Šīs darbvietas noteikums atļauj vairāk, bet jūsu Botu Hermes iestatījumos vēl ir cita Helpovi noteikums vai noteikums, kura izcelsmi nevar noteikt.",
       heldWorkspace:
-        "Boti joprojām nevar strādāt cilvēku pašu datoros. Šīs darbvietas noteikums ir izslēgts, bet jūsu Botu Hermes iestatījumos vēl ir cita Novogent noteikums vai noteikums, kura izcelsmi nevar noteikt.",
+        "Boti joprojām nevar strādāt cilvēku pašu datoros. Šīs darbvietas noteikums ir izslēgts, bet jūsu Botu Hermes iestatījumos vēl ir cita Helpovi noteikums vai noteikums, kura izcelsmi nevar noteikt.",
       heldAdvice:
-        "Noņemiet to tikai tad, ja tas nav vajadzīgs nevienai citai darbvietai. Ja šo Hermes joprojām izmanto cits Novogent, tas nākamajā palaišanas reizē savu noteikumu iestatīs vēlreiz.",
+        "Noņemiet to tikai tad, ja tas nav vajadzīgs nevienai citai darbvietai. Ja šo Hermes joprojām izmanto cits Helpovi, tas nākamajā palaišanas reizē savu noteikumu iestatīs vēlreiz.",
       lift: "Noņemt šo noteikumu",
       missing:
         "Šīs darbvietas noteikums ir ieslēgts, bet jūsu Botu Hermes iestatījumos tā nav, tāpēc tas neaiztur Botu komandas un pārlūku.",
       missingOthers:
-        "Šīs darbvietas noteikums ir ieslēgts, bet jūsu Botu Hermes iestatījumos tā nav. Pašlaik Botus ierobežo tikai cita Novogent noteikums vai noteikums, kura izcelsmi nevar noteikt.",
+        "Šīs darbvietas noteikums ir ieslēgts, bet jūsu Botu Hermes iestatījumos tā nav. Pašlaik Botus ierobežo tikai cita Helpovi noteikums vai noteikums, kura izcelsmi nevar noteikt.",
       missingAdvice:
-        "Ja šos Botus darbina šis Novogent, tas noteikumu atjaunos minūtes laikā. Ja brīdinājums nepazūd, Botus tagad darbina cits Novogent: apturiet to vai ieslēdziet noteikumu arī tur.",
+        "Ja šos Botus darbina šis Helpovi, tas noteikumu atjaunos minūtes laikā. Ja brīdinājums nepazūd, Botus tagad darbina cits Helpovi: apturiet to vai ieslēdziet noteikumu arī tur.",
       unseen:
-        "Šīs darbvietas noteikums ir ieslēgts, bet jūsu Botu Hermes neatbild, tāpēc Novogent nevar pārbaudīt, vai noteikums tur ir iestatīts.",
+        "Šīs darbvietas noteikums ir ieslēgts, bet jūsu Botu Hermes neatbild, tāpēc Helpovi nevar pārbaudīt, vai noteikums tur ir iestatīts.",
       unseenAdvice: "Pārbaudiet, vai serverī ir instalēts Hermes un vai tas darbojas.",
       lifted: "Šis noteikums ir noņemts. Boti atkal drīkst strādāt arī citos datoros.",
     },
@@ -777,10 +777,10 @@ export const company: Translated = {
       remove: "Noņemt noteikumu „{{rule}}”",
       removed: "Noņemts. Boti to atkal drīkst darīt.",
       removedLater:
-        "Šeit noņemts. Tas vēl ir spēkā tur, kur Hermes nav sasniedzams, līdz Novogent to atkal sasniedz.",
+        "Šeit noņemts. Tas vēl ir spēkā tur, kur Hermes nav sasniedzams, līdz Helpovi to atkal sasniedz.",
       added: "Pievienots. Spēkā no nākamā izsaukuma.",
       later:
-        "Šeit pievienots. Tas vēl nav spēkā visur: nevar sasniegt kādu datoru, kurā strādā Boti. Tur tas būs spēkā, kad Novogent to sasniegs.",
+        "Šeit pievienots. Tas vēl nav spēkā visur: nevar sasniegt kādu datoru, kurā strādā Boti. Tur tas būs spēkā, kad Helpovi to sasniegs.",
       failed: "Neizdevās saglabāt. Mēģiniet vēlreiz.",
       full: "Jau ir 100 noteikumu. Vispirms kādu noņemiet.",
       save: "Saglabāt noteikumu",
@@ -849,7 +849,7 @@ export const company: Translated = {
         goes: "Tas izietu cauri. Neviens noteikums to neaptur.",
         refused: "To noraidītu noteikums „{{rule}}”.",
         unread:
-          "To noraidītu, jo Botu datorā noteikumus nevar nolasīt. Novogent tos uzrakstīs vēlreiz, kad nākamreiz pieslēgsies.",
+          "To noraidītu, jo Botu datorā noteikumus nevar nolasīt. Helpovi tos uzrakstīs vēlreiz, kad nākamreiz pieslēgsies.",
         failed: "Hermes neatbildēja. Mēģiniet vēlreiz.",
       },
     },
@@ -1033,7 +1033,7 @@ export const company: Translated = {
     by: "Pauzēja {{name}}.",
     at: "Pauzēts serverī · {{time}}.",
     onServer: "Pauzēts serverī.",
-    holds: "Novogent neļauj sākt jaunu darbu. Jau sākto Boti var pabeigt.",
+    holds: "Helpovi neļauj sākt jaunu darbu. Jau sākto Boti var pabeigt.",
     paused: "Darbvietas pauze pieprasīta.",
     resumed: "Darbvietas pauze beigusies.",
     requested: "Pauze pieprasīta",
@@ -1077,7 +1077,7 @@ export const company: Translated = {
     lastFooter: "Limiti ir tādi, kādi tie bija mēneša beigās ({{month}}).",
     notRecordedTitle: "Par pagājušo mēnesi datu nav",
     notRecorded:
-      "Novogent glabā mēneša izdevumus, sākot ar mēnesi, kad pirmoreiz nolasīja Botu izdevumus.",
+      "Helpovi glabā mēneša izdevumus, sākot ar mēnesi, kad pirmoreiz nolasīja Botu izdevumus.",
     loadError:
       "Pašlaik nevar ielādēt budžetu. Pārbaudiet, vai serveris darbojas, un mēģiniet vēlreiz.",
     month: "{{month}}, līdz šim",
@@ -1121,7 +1121,7 @@ export const company: Translated = {
       "Tā modelis darbojas ar abonementu vai tam nav cenas, tāpēc šis budžets to nevar apturēt.",
     onPlan: "Abonements {{service}}:",
     footer:
-      "Izdevumi ir Hermes aplēse pēc katra modeļa cenām, sākot ar brīdi, kad Novogent tos pirmoreiz nolasīja. Mainīt budžetus un ļaut apstādinātam Botam atsākt var tikai īpašnieks.",
+      "Izdevumi ir Hermes aplēse pēc katra modeļa cenām, sākot ar brīdi, kad Helpovi tos pirmoreiz nolasīja. Mainīt budžetus un ļaut apstādinātam Botam atsākt var tikai īpašnieks.",
     set: "Iestatīt",
     change: "Mainīt",
     resume: "Atsākt",
@@ -1880,13 +1880,13 @@ export const company: Translated = {
       turnedOff: "{{name}} atņēma Botam {{bot}} piekļuvi savam datoram",
       used: "{{bot}} izmantoja lietotāja {{name}} datoru, lai atbildētu uz ziņu",
     },
-    novogentUpdate: {
-      automaticOn: "{{name}} ieslēdza automātiskos Novogent drošības atjauninājumus",
-      automaticOff: "{{name}} izslēdza automātiskos Novogent drošības atjauninājumus",
-      postponed: "{{name}} atlika Novogent {{version}} instalēšanu",
-      asked: "{{name}} sāka instalēt Novogent {{version}}",
-      installed: "Novogent {{version}} instalēts versijas {{from}} vietā",
-      failed: "Novogent {{version}} neizdevās instalēt, joprojām darbojas {{from}}",
+    helpoviUpdate: {
+      automaticOn: "{{name}} ieslēdza automātiskos Helpovi drošības atjauninājumus",
+      automaticOff: "{{name}} izslēdza automātiskos Helpovi drošības atjauninājumus",
+      postponed: "{{name}} atlika Helpovi {{version}} instalēšanu",
+      asked: "{{name}} sāka instalēt Helpovi {{version}}",
+      installed: "Helpovi {{version}} instalēts versijas {{from}} vietā",
+      failed: "Helpovi {{version}} neizdevās instalēt, joprojām darbojas {{from}}",
     },
     undoneOwnComputerToast: "Atsaukts. Šīs darbvietas noteikums ir izslēgts.",
     undoneChannelOwnerToast: "Atsaukts. Lēmumus tur pieņem tie paši, kas iepriekš.",
@@ -1907,7 +1907,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} daļas pa to laiku mainījās vai nebija sasniedzamas, tāpēc palika, kā bija.",
     someone: "Kāds",
-    server: "Novogent",
+    server: "Helpovi",
     fields: {
       levels: "kas izlemj",
       spendLimitCents: "izdevumu limits",

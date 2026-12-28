@@ -1,6 +1,6 @@
-import { openOwner } from "@novogent/auth/people";
-import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
-import { session, user } from "@novogent/db/schema/auth";
+import { openOwner } from "@helpovi/auth/people";
+import { entryMoment, recordChange, type Actor, type Tx } from "@helpovi/db/audit";
+import { session, user } from "@helpovi/db/schema/auth";
 import { and, eq, ne } from "drizzle-orm";
 
 import type { AccountValues } from "../schemas/people";

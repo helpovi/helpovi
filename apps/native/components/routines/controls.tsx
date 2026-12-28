@@ -1,9 +1,9 @@
-import type { Weekday } from "@novogent/api/schemas/routines";
-import { dayPreset, EVERY_DAY, WEEKDAYS, WEEKENDS, weekdayName, weekOrder } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Field as TextField } from "@novogent/ui-native/components/field";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
+import type { Weekday } from "@helpovi/api/schemas/routines";
+import { dayPreset, EVERY_DAY, WEEKDAYS, WEEKENDS, weekdayName, weekOrder } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Field as TextField } from "@helpovi/ui-native/components/field";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Text } from "@helpovi/ui-native/components/text";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 

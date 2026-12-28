@@ -16,7 +16,7 @@ export const desktopSignIn: Translated = {
   approval: {
     title: "Hyr në aplikacion",
     signInFirst: "Më parë hyr këtu. Pastaj mirato kodin që shfaq aplikacioni.",
-    body: "Aplikacioni Novogent kërkon të hyjë si {{name}}. Miratoje vetëm nëse aplikacioni yt shfaq pikërisht tani të njëjtin kod.",
+    body: "Aplikacioni Helpovi kërkon të hyjë si {{name}}. Miratoje vetëm nëse aplikacioni yt shfaq pikërisht tani të njëjtin kod.",
     approve: "Mirato",
     deny: "Refuzo",
     working: "Po ruhet…",

@@ -1,4 +1,4 @@
-import { useDictation as useSharedDictation } from "@novogent/core/queries";
+import { useDictation as useSharedDictation } from "@helpovi/core/queries";
 
 import { useShell } from "@/components/shell/shell-context";
 import { useVoicePlatform } from "@/lib/audio";

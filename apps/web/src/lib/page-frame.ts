@@ -1,8 +1,8 @@
 // What a page drawn in a closed frame (ADR-025) takes from the place it sits in. The theme is read at
 // the frame's own place, since a panel or a plate resolves the tokens its own way.
-import type { FrameTheme } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { FRAME_COLORS, type FrameColor } from "@novogent/tokens/page";
+import type { FrameTheme } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { FRAME_COLORS, type FrameColor } from "@helpovi/tokens/page";
 import { useEffect, useState, type RefObject } from "react";
 
 import { useTheme } from "@/components/theme-provider";

@@ -14,9 +14,9 @@ import { mailCameSchema, type MailCame } from "../schemas/mail-came";
 // or brings a mail a person sent to its address. The chat shows such a turn as an event instead of a person's message.
 
 /** The mark a delivered decision's turn starts with. */
-export const decisionMark = (id: string) => `[Novogent decision ${id}]`;
+export const decisionMark = (id: string) => `[Helpovi decision ${id}]`;
 
-const MARK = /^\[Novogent decision ([\w-]{1,64})\]\n?/;
+const MARK = /^\[Helpovi decision ([\w-]{1,64})\]\n?/;
 
 /** The decision a delivered turn brings, and the words the Bot reads after the mark. */
 export function readDecisionMark(text: string): { id: string; rest: string } | null {
@@ -25,9 +25,9 @@ export function readDecisionMark(text: string): { id: string; rest: string } | n
 }
 
 /** The mark of a turn that takes back a person's answer, by the answer's record id. */
-export const answerMark = (id: string) => `[Novogent answer ${id}]`;
+export const answerMark = (id: string) => `[Helpovi answer ${id}]`;
 
-const ANSWER_MARK = /^\[Novogent answer ([\w-]{1,64})\]\n?/;
+const ANSWER_MARK = /^\[Helpovi answer ([\w-]{1,64})\]\n?/;
 
 /** The answer a turn takes back, and the words the Bot reads after the mark. */
 export function readAnswerMark(text: string): { id: string; rest: string } | null {
@@ -36,20 +36,20 @@ export function readAnswerMark(text: string): { id: string; rest: string } | nul
 }
 
 /** The mark a turn starts with that goes on with a reply that stopped halfway, by what stopped it. */
-export const carryMark = (reason: CarryReason) => `[Novogent carry ${reason}]`;
+export const carryMark = (reason: CarryReason) => `[Helpovi carry ${reason}]`;
 
 /** What stopped the reply a turn goes on with; null for any other turn. */
 export const readCarryMark = (text: string): CarryReason | null =>
   carryReasonSchema
     .nullable()
     .catch(null)
-    .parse(/^\[Novogent carry ([a-z]+)\]/.exec(text)?.[1]);
+    .parse(/^\[Helpovi carry ([a-z]+)\]/.exec(text)?.[1]);
 
 // Hermes runs the server's turns that queue while a Bot works as one turn and stores them as one
 // row, joined by a blank line (`_join` in its `gateway/session_queue_batch.py`).
-const FIRST_MARK = /^\[Novogent (?:decision|answer|secret|scan|settings|carry|wait|plan|mail) /;
+const FIRST_MARK = /^\[Helpovi (?:decision|answer|secret|scan|settings|carry|wait|plan|mail) /;
 const LATER_MARK =
-  /\n\n(?=\[Novogent (?:decision|answer|secret|scan|settings|carry|wait|plan|mail) )/;
+  /\n\n(?=\[Helpovi (?:decision|answer|secret|scan|settings|carry|wait|plan|mail) )/;
 
 /**
  * The server's turns a stored row holds, in order: one per mark when the row opens with a mark,
@@ -67,10 +67,10 @@ export function markedTurns(text: string): string[] {
 type RequestKind = "secret" | "scan" | "settings" | "wait" | "plan" | "mail";
 
 const requestMark = (kind: RequestKind, call: string, outcome: string, detail: object) =>
-  `[Novogent ${kind} ${call} ${outcome}]\n${JSON.stringify(detail)}`;
+  `[Helpovi ${kind} ${call} ${outcome}]\n${JSON.stringify(detail)}`;
 
 const REQUEST_MARK =
-  /^\[Novogent (secret|scan|settings|wait|plan|mail) ([^\s[\]]{1,200}) ([a-z]{1,16})\]\n([^\n]*)\n?/;
+  /^\[Helpovi (secret|scan|settings|wait|plan|mail) ([^\s[\]]{1,200}) ([a-z]{1,16})\]\n([^\n]*)\n?/;
 
 /** The answer a turn of `kind` reports, read with `detail` (which checks the outcome too). */
 function readRequestMark<T extends z.ZodType<object>>(

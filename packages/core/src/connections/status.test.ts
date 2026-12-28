@@ -55,7 +55,7 @@ test("an address refusal tells a page on plain http to use https, and others tha
 });
 
 test("https and this computer count as secure return addresses; a LAN address does not", () => {
-  assert.equal(isSecureReturn({ protocol: "https:", hostname: "novogent.example" }), true);
+  assert.equal(isSecureReturn({ protocol: "https:", hostname: "helpovi.example" }), true);
   assert.equal(isSecureReturn({ protocol: "http:", hostname: "localhost" }), true);
   assert.equal(isSecureReturn({ protocol: "http:", hostname: "127.0.0.1" }), true);
   assert.equal(isSecureReturn({ protocol: "http:", hostname: "192.168.1.20" }), false);

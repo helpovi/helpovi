@@ -50,13 +50,13 @@ test("the prose rules fit beside the reminder, or the session is told to read th
   const rules = proseRules(resolve(here, "../../.."), room);
   assert.match(rules, /^Prose rules for every reply .*\n\n# Unslop\n/);
   assert.match(proseRules(resolve(here, "../../.."), 100), new RegExp(`^Read ${UNSLOP} before`));
-  const root = mkdtempSync(join(tmpdir(), "novogent-session-start-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-session-start-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   assert.equal(proseRules(root, room), undefined);
 });
 
 test("writes this session's marker and prints the reminder without failing", (t) => {
-  const root = mkdtempSync(join(tmpdir(), "novogent-session-start-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-session-start-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const result = spawnSync(process.execPath, [script], {
     input: JSON.stringify({ hook_event_name: "SessionStart", session_id: "abc/1" }),

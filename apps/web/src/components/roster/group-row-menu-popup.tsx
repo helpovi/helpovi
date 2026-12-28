@@ -1,5 +1,5 @@
-import { groupView } from "@novogent/api/schemas/group-id";
-import { useTranslation } from "@novogent/i18n";
+import { groupView } from "@helpovi/api/schemas/group-id";
+import { useTranslation } from "@helpovi/i18n";
 import { MessageSquareDot } from "lucide-react";
 
 import type { DeferredPopupProps } from "@/components/deferred-popup";

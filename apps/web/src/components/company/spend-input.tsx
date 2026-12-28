@@ -1,5 +1,5 @@
-import { Input } from "@novogent/ui/components/field";
-import { cn } from "@novogent/ui/lib/utils";
+import { Input } from "@helpovi/ui/components/field";
+import { cn } from "@helpovi/ui/lib/utils";
 
 /** The limit per decision in dollars, as the person types it. */
 export function SpendInput({

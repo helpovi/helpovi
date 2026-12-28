@@ -6,8 +6,8 @@ import {
   WRITE_UP_MAX,
   type ReceivedRequest,
   type SentRequest,
-} from "@novogent/api/schemas/colleagues";
-import { useTranslation } from "@novogent/i18n";
+} from "@helpovi/api/schemas/colleagues";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo, useRef, useState } from "react";
 

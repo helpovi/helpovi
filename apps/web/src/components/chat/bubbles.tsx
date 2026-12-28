@@ -1,5 +1,5 @@
-import { cn } from "@novogent/ui/lib/utils";
-import { hasFormatting, splitMarks, splitThings } from "@novogent/core";
+import { cn } from "@helpovi/ui/lib/utils";
+import { hasFormatting, splitMarks, splitThings } from "@helpovi/core";
 import { useMemo, type ComponentProps } from "react";
 
 import { SentMarks } from "@/components/marks/sent";

@@ -478,7 +478,7 @@ export const chat: Translated = {
   picture: "Slika koju šalje {{name}}",
   pictureFailed: "Slika se ne može prikazati",
   pictureElsewhere:
-    "{{name}} je na računaru na kojem radi Novogent i ovdje se ne može prikazati. Vidi se u aplikaciji Novogent na tom računaru.",
+    "{{name}} je na računaru na kojem radi Helpovi i ovdje se ne može prikazati. Vidi se u aplikaciji Helpovi na tom računaru.",
   pictureGone: "{{name}} više nije na ovom računaru.",
   replyFile: {
     download: "Preuzmi",
@@ -960,7 +960,7 @@ export const chat: Translated = {
       paused: "Radni prostor je bio pauziran.",
       budget: "Bot je dostigao svoj budžet.",
       unreachable: "Bot nije bio dostupan.",
-      missed: "Novogent je tada bio isključen, i još cijeli dan poslije toga.",
+      missed: "Helpovi je tada bio isključen, i još cijeli dan poslije toga.",
       refused: "Razgovor nije primio poruku.",
       unknown:
         "Veza se prekinula tokom slanja. Pogledajte razgovor prije nego što je ponovo pošaljete.",

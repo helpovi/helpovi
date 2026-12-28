@@ -15,7 +15,7 @@ const repository = resolve(here, "../../..");
 
 /** A committed repository whose gate is three trivial node steps. */
 function fixture(t) {
-  const root = mkdtempSync(join(tmpdir(), "novogent-ci-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-ci-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const git = (...args) =>
     spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", ...args], {
@@ -240,7 +240,7 @@ test("the CLI lists the steps and refuses an unknown step without running anythi
 });
 
 test("a gate relaunched under heavy-lock without its lock marked stops instead of relaunching", () => {
-  const env = { ...process.env, NOVOGENT_CI_RELAUNCHED: "1" };
+  const env = { ...process.env, HELPOVI_CI_RELAUNCHED: "1" };
   delete env.HEAVY_LOCK_HELD;
   const relaunched = spawnSync(process.execPath, [script, "--only", "lint"], {
     encoding: "utf8",

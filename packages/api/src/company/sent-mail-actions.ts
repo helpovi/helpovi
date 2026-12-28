@@ -1,4 +1,4 @@
-import { HermesApiError, sentMail, type HermesHub } from "@novogent/hermes";
+import { HermesApiError, sentMail, type HermesHub } from "@helpovi/hermes";
 import { z } from "zod";
 
 // One reading of a person's sent mail, run on the home of the Bot whose model service reads it. The

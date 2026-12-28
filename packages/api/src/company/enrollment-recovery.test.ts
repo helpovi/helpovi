@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
 import { test, type TestContext } from "node:test";
 
-import { botBinding, hermesDirectory, hermesPeer } from "@novogent/db/schema/installations";
+import { botBinding, hermesDirectory, hermesPeer } from "@helpovi/db/schema/installations";
 import { eq } from "drizzle-orm";
 
 import { enrollmentFixture } from "./enrollment.fixtures";

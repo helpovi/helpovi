@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { createHash, generateKeyPairSync, randomBytes, sign, type KeyObject } from "node:crypto";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { passkey as passkeyTable, user } from "@novogent/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { passkey as passkeyTable, user } from "@helpovi/db/schema/auth";
 
-import { createAuth, type AuthConfig } from "@novogent/auth";
-import { createInvitation, revokeInvitation } from "@novogent/auth/invitations";
+import { createAuth, type AuthConfig } from "@helpovi/auth";
+import { createInvitation, revokeInvitation } from "@helpovi/auth/invitations";
 import { eq } from "drizzle-orm";
 import z from "zod";
 
@@ -19,18 +19,18 @@ const env: AuthConfig = {
   BETTER_AUTH_URL: "http://localhost:5731",
   BETTER_AUTH_SECRET: randomBytes(32).toString("hex"),
   CORS_ORIGIN: "http://localhost:5732",
-  TRUSTED_ORIGINS: "https://tunnel.novogent.example",
+  TRUSTED_ORIGINS: "https://tunnel.helpovi.example",
 };
 
-/** Where a browser opened Novogent: the server address its requests reach, its page and its site. */
+/** Where a browser opened Helpovi: the server address its requests reach, its page and its site. */
 type Address = { server: string; origin: string; site: string };
 
 const LOCAL: Address = { server: env.BETTER_AUTH_URL, origin: env.CORS_ORIGIN, site: "localhost" };
 // A tunnel's proxy reaches the server over plain HTTP under the address the person opened.
 const TUNNEL: Address = {
-  server: "http://tunnel.novogent.example",
-  origin: "https://tunnel.novogent.example",
-  site: "tunnel.novogent.example",
+  server: "http://tunnel.helpovi.example",
+  origin: "https://tunnel.helpovi.example",
+  site: "tunnel.helpovi.example",
 };
 
 let store: TestDatabase;
@@ -432,7 +432,7 @@ test("a passkey from another site is refused", async () => {
   const options = await browser.call(
     `/passkey/generate-register-options?context=${String(started.json.ticket)}`,
   );
-  const phishing = new SoftAuthenticator("localhost", "https://novogent-login.example");
+  const phishing = new SoftAuthenticator("localhost", "https://helpovi-login.example");
   const result = await browser.call("/passkey/verify-registration", {
     body: {
       response: phishing.register(registerOptionsSchema.parse(options.json)),
@@ -455,9 +455,9 @@ test("a passkey made at one trusted address signs in there and not at another", 
 
 test("an address the server does not trust cannot choose the passkeys' site", async () => {
   const stranger = new Browser({
-    server: "http://novogent-login.example",
-    origin: "https://novogent-login.example",
-    site: "novogent-login.example",
+    server: "http://helpovi-login.example",
+    origin: "https://helpovi-login.example",
+    site: "helpovi-login.example",
   });
   const options = await stranger.call("/passkey/generate-authenticate-options");
   assert.equal(options.status, 200);

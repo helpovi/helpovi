@@ -102,7 +102,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Kọ́kọ́rọ́",
-    note: "Kọ́kọ́rọ́ tí àwọn ìsopọ̀ àti olùpèsè fún {{name}} wà níbí, pẹ̀lú àwọn tí o fi kún un fún àṣẹ rẹ̀. Novogent kì í fi ohun tó wà nínú kọ́kọ́rọ́ hàn láé.",
+    note: "Kọ́kọ́rọ́ tí àwọn ìsopọ̀ àti olùpèsè fún {{name}} wà níbí, pẹ̀lú àwọn tí o fi kún un fún àṣẹ rẹ̀. Helpovi kì í fi ohun tó wà nínú kọ́kọ́rọ́ hàn láé.",
     empty:
       "Kò tíì sí kọ́kọ́rọ́. Tí {{name}} bá fi ìsopọ̀ tó nílò kọ́kọ́rọ́ kún un, ibí ni kọ́kọ́rọ́ náà máa hàn. O lè fi kọ́kọ́rọ́ kún un fúnra rẹ fún script tàbí àṣẹ kan.",
     add: "Fi kọ́kọ́rọ́ kún un",

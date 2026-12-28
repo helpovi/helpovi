@@ -21,7 +21,7 @@ export const data: Translated = {
     place: "위치",
     file: "파일의 {{file}}",
     app: "{{app}} 앱의 항목",
-    outside: "Novogent 외부",
+    outside: "Helpovi 외부",
     source: "출처",
     freshAt: "마지막으로 정확했던 때",
     keeper: "담당",

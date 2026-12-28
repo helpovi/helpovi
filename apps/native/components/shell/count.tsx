@@ -1,4 +1,4 @@
-import { Text } from "@novogent/ui-native/components/text";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 /** How many: lime while it is the person's to act on, quiet grey for one that only informs. */

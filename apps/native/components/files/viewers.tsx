@@ -1,5 +1,5 @@
-import type { SlidesView } from "@novogent/api/schemas/documents";
-import type { PageFile } from "@novogent/api/schemas/files";
+import type { SlidesView } from "@helpovi/api/schemas/documents";
+import type { PageFile } from "@helpovi/api/schemas/files";
 import {
   codeLanguage,
   errorCode,
@@ -13,13 +13,13 @@ import {
   VIEW_LIMIT,
   viewerOf,
   usePageOrCode,
-} from "@novogent/core";
-import { useOpenVersion, useBroken } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
-import type { ReadFile } from "@novogent/ui-native/file-readers";
+} from "@helpovi/core";
+import { useOpenVersion, useBroken } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
+import type { ReadFile } from "@helpovi/ui-native/file-readers";
 import { FlashList } from "@shopify/flash-list";
 import { useQuery } from "@tanstack/react-query";
 import { Image } from "expo-image";

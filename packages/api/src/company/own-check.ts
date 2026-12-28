@@ -1,4 +1,4 @@
-import { loadFixedT } from "@novogent/i18n/catalog";
+import { loadFixedT } from "@helpovi/i18n/catalog";
 
 import { askerId, type Asker } from "../access/authority";
 import type { Context } from "../context";

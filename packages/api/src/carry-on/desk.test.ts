@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 import { setTimeout as pause } from "node:timers/promises";
 
-import { user } from "@novogent/db/schema/auth";
-import { wentOn } from "@novogent/db/schema/carry-on";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
+import { user } from "@helpovi/db/schema/auth";
+import { wentOn } from "@helpovi/db/schema/carry-on";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import { readCarryMark } from "../company/decision-mark";
 import { streamFrom } from "../live/stream";

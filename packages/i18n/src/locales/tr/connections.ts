@@ -4,7 +4,7 @@ export const connections: Catalog["connections"] = {
   title: "Bağlantılar",
   intro: "{{name}} senin için bu bağlantıları kullanabilir. Her birine bir kez giriş yaparsın.",
   insecure:
-    "Bağlantıların çoğu yalnız https üzerinden ya da bu bilgisayarda giriş yapar. Bağlamak için Novogent’i https ile aç.",
+    "Bağlantıların çoğu yalnız https üzerinden ya da bu bilgisayarda giriş yapar. Bağlamak için Helpovi’yi https ile aç.",
   search: "Bağlantı ara",
   noMatch: "“{{query}}” ile eşleşen bağlantı yok.",
   onBot: "{{name}} kullanıyor",
@@ -37,7 +37,7 @@ export const connections: Catalog["connections"] = {
   },
   detail: {
     opening: "{{service}} açılıyor…",
-    signInNote: "Girişi {{service}} sayfasında yaparsın. Novogent parolanı hiç görmez.",
+    signInNote: "Girişi {{service}} sayfasında yaparsın. Helpovi parolanı hiç görmez.",
     openNote: "{{service}} eklenir eklenmez çalışır; giriş yapacak bir şey yok.",
     signingIn: "{{service}} sayfasında giriş yap, sonra buraya dön.",
     openAgain: "Giriş sayfasını yeniden aç",
@@ -70,7 +70,7 @@ export const connections: Catalog["connections"] = {
     partner:
       "{{app}}, Hermes’in yapımcısı Nous Research üzerinden bağlanır. Bir Bot’un orada okuduğu ya da değiştirdiği her şey onların sunucularından geçer. Bağlanmak ücretsizdir.",
     asked:
-      "Bir hesap bağlıyken Novogent, Nous Research’e yaklaşık saatte bir ve o hesabı kullanan bir rutinden kısa süre önce girişin hâlâ geçerli olup olmadığını sorar. Postalarını, takvimini ya da mesajlarını okumaz.",
+      "Bir hesap bağlıyken Helpovi, Nous Research’e yaklaşık saatte bir ve o hesabı kullanan bir rutinden kısa süre önce girişin hâlâ geçerli olup olmadığını sorar. Postalarını, takvimini ya da mesajlarını okumaz.",
     signInWith: "{{service}} ile giriş yap",
     asking: "Giriş sayfası isteniyor…",
     waiting: "Girişi açılan sayfada tamamla, sonra buraya dön. Bu sayfa kendiliğinden güncellenir.",
@@ -181,8 +181,8 @@ export const connections: Catalog["connections"] = {
   failure: {
     notAllowed: "Bu hizmet Hermes’in giriş yapmasına henüz izin vermiyor.",
     insecure:
-      "Bu hizmet yalnız güvenli bir adreste giriş yapar. Bağlamak için Novogent’i https ile aç.",
-    returnRefused: "Bu hizmet Novogent’in adresini kabul etmedi.",
+      "Bu hizmet yalnız güvenli bir adreste giriş yapar. Bağlamak için Helpovi’yi https ile aç.",
+    returnRefused: "Bu hizmet Helpovi’nin adresini kabul etmedi.",
     expired: "Giriş çok uzun sürdü. Tekrar dene.",
     rejected: "Giriş, hizmetin sayfasında iptal edildi.",
     failed: "Bağlanamadı. Biraz sonra tekrar dene.",
@@ -216,14 +216,14 @@ export const connections: Catalog["connections"] = {
   return: {
     title: "Giriş",
     finishing: "Giriş tamamlanıyor…",
-    received: "{{service}} girişin tamam. Bu sekmeyi kapatıp Novogent’e dönebilirsin.",
-    expired: "Bu giriş sona erdi. Novogent’e dön ve {{service}} bağlantısını yeniden kur.",
+    received: "{{service}} girişin tamam. Bu sekmeyi kapatıp Helpovi’ye dönebilirsin.",
+    expired: "Bu giriş sona erdi. Helpovi’ye dön ve {{service}} bağlantısını yeniden kur.",
     used: "Bu giriş zaten tamamlandı. Bu sekmeyi kapatabilirsin.",
     refused: "Bu girişi başka biri başlattı. {{service}} bağlantısını kendi hesabından kur.",
-    signedOut: "Bu tarayıcıda Novogent’e giriş yap, sonra {{service}} bağlantısını yeniden kur.",
-    failed: "Giriş tamamlanamadı. Novogent’e dön ve tekrar dene.",
+    signedOut: "Bu tarayıcıda Helpovi’ye giriş yap, sonra {{service}} bağlantısını yeniden kur.",
+    failed: "Giriş tamamlanamadı. Helpovi’ye dön ve tekrar dene.",
     denied: "Giriş, {{service}} sayfasında iptal edildi.",
-    goBack: "Novogent’e dön",
+    goBack: "Helpovi’ye dön",
   },
   card: {
     title_one: "{{name}} bir bağlantı eklemek istiyor",

@@ -1,4 +1,4 @@
-import type { AppSummary } from "@novogent/api/schemas/apps";
+import type { AppSummary } from "@helpovi/api/schemas/apps";
 import {
   APP_SANDBOX,
   appStorage,
@@ -9,10 +9,10 @@ import {
   type FrameTheme,
   type Pointing,
   useShownPart,
-} from "@novogent/core";
-import { useOpenedApp } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core";
+import { useOpenedApp } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { cn } from "@helpovi/ui/lib/utils";
 import { useRouter } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
@@ -44,7 +44,7 @@ interface Taking {
  * frame loaded from the server's signed address, never this app's origin, and the host that
  * answers the page's bridge as the person looking at it, with the theme of the place it sits in.
  * `earlier` draws a version before the newest, which only reads. `onPage` keeps the app's moves
- * between its pages where it is drawn; without it Novogent's address follows them. `pointing` lets
+ * between its pages where it is drawn; without it Helpovi's address follows them. `pointing` lets
  * the person choose a part of the page for a comment, from the button the screen around it holds.
  */
 export function AppFrame({
@@ -173,7 +173,7 @@ export function AppFrame({
         !event.isTrusted ||
         event.source !== child ||
         event.origin !== "null" ||
-        event.data?.type !== "novogent:ready" ||
+        event.data?.type !== "helpovi:ready" ||
         event.ports.length !== 1
       )
         return;

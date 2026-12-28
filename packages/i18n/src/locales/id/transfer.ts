@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Pindahkan ruang kerja",
-  intro: "Bawa pengaturan dan Bot ke Novogent lain, atau masukkan dari sana.",
+  intro: "Bawa pengaturan dan Bot ke Helpovi lain, atau masukkan dari sana.",
   settings: {
     title: "Pengaturan ruang kerja",
     explain:
-      "Kebijakan operasional, tujuan dan proyek, jalur pelaporan setiap Bot beserta hal yang diurusnya, dan anggaran, semuanya dalam satu file. Novogent lain mengimpornya sebagai perubahan dari pemiliknya. Setiap perubahan tercatat di riwayat perubahan dan bisa diurungkan. Data orang, jabatan, dan riwayat tetap di sini.",
+      "Kebijakan operasional, tujuan dan proyek, jalur pelaporan setiap Bot beserta hal yang diurusnya, dan anggaran, semuanya dalam satu file. Helpovi lain mengimpornya sebagai perubahan dari pemiliknya. Setiap perubahan tercatat di riwayat perubahan dan bisa diurungkan. Data orang, jabatan, dan riwayat tetap di sini.",
     export: "Ekspor pengaturan",
     exporting: "Mengekspor…",
     exportFailed: "Gagal mengekspor pengaturan. Coba lagi.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Mengimpor…",
     ownerOnly:
       "Hanya pemilik yang bisa mengeluarkan pengaturan dan Bot dari ruang kerja ini atau memasukkannya.",
-    notSettings: "Itu bukan file pengaturan Novogent.",
+    notSettings: "Itu bukan file pengaturan Helpovi.",
     tooLong: "Kebijakan operasional di file itu terlalu panjang untuk instruksi Bot.",
     unreachable:
       "Saat ini data Bot tidak bisa dibaca, jadi tidak ada yang diimpor. Coba lagi sebentar lagi.",

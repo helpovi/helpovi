@@ -460,7 +460,7 @@ export async function renameProfile(hub: HermesHub, name: string, to: string): P
  * reads and writes profile archives and distributions by path on this machine.
  */
 export async function withScratch<T>(run: (dir: string) => Promise<T>): Promise<T> {
-  const dir = await mkdtemp(join(tmpdir(), "novogent-bot-"));
+  const dir = await mkdtemp(join(tmpdir(), "helpovi-bot-"));
   try {
     return await run(dir);
   } finally {
@@ -544,7 +544,7 @@ const portableConfig = fields({
   voice: fields({ voice_chat_mode: z.string() }),
   plugins: fields({
     entries: fields({
-      novogent: fields({ settings: fields({ answer_style: storedAnswerStyleSchema }) }),
+      helpovi: fields({ settings: fields({ answer_style: storedAnswerStyleSchema }) }),
     }),
   }),
 });
@@ -553,7 +553,7 @@ const portableProfile = fields({
   description: z.string(),
   ui_meta: fields({
     "hermes-bots": fields({ title: z.string(), color: z.string() }),
-    novogent: fields({
+    helpovi: fields({
       hue: z.number(),
       template: z.string(),
       image: z.number(),
@@ -670,7 +670,7 @@ async function portableArchive(
 
 /**
  * The profile as a `.tar.gz` archive. Hermes scrubs secrets on export. We also leave out links,
- * runtime state and local history. The receiving home makes its own link to Novogent's plugin.
+ * runtime state and local history. The receiving home makes its own link to Helpovi's plugin.
  */
 export async function exportProfile(
   hub: { api: Pick<HermesApi, "request"> },

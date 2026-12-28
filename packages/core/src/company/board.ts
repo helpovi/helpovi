@@ -1,5 +1,5 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import type { Board, BoardCard, CARD_MOVES, CardStatus } from "@novogent/api/schemas/board";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import type { Board, BoardCard, CARD_MOVES, CardStatus } from "@helpovi/api/schemas/board";
 
 import { startOfToday } from "../reader-clock.ts";
 import { useCompanyTicks } from "./ticks.ts";

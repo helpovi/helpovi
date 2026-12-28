@@ -56,7 +56,7 @@ export const asks: Translated = {
         saveServer: "ለሁሉም ቦቶች የሞዴል ሰርቨር ያስቀምጣል",
       },
       backups: {
-        restore: "በዚህ Novogent ውስጥ ያለውን ሁሉ በምትኬ ይተካና እንደገና ያስጀምረዋል",
+        restore: "በዚህ Helpovi ውስጥ ያለውን ሁሉ በምትኬ ይተካና እንደገና ያስጀምረዋል",
         setS3: "ምትኬዎች የሚሰቀሉበትን ማከማቻ ያዋቅራል",
       },
       computer: {
@@ -83,7 +83,7 @@ export const asks: Translated = {
         unlock: "የይለፍ ቃል አስተዳዳሪን ይከፍታል",
       },
       remoteAccess: {
-        change: "Novogentን ከውጭ የሚያገኙበትን መንገድ ይቀይራል",
+        change: "Helpoviን ከውጭ የሚያገኙበትን መንገድ ይቀይራል",
       },
       routines: {
         saveHook: "የአንድ ሩቲን webhook እና ሚስጥራዊ ቁልፉን ያዋቅራል",

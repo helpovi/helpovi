@@ -1,5 +1,5 @@
-import type { BoardCard, BoardColumn } from "@novogent/api/schemas/board";
-import type { CardMove } from "@novogent/core";
+import type { BoardCard, BoardColumn } from "@helpovi/api/schemas/board";
+import type { CardMove } from "@helpovi/core";
 import {
   cardTarget,
   cardWith,
@@ -12,12 +12,12 @@ import {
   type CardAround,
   type ManyCards,
   type ShownColumn,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, IconButton, iconButtonVariants, MainAction } from "@novogent/ui/components/button";
-import { FilterPills } from "@novogent/ui/components/filter-pills";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, IconButton, iconButtonVariants, MainAction } from "@helpovi/ui/components/button";
+import { FilterPills } from "@helpovi/ui/components/filter-pills";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Clock, Ellipsis, Plus, TriangleAlert } from "lucide-react";
 import {

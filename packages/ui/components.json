@@ -12,11 +12,11 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@novogent/ui/components",
-    "utils": "@novogent/ui/lib/utils",
-    "hooks": "@novogent/ui/hooks",
-    "lib": "@novogent/ui/lib",
-    "ui": "@novogent/ui/components"
+    "components": "@helpovi/ui/components",
+    "utils": "@helpovi/ui/lib/utils",
+    "hooks": "@helpovi/ui/hooks",
+    "lib": "@helpovi/ui/lib",
+    "ui": "@helpovi/ui/components"
   },
   "menuColor": "default",
   "menuAccent": "subtle",

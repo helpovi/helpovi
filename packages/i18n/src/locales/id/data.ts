@@ -21,7 +21,7 @@ export const data: Translated = {
     place: "Tempatnya",
     file: "{{file}} di File",
     app: "Entri aplikasi {{app}}",
-    outside: "Di luar Novogent",
+    outside: "Di luar Helpovi",
     source: "Asalnya",
     freshAt: "Terakhir benar",
     keeper: "Diurus oleh",

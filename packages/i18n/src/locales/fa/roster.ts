@@ -153,7 +153,7 @@ export const roster: Translated = {
     unreachableTitle: "ارتباط با Hermes برقرار نیست",
     unreachableText: "مطمئن شوید در حال اجراست و دوباره امتحان کنید.",
     offlineTitle: "آفلاین هستید",
-    offlineText: "با وصل شدن اینترنت، Novogent هم برمی‌گردد.",
+    offlineText: "با وصل شدن اینترنت، Helpovi هم برمی‌گردد.",
     noneTitle: "هنوز رباتی برای شما باز نیست",
     noneText: "از یکی از مالکان بخواهید رباتی در اختیار شما بگذارد. همان لحظه اینجا دیده می‌شود.",
     noneAction: "مشاهدهٔ مالکان",

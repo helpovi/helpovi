@@ -205,8 +205,8 @@ export async function deleteFromS3(target: S3Target, name: string): Promise<void
  */
 export async function checkS3(target: S3Target): Promise<void> {
   const aws = client(target);
-  const probe = `${target.prefix}novogent-check-${Date.now()}`;
-  await call(aws, objectUrl(target, probe), { method: "PUT", body: "Novogent backup check" });
+  const probe = `${target.prefix}helpovi-check-${Date.now()}`;
+  await call(aws, objectUrl(target, probe), { method: "PUT", body: "Helpovi backup check" });
   await listS3(target);
   await call(aws, objectUrl(target, probe), { method: "DELETE" });
 }

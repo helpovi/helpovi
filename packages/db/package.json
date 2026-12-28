@@ -1,5 +1,5 @@
 {
-  "name": "@novogent/db",
+  "name": "@helpovi/db",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -22,7 +22,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@novogent/config": "workspace:*",
+    "@helpovi/config": "workspace:*",
     "@types/node": "catalog:",
     "drizzle-kit": "1.0.0-rc.5",
     "tsx": "catalog:",

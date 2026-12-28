@@ -332,7 +332,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF agus sleamhnáin",
     intro:
-      "Ansin taispeánfaidh Novogent sleamhnáin san aip agus sábhálfaidh sé tuairiscí ina gcomhaid Word agus PDF, agus féachfaidh Botanna ar a gcuid doiciméad sula dtugann siad ar láimh iad.",
+      "Ansin taispeánfaidh Helpovi sleamhnáin san aip agus sábhálfaidh sé tuairiscí ina gcomhaid Word agus PDF, agus féachfaidh Botanna ar a gcuid doiciméad sula dtugann siad ar láimh iad.",
     open: "Socraigh",
     size: "Íoslódálann sé seo thart ar {{size}} chuig an bhfreastalaí agus teastaíonn 3 GB de spás saor ansin. Ní chosnaíonn sé aon rud.",
     small:
@@ -358,10 +358,10 @@ export const files: Translated = {
       try: "Tá sé ann, ach níor tháinig doiciméad as an tástáil.",
     },
     byBot:
-      "Teastaíonn LibreOffice le haghaidh sleamhnán agus comhad PDF. Is ríomhchlár saor in aisce é nach féidir le Novogent féin a thabhairt chuig an bhfreastalaí seo. Tá {{main}} in ann féachaint air.",
+      "Teastaíonn LibreOffice le haghaidh sleamhnán agus comhad PDF. Is ríomhchlár saor in aisce é nach féidir le Helpovi féin a thabhairt chuig an bhfreastalaí seo. Tá {{main}} in ann féachaint air.",
     ask: "Iarr ar an mBot {{main}}",
     draft:
-      "Suiteáil LibreOffice ar an bhfreastalaí seo, ionas go mbeidh Novogent in ann sleamhnáin a thaispeáint agus comhaid PDF a shábháil. Is é soffice ainm an ríomhchláir.",
+      "Suiteáil LibreOffice ar an bhfreastalaí seo, ionas go mbeidh Helpovi in ann sleamhnáin a thaispeáint agus comhaid PDF a shábháil. Is é soffice ainm an ríomhchláir.",
   },
   archive: {
     counting: "Comhaid á gcomhaireamh…",
@@ -398,7 +398,7 @@ export const files: Translated = {
       locked:
         "Tá {{name}} faoi ghlas le pasfhocal. Díphacáil ar do ríomhaire é agus uaslódáil na comhaid.",
       broken:
-        "Tá {{name}} damáistithe nó ní zip é is féidir le Novogent a léamh. Níor coinníodh aon rud.",
+        "Tá {{name}} damáistithe nó ní zip é is féidir le Helpovi a léamh. Níor coinníodh aon rud.",
       failed: "Níorbh fhéidir {{name}} a dhíphacáil. Níor coinníodh aon rud.",
     },
   },
@@ -540,8 +540,8 @@ export const files: Translated = {
     back: "Chuaigh {{name}} ar ais chuig leagan níos luaithe: {{when}}",
     backUnnamed: "Chuathas ar ais chuig leagan níos luaithe: {{when}}",
     tooLarge: "rómhór le coinneáil, mar sin ar an liosta amháin",
-    onlyListed: "Ag {{size}}, tá an comhad seo rómhór do Novogent cóip de a choinneáil.",
-    note: "Coinníonn Novogent na leaganacha is déanaí, {{max}} ar a mhéad, ar feadh {{days}} lá, fiú tar éis an comhad féin a scriosadh, agus tá siad sna cúltacaí. Ní féidir ach le daoine an chomhrá seo iad a oscailt.",
+    onlyListed: "Ag {{size}}, tá an comhad seo rómhór do Helpovi cóip de a choinneáil.",
+    note: "Coinníonn Helpovi na leaganacha is déanaí, {{max}} ar a mhéad, ar feadh {{days}} lá, fiú tar éis an comhad féin a scriosadh, agus tá siad sna cúltacaí. Ní féidir ach le daoine an chomhrá seo iad a oscailt.",
     others: "Tugtha ar láimh freisin",
     othersNote: "Comhaid a bhfuil beagnach an t-ainm céanna orthu a shábháil an Bot in áit eile.",
     use: "Úsáid an leagan seo",
@@ -552,11 +552,11 @@ export const files: Translated = {
     forgotten: "Scriosadh na leaganacha.",
     forgetFailed: "Níorbh fhéidir na leaganacha a scriosadh.",
     missing:
-      "Ní choinníonn Novogent aon leagan den chomhad seo a thuilleadh, nó ní féidir leat a chomhrá a oscailt.",
+      "Ní choinníonn Helpovi aon leagan den chomhad seo a thuilleadh, nó ní féidir leat a chomhrá a oscailt.",
     loadError: "Níorbh fhéidir leaganacha an chomhaid seo a léamh.",
     confirm: {
       title: "Leaganacha den chomhad {{name}} a scriosadh?",
-      text: "Scriosfar gach leagan a choinnigh Novogent go deo. Fanann an comhad féin san áit ar shábháil an Bot é. Tá na leaganacha i gcúltacaí a rinneadh roimhe seo fós.",
+      text: "Scriosfar gach leagan a choinnigh Helpovi go deo. Fanann an comhad féin san áit ar shábháil an Bot é. Tá na leaganacha i gcúltacaí a rinneadh roimhe seo fós.",
       cancel: "Coinnigh iad",
       confirm: "Scrios na leaganacha",
     },
@@ -570,7 +570,7 @@ export const files: Translated = {
     },
     space: {
       title: "Spás do leaganacha comhad",
-      note: "Coinníonn Novogent leaganacha de na comhaid a thugann Botanna ar láimh. In úsáid anois: {{used}}. Nuair atá sé lán, imíonn na cinn is sine ar dtús.",
+      note: "Coinníonn Helpovi leaganacha de na comhaid a thugann Botanna ar láimh. In úsáid anois: {{used}}. Nuair atá sé lán, imíonn na cinn is sine ar dtús.",
       nothing: "tada",
       failed: "Níorbh fhéidir an spás a athrú.",
     },

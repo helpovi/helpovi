@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { workUsage } from "@novogent/db/schema/work-usage";
+import { workUsage } from "@helpovi/db/schema/work-usage";
 
 import { testAccess, testPerson } from "../access/access.fixtures";
 import { createCompanyCard } from "./company-board";
@@ -69,7 +69,7 @@ async function setup(t: TestContext) {
   const hub = await source.hermes();
   const rest = hub.api.request.bind(hub.api);
   hub.api.request = async (method, path, input) => {
-    if (path !== "/api/plugins/novogent/usage/times") return rest(method, path, input);
+    if (path !== "/api/plugins/helpovi/usage/times") return rest(method, path, input);
     const spans = [[ago(25).getTime() / 1000, ago(20).getTime() / 1000]];
     return input.schema.parse({ times: [{ session: "c1", spans }] });
   };

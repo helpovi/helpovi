@@ -285,7 +285,7 @@ export const files: Translated = {
   documents: {
     title: "Word, pdf en dia’s",
     intro:
-      "Dan toont Novogent dia’s in de app en bewaart het rapporten als Word- en pdf-bestanden, en bekijken Bots hun documenten voor het opleveren.",
+      "Dan toont Helpovi dia’s in de app en bewaart het rapporten als Word- en pdf-bestanden, en bekijken Bots hun documenten voor het opleveren.",
     open: "Instellen",
     size: "Dit downloadt ongeveer {{size}} naar de server en heeft daar 3 GB vrije ruimte nodig. Het kost niets.",
     small: "Dit downloadt een paar kleine programma’s naar de server. Het kost niets.",
@@ -309,10 +309,10 @@ export const files: Translated = {
       try: "Het staat er, maar een proef gaf geen document.",
     },
     byBot:
-      "Dia’s en pdf-bestanden hebben LibreOffice nodig, een gratis programma dat Novogent niet zelf op deze server kan zetten. {{main}} kan ernaar kijken.",
+      "Dia’s en pdf-bestanden hebben LibreOffice nodig, een gratis programma dat Helpovi niet zelf op deze server kan zetten. {{main}} kan ernaar kijken.",
     ask: "{{main}} vragen",
     draft:
-      "Installeer LibreOffice op deze server, zodat Novogent dia’s kan tonen en pdf-bestanden kan opslaan. Het programma heet soffice.",
+      "Installeer LibreOffice op deze server, zodat Helpovi dia’s kan tonen en pdf-bestanden kan opslaan. Het programma heet soffice.",
   },
   archive: {
     counting: "De bestanden tellen…",
@@ -338,7 +338,7 @@ export const files: Translated = {
       outside: "{{name}} probeert buiten de eigen map te schrijven en is daarom niet uitgepakt.",
       locked:
         "{{name}} is beveiligd met een wachtwoord. Pak het uit op je computer en upload de bestanden.",
-      broken: "{{name}} is beschadigd of geen zip die Novogent kan lezen. Niets is bewaard.",
+      broken: "{{name}} is beschadigd of geen zip die Helpovi kan lezen. Niets is bewaard.",
       failed: "{{name}} uitpakken is niet gelukt. Niets is bewaard.",
     },
   },
@@ -462,8 +462,8 @@ export const files: Translated = {
     back: "{{name}} ging terug naar de versie van {{when}}",
     backUnnamed: "Teruggegaan naar de versie van {{when}}",
     tooLarge: "te groot om te bewaren, dus alleen vermeld",
-    onlyListed: "Met {{size}} is dit bestand te groot voor Novogent om een kopie te bewaren.",
-    note: "Novogent bewaart de laatste {{max}} versies {{days}} dagen lang, ook nadat het bestand zelf is verwijderd, en back-ups bevatten ze. Alleen de mensen van deze chat kunnen ze openen.",
+    onlyListed: "Met {{size}} is dit bestand te groot voor Helpovi om een kopie te bewaren.",
+    note: "Helpovi bewaart de laatste {{max}} versies {{days}} dagen lang, ook nadat het bestand zelf is verwijderd, en back-ups bevatten ze. Alleen de mensen van deze chat kunnen ze openen.",
     others: "Ook opgeleverd",
     othersNote: "Bestanden met bijna dezelfde naam die de Bot op een andere plek bewaarde.",
     use: "Deze versie gebruiken",
@@ -473,11 +473,11 @@ export const files: Translated = {
     forget: "Versies verwijderen",
     forgotten: "De versies zijn verwijderd.",
     forgetFailed: "De versies verwijderen is niet gelukt.",
-    missing: "Novogent bewaart geen versies van dit bestand meer, of je kunt de chat niet openen.",
+    missing: "Helpovi bewaart geen versies van dit bestand meer, of je kunt de chat niet openen.",
     loadError: "De versies van dit bestand lezen is niet gelukt.",
     confirm: {
       title: "De versies van {{name}} verwijderen?",
-      text: "Elke versie die Novogent bewaarde, wordt definitief verwijderd. Het bestand zelf blijft waar de Bot het bewaarde. Eerder gemaakte back-ups hebben de versies nog.",
+      text: "Elke versie die Helpovi bewaarde, wordt definitief verwijderd. Het bestand zelf blijft waar de Bot het bewaarde. Eerder gemaakte back-ups hebben de versies nog.",
       cancel: "Bewaren",
       confirm: "Versies verwijderen",
     },
@@ -491,7 +491,7 @@ export const files: Translated = {
     },
     space: {
       title: "Ruimte voor bestandsversies",
-      note: "Novogent bewaart versies van de bestanden die Bots opleveren. Nu in gebruik: {{used}}. Als het vol is, verdwijnen de oudste eerst.",
+      note: "Helpovi bewaart versies van de bestanden die Bots opleveren. Nu in gebruik: {{used}}. Als het vol is, verdwijnen de oudste eerst.",
       nothing: "niets",
       failed: "De ruimte wijzigen is niet gelukt.",
     },

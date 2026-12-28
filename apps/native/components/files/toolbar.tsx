@@ -1,4 +1,4 @@
-import type { FileCategory } from "@novogent/api/schemas/file-kinds";
+import type { FileCategory } from "@helpovi/api/schemas/file-kinds";
 import {
   FILE_KINDS,
   FILE_SORTS,
@@ -6,15 +6,15 @@ import {
   type FileSort,
   type FilesSearch,
   type FileSpan,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Segmented } from "@novogent/ui-native/components/segmented";
-import { Select } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Pressable } from "@helpovi/ui-native/components/pressable";
+import { Segmented } from "@helpovi/ui-native/components/segmented";
+import { Select } from "@helpovi/ui-native/components/select";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Text } from "@helpovi/ui-native/components/text";
 import { FolderPlus, SlidersHorizontal, X } from "lucide-react-native";
 import { type ReactNode, useState } from "react";
 import { View } from "react-native";
@@ -22,7 +22,7 @@ import { View } from "react-native";
 import { useSession } from "@/lib/session";
 
 export type FilesView = "list" | "grid";
-const VIEW_KEY = "novogent.files.view";
+const VIEW_KEY = "helpovi.files.view";
 
 /** List or grid, kept with the person's other marks on this phone. */
 export function useFilesView(): [FilesView, (view: FilesView) => void] {

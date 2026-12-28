@@ -1,8 +1,8 @@
-import { callClock } from "@novogent/core";
-import { METER_BARS } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton, iconButtonVariants } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+import { callClock } from "@helpovi/core";
+import { METER_BARS } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton, iconButtonVariants } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { ArrowUp, Check, Mic, X } from "lucide-react";
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { toast } from "sonner";

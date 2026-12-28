@@ -1,4 +1,4 @@
-/* Bot face (.agents/skills/novogent/references/web-ui/design-bot-face.md, .agents/skills/novogent/references/web-ui/motion.md). A still face breathes and blinks here; a live one moves by its engine. Only transform and opacity move, and nothing is drawn around a face. */
+/* Bot face (.agents/skills/helpovi/references/web-ui/design-bot-face.md, .agents/skills/helpovi/references/web-ui/motion.md). A still face breathes and blinks here; a live one moves by its engine. Only transform and opacity move, and nothing is drawn around a face. */
 
 .ng-face {
   position: relative;

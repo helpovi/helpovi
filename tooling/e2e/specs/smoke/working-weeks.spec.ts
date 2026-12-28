@@ -4,7 +4,7 @@ import { createBot, rpc } from "../../src/account.ts";
 import { expect, test } from "../../src/test.ts";
 
 // How often a Bot asks and is told yes, on its page and for all Bots on the usage page. The Bot is
-// made here, because Novogent's plugin, which reports its questions, comes with a Bot Novogent
+// made here, because Helpovi's plugin, which reports its questions, comes with a Bot Helpovi
 // made. Hermes marks the first choice of a question as the Bot's recommendation.
 
 test.describe.configure({ timeout: 420_000 });

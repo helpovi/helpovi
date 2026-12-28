@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Routine } from "@novogent/api/schemas/routines";
+import type { Routine } from "@helpovi/api/schemas/routines";
 
 import { createInput, draftProblem, editDraft, ownDraft, updateInput, withStart } from "./draft.ts";
 import { describeStart, startDraft, startFields } from "./starts.ts";

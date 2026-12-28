@@ -1,4 +1,4 @@
-import { VIEW_DATA_MAX, VIEW_NAME_MAX, VIEW_NAME_PATTERN } from "@novogent/api/schemas/views";
+import { VIEW_DATA_MAX, VIEW_NAME_MAX, VIEW_NAME_PATTERN } from "@helpovi/api/schemas/views";
 
 /**
  * A reply's view: a ```view <name> fence whose body is the data, as JSON, that the registered view

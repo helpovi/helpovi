@@ -8,7 +8,7 @@ import { goalAimSchema, goalIdSchema, measurementSchema } from "./goals.ts";
 export const reportKindSchema = z.enum(["weekly_review", "nightly_review", "report"]);
 export type ReportKind = z.infer<typeof reportKindSchema>;
 
-/** The routines Novogent keeps on the review Bot: its two reviews and the morning brief. */
+/** The routines Helpovi keeps on the review Bot: its two reviews and the morning brief. */
 export const reviewKindSchema = z.enum(["weekly_review", "nightly_review", "morning_brief"]);
 export type ReviewKind = z.infer<typeof reviewKindSchema>;
 
@@ -22,7 +22,7 @@ export const reportSummarySchema = z.object({
   title: z.string(),
   /**
    * The start of its body as Markdown, at most 1,000 characters, from which a client reads its
-   * opening line (`openingLine` in @novogent/core).
+   * opening line (`openingLine` in @helpovi/core).
    */
   opening: z.string(),
   at: z.number(),

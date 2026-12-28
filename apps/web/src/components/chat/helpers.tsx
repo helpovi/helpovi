@@ -1,4 +1,4 @@
-import { helperOut, helperSeconds, helperTree, type Helper, type HelperNode } from "@novogent/core";
+import { helperOut, helperSeconds, helperTree, type Helper, type HelperNode } from "@helpovi/core";
 import {
   hasHelperNote,
   helperDoing,
@@ -7,13 +7,13 @@ import {
   useNow,
   useTellHelper,
   type HelperChat,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui/components/button";
-import { Textarea } from "@novogent/ui/components/field";
-import { Skeleton } from "@novogent/ui/components/skeleton";
-import { Spinner } from "@novogent/ui/components/spinner";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui/components/button";
+import { Textarea } from "@helpovi/ui/components/field";
+import { Skeleton } from "@helpovi/ui/components/skeleton";
+import { Spinner } from "@helpovi/ui/components/spinner";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Check, ChevronDown, CircleDashed, CircleStop, Square, Users, X } from "lucide-react";
 import { useId, useState } from "react";
 import { toast } from "sonner";

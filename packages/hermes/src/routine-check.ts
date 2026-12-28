@@ -14,7 +14,7 @@ import type { CronJob } from "./routines";
 // A routine's check is Hermes's pre-run script (user-guide/features/cron.md): a file under the
 // profile's `scripts/` that runs before the Bot. Its output is handed to the Bot, and a last line
 // of `{"wakeAgent": false}` ends the run without waking the Bot. Hermes takes a file there, never
-// a command line, so Novogent writes a small wrapper that runs a file of the working folder with
+// a command line, so Helpovi writes a small wrapper that runs a file of the working folder with
 // fixed arguments. The wrapper's second line says what it runs, so a routine reads back as it was set.
 //
 // It runs on the host whatever place the Bot's commands have, and every Bot writes the working
@@ -25,10 +25,10 @@ import type { CronJob } from "./routines";
 
 /** What a routine runs before its Bot: a file of the working folder and its arguments. */
 export interface RoutineCheck {
-  /** The file's path from the working folder's root, or the script's name when Novogent did not write it. */
+  /** The file's path from the working folder's root, or the script's name when Helpovi did not write it. */
   file: string;
   args: string[];
-  /** Whether Novogent wrote the script, so the routine's page can change it. */
+  /** Whether Helpovi wrote the script, so the routine's page can change it. */
   managed: boolean;
   /** Whether the file, or one beside it, is no longer what was set, so the check does not run. */
   changed: boolean;
@@ -39,8 +39,8 @@ export class CheckRefused extends Error {
   override name = "CheckRefused";
 }
 
-const MARK = "# novogent-check: ";
-const NAME = /^novogent-check-[0-9a-f]{16}\.sh$/;
+const MARK = "# helpovi-check: ";
+const NAME = /^helpovi-check-[0-9a-f]{16}\.sh$/;
 const RUNNER: Record<string, string> = {
   ".py": "python3",
   ".js": "node",
@@ -56,7 +56,7 @@ const markSchema = z.object({
 
 const quote = (text: string) => `'${text.replaceAll("'", `'\\''`)}'`;
 const sha256 = (content: string | Uint8Array) => createHash("sha256").update(content).digest("hex");
-const wrapperName = (body: string) => `novogent-check-${sha256(body).slice(0, 16)}.sh`;
+const wrapperName = (body: string) => `helpovi-check-${sha256(body).slice(0, 16)}.sh`;
 
 // Formats no interpreter loads by itself: what a check keeps beside it may change. Node reads
 // `package.json` to choose what it loads, so that one is held too.
@@ -170,7 +170,7 @@ export async function writeCheck(
   const body = [
     "#!/usr/bin/env bash",
     `${MARK}${JSON.stringify({ file, args: check.args, sha256: digestOf(held) })}`,
-    "# Written by Novogent for a routine's check. Change the routine, not this file.",
+    "# Written by Helpovi for a routine's check. Change the routine, not this file.",
     // Python would add files of its own beside the ones that are held.
     "export PYTHONDONTWRITEBYTECODE=1",
     // Every macOS has shasum; a small Linux has sha256sum alone.
@@ -197,7 +197,7 @@ export async function writeCheck(
 }
 
 /**
- * What each job runs before its Bot. Novogent's own scripts, which wait for changes or for something
+ * What each job runs before its Bot. Helpovi's own scripts, which wait for changes or for something
  * at a connected app, are none of these.
  * The jobs in a combined listing may share an id across profiles.
  */
@@ -219,7 +219,7 @@ export async function checksOf(
       if (folder && isEventsScript(script) && (await readEvents(folder, script))) return;
       if (!folder || !NAME.test(script)) return void found.set(job, foreign);
       const text = await readFile(join(folder, script), "utf8").catch(() => "");
-      // The name is made from the content, so a file somebody else wrote under it is not Novogent's.
+      // The name is made from the content, so a file somebody else wrote under it is not Helpovi's.
       if (wrapperName(text) !== script) return void found.set(job, foreign);
       const line = text.split("\n").find((each) => each.startsWith(MARK));
       let mark: unknown = null;
@@ -239,7 +239,7 @@ export async function checksOf(
   return found;
 }
 
-/** Removes a script Novogent wrote once no job of the Bot runs it any more. */
+/** Removes a script Helpovi wrote once no job of the Bot runs it any more. */
 export async function dropUnusedCheck(
   hub: HermesHub,
   profile: string,

@@ -1,7 +1,7 @@
 import { randomBytes, randomUUID } from "node:crypto";
 
-import type { Database } from "@novogent/db";
-import { mcp } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { mcp } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 import type { z } from "zod";
 

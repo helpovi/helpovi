@@ -2,10 +2,10 @@
   "name": "desktop",
   "version": "0.1.0",
   "private": true,
-  "description": "Novogent for macOS, Windows and Linux: the company's Novogent in its own window.",
-  "homepage": "https://github.com/novogent/novogent",
+  "description": "Helpovi for macOS, Windows and Linux: the company's Helpovi in its own window.",
+  "homepage": "https://github.com/helpovi/helpovi",
   "license": "PolyForm-Noncommercial-1.0.0",
-  "author": "Novogent",
+  "author": "Helpovi",
   "type": "module",
   "main": "dist/main.cjs",
   "scripts": {
@@ -13,20 +13,20 @@
     "dev": "pnpm run build && electron .",
     "start": "electron .",
     "icon": "tsx scripts/app-icon.ts",
-    "package": "pnpm -w novogent:pack && pnpm run build && pnpm run icon && tsx scripts/builder.ts --dir --publish never",
-    "dist": "pnpm -w novogent:pack && pnpm run build && pnpm run icon && tsx scripts/builder.ts --publish never",
+    "package": "pnpm -w helpovi:pack && pnpm run build && pnpm run icon && tsx scripts/builder.ts --dir --publish never",
+    "dist": "pnpm -w helpovi:pack && pnpm run build && pnpm run icon && tsx scripts/builder.ts --publish never",
     "release": "tsx scripts/release.ts",
     "check-types": "heavy-lock tsc --noEmit",
     "test": "heavy-lock tsx --test 'src/**/*.test.ts'"
   },
   "devDependencies": {
-    "@novogent/api": "workspace:*",
-    "@novogent/avatar": "workspace:*",
-    "@novogent/config": "workspace:*",
-    "@novogent/core": "workspace:*",
-    "@novogent/i18n": "workspace:*",
-    "@novogent/installer": "workspace:*",
-    "@novogent/tokens": "workspace:*",
+    "@helpovi/api": "workspace:*",
+    "@helpovi/avatar": "workspace:*",
+    "@helpovi/config": "workspace:*",
+    "@helpovi/core": "workspace:*",
+    "@helpovi/i18n": "workspace:*",
+    "@helpovi/installer": "workspace:*",
+    "@helpovi/tokens": "workspace:*",
     "@orpc/client": "catalog:",
     "@tailwindcss/node": "catalog:",
     "@tailwindcss/oxide": "catalog:",
@@ -41,10 +41,10 @@
     "zod": "catalog:"
   },
   "build": {
-    "appId": "com.novogent.desktop",
-    "productName": "Novogent",
+    "appId": "com.helpovi.desktop",
+    "productName": "Helpovi",
     "extraMetadata": {
-      "name": "novogent-desktop"
+      "name": "helpovi-desktop"
     },
     "directories": {
       "output": "release",
@@ -57,14 +57,14 @@
     "extraResources": [
       {
         "from": "../cli/dist/package",
-        "to": "novogent"
+        "to": "helpovi"
       }
     ],
     "protocols": [
       {
-        "name": "Novogent",
+        "name": "Helpovi",
         "schemes": [
-          "novogent"
+          "helpovi"
         ]
       }
     ],
@@ -78,8 +78,8 @@
         "zip"
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Novogent uses the microphone when you talk to a Bot or record your voice for an app.",
-        "NSCameraUsageDescription": "Novogent uses the camera when you take a photo for an app."
+        "NSMicrophoneUsageDescription": "Helpovi uses the microphone when you talk to a Bot or record your voice for an app.",
+        "NSCameraUsageDescription": "Helpovi uses the camera when you take a photo for an app."
       }
     },
     "win": {
@@ -96,8 +96,8 @@
         "deb"
       ],
       "category": "Office",
-      "maintainer": "Novogent",
-      "executableName": "novogent",
+      "maintainer": "Helpovi",
+      "executableName": "helpovi",
       "icon": "resources/icons",
       "description": "Your company's Bots in their own window",
       "desktop": {
@@ -116,14 +116,14 @@
     },
     "publish": {
       "provider": "github",
-      "owner": "novogent",
-      "repo": "novogent",
+      "owner": "helpovi",
+      "repo": "helpovi",
       "releaseType": "release"
     },
     "toolsets": {
       "appimage": "1.0.3"
     }
   },
-  "desktopName": "novogent.desktop",
-  "productName": "Novogent"
+  "desktopName": "helpovi.desktop",
+  "productName": "Helpovi"
 }

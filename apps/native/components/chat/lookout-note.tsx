@@ -3,12 +3,12 @@ import type {
   LookoutDepth,
   LookoutNote,
   LookoutTag,
-} from "@novogent/api/schemas/lookout";
-import { useLookoutRewrite } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/api/schemas/lookout";
+import { useLookoutRewrite } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
+import { Icon } from "@helpovi/ui-native/components/icon";
+import { Text } from "@helpovi/ui-native/components/text";
 import { Lightbulb, TriangleAlert } from "lucide-react-native";
 import { ScrollView, useWindowDimensions, View } from "react-native";
 

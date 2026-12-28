@@ -4,7 +4,7 @@ export const connections: Translated = {
   title: "Yhteydet",
   intro: "Yhteydet, joita {{name}} voi käyttää puolestasi. Kirjaudut kuhunkin vain kerran.",
   insecure:
-    "Useimpiin yhteyksiin voi kirjautua vain https-osoitteessa tai tällä tietokoneella. Avaa Novogent https-osoitteessa, niin voit yhdistää ne.",
+    "Useimpiin yhteyksiin voi kirjautua vain https-osoitteessa tai tällä tietokoneella. Avaa Helpovi https-osoitteessa, niin voit yhdistää ne.",
   search: "Hae yhteyksistä",
   noMatch: "Ei tuloksia haulle ”{{query}}”.",
   onBot: "{{name}}-botin käytössä",
@@ -38,7 +38,7 @@ export const connections: Translated = {
   detail: {
     opening: "Avataan {{service}}…",
     signInNote:
-      "Kirjaudut palvelun {{service}} omalla sivulla. Novogent ei koskaan näe salasanaasi.",
+      "Kirjaudut palvelun {{service}} omalla sivulla. Helpovi ei koskaan näe salasanaasi.",
     openNote: "{{service}} toimii heti, kun lisäät sen. Kirjautua ei tarvitse.",
     signingIn: "Kirjaudu palvelun {{service}} sivulla ja palaa sitten tänne.",
     openAgain: "Avaa kirjautuminen uudelleen",
@@ -71,7 +71,7 @@ export const connections: Translated = {
     partner:
       "Sovellus {{app}} yhdistetään Nous Researchin kautta, joka on Hermeksen tekijä. Kaikki, mitä Botti siellä lukee tai muuttaa, kulkee heidän palvelimiensa kautta. Yhdistäminen on maksutonta.",
     asked:
-      "Kun tili on yhdistettynä, Novogent kysyy Nous Researchilta noin kerran tunnissa ja vähän ennen sitä käyttävää rutiinia, onko se yhä kirjautuneena. Se ei lue sähköpostiasi, kalenteriasi eikä viestejäsi.",
+      "Kun tili on yhdistettynä, Helpovi kysyy Nous Researchilta noin kerran tunnissa ja vähän ennen sitä käyttävää rutiinia, onko se yhä kirjautuneena. Se ei lue sähköpostiasi, kalenteriasi eikä viestejäsi.",
     signInWith: "Kirjaudu: {{service}}",
     asking: "Pyydetään kirjautumissivua…",
     waiting:
@@ -170,8 +170,8 @@ export const connections: Translated = {
   failure: {
     notAllowed: "Tämä palvelu ei vielä päästä Hermestä kirjautumaan.",
     insecure:
-      "Tähän palveluun voi kirjautua vain suojatussa osoitteessa. Avaa Novogent https-osoitteessa, niin voit yhdistää sen.",
-    returnRefused: "Palvelu ei hyväksynyt Novogentin osoitetta.",
+      "Tähän palveluun voi kirjautua vain suojatussa osoitteessa. Avaa Helpovi https-osoitteessa, niin voit yhdistää sen.",
+    returnRefused: "Palvelu ei hyväksynyt Helpovin osoitetta.",
     expired: "Kirjautuminen kesti liian kauan. Yritä uudelleen.",
     rejected: "Kirjautuminen peruutettiin palvelun sivulla.",
     failed: "Yhdistäminen ei onnistunut. Yritä hetken kuluttua uudelleen.",
@@ -207,14 +207,14 @@ export const connections: Translated = {
     title: "Kirjaudutaan",
     finishing: "Viimeistellään kirjautumista…",
     received:
-      "Olet kirjautunut palveluun {{service}}. Voit sulkea tämän välilehden ja palata Novogentiin.",
-    expired: "Tämä kirjautuminen on päättynyt. Palaa Novogentiin ja yhdistä {{service}} uudelleen.",
+      "Olet kirjautunut palveluun {{service}}. Voit sulkea tämän välilehden ja palata Helpoviin.",
+    expired: "Tämä kirjautuminen on päättynyt. Palaa Helpoviin ja yhdistä {{service}} uudelleen.",
     used: "Tämä kirjautuminen on jo valmis. Voit sulkea välilehden.",
     refused: "Joku muu aloitti tämän kirjautumisen. Yhdistä {{service}} omalta tililtäsi.",
-    signedOut: "Kirjaudu Novogentiin tässä selaimessa ja yhdistä {{service}} sitten uudelleen.",
-    failed: "Kirjautumista ei voitu viimeistellä. Palaa Novogentiin ja yritä uudelleen.",
+    signedOut: "Kirjaudu Helpoviin tässä selaimessa ja yhdistä {{service}} sitten uudelleen.",
+    failed: "Kirjautumista ei voitu viimeistellä. Palaa Helpoviin ja yritä uudelleen.",
     denied: "Kirjautuminen peruutettiin palvelun {{service}} sivulla.",
-    goBack: "Palaa Novogentiin",
+    goBack: "Palaa Helpoviin",
   },
   card: {
     title_one: "{{name}} haluaa lisätä yhteyden",

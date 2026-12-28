@@ -1,5 +1,5 @@
 name: "Bug report"
-description: Report something in Novogent that does not work as expected
+description: Report something in Helpovi that does not work as expected
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -42,7 +42,7 @@ body:
     id: versions
     attributes:
       label: Versions
-      description: Novogent commit or release, Hermes Agent version, operating system, browser or device.
+      description: Helpovi commit or release, Hermes Agent version, operating system, browser or device.
       render: text
     validations:
       required: true

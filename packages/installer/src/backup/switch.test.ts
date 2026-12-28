@@ -20,7 +20,7 @@ import { backupFiles } from "./settings.ts";
 import { recoverSwitch, switchGeneration } from "./switch.ts";
 
 function fixture(t: TestContext) {
-  const root = mkdtempSync(join(tmpdir(), "novogent-switch-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-switch-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const home = join(root, "company");
   mkdirSync(home);

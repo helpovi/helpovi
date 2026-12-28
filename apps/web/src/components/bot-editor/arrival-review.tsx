@@ -1,7 +1,7 @@
-import { writtenOut } from "@novogent/api/schemas/written-out";
-import { type Arrival, arrivalParts } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import { writtenOut } from "@helpovi/api/schemas/written-out";
+import { type Arrival, arrivalParts } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import { TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 

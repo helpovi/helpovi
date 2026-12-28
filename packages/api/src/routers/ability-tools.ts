@@ -171,7 +171,7 @@ export const abilityToolsRouter = {
           });
         case "elsewhere":
           throw errors.SET_UP_ELSEWHERE({
-            message: `${input.service} needs a sign-in Novogent does not make. Choose another service.`,
+            message: `${input.service} needs a sign-in Helpovi does not make. Choose another service.`,
           });
         case "unknownKeys":
           throw new ORPCError("BAD_REQUEST", {

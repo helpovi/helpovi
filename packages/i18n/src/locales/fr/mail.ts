@@ -174,9 +174,9 @@ export const mail: Translated = {
     files: "Avec : {{files}}",
   },
   letter: {
-    answer: "{{name}} a répondu dans Novogent. Toute la conversation : {{url}}",
-    confirmSubject: "Confirmez votre adresse e-mail pour Novogent",
+    answer: "{{name}} a répondu dans Helpovi. Toute la conversation : {{url}}",
+    confirmSubject: "Confirmez votre adresse e-mail pour Helpovi",
     confirm:
-      "Bonjour,\n\nsi vous confirmez {{address}}, vous pourrez transférer des e-mails à {{name}} depuis cette adresse et recevoir la réponse ici.\n\nConnectez-vous à votre compte Novogent, puis ouvrez ce lien. Il est valable une journée :\n{{url}}\n\nSi vous ne savez pas de quoi il s’agit, ne faites rien.",
+      "Bonjour,\n\nsi vous confirmez {{address}}, vous pourrez transférer des e-mails à {{name}} depuis cette adresse et recevoir la réponse ici.\n\nConnectez-vous à votre compte Helpovi, puis ouvrez ce lien. Il est valable une journée :\n{{url}}\n\nSi vous ne savez pas de quoi il s’agit, ne faites rien.",
   },
 };

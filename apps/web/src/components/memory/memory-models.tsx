@@ -1,7 +1,7 @@
-import type { MemoryModel } from "@novogent/api/schemas/memory";
-import { useMemoryModel, useMemoryModelNames } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui/components/button";
+import type { MemoryModel } from "@helpovi/api/schemas/memory";
+import { useMemoryModel, useMemoryModelNames } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { IconButton } from "@helpovi/ui/components/button";
 import { Check, Copy, KeyRound, Link2, Search, Sparkles } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
@@ -92,7 +92,7 @@ function Models({ botId, data }: { botId: string; data: MemoryModel }) {
 }
 
 /**
- * The address and key a Honcho run outside Novogent is given, so that its own work runs on memory's
+ * The address and key a Honcho run outside Helpovi is given, so that its own work runs on memory's
  * models through this server.
  */
 export function ModelConnection() {

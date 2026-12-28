@@ -1,4 +1,4 @@
-// The one list of the languages Novogent speaks. It imports nothing, so any package, build script
+// The one list of the languages Helpovi speaks. It imports nothing, so any package, build script
 // or schema can read it without loading a catalog.
 
 /** The interface languages, as BCP 47 codes; each has a directory under `locales/`. */

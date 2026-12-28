@@ -9,7 +9,7 @@ PLUGIN_DIR = Path(__file__).resolve().parent.parent
 
 
 def load(name):
-    spec = importlib.util.spec_from_file_location(f"novogent_plugin_{name}", PLUGIN_DIR / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(f"helpovi_plugin_{name}", PLUGIN_DIR / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -41,7 +41,7 @@ class TeammatesTest(unittest.TestCase):
 
     def test_an_unreachable_server_is_the_answer_as_it_came(self):
         def call(*_args, **_options):
-            return {"ok": False, "error": "Novogent is not reachable."}
+            return {"ok": False, "error": "Helpovi is not reachable."}
 
         answer = teammates.ask(Path("/nowhere"), "ada", {"teammate": "bora", "message": "?"}, None, call)
         self.assertEqual(json.loads(json.dumps(answer))["ok"], False)

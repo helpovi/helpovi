@@ -1,14 +1,14 @@
-import type { Checkpoint, CheckpointDiff, FileRestore } from "@novogent/api/schemas/checkpoints";
-import { changedFileName, messageClock } from "@novogent/core";
+import type { Checkpoint, CheckpointDiff, FileRestore } from "@helpovi/api/schemas/checkpoints";
+import { changedFileName, messageClock } from "@helpovi/core";
 import {
   type RestoreRefusal,
   type Snapshots,
   SnapshotsContext,
   useSnapshotRestore,
-} from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { cn } from "@helpovi/ui/lib/utils";
 import { History, RotateCcw } from "lucide-react";
 import { useContext, useId, useState } from "react";
 import { toast } from "sonner";

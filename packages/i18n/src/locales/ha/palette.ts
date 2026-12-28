@@ -58,7 +58,7 @@ export const palette: Translated = {
       memory: "tuna honcho manta",
       server: "hermes lafiya ma’ajiya faifai sabuntawa",
       deleted: "shara goge warware dawo da",
-      about: "novogent siga lasisi sabon abu",
+      about: "helpovi siga lasisi sabon abu",
     },
     home: "gida shafin farko fara hirarraki hira tawaga",
     settings: "saiti zaɓi zabi kamanni harshe yare asusu",

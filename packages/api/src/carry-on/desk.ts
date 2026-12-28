@@ -1,8 +1,8 @@
 import { randomBytes, randomInt } from "node:crypto";
 import { setTimeout as pause } from "node:timers/promises";
 
-import type { Database } from "@novogent/db";
-import { carryOn, wentOn } from "@novogent/db/schema/carry-on";
+import type { Database } from "@helpovi/db";
+import { carryOn, wentOn } from "@helpovi/db/schema/carry-on";
 import { eq, lt } from "drizzle-orm";
 
 import { keepBackupReply } from "../company/backup-replies";

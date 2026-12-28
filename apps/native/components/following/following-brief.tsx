@@ -1,7 +1,7 @@
-import { useFollowing, useMatterWords } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
-import { Text } from "@novogent/ui-native/components/text";
+import { useFollowing, useMatterWords } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { ListGroup, Row } from "@helpovi/ui-native/components/list";
+import { Text } from "@helpovi/ui-native/components/text";
 
 import { go } from "@/lib/go";
 

@@ -1,5 +1,5 @@
-import { useTranslation } from "@novogent/i18n";
-import { Row, Tile } from "@novogent/ui-native/components/list";
+import { useTranslation } from "@helpovi/i18n";
+import { Row, Tile } from "@helpovi/ui-native/components/list";
 import { Eye } from "lucide-react-native";
 
 import { go } from "@/lib/go";

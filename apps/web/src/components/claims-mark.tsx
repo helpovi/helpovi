@@ -1,15 +1,15 @@
-import type { Claim, ClaimState } from "@novogent/api/schemas/claims";
-import { siteOf, weakestClaim } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
+import type { Claim, ClaimState } from "@helpovi/api/schemas/claims";
+import { siteOf, weakestClaim } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
 import {
   Popover,
   PopoverClose,
   PopoverContent,
   PopoverTitle,
   PopoverTrigger,
-} from "@novogent/ui/components/popover";
-import { cn } from "@novogent/ui/lib/utils";
+} from "@helpovi/ui/components/popover";
+import { cn } from "@helpovi/ui/lib/utils";
 import {
   CircleCheck,
   CircleQuestionMark,

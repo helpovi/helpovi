@@ -5,18 +5,18 @@ export const phone: Translated = {
     signedIn: "O wọlé gẹ́gẹ́ bí {{name}}",
     workspaces: "Àwọn ibi iṣẹ́ rẹ",
     remove: "Yọ ọ́ kúrò lórí fóònù yìí",
-    connected: "Novogent wà ní {{host}}.",
+    connected: "Helpovi wà ní {{host}}.",
     offline: "{{host}} kò dáhùn. Yẹ ìsopọ̀ rẹ wò, tàbí bóyá sáfà wà ní títàn.",
     serverTooOld: {
       title: "Ó yẹ kí ibi iṣẹ́ yìí dójú ìwọ̀n",
-      body: "{{host}} ń lo Novogent tó pẹ́ ju èyí tí áàpù yìí ń bá ṣiṣẹ́ lọ. Olùdarí rẹ̀ lè mú un dójú ìwọ̀n lórí wẹ́ẹ̀bù, ní Ààtò > Sáfà.",
+      body: "{{host}} ń lo Helpovi tó pẹ́ ju èyí tí áàpù yìí ń bá ṣiṣẹ́ lọ. Olùdarí rẹ̀ lè mú un dójú ìwọ̀n lórí wẹ́ẹ̀bù, ní Ààtò > Sáfà.",
     },
     appTooOld: {
       title: "Ó yẹ kí áàpù yìí dójú ìwọ̀n",
       reopen:
-        "{{host}} ń lo Novogent tó tuntun jù, ìmúdójúìwọ̀n náà sì wà níbẹ̀. Pa áàpù náà dé kí o sì tún ṣí i.",
+        "{{host}} ń lo Helpovi tó tuntun jù, ìmúdójúìwọ̀n náà sì wà níbẹ̀. Pa áàpù náà dé kí o sì tún ṣí i.",
       install:
-        "{{host}} ń lo Novogent tó tuntun ju èyí tí áàpù yìí ń bá ṣiṣẹ́ lọ. Fi áàpù tó tuntun jù sórí ẹ̀rọ, kí o sì tún ṣí i.",
+        "{{host}} ń lo Helpovi tó tuntun ju èyí tí áàpù yìí ń bá ṣiṣẹ́ lọ. Fi áàpù tó tuntun jù sórí ẹ̀rọ, kí o sì tún ṣí i.",
     },
   },
   signIn: {
@@ -31,7 +31,7 @@ export const phone: Translated = {
   pair: {
     scan: "Ka kóòdù",
     where: "Lórí kọ̀ǹpútà tí o ti wọlé, ṣí Ààtò > Ìwọlé àti ààbò, kí o sì fi kóòdù hàn.",
-    body: "Tẹ̀síwájú kìkì tí o bá ṣẹ̀ṣẹ̀ fi kámẹ́rà ka kóòdù láti inú Novogent tìrẹ.",
+    body: "Tẹ̀síwájú kìkì tí o bá ṣẹ̀ṣẹ̀ fi kámẹ́rà ka kóòdù láti inú Helpovi tìrẹ.",
     noCamera:
       "Áàpù náà kò ní ìyọ̀ǹda láti lo kámẹ́rà. Gbà á láàyè nínú ààtò fóònù rẹ, tàbí kọ àdírẹ́sì náà.",
     unreachable: "{{host}} kò dáhùn. Rí i dájú pé fóònù rẹ wà lórí ayélujára, tó sì lè dé ibẹ̀.",
@@ -46,9 +46,9 @@ export const phone: Translated = {
     bodyAndroid:
       "Áàpù náà máa béèrè ojú rẹ, ìka ọwọ́ rẹ tàbí títì ojú ẹ̀rọ rẹ nígbà tí o bá padà sínú rẹ̀. Ojú ìwé yíyí áàpù padà máa bo ohun tó wà nínú rẹ̀ mọ́lẹ̀, kò sì ní ṣeé ya àwòrán ojú áàpù náà.",
     noPasscode: "Kọ́kọ́ ṣètò títì ojú ẹ̀rọ nínú ààtò fóònù rẹ.",
-    locked: "Novogent wà ní títì",
+    locked: "Helpovi wà ní títì",
     unlock: "Ṣí i",
-    ask: "Ṣí títì Novogent",
+    ask: "Ṣí títì Helpovi",
   },
   files: {
     from: "Láti ibo?",
@@ -71,11 +71,11 @@ export const phone: Translated = {
   },
   push: {
     blocked:
-      "Fóònù rẹ ń dènà ìfitónilétí Novogent. Gbà wọ́n láàyè nínú ààtò fóònù rẹ, kí o sì tan èyí.",
+      "Fóònù rẹ ń dènà ìfitónilétí Helpovi. Gbà wọ́n láàyè nínú ààtò fóònù rẹ, kí o sì tan èyí.",
     noPush: "Fóònù yìí kò lè forúkọ sílẹ̀ fún ìfitónilétí lọ́dọ̀ Google Play. Tún gbìyànjú tó bá yá.",
-    general: "Ìròyìn wà fún ọ. Ṣí Novogent láti rí i.",
+    general: "Ìròyìn wà fún ọ. Ṣí Helpovi láti rí i.",
     sending: "Ń fi ìdáhùn rẹ ránṣẹ́",
-    failed: "Ìdáhùn rẹ kò wọlé. Ṣí Novogent láti dáhùn.",
+    failed: "Ìdáhùn rẹ kò wọlé. Ṣí Helpovi láti dáhùn.",
     gone: "Ohun tí ìfitónilétí yìí dá lé kò sí níbí mọ́.",
     channel: {
       requests: "Ìbéèrè àti ìpinnu",
@@ -88,7 +88,7 @@ export const phone: Translated = {
   progress: {
     channel: "Àwọn Bot tó ń ṣiṣẹ́",
     stopping: "Ń dúró",
-    failed: "Kò ṣeé dá dúró. Ṣí Novogent",
+    failed: "Kò ṣeé dá dúró. Ṣí Helpovi",
   },
   board: {
     choose: "Yan",
@@ -130,9 +130,9 @@ export const phone: Translated = {
     sendLink: "Fi líǹkì náà ránṣẹ́",
     openPhoneSettings: "Ṣí ààtò fóònù",
     notifyAlways:
-      "Novogent máa jẹ́ kí o mọ̀ tí Bot bá parí, tó nílò rẹ tàbí tó ní ìròyìn láti inú iṣẹ́ déédéé kan, kódà nígbà tí áàpù bá wà ní pípa.",
+      "Helpovi máa jẹ́ kí o mọ̀ tí Bot bá parí, tó nílò rẹ tàbí tó ní ìròyìn láti inú iṣẹ́ déédéé kan, kódà nígbà tí áàpù bá wà ní pípa.",
     notifyWhileOpen:
-      "Novogent máa jẹ́ kí o mọ̀ tí Bot bá parí, tó nílò rẹ tàbí tó ní ìròyìn láti inú iṣẹ́ déédéé kan, nígbà tí áàpù bá ṣí. Tó bá ti pa dé, kò sí ohun tó máa dé síbí.",
+      "Helpovi máa jẹ́ kí o mọ̀ tí Bot bá parí, tó nílò rẹ tàbí tó ní ìròyìn láti inú iṣẹ́ déédéé kan, nígbà tí áàpù bá ṣí. Tó bá ti pa dé, kò sí ohun tó máa dé síbí.",
     notifyUnsupported:
       "Fóònù yìí kò ní Google Play services tó ń gbé ìfitónilétí, nítorí náà kò sí èyí tó máa dé síbí.",
     menuHint:
@@ -174,8 +174,8 @@ export const phone: Translated = {
       "Fóònù yìí máa pàdánù ibi iṣẹ́ tó wà ní {{address}}. Lẹ́yìn náà, ṣí i níbí ní {{next}}.",
     leavingPhoneThere:
       "Fóònù yìí máa pàdánù ibi iṣẹ́ yìí. Lẹ́yìn náà, orí kọ̀ǹpútà sáfà fúnra rẹ̀ nìkan ló máa ti ṣí, ní http://localhost:{{port}}.",
-    elsewhere: "Novogent ń kó lọ sí àdírẹ́sì tuntun. Ṣí i níbẹ̀ láìpẹ́.",
-    onlyThere: "Orí kọ̀ǹpútà sáfà fúnra rẹ̀ nìkan ni Novogent ti ń ṣí báyìí. Lo àdírẹ́sì yìí níbẹ̀.",
+    elsewhere: "Helpovi ń kó lọ sí àdírẹ́sì tuntun. Ṣí i níbẹ̀ láìpẹ́.",
+    onlyThere: "Orí kọ̀ǹpútà sáfà fúnra rẹ̀ nìkan ni Helpovi ti ń ṣí báyìí. Lo àdírẹ́sì yìí níbẹ̀.",
     notThereYet: "Kò tíì sí ohun tó ń dáhùn fóònù yìí ní àdírẹ́sì tuntun. Tún gbìyànjú láìpẹ́.",
   },
   notFound: {

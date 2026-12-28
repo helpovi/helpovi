@@ -1,11 +1,11 @@
-import type { Database } from "@novogent/db";
-import { companyPauseEvent } from "@novogent/db/schema/budget";
-import { budget } from "@novogent/hermes";
+import type { Database } from "@helpovi/db";
+import { companyPauseEvent } from "@helpovi/db/schema/budget";
+import { budget } from "@helpovi/hermes";
 import { desc } from "drizzle-orm";
 
 import { activeBinding, BindingError } from "./bindings";
 import { companyHomes, type CompanySource } from "./installations";
-import type { Actor } from "@novogent/db/audit";
+import type { Actor } from "@helpovi/db/audit";
 
 export async function latestPause(db: Pick<Database, "select">) {
   const [event] = await db

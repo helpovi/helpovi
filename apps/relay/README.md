@@ -1,6 +1,6 @@
 # The relay for closed iPhones
 
-Apple wakes a closed app only for a message signed with the key of the account that published the app. Every company runs its own Novogent server, and that key cannot be given to them. This service holds it and passes on the notes those servers encrypted. [ADR-018](../../.agents/skills/novogent/decisions/018-push-through-expo-with-encrypted-payloads.md) owns the decision, what the relay sees and what was rejected.
+Apple wakes a closed app only for a message signed with the key of the account that published the app. Every company runs its own Helpovi server, and that key cannot be given to them. This service holds it and passes on the notes those servers encrypted. [ADR-018](../../.agents/skills/helpovi/decisions/018-push-through-expo-with-encrypted-payloads.md) owns the decision, what the relay sees and what was rejected.
 
 ## Who needs it
 
@@ -22,7 +22,7 @@ When the relay is away, only the last row stops. The publisher runs one relay fo
 | `RELAY_ORIGIN`                | The public https origin, without a path. Servers sign for exactly this one.                             |
 | `APNS_KEY_FILE`               | The path of Apple's `.p8` key. Keep it outside the repository, readable by the service's account alone. |
 | `APNS_KEY_ID`, `APNS_TEAM_ID` | The key's id and the Apple team's id.                                                                   |
-| `APNS_TOPIC`                  | The app's bundle id. Default `com.novogent.bot`.                                                        |
+| `APNS_TOPIC`                  | The app's bundle id. Default `com.helpovi.bot`.                                                         |
 | `HOST`, `PORT`                | Where it listens. Default `127.0.0.1` and `5760`.                                                       |
 
 `GET /health` answers `{"ok":true,"alarm":1}`. Without `alarm` the relay does not reach its own public address yet, or is an older one that takes no notes for silent servers. Apple offers a key's file for download once, so keep a backup. A new key ends every address the relay gave out, and each phone signs up again when its app opens.
@@ -40,4 +40,4 @@ Once a minute the relay asks its own `/health` at `RELAY_ORIGIN`. While that fai
 
 ## Name it in the app
 
-Set `NOVOGENT_RELAY` to the relay's origin when the iOS project is generated (`expo prebuild`). The address is part of the native app, so the updates a server hands out keep it, and another address needs a new build. An app built without it signs up nowhere and shows notes only while it is open.
+Set `HELPOVI_RELAY` to the relay's origin when the iOS project is generated (`expo prebuild`). The address is part of the native app, so the updates a server hands out keep it, and another address needs a new build. An app built without it signs up nowhere and shows notes only while it is open.

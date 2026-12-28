@@ -1,8 +1,8 @@
 /**
- * Novogent's installer: finds or installs Hermes, settles the Node the server runs on, installs the
- * `novogent` package as a user service and sets up how people reach it, then runs, updates and
+ * Helpovi's installer: finds or installs Hermes, settles the Node the server runs on, installs the
+ * `helpovi` package as a user service and sets up how people reach it, then runs, updates and
  * removes that installation. Every flow talks to the person only through a `Ui`, which the
- * `novogent` command implements in a terminal and the desktop app on its installer page.
+ * `helpovi` command implements in a terminal and the desktop app on its installer page.
  */
 export type { AccessFlags, AccessKind } from "./access";
 export { isAccessKind } from "./access";

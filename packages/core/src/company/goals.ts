@@ -1,8 +1,8 @@
-import type { AppRouterClient } from "@novogent/api/routers/index";
-import { memberKeySchema } from "@novogent/api/schemas/company";
-import { latinDigits } from "@novogent/api/schemas/fold-text";
-import type { GoalView } from "@novogent/api/schemas/goals";
-import type { OrgMember } from "@novogent/api/schemas/organization";
+import type { AppRouterClient } from "@helpovi/api/routers/index";
+import { memberKeySchema } from "@helpovi/api/schemas/company";
+import { latinDigits } from "@helpovi/api/schemas/fold-text";
+import type { GoalView } from "@helpovi/api/schemas/goals";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
 
 import { useCompanyTicks } from "./ticks.ts";
 

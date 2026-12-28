@@ -1,4 +1,4 @@
-"""Novogent's Hermes plugin: backend routes (dashboard/plugin_api.py) and the tools Bots use."""
+"""Helpovi's Hermes plugin: backend routes (dashboard/plugin_api.py) and the tools Bots use."""
 
 from . import actions, api, approvals, bots, budget, changes, chat, company, computer, events, facts, fence, group, guide, meetings, reactions, replies, sends, snapshots, style, teammates, voice
 from . import apart, authority, connections, messages, never, notes, onboarding, own_notes, plans_only, reach, readings, rules, run_notes, scan_requests, secret_requests, settings_offers, sign_ins, sources, standing, trial, turns, work, work_place
@@ -8,26 +8,26 @@ def register(ctx):
     """Hermes calls this when the plugin loads."""
     ctx.register_tool(
         name="set_up_bot",
-        toolset="novogent",
+        toolset="helpovi",
         schema=bots.SET_UP_BOT,
         handler=bots.set_up_bot,
     )
     ctx.register_tool(
         name="ask_to_take_over",
-        toolset="novogent",
+        toolset="helpovi",
         schema=computer.ASK_TO_TAKE_OVER,
         handler=computer.ask_to_take_over,
     )
     ctx.register_tool(
         name="ask_teammate",
-        toolset="novogent",
+        toolset="helpovi",
         schema=teammates.ASK_TEAMMATE,
         handler=teammates.ask_teammate,
     )
     for schema, handler in (
         (reactions.REACT_WITH_EMOJI, reactions.react_with_emoji),
-        (api.FIND_NOVOGENT_ACTION, api.find_novogent_action),
-        (api.RUN_NOVOGENT_ACTION, api.run_novogent_action),
+        (api.FIND_HELPOVI_ACTION, api.find_helpovi_action),
+        (api.RUN_HELPOVI_ACTION, api.run_helpovi_action),
         (secret_requests.REQUEST_SECRET, secret_requests.request_secret),
         (scan_requests.REQUEST_SCAN, scan_requests.request_scan),
         (settings_offers.OFFER_SETTINGS, settings_offers.offer_settings),
@@ -42,12 +42,12 @@ def register(ctx):
         (company.UPDATE_DIRECTORY, company.update_directory),
         (replies.CHECK_REPLY, replies.check_reply),
     ):
-        ctx.register_tool(name=schema["name"], toolset="novogent", schema=schema, handler=handler)
+        ctx.register_tool(name=schema["name"], toolset="helpovi", schema=schema, handler=handler)
     # Always there: Hermes freezes a conversation's tools, so one that came with a Bot's second person
     # would never reach the conversations it already has.
     ctx.register_tool(
         name=own_notes.KEEP_NOTES["name"],
-        toolset="novogent",
+        toolset="helpovi",
         schema=own_notes.KEEP_NOTES,
         handler=own_notes.keeping(ctx.get_config),
     )
@@ -62,7 +62,7 @@ def register(ctx):
     ctx.register_system_prompt_section(
         company.POLICY_SECTION, company.policy_section, max_chars=company.POLICY_MAX_CHARS
     )
-    # The plugin's one skill, which the Novogent server keeps among the skills every session loads.
+    # The plugin's one skill, which the Helpovi server keeps among the skills every session loads.
     front, _body = guide.read()
     ctx.register_skill(guide.NAME, guide.SKILL_MD, front.get("description", ""), front)
     ctx.register_hook("pre_llm_call", authority.gate)
@@ -84,7 +84,7 @@ def register(ctx):
     ctx.register_hook("pre_llm_call", own_notes.telling(ctx.get_config))
     # Where the owner's setup stands, or that a person is new here, reaches their own conversations.
     ctx.register_hook("pre_llm_call", onboarding.telling(ctx.in_delegated_child))
-    # How Novogent's chat reads reaches the conversations people have there.
+    # How Helpovi's chat reads reaches the conversations people have there.
     ctx.register_hook("pre_llm_call", chat.tell)
     # Which group this is and how its members keep its notes.
     ctx.register_hook("pre_llm_call", group.tell)
@@ -138,7 +138,7 @@ def register(ctx):
     ctx.register_hook("pre_tool_call", meetings.gate)
     ctx.register_cli_command(
         name=meetings.COMMAND,
-        help="Take notes in one video call, for the Novogent server",
+        help="Take notes in one video call, for the Helpovi server",
         setup_fn=meetings.setup,
         handler_fn=meetings.command,
     )
@@ -166,5 +166,5 @@ def register(ctx):
     # The gateway exposes the pending ID only before it settles the approval.
     ctx.register_hook("pre_approval_request", approvals.remember)
     ctx.register_hook("post_approval_response", approvals.record)
-    # A recording Novogent sends is heard in the language of the person who said it.
+    # A recording Helpovi sends is heard in the language of the person who said it.
     ctx.register_hook("pre_transcription", voice.language)

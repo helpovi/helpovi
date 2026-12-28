@@ -157,7 +157,7 @@ export const memory: Translated = {
       undated: "{{who}} noņēma pēdējo dienu",
       forgot: "{{who}} aizmirsa",
       undid: "{{who}} atsauca izmaiņu",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "Atsaukts",
     },
   },
@@ -203,13 +203,13 @@ export const memory: Translated = {
     offSteps:
       "Lai to ieslēgtu, izvēlieties atmiņas modeļus un tad iestatiet atmiņu šajā datorā vai izmantojiet Honcho, kas jums jau darbojas.",
     ownHoncho: "Izmantot Honcho, kas jau darbojas",
-    offNotAdmin: "Atmiņa ir izslēgta. To šeit var ieslēgt cilvēks, kurš instalēja Novogent.",
+    offNotAdmin: "Atmiņa ir izslēgta. To šeit var ieslēgt cilvēks, kurš instalēja Helpovi.",
     connect: "Ieslēgt",
     address: "Honcho adrese",
     addressHint: "Kur atbild jūsu Honcho, piemēram, https://honcho.example.com.",
     companyWorkspace: "Kopīgā Honcho darbvieta",
     companyWorkspaceHint:
-      "Honcho darbvieta, ko kopīgi izmanto visi šim Novogent serverim pievienotie datori.",
+      "Honcho darbvieta, ko kopīgi izmanto visi šim Helpovi serverim pievienotie datori.",
     companyKey: "Kopīgās darbvietas atslēga",
     privateWorkspace: "Šī datora darbvieta",
     privateWorkspaceHint: "Šī datora privātā Honcho darbvieta. Citi datori to nevar lasīt.",
@@ -226,7 +226,7 @@ export const memory: Translated = {
     conflict: "Šīs darbvietas nevar izmantot kopā. Katrai atmiņas daļai vajadzīga sava darbvieta.",
     notReachable: "Šajā adresē Honcho neatbild.",
     ownAddress:
-      "Tā ir Novogent adrese, ko norāda lietotnei Honcho. Ievadiet adresi, kurā atbild Honcho.",
+      "Tā ir Helpovi adrese, ko norāda lietotnei Honcho. Ievadiet adresi, kurā atbild Honcho.",
     failed: "Neizdevās ieslēgt atmiņu. Mēģiniet vēlreiz.",
     linked: {
       title: "Citi datori",
@@ -327,7 +327,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Atmiņa šajā datorā",
-    body: "Novogent iestatīs Honcho ar Docker datorā, kurā darbojas, pievienos to un ieslēgs atmiņu. No ārpuses nekam no tā nevar piekļūt.",
+    body: "Helpovi iestatīs Honcho ar Docker datorā, kurā darbojas, pievienos to un ieslēgs atmiņu. No ārpuses nekam no tā nevar piekļūt.",
     action: "Iestatīt atmiņu",
     again: "Mēģināt vēlreiz",
     needsModels: "Vispirms augstāk izvēlieties atmiņas domāšanas modeli un meklēšanas modeli.",
@@ -343,28 +343,28 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Šis Novogent darbojas bez instalācijas mapes, tāpēc nevar iestatīt Honcho. Tālāk norādiet Honcho, kas jums jau darbojas.",
+        "Šis Helpovi darbojas bez instalācijas mapes, tāpēc nevar iestatīt Honcho. Tālāk norādiet Honcho, kas jums jau darbojas.",
       unsupported:
-        "Sistēmās Linux un macOS Novogent pats iestata Honcho. Šajā datorā tālāk norādiet Honcho, kas jums jau darbojas.",
+        "Sistēmās Linux un macOS Helpovi pats iestata Honcho. Šajā datorā tālāk norādiet Honcho, kas jums jau darbojas.",
       noDocker:
         "Atmiņa darbojas ar Honcho, kam vajadzīgs Docker, bet šajā datorā nav Docker ar Compose. Uzticiet atmiņas iestatīšanu savam galvenajam Botam vai instalējiet Docker un pārbaudiet vēlreiz.",
       dockerStopped: "Docker ir instalēts, bet nedarbojas. Palaidiet to un pārbaudiet vēlreiz.",
       dockerDenied:
-        "Docker nepieņem lietotāju, ar kuru darbojas Novogent. Pievienojiet šo lietotāju grupai docker, restartējiet Novogent un pārbaudiet vēlreiz.",
+        "Docker nepieņem lietotāju, ar kuru darbojas Helpovi. Pievienojiet šo lietotāju grupai docker, restartējiet Helpovi un pārbaudiet vēlreiz.",
     },
     problems: {
-      notInstalled: "Šis Novogent darbojas bez instalācijas mapes.",
-      unsupported: "Novogent pats iestata Honcho tikai sistēmās Linux un macOS.",
+      notInstalled: "Šis Helpovi darbojas bez instalācijas mapes.",
+      unsupported: "Helpovi pats iestata Honcho tikai sistēmās Linux un macOS.",
       noDocker: "Šajā datorā nav Docker ar Compose.",
       dockerStopped: "Docker nedarbojas. Palaidiet to un mēģiniet vēlreiz.",
-      dockerDenied: "Docker nepieņem lietotāju, ar kuru darbojas Novogent.",
+      dockerDenied: "Docker nepieņem lietotāju, ar kuru darbojas Helpovi.",
       memoryOn: "Atmiņa jau ir ieslēgta.",
       noModels: "Vispirms izvēlieties atmiņas domāšanas modeli un meklēšanas modeli.",
       portsBusy:
         "Portus, kas šajā datorā vajadzīgi Honcho, aizņem cita lietotne. Atbrīvojiet tos un mēģiniet vēlreiz.",
       download:
         "Neizdevās lejupielādēt Honcho. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.",
-      start: "Neizdevās palaist Honcho. Mēģiniet vēlreiz. Iemesls ir Novogent žurnālā.",
+      start: "Neizdevās palaist Honcho. Mēģiniet vēlreiz. Iemesls ir Helpovi žurnālā.",
       timeout: "Honcho laikus neatbildēja. Mēģiniet vēlreiz.",
       connect: "Honcho darbojas, bet atmiņu neizdevās ieslēgt. Mēģiniet vēlreiz.",
       failed: "Iestatīšana apstājās. Mēģiniet vēlreiz.",
@@ -396,7 +396,7 @@ export const memory: Translated = {
     perMillion: "{{price}} par miljonu tokenu",
     reads: "maksimālais tokenu skaits: {{tokens}}",
     sizeNote:
-      "Atmiņa meklē ar vektoriem, kuru izmērs ir {{dimensions}}. Novogent vispirms izmēģinās izvēlēto modeli un saglabās to tikai tad, ja izmērs sakritīs.",
+      "Atmiņa meklē ar vektoriem, kuru izmērs ir {{dimensions}}. Helpovi vispirms izmēģinās izvēlēto modeli un saglabās to tikai tad, ja izmērs sakritīs.",
     typeOne: "Izmantot modeli, kura nav sarakstā",
     embeddingNote:
       "Izvēlieties to uz ilgu laiku: jau saglabātais ir indeksēts ar iepriekšējo modeli, un jauns to atrod sliktāk.",

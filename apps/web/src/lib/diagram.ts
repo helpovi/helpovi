@@ -1,4 +1,4 @@
-import { inkOn } from "@novogent/tokens";
+import { inkOn } from "@helpovi/tokens";
 import mermaid from "mermaid";
 
 /** The colours a diagram is drawn in, already resolved from the page's tokens. */
@@ -114,7 +114,7 @@ async function render(source: string): Promise<Element> {
     throw new Error("a diagram with an image is not drawn");
   count += 1;
   const holder = hiddenHolder();
-  const id = `novogent-diagram-${count}`;
+  const id = `helpovi-diagram-${count}`;
   const closing = new MutationObserver(() => {
     const frame = holder.querySelector("iframe");
     if (frame) lookInside(closedPage(frame), id);

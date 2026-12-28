@@ -66,7 +66,7 @@ export const notifications = {
     },
     serverOff: {
       title: "{{name}} has not answered since {{time}}",
-      unnamed: "Your Novogent has not answered since {{time}}",
+      unnamed: "Your Helpovi has not answered since {{time}}",
       body: "Its server may be off or without internet.",
     },
     decisionTitle: "{{bot}} needs your decision",
@@ -152,23 +152,23 @@ export const notifications = {
     title: "Notifications",
     toggle: "Notifications",
     about:
-      "Novogent lets you know when a Bot finishes, needs you or has news from a routine, even when it’s closed.",
+      "Helpovi lets you know when a Bot finishes, needs you or has news from a routine, even when it’s closed.",
     android:
       "To get them the moment they happen, set your browser’s battery use to Unrestricted in Android’s settings.",
     blocked:
-      "Notifications are blocked for Novogent. Allow them in your browser’s settings for this site, then turn this on.",
+      "Notifications are blocked for Helpovi. Allow them in your browser’s settings for this site, then turn this on.",
     insecure:
-      "Notifications need a secure address. Open Novogent at its https address to turn them on.",
+      "Notifications need a secure address. Open Helpovi at its https address to turn them on.",
     desktop:
       "The desktop app shows notifications itself while it runs, following your choices here.",
-    unsupported: "This browser can’t get notifications from Novogent.",
-    homeScreenPhone: "To get them on this iPhone, add Novogent to your Home Screen.",
-    homeScreenPad: "To get them on this iPad, add Novogent to your Home Screen.",
+    unsupported: "This browser can’t get notifications from Helpovi.",
+    homeScreenPhone: "To get them on this iPhone, add Helpovi to your Home Screen.",
+    homeScreenPad: "To get them on this iPad, add Helpovi to your Home Screen.",
     homeScreenSteps:
-      "Tap Share, then Add to Home Screen. Open Novogent from your Home Screen and turn notifications on here.",
+      "Tap Share, then Add to Home Screen. Open Helpovi from your Home Screen and turn notifications on here.",
     noPush:
       "This browser couldn’t sign up for notifications. In a private window, try a normal one.",
-    unreachable: "Couldn’t reach Novogent to turn them on. Check your connection, then try again.",
+    unreachable: "Couldn’t reach Helpovi to turn them on. Check your connection, then try again.",
     loadError: "Your notification settings couldn’t be loaded.",
     test: "Send a test notification",
     testNote: "To this device, to see that they arrive.",
@@ -221,8 +221,8 @@ export const notifications = {
       title: "Calls",
       toggle: "Bots may call me",
       off: "No Bot rings here.",
-      on: "Rings where Novogent is open, never in quiet hours.",
-      onOwnQuiet: "Rings where Novogent is open. In quiet hours, only for something important.",
+      on: "Rings where Helpovi is open, never in quiet hours.",
+      onOwnQuiet: "Rings where Helpovi is open. In quiet hours, only for something important.",
       asked: "When I ask for a call",
       askedNote: "For example, “call me when it’s done”.",
       notAskedBots: "Bots that no longer ring when you ask",
@@ -256,10 +256,10 @@ export const notifications = {
     serverOff: {
       title: "When the server is off",
       toggle: "Tell my iPhone when the server is off",
-      off: "Your iPhone or iPad says so once Novogent hasn’t answered for about 17 minutes.",
+      off: "Your iPhone or iPad says so once Helpovi hasn’t answered for about 17 minutes.",
       on: "On. Your iPhone or iPad says so after about 17 minutes without an answer.",
       starting: "On. The notification service has not taken the first message yet.",
-      noPhone: "This needs the Novogent app on an iPhone or iPad, with notifications on there.",
+      noPhone: "This needs the Helpovi app on an iPhone or iPad, with notifications on there.",
       missing: "The notification service for iPhones doesn’t offer this yet.",
       unreachable: "The notification service for iPhones doesn’t answer right now.",
       sleeps:

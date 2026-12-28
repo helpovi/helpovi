@@ -3,11 +3,11 @@ plugins {
   id 'expo-module-gradle-plugin'
 }
 
-group = 'com.novogent.updateaddress'
+group = 'com.helpovi.updateaddress'
 version = '1.0.0'
 
 android {
-  namespace "com.novogent.updateaddress"
+  namespace "com.helpovi.updateaddress"
   defaultConfig {
     versionCode 1
     versionName '1.0.0'

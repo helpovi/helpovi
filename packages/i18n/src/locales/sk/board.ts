@@ -9,7 +9,7 @@ export const board: Translated = {
   dropHere: "Pustite sem",
   cardMenu: "Možnosti pre „{{title}}“",
   loadError: "Nepodarilo sa načítať nástenku.",
-  unreachable: "Nástenka je teraz nedostupná. Novogent to skúša ďalej.",
+  unreachable: "Nástenka je teraz nedostupná. Helpovi to skúša ďalej.",
   offline: "Niektoré nástenky sú nedostupné. Zoznam úloh nemusí byť úplný.",
   tasksUnavailable: "Úlohy sú nedostupné",
   unknownBot: "Neznámy Bot",
@@ -346,7 +346,7 @@ export const board: Translated = {
       "Vrátené. Tlačidlo „Vrátiť“ presunie úlohy na pôvodné miesta, ale neobnoví zastavenú prácu.",
     undone: "Úlohy sú na pôvodných miestach",
     undoUnread:
-      "Táto úloha je znova hotová. Novogent nevidel, ktoré neskoršie úlohy sa začali znova, preto skontrolujte nástenku.",
+      "Táto úloha je znova hotová. Helpovi nevidel, ktoré neskoršie úlohy sa začali znova, preto skontrolujte nástenku.",
     undoPart_one: "Jednu úlohu sa nepodarilo vrátiť na miesto. Skontrolujte ju na nástenke.",
     undoPart_few: "{{count}} úlohy sa nepodarilo vrátiť na miesto. Skontrolujte ich na nástenke.",
     undoPart_many: "{{count}} úlohy sa nepodarilo vrátiť na miesto. Skontrolujte ich na nástenke.",

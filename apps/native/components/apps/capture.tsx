@@ -6,12 +6,12 @@ import {
   PHOTO_MAX,
   RECORDING_MAX_MS,
   type Recording as Recorder,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
-import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Notice } from "@novogent/ui-native/components/states";
-import { Text } from "@novogent/ui-native/components/text";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button, IconButton } from "@helpovi/ui-native/components/button";
+import { Sheet } from "@helpovi/ui-native/components/sheet";
+import { Notice } from "@helpovi/ui-native/components/states";
+import { Text } from "@helpovi/ui-native/components/text";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { File as StoredFile } from "expo-file-system";
 import { CameraOff, MicOff, SwitchCamera } from "lucide-react-native";
@@ -50,7 +50,7 @@ function useTaken() {
 }
 
 /**
- * A photo or a voice recording an app asked for (ADR-028), taken in Novogent's own sheet: the app
+ * A photo or a voice recording an app asked for (ADR-028), taken in Helpovi's own sheet: the app
  * gets the file once the person presses Use, and nothing when they close it.
  */
 export function CaptureSheet({

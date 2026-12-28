@@ -152,7 +152,7 @@ export const memory: Translated = {
       undated: "{{who}} hoqi ditën e fundit",
       forgot: "E hoqi {{who}}",
       undid: "{{who}} zhbëri një ndryshim",
-      server: "Novogent",
+      server: "Helpovi",
       undone: "U zhbë",
     },
   },
@@ -198,13 +198,13 @@ export const memory: Translated = {
     offSteps:
       "Për ta aktivizuar, zgjidh modelet e kujtesës, pastaj konfiguroje në këtë kompjuter ose përdor një Honcho që ke tashmë.",
     ownHoncho: "Përdor një Honcho që ke tashmë",
-    offNotAdmin: "Kujtesa është joaktive. Mund ta aktivizojë këtu personi që instaloi Novogent.",
+    offNotAdmin: "Kujtesa është joaktive. Mund ta aktivizojë këtu personi që instaloi Helpovi.",
     connect: "Aktivizo",
     address: "Adresa e Honcho",
     addressHint: "Ku përgjigjet Honcho yt, për shembull https://honcho.example.com.",
     companyWorkspace: "Hapësira e përbashkët në Honcho",
     companyWorkspaceHint:
-      "Hapësira e punës në Honcho që e ndajnë të gjithë kompjuterët e lidhur me këtë server të Novogent.",
+      "Hapësira e punës në Honcho që e ndajnë të gjithë kompjuterët e lidhur me këtë server të Helpovi.",
     companyKey: "Çelësi i hapësirës së përbashkët",
     privateWorkspace: "Hapësira e këtij kompjuteri",
     privateWorkspaceHint:
@@ -223,7 +223,7 @@ export const memory: Translated = {
       "Këto hapësira nuk përdoren dot bashkë. Çdo pjesë e kujtesës ka nevojë për hapësirën e vet.",
     notReachable: "Në atë adresë nuk u përgjigj asnjë Honcho.",
     ownAddress:
-      "Kjo është adresa e Novogent, që i jepet Honcho. Shkruaj adresën ku përgjigjet vetë Honcho.",
+      "Kjo është adresa e Helpovi, që i jepet Honcho. Shkruaj adresën ku përgjigjet vetë Honcho.",
     failed: "Kujtesa nuk u aktivizua. Provo përsëri.",
     linked: {
       title: "Kompjuterë të tjerë",
@@ -319,7 +319,7 @@ export const memory: Translated = {
   },
   host: {
     title: "Kujtesa në këtë kompjuter",
-    body: "Novogent e konfiguron Honcho në Docker në kompjuterin ku punon, e lidh dhe e aktivizon kujtesën. Asgjë prej tij nuk arrihet nga jashtë.",
+    body: "Helpovi e konfiguron Honcho në Docker në kompjuterin ku punon, e lidh dhe e aktivizon kujtesën. Asgjë prej tij nuk arrihet nga jashtë.",
     action: "Konfiguro kujtesën",
     again: "Provo përsëri",
     needsModels:
@@ -336,27 +336,27 @@ export const memory: Translated = {
     },
     blocked: {
       notInstalled:
-        "Ky Novogent punon pa një dosje instalimi, ndaj nuk e konfiguron dot vetë Honcho. Përdor më poshtë një Honcho që ke tashmë.",
+        "Ky Helpovi punon pa një dosje instalimi, ndaj nuk e konfiguron dot vetë Honcho. Përdor më poshtë një Honcho që ke tashmë.",
       unsupported:
-        "Novogent e konfiguron vetë Honcho në Linux dhe macOS. Në këtë kompjuter, përdor më poshtë një Honcho që ke tashmë.",
+        "Helpovi e konfiguron vetë Honcho në Linux dhe macOS. Në këtë kompjuter, përdor më poshtë një Honcho që ke tashmë.",
       noDocker:
         "Kujtesa punon me Honcho në Docker, por ky kompjuter nuk ka Docker me Compose. Kërkoji Botit kryesor ta konfigurojë kujtesën, ose instalo vetë Docker dhe kontrollo përsëri.",
       dockerStopped: "Docker është i instaluar, por nuk po punon. Nise, pastaj kontrollo përsëri.",
       dockerDenied:
-        "Docker nuk e pranon llogarinë me të cilën punon Novogent. Shtoje atë llogari te grupi docker, rinis Novogent, pastaj kontrollo përsëri.",
+        "Docker nuk e pranon llogarinë me të cilën punon Helpovi. Shtoje atë llogari te grupi docker, rinis Helpovi, pastaj kontrollo përsëri.",
     },
     problems: {
-      notInstalled: "Ky Novogent punon pa një dosje instalimi.",
-      unsupported: "Novogent e konfiguron vetë Honcho vetëm në Linux dhe macOS.",
+      notInstalled: "Ky Helpovi punon pa një dosje instalimi.",
+      unsupported: "Helpovi e konfiguron vetë Honcho vetëm në Linux dhe macOS.",
       noDocker: "Ky kompjuter nuk ka Docker me Compose.",
       dockerStopped: "Docker nuk po punon. Nise dhe provo përsëri.",
-      dockerDenied: "Docker nuk e pranon llogarinë me të cilën punon Novogent.",
+      dockerDenied: "Docker nuk e pranon llogarinë me të cilën punon Helpovi.",
       memoryOn: "Kujtesa është tashmë aktive.",
       noModels: "Zgjidh më parë modelin e të menduarit dhe modelin e kërkimit të kujtesës.",
       portsBusy:
         "Një program tjetër i zë portat që i duhen Honcho në këtë kompjuter. Liroji dhe provo përsëri.",
       download: "Honcho nuk u shkarkua. Kontrollo lidhjen e internetit dhe provo përsëri.",
-      start: "Honcho nuk u nis. Provo përsëri. Arsyeja gjendet te regjistri i Novogent.",
+      start: "Honcho nuk u nis. Provo përsëri. Arsyeja gjendet te regjistri i Helpovi.",
       timeout: "Honcho nuk u përgjigj në kohë. Provo përsëri.",
       connect: "Honcho punon, por kujtesa nuk u aktivizua. Provo përsëri.",
       failed: "Konfigurimi u ndal. Provo përsëri.",
@@ -388,7 +388,7 @@ export const memory: Translated = {
     perMillion: "{{price}} për një milion tokenë",
     reads: "lexon deri në {{tokens}} tokenë",
     sizeNote:
-      "Kujtesa kërkon me vektorë prej {{dimensions}} numrash. Novogent e provon më parë modelin që zgjedh dhe e mban vetëm nëse përgjigjet në atë madhësi.",
+      "Kujtesa kërkon me vektorë prej {{dimensions}} numrash. Helpovi e provon më parë modelin që zgjedh dhe e mban vetëm nëse përgjigjet në atë madhësi.",
     typeOne: "Përdor një model që nuk është në listë",
     embeddingNote:
       "Zgjidhe një herë e mirë: çfarë është ruajtur deri tani u indeksua me modelin e mëparshëm, dhe një model i ri e gjen më me vështirësi.",

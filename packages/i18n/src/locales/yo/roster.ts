@@ -150,7 +150,7 @@ export const roster: Translated = {
     unreachableTitle: "Hermes kò ṣeé kàn sí",
     unreachableText: "Rí i dájú pé ó ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
     offlineTitle: "O kò sí lórí ayélujára",
-    offlineText: "Novogent máa padà ṣiṣẹ́ nígbà tí ìsopọ̀ rẹ bá padà dé.",
+    offlineText: "Helpovi máa padà ṣiṣẹ́ nígbà tí ìsopọ̀ rẹ bá padà dé.",
     noneTitle: "O kò tíì ní àyè sí Bot kankan",
     noneText: "Ní kí olùdarí kan fún ọ ní Bot. Ojú ẹsẹ̀ ló máa hàn níbí.",
     noneAction: "Wo àwọn olùdarí",

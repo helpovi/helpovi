@@ -13,7 +13,7 @@ interface Home {
 }
 
 function hermes(t: TestContext, { approved, allowed, webhooks }: Home) {
-  const home = mkdtempSync(join(tmpdir(), "novogent-senders-"));
+  const home = mkdtempSync(join(tmpdir(), "helpovi-senders-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const profile = join(home, "profiles", "bora");
   const pairing = join(profile, "platforms", "pairing");

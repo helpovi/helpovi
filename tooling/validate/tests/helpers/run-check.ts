@@ -63,7 +63,7 @@ export interface FixtureTree {
 
 /** Write a throwaway repository tree for checks that read sibling files through `repoRoot`. */
 export const createFixtureTree = (files: Record<string, string>): FixtureTree => {
-  const root = mkdtempSync(join(tmpdir(), "novogent-validate-"));
+  const root = mkdtempSync(join(tmpdir(), "helpovi-validate-"));
   for (const [relativePath, content] of Object.entries(files)) {
     const absolute = join(root, relativePath);
     mkdirSync(dirname(absolute), { recursive: true });

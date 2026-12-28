@@ -1,7 +1,7 @@
-import type { AccessState } from "@novogent/api/schemas/bot-access";
-import { BOT_RIGHTS, type BotRights, type ChatReach } from "@novogent/api/schemas/company";
-import type { OrgMember } from "@novogent/api/schemas/organization";
-import { joinList, useTranslation } from "@novogent/i18n";
+import type { AccessState } from "@helpovi/api/schemas/bot-access";
+import { BOT_RIGHTS, type BotRights, type ChatReach } from "@helpovi/api/schemas/company";
+import type { OrgMember } from "@helpovi/api/schemas/organization";
+import { joinList, useTranslation } from "@helpovi/i18n";
 import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 

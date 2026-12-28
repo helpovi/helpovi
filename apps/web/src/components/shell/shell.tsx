@@ -1,4 +1,4 @@
-import { LIST_WIDTH, type ChatWidth } from "@novogent/api/schemas/appearance";
+import { LIST_WIDTH, type ChatWidth } from "@helpovi/api/schemas/appearance";
 import {
   appPage,
   appShortcut,
@@ -18,11 +18,11 @@ import {
   type RosterLayout,
   type RosterState,
   useRosterLayout,
-} from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
+} from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
 import { useNavigate, useParams, useRouterState } from "@tanstack/react-router";
-import { cn } from "@novogent/ui/lib/utils";
+import { cn } from "@helpovi/ui/lib/utils";
 import {
   lazy,
   Suspense,
@@ -40,7 +40,7 @@ import {
   useWaitingRequests,
   type GiveStart,
   type Naming,
-} from "@novogent/core/queries";
+} from "@helpovi/core/queries";
 import { BotLooks, type FaceLook } from "@/components/bot-face";
 import { IncomingCallLayer } from "@/components/call/incoming";
 import type { MentionMember } from "@/components/chat/mention";
@@ -546,7 +546,7 @@ function useFoldKey(
   }, [key, shown, setFolded]);
 }
 
-/** "Ada · Novogent" in a chat, "Memory · Ada · Novogent" and "Board · Novogent" elsewhere, and "(2) …" while the tab is in the background with news. */
+/** "Ada · Helpovi" in a chat, "Memory · Ada · Helpovi" and "Board · Helpovi" elsewhere, and "(2) …" while the tab is in the background with news. */
 function useDocumentTitle(roster: RosterState, selectedId: string | null, visible: boolean) {
   const { t } = useTranslation();
   const name = selectedId

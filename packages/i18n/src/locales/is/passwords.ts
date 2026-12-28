@@ -105,7 +105,7 @@ export const passwords: Translated = {
   },
   keys: {
     title: "Lyklar",
-    note: "Hér eru lyklarnir sem {{name}} notar fyrir tengingar og þjónustur, ásamt lyklum sem þú bætir við fyrir skipanir. Novogent sýnir aldrei sjálfan lykilinn.",
+    note: "Hér eru lyklarnir sem {{name}} notar fyrir tengingar og þjónustur, ásamt lyklum sem þú bætir við fyrir skipanir. Helpovi sýnir aldrei sjálfan lykilinn.",
     empty:
       "Engir lyklar enn. Þegar {{name}} bætir við tengingu sem þarf lykil birtist hann hér. Þú getur líka bætt við lykli fyrir skriftu eða skipun.",
     add: "Bæta við lykli",

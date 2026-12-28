@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { ChatEvent } from "@novogent/api/schemas/chat";
-import type { GroupItem, GroupStatus } from "@novogent/api/schemas/groups";
-import { plainLook } from "@novogent/avatar";
+import type { ChatEvent } from "@helpovi/api/schemas/chat";
+import type { GroupItem, GroupStatus } from "@helpovi/api/schemas/groups";
+import { plainLook } from "@helpovi/avatar";
 
 import { groupRosterRow, LOOSE_PLACE, rosterBlocks, type RosterRow } from "../roster.ts";
 import { checkGroupFiles } from "./files.ts";

@@ -6,7 +6,7 @@ import { user } from "./auth";
 const now = sql`(cast(unixepoch('subsecond') * 1000 as integer))`;
 
 /**
- * The newest Novogent version whose notes a person has read, so "What's new" opens once per update
+ * The newest Helpovi version whose notes a person has read, so "What's new" opens once per update
  * on whichever device they use next. A missing row is a person who has not opened the app since
  * the row began; their first visit records the running version without showing notes.
  */

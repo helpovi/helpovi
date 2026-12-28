@@ -1,10 +1,10 @@
-import type { Bot, BotDetails } from "@novogent/api/schemas/bots";
-import { useBotChatState, useBotEdit, useBotModel, useManagedBot } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
-import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { Skeleton, SkeletonGroup } from "@novogent/ui/components/skeleton";
-import { cn } from "@novogent/ui/lib/utils";
+import type { Bot, BotDetails } from "@helpovi/api/schemas/bots";
+import { useBotChatState, useBotEdit, useBotModel, useManagedBot } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
+import { Skeleton, SkeletonGroup } from "@helpovi/ui/components/skeleton";
+import { cn } from "@helpovi/ui/lib/utils";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 import { useId, useMemo, useState, type ReactNode, type Ref } from "react";

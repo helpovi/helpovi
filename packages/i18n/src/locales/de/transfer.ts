@@ -2,11 +2,11 @@ import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
   title: "Workspace umziehen",
-  intro: "Nimm die Einstellungen und Bots in ein anderes Novogent mit oder hol sie aus einem.",
+  intro: "Nimm die Einstellungen und Bots in ein anderes Helpovi mit oder hol sie aus einem.",
   settings: {
     title: "Workspace-Einstellungen",
     explain:
-      "Alles in einer Datei: die Richtlinien, Ziele und Projekte, an wen jeder Bot berichtet und worum er sich kümmert, und die Budgets. Ein anderes Novogent übernimmt den Inhalt als Änderungen seines Admins. Jede davon steht im Änderungsverlauf und lässt sich rückgängig machen. Personen, Rollen und Verlauf bleiben hier.",
+      "Alles in einer Datei: die Richtlinien, Ziele und Projekte, an wen jeder Bot berichtet und worum er sich kümmert, und die Budgets. Ein anderes Helpovi übernimmt den Inhalt als Änderungen seines Admins. Jede davon steht im Änderungsverlauf und lässt sich rückgängig machen. Personen, Rollen und Verlauf bleiben hier.",
     export: "Einstellungen exportieren",
     exporting: "Wird exportiert…",
     exportFailed: "Die Einstellungen konnten nicht exportiert werden. Versuch es noch einmal.",
@@ -14,7 +14,7 @@ export const transfer: Translated = {
     importing: "Wird importiert…",
     ownerOnly:
       "Nur ein Admin nimmt Einstellungen und Bots aus diesem Workspace mit oder holt sie herein.",
-    notSettings: "Das ist keine Einstellungsdatei von Novogent.",
+    notSettings: "Das ist keine Einstellungsdatei von Helpovi.",
     tooLong: "Die Richtlinien in dieser Datei sind zu lang für die Anweisungen der Bots.",
     unreachable:
       "Die Bots können gerade nicht gelesen werden, deshalb wurde nichts importiert. Versuch es gleich noch einmal.",

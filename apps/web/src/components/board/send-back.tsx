@@ -1,8 +1,8 @@
-import type { BoardCard } from "@novogent/api/schemas/board";
-import { useSendBack } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+import type { BoardCard } from "@helpovi/api/schemas/board";
+import { useSendBack } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 import { RotateCcw, Send, TriangleAlert } from "lucide-react";
 import { useId, useState } from "react";
 

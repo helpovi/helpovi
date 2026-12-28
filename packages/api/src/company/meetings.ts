@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 
-import { openAccount } from "@novogent/auth/people";
-import type { Database } from "@novogent/db";
-import { user } from "@novogent/db/schema/auth";
-import { meetingNote, meetingWords } from "@novogent/db/schema/meetings";
-import { NoSuchBot, type meetings } from "@novogent/hermes";
-import { loadFixedT, matchLanguage } from "@novogent/i18n/catalog";
+import { openAccount } from "@helpovi/auth/people";
+import type { Database } from "@helpovi/db";
+import { user } from "@helpovi/db/schema/auth";
+import { meetingNote, meetingWords } from "@helpovi/db/schema/meetings";
+import { NoSuchBot, type meetings } from "@helpovi/hermes";
+import { loadFixedT, matchLanguage } from "@helpovi/i18n/catalog";
 import { and, desc, eq, gt, isNotNull, lte, ne, or } from "drizzle-orm";
 
 import { accessFor, type Access } from "../access/access";
@@ -40,7 +40,7 @@ import { installationLanguage, personLanguage } from "./person-language";
 import { ownAccounts } from "./sent-mail";
 
 // The notes of one Google Meet call a person sent a Bot to. Hermes's official plugin joins (rung 2)
-// and Novogent's plugin holds it to the notice in the call's chat (rung 3); this server follows the
+// and Helpovi's plugin holds it to the notice in the call's chat (rung 3); this server follows the
 // call, keeps the words for 30 days for the person who asked, and has the Bot's model write the notes.
 
 const LOOK_MS = 3_000;

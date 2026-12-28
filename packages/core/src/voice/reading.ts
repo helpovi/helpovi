@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-import { fileRefKey } from "@novogent/api/schemas/file-ref";
+import { fileRefKey } from "@helpovi/api/schemas/file-ref";
 import type { CallProblem } from "./call.ts";
 import type { SoundContext, VoicePlatform } from "./platform.ts";
 import { VoicePlayer } from "./voice-player.ts";

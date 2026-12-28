@@ -1,9 +1,9 @@
-import type { PluginServices } from "@novogent/api/company/channel";
+import type { PluginServices } from "@helpovi/api/company/channel";
 import type { IncomingMessage } from "node:http";
 import type { Duplex } from "node:stream";
 
-import { APP_ORIGIN } from "@novogent/api/schemas/live-socket";
-import type { SignIn } from "@novogent/auth";
+import { APP_ORIGIN } from "@helpovi/api/schemas/live-socket";
+import type { SignIn } from "@helpovi/auth";
 import { WebSocketServer, type WebSocket } from "ws";
 
 import type { TrustedProxies } from "./client-address";

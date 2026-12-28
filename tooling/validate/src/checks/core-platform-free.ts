@@ -14,8 +14,8 @@ import { getPackageName, isNodeBuiltin, isTestFile, matchesPackage } from "../ut
  * import breaks the web build, a DOM import breaks native, and a Node or server import drags
  * server code into both. `react` itself is shared by every client and allowed.
  *
- * `@novogent/api` is allowed type-only (the router client type and the schema types), plus value
- * imports of `@novogent/api/schemas/*`, which hold only zod contracts. A value import of the API
+ * `@helpovi/api` is allowed type-only (the router client type and the schema types), plus value
+ * imports of `@helpovi/api/schemas/*`, which hold only zod contracts. A value import of the API
  * root or routers would load `@orpc/server` and, through the routers, Hermes.
  *
  * Tests are exempt: they run under `node --test` and import `node:test` and `node:assert`.
@@ -58,7 +58,7 @@ const REFUSALS: Refusal[] = [
     platform: "DOM",
     matches: packageIn(
       "react-dom",
-      "@novogent/ui",
+      "@helpovi/ui",
       "@tanstack/react-router",
       "@base-ui/react",
       "lucide-react",
@@ -70,9 +70,9 @@ const REFUSALS: Refusal[] = [
   {
     platform: "server",
     matches: packageIn(
-      "@novogent/hermes",
-      "@novogent/db",
-      "@novogent/auth",
+      "@helpovi/hermes",
+      "@helpovi/db",
+      "@helpovi/auth",
       "hono",
       "@hono/node-server",
       "@orpc/server",
@@ -83,8 +83,8 @@ const REFUSALS: Refusal[] = [
   },
 ];
 
-const API_PACKAGE = "@novogent/api";
-const API_CONTRACTS = "@novogent/api/schemas/";
+const API_PACKAGE = "@helpovi/api";
+const API_CONTRACTS = "@helpovi/api/schemas/";
 
 /** Globals that exist only in a browser or only in Node. */
 const PLATFORM_GLOBALS = new Map<string, string>([
@@ -156,7 +156,7 @@ export const corePlatformFree: CheckDefinition = {
           ...at(reference.node),
           message: `Value import of "${specifier}" loads the API server code into every client.`,
           suggestion:
-            'Import the router client and schema types with `import type`; value imports may come only from "@novogent/api/schemas/*".',
+            'Import the router client and schema types with `import type`; value imports may come only from "@helpovi/api/schemas/*".',
         });
         continue;
       }

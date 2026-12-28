@@ -111,7 +111,7 @@ export async function pageMicrophone(page: Page) {
 }
 
 export function fakeMicRecording(seconds = 40): string {
-  const file = join(mkdtempSync(join(tmpdir(), "novogent-voice-")), "mic.wav");
+  const file = join(mkdtempSync(join(tmpdir(), "helpovi-voice-")), "mic.wav");
   writeFileSync(file, sentence(seconds));
   return file;
 }

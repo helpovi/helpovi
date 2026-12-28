@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { botIdSchema } from "@novogent/api/schemas/bots";
+import { botIdSchema } from "@helpovi/api/schemas/bots";
 
 /**
  * Where Bots may work (ADR-031), from the loosest: `people` sets no rule, `workspace` keeps Bots off

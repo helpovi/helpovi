@@ -1,5 +1,5 @@
 {
-  "name": "@novogent/auth",
+  "name": "@helpovi/auth",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -15,13 +15,13 @@
     "@better-auth/drizzle-adapter": "1.7.22",
     "@better-auth/expo": "catalog:",
     "@better-auth/passkey": "catalog:",
-    "@novogent/db": "workspace:*",
+    "@helpovi/db": "workspace:*",
     "better-auth": "catalog:",
     "drizzle-orm": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@novogent/config": "workspace:*",
+    "@helpovi/config": "workspace:*",
     "typescript": "^6.0.3"
   }
 }

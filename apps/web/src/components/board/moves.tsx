@@ -1,8 +1,8 @@
-import type { CardStatus } from "@novogent/api/schemas/board";
-import { cardMoves, type CardMove } from "@novogent/core";
-import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui/components/button";
-import { Field, Input } from "@novogent/ui/components/field";
+import type { CardStatus } from "@helpovi/api/schemas/board";
+import { cardMoves, type CardMove } from "@helpovi/core";
+import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui/components/button";
+import { Field, Input } from "@helpovi/ui/components/field";
 import { Archive, ArrowRight, RotateCcw } from "lucide-react";
 import { useId, useState } from "react";
 

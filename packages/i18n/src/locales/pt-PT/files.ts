@@ -299,7 +299,7 @@ export const files: Translated = {
   documents: {
     title: "Word, PDF e diapositivos",
     intro:
-      "O Novogent passa a mostrar diapositivos na app e a guardar relatórios como ficheiros Word e PDF, e os Bots veem os seus documentos antes de os entregarem.",
+      "O Helpovi passa a mostrar diapositivos na app e a guardar relatórios como ficheiros Word e PDF, e os Bots veem os seus documentos antes de os entregarem.",
     open: "Configurar",
     size: "Isto transfere cerca de {{size}} para o servidor e precisa de 3 GB de espaço em disco livre lá. Não custa nada.",
     small: "Isto transfere alguns programas pequenos para o servidor. Não custa nada.",
@@ -323,10 +323,10 @@ export const files: Translated = {
       try: "Está instalado, mas o teste não produziu um documento.",
     },
     byBot:
-      "Os diapositivos e ficheiros PDF precisam do LibreOffice, um programa gratuito que o Novogent não consegue instalar sozinho neste servidor. {{main}} pode tratar disso.",
+      "Os diapositivos e ficheiros PDF precisam do LibreOffice, um programa gratuito que o Helpovi não consegue instalar sozinho neste servidor. {{main}} pode tratar disso.",
     ask: "Pedir a {{main}}",
     draft:
-      "Instala o LibreOffice neste servidor, para o Novogent poder mostrar diapositivos e guardar ficheiros PDF. O programa chama-se soffice.",
+      "Instala o LibreOffice neste servidor, para o Helpovi poder mostrar diapositivos e guardar ficheiros PDF. O programa chama-se soffice.",
   },
   archive: {
     counting: "A contar os ficheiros…",
@@ -356,7 +356,7 @@ export const files: Translated = {
       locked:
         "{{name}} está protegido com palavra-passe. Extrai-o no teu computador e carrega os ficheiros.",
       broken:
-        "{{name}} está danificado ou não é um zip que o Novogent consiga ler. Nada ficou guardado.",
+        "{{name}} está danificado ou não é um zip que o Helpovi consiga ler. Nada ficou guardado.",
       failed: "Não foi possível extrair {{name}}. Nada ficou guardado.",
     },
   },
@@ -485,8 +485,8 @@ export const files: Translated = {
     back: "{{name}} voltou à versão: {{when}}",
     backUnnamed: "Voltou à versão: {{when}}",
     tooLarge: "demasiado grande para guardar, por isso só é listada",
-    onlyListed: "Com {{size}}, este ficheiro é demasiado grande para o Novogent guardar uma cópia.",
-    note: "O Novogent guarda as últimas {{max}} versões durante {{days}} dias, mesmo depois de o ficheiro ser eliminado, e as cópias de segurança incluem-nas. Só as pessoas desta conversa as podem abrir.",
+    onlyListed: "Com {{size}}, este ficheiro é demasiado grande para o Helpovi guardar uma cópia.",
+    note: "O Helpovi guarda as últimas {{max}} versões durante {{days}} dias, mesmo depois de o ficheiro ser eliminado, e as cópias de segurança incluem-nas. Só as pessoas desta conversa as podem abrir.",
     others: "Também entregues",
     othersNote: "Ficheiros com quase o mesmo nome que o Bot guardou noutro local.",
     use: "Usar esta versão",
@@ -496,11 +496,11 @@ export const files: Translated = {
     forget: "Eliminar versões",
     forgotten: "Versões eliminadas.",
     forgetFailed: "Não foi possível eliminar as versões.",
-    missing: "O Novogent já não guarda versões deste ficheiro, ou não podes abrir a sua conversa.",
+    missing: "O Helpovi já não guarda versões deste ficheiro, ou não podes abrir a sua conversa.",
     loadError: "Não foi possível ler as versões deste ficheiro.",
     confirm: {
       title: "Eliminar as versões de {{name}}?",
-      text: "Todas as versões que o Novogent guardou são eliminadas para sempre. O ficheiro fica onde o Bot o guardou. As cópias de segurança feitas antes continuam a ter as versões.",
+      text: "Todas as versões que o Helpovi guardou são eliminadas para sempre. O ficheiro fica onde o Bot o guardou. As cópias de segurança feitas antes continuam a ter as versões.",
       cancel: "Manter",
       confirm: "Eliminar versões",
     },
@@ -514,7 +514,7 @@ export const files: Translated = {
     },
     space: {
       title: "Espaço para versões de ficheiros",
-      note: "O Novogent guarda versões dos ficheiros que os Bots entregam. Em uso agora: {{used}}. Quando está cheio, as mais antigas saem primeiro.",
+      note: "O Helpovi guarda versões dos ficheiros que os Bots entregam. Em uso agora: {{used}}. Quando está cheio, as mais antigas saem primeiro.",
       nothing: "nada",
       failed: "Não foi possível alterar o espaço.",
     },

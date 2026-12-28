@@ -1,10 +1,10 @@
 /**
- * `node server/adopt-company.mjs <database> <hermes root>`: what `novogent update` runs with the
+ * `node server/adopt-company.mjs <database> <hermes root>`: what `helpovi update` runs with the
  * version it installed on the private copy a single-home company was transferred into. It settles
  * who may work with which Bot and prints what it could not settle as one JSON line.
  */
-import { adoptCompany } from "@novogent/api/company/adopted";
-import { createDb } from "@novogent/db";
+import { adoptCompany } from "@helpovi/api/company/adopted";
+import { createDb } from "@helpovi/db";
 
 const [database, root] = process.argv.slice(2);
 if (!database || !root) {

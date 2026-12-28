@@ -7,7 +7,7 @@ export const accounts: Translated = {
     defaultBot: "Standardboten",
   },
   loadError: "Kan ikke laste inn modellene akkurat nå. Sjekk at Hermes kjører, og prøv igjen.",
-  readOnly: "Bare den som satte opp Novogent, kan endre modeller og tjenester.",
+  readOnly: "Bare den som satte opp Helpovi, kan endre modeller og tjenester.",
   defaultTitle: "Standardmodell",
   defaultNone: "Ingen ennå",
   defaultFooter:
@@ -146,7 +146,7 @@ export const accounts: Translated = {
     credentialsTitle: "Nøkler og kontoer",
     credentialsFooter:
       "Hermes bruker disse for {{name}}. Når én av dem når en grense, går Hermes videre til den neste.",
-    credentialsNone: "Satt opp utenfor Novogent og administreres der.",
+    credentialsNone: "Satt opp utenfor Helpovi og administreres der.",
     account: "Innlogget konto",
     credentialState: {
       ok: "Klar",
@@ -208,7 +208,7 @@ export const accounts: Translated = {
   disconnectBody:
     "Botene på denne datamaskinen kan ikke bruke modellene før du kobler til tjenesten igjen.",
   disconnectBodyCurrent:
-    "{{bot}} bruker tjenesten akkurat nå. Novogent bytter {{bot}} over til en annen tjeneste du har koblet til.",
+    "{{bot}} bruker tjenesten akkurat nå. Helpovi bytter {{bot}} over til en annen tjeneste du har koblet til.",
   disconnectFailed: "Kunne ikke koble fra {{name}}. Prøv igjen.",
   disconnected: "{{name}} er koblet fra",
   pictures: "La Botene lage bilder",
@@ -277,7 +277,7 @@ export const accounts: Translated = {
     hide: "Skjul nøkkelen",
     getAt: "Hent en nøkkel på {{host}}",
     privacy:
-      "Nøkkelen går til Hermes på datamaskinen du setter opp. Novogent viser den aldri igjen.",
+      "Nøkkelen går til Hermes på datamaskinen du setter opp. Helpovi viser den aldri igjen.",
     connect: "Koble til",
     checking: "Sjekker nøkkelen…",
     rejected: "Nøkkelen virket ikke. Sjekk den og prøv igjen.",

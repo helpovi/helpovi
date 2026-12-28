@@ -1,5 +1,5 @@
 // Facts whose loss could hurt somebody. The words are matched by their start, in the two languages
-// Novogent writes and the memory service stores; a wrong match only asks a person once more.
+// Helpovi writes and the memory service stores; a wrong match only asks a person once more.
 
 const HEALTH = new RegExp(
   [

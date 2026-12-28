@@ -3,15 +3,15 @@ import { BindingError } from "./bindings";
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
-import { user } from "@novogent/db/schema/auth";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import type { HermesHub } from "@novogent/hermes";
+import { user } from "@helpovi/db/schema/auth";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import type { HermesHub } from "@helpovi/hermes";
 
 import { listAudit } from "./audit";
 import { budgetDesk } from "./budget";
 import { botIdOf } from "./identity";
 import { bindTestProfiles } from "./identity.fixtures";
-import { type Actor } from "@novogent/db/audit";
+import { type Actor } from "@helpovi/db/audit";
 import { ApprovalsNeedAPerson, changePolicy, readPolicy } from "./policy";
 
 // A policy change through the desk the policy router calls, applied to a Hermes that lists two

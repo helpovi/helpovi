@@ -1,7 +1,7 @@
-import { readFileRef } from "@novogent/api/schemas/file-ref";
-import { type ChatFileDoor, errorCode, openChatFile } from "@novogent/core";
-import { useApi } from "@novogent/core/queries";
-import { useTranslation } from "@novogent/i18n";
+import { readFileRef } from "@helpovi/api/schemas/file-ref";
+import { type ChatFileDoor, errorCode, openChatFile } from "@helpovi/core";
+import { useApi } from "@helpovi/core/queries";
+import { useTranslation } from "@helpovi/i18n";
 import { useMutation } from "@tanstack/react-query";
 import { shareAsync } from "expo-sharing";
 

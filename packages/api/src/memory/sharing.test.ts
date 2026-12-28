@@ -4,12 +4,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test, type TestContext } from "node:test";
 
-import type { Session } from "@novogent/auth";
-import { memoryService, memorySpace } from "@novogent/db/schema/memory";
-import { memoryShare } from "@novogent/db/schema/memory-shares";
-import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
-import { HermesHub, type TranscriptRow } from "@novogent/hermes";
-import { HERMES_MIN_VERSION } from "@novogent/hermes/install";
+import type { Session } from "@helpovi/auth";
+import { memoryService, memorySpace } from "@helpovi/db/schema/memory";
+import { memoryShare } from "@helpovi/db/schema/memory-shares";
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub, type TranscriptRow } from "@helpovi/hermes";
+import { HERMES_MIN_VERSION } from "@helpovi/hermes/install";
 import { call } from "@orpc/server";
 
 import { testConversation, testPerson } from "../access/access.fixtures";
@@ -37,7 +37,7 @@ let ece: Session;
 
 beforeEach(async () => {
   store = createTestDatabase();
-  home = mkdtempSync(join(tmpdir(), "novogent-shares-"));
+  home = mkdtempSync(join(tmpdir(), "helpovi-shares-"));
   hub = new HermesHub({
     install: { home, agentDir: "unused", bin: "unused", version: HERMES_MIN_VERSION },
   });

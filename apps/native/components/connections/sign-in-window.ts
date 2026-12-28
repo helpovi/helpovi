@@ -4,8 +4,8 @@ import {
   readAppReturn,
   type SignInOutcome,
   type SignInWindow,
-} from "@novogent/core";
-import { isSecureOrigin } from "@novogent/core/queries";
+} from "@helpovi/core";
+import { isSecureOrigin } from "@helpovi/core/queries";
 import { dismissAuthSession, openAuthSessionAsync } from "expo-web-browser";
 import { useEffect, useEffectEvent } from "react";
 import { Platform } from "react-native";
