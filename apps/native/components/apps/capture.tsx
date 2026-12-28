@@ -21,7 +21,7 @@ import { ActivityIndicator, Image, Linking, View } from "react-native";
 import { AudioReader } from "@/components/files/players";
 import { useVoicePlatform } from "@/lib/audio";
 import { outgoingFile, removeTemporary } from "@/lib/temporary-files";
-import { LocalFile } from "@/lib/upload";
+import { LocalFile } from "@/lib/local-file";
 
 type Problem = "refused" | "missing" | "insecure" | "failed";
 

@@ -43,7 +43,8 @@ import { PersonMark } from "@/components/marks";
 import { PreparingMarks } from "@/components/marks/preparing";
 import { RichField, type RichFieldHandle } from "@/components/rich-field/rich-field";
 import { MachineLabel, MachineStatus, type MachineText } from "@/components/roster/machines";
-import { LocalFile, useFileSources } from "@/lib/upload";
+import { LocalFile } from "@/lib/local-file";
+import { useFileSources } from "@/lib/upload";
 
 /** The reserved word Hermes reads as the whole group, in every language. */
 

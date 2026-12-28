@@ -28,7 +28,8 @@ import { useShell } from "@/components/shell/shell-context";
 import { TimeField } from "@/components/time-field";
 import { go } from "@/lib/go";
 import { removeTemporary } from "@/lib/temporary-files";
-import { LocalFile, useUploadClient } from "@/lib/upload";
+import { LocalFile } from "@/lib/local-file";
+import { useSession } from "@/lib/session";
 
 /** Lets go of the copies this phone holds of the files. */
 const forget = (files: readonly File[]) => {
@@ -111,7 +112,7 @@ function GiveTask({
     asked,
     roster,
     machines: useBotMachines(),
-    sender: useUploadClient(),
+    sender: useSession().client,
     start,
   });
   const { options, botId, whoNote, needsTarget, nameOf, attached } = give;

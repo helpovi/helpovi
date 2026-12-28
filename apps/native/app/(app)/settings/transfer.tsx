@@ -30,7 +30,9 @@ import { SettingsPage } from "@/components/settings/settings-page";
 import { useShareAnswer } from "@/components/settings/share-file";
 import { useShell } from "@/components/shell/shell-context";
 import { removeTemporary } from "@/lib/temporary-files";
-import { type LocalFile, useFileSources, useUploadClient } from "@/lib/upload";
+import type { LocalFile } from "@/lib/local-file";
+import { useSession } from "@/lib/session";
+import { useFileSources } from "@/lib/upload";
 
 /**
  * Moving the workspace: its settings as a file another Helpovi brings in, and each Bot's own file.
@@ -59,7 +61,7 @@ function SettingsFile() {
   const { t } = useTranslation();
   const share = useShareAnswer();
   const file = useSettingsFile<LocalFile>({
-    client: useUploadClient(),
+    client: useSession().client,
     give: () => share("helpovi-settings.json", { path: "/transfer/exportSettings" }),
     done: ({ uri }) => removeTemporary(uri),
   });

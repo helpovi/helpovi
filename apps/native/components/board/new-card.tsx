@@ -26,7 +26,7 @@ import { View } from "react-native";
 import { useBotOptions } from "@/components/bot-options";
 import { PickedFiles, usePickedFiles } from "@/components/files/picked-files";
 import { removeTemporary } from "@/lib/temporary-files";
-import { useUploadClient } from "@/lib/upload";
+import { useSession } from "@/lib/session";
 
 import { CheckFields } from "./check";
 import { PickFiles } from "./pick-files";
@@ -66,7 +66,7 @@ export function NewCardSheet({
   const { pending, create } = useCreateCard((id) => {
     for (const { file } of picked.files) removeTemporary(file.uri);
     onAdded(id);
-  }, useUploadClient());
+  }, useSession().client);
 
   const submit = () => {
     if (pending) return;

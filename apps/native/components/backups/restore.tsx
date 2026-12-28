@@ -33,7 +33,7 @@ import { View } from "react-native";
 import { Folded, NoteRow, Spinner } from "@/components/settings/server-parts";
 import { useSession } from "@/lib/session";
 import { removeTemporary } from "@/lib/temporary-files";
-import { useFileSources, useUploadClient } from "@/lib/upload";
+import { useFileSources } from "@/lib/upload";
 
 import { TextInput } from "./places";
 
@@ -158,7 +158,7 @@ function RestoreForm({
   onStart: (source: RestoreSource, key: string) => Promise<RestoreAnswer>;
 }) {
   const { t } = useTranslation();
-  const form = useRestoreForm({ client: useUploadClient(), onStart });
+  const form = useRestoreForm({ client: useSession().client, onStart });
   // The picked backup stays on the phone only while it goes; the server keeps what arrived.
   const picked = useRef<string | null>(null);
   const drop = () => {

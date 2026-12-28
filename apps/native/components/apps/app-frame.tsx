@@ -32,7 +32,7 @@ import { PointBar } from "@/components/marks/pointing";
 import { go, type Path, swap } from "@/lib/go";
 import { useSession } from "@/lib/session";
 import { removeTemporary } from "@/lib/temporary-files";
-import { LocalFile, useUploadClient } from "@/lib/upload";
+import { LocalFile } from "@/lib/local-file";
 
 import { CaptureSheet } from "./capture";
 import { carryFile, receiveFile } from "./carry";
@@ -88,7 +88,6 @@ export function AppFrame({
   const { t, i18n } = useTranslation();
   const locale = i18n.resolvedLanguage ?? i18n.language;
   const { client, workspace, person, storage } = useSession();
-  const uploads = useUploadClient();
   const share = useShare();
   const theme = useFrameTheme();
   const { opened, failed, asking, again, typed, newer, openNewer } = useOpenedApp(
@@ -185,7 +184,7 @@ export function AppFrame({
     const pressed = async (what: string, title?: string) =>
       (await frame.current?.pressed(what, title)) ?? false;
     const made = createAppHost({
-      client: uploads,
+      client,
       app: { ...started, name: app.name },
       person: { id: person.id, name: person.name },
       locale,

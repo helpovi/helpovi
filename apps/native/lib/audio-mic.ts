@@ -20,7 +20,7 @@ import {
 
 import { holdSound, onRevive } from "./audio-session";
 import { outgoingFile } from "./temporary-files";
-import { LocalFile } from "./upload";
+import { LocalFile } from "./local-file";
 
 /** The person said no, under the name a browser gives that, which shared code reads. */
 class MicrophoneRefused extends Error {

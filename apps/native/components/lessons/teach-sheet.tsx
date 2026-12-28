@@ -15,7 +15,6 @@ import { useRef, useState } from "react";
 import { View } from "react-native";
 
 import { useBotOptions } from "@/components/bot-options";
-import { UploadApi } from "@/components/chat/upload-api";
 import { FileSourcesMenu } from "@/components/files/picked-files";
 import { useShell } from "@/components/shell/shell-context";
 import { go } from "@/lib/go";
@@ -81,18 +80,16 @@ export function TeachSheet({
                 onChange={setPicked}
               />
             )}
-            <UploadApi>
-              <TeachForm
-                key={gap?.id}
-                botId={bot.id}
-                chat={chat}
-                gap={gap}
-                onDone={(to, topic) => {
-                  if (!chat) started.current = [to, topic];
-                  onOpenChange(false);
-                }}
-              />
-            </UploadApi>
+            <TeachForm
+              key={gap?.id}
+              botId={bot.id}
+              chat={chat}
+              gap={gap}
+              onDone={(to, topic) => {
+                if (!chat) started.current = [to, topic];
+                onOpenChange(false);
+              }}
+            />
           </>
         ) : (
           <Notice tone="warning" icon={TriangleAlert}>

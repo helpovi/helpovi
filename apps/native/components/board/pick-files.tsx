@@ -3,7 +3,8 @@ import { Paperclip } from "lucide-react-native";
 import { useState } from "react";
 
 import { FileSourcesMenu } from "@/components/files/picked-files";
-import { type LocalFile, useFileSources } from "@/lib/upload";
+import type { LocalFile } from "@/lib/local-file";
+import { useFileSources } from "@/lib/upload";
 
 /** Adds files from the phone's pictures, its camera or its files, as a button or only its icon. */
 export function PickFiles({

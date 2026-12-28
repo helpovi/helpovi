@@ -7,7 +7,7 @@ import { VoicePeer } from "./audio-peer";
 import { CALL_MODE, holdSound, inCallMode, onRevive } from "./audio-session";
 import { useSession } from "./session";
 import { outgoingFile, removeTemporary } from "./temporary-files";
-import { LocalFile } from "./upload";
+import { LocalFile } from "./local-file";
 
 /** A context that holds the phone's sound until it closes. */
 export function openSound({

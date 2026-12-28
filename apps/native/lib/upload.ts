@@ -3,17 +3,10 @@ import { UPLOAD_CHUNK_BYTES, UPLOAD_MAX_BYTES } from "@helpovi/api/schemas/files
 import { createUploads, LONG_PASTE_CHARS, pastedTextName, type Uploads } from "@helpovi/core";
 import { useApi, useAttachedFiles } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
-import {
-  type ClientLink,
-  createORPCClient,
-  createORPCErrorFromJson,
-  isORPCErrorJson,
-} from "@orpc/client";
-import { StandardRPCJsonSerializer } from "@orpc/client/standard";
 import { useQueryClient } from "@tanstack/react-query";
 import { getImageAsync, hasImageAsync } from "expo-clipboard";
 import { getDocumentAsync } from "expo-document-picker";
-import { File as StoredFile, FileMode, UploadType } from "expo-file-system";
+import { File as StoredFile } from "expo-file-system";
 import {
   type ImagePickerAsset,
   type ImagePickerOptions,
@@ -23,152 +16,10 @@ import {
   UIImagePickerPreferredAssetRepresentationMode,
 } from "expo-image-picker";
 import { useMemo, useState, useSyncExternalStore } from "react";
-import { z } from "zod";
 
-import { type Session, useSession } from "./session";
+import { type LocalFile, localFile } from "./local-file";
+import { useSession } from "./session";
 import { outgoingFile, removeTemporary } from "./temporary-files";
-
-/**
- * A file on this phone, or a part of one, as shared code passes files around. React Native cannot
- * hold bytes in a `File` without copying them through its bridge, so this one keeps the address and
- * its bytes go from storage to the server.
- */
-export class LocalFile extends File {
-  /** Hears how many bytes went, as an upload of this file goes on. */
-  onProgress?: (sent: number) => void;
-  /** Ends an upload of this file. */
-  signal?: AbortSignal;
-
-  constructor(
-    readonly uri: string,
-    name: string,
-    type: string,
-    readonly begin: number,
-    readonly end: number,
-  ) {
-    super([], name, { type });
-  }
-
-  override get size(): number {
-    return this.end - this.begin;
-  }
-
-  override slice(start = 0, end = this.size): LocalFile {
-    const inside = (at: number) => Math.min(this.size, Math.max(0, at < 0 ? this.size + at : at));
-    const from = inside(start);
-    return new LocalFile(
-      this.uri,
-      this.name,
-      this.type,
-      this.begin + from,
-      this.begin + Math.max(from, inside(end)),
-    );
-  }
-
-  override async arrayBuffer(): Promise<ArrayBuffer> {
-    const handle = new StoredFile(this.uri).open(FileMode.ReadOnly);
-    try {
-      handle.offset = this.begin;
-      const bytes = await handle.readBytes(this.size);
-      return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-    } finally {
-      handle.close();
-    }
-  }
-}
-
-const localFile = (file: StoredFile, name: string, type: string) =>
-  new LocalFile(file.uri, name, type, 0, file.size);
-
-/** Whether a call carries a file of this phone, which the client's own requests cannot send. */
-const carriesFile = (input: unknown) =>
-  typeof input === "object" &&
-  input !== null &&
-  Object.values(input).some((value) => value instanceof LocalFile);
-
-const serializer = new StandardRPCJsonSerializer();
-type Serialized = ReturnType<StandardRPCJsonSerializer["serialize"]>;
-const answerSchema = z.object({
-  json: z.unknown().optional(),
-  meta: z.custom<Serialized[1]>(Array.isArray).default([]),
-});
-
-/**
- * Sends one call with the file its input holds as the multipart body the server reads, from storage
- * and in a transfer the system carries on for a while when the app goes to the background.
- */
-async function send(
-  session: Pick<Session, "url" | "headers">,
-  path: readonly string[],
-  input: unknown,
-  signal: AbortSignal | undefined,
-): Promise<unknown> {
-  const [json, meta, maps, blobs] = serializer.serialize(input);
-  const [part] = blobs;
-  if (blobs.length !== 1 || !(part instanceof LocalFile))
-    throw new TypeError("an upload from this phone carries one file of its storage");
-  const headers = session.headers();
-  // The sign-in is left out while the workspace's address is looked for, as when it is offline.
-  if (!headers.cookie) throw new TypeError("Network request failed");
-  const whole = new StoredFile(part.uri);
-  const cut = part.size === whole.size ? null : outgoingFile("chunk");
-  const stop = AbortSignal.any([signal, part.signal].filter((each) => each !== undefined));
-  try {
-    if (cut) await cut.write(new Uint8Array(await part.arrayBuffer()));
-    const answer = await (cut ?? whole)
-      .createUploadTask(session.url(`/rpc/${path.join("/")}`), {
-        httpMethod: "POST",
-        uploadType: UploadType.MULTIPART,
-        fieldName: "0",
-        mimeType: part.type || "application/octet-stream",
-        parameters: { data: JSON.stringify({ json, meta, maps }) },
-        headers,
-        signal: stop,
-        onProgress: ({ bytesSent }) => part.onProgress?.(Math.min(part.size, bytesSent)),
-      })
-      .uploadAsync();
-    return read(answer);
-  } finally {
-    if (cut) removeTemporary(cut.uri);
-  }
-}
-
-function read({ status, body }: { status: number; body: string }): unknown {
-  const failed = Object.assign(new Error("upload failed"), { status });
-  let parsed: z.infer<typeof answerSchema>;
-  try {
-    parsed = answerSchema.parse(JSON.parse(body));
-  } catch {
-    throw failed;
-  }
-  const value = serializer.deserialize(parsed.json, parsed.meta);
-  if (status >= 200 && status < 300) return value;
-  throw isORPCErrorJson(value) ? createORPCErrorFromJson(value) : failed;
-}
-
-const clients = new WeakMap<AppRouterClient, AppRouterClient>();
-
-/** The session's client whose uploads take a `LocalFile`; every other call goes as it did. */
-function uploadClient(session: Session): AppRouterClient {
-  const known = clients.get(session.client);
-  if (known) return known;
-  const link: ClientLink<Record<never, never>> = {
-    call: (path, input, options) => {
-      if (carriesFile(input)) return send(session, path, input, options.signal);
-      const call = path.reduce<unknown>(
-        (step, key) => Reflect.get(Object(step), key),
-        session.client,
-      ) as (input: unknown, options: unknown) => Promise<unknown>;
-      return call(input, options);
-    },
-  };
-  const client: AppRouterClient = createORPCClient(link);
-  clients.set(session.client, client);
-  return client;
-}
-
-/** The workspace's client for whatever sends a file picked on this phone. */
-export const useUploadClient = (): AppRouterClient => uploadClient(useSession());
 
 /** Moves what a picker left in its own folder to one that is emptied, under its own name. */
 async function taken(uri: string, name: string, type: string): Promise<LocalFile> {
@@ -287,8 +138,7 @@ interface Going {
  */
 export function useAttachments({ botId, topic = null }: { botId: string; topic?: string | null }) {
   const { t } = useTranslation();
-  const { tell } = useApi();
-  const client = useUploadClient();
+  const { client, tell } = useApi();
   const [transfers, setTransfers] = useState<ReadonlyMap<LocalFile, Transfer>>(new Map());
   const [going] = useState(() => new WeakMap<LocalFile, Going>());
   const stands = (file: LocalFile, transfer: Transfer) =>
@@ -370,7 +220,7 @@ export function useUploads() {
   const { uploads, copies } = useMemo<Store>(() => {
     const known = stores.get(session.client);
     if (known) return known;
-    const made = createUploads(uploadClient(session), UPLOAD_CHUNK_BYTES, (_entry, parent) => {
+    const made = createUploads(session.client, UPLOAD_CHUNK_BYTES, (_entry, parent) => {
       void queryClient.invalidateQueries({
         queryKey: orpc.files.list.queryKey({ input: { path: parent } }),
       });

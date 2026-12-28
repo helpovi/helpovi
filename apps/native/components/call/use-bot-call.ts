@@ -10,7 +10,6 @@ import { useShell } from "@/components/shell/shell-context";
 import { useVoicePlatform } from "@/lib/audio";
 import { resumeSound, useInterrupted } from "@/lib/audio-session";
 import { useSession } from "@/lib/session";
-import { useUploadClient } from "@/lib/upload";
 
 const AWAKE = "call";
 
@@ -34,7 +33,7 @@ export function useBotCall({
     platform: useVoicePlatform(),
     language: useShell().spoken,
     spoken,
-    client: useUploadClient(),
+    client: useSession().client,
   });
   const { open, mute, state } = call;
   useAwake(open);

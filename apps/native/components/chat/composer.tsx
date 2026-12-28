@@ -38,7 +38,8 @@ import { ScrollView, View } from "react-native";
 import { FileSourcesMenu, PickedFiles } from "@/components/files/picked-files";
 import { PreparingMarks } from "@/components/marks/preparing";
 import { RichField, type RichFieldHandle } from "@/components/rich-field/rich-field";
-import type { LocalFile, useAttachments } from "@/lib/upload";
+import type { LocalFile } from "@/lib/local-file";
+import type { useAttachments } from "@/lib/upload";
 
 import { useAtList } from "./at-list";
 import { isHere, ownCopy } from "./box-files";

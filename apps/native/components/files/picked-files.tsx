@@ -8,7 +8,8 @@ import { useCallback, useState } from "react";
 import { Image, Pressable, ScrollView, View } from "react-native";
 
 import { removeTemporary } from "@/lib/temporary-files";
-import { type FileSources, type LocalFile, type Transfer, useFileSources } from "@/lib/upload";
+import type { LocalFile } from "@/lib/local-file";
+import { type FileSources, type Transfer, useFileSources } from "@/lib/upload";
 
 import { FileCard } from "./file-card";
 

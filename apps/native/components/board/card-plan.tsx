@@ -25,7 +25,8 @@ import { View } from "react-native";
 
 import { SentFileView } from "@/components/files/sent-file";
 import { outgoingFile, removeTemporary } from "@/lib/temporary-files";
-import { LocalFile, useUploadClient } from "@/lib/upload";
+import { LocalFile } from "@/lib/local-file";
+import { useSession } from "@/lib/session";
 
 import { PickFiles } from "./pick-files";
 import { AddWait, HandlingChoice, MomentFields, PriorityChoice } from "./plan-fields";
@@ -206,7 +207,7 @@ const dropFromPhone = (file: File) => {
 export function CardFiles({ card, bots }: { card: CardView; bots: Bot[] }) {
   const { t } = useTranslation();
   const { open, busy, adding, read, remove, add } = useCardFiles(card, {
-    sender: useUploadClient(),
+    sender: useSession().client,
     keep: keepOnPhone,
     drop: dropFromPhone,
   });

@@ -5,7 +5,7 @@ import { useCallback } from "react";
 import { AppState } from "react-native";
 
 import { type Session, useSession } from "./session";
-import type { LocalFile } from "./upload";
+import type { LocalFile } from "./local-file";
 
 function openDrafts({ client, storage }: Session) {
   const account: Parameters<typeof syncedDrafts>[1] = {

@@ -1,7 +1,8 @@
 import type { SlidesView } from "@helpovi/api/schemas/documents";
 import { File } from "expo-file-system";
 
-import { LocalFile, useUploadClient } from "@/lib/upload";
+import { LocalFile } from "@/lib/local-file";
+import { useSession } from "@/lib/session";
 import { outgoingFile, removeTemporary } from "@/lib/temporary-files";
 
 import { type FileBytes, saveBlob } from "./shared";
@@ -11,7 +12,7 @@ import { type FileBytes, saveBlob } from "./shared";
  * because a call can carry a file only from there.
  */
 export function useSentSlides() {
-  const client = useUploadClient();
+  const { client } = useSession();
   return async (
     name: string,
     read: (signal?: AbortSignal) => Promise<FileBytes>,

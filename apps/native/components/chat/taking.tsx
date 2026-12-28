@@ -31,11 +31,10 @@ import { usePlaceName } from "@/components/for-you/reminders";
 import { useShell } from "@/components/shell/shell-context";
 import { useSession } from "@/lib/session";
 import { outgoingFile, removeTemporary } from "@/lib/temporary-files";
-import { LocalFile } from "@/lib/upload";
+import { LocalFile } from "@/lib/local-file";
 
 import { useReadChatFile } from "./chat-file";
 import { TakeSheet } from "./take-sheet";
-import { UploadApi } from "./upload-api";
 
 /** What the messages of a chat offer to be taken elsewhere with. */
 export interface Taking {
@@ -272,19 +271,17 @@ export function useTaking({
           </View>
         ) : null}
         {sending ? (
-          <UploadApi>
-            <TakeSheet
-              messages={sending}
-              except={botId}
-              from={t(group ? "chat.take.copiedGroup" : "chat.take.copied", { name })}
-              address={addressOf(workspace.origin, chat, sending[0]?.rowId ?? null)}
-              read={readTaken}
-              onClose={(done) => {
-                setSending(null);
-                if (done) stop();
-              }}
-            />
-          </UploadApi>
+          <TakeSheet
+            messages={sending}
+            except={botId}
+            from={t(group ? "chat.take.copiedGroup" : "chat.take.copied", { name })}
+            address={addressOf(workspace.origin, chat, sending[0]?.rowId ?? null)}
+            read={readTaken}
+            onClose={(done) => {
+              setSending(null);
+              if (done) stop();
+            }}
+          />
         ) : null}
       </>
     ) : null;

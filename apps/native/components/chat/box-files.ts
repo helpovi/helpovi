@@ -2,7 +2,7 @@ import type { StagedFile } from "@helpovi/core";
 import { File as StoredFile } from "expo-file-system";
 
 import { outgoingFile, removeTemporary } from "@/lib/temporary-files";
-import { LocalFile } from "@/lib/upload";
+import { LocalFile } from "@/lib/local-file";
 
 /** Whether the bytes of a file picked into a message box are still on this phone. */
 export const isHere = (file: LocalFile): boolean => new StoredFile(file.uri).exists;

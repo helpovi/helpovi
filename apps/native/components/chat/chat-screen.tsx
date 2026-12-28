@@ -83,7 +83,8 @@ import { useOnline } from "@/lib/device";
 import { go } from "@/lib/go";
 import { useSession } from "@/lib/session";
 import { removeTemporary } from "@/lib/temporary-files";
-import { type LocalFile, useAttachments } from "@/lib/upload";
+import type { LocalFile } from "@/lib/local-file";
+import { useAttachments } from "@/lib/upload";
 import { movedFiles, useDraft, useMoveDraft } from "@/lib/use-draft";
 
 import { AboveBox, AskAwayLine, useCostLine, useMemoryBoxLine } from "./above-box";
@@ -128,7 +129,6 @@ import { BotGone, CantOpen, ChatSkeleton, EmptyChat, Starters } from "./states";
 import { TakingContext, useTaking } from "./taking";
 import { ThinkingSub } from "./thinking-sub";
 import { Thread, type ThreadHandle, type TurnContext } from "./thread";
-import { UploadApi } from "./upload-api";
 import { useFind, useSeek } from "./use-find";
 
 const NO_QUOTES: DraftQuote[] = [];
@@ -154,15 +154,7 @@ interface ChatScreenProps {
  * A Bot's chat, its Bot Chat or one of its topics: the conversation, its live work, what it waits
  * on, and the message box, under the header that names the Bot and holds its tools.
  */
-export function ChatScreen(props: ChatScreenProps) {
-  return (
-    <UploadApi>
-      <OpenChat {...props} />
-    </UploadApi>
-  );
-}
-
-function OpenChat({
+export function ChatScreen({
   botId,
   topic = null,
   initialText,

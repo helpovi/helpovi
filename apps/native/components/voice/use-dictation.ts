@@ -2,7 +2,7 @@ import { useDictation as useSharedDictation } from "@helpovi/core/queries";
 
 import { useShell } from "@/components/shell/shell-context";
 import { useVoicePlatform } from "@/lib/audio";
-import { useUploadClient } from "@/lib/upload";
+import { useSession } from "@/lib/session";
 
 /** Speech into the composer from the phone's microphone, in the language the person speaks. */
 export function useDictation(options: {
@@ -16,6 +16,6 @@ export function useDictation(options: {
     ...options,
     platform: useVoicePlatform(),
     language: spoken,
-    client: useUploadClient(),
+    client: useSession().client,
   });
 }

@@ -36,6 +36,7 @@ import { AppState } from "react-native";
 
 import { type Door, doorOf } from "@/lib/address";
 import { inCallMode } from "@/lib/audio-session";
+import { carriesFile, uploadLink } from "@/lib/local-file";
 import { requestLink } from "@/lib/server";
 import { storageOf } from "@/lib/storage";
 import { emptyTemporaryFiles } from "@/lib/temporary-files";
@@ -116,8 +117,11 @@ function open(workspace: Workspace, personId: string, kept: string, onLost: () =
     });
     return opened;
   });
+  const url = (path: string) => `${address()}${path}`;
+  const uploads = uploadLink({ url, headers });
   const client: AppRouterClient = createORPCClient(
-    new DynamicLink(async (_options, path) => {
+    new DynamicLink(async (_options, path, input) => {
+      if (carriesFile(input)) return uploads;
       if (!LIVE_STREAMS.has(path.join("."))) return requests;
       // A socket opened before the address is known fails, and the app would start as cut off.
       await door.wait();
@@ -132,7 +136,7 @@ function open(workspace: Workspace, personId: string, kept: string, onLost: () =
     orpc: createTanstackQueryUtils(client),
     queryClient: workspaceQueryClient(),
     storage,
-    url: (path) => `${address()}${path}`,
+    url,
     headers,
     socket,
     hangUp: () => live.close(),

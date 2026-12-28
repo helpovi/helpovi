@@ -3,7 +3,7 @@ import { File as StoredFile } from "expo-file-system";
 
 import { saveBlob } from "@/components/files/shared";
 import { outgoingFile, removeTemporary } from "@/lib/temporary-files";
-import { LocalFile } from "@/lib/upload";
+import { LocalFile } from "@/lib/local-file";
 
 // Only text reaches a web view, so a file crosses to a company app's page and back as base64. On
 // this side it stands in the cache folder, where uploads take it from.

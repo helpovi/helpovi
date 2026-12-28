@@ -18,8 +18,7 @@ import { useFileSources } from "@/lib/upload";
 
 /**
  * The field for an answer in a person's own words. A picture or another file goes with it, for
- * whoever may give Bots files; the answer names each one's path. It stands under `UploadApi`, whose
- * client carries the files.
+ * whoever may give Bots files; the answer names each one's path.
  */
 export function AnswerWords({
   label,

@@ -64,7 +64,6 @@ import { useKeptState } from "@/lib/kept-state";
 import { AnswerWords } from "./answer-words";
 import { AskPlace } from "./ask-away";
 import { MONO } from "./markdown";
-import { UploadApi } from "./upload-api";
 
 export { answeredHere, askHeading, askLabel, useTakeBack };
 
@@ -376,25 +375,24 @@ interface QuestionsFormProps {
   onSkip?: () => Promise<boolean>;
 }
 
-/**
- * The questions of an ask or of a waiting card with their choices, each also answered in the
- * person's own words and with files. What is begun stays until it was taken.
- */
-export function QuestionsForm(props: QuestionsFormProps) {
-  return (
-    <UploadApi>
-      <Questions {...props} />
-    </UploadApi>
-  );
-}
-
 /** Whether every part of an answer is one of the question's choices. */
 const offers = (question: AskQuestion, value: string): boolean => {
   const picked = question.multiple ? value.split(", ") : [value];
   return picked.every((each) => question.choices.includes(each));
 };
 
-function Questions({ questions, botName, busy, place, onSend, onSkip }: QuestionsFormProps) {
+/**
+ * The questions of an ask or of a waiting card with their choices, each also answered in the
+ * person's own words and with files. What is begun stays until it was taken.
+ */
+export function QuestionsForm({
+  questions,
+  botName,
+  busy,
+  place,
+  onSend,
+  onSkip,
+}: QuestionsFormProps) {
   const { t } = useTranslation();
   const valuesOf = ({ words, files }: Written) =>
     Object.fromEntries(

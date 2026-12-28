@@ -37,7 +37,6 @@ import { PictureLightbox } from "@/components/chat/panel-reader";
 import { useQuotes } from "@/components/chat/quotes";
 import { useReaderMark } from "@/components/chat/speaker";
 import { TakingContext, useTaking } from "@/components/chat/taking";
-import { UploadApi } from "@/components/chat/upload-api";
 import { PausedNotice } from "@/components/company/pause";
 import { MarkingContext, SentMarkContext } from "@/components/marks/marking";
 import { useShowSentMark } from "@/components/marks/sent";
@@ -64,15 +63,7 @@ interface RoomScreenProps {
 }
 
 /** One group chat: its members' conversation, each member's work as it happens, and the composer. */
-export function RoomScreen(props: RoomScreenProps) {
-  return (
-    <UploadApi>
-      <Room {...props} />
-    </UploadApi>
-  );
-}
-
-function Room({ groupId, view: side, at }: RoomScreenProps) {
+export function RoomScreen({ groupId, view: side, at }: RoomScreenProps) {
   const { t } = useTranslation();
   const { client, tell } = useApi();
   const router = useRouter();

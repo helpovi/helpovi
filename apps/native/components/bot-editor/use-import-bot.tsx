@@ -14,7 +14,9 @@ import { useCSSVariable } from "uniwind";
 
 import { go } from "@/lib/go";
 import { removeTemporary } from "@/lib/temporary-files";
-import { type LocalFile, useFileSources, useUploadClient } from "@/lib/upload";
+import type { LocalFile } from "@/lib/local-file";
+import { useSession } from "@/lib/session";
+import { useFileSources } from "@/lib/upload";
 
 import { ArrivalSheet } from "./arrival-review";
 
@@ -26,7 +28,7 @@ export function useImportBot(choice: HomeChoiceState) {
   const { tell } = useApi();
   const [progress, setProgress] = useState<ImportProgress>(null);
   const { busy, read, review, take, close } = useBotFile<LocalFile>({
-    client: useUploadClient(),
+    client: useSession().client,
     choice,
     say: (next) => {
       if (next?.state === "done") {

@@ -70,7 +70,6 @@ import { CardTalks, useCardTalks } from "@/components/activity/between-bots";
 import { BotFace } from "@/components/bot-face";
 import { useBotOptions } from "@/components/bot-options";
 import { AnswerWords } from "@/components/chat/answer-words";
-import { UploadApi } from "@/components/chat/upload-api";
 import { ClaimsMark } from "@/components/claims-mark";
 import {
   cardPlace,
@@ -773,14 +772,12 @@ function CardBody({
       <Settled card={card} />
       {plan ? <PlanLine plan={plan} cardId={card.id} /> : null}
       {!card.transferTo && card.waiting ? (
-        <UploadApi>
-          <Waiting
-            key={cardAnswerKey(card.id, card.waiting.since)}
-            card={card}
-            waiting={card.waiting}
-            bot={bot}
-          />
-        </UploadApi>
+        <Waiting
+          key={cardAnswerKey(card.id, card.waiting.since)}
+          card={card}
+          waiting={card.waiting}
+          bot={bot}
+        />
       ) : null}
       {card.untouchedSince === undefined ? null : <Untouched card={card} />}
       {quiet ? (
