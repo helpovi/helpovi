@@ -1,0 +1,12 @@
+# After words typed in a chat, before a press on what stands above the keys. Maestro types as a real
+# keyboard does, for which iOS takes the one on the screen away. When it returns a second later, the
+# press would land on a key. The bar under the box shows only while there is no keyboard.
+appId: com.helpovi.bot
+---
+- extendedWaitUntil:
+    notVisible:
+      id: "chat-bar"
+    timeout: 5000
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 1000

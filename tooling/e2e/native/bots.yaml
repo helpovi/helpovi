@@ -65,6 +65,7 @@ appId: com.helpovi.bot
 - tapOn:
     id: "composer"
 - inputText: "Hello"
+- runFlow: parts/keys.yaml
 - tapOn:
     id: "chat-send"
 - extendedWaitUntil:

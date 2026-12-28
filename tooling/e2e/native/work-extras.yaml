@@ -44,11 +44,9 @@ appId: com.helpovi.bot
     centerElement: true
 - tapOn:
     id: "card-${output.firstCard}"
-- scrollUntilVisible:
-    element:
-      id: "card-${output.card}"
-    direction: UP
-    centerElement: true
+# On a short board the second one lies under the bar of what is picked.
+- scroll
+- waitForAnimationToEnd
 - tapOn:
     id: "card-${output.card}"
 - takeScreenshot: work-extras-picked

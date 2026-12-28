@@ -68,6 +68,9 @@ appId: com.helpovi.bot
 - tapOn:
     id: "put-off-toggle"
 - waitForAnimationToEnd
+# It opens at the end of the page, under the tabs.
+- scroll
+- waitForAnimationToEnd
 - takeScreenshot: for-you-extras-removed
 - tapOn:
     id: "bring-back"

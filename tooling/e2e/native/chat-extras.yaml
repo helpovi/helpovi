@@ -19,7 +19,7 @@ appId: com.helpovi.bot
 - tapOn:
     id: "composer"
 - inputText: ${output.words}
-- waitForAnimationToEnd
+- runFlow: parts/keys.yaml
 - tapOn:
     id: "composer-add"
 - tapOn:
@@ -28,6 +28,7 @@ appId: com.helpovi.bot
 - tapOn:
     id: "composer"
 - eraseText: 40
+- runFlow: parts/keys.yaml
 - tapOn:
     id: "composer-add"
 - tapOn:
@@ -69,7 +70,7 @@ appId: com.helpovi.bot
 - tapOn:
     id: "composer"
 - inputText: "Harbour hours"
-- waitForAnimationToEnd
+- runFlow: parts/keys.yaml
 - tapOn:
     id: "chat-send"
 - extendedWaitUntil:
@@ -81,13 +82,14 @@ appId: com.helpovi.bot
       id: "copy"
     timeout: 60000
 - waitForAnimationToEnd
-# The actions under a reply move while the last of them arrives.
+# The actions under a reply move while the last of them arrives. It is the newest reply's:
+# those of earlier ones may lie under the header.
 - retry:
     maxRetries: 2
     commands:
       - tapOn:
           id: "message-menu"
-          index: 0
+          index: -1
       - waitForAnimationToEnd
       - tapOn:
           text: "Select|Seç"

@@ -18,6 +18,7 @@ appId: com.helpovi.bot
 - tapOn:
     id: "composer"
 - inputText: "Choose the cover [[scenario: question]]"
+- runFlow: parts/keys.yaml
 - tapOn:
     id: "chat-send"
 - extendedWaitUntil:
@@ -53,6 +54,7 @@ appId: com.helpovi.bot
 - tapOn:
     id: "composer"
 - inputText: "Ask me first [[scenario: escalate Renew the plan?|60]]"
+- runFlow: parts/keys.yaml
 - tapOn:
     id: "chat-send"
 - extendedWaitUntil:

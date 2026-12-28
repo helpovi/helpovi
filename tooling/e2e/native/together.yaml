@@ -21,6 +21,7 @@ appId: com.helpovi.bot
     id: "composer"
     waitToSettleTimeoutMs: 300
 - inputText: "Long job [[scenario: plan hold]]"
+- runFlow: parts/keys.yaml
 - tapOn:
     id: "chat-send"
     waitToSettleTimeoutMs: 300
@@ -32,6 +33,7 @@ appId: com.helpovi.bot
     id: "composer"
     waitToSettleTimeoutMs: 300
 - inputText: "First ${output.tag}"
+- runFlow: parts/keys.yaml
 - tapOn:
     id: "send-ways"
     waitToSettleTimeoutMs: 300
@@ -52,6 +54,7 @@ appId: com.helpovi.bot
     timeout: 800
 - eraseText: 60
 - inputText: "Changed ${output.tag}"
+- runFlow: parts/keys.yaml
 - tapOn:
     id: "chat-send"
     waitToSettleTimeoutMs: 300
@@ -63,6 +66,7 @@ appId: com.helpovi.bot
     id: "composer"
     waitToSettleTimeoutMs: 300
 - inputText: "Second ${output.tag}"
+- runFlow: parts/keys.yaml
 - tapOn:
     id: "send-ways"
     waitToSettleTimeoutMs: 300
@@ -112,6 +116,7 @@ appId: com.helpovi.bot
 - tapOn:
     id: "composer"
 - inputText: "Ask me [[scenario: escalate Plan ${output.tag}?|60]]"
+- runFlow: parts/keys.yaml
 - tapOn:
     id: "chat-send"
 - extendedWaitUntil:

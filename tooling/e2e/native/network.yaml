@@ -20,6 +20,7 @@ appId: com.helpovi.bot
 - tapOn:
     id: "composer"
 - inputText: ${output.away}
+- runFlow: parts/keys.yaml
 - tapOn:
     id: "chat-send"
 - pressKey: Home
