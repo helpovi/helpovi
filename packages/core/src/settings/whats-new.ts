@@ -29,6 +29,12 @@ export const RELEASES: readonly Release[] = [
         page: null,
       },
       {
+        id: "bots-after-restart",
+        title: "settings.whatsNew.notes.botsAfterRestart.title",
+        body: "settings.whatsNew.notes.botsAfterRestart.body",
+        page: null,
+      },
+      {
         id: "next-step",
         title: "settings.whatsNew.notes.nextStep.title",
         body: "settings.whatsNew.notes.nextStep.body",

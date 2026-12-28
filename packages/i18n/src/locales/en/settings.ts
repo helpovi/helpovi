@@ -958,6 +958,10 @@ export const settings = {
         title: "Novogent is now Helpovi",
         body: "Only the name changed. Your Bots, chats, files and settings are the same. On a phone, install the Helpovi app and sign in again.",
       },
+      botsAfterRestart: {
+        title: "Bots come back after a restart",
+        body: "A restart or a system update of the computer could leave every Bot out of reach. Your Bots now stay connected.",
+      },
       nextStep: {
         title: "A goal that falls behind gets its next step",
         body: "The Bot that answers for the goal looks for work that moves it, or asks you. You can take a goal over at any time.",

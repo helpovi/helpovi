@@ -962,6 +962,10 @@ export const settings: Catalog["settings"] = {
         title: "Novogent’in yeni adı Helpovi",
         body: "Yalnızca adı değişti. Botların, sohbetlerin, dosyaların ve ayarların aynı. Telefonda Helpovi uygulamasını kurup yeniden giriş yap.",
       },
+      botsAfterRestart: {
+        title: "Botlar yeniden başlatmadan sonra da çalışıyor",
+        body: "Bilgisayar yeniden başlayınca ya da güncellenince bütün Bot’lara ulaşılamayabiliyordu. Artık bağlantıları kopmuyor.",
+      },
       nextStep: {
         title: "Geride kalan hedefin sıradaki adımı bulunuyor",
         body: "Hedeften sorumlu Bot, hedefi ilerletecek işi arar ya da sana sorar. İstediğin zaman hedefi kendin üstlenebilirsin.",
