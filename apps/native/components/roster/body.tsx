@@ -7,7 +7,7 @@ import {
   type RosterSuggestion,
   suggestionFor,
 } from "@helpovi/core";
-import { useApi, useTodaysWork } from "@helpovi/core/queries";
+import { useApi, useBoardLive, useTodaysWork } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button, IconButton } from "@helpovi/ui-native/components/button";
 import { FilterPills } from "@helpovi/ui-native/components/filter-pills";
@@ -88,6 +88,7 @@ export function TodayWork() {
   const { storage } = useSession();
   const { orpc } = useApi();
   const board = useQuery({ ...orpc.board.list.queryOptions(), meta: { ownErrorState: true } });
+  useBoardLive();
   const today = useTodaysWork(roster.now);
   const [emptyLast] = useState(() => storage.getItem(NO_WORK_KEY) !== null);
   const nothing = board.isSuccess ? !today : null;
