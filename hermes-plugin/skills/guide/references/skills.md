@@ -35,6 +35,14 @@ overdue-invoices/
 
 This is how Helpovi recommends writing a skill, not a rule: when the company works another way, follow it.
 
+## When you did not know something
+
+You looked in your memory, your skills and the working folder, and a fact about this company or the way something is done here was still missing. Say so in your answer instead of guessing, and note it with `lessons.missed`: a `subject` of a few words ("Return period") and the `question` an answer would close. The person sees the list on your page under Abilities, the most often missed first, and teaches you from there.
+
+- Use the same subject each time you miss the same thing, so it counts on one entry. In a person's turn `lessons.gaps` shows the subjects noted so far.
+- Leave out names, customers and anything private. The question is about the company, not about who asked.
+- Do not note what you can look up, a tool or an access you lack (`references/trouble.md`), or what only this one request needs: ask for that.
+
 ## When a person teaches you something
 
 A message that opens with "Teach something" (in the person's language) hands you files, a page, a text, a recording or the work you just did together. The app shows the person a card with what you kept, each thing beside its source.

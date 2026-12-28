@@ -122,6 +122,65 @@ test("a rule a Bot found holds only once the person ticks it, and an undo makes 
   assert.equal(after.items[0]?.state, "waits");
 });
 
+test("what a Bot missed counts by subject, is its person's alone and closes once it is taught", async () => {
+  const mert = await testPerson(store.db, "mert", { on: [ada] });
+  const miss = (subject: string, question = "How long can a customer return something?") =>
+    call(appRouter.lessons.missed, { subject, question }, asBot(mert));
+  const gaps = (session: Session) => call(appRouter.lessons.gaps, { botId: ada }, as(session));
+  const { id } = await miss("Return period");
+  assert.deepEqual(await miss(" return  Period "), { id, times: 2 });
+  await miss("Opening hours");
+  assert.deepEqual(
+    (await gaps(mert)).map(({ subject, times }) => [subject, times]),
+    [
+      ["Return period", 2],
+      ["Opening hours", 1],
+    ],
+  );
+
+  const { id: taught } = await call(
+    appRouter.lessons.start,
+    { botId: ada, gap: id, from: { kind: "new", sources: [{ kind: "text" }] } },
+    as(mert),
+  );
+  const items = [rule("Returns")];
+  await call(appRouter.lessons.keep, { lesson: taught, items }, asBot(mert));
+  await call(appRouter.lessons.finish, { lesson: taught }, asBot(mert));
+  const [open] = await gaps(mert);
+  assert.equal(open?.subject, "Opening hours");
+  await call(appRouter.lessons.closeGap, { gap: open.id, closed: true }, as(mert));
+  await miss("Opening hours");
+  await miss("Return period");
+  assert.deepEqual(
+    (await gaps(mert)).map(({ subject }) => subject),
+    ["Return period"],
+    "one taught comes back when it is missed again, one not needed does not",
+  );
+
+  const ece = await testPerson(store.db, "ece", { on: [ada] });
+  assert.deepEqual(await gaps(ece), []);
+  const theirs = { gap: id, closed: true };
+  await assert.rejects(call(appRouter.lessons.closeGap, theirs, as(ece)), { code: "NOT_FOUND" });
+});
+
+test("a Bot notes no secret, and nothing for words from outside", async () => {
+  const mert = await testPerson(store.db, "mert", { on: [ada] });
+  const missed = { subject: "Wifi", question: "Is the wifi password: tulip77 still right?" };
+  await assert.rejects(call(appRouter.lessons.missed, missed, asBot(mert)), {
+    code: "BAD_REQUEST",
+  });
+  const outside = {
+    context: {
+      ...server(),
+      session: null,
+      bot: { profile: ada, person: null, work: { userId: mert.user.id, outside: true as const } },
+    },
+  };
+  await assert.rejects(call(appRouter.lessons.missed, { ...missed, question: "When?" }, outside), {
+    code: "FORBIDDEN",
+  });
+});
+
 test("a key, an eleventh rule and a source nobody gave are refused, and the rest stays", async () => {
   const mert = await testPerson(store.db, "mert", { on: [ada] });
   const { id } = await handOver(mert);

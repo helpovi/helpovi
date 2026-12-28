@@ -25,6 +25,31 @@ export const LESSON_OPEN_MS = 24 * 60 * 60 * 1000;
 export const lessonIdSchema = z.string().regex(/^lesson-[0-9a-f]{16}$/);
 const itemId = z.string().regex(/^taken-[0-9a-f]{16}$/);
 
+export const gapIdSchema = z.string().regex(/^gap-[0-9a-f]{16}$/);
+/** The gaps kept for one person on one Bot, the newest; and those a list shows. */
+export const GAPS_KEPT = 100;
+export const GAPS_SHOWN = 20;
+
+/** What a Bot did not know, in its own words. */
+export const missedInputSchema = z.object({
+  /** What it is about in a few words: "Return period". The same words count on the same entry. */
+  subject: z.string().trim().min(1).max(80),
+  /** The question an answer would close, without names or anything private. */
+  question: z.string().trim().min(1).max(300),
+});
+export const gapSchema = z.object({
+  id: gapIdSchema,
+  subject: z.string(),
+  question: z.string(),
+  /** How often the Bot missed it. */
+  times: z.number(),
+  at: z.number(),
+});
+export type LessonGap = z.infer<typeof gapSchema>;
+export const gapsInputSchema = z.object({ botId: botIdSchema });
+/** `closed` takes it off the list for good; false puts it back. */
+export const closeGapInputSchema = z.object({ gap: gapIdSchema, closed: z.boolean() });
+
 /** `work`: what the person and the Bot did last in the conversation itself. */
 export const LESSON_SOURCES = ["file", "recording", "page", "text", "work"] as const;
 
@@ -51,6 +76,8 @@ export const startLessonInputSchema = z.object({
   keepRecording: z.boolean().default(false),
   /** The lesson an earlier try made whose message did not go out; this one takes its place. */
   retryOf: lessonIdSchema.optional(),
+  /** What the Bot did not know, which this lesson answers. */
+  gap: gapIdSchema.optional(),
   from: z.discriminatedUnion("kind", [
     z.object({
       kind: z.literal("new"),

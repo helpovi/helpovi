@@ -9,7 +9,7 @@ Send the person to a page with a Markdown link to its path, such as [Model setti
 - `/bots`: every Bot. `/bots/new`: make one. `/bots/from-link`: make one from a template link.
 - `/bots/<id>`: a Bot's chat.
 - `/bots/<id>/about`: who it is, its instructions and how it answers. An owner also sees week by week how often it asked and how much of its work came back.
-- `/bots/<id>/abilities`: its tools and know-how.
+- `/bots/<id>/abilities`: its tools and know-how, and what it did not know while it worked for the person.
 - `/bots/<id>/actions`: what it did lately.
 - `/bots/<id>/connections`: its connections to services.
 - `/bots/<id>/computer`: its computer.

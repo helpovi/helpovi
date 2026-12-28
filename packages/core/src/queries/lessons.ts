@@ -5,6 +5,7 @@ import {
   LESSON_NOTE_MAX,
   LESSON_TEXT_MAX,
   type Lesson,
+  type LessonGap,
   type LessonSource,
 } from "@helpovi/api/schemas/lessons";
 import type { RuleScope } from "@helpovi/api/schemas/rules";
@@ -62,11 +63,14 @@ export function useSourceWords() {
 export function useTeach({
   botId,
   chat,
+  gap,
   mark,
   open,
 }: {
   botId: string | null;
   chat?: TeachingChat | undefined;
+  /** What the Bot did not know and this answers. */
+  gap?: LessonGap | undefined;
   mark: MarkMessage;
   open: (botId: string, topic: string | null) => void;
 }) {
@@ -77,7 +81,7 @@ export function useTeach({
   const [url, setUrl] = useState("");
   const [text, setText] = useState("");
   const [work, setWork] = useState(false);
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState(gap ? `${gap.subject}: ${gap.question}` : "");
   const [keepRecording, setKeepRecording] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   // What a failed try already made is used again, so a second press leaves no empty topic behind.
@@ -123,6 +127,7 @@ export function useTeach({
         ...place,
         note: note.trim(),
         keepRecording,
+        ...(gap ? { gap: gap.id } : {}),
         ...(unsent.current ? { retryOf: unsent.current } : {}),
         from: {
           kind: "new",
@@ -196,6 +201,38 @@ export function useTeach({
     problem,
     start,
     busy: teach.isPending,
+  };
+}
+
+/** What a Bot did not know while it worked for the person, and the way to take one off the list. */
+export function useLessonGaps(botId: string) {
+  const { t } = useTranslation();
+  const { client, orpc, tell } = useApi();
+  const queryClient = useQueryClient();
+  // Beside the Bot's know-how; when it cannot load, the page is whole without it.
+  const gaps = useQuery({
+    ...orpc.lessons.gaps.queryOptions({ input: { botId } }),
+    meta: { ownErrorState: true },
+  });
+  const close = useMutation({
+    mutationFn: (given: { gap: string; closed: boolean }) => client.lessons.closeGap(given),
+    onSuccess: (_answer, { gap, closed }) => {
+      if (closed)
+        tell({
+          text: t("lessons.gaps.dropped"),
+          action: {
+            label: t("lessons.card.undo"),
+            onPress: () => close.mutate({ gap, closed: false }),
+          },
+        });
+    },
+    onError: () => tell({ tone: "error", text: t("lessons.gaps.failed") }),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: orpc.lessons.gaps.key() }),
+  });
+  return {
+    gaps: gaps.data ?? [],
+    drop: (gap: string) => close.mutate({ gap, closed: true }),
+    dropping: close.isPending ? close.variables.gap : null,
   };
 }
 

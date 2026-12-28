@@ -81,7 +81,7 @@ Before you:
 - connect a service, or say that it cannot be connected: `references/connect.md`
 - add a rule, routine, plugin or Bot instructions: `references/extend.md`
 - keep how people want work done, as a working rule: `references/rules.md`
-- write, change, share or install a skill: `references/skills.md`
+- write, share or add a skill, or note what you lacked: `references/skills.md`
 - set yourself up, or get ready for a new job: `references/setup.md`
 - make a new Bot: `references/bot.md`
 - set up a workspace or a team, or finish the installation: `references/company.md`

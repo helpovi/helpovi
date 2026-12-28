@@ -1306,6 +1306,11 @@ export const ACTION_LINES: {
       keep: "Keep what you learned from a lesson, each thing with its source: skills and facts at once, rules as proposals the person ticks.",
       finish:
         "End a lesson: show the person the card with what you kept, what you left out and at most three questions.",
+      missed:
+        "Note a fact about the company or a way of working you lacked, so the person can teach it to you. Use the same subject each time you miss the same thing.",
+      gaps: "List what you did not know while you worked for the person, the most often missed first.",
+      closeGap:
+        "Take a gap off that list because the person says it is not needed, or put it back.",
       get: "Read what came of one lesson.",
       difference: "Read what a lesson changed in a skill.",
       undo: "Take back one thing a lesson kept.",

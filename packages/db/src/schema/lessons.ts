@@ -1,4 +1,4 @@
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 import { user } from "./auth";
 
@@ -21,6 +21,8 @@ export const lesson = sqliteTable(
     sources: text("sources", { mode: "json" }).$type<unknown[]>().notNull(),
     /** What the person said matters in it. */
     note: text("note"),
+    /** The gap it was handed over to close (`lesson_gap`). */
+    gap: text("gap"),
     keepRecording: integer("keep_recording", { mode: "boolean" }).default(false).notNull(),
     /** What the Bot left out and why, as `lessonLeftSchema` reads it. */
     leftOut: text("left_out", { mode: "json" }).$type<unknown[]>().notNull().default([]),
@@ -30,6 +32,34 @@ export const lesson = sqliteTable(
     finishedAt: integer("finished_at", { mode: "timestamp_ms" }),
   },
   (table) => [index("lesson_user_bot_idx").on(table.userId, table.botId, table.startedAt)],
+);
+
+/**
+ * Something a Bot did not know while it worked for one person, in the Bot's words, counted by
+ * subject. Only that person reads it. `taught` opens again when the Bot misses it again, `closed`
+ * stays closed because the person said it is not needed.
+ */
+export const lessonGap = sqliteTable(
+  "lesson_gap",
+  {
+    /** `gap-<16 hex>`. */
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    botId: text("bot_id").notNull(),
+    subject: text("subject").notNull(),
+    /** The subject as it is compared: lower case, single spaces. */
+    key: text("key").notNull(),
+    question: text("question").notNull(),
+    times: integer("times").default(1).notNull(),
+    state: text("state", { enum: ["open", "taught", "closed"] })
+      .default("open")
+      .notNull(),
+    /** When the Bot missed it last. */
+    at: integer("at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (table) => [uniqueIndex("lesson_gap_key_idx").on(table.userId, table.botId, table.key)],
 );
 
 /** One thing a Bot took from a lesson: a skill, a fact or a rule it proposes, with where it stands. */

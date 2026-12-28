@@ -113,6 +113,45 @@ test("a file becomes a skill and a rule to tick, each with its source and an und
   }
 });
 
+test("what a Bot did not know is listed to be taught, and one not needed goes with an undo", async ({
+  page,
+  stack,
+  owner,
+  capture,
+}) => {
+  const { cookies } = await owner.session();
+  const botId = await createBot(
+    stack,
+    { profileName: `asker-${tag}`, name: `Asker ${tag}`, hue: 30, role: "", soul: "" },
+    cookies,
+  );
+  const abilities = `/bots/${botId}/abilities`;
+  const gap = (each: Page) => each.locator('[data-gap="Return period"]');
+  const question = "How many days does a customer have to send something back?";
+  try {
+    await page.goto(`/bots/${botId}`);
+    await act(page, "lessons.missed", { subject: "Return period", question }, /times\D+1/);
+    await act(page, "lessons.missed", { subject: "return period", question }, /times\D+2/);
+    await capture("lesson-gaps", async (each) => {
+      await each.goto(abilities);
+      await expect(gap(each)).toContainText(question, { timeout: 60_000 });
+    });
+    await page.goto(abilities);
+    await gap(page).locator('[data-action="teach-gap"]').click({ timeout: 60_000 });
+    await expect(page.locator('input[name="lesson-note"]')).toHaveValue(
+      `Return period: ${question}`,
+    );
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#teach-form")).toBeHidden();
+    await gap(page).locator('[data-action="drop-gap"]').click();
+    await expect(gap(page)).toHaveCount(0);
+    await page.locator("[data-sonner-toast] [data-button]").click();
+    await expect(gap(page)).toBeVisible();
+  } finally {
+    await rpc(stack, "botAdmin/delete", { botId }, cookies, 300_000).catch(() => undefined);
+  }
+});
+
 test("an empty lesson is not sent, and only a recording offers to be kept", async ({
   page,
   capture,

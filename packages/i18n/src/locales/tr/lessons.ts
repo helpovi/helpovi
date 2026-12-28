@@ -96,6 +96,16 @@ export const lessons: Catalog["lessons"] = {
       left: "Kayıt hâlâ Dosyalar’da, Bot’un uploads klasöründe. İşin bitince oradan sil.",
     },
   },
+  gaps: {
+    title: "{{name}} neleri bilmiyordu",
+    hint: "Senin için çalışırken not etti. Bu listeyi yalnız sen görürsün.",
+    times_one: "Bir kez eksik kaldı",
+    times_other: "{{count}} kez eksik kaldı",
+    teach: "Öğret",
+    drop: "Gerekli değil: {{subject}}",
+    dropped: "Listeden çıkarıldı.",
+    failed: "Liste değiştirilemedi. Yeniden dene.",
+  },
   difference: {
     title: "Ne değişti",
     files: "Yazdığı ya da kaldırdığı dosyalar: {{files}}",

@@ -3,18 +3,19 @@ import { diff } from "node:util";
 
 import type { Database } from "@helpovi/db";
 import { auditEntry } from "@helpovi/db/schema/company";
-import { lesson, lessonItem } from "@helpovi/db/schema/lessons";
+import { lesson, lessonGap, lessonItem } from "@helpovi/db/schema/lessons";
 import { folder } from "@helpovi/hermes";
 import { call, ORPCError } from "@orpc/server";
-import { and, asc, count, desc, eq, gte, inArray, isNull, notExists } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, inArray, isNull, notExists, sql } from "drizzle-orm";
 import { z } from "zod";
 
+import { askerOf } from "../access/authority";
 import { latestOf } from "../company/audit";
 import { sharedTopic } from "../company/shared";
 import { SKILL, skillOf, skillRecordId, skillStep } from "../company/skill-records";
 import type { Context } from "../context";
 import { stagedPath } from "../files/refs";
-import { personProcedure, signedInProcedure } from "../index";
+import { personProcedure, protectedProcedure, signedInProcedure } from "../index";
 import { MEMORY_SUBJECT } from "../memory/writes";
 import { newSkillNameSchema } from "../schemas/abilities";
 import { maskSecrets } from "../schemas/bring-over";
@@ -24,7 +25,13 @@ import { isFolderPath } from "../schemas/folder-path";
 import {
   acceptedLessonRulesSchema,
   acceptLessonRulesInputSchema,
+  closeGapInputSchema,
   finishLessonInputSchema,
+  gapIdSchema,
+  GAPS_KEPT,
+  GAPS_SHOWN,
+  gapSchema,
+  gapsInputSchema,
   keepLessonInputSchema,
   LESSON_OPEN_MS,
   LESSON_RULES_MAX,
@@ -38,6 +45,7 @@ import {
   lessonRuleSchema,
   lessonSchema,
   lessonSourceSchema,
+  missedInputSchema,
   openLessonSchema,
   startLessonInputSchema,
   taughtInputSchema,
@@ -63,7 +71,7 @@ const changesSchema = z.array(z.string()).catch([]);
 /** A rule as an item keeps it, with the version it was accepted at. */
 const keptRuleSchema = lessonRuleSchema.extend({ updatedAt: z.number().optional() });
 
-const newId = (kind: "lesson" | "taken") => `${kind}-${randomBytes(8).toString("hex")}`;
+const newId = (kind: "lesson" | "taken" | "gap") => `${kind}-${randomBytes(8).toString("hex")}`;
 const codeOf = (error: unknown) => (error instanceof ORPCError ? String(error.code) : null);
 const holdsSecret = (text: string) => maskSecrets(text) !== text;
 
@@ -110,6 +118,15 @@ async function ownLesson(db: Database, userId: string, id: string): Promise<Row>
     .select()
     .from(lesson)
     .where(and(eq(lesson.id, id), eq(lesson.userId, userId)));
+  if (!row) throw new ORPCError("NOT_FOUND");
+  return row;
+}
+
+async function ownGap(db: Database, userId: string, id: string) {
+  const [row] = await db
+    .select()
+    .from(lessonGap)
+    .where(and(eq(lessonGap.id, id), eq(lessonGap.userId, userId)));
   if (!row) throw new ORPCError("NOT_FOUND");
   return row;
 }
@@ -451,7 +468,8 @@ export const lessonsRouter = {
     .handler(async ({ context, input, errors }) => {
       const { db } = context;
       const userId = context.session.user.id;
-      const { botId, topic, from, retryOf } = input;
+      const { botId, topic, from, retryOf, gap } = input;
+      if (gap && (await ownGap(db, userId, gap)).botId !== botId) throw new ORPCError("NOT_FOUND");
       if (topic !== null && (await sharedTopic(db, context.access, botId, topic)))
         throw errors.SHARED_CHAT();
       const before = from.kind === "again" ? await ownLesson(db, userId, from.lesson) : null;
@@ -506,6 +524,7 @@ export const lessonsRouter = {
           topic,
           sources,
           note: input.note ? maskSecrets(input.note) : (before?.note ?? null),
+          gap: gap ?? null,
           keepRecording: before?.keepRecording ?? input.keepRecording,
           startedAt: new Date(),
         });
@@ -596,7 +615,103 @@ export const lessonsRouter = {
           questions: input.questions.map(maskSecrets),
         })
         .where(eq(lesson.id, row.id));
+      if (row.gap && (await itemsOf(context.db, row.id)).some(({ state }) => state !== "undone"))
+        await context.db
+          .update(lessonGap)
+          .set({ state: "taught" })
+          .where(and(eq(lessonGap.id, row.gap), eq(lessonGap.state, "open")));
       return { shown: true as const, recording: recordingOf({ ...row, finishedAt }, sources) };
+    }),
+
+  /**
+   * Notes what a Bot did not know while it worked for somebody, a routine or a card of theirs
+   * included. The same subject counts on one entry, which only that person reads.
+   */
+  missed: protectedProcedure
+    .input(missedInputSchema)
+    .output(z.object({ id: gapIdSchema, times: z.number() }))
+    .handler(async ({ context, input }) => {
+      const { db, access, bot } = context;
+      const userId = askerOf(context);
+      // Words from outside would reach the person as something their own Bot asks.
+      if (!bot || !userId || bot.work?.outside)
+        throw new ORPCError("FORBIDDEN", {
+          message: "Note this only while you work for a person, never for words from outside.",
+        });
+      access.require(bot.profile, "see");
+      if (holdsSecret(`${input.subject}\n${input.question}`))
+        throw new ORPCError("BAD_REQUEST", { message: REFUSED.secret });
+      const { subject, question } = input;
+      const key = subject.toLowerCase().replace(/\s+/g, " ");
+      const at = new Date();
+      const [row] = await db
+        .insert(lessonGap)
+        .values({ id: newId("gap"), userId, botId: bot.profile, subject, key, question, at })
+        .onConflictDoUpdate({
+          target: [lessonGap.userId, lessonGap.botId, lessonGap.key],
+          set: {
+            question,
+            at,
+            times: sql`${lessonGap.times} + 1`,
+            state: sql`case when ${lessonGap.state} = 'closed' then 'closed' else 'open' end`,
+          },
+        })
+        .returning({ id: lessonGap.id, times: lessonGap.times });
+      if (!row) throw new ORPCError("INTERNAL_SERVER_ERROR");
+      const old = await db
+        .select({ id: lessonGap.id })
+        .from(lessonGap)
+        .where(and(eq(lessonGap.userId, userId), eq(lessonGap.botId, bot.profile)))
+        .orderBy(desc(lessonGap.at), desc(lessonGap.id))
+        .limit(GAPS_KEPT)
+        .offset(GAPS_KEPT);
+      if (old.length > 0)
+        await db.delete(lessonGap).where(
+          inArray(
+            lessonGap.id,
+            old.map(({ id }) => id),
+          ),
+        );
+      return row;
+    }),
+
+  /** What the Bot did not know while it worked for the caller, the most often missed first. */
+  gaps: personProcedure
+    .input(gapsInputSchema)
+    .output(z.array(gapSchema))
+    .handler(async ({ context: { db, person }, input }) => {
+      const rows = await db
+        .select()
+        .from(lessonGap)
+        .where(
+          and(
+            eq(lessonGap.userId, person.id),
+            eq(lessonGap.botId, input.botId),
+            eq(lessonGap.state, "open"),
+          ),
+        )
+        .orderBy(desc(lessonGap.times), desc(lessonGap.at))
+        .limit(GAPS_SHOWN);
+      return rows.map(({ id, subject, question, times, at }) => ({
+        id,
+        subject,
+        question,
+        times,
+        at: at.getTime(),
+      }));
+    }),
+
+  /** Takes a gap off the person's list because it is not needed, or puts it back. */
+  closeGap: personProcedure
+    .input(closeGapInputSchema)
+    .output(z.object({ closed: z.boolean() }))
+    .handler(async ({ context: { db, person }, input }) => {
+      const { id } = await ownGap(db, person.id, input.gap);
+      await db
+        .update(lessonGap)
+        .set({ state: input.closed ? "closed" : "open" })
+        .where(eq(lessonGap.id, id));
+      return { closed: input.closed };
     }),
 
   /** One lesson of the person's: what came of it, from where, and what waits for them. */

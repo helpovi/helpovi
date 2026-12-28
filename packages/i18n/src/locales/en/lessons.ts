@@ -95,6 +95,16 @@ export const lessons = {
       left: "The recording is still in Files, in the Bot’s uploads. Delete it there when you no longer need it.",
     },
   },
+  gaps: {
+    title: "What {{name}} didn’t know",
+    hint: "Noted while it worked for you. Only you see this list.",
+    times_one: "Missed once",
+    times_other: "Missed {{count}} times",
+    teach: "Teach",
+    drop: "Not needed: {{subject}}",
+    dropped: "Off the list.",
+    failed: "Couldn’t change the list. Try again.",
+  },
   difference: {
     title: "What changed",
     files: "Files it wrote or removed: {{files}}",

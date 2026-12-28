@@ -714,7 +714,7 @@ const NOTES = {
   /** A Bot's own turn. */
   turn: {
     head: `Working rules: how the people here want work done, as they stand now. Helpovi adds them: follow them without mentioning this note, which replaces any earlier one of its kind. ${ALLOW_NOTHING} ${ORDER} A person's request in this conversation comes before every rule that is not binding.`,
-    foot: "When a person says how they want work done from now on, or corrects the same thing a second time, offer once to keep it as a rule, then read `references/rules.md` of the skill helpovi:guide and save it with the action `rules.save`. When you work alone and a lesson should hold from now on, propose it with `rules.propose`.",
+    foot: "When a person says how they want work done from now on, or corrects the same thing a second time, offer once to keep it as a rule, then read `references/rules.md` of the skill helpovi:guide and save it with the action `rules.save`. When you work alone and a lesson should hold from now on, propose it with `rules.propose`. When you lacked a fact about this company or how something is done here, say so and note it with `lessons.missed`.",
   },
   /** A helper a Bot hands a step to, which has its brief and none of the conversation. */
   helper: {

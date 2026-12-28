@@ -8,6 +8,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight, GraduationCap, PenLine, Plus, Search } from "lucide-react";
 import { useState } from "react";
 
+import { GapList } from "@/components/lessons/gap-list";
 import { TeachSheet } from "@/components/lessons/teach-sheet";
 import { failureOf, LoadProblem } from "@/components/memory/load-state";
 import { ButtonRow, ListGroup, Tile } from "@/components/settings/list";
@@ -89,6 +90,7 @@ export function SkillList({ botId, name }: { botId: string; name: string }) {
       )}
 
       {skills.isError ? null : <SkillChanges botId={botId} name={name} />}
+      <GapList botId={botId} name={name} />
       {skills.isError ? null : (
         <ListGroup>
           <ButtonRow

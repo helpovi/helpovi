@@ -1,4 +1,4 @@
-import { LESSON_NOTE_MAX } from "@helpovi/api/schemas/lessons";
+import { LESSON_NOTE_MAX, type LessonGap } from "@helpovi/api/schemas/lessons";
 import { MAX_ATTACHMENTS, mainRosterRow } from "@helpovi/core";
 import { useTeach, type TeachingChat } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
@@ -23,11 +23,14 @@ import { useSentFrom } from "@/lib/sent-from";
 export function TeachSheet({
   botId,
   chat,
+  gap,
   open,
   onOpenChange,
 }: {
   botId?: string;
   chat?: TeachingChat;
+  /** What the Bot did not know, written into the note the person can still change. */
+  gap?: LessonGap;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
@@ -63,7 +66,13 @@ export function TeachSheet({
               </Field>
             </div>
           )}
-          <TeachForm botId={bot.id} chat={chat} onDone={() => onOpenChange(false)} />
+          <TeachForm
+            key={gap?.id}
+            botId={bot.id}
+            chat={chat}
+            gap={gap}
+            onDone={() => onOpenChange(false)}
+          />
         </>
       ) : (
         <Notice tone="warning">{t("lessons.noBot")}</Notice>
@@ -75,10 +84,12 @@ export function TeachSheet({
 function TeachForm({
   botId,
   chat,
+  gap,
   onDone,
 }: {
   botId: string;
   chat: TeachingChat | undefined;
+  gap: LessonGap | undefined;
   onDone: () => void;
 }) {
   const { t } = useTranslation();
@@ -89,6 +100,7 @@ function TeachForm({
   const teach = useTeach({
     botId,
     chat,
+    gap,
     mark: useSentFrom(),
     open: (to, topic) => {
       onDone();
