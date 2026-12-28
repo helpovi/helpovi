@@ -222,9 +222,14 @@ appId: com.helpovi.bot
 - waitForAnimationToEnd
 - tapOn:
     id: "secret-0"
-- assertVisible:
-    id: "secret-0"
-    focused: true
+# An iPhone does not tell Maestro which field has the focus.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: "secret-0"
+          focused: true
 - inputText: "phone-value-7319"
 - takeScreenshot: asks-secret
 - runFlow:

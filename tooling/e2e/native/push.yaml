@@ -21,12 +21,20 @@ appId: com.helpovi.bot
 - inputText: "Hello"
 - tapOn:
     text: "Send|Gönder"
-# It waits for the keyboard to go. An iPhone simulator may show none.
+# The offer waits for the keyboard to go. On an iPhone the chat drags it down.
 - runFlow:
     when:
       platform: Android
     commands:
       - hideKeyboard
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          start: "50%,45%"
+          end: "50%,95%"
+          duration: 600
 - extendedWaitUntil:
     visible:
       id: "push-offer"

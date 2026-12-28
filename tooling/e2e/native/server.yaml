@@ -51,10 +51,9 @@ appId: com.helpovi.bot
 - tapOn:
     text: "Open|Aç"
     optional: true
-- extendedWaitUntil:
-    visible:
+- scrollUntilVisible:
+    element:
       id: "memory-own-honcho"
-    timeout: 20000
 - takeScreenshot: memory
 
 - openLink: helpovi://settings/remote-access

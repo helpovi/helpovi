@@ -53,7 +53,16 @@ appId: com.helpovi.bot
       - tapOn:
           text: "Not Now|Şimdi Değil"
           optional: true
-      # On an iPad the question belongs to no app the run can read, so its button is found by place.
+      # The question may belong to no app the run can read, so its button is found by place: an
+      # iPhone's, then an iPad's.
+      - runFlow:
+          when:
+            notVisible:
+              id: "roster"
+          commands:
+            - tapOn:
+                point: "32%,62%"
+            - waitForAnimationToEnd
       - runFlow:
           when:
             notVisible:

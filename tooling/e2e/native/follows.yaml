@@ -38,6 +38,7 @@ appId: com.helpovi.bot
 - scrollUntilVisible:
     element:
       id: "settings-language"
+    direction: UP
     centerElement: true
 - tapOn:
     id: "settings-language"
