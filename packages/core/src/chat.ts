@@ -296,8 +296,7 @@ export interface ChatState {
   previews: PreviewRef[];
   state: BotState;
   /**
-   * A failure to show that belongs to no turn: a send that failed ("send_failed"), one the running
-   * reply declined ("not_taken"), one the company's pause refused ("paused") or a budget did
+   * A failure to show that belongs to no turn: a send that failed ("send_failed"), one the company's pause refused ("paused") or a budget did
    * ("budget_bot", "budget_team", "budget_teamPause", "budget_company", "budget_plan"), or a message from the Bot side.
    */
   error: string | null;
@@ -637,7 +636,6 @@ function heardReaction(
 /** The failures of a send, which taking the failed message back clears. */
 const SEND_ERRORS = new Set([
   "send_failed",
-  "not_taken",
   "not_kept_apart",
   "other_computer",
   "audience_changed",

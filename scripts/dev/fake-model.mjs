@@ -956,7 +956,8 @@ function scenario(
             ],
           },
         },
-        { text: `You picked: ${answers || "nothing"}.` },
+        // Slow enough to see the answered card, which gives way to the history as the turn ends.
+        { text: `You picked: ${answers || "nothing"}.`, pace: 700 },
       ];
     case "questions":
       return [

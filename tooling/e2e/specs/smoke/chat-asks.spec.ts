@@ -106,13 +106,13 @@ test("a question offers its choices with the Bot's suggestion; one choice answer
   await second.focus();
   await page.keyboard.press("Enter");
   await expect(
+    log(page).locator('[data-answered] button[data-action="take-back"]').last(),
+  ).toBeVisible({ timeout: 60_000 });
+  await expect(
     log(page).locator("article").filter({ hasText: "You picked: Slate." }).last(),
   ).toBeVisible({
     timeout: 60_000,
   });
-  await expect(
-    log(page).locator('[data-answered] button[data-action="take-back"]').last(),
-  ).toBeVisible();
 });
 
 test("several questions arrive one after another, multiple choice and free text included", async ({

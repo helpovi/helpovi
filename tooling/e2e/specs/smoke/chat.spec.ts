@@ -315,7 +315,10 @@ test("a draft goes on at another device and is gone everywhere once it is cleare
   await asAnotherDevice();
   await expectWritten(composer(page), "Half a thought");
   const cleared = saved();
-  await composer(page).fill("");
+  // As a person clears it: an empty fill can reach the editor before it takes the selection over.
+  await composer(page).click();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.press("Backspace");
   expect((await cleared).ok()).toBe(true);
   await asAnotherDevice();
   await expectWritten(composer(page), "");
