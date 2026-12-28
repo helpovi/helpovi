@@ -10,6 +10,7 @@ import { Text } from "@helpovi/ui-native/components/text";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import { CalendarClock, CircleAlert, Play, RotateCw } from "lucide-react-native";
 import {
+  Fragment,
   memo,
   type ReactElement,
   type ReactNode,
@@ -26,6 +27,7 @@ import { PersonBubble } from "@/components/chat/bubbles";
 import { Markdown } from "@/components/chat/markdown";
 import { Mentions, NamedPeople } from "@/components/chat/mention";
 import { MessageMenu, MessagePlaceContext } from "@/components/chat/message-menu";
+import { NewLine } from "@/components/chat/new-line";
 import { ErrorNote, QuietNote } from "@/components/chat/notes";
 import {
   BotSpeaker,
@@ -55,11 +57,14 @@ const SpeakerSection = memo(function SpeakerSection({
   section,
   member,
   latestReply,
+  firstNew,
   onQuote,
 }: {
   section: Section;
   member: MemberView | undefined;
   latestReply: string | undefined;
+  /** The first reply that is new to the reader, when it is one of these. */
+  firstNew: string | null;
   onQuote: (text: string) => void;
 }) {
   const { t } = useTranslation();
@@ -87,9 +92,12 @@ const SpeakerSection = memo(function SpeakerSection({
         at={section.turns[0]?.startedAt ?? null}
       />
       {section.turns.map((turn) => (
-        <TakeMark key={turn.id} id={turn.id}>
-          <TurnView turn={turn} ctx={ctx} latest={turn.id === latestReply} />
-        </TakeMark>
+        <Fragment key={turn.id}>
+          {turn.id === firstNew ? <NewLine /> : null}
+          <TakeMark id={turn.id}>
+            <TurnView turn={turn} ctx={ctx} latest={turn.id === latestReply} />
+          </TakeMark>
+        </Fragment>
       ))}
     </View>
   );
@@ -271,6 +279,7 @@ export function RoomThread({
   ref,
   groupId,
   rows,
+  firstNew,
   pointed,
   members,
   mentions,
@@ -291,6 +300,8 @@ export function RoomThread({
   ref: Ref<RoomThreadHandle>;
   groupId: string;
   rows: readonly RoomRow[];
+  /** The row or reply that came first since the reader last had the group open; null for none. */
+  firstNew: string | null;
   /** The message the reader was sent to, set off from the rest. */
   pointed?: string;
   /** Everyone who speaks in it, Bots no longer in the group included. */
@@ -432,6 +443,7 @@ export function RoomThread({
             section={entry}
             member={members.find((member) => member.id === entry.botId)}
             latestReply={latestReply}
+            firstNew={entry.turns.some(({ id }) => id === firstNew) ? firstNew : null}
             onQuote={onQuote}
           />
         );
@@ -458,13 +470,23 @@ export function RoomThread({
               testID="group-thread"
               accessibilityLabel={t("groups.messages")}
               data={rows}
-              extraData={[members, paused, continuing, latestReply, pictures, now, pointed]}
+              extraData={[
+                members,
+                paused,
+                continuing,
+                latestReply,
+                firstNew,
+                pictures,
+                now,
+                pointed,
+              ]}
               keyExtractor={(entry) => entry.id}
               getItemType={(entry) => entry.kind}
               // A message keeps what was opened in it, so a row is never reused for another one.
               maxItemsInRecyclePool={0}
               renderItem={({ item, index }) => (
                 <View className="w-full max-w-2xl self-center px-4 pb-6">
+                  {item.id === firstNew ? <NewLine /> : null}
                   {draw(item, rows[index - 1])}
                 </View>
               )}

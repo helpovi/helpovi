@@ -4,6 +4,7 @@ import {
   type DraftQuote,
   entryOfRow,
   type FileMark,
+  firstNewEntry,
   lastSentHere,
   lastUserRow,
   looseAsks,
@@ -15,6 +16,7 @@ import {
   type StagedFile,
   takeable,
   tellsStop,
+  useNewSince,
   viewerOf,
   withQuotes,
   withStarter,
@@ -171,7 +173,7 @@ function OpenChat({
   const { t } = useTranslation();
   // One from work on the board is for everyone who gives this Bot work, and waits in For you.
   const offers = useRoutineOffers(botId).filter(({ own }) => own);
-  const { orpc, tell } = useApi();
+  const { client, orpc, tell } = useApi();
   const { person } = useSession();
   const online = useOnline();
   const insets = useSafeAreaInsets();
@@ -257,6 +259,11 @@ function OpenChat({
   const { text: draft, setText: setDraft, quotes, setQuotes } = kept;
   const attached = useAttachments({ botId, topic });
   const composer = useRef<ComposerHandle>(null);
+  const since = useNewSince(client, topic ? null : botId);
+  const firstNew = useMemo(
+    () => (since === null ? null : firstNewEntry(entries, since, reader)),
+    [entries, since, reader],
+  );
   const thread = useRef<ThreadHandle>(null);
   const [atEnd, setAtEnd] = useState(true);
   const [askAway, setAskAway] = useState<string | null>(null);
@@ -810,6 +817,7 @@ function OpenChat({
                       ctx={ctx}
                       editableRow={busy ? null : editableRow}
                       reader={reader}
+                      firstNew={firstNew}
                       editingRow={compose.editingRow}
                       onEdit={compose.edit}
                       onRetry={compose.retry}

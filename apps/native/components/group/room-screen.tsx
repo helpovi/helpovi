@@ -2,12 +2,14 @@ import { readFileRef } from "@helpovi/api/schemas/file-ref";
 import { groupView } from "@helpovi/api/schemas/group-id";
 import {
   type FileMark,
+  firstNewRow,
   groupDraftKey,
   type GroupUpload,
   outgoingText,
   roomReplies,
   takeableInRoom,
   toNames,
+  useNewSince,
   withoutMentions,
 } from "@helpovi/core";
 import {
@@ -72,7 +74,7 @@ export function RoomScreen(props: RoomScreenProps) {
 
 function Room({ groupId, view: side, at }: RoomScreenProps) {
   const { t } = useTranslation();
-  const { tell } = useApi();
+  const { client, tell } = useApi();
   const router = useRouter();
   const { groups, wide } = useShell();
   const online = useOnline();
@@ -118,6 +120,12 @@ function Room({ groupId, view: side, at }: RoomScreenProps) {
   });
   const { room, name, audience, members, labelled, entries, speakers, others, working, submit } =
     view;
+  const { rows } = view;
+  const since = useNewSince(client, groupView(groupId));
+  const firstNew = useMemo(
+    () => (since === null ? null : firstNewRow(rows, room.items, since, self.id)),
+    [rows, room.items, since, self.id],
+  );
   const focus = useCallback(() => composer.current?.focus(), []);
   // A group shows its Bots' pictures and has no panel for other files, so only pictures are marked.
   const [picture, setPicture] = useState<PanelFile | null>(null);
@@ -271,7 +279,8 @@ function Room({ groupId, view: side, at }: RoomScreenProps) {
             <RoomThread
               ref={thread}
               groupId={groupId}
-              rows={view.rows}
+              rows={rows}
+              firstNew={firstNew}
               {...(at ? { pointed: at } : {})}
               members={speakers}
               mentions={members}

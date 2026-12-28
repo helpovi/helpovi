@@ -44,6 +44,7 @@ import { HelpersBack } from "./helpers";
 import { MailCameLine } from "./mail-came";
 import { SoughtHeading } from "./markdown";
 import { UserMessage } from "./message";
+import { NewLine } from "./new-line";
 import { FailedLine, StoppedLine } from "./notes";
 import { OfferAnswerLine } from "./offer-card";
 import type { PanelNote } from "./panel-run";
@@ -222,6 +223,8 @@ export interface ThreadProps {
   spoken?: Set<string>;
   /** The match of find in chat to show. */
   hit: FindHit | null;
+  /** The entry that came first since the reader last had the chat open; null for none. */
+  firstNew: string | null;
   /** A stored message to bring into view, until `onReached`. */
   target: number | null;
   /** The heading of that message to bring it into view at. */
@@ -257,6 +260,7 @@ export function Thread({
   onEarlier,
   spoken,
   hit,
+  firstNew,
   target,
   heading,
   onReached,
@@ -524,6 +528,7 @@ export function Thread({
             now,
             spoken,
             hit,
+            firstNew,
             marked,
             sought,
           ]}
@@ -547,6 +552,7 @@ export function Thread({
                   found ? "rounded-2xl bg-highlight/25" : ""
                 }`}
               >
+                {item.id === firstNew ? <NewLine /> : null}
                 <SoughtHeading.Provider value={marked === item.id ? sought : null}>
                   {item.kind === "user" || item.kind === "turn" ? (
                     <TakeMark id={item.id}>{draw(item)}</TakeMark>
