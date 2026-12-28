@@ -54,7 +54,11 @@ beforeEach(async () => {
   store = createTestDatabase();
   await store.db.insert(user).values({ id: "u1", name: "Deniz", email: "deniz@example.test" });
 });
-afterEach(() => store.close());
+afterEach(() => {
+  // A started desk sweeps every minute, on a loaded machine also after its test has ended.
+  for (const each of desks.splice(0)) each.stop();
+  store.close();
+});
 
 /** The company's Hermes as the desk sees it: the turns it starts and the card requests it makes. */
 function fakeHermes(options: { failSends?: number; withdrawn?: boolean; holder?: string } = {}) {
@@ -139,8 +143,12 @@ const ESCALATION: EscalationArgs = {
   deadline_minutes: 30,
 };
 
+const desks: DecisionDesk[] = [];
+
 function desk(hermes: DeskHermes, now: { at: number }) {
-  return new DecisionDesk(store.db, async () => hermes, { now: () => now.at });
+  const made = new DecisionDesk(store.db, async () => hermes, { now: () => now.at });
+  desks.push(made);
+  return made;
 }
 
 async function rowOf(id: string) {
