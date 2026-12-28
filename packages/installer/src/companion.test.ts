@@ -123,7 +123,7 @@ test("a restored home requires its exact receipt until pairing succeeds", (t) =>
     botId: "b~" + randomBytes(16).toString("hex"),
     profile: "default",
     previous: "10:20:30",
-    proof: "40:50:60",
+    proof: "50:60",
   };
   const replacement = { id, bindings: [binding] };
   const request = { ...config, grant: randomBytes(32).toString("base64url"), replacement };

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, rename, rm, symlink, writeFile } from "node:fs/promises";
+import { lstat, mkdir, mkdtemp, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test, type TestContext } from "node:test";
@@ -39,6 +39,13 @@ test("a rename keeps directory proof while a namesake receives different proof",
   await mkdir(dir("ada"));
   const replacement = await verifyHome({ home }, list("ada"));
   assert.notEqual(before.profiles[1]?.proof, replacement.profiles[1]?.proof);
+});
+
+test("a Bot's folder is known by its inode and birth time, whatever number its disk has", async (t) => {
+  const { home, dir, list } = await setup(t);
+  const { profiles } = await verifyHome({ home }, list("ada"));
+  const { ino, birthtimeNs } = await lstat(dir("ada"), { bigint: true });
+  assert.equal(profiles[1]?.proof, `${ino}:${birthtimeNs}`);
 });
 
 test("the record Hermes keeps of a renamed profile does not read as an unfinished deletion", async (t) => {

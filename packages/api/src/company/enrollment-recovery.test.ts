@@ -14,8 +14,8 @@ async function paired(t: TestContext) {
   const { db, authority, enter, connect, issue, second, installations } = fixture;
   const { identity } = await second.discover();
   const profiles = [
-    { name: "default", proof: "1:2:3" },
-    { name: "ada", proof: "1:3:4" },
+    { name: "default", proof: "2:3" },
+    { name: "ada", proof: "3:4" },
   ];
   second.discover = async () => ({
     identity,
@@ -33,7 +33,7 @@ async function paired(t: TestContext) {
   const history = () => db.select().from(botBinding).where(eq(botBinding.installationId, id));
   const original = await history();
   assert.equal(original.length, 2);
-  for (const profile of profiles) profile.proof = "2:" + profile.proof.slice(2);
+  for (const profile of profiles) profile.proof = "7" + profile.proof;
   const bindings = profiles.map(({ name, proof }) => {
     const row = original.find((entry) => entry.profile === name);
     assert.ok(row);
@@ -107,8 +107,8 @@ test("a rotated recovery changes the address and binding intervals and waits for
   const [a, b] = replacement.bindings;
   assert.ok(a && b);
   for (const bindings of [
-    [a, { ...b, previous: "9:9:9" }],
-    [a, { ...b, previous: b.proof, proof: "3:3:4" }],
+    [a, { ...b, previous: "9:9" }],
+    [a, { ...b, previous: b.proof, proof: "5:4" }],
   ]) {
     await assert.rejects(
       enter(connect(), {
@@ -147,7 +147,7 @@ test("incomplete, stale, swapped and duplicate proofs leave every interval uncha
   for (const bindings of [
     [a],
     [a, b, b],
-    [a, { ...b, previous: "9:9:9" }],
+    [a, { ...b, previous: "9:9" }],
     [a, { ...b, proof: a.proof }],
     [a, { ...b, proof: b.previous }],
     [a, { ...b, proof: "invalid" }],

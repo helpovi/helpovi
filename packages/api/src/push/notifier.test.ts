@@ -111,7 +111,7 @@ function setup(options: { realPush?: boolean; answers?: (device: string) => Prom
           installationId: botId === namesake ? "remote" : "local",
           profile,
           main: false,
-          proof: `1:1:${index}`,
+          proof: `1:${index}`,
         })),
       );
       bound = true;

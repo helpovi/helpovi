@@ -1,4 +1,4 @@
-import { kanban, routineHooks } from "@helpovi/hermes";
+import { folderProof, kanban, routineHooks } from "@helpovi/hermes";
 import { z } from "zod";
 
 import { streamFrom } from "../live/stream";
@@ -7,7 +7,7 @@ import { platformIdSchema } from "../schemas/messaging";
 
 export const hostTarget = z.strictObject({
   name: profileNameSchema,
-  proof: z.string().regex(/^[0-9]+:[0-9]+:[0-9]+$/),
+  proof: folderProof,
 });
 
 export const pluginRoute = z.discriminatedUnion("kind", [

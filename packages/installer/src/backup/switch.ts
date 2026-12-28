@@ -30,7 +30,7 @@ interface Change {
   retainRuntime?: boolean;
 }
 
-const identitySchema = z.string().regex(/^[df]:\d+:\d+:-?\d+$/);
+const identitySchema = z.string().regex(/^[df]:\d+:-?\d+$/);
 const journalSchema = z.strictObject({
   home: z.string(),
   changes: z
@@ -92,11 +92,12 @@ function validatePaths(home: string, changes: readonly Change[]) {
   }
 }
 
+/** Without the number of the disk, which can differ when a restart ended the switch half way. */
 function identity(path: string): string | null {
   const stat = lstatSync(path, { bigint: true, throwIfNoEntry: false });
   if (!stat) return null;
   requireSafe(stat.ino !== 0n && (stat.isDirectory() || (stat.isFile() && stat.nlink === 1n)));
-  return `${stat.isDirectory() ? "d" : "f"}:${stat.dev}:${stat.ino}:${stat.birthtimeNs}`;
+  return `${stat.isDirectory() ? "d" : "f"}:${stat.ino}:${stat.birthtimeNs}`;
 }
 
 interface Move {

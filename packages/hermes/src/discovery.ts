@@ -7,6 +7,12 @@ import { hermesRoot, profileFolder, type HermesInstall } from "./install";
 import { assertProfileName, PROFILE_NAME } from "./profile-name";
 import { installIdSchema, type profilesListSchema, type HermesProfile } from "./schemas";
 
+/**
+ * A profile folder's inode and birth time, by which a Bot is known again after a rename. The number
+ * of its disk stays out: the system gives a new one when it mounts the disk again, as after a restart.
+ */
+export const folderProof = z.string().regex(/^[0-9]+:[0-9]+$/);
+
 export interface DiscoveredProfile {
   profile: HermesProfile;
   previousNames: readonly string[];
@@ -50,7 +56,7 @@ export async function profileDirectory(
   if (!stat.isDirectory() || !stat.ino || stat.birthtimeNs <= 0n) {
     throw new Error("Cannot verify the Hermes profile directory");
   }
-  return { path, proof: `${stat.dev}:${stat.ino}:${stat.birthtimeNs}` };
+  return { path, proof: `${stat.ino}:${stat.birthtimeNs}` };
 }
 
 /** Hermes's own marker in the folder of a profile its shared gateway does not serve. */

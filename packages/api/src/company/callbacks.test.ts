@@ -6,7 +6,7 @@ import { PluginRelay, type Invocation, type PluginAnswer } from "./callbacks";
 
 test("a disconnect retires matching local call IDs before a reply can reach either namesake", async () => {
   const request: Invocation = {
-    target: { name: "ada", proof: "1:2:3" },
+    target: { name: "ada", proof: "2:3" },
     session: "s1",
     route: { kind: "approval" },
     args: { request: "r1", patterns: ["example"] },
@@ -52,7 +52,7 @@ test("a disconnect retires matching local call IDs before a reply can reach eith
 test("only the original stream and profile can settle a callback once", async () => {
   const operation = randomUUID();
   const controller = new AbortController();
-  const target = { name: "ada", proof: "1:2:3" };
+  const target = { name: "ada", proof: "2:3" };
   const request: Invocation = {
     target,
     route: { kind: "tool", name: "request_secret" },
@@ -75,10 +75,7 @@ test("only the original stream and profile can settle a callback once", async ()
   assert.deepEqual((await channel.next()).value, { kind: "call", order: 1, invocation: request });
   const receipt = { order: 1, target, answer: { ok: true as const, body: { asked: true } } };
   assert.equal(relay.answer(randomUUID(), receipt), false);
-  assert.equal(
-    relay.answer(operation, { ...receipt, target: { ...target, proof: "2:3:4" } }),
-    false,
-  );
+  assert.equal(relay.answer(operation, { ...receipt, target: { ...target, proof: "3:4" } }), false);
   assert.equal(relay.answer(operation, { ...receipt, target: { ...target, name: "bora" } }), false);
   assert.equal((await send(request, controller.signal)).ok, false);
   assert.equal(relay.answer(operation, receipt), true);

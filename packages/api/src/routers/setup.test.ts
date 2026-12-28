@@ -80,7 +80,7 @@ test("the owner's first read already has the Bots it finds in Hermes", async (t)
   primary.discover = async () => ({
     ...known,
     profiles: ["default", "ada", "bora"].map((name, at) => ({
-      ...(known.profiles[at] ?? { previousNames: [], proof: `1:2:10${at}` }),
+      ...(known.profiles[at] ?? { previousNames: [], proof: `2:10${at}` }),
       profile: { name, is_default: name === "default" },
     })),
   });

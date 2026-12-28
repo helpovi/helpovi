@@ -39,7 +39,7 @@ const bot: BoundProfile = {
   botId: "b~" + "1".repeat(32),
   main: false,
   profile: { name: "ada" },
-  proof: "1:2:3",
+  proof: "2:3",
 };
 
 function list(): Extract<PeerResult, { kind: "roster" }> {
@@ -49,7 +49,7 @@ function list(): Extract<PeerResult, { kind: "roster" }> {
     roster: {
       identity: session.installation,
       profiles: [
-        { profile: { name: "default", is_default: true }, previousNames: [], proof: "1:1:2" },
+        { profile: { name: "default", is_default: true }, previousNames: [], proof: "1:2" },
         { profile: { name: "ada", is_default: false }, previousNames: [], proof: bot.proof },
       ],
     },
@@ -142,7 +142,7 @@ test("usage replies must match the requested window, profile proof and operation
       assert.ok(command.kind === "usage");
       const result = { ...command, value: { days: [], routes: [] } };
       if (defect === "window") result.days = 30;
-      if (defect === "proof") result.target = { ...command.target, proof: "2:3:4" };
+      if (defect === "proof") result.target = { ...command.target, proof: "3:4" };
       yield { stamp, result };
       if (defect === "duplicate") yield { stamp, result };
     });

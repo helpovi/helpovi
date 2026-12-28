@@ -34,7 +34,7 @@ const request: CaptureRequest = {
     identity: session.installation,
     primary: false,
     version: session.hermes,
-    bindings: [{ botId: "b~" + "1".repeat(32), profile: "default", proof: "1:2:3" }],
+    bindings: [{ botId: "b~" + "1".repeat(32), profile: "default", proof: "2:3" }],
   },
 };
 

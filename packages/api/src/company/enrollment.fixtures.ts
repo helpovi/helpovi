@@ -96,7 +96,7 @@ export async function enrollmentFixture(t: TestContext) {
     return {
       identity,
       profiles: [
-        { profile: { name: "default", is_default: true }, previousNames: [], proof: "1:2:3" },
+        { profile: { name: "default", is_default: true }, previousNames: [], proof: "2:3" },
       ],
     };
   };

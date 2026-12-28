@@ -70,7 +70,7 @@ async function setup() {
       installationId: "local",
       profile: index === 0 ? "ada" : "bora",
       main: false,
-      proof: `1:1:${index}`,
+      proof: `1:${index}`,
     })),
   );
 

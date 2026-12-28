@@ -3,7 +3,7 @@ import { lstat, mkdir, readFile, realpath, rename, rm, writeFile } from "node:fs
 import { join } from "node:path";
 import { z } from "zod";
 
-import { profileDirectory } from "./discovery";
+import { folderProof, profileDirectory } from "./discovery";
 import { writeInOrder } from "./file-writes";
 import type { HermesHub } from "./hub";
 import { hermesRoot, profileFolder } from "./install";
@@ -13,7 +13,7 @@ import { ProfileRefused } from "./profiles";
 export const stage = z.enum(["look", "model", "company"]);
 export const request = z.string().regex(/^[a-f0-9]{64}$/);
 export const receipt = z.strictObject({
-  proof: z.string().regex(/^[0-9]+:[0-9]+:[0-9]+$/),
+  proof: folderProof,
   done: z.array(stage).max(stage.options.length),
   look: z.enum(["saved", "unavailable"]),
 });

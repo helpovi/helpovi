@@ -94,7 +94,7 @@ export {
   refusalOf,
   storedFailure,
 } from "./turn-failure";
-export { profileDirectory } from "./discovery";
+export { folderProof, profileDirectory } from "./discovery";
 export type { DiscoveredHome, DiscoveredProfile } from "./discovery";
 export { HermesHub, type HermesHubOptions } from "./hub";
 export {

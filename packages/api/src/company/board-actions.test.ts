@@ -58,7 +58,7 @@ test("card writes use the selected profile, preserve the transfer key and distin
       ...home,
       profiles: [
         ...home.profiles,
-        { profile: { name: "ada", is_default: false }, proof: "1:2:4", previousNames: [] },
+        { profile: { name: "ada", is_default: false }, proof: "2:4", previousNames: [] },
       ],
     };
   };

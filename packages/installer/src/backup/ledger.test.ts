@@ -20,8 +20,8 @@ const primary: RecoveryHome = {
   primary: true,
   version: null,
   bindings: [
-    { botId: `b~${"a".repeat(32)}`, profile: "ada", proof: "1:2:3" },
-    { botId: `b~${"b".repeat(32)}`, profile: "default", proof: "1:4:5" },
+    { botId: `b~${"a".repeat(32)}`, profile: "ada", proof: "2:3" },
+    { botId: `b~${"b".repeat(32)}`, profile: "default", proof: "4:5" },
   ],
 };
 const companion: RecoveryHome = {
@@ -30,8 +30,8 @@ const companion: RecoveryHome = {
   primary: false,
   version: "0.23.6",
   bindings: [
-    { botId: `b~${"c".repeat(32)}`, profile: "ada", proof: "1:2:3" },
-    { botId: `b~${"d".repeat(32)}`, profile: "default", proof: "1:4:5" },
+    { botId: `b~${"c".repeat(32)}`, profile: "ada", proof: "2:3" },
+    { botId: `b~${"d".repeat(32)}`, profile: "default", proof: "4:5" },
   ],
 };
 
@@ -114,7 +114,7 @@ test("a broken installation or active binding cannot authorize a recovery", (t) 
     "UPDATE bot_binding SET profile = '../ada' WHERE is_main = 1",
     "UPDATE bot_binding SET proof = 'unknown' WHERE is_main = 1",
     "UPDATE bot_binding SET retired_at = 1 WHERE profile = 'default' AND is_main = 0",
-    "DROP INDEX bot_binding_active_proof; UPDATE bot_binding SET proof = '1:2:3'",
+    "DROP INDEX bot_binding_active_proof; UPDATE bot_binding SET proof = '2:3'",
     "DROP INDEX bot_binding_active_bot; UPDATE bot_binding SET bot_id = 'b~aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
   ]) {
     const { db, file } = snapshot(t, [primary, companion]);
@@ -194,7 +194,7 @@ test("work, presentation, session and pairing changes allow a same-company resto
     UPDATE passkey SET name = 'Renamed';
     DELETE FROM session;
     UPDATE hermes_peer SET paused = 1, credential_digest = NULL;
-    UPDATE bot_binding SET proof = '8:9:10' WHERE is_main = 1;
+    UPDATE bot_binding SET proof = '9:10' WHERE is_main = 1;
   `);
   checkLiveTrust(file, saved);
   assert.ok(db.prepare("SELECT 1 FROM org_member WHERE keeps = 'Orders'").get());
@@ -238,8 +238,8 @@ test("a stale primary or a partial or ambiguous proof map leaves all trust untou
   const { file, db } = snapshot(t, [primary, companion]);
   signIn(db);
   const proofs = new Map([
-    ["ada", "7:1:2"],
-    ["default", "7:3:4"],
+    ["ada", "1:2"],
+    ["default", "3:4"],
   ]);
   for (const wrong of [
     null,
@@ -252,17 +252,17 @@ test("a stale primary or a partial or ambiguous proof map leaves all trust untou
   ])
     assert.throws(() => resetRestoredTrust(file, wrong, proofs));
   for (const wrong of [
-    new Map([["default", "7:3:4"]]),
+    new Map([["default", "3:4"]]),
     new Map([
-      ["ada", "7:3:4"],
-      ["default", "7:3:4"],
+      ["ada", "3:4"],
+      ["default", "3:4"],
     ]),
     new Map([
-      ["other", "7:1:2"],
-      ["default", "7:3:4"],
+      ["other", "1:2"],
+      ["default", "3:4"],
     ]),
     new Map([
-      ["ada", "7:1:2"],
+      ["ada", "1:2"],
       ["default", "invalid"],
     ]),
   ])
@@ -281,10 +281,10 @@ test("rebasing can swap directory proofs and closes grants without changing acco
   signIn(db);
   db.prepare(`INSERT INTO bot_binding
     (id, bot_id, installation_id, profile, proof, is_main, retired_at)
-    VALUES (?, ?, ?, 'ada', '1:6:7', 0, 10)`).run(randomUUID(), `b~${"e".repeat(32)}`, primary.id);
+    VALUES (?, ?, ?, 'ada', '6:7', 0, 10)`).run(randomUUID(), `b~${"e".repeat(32)}`, primary.id);
   const proofs = new Map([
-    ["ada", "1:4:5"],
-    ["default", "1:2:3"],
+    ["ada", "4:5"],
+    ["default", "2:3"],
   ]);
   resetRestoredTrust(file, primary, proofs);
   assert.deepEqual(recoveryLedger(file), [
@@ -296,7 +296,7 @@ test("rebasing can swap directory proofs and closes grants without changing acco
   ]);
   assert.equal(
     db.prepare("SELECT proof FROM bot_binding WHERE retired_at = 10").get()?.proof,
-    "1:6:7",
+    "6:7",
   );
   assert.ok(
     db.prepare("SELECT 1 FROM hermes_peer WHERE paused = 1 AND credential_digest IS NULL").get(),

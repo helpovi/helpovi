@@ -332,6 +332,12 @@ function installation(home, words, { rename, write, keep }) {
   rename(database, join(home, "data", "helpovi.db"));
 }
 
+/**
+ * 0.1.0 put the number of the disk before the identity of a Bot's folder (`folderProof` in
+ * packages/hermes/src/discovery.ts). This finds it in the record of a Bot whose making stopped.
+ */
+const DISK = /(?<="proof":\s*")\d+:(?=\d+:\d+")/;
+
 /** What Hermes keeps for the Bots: their settings, skills, routines, files and chats. */
 function hermesHome(root, words, { rename, write, keep }) {
   // Hermes keeps the home's Python environment in here and records where by its whole path.
@@ -340,6 +346,12 @@ function hermesHome(root, words, { rename, write, keep }) {
     const facts = join(installs, id, "facts.json");
     if (existsSync(facts)) write(facts, words.settings(readFileSync(facts, "utf8")));
   }
+  const own = join(root, "novogent");
+  for (const name of existsSync(own) ? readdirSync(own) : [])
+    if (/^making-.*\.json$/.test(name)) {
+      const file = join(own, name);
+      write(file, readFileSync(file, "utf8").replace(DISK, ""));
+    }
   const scripts = new Map();
   for (const { path, entry } of Array.from(walk(root))) {
     if (entry.isFile() && !/\.(db|db-wal|db-shm|bak.*|zip|sock)$/.test(entry.name)) {
@@ -433,6 +445,11 @@ function rewriteDatabase(file, words, keep) {
       )
       .all();
     for (const { name } of tables) rewriteColumns(db, name, null, words.names);
+    for (const table of ["bot_binding", "trash"])
+      if (tables.some(({ name }) => name === table))
+        db.exec(
+          `UPDATE ${table} SET proof = substr(proof, instr(proof, ':') + 1) WHERE proof GLOB '*:*:*'`,
+        );
     db.exec("COMMIT");
     if (db.prepare("PRAGMA foreign_key_check").get()) throw new Error(`${file} is inconsistent`);
   } finally {

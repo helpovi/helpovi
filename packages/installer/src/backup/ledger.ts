@@ -2,14 +2,13 @@ import { lstatSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
 import { unboundBot } from "@helpovi/db/binding-schema";
-import { installIdSchema, PROFILE_NAME } from "@helpovi/hermes";
+import { folderProof, installIdSchema, PROFILE_NAME } from "@helpovi/hermes";
 import { z } from "zod";
 
-const proofSchema = z.string().regex(/^[0-9]+:[0-9]+:[0-9]+$/);
 const bindingSchema = z.strictObject({
   botId: z.string().regex(/^b~[a-f0-9]{32}$/),
   profile: z.string().regex(PROFILE_NAME),
-  proof: proofSchema,
+  proof: folderProof,
 });
 
 /** Only the protected archive carries these identities and directory proofs. */
@@ -211,7 +210,7 @@ export function resetRestoredTrust(
     if (expected) {
       const updates = expected.bindings.map(({ profile, botId }) => {
         const proof = newProofs.get(profile);
-        if (!proof || !proofSchema.safeParse(proof).success) invalid();
+        if (!proof || !folderProof.safeParse(proof).success) invalid();
         return { botId, profile, proof };
       });
       // The new proofs may permute the old ones. Free the unique slots within this transaction.
