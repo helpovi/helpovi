@@ -20,6 +20,13 @@ export async function createdChat(
   return bot;
 }
 
+/** Opens what the Bot waits for in this chat, in the tray over the message box. */
+export async function openWaits(page: Page): Promise<void> {
+  const chip = page.locator('[data-tray-part="waits"]');
+  await expect(chip).toBeVisible({ timeout: 120_000 });
+  if ((await chip.getAttribute("aria-expanded")) !== "true") await chip.click();
+}
+
 /**
  * What a message box shows to its writer. It is a plain field until its editor has loaded; the
  * editor draws Markdown and hides its signs, and its placeholder is not something written.

@@ -1,5 +1,5 @@
 import { waitMaxMs, type Wait } from "@helpovi/api/schemas/waits";
-import { useChatWaits } from "@helpovi/core/queries";
+import type { useChatWaits } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui-native/components/button";
 import { Notice } from "@helpovi/ui-native/components/states";
@@ -10,25 +10,16 @@ import { View } from "react-native";
 import { PickMoment } from "@/components/for-you/later-menu";
 
 /**
- * What the Bot waits for in this chat, or when it comes back: each with its time, which whoever
- * asked for it can move, and a way to end it. It leaves by itself when the Bot goes on.
+ * What the Bot waits for in this chat, or when it comes back, as the tray over the message box lists
+ * it: each with its time, which whoever asked for it can move, and a way to end it.
  */
-export function WaitCards({
-  botId,
-  topic,
-  name,
-}: {
-  botId: string;
-  topic: string | null;
-  name: string;
-}) {
+export function WaitCards({ chat, name }: { chat: ReturnType<typeof useChatWaits>; name: string }) {
   const { t } = useTranslation();
-  const { waits, move, cancel, bringBack, busy } = useChatWaits({ botId, topic, name });
+  const { waits, move, cancel, bringBack, busy } = chat;
   const [moving, setMoving] = useState<Pick<Wait, "id" | "kind"> | null>(null);
-  if (waits.length === 0) return null;
   const hint = t(moving?.kind === "time" ? "chat.waits.hintTime" : "chat.waits.hint");
   return (
-    <View accessibilityLabel={t("chat.waits.list", { name })} className="gap-3">
+    <View accessibilityLabel={t("chat.waits.list", { name })} className="gap-2 pt-1">
       {waits.map((wait) => (
         <View key={wait.id} testID={`wait-${wait.state}`}>
           <Notice

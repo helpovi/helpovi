@@ -1,11 +1,11 @@
 import type { OrgMember } from "@helpovi/api/schemas/organization";
-import { useBoardLive, useBotStanding, useGoalWords } from "@helpovi/core/queries";
+import { useBoardLive, useBotStanding, useChatWaits, useGoalWords } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Icon } from "@helpovi/ui-native/components/icon";
 import { Row } from "@helpovi/ui-native/components/list";
 import { Pressable } from "@helpovi/ui-native/components/pressable";
 import { Text } from "@helpovi/ui-native/components/text";
-import { ListTodo, type LucideIcon, Target, Users } from "lucide-react-native";
+import { CircleAlert, Clock, ListTodo, type LucideIcon, Target, Users } from "lucide-react-native";
 import { type ReactNode, useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 
@@ -13,23 +13,28 @@ import { useShell } from "@/components/shell/shell-context";
 import { go } from "@/lib/go";
 
 import { LookoutIcon, LookoutPanel, type TrayNote } from "./lookout-note";
+import { WaitCards } from "./wait-cards";
 
 /** What the tray can show: the lookout's note on a line of its own, then the chips in order. */
-type Part = "note" | "team" | "tasks" | "goals";
+type Part = "note" | "waits" | "team" | "tasks" | "goals";
 
 /**
- * A tray behind the composer's top edge with one chip for each thing the chat's Bot stands in: its
- * team in the organization chart (its lead, or the team it leads), its tasks not done, and the
+ * A tray behind the composer's top edge with one chip for what the Bot waits for in this chat and for
+ * each thing it stands in: its team in the organization chart (its lead, or the team it leads), its tasks not done, and the
  * goals it works toward. A chip opens its list above the chips and closes it again; nothing shows
  * with no chip. The `main` Bot takes the work nobody keeps, so it shows no team even when it leads.
  * Above the chips stands the lookout's note for the person, until they quote it in the message box.
  */
 export function ChatTray({
   botId,
+  topic,
+  name,
   main,
   lookout,
 }: {
   botId: string;
+  topic: string | null;
+  name: string;
   main: boolean;
   lookout?: TrayNote | undefined;
 }) {
@@ -38,6 +43,9 @@ export function ChatTray({
   const { roster } = useShell();
   const bot = roster.rows.find((row) => row.id === botId)?.bot;
   const { tasks, goals, team, unavailable } = useBotStanding(botId, bot);
+  const chatWaits = useChatWaits({ botId, topic, name });
+  const { waits } = chatWaits;
+  const waitTrouble = waits.some(({ state }) => state === "failed" || state === "missed");
   const language = i18n.resolvedLanguage ?? i18n.language;
   const goalWords = useGoalWords();
   const number = useMemo(
@@ -51,6 +59,7 @@ export function ChatTray({
 
   const parts: Part[] = [
     ...(note ? (["note"] as const) : []),
+    ...(waits.length > 0 ? (["waits"] as const) : []),
     ...(!main && (team.lead || team.members.length > 0) ? (["team"] as const) : []),
     ...(tasks.length > 0 || unavailable ? (["tasks"] as const) : []),
     ...(goals.length > 0 ? (["goals"] as const) : []),
@@ -89,6 +98,7 @@ export function ChatTray({
   );
 
   const list: Partial<Record<Part, ReactNode>> = {
+    waits: <WaitCards chat={chatWaits} name={name} />,
     team: (
       <>
         {team.lead ? member(team.lead, t("chat.tray.lead")) : null}
@@ -208,6 +218,11 @@ export function ChatTray({
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ gap: 4 }}
         >
+          {chip(
+            "waits",
+            waitTrouble ? CircleAlert : Clock,
+            t("chat.tray.waits", { count: waits.length }),
+          )}
           {chip(
             "team",
             Users,

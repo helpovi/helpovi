@@ -1,33 +1,38 @@
 import type { OrgMember } from "@helpovi/api/schemas/organization";
-import { useBoardLive, useBotStanding, useGoalWords } from "@helpovi/core/queries";
+import { useBoardLive, useBotStanding, useChatWaits, useGoalWords } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Link } from "@tanstack/react-router";
-import { ListTodo, Target, Users, type LucideIcon } from "lucide-react";
+import { AlertCircle, Clock, ListTodo, Target, Users, type LucideIcon } from "lucide-react";
 import { useId, useMemo, useState, type ReactNode } from "react";
 
 import { useShell } from "@/components/shell/shell-context";
 
 import { LookoutIcon, LookoutPanel, type TrayNote } from "./lookout-note";
+import { WaitCards } from "./wait-cards";
 
 /** What the tray can show: the lookout's note on a line of its own, then the chips in order. */
-type Part = "note" | "team" | "tasks" | "goals";
+type Part = "note" | "waits" | "team" | "tasks" | "goals";
 
 const row =
   "flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 text-subhead transition-colors duration-100 hover:bg-fill-3 sm:min-h-9";
 
 /**
- * A tray behind the composer's top edge with one chip for each thing the chat's Bot stands in: its
- * team in the organization chart (its lead, or the team it leads), its tasks not done, and the
+ * A tray behind the composer's top edge with one chip for what the Bot waits for in this chat and for
+ * each thing it stands in: its team in the organization chart (its lead, or the team it leads), its tasks not done, and the
  * goals it works toward. A chip opens its list above the chips and closes it again; nothing shows
  * with no chip. The `main` Bot takes the work nobody keeps, so it shows no team even when it leads.
  * Above the chips stands the lookout's note for the person, until they quote it in the message box.
  */
 export function ChatTray({
   botId,
+  topic,
+  name,
   main,
   lookout,
 }: {
   botId: string;
+  topic: string | null;
+  name: string;
   main: boolean;
   lookout?: TrayNote | undefined;
 }) {
@@ -37,6 +42,9 @@ export function ChatTray({
   const { roster } = useShell();
   const bot = roster.rows.find((row) => row.id === botId)?.bot;
   const { tasks, goals, team, unavailable } = useBotStanding(botId, bot);
+  const chatWaits = useChatWaits({ botId, topic, name });
+  const { waits } = chatWaits;
+  const waitTrouble = waits.some(({ state }) => state === "failed" || state === "missed");
   const language = i18n.resolvedLanguage ?? i18n.language;
   const goalWords = useGoalWords();
   const number = useMemo(
@@ -50,6 +58,7 @@ export function ChatTray({
 
   const parts: Part[] = [
     ...(note ? (["note"] as const) : []),
+    ...(waits.length > 0 ? (["waits"] as const) : []),
     ...(!main && (team.lead || team.members.length > 0) ? (["team"] as const) : []),
     ...(tasks.length > 0 || unavailable ? (["tasks"] as const) : []),
     ...(goals.length > 0 ? (["goals"] as const) : []),
@@ -112,6 +121,10 @@ export function ChatTray({
           ask={lookout.ask}
           turnOff={lookout.turnOff}
         />
+      ) : shown === "waits" ? (
+        <div id={panelId} className="max-h-[40dvh] overflow-y-auto overscroll-contain">
+          <WaitCards chat={chatWaits} name={name} />
+        </div>
       ) : shown === "team" ? (
         <ul id={panelId} className="flex flex-col gap-px pt-1">
           {team.lead ? member(team.lead, t("chat.tray.lead")) : null}
@@ -217,6 +230,13 @@ export function ChatTray({
         </button>
       ) : null}
       <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] empty:hidden">
+        {parts.includes("waits")
+          ? chip(
+              "waits",
+              waitTrouble ? AlertCircle : Clock,
+              t("chat.tray.waits", { count: waits.length }),
+            )
+          : null}
         {parts.includes("team")
           ? chip(
               "team",

@@ -1053,6 +1053,8 @@ export const chat: Catalog["chat"] = {
     board: "Panoyu aç",
   },
   tray: {
+    waits_one: "{{count}} bekleyen",
+    waits_other: "{{count}} bekleyen",
     lead: "Ekip lideri",
     leadsTeam: "{{count}} üyeli ekibi yönetiyor",
     ownTeam: "Bu Bot’a bağlı",

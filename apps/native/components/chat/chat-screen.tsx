@@ -128,7 +128,6 @@ import { ThinkingSub } from "./thinking-sub";
 import { Thread, type ThreadHandle, type TurnContext } from "./thread";
 import { UploadApi } from "./upload-api";
 import { useFind, useSeek } from "./use-find";
-import { WaitCards } from "./wait-cards";
 
 const NO_QUOTES: DraftQuote[] = [];
 
@@ -638,7 +637,6 @@ function OpenChat({
         <GoalCard goal={chat.goal} onEdit={() => setGoalOpen(true)} />
       ) : null}
       <OpenQuestions botId={botId} topic={topic} name={name} hue={hue} />
-      <WaitCards botId={botId} topic={topic} name={name} />
       <RoutineOffers offers={offers} />
       {paused ? (
         <>
@@ -889,7 +887,15 @@ function OpenChat({
                   ]
                 : []
             }
-            tray={<ChatTray botId={botId} main={bot?.isDefault === true} lookout={lookout} />}
+            tray={
+              <ChatTray
+                botId={botId}
+                topic={topic}
+                name={name}
+                main={bot?.isDefault === true}
+                lookout={lookout}
+              />
+            }
             readers={
               topic && audience ? (
                 <TopicAudience

@@ -1058,6 +1058,9 @@ export const chat = {
     board: "Open the board",
   },
   tray: {
+    /** What the Bot waits for or comes back to in this chat, such as "2 waiting". */
+    waits_one: "{{count}} waiting",
+    waits_other: "{{count}} waiting",
     lead: "Team lead",
     leadsTeam: "Leads a team of {{count}}",
     ownTeam: "Reports to this Bot",

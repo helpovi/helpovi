@@ -1,5 +1,5 @@
 import { waitMaxMs, type Wait } from "@helpovi/api/schemas/waits";
-import { useChatWaits } from "@helpovi/core/queries";
+import type { useChatWaits } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui/components/button";
 import { AlertCircle, Clock, Hourglass } from "lucide-react";
@@ -9,25 +9,16 @@ import { PickMoment } from "@/components/for-you/later-menu";
 import { Notice } from "@/components/states";
 
 /**
- * What the Bot waits for in this chat, or when it comes back: each with its time, which whoever
- * asked for it can move, and a way to end it. It leaves by itself when the Bot goes on.
+ * What the Bot waits for in this chat, or when it comes back, as the tray over the message box lists
+ * it: each with its time, which whoever asked for it can move, and a way to end it.
  */
-export function WaitCards({
-  botId,
-  topic,
-  name,
-}: {
-  botId: string;
-  topic: string | null;
-  name: string;
-}) {
+export function WaitCards({ chat, name }: { chat: ReturnType<typeof useChatWaits>; name: string }) {
   const { t } = useTranslation();
-  const { waits, move, cancel, bringBack, busy } = useChatWaits({ botId, topic, name });
+  const { waits, move, cancel, bringBack, busy } = chat;
   const [moving, setMoving] = useState<Pick<Wait, "id" | "kind"> | null>(null);
-  if (waits.length === 0) return null;
   const hint = t(moving?.kind === "time" ? "chat.waits.hintTime" : "chat.waits.hint");
   return (
-    <ul aria-label={t("chat.waits.list", { name })} className="flex flex-col gap-3">
+    <ul aria-label={t("chat.waits.list", { name })} className="flex flex-col gap-2 pt-1">
       {waits.map((wait) => (
         <li key={wait.id}>
           <Notice

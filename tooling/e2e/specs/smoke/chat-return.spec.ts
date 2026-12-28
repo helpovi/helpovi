@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import type { Page } from "@playwright/test";
 
 import { rpc } from "../../src/account.ts";
+import { openWaits } from "../../src/chat.ts";
 import { expect, test, useDevelopmentBots } from "../../src/test.ts";
 
 const fixtures = useDevelopmentBots();
@@ -67,9 +68,11 @@ test("a Bot comes back to a topic with its history, unless somebody writes or ca
       inMs: 75_000,
       next: `[[scenario: earlier ${label("harbour")}]]`,
     });
+    await openWaits(page);
     await expect(card(page, "waiting", kept)).toBeVisible({ timeout: 60_000 });
     await capture("chat-return", async (each) => {
       await each.goto(`/bots/${fixtures.ada}?topic=${topic}`);
+      await openWaits(each);
       await expect(card(each, "waiting", kept)).toBeVisible({ timeout: 60_000 });
     });
     await expect(page.locator('[data-wake="wait"]').filter({ hasText: kept })).toHaveCount(1, {

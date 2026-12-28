@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import type { Page } from "@playwright/test";
 
 import { rpc } from "../../src/account.ts";
+import { openWaits } from "../../src/chat.ts";
 import { expect, test, useDevelopmentBots } from "../../src/test.ts";
 
 const fixtures = useDevelopmentBots();
@@ -52,9 +53,11 @@ test("a wait on a task goes on with the chat once, one ends at its deadline, and
       next: "Write the offer",
     });
     await ask(page, on(list, met));
+    await openWaits(page);
     await expect(waiting(page, met)).toBeVisible({ timeout: 120_000 });
     await capture("chat-waits", async (each) => {
       await each.goto(`/bots/${fixtures.ada}`);
+      await openWaits(each);
       await expect(waiting(each, met)).toBeVisible({ timeout: 60_000 });
     });
 
