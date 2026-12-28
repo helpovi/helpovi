@@ -13,7 +13,8 @@
   "workspaces": {
     ".": {
       // The records command is copied into each company's working folder and run there by path.
-      "entry": ["scripts/**/*.mjs", "templates/commands/*.mjs"],
+      // A script in deploy/ is run by hand on the computer Helpovi is installed on.
+      "entry": ["scripts/**/*.mjs", "templates/commands/*.mjs", "deploy/*.mjs"],
     },
     // Package tests run under `node --test`, which has no knip plugin.
     "{apps,packages,tooling}/*": {
