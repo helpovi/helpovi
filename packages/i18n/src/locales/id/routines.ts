@@ -47,6 +47,7 @@ export const routines: Translated = {
   failing: {
     run_other: "Gagal berjalan {{count}} kali terakhir",
     delivery: "Hasilnya tidak sampai ke chat",
+    refused: "Layanan AI menolak sekali berjalan yang terakhir",
     reason: "Pesan dari Hermes: {{reason}}",
     help: "Coba “Jalankan sekarang”, atau tanya {{name}} di chat apa yang salah.",
   },
@@ -57,6 +58,9 @@ export const routines: Translated = {
       "Pemilik harus membereskan akunnya. Jalan yang jatuh waktunya lalu dilakukan sekali.",
     connection: "Menunggu login baru ke {{name}}",
     connectionHelp: "Pemilik harus masuk lagi. Jalan yang jatuh waktunya lalu dilakukan sekali.",
+    hermes: "Menunggu sampai rutinitas berjalan lagi setelah pembaruan Hermes",
+    hermesHelp:
+      "Pemilik bisa memeriksa lagi di Untuk Anda. Setelah itu, yang jatuh pada waktu tersebut berjalan sekali.",
     limit: "Sudah mencapai batas. Berjalan {{when}}",
     limitSoon: "Sudah mencapai batas. Berjalan sebentar lagi",
     limitHelp: "Jalan yang jatuh waktunya dilakukan sekali saat batas berakhir.",
@@ -279,6 +283,7 @@ export const routines: Translated = {
     lastRuns_other: "{{count}} kali berjalan terakhir",
     tallyOk: "{{count}} selesai",
     tallyFailed: "{{count}} gagal",
+    tallyRefused: "{{count}} ditolak",
     tallyMissed: "{{count}} terlewat",
     tallyStopped: "{{count}} dihentikan",
     tallyCut: "{{count}} tidak selesai",
@@ -662,6 +667,7 @@ export const routines: Translated = {
     ok: "Selesai",
     quietStatus: "Senyap",
     failedStatus: "Gagal",
+    refusedStatus: "Ditolak",
     unknownStatus: "Tanpa hasil",
     uncheckedStatus: "Tidak diperiksa",
     unchecked: "Gagal memeriksa {{source}}, jadi mungkin ada yang baru.",
@@ -678,6 +684,7 @@ export const routines: Translated = {
     missedSince_other:
       "Tidak berjalan, server atau rutinitas sedang mati ({{count}} kali sejak {{when}})",
     stopped: "Dihentikan sebelum selesai",
+    wentOn: "Melanjutkan yang sebelumnya",
     undelivered: "Ada hasilnya, tetapi tidak sampai ke semua tujuan.",
     lateMinutes_other: "Terlambat berjalan {{count}} menit",
     lateHours_other: "Terlambat berjalan {{count}} jam",

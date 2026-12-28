@@ -219,6 +219,7 @@ export const chat: Translated = {
       back: "Palasi suunnitellusti: {{label}}",
       deadline: "Aika loppui, mitään ei tapahtunut: {{label}}",
       gone: "Tätä ei voi enää tapahtua: {{label}}",
+      answered: "Vastattu myöhemmin: {{label}}",
     },
   },
   carry: {
@@ -240,6 +241,11 @@ export const chat: Translated = {
         "Uudelleenkäynnistys keskeytti tämän. Viimeinen vaihe on voinut jo mennä läpi: {{step}}. Tarkista se ensin, sitten {{name}} voi jatkaa.",
       gaveUp:
         "Uudelleenkäynnistykset keskeyttivät tämän vastauksen toistuvasti, joten {{name}} lakkasi yrittämästä.",
+    },
+    announced: {
+      goesOn:
+        "{{name}} kertoi seuraavan vaiheen ja pysähtyi. Työ jatkuu hetken kuluttua itsestään.",
+      stopped: "Pysähtyi ennen kuin valmistui.",
     },
   },
   backup: {
@@ -300,6 +306,7 @@ export const chat: Translated = {
     decision: "Päätös on tehty",
     answer: "Vastaus peruttiin",
     carry: "Jatkaa keskeytynyttä vastausta",
+    announced: "Jatkoi itsestään",
     wait: "Odotus tässä keskustelussa päättyi",
     mail: "Tuli sähköposti",
     plan: "Suunnitelman kaikki osat ovat pysähtyneet",
@@ -324,6 +331,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Epäonnistui",
+    refused: "Tekoälypalvelu hylkäsi tämän suorituksen",
     noResult: "Päättyi ilman tulosta",
     needsYou_one: "Odottaa sinua: {{count}}",
     needsYou_other: "Odottaa sinua: {{count}}",
@@ -344,6 +352,7 @@ export const chat: Translated = {
     untitled: "Päätös",
     result: "Tulos",
     reason: "Hermeksen viesti: {{reason}}",
+    refusedReason: "Tekoälypalvelun viesti: {{reason}}",
     openRoutine: "Avaa rutiini",
     gone: "Tämän suorituksen tietoja ei voi enää lukea.",
   },
@@ -1053,6 +1062,8 @@ export const chat: Translated = {
     board: "Avaa taulu",
   },
   tray: {
+    waits_one: "{{count}} odottaa",
+    waits_other: "{{count}} odottaa",
     lead: "Tiimin vetäjä",
     leadsTeam: "Vetää {{count}} hengen tiimiä",
     ownTeam: "Tämän Botin tiimi",

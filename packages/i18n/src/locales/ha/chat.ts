@@ -222,6 +222,7 @@ export const chat: Translated = {
       back: "An dawo kamar yadda aka tsara: {{label}}",
       deadline: "Lokaci ya ƙare, ba abin da ya faru: {{label}}",
       gone: "Wannan ba zai iya faruwa ba yanzu: {{label}}",
+      answered: "An amsa daga baya: {{label}}",
     },
   },
   carry: {
@@ -242,6 +243,10 @@ export const chat: Translated = {
       uncertain:
         "Sake kunnawa ya katse aikin. Mai yiwuwa an riga an yi mataki na ƙarshe: {{step}}. Ku fara duba shi, sannan {{name}} na iya ci gaba.",
       gaveUp: "Sake kunnawa ya yi ta katse wannan amsar, don haka Bot {{name}} ya daina gwadawa.",
+    },
+    announced: {
+      goesOn: "{{name}} ya faɗi matakin gaba ya tsaya. Zai ci gaba da kansa nan ba da daɗewa ba.",
+      stopped: "An tsaya kafin a gama.",
     },
   },
   backup: {
@@ -306,6 +311,7 @@ export const chat: Translated = {
     decision: "An yanke shawara",
     answer: "An janye wata amsa",
     carry: "Ana ci gaba da amsar da ta tsaya",
+    announced: "An ci gaba da kansa",
     wait: "Wani jira a wannan hirar ya ƙare",
     mail: "Imel ya shigo",
     plan: "Kowane ɓangare na wani tsari ya tsaya",
@@ -330,6 +336,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "An kasa",
+    refused: "Sabis ɗin AI ya ƙi wannan gudanarwar",
     noResult: "An gama ba tare da sakamako ba",
     needsYou_one: "Ana jiranku: {{count}}",
     needsYou_other: "Ana jiranku: {{count}}",
@@ -350,6 +357,7 @@ export const chat: Translated = {
     untitled: "Shawara",
     result: "Sakamako",
     reason: "Saƙon Hermes: {{reason}}",
+    refusedReason: "Saƙon sabis ɗin AI: {{reason}}",
     openRoutine: "Buɗe aikin kullum",
     gone: "Ba za a iya karanta bayanan wannan gudanarwar ba yanzu.",
   },
@@ -1058,6 +1066,8 @@ export const chat: Translated = {
     board: "Buɗe allon ayyuka",
   },
   tray: {
+    waits_one: "{{count}} na jira",
+    waits_other: "{{count}} na jira",
     lead: "Jagoran tawaga",
     leadsTeam_one: "Jagoran tawaga mai mamba {{count}}",
     leadsTeam_other: "Jagoran tawaga mai mambobi {{count}}",

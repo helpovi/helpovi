@@ -498,6 +498,8 @@ export const files: Translated = {
     others: "Livrate și acestea",
     othersNote: "Fișiere cu nume aproape identice, salvate de Bot în alt loc.",
     use: "Folosește această versiune",
+    changed: "Botul a modificat acest fișier.",
+    undoNamed: "Anulează ce a modificat Botul în {{name}}",
     used: "Versiunea este folosită din nou. Cea de dinainte rămâne în listă.",
     showInChat: "Arată în conversație",
     options: "Mai multe pentru acest fișier",

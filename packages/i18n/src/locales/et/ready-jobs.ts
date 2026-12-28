@@ -165,16 +165,22 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Ühelgi sinu Botil pole veel postkasti. Ühenda enne üks.",
-      ask: "Ühelgi sinu Botil pole veel postkasti. Palu selle tööruumi omanikul see ühendada.",
+      ask: "Ühelgi sinu Botil pole veel postkasti. Küsi omanikult õigust mõnda neist hallata ja ühenda siis enda oma.",
       open: "Ava ühendused",
       notOwn:
         "Helpovi ei suuda öelda, et {{mailbox}} on sinu oma, ja postkasti tohib lugeda lasta ainult see, kes sinna sisse logis. Kui see on sinu oma, eemalda see lehel „Ühendused“ ja logi ise uuesti sisse.",
       notOwnAsk:
-        "Postkasti, mida sinu Botid kasutavad, logis sisse keegi teine ja ainult tema tohib seda lugeda lasta. Postkaste ühendavad selle tööruumi omanikud.",
+        "Keegi teine on sisse loginud postkasti, mida sinu Botid kasutavad, ja ainult tema saab lubada seda lugeda. Küsi omanikult õigust Botti hallata ja ühenda siis enda oma.",
+      notOwnConnect:
+        "Keegi teine on sisse loginud postkasti, mida sinu Botid kasutavad, ja ainult tema saab lubada seda lugeda. Ühenda enda oma lehel „Ühendused“.",
       nameless:
         "Sinu Botil on mitu postkasti. Anna postkastile {{mailbox}} lehel „Ühendused“ nimi, et loetaks õiget.",
+      namelessAsk:
+        "Sinu Botil on mitu postkasti ja postkastil {{mailbox}} pole nime. Eemalda see allpool ja ühenda siis nimega uuesti.",
       signIn:
         "Postkasti {{mailbox}} sisselogimine on lõppenud. Logi lehel „Ühendused“ uuesti sisse.",
+      signInAsk:
+        "Sisselogimine postkasti {{mailbox}} on aegunud. Uuesti sisselogimiseks on sul vaja õigust Botti hallata. Küsi seda omanikult.",
     },
     reading_one: "Loetakse kuni {{count}} vestlus. Saad sellelt lehelt lahkuda.",
     reading_other: "Loetakse kuni {{count}} vestlust. Saad sellelt lehelt lahkuda.",

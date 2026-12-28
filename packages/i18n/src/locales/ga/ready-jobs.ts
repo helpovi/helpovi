@@ -196,16 +196,22 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Níl bosca poist ag aon Bhot de do chuid fós. Ceangail ceann ar dtús.",
-      ask: "Níl bosca poist ag aon Bhot de do chuid fós. Iarr ar úinéir den spás oibre seo ceann a cheangal.",
+      ask: "Níl bosca poist ag aon Bhot de do chuid fós. Iarr ar úinéir an ceart chun ceann acu a bhainistiú, agus ansin ceangail do cheann féin.",
       open: "Oscail na ceangail",
       notOwn:
         "Níl Helpovi in ann a dhéanamh amach gur leatsa {{mailbox}}, agus ní féidir ach leis an duine a logáil isteach i mbosca poist cead a thabhairt é a léamh. Más leatsa é, bain é faoi Ceangail agus logáil isteach arís tú féin.",
       notOwnAsk:
-        "Logáil duine eile isteach sa bhosca poist a úsáideann do chuid Botanna, agus ní féidir ach leis an duine sin cead a thabhairt é a léamh. Is iad úinéirí an spáis oibre seo a cheanglaíonn boscaí poist.",
+        "Logáil duine eile isteach sa bhosca poist a úsáideann do chuid Botanna, agus ní féidir ach leis an duine sin cead a thabhairt é a léamh. Iarr ar úinéir an ceart chun Bot a bhainistiú, agus ansin ceangail do cheann féin.",
+      notOwnConnect:
+        "Logáil duine eile isteach sa bhosca poist a úsáideann do chuid Botanna, agus ní féidir ach leis an duine sin cead a thabhairt é a léamh. Ceangail do cheann féin faoi Ceangail.",
       nameless:
         "Tá roinnt boscaí poist ag do Bhot. Tabhair ainm don bhosca poist {{mailbox}} faoi Ceangail, ionas go léifear an ceann ceart.",
+      namelessAsk:
+        "Tá roinnt boscaí poist ag do Bhot, agus níl ainm ar {{mailbox}}. Bain é thíos, agus ansin ceangail arís é le hainm.",
       signIn:
         "Tá deireadh leis an logáil isteach sa bhosca poist {{mailbox}}. Logáil isteach arís faoi Ceangail.",
+      signInAsk:
+        "Tá an logáil isteach ar {{mailbox}} thart. Chun logáil isteach arís, ní mór duit an ceart an Bot a bhainistiú. Iarr ar úinéir é.",
     },
     reading_one: "Comhrá amháin á léamh. Is féidir leat an leathanach seo a fhágáil.",
     reading_two: "Suas le {{count}} chomhrá á léamh. Is féidir leat an leathanach seo a fhágáil.",

@@ -204,6 +204,14 @@ export const computer: Translated = {
     refused: "Refus d’Hermes : {{reason}}",
     failed: "Impossible de changer l’endroit où {{name}} exécute ses commandes. Réessayez.",
   },
+  openBrowser: {
+    title: "Il est possible d’atteindre le serveur par {{name}}",
+    text: "Les commandes lancées par {{name}} s’exécutent à part du serveur, mais le code de son navigateur s’exécute sur le serveur lui-même. Par {{name}}, {{people}} pourraient lire ce que le serveur peut lire : les discussions et les clés d’autres Bots, et les données de Helpovi. Si vous ne le souhaitez pas, changez qui l’utilise ou désactivez son navigateur.",
+    person:
+      "Le code du navigateur de ces Bots s’exécute sur le serveur lui-même : {{bots}}. Par eux, {{person}} pourrait lire ce que le serveur peut lire : les discussions et les clés d’autres Bots, et les données de Helpovi. Si vous ne le souhaitez pas, changez ce que {{person}} peut faire avec eux ou désactivez leur navigateur.",
+    access: "Changer qui l’utilise",
+    tools: "Ouvrir ses outils",
+  },
   details: {
     title: "Détails",
     size: "Taille de l’écran",

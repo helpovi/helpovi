@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "הסימון כלא נקרא נכשל. נסו שוב.",
   markedUnread: "מסומן כלא נקרא",
   more: "עוד אפשרויות עבור {{name}}",
+  teamLead: "ראש הצוות: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "חושב…",

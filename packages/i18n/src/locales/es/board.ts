@@ -70,6 +70,18 @@ export const board: Translated = {
     hours_other: "Sin novedades hace {{count}} horas",
     looking: "{{quiet}}, {{bot}} está revisando",
   },
+  ceiling: {
+    label: "Dejar que use todo lo que necesite",
+    hint: "Si no, a un Bot que gasta en esta tarea mucho más que en las demás se le detiene una vez, y el Bot de quien depende continúa desde ahí.",
+    lifted: "Esta tarea puede usar todo lo que necesite",
+    back: "Si usa mucho más de lo habitual, esta tarea puede volver a detenerse",
+    stopped:
+      "Se detuvo a {{bot}} una vez. Había usado {{used}} tokens en esta tarea, y sus tareas suelen usar {{usual}}.",
+    stoppedEarly:
+      "Se detuvo a {{bot}} una vez. Había usado {{used}} tokens en esta tarea, mucho más de lo que suele usar una tarea.",
+    handedUp: "{{bot}} continúa con lo hecho hasta ahora.",
+    goesOn: "Continúa con lo hecho hasta ahora.",
+  },
   untouched: {
     line_one: "Nadie ha tocado esto en una semana",
     line_many: "Nadie ha tocado esto en {{count}} de semanas",
@@ -289,8 +301,10 @@ export const board: Translated = {
     reclaimed: "Retirada",
     failed: "Falló un intento: {{reason}}",
     failedPlain: "Falló un intento",
+    failedRefused: "El servicio de IA rechazó un intento: {{reason}}",
     gaveUp: "Dejó de intentarlo: {{reason}}",
     gaveUpPlain: "Dejó de intentarlo",
+    gaveUpRefused: "Se dejó de intentar porque el servicio de IA se negó: {{reason}}",
     waits: "Espera a otra tarea: {{reason}}",
     waitsPlain: "Espera a otra tarea",
     sentBack: "La revisión la devolvió: {{reason}}",
@@ -348,6 +362,12 @@ export const board: Translated = {
     elsewhere: "El Bot que la revisa debe estar en la misma computadora que la tarea.",
     lines: "Primero di cuándo está hecha. Sin ningún punto no hay nada que revisar.",
     checks: "{{bot}} la revisa antes de darla por hecha",
+    given: {
+      whole: "Todo lo que pide la tarea está hecho y no falta nada.",
+      outside: "Lo que sale es correcto y llegó a la persona o al lugar indicado.",
+      numbers:
+        "Cada cifra se puede rastrear hasta su fuente, y las sumas y unidades son correctas.",
+    },
     unable: "El Bot que debe revisar esto no puede hacerlo ahora. Elige otro en Editar, o nadie.",
     how: "Cómo se revisó",
     accepted: "{{bot}} la aceptó, puntos cumplidos: {{met}} de {{total}}",
@@ -363,5 +383,6 @@ export const board: Translated = {
     asked: "Te espera",
     loop: "Se detiene siempre por lo mismo",
     failed: "No pudo terminar y dejó de intentarlo",
+    refused: "El servicio de IA rechazó el trabajo",
   },
 };

@@ -93,6 +93,7 @@ export const company: Translated = {
         other: "Berhenti dan menunggu Anda",
         loop: "Terus berhenti karena alasan yang sama",
         failed: "Gagal selesai dan berhenti mencoba",
+        refused: "Layanan AI menolak pekerjaan ini",
       },
       nobody: "Belum ditugaskan",
       answerLabel: "Jawaban Anda untuk {{title}}",
@@ -872,7 +873,7 @@ export const company: Translated = {
     work: {
       byKind: "Menurut jenis pekerjaan",
       byKindFooter:
-        "Lainnya adalah yang tidak bisa dikaitkan dengan chat, rutinitas, tugas, atau grup, seperti memori dan aplikasi.",
+        "Lainnya adalah yang tidak bisa dikaitkan dengan chat, rutinitas, tugas, atau grup, seperti memori, aplikasi, dan pemeriksaan setelah pembaruan Hermes, yang biayanya satu pesan singkat dan satu kali berjalan rutinitas singkat.",
       kinds: {
         chats: "Chat",
         routines: "Rutinitas",
@@ -883,6 +884,8 @@ export const company: Translated = {
       top: "Yang paling mahal",
       loadError: "Saat ini tidak bisa memuat biaya pekerjaan.",
       private: "Percakapan pribadi",
+      hermesCheck: "Pemeriksaan setelah pembaruan Hermes",
+      causeHermesCheck: "pemeriksaan setelah pembaruan Hermes",
       unnamed: {
         chat: "Chat Anda",
         topic: "Topik tanpa nama",
@@ -1219,6 +1222,26 @@ export const company: Translated = {
       saved: "Status disimpan. Anda bisa mengurungkannya di riwayat perubahan.",
       cleared: "Angka yang menentukan status lagi.",
       failed: "Gagal menyimpan status. Coba lagi.",
+    },
+    step: {
+      idle: "Saat tujuan ini tertinggal atau tidak punya pekerjaan, satu Bot mencari langkah berikutnya.",
+      looking: "{{bot}} sedang mencari langkah berikutnya.",
+      lookingSomebody: "Satu Bot sedang mencari langkah berikutnya.",
+      needs: "{{bot}} perlu Anda untuk terus mencari langkah berikutnya.",
+      open: "Buka tugas",
+      waits: "Bot akan melihat lagi pada {{date}}.",
+      left: "{{name}} mengurus tujuan ini · {{time}}",
+      stopped: "Tidak ada yang menemukan langkah berikutnya",
+      stoppedOf: "Tidak ada yang menemukan langkah berikutnya untuk “{{goal}}”",
+      stoppedText:
+        "Bot sudah melihat tiga kali dan tidak menyerahkan pekerjaan. Ubah tujuannya, tambahkan pekerjaan, atau urus sendiri.",
+      openGoal: "Buka tujuan",
+      leave: "Serahkan tujuan ini ke saya",
+      giveBack: "Kembalikan ke Bot",
+      leftToast:
+        "Sekarang Anda yang mengurus tujuan ini. Tidak ada Bot yang mencari langkah berikutnya.",
+      backToast: "Bot mencari langkah berikutnya untuk tujuan ini lagi.",
+      failed: "Gagal menyimpan. Coba lagi.",
     },
     from: "Dari {{file}}",
     readBy: "Dibaca {{bot}} · {{time}}",
@@ -1559,6 +1582,7 @@ export const company: Translated = {
     goalUndo: "{{name}} mengurungkan perubahan pada tujuan “{{goal}}”",
     goalValues: "Target {{target}} {{unit}}",
     goalHand: "{{state}}, diatur manual: {{note}}",
+    goalLeft: "diurus oleh seseorang",
     projectCreated: "{{name}} menambahkan proyek “{{project}}”",
     project: "{{name}} mengganti nama proyek “{{project}}”",
     projectArchived: "{{name}} menghapus proyek “{{project}}”",

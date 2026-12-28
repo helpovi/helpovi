@@ -217,6 +217,7 @@ export const chat: Translated = {
       back: "Atgriezās, kā plānots: {{label}}",
       deadline: "Laiks beidzies, nekas nenotika: {{label}}",
       gone: "Tas vairs nevar notikt: {{label}}",
+      answered: "Atbildēts vēlāk: {{label}}",
     },
   },
   carry: {
@@ -237,6 +238,10 @@ export const chat: Translated = {
       uncertain:
         "Restartēšana pārtrauca darbu. Pēdējais solis, iespējams, jau izpildīts: {{step}}. Vispirms pārbaudiet to, tad {{name}} var turpināt.",
       gaveUp: "Restartēšana šo atbildi pārtrauca atkal un atkal, tāpēc {{name}} vairs nemēģina.",
+    },
+    announced: {
+      goesOn: "{{name}} nosauca nākamo soli un apstājās. Pēc brīža turpinās patstāvīgi.",
+      stopped: "Apturēts, pirms bija pabeigts.",
     },
   },
   backup: {
@@ -301,6 +306,7 @@ export const chat: Translated = {
     decision: "Pieņemts lēmums",
     answer: "Atbilde atsaukta",
     carry: "Turpina apstājušos atbildi",
+    announced: "Turpināja patstāvīgi",
     wait: "Šajā čatā beidzās gaidīšana",
     mail: "Pienāca e-pasta ziņa",
     plan: "Visas kāda plāna daļas apstājušās",
@@ -326,6 +332,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Neizdevās",
+    refused: "MI pakalpojums noraidīja šo izpildi",
     noResult: "Beidzās bez rezultāta",
     needsYou_zero: "Gaida jūs: {{count}}",
     needsYou_one: "Gaida jūs: {{count}}",
@@ -347,6 +354,7 @@ export const chat: Translated = {
     untitled: "Lēmums",
     result: "Rezultāts",
     reason: "Hermes ziņo: {{reason}}",
+    refusedReason: "MI pakalpojums ziņo: {{reason}}",
     openRoutine: "Atvērt rutīnu",
     gone: "Sīkāka informācija par šo izpildi vairs nav pieejama.",
   },
@@ -1075,6 +1083,9 @@ export const chat: Translated = {
     board: "Atvērt dēli",
   },
   tray: {
+    waits_zero: "{{count}} gaida",
+    waits_one: "{{count}} gaida",
+    waits_other: "{{count}} gaida",
     lead: "Komandas vadītājs",
     leadsTeam_zero: "Vada {{count}} Botu komandu",
     leadsTeam_one: "Vada {{count}} Bota komandu",

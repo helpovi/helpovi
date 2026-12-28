@@ -160,15 +160,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Asnjë nga Botët e tu nuk ka ende kuti postare. Më parë lidh një.",
-      ask: "Asnjë nga Botët e tu nuk ka ende kuti postare. Kërkoji një pronari të kësaj hapësire pune ta lidhë.",
+      ask: "Asnjë nga Botët e tu nuk ka ende kuti postare. Kërkoji një pronari të drejtën për të menaxhuar njërin prej tyre, pastaj lidh tënden.",
       open: "Hap lidhjet",
       notOwn:
         "Helpovi nuk e dallon dot nëse {{mailbox}} është e jotja, dhe leximin e lejon vetëm personi që hyri në kutinë postare. Nëse është e jotja, hiqe te Lidhjet dhe hyr përsëri vetë.",
       notOwnAsk:
-        "Në kutinë postare që përdorin Botët e tu hyri dikush tjetër, dhe leximin e lejon vetëm ai person. Kutitë postare i lidhin pronarët e kësaj hapësire pune.",
+        "Në kutinë postare që përdorin Botët e tu hyri dikush tjetër, dhe leximin e lejon vetëm ai person. Kërkoji një pronari të drejtën për të menaxhuar një Bot, pastaj lidh tënden.",
+      notOwnConnect:
+        "Në kutinë postare që përdorin Botët e tu hyri dikush tjetër, dhe leximin e lejon vetëm ai person. Lidh tënden te faqja “Lidhjet”.",
       nameless:
         "Boti yt ka disa kuti postare. Jepi një emër kutisë {{mailbox}} te Lidhjet, që të lexohet e duhura.",
+      namelessAsk:
+        "Boti yt ka disa kuti postare, dhe kutia {{mailbox}} nuk ka emër. Hiqe më poshtë, pastaj lidhe përsëri me një emër.",
       signIn: "Hyrja te {{mailbox}} ka mbaruar. Hyr përsëri te Lidhjet.",
+      signInAsk:
+        "Hyrja te {{mailbox}} skadoi. Për të hyrë përsëri të duhet e drejta për të menaxhuar Botin. Kërkoja një pronari.",
     },
     reading: "Po lexohen deri në {{count}} biseda. Mund të dalësh nga kjo faqe.",
     read_one: "U lexua {{count}} bisedë nga {{mailbox}}",

@@ -200,6 +200,14 @@ export const computer: Translated = {
     refused: "Ditolak Hermes: {{reason}}",
     failed: "Gagal mengubah tempat {{name}} menjalankan perintah. Coba lagi.",
   },
+  openBrowser: {
+    title: "Server bisa dijangkau lewat {{name}}",
+    text: "Perintah {{name}} berjalan terpisah dari server, tetapi kode di browser-nya berjalan di server itu sendiri. Lewat {{name}}, {{people}} bisa membaca apa pun yang bisa dibaca server: chat dan kunci Bot lain, serta data Helpovi. Jika tidak mau begitu, ubah siapa yang memakainya atau nonaktifkan browser-nya.",
+    person:
+      "Kode di browser Bot-Bot ini berjalan di server itu sendiri: {{bots}}. Lewat mereka, {{person}} bisa membaca apa pun yang bisa dibaca server: chat dan kunci Bot lain, serta data Helpovi. Jika tidak mau begitu, ubah yang boleh dilakukan {{person}} dengan mereka atau nonaktifkan browser-nya.",
+    access: "Ubah siapa yang memakainya",
+    tools: "Buka alatnya",
+  },
   details: {
     title: "Detail",
     size: "Ukuran layar",

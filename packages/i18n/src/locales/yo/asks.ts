@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Kọ ìdáhùn rẹ",
     send: "Fi ránṣẹ́",
     skip: "Fò ó",
+    stillOpen: "Kò tíì ní ìdáhùn",
+    letGo: "Ìbéèrè náà ti wà ní pípa dé.",
+    open: "Ìbéèrè láti ọ̀dọ̀ {{name}} tí kò tíì ní ìdáhùn",
   },
   secret: {
     title: "{{name}} nílò kọ́kọ́rọ́ kan",

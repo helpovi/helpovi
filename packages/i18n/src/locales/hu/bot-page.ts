@@ -26,6 +26,20 @@ export const botPage: Translated = {
     unseen_one: "Még {{count}} munka került vissza, amelyet nem nyithatsz meg.",
     unseen_other: "Még {{count}} munka került vissza, amelyet nem nyithatsz meg.",
   },
+  weeks: {
+    title: "Hétről hétre",
+    titleAll: "Minden Bot, hétről hétre",
+    footer: "A kiemelt oszlop az eddigi mostani hét.",
+    footerSince:
+      "A számolás ettől a héttől indul: {{day}}. A kiemelt oszlop az eddigi mostani hét.",
+    last: "Múlt héten: {{count}}",
+    chart: "Heti bontásban, a legrégebbivel kezdve: {{counts}}",
+    questions: "Feltett kérdések",
+    agreed: "Ebből egyszerű igen a tanácsára",
+    returned: "Visszaküldött munkák",
+    unconfirmed: "Késznek mondva, nem megerősítve",
+    wentOn: "Idő előtt leállt, a Helpovi folytatta",
+  },
   kinds: {
     web: "Web",
     browser: "Böngésző",

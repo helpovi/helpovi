@@ -168,15 +168,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Aucun de vos Bots n’a encore de boîte mail. Connectez-en une d’abord.",
-      ask: "Aucun de vos Bots n’a encore de boîte mail. Demandez à un propriétaire de cet espace de travail d’en connecter une.",
+      ask: "Aucun de vos Bots n’a encore de boîte mail. Demandez à un propriétaire le droit de gérer l’un d’eux, puis connectez la vôtre.",
       open: "Ouvrir les connecteurs",
       notOwn:
         "Helpovi ne peut pas savoir si la boîte {{mailbox}} est à vous, et seule la personne connectée à une boîte mail peut permettre sa lecture. Si elle est à vous, retirez-la dans Connecteurs et reconnectez-vous.",
       notOwnAsk:
-        "Une autre personne s’est connectée à la boîte mail qu’utilisent vos Bots, et elle seule peut permettre sa lecture. Les boîtes mail sont connectées par les propriétaires de cet espace de travail.",
+        "Une autre personne s’est connectée à la boîte mail qu’utilisent vos Bots, et elle seule peut permettre sa lecture. Demandez à un propriétaire le droit de gérer un Bot, puis connectez la vôtre.",
+      notOwnConnect:
+        "Une autre personne s’est connectée à la boîte mail qu’utilisent vos Bots, et elle seule peut permettre sa lecture. Connectez la vôtre dans Connecteurs.",
       nameless:
         "Votre Bot a plusieurs boîtes mail. Donnez un nom à {{mailbox}} dans Connecteurs, pour que la bonne soit lue.",
+      namelessAsk:
+        "Votre Bot a plusieurs boîtes mail, et {{mailbox}} n’a pas de nom. Retirez-la ci-dessous, puis connectez-la de nouveau avec un nom.",
       signIn: "La connexion à {{mailbox}} a pris fin. Reconnectez-vous dans Connecteurs.",
+      signInAsk:
+        "La connexion à {{mailbox}} a pris fin. Pour vous reconnecter, il vous faut le droit de gérer le Bot. Demandez-le à un propriétaire.",
     },
     reading: "Lecture de {{count}} conversations au maximum. Vous pouvez quitter cette page.",
     read_one: "{{count}} conversation lue dans {{mailbox}}",

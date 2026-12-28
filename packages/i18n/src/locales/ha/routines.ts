@@ -50,6 +50,7 @@ export const routines: Translated = {
     run_one: "An kasa gudanarwar ƙarshe",
     run_other: "An kasa gudanarwa sau {{count}} na ƙarshe",
     delivery: "Sakamakon bai kai cikin hira ba",
+    refused: "Sabis ɗin AI ya ƙi gudanarwar ƙarshe",
     reason: "Saƙon Hermes: {{reason}}",
     help: "Ku gwada “Gudanar yanzu”, ko ku tambayi {{name}} a hira abin da ya faru.",
   },
@@ -61,6 +62,9 @@ export const routines: Translated = {
     connection: "Yana jiran a sake shiga {{name}}",
     connectionHelp:
       "Dole mai mallaka ya sake shiga. Gudanarwar da lokacinta ya yi za ta faru sau ɗaya bayan haka.",
+    hermes: "Ana jiran ayyukan kullum su ci gaba da gudana bayan sabunta Hermes",
+    hermesHelp:
+      "Mai mallaka na iya sake dubawa a Domin ku. Sai a yi gudanarwar da lokacinta ya kai sau ɗaya.",
     limit: "An kai iyaka. Zai gudana {{when}}",
     limitSoon: "An kai iyaka. Zai gudana nan da ɗan lokaci",
     limitHelp: "Gudanarwar da lokacinta ya yi za ta faru sau ɗaya idan iyakar ta wuce.",
@@ -294,6 +298,7 @@ export const routines: Translated = {
     lastRuns_other: "Gudanarwa {{count}} na ƙarshe",
     tallyOk: "An gama {{count}}",
     tallyFailed: "An kasa {{count}}",
+    tallyRefused: "An ƙi: {{count}}",
     tallyMissed: "an rasa {{count}}",
     tallyStopped: "an tsayar da {{count}}",
     tallyCut: "ba a gama {{count}} ba",
@@ -689,6 +694,7 @@ export const routines: Translated = {
     ok: "An gama",
     quietStatus: "Shiru",
     failedStatus: "An kasa",
+    refusedStatus: "An ƙi",
     unknownStatus: "Babu sakamako",
     uncheckedStatus: "Ba a duba ba",
     unchecked: "An kasa duba {{source}}, don haka mai yiwuwa akwai sabon abu.",
@@ -708,6 +714,7 @@ export const routines: Translated = {
     missedSince_other:
       "Bai gudana ba, server ko aikin kullum na kashe (sau {{count}} tun {{when}})",
     stopped: "An tsayar da shi kafin ya gama",
+    wentOn: "An ci gaba da gudanarwar baya",
     undelivered: "Yana da sakamako, amma bai isa duk inda ya kamata ba.",
     lateMinutes_one: "Ya gudana a makare da minti {{count}}",
     lateMinutes_other: "Ya gudana a makare da minti {{count}}",

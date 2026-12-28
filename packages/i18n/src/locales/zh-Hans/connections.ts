@@ -79,7 +79,10 @@ export const connections: Translated = {
     refused: {
       unavailable: "这个 Hermes 中关闭了常用应用功能。",
       signIn: "Nous Research 要求先登录。请在“设置”的模型页面连接 Nous Research 账号，然后重试。",
+      signInAsk:
+        "Nous Research 要求先登录，而只有所有者可以登录。请让一位所有者在“设置”的“模型”页面连接 Nous Research 账号，然后重试。",
       nameTaken: "已有账号使用这个名称，请换一个。",
+      busy: "现在有其他人正在登录这个应用。请大约十分钟后重试。",
       failed: "操作失败，请稍后重试。",
     },
     accounts: "账号",
@@ -111,6 +114,17 @@ export const connections: Translated = {
       change: "修改",
       delete: "删除",
       maybe: "可能修改内容",
+    },
+    own: {
+      connect: "连接我的邮箱",
+      title: "谁可以使用你的邮箱",
+      who: "在这里连接后，所有者可以查看和使用这个邮箱。所有可以使用 {{name}} 或同一台电脑上其他 Bot 的人，以及这些 Bot 本身，也都可以。他们通过 Bot 能读你的邮件，并以你的名义发信。",
+      off: "你和所有者可以随时移除它。可以在这里以及“设置”的“你的写作风格”中找到它。",
+      goOn: "前往登录",
+      leave: "算了",
+      list: "你连接的邮箱",
+      unread: "你连接的某个邮箱暂时无法读取，因此这里可能没有显示它。",
+      listNote: "所有者、所有可以使用同一台电脑上 Bot 的人以及这些 Bot 都可以使用它们。",
     },
     direct: "{{app}} 也可以不经 Nous Research、只为 {{name}} 连接。",
     directOpen: "直接连接",

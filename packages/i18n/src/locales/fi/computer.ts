@@ -200,6 +200,14 @@ export const computer: Translated = {
     refused: "Hermes ei hyväksynyt muutosta: {{reason}}",
     failed: "Paikkaa, jossa {{name}} suorittaa komennot, ei voitu vaihtaa. Yritä uudelleen.",
   },
+  openBrowser: {
+    title: "{{name}}-botin kautta palvelimelle pääsee",
+    text: "{{name}}-botin komennot suoritetaan erillään palvelimesta, mutta sen selaimessa oleva koodi suoritetaan itse palvelimella. {{name}}-botin kautta {{people}} voisivat lukea, mitä palvelin voi lukea: muiden Bottien keskustelut ja avaimet sekä Helpovin tiedot. Jos et halua sitä, muuta käyttäjiä tai sammuta sen selain.",
+    person:
+      "Näiden Bottien selaimessa oleva koodi suoritetaan itse palvelimella: {{bots}}. Niiden kautta {{person}} voisi lukea, mitä palvelin voi lukea: muiden Bottien keskustelut ja avaimet sekä Helpovin tiedot. Jos et halua sitä, muuta, mitä käyttäjä {{person}} saa tehdä niillä, tai sammuta niiden selain.",
+    access: "Muuta käyttäjiä",
+    tools: "Avaa työkalut",
+  },
   details: {
     title: "Tiedot",
     size: "Näytön koko",

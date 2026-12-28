@@ -494,6 +494,8 @@ export const files: Translated = {
     others: "Također predano",
     othersNote: "Fajlovi gotovo istog naziva koje je Bot sačuvao na drugom mjestu.",
     use: "Koristi ovu verziju",
+    changed: "Bot je promijenio ovaj fajl.",
+    undoNamed: "Opozovi Botove promjene u fajlu {{name}}",
     used: "Ova verzija je opet u upotrebi. Ona prije nje ostaje na listi.",
     showInChat: "Prikaži u razgovoru",
     options: "Više za ovaj fajl",

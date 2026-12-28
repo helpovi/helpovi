@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "به‌عنوان خوانده‌نشده علامت نخورد. دوباره امتحان کنید.",
   markedUnread: "خوانده‌نشده علامت خورده",
   more: "گزینه‌های بیشتر برای {{name}}",
+  teamLead: "سرپرست تیم: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "در حال فکر کردن…",

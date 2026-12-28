@@ -201,6 +201,14 @@ export const computer: Translated = {
     refused: "Hermes ya ƙi: {{reason}}",
     failed: "An kasa canza inda {{name}} ke gudanar da umarni. Ku sake gwadawa.",
   },
+  openBrowser: {
+    title: "Ana iya kaiwa ga server ta hanyar {{name}}",
+    text: "Umarnin {{name}} suna gudana a ware daga server, amma code da ke cikin burauzarsa yana gudana a kan server kanta. Ta hanyar {{name}}, {{people}} za a iya karanta abin da server ke iya karantawa: hirarraki da mabuɗan sauran Bots, da bayanan Helpovi. Idan ba kwa son haka, ku canza masu amfani da shi ko ku kashe burauzarsa.",
+    person:
+      "Code da ke cikin burauzar waɗannan Bots yana gudana a kan server kanta: {{bots}}. Ta hanyarsu, {{person}} na iya karanta abin da server ke iya karantawa: hirarraki da mabuɗan sauran Bots, da bayanan Helpovi. Idan ba kwa son haka, ku canza abin da {{person}} na iya yi da su ko ku kashe burauzarsu.",
+    access: "Canza masu amfani da shi",
+    tools: "Buɗe kayan aikinsa",
+  },
   details: {
     title: "Cikakken bayani",
     size: "Girman sikirin",

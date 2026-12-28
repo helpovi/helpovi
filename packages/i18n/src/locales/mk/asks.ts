@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Напишете го одговорот",
     send: "Испрати",
     skip: "Прескокни",
+    stillOpen: "Сѐ уште отворено",
+    letGo: "Прашањето е затворено.",
+    open: "Прашања од {{name}} што сѐ уште се отворени",
   },
   secret: {
     title: "{{name}} бара клуч",

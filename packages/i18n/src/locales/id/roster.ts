@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Gagal menandai belum dibaca. Coba lagi.",
   markedUnread: "ditandai belum dibaca",
   more: "Opsi lain untuk {{name}}",
+  teamLead: "Ketua tim: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Berpikir…",

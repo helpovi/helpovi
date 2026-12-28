@@ -46,6 +46,9 @@ export const notifications: Translated = {
       down: "{{name}} sudah sehari tidak menjawab",
       ending: "Login ke {{name}} segera berakhir",
       endingBody: "Masuk lagi agar Bot bisa terus bekerja",
+      chats: "Pesan tidak berfungsi sejak pembaruan Hermes",
+      routines: "Rutinitas tidak berjalan sejak pembaruan Hermes",
+      chatsAndRoutines: "Pesan dan rutinitas tidak berfungsi sejak pembaruan Hermes",
       waits: "Tidak bisa berjalan sampai saat itu: {{names}}",
       waitsMore_other: "Tidak bisa berjalan sampai saat itu: {{names}} dan {{count}} lainnya",
       covered: "Model cadangan mengerjakannya sampai saat itu",
@@ -57,6 +60,11 @@ export const notifications: Translated = {
       body: "{{who}} meminta Anda mengizinkannya bekerja lagi",
       everyBot: "{{who}} meminta Anda mengizinkan Bot bekerja lagi",
       hidden: "Ada yang meminta Anda membiarkan pekerjaan berlanjut",
+    },
+    serverOff: {
+      title: "{{name}} belum menjawab sejak {{time}}",
+      unnamed: "Helpovi Anda belum menjawab sejak {{time}}",
+      body: "Server-nya mungkin mati atau tanpa internet.",
     },
     decisionTitle: "{{bot}} perlu keputusan Anda",
     decision: "{{title}} · Saran: {{option}}",
@@ -243,6 +251,36 @@ export const notifications: Translated = {
       ownBotsNote: "Bot sendiri yang menilai apakah suatu hal tidak bisa ditunda.",
       ownBotToggle: "{{name}} boleh menelepon untuk hal penting",
     },
+    serverOff: {
+      title: "Saat server mati",
+      toggle: "Beri tahu iPhone saya saat server mati",
+      off: "iPhone atau iPad Anda memberi tahu jika Helpovi tidak menjawab selama sekitar 17 menit.",
+      on: "Aktif. iPhone atau iPad Anda memberi tahu setelah sekitar 17 menit tanpa jawaban.",
+      starting: "Aktif. Layanan notifikasi belum menerima pesan pertama.",
+      noPhone:
+        "Ini memerlukan aplikasi Helpovi di iPhone atau iPad, dengan notifikasi aktif di sana.",
+      missing: "Layanan notifikasi untuk iPhone belum menyediakan ini.",
+      unreachable: "Layanan notifikasi untuk iPhone tidak menjawab saat ini.",
+      sleeps:
+        "Komputer server bisa masuk mode tidur, yang terlihat sama seperti mati. Untuk memakai ini, biarkan komputer tetap menyala.",
+      keepAwake: "Jaga komputer tetap menyala",
+      about:
+        "Selama ini aktif, server Anda meninggalkan pesan terenkripsi di layanan notifikasi setiap lima menit. Layanan itu tidak bisa membacanya dan hanya melihat bahwa server Anda berjalan.",
+      others:
+        "Ponsel Android, browser, dan aplikasi desktop tidak memberi tahu, karena notifikasinya berasal dari server itu sendiri.",
+      loadError: "Gagal memuat apakah ini aktif.",
+    },
+  },
+  outage: {
+    off: "Server tadi mati",
+    cut: "Server tadi terputus",
+    cutNote:
+      "Server tidak bisa menjangkau layanan notifikasi, jadi iPhone Anda mungkin memberi tahu bahwa server mati.",
+    missed: "Terlewat sekali berjalan:",
+    late: "Terlambat berjalan:",
+    none: "Tidak ada rutinitas yang terlewat atau terlambat lebih dari 15 menit.",
+    close: "Oke",
+    closeFailed: "Gagal menyimpan. Coba lagi.",
   },
   bot: {
     title: "Notifikasi",

@@ -217,6 +217,7 @@ export const chat: Translated = {
       back: "Вярнуўся, як планавалася: {{label}}",
       deadline: "Час скончыўся, нічога не адбылося: {{label}}",
       gone: "Гэта больш не можа адбыцца: {{label}}",
+      answered: "Адказ дадзены пазней: {{label}}",
     },
   },
   carry: {
@@ -237,6 +238,10 @@ export const chat: Translated = {
       uncertain:
         "Перапынена перазапускам. Апошні крок, магчыма, ужо прайшоў: {{step}}. Спачатку праверце яго, потым {{name}} зможа працягнуць.",
       gaveUp: "Перазапускі зноў і зноў перапынялі гэты адказ, таму {{name}} перастаў спрабаваць.",
+    },
+    announced: {
+      goesOn: "{{name}} называе наступны крок і спыняецца. Праз імгненне праца працягнецца сама.",
+      stopped: "Спынена да завяршэння.",
     },
   },
   backup: {
@@ -305,6 +310,7 @@ export const chat: Translated = {
     decision: "Рашэнне прынята",
     answer: "Адказ адкліканы",
     carry: "Працягвае спынены адказ",
+    announced: "Праца працягнулася сама",
     wait: "Чаканне ў гэтым чаце скончылася",
     mail: "Прыйшоў ліст",
     plan: "Усе часткі плана спыніліся",
@@ -331,6 +337,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Не ўдалося",
+    refused: "Сэрвіс ШІ адхіліў гэты запуск",
     noResult: "Скончана без выніку",
     needsYou_one: "Чакае вас: {{count}}",
     needsYou_few: "Чакаюць вас: {{count}}",
@@ -353,6 +360,7 @@ export const chat: Translated = {
     untitled: "Рашэнне",
     result: "Вынік",
     reason: "Адказ Hermes: {{reason}}",
+    refusedReason: "Адказ сэрвісу ШІ: {{reason}}",
     openRoutine: "Адкрыць сцэнарый",
     gone: "Падрабязнасці гэтага запуску ўжо недаступныя.",
   },
@@ -1113,6 +1121,10 @@ export const chat: Translated = {
     board: "Адкрыць дошку",
   },
   tray: {
+    waits_one: "{{count}} чакае",
+    waits_few: "{{count}} чакаюць",
+    waits_many: "{{count}} чакаюць",
+    waits_other: "{{count}} чакаюць",
     lead: "Кіраўнік каманды",
     leadsTeam_one: "Кіруе камандай, у якой {{count}} Бот",
     leadsTeam_few: "Кіруе камандай, у якой {{count}} Боты",

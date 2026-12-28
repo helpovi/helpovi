@@ -61,6 +61,18 @@ export const board: Translated = {
     hours_other: "Ó dákẹ́ fún wákàtí {{count}}",
     looking: "{{quiet}}, {{bot}} ń wò ó",
   },
+  ceiling: {
+    label: "Jẹ́ kó lo iye tó bá nílò",
+    hint: "Bí bẹ́ẹ̀ kọ́, Bot tó bá lo púpọ̀ jù lórí iṣẹ́ yìí ju lórí àwọn iṣẹ́ rẹ̀ mìíràn lọ ni a máa dá dúró lẹ́ẹ̀kan, Bot tó wà lókè rẹ̀ á sì tẹ̀síwájú láti ibẹ̀.",
+    lifted: "Iṣẹ́ yìí lè lo iye tó bá nílò",
+    back: "Tó bá lo púpọ̀ ju bó ṣe máa ń lò lọ, a tún lè dá iṣẹ́ yìí dúró",
+    stopped:
+      "A dá {{bot}} dúró lẹ́ẹ̀kan. Ó ti lo token {{used}} lórí iṣẹ́ yìí, bẹ́ẹ̀ àwọn iṣẹ́ rẹ̀ sábà máa ń gbà {{usual}}.",
+    stoppedEarly:
+      "A dá {{bot}} dúró lẹ́ẹ̀kan. Ó ti lo token {{used}} lórí iṣẹ́ yìí, ó pọ̀ púpọ̀ ju ohun tí iṣẹ́ kan sábà máa ń gbà lọ.",
+    handedUp: "{{bot}} ń tẹ̀síwájú pẹ̀lú ohun tí a ti ṣe dé ibí.",
+    goesOn: "Ó ń tẹ̀síwájú pẹ̀lú ohun tí a ti ṣe dé ibí.",
+  },
   untouched: {
     line_other: "Kò sí ẹni tó fọwọ́ kan èyí fún ọ̀sẹ̀ {{count}}",
     keep: "Fi í sílẹ̀",
@@ -254,8 +266,10 @@ export const board: Translated = {
     reclaimed: "Ó padà sórí pátákó",
     failed: "Ìgbìyànjú kan kùnà: {{reason}}",
     failedPlain: "Ìgbìyànjú kan kùnà",
+    failedRefused: "Olùpèsè AI kò gba ìgbìyànjú kan: {{reason}}",
     gaveUp: "Kò gbìyànjú mọ́: {{reason}}",
     gaveUpPlain: "Kò gbìyànjú mọ́",
+    gaveUpRefused: "Kò gbìyànjú mọ́, olùpèsè AI kò gbà: {{reason}}",
     waits: "Ó ń dúró de iṣẹ́ mìíràn: {{reason}}",
     waitsPlain: "Ó ń dúró de iṣẹ́ mìíràn",
     sentBack: "Àyẹ̀wò dá a padà: {{reason}}",
@@ -303,6 +317,11 @@ export const board: Translated = {
     elsewhere: "Bot tó ń yẹ̀ ẹ́ wò gbọ́dọ̀ wà lórí kọ̀ǹpútà kan náà pẹ̀lú iṣẹ́ náà.",
     lines: "Kọ́kọ́ sọ ìgbà tó máa parí. Láìsí kókó kan, kò sí ohun tí a lè yẹ̀ wò.",
     checks: "{{bot}} máa yẹ̀ ẹ́ wò kó tó parí",
+    given: {
+      whole: "Gbogbo ohun tí iṣẹ́ náà béèrè ni a ti ṣe, kò sí ohun tó ṣẹ́ kù.",
+      outside: "Ohun tó ń jáde síta péye, ó sì ti dé ọ̀dọ̀ èèyàn tàbí ibi tó yẹ.",
+      numbers: "A lè tọpa nọ́ńbà kọ̀ọ̀kan dé orísun rẹ̀, àròpọ̀ àti ìwọ̀n sì tọ́.",
+    },
     unable:
       "Bot tó yẹ kó yẹ èyí wò kò lè ṣe é báyìí. Yan òmíràn ní “Ṣàtúnṣe”, tàbí má yan ẹnikẹ́ni.",
     how: "Bí àyẹ̀wò rẹ̀ ṣe lọ",
@@ -319,5 +338,6 @@ export const board: Translated = {
     asked: "Ń dúró dè ọ́",
     loop: "Ìdí kan náà ló ń dá a dúró léraléra",
     failed: "Kò lè parí rẹ̀, kò sì gbìyànjú mọ́",
+    refused: "Olùpèsè AI kò gba iṣẹ́ náà",
   },
 };

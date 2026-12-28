@@ -899,6 +899,20 @@ export const settings: Translated = {
         "Tento server už dlho nedostal nové oznámenie o aktualizáciách. Dôvod nájdete v časti Nastavenia > Server.",
     },
   },
+  hermesCheck: {
+    works: "Skontrolované: správa aj rutina fungujú",
+    chats: "Skontrolované: rutina funguje, správa nie",
+    routines: "Skontrolované: správa funguje, rutina nie",
+    chatsAndRoutines: "Skontrolované: správa ani rutina nefungujú",
+    waiting: "Správa a rutina sa čoskoro vyskúšajú",
+    running: "Skúša sa správa a rutina…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, skontrolované: {{when}}",
+    messageSaid: "Odpoveď Hermesu o správe: {{reason}}",
+    routineSaid: "Odpoveď Hermesu o rutine: {{reason}}",
+    next: "Práca, ktorú to zastavuje, čaká. Na stránke „Pre vás“ to môžete skontrolovať znova.",
+    cost: "Po každej aktualizácii Hermesu dostane váš hlavný Bot jednu krátku správu a spustí jednu rutinu, ktorá nič neposiela. Každá stojí ako jeden malý ťah.",
+  },
   hermesUpdate: {
     start: "Aktualizovať",
     startUntested: "Aj tak aktualizovať",
@@ -977,6 +991,38 @@ export const settings: Translated = {
     done: "Rozumiem",
     open: "Otvoriť",
     notes: {
+      newName: {
+        title: "Novogent sa teraz volá Helpovi",
+        body: "Zmenil sa iba názov. Vaše Boty, čety, súbory aj nastavenia sú rovnaké. V telefóne nainštalujte aplikáciu Helpovi a znova sa prihláste.",
+      },
+      botsAfterRestart: {
+        title: "Boty sa po reštarte vrátia",
+        body: "Reštart alebo systémová aktualizácia počítača mohli odrezať všetky Boty. Vaše Boty teraz zostávajú pripojené.",
+      },
+      nextStep: {
+        title: "Zaostávajúci cieľ dostane ďalší krok",
+        body: "Bot, ktorý za cieľ zodpovedá, hľadá prácu, ktorá ho posunie, alebo sa spýta vás. Cieľ môžete kedykoľvek prevziať.",
+      },
+      secondLook: {
+        title: "Dôležitú prácu skontroluje ešte niekto",
+        body: "Čísla, podľa ktorých sa ľudia rozhodujú, a poštu, ktorá odchádza z firmy, skontroluje pred dokončením úlohy iný Bot. Kontrolu môžete z úlohy odobrať.",
+      },
+      leftToBot: {
+        title: "Koniec stále tej istej otázky",
+        body: "Po piatich jednoduchých „áno“ na jeden druh otázky stránka „Pre vás“ ponúkne, že ju na 90 dní prenechá Botovi.",
+      },
+      undoInChat: {
+        title: "Vrátenie zmeny súboru priamo v čete",
+        body: "Vrátenie späť je teraz pri odpovedi, ktorá zmenila súbor alebo stránku.",
+      },
+      asksLess: {
+        title: "Pozrite sa, či sa vás Boty pýtajú menej",
+        body: "Týždeň po týždni uvidíte, koľko otázok Bot položil a koľko jeho práce sa vrátilo na úpravu.",
+      },
+      phoneCatchesUp: {
+        title: "Aplikácia v telefóne dokáže viac",
+        body: "Plánujte karty, spúšťajte rutiny podľa udalostí, spravujte ľudí, poštu a pamäť a komentujte súbory z telefónu.",
+      },
       quietTopics: {
         title: "Tiché témy sa samy odkladajú",
         body: "Téma, do ktorej 30 dní nikto nepísal, sa presunie do archívu. Pripnuté témy a tie s otvorenou prácou zostávajú. Keď do archivovanej napíšete, vráti sa.",

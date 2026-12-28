@@ -900,6 +900,20 @@ export const settings: Translated = {
         "Ta strežnik že dolgo ni prejel svežega obvestila o posodobitvah. Razlog je naveden pod Nastavitve > Strežnik.",
     },
   },
+  hermesCheck: {
+    works: "Preverjeno: sporočilo in rutina delujeta",
+    chats: "Preverjeno: rutina deluje, sporočilo ne",
+    routines: "Preverjeno: sporočilo deluje, rutina ne",
+    chatsAndRoutines: "Preverjeno: sporočilo in rutina ne delujeta",
+    waiting: "Kmalu bosta preizkušena sporočilo in rutina",
+    running: "Preizkušanje sporočila in rutine…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, preverjeno: {{when}}",
+    messageSaid: "Hermes o sporočilu sporoča: {{reason}}",
+    routineSaid: "Hermes o rutini sporoča: {{reason}}",
+    next: "Delo, ki ga to ustavi, čaka. Na strani »Za vas« lahko preverite znova.",
+    cost: "Po vsaki posodobitvi Hermesa vaš glavni Bot dobi eno kratko sporočilo in zažene eno rutino, ki ničesar ne pošlje. Vsako od tega stane en majhen krog dela.",
+  },
   hermesUpdate: {
     start: "Posodobi",
     startUntested: "Vseeno posodobi",
@@ -979,6 +993,38 @@ export const settings: Translated = {
     done: "Razumem",
     open: "Odpri",
     notes: {
+      newName: {
+        title: "Novogent se zdaj imenuje Helpovi",
+        body: "Spremenilo se je samo ime. Vaši Boti, klepeti, datoteke in nastavitve so enaki. Na telefon namestite aplikacijo Helpovi in se znova prijavite.",
+      },
+      botsAfterRestart: {
+        title: "Boti se po vnovičnem zagonu vrnejo",
+        body: "Po vnovičnem zagonu ali sistemski posodobitvi računalnika so bili lahko vsi Boti nedosegljivi. Zdaj vaši Boti ostanejo povezani.",
+      },
+      nextStep: {
+        title: "Cilj, ki zaostaja, dobi naslednji korak",
+        body: "Bot, ki je odgovoren za cilj, poišče delo, ki ga premakne naprej, ali vpraša vas. Cilj lahko kadar koli prevzamete.",
+      },
+      secondLook: {
+        title: "Pomembno delo dobi drugi pregled",
+        body: "Drugi Bot preveri številke, po katerih ljudje ukrepajo, in pošto, ki gre iz podjetja, preden je naloga končana. Preverjanje lahko z naloge odstranite.",
+      },
+      leftToBot: {
+        title: "Nehajte odgovarjati na isto vprašanje",
+        body: "Po petih preprostih odgovorih »da« na isto vrsto vprašanja vam stran »Za vas« ponudi, da to za 90 dni prepustite Botu.",
+      },
+      undoInChat: {
+        title: "Razveljavite spremembo datoteke v klepetu",
+        body: "Gumb »Razveljavi« je zdaj ob odgovoru, ki je spremenil datoteko ali stran.",
+      },
+      asksLess: {
+        title: "Preverite, ali vas Boti sprašujejo manj",
+        body: "Teden za tednom spremljajte, koliko vprašanj je zastavil Bot in koliko njegovega dela je bilo vrnjenega.",
+      },
+      phoneCatchesUp: {
+        title: "Telefonska aplikacija zmore več",
+        body: "S telefona načrtujte kartice, zaganjajte rutine ob dogodkih, upravljajte ljudi, pošto in spomin ter komentirajte datoteke.",
+      },
       quietTopics: {
         title: "Mirne teme se pospravijo same",
         body: "Tema, v katero 30 dni nihče ni pisal, gre v arhiv. Pripete in tiste z odprtim delom ostanejo. Pišite v arhivirano in spet je tu.",

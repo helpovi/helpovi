@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Kirjoita vastauksesi",
     send: "Lähetä",
     skip: "Ohita",
+    stillOpen: "Yhä avoinna",
+    letGo: "Kysymys on suljettu.",
+    open: "Vielä avoimet kysymykset, kysyjä: {{name}}",
   },
   secret: {
     title: "{{name}} tarvitsee avaimen",

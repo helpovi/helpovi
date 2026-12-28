@@ -206,6 +206,7 @@ export const chat: Translated = {
       back: "חזרה כמתוכנן: {{label}}",
       deadline: "הזמן נגמר ולא קרה כלום: {{label}}",
       gone: "זה כבר לא יכול לקרות: {{label}}",
+      answered: "נענתה מאוחר יותר: {{label}}",
     },
   },
   carry: {
@@ -226,6 +227,10 @@ export const chat: Translated = {
       uncertain:
         "הפעלה מחדש קטעה את התשובה. ייתכן שהשלב האחרון כבר בוצע: {{step}}. בדקו אותו קודם, ואז הבוט {{name}} יוכל להמשיך.",
       gaveUp: "הפעלות מחדש קטעו את התשובה שוב ושוב, ולכן הבוט {{name}} הפסיק לנסות.",
+    },
+    announced: {
+      goesOn: "הבוט {{name}} ציין את הצעד הבא ועצר. הוא ימשיך מעצמו בעוד רגע.",
+      stopped: "נעצר לפני שהסתיים.",
     },
   },
   backup: {
@@ -290,6 +295,7 @@ export const chat: Translated = {
     decision: "התקבלה החלטה",
     answer: "תשובה בוטלה",
     carry: "המשך התשובה שנעצרה",
+    announced: "המשיך מעצמו",
     wait: "המתנה בצ׳אט הזה הסתיימה",
     mail: "הגיע אימייל",
     plan: "כל חלקי התוכנית נעצרו",
@@ -315,6 +321,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "נכשלה",
+    refused: "שירות הבינה המלאכותית דחה את ההרצה הזאת",
     noResult: "הסתיימה בלי תוצאה",
     needsYou_one: "החלטה אחת ממתינה לכם",
     needsYou_two: "שתי החלטות ממתינות לכם",
@@ -336,6 +343,7 @@ export const chat: Translated = {
     untitled: "החלטה",
     result: "תוצאה",
     reason: "הודעה מ-Hermes: {{reason}}",
+    refusedReason: "שירות הבינה המלאכותית ענה: {{reason}}",
     openRoutine: "פתיחת השגרה",
     gone: "פרטי ההרצה הזאת כבר לא זמינים.",
   },
@@ -1065,6 +1073,9 @@ export const chat: Translated = {
     board: "פתיחת לוח המשימות",
   },
   tray: {
+    waits_one: "אחד ממתין",
+    waits_two: "שניים ממתינים",
+    waits_other: "{{count}} ממתינים",
     lead: "ראש הצוות",
     leadsTeam_one: "מוביל צוות של בוט אחד",
     leadsTeam_two: "מוביל צוות של שני בוטים",

@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "无法标为未读，请重试。",
   markedUnread: "已标为未读",
   more: "{{name}} 的更多操作",
+  teamLead: "团队负责人：{{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "思考中…",

@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Nie udało się oznaczyć jako nieprzeczytane. Spróbuj ponownie.",
   markedUnread: "oznaczone jako nieprzeczytane",
   more: "Więcej opcji: {{name}}",
+  teamLead: "Lider zespołu: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Myśli…",

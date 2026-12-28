@@ -467,6 +467,8 @@ export const files: Translated = {
     others: "Ook opgeleverd",
     othersNote: "Bestanden met bijna dezelfde naam die de Bot op een andere plek bewaarde.",
     use: "Deze versie gebruiken",
+    changed: "De Bot heeft dit bestand gewijzigd.",
+    undoNamed: "Ongedaan maken wat de Bot in {{name}} heeft gewijzigd",
     used: "Deze versie is weer in gebruik. De vorige blijft in de lijst.",
     showInChat: "In chat tonen",
     options: "Meer voor dit bestand",

@@ -221,6 +221,7 @@ export const chat: Translated = {
       back: "Возвращение по плану: {{label}}",
       deadline: "Время вышло, ничего не произошло: {{label}}",
       gone: "Этого уже не может произойти: {{label}}",
+      answered: "Ответ дан позже: {{label}}",
     },
   },
   carry: {
@@ -242,6 +243,11 @@ export const chat: Translated = {
         "Прервано перезапуском. Последний шаг мог уже выполниться: {{step}}. Сначала проверьте, потом {{name}} сможет продолжить.",
       gaveUp:
         "Перезапуски снова и снова прерывали этот ответ, поэтому {{name}} больше не пытается.",
+    },
+    announced: {
+      goesOn:
+        "{{name}} называет следующий шаг и останавливается. Через мгновение работа продолжится сама.",
+      stopped: "Остановлено до завершения.",
     },
   },
   backup: {
@@ -311,6 +317,7 @@ export const chat: Translated = {
     decision: "Решение принято",
     answer: "Ответ отозван",
     carry: "Продолжает прерванный ответ",
+    announced: "Работа продолжилась сама",
     wait: "Ожидание в этом чате закончилось",
     mail: "Пришло письмо",
     plan: "Все части плана остановились",
@@ -337,6 +344,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Ошибка",
+    refused: "ИИ-сервис отклонил этот запуск",
     noResult: "Закончился без результата",
     needsYou_one: "Ждёт вас: {{count}}",
     needsYou_few: "Ждут вас: {{count}}",
@@ -359,6 +367,7 @@ export const chat: Translated = {
     untitled: "Решение",
     result: "Результат",
     reason: "Сообщение от Hermes: {{reason}}",
+    refusedReason: "Ответ ИИ-сервиса: {{reason}}",
     openRoutine: "Открыть сценарий",
     gone: "Подробности этого запуска уже недоступны.",
   },
@@ -1112,6 +1121,10 @@ export const chat: Translated = {
     board: "Открыть доску",
   },
   tray: {
+    waits_one: "{{count}} ждёт",
+    waits_few: "{{count}} ждут",
+    waits_many: "{{count}} ждут",
+    waits_other: "{{count}} ждут",
     lead: "Руководитель команды",
     leadsTeam_one: "Руководит командой из {{count}} участника",
     leadsTeam_few: "Руководит командой из {{count}} участников",

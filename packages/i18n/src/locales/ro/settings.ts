@@ -901,6 +901,20 @@ export const settings: Translated = {
         "Acest server nu a mai primit de mult timp un anunț nou despre actualizări. Vezi motivul în Setări > Server.",
     },
   },
+  hermesCheck: {
+    works: "Verificat: un mesaj și o rutină funcționează",
+    chats: "Verificat: o rutină funcționează, un mesaj nu",
+    routines: "Verificat: un mesaj funcționează, o rutină nu",
+    chatsAndRoutines: "Verificat: un mesaj și o rutină nu funcționează",
+    waiting: "Un mesaj și o rutină vor fi încercate în curând",
+    running: "Se încearcă un mesaj și o rutină…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, verificat: {{when}}",
+    messageSaid: "Ce a spus Hermes despre mesaj: {{reason}}",
+    routineSaid: "Ce a spus Hermes despre rutină: {{reason}}",
+    next: "Munca oprită de aceasta așteaptă. În Pentru tine poți verifica din nou.",
+    cost: "După fiecare actualizare Hermes, Botul principal primește un mesaj scurt și rulează o rutină care nu trimite nimic. Fiecare costă un răspuns mic.",
+  },
   hermesUpdate: {
     start: "Actualizează",
     startUntested: "Actualizează oricum",
@@ -977,6 +991,38 @@ export const settings: Translated = {
     done: "Am înțeles",
     open: "Deschide",
     notes: {
+      newName: {
+        title: "Novogent este acum Helpovi",
+        body: "S-a schimbat doar numele. Boții, conversațiile, fișierele și setările sunt aceleași. Pe telefon, instalează aplicația Helpovi și conectează-te din nou.",
+      },
+      botsAfterRestart: {
+        title: "Boții revin după o repornire",
+        body: "O repornire sau o actualizare de sistem a computerului putea lăsa toți Boții de neatins. Acum Boții tăi rămân conectați.",
+      },
+      nextStep: {
+        title: "Un obiectiv rămas în urmă primește pasul următor",
+        body: "Botul care răspunde de obiectiv caută munca ce îl duce mai departe sau te întreabă. Poți prelua un obiectiv oricând.",
+      },
+      secondLook: {
+        title: "Munca importantă primește o a doua privire",
+        body: "Alt Bot verifică cifrele pe care se bazează oamenii și e-mailurile care pleacă din companie înainte ca sarcina să fie gata. Poți scoate verificarea dintr-o sarcină.",
+      },
+      leftToBot: {
+        title: "Nu mai răspunde la aceeași întrebare",
+        body: "După cinci răspunsuri „da” directe la același tip de întrebare, Pentru tine îți propune să o lași Botului timp de 90 de zile.",
+      },
+      undoInChat: {
+        title: "Anulează o modificare de fișier în conversație",
+        body: "Anulează este acum lângă răspunsul care a modificat un fișier sau o pagină.",
+      },
+      asksLess: {
+        title: "Vezi dacă Boții te întreabă mai puțin",
+        body: "Săptămână de săptămână, vezi câte întrebări a pus un Bot și cât din munca lui a fost trimisă înapoi.",
+      },
+      phoneCatchesUp: {
+        title: "Aplicația de telefon face mai mult",
+        body: "De pe telefon planifici carduri, pornești rutine la evenimente, administrezi persoane, e-mail și memorie și comentezi fișiere.",
+      },
       quietTopics: {
         title: "Subiectele liniștite se retrag automat",
         body: "Un subiect în care nu a scris nimeni de 30 de zile trece în arhivă. Subiectele fixate și cele cu muncă deschisă rămân. Scrie într-unul arhivat și revine.",

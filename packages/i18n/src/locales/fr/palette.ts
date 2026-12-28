@@ -43,7 +43,7 @@ export const palette: Translated = {
       apps: "applications outils programmes applis",
       plan: "configuration construire structure brouillon",
       templates: "prêt à l’emploi exemples démarrer",
-      usage: "tokens coût par type de travail à vérifier",
+      usage: "tokens coût par type de travail à vérifier semaine par semaine",
       activity: "qui a travaillé quand récemment chronologie demandé",
     },
     section: {
@@ -51,7 +51,7 @@ export const palette: Translated = {
       account: "profil nom image e-mail mail courriel thème déconnexion",
       company: "entreprise nom logo couleur déplacer",
       models: "ia service clé fournisseur abonnement réflexion",
-      notifications: "alertes push son messages",
+      notifications: "alertes push son messages serveur éteint",
       security: "connexion mot de passe clé d’accès appareils code",
       remoteAccess: "extérieur adresse internet tunnel domaine téléphone",
       backups: "sauvegarde restaurer copie clé de récupération",
@@ -149,7 +149,8 @@ export const palette: Translated = {
     newRoutine: "planifier programmer ajouter créer",
     memory: "mémoire souvenirs retenir se souvenir oublier",
     abilities: "compétences outils capacités savoir-faire",
-    connections: "services intégrations connecter connexion connecteur",
+    connections:
+      "services intégrations connecter connexion connecteur ma boîte mail e-mail courriel",
     passwords: "identifiants connexions cartes adresses",
     mail: "e-mail mail courriel transférer boîte de réception boîte mail",
     meetings: "appel google meet résumé décisions compte rendu",

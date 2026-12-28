@@ -155,15 +155,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Kò tíì sí Bot rẹ tó ní àpótí ímeèlì. Kọ́kọ́ so ọ̀kan pọ̀.",
-      ask: "Kò tíì sí Bot rẹ tó ní àpótí ímeèlì. Sọ fún olùdarí ibi iṣẹ́ yìí kan kó so ọ̀kan pọ̀.",
+      ask: "Kò tíì sí Bot rẹ tó ní àpótí ímeèlì. Sọ fún olùdarí kó fún ọ ní ìyọ̀ǹda láti ṣàkóso ọ̀kan nínú wọn, lẹ́yìn náà so tìrẹ pọ̀.",
       open: "Ṣí ìsopọ̀",
       notOwn:
         "Helpovi kò lè mọ̀ bóyá {{mailbox}} jẹ́ tìrẹ, ẹni tó wọlé sínú àpótí ímeèlì nìkan ló sì lè gbà kó di kíkà. Tó bá jẹ́ tìrẹ, yọ ọ́ kúrò ní Ìsopọ̀, kí ìwọ fúnra rẹ sì tún wọlé.",
       notOwnAsk:
-        "Ẹlòmíràn ló wọlé sínú àpótí ímeèlì tí àwọn Bot rẹ ń lò, ẹni náà nìkan ló sì lè gbà kó di kíkà. Àwọn olùdarí ibi iṣẹ́ yìí ló ń so àpótí ímeèlì pọ̀.",
+        "Ẹlòmíràn ló wọlé sínú àpótí ímeèlì tí àwọn Bot rẹ ń lò, ẹni náà nìkan ló sì lè gbà kó di kíkà. Sọ fún olùdarí kó fún ọ ní ìyọ̀ǹda láti ṣàkóso Bot kan, lẹ́yìn náà so tìrẹ pọ̀.",
+      notOwnConnect:
+        "Ẹlòmíràn ló wọlé sínú àpótí ímeèlì tí àwọn Bot rẹ ń lò, ẹni náà nìkan ló sì lè gbà kó di kíkà. So tìrẹ pọ̀ lábẹ́ Ìsopọ̀.",
       nameless:
         "Bot rẹ ní àpótí ímeèlì mélòó kan. Fún {{mailbox}} ní orúkọ ní Ìsopọ̀, kó lè ka èyí tó tọ́.",
+      namelessAsk:
+        "Bot rẹ ní ọ̀pọ̀ àpótí ímeèlì, {{mailbox}} kò sì ní orúkọ. Yọ ọ́ kúrò nísàlẹ̀, lẹ́yìn náà tún so ó pọ̀ pẹ̀lú orúkọ.",
       signIn: "Ìwọlé sí {{mailbox}} ti parí. Tún wọlé ní Ìsopọ̀.",
+      signInAsk:
+        "Ìwọlé sí {{mailbox}} ti parí. Láti tún wọlé, o nílò ìyọ̀ǹda láti ṣàkóso Bot náà. Béèrè rẹ̀ lọ́wọ́ olùdarí.",
     },
     reading: "Ń ka ìfọ̀rọ̀wérọ̀ {{count}}, ó pọ̀ jù. O lè kúrò lójú ìwé yìí.",
     read_other: "Ó ti ka ìfọ̀rọ̀wérọ̀ {{count}} láti inú {{mailbox}}",

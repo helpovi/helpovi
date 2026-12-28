@@ -91,7 +91,10 @@ export const connections: Translated = {
       unavailable: "Šiame „Hermes“ kasdienės programėlės išjungtos.",
       signIn:
         "„Nous Research“ pirma prašo prisijungti. Nustatymų puslapyje „Modeliai“ prijunkite „Nous Research“ paskyrą ir bandykite dar kartą.",
+      signInAsk:
+        "„Nous Research“ pirmiausia prašo prisijungti, o tai gali tik savininkas. Paprašykite savininko puslapyje Nustatymai > Modeliai prijungti „Nous Research“ paskyrą ir bandykite dar kartą.",
       nameTaken: "Šį pavadinimą jau turi kita paskyra. Pasirinkite kitą.",
+      busy: "Šiuo metu kažkas kitas jungiasi prie šios programėlės. Bandykite dar kartą maždaug po dešimties minučių.",
       failed: "Nepavyko. Bandykite po kurio laiko.",
     },
     accounts: "Paskyros",
@@ -125,6 +128,19 @@ export const connections: Translated = {
       change: "Keičia",
       delete: "Trina",
       maybe: "Gali ką nors pakeisti",
+    },
+    own: {
+      connect: "Prijungti mano pašto dėžutę",
+      title: "Kas gali naudoti jūsų pašto dėžutę",
+      who: "Jei ją prijungsite čia, savininkai galės ją matyti ir naudoti. Taip pat visi, kurie gali naudoti Botą {{name}} ar kitą Botą tame pačiame kompiuteryje, ir patys tie Botai. Per Botą jie gali skaityti jūsų laiškus ir siųsti laiškus jūsų vardu.",
+      off: "Jūs ir savininkai galite ją bet kada pašalinti. Ją rasite čia ir puslapyje Nustatymai > Kaip rašote.",
+      goOn: "Tęsti prisijungimą",
+      leave: "Atšaukti",
+      list: "Jūsų prijungtos pašto dėžutės",
+      unread:
+        "Vienos jūsų prijungtos pašto dėžutės šiuo metu nepavyksta perskaityti, todėl jos čia gali nebūti.",
+      listNote:
+        "Jomis gali naudotis savininkai, visi, kurie gali naudoti Botą tame pačiame kompiuteryje, ir tie Botai.",
     },
     direct: "„{{app}}“ galima prijungti ir be „Nous Research“, tik Botui {{name}}.",
     directOpen: "Prijungti tiesiogiai",

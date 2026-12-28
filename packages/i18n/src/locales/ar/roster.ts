@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "تعذّر وضع علامة غير مقروء. حاول مرة أخرى.",
   markedUnread: "عليها علامة غير مقروء",
   more: "المزيد من خيارات {{name}}",
+  teamLead: "قائد الفريق: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "يفكّر…",

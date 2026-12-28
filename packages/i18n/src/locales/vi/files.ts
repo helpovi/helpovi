@@ -455,6 +455,8 @@ export const files: Translated = {
     others: "Cũng đã giao",
     othersNote: "Các tệp có tên gần giống mà Bot lưu ở chỗ khác.",
     use: "Dùng phiên bản này",
+    changed: "Bot đã thay đổi tệp này.",
+    undoNamed: "Hoàn tác thay đổi của Bot trong {{name}}",
     used: "Phiên bản này lại được dùng. Phiên bản trước đó vẫn ở trong danh sách.",
     showInChat: "Hiện trong đoạn chat",
     options: "Tùy chọn khác cho tệp này",

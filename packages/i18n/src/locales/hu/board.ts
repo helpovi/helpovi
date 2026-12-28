@@ -65,6 +65,18 @@ export const board: Translated = {
     hours_other: "{{count}} órája csendes",
     looking: "{{quiet}}, {{bot}} megnézi",
   },
+  ceiling: {
+    label: "Használjon annyit, amennyire szüksége van",
+    hint: "Különben azt a Botot, amelyik ezen a feladaton sokkal többet használ, mint a többin, egyszer leállítjuk, és a felette álló Bot onnan folytatja.",
+    lifted: "Ez a feladat annyit használhat, amennyire szüksége van",
+    back: "Ha a szokásosnál sokkal többet használ, ez a feladat újra leállítható",
+    stopped:
+      "{{bot}} Bot egyszer le lett állítva. Ezen a feladaton {{used}} tokent használt el, a feladatai pedig általában ennyit kérnek: {{usual}}.",
+    stoppedEarly:
+      "{{bot}} Bot egyszer le lett állítva. Ezen a feladaton {{used}} tokent használt el, sokkal többet, mint amennyit egy feladat általában kér.",
+    handedUp: "{{bot}} az eddig elkészültekkel folytatja.",
+    goesOn: "A munka az eddig elkészültekkel folytatódik.",
+  },
   untouched: {
     line_one: "Egy hete senki sem nyúlt hozzá",
     line_other: "{{count}} hete senki sem nyúlt hozzá",
@@ -270,8 +282,10 @@ export const board: Translated = {
     reclaimed: "Visszavéve",
     failed: "Egy próbálkozás nem sikerült: {{reason}}",
     failedPlain: "Egy próbálkozás nem sikerült",
+    failedRefused: "Az AI-szolgáltatás elutasított egy próbálkozást: {{reason}}",
     gaveUp: "Feladta: {{reason}}",
     gaveUpPlain: "Feladta",
+    gaveUpRefused: "A próbálkozás leállt, az AI-szolgáltatás elutasít: {{reason}}",
     waits: "Másik feladatra vár: {{reason}}",
     waitsPlain: "Másik feladatra vár",
     sentBack: "Az ellenőrzés visszaküldte: {{reason}}",
@@ -323,6 +337,12 @@ export const board: Translated = {
     elsewhere: "Az ellenőrző Botnak ugyanazon a számítógépen kell lennie, mint a feladatnak.",
     lines: "Előbb írd le, mikor kész. Pont nélkül nincs mit ellenőrizni.",
     checks: "{{bot}} ellenőrzi, mielőtt kész lesz",
+    given: {
+      whole: "Minden elkészült, amit a feladat kér, és semmi nem maradt ki.",
+      outside: "Ami kimegy, az helyes, és a megfelelő emberhez vagy helyre jutott.",
+      numbers:
+        "Minden szám visszakövethető a forrásáig, és az összegek és mértékegységek helyesek.",
+    },
     unable:
       "A Bot, akinek ezt ellenőriznie kellene, most nem tudja. A „Szerkesztés” alatt válassz másikat, vagy senkit.",
     how: "Hogyan ellenőrizték",
@@ -339,5 +359,6 @@ export const board: Translated = {
     asked: "Rád vár",
     loop: "Mindig ugyanazért akad el",
     failed: "Nem tudta befejezni, és feladta",
+    refused: "Az AI-szolgáltatás elutasította a munkát",
   },
 };

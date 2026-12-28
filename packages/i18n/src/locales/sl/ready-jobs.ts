@@ -168,15 +168,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Noben od vaših Botov še nima nabiralnika. Najprej enega povežite.",
-      ask: "Noben od vaših Botov še nima nabiralnika. Prosite lastnika tega delovnega prostora, naj ga poveže.",
+      ask: "Noben od vaših Botov še nima nabiralnika. Prosite lastnika za pravico do upravljanja enega od njih, nato povežite svojega.",
       open: "Odpri povezave",
       notOwn:
         "Helpovi ne more ugotoviti, da je {{mailbox}} vaš, prebrati pa ga lahko dovoli samo tisti, ki se je prijavil vanj. Če je vaš, ga odstranite pod »Povezave« in se prijavite sami.",
       notOwnAsk:
-        "V nabiralnik, ki ga uporabljajo vaši Boti, se je prijavil nekdo drug in le ta oseba lahko dovoli branje. Nabiralnike povezujejo lastniki tega delovnega prostora.",
+        "V nabiralnik, ki ga uporabljajo vaši Boti, se je prijavil nekdo drug in le ta oseba lahko dovoli branje. Prosite lastnika za pravico do upravljanja Bota, nato povežite svojega.",
+      notOwnConnect:
+        "V nabiralnik, ki ga uporabljajo vaši Boti, se je prijavil nekdo drug in le ta oseba lahko dovoli branje. Svojega povežite na strani »Povezave«.",
       nameless:
         "Vaš Bot ima več nabiralnikov. Nabiralniku {{mailbox}} pod »Povezave« dajte ime, da se prebere pravi.",
+      namelessAsk:
+        "Vaš Bot ima več nabiralnikov, {{mailbox}} pa nima imena. Spodaj ga odstranite in ga nato znova povežite z imenom.",
       signIn: "Prijava v {{mailbox}} je potekla. Znova se prijavite pod »Povezave«.",
+      signInAsk:
+        "Prijava v {{mailbox}} je potekla. Za vnovično prijavo potrebujete pravico do upravljanja Bota. Prosite lastnika zanjo.",
     },
     reading: "Branje pogovorov, največ: {{count}}. To stran lahko zapustite.",
     read_one: "Prebran je {{count}} pogovor iz nabiralnika {{mailbox}}",

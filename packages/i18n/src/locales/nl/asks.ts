@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Typ je antwoord",
     send: "Versturen",
     skip: "Overslaan",
+    stillOpen: "Nog open",
+    letGo: "De vraag is gesloten.",
+    open: "Vragen van {{name}} die nog openstaan",
   },
   secret: {
     title: "{{name}} heeft een sleutel nodig",

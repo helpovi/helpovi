@@ -221,6 +221,7 @@ export const chat: Translated = {
       back: "Voltou como previsto: {{label}}",
       deadline: "O tempo acabou e nada aconteceu: {{label}}",
       gone: "Isto já não pode acontecer: {{label}}",
+      answered: "Respondida mais tarde: {{label}}",
     },
   },
   carry: {
@@ -242,6 +243,10 @@ export const chat: Translated = {
         "Interrompida por um reinício. O último passo pode já ter sido feito: {{step}}. Verifica primeiro e depois {{name}} pode continuar.",
       gaveUp:
         "Os reinícios interromperam esta resposta vezes sem conta, por isso {{name}} deixou de tentar.",
+    },
+    announced: {
+      goesOn: "{{name}} indicou o próximo passo e parou. Daqui a pouco continua por conta própria.",
+      stopped: "Parou antes de terminar.",
     },
   },
   backup: {
@@ -309,6 +314,7 @@ export const chat: Translated = {
     decision: "Foi tomada uma decisão",
     answer: "Uma resposta foi retirada",
     carry: "A continuar a resposta que parou",
+    announced: "Continuou por conta própria",
     wait: "Terminou uma espera nesta conversa",
     mail: "Chegou um email",
     plan: "Todas as partes de um plano pararam",
@@ -334,6 +340,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Falhou",
+    refused: "O serviço de IA recusou esta execução",
     noResult: "Terminou sem resultado",
     needsYou_one: "Precisa de ti: {{count}}",
     needsYou_many: "Precisam de ti: {{count}}",
@@ -355,6 +362,7 @@ export const chat: Translated = {
     untitled: "Uma decisão",
     result: "Resultado",
     reason: "Mensagem do Hermes: {{reason}}",
+    refusedReason: "Mensagem do serviço de IA: {{reason}}",
     openRoutine: "Abrir rotina",
     gone: "Já não é possível ler os detalhes desta execução.",
   },
@@ -1085,6 +1093,9 @@ export const chat: Translated = {
     board: "Abrir quadro",
   },
   tray: {
+    waits_one: "{{count}} à espera",
+    waits_many: "{{count}} à espera",
+    waits_other: "{{count}} à espera",
     lead: "Responsável da equipa",
     leadsTeam: "Lidera uma equipa de {{count}}",
     ownTeam: "Reportam a este Bot",

@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Nu s-a putut marca drept necitit. Încearcă din nou.",
   markedUnread: "marcat ca necitit",
   more: "Mai multe opțiuni pentru {{name}}",
+  teamLead: "Coordonatorul echipei: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Se gândește…",

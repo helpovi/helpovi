@@ -894,6 +894,20 @@ export const settings: Translated = {
         "Ez a szerver régóta nem kapott friss értesítést a frissítésekről. Itt látod, miért: Beállítások > Szerver.",
     },
   },
+  hermesCheck: {
+    works: "Ellenőrizve: az üzenet és a rutin működik",
+    chats: "Ellenőrizve: a rutin működik, az üzenet nem",
+    routines: "Ellenőrizve: az üzenet működik, a rutin nem",
+    chatsAndRoutines: "Ellenőrizve: sem az üzenet, sem a rutin nem működik",
+    waiting: "Hamarosan kipróbálunk egy üzenetet és egy rutint",
+    running: "Egy üzenet és egy rutin kipróbálása…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, ellenőrizve: {{when}}",
+    messageSaid: "A Hermes válasza az üzenetre: {{reason}}",
+    routineSaid: "A Hermes válasza a rutinra: {{reason}}",
+    next: "Az emiatt leállt munkák várnak. A „Neked” oldalon újra ellenőrizheted.",
+    cost: "A Hermes minden frissítése után a fő Botod kap egy rövid üzenetet, és lefuttat egy rutint, amely semmit nem küld. Mindkettő egy kis körbe kerül.",
+  },
   hermesUpdate: {
     start: "Frissítés",
     startUntested: "Frissítés mindenképp",
@@ -968,6 +982,38 @@ export const settings: Translated = {
     done: "Értem",
     open: "Megnyitás",
     notes: {
+      newName: {
+        title: "A Novogent új neve Helpovi",
+        body: "Csak a név változott. A Botjaid, a csevegések, a fájlok és a beállítások ugyanazok. A telefonon telepítsd a Helpovi alkalmazást, és jelentkezz be újra.",
+      },
+      botsAfterRestart: {
+        title: "A Botok visszatérnek újraindítás után",
+        body: "A számítógép újraindítása vagy rendszerfrissítése után előfordulhatott, hogy egyik Bot sem volt elérhető. Mostantól a Botjaid kapcsolatban maradnak.",
+      },
+      nextStep: {
+        title: "A lemaradó cél megkapja a következő lépését",
+        body: "A célért felelős Bot olyan munkát keres, amely előreviszi, vagy megkérdez téged. A célt bármikor átveheted.",
+      },
+      secondLook: {
+        title: "A fontos munkát még egyszer átnézik",
+        body: "Mielőtt egy feladat elkészül, egy másik Bot ellenőrzi a számokat, amelyek alapján emberek cselekszenek, és a céget elhagyó leveleket. Az ellenőrzést leveheted a feladatról.",
+      },
+      leftToBot: {
+        title: "Ne válaszolj többé ugyanarra a kérdésre",
+        body: "Öt egyszerű igen után ugyanarra a kérdésfajtára a „Neked” oldal felajánlja, hogy 90 napra a Botra bízod.",
+      },
+      undoInChat: {
+        title: "Fájlmódosítás visszavonása a csevegésben",
+        body: "A Visszavonás gomb mostantól annál a válasznál van, amely a fájlt vagy az oldalt módosította.",
+      },
+      asksLess: {
+        title: "Nézd meg, kérdeznek-e tőled kevesebbet a Botok",
+        body: "Hétről hétre látod, hány kérdést tett fel egy Bot, és mennyi munkáját küldték vissza.",
+      },
+      phoneCatchesUp: {
+        title: "A telefonos alkalmazás többet tud",
+        body: "A telefonodról tervezhetsz kártyákat, indíthatsz rutinokat eseményekre, kezelheted az embereket, a leveleket és a memóriát, és megjegyzést fűzhetsz fájlokhoz.",
+      },
       quietTopics: {
         title: "A csendes témák maguktól archiválódnak",
         body: "Az a téma, amelybe 30 napja senki sem írt, az archívumba kerül. A kitűzött és a nyitott munkát tartalmazó témák maradnak. Ha egy archiváltba írsz, visszakerül.",

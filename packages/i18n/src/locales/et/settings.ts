@@ -884,6 +884,20 @@ export const settings: Translated = {
         "See server pole ammu ühtegi värsket uuendusteadet saanud. Põhjuse leiad siit: Seaded > Server.",
     },
   },
+  hermesCheck: {
+    works: "Kontrollitud: sõnum ja rutiin töötavad",
+    chats: "Kontrollitud: rutiin töötab, sõnum mitte",
+    routines: "Kontrollitud: sõnum töötab, rutiin mitte",
+    chatsAndRoutines: "Kontrollitud: sõnum ja rutiin ei tööta",
+    waiting: "Sõnumit ja rutiini proovitakse peagi",
+    running: "Sõnumi ja rutiini proovimine…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, kontrollitud: {{when}}",
+    messageSaid: "Hermese teade sõnumi kohta: {{reason}}",
+    routineSaid: "Hermese teade rutiini kohta: {{reason}}",
+    next: "Selle tõttu peatunud töö ootab. Lehel „Sulle“ saad uuesti kontrollida.",
+    cost: "Iga Hermese uuenduse järel saab sinu põhibot ühe lühikese sõnumi ja käivitab ühe rutiini, mis ei saada midagi. Kumbki maksab ühe väikese vooru.",
+  },
   hermesUpdate: {
     start: "Uuenda",
     startUntested: "Uuenda ikkagi",
@@ -957,6 +971,38 @@ export const settings: Translated = {
     done: "Selge",
     open: "Ava",
     notes: {
+      newName: {
+        title: "Novogent on nüüd Helpovi",
+        body: "Muutus ainult nimi. Sinu Botid, vestlused, failid ja seaded on samad. Installi telefoni Helpovi rakendus ja logi uuesti sisse.",
+      },
+      botsAfterRestart: {
+        title: "Botid tulevad pärast taaskäivitust tagasi",
+        body: "Arvuti taaskäivitus või süsteemiuuendus võis jätta kõik Botid kättesaamatuks. Nüüd püsivad sinu Botid ühendatud.",
+      },
+      nextStep: {
+        title: "Maha jääv eesmärk saab järgmise sammu",
+        body: "Eesmärgi eest vastutav Bot otsib tööd, mis seda edasi viib, või küsib sinult. Saad eesmärgi igal ajal enda kätte võtta.",
+      },
+      secondLook: {
+        title: "Oluline töö saab teise pilgu",
+        body: "Teine Bot kontrollib enne ülesande valmimist arve, mille põhjal inimesed tegutsevad, ja ettevõttest väljuvaid e-kirju. Saad kontrolli ülesandelt eemaldada.",
+      },
+      leftToBot: {
+        title: "Lõpeta samale küsimusele vastamine",
+        body: "Pärast viit lihtsat jah-vastust sama liiki küsimusele pakub „Sulle“ jätta selle 90 päevaks Boti hooleks.",
+      },
+      undoInChat: {
+        title: "Võta failimuudatus vestluses tagasi",
+        body: "„Võta tagasi“ on nüüd faili või lehte muutnud vastuse kõrval.",
+      },
+      asksLess: {
+        title: "Vaata, kas Botid küsivad sinult vähem",
+        body: "Vaata nädalate kaupa, mitu küsimust Bot esitas ja kui palju tema tööd tagasi saadeti.",
+      },
+      phoneCatchesUp: {
+        title: "Telefonirakendus teeb rohkem",
+        body: "Planeeri kaarte, käivita rutiine sündmustega, halda inimesi, e-posti ja mälu ning kommenteeri faile telefonist.",
+      },
       quietTopics: {
         title: "Vaiksed teemad panevad end ise ära",
         body: "Teema, kuhu pole 30 päeva kirjutatud, liigub arhiivi. Kinnitatud ja pooleli töödega teemad jäävad. Kirjuta arhiivitud teemasse ja see on tagasi.",

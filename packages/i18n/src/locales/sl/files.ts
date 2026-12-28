@@ -510,6 +510,8 @@ export const files: Translated = {
     others: "Predano tudi",
     othersNote: "Datoteke s skoraj enakim imenom, ki jih je Bot shranil drugam.",
     use: "Uporabi to različico",
+    changed: "Bot je spremenil to datoteko.",
+    undoNamed: "Razveljavi Botove spremembe v datoteki {{name}}",
     used: "Ta različica je spet v uporabi. Prejšnja ostane na seznamu.",
     showInChat: "Pokaži v klepetu",
     options: "Več za to datoteko",

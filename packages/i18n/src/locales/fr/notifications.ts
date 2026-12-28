@@ -50,6 +50,10 @@ export const notifications: Translated = {
       down: "{{name}} n’a pas répondu depuis un jour",
       ending: "La connexion à {{name}} prend bientôt fin",
       endingBody: "Reconnectez-vous pour que les Bots puissent continuer",
+      chats: "Les messages ne fonctionnent plus depuis la mise à jour d’Hermes",
+      routines: "Les routines ne s’exécutent plus depuis la mise à jour d’Hermes",
+      chatsAndRoutines:
+        "Les messages et les routines ne fonctionnent plus depuis la mise à jour d’Hermes",
       waits: "Ne peuvent pas s’exécuter d’ici là : {{names}}",
       waitsMore_one: "Ne peuvent pas s’exécuter d’ici là : {{names}} et {{count}} autre",
       waitsMore_many: "Ne peuvent pas s’exécuter d’ici là : {{names}} et {{count}} d’autres",
@@ -63,6 +67,11 @@ export const notifications: Translated = {
       body: "{{who}} vous demande de le faire reprendre",
       everyBot: "{{who}} vous demande de faire reprendre les Bots",
       hidden: "Quelqu’un vous demande de laisser le travail reprendre",
+    },
+    serverOff: {
+      title: "{{name}} ne répond plus depuis {{time}}",
+      unnamed: "Votre Helpovi ne répond plus depuis {{time}}",
+      body: "Son serveur est peut-être éteint ou sans internet.",
     },
     decisionTitle: "{{bot}} attend votre décision",
     decision: "{{title}} · Recommande : {{option}}",
@@ -267,6 +276,36 @@ export const notifications: Translated = {
       ownBotsNote: "Ils jugent eux-mêmes que cela ne peut pas attendre.",
       ownBotToggle: "Autoriser {{name}} à m’appeler pour quelque chose d’important",
     },
+    serverOff: {
+      title: "Quand le serveur est éteint",
+      toggle: "Prévenir mon iPhone quand le serveur est éteint",
+      off: "Votre iPhone ou votre iPad vous prévient quand Helpovi ne répond plus depuis environ 17 minutes.",
+      on: "Activé. Votre iPhone ou votre iPad vous prévient après environ 17 minutes sans réponse.",
+      starting: "Activé. Le service de notifications n’a pas encore reçu le premier message.",
+      noPhone:
+        "Il faut pour cela l’appli Helpovi sur un iPhone ou un iPad, avec les notifications activées.",
+      missing: "Le service de notifications pour iPhone ne propose pas encore cela.",
+      unreachable: "Le service de notifications pour iPhone ne répond pas pour le moment.",
+      sleeps:
+        "L’ordinateur du serveur peut se mettre en veille, ce qui ressemble à un arrêt. Pour utiliser cette fonction, empêchez sa mise en veille.",
+      keepAwake: "Empêcher la mise en veille de l’ordinateur",
+      about:
+        "Tant que c’est activé, votre serveur laisse un message chiffré au service de notifications toutes les cinq minutes. Le service ne peut pas le lire et voit seulement que votre serveur fonctionne.",
+      others:
+        "Les téléphones Android, les navigateurs et l’appli pour ordinateur ne préviennent pas, car leurs notifications viennent du serveur lui-même.",
+      loadError: "Impossible de savoir si c’est activé.",
+    },
+  },
+  outage: {
+    off: "Le serveur était éteint",
+    cut: "Le serveur était coupé du réseau",
+    cutNote:
+      "Il n’a pas pu joindre le service de notifications : votre iPhone a peut-être indiqué qu’il était éteint.",
+    missed: "Une exécution manquée :",
+    late: "Exécutées en retard :",
+    none: "Aucune routine n’a été manquée ni exécutée avec plus de 15 minutes de retard.",
+    close: "OK",
+    closeFailed: "Impossible d’enregistrer. Réessayez.",
   },
   bot: {
     title: "Notifications",

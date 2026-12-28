@@ -164,15 +164,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Yhdelläkään Botillasi ei ole vielä postilaatikkoa. Yhdistä ensin yksi.",
-      ask: "Yhdelläkään Botillasi ei ole vielä postilaatikkoa. Pyydä työtilan omistajaa yhdistämään sellainen.",
+      ask: "Yhdelläkään Botillasi ei ole vielä postilaatikkoa. Pyydä omistajalta oikeus hallita yhtä niistä ja yhdistä sitten omasi.",
       open: "Avaa yhteydet",
       notOwn:
         "Helpovi ei voi tietää, että {{mailbox}} on sinun, ja vain postilaatikkoon kirjautunut saa antaa sen luettavaksi. Jos se on sinun, poista se Yhteydet-sivulta ja kirjaudu itse uudelleen.",
       notOwnAsk:
-        "Bottiesi käyttämään postilaatikkoon on kirjautunut joku muu, ja vain hän saa antaa sen luettavaksi. Postilaatikot yhdistävät tämän työtilan omistajat.",
+        "Joku muu on kirjautunut Bottiesi käyttämään postilaatikkoon, ja vain hän voi antaa luvan lukea sitä. Pyydä omistajalta oikeus hallita Bottia ja yhdistä sitten omasi.",
+      notOwnConnect:
+        "Joku muu on kirjautunut Bottiesi käyttämään postilaatikkoon, ja vain hän voi antaa luvan lukea sitä. Yhdistä omasi sivulla ”Yhteydet”.",
       nameless:
         "Botilla on useita postilaatikoita. Anna Yhteydet-sivulla nimi laatikolle {{mailbox}}, jotta oikea luetaan.",
+      namelessAsk:
+        "Botillasi on useita postilaatikoita, ja postilaatikolla {{mailbox}} ei ole nimeä. Poista se alta ja yhdistä se sitten uudelleen nimellä.",
       signIn: "Kirjautuminen on päättynyt: {{mailbox}}. Kirjaudu uudelleen Yhteydet-sivulla.",
+      signInAsk:
+        "Kirjautuminen postilaatikkoon {{mailbox}} on vanhentunut. Jotta voit kirjautua uudelleen, tarvitset oikeuden hallita Bottia. Pyydä sitä omistajalta.",
     },
     reading_one: "Luetaan enintään {{count}} keskustelua. Voit poistua sivulta.",
     reading_other: "Luetaan enintään {{count}} keskustelua. Voit poistua sivulta.",

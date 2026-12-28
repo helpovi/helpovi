@@ -56,6 +56,9 @@ export const notifications: Translated = {
       down: "Níor fhreagair {{name}} le lá anuas",
       ending: "Críochnóidh an logáil isteach ar {{name}} go luath",
       endingBody: "Logáil isteach arís ionas go leanfaidh na Botanna ar aghaidh",
+      chats: "Níl na teachtaireachtaí ag obair ó nuashonraíodh Hermes",
+      routines: "Níl na gnáthaimh ag rith ó nuashonraíodh Hermes",
+      chatsAndRoutines: "Níl na teachtaireachtaí ná na gnáthaimh ag obair ó nuashonraíodh Hermes",
       waits: "Ní féidir leo seo rith go dtí sin: {{names}}",
       waitsMore_one: "Ní féidir leo seo rith go dtí sin: {{names}} agus ceann amháin eile",
       waitsMore_two: "Ní féidir leo seo rith go dtí sin: {{names}} agus {{count}} cheann eile",
@@ -71,6 +74,11 @@ export const notifications: Translated = {
       body: "Tá {{who}} ag iarraidh ort ligean dó obair arís",
       everyBot: "Tá {{who}} ag iarraidh ort ligean do na Botanna obair arís",
       hidden: "Tá duine éigin ag iarraidh ort ligean d’obair leanúint ar aghaidh",
+    },
+    serverOff: {
+      title: "Níor fhreagair {{name}} ó {{time}}",
+      unnamed: "Níor fhreagair do Helpovi ó {{time}}",
+      body: "B’fhéidir go bhfuil a fhreastalaí múchta nó gan idirlíon.",
     },
     decisionTitle: "Tá {{bot}} ag fanacht le cinneadh uait",
     decision: "{{title}} · Moladh: {{option}}",
@@ -286,6 +294,35 @@ export const notifications: Translated = {
       ownBotsNote: "Socraíonn siad féin nach féidir leis an scéal fanacht.",
       ownBotToggle: "Lig don Bhot {{name}} glaoch orm faoi rud tábhachtach",
     },
+    serverOff: {
+      title: "Nuair atá an freastalaí múchta",
+      toggle: "Cuir ar an eolas m’iPhone nuair atá an freastalaí múchta",
+      off: "Cuireann d’iPhone nó d’iPad in iúl é nuair nach mbíonn Helpovi tar éis freagairt le timpeall 17 nóiméad.",
+      on: "Ar siúl. Cuireann d’iPhone nó d’iPad in iúl é tar éis timpeall 17 nóiméad gan freagra.",
+      starting: "Ar siúl. Níor ghlac an tseirbhís fógraí an chéad teachtaireacht fós.",
+      noPhone: "Teastaíonn aip Helpovi ar iPhone nó ar iPad chuige seo, agus fógraí ar siúl ansin.",
+      missing: "Ní thairgeann an tseirbhís fógraí do iPhone é seo fós.",
+      unreachable: "Níl an tseirbhís fógraí do iPhone ag freagairt faoi láthair.",
+      sleeps:
+        "Is féidir le ríomhaire an fhreastalaí dul a chodladh, agus breathnaíonn sé sin ar nós go bhfuil sé múchta. Chun é seo a úsáid, coinnigh ina dhúiseacht i gcónaí é.",
+      keepAwake: "Coinnigh an ríomhaire ina dhúiseacht",
+      about:
+        "Fad atá sé seo ar siúl, fágann do fhreastalaí teachtaireacht chriptithe ag an tseirbhís fógraí gach cúig nóiméad. Ní féidir leis an tseirbhís í a léamh agus ní fheiceann sí ach go bhfuil do fhreastalaí ag rith.",
+      others:
+        "Fanann gutháin Android, brabhsálaithe agus an aip deisce ina dtost, mar gur ón bhfreastalaí féin a thagann a bhfógraí.",
+      loadError: "Níorbh fhéidir a lódáil an bhfuil sé seo ar siúl.",
+    },
+  },
+  outage: {
+    off: "Bhí an freastalaí múchta",
+    cut: "Bhí an freastalaí scoite amach",
+    cutNote:
+      "Níorbh fhéidir leis an tseirbhís fógraí a shroicheadh, mar sin b’fhéidir go ndúirt d’iPhone go raibh sé múchta.",
+    missed: "Ar cailleadh rith orthu:",
+    late: "A rith go déanach:",
+    none: "Níor cailleadh aon ghnáthamh agus níor rith aon cheann níos mó ná 15 nóiméad déanach.",
+    close: "OK",
+    closeFailed: "Níorbh fhéidir é sin a shábháil. Bain triail eile as.",
   },
   bot: {
     title: "Fógraí",

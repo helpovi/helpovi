@@ -437,6 +437,8 @@ export const files: Translated = {
     others: "Ó tún fi ìwọ̀nyí lé ọ lọ́wọ́",
     othersNote: "Fáìlì tí orúkọ wọn fẹ́rẹ̀ẹ́ jẹ́ ọ̀kan náà, tí Bot fi pamọ́ sí ibòmíràn.",
     use: "Lo ẹ̀yà yìí",
+    changed: "Bot náà yí fáìlì yìí padà.",
+    undoNamed: "Dá ohun tí Bot yí padà nínú {{name}} padà",
     used: "Ẹ̀yà yìí tún ni ò ń lò báyìí. Èyí tó wà ṣáájú rẹ̀ ṣì wà nínú àtòjọ.",
     showInChat: "Fi hàn nínú ìtàkùrọ̀sọ",
     options: "Àṣàyàn mìíràn fún fáìlì yìí",

@@ -63,6 +63,7 @@ export const routines: Translated = {
     run_many: "Falliet l-aħħar {{count}}-il darba",
     run_other: "Falliet l-aħħar {{count}} darba",
     delivery: "Ir-riżultat ma wasalx fiċ-chat",
+    refused: "Is-servizz tal-IA rrifjuta l-aħħar tħaddima",
     reason: "Messaġġ minn Hermes: {{reason}}",
     help: "Ipprova “Ħaddem issa”, jew staqsi lil {{name}} fiċ-chat x’ġara.",
   },
@@ -74,6 +75,9 @@ export const routines: Translated = {
     connection: "Qed tistenna dħul ġdid għal {{name}}",
     connectionHelp:
       "Wieħed mis-sidien irid jerġa’ jidħol. It-tħaddima li kien imissha mbagħad issir darba.",
+    hermes: "Tistenna sakemm ir-rutini jerġgħu jaħdmu wara l-aġġornament ta’ Hermes",
+    hermesHelp:
+      "Sid jista’ jerġa’ jiċċekkja f’Għalik. Imbagħad it-tħaddima li kienet dovuta sseħħ darba.",
     limit: "Intlaħaq il-limitu. Taħdem: {{when}}",
     limitSoon: "Intlaħaq il-limitu. Taħdem ftit ieħor",
     limitHelp: "It-tħaddima li kien imissha ssir darba meta jispiċċa l-limitu.",
@@ -347,6 +351,7 @@ export const routines: Translated = {
     tallyFailed_few: "{{count}} fallew",
     tallyFailed_many: "{{count}} fallew",
     tallyFailed_other: "{{count}} fallew",
+    tallyRefused: "Miċħuda: {{count}}",
     tallyMissed: "Maqbuża: {{count}}",
     tallyStopped: "Mwaqqfa: {{count}}",
     tallyCut: "Mhux lesti: {{count}}",
@@ -796,6 +801,7 @@ export const routines: Translated = {
     ok: "Lesta",
     quietStatus: "Xejn ġdid",
     failedStatus: "Falliet",
+    refusedStatus: "Miċħuda",
     unknownStatus: "Bla riżultat",
     uncheckedStatus: "Mhux iċċekkjata",
     unchecked: "Is-sors {{source}} ma ġiex iċċekkjat, għalhekk jista’ jkun hemm xi ħaġa ġdida.",
@@ -827,6 +833,7 @@ export const routines: Translated = {
     missedSince_other:
       "Ma ħadmitx, is-server jew ir-rutina kienu mitfijin ({{count}} darba minn {{when}})",
     stopped: "Twaqqfet qabel ma lestiet",
+    wentOn: "Kompliet it-tħaddima ta’ qabel",
     undelivered: "Għandha riżultat, li ma wasalx kullimkien fejn imur.",
     lateMinutes_one: "Ħadmet tard b’minuta",
     lateMinutes_two: "Ħadmet tard b’żewġ minuti",

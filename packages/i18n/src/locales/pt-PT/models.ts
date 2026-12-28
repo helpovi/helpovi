@@ -73,6 +73,8 @@ export const models: Translated = {
     description:
       "Os ajudantes são cópias do Bot que tratam ao mesmo tempo de partes de uma tarefa grande.",
     note: "Com um modelo próprio, os ajudantes não mudam para um modelo de reserva quando esse não consegue responder.",
+    automatic: "Os ajudantes de {{name}} usam {{model}} porque custa menos.",
+    change: "Alterar",
     saved: "Os novos ajudantes vão usar {{model}}",
     savedOwn: "Os novos ajudantes vão usar o modelo do próprio Bot",
     carryOn: "Continuar por conta própria",

@@ -30,6 +30,20 @@ export const botPage: Translated = {
     unseen_one: "{{count}} weitere kam zurück, die du nicht öffnen kannst.",
     unseen_other: "{{count}} weitere kamen zurück, die du nicht öffnen kannst.",
   },
+  weeks: {
+    title: "Woche für Woche",
+    titleAll: "Alle Bots, Woche für Woche",
+    footer: "Der hervorgehobene Balken ist die laufende Woche.",
+    footerSince:
+      "Gezählt seit der Woche vom {{day}}. Der hervorgehobene Balken ist die laufende Woche.",
+    last: "Letzte Woche {{count}}",
+    chart: "Pro Woche, die älteste zuerst: {{counts}}",
+    questions: "Gestellte Fragen",
+    agreed: "Davon ein schlichtes Ja zum Rat",
+    returned: "Zurückgeschickte Arbeit",
+    unconfirmed: "Als erledigt gemeldet, nicht bestätigt",
+    wentOn: "Früh abgebrochen, von Helpovi fortgesetzt",
+  },
   kinds: {
     web: "Web",
     browser: "Browser",

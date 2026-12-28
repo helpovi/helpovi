@@ -181,15 +181,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Żaden z twoich Botów nie ma jeszcze skrzynki. Najpierw jakąś połącz.",
-      ask: "Żaden z twoich Botów nie ma jeszcze skrzynki. Poproś właściciela tego obszaru roboczego o połączenie.",
+      ask: "Żaden z twoich Botów nie ma jeszcze skrzynki. Poproś właściciela o prawo do zarządzania jednym z nich, a potem połącz własną.",
       open: "Otwórz połączenia",
       notOwn:
         "Helpovi nie może stwierdzić, że {{mailbox}} jest twoja, a tylko osoba, która się do skrzynki zalogowała, może pozwolić ją czytać. Jeśli to twoja skrzynka, usuń ją w Połączeniach i zaloguj się ponownie samodzielnie.",
       notOwnAsk:
-        "Do skrzynki używanej przez twoje Boty zalogowała się inna osoba i tylko ona może pozwolić ją czytać. Skrzynki łączą właściciele tego obszaru roboczego.",
+        "Do skrzynki, z której korzystają twoje Boty, zalogował się ktoś inny i tylko ta osoba może pozwolić ją czytać. Poproś właściciela o prawo do zarządzania Botem, a potem połącz własną.",
+      notOwnConnect:
+        "Do skrzynki, z której korzystają twoje Boty, zalogował się ktoś inny i tylko ta osoba może pozwolić ją czytać. Połącz własną w sekcji „Połączenia”.",
       nameless:
         "Twój Bot ma kilka skrzynek. Nadaj skrzynce {{mailbox}} nazwę w Połączeniach, żeby czytana była właściwa.",
+      namelessAsk:
+        "Twój Bot ma kilka skrzynek, a {{mailbox}} nie ma nazwy. Usuń ją poniżej, a potem połącz ponownie z nazwą.",
       signIn: "Logowanie do {{mailbox}} wygasło. Zaloguj się ponownie w Połączeniach.",
+      signInAsk:
+        "Logowanie do skrzynki {{mailbox}} wygasło. Żeby zalogować się ponownie, potrzebujesz prawa do zarządzania Botem. Poproś o nie właściciela.",
     },
     reading_one: "Czytanie do {{count}} rozmowy. Możesz wyjść z tej strony.",
     reading_few: "Czytanie do {{count}} rozmów. Możesz wyjść z tej strony.",

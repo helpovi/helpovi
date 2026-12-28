@@ -218,6 +218,7 @@ export const chat: Translated = {
       back: "Vrnil se je po načrtu: {{label}}",
       deadline: "Čas je potekel, nič se ni zgodilo: {{label}}",
       gone: "To se ne more več zgoditi: {{label}}",
+      answered: "Odgovorjeno pozneje: {{label}}",
     },
   },
   carry: {
@@ -239,6 +240,10 @@ export const chat: Translated = {
         "Prekinil ga je vnovični zagon. Zadnji korak je morda že uspel: {{step}}. Najprej ga preverite, nato lahko {{name}} nadaljuje.",
       gaveUp:
         "Vnovični zagoni so ta odgovor prekinjali znova in znova, zato {{name}} ne poskuša več.",
+    },
+    announced: {
+      goesOn: "{{name}} napove naslednji korak in se ustavi. Čez trenutek nadaljuje samodejno.",
+      stopped: "Ustavljeno, preden je bilo končano.",
     },
   },
   backup: {
@@ -308,6 +313,7 @@ export const chat: Translated = {
     decision: "Odločitev je sprejeta",
     answer: "Odgovor je umaknjen",
     carry: "Nadaljuje ustavljeni odgovor",
+    announced: "Samodejno nadaljevanje",
     wait: "Čakanje v tem klepetu se je končalo",
     mail: "Prišla je e-pošta",
     plan: "Vsi deli načrta so se ustavili",
@@ -334,6 +340,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Ni uspelo",
+    refused: "Storitev umetne inteligence je zavrnila ta zagon",
     noResult: "Končano brez rezultata",
     needsYou_one: "Čaka na vas: {{count}}",
     needsYou_two: "Čakata na vas: {{count}}",
@@ -356,6 +363,7 @@ export const chat: Translated = {
     untitled: "Odločitev",
     result: "Rezultat",
     reason: "Hermes sporoča: {{reason}}",
+    refusedReason: "Storitev umetne inteligence sporoča: {{reason}}",
     openRoutine: "Odpri rutino",
     gone: "Podrobnosti tega zagona niso več na voljo.",
   },
@@ -1103,6 +1111,10 @@ export const chat: Translated = {
     board: "Odpri tablo",
   },
   tray: {
+    waits_one: "{{count}} čaka",
+    waits_two: "{{count}} čakata",
+    waits_few: "{{count}} čakajo",
+    waits_other: "{{count}} čaka",
     lead: "Vodja ekipe",
     leadsTeam_one: "Vodja ekipe · {{count}} član",
     leadsTeam_two: "Vodja ekipe · {{count}} člana",

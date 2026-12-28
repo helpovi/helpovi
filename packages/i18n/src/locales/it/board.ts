@@ -73,6 +73,18 @@ export const board: Translated = {
     hours_other: "Nessuna novità da {{count}} ore",
     looking: "{{quiet}}, {{bot}} sta controllando",
   },
+  ceiling: {
+    label: "Lascia che usi quanto serve",
+    hint: "Altrimenti un Bot che in questa attività usa molto più che nelle altre viene fermato una volta, e il Bot a cui fa capo va avanti da lì.",
+    lifted: "Questa attività può usare quanto serve",
+    back: "Se usa molto più del solito, questa attività può essere fermata di nuovo",
+    stopped:
+      "C’è stata una fermata di {{bot}}. Aveva usato {{used}} token in questa attività, e le sue attività di solito ne richiedono {{usual}}.",
+    stoppedEarly:
+      "C’è stata una fermata di {{bot}}. Aveva usato {{used}} token in questa attività, molto più di quanto ne richieda di solito un’attività.",
+    handedUp: "{{bot}} va avanti con quanto fatto finora.",
+    goesOn: "Va avanti con quanto fatto finora.",
+  },
   untouched: {
     line_one: "Nessuno la tocca da una settimana",
     line_many: "Nessuno la tocca da {{count}} di settimane",
@@ -292,8 +304,10 @@ export const board: Translated = {
     reclaimed: "Tolta a chi la seguiva",
     failed: "Tentativo non riuscito: {{reason}}",
     failedPlain: "Tentativo non riuscito",
+    failedRefused: "Il servizio di IA ha rifiutato un tentativo: {{reason}}",
     gaveUp: "Nessun altro tentativo: {{reason}}",
     gaveUpPlain: "Nessun altro tentativo",
+    gaveUpRefused: "Tentativi interrotti, il servizio di IA ha rifiutato: {{reason}}",
     waits: "Aspetta un’altra attività: {{reason}}",
     waitsPlain: "Aspetta un’altra attività",
     sentBack: "Il controllo l’ha rimandata indietro: {{reason}}",
@@ -352,6 +366,11 @@ export const board: Translated = {
     elsewhere: "Il Bot che controlla deve essere sullo stesso computer dell’attività.",
     lines: "Scrivi prima quando è completata. Senza un punto non c’è nulla da controllare.",
     checks: "{{bot}} la controlla prima che sia completata",
+    given: {
+      whole: "Tutto ciò che l’attività richiede è fatto e non manca nulla.",
+      outside: "Ciò che esce è corretto ed è arrivato alla persona o al posto giusto.",
+      numbers: "Ogni numero si può ricondurre alla sua fonte, e le somme e le unità sono giuste.",
+    },
     unable:
       "Il Bot che dovrebbe controllarla non può farlo ora. Scegline un altro in Modifica, oppure nessuno.",
     how: "Come è stata controllata",
@@ -369,5 +388,6 @@ export const board: Translated = {
     asked: "Tocca a te",
     loop: "Si ferma sempre per lo stesso motivo",
     failed: "Non completata, nessun altro tentativo",
+    refused: "Il servizio di IA ha rifiutato il lavoro",
   },
 };

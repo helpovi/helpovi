@@ -87,7 +87,10 @@ export const connections: Translated = {
       unavailable: "Alltags-Apps sind in diesem Hermes ausgeschaltet.",
       signIn:
         "Nous Research verlangt zuerst eine Anmeldung. Verbinde in den Einstellungen auf der Seite „Modelle“ ein Nous-Research-Konto und versuch es noch einmal.",
+      signInAsk:
+        "Nous Research verlangt zuerst eine Anmeldung, und die kann nur ein Admin vornehmen. Bitte einen Admin, in den Einstellungen auf der Seite „Modelle“ ein Nous-Research-Konto zu verbinden, und versuch es dann noch einmal.",
       nameTaken: "Ein anderes Konto hat schon diesen Namen. Wähle einen anderen.",
+      busy: "Gerade meldet sich jemand anderes bei dieser App an. Versuch es in etwa zehn Minuten noch einmal.",
       failed: "Das hat nicht geklappt. Versuch es gleich noch einmal.",
     },
     accounts: "Konten",
@@ -121,6 +124,19 @@ export const connections: Translated = {
       change: "Ändern",
       delete: "Löschen",
       maybe: "Ändert vielleicht etwas",
+    },
+    own: {
+      connect: "Mein Postfach verbinden",
+      title: "Wer dein Postfach nutzen kann",
+      who: "Wenn du es hier verbindest, können die Admins dieses Postfach sehen und nutzen. Das gilt auch für alle, die {{name}} oder einen anderen Bot auf demselben Computer nutzen dürfen, und für diese Bots selbst. Über einen Bot können sie deine E-Mails lesen und in deinem Namen E-Mails senden.",
+      off: "Du und die Admins könnt es jederzeit entfernen. Du findest es hier und in den Einstellungen unter „So schreibst du“.",
+      goOn: "Weiter zur Anmeldung",
+      leave: "Lassen",
+      list: "Von dir verbundene Postfächer",
+      unread:
+        "Ein von dir verbundenes Postfach kann gerade nicht gelesen werden und fehlt hier vielleicht.",
+      listNote:
+        "Die Admins, alle, die einen Bot auf demselben Computer nutzen dürfen, und diese Bots können sie nutzen.",
     },
     direct: "{{app}} lässt sich auch ohne Nous Research verbinden, nur für {{name}}.",
     directOpen: "Direkt verbinden",

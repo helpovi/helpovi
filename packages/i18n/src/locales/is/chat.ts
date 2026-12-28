@@ -223,6 +223,7 @@ export const chat: Translated = {
       back: "Kom aftur eins og áætlað var: {{label}}",
       deadline: "Tíminn er liðinn og ekkert gerðist: {{label}}",
       gone: "Þetta getur ekki lengur gerst: {{label}}",
+      answered: "Svarað seinna: {{label}}",
     },
   },
   carry: {
@@ -243,6 +244,11 @@ export const chat: Translated = {
       uncertain:
         "Truflað af endurræsingu. Síðasta skrefið gæti þegar hafa farið í gegn: {{step}}. Athugaðu það fyrst og þá getur {{name}} haldið áfram.",
       gaveUp: "Endurræsingar trufluðu þetta svar aftur og aftur, svo {{name}} hætti að reyna.",
+    },
+    announced: {
+      goesOn:
+        "{{name}} nefndi næsta skref og stoppaði. Haldið er áfram af sjálfu sér eftir smástund.",
+      stopped: "Stöðvaðist áður en því var lokið.",
     },
   },
   backup: {
@@ -303,6 +309,7 @@ export const chat: Translated = {
     decision: "Ákvörðun var tekin",
     answer: "Svar var tekið til baka",
     carry: "Heldur áfram með svarið sem stöðvaðist",
+    announced: "Hélt áfram af sjálfu sér",
     wait: "Bið í þessu spjalli lauk",
     mail: "Tölvupóstur barst",
     plan: "Allir hlutar áætlunar hafa stöðvast",
@@ -327,6 +334,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Mistókst",
+    refused: "Gervigreindarþjónustan hafnaði þessari keyrslu",
     noResult: "Lauk án niðurstöðu",
     needsYou_one: "Þarfnast þín: {{count}}",
     needsYou_other: "Þarfnast þín: {{count}}",
@@ -347,6 +355,7 @@ export const chat: Translated = {
     untitled: "Ákvörðun",
     result: "Niðurstaða",
     reason: "Svar frá Hermes: {{reason}}",
+    refusedReason: "Svar frá gervigreindarþjónustunni: {{reason}}",
     openRoutine: "Opna rútínuna",
     gone: "Ekki er lengur hægt að lesa nánar um þessa keyrslu.",
   },
@@ -1057,6 +1066,8 @@ export const chat: Translated = {
     board: "Opna töfluna",
   },
   tray: {
+    waits_one: "{{count}} bíður",
+    waits_other: "{{count}} bíða",
     lead: "Teymisstjóri",
     leadsTeam_one: "Stýrir teymi með {{count}} Botta",
     leadsTeam_other: "Stýrir teymi með {{count}} Bottum",

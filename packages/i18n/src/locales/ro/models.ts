@@ -72,6 +72,8 @@ export const models: Translated = {
     description:
       "Un ajutor este o copie a Botului. Mai multe pot lucra în același timp la părțile unei sarcini mari.",
     note: "Ajutoarele care au un model propriu nu trec la un model de rezervă când acesta nu poate răspunde.",
+    automatic: "Ajutoarele Botului {{name}} folosesc {{model}}, pentru că costă mai puțin.",
+    change: "Schimbă",
     saved: "Ajutoarele noi vor folosi {{model}}",
     savedOwn: "Ajutoarele noi vor folosi modelul Botului",
     carryOn: "Continuă pe cont propriu",

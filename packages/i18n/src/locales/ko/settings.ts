@@ -864,6 +864,20 @@ export const settings: Translated = {
         "이 서버가 오랫동안 새 업데이트 소식을 받지 못했어요. 설정 > 서버에서 이유를 확인하세요.",
     },
   },
+  hermesCheck: {
+    works: "점검 완료: 메시지와 루틴 작동",
+    chats: "점검 완료: 루틴은 작동, 메시지는 안 됨",
+    routines: "점검 완료: 메시지는 작동, 루틴은 안 됨",
+    chatsAndRoutines: "점검 완료: 메시지와 루틴 모두 안 됨",
+    waiting: "곧 메시지와 루틴을 시험해요",
+    running: "메시지와 루틴 시험 중…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, 점검 시각: {{when}}",
+    messageSaid: "메시지에 대한 Hermes 메시지: {{reason}}",
+    routineSaid: "루틴에 대한 Hermes 메시지: {{reason}}",
+    next: "이 때문에 멈춘 일은 대기해요. 확인할 일에서 다시 점검할 수 있어요.",
+    cost: "Hermes를 업데이트할 때마다 메인 봇이 짧은 메시지 1개를 받고, 아무것도 보내지 않는 루틴 1개를 실행해요. 각각 짧은 답변 한 번만큼 사용해요.",
+  },
   hermesUpdate: {
     start: "업데이트",
     startUntested: "그래도 업데이트",
@@ -937,6 +951,38 @@ export const settings: Translated = {
     done: "확인",
     open: "열기",
     notes: {
+      newName: {
+        title: "Novogent의 새 이름은 Helpovi예요",
+        body: "이름만 바뀌었어요. 봇, 채팅, 파일, 설정은 그대로예요. 휴대폰에서는 Helpovi 앱을 설치하고 다시 로그인하세요.",
+      },
+      botsAfterRestart: {
+        title: "다시 시작해도 봇이 돌아와요",
+        body: "컴퓨터를 다시 시작하거나 시스템을 업데이트하면 모든 봇에 연결할 수 없게 될 수 있었어요. 이제 봇의 연결이 유지돼요.",
+      },
+      nextStep: {
+        title: "뒤처진 목표에 다음 단계가 생겨요",
+        body: "목표를 책임지는 봇이 목표를 진전시킬 일을 찾거나 물어봐요. 언제든 목표를 직접 맡을 수 있어요.",
+      },
+      secondLook: {
+        title: "중요한 일은 한 번 더 확인해요",
+        body: "사람이 판단에 쓰는 수치와 회사 밖으로 나가는 메일은 작업이 끝나기 전에 다른 봇이 확인해요. 작업에서 이 확인을 뺄 수 있어요.",
+      },
+      leftToBot: {
+        title: "같은 질문에 반복해서 답하지 않기",
+        body: "같은 종류의 질문에 다섯 번 그대로 “네”라고 답하면, 확인할 일에서 90일 동안 봇에게 맡길지 제안해요.",
+      },
+      undoInChat: {
+        title: "채팅에서 파일 변경 실행 취소",
+        body: "이제 파일이나 페이지를 바꾼 답장 옆에 실행 취소가 있어요.",
+      },
+      asksLess: {
+        title: "봇의 질문이 줄었는지 확인하기",
+        body: "봇이 질문한 횟수와 되돌려 보낸 일의 비중을 주별로 볼 수 있어요.",
+      },
+      phoneCatchesUp: {
+        title: "휴대폰 앱에서 더 많은 일을 해요",
+        body: "휴대폰에서 카드 일정을 정하고, 이벤트로 루틴을 시작하고, 사람과 메일, 메모리를 관리하고, 파일에 댓글을 남길 수 있어요.",
+      },
       quietTopics: {
         title: "조용한 주제는 자동으로 정리돼요",
         body: "30일 동안 아무도 쓰지 않은 주제는 보관함으로 옮겨져요. 고정한 주제와 열린 일이 있는 주제는 남아요. 보관한 주제에 글을 쓰면 돌아와요.",

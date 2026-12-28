@@ -935,6 +935,20 @@ export const settings: Translated = {
         "Ní bhfuair an freastalaí seo fógra nua faoi nuashonruithe le fada. Tá an chúis le feiceáil in Socruithe > Freastalaí.",
     },
   },
+  hermesCheck: {
+    works: "Seiceáilte: oibríonn teachtaireacht agus gnáthamh",
+    chats: "Seiceáilte: oibríonn gnáthamh, ní oibríonn teachtaireacht",
+    routines: "Seiceáilte: oibríonn teachtaireacht, ní oibríonn gnáthamh",
+    chatsAndRoutines: "Seiceáilte: ní oibríonn teachtaireacht ná gnáthamh",
+    waiting: "Bainfear triail as teachtaireacht agus gnáthamh go luath",
+    running: "Ag triail teachtaireachta agus gnáthaimh…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, seiceáilte: {{when}}",
+    messageSaid: "An méid a dúirt Hermes faoin teachtaireacht: {{reason}}",
+    routineSaid: "An méid a dúirt Hermes faoin ngnáthamh: {{reason}}",
+    next: "Tá an obair a stopann sé seo ag fanacht. In Duitse is féidir leat seiceáil arís.",
+    cost: "Tar éis gach nuashonraithe ar Hermes faigheann do phríomh-Bhot teachtaireacht ghearr amháin agus ritheann sé gnáthamh amháin nach seolann faic. Cosnaíonn gach ceann freagra beag amháin.",
+  },
   hermesUpdate: {
     start: "Nuashonraigh",
     startUntested: "Nuashonraigh mar sin féin",
@@ -1018,6 +1032,38 @@ export const settings: Translated = {
     done: "Tuigim",
     open: "Oscail",
     notes: {
+      newName: {
+        title: "Is é Helpovi ainm nua Novogent",
+        body: "Níor athraigh ach an t-ainm. Is iad na Botanna, na comhráite, na comhaid agus na socruithe céanna atá agat. Ar ghuthán, suiteáil aip Helpovi agus logáil isteach arís.",
+      },
+      botsAfterRestart: {
+        title: "Tagann na Botanna ar ais tar éis atosaithe",
+        body: "D’fhéadfadh atosú nó nuashonrú córais ar an ríomhaire gach Bot a chur as raon. Fanann do chuid Botanna ceangailte anois.",
+      },
+      nextStep: {
+        title: "Faigheann sprioc atá chun deiridh a céad chéim eile",
+        body: "Lorgaíonn an Bot atá freagrach as an sprioc obair a bhogfaidh ar aghaidh í, nó fiafraíonn sé díot. Is féidir leat sprioc a ghlacadh chugat féin am ar bith.",
+      },
+      secondLook: {
+        title: "Faigheann obair thábhachtach an dara súil",
+        body: "Seiceálann Bot eile figiúirí a ndéantar gníomh orthu agus ríomhphost a fhágann an comhlacht sula mbíonn an tasc déanta. Is féidir leat an tseiceáil a bhaint de thasc.",
+      },
+      leftToBot: {
+        title: "Stop ag freagairt na ceiste céanna",
+        body: "Tar éis cúig fhreagra “tá” shimplí ar an gcineál céanna ceiste, tairgeann Duitse é a fhágáil faoin mBot ar feadh 90 lá.",
+      },
+      undoInChat: {
+        title: "Cuir athrú comhaid ar ceal sa chomhrá",
+        body: "Tá Cuir ar ceal anois in aice leis an bhfreagra a d’athraigh comhad nó leathanach.",
+      },
+      asksLess: {
+        title: "Féach an bhfiafraíonn na Botanna níos lú díot",
+        body: "Seachtain i ndiaidh seachtaine, féach cé mhéad ceist a chuir Bot agus cé mhéad dá obair a cuireadh ar ais.",
+      },
+      phoneCatchesUp: {
+        title: "Déanann aip an ghutháin níos mó",
+        body: "Ón nguthán, pleanáil cártaí, tosaigh gnáthaimh le himeachtaí, bainistigh daoine, ríomhphost agus cuimhne, agus cuir nótaí tráchta ar chomhaid.",
+      },
       quietTopics: {
         title: "Téann ábhair chiúine sa chartlann uathu féin",
         body: "Bogann ábhar nár scríobh aon duine ann le 30 lá go dtí an chartlann. Fanann ábhair phionnáilte agus iad siúd a bhfuil obair oscailte iontu. Scríobh i gceann cartlainne agus beidh sé ar ais.",

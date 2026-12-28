@@ -56,6 +56,7 @@ export const routines: Translated = {
     run_few: "Zadnji {{count}} zagoni niso uspeli",
     run_other: "Zadnjih {{count}} zagonov ni uspelo",
     delivery: "Rezultat ni prišel v klepet",
+    refused: "Storitev umetne inteligence je zavrnila zadnji zagon",
     reason: "Hermes sporoča: {{reason}}",
     help: "Poskusite »Zaženi zdaj« ali v klepetu vprašajte Bota {{name}}, kaj je šlo narobe.",
   },
@@ -66,6 +67,9 @@ export const routines: Translated = {
     connection: "Čaka na novo prijavo v {{name}}",
     connectionHelp:
       "Lastnik se mora znova prijaviti. Zagon, ki je bil takrat na vrsti, se izvede enkrat.",
+    hermes: "Čaka, da se po posodobitvi Hermesa rutine spet zaženejo",
+    hermesHelp:
+      "Lastnik lahko znova preveri na strani »Za vas«. Zagon, ki je bil takrat na vrsti, se izvede enkrat.",
     limit: "Omejitev je dosežena. Zažene se: {{when}}",
     limitSoon: "Omejitev je dosežena. Zažene se čez trenutek",
     limitHelp: "Zagon, ki je bil na vrsti, se izvede enkrat, ko omejitev mine.",
@@ -326,6 +330,7 @@ export const routines: Translated = {
     tallyFailed_two: "{{count}} neuspešna",
     tallyFailed_few: "{{count}} neuspešni",
     tallyFailed_other: "{{count}} neuspešnih",
+    tallyRefused: "Zavrnjeni: {{count}}",
     tallyMissed: "Zamujeni: {{count}}",
     tallyStopped: "Ustavljeni: {{count}}",
     tallyCut: "Nedokončani: {{count}}",
@@ -741,6 +746,7 @@ export const routines: Translated = {
     ok: "Končano",
     quietStatus: "Brez posebnosti",
     failedStatus: "Ni uspelo",
+    refusedStatus: "Zavrnjeno",
     unknownStatus: "Ni rezultata",
     uncheckedStatus: "Ni preverjeno",
     unchecked: "Vira {{source}} ni bilo mogoče preveriti, zato je morda kaj novega.",
@@ -768,6 +774,7 @@ export const routines: Translated = {
     missedSince_other:
       "Ni tekla, strežnik ali rutina je bila izklopljena ({{count}}-krat od {{when}})",
     stopped: "Ustavljeno pred koncem",
+    wentOn: "Nadaljevanje prejšnjega zagona",
     undelivered: "Ima rezultat, ki ni prispel povsod, kamor gre.",
     lateMinutes_one: "Tekla z zamudo {{count}} minute",
     lateMinutes_two: "Tekla z zamudo {{count}} minut",

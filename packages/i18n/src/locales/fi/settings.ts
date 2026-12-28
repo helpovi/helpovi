@@ -895,6 +895,20 @@ export const settings: Translated = {
         "Tämä palvelin ei ole saanut pitkään aikaan uutta tietoa päivityksistä. Syy näkyy kohdassa Asetukset > Palvelin.",
     },
   },
+  hermesCheck: {
+    works: "Tarkistettu: viesti ja rutiini toimivat",
+    chats: "Tarkistettu: rutiini toimii, viesti ei",
+    routines: "Tarkistettu: viesti toimii, rutiini ei",
+    chatsAndRoutines: "Tarkistettu: viesti ja rutiini eivät toimi",
+    waiting: "Viestiä ja rutiinia kokeillaan pian",
+    running: "Kokeillaan viestiä ja rutiinia…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, tarkistettu: {{when}}",
+    messageSaid: "Hermeksen viesti viestistä: {{reason}}",
+    routineSaid: "Hermeksen viesti rutiinista: {{reason}}",
+    next: "Tämän pysäyttämä työ odottaa. Voit tarkistaa uudelleen sivulla ”Sinulle”.",
+    cost: "Jokaisen Hermeksen päivityksen jälkeen pääbottisi saa yhden lyhyen viestin ja suorittaa yhden rutiinin, joka ei lähetä mitään. Kumpikin maksaa yhden pienen vuoron.",
+  },
   hermesUpdate: {
     start: "Päivitä",
     startUntested: "Päivitä silti",
@@ -971,6 +985,38 @@ export const settings: Translated = {
     done: "Selvä",
     open: "Avaa",
     notes: {
+      newName: {
+        title: "Novogent on nyt Helpovi",
+        body: "Vain nimi muuttui. Bottisi, keskustelut, tiedostot ja asetukset ovat ennallaan. Asenna puhelimeen Helpovi-sovellus ja kirjaudu uudelleen.",
+      },
+      botsAfterRestart: {
+        title: "Botit palaavat uudelleenkäynnistyksen jälkeen",
+        body: "Tietokoneen uudelleenkäynnistys tai järjestelmäpäivitys saattoi katkaista yhteyden kaikkiin Botteihin. Nyt Bottisi pysyvät yhdistettyinä.",
+      },
+      nextStep: {
+        title: "Jälkeen jäävä tavoite saa seuraavan askeleen",
+        body: "Tavoitteesta vastaava Botti etsii sitä edistävää työtä tai kysyy sinulta. Voit ottaa tavoitteen itsellesi milloin tahansa.",
+      },
+      secondLook: {
+        title: "Tärkeä työ saa toisen silmäparin",
+        body: "Toinen Botti tarkistaa luvut, joiden perusteella ihmiset toimivat, ja yrityksestä lähtevät sähköpostit ennen kuin tehtävä on valmis. Voit poistaa tarkistuksen tehtävästä.",
+      },
+      leftToBot: {
+        title: "Lopeta samaan kysymykseen vastaaminen",
+        body: "Kun olet vastannut samanlaiseen kysymykseen viisi kertaa pelkästään kyllä, ”Sinulle” ehdottaa, että jätät sen Botille 90 päiväksi.",
+      },
+      undoInChat: {
+        title: "Kumoa tiedoston muutos keskustelussa",
+        body: "”Kumoa” on nyt sen vastauksen vieressä, joka muutti tiedostoa tai sivua.",
+      },
+      asksLess: {
+        title: "Katso, kysyvätkö Botit sinulta vähemmän",
+        body: "Katso viikko viikolta, montako kysymystä Botti esitti ja kuinka paljon sen työstä lähetettiin takaisin.",
+      },
+      phoneCatchesUp: {
+        title: "Puhelinsovellus tekee enemmän",
+        body: "Suunnittele kortteja, käynnistä rutiineja tapahtumilla, hallitse ihmisiä, sähköpostia ja muistia ja kommentoi tiedostoja puhelimelta.",
+      },
       quietTopics: {
         title: "Hiljaiset aiheet siirtyvät syrjään",
         body: "Aihe, johon kukaan ei ole kirjoittanut 30 päivään, siirtyy arkistoon. Kiinnitetyt aiheet ja avointa työtä sisältävät jäävät. Kun kirjoitat arkistoituun, se palaa.",

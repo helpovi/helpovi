@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Rubuta amsarku",
     send: "Aika",
     skip: "Tsallake",
+    stillOpen: "Har yanzu ba a amsa ba",
+    letGo: "An rufe tambayar.",
+    open: "Tambayoyi daga {{name}} da ba a amsa ba tukuna",
   },
   secret: {
     title: "{{name}} na buƙatar mabuɗi",

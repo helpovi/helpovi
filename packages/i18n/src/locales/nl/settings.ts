@@ -903,6 +903,20 @@ export const settings: Translated = {
         "Deze server heeft al lang geen nieuw bericht over updates gezien. Bij Instellingen > Server zie je waarom.",
     },
   },
+  hermesCheck: {
+    works: "Gecontroleerd: een bericht en een routine werken",
+    chats: "Gecontroleerd: een routine werkt, een bericht niet",
+    routines: "Gecontroleerd: een bericht werkt, een routine niet",
+    chatsAndRoutines: "Gecontroleerd: een bericht en een routine werken niet",
+    waiting: "Een bericht en een routine worden binnenkort geprobeerd",
+    running: "Een bericht en een routine proberen…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, gecontroleerd: {{when}}",
+    messageSaid: "Melding van Hermes over het bericht: {{reason}}",
+    routineSaid: "Melding van Hermes over de routine: {{reason}}",
+    next: "Het werk dat hierdoor stilligt, wacht. In Voor jou kun je opnieuw controleren.",
+    cost: "Na elke update van Hermes krijgt je hoofdbot één kort bericht en voert die één routine uit die niets verstuurt. Elk kost één kleine beurt.",
+  },
   hermesUpdate: {
     start: "Bijwerken",
     startUntested: "Toch bijwerken",
@@ -978,6 +992,38 @@ export const settings: Translated = {
     done: "Begrepen",
     open: "Openen",
     notes: {
+      newName: {
+        title: "Novogent heet nu Helpovi",
+        body: "Alleen de naam is veranderd. Je Bots, chats, bestanden en instellingen zijn hetzelfde. Installeer op een telefoon de Helpovi-app en log opnieuw in.",
+      },
+      botsAfterRestart: {
+        title: "Bots komen terug na opnieuw starten",
+        body: "Als de computer opnieuw startte of het systeem werd bijgewerkt, konden alle Bots onbereikbaar worden. Nu blijven je Bots verbonden.",
+      },
+      nextStep: {
+        title: "Een doel dat achterloopt krijgt een volgende stap",
+        body: "De Bot die voor het doel verantwoordelijk is, zoekt werk dat het vooruithelpt, of vraagt het je. Je kunt een doel op elk moment overnemen.",
+      },
+      secondLook: {
+        title: "Belangrijk werk krijgt een tweede blik",
+        body: "Een andere Bot controleert cijfers waar mensen op handelen en e-mail die het bedrijf verlaat, voordat de taak klaar is. Je kunt de controle van een taak halen.",
+      },
+      leftToBot: {
+        title: "Niet meer steeds dezelfde vraag beantwoorden",
+        body: "Na vijf keer een simpel ja op één soort vraag biedt Voor jou aan die 90 dagen aan de Bot over te laten.",
+      },
+      undoInChat: {
+        title: "Een bestandswijziging in de chat ongedaan maken",
+        body: "Ongedaan maken staat nu naast het antwoord dat een bestand of pagina heeft gewijzigd.",
+      },
+      asksLess: {
+        title: "Zie of Bots je minder vragen",
+        body: "Zie week voor week hoeveel vragen een Bot stelde en hoeveel van het werk van de Bot is teruggestuurd.",
+      },
+      phoneCatchesUp: {
+        title: "De telefoonapp kan meer",
+        body: "Plan kaarten, start routines met gebeurtenissen, beheer mensen, e-mail en geheugen en reageer op bestanden vanaf je telefoon.",
+      },
       quietTopics: {
         title: "Stille onderwerpen ruimen zichzelf op",
         body: "Een onderwerp waarin 30 dagen niemand schreef, gaat naar het archief. Vastgemaakte onderwerpen en onderwerpen met open werk blijven. Schrijf in een gearchiveerd onderwerp en het is terug.",

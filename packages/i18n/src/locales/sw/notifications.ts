@@ -48,6 +48,9 @@ export const notifications: Translated = {
       down: "{{name}} haijajibu kwa siku nzima",
       ending: "Muda wa kuingia kwenye {{name}} unakaribia kwisha",
       endingBody: "Ingia tena ili Bot waweze kuendelea",
+      chats: "Ujumbe haufanyi kazi tangu sasisho la Hermes",
+      routines: "Taratibu haziendeshwi tangu sasisho la Hermes",
+      chatsAndRoutines: "Ujumbe na taratibu hazifanyi kazi tangu sasisho la Hermes",
       waits: "Hawawezi kufanya kazi hadi hapo: {{names}}",
       waitsMore_one: "Hawawezi kufanya kazi hadi hapo: {{names}} na {{count}} zaidi",
       waitsMore_other: "Hawawezi kufanya kazi hadi hapo: {{names}} na {{count}} zaidi",
@@ -60,6 +63,11 @@ export const notifications: Translated = {
       body: "{{who}} anakuomba umruhusu aendelee na kazi",
       everyBot: "{{who}} anakuomba uwaruhusu Bot waendelee na kazi",
       hidden: "Mtu anakuomba uruhusu kazi iendelee",
+    },
+    serverOff: {
+      title: "{{name}} haijajibu tangu {{time}}",
+      unnamed: "Helpovi yako haijajibu tangu {{time}}",
+      body: "Huenda seva yake imezimwa au haina intaneti.",
     },
     decisionTitle: "{{bot}} anahitaji uamuzi wako",
     decision: "{{title}} · Anapendekeza: {{option}}",
@@ -248,6 +256,35 @@ export const notifications: Translated = {
       ownBotsNote: "Wao wenyewe huamua kuwa jambo haliwezi kusubiri.",
       ownBotToggle: "{{name}} anaweza kupiga simu kwa jambo muhimu",
     },
+    serverOff: {
+      title: "Seva ikiwa imezimwa",
+      toggle: "Iarifu iPhone yangu seva ikizimwa",
+      off: "iPhone au iPad yako itakuambia Helpovi isipojibu kwa takriban dakika 17.",
+      on: "Imewashwa. iPhone au iPad yako itakuambia baada ya takriban dakika 17 bila jibu.",
+      starting: "Imewashwa. Huduma ya arifa bado haijapokea ujumbe wa kwanza.",
+      noPhone:
+        "Hili linahitaji programu ya Helpovi kwenye iPhone au iPad, na arifa zikiwa zimewashwa humo.",
+      missing: "Huduma ya arifa za iPhone bado haitoi hili.",
+      unreachable: "Huduma ya arifa za iPhone haijibu kwa sasa.",
+      sleeps:
+        "Kompyuta ya seva inaweza kulala, na hilo linaonekana sawa na kuzimwa. Ili utumie hili, zuia kompyuta isilale kamwe.",
+      keepAwake: "Zuia kompyuta isilale",
+      about:
+        "Hili likiwa limewashwa, seva yako huacha ujumbe uliosimbwa kwenye huduma ya arifa kila baada ya dakika tano. Huduma haiwezi kuusoma, inaona tu kwamba seva yako inafanya kazi.",
+      others:
+        "Simu za Android, vivinjari na programu ya kompyuta hazitoi arifa, kwa sababu arifa zake hutoka kwenye seva yenyewe.",
+      loadError: "Imeshindwa kupakia kama hili limewashwa.",
+    },
+  },
+  outage: {
+    off: "Seva ilikuwa imezimwa",
+    cut: "Muunganisho wa seva ulikatika",
+    cutNote: "Haikuweza kufikia huduma ya arifa, kwa hiyo huenda iPhone yako ilisema imezimwa.",
+    missed: "Taratibu zilizokosa kuendeshwa:",
+    late: "Taratibu zilizoendeshwa kwa kuchelewa:",
+    none: "Hakuna utaratibu uliokosa kuendeshwa au kuchelewa zaidi ya dakika 15.",
+    close: "Sawa",
+    closeFailed: "Imeshindwa kuhifadhi. Jaribu tena.",
   },
   bot: {
     title: "Arifa",

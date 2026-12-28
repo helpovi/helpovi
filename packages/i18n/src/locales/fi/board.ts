@@ -66,6 +66,18 @@ export const board: Translated = {
     hours_other: "Hiljaa {{count}} tuntia",
     looking: "{{quiet}}, {{bot}} tarkistaa",
   },
+  ceiling: {
+    label: "Anna käyttää niin paljon kuin tarvitaan",
+    hint: "Muuten Botti, joka käyttää tässä tehtävässä paljon enemmän kuin muissa, pysäytetään kerran, ja sen yläpuolella oleva Botti jatkaa siitä.",
+    lifted: "Tämä tehtävä saa käyttää niin paljon kuin tarvitsee",
+    back: "Jos tehtävä käyttää paljon tavallista enemmän, sen voi pysäyttää uudelleen",
+    stopped:
+      "{{bot}} pysäytettiin kerran. Tässä tehtävässä oli käytetty {{used}} tokenia, kun tämän Botin tehtävät vievät yleensä {{usual}}.",
+    stoppedEarly:
+      "{{bot}} pysäytettiin kerran. Tässä tehtävässä oli käytetty {{used}} tokenia, paljon enemmän kuin tehtävä yleensä vie.",
+    handedUp: "{{bot}} jatkaa siitä, mitä tähän mennessä on tehty.",
+    goesOn: "Työ jatkuu siitä, mitä tähän mennessä on tehty.",
+  },
   untouched: {
     line_one: "Kukaan ei ole koskenut tähän viikkoon",
     line_other: "Kukaan ei ole koskenut tähän {{count}} viikkoon",
@@ -272,8 +284,10 @@ export const board: Translated = {
     reclaimed: "Otettu takaisin",
     failed: "Yritys epäonnistui: {{reason}}",
     failedPlain: "Yritys epäonnistui",
+    failedRefused: "Tekoälypalvelu hylkäsi yrityksen: {{reason}}",
     gaveUp: "Yrittäminen lopetettu: {{reason}}",
     gaveUpPlain: "Yrittäminen lopetettu",
+    gaveUpRefused: "Yrittäminen lopetettiin, tekoälypalvelu kieltäytyi: {{reason}}",
     waits: "Odottaa toista tehtävää: {{reason}}",
     waitsPlain: "Odottaa toista tehtävää",
     sentBack: "Tarkistus palautti: {{reason}}",
@@ -326,6 +340,11 @@ export const board: Translated = {
     elsewhere: "Tarkistavan Botin täytyy olla samalla tietokoneella kuin tehtävä.",
     lines: "Kerro ensin, milloin työ on valmis. Ilman kohtia ei ole mitään tarkistettavaa.",
     checks: "{{bot}} tarkistaa sen ennen kuin se on valmis",
+    given: {
+      whole: "Kaikki tehtävässä pyydetty on tehty, eikä mitään puutu.",
+      outside: "Ulos lähtevä tieto on oikein ja päätynyt oikealle henkilölle tai oikeaan paikkaan.",
+      numbers: "Jokaisen luvun voi jäljittää lähteeseen, ja summat ja yksiköt ovat oikein.",
+    },
     unable:
       "Tarkistajaksi valittu Botti ei pysty siihen nyt. Valitse kohdassa ”Muokkaa” toinen tai ei ketään.",
     how: "Miten se tarkistettiin",
@@ -342,5 +361,6 @@ export const board: Translated = {
     asked: "Odottaa sinua",
     loop: "Pysähtyy aina samasta syystä",
     failed: "Ei saanut valmiiksi ja lopetti yrittämisen",
+    refused: "Tekoälypalvelu kieltäytyi työstä",
   },
 };

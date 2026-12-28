@@ -218,6 +218,7 @@ export const chat: Translated = {
       back: "Povratak prema planu: {{label}}",
       deadline: "Vrijeme je isteklo, ništa se nije dogodilo: {{label}}",
       gone: "Ovo se više ne može dogoditi: {{label}}",
+      answered: "Odgovoreno kasnije: {{label}}",
     },
   },
   carry: {
@@ -238,6 +239,10 @@ export const chat: Translated = {
       uncertain:
         "Prekinuto zbog ponovnog pokretanja. Posljednji je korak možda već proveden: {{step}}. Najprije ga provjerite, a zatim {{name}} može nastaviti.",
       gaveUp: "Ponovna pokretanja iznova su prekidala ovaj odgovor, pa {{name}} više ne pokušava.",
+    },
+    announced: {
+      goesOn: "{{name}} najavljuje sljedeći korak i staje. Za koji trenutak nastavlja samostalno.",
+      stopped: "Zaustavljeno prije kraja.",
     },
   },
   backup: {
@@ -302,6 +307,7 @@ export const chat: Translated = {
     decision: "Donesena je odluka",
     answer: "Odgovor je povučen",
     carry: "Nastavlja prekinuti odgovor",
+    announced: "Nastavak bez poticaja",
     wait: "Završilo je čekanje u ovom razgovoru",
     mail: "Stigla je e-poruka",
     plan: "Svi dijelovi plana su stali",
@@ -327,6 +333,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Nije uspjelo",
+    refused: "AI usluga odbila je ovo pokretanje",
     noResult: "Završeno bez rezultata",
     needsYou_one: "Čeka vas: {{count}}",
     needsYou_few: "Čeka vas: {{count}}",
@@ -348,6 +355,7 @@ export const chat: Translated = {
     untitled: "Odluka",
     result: "Rezultat",
     reason: "Hermes kaže: {{reason}}",
+    refusedReason: "AI usluga kaže: {{reason}}",
     openRoutine: "Otvori rutinu",
     gone: "Pojedinosti ovog pokretanja više nisu dostupne.",
   },
@@ -1083,6 +1091,9 @@ export const chat: Translated = {
     board: "Otvori ploču",
   },
   tray: {
+    waits_one: "{{count}} čeka",
+    waits_few: "{{count}} čekaju",
+    waits_other: "{{count}} čeka",
     lead: "Vodi tim",
     leadsTeam_one: "Vodi tim od {{count}} člana",
     leadsTeam_few: "Vodi tim od {{count}} člana",

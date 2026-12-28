@@ -48,6 +48,9 @@ export const notifications: Translated = {
       down: "{{name}} ei ole vastannut päivään",
       ending: "Kirjautuminen päättyy pian: {{name}}",
       endingBody: "Kirjaudu uudelleen, jotta Botit voivat jatkaa",
+      chats: "Viestit eivät toimi Hermeksen päivityksen jälkeen",
+      routines: "Rutiineja ei suoriteta Hermeksen päivityksen jälkeen",
+      chatsAndRoutines: "Viestit ja rutiinit eivät toimi Hermeksen päivityksen jälkeen",
       waits: "Eivät voi toimia sitä ennen: {{names}}",
       waitsMore_one: "Eivät voi toimia sitä ennen: {{names}} ja {{count}} muu",
       waitsMore_other: "Eivät voi toimia sitä ennen: {{names}} ja {{count}} muuta",
@@ -60,6 +63,11 @@ export const notifications: Translated = {
       body: "{{who}} pyytää, että annat sen jatkaa",
       everyBot: "{{who}} pyytää, että annat Bottien jatkaa",
       hidden: "Joku pyytää, että annat työn jatkua",
+    },
+    serverOff: {
+      title: "{{name}} ei ole vastannut klo {{time}} alkaen",
+      unnamed: "Helpovisi ei ole vastannut klo {{time}} alkaen",
+      body: "Sen palvelin voi olla pois päältä tai ilman internetiä.",
     },
     decisionTitle: "{{bot}} tarvitsee päätöksesi",
     decision: "{{title}} · Suositus: {{option}}",
@@ -261,6 +269,36 @@ export const notifications: Translated = {
       ownBotsNote: "Ne päättävät itse, milloin asia ei voi odottaa.",
       ownBotToggle: "{{name}} saa soittaa tärkeästä asiasta",
     },
+    serverOff: {
+      title: "Kun palvelin on pois päältä",
+      toggle: "Ilmoita iPhoneen, kun palvelin on pois päältä",
+      off: "iPhonesi tai iPadisi ilmoittaa, kun Helpovi ei ole vastannut noin 17 minuuttiin.",
+      on: "Käytössä. iPhonesi tai iPadisi ilmoittaa noin 17 minuutin vastaamattomuuden jälkeen.",
+      starting: "Käytössä. Ilmoituspalvelu ei ole vielä ottanut ensimmäistä viestiä vastaan.",
+      noPhone:
+        "Tähän tarvitaan Helpovi-sovellus iPhoneen tai iPadiin ja siellä ilmoitukset käytössä.",
+      missing: "iPhonejen ilmoituspalvelu ei vielä tarjoa tätä.",
+      unreachable: "iPhonejen ilmoituspalvelu ei vastaa juuri nyt.",
+      sleeps:
+        "Palvelimen tietokone voi mennä lepotilaan, mikä näyttää samalta kuin pois päältä. Pidä se aina hereillä, jos haluat käyttää tätä.",
+      keepAwake: "Pidä tietokone hereillä",
+      about:
+        "Kun tämä on käytössä, palvelimesi jättää viiden minuutin välein salatun viestin ilmoituspalveluun. Palvelu ei voi lukea sitä ja näkee vain, että palvelimesi on käynnissä.",
+      others:
+        "Android-puhelimet, selaimet ja työpöytäsovellus pysyvät hiljaa, koska niiden ilmoitukset tulevat itse palvelimelta.",
+      loadError: "Ei voitu ladata, onko tämä käytössä.",
+    },
+  },
+  outage: {
+    off: "Palvelin oli pois päältä",
+    cut: "Palvelimen yhteys katkesi",
+    cutNote:
+      "Se ei tavoittanut ilmoituspalvelua, joten iPhonesi on voinut ilmoittaa, että se oli pois päältä.",
+    missed: "Suoritus jäi väliin:",
+    late: "Suoritettiin myöhässä:",
+    none: "Yhtään rutiinia ei jäänyt väliin eikä myöhästynyt yli 15 minuuttia.",
+    close: "OK",
+    closeFailed: "Tallennus ei onnistunut. Yritä uudelleen.",
   },
   bot: {
     title: "Ilmoitukset",

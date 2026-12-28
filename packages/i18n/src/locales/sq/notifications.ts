@@ -48,6 +48,9 @@ export const notifications: Translated = {
       down: "{{name}} nuk përgjigjet prej një dite",
       ending: "Hyrja te {{name}} mbaron së shpejti",
       endingBody: "Hyr përsëri që Botët të vazhdojnë",
+      chats: "Mesazhet nuk punojnë që nga përditësimi i Hermes",
+      routines: "Rutinat nuk kryhen që nga përditësimi i Hermes",
+      chatsAndRoutines: "Mesazhet dhe rutinat nuk punojnë që nga përditësimi i Hermes",
       waits: "Deri atëherë nuk punojnë dot: {{names}}",
       waitsMore_one: "Deri atëherë nuk punojnë dot: {{names}} dhe {{count}} më shumë",
       waitsMore_other: "Deri atëherë nuk punojnë dot: {{names}} dhe {{count}} më shumë",
@@ -60,6 +63,11 @@ export const notifications: Translated = {
       body: "{{who}} kërkon ta lësh të punojë përsëri",
       everyBot: "{{who}} kërkon t’i lësh Botët të punojnë përsëri",
       hidden: "Dikush kërkon ta lësh punën të vazhdojë",
+    },
+    serverOff: {
+      title: "{{name}} nuk përgjigjet që nga {{time}}",
+      unnamed: "Helpovi yt nuk përgjigjet që nga {{time}}",
+      body: "Serveri i tij mund të jetë i fikur ose pa internet.",
     },
     decisionTitle: "{{bot}} pret vendimin tënd",
     decision: "{{title}} · Rekomandon: {{option}}",
@@ -250,6 +258,36 @@ export const notifications: Translated = {
       ownBotsNote: "Vendosin vetë kur diçka nuk pret dot.",
       ownBotToggle: "{{name}} mund të më thërrasë për diçka të rëndësishme",
     },
+    serverOff: {
+      title: "Kur serveri është i fikur",
+      toggle: "Njofto iPhone-in tim kur serveri është i fikur",
+      off: "iPhone-i ose iPad-i yt njofton kur Helpovi nuk përgjigjet për rreth 17 minuta.",
+      on: "Aktiv. iPhone-i ose iPad-i yt njofton pas rreth 17 minutash pa përgjigje.",
+      starting: "Aktiv. Shërbimi i njoftimeve nuk e ka marrë ende mesazhin e parë.",
+      noPhone:
+        "Për këtë duhet aplikacioni Helpovi në një iPhone ose iPad, me njoftimet aktive atje.",
+      missing: "Shërbimi i njoftimeve për iPhone nuk e ofron ende këtë.",
+      unreachable: "Shërbimi i njoftimeve për iPhone nuk përgjigjet tani.",
+      sleeps:
+        "Kompjuteri i serverit mund të kalojë në gjumë, gjë që duket njësoj si i fikur. Për ta përdorur këtë, mbaje gjithmonë zgjuar.",
+      keepAwake: "Mbaje kompjuterin zgjuar",
+      about:
+        "Sa kohë kjo është aktive, serveri yt lë çdo pesë minuta një mesazh të enkriptuar te shërbimi i njoftimeve. Shërbimi nuk e lexon dot dhe sheh vetëm që serveri po punon.",
+      others:
+        "Telefonat Android, shfletuesit dhe aplikacioni për kompjuter nuk njoftojnë, sepse njoftimet e tyre vijnë nga vetë serveri.",
+      loadError: "Nuk u ngarkua nëse kjo është aktive.",
+    },
+  },
+  outage: {
+    off: "Serveri ishte i fikur",
+    cut: "Serveri ishte i shkëputur",
+    cutNote:
+      "Nuk arriti te shërbimi i njoftimeve, prandaj iPhone-i yt mund të ketë njoftuar se ishte i fikur.",
+    missed: "Ekzekutim i humbur:",
+    late: "U krye me vonesë:",
+    none: "Asnjë rutinë nuk u humb dhe asnjë nuk u vonua më shumë se 15 minuta.",
+    close: "Në rregull",
+    closeFailed: "Nuk u ruajt. Provo përsëri.",
   },
   bot: {
     title: "Njoftimet",

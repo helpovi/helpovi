@@ -215,6 +215,7 @@ export const chat: Translated = {
       back: "Đã quay lại như kế hoạch: {{label}}",
       deadline: "Hết thời gian, không có gì xảy ra: {{label}}",
       gone: "Điều này không thể xảy ra nữa: {{label}}",
+      answered: "Đã trả lời sau: {{label}}",
     },
   },
   carry: {
@@ -237,6 +238,10 @@ export const chat: Translated = {
         "Bị gián đoạn do khởi động lại. Bước cuối có thể đã hoàn tất: {{step}}. Kiểm tra trước, rồi {{name}} mới làm tiếp được.",
       gaveUp:
         "Câu trả lời này bị khởi động lại làm gián đoạn nhiều lần nên {{name}} thôi không thử nữa.",
+    },
+    announced: {
+      goesOn: "{{name}} đã nêu bước tiếp theo rồi dừng. Lát nữa Bot sẽ tự làm tiếp.",
+      stopped: "Đã dừng trước khi xong.",
     },
   },
   backup: {
@@ -297,6 +302,7 @@ export const chat: Translated = {
     decision: "Đã có quyết định",
     answer: "Một câu trả lời đã được rút lại",
     carry: "Đang làm tiếp câu trả lời đã dừng",
+    announced: "Đã tự làm tiếp",
     wait: "Một lượt chờ trong đoạn chat này đã kết thúc",
     mail: "Có email đến",
     plan: "Mọi phần của một kế hoạch đã dừng",
@@ -321,6 +327,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Thất bại",
+    refused: "Dịch vụ AI đã từ chối lần chạy này",
     noResult: "Kết thúc mà không có kết quả",
     needsYou_one: "Đang chờ bạn: {{count}}",
     needsYou_other: "Đang chờ bạn: {{count}}",
@@ -341,6 +348,7 @@ export const chat: Translated = {
     untitled: "Một quyết định",
     result: "Kết quả",
     reason: "Hermes báo: {{reason}}",
+    refusedReason: "Dịch vụ AI báo: {{reason}}",
     openRoutine: "Mở việc định kỳ",
     gone: "Không còn đọc được chi tiết của lần chạy này.",
   },
@@ -1041,6 +1049,8 @@ export const chat: Translated = {
     board: "Mở bảng công việc",
   },
   tray: {
+    waits_one: "{{count}} việc đang chờ",
+    waits_other: "{{count}} việc đang chờ",
     lead: "Đội trưởng",
     leadsTeam: "Dẫn dắt đội {{count}} thành viên",
     ownTeam: "Báo cáo cho Bot này",

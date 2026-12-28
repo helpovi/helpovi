@@ -202,6 +202,7 @@ export const chat: Translated = {
       back: "按计划回来了：{{label}}",
       deadline: "时间到了，什么都没发生：{{label}}",
       gone: "这件事不可能再发生了：{{label}}",
+      answered: "稍后已回答：{{label}}",
     },
   },
   carry: {
@@ -221,6 +222,10 @@ export const chat: Translated = {
       stopped: "回复因重启中断。你可以让 {{name}} 继续。",
       uncertain: "回复因重启中断。最后一步可能已经完成：{{step}}。请先检查，再让 {{name}} 继续。",
       gaveUp: "回复一次次因重启中断，{{name}} 已不再尝试。",
+    },
+    announced: {
+      goesOn: "{{name}} 说明了下一步后停下了。稍后它会自动继续。",
+      stopped: "尚未完成就停止了。",
     },
   },
   backup: {
@@ -277,6 +282,7 @@ export const chat: Translated = {
     decision: "已做出一项决策",
     answer: "一个回答已撤回",
     carry: "正在继续中断的回复",
+    announced: "已自动继续",
     wait: "这个聊天里的一项等待结束了",
     mail: "收到一封邮件",
     plan: "一个计划的所有部分都停止了",
@@ -300,6 +306,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "失败",
+    refused: "AI 服务拒绝了本次运行",
     noResult: "已结束，没有结果",
     needsYou_other: "{{count}} 件事等你处理",
     review: "{{name}} 的点评",
@@ -319,6 +326,7 @@ export const chat: Translated = {
     untitled: "一项决策",
     result: "结果",
     reason: "Hermes 提示：{{reason}}",
+    refusedReason: "AI 服务提示：{{reason}}",
     openRoutine: "打开定时任务",
     gone: "这次运行的详情已无法查看。",
   },
@@ -995,6 +1003,7 @@ export const chat: Translated = {
     board: "打开看板",
   },
   tray: {
+    waits_other: "{{count}} 件等你处理",
     lead: "团队负责人",
     leadsTeam: "带领 {{count}} 名成员的团队",
     ownTeam: "向这个 Bot 汇报",

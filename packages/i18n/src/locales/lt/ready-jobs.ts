@@ -182,15 +182,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Nė vienas jūsų Botas dar neturi pašto dėžutės. Pirma prijunkite.",
-      ask: "Nė vienas jūsų Botas dar neturi pašto dėžutės. Paprašykite darbo erdvės savininko prijungti.",
+      ask: "Nė vienas jūsų Botas dar neturi pašto dėžutės. Paprašykite savininko teisės valdyti vieną iš jų ir prijunkite savo.",
       open: "Atidaryti jungtis",
       notOwn:
         "„Helpovi“ negali žinoti, ar {{mailbox}} yra jūsų, o leisti ją skaityti gali tik tas, kas prie jos prisijungė. Jei ji jūsų, pašalinkite ją skiltyje „Jungtys“ ir prisijunkite iš naujo patys.",
       notOwnAsk:
-        "Prie pašto dėžutės, kurią naudoja jūsų Botai, prisijungė kitas žmogus, ir leisti ją skaityti gali tik jis. Pašto dėžutes prijungia šios darbo erdvės savininkai.",
+        "Prie pašto dėžutės, kurią naudoja jūsų Botai, prisijungė kitas žmogus, ir leisti ją skaityti gali tik jis. Paprašykite savininko teisės valdyti Botą ir prijunkite savo.",
+      notOwnConnect:
+        "Prie pašto dėžutės, kurią naudoja jūsų Botai, prisijungė kitas žmogus, ir leisti ją skaityti gali tik jis. Prijunkite savo puslapyje „Jungtys“.",
       nameless:
         "Jūsų Botas turi kelias pašto dėžutes. Skiltyje „Jungtys“ duokite dėžutei {{mailbox}} pavadinimą, kad būtų skaitoma tinkama.",
+      namelessAsk:
+        "Jūsų Botas turi kelias pašto dėžutes, o „{{mailbox}}“ neturi pavadinimo. Pašalinkite ją žemiau ir prijunkite iš naujo su pavadinimu.",
       signIn: "Prisijungimas prie {{mailbox}} baigėsi. Prisijunkite iš naujo skiltyje „Jungtys“.",
+      signInAsk:
+        "Prisijungimas prie „{{mailbox}}“ nebegalioja. Norint prisijungti iš naujo, reikia teisės valdyti Botą. Paprašykite jos savininko.",
     },
     reading_one: "Skaitoma iki {{count}} pokalbio. Galite išeiti iš šio puslapio.",
     reading_few: "Skaitoma iki {{count}} pokalbių. Galite išeiti iš šio puslapio.",

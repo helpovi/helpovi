@@ -156,15 +156,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Chưa Bot nào của bạn có hộp thư. Hãy kết nối một hộp thư trước.",
-      ask: "Chưa Bot nào của bạn có hộp thư. Nhờ chủ sở hữu của không gian làm việc này kết nối.",
+      ask: "Chưa Bot nào của bạn có hộp thư. Hãy nhờ chủ sở hữu cấp quyền quản lý một Bot, rồi kết nối hộp thư của bạn.",
       open: "Mở kết nối",
       notOwn:
         "Helpovi không xác định được {{mailbox}} là của bạn, và chỉ người đã đăng nhập hộp thư mới được cho đọc. Nếu là của bạn, hãy gỡ trong mục Kết nối rồi tự đăng nhập lại.",
       notOwnAsk:
-        "Người khác đã đăng nhập hộp thư mà Bot của bạn dùng, và chỉ người đó mới được cho đọc. Hộp thư do chủ sở hữu không gian làm việc này kết nối.",
+        "Người khác đã đăng nhập hộp thư mà Bot của bạn dùng, và chỉ người đó mới được cho đọc. Hãy nhờ chủ sở hữu cấp quyền quản lý một Bot, rồi kết nối hộp thư của bạn.",
+      notOwnConnect:
+        "Người khác đã đăng nhập hộp thư mà Bot của bạn dùng, và chỉ người đó mới được cho đọc. Hãy kết nối hộp thư của bạn trong Kết nối.",
       nameless:
         "Bot của bạn có nhiều hộp thư. Đặt tên cho {{mailbox}} trong mục Kết nối để đọc đúng hộp.",
+      namelessAsk:
+        "Bot của bạn có nhiều hộp thư, và {{mailbox}} chưa có tên. Hãy gỡ hộp thư này ở bên dưới, rồi kết nối lại kèm theo tên.",
       signIn: "Đăng nhập {{mailbox}} đã hết. Đăng nhập lại trong mục Kết nối.",
+      signInAsk:
+        "Phiên đăng nhập vào {{mailbox}} đã hết hạn. Để đăng nhập lại, bạn cần quyền quản lý Bot. Hãy nhờ chủ sở hữu cấp.",
     },
     reading: "Đang đọc tối đa {{count}} cuộc trao đổi. Bạn có thể rời trang này.",
     read_one: "Đã đọc {{count}} cuộc trao đổi từ {{mailbox}}",

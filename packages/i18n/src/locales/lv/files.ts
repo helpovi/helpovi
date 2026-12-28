@@ -494,6 +494,8 @@ export const files: Translated = {
     others: "Arī nodoti",
     othersNote: "Faili ar gandrīz tādu pašu nosaukumu, ko Bots saglabāja citā vietā.",
     use: "Izmantot šo versiju",
+    changed: "Bots mainīja šo failu.",
+    undoNamed: "Atsaukt Bota izmaiņas failā {{name}}",
     used: "Šī versija atkal tiek izmantota. Iepriekšējā paliek sarakstā.",
     showInChat: "Parādīt čatā",
     options: "Citas darbības ar failu",

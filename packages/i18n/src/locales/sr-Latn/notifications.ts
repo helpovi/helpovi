@@ -50,6 +50,9 @@ export const notifications: Translated = {
       down: "{{name}} ne odgovara već ceo dan",
       ending: "Prijava za {{name}} uskoro ističe",
       endingBody: "Prijavite se ponovo da bi Botovi mogli da nastave",
+      chats: "Poruke ne rade od ažuriranja Hermesa",
+      routines: "Rutine se ne pokreću od ažuriranja Hermesa",
+      chatsAndRoutines: "Poruke i rutine ne rade od ažuriranja Hermesa",
       waits: "Do tada ne mogu da rade: {{names}}",
       waitsMore_one: "Do tada ne mogu da rade: {{names}} i još {{count}}",
       waitsMore_few: "Do tada ne mogu da rade: {{names}} i još {{count}}",
@@ -63,6 +66,11 @@ export const notifications: Translated = {
       body: "{{who}} vas moli da ga opet pustite da radi",
       everyBot: "{{who}} vas moli da pustite Botove da opet rade",
       hidden: "Neko vas moli da pustite da se posao nastavi",
+    },
+    serverOff: {
+      title: "{{name}} ne odgovara od {{time}}",
+      unnamed: "Vaš Helpovi ne odgovara od {{time}}",
+      body: "Server je možda isključen ili bez interneta.",
     },
     decisionTitle: "{{bot}} čeka vašu odluku",
     decision: "{{title}} · Preporuka: {{option}}",
@@ -269,6 +277,36 @@ export const notifications: Translated = {
       ownBotsNote: "Sami procenjuju da nešto ne može da čeka.",
       ownBotToggle: "{{name}} može da zove zbog nečeg važnog",
     },
+    serverOff: {
+      title: "Kad je server isključen",
+      toggle: "Javi mom iPhone-u kad je server isključen",
+      off: "Vaš iPhone ili iPad to javi kad Helpovi ne odgovara otprilike 17 minuta.",
+      on: "Uključeno. Vaš iPhone ili iPad to javi posle otprilike 17 minuta bez odgovora.",
+      starting: "Uključeno. Usluga obaveštenja još nije primila prvu poruku.",
+      noPhone:
+        "Za ovo je potrebna aplikacija Helpovi na iPhone-u ili iPad-u, sa uključenim obaveštenjima.",
+      missing: "Usluga obaveštenja za iPhone to još ne nudi.",
+      unreachable: "Usluga obaveštenja za iPhone trenutno ne odgovara.",
+      sleeps:
+        "Računar sa serverom može da pređe u stanje spavanja, što izgleda isto kao da je isključen. Da biste ovo koristili, držite ga stalno budnim.",
+      keepAwake: "Drži računar budnim",
+      about:
+        "Dok je ovo uključeno, vaš server na svakih pet minuta ostavlja šifrovanu poruku u usluzi obaveštenja. Usluga ne može da je pročita i vidi samo da server radi.",
+      others:
+        "Android telefoni, pregledači i aplikacija za računar se ne javljaju, jer njihova obaveštenja dolaze sa samog servera.",
+      loadError: "Nije moglo da se učita da li je ovo uključeno.",
+    },
+  },
+  outage: {
+    off: "Server je bio isključen",
+    cut: "Server je bio odsečen",
+    cutNote:
+      "Nije mogao da dođe do usluge obaveštenja, pa je vaš iPhone možda javio da je isključen.",
+    missed: "Propušteno pokretanje:",
+    late: "Kasno pokrenuto:",
+    none: "Nijedna rutina nije propuštena niti je kasnila više od 15 minuta.",
+    close: "U redu",
+    closeFailed: "Čuvanje nije uspelo. Pokušajte ponovo.",
   },
   bot: {
     title: "Obaveštenja",

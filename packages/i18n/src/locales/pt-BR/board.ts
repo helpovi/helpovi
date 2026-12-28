@@ -72,6 +72,18 @@ export const board: Translated = {
     hours_other: "Sem sinal há {{count}} horas",
     looking: "{{quiet}}, {{bot}} está verificando",
   },
+  ceiling: {
+    label: "Deixar usar o quanto precisar",
+    hint: "Senão, um Bot que usa muito mais nesta tarefa do que nas outras é parado uma vez, e o Bot acima dele segue a partir daí.",
+    lifted: "Esta tarefa pode usar o quanto precisar",
+    back: "Se usar muito mais do que o normal, esta tarefa pode ser parada de novo",
+    stopped:
+      "{{bot}} teve o trabalho parado uma vez. Tinha usado {{used}} tokens nesta tarefa, e as tarefas de {{bot}} costumam usar {{usual}}.",
+    stoppedEarly:
+      "{{bot}} teve o trabalho parado uma vez. Tinha usado {{used}} tokens nesta tarefa, muito mais do que uma tarefa costuma usar.",
+    handedUp: "{{bot}} segue com o que foi feito até agora.",
+    goesOn: "Segue com o que foi feito até agora.",
+  },
   untouched: {
     line_one: "Ninguém mexe nisto há {{count}} semana",
     line_many: "Ninguém mexe nisto há {{count}} de semanas",
@@ -291,8 +303,10 @@ export const board: Translated = {
     reclaimed: "Voltou para a fila",
     failed: "Uma tentativa falhou: {{reason}}",
     failedPlain: "Uma tentativa falhou",
+    failedRefused: "O serviço de IA recusou uma tentativa: {{reason}}",
     gaveUp: "Parou de tentar: {{reason}}",
     gaveUpPlain: "Parou de tentar",
+    gaveUpRefused: "As tentativas pararam porque o serviço de IA recusou: {{reason}}",
     waits: "Esperando outra tarefa: {{reason}}",
     waitsPlain: "Esperando outra tarefa",
     sentBack: "A revisão devolveu: {{reason}}",
@@ -349,6 +363,11 @@ export const board: Translated = {
     elsewhere: "O Bot que revisa precisa estar no mesmo computador que a tarefa.",
     lines: "Diga antes quando estará concluída. Sem um ponto, não há o que revisar.",
     checks: "{{bot}} revisa antes de concluir",
+    given: {
+      whole: "Tudo o que a tarefa pede foi feito, e nada ficou de fora.",
+      outside: "O que sai está correto e chegou à pessoa ou ao lugar certo.",
+      numbers: "Cada número pode ser rastreado até a fonte, e as somas e unidades estão corretas.",
+    },
     unable:
       "O Bot que deveria revisar não pode fazer isso agora. Escolha outro em Editar, ou ninguém.",
     how: "Como foi revisado",
@@ -366,5 +385,6 @@ export const board: Translated = {
     asked: "Precisa de você",
     loop: "Sempre para pelo mesmo motivo",
     failed: "Não conseguiu terminar e parou de tentar",
+    refused: "O serviço de IA recusou o trabalho",
   },
 };

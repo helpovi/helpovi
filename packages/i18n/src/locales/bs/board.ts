@@ -72,6 +72,18 @@ export const board: Translated = {
     hours_other: "Bez aktivnosti {{count}} sati",
     looking: "{{quiet}}, {{bot}} provjerava",
   },
+  ceiling: {
+    label: "Neka koristi koliko treba",
+    hint: "Inače se Bot koji na ovom zadatku troši mnogo više nego na ostalim jednom zaustavi, a Bot iznad njega nastavlja odatle.",
+    lifted: "Ovaj zadatak može koristiti koliko god treba",
+    back: "Ako potroši mnogo više nego obično, ovaj zadatak opet se može zaustaviti",
+    stopped:
+      "Bot {{bot}} jednom je zaustavljen. Na ovom zadatku potrošeno je tokena: {{used}}, a njegovi zadaci obično troše {{usual}}.",
+    stoppedEarly:
+      "Bot {{bot}} jednom je zaustavljen. Na ovom zadatku potrošeno je tokena: {{used}}, mnogo više nego što zadatak obično troši.",
+    handedUp: "{{bot}} nastavlja s onim što je dosad urađeno.",
+    goesOn: "Posao se nastavlja s onim što je dosad urađeno.",
+  },
   untouched: {
     line_one: "Ovo niko nije dirao {{count}} sedmicu",
     line_few: "Ovo niko nije dirao {{count}} sedmice",
@@ -288,8 +300,10 @@ export const board: Translated = {
     reclaimed: "Vraćeno",
     failed: "Pokušaj nije uspio: {{reason}}",
     failedPlain: "Pokušaj nije uspio",
+    failedRefused: "AI usluga odbila je pokušaj: {{reason}}",
     gaveUp: "Nema više pokušaja: {{reason}}",
     gaveUpPlain: "Nema više pokušaja",
+    gaveUpRefused: "Pokušaji su prekinuti, AI usluga odbija: {{reason}}",
     waits: "Čeka drugi zadatak: {{reason}}",
     waitsPlain: "Čeka drugi zadatak",
     sentBack: "Vraćeno nakon provjere: {{reason}}",
@@ -346,6 +360,11 @@ export const board: Translated = {
     elsewhere: "Bot koji provjerava mora biti na istom računaru kao zadatak.",
     lines: "Prvo napišite kada je gotovo. Bez stavke nema šta provjeravati.",
     checks: "Prije nego što bude gotovo, provjerava ga {{bot}}",
+    given: {
+      whole: "Sve što zadatak traži urađeno je i ništa nije izostavljeno.",
+      outside: "Ono što izlazi van tačno je i stiglo je pravoj osobi ili na pravo mjesto.",
+      numbers: "Svakom broju može se pronaći izvor, a zbirovi i jedinice su tačni.",
+    },
     unable:
       "Bot koji treba provjeriti ovo trenutno to ne može. Pod „Uredi” odaberite drugog ili nikoga.",
     how: "Kako je provjereno",
@@ -362,5 +381,6 @@ export const board: Translated = {
     asked: "Čeka vas",
     loop: "Stalno staje iz istog razloga",
     failed: "Nije završeno i nema više pokušaja",
+    refused: "AI usluga odbila je posao",
   },
 };

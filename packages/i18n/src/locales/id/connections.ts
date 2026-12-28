@@ -85,7 +85,10 @@ export const connections: Translated = {
       unavailable: "Aplikasi sehari-hari dinonaktifkan di Hermes ini.",
       signIn:
         "Nous Research meminta login dulu. Hubungkan akun Nous Research di halaman Model di Pengaturan, lalu coba lagi.",
+      signInAsk:
+        "Nous Research meminta login lebih dulu, yang hanya bisa dilakukan pemilik. Minta seorang pemilik menghubungkan akun Nous Research di halaman Model pada Pengaturan, lalu coba lagi.",
       nameTaken: "Akun lain sudah memakai nama ini. Pilih nama lain.",
+      busy: "Orang lain sedang masuk ke aplikasi ini. Coba lagi sekitar sepuluh menit lagi.",
       failed: "Gagal melakukannya. Coba lagi sebentar lagi.",
     },
     accounts: "Akun",
@@ -119,6 +122,19 @@ export const connections: Translated = {
       change: "Mengubah",
       delete: "Menghapus",
       maybe: "Mungkin mengubah sesuatu",
+    },
+    own: {
+      connect: "Hubungkan kotak surat saya",
+      title: "Siapa yang bisa memakai kotak surat Anda",
+      who: "Jika dihubungkan di sini, pemilik bisa melihat dan memakai kotak surat ini. Begitu juga semua orang yang boleh memakai {{name}} atau Bot lain di komputer yang sama, serta Bot-Bot itu sendiri. Lewat Bot, mereka bisa membaca email Anda dan mengirim email atas nama Anda.",
+      off: "Anda dan pemilik bisa melepasnya kapan saja. Anda menemukannya di sini dan di Pengaturan, Cara Anda menulis.",
+      goOn: "Lanjutkan ke login",
+      leave: "Batal",
+      list: "Kotak surat yang Anda hubungkan",
+      unread:
+        "Satu kotak surat yang Anda hubungkan tidak bisa dibaca saat ini, jadi mungkin tidak tampil di sini.",
+      listNote:
+        "Pemilik, semua orang yang boleh memakai Bot di komputer yang sama, dan Bot-Bot itu bisa memakainya.",
     },
     direct: "{{app}} juga bisa terhubung tanpa Nous Research, khusus untuk {{name}}.",
     directOpen: "Hubungkan langsung",

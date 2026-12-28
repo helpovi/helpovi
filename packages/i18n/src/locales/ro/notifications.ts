@@ -50,6 +50,9 @@ export const notifications: Translated = {
       down: "{{name}} nu răspunde de o zi",
       ending: "Conectarea la {{name}} expiră curând",
       endingBody: "Conectează-te din nou ca Boții să poată continua",
+      chats: "Mesajele nu funcționează de la actualizarea Hermes",
+      routines: "Rutinele nu mai rulează de la actualizarea Hermes",
+      chatsAndRoutines: "Mesajele și rutinele nu funcționează de la actualizarea Hermes",
       waits: "Până atunci nu pot rula: {{names}}",
       waitsMore_one: "Până atunci nu pot rula: {{names}} și încă {{count}}",
       waitsMore_few: "Până atunci nu pot rula: {{names}} și încă {{count}}",
@@ -63,6 +66,11 @@ export const notifications: Translated = {
       body: "{{who}} îți cere să îl lași să lucreze din nou",
       everyBot: "{{who}} îți cere să lași Boții să lucreze din nou",
       hidden: "Cineva îți cere să lași munca să continue",
+    },
+    serverOff: {
+      title: "{{name}} nu mai răspunde de la {{time}}",
+      unnamed: "Helpovi al tău nu mai răspunde de la {{time}}",
+      body: "Serverul poate fi oprit sau fără internet.",
     },
     decisionTitle: "{{bot}} are nevoie de decizia ta",
     decision: "{{title}} · Recomandă: {{option}}",
@@ -272,6 +280,36 @@ export const notifications: Translated = {
       ownBotsNote: "Hotărăsc pe cont propriu ce nu poate aștepta.",
       ownBotToggle: "{{name}} poate suna pentru ceva important",
     },
+    serverOff: {
+      title: "Când serverul este oprit",
+      toggle: "Anunță-mi iPhone-ul când serverul este oprit",
+      off: "iPhone-ul sau iPad-ul te anunță când Helpovi nu mai răspunde de aproximativ 17 minute.",
+      on: "Activat. iPhone-ul sau iPad-ul te anunță după aproximativ 17 minute fără răspuns.",
+      starting: "Activat. Serviciul de notificări nu a primit încă primul mesaj.",
+      noPhone:
+        "Pentru asta ai nevoie de aplicația Helpovi pe un iPhone sau iPad, cu notificările activate.",
+      missing: "Serviciul de notificări pentru iPhone nu oferă încă asta.",
+      unreachable: "Serviciul de notificări pentru iPhone nu răspunde momentan.",
+      sleeps:
+        "Computerul serverului poate intra în repaus, ceea ce arată la fel ca oprit. Ca să folosești asta, ține-l activ tot timpul.",
+      keepAwake: "Ține computerul activ",
+      about:
+        "Cât timp este activat, serverul tău lasă la serviciul de notificări un mesaj criptat la fiecare cinci minute. Serviciul nu îl poate citi și vede doar că serverul tău rulează.",
+      others:
+        "Telefoanele Android, browserele și aplicația pentru computer nu anunță, pentru că notificările lor vin chiar de la server.",
+      loadError: "Nu s-a putut încărca dacă asta este activată.",
+    },
+  },
+  outage: {
+    off: "Serverul a fost oprit",
+    cut: "Serverul a rămas fără legătură",
+    cutNote:
+      "Nu a putut ajunge la serviciul de notificări, așa că iPhone-ul tău poate să fi spus că era oprit.",
+    missed: "O rulare ratată:",
+    late: "Au rulat târziu:",
+    none: "Nicio rutină nu a fost ratată și nu a rulat cu mai mult de 15 minute întârziere.",
+    close: "OK",
+    closeFailed: "Nu s-a putut salva. Încearcă din nou.",
   },
   bot: {
     title: "Notificări",

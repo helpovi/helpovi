@@ -88,7 +88,10 @@ export const connections: Translated = {
       unavailable: "Os apps do dia a dia estão desativados neste Hermes.",
       signIn:
         "A Nous Research pede um login antes. Conecte uma conta da Nous Research na página Modelos, em Configurações, e tente de novo.",
+      signInAsk:
+        "O Nous Research pede primeiro um login, que só um proprietário pode fazer. Peça a um deles que conecte uma conta do Nous Research na página Modelos, em Configurações, e tente de novo.",
       nameTaken: "Outra conta já usa este nome. Escolha outro.",
+      busy: "Outra pessoa está entrando neste app agora. Tente de novo em cerca de dez minutos.",
       failed: "Não foi possível fazer isso. Tente de novo em instantes.",
     },
     accounts: "Contas",
@@ -122,6 +125,18 @@ export const connections: Translated = {
       change: "Alterar",
       delete: "Excluir",
       maybe: "Pode alterar coisas",
+    },
+    own: {
+      connect: "Conectar minha caixa de correio",
+      title: "Quem pode usar sua caixa de correio",
+      who: "Se você a conectar aqui, os proprietários podem ver e usar esta caixa de correio. Também pode quem usa {{name}} ou outro Bot no mesmo computador, e os próprios Bots. Por meio de um Bot, é possível ler seus e-mails e enviar e-mails em seu nome.",
+      off: "Você e os proprietários podem removê-la a qualquer momento. Ela fica aqui e em Configurações, Como você escreve.",
+      goOn: "Ir para o login",
+      leave: "Deixar para lá",
+      list: "Caixas de correio que você conectou",
+      unread:
+        "Não é possível ler agora uma caixa de correio que você conectou, então ela pode não aparecer aqui.",
+      listNote: "Os proprietários, quem usa um Bot no mesmo computador e esses Bots podem usá-las.",
     },
     direct: "O app {{app}} também pode se conectar sem a Nous Research, só para {{name}}.",
     directOpen: "Conectar diretamente",

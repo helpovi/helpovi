@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "پاسخ خود را بنویسید",
     send: "ارسال",
     skip: "نادیده گرفتن",
+    stillOpen: "هنوز باز است",
+    letGo: "این سؤال بسته شد.",
+    open: "سؤال‌های هنوز باز از {{name}}",
   },
   secret: {
     title: "{{name}} به یک کلید نیاز دارد",

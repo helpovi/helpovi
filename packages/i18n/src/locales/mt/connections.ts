@@ -91,7 +91,10 @@ export const connections: Translated = {
       unavailable: "L-apps ta’ kuljum huma mitfijin f’dan Hermes.",
       signIn:
         "Nous Research jitlob dħul l-ewwel. Ikkonnettja kont ta’ Nous Research fil-paġna Mudelli f’Settings, imbagħad erġa’ pprova.",
+      signInAsk:
+        "Nous Research jitlob l-ewwel dħul, li jista’ jsir biss minn sid. Itlob lil wieħed jikkonnettja kont ta’ Nous Research fil-paġna Mudelli fis-Settings, imbagħad erġa’ pprova.",
       nameTaken: "Kont ieħor diġà għandu dan l-isem. Agħżel isem ieħor.",
+      busy: "Xi ħadd ieħor qed jidħol f’din l-app bħalissa. Erġa’ pprova f’madwar għaxar minuti.",
       failed: "Dan ma sarx. Erġa’ pprova ftit ieħor.",
     },
     accounts: "Kontijiet",
@@ -124,6 +127,19 @@ export const connections: Translated = {
       change: "Ibiddel",
       delete: "Iħassar",
       maybe: "Jista’ jbiddel xi affarijiet",
+    },
+    own: {
+      connect: "Qabbad il-kaxxa tal-email tiegħi",
+      title: "Min jista’ juża l-kaxxa tal-email tiegħek",
+      who: "Jekk tikkonnettjaha hawn, is-sidien jistgħu jaraw u jużaw din il-kaxxa tal-email. Dan jista’ jagħmlu wkoll kull min jista’ juża lil {{name}} jew Bot ieħor fuq l-istess kompjuter, u dawk il-Bots stess. Permezz ta’ Bot jistgħu jaqraw l-emails tiegħek u jibagħtu emails f’ismek.",
+      off: "Int u s-sidien tistgħu tneħħuha f’kull ħin. Issibha hawn u fis-Settings, Kif tikteb.",
+      goOn: "Kompli għad-dħul",
+      leave: "Ħalliha",
+      list: "Kaxxi tal-email li kkonnettjajt",
+      unread:
+        "Kaxxa tal-email li kkonnettjajt ma tistax tinqara bħalissa, u għalhekk tista’ tkun nieqsa hawn.",
+      listNote:
+        "Jistgħu jużawhom is-sidien, kull min jista’ juża Bot fuq l-istess kompjuter u dawk il-Bots.",
     },
     direct: "{{app}} tista’ tikkonnettja wkoll mingħajr Nous Research, għal {{name}} biss.",
     directOpen: "Ikkonnettjaha direttament",

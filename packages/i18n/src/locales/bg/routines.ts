@@ -50,6 +50,7 @@ export const routines: Translated = {
     run_one: "Последното изпълнение беше неуспешно",
     run_other: "Последните {{count}} изпълнения бяха неуспешни",
     delivery: "Резултатът не стигна до чата",
+    refused: "AI услугата отказа последното изпълнение",
     reason: "Hermes съобщи: {{reason}}",
     help: "Опитайте с „Пусни сега“ или попитайте {{name}} в чата какво се е объркало.",
   },
@@ -61,6 +62,9 @@ export const routines: Translated = {
     connection: "Чака нов вход за {{name}}",
     connectionHelp:
       "Собственик трябва да влезе отново. Тогава дължимото изпълнение се прави веднъж.",
+    hermes: "Чака рутините отново да тръгнат след актуализацията на Hermes",
+    hermesHelp:
+      "Собственик може да провери отново в „За вас“. Тогава дължимото изпълнение минава веднъж.",
     limit: "Достигнат е лимитът. Ще се изпълни: {{when}}",
     limitSoon: "Достигнат е лимитът. Ще се изпълни след малко",
     limitHelp: "Дължимото изпълнение се прави веднъж, когато лимитът изтече.",
@@ -295,6 +299,8 @@ export const routines: Translated = {
     tallyOk_other: "{{count}} успешни",
     tallyFailed_one: "{{count}} неуспешно",
     tallyFailed_other: "{{count}} неуспешни",
+    tallyRefused_one: "{{count}} отказано",
+    tallyRefused_other: "{{count}} отказани",
     tallyMissed_one: "{{count}} изпуснато",
     tallyMissed_other: "{{count}} изпуснати",
     tallyStopped_one: "{{count}} спряно",
@@ -695,6 +701,7 @@ export const routines: Translated = {
     ok: "Готово",
     quietStatus: "Без новини",
     failedStatus: "Неуспешно",
+    refusedStatus: "Отказано",
     unknownStatus: "Без резултат",
     uncheckedStatus: "Непроверено",
     unchecked: "Не можа да се провери {{source}}, така че може да има нещо ново.",
@@ -714,6 +721,7 @@ export const routines: Translated = {
     missedSince_other:
       "Не се изпълни, сървърът или рутината бяха изключени ({{count}} пъти, първият: {{when}})",
     stopped: "Спряно, преди да приключи",
+    wentOn: "Продължи предишното изпълнение",
     undelivered: "Има резултат, но той не стигна навсякъде, където трябва.",
     lateMinutes_one: "Изпълни се със закъснение от {{count}} минута",
     lateMinutes_other: "Изпълни се със закъснение от {{count}} минути",

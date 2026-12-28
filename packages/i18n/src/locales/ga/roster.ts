@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Níorbh fhéidir é a mharcáil mar gan léamh. Bain triail eile as.",
   markedUnread: "marcáilte mar gan léamh",
   more: "Roghanna: {{name}}",
+  teamLead: "Ceannaire na foirne: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Ag smaoineamh…",

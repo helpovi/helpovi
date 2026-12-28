@@ -220,6 +220,7 @@ export const chat: Translated = {
       back: "Ritorno come previsto: {{label}}",
       deadline: "Il tempo è scaduto, non è successo nulla: {{label}}",
       gone: "Non può più succedere: {{label}}",
+      answered: "Risposta data più tardi: {{label}}",
     },
   },
   carry: {
@@ -242,6 +243,11 @@ export const chat: Translated = {
         "Interruzione per un riavvio. L’ultimo passaggio potrebbe essere già andato a buon fine: {{step}}. Controllalo prima, poi {{name}} può continuare.",
       gaveUp:
         "I riavvii hanno interrotto più volte questa risposta, quindi {{name}} ha smesso di provare.",
+    },
+    announced: {
+      goesOn:
+        "{{name}} ha indicato il passo successivo e si è fermato. Tra poco va avanti in autonomia.",
+      stopped: "Interrotto prima di finire.",
     },
   },
   backup: {
@@ -306,6 +312,7 @@ export const chat: Translated = {
     decision: "È stata presa una decisione",
     answer: "Una risposta è stata ritirata",
     carry: "Riprende la risposta interrotta",
+    announced: "Ha ripreso in autonomia",
     wait: "Un’attesa in questa chat è terminata",
     mail: "È arrivata un’email",
     plan: "Tutte le parti di un piano si sono fermate",
@@ -331,6 +338,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Non riuscita",
+    refused: "Il servizio di IA ha rifiutato questa esecuzione",
     noResult: "Terminata senza risultato",
     needsYou_one: "Tocca a te: {{count}}",
     needsYou_many: "Tocca a te: {{count}}",
@@ -352,6 +360,7 @@ export const chat: Translated = {
     untitled: "Una decisione",
     result: "Risultato",
     reason: "Messaggio di Hermes: {{reason}}",
+    refusedReason: "Messaggio del servizio di IA: {{reason}}",
     openRoutine: "Apri routine",
     gone: "I dettagli di questa esecuzione non si possono più leggere.",
   },
@@ -1090,6 +1099,9 @@ export const chat: Translated = {
     board: "Apri bacheca",
   },
   tray: {
+    waits_one: "{{count}} in attesa",
+    waits_many: "{{count}} in attesa",
+    waits_other: "{{count}} in attesa",
     lead: "Responsabile del team",
     leadsTeam: "Guida un team di {{count}}",
     ownTeam: "Fanno capo a questo Bot",

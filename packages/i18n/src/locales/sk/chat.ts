@@ -218,6 +218,7 @@ export const chat: Translated = {
       back: "Návrat podľa plánu: {{label}}",
       deadline: "Čas vypršal a nič sa nestalo: {{label}}",
       gone: "Toto sa už nemôže stať: {{label}}",
+      answered: "Zodpovedané neskôr: {{label}}",
     },
   },
   carry: {
@@ -238,6 +239,10 @@ export const chat: Translated = {
       uncertain:
         "Prerušené reštartom. Posledný krok už mohol prebehnúť: {{step}}. Najprv ho skontrolujte a potom môže {{name}} pokračovať.",
       gaveUp: "Reštarty túto odpoveď opakovane prerušili, preto {{name}} prestáva skúšať.",
+    },
+    announced: {
+      goesOn: "{{name}} uvádza ďalší krok a zastavuje sa. O chvíľu bude pokračovať samostatne.",
+      stopped: "Zastavené pred dokončením.",
     },
   },
   backup: {
@@ -306,6 +311,7 @@ export const chat: Translated = {
     decision: "Padlo rozhodnutie",
     answer: "Odpoveď bola odvolaná",
     carry: "Pokračuje v zastavenej odpovedi",
+    announced: "Samostatné pokračovanie",
     wait: "Skončilo sa čakanie v tomto čete",
     mail: "Prišiel e-mail",
     plan: "Všetky časti plánu sa zastavili",
@@ -332,6 +338,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Zlyhalo",
+    refused: "Služba AI odmietla toto spustenie",
     noResult: "Skončilo sa bez výsledku",
     needsYou_one: "Čaká na vás: {{count}}",
     needsYou_few: "Čakajú na vás: {{count}}",
@@ -354,6 +361,7 @@ export const chat: Translated = {
     untitled: "Rozhodnutie",
     result: "Výsledok",
     reason: "Odpoveď Hermesu: {{reason}}",
+    refusedReason: "Služba AI odpovedala: {{reason}}",
     openRoutine: "Otvoriť rutinu",
     gone: "Podrobnosti tohto spustenia sa už nedajú prečítať.",
   },
@@ -1107,6 +1115,10 @@ export const chat: Translated = {
     board: "Otvoriť nástenku",
   },
   tray: {
+    waits_one: "{{count}} čaká",
+    waits_few: "{{count}} čakajú",
+    waits_many: "{{count}} čaká",
+    waits_other: "{{count}} čaká",
     lead: "Vedúci tímu",
     leadsTeam_one: "Vedie tím: {{count}} člen",
     leadsTeam_few: "Vedie tím: {{count}} členovia",

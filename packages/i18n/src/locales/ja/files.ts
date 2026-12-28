@@ -443,6 +443,8 @@ export const files: Translated = {
     others: "ほかに渡されたもの",
     othersNote: "ボットが別の場所に保存した、ほぼ同じ名前のファイルです。",
     use: "このバージョンを使う",
+    changed: "ボットがこのファイルを変更しました。",
+    undoNamed: "ボットが{{name}}に加えた変更を元に戻す",
     used: "このバージョンを使うようにしました。直前のものは一覧に残ります。",
     showInChat: "チャットで表示",
     options: "このファイルのその他の操作",

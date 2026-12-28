@@ -167,15 +167,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Nessuno dei tuoi Bot ha ancora una casella email. Collegane prima una.",
-      ask: "Nessuno dei tuoi Bot ha ancora una casella email. Chiedi a un proprietario di questo spazio di lavoro di collegarne una.",
+      ask: "Nessuno dei tuoi Bot ha ancora una casella email. Chiedi a un proprietario il permesso di gestirne uno, poi collega la tua.",
       open: "Apri le connessioni",
       notOwn:
         "Helpovi non può sapere se la casella {{mailbox}} è tua, e solo chi ha effettuato l’accesso a una casella può permetterne la lettura. Se è tua, rimuovila in Connessioni e accedi di nuovo.",
       notOwnAsk:
-        "Un’altra persona ha effettuato l’accesso alla casella usata dai tuoi Bot, e solo lei può permetterne la lettura. Le caselle le collegano i proprietari di questo spazio di lavoro.",
+        "Un’altra persona ha effettuato l’accesso alla casella usata dai tuoi Bot, e solo lei può permetterne la lettura. Chiedi a un proprietario il permesso di gestire un Bot, poi collega la tua.",
+      notOwnConnect:
+        "Un’altra persona ha effettuato l’accesso alla casella usata dai tuoi Bot, e solo lei può permetterne la lettura. Collega la tua in Connessioni.",
       nameless:
         "Il tuo Bot ha più caselle. Dai un nome a {{mailbox}} in Connessioni, così viene letta quella giusta.",
+      namelessAsk:
+        "Il tuo Bot ha più caselle email, e {{mailbox}} non ha un nome. Rimuovila qui sotto, poi collegala di nuovo con un nome.",
       signIn: "L’accesso a {{mailbox}} è terminato. Accedi di nuovo in Connessioni.",
+      signInAsk:
+        "L’accesso a {{mailbox}} è terminato. Per accedere di nuovo ti serve il permesso di gestire il Bot. Chiedilo a un proprietario.",
     },
     reading: "Lettura di al massimo {{count}} conversazioni. Puoi lasciare questa pagina.",
     read_one: "{{count}} conversazione letta da {{mailbox}}",

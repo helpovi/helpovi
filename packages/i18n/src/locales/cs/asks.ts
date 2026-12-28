@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Napište odpověď",
     send: "Odeslat",
     skip: "Přeskočit",
+    stillOpen: "Stále otevřené",
+    letGo: "Otázka je uzavřená.",
+    open: "Otázky od Bota {{name}}, které jsou stále otevřené",
   },
   secret: {
     title: "{{name}} potřebuje klíč",

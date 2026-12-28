@@ -199,6 +199,14 @@ export const computer: Translated = {
     refused: "„Hermes“ to nepriėmė: {{reason}}",
     failed: "Nepavyko pakeisti, kur {{name}} vykdo komandas. Bandykite dar kartą.",
   },
+  openBrowser: {
+    title: "Per Botą {{name}} žmonės gali pasiekti serverį",
+    text: "Boto {{name}} komandos vykdomos atskirai nuo serverio, bet jo naršyklėje esantis kodas veikia pačiame serveryje. Per šį Botą galima perskaityti viską, ką gali perskaityti serveris: kitų Botų pokalbius ir raktus bei „Helpovi“ duomenis. Tai galioja: {{people}}. Jei to nenorite, pakeiskite, kas jį naudoja, arba išjunkite jo naršyklę.",
+    person:
+      "Šių Botų naršyklėje esantis kodas veikia pačiame serveryje: {{bots}}. Per juos {{person}} gali perskaityti viską, ką gali perskaityti serveris: kitų Botų pokalbius ir raktus bei „Helpovi“ duomenis. Jei to nenorite, pakeiskite teises šiems Botams (žmogus: {{person}}) arba išjunkite jų naršyklę.",
+    access: "Keisti, kas jį naudoja",
+    tools: "Atidaryti jo įrankius",
+  },
   details: {
     title: "Išsamiau",
     size: "Ekrano dydis",

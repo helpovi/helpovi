@@ -62,6 +62,7 @@ export const routines: Translated = {
     run_many: "Theip ar na {{count}} rith dheireanacha",
     run_other: "Theip ar na {{count}} rith dheireanacha",
     delivery: "Níor tháinig an toradh isteach sa chomhrá",
+    refused: "Dhiúltaigh an tseirbhís AI don rith deireanach",
     reason: "Teachtaireacht ó Hermes: {{reason}}",
     help: "Bain triail as “Rith anois”, nó fiafraigh den Bhot {{name}} sa chomhrá cad a chuaigh amú.",
   },
@@ -73,6 +74,9 @@ export const routines: Translated = {
     connection: "Ag fanacht le logáil isteach nua: {{name}}",
     connectionHelp:
       "Caithfidh úinéir logáil isteach arís. Déanfar an rith a bhí le déanamh uair amháin ansin.",
+    hermes: "Ag fanacht go rithfidh na gnáthaimh arís tar éis Hermes a nuashonrú",
+    hermesHelp:
+      "Is féidir le húinéir seiceáil arís in Duitse. Ansin déantar an rith a bhí dlite uair amháin.",
     limit: "Tá an teorainn sroichte. Rithfidh sé {{when}}",
     limitSoon: "Tá an teorainn sroichte. Rithfidh sé i gceann nóiméid",
     limitHelp:
@@ -345,6 +349,7 @@ export const routines: Translated = {
     lastRuns_other: "Na {{count}} rith dheireanacha",
     tallyOk: "{{count}} déanta",
     tallyFailed: "Theip ar {{count}}",
+    tallyRefused: "{{count}} diúltaithe",
     tallyMissed_one: "Ceann caillte",
     tallyMissed_two: "{{count}} cheann caillte",
     tallyMissed_few: "{{count}} cinn caillte",
@@ -816,6 +821,7 @@ export const routines: Translated = {
     ok: "Déanta",
     quietStatus: "Ciúin",
     failedStatus: "Theip air",
+    refusedStatus: "Diúltaithe",
     unknownStatus: "Gan toradh",
     uncheckedStatus: "Gan seiceáil",
     unchecked:
@@ -849,6 +855,7 @@ export const routines: Translated = {
     missedSince_other:
       "Níor rith sé, bhí an freastalaí nó an gnáthamh múchta ({{count}} uair, an chéad uair: {{when}})",
     stopped: "Stopadh sular chríochnaigh sé",
+    wentOn: "Lean sé ar aghaidh leis an rith roimhe",
     undelivered: "Tá toradh aige, ach níor shroich sé gach áit a dtéann sé.",
     lateMinutes_one: "Rith sé nóiméad amháin déanach",
     lateMinutes_two: "Rith sé {{count}} nóiméad déanach",

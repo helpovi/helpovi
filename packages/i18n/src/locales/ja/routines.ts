@@ -48,6 +48,7 @@ export const routines: Translated = {
   failing: {
     run_other: "直近{{count}}回の実行に失敗しました",
     delivery: "結果がチャットに届きませんでした",
+    refused: "AIサービスが前回の実行を拒否しました",
     reason: "Hermesからのメッセージ: {{reason}}",
     help: "「今すぐ実行」を試すか、チャットで{{name}}に原因を聞いてください。",
   },
@@ -59,6 +60,9 @@ export const routines: Translated = {
     connection: "{{name}}への再ログインを待っています",
     connectionHelp:
       "オーナーがもう一度ログインする必要があります。予定だった実行は、そのあと1回行います。",
+    hermes: "Hermesのアップデート後、ルーティンが再び動くまで待機中",
+    hermesHelp:
+      "オーナーは「自分宛て」でもう一度確認できます。その後、期限だった実行が1回だけ行われます。",
     limit: "上限に達しました。{{when}}に実行します",
     limitSoon: "上限に達しました。まもなく実行します",
     limitHelp: "予定だった実行は、上限の期間が終わったら1回行います。",
@@ -280,6 +284,7 @@ export const routines: Translated = {
     lastRuns_other: "直近{{count}}回の実行",
     tallyOk: "完了{{count}}回",
     tallyFailed: "失敗{{count}}回",
+    tallyRefused: "拒否{{count}}件",
     tallyMissed: "逃した{{count}}回",
     tallyStopped: "停止{{count}}回",
     tallyCut: "未完了{{count}}回",
@@ -660,6 +665,7 @@ export const routines: Translated = {
     ok: "完了",
     quietStatus: "報告なし",
     failedStatus: "失敗",
+    refusedStatus: "拒否",
     unknownStatus: "結果なし",
     uncheckedStatus: "未確認",
     unchecked: "{{source}}を確認できなかったため、新しい内容があるかもしれません。",
@@ -676,6 +682,7 @@ export const routines: Translated = {
     missedSince_other:
       "サーバーかルーティンがオフのため、実行されませんでした（{{when}}以降{{count}}回）",
     stopped: "完了前に停止されました",
+    wentOn: "前の実行から続行",
     undelivered: "結果はありますが、届け先の一部に届きませんでした。",
     lateMinutes_other: "{{count}}分遅れて実行",
     lateHours_other: "{{count}}時間遅れて実行",

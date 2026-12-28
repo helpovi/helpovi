@@ -90,7 +90,10 @@ export const connections: Translated = {
       unavailable: "Codzienne aplikacje są wyłączone w tym Hermesie.",
       signIn:
         "Nous Research wymaga najpierw logowania. Połącz konto Nous Research na stronie „Modele” w Ustawieniach, a potem spróbuj ponownie.",
+      signInAsk:
+        "Nous Research najpierw wymaga logowania, a może to zrobić tylko właściciel. Poproś właściciela, żeby połączył konto Nous Research na stronie „Modele” w ustawieniach, i spróbuj ponownie.",
       nameTaken: "Inne konto ma już tę nazwę. Wybierz inną.",
+      busy: "W tej chwili ktoś inny loguje się do tej aplikacji. Spróbuj ponownie za około dziesięć minut.",
       failed: "Nie udało się tego zrobić. Spróbuj ponownie za chwilę.",
     },
     accounts: "Konta",
@@ -124,6 +127,19 @@ export const connections: Translated = {
       change: "Zmienia",
       delete: "Usuwa",
       maybe: "Może coś zmieniać",
+    },
+    own: {
+      connect: "Połącz moją skrzynkę",
+      title: "Kto może korzystać z twojej skrzynki",
+      who: "Jeśli połączysz ją tutaj, właściciele będą mogli widzieć tę skrzynkę i z niej korzystać. Tak samo każdy, kto może korzystać z Bota {{name}} lub innego Bota na tym samym komputerze, a także same te Boty. Przez Bota mogą czytać twoją pocztę i wysyłać e-maile jako ty.",
+      off: "Ty i właściciele możecie ją odłączyć w każdej chwili. Znajdziesz ją tutaj i w ustawieniach, w sekcji „Jak piszesz”.",
+      goOn: "Przejdź do logowania",
+      leave: "Anuluj",
+      list: "Połączone przez ciebie skrzynki",
+      unread:
+        "Jednej z połączonych przez ciebie skrzynek nie da się teraz odczytać, więc może jej tu brakować.",
+      listNote:
+        "Mogą z nich korzystać właściciele, każdy, kto może korzystać z Bota na tym samym komputerze, oraz same te Boty.",
     },
     direct: "Aplikacja {{app}} może się też połączyć bez Nous Research, tylko dla Bota {{name}}.",
     directOpen: "Połącz bezpośrednio",

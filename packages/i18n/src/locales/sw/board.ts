@@ -68,6 +68,18 @@ export const board: Translated = {
     hours_other: "Kimya kwa saa {{count}}",
     looking: "{{quiet}}, {{bot}} anaangalia",
   },
+  ceiling: {
+    label: "Itumie kadiri inavyohitaji",
+    hint: "La sivyo, Bot anayetumia zaidi sana kwenye kazi hii kuliko kazi zake nyingine husimamishwa mara moja, na Bot aliye juu yake huendelea kutoka hapo.",
+    lifted: "Kazi hii inaweza kutumia kadiri inavyohitaji",
+    back: "Ikitumia zaidi sana kuliko kawaida, kazi hii inaweza kusimamishwa tena",
+    stopped:
+      "{{bot}} alisimamishwa mara moja. Alikuwa ametumia tokeni {{used}} kwenye kazi hii, na kazi zake kwa kawaida hutumia {{usual}}.",
+    stoppedEarly:
+      "{{bot}} alisimamishwa mara moja. Alikuwa ametumia tokeni {{used}} kwenye kazi hii, zaidi sana kuliko kazi inavyotumia kwa kawaida.",
+    handedUp: "{{bot}} anaendelea na kilichofanyika hadi sasa.",
+    goesOn: "Inaendelea na kilichofanyika hadi sasa.",
+  },
   untouched: {
     line_one: "Hakuna aliyeigusa kwa wiki moja",
     line_other: "Hakuna aliyeigusa kwa wiki {{count}}",
@@ -273,8 +285,10 @@ export const board: Translated = {
     reclaimed: "Imerudishwa",
     failed: "Jaribio moja limeshindwa: {{reason}}",
     failedPlain: "Jaribio moja limeshindwa",
+    failedRefused: "Huduma ya akili bandia ilikataa jaribio moja: {{reason}}",
     gaveUp: "Ameacha kujaribu: {{reason}}",
     gaveUpPlain: "Ameacha kujaribu",
+    gaveUpRefused: "Imeacha kujaribu, huduma ya akili bandia ilikataa: {{reason}}",
     waits: "Inasubiri kazi nyingine: {{reason}}",
     waitsPlain: "Inasubiri kazi nyingine",
     sentBack: "Ukaguzi uliirudisha: {{reason}}",
@@ -327,6 +341,11 @@ export const board: Translated = {
     elsewhere: "Bot anayeikagua lazima awe kwenye kompyuta ileile ya kazi.",
     lines: "Kwanza sema inakamilika lini. Bila sharti hakuna cha kukagua.",
     checks: "{{bot}} huikagua kabla ya kukamilika",
+    given: {
+      whole: "Kila kitu ambacho kazi inaomba kimefanyika, na hakuna kilichoachwa.",
+      outside: "Kinachotoka nje ni sahihi na kimemfikia mtu au mahali sahihi.",
+      numbers: "Kila namba inaweza kufuatiliwa hadi chanzo chake, na jumla na vipimo ni sahihi.",
+    },
     unable:
       "Bot anayepaswa kukagua hii hawezi kwa sasa. Chagua mwingine kwenye “Hariri”, au usichague yeyote.",
     how: "Jinsi ilivyokaguliwa",
@@ -344,5 +363,6 @@ export const board: Translated = {
     asked: "Inakusubiri",
     loop: "Inakwama kila mara kwa sababu ileile",
     failed: "Imeshindwa kukamilika, na majaribio yamekoma",
+    refused: "Huduma ya akili bandia ilikataa kazi",
   },
 };

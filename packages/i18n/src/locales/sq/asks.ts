@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Shkruaj përgjigjen",
     send: "Dërgo",
     skip: "Kapërce",
+    stillOpen: "Ende e hapur",
+    letGo: "Pyetja u mbyll.",
+    open: "Pyetjet ende të hapura nga {{name}}",
   },
   secret: {
     title: "{{name}} ka nevojë për një çelës",

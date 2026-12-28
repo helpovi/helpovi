@@ -201,6 +201,14 @@ export const computer: Translated = {
     refused: "Hermes imekataa: {{reason}}",
     failed: "Imeshindwa kubadilisha mahali {{name}} anapoendesha amri. Jaribu tena.",
   },
+  openBrowser: {
+    title: "Seva inaweza kufikiwa kupitia {{name}}",
+    text: "Amri za {{name}} huendeshwa mbali na seva, lakini msimbo ulio kwenye kivinjari chake huendeshwa kwenye seva yenyewe. Kupitia {{name}}, inawezekana {{people}} kusoma kile seva inaweza kusoma: magumzo na funguo za Bot wengine, na data ya Helpovi. Kama hutaki hivyo, badilisha anayemtumia au zima kivinjari chake.",
+    person:
+      "Msimbo ulio kwenye kivinjari cha Bot hawa huendeshwa kwenye seva yenyewe: {{bots}}. Kupitia wao, {{person}} anaweza kusoma kile seva inaweza kusoma: magumzo na funguo za Bot wengine, na data ya Helpovi. Kama hutaki hivyo, badilisha anachoweza kufanya {{person}} nao au zima vivinjari vyao.",
+    access: "Badilisha anayemtumia",
+    tools: "Fungua zana zake",
+  },
   details: {
     title: "Maelezo",
     size: "Ukubwa wa skrini",

@@ -70,6 +70,18 @@ export const board: Translated = {
     hours_other: "Klusums {{count}} stundas",
     looking: "{{quiet}}, {{bot}} skatās",
   },
+  ceiling: {
+    label: "Ļaut izmantot tik, cik vajag",
+    hint: "Citādi Botu, kas šim uzdevumam patērē daudz vairāk nekā citiem, vienreiz aptur, un no šīs vietas turpina augstāk stāvošais Bots.",
+    lifted: "Šis uzdevums var izmantot tik, cik vajag",
+    back: "Ja patērēs daudz vairāk nekā parasti, šo uzdevumu var atkal apturēt",
+    stopped:
+      "Bots {{bot}} vienreiz apturēts. Šim uzdevumam patērētie tokeni: {{used}}, bet tā uzdevumiem parasti vajag {{usual}}.",
+    stoppedEarly:
+      "Bots {{bot}} vienreiz apturēts. Šim uzdevumam patērētie tokeni: {{used}}, daudz vairāk, nekā uzdevumam parasti vajag.",
+    handedUp: "{{bot}} turpina ar to, kas jau paveikts.",
+    goesOn: "Darbs turpinās ar to, kas jau paveikts.",
+  },
   untouched: {
     line_zero: "Neviens tam nav pieskāries {{count}} nedēļas",
     line_one: "Neviens tam nav pieskāries {{count}} nedēļu",
@@ -287,8 +299,10 @@ export const board: Translated = {
     reclaimed: "Paņemts atpakaļ",
     failed: "Mēģinājums neizdevās: {{reason}}",
     failedPlain: "Mēģinājums neizdevās",
+    failedRefused: "MI pakalpojums noraidīja mēģinājumu: {{reason}}",
     gaveUp: "Mēģinājumi pārtraukti: {{reason}}",
     gaveUpPlain: "Mēģinājumi pārtraukti",
+    gaveUpRefused: "Mēģinājumi pārtraukti, MI pakalpojums atsakās: {{reason}}",
     waits: "Gaida citu uzdevumu: {{reason}}",
     waitsPlain: "Gaida citu uzdevumu",
     sentBack: "Pārbaude atdeva atpakaļ: {{reason}}",
@@ -345,6 +359,11 @@ export const board: Translated = {
     elsewhere: "Botam, kas pārbauda, jābūt tajā pašā datorā, kur uzdevums.",
     lines: "Vispirms pasakiet, kad tas ir pabeigts. Bez punktiem nav ko pārbaudīt.",
     checks: "Pirms pabeigšanas pārbauda {{bot}}",
+    given: {
+      whole: "Viss, ko prasa uzdevums, ir izdarīts, un nekas nav izlaists.",
+      outside: "Tas, kas tiek sūtīts ārā, ir pareizs un nonāca pie īstā cilvēka vai īstajā vietā.",
+      numbers: "Katram skaitlim var izsekot līdz avotam, un summas un mērvienības ir pareizas.",
+    },
     unable:
       "Botam, kam tas jāpārbauda, pašlaik tas nav iespējams. Sadaļā „Rediģēt” izvēlieties citu vai nevienu.",
     how: "Kā tas tika pārbaudīts",
@@ -361,5 +380,6 @@ export const board: Translated = {
     asked: "Gaida jūs",
     loop: "Atkal un atkal apstājas viena un tā paša iemesla dēļ",
     failed: "Neizdevās pabeigt, mēģinājumi pārtraukti",
+    refused: "MI pakalpojums noraidīja darbu",
   },
 };

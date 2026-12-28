@@ -32,6 +32,22 @@ export const botPage: Translated = {
     unseen_few: "Încă {{count}} au fost întoarse și nu le poți deschide.",
     unseen_other: "Încă {{count}} de lucrări au fost întoarse și nu le poți deschide.",
   },
+  weeks: {
+    title: "Săptămână de săptămână",
+    titleAll: "Toți Boții, săptămână de săptămână",
+    footer: "Bara evidențiată este săptămâna aceasta de până acum.",
+    footerSince:
+      "Numărat din săptămâna {{day}}. Bara evidențiată este săptămâna aceasta de până acum.",
+    last_one: "Săptămâna trecută: {{count}}",
+    last_few: "Săptămâna trecută: {{count}}",
+    last_other: "Săptămâna trecută: {{count}}",
+    chart: "Pe săptămâni, de la cea mai veche: {{counts}}",
+    questions: "Întrebări puse",
+    agreed: "Dintre acestea, un da direct la sfatul lui",
+    returned: "Muncă trimisă înapoi",
+    unconfirmed: "Dată drept făcută, neconfirmată",
+    wentOn: "Oprită prea devreme, continuată de Helpovi",
+  },
   kinds: {
     web: "Web",
     browser: "Browser",

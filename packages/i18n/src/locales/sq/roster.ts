@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Nuk u shënua si e palexuar. Provo përsëri.",
   markedUnread: "e shënuar si e palexuar",
   more: "Më shumë për {{name}}",
+  teamLead: "Drejtues ekipi: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Po mendon…",

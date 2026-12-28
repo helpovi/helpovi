@@ -496,6 +496,8 @@ export const files: Translated = {
     others: "Consegnati anche",
     othersNote: "File con un nome quasi uguale che il Bot ha salvato in un altro posto.",
     use: "Usa questa versione",
+    changed: "Il Bot ha modificato questo file.",
+    undoNamed: "Annulla ciò che il Bot ha modificato in {{name}}",
     used: "Questa versione è di nuovo in uso. Quella precedente resta nell’elenco.",
     showInChat: "Mostra nella chat",
     options: "Altro per questo file",

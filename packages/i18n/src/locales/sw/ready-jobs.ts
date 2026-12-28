@@ -163,15 +163,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Hakuna Bot wako aliye na kisanduku cha barua bado. Unganisha kimoja kwanza.",
-      ask: "Hakuna Bot wako aliye na kisanduku cha barua bado. Mwombe mmiliki wa eneo hili la kazi aunganishe kimoja.",
+      ask: "Hakuna Bot wako aliye na kisanduku cha barua bado. Mwombe mmiliki haki ya kumdhibiti mmoja wao, kisha unganisha chako.",
       open: "Fungua miunganisho",
       notOwn:
         "Helpovi haiwezi kujua kwamba {{mailbox}} ni chako, na ni mtu aliyeingia kwenye kisanduku cha barua tu anayeweza kuruhusu kisomwe. Kama ni chako, kiondoe kwenye Miunganisho na uingie tena mwenyewe.",
       notOwnAsk:
-        "Mtu mwingine ndiye aliyeingia kwenye kisanduku cha barua wanachotumia Bot wako, na ni mtu huyo tu anayeweza kuruhusu kisomwe. Visanduku vya barua huunganishwa na wamiliki wa eneo hili la kazi.",
+        "Mtu mwingine ndiye aliyeingia kwenye kisanduku cha barua wanachotumia Bot wako, na ni mtu huyo tu anayeweza kuruhusu kisomwe. Mwombe mmiliki haki ya kumdhibiti Bot, kisha unganisha chako.",
+      notOwnConnect:
+        "Mtu mwingine ndiye aliyeingia kwenye kisanduku cha barua wanachotumia Bot wako, na ni mtu huyo tu anayeweza kuruhusu kisomwe. Unganisha chako kwenye Miunganisho.",
       nameless:
         "Bot wako ana visanduku kadhaa vya barua. Kipe {{mailbox}} jina kwenye Miunganisho, ili kile sahihi kisomwe.",
+      namelessAsk:
+        "Bot wako ana visanduku kadhaa vya barua, na {{mailbox}} hakina jina. Kiondoe hapa chini, kisha ukiunganishe tena kikiwa na jina.",
       signIn: "Muda wa kuingia kwenye {{mailbox}} umekwisha. Ingia tena kwenye Miunganisho.",
+      signInAsk:
+        "Muda wa kuingia kwenye {{mailbox}} umekwisha. Ili uingie tena unahitaji haki ya kumdhibiti Bot. Mwombe mmiliki akupe.",
     },
     reading: "Inasoma hadi mazungumzo {{count}}. Unaweza kuondoka kwenye ukurasa huu.",
     read_one: "Mazungumzo {{count}} yamesomwa kutoka {{mailbox}}",

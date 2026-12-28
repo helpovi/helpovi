@@ -886,6 +886,20 @@ export const settings: Translated = {
         "Det er længe siden, serveren sidst har modtaget nyt om opdateringer. Du kan se årsagen under Indstillinger > Server.",
     },
   },
+  hermesCheck: {
+    works: "Tjekket: en besked og en rutine virker",
+    chats: "Tjekket: en rutine virker, en besked gør ikke",
+    routines: "Tjekket: en besked virker, en rutine gør ikke",
+    chatsAndRoutines: "Tjekket: en besked og en rutine virker ikke",
+    waiting: "En besked og en rutine bliver snart prøvet",
+    running: "Prøver en besked og en rutine…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, tjekket: {{when}}",
+    messageSaid: "Svar fra Hermes om beskeden: {{reason}}",
+    routineSaid: "Svar fra Hermes om rutinen: {{reason}}",
+    next: "Det arbejde, det stopper, venter. I Til dig kan du tjekke igen.",
+    cost: "Efter hver opdatering af Hermes får din hovedbot én kort besked og kører én rutine, der ikke sender noget. Hver koster én lille runde.",
+  },
   hermesUpdate: {
     start: "Opdater",
     startUntested: "Opdater alligevel",
@@ -960,6 +974,38 @@ export const settings: Translated = {
     done: "Forstået",
     open: "Åbn",
     notes: {
+      newName: {
+        title: "Novogent hedder nu Helpovi",
+        body: "Kun navnet er ændret. Dine Bots, chats, filer og indstillinger er de samme. Installer Helpovi-appen på telefonen, og log ind igen.",
+      },
+      botsAfterRestart: {
+        title: "Bots kommer tilbage efter en genstart",
+        body: "En genstart eller systemopdatering af computeren kunne gøre alle Bots utilgængelige. Nu forbliver dine Bots forbundet.",
+      },
+      nextStep: {
+        title: "Et mål, der sakker bagud, får et næste skridt",
+        body: "Den Bot, der står for målet, leder efter arbejde, der flytter det, eller spørger dig. Du kan altid selv tage et mål over.",
+      },
+      secondLook: {
+        title: "Vigtigt arbejde får et ekstra blik",
+        body: "En anden Bot tjekker tal, som folk handler på, og mails, der forlader virksomheden, før opgaven er færdig. Du kan fjerne tjekket fra en opgave.",
+      },
+      leftToBot: {
+        title: "Slip for at svare på det samme spørgsmål",
+        body: "Efter fem klare ja til samme slags spørgsmål tilbyder Til dig at overlade det til Botten i 90 dage.",
+      },
+      undoInChat: {
+        title: "Fortryd en filændring i chatten",
+        body: "Fortryd står nu ved siden af det svar, der ændrede en fil eller en side.",
+      },
+      asksLess: {
+        title: "Se, om Bots spørger dig mindre",
+        body: "Se uge for uge, hvor mange spørgsmål en Bot har stillet, og hvor meget af Bottens arbejde der er sendt tilbage.",
+      },
+      phoneCatchesUp: {
+        title: "Telefonappen kan mere",
+        body: "Planlæg kort, start rutiner ved hændelser, administrer personer, mail og hukommelse, og kommenter filer fra telefonen.",
+      },
       quietTopics: {
         title: "Stille emner lægger sig selv væk",
         body: "Et emne, ingen har skrevet i i 30 dage, flyttes til arkivet. Fastgjorte emner og emner med åbent arbejde bliver. Skriv i et arkiveret, så er det tilbage.",

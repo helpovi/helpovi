@@ -43,7 +43,8 @@ export const palette: Translated = {
       apps: "ऐप्लिकेशन टूल प्रोग्राम applications tools programs",
       plan: "सेटअप बनाना ढाँचा ड्राफ़्ट setup build structure draft",
       templates: "रेडीमेड उदाहरण शुरू ready-made examples start",
-      usage: "टोकन लागत काम के प्रकार नज़र tokens cost by kind of work worth a look",
+      usage:
+        "टोकन लागत खर्च काम के प्रकार ध्यान हफ़्ते दर हफ़्ते साप्ताहिक tokens cost by kind of work worth a look week",
       activity:
         "किसने कब काम किया हाल टाइमलाइन पूछा who worked when lately timeline asked each other",
     },
@@ -52,7 +53,7 @@ export const palette: Translated = {
       account: "प्रोफ़ाइल नाम तस्वीर ईमेल थीम साइन आउट profile name picture email theme sign out",
       company: "कंपनी नाम लोगो रंग स्थान बदलें company name logo colour move",
       models: "AI सेवा कुंजी प्रोवाइडर सब्सक्रिप्शन सोचना ai service key provider subscription thinking",
-      notifications: "अलर्ट पुश आवाज़ मैसेज alerts push sound messages",
+      notifications: "अलर्ट पुश आवाज़ मैसेज सर्वर बंद alerts push sound messages server off",
       security: "साइन इन पासवर्ड पासकी डिवाइस कोड sign-in password passkey devices code",
       remoteAccess: "बाहर पता इंटरनेट टनल डोमेन फ़ोन outside address internet tunnel domain phone",
       backups: "बैकअप रीस्टोर कॉपी रिकवरी कुंजी backup restore copy recovery key",
@@ -151,7 +152,8 @@ export const palette: Translated = {
     newRoutine: "शेड्यूल जोड़ें बनाएँ schedule add create",
     memory: "मेमोरी याद स्मृति भूलना memory remember forget",
     abilities: "स्किल टूल कौशल जानकारी skills tools know-how",
-    connections: "सेवाएँ इंटीग्रेशन कनेक्ट साइन इन services integrations connect sign in",
+    connections:
+      "सेवाएँ इंटीग्रेशन कनेक्ट साइन इन मेरा मेलबॉक्स services integrations connect sign in my mailbox",
     passwords: "लॉगिन पेमेंट कार्ड पते logins cards addresses",
     mail: "ईमेल फ़ॉरवर्ड इनबॉक्स मेलबॉक्स email forward inbox mailbox",
     meetings: "कॉल google meet सारांश फ़ैसले मिनट्स call summary decisions minutes",

@@ -66,6 +66,18 @@ export const board: Translated = {
     hours_other: "Tyst i {{count}} timmar",
     looking: "{{quiet}}, {{bot}} tittar",
   },
+  ceiling: {
+    label: "Låt den använda så mycket som behövs",
+    hint: "Annars stoppas en Bot som använder mycket mer på den här uppgiften än på sina andra en gång, och Boten över den fortsätter därifrån.",
+    lifted: "Den här uppgiften får använda så mycket som behövs",
+    back: "Om uppgiften använder mycket mer än vanligt kan den stoppas igen",
+    stopped:
+      "{{bot}} stoppades en gång. På den här uppgiften hade {{used}} tokens använts, medan uppgifterna för {{bot}} brukar ta {{usual}}.",
+    stoppedEarly:
+      "{{bot}} stoppades en gång. På den här uppgiften hade {{used}} tokens använts, mycket mer än en uppgift brukar ta.",
+    handedUp: "{{bot}} fortsätter med det som har gjorts hittills.",
+    goesOn: "Arbetet fortsätter med det som har gjorts hittills.",
+  },
   untouched: {
     line_one: "Ingen har rört den här på en vecka",
     line_other: "Ingen har rört den här på {{count}} veckor",
@@ -271,8 +283,10 @@ export const board: Translated = {
     reclaimed: "Togs tillbaka",
     failed: "Ett försök misslyckades: {{reason}}",
     failedPlain: "Ett försök misslyckades",
+    failedRefused: "AI-tjänsten avvisade ett försök: {{reason}}",
     gaveUp: "Slutade försöka: {{reason}}",
     gaveUpPlain: "Slutade försöka",
+    gaveUpRefused: "Slutade försöka, AI-tjänsten avvisade: {{reason}}",
     waits: "Väntar på en annan uppgift: {{reason}}",
     waitsPlain: "Väntar på en annan uppgift",
     sentBack: "Kontrollen skickade tillbaka den: {{reason}}",
@@ -325,6 +339,11 @@ export const board: Translated = {
     elsewhere: "Boten som kontrollerar måste finnas på samma dator som uppgiften.",
     lines: "Skriv först när den är klar. Utan punkter finns inget att kontrollera.",
     checks: "{{bot}} kontrollerar den innan den blir klar",
+    given: {
+      whole: "Allt som uppgiften ber om är gjort, och inget saknas.",
+      outside: "Det som går ut stämmer och har nått rätt person eller plats.",
+      numbers: "Varje siffra går att spåra till sin källa, och summorna och enheterna stämmer.",
+    },
     unable:
       "Boten som skulle kontrollera det här kan inte det nu. Välj en annan, eller ingen, under Redigera.",
     how: "Så kontrollerades den",
@@ -341,5 +360,6 @@ export const board: Translated = {
     asked: "Behöver dig",
     loop: "Stannar gång på gång av samma skäl",
     failed: "Blev inte klar och slutade försöka",
+    refused: "AI-tjänsten avvisade arbetet",
   },
 };

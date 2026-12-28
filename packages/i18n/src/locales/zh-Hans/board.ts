@@ -61,6 +61,18 @@ export const board: Translated = {
     hours_other: "已 {{count}} 小时无动静",
     looking: "{{quiet}}，{{bot}} 正在查看",
   },
+  ceiling: {
+    label: "需要多少就用多少",
+    hint: "不开启的话，某个 Bot 在这个任务上的用量远超它的其他任务时，会被停止一次，再由它的上级 Bot 接着做。",
+    lifted: "这个任务可以按需使用",
+    back: "如果用量远超平时，这个任务可能再次被停止",
+    stopped:
+      "{{bot}} 被停止过一次。它在这个任务上用了 {{used}} 个 token，而它的任务通常只用 {{usual}}。",
+    stoppedEarly:
+      "{{bot}} 被停止过一次。它在这个任务上用了 {{used}} 个 token，远超一个任务通常的用量。",
+    handedUp: "{{bot}} 在已完成部分的基础上继续做。",
+    goesOn: "在已完成部分的基础上继续。",
+  },
   untouched: {
     line_other: "已经 {{count}} 周没有人处理过",
     keep: "保留",
@@ -253,8 +265,10 @@ export const board: Translated = {
     reclaimed: "已收回",
     failed: "一次尝试失败：{{reason}}",
     failedPlain: "一次尝试失败",
+    failedRefused: "AI 服务拒绝了一次尝试：{{reason}}",
     gaveUp: "已停止尝试：{{reason}}",
     gaveUpPlain: "已停止尝试",
+    gaveUpRefused: "AI 服务拒绝，已停止尝试：{{reason}}",
     waits: "等待另一个任务：{{reason}}",
     waitsPlain: "等待另一个任务",
     sentBack: "检查后退回：{{reason}}",
@@ -298,6 +312,11 @@ export const board: Translated = {
     elsewhere: "负责检查的 Bot 必须和任务在同一台电脑上。",
     lines: "请先写明怎样算完成。没有条目就无从检查。",
     checks: "完成前由 {{bot}} 检查",
+    given: {
+      whole: "任务要求的事都做完了，没有遗漏。",
+      outside: "发出去的内容正确，并送到了正确的人或地方。",
+      numbers: "每个数字都能追溯到来源，合计和单位都正确。",
+    },
     unable: "本应检查的 Bot 现在无法检查。请在“编辑”中另选一个，或选“无人检查”。",
     how: "检查情况",
     accepted: "{{bot}} 检查通过，{{total}} 条达到 {{met}} 条",
@@ -313,5 +332,6 @@ export const board: Translated = {
     asked: "待你处理",
     loop: "因同一原因反复中断",
     failed: "未能完成，已停止尝试",
+    refused: "AI 服务拒绝了这项工作",
   },
 };

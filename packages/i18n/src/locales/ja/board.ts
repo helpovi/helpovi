@@ -61,6 +61,18 @@ export const board: Translated = {
     hours_other: "{{count}}時間動きなし",
     looking: "{{quiet}}のため、{{bot}}が確認中",
   },
+  ceiling: {
+    label: "必要なだけ使わせる",
+    hint: "オフの場合、このタスクでほかのタスクよりはるかに多く使ったボットは一度停止され、上のボットがそこから引き継ぎます。",
+    lifted: "このタスクは必要なだけ使えます",
+    back: "ふだんよりはるかに多く使うと、このタスクはまた停止されることがあります",
+    stopped:
+      "{{bot}}は一度停止されました。このタスクで{{used}}トークンを使っていましたが、このボットのタスクはふだん{{usual}}で済みます。",
+    stoppedEarly:
+      "{{bot}}は一度停止されました。このタスクで{{used}}トークンを使っていて、ふだんのタスクをはるかに上回っています。",
+    handedUp: "{{bot}}が、ここまでの成果をもとに続けます。",
+    goesOn: "ここまでの成果をもとに続きます。",
+  },
   untouched: {
     line_other: "{{count}}週間、誰も手を付けていません",
     keep: "残す",
@@ -256,8 +268,10 @@ export const board: Translated = {
     reclaimed: "担当を解除",
     failed: "実行に失敗: {{reason}}",
     failedPlain: "実行に失敗",
+    failedRefused: "AIサービスが試行を拒否しました: {{reason}}",
     gaveUp: "再試行を中止: {{reason}}",
     gaveUpPlain: "再試行を中止",
+    gaveUpRefused: "AIサービスに拒否されたため、試行をやめました: {{reason}}",
     waits: "別のタスクの完了待ち: {{reason}}",
     waitsPlain: "別のタスクの完了待ち",
     sentBack: "確認で差し戻されました: {{reason}}",
@@ -306,6 +320,11 @@ export const board: Translated = {
     elsewhere: "確認するボットは、タスクと同じコンピューターにいる必要があります。",
     lines: "先に完了の条件を書いてください。項目がないと確認できません。",
     checks: "完了の前に{{bot}}が確認します",
+    given: {
+      whole: "タスクで求められたことがすべて完了し、抜けがない。",
+      outside: "外に出す内容が正しく、正しい相手や場所に届いた。",
+      numbers: "すべての数値を出どころまでたどれ、合計と単位が正しい。",
+    },
     unable:
       "確認するはずのボットは今対応できません。「編集」で別のボットを選ぶか、「なし」にしてください。",
     how: "確認の内容",
@@ -322,5 +341,6 @@ export const board: Translated = {
     asked: "対応待ち",
     loop: "同じ理由で何度も止まっています",
     failed: "完了できず、再試行を中止しました",
+    refused: "AIサービスが作業を拒否しました",
   },
 };

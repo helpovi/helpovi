@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Увядзіце адказ",
     send: "Адправіць",
     skip: "Прапусціць",
+    stillOpen: "Пакуль адкрыта",
+    letGo: "Пытанне закрыта.",
+    open: "Пытанні ад Бота {{name}}, якія яшчэ адкрытыя",
   },
   secret: {
     title: "{{name}} просіць ключ",

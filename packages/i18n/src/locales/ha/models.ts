@@ -69,6 +69,8 @@ export const models: Translated = {
     title: "Model na mataimaka",
     description: "Mataimaka kwafin Bot ɗin ne da ke yin ɓangarorin babban aiki a lokaci guda.",
     note: "Idan mataimaka na da nasu model, ba sa komawa model na ajiya idan ya kasa amsawa.",
+    automatic: "Mataimakan {{name}} suna amfani da {{model}}, saboda ya fi araha.",
+    change: "Canza",
     saved: "Sababbin mataimaka za su yi amfani da {{model}}",
     savedOwn: "Sababbin mataimaka za su yi amfani da model na Bot ɗin",
     carryOn: "Ci gaba da kansu",

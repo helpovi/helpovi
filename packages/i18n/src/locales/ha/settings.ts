@@ -888,6 +888,20 @@ export const settings: Translated = {
         "An daɗe wannan server bai ga sabuwar sanarwar sabuntawa ba. Ku duba Saituna > Server don ganin dalili.",
     },
   },
+  hermesCheck: {
+    works: "An duba: saƙo da aikin kullum suna aiki",
+    chats: "An duba: aikin kullum na aiki, saƙo ba ya aiki",
+    routines: "An duba: saƙo na aiki, aikin kullum ba ya aiki",
+    chatsAndRoutines: "An duba: saƙo da aikin kullum ba sa aiki",
+    waiting: "Za a gwada saƙo da aikin kullum nan ba da daɗewa ba",
+    running: "Ana gwada saƙo da aikin kullum…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, an duba: {{when}}",
+    messageSaid: "Saƙon Hermes game da saƙon: {{reason}}",
+    routineSaid: "Saƙon Hermes game da aikin kullum: {{reason}}",
+    next: "Ayyukan da wannan ya tsayar suna jira. Kuna iya sake dubawa a Domin ku.",
+    cost: "Bayan kowane sabunta Hermes, babban Bot ɗinku yana karɓar gajeren saƙo ɗaya ya kuma gudanar da aikin kullum ɗaya da ba ya aika komai. Kowanne yana cin ƙaramar amsa ɗaya.",
+  },
   hermesUpdate: {
     start: "Sabunta",
     startUntested: "Sabunta duk da haka",
@@ -962,6 +976,38 @@ export const settings: Translated = {
     done: "Na gane",
     open: "Buɗe",
     notes: {
+      newName: {
+        title: "Yanzu Novogent ya zama Helpovi",
+        body: "Suna ne kawai ya canza. Bots ɗinku, hirarraki, fayiloli da saituna duk suna nan yadda suke. A waya, ku girka manhajar Helpovi ku sake shiga.",
+      },
+      botsAfterRestart: {
+        title: "Bots na dawowa bayan sake kunnawa",
+        body: "Sake kunna kwamfuta ko sabunta tsarinta na iya sa a kasa kaiwa ga duk Bots. Yanzu Bots ɗinku suna ci gaba da kasancewa a haɗe.",
+      },
+      nextStep: {
+        title: "Burin da ya koma baya yana samun mataki na gaba",
+        body: "Bot ɗin da ke da alhakin burin yana neman aikin da zai ciyar da shi gaba, ko ya tambaye ku. Kuna iya karɓar buri a kowane lokaci.",
+      },
+      secondLook: {
+        title: "Aiki mai muhimmanci ana sake duba shi",
+        body: "Wani Bot yana duba alƙaluman da mutane ke dogaro da su da imel ɗin da ke fita daga kamfani kafin a gama aikin. Kuna iya cire wannan dubawa daga aiki.",
+      },
+      leftToBot: {
+        title: "Ku daina amsa tambaya ɗaya akai-akai",
+        body: "Bayan kun ce eh kai tsaye sau biyar ga irin tambaya ɗaya, Domin ku zai ba da damar barin Bot ɗin ya yi ta har kwana 90.",
+      },
+      undoInChat: {
+        title: "Warware canjin fayil a cikin hira",
+        body: "Yanzu Warware yana gefen amsar da ta canza fayil ko shafi.",
+      },
+      asksLess: {
+        title: "Ku ga ko Bots sun rage tambayarku",
+        body: "Mako bayan mako, ku ga tambayoyi nawa Bot ya yi da ayyukansa nawa aka mayar.",
+      },
+      phoneCatchesUp: {
+        title: "Manhajar waya tana yin ƙari",
+        body: "Daga wayarku ku tsara katuna, ku fara ayyukan kullum ta abubuwan da suka faru, ku kula da mutane, imel da ƙwaƙwalwa, ku kuma yi sharhi a kan fayiloli.",
+      },
       quietTopics: {
         title: "Batutuwan da suka yi shiru na adana kansu",
         body: "Batun da babu wanda ya yi rubutu a ciki har kwana 30 ana adana shi. Waɗanda aka liƙa da waɗanda ke da aikin da ba a gama ba na zama. Ku yi rubutu a batun da aka adana, zai dawo.",

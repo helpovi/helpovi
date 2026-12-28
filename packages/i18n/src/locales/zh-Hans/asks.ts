@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "输入你的回答",
     send: "发送",
     skip: "跳过",
+    stillOpen: "尚待回答",
+    letGo: "这个问题已关闭。",
+    open: "{{name}} 提出的尚待回答的问题",
   },
   secret: {
     title: "{{name}} 需要一个密钥",

@@ -27,6 +27,20 @@ export const botPage: Translated = {
     unseen_one: "An mayar da ƙarin {{count}} da ba za ku iya buɗewa ba.",
     unseen_other: "An mayar da ƙarin {{count}} da ba za ku iya buɗewa ba.",
   },
+  weeks: {
+    title: "Mako bayan mako",
+    titleAll: "Duk Bots, mako bayan mako",
+    footer: "Sandar da aka haskaka ita ce wannan makon zuwa yanzu.",
+    footerSince:
+      "An ƙirga daga makon {{day}}. Sandar da aka haskaka ita ce wannan makon zuwa yanzu.",
+    last: "Makon da ya gabata {{count}}",
+    chart: "Bisa mako, mafi tsufa tukuna: {{counts}}",
+    questions: "Tambayoyin da aka yi",
+    agreed: "Daga cikinsu, waɗanda aka amince da shawararsa kai tsaye",
+    returned: "Ayyukan da aka mayar",
+    unconfirmed: "An ce an gama, ba a tabbatar ba",
+    wentOn: "Sun tsaya da wuri, Helpovi ya ci gaba",
+  },
   kinds: {
     web: "Intanet",
     browser: "Burauza",

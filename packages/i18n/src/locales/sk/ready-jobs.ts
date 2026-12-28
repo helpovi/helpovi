@@ -180,15 +180,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Žiadny z vašich Botov zatiaľ nemá poštovú schránku. Najprv nejakú pripojte.",
-      ask: "Žiadny z vašich Botov zatiaľ nemá poštovú schránku. Požiadajte vlastníka pracovného priestoru, aby nejakú pripojil.",
+      ask: "Žiadny z vašich Botov zatiaľ nemá schránku. Požiadajte vlastníka o oprávnenie jeden z nich spravovať a potom pripojte svoju vlastnú.",
       open: "Otvoriť pripojenia",
       notOwn:
         "Helpovi nevie potvrdiť, že {{mailbox}} je vaša, a čítať schránku smie dovoliť len ten, kto sa do nej prihlásil. Ak je vaša, odoberte ju v Pripojeniach a prihláste sa znova sami.",
       notOwnAsk:
-        "Do schránky, ktorú používajú vaše Boty, sa prihlásil niekto iný a čítať ju smie dovoliť len on. Schránky pripájajú vlastníci tohto pracovného priestoru.",
+        "Do schránky, ktorú vaše Boty používajú, sa prihlásil niekto iný a iba on môže dovoliť ju čítať. Požiadajte vlastníka o oprávnenie spravovať Bota a potom pripojte svoju vlastnú.",
+      notOwnConnect:
+        "Do schránky, ktorú vaše Boty používajú, sa prihlásil niekto iný a iba on môže dovoliť ju čítať. Pripojte svoju vlastnú v sekcii „Pripojenia“.",
       nameless:
         "Váš Bot má viac schránok. Pomenujte {{mailbox}} v Pripojeniach, aby sa čítala tá správna.",
+      namelessAsk:
+        "Váš Bot má niekoľko schránok a {{mailbox}} nemá názov. Nižšie ju odoberte a potom ju pripojte znova s názvom.",
       signIn: "Prihlásenie do schránky {{mailbox}} sa skončilo. Prihláste sa znova v Pripojeniach.",
+      signInAsk:
+        "Platnosť prihlásenia do schránky {{mailbox}} vypršala. Na nové prihlásenie potrebujete oprávnenie spravovať Bota. Požiadajte oň vlastníka.",
     },
     reading_one: "Číta sa najviac {{count}} konverzácia. Z tejto stránky môžete odísť.",
     reading_few: "Čítajú sa najviac {{count}} konverzácie. Z tejto stránky môžete odísť.",

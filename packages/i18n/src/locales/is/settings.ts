@@ -880,6 +880,20 @@ export const settings: Translated = {
         "Langt er síðan þessi netþjónn sá nýja tilkynningu um uppfærslu. Undir Stillingar > Netþjónn sérðu hvers vegna.",
     },
   },
+  hermesCheck: {
+    works: "Athugað: skilaboð og rútína virka",
+    chats: "Athugað: rútína virkar en skilaboð ekki",
+    routines: "Athugað: skilaboð virka en rútína ekki",
+    chatsAndRoutines: "Athugað: skilaboð og rútína virka ekki",
+    waiting: "Skilaboð og rútína verða prófuð bráðlega",
+    running: "Prófar skilaboð og rútínu…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, athugað: {{when}}",
+    messageSaid: "Svar frá Hermes um skilaboðin: {{reason}}",
+    routineSaid: "Svar frá Hermes um rútínuna: {{reason}}",
+    next: "Vinnan sem þetta stöðvar bíður. Í „Fyrir þig“ geturðu athugað aftur.",
+    cost: "Eftir hverja uppfærslu á Hermes fær aðalbottinn þinn ein stutt skilaboð og keyrir eina rútínu sem sendir ekkert. Hvort um sig kostar eina litla umferð.",
+  },
   hermesUpdate: {
     start: "Uppfæra",
     startUntested: "Uppfæra samt",
@@ -953,6 +967,38 @@ export const settings: Translated = {
     done: "Ég skil",
     open: "Opna",
     notes: {
+      newName: {
+        title: "Novogent heitir nú Helpovi",
+        body: "Aðeins nafnið breyttist. Bottar, samtöl, skrár og stillingar eru eins. Settu upp Helpovi-forritið í símanum og skráðu þig inn aftur.",
+      },
+      botsAfterRestart: {
+        title: "Bottar koma aftur eftir endurræsingu",
+        body: "Eftir endurræsingu eða kerfisuppfærslu á tölvunni gat ekki náðst í neinn Botta. Nú haldast Bottarnir þínir tengdir.",
+      },
+      nextStep: {
+        title: "Markmið sem dregst aftur úr fær næsta skref",
+        body: "Bottinn sem ber ábyrgð á markmiðinu leitar að vinnu sem þokar því áfram eða spyr þig. Þú getur tekið við markmiði hvenær sem er.",
+      },
+      secondLook: {
+        title: "Mikilvæg vinna fær aðra yfirferð",
+        body: "Annar Botti athugar tölur sem fólk byggir ákvarðanir á og tölvupóst sem fer út úr fyrirtækinu áður en verkefninu lýkur. Þú getur tekið athugunina af verkefni.",
+      },
+      leftToBot: {
+        title: "Hættu að svara sömu spurningunni",
+        body: "Eftir fimm hrein já við sams konar spurningu býður „Fyrir þig“ að láta Bottann um hana í 90 daga.",
+      },
+      undoInChat: {
+        title: "Afturkalla skráarbreytingu í spjallinu",
+        body: "„Afturkalla“ er nú við svarið sem breytti skrá eða síðu.",
+      },
+      asksLess: {
+        title: "Sjáðu hvort Bottar spyrja þig sjaldnar",
+        body: "Sjáðu viku fyrir viku hve margra spurninga Botti spurði og hve mikið af vinnunni var sent til baka.",
+      },
+      phoneCatchesUp: {
+        title: "Símaforritið gerir meira",
+        body: "Skipuleggðu kort, ræstu rútínur með atburðum, stýrðu fólki, pósti og minni og skrifaðu athugasemdir við skrár úr símanum.",
+      },
       quietTopics: {
         title: "Hljóðir þræðir fara sjálfir í geymslu",
         body: "Þráður sem enginn hefur skrifað í 30 daga fer í geymslu. Festir þræðir og þræðir með opinni vinnu verða áfram. Skrifaðu í þráð í geymslu og hann kemur aftur.",

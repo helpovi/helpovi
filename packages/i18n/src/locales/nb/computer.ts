@@ -197,6 +197,14 @@ export const computer: Translated = {
     refused: "Hermes avviste det: {{reason}}",
     failed: "Kunne ikke endre hvor {{name}} kjører kommandoer. Prøv igjen.",
   },
+  openBrowser: {
+    title: "Serveren kan nås gjennom {{name}}",
+    text: "Kommandoene til {{name}} kjører atskilt fra serveren, men kode i nettleseren til {{name}} kjører på selve serveren. Gjennom {{name}} kunne {{people}} lese det serveren kan lese: chatter og nøkler til andre Boter og data fra Helpovi. Hvis du ikke vil det, endre hvem som bruker Boten, eller slå av nettleseren.",
+    person:
+      "Kode i nettleseren til disse Botene kjører på selve serveren: {{bots}}. Gjennom dem kunne {{person}} lese det serveren kan lese: chatter og nøkler til andre Boter og data fra Helpovi. Hvis du ikke vil det, endre hva {{person}} får gjøre med dem, eller slå av nettleseren deres.",
+    access: "Endre hvem som bruker den",
+    tools: "Åpne verktøyene",
+  },
   details: {
     title: "Detaljer",
     size: "Skjermstørrelse",

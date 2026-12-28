@@ -52,6 +52,9 @@ export const notifications: Translated = {
       down: "{{name}} neatsako jau parą",
       ending: "Prisijungimas prie {{name}} greitai baigsis",
       endingBody: "Prisijunkite iš naujo, kad Botai galėtų dirbti toliau",
+      chats: "Žinutės neveikia nuo „Hermes“ atnaujinimo",
+      routines: "Rutinos nevykdomos nuo „Hermes“ atnaujinimo",
+      chatsAndRoutines: "Žinutės ir rutinos neveikia nuo „Hermes“ atnaujinimo",
       waits: "Iki tol negali veikti: {{names}}",
       waitsMore_one: "Iki tol negali veikti: {{names}} ir dar {{count}} rutina",
       waitsMore_few: "Iki tol negali veikti: {{names}} ir dar {{count}} rutinos",
@@ -66,6 +69,11 @@ export const notifications: Translated = {
       body: "{{who}} prašo leisti jam vėl dirbti",
       everyBot: "{{who}} prašo leisti Botams vėl dirbti",
       hidden: "Kažkas prašo leisti tęsti darbą",
+    },
+    serverOff: {
+      title: "{{name}} neatsako nuo {{time}}",
+      unnamed: "Jūsų „Helpovi“ neatsako nuo {{time}}",
+      body: "Jo serveris gali būti išjungtas arba be interneto.",
     },
     decisionTitle: "{{bot}} laukia jūsų sprendimo",
     decision: "{{title}} · Siūlo: {{option}}",
@@ -283,6 +291,36 @@ export const notifications: Translated = {
       ownBotsNote: "Ar reikalas gali palaukti, jie sprendžia patys.",
       ownBotToggle: "{{name}} gali skambinti dėl svarbių dalykų",
     },
+    serverOff: {
+      title: "Kai serveris išjungtas",
+      toggle: "Pranešti mano „iPhone“, kai serveris išjungtas",
+      off: "Jūsų „iPhone“ ar „iPad“ apie tai praneša, kai „Helpovi“ neatsako maždaug 17 minučių.",
+      on: "Įjungta. Jūsų „iPhone“ ar „iPad“ apie tai praneša maždaug po 17 minučių be atsakymo.",
+      starting: "Įjungta. Pranešimų paslauga dar nepriėmė pirmos žinutės.",
+      noPhone:
+        "Tam reikia „Helpovi“ programėlės „iPhone“ arba „iPad“ įrenginyje su įjungtais pranešimais.",
+      missing: "„iPhone“ pranešimų paslauga to dar nesiūlo.",
+      unreachable: "„iPhone“ pranešimų paslauga šiuo metu neatsako.",
+      sleeps:
+        "Serverio kompiuteris gali užmigti, o tai atrodo taip pat kaip išjungimas. Kad galėtumėte tai naudoti, neleiskite jam užmigti.",
+      keepAwake: "Neleisti kompiuteriui užmigti",
+      about:
+        "Kol tai įjungta, jūsų serveris kas penkias minutes palieka pranešimų paslaugoje šifruotą žinutę. Paslauga negali jos perskaityti ir mato tik tai, kad serveris veikia.",
+      others:
+        "„Android“ telefonai, naršyklės ir darbalaukio programa nieko nepraneša, nes jų pranešimai ateina iš paties serverio.",
+      loadError: "Nepavyko įkelti, ar tai įjungta.",
+    },
+  },
+  outage: {
+    off: "Serveris buvo išjungtas",
+    cut: "Serveris buvo atkirstas",
+    cutNote:
+      "Jis negalėjo pasiekti pranešimų paslaugos, todėl jūsų „iPhone“ galėjo pranešti, kad jis išjungtas.",
+    missed: "Praleistas paleidimas:",
+    late: "Pavėluotai paleista:",
+    none: "Nė viena rutina nebuvo praleista ir nevėlavo daugiau kaip 15 minučių.",
+    close: "Gerai",
+    closeFailed: "Nepavyko išsaugoti. Bandykite dar kartą.",
   },
   bot: {
     title: "Pranešimai",

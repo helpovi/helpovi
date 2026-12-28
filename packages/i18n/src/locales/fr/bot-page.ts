@@ -33,6 +33,22 @@ export const botPage: Translated = {
     unseen_many: "{{count}} d’autres travaux renvoyés, que vous ne pouvez pas ouvrir.",
     unseen_other: "{{count}} autres travaux renvoyés, que vous ne pouvez pas ouvrir.",
   },
+  weeks: {
+    title: "Semaine par semaine",
+    titleAll: "Tous les Bots, semaine par semaine",
+    footer: "La barre mise en évidence est la semaine en cours.",
+    footerSince:
+      "Compté depuis la semaine du {{day}}. La barre mise en évidence est la semaine en cours.",
+    last_one: "La semaine dernière : {{count}}",
+    last_many: "La semaine dernière : {{count}}",
+    last_other: "La semaine dernière : {{count}}",
+    chart: "Par semaine, de la plus ancienne à la plus récente : {{counts}}",
+    questions: "Questions posées",
+    agreed: "Dont un oui franc à son conseil",
+    returned: "Travail renvoyé",
+    unconfirmed: "Annoncé comme fait, sans confirmation",
+    wentOn: "Arrêté trop tôt, repris par Helpovi",
+  },
   kinds: {
     web: "Web",
     browser: "Navigateur",

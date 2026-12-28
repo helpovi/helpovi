@@ -892,6 +892,20 @@ export const settings: Translated = {
         "Šis serveris jau ilgi nav saņēmis jaunas ziņas par atjauninājumiem. Iemesls redzams sadaļā Iestatījumi > Serveris.",
     },
   },
+  hermesCheck: {
+    works: "Pārbaudīts: ziņa un rutīna darbojas",
+    chats: "Pārbaudīts: rutīna darbojas, ziņa ne",
+    routines: "Pārbaudīts: ziņa darbojas, rutīna ne",
+    chatsAndRoutines: "Pārbaudīts: ne ziņa, ne rutīna nedarbojas",
+    waiting: "Drīz izmēģinās ziņu un rutīnu",
+    running: "Izmēģina ziņu un rutīnu…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, pārbaudīts: {{when}}",
+    messageSaid: "Ko Hermes ziņoja par ziņu: {{reason}}",
+    routineSaid: "Ko Hermes ziņoja par rutīnu: {{reason}}",
+    next: "Darbi, ko tas aptur, gaida. Lapā „Jums” varat pārbaudīt vēlreiz.",
+    cost: "Pēc katras Hermes atjaunināšanas jūsu galvenais Bots saņem vienu īsu ziņu un izpilda vienu rutīnu, kas neko nesūta. Katrs no tiem maksā vienu nelielu darba kārtu.",
+  },
   hermesUpdate: {
     start: "Atjaunināt",
     startUntested: "Tomēr atjaunināt",
@@ -967,6 +981,38 @@ export const settings: Translated = {
     done: "Skaidrs",
     open: "Atvērt",
     notes: {
+      newName: {
+        title: "Novogent tagad sauc Helpovi",
+        body: "Mainījies tikai nosaukums. Jūsu Boti, čati, faili un iestatījumi ir tie paši. Tālrunī instalējiet lietotni Helpovi un pierakstieties vēlreiz.",
+      },
+      botsAfterRestart: {
+        title: "Boti atgriežas pēc restartēšanas",
+        body: "Datora restartēšana vai sistēmas atjaunināšana varēja atstāt visus Botus nesasniedzamus. Tagad jūsu Boti paliek savienoti.",
+      },
+      nextStep: {
+        title: "Atpaliekošs mērķis saņem nākamo soli",
+        body: "Par mērķi atbildīgais Bots meklē darbu, kas to virza uz priekšu, vai jautā jums. Mērķi varat jebkurā brīdī pārņemt.",
+      },
+      secondLook: {
+        title: "Svarīgu darbu pārbauda vēlreiz",
+        body: "Pirms uzdevums ir pabeigts, cits Bots pārbauda skaitļus, pēc kuriem cilvēki rīkojas, un pastu, kas iziet no uzņēmuma. Šo pārbaudi no uzdevuma var noņemt.",
+      },
+      leftToBot: {
+        title: "Vairs neatbildiet uz vienu un to pašu jautājumu",
+        body: "Pēc pieciem vienkāršiem „jā” viena veida jautājumiem lapa „Jums” piedāvā to uz 90 dienām atstāt Botam.",
+      },
+      undoInChat: {
+        title: "Atsauciet faila izmaiņas čatā",
+        body: "Poga „Atsaukt” tagad ir blakus atbildei, kas mainīja failu vai lapu.",
+      },
+      asksLess: {
+        title: "Redziet, vai Boti jums jautā retāk",
+        body: "Nedēļu pa nedēļai skatiet, cik jautājumu Bots uzdeva un cik daudz tā darba nosūtīja atpakaļ.",
+      },
+      phoneCatchesUp: {
+        title: "Tālruņa lietotne prot vairāk",
+        body: "No tālruņa plānojiet kartītes, palaidiet rutīnas pēc notikumiem, pārvaldiet cilvēkus, pastu un atmiņu un komentējiet failus.",
+      },
       quietTopics: {
         title: "Klusās tēmas pašas noliekas malā",
         body: "Tēma, kurā 30 dienas neviens nav rakstījis, nonāk arhīvā. Piespraustās un tās, kurās darbs vēl nav pabeigts, paliek. Uzrakstiet arhivētā, un tā atgriežas.",

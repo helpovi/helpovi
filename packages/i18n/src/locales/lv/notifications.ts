@@ -50,6 +50,9 @@ export const notifications: Translated = {
       down: "Pakalpojums {{name}} neatbild jau dienu",
       ending: "Pierakstīšanās pakalpojumā {{name}} drīz beigsies",
       endingBody: "Pierakstieties vēlreiz, lai Boti varētu turpināt",
+      chats: "Ziņas nedarbojas kopš Hermes atjaunināšanas",
+      routines: "Rutīnas nedarbojas kopš Hermes atjaunināšanas",
+      chatsAndRoutines: "Ziņas un rutīnas nedarbojas kopš Hermes atjaunināšanas",
       waits: "Līdz tam nevar darboties: {{names}}",
       waitsMore_zero: "Līdz tam nevar darboties: {{names}} un vēl {{count}}",
       waitsMore_one: "Līdz tam nevar darboties: {{names}} un vēl {{count}}",
@@ -63,6 +66,11 @@ export const notifications: Translated = {
       body: "{{who}} lūdz ļaut tam atkal strādāt",
       everyBot: "{{who}} lūdz ļaut Botiem atkal strādāt",
       hidden: "Kāds lūdz ļaut darbam turpināties",
+    },
+    serverOff: {
+      title: "{{name}} neatbild kopš {{time}}",
+      unnamed: "Jūsu Helpovi neatbild kopš {{time}}",
+      body: "Tā serveris var būt izslēgts vai bez interneta.",
     },
     decisionTitle: "{{bot}} gaida jūsu lēmumu",
     decision: "{{title}} · Ieteikums: {{option}}",
@@ -255,6 +263,35 @@ export const notifications: Translated = {
       ownBotsNote: "Tie paši izlemj, kas nevar gaidīt.",
       ownBotToggle: "{{name}} drīkst zvanīt, ja ir kas svarīgs",
     },
+    serverOff: {
+      title: "Kad serveris ir izslēgts",
+      toggle: "Paziņot manā iPhone, kad serveris ir izslēgts",
+      off: "Jūsu iPhone vai iPad to paziņo, kad Helpovi neatbild apmēram 17 minūtes.",
+      on: "Ieslēgts. Jūsu iPhone vai iPad to paziņo pēc apmēram 17 minūtēm bez atbildes.",
+      starting: "Ieslēgts. Paziņojumu pakalpojums vēl nav saņēmis pirmo ziņu.",
+      noPhone: "Tam vajag lietotni Helpovi ierīcē iPhone vai iPad ar ieslēgtiem paziņojumiem.",
+      missing: "Paziņojumu pakalpojums iPhone ierīcēm to vēl nepiedāvā.",
+      unreachable: "Paziņojumu pakalpojums iPhone ierīcēm pašlaik neatbild.",
+      sleeps:
+        "Servera dators var pāriet miega režīmā, un tas izskatās tāpat kā izslēgts. Lai to izmantotu, neļaujiet tam iemigt.",
+      keepAwake: "Neļaut datoram iemigt",
+      about:
+        "Kamēr tas ir ieslēgts, jūsu serveris ik pēc piecām minūtēm atstāj šifrētu ziņu paziņojumu pakalpojumā. Pakalpojums to nevar izlasīt un redz tikai, ka serveris darbojas.",
+      others:
+        "Android tālruņi, pārlūki un datora lietotne neko nepaziņo, jo to paziņojumi nāk no paša servera.",
+      loadError: "Neizdevās ielādēt, vai tas ir ieslēgts.",
+    },
+  },
+  outage: {
+    off: "Serveris bija izslēgts",
+    cut: "Serveris bija atslēgts no tīkla",
+    cutNote:
+      "Tas nevarēja sasniegt paziņojumu pakalpojumu, tāpēc jūsu iPhone, iespējams, paziņoja, ka tas ir izslēgts.",
+    missed: "Nokavēta izpilde:",
+    late: "Novēloti izpildīts:",
+    none: "Neviena rutīna netika nokavēta un nekavējās vairāk nekā 15 minūtes.",
+    close: "Labi",
+    closeFailed: "Neizdevās saglabāt. Mēģiniet vēlreiz.",
   },
   bot: {
     title: "Paziņojumi",

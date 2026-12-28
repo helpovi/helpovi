@@ -214,6 +214,7 @@ export const chat: Translated = {
       back: "Tuli plaanitult tagasi: {{label}}",
       deadline: "Aeg on läbi, midagi ei juhtunud: {{label}}",
       gone: "Seda ei saa enam juhtuda: {{label}}",
+      answered: "Vastatud hiljem: {{label}}",
     },
   },
   carry: {
@@ -235,6 +236,10 @@ export const chat: Translated = {
         "Taaskäivitus katkestas. Viimane samm võis juba läbi minna: {{step}}. Kontrolli seda enne, siis saab {{name}} jätkata.",
       gaveUp:
         "Taaskäivitused katkestasid seda vastust ikka ja jälle, seega {{name}} loobus proovimast.",
+    },
+    announced: {
+      goesOn: "{{name}} nimetas järgmise sammu ja peatus. Hetke pärast jätkub töö iseenesest.",
+      stopped: "Peatus enne valmimist.",
     },
   },
   backup: {
@@ -295,6 +300,7 @@ export const chat: Translated = {
     decision: "Otsus on tehtud",
     answer: "Vastus võeti tagasi",
     carry: "Jätkan pooleli jäänud vastust",
+    announced: "Jätkas iseenesest",
     wait: "Ootamine selles vestluses lõppes",
     mail: "Saabus e-kiri",
     plan: "Plaani kõik osad on peatunud",
@@ -319,6 +325,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Ebaõnnestus",
+    refused: "Tehisaru teenus lükkas selle käivituse tagasi",
     noResult: "Lõppes tulemuseta",
     needsYou_one: "Ootab sind: {{count}}",
     needsYou_other: "Ootab sind: {{count}}",
@@ -339,6 +346,7 @@ export const chat: Translated = {
     untitled: "Otsus",
     result: "Tulemus",
     reason: "Hermese teade: {{reason}}",
+    refusedReason: "Tehisaru teenuse teade: {{reason}}",
     openRoutine: "Ava rutiin",
     gone: "Selle käivituse üksikasju ei saa enam lugeda.",
   },
@@ -1046,6 +1054,8 @@ export const chat: Translated = {
     board: "Ava tahvel",
   },
   tray: {
+    waits_one: "{{count}} ootel",
+    waits_other: "{{count}} ootel",
     lead: "Tiimijuht",
     leadsTeam: "Juhib {{count}}-liikmelist tiimi",
     ownTeam: "Selle Boti tiim",

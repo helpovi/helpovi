@@ -109,6 +109,7 @@ export const company: Translated = {
         other: "Ilisimama na inakusubiri",
         loop: "Inakwama kila mara kwa sababu ileile",
         failed: "Imeshindwa kukamilika, na majaribio yamekoma",
+        refused: "Huduma ya akili bandia ilikataa kazi",
       },
       nobody: "Hakuna aliyepewa",
       answerLabel: "Jibu lako kwa {{title}}",
@@ -912,7 +913,7 @@ export const company: Translated = {
     work: {
       byKind: "Kwa aina ya kazi",
       byKindFooter:
-        "Nyingine ni zile ambazo haziwezi kutajiwa gumzo, utaratibu, kazi wala kikundi, kama kumbukumbu na programu.",
+        "Nyingine ni matumizi ambayo hayawezi kutajiwa gumzo, utaratibu, kazi wala kikundi, kama kumbukumbu, programu na ukaguzi baada ya sasisho la Hermes, unaogharimu ujumbe mmoja mfupi na utaratibu mmoja mfupi kuendeshwa mara moja.",
       kinds: {
         chats: "Magumzo",
         routines: "Taratibu",
@@ -923,6 +924,8 @@ export const company: Translated = {
       top: "Zilizogharimu zaidi",
       loadError: "Imeshindwa kupakia gharama za kazi.",
       private: "Mazungumzo ya faragha",
+      hermesCheck: "Ukaguzi baada ya sasisho la Hermes",
+      causeHermesCheck: "ukaguzi baada ya sasisho la Hermes",
       unnamed: {
         chat: "Gumzo lako",
         topic: "Mada isiyo na jina",
@@ -1266,6 +1269,26 @@ export const company: Translated = {
       saved: "Hali imehifadhiwa. Unaweza kuitendua kwenye historia ya mabadiliko.",
       cleared: "Namba inaamua hali tena.",
       failed: "Imeshindwa kuhifadhi hali. Jaribu tena.",
+    },
+    step: {
+      idle: "Lengo hili likibaki nyuma au likikosa kazi, Bot hutafuta hatua inayofuata.",
+      looking: "{{bot}} anatafuta hatua inayofuata.",
+      lookingSomebody: "Bot anatafuta hatua inayofuata.",
+      needs: "{{bot}} anakuhitaji ili aendelee kutafuta hatua inayofuata.",
+      open: "Fungua kazi",
+      waits: "Bot wataangalia tena tarehe: {{date}}.",
+      left: "{{name}} anasimamia lengo hili · {{time}}",
+      stopped: "Hakuna aliyepata hatua inayofuata",
+      stoppedOf: "Hakuna aliyepata hatua inayofuata ya “{{goal}}”",
+      stoppedText:
+        "Bot waliangalia mara tatu na hawakutoa kazi yoyote. Badilisha lengo, liongezee kazi au lishughulikie mwenyewe.",
+      openGoal: "Fungua lengo",
+      leave: "Niachie lengo hili",
+      giveBack: "Lirudishe kwa Bot",
+      leftToast:
+        "Sasa unalisimamia lengo hili mwenyewe. Hakuna Bot atakayetafuta hatua inayofuata.",
+      backToast: "Bot wanatafuta tena hatua inayofuata ya lengo hili.",
+      failed: "Imeshindwa kuhifadhi. Jaribu tena.",
     },
     from: "Kutoka {{file}}",
     readBy: "Limesomwa na {{bot}} · {{time}}",
@@ -1615,6 +1638,7 @@ export const company: Translated = {
     goalUndo: "{{name}} alitendua badiliko la lengo la “{{goal}}”",
     goalValues: "Shabaha {{target}} {{unit}}",
     goalHand: "{{state}}, imewekwa na mtu: {{note}}",
+    goalLeft: "mtu analisimamia",
     projectCreated: "{{name}} aliongeza mradi wa “{{project}}”",
     project: "{{name}} alibadilisha jina la mradi wa “{{project}}”",
     projectArchived: "{{name}} aliondoa mradi wa “{{project}}”",

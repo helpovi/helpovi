@@ -53,6 +53,7 @@ export const routines: Translated = {
     run_one: "Η τελευταία εκτέλεση απέτυχε",
     run_other: "Απέτυχαν οι τελευταίες {{count}} εκτελέσεις",
     delivery: "Το αποτέλεσμα δεν έφτασε στη συνομιλία",
+    refused: "Η υπηρεσία AI απέρριψε την τελευταία εκτέλεση",
     reason: "Μήνυμα από το Hermes: {{reason}}",
     help: "Δοκιμάστε «Εκτέλεση τώρα» ή ρωτήστε το Bot {{name}} στη συνομιλία τι πήγε στραβά.",
   },
@@ -64,6 +65,9 @@ export const routines: Translated = {
     connection: "Περιμένει νέα είσοδο στην υπηρεσία {{name}}",
     connectionHelp:
       "Ένας κάτοχος πρέπει να μπει ξανά. Η εκτέλεση που εκκρεμούσε γίνεται τότε μία φορά.",
+    hermes: "Περιμένει μέχρι να εκτελούνται ξανά οι ρουτίνες μετά την ενημέρωση του Hermes",
+    hermesHelp:
+      "Ένας κάτοχος μπορεί να κάνει νέο έλεγχο στη σελίδα «Για εσάς». Τότε η εκτέλεση που εκκρεμούσε γίνεται μία φορά.",
     limit: "Εξαντλήθηκε το όριο. Εκτελείται {{when}}",
     limitSoon: "Εξαντλήθηκε το όριο. Εκτελείται σε λίγο",
     limitHelp: "Η εκτέλεση που εκκρεμούσε γίνεται μία φορά όταν τελειώσει το όριο.",
@@ -299,6 +303,7 @@ export const routines: Translated = {
     tallyOk_other: "{{count}} ολοκληρώθηκαν",
     tallyFailed_one: "{{count}} απέτυχε",
     tallyFailed_other: "{{count}} απέτυχαν",
+    tallyRefused: "Απορρίψεις: {{count}}",
     tallyMissed: "{{count}} χαμένες",
     tallyStopped: "{{count}} διακόπηκαν",
     tallyCut: "{{count}} ανολοκλήρωτες",
@@ -694,6 +699,7 @@ export const routines: Translated = {
     ok: "Ολοκληρώθηκε",
     quietStatus: "Χωρίς νέα",
     failedStatus: "Απέτυχε",
+    refusedStatus: "Απορρίφθηκε",
     unknownStatus: "Χωρίς αποτέλεσμα",
     uncheckedStatus: "Χωρίς έλεγχο",
     unchecked: "Η πηγή {{source}} δεν ελέγχθηκε, οπότε ίσως υπάρχει κάτι νέο.",
@@ -713,6 +719,7 @@ export const routines: Translated = {
     missedSince_other:
       "Δεν εκτελέστηκε, ο διακομιστής ή η ρουτίνα ήταν ανενεργοί ({{count}} φορές από {{when}})",
     stopped: "Διακόπηκε πριν ολοκληρωθεί",
+    wentOn: "Συνέχισε την προηγούμενη εκτέλεση",
     undelivered: "Έχει αποτέλεσμα, που δεν έφτασε παντού όπου πηγαίνει.",
     lateMinutes_one: "Εκτελέστηκε με {{count}} λεπτό καθυστέρηση",
     lateMinutes_other: "Εκτελέστηκε με {{count}} λεπτά καθυστέρηση",

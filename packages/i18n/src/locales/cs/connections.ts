@@ -90,7 +90,10 @@ export const connections: Translated = {
       unavailable: "Běžné aplikace jsou v tomto Hermesu vypnuté.",
       signIn:
         "Nous Research nejdřív chce přihlášení. Propojte účet Nous Research na stránce „Modely“ v Nastavení a zkuste to znovu.",
+      signInAsk:
+        "Nous Research nejdřív vyžaduje přihlášení a to může provést jen vlastník. Požádejte vlastníka, aby na stránce „Modely“ v nastavení propojil účet Nous Research, a zkuste to znovu.",
       nameTaken: "Tento název už má jiný účet. Vyberte jiný.",
+      busy: "Do této aplikace se právě přihlašuje někdo jiný. Zkuste to znovu zhruba za deset minut.",
       failed: "To se nepovedlo. Zkuste to za chvíli znovu.",
     },
     accounts: "Účty",
@@ -124,6 +127,18 @@ export const connections: Translated = {
       change: "Mění",
       delete: "Maže",
       maybe: "Může něco změnit",
+    },
+    own: {
+      connect: "Propojit moji schránku",
+      title: "Kdo může používat vaši schránku",
+      who: "Pokud ji propojíte tady, vlastníci tuto schránku uvidí a budou ji moct používat. Stejně tak každý, kdo smí používat Bota {{name}} nebo jiného Bota na stejném počítači, i samotní tito Boti. Přes Bota mohou číst vaši poštu a posílat e-maily vaším jménem.",
+      off: "Vy i vlastníci ji můžete kdykoli odpojit. Najdete ji tady a v nastavení, v sekci „Jak píšete“.",
+      goOn: "Pokračovat k přihlášení",
+      leave: "Zrušit",
+      list: "Schránky, které máte propojené",
+      unread: "Některou z vašich propojených schránek teď nejde přečíst, takže tu může chybět.",
+      listNote:
+        "Používat je můžou vlastníci, každý, kdo smí používat Bota na stejném počítači, a samotní tito Boti.",
     },
     direct: "{{app}} se může propojit i bez Nous Research, jen pro Bota {{name}}.",
     directOpen: "Propojit přímo",

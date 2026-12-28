@@ -468,6 +468,8 @@ export const files: Translated = {
     others: "Ezeket is átadta",
     othersNote: "Majdnem azonos nevű fájlok, amelyeket a Bot máshova mentett.",
     use: "Ennek a verziónak a használata",
+    changed: "A Bot módosította ezt a fájlt.",
+    undoNamed: "A Bot módosításainak visszavonása itt: {{name}}",
     used: "Ez a verzió ismét használatban van. Az előző a listán marad.",
     showInChat: "Megjelenítés a csevegésben",
     options: "További lehetőségek ehhez a fájlhoz",

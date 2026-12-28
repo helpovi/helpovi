@@ -211,6 +211,7 @@ export const chat: Translated = {
       back: "Návrat podle plánu: {{label}}",
       deadline: "Čas vypršel, nic se nestalo: {{label}}",
       gone: "Tohle se už nemůže stát: {{label}}",
+      answered: "Zodpovězeno později: {{label}}",
     },
   },
   carry: {
@@ -233,6 +234,10 @@ export const chat: Translated = {
         "Přerušeno restartem. Poslední krok už mohl proběhnout: {{step}}. Nejdřív to zkontrolujte a potom může {{name}} pokračovat.",
       gaveUp:
         "Restarty tuto odpověď přerušovaly znovu a znovu, takže další pokusy už neproběhnou. {{name}} to nezkouší.",
+    },
+    announced: {
+      goesOn: "{{name}} uvádí další krok a zastavuje se. Za chvíli bude samostatně pokračovat.",
+      stopped: "Zastaveno před dokončením.",
     },
   },
   backup: {
@@ -301,6 +306,7 @@ export const chat: Translated = {
     decision: "Padlo rozhodnutí",
     answer: "Odpověď vzata zpět",
     carry: "Pokračuje v přerušené odpovědi",
+    announced: "Samostatné pokračování",
     wait: "Skončilo čekání v tomto chatu",
     mail: "Přišel e-mail",
     plan: "Všechny části plánu se zastavily",
@@ -327,6 +333,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Selhalo",
+    refused: "Služba AI odmítla toto spuštění",
     noResult: "Skončilo bez výsledku",
     needsYou_one: "{{count}} věc na vás čeká",
     needsYou_few: "{{count}} věci na vás čekají",
@@ -349,6 +356,7 @@ export const chat: Translated = {
     untitled: "Rozhodnutí",
     result: "Výsledek",
     reason: "Hermes hlásí: {{reason}}",
+    refusedReason: "Služba AI odpověděla: {{reason}}",
     openRoutine: "Otevřít rutinu",
     gone: "Podrobnosti o tomto spuštění už nejsou k dispozici.",
   },
@@ -1108,6 +1116,10 @@ export const chat: Translated = {
     board: "Otevřít nástěnku",
   },
   tray: {
+    waits_one: "{{count}} čeká",
+    waits_few: "{{count}} čekají",
+    waits_many: "{{count}} čeká",
+    waits_other: "{{count}} čeká",
     lead: "Vedoucí týmu",
     leadsTeam_one: "Vede tým: {{count}} člen",
     leadsTeam_few: "Vede tým: {{count}} členové",

@@ -217,6 +217,7 @@ export const chat: Translated = {
       back: "A revenit cum era planificat: {{label}}",
       deadline: "Timpul a trecut, nu s-a întâmplat nimic: {{label}}",
       gone: "Asta nu se mai poate întâmpla: {{label}}",
+      answered: "Răspuns mai târziu: {{label}}",
     },
   },
   carry: {
@@ -238,6 +239,10 @@ export const chat: Translated = {
         "Întrerupt de o repornire. Ultimul pas s-ar putea să fi fost deja făcut: {{step}}. Verifică-l mai întâi, apoi {{name}} poate continua.",
       gaveUp:
         "Reporniri repetate au întrerupt acest răspuns, așa că {{name}} a renunțat să încerce.",
+    },
+    announced: {
+      goesOn: "{{name}} a numit pasul următor și s-a oprit. Continuă automat într-o clipă.",
+      stopped: "S-a oprit înainte să se termine.",
     },
   },
   backup: {
@@ -302,6 +307,7 @@ export const chat: Translated = {
     decision: "S-a luat o decizie",
     answer: "Un răspuns a fost retras",
     carry: "Continuă răspunsul care s-a oprit",
+    announced: "A continuat pe cont propriu",
     wait: "S-a încheiat o așteptare din această conversație",
     mail: "A sosit un e-mail",
     plan: "Toate părțile unui plan s-au oprit",
@@ -327,6 +333,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Eșuată",
+    refused: "Serviciul de IA a refuzat această rulare",
     noResult: "S-a încheiat fără rezultat",
     needsYou_one: "Te așteaptă: {{count}}",
     needsYou_few: "Te așteaptă: {{count}}",
@@ -348,6 +355,7 @@ export const chat: Translated = {
     untitled: "O decizie",
     result: "Rezultat",
     reason: "Mesaj de la Hermes: {{reason}}",
+    refusedReason: "Mesaj de la serviciul de IA: {{reason}}",
     openRoutine: "Deschide rutina",
     gone: "Detaliile acestei rulări nu mai pot fi citite.",
   },
@@ -1088,6 +1096,9 @@ export const chat: Translated = {
     board: "Deschide panoul",
   },
   tray: {
+    waits_one: "{{count}} în așteptare",
+    waits_few: "{{count}} în așteptare",
+    waits_other: "{{count}} în așteptare",
     lead: "Coordonator",
     leadsTeam_one: "Coordonează o echipă cu un membru",
     leadsTeam_few: "Coordonează o echipă de {{count}} membri",

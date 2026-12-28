@@ -90,7 +90,10 @@ export const connections: Translated = {
       unavailable: "V tomto Hermese sú bežné aplikácie vypnuté.",
       signIn:
         "Nous Research najprv žiada prihlásenie. Pripojte účet Nous Research na stránke „Modely“ v nastaveniach a skúste to znova.",
+      signInAsk:
+        "Nous Research najprv vyžaduje prihlásenie a to môže urobiť len vlastník. Požiadajte vlastníka, aby na stránke „Modely“ v nastaveniach pripojil účet Nous Research, a skúste to znova.",
       nameTaken: "Tento názov už má iný účet. Vyberte iný.",
+      busy: "Do tejto aplikácie sa práve prihlasuje niekto iný. Skúste to znova približne o desať minút.",
       failed: "Nepodarilo sa to. Skúste to o chvíľu znova.",
     },
     accounts: "Účty",
@@ -124,6 +127,18 @@ export const connections: Translated = {
       change: "Mení",
       delete: "Odstraňuje",
       maybe: "Môže niečo meniť",
+    },
+    own: {
+      connect: "Pripojiť moju schránku",
+      title: "Kto môže používať vašu schránku",
+      who: "Ak ju pripojíte tu, vlastníci túto schránku uvidia a budú ju môcť používať. Rovnako každý, kto smie používať Bota {{name}} alebo iného Bota na tom istom počítači, aj samotné tieto Boty. Cez Bota môžu čítať vašu poštu a posielať e-maily vo vašom mene.",
+      off: "Vy aj vlastníci ju môžete kedykoľvek odpojiť. Nájdete ju tu a v nastaveniach, v sekcii „Ako píšete“.",
+      goOn: "Pokračovať na prihlásenie",
+      leave: "Zrušiť",
+      list: "Schránky, ktoré ste pripojili",
+      unread: "Jedna z vašich pripojených schránok sa teraz nedá prečítať, preto tu môže chýbať.",
+      listNote:
+        "Používať ich môžu vlastníci, každý, kto smie používať Bota na tom istom počítači, a samotné tieto Boty.",
     },
     direct: "{{app}} sa dá pripojiť aj bez Nous Research, len pre Bota {{name}}.",
     directOpen: "Pripojiť priamo",

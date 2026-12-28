@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "回答を入力",
     send: "送信",
     skip: "スキップ",
+    stillOpen: "未回答",
+    letGo: "この質問は終了しました。",
+    open: "{{name}}からの未回答の質問",
   },
   secret: {
     title: "{{name}}がキーを必要としています",

@@ -48,6 +48,9 @@ export const notifications: Translated = {
       down: "{{name}} hefur ekki svarað í sólarhring",
       ending: "Innskráningin hjá {{name}} rennur brátt út",
       endingBody: "Skráðu þig inn aftur svo Bottarnir geti haldið áfram",
+      chats: "Skilaboð virka ekki eftir uppfærsluna á Hermes",
+      routines: "Rútínur keyra ekki eftir uppfærsluna á Hermes",
+      chatsAndRoutines: "Skilaboð og rútínur virka ekki eftir uppfærsluna á Hermes",
       waits: "Geta ekki keyrt þangað til: {{names}}",
       waitsMore_one: "Geta ekki keyrt þangað til: {{names}} og {{count}} til viðbótar",
       waitsMore_other: "Geta ekki keyrt þangað til: {{names}} og {{count}} til viðbótar",
@@ -60,6 +63,11 @@ export const notifications: Translated = {
       body: "{{who}} biður þig að leyfa Bottanum að vinna aftur",
       everyBot: "{{who}} biður þig að leyfa Bottunum að vinna aftur",
       hidden: "Einhver biður þig að leyfa vinnunni að halda áfram",
+    },
+    serverOff: {
+      title: "{{name}} hefur ekki svarað síðan kl. {{time}}",
+      unnamed: "Helpovi hjá þér hefur ekki svarað síðan kl. {{time}}",
+      body: "Ef til vill er slökkt á netþjóninum eða hann ekki nettengdur.",
     },
     decisionTitle: "{{bot}} þarf ákvörðun frá þér",
     decision: "{{title}} · Mælir með: {{option}}",
@@ -256,6 +264,35 @@ export const notifications: Translated = {
       ownBotsNote: "Þeir meta sjálfir hvort eitthvað þolir ekki bið.",
       ownBotToggle: "{{name}} má hringja út af einhverju mikilvægu",
     },
+    serverOff: {
+      title: "Þegar slökkt er á netþjóninum",
+      toggle: "Láta iPhone-símann vita þegar slökkt er á netþjóninum",
+      off: "iPhone eða iPad hjá þér lætur vita þegar Helpovi hefur ekki svarað í um 17 mínútur.",
+      on: "Kveikt. iPhone eða iPad hjá þér lætur vita eftir um 17 mínútur án svars.",
+      starting: "Kveikt. Tilkynningaþjónustan hefur ekki enn tekið við fyrstu skilaboðunum.",
+      noPhone: "Þetta krefst Helpovi-forritsins í iPhone eða iPad með kveikt á tilkynningum þar.",
+      missing: "Tilkynningaþjónustan fyrir iPhone býður þetta ekki enn.",
+      unreachable: "Tilkynningaþjónustan fyrir iPhone svarar ekki núna.",
+      sleeps:
+        "Tölva netþjónsins getur farið í svefn, sem lítur eins út og slökkt. Haltu henni alltaf vakandi til að nota þetta.",
+      keepAwake: "Halda tölvunni vakandi",
+      about:
+        "Meðan kveikt er á þessu skilur netþjónninn þinn eftir dulkóðuð skilaboð hjá tilkynningaþjónustunni á fimm mínútna fresti. Þjónustan getur ekki lesið þau og sér aðeins að netþjónninn þinn er í gangi.",
+      others:
+        "Android-símar, vafrar og tölvuforritið þegja, af því að tilkynningar þeirra koma frá netþjóninum sjálfum.",
+      loadError: "Ekki tókst að sækja hvort kveikt er á þessu.",
+    },
+  },
+  outage: {
+    off: "Slökkt var á netþjóninum",
+    cut: "Netþjónninn missti sambandið",
+    cutNote:
+      "Hann náði ekki í tilkynningaþjónustuna, svo iPhone-síminn gæti hafa sagt að slökkt væri á honum.",
+    missed: "Keyrsla féll niður:",
+    late: "Keyrði of seint:",
+    none: "Engin rútína féll niður eða keyrði meira en 15 mínútum of seint.",
+    close: "Í lagi",
+    closeFailed: "Ekki tókst að vista þetta. Reyndu aftur.",
   },
   bot: {
     title: "Tilkynningar",

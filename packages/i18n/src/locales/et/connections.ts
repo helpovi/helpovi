@@ -84,7 +84,10 @@ export const connections: Translated = {
       unavailable: "Igapäevased rakendused on selles Hermeses välja lülitatud.",
       signIn:
         "Nous Research nõuab enne sisselogimist. Ühenda Nous Researchi konto seadete lehel „Mudelid“ ja proovi uuesti.",
+      signInAsk:
+        "Nous Research küsib kõigepealt sisselogimist, mida saab teha ainult omanik. Palu omanikul ühendada seadete lehel „Mudelid“ Nous Researchi konto ja proovi siis uuesti.",
       nameTaken: "Selle nimega on juba teine konto. Vali teine nimi.",
+      busy: "Keegi teine logib praegu sellesse rakendusse sisse. Proovi umbes kümne minuti pärast uuesti.",
       failed: "Seda ei õnnestunud teha. Proovi hetke pärast uuesti.",
     },
     accounts: "Kontod",
@@ -118,6 +121,18 @@ export const connections: Translated = {
       change: "Muudab",
       delete: "Kustutab",
       maybe: "Võib midagi muuta",
+    },
+    own: {
+      connect: "Ühenda minu postkast",
+      title: "Kes saab sinu postkasti kasutada",
+      who: "Kui ühendad selle siin, näevad omanikud seda postkasti ja saavad seda kasutada. Samuti kõik, kes tohivad kasutada Botti {{name}} või teist samas arvutis olevat Botti, ja need Botid ise. Boti kaudu saavad nad lugeda sinu kirju ja saata kirju sinu nimel.",
+      off: "Sina ja omanikud saate selle igal ajal eemaldada. Leiad selle siit ja seadetest, „Kuidas sa kirjutad“.",
+      goOn: "Jätka sisselogimisele",
+      leave: "Jäta tegemata",
+      list: "Sinu ühendatud postkastid",
+      unread: "Üht sinu ühendatud postkasti ei saa praegu lugeda, seega võib see siit puududa.",
+      listNote:
+        "Omanikud, kõik samas arvutis oleva Boti kasutajad ja need Botid saavad neid kasutada.",
     },
     direct: "{{app}} saab ühenduda ka ilma Nous Researchita, ainult Boti {{name}} jaoks.",
     directOpen: "Ühenda otse",

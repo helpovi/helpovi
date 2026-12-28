@@ -85,7 +85,10 @@ export const connections: Translated = {
       unavailable: "Aplikacionet e përditshme janë joaktive në këtë Hermes.",
       signIn:
         "Nous Research kërkon më parë hyrjen. Lidh një llogari të Nous Research te Cilësimet > Modelet, pastaj provo përsëri.",
+      signInAsk:
+        "Nous Research kërkon më parë një hyrje, që mund ta bëjë vetëm një pronar. Kërkoji një pronari të lidhë një llogari Nous Research te faqja Cilësimet > Modelet, pastaj provo përsëri.",
       nameTaken: "Një llogari tjetër e ka tashmë këtë emër. Zgjidh një tjetër.",
+      busy: "Dikush tjetër po hyn tani në këtë aplikacion. Provo përsëri pas rreth dhjetë minutash.",
       failed: "Kjo nuk u krye. Provo përsëri pas pak.",
     },
     accounts: "Llogaritë",
@@ -119,6 +122,18 @@ export const connections: Translated = {
       change: "Ndryshon",
       delete: "Fshin",
       maybe: "Mund të ndryshojë diçka",
+    },
+    own: {
+      connect: "Lidh kutinë time postare",
+      title: "Kush mund ta përdorë kutinë tënde postare",
+      who: "Nëse e lidh këtu, pronarët mund ta shohin dhe ta përdorin. Po ashtu kushdo që lejohet të përdorë Botin {{name}} ose një Bot tjetër në të njëjtin kompjuter, si edhe vetë ata Botë. Përmes një Boti ata mund të lexojnë postën tënde dhe të dërgojnë postë në emrin tënd.",
+      off: "Ti dhe pronarët mund ta hiqni në çdo kohë. E gjen këtu dhe te Cilësimet > Si shkruan.",
+      goOn: "Vazhdo te hyrja",
+      leave: "Anulo",
+      list: "Kutitë postare që ke lidhur",
+      unread: "Një kuti postare që ke lidhur nuk lexohet dot tani, prandaj mund të mungojë këtu.",
+      listNote:
+        "Ato mund t’i përdorin pronarët, kushdo që lejohet të përdorë një Bot në të njëjtin kompjuter dhe ata Botë.",
     },
     direct: "{{app}} mund të lidhet edhe pa Nous Research, vetëm për {{name}}.",
     directOpen: "Lidhe drejtpërdrejt",

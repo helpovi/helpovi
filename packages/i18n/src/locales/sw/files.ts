@@ -468,6 +468,8 @@ export const files: Translated = {
     others: "Zilizokabidhiwa pia",
     othersNote: "Faili zenye karibu jina lilelile ambazo Bot alizihifadhi mahali pengine.",
     use: "Tumia toleo hili",
+    changed: "Bot alibadilisha faili hili.",
+    undoNamed: "Tendua mabadiliko ya Bot kwenye {{name}}",
     used: "Toleo hili linatumika tena. Lililokuwepo kabla yake linabaki kwenye orodha.",
     showInChat: "Onyesha kwenye gumzo",
     options: "Zaidi kuhusu faili hii",

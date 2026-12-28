@@ -173,15 +173,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Niciun Bot de-al tău nu are încă o căsuță poștală. Conectează mai întâi una.",
-      ask: "Niciun Bot de-al tău nu are încă o căsuță poștală. Cere unui proprietar al acestui spațiu de lucru să conecteze una.",
+      ask: "Niciun Bot de-al tău nu are încă o căsuță poștală. Cere unui proprietar dreptul de a administra unul dintre ei, apoi conectează-ți propria căsuță.",
       open: "Deschide conexiunile",
       notOwn:
         "Helpovi nu poate spune că {{mailbox}} este a ta, iar doar persoana care s-a conectat la o căsuță poate permite citirea ei. Dacă este a ta, elimin-o din Conexiuni și conectează-te din nou tu.",
       notOwnAsk:
-        "Altcineva s-a conectat la căsuța folosită de Boții tăi și doar acea persoană poate permite citirea ei. Căsuțele sunt conectate de proprietarii acestui spațiu de lucru.",
+        "Altcineva s-a conectat la căsuța folosită de Boții tăi și doar acea persoană poate permite citirea ei. Cere unui proprietar dreptul de a administra un Bot, apoi conectează-ți propria căsuță.",
+      notOwnConnect:
+        "Altcineva s-a conectat la căsuța folosită de Boții tăi și doar acea persoană poate permite citirea ei. Conectează-ți propria căsuță din Conexiuni.",
       nameless:
         "Botul tău are mai multe căsuțe. Dă-i un nume căsuței {{mailbox}} în Conexiuni, ca să fie citită cea corectă.",
+      namelessAsk:
+        "Botul tău are mai multe căsuțe poștale, iar {{mailbox}} nu are nume. Elimin-o mai jos, apoi conecteaz-o din nou cu un nume.",
       signIn: "Conectarea la {{mailbox}} s-a încheiat. Conectează-te din nou în Conexiuni.",
+      signInAsk:
+        "Conectarea la {{mailbox}} s-a încheiat. Ca să te conectezi din nou, ai nevoie de dreptul de a administra Botul. Cere-l unui proprietar.",
     },
     reading_one: "Se citește cel mult {{count}} conversație. Poți părăsi pagina.",
     reading_few: "Se citesc cel mult {{count}} conversații. Poți părăsi pagina.",

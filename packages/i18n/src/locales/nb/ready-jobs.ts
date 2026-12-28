@@ -160,15 +160,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Ingen av Botene dine har en postkasse ennå. Koble til en først.",
-      ask: "Ingen av Botene dine har en postkasse ennå. Be en eier av dette arbeidsområdet koble til en.",
+      ask: "Ingen av Botene dine har en postkasse ennå. Be en eier om rett til å administrere en av dem, og koble så til din egen.",
       open: "Åpne tilkoblinger",
       notOwn:
         "Helpovi kan ikke se at {{mailbox}} er din, og bare den som logget inn på en postkasse, kan la den bli lest. Er den din, fjern den under Tilkoblinger og logg inn på nytt selv.",
       notOwnAsk:
-        "Noen andre logget inn på postkassen Botene dine bruker, og bare den personen kan la den bli lest. Postkasser kobles til av eierne av dette arbeidsområdet.",
+        "Noen andre har logget inn i postkassen Botene dine bruker, og bare den personen kan la den bli lest. Be en eier om rett til å administrere en Bot, og koble så til din egen.",
+      notOwnConnect:
+        "Noen andre har logget inn i postkassen Botene dine bruker, og bare den personen kan la den bli lest. Koble til din egen under Tilkoblinger.",
       nameless:
         "Boten din har flere postkasser. Gi {{mailbox}} et navn under Tilkoblinger, så riktig postkasse blir lest.",
+      namelessAsk:
+        "Boten din har flere postkasser, og {{mailbox}} har ikke noe navn. Fjern den nedenfor og koble den til igjen med et navn.",
       signIn: "Innloggingen til {{mailbox}} er avsluttet. Logg inn på nytt under Tilkoblinger.",
+      signInAsk:
+        "Innloggingen til {{mailbox}} er utløpt. For å logge inn igjen trenger du rett til å administrere Boten. Be en eier om det.",
     },
     reading: "Leser inntil {{count}} samtaler. Du kan forlate denne siden.",
     read_one: "{{count}} samtale lest fra {{mailbox}}",

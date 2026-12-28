@@ -82,7 +82,10 @@ export const connections: Translated = {
       unavailable: "Àwọn áàpù ojoojúmọ́ wà ní pípa nínú Hermes yìí.",
       signIn:
         "Nous Research fẹ́ kí o kọ́kọ́ wọlé. So àkáǹtì Nous Research pọ̀ ní Ààtò > Módẹ́lì, kí o sì tún gbìyànjú.",
+      signInAsk:
+        "Nous Research béèrè pé kí a kọ́kọ́ wọlé, olùdarí nìkan ló sì lè ṣe bẹ́ẹ̀. Sọ fún olùdarí kan pé kó so àkáǹtì Nous Research pọ̀ lórí ojú ìwé Módẹ́lì nínú Ààtò, lẹ́yìn náà tún gbìyànjú.",
       nameTaken: "Àkáǹtì mìíràn ti ń lo orúkọ yìí. Yan òmíràn.",
+      busy: "Ẹlòmíràn ń wọlé sí áàpù yìí lọ́wọ́. Tún gbìyànjú ní nǹkan bí ìṣẹ́jú mẹ́wàá sí i.",
       failed: "Kò ṣeé ṣe. Tún gbìyànjú láìpẹ́.",
     },
     accounts: "Àkáǹtì",
@@ -116,6 +119,18 @@ export const connections: Translated = {
       change: "Ó ń yí padà",
       delete: "Ó ń pa rẹ́",
       maybe: "Ó lè yí nǹkan padà",
+    },
+    own: {
+      connect: "So àpótí ímeèlì mi pọ̀",
+      title: "Ẹni tó lè lo àpótí ímeèlì rẹ",
+      who: "Tí o bá so ó pọ̀ níbí, àwọn olùdarí lè rí àpótí ímeèlì yìí kí wọ́n sì lò ó. Bẹ́ẹ̀ náà ni gbogbo ẹni tó lè lo {{name}} tàbí Bot mìíràn lórí kọ̀ǹpútà kan náà, àti àwọn Bot náà fúnra wọn. Nípasẹ̀ Bot, wọ́n lè ka ímeèlì rẹ kí wọ́n sì fi ímeèlì ránṣẹ́ ní orúkọ rẹ.",
+      off: "Ìwọ àti àwọn olùdarí lè yọ ọ́ kúrò nígbàkígbà. Wàá rí i níbí àti nínú Ààtò, Bí o ṣe ń kọ̀wé.",
+      goOn: "Tẹ̀síwájú sí ìwọlé",
+      leave: "Fi í sílẹ̀",
+      list: "Àpótí ímeèlì tí o so pọ̀",
+      unread: "Àpótí ímeèlì kan tí o so pọ̀ kò ṣeé kà báyìí, nítorí náà ó lè má hàn níbí.",
+      listNote:
+        "Àwọn olùdarí, gbogbo ẹni tó lè lo Bot lórí kọ̀ǹpútà kan náà àti àwọn Bot náà lè lò wọ́n.",
     },
     direct: "{{app}} tún lè so pọ̀ láìsí Nous Research, fún {{name}} nìkan.",
     directOpen: "So ó pọ̀ tààrà",

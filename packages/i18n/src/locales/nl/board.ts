@@ -67,6 +67,18 @@ export const board: Translated = {
     hours_other: "Al {{count}} uur stil",
     looking: "{{quiet}}, {{bot}} kijkt",
   },
+  ceiling: {
+    label: "Zoveel laten gebruiken als nodig is",
+    hint: "Anders wordt een Bot die bij deze taak veel meer verbruikt dan bij de andere, één keer gestopt en gaat de Bot erboven vanaf daar verder.",
+    lifted: "Deze taak mag zoveel gebruiken als nodig is",
+    back: "Als deze taak veel meer verbruikt dan gebruikelijk, kan die weer worden gestopt",
+    stopped:
+      "{{bot}} is één keer gestopt. Bij deze taak waren al {{used}} tokens gebruikt, terwijl de taken van {{bot}} meestal {{usual}} kosten.",
+    stoppedEarly:
+      "{{bot}} is één keer gestopt. Bij deze taak waren al {{used}} tokens gebruikt, veel meer dan een taak meestal kost.",
+    handedUp: "{{bot}} gaat verder met wat tot nu toe is gedaan.",
+    goesOn: "Het gaat verder met wat tot nu toe is gedaan.",
+  },
   untouched: {
     line_one: "Niemand heeft dit al één week aangeraakt",
     line_other: "Niemand heeft dit al {{count}} weken aangeraakt",
@@ -273,8 +285,10 @@ export const board: Translated = {
     reclaimed: "Teruggehaald",
     failed: "Een poging is mislukt: {{reason}}",
     failedPlain: "Een poging is mislukt",
+    failedRefused: "De AI-dienst heeft een poging geweigerd: {{reason}}",
     gaveUp: "Gestopt met proberen: {{reason}}",
     gaveUpPlain: "Gestopt met proberen",
+    gaveUpRefused: "Niet meer geprobeerd, de AI-dienst heeft geweigerd: {{reason}}",
     waits: "Wacht op een andere taak: {{reason}}",
     waitsPlain: "Wacht op een andere taak",
     sentBack: "De controle heeft het teruggestuurd: {{reason}}",
@@ -327,6 +341,11 @@ export const board: Translated = {
     elsewhere: "De Bot die controleert, moet op dezelfde computer als de taak staan.",
     lines: "Zeg eerst wanneer het klaar is. Zonder punt valt er niets te controleren.",
     checks: "{{bot}} controleert het voordat het klaar is",
+    given: {
+      whole: "Alles wat de taak vraagt is gedaan en er ontbreekt niets.",
+      outside: "Wat naar buiten gaat klopt en is bij de juiste persoon of plek aangekomen.",
+      numbers: "Elk getal is te herleiden tot de bron, en de optellingen en eenheden kloppen.",
+    },
     unable:
       "De Bot die dit moet controleren, kan dat nu niet. Kies bij Bewerken een andere, of niemand.",
     how: "Hoe het is gecontroleerd",
@@ -343,5 +362,6 @@ export const board: Translated = {
     asked: "Wacht op jou",
     loop: "Loopt steeds om dezelfde reden vast",
     failed: "Niet gelukt en gestopt met proberen",
+    refused: "De AI-dienst heeft het werk geweigerd",
   },
 };

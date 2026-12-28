@@ -217,6 +217,7 @@ export const chat: Translated = {
       back: "طے کے مطابق واپس آیا: {{label}}",
       deadline: "وقت ختم ہو گیا، کچھ نہیں ہوا: {{label}}",
       gone: "اب ایسا نہیں ہو سکتا: {{label}}",
+      answered: "بعد میں جواب دیا گیا: {{label}}",
     },
   },
   carry: {
@@ -237,6 +238,10 @@ export const chat: Translated = {
       uncertain:
         "ری اسٹارٹ کی وجہ سے رک گیا۔ آخری مرحلہ شاید ہو چکا ہو: {{step}}۔ پہلے اسے دیکھیں، پھر {{name}} آگے بڑھا سکتا ہے۔",
       gaveUp: "ری اسٹارٹ نے یہ جواب بار بار روکا، اس لیے {{name}} نے کوشش چھوڑ دی۔",
+    },
+    announced: {
+      goesOn: "{{name}} نے اگلا قدم بتا کر کام روک دیا۔ تھوڑی دیر میں خود بخود جاری ہو جائے گا۔",
+      stopped: "مکمل ہونے سے پہلے رک گیا۔",
     },
   },
   backup: {
@@ -297,6 +302,7 @@ export const chat: Translated = {
     decision: "ایک فیصلہ ہو گیا",
     answer: "ایک جواب واپس لے لیا گیا",
     carry: "رکے ہوئے جواب کو آگے بڑھایا جا رہا ہے",
+    announced: "خود بخود جاری رہا",
     wait: "اس چیٹ کا ایک انتظار ختم ہوا",
     mail: "ایک ای میل آئی",
     plan: "منصوبے کا ہر حصہ رک گیا ہے",
@@ -321,6 +327,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "ناکام",
+    refused: "AI سروس نے یہ بار مسترد کر دی",
     noResult: "نتیجے کے بغیر ختم ہوئی",
     needsYou_one: "آپ کا منتظر: {{count}}",
     needsYou_other: "آپ کے منتظر: {{count}}",
@@ -341,6 +348,7 @@ export const chat: Translated = {
     untitled: "ایک فیصلہ",
     result: "نتیجہ",
     reason: "Hermes کا جواب: {{reason}}",
+    refusedReason: "AI سروس کا جواب: {{reason}}",
     openRoutine: "روٹین کھولیں",
     gone: "اس بار کی تفصیلات اب نہیں پڑھی جا سکتیں۔",
   },
@@ -1050,6 +1058,8 @@ export const chat: Translated = {
     board: "بورڈ کھولیں",
   },
   tray: {
+    waits_one: "{{count}} منتظر",
+    waits_other: "{{count}} منتظر",
     lead: "ٹیم لیڈ",
     leadsTeam_one: "{{count}} رکن کی ٹیم کی قیادت",
     leadsTeam_other: "{{count}} ارکان کی ٹیم کی قیادت",

@@ -493,6 +493,8 @@ export const files: Translated = {
     others: "Também entregues",
     othersNote: "Arquivos com quase o mesmo nome que o Bot salvou em outro lugar.",
     use: "Usar esta versão",
+    changed: "O Bot mudou este arquivo.",
+    undoNamed: "Desfazer o que o Bot mudou em {{name}}",
     used: "Esta versão está em uso de novo. A anterior continua na lista.",
     showInChat: "Mostrar na conversa",
     options: "Mais opções deste arquivo",

@@ -160,15 +160,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Ingen av dina Botar har en brevlåda än. Anslut en först.",
-      ask: "Ingen av dina Botar har en brevlåda än. Be en ägare av arbetsytan att ansluta en.",
+      ask: "Ingen av dina Botar har en brevlåda än. Be en ägare om rätten att hantera en av dem och anslut sedan din egen.",
       open: "Öppna anslutningar",
       notOwn:
         "Helpovi kan inte se att {{mailbox}} är din, och bara den som loggade in på en brevlåda får låta den läsas. Är den din, ta bort den under Anslutningar och logga in igen själv.",
       notOwnAsk:
-        "Någon annan loggade in på brevlådan som dina Botar använder, och bara den personen får låta den läsas. Brevlådor ansluts av ägarna av arbetsytan.",
+        "Någon annan har loggat in i brevlådan som dina Botar använder, och bara den personen får låta den läsas. Be en ägare om rätten att hantera en Bot och anslut sedan din egen.",
+      notOwnConnect:
+        "Någon annan har loggat in i brevlådan som dina Botar använder, och bara den personen får låta den läsas. Anslut din egen under Anslutningar.",
       nameless:
         "Din Bot har flera brevlådor. Ge {{mailbox}} ett namn under Anslutningar, så att rätt brevlåda läses.",
+      namelessAsk:
+        "Din Bot har flera brevlådor och {{mailbox}} saknar namn. Ta bort den nedan och anslut den sedan igen med ett namn.",
       signIn: "Inloggningen för {{mailbox}} har gått ut. Logga in igen under Anslutningar.",
+      signInAsk:
+        "Inloggningen till {{mailbox}} har gått ut. För att logga in igen behöver du rätten att hantera Boten. Be en ägare om den.",
     },
     reading: "Läser upp till {{count}} konversationer. Du kan lämna sidan.",
     read_one: "{{count}} konversation lästes från {{mailbox}}",

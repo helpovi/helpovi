@@ -200,6 +200,14 @@ export const computer: Translated = {
     refused: "Hermes lo rechazó: {{reason}}",
     failed: "No se pudo cambiar dónde ejecuta comandos {{name}}. Inténtalo de nuevo.",
   },
+  openBrowser: {
+    title: "Se puede llegar al servidor a través de {{name}}",
+    text: "Los comandos de {{name}} se ejecutan aparte del servidor, pero el código en su navegador se ejecuta en el propio servidor. A través de {{name}}, {{people}} podrían leer lo que el servidor puede leer: chats y claves de otros Bots, y los datos de Helpovi. Si no quieres eso, cambia quién lo usa o desactiva su navegador.",
+    person:
+      "El código en el navegador de estos Bots se ejecuta en el propio servidor: {{bots}}. A través de ellos, {{person}} podría leer lo que el servidor puede leer: chats y claves de otros Bots, y los datos de Helpovi. Si no quieres eso, cambia lo que {{person}} puede hacer con ellos o desactiva su navegador.",
+    access: "Cambiar quién lo usa",
+    tools: "Abrir sus herramientas",
+  },
   details: {
     title: "Detalles",
     size: "Tamaño de la pantalla",

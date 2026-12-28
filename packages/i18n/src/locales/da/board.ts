@@ -66,6 +66,18 @@ export const board: Translated = {
     hours_other: "Stille i {{count}} timer",
     looking: "{{quiet}}, {{bot}} kigger på det",
   },
+  ceiling: {
+    label: "Lad den bruge så meget, som der skal til",
+    hint: "Ellers stoppes en Bot, der bruger langt mere på denne opgave end på sine andre, én gang, og Botten over den fortsætter derfra.",
+    lifted: "Denne opgave må bruge så meget, som der skal til",
+    back: "Hvis opgaven bruger langt mere end normalt, kan den blive stoppet igen",
+    stopped:
+      "{{bot}} blev stoppet én gang. Opgaven havde brugt {{used}} tokens, mens opgaverne hos {{bot}} normalt tager {{usual}}.",
+    stoppedEarly:
+      "{{bot}} blev stoppet én gang. Opgaven havde brugt {{used}} tokens, langt mere end en opgave normalt tager.",
+    handedUp: "{{bot}} fortsætter med det, der er lavet indtil nu.",
+    goesOn: "Det fortsætter med det, der er lavet indtil nu.",
+  },
   untouched: {
     line_one: "Ingen har rørt den i en uge",
     line_other: "Ingen har rørt den i {{count}} uger",
@@ -271,8 +283,10 @@ export const board: Translated = {
     reclaimed: "Taget tilbage",
     failed: "Et forsøg mislykkedes: {{reason}}",
     failedPlain: "Et forsøg mislykkedes",
+    failedRefused: "AI-tjenesten afviste et forsøg: {{reason}}",
     gaveUp: "Holdt op med at prøve: {{reason}}",
     gaveUpPlain: "Holdt op med at prøve",
+    gaveUpRefused: "Holdt op med at prøve, AI-tjenesten afviste: {{reason}}",
     waits: "Venter på en anden opgave: {{reason}}",
     waitsPlain: "Venter på en anden opgave",
     sentBack: "Tjekket sendte den tilbage: {{reason}}",
@@ -325,6 +339,12 @@ export const board: Translated = {
     elsewhere: "Botten, der tjekker, skal være på samme computer som opgaven.",
     lines: "Skriv først, hvornår den er færdig. Uden et punkt er der intet at tjekke.",
     checks: "{{bot}} tjekker den, før den er færdig",
+    given: {
+      whole: "Alt, opgaven beder om, er lavet, og intet mangler.",
+      outside:
+        "Det, der sendes ud, er korrekt og er nået frem til den rigtige person eller det rigtige sted.",
+      numbers: "Hvert tal kan spores til sin kilde, og summerne og enhederne stemmer.",
+    },
     unable:
       "Botten, der skulle tjekke den, kan ikke lige nu. Vælg en anden under Rediger, eller ingen.",
     how: "Sådan blev den tjekket",
@@ -341,5 +361,6 @@ export const board: Translated = {
     asked: "Venter på dig",
     loop: "Går i stå af samme grund hver gang",
     failed: "Blev ikke færdig og holdt op med at prøve",
+    refused: "AI-tjenesten afviste arbejdet",
   },
 };

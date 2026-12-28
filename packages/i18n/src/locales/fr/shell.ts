@@ -77,6 +77,26 @@ export const shell: Translated = {
       over: "Une réponse a déjà été donnée.",
       failed: "Impossible d’enregistrer. Réessayez.",
     },
+    decideAlone: {
+      title: "Laisser {{bot}} en décider seul désormais ?",
+      line: "Sur des questions de ce type, la recommandation de {{bot}} a été retenue {{of}} fois de suite :",
+      reach_one:
+        "Avec un oui, ces décisions se prennent sans vous interroger pendant {{count}} jour.",
+      reach_many:
+        "Avec un oui, ces décisions se prennent sans vous interroger pendant {{count}} de jours.",
+      reach_other:
+        "Avec un oui, ces décisions se prennent sans vous interroger pendant {{count}} jours.",
+      own: "Cela vaut dans vos propres conversations avec {{bot}}, puisque les questions en venaient.",
+      end: "Chaque décision figure dans Décisions, où vous pouvez retirer cet accord.",
+      yes: "Laisser décider",
+      no: "Continuer à me demander",
+      done: "{{bot}} décide désormais ces questions seul. Vous pouvez y mettre fin dans Décisions.",
+      left_one: "Rien n’a changé. Cette proposition ne reviendra pas pendant {{count}} jour.",
+      left_many: "Rien n’a changé. Cette proposition ne reviendra pas pendant {{count}} de jours.",
+      left_other: "Rien n’a changé. Cette proposition ne reviendra pas pendant {{count}} jours.",
+      over: "Cette proposition n’est plus valable.",
+      failed: "Impossible d’enregistrer. Réessayez.",
+    },
     repeat: {
       title: "{{name}} essaie sans cesse la même étape",
       in: {
@@ -131,7 +151,11 @@ export const shell: Translated = {
         none: "Connecter",
         down: "Ouvrir le connecteur",
         ending: "Se reconnecter",
+        hermes: "Ouvrir les paramètres du serveur",
       },
+      hermesSays: "Réponse d’Hermes : {{reason}}",
+      hermesNext:
+        "Voyez si une mise à jour de Helpovi est disponible ou réparez la connexion à Hermes, puis vérifiez à nouveau.",
       endsOn:
         "Prend fin le {{date}}. Ensuite, les Bots ne pourront plus travailler avec ce compte.",
       checkAgain: "Revérifier",
@@ -139,6 +163,7 @@ export const shell: Translated = {
         works: "Cela fonctionne de nouveau. Ce qui attendait reprend.",
         refused: "Cela ne fonctionne toujours pas.",
         unknown: "Impossible de savoir si cela fonctionne. Réessayez dans une minute.",
+        started: "Nouvelle vérification. Cela prend quelques minutes.",
       },
       cards_one: "{{count}} tâche attend aussi.",
       cards_many: "{{count}} de tâches attendent aussi.",
@@ -147,6 +172,7 @@ export const shell: Translated = {
       asked: "Dernière demande : {{when}}",
       works: "{{name}} ne bloque plus le travail",
       worksAccount: "Les Bots ont de nouveau un compte d’IA",
+      worksHermes: "Hermes fonctionne à nouveau après sa mise à jour",
       failedOver: "Ceci n’a pas pu s’exécuter à cause de cela :",
       runNow: "Lancer maintenant",
       runNowFor: "Lancer maintenant : {{routine}}",

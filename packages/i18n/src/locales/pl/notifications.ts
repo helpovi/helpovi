@@ -52,6 +52,9 @@ export const notifications: Translated = {
       down: "{{name}} nie odpowiada od doby",
       ending: "Logowanie do usługi {{name}} wkrótce wygaśnie",
       endingBody: "Zaloguj się ponownie, żeby Boty mogły działać dalej",
+      chats: "Wiadomości nie działają od aktualizacji Hermesa",
+      routines: "Rutyny nie uruchamiają się od aktualizacji Hermesa",
+      chatsAndRoutines: "Wiadomości i rutyny nie działają od aktualizacji Hermesa",
       waits: "Do tego czasu nie mogą działać: {{names}}",
       waitsMore_one: "Do tego czasu nie mogą działać: {{names}} i jeszcze {{count}}",
       waitsMore_few: "Do tego czasu nie mogą działać: {{names}} i jeszcze {{count}}",
@@ -66,6 +69,11 @@ export const notifications: Translated = {
       body: "{{who}} prosi cię o wznowienie jego pracy",
       everyBot: "{{who}} prosi cię o wznowienie pracy Botów",
       hidden: "Ktoś prosi cię o wznowienie pracy",
+    },
+    serverOff: {
+      title: "{{name}} nie odpowiada od {{time}}",
+      unnamed: "Twój Helpovi nie odpowiada od {{time}}",
+      body: "Jego serwer może być wyłączony albo bez internetu.",
     },
     decisionTitle: "{{bot}} czeka na twoją decyzję",
     decision: "{{title}} · Rekomendacja: {{option}}",
@@ -284,6 +292,36 @@ export const notifications: Translated = {
       ownBotsNote: "Same decydują, że sprawa nie może czekać.",
       ownBotToggle: "{{name}} może dzwonić w ważnej sprawie",
     },
+    serverOff: {
+      title: "Gdy serwer jest wyłączony",
+      toggle: "Informuj mój iPhone, gdy serwer jest wyłączony",
+      off: "Twój iPhone lub iPad powie o tym, gdy Helpovi nie będzie odpowiadać przez około 17 minut.",
+      on: "Włączone. Twój iPhone lub iPad powie o tym po około 17 minutach bez odpowiedzi.",
+      starting: "Włączone. Usługa powiadomień nie przyjęła jeszcze pierwszej wiadomości.",
+      noPhone:
+        "Potrzebna jest aplikacja Helpovi na iPhonie lub iPadzie z włączonymi powiadomieniami.",
+      missing: "Usługa powiadomień dla iPhone’ów jeszcze tego nie oferuje.",
+      unreachable: "Usługa powiadomień dla iPhone’ów teraz nie odpowiada.",
+      sleeps:
+        "Komputer serwera może przejść w stan uśpienia, co wygląda tak samo jak wyłączenie. Żeby z tego korzystać, nie usypiaj go.",
+      keepAwake: "Nie usypiaj komputera",
+      about:
+        "Gdy jest to włączone, twój serwer co pięć minut zostawia w usłudze powiadomień zaszyfrowaną wiadomość. Usługa nie może jej przeczytać i widzi tylko, że serwer działa.",
+      others:
+        "Telefony z Androidem, przeglądarki i aplikacja na komputer o tym nie powiedzą, bo ich powiadomienia wychodzą z samego serwera.",
+      loadError: "Nie udało się wczytać, czy jest to włączone.",
+    },
+  },
+  outage: {
+    off: "Serwer był wyłączony",
+    cut: "Serwer był odcięty",
+    cutNote:
+      "Nie mógł połączyć się z usługą powiadomień, więc twój iPhone mógł powiedzieć, że jest wyłączony.",
+    missed: "Pominięte uruchomienie:",
+    late: "Uruchomione z opóźnieniem:",
+    none: "Żadna rutyna nie została pominięta ani nie spóźniła się o więcej niż 15 minut.",
+    close: "OK",
+    closeFailed: "Nie udało się zapisać. Spróbuj ponownie.",
   },
   bot: {
     title: "Powiadomienia",

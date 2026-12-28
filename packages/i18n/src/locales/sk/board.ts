@@ -77,6 +77,18 @@ export const board: Translated = {
     hours_other: "{{count}} hodín ticho",
     looking: "{{quiet}}, {{bot}} sa pozerá",
   },
+  ceiling: {
+    label: "Nech využije toľko, koľko potrebuje",
+    hint: "Inak sa Bot, ktorý na túto úlohu využíva oveľa viac než na ostatné, raz zastaví a Bot nad ním bude pokračovať od tohto miesta.",
+    lifted: "Táto úloha môže využiť toľko, koľko potrebuje",
+    back: "Ak využitie výrazne prekročí zvyčajnú mieru, túto úlohu bude možné znova zastaviť",
+    stopped:
+      "Bot {{bot}} bol raz zastavený. Využité tokeny na túto úlohu: {{used}}, jeho úlohy pritom zvyčajne potrebujú {{usual}}.",
+    stoppedEarly:
+      "Bot {{bot}} bol raz zastavený. Využité tokeny na túto úlohu: {{used}}, oveľa viac, než úloha zvyčajne potrebuje.",
+    handedUp: "{{bot}} pokračuje s tým, čo je už hotové.",
+    goesOn: "Práca pokračuje s tým, čo je už hotové.",
+  },
   untouched: {
     line_one: "Týždeň sa toho nikto nedotkol",
     line_few: "{{count}} týždne sa toho nikto nedotkol",
@@ -305,8 +317,10 @@ export const board: Translated = {
     reclaimed: "Znova na rade",
     failed: "Pokus zlyhal: {{reason}}",
     failedPlain: "Pokus zlyhal",
+    failedRefused: "Služba AI odmietla pokus: {{reason}}",
     gaveUp: "Ďalšie pokusy zastavené: {{reason}}",
     gaveUpPlain: "Ďalšie pokusy zastavené",
+    gaveUpRefused: "Pokusy sa skončili, služba AI odmieta: {{reason}}",
     waits: "Čaká na inú úlohu: {{reason}}",
     waitsPlain: "Čaká na inú úlohu",
     sentBack: "Kontrola to vrátila: {{reason}}",
@@ -366,6 +380,12 @@ export const board: Translated = {
     elsewhere: "Kontrolujúci Bot musí byť na tom istom počítači ako úloha.",
     lines: "Najprv napíšte, kedy je hotovo. Bez bodu niet čo kontrolovať.",
     checks: "{{bot}} to skontroluje skôr, ako bude hotovo",
+    given: {
+      whole: "Všetko, čo úloha žiada, je hotové a nič nechýba.",
+      outside:
+        "To, čo odchádza von, je správne a dorazilo k správnemu človeku alebo na správne miesto.",
+      numbers: "Pri každom čísle sa dá dohľadať zdroj a súčty aj jednotky sú správne.",
+    },
     unable:
       "Bot, ktorý to má skontrolovať, to teraz nemôže. V úpravách vyberte iného alebo nikoho.",
     how: "Ako sa to skontrolovalo",
@@ -382,5 +402,6 @@ export const board: Translated = {
     asked: "Čaká na vás",
     loop: "Zastavuje sa stále z rovnakého dôvodu",
     failed: "Nepodarilo sa dokončiť, ďalšie pokusy sú zastavené",
+    refused: "Služba AI odmietla prácu",
   },
 };

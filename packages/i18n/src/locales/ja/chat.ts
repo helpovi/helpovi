@@ -211,6 +211,7 @@ export const chat: Translated = {
       back: "予定どおり戻りました: {{label}}",
       deadline: "期限になりましたが、何も起きませんでした: {{label}}",
       gone: "これはもう起こりません: {{label}}",
+      answered: "あとで回答: {{label}}",
     },
   },
   carry: {
@@ -231,6 +232,10 @@ export const chat: Translated = {
       uncertain:
         "再起動で中断されました。最後の手順はすでに実行された可能性があります: {{step}}。先に確認してから、{{name}}に続けてもらえます。",
       gaveUp: "再起動でこの返信が何度も中断されたため、{{name}}は続けるのをやめました。",
+    },
+    announced: {
+      goesOn: "{{name}}が次の手順を伝えて停止しました。まもなく自動で続きます。",
+      stopped: "完了前に停止しました。",
     },
   },
   backup: {
@@ -287,6 +292,7 @@ export const chat: Translated = {
     decision: "決定しました",
     answer: "回答が取り消されました",
     carry: "停止した返信を続けています",
+    announced: "自動で続行しました",
     wait: "このチャットの待機が終わりました",
     mail: "メールが届きました",
     plan: "計画のすべての部分が停止しました",
@@ -310,6 +316,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "失敗",
+    refused: "AIサービスがこの実行を拒否しました",
     noResult: "結果なしで終了",
     needsYou_other: "対応待ち: {{count}}件",
     review: "{{name}}のレビュー",
@@ -329,6 +336,7 @@ export const chat: Translated = {
     untitled: "決定",
     result: "結果",
     reason: "Hermesからのメッセージ: {{reason}}",
+    refusedReason: "AIサービスからのメッセージ: {{reason}}",
     openRoutine: "ルーティンを開く",
     gone: "この実行の詳細はもう表示できません。",
   },
@@ -1012,6 +1020,7 @@ export const chat: Translated = {
     board: "ボードを開く",
   },
   tray: {
+    waits_other: "{{count}}件が対応待ち",
     lead: "チームリーダー",
     leadsTeam: "{{count}}体のチームのリーダー",
     ownTeam: "このボットのチーム",

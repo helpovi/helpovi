@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Ikteb ir-risposta",
     send: "Ibgħat",
     skip: "Aqbeż",
+    stillOpen: "Għadha bla risposta",
+    letGo: "Il-mistoqsija ngħalqet.",
+    open: "Mistoqsijiet minn {{name}} li għadhom bla risposta",
   },
   secret: {
     title: "Il-Bot {{name}} għandu bżonn ċavetta",

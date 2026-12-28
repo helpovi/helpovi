@@ -85,7 +85,10 @@ export const connections: Translated = {
       unavailable: "Daglige apps er slået fra i denne Hermes.",
       signIn:
         "Nous Research beder om login først. Forbind en Nous Research-konto på siden Modeller under Indstillinger, og prøv igen.",
+      signInAsk:
+        "Nous Research beder først om et login, som kun en ejer kan lave. Bed en ejer om at forbinde en Nous Research-konto på siden Modeller under Indstillinger, og prøv igen.",
       nameTaken: "En anden konto hedder allerede det. Vælg et andet navn.",
+      busy: "En anden logger ind i appen lige nu. Prøv igen om cirka ti minutter.",
       failed: "Det lykkedes ikke. Prøv igen om lidt.",
     },
     accounts: "Konti",
@@ -119,6 +122,17 @@ export const connections: Translated = {
       change: "Ændrer",
       delete: "Sletter",
       maybe: "Kan ændre ting",
+    },
+    own: {
+      connect: "Forbind min postkasse",
+      title: "Hvem kan bruge din postkasse",
+      who: "Hvis du forbinder den her, kan ejerne se og bruge postkassen. Det kan alle, der må bruge {{name}} eller en anden Bot på samme computer, også, og de Bots selv. Gennem en Bot kan de læse dine mails og sende mails i dit navn.",
+      off: "Du og ejerne kan fjerne den når som helst. Du finder den her og i Indstillinger, Sådan skriver du.",
+      goOn: "Gå videre til login",
+      leave: "Lad være",
+      list: "Postkasser, du har forbundet",
+      unread: "En postkasse, du har forbundet, kan ikke læses lige nu, så den kan mangle her.",
+      listNote: "Ejerne, alle, der må bruge en Bot på samme computer, og de Bots kan bruge dem.",
     },
     direct: "{{app}} kan også forbindes uden Nous Research, kun for {{name}}.",
     directOpen: "Forbind direkte",

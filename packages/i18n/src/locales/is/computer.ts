@@ -203,6 +203,14 @@ export const computer: Translated = {
     refused: "Hermes hafnaði þessu: {{reason}}",
     failed: "Ekki tókst að breyta því hvar {{name}} keyrir skipanir. Reyndu aftur.",
   },
+  openBrowser: {
+    title: "{{name}} opnar leið að netþjóninum",
+    text: "Skipanirnar sem {{name}} keyrir eru aðskildar frá netþjóninum, en kóði í vafranum sem {{name}} notar keyrir á netþjóninum sjálfum. Í gegnum Bottann {{name}} gætu {{people}} lesið það sem netþjónninn getur lesið: samtöl og lykla annarra Botta og gögn Helpovi. Ef þú vilt það ekki skaltu breyta því hver notar Bottann eða slökkva á vafranum.",
+    person:
+      "Kóði í vafra þessara Botta keyrir á netþjóninum sjálfum: {{bots}}. Í gegnum þá gæti {{person}} lesið það sem netþjónninn getur lesið: samtöl og lykla annarra Botta og gögn Helpovi. Ef þú vilt það ekki skaltu breyta því hvað {{person}} má gera með þeim eða slökkva á vafranum þeirra.",
+    access: "Breyta notendum",
+    tools: "Opna verkfærin",
+  },
   details: {
     title: "Nánar",
     size: "Skjástærð",

@@ -221,6 +221,7 @@ export const chat: Translated = {
       back: "Reġa’ lura kif ippjanat: {{label}}",
       deadline: "Iż-żmien għadda u ma ġara xejn: {{label}}",
       gone: "Dan ma jistax iseħħ iktar: {{label}}",
+      answered: "Imwieġba iktar tard: {{label}}",
     },
   },
   carry: {
@@ -244,6 +245,10 @@ export const chat: Translated = {
         "Ir-risposta nqatgħet b’irristartjar. L-aħħar pass jista’ jkun li diġà sar: {{step}}. L-ewwel iċċekkjah, imbagħad il-Bot {{name}} jista’ jkompli.",
       gaveUp:
         "Din ir-risposta nqatgħet b’irristartjar darba wara l-oħra, għalhekk il-Bot {{name}} ma baqax jipprova.",
+    },
+    announced: {
+      goesOn: "Il-Bot {{name}} semma l-pass li jmiss u waqaf. Ikompli waħdu fi ftit.",
+      stopped: "Waqaf qabel ma tlesta.",
     },
   },
   backup: {
@@ -320,6 +325,7 @@ export const chat: Translated = {
     decision: "Ittieħdet deċiżjoni",
     answer: "Ġiet irtirata risposta",
     carry: "Qed tkompli r-risposta li waqfet",
+    announced: "Kompla waħdu",
     wait: "Spiċċat stennija f’din iċ-chat",
     mail: "Waslet email",
     plan: "Il-partijiet kollha ta’ pjan waqfu",
@@ -347,6 +353,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Falliet",
+    refused: "Is-servizz tal-IA rrifjuta din it-tħaddima",
     noResult: "Spiċċat mingħajr riżultat",
     needsYou_one: "Għandha bżonnok: {{count}}",
     needsYou_two: "Għandhom bżonnok: {{count}}",
@@ -370,6 +377,7 @@ export const chat: Translated = {
     untitled: "Deċiżjoni",
     result: "Riżultat",
     reason: "Messaġġ minn Hermes: {{reason}}",
+    refusedReason: "Messaġġ mis-servizz tal-IA: {{reason}}",
     openRoutine: "Iftaħ ir-rutina",
     gone: "Id-dettalji ta’ din it-tħaddima m’għadhomx disponibbli.",
   },
@@ -1154,6 +1162,11 @@ export const chat: Translated = {
     board: "Iftaħ it-tabellun",
   },
   tray: {
+    waits_one: "Wieħed qed jistenna",
+    waits_two: "Tnejn qed jistennew",
+    waits_few: "{{count}} qed jistennew",
+    waits_many: "{{count}}-il wieħed qed jistennew",
+    waits_other: "{{count}} qed jistennew",
     lead: "Kap tat-tim",
     leadsTeam: "Imexxi tim ta’ {{count}}",
     ownTeam: "Jirrapportaw lil dan il-Bot",

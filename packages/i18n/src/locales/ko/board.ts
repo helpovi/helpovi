@@ -61,6 +61,18 @@ export const board: Translated = {
     hours_other: "{{count}}시간 동안 조용함",
     looking: "{{quiet}}, {{bot}} 봇이 확인 중",
   },
+  ceiling: {
+    label: "필요한 만큼 쓰게 하기",
+    hint: "끄면, 다른 작업보다 이 작업에서 훨씬 많이 쓰는 봇은 한 번 중지되고 상위 봇이 거기서부터 이어가요.",
+    lifted: "이 작업은 필요한 만큼 쓸 수 있어요",
+    back: "평소보다 훨씬 많이 쓰면 이 작업은 다시 중지될 수 있어요",
+    stopped:
+      "{{bot}} 봇이 한 번 중지되었어요. 이 작업에 토큰 {{used}}개를 썼는데, 이 봇의 작업은 보통 {{usual}} 정도예요.",
+    stoppedEarly:
+      "{{bot}} 봇이 한 번 중지되었어요. 이 작업에 토큰 {{used}}개를 썼는데, 보통 작업보다 훨씬 많아요.",
+    handedUp: "{{bot}} 봇이 지금까지 한 내용으로 이어가요.",
+    goesOn: "지금까지 한 내용으로 이어가요.",
+  },
   untouched: {
     line_other: "{{count}}주 동안 아무도 손대지 않았어요",
     keep: "유지",
@@ -255,8 +267,10 @@ export const board: Translated = {
     reclaimed: "회수됨",
     failed: "시도 실패: {{reason}}",
     failedPlain: "시도 실패",
+    failedRefused: "AI 서비스가 시도를 거부했어요: {{reason}}",
     gaveUp: "시도 중단: {{reason}}",
     gaveUpPlain: "시도 중단",
+    gaveUpRefused: "AI 서비스가 거부해서 시도를 멈췄어요: {{reason}}",
     waits: "다른 작업을 기다리는 중: {{reason}}",
     waitsPlain: "다른 작업을 기다리는 중",
     sentBack: "검토에서 반려됨: {{reason}}",
@@ -303,6 +317,11 @@ export const board: Translated = {
     elsewhere: "검토하는 봇은 작업과 같은 컴퓨터에 있어야 해요.",
     lines: "먼저 완료 조건을 적으세요. 항목이 없으면 검토할 것이 없어요.",
     checks: "완료 전에 {{bot}} 봇이 검토",
+    given: {
+      whole: "작업에서 요청한 일을 모두 마쳤고 빠진 것이 없어요.",
+      outside: "밖으로 나가는 내용이 정확하고 올바른 사람이나 곳에 전달되었어요.",
+      numbers: "모든 숫자의 출처를 확인할 수 있고 합계와 단위가 맞아요.",
+    },
     unable: "검토해야 할 봇이 지금은 할 수 없어요. 수정에서 다른 봇이나 없음을 고르세요.",
     how: "검토 내용",
     accepted: "{{bot}} 봇이 승인함, {{total}}개 중 {{met}}개 항목 충족",
@@ -318,5 +337,6 @@ export const board: Translated = {
     asked: "확인 필요",
     loop: "같은 이유로 계속 멈춤",
     failed: "끝내지 못하고 중단함",
+    refused: "AI 서비스가 작업을 거부했어요",
   },
 };

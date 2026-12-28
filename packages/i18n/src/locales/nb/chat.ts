@@ -215,6 +215,7 @@ export const chat: Translated = {
       back: "Kom tilbake som planlagt: {{label}}",
       deadline: "Tiden er ute, ingenting skjedde: {{label}}",
       gone: "Dette kan ikke skje lenger: {{label}}",
+      answered: "Besvart senere: {{label}}",
     },
   },
   carry: {
@@ -235,6 +236,10 @@ export const chat: Translated = {
       uncertain:
         "Avbrutt av en omstart. Det siste trinnet kan allerede ha gått gjennom: {{step}}. Sjekk det først, så kan {{name}} fortsette.",
       gaveUp: "Omstarter avbrøt dette svaret gang på gang, så {{name}} sluttet å prøve.",
+    },
+    announced: {
+      goesOn: "{{name}} nevnte neste trinn og stoppet. Det fortsetter av seg selv om litt.",
+      stopped: "Stoppet før det var ferdig.",
     },
   },
   backup: {
@@ -295,6 +300,7 @@ export const chat: Translated = {
     decision: "En beslutning er tatt",
     answer: "Et svar ble trukket tilbake",
     carry: "Fortsetter med svaret som stoppet",
+    announced: "Fortsatte av seg selv",
     wait: "En venting i denne chatten ble avsluttet",
     mail: "Det kom en e-post",
     plan: "Alle deler av en plan har stoppet",
@@ -319,6 +325,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Mislyktes",
+    refused: "KI-tjenesten avviste denne kjøringen",
     noResult: "Avsluttet uten resultat",
     needsYou_one: "Trenger deg: {{count}}",
     needsYou_other: "Trenger deg: {{count}}",
@@ -339,6 +346,7 @@ export const chat: Translated = {
     untitled: "En beslutning",
     result: "Resultat",
     reason: "Hermes svarte: {{reason}}",
+    refusedReason: "KI-tjenesten svarte: {{reason}}",
     openRoutine: "Åpne rutinen",
     gone: "Detaljene om denne kjøringen kan ikke leses lenger.",
   },
@@ -1048,6 +1056,8 @@ export const chat: Translated = {
     board: "Åpne tavlen",
   },
   tray: {
+    waits_one: "{{count}} venter",
+    waits_other: "{{count}} venter",
     lead: "Teamleder",
     leadsTeam: "Leder et team på {{count}}",
     ownTeam: "Rapporterer til denne Boten",

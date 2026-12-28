@@ -460,6 +460,8 @@ export const files: Translated = {
     others: "Ka üle antud",
     othersNote: "Peaaegu sama nimega failid, mille Bot salvestas teise kohta.",
     use: "Kasuta seda versiooni",
+    changed: "Bot muutis seda faili.",
+    undoNamed: "Võta tagasi, mida Bot muutis failis {{name}}",
     used: "See versioon on jälle kasutusel. Eelmine jääb loendisse.",
     showInChat: "Näita vestluses",
     options: "Faili valikud",

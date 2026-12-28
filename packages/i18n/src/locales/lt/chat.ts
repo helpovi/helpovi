@@ -217,6 +217,7 @@ export const chat: Translated = {
       back: "Grįžo, kaip planuota: {{label}}",
       deadline: "Laikas baigėsi, nieko neįvyko: {{label}}",
       gone: "Tai nebegali įvykti: {{label}}",
+      answered: "Atsakyta vėliau: {{label}}",
     },
   },
   carry: {
@@ -237,6 +238,10 @@ export const chat: Translated = {
       uncertain:
         "Nutraukė paleidimas iš naujo. Paskutinis žingsnis jau galėjo būti atliktas: {{step}}. Pirma patikrinkite, tada {{name}} galės tęsti.",
       gaveUp: "Paleidimai iš naujo vis nutraukdavo šį atsakymą, todėl {{name}} nustojo bandyti.",
+    },
+    announced: {
+      goesOn: "{{name}} įvardijo kitą žingsnį ir sustojo. Netrukus tęs savarankiškai.",
+      stopped: "Sustabdyta nebaigus.",
     },
   },
   backup: {
@@ -305,6 +310,7 @@ export const chat: Translated = {
     decision: "Priimtas sprendimas",
     answer: "Atsakymas atsiimtas",
     carry: "Tęsiamas nutrūkęs atsakymas",
+    announced: "Tęsė savarankiškai",
     wait: "Baigėsi laukimas šiame pokalbyje",
     mail: "Gautas laiškas",
     plan: "Sustojo visos plano dalys",
@@ -331,6 +337,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Nepavyko",
+    refused: "Dirbtinio intelekto paslauga atmetė šį paleidimą",
     noResult: "Baigta be rezultato",
     needsYou_one: "Reikia jūsų: {{count}}",
     needsYou_few: "Reikia jūsų: {{count}}",
@@ -353,6 +360,7 @@ export const chat: Translated = {
     untitled: "Sprendimas",
     result: "Rezultatas",
     reason: "„Hermes“ pranešė: {{reason}}",
+    refusedReason: "Dirbtinio intelekto paslauga pranešė: {{reason}}",
     openRoutine: "Atidaryti rutiną",
     gone: "Išsamios šio paleidimo informacijos nebėra.",
   },
@@ -1111,6 +1119,10 @@ export const chat: Translated = {
     board: "Atidaryti lentą",
   },
   tray: {
+    waits_one: "{{count}} laukia",
+    waits_few: "{{count}} laukia",
+    waits_many: "{{count}} laukia",
+    waits_other: "{{count}} laukia",
     lead: "Komandos vadovas",
     leadsTeam_one: "Vadovauja {{count}} nario komandai",
     leadsTeam_few: "Vadovauja {{count}} narių komandai",

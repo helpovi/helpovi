@@ -440,6 +440,8 @@ export const files: Translated = {
     others: "Juga diserahkan",
     othersNote: "File dengan nama hampir sama yang disimpan Bot di tempat lain.",
     use: "Pakai versi ini",
+    changed: "Bot mengubah file ini.",
+    undoNamed: "Urungkan perubahan Bot pada {{name}}",
     used: "Versi ini dipakai lagi. Versi sebelumnya tetap ada di daftar.",
     showInChat: "Tampilkan di chat",
     options: "Opsi lain untuk file ini",

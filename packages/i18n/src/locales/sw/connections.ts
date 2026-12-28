@@ -87,7 +87,10 @@ export const connections: Translated = {
       unavailable: "Programu za kila siku zimezimwa kwenye Hermes hii.",
       signIn:
         "Nous Research inataka uingie kwanza. Unganisha akaunti ya Nous Research kwenye ukurasa wa Modeli kwenye Mipangilio, kisha ujaribu tena.",
+      signInAsk:
+        "Nous Research inataka kwanza uingie, na ni mmiliki tu anayeweza kufanya hivyo. Mwombe mmiliki aunganishe akaunti ya Nous Research kwenye ukurasa wa Modeli katika Mipangilio, kisha ujaribu tena.",
       nameTaken: "Akaunti nyingine tayari ina jina hili. Chagua jina tofauti.",
+      busy: "Mtu mwingine anaingia kwenye programu hii sasa hivi. Jaribu tena baada ya kama dakika kumi.",
       failed: "Imeshindikana. Jaribu tena baada ya muda mfupi.",
     },
     accounts: "Akaunti",
@@ -121,6 +124,19 @@ export const connections: Translated = {
       change: "Kubadilisha",
       delete: "Kufuta",
       maybe: "Huenda kikabadilisha vitu",
+    },
+    own: {
+      connect: "Unganisha kisanduku changu cha barua",
+      title: "Nani anaweza kutumia kisanduku chako cha barua",
+      who: "Ukikiunganisha hapa, wamiliki wanaweza kukiona na kukitumia kisanduku hiki cha barua. Vivyo hivyo kila anayeweza kumtumia {{name}} au Bot mwingine kwenye kompyuta hiyo hiyo, na Bot hao wenyewe. Kupitia Bot wanaweza kusoma barua zako na kutuma barua kwa jina lako.",
+      off: "Wewe na wamiliki mnaweza kukiondoa wakati wowote. Utakipata hapa na kwenye Mipangilio, Unavyoandika.",
+      goOn: "Endelea kuingia",
+      leave: "Acha",
+      list: "Visanduku vya barua ulivyounganisha",
+      unread:
+        "Kisanduku cha barua ulichounganisha hakiwezi kusomwa kwa sasa, kwa hiyo huenda kisionekane hapa.",
+      listNote:
+        "Wamiliki, kila anayeweza kumtumia Bot kwenye kompyuta hiyo hiyo na Bot hao wanaweza kuvitumia.",
     },
     direct: "{{app}} inaweza pia kuunganishwa bila Nous Research, kwa {{name}} peke yake.",
     directOpen: "Iunganishe moja kwa moja",

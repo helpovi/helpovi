@@ -200,6 +200,14 @@ export const computer: Translated = {
     refused: "Hermes nu a acceptat: {{reason}}",
     failed: "Nu s-a putut schimba locul în care rulează comenzi {{name}}. Încearcă din nou.",
   },
+  openBrowser: {
+    title: "Se poate ajunge la server prin {{name}}",
+    text: "Comenzile Botului {{name}} rulează separat de server, dar codul din browserul său rulează chiar pe server. Prin {{name}}, {{people}} ar putea citi ce poate citi serverul: conversațiile și cheile altor Boți și datele Helpovi. Dacă nu vrei asta, schimbă cine îl folosește sau dezactivează-i browserul.",
+    person:
+      "Codul din browserul acestor Boți rulează chiar pe server: {{bots}}. Prin ei, {{person}} ar putea citi ce poate citi serverul: conversațiile și cheile altor Boți și datele Helpovi. Dacă nu vrei asta, schimbă ce poate face {{person}} cu ei sau dezactivează-le browserul.",
+    access: "Schimbă cine îl folosește",
+    tools: "Deschide instrumentele",
+  },
   details: {
     title: "Detalii",
     size: "Dimensiunea ecranului",

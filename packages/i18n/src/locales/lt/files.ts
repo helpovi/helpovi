@@ -516,6 +516,8 @@ export const files: Translated = {
     others: "Taip pat perduota",
     othersNote: "Beveik tokiu pat pavadinimu Boto kitur įrašyti failai.",
     use: "Naudoti šią versiją",
+    changed: "Botas pakeitė šį failą.",
+    undoNamed: "Anuliuoti Boto pakeitimus faile „{{name}}“",
     used: "Ši versija vėl naudojama. Ankstesnė lieka sąraše.",
     showInChat: "Rodyti pokalbyje",
     options: "Daugiau veiksmų su failu",

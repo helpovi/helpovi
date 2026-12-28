@@ -160,15 +160,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Még egyik Botodnak sincs postafiókja. Előbb csatlakoztass egyet.",
-      ask: "Még egyik Botodnak sincs postafiókja. Kérd meg a munkaterület egy tulajdonosát, hogy csatlakoztasson egyet.",
+      ask: "Még egyik Botodnak sincs postafiókja. Kérj egy tulajdonostól jogosultságot valamelyik kezelésére, majd csatlakoztasd a sajátodat.",
       open: "Kapcsolatok megnyitása",
       notOwn:
         "A Helpovi nem tudja megállapítani, hogy {{mailbox}} a tiéd, és egy postafiókot csak az engedheti elolvasni, aki bejelentkezett hozzá. Ha a tiéd, távolítsd el a „Kapcsolatok” között, és jelentkezz be újra magad.",
       notOwnAsk:
-        "Más jelentkezett be a Botjaid által használt postafiókba, és csak ő engedheti elolvasni. A postafiókokat a munkaterület tulajdonosai csatlakoztatják.",
+        "Más jelentkezett be a Botjaid által használt postafiókba, és csak ő engedheti elolvasni. Kérj egy tulajdonostól jogosultságot egy Bot kezelésére, majd csatlakoztasd a sajátodat.",
+      notOwnConnect:
+        "Más jelentkezett be a Botjaid által használt postafiókba, és csak ő engedheti elolvasni. Csatlakoztasd a sajátodat a „Kapcsolatok” oldalon.",
       nameless:
         "A Botodnak több postafiókja van. Adj nevet neki a „Kapcsolatok” között ({{mailbox}}), hogy a jó legyen elolvasva.",
+      namelessAsk:
+        "A Botodnak több postafiókja van, és {{mailbox}} nem kapott nevet. Távolítsd el lent, majd csatlakoztasd újra névvel.",
       signIn: "A bejelentkezés lejárt: {{mailbox}}. Jelentkezz be újra a „Kapcsolatok” között.",
+      signInAsk:
+        "A bejelentkezés itt lejárt: {{mailbox}}. Az újbóli bejelentkezéshez jogosultság kell a Bot kezeléséhez. Kérj egy tulajdonostól.",
     },
     reading: "Legfeljebb {{count}} levelezés olvasása folyik. Elhagyhatod ezt az oldalt.",
     read_one: "{{count}} levelezés elolvasva innen: {{mailbox}}",

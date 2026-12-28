@@ -50,6 +50,7 @@ export const routines: Translated = {
     run_one: "Viime suoritus epäonnistui",
     run_other: "Viimeiset {{count}} suoritusta epäonnistuivat",
     delivery: "Tulos ei tullut keskusteluun",
+    refused: "Tekoälypalvelu hylkäsi viime suorituksen",
     reason: "Hermeksen viesti: {{reason}}",
     help: "Kokeile ”Suorita nyt” tai kysy keskustelussa {{name}}-botilta, mikä meni vikaan.",
   },
@@ -61,6 +62,9 @@ export const routines: Translated = {
     connection: "Odottaa uutta kirjautumista: {{name}}",
     connectionHelp:
       "Omistajan täytyy kirjautua uudelleen. Sen jälkeen väliin jäänyt suoritus tehdään kerran.",
+    hermes: "Odottaa, että rutiineja suoritetaan taas Hermeksen päivityksen jälkeen",
+    hermesHelp:
+      "Omistaja voi tarkistaa uudelleen sivulla ”Sinulle”. Silloin erääntynyt suoritus tehdään kerran.",
     limit: "Raja on saavutettu. Suoritetaan: {{when}}",
     limitSoon: "Raja on saavutettu. Suoritetaan hetken kuluttua",
     limitHelp: "Väliin jäänyt suoritus tehdään kerran, kun raja päättyy.",
@@ -295,6 +299,7 @@ export const routines: Translated = {
     tallyOk_other: "{{count}} valmista",
     tallyFailed_one: "{{count}} epäonnistunut",
     tallyFailed_other: "{{count}} epäonnistunutta",
+    tallyRefused: "{{count}} hylätty",
     tallyMissed_one: "{{count}} väliin jäänyt",
     tallyMissed_other: "{{count}} väliin jäänyttä",
     tallyStopped_one: "{{count}} pysäytetty",
@@ -698,6 +703,7 @@ export const routines: Translated = {
     ok: "Valmis",
     quietStatus: "Hiljainen",
     failedStatus: "Epäonnistui",
+    refusedStatus: "Hylätty",
     unknownStatus: "Ei tulosta",
     uncheckedStatus: "Ei tarkistettu",
     unchecked: "Lähdettä {{source}} ei voitu tarkistaa, joten jotain uutta voi olla.",
@@ -717,6 +723,7 @@ export const routines: Translated = {
     missedSince_other:
       "Ei suoritettu, palvelin tai rutiini oli pois päältä ({{count}} kertaa, ensimmäinen: {{when}})",
     stopped: "Pysäytetty ennen valmistumista",
+    wentOn: "Jatkoi edellistä suoritusta",
     undelivered: "Siitä on tulos, joka ei päässyt kaikkialle, minne sen piti.",
     lateMinutes_one: "Suoritettu {{count}} minuutin myöhässä",
     lateMinutes_other: "Suoritettu {{count}} minuuttia myöhässä",

@@ -71,6 +71,8 @@ export const models: Translated = {
     description:
       "Helfer sind Kopien des Bots, die gleichzeitig an Teilen einer großen Aufgabe arbeiten.",
     note: "Haben Helfer ein eigenes Modell und kann es nicht antworten, wechseln sie nicht zu einem Ersatzmodell.",
+    automatic: "Die Helfer von {{name}} nutzen {{model}}, weil es weniger kostet.",
+    change: "Ändern",
     saved: "Neue Helfer nutzen ab jetzt {{model}}",
     savedOwn: "Neue Helfer nutzen ab jetzt das Modell des Bots",
     carryOn: "Von selbst weitermachen",

@@ -86,6 +86,18 @@ export const board: Translated = {
     hours_other: "Kwiet għal {{count}} siegħa",
     looking: "{{quiet}}, il-Bot {{bot}} qed jara x’ġara",
   },
+  ceiling: {
+    label: "Ħallih juża kemm ikollu bżonn",
+    hint: "Inkella, Bot li juża ħafna iktar fuq dan il-kompitu milli fuq l-oħrajn jitwaqqaf darba, u l-Bot li jirrapporta lilu jkompli minn hemm.",
+    lifted: "Dan il-kompitu jista’ juża kemm ikollu bżonn",
+    back: "Jekk juża ħafna iktar mis-soltu, dan il-kompitu jista’ jerġa’ jitwaqqaf",
+    stopped:
+      "Il-Bot {{bot}} twaqqaf darba. Kien uża {{used}} tokens fuq dan il-kompitu, u l-kompiti tiegħu s-soltu jieħdu {{usual}}.",
+    stoppedEarly:
+      "Il-Bot {{bot}} twaqqaf darba. Kien uża {{used}} tokens fuq dan il-kompitu, ħafna iktar milli s-soltu jieħu kompitu.",
+    handedUp: "Il-Bot {{bot}} ikompli b’dak li sar s’issa.",
+    goesOn: "Ix-xogħol ikompli b’dak li sar s’issa.",
+  },
   untouched: {
     line_one: "Ħadd ma messu għal ġimgħa",
     line_two: "Ħadd ma messu għal ġimagħtejn",
@@ -326,8 +338,10 @@ export const board: Translated = {
     reclaimed: "Meħud lura",
     failed: "Tentattiv falla: {{reason}}",
     failedPlain: "Tentattiv falla",
+    failedRefused: "Is-servizz tal-IA rrifjuta tentattiv: {{reason}}",
     gaveUp: "It-tentattivi waqfu: {{reason}}",
     gaveUpPlain: "It-tentattivi waqfu",
+    gaveUpRefused: "It-tentattivi waqfu, is-servizz tal-IA rrifjuta: {{reason}}",
     waits: "Qed jistenna kompitu ieħor: {{reason}}",
     waitsPlain: "Qed jistenna kompitu ieħor",
     sentBack: "Reġa’ ntbagħat lura mill-kontroll: {{reason}}",
@@ -393,6 +407,12 @@ export const board: Translated = {
     elsewhere: "Il-Bot li jiċċekkja jrid ikun fuq l-istess kompjuter bħall-kompitu.",
     lines: "L-ewwel għid meta jkun lest. Mingħajr punt m’hemm xejn x’tiċċekkja.",
     checks: "Il-Bot {{bot}} jiċċekkjah qabel ma jkun lest",
+    given: {
+      whole: "Kulma jitlob il-kompitu sar, u xejn ma tħalla barra.",
+      outside: "Dak li joħroġ huwa korrett u wasal għand il-persuna jew il-post it-tajjeb.",
+      numbers:
+        "Kull numru jista’ jiġi segwit sas-sors tiegħu, u s-somom u l-unitajiet huma tajbin.",
+    },
     unable:
       "Il-Bot li suppost jiċċekkja dan bħalissa ma jistax. Agħżel ieħor taħt Editja, jew ħadd.",
     how: "Kif ġie ċċekkjat",
@@ -409,5 +429,6 @@ export const board: Translated = {
     asked: "Għandu bżonnok",
     loop: "Jibqa’ jieqaf għall-istess raġuni",
     failed: "Ma tlestiex, u t-tentattivi waqfu",
+    refused: "Is-servizz tal-IA rrifjuta x-xogħol",
   },
 };

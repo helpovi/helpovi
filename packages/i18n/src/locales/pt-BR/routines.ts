@@ -58,6 +58,7 @@ export const routines: Translated = {
     run_many: "As últimas {{count}} de execuções falharam",
     run_other: "As últimas {{count}} execuções falharam",
     delivery: "O resultado não chegou na conversa",
+    refused: "O serviço de IA recusou a última execução",
     reason: "Resposta do Hermes: {{reason}}",
     help: "Tente Executar agora ou pergunte a {{name}} na conversa o que deu errado.",
   },
@@ -69,6 +70,9 @@ export const routines: Translated = {
     connection: "Espera um novo login em {{name}}",
     connectionHelp:
       "Um proprietário precisa entrar de novo. Depois a execução pendente acontece uma vez.",
+    hermes: "Espera até as rotinas voltarem a ser executadas depois da atualização do Hermes",
+    hermesHelp:
+      "Um proprietário pode verificar de novo em Para você. Depois, a execução pendente acontece uma vez.",
     limit: "O limite foi atingido. Executa {{when}}",
     limitSoon: "O limite foi atingido. Executa em instantes",
     limitHelp: "A execução pendente acontece uma vez quando o limite terminar.",
@@ -317,6 +321,9 @@ export const routines: Translated = {
     tallyFailed_one: "{{count}} falhou",
     tallyFailed_many: "{{count}} falharam",
     tallyFailed_other: "{{count}} falharam",
+    tallyRefused_one: "{{count}} recusada",
+    tallyRefused_many: "{{count}} recusadas",
+    tallyRefused_other: "{{count}} recusadas",
     tallyMissed: "Perdidas: {{count}}",
     tallyStopped: "Paradas: {{count}}",
     tallyCut: "Não terminadas: {{count}}",
@@ -722,6 +729,7 @@ export const routines: Translated = {
     ok: "Concluída",
     quietStatus: "Sem novidades",
     failedStatus: "Falhou",
+    refusedStatus: "Recusada",
     unknownStatus: "Sem resultado",
     uncheckedStatus: "Não verificada",
     unchecked: "Não foi possível verificar {{source}}, então pode haver novidades.",
@@ -745,6 +753,7 @@ export const routines: Translated = {
     missedSince_other:
       "Não executou, o servidor ou a rotina estava desativado ({{count}} vezes desde {{when}})",
     stopped: "Parada antes de terminar",
+    wentOn: "Continuou a execução anterior",
     undelivered: "Há um resultado, mas não chegou a todos os destinos.",
     lateMinutes_one: "Executou com {{count}} minuto de atraso",
     lateMinutes_many: "Executou com {{count}} de minutos de atraso",

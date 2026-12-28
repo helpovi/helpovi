@@ -73,6 +73,8 @@ export const models: Translated = {
     title: "Model pomocníků",
     description: "Pomocníci jsou kopie Bota, které současně pracují na částech velkého úkolu.",
     note: "Když mají pomocníci vlastní model a ten nemůže odpovědět, na záložní nepřejdou.",
+    automatic: "Pomocníci Bota {{name}} používají model {{model}}, protože je levnější.",
+    change: "Změnit",
     saved: "Noví pomocníci budou používat {{model}}",
     savedOwn: "Noví pomocníci budou používat stejný model jako Bot",
     carryOn: "Pokračovat samostatně",

@@ -167,15 +167,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Ninguno de tus Bots tiene un buzón todavía. Primero conecta uno.",
-      ask: "Ninguno de tus Bots tiene un buzón todavía. Pídele a un propietario de este espacio de trabajo que conecte uno.",
+      ask: "Ninguno de tus Bots tiene un buzón todavía. Pídele a un propietario el derecho de administrar uno de ellos y luego conecta el tuyo.",
       open: "Abrir conexiones",
       notOwn:
         "Helpovi no puede saber si {{mailbox}} es tuyo, y solo quien inició sesión en un buzón puede permitir que se lea. Si es tuyo, quítalo en Conexiones e inicia sesión de nuevo tú.",
       notOwnAsk:
-        "Otra persona inició sesión en el buzón que usan tus Bots, y solo ella puede permitir que se lea. Los buzones los conectan los propietarios de este espacio de trabajo.",
+        "Otra persona inició sesión en el buzón que usan tus Bots, y solo ella puede permitir que se lea. Pídele a un propietario el derecho de administrar un Bot y luego conecta el tuyo.",
+      notOwnConnect:
+        "Otra persona inició sesión en el buzón que usan tus Bots, y solo ella puede permitir que se lea. Conecta el tuyo en Conexiones.",
       nameless:
         "Tu Bot tiene varios buzones. Ponle un nombre a {{mailbox}} en Conexiones, para que se lea el correcto.",
+      namelessAsk:
+        "Tu Bot tiene varios buzones, y {{mailbox}} no tiene nombre. Quítalo abajo y vuelve a conectarlo con un nombre.",
       signIn: "La sesión de {{mailbox}} terminó. Vuelve a iniciar sesión en Conexiones.",
+      signInAsk:
+        "El inicio de sesión en {{mailbox}} terminó. Para volver a iniciar sesión necesitas el derecho de administrar el Bot. Pídeselo a un propietario.",
     },
     reading: "Leyendo hasta {{count}} conversaciones. Puedes salir de esta página.",
     read_one: "{{count}} conversación leída de {{mailbox}}",

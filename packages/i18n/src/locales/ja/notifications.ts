@@ -46,6 +46,9 @@ export const notifications: Translated = {
       down: "{{name}}が1日間応答していません",
       ending: "{{name}}のログインがまもなく切れます",
       endingBody: "ボットが続けられるように、もう一度ログインしてください",
+      chats: "Hermesのアップデート以降、メッセージが使えません",
+      routines: "Hermesのアップデート以降、ルーティンが実行されません",
+      chatsAndRoutines: "Hermesのアップデート以降、メッセージとルーティンが使えません",
       waits: "それまで実行できないもの: {{names}}",
       waitsMore_other: "それまで実行できないもの: {{names}}ほか{{count}}件",
       covered: "それまでは予備のモデルが作業します",
@@ -57,6 +60,11 @@ export const notifications: Translated = {
       body: "{{who}}が再開を依頼しています",
       everyBot: "{{who}}がボットの再開を依頼しています",
       hidden: "誰かが仕事の再開を依頼しています",
+    },
+    serverOff: {
+      title: "{{name}}は{{time}}から応答がありません",
+      unnamed: "Helpoviは{{time}}から応答がありません",
+      body: "サーバーの電源が切れているか、インターネットにつながっていない可能性があります。",
     },
     decisionTitle: "{{bot}}が判断を待っています",
     decision: "{{title}} · おすすめ: {{option}}",
@@ -240,6 +248,35 @@ export const notifications: Translated = {
       ownBotsNote: "急ぎの用件かどうかは、ボットが自分で判断します。",
       ownBotToggle: "{{name}}から重要な用件の通話を受ける",
     },
+    serverOff: {
+      title: "サーバーが停止したとき",
+      toggle: "サーバー停止をiPhoneに知らせる",
+      off: "Helpoviが約17分間応答しないと、iPhoneやiPadに通知されます。",
+      on: "オンです。約17分間応答がないと、iPhoneやiPadに通知されます。",
+      starting: "オンです。通知サービスはまだ最初のメッセージを受け取っていません。",
+      noPhone: "iPhoneかiPadにHelpoviアプリを入れて、通知をオンにする必要があります。",
+      missing: "iPhoneの通知サービスは、まだこの機能に対応していません。",
+      unreachable: "iPhoneの通知サービスは、現在応答していません。",
+      sleeps:
+        "サーバーのコンピューターがスリープすることがあり、停止と同じように見えます。この機能を使うには、常にスリープしないようにしてください。",
+      keepAwake: "コンピューターをスリープさせない",
+      about:
+        "オンの間、サーバーは5分ごとに暗号化したメッセージを通知サービスに残します。サービスは内容を読めず、サーバーが動作していることだけが分かります。",
+      others:
+        "Androidのスマートフォン、ブラウザ、デスクトップアプリには通知されません。これらの通知はサーバーから直接届くためです。",
+      loadError: "オンかどうかを読み込めませんでした。",
+    },
+  },
+  outage: {
+    off: "サーバーは停止していました",
+    cut: "サーバーの接続が切れていました",
+    cutNote:
+      "通知サービスに接続できなかったため、iPhoneにはサーバーが停止したと通知されたかもしれません。",
+    missed: "実行されなかったルーティン:",
+    late: "遅れて実行されたルーティン:",
+    none: "実行されなかったルーティンも、15分以上遅れたルーティンもありません。",
+    close: "OK",
+    closeFailed: "保存できませんでした。もう一度お試しください。",
   },
   bot: {
     title: "通知",

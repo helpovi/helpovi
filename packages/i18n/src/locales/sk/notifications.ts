@@ -52,6 +52,9 @@ export const notifications: Translated = {
       down: "{{name}} už deň neodpovedá",
       ending: "Prihlásenie do služby {{name}} sa čoskoro skončí",
       endingBody: "Prihláste sa znova, aby Boty mohli pokračovať",
+      chats: "Správy od aktualizácie Hermesu nefungujú",
+      routines: "Rutiny sa od aktualizácie Hermesu nespúšťajú",
+      chatsAndRoutines: "Správy a rutiny od aktualizácie Hermesu nefungujú",
       waits: "Dovtedy nemôžu bežať: {{names}}",
       waitsMore_one: "Dovtedy nemôžu bežať: {{names}} a {{count}} ďalšia",
       waitsMore_few: "Dovtedy nemôžu bežať: {{names}} a {{count}} ďalšie",
@@ -66,6 +69,11 @@ export const notifications: Translated = {
       body: "{{who}} vás žiada, aby ste mu znova dovolili pracovať",
       everyBot: "{{who}} vás žiada, aby ste Botom znova dovolili pracovať",
       hidden: "Niekto vás žiada, aby ste dovolili pokračovať v práci",
+    },
+    serverOff: {
+      title: "{{name}} od {{time}} neodpovedá",
+      unnamed: "Vaše Helpovi od {{time}} neodpovedá",
+      body: "Jeho server je možno vypnutý alebo bez internetu.",
     },
     decisionTitle: "{{bot}} čaká na vaše rozhodnutie",
     decision: "{{title}} · Odporúča: {{option}}",
@@ -268,6 +276,35 @@ export const notifications: Translated = {
       ownBotsNote: "Samy posúdia, že to nepočká.",
       ownBotToggle: "{{name}} môže zavolať, keď ide o niečo dôležité",
     },
+    serverOff: {
+      title: "Keď je server vypnutý",
+      toggle: "Upozorniť na mojom iPhone, keď je server vypnutý",
+      off: "Váš iPhone alebo iPad to oznámi, keď Helpovi asi 17 minút neodpovedá.",
+      on: "Zapnuté. Váš iPhone alebo iPad to oznámi po približne 17 minútach bez odpovede.",
+      starting: "Zapnuté. Služba upozornení ešte neprijala prvú správu.",
+      noPhone: "Treba aplikáciu Helpovi na iPhone alebo iPade so zapnutými upozorneniami.",
+      missing: "Služba upozornení pre iPhony to zatiaľ neponúka.",
+      unreachable: "Služba upozornení pre iPhony teraz neodpovedá.",
+      sleeps:
+        "Počítač so serverom môže prejsť do režimu spánku, čo vyzerá rovnako ako vypnutie. Ak to chcete používať, neuspávajte ho.",
+      keepAwake: "Neuspávať počítač",
+      about:
+        "Kým je to zapnuté, váš server každých päť minút uloží do služby upozornení šifrovanú správu. Služba ju nemôže prečítať a vidí iba, že váš server beží.",
+      others:
+        "Telefóny s Androidom, prehliadače a aplikácia pre počítač nič neoznámia, lebo ich upozornenia posiela samotný server.",
+      loadError: "Nepodarilo sa načítať, či je to zapnuté.",
+    },
+  },
+  outage: {
+    off: "Server bol vypnutý",
+    cut: "Server bol odrezaný",
+    cutNote:
+      "Nemohol sa spojiť so službou upozornení, takže váš iPhone mohol oznámiť, že je vypnutý.",
+    missed: "Vynechané spustenie:",
+    late: "Spustené s oneskorením:",
+    none: "Žiadna rutina sa nevynechala ani neomeškala o viac ako 15 minút.",
+    close: "OK",
+    closeFailed: "Nepodarilo sa to uložiť. Skúste to znova.",
   },
   bot: {
     title: "Upozornenia",

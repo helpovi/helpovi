@@ -221,6 +221,7 @@ export const chat: Translated = {
       back: "Се врати како што беше планирано: {{label}}",
       deadline: "Времето истече, ништо не се случи: {{label}}",
       gone: "Ова веќе не може да се случи: {{label}}",
+      answered: "Одговорено подоцна: {{label}}",
     },
   },
   carry: {
@@ -243,6 +244,10 @@ export const chat: Translated = {
         "Прекинато од рестартирање. Последниот чекор можеби веќе поминал: {{step}}. Прво проверете го, а потоа {{name}} може да продолжи.",
       gaveUp:
         "Рестартирањата повторно и повторно го прекинуваа овој одговор, па {{name}} престана да се обидува.",
+    },
+    announced: {
+      goesOn: "{{name}} го именуваше следниот чекор и застана. За малку ќе продолжи самостојно.",
+      stopped: "Запре пред да заврши.",
     },
   },
   backup: {
@@ -303,6 +308,7 @@ export const chat: Translated = {
     decision: "Донесена е одлука",
     answer: "Повлечен е одговор",
     carry: "Продолжува со одговорот што запре",
+    announced: "Продолжи самостојно",
     wait: "Заврши едно чекање во овој разговор",
     mail: "Стигна мејл",
     plan: "Сите делови од еден план запреа",
@@ -327,6 +333,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Неуспешно",
+    refused: "AI услугата го одби ова извршување",
     noResult: "Заврши без резултат",
     needsYou_one: "Ве чека: {{count}}",
     needsYou_other: "Ве чекаат: {{count}}",
@@ -347,6 +354,7 @@ export const chat: Translated = {
     untitled: "Одлука",
     result: "Резултат",
     reason: "Порака од Hermes: {{reason}}",
+    refusedReason: "AI услугата одговори: {{reason}}",
     openRoutine: "Отвори ја рутината",
     gone: "Деталите за ова извршување веќе не се достапни.",
   },
@@ -1059,6 +1067,8 @@ export const chat: Translated = {
     board: "Отвори ја таблата",
   },
   tray: {
+    waits_one: "{{count}} чека",
+    waits_other: "{{count}} чекаат",
     lead: "Раководител на тимот",
     leadsTeam_one: "Води тим од {{count}} член",
     leadsTeam_other: "Води тим од {{count}} членови",

@@ -77,6 +77,18 @@ export const board: Translated = {
     hours_other: "Tišina že {{count}} ur",
     looking: "{{quiet}}, Bot {{bot}} preverja",
   },
+  ceiling: {
+    label: "Naj porabi, kolikor potrebuje",
+    hint: "Sicer se Bot, ki pri tej nalogi porabi veliko več kot pri drugih, enkrat ustavi, nato pa od tam nadaljuje Bot nad njim.",
+    lifted: "Ta naloga lahko porabi, kolikor potrebuje",
+    back: "Če porabi veliko več kot običajno, se ta naloga lahko spet ustavi",
+    stopped:
+      "Bot {{bot}} je bil enkrat ustavljen. Poraba žetonov pri tej nalogi: {{used}}, njegove naloge pa običajno porabijo {{usual}}.",
+    stoppedEarly:
+      "Bot {{bot}} je bil enkrat ustavljen. Poraba žetonov pri tej nalogi: {{used}}, veliko več, kot naloga običajno porabi.",
+    handedUp: "{{bot}} nadaljuje s tem, kar je bilo doslej narejeno.",
+    goesOn: "Delo se nadaljuje s tem, kar je bilo doslej narejeno.",
+  },
   untouched: {
     line_one: "Tega se nihče ni dotaknil {{count}} teden",
     line_two: "Tega se nihče ni dotaknil {{count}} tedna",
@@ -305,8 +317,10 @@ export const board: Translated = {
     reclaimed: "Odvzeto",
     failed: "Poskus ni uspel: {{reason}}",
     failedPlain: "Poskus ni uspel",
+    failedRefused: "Storitev umetne inteligence je zavrnila poskus: {{reason}}",
     gaveUp: "Brez nadaljnjih poskusov: {{reason}}",
     gaveUpPlain: "Brez nadaljnjih poskusov",
+    gaveUpRefused: "Poskusi so ustavljeni, storitev umetne inteligence zavrača: {{reason}}",
     waits: "Čaka na drugo nalogo: {{reason}}",
     waitsPlain: "Čaka na drugo nalogo",
     sentBack: "Pregled je nalogo vrnil: {{reason}}",
@@ -367,6 +381,11 @@ export const board: Translated = {
     elsewhere: "Bot, ki preverja, mora biti na istem računalniku kot naloga.",
     lines: "Najprej povejte, kdaj je naloga končana. Brez točke ni česa preveriti.",
     checks: "Preden je končano, preveri Bot {{bot}}",
+    given: {
+      whole: "Vse, kar zahteva naloga, je narejeno in nič ni izpuščeno.",
+      outside: "Kar gre ven, je pravilno in je prišlo do prave osebe ali na pravo mesto.",
+      numbers: "Vsaki številki je mogoče slediti do vira, vsote in enote pa so pravilne.",
+    },
     unable:
       "Bot, ki bi moral to preveriti, tega zdaj ne more. Pod »Uredi« izberite drugega ali nikogar.",
     how: "Kako je bilo preverjeno",
@@ -383,5 +402,6 @@ export const board: Translated = {
     asked: "Čaka na vas",
     loop: "Vedno znova se ustavi iz istega razloga",
     failed: "Ni uspelo, poskusov ne bo več",
+    refused: "Storitev umetne inteligence je zavrnila delo",
   },
 };

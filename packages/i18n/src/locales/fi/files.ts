@@ -471,6 +471,8 @@ export const files: Translated = {
     others: "Myös luovutettu",
     othersNote: "Lähes samannimisiä tiedostoja, jotka Botti tallensi muualle.",
     use: "Käytä tätä versiota",
+    changed: "Botti muutti tätä tiedostoa.",
+    undoNamed: "Kumoa Botin tekemät muutokset tiedostoon {{name}}",
     used: "Tämä versio on taas käytössä. Edellinen pysyy luettelossa.",
     showInChat: "Näytä keskustelussa",
     options: "Lisää toimintoja tiedostolle",

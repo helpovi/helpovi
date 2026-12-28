@@ -71,6 +71,8 @@ export const models: Translated = {
     title: "Palīgu modelis",
     description: "Palīgi ir Bota kopijas, kas vienlaikus strādā pie dažādām liela uzdevuma daļām.",
     note: "Ja palīgiem ir savs modelis un tas nevar atbildēt, tie nepāriet uz rezerves modeli.",
+    automatic: "Bota {{name}} palīgi izmanto modeli {{model}}, jo tas maksā mazāk.",
+    change: "Mainīt",
     saved: "Jaunie palīgi izmantos modeli {{model}}",
     savedOwn: "Jaunie palīgi izmantos paša Bota modeli",
     carryOn: "Turpināt pašiem",

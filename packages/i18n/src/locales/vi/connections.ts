@@ -85,7 +85,10 @@ export const connections: Translated = {
       unavailable: "Ứng dụng thường ngày đã bị tắt trong Hermes này.",
       signIn:
         "Nous Research yêu cầu đăng nhập trước. Hãy kết nối tài khoản Nous Research trên trang Mô hình trong Cài đặt rồi thử lại.",
+      signInAsk:
+        "Nous Research yêu cầu đăng nhập trước, và chỉ chủ sở hữu mới làm được. Hãy nhờ một chủ sở hữu kết nối tài khoản Nous Research ở trang Mô hình trong Cài đặt, rồi thử lại.",
       nameTaken: "Đã có tài khoản khác dùng tên này. Hãy chọn tên khác.",
+      busy: "Hiện có người khác đang đăng nhập ứng dụng này. Hãy thử lại sau khoảng mười phút.",
       failed: "Không làm được. Hãy thử lại sau giây lát.",
     },
     accounts: "Tài khoản",
@@ -119,6 +122,19 @@ export const connections: Translated = {
       change: "Thay đổi",
       delete: "Xóa",
       maybe: "Có thể thay đổi",
+    },
+    own: {
+      connect: "Kết nối hộp thư của tôi",
+      title: "Ai được dùng hộp thư của bạn",
+      who: "Nếu kết nối ở đây, các chủ sở hữu có thể xem và dùng hộp thư này. Mọi người được dùng {{name}} hoặc Bot khác trên cùng máy tính, và chính các Bot đó, cũng vậy. Qua một Bot, họ có thể đọc thư của bạn và gửi thư dưới tên bạn.",
+      off: "Bạn và các chủ sở hữu có thể gỡ hộp thư bất cứ lúc nào. Bạn thấy nó ở đây và trong Cài đặt, mục Cách bạn viết.",
+      goOn: "Tiếp tục đăng nhập",
+      leave: "Thôi",
+      list: "Hộp thư bạn đã kết nối",
+      unread:
+        "Hiện không đọc được một hộp thư bạn đã kết nối, nên nó có thể không xuất hiện ở đây.",
+      listNote:
+        "Các chủ sở hữu, mọi người được dùng Bot trên cùng máy tính và các Bot đó có thể dùng những hộp thư này.",
     },
     direct: "{{app}} cũng có thể kết nối không cần Nous Research, chỉ cho {{name}}.",
     directOpen: "Kết nối trực tiếp",

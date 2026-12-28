@@ -167,15 +167,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Enginn Bottanna þinna hefur pósthólf enn. Tengdu fyrst eitt.",
-      ask: "Enginn Bottanna þinna hefur pósthólf enn. Biddu eiganda þessa vinnusvæðis að tengja eitt.",
+      ask: "Enginn af Bottunum þínum er með pósthólf enn. Biddu eiganda um rétt til að hafa umsjón með einum þeirra og tengdu svo þitt eigið.",
       open: "Opna tengingar",
       notOwn:
         "Helpovi getur ekki séð að þú eigir {{mailbox}} og aðeins sá sem skráði sig inn í pósthólf má leyfa að það sé lesið. Ef þú átt það skaltu fjarlægja það undir „Tengingar“ og skrá þig aftur inn á eigin spýtur.",
       notOwnAsk:
-        "Einhver annar skráði sig inn í pósthólfið sem Bottarnir þínir nota og aðeins sú manneskja má leyfa að það sé lesið. Eigendur þessa vinnusvæðis tengja pósthólf.",
+        "Einhver annar skráði sig inn í pósthólfið sem Bottarnir þínir nota og aðeins sú manneskja má leyfa að það sé lesið. Biddu eiganda um rétt til að hafa umsjón með Botta og tengdu svo þitt eigið.",
+      notOwnConnect:
+        "Einhver annar skráði sig inn í pósthólfið sem Bottarnir þínir nota og aðeins sú manneskja má leyfa að það sé lesið. Tengdu þitt eigið undir „Tengingar“.",
       nameless:
         "Bottinn þinn hefur nokkur pósthólf. Gefðu pósthólfinu {{mailbox}} nafn undir „Tengingar“ svo rétta hólfið sé lesið.",
+      namelessAsk:
+        "Bottinn þinn er með nokkur pósthólf og pósthólfið {{mailbox}} hefur ekkert nafn. Fjarlægðu það hér fyrir neðan og tengdu það svo aftur með nafni.",
       signIn: "Innskráningunni á {{mailbox}} er lokið. Skráðu þig aftur inn undir „Tengingar“.",
+      signInAsk:
+        "Innskráningin í pósthólfið {{mailbox}} er útrunnin. Til að skrá þig inn aftur þarftu rétt til að hafa umsjón með Bottanum. Biddu eiganda um hann.",
     },
     reading_one: "Les allt að {{count}} samtal. Þú mátt fara af þessari síðu.",
     reading_other: "Les allt að {{count}} samtöl. Þú mátt fara af þessari síðu.",

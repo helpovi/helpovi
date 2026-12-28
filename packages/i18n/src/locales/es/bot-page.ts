@@ -31,6 +31,22 @@ export const botPage: Translated = {
     unseen_many: "Volvieron {{count}} más que no puedes abrir.",
     unseen_other: "Volvieron {{count}} más que no puedes abrir.",
   },
+  weeks: {
+    title: "Semana a semana",
+    titleAll: "Todos los Bots, semana a semana",
+    footer: "La barra resaltada es esta semana hasta ahora.",
+    footerSince:
+      "Se cuenta desde la semana del {{day}}. La barra resaltada es esta semana hasta ahora.",
+    last_one: "La semana pasada: {{count}}",
+    last_many: "La semana pasada: {{count}}",
+    last_other: "La semana pasada: {{count}}",
+    chart: "Por semana, de la más antigua a la más reciente: {{counts}}",
+    questions: "Preguntas hechas",
+    agreed: "De estas, un sí directo a su consejo",
+    returned: "Trabajo devuelto",
+    unconfirmed: "Dado por hecho, sin confirmar",
+    wentOn: "Se detuvo antes de tiempo y Helpovi lo continuó",
+  },
   kinds: {
     web: "Web",
     browser: "Navegador",

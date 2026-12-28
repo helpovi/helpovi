@@ -70,6 +70,18 @@ export const board: Translated = {
     hours_other: "Liniște de {{count}} de ore",
     looking: "{{quiet}}, {{bot}} verifică",
   },
+  ceiling: {
+    label: "Lasă să folosească atât cât are nevoie",
+    hint: "Altfel, un Bot care consumă mult mai mult la această sarcină decât la celelalte este oprit o dată, iar Botul căruia îi raportează continuă de acolo.",
+    lifted: "Această sarcină poate folosi atât cât are nevoie",
+    back: "Dacă folosește mult mai mult ca de obicei, această sarcină poate fi oprită din nou",
+    stopped:
+      "Botul {{bot}} a avut o oprire. Folosise {{used}} tokeni la această sarcină, iar sarcinile sale cer de obicei {{usual}}.",
+    stoppedEarly:
+      "Botul {{bot}} a avut o oprire. Folosise {{used}} tokeni la această sarcină, mult mai mult decât cere de obicei o sarcină.",
+    handedUp: "{{bot}} continuă cu ce s-a făcut până acum.",
+    goesOn: "Continuă cu ce s-a făcut până acum.",
+  },
   untouched: {
     line_one: "Nimeni nu s-a atins de ea de o săptămână",
     line_few: "Nimeni nu s-a atins de ea de {{count}} săptămâni",
@@ -288,8 +300,10 @@ export const board: Translated = {
     reclaimed: "Retrasă",
     failed: "O încercare a eșuat: {{reason}}",
     failedPlain: "O încercare a eșuat",
+    failedRefused: "Serviciul de IA a refuzat o încercare: {{reason}}",
     gaveUp: "Nu mai încearcă: {{reason}}",
     gaveUpPlain: "Nu mai încearcă",
+    gaveUpRefused: "Încercările s-au oprit, serviciul de IA a refuzat: {{reason}}",
     waits: "Așteaptă altă sarcină: {{reason}}",
     waitsPlain: "Așteaptă altă sarcină",
     sentBack: "Verificarea a trimis-o înapoi: {{reason}}",
@@ -346,6 +360,12 @@ export const board: Translated = {
     elsewhere: "Botul care verifică trebuie să fie pe același computer ca sarcina.",
     lines: "Spune mai întâi când este gata. Fără niciun punct nu este nimic de verificat.",
     checks: "{{bot}} o verifică înainte să fie gata",
+    given: {
+      whole: "Tot ce cere sarcina este făcut și nu lipsește nimic.",
+      outside: "Ce iese este corect și a ajuns la persoana sau locul potrivit.",
+      numbers:
+        "Fiecare număr poate fi urmărit până la sursă, iar sumele și unitățile sunt corecte.",
+    },
     unable:
       "Botul care ar trebui să verifice nu poate acum. Alege altul la Editează sau pe nimeni.",
     how: "Cum a fost verificată",
@@ -362,5 +382,6 @@ export const board: Translated = {
     asked: "Te așteaptă",
     loop: "Se tot oprește din același motiv",
     failed: "Nu a reușit să termine și nu mai încearcă",
+    refused: "Serviciul de IA a refuzat munca",
   },
 };

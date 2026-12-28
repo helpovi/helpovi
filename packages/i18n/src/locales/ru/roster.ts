@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Не удалось отметить непрочитанным. Попробуйте ещё раз.",
   markedUnread: "отмечено непрочитанным",
   more: "Действия с ботом {{name}}",
+  teamLead: "Руководитель команды: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Думает…",

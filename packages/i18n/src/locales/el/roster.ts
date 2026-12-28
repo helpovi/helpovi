@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Η σήμανση δεν έγινε. Δοκιμάστε ξανά.",
   markedUnread: "σημειωμένο ως μη αναγνωσμένο",
   more: "Επιλογές για {{name}}",
+  teamLead: "Επικεφαλής ομάδας: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Σκέφτεται…",

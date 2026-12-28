@@ -890,6 +890,20 @@ export const settings: Translated = {
         "Ovaj server već dugo nije dobio novo obaveštenje o ažuriranjima. Razlog piše u Podešavanja > Server.",
     },
   },
+  hermesCheck: {
+    works: "Provereno: poruka i rutina rade",
+    chats: "Provereno: rutina radi, poruka ne",
+    routines: "Provereno: poruka radi, rutina ne",
+    chatsAndRoutines: "Provereno: ni poruka ni rutina ne rade",
+    waiting: "Uskoro će se isprobati poruka i rutina",
+    running: "Isprobavaju se poruka i rutina…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, provereno: {{when}}",
+    messageSaid: "Šta Hermes kaže za poruku: {{reason}}",
+    routineSaid: "Šta Hermes kaže za rutinu: {{reason}}",
+    next: "Posao koji ovo zaustavlja čeka. Na stranici „Za vas“ možete ponovo da proverite.",
+    cost: "Posle svakog ažuriranja Hermesa vaš glavni Bot dobije jednu kratku poruku i pokrene jednu rutinu koja ništa ne šalje. Svako od toga košta jedan mali krug rada.",
+  },
   hermesUpdate: {
     start: "Ažuriraj",
     startUntested: "Ipak ažuriraj",
@@ -966,6 +980,38 @@ export const settings: Translated = {
     done: "Važi",
     open: "Otvori",
     notes: {
+      newName: {
+        title: "Novogent se sada zove Helpovi",
+        body: "Promenio se samo naziv. Vaši Botovi, ćaskanja, fajlovi i podešavanja su isti. Na telefon instalirajte aplikaciju Helpovi i prijavite se ponovo.",
+      },
+      botsAfterRestart: {
+        title: "Botovi se vraćaju posle restartovanja",
+        body: "Restartovanje ili ažuriranje sistema na računaru moglo je da ostavi sve Botove nedostupnim. Sada vaši Botovi ostaju povezani.",
+      },
+      nextStep: {
+        title: "Cilj koji zaostaje dobija sledeći korak",
+        body: "Bot odgovoran za cilj traži posao koji ga pomera napred ili pita vas. Cilj možete da preuzmete u bilo kom trenutku.",
+      },
+      secondLook: {
+        title: "Važan posao se gleda dvaput",
+        body: "Drugi Bot proverava brojke po kojima ljudi odlučuju i imejlove koji izlaze iz firme pre nego što zadatak bude završen. Proveru možete da uklonite sa zadatka.",
+      },
+      leftToBot: {
+        title: "Prestanite da odgovarate na isto pitanje",
+        body: "Posle pet običnih „da“ na istu vrstu pitanja, stranica „Za vas“ nudi da to 90 dana prepustite Botu.",
+      },
+      undoInChat: {
+        title: "Opozovite izmenu fajla u ćaskanju",
+        body: "Dugme „Opozovi“ je sada uz odgovor koji je promenio fajl ili stranicu.",
+      },
+      asksLess: {
+        title: "Pogledajte da li vas Botovi manje pitaju",
+        body: "Iz nedelje u nedelju pratite koliko je pitanja Bot postavio i koliko mu je posla vraćeno.",
+      },
+      phoneCatchesUp: {
+        title: "Aplikacija na telefonu može više",
+        body: "Sa telefona planirajte kartice, pokrećite rutine na događaje, upravljajte ljudima, imejlom i memorijom i komentarišite fajlove.",
+      },
       quietTopics: {
         title: "Tihe teme se same sklanjaju",
         body: "Tema u koju niko nije pisao 30 dana prelazi u arhivu. Zakačene teme i one sa otvorenim poslom ostaju. Pišite u arhiviranoj i vraća se.",

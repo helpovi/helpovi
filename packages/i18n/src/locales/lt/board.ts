@@ -74,6 +74,18 @@ export const board: Translated = {
     hours_other: "Tyli {{count}} valandų",
     looking: "{{quiet}}, {{bot}} tikrina",
   },
+  ceiling: {
+    label: "Leisti naudoti tiek, kiek reikia",
+    hint: "Kitaip Botas, šiai užduočiai sunaudojantis daug daugiau nei kitoms, vieną kartą sustabdomas, o nuo tos vietos tęsia aukščiau esantis Botas.",
+    lifted: "Ši užduotis gali naudoti tiek, kiek reikia",
+    back: "Jei sunaudos daug daugiau nei įprastai, ši užduotis gali būti vėl sustabdyta",
+    stopped:
+      "Botas {{bot}} vieną kartą sustabdytas. Šiai užduočiai sunaudota tokenų: {{used}}, o jo užduotims įprastai reikia {{usual}}.",
+    stoppedEarly:
+      "Botas {{bot}} vieną kartą sustabdytas. Šiai užduočiai sunaudota tokenų: {{used}}, daug daugiau, nei užduočiai įprastai reikia.",
+    handedUp: "{{bot}} tęsia nuo to, kas jau padaryta.",
+    goesOn: "Darbas tęsiamas nuo to, kas jau padaryta.",
+  },
   untouched: {
     line_one: "Niekas to nelietė {{count}} savaitę",
     line_few: "Niekas to nelietė {{count}} savaites",
@@ -301,8 +313,10 @@ export const board: Translated = {
     reclaimed: "Grąžinta į eilę",
     failed: "Bandymas nepavyko: {{reason}}",
     failedPlain: "Bandymas nepavyko",
+    failedRefused: "Dirbtinio intelekto paslauga atmetė bandymą: {{reason}}",
     gaveUp: "Nustota bandyti: {{reason}}",
     gaveUpPlain: "Nustota bandyti",
+    gaveUpRefused: "Nustota bandyti, dirbtinio intelekto paslauga atsisako: {{reason}}",
     waits: "Laukia kitos užduoties: {{reason}}",
     waitsPlain: "Laukia kitos užduoties",
     sentBack: "Patikra grąžino: {{reason}}",
@@ -364,6 +378,11 @@ export const board: Translated = {
     elsewhere: "Tikrinantis Botas turi būti tame pačiame kompiuteryje kaip užduotis.",
     lines: "Pirmiausia parašykite, kada bus atlikta. Be punktų nėra ką tikrinti.",
     checks: "Prieš pažymint atlikta, patikrina {{bot}}",
+    given: {
+      whole: "Padaryta viskas, ko reikalauja užduotis, niekas nepraleista.",
+      outside: "Tai, kas išsiunčiama, teisinga ir pasiekė tinkamą žmogų ar vietą.",
+      numbers: "Kiekvieno skaičiaus šaltinį galima rasti, o sumos ir vienetai teisingi.",
+    },
     unable:
       "Botas, turintis tai patikrinti, dabar negali. Pasirinkite kitą per „Redaguoti“ arba nė vieno.",
     how: "Kaip patikrinta",
@@ -380,5 +399,6 @@ export const board: Translated = {
     asked: "Reikia jūsų",
     loop: "Vis sustoja dėl tos pačios priežasties",
     failed: "Nepavyko užbaigti, nustota bandyti",
+    refused: "Dirbtinio intelekto paslauga atmetė darbą",
   },
 };

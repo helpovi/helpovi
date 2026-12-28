@@ -887,6 +887,20 @@ export const settings: Translated = {
         "Det var länge sedan servern fick ny information om uppdateringar. Under Inställningar > Server ser du varför.",
     },
   },
+  hermesCheck: {
+    works: "Kontrollerat: ett meddelande och en rutin fungerar",
+    chats: "Kontrollerat: en rutin fungerar, ett meddelande gör inte det",
+    routines: "Kontrollerat: ett meddelande fungerar, en rutin gör inte det",
+    chatsAndRoutines: "Kontrollerat: ett meddelande och en rutin fungerar inte",
+    waiting: "Ett meddelande och en rutin testas snart",
+    running: "Testar ett meddelande och en rutin…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, kontrollerad: {{when}}",
+    messageSaid: "Hermes svarade om meddelandet: {{reason}}",
+    routineSaid: "Hermes svarade om rutinen: {{reason}}",
+    next: "Arbetet som det här stoppar väntar. I För dig kan du kontrollera igen.",
+    cost: "Efter varje uppdatering av Hermes får din huvudbot ett kort meddelande och kör en rutin som inte skickar något. Vart och ett kostar ett litet varv.",
+  },
   hermesUpdate: {
     start: "Uppdatera",
     startUntested: "Uppdatera ändå",
@@ -961,6 +975,38 @@ export const settings: Translated = {
     done: "Jag förstår",
     open: "Öppna",
     notes: {
+      newName: {
+        title: "Novogent heter nu Helpovi",
+        body: "Bara namnet har ändrats. Dina Botar, chattar, filer och inställningar är desamma. Installera Helpovi-appen på telefonen och logga in igen.",
+      },
+      botsAfterRestart: {
+        title: "Botarna kommer tillbaka efter en omstart",
+        body: "När datorn startades om eller systemet uppdaterades kunde alla Botar bli onåbara. Nu förblir dina Botar anslutna.",
+      },
+      nextStep: {
+        title: "Ett mål som halkar efter får ett nästa steg",
+        body: "Boten som ansvarar för målet letar efter arbete som för det framåt, eller frågar dig. Du kan ta över ett mål när som helst.",
+      },
+      secondLook: {
+        title: "Viktigt arbete får en extra titt",
+        body: "En annan Bot kontrollerar siffror som personer agerar på och mejl som lämnar företaget innan uppgiften är klar. Du kan ta bort kontrollen från en uppgift.",
+      },
+      leftToBot: {
+        title: "Sluta svara på samma fråga",
+        body: "Efter fem raka ja på en sorts fråga föreslår För dig att lämna den till Boten i 90 dagar.",
+      },
+      undoInChat: {
+        title: "Ångra en filändring i chatten",
+        body: "Ångra finns nu bredvid svaret som ändrade en fil eller en sida.",
+      },
+      asksLess: {
+        title: "Se om Botar frågar dig mindre",
+        body: "Se vecka för vecka hur många frågor en Bot har ställt och hur mycket av Botens arbete som har skickats tillbaka.",
+      },
+      phoneCatchesUp: {
+        title: "Telefonappen gör mer",
+        body: "Planera kort, starta rutiner med händelser, hantera personer, mejl och minne och kommentera filer från telefonen.",
+      },
       quietTopics: {
         title: "Tysta ämnen lägger undan sig själva",
         body: "Ett ämne som ingen har skrivit i på 30 dagar flyttas till arkivet. Fästa ämnen och de med pågående arbete stannar kvar. Skriv i ett arkiverat så är det tillbaka.",

@@ -224,6 +224,7 @@ export const chat: Translated = {
       back: "Kembali sesuai rencana: {{label}}",
       deadline: "Waktunya habis, tidak ada yang terjadi: {{label}}",
       gone: "Ini tidak bisa terjadi lagi: {{label}}",
+      answered: "Dijawab belakangan: {{label}}",
     },
   },
   carry: {
@@ -244,6 +245,11 @@ export const chat: Translated = {
       uncertain:
         "Terputus karena mulai ulang. Langkah terakhir mungkin sudah jalan: {{step}}. Periksa dulu, lalu {{name}} bisa melanjutkan.",
       gaveUp: "Mulai ulang berkali-kali memutus balasan ini, jadi {{name}} berhenti mencoba.",
+    },
+    announced: {
+      goesOn:
+        "{{name}} menyebut langkah berikutnya lalu berhenti. Sebentar lagi berlanjut sendiri.",
+      stopped: "Berhenti sebelum selesai.",
     },
   },
   backup: {
@@ -300,6 +306,7 @@ export const chat: Translated = {
     decision: "Keputusan sudah diambil",
     answer: "Jawaban ditarik kembali",
     carry: "Melanjutkan balasan yang terhenti",
+    announced: "Berlanjut sendiri",
     wait: "Penantian di chat ini berakhir",
     mail: "Ada email masuk",
     plan: "Semua bagian dari sebuah rencana sudah berhenti",
@@ -323,6 +330,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Gagal",
+    refused: "Layanan AI menolak sekali berjalan ini",
     noResult: "Berakhir tanpa hasil",
     needsYou_other: "Menunggu Anda: {{count}}",
     review: "Tinjauan {{name}}",
@@ -342,6 +350,7 @@ export const chat: Translated = {
     untitled: "Keputusan",
     result: "Hasil",
     reason: "Pesan dari Hermes: {{reason}}",
+    refusedReason: "Pesan dari layanan AI: {{reason}}",
     openRoutine: "Buka rutinitas",
     gone: "Detailnya sudah tidak bisa dibaca.",
   },
@@ -1026,6 +1035,7 @@ export const chat: Translated = {
     board: "Buka papan",
   },
   tray: {
+    waits_other: "{{count}} menunggu",
     lead: "Ketua tim",
     leadsTeam: "Memimpin tim {{count}} Bot",
     ownTeam: "Melapor ke Bot ini",

@@ -816,6 +816,20 @@ export const settings: Translated = {
       quietBody: "这台服务器已经很久没有收到新的更新信息。可以在“设置 > 服务器”中查看原因。",
     },
   },
+  hermesCheck: {
+    works: "已检查：消息和定时任务正常",
+    chats: "已检查：定时任务正常，消息不正常",
+    routines: "已检查：消息正常，定时任务不正常",
+    chatsAndRoutines: "已检查：消息和定时任务都不正常",
+    waiting: "稍后将试发一条消息并试运行一次定时任务",
+    running: "正在试发消息并试运行定时任务…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}，检查时间：{{when}}",
+    messageSaid: "Hermes 对消息的提示：{{reason}}",
+    routineSaid: "Hermes 对定时任务的提示：{{reason}}",
+    next: "受影响的工作会等待。可以在“待你处理”中重新检查。",
+    cost: "每次更新 Hermes 后，主 Bot 会收到一条简短消息，并运行一次不发送任何内容的定时任务。两者各消耗一轮简短回复。",
+  },
   hermesUpdate: {
     start: "更新",
     startUntested: "仍要更新",
@@ -882,6 +896,38 @@ export const settings: Translated = {
     done: "知道了",
     open: "打开",
     notes: {
+      newName: {
+        title: "Novogent 现在叫 Helpovi",
+        body: "只改了名称。你的 Bot、聊天、文件和设置都没有变。在手机上请安装 Helpovi 应用并重新登录。",
+      },
+      botsAfterRestart: {
+        title: "重启后 Bot 会恢复连接",
+        body: "以前电脑重启或系统更新后，可能所有 Bot 都联系不上。现在你的 Bot 会保持连接。",
+      },
+      nextStep: {
+        title: "落后的目标会有下一步",
+        body: "负责目标的 Bot 会寻找能推进它的工作，或者来问你。你可以随时接手某个目标。",
+      },
+      secondLook: {
+        title: "重要的工作会再检查一遍",
+        body: "在任务完成前，另一个 Bot 会检查人们据以行动的数字和发到公司外部的邮件。你可以为某个任务取消这项检查。",
+      },
+      leftToBot: {
+        title: "不用反复回答同一个问题",
+        body: "同一类问题连续五次直接回答“同意”后，“待你处理”会提议在 90 天内交给 Bot 决定。",
+      },
+      undoInChat: {
+        title: "在聊天里撤销文件修改",
+        body: "修改了文件或页面的回复旁边现在有“撤销”。",
+      },
+      asksLess: {
+        title: "看看 Bot 是否问你更少了",
+        body: "逐周查看 Bot 问了多少个问题，以及它的工作有多少被退回。",
+      },
+      phoneCatchesUp: {
+        title: "手机应用能做更多事了",
+        body: "用手机就能安排卡片、用事件触发定时任务、管理成员、邮件和记忆，还能对文件发表评论。",
+      },
       quietTopics: {
         title: "沉寂的话题会自动归档",
         body: "30 天没有人发言的话题会移到归档。置顶的和还有未完成工作的话题保留。在已归档的话题里发言，它就回来了。",

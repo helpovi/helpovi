@@ -50,6 +50,7 @@ export const routines: Translated = {
     run_one: "Den seneste kørsel mislykkedes",
     run_other: "De seneste {{count}} kørsler mislykkedes",
     delivery: "Resultatet nåede ikke frem til chatten",
+    refused: "AI-tjenesten afviste den seneste kørsel",
     reason: "Svar fra Hermes: {{reason}}",
     help: "Prøv “Kør nu”, eller spørg {{name}} i chatten, hvad der gik galt.",
   },
@@ -60,6 +61,9 @@ export const routines: Translated = {
     connection: "Venter på nyt login til {{name}}",
     connectionHelp:
       "En ejer skal logge ind igen. Den kørsel, der skulle have kørt, sker så én gang.",
+    hermes: "Venter, til rutiner kører igen efter opdateringen af Hermes",
+    hermesHelp:
+      "En ejer kan tjekke igen i Til dig. Den kørsel, der skulle have været dengang, sker én gang.",
     limit: "Grænsen er nået. Den kører {{when}}",
     limitSoon: "Grænsen er nået. Den kører om lidt",
     limitHelp: "Den kørsel, der skulle have kørt, sker én gang, når grænsen ophører.",
@@ -292,6 +296,7 @@ export const routines: Translated = {
     tallyOk_one: "{{count}} færdig",
     tallyOk_other: "{{count}} færdige",
     tallyFailed: "{{count}} mislykkedes",
+    tallyRefused: "{{count}} afvist",
     tallyMissed: "{{count}} misset",
     tallyStopped: "{{count}} stoppet",
     tallyCut: "{{count}} ikke færdige",
@@ -680,6 +685,7 @@ export const routines: Translated = {
     ok: "Færdig",
     quietStatus: "Intet nyt",
     failedStatus: "Mislykkedes",
+    refusedStatus: "Afvist",
     unknownStatus: "Intet resultat",
     uncheckedStatus: "Ikke tjekket",
     unchecked: "Kunne ikke tjekke {{source}}, så der kan være noget nyt.",
@@ -699,6 +705,7 @@ export const routines: Translated = {
     missedSince_other:
       "Kørte ikke, serveren eller rutinen var slået fra ({{count}} gange siden {{when}})",
     stopped: "Stoppet, før den var færdig",
+    wentOn: "Fortsatte den forrige kørsel",
     undelivered: "Den har et resultat, som ikke nåede alle steder, det skulle.",
     lateMinutes_one: "Kørte {{count}} minut for sent",
     lateMinutes_other: "Kørte {{count}} minutter for sent",

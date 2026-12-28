@@ -212,6 +212,7 @@ export const chat: Translated = {
       back: "طبق برنامه برگشت: {{label}}",
       deadline: "مهلت تمام شد و اتفاقی نیفتاد: {{label}}",
       gone: "این دیگر نمی‌تواند رخ دهد: {{label}}",
+      answered: "بعداً پاسخ داده شد: {{label}}",
     },
   },
   carry: {
@@ -232,6 +233,10 @@ export const chat: Translated = {
       uncertain:
         "با راه‌اندازی مجدد قطع شد. شاید آخرین مرحله انجام شده باشد: {{step}}. اول بررسی کنید، بعد {{name}} ادامه می‌دهد.",
       gaveUp: "راه‌اندازی‌های مجدد این پاسخ را بارها قطع کرد، پس {{name}} دیگر تلاش نکرد.",
+    },
+    announced: {
+      goesOn: "{{name}} مرحلهٔ بعد را گفت و ایستاد. تا لحظه‌ای دیگر خودش ادامه می‌دهد.",
+      stopped: "پیش از تمام شدن متوقف شد.",
     },
   },
   backup: {
@@ -292,6 +297,7 @@ export const chat: Translated = {
     decision: "تصمیم گرفته شد",
     answer: "یک پاسخ پس گرفته شد",
     carry: "ادامهٔ پاسخی که متوقف شده بود",
+    announced: "خودش ادامه داد",
     wait: "یک انتظار در این گفتگو پایان یافت",
     mail: "ایمیلی رسید",
     plan: "همهٔ بخش‌های یک برنامه متوقف شده‌اند",
@@ -316,6 +322,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "ناموفق",
+    refused: "سرویس هوش مصنوعی این اجرا را رد کرد",
     noResult: "بدون نتیجه تمام شد",
     needsYou_one: "منتظر شما: {{count}}",
     needsYou_other: "منتظر شما: {{count}}",
@@ -336,6 +343,7 @@ export const chat: Translated = {
     untitled: "یک تصمیم",
     result: "نتیجه",
     reason: "پیام Hermes: {{reason}}",
+    refusedReason: "سرویس هوش مصنوعی گفت: {{reason}}",
     openRoutine: "باز کردن روتین",
     gone: "جزئیات این اجرا دیگر در دسترس نیست.",
   },
@@ -1041,6 +1049,8 @@ export const chat: Translated = {
     board: "باز کردن تابلو",
   },
   tray: {
+    waits_one: "{{count}} مورد منتظر",
+    waits_other: "{{count}} مورد منتظر",
     lead: "سرپرست تیم",
     leadsTeam: "سرپرست تیمی با {{count}} عضو",
     ownTeam: "زیر نظر این ربات",

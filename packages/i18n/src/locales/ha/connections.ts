@@ -86,7 +86,10 @@ export const connections: Translated = {
       unavailable: "An kashe manhajojin yau da kullum a wannan Hermes.",
       signIn:
         "Nous Research na neman a fara shiga. Ku haɗa asusun Nous Research a shafin Models a cikin Saituna, sannan ku sake gwadawa.",
+      signInAsk:
+        "Nous Research na buƙatar a shiga tukuna, kuma mai mallaka ne kaɗai zai iya yin haka. Ku nemi wani mai mallaka ya haɗa asusun Nous Research a shafin Models cikin Saituna, sannan ku sake gwadawa.",
       nameTaken: "Wani asusu na da wannan sunan tuni. Ku zaɓi wani.",
+      busy: "Wani yana shiga wannan manhaja a yanzu. Ku sake gwadawa bayan kamar minti goma.",
       failed: "An kasa yin haka. Ku sake gwadawa nan da ɗan lokaci.",
     },
     accounts: "Asusai",
@@ -120,6 +123,19 @@ export const connections: Translated = {
       change: "Canzawa",
       delete: "Gogewa",
       maybe: "Yana iya canza abubuwa",
+    },
+    own: {
+      connect: "Haɗa akwatin imel dina",
+      title: "Waɗanda za su iya amfani da akwatin imel ɗinku",
+      who: "Idan kuka haɗa shi a nan, masu mallaka za su iya gani kuma su yi amfani da wannan akwatin imel. Haka ma duk wanda zai iya amfani da {{name}} ko wani Bot a kwamfuta ɗaya, da Bots ɗin kansu. Ta hanyar Bot za su iya karanta imel ɗinku kuma su aika imel da sunanku.",
+      off: "Ku da masu mallaka za ku iya cire shi a kowane lokaci. Za ku same shi a nan da kuma a Saituna, Yadda kuke rubutu.",
+      goOn: "Ci gaba zuwa shiga",
+      leave: "Bar shi",
+      list: "Akwatunan imel da kuka haɗa",
+      unread:
+        "Yanzu ba a iya karanta wani akwatin imel da kuka haɗa, don haka wataƙila ba zai bayyana a nan ba.",
+      listNote:
+        "Masu mallaka, duk wanda zai iya amfani da Bot a kwamfuta ɗaya da waɗannan Bots za su iya amfani da su.",
     },
     direct: "{{app}} na iya haɗuwa ba tare da Nous Research ba ma, don {{name}} kaɗai.",
     directOpen: "Haɗa ta kai tsaye",

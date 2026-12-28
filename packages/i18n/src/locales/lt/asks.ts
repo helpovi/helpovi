@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Parašykite atsakymą",
     send: "Siųsti",
     skip: "Praleisti",
+    stillOpen: "Dar neatsakyta",
+    letGo: "Klausimas uždarytas.",
+    open: "Dar neatsakyti klausimai, kuriuos uždavė {{name}}",
   },
   secret: {
     title: "Botui {{name}} reikia rakto",

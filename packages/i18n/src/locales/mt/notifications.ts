@@ -54,6 +54,9 @@ export const notifications: Translated = {
       down: "{{name}} ilu ġurnata ma jirrispondi",
       ending: "Id-dħul għal {{name}} jiskadi dalwaqt",
       endingBody: "Erġa’ idħol biex il-Bots ikunu jistgħu jkomplu",
+      chats: "Il-messaġġi ma jaħdmux mill-aġġornament ta’ Hermes",
+      routines: "Ir-rutini ma jaħdmux mill-aġġornament ta’ Hermes",
+      chatsAndRoutines: "Il-messaġġi u r-rutini ma jaħdmux mill-aġġornament ta’ Hermes",
       waits: "Sa dak iż-żmien ma jistgħux jaħdmu: {{names}}",
       waitsMore_one: "Sa dak iż-żmien ma jistgħux jaħdmu: {{names}} u wieħed ieħor",
       waitsMore_two: "Sa dak iż-żmien ma jistgħux jaħdmu: {{names}} u tnejn oħra",
@@ -69,6 +72,11 @@ export const notifications: Translated = {
       body: "Talba minn {{who}} biex il-Bot jerġa’ jaħdem",
       everyBot: "Talba minn {{who}} biex il-Bots jerġgħu jaħdmu",
       hidden: "Xi ħadd jitolbok tħalli x-xogħol ikompli",
+    },
+    serverOff: {
+      title: "{{name}} ilu ma jirrispondi: {{time}}",
+      unnamed: "Helpovi tiegħek ilu ma jirrispondi: {{time}}",
+      body: "Is-server tiegħu jista’ jkun mitfi jew mingħajr internet.",
     },
     decisionTitle: "Deċiżjoni għalik minn {{bot}}",
     decision: "{{title}} · Rakkomandazzjoni: {{option}}",
@@ -279,6 +287,36 @@ export const notifications: Translated = {
       ownBotsNote: "Jiddeċiedu waħedhom meta xi ħaġa ma tistax tistenna.",
       ownBotToggle: "Il-Bot {{name}} jista’ jċempel għal xi ħaġa importanti",
     },
+    serverOff: {
+      title: "Meta s-server ikun mitfi",
+      toggle: "Għarraf lill-iPhone tiegħi meta s-server ikun mitfi",
+      off: "L-iPhone jew l-iPad tiegħek jgħidlek meta Helpovi ma jkunx wieġeb għal madwar 17-il minuta.",
+      on: "Mixgħul. L-iPhone jew l-iPad tiegħek jgħidlek wara madwar 17-il minuta mingħajr risposta.",
+      starting: "Mixgħul. Is-servizz tan-notifiki għadu ma ħax l-ewwel messaġġ.",
+      noPhone:
+        "Għal dan hemm bżonn l-app ta’ Helpovi fuq iPhone jew iPad, bin-notifiki mixgħulin hemm.",
+      missing: "Is-servizz tan-notifiki għall-iPhones għadu ma joffrix dan.",
+      unreachable: "Is-servizz tan-notifiki għall-iPhones mhux qed jirrispondi bħalissa.",
+      sleeps:
+        "Il-kompjuter tas-server jista’ jorqod, u dan jidher l-istess bħal mitfi. Biex tuża dan, żommu mqajjem dejjem.",
+      keepAwake: "Żomm il-kompjuter imqajjem",
+      about:
+        "Sakemm dan ikun mixgħul, is-server tiegħek iħalli messaġġ kriptat fis-servizz tan-notifiki kull ħames minuti. Is-servizz ma jistax jaqrah u jara biss li s-server tiegħek qed jaħdem.",
+      others:
+        "Il-mowbajls Android, il-browsers u l-app tad-desktop ma jgħidux xejn, għax in-notifiki tagħhom jiġu mis-server innifsu.",
+      loadError: "Ma setax jiġi llowdjat jekk dan huwiex mixgħul.",
+    },
+  },
+  outage: {
+    off: "Is-server kien mitfi",
+    cut: "Is-server kien maqtugħ",
+    cutNote:
+      "Ma setax jilħaq is-servizz tan-notifiki, u għalhekk l-iPhone tiegħek forsi qal li kien mitfi.",
+    missed: "Tħaddima maqbuża:",
+    late: "Ħadmu tard:",
+    none: "L-ebda rutina ma nqabżet jew ħadmet iktar minn 15-il minuta tard.",
+    close: "OK",
+    closeFailed: "Ma ġiex issejvjat. Erġa’ pprova.",
   },
   bot: {
     title: "Notifiki",

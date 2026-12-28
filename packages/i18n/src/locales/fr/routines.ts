@@ -57,6 +57,7 @@ export const routines: Translated = {
     run_many: "Les {{count}} de dernières exécutions ont échoué",
     run_other: "Les {{count}} dernières exécutions ont échoué",
     delivery: "Le résultat n’est pas arrivé dans la discussion",
+    refused: "Le service d’IA a refusé la dernière exécution",
     reason: "Réponse d’Hermes : {{reason}}",
     help: "Essayez « Lancer maintenant » ou demandez à {{name}} dans la discussion ce qui s’est passé.",
   },
@@ -68,6 +69,9 @@ export const routines: Translated = {
     connection: "Attend une nouvelle connexion à {{name}}",
     connectionHelp:
       "Un propriétaire doit se reconnecter. L’exécution prévue a lieu ensuite une fois.",
+    hermes: "Attend que les routines s’exécutent à nouveau après la mise à jour d’Hermes",
+    hermesHelp:
+      "Un propriétaire peut relancer la vérification dans Pour vous. L’exécution en attente a alors lieu une fois.",
     limit: "La limite est atteinte. Exécution : {{when}}",
     limitSoon: "La limite est atteinte. Exécution dans un instant",
     limitHelp: "L’exécution prévue a lieu une fois à la fin de la limite.",
@@ -318,6 +322,9 @@ export const routines: Translated = {
     tallyFailed_one: "{{count}} échec",
     tallyFailed_many: "{{count}} d’échecs",
     tallyFailed_other: "{{count}} échecs",
+    tallyRefused_one: "{{count}} refusée",
+    tallyRefused_many: "{{count}} refusées",
+    tallyRefused_other: "{{count}} refusées",
     tallyMissed_one: "{{count}} manquée",
     tallyMissed_many: "{{count}} manquées",
     tallyMissed_other: "{{count}} manquées",
@@ -738,6 +745,7 @@ export const routines: Translated = {
     ok: "Terminé",
     quietStatus: "Rien à signaler",
     failedStatus: "Échec",
+    refusedStatus: "Refusée",
     unknownStatus: "Sans résultat",
     uncheckedStatus: "Non vérifiée",
     unchecked: "Impossible de vérifier {{source}}, il y a peut-être du nouveau.",
@@ -761,6 +769,7 @@ export const routines: Translated = {
     missedSince_other:
       "Pas exécutée, le serveur ou la routine était arrêté ({{count}} fois depuis : {{when}})",
     stopped: "Arrêtée avant la fin",
+    wentOn: "A repris l’exécution précédente",
     undelivered: "Elle a un résultat, qui n’est pas arrivé partout où il devait aller.",
     lateMinutes_one: "Exécutée avec {{count}} minute de retard",
     lateMinutes_many: "Exécutée avec {{count}} de minutes de retard",

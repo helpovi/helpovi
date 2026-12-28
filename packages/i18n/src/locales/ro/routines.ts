@@ -55,6 +55,7 @@ export const routines: Translated = {
     run_few: "Ultimele {{count}} rulări au eșuat",
     run_other: "Ultimele {{count}} de rulări au eșuat",
     delivery: "Rezultatul nu a ajuns în conversație",
+    refused: "Serviciul de IA a refuzat ultima rulare",
     reason: "Mesaj de la Hermes: {{reason}}",
     help: "Încearcă „Rulează acum” sau întreabă Botul {{name}} în conversație ce nu a mers.",
   },
@@ -65,6 +66,9 @@ export const routines: Translated = {
     connection: "Așteaptă o conectare nouă la {{name}}",
     connectionHelp:
       "Un proprietar trebuie să se conecteze din nou. Rularea scadentă are apoi loc o dată.",
+    hermes: "Așteaptă ca rutinele să ruleze din nou după actualizarea Hermes",
+    hermesHelp:
+      "Un proprietar poate verifica din nou în Pentru tine. Apoi rularea în așteptare are loc o dată.",
     limit: "Limita este atinsă. Rulează {{when}}",
     limitSoon: "Limita este atinsă. Rulează peste puțin timp",
     limitHelp: "Rularea scadentă are loc o dată când se încheie limita.",
@@ -310,6 +314,9 @@ export const routines: Translated = {
     tallyFailed_one: "{{count}} eșuată",
     tallyFailed_few: "{{count}} eșuate",
     tallyFailed_other: "{{count}} eșuate",
+    tallyRefused_one: "{{count}} refuzată",
+    tallyRefused_few: "{{count}} refuzate",
+    tallyRefused_other: "{{count}} refuzate",
     tallyMissed_one: "{{count}} ratată",
     tallyMissed_few: "{{count}} ratate",
     tallyMissed_other: "{{count}} ratate",
@@ -731,6 +738,7 @@ export const routines: Translated = {
     ok: "Gata",
     quietStatus: "Fără noutăți",
     failedStatus: "Eșuată",
+    refusedStatus: "Refuzată",
     unknownStatus: "Fără rezultat",
     uncheckedStatus: "Neverificată",
     unchecked: "Nu s-a putut verifica {{source}}, deci s-ar putea să fie ceva nou.",
@@ -753,6 +761,7 @@ export const routines: Translated = {
     missedSince_other:
       "Nu a rulat, serverul sau rutina era oprită (de {{count}} de ori din {{when}})",
     stopped: "Oprită înainte să se termine",
+    wentOn: "A continuat rularea anterioară",
     undelivered: "Are un rezultat care nu a ajuns peste tot unde trebuia.",
     lateMinutes_one: "A rulat cu {{count}} minut întârziere",
     lateMinutes_few: "A rulat cu {{count}} minute întârziere",

@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Не ўдалося пазначыць як непрачытанае. Паспрабуйце яшчэ раз.",
   markedUnread: "пазначана як непрачытанае",
   more: "Дзеянні з Ботам {{name}}",
+  teamLead: "Кіраўнік каманды: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Думае…",

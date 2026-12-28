@@ -210,6 +210,7 @@ export const chat: Translated = {
       back: "예정대로 돌아왔어요: {{label}}",
       deadline: "시간이 다 됐지만 아무 일도 없었어요: {{label}}",
       gone: "이제 일어날 수 없는 일이에요: {{label}}",
+      answered: "나중에 답변함: {{label}}",
     },
   },
   carry: {
@@ -230,6 +231,10 @@ export const chat: Translated = {
       uncertain:
         "다시 시작으로 중단됐어요. 마지막 단계는 이미 실행됐을 수 있어요: {{step}}. 먼저 확인한 다음 {{name}} 봇에게 이어서 시키세요.",
       gaveUp: "다시 시작 때문에 이 답장이 계속 중단돼서 {{name}} 봇이 그만뒀어요.",
+    },
+    announced: {
+      goesOn: "{{name}} 봇이 다음 단계를 알리고 멈췄어요. 잠시 후 알아서 이어가요.",
+      stopped: "끝나기 전에 중지되었어요.",
     },
   },
   backup: {
@@ -286,6 +291,7 @@ export const chat: Translated = {
     decision: "결정이 내려졌어요",
     answer: "답변이 취소됐어요",
     carry: "멈췄던 답장을 이어서 하는 중",
+    announced: "알아서 이어감",
     wait: "이 채팅의 대기가 끝남",
     mail: "메일이 도착함",
     plan: "계획의 모든 부분이 멈춤",
@@ -309,6 +315,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "실패",
+    refused: "AI 서비스가 이번 실행을 거부했어요",
     noResult: "결과 없이 끝남",
     needsYou_other: "확인할 일 {{count}}건",
     review: "{{name}}의 검토",
@@ -328,6 +335,7 @@ export const chat: Translated = {
     untitled: "결정",
     result: "결과",
     reason: "Hermes 메시지: {{reason}}",
+    refusedReason: "AI 서비스 메시지: {{reason}}",
     openRoutine: "루틴 열기",
     gone: "이 실행의 세부 정보는 더 이상 볼 수 없어요.",
   },
@@ -1005,6 +1013,7 @@ export const chat: Translated = {
     board: "보드 열기",
   },
   tray: {
+    waits_other: "대기 {{count}}건",
     lead: "팀 리더",
     leadsTeam: "봇 {{count}}개가 있는 팀을 이끌어요",
     ownTeam: "이 봇에게 보고하는 봇",

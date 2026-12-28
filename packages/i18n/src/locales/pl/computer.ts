@@ -203,6 +203,14 @@ export const computer: Translated = {
     failed:
       "Nie udało się zmienić miejsca, w którym {{name}} uruchamia polecenia. Spróbuj ponownie.",
   },
+  openBrowser: {
+    title: "Przez Bota {{name}} ludzie mogą dotrzeć do serwera",
+    text: "Polecenia Bota {{name}} działają osobno od serwera, ale kod w jego przeglądarce działa na samym serwerze. Przez Bota {{name}} {{people}} może przeczytać wszystko, co może przeczytać serwer: czaty i klucze innych Botów oraz dane Helpovi. Jeśli tego nie chcesz, zmień, kto z niego korzysta, albo wyłącz jego przeglądarkę.",
+    person:
+      "Kod w przeglądarce tych Botów działa na samym serwerze: {{bots}}. Przez nie {{person}} może przeczytać wszystko, co może przeczytać serwer: czaty i klucze innych Botów oraz dane Helpovi. Jeśli tego nie chcesz, zmień uprawnienia, które ma {{person}} wobec nich, albo wyłącz ich przeglądarkę.",
+    access: "Zmień, kto korzysta",
+    tools: "Otwórz narzędzia",
+  },
   details: {
     title: "Szczegóły",
     size: "Rozmiar ekranu",

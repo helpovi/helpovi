@@ -51,6 +51,7 @@ export const routines: Translated = {
     run_one: "{{count}} keyrsla mistókst",
     run_other: "{{count}} keyrslur í röð mistókust",
     delivery: "Niðurstaðan barst ekki í spjallið",
+    refused: "Gervigreindarþjónustan hafnaði síðustu keyrslu",
     reason: "Svar frá Hermes: {{reason}}",
     help: "Prófaðu „Keyra núna“ eða spurðu í spjallinu hvað fór úrskeiðis. {{name}} svarar þér þar.",
   },
@@ -62,6 +63,9 @@ export const routines: Translated = {
     connection: "Bíður eftir nýrri innskráningu á {{name}}",
     connectionHelp:
       "Eigandi þarf að skrá inn aftur. Keyrslan sem átti þá að fara fram keyrir einu sinni.",
+    hermes: "Bíður þar til rútínur keyra aftur eftir uppfærsluna á Hermes",
+    hermesHelp:
+      "Eigandi getur athugað aftur í „Fyrir þig“. Keyrslan sem átti að fara fram þá fer fram einu sinni.",
     limit: "Hámarkinu er náð. Keyrir {{when}}",
     limitSoon: "Hámarkinu er náð. Keyrir eftir augnablik",
     limitHelp: "Keyrslan sem átti að fara fram keyrir einu sinni þegar hámarkið endurnýjast.",
@@ -294,6 +298,7 @@ export const routines: Translated = {
     tallyOk: "{{count}} lokið",
     tallyFailed_one: "{{count}} mistókst",
     tallyFailed_other: "{{count}} mistókust",
+    tallyRefused: "{{count}} hafnað",
     tallyMissed_one: "{{count}} misstist",
     tallyMissed_other: "{{count}} misstust",
     tallyStopped_one: "{{count}} stöðvuð",
@@ -692,6 +697,7 @@ export const routines: Translated = {
     ok: "Lokið",
     quietStatus: "Ekkert að frétta",
     failedStatus: "Mistókst",
+    refusedStatus: "Hafnað",
     unknownStatus: "Engin niðurstaða",
     uncheckedStatus: "Ekki athugað",
     unchecked: "Ekki tókst að athuga {{source}}, svo þar gæti verið eitthvað nýtt.",
@@ -712,6 +718,7 @@ export const routines: Translated = {
     missedSince_other:
       "Keyrði ekki, slökkt var á netþjóninum eða rútínunni ({{count}} sinnum frá {{when}})",
     stopped: "Stöðvað áður en það kláraðist",
+    wentOn: "Hélt áfram með fyrri keyrslu",
     undelivered: "Niðurstaða er til en hún náði ekki alla leið þangað sem hún á að fara.",
     lateMinutes_one: "Keyrði {{count}} mínútu of seint",
     lateMinutes_other: "Keyrði {{count}} mínútum of seint",

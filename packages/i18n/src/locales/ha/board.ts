@@ -66,6 +66,18 @@ export const board: Translated = {
     hours_other: "Shiru na awa {{count}}",
     looking: "{{quiet}}, {{bot}} na dubawa",
   },
+  ceiling: {
+    label: "A bar shi ya yi amfani da abin da yake buƙata",
+    hint: "Idan ba haka ba, duk Bot ɗin da ya yi amfani da yawa fiye da kima a wannan aiki idan an kwatanta da sauran ayyukansa, za a tsayar da shi sau ɗaya, sannan Bot ɗin da ke samansa ya ci gaba daga nan.",
+    lifted: "Wannan aiki zai iya amfani da abin da yake buƙata",
+    back: "Idan aka yi amfani da yawa fiye da yadda aka saba, za a iya sake tsayar da wannan aiki",
+    stopped:
+      "An tsayar da Bot {{bot}} sau ɗaya. An yi amfani da token {{used}} a wannan aiki, alhali ayyukansa yawanci suna cin {{usual}}.",
+    stoppedEarly:
+      "An tsayar da Bot {{bot}} sau ɗaya. An yi amfani da token {{used}} a wannan aiki, fiye da abin da aiki yake ci yawanci.",
+    handedUp: "{{bot}} na ci gaba da abin da aka yi zuwa yanzu.",
+    goesOn: "Ana ci gaba da abin da aka yi zuwa yanzu.",
+  },
   untouched: {
     line_one: "Mako ɗaya kenan babu wanda ya taɓa wannan",
     line_other: "Mako {{count}} kenan babu wanda ya taɓa wannan",
@@ -271,8 +283,10 @@ export const board: Translated = {
     reclaimed: "An karɓe aikin",
     failed: "An gwada, ba a yi nasara ba: {{reason}}",
     failedPlain: "An gwada, ba a yi nasara ba",
+    failedRefused: "Sabis ɗin AI ya ƙi wani yunƙuri: {{reason}}",
     gaveUp: "An daina gwadawa: {{reason}}",
     gaveUpPlain: "An daina gwadawa",
+    gaveUpRefused: "An daina gwadawa, sabis ɗin AI ya ƙi: {{reason}}",
     waits: "Yana jiran wani aiki: {{reason}}",
     waitsPlain: "Yana jiran wani aiki",
     sentBack: "Dubawa ta mayar da shi baya: {{reason}}",
@@ -326,6 +340,11 @@ export const board: Translated = {
     lines:
       "Ku fara faɗin lokacin da za a ce an gama shi. Idan babu sharaɗi, babu abin da za a duba.",
     checks: "{{bot}} na dubawa kafin a ce an gama",
+    given: {
+      whole: "An yi duk abin da aikin ya nema, ba a bar komai ba.",
+      outside: "Abin da ke fita daidai ne kuma ya isa ga mutum ko wurin da ya dace.",
+      numbers: "Ana iya bin kowane adadi har zuwa tushensa, kuma jimla da ma’aunai daidai ne.",
+    },
     unable:
       "Bot da ya kamata ya duba wannan ba zai iya ba yanzu. Ku zaɓi wani a “Gyara”, ko babu kowa.",
     how: "Yadda aka duba shi",
@@ -342,5 +361,6 @@ export const board: Translated = {
     asked: "Ana jiranku",
     loop: "Yana ta tsayawa saboda dalili ɗaya",
     failed: "An kasa gamawa, an daina gwadawa",
+    refused: "Sabis ɗin AI ya ƙi aikin",
   },
 };

@@ -206,6 +206,7 @@ export const chat: Translated = {
       back: "عاد في الموعد: {{label}}",
       deadline: "انتهى الوقت ولم يحدث شيء: {{label}}",
       gone: "لم يعد هذا ممكنًا: {{label}}",
+      answered: "تمت الإجابة لاحقًا: {{label}}",
     },
   },
   carry: {
@@ -226,6 +227,10 @@ export const chat: Translated = {
       uncertain:
         "انقطع بسبب إعادة تشغيل. ربما تمت الخطوة الأخيرة: {{step}}. تحقّق منها أولًا، ثم يمكن للبوت {{name}} المتابعة.",
       gaveUp: "قطعت إعادة التشغيل هذا الرد مرارًا، فتوقف البوت {{name}} عن المحاولة.",
+    },
+    announced: {
+      goesOn: "ذكر البوت {{name}} الخطوة التالية وتوقف. سيتابع من تلقاء نفسه بعد لحظات.",
+      stopped: "توقف قبل أن يكتمل.",
     },
   },
   backup: {
@@ -302,6 +307,7 @@ export const chat: Translated = {
     decision: "اتُّخذ قرار",
     answer: "سُحبت إجابة",
     carry: "متابعة الرد الذي توقف",
+    announced: "تابع من تلقاء نفسه",
     wait: "انتهى انتظار في هذه المحادثة",
     mail: "وصلت رسالة بريد",
     plan: "توقفت كل أجزاء إحدى الخطط",
@@ -330,6 +336,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "فشل",
+    refused: "رفضت خدمة الذكاء الاصطناعي هذا التشغيل",
     noResult: "انتهى دون نتيجة",
     needsYou_zero: "بانتظارك: {{count}}",
     needsYou_one: "بانتظارك: {{count}}",
@@ -354,6 +361,7 @@ export const chat: Translated = {
     untitled: "قرار",
     result: "النتيجة",
     reason: "رسالة Hermes: {{reason}}",
+    refusedReason: "قالت خدمة الذكاء الاصطناعي: {{reason}}",
     openRoutine: "فتح الروتين",
     gone: "لم تعد تفاصيل هذا التشغيل متاحة.",
   },
@@ -1160,6 +1168,12 @@ export const chat: Translated = {
     board: "فتح اللوحة",
   },
   tray: {
+    waits_zero: "لا شيء بالانتظار",
+    waits_one: "عنصر واحد بالانتظار",
+    waits_two: "عنصران بالانتظار",
+    waits_few: "{{count}} عناصر بالانتظار",
+    waits_many: "{{count}} عنصرًا بالانتظار",
+    waits_other: "{{count}} عنصر بالانتظار",
     lead: "قائد الفريق",
     leadsTeam: "يقود فريقًا · الأعضاء: {{count}}",
     ownTeam: "تحت إشراف هذا البوت",

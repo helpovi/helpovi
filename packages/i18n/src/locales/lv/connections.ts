@@ -88,7 +88,10 @@ export const connections: Translated = {
       unavailable: "Šajā Hermes ikdienas lietotnes ir izslēgtas.",
       signIn:
         "Vispirms jāpierakstās Nous Research. Iestatījumu lapā „Modeļi” savienojiet Nous Research kontu un mēģiniet vēlreiz.",
+      signInAsk:
+        "Nous Research vispirms prasa pierakstīties, un to var tikai īpašnieks. Palūdziet īpašniekam lapā Iestatījumi > Modeļi savienot Nous Research kontu un mēģiniet vēlreiz.",
       nameTaken: "Ar šādu nosaukumu jau ir cits konts. Izvēlieties citu.",
+      busy: "Šajā lietotnē pašlaik pierakstās kāds cits. Mēģiniet vēlreiz aptuveni pēc desmit minūtēm.",
       failed: "Neizdevās. Mēģiniet pēc brīža vēlreiz.",
     },
     accounts: "Konti",
@@ -121,6 +124,18 @@ export const connections: Translated = {
       change: "Maina",
       delete: "Dzēš",
       maybe: "Var kaut ko mainīt",
+    },
+    own: {
+      connect: "Savienot manu pastkasti",
+      title: "Kas var izmantot jūsu pastkasti",
+      who: "Ja savienosiet to šeit, īpašnieki varēs to redzēt un izmantot. Tāpat visi, kas drīkst izmantot Botu {{name}} vai citu Botu tajā pašā datorā, un paši šie Boti. Caur Botu viņi var lasīt jūsu pastu un sūtīt pastu jūsu vārdā.",
+      off: "Jūs un īpašnieki varat to jebkurā brīdī noņemt. To atradīsiet šeit un lapā Iestatījumi > Kā jūs rakstāt.",
+      goOn: "Turpināt uz pierakstīšanos",
+      leave: "Atcelt",
+      list: "Jūsu savienotās pastkastes",
+      unread: "Vienu jūsu savienotu pastkasti pašlaik nevar izlasīt, tāpēc tās šeit var nebūt.",
+      listNote:
+        "Tās var izmantot īpašnieki, visi, kas drīkst izmantot Botu tajā pašā datorā, un šie Boti.",
     },
     direct: "{{app}} var savienot arī bez Nous Research, tikai Botam {{name}}.",
     directOpen: "Savienot tieši",

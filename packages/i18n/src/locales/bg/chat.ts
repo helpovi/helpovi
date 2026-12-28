@@ -219,6 +219,7 @@ export const chat: Translated = {
       back: "Върна се, както беше планирано: {{label}}",
       deadline: "Времето изтече, нищо не се случи: {{label}}",
       gone: "Това вече не може да се случи: {{label}}",
+      answered: "Отговорено по-късно: {{label}}",
     },
   },
   carry: {
@@ -240,6 +241,10 @@ export const chat: Translated = {
         "Прекъснато от рестартиране. Последната стъпка може вече да е изпълнена: {{step}}. Първо я проверете, после {{name}} може да продължи.",
       gaveUp:
         "Рестартиранията прекъсваха този отговор отново и отново, затова {{name}} спря да опитва.",
+    },
+    announced: {
+      goesOn: "{{name}} посочи следващата стъпка и спря. След миг ще продължи самостоятелно.",
+      stopped: "Спря преди да е готово.",
     },
   },
   backup: {
@@ -300,6 +305,7 @@ export const chat: Translated = {
     decision: "Взето е решение",
     answer: "Един отговор е оттеглен",
     carry: "Продължава спрения отговор",
+    announced: "Продължи самостоятелно",
     wait: "Едно изчакване в този чат приключи",
     mail: "Пристигна имейл",
     plan: "Всички части на един план спряха",
@@ -324,6 +330,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Неуспешно",
+    refused: "AI услугата отказа това изпълнение",
     noResult: "Завърши без резултат",
     needsYou_one: "Чака ви: {{count}}",
     needsYou_other: "Чакат ви: {{count}}",
@@ -344,6 +351,7 @@ export const chat: Translated = {
     untitled: "Решение",
     result: "Резултат",
     reason: "Hermes съобщи: {{reason}}",
+    refusedReason: "AI услугата отговори: {{reason}}",
     openRoutine: "Отвори рутината",
     gone: "Подробностите за това изпълнение вече не са достъпни.",
   },
@@ -1051,6 +1059,8 @@ export const chat: Translated = {
     board: "Отвори таблото",
   },
   tray: {
+    waits_one: "{{count}} чака",
+    waits_other: "{{count}} чакат",
     lead: "Ръководител на екипа",
     leadsTeam_one: "Ръководи екип с един член",
     leadsTeam_other: "Ръководи екип с {{count}} членове",

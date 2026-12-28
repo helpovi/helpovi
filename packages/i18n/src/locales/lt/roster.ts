@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Nepavyko pažymėti kaip neskaityto. Bandykite dar kartą.",
   markedUnread: "pažymėta kaip neskaityta",
   more: "Daugiau veiksmų: {{name}}",
+  teamLead: "Komandos vadovas: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Mąsto…",

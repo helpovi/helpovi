@@ -43,7 +43,7 @@ export const palette: Translated = {
       apps: "ایپلیکیشن اوزار پروگرام apps tools",
       plan: "سیٹ اپ بنانا ڈھانچہ ڈرافٹ plan setup",
       templates: "تیار مثالیں آغاز templates examples",
-      usage: "ٹوکن لاگت کام کی قسم توجہ usage tokens cost",
+      usage: "ٹوکن لاگت خرچ کام کی قسم توجہ ہفتہ بہ ہفتہ ہفتہ وار tokens cost usage week",
       activity: "کس نے کب کام کیا حال میں ٹائم لائن ایک دوسرے سے پوچھا activity",
     },
     section: {
@@ -51,7 +51,8 @@ export const palette: Translated = {
       account: "پروفائل نام تصویر ای میل تھیم سائن آؤٹ profile account",
       company: "کمپنی نام لوگو رنگ منتقلی company logo",
       models: "AI سروس کلید فراہم کنندہ سبسکرپشن سوچ models",
-      notifications: "الرٹ اطلاع آواز پیغام notifications",
+      notifications:
+        "الرٹ اطلاع اطلاعات پش آواز پیغام پیغامات سرور بند notifications alerts server off",
       security: "سائن ان پاس ورڈ پاس کی ڈیوائس کوڈ security passkey",
       remoteAccess: "باہر کا پتہ انٹرنیٹ ٹنل ڈومین فون remote access",
       backups: "بیک اپ بحال کاپی ریکوری کلید backup restore",
@@ -149,7 +150,7 @@ export const palette: Translated = {
     newRoutine: "شیڈول معمول شامل بنائیں نئی schedule",
     memory: "یادداشت میموری یاد رکھنا بھولنا memory",
     abilities: "مہارتیں اسکل ہنر ٹولز skills tools",
-    connections: "سروسز انٹیگریشن کنیکٹ جوڑیں سائن ان connect",
+    connections: "سروس سروسز انٹیگریشن کنیکٹ جوڑیں سائن ان میرا میل باکس connect mailbox",
     passwords: "لاگ ان کارڈز پتے پاسورڈ password login",
     mail: "ای میل فارورڈ ان باکس میل باکس mail",
     meetings: "کال google meet خلاصہ فیصلے منٹس meetings",

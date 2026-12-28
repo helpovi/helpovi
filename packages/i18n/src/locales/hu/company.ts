@@ -109,6 +109,7 @@ export const company: Translated = {
         other: "Megállt, rád vár",
         loop: "Mindig ugyanazért akad el",
         failed: "Nem tudta befejezni, és feladta",
+        refused: "Az AI-szolgáltatás elutasította a munkát",
       },
       nobody: "Nincs kiosztva",
       answerLabel: "A válaszod erre: {{title}}",
@@ -918,7 +919,7 @@ export const company: Translated = {
     work: {
       byKind: "Munka típusa szerint",
       byKindFooter:
-        "Az Egyéb az, amit egyetlen csevegéshez, rutinhoz, feladathoz vagy csoporthoz sem lehet kötni, például a memória és az alkalmazások.",
+        "Az Egyéb az, amit egyetlen csevegéshez, rutinhoz, feladathoz vagy csoporthoz sem lehet kötni, például a memória, az alkalmazások és a Hermes frissítése utáni ellenőrzés, amely egy rövid üzenetbe és egy rövid rutinfutásba kerül.",
       kinds: {
         chats: "Csevegések",
         routines: "Rutinok",
@@ -929,6 +930,8 @@ export const company: Translated = {
       top: "Mi került a legtöbbe",
       loadError: "A munka költsége nem tölthető be.",
       private: "Magánbeszélgetés",
+      hermesCheck: "A Hermes frissítése utáni ellenőrzés",
+      causeHermesCheck: "a Hermes frissítése utáni ellenőrzés",
       unnamed: {
         chat: "A te csevegésed",
         topic: "Névtelen téma",
@@ -1270,6 +1273,26 @@ export const company: Translated = {
       saved: "Állapot mentve. A változásnaplóban visszavonhatod.",
       cleared: "Az állapotot újra a szám határozza meg.",
       failed: "Az állapotot nem sikerült menteni. Próbáld újra.",
+    },
+    step: {
+      idle: "Ha ez a cél lemarad vagy elfogy a munkája, egy Bot megkeresi a következő lépést.",
+      looking: "{{bot}} keresi a következő lépést.",
+      lookingSomebody: "Egy Bot keresi a következő lépést.",
+      needs: "{{bot}} Botnak rád van szüksége, hogy tovább keresse a következő lépést.",
+      open: "Feladat megnyitása",
+      waits: "A Botok újra ránéznek: {{date}}.",
+      left: "Ezzel a céllal {{name}} foglalkozik · {{time}}",
+      stopped: "Senki nem talált következő lépést",
+      stoppedOf: "Senki nem talált következő lépést ehhez: „{{goal}}”",
+      stoppedText:
+        "A Botok háromszor néztek rá, és nem adtak át munkát. Módosítsd a célt, adj hozzá munkát, vagy foglalkozz vele magad.",
+      openGoal: "Cél megnyitása",
+      leave: "Ezt a célt bízd rám",
+      giveBack: "Visszaadás a Botoknak",
+      leftToast:
+        "Mostantól te foglalkozol ezzel a céllal. Egyik Bot sem keresi a következő lépését.",
+      backToast: "A Botok újra keresik ennek a célnak a következő lépését.",
+      failed: "Nem sikerült menteni. Próbáld újra.",
     },
     from: "Forrás: {{file}}",
     readBy: "{{bot}} olvasta ki · {{time}}",
@@ -1619,6 +1642,7 @@ export const company: Translated = {
     goalUndo: "{{name}} visszavonta ennek a célnak a módosítását: „{{goal}}”",
     goalValues: "Célérték: {{target}} {{unit}}",
     goalHand: "{{state}}, kézzel megadva: {{note}}",
+    goalLeft: "egy ember foglalkozik vele",
     projectCreated: "{{name}} új projektet adott hozzá: „{{project}}”",
     project: "{{name}} átnevezte ezt a projektet: „{{project}}”",
     projectArchived: "{{name}} eltávolította ezt a projektet: „{{project}}”",

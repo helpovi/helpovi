@@ -79,6 +79,18 @@ export const board: Translated = {
     hours_other: "Ina thost le {{count}} uair an chloig",
     looking: "{{quiet}}, tá {{bot}} ag féachaint air",
   },
+  ceiling: {
+    label: "Lig dó an méid is gá a úsáid",
+    hint: "Ar shlí eile, stoptar uair amháin Bot a úsáideann i bhfad níos mó ar an tasc seo ná ar a thascanna eile, agus leanann an Bot atá os a chionn ar aghaidh ón áit sin.",
+    lifted: "Is féidir leis an tasc seo an méid is gá a úsáid",
+    back: "Má úsáideann sé i bhfad níos mó ná mar is gnách, is féidir an tasc seo a stopadh arís",
+    stopped:
+      "Stopadh an Bot {{bot}} uair amháin. Bhí {{used}} token úsáidte ar an tasc seo, agus de ghnáth tógann a chuid tascanna {{usual}}.",
+    stoppedEarly:
+      "Stopadh an Bot {{bot}} uair amháin. Bhí {{used}} token úsáidte ar an tasc seo, i bhfad níos mó ná mar a thógann tasc de ghnáth.",
+    handedUp: "Tá {{bot}} ag leanúint ar aghaidh leis an méid atá déanta go dtí seo.",
+    goesOn: "Leantar ar aghaidh leis an méid atá déanta go dtí seo.",
+  },
   untouched: {
     line_one: "Níor bhain aon duine leis seo le seachtain",
     line_two: "Níor bhain aon duine leis seo le {{count}} sheachtain",
@@ -323,8 +335,10 @@ export const board: Translated = {
     reclaimed: "Tógadh ar ais é",
     failed: "Theip ar iarracht: {{reason}}",
     failedPlain: "Theip ar iarracht",
+    failedRefused: "Dhiúltaigh an tseirbhís AI d’iarracht: {{reason}}",
     gaveUp: "Éiríodh as: {{reason}}",
     gaveUpPlain: "Éiríodh as",
+    gaveUpRefused: "Cuireadh deireadh leis na hiarrachtaí, dhiúltaigh an tseirbhís AI: {{reason}}",
     waits: "Ag fanacht le tasc eile: {{reason}}",
     waitsPlain: "Ag fanacht le tasc eile",
     sentBack: "Chuir an seiceáil ar ais é: {{reason}}",
@@ -390,6 +404,12 @@ export const board: Translated = {
     elsewhere: "Caithfidh an Bot a sheiceálann é a bheith ar an ríomhaire céanna leis an tasc.",
     lines: "Abair ar dtús cathain atá sé déanta. Gan pointe níl aon rud le seiceáil.",
     checks: "Seiceálann {{bot}} é sula mbíonn sé déanta",
+    given: {
+      whole: "Tá gach rud a iarrann an tasc déanta, agus níl aon rud fágtha ar lár.",
+      outside: "Tá an méid a théann amach ceart agus shroich sé an duine nó an áit cheart.",
+      numbers:
+        "Is féidir gach uimhir a rianú siar go dtí a foinse, agus tá na suimeanna agus na haonaid ceart.",
+    },
     unable:
       "Ní féidir leis an mBot ar cheart dó é seo a sheiceáil é a dhéanamh anois. Roghnaigh ceann eile faoi “Cuir in eagar”, nó gan aon duine.",
     how: "Conas a seiceáladh é",
@@ -406,5 +426,6 @@ export const board: Translated = {
     asked: "Ag fanacht leat",
     loop: "Ag stopadh arís is arís eile ar an gcúis chéanna",
     failed: "Theip air agus éiríodh as",
+    refused: "Dhiúltaigh an tseirbhís AI don obair",
   },
 };

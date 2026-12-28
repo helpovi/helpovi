@@ -65,6 +65,18 @@ export const board: Translated = {
     hours_other: "Im lặng {{count}} giờ",
     looking: "{{quiet}}, {{bot}} đang xem",
   },
+  ceiling: {
+    label: "Cho dùng bao nhiêu cần thiết",
+    hint: "Nếu không bật, Bot nào dùng cho công việc này nhiều hơn hẳn so với các công việc khác của nó sẽ bị dừng một lần, rồi Bot cấp trên làm tiếp từ đó.",
+    lifted: "Công việc này được dùng bao nhiêu tùy cần",
+    back: "Nếu dùng nhiều hơn hẳn mức thường lệ, công việc này có thể lại bị dừng",
+    stopped:
+      "{{bot}} đã bị dừng một lần. Bot này đã dùng {{used}} token cho công việc này, trong khi công việc của nó thường tốn {{usual}}.",
+    stoppedEarly:
+      "{{bot}} đã bị dừng một lần. Bot này đã dùng {{used}} token cho công việc này, nhiều hơn hẳn một công việc thường tốn.",
+    handedUp: "{{bot}} làm tiếp từ những gì đã xong.",
+    goesOn: "Công việc được làm tiếp từ những gì đã xong.",
+  },
   untouched: {
     line_one: "Đã {{count}} tuần chưa ai động đến việc này",
     line_other: "Đã {{count}} tuần chưa ai động đến việc này",
@@ -273,8 +285,10 @@ export const board: Translated = {
     reclaimed: "Đã thu hồi",
     failed: "Một lần thử thất bại: {{reason}}",
     failedPlain: "Một lần thử thất bại",
+    failedRefused: "Dịch vụ AI đã từ chối một lần thử: {{reason}}",
     gaveUp: "Đã ngừng thử: {{reason}}",
     gaveUpPlain: "Đã ngừng thử",
+    gaveUpRefused: "Đã ngừng thử, dịch vụ AI từ chối: {{reason}}",
     waits: "Đang chờ một công việc khác: {{reason}}",
     waitsPlain: "Đang chờ một công việc khác",
     sentBack: "Bước kiểm tra trả lại: {{reason}}",
@@ -327,6 +341,11 @@ export const board: Translated = {
     lines:
       "Trước hết hãy ghi khi nào được coi là xong. Không có điểm nào thì không có gì để kiểm tra.",
     checks: "{{bot}} kiểm tra trước khi việc được tính là xong",
+    given: {
+      whole: "Mọi việc công việc yêu cầu đã xong, không sót gì.",
+      outside: "Những gì gửi ra ngoài đều đúng và đến đúng người hoặc đúng nơi.",
+      numbers: "Mọi con số đều truy được về nguồn, tổng và đơn vị đều đúng.",
+    },
     unable:
       "Bot cần kiểm tra việc này hiện không làm được. Hãy chọn Bot khác trong mục Sửa, hoặc không chọn ai.",
     how: "Đã kiểm tra thế nào",
@@ -343,5 +362,6 @@ export const board: Translated = {
     asked: "Chờ bạn",
     loop: "Cứ dừng lại vì cùng một lý do",
     failed: "Không làm xong được và đã ngừng thử",
+    refused: "Dịch vụ AI đã từ chối công việc",
   },
 };

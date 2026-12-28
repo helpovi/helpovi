@@ -88,7 +88,10 @@ export const connections: Translated = {
       unavailable: "Ebben a Hermesben a mindennapi alkalmazások ki vannak kapcsolva.",
       signIn:
         "A Nous Research előbb bejelentkezést kér. Csatlakoztass egy Nous Research-fiókot a Beállítások „Modellek” oldalán, majd próbáld újra.",
+      signInAsk:
+        "A Nous Research előbb bejelentkezést kér, amit csak egy tulajdonos végezhet el. Kérj meg egy tulajdonost, hogy a Beállítások > Modellek oldalon csatlakoztasson egy Nous Research fiókot, majd próbáld újra.",
       nameTaken: "Ezt a nevet már egy másik fiók használja. Válassz másikat.",
+      busy: "Ebbe az alkalmazásba épp valaki más jelentkezik be. Próbáld újra körülbelül tíz perc múlva.",
       failed: "Ez nem sikerült. Próbáld újra egy kis idő múlva.",
     },
     accounts: "Fiókok",
@@ -122,6 +125,19 @@ export const connections: Translated = {
       change: "Módosít",
       delete: "Töröl",
       maybe: "Módosíthat dolgokat",
+    },
+    own: {
+      connect: "Saját postafiók csatlakoztatása",
+      title: "Ki használhatja a postafiókodat",
+      who: "Ha itt csatlakoztatod, a tulajdonosok láthatják és használhatják ezt a postafiókot. Ugyanígy mindenki, aki {{name}} Botot vagy egy másik, ugyanazon a számítógépen lévő Botot használhat, és maguk ezek a Botok is. Boton keresztül elolvashatják a leveleidet, és a nevedben küldhetnek levelet.",
+      off: "Te és a tulajdonosok bármikor eltávolíthatjátok. Itt és a Beállítások > Hogyan írsz oldalon találod.",
+      goOn: "Tovább a bejelentkezéshez",
+      leave: "Mégse",
+      list: "Az általad csatlakoztatott postafiókok",
+      unread:
+        "Az egyik általad csatlakoztatott postafiók most nem olvasható, ezért itt hiányozhat.",
+      listNote:
+        "Ezeket a tulajdonosok, az ugyanazon a számítógépen lévő Botok használói és maguk a Botok használhatják.",
     },
     direct: "{{app}} a Nous Research nélkül is csatlakoztatható, csak {{name}} számára.",
     directOpen: "Közvetlen csatlakoztatás",

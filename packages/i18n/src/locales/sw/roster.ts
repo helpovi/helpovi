@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Imeshindwa kuliweka kuwa halijasomwa. Jaribu tena.",
   markedUnread: "limewekwa kuwa halijasomwa",
   more: "Machaguo ya {{name}}",
+  teamLead: "Kiongozi wa timu: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Anafikiria…",

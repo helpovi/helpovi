@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "An kasa yin alamar ba a karanta ba. Ku sake gwadawa.",
   markedUnread: "an yi alamar ba a karanta ba",
   more: "Ƙarin zaɓuɓɓuka na {{name}}",
+  teamLead: "Jagoran tawaga: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Ana tunani…",

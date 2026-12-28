@@ -77,6 +77,18 @@ export const board: Translated = {
     hours_other: "Cisza od {{count}} godziny",
     looking: "{{quiet}}, {{bot}} sprawdza",
   },
+  ceiling: {
+    label: "Niech zużywa tyle, ile potrzebuje",
+    hint: "W przeciwnym razie Bot, który zużywa na to zadanie dużo więcej niż na inne, zostanie raz zatrzymany, a Bot nad nim przejmie od tego miejsca.",
+    lifted: "To zadanie może zużywać tyle, ile potrzebuje",
+    back: "Jeśli zużycie będzie dużo większe niż zwykle, to zadanie może znów zostać zatrzymane",
+    stopped:
+      "Bot {{bot}} został raz zatrzymany. Zużyte tokeny na to zadanie: {{used}}, a jego zadania zwykle wymagają {{usual}}.",
+    stoppedEarly:
+      "Bot {{bot}} został raz zatrzymany. Zużyte tokeny na to zadanie: {{used}}, dużo więcej, niż zwykle wymaga zadanie.",
+    handedUp: "{{bot}} kontynuuje od tego, co już zrobiono.",
+    goesOn: "Praca trwa od tego, co już zrobiono.",
+  },
   untouched: {
     line_one: "Od tygodnia nikt tego nie ruszał",
     line_few: "Od {{count}} tygodni nikt tego nie ruszał",
@@ -305,8 +317,10 @@ export const board: Translated = {
     reclaimed: "Odebrano Botowi",
     failed: "Nieudana próba: {{reason}}",
     failedPlain: "Nieudana próba",
+    failedRefused: "Usługa AI odrzuciła próbę: {{reason}}",
     gaveUp: "Zaprzestano prób: {{reason}}",
     gaveUpPlain: "Zaprzestano prób",
+    gaveUpRefused: "Zaprzestano prób, usługa AI odmawia: {{reason}}",
     waits: "Czeka na inne zadanie: {{reason}}",
     waitsPlain: "Czeka na inne zadanie",
     sentBack: "Odesłane po sprawdzeniu: {{reason}}",
@@ -368,6 +382,12 @@ export const board: Translated = {
     elsewhere: "Bot sprawdzający musi być na tym samym komputerze co zadanie.",
     lines: "Najpierw napisz, kiedy zadanie jest ukończone. Bez punktów nie ma czego sprawdzać.",
     checks: "Bot {{bot}} sprawdza je przed ukończeniem",
+    given: {
+      whole: "Wszystko, o co prosi zadanie, jest zrobione i nic nie pominięto.",
+      outside:
+        "To, co wychodzi na zewnątrz, jest poprawne i trafiło do właściwej osoby lub właściwego miejsca.",
+      numbers: "Każdą liczbę da się prześledzić do źródła, a sumy i jednostki się zgadzają.",
+    },
     unable:
       "Bot, który ma to sprawdzić, nie może teraz tego zrobić. W edycji wybierz innego albo nikogo.",
     how: "Jak to sprawdzono",
@@ -384,5 +404,6 @@ export const board: Translated = {
     asked: "Czeka na ciebie",
     loop: "Ciągle zatrzymuje się z tego samego powodu",
     failed: "Nie udało się ukończyć, zaprzestano prób",
+    refused: "Usługa AI odrzuciła pracę",
   },
 };

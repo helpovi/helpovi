@@ -161,15 +161,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Babu Bot ɗinku da ke da akwatin imel tukuna. Ku fara haɗa ɗaya.",
-      ask: "Babu Bot ɗinku da ke da akwatin imel tukuna. Ku nemi mai mallakar wannan wurin aiki ya haɗa ɗaya.",
+      ask: "Babu Bot ɗinku da ke da akwatin imel tukuna. Ku nemi mai mallaka ya ba ku ikon kula da ɗaya daga cikinsu, sannan ku haɗa naku.",
       open: "Buɗe haɗe-haɗe",
       notOwn:
         "Helpovi ba zai iya gane ko {{mailbox}} naku ne ba, kuma wanda ya shiga akwatin imel ne kaɗai zai iya ba da izinin karanta shi. Idan naku ne, ku cire shi a Haɗe-haɗe ku sake shiga da kanku.",
       notOwnAsk:
-        "Wani ne ya shiga akwatin imel da Bots ɗinku ke amfani da shi, kuma shi kaɗai zai iya ba da izinin karanta shi. Masu mallakar wannan wurin aiki ne ke haɗa akwatunan imel.",
+        "Wani ne ya shiga akwatin imel da Bots ɗinku ke amfani da shi, kuma shi kaɗai zai iya ba da izinin karanta shi. Ku nemi mai mallaka ya ba ku ikon kula da wani Bot, sannan ku haɗa naku.",
+      notOwnConnect:
+        "Wani ne ya shiga akwatin imel da Bots ɗinku ke amfani da shi, kuma shi kaɗai zai iya ba da izinin karanta shi. Ku haɗa naku a ƙarƙashin Haɗe-haɗe.",
       nameless:
         "Bot ɗinku na da akwatunan imel da dama. Ku ba {{mailbox}} suna a Haɗe-haɗe, don a karanta wanda ya dace.",
+      namelessAsk:
+        "Bot ɗinku na da akwatunan imel da yawa, kuma {{mailbox}} ba shi da suna. Ku cire shi a ƙasa, sannan ku sake haɗa shi da suna.",
       signIn: "Lokacin shiga na {{mailbox}} ya ƙare. Ku sake shiga a Haɗe-haɗe.",
+      signInAsk:
+        "Lokacin shiga {{mailbox}} ya ƙare. Don sake shiga, kuna buƙatar ikon kula da Bot ɗin. Ku nemi mai mallaka ya ba ku.",
     },
     reading: "Ana karanta tattaunawa har {{count}}. Kuna iya barin wannan shafin.",
     read_one: "An karanta tattaunawa {{count}} daga {{mailbox}}",

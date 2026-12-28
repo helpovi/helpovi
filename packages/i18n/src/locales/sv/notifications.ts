@@ -48,6 +48,9 @@ export const notifications: Translated = {
       down: "{{name}} har inte svarat på ett dygn",
       ending: "Inloggningen hos {{name}} går snart ut",
       endingBody: "Logga in igen så att Botarna kan fortsätta",
+      chats: "Meddelanden fungerar inte sedan uppdateringen av Hermes",
+      routines: "Rutiner körs inte sedan uppdateringen av Hermes",
+      chatsAndRoutines: "Meddelanden och rutiner fungerar inte sedan uppdateringen av Hermes",
       waits: "Kan inte köras förrän dess: {{names}}",
       waitsMore_one: "Kan inte köras förrän dess: {{names}} och {{count}} till",
       waitsMore_other: "Kan inte köras förrän dess: {{names}} och {{count}} till",
@@ -60,6 +63,11 @@ export const notifications: Translated = {
       body: "{{who}} ber dig låta den jobba igen",
       everyBot: "{{who}} ber dig låta Botarna jobba igen",
       hidden: "Någon ber dig låta arbetet fortsätta",
+    },
+    serverOff: {
+      title: "{{name}} har inte svarat sedan kl. {{time}}",
+      unnamed: "Ditt Helpovi har inte svarat sedan kl. {{time}}",
+      body: "Servern kan vara avstängd eller sakna internet.",
     },
     decisionTitle: "{{bot}} behöver ditt beslut",
     decision: "{{title}} · Rekommenderar: {{option}}",
@@ -246,6 +254,35 @@ export const notifications: Translated = {
       ownBotsNote: "De avgör själva när något inte kan vänta.",
       ownBotToggle: "Låt {{name}} ringa om något viktigt",
     },
+    serverOff: {
+      title: "När servern är avstängd",
+      toggle: "Säg till på min iPhone när servern är avstängd",
+      off: "Din iPhone eller iPad säger till när Helpovi inte har svarat på ungefär 17 minuter.",
+      on: "På. Din iPhone eller iPad säger till efter ungefär 17 minuter utan svar.",
+      starting: "På. Notistjänsten har inte tagit emot det första meddelandet än.",
+      noPhone:
+        "För det här behövs Helpovi-appen på en iPhone eller iPad, med notiser påslagna där.",
+      missing: "Notistjänsten för iPhone erbjuder inte det här än.",
+      unreachable: "Notistjänsten för iPhone svarar inte just nu.",
+      sleeps:
+        "Serverns dator kan gå i viloläge, och det ser ut som om den är avstängd. Håll den alltid vaken för att använda det här.",
+      keepAwake: "Håll datorn vaken",
+      about:
+        "När det här är på lämnar servern ett krypterat meddelande hos notistjänsten var femte minut. Tjänsten kan inte läsa det och ser bara att servern är igång.",
+      others:
+        "Android-telefoner, webbläsare och datorappen är tysta, eftersom deras notiser kommer från själva servern.",
+      loadError: "Det gick inte att ladda om det här är på.",
+    },
+  },
+  outage: {
+    off: "Servern var avstängd",
+    cut: "Servern var avskuren",
+    cutNote: "Den kunde inte nå notistjänsten, så din iPhone kan ha sagt att den var avstängd.",
+    missed: "Missade en körning:",
+    late: "Kördes sent:",
+    none: "Ingen rutin missades eller kördes mer än 15 minuter för sent.",
+    close: "OK",
+    closeFailed: "Det gick inte att spara. Försök igen.",
   },
   bot: {
     title: "Notiser",

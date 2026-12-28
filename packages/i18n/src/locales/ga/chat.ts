@@ -232,6 +232,7 @@ export const chat: Translated = {
       back: "D’fhill sé mar a bhí beartaithe: {{label}}",
       deadline: "Tá an t-am caite, níor tharla aon rud: {{label}}",
       gone: "Ní féidir leis seo tarlú a thuilleadh: {{label}}",
+      answered: "Freagraíodh níos déanaí: {{label}}",
     },
   },
   carry: {
@@ -254,6 +255,11 @@ export const chat: Translated = {
         "Chuir atosú isteach air. B’fhéidir go ndearnadh an chéim dheireanach cheana: {{step}}. Seiceáil í ar dtús, ansin beidh {{name}} in ann leanúint ar aghaidh.",
       gaveUp:
         "Chuir atosuithe isteach ar an bhfreagra seo arís agus arís eile, mar sin d’éirigh {{name}} as.",
+    },
+    announced: {
+      goesOn:
+        "D’ainmnigh {{name}} an chéad chéim eile agus stop. Leanfar ar aghaidh uaidh féin i gceann nóiméid.",
+      stopped: "Stopadh é sula raibh sé críochnaithe.",
     },
   },
   backup: {
@@ -332,6 +338,7 @@ export const chat: Translated = {
     decision: "Rinneadh cinneadh",
     answer: "Tarraingíodh freagra siar",
     carry: "Ag leanúint ar aghaidh leis an bhfreagra a stopadh",
+    announced: "Lean sé ar aghaidh uaidh féin",
     wait: "Tháinig deireadh le fanacht sa chomhrá seo",
     mail: "Tháinig ríomhphost isteach",
     plan: "Tá gach cuid de phlean stoptha",
@@ -359,6 +366,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Theip air",
+    refused: "Dhiúltaigh an tseirbhís AI don rith seo",
     noResult: "Críochnaithe gan toradh",
     needsYou_one: "Ag fanacht leat: {{count}}",
     needsYou_two: "Ag fanacht leat: {{count}}",
@@ -382,6 +390,7 @@ export const chat: Translated = {
     untitled: "Cinneadh",
     result: "Toradh",
     reason: "Teachtaireacht ó Hermes: {{reason}}",
+    refusedReason: "Teachtaireacht ón tseirbhís AI: {{reason}}",
     openRoutine: "Oscail an gnáthamh",
     gone: "Ní féidir mionsonraí an reatha seo a léamh a thuilleadh.",
   },
@@ -1186,6 +1195,11 @@ export const chat: Translated = {
     board: "Oscail an clár",
   },
   tray: {
+    waits_one: "Ceann amháin ag fanacht",
+    waits_two: "{{count}} cheann ag fanacht",
+    waits_few: "{{count}} cinn ag fanacht",
+    waits_many: "{{count}} gcinn ag fanacht",
+    waits_other: "{{count}} ceann ag fanacht",
     lead: "Ceannaire",
     leadsTeam_one: "I gceannas ar bhall foirne amháin",
     leadsTeam_two: "I gceannas ar {{count}} bhall foirne",

@@ -171,16 +171,22 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Nevienam no jūsu Botiem vēl nav pastkastes. Vispirms savienojiet vienu.",
-      ask: "Nevienam no jūsu Botiem vēl nav pastkastes. Palūdziet šīs darbvietas īpašniekam to savienot.",
+      ask: "Nevienam no jūsu Botiem vēl nav pastkastes. Palūdziet īpašniekam tiesības pārvaldīt vienu no tiem un tad savienojiet savu.",
       open: "Atvērt savienojumus",
       notOwn:
         "Helpovi nevar noteikt, ka {{mailbox}} ir jūsu, un tikai cilvēks, kas pierakstījās pastkastē, drīkst ļaut to lasīt. Ja tā ir jūsu, noņemiet to sadaļā „Savienojumi” un pierakstieties vēlreiz paši.",
       notOwnAsk:
-        "Pastkastē, ko izmanto jūsu Boti, pierakstījās kāds cits, un tikai tas cilvēks drīkst ļaut to lasīt. Pastkastes savieno šīs darbvietas īpašnieki.",
+        "Pastkastē, ko izmanto jūsu Boti, pierakstījās kāds cits, un tikai tas cilvēks drīkst ļaut to lasīt. Palūdziet īpašniekam tiesības pārvaldīt Botu un tad savienojiet savu.",
+      notOwnConnect:
+        "Pastkastē, ko izmanto jūsu Boti, pierakstījās kāds cits, un tikai tas cilvēks drīkst ļaut to lasīt. Savienojiet savu lapā „Savienojumi”.",
       nameless:
         "Jūsu Botam ir vairākas pastkastes. Sadaļā „Savienojumi” dodiet nosaukumu pastkastei {{mailbox}}, lai tiktu lasīta pareizā.",
+      namelessAsk:
+        "Jūsu Botam ir vairākas pastkastes, un pastkastei {{mailbox}} nav nosaukuma. Noņemiet to zemāk un savienojiet vēlreiz ar nosaukumu.",
       signIn:
         "Pierakstīšanās pastkastē {{mailbox}} ir beigusies. Pierakstieties vēlreiz sadaļā „Savienojumi”.",
+      signInAsk:
+        "Pierakstīšanās pastkastē {{mailbox}} ir beigusies. Lai pierakstītos vēlreiz, vajag tiesības pārvaldīt Botu. Palūdziet tās īpašniekam.",
     },
     reading_zero: "Lasa līdz {{count}} sarakstēm. Šo lapu varat atstāt.",
     reading_one: "Lasa līdz {{count}} sarakstei. Šo lapu varat atstāt.",

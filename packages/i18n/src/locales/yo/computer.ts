@@ -197,6 +197,14 @@ export const computer: Translated = {
     refused: "Hermes kò gbà á: {{reason}}",
     failed: "Ibi tí {{name}} ti ń mú àṣẹ ṣiṣẹ́ kò yí padà. Tún gbìyànjú.",
   },
+  openBrowser: {
+    title: "A lè dé sáfà nípasẹ̀ {{name}}",
+    text: "Àwọn àṣẹ {{name}} ń ṣiṣẹ́ lọ́tọ̀ sí sáfà, àmọ́ kóòdù inú aṣàwákiri rẹ̀ ń ṣiṣẹ́ lórí sáfà fúnra rẹ̀. Nípasẹ̀ {{name}}, {{people}} lè ka ohun tí sáfà lè kà: ìtàkùrọ̀sọ àti kọ́kọ́rọ́ àwọn Bot mìíràn, àti dátà Helpovi. Tí o kò bá fẹ́ bẹ́ẹ̀, yí ẹni tó ń lò ó padà tàbí kí o pa aṣàwákiri rẹ̀.",
+    person:
+      "Kóòdù inú aṣàwákiri àwọn Bot wọ̀nyí ń ṣiṣẹ́ lórí sáfà fúnra rẹ̀: {{bots}}. Nípasẹ̀ wọn, {{person}} lè ka ohun tí sáfà lè kà: ìtàkùrọ̀sọ àti kọ́kọ́rọ́ àwọn Bot mìíràn, àti dátà Helpovi. Tí o kò bá fẹ́ bẹ́ẹ̀, yí ohun tí {{person}} lè ṣe pẹ̀lú wọn padà tàbí kí o pa aṣàwákiri wọn.",
+    access: "Yí ẹni tó ń lò ó padà",
+    tools: "Ṣí àwọn irinṣẹ́ rẹ̀",
+  },
   details: {
     title: "Ẹ̀kúnrẹ́rẹ́",
     size: "Ìwọ̀n ojú ẹ̀rọ",

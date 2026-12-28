@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "답변 입력",
     send: "보내기",
     skip: "건너뛰기",
+    stillOpen: "아직 답변 전",
+    letGo: "질문이 종료되었어요.",
+    open: "{{name}}의 아직 답변하지 않은 질문",
   },
   secret: {
     title: "{{name}} 봇에 키가 필요해요",

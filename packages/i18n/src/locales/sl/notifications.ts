@@ -52,6 +52,9 @@ export const notifications: Translated = {
       down: "{{name}} se ne odziva že en dan",
       ending: "Prijava v storitev {{name}} kmalu poteče",
       endingBody: "Znova se prijavite, da bodo Boti lahko nadaljevali",
+      chats: "Sporočila od posodobitve Hermesa ne delujejo",
+      routines: "Rutine od posodobitve Hermesa ne tečejo",
+      chatsAndRoutines: "Sporočila in rutine od posodobitve Hermesa ne delujejo",
       waits: "Do takrat ne morejo delati: {{names}}",
       waitsMore_one: "Do takrat ne morejo delati: {{names}} in še {{count}}",
       waitsMore_two: "Do takrat ne morejo delati: {{names}} in še {{count}}",
@@ -66,6 +69,11 @@ export const notifications: Translated = {
       body: "{{who}} vas prosi, da mu spet dovolite delati",
       everyBot: "{{who}} vas prosi, da Botom spet dovolite delati",
       hidden: "Nekdo vas prosi, da dovolite nadaljevanje dela",
+    },
+    serverOff: {
+      title: "{{name}} se ne odziva od {{time}}",
+      unnamed: "Vaš Helpovi se ne odziva od {{time}}",
+      body: "Strežnik je morda izklopljen ali brez interneta.",
     },
     decisionTitle: "{{bot}} čaka na vašo odločitev",
     decision: "{{title}} · Predlog: {{option}}",
@@ -270,6 +278,35 @@ export const notifications: Translated = {
       ownBotsNote: "Sami presodijo, da zadeva ne more počakati.",
       ownBotToggle: "Klici Bota {{name}} ob pomembni zadevi",
     },
+    serverOff: {
+      title: "Ko je strežnik izklopljen",
+      toggle: "Sporoči mojemu iPhonu, ko je strežnik izklopljen",
+      off: "Vaš iPhone ali iPad to sporoči, ko se Helpovi približno 17 minut ne odzove.",
+      on: "Vklopljeno. Vaš iPhone ali iPad to sporoči po približno 17 minutah brez odziva.",
+      starting: "Vklopljeno. Storitev za obvestila še ni prejela prvega sporočila.",
+      noPhone: "Za to potrebujete aplikacijo Helpovi na iPhonu ali iPadu z vklopljenimi obvestili.",
+      missing: "Storitev za obvestila za iPhone tega še ne ponuja.",
+      unreachable: "Storitev za obvestila za iPhone se trenutno ne odziva.",
+      sleeps:
+        "Računalnik s strežnikom lahko preide v spanje, kar je videti enako, kot da je izklopljen. Za to ga imejte vedno budnega.",
+      keepAwake: "Ohrani računalnik buden",
+      about:
+        "Dokler je to vklopljeno, vaš strežnik vsakih pet minut pusti šifrirano sporočilo v storitvi za obvestila. Storitev ga ne more prebrati in vidi le, da strežnik deluje.",
+      others:
+        "Telefoni Android, brskalniki in namizna aplikacija ne sporočijo nič, ker njihova obvestila prihajajo s samega strežnika.",
+      loadError: "Ni bilo mogoče naložiti, ali je to vklopljeno.",
+    },
+  },
+  outage: {
+    off: "Strežnik je bil izklopljen",
+    cut: "Strežnik je bil brez povezave",
+    cutNote:
+      "Ni mogel doseči storitve za obvestila, zato je vaš iPhone morda sporočil, da je izklopljen.",
+    missed: "Zamujen zagon:",
+    late: "Pozen zagon:",
+    none: "Nobena rutina ni bila zamujena in nobena ni kasnila več kot 15 minut.",
+    close: "V redu",
+    closeFailed: "Tega ni bilo mogoče shraniti. Poskusite znova.",
   },
   bot: {
     title: "Obvestila",

@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Không đánh dấu chưa đọc được. Hãy thử lại.",
   markedUnread: "đã đánh dấu chưa đọc",
   more: "Tùy chọn khác cho {{name}}",
+  teamLead: "Đội trưởng: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Đang suy nghĩ…",

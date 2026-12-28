@@ -899,6 +899,20 @@ export const settings: Translated = {
         "Seva hii haijapata taarifa mpya ya masasisho kwa muda mrefu. Angalia sababu kwenye Mipangilio > Seva.",
     },
   },
+  hermesCheck: {
+    works: "Imekaguliwa: ujumbe na utaratibu vinafanya kazi",
+    chats: "Imekaguliwa: utaratibu unafanya kazi, ujumbe hapana",
+    routines: "Imekaguliwa: ujumbe unafanya kazi, utaratibu hapana",
+    chatsAndRoutines: "Imekaguliwa: ujumbe na utaratibu havifanyi kazi",
+    waiting: "Ujumbe na utaratibu vitajaribiwa hivi karibuni",
+    running: "Inajaribu ujumbe na utaratibu…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, ilikaguliwa: {{when}}",
+    messageSaid: "Ujumbe kutoka Hermes kuhusu ujumbe: {{reason}}",
+    routineSaid: "Ujumbe kutoka Hermes kuhusu utaratibu: {{reason}}",
+    next: "Kazi zinazozuiwa na hili zinasubiri. Unaweza kuangalia tena kwenye Kwa ajili yako.",
+    cost: "Baada ya kila sasisho la Hermes, Bot wako mkuu hupokea ujumbe mmoja mfupi na kuendesha utaratibu mmoja ambao hautumi chochote. Kila kimoja hugharimu jibu moja dogo.",
+  },
   hermesUpdate: {
     start: "Sasisha",
     startUntested: "Sasisha hata hivyo",
@@ -974,6 +988,38 @@ export const settings: Translated = {
     done: "Nimeelewa",
     open: "Fungua",
     notes: {
+      newName: {
+        title: "Novogent sasa ni Helpovi",
+        body: "Ni jina tu lililobadilika. Bot wako, magumzo, faili na mipangilio ni vilevile. Kwenye simu, sakinisha programu ya Helpovi na uingie tena.",
+      },
+      botsAfterRestart: {
+        title: "Bot hurudi baada ya kuanzisha upya",
+        body: "Kuanzisha upya au sasisho la mfumo wa kompyuta kungeweza kuwafanya Bot wote wasipatikane. Sasa Bot wako hubaki wameunganishwa.",
+      },
+      nextStep: {
+        title: "Lengo lililobaki nyuma hupata hatua inayofuata",
+        body: "Bot anayewajibika kwa lengo hutafuta kazi ya kulisogeza mbele, au anakuuliza. Unaweza kulichukua lengo wakati wowote.",
+      },
+      secondLook: {
+        title: "Kazi muhimu hukaguliwa mara ya pili",
+        body: "Bot mwingine hukagua takwimu ambazo watu huzitegemea na barua zinazotoka nje ya kampuni kabla kazi haijakamilika. Unaweza kuondoa ukaguzi huo kwenye kazi.",
+      },
+      leftToBot: {
+        title: "Acha kujibu swali lilelile",
+        body: "Baada ya ndiyo tano za moja kwa moja kwa aina moja ya swali, Kwa ajili yako inapendekeza kumwachia Bot kwa siku 90.",
+      },
+      undoInChat: {
+        title: "Tendua badiliko la faili ndani ya gumzo",
+        body: "Tendua sasa iko kando ya jibu lililobadilisha faili au ukurasa.",
+      },
+      asksLess: {
+        title: "Angalia kama Bot wanakuuliza kidogo",
+        body: "Wiki kwa wiki, angalia Bot aliuliza maswali mangapi na kazi zake ngapi zilirudishwa.",
+      },
+      phoneCatchesUp: {
+        title: "Programu ya simu inafanya mengi zaidi",
+        body: "Panga kadi, anzisha taratibu kwa matukio, dhibiti watu, barua pepe na kumbukumbu, na uandike maoni kwenye faili ukiwa kwenye simu yako.",
+      },
       quietTopics: {
         title: "Mada zilizo kimya hujiweka kwenye nyaraka",
         body: "Mada ambayo hakuna aliyeiandikia kwa siku 30 huhamia kwenye nyaraka. Zilizobandikwa juu na zenye kazi zilizo wazi hubaki. Andika kwenye mada iliyo kwenye nyaraka nayo itarudi.",

@@ -86,7 +86,10 @@ export const connections: Translated = {
       unavailable: "Arjen sovellukset ovat pois käytöstä tässä Hermeksessä.",
       signIn:
         "Nous Research pyytää ensin kirjautumisen. Yhdistä Nous Research -tili Asetusten Mallit-sivulla ja yritä uudelleen.",
+      signInAsk:
+        "Nous Research pyytää ensin kirjautumista, jonka voi tehdä vain omistaja. Pyydä omistajaa yhdistämään Nous Research -tili asetusten sivulla ”Mallit” ja yritä sitten uudelleen.",
       nameTaken: "Tämä nimi on jo toisella tilillä. Valitse toinen.",
+      busy: "Joku muu kirjautuu juuri nyt tähän sovellukseen. Yritä uudelleen noin kymmenen minuutin kuluttua.",
       failed: "Se ei onnistunut. Yritä hetken kuluttua uudelleen.",
     },
     accounts: "Tilit",
@@ -120,6 +123,19 @@ export const connections: Translated = {
       change: "Muuttaa",
       delete: "Poistaa",
       maybe: "Saattaa muuttaa",
+    },
+    own: {
+      connect: "Yhdistä postilaatikkoni",
+      title: "Kuka voi käyttää postilaatikkoasi",
+      who: "Jos yhdistät sen tässä, omistajat voivat nähdä postilaatikon ja käyttää sitä. Niin voivat myös kaikki, jotka saavat käyttää {{name}}-bottia tai muuta saman tietokoneen Bottia, sekä nämä Botit itse. Botin kautta he voivat lukea sähköpostisi ja lähettää viestejä sinun nimissäsi.",
+      off: "Sinä ja omistajat voitte poistaa sen milloin tahansa. Löydät sen täältä ja asetuksista, ”Miten kirjoitat”.",
+      goOn: "Jatka kirjautumiseen",
+      leave: "Jätä sikseen",
+      list: "Yhdistämäsi postilaatikot",
+      unread:
+        "Yhdistämääsi postilaatikkoa ei voi juuri nyt lukea, joten se saattaa puuttua täältä.",
+      listNote:
+        "Omistajat, kaikki saman tietokoneen Bottia käyttävät ja nämä Botit voivat käyttää niitä.",
     },
     direct:
       "Sovelluksen {{app}} voi yhdistää myös ilman Nous Researchia, vain tälle Botille: {{name}}.",

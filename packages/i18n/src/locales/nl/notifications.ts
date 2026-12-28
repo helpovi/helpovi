@@ -48,6 +48,9 @@ export const notifications: Translated = {
       down: "{{name}} antwoordt al een dag niet",
       ending: "De inlog bij {{name}} eindigt binnenkort",
       endingBody: "Log opnieuw in zodat de Bots door kunnen",
+      chats: "Sinds de update van Hermes werken berichten niet",
+      routines: "Sinds de update van Hermes worden routines niet uitgevoerd",
+      chatsAndRoutines: "Sinds de update van Hermes werken berichten en routines niet",
       waits: "Kunnen tot dan niet draaien: {{names}}",
       waitsMore_one: "Kunnen tot dan niet draaien: {{names}} en nog {{count}}",
       waitsMore_other: "Kunnen tot dan niet draaien: {{names}} en nog {{count}}",
@@ -60,6 +63,11 @@ export const notifications: Translated = {
       body: "{{who}} vraagt je om weer te laten werken",
       everyBot: "{{who}} vraagt je om de Bots weer te laten werken",
       hidden: "Iemand vraagt je om werk door te laten gaan",
+    },
+    serverOff: {
+      title: "{{name}} antwoordt niet sinds {{time}}",
+      unnamed: "Je Helpovi antwoordt niet sinds {{time}}",
+      body: "De server staat misschien uit of heeft geen internet.",
     },
     decisionTitle: "{{bot}} wacht op je beslissing",
     decision: "{{title}} · Advies: {{option}}",
@@ -256,6 +264,35 @@ export const notifications: Translated = {
       ownBotsNote: "Ze bepalen zelf wanneer iets niet kan wachten.",
       ownBotToggle: "{{name}} mag bellen over iets belangrijks",
     },
+    serverOff: {
+      title: "Als de server uit staat",
+      toggle: "Mijn iPhone waarschuwen als de server uit staat",
+      off: "Je iPhone of iPad meldt het als Helpovi ongeveer 17 minuten niet heeft geantwoord.",
+      on: "Aan. Je iPhone of iPad meldt het na ongeveer 17 minuten zonder antwoord.",
+      starting: "Aan. De meldingsdienst heeft het eerste bericht nog niet aangenomen.",
+      noPhone: "Hiervoor is de Helpovi-app op een iPhone of iPad nodig, met meldingen daar aan.",
+      missing: "De meldingsdienst voor iPhones biedt dit nog niet aan.",
+      unreachable: "De meldingsdienst voor iPhones antwoordt nu niet.",
+      sleeps:
+        "De computer van de server kan in de slaapstand gaan, en dat lijkt op uit staan. Houd hem altijd wakker om dit te gebruiken.",
+      keepAwake: "Computer wakker houden",
+      about:
+        "Zolang dit aan staat, laat je server elke vijf minuten een versleuteld bericht achter bij de meldingsdienst. De dienst kan het niet lezen en ziet alleen dat je server draait.",
+      others:
+        "Android-telefoons, browsers en de desktopapp blijven stil, omdat hun meldingen van de server zelf komen.",
+      loadError: "Het is niet gelukt om te laden of dit aan staat.",
+    },
+  },
+  outage: {
+    off: "De server stond uit",
+    cut: "De server was afgesneden",
+    cutNote:
+      "De server kon de meldingsdienst niet bereiken, dus je iPhone heeft misschien gemeld dat die uit stond.",
+    missed: "Uitvoering gemist:",
+    late: "Te laat uitgevoerd:",
+    none: "Geen enkele routine is gemist of meer dan 15 minuten te laat uitgevoerd.",
+    close: "OK",
+    closeFailed: "Opslaan is niet gelukt. Probeer het opnieuw.",
   },
   bot: {
     title: "Meldingen",

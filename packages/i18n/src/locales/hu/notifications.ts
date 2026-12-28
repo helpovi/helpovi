@@ -48,6 +48,9 @@ export const notifications: Translated = {
       down: "{{name}} egy napja nem válaszol",
       ending: "{{name}} bejelentkezése hamarosan lejár",
       endingBody: "Jelentkezz be újra, hogy a Botok tovább dolgozhassanak",
+      chats: "A Hermes frissítése óta nem működnek az üzenetek",
+      routines: "A Hermes frissítése óta nem futnak a rutinok",
+      chatsAndRoutines: "A Hermes frissítése óta nem működnek az üzenetek és a rutinok",
       waits: "Addig nem futhat: {{names}}",
       waitsMore_one: "Addig nem futhat: {{names}} és még {{count}}",
       waitsMore_other: "Addig nem futhat: {{names}} és még {{count}}",
@@ -60,6 +63,11 @@ export const notifications: Translated = {
       body: "{{who}} kéri, hogy engedd újra dolgozni",
       everyBot: "{{who}} kéri, hogy engedd újra dolgozni a Botokat",
       hidden: "Valaki kéri, hogy engedd tovább a munkát",
+    },
+    serverOff: {
+      title: "{{name}} {{time}} óta nem válaszol",
+      unnamed: "A Helpovid {{time}} óta nem válaszol",
+      body: "A szervere ki lehet kapcsolva, vagy nincs internetje.",
     },
     decisionTitle: "{{bot}} a döntésedre vár",
     decision: "{{title}} · Javaslata: {{option}}",
@@ -253,6 +261,35 @@ export const notifications: Translated = {
       ownBotsNote: "Maguk döntik el, mi az, ami nem várhat.",
       ownBotToggle: "{{name}} felhívhat fontos dolog miatt",
     },
+    serverOff: {
+      title: "Ha a szerver ki van kapcsolva",
+      toggle: "Szólj az iPhone-omon, ha a szerver ki van kapcsolva",
+      off: "Az iPhone-od vagy iPaded szól, ha a Helpovi körülbelül 17 percig nem válaszol.",
+      on: "Bekapcsolva. Az iPhone-od vagy iPaded körülbelül 17 percnyi válasz nélküli idő után szól.",
+      starting: "Bekapcsolva. Az értesítési szolgáltatás még nem kapta meg az első üzenetet.",
+      noPhone: "Ehhez a Helpovi alkalmazás kell iPhone-on vagy iPaden, bekapcsolt értesítésekkel.",
+      missing: "Az iPhone-értesítési szolgáltatás ezt még nem kínálja.",
+      unreachable: "Az iPhone-értesítési szolgáltatás most nem válaszol.",
+      sleeps:
+        "A szerver számítógépe alvó állapotba léphet, ami ugyanúgy látszik, mintha ki lenne kapcsolva. A használathoz tartsd mindig ébren.",
+      keepAwake: "Számítógép ébren tartása",
+      about:
+        "Amíg ez be van kapcsolva, a szervered ötpercenként titkosított üzenetet hagy az értesítési szolgáltatásnál. A szolgáltatás nem tudja elolvasni, csak azt látja, hogy a szerver fut.",
+      others:
+        "Az Android telefonok, a böngészők és az asztali alkalmazás nem szólnak, mert az értesítéseik magától a szervertől jönnek.",
+      loadError: "Nem sikerült betölteni, hogy ez be van-e kapcsolva.",
+    },
+  },
+  outage: {
+    off: "A szerver ki volt kapcsolva",
+    cut: "A szerver el volt vágva",
+    cutNote:
+      "Nem érte el az értesítési szolgáltatást, ezért az iPhone-od talán azt jelezte, hogy ki volt kapcsolva.",
+    missed: "Kimaradt futás:",
+    late: "Késve futott:",
+    none: "Egyetlen rutin sem maradt ki, és egyik sem késett 15 percnél többet.",
+    close: "Rendben",
+    closeFailed: "Nem sikerült menteni. Próbáld újra.",
   },
   bot: {
     title: "Értesítések",

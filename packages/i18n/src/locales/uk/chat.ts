@@ -214,6 +214,7 @@ export const chat: Translated = {
       back: "Повернення за планом: {{label}}",
       deadline: "Час вийшов, нічого не сталося: {{label}}",
       gone: "Це вже не може статися: {{label}}",
+      answered: "Відповідь дано пізніше: {{label}}",
     },
   },
   carry: {
@@ -234,6 +235,10 @@ export const chat: Translated = {
       uncertain:
         "Перервано перезапуском. Останній крок міг уже виконатися: {{step}}. Спершу перевірте його, потім {{name}} продовжить.",
       gaveUp: "Перезапуски знову й знову переривали цю відповідь, тому {{name}} більше не пробує.",
+    },
+    announced: {
+      goesOn: "{{name}} називає наступний крок і зупиняється. За мить робота продовжиться сама.",
+      stopped: "Зупинено до завершення.",
     },
   },
   backup: {
@@ -302,6 +307,7 @@ export const chat: Translated = {
     decision: "Рішення ухвалено",
     answer: "Відповідь відкликано",
     carry: "Продовжує зупинену відповідь",
+    announced: "Робота продовжилася сама",
     wait: "Очікування в цьому чаті закінчилося",
     mail: "Прийшов лист",
     plan: "Усі частини плану зупинилися",
@@ -328,6 +334,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Не вдалося",
+    refused: "Сервіс ШІ відхилив цей запуск",
     noResult: "Завершено без результату",
     needsYou_one: "Чекає на вас: {{count}}",
     needsYou_few: "Чекають на вас: {{count}}",
@@ -350,6 +357,7 @@ export const chat: Translated = {
     untitled: "Рішення",
     result: "Результат",
     reason: "Відповідь Hermes: {{reason}}",
+    refusedReason: "Відповідь сервісу ШІ: {{reason}}",
     openRoutine: "Відкрити сценарій",
     gone: "Подробиці цього запуску вже недоступні.",
   },
@@ -1099,6 +1107,10 @@ export const chat: Translated = {
     board: "Відкрити дошку",
   },
   tray: {
+    waits_one: "{{count}} чекає",
+    waits_few: "{{count}} чекають",
+    waits_many: "{{count}} чекають",
+    waits_other: "{{count}} чекають",
     lead: "Керівник команди",
     leadsTeam_one: "Керує командою: {{count}} учасник",
     leadsTeam_few: "Керує командою: {{count}} учасники",

@@ -199,6 +199,14 @@ export const computer: Translated = {
     refused: "Hermes godtog det inte: {{reason}}",
     failed: "Det gick inte att ändra var {{name}} kör kommandon. Försök igen.",
   },
+  openBrowser: {
+    title: "Det går att nå servern genom {{name}}",
+    text: "Kommandona från {{name}} körs skilt från servern, men kod i webbläsaren för {{name}} körs på själva servern. Genom {{name}} skulle {{people}} kunna läsa det som servern kan läsa: andra Botars chattar och nycklar och data från Helpovi. Om du inte vill det, ändra vem som använder Boten eller stäng av webbläsaren.",
+    person:
+      "Kod i webbläsaren för de här Botarna körs på själva servern: {{bots}}. Genom dem skulle {{person}} kunna läsa det som servern kan läsa: andra Botars chattar och nycklar och data från Helpovi. Om du inte vill det, ändra vad {{person}} får göra med dem eller stäng av deras webbläsare.",
+    access: "Ändra vem som använder",
+    tools: "Öppna verktygen",
+  },
   details: {
     title: "Detaljer",
     size: "Skärmstorlek",

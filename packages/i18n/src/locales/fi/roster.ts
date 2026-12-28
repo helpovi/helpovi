@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Lukemattomaksi merkintä ei onnistunut. Yritä uudelleen.",
   markedUnread: "merkitty lukemattomaksi",
   more: "{{name}}: lisää toimintoja",
+  teamLead: "Tiimin vetäjä: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Miettii…",

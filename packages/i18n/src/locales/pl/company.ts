@@ -147,6 +147,7 @@ export const company: Translated = {
         other: "Zatrzymane, czeka na ciebie",
         loop: "Ciągle zatrzymuje się z tego samego powodu",
         failed: "Nie udało się ukończyć, zaprzestano prób",
+        refused: "Usługa AI odrzuciła pracę",
       },
       nobody: "Nieprzydzielone",
       answerLabel: "Twoja odpowiedź: {{title}}",
@@ -998,7 +999,7 @@ export const company: Translated = {
     work: {
       byKind: "Według rodzaju pracy",
       byKindFooter:
-        "Inne to to, czego nie można przypisać do czatu, rutyny, zadania ani grupy, na przykład pamięć i aplikacje.",
+        "„Inne” to to, czego nie da się przypisać do czatu, rutyny, zadania ani grupy, na przykład pamięć, aplikacje i sprawdzenie po aktualizacji Hermesa, które kosztuje tyle co jedna krótka wiadomość i jedno krótkie uruchomienie rutyny.",
       kinds: {
         chats: "Czaty",
         routines: "Rutyny",
@@ -1009,6 +1010,8 @@ export const company: Translated = {
       top: "Co kosztowało najwięcej",
       loadError: "Nie można wczytać kosztu pracy.",
       private: "Prywatna rozmowa",
+      hermesCheck: "Sprawdzenie po aktualizacji Hermesa",
+      causeHermesCheck: "sprawdzenie po aktualizacji Hermesa",
       unnamed: {
         chat: "Twój czat",
         topic: "Temat bez nazwy",
@@ -1365,6 +1368,26 @@ export const company: Translated = {
       saved: "Zapisano stan. Możesz to cofnąć w historii zmian.",
       cleared: "O stanie znów decyduje liczba.",
       failed: "Nie udało się zapisać stanu. Spróbuj ponownie.",
+    },
+    step: {
+      idle: "Gdy ten cel zostaje w tyle lub nie ma w nim pracy, Bot szuka następnego kroku.",
+      looking: "{{bot}} szuka następnego kroku.",
+      lookingSomebody: "Jeden z Botów szuka następnego kroku.",
+      needs: "{{bot}} potrzebuje twojej pomocy, żeby dalej szukać następnego kroku.",
+      open: "Otwórz zadanie",
+      waits: "Boty sprawdzą ponownie: {{date}}.",
+      left: "Ten cel prowadzi {{name}} · {{time}}",
+      stopped: "Nikt nie znalazł następnego kroku",
+      stoppedOf: "Nikt nie znalazł następnego kroku dla celu „{{goal}}”",
+      stoppedText:
+        "Boty sprawdziły trzy razy i nie przekazały żadnej pracy. Zmień cel, dodaj do niego pracę albo zajmij się nim samodzielnie.",
+      openGoal: "Otwórz cel",
+      leave: "Zostaw ten cel mnie",
+      giveBack: "Oddaj go Botom",
+      leftToast:
+        "Teraz ten cel prowadzisz ty. Żaden Bot nie będzie szukał dla niego następnego kroku.",
+      backToast: "Boty znów szukają następnego kroku dla tego celu.",
+      failed: "Nie udało się zapisać. Spróbuj ponownie.",
     },
     from: "Źródło: {{file}}",
     readBy: "Odczyt: {{bot}} · {{time}}",
@@ -1736,6 +1759,7 @@ export const company: Translated = {
     goalUndo: "{{name}} cofa zmianę celu „{{goal}}”",
     goalValues: "Docelowo: {{target}} {{unit}}",
     goalHand: "{{state}}, ustawione ręcznie: {{note}}",
+    goalLeft: "zajmuje się tym człowiek",
     projectCreated: "{{name}} dodaje projekt „{{project}}”",
     project: "{{name}} zmienia nazwę projektu „{{project}}”",
     projectArchived: "{{name}} usuwa projekt „{{project}}”",

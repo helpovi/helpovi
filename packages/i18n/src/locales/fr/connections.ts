@@ -90,7 +90,10 @@ export const connections: Translated = {
       unavailable: "Les applis du quotidien sont désactivées dans cette installation d’Hermes.",
       signIn:
         "Nous Research demande d’abord une connexion. Connectez un compte Nous Research sur la page Modèles des Paramètres, puis réessayez.",
+      signInAsk:
+        "Nous Research demande d’abord une connexion, que seul un propriétaire peut faire. Demandez à l’un d’eux de connecter un compte Nous Research à la page Modèles des Paramètres, puis réessayez.",
       nameTaken: "Un autre compte porte déjà ce nom. Choisissez-en un autre.",
+      busy: "Quelqu’un d’autre se connecte à cette appli en ce moment. Réessayez dans une dizaine de minutes.",
       failed: "Impossible de le faire. Réessayez dans un instant.",
     },
     accounts: "Comptes",
@@ -124,6 +127,19 @@ export const connections: Translated = {
       change: "Modifie",
       delete: "Supprime",
       maybe: "Peut modifier des choses",
+    },
+    own: {
+      connect: "Connecter ma boîte mail",
+      title: "Qui peut utiliser votre boîte mail",
+      who: "Si vous la connectez ici, les propriétaires peuvent la voir et l’utiliser. Il en va de même pour quiconque peut utiliser {{name}} ou un autre Bot sur le même ordinateur, et pour ces Bots eux-mêmes. Par un Bot, ils peuvent lire vos e-mails et en envoyer en votre nom.",
+      off: "Vous et les propriétaires pouvez la retirer à tout moment. Elle se trouve ici et dans Paramètres, Votre façon d’écrire.",
+      goOn: "Passer à la connexion",
+      leave: "Laisser",
+      list: "Boîtes mail que vous avez connectées",
+      unread:
+        "Une boîte mail que vous avez connectée est illisible pour le moment, elle peut donc manquer ici.",
+      listNote:
+        "Les propriétaires, quiconque peut utiliser un Bot sur le même ordinateur et ces Bots peuvent les utiliser.",
     },
     direct: "{{app}} peut aussi se connecter sans Nous Research, pour {{name}} uniquement.",
     directOpen: "Connecter directement",

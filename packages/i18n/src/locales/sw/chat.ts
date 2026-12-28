@@ -219,6 +219,7 @@ export const chat: Translated = {
       back: "Amerudi kama ilivyopangwa: {{label}}",
       deadline: "Muda umekwisha, hakuna kilichotokea: {{label}}",
       gone: "Hili haliwezi kutokea tena: {{label}}",
+      answered: "Limejibiwa baadaye: {{label}}",
     },
   },
   carry: {
@@ -240,6 +241,11 @@ export const chat: Translated = {
         "Limekatizwa na kuanzishwa upya. Huenda hatua ya mwisho tayari ilikamilika: {{step}}. Iangalie kwanza, kisha {{name}} anaweza kuendelea.",
       gaveUp:
         "Kuanzishwa upya kulikatiza jibu hili tena na tena, kwa hiyo {{name}} ameacha kujaribu.",
+    },
+    announced: {
+      goesOn:
+        "{{name}} alitaja hatua inayofuata kisha akasimama. Ataendelea mwenyewe baada ya muda mfupi.",
+      stopped: "Ilisimama kabla ya kukamilika.",
     },
   },
   backup: {
@@ -301,6 +307,7 @@ export const chat: Translated = {
     decision: "Uamuzi umefanywa",
     answer: "Jibu limebatilishwa",
     carry: "Anaendeleza jibu lililosimama",
+    announced: "Iliendelea yenyewe",
     wait: "Kusubiri kwenye gumzo hili kumeisha",
     mail: "Barua pepe imeingia",
     plan: "Kila sehemu ya mpango imesimama",
@@ -325,6 +332,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Imeshindwa",
+    refused: "Huduma ya akili bandia ilikataa mara hii",
     noResult: "Imeisha bila matokeo",
     needsYou_one: "Yanayokusubiri: {{count}}",
     needsYou_other: "Yanayokusubiri: {{count}}",
@@ -345,6 +353,7 @@ export const chat: Translated = {
     untitled: "Uamuzi",
     result: "Matokeo",
     reason: "Ujumbe kutoka Hermes: {{reason}}",
+    refusedReason: "Ujumbe kutoka huduma ya akili bandia: {{reason}}",
     openRoutine: "Fungua utaratibu",
     gone: "Maelezo ya mara hii hayapatikani tena.",
   },
@@ -1056,6 +1065,8 @@ export const chat: Translated = {
     board: "Fungua ubao",
   },
   tray: {
+    waits_one: "Jambo {{count}} linasubiri",
+    waits_other: "Mambo {{count}} yanasubiri",
     lead: "Kiongozi wa timu",
     leadsTeam_one: "Anaongoza mwanatimu {{count}}",
     leadsTeam_other: "Anaongoza wanatimu {{count}}",

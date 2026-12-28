@@ -149,13 +149,19 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "你的 Bot 都还没有邮箱，请先连接一个。",
-      ask: "你的 Bot 都还没有邮箱，请让这个工作区的所有者连接一个。",
+      ask: "你的 Bot 都还没有邮箱。请向所有者申请其中一个 Bot 的管理权限，然后连接你自己的邮箱。",
       open: "打开连接器",
       notOwn:
         "Helpovi 无法确认 {{mailbox}} 是你的邮箱，只有登录该邮箱的本人才能允许读取。如果是你的，请在“连接器”中移除后自己重新登录。",
-      notOwnAsk: "Bot 使用的邮箱是别人登录的，只有那个人能允许读取。邮箱由本工作区的所有者连接。",
+      notOwnAsk:
+        "你的 Bot 使用的邮箱是别人登录的，只有那个人可以允许读取。请向所有者申请某个 Bot 的管理权限，然后连接你自己的邮箱。",
+      notOwnConnect:
+        "你的 Bot 使用的邮箱是别人登录的，只有那个人可以允许读取。请在“连接器”中连接你自己的邮箱。",
       nameless: "你的 Bot 有多个邮箱。请在“连接器”中给 {{mailbox}} 起个名称，以便读对邮箱。",
+      namelessAsk:
+        "你的 Bot 有多个邮箱，而 {{mailbox}} 没有名称。请在下方移除它，然后带名称重新连接。",
       signIn: "{{mailbox}} 的登录已失效，请在“连接器”中重新登录。",
+      signInAsk: "{{mailbox}} 的登录已过期。重新登录需要这个 Bot 的管理权限。请向所有者申请。",
     },
     reading: "正在读取最多 {{count}} 个会话，可以离开本页面。",
     read_other: "已从 {{mailbox}} 读取 {{count}} 个会话",

@@ -202,6 +202,14 @@ export const computer: Translated = {
     failed:
       "Het is niet gelukt om te wijzigen waar {{name}} commando’s uitvoert. Probeer het opnieuw.",
   },
+  openBrowser: {
+    title: "Via {{name}} is de server bereikbaar",
+    text: "De commando’s van {{name}} worden los van de server uitgevoerd, maar code in de browser van {{name}} draait op de server zelf. Via {{name}} zouden {{people}} kunnen lezen wat de server kan lezen: de chats en sleutels van andere Bots en de gegevens van Helpovi. Wil je dat niet, wijzig dan wie de Bot gebruikt of zet de browser uit.",
+    person:
+      "Code in de browser van deze Bots draait op de server zelf: {{bots}}. Via die Bots zou {{person}} kunnen lezen wat de server kan lezen: de chats en sleutels van andere Bots en de gegevens van Helpovi. Wil je dat niet, wijzig dan wat {{person}} ermee mag of zet de browser van deze Bots uit.",
+    access: "Gebruik wijzigen",
+    tools: "Tools openen",
+  },
   details: {
     title: "Details",
     size: "Schermgrootte",

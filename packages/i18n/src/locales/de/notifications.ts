@@ -48,6 +48,9 @@ export const notifications: Translated = {
       down: "{{name}} antwortet seit einem Tag nicht",
       ending: "Die Anmeldung bei {{name}} läuft bald ab",
       endingBody: "Melde dich neu an, damit die Bots weitermachen können",
+      chats: "Seit dem Hermes-Update funktionieren Nachrichten nicht",
+      routines: "Seit dem Hermes-Update laufen die Routinen nicht",
+      chatsAndRoutines: "Seit dem Hermes-Update funktionieren Nachrichten und Routinen nicht",
       waits: "Bis dahin nicht möglich: {{names}}",
       waitsMore_one: "Bis dahin nicht möglich: {{names}} und {{count}} weiterer",
       waitsMore_other: "Bis dahin nicht möglich: {{names}} und {{count}} weitere",
@@ -60,6 +63,11 @@ export const notifications: Translated = {
       body: "{{who}} bittet dich, die Arbeit wieder zuzulassen",
       everyBot: "{{who}} bittet dich, die Bots wieder arbeiten zu lassen",
       hidden: "Jemand bittet dich, die Arbeit weiterlaufen zu lassen",
+    },
+    serverOff: {
+      title: "{{name}} antwortet seit {{time}} nicht",
+      unnamed: "Dein Helpovi antwortet seit {{time}} nicht",
+      body: "Der Server ist vielleicht aus oder ohne Internet.",
     },
     decisionTitle: "{{bot}} braucht deine Entscheidung",
     decision: "{{title}} · Empfehlung: {{option}}",
@@ -258,6 +266,36 @@ export const notifications: Translated = {
       ownBotsNote: "Sie entscheiden selbst, was nicht warten kann.",
       ownBotToggle: "{{name}} darf bei etwas Wichtigem anrufen",
     },
+    serverOff: {
+      title: "Wenn der Server aus ist",
+      toggle: "Meinem iPhone melden, wenn der Server aus ist",
+      off: "Dein iPhone oder iPad meldet es, wenn Helpovi etwa 17 Minuten nicht geantwortet hat.",
+      on: "An. Dein iPhone oder iPad meldet es nach etwa 17 Minuten ohne Antwort.",
+      starting: "An. Der Benachrichtigungsdienst hat die erste Nachricht noch nicht angenommen.",
+      noPhone:
+        "Dafür braucht es die Helpovi-App auf einem iPhone oder iPad, dort mit eingeschalteten Benachrichtigungen.",
+      missing: "Der Benachrichtigungsdienst für iPhones bietet das noch nicht an.",
+      unreachable: "Der Benachrichtigungsdienst für iPhones antwortet gerade nicht.",
+      sleeps:
+        "Der Computer des Servers kann in den Ruhezustand gehen, und das sieht aus, als wäre er aus. Halte ihn dafür immer wach.",
+      keepAwake: "Computer wach halten",
+      about:
+        "Solange das an ist, hinterlegt dein Server alle fünf Minuten eine verschlüsselte Nachricht beim Benachrichtigungsdienst. Der Dienst kann sie nicht lesen und sieht nur, dass dein Server läuft.",
+      others:
+        "Android-Handys, Browser und die Desktop-App bleiben still, weil ihre Benachrichtigungen vom Server selbst kommen.",
+      loadError: "Ob das an ist, konnte nicht geladen werden.",
+    },
+  },
+  outage: {
+    off: "Der Server war aus",
+    cut: "Der Server war abgeschnitten",
+    cutNote:
+      "Er konnte den Benachrichtigungsdienst nicht erreichen, deshalb hat dein iPhone vielleicht gemeldet, er sei aus.",
+    missed: "Durchlauf verpasst:",
+    late: "Verspätet gelaufen:",
+    none: "Keine Routine wurde verpasst oder lief mehr als 15 Minuten zu spät.",
+    close: "OK",
+    closeFailed: "Das konnte nicht gespeichert werden. Versuch es noch einmal.",
   },
   bot: {
     title: "Benachrichtigungen",

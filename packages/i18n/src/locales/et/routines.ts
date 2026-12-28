@@ -50,6 +50,7 @@ export const routines: Translated = {
     run_one: "Viimane käivitus ebaõnnestus",
     run_other: "Viimased {{count}} käivitust ebaõnnestusid",
     delivery: "Tulemus ei jõudnud vestlusse",
+    refused: "Tehisaru teenus lükkas viimase käivituse tagasi",
     reason: "Hermese teade: {{reason}}",
     help: "Vajuta „Käivita kohe“ või küsi vestluses Botilt {{name}}, mis valesti läks.",
   },
@@ -60,6 +61,9 @@ export const routines: Translated = {
     connection: "Ootab uut sisselogimist teenusesse {{name}}",
     connectionHelp:
       "Omanik peab uuesti sisse logima. Vahele jäänud käivitus toimub siis ühe korra.",
+    hermes: "Ootab, kuni rutiinid pärast Hermese uuendust taas käivituvad",
+    hermesHelp:
+      "Omanik saab lehel „Sulle“ uuesti kontrollida. Siis tehakse vahepeal ette nähtud käivitus üks kord.",
     limit: "Limiit on täis. Käivitub: {{when}}",
     limitSoon: "Limiit on täis. Käivitub hetke pärast",
     limitHelp: "Vahele jäänud käivitus toimub ühe korra, kui limiit lõpeb.",
@@ -294,6 +298,7 @@ export const routines: Translated = {
     tallyOk: "{{count}} tehtud",
     tallyFailed_one: "{{count}} ebaõnnestus",
     tallyFailed_other: "{{count}} ebaõnnestus",
+    tallyRefused: "{{count}} tagasi lükatud",
     tallyMissed_one: "{{count}} vahele jäänud",
     tallyMissed_other: "{{count}} vahele jäänud",
     tallyStopped_one: "{{count}} peatatud",
@@ -693,6 +698,7 @@ export const routines: Translated = {
     ok: "Tehtud",
     quietStatus: "Vaikne",
     failedStatus: "Ebaõnnestus",
+    refusedStatus: "Tagasi lükatud",
     unknownStatus: "Tulemuseta",
     uncheckedStatus: "Kontrollimata",
     unchecked: "Allikat {{source}} ei õnnestunud kontrollida, seega võib midagi uut olla.",
@@ -712,6 +718,7 @@ export const routines: Translated = {
     missedSince_other:
       "Ei käivitunud, server või rutiin oli väljas ({{count}} korda alates {{when}})",
     stopped: "Peatati enne lõppu",
+    wentOn: "Jätkas eelmist käivitust",
     undelivered: "Sellel on tulemus, mis ei jõudnud kõikjale, kuhu pidi.",
     lateMinutes_one: "Käivitus {{count}} minut hiljem",
     lateMinutes_other: "Käivitus {{count}} minutit hiljem",

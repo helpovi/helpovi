@@ -908,6 +908,20 @@ export const settings: Translated = {
         "Ten serwer od dawna nie dostał nowych informacji o aktualizacjach. Powód znajdziesz na stronie Ustawienia > Serwer.",
     },
   },
+  hermesCheck: {
+    works: "Sprawdzono: wiadomość i rutyna działają",
+    chats: "Sprawdzono: rutyna działa, wiadomość nie",
+    routines: "Sprawdzono: wiadomość działa, rutyna nie",
+    chatsAndRoutines: "Sprawdzono: wiadomość i rutyna nie działają",
+    waiting: "Wkrótce zostaną wypróbowane wiadomość i rutyna",
+    running: "Wypróbowywanie wiadomości i rutyny…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, sprawdzono: {{when}}",
+    messageSaid: "Odpowiedź Hermesa o wiadomości: {{reason}}",
+    routineSaid: "Odpowiedź Hermesa o rutynie: {{reason}}",
+    next: "Praca, którą to wstrzymuje, czeka. Na stronie „Dla ciebie” możesz sprawdzić ponownie.",
+    cost: "Po każdej aktualizacji Hermesa twój główny Bot dostaje jedną krótką wiadomość i uruchamia jedną rutynę, która niczego nie wysyła. Każda kosztuje tyle co jedna mała tura.",
+  },
   hermesUpdate: {
     start: "Zaktualizuj",
     startUntested: "Zaktualizuj mimo to",
@@ -990,6 +1004,38 @@ export const settings: Translated = {
     done: "Rozumiem",
     open: "Otwórz",
     notes: {
+      newName: {
+        title: "Novogent nazywa się teraz Helpovi",
+        body: "Zmieniła się tylko nazwa. Twoje Boty, czaty, pliki i ustawienia są takie same. Na telefonie zainstaluj aplikację Helpovi i zaloguj się ponownie.",
+      },
+      botsAfterRestart: {
+        title: "Boty wracają po restarcie",
+        body: "Ponowne uruchomienie lub aktualizacja systemu komputera mogły zostawić wszystkie Boty niedostępne. Teraz twoje Boty pozostają połączone.",
+      },
+      nextStep: {
+        title: "Cel, który zostaje w tyle, dostaje następny krok",
+        body: "Bot odpowiadający za cel szuka pracy, która go posunie, albo pyta ciebie. Cel możesz przejąć w każdej chwili.",
+      },
+      secondLook: {
+        title: "Ważna praca jest sprawdzana drugi raz",
+        body: "Liczby, na których opierają się decyzje, i e-maile wychodzące z firmy sprawdza inny Bot, zanim zadanie zostanie ukończone. Sprawdzenie możesz zdjąć z zadania.",
+      },
+      leftToBot: {
+        title: "Koniec z tym samym pytaniem",
+        body: "Po pięciu zwykłych „tak” na jeden rodzaj pytania strona „Dla ciebie” proponuje zostawić je Botowi na 90 dni.",
+      },
+      undoInChat: {
+        title: "Cofanie zmian w pliku prosto w czacie",
+        body: "Cofnięcie jest teraz obok odpowiedzi, która zmieniła plik lub stronę.",
+      },
+      asksLess: {
+        title: "Zobacz, czy Boty pytają cię rzadziej",
+        body: "Tydzień po tygodniu widać, ile pytań zadał Bot i ile jego pracy odesłano do poprawy.",
+      },
+      phoneCatchesUp: {
+        title: "Aplikacja na telefon potrafi więcej",
+        body: "Planuj karty, uruchamiaj rutyny po zdarzeniach, zarządzaj ludźmi, pocztą i pamięcią oraz komentuj pliki z telefonu.",
+      },
       quietTopics: {
         title: "Ciche tematy same się chowają",
         body: "Temat, w którym od 30 dni nikt nie pisze, trafia do archiwum. Przypięte i te z otwartą pracą zostają. Napisz w zarchiwizowanym, a wróci.",

@@ -196,6 +196,14 @@ export const computer: Translated = {
     refused: "Hermes từ chối: {{reason}}",
     failed: "Không đổi được nơi {{name}} chạy lệnh. Hãy thử lại.",
   },
+  openBrowser: {
+    title: "Có thể truy cập máy chủ qua {{name}}",
+    text: "Lệnh của {{name}} chạy tách khỏi máy chủ, nhưng mã trong trình duyệt của Bot này chạy ngay trên máy chủ. Qua {{name}}, {{people}} có thể đọc những gì máy chủ đọc được: đoạn chat và khóa của các Bot khác, cùng dữ liệu của Helpovi. Nếu không muốn vậy, hãy đổi người dùng Bot hoặc tắt trình duyệt của Bot.",
+    person:
+      "Mã trong trình duyệt của các Bot này chạy ngay trên máy chủ: {{bots}}. Qua các Bot này, {{person}} có thể đọc những gì máy chủ đọc được: đoạn chat và khóa của các Bot khác, cùng dữ liệu của Helpovi. Nếu không muốn vậy, hãy đổi quyền của {{person}} với các Bot này hoặc tắt trình duyệt của chúng.",
+    access: "Đổi người được dùng",
+    tools: "Mở công cụ của Bot",
+  },
   details: {
     title: "Chi tiết",
     size: "Kích thước màn hình",

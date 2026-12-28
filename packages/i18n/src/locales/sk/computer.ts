@@ -201,6 +201,14 @@ export const computer: Translated = {
     refused: "Hermes to odmietol: {{reason}}",
     failed: "Nepodarilo sa zmeniť, kde {{name}} spúšťa príkazy. Skúste to znova.",
   },
+  openBrowser: {
+    title: "Cez Bota {{name}} sa ľudia dostanú k serveru",
+    text: "Príkazy Bota {{name}} bežia oddelene od servera, ale kód v jeho prehliadači beží priamo na serveri. Cez Bota {{name}} si {{people}} môže prečítať všetko, čo môže čítať server: čety a kľúče ostatných Botov aj údaje Helpovi. Ak to nechcete, zmeňte, kto ho používa, alebo mu vypnite prehliadač.",
+    person:
+      "Kód v prehliadači týchto Botov beží priamo na serveri: {{bots}}. Cez ne si {{person}} môže prečítať všetko, čo môže čítať server: čety a kľúče ostatných Botov aj údaje Helpovi. Ak to nechcete, zmeňte oprávnenia, ktoré k nim má {{person}}, alebo im vypnite prehliadač.",
+    access: "Zmeniť, kto ho používa",
+    tools: "Otvoriť nástroje",
+  },
   details: {
     title: "Podrobnosti",
     size: "Veľkosť obrazovky",

@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "መልስዎን ይጻፉ",
     send: "ላክ",
     skip: "ዝለል",
+    stillOpen: "አሁንም ክፍት ነው",
+    letGo: "ጥያቄው ተዘግቷል።",
+    open: "ከ{{name}} የቀረቡ አሁንም ክፍት የሆኑ ጥያቄዎች",
   },
   secret: {
     title: "ለ{{name}} ቁልፍ ያስፈልጋል",

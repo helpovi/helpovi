@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Kunne ikke markere den som ulæst. Prøv igen.",
   markedUnread: "markeret som ulæst",
   more: "Flere valg for {{name}}",
+  teamLead: "Teamleder: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Tænker…",

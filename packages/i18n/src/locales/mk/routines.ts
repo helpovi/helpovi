@@ -52,6 +52,7 @@ export const routines: Translated = {
     run_one: "Неуспешни извршувања по ред: {{count}}",
     run_other: "Неуспешни извршувања по ред: {{count}}",
     delivery: "Резултатот не стигна во разговорот",
+    refused: "AI услугата го одби последното извршување",
     reason: "Порака од Hermes: {{reason}}",
     help: "Пробајте со „Стартувај сега“ или прашајте во разговорот со {{name}} што тргна наопаку.",
   },
@@ -63,6 +64,9 @@ export const routines: Translated = {
     connection: "Чека нова најава во {{name}}",
     connectionHelp:
       "Сопственик треба повторно да се најави. Извршувањето што требаше тогаш се извршува еднаш.",
+    hermes: "Чека рутините повторно да проработат по ажурирањето на Hermes",
+    hermesHelp:
+      "Сопственик може повторно да провери во „За вас“. Тогаш закажаното извршување се случува еднаш.",
     limit: "Лимитот е достигнат. Се извршува {{when}}",
     limitSoon: "Лимитот е достигнат. Се извршува за малку",
     limitHelp: "Извршувањето што требаше се извршува еднаш кога ќе заврши лимитот.",
@@ -298,6 +302,8 @@ export const routines: Translated = {
     tallyOk_other: "{{count}} успешни",
     tallyFailed_one: "{{count}} неуспешно",
     tallyFailed_other: "{{count}} неуспешни",
+    tallyRefused_one: "{{count}} одбиено",
+    tallyRefused_other: "{{count}} одбиени",
     tallyMissed_one: "Пропуштени: {{count}}",
     tallyMissed_other: "Пропуштени: {{count}}",
     tallyStopped_one: "Запрени: {{count}}",
@@ -697,6 +703,7 @@ export const routines: Translated = {
     ok: "Готово",
     quietStatus: "Без новости",
     failedStatus: "Неуспешно",
+    refusedStatus: "Одбиено",
     unknownStatus: "Без резултат",
     uncheckedStatus: "Непроверено",
     unchecked: "Не можеше да се провери {{source}}, па можеби има нешто ново.",
@@ -717,6 +724,7 @@ export const routines: Translated = {
     missedSince_other:
       "Не се изврши, серверот или рутината беа исклучени ({{count}} пати од {{when}})",
     stopped: "Запрено пред да заврши",
+    wentOn: "Продолжи со претходното извршување",
     undelivered: "Има резултат, што не стигна насекаде каде што треба.",
     lateMinutes_one: "Се изврши {{count}} минута доцна",
     lateMinutes_other: "Се изврши {{count}} минути доцна",

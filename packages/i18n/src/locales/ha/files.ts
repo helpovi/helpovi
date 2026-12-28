@@ -465,6 +465,8 @@ export const files: Translated = {
     others: "An miƙa waɗannan ma",
     othersNote: "Fayiloli masu kusan suna ɗaya da Bot ɗin ya ajiye a wani wuri.",
     use: "Yi amfani da wannan sigar",
+    changed: "Bot ɗin ya canza wannan fayil.",
+    undoNamed: "Warware abin da Bot ya canza a {{name}}",
     used: "An sake amfani da wannan sigar. Wadda ke gabanta na nan a jerin.",
     showInChat: "Nuna a hira",
     options: "Ƙari game da wannan fayil ɗin",

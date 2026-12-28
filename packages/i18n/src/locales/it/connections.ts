@@ -88,7 +88,10 @@ export const connections: Translated = {
       unavailable: "In questo Hermes le app di tutti i giorni sono disattivate.",
       signIn:
         "Nous Research richiede prima l’accesso. Collega un account Nous Research nella pagina Modelli in Impostazioni e riprova.",
+      signInAsk:
+        "Nous Research chiede prima un accesso, che può fare solo un proprietario. Chiedi a un proprietario di collegare un account Nous Research nella pagina Modelli in Impostazioni, poi riprova.",
       nameTaken: "Un altro account ha già questo nome. Scegline uno diverso.",
+      busy: "Qualcun altro sta accedendo a questa app proprio ora. Riprova tra circa dieci minuti.",
       failed: "Impossibile farlo. Riprova tra poco.",
     },
     accounts: "Account",
@@ -122,6 +125,19 @@ export const connections: Translated = {
       change: "Modificare",
       delete: "Eliminare",
       maybe: "Potrebbe modificare qualcosa",
+    },
+    own: {
+      connect: "Collega la mia casella email",
+      title: "Chi può usare la tua casella email",
+      who: "Se la colleghi qui, i proprietari possono vedere e usare questa casella email. Può farlo anche chiunque possa usare {{name}} o un altro Bot sullo stesso computer, e quei Bot stessi. Tramite un Bot possono leggere le tue email e inviarne a tuo nome.",
+      off: "Tu e i proprietari potete rimuoverla in qualsiasi momento. La trovi qui e in Impostazioni, Come scrivi.",
+      goOn: "Vai all’accesso",
+      leave: "Lascia stare",
+      list: "Caselle email che hai collegato",
+      unread:
+        "Al momento non si riesce a leggere una casella email che hai collegato, quindi potrebbe mancare qui.",
+      listNote:
+        "Possono usarle i proprietari, chiunque possa usare un Bot sullo stesso computer e quei Bot.",
     },
     direct: "{{app}} può collegarsi anche senza Nous Research, solo per {{name}}.",
     directOpen: "Collegala direttamente",

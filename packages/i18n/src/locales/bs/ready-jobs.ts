@@ -173,16 +173,22 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Nijedan vaš Bot još nema sanduče. Prvo povežite jedno.",
-      ask: "Nijedan vaš Bot još nema sanduče. Zamolite vlasnika ovog radnog prostora da ga poveže.",
+      ask: "Nijedan vaš Bot još nema sanduče. Zamolite vlasnika da vam da pravo upravljanja jednim od njih pa povežite svoje.",
       open: "Otvori integracije",
       notOwn:
         "Helpovi ne može utvrditi da je {{mailbox}} vaše sanduče, a samo osoba koja se u sanduče prijavila smije dozvoliti da se čita. Ako je vaše, uklonite ga u odjeljku „Integracije” i sami se ponovo prijavite.",
       notOwnAsk:
-        "U sanduče koje vaši Botovi koriste prijavio se neko drugi i samo ta osoba smije dozvoliti da se čita. Sandučad povezuju vlasnici ovog radnog prostora.",
+        "U sanduče koje vaši Botovi koriste prijavio se neko drugi i samo ta osoba smije dozvoliti da se čita. Zamolite vlasnika da vam da pravo upravljanja Botom pa povežite svoje.",
+      notOwnConnect:
+        "U sanduče koje vaši Botovi koriste prijavio se neko drugi i samo ta osoba smije dozvoliti da se čita. Povežite svoje na stranici „Integracije”.",
       nameless:
         "Vaš Bot ima više sandučadi. Dajte sandučetu {{mailbox}} naziv u odjeljku „Integracije” da bi se čitalo pravo.",
+      namelessAsk:
+        "Vaš Bot ima više sandučadi, a {{mailbox}} nema naziv. Uklonite ga dolje pa ga ponovo povežite s nazivom.",
       signIn:
         "Prijava u sanduče {{mailbox}} je istekla. Prijavite se ponovo u odjeljku „Integracije”.",
+      signInAsk:
+        "Prijava u {{mailbox}} je istekla. Za ponovnu prijavu treba vam pravo upravljanja Botom. Zatražite ga od vlasnika.",
     },
     reading_one: "Čita se do {{count}} prepiske. Ovu stranicu možete napustiti.",
     reading_few: "Čita se do {{count}} prepiske. Ovu stranicu možete napustiti.",

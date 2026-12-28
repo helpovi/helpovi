@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Ketik jawaban",
     send: "Kirim",
     skip: "Lewati",
+    stillOpen: "Masih terbuka",
+    letGo: "Pertanyaan ini sudah ditutup.",
+    open: "Pertanyaan dari {{name}} yang masih terbuka",
   },
   secret: {
     title: "{{name}} perlu kunci",

@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "ያልተነበበ ማድረግ አልተቻለም። እንደገና ይሞክሩ።",
   markedUnread: "ያልተነበበ ተብሏል",
   more: "ለ{{name}} ተጨማሪ አማራጮች",
+  teamLead: "የቡድን መሪ፦ {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "በማሰብ ላይ…",

@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Írd be a válaszodat",
     send: "Küldés",
     skip: "Kihagyás",
+    stillOpen: "Még nyitott",
+    letGo: "A kérdés lezárult.",
+    open: "{{name}} még nyitott kérdései",
   },
   secret: {
     title: "{{name}} kulcsot kér",

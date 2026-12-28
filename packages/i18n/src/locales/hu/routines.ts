@@ -52,6 +52,7 @@ export const routines: Translated = {
     run_one: "Legutóbb nem futott le",
     run_other: "Az utolsó {{count}} alkalommal nem futott le",
     delivery: "Az eredmény nem ért el a csevegésbe",
+    refused: "Az AI-szolgáltatás elutasította az utolsó futást",
     reason: "A Hermes válasza: {{reason}}",
     help: "Próbáld meg a „Futtatás most” gombot, vagy kérdezd meg a csevegésben {{name}} Botot, mi volt a gond.",
   },
@@ -63,6 +64,9 @@ export const routines: Translated = {
     connection: "Új bejelentkezésre vár ide: {{name}}",
     connectionHelp:
       "Egy tulajdonosnak újra be kell jelentkeznie. Utána a közben esedékes futás egyszer lefut.",
+    hermes: "Vár, amíg a Hermes frissítése után újra futnak a rutinok",
+    hermesHelp:
+      "Egy tulajdonos a „Neked” oldalon újra ellenőrizheti. Utána a közben esedékes futás egyszer lefut.",
     limit: "Elérte a limitet. Futás: {{when}}",
     limitSoon: "Elérte a limitet. Hamarosan lefut",
     limitHelp: "A közben esedékes futás egyszer lefut, amikor a limit megszűnik.",
@@ -294,6 +298,7 @@ export const routines: Translated = {
     lastRuns_other: "Utolsó {{count}} futás",
     tallyOk: "{{count}} kész",
     tallyFailed: "{{count}} sikertelen",
+    tallyRefused: "{{count}} elutasítva",
     tallyMissed: "{{count}} kimaradt",
     tallyStopped: "{{count}} leállítva",
     tallyCut: "{{count}} nem fejeződött be",
@@ -687,6 +692,7 @@ export const routines: Translated = {
     ok: "Kész",
     quietStatus: "Eseménytelen",
     failedStatus: "Sikertelen",
+    refusedStatus: "Elutasítva",
     unknownStatus: "Nincs eredmény",
     uncheckedStatus: "Nem ellenőrzött",
     unchecked: "Nem sikerült megnézni: {{source}}, lehet, hogy van újdonság.",
@@ -706,6 +712,7 @@ export const routines: Translated = {
     missedSince_other:
       "Nem futott, a szerver vagy a rutin ki volt kapcsolva ({{count}} alkalommal, először: {{when}})",
     stopped: "Befejezés előtt leállították",
+    wentOn: "Az előző futás folytatása",
     undelivered: "Van eredménye, de nem jutott el mindenhová, ahová kellett volna.",
     lateMinutes_one: "{{count}} perc késéssel futott",
     lateMinutes_other: "{{count}} perc késéssel futott",

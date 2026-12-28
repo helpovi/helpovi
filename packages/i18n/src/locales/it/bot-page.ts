@@ -31,6 +31,22 @@ export const botPage: Translated = {
     unseen_many: "Ne sono tornati altri {{count}} di lavori che non puoi aprire.",
     unseen_other: "Ne sono tornati altri {{count}} che non puoi aprire.",
   },
+  weeks: {
+    title: "Settimana per settimana",
+    titleAll: "Tutti i Bot, settimana per settimana",
+    footer: "La barra evidenziata è questa settimana fino a ora.",
+    footerSince:
+      "Conteggio dalla settimana del {{day}}. La barra evidenziata è questa settimana fino a ora.",
+    last_one: "La settimana scorsa: {{count}}",
+    last_many: "La settimana scorsa: {{count}}",
+    last_other: "La settimana scorsa: {{count}}",
+    chart: "Per settimana, dalla più vecchia: {{counts}}",
+    questions: "Domande fatte",
+    agreed: "Di queste, un sì netto al suo consiglio",
+    returned: "Lavoro rimandato indietro",
+    unconfirmed: "Dato per fatto, non confermato",
+    wentOn: "Fermato prima del tempo, ripreso da Helpovi",
+  },
   kinds: {
     web: "Web",
     browser: "Browser",

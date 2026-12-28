@@ -204,6 +204,14 @@ export const computer: Translated = {
     failed:
       "Der Ort für die Befehle von {{name}} konnte nicht geändert werden. Versuch es noch einmal.",
   },
+  openBrowser: {
+    title: "Über {{name}} ist der Server erreichbar",
+    text: "Die Befehle von {{name}} laufen getrennt vom Server, Code im Browser von {{name}} läuft jedoch auf dem Server selbst. Über {{name}} könnten {{people}} lesen, was der Server lesen kann: Chats und Schlüssel anderer Bots und die Daten von Helpovi. Wenn du das nicht willst, ändere, wer den Bot nutzt, oder schalte den Browser aus.",
+    person:
+      "Code im Browser dieser Bots läuft auf dem Server selbst: {{bots}}. Über sie könnte {{person}} lesen, was der Server lesen kann: Chats und Schlüssel anderer Bots und die Daten von Helpovi. Wenn du das nicht willst, ändere, was {{person}} mit ihnen darf, oder schalte den Browser dieser Bots aus.",
+    access: "Nutzung ändern",
+    tools: "Tools öffnen",
+  },
   details: {
     title: "Details",
     size: "Bildschirmgröße",

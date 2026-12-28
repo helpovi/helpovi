@@ -72,6 +72,18 @@ export const board: Translated = {
     hours_other: "Aucune activité depuis {{count}} heures",
     looking: "{{quiet}}, {{bot}} vérifie",
   },
+  ceiling: {
+    label: "Utiliser autant que nécessaire",
+    hint: "Sinon, un Bot qui consomme bien plus sur cette tâche que sur ses autres tâches est arrêté une fois, et le Bot auquel il rend compte reprend à partir de là.",
+    lifted: "Cette tâche peut utiliser autant que nécessaire",
+    back: "Si elle utilise bien plus que d’habitude, cette tâche pourra de nouveau être arrêtée",
+    stopped:
+      "Arrêt ponctuel de {{bot}} : {{used}} tokens avaient été utilisés pour cette tâche, contre {{usual}} d’habitude pour ses tâches.",
+    stoppedEarly:
+      "Arrêt ponctuel de {{bot}} : {{used}} tokens avaient été utilisés pour cette tâche, bien plus qu’une tâche n’en demande d’habitude.",
+    handedUp: "{{bot}} continue avec ce qui a été fait jusqu’ici.",
+    goesOn: "Le travail continue avec ce qui a été fait jusqu’ici.",
+  },
   untouched: {
     line_one: "Personne n’y a touché depuis {{count}} semaine",
     line_many: "Personne n’y a touché depuis {{count}} de semaines",
@@ -290,8 +302,10 @@ export const board: Translated = {
     reclaimed: "Retirée au Bot",
     failed: "Une tentative a échoué : {{reason}}",
     failedPlain: "Une tentative a échoué",
+    failedRefused: "Le service d’IA a refusé une tentative : {{reason}}",
     gaveUp: "Tentatives abandonnées : {{reason}}",
     gaveUpPlain: "Tentatives abandonnées",
+    gaveUpRefused: "Les essais ont cessé, le service d’IA a refusé : {{reason}}",
     waits: "Attend une autre tâche : {{reason}}",
     waitsPlain: "Attend une autre tâche",
     sentBack: "Renvoyée après vérification : {{reason}}",
@@ -350,6 +364,12 @@ export const board: Translated = {
     elsewhere: "Le Bot qui vérifie doit être sur le même ordinateur que la tâche.",
     lines: "Indiquez d’abord quand la tâche est terminée. Sans point, il n’y a rien à vérifier.",
     checks: "{{bot}} la vérifie avant qu’elle soit terminée",
+    given: {
+      whole: "Tout ce que demande la tâche est fait, et rien n’est oublié.",
+      outside: "Ce qui part est correct et est arrivé à la bonne personne ou au bon endroit.",
+      numbers:
+        "Chaque chiffre peut être relié à sa source, et les totaux et les unités sont justes.",
+    },
     unable:
       "Le Bot chargé de la vérification ne peut pas la faire pour le moment. Choisissez-en un autre dans Modifier, ou personne.",
     how: "Comment elle a été vérifiée",
@@ -367,5 +387,6 @@ export const board: Translated = {
     asked: "Vous attend",
     loop: "S’arrête toujours pour la même raison",
     failed: "N’a pas pu finir et a abandonné",
+    refused: "Le service d’IA a refusé le travail",
   },
 };

@@ -906,6 +906,20 @@ export const settings: Translated = {
         "Dieser Server hat schon lange keinen neuen Hinweis auf Updates bekommen. Den Grund findest du unter Einstellungen > Server.",
     },
   },
+  hermesCheck: {
+    works: "Geprüft: Nachricht und Routine funktionieren",
+    chats: "Geprüft: Routine funktioniert, Nachricht nicht",
+    routines: "Geprüft: Nachricht funktioniert, Routine nicht",
+    chatsAndRoutines: "Geprüft: Nachricht und Routine funktionieren nicht",
+    waiting: "Eine Nachricht und eine Routine werden bald ausprobiert",
+    running: "Nachricht und Routine werden ausprobiert…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, geprüft: {{when}}",
+    messageSaid: "Meldung von Hermes zur Nachricht: {{reason}}",
+    routineSaid: "Meldung von Hermes zur Routine: {{reason}}",
+    next: "Die dadurch angehaltene Arbeit wartet. Unter „Für dich“ kannst du erneut prüfen.",
+    cost: "Nach jedem Hermes-Update bekommt dein Haupt-Bot eine kurze Nachricht und führt eine Routine aus, die nichts sendet. Beides kostet je eine kleine Runde.",
+  },
   hermesUpdate: {
     start: "Aktualisieren",
     startUntested: "Trotzdem aktualisieren",
@@ -981,6 +995,38 @@ export const settings: Translated = {
     done: "Verstanden",
     open: "Öffnen",
     notes: {
+      newName: {
+        title: "Novogent heißt jetzt Helpovi",
+        body: "Nur der Name hat sich geändert. Deine Bots, Chats, Dateien und Einstellungen sind dieselben. Installiere auf dem Handy die Helpovi-App und melde dich noch einmal an.",
+      },
+      botsAfterRestart: {
+        title: "Bots kommen nach einem Neustart zurück",
+        body: "Nach einem Neustart oder Systemupdate des Computers konnten alle Bots unerreichbar sein. Jetzt bleiben deine Bots verbunden.",
+      },
+      nextStep: {
+        title: "Ein Ziel, das zurückfällt, bekommt den nächsten Schritt",
+        body: "Der zuständige Bot sucht Arbeit, die das Ziel voranbringt, oder fragt dich. Du kannst ein Ziel jederzeit selbst übernehmen.",
+      },
+      secondLook: {
+        title: "Wichtige Arbeit bekommt einen zweiten Blick",
+        body: "Ein anderer Bot prüft Zahlen, nach denen Menschen handeln, und E-Mails, die das Unternehmen verlassen, bevor die Aufgabe erledigt ist. Du kannst die Prüfung bei einer Aufgabe abschalten.",
+      },
+      leftToBot: {
+        title: "Nicht mehr dieselbe Frage beantworten",
+        body: "Nach fünfmal schlichtem Ja zu einer Art Frage bietet „Für dich“ an, sie 90 Tage lang dem Bot zu überlassen.",
+      },
+      undoInChat: {
+        title: "Dateiänderung im Chat rückgängig machen",
+        body: "„Rückgängig“ steht jetzt neben der Antwort, die eine Datei oder Seite geändert hat.",
+      },
+      asksLess: {
+        title: "Sieh, ob Bots dich seltener fragen",
+        body: "Sieh Woche für Woche, wie viele Fragen ein Bot gestellt hat und wie viel von der Arbeit des Bots zurückgeschickt wurde.",
+      },
+      phoneCatchesUp: {
+        title: "Die Handy-App kann mehr",
+        body: "Plane Karten, starte Routinen durch Ereignisse, verwalte Personen, E-Mail und Gedächtnis und kommentiere Dateien vom Handy aus.",
+      },
       quietTopics: {
         title: "Ruhige Themen räumen sich selbst weg",
         body: "Ein Thema, in dem 30 Tage niemand geschrieben hat, wandert ins Archiv. Angeheftete Themen und solche mit offener Arbeit bleiben. Schreib in ein archiviertes, und es ist zurück.",

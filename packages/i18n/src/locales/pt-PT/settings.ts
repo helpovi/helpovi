@@ -908,6 +908,20 @@ export const settings: Translated = {
         "Há muito tempo que este servidor não recebe um novo aviso de atualização. Vê porquê em Definições > Servidor.",
     },
   },
+  hermesCheck: {
+    works: "Verificado: uma mensagem e uma rotina funcionam",
+    chats: "Verificado: uma rotina funciona, uma mensagem não",
+    routines: "Verificado: uma mensagem funciona, uma rotina não",
+    chatsAndRoutines: "Verificado: uma mensagem e uma rotina não funcionam",
+    waiting: "Uma mensagem e uma rotina serão testadas em breve",
+    running: "A testar uma mensagem e uma rotina…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, verificado: {{when}}",
+    messageSaid: "O que o Hermes disse sobre a mensagem: {{reason}}",
+    routineSaid: "O que o Hermes disse sobre a rotina: {{reason}}",
+    next: "O trabalho que isto interrompe fica à espera. Em Para ti, podes voltar a verificar.",
+    cost: "Após cada atualização do Hermes, o teu Bot principal recebe uma mensagem curta e executa uma rotina que não envia nada. Cada uma custa uma resposta pequena.",
+  },
   hermesUpdate: {
     start: "Atualizar",
     startUntested: "Atualizar mesmo assim",
@@ -985,6 +999,38 @@ export const settings: Translated = {
     done: "Percebi",
     open: "Abrir",
     notes: {
+      newName: {
+        title: "O Novogent agora chama-se Helpovi",
+        body: "Só o nome mudou. Os teus Bots, conversas, ficheiros e definições são os mesmos. No telemóvel, instala a app do Helpovi e volta a iniciar sessão.",
+      },
+      botsAfterRestart: {
+        title: "Os Bots voltam após um reinício",
+        body: "Um reinício ou uma atualização do sistema do computador podia deixar todos os Bots fora de alcance. Os teus Bots agora continuam ligados.",
+      },
+      nextStep: {
+        title: "Um objetivo atrasado recebe o próximo passo",
+        body: "O Bot responsável pelo objetivo procura trabalho que o faça avançar, ou pergunta-te. Podes assumir um objetivo quando quiseres.",
+      },
+      secondLook: {
+        title: "O trabalho importante tem uma segunda revisão",
+        body: "Outro Bot verifica os números em que as pessoas se baseiam e os emails que saem da empresa antes de a tarefa ficar concluída. Podes retirar a revisão de uma tarefa.",
+      },
+      leftToBot: {
+        title: "Deixa de responder à mesma pergunta",
+        body: "Depois de cinco respostas sim diretas a um tipo de pergunta, Para ti propõe deixá-la ao Bot durante 90 dias.",
+      },
+      undoInChat: {
+        title: "Anula uma alteração de ficheiro na conversa",
+        body: "Anular está agora ao lado da resposta que alterou um ficheiro ou uma página.",
+      },
+      asksLess: {
+        title: "Vê se os Bots te perguntam menos",
+        body: "Semana a semana, vê quantas perguntas um Bot fez e quanto do seu trabalho foi devolvido.",
+      },
+      phoneCatchesUp: {
+        title: "A app do telemóvel faz mais",
+        body: "Planeia cartões, inicia rotinas por eventos, gere pessoas, email e memória e comenta ficheiros no telemóvel.",
+      },
       quietTopics: {
         title: "Os tópicos parados arrumam-se por conta própria",
         body: "Um tópico em que ninguém escreve há 30 dias passa para o arquivo. Os afixados e os que têm trabalho em aberto ficam. Escreve num arquivado e ele volta.",

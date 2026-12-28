@@ -86,7 +86,10 @@ export const connections: Translated = {
       unavailable: "Vardagsappar är avstängda i den installerade versionen av Hermes.",
       signIn:
         "Nous Research vill att du loggar in först. Anslut ett Nous Research-konto på sidan Modeller i Inställningar och försök igen.",
+      signInAsk:
+        "Nous Research kräver först en inloggning, och den kan bara en ägare göra. Be en ägare att ansluta ett Nous Research-konto på sidan Modeller i Inställningar och försök igen.",
       nameTaken: "Ett annat konto har redan det namnet. Välj ett annat.",
+      busy: "Någon annan loggar in i den här appen just nu. Försök igen om ungefär tio minuter.",
       failed: "Det gick inte. Försök igen om en stund.",
     },
     accounts: "Konton",
@@ -120,6 +123,18 @@ export const connections: Translated = {
       change: "Ändrar",
       delete: "Raderar",
       maybe: "Kan ändra saker",
+    },
+    own: {
+      connect: "Anslut min brevlåda",
+      title: "Vem som kan använda din brevlåda",
+      who: "Om du ansluter den här kan ägarna se och använda brevlådan. Det kan också alla som får använda {{name}} eller en annan Bot på samma dator, och de Botarna själva. Genom en Bot kan de läsa dina mejl och skicka mejl i ditt namn.",
+      off: "Du och ägarna kan ta bort den när som helst. Du hittar den här och i Inställningar, Så skriver du.",
+      goOn: "Fortsätt till inloggningen",
+      leave: "Låt bli",
+      list: "Brevlådor som du har anslutit",
+      unread: "En brevlåda som du har anslutit går inte att läsa just nu, så den kan saknas här.",
+      listNote:
+        "Ägarna, alla som får använda en Bot på samma dator och de Botarna kan använda dem.",
     },
     direct: "{{app}} kan också anslutas utan Nous Research, bara för {{name}}.",
     directOpen: "Anslut direkt",

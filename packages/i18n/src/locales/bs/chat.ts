@@ -215,6 +215,7 @@ export const chat: Translated = {
       back: "Vratio se kako je planirano: {{label}}",
       deadline: "Vrijeme je isteklo, ništa se nije desilo: {{label}}",
       gone: "Ovo se više ne može desiti: {{label}}",
+      answered: "Odgovoreno kasnije: {{label}}",
     },
   },
   carry: {
@@ -236,6 +237,10 @@ export const chat: Translated = {
         "Prekinuto zbog ponovnog pokretanja. Posljednji korak je možda već prošao: {{step}}. Prvo ga provjerite, pa {{name}} može nastaviti.",
       gaveUp:
         "Ponovna pokretanja su više puta prekinula ovaj odgovor, pa {{name}} više ne pokušava.",
+    },
+    announced: {
+      goesOn: "{{name}} najavljuje sljedeći korak i staje. Za koji trenutak nastavlja samostalno.",
+      stopped: "Zaustavljeno prije kraja.",
     },
   },
   backup: {
@@ -300,6 +305,7 @@ export const chat: Translated = {
     decision: "Odluka je donesena",
     answer: "Odgovor je povučen",
     carry: "Nastavlja se prekinuti odgovor",
+    announced: "Nastavak bez poticaja",
     wait: "Završeno je čekanje u ovom razgovoru",
     mail: "Stigao je e-mail",
     plan: "Svi dijelovi plana su stali",
@@ -325,6 +331,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Nije uspjelo",
+    refused: "AI usluga odbila je ovo pokretanje",
     noResult: "Završeno bez rezultata",
     needsYou_one: "Čeka vas {{count}} stvar",
     needsYou_few: "Čekaju vas {{count}} stvari",
@@ -346,6 +353,7 @@ export const chat: Translated = {
     untitled: "Odluka",
     result: "Rezultat",
     reason: "Hermes kaže: {{reason}}",
+    refusedReason: "AI usluga kaže: {{reason}}",
     openRoutine: "Otvori rutinu",
     gone: "Detalji ovog pokretanja više nisu dostupni.",
   },
@@ -1083,6 +1091,9 @@ export const chat: Translated = {
     board: "Otvori ploču",
   },
   tray: {
+    waits_one: "{{count}} čeka",
+    waits_few: "{{count}} čekaju",
+    waits_other: "{{count}} čeka",
     lead: "Vodi tim",
     leadsTeam_one: "Vodi tim od {{count}} člana",
     leadsTeam_few: "Vodi tim od {{count}} člana",

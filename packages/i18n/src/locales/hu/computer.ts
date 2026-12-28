@@ -201,6 +201,14 @@ export const computer: Translated = {
     refused: "A Hermes elutasította: {{reason}}",
     failed: "Nem sikerült módosítani, hol futtat parancsokat {{name}}. Próbáld újra.",
   },
+  openBrowser: {
+    title: "{{name}} Boton keresztül el lehet érni a szervert",
+    text: "{{name}} Bot parancsai a szervertől elkülönítve futnak, de a böngészőjében futó kód magán a szerveren fut. {{name}} Boton keresztül mindaz elolvasható, amit a szerver olvasni tud: más Botok csevegései és kulcsai, valamint a Helpovi adatai. Ez őket érinti: {{people}}. Ha ezt nem szeretnéd, módosítsd, ki használja, vagy kapcsold ki a böngészőjét.",
+    person:
+      "E Botok böngészőjében futó kód magán a szerveren fut: {{bots}}. Rajtuk keresztül {{person}} elolvashatja mindazt, amit a szerver olvasni tud: más Botok csevegéseit és kulcsait, valamint a Helpovi adatait. Ha ezt nem szeretnéd, módosítsd {{person}} jogosultságait ezekhez a Botokhoz, vagy kapcsold ki a böngészőjüket.",
+    access: "Használók módosítása",
+    tools: "Eszközeinek megnyitása",
+  },
   details: {
     title: "Részletek",
     size: "Képernyőméret",

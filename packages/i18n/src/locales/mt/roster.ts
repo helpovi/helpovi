@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Ma ġietx immarkata mhux moqrija. Erġa’ pprova.",
   markedUnread: "immarkata mhux moqrija",
   more: "Iktar għażliet għal {{name}}",
+  teamLead: "Kap tat-tim: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Qed jaħseb…",

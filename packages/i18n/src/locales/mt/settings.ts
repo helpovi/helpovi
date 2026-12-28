@@ -908,6 +908,20 @@ export const settings: Translated = {
         "Dan is-server ilu żmien twil ma jara avviż ġdid dwar l-aġġornamenti. F’Settings > Server tara għaliex.",
     },
   },
+  hermesCheck: {
+    works: "Iċċekkjat: messaġġ u rutina jaħdmu",
+    chats: "Iċċekkjat: rutina taħdem, messaġġ le",
+    routines: "Iċċekkjat: messaġġ jaħdem, rutina le",
+    chatsAndRoutines: "Iċċekkjat: la messaġġ u lanqas rutina ma jaħdmu",
+    waiting: "Dalwaqt jiġu ppruvati messaġġ u rutina",
+    running: "Qed jiġu ppruvati messaġġ u rutina…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, iċċekkjat: {{when}}",
+    messageSaid: "Dak li qal Hermes dwar il-messaġġ: {{reason}}",
+    routineSaid: "Dak li qal Hermes dwar ir-rutina: {{reason}}",
+    next: "Ix-xogħol li dan iwaqqaf jistenna. F’Għalik tista’ terġa’ tiċċekkja.",
+    cost: "Wara kull aġġornament ta’ Hermes il-Bot prinċipali tiegħek jirċievi messaġġ qasir u jħaddem rutina li ma tibgħat xejn. Kull waħda tiswa risposta żgħira.",
+  },
   hermesUpdate: {
     start: "Aġġorna",
     startUntested: "Aġġorna xorta waħda",
@@ -988,6 +1002,38 @@ export const settings: Translated = {
     done: "Fhimt",
     open: "Iftaħ",
     notes: {
+      newName: {
+        title: "Novogent issa jismu Helpovi",
+        body: "Inbidel biss l-isem. Il-Bots, iċ-chats, il-fajls u s-settings tiegħek huma l-istess. Fuq il-mowbajl, installa l-app ta’ Helpovi u erġa’ idħol.",
+      },
+      botsAfterRestart: {
+        title: "Il-Bots jerġgħu lura wara restart",
+        body: "Restart jew aġġornament tas-sistema tal-kompjuter seta’ jħalli lill-Bots kollha barra mill-firxa. Il-Bots tiegħek issa jibqgħu konnessi.",
+      },
+      nextStep: {
+        title: "Għan li jibqa’ lura jikseb il-pass li jmiss",
+        body: "Il-Bot responsabbli għall-għan ifittex xogħol li jmexxih, jew jistaqsik. Tista’ tieħu għan f’idejk f’kull ħin.",
+      },
+      secondLook: {
+        title: "Xogħol importanti jieħu ħarsa oħra",
+        body: "Bot ieħor jiċċekkja ċ-ċifri li n-nies jaġixxu fuqhom u l-emails li joħorġu mill-kumpanija qabel ma jitlesta l-kompitu. Tista’ tneħħi ċ-ċekk minn kompitu.",
+      },
+      leftToBot: {
+        title: "Tibqax twieġeb l-istess mistoqsija",
+        body: "Wara ħames iva sempliċi għal tip wieħed ta’ mistoqsija, Għalik joffri li tħalliha f’idejn il-Bot għal 90 ġurnata.",
+      },
+      undoInChat: {
+        title: "Reġġa’ lura bidla f’fajl fiċ-chat",
+        body: "Reġġa’ lura issa qiegħda ħdejn ir-risposta li biddlet fajl jew paġna.",
+      },
+      asksLess: {
+        title: "Ara jekk il-Bots jistaqsukx inqas",
+        body: "Ġimgħa b’ġimgħa, ara kemm mistoqsijiet staqsa Bot u kemm mix-xogħol tiegħu ntbagħat lura.",
+      },
+      phoneCatchesUp: {
+        title: "L-app tal-mowbajl tagħmel iktar",
+        body: "Mill-mowbajl tiegħek ippjana karti, ibda rutini b’avvenimenti, immaniġġja n-nies, l-emails u l-memorja, u ikkummenta fuq il-fajls.",
+      },
       quietTopics: {
         title: "Is-suġġetti kwieti jmorru waħedhom fl-arkivju",
         body: "Suġġett li ħadd ma kiteb fih għal 30 ġurnata jmur fl-arkivju. Is-suġġetti ppinnjati u dawk b’xogħol miftuħ jibqgħu. Ikteb f’wieħed arkivjat u jerġa’ lura.",

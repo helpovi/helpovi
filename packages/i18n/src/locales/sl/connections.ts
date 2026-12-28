@@ -89,7 +89,10 @@ export const connections: Translated = {
       unavailable: "V tem Hermesu so vsakodnevne aplikacije izklopljene.",
       signIn:
         "Nous Research najprej zahteva prijavo. V nastavitvah na strani »Modeli« povežite račun Nous Research in poskusite znova.",
+      signInAsk:
+        "Nous Research najprej zahteva prijavo, ki jo lahko opravi le lastnik. Prosite lastnika, naj na strani Nastavitve > Modeli poveže račun Nous Research, nato poskusite znova.",
       nameTaken: "To ime že ima drug račun. Izberite drugačno.",
+      busy: "Nekdo drug se ravno prijavlja v to aplikacijo. Poskusite znova čez približno deset minut.",
       failed: "Tega ni bilo mogoče narediti. Poskusite znova čez trenutek.",
     },
     accounts: "Računi",
@@ -122,6 +125,19 @@ export const connections: Translated = {
       change: "Spreminja",
       delete: "Briše",
       maybe: "Lahko kaj spremeni",
+    },
+    own: {
+      connect: "Poveži moj nabiralnik",
+      title: "Kdo lahko uporablja vaš nabiralnik",
+      who: "Če ga povežete tukaj, ga lahko lastniki vidijo in uporabljajo. To lahko tudi vsi, ki smejo uporabljati Bota {{name}} ali drugega Bota na istem računalniku, ter ti Boti sami. Prek Bota lahko berejo vašo pošto in pošiljajo pošto v vašem imenu.",
+      off: "Vi in lastniki ga lahko kadar koli odstranite. Najdete ga tukaj in na strani Nastavitve > Kako pišete.",
+      goOn: "Nadaljuj na prijavo",
+      leave: "Prekliči",
+      list: "Nabiralniki, ki ste jih povezali",
+      unread:
+        "Enega od nabiralnikov, ki ste jih povezali, trenutno ni mogoče prebrati, zato ga tukaj morda ni.",
+      listNote:
+        "Uporabljajo jih lahko lastniki, vsi, ki smejo uporabljati Bota na istem računalniku, in ti Boti.",
     },
     direct: "Aplikacija {{app}} se lahko poveže tudi brez Nous Research, samo za Bota {{name}}.",
     directOpen: "Poveži neposredno",

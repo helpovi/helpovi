@@ -90,7 +90,10 @@ export const connections: Translated = {
       unavailable: "Aplicațiile de zi cu zi sunt dezactivate în acest Hermes.",
       signIn:
         "Nous Research cere mai întâi o conectare. Conectează un cont Nous Research pe pagina Modele din Setări, apoi încearcă din nou.",
+      signInAsk:
+        "Nous Research cere întâi o conectare, pe care doar un proprietar o poate face. Cere unui proprietar să conecteze un cont Nous Research pe pagina Modele din Setări, apoi încearcă din nou.",
       nameTaken: "Alt cont are deja acest nume. Alege altul.",
+      busy: "Altcineva se conectează chiar acum la această aplicație. Încearcă din nou peste aproximativ zece minute.",
       failed: "Nu s-a putut face. Încearcă din nou peste puțin timp.",
     },
     accounts: "Conturi",
@@ -123,6 +126,19 @@ export const connections: Translated = {
       change: "Modifică",
       delete: "Șterge",
       maybe: "Poate modifica lucruri",
+    },
+    own: {
+      connect: "Conectează-mi căsuța poștală",
+      title: "Cine îți poate folosi căsuța poștală",
+      who: "Dacă o conectezi aici, proprietarii pot vedea și folosi această căsuță poștală. La fel poate oricine are voie să folosească Botul {{name}} sau alt Bot de pe același computer, precum și acei Boți. Printr-un Bot pot citi e-mailurile tale și pot trimite e-mailuri în numele tău.",
+      off: "Tu și proprietarii o puteți elimina oricând. O găsești aici și în Setări, Cum scrii.",
+      goOn: "Mergi la conectare",
+      leave: "Renunță",
+      list: "Căsuțe poștale conectate de tine",
+      unread:
+        "O căsuță poștală pe care ai conectat-o nu poate fi citită momentan, așa că poate lipsi aici.",
+      listNote:
+        "Le pot folosi proprietarii, oricine are voie să folosească un Bot de pe același computer și acei Boți.",
     },
     direct: "{{app}} se poate conecta și fără Nous Research, doar pentru {{name}}.",
     directOpen: "Conectează direct",

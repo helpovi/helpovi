@@ -545,6 +545,8 @@ export const files: Translated = {
     others: "Tugtha ar láimh freisin",
     othersNote: "Comhaid a bhfuil beagnach an t-ainm céanna orthu a shábháil an Bot in áit eile.",
     use: "Úsáid an leagan seo",
+    changed: "D’athraigh an Bot an comhad seo.",
+    undoNamed: "Cuir ar ceal an méid a d’athraigh an Bot i {{name}}",
     used: "Tá an leagan seo in úsáid arís. Fanann an ceann a bhí ann roimhe ar an liosta.",
     showInChat: "Taispeáin sa chomhrá",
     options: "Roghanna don chomhad seo",

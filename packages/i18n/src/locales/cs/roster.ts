@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Nepodařilo se to označit jako nepřečtené. Zkuste to znovu.",
   markedUnread: "označeno jako nepřečtené",
   more: "Další možnosti: {{name}}",
+  teamLead: "Vedoucí týmu: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Přemýšlí…",

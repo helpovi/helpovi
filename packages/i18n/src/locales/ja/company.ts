@@ -93,6 +93,7 @@ export const company: Translated = {
         other: "作業を止めて、対応を待っています",
         loop: "同じ理由で何度も止まっています",
         failed: "完了できず、再試行を中止しました",
+        refused: "AIサービスが作業を拒否しました",
       },
       nobody: "担当なし",
       answerLabel: "「{{title}}」への回答",
@@ -869,7 +870,7 @@ export const company: Translated = {
     work: {
       byKind: "仕事の種類別",
       byKindFooter:
-        "「その他」は、メモリやアプリなど、チャット、ルーティン、タスク、グループのどれにも当てはまらないものです。",
+        "「その他」は、メモリやアプリ、Hermesのアップデート後の確認など、チャット、ルーティン、タスク、グループのどれにも当てはまらないものです。この確認には短いメッセージ1件と短いルーティン実行1回分がかかります。",
       kinds: {
         chats: "チャット",
         routines: "ルーティン",
@@ -880,6 +881,8 @@ export const company: Translated = {
       top: "費用が多かったもの",
       loadError: "仕事にかかった費用を読み込めません。",
       private: "非公開の会話",
+      hermesCheck: "Hermesのアップデート後の確認",
+      causeHermesCheck: "Hermesのアップデート後の確認",
       unnamed: {
         chat: "自分のチャット",
         topic: "名前のないトピック",
@@ -1214,6 +1217,25 @@ export const company: Translated = {
       cleared: "数値で状態を判定するように戻しました。",
       failed: "状態を保存できませんでした。もう一度お試しください。",
     },
+    step: {
+      idle: "この目標が遅れたり仕事がなくなったりすると、ボットが次の一歩を探します。",
+      looking: "{{bot}}が次の一歩を探しています。",
+      lookingSomebody: "ボットが次の一歩を探しています。",
+      needs: "{{bot}}が次の一歩を探し続けるには、対応が必要です。",
+      open: "タスクを開く",
+      waits: "ボットがもう一度探す日: {{date}}",
+      left: "{{name}}がこの目標を担当 · {{time}}",
+      stopped: "次の一歩が見つかりませんでした",
+      stoppedOf: "目標「{{goal}}」の次の一歩が見つかりませんでした",
+      stoppedText:
+        "ボットが3回探しましたが、仕事は依頼されませんでした。目標を変更するか、仕事を追加するか、自分で対応してください。",
+      openGoal: "目標を開く",
+      leave: "この目標は自分で担当する",
+      giveBack: "ボットに任せ直す",
+      leftToast: "この目標は自分の担当になりました。ボットは次の一歩を探しません。",
+      backToast: "ボットがこの目標の次の一歩をまた探します。",
+      failed: "保存できませんでした。もう一度お試しください。",
+    },
     from: "参照元: {{file}}",
     readBy: "{{bot}}が測定 · {{time}}",
     trend: {
@@ -1546,6 +1568,7 @@ export const company: Translated = {
     goalUndo: "{{name}}が目標「{{goal}}」の変更を元に戻しました",
     goalValues: "目標値: {{target}} {{unit}}",
     goalHand: "{{state}}（手動で設定）: {{note}}",
+    goalLeft: "人が担当する",
     projectCreated: "{{name}}がプロジェクト「{{project}}」を追加しました",
     project: "{{name}}がプロジェクトの名前を「{{project}}」に変更しました",
     projectArchived: "{{name}}がプロジェクト「{{project}}」を削除しました",

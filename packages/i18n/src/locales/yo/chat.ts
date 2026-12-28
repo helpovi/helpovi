@@ -216,6 +216,7 @@ export const chat: Translated = {
       back: "Ó padà wá bó ṣe sọ: {{label}}",
       deadline: "Àkókò ti tó, nǹkan kan kò ṣẹlẹ̀: {{label}}",
       gone: "Èyí kò lè ṣẹlẹ̀ mọ́: {{label}}",
+      answered: "A dáhùn lẹ́yìn náà: {{label}}",
     },
   },
   carry: {
@@ -236,6 +237,10 @@ export const chat: Translated = {
       uncertain:
         "Àtúnbẹ̀rẹ̀ dá a dúró. Ìgbésẹ̀ tó kẹ́yìn lè ti parí: {{step}}. Kọ́kọ́ yẹ̀ ẹ́ wò, lẹ́yìn náà {{name}} lè tẹ̀síwájú.",
       gaveUp: "Àtúnbẹ̀rẹ̀ ń dá èsì yìí dúró léraléra, nítorí náà {{name}} kò gbìyànjú mọ́.",
+    },
+    announced: {
+      goesOn: "{{name}} dárúkọ ìgbésẹ̀ tó kàn, ó sì dúró. Á tẹ̀síwájú fúnra rẹ̀ láìpẹ́.",
+      stopped: "Ó dúró kó tó parí.",
     },
   },
   backup: {
@@ -292,6 +297,7 @@ export const chat: Translated = {
     decision: "Ẹnì kan ti ṣe ìpinnu",
     answer: "Ẹnì kan ti gba ìdáhùn kan padà",
     carry: "Ó ń tẹ̀síwájú pẹ̀lú èsì tó dúró",
+    announced: "Ó tẹ̀síwájú fúnra rẹ̀",
     wait: "Ìdúró kan nínú ìtàkùrọ̀sọ yìí ti parí",
     mail: "Ímeèlì kan dé",
     plan: "Gbogbo apá ètò kan ti dúró",
@@ -315,6 +321,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Ó kùnà",
+    refused: "Olùpèsè AI kò gba ìṣiṣẹ́ yìí",
     noResult: "Ó parí láìsí àbájáde",
     needsYou_other: "Ń dúró dè ọ́: {{count}}",
     review: "Àgbéyẹ̀wò {{name}}",
@@ -334,6 +341,7 @@ export const chat: Translated = {
     untitled: "Ìpinnu kan",
     result: "Àbájáde",
     reason: "Ohun tí Hermes sọ: {{reason}}",
+    refusedReason: "Ohun tí olùpèsè AI sọ: {{reason}}",
     openRoutine: "Ṣí iṣẹ́ déédéé náà",
     gone: "Ẹ̀kúnrẹ́rẹ́ ìgbà yìí kò ṣeé kà mọ́.",
   },
@@ -1018,6 +1026,7 @@ export const chat: Translated = {
     board: "Ṣí pátákó",
   },
   tray: {
+    waits_other: "{{count}} ń dúró",
     lead: "Olórí ikọ̀",
     leadsTeam: "Ó ń darí ikọ̀ ẹlẹ́ni {{count}}",
     ownTeam: "Ń jábọ̀ fún Bot yìí",

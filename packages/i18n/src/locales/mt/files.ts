@@ -541,6 +541,8 @@ export const files: Translated = {
     others: "Mogħtija wkoll",
     othersNote: "Fajls bi kważi l-istess isem li l-Bot issejvja f’post ieħor.",
     use: "Uża din il-verżjoni",
+    changed: "Il-Bot biddel dan il-fajl.",
+    undoNamed: "Reġġa’ lura dak li biddel il-Bot fil-fajl {{name}}",
     used: "Din il-verżjoni reġgħet qed tintuża. Dik ta’ qabilha tibqa’ fil-lista.",
     showInChat: "Uri fiċ-chat",
     options: "Iktar għal dan il-fajl",

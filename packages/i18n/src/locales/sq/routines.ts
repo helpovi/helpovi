@@ -50,6 +50,7 @@ export const routines: Translated = {
     run_one: "Herën e fundit nuk u krye",
     run_other: "Nuk u krye {{count}} herët e fundit",
     delivery: "Rezultati nuk arriti në bisedë",
+    refused: "Shërbimi i AI refuzoi ekzekutimin e fundit",
     reason: "Mesazh nga Hermes: {{reason}}",
     help: "Provo “Nise tani”, ose pyet Botin {{name}} në bisedë çfarë shkoi keq.",
   },
@@ -61,6 +62,9 @@ export const routines: Translated = {
     connection: "Pret një hyrje të re te {{name}}",
     connectionHelp:
       "Duhet të hyjë përsëri një pronar. Ekzekutimi që i kishte ardhur koha kryhet pastaj një herë.",
+    hermes: "Pret derisa rutinat të kryhen përsëri pas përditësimit të Hermes",
+    hermesHelp:
+      "Një pronar mund të kontrollojë përsëri te faqja “Për ty”. Ekzekutimi që i kishte ardhur koha kryhet pastaj një herë.",
     limit: "Kufiri u arrit. Kryhet: {{when}}",
     limitSoon: "Kufiri u arrit. Kryhet pas pak",
     limitHelp: "Ekzekutimi që i kishte ardhur koha kryhet një herë kur të mbarojë kufiri.",
@@ -296,6 +300,7 @@ export const routines: Translated = {
     tallyOk_other: "{{count}} të kryera",
     tallyFailed_one: "{{count}} i dështuar",
     tallyFailed_other: "{{count}} të dështuara",
+    tallyRefused: "Të refuzuara: {{count}}",
     tallyMissed: "Të humbura: {{count}}",
     tallyStopped: "Të ndalura: {{count}}",
     tallyCut: "Të papërfunduara: {{count}}",
@@ -689,6 +694,7 @@ export const routines: Translated = {
     ok: "U krye",
     quietStatus: "Pa risi",
     failedStatus: "Dështoi",
+    refusedStatus: "U refuzua",
     unknownStatus: "Pa rezultat",
     uncheckedStatus: "Pa kontrolluar",
     unchecked: "{{source}} nuk u kontrollua dot, prandaj mund të ketë diçka të re.",
@@ -708,6 +714,7 @@ export const routines: Translated = {
     missedSince_other:
       "Nuk u krye, serveri ishte i fikur ose rutina joaktive ({{count}} herë që nga {{when}})",
     stopped: "U ndal para se të mbaronte",
+    wentOn: "Vazhdoi ekzekutimin e mëparshëm",
     undelivered: "Ka një rezultat që nuk mbërriti kudo ku duhej.",
     lateMinutes_one: "U krye me {{count}} minutë vonesë",
     lateMinutes_other: "U krye me {{count}} minuta vonesë",

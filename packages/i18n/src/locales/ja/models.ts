@@ -67,6 +67,8 @@ export const models: Translated = {
     title: "ヘルパーのモデル",
     description: "ヘルパーはボットの分身です。大きな仕事を分担し、同時に進めます。",
     note: "ヘルパー専用のモデルを設定すると、そのモデルが答えられないときも予備のモデルには切り替わりません。",
+    automatic: "{{name}}のヘルパーは、費用が抑えられるため{{model}}を使います。",
+    change: "変更",
     saved: "新しいヘルパーは{{model}}を使います",
     savedOwn: "新しいヘルパーはボットと同じモデルを使います",
     carryOn: "自分で続ける",

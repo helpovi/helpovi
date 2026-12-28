@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Skrifaðu svarið",
     send: "Senda",
     skip: "Sleppa",
+    stillOpen: "Enn opið",
+    letGo: "Spurningunni hefur verið lokað.",
+    open: "Opnar spurningar sem {{name}} spurði",
   },
   secret: {
     title: "{{name}} þarf lykil",

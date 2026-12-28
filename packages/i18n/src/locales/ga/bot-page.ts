@@ -39,6 +39,20 @@ export const botPage: Translated = {
     unseen_many: "Tháinig {{count}} gcinn eile ar ais nach féidir leat a oscailt.",
     unseen_other: "Tháinig {{count}} ceann eile ar ais nach féidir leat a oscailt.",
   },
+  weeks: {
+    title: "Seachtain i ndiaidh seachtaine",
+    titleAll: "Gach Bot, seachtain i ndiaidh seachtaine",
+    footer: "Is í an tseachtain seo go dtí seo an barra aibhsithe.",
+    footerSince:
+      "Comhairithe ó sheachtain {{day}}. Is í an tseachtain seo go dtí seo an barra aibhsithe.",
+    last: "An tseachtain seo caite: {{count}}",
+    chart: "De réir seachtaine, an ceann is sine ar dtús: {{counts}}",
+    questions: "Ceisteanna a cuireadh",
+    agreed: "Díobh seo, tá shimplí lena chomhairle",
+    returned: "Obair a cuireadh ar ais",
+    unconfirmed: "Ráite go bhfuil sé déanta, gan deimhniú",
+    wentOn: "Stoptha go luath, lean Helpovi ar aghaidh leis",
+  },
   kinds: {
     web: "Gréasán",
     browser: "Brabhsálaí",

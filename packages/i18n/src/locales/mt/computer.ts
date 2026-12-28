@@ -201,6 +201,14 @@ export const computer: Translated = {
     refused: "Hermes ma aċċettahx: {{reason}}",
     failed: "Fejn jitħaddmu l-kmandi ta’ {{name}} ma nbidilx. Erġa’ pprova.",
   },
+  openBrowser: {
+    title: "Is-server jista’ jintlaħaq permezz ta’ {{name}}",
+    text: "Il-kmandi ta’ {{name}} jaħdmu barra s-server, iżda l-kodiċi fil-browser tiegħu jaħdem fuq is-server innifsu. Permezz ta’ {{name}}, {{people}} jistgħu jaqraw dak li jista’ jaqra s-server: chats u ċwievet ta’ Bots oħra, u d-dejta ta’ Helpovi. Jekk ma tridx dan, ibdel min jużah jew itfi l-browser tiegħu.",
+    person:
+      "Il-kodiċi fil-browser ta’ dawn il-Bots jaħdem fuq is-server innifsu: {{bots}}. Permezz tagħhom, {{person}} jista’ jaqra dak li jista’ jaqra s-server: chats u ċwievet ta’ Bots oħra, u d-dejta ta’ Helpovi. Jekk ma tridx dan, ibdel dak li jista’ jagħmel bihom {{person}} jew itfi l-browser tagħhom.",
+    access: "Ibdel min jużah",
+    tools: "Iftaħ l-għodod tiegħu",
+  },
   details: {
     title: "Dettalji",
     size: "Daqs tal-iskrin",

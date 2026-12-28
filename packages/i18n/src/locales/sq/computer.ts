@@ -200,6 +200,14 @@ export const computer: Translated = {
     refused: "Hermes nuk e pranoi: {{reason}}",
     failed: "Vendi ku i ekzekuton komandat {{name}} nuk u ndryshua. Provo përsëri.",
   },
+  openBrowser: {
+    title: "Njerëzit mund të arrijnë te serveri përmes Botit {{name}}",
+    text: "Komandat e Botit {{name}} ekzekutohen veç nga serveri, por kodi në shfletuesin e tij ekzekutohet te vetë serveri. Përmes tij mund të lexohet gjithçka që lexon serveri: bisedat dhe çelësat e Botëve të tjerë dhe të dhënat e Helpovi. Kjo vlen për: {{people}}. Nëse nuk e do këtë, ndrysho kush e përdor ose fikja shfletuesin.",
+    person:
+      "Kodi në shfletuesin e këtyre Botëve ekzekutohet te vetë serveri: {{bots}}. Përmes tyre, {{person}} mund të lexojë gjithçka që lexon serveri: bisedat dhe çelësat e Botëve të tjerë dhe të dhënat e Helpovi. Nëse nuk e do këtë, ndrysho të drejtat mbi këta Botë (personi: {{person}}) ose fikju shfletuesin.",
+    access: "Ndrysho kush e përdor",
+    tools: "Hap mjetet e tij",
+  },
   details: {
     title: "Detajet",
     size: "Madhësia e ekranit",

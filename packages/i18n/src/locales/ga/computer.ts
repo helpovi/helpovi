@@ -204,6 +204,14 @@ export const computer: Translated = {
     refused: "Dhiúltaigh Hermes dó: {{reason}}",
     failed: "Níorbh fhéidir a athrú cá ritheann {{name}} orduithe. Bain triail eile as.",
   },
+  openBrowser: {
+    title: "Is féidir an freastalaí a shroicheadh trí {{name}}",
+    text: "Ritheann orduithe an Bhot {{name}} scartha ón bhfreastalaí, ach ritheann an cód ina bhrabhsálaí ar an bhfreastalaí féin. Trí {{name}}, d’fhéadfadh {{people}} gach a bhfuil an freastalaí in ann a léamh: comhráite agus eochracha Botanna eile, agus sonraí Helpovi. Mura dteastaíonn sé sin uait, athraigh cé a úsáideann é nó múch a bhrabhsálaí.",
+    person:
+      "Ritheann an cód i mbrabhsálaí na mBotanna seo ar an bhfreastalaí féin: {{bots}}. Tríothu, d’fhéadfadh {{person}} gach a bhfuil an freastalaí in ann a léamh: comhráite agus eochracha Botanna eile, agus sonraí Helpovi. Mura dteastaíonn sé sin uait, athraigh na cearta atá ag {{person}} orthu nó múch a mbrabhsálaí.",
+    access: "Athraigh cé a úsáideann é",
+    tools: "Oscail a chuid uirlisí",
+  },
   details: {
     title: "Mionsonraí",
     size: "Méid an scáileáin",

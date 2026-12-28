@@ -69,6 +69,9 @@ export const models: Translated = {
     title: "Líkan hjálpara",
     description: "Hjálparar eru afrit af Bottanum sem vinna samtímis að ólíkum hlutum stórs verks.",
     note: "Hjálparar með sitt eigið líkan skipta ekki yfir í varalíkan þó að það geti ekki svarað.",
+    automatic:
+      "Hjálparar sem vinna fyrir Bottann {{name}} nota {{model}} af því að það kostar minna.",
+    change: "Breyta",
     saved: "Nýir hjálparar nota {{model}}",
     savedOwn: "Nýir hjálparar nota sama líkan og Bottinn",
     carryOn: "Halda áfram af sjálfsdáðum",

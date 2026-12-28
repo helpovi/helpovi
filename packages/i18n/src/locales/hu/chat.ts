@@ -222,6 +222,7 @@ export const chat: Translated = {
       back: "A tervezett időben visszatért: {{label}}",
       deadline: "Lejárt az idő, nem történt semmi: {{label}}",
       gone: "Ez már nem történhet meg: {{label}}",
+      answered: "Később megválaszolva: {{label}}",
     },
   },
   carry: {
@@ -243,6 +244,10 @@ export const chat: Translated = {
         "Egy újraindítás megszakította. Az utolsó lépés már végbemehetett: {{step}}. Előbb ellenőrizd, aztán {{name}} folytathatja.",
       gaveUp:
         "Az újraindítások újra meg újra megszakították ezt a választ, ezért {{name}} feladta.",
+    },
+    announced: {
+      goesOn: "{{name}} megnevezte a következő lépést, és megállt. Mindjárt magától folytatja.",
+      stopped: "Leállt, mielőtt elkészült volna.",
     },
   },
   backup: {
@@ -303,6 +308,7 @@ export const chat: Translated = {
     decision: "Megszületett egy döntés",
     answer: "Visszavontak egy választ",
     carry: "Folytatja a megszakadt választ",
+    announced: "Magától folytatta",
     wait: "Véget ért egy várakozás ebben a csevegésben",
     mail: "E-mail érkezett",
     plan: "Egy terv minden része leállt",
@@ -327,6 +333,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Sikertelen",
+    refused: "Az AI-szolgáltatás elutasította ezt a futást",
     noResult: "Eredmény nélkül ért véget",
     needsYou_one: "Rád vár: {{count}}",
     needsYou_other: "Rád vár: {{count}}",
@@ -347,6 +354,7 @@ export const chat: Translated = {
     untitled: "Egy döntés",
     result: "Eredmény",
     reason: "A Hermes válasza: {{reason}}",
+    refusedReason: "Az AI-szolgáltatás válasza: {{reason}}",
     openRoutine: "Rutin megnyitása",
     gone: "Ennek a futásnak a részletei már nem olvashatók.",
   },
@@ -1056,6 +1064,8 @@ export const chat: Translated = {
     board: "Tábla megnyitása",
   },
   tray: {
+    waits_one: "{{count}} várakozik",
+    waits_other: "{{count}} várakozik",
     lead: "Csapatvezető",
     leadsTeam: "{{count}} tagú csapatot vezet",
     ownTeam: "Vezetője ez a Bot",

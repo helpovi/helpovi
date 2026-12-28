@@ -53,6 +53,7 @@ export const routines: Translated = {
     run_few: "Poslednja {{count}} pokretanja nisu uspela",
     run_other: "Poslednjih {{count}} pokretanja nije uspelo",
     delivery: "Rezultat nije stigao u ćaskanje",
+    refused: "AI usluga je odbila poslednje pokretanje",
     reason: "Hermes kaže: {{reason}}",
     help: "Probajte dugme „Pokreni odmah“ ili u ćaskanju pitajte Bota {{name}} u čemu je problem.",
   },
@@ -63,6 +64,9 @@ export const routines: Translated = {
     connection: "Čeka novu prijavu: {{name}}",
     connectionHelp:
       "Vlasnik mora ponovo da se prijavi. Pokretanje koje je čekalo tada se desi jednom.",
+    hermes: "Čeka da se rutine posle ažuriranja Hermesa opet pokreću",
+    hermesHelp:
+      "Vlasnik može ponovo da proveri na stranici „Za vas“. Pokretanje koje je čekalo tada se desi jednom.",
     limit: "Limit je dostignut. Pokreće se: {{when}}",
     limitSoon: "Limit je dostignut. Pokreće se za koji trenutak",
     limitHelp: "Pokretanje koje je čekalo desi se jednom kad limit prođe.",
@@ -306,6 +310,7 @@ export const routines: Translated = {
     lastRuns_other: "Poslednja pokretanja: {{count}}",
     tallyOk: "Završeno: {{count}}",
     tallyFailed: "Nije uspelo: {{count}}",
+    tallyRefused: "Odbijeno: {{count}}",
     tallyMissed_one: "Propušteno: {{count}}",
     tallyMissed_few: "Propušteno: {{count}}",
     tallyMissed_other: "Propušteno: {{count}}",
@@ -726,6 +731,7 @@ export const routines: Translated = {
     ok: "Završeno",
     quietStatus: "Bez novosti",
     failedStatus: "Nije uspelo",
+    refusedStatus: "Odbijeno",
     unknownStatus: "Bez rezultata",
     uncheckedStatus: "Neprovereno",
     unchecked: "Nije moguće proveriti: {{source}}, pa možda ima nešto novo.",
@@ -749,6 +755,7 @@ export const routines: Translated = {
     missedSince_other:
       "Nije se pokrenula, server ili rutina su bili isključeni ({{count}} puta od {{when}})",
     stopped: "Zaustavljeno pre završetka",
+    wentOn: "Nastavak prethodnog pokretanja",
     undelivered: "Ima rezultat, ali on nije stigao svuda kuda treba.",
     lateMinutes_one: "Pokrenuta {{count}} minut kasnije",
     lateMinutes_few: "Pokrenuta {{count}} minuta kasnije",

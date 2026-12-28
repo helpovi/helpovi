@@ -51,6 +51,7 @@ export const routines: Translated = {
     run_one: "Umeshindwa kuendeshwa mara ya mwisho",
     run_other: "Umeshindwa kuendeshwa mara {{count}} za mwisho",
     delivery: "Matokeo hayakufika kwenye gumzo",
+    refused: "Huduma ya akili bandia ilikataa mara ya mwisho",
     reason: "Ujumbe kutoka Hermes: {{reason}}",
     help: "Jaribu “Endesha sasa”, au muulize {{name}} kwenye gumzo tatizo ni nini.",
   },
@@ -62,6 +63,9 @@ export const routines: Translated = {
     connection: "Unasubiri kuingia upya kwenye {{name}}",
     connectionHelp:
       "Mmiliki lazima aingie tena. Kisha mara iliyokuwa imefika itaendeshwa mara moja.",
+    hermes: "Inasubiri taratibu zianze kuendeshwa tena baada ya sasisho la Hermes",
+    hermesHelp:
+      "Mmiliki anaweza kuangalia tena kwenye Kwa ajili yako. Kisha mara iliyokuwa imefika huendeshwa mara moja.",
     limit: "Kikomo kimefikiwa. Utaendeshwa {{when}}",
     limitSoon: "Kikomo kimefikiwa. Utaendeshwa baada ya muda mfupi",
     limitHelp: "Mara iliyokuwa imefika itaendeshwa mara moja kikomo kikiisha.",
@@ -297,6 +301,7 @@ export const routines: Translated = {
     tallyOk_other: "{{count}} zimekamilika",
     tallyFailed_one: "{{count}} imeshindwa",
     tallyFailed_other: "{{count}} zimeshindwa",
+    tallyRefused: "Zilizokataliwa: {{count}}",
     tallyMissed_one: "{{count}} imekosekana",
     tallyMissed_other: "{{count}} zimekosekana",
     tallyStopped_one: "{{count}} imesimamishwa",
@@ -699,6 +704,7 @@ export const routines: Translated = {
     ok: "Imekamilika",
     quietStatus: "Bila jipya",
     failedStatus: "Imeshindwa",
+    refusedStatus: "Imekataliwa",
     unknownStatus: "Bila matokeo",
     uncheckedStatus: "Haikuangaliwa",
     unchecked: "Imeshindwa kuangalia {{source}}, kwa hiyo huenda kuna kitu kipya.",
@@ -718,6 +724,7 @@ export const routines: Translated = {
     missedSince_other:
       "Haikuendeshwa, seva au utaratibu ulikuwa umezimwa (mara {{count}} tangu {{when}})",
     stopped: "Ilisimamishwa kabla ya kukamilika",
+    wentOn: "Iliendeleza mara iliyotangulia",
     undelivered: "Ina tokeo, ambalo halikufika kila mahali linapokwenda.",
     lateMinutes_one: "Ilichelewa kwa dakika {{count}}",
     lateMinutes_other: "Ilichelewa kwa dakika {{count}}",

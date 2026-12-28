@@ -50,6 +50,9 @@ export const notifications: Translated = {
       down: "{{name}} no responde hace un día",
       ending: "La sesión de {{name}} vence pronto",
       endingBody: "Vuelve a iniciar sesión para que los Bots puedan seguir",
+      chats: "Los mensajes no funcionan desde la actualización de Hermes",
+      routines: "Las rutinas no se ejecutan desde la actualización de Hermes",
+      chatsAndRoutines: "Los mensajes y las rutinas no funcionan desde la actualización de Hermes",
       waits: "Hasta entonces no pueden ejecutarse: {{names}}",
       waitsMore_one: "Hasta entonces no pueden ejecutarse: {{names}} y {{count}} más",
       waitsMore_many: "Hasta entonces no pueden ejecutarse: {{names}} y {{count}} más",
@@ -63,6 +66,11 @@ export const notifications: Translated = {
       body: "{{who}} te pide que lo dejes volver a trabajar",
       everyBot: "{{who}} te pide que dejes que los Bots vuelvan a trabajar",
       hidden: "Alguien te pide que dejes continuar el trabajo",
+    },
+    serverOff: {
+      title: "{{name}} no responde desde las {{time}}",
+      unnamed: "Tu Helpovi no responde desde las {{time}}",
+      body: "Puede que su servidor esté apagado o sin internet.",
     },
     decisionTitle: "{{bot}} necesita que decidas algo",
     decision: "{{title}} · Recomienda: {{option}}",
@@ -265,6 +273,36 @@ export const notifications: Translated = {
       ownBotsNote: "Deciden por su cuenta si algo no puede esperar.",
       ownBotToggle: "{{name}} puede llamar por algo importante",
     },
+    serverOff: {
+      title: "Cuando el servidor está apagado",
+      toggle: "Avisar a mi iPhone cuando el servidor esté apagado",
+      off: "Tu iPhone o iPad lo avisa cuando Helpovi lleva unos 17 minutos sin responder.",
+      on: "Activado. Tu iPhone o iPad lo avisa tras unos 17 minutos sin respuesta.",
+      starting: "Activado. El servicio de notificaciones aún no ha recibido el primer mensaje.",
+      noPhone:
+        "Para esto se necesita la app de Helpovi en un iPhone o iPad, con las notificaciones activadas allí.",
+      missing: "El servicio de notificaciones para iPhone aún no ofrece esto.",
+      unreachable: "El servicio de notificaciones para iPhone no responde ahora.",
+      sleeps:
+        "La computadora del servidor puede entrar en reposo, y eso se ve igual que si estuviera apagada. Para usar esto, mantenla siempre activa.",
+      keepAwake: "Mantener la computadora activa",
+      about:
+        "Mientras esté activado, tu servidor deja un mensaje cifrado en el servicio de notificaciones cada cinco minutos. El servicio no puede leerlo y solo ve que tu servidor está en marcha.",
+      others:
+        "Los teléfonos Android, los navegadores y la app de escritorio no avisan, porque sus notificaciones salen del propio servidor.",
+      loadError: "No se pudo cargar si esto está activado.",
+    },
+  },
+  outage: {
+    off: "El servidor estaba apagado",
+    cut: "El servidor quedó incomunicado",
+    cutNote:
+      "No pudo comunicarse con el servicio de notificaciones, así que puede que tu iPhone haya dicho que estaba apagado.",
+    missed: "Rutinas con una ejecución perdida:",
+    late: "Se ejecutaron tarde:",
+    none: "Ninguna rutina se perdió ni se ejecutó con más de 15 minutos de retraso.",
+    close: "Aceptar",
+    closeFailed: "No se pudo guardar. Inténtalo de nuevo.",
   },
   bot: {
     title: "Notificaciones",

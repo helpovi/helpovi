@@ -67,6 +67,18 @@ export const board: Translated = {
     hours_other: "Engin virkni í {{count}} klukkustundir",
     looking: "{{quiet}}, {{bot}} er að skoða málið",
   },
+  ceiling: {
+    label: "Leyfa alla þá notkun sem þarf",
+    hint: "Annars er Botti, sem notar miklu meira í þessu verkefni en í öðrum verkefnum sínum, stöðvaður einu sinni og Bottinn fyrir ofan hann heldur áfram þaðan.",
+    lifted: "Þetta verkefni má nota eins mikið og þarf",
+    back: "Ef þetta verkefni notar miklu meira en venjulega má stöðva það aftur",
+    stopped:
+      "Stöðvað einu sinni: {{bot}}. Þetta verkefni hafði notað {{used}} token, en verkefnin taka yfirleitt {{usual}}.",
+    stoppedEarly:
+      "Stöðvað einu sinni: {{bot}}. Þetta verkefni hafði notað {{used}} token, miklu meira en verkefni tekur yfirleitt.",
+    handedUp: "{{bot}} heldur áfram með það sem hefur verið gert hingað til.",
+    goesOn: "Haldið er áfram með það sem hefur verið gert hingað til.",
+  },
   untouched: {
     line_one: "Enginn hefur snert þetta í {{count}} viku",
     line_other: "Enginn hefur snert þetta í {{count}} vikur",
@@ -273,8 +285,10 @@ export const board: Translated = {
     reclaimed: "Tekið til baka",
     failed: "Tilraun mistókst: {{reason}}",
     failedPlain: "Tilraun mistókst",
+    failedRefused: "Gervigreindarþjónustan hafnaði tilraun: {{reason}}",
     gaveUp: "Hætt að reyna: {{reason}}",
     gaveUpPlain: "Hætt að reyna",
+    gaveUpRefused: "Hætt að reyna, gervigreindarþjónustan hafnaði: {{reason}}",
     waits: "Bíður eftir öðru verkefni: {{reason}}",
     waitsPlain: "Bíður eftir öðru verkefni",
     sentBack: "Yfirferðin sendi það til baka: {{reason}}",
@@ -327,6 +341,11 @@ export const board: Translated = {
     elsewhere: "Bottinn sem fer yfir verður að vera á sömu tölvu og verkefnið.",
     lines: "Segðu fyrst hvenær því er lokið. Án atriðis er ekkert að fara yfir.",
     checks: "{{bot}} fer yfir það áður en því telst lokið",
+    given: {
+      whole: "Allt sem verkefnið biður um er gert og ekkert vantar.",
+      outside: "Það sem fer út er rétt og hefur borist réttum aðila eða á réttan stað.",
+      numbers: "Hægt er að rekja hverja tölu til heimildar og summur og einingar eru réttar.",
+    },
     unable:
       "Bottinn sem á að fara yfir þetta getur það ekki núna. Veldu annan eða engan undir „Breyta“.",
     how: "Hvernig farið var yfir",
@@ -343,5 +362,6 @@ export const board: Translated = {
     asked: "Þarfnast þín",
     loop: "Stöðvast aftur og aftur af sömu ástæðu",
     failed: "Tókst ekki og hætt var að reyna",
+    refused: "Gervigreindarþjónustan hafnaði vinnunni",
   },
 };

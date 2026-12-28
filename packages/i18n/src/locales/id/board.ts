@@ -62,6 +62,18 @@ export const board: Translated = {
     hours_other: "Senyap selama {{count}} jam",
     looking: "{{quiet}}, {{bot}} sedang memeriksa",
   },
+  ceiling: {
+    label: "Biarkan memakai sebanyak yang diperlukan",
+    hint: "Jika tidak, Bot yang memakai jauh lebih banyak pada tugas ini daripada pada tugas lainnya dihentikan sekali, lalu Bot di atasnya melanjutkan dari sana.",
+    lifted: "Tugas ini bisa memakai sebanyak yang diperlukan",
+    back: "Jika memakai jauh lebih banyak daripada biasanya, tugas ini bisa dihentikan lagi",
+    stopped:
+      "{{bot}} dihentikan sekali. Bot ini sudah memakai {{used}} token pada tugas ini, padahal tugasnya biasanya memakai {{usual}}.",
+    stoppedEarly:
+      "{{bot}} dihentikan sekali. Bot ini sudah memakai {{used}} token pada tugas ini, jauh lebih banyak daripada biasanya untuk sebuah tugas.",
+    handedUp: "{{bot}} melanjutkan dengan hasil yang sudah ada sejauh ini.",
+    goesOn: "Pekerjaan berlanjut dengan hasil yang sudah ada sejauh ini.",
+  },
   untouched: {
     line_other: "Tidak ada yang menyentuh ini selama {{count}} minggu",
     keep: "Biarkan",
@@ -257,8 +269,10 @@ export const board: Translated = {
     reclaimed: "Ditarik kembali",
     failed: "Satu percobaan gagal: {{reason}}",
     failedPlain: "Satu percobaan gagal",
+    failedRefused: "Layanan AI menolak satu percobaan: {{reason}}",
     gaveUp: "Berhenti mencoba: {{reason}}",
     gaveUpPlain: "Berhenti mencoba",
+    gaveUpRefused: "Percobaan dihentikan, layanan AI menolak: {{reason}}",
     waits: "Menunggu tugas lain: {{reason}}",
     waitsPlain: "Menunggu tugas lain",
     sentBack: "Pemeriksaan mengembalikannya: {{reason}}",
@@ -307,6 +321,11 @@ export const board: Translated = {
     elsewhere: "Bot pemeriksa harus berada di komputer yang sama dengan tugasnya.",
     lines: "Tulis dulu kapan dianggap selesai. Tanpa poin, tidak ada yang diperiksa.",
     checks: "{{bot}} memeriksanya sebelum dianggap selesai",
+    given: {
+      whole: "Semua yang diminta tugas sudah dikerjakan, tidak ada yang terlewat.",
+      outside: "Yang dikirim ke luar sudah benar dan sampai ke orang atau tempat yang tepat.",
+      numbers: "Setiap angka bisa ditelusuri ke sumbernya, serta jumlah dan satuannya benar.",
+    },
     unable:
       "Bot yang seharusnya memeriksa ini sedang tidak bisa. Pilih yang lain lewat Edit, atau tanpa pemeriksa.",
     how: "Cara memeriksanya",
@@ -323,5 +342,6 @@ export const board: Translated = {
     asked: "Menunggu Anda",
     loop: "Terus berhenti karena alasan yang sama",
     failed: "Gagal selesai dan berhenti mencoba",
+    refused: "Layanan AI menolak pekerjaan ini",
   },
 };

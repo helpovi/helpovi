@@ -48,6 +48,9 @@ export const notifications: Translated = {
       down: "{{name}} har ikke svaret i et døgn",
       ending: "Login til {{name}} udløber snart",
       endingBody: "Log ind igen, så Botterne kan fortsætte",
+      chats: "Beskeder virker ikke siden opdateringen af Hermes",
+      routines: "Rutiner kører ikke siden opdateringen af Hermes",
+      chatsAndRoutines: "Beskeder og rutiner virker ikke siden opdateringen af Hermes",
       waits: "Kan ikke køre før da: {{names}}",
       waitsMore_one: "Kan ikke køre før da: {{names}} og {{count}} mere",
       waitsMore_other: "Kan ikke køre før da: {{names}} og {{count}} mere",
@@ -60,6 +63,11 @@ export const notifications: Translated = {
       body: "{{who}} beder dig lade den arbejde igen",
       everyBot: "{{who}} beder dig lade Botterne arbejde igen",
       hidden: "Nogen beder dig lade arbejdet fortsætte",
+    },
+    serverOff: {
+      title: "{{name}} har ikke svaret siden kl. {{time}}",
+      unnamed: "Din Helpovi har ikke svaret siden kl. {{time}}",
+      body: "Serveren kan være slukket eller uden internet.",
     },
     decisionTitle: "{{bot}} venter på din beslutning",
     decision: "{{title}} · Anbefaler: {{option}}",
@@ -250,6 +258,35 @@ export const notifications: Translated = {
       ownBotsNote: "De vurderer selv, hvad der ikke kan vente.",
       ownBotToggle: "{{name}} må ringe om noget vigtigt",
     },
+    serverOff: {
+      title: "Når serveren er slukket",
+      toggle: "Giv min iPhone besked, når serveren er slukket",
+      off: "Din iPhone eller iPad siger til, når Helpovi ikke har svaret i cirka 17 minutter.",
+      on: "Til. Din iPhone eller iPad siger til efter cirka 17 minutter uden svar.",
+      starting: "Til. Notifikationstjenesten har ikke taget imod den første besked endnu.",
+      noPhone: "Det kræver Helpovi-appen på en iPhone eller iPad med notifikationer slået til der.",
+      missing: "Notifikationstjenesten til iPhone tilbyder ikke dette endnu.",
+      unreachable: "Notifikationstjenesten til iPhone svarer ikke lige nu.",
+      sleeps:
+        "Serverens computer kan gå i dvale, og det ser ud, som om den er slukket. Hold den altid vågen for at bruge det her.",
+      keepAwake: "Hold computeren vågen",
+      about:
+        "Når det her er slået til, lægger din server hvert femte minut en krypteret besked hos notifikationstjenesten. Tjenesten kan ikke læse den og ser kun, at din server kører.",
+      others:
+        "Android-telefoner, browsere og desktopappen forbliver tavse, fordi deres notifikationer kommer fra selve serveren.",
+      loadError: "Det kunne ikke indlæses, om det her er slået til.",
+    },
+  },
+  outage: {
+    off: "Serveren var slukket",
+    cut: "Serveren var afskåret",
+    cutNote:
+      "Den kunne ikke nå notifikationstjenesten, så din iPhone kan have sagt, at den var slukket.",
+    missed: "Missede en kørsel:",
+    late: "Kørte for sent:",
+    none: "Ingen rutine blev misset eller kørte mere end 15 minutter for sent.",
+    close: "OK",
+    closeFailed: "Det kunne ikke gemmes. Prøv igen.",
   },
   bot: {
     title: "Notifikationer",

@@ -167,16 +167,22 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Noch hat keiner deiner Bots ein Postfach. Verbinde zuerst eines.",
-      ask: "Noch hat keiner deiner Bots ein Postfach. Bitte einen Admin dieses Workspace, eines zu verbinden.",
+      ask: "Noch hat keiner deiner Bots ein Postfach. Bitte einen Admin um das Recht, einen davon zu verwalten, und verbinde dann dein eigenes.",
       open: "Verbindungen öffnen",
       notOwn:
         "Helpovi kann nicht erkennen, dass {{mailbox}} deines ist, und nur wer sich bei einem Postfach angemeldet hat, darf es lesen lassen. Ist es deines, entferne es unter „Verbindungen“ und melde dich selbst neu an.",
       notOwnAsk:
-        "Jemand anderes hat sich beim Postfach angemeldet, das deine Bots nutzen, und nur diese Person darf es lesen lassen. Postfächer verbinden die Admins dieses Workspace.",
+        "Jemand anderes hat sich beim Postfach angemeldet, das deine Bots nutzen, und nur diese Person darf es lesen lassen. Bitte einen Admin um das Recht, einen Bot zu verwalten, und verbinde dann dein eigenes.",
+      notOwnConnect:
+        "Jemand anderes hat sich beim Postfach angemeldet, das deine Bots nutzen, und nur diese Person darf es lesen lassen. Verbinde unter „Verbindungen“ dein eigenes.",
       nameless:
         "Dein Bot hat mehrere Postfächer. Gib {{mailbox}} unter „Verbindungen“ einen Namen, damit das richtige gelesen wird.",
+      namelessAsk:
+        "Dein Bot hat mehrere Postfächer, und {{mailbox}} hat keinen Namen. Entferne es unten und verbinde es dann mit einem Namen neu.",
       signIn:
         "Die Anmeldung bei {{mailbox}} ist abgelaufen. Melde dich unter „Verbindungen“ neu an.",
+      signInAsk:
+        "Die Anmeldung bei {{mailbox}} ist abgelaufen. Um dich neu anzumelden, brauchst du das Recht, den Bot zu verwalten. Bitte einen Admin darum.",
     },
     reading: "Bis zu {{count}} Unterhaltungen werden gelesen. Du kannst diese Seite verlassen.",
     read_one: "{{count}} Unterhaltung aus {{mailbox}} gelesen",

@@ -215,6 +215,7 @@ export const chat: Translated = {
       back: "Vratio se kako je planirano: {{label}}",
       deadline: "Vreme je isteklo, ništa se nije desilo: {{label}}",
       gone: "Ovo više ne može da se desi: {{label}}",
+      answered: "Odgovoreno kasnije: {{label}}",
     },
   },
   carry: {
@@ -235,6 +236,10 @@ export const chat: Translated = {
       uncertain:
         "Prekinuto zbog restarta. Poslednji korak je možda već prošao: {{step}}. Prvo ga proverite, pa {{name}} može da nastavi.",
       gaveUp: "Restarti su više puta prekinuli ovaj odgovor, pa {{name}} više ne pokušava.",
+    },
+    announced: {
+      goesOn: "{{name}} najavljuje sledeći korak i staje. Za koji trenutak nastavlja samostalno.",
+      stopped: "Zaustavljeno pre kraja.",
     },
   },
   backup: {
@@ -299,6 +304,7 @@ export const chat: Translated = {
     decision: "Odluka je doneta",
     answer: "Odgovor je povučen",
     carry: "Nastavlja se prekinuti odgovor",
+    announced: "Nastavak bez podsticaja",
     wait: "Završeno je čekanje u ovom ćaskanju",
     mail: "Stigao je imejl",
     plan: "Svi delovi plana su stali",
@@ -324,6 +330,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Nije uspelo",
+    refused: "AI usluga je odbila ovo pokretanje",
     noResult: "Završeno bez rezultata",
     needsYou_one: "Čeka vas: {{count}}",
     needsYou_few: "Čeka vas: {{count}}",
@@ -345,6 +352,7 @@ export const chat: Translated = {
     untitled: "Odluka",
     result: "Rezultat",
     reason: "Hermes kaže: {{reason}}",
+    refusedReason: "AI usluga kaže: {{reason}}",
     openRoutine: "Otvori rutinu",
     gone: "Detalji ovog pokretanja više nisu dostupni.",
   },
@@ -1080,6 +1088,9 @@ export const chat: Translated = {
     board: "Otvori tablu",
   },
   tray: {
+    waits_one: "{{count}} čeka",
+    waits_few: "{{count}} čekaju",
+    waits_other: "{{count}} čeka",
     lead: "Vođa tima",
     leadsTeam_one: "Vodi tim od {{count}} člana",
     leadsTeam_few: "Vodi tim od {{count}} člana",

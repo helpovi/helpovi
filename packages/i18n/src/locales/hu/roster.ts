@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Nem sikerült olvasatlannak jelölni. Próbáld újra.",
   markedUnread: "olvasatlannak jelölve",
   more: "{{name}}: további lehetőségek",
+  teamLead: "Csapatvezető: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Gondolkodik…",

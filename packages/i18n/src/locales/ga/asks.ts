@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Scríobh do fhreagra",
     send: "Seol",
     skip: "Ná bac leis",
+    stillOpen: "Gan freagra fós",
+    letGo: "Tá an cheist dúnta.",
+    open: "Ceisteanna ó {{name}} nár freagraíodh fós",
   },
   secret: {
     title: "Tá eochair ag teastáil ón mBot {{name}}",

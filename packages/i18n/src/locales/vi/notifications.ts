@@ -48,6 +48,9 @@ export const notifications: Translated = {
       down: "{{name}} đã không phản hồi suốt một ngày",
       ending: "Đăng nhập {{name}} sắp hết hạn",
       endingBody: "Đăng nhập lại để Bot tiếp tục được",
+      chats: "Tin nhắn không hoạt động từ khi cập nhật Hermes",
+      routines: "Việc định kỳ không chạy từ khi cập nhật Hermes",
+      chatsAndRoutines: "Tin nhắn và việc định kỳ không hoạt động từ khi cập nhật Hermes",
       waits: "Chưa chạy được cho đến lúc đó: {{names}}",
       waitsMore_one: "Chưa chạy được cho đến lúc đó: {{names}} và thêm {{count}}",
       waitsMore_other: "Chưa chạy được cho đến lúc đó: {{names}} và thêm {{count}}",
@@ -60,6 +63,11 @@ export const notifications: Translated = {
       body: "{{who}} xin bạn cho Bot làm việc lại",
       everyBot: "{{who}} xin bạn cho các Bot làm việc lại",
       hidden: "Có người xin bạn cho công việc tiếp tục",
+    },
+    serverOff: {
+      title: "{{name}} không phản hồi từ {{time}}",
+      unnamed: "Helpovi của bạn không phản hồi từ {{time}}",
+      body: "Máy chủ có thể đã tắt hoặc mất mạng.",
     },
     decisionTitle: "{{bot}} cần bạn quyết định",
     decision: "{{title}} · Đề xuất: {{option}}",
@@ -249,6 +257,35 @@ export const notifications: Translated = {
       ownBotsNote: "Các Bot này tự quyết định việc nào không thể chờ.",
       ownBotToggle: "Cho phép {{name}} gọi khi có việc quan trọng",
     },
+    serverOff: {
+      title: "Khi máy chủ tắt",
+      toggle: "Báo cho iPhone của tôi khi máy chủ tắt",
+      off: "iPhone hoặc iPad của bạn sẽ báo khi Helpovi không phản hồi khoảng 17 phút.",
+      on: "Đang bật. iPhone hoặc iPad của bạn sẽ báo sau khoảng 17 phút không phản hồi.",
+      starting: "Đang bật. Dịch vụ thông báo chưa nhận tin nhắn đầu tiên.",
+      noPhone: "Cần có ứng dụng Helpovi trên iPhone hoặc iPad, và đã bật thông báo ở đó.",
+      missing: "Dịch vụ thông báo cho iPhone chưa có tính năng này.",
+      unreachable: "Dịch vụ thông báo cho iPhone hiện không phản hồi.",
+      sleeps:
+        "Máy tính chạy máy chủ có thể vào chế độ ngủ, trông giống như đã tắt. Để dùng tính năng này, hãy để máy luôn thức.",
+      keepAwake: "Giữ máy tính luôn thức",
+      about:
+        "Khi bật, cứ năm phút máy chủ lại để một tin nhắn được mã hóa ở dịch vụ thông báo. Dịch vụ không đọc được mà chỉ biết máy chủ đang chạy.",
+      others:
+        "Điện thoại Android, trình duyệt và ứng dụng trên máy tính sẽ không báo, vì thông báo của chúng đến từ chính máy chủ.",
+      loadError: "Không tải được trạng thái bật hay tắt.",
+    },
+  },
+  outage: {
+    off: "Máy chủ đã bị tắt",
+    cut: "Máy chủ đã mất kết nối",
+    cutNote:
+      "Máy chủ không kết nối được với dịch vụ thông báo, nên iPhone của bạn có thể đã báo là máy chủ tắt.",
+    missed: "Việc định kỳ bị lỡ lần chạy:",
+    late: "Việc định kỳ chạy trễ:",
+    none: "Không việc định kỳ nào bị lỡ hoặc chạy trễ quá 15 phút.",
+    close: "OK",
+    closeFailed: "Không lưu được. Hãy thử lại.",
   },
   bot: {
     title: "Thông báo",

@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Γράψτε την απάντησή σας",
     send: "Αποστολή",
     skip: "Παράλειψη",
+    stillOpen: "Ακόμα ανοιχτή",
+    letGo: "Η ερώτηση έκλεισε.",
+    open: "Ερωτήσεις από {{name}} που είναι ακόμα ανοιχτές",
   },
   secret: {
     title: "{{name}} χρειάζεται ένα κλειδί",

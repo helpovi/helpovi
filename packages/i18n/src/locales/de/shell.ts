@@ -73,6 +73,21 @@ export const shell: Translated = {
       over: "Darauf wurde schon geantwortet.",
       failed: "Das konnte nicht gespeichert werden. Versuch es noch einmal.",
     },
+    decideAlone: {
+      title: "{{bot}} sagen, das ab jetzt selbst zu entscheiden?",
+      line: "Bei Fragen wie diesen wurde der Vorschlag von {{bot}} {{of}}-mal in Folge angenommen:",
+      reach_one: "Mit deinem Ja wird {{count}} Tag lang ohne Rückfrage entschieden.",
+      reach_other: "Mit deinem Ja wird {{count}} Tage lang ohne Rückfrage entschieden.",
+      own: "Das gilt in deinen eigenen Unterhaltungen mit {{bot}}, weil die Fragen von dort kamen.",
+      end: "Jede Entscheidung steht unter „Entscheidungen“, und dort kannst du das zurücknehmen.",
+      yes: "Entscheiden lassen",
+      no: "Weiter fragen",
+      done: "{{bot}} entscheidet das jetzt selbst. Du kannst das unter „Entscheidungen“ beenden.",
+      left_one: "Nichts geändert. Das kommt {{count}} Tag lang nicht wieder.",
+      left_other: "Nichts geändert. Das kommt {{count}} Tage lang nicht wieder.",
+      over: "Dieses Angebot gilt nicht mehr.",
+      failed: "Das konnte nicht gespeichert werden. Versuch es noch einmal.",
+    },
     repeat: {
       title: "{{name}} versucht immer wieder denselben Schritt",
       in: {
@@ -125,7 +140,11 @@ export const shell: Translated = {
         none: "Verbinden",
         down: "Verbindung öffnen",
         ending: "Neu anmelden",
+        hermes: "Servereinstellungen öffnen",
       },
+      hermesSays: "Meldung von Hermes: {{reason}}",
+      hermesNext:
+        "Sieh nach, ob es ein Helpovi-Update gibt, oder repariere die Verbindung zu Hermes und prüfe dann erneut.",
       endsOn: "Sie endet: {{date}}. Danach können die Bots nicht mehr mit diesem Konto arbeiten.",
       checkAgain: "Erneut prüfen",
       check: {
@@ -133,6 +152,7 @@ export const shell: Translated = {
         refused: "Es funktioniert noch immer nicht.",
         unknown:
           "Ob es funktioniert, ließ sich nicht feststellen. Versuch es in einer Minute noch einmal.",
+        started: "Wird erneut geprüft. Das dauert ein paar Minuten.",
       },
       cards_one: "{{count}} Aufgabe wartet auch.",
       cards_other: "{{count}} Aufgaben warten auch.",
@@ -140,6 +160,7 @@ export const shell: Translated = {
       asked: "Zuletzt nachgefragt: {{when}}",
       works: "{{name}} hält die Arbeit nicht mehr auf",
       worksAccount: "Die Bots haben wieder ein KI-Konto",
+      worksHermes: "Hermes funktioniert nach dem Update wieder",
       failedOver: "Das lief deshalb nicht:",
       runNow: "Jetzt ausführen",
       runNowFor: "{{routine}} jetzt ausführen",

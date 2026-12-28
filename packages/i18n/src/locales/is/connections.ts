@@ -86,7 +86,10 @@ export const connections: Translated = {
       unavailable: "Slökkt er á hversdagsforritum í þessum Hermes.",
       signIn:
         "Nous Research biður fyrst um innskráningu. Tengdu Nous Research-reikning á síðunni „Líkön“ í stillingum og reyndu svo aftur.",
+      signInAsk:
+        "Nous Research biður fyrst um innskráningu sem aðeins eigandi getur gert. Biddu eiganda um að tengja reikning hjá Nous Research á síðunni „Líkön“ í stillingunum og reyndu svo aftur.",
       nameTaken: "Annar reikningur ber þegar þetta nafn. Veldu annað.",
+      busy: "Einhver annar er að skrá sig inn í þetta forrit núna. Reyndu aftur eftir um tíu mínútur.",
       failed: "Ekki tókst að gera þetta. Reyndu aftur eftir augnablik.",
     },
     accounts: "Reikningar",
@@ -120,6 +123,18 @@ export const connections: Translated = {
       change: "Breytir",
       delete: "Eyðir",
       maybe: "Getur breytt hlutum",
+    },
+    own: {
+      connect: "Tengja pósthólfið mitt",
+      title: "Hverjir geta notað pósthólfið þitt",
+      who: "Ef þú tengir það hér geta eigendurnir séð og notað þetta pósthólf. Það geta líka allir sem mega nota {{name}} eða annan Botta á sömu tölvu, og þeir Bottar sjálfir. Í gegnum Botta geta þeir lesið póstinn þinn og sent póst í þínu nafni.",
+      off: "Þú og eigendurnir getið fjarlægt það hvenær sem er. Þú finnur það hér og í stillingunum, undir „Hvernig þú skrifar“.",
+      goOn: "Halda áfram í innskráningu",
+      leave: "Sleppa",
+      list: "Pósthólf sem þú tengdir",
+      unread: "Ekki er hægt að lesa pósthólf sem þú tengdir núna, svo það gæti vantað hér.",
+      listNote:
+        "Eigendurnir, allir sem mega nota Botta á sömu tölvu og þeir Bottar geta notað þau.",
     },
     direct: "{{app}} getur líka tengst án Nous Research, aðeins fyrir {{name}}.",
     directOpen: "Tengja beint",

@@ -199,6 +199,14 @@ export const computer: Translated = {
     refused: "Hermes je to odbio: {{reason}}",
     failed: "Mesto na kom {{name}} izvršava komande nije promenjeno. Pokušajte ponovo.",
   },
+  openBrowser: {
+    title: "Preko Bota {{name}} ljudi mogu da dođu do servera",
+    text: "Komande Bota {{name}} se izvršavaju odvojeno od servera, ali se kôd u njegovom pregledaču izvršava na samom serveru. Preko njega može da se pročita sve što može da čita i server: ćaskanja i ključeve drugih Botova i podatke Helpovija. To važi za: {{people}}. Ako to ne želite, promenite ko ga koristi ili mu isključite pregledač.",
+    person:
+      "Kôd u pregledaču ovih Botova izvršava se na samom serveru: {{bots}}. Preko njih {{person}} može da pročita sve što može da čita i server: ćaskanja i ključeve drugih Botova i podatke Helpovija. Ako to ne želite, promenite prava na tim Botovima (osoba: {{person}}) ili im isključite pregledač.",
+    access: "Promeni ko ga koristi",
+    tools: "Otvori njegove alatke",
+  },
   details: {
     title: "Detalji",
     size: "Veličina ekrana",

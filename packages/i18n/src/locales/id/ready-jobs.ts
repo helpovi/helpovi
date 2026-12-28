@@ -158,15 +158,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Belum ada Bot Anda yang punya kotak surat. Hubungkan satu dulu.",
-      ask: "Belum ada Bot Anda yang punya kotak surat. Minta pemilik ruang kerja ini untuk menghubungkannya.",
+      ask: "Belum ada Bot Anda yang punya kotak surat. Minta hak mengelola salah satunya kepada pemilik, lalu hubungkan kotak surat Anda sendiri.",
       open: "Buka koneksi",
       notOwn:
         "Helpovi tidak bisa memastikan bahwa {{mailbox}} milik Anda, dan hanya orang yang masuk ke kotak surat yang boleh mengizinkannya dibaca. Jika milik Anda, hapus di Koneksi lalu masuk lagi sendiri.",
       notOwnAsk:
-        "Orang lain yang masuk ke kotak surat yang dipakai Bot Anda, dan hanya orang itu yang boleh mengizinkannya dibaca. Kotak surat dihubungkan oleh pemilik ruang kerja ini.",
+        "Orang lain yang masuk ke kotak surat yang dipakai Bot Anda, dan hanya orang itu yang boleh mengizinkannya dibaca. Minta hak mengelola satu Bot kepada pemilik, lalu hubungkan kotak surat Anda sendiri.",
+      notOwnConnect:
+        "Orang lain yang masuk ke kotak surat yang dipakai Bot Anda, dan hanya orang itu yang boleh mengizinkannya dibaca. Hubungkan kotak surat Anda sendiri di Koneksi.",
       nameless:
         "Bot Anda punya beberapa kotak surat. Beri {{mailbox}} nama di Koneksi, agar yang benar yang dibaca.",
+      namelessAsk:
+        "Bot Anda punya beberapa kotak surat, dan {{mailbox}} tidak punya nama. Hapus di bawah, lalu hubungkan lagi dengan nama.",
       signIn: "Login ke {{mailbox}} sudah berakhir. Masuk lagi di Koneksi.",
+      signInAsk:
+        "Login ke {{mailbox}} sudah berakhir. Untuk masuk lagi, Anda perlu hak mengelola Bot ini. Mintalah kepada pemilik.",
     },
     reading: "Membaca sampai {{count}} percakapan. Anda boleh meninggalkan halaman ini.",
     read_other: "{{count}} percakapan dibaca dari {{mailbox}}",

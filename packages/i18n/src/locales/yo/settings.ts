@@ -865,6 +865,20 @@ export const settings: Translated = {
         "Ó ti pẹ́ tí sáfà yìí ti rí ìkéde ìmúdójúìwọ̀n tuntun kẹ́yìn. Ìdí rẹ̀ wà ní Ààtò > Sáfà.",
     },
   },
+  hermesCheck: {
+    works: "A ti yẹ̀ ẹ́ wò: àtẹ̀jíṣẹ́ àti iṣẹ́ déédéé ń ṣiṣẹ́",
+    chats: "A ti yẹ̀ ẹ́ wò: iṣẹ́ déédéé ń ṣiṣẹ́, àtẹ̀jíṣẹ́ kò ṣiṣẹ́",
+    routines: "A ti yẹ̀ ẹ́ wò: àtẹ̀jíṣẹ́ ń ṣiṣẹ́, iṣẹ́ déédéé kò ṣiṣẹ́",
+    chatsAndRoutines: "A ti yẹ̀ ẹ́ wò: àtẹ̀jíṣẹ́ àti iṣẹ́ déédéé kò ṣiṣẹ́",
+    waiting: "A máa dán àtẹ̀jíṣẹ́ kan àti iṣẹ́ déédéé kan wò láìpẹ́",
+    running: "Ń dán àtẹ̀jíṣẹ́ kan àti iṣẹ́ déédéé kan wò…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, ìgbà tí a yẹ̀ ẹ́ wò: {{when}}",
+    messageSaid: "Ohun tí Hermes sọ nípa àtẹ̀jíṣẹ́ náà: {{reason}}",
+    routineSaid: "Ohun tí Hermes sọ nípa iṣẹ́ déédéé náà: {{reason}}",
+    next: "Iṣẹ́ tí èyí dá dúró ń dúró. O lè tún yẹ̀ ẹ́ wò nínú Fún ọ.",
+    cost: "Lẹ́yìn ìmúdójúìwọ̀n Hermes kọ̀ọ̀kan, Bot gbòógì rẹ máa ń gba àtẹ̀jíṣẹ́ kúkúrú kan, á sì ṣiṣẹ́ iṣẹ́ déédéé kan tí kò fi ohunkóhun ránṣẹ́. Ọ̀kọ̀ọ̀kan ń gba ìdáhùn kékeré kan.",
+  },
   hermesUpdate: {
     start: "Mú dójú ìwọ̀n",
     startUntested: "Síbẹ̀, mú un dójú ìwọ̀n",
@@ -937,6 +951,38 @@ export const settings: Translated = {
     done: "Ó yé mi",
     open: "Ṣí i",
     notes: {
+      newName: {
+        title: "Novogent ti di Helpovi báyìí",
+        body: "Orúkọ nìkan ló yí padà. Àwọn Bot, ìtàkùrọ̀sọ, fáìlì àti ààtò rẹ kò yí padà. Lórí fóònù, fi áàpù Helpovi sórí ẹ̀rọ kí o sì tún wọlé.",
+      },
+      botsAfterRestart: {
+        title: "Àwọn Bot ń padà lẹ́yìn títún bẹ̀rẹ̀",
+        body: "Títún kọ̀ǹpútà bẹ̀rẹ̀ tàbí mímú ètò rẹ̀ dójú ìwọ̀n lè mú kí gbogbo Bot má ṣeé kàn sí. Báyìí àwọn Bot rẹ ń wà ní sísopọ̀.",
+      },
+      nextStep: {
+        title: "Àfojúsùn tó ń fà sẹ́yìn ń rí ìgbésẹ̀ tó kàn",
+        body: "Bot tó ń jíhìn fún àfojúsùn náà á wá iṣẹ́ tó máa mú un tẹ̀síwájú, tàbí kó béèrè lọ́wọ́ rẹ. O lè gba àfojúsùn kan nígbàkígbà.",
+      },
+      secondLook: {
+        title: "Iṣẹ́ pàtàkì ń gba àyẹ̀wò lẹ́ẹ̀kejì",
+        body: "Bot mìíràn máa ń yẹ àwọn nọ́ńbà tí èèyàn ń ṣiṣẹ́ lé lórí àti ímeèlì tó ń kúrò ní ilé-iṣẹ́ wò kí iṣẹ́ náà tó parí. O lè yọ àyẹ̀wò náà kúrò lórí iṣẹ́ kan.",
+      },
+      leftToBot: {
+        title: "Má ṣe dáhùn ìbéèrè kan náà léraléra mọ́",
+        body: "Lẹ́yìn bẹ́ẹ̀ ni tààrà márùn-ún sí irú ìbéèrè kan náà, Fún ọ máa dábàá láti fi í sílẹ̀ fún Bot fún ọjọ́ 90.",
+      },
+      undoInChat: {
+        title: "Dá àyípadà fáìlì padà nínú ìtàkùrọ̀sọ",
+        body: "Dá padà wà lẹ́gbẹ̀ẹ́ èsì tó yí fáìlì tàbí ojú ìwé padà báyìí.",
+      },
+      asksLess: {
+        title: "Wò ó bóyá àwọn Bot ń bi ọ́ ní ìbéèrè díẹ̀ sí i",
+        body: "Ọ̀sẹ̀ sí ọ̀sẹ̀, wo iye ìbéèrè tí Bot kan béèrè àti iye iṣẹ́ rẹ̀ tí a dá padà.",
+      },
+      phoneCatchesUp: {
+        title: "Áàpù fóònù ń ṣe púpọ̀ sí i",
+        body: "Láti fóònù rẹ, ṣètò àkókò káàdì, bẹ̀rẹ̀ iṣẹ́ déédéé nípa ìṣẹ̀lẹ̀, ṣàkóso èèyàn, ímeèlì àti ìrántí, kí o sì kọ èrò rẹ lórí fáìlì.",
+      },
       quietTopics: {
         title: "Àkòrí tó dákẹ́ ń kó ara rẹ̀ sí àká",
         body: "Àkòrí tí ẹnikẹ́ni kò kọ̀wé sí fún ọjọ́ 30 máa lọ sí àká. Èyí tí o kàn mọ́ òkè àti èyí tó ní iṣẹ́ tó ṣì wà nílẹ̀ máa wà níbẹ̀. Kọ̀wé sínú èyí tó wà ní àká, á sì padà.",

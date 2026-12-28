@@ -71,6 +71,8 @@ export const models: Translated = {
     title: "A segítők modellje",
     description: "A segítők a Bot másolatai, akik egy nagy feladat részein egyszerre dolgoznak.",
     note: "Ha a segítőknek saját modelljük van, és az nem tud válaszolni, nem váltanak tartalék modellre.",
+    automatic: "{{name}} segítői ezt a modellt használják, mert olcsóbb: {{model}}.",
+    change: "Módosítás",
     saved: "Az új segítők modellje: {{model}}",
     savedOwn: "Az új segítők a Bot saját modelljét használják",
     carryOn: "Folytassák maguktól",

@@ -178,15 +178,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Žádný z vašich Botů zatím nemá schránku. Nejdřív nějakou propojte.",
-      ask: "Žádný z vašich Botů zatím nemá schránku. Požádejte vlastníka tohoto pracovního prostoru, aby nějakou propojil.",
+      ask: "Žádný z vašich Botů zatím nemá schránku. Požádejte vlastníka o oprávnění jednoho z nich spravovat a pak propojte svou vlastní.",
       open: "Otevřít propojení",
       notOwn:
         "Helpovi nemůže poznat, že schránka {{mailbox}} je vaše, a číst ji může dovolit jen ten, kdo se k ní přihlásil. Jestli je vaše, odeberte ji v Propojeních a znovu se k ní ručně přihlaste.",
       notOwnAsk:
-        "Ke schránce, kterou vaši Boti používají, se přihlásil někdo jiný a číst ji může dovolit jen on. Schránky propojují vlastníci tohoto pracovního prostoru.",
+        "Do schránky, kterou vaši Boti používají, se přihlásil někdo jiný a jen on může dovolit ji číst. Požádejte vlastníka o oprávnění spravovat Bota a pak propojte svou vlastní.",
+      notOwnConnect:
+        "Do schránky, kterou vaši Boti používají, se přihlásil někdo jiný a jen on může dovolit ji číst. Propojte svou vlastní v sekci „Propojení“.",
       nameless:
         "Váš Bot má několik schránek. Dejte schránce {{mailbox}} v Propojeních název, aby se četla ta správná.",
+      namelessAsk:
+        "Váš Bot má několik schránek a {{mailbox}} nemá název. Níže ji odeberte a pak ji propojte znovu s názvem.",
       signIn: "Přihlášení ke schránce {{mailbox}} skončilo. Přihlaste se znovu v Propojeních.",
+      signInAsk:
+        "Přihlášení do schránky {{mailbox}} vypršelo. K novému přihlášení potřebujete oprávnění Bota spravovat. Požádejte o ně vlastníka.",
     },
     reading_one: "Čte se až {{count}} konverzace. Tuto stránku můžete opustit.",
     reading_few: "Čtou se až {{count}} konverzace. Tuto stránku můžete opustit.",

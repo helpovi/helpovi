@@ -466,6 +466,8 @@ export const files: Translated = {
     others: "Të dorëzuar gjithashtu",
     othersNote: "Skedarë me emër gati të njëjtë, që Boti i ruajti në një vend tjetër.",
     use: "Përdore këtë version",
+    changed: "Boti e ndryshoi këtë skedar.",
+    undoNamed: "Zhbëj ndryshimet e Botit te skedari {{name}}",
     used: "Ky version është përsëri në përdorim. Ai para tij mbetet në listë.",
     showInChat: "Shfaqe në bisedë",
     options: "Më shumë për këtë skedar",

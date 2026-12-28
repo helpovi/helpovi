@@ -904,6 +904,20 @@ export const settings: Translated = {
         "Šis serveris jau seniai negavo naujų žinių apie naujinius. Priežastį rasite puslapyje Nustatymai > Serveris.",
     },
   },
+  hermesCheck: {
+    works: "Patikrinta: žinutė ir rutina veikia",
+    chats: "Patikrinta: rutina veikia, žinutė ne",
+    routines: "Patikrinta: žinutė veikia, rutina ne",
+    chatsAndRoutines: "Patikrinta: neveikia nei žinutė, nei rutina",
+    waiting: "Netrukus bus išbandytos žinutė ir rutina",
+    running: "Išbandomos žinutė ir rutina…",
+    version: "„Hermes“ {{version}}",
+    checked: "„Hermes“ {{version}}, patikrinta: {{when}}",
+    messageSaid: "Ką „Hermes“ pranešė apie žinutę: {{reason}}",
+    routineSaid: "Ką „Hermes“ pranešė apie rutiną: {{reason}}",
+    next: "Darbai, kuriuos tai sustabdo, laukia. Puslapyje „Jums“ galite patikrinti dar kartą.",
+    cost: "Po kiekvieno „Hermes“ atnaujinimo jūsų pagrindinis Botas gauna vieną trumpą žinutę ir įvykdo vieną rutiną, kuri nieko nesiunčia. Kiekvienas dalykas kainuoja vieną nedidelį darbo ratą.",
+  },
   hermesUpdate: {
     start: "Atnaujinti",
     startUntested: "Vis tiek atnaujinti",
@@ -983,6 +997,38 @@ export const settings: Translated = {
     done: "Supratau",
     open: "Atidaryti",
     notes: {
+      newName: {
+        title: "„Novogent“ dabar vadinasi „Helpovi“",
+        body: "Pasikeitė tik pavadinimas. Jūsų Botai, pokalbiai, failai ir nustatymai tie patys. Telefone įdiekite „Helpovi“ programėlę ir prisijunkite iš naujo.",
+      },
+      botsAfterRestart: {
+        title: "Botai grįžta po paleidimo iš naujo",
+        body: "Paleidus kompiuterį iš naujo ar atnaujinus jo sistemą, visi Botai galėjo tapti nepasiekiami. Dabar jūsų Botai lieka prisijungę.",
+      },
+      nextStep: {
+        title: "Atsiliekantis tikslas gauna kitą žingsnį",
+        body: "Už tikslą atsakingas Botas ieško darbo, kuris jį pastūmėtų, arba klausia jūsų. Tikslą galite bet kada perimti.",
+      },
+      secondLook: {
+        title: "Svarbus darbas patikrinamas antrą kartą",
+        body: "Prieš užbaigiant užduotį kitas Botas patikrina skaičius, pagal kuriuos žmonės veikia, ir iš įmonės išeinančius laiškus. Šį patikrinimą nuo užduoties galite nuimti.",
+      },
+      leftToBot: {
+        title: "Nebeatsakinėkite į tą patį klausimą",
+        body: "Po penkių paprastų „taip“ tos pačios rūšies klausimams puslapyje „Jums“ pasiūloma tai 90 dienų palikti Botui.",
+      },
+      undoInChat: {
+        title: "Anuliuokite failo pakeitimą pokalbyje",
+        body: "Mygtukas „Anuliuoti“ dabar yra prie atsakymo, kuris pakeitė failą ar puslapį.",
+      },
+      asksLess: {
+        title: "Pažiūrėkite, ar Botai jūsų klausia rečiau",
+        body: "Savaitė po savaitės matykite, kiek klausimų Botas uždavė ir kiek jo darbo buvo grąžinta.",
+      },
+      phoneCatchesUp: {
+        title: "Telefono programėlė gali daugiau",
+        body: "Telefonu planuokite korteles, paleiskite rutinas pagal įvykius, tvarkykite žmones, paštą ir atmintį, komentuokite failus.",
+      },
       quietTopics: {
         title: "Tylios temos pačios pasitraukia",
         body: "Tema, kurioje 30 dienų niekas nerašė, keliauja į archyvą. Prisegtos ir turinčios atvirų darbų lieka. Parašykite archyvuotoje, ir ji grįš.",

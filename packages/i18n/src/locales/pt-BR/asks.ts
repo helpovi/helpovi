@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Digite sua resposta",
     send: "Enviar",
     skip: "Pular",
+    stillOpen: "Ainda sem resposta",
+    letGo: "A pergunta foi encerrada.",
+    open: "Perguntas de {{name}} ainda sem resposta",
   },
   secret: {
     title: "{{name}} precisa de uma chave",

@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Nhập câu trả lời",
     send: "Gửi",
     skip: "Bỏ qua",
+    stillOpen: "Chưa trả lời",
+    letGo: "Câu hỏi đã được đóng.",
+    open: "Câu hỏi của {{name}} chưa được trả lời",
   },
   secret: {
     title: "{{name}} cần một khóa",

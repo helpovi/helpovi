@@ -66,6 +66,18 @@ export const board: Translated = {
     hours_other: "Stille i {{count}} timer",
     looking: "{{quiet}}, {{bot}} ser etter",
   },
+  ceiling: {
+    label: "La den bruke så mye den trenger",
+    hint: "Ellers stoppes en Bot som bruker langt mer på denne oppgaven enn på de andre, én gang, og Boten over den fortsetter derfra.",
+    lifted: "Denne oppgaven kan bruke så mye den trenger",
+    back: "Hvis oppgaven bruker langt mer enn vanlig, kan den stoppes igjen",
+    stopped:
+      "{{bot}} ble stoppet én gang. Oppgaven hadde brukt {{used}} tokener, mens oppgavene til {{bot}} vanligvis tar {{usual}}.",
+    stoppedEarly:
+      "{{bot}} ble stoppet én gang. Oppgaven hadde brukt {{used}} tokener, langt mer enn en oppgave vanligvis tar.",
+    handedUp: "{{bot}} fortsetter med det som er gjort til nå.",
+    goesOn: "Det fortsetter med det som er gjort til nå.",
+  },
   untouched: {
     line_one: "Ingen har rørt dette på en uke",
     line_other: "Ingen har rørt dette på {{count}} uker",
@@ -271,8 +283,10 @@ export const board: Translated = {
     reclaimed: "Trukket tilbake",
     failed: "Et forsøk mislyktes: {{reason}}",
     failedPlain: "Et forsøk mislyktes",
+    failedRefused: "KI-tjenesten avviste et forsøk: {{reason}}",
     gaveUp: "Sluttet å prøve: {{reason}}",
     gaveUpPlain: "Sluttet å prøve",
+    gaveUpRefused: "Sluttet å prøve, KI-tjenesten avviste: {{reason}}",
     waits: "Venter på en annen oppgave: {{reason}}",
     waitsPlain: "Venter på en annen oppgave",
     sentBack: "Kontrollen sendte den tilbake: {{reason}}",
@@ -325,6 +339,11 @@ export const board: Translated = {
     elsewhere: "Boten som kontrollerer, må være på samme datamaskin som oppgaven.",
     lines: "Si først når den er ferdig. Uten punkter er det ingenting å kontrollere.",
     checks: "{{bot}} kontrollerer den før den er ferdig",
+    given: {
+      whole: "Alt oppgaven ber om, er gjort, og ingenting mangler.",
+      outside: "Det som sendes ut, er riktig og har nådd riktig person eller sted.",
+      numbers: "Hvert tall kan spores til kilden, og summene og enhetene stemmer.",
+    },
     unable:
       "Boten som skulle kontrollere denne, kan ikke gjøre det nå. Velg en annen under Rediger, eller ingen.",
     how: "Slik ble den kontrollert",
@@ -341,5 +360,6 @@ export const board: Translated = {
     asked: "Trenger deg",
     loop: "Stopper stadig av samme grunn",
     failed: "Ble ikke ferdig og sluttet å prøve",
+    refused: "KI-tjenesten avviste arbeidet",
   },
 };

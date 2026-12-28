@@ -70,6 +70,8 @@ export const models: Translated = {
     description:
       "Hjälpare är kopior av Boten som jobbar med olika delar av en stor uppgift samtidigt.",
     note: "Hjälpare med en egen modell byter inte till en reservmodell när den inte kan svara.",
+    automatic: "Hjälpare för {{name}} använder {{model}}, eftersom den kostar mindre.",
+    change: "Ändra",
     saved: "Nya hjälpare använder {{model}}",
     savedOwn: "Nya hjälpare använder Botens egen modell",
     carryOn: "Fortsätt av sig själva",

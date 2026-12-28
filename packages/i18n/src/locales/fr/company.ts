@@ -129,6 +129,7 @@ export const company: Translated = {
         other: "Arrêtée, vous attend",
         loop: "S’arrête toujours pour la même raison",
         failed: "N’a pas pu finir et a abandonné",
+        refused: "Le service d’IA a refusé le travail",
       },
       nobody: "Confiée à personne",
       answerLabel: "Votre réponse : {{title}}",
@@ -976,7 +977,7 @@ export const company: Translated = {
     work: {
       byKind: "Par type de travail",
       byKindFooter:
-        "« Autre » regroupe ce qui n’appartient à aucune discussion, routine, tâche ou groupe, comme la mémoire et les applis.",
+        "« Autre » regroupe ce qui n’appartient à aucune discussion, routine, tâche ou groupe, comme la mémoire, les applis et la vérification après une mise à jour d’Hermes, qui coûte un court message et une courte exécution de routine.",
       kinds: {
         chats: "Discussions",
         routines: "Routines",
@@ -987,6 +988,8 @@ export const company: Translated = {
       top: "Ce qui a coûté le plus",
       loadError: "Impossible de charger le coût du travail.",
       private: "Une conversation privée",
+      hermesCheck: "La vérification après une mise à jour d’Hermes",
+      causeHermesCheck: "la vérification après une mise à jour d’Hermes",
       unnamed: {
         chat: "Votre discussion",
         topic: "Un sujet sans nom",
@@ -1346,6 +1349,26 @@ export const company: Translated = {
       saved: "État enregistré. Vous pouvez l’annuler dans l’historique des modifications.",
       cleared: "Le chiffre décide de nouveau de l’état.",
       failed: "Impossible d’enregistrer l’état. Réessayez.",
+    },
+    step: {
+      idle: "Quand cet objectif prend du retard ou manque de travail, un Bot cherche la prochaine étape.",
+      looking: "{{bot}} cherche la prochaine étape.",
+      lookingSomebody: "Un Bot cherche la prochaine étape.",
+      needs: "{{bot}} a besoin de vous pour continuer à chercher la prochaine étape.",
+      open: "Ouvrir la tâche",
+      waits: "Les Bots regarderont à nouveau le {{date}}.",
+      left: "{{name}} s’occupe de cet objectif · {{time}}",
+      stopped: "Personne n’a trouvé de prochaine étape",
+      stoppedOf: "Personne n’a trouvé de prochaine étape pour « {{goal}} »",
+      stoppedText:
+        "Les Bots ont regardé trois fois sans confier de travail. Modifiez l’objectif, ajoutez-lui du travail ou occupez-vous-en vous-même.",
+      openGoal: "Ouvrir l’objectif",
+      leave: "Me laisser cet objectif",
+      giveBack: "Le rendre aux Bots",
+      leftToast:
+        "Vous vous occupez désormais de cet objectif. Aucun Bot ne cherche sa prochaine étape.",
+      backToast: "Les Bots cherchent à nouveau la prochaine étape de cet objectif.",
+      failed: "Impossible d’enregistrer. Réessayez.",
     },
     from: "Source : {{file}}",
     readBy: "Lu par {{bot}} · {{time}}",
@@ -1721,6 +1744,7 @@ export const company: Translated = {
     goalUndo: "{{name}} a annulé une modification de l’objectif « {{goal}} »",
     goalValues: "Cible : {{target}} {{unit}}",
     goalHand: "{{state}}, défini à la main : {{note}}",
+    goalLeft: "une personne s’en occupe",
     projectCreated: "{{name}} a ajouté le projet « {{project}} »",
     project: "{{name}} a renommé le projet « {{project}} »",
     projectArchived: "{{name}} a supprimé le projet « {{project}} »",

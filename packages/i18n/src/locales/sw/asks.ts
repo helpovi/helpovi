@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Andika jibu lako",
     send: "Tuma",
     skip: "Ruka",
+    stillOpen: "Bado halijajibiwa",
+    letGo: "Swali limefungwa.",
+    open: "Maswali kutoka kwa {{name}} ambayo bado hayajajibiwa",
   },
   secret: {
     title: "{{name}} anahitaji ufunguo",

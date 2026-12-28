@@ -518,6 +518,8 @@ export const files: Translated = {
     others: "Předáno také",
     othersNote: "Soubory s téměř stejným názvem, které Bot uložil jinam.",
     use: "Použít tuto verzi",
+    changed: "Bot tento soubor změnil.",
+    undoNamed: "Vrátit zpět změny Bota v souboru {{name}}",
     used: "Tato verze se zase používá. Ta předchozí zůstává v seznamu.",
     showInChat: "Zobrazit v chatu",
     options: "Další možnosti souboru",

@@ -470,6 +470,8 @@ export const files: Translated = {
     others: "Einnig afhent",
     othersNote: "Skrár með næstum sama nafni sem Bottinn vistaði annars staðar.",
     use: "Nota þessa útgáfu",
+    changed: "Bottinn breytti þessari skrá.",
+    undoNamed: "Afturkalla breytingar Bottans í skránni {{name}}",
     used: "Þessi útgáfa er aftur í notkun. Sú sem var á undan er áfram í listanum.",
     showInChat: "Sýna í spjallinu",
     options: "Fleiri aðgerðir fyrir þessa skrá",

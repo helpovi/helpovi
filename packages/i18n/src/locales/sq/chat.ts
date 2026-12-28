@@ -217,6 +217,7 @@ export const chat: Translated = {
       back: "U kthye siç ishte planifikuar: {{label}}",
       deadline: "Koha mbaroi, nuk ndodhi asgjë: {{label}}",
       gone: "Kjo nuk mund të ndodhë më: {{label}}",
+      answered: "U përgjigj më vonë: {{label}}",
     },
   },
   carry: {
@@ -238,6 +239,10 @@ export const chat: Translated = {
         "U ndërpre nga një rinisje. Hapi i fundit mund të jetë kryer tashmë: {{step}}. Kontrolloje më parë, pastaj {{name}} mund të vazhdojë.",
       gaveUp:
         "Rinisjet e ndërprenë këtë përgjigje disa herë me radhë, prandaj {{name}} nuk provon më.",
+    },
+    announced: {
+      goesOn: "{{name}} tha hapin tjetër dhe u ndal. Pas pak vazhdon vetë.",
+      stopped: "U ndal para se të mbaronte.",
     },
   },
   backup: {
@@ -298,6 +303,7 @@ export const chat: Translated = {
     decision: "U mor një vendim",
     answer: "U tërhoq një përgjigje",
     carry: "Po vazhdon përgjigjen e ndalur",
+    announced: "Vazhdoi vetë",
     wait: "Mbaroi një pritje në këtë bisedë",
     mail: "Erdhi një email",
     plan: "U ndalën të gjitha pjesët e një plani",
@@ -322,6 +328,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Dështoi",
+    refused: "Shërbimi i AI refuzoi këtë ekzekutim",
     noResult: "Mbaroi pa rezultat",
     needsYou_one: "Të pret: {{count}}",
     needsYou_other: "Në pritje për ty: {{count}}",
@@ -342,6 +349,7 @@ export const chat: Translated = {
     untitled: "Një vendim",
     result: "Rezultati",
     reason: "Mesazh nga Hermes: {{reason}}",
+    refusedReason: "Mesazh nga shërbimi i AI: {{reason}}",
     openRoutine: "Hap rutinën",
     gone: "Detajet e këtij ekzekutimi nuk lexohen më.",
   },
@@ -1048,6 +1056,8 @@ export const chat: Translated = {
     board: "Hap tabelën",
   },
   tray: {
+    waits_one: "{{count}} në pritje",
+    waits_other: "{{count}} në pritje",
     lead: "Drejtues ekipi",
     leadsTeam_one: "Drejton një ekip me {{count}} anëtar",
     leadsTeam_other: "Drejton një ekip me {{count}} anëtarë",

@@ -176,15 +176,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "L-ebda Bot tiegħek għad m’għandu kaxxa tal-email. L-ewwel ikkonnettja waħda.",
-      ask: "L-ebda Bot tiegħek għad m’għandu kaxxa tal-email. Itlob lil wieħed mis-sidien ta’ dan l-ispazju tax-xogħol jikkonnettja waħda.",
+      ask: "L-ebda Bot tiegħek għad m’għandu kaxxa tal-email. Itlob lil sid id-dritt li tiġġestixxi wieħed minnhom, imbagħad qabbad tiegħek.",
       open: "Iftaħ il-konnessjonijiet",
       notOwn:
         "Helpovi ma jistax ikun jaf li {{mailbox}} hi tiegħek, u jista’ jħalliha tinqara biss min daħal fiha. Jekk hi tiegħek, neħħiha minn Konnessjonijiet u erġa’ idħol int.",
       notOwnAsk:
-        "Fil-kaxxa tal-email li jużaw il-Bots tiegħek daħal xi ħadd ieħor, u dik il-persuna biss tista’ tħalliha tinqara. Il-kaxxi tal-email jikkonnettjawhom is-sidien ta’ dan l-ispazju tax-xogħol.",
+        "Fil-kaxxa tal-email li jużaw il-Bots tiegħek daħal xi ħadd ieħor, u dik il-persuna biss tista’ tħalliha tinqara. Itlob lil sid id-dritt li tiġġestixxi Bot, imbagħad qabbad tiegħek.",
+      notOwnConnect:
+        "Fil-kaxxa tal-email li jużaw il-Bots tiegħek daħal xi ħadd ieħor, u dik il-persuna biss tista’ tħalliha tinqara. Qabbad tiegħek taħt Konnessjonijiet.",
       nameless:
         "Il-Bot tiegħek għandu diversi kaxxi tal-email. Agħti isem lil {{mailbox}} f’Konnessjonijiet, biex tinqara dik it-tajba.",
+      namelessAsk:
+        "Il-Bot tiegħek għandu diversi kaxxi tal-email, u {{mailbox}} m’għandhiex isem. Neħħiha hawn taħt, imbagħad erġa’ qabbadha b’isem.",
       signIn: "Id-dħul għal {{mailbox}} skada. Erġa’ idħol f’Konnessjonijiet.",
+      signInAsk:
+        "Id-dħul f’{{mailbox}} spiċċa. Biex terġa’ tidħol, hemm bżonn id-dritt li tiġġestixxi l-Bot. Itolbu mingħand sid.",
     },
     reading: "Qed jinqraw konversazzjonijiet, sa {{count}}. Tista’ titlaq minn din il-paġna.",
     read_one: "Konversazzjoni waħda moqrija minn {{mailbox}}",

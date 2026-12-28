@@ -191,6 +191,14 @@ export const computer: Translated = {
     refused: "Hermes 拒绝了更改：{{reason}}",
     failed: "{{name}} 运行命令的位置更改失败，请重试。",
   },
+  openBrowser: {
+    title: "可以通过 {{name}} 访问到服务器",
+    text: "{{name}} 的命令与服务器分开运行，但它浏览器里的代码直接在服务器上运行。通过 {{name}}，{{people}}可以读到服务器能读的内容：其他 Bot 的聊天和密钥，以及 Helpovi 的数据。如果不希望这样，请更改使用者或关闭它的浏览器。",
+    person:
+      "这些 Bot 浏览器里的代码直接在服务器上运行：{{bots}}。通过它们，{{person}} 可以读到服务器能读的内容：其他 Bot 的聊天和密钥，以及 Helpovi 的数据。如果不希望这样，请更改 {{person}} 对它们的权限，或关闭它们的浏览器。",
+    access: "更改使用者",
+    tools: "打开工具设置",
+  },
   details: {
     title: "详情",
     size: "屏幕尺寸",

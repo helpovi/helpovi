@@ -51,6 +51,7 @@ export const routines: Translated = {
     run_one: "De laatste keer mislukt",
     run_other: "De laatste {{count}} keer mislukt",
     delivery: "Het resultaat kwam niet in de chat",
+    refused: "De AI-dienst heeft de laatste uitvoering geweigerd",
     reason: "Melding van Hermes: {{reason}}",
     help: "Probeer Nu uitvoeren of vraag {{name}} in de chat wat er misging.",
   },
@@ -62,6 +63,9 @@ export const routines: Translated = {
     connection: "Wacht op een nieuwe inlog bij {{name}}",
     connectionHelp:
       "Een eigenaar moet opnieuw inloggen. De uitvoering die gepland stond, gebeurt daarna één keer.",
+    hermes: "Wacht tot routines na de update van Hermes weer worden uitgevoerd",
+    hermesHelp:
+      "Een eigenaar kan in Voor jou opnieuw controleren. De uitvoering die toen gepland was, gebeurt dan één keer.",
     limit: "De limiet is bereikt. Wordt uitgevoerd: {{when}}",
     limitSoon: "De limiet is bereikt. Wordt zo uitgevoerd",
     limitHelp: "De geplande uitvoering gebeurt één keer als de limiet eindigt.",
@@ -297,6 +301,7 @@ export const routines: Translated = {
     lastRuns_other: "Laatste {{count}} uitvoeringen",
     tallyOk: "{{count}} klaar",
     tallyFailed: "{{count}} mislukt",
+    tallyRefused: "{{count}} geweigerd",
     tallyMissed: "{{count}} gemist",
     tallyStopped: "{{count}} gestopt",
     tallyCut: "{{count}} niet afgemaakt",
@@ -695,6 +700,7 @@ export const routines: Translated = {
     ok: "Klaar",
     quietStatus: "Geen nieuws",
     failedStatus: "Mislukt",
+    refusedStatus: "Geweigerd",
     unknownStatus: "Geen resultaat",
     uncheckedStatus: "Niet gecontroleerd",
     unchecked: "{{source}} kon niet worden gecontroleerd, dus er kan iets nieuws zijn.",
@@ -714,6 +720,7 @@ export const routines: Translated = {
     missedSince_other:
       "Niet uitgevoerd, de server of routine stond uit ({{count}} keer sinds {{when}})",
     stopped: "Gestopt voordat het klaar was",
+    wentOn: "Doorgegaan met de vorige uitvoering",
     undelivered: "Er is een resultaat, maar het is niet overal aangekomen waar het heen moet.",
     lateMinutes_one: "{{count}} minuut te laat uitgevoerd",
     lateMinutes_other: "{{count}} minuten te laat uitgevoerd",

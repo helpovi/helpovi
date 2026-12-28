@@ -197,6 +197,14 @@ export const computer: Translated = {
     refused: "Hermes ei võtnud seda vastu: {{reason}}",
     failed: "Boti {{name}} käskude kohta ei õnnestunud vahetada. Proovi uuesti.",
   },
+  openBrowser: {
+    title: "Boti {{name}} kaudu pääseb serverisse",
+    text: "Boti {{name}} käsud töötavad serverist eraldi, kuid tema brauseris olev kood töötab serveris endas. Boti {{name}} kaudu saaksid {{people}} lugeda seda, mida server saab lugeda: teiste Bottide vestlusi ja võtmeid ning Helpovi andmeid. Kui sa seda ei taha, muuda, kes teda kasutab, või lülita tema brauser välja.",
+    person:
+      "Nende Bottide brauseris olev kood töötab serveris endas: {{bots}}. Nende kaudu saaks {{person}} lugeda seda, mida server saab lugeda: teiste Bottide vestlusi ja võtmeid ning Helpovi andmeid. Kui sa seda ei taha, muuda, mida kasutaja {{person}} nendega teha tohib, või lülita nende brauser välja.",
+    access: "Muuda kasutajaid",
+    tools: "Ava tööriistad",
+  },
   details: {
     title: "Üksikasjad",
     size: "Ekraani suurus",

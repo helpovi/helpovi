@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Skriv dit svar",
     send: "Send",
     skip: "Spring over",
+    stillOpen: "Stadig åbent",
+    letGo: "Spørgsmålet er lukket.",
+    open: "Spørgsmål fra {{name}}, der stadig er åbne",
   },
   secret: {
     title: "{{name}} mangler en nøgle",

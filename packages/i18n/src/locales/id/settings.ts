@@ -877,6 +877,20 @@ export const settings: Translated = {
         "Sudah lama server ini tidak menerima kabar pembaruan. Lihat penyebabnya di Pengaturan > Server.",
     },
   },
+  hermesCheck: {
+    works: "Diperiksa: pesan dan rutinitas berfungsi",
+    chats: "Diperiksa: rutinitas berfungsi, pesan tidak",
+    routines: "Diperiksa: pesan berfungsi, rutinitas tidak",
+    chatsAndRoutines: "Diperiksa: pesan dan rutinitas tidak berfungsi",
+    waiting: "Satu pesan dan satu rutinitas akan segera dicoba",
+    running: "Mencoba satu pesan dan satu rutinitas…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, diperiksa {{when}}",
+    messageSaid: "Pesan Hermes tentang pesan itu: {{reason}}",
+    routineSaid: "Pesan Hermes tentang rutinitas itu: {{reason}}",
+    next: "Pekerjaan yang terhenti karenanya menunggu. Di Untuk Anda, Anda bisa memeriksa lagi.",
+    cost: "Setelah setiap pembaruan Hermes, Bot utama menerima satu pesan singkat dan menjalankan satu rutinitas yang tidak mengirim apa pun. Masing-masing memakan biaya satu balasan kecil.",
+  },
   hermesUpdate: {
     start: "Perbarui",
     startUntested: "Tetap perbarui",
@@ -952,6 +966,38 @@ export const settings: Translated = {
     done: "Mengerti",
     open: "Buka",
     notes: {
+      newName: {
+        title: "Novogent sekarang bernama Helpovi",
+        body: "Hanya namanya yang berubah. Bot, chat, file, dan pengaturan Anda tetap sama. Di ponsel, instal aplikasi Helpovi lalu masuk lagi.",
+      },
+      botsAfterRestart: {
+        title: "Bot kembali setelah mulai ulang",
+        body: "Mulai ulang atau pembaruan sistem komputer dulu bisa membuat semua Bot tidak terjangkau. Sekarang Bot Anda tetap terhubung.",
+      },
+      nextStep: {
+        title: "Tujuan yang tertinggal mendapat langkah berikutnya",
+        body: "Bot yang bertanggung jawab atas tujuan mencari pekerjaan untuk memajukannya, atau bertanya kepada Anda. Anda bisa mengambil alih tujuan kapan saja.",
+      },
+      secondLook: {
+        title: "Pekerjaan penting diperiksa dua kali",
+        body: "Sebelum tugas selesai, Bot lain memeriksa angka yang dipakai orang untuk bertindak dan email yang keluar dari perusahaan. Anda bisa menghapus pemeriksaan itu dari suatu tugas.",
+      },
+      leftToBot: {
+        title: "Berhenti menjawab pertanyaan yang sama",
+        body: "Setelah lima kali ya langsung untuk satu jenis pertanyaan, Untuk Anda menawarkan untuk menyerahkannya ke Bot selama 90 hari.",
+      },
+      undoInChat: {
+        title: "Urungkan perubahan file di chat",
+        body: "“Urungkan” sekarang ada di samping balasan yang mengubah file atau halaman.",
+      },
+      asksLess: {
+        title: "Lihat apakah Bot makin jarang bertanya",
+        body: "Minggu demi minggu, lihat berapa banyak pertanyaan yang diajukan Bot dan seberapa banyak pekerjaannya dikembalikan.",
+      },
+      phoneCatchesUp: {
+        title: "Aplikasi ponsel bisa lebih banyak",
+        body: "Dari ponsel, rencanakan kartu, mulai rutinitas berdasarkan peristiwa, kelola orang, email, dan memori, serta komentari file.",
+      },
       quietTopics: {
         title: "Topik yang sepi tersimpan sendiri",
         body: "Topik yang tidak ditulisi siapa pun selama 30 hari pindah ke arsip. Topik yang disematkan dan yang masih punya pekerjaan terbuka tetap. Tulis di topik yang diarsipkan dan ia kembali.",

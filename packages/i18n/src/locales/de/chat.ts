@@ -227,6 +227,7 @@ export const chat: Translated = {
       back: "Wie geplant zurückgekommen: {{label}}",
       deadline: "Die Zeit ist um, nichts ist passiert: {{label}}",
       gone: "Das kann nicht mehr passieren: {{label}}",
+      answered: "Später beantwortet: {{label}}",
     },
   },
   carry: {
@@ -248,6 +249,11 @@ export const chat: Translated = {
         "Durch einen Neustart unterbrochen. Der letzte Schritt wurde vielleicht schon ausgeführt: {{step}}. Prüfe ihn zuerst, dann kann {{name}} weitermachen.",
       gaveUp:
         "Neustarts haben diese Antwort immer wieder unterbrochen, deshalb hat {{name}} aufgegeben.",
+    },
+    announced: {
+      goesOn:
+        "{{name}} hat den nächsten Schritt genannt und dann angehalten. Gleich geht es von selbst weiter.",
+      stopped: "Angehalten, bevor es fertig war.",
     },
   },
   backup: {
@@ -309,6 +315,7 @@ export const chat: Translated = {
     decision: "Eine Entscheidung wurde getroffen",
     answer: "Eine Antwort wurde zurückgenommen",
     carry: "Setzt die abgebrochene Antwort fort",
+    announced: "Von selbst weitergemacht",
     wait: "Ein Warten in diesem Chat ist vorbei",
     mail: "Eine E-Mail ist da",
     plan: "Alle Teile eines Plans sind angehalten",
@@ -333,6 +340,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Fehlgeschlagen",
+    refused: "Der KI-Dienst hat diesen Durchlauf abgelehnt",
     noResult: "Ohne Ergebnis beendet",
     needsYou_one: "Braucht dich: {{count}}",
     needsYou_other: "Braucht dich: {{count}}",
@@ -353,6 +361,7 @@ export const chat: Translated = {
     untitled: "Eine Entscheidung",
     result: "Ergebnis",
     reason: "Meldung von Hermes: {{reason}}",
+    refusedReason: "Meldung des KI-Dienstes: {{reason}}",
     openRoutine: "Routine öffnen",
     gone: "Die Details dieses Durchlaufs sind nicht mehr abrufbar.",
   },
@@ -1072,6 +1081,8 @@ export const chat: Translated = {
     board: "Board öffnen",
   },
   tray: {
+    waits_one: "{{count}} wartet",
+    waits_other: "{{count}} warten",
     lead: "Teamleitung",
     leadsTeam_one: "Leitet ein Teammitglied",
     leadsTeam_other: "Leitet {{count}} Teammitglieder",

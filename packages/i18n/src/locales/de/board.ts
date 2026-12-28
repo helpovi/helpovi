@@ -68,6 +68,18 @@ export const board: Translated = {
     hours_other: "Seit {{count}} Stunden still",
     looking: "{{quiet}}, {{bot}} sieht nach",
   },
+  ceiling: {
+    label: "So viel nutzen lassen, wie nötig ist",
+    hint: "Sonst wird ein Bot, der bei dieser Aufgabe weit mehr verbraucht als bei seinen anderen, einmal gestoppt, und der Bot darüber macht von dort aus weiter.",
+    lifted: "Diese Aufgabe darf so viel nutzen, wie nötig ist",
+    back: "Verbraucht diese Aufgabe weit mehr als üblich, kann sie wieder gestoppt werden",
+    stopped:
+      "{{bot}} wurde einmal gestoppt. Bei dieser Aufgabe waren schon {{used}} Tokens verbraucht, üblich sind bei Aufgaben von {{bot}} {{usual}}.",
+    stoppedEarly:
+      "{{bot}} wurde einmal gestoppt. Bei dieser Aufgabe waren schon {{used}} Tokens verbraucht, weit mehr, als eine Aufgabe üblicherweise braucht.",
+    handedUp: "{{bot}} macht mit dem weiter, was bisher erledigt wurde.",
+    goesOn: "Es geht mit dem weiter, was bisher erledigt wurde.",
+  },
   untouched: {
     line_one: "Seit einer Woche hat das niemand angefasst",
     line_other: "Seit {{count}} Wochen hat das niemand angefasst",
@@ -277,8 +289,10 @@ export const board: Translated = {
     reclaimed: "Zurückgenommen",
     failed: "Ein Versuch ist fehlgeschlagen: {{reason}}",
     failedPlain: "Ein Versuch ist fehlgeschlagen",
+    failedRefused: "Der KI-Dienst hat einen Versuch abgelehnt: {{reason}}",
     gaveUp: "Keine weiteren Versuche: {{reason}}",
     gaveUpPlain: "Keine weiteren Versuche",
+    gaveUpRefused: "Nicht weiter versucht, der KI-Dienst hat abgelehnt: {{reason}}",
     waits: "Wartet auf eine andere Aufgabe: {{reason}}",
     waitsPlain: "Wartet auf eine andere Aufgabe",
     sentBack: "Die Prüfung hat es zurückgeschickt: {{reason}}",
@@ -332,6 +346,13 @@ export const board: Translated = {
     elsewhere: "Der prüfende Bot muss auf demselben Computer wie die Aufgabe sein.",
     lines: "Schreib zuerst, wann es erledigt ist. Ohne Punkt gibt es nichts zu prüfen.",
     checks: "{{bot}} prüft es, bevor es als erledigt gilt",
+    given: {
+      whole: "Alles, was die Aufgabe verlangt, ist erledigt, und nichts fehlt.",
+      outside:
+        "Was rausgeht, stimmt und ist bei der richtigen Person oder am richtigen Ort angekommen.",
+      numbers:
+        "Jede Zahl lässt sich bis zur Quelle zurückverfolgen, und Summen und Einheiten stimmen.",
+    },
     unable:
       "Der Bot, der das prüfen soll, kann das gerade nicht. Wähle unter „Bearbeiten“ einen anderen oder niemanden.",
     how: "So wurde geprüft",
@@ -348,5 +369,6 @@ export const board: Translated = {
     asked: "Braucht dich",
     loop: "Stoppt immer wieder aus demselben Grund",
     failed: "Nicht geschafft, keine weiteren Versuche",
+    refused: "Der KI-Dienst hat die Arbeit abgelehnt",
   },
 };

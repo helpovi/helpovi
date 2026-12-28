@@ -198,6 +198,14 @@ export const computer: Translated = {
     refused: "Hermes to nepieņēma: {{reason}}",
     failed: "Neizdevās mainīt, kur {{name}} izpilda komandas. Mēģiniet vēlreiz.",
   },
+  openBrowser: {
+    title: "Caur Botu {{name}} cilvēki var piekļūt serverim",
+    text: "Bota {{name}} komandas darbojas atsevišķi no servera, bet kods tā pārlūkā darbojas uz paša servera. Caur šo Botu var izlasīt visu, ko var izlasīt serveris: citu Botu čatus un atslēgas un Helpovi datus. Tas attiecas uz: {{people}}. Ja to nevēlaties, mainiet, kas to izmanto, vai izslēdziet tā pārlūku.",
+    person:
+      "Kods šo Botu pārlūkā darbojas uz paša servera: {{bots}}. Caur tiem {{person}} var izlasīt visu, ko var izlasīt serveris: citu Botu čatus un atslēgas un Helpovi datus. Ja to nevēlaties, mainiet tiesības uz šiem Botiem (cilvēks: {{person}}) vai izslēdziet to pārlūku.",
+    access: "Mainīt, kas to izmanto",
+    tools: "Atvērt tā rīkus",
+  },
   details: {
     title: "Sīkāk",
     size: "Ekrāna izmērs",

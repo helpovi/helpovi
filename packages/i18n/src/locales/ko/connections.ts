@@ -83,7 +83,10 @@ export const connections: Translated = {
       unavailable: "이 Hermes에서는 일상 앱이 꺼져 있어요.",
       signIn:
         "먼저 Nous Research 로그인이 필요해요. 설정의 모델 페이지에서 Nous Research 계정을 연결한 다음 다시 시도해 주세요.",
+      signInAsk:
+        "Nous Research는 먼저 로그인해야 하고, 로그인은 소유자만 할 수 있어요. 소유자에게 설정의 모델 페이지에서 Nous Research 계정을 연결해 달라고 요청한 다음 다시 시도해 주세요.",
       nameTaken: "이미 이 이름을 쓰는 계정이 있어요. 다른 이름을 고르세요.",
+      busy: "지금 다른 사람이 이 앱에 로그인하고 있어요. 10분쯤 뒤에 다시 시도해 주세요.",
       failed: "처리하지 못했어요. 잠시 후 다시 시도해 주세요.",
     },
     accounts: "계정",
@@ -115,6 +118,17 @@ export const connections: Translated = {
       change: "변경",
       delete: "삭제",
       maybe: "무언가 바꿀 수 있음",
+    },
+    own: {
+      connect: "내 메일함 연결",
+      title: "내 메일함을 쓸 수 있는 사람",
+      who: "여기에서 연결하면 소유자가 이 메일함을 보고 사용할 수 있어요. {{name}} 봇이나 같은 컴퓨터의 다른 봇을 쓸 수 있는 모든 사람과 그 봇들도 마찬가지예요. 봇을 통해 메일을 읽고 나를 대신해 보낼 수 있어요.",
+      off: "나와 소유자는 언제든 해제할 수 있어요. 여기와 설정의 “내 글쓰기 방식”에서 찾을 수 있어요.",
+      goOn: "로그인으로 이동",
+      leave: "그만두기",
+      list: "내가 연결한 메일함",
+      unread: "연결한 메일함 하나를 지금 읽을 수 없어서 여기에 보이지 않을 수 있어요.",
+      listNote: "소유자, 같은 컴퓨터의 봇을 쓸 수 있는 모든 사람, 그 봇들이 사용할 수 있어요.",
     },
     direct: "{{app}} 앱은 Nous Research 없이 {{name}}에게만 연결할 수도 있어요.",
     directOpen: "직접 연결",

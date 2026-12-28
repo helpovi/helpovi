@@ -204,6 +204,7 @@ export const chat: Translated = {
       back: "እንደታቀደው ተመልሷል፦ {{label}}",
       deadline: "ጊዜው አልቋል፣ ምንም አልሆነም፦ {{label}}",
       gone: "ይህ ከእንግዲህ ሊሆን አይችልም፦ {{label}}",
+      answered: "በኋላ መልስ ተሰጥቶታል፦ {{label}}",
     },
   },
   carry: {
@@ -224,6 +225,10 @@ export const chat: Translated = {
       uncertain:
         "እንደገና በመጀመሩ ምክንያት ተቋርጧል። የመጨረሻው እርምጃ አስቀድሞ ተፈጽሞ ሊሆን ይችላል፦ {{step}}። መጀመሪያ ይፈትሹት፤ ከዚያ {{name}} ሊቀጥል ይችላል።",
       gaveUp: "ይህ ምላሽ እንደገና በመጀመር ደጋግሞ ስለተቋረጠ {{name}} መሞከሩን አቁሟል።",
+    },
+    announced: {
+      goesOn: "{{name}} ቀጣዩን እርምጃ ጠቅሶ ቆሟል። ከትንሽ ጊዜ በኋላ በራሱ ይቀጥላል።",
+      stopped: "ሳይጠናቀቅ ቆሟል።",
     },
   },
   backup: {
@@ -284,6 +289,7 @@ export const chat: Translated = {
     decision: "ውሳኔ ተሰጥቷል",
     answer: "አንድ መልስ ተመልሶ ተወስዷል",
     carry: "የቆመውን ምላሽ በመቀጠል ላይ",
+    announced: "በራሱ ቀጥሏል",
     wait: "በዚህ ውይይት ውስጥ ያለ መጠበቅ አብቅቷል",
     mail: "ኢሜይል ደርሷል",
     plan: "ሁሉም የዕቅዱ ክፍሎች ቆመዋል",
@@ -308,6 +314,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "አልተሳካም",
+    refused: "የAI አገልግሎቱ ይህን ሥራ አልተቀበለም",
     noResult: "ያለ ውጤት አብቅቷል",
     needsYou_one: "እርስዎን የሚጠብቅ፦ {{count}}",
     needsYou_other: "እርስዎን የሚጠብቁ፦ {{count}}",
@@ -328,6 +335,7 @@ export const chat: Translated = {
     untitled: "ውሳኔ",
     result: "ውጤት",
     reason: "የHermes ምላሽ፦ {{reason}}",
+    refusedReason: "የAI አገልግሎቱ ምላሽ፦ {{reason}}",
     openRoutine: "ሩቲኑን ክፈት",
     gone: "የዚህን ሥራ ዝርዝር ከእንግዲህ ማንበብ አይቻልም።",
   },
@@ -1029,6 +1037,8 @@ export const chat: Translated = {
     board: "ሰሌዳውን ክፈት",
   },
   tray: {
+    waits_one: "{{count}} በመጠበቅ ላይ",
+    waits_other: "{{count}} በመጠበቅ ላይ",
     lead: "የቡድን መሪ",
     leadsTeam_one: "{{count}} አባል ያለው ቡድን ይመራል",
     leadsTeam_other: "{{count}} አባላት ያሉት ቡድን ይመራል",

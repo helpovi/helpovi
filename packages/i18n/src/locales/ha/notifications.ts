@@ -48,6 +48,9 @@ export const notifications: Translated = {
       down: "Kwana ɗaya kenan babu amsa daga {{name}}",
       ending: "Lokacin shiga na {{name}} ya kusa ƙarewa",
       endingBody: "Ku sake shiga don Bots su iya ci gaba",
+      chats: "Saƙonni ba sa aiki tun da aka sabunta Hermes",
+      routines: "Ayyukan kullum ba sa gudana tun da aka sabunta Hermes",
+      chatsAndRoutines: "Saƙonni da ayyukan kullum ba sa aiki tun da aka sabunta Hermes",
       waits: "Ba za su iya gudana ba sai lokacin: {{names}}",
       waitsMore_one: "Ba za su iya gudana ba sai lokacin: {{names}} da ƙarin {{count}}",
       waitsMore_other: "Ba za su iya gudana ba sai lokacin: {{names}} da ƙarin {{count}}",
@@ -60,6 +63,11 @@ export const notifications: Translated = {
       body: "{{who}} na roƙon ku bar shi ya koma aiki",
       everyBot: "{{who}} na roƙon ku bar Bots su koma aiki",
       hidden: "Wani na roƙon ku bar aiki ya ci gaba",
+    },
+    serverOff: {
+      title: "{{name}} ba ta amsa ba tun {{time}}",
+      unnamed: "Helpovi ɗinku bai amsa ba tun {{time}}",
+      body: "Wataƙila server ɗinsa a kashe take ko babu intanet.",
     },
     decisionTitle: "{{bot}} na so ku yanke shawara",
     decision: "{{title}} · Zaɓi mafi dacewa: {{option}}",
@@ -254,6 +262,35 @@ export const notifications: Translated = {
       ownBotsNote: "Su da kansu ke yanke cewa abin ba zai iya jira ba.",
       ownBotToggle: "{{name}} na iya kira kan abu mai muhimmanci",
     },
+    serverOff: {
+      title: "Idan server a kashe take",
+      toggle: "Sanar da iPhone ɗina idan server ta kashe",
+      off: "iPhone ko iPad ɗinku zai faɗa muku idan Helpovi bai amsa ba kusan minti 17.",
+      on: "A kunne. iPhone ko iPad ɗinku zai faɗa muku bayan kusan minti 17 ba amsa.",
+      starting: "A kunne. Sabis ɗin sanarwa bai karɓi saƙon farko ba tukuna.",
+      noPhone: "Wannan na buƙatar manhajar Helpovi a iPhone ko iPad, tare da kunna sanarwa a can.",
+      missing: "Sabis ɗin sanarwa na iPhone bai samar da wannan ba tukuna.",
+      unreachable: "Sabis ɗin sanarwa na iPhone ba ya amsawa a yanzu.",
+      sleeps:
+        "Kwamfutar server na iya shiga barci, wanda yake kama da an kashe ta. Don amfani da wannan, ku hana ta barci ko yaushe.",
+      keepAwake: "Hana kwamfutar barci",
+      about:
+        "Yayin da wannan yake a kunne, server ɗinku na barin ɓoyayyen saƙo a sabis ɗin sanarwa duk bayan minti biyar. Sabis ɗin ba zai iya karanta shi ba, yana gani ne kawai cewa server ɗinku na aiki.",
+      others:
+        "Wayoyin Android, burauzoci da manhajar kwamfuta ba za su sanar ba, saboda sanarwarsu tana fitowa daga server kanta.",
+      loadError: "An kasa lodin ko wannan yana a kunne.",
+    },
+  },
+  outage: {
+    off: "Server ta kasance a kashe",
+    cut: "Haɗin server ya katse",
+    cutNote:
+      "Ta kasa kaiwa ga sabis ɗin sanarwa, don haka wataƙila iPhone ɗinku ya ce a kashe take.",
+    missed: "Ayyukan kullum da ba a gudanar ba:",
+    late: "Ayyukan kullum da aka gudanar a makare:",
+    none: "Babu aikin kullum da aka tsallake ko ya makara fiye da minti 15.",
+    close: "To",
+    closeFailed: "An kasa ajiye wannan. Ku sake gwadawa.",
   },
   bot: {
     title: "Sanarwa",

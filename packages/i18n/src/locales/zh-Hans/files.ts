@@ -430,6 +430,8 @@ export const files: Translated = {
     others: "另外还交付了",
     othersNote: "Bot 存到别处、名称几乎相同的文件。",
     use: "使用这个版本",
+    changed: "Bot 修改了这个文件。",
+    undoNamed: "撤销 Bot 对 {{name}} 的修改",
     used: "已重新启用这个版本。之前的版本仍在列表中。",
     showInChat: "在聊天中显示",
     options: "此文件的更多操作",

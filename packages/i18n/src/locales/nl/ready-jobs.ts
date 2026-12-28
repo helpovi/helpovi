@@ -166,15 +166,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Nog geen van je Bots heeft een postvak. Koppel er eerst een.",
-      ask: "Nog geen van je Bots heeft een postvak. Vraag een eigenaar van deze werkruimte er een te koppelen.",
+      ask: "Nog geen van je Bots heeft een mailbox. Vraag een eigenaar om het recht er een te beheren en koppel daarna je eigen mailbox.",
       open: "Koppelingen openen",
       notOwn:
         "Helpovi kan niet zien dat {{mailbox}} van jou is, en alleen wie op een postvak is ingelogd, mag het laten lezen. Is het van jou, verwijder het dan onder Koppelingen en log zelf opnieuw in.",
       notOwnAsk:
-        "Iemand anders is ingelogd op het postvak dat je Bots gebruiken, en alleen die persoon mag het laten lezen. Postvakken worden gekoppeld door de eigenaren van deze werkruimte.",
+        "Iemand anders heeft ingelogd bij de mailbox die je Bots gebruiken, en alleen die persoon mag die laten lezen. Vraag een eigenaar om het recht een Bot te beheren en koppel daarna je eigen mailbox.",
+      notOwnConnect:
+        "Iemand anders heeft ingelogd bij de mailbox die je Bots gebruiken, en alleen die persoon mag die laten lezen. Koppel je eigen mailbox bij Koppelingen.",
       nameless:
         "Je Bot heeft meerdere postvakken. Geef {{mailbox}} een naam onder Koppelingen, zodat het juiste wordt gelezen.",
+      namelessAsk:
+        "Je Bot heeft meerdere mailboxen en {{mailbox}} heeft geen naam. Verwijder die hieronder en koppel die opnieuw met een naam.",
       signIn: "De inlog bij {{mailbox}} is verlopen. Log opnieuw in onder Koppelingen.",
+      signInAsk:
+        "De inlog bij {{mailbox}} is verlopen. Om opnieuw in te loggen heb je het recht nodig om de Bot te beheren. Vraag dat aan een eigenaar.",
     },
     reading: "Tot {{count}} gesprekken lezen. Je kunt deze pagina verlaten.",
     read_one: "{{count}} gesprek gelezen uit {{mailbox}}",

@@ -67,6 +67,18 @@ export const board: Translated = {
     hours_other: "{{count}} tundi vaikust",
     looking: "{{quiet}}, {{bot}} vaatab",
   },
+  ceiling: {
+    label: "Las kasutab nii palju, kui vaja",
+    hint: "Muidu peatatakse Bot, kes kasutab selles ülesandes palju rohkem kui oma teistes, ühe korra, ja temast kõrgem Bot jätkab sealt edasi.",
+    lifted: "See ülesanne võib kasutada nii palju, kui vaja",
+    back: "Kui ülesanne kasutab tavalisest palju rohkem, võib selle uuesti peatada",
+    stopped:
+      "{{bot}} peatati ühe korra. Ülesandes oli kasutatud {{used}} tokenit, kuigi tema ülesanded võtavad tavaliselt {{usual}}.",
+    stoppedEarly:
+      "{{bot}} peatati ühe korra. Ülesandes oli kasutatud {{used}} tokenit, palju rohkem, kui ülesanne tavaliselt võtab.",
+    handedUp: "{{bot}} jätkab sellest, mis on seni tehtud.",
+    goesOn: "Töö jätkub sellest, mis on seni tehtud.",
+  },
   untouched: {
     line_one: "Keegi pole seda nädal aega puudutanud",
     line_other: "Keegi pole seda {{count}} nädalat puudutanud",
@@ -273,8 +285,10 @@ export const board: Translated = {
     reclaimed: "Tagasi võetud",
     failed: "Katse ebaõnnestus: {{reason}}",
     failedPlain: "Katse ebaõnnestus",
+    failedRefused: "Tehisaru teenus lükkas katse tagasi: {{reason}}",
     gaveUp: "Loobus proovimast: {{reason}}",
     gaveUpPlain: "Loobus proovimast",
+    gaveUpRefused: "Proovimine lõpetati, tehisaru teenus keeldus: {{reason}}",
     waits: "Ootab teist ülesannet: {{reason}}",
     waitsPlain: "Ootab teist ülesannet",
     sentBack: "Kontroll saatis tagasi: {{reason}}",
@@ -327,6 +341,11 @@ export const board: Translated = {
     elsewhere: "Kontrollija-Bot peab olema ülesandega samas arvutis.",
     lines: "Kirjuta enne, millal see on valmis. Ilma punktita pole midagi kontrollida.",
     checks: "{{bot}} kontrollib selle üle, enne kui see valmis loetakse",
+    given: {
+      whole: "Kõik, mida ülesanne nõuab, on tehtud ja midagi pole puudu.",
+      outside: "Väljaminev info on õige ja jõudis õige inimeseni või õigesse kohta.",
+      numbers: "Iga arvu saab allikani jälitada ning summad ja ühikud on õiged.",
+    },
     unable:
       "Bot, mis peaks seda kontrollima, ei saa praegu seda teha. Vali nupu „Muuda“ all teine või „Mitte keegi“.",
     how: "Kuidas kontrolliti",
@@ -343,5 +362,6 @@ export const board: Translated = {
     asked: "Ootab sind",
     loop: "Peatub aina samal põhjusel",
     failed: "Ei saanud valmis ja loobus proovimast",
+    refused: "Tehisaru teenus keeldus tööst",
   },
 };

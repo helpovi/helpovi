@@ -95,7 +95,10 @@ export const connections: Translated = {
       unavailable: "Tá na haipeanna laethúla múchta sa Hermes seo.",
       signIn:
         "Tá logáil isteach ag teastáil ó Nous Research ar dtús. Ceangail cuntas Nous Research ar an leathanach Samhlacha sna socruithe, ansin bain triail eile as.",
+      signInAsk:
+        "Iarrann Nous Research logáil isteach ar dtús, rud nach féidir ach le húinéir a dhéanamh. Iarr ar úinéir cuntas Nous Research a cheangal ar an leathanach Samhlacha sna socruithe, agus bain triail eile as.",
       nameTaken: "Tá an t-ainm seo ar chuntas eile cheana. Roghnaigh ainm eile.",
+      busy: "Tá duine éigin eile ag logáil isteach san aip seo faoi láthair. Bain triail eile as i gceann deich nóiméad.",
       failed: "Níorbh fhéidir é sin a dhéanamh. Bain triail eile as i gceann nóiméid.",
     },
     accounts: "Cuntais",
@@ -129,6 +132,19 @@ export const connections: Translated = {
       change: "Athrú",
       delete: "Scriosadh",
       maybe: "D’fhéadfadh sé rudaí a athrú",
+    },
+    own: {
+      connect: "Ceangail mo bhosca poist",
+      title: "Cé atá in ann do bhosca poist a úsáid",
+      who: "Má cheanglaíonn tú anseo é, beidh na húinéirí in ann an bosca poist seo a fheiceáil agus a úsáid. Beidh freisin gach duine ar féidir leo an Bot {{name}} nó Bot eile ar an ríomhaire céanna a úsáid, agus na Botanna sin féin. Trí Bhot is féidir leo do ríomhphoist a léamh agus ríomhphoist a sheoladh i d’ainm.",
+      off: "Is féidir leatsa agus leis na húinéirí é a bhaint am ar bith. Tá sé anseo agus sna socruithe, An chaoi a scríobhann tú.",
+      goOn: "Lean ar aghaidh chuig an logáil isteach",
+      leave: "Ná bac leis",
+      list: "Boscaí poist a cheangail tú",
+      unread:
+        "Ní féidir bosca poist a cheangail tú a léamh faoi láthair, mar sin b’fhéidir nach bhfuil sé anseo.",
+      listNote:
+        "Is féidir leis na húinéirí, le gach duine ar féidir leo Bot ar an ríomhaire céanna a úsáid agus leis na Botanna sin iad a úsáid.",
     },
     direct: "Is féidir {{app}} a cheangal gan Nous Research freisin, don Bhot {{name}} amháin.",
     directOpen: "Ceangail go díreach é",

@@ -167,15 +167,21 @@ export const readyJobs: Translated = {
     },
     none: {
       connect: "Nenhum dos seus Bots tem uma caixa de correio ainda. Conecte uma primeiro.",
-      ask: "Nenhum dos seus Bots tem uma caixa de correio ainda. Peça a um proprietário deste espaço de trabalho para conectar uma.",
+      ask: "Nenhum dos seus Bots tem uma caixa de correio ainda. Peça a um proprietário o direito de gerenciar um deles e conecte a sua.",
       open: "Abrir conexões",
       notOwn:
         "O Helpovi não consegue saber se {{mailbox}} é sua, e só quem fez login em uma caixa pode permitir que ela seja lida. Se é sua, remova-a em Conexões e entre de novo você.",
       notOwnAsk:
-        "Outra pessoa fez login na caixa que seus Bots usam, e só ela pode permitir que seja lida. As caixas de correio são conectadas pelos proprietários deste espaço de trabalho.",
+        "Outra pessoa fez login na caixa que seus Bots usam, e só ela pode permitir que seja lida. Peça a um proprietário o direito de gerenciar um Bot e conecte a sua.",
+      notOwnConnect:
+        "Outra pessoa fez login na caixa que seus Bots usam, e só ela pode permitir que seja lida. Conecte a sua em Conexões.",
       nameless:
         "Seu Bot tem várias caixas de correio. Dê um nome a {{mailbox}} em Conexões, para que a certa seja lida.",
+      namelessAsk:
+        "Seu Bot tem várias caixas de correio, e {{mailbox}} não tem nome. Remova-a abaixo e conecte de novo com um nome.",
       signIn: "O login de {{mailbox}} terminou. Entre de novo em Conexões.",
+      signInAsk:
+        "O login em {{mailbox}} terminou. Para entrar de novo, você precisa do direito de gerenciar o Bot. Peça a um proprietário.",
     },
     reading: "Lendo até {{count}} conversas. Você pode sair desta página.",
     read_one: "{{count}} conversa lida de {{mailbox}}",

@@ -880,6 +880,20 @@ export const settings: Translated = {
         "Đã lâu máy chủ này không nhận được thông tin cập nhật mới. Xem lý do trong Cài đặt > Máy chủ.",
     },
   },
+  hermesCheck: {
+    works: "Đã kiểm tra: tin nhắn và việc định kỳ hoạt động",
+    chats: "Đã kiểm tra: việc định kỳ chạy được, tin nhắn thì không",
+    routines: "Đã kiểm tra: tin nhắn hoạt động, việc định kỳ thì không",
+    chatsAndRoutines: "Đã kiểm tra: tin nhắn và việc định kỳ không hoạt động",
+    waiting: "Sắp thử một tin nhắn và một việc định kỳ",
+    running: "Đang thử một tin nhắn và một việc định kỳ…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, kiểm tra lúc: {{when}}",
+    messageSaid: "Hermes báo về tin nhắn: {{reason}}",
+    routineSaid: "Hermes báo về việc định kỳ: {{reason}}",
+    next: "Những việc bị chặn vì lỗi này đang chờ. Bạn có thể kiểm tra lại trong Dành cho bạn.",
+    cost: "Sau mỗi lần cập nhật Hermes, Bot chính nhận một tin nhắn ngắn và chạy một việc định kỳ không gửi gì đi. Mỗi việc tốn một lượt trả lời nhỏ.",
+  },
   hermesUpdate: {
     start: "Cập nhật",
     startUntested: "Vẫn cập nhật",
@@ -953,6 +967,38 @@ export const settings: Translated = {
     done: "Đã hiểu",
     open: "Mở",
     notes: {
+      newName: {
+        title: "Novogent nay là Helpovi",
+        body: "Chỉ tên thay đổi. Bot, đoạn chat, tệp và cài đặt của bạn vẫn như cũ. Trên điện thoại, hãy cài ứng dụng Helpovi và đăng nhập lại.",
+      },
+      botsAfterRestart: {
+        title: "Bot trở lại sau khi khởi động lại",
+        body: "Trước đây, khởi động lại hoặc cập nhật hệ thống máy tính có thể khiến không liên lạc được Bot nào. Giờ Bot của bạn vẫn giữ kết nối.",
+      },
+      nextStep: {
+        title: "Mục tiêu bị chậm được tìm bước tiếp theo",
+        body: "Bot phụ trách mục tiêu sẽ tìm việc giúp mục tiêu tiến triển, hoặc hỏi bạn. Bạn có thể tự nhận mục tiêu bất cứ lúc nào.",
+      },
+      secondLook: {
+        title: "Việc quan trọng được xem lại lần nữa",
+        body: "Trước khi công việc hoàn thành, một Bot khác kiểm tra số liệu dùng để ra quyết định và thư gửi ra ngoài công ty. Bạn có thể bỏ bước kiểm tra cho một công việc.",
+      },
+      leftToBot: {
+        title: "Khỏi trả lời mãi một câu hỏi",
+        body: "Sau năm lần đồng ý ngay với cùng một loại câu hỏi, Dành cho bạn sẽ đề nghị để Bot tự lo trong 90 ngày.",
+      },
+      undoInChat: {
+        title: "Hoàn tác thay đổi tệp ngay trong đoạn chat",
+        body: "Nút Hoàn tác giờ nằm cạnh câu trả lời đã thay đổi tệp hoặc trang.",
+      },
+      asksLess: {
+        title: "Xem Bot có hỏi bạn ít hơn không",
+        body: "Theo từng tuần, xem Bot đã hỏi bao nhiêu câu và bao nhiêu việc bị trả lại.",
+      },
+      phoneCatchesUp: {
+        title: "Ứng dụng điện thoại làm được nhiều hơn",
+        body: "Ngay trên điện thoại: lên lịch cho thẻ, khởi chạy việc định kỳ theo sự kiện, quản lý thành viên, thư và bộ nhớ, bình luận trên tệp.",
+      },
       quietTopics: {
         title: "Chủ đề im ắng tự cất đi",
         body: "Chủ đề không ai viết trong 30 ngày được chuyển vào kho lưu trữ. Chủ đề đã ghim và chủ đề còn việc đang mở thì giữ lại. Viết vào chủ đề đã lưu trữ là chủ đề trở lại.",

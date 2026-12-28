@@ -47,6 +47,7 @@ export const routines: Translated = {
   failing: {
     run_other: "Kò lè ṣiṣẹ́ ní ìgbà {{count}} tó kẹ́yìn",
     delivery: "Àbájáde kò dé inú ìtàkùrọ̀sọ",
+    refused: "Olùpèsè AI kò gba ìṣiṣẹ́ tó kẹ́yìn",
     reason: "Ohun tí Hermes sọ: {{reason}}",
     help: "Gbìyànjú “Ṣe é báyìí”, tàbí bi {{name}} nínú ìtàkùrọ̀sọ nípa ohun tó ṣẹlẹ̀.",
   },
@@ -57,6 +58,9 @@ export const routines: Translated = {
       "Olùdarí kan gbọ́dọ̀ tún àkáǹtì náà ṣe. Ìgbà tó yẹ kó ṣiṣẹ́ máa wáyé lẹ́ẹ̀kan nígbà náà.",
     connection: "Ń dúró de ìwọlé tuntun sí {{name}}",
     connectionHelp: "Olùdarí kan gbọ́dọ̀ tún wọlé. Ìgbà tó yẹ kó ṣiṣẹ́ máa wáyé lẹ́ẹ̀kan nígbà náà.",
+    hermes: "Ó ń dúró títí àwọn iṣẹ́ déédéé yóò fi tún máa ṣiṣẹ́ lẹ́yìn ìmúdójúìwọ̀n Hermes",
+    hermesHelp:
+      "Olùdarí lè tún yẹ̀ ẹ́ wò nínú Fún ọ. Lẹ́yìn náà ìṣiṣẹ́ tí àkókò rẹ̀ ti tó á wáyé lẹ́ẹ̀kan.",
     limit: "Ó ti dé ààlà. Ó máa ṣiṣẹ́ {{when}}",
     limitSoon: "Ó ti dé ààlà. Ó máa ṣiṣẹ́ láìpẹ́",
     limitHelp: "Ìgbà tó yẹ kó ṣiṣẹ́ máa wáyé lẹ́ẹ̀kan nígbà tí ààlà náà bá parí.",
@@ -278,6 +282,7 @@ export const routines: Translated = {
     lastRuns_other: "Ìgbà {{count}} tó kẹ́yìn",
     tallyOk: "{{count}} parí",
     tallyFailed: "{{count}} kùnà",
+    tallyRefused: "{{count}} tí a kò gbà",
     tallyMissed: "{{count}} fò kọjá",
     tallyStopped: "{{count}} dúró",
     tallyCut: "{{count}} kò parí",
@@ -660,6 +665,7 @@ export const routines: Translated = {
     ok: "Ó ti parí",
     quietStatus: "Ó dákẹ́",
     failedStatus: "Ó kùnà",
+    refusedStatus: "A kò gbà á",
     unknownStatus: "Kò sí àbájáde",
     uncheckedStatus: "Kò gba àyẹ̀wò",
     unchecked: "{{source}} kò ṣeé yẹ̀ wò, nítorí náà ohun tuntun lè wà.",
@@ -676,6 +682,7 @@ export const routines: Translated = {
     missedSince_other:
       "Kò ṣiṣẹ́, sáfà tàbí iṣẹ́ déédéé náà wà ní pípa (ìgbà {{count}} láti {{when}})",
     stopped: "Ó dúró kó tó parí",
+    wentOn: "Ó tẹ̀síwájú pẹ̀lú ìṣiṣẹ́ tó ṣáájú",
     undelivered: "Ó ní àbájáde, àmọ́ kò dé gbogbo ibi tó yẹ kó lọ.",
     lateMinutes_other: "Ó fi ìṣẹ́jú {{count}} pẹ́",
     lateHours_other: "Ó fi wákàtí {{count}} pẹ́",

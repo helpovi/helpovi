@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "Rakstiet atbildi",
     send: "Sūtīt",
     skip: "Izlaist",
+    stillOpen: "Vēl neatbildēts",
+    letGo: "Jautājums ir slēgts.",
+    open: "Vēl neatbildētie jautājumi, ko uzdeva {{name}}",
   },
   secret: {
     title: "Botam {{name}} vajadzīga atslēga",

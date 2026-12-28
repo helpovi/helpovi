@@ -86,7 +86,10 @@ export const connections: Translated = {
       unavailable: "Alledaagse apps staan uit in deze Hermes.",
       signIn:
         "Nous Research vraagt eerst een inlog. Koppel in Instellingen op de pagina Modellen een Nous Research-account en probeer het opnieuw.",
+      signInAsk:
+        "Nous Research vraagt eerst een inlog, die alleen een eigenaar kan doen. Vraag een eigenaar om op de pagina Modellen in Instellingen een Nous Research-account te koppelen en probeer het daarna opnieuw.",
       nameTaken: "Een ander account heeft deze naam al. Kies een andere.",
+      busy: "Iemand anders logt nu in bij deze app. Probeer het over ongeveer tien minuten opnieuw.",
       failed: "Dat is niet gelukt. Probeer het zo opnieuw.",
     },
     accounts: "Accounts",
@@ -120,6 +123,19 @@ export const connections: Translated = {
       change: "Wijzigen",
       delete: "Verwijderen",
       maybe: "Kan dingen wijzigen",
+    },
+    own: {
+      connect: "Mijn mailbox koppelen",
+      title: "Wie je mailbox kan gebruiken",
+      who: "Als je die hier koppelt, kunnen de eigenaren deze mailbox zien en gebruiken. Dat geldt ook voor iedereen die {{name}} of een andere Bot op dezelfde computer mag gebruiken, en voor die Bots zelf. Via een Bot kunnen ze je e-mail lezen en in jouw naam e-mail versturen.",
+      off: "Jij en de eigenaren kunnen die op elk moment verwijderen. Je vindt die hier en in Instellingen, Hoe je schrijft.",
+      goOn: "Doorgaan naar het inloggen",
+      leave: "Niet doen",
+      list: "Mailboxen die je hebt gekoppeld",
+      unread:
+        "Een mailbox die je hebt gekoppeld, kan nu niet worden gelezen en ontbreekt hier mogelijk.",
+      listNote:
+        "De eigenaren, iedereen die een Bot op dezelfde computer mag gebruiken en die Bots kunnen ze gebruiken.",
     },
     direct: "{{app}} kan ook zonder Nous Research worden gekoppeld, alleen voor {{name}}.",
     directOpen: "Rechtstreeks koppelen",

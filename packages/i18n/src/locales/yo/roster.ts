@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "Kò ṣeé sàmì sí pé o kò tíì kà á. Tún gbìyànjú.",
   markedUnread: "o sàmì sí i pé o kò tíì kà á",
   more: "Àṣàyàn fún {{name}}",
+  teamLead: "Olórí ikọ̀: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Ń ronú…",

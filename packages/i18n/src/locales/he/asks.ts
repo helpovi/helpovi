@@ -31,6 +31,9 @@ export const asks: Translated = {
     typeAnswer: "כתבו תשובה",
     send: "שליחה",
     skip: "דילוג",
+    stillOpen: "עדיין פתוחה",
+    letGo: "השאלה נסגרה.",
+    open: "שאלות מאת {{name}} שעדיין פתוחות",
   },
   secret: {
     title: "הבוט {{name}} צריך מפתח",

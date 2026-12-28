@@ -34,6 +34,20 @@ export const botPage: Translated = {
     unseen_many: "Dar grįžo {{count}} darbo, kurių negalite atidaryti.",
     unseen_other: "Dar grįžo {{count}} darbų, kurių negalite atidaryti.",
   },
+  weeks: {
+    title: "Savaitė po savaitės",
+    titleAll: "Visi Botai, savaitė po savaitės",
+    footer: "Paryškintas stulpelis yra ši savaitė iki šiol.",
+    footerSince:
+      "Skaičiuojama nuo savaitės: {{day}}. Paryškintas stulpelis yra ši savaitė iki šiol.",
+    last: "Praėjusią savaitę: {{count}}",
+    chart: "Pagal savaites, nuo seniausios: {{counts}}",
+    questions: "Užduoti klausimai",
+    agreed: "Iš jų paprastas „taip“ Boto patarimui",
+    returned: "Grąžinti darbai",
+    unconfirmed: "Pranešta, kad atlikta, bet nepatvirtinta",
+    wentOn: "Sustojo per anksti, pratęsė „Helpovi“",
+  },
   kinds: {
     web: "Internetas",
     browser: "Naršyklė",

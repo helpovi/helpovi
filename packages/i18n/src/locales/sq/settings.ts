@@ -882,6 +882,20 @@ export const settings: Translated = {
         "Ky server ka kohë që nuk ka marrë asnjë njoftim të ri për përditësime. Shiko arsyen te Cilësimet > Serveri.",
     },
   },
+  hermesCheck: {
+    works: "U kontrollua: mesazhi dhe rutina punojnë",
+    chats: "U kontrollua: rutina punon, mesazhi jo",
+    routines: "U kontrollua: mesazhi punon, rutina jo",
+    chatsAndRoutines: "U kontrollua: as mesazhi, as rutina nuk punojnë",
+    waiting: "Së shpejti do të provohen një mesazh dhe një rutinë",
+    running: "Po provohen një mesazh dhe një rutinë…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, u kontrollua: {{when}}",
+    messageSaid: "Mesazh nga Hermes për mesazhin: {{reason}}",
+    routineSaid: "Mesazh nga Hermes për rutinën: {{reason}}",
+    next: "Puna që ndalet prej kësaj pret. Te faqja “Për ty” mund të kontrollosh përsëri.",
+    cost: "Pas çdo përditësimi të Hermes, Boti yt kryesor merr një mesazh të shkurtër dhe kryen një rutinë që nuk dërgon asgjë. Secila kushton një raund të vogël.",
+  },
   hermesUpdate: {
     start: "Përditëso",
     startUntested: "Përditëso gjithsesi",
@@ -956,6 +970,38 @@ export const settings: Translated = {
     done: "E kuptova",
     open: "Hape",
     notes: {
+      newName: {
+        title: "Novogent tani quhet Helpovi",
+        body: "Ndryshoi vetëm emri. Botët, bisedat, skedarët dhe cilësimet e tua janë të njëjta. Në telefon instalo aplikacionin Helpovi dhe hyr përsëri.",
+      },
+      botsAfterRestart: {
+        title: "Botët rikthehen pas rinisjes",
+        body: "Rinisja ose përditësimi i sistemit të kompjuterit mund t’i linte të paarritshëm të gjithë Botët. Tani Botët e tu mbeten të lidhur.",
+      },
+      nextStep: {
+        title: "Objektivi që mbetet prapa merr hapin tjetër",
+        body: "Boti që përgjigjet për objektivin kërkon punë që e çon përpara, ose të pyet ty. Objektivin mund ta marrësh vetë në çdo kohë.",
+      },
+      secondLook: {
+        title: "Puna e rëndësishme shihet edhe një herë",
+        body: "Para se detyra të kryhet, një Bot tjetër kontrollon shifrat mbi të cilat veprojnë njerëzit dhe postën që del nga kompania. Kontrollin mund ta heqësh nga një detyrë.",
+      },
+      leftToBot: {
+        title: "Mos iu përgjigj më së njëjtës pyetje",
+        body: "Pas pesë herësh po e thjeshtë për një lloj pyetjeje, faqja “Për ty” propozon t’ia lësh Botit për 90 ditë.",
+      },
+      undoInChat: {
+        title: "Zhbëj një ndryshim skedari në bisedë",
+        body: "Butoni “Zhbëj” tani është përbri përgjigjes që ndryshoi një skedar ose një faqe.",
+      },
+      asksLess: {
+        title: "Shiko nëse Botët të pyesin më pak",
+        body: "Javë pas jave shiko sa pyetje bëri një Bot dhe sa nga puna e tij u kthye.",
+      },
+      phoneCatchesUp: {
+        title: "Aplikacioni i telefonit bën më shumë",
+        body: "Nga telefoni planifiko karta, nis rutina nga ngjarje, menaxho njerëzit, postën dhe kujtesën dhe komento skedarët.",
+      },
       quietTopics: {
         title: "Temat e qeta arkivohen vetë",
         body: "Një temë ku askush nuk ka shkruar për 30 ditë shkon në arkiv. Temat e fiksuara dhe ato me punë të hapur mbeten. Shkruaj në një temë të arkivuar dhe ajo kthehet.",

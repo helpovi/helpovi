@@ -437,6 +437,8 @@ export const files: Translated = {
     others: "함께 전달된 파일",
     othersNote: "봇이 다른 곳에 저장한 거의 같은 이름의 파일이에요.",
     use: "이 버전 사용",
+    changed: "봇이 이 파일을 변경했어요.",
+    undoNamed: "봇이 {{name}}에서 변경한 내용 실행 취소",
     used: "이 버전을 다시 사용해요. 직전 버전은 목록에 남아요.",
     showInChat: "채팅에서 보기",
     options: "이 파일 더 보기",

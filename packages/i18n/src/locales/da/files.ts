@@ -459,6 +459,8 @@ export const files: Translated = {
     others: "Også afleveret",
     othersNote: "Filer med næsten samme navn, som Botten har gemt et andet sted.",
     use: "Brug denne version",
+    changed: "Botten ændrede denne fil.",
+    undoNamed: "Fortryd det, Botten ændrede i {{name}}",
     used: "Denne version er i brug igen. Den forrige bliver på listen.",
     showInChat: "Vis i chatten",
     options: "Flere valg for filen",

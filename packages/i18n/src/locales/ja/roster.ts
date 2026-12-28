@@ -23,6 +23,7 @@ export const roster: Translated = {
   unreadFailed: "未読にできませんでした。もう一度お試しください。",
   markedUnread: "未読にしました",
   more: "{{name}}のその他の操作",
+  teamLead: "チームリーダー: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "考え中…",

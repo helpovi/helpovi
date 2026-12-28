@@ -217,6 +217,7 @@ export const chat: Translated = {
       back: "Wrócił zgodnie z planem: {{label}}",
       deadline: "Czas minął, nic się nie wydarzyło: {{label}}",
       gone: "To już nie może się wydarzyć: {{label}}",
+      answered: "Odpowiedź udzielona później: {{label}}",
     },
   },
   carry: {
@@ -237,6 +238,10 @@ export const chat: Translated = {
       uncertain:
         "Przerwane przez ponowne uruchomienie. Ostatni krok mógł już się wykonać: {{step}}. Najpierw to sprawdź, potem {{name}} może kontynuować.",
       gaveUp: "Ponowne uruchomienia wciąż przerywały tę odpowiedź, więc {{name}} już nie próbuje.",
+    },
+    announced: {
+      goesOn: "{{name}} podaje następny krok i się zatrzymuje. Za chwilę ruszy dalej samodzielnie.",
+      stopped: "Zatrzymano przed ukończeniem.",
     },
   },
   backup: {
@@ -305,6 +310,7 @@ export const chat: Translated = {
     decision: "Zapadła decyzja",
     answer: "Wycofano odpowiedź",
     carry: "Kontynuuje przerwaną odpowiedź",
+    announced: "Ruszono dalej samodzielnie",
     wait: "Skończyło się oczekiwanie w tym czacie",
     mail: "Przyszedł e-mail",
     plan: "Wszystkie części planu się zatrzymały",
@@ -331,6 +337,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Nie powiodło się",
+    refused: "Usługa AI odrzuciła to uruchomienie",
     noResult: "Zakończono bez wyniku",
     needsYou_one: "Czeka na ciebie: {{count}}",
     needsYou_few: "Czeka na ciebie: {{count}}",
@@ -353,6 +360,7 @@ export const chat: Translated = {
     untitled: "Decyzja",
     result: "Wynik",
     reason: "Odpowiedź Hermesa: {{reason}}",
+    refusedReason: "Odpowiedź usługi AI: {{reason}}",
     openRoutine: "Otwórz rutynę",
     gone: "Szczegóły tego uruchomienia nie są już dostępne.",
   },
@@ -1117,6 +1125,10 @@ export const chat: Translated = {
     board: "Otwórz tablicę",
   },
   tray: {
+    waits_one: "{{count}} czeka",
+    waits_few: "{{count}} czekają",
+    waits_many: "{{count}} czeka",
+    waits_other: "{{count}} czeka",
     lead: "Lider zespołu",
     leadsTeam: "Prowadzi zespół ({{count}})",
     ownTeam: "Zespół tego Bota",

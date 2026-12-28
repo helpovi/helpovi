@@ -221,6 +221,7 @@ export const chat: Translated = {
       back: "Teruggekomen zoals gepland: {{label}}",
       deadline: "De tijd is om, er gebeurde niets: {{label}}",
       gone: "Dit kan niet meer gebeuren: {{label}}",
+      answered: "Later beantwoord: {{label}}",
     },
   },
   carry: {
@@ -242,6 +243,10 @@ export const chat: Translated = {
         "Onderbroken door een herstart. De laatste stap is mogelijk al uitgevoerd: {{step}}. Controleer die eerst, dan kan {{name}} verder.",
       gaveUp:
         "Herstarts onderbraken dit antwoord steeds weer, dus {{name}} probeert het niet meer.",
+    },
+    announced: {
+      goesOn: "{{name}} noemde de volgende stap en stopte. Zo meteen gaat het vanzelf verder.",
+      stopped: "Gestopt voordat het klaar was.",
     },
   },
   backup: {
@@ -302,6 +307,7 @@ export const chat: Translated = {
     decision: "Er is een beslissing genomen",
     answer: "Er is een antwoord ingetrokken",
     carry: "Gaat verder met het gestopte antwoord",
+    announced: "Vanzelf verdergegaan",
     wait: "Een wachttijd in deze chat is voorbij",
     mail: "Er is een e-mail binnen",
     plan: "Alle delen van een plan zijn gestopt",
@@ -326,6 +332,7 @@ export const chat: Translated = {
   },
   run: {
     failed: "Mislukt",
+    refused: "De AI-dienst heeft deze uitvoering geweigerd",
     noResult: "Gestopt zonder resultaat",
     needsYou_one: "Wacht op jou: {{count}}",
     needsYou_other: "Wachten op jou: {{count}}",
@@ -346,6 +353,7 @@ export const chat: Translated = {
     untitled: "Een beslissing",
     result: "Resultaat",
     reason: "Melding van Hermes: {{reason}}",
+    refusedReason: "Melding van de AI-dienst: {{reason}}",
     openRoutine: "Routine openen",
     gone: "De details van deze uitvoering zijn niet meer beschikbaar.",
   },
@@ -1059,6 +1067,8 @@ export const chat: Translated = {
     board: "Bord openen",
   },
   tray: {
+    waits_one: "{{count}} wacht",
+    waits_other: "{{count}} wachten",
     lead: "Teamleider",
     leadsTeam: "Geeft leiding aan een team van {{count}}",
     ownTeam: "Valt onder deze Bot",

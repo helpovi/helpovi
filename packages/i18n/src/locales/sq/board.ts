@@ -65,6 +65,18 @@ export const board: Translated = {
     hours_other: "Në heshtje prej {{count}} orësh",
     looking: "{{quiet}}, {{bot}} po e shikon",
   },
+  ceiling: {
+    label: "Lëre të përdorë sa i duhet",
+    hint: "Ndryshe, një Bot që për këtë detyrë harxhon shumë më tepër se për të tjerat ndalet një herë, dhe Boti mbi të vazhdon prej aty.",
+    lifted: "Kjo detyrë mund të përdorë sa i duhet",
+    back: "Nëse përdor shumë më tepër se zakonisht, kjo detyrë mund të ndalet përsëri",
+    stopped:
+      "Boti {{bot}} u ndal një herë. Për këtë detyrë përdori {{used}} tokenë, ndërsa detyrat e tij zakonisht marrin {{usual}}.",
+    stoppedEarly:
+      "Boti {{bot}} u ndal një herë. Për këtë detyrë përdori {{used}} tokenë, shumë më tepër se merr zakonisht një detyrë.",
+    handedUp: "{{bot}} vazhdon me atë që është bërë deri tani.",
+    goesOn: "Puna vazhdon me atë që është bërë deri tani.",
+  },
   untouched: {
     line_one: "Askush nuk e ka prekur prej një jave",
     line_other: "Askush nuk e ka prekur prej {{count}} javësh",
@@ -270,8 +282,10 @@ export const board: Translated = {
     reclaimed: "U mor mbrapsht",
     failed: "Një përpjekje dështoi: {{reason}}",
     failedPlain: "Një përpjekje dështoi",
+    failedRefused: "Shërbimi i AI refuzoi një përpjekje: {{reason}}",
     gaveUp: "Nuk provon më: {{reason}}",
     gaveUpPlain: "Nuk provon më",
+    gaveUpRefused: "Përpjekjet u ndalën, shërbimi i AI refuzon: {{reason}}",
     waits: "Pret një detyrë tjetër: {{reason}}",
     waitsPlain: "Pret një detyrë tjetër",
     sentBack: "Kontrolli e ktheu pas: {{reason}}",
@@ -324,6 +338,11 @@ export const board: Translated = {
     elsewhere: "Boti që e kontrollon duhet të jetë në të njëjtin kompjuter me detyrën.",
     lines: "Më parë thuaj kur quhet e kryer. Pa asnjë pikë nuk ka çfarë të kontrollohet.",
     checks: "{{bot}} e kontrollon para se të quhet e kryer",
+    given: {
+      whole: "Gjithçka që kërkon detyra është bërë dhe asgjë nuk është lënë jashtë.",
+      outside: "Ajo që del jashtë është e saktë dhe arriti te personi ose vendi i duhur.",
+      numbers: "Çdo numër mund të ndiqet deri te burimi i tij, dhe shumat e njësitë janë të sakta.",
+    },
     unable:
       "Boti që duhet ta kontrollojë nuk e bën dot tani. Zgjidh një tjetër te Redakto, ose askënd.",
     how: "Si u kontrollua",
@@ -340,5 +359,6 @@ export const board: Translated = {
     asked: "Të pret",
     loop: "Ndalet vazhdimisht për të njëjtën arsye",
     failed: "Nuk e mbaroi dot dhe hoqi dorë",
+    refused: "Shërbimi i AI refuzoi punën",
   },
 };
