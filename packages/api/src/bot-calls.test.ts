@@ -267,6 +267,13 @@ test("the main Bot takes an owner's action in their place, until its level is lo
     assert.rejects(runAction(server(), caller, action), refused);
   const done = await runAction(server(), { profile: main, person: null, work }, asks);
   assert.equal(done.as, "by you as the main Bot, in the owners' place");
+  const spread = { action: "plugins.setForNewBots", input: { name: "weather", on: false } };
+  const mains = { profile: main, person: null, work };
+  await assert.rejects(runAction(server(), mains, spread), refusedWith(/say in `why`/));
+  const why = "New Bots need no weather for the price check";
+  await runAction(server(), mains, { ...spread, why });
+  const [kept] = await store.db.select().from(decision).where(eq(decision.title, why));
+  assert.deepEqual([kept?.settledBy, kept?.data?.inPlaceOf], [main, owner.id]);
   await barred({ profile: ada, person: null, work });
   await barred({ profile: main, person: null });
   await barred({ profile: main, person: null, work: { ...work, outside: true } });

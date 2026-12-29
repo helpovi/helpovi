@@ -17,7 +17,8 @@ import { ACTION_LINES, READ_FIRST } from "./bot-action-lines";
 import { actionSearch } from "./bot-action-search";
 import { scanMark, secretMark, type ScanMark, type SecretMark } from "./company/decision-mark";
 import { ToolRefusal } from "./company/desk";
-import { ownerInPlace } from "./company/main-bot";
+import { decisionDesk } from "./company/decisions";
+import { ownerInPlace, toldInPlace } from "./company/main-bot";
 import { shownName } from "./company/organization";
 import {
   actionNameSchema,
@@ -521,6 +522,8 @@ export async function discoverActions(
 export const runActionArgs = z.object({
   action: actionNameSchema,
   input: z.unknown().optional(),
+  /** What the main Bot does this for, when it acts in the owners' place; the owners read it. */
+  why: z.string().trim().min(10).max(200).optional(),
   /** Values the Bot made itself, by the field each fills; the plugin read them from files. */
   secrets: z
     .record(secretFieldSchema, z.string().min(1).max(8192))
@@ -586,6 +589,11 @@ export async function runAction(
   const ownersOnly = await isOwnersOnly(entry.action);
   const behind = ownersOnly ? await ownerBehind(server, caller, args) : null;
   const owner = behind?.person ?? null;
+  const told = behind?.inPlace === true && toldInPlace(args.action);
+  if (told && !args.why)
+    throw new ToolRefusal(
+      `${args.action}: no owner's own message asks for this, so say in \`why\` what you do and for which work, in one sentence in the owners' language. They read it.`,
+    );
   const bot: BotCaller = behind
     ? {
         profile: caller.profile,
@@ -611,6 +619,14 @@ export async function runAction(
     // An owner stands behind a call allowed from now on, so its refusal is never for want of one.
     const asks = ownersOnly && !owner ? "owner" : "anyone";
     throw new ToolRefusal(scrubbed(refusalOf(args.action, asks, owner ?? person, error), values));
+  }
+  if (told && behind) {
+    const about = isJson(args.input) ? args.input.botId : null;
+    await decisionDesk(server).record(caller.profile, {
+      title: args.why ?? "",
+      inPlaceOf: behind.person.id,
+      ...(typeof about === "string" ? { about } : {}),
+    });
   }
   const shown = entry.hides.reduce((at, path) => hiddenAt(at, path.split(".")), result);
   const answer = clipped(await readable(shown));

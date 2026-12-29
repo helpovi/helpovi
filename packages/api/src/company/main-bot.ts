@@ -27,21 +27,28 @@ const IN_PLACE = [
   "abilities.setPlugin",
   "abilities.pluginInstall",
   "abilities.updatePlugins",
-  "abilities.pluginUpdateState",
   "abilities.setPluginAutoUpdate",
   "abilities.setSkillForNewBots",
   "plugins.setForNewBots",
   "connections.setEnabled",
   "connections.setTools",
+  "hermesSettings.set",
+] as const;
+/** Those that only look, and the one that records what it gives itself. */
+const UNTOLD = [
+  "abilities.pluginUpdateState",
   "connections.appTools",
   "hermesSettings.list",
-  "hermesSettings.set",
   "repairs.list",
   "repairs.checkAgain",
   "company.botPermissions",
   "company.setBotPermissions",
 ] as const;
-const TAKES: ReadonlySet<string> = new Set(IN_PLACE);
+const CHANGES: ReadonlySet<string> = new Set(IN_PLACE);
+const TAKES: ReadonlySet<string> = new Set([...IN_PLACE, ...UNTOLD]);
+
+/** Whether what the main Bot does in an owner's place with `name` is told to the owners, with why. */
+export const toldInPlace = (name: string): boolean => CHANGES.has(name);
 
 /** Whether an owner's action is one only an owner gives another Bot. */
 export const NOT_ITS_TO_GIVE = (name: string): boolean => !TAKES.has(name);
@@ -65,7 +72,7 @@ export async function ownerInPlace(
   const none = { owner: "", actions: [] };
   if ((await mainBotDecides(source.db)) !== botId) return none;
   const owner = await ownerOf(source, botId);
-  return owner ? { owner, actions: IN_PLACE } : none;
+  return owner ? { owner, actions: [...TAKES] } : none;
 }
 
 /**
@@ -96,7 +103,7 @@ export async function mainBotFirst(
 }
 
 /**
- * What the main Bot gave in an owner's place since an owner last wrote to it, for it to say so in
+ * What the main Bot gave or set up in an owner's place since an owner last wrote to it, for it to say so in
  * this turn. Each is told once; empty in any other turn.
  */
 export async function givenInPlace(
@@ -122,5 +129,5 @@ export async function givenInPlace(
     (row) =>
       `- ${shownName(names.get(row.botId ?? "") ?? row.botId ?? "")}: ${quoted([lastingOf(row)?.covers, row.detail ?? row.title].filter(Boolean).join(" "))}`,
   );
-  return `Since an owner last wrote to you, you allowed other Bots this in the owners' place. Tell the person in one or two sentences after you answered what they wrote, and that Decisions takes each back:\n${lines.join("\n")}`;
+  return `Since an owner last wrote to you, you gave or set up this in the owners' place. Tell the person in one or two sentences after you answered what they wrote. Decisions takes a permission back, and the change log lists the rest:\n${lines.join("\n")}`;
 }

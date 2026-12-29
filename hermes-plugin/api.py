@@ -62,6 +62,11 @@ RUN_HELPOVI_ACTION = {
                 "type": "object",
                 "description": "The action's input, following the schema find_helpovi_action gives; leave it out when it takes none.",
             },
+            "why": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Only when you are the main Bot and no owner asked: what you do and for which work, in one sentence in the owners' language. They read it.",
+            },
             "key_files": {
                 "type": "object",
                 "description": (
