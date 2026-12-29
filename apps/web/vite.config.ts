@@ -72,6 +72,30 @@ function catalogPreload(): Plugin {
 }
 
 /**
+ * Refuses a build whose chunks import each other in a circle. The one that runs first finds the
+ * other's module-level values undefined, and the app then opens in development and not from a build.
+ */
+function chunksInOrder(): Plugin {
+  return {
+    name: "helpovi:chunks-in-order",
+    apply: "build",
+    generateBundle(_options, bundle) {
+      const done = new Set<string>();
+      const visit = (file: string, path: string[]): void => {
+        const at = path.indexOf(file);
+        if (at >= 0)
+          throw new Error(`chunks import each other: ${[...path.slice(at), file].join(" -> ")}`);
+        const chunk = bundle[file];
+        if (done.has(file) || chunk?.type !== "chunk") return;
+        for (const next of chunk.imports) visit(next, [...path, file]);
+        done.add(file);
+      };
+      for (const file of Object.keys(bundle)) visit(file, []);
+    },
+  };
+}
+
+/**
  * In development every answer says `no-cache` unless Vite gives it a rule of its own (optimized
  * dependencies are immutable): a CDN in front of a tunnel keeps public files and the PWA worker for
  * hours otherwise.
@@ -280,10 +304,9 @@ export default defineConfig({
         // small chunk for each set of routes sharing a module, and each is a request before the
         // first paint: on a phone network every request waits a round trip, six at a time over
         // HTTP/1.1. Only modules the entry loads anyway join it, so no route's own code moves up.
-        // Below it, modules two or more routes share are grouped by the routes that use them, and
-        // groups under 5 KB join their closest neighbour rather than each being one more request. A
-        // route's own modules stay out of the groups: merged into a neighbour, they would load with
-        // every route that neighbour serves (ADR-043 records the measurements).
+        // Below it, modules two or more routes share are grouped by the routes that use them. Small
+        // groups are not merged into a neighbour: that makes chunks import each other
+        // (`chunksInOrder`) and loads code a route never uses (ADR-043 records the measurements).
         chunkFileNames: (chunk) => {
           const language = CATALOG_ENTRY.exec(chunk.facadeModuleId ?? "")?.[1];
           if (language) return `assets/catalog-${language}-[hash].js`;
@@ -303,13 +326,11 @@ export default defineConfig({
               name: "renderer",
               test: inRenderer,
               entriesAware: true,
-              entriesAwareMergeThreshold: 5_000,
               priority: 2,
             },
             {
               name: "shared",
               entriesAware: true,
-              entriesAwareMergeThreshold: 5_000,
               minShareCount: 2,
               priority: 1,
             },
@@ -330,6 +351,7 @@ export default defineConfig({
     }),
     react(),
     catalogPreload(),
+    chunksInOrder(),
     emojibaseData(),
     renderers.plugin,
     VitePWA({
