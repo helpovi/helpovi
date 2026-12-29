@@ -272,7 +272,8 @@ export function Rail({
         <div
           data-rail-card
           className={cn(
-            "flex min-h-48 flex-1 flex-col overflow-x-hidden overflow-y-auto bg-elevated shadow-card [scrollbar-width:none] forced-colors:border",
+            // At its least it holds Chats, More and Settings; a shorter window scrolls the rail.
+            "flex min-h-36 pointer-coarse:min-h-40 flex-1 flex-col overflow-x-hidden overflow-y-auto bg-elevated shadow-card [scrollbar-width:none] forced-colors:border",
             // Folded, its circles fill the width up to the card's edge.
             iconOnly ? "rounded-full py-0.75 pointer-coarse:py-0" : "rounded-3xl p-1.5",
           )}
