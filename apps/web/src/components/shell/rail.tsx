@@ -368,7 +368,11 @@ export function Rail({
                 ref={list}
                 id={listId}
                 takes={onRail}
-                className={cn(SCROLLS, more.length > 3 ? "min-h-[min(12rem,30dvh)]" : "min-h-fit")}
+                // At least what a short window leaves beside the other rows, so Settings stays in view.
+                className={cn(
+                  SCROLLS,
+                  more.length > 3 ? "min-h-[clamp(5rem,calc(100dvh_-_23rem),12rem)]" : "min-h-fit",
+                )}
               >
                 {moreSections(more).map(({ id, entries }) => (
                   <div
