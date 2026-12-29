@@ -147,6 +147,8 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     catalog: account,
     entry: account,
     installed: filtered("the Bots the caller manages"),
+    forNewBots: account,
+    setForNewBots: owner,
   },
   apps: {
     list: opened,

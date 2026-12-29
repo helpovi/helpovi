@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -11,6 +11,7 @@ import { call } from "@orpc/server";
 import { testPerson } from "../access/access.fixtures";
 import { botIdOf } from "../company/identity";
 import { bindTestProfiles } from "../company/identity.fixtures";
+import { giveNewBotPlugins } from "../company/new-bot-plugins";
 import type { Context } from "../context";
 import { pluginsRouter as router } from "./plugins";
 
@@ -31,9 +32,13 @@ const CATALOG = [
 async function open(t: { after: (fn: () => Promise<void>) => void }) {
   const home = await mkdtemp(join(tmpdir(), "plugins-router-"));
   const bin = join(home, "hermes");
-  await writeFile(bin, `#!/bin/sh\nprintf '%s' '${JSON.stringify({ results: CATALOG })}'\n`, {
-    mode: 0o755,
-  });
+  await writeFile(
+    bin,
+    `#!/bin/sh\necho "$@" >> '${home}/calls'\nprintf '%s' '${JSON.stringify({ results: CATALOG })}'\n`,
+    {
+      mode: 0o755,
+    },
+  );
   const store = createTestDatabase();
   const hub = new HermesHub({ install: { bin, agentDir: home, home } });
   t.after(async () => {
@@ -48,7 +53,11 @@ async function open(t: { after: (fn: () => Promise<void>) => void }) {
       context: { db: store.db, trustedOrigins: [], hermes: async () => hub, session } as Context,
     };
   };
-  return { hub, as };
+  const installs = async () =>
+    (await readFile(join(home, "calls"), "utf8"))
+      .split("\n")
+      .filter((line) => line.includes("plugins install"));
+  return { hub, as, db: store.db, installs };
 }
 
 test("the catalog comes a page at a time, narrowed by words, kind and who checked it", async (t) => {
@@ -114,4 +123,40 @@ test("what is installed covers the caller's own Bots, and one out of reach says 
   );
   const both = await call(router.installed, undefined, await as("two", { on: [ada, bora] }));
   assert.equal(both.find(({ botId }) => botId === bora)?.plugins, null);
+});
+
+test("a Bot added later gets the plugins chosen for it, and one it already has stays as it is", async (t) => {
+  const { hub, as, db, installs } = await open(t);
+  Object.assign(hub.bot("ada"), {
+    call: async (
+      _method: string,
+      _params: unknown,
+      schema: { parse: (value: unknown) => unknown },
+    ) =>
+      schema.parse({
+        plugins: [
+          { name: "notes_plus", source: "user", status: "disabled", catalog_name: "notes-plus" },
+        ],
+      }),
+  });
+  const source = { db, hermes: async () => hub };
+  const ada = botIdOf(hub, "ada");
+  assert.deepEqual(await giveNewBotPlugins(source, ada, 5), []);
+
+  const owner = await as("owner", { owner: true });
+  const someone = await as("someone", { on: [ada] });
+  for (const name of ["notes", "notes-plus", "notes-voice"])
+    await call(router.setForNewBots, { name, on: true }, owner);
+  await call(router.setForNewBots, { name: "notes-voice", on: false }, owner);
+  await assert.rejects(call(router.setForNewBots, { name: "theme", on: true }, owner), {
+    code: "NOT_FOUND",
+  });
+  await assert.rejects(call(router.setForNewBots, { name: "notes", on: false }, someone), {
+    code: "FORBIDDEN",
+  });
+  assert.deepEqual(await call(router.forNewBots, undefined, someone), ["notes", "notes-plus"]);
+
+  assert.deepEqual(await giveNewBotPlugins(source, ada, 5), []);
+  assert.equal((await installs()).length, 1, "only the one it lacked");
+  assert.match((await installs())[0] ?? "", /-p ada .*notes\b(?!-)/);
 });

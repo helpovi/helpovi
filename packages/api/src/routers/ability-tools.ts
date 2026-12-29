@@ -62,7 +62,11 @@ function ownedFamily(name: string, refuse: (owner: string) => Error): void {
 }
 
 /** Refuses a Bot whose own commands run apart from the server: what it installs would run on it. */
-async function mayInstall(context: Context, botId: string, signal?: AbortSignal): Promise<void> {
+export async function mayInstall(
+  context: Context,
+  botId: string,
+  signal?: AbortSignal,
+): Promise<void> {
   if (await callerPlaceAway(context, signal))
     throw ownDevice(
       `/bots/${botId}/abilities`,

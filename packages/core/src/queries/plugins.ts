@@ -124,6 +124,41 @@ export function useInstalledPlugins() {
   };
 }
 
+/** Whether Bots added later get this plugin of the catalog; `on` is undefined until it is known. */
+export function usePluginForNewBots(plugin: { name: string; title: string }) {
+  const { t } = useTranslation();
+  const { client, orpc, tell } = useApi();
+  const queryClient = useQueryClient();
+  const queryKey = orpc.plugins.forNewBots.queryKey();
+  const names = useQuery({ ...orpc.plugins.forNewBots.queryOptions(), ...quietly });
+  const [busy, setBusy] = useState(false);
+  const put = (on: boolean) =>
+    changeCached<string[]>(queryClient, queryKey, (all) => [
+      ...all.filter((each) => each !== plugin.name),
+      ...(on ? [plugin.name] : []),
+    ]);
+  const turn = async (on: boolean): Promise<void> => {
+    setBusy(true);
+    await put(on);
+    try {
+      await client.plugins.setForNewBots({ name: plugin.name, on });
+    } catch {
+      await put(!on);
+      tell({
+        tone: "error",
+        text: t("abilities.plugins.changeFailed", { plugin: pluginTitle(plugin) }),
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+  return {
+    on: names.data?.includes(plugin.name),
+    busy,
+    turn: (on: boolean) => void turn(on),
+  };
+}
+
 /** An install under way or one that failed; a finished one is among the Bot's plugins. */
 interface Install {
   botId: string;

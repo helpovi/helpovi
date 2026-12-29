@@ -3,10 +3,12 @@ import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 
 import { runPluginAction } from "../company/ability-dispatch";
+import { newBotPlugins, setNewBotPlugin } from "../company/new-bot-plugins";
 import type { ServerContext } from "../context";
-import { protectedProcedure } from "../index";
+import { protectedProcedure, superadminProcedure } from "../index";
 import { pluginImagePath } from "../plugin-image";
 import { pluginNameSchema } from "../schemas/abilities";
+import { mayInstall } from "./ability-tools";
 import {
   type CatalogPlugin,
   catalogPluginSchema,
@@ -94,5 +96,26 @@ export const pluginsRouter = {
       };
       await Promise.all(Array.from({ length: ASKED_AT_ONCE }, ask));
       return read.sort((a, b) => a.botId.localeCompare(b.botId));
+    }),
+
+  /** The catalog names of the plugins a Bot added later gets by itself. */
+  forNewBots: protectedProcedure
+    .output(z.array(pluginNameSchema))
+    .handler(({ context }) => newBotPlugins(context.db)),
+
+  /** Sets whether Bots added later get a catalog plugin; the Bots of today keep what they have. */
+  setForNewBots: superadminProcedure
+    .input(z.object({ name: pluginNameSchema, on: z.boolean() }))
+    .output(z.object({ on: z.boolean() }))
+    .handler(async ({ context, input, signal }) => {
+      const { name, on } = input;
+      if (on) {
+        if (context.bot) await mayInstall(context, context.bot.profile, signal);
+        const { plugins } = await catalogOf(context);
+        if (!plugins.some((plugin) => plugin.name === name)) throw new ORPCError("NOT_FOUND");
+      }
+      const person = context.session?.user ?? context.bot?.person;
+      await setNewBotPlugin(context.db, name, on, person?.id ?? null);
+      return { on };
     }),
 };

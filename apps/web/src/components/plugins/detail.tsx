@@ -5,6 +5,7 @@ import {
   type useInstalledPlugins,
   useOwner,
   usePluginEntry,
+  usePluginForNewBots,
   type usePluginInstalls,
   useStoreWords,
 } from "@helpovi/core/queries";
@@ -18,6 +19,7 @@ import { useState, type ReactNode } from "react";
 
 import { BotFace } from "@/components/bot-face";
 import { Sheet } from "@/components/bot-page/sheet";
+import { BotCheckRow } from "@/components/group/bot-check-row";
 import { useBotMachines } from "@/components/roster/machines";
 import { ListGroup, Row } from "@/components/settings/list";
 import { useShell } from "@/components/shell/shell-context";
@@ -230,6 +232,9 @@ function PluginBots({
   const machines = useBotMachines();
   const botName = useBotNames();
   const title = pluginTitle(plugin);
+  const later = usePluginForNewBots(plugin);
+  /** The Bots marked while the person picks several; null while each has its switch. */
+  const [picked, setPicked] = useState<ReadonlySet<string> | null>(null);
 
   if (installed.isPending) return <ListSkeleton rows={2} />;
   if (installed.isError)
@@ -274,6 +279,23 @@ function PluginBots({
   };
   const able = each.filter((row) => row.can);
   const onCount = each.filter((row) => row.on).length;
+  const newBots = (
+    <Row
+      id="plugin-new-bots"
+      title={t("plugins.newBots")}
+      subtitle={t("plugins.newBotsDetail")}
+      wrap
+      trailing={
+        <Switch
+          checked={later.on === true}
+          label={t("plugins.switchNew", { plugin: title })}
+          disabled={!owner || later.on === undefined || (plugin.tooNew && !later.on)}
+          busy={later.busy}
+          onCheckedChange={later.turn}
+        />
+      }
+    />
+  );
 
   return (
     <>
@@ -295,69 +317,132 @@ function PluginBots({
               />
             }
           />
-        </ListGroup>
-      ) : null}
-      <ListGroup title={t("plugins.bots")} footer={each.length > 1 ? undefined : note}>
-        {each.map((entry) => {
-          const { botId, plugins, bot, has, install, running, wrongSystem } = entry;
-          const machine = machines.get(botId);
-          const name = machine?.botName ?? botName(botId);
-          let state: ReactNode;
-          if (has) state = t(has.on ? "plugins.on" : "plugins.off");
-          else if (plugins === null) state = t("plugins.offline");
-          else if (running) state = t("plugins.installing");
-          else if (install?.failed)
-            state = (
-              <span role="alert" className="text-danger">
-                {install.why ? (
-                  <>
-                    {t("abilities.plugins.store.refused", { reason: "" }).trim()}{" "}
-                    <span lang="en" className="[overflow-wrap:anywhere]">
-                      {install.why}
-                    </span>
-                  </>
-                ) : (
-                  t("abilities.plugins.store.installFailed")
-                )}
-              </span>
-            );
-          else if (wrongSystem) state = t("plugins.wrongSystem");
-          return (
+          {newBots}
+          {picked ? null : (
             <Row
-              key={botId}
-              id={`plugin-bot-${botId}`}
+              id="plugin-some-bots"
+              title={t("plugins.someBots")}
+              subtitle={t("plugins.someBotsDetail")}
               wrap
-              icon={
-                <span data-tile className="flex-none">
-                  <BotFace botId={botId} hue={hueForBot(bot ?? { id: botId })} size={32} />
-                </span>
-              }
-              title={name}
-              subtitle={state}
               trailing={
-                <span className="flex items-center gap-1">
-                  {has && owner ? (
-                    <IconButton
-                      data-action="plugin-options"
-                      label={t("abilities.plugins.manage", { plugin: title })}
-                      onClick={() => onOptions(botId, has)}
-                    >
-                      <Ellipsis aria-hidden />
-                    </IconButton>
-                  ) : null}
-                  <Switch
-                    checked={entry.on}
-                    label={t("plugins.switch", { plugin: title, name })}
-                    disabled={!entry.can}
-                    busy={entry.busy}
-                    onCheckedChange={(on) => change(entry, on)}
-                  />
-                </span>
+                <Button
+                  data-action="pick-plugin-bots"
+                  variant="secondary"
+                  size="sm"
+                  disabled={able.length === 0 || able.some((row) => row.busy)}
+                  onClick={() =>
+                    setPicked(new Set(each.filter((row) => row.on).map((row) => row.botId)))
+                  }
+                >
+                  {t("plugins.pick")}
+                </Button>
               }
             />
-          );
-        })}
-      </ListGroup>
+          )}
+        </ListGroup>
+      ) : null}
+      {picked ? (
+        <section aria-label={t("plugins.someBots")} className="space-y-3">
+          <ul className="card overflow-hidden py-1">
+            {each.map(({ botId, bot, can, on }, index) =>
+              bot ? (
+                <BotCheckRow
+                  key={botId}
+                  bot={bot}
+                  machine={machines.get(botId)}
+                  on={can ? picked.has(botId) : on}
+                  locked={!can}
+                  reason={can ? null : t("plugins.cannotPick")}
+                  last={index === each.length - 1}
+                  onToggle={() => {
+                    const next = new Set(picked);
+                    if (!next.delete(botId)) next.add(botId);
+                    setPicked(next);
+                  }}
+                />
+              ) : null,
+            )}
+          </ul>
+          <div className="flex justify-end gap-2">
+            <Button variant="secondary" onClick={() => setPicked(null)}>
+              {t("accounts.cancel")}
+            </Button>
+            <Button
+              data-action="apply-plugin-bots"
+              variant="primary"
+              onClick={() => {
+                for (const row of able) if (row.on !== picked.has(row.botId)) change(row, !row.on);
+                setPicked(null);
+              }}
+            >
+              {t("plugins.apply")}
+            </Button>
+          </div>
+        </section>
+      ) : (
+        <ListGroup title={t("plugins.bots")} footer={each.length > 1 ? undefined : note}>
+          {each.length > 1 ? null : newBots}
+          {each.map((entry) => {
+            const { botId, plugins, bot, has, install, running, wrongSystem } = entry;
+            const machine = machines.get(botId);
+            const name = machine?.botName ?? botName(botId);
+            let state: ReactNode;
+            if (has) state = t(has.on ? "plugins.on" : "plugins.off");
+            else if (plugins === null) state = t("plugins.offline");
+            else if (running) state = t("plugins.installing");
+            else if (install?.failed)
+              state = (
+                <span role="alert" className="text-danger">
+                  {install.why ? (
+                    <>
+                      {t("abilities.plugins.store.refused", { reason: "" }).trim()}{" "}
+                      <span lang="en" className="[overflow-wrap:anywhere]">
+                        {install.why}
+                      </span>
+                    </>
+                  ) : (
+                    t("abilities.plugins.store.installFailed")
+                  )}
+                </span>
+              );
+            else if (wrongSystem) state = t("plugins.wrongSystem");
+            return (
+              <Row
+                key={botId}
+                id={`plugin-bot-${botId}`}
+                wrap
+                icon={
+                  <span data-tile className="flex-none">
+                    <BotFace botId={botId} hue={hueForBot(bot ?? { id: botId })} size={32} />
+                  </span>
+                }
+                title={name}
+                subtitle={state}
+                trailing={
+                  <span className="flex items-center gap-1">
+                    {has && owner ? (
+                      <IconButton
+                        data-action="plugin-options"
+                        label={t("abilities.plugins.manage", { plugin: title })}
+                        onClick={() => onOptions(botId, has)}
+                      >
+                        <Ellipsis aria-hidden />
+                      </IconButton>
+                    ) : null}
+                    <Switch
+                      checked={entry.on}
+                      label={t("plugins.switch", { plugin: title, name })}
+                      disabled={!entry.can}
+                      busy={entry.busy}
+                      onCheckedChange={(on) => change(entry, on)}
+                    />
+                  </span>
+                }
+              />
+            );
+          })}
+        </ListGroup>
+      )}
     </>
   );
 }

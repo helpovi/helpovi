@@ -28,6 +28,7 @@ import { callerPlaceAway, containedPlace, placeAway } from "./command-place";
 import { discoverBots, installationOf } from "./identity";
 import { helpersDesk } from "./helpers-setup";
 import { selectedHome, type CompanySource } from "./installations";
+import { giveNewBotPlugins } from "./new-bot-plugins";
 import { beginProfile, type editDraft } from "./profile-actions";
 import { locateProfile, profileChanged, runProfile, showProfile } from "./profile-dispatch";
 import { limitSendersOf } from "./sender-limits";
@@ -320,6 +321,7 @@ async function create(
     void helpersDesk(source)
       .made(id)
       .catch(() => undefined);
+  void giveNewBotPlugins(source, id).catch(() => undefined);
   profileChanged(source);
   return { bot: await showProfile(source, final.bot), look };
 }

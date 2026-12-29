@@ -134,6 +134,8 @@ export const ACTION_LINES: {
       entry: "Read one plugin of the catalog: what it adds, needs and has open problems with.",
       installed:
         "List the plugins of every Bot, each with its version and whether an update waits.",
+      forNewBots: "List the plugins a Bot added later gets by itself.",
+      setForNewBots: "Set whether Bots added later get a plugin of the catalog by themselves.",
     },
   },
   bots: {

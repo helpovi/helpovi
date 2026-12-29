@@ -60,6 +60,27 @@ test("an owner searches the catalog, opens a plugin from a Bot's page and reads 
     .filter({ hasText: "It reads your keys." });
   await expect(refusals.nth(1)).toBeVisible({ timeout: 30_000 });
   await expect(page.locator("#plugin-all-bots").getByRole("switch")).not.toBeChecked();
+
+  const later = page.locator("#plugin-new-bots").getByRole("switch");
+  const saved = page.waitForResponse(/\/rpc\/plugins\/setForNewBots$/);
+  await later.click();
+  expect((await saved).ok()).toBe(true);
+  await detail(page);
+  await expect(later).toBeChecked({ timeout: 30_000 });
+  await later.click();
+  await expect(later).not.toBeChecked();
+
+  // Several Bots are marked first and asked for together.
+  const asked: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith("/rpc/abilities/pluginInstall"))
+      asked.push(request.postData() ?? "");
+  });
+  await page.locator("[data-action=pick-plugin-bots]").click();
+  await page.locator(`[data-member="${fixtures.ada}"]`).check({ force: true });
+  await page.locator("[data-action=apply-plugin-bots]").click();
+  await expect.poll(() => asked.length).toBe(1);
+  expect(asked[0]).toContain(fixtures.ada);
 });
 
 test("the Installed list switches between Bots' plugins and opens a plugin's options", async ({

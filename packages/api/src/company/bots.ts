@@ -11,6 +11,7 @@ import { BindingError, type BoundProfile } from "./bindings";
 import { budgetDesk, budgetHermes } from "./budget";
 import { acknowledgedBot, publishCompany } from "./delivery";
 import { companyHomes, type CompanySource } from "./installations";
+import { giveNewBotPlugins } from "./new-bot-plugins";
 import { readPolicy } from "./policy";
 import { runProfile } from "./profile-dispatch";
 
@@ -54,6 +55,12 @@ export function followNewBots(
           continue;
         await join(source, bot);
         log(`company: ${name} has the company's tools and rules now`);
+        void giveNewBotPlugins(source, bot.botId).then(
+          (missed) => {
+            if (missed.length > 0) log(`company: ${name} did not get ${missed.join(", ")}`);
+          },
+          (error: unknown) => log(`company: ${name} got no plugins (${String(error)})`),
+        );
       } catch (error) {
         settled.add(bot.bindingId);
         const missed = failed.get(source.db) ?? new Set();

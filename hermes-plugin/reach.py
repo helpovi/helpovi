@@ -119,7 +119,7 @@ FREE_ACTIONS = frozenset(f"{area}.{name}" for area, names in {
     "organization": "chart set handOver",
     "people": "list setPermissions setOpen",
     "pins": "list add remove",
-    "plugins": "catalog entry installed",
+    "plugins": "catalog entry installed forNewBots",
     "remoteAccess": "status",
     "repairs": "list checkAgain dismiss openBrowsers",
     "reports": "state report scorecard",
