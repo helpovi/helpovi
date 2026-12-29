@@ -29,7 +29,7 @@ READS = frozenset({
     # The call inside a bridge passes this gate by its own name.
     "tool_search", "tool_describe", "tool_call",
     "kanban_show", "kanban_list", "kanban_attachments",
-    "memory_search", "memory_ask", "memory_sessions", "memory_read_session",
+    "memory_search", "memory_ask", "memory_sessions", "memory_read_session", "memory_rules",
     "find_precedent", "find_helpovi_action",
 })
 # A teammate reads what these carry: Helpovi's tool in a routine, Hermes's in a Bot Chat.

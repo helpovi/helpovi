@@ -58,6 +58,7 @@ FREE = frozenset({
     "react_with_emoji", "check_reply", "keep_notes",
     "memory_search", "memory_save", "memory_share", "memory_update", "memory_forget", "memory_ask",
     "memory_sessions", "memory_read_session", "memory_consolidate",
+    "memory_rules", "memory_tidy_rule",
 })
 
 # An action's name as the server's router spells it. The server trims characters Python's `strip`

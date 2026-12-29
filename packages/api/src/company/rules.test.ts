@@ -9,6 +9,7 @@ import { workRule } from "@helpovi/db/schema/rules";
 import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import { HermesHub } from "@helpovi/hermes";
 import { and, eq } from "drizzle-orm";
+import { z } from "zod";
 
 import { testConversation, testGrant, testPerson } from "../access/access.fixtures";
 import { recordAuthority } from "../access/authority";
@@ -28,6 +29,7 @@ import { botIdOf } from "./identity";
 import { bindTestProfiles } from "./identity.fixtures";
 import { ApprovalsNeedAPerson } from "./policy";
 import { holdRoutine } from "./routines.fixtures";
+import { rulesForUpkeep, tidyRule } from "./rule-upkeep";
 import { ruleDesk } from "./rules";
 
 // Working rules through the entry a Bot's tools use: who hears which rule, who has to see a change
@@ -430,6 +432,58 @@ test("a rule nobody answers for is brought up again, once a day and then every t
     desk.stop();
     notifier.stop();
   }
+});
+
+test("the memory Bot shortens, joins and moves rules, and never one that binds or waits", async () => {
+  // Not the Bot people had their rules written with, whose changes count as its own.
+  const keeper = botIdOf(hub, "default");
+  const long =
+    "Leave the VAT out of every price that we name in a quote, whoever asks for the quote.";
+  const vat = await save("olga", { scope: "company", text: long });
+  const twin = await save("olga", { scope: "company", title: "VAT", text: "No VAT in quotes." });
+  const bound = await save("olga", { scope: "company", title: "Law", text: long, binding: true });
+  const waits = await save("mert", { scope: "company", title: "Colour", text: long });
+  await save("mert", { title: "Mine", text: long });
+  const read = async () => {
+    const { rules } = z
+      .object({
+        rules: z.array(z.object({ id: z.string(), title: z.string(), updated_at: z.number() })),
+      })
+      .parse(await rulesForUpkeep(store.db));
+    return new Map(rules.map((rule) => [rule.id, rule]));
+  };
+  const held = await read();
+  assert.ok(
+    ![...held.values()].some(({ title }) => title === "Mine"),
+    "a person's own stays theirs",
+  );
+  const of = (id: string) => ({ id, updated_at: held.get(id)?.updated_at ?? 0 });
+  const tidy = (id: string, text: string, more = {}) =>
+    tidyRule(store.db, keeper, {
+      ...of(id),
+      title: "Prices",
+      text,
+      read_when: null,
+      joins: [],
+      ...more,
+    });
+  const short = "Leave VAT out of every price in a quote.";
+
+  await assert.rejects(tidy(vat.id, `${long} Always.`), /shorter/);
+  await assert.rejects(tidy(vat.id, "No VAT."), /cannot hold/);
+  await assert.rejects(tidy(bound.id, short), /binding rule/);
+  await assert.rejects(tidy(waits.id, short), /to answer/);
+  await tidy(vat.id, short, { joins: [of(twin.id)] });
+  await assert.rejects(tidy(vat.id, "Leave VAT out of quotes."), /changed since/);
+
+  const after = await read();
+  assert.deepEqual([after.has(vat.id), after.has(twin.id)], [true, false]);
+  const [entry] = await store.db
+    .select()
+    .from(auditEntry)
+    .where(and(eq(auditEntry.subjectId, vat.id), eq(auditEntry.actorId, keeper)));
+  await undoChange(store.db, { kind: "person", id: "olga" }, entry?.id ?? "");
+  assert.match(await note("olga"), /whoever asks for the quote/);
 });
 
 test("a guide is named, not told, and a scope refuses more than it can hold", async () => {

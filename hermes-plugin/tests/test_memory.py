@@ -31,7 +31,7 @@ memory = load_memory()
 turns = module("turns")
 TOKEN = "A" * 43
 BOT_TOOLS = ["memory_search", "memory_save", "memory_share", "memory_update", "memory_forget", "memory_ask"]
-KEEPER_TOOLS = ["memory_sessions", "memory_read_session", "memory_consolidate"]
+KEEPER_TOOLS = ["memory_sessions", "memory_read_session", "memory_consolidate", "memory_rules", "memory_tidy_rule"]
 KEEPER_ID = "b~" + "1" * 32
 
 

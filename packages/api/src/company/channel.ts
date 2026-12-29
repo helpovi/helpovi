@@ -801,6 +801,8 @@ async function runTool(
     case "memory_sessions":
     case "memory_read_session":
     case "memory_consolidate":
+    case "memory_rules":
+    case "memory_tidy_rule":
       return runMemoryTool(options, profile, call, session, {
         // A teammate reads this answer, so its question opens no memory of the person behind it.
         caller: async () =>
@@ -820,9 +822,9 @@ async function runTool(
       const from = await origin(call.args.card_id, "steer");
       const { about, amount, person_decides: kept, from_now_on } = call.args;
       // A question that somebody outside may have worded is a person's at every level.
-      if (
-        !(await wordsMayBeOutside()) &&
-        leftToBot(await autonomyOf(options.db, profile), {
+      if (!(await wordsMayBeOutside())) {
+        const actions = [call.args.action ?? [], from_now_on?.actions ?? []].flat();
+        const asked = {
           about,
           amount: amount ?? from_now_on?.each,
           kept,

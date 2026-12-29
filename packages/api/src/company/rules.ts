@@ -28,7 +28,7 @@ import {
 import { AUTONOMY_NOTE, autonomyOf, IN_PLACE_NOTE, mainBotDecides } from "./autonomy";
 import { savedRoster } from "./bindings";
 import { companyZone, personZone } from "./clock";
-import { CompanyDesk } from "./desk";
+import { CompanyDesk, ToolRefusal } from "./desk";
 import { initiativeNote } from "./initiative";
 import { leadsOf, reportingLines, teamsOf, teamsUnder } from "./organization";
 
@@ -185,7 +185,7 @@ async function requireWriter(
 }
 
 /** Whether the rule binds now or in the text its overseer still goes by. */
-const binds = (row: Pick<Row, "current" | "seen">): boolean =>
+export const binds = (row: Pick<Row, "current" | "seen">): boolean =>
   row.current?.binding === true || row.seen?.binding === true;
 
 const inScope = ({ scope, team, botId, userId }: Place) =>
@@ -219,7 +219,7 @@ async function takenBack(tx: Tx, botId: string, title: string, since: number): P
 }
 
 /** How many characters a rule takes in the note that tells it. */
-const told = ({ title, text }: RuleText) => title.length + text.length;
+export const told = ({ title, text }: RuleText) => title.length + text.length;
 
 /** Refuses a rule its scope has no room for; what already stands is never cut to make room. */
 async function checkRoom(tx: Reader, place: Place, id: string, next: RuleText): Promise<void> {
@@ -424,6 +424,9 @@ async function writeIn(
   }
   return { id, before, waitsFor, opened, settled: waited.ids };
 }
+
+/** What the memory Bot's upkeep left of one rule. */
+export type RuleTidied = { id: string; characters: number; joined: number };
 
 const newId = () => `rule-${randomBytes(8).toString("hex")}`;
 
@@ -1054,6 +1057,46 @@ export class RuleDesk extends CompanyDesk {
         const place = await this.standing(tx, author.userId, input);
         await requireWriter(tx, author, place, binds(place));
         return writeIn(tx, actor, author, place, null, { now: this.now(), reason: input.reason });
+      },
+      { behavior: "immediate" },
+    );
+    this.changed();
+    return written;
+  }
+
+  /**
+   * Writes the text `next` makes of the rules in `read` into the first one and takes the others
+   * away, for the memory Bot's upkeep (`rule-upkeep.ts`), which keeps what they ask for. Each part is
+   * in the change log. A rule somebody still has to answer for stays as it is.
+   */
+  async tidy(
+    actor: Actor,
+    read: readonly { id: string; updatedAt: number }[],
+    next: (rows: readonly Row[]) => RuleText,
+  ): Promise<RuleTidied> {
+    const written = await this.db.transaction(
+      async (tx) => {
+        const rows: Row[] = [];
+        for (const each of read) {
+          const [row] = await tx.select().from(workRule).where(eq(workRule.id, each.id)).limit(1);
+          if (!row) throw new ToolRefusal(`There is no rule ${each.id}. Read them again.`);
+          if (row.updatedAt.getTime() !== each.updatedAt)
+            throw new ToolRefusal(`${each.id} changed since you read it. Read them again.`);
+          if ((await waitingOn(tx, row.id)).length > 0)
+            throw new ToolRefusal(`Somebody has a change of ${each.id} to answer. Leave it.`);
+          rows.push(row);
+        }
+        const [first, ...others] = rows;
+        if (!first || new Set(rows.map(({ id }) => id)).size < rows.length)
+          throw new ToolRefusal("Name each rule once.");
+        const text = textOf(next(rows));
+        // The server vouches for the upkeep, so nobody has to see it before it holds.
+        const upkeep = { userId: null, owner: true };
+        const now = this.now();
+        for (const row of others) await writeIn(tx, actor, upkeep, row, null, { now });
+        await checkRoom(tx, first, first.id, text);
+        await writeIn(tx, actor, upkeep, first, text, { now });
+        return { id: first.id, characters: told(text), joined: others.length };
       },
       { behavior: "immediate" },
     );

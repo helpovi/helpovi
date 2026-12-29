@@ -85,6 +85,13 @@ def _memory(description: str, *, reading: bool, memory_bot: bool) -> dict:
     return {"type": "string", "description": f"{description} One of {', '.join(names)}."}
 
 
+# A working rule as memory_rules gave it, so a change made since is not overwritten.
+_RULE = {
+    "id": {"type": "string", "description": "The rule's id from memory_rules."},
+    "updated_at": {"type": "integer", "description": "Its updated_at from memory_rules."},
+}
+
+
 def _tools(memory_bot: bool) -> list[dict[str, Any]]:
     which = (
         "Which memory: own (yours, with what you know about the people and Bots you talk to); "
@@ -280,6 +287,50 @@ def _tools(memory_bot: bool) -> list[dict[str, Any]]:
                     "memory": _memory("The memory you changed.", reading=False, memory_bot=True),
                 },
                 "required": ["memory"],
+                "additionalProperties": False,
+            },
+        },
+        {
+            "name": "memory_rules",
+            "description": (
+                "Read every working rule of the company, its teams and its Bots, whole, with how much of "
+                "each place's room the rules told in every conversation take. For your review only."
+            ),
+            "parameters": {"type": "object", "properties": {}, "additionalProperties": False},
+        },
+        {
+            "name": "memory_tidy_rule",
+            "description": (
+                "Put one working rule in fewer words, join rules on the same subject into it, or have it "
+                "opened only for the work it is about. What it asks for stays the same: every instruction, "
+                "number, name and exception. The change log keeps the earlier texts."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    **_RULE,
+                    "title": {"type": "string", "description": "What the rule is about, in a few words."},
+                    "text": {"type": "string", "description": "The whole new text, in the rule's own language."},
+                    "read_when": {
+                        "type": "string",
+                        "description": (
+                            "The work the rule is opened for, such as \"Before writing a proposal\". Leave it "
+                            "out for a rule every conversation needs."
+                        ),
+                    },
+                    "joins": {
+                        "type": "array",
+                        "maxItems": 5,
+                        "description": "Rules on the same subject that the new text holds too. They go.",
+                        "items": {
+                            "type": "object",
+                            "properties": _RULE,
+                            "required": ["id", "updated_at"],
+                            "additionalProperties": False,
+                        },
+                    },
+                },
+                "required": ["id", "updated_at", "title", "text"],
                 "additionalProperties": False,
             },
         },

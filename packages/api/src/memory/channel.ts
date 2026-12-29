@@ -28,6 +28,7 @@ import { ToolRefusal } from "../company/desk";
 import type { Run } from "../company/callbacks";
 import type { BotCaller } from "../context";
 import { companyDay, type FactEnd } from "./ends";
+import { rulesForUpkeep, tidyRule, tidyRuleArgs } from "../company/rule-upkeep";
 import { isMemoryReview } from "./review";
 import { refuseReviewForget } from "./review-limit";
 import { accessOf, currentPerson } from "../access/access";
@@ -163,6 +164,8 @@ export const memoryToolCalls = [
     }),
   }),
   z.object({ name: z.literal("memory_consolidate"), args: z.object({ memory: memoryName }) }),
+  z.object({ name: z.literal("memory_rules"), args: z.object({}) }),
+  z.object({ name: z.literal("memory_tidy_rule"), args: tidyRuleArgs }),
 ] as const;
 type MemoryToolCall = z.infer<(typeof memoryToolCalls)[number]>;
 
@@ -385,6 +388,15 @@ export async function runMemoryTool(
       }
       case "memory_consolidate":
         return { consolidating: await memory.consolidate(botId, session, call.args.memory) };
+      case "memory_rules":
+      case "memory_tidy_rule":
+        if (behind.kind !== "review")
+          throw new ToolRefusal(
+            "Only your nightly review looks after everybody's rules. In a conversation change one with rules.save, as the person asks.",
+          );
+        return call.name === "memory_rules"
+          ? rulesForUpkeep(options.db)
+          : { tidied: true, ...(await tidyRule(options.db, botId, call.args)) };
     }
   } catch (error) {
     if (error instanceof NoSuchBot || error instanceof BindingError)

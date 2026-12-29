@@ -34,7 +34,7 @@ const READS = new Set(
     "web_search web_extract x_search session_search skill_view skills_list vision_analyze " +
     "video_analyze video_read read_file search_files todo todo_list tool_search tool_describe " +
     "kanban_show kanban_list kanban_attachments memory_search memory_ask memory_sessions " +
-    "memory_read_session find_precedent find_helpovi_action"
+    "memory_read_session memory_rules find_precedent find_helpovi_action"
   ).split(" "),
 );
 const LOOKS = /^(?:get|list|search|find|read|fetch|view|show|count|lookup|query)(?:$|[^a-z])/;
