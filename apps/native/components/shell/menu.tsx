@@ -118,7 +118,8 @@ const Line = () => <View className="mx-2 my-1.5 h-px bg-line" />;
 
 /**
  * The menu, on the frame's black: the workspace and the person on a card, search, and a card with the
- * chats, the pages in the person's order, every other page under More, and Settings at its foot. The phone opens it over a page; an
+ * chats, the pages in the person's order, every other page under More, and Settings at its foot. The
+ * phone opens it over a page; an
  * iPad keeps it beside the page, folded to its icons until there is room for their names.
  */
 export function MenuList({ folded = false, onLeave }: { folded?: boolean; onLeave?: () => void }) {
