@@ -146,7 +146,8 @@
 // A turn that carries Helpovi's weekly or nightly review instruction plays that review: the
 // nightly one writes the skill check-covers-first with skill_manage, and each publishes its report
 // with the company plugin's publish_report. The morning brief's instruction raises the brief and a
-// follow-up with raise_card.
+// follow-up with raise_card. The memory Bot's review reads the working rules and puts one titled
+// "Smoke tidy …" into its first sentence.
 //
 // "hold" after the name ("[[scenario: plan hold]]"), or after its argument, keeps the turn running
 // at the scenario's hold point for up to 90 s, or until Hermes gives up on the request (a stop), so
@@ -1314,6 +1315,10 @@ export function decide(body) {
     const moves = reviewMoves(review, results);
     return moves[Math.min(made.length, moves.length - 1)];
   }
+  if (/^Run your memory review now:/m.test(lastUser)) {
+    const moves = memoryReviewMoves(results);
+    return moves[Math.min(made.length, moves.length - 1)];
+  }
   // Hermes's report on finished helpers quotes their tasks, whose markers already played.
   const helper = lastUser.startsWith("[ASYNC DELEGATION ")
     ? null
@@ -1402,6 +1407,29 @@ function workerMoves(card, results, header) {
       args: { task_id: card, summary: `Finished "${title}".`, result: `Done: ${title}` },
     },
     { text: `The card is done: ${title}` },
+  ];
+}
+
+/** The memory Bot's review: it reads the working rules and shortens the one a spec wrote for it. */
+function memoryReviewMoves(results) {
+  const read = results.length > 0 ? JSON.parse(results[0]) : {};
+  const rule = (read.result ?? read).rules?.find(({ title }) => title.startsWith("Smoke tidy"));
+  return [
+    { tool: "memory_rules", args: {} },
+    ...(rule
+      ? [
+          {
+            tool: "memory_tidy_rule",
+            args: {
+              id: rule.id,
+              updated_at: rule.updated_at,
+              title: rule.title,
+              text: `${rule.text.split(". ")[0]}.`,
+            },
+          },
+        ]
+      : []),
+    { text: `The memory review says: ${results.at(-1) ?? "nothing"}` },
   ];
 }
 

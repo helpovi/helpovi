@@ -623,6 +623,53 @@ test("a team of the chart keeps a memory of its own, and the company picks which
   }
 });
 
+test("the memory Bot's nightly review puts a wordy rule in fewer words", async ({
+  stack,
+  owner,
+}, info) => {
+  if (!devHoncho()) {
+    unreached(info, "memory-review", "no development Honcho: run `pnpm dev:honcho` once");
+    test.skip();
+    return;
+  }
+  const { cookies } = await owner.session();
+  const { memoryBot: botId } = (await rpc(stack, "memory/service", undefined, cookies)) as {
+    memoryBot: string;
+  };
+  const short = "Leave the VAT out of every price in a quote.";
+  const { id } = (await rpc(
+    stack,
+    "rules/save",
+    {
+      scope: "company",
+      title: `Smoke tidy ${tag}`,
+      text: `${short} That is, no price in a quote ever holds VAT.`,
+    },
+    cookies,
+  )) as { id: string };
+  try {
+    const { routines } = (await rpc(stack, "routines/list", { botId }, cookies, 60_000)) as {
+      routines: { id: string }[];
+    };
+    await rpc(
+      stack,
+      "routines/runNow",
+      { botId, routineId: routines[0]?.id ?? "" },
+      cookies,
+      60_000,
+    );
+    await expect
+      .poll(async () => JSON.stringify(await rpc(stack, "rules/get", { id }, cookies)), {
+        timeout: 180_000,
+      })
+      .not.toContain("That is");
+    expect(JSON.stringify(await rpc(stack, "rules/get", { id }, cookies))).toContain(short);
+  } finally {
+    const { updatedAt } = (await rpc(stack, "rules/get", { id }, cookies)) as { updatedAt: number };
+    await rpc(stack, "rules/remove", { id, updatedAt }, cookies);
+  }
+});
+
 test("memory turned off sends the Bots back to their own notes", async ({ page }, info) => {
   if (!devHoncho()) {
     unreached(info, "memory-turned-off", "no development Honcho: run `pnpm dev:honcho` once");
