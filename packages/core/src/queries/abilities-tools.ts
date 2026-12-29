@@ -1,12 +1,12 @@
 import type {
   BotPlugin,
-  CatalogPlugin,
   HubSkill,
   PluginKey,
   PluginUpdate,
   ToolFamily,
   ToolSetup,
 } from "@helpovi/api/schemas/abilities";
+import type { CatalogPlugin } from "@helpovi/api/schemas/plugins";
 import { useTranslation } from "@helpovi/i18n";
 import {
   type QueryKey,
@@ -45,6 +45,7 @@ function usePluginsChanged(botId: string, state: string | undefined, more: Query
   useRefreshWhenDone(state, [
     orpc.abilities.plugins.queryKey({ input: { botId } }),
     orpc.abilities.tools.queryKey({ input: { botId } }),
+    orpc.plugins.installed.queryKey(),
     ...more,
   ]);
 }
@@ -379,6 +380,7 @@ export function useRemovePlugin(botId: string, plugin: string, onRemoved: () => 
     orpc.abilities.removePlugin.mutationOptions({
       onSuccess: () => {
         void queryClient.invalidateQueries({ queryKey: orpc.abilities.key() });
+        void queryClient.invalidateQueries({ queryKey: orpc.plugins.installed.queryKey() });
         tell({ text: t("abilities.plugins.removedDone", { plugin: title }) });
         onRemoved();
       },
@@ -397,7 +399,7 @@ const SEVERITY = new Set(["critical", "high", "medium", "low"]);
 export function useStoreWords() {
   const { t } = useTranslation();
   return {
-    tier: (plugin: CatalogPlugin): string =>
+    tier: (plugin: Pick<CatalogPlugin, "tier">): string =>
       t(`abilities.plugins.store.tier.${TIERS.has(plugin.tier) ? plugin.tier : "community"}`),
     trust: (skill: HubSkill): string =>
       t(`abilities.hub.trust.${TRUST.has(skill.trust) ? skill.trust : "community"}`),
@@ -407,10 +409,11 @@ export function useStoreWords() {
 }
 
 /** Hermes's plugin catalog searched for `term`; an empty one asks nothing. */
-export function usePluginSearch(botId: string, term: string) {
+export function usePluginSearch(term: string) {
   const { orpc } = useApi();
   return useQuery({
-    ...orpc.abilities.pluginSearch.queryOptions({ input: { botId, query: term } }),
+    ...orpc.plugins.catalog.queryOptions({ input: { query: term, limit: 40 } }),
+    select: (page) => page.plugins,
     enabled: term !== "",
     staleTime: 5 * 60_000,
     meta: { ownErrorState: true },
@@ -421,6 +424,10 @@ export function usePluginSearch(botId: string, term: string) {
 export function usePluginInstall(botId: string, plugin: CatalogPlugin) {
   const { orpc } = useApi();
   const { owner, known } = useOwner();
+  const has = useQuery({
+    ...orpc.abilities.plugins.queryOptions({ input: { botId } }),
+    meta: { ownErrorState: true },
+  }).data?.some((each) => each.name === plugin.name);
   const install = useMutation(orpc.abilities.pluginInstall.mutationOptions());
   const job = install.data?.job;
   const progress = useQuery({
@@ -432,9 +439,11 @@ export function usePluginInstall(botId: string, plugin: CatalogPlugin) {
   return {
     owner,
     ownerOnly: known && !owner,
-    installed: plugin.installed || state === "done",
+    installed: has === true || state === "done",
     installing: install.isPending || (job !== undefined && (!state || state === "running")),
     failed: install.isError || state === "failed" || progress.isError,
+    /** Why Hermes refused it, in its words, when it said. */
+    why: progress.data?.why ?? null,
     install: () => install.mutate({ botId, name: plugin.name }),
   };
 }

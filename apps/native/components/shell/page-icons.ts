@@ -18,11 +18,15 @@ import {
   NotebookText,
   PanelTop,
   PanelsTopLeft,
+  Puzzle,
   ScrollText,
   Shapes,
   SquareKanban,
   type LucideIcon,
 } from "lucide-react-native";
+
+/** Pages only the web and desktop apps have so far; the menu and the search here leave them out. */
+export const WEB_ONLY_PAGES: readonly MenuPage[] = ["plugins"];
 
 /** What each page of the menu is drawn with. */
 export const PAGE_ICONS: Record<MenuPage, LucideIcon> = {
@@ -43,6 +47,7 @@ export const PAGE_ICONS: Record<MenuPage, LucideIcon> = {
   data: Database,
   views: PanelTop,
   apps: Shapes,
+  plugins: Puzzle,
   plan: ClipboardList,
   templates: GalleryVerticalEnd,
   usage: Gauge,

@@ -147,11 +147,10 @@ export const abilities: Catalog["abilities"] = {
       subtitle:
         "Hermes kataloğundaki eklentiler. Her biri sunucuda {{name}} ile aynı erişimle kendi kodunu çalıştırır.",
       search: "Eklenti ara",
-      hint: "Ne yaptırmak istediğine göre ara: “takvim” ya da “fatura” gibi.",
+      hint: "Katalog İngilizce, bu yüzden İngilizce ara: takvim için “calendar”, fatura için “invoice” gibi.",
       searching: "Aranıyor…",
       searchFailed: "Şu an aranamıyor. Tekrar dene.",
       noMatch: "“{{query}}” için bir şey bulunamadı.",
-      installed: "Zaten yüklü",
       back: "Sonuçlar",
       by: "Yapan: {{maintainer}}",
       version: "Sürüm {{version}}",
@@ -161,8 +160,6 @@ export const abilities: Catalog["abilities"] = {
       hooks_one: "{{name}} çalışırken {{count}} noktada devreye girer",
       hooks_other: "{{name}} çalışırken {{count}} noktada devreye girer",
       keys: "Kendi anahtarı gerekiyor ({{keys}}). Yüklenince buradan eklersin.",
-      knownIssues_one: "Hermes bilinen {{count}} sorun listeliyor.",
-      knownIssues_other: "Hermes bilinen {{count}} sorun listeliyor.",
       docs: "Ne yaptığını oku",
       consent:
         "Yüklemek kodunu indirir, gereken paketleri Hermes’e ekler ve {{name}} için açar. Hermes önce denetler, riskli olanı reddeder.",
@@ -171,6 +168,7 @@ export const abilities: Catalog["abilities"] = {
       installedFor: "Yüklendi. {{name}} bir sonraki mesajından itibaren kullanabilir.",
       installFailed:
         "Yüklenemedi. Hermes denetimden sonra reddetmiş ya da indirme başarısız olmuş olabilir.",
+      refused: "Hermes yüklemedi: {{reason}}",
       tooNew: "Bu sunucudaki Hermes’ten daha yeni bir sürüm gerekiyor.",
       ownerOnly:
         "Eklentiyi yalnız Helpovi’yi kuran kişi yükleyebilir, çünkü başkalarının yazdığı kodu çalıştırır.",

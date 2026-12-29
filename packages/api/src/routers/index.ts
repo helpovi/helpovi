@@ -22,6 +22,7 @@ import { documentsRouter } from "./documents";
 import { draftsRouter } from "./drafts";
 import { putOffRouter } from "./put-off";
 import { pinsRouter } from "./pins";
+import { pluginsRouter } from "./plugins";
 import { plansRouter } from "./plans";
 import { rosterRouter } from "./roster";
 import { sharedRouter } from "./shared";
@@ -92,6 +93,7 @@ const company = {
   backups: backupsRouter,
   actions: actionsRouter,
   abilities: abilitiesRouter,
+  plugins: pluginsRouter,
   apps: appsRouter,
   bots: botsRouter,
   topics: topicsRouter,

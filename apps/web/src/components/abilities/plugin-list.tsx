@@ -8,23 +8,16 @@ import { Ellipsis, Plus, TriangleAlert } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 
 import { failureOf, LoadProblem } from "@/components/memory/load-state";
-import { ButtonRow, ListGroup, Row, Tile } from "@/components/settings/list";
+import { ButtonRow, LinkRow, ListGroup, Row, Tile } from "@/components/settings/list";
 import { ListSkeleton } from "@/components/states";
 
 const PluginSheet = lazy(() =>
   import("./plugin-sheet").then((module) => ({ default: module.PluginSheet })),
 );
 
-const PluginStoreSheet = lazy(() =>
-  import("./plugin-store-sheet").then((module) => ({ default: module.PluginStoreSheet })),
-);
-
 /** The plugins installed into the Bot, each on or off, and the way to Hermes's plugin catalog. */
 export function PluginList({ botId, name }: { botId: string; name: string }) {
   const { t } = useTranslation();
-  const [storeOpen, setStoreOpen] = useState(false);
-  // Mounted on the first open and kept, so closing still plays the sheet's exit.
-  const [storeLoaded, setStoreLoaded] = useState(false);
   const page = useBotPlugins(botId);
   const { plugins, owner, updateOf } = page;
   const [opened, setOpened] = useState<string | null>(null);
@@ -129,17 +122,16 @@ export function PluginList({ botId, name }: { botId: string; name: string }) {
 
       {plugins.isError ? null : (
         <ListGroup>
-          <ButtonRow
+          <LinkRow
+            id="find-plugins"
             icon={
               <Tile>
                 <Plus />
               </Tile>
             }
             title={t("abilities.plugins.open")}
-            onClick={() => {
-              setStoreLoaded(true);
-              setStoreOpen(true);
-            }}
+            to="/company/plugins"
+            search={{ bot: botId }}
           />
         </ListGroup>
       )}
@@ -152,16 +144,6 @@ export function PluginList({ botId, name }: { botId: string; name: string }) {
             plugin={shown}
             update={updateOf(shown.name)}
             onClose={() => setOpened(null)}
-          />
-        </Suspense>
-      ) : null}
-      {storeLoaded ? (
-        <Suspense fallback={null}>
-          <PluginStoreSheet
-            botId={botId}
-            name={name}
-            open={storeOpen}
-            onOpenChange={setStoreOpen}
           />
         </Suspense>
       ) : null}

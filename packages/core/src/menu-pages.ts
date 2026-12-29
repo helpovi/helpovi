@@ -26,6 +26,7 @@ export type RailPage = {
     | "/company/data"
     | "/company/views"
     | "/company/apps"
+    | "/company/plugins"
     | "/company/plan"
     | "/company/templates"
     | "/company/usage"
@@ -82,6 +83,7 @@ const byId: Record<MenuPage, RailPage> = {
   data: { to: "/company/data", section: "guide", label: "data.title" },
   views: { to: "/company/views", section: "build", label: "views.title" },
   apps: { to: "/company/apps", section: "build", label: "apps.title" },
+  plugins: { to: "/company/plugins", section: "build", label: "plugins.title" },
   plan: { to: "/company/plan", section: "build", label: "plan.title" },
   templates: {
     to: "/company/templates",

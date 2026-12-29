@@ -53,6 +53,7 @@ const PAGES = {
   "/company/data": "company-data",
   "/company/views": "company-views",
   "/company/apps": "company-apps",
+  "/company/plugins": "company-plugins",
   "/company/plan": "company-plan",
   "/company/templates": "company-templates",
   "/board": "board",
@@ -75,6 +76,7 @@ const THING_PAGES = [
   [/^\/files\/handed\/[^/?#\s]+$/, "file-handed"],
   [/^\/company\/decisions\/[^/?#\s]+$/, "company-decision"],
   [/^\/company\/reports\/[^/?#\s]+$/, "company-report"],
+  [/^\/company\/plugins\?plugin=[a-z0-9][a-z0-9._-]*$/, "company-plugins"],
   [/^\/company\/reports\/scorecard\/\d{4}-\d{2}-\d{2}$/, "company-scorecard"],
   [/^\/settings\/notifications\/devices\/[^/?#\s]+$/, "settings-notifications-device"],
 ] as const;

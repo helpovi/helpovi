@@ -83,7 +83,7 @@ FREE_ACTIONS = frozenset(f"{area}.{name}" for area, names in {
                 "setPictures addKey removeCredential disconnect signInStart signInPoll signInSubmit "
                 "signInCancel probeServer saveServer",
     "actions": "list betweenBots worked",
-    "abilities": "tools toolSetup hubSearch hubScan hubInstallState plugins pluginSearch "
+    "abilities": "tools toolSetup hubSearch hubScan hubInstallState plugins "
                  "pluginInstallState skills skill skillFile setSkill createSkill saveSkill removeSkill "
                  "skillReaders shareSkill setSkillForNewBots skillChanges undoSkillChange",
     "apps": "list get history audience remove problems records.list records.get records.put "
@@ -119,6 +119,7 @@ FREE_ACTIONS = frozenset(f"{area}.{name}" for area, names in {
     "organization": "chart set handOver",
     "people": "list setPermissions setOpen",
     "pins": "list add remove",
+    "plugins": "catalog entry installed",
     "remoteAccess": "status",
     "repairs": "list checkAgain dismiss openBrowsers",
     "reports": "state report scorecard",

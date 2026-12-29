@@ -1,5 +1,6 @@
 export * from "./abilities.ts";
 export * from "./abilities-tools.ts";
+export * from "./plugins.ts";
 export * from "./accounts.ts";
 export * from "./accounts-plan.ts";
 export * from "./all-bots.ts";

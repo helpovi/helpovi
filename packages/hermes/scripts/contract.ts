@@ -57,6 +57,7 @@ import {
   helpoviPlugin,
   NoSuchBot,
   NoSuchMessage,
+  pluginCatalog,
   plugins,
   profiles,
   routines,
@@ -1271,10 +1272,21 @@ const installedPlugins = await plugins
   .catch((error: unknown) => fail(`plugins list: ${String(error)}`));
 if (installedPlugins.some((plugin) => plugin.name === "helpovi"))
   fail("plugins list shows the helpovi plugin");
-const catalog = await plugins
-  .searchPluginCatalog(hub, profile, "calendar")
+const catalog = await pluginCatalog
+  .readPluginCatalog(hub)
   .catch((error: unknown) => fail(`plugin catalog: ${String(error)}`));
-if (catalog.length === 0) fail("plugin catalog search found nothing for calendar");
+const matches = pluginCatalog.searchPlugins(catalog.plugins, "calendar");
+if (matches.length === 0) fail("plugin catalog search found nothing for calendar");
+if (!catalog.plugins.some((plugin) => plugin.image)) fail("no catalog plugin has a picture");
+const fromGateway = await plugins
+  .installedPlugins(hub, profile)
+  .catch((error: unknown) => fail(`plugins of the gateway: ${String(error)}`));
+const switches = (rows: { name: string; enabled: boolean }[]) =>
+  JSON.stringify(rows.map(({ name, enabled }) => [name, enabled]).sort());
+if (switches(fromGateway) !== switches(installedPlugins))
+  fail(
+    `the gateway and the CLI list other plugins: ${switches(fromGateway)}, ${switches(installedPlugins)}`,
+  );
 const updates = await plugins
   .pluginUpdates(bot)
   .catch((error: unknown) => fail(`plugin updates: ${String(error)}`));
@@ -1289,7 +1301,7 @@ await plugins.removePlugin(hub, profile, "helpovi-memory").then(
     if (!(error instanceof plugins.PluginUnknown)) fail(`plugin removal: ${String(error)}`);
   },
 );
-console.log(`plugins: ${installedPlugins.length} installed, ${catalog.length} catalog matches`);
+console.log(`plugins: ${installedPlugins.length} installed, ${matches.length} catalog matches`);
 
 // The models screen's company-wide settings, written on every Bot and read back on this one: the
 // backup models, how a service's keys take turns, a further key in its pool and what a used-up

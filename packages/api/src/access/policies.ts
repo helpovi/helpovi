@@ -121,7 +121,6 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     hubInstallState: manage,
     plugins: manage,
     setPlugin: owner,
-    pluginSearch: manage,
     pluginInstall: owner,
     pluginInstallState: manage,
     pluginUpdates: manage,
@@ -143,6 +142,11 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     setSkillForNewBots: owner,
     skillChanges: manage,
     undoSkillChange: manage,
+  },
+  plugins: {
+    catalog: account,
+    entry: account,
+    installed: filtered("the Bots the caller manages"),
   },
   apps: {
     list: opened,

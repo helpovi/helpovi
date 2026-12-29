@@ -99,6 +99,7 @@ test("a document the server serves by itself never becomes the window's page", (
     "/files/raw?path=page.html",
     "/api/backups/one",
     "/bot-images/a.svg",
+    "/plugin-images/a/0",
   ])
     assert.equal(mainNavigation(`${SERVER}${path}`, origins), "block", path);
   for (const path of ["/", "/apps/abc", "/files", "/device?user_code=AB", "/bots/%E0"])

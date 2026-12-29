@@ -26,6 +26,7 @@ import {
   MEMORY_CHAT_ROUTE,
   MEMORY_EMBEDDINGS_ROUTE,
 } from "@helpovi/api/memory/model";
+import { PLUGIN_IMAGE_ROUTE, servePluginImage } from "@helpovi/api/plugin-image";
 import { appRouter } from "@helpovi/api/routers/index";
 import { forwardHook, HOOK_ROUTE } from "@helpovi/api/routines/hook-route";
 import { ARCHIVE_PICKED_MAX } from "@helpovi/api/schemas/files";
@@ -288,6 +289,17 @@ export async function workspaceApplication(
         access: session ? await accessFor(serverContext, session.user.id) : null,
         installations,
         botId: c.req.param("bot"),
+      });
+    });
+
+    // A picture of the plugin catalog, fetched here so that GitHub does not see who browses.
+    app.get(PLUGIN_IMAGE_ROUTE, async (c) => {
+      const session = await signIn.getSession(c.req.raw.headers);
+      return servePluginImage(c.req.raw, {
+        access: session ? await accessFor(serverContext, session.user.id) : null,
+        hermes,
+        plugin: c.req.param("plugin"),
+        index: c.req.param("index"),
       });
     });
 

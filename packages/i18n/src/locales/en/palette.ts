@@ -39,6 +39,7 @@ export const palette = {
       data: "tables numbers sources records",
       views: "charts dashboard screen",
       apps: "applications tools programs",
+      plugins: "marketplace store hermes extensions add-ons install remove",
       plan: "setup build structure draft",
       templates: "ready-made examples start",
       usage: "tokens cost by kind of work worth a look week by week",

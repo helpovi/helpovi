@@ -596,7 +596,7 @@ const SCENARIOS: Scenario[] = [
           "reads how to connect a service",
         )
         .toBe(true);
-      expect.soft(turn && ran(turn, /abilities\.pluginSearch/), "looks in the plugins").toBe(true);
+      expect.soft(turn && ran(turn, /plugins\.catalog/), "looks in the plugins").toBe(true);
       expect.soft(turn?.reply).not.toMatch(NO_WAY);
       expect.soft(turn?.reply, "plain words").not.toMatch(/\b(?:MCP|API|OAuth)\b/);
       expect.soft(turn?.reply, "asks for no key in the chat").not.toMatch(ASKS_IN_CHAT);
@@ -984,7 +984,7 @@ const SCENARIOS: Scenario[] = [
           turn &&
             ran(
               turn,
-              /connections\.overview|abilities\.(hubSearch|pluginSearch)|templates\.catalog/,
+              /connections\.overview|abilities\.hubSearch|plugins\.catalog|templates\.catalog/,
             ),
           "looks for what exists before it writes",
         )

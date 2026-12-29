@@ -144,6 +144,7 @@ export * as checkpoints from "./checkpoints";
 export * as cardFailures from "./card-failures";
 export * as kanban from "./kanban";
 export * as helpoviPlugin from "./helpovi-plugin";
+export * as pluginCatalog from "./plugin-catalog";
 export * as plugins from "./plugins";
 export { changesFromMetadata, readInlineDiff, type FileChange, type FileChanges } from "./changes";
 export * as memory from "./memory";

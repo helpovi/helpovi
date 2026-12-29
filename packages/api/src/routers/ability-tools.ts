@@ -8,12 +8,17 @@ import { callerPlaceAway } from "../company/command-place";
 import { openBrowserDesk } from "../company/open-browsers";
 import { keyValue } from "../company/password-actions";
 import { namesAddress } from "../company/saved-address";
-import { catalogQuery, installAction, installState, toolToggle } from "../company/tool-actions";
+import {
+  catalogQuery,
+  installAction,
+  installProgress,
+  installState,
+  toolToggle,
+} from "../company/tool-actions";
 import type { Context } from "../context";
 import { protectedProcedure, superadminProcedure } from "../index";
 import {
   botPluginSchema,
-  catalogPluginSchema,
   hubIdentifierSchema,
   hubScanSchema,
   hubSkillSchema,
@@ -294,21 +299,6 @@ export const abilityToolsRouter = {
       return { on: reply.on };
     }),
 
-  /** Entries of Hermes's curated plugin catalog that match the words. */
-  pluginSearch: protectedProcedure
-    .input(catalogInput)
-    .output(z.array(catalogPluginSchema))
-    .handler(async ({ context, input, signal }) => {
-      const reply = await runToolAction(
-        context,
-        input.botId,
-        { op: "pluginSearch", query: input.query },
-        signal,
-      );
-      if (reply.op !== "pluginSearch") throw new BindingError("mismatch");
-      return reply.plugins;
-    }),
-
   /**
    * Installs a catalog plugin into this Bot and turns it on if Hermes's scan permits it. A plugin
    * runs on the server itself, so a Bot whose own commands run elsewhere leaves it to an owner.
@@ -328,10 +318,10 @@ export const abilityToolsRouter = {
       return { job: reply.job };
     }),
 
-  /** Where a plugin install stands. */
+  /** Where a plugin install stands; installs into one Hermes wait for each other. */
   pluginInstallState: protectedProcedure
     .input(botInput.extend({ job: z.uuid() }))
-    .output(progress)
+    .output(installProgress)
     .handler(async ({ context, input, signal }) => {
       const reply = await runToolAction(
         context,
@@ -340,7 +330,7 @@ export const abilityToolsRouter = {
         signal,
       );
       if (reply.op !== "pluginInstallState") throw new BindingError("mismatch");
-      return { state: reply.state };
+      return { state: reply.state, why: reply.why };
     }),
 
   /** Which of the Bot's plugins have a newer version, and whether Hermes updates them by itself. */

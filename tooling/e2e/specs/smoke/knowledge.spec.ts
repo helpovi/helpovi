@@ -569,10 +569,7 @@ test("bora's video tools get their service from the tools page: FAL with its key
   );
 });
 
-test("bora's plugin switches off and on, and Hermes's plugin catalog is searched and an entry opened", async ({
-  page,
-  capture,
-}, info) => {
+test("bora's plugin switches off and on", async ({ page }, info) => {
   await openAbilities(page, fixtures.bora);
   const plugins = page.locator("section[aria-labelledby='plugins-title']");
   await expect(plugins.locator("li[data-plugin], p").first()).toBeVisible({ timeout: 60_000 });
@@ -591,32 +588,6 @@ test("bora's plugin switches off and on, and Hermes's plugin catalog is searched
     await expect(pluginSwitch).toHaveAttribute("aria-checked", was ?? "true");
     await expect(pluginSwitch).not.toHaveAttribute("aria-busy", "true", { timeout: 60_000 });
   }
-
-  const openStore = async (each: Page) => {
-    await each.getByRole("button", { name: /Find plugins|Eklenti bul/ }).click();
-    await each.locator("#plugin-search").fill("calendar");
-    await each.locator("#plugin-search").press("Enter");
-    await expect(each.locator("button[data-plugin]").first()).toBeVisible({ timeout: 60_000 });
-  };
-  await openStore(page);
-  await capture("plugin-store", async (each) => {
-    await openAbilities(each, fixtures.bora);
-    await openStore(each);
-  });
-  await page.locator("button[data-plugin]").first().click();
-  const install = page.getByRole("button", { name: /^(Install|Yükle)$/ });
-  await expect(install).toBeEnabled();
-  await capture("plugin-detail", async (each) => {
-    await openAbilities(each, fixtures.bora);
-    await openStore(each);
-    await each.locator("button[data-plugin]").first().click();
-    await expect(each.getByRole("button", { name: /^(Install|Yükle)$/ })).toBeVisible();
-  });
-  unreached(
-    info,
-    "plugin-installing",
-    "installing clones a third-party plugin from the network into the development home",
-  );
 });
 
 test("the abilities page shows loading, a partial answer, an unreachable Hermes and a failed switch", async ({

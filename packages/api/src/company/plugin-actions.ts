@@ -10,12 +10,14 @@ import {
   pluginUpdatesSchema,
 } from "../schemas/abilities";
 import { keyNameSchema } from "../schemas/passwords";
+import { installedPluginSchema } from "../schemas/plugins";
 import { keyValue } from "./password-actions";
 
 const name = pluginNameSchema;
 
 /** What a person does with plugins a Bot already has; `tool-actions.ts` lists and installs them. */
 export const pluginAction = z.discriminatedUnion("op", [
+  z.strictObject({ op: z.literal("installed") }),
   z.strictObject({ op: z.literal("updates") }),
   z.strictObject({
     op: z.literal("update"),
@@ -31,6 +33,7 @@ export const pluginAction = z.discriminatedUnion("op", [
 export type PluginAction = z.infer<typeof pluginAction>;
 
 export const pluginResult = z.discriminatedUnion("op", [
+  z.strictObject({ op: z.literal("installed"), plugins: z.array(installedPluginSchema.strict()) }),
   z.strictObject({ op: z.literal("updates"), updates: pluginUpdatesSchema }),
   z.strictObject({ op: z.literal("update"), job: z.uuid() }),
   z.strictObject({ op: z.literal("updateState"), progress: pluginUpdateProgressSchema }),
@@ -44,6 +47,10 @@ export type PluginResult = z.infer<typeof pluginResult>;
 async function run(hub: HermesHub, profile: string, action: PluginAction): Promise<PluginResult> {
   const { op } = action;
   switch (op) {
+    case "installed": {
+      const found = await plugins.installedPlugins(hub, profile);
+      return { op, plugins: found.map(({ enabled, ...plugin }) => ({ ...plugin, on: enabled })) };
+    }
     case "updates":
       return { op, updates: await plugins.pluginUpdates(hub.bot(profile)) };
     case "update":

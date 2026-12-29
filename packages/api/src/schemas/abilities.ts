@@ -338,27 +338,3 @@ export const pluginUpdateProgressSchema = z.object({
 /** A key an installed plugin reads, and whether the Bot holds it; never its value. */
 export const pluginKeySchema = z.object({ name: z.string(), saved: z.boolean() });
 export type PluginKey = z.infer<typeof pluginKeySchema>;
-
-/** An entry of Hermes's curated plugin catalog. */
-export const catalogPluginSchema = z.object({
-  name: pluginNameSchema,
-  title: z.string(),
-  description: z.string(),
-  maintainer: z.string(),
-  /** Hermes's review tier: `official`, `verified` or `community`. */
-  tier: z.string(),
-  version: z.string().nullable(),
-  repo: z.url().nullable(),
-  docsUrl: z.url().nullable(),
-  /** The tools it adds, by their technical names. */
-  tools: z.array(z.string()),
-  /** How many points of the Bot's work it hooks into. */
-  hooks: z.number().int().nonnegative(),
-  /** Settings it reads from the environment, usually a service key. */
-  needsKeys: z.array(z.string()),
-  knownIssues: z.number().int().nonnegative(),
-  /** It needs a newer Hermes than this installation runs. */
-  tooNew: z.boolean(),
-  installed: z.boolean(),
-});
-export type CatalogPlugin = z.infer<typeof catalogPluginSchema>;

@@ -146,11 +146,10 @@ export const abilities = {
       subtitle:
         "Plugins from Hermes’s catalog. Each one runs its own code on the server with {{name}}’s access.",
       search: "Search plugins",
-      hint: "Search by what you want done, like “calendar” or “invoices”.",
+      hint: "The catalog is in English, so search with English words, like “calendar” or “invoice”.",
       searching: "Searching…",
       searchFailed: "Can’t search right now. Try again.",
       noMatch: "Nothing found for “{{query}}”.",
-      installed: "Already installed",
       back: "Results",
       by: "By {{maintainer}}",
       version: "Version {{version}}",
@@ -160,8 +159,6 @@ export const abilities = {
       hooks_one: "Steps into {{name}}’s work at {{count}} point",
       hooks_other: "Steps into {{name}}’s work at {{count}} points",
       keys: "Needs its own key ({{keys}}). You add it here once it’s installed.",
-      knownIssues_one: "Hermes lists {{count}} known problem with it.",
-      knownIssues_other: "Hermes lists {{count}} known problems with it.",
       docs: "Read what it does",
       consent:
         "Installing downloads its code, adds the packages it needs to Hermes and turns it on for {{name}}. Hermes checks it first and refuses a risky one.",
@@ -170,6 +167,7 @@ export const abilities = {
       installedFor: "Installed. {{name}} can use it from its next message.",
       installFailed:
         "Couldn’t install it. Hermes may have refused it after its check, or the download failed.",
+      refused: "Hermes didn’t install it: {{reason}}",
       tooNew: "It needs a newer Hermes than this server runs.",
       ownerOnly:
         "Only the person who set up Helpovi can install plugins, because they run code written by others.",

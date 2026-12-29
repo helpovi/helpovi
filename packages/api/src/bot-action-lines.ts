@@ -112,7 +112,6 @@ export const ACTION_LINES: {
       hubInstallState: "Read how a skill's installation is going.",
       plugins: "List the plugins installed into a Bot.",
       setPlugin: "Turn an installed plugin on or off for a Bot.",
-      pluginSearch: "Search the plugin catalog.",
       pluginInstall:
         "Install a plugin from the catalog into a Bot. A Bot whose commands run apart from the server leaves an install to an owner.",
       pluginInstallState: "Read how a plugin's installation is going.",
@@ -125,6 +124,16 @@ export const ACTION_LINES: {
       removePlugin: "Remove a plugin from a Bot with its settings. Ask the person first.",
       pluginKeys: "List the keys a Bot's plugin needs and whether each is saved.",
       savePluginKey: "Save a key a Bot's plugin needs.",
+    },
+  },
+  plugins: {
+    about: "Hermes's plugin catalog, and which plugins the company's Bots have.",
+    actions: {
+      catalog:
+        "Search the plugin catalog, or browse it by kind (category) or only what Hermes made or checked (reviewed). Its texts are in English.",
+      entry: "Read one plugin of the catalog: what it adds, needs and has open problems with.",
+      installed:
+        "List the plugins of every Bot, each with its version and whether an update waits.",
     },
   },
   bots: {
@@ -1419,7 +1428,7 @@ export const READ_FIRST: Readonly<Record<string, string>> = {
   "lessons.keep": "references/skills.md",
   "lessons.finish": "references/skills.md",
   "abilities.hubInstall": "references/skills.md",
-  "abilities.pluginSearch": "references/connect.md",
+  "plugins.catalog": "references/connect.md",
   "abilities.pluginInstall": "references/connect.md",
   "connections.overview": "references/connect.md",
   "connections.apps": "references/connect.md",

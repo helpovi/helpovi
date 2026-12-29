@@ -1,6 +1,6 @@
-import { execFile, spawn } from "node:child_process";
+import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { promisify } from "node:util";
+import { stripVTControlCharacters } from "node:util";
 
 import { z } from "zod";
 
@@ -10,20 +10,16 @@ import type { HermesHub } from "./hub";
 import { hermesProcessEnv } from "./install";
 import { botHasKeys, isKeyName, saveNamedKey } from "./keys";
 import { refreshServers } from "./mcp";
+import { hermesCli, PLUGIN_NAME, readPluginCatalog } from "./plugin-catalog";
 import { MEMORY_PROVIDER, PLUGIN } from "./plugin-links";
 import { switchPlugin } from "./plugin-switch";
 import { assertProfileName } from "./profile-name";
 import { refreshPromptsAfterSave } from "./profiles";
 
-// A Bot's plugins and Hermes's curated plugin catalog, through `hermes plugins`. Hermes finds a
-// profile's plugins in that profile's own folder, and its dashboard routes act only for the profile
-// the API host runs as, so these calls take the CLI with `-p`. Updates and removal take the
+// A Bot's plugins, through `hermes plugins`. Hermes finds a profile's plugins in that profile's own
+// folder, and its dashboard routes act only for the profile the API host runs as, so these calls
+// take the CLI with `-p`. Updates and removal take the
 // gateway's `plugins.manage`, which acts for the Bot's own profile and says what an update adds.
-
-const run = promisify(execFile);
-
-/** Catalog and plugin names as Hermes writes them; never starting with "-", so never an option. */
-export const PLUGIN_NAME = /^[a-z0-9][a-z0-9._-]{0,99}$/;
 
 // Helpovi sets up and keeps its own plugins and those of the company's apps; changing one here
 // would cut the Bot or an app off.
@@ -31,23 +27,11 @@ const MANAGED = {
   has: (name: string) =>
     name === PLUGIN || name === MEMORY_PROVIDER || name.startsWith(appPluginName("")),
 };
-// Plugins for Hermes's own desktop app change a screen Helpovi never shows.
-const HIDDEN_CATEGORIES = new Set(["desktop"]);
-const SEARCH_LIMIT = 40;
 const INSTALL_TIMEOUT_MS = 10 * 60_000;
 const JOB_KEPT_MS = 30 * 60_000;
 
 function assertPluginName(name: string): void {
   if (!PLUGIN_NAME.test(name)) throw new Error(`Invalid plugin name: ${JSON.stringify(name)}`);
-}
-
-async function hermes(hub: HermesHub, args: string[], maxBuffer = 4 << 20): Promise<string> {
-  const { stdout } = await run(hub.install.bin, args, {
-    env: hermesProcessEnv(hub.install),
-    timeout: 90_000,
-    maxBuffer,
-  });
-  return stdout;
 }
 
 const installedSchema = z.array(
@@ -78,7 +62,7 @@ export interface BotPlugin {
 export async function listBotPlugins(hub: HermesHub, profile: string): Promise<BotPlugin[]> {
   assertProfileName(profile);
   const rows = installedSchema.parse(
-    JSON.parse(await hermes(hub, ["-p", profile, "plugins", "list", "--user", "--json"])),
+    JSON.parse(await hermesCli(hub, ["-p", profile, "plugins", "list", "--user", "--json"])),
   );
   return rows
     .filter((row) => !MANAGED.has(row.name))
@@ -107,133 +91,99 @@ export async function setBotPluginEnabled(
   return on;
 }
 
-const capabilitiesSchema = z
-  .object({
-    provides_tools: z.array(z.string()).nullish(),
-    provides_hooks: z.array(z.string()).nullish(),
-    requires_env: z.array(z.union([z.string(), z.object({ name: z.string() }).loose()])).nullish(),
-  })
-  .loose();
-
-const entrySchema = z
-  .object({
-    name: z.string(),
-    title: z.string().nullish(),
-    description: z.string().nullish(),
-    maintainer: z.string().nullish(),
-    tier: z.string().nullish(),
-    category: z.string().nullish(),
-    version: z.string().nullish(),
-    repo: z.string().nullish(),
-    docs_url: z.string().nullish(),
-    capabilities: capabilitiesSchema.nullish(),
-    known_issues: z.array(z.unknown()).nullish(),
-    needs_newer_hermes: z.unknown().nullish(),
-  })
-  .loose();
-
-export interface CatalogPlugin {
-  name: string;
-  title: string;
-  description: string;
-  maintainer: string;
-  /** Hermes's review tier: `official`, `verified` or `community`. */
-  tier: string;
-  version: string | null;
-  repo: string | null;
-  docsUrl: string | null;
-  tools: string[];
-  hooks: number;
-  /** Settings it reads from the environment, usually a service key. */
-  needsKeys: string[];
-  knownIssues: number;
-  /** The entry needs a newer Hermes than this installation runs. */
-  tooNew: boolean;
-  installed: boolean;
-}
-
-const needsKeys = (entry: z.infer<typeof entrySchema> | undefined): string[] =>
-  (entry?.capabilities?.requires_env ?? []).map((key) =>
-    typeof key === "string" ? key : key.name,
-  );
-
-const httpsOrNull = (value: string | null | undefined): string | null =>
-  value?.startsWith("https://") ? value : null;
-
-/** Catalog entries matching the words, marked when this Bot already has them. */
-export async function searchPluginCatalog(
-  hub: HermesHub,
-  profile: string,
-  query: string,
-): Promise<CatalogPlugin[]> {
-  const [found, installed] = await Promise.all([
-    hermes(hub, ["plugins", "search", "--json", "--", query], 16 << 20),
-    listBotPlugins(hub, profile),
-  ]);
-  const { results } = z.object({ results: z.array(entrySchema) }).parse(JSON.parse(found));
-  const have = new Set(installed.map((plugin) => plugin.name));
-  return results
-    .filter((entry) => PLUGIN_NAME.test(entry.name))
-    .filter((entry) => !HIDDEN_CATEGORIES.has((entry.category ?? "").trim()))
-    .slice(0, SEARCH_LIMIT)
-    .map((entry) => ({
-      name: entry.name,
-      title: entry.title?.trim() || entry.name,
-      description: (entry.description ?? "").trim(),
-      maintainer: (entry.maintainer ?? "").trim(),
-      tier: (entry.tier ?? "community").trim(),
-      version: entry.version ?? null,
-      repo: httpsOrNull(entry.repo),
-      docsUrl: httpsOrNull(entry.docs_url),
-      tools: entry.capabilities?.provides_tools ?? [],
-      hooks: entry.capabilities?.provides_hooks?.length ?? 0,
-      needsKeys: needsKeys(entry),
-      knownIssues: entry.known_issues?.length ?? 0,
-      tooNew: entry.needs_newer_hermes !== null && entry.needs_newer_hermes !== undefined,
-      installed: have.has(entry.name),
-    }));
-}
-
 type JobState = "running" | "done" | "failed";
-type Jobs = Map<string, { state: JobState; at: number }>;
-const installs = new WeakMap<BotConnection, Jobs>();
+export interface PluginInstall {
+  state: JobState;
+  /** Why Hermes did not install it, in its words, when it said. */
+  why: string | null;
+}
+type InstallJob = PluginInstall & { name: string; at: number };
+const installs = new WeakMap<BotConnection, Map<string, InstallJob>>();
+// Every Bot's plugins put their packages into the one environment of a Hermes, so its installs run
+// one after another.
+const queues = new Map<string, Promise<void>>();
+
+const OUTPUT_KEPT = 16_000;
+
+/** The refusal in what `hermes plugins install` printed: from its `Error:` or `Blocked:` on. */
+export function installRefusal(output: string): string | null {
+  const text = stripVTControlCharacters(output);
+  const at = Math.max(text.lastIndexOf("Error: "), text.lastIndexOf("Blocked: "));
+  if (at < 0) return null;
+  return note(text.slice(text.indexOf(": ", at) + 2).replace(/\s+/g, " ")) || null;
+}
+
+function install(hub: HermesHub, profile: string, name: string): Promise<PluginInstall> {
+  return new Promise((resolve) => {
+    let output = "";
+    const child = spawn(
+      hub.install.bin,
+      ["-p", profile, "plugins", "install", name, "--enable", "--yes-deps"],
+      {
+        env: hermesProcessEnv(hub.install),
+        stdio: ["ignore", "pipe", "pipe"],
+        timeout: INSTALL_TIMEOUT_MS,
+      },
+    );
+    const keep = (chunk: Buffer) => {
+      output = (output + chunk.toString("utf8")).slice(-OUTPUT_KEPT);
+    };
+    child.stdout.on("data", keep);
+    child.stderr.on("data", keep);
+    child.on("error", () => resolve({ state: "failed", why: null }));
+    child.on("close", (code) =>
+      resolve(
+        code === 0
+          ? { state: "done", why: null }
+          : { state: "failed", why: installRefusal(output) },
+      ),
+    );
+  });
+}
 
 /**
  * Starts installing a catalog plugin into a Bot's profile and turning it on; the result names the
- * job to follow. `--yes-deps` is the person's own consent to the plugin's Python packages, given by
- * the install press after Helpovi showed what the plugin adds. Hermes's scan still refuses a risky one.
+ * job to follow, the one already running when the same plugin is asked for again. `--yes-deps` is the
+ * person's own consent to the plugin's Python packages, given by the install press after Helpovi
+ * showed what the plugin adds. Hermes's scan still refuses a risky one.
  */
 export function startPluginInstall(hub: HermesHub, profile: string, name: string): string {
   assertProfileName(profile);
   assertPluginName(name);
   const now = Date.now();
   const bot = hub.bot(profile);
-  const jobs: Jobs = installs.get(bot) ?? new Map();
+  const jobs = installs.get(bot) ?? new Map<string, InstallJob>();
   installs.set(bot, jobs);
-  for (const [id, job] of jobs) if (now - job.at > JOB_KEPT_MS) jobs.delete(id);
+  for (const [id, job] of jobs) {
+    if (job.state === "running" && job.name === name) return id;
+    if (job.state !== "running" && now - job.at > JOB_KEPT_MS) jobs.delete(id);
+  }
   const id = randomUUID();
-  jobs.set(id, { state: "running", at: now });
-  const child = spawn(
-    hub.install.bin,
-    ["-p", profile, "plugins", "install", name, "--enable", "--yes-deps"],
-    { env: hermesProcessEnv(hub.install), stdio: "ignore", timeout: INSTALL_TIMEOUT_MS },
-  );
-  const settle = (state: JobState) => {
-    const job = jobs.get(id);
-    if (job?.state === "running") jobs.set(id, { ...job, state, at: Date.now() });
-  };
-  child.on("error", () => settle("failed"));
-  child.on("exit", (code) => {
-    if (code !== 0 || !hub.isCurrent(bot)) return settle("failed");
-    void refreshPromptsAfterSave(hub, profile).finally(() => settle("done"));
+  jobs.set(id, { name, state: "running", why: null, at: now });
+  const { bin } = hub.install;
+  const turn = (queues.get(bin) ?? Promise.resolve())
+    .then(async (): Promise<PluginInstall> => {
+      // A Bot renamed or removed while it waited is no longer where this install was asked for.
+      if (!hub.isCurrent(bot)) return { state: "failed", why: null };
+      const result = await install(hub, profile, name);
+      if (result.state !== "done") return result;
+      if (!hub.isCurrent(bot)) return { state: "failed", why: null };
+      await refreshPromptsAfterSave(hub, profile).catch(() => undefined);
+      return result;
+    })
+    .catch((): PluginInstall => ({ state: "failed", why: null }))
+    .then((result) => void jobs.set(id, { name, ...result, at: Date.now() }));
+  queues.set(bin, turn);
+  void turn.then(() => {
+    if (queues.get(bin) === turn) queues.delete(bin);
   });
   return id;
 }
 
 /** Where an install stands; a job this server does not know (after a restart) reads as failed. */
-export function pluginInstallState(bot: BotConnection, id: string): JobState {
+export function pluginInstallState(bot: BotConnection, id: string): PluginInstall {
   const job = installs.get(bot)?.get(id);
-  return job && Date.now() - job.at <= JOB_KEPT_MS ? job.state : "failed";
+  return job ? { state: job.state, why: job.why } : { state: "failed", why: null };
 }
 
 // ── Updates, removal and keys ──────────────────────────────────────────────
@@ -251,6 +201,10 @@ const rowsSchema = z.object({
     z.object({
       name: z.string(),
       source: z.string(),
+      status: z.string().nullish(),
+      version: z.string().nullish(),
+      description: z.string().nullish(),
+      catalog_name: z.string().nullish(),
       update_available: z.boolean().nullish(),
       update_target: z.string().nullish(),
       catalog_version: z.string().nullish(),
@@ -264,6 +218,39 @@ const ownRows = async (bot: BotConnection) =>
   (await manage(bot, "list", {}, rowsSchema)).plugins.filter(
     (row) => row.source !== "bundled" && !MANAGED.has(row.name),
   );
+
+/** A plugin of a Bot, with the catalog's name for it and the newer version it could take. */
+export interface InstalledPlugin extends BotPlugin {
+  /** Its entry in the catalog; a plugin's own name can differ from it. */
+  catalogName: string | null;
+  update: { version: string | null } | null;
+}
+
+/** A Bot's plugins as its running gateway lists them, which starts no process for each Bot. */
+export async function installedPlugins(
+  hub: HermesHub,
+  profile: string,
+): Promise<InstalledPlugin[]> {
+  const [rows, listed] = await Promise.all([
+    ownRows(hub.bot(profile)),
+    readPluginCatalog(hub).then(
+      ({ names }) => names,
+      () => null,
+    ),
+  ]);
+  return rows
+    .filter((row) => PLUGIN_NAME.test(row.name))
+    .map((row) => ({
+      name: row.name,
+      catalogName: row.catalog_name ?? null,
+      description: (row.description ?? "").trim(),
+      version: row.version || null,
+      enabled: row.status === "enabled",
+      fromCatalog: Boolean(row.catalog_name),
+      removed: Boolean(row.catalog_name && listed && !listed.has(row.catalog_name)),
+      update: row.update_available ? { version: row.catalog_version ?? null } : null,
+    }));
+}
 
 export interface PluginUpdates {
   /** Hermes looks once a day and installs what it finds, leaving out what needs a person. */
@@ -446,12 +433,11 @@ export async function pluginKeys(
   name: string,
 ): Promise<{ name: string; saved: boolean }[]> {
   const row = await ownPlugin(hub.bot(profile), name);
-  const found = z
-    .object({ results: z.array(entrySchema) })
-    .parse(JSON.parse(await hermes(hub, ["plugins", "search", "--json", "--", name], 16 << 20)));
-  const entry = found.results.find((each) => each.name === name);
+  const entry = (await readPluginCatalog(hub)).plugins.find(
+    (each) => each.name === (row.catalog_name ?? row.name),
+  );
   const asked = new Set([
-    ...needsKeys(entry),
+    ...(entry?.needsKeys ?? []),
     ...(row.settings_schema ?? []).flatMap(({ type, env }) =>
       type === "secret" && env ? env : [],
     ),

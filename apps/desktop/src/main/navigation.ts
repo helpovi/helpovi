@@ -64,6 +64,7 @@ const SERVER_PATHS = [
   "/hooks/",
   "/files/raw",
   "/bot-images/",
+  "/plugin-images/",
   "/app-frame/",
   "/screen/",
   "/voice/",

@@ -17,6 +17,7 @@ import {
   Network,
   NotebookPen,
   Scale,
+  Puzzle,
   ScrollText,
   Target,
   Wallet,
@@ -33,7 +34,7 @@ import { useShell } from "@/components/shell/shell-context";
 import { useBotNames } from "@/lib/use-bot-names";
 
 /** The pages every client has, and the one only this app has so far. */
-type AreaPath = CompanyAreaPath | "/company/activity";
+type AreaPath = CompanyAreaPath | "/company/activity" | "/company/plugins";
 type Area = Omit<SharedArea, "to"> & { to: AreaPath };
 
 const ICONS: Record<AreaPath, ReactNode> = {
@@ -49,6 +50,7 @@ const ICONS: Record<AreaPath, ReactNode> = {
   "/company/data": <Database />,
   "/company/views": <LayoutTemplate />,
   "/company/apps": <Blocks />,
+  "/company/plugins": <Puzzle />,
   "/company/plan": <ClipboardList />,
   "/company/templates": <ClipboardList />,
 };
@@ -64,6 +66,12 @@ function useCompanyAreas(): Area[] {
   });
   return [
     ...shared,
+    {
+      id: "company-plugins",
+      to: "/company/plugins",
+      title: t("plugins.title"),
+      line: t("plugins.rowDetail"),
+    },
     {
       id: "company-activity",
       to: "/company/activity",

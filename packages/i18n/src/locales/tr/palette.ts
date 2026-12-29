@@ -41,6 +41,7 @@ export const palette: Catalog["palette"] = {
       data: "tablolar sayılar kaynaklar kayıtlar",
       views: "grafikler gösterge paneli ekran",
       apps: "uygulama araçlar programlar",
+      plugins: "mağaza market hermes eklenti yükle kaldır marketplace",
       plan: "kurulum yapı taslak",
       templates: "hazır örnekler başlangıç",
       usage: "token maliyet iş türüne göre dikkat haftadan haftaya",

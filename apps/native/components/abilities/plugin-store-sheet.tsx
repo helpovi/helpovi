@@ -1,5 +1,10 @@
-import type { CatalogPlugin } from "@helpovi/api/schemas/abilities";
-import { usePluginInstall, usePluginSearch, useStoreWords } from "@helpovi/core/queries";
+import type { CatalogPlugin } from "@helpovi/api/schemas/plugins";
+import {
+  pluginTitle,
+  usePluginInstall,
+  usePluginSearch,
+  useStoreWords,
+} from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui-native/components/button";
 import { Notice } from "@helpovi/ui-native/components/states";
@@ -25,11 +30,10 @@ export function PluginStoreSheet({ botId, name, ...sheet }: StoreSheetProps) {
 }
 
 function StoreBody({ botId, name }: { botId: string; name: string }) {
-  const { t } = useTranslation();
   const [term, setTerm] = useState("");
   const [picked, setPicked] = useState<CatalogPlugin | null>(null);
   const { tier } = useStoreWords();
-  const results = usePluginSearch(botId, term);
+  const results = usePluginSearch(term);
 
   return picked ? (
     <PluginDetail botId={botId} name={name} plugin={picked} onBack={() => setPicked(null)} />
@@ -43,9 +47,9 @@ function StoreBody({ botId, name }: { botId: string; name: string }) {
       results={results}
       rowOf={(plugin) => ({
         key: plugin.name,
-        title: plugin.title,
+        title: pluginTitle(plugin),
         description: plugin.description,
-        note: plugin.installed ? t("abilities.plugins.store.installed") : tier(plugin),
+        note: tier(plugin),
       })}
       onPick={setPicked}
     />
@@ -66,7 +70,7 @@ function PluginDetail({
   const { t, i18n } = useTranslation();
   const { workspace } = useSession();
   const { tier } = useStoreWords();
-  const { owner, ownerOnly, installed, installing, failed, install } = usePluginInstall(
+  const { owner, ownerOnly, installed, installing, failed, why, install } = usePluginInstall(
     botId,
     plugin,
   );
@@ -92,7 +96,7 @@ function PluginDetail({
   ].filter((line) => line !== null);
 
   return (
-    <StoreItem back={t("abilities.plugins.store.back")} onBack={onBack} title={plugin.title}>
+    <StoreItem back={t("abilities.plugins.store.back")} onBack={onBack} title={pluginTitle(plugin)}>
       <Text size="footnote" tone="ink-2">
         {meta.join(" · ")}
       </Text>
@@ -120,9 +124,9 @@ function PluginDetail({
           <Lines lines={adds} />
         </View>
       ) : null}
-      {plugin.knownIssues > 0 ? (
+      {plugin.knownIssues.length > 0 ? (
         <Notice tone="warning" icon={TriangleAlert}>
-          {t("abilities.plugins.store.knownIssues", { count: plugin.knownIssues })}
+          {plugin.knownIssues.join("\n\n")}
         </Notice>
       ) : null}
       {installed ? (
@@ -152,7 +156,9 @@ function PluginDetail({
             className="text-center"
           >
             {failed
-              ? t("abilities.plugins.store.installFailed")
+              ? why
+                ? t("abilities.plugins.store.refused", { reason: why })
+                : t("abilities.plugins.store.installFailed")
               : ownerOnly
                 ? t("abilities.plugins.store.ownerOnly")
                 : t("abilities.plugins.store.consent", { name })}

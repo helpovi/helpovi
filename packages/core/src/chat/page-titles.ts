@@ -46,6 +46,7 @@ export const PAGE_TITLES = {
   "company-memory-team": "memory.team.plain",
   "company-views": "views.title",
   "company-apps": "apps.title",
+  "company-plugins": "plugins.title",
   app: "chat.pages.app",
   "company-plan": "plan.title",
   "company-templates": "plan.templates.title",

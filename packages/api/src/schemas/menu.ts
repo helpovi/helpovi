@@ -21,6 +21,7 @@ export const MENU_PAGES = [
   "data",
   "views",
   "apps",
+  "plugins",
   "plan",
   "templates",
   "usage",

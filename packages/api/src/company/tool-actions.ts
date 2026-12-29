@@ -15,7 +15,6 @@ import { z } from "zod";
 
 import {
   botPluginSchema,
-  catalogPluginSchema,
   hubIdentifierSchema,
   hubScanSchema,
   hubSkillSchema,
@@ -33,6 +32,8 @@ import { namesAddress } from "./saved-address";
 export const catalogQuery = z.string().trim().min(1).max(100);
 export const installAction = z.string().min(1).max(400);
 export const installState = z.enum(["running", "done", "failed"]);
+/** How a plugin's install stands, and why Hermes refused it, in its words, when it said. */
+export const installProgress = z.object({ state: installState, why: z.string().nullable() });
 export const toolToggle = toolSetUpResultSchema.strict();
 
 /** The company server authorizes each operation and identifies who supplied the setup values. */
@@ -52,7 +53,6 @@ export const toolAction = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("hubInstallState"), action: installAction }),
   z.strictObject({ op: z.literal("plugins") }),
   z.strictObject({ op: z.literal("setPlugin"), name: pluginNameSchema, on: z.boolean() }),
-  z.strictObject({ op: z.literal("pluginSearch"), query: catalogQuery }),
   z.strictObject({ op: z.literal("pluginInstall"), name: pluginNameSchema }),
   z.strictObject({ op: z.literal("pluginInstallState"), job: z.uuid() }),
 ]);
@@ -90,9 +90,8 @@ export const toolResult = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("hubInstallState"), state: installState }),
   z.strictObject({ op: z.literal("plugins"), plugins: z.array(botPluginSchema.strict()) }),
   z.strictObject({ op: z.literal("setPlugin"), on: z.boolean() }),
-  z.strictObject({ op: z.literal("pluginSearch"), plugins: z.array(catalogPluginSchema.strict()) }),
   z.strictObject({ op: z.literal("pluginInstall"), job: z.uuid() }),
-  z.strictObject({ op: z.literal("pluginInstallState"), state: installState }),
+  z.strictObject({ op: z.literal("pluginInstallState"), ...installProgress.shape }),
 ]);
 export type ToolResult = z.infer<typeof toolResult>;
 
@@ -262,12 +261,10 @@ export async function executeTool(
       }
       case "setPlugin":
         return { op, on: await plugins.setBotPluginEnabled(hub, profile, action.name, action.on) };
-      case "pluginSearch":
-        return { op, plugins: await plugins.searchPluginCatalog(hub, profile, action.query) };
       case "pluginInstall":
         return { op, job: plugins.startPluginInstall(hub, profile, action.name) };
       case "pluginInstallState":
-        return { op, state: plugins.pluginInstallState(hub.bot(profile), action.job) };
+        return { op, ...plugins.pluginInstallState(hub.bot(profile), action.job) };
     }
   } catch (error) {
     // Keep host error details and any submitted values off the wire and out of server logs.
