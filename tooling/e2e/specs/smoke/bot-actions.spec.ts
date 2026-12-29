@@ -217,7 +217,9 @@ test("the owner's request changes a setting through the Bot, recorded under it; 
     await expect(page).toHaveURL(/\/company\/goals$/);
     await expect(page.locator("main")).toContainText(title, { timeout: 60_000 });
     await page.goto("/settings/changes");
-    await expect(changes(page).first()).toContainText(testBotId, { timeout: 60_000 });
+    await expect(changes(page).first()).toContainText(`Clerk ${tag}`, {
+      timeout: 60_000,
+    });
     await expect(changes(page).first()).toContainText(title);
 
     const token = await createInvitationToken(stack, cookies, "Smoke Bot actions member");

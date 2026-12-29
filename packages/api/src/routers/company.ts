@@ -362,7 +362,7 @@ export const companyRouter = {
     .output(z.array(botPermissionsSchema))
     .handler(({ context }) => readBotPermissions(context)),
 
-  /** Changes what one, several or all Bots may do without asking; answers as `botPermissions`. */
+  /** Changes what one, several or all Bots may do without asking; answers with those it changed. */
   setBotPermissions: superadminProcedure
     .input(setBotPermissionsInputSchema)
     .output(z.array(botPermissionsSchema))
@@ -376,7 +376,9 @@ export const companyRouter = {
           throw new ORPCError("BAD_REQUEST", { message: error.message });
         throw error;
       });
-      return readBotPermissions(context);
+      // A Bot reads this answer, so it does not hold the Bots that stayed as they were.
+      const all = await readBotPermissions(context);
+      return all.filter(({ botId }) => input.bots?.includes(botId) ?? true);
     }),
 
   /** What a Bot brings up by itself: its own setting and text, and what it learned from ratings. */
