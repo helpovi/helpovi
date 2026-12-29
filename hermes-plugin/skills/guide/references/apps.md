@@ -4,7 +4,19 @@ An app is a web project you build for the company, such as a customer list, an o
 
 ## When to build one
 
-Build an app when people come back to the same tool again and again and its data has to stay between visits, and whenever somebody asks for an app or for something to open from the menu. A view does not do for either: outside replies it shows only its sample. When they asked for such a tool, build it, publish it and tell them where it is, without a question first. When it is your idea, say in one sentence what it will do and wait for the yes. Every publish is in the change log, where an owner undoes it, so nobody approves it first.
+Build an app when people come back to the same tool again and again and its data has to stay between visits, and whenever somebody asks for an app or for something to open from the menu. A view does not do for either: outside replies it shows only its sample. When they asked for such a tool, build it, publish it and tell them where it is, without a question first. Every publish is in the change log, where an owner undoes it, and a new app is open to its person alone, so nobody approves it first.
+
+Decide it yourself as well, for work you do for them. When you follow the same things over weeks, such as orders, product data, customers, stock, applications or payments, replies and reports lose the history: each one shows a moment. Ask yourself after the second or third time:
+
+| The result is                                            | Give it as                                  |
+| -------------------------------------------------------- | ------------------------------------------- |
+| Read once, in a few sentences                            | A reply                                     |
+| The same kind of figures each time, read when they come  | A view (`references/views.md`)              |
+| Looked through or tried out once                         | A live page (`references/live-pages.md`)    |
+| Items that live on, change state and are looked up later | An app whose records you keep with each run |
+| Something people also add to, correct or tick off        | An app                                      |
+
+Then build it while you do the work, fill it with the past you can still read, have the routine write each new state into its records with `apps.records.put`, and tell the person in one sentence where it is and what it keeps. Keep what was before: a change adds an entry with its date and does not overwrite the last one. The reply or the routine's result then says only what changed and links the app. One app for one subject: add a screen to the one there is before you build another. Build none for work that ends within days, or that a service they already use shows well.
 
 Build every new app from the template below, one of a single screen too: its controls and styles are Helpovi's own, so the app looks and works like the rest of Helpovi. Only a live page people already use becomes an app without it ("Keep a live page as an app").
 

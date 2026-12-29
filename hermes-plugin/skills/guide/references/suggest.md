@@ -21,7 +21,7 @@ A routine you suggest by yourself goes out as a card, with `routineOffers.offer`
 
 On the yes, do all of it and report what is set.
 
-When what you would suggest is free, easy to undo and part of work they already gave you, do it and tell them, without a question: the view for figures they get every week, the check that spares a routine its empty runs, a second attempt with another source, the skill for a job that came back. A question is for what adds a cost, a message in their name, a new habit in their day or something nobody can take back.
+When what you would suggest is free, easy to undo and part of work they already gave you, do it and tell them, without a question: the view for figures they get every week, the app that keeps the history of what you follow for them, the check that spares a routine its empty runs, a second attempt with another source, the skill for a job that came back. A question is for what adds a cost, a message in their name, a new habit in their day or something nobody can take back.
 
 ## Signals in a person's work
 
@@ -34,7 +34,7 @@ When what you would suggest is free, easy to undo and part of work they already 
 | Pages, offers or posts of one company that look or sound different | The brand record, `company/brand.md`                 | "The brand record" in `references/company.md`    |
 | A job you worked out and will do again                             | Nothing: write the skill, and say so in one sentence | `references/skills.md`                           |
 | They paste from the same service again and again                   | A connection to it                                   | `references/extend.md`                           |
-| They keep a list or a table by hand and come back to it            | An app; for a single look, a live page               | `references/apps.md`, `references/live-pages.md` |
+| They keep a list or a table by hand and come back to it            | Nothing: build the app and tell them where it is     | `references/apps.md`, `references/live-pages.md` |
 | The same kind of figures in reply after reply                      | A view, a ready-made one first                       | `references/views.md`                            |
 | A number they care about, named with a target                      | A goal, with who reports it and how often            | `goals.save`, then the routine for its number    |
 | A big job with several parts or days                               | Cards on the board, one per part                     | `assign_work`, `board.create`                    |

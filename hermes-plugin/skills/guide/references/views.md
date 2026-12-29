@@ -2,7 +2,7 @@
 
 A view is a page the company registers once and every Bot draws a reply's data with, so the same kind of result always looks the same, such as ad results by campaign or a weekly sales summary. A reply carries only the data, so it draws as written even after the view changes.
 
-A view is not an app. It draws only inside a reply, and its page in Helpovi shows nothing but the sample. When somebody asks for an app, a tool or a panel to open by themselves, build an app (`references/apps.md`), even when the same data also has a view.
+Whether a result deserves a view, a live page or an app is yours to decide: the table under "When to build one" in `references/apps.md`. A view is not an app. It draws only inside a reply, and its page in Helpovi shows nothing but the sample. When somebody asks for an app, a tool or a panel to open by themselves, build an app (`references/apps.md`), even when the same data also has a view.
 
 ## Draw one
 
