@@ -11,6 +11,7 @@ import { hermesRoot } from "./install";
 import { assertProfileName } from "./profile-name";
 import { refreshPrompts, refreshPromptsAfterSave } from "./profiles";
 import { PLUGIN } from "./plugin-links";
+import { readValues } from "./settings";
 import { companySkillsFolder, skillsForChosenBots } from "./skill-files";
 import { keepInUse } from "./skills";
 
@@ -156,6 +157,58 @@ export async function noHermesSuggestions(
     body: { config: { display: { prompt_suggestions: false }, cron: { proactive: false } } },
     schema: z.object({ ok: z.literal(true) }),
   });
+}
+
+const STEPS = "agent.max_turns";
+/** The step limits Hermes's setup writes by itself (`setup.py`, `setup_quick.py`); its default is none. */
+const SETUP_STEPS: readonly unknown[] = [150, 90];
+/**
+ * Seconds a summary of a long chat may take, and may stay silent, where Hermes gives it 120 and 60.
+ * A model that reads a long chat before its first word needs more, and Hermes replaces a summary it
+ * gave up on with shortened messages. Two silent tries still fit Hermes's ten minutes in all.
+ */
+const SUMMARY_WAITS = { timeout: 300, no_progress_timeout: 180 } as const;
+
+/**
+ * Lets a Bot finish long work: takes out the step limit Hermes's setup wrote, unless
+ * `limitChosen` says a person or a Bot chose one in Helpovi, and gives the summary of a long chat
+ * more time where nobody changed it.
+ */
+export async function makeRoomForLongWork(
+  api: Pick<HermesApi, "request">,
+  profile: string,
+  limitChosen: boolean,
+): Promise<void> {
+  const keyOf = (name: string) => `auxiliary.compression.${name}`;
+  const waits = Object.entries(SUMMARY_WAITS);
+  const values = await readValues(api, profile, [STEPS, ...waits.map(([name]) => keyOf(name))]);
+  const short = waits.filter(([name, seconds]) => {
+    const { value, standard } = values.get(keyOf(name)) ?? {};
+    return value === standard && !(typeof value === "number" && value >= seconds);
+  });
+  const lifts = !limitChosen && SETUP_STEPS.includes(values.get(STEPS)?.value);
+  if (!lifts && short.length === 0) return;
+  await api.request("PUT", "/api/config", {
+    profile,
+    body: {
+      config: {
+        ...(lifts ? { agent: { max_turns: null } } : {}),
+        ...(short.length > 0 ? { auxiliary: { compression: Object.fromEntries(short) } } : {}),
+      },
+    },
+    schema: z.object({ ok: z.literal(true) }),
+  });
+}
+
+/**
+ * Does so for every Bot, leaving the step limit of the profiles in `limited`; returns the Bots it
+ * did not reach.
+ */
+export function keepRoomForLongWork(
+  hub: HermesHub,
+  limited: ReadonlySet<string>,
+): Promise<string[]> {
+  return forEveryBot(hub, (profile) => makeRoomForLongWork(hub.api, profile, limited.has(profile)));
 }
 
 /**

@@ -3,6 +3,7 @@ import { unavailable } from "./callbacks";
 import { activeBinding, BindingError } from "./bindings";
 import type { RemoteHome } from "./remote";
 import { followApprovalMode } from "./approval-mode";
+import { botsWithSetting } from "./audit";
 import { followNewBots } from "./bots";
 import { followDepartures } from "./departures";
 import { followHelpers } from "./helpers-setup";
@@ -266,6 +267,20 @@ export function startCompany(
           },
           (error: unknown) => options.log(`company: short list of skills (${String(error)})`),
         );
+        const limited = await botsWithSetting(options.db, "agent.max_turns");
+        await company
+          .keepRoomForLongWork(
+            hub,
+            new Set(members.flatMap((bot) => (limited.has(bot.botId) ? [bot.profile.name] : []))),
+          )
+          .then(
+            (unreached) => {
+              if (unreached.length > 0) {
+                options.log(`company: long work still cut short for ${unreached.join(", ")}`);
+              }
+            },
+            (error: unknown) => options.log(`company: long work cut short (${String(error)})`),
+          );
         // Before the guide, which only a Bot with the plugin can read.
         await newBots.start().catch((error: unknown) => {
           options.log(`company: no look for Bots made outside Helpovi (${String(error)})`);

@@ -18,6 +18,7 @@ import {
   GUIDE_SKILL,
   joinCompanySkills,
   keepGuide,
+  makeRoomForLongWork,
   noHermesSuggestions,
   setApprovalMode,
   writeCompanyFile,
@@ -93,6 +94,40 @@ test("Hermes's own suggestions go off once, also where only the older one was of
       display: { prompt_suggestions: false },
       cron: { proactive: false },
     });
+  } finally {
+    await hub.close();
+  }
+});
+
+test("long work loses the step limit of Hermes's setup and keeps a chosen one, and summaries get time once", async () => {
+  const hub = new HermesHub({
+    install: { bin: "/usr/bin/false", agentDir: "", home, version: "1.1.0" },
+  });
+  const defaults = {
+    agent: { max_turns: null },
+    auxiliary: { compression: { timeout: 120, no_progress_timeout: null } },
+  };
+  let config: typeof defaults | Record<string, unknown> = defaults;
+  const written: unknown[] = [];
+  hub.api.request = async (method, path, { body, schema }) => {
+    if (method === "PUT") written.push((body as { config: unknown }).config);
+    return schema.parse(
+      method === "PUT" ? { ok: true } : path.endsWith("/defaults") ? defaults : config,
+    );
+  };
+  const longer = { timeout: 300, no_progress_timeout: 180 };
+  try {
+    config = { ...defaults, agent: { max_turns: 150 } };
+    await makeRoomForLongWork(hub.api, "ada", false);
+    assert.deepEqual(written, [{ agent: { max_turns: null }, auxiliary: { compression: longer } }]);
+    config = { agent: { max_turns: 150 }, auxiliary: { compression: longer } };
+    await makeRoomForLongWork(hub.api, "ada", true);
+    config = {
+      agent: { max_turns: 40 },
+      auxiliary: { compression: { timeout: 90, no_progress_timeout: 30 } },
+    };
+    await makeRoomForLongWork(hub.api, "ada", false);
+    assert.equal(written.length, 1, "what somebody chose stands");
   } finally {
     await hub.close();
   }

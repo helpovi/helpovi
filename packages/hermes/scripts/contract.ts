@@ -1341,6 +1341,19 @@ if (unreached.length > 0) await settingsFail(`no plan stop default for ${unreach
 const openTo = await accounts.keepOwnLogins(hub);
 if (openTo.length > 0)
   await settingsFail(`other programs' logins still open to ${openTo.join(", ")}`);
+// Hermes's setup writes a step limit, which goes by writing its default over it.
+const stepLimit = (await hermesSettings.readValues(hub.api, profile, ["agent.max_turns"])).get(
+  "agent.max_turns",
+)?.value;
+await hermesSettings.writeSetting(hub.api, profile, "agent.max_turns", 150);
+await company.makeRoomForLongWork(hub.api, profile, false);
+const roomKeys = ["agent.max_turns", "auxiliary.compression.no_progress_timeout"];
+const room = await hermesSettings.readValues(hub.api, profile, roomKeys);
+const [stepsLeft, summaryWait] = roomKeys.map((key) => room.get(key)?.value);
+if (stepsLeft !== null || typeof summaryWait !== "number")
+  await settingsFail(`long work is still cut short: ${JSON.stringify([stepsLeft, summaryWait])}`);
+if (stepLimit !== null && stepLimit !== 150)
+  await hermesSettings.writeSetting(hub.api, profile, "agent.max_turns", stepLimit);
 const found = await accounts.readAccounts(hub);
 const anthropicKey = Object.values(found.env).some((v) => v.provider === "anthropic" && v.is_set);
 const botList = await botModels.botModelOptions(hub, profile);

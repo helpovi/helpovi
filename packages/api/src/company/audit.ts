@@ -1176,6 +1176,19 @@ export async function recordSettingChange(
   );
 }
 
+/** The Bots whose Hermes setting `key` somebody changed in Helpovi. */
+export async function botsWithSetting(
+  db: Pick<Database, "selectDistinct">,
+  key: string,
+): Promise<Set<string>> {
+  const rows = await db
+    .selectDistinct({ subjectId: auditEntry.subjectId })
+    .from(auditEntry)
+    .where(eq(auditEntry.subject, HERMES_SETTING));
+  const settings = rows.map(({ subjectId }) => settingOf(subjectId));
+  return new Set(settings.filter((each) => each.key === key).map(({ botId }) => botId));
+}
+
 /** Records a repair of a setting Hermes found fault with. Its undo puts that value back unchecked. */
 export async function recordSettingRepair(
   db: Database,

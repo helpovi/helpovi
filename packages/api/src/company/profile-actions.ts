@@ -413,6 +413,7 @@ export async function atProfile(
       await company.joinCompanySkills(hub, profile, action.reviewer, original?.name);
       await company.noHermesSuggestions(hub.api, profile);
       await company.widenSkillIndex(hub, profile);
+      await company.makeRoomForLongWork(hub.api, profile, false);
       await company.keepGuide(hub, profile);
       await profiles.refreshPromptsAfterSave(hub, profile);
       return { op, on: await helpoviPlugin.isEnabled(hub, profile) };
