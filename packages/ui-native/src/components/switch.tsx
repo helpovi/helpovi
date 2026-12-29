@@ -20,11 +20,13 @@ export function Switch({
   busy?: boolean;
   testID?: string;
 }) {
+  // Android's knob is wider than its track and lies on the row, so it takes a colour of its own
+  // there: one like the row's would leave half a switch.
+  const android = Platform.OS === "android";
   const [on, off, thumb] = useCSSVariable([
-    "--color-accent",
+    android ? "--color-ink-3" : "--color-accent",
     "--color-fill-3",
-    // The knob of a switch that is off has to show on its faint track in the dark too.
-    checked ? "--color-elevated" : "--color-ink-3",
+    android ? (checked ? "--color-accent" : "--color-ink-3") : "--color-elevated",
   ]);
   return (
     // iOS sets its switch at the start of a row unless something holds it.
@@ -39,7 +41,7 @@ export function Switch({
         accessibilityState={{ checked, busy, disabled: disabled || busy }}
         trackColor={{ true: String(on), false: String(off) }}
         ios_backgroundColor={String(off)}
-        thumbColor={checked || Platform.OS === "android" ? String(thumb) : undefined}
+        thumbColor={checked || android ? String(thumb) : undefined}
       />
     </View>
   );
