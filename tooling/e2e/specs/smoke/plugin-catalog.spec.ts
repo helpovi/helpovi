@@ -52,10 +52,14 @@ test("an owner searches the catalog, opens a plugin from a Bot's page and reads 
   };
   await detail(page);
   await capture("plugin-detail", detail);
-  await page.locator("dialog [data-action=install-plugin]").first().click();
-  await expect(page.locator("dialog").getByRole("alert")).toContainText("It reads your keys.", {
-    timeout: 30_000,
-  });
+  await page.locator("#plugin-all-bots").getByRole("switch").click();
+  // Every Bot was asked for, so more than one says why.
+  const refusals = page
+    .locator("dialog")
+    .getByRole("alert")
+    .filter({ hasText: "It reads your keys." });
+  await expect(refusals.nth(1)).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("#plugin-all-bots").getByRole("switch")).not.toBeChecked();
 });
 
 test("the Installed list switches between Bots' plugins and opens a plugin's options", async ({

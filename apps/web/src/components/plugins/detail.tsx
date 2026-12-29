@@ -32,7 +32,7 @@ type Installs = ReturnType<typeof usePluginInstalls>;
 /** Longer descriptions fold, so the Bots under them stay in reach. */
 const FOLDS_FROM = 420;
 
-/** A plugin of the catalog in a sheet: what it is, and each Bot with its install, switch or options. */
+/** A plugin of the catalog in a sheet: what it is, a switch for each Bot and one for all of them. */
 export function PluginDetailSheet({
   name,
   first,
@@ -247,53 +247,96 @@ function PluginBots({
       ? t("abilities.plugins.store.ownerOnly")
       : t("plugins.consent");
 
+  const each = sorted.map(({ botId, plugins }) => {
+    const bot = rows.find((row) => row.id === botId)?.bot;
+    const has = pluginFrom(plugin.name, plugins);
+    const install = installs.of(botId, plugin.name);
+    const running = !has && install !== undefined && !install.failed;
+    // The catalog knows this server's system; a Bot on another computer may run it.
+    const wrongSystem = !plugin.runsHere && (bot?.machine?.primary ?? true);
+    return {
+      botId,
+      plugins,
+      bot,
+      has,
+      install,
+      running,
+      wrongSystem,
+      on: has ? has.on : running,
+      busy: running || (has !== undefined && pending(botId, has.name)),
+      // Turning it on installs it first where the Bot does not have it.
+      can: owner && (has !== undefined || (plugins !== null && !plugin.tooNew && !wrongSystem)),
+    };
+  });
+  const change = ({ botId, has }: (typeof each)[number], on: boolean) => {
+    if (has) turn(botId, has.name, on);
+    else if (on) void installs.start(botId, plugin);
+  };
+  const able = each.filter((row) => row.can);
+  const onCount = each.filter((row) => row.on).length;
+
   return (
-    <ListGroup title={t("plugins.bots")} footer={note}>
-      {sorted.map(({ botId, plugins }) => {
-        const bot = rows.find((row) => row.id === botId)?.bot;
-        const machine = machines.get(botId);
-        const name = machine?.botName ?? botName(botId);
-        const has = pluginFrom(plugin.name, plugins);
-        const install = installs.of(botId, plugin.name);
-        const running = install !== undefined && !install.failed;
-        // The catalog knows this server's system; a Bot on another computer may run it.
-        const wrongSystem = !plugin.runsHere && (bot?.machine?.primary ?? true);
-        let state: ReactNode;
-        if (has) state = t(has.on ? "plugins.on" : "plugins.off");
-        else if (plugins === null) state = t("plugins.offline");
-        else if (running) state = t("plugins.installing");
-        else if (install?.failed)
-          state = (
-            <span role="alert" className="text-danger">
-              {install.why ? (
-                <>
-                  {t("abilities.plugins.store.refused", { reason: "" }).trim()}{" "}
-                  <span lang="en" className="[overflow-wrap:anywhere]">
-                    {install.why}
-                  </span>
-                </>
-              ) : (
-                t("abilities.plugins.store.installFailed")
-              )}
-            </span>
-          );
-        else if (wrongSystem) state = t("plugins.wrongSystem");
-        return (
+    <>
+      {each.length > 1 ? (
+        <ListGroup footer={note}>
           <Row
-            key={botId}
-            id={`plugin-bot-${botId}`}
-            wrap
-            icon={
-              <span data-tile className="flex-none">
-                <BotFace botId={botId} hue={hueForBot(bot ?? { id: botId })} size={32} />
-              </span>
-            }
-            title={name}
-            subtitle={state}
+            id="plugin-all-bots"
+            title={t("plugins.allBots")}
+            subtitle={t("plugins.onCount", { count: onCount, total: each.length })}
             trailing={
-              has ? (
+              <Switch
+                checked={able.length > 0 && able.every((row) => row.on)}
+                label={t("plugins.switchAll", { plugin: title })}
+                disabled={able.length === 0}
+                busy={able.some((row) => row.busy)}
+                onCheckedChange={(on) => {
+                  for (const row of able) if (row.on !== on) change(row, on);
+                }}
+              />
+            }
+          />
+        </ListGroup>
+      ) : null}
+      <ListGroup title={t("plugins.bots")} footer={each.length > 1 ? undefined : note}>
+        {each.map((entry) => {
+          const { botId, plugins, bot, has, install, running, wrongSystem } = entry;
+          const machine = machines.get(botId);
+          const name = machine?.botName ?? botName(botId);
+          let state: ReactNode;
+          if (has) state = t(has.on ? "plugins.on" : "plugins.off");
+          else if (plugins === null) state = t("plugins.offline");
+          else if (running) state = t("plugins.installing");
+          else if (install?.failed)
+            state = (
+              <span role="alert" className="text-danger">
+                {install.why ? (
+                  <>
+                    {t("abilities.plugins.store.refused", { reason: "" }).trim()}{" "}
+                    <span lang="en" className="[overflow-wrap:anywhere]">
+                      {install.why}
+                    </span>
+                  </>
+                ) : (
+                  t("abilities.plugins.store.installFailed")
+                )}
+              </span>
+            );
+          else if (wrongSystem) state = t("plugins.wrongSystem");
+          return (
+            <Row
+              key={botId}
+              id={`plugin-bot-${botId}`}
+              wrap
+              icon={
+                <span data-tile className="flex-none">
+                  <BotFace botId={botId} hue={hueForBot(bot ?? { id: botId })} size={32} />
+                </span>
+              }
+              title={name}
+              subtitle={state}
+              trailing={
                 <span className="flex items-center gap-1">
-                  {owner ? (
+                  {has && owner ? (
                     <IconButton
                       data-action="plugin-options"
                       label={t("abilities.plugins.manage", { plugin: title })}
@@ -303,30 +346,18 @@ function PluginBots({
                     </IconButton>
                   ) : null}
                   <Switch
-                    checked={has.on}
+                    checked={entry.on}
                     label={t("plugins.switch", { plugin: title, name })}
-                    disabled={!owner}
-                    busy={pending(botId, has.name)}
-                    onCheckedChange={(on) => turn(botId, has.name, on)}
+                    disabled={!entry.can}
+                    busy={entry.busy}
+                    onCheckedChange={(on) => change(entry, on)}
                   />
                 </span>
-              ) : plugins === null || !owner ? null : (
-                <Button
-                  data-action="install-plugin"
-                  variant={botId === first ? "primary" : "secondary"}
-                  size="sm"
-                  aria-label={t("plugins.installTo", { plugin: title, name })}
-                  disabled={plugin.tooNew || wrongSystem}
-                  busy={running}
-                  onClick={() => void installs.start(botId, plugin)}
-                >
-                  {t("abilities.plugins.store.install")}
-                </Button>
-              )
-            }
-          />
-        );
-      })}
-    </ListGroup>
+              }
+            />
+          );
+        })}
+      </ListGroup>
+    </>
   );
 }

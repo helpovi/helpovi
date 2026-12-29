@@ -7,7 +7,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { readableName } from "../knowledge/index.ts";
 import { useApi } from "./api.ts";
@@ -176,6 +176,8 @@ export function usePluginInstalls(botName: (botId: string) => string) {
     })),
   });
 
+  // How many Bots took each plugin since its last message: one message for a whole round.
+  const taken = useRef(new Map<string, number>());
   const settle = useEffectEvent(async () => {
     for (const [index, install] of followed.entries()) {
       const read = progress[index];
@@ -191,9 +193,19 @@ export function usePluginInstalls(botName: (botId: string) => string) {
         });
         void queryClient.invalidateQueries({ queryKey: orpc.abilities.tools.queryKey({ input }) });
         drop(install);
+        const count = (taken.current.get(install.name) ?? 0) + 1;
+        const left = queryClient.getQueryData<Install[]>(INSTALLS) ?? NONE;
+        if (left.some((each) => each.name === install.name && !each.failed)) {
+          taken.current.set(install.name, count);
+          continue;
+        }
+        taken.current.delete(install.name);
         tell({
           tone: "success",
-          text: t("plugins.installed", { plugin: install.title, name: botName(install.botId) }),
+          text:
+            count > 1
+              ? t("plugins.installedMany", { plugin: install.title, count })
+              : t("plugins.installed", { plugin: install.title, name: botName(install.botId) }),
         });
       }
     }
