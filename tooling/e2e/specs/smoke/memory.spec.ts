@@ -466,12 +466,14 @@ test("what a person saves in their chat stays theirs until they share a sentence
       });
       await capture("for-you-shares", async (each) => {
         await each.goto("/waiting");
+        await each.locator("[data-suggestions] > button").click(ACT);
         await expect(each.locator("#for-you-shares").getByText(shared).first()).toBeVisible({
           timeout: 60_000,
         });
       });
       const news = page.locator("#for-you-shares");
       await page.goto("/waiting");
+      await page.locator("[data-suggestions] > button").click(ACT);
       await expect(news).not.toContainText("morning shift", { timeout: 60_000 });
       await news
         .locator("[data-share-id]")

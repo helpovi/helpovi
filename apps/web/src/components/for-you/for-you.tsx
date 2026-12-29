@@ -82,6 +82,7 @@ import { RoutineOffers } from "./routine-offers";
 import { DecideAloneOffers } from "./decide-alone";
 import { SendSuggestions } from "./send-trust";
 import { SharedLessons } from "./shared-lessons";
+import { Suggestions } from "./suggestions";
 import { UnsentMessages } from "./unsent-messages";
 import { useWaitItems } from "./use-for-you";
 import { MissedWork, PleaTitle, WorkPleas } from "./work-pleas";
@@ -103,8 +104,8 @@ type Opened = Waits | { type: "decision"; key: string; id: string; view?: Decisi
  * and mail in their name that started nothing; reminders still to come fold under it.
  * Later puts an open item off for this person alone and Remove takes it off their list, as it does a
  * repair, a reached limit, a stopped Bot or an open browser over the list; both fold under the list.
- * What Helpovi proposes and nobody waits on (sending without asking, a routine) stands under it,
- * after what people let their colleagues know, which an owner can take back.
+ * What Helpovi proposes and nobody waits on (sending without asking, a routine) folds under it with
+ * what people let their colleagues know, and neither counts as waiting.
  * A warning follows while the company's spending nears its budget; when nothing waits, neither in
  * the list nor over or under it, the Bots look back happy.
  */
@@ -131,6 +132,7 @@ export function ForYouScreen({ open }: { open?: string }) {
     alone,
     offers,
     shares,
+    proposed,
     reminders,
     unsent,
     mail,
@@ -232,6 +234,7 @@ export function ForYouScreen({ open }: { open?: string }) {
         <DueReminders reminders={reminders.due} />
         <UnsentMessages messages={unsent} />
         <MailNotices notices={mail} />
+        <SharedLessons waiting={shares.waiting} fresh={[]} />
         {decisions.isError || unread ? (
           <LoadError
             message={t("company.hub.waitingError")}
@@ -283,10 +286,12 @@ export function ForYouScreen({ open }: { open?: string }) {
         {nothing || !wide ? <PutOffItems later={later} removed={removed} /> : null}
         {nothing || !wide ? <RemindersAhead reminders={reminders.ahead} /> : null}
         {nothing || !wide ? <BudgetWarning /> : null}
-        <SharedLessons waiting={shares.waiting} fresh={shares.fresh} />
-        <SendSuggestions suggestions={suggestions} />
-        <DecideAloneOffers offers={alone} />
-        <RoutineOffers offers={offers} />
+        <Suggestions count={proposed}>
+          <SharedLessons waiting={[]} fresh={shares.fresh} />
+          <SendSuggestions suggestions={suggestions} />
+          <DecideAloneOffers offers={alone} />
+          <RoutineOffers offers={offers} />
+        </Suggestions>
         <AskLink />
       </div>
     </Page>

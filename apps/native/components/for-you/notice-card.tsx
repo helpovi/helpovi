@@ -101,16 +101,23 @@ export function OwnCard({
   );
 }
 
-/** A quiet line that opens a card of rows under it. */
-export function FoldedRows({
-  label,
-  testID,
-  children,
-}: {
+interface FoldedProps {
   label: string;
   testID?: string;
   children: ReactNode;
-}) {
+}
+
+/** A quiet line that opens a card of rows under it. */
+export function FoldedRows({ children, ...line }: FoldedProps) {
+  return (
+    <Folded {...line}>
+      <ListGroup>{children}</ListGroup>
+    </Folded>
+  );
+}
+
+/** A quiet line that opens what stands under it. */
+export function Folded({ label, testID, children }: FoldedProps) {
   const [open, setOpen] = useState(false);
   return (
     <View testID={testID} className="gap-1">
@@ -126,7 +133,7 @@ export function FoldedRows({
         </Text>
         <Icon icon={open ? ChevronUp : ChevronDown} size={14} tone="ink-2" />
       </Pressable>
-      {open ? <ListGroup>{children}</ListGroup> : null}
+      {open ? children : null}
     </View>
   );
 }

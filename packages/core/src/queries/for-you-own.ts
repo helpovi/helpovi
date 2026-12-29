@@ -24,8 +24,9 @@ import { useMissedRoutines, useWorkPleas } from "./work-pleas.ts";
 
 /**
  * Adds what an owner has to repair, the person's due reminders, their messages and mails that did not go,
- * what colleagues ask of them and what people shared to what waits; a repair that works again only
- * offers to run things. What the person took off their list of these is in `removed` instead.
+ * what colleagues ask of them and a shared sentence that contradicts another to what waits; a repair
+ * that works again only offers to run things. `proposed` counts what nobody waits on: suggestions and
+ * what people shared, which stay out of the count. What the person took off their list of these is in `removed` instead.
  */
 export function useWithOwn<T extends { count: number }>(waiting: T) {
   const { split } = usePutOffs();
@@ -54,16 +55,15 @@ export function useWithOwn<T extends { count: number }>(waiting: T) {
     goals.length +
     missed.length +
     repeats.length +
-    suggestions.length +
-    alone.length +
-    offers.length +
-    shares.count +
+    shares.waiting.length +
     reminders.due.length +
     unsent.length +
     mail.length +
     asked.length;
+  const proposed = suggestions.length + alone.length + offers.length + shares.fresh.length;
   return {
     ...waiting,
+    proposed,
     /** Whether a card of these stands on the page, a repair that works again included. */
     stands: own > 0 || repairs.length > 0,
     repairs,

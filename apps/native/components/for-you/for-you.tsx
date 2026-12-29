@@ -87,6 +87,7 @@ import { RoutineOffers } from "./routine-offers";
 import { SendSuggestions } from "./send-trust";
 import { SharedLessons } from "./shared-lessons";
 import { StalledGoals, StalledGoalTitle } from "./stalled-goals";
+import { Suggestions } from "./suggestions";
 import { UnsentMessages } from "./unsent-messages";
 import { useWaitItems } from "./use-for-you";
 import { MissedWork, PleaTitle, WorkPleas } from "./work-pleas";
@@ -109,8 +110,8 @@ type Open = (key: string | undefined) => void;
  * of the person, the messages they asked to be reminded of, those that could not go at their time
  * and mail in their name that started nothing; reminders still to come fold under it.
  * Later puts an open item off for this person alone and Remove takes it off their list; both fold
- * under the list. What Helpovi proposes and nobody waits on stands under it, after what people let
- * their colleagues know.
+ * under the list. What Helpovi proposes and nobody waits on folds under it with what people let
+ * their colleagues know, and neither counts as waiting.
  * A warning follows while the company's spending nears its budget; when nothing waits, neither in
  * the list nor over or under it, the Bots look back happy.
  */
@@ -241,6 +242,7 @@ export function ForYouScreen({ open, onOpen }: { open?: string; onOpen: Open }) 
       <DueReminders reminders={reminders.due} />
       <UnsentMessages messages={waiting.unsent} />
       <MailNotices notices={waiting.mail} />
+      <SharedLessons waiting={waiting.shares.waiting} fresh={[]} />
       {decisions.isError || unread ? (
         <LoadError
           message={t("company.hub.waitingError")}
@@ -281,10 +283,12 @@ export function ForYouScreen({ open, onOpen }: { open?: string; onOpen: Open }) 
         lists
       )}
       {nothing || !wide ? under : null}
-      <SharedLessons waiting={waiting.shares.waiting} fresh={waiting.shares.fresh} />
-      <SendSuggestions suggestions={waiting.suggestions} />
-      <DecideAloneOffers offers={waiting.alone} />
-      <RoutineOffers offers={waiting.offers} />
+      <Suggestions count={waiting.proposed}>
+        <SharedLessons waiting={[]} fresh={waiting.shares.fresh} />
+        <SendSuggestions suggestions={waiting.suggestions} />
+        <DecideAloneOffers offers={waiting.alone} />
+        <RoutineOffers offers={waiting.offers} />
+      </Suggestions>
       <AskLink />
     </TabPage>
   );

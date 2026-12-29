@@ -12,6 +12,8 @@ export const shell = {
   },
   forYou: {
     title: "For you",
+    suggestions_one: "{{count}} suggestion",
+    suggestions_other: "{{count}} suggestions",
     emptyTitle: "Nothing is waiting for you",
     emptyBody: "When a Bot needs a decision or an answer from you, it shows here.",
     count_one: "{{count}} thing waits for you",

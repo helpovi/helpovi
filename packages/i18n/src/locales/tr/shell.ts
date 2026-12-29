@@ -14,6 +14,8 @@ export const shell: Catalog["shell"] = {
   },
   forYou: {
     title: "Sende",
+    suggestions_one: "{{count}} öneri",
+    suggestions_other: "{{count}} öneri",
     emptyTitle: "Senden bekleyen bir şey yok",
     emptyBody: "Bir Bot senden bir karar ya da cevap beklediğinde burada görürsün.",
     count_one: "Seni bekleyen {{count}} şey var",

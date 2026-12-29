@@ -71,6 +71,9 @@ test("a Bot's questions and plain yeses are counted by week, and five in a row o
   await page.goto(`/bots/${bot}`);
   for (let nth = 2; nth <= 5; nth++) await answer(page, "Oat", nth);
   await page.goto("/waiting");
+  const folded = page.locator("[data-suggestions] > button");
+  await expect(folded).toHaveAttribute("aria-expanded", "false", { timeout: 60_000 });
+  await folded.click();
   const offer = page.locator(`[data-decide-alone][data-bot="${bot}"]`);
   await expect(offer).toHaveCount(1, { timeout: 60_000 });
   await expect(offer).toContainText("Which colour should the cover be?");
