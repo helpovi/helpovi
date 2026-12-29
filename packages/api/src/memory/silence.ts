@@ -15,6 +15,8 @@ const LOST_SHOWS_MS = 24 * 60 * 60_000;
 
 export class MemorySilence {
   private since: number | null = null;
+  /** The failed recall memory is being asked about, so that one slow answer is not an outage. */
+  private doubt: number | null = null;
   /** The last recall that failed, by Bot. */
   private readonly failed = new Map<string, number>();
   /** Turns memory did not take yet, by the Bot and the event's id. */
@@ -31,9 +33,28 @@ export class MemorySilence {
 
   /** A recall for the Bot, answered or not. */
   recalled(botId: string, answered: boolean): void {
-    if (!answered) this.failed.set(botId, this.now());
-    if (answered === (this.since === null)) return;
-    this.since = answered ? null : this.now();
+    if (answered) {
+      this.doubt = null;
+      if (this.since === null) return;
+      this.since = null;
+      this.changed();
+      return;
+    }
+    const at = this.now();
+    this.failed.set(botId, at);
+    if (this.since === null && this.doubt === null) {
+      this.doubt = at;
+      void this.settleDoubt(at);
+    }
+  }
+
+  /** A recall has seconds before its turn; memory is silent only when a patient question fails too. */
+  private async settleDoubt(at: number): Promise<void> {
+    const answers = await this.answers().catch(() => false);
+    if (this.doubt !== at) return;
+    this.doubt = null;
+    if (answers) return;
+    this.since = at;
     this.changed();
   }
 
@@ -47,10 +68,10 @@ export class MemorySilence {
 
   /**
    * Whether a recall for the Bot since `since` failed in a silence that still lasts; null when
-   * memory is silent and no recall of that turn says so.
+   * memory is silent and no recall of that turn says so, or while it is not known yet.
    */
   missed(botId: string, since: number): boolean | null {
-    if (this.since === null) return false;
+    if (this.since === null) return this.doubt === null ? false : null;
     return (this.failed.get(botId) ?? 0) >= since ? true : null;
   }
 

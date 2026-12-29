@@ -4,6 +4,18 @@ import { test } from "node:test";
 import type { MemoryStanding } from "../schemas/missing-parts";
 import { MemorySilence } from "./silence";
 
+const settled = () => new Promise((resolve) => setImmediate(resolve));
+
+test("one recall that was too slow is no outage while memory answers", async () => {
+  const silence = new MemorySilence(async () => true);
+  const heard: MemoryStanding[] = [];
+  silence.subscribe("ada", (standing) => heard.push(standing));
+  silence.recalled("ada", false);
+  await settled();
+  assert.deepEqual(heard, []);
+  assert.equal(silence.missed("ada", 0), false);
+});
+
 test("an outage is told once and ends by itself when memory answers again", async () => {
   let answers = false;
   let now = 1_000;
@@ -14,6 +26,8 @@ test("an outage is told once and ends by itself when memory answers again", asyn
   const heard: MemoryStanding[] = [];
   silence.subscribe("ada", (standing) => heard.push(standing));
   silence.recalled("ada", false);
+  assert.equal(silence.missed("ada", 500), null, "nothing is said before memory was asked again");
+  await settled();
   now = 2_000;
   silence.recalled("bora", false);
   await silence.look();

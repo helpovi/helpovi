@@ -3,6 +3,7 @@ export {
   Honcho,
   HonchoError,
   HonchoPulse,
+  isOutage,
   HonchoUnreachable,
   checkWorkspaceKey,
   createWorkspaceKey,

@@ -101,6 +101,20 @@ test("a fact opens no line of its own and closes no quote in a Bot's prompt", ()
   assert.deepEqual(cards.split("\n").slice(1), ["The company:", line]);
 });
 
+test("the calls of one recall that time out together are one slow moment", async () => {
+  const pulse = new HonchoPulse();
+  const honcho = new Honcho({ url: "http://honcho", key: "k" }, "w", {
+    pulse,
+    fetch: async () => new Response("", { status: 500 }),
+  });
+  const recall = () => Promise.allSettled(Array.from({ length: 5 }, () => honcho.check()));
+  await recall();
+  await recall();
+  assert.equal(pulse.silentSince, null);
+  await recall();
+  assert.ok(pulse.silentSince, "three recalls in a row are an outage");
+});
+
 test("a call that left nothing behind is tried twice, and one that may have is not", async () => {
   const pulse = new HonchoPulse();
   let calls = 0;

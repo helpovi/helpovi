@@ -7,7 +7,9 @@ import { company, fromMessagingApp, type HermesHub } from "@helpovi/hermes";
 import {
   Honcho,
   HonchoPulse,
+  isOutage,
   MemoryService,
+  peerOf,
   sessionOf,
   type ActiveSession,
   type MemoryRef,
@@ -185,11 +187,27 @@ const askAgain = (
       () => false,
     );
 
-/** Whether memory answers now. Memory that is off is not silent, so it counts as answering. */
+/** A search embeds its words first, which a cold or busy model may take several seconds for. */
+const SEARCH_LOOK_MS = 10_000;
+
+/**
+ * Whether memory answers a search now, as a recall needs it: a Honcho whose embedding model fails
+ * still lists its peers. Memory that is off is not silent, so it counts as answering.
+ */
 export async function memoryAnswers(db: Pick<Database, "select">): Promise<boolean> {
   const [row, spaces] = await Promise.all([readMemoryRow(db), readMemorySpaces(db)]);
   const own = ownSpaces(spaces);
-  return !row?.enabled || !own || askAgain(db, row, own.private);
+  if (!row?.enabled || !own) return true;
+  const peer = peerOf({ kind: "company" });
+  return new Honcho({ url: row.url, key: own.company.key }, own.company.workspace, {
+    timeoutMs: SEARCH_LOOK_MS,
+    pulse: pulseOf(db, row.url),
+  })
+    .queryConclusions({ query: "Helpovi memory", topK: 1, observer: peer, observed: peer })
+    .then(
+      () => true,
+      (error: unknown) => !isOutage(error),
+    );
 }
 
 /**

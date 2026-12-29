@@ -67,10 +67,22 @@ const SILENT_AFTER = 3;
 export class HonchoPulse {
   private failed = 0;
   private first = 0;
+  /** Calls made before this moment ran beside a failure that counts already. */
+  private counted = 0;
+  private calls = 0;
 
-  heard(answered: boolean): void {
+  /** Marks a call as it starts; `heard` takes the mark back with how it ended. */
+  asked(): number {
+    return ++this.calls;
+  }
+
+  /** A recall asks several memories at once, so calls that fail together are one slow moment. */
+  heard(answered: boolean, call: number): void {
     if (answered) this.failed = 0;
-    else if (this.failed++ === 0) this.first = Date.now();
+    else if (call > this.counted) {
+      if (this.failed++ === 0) this.first = Date.now();
+      this.counted = this.calls;
+    }
   }
 
   /** When Honcho stopped answering, in milliseconds; null while it answers. */
@@ -261,6 +273,7 @@ export class Honcho {
   ): Promise<T> {
     const signal = AbortSignal.timeout(this.options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
     const send = () => this.send(method, path, body, schema, again, signal);
+    const call = this.options.pulse?.asked() ?? 0;
     try {
       const answer = await send().catch(async (error: unknown) => {
         const passing =
@@ -270,10 +283,10 @@ export class Honcho {
         await wait(AGAIN_MS);
         return send();
       });
-      this.options.pulse?.heard(true);
+      this.options.pulse?.heard(true, call);
       return answer;
     } catch (error) {
-      this.options.pulse?.heard(!isOutage(error));
+      this.options.pulse?.heard(!isOutage(error), call);
       throw error;
     }
   }
