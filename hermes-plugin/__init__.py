@@ -1,7 +1,7 @@
 """Helpovi's Hermes plugin: backend routes (dashboard/plugin_api.py) and the tools Bots use."""
 
 from . import actions, api, approvals, bots, budget, changes, chat, company, computer, events, facts, fence, group, guide, meetings, reactions, replies, sends, snapshots, style, teammates, voice
-from . import apart, authority, connections, messages, never, notes, onboarding, own_notes, plans_only, reach, readings, rules, run_notes, scan_requests, secret_requests, settings_offers, sign_ins, sources, standing, trial, turns, work, work_place
+from . import apart, authority, connections, messages, never, notes, onboarding, own_notes, pace, plans_only, reach, readings, rules, run_notes, scan_requests, secret_requests, settings_offers, sign_ins, sources, standing, trial, turns, work, work_place
 
 
 def register(ctx):
@@ -101,11 +101,16 @@ def register(ctx):
     ctx.register_middleware("llm_request", plans_only.gate)
     ctx.register_middleware("llm_request", group.cut)
     ctx.register_middleware("llm_request", readings.watch)
+    # The service a turn runs on, which alone may be asked how the turn goes.
+    ctx.register_middleware("llm_request", pace.watch)
     # What the conversation holds, against which `sends.gate` checks what a send names.
     ctx.register_middleware("llm_request", sources.watch)
     ctx.register_hook("post_compaction", sources.moved)
     # A note that a summary takes out while the turn still runs goes back into the turn's requests.
     ctx.register_middleware("llm_request", notes.keep)
+    # A turn that grows long, goes in circles or only checks is asked whether there is a better way.
+    ctx.register_hook("pre_llm_call", pace.begin)
+    ctx.register_hook("transform_tool_result", pace.looking(ctx.llm, ctx.in_delegated_child))
     # A routine's run hears when it was due if it is late, and how to read its last report.
     ctx.register_hook("pre_llm_call", run_notes.tell)
     # A routine that runs only after changes does not count its own work as one.
