@@ -5,6 +5,7 @@ import { basename, dirname, join, resolve, sep } from "node:path";
 import {
   GATEWAY_CLIENT_PATH,
   HERMES_MIN_VERSION,
+  HERMES_VERSION_TIMEOUT_MS,
   hermesProcessEnv,
   parseVersionOutput,
 } from "@helpovi/hermes/install";
@@ -172,7 +173,7 @@ export async function probe(
   const home = installHome(path.bin) ?? envRoot;
   const result = await run(path.bin, ["--version"], {
     env: hermesProcessEnv({ home: home ?? undefined }),
-    timeoutMs: 30_000,
+    timeoutMs: HERMES_VERSION_TIMEOUT_MS,
   });
   const info = parseVersionOutput(result.stdout);
   const agentDir = info.agentDir ?? null;
@@ -200,7 +201,7 @@ export async function hermesVersion(
 ): Promise<string | null> {
   const result = await run(choice.bin, ["--version"], {
     env: hermesProcessEnv({ home: choice.home ?? undefined, lockDir: choice.lockDir ?? undefined }),
-    timeoutMs: 30_000,
+    timeoutMs: HERMES_VERSION_TIMEOUT_MS,
   });
   return parseVersionOutput(result.stdout).version ?? null;
 }

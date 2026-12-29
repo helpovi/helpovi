@@ -88,6 +88,12 @@ export function parseVersionOutput(stdout: string): HermesVersionInfo {
   return info;
 }
 
+/**
+ * How long `hermes --version` may take. It ends with an update check on the network, which gives up
+ * after a minute and is then remembered; ended sooner, it prints nothing and every try fails again.
+ */
+export const HERMES_VERSION_TIMEOUT_MS = 120_000;
+
 export class HermesNotFoundError extends Error {
   override name = "HermesNotFoundError";
 }
@@ -171,7 +177,7 @@ export async function resolveHermesInstall(env: HermesEnv = process.env): Promis
   try {
     const { stdout } = await run(bin, ["--version"], {
       env: hermesProcessEnv({ home, lockDir }),
-      timeout: 30_000,
+      timeout: HERMES_VERSION_TIMEOUT_MS,
     });
     const info = parseVersionOutput(stdout);
     version = info.version;
