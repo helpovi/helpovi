@@ -75,7 +75,9 @@ export function useChangeText({ botName, money, number, setting: known }: Change
     const name =
       entry.actor.kind === "system"
         ? t("company.changes.server")
-        : (entry.actor.name ?? t("company.changes.someone"));
+        : entry.actor.kind === "bot"
+          ? botName(entry.actor.id)
+          : (entry.actor.name ?? t("company.changes.someone"));
     if (entry.subject === "policy")
       return entry.undoes
         ? t("company.changes.policyUndo", { name })
