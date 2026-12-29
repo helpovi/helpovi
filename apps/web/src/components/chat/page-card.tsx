@@ -124,6 +124,7 @@ const ICONS: Record<AppPageKind, LucideIcon> = {
   routines: AlarmClock,
   "routines-ready": AlarmClock,
   people: Users,
+  "everyones-chats": MessagesSquare,
   "groups-new": Plus,
   group: MessagesSquare,
   bot: MessageCircle,

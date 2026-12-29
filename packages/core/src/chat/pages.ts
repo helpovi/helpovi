@@ -61,6 +61,7 @@ const PAGES = {
   "/routines": "routines",
   "/routines?view=ready": "routines-ready",
   "/people": "people",
+  "/conversations": "everyones-chats",
   "/bring-over": "bring-over",
   "/colleagues": "colleagues",
   "/groups/new": "groups-new",
@@ -69,6 +70,7 @@ const PAGES = {
 /** The pages of one thing, by the pattern of their path; a part is whatever the page itself checks. */
 const THING_PAGES = [
   [/^\/board\/[^/?#\s]+$/, "board-card"],
+  [/^\/conversations(?:\?(?:bot|person)=[^&#\s]+|(?:\/[^/?#\s]+){2})$/, "everyones-chats"],
   [/^\/files\/view\?path=[^&#\s]+$/, "file"],
   [/^\/files\/handed\/[^/?#\s]+$/, "file-handed"],
   [/^\/company\/decisions\/[^/?#\s]+$/, "company-decision"],

@@ -58,6 +58,7 @@ export const PAGE_TITLES = {
   routines: "routines.title",
   "routines-ready": "readyJobs.title",
   people: "people.title",
+  "everyones-chats": "people.chats.title",
   "groups-new": "groups.newTitle",
   group: "chat.pages.group",
   bot: "chat.pages.bot",
