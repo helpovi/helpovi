@@ -53,7 +53,7 @@ export function questionBox({ host, bot, command }: Question, t: Translate) {
       t("device.meaning"),
       t("device.first", { command: apart(shown(command, COMMAND_MOST)) }),
     ].join("\n\n"),
-    buttons: [t("device.refuse"), t("device.allow")],
+    buttons: [t("device.refuse"), t("device.allow"), t("device.allowEvery")],
     defaultId: 0,
     cancelId: 0,
     noLink: true,
@@ -61,7 +61,7 @@ export function questionBox({ host, bot, command }: Question, t: Translate) {
 }
 
 /** `hasty` came too soon to be an answer; `unasked` means that nobody could be asked. */
-export type Verdict = "yes" | "no" | "hasty" | "unasked";
+export type Verdict = "yes" | "every" | "no" | "hasty" | "unasked";
 
 /** One question at a time over all workspaces, each dropped once its `signal` ends. */
 export class Questions {
@@ -84,7 +84,7 @@ export class Questions {
       // A box that closed with its question gives the button for closing, which nobody pressed.
       if (signal.aborted || button === null) return "unasked";
       if (this.now() - from < TOO_SOON_MS) return "hasty";
-      return button === 1 ? "yes" : "no";
+      return button === 1 ? "yes" : button === 2 ? "every" : "no";
     });
     this.last = asked.catch(() => undefined);
     return asked.catch(() => "unasked");

@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import type { Standing } from "../../shared/computer.ts";
 import { isProvenOrigin } from "@helpovi/core/server-address";
-import type { Asked, Consents } from "./consent.ts";
+import { EVERY_BOT, type Asked, type Consents } from "./consent.ts";
 import { runCommand, type RunningCommand } from "./executor.ts";
 import {
   DeviceLink,
@@ -199,15 +199,21 @@ export class DeviceWorkspace {
   setAllowed(botId: string, allowed: boolean): void {
     const account = allowed && this.link.refusal() !== null ? null : (this.account ?? this.person);
     if (account === null) return;
+    if (botId === EVERY_BOT && !allowed) {
+      this.options.consents.askAgain(this.asked(botId, account));
+      this.options.changed();
+      return;
+    }
     this.answer(this.asked(botId, account), allowed);
     if (!allowed)
       for (const turn of this.turns.values()) if (turn.botId === botId) turn.end.abort();
   }
 
   private answer(about: Asked, allowed: boolean): void {
-    if (this.options.consents.answer(about) === allowed) return;
+    if (this.options.consents.own(about) === allowed) return;
     this.options.consents.set(about, allowed);
-    this.unreported.set(about.bot, allowed);
+    // The workspace hears of each Bot as it first works here, also under a yes for every Bot.
+    if (about.bot !== EVERY_BOT) this.unreported.set(about.bot, allowed);
     this.report();
     this.options.changed();
   }
@@ -340,6 +346,7 @@ export class DeviceWorkspace {
     }
     if (this.options.consents.answer(about) !== true)
       return { denied: true, reason: "The person has not allowed this Bot on this computer" };
+    this.answer(about, true);
     const grant = randomBytes(32).toString("hex");
     this.grants.set(grant, { turn, command });
     return {
@@ -368,8 +375,10 @@ export class DeviceWorkspace {
     if (signal.aborted) return;
     if (verdict === "no") this.answer(about, false);
     // A rule that grew old while the box was up allows no yes.
-    else if (verdict === "yes" && this.link.refusal() === null) this.answer(about, true);
-    else turn.refused = true;
+    else if ((verdict === "yes" || verdict === "every") && this.link.refusal() === null) {
+      if (verdict === "every") this.answer({ ...about, bot: EVERY_BOT }, true);
+      this.answer(about, true);
+    } else turn.refused = true;
   }
 
   private async exec(asked: DeviceRequest, permit: AbortSignal) {

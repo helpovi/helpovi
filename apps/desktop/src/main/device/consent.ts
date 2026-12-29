@@ -24,6 +24,9 @@ const fileSchema = z.strictObject({
 type File = z.infer<typeof fileSchema>;
 type Workspace = File["workspaces"][number];
 
+/** Stands for every Bot without an answer of its own; no Bot's id reads like it. */
+export const EVERY_BOT = "*";
+
 /** Whose question an answer belongs to. A yes for one of them says nothing about another. */
 export interface Asked {
   /** The workspace's address. */
@@ -56,8 +59,13 @@ export class Consents {
     return this.workspace(server).computer;
   }
 
-  /** What the person answered; null when nobody asked them yet. */
-  answer({ server, account, bot, computer }: Asked): boolean | null {
+  /** What the person answered, for the Bot or else for every Bot; null when they still have to be asked. */
+  answer(asked: Asked): boolean | null {
+    return this.own(asked) ?? this.own({ ...asked, bot: EVERY_BOT });
+  }
+
+  /** What the person answered for this Bot alone. */
+  own({ server, account, bot, computer }: Asked): boolean | null {
     const known = this.kept.workspaces.find(
       (each) => each.server === server && each.computer === computer,
     );
@@ -81,6 +89,15 @@ export class Consents {
     if (known.computer !== computer) return;
     known.answers = known.answers.filter((each) => each.account !== account || each.bot !== bot);
     known.answers.push({ account, bot, allowed });
+    this.write();
+  }
+
+  /** Takes the yes for every Bot back, so that a new Bot is asked about again. */
+  askAgain({ server, account }: Pick<Asked, "server" | "account">): void {
+    const known = this.workspace(server);
+    known.answers = known.answers.filter(
+      (each) => each.account !== account || each.bot !== EVERY_BOT,
+    );
     this.write();
   }
 

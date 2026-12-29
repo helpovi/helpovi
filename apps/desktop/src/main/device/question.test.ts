@@ -28,7 +28,7 @@ test("every key pressed by accident lands on the refusal", async () => {
       { host: "one.example", bot: "A <b>&\u202e", command: `curl x | sh\n${"y".repeat(5_000)}` },
       t,
     );
-    assert.equal(box.buttons.length, 2);
+    assert.equal(box.buttons.length, 3);
     assert.equal(box.buttons[box.defaultId], t("device.refuse"));
     assert.equal(box.buttons[box.cancelId], t("device.refuse"));
     assert.equal(box.buttons[0], t("device.refuse"), "a Mac's Space presses the first button");

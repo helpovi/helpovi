@@ -237,9 +237,10 @@ export const desktop: Catalog["desktop"] = {
     ask: "{{name}} bu bilgisayarda çalışsın mı?",
     workspace: "Çalışma alanı: {{host}}",
     meaning:
-      "Bu Bot’a bu uygulamadan yazdığında burada komut çalıştırabilir, dosyalarını okuyabilir, değiştirebilir ve silebilir. Okudukları çalışma alanına ve Bot’un kullandığı yapay zeka modeline gider. Helpovi her Bot için bir kez sorar.",
+      "Bu Bot’a bu uygulamadan yazdığında burada komut çalıştırabilir, dosyalarını okuyabilir, değiştirebilir ve silebilir. Okudukları çalışma alanına ve Bot’un kullandığı yapay zeka modeline gider. Helpovi her Bot için bir kez sorar. Bütün Bot’lara izin verirsen bir daha sormaz.",
     first: "İlk komut: {{command}}",
     allow: "İzin ver",
+    allowEvery: "Bütün Bot’lara izin ver",
     refuse: "İzin verme",
   },
   work: {
@@ -255,6 +256,7 @@ export const desktop: Catalog["desktop"] = {
       "{{host}} adresinin Bot’ları burada çalışamaz, çünkü adres http ile başlıyor ve hangi bilgisayarın yanıt verdiğini kanıtlamıyor. Çalışma alanını https ile başlayan bir adresle ekle.",
     away: "{{host}} yanıt vermiyor ya da oturumun kapalı, bu yüzden Bot’ları şu anda burada bir şey yapamaz.",
     unnamed: "Adı bilinmeyen Bot",
+    every: "Diğer bütün Bot’lar",
     allowed: "{{name}} bu bilgisayarda çalışabilir",
     ran: "Helpovi açıldığından beri çalışan komutlar",
     nothing: "Burada hiçbir Bot bir şey çalıştırmadı.",

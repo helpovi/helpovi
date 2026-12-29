@@ -240,9 +240,10 @@ export const desktop = {
     ask: "Let {{name}} work on this computer?",
     workspace: "Workspace: {{host}}",
     meaning:
-      "When you write to this Bot from this app, it can run commands here and read, change and delete your files. What it reads goes to the workspace and to the AI model the Bot uses. Helpovi asks once for each Bot.",
+      "When you write to this Bot from this app, it can run commands here and read, change and delete your files. What it reads goes to the workspace and to the AI model the Bot uses. Helpovi asks once for each Bot, or never again if you allow every Bot.",
     first: "First command: {{command}}",
     allow: "Allow",
+    allowEvery: "Allow every Bot",
     refuse: "Don't allow",
   },
   work: {
@@ -258,6 +259,7 @@ export const desktop = {
       "Bots of {{host}} can't work here, because its address starts with http and does not prove which computer answers. Add the workspace with an address that starts with https.",
     away: "{{host}} does not answer or you are signed out, so its Bots can do nothing here now.",
     unnamed: "Bot with an unknown name",
+    every: "Every other Bot",
     allowed: "{{name}} may work on this computer",
     ran: "Commands since Helpovi opened",
     nothing: "No Bot has run anything here.",

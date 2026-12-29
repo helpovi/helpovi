@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { Consents } from "./consent.ts";
+import { Consents, EVERY_BOT } from "./consent.ts";
 import type { DeviceAnswer } from "./link.ts";
 import { markDigest, Marks } from "./marks.ts";
 import { Questions } from "./question.ts";
@@ -232,6 +232,32 @@ test("a person's yes lets one Bot's turn run commands, and is asked for once", a
   assert.ok(await grant(await turn()));
   assert.equal(state.boxes.length, 1, "one question for each Bot");
   assert.ok(await grant(await turn({ botId: "bora", topic: null })));
+  assert.equal(state.boxes.length, 2);
+});
+
+test("a yes for every Bot asks about none, and leaves a Bot turned off alone", async (t) => {
+  const { grant, reports, rule, say, state, turn, workspace } = await computer(t, { button: 2 });
+  await rule();
+  assert.ok(await grant(await turn()));
+  assert.ok(await grant(await turn({ botId: "bora", topic: null })));
+  assert.equal(state.boxes.length, 1);
+  assert.deepEqual(
+    reports,
+    ["ada", "bora"].map((botId) => ({ botId, allowed: true })),
+    "each Bot is recorded as it first works here",
+  );
+  workspace.setAllowed("bora", false);
+  const bora = { botId: "bora", topic: null };
+  const mark = workspace.mark(bora, window)?.mark;
+  const said = await say({ type: "confirm", mark, ...bora });
+  assert.deepEqual("result" in said && said.result, { confirmed: false });
+
+  // Turned off, it stands for no new Bot, and a Bot already recorded keeps its own yes.
+  workspace.setAllowed(EVERY_BOT, false);
+  assert.ok(await grant(await turn()));
+  assert.equal(state.boxes.length, 1);
+  state.button = 0;
+  assert.equal(await grant(await turn({ botId: "cem", topic: null })), "");
   assert.equal(state.boxes.length, 2);
 });
 

@@ -25,7 +25,7 @@ import { Press } from "../../shared/press.ts";
 import { companyClient, type SessionFetch } from "../follower.ts";
 import type { Company } from "../state.ts";
 import type { Strings } from "../strings.ts";
-import { Consents, machineName } from "./consent.ts";
+import { Consents, EVERY_BOT, machineName } from "./consent.ts";
 import { commandEnvironment } from "./environment.ts";
 import { killAllNow } from "./executor.ts";
 import { hermesHomes, runsHere } from "./homes.ts";
@@ -174,7 +174,7 @@ class Devices {
   }
 
   private state(): ComputerState {
-    const { language, computerStrings } = this.shell.strings();
+    const { language, computerStrings, t } = this.shell.strings();
     const followed = [...this.followed];
     const hostOf = (server: string) => new URL(server).host;
     const nameIn = (names: Map<string, string> | undefined, bot: string) => names?.get(bot) ?? null;
@@ -186,9 +186,11 @@ class Devices {
         id,
         host: hostOf(server),
         standing: workspace.standing(),
-        bots: workspace
-          .answers()
-          .map(({ bot, allowed }) => ({ id: bot, name: nameIn(names, bot), allowed })),
+        bots: workspace.answers().map(({ bot, allowed }) => ({
+          id: bot,
+          name: bot === EVERY_BOT ? t("work.every") : nameIn(names, bot),
+          allowed,
+        })),
       })),
       running: this.runs.running,
       runs: this.runs.read().map(({ id, at, server, bot, command, scripts, result }) => ({
