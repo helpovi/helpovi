@@ -1,5 +1,5 @@
 import type { AppRouterClient } from "@helpovi/api/routers/index";
-import { MARKED_UNREAD, type SeenMarks } from "@helpovi/api/schemas/seen";
+import { newsAt, type SeenMarks } from "@helpovi/api/schemas/seen";
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 
 import { SeenStore } from "../seen.ts";
@@ -54,17 +54,19 @@ export function useNewSince(client: AppRouterClient, chat: string | null): numbe
 }
 
 /**
- * Opening a topic takes off the mark its person set by hand. A topic has no other mark, because its
- * list says when each last moved and which one works.
+ * Opening a topic takes off its unread mark, and so does being in it when a reply comes. One the
+ * person marks by hand while it is open stays marked, because it did not open again.
  */
 export function useOpenedTopic(client: AppRouterClient, topic: string | null): void {
   const { marks, store } = useSeen(client);
-  const marked = topic !== null && marks?.[topic] === MARKED_UNREAD;
+  const mark = topic === null ? undefined : marks?.[topic];
+  const marked = mark !== undefined && mark < 0;
+  const news = newsAt(mark);
   const opened = useRef<string | null>(null);
   const known = marks !== null;
   useEffect(() => {
-    if (!known || opened.current === topic) return;
+    if (!known || (opened.current === topic && news === null)) return;
     opened.current = topic;
     if (topic !== null && marked) store.read(topic, 0);
-  }, [store, topic, marked, known]);
+  }, [store, topic, marked, news, known]);
 }

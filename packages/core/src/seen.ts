@@ -73,7 +73,7 @@ export class SeenStore {
   /** The conversation opens as it stands at `at`. One marked as unread by hand has lost its place. */
   open(chat: string, at: number): void {
     const seen = this.marks?.[chat];
-    if (seen !== undefined && seen !== MARKED_UNREAD && seen < at) this.since.set(chat, seen);
+    if (seen !== undefined && seen >= 0 && seen < at) this.since.set(chat, seen);
     else this.since.delete(chat);
     this.read(chat, at);
   }

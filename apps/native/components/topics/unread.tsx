@@ -1,14 +1,14 @@
-import { MARKED_UNREAD } from "@helpovi/api/schemas/seen";
 import { topicView } from "@helpovi/api/schemas/topic-id";
 import type { Topic } from "@helpovi/api/schemas/topics";
+import { unreadKey } from "@helpovi/core";
 import { View } from "react-native";
 
 import { useShell } from "@/components/shell/shell-context";
 
-/** Whether the person marked a topic of the Bot as unread and has not opened it since. */
-export function useMarkedUnread(botId: string): (topic: Topic) => boolean {
+/** What the unread mark of a topic of the Bot is called, until the person opens it; null for none. */
+export function useTopicUnread(botId: string): (topic: Topic) => ReturnType<typeof unreadKey> {
   const { seen } = useShell().roster;
-  return (topic) => seen[topicView(botId, topic.id)] === MARKED_UNREAD;
+  return (topic) => unreadKey(seen[topicView(botId, topic.id)]);
 }
 
 /** Beside the name of such a topic, whose row says the same in its label. */

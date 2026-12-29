@@ -58,7 +58,8 @@ export function useRowTopicList(
     ...(opens ? {} : { staleTime: OTHERS_STALE_MS }),
   });
   const chats = row.now.work.filter((work) => work.kind === "chat");
-  const atWork = reachable ? JSON.stringify(chats.map((work) => work.title)) : null;
+  // What works there and what was said there both change the list.
+  const atWork = reachable ? JSON.stringify([chats.map((work) => work.title), row.news]) : null;
   const before = useRef(atWork);
   useEffect(() => {
     if (atWork === null || before.current === atWork) return;

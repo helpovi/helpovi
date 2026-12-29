@@ -35,6 +35,7 @@ import { GroupRowView } from "./group-row";
 import { RosterMachines } from "./machines";
 import { NestRails, RAIL, rowPlace, TeamLine } from "./nest";
 import { RosterRowView, UnreadMark, type Density } from "./row";
+import { useRowChat } from "./row-chat";
 import { RowTopics } from "./row-topics";
 import { EmptySection, SectionHead, SectionNameField } from "./section";
 import { useRowTopics } from "./use-row-topics";
@@ -349,6 +350,7 @@ function FacesList({
   const { t } = useTranslation();
   const { roster, selectedId } = useShell();
   const machines = useContext(RosterMachines);
+  const chatOf = useRowChat();
   const title = (row: RosterRow) => {
     const machine = machines.get(row.id);
     return machine ? [machine.botName, machine.status].filter(Boolean).join(" · ") : row.bot.name;
@@ -362,8 +364,7 @@ function FacesList({
         item.kind === "row" ? (
           <li key={item.row.id}>
             <Link
-              to="/bots/$botId"
-              params={{ botId: item.row.id }}
+              {...chatOf(item.row)}
               aria-current={item.row.id === selectedId ? "page" : undefined}
               aria-label={title(item.row)}
               title={title(item.row)}

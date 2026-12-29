@@ -1,7 +1,8 @@
 import type { CompanySource } from "../company/installations";
 import { createHash, randomUUID } from "node:crypto";
 
-import { readConversationsWith } from "@helpovi/auth/conversations";
+import { holderOf, readConversationsWith } from "@helpovi/auth/conversations";
+import { readSharedOne } from "@helpovi/auth/shared-conversations";
 import type { Database } from "@helpovi/db";
 import { openOwner } from "@helpovi/auth/people";
 import { session, user } from "@helpovi/db/schema/auth";
@@ -23,6 +24,7 @@ import { hearsOf } from "../access/filters";
 import { activeBinding, BindingError } from "../company/bindings";
 import { personZone, serverZone } from "../company/clock";
 import { openRooms } from "../company/rooms";
+import { seenDesk } from "../company/seen";
 import { watchHermes, type Moment, type ReplyMoment } from "../live/watch";
 import { conversationPlace } from "../schemas/conversation";
 import { groupView } from "../schemas/group-id";
@@ -461,7 +463,7 @@ export class Notifier {
     this.sweep.unref?.();
   }
 
-  /** Starts watching Hermes when some device wants telling. */
+  /** Starts watching Hermes when somebody is signed in. */
   start(): Promise<void> {
     return this.reconcile();
   }
@@ -1026,6 +1028,7 @@ export class Notifier {
       this.forgetExpired();
       const event = eventOf(moment);
       if (event && this.received.has(event)) return;
+      if ((await this.markTopic(fact)) && event) this.received.set(event, this.now());
       // Before the devices are looked up: a call needs an open app, not a device signed up for notes.
       await this.calls.consider(
         ask ? moment.key : (event ?? randomUUID()),
@@ -1056,6 +1059,29 @@ export class Notifier {
         if (audience) await this.send(notice, userId, audience.to, ask);
       }
     });
+  }
+
+  /**
+   * Marks a topic as unread for each reader who does not have it in front, whatever their devices
+   * hear, so every open app shows where the newest reply is. Returns whether `fact` is of a topic.
+   */
+  private async markTopic(fact: NoteFact): Promise<boolean> {
+    if ((fact.kind !== "reply" && fact.kind !== "replyFailed") || fact.topic === undefined)
+      return false;
+    const { db } = this.options;
+    const { botId, topic } = fact;
+    const holder = await holderOf(db, botId, topic);
+    const readers = holder
+      ? [holder]
+      : ((await readSharedOne(db, topic))?.people ?? []).map(({ id }) => id);
+    const view = topicView(botId, topic);
+    for (const userId of readers) {
+      if (!(await this.hears(userId, fact))) continue;
+      await this.refreshPresence(userId);
+      if (this.presence.viewers(userId, view).length > 0) continue;
+      await seenDesk(db).news(userId, view, this.now());
+    }
+    return true;
   }
 
   /** A decision's reminder still kept for later has nothing left to say once it is answered. */
@@ -1446,24 +1472,22 @@ export class Notifier {
 
   // ── Watching ──────────────────────────────────────────────────────────────
 
-  /** Watches Hermes while some device is on or somebody lets Bots call, and lets go of it otherwise. */
+  /**
+   * Watches Hermes while anybody is signed in, and lets go of it otherwise: replies in topics are
+   * marked as unread for people whose devices take no notes too.
+   */
   private async reconcile(): Promise<void> {
     if (this.stopped) return;
     const { db } = this.options;
-    const wanted = await Promise.all([
-      db
-        .select({ id: notificationDevice.id })
-        .from(notificationDevice)
-        .innerJoin(session, registeredSession(this.now()))
-        .where(eq(notificationDevice.enabled, true))
-        .limit(1),
-      db
-        .select({ id: notificationSetting.userId })
-        .from(notificationSetting)
-        .where(eq(notificationSetting.calls, true))
-        .limit(1),
-    ]).catch(() => []);
-    const any = wanted.some((rows) => rows.length > 0);
+    const signedIn = await db
+      .select({ id: session.id })
+      .from(session)
+      .where(gt(session.expiresAt, new Date(this.now())))
+      .limit(1)
+      .catch(() => null);
+    // Unknown for now: whatever runs goes on until the next sweep.
+    if (signedIn === null) return;
+    const any = signedIn.length > 0;
     if (any && !this.watcher) {
       this.starting ??= this.startWatcher().finally(() => {
         this.starting = null;

@@ -34,6 +34,7 @@ export const roster: Catalog["roster"] = {
     empty: "Henüz mesaj yok",
     unreachable: "Bu Bot’a ulaşılamıyor",
     failed: "Son cevap tamamlanamadı",
+    topicReply: "Bir konuda yeni cevap var",
     carriesOn: "Sınır doldu, devam edeceği saat: {{time}}",
   },
   doing: {

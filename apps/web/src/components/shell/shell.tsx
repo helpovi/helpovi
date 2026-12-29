@@ -51,6 +51,7 @@ import { NotificationsLayer } from "@/components/notifications/layer";
 import { PageProofsLayer } from "@/components/page-proofs/layer";
 import { PaletteLayer } from "@/components/palette/layer";
 import { applePlatform } from "@/components/palette/state";
+import { useRowChat } from "@/components/roster/row-chat";
 import { useIconTarget } from "@/components/topics/icon-target";
 import { useAccountAppearance } from "@/components/settings/account-appearance";
 import { useLanguage } from "@/components/settings/preferences";
@@ -595,8 +596,9 @@ function useBotKeys(roster: RosterState, layout: RosterLayout, selectedId: strin
       ),
     [roster.rows, layout, selectedId],
   );
-  const latest = useRef({ order, selectedId });
-  latest.current = { order, selectedId };
+  const chatOf = useRowChat();
+  const latest = useRef({ order, selectedId, chatOf });
+  latest.current = { order, selectedId, chatOf };
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -612,12 +614,12 @@ function useBotKeys(roster: RosterState, layout: RosterLayout, selectedId: strin
         applePlatform,
       );
       if (place !== null) {
-        const target = latest.current.order[place - 1]?.id;
+        const target = latest.current.order[place - 1];
         if (!target || document.querySelector("dialog[open]")) return;
         event.preventDefault();
         event.stopPropagation();
         setMoved(true);
-        void navigate({ to: "/bots/$botId", params: { botId: target } });
+        void navigate(latest.current.chatOf(target));
         return;
       }
       if (!event.altKey || event.ctrlKey || event.metaKey) return;
@@ -634,7 +636,7 @@ function useBotKeys(roster: RosterState, layout: RosterLayout, selectedId: strin
       // The app's own shortcut: the field that has focus (a composer's Up) does not see it.
       event.stopPropagation();
       setMoved(true);
-      void navigate({ to: "/bots/$botId", params: { botId: next } });
+      void navigate(latest.current.chatOf(next));
     };
     window.addEventListener("keydown", onKey, { capture: true });
     return () => window.removeEventListener("keydown", onKey, { capture: true });

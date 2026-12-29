@@ -14,6 +14,7 @@ import { useState, type Ref } from "react";
 import { FacePeek } from "./face-peek";
 import { MachineLabel, MachineStatus, useRosterMachine } from "./machines";
 import { NestElbow, rowPlace } from "./nest";
+import { useRowChat } from "./row-chat";
 import { RowMenu } from "./row-menu";
 import { useLongPress } from "./use-long-press";
 import { useRosterWords } from "./words";
@@ -126,6 +127,7 @@ export function RosterRowView({
   const machine = useRosterMachine(row.id);
   const [menu, setMenu] = useState(false);
   const press = useLongPress(() => setMenu(true));
+  const chatOf = useRowChat();
   const roomy = density === "roomy";
   const place = rowPlace(density, nest?.level);
   const faceSize = place.face;
@@ -155,8 +157,7 @@ export function RosterRowView({
         />
       ) : null}
       <Link
-        to="/bots/$botId"
-        params={{ botId: row.id }}
+        {...chatOf(row)}
         // The router marks a link current under any topic of its chat unless the address is exact.
         activeOptions={{ exact: true }}
         aria-current={selected ? "page" : undefined}

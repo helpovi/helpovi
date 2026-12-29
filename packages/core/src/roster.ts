@@ -8,9 +8,10 @@ import type {
   RosterWork,
   Section,
 } from "@helpovi/api/schemas/roster";
+import { conversationPlace } from "@helpovi/api/schemas/conversation";
 import { LOOSE_PLACE, PINNED_PLACE, teamFold } from "@helpovi/api/schemas/section-id";
 import type { Group } from "@helpovi/api/schemas/groups";
-import { MARKED_UNREAD, type SeenMarks } from "@helpovi/api/schemas/seen";
+import { MARKED_UNREAD, newsAt, type SeenMarks } from "@helpovi/api/schemas/seen";
 
 import { readableLine } from "./chat/markdown.ts";
 import { dayKey, daysApart, wallClock } from "./reader-clock.ts";
@@ -44,6 +45,8 @@ export type RosterSubtitle =
   | { kind: "carriesOn"; at: number }
   /** The newest reply did not finish. */
   | { kind: "failed" }
+  /** Nothing newer than a reply in one of the reader's topics, which they have not seen. */
+  | { kind: "topicReply" }
   | { kind: "role"; text: string }
   | { kind: "main" }
   | { kind: "empty" }
@@ -64,6 +67,31 @@ export const topicsWaiting = (rows: readonly RosterRow[], botId: string): Readon
     waitingTopics(rows.find((row) => row.id === botId)?.now.work ?? []).map(({ topic }) => topic),
   );
 
+/** A topic with a reply its reader has not seen, and when that came (ms). */
+export interface TopicNews {
+  topic: string;
+  at: number;
+}
+
+/** What a topic's unread mark is called: a reply nobody saw, or the person's own mark; null for none. */
+export function unreadKey(seen: number | undefined) {
+  if (seen === undefined || seen >= 0) return null;
+  return newsAt(seen) === null ? "roster.markedUnread" : "roster.unread";
+}
+
+/** The unseen replies in topics by Bot, newest first. */
+function topicNews(seen: SeenMarks): Map<string, TopicNews[]> {
+  const news = new Map<string, TopicNews[]>();
+  for (const [chat, mark] of Object.entries(seen)) {
+    const at = newsAt(mark);
+    const place = at === null ? null : conversationPlace(chat);
+    if (at === null || place?.kind !== "chat" || place.topic === null) continue;
+    news.set(place.botId, [...(news.get(place.botId) ?? []), { topic: place.topic, at }]);
+  }
+  for (const each of news.values()) each.sort((a, b) => b.at - a.at);
+  return news;
+}
+
 /** What a Bot is doing now, item by item, for the panel its face opens. */
 export interface RosterNow {
   /** In its Bot Chat: the first thing it needs from the person, or what its running reply does. */
@@ -82,12 +110,22 @@ export interface RosterRow {
   face: RosterFace;
   subtitle: RosterSubtitle;
   now: RosterNow;
-  /** When its Bot Chat last moved (ms), or null before the first message. */
+  /** When its Bot Chat last moved, or a topic got a reply that is unseen (ms); null before either. */
   at: number | null;
+  /** The Bot Chat alone; at work or waiting, its activity replaces the unread mark. */
+  chat: { line: RosterSubtitle; at: number | null; unread: boolean };
+  /** The reader's topics with a reply they have not seen, newest first. */
+  news: TopicNews[];
+  /**
+   * The topic a press on the row opens, because the Bot waits for an answer there or its unseen
+   * reply is the newest; null for the Bot Chat.
+   */
+  opens: string | null;
   /** A person stopped the newest reply: it may show as unread, but no note tells of it. */
   stopped: boolean;
-  /** At work or waiting: the row keeps its place and its activity replaces the unread dot. */
+  /** At work or waiting: the row keeps its place. */
   busy: boolean;
+  /** Something unseen in the Bot Chat or a topic. */
   unread: boolean;
   sectionId: string | null;
   /** What the person may do with the Bot. */
@@ -207,6 +245,22 @@ export function nowOf(entry: RosterBot): RosterNow {
 
 const BUSY_FACES: ReadonlySet<RosterFace> = new Set(["thinking", "working", "waiting"]);
 
+/** The second lines of a Bot at rest, which a newer reply in a topic replaces. */
+const RESTING_LINES: ReadonlySet<RosterSubtitle["kind"]> = new Set([
+  "message",
+  "failed",
+  "role",
+  "main",
+  "empty",
+]);
+
+/**
+ * The topic a press on the row opens. While that one is open already the press goes to the Bot
+ * Chat, which would otherwise be out of reach as long as the Bot waits in the topic.
+ */
+export const rowTopic = (row: Pick<RosterRow, "opens">, open: string | null): string | null =>
+  row.opens === open ? null : row.opens;
+
 /**
  * Where each Bot stood when it last came to rest (ms). A Bot at work keeps that place until it
  * replies, because Hermes stamps its chat with every step of a turn.
@@ -233,29 +287,39 @@ export interface RosterRowsInput {
  */
 export function rosterRows(input: RosterRowsInput): { rows: RosterRow[]; rested: RestedAt } {
   const rested: RestedAt = {};
+  const byBot = topicNews(input.seen);
   const placed = input.bots.map((entry) => {
     const face = faceOf(entry, input.doneUntil[entry.bot.id], input.now);
     const busy = BUSY_FACES.has(face);
     const at = entry.last?.at ?? null;
-    const before = input.rested[entry.bot.id];
-    // 0 is a Bot whose last message was not read yet: no place to keep.
-    const place = busy && before ? before : (at ?? 0);
+    const news = byBot.get(entry.bot.id) ?? [];
+    const newest = news[0]?.at ?? 0;
+    const before = input.rested[entry.bot.id] ?? 0;
+    // 0 is a Bot whose last message was not read yet: no place to keep. A row that a topic's reply
+    // moved up stays there once the reply is seen, so the list holds still under the press.
+    const place = Math.max(busy && before ? before : (at ?? 0), newest, before);
     rested[entry.bot.id] = place;
     const seen = input.seen[entry.bot.id];
-    const unread =
+    const chatUnread =
       !busy &&
       input.viewing !== entry.bot.id &&
       (seen === MARKED_UNREAD || (at !== null && seen !== undefined && at > seen));
+    const line = subtitleOf(entry);
+    const waits = entry.reachable ? waitingTopics(entry.elsewhere).at(0)?.topic : undefined;
+    const inTopic = news[0] && !(chatUnread && at !== null && at > newest) ? news[0].topic : null;
     const row: RosterRow = {
       id: entry.bot.id,
       bot: entry.bot,
       face,
-      subtitle: subtitleOf(entry),
+      subtitle: inTopic && RESTING_LINES.has(line.kind) ? { kind: "topicReply" } : line,
       now: nowOf(entry),
-      at,
+      at: news.length > 0 ? Math.max(at ?? 0, newest) : at,
+      chat: { line, at, unread: chatUnread },
+      news,
+      opens: line.kind === "ask" ? null : (waits ?? inTopic),
       stopped: entry.last?.stopped === true,
       busy,
-      unread,
+      unread: chatUnread || news.length > 0,
       sectionId: entry.sectionId,
       can: entry.can,
     };
@@ -776,9 +840,9 @@ export function neighbourBot(
   rows: RosterRow[],
   currentId: string | null,
   step: -1 | 1,
-): string | null {
+): RosterRow | null {
   if (rows.length === 0) return null;
   const at = currentId ? rows.findIndex((row) => row.id === currentId) : -1;
-  if (at < 0) return (step > 0 ? rows[0] : rows.at(-1))?.id ?? null;
-  return rows[at + step]?.id ?? null;
+  if (at < 0) return (step > 0 ? rows[0] : rows.at(-1)) ?? null;
+  return rows[at + step] ?? null;
 }

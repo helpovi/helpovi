@@ -21,6 +21,7 @@ import { BotFace } from "@/components/bot-face";
 import { useMoney } from "@/components/company/budget";
 import { MachineLabel, MachineStatus, type MachineText } from "@/components/roster/machines";
 import { NeedTag, useRosterWords } from "@/components/roster/row";
+import { useOpenRow } from "@/components/roster/row-chat";
 import { useShell } from "@/components/shell/shell-context";
 import { go } from "@/lib/go";
 
@@ -52,6 +53,7 @@ export function BotSummary({
   const { t } = useTranslation();
   const words = useRosterWords();
   const insets = useSafeAreaInsets();
+  const openRow = useOpenRow();
   const role = row.bot.description || (row.bot.isDefault ? t("bots.mainBot") : "");
   const about = [role, section].filter(Boolean).join(" · ");
   const status = [
@@ -107,7 +109,7 @@ export function BotSummary({
       <View className="flex-row gap-2 px-5 pb-5">
         {row.can.message ? (
           <View className="flex-1">
-            <Button variant="primary" size="lg" onPress={() => go(`/bots/${row.id}`)}>
+            <Button variant="primary" size="lg" onPress={() => openRow(row)}>
               {t("botPage.chat")}
             </Button>
           </View>

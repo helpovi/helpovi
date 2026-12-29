@@ -23,6 +23,7 @@ import {
   PINNED_PLACE,
   rosterBlocks,
   rosterRows,
+  rowTopic,
   runningReview,
   subtitleOf,
   suggestionFor,
@@ -296,6 +297,38 @@ test("a chat its person marked as unread keeps its dot, also with nothing new in
   assert.equal(away.rows[0]?.unread, true);
   const open = rosterRows({ ...input, bots: [ada], seen: marked, viewing: "ada" });
   assert.equal(open.rows[0]?.unread, false);
+});
+
+test("an unseen reply in a topic marks the Bot's row, moves it up and opens there", () => {
+  const id = `b~${"a".repeat(32)}`;
+  const other = bot("bora", { last: { text: "hi", at: 45 * MIN } });
+  const ada = bot(id, { last: { text: "old", at: 40 * MIN } });
+  const input = { primaryId: null, doneUntil: {}, viewing: null, now: 60 * MIN };
+  const news = { [`${id}/t-1`]: -50 * MIN, [`${id}/t-2`]: -48 * MIN };
+  const seen = { [id]: 40 * MIN, bora: 45 * MIN };
+  const first = rosterRows({
+    ...input,
+    bots: [other, ada],
+    rested: {},
+    seen: { ...seen, ...news },
+  });
+  const [row] = first.rows;
+  assert.equal(row?.id, id);
+  assert.deepEqual(
+    [row?.unread, row?.chat.unread, row?.opens, row?.at, row?.subtitle.kind],
+    [true, false, "t-1", 50 * MIN, "topicReply"],
+  );
+  assert.equal(
+    row && rowTopic(row, "t-1"),
+    null,
+    "from that topic the press leads to the Bot Chat",
+  );
+  const read = rosterRows({ ...input, bots: [other, ada], rested: first.rested, seen });
+  assert.equal(read.rows[0]?.id, id, "the list holds still once it is read");
+  assert.equal(read.rows[0]?.unread, false);
+  const said = { ...ada, last: { text: "new", at: 55 * MIN } };
+  const newer = rosterRows({ ...input, bots: [said], rested: {}, seen: { ...seen, ...news } });
+  assert.equal(newer.rows[0]?.opens, null, "the Bot Chat holds the newest");
 });
 
 test("Bots met for the first time start as read", () => {
@@ -651,11 +684,11 @@ test("walking the list by keyboard stops at either end", () => {
     bot("ada", { last: { text: "a", at: 3 } }),
     bot("bora", { last: { text: "b", at: 2 } }),
   ]).rows;
-  assert.equal(neighbourBot(all, "ada", 1), "bora");
+  assert.equal(neighbourBot(all, "ada", 1)?.id, "bora");
   assert.equal(neighbourBot(all, "bora", 1), null);
   assert.equal(neighbourBot(all, "ada", -1), null);
-  assert.equal(neighbourBot(all, null, 1), "ada");
-  assert.equal(neighbourBot(all, null, -1), "bora");
+  assert.equal(neighbourBot(all, null, 1)?.id, "ada");
+  assert.equal(neighbourBot(all, null, -1)?.id, "bora");
 });
 
 test("a review running on a Bot is found among the rows, and a plain routine is not one", () => {

@@ -11,7 +11,7 @@ import { AppIcon } from "@/components/app-icon";
 import { useRosterWords } from "@/components/roster/row";
 import { useShell } from "@/components/shell/shell-context";
 
-import { UnreadMark, useMarkedUnread } from "./unread";
+import { UnreadMark, useTopicUnread } from "./unread";
 import { useGoToTopic, useOpenTopic, useTopicName } from "./use-topics";
 
 /** A topic's mark: its icon, else a pin, a green dot while it works, lime while it is open. */
@@ -106,7 +106,7 @@ export function TopicRow({
   const show = useGoToTopic(botId);
   const open = selectedId === botId && at === topic.id;
   const name = useTopicName()(topic);
-  const unread = useMarkedUnread(botId)(topic);
+  const unread = useTopicUnread(botId)(topic);
   const time = topicsWaiting(roster.rows, botId).has(topic.id)
     ? t("roster.filter.waitingForYou")
     : topic.running
@@ -125,7 +125,7 @@ export function TopicRow({
       <Pressable
         testID={`topic-${topic.id}`}
         accessibilityRole="button"
-        accessibilityLabel={[name, unread ? t("roster.markedUnread") : null, shared, time]
+        accessibilityLabel={[name, unread ? t(unread) : null, shared, time]
           .filter(Boolean)
           .join(", ")}
         accessibilityState={{ selected: open }}
@@ -135,7 +135,7 @@ export function TopicRow({
         onLongPress={onMenu}
         className={`min-h-11 flex-row items-center gap-2 rounded-lg ps-3 pe-2 active:bg-fill-2 ${open ? "bg-lifted" : ""}`}
       >
-        <Text size="subhead" strong={open || unread} numberOfLines={1} className="shrink">
+        <Text size="subhead" strong={open || unread !== null} numberOfLines={1} className="shrink">
           {name}
         </Text>
         {unread ? <UnreadMark topic={topic} /> : null}

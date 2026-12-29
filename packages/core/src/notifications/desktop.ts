@@ -110,6 +110,7 @@ export function desktopAttention(
 ): DesktopAttention {
   const item = (row: RosterRow): DesktopItem => ({
     id: row.id,
+    topic: row.opens,
     name: row.bot.name,
     line: lineOf(row.subtitle, choices, words, t),
     hue: row.bot.hue,
@@ -128,10 +129,11 @@ export function desktopAttention(
 type Need = "waiting" | "unread";
 
 const needOf = (row: RosterRow): Need | null =>
-  row.face === "waiting" ? "waiting" : row.unread ? "unread" : null;
+  row.face === "waiting" ? "waiting" : row.chat.unread ? "unread" : null;
 
 /**
- * A note when a Bot starts waiting, or has an unread reply newer than the last one heard. A reply
+ * A note when a Bot starts waiting, or has an unread reply newer than the last one heard, in its
+ * Bot Chat or a topic, whose words the roster does not hold. A reply
  * that was already there, which shows as unread once the Bot stops working, is not new. The first
  * roster, which has to be a settled one, sets the start.
  */
@@ -141,6 +143,8 @@ export class RosterNews {
     needs: Map<string, Need | null>;
     at: Map<string, number | null>;
     words: Map<string, string>;
+    /** The replies in topics heard of. */
+    topics: Set<string>;
   } | null = null;
 
   hear(
@@ -151,26 +155,44 @@ export class RosterNews {
   ): DesktopNote[] {
     const needs = new Map(rows.map((row) => [row.id, needOf(row)]));
     const state = this.told;
+    const heardOf = (row: RosterRow) => row.news.map(({ topic, at }) => `reply:${topic}:${at}`);
     if (!state) {
-      this.told = { needs, at: new Map(rows.map((row) => [row.id, row.at])), words: new Map() };
+      this.told = {
+        needs,
+        at: new Map(rows.map((row) => [row.id, row.chat.at])),
+        words: new Map(),
+        topics: new Set(rows.flatMap(heardOf)),
+      };
       return [];
     }
     const before = state.needs;
     state.needs = needs;
     const silent = inQuietHours(choices.quietHours, Date.now());
     const notes: DesktopNote[] = [];
+    const topics = state.topics;
+    state.topics = new Set(rows.flatMap(heardOf));
     for (const row of rows) {
+      if (!levelHears(levelOf(choices.bots, row.id), "reply")) continue;
+      for (const { topic, at } of row.news) {
+        const eventId = `reply:${topic}:${at}`;
+        if (topics.has(eventId)) continue;
+        const body = t("notifications.note.replied");
+        notes.push({ botId: row.id, topic, eventId, title: row.bot.name, body, silent });
+      }
+    }
+    for (const row of rows) {
+      const { line, at } = row.chat;
       const need = needs.get(row.id) ?? null;
       if (need === "waiting") {
         if (before.get(row.id) === "waiting") continue;
       } else {
         // Every newer reply is counted once the Bot rests; only one the person has not read is
         // news, even while an older one is still unread. The chat on screen showed it.
-        if (row.at === null || row.busy || state.at.get(row.id) === row.at) continue;
-        state.at.set(row.id, row.at);
+        if (at === null || row.busy || state.at.get(row.id) === at) continue;
+        state.at.set(row.id, at);
         if (need !== "unread" || row.stopped) continue;
         // A reply's time can move again once its stored copy is read; its words stay the same.
-        const said = words.subtitle(row.subtitle);
+        const said = words.subtitle(line);
         if (before.get(row.id) === "unread" && state.words.get(row.id) === said) continue;
         state.words.set(row.id, said);
       }
@@ -178,9 +200,10 @@ export class RosterNews {
         continue;
       notes.push({
         botId: row.id,
-        eventId: row.subtitle.kind === "ask" ? `ask:${row.subtitle.ask.id}` : `reply:${row.at}`,
+        topic: need === "waiting" ? row.opens : null,
+        eventId: line.kind === "ask" ? `ask:${line.ask.id}` : `reply:${at}`,
         title: row.bot.name,
-        body: lineOf(row.subtitle, choices, words, t),
+        body: lineOf(line, choices, words, t),
         silent,
       });
     }

@@ -8,7 +8,7 @@ import type { Services } from "../services";
 
 /**
  * Starts the installation's notifications with the server: one watcher across the company's homes
- * (while some device is signed up) and delivery straight from this server to each push service.
+ * (while anybody is signed in) and delivery straight from this server to each push service.
  * Notes are written here, in each device's own language, from the same strings every client uses.
  */
 export async function startPush({ env: ENV, db, hermes, installations, log }: Services) {

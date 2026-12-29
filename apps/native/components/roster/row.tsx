@@ -12,11 +12,10 @@ import { AtSign, ChevronDown, ChevronUp } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { Pressable, View } from "react-native";
 
-import { go } from "@/lib/go";
-
 import { FacePeek } from "./face-peek";
 import { MachineLabel, useRosterMachine } from "./machines";
 import { NestElbow, rowPlace } from "./nest";
+import { useOpenRow } from "./row-chat";
 import { useRosterWords } from "./words";
 
 export { useRosterWords };
@@ -269,6 +268,7 @@ export function BotRow({
 }) {
   const { t } = useTranslation();
   const words = useRosterWords();
+  const openRow = useOpenRow();
   const need = row.subtitle.kind === "ask" ? row.subtitle.need : null;
   const machine = useRosterMachine(row.id);
   const line = need
@@ -311,7 +311,7 @@ export function BotRow({
       ]
         .filter(Boolean)
         .join(", ")}
-      onPress={() => go(`/bots/${row.id}`)}
+      onPress={() => openRow(row)}
       onLongPress={onMenu}
       menuLabel={t("sections.more", { name: row.bot.name })}
     />

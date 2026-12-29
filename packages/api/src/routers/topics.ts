@@ -21,12 +21,14 @@ import { openShared, PersonNotAllowed, toAudience } from "../company/shared";
 import { iconList } from "../company/icon-list";
 import { iconMask } from "../company/page-styles";
 import { markBack, withQuiet } from "../company/quiet-marks";
+import { seenDesk } from "../company/seen";
 import { withLooks, writeTopicIcon, writeTopicOrder } from "../company/topic-looks";
 import { deleteTopic, TopicAtWork } from "../company/trash";
 import { protectedProcedure } from "../index";
 import { botIdSchema } from "../schemas/bots";
 import { iconListSchema, iconNameSchema } from "../schemas/icons";
 import { pickedPeopleSchema } from "../schemas/shared";
+import { topicView } from "../schemas/topic-id";
 import { topicIdSchema, topicSchema, topicTitleSchema, type Topic } from "../schemas/topics";
 
 const botInput = z.object({ botId: botIdSchema });
@@ -197,7 +199,8 @@ export const topicsRouter = {
       if (reply.kind !== "topic" || reply.result.op !== "archive")
         throw new BindingError("mismatch");
       const done = changed(reply.result.outcome);
-      if (!input.archived) await markBack(context.db, { botId: input.botId, topic: input.topic });
+      if (input.archived) await seenDesk(context.db).settle(topicView(input.botId, input.topic));
+      else await markBack(context.db, { botId: input.botId, topic: input.topic });
       return done;
     }),
 

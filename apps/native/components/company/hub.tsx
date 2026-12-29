@@ -34,6 +34,7 @@ import { RequestCard } from "@/components/access/request-card";
 import { BotFace } from "@/components/bot-face";
 import { SettledWaits } from "@/components/for-you/kept-answers";
 import { useWaitingEntries, WaitingBotLink } from "@/components/roster/waiting";
+import { useOpenRow } from "@/components/roster/row-chat";
 import { useRosterWords } from "@/components/roster/words";
 import { useShell } from "@/components/shell/shell-context";
 import { go, type Path } from "@/lib/go";
@@ -184,6 +185,7 @@ function BlockedCardItem({ card, bot }: { card: BlockedCard; bot: Bot | undefine
  */
 export function HubNow({ board }: { board: HubBoard }) {
   const { t } = useTranslation();
+  const openRow = useOpenRow();
   const { roster } = useShell();
   const words = useRosterWords();
   const cards = workingCards(board);
@@ -212,7 +214,7 @@ export function HubNow({ board }: { board: HubBoard }) {
                   testID={`hub-now-${row.id}`}
                   accessibilityRole="link"
                   accessibilityLabel={[row.bot.name, ...lines].join(", ")}
-                  onPress={() => go(`/bots/${row.id}`)}
+                  onPress={() => openRow(row)}
                   className="min-h-15 flex-row items-center gap-3 px-4 py-2.5"
                 >
                   <BotFace
@@ -416,6 +418,7 @@ const TALLY_DOT: Record<HubTally, string> = {
 /** How many Bots work, wait for the person and idle, then each at work, which opens its chat. */
 function BotsNow({ board }: { board: HubBoard }) {
   const { t } = useTranslation();
+  const openRow = useOpenRow();
   const { roster } = useShell();
   const words = useRosterWords();
   const cards = workingCards(board);
@@ -460,7 +463,7 @@ function BotsNow({ board }: { board: HubBoard }) {
                 testID={`hub-now-${row.id}`}
                 accessibilityRole="link"
                 accessibilityLabel={`${row.bot.name}, ${doing}`}
-                onPress={() => go(`/bots/${row.id}`)}
+                onPress={() => openRow(row)}
                 className="min-h-14 flex-row items-center gap-3 px-2.5 py-1"
               >
                 <BotFace

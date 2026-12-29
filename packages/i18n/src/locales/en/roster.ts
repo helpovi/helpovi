@@ -32,6 +32,7 @@ export const roster = {
     empty: "No messages yet",
     unreachable: "Can’t reach this Bot",
     failed: "The last reply didn’t finish",
+    topicReply: "New reply in a topic",
     carriesOn: "Limit reached, carries on at {{time}}",
   },
   doing: {

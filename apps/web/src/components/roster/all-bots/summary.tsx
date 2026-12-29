@@ -19,6 +19,7 @@ import { BotFace } from "@/components/bot-face";
 import { useMoney } from "@/components/company/budget";
 import { MachineLabel, MachineStatus, type MachineText } from "@/components/roster/machines";
 import { NeedTag, STATE_DOT } from "@/components/roster/row";
+import { useRowChat } from "@/components/roster/row-chat";
 import { useRosterWords } from "@/components/roster/words";
 import { useShell } from "@/components/shell/shell-context";
 
@@ -50,6 +51,7 @@ export function BotSummary({
 }) {
   const { t } = useTranslation();
   const words = useRosterWords();
+  const chatOf = useRowChat();
   const role = row.bot.description || (row.bot.isDefault ? t("bots.mainBot") : "");
   const status = [
     t(`botState.${row.face}`),
@@ -109,8 +111,7 @@ export function BotSummary({
       <div className="flex flex-none gap-2 px-5 pb-5">
         {row.can.message ? (
           <Link
-            to="/bots/$botId"
-            params={{ botId: row.id }}
+            {...chatOf(row)}
             className={cn(mainActionClass, "h-13 flex-1 justify-between ps-5 pe-2 [&>span]:size-9")}
           >
             {t("botPage.chat")}

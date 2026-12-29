@@ -12,8 +12,10 @@ import { eq } from "drizzle-orm";
 
 import { testConversation, testGrant } from "../access/access.fixtures";
 import type { Moment } from "../live/watch";
+import { seenDesk } from "../company/seen";
 import type { Ask } from "../schemas/chat";
 import type { NoteFact, PresenceInput } from "../schemas/notifications";
+import { newsAt } from "../schemas/seen";
 import { topicView } from "../schemas/topic-id";
 import { MAX_DEVICES, Notifier, NotificationsError, pushAddressAllowed } from "./notifier";
 import { TAB_TTL_MS } from "./presence";
@@ -237,17 +239,39 @@ const ask = (key = `${ada}\na1`): Moment => ({
   fact: { kind: "ask", botId: ada, botName: "ADA", ask: approval },
 });
 
-test("Hermes is watched only while some device is on", async () => {
+test("Hermes is watched only while somebody is signed in", async () => {
   const s = setup();
   await s.notifier.start();
-  assert.equal(s.watching.started, 0, "nobody has signed up");
+  assert.equal(s.watching.started, 0, "nobody has signed in");
   const me = await s.person("Me");
-  const phone = await s.device(me);
+  await s.signIn(me);
   await s.notifier.start();
-  assert.equal(s.watching.started, 1);
-  await s.notifier.setDevice(me, phone, { enabled: false });
+  assert.equal(s.watching.started, 1, "no device takes notes, and topics are still marked");
+  s.clock.now += 8 * 24 * 60 * 60 * 1000;
   await s.notifier.start();
-  assert.equal(s.watching.stopped, 1, "the only device was turned off");
+  assert.equal(s.watching.stopped, 1, "the only sign-in ran out");
+});
+
+test("a reply in a topic marks it for its readers alone, unless it is in front of them", async () => {
+  const s = setup();
+  const me = await s.person("Me");
+  const other = await s.person("Other");
+  await testConversation(s.store.db, me, ada, "topic-1");
+  const topic = topicView(ada, "topic-1");
+  const desk = seenDesk(s.store.db);
+  const say = (rowId: number): Moment => ({
+    kind: "note",
+    fact: { kind: "reply", botId: ada, botName: "ADA", topic: "topic-1", text: "Done", rowId },
+  });
+  await s.hear(say(1));
+  assert.equal(newsAt((await desk.all(me))[topic]), s.clock.now, "without a device that is on");
+  assert.deepEqual(await desk.all(other), {});
+  await desk.read(me, [{ chat: topic, at: 0 }]);
+  await s.hear(say(1));
+  assert.deepEqual(await desk.all(me), { [topic]: 0 }, "a reply told again is not news again");
+  await s.tab(me, { tab: "one", here: true, active: true, viewing: topic });
+  await s.hear(say(2));
+  assert.deepEqual(await desk.all(me), { [topic]: 0 }, "it is on their screen");
 });
 
 test("only a push address a browser could have made is taken", async () => {

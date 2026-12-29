@@ -37,6 +37,7 @@ import { TakeoverCard } from "@/components/company/takeover-card";
 import { SettledWaits } from "@/components/for-you/kept-answers";
 import { Section } from "@/components/page";
 import { useWaitingEntries, WaitingBotLink } from "@/components/roster/waiting";
+import { useRowChat } from "@/components/roster/row-chat";
 import { useRosterWords } from "@/components/roster/words";
 import { Tile } from "@/components/settings/list";
 import { useShell } from "@/components/shell/shell-context";
@@ -198,6 +199,7 @@ export function HubNow({
   const words = useRosterWords();
   const cards = workingCards(board);
   const rows = useAtWork(board);
+  const chatOf = useRowChat();
   const tally = useHubTally(board, roster.rows);
 
   if (variant === "aside")
@@ -268,8 +270,7 @@ export function HubNow({
               return (
                 <li key={row.id} data-bot={row.id}>
                   <Link
-                    to="/bots/$botId"
-                    params={{ botId: row.id }}
+                    {...chatOf(row)}
                     className="pressable flex h-14 items-center gap-3 rounded-2xl px-2.5 hover:bg-fill-1"
                   >
                     <span className="relative flex-none">
@@ -319,8 +320,7 @@ export function HubNow({
             return (
               <li key={row.id} data-bot={row.id} className={`${index > 0 ? "hairline-t" : ""}`}>
                 <Link
-                  to="/bots/$botId"
-                  params={{ botId: row.id }}
+                  {...chatOf(row)}
                   className="pressable flex min-h-15 items-center gap-3 px-4 py-2.5"
                 >
                   <BotFace

@@ -29,7 +29,7 @@ import { useShell } from "@/components/shell/shell-context";
 import { TopicFilter } from "./filter";
 import { TopicMenu } from "./topic-menu";
 import { TopicMark } from "./topic-row";
-import { UnreadMark, useMarkedUnread } from "./unread";
+import { UnreadMark, useTopicUnread } from "./unread";
 import { useKeeps, useTopicActions } from "./use-topics";
 
 /**
@@ -116,7 +116,7 @@ function Topics({
   const [asked, setAsked] = useState<Topic | null>(null);
   const { tell } = useApi();
   const keeps = useKeeps();
-  const unread = useMarkedUnread(botId);
+  const unread = useTopicUnread(botId);
   const name = useTopicName();
   const actions = useTopicActions(botId);
   const row = roster.rows.find((each) => each.id === botId);
@@ -258,7 +258,7 @@ function Stop({
   line,
   time,
   current,
-  unread = false,
+  unread = null,
   onPress,
   onMenu,
   testID,
@@ -272,8 +272,8 @@ function Stop({
   line: string | null;
   time: number | "running" | "waiting" | null;
   current: boolean;
-  /** The person marked it as unread. */
-  unread?: boolean;
+  /** What its unread mark is called. */
+  unread?: ReturnType<ReturnType<typeof useTopicUnread>>;
   onPress: () => void;
   onMenu?: () => void;
   testID: string;
@@ -302,7 +302,7 @@ function Stop({
       <Pressable
         testID={testID}
         accessibilityRole="button"
-        accessibilityLabel={[name, unread ? t("roster.markedUnread") : null, shared, line, when]
+        accessibilityLabel={[name, unread ? t(unread) : null, shared, line, when]
           .filter(Boolean)
           .join(", ")}
         accessibilityState={{ selected: current }}

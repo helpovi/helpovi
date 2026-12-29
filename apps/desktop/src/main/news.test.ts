@@ -6,6 +6,7 @@ import type { DecisionView } from "@helpovi/api/schemas/company";
 import {
   DecisionNews,
   desktopAttention,
+  desktopNotePath,
   RosterNews,
   rosterWords,
   type NoteChoices,
@@ -31,8 +32,28 @@ const row = (id: string, change: Partial<RosterRow>): RosterRow =>
     busy: false,
     unread: false,
     can: { message: true },
+    news: [],
+    opens: null,
     ...change,
+    chat: {
+      line: change.subtitle ?? { kind: "message", text: "Hello" },
+      at: change.at ?? 1,
+      unread: change.unread ?? false,
+    },
   }) as RosterRow;
+
+test("a reply in a topic is told once and opens that topic", () => {
+  const news = new RosterNews();
+  const old = { topic: "t-0", at: 1 };
+  assert.deepEqual(news.hear([row("ada", { news: [old] })], heard, words, say), []);
+  const fresh = row("ada", { news: [{ topic: "t-1", at: 2 }, old], opens: "t-1" });
+  const [note, ...more] = news.hear([fresh], heard, words, say);
+  assert.equal(more.length, 0);
+  assert.equal(note && desktopNotePath(note), "/bots/ada?topic=t-1");
+  assert.deepEqual(news.hear([fresh], heard, words, say), []);
+  const [item] = desktopAttention([{ ...fresh, unread: true }], null, heard, words, say).unread;
+  assert.equal(item?.topic, "t-1");
+});
 
 test("a reply that lands after the first roster is told once, and what was there before is not", () => {
   const news = new RosterNews();

@@ -114,7 +114,10 @@ function followAppRecords(
   };
 }
 
-/** Sends how far the person read each conversation, first and whenever one of their devices moves it. */
+/**
+ * Sends how far the person read each conversation, first, whenever a mark of theirs moves and when
+ * who reads what changes, which takes the news of a topic with it.
+ */
 function followSeen({ db }: Context, userId: string, emit: Emit): () => void {
   const desk = seenDesk(db);
   let stopped = false;
@@ -138,13 +141,16 @@ function followSeen({ db }: Context, userId: string, emit: Emit): () => void {
       reading = false;
     }
   };
-  const release = desk.subscribe((who) => {
-    if (who === userId) void send();
-  });
+  const releases = [
+    desk.subscribe((who) => {
+      if (who === userId) void send();
+    }),
+    followAccess(db, () => void send()),
+  ];
   void send();
   return () => {
     stopped = true;
-    release();
+    for (const release of releases) release();
   };
 }
 

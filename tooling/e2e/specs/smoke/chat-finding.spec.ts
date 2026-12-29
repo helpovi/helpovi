@@ -112,6 +112,36 @@ test("a saved message fills the box from the list and from a slash, and sends no
   await box.fill("");
 });
 
+test("a reply that ends in a topic nobody looks at marks it, and the Bot's row opens it", async ({
+  page,
+  stack,
+  owner,
+}) => {
+  const { cookies } = await owner.session();
+  const { id: topic } = (await rpc(
+    stack,
+    "topics/create",
+    { botId, title: `Away ${tag}` },
+    cookies,
+  )) as { id: string };
+  await page.goto(`/bots/${botId}?topic=${topic}`);
+  await page.locator("#composer").fill("[[scenario: long]]", { timeout: 60_000 });
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("log").locator("article").last()).toBeVisible({ timeout: 60_000 });
+  await page.goto("/bots");
+  const row = page.locator(`[data-roster-link="${botId}"]`).first();
+  await expect(row).toHaveAttribute("href", new RegExp(`topic=${topic}`), { timeout: 90_000 });
+  await row.click();
+  await expect(page).toHaveURL(new RegExp(`topic=${topic}`));
+  await expect(page.locator("#composer")).toBeVisible({ timeout: 60_000 });
+  await page.goto("/bots");
+  await expect(row).toBeVisible({ timeout: 60_000 });
+  await expect(row, "an opened topic no longer leads").not.toHaveAttribute(
+    "href",
+    new RegExp(`topic=${topic}`),
+  );
+});
+
 test("a topic marked as unread stays marked after a reload and until it is opened", async ({
   page,
   stack,

@@ -1,8 +1,10 @@
+import { readConversations } from "@helpovi/auth/conversations";
 import type { Database } from "@helpovi/db";
 import { chatSeen } from "@helpovi/db/schema/seen";
-import { eq, sql } from "drizzle-orm";
+import { and, eq, lt, sql } from "drizzle-orm";
 
-import { MARKED_UNREAD, type ReadMark, type SeenMarks } from "../schemas/seen";
+import { conversationPlace } from "../schemas/conversation";
+import { MARKED_UNREAD, newsAt, newsMark, type ReadMark, type SeenMarks } from "../schemas/seen";
 
 /**
  * How far each person read their conversations, so an open app on any of their devices shows the
@@ -19,9 +21,20 @@ export class SeenDesk {
     return () => this.listeners.delete(listener);
   }
 
+  /** Without the news of topics the person no longer reads, because one was deleted or they left it. */
   async all(userId: string): Promise<SeenMarks> {
     const rows = await this.db.select().from(chatSeen).where(eq(chatSeen.userId, userId));
-    return Object.fromEntries(rows.map(({ chat, seen }) => [chat, seen]));
+    const held = rows.some(({ seen }) => newsAt(seen) !== null)
+      ? await readConversations(this.db, userId)
+      : null;
+    const shown = rows.filter(({ chat, seen }) => {
+      if (newsAt(seen) === null) return true;
+      const place = conversationPlace(chat);
+      if (place?.kind !== "chat" || place.topic === null) return false;
+      const own = held?.get(place.botId);
+      return own !== undefined && (own.topics.has(place.topic) || own.shared.has(place.topic));
+    });
+    return Object.fromEntries(shown.map(({ chat, seen }) => [chat, seen]));
   }
 
   /** Moves the marks forward; `met` only adds the conversations that have none yet. */
@@ -41,14 +54,30 @@ export class SeenDesk {
   }
 
   /** Sets a conversation back to unread until the person opens it again. */
-  async unread(userId: string, chat: string): Promise<void> {
+  unread(userId: string, chat: string): Promise<void> {
+    return this.mark(userId, chat, MARKED_UNREAD);
+  }
+
+  /** Marks a topic with a reply that came at `at` (ms), until the person opens it. */
+  news(userId: string, chat: string, at: number): Promise<void> {
+    return this.mark(userId, chat, newsMark(at));
+  }
+
+  /** Takes the news off a topic that leaves everybody's list. */
+  async settle(chat: string): Promise<void> {
+    const rows = await this.db
+      .update(chatSeen)
+      .set({ seen: 0 })
+      .where(and(eq(chatSeen.chat, chat), lt(chatSeen.seen, MARKED_UNREAD)))
+      .returning({ userId: chatSeen.userId });
+    for (const { userId } of rows) this.changed(userId);
+  }
+
+  private async mark(userId: string, chat: string, seen: number): Promise<void> {
     await this.db
       .insert(chatSeen)
-      .values({ userId, chat, seen: MARKED_UNREAD })
-      .onConflictDoUpdate({
-        target: [chatSeen.userId, chatSeen.chat],
-        set: { seen: MARKED_UNREAD },
-      });
+      .values({ userId, chat, seen })
+      .onConflictDoUpdate({ target: [chatSeen.userId, chatSeen.chat], set: { seen } });
     this.changed(userId);
   }
 

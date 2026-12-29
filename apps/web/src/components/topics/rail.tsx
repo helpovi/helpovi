@@ -1,7 +1,7 @@
 import type { DrawnIcon } from "@helpovi/api/schemas/icons";
-import { MARKED_UNREAD } from "@helpovi/api/schemas/seen";
 import { topicView } from "@helpovi/api/schemas/topic-id";
 import type { Topic } from "@helpovi/api/schemas/topics";
+import { unreadKey } from "@helpovi/core";
 import { useTranslation } from "@helpovi/i18n";
 import { cn } from "@helpovi/ui/lib/utils";
 import { Hash, Pin, Plus, Users } from "lucide-react";
@@ -53,16 +53,17 @@ export function SharedMark({ topic }: { topic: Topic }) {
   );
 }
 
-/** Beside the name of a topic the person marked as unread, until they open it. */
+/** Beside the name of a topic with an unseen reply or a mark by hand, until the person opens it. */
 export function UnreadMark({ botId, topic }: { botId: string; topic: Topic }) {
   const { t } = useTranslation();
   const { seen } = useShell().roster;
-  if (seen[topicView(botId, topic.id)] !== MARKED_UNREAD) return null;
+  const unread = unreadKey(seen[topicView(botId, topic.id)]);
+  if (!unread) return null;
   return (
     <>
       <UnreadDot />
       <span data-topic-unread={topic.id} className="sr-only">
-        {t("roster.markedUnread")}
+        {t(unread)}
       </span>
     </>
   );
