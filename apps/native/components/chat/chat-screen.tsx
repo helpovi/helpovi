@@ -628,7 +628,7 @@ export function ChatScreen({
           failure={failure.failure}
           onModel={() => openModel()}
           {...(asked?.text && !bySomeoneElse(asked.author, reader)
-            ? { onRetry: () => void chat.send(asked.text) }
+            ? { onRetry: (instead) => void chat.send(instead ?? asked.text) }
             : {})}
         />
       ) : null}

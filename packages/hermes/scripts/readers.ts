@@ -10,7 +10,7 @@ import { z } from "zod";
 
 import { HermesHub, hermesProcessEnv, messaging } from "../src/index";
 import { STEP_LIMIT_REQUEST } from "../src/routines";
-import { refusalOf } from "../src/turn-failure";
+import { refusalOf, stepsUsedUp } from "../src/turn-failure";
 import { namesFolderFiles, opensCommand, quotedWords, settled, unsignedWords } from "../src/words";
 
 type Install = HermesHub["install"];
@@ -54,6 +54,7 @@ const answerSchema = z.object({
   ),
   picksUpLimits: z.boolean(),
   stepLimit: z.string(),
+  stepsUsed: z.array(z.string()).min(1),
   refusal: z.string(),
 });
 
@@ -85,7 +86,7 @@ export async function readerProblems(install: Install): Promise<string[]> {
     commands: [...REFUSED, "new", "stop"],
     refused: PROVIDER_WORDS,
   };
-  const { texts, runs, picksUpLimits, stepLimit, refusal } = answerSchema.parse(
+  const { texts, runs, picksUpLimits, stepLimit, stepsUsed, refusal } = answerSchema.parse(
     JSON.parse(
       execFileSync(install.bin, RUN_READERS, {
         env: { ...hermesProcessEnv(install), PYTHONDONTWRITEBYTECODE: "1" },
@@ -117,6 +118,8 @@ export async function readerProblems(install: Install): Promise<string[]> {
   if (!picksUpLimits) problems.push("keeps a running gateway on the limits it started with");
   if (stepLimit.trim() !== STEP_LIMIT_REQUEST)
     problems.push("asks a run at its step limit in other words, so a cut run reads as done");
+  if (!stepsUsed.every(stepsUsedUp))
+    problems.push("tells of used up steps in other words, so that line reads as the Bot's reply");
   const printed = refusal.replaceAll(/\s+/g, " ");
   if ([refusal, printed.slice(-WORKER_OUTPUT)].some((text) => refusalOf(text) !== PROVIDER_WORDS))
     problems.push("tells of a refusal in other words, so a refused card reads as failed");

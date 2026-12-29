@@ -173,7 +173,11 @@ export const chat = {
         "The limit is used up at {{service}}. It ends {{when}}. Try again then or switch the model.",
       model: "This model can’t be used at {{service}}.",
       summarize: "This chat got too long for the model. Summarize it, then try again.",
+      steps: "It used up the steps it may take for one reply. What it did so far is kept.",
     },
+    carryOn: "Carry on",
+    /** Sent to the Bot as the person's message. */
+    carryOnAsk: "Carry on from where you stopped and finish what is left.",
     signIn: "Sign in again",
     changeKey: "Change the key",
     owner: {
@@ -307,6 +311,7 @@ export const chat = {
     decision: "A decision was made",
     answer: "An answer was taken back",
     carry: "Carrying on with the reply that stopped",
+    steps: "Used up its steps for one reply",
     announced: "Went on by itself",
     wait: "A wait in this chat ended",
     mail: "A mail came in",

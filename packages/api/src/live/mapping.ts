@@ -25,6 +25,8 @@ import {
   type TranscriptRow,
   isRestartNotice,
   isStopNotice,
+  routines,
+  stepsUsedUp,
   storedFailure,
 } from "@helpovi/hermes";
 import { z } from "zod";
@@ -676,8 +678,23 @@ export function toHistoryItem(stored: TranscriptRow, index: number): HistoryItem
       at,
       via: "stopped",
     };
+  // Hermes asks for a summary at the step limit in the person's place.
+  if (row.role === "user" && rowText(row).trim() === routines.STEP_LIMIT_REQUEST)
+    return {
+      kind: "message",
+      id,
+      rowId: row.row_id ?? null,
+      role: "user",
+      text: "",
+      at,
+      via: "steps",
+    };
   // Hermes closes a turn that failed with a line of its own, which is not the Bot's.
-  const failed = row.role === "assistant" ? storedFailure(row) : null;
+  const outOfSteps = row.role === "assistant" ? stepsUsedUp(rowText(row)) : null;
+  const failed =
+    row.role === "assistant"
+      ? (storedFailure(row) ?? (outOfSteps && { failure: outOfSteps }))
+      : null;
   if (failed)
     return {
       kind: "message",

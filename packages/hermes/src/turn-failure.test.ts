@@ -6,6 +6,7 @@ import {
   isFailureNotice,
   isRestartNotice,
   isStopNotice,
+  stepsUsedUp,
   refusalOf,
   storedFailure,
   turnFailure,
@@ -85,6 +86,13 @@ test("a stored failed turn gives its cause, and a reply gives none", () => {
   );
   assert.deepEqual(storedFailure({ display_kind: "failed_turn" }), {});
   assert.equal(storedFailure({ display_kind: null, display_metadata: { error: "x" } }), null);
+});
+
+test("Hermes's line for used up steps is a failure, and a Bot's summary at the limit is a reply", () => {
+  const line = "I reached the iteration limit and couldn't generate a summary.";
+  assert.deepEqual(stepsUsedUp(line), { layer: "turn", code: "step_limit" });
+  assert.ok(isFailureNotice(line));
+  assert.equal(stepsUsedUp("I reached the iteration limit, and this is what I found."), null);
 });
 
 test("a preview of Hermes's failure line is no reply, and a Bot's words about one are", () => {

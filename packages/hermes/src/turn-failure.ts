@@ -49,8 +49,18 @@ const RESTART_NOTICES = [
   "Gateway restarting: this turn was interrupted",
   "Gateway shutting down: this turn was interrupted",
 ];
+/**
+ * What Hermes answers for a Bot that used up its steps and then wrote no summary of how far it came
+ * (`_EMPTY_SUMMARY_RESPONSE` in `agent/chat_completion_helpers.py`, `max_iterations_no_summary` in
+ * `agent/turn_failure_copy.py`). It ends the turn as completed. `pnpm hermes:contract` compares them.
+ */
+const STEPS_USED = [
+  "I reached the iteration limit and couldn't generate a summary.",
+  "I ran out of steps for this turn (",
+];
 const NOTICES = [
   ...RESTART_NOTICES,
+  ...STEPS_USED,
   "Your request was not processed. Send it again",
   "This turn did not complete. Some actions may",
   "An automated delivery was interrupted and was",
@@ -68,6 +78,12 @@ export const isStopNotice = (text: string | null | undefined): boolean =>
 /** Whether a stored reply is Hermes's line for a turn its own restart or stop cut off. */
 export const isRestartNotice = (text: string | null | undefined): boolean =>
   !!text && RESTART_NOTICES.some((notice) => text.trimStart().startsWith(notice));
+
+/** The failure of a turn whose whole reply is Hermes's line for used up steps; null for any other. */
+export const stepsUsedUp = (text: string | null | undefined): TurnFailure | null =>
+  !!text && STEPS_USED.some((notice) => text.trimStart().startsWith(notice))
+    ? { layer: "turn", code: "step_limit" }
+    : null;
 
 /** Whether a stored reply's preview is Hermes's line for an unfinished turn, not the Bot's words. */
 export const isFailureNotice = (text: string | null | undefined): boolean =>

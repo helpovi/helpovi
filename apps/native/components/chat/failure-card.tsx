@@ -32,7 +32,8 @@ export function FailureCard({
   error: string | undefined;
   /** The cause Hermes named; absent when it named none. */
   failure: TurnFailure | undefined;
-  onRetry?: () => void;
+  /** Sends the person's message again, or `instead` where doing it all again would lose work. */
+  onRetry?: (instead?: string) => void;
   /** Opens the model picker. */
   onModel: () => void;
 }) {
@@ -56,7 +57,7 @@ export function FailureCard({
         : null,
   ].filter((each) => each !== null);
   const signsIn = signs && may("owner") && signing !== "done";
-  const switches = fix !== null && fix !== "summarize" && may("manage");
+  const switches = fix !== null && fix !== "summarize" && fix !== "steps" && may("manage");
   const shortens = fix === "summarize" && may("message") && !summarized;
   return (
     <View testID={`failure-${fix ?? "unknown"}`} className="gap-3">
@@ -93,8 +94,14 @@ export function FailureCard({
                 </Button>
               ) : null}
               {onRetry ? (
-                <Button testID="failure-retry" onPress={onRetry} disabled={summarizing}>
-                  {t("chat.tryAgain")}
+                <Button
+                  testID="failure-retry"
+                  onPress={() =>
+                    onRetry(fix === "steps" ? t("chat.failure.carryOnAsk") : undefined)
+                  }
+                  disabled={summarizing}
+                >
+                  {t(fix === "steps" ? "chat.failure.carryOn" : "chat.tryAgain")}
                 </Button>
               ) : null}
             </View>

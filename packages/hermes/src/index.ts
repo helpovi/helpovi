@@ -92,6 +92,7 @@ export {
   isFailureNotice,
   isRestartNotice,
   isStopNotice,
+  stepsUsedUp,
   refusalOf,
   storedFailure,
 } from "./turn-failure";

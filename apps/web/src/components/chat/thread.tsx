@@ -5,6 +5,7 @@ import {
   AlarmClock,
   Brain,
   FoldVertical,
+  Footprints,
   Hourglass,
   ListTree,
   Play,
@@ -275,6 +276,8 @@ export const Thread = memo(function Thread({
                   <ListTree aria-hidden className="size-3.5" />
                 ) : entry.origin === "carry" ? (
                   <Play aria-hidden className="size-3.5" />
+                ) : entry.origin === "steps" ? (
+                  <Footprints aria-hidden className="size-3.5" />
                 ) : (
                   <Undo2 aria-hidden className="size-3.5" />
                 )}

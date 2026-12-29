@@ -612,7 +612,8 @@ export const historyItemSchema = z.discriminatedUnion("kind", [
      * person's answer to its request for a secret went (`secret`, by `author`, with no `text`) or
      * how the link a person started on its scan card ended (`scan`, the same way), or what they did
      * with the settings it offered (`settings`, the same way), or the server having the Bot go on
-     * with a reply that stopped halfway (`carry`, with no `text`) or after something it waited for
+     * with a reply that stopped halfway (`carry`, with no `text`), or Hermes asking a Bot that used up
+     * its steps how far it came (`steps`, the same way), or the Bot going on after something it waited for
      * (`wait`, the same way), or telling it how the parts of a plan it handed over ended (`plan`,
      * the same way), or a mail a person sent to the Bot's address (`mail`, with what they wrote as
      * `mail`). `failed` closes a turn that did not finish and `stopped` one that was stopped before it said anything, both with no `text`.
@@ -633,6 +634,7 @@ export const historyItemSchema = z.discriminatedUnion("kind", [
         "scan",
         "settings",
         "carry",
+        "steps",
         "wait",
         "plan",
         "mail",

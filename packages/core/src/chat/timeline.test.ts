@@ -1279,6 +1279,23 @@ test("a failed turn no message began offers no message to send again", () => {
   assert.equal(failure.asked, undefined);
 });
 
+test("a reply out of steps ends in a failure that still knows the person's message", () => {
+  const failed = { failure: { layer: "turn", code: "step_limit" } };
+  const message = { kind: "message" as const, text: "" };
+  const state = withItems([
+    user("1", 1000),
+    { ...message, id: "2", rowId: 2, role: "user", at: 1001, via: "steps" },
+    { ...message, id: "3", rowId: 3, role: "assistant", at: 1002, via: "failed", failed },
+  ]);
+  const { entries, failure } = splitFailure(state, timeline(state));
+  assert.deepEqual(
+    entries.map((entry) => entry.kind),
+    ["time", "user", "wake"],
+  );
+  assert.equal(failure?.failure?.code, "step_limit");
+  assert.equal(failure?.asked?.id, "1");
+});
+
 test("a reply stopped before it had words is a line in the thread, told of once", () => {
   const items: HistoryItem[] = [
     user("1", 1000),

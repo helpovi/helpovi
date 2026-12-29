@@ -14,7 +14,14 @@ export const turnFailureSchema = z.object({
 export type TurnFailure = z.infer<typeof turnFailureSchema>;
 
 /** What helps after a failed reply, beside sending it again. */
-export type FailureFix = "signIn" | "changeKey" | "credit" | "limit" | "model" | "summarize";
+export type FailureFix =
+  | "signIn"
+  | "changeKey"
+  | "credit"
+  | "limit"
+  | "model"
+  | "summarize"
+  | "steps";
 
 const FIXES: Record<string, FailureFix> = {
   auth: "signIn",
@@ -34,6 +41,7 @@ const FIXES: Record<string, FailureFix> = {
   context_overflow: "summarize",
   payload_too_large: "summarize",
   long_context_tier: "summarize",
+  step_limit: "steps",
 };
 
 /** The fix for a failure's cause; null for a cause that sending again answers, or an unknown one. */

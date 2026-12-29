@@ -5,9 +5,10 @@ Runs on Hermes's own interpreter: JSON comes in on stdin and goes out on stdout.
 import json
 import sys
 
+from agent.chat_completion_helpers import _EMPTY_SUMMARY_RESPONSE
 from agent.context_compressor import MAX_ITERATIONS_SUMMARY_REQUEST
 from agent.context_references import parse_context_references
-from agent.turn_failure_copy import content_policy_copy
+from agent.turn_failure_copy import content_policy_copy, site_copy
 from gateway.config import Platform, PlatformConfig
 from gateway.platforms.event import MessageEvent
 from gateway.run_platform_reconcile import platform_build_print
@@ -33,6 +34,7 @@ def build(extra: dict):
 asked = json.load(sys.stdin)
 answer = {
     "stepLimit": MAX_ITERATIONS_SUMMARY_REQUEST,
+    "stepsUsed": [_EMPTY_SUMMARY_RESPONSE, site_copy("max_iterations_no_summary", limit=90)],
     "refusal": content_policy_copy(label="A provider", summary=asked["refused"]),
     "picksUpLimits": build(asked["extra"]).differs(build({})),
     "texts": [read(text) for text in asked["texts"]],

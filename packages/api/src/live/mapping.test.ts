@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { normalizeEvent, type TranscriptRow } from "@helpovi/hermes";
+import { normalizeEvent, routines, type TranscriptRow } from "@helpovi/hermes";
 
 import { carryNote } from "../carry-on/note";
 import { mailMark, scanMark, secretMark, waitMark } from "../company/decision-mark";
@@ -822,6 +822,17 @@ test("messages Hermes ran as one turn read as one message of their author, witho
   const typed = toHistoryItem(row("[Ayşe Demir] see [User message] below"), 0);
   assert.ok(typed?.kind === "message");
   assert.equal(typed.text, "see [User message] below");
+});
+
+test("what Hermes asks and answers for a Bot out of steps is nobody's message", () => {
+  const asked = toHistoryItem({ role: "user", row_id: 8, content: routines.STEP_LIMIT_REQUEST }, 0);
+  assert.ok(asked?.kind === "message");
+  assert.deepEqual([asked.via, asked.text], ["steps", ""]);
+  const answer = "I reached the iteration limit and couldn't generate a summary.";
+  const failed = toHistoryItem({ role: "assistant", row_id: 9, content: answer }, 1);
+  assert.ok(failed?.kind === "message");
+  assert.deepEqual([failed.via, failed.text], ["failed", ""]);
+  assert.equal(failed.failed?.failure?.code, "step_limit");
 });
 
 test("the turn that tells a Bot how a scan card's link ended reads as the chat's event, without its words", () => {

@@ -133,7 +133,7 @@ export type TimelineEntry =
    * (`secret`: what it asked for and whether the action took the value), or the link a person
    * (`by`) started on its scan card ended (`scan`: how, and what it linked), or they answered the
    * settings it offered (`settings`, with what they chose as `offer`), or it goes on with a reply
-   * that stopped halfway (`carry`) or after something it waited for (`wait`), or it reads how a plan it handed over ended (`plan`), or a person's mail came to its address (`mail`). `helpers` are the ones that came back, with what each brought.
+   * that stopped halfway (`carry`) or after something it waited for (`wait`), or it used up its steps and tells how far it came (`steps`), or it reads how a plan it handed over ended (`plan`), or a person's mail came to its address (`mail`). `helpers` are the ones that came back, with what each brought.
    */
   | {
       kind: "wake";
@@ -150,6 +150,7 @@ export type TimelineEntry =
         | "scan"
         | "settings"
         | "carry"
+        | "steps"
         | "wait"
         | "plan"
         | "mail";
@@ -397,6 +398,11 @@ function fromHistory(items: HistoryItem[]): TimelineEntry[] {
             at: ms(item.at),
             ...(item.carried ? { carried: item.carried } : {}),
           });
+          break;
+        }
+        if (item.role === "user" && item.via === "steps") {
+          flush();
+          out.push({ kind: "wake", id: `wake-${item.id}`, origin: "steps", at: ms(item.at) });
           break;
         }
         if (item.role === "user" && item.via === "wait" && item.wait) {
@@ -1059,7 +1065,7 @@ export function splitFailure(
       index <= last &&
       entry.kind !== "failed" &&
       entry.kind !== "turn" &&
-      !(entry.kind === "wake" && entry.origin === "carry") &&
+      !(entry.kind === "wake" && (entry.origin === "carry" || entry.origin === "steps")) &&
       !beside(entry),
   );
   const error = (stored?.kind === "failed" ? stored.error : undefined) ?? ended?.error;

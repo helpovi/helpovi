@@ -6,7 +6,7 @@ import type { RawGatewayEvent } from "./gateway-module";
 import { goalContractSchema, toGoalTerms, type GoalTerms } from "./goal";
 import { cacheOf, pendingAdmissionSchema, readPending, type PendingAdmissions } from "./schemas";
 import { readInlineDiff, type FileChanges } from "./changes";
-import { turnFailure, type TurnFailure } from "./turn-failure";
+import { stepsUsedUp, turnFailure, type TurnFailure } from "./turn-failure";
 
 /** A short, size-capped copy of a tool call's arguments: enough to describe the step. */
 export type ToolArgs = Record<string, string | number | boolean | null>;
@@ -940,12 +940,13 @@ export function normalizeEvent(raw: RawGatewayEvent): HermesEvent | null {
       if (!p.success) return null;
       const said = asText(p.data.text) || asText(p.data.content);
       const turn = p.data.persisted_turn;
-      const failure = turnFailure(p.data.error_surface);
+      const outOfSteps = stepsUsedUp(said);
+      const failure = turnFailure(p.data.error_surface) ?? outOfSteps;
       return {
         type: "turn.complete",
         sessionId,
-        text: said === STOPPED_BEFORE_START ? "" : said,
-        status: p.data.status ?? "complete",
+        text: said === STOPPED_BEFORE_START || outOfSteps ? "" : said,
+        status: outOfSteps ? "error" : (p.data.status ?? "complete"),
         // A cause code is no sentence for a person; `failure` carries it.
         ...(p.data.error && p.data.error !== (failure?.code ?? p.data.failure_reason)
           ? { error: p.data.error }

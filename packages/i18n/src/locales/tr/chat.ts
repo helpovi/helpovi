@@ -173,7 +173,10 @@ export const chat: Catalog["chat"] = {
         "Sınır doldu: {{service}}. Biteceği zaman: {{when}}. O zaman tekrar dene ya da modeli değiştir.",
       model: "Bu model kullanılamıyor: {{service}}.",
       summarize: "Bu sohbet modele fazla uzun geldi. Özetle, sonra tekrar dene.",
+      steps: "Bir cevap için atabileceği adımlar bitti. Şimdiye kadar yaptıkları duruyor.",
     },
+    carryOn: "Devam et",
+    carryOnAsk: "Kaldığın yerden devam et ve kalanları bitir.",
     signIn: "Yeniden oturum aç",
     changeKey: "Anahtarı değiştir",
     owner: {
@@ -303,6 +306,7 @@ export const chat: Catalog["chat"] = {
     decision: "Bir karar verildi",
     answer: "Bir cevap geri alındı",
     carry: "Yarım kalan cevaba devam ediyor",
+    steps: "Bir cevap için atabileceği adımlar bitti",
     announced: "Kendiliğinden devam etti",
     wait: "Bu sohbetteki bir bekleme bitti",
     mail: "Bir e-posta geldi",

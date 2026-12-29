@@ -17,6 +17,7 @@ import {
   AlarmClock,
   Brain,
   FoldVertical,
+  Footprints,
   Hourglass,
   ListTree,
   Play,
@@ -128,6 +129,7 @@ const WAKES = {
   wait: Hourglass,
   plan: ListTree,
   carry: Play,
+  steps: Footprints,
 } as const;
 
 /** What woke the Bot between messages: its board, an answer it waited for, a helper, a command. */
