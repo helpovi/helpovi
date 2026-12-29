@@ -53,7 +53,7 @@ export const groups: Translated = {
   readers: {
     title: "Wa zai karanta wannan batun?",
     legend: "Masu karantawa",
-    onlyYou: "Ku kaɗai kuke karanta wannan",
+    onlyYou: "Ku da masu mallaka kaɗai ke karanta wannan",
     keep: "Riƙe shi wa kaina",
     short: {
       me: "Ni kaɗai",
@@ -66,9 +66,9 @@ export const groups: Translated = {
       everyone: "Duk wanda ke iya raba wannan Bot",
     },
     note: {
-      me: "Babu wani da ke karanta batutuwanku na kanku, har da mai mallakar wurin aiki.",
+      me: "Batutuwanku ba a raba su da sauran mutane. Masu mallakar wurin aikin na iya karanta su, kamar kowace hira a nan.",
       everyone:
-        "Duk wanda ke iya raba wannan Bot na karantawa da rubutu a nan. Wanda aka ba shi daga baya zai shiga shi ma, ya karanta komai tun daga saƙon farko.",
+        "Duk wanda ke da izinin raba wannan Bot na karatu da rubutu a nan. Wanda aka ba izinin daga baya shi ma zai shiga kuma ya karanta komai tun daga saƙon farko. Masu mallakar wurin aikin ma na iya karanta ta.",
     },
   },
   people: {
@@ -84,9 +84,10 @@ export const groups: Translated = {
     readBy: "Masu karantawa: {{names}}",
     host: "Wanda ya fara",
     readByEveryone: "Masu karantawa: {{names}}, da duk wanda ya shiga daga baya",
-    footer: "Wanda ya fara wannan tattaunawar na iya ƙara mutane. Suna karanta dukkanta.",
+    footer:
+      "Wanda ya fara wannan tattaunawar na iya ƙara mutane. Suna karanta ta duka. Masu mallakar wurin aikin ma na iya karanta ta.",
     footerEveryone:
-      "A buɗe take ga duk wanda ke iya raba wannan Bot. Wanda aka ba shi daga baya zai karanta dukkanta shi ma.",
+      "A buɗe take ga duk wanda ke da izinin raba wannan Bot. Wanda aka ba izinin daga baya shi ma zai karanta ta duka. Haka ma masu mallakar wurin aikin.",
     addedBy: "Daga {{name}}, ran {{date}}",
     joined: "An shiga ran {{date}}, tare da damar amfani da Bot",
     add: "Ƙara mutane",

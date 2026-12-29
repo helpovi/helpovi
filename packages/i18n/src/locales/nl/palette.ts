@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "tabellen cijfers bronnen gegevens",
       views: "grafieken dashboard scherm",
       apps: "applicaties tools programma’s",
+      plugins: "marktplaats winkel store hermes extensies plugins add-ons installeren verwijderen",
       plan: "inrichten opzetten structuur concept",
       templates: "kant-en-klaar voorbeelden starten",
       usage: "tokens kosten per soort werk aandacht week voor week",

@@ -54,7 +54,7 @@ export const groups: Translated = {
   readers: {
     title: "¿Quién lee este tema?",
     legend: "Quién lo lee",
-    onlyYou: "Solo tú lees esto",
+    onlyYou: "Solo lo leen tú y los propietarios",
     keep: "Guardarlo para mí",
     short: {
       me: "Solo yo",
@@ -67,9 +67,9 @@ export const groups: Translated = {
       everyone: "Todos los que pueden compartir este Bot",
     },
     note: {
-      me: "Nadie más lee tus propios temas, ni siquiera el propietario del espacio de trabajo.",
+      me: "Tus temas no se comparten con los demás. Los propietarios del espacio de trabajo pueden leerlos, como todos los chats de aquí.",
       everyone:
-        "Todos los que pueden compartir este Bot leen y escriben aquí. Quien reciba ese acceso después también se une y lee todo desde el primer mensaje.",
+        "Todos los que pueden compartir este Bot leen y escriben aquí. Quien reciba ese permiso más adelante también se une y lee todo desde el primer mensaje. Los propietarios del espacio de trabajo también pueden leerlo.",
     },
   },
   people: {
@@ -85,9 +85,10 @@ export const groups: Translated = {
     readBy: "Leen aquí: {{names}}",
     host: "Empezó la conversación",
     readByEveryone: "Lo leen {{names}} y quien se sume después",
-    footer: "Quien inició esta conversación puede agregar personas. Leen todo lo que hay en ella.",
+    footer:
+      "Quien inició esta conversación puede agregar personas. Ellas leen todo. Los propietarios del espacio de trabajo también pueden leerla.",
     footerEveryone:
-      "Abierto a todos los que pueden compartir este Bot. Quien reciba ese acceso después también lee todo.",
+      "Abierta a todos los que pueden compartir este Bot. Quien reciba ese permiso más adelante también lee todo, igual que los propietarios del espacio de trabajo.",
     addedBy: "{{name}} hizo esta incorporación el {{date}}",
     joined: "Se sumó el {{date}}, con acceso al Bot",
     add: "Agregar personas",

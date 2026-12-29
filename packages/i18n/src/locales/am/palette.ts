@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "ሠንጠረዦች ቁጥሮች ምንጮች መዝገቦች ዳታ data",
       views: "ግራፎች ዳሽቦርድ ማያ ገጽ dashboard",
       apps: "አፕ አፕሊኬሽን መገልገያዎች ፕሮግራሞች apps",
+      plugins: "ገበያ መደብር hermes ፕለጊን ፕለጊኖች ቅጥያ ተጨማሪ ጫን አስወግድ marketplace plugin",
       plan: "ማዋቀር መገንባት መዋቅር ረቂቅ plan",
       templates: "የተዘጋጁ ምሳሌዎች ጀምር templates",
       usage: "ቶከን ወጪ በሥራ ዓይነት ሊታይ የሚገባው ሳምንት በሳምንት ሳምንታዊ usage",

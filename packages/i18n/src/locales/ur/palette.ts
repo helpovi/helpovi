@@ -41,6 +41,8 @@ export const palette: Translated = {
       data: "جدول اعداد ذرائع ریکارڈ data tables",
       views: "چارٹ ڈیش بورڈ اسکرین views charts dashboard",
       apps: "ایپلیکیشن اوزار پروگرام apps tools",
+      plugins:
+        "مارکیٹ اسٹور دکان hermes پلگ ان پلگ انز ایکسٹینشن ایڈ آن انسٹال ہٹائیں marketplace plugin",
       plan: "سیٹ اپ بنانا ڈھانچہ ڈرافٹ plan setup",
       templates: "تیار مثالیں آغاز templates examples",
       usage: "ٹوکن لاگت خرچ کام کی قسم توجہ ہفتہ بہ ہفتہ ہفتہ وار tokens cost usage week",

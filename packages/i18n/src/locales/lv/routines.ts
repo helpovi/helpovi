@@ -357,6 +357,9 @@ export const routines: Translated = {
     ownZone: "Bota laika josla",
     resultsTo: "Kur nonāk rezultāti",
     alsoTo: "{{result}}, arī {{channels}}",
+    follows: "Izmanto",
+    followsSkill:
+      "Prasme „{{skill}}”: katra izpilde iet pa tās soļiem un pēc tās pārbauda rezultātu",
     watches: "Vēro",
     watchesPage: "{{page}}. Izpilde pamodina Botu tikai tad, kad šī lapa mainījusies.",
     runsFirst: "Vispirms palaiž",

@@ -8,7 +8,7 @@ export const invitations: Translated = {
   labelHint: "Roghnach. Ní fheicfidh aon duine eile é.",
   bots: "Botanna don duine seo",
   botsHint:
-    "Ní fheiceann siad ach na Botanna a osclaíonn tú anseo. Tá a chomhráite féin ag gach duine: ní thaispeántar comhráite aon duine eile dó. Leis an gcead “Comhráite comhroinnte” léann siad ábhair Bot atá oscailte do gach duine freisin, ón gcéad teachtaireacht. Is féidir é seo a athrú níos déanaí ar an leathanach Cairt na foirne.",
+    "Ní fheiceann siad ach na Botanna a osclaíonn tú anseo. Bíonn a gcomhráite féin ag daoine agus ní fheiceann siad cinn aon duine eile. Is féidir le húinéirí comhráite gach duine a léamh, agus deir an cuireadh é sin. Le “Comhráite comhroinnte” léann siad freisin ábhair Bot atá oscailte do gach duine, ón gcéad teachtaireacht. Is féidir é seo a athrú níos déanaí ar an leathanach Cairt na foirne.",
   newPerson: "An duine nua",
   first: "An chéad Bhot a osclófar",
   theyChoose: "Rogha an duine féin",

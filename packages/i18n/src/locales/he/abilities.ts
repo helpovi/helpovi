@@ -145,11 +145,10 @@ export const abilities: Translated = {
       title: "חיפוש תוספים",
       subtitle: "תוספים מהקטלוג של Hermes. כל תוסף מריץ בשרת קוד משלו, עם הגישה שיש לבוט {{name}}.",
       search: "חיפוש תוספים",
-      hint: "חפשו לפי מה שצריך לעשות, למשל ״יומן״ או ״חשבוניות״.",
+      hint: "הקטלוג באנגלית, לכן חפשו במילים באנגלית, למשל ״calendar״ או ״invoice״.",
       searching: "מחפש…",
       searchFailed: "אי אפשר לחפש כרגע. נסו שוב.",
       noMatch: "לא נמצאו תוצאות עבור ״{{query}}״.",
-      installed: "כבר מותקן",
       back: "תוצאות",
       by: "מאת {{maintainer}}",
       version: "גרסה {{version}}",
@@ -161,9 +160,6 @@ export const abilities: Translated = {
       hooks_two: "מתערב בעבודה של {{name}} בשתי נקודות",
       hooks_other: "מתערב בעבודה של {{name}} ב-{{count}} נקודות",
       keys: "צריך מפתח משלו ({{keys}}). מוסיפים אותו כאן אחרי ההתקנה.",
-      knownIssues_one: "ב-Hermes רשומה בעיה ידועה אחת בתוסף הזה.",
-      knownIssues_two: "ב-Hermes רשומות שתי בעיות ידועות בתוסף הזה.",
-      knownIssues_other: "ב-Hermes רשומות {{count}} בעיות ידועות בתוסף הזה.",
       docs: "מה התוסף עושה",
       consent:
         "ההתקנה מורידה את הקוד של התוסף, מוסיפה ל-Hermes את החבילות שהוא צריך ומפעילה אותו עבור {{name}}. לפני כן Hermes בודק אותו ודוחה תוסף מסוכן.",
@@ -171,6 +167,7 @@ export const abilities: Translated = {
       installing: "מתקין… זה יכול לקחת כמה דקות.",
       installedFor: "התוסף הותקן. הבוט {{name}} יכול להשתמש בו מההודעה הבאה.",
       installFailed: "התוסף לא הותקן. ייתכן שהוא נדחה בבדיקה של Hermes או שההורדה נכשלה.",
+      refused: "Hermes לא התקין אותו: {{reason}}",
       tooNew: "הוא צריך גרסה חדשה יותר של Hermes מזו שבשרת הזה.",
       ownerOnly: "רק מי שהתקין את Helpovi יכול להתקין תוספים, כי הם מריצים קוד שאחרים כתבו.",
       tier: {
@@ -383,10 +380,6 @@ export const abilities: Translated = {
       name: "עוזרים",
       description: "מוסר חלקים מהעבודה לעוזרים",
     },
-    kanban: {
-      name: "לוח המשימות",
-      description: "לוקח משימות מהלוח ומעדכן אותן",
-    },
     cronjob: {
       name: "שגרות",
       description: "מגדיר ומריץ שגרות",
@@ -394,6 +387,10 @@ export const abilities: Translated = {
     connections: {
       name: "חיבורים",
       description: "משתמש בשירותים ובחשבונות שחיברתם",
+    },
+    mobile_device: {
+      name: "טלפון מצומד",
+      description: "שימוש בלוח השנה, בתזכורות, באנשי הקשר ובמיקום של טלפון שצימדתם",
     },
     x_search: {
       name: "חיפוש ב-X",

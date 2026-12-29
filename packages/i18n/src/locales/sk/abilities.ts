@@ -152,11 +152,10 @@ export const abilities: Translated = {
       subtitle:
         "Doplnky z katalógu Hermesu. Každý spúšťa na serveri vlastný kód s rovnakým prístupom, aký má {{name}}.",
       search: "Hľadať doplnky",
-      hint: "Hľadajte podľa toho, čo potrebujete, napríklad „kalendár“ alebo „faktúry“.",
+      hint: "Katalóg je v angličtine, preto hľadajte anglickými slovami, napríklad „calendar“ alebo „invoice“.",
       searching: "Hľadá sa…",
       searchFailed: "Teraz sa nedá hľadať. Skúste to znova.",
       noMatch: "Pre „{{query}}“ sa nič nenašlo.",
-      installed: "Už nainštalované",
       back: "Výsledky",
       by: "Autor: {{maintainer}}",
       version: "Verzia {{version}}",
@@ -170,10 +169,6 @@ export const abilities: Translated = {
       hooks_many: "Do práce Bota {{name}} vstupuje na {{count}} mieste",
       hooks_other: "Do práce Bota {{name}} vstupuje na {{count}} miestach",
       keys: "Potrebuje vlastný kľúč ({{keys}}). Pridáte ho tu po inštalácii.",
-      knownIssues_one: "Hermes pri ňom uvádza {{count}} známy problém.",
-      knownIssues_few: "Hermes pri ňom uvádza {{count}} známe problémy.",
-      knownIssues_many: "Hermes pri ňom uvádza {{count}} známeho problému.",
-      knownIssues_other: "Hermes pri ňom uvádza {{count}} známych problémov.",
       docs: "Prečítať si, čo robí",
       consent:
         "Pri inštalácii sa stiahne kód doplnku, do Hermesu sa pridajú potrebné balíky a doplnok sa zapne pre Bota {{name}}. Hermes ho najprv skontroluje a rizikový odmietne.",
@@ -182,6 +177,7 @@ export const abilities: Translated = {
       installedFor: "Nainštalované. {{name}} ho môže použiť už v ďalšej správe.",
       installFailed:
         "Nepodarilo sa ho nainštalovať. Hermes ho možno po kontrole odmietol alebo zlyhalo sťahovanie.",
+      refused: "Hermes ho nenainštaloval: {{reason}}",
       tooNew: "Potrebuje novší Hermes, než beží na tomto serveri.",
       ownerOnly:
         "Doplnky môže inštalovať iba ten, kto nainštaloval Helpovi, lebo spúšťajú kód od cudzích autorov.",
@@ -401,10 +397,6 @@ export const abilities: Translated = {
       name: "Pomocníci",
       description: "Časti práce zverí pomocníkom",
     },
-    kanban: {
-      name: "Nástenka",
-      description: "Preberá a aktualizuje úlohy na nástenke",
-    },
     cronjob: {
       name: "Rutiny",
       description: "Nastavuje a spúšťa rutiny",
@@ -412,6 +404,10 @@ export const abilities: Translated = {
     connections: {
       name: "Pripojenia",
       description: "Používa služby a účty, ktoré pripojíte",
+    },
+    mobile_device: {
+      name: "Spárovaný telefón",
+      description: "Používa kalendár, pripomienky, kontakty a polohu spárovaného telefónu",
     },
     x_search: {
       name: "Hľadanie na X",

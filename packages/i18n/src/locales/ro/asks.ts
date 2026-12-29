@@ -144,7 +144,7 @@ export const asks: Translated = {
       "Dacă accepți, orice Bot poate folosi exact această propoziție, iar toți cei de aici o pot citi în memoria comună, cu numele tău.",
     readersTeam:
       "Dacă accepți, Boții din echipa condusă de {{name}} pot folosi exact această propoziție, iar cine poate deschide memoria acelei echipe o citește cu numele tău.",
-    rest: "Nimic altceva din această conversație nu o însoțește. Fără răspuns rămâne doar a ta.",
+    rest: "Nimic altceva din această conversație nu o însoțește. Fără răspuns, nici ea nu se distribuie.",
     replaces: "Înlocuiește „{{text}}”.",
     contradicts: "Contrazice „{{text}}”. Aceea rămâne valabilă până alege un proprietar.",
     yes: "Da, distribuie",

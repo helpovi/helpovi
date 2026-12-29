@@ -340,6 +340,9 @@ export const routines: Translated = {
     ownZone: "Tímabelti Bottans",
     resultsTo: "Birting niðurstaðna",
     alsoTo: "{{result}}, einnig {{channels}}",
+    follows: "Fylgir",
+    followsSkill:
+      "Færninni „{{skill}}“: hver keyrsla fer eftir skrefum hennar og athugar niðurstöðuna út frá henni",
     watches: "Fylgist með",
     watchesPage: "{{page}}. Keyrsla vekur Bottann aðeins þegar þessi síða hefur breyst.",
     runsFirst: "Keyrt á undan",

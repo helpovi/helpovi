@@ -41,6 +41,8 @@ export const palette: Translated = {
       data: "तालिका संख्याएँ सोर्स रिकॉर्ड tables numbers sources records",
       views: "चार्ट डैशबोर्ड स्क्रीन charts dashboard screen",
       apps: "ऐप्लिकेशन टूल प्रोग्राम applications tools programs",
+      plugins:
+        "प्लगिन मार्केट स्टोर एक्सटेंशन ऐड-ऑन इंस्टॉल हटाएँ plugin marketplace store hermes extension install remove",
       plan: "सेटअप बनाना ढाँचा ड्राफ़्ट setup build structure draft",
       templates: "रेडीमेड उदाहरण शुरू ready-made examples start",
       usage:

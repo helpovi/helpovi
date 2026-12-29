@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "表格 数字 来源 记录",
       views: "图表 仪表盘 屏幕",
       apps: "应用 工具 程序",
+      plugins: "插件 市场 商店 扩展 附加组件 安装 删除 移除 hermes plugin marketplace",
       plan: "设置 搭建 结构 草稿",
       templates: "现成 示例 开始",
       usage: "token 费用 成本 工作类型 查看 每周 用量 usage",

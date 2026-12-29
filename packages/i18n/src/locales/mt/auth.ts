@@ -19,7 +19,8 @@ export const auth: Translated = {
     "Il-kodiċi li ħareġ fi tmiem l-installazzjoni, jew HELPOVI_OWNER_CODE f’container.",
   ownerCodeMissing: "Daħħal il-kodiċi tal-issettjar",
   invitedTitle: "Għandek stedina",
-  invitedIntro: "Oħloq kont biex taħdem mal-Bots ta’ dan l-ispazju tax-xogħol.",
+  invitedIntro:
+    "Oħloq kont biex taħdem mal-Bots f’dan l-ispazju tax-xogħol. Is-sidien tiegħu jistgħu jaqraw dak li tikteb magħhom.",
   createAccount: "Oħloq kont",
   toSignIn: "Mur għad-dħul",
   unreachable: "Helpovi mhux qed jirrispondi bħalissa.",

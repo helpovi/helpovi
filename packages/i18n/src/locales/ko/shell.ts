@@ -14,6 +14,7 @@ export const shell: Translated = {
   },
   forYou: {
     title: "확인할 일",
+    suggestions_other: "제안 {{count}}개",
     emptyTitle: "확인할 일이 없어요",
     emptyBody: "봇이 결정이나 답변을 요청하면 여기에 표시돼요.",
     count_other: "확인할 일 {{count}}건",

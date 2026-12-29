@@ -1002,6 +1002,30 @@ export const settings: Translated = {
     done: "Fhimt",
     open: "Iftaħ",
     notes: {
+      mainBotEquips: {
+        title: "Il-Bot prinċipali tiegħek jgħammar lill-Bots l-oħra",
+        body: "Jagħtihom l-għodda u l-permessi li jeħtieġ xogħolhom bla ma jistaqsik, u jgħidlek wara. Biex tiddeċiedi int, baxxi l-livell tal-Bot prinċipali fil-paġna tiegħu.",
+      },
+      botPlugins: {
+        title: "Sib plugins għall-Bots tiegħek",
+        body: "Fittex għodod ġodda f’paġna waħda u agħtihom lil kull Bot jew biss lil dawk li tagħżel.",
+      },
+      routineSkill: {
+        title: "Ir-rutini jsegwu passi miktuba",
+        body: "Bot jista’ jniżżel kif jsir u jiġi ċċekkjat xogħol li jirrepeti ruħu. Kull tħaddima ssegwih, u r-riżultat jiġi ċċekkjat skontu.",
+      },
+      workAsApp: {
+        title: "App għal xogħol li jibqa’ għaddej",
+        body: "Għal ordnijiet, prodotti jew klijenti li jsegwi għal ġimgħat, Bot jista’ jibni app li żżomm il-kronoloġija. Għall-bidu taraha int biss.",
+      },
+      betterWay: {
+        title: "Il-Bots jintebħu meta jduru f’ċirku",
+        body: "F’biċċa xogħol twila, Bot jieqaf jistaqsi lilu nnifsu jekk hemmx mod aħjar.",
+      },
+      shorterRules: {
+        title: "Ir-regoli jibqgħu qosra",
+        body: "Meta l-memorja tkun mixgħula, il-Bot tal-memorja jqassar ir-regoli komuni billejl. Il-kronoloġija tal-bidliet iżżomm kull test ta’ qabel.",
+      },
       newName: {
         title: "Novogent issa jismu Helpovi",
         body: "Inbidel biss l-isem. Il-Bots, iċ-chats, il-fajls u s-settings tiegħek huma l-istess. Fuq il-mowbajl, installa l-app ta’ Helpovi u erġa’ idħol.",
@@ -1033,6 +1057,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "L-app tal-mowbajl tagħmel iktar",
         body: "Mill-mowbajl tiegħek ippjana karti, ibda rutini b’avvenimenti, immaniġġja n-nies, l-emails u l-memorja, u ikkummenta fuq il-fajls.",
+      },
+      ownersRead: {
+        title: "Is-sidien jistgħu jaqraw kull chat",
+        body: "Sid jista’ jiftaħ dak li n-nies jiktbu mal-Bots u fil-gruppi, u jaqrah biss. Il-membri xorta jaraw biss iċ-chats tagħhom u dawk ikkondiviżi magħhom.",
       },
       quietTopics: {
         title: "Is-suġġetti kwieti jmorru waħedhom fl-arkivju",
@@ -1068,7 +1096,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Agħti lin-nies eżatt dak li għandhom bżonn",
-        body: "Is-sidien jaslu għand kull Bot, imma mhux għall-konversazzjonijiet privati ta’ nies oħra. Membru jista’ jingħata permess joħloq Bots, juża l-folder tax-xogħol, jiffissa baġits jew jistieden nies, kull wieħed għalih.",
+        body: "Is-sidien jilħqu kull Bot. Membru jista’ jingħata permess joħloq Bots, juża l-folder tax-xogħol, jiffissa baġits jew jistieden nies, kull wieħed għalih.",
       },
       freshData: {
         title: "Dejta antika ma tibqax tgħaddi inosservata",

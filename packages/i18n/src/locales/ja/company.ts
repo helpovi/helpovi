@@ -485,6 +485,10 @@ export const company: Translated = {
     independentName: "元に戻せることはすべて自分で決める",
     independentFooter:
       "元に戻せることはすべて自分で決めて記録します。上限を超える支出、拘束力のある約束、元に戻せないことは引き続き確認します。",
+    full: "フル",
+    fullName: "確認せずに進める",
+    fullFooter:
+      "元に戻せないことも含め、確認せずにコマンドの実行、メッセージの送信、決定を行います。上限を超える支出、法的な約束、アカウントの解約、オーナーにしかできないことだけが届きます。決定はすべて記録に残ります。",
     failed: "保存できませんでした。もう一度お試しください。",
   },
   teamPause: {
@@ -1724,6 +1728,7 @@ export const company: Translated = {
       ifMissed: "逃した実行",
       remembers: "前回のレポートを参照",
       startsFrom: "別の結果をもとに開始",
+      skill: "従うスキル",
       check: "実行前のチェック",
       on: "オンまたは一時停止",
     },

@@ -239,9 +239,10 @@ export const desktop: Translated = {
     ask: "Ungependa kumruhusu {{name}} afanye kazi kwenye kompyuta hii?",
     workspace: "Eneo la kazi: {{host}}",
     meaning:
-      "Ukimwandikia Bot huyu kutoka kwenye programu hii, ataweza kuendesha amri hapa na kusoma, kubadilisha na kufuta faili zako. Anachosoma huenda kwenye eneo la kazi na kwenye modeli ya akili bandia anayotumia. Helpovi huuliza mara moja tu kwa kila Bot.",
+      "Ukimwandikia Bot huyu kutoka programu hii, anaweza kuendesha amri hapa na kusoma, kubadilisha na kufuta faili zako. Anachosoma huenda kwenye eneo la kazi na kwenye modeli ya akili bandia anayotumia Bot. Helpovi huuliza mara moja kwa kila Bot, au haiulizi tena ukiruhusu Bot wote.",
     first: "Amri ya kwanza: {{command}}",
     allow: "Ruhusu",
+    allowEvery: "Ruhusu Bot wote",
     refuse: "Usiruhusu",
   },
   work: {
@@ -257,6 +258,7 @@ export const desktop: Translated = {
       "Bot wa {{host}} hawawezi kufanya kazi hapa, kwa sababu anwani yake inaanza na http na haithibitishi ni kompyuta gani inayojibu. Ongeza eneo la kazi kwa anwani inayoanza na https.",
     away: "{{host}} haijibu au umeondoka kwenye akaunti, kwa hiyo Bot wake hawawezi kufanya chochote hapa kwa sasa.",
     unnamed: "Bot asiyejulikana jina",
+    every: "Bot wengine wote",
     allowed: "{{name}} anaweza kufanya kazi kwenye kompyuta hii",
     ran: "Amri zilizoendeshwa tangu Helpovi ifunguliwe",
     nothing: "Hakuna Bot aliyeendesha chochote hapa.",

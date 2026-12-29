@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "Nog geen berichten",
     unreachable: "Deze Bot is niet bereikbaar",
     failed: "Het laatste antwoord is niet afgemaakt",
+    topicReply: "Nieuw antwoord in een onderwerp",
     carriesOn: "Limiet bereikt, gaat verder om {{time}}",
   },
   doing: {

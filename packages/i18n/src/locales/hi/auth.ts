@@ -16,7 +16,8 @@ export const auth: Translated = {
   ownerCodeHint: "इंस्टॉलेशन के आखिर में दिखा कोड, या कंटेनर में HELPOVI_OWNER_CODE की वैल्यू।",
   ownerCodeMissing: "सेटअप कोड डालें",
   invitedTitle: "आपको न्योता मिला है",
-  invitedIntro: "इस वर्कस्पेस के बॉट के साथ काम करने के लिए अकाउंट बनाएँ।",
+  invitedIntro:
+    "इस वर्कस्पेस के बॉट के साथ काम करने के लिए अकाउंट बनाएँ। आप उन्हें जो लिखते हैं, उसे वर्कस्पेस के मालिक पढ़ सकते हैं।",
   createAccount: "अकाउंट बनाएँ",
   toSignIn: "साइन इन पर जाएँ",
   unreachable: "अभी Helpovi से कनेक्ट नहीं हो पा रहा है।",

@@ -14,6 +14,8 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Kwa ajili yako",
+    suggestions_one: "Pendekezo {{count}}",
+    suggestions_other: "Mapendekezo {{count}}",
     emptyTitle: "Hakuna kinachokusubiri",
     emptyBody: "Bot akihitaji uamuzi au jibu kutoka kwako, utaona hapa.",
     count_one: "Jambo {{count}} linakusubiri",

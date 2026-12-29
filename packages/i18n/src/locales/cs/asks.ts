@@ -141,7 +141,7 @@ export const asks: Translated = {
       "Když souhlasíte, každý Bot může používat přesně tuto větu a všichni tady si ji mohou přečíst ve sdílené paměti s vaším jménem.",
     readersTeam:
       "Když souhlasíte, Boti z týmu, který vede {{name}}, mohou používat přesně tuto větu a kdo smí otevřít paměť toho týmu, přečte si ji s vaším jménem.",
-    rest: "Nic dalšího z tohoto chatu se s ní nesdílí. Bez odpovědi zůstane jen vaše.",
+    rest: "Nic dalšího z tohoto chatu se s tím nesdílí. Bez odpovědi se nesdílí ani tato věta.",
     replaces: "Nahradí „{{text}}“.",
     contradicts: "Odporuje větě „{{text}}“. Ta platí, dokud nevybere vlastník.",
     yes: "Ano, sdílet",

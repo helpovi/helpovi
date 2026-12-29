@@ -242,9 +242,10 @@ export const desktop: Translated = {
     ask: "Permiți ca {{name}} să lucreze pe acest computer?",
     workspace: "Spațiu de lucru: {{host}}",
     meaning:
-      "Când îi scrii acestui Bot din această aplicație, poate rula comenzi aici și îți poate citi, modifica și șterge fișierele. Ce citește ajunge la spațiul de lucru și la modelul AI folosit de Bot. Helpovi întreabă o singură dată pentru fiecare Bot.",
+      "Când îi scrii acestui Bot din această aplicație, el poate rula comenzi aici și poate citi, modifica și șterge fișierele tale. Ce citește ajunge în spațiul de lucru și la modelul de IA folosit de Bot. Helpovi întreabă o dată pentru fiecare Bot sau niciodată, dacă permiți toți Boții.",
     first: "Prima comandă: {{command}}",
     allow: "Permite",
+    allowEvery: "Permite toți Boții",
     refuse: "Nu permite",
   },
   work: {
@@ -261,6 +262,7 @@ export const desktop: Translated = {
       "Boții de la {{host}} nu pot lucra aici, pentru că adresa începe cu http și nu dovedește ce computer răspunde. Adaugă spațiul de lucru cu o adresă care începe cu https.",
     away: "{{host}} nu răspunde sau nu te-ai conectat la cont, așa că momentan Boții de acolo nu pot face nimic aici.",
     unnamed: "Bot cu nume necunoscut",
+    every: "Toți ceilalți Boți",
     allowed: "{{name}} poate lucra pe acest computer",
     ran: "Comenzi rulate de la deschiderea Helpovi",
     nothing: "Niciun Bot nu a rulat nimic aici.",

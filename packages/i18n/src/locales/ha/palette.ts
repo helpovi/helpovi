@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "tebur lambobi tushe bayanai",
       views: "zane dashboard sikirin",
       apps: "manhaja kayan aiki shirye-shirye",
+      plugins: "kasuwa shago hermes plugins ƙari kari girka cire marketplace store",
       plan: "kafawa gini tsari daftari",
       templates: "na shirye misalai farawa",
       usage: "token tokens kuɗi kudi irin aiki dubawa mako bayan mako usage",

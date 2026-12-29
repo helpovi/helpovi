@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "Sõnumeid veel pole",
     unreachable: "Selle Botiga ei saa ühendust",
     failed: "Viimane vastus ei valminud",
+    topicReply: "Teemas on uus vastus",
     carriesOn: "Limiit on täis, jätkab kell {{time}}",
   },
   doing: {

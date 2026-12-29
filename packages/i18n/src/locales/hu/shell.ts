@@ -14,6 +14,8 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Neked",
+    suggestions_one: "{{count}} javaslat",
+    suggestions_other: "{{count}} javaslat",
     emptyTitle: "Semmi sem vár rád",
     emptyBody: "Ha egy Bot döntést vagy választ vár tőled, az itt jelenik meg.",
     count_one: "{{count}} dolog vár rád",

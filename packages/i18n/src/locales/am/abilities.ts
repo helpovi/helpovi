@@ -141,11 +141,10 @@ export const abilities: Translated = {
       title: "ፕለጊኖችን ፈልግ",
       subtitle: "ከHermes ካታሎግ የመጡ ፕለጊኖች። እያንዳንዱ በ{{name}} መዳረሻ የራሱን ኮድ በሰርቨሩ ላይ ያስኬዳል።",
       search: "ፕለጊኖችን ፈልግ",
-      hint: "እንዲሠራልዎ በሚፈልጉት ይፈልጉ፣ ለምሳሌ «ቀን መቁጠሪያ» ወይም «ደረሰኞች»።",
+      hint: "ዝርዝሩ በእንግሊዝኛ ስለሆነ እንደ «calendar» ወይም «invoice» ባሉ የእንግሊዝኛ ቃላት ይፈልጉ።",
       searching: "በመፈለግ ላይ…",
       searchFailed: "አሁን መፈለግ አልተቻለም። እንደገና ይሞክሩ።",
       noMatch: "ለ«{{query}}» ምንም አልተገኘም።",
-      installed: "ቀድሞውኑ ተጭኗል",
       back: "ውጤቶች",
       by: "የሠራው፦ {{maintainer}}",
       version: "ስሪት {{version}}",
@@ -155,8 +154,6 @@ export const abilities: Translated = {
       hooks_one: "በ{{name}} ሥራ ውስጥ በ{{count}} ቦታ ጣልቃ ይገባል",
       hooks_other: "በ{{name}} ሥራ ውስጥ በ{{count}} ቦታዎች ጣልቃ ይገባል",
       keys: "የራሱ ቁልፍ ያስፈልገዋል ({{keys}})። ከተጫነ በኋላ እዚህ ያክሉታል።",
-      knownIssues_one: "Hermes {{count}} የታወቀ ችግር እንዳለበት ይገልጻል።",
-      knownIssues_other: "Hermes {{count}} የታወቁ ችግሮች እንዳሉበት ይገልጻል።",
       docs: "ምን እንደሚሠራ አንብብ",
       consent:
         "ሲጫን ኮዱ ይወርዳል፣ የሚያስፈልጉት ጥቅሎች ወደ Hermes ይታከላሉ፣ ከዚያ ለ{{name}} ይበራል። Hermes መጀመሪያ ይፈትሸዋል፤ አደገኛ ከሆነ አይቀበለውም።",
@@ -164,6 +161,7 @@ export const abilities: Translated = {
       installing: "በመጫን ላይ… ይህ ጥቂት ደቂቃዎች ሊወስድ ይችላል።",
       installedFor: "ተጭኗል። {{name}} ከቀጣዩ መልዕክት ጀምሮ ሊጠቀምበት ይችላል።",
       installFailed: "መጫን አልተቻለም። Hermes ፈትሾ ሳይቀበለው ቀርቶ ወይም ማውረዱ ሳይሳካ ቀርቶ ሊሆን ይችላል።",
+      refused: "Hermes አልጫነውም፦ {{reason}}",
       tooNew: "በዚህ ሰርቨር ላይ ካለው የበለጠ አዲስ Hermes ያስፈልገዋል።",
       ownerOnly: "ፕለጊኖች ሌሎች የጻፉትን ኮድ ስለሚያስኬዱ መጫን የሚችሉት Helpoviን ያዋቀሩት ሰው ብቻ ናቸው።",
       tier: {
@@ -373,10 +371,6 @@ export const abilities: Translated = {
       name: "ረዳቶች",
       description: "የሥራውን ክፍሎች ለረዳቶች ያስተላልፋል",
     },
-    kanban: {
-      name: "ሰሌዳ",
-      description: "ከሰሌዳው ተግባራትን ይወስዳል፣ ያዘምናል",
-    },
     cronjob: {
       name: "ሩቲኖች",
       description: "ሩቲኖችን ያዋቅራል፣ ያስጀምራል",
@@ -384,6 +378,10 @@ export const abilities: Translated = {
     connections: {
       name: "ግንኙነቶች",
       description: "የሚያገናኟቸውን አገልግሎቶች እና መለያዎች ይጠቀማል",
+    },
+    mobile_device: {
+      name: "የተጣመረ ስልክ",
+      description: "የተጣመረውን ስልክ ቀን መቁጠሪያ፣ አስታዋሾች፣ እውቂያዎች እና አካባቢ ይጠቀማል",
     },
     x_search: {
       name: "ፍለጋ በX",

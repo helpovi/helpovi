@@ -18,7 +18,8 @@ export const auth: Translated = {
   ownerCodeHint: "Mã hiện ra khi cài đặt xong, hoặc HELPOVI_OWNER_CODE nếu chạy trong container.",
   ownerCodeMissing: "Nhập mã thiết lập",
   invitedTitle: "Bạn được mời tham gia",
-  invitedIntro: "Tạo tài khoản để làm việc với các Bot trong không gian làm việc này.",
+  invitedIntro:
+    "Tạo tài khoản để làm việc với các Bot trong không gian làm việc này. Chủ sở hữu của không gian đọc được những gì bạn viết cho Bot.",
   createAccount: "Tạo tài khoản",
   toSignIn: "Đến trang đăng nhập",
   unreachable: "Hiện không kết nối được với Helpovi.",

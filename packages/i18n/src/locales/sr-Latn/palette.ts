@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "tabele brojevi izvori zapisi",
       views: "grafikoni kontrolna tabla ekran",
       apps: "aplikacije alatke programi",
+      plugins: "prodavnica marketplace hermes dodaci proširenja instaliraj ukloni",
       plan: "podešavanje izrada struktura nacrt",
       templates: "gotovo primeri početak",
       usage: "tokeni trošak po vrsti posla vredi pogledati iz nedelje u nedelju",

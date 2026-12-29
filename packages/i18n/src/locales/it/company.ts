@@ -543,6 +543,10 @@ export const company: Translated = {
     independentName: "Decide tutto ciò che si può annullare",
     independentFooter:
       "Decide tutto ciò che si può annullare e lo registra. Spese oltre il limite, impegni vincolanti e ciò che non si può annullare arrivano comunque a te.",
+    full: "Completo",
+    fullName: "Lavora senza chiedere",
+    fullFooter:
+      "Esegue ogni comando, invia messaggi e decide senza chiedere, anche ciò che non si può annullare. Arrivano a te solo le spese oltre il limite, gli impegni legali, la chiusura di un account e ciò che può fare solo un proprietario. Ogni decisione resta registrata.",
     failed: "Impossibile salvare. Riprova.",
   },
   teamPause: {
@@ -1909,6 +1913,7 @@ export const company: Translated = {
       ifMissed: "esecuzioni saltate",
       remembers: "conosce il suo ultimo report",
       startsFrom: "parte da un altro risultato",
+      skill: "competenza seguita",
       check: "controllo prima dell’esecuzione",
       on: "attiva o in pausa",
     },

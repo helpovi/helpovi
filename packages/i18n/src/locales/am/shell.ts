@@ -14,6 +14,8 @@ export const shell: Translated = {
   },
   forYou: {
     title: "ለእርስዎ",
+    suggestions_one: "{{count}} ሐሳብ",
+    suggestions_other: "{{count}} ሐሳቦች",
     emptyTitle: "እርስዎን የሚጠብቅ ነገር የለም",
     emptyBody: "ቦቶች ውሳኔዎን ወይም መልስዎን ሲፈልጉ እዚህ ያገኙታል።",
     count_one: "{{count}} ነገር እርስዎን ይጠብቃል",

@@ -55,7 +55,7 @@ export const groups: Translated = {
   readers: {
     title: "Tko čita ovu temu?",
     legend: "Tko je čita",
-    onlyYou: "Ovo čitate samo vi",
+    onlyYou: "Ovo čitate samo vi i vlasnici",
     keep: "Zadrži za sebe",
     short: {
       me: "Samo ja",
@@ -68,9 +68,9 @@ export const groups: Translated = {
       everyone: "Svi koji smiju dijeliti ovog Bota",
     },
     note: {
-      me: "Vaše teme ne čita nitko drugi, ni vlasnik radnog prostora.",
+      me: "Vaše se teme ne dijele s drugima. Vlasnici radnog prostora mogu ih čitati, kao i svaki razgovor ovdje.",
       everyone:
-        "Ovdje čita i piše svatko tko smije dijeliti ovog Bota. Tko to pravo dobije kasnije, također se pridruži i čita sve od prve poruke.",
+        "Ovdje čita i piše svatko tko smije dijeliti ovog Bota. Tko to pravo dobije kasnije, također se pridružuje i čita sve od prve poruke. Čitati mogu i vlasnici radnog prostora.",
     },
   },
   people: {
@@ -86,9 +86,10 @@ export const groups: Translated = {
     readBy: "Čitaju: {{names}}",
     host: "Organizator razgovora",
     readByEveryone: "Čitaju: {{names}} i svi koji se pridruže kasnije",
-    footer: "Tko je započeo ovaj razgovor, može dodavati ljude. Oni čitaju sve.",
+    footer:
+      "Tko je započeo ovaj razgovor, može dodavati ljude. Oni čitaju sve. Čitati mogu i vlasnici radnog prostora.",
     footerEveryone:
-      "Otvoreno svima koji smiju dijeliti ovog Bota. Tko to pravo dobije kasnije, također sve čita.",
+      "Otvoreno svima koji smiju dijeliti ovog Bota. Tko to pravo dobije kasnije, također sve čita. Isto vrijedi za vlasnike radnog prostora.",
     addedBy: "Dodaje {{name}}, {{date}}",
     joined: "Pridruženje: {{date}}, uz pristup Botu",
     add: "Dodaj osobe",

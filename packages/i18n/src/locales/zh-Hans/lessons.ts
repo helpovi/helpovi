@@ -92,6 +92,15 @@ export const lessons: Translated = {
       left: "录像还在“文件”中该 Bot 的 uploads 文件夹里。不需要时请到那里删除。",
     },
   },
+  gaps: {
+    title: "{{name}} 当时不知道的事",
+    hint: "它为你工作时记下的。只有你能看到这个列表。",
+    times_other: "缺了 {{count}} 次",
+    teach: "教它",
+    drop: "不需要：{{subject}}",
+    dropped: "已从列表中移除。",
+    failed: "无法更改列表，请重试。",
+  },
   difference: {
     title: "改动内容",
     files: "写入或移除的文件：{{files}}",

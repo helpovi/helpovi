@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "majedwali namba vyanzo rekodi",
       views: "chati dashibodi skrini michoro",
       apps: "programu app apps zana aplikesheni",
+      plugins: "soko duka hermes plugin viendelezi nyongeza sakinisha ondoa marketplace store",
       plan: "maandalizi jenga muundo rasimu",
       templates: "violezo tayari mifano anza",
       usage: "tokeni gharama kwa aina ya kazi inafaa kuangaliwa wiki kwa wiki usage tokens",

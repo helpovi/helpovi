@@ -339,6 +339,9 @@ export const routines: Translated = {
     ownZone: "Η ζώνη ώρας του Bot",
     resultsTo: "Πού πάνε τα αποτελέσματα",
     alsoTo: "{{result}}, καθώς και {{channels}}",
+    follows: "Ακολουθεί",
+    followsSkill:
+      "Η δεξιότητα «{{skill}}»: κάθε εκτέλεση ακολουθεί τα βήματά της και ελέγχει το αποτέλεσμα με βάση αυτήν",
     watches: "Παρακολουθεί",
     watchesPage: "{{page}}. Μια εκτέλεση ξυπνάει το Bot μόνο όταν άλλαξε αυτή η σελίδα.",
     runsFirst: "Εκτελείται πρώτα",

@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "tabel angka sumber data",
       views: "grafik dasbor layar",
       apps: "aplikasi alat program app",
+      plugins: "plugin pasar toko marketplace store hermes ekstensi add-on instal pasang hapus",
       plan: "siapkan susun struktur draf",
       templates: "siap pakai contoh mulai template",
       usage: "token biaya per jenis pekerjaan patut dilihat minggu demi minggu mingguan",

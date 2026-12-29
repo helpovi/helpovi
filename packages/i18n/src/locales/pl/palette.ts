@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "tabele liczby źródła rekordy",
       views: "wykresy panele ekran",
       apps: "aplikacje narzędzia programy",
+      plugins: "sklep rynek hermes rozszerzenia dodatki wtyczki zainstaluj usuń marketplace",
       plan: "konfiguracja budowa struktura szkic",
       templates: "gotowe przykłady start",
       usage: "tokeny koszt według rodzaju pracy warto zajrzeć tydzień po tygodniu",

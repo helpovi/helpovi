@@ -155,11 +155,10 @@ export const abilities: Translated = {
       subtitle:
         "Plugins mill-katalgu ta’ Hermes. Kull wieħed iħaddem il-kodiċi tiegħu fuq is-server bl-aċċess ta’ {{name}}.",
       search: "Fittex plugins",
-      hint: "Fittex skont dak li trid tagħmel, bħal “kalendarju” jew “fatturi”.",
+      hint: "Il-katalgu huwa bl-Ingliż, għalhekk fittex bi kliem Ingliż, bħal “calendar” jew “invoice”.",
       searching: "Qed ifittex…",
       searchFailed: "It-tiftixa ma tlestietx. Erġa’ pprova.",
       noMatch: "Ma nstab xejn għal “{{query}}”.",
-      installed: "Diġà installat",
       back: "Riżultati",
       by: "Minn {{maintainer}}",
       version: "Verżjoni {{version}}",
@@ -175,11 +174,6 @@ export const abilities: Translated = {
       hooks_many: "Jidħol fix-xogħol ta’ {{name}} fi {{count}}-il punt",
       hooks_other: "Jidħol fix-xogħol ta’ {{name}} fi {{count}} punt",
       keys: "Jeħtieġ ċavetta tiegħu ({{keys}}). Iżżidha minn hawn wara li tinstallah.",
-      knownIssues_one: "Hermes isemmi problema waħda magħrufa.",
-      knownIssues_two: "Hermes isemmi żewġ problemi magħrufa.",
-      knownIssues_few: "Hermes isemmi {{count}} problemi magħrufa.",
-      knownIssues_many: "Hermes isemmi {{count}}-il problema magħrufa.",
-      knownIssues_other: "Hermes isemmi {{count}} problema magħrufa.",
       docs: "Aqra x’jagħmel",
       consent:
         "L-installazzjoni tniżżel il-kodiċi tiegħu, iżżid ma’ Hermes il-packages li għandu bżonn u tixgħelu għal {{name}}. Hermes l-ewwel jiċċekkjah, u jirrifjutah jekk ikun riskjuż.",
@@ -188,6 +182,7 @@ export const abilities: Translated = {
       installedFor: "Il-plugin ġie installat. Il-Bot {{name}} jista’ jużah mill-messaġġ li jmiss.",
       installFailed:
         "Il-plugin ma ġiex installat. Forsi Hermes irrifjutah wara l-kontroll, jew ma tniżżilx.",
+      refused: "Hermes ma installahx: {{reason}}",
       tooNew: "Jeħtieġ Hermes iktar ġdid minn dak ta’ dan is-server.",
       ownerOnly:
         "Il-plugins jista’ jinstallahom biss min installa Helpovi, għax iħaddmu kodiċi miktub minn oħrajn.",
@@ -410,10 +405,6 @@ export const abilities: Translated = {
       name: "Ajjutanti",
       description: "Jgħaddi partijiet mix-xogħol lil ajjutanti",
     },
-    kanban: {
-      name: "Tabellun",
-      description: "Jieħu u jaġġorna kompiti fuq it-tabellun",
-    },
     cronjob: {
       name: "Rutini",
       description: "Jissettja u jħaddem rutini",
@@ -421,6 +412,10 @@ export const abilities: Translated = {
     connections: {
       name: "Konnessjonijiet",
       description: "Juża s-servizzi u l-kontijiet li tikkonnettja",
+    },
+    mobile_device: {
+      name: "Mowbajl imqabbad",
+      description: "Juża l-kalendarju, it-tfakkiriet, il-kuntatti u l-post ta’ mowbajl li qabbadt",
     },
     x_search: {
       name: "Tiftix fuq X",

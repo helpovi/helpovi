@@ -55,7 +55,7 @@ export const groups: Translated = {
   readers: {
     title: "Ki olvassa ezt a témát?",
     legend: "Ki olvassa",
-    onlyYou: "Ezt csak te olvasod",
+    onlyYou: "Ezt csak te és a tulajdonosok olvassátok",
     keep: "Maradjon nálam",
     short: {
       me: "Csak én",
@@ -68,9 +68,9 @@ export const groups: Translated = {
       everyone: "Mindenki, aki megoszthatja ezt a Botot",
     },
     note: {
-      me: "A saját témáidat rajtad kívül senki sem olvassa, a munkaterület tulajdonosa sem.",
+      me: "A saját témáidat nem osztjuk meg másokkal. A munkaterület tulajdonosai olvashatják őket, ahogy itt minden csevegést.",
       everyone:
-        "Mindenki, aki megoszthatja ezt a Botot, itt olvas és ír. Aki később kapja meg a jogot, az is csatlakozik, és az első üzenettől mindent elolvas.",
+        "Itt mindenki olvas és ír, akinek közös csevegése van ezzel a Bottal. Aki később kapja meg, az is csatlakozik, és az első üzenettől mindent elolvas. A munkaterület tulajdonosai is olvashatják.",
     },
   },
   people: {
@@ -86,9 +86,10 @@ export const groups: Translated = {
     readBy: "Olvassa: {{names}}",
     host: "Ő indította",
     readByEveryone: "Olvassák: {{names}}, és aki később csatlakozik",
-    footer: "Aki a beszélgetést elindította, adhat hozzá embereket. Ők az egészet elolvassák.",
+    footer:
+      "Aki a beszélgetést elindította, adhat hozzá embereket. Ők az egészet elolvassák. A munkaterület tulajdonosai is olvashatják.",
     footerEveryone:
-      "Mindenki előtt nyitott, aki megoszthatja ezt a Botot. Aki később kapja meg a jogot, az is elolvas mindent.",
+      "Mindenki előtt nyitott, akinek közös csevegése van ezzel a Bottal. Aki később kapja meg, az is elolvas mindent. A munkaterület tulajdonosai szintén.",
     addedBy: "Hozzáadta: {{name}}, {{date}}",
     joined: "Csatlakozott: {{date}}, a Bothoz kapott hozzáféréssel",
     add: "Emberek hozzáadása",

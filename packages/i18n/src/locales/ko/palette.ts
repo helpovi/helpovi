@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "표 숫자 출처 항목",
       views: "차트 대시보드 화면 뷰",
       apps: "앱 애플리케이션 도구 프로그램",
+      plugins: "플러그인 마켓 마켓플레이스 스토어 확장 애드온 설치 삭제 제거 hermes plugin",
       plan: "설정 만들기 구조 초안 계획",
       templates: "기본 제공 예시 시작 템플릿",
       usage: "토큰 비용 일 종류 확인 주별 tokens usage",

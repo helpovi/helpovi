@@ -96,6 +96,16 @@ export const lessons: Translated = {
       left: "Rekodi bado iko kwenye Faili, ndani ya faili alizopakiwa Bot. Ifute huko ikiwa huihitaji tena.",
     },
   },
+  gaps: {
+    title: "Yale {{name}} hakuyajua",
+    hint: "Yaliandikwa alipokuwa anakufanyia kazi. Ni wewe tu unayeona orodha hii.",
+    times_one: "Ilikosekana mara moja",
+    times_other: "Ilikosekana mara {{count}}",
+    teach: "Fundisha",
+    drop: "Haihitajiki: {{subject}}",
+    dropped: "Imeondolewa kwenye orodha.",
+    failed: "Imeshindwa kubadilisha orodha. Jaribu tena.",
+  },
   difference: {
     title: "Kilichobadilika",
     files: "Faili alizoandika au kuondoa: {{files}}",

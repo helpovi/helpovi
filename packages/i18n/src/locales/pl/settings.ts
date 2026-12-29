@@ -1004,6 +1004,30 @@ export const settings: Translated = {
     done: "Rozumiem",
     open: "Otwórz",
     notes: {
+      mainBotEquips: {
+        title: "Główny Bot wyposaża pozostałe Boty",
+        body: "Narzędzia i uprawnienia potrzebne im do pracy przyznaje bez pytania, a potem daje ci znać. Jeśli chcesz decydować samodzielnie, obniż na stronie głównego Bota to, jak dużo decyduje.",
+      },
+      botPlugins: {
+        title: "Znajdź Botom wtyczki",
+        body: "Przeglądaj nowe narzędzia na jednej stronie i dawaj je wszystkim Botom lub tylko wybranym.",
+      },
+      routineSkill: {
+        title: "Rutyny trzymają się spisanych kroków",
+        body: "Bot może spisać, jak wykonuje się i sprawdza powtarzaną pracę. Każde uruchomienie się tego trzyma, a wynik jest według tego sprawdzany.",
+      },
+      workAsApp: {
+        title: "Aplikacja do pracy, która trwa",
+        body: "Dla zamówień, produktów lub klientów, których śledzi tygodniami, Bot może zbudować aplikację z historią. Na początku widzisz ją tylko ty.",
+      },
+      betterWay: {
+        title: "Boty zauważają, że kręcą się w kółko",
+        body: "Podczas długiej pracy Bot zatrzymuje się i pyta sam siebie, czy da się to zrobić lepiej.",
+      },
+      shorterRules: {
+        title: "Zasady pozostają krótkie",
+        body: "Gdy pamięć jest włączona, Bot pamięci nocą skraca wspólne zasady. Historia zmian zachowuje każdą wcześniejszą treść.",
+      },
       newName: {
         title: "Novogent nazywa się teraz Helpovi",
         body: "Zmieniła się tylko nazwa. Twoje Boty, czaty, pliki i ustawienia są takie same. Na telefonie zainstaluj aplikację Helpovi i zaloguj się ponownie.",
@@ -1035,6 +1059,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Aplikacja na telefon potrafi więcej",
         body: "Planuj karty, uruchamiaj rutyny po zdarzeniach, zarządzaj ludźmi, pocztą i pamięcią oraz komentuj pliki z telefonu.",
+      },
+      ownersRead: {
+        title: "Właściciele mogą czytać każdy czat",
+        body: "Właściciel może otworzyć to, co ludzie piszą do Botów i w grupach, ale tylko czytać. Członkowie nadal widzą tylko własne czaty i te im udostępnione.",
       },
       quietTopics: {
         title: "Ciche tematy same się chowają",
@@ -1070,7 +1098,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Dawaj osobom dokładnie to, czego potrzebują",
-        body: "Właściciele mają dostęp do każdego Bota, ale nie do prywatnych rozmów innych osób. Członkowi można pozwolić na tworzenie Botów, korzystanie z folderu roboczego, ustawianie budżetów lub zapraszanie, każde z osobna.",
+        body: "Właściciele mają dostęp do każdego Bota. Członkowi można pozwolić na tworzenie Botów, korzystanie z folderu roboczego, ustawianie budżetów lub zapraszanie, każde z osobna.",
       },
       freshData: {
         title: "Stare dane nie umkną już uwadze",

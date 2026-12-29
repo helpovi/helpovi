@@ -382,6 +382,8 @@ export const routines: Translated = {
     ownZone: "Часавы пояс самога Бота",
     resultsTo: "Куды ідуць вынікі",
     alsoTo: "{{result}}, а таксама {{channels}}",
+    follows: "Паводле навыку",
+    followsSkill: "Навык «{{skill}}»: кожны запуск выконвае яго крокі і правярае паводле яго вынік",
     watches: "Назірае за",
     watchesPage: "{{page}}. Запуск будзіць Бота, толькі калі гэта старонка змянілася.",
     runsFirst: "Спачатку выконваецца",

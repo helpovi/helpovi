@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "Ingen beskeder endnu",
     unreachable: "Ingen forbindelse til Botten",
     failed: "Det sidste svar blev ikke færdigt",
+    topicReply: "Nyt svar i et emne",
     carriesOn: "Grænsen er nået, fortsætter kl. {{time}}",
   },
   doing: {

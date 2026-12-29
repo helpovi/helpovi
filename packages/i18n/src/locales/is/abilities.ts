@@ -148,11 +148,10 @@ export const abilities: Translated = {
       subtitle:
         "Viðbætur úr safni Hermes. Hver þeirra keyrir sinn eigin kóða á netþjóninum og hefur sama aðgang og {{name}}.",
       search: "Leita að viðbótum",
-      hint: "Leitaðu eftir því sem þú vilt fá gert, til dæmis „dagatal“ eða „sölureikningar“.",
+      hint: "Safnið er á ensku, svo leitaðu með enskum orðum, til dæmis „calendar“ eða „invoice“.",
       searching: "Leitar…",
       searchFailed: "Ekki er hægt að leita núna. Reyndu aftur.",
       noMatch: "Ekkert fannst fyrir „{{query}}“.",
-      installed: "Þegar uppsett",
       back: "Niðurstöður",
       by: "Höfundur: {{maintainer}}",
       version: "Útgáfa {{version}}",
@@ -162,8 +161,6 @@ export const abilities: Translated = {
       hooks_one: "Grípur inn í vinnu Bottans {{name}} á {{count}} stað",
       hooks_other: "Grípur inn í vinnu Bottans {{name}} á {{count}} stöðum",
       keys: "Þarf eigin lykil ({{keys}}). Þú bætir honum við hér að uppsetningu lokinni.",
-      knownIssues_one: "Hermes veit um {{count}} galla í henni.",
-      knownIssues_other: "Hermes veit um {{count}} galla í henni.",
       docs: "Lesa um viðbótina",
       consent:
         "Við uppsetningu er kóðinn sóttur, nauðsynlegum pökkum bætt við Hermes og kveikt á viðbótinni. {{name}} getur þá notað hana. Hermes fer yfir hana fyrst og hafnar henni ef hún er áhættusöm.",
@@ -172,6 +169,7 @@ export const abilities: Translated = {
       installedFor: "Uppsett. {{name}} getur notað þetta frá og með næstu skilaboðum.",
       installFailed:
         "Ekki tókst að setja viðbótina upp. Hermes gæti hafa hafnað henni við yfirferð eða niðurhalið mistekist.",
+      refused: "Hermes setti viðbótina ekki upp: {{reason}}",
       tooNew: "Hún þarf nýrra Hermes en er á þessum netþjóni.",
       ownerOnly:
         "Aðeins sá sem setti Helpovi upp getur sett upp viðbætur því þær keyra kóða eftir aðra.",
@@ -392,10 +390,6 @@ export const abilities: Translated = {
       name: "Hjálparar",
       description: "Felur hjálpurum hluta vinnunnar",
     },
-    kanban: {
-      name: "Tafla",
-      description: "Tekur og uppfærir verkefni á töflunni",
-    },
     cronjob: {
       name: "Rútínur",
       description: "Setur upp og keyrir rútínur",
@@ -403,6 +397,11 @@ export const abilities: Translated = {
     connections: {
       name: "Tengingar",
       description: "Notar þjónustur og reikninga sem þú tengir",
+    },
+    mobile_device: {
+      name: "Paraður sími",
+      description:
+        "Notar dagatal, áminningar, tengiliði og staðsetningu úr síma sem þú hefur parað",
     },
     x_search: {
       name: "Leit á X",

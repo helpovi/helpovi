@@ -150,11 +150,10 @@ export const abilities: Translated = {
       subtitle:
         "Dodaci iz Hermesovog kataloga. Svaki na serveru pokreće sopstveni kôd sa istim pristupom koji ima {{name}}.",
       search: "Pretraži dodatke",
-      hint: "Pretražite prema poslu koji treba uraditi, na primer „kalendar“ ili „fakture“.",
+      hint: "Katalog je na engleskom, zato pretražujte engleskim rečima, na primer „calendar“ ili „invoice“.",
       searching: "Pretražuje se…",
       searchFailed: "Pretraga trenutno ne radi. Pokušajte ponovo.",
       noMatch: "Nema rezultata za „{{query}}“.",
-      installed: "Već je instaliran",
       back: "Rezultati",
       by: "Autor: {{maintainer}}",
       version: "Verzija {{version}}",
@@ -166,9 +165,6 @@ export const abilities: Translated = {
       hooks_few: "Uključuje se u rad Bota {{name}} na {{count}} mesta",
       hooks_other: "Uključuje se u rad Bota {{name}} na {{count}} mesta",
       keys: "Potreban mu je sopstveni ključ ({{keys}}). Dodaćete ga ovde kad se dodatak instalira.",
-      knownIssues_one: "Hermes navodi {{count}} poznat problem.",
-      knownIssues_few: "Hermes navodi {{count}} poznata problema.",
-      knownIssues_other: "Hermes navodi {{count}} poznatih problema.",
       docs: "Pročitaj šta radi",
       consent:
         "Instaliranjem se preuzima kôd dodatka, u Hermes se dodaju paketi koji su mu potrebni i dodatak se uključuje za Bota {{name}}. Hermes ga prvo proverava i odbija ako je rizičan.",
@@ -177,6 +173,7 @@ export const abilities: Translated = {
       installedFor: "Instalirano. {{name}} može da ga koristi od sledeće poruke.",
       installFailed:
         "Dodatak nije instaliran. Moguće je da ga je Hermes odbio posle provere ili da preuzimanje nije uspelo.",
+      refused: "Hermes nije instalirao dodatak: {{reason}}",
       tooNew: "Potreban je noviji Hermes od onog na ovom serveru.",
       ownerOnly:
         "Dodatke može da instalira samo osoba koja je podesila Helpovi, jer pokreću kôd koji su napisali drugi.",
@@ -395,10 +392,6 @@ export const abilities: Translated = {
       name: "Pomoćnici",
       description: "Predaje delove posla pomoćnicima",
     },
-    kanban: {
-      name: "Tabla",
-      description: "Preuzima i ažurira zadatke na tabli",
-    },
     cronjob: {
       name: "Rutine",
       description: "Podešava i pokreće rutine",
@@ -406,6 +399,10 @@ export const abilities: Translated = {
     connections: {
       name: "Integracije",
       description: "Koristi usluge i naloge koje povežete",
+    },
+    mobile_device: {
+      name: "Upareni telefon",
+      description: "Koristi kalendar, podsetnike, kontakte i lokaciju telefona koji ste uparili",
     },
     x_search: {
       name: "Pretraga na X-u",

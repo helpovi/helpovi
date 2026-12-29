@@ -339,6 +339,9 @@ export const routines: Translated = {
     ownZone: "Die Zeitzone des Bots",
     resultsTo: "Ergebnisse gehen an",
     alsoTo: "{{result}}, außerdem {{channels}}",
+    follows: "Befolgt",
+    followsSkill:
+      "Den Skill „{{skill}}“: Jeder Durchlauf folgt seinen Schritten und prüft das Ergebnis danach",
     watches: "Beobachtet",
     watchesPage: "{{page}}. Ein Durchlauf weckt den Bot nur, wenn sich diese Seite geändert hat.",
     runsFirst: "Läuft zuerst",

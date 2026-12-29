@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "Még nincs üzenet",
     unreachable: "Ez a Bot nem érhető el",
     failed: "Az utolsó válasz nem készült el",
+    topicReply: "Új válasz egy témában",
     carriesOn: "Elérte a limitet, folytatja: {{time}}",
   },
   doing: {

@@ -148,11 +148,10 @@ export const abilities: Translated = {
       subtitle:
         "Hermes के कैटलॉग के प्लगिन। हर प्लगिन सर्वर पर {{name}} वाले एक्सेस के साथ अपना कोड चलाता है।",
       search: "प्लगिन खोजें",
-      hint: "जो काम करवाना है उससे खोजें, जैसे “कैलेंडर” या “इनवॉइस”।",
+      hint: "कैटलॉग अंग्रेज़ी में है, इसलिए अंग्रेज़ी शब्दों से खोजें, जैसे “calendar” या “invoice”।",
       searching: "खोज हो रही है…",
       searchFailed: "अभी खोज नहीं हो पा रही है। फिर से कोशिश करें।",
       noMatch: "“{{query}}” से मिलता कुछ नहीं मिला।",
-      installed: "पहले से इंस्टॉल है",
       back: "नतीजे",
       by: "किसने बनाया: {{maintainer}}",
       version: "वर्शन {{version}}",
@@ -162,8 +161,6 @@ export const abilities: Translated = {
       hooks_one: "{{name}} के काम में {{count}} जगह दखल देता है",
       hooks_other: "{{name}} के काम में {{count}} जगह दखल देता है",
       keys: "इसे अपनी कुंजी ({{keys}}) चाहिए। इंस्टॉल होने के बाद उसे यहीं जोड़ें।",
-      knownIssues_one: "Hermes की सूची में इसकी {{count}} समस्या दर्ज है।",
-      knownIssues_other: "Hermes की सूची में इसकी {{count}} समस्याएँ दर्ज हैं।",
       docs: "पढ़ें कि यह क्या करता है",
       consent:
         "इंस्टॉल करने पर इसका कोड डाउनलोड होगा, इसके ज़रूरी पैकेज Hermes में जुड़ेंगे और यह {{name}} के लिए चालू हो जाएगा। Hermes पहले इसकी जाँच करता है और जोखिम वाले प्लगिन को इंस्टॉल नहीं होने देता।",
@@ -172,6 +169,7 @@ export const abilities: Translated = {
       installedFor: "इंस्टॉल हो गया। {{name}} अगले मैसेज से इसका इस्तेमाल कर सकता है।",
       installFailed:
         "इंस्टॉल नहीं हो पाया। हो सकता है Hermes ने जाँच के बाद इसे रोक दिया हो या डाउनलोड पूरा न हुआ हो।",
+      refused: "Hermes ने इसे इंस्टॉल नहीं किया: {{reason}}",
       tooNew: "इसे इस सर्वर के Hermes से नया वर्शन चाहिए।",
       ownerOnly:
         "प्लगिन सिर्फ़ Helpovi सेट अप करने वाले व्यक्ति इंस्टॉल कर सकते हैं, क्योंकि ये दूसरों का लिखा कोड चलाते हैं।",
@@ -389,10 +387,6 @@ export const abilities: Translated = {
       name: "सहायक",
       description: "काम के हिस्से सहायकों को देना",
     },
-    kanban: {
-      name: "बोर्ड",
-      description: "बोर्ड से टास्क लेना और उन्हें अपडेट करना",
-    },
     cronjob: {
       name: "रूटीन",
       description: "रूटीन सेट अप करना और चलाना",
@@ -400,6 +394,10 @@ export const abilities: Translated = {
     connections: {
       name: "कनेक्शन",
       description: "आपकी कनेक्ट की हुई सेवाओं और अकाउंट का इस्तेमाल करना",
+    },
+    mobile_device: {
+      name: "पेयर किया गया फ़ोन",
+      description: "आपके पेयर किए फ़ोन का कैलेंडर, रिमाइंडर, संपर्क और लोकेशन इस्तेमाल करता है",
     },
     x_search: {
       name: "X पर खोज",

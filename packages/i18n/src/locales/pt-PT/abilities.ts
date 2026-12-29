@@ -153,11 +153,10 @@ export const abilities: Translated = {
       subtitle:
         "Plugins do catálogo do Hermes. Cada um executa o seu próprio código no servidor, com o mesmo acesso que {{name}}.",
       search: "Pesquisar plugins",
-      hint: "Pesquisa pelo que queres ver feito, como “calendário” ou “faturas”.",
+      hint: "O catálogo está em inglês, por isso pesquisa com palavras inglesas, como “calendar” ou “invoice”.",
       searching: "A pesquisar…",
       searchFailed: "De momento, não é possível pesquisar. Tenta novamente.",
       noMatch: "Nenhum resultado para “{{query}}”.",
-      installed: "Já instalado",
       back: "Resultados",
       by: "Por {{maintainer}}",
       version: "Versão {{version}}",
@@ -169,9 +168,6 @@ export const abilities: Translated = {
       hooks_many: "Intervém no trabalho de {{name}} em {{count}} de pontos",
       hooks_other: "Intervém no trabalho de {{name}} em {{count}} pontos",
       keys: "Precisa da sua própria chave ({{keys}}). Podes adicioná-la aqui depois de instalares o plugin.",
-      knownIssues_one: "O Hermes indica {{count}} problema conhecido.",
-      knownIssues_many: "O Hermes indica {{count}} de problemas conhecidos.",
-      knownIssues_other: "O Hermes indica {{count}} problemas conhecidos.",
       docs: "Ler o que faz",
       consent:
         "Ao instalares, o código é transferido, os pacotes necessários são adicionados ao Hermes e o plugin fica ativo para {{name}}. O Hermes verifica-o primeiro e recusa-o se for arriscado.",
@@ -180,6 +176,7 @@ export const abilities: Translated = {
       installedFor: "Plugin instalado. {{name}} pode usá-lo a partir da próxima mensagem.",
       installFailed:
         "Não foi possível instalar o plugin. Talvez o Hermes o tenha recusado depois de o verificar ou a transferência tenha falhado.",
+      refused: "O Hermes não instalou o plugin: {{reason}}",
       tooNew: "Precisa de um Hermes mais recente do que o deste servidor.",
       ownerOnly:
         "Só quem instalou o Helpovi pode instalar plugins, porque executam código escrito por outras pessoas.",
@@ -401,10 +398,6 @@ export const abilities: Translated = {
       name: "Ajudantes",
       description: "Passa partes do trabalho a ajudantes",
     },
-    kanban: {
-      name: "Quadro",
-      description: "Pega em tarefas do quadro e atualiza-as",
-    },
     cronjob: {
       name: "Rotinas",
       description: "Cria e executa rotinas",
@@ -412,6 +405,11 @@ export const abilities: Translated = {
     connections: {
       name: "Ligações",
       description: "Usa os serviços e as contas que ligares",
+    },
+    mobile_device: {
+      name: "Telemóvel emparelhado",
+      description:
+        "Usa o calendário, os lembretes, os contactos e a localização de um telemóvel que emparelhaste",
     },
     x_search: {
       name: "Pesquisa no X",

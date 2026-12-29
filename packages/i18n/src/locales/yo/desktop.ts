@@ -231,9 +231,10 @@ export const desktop: Translated = {
     ask: "Ṣé kí {{name}} máa ṣiṣẹ́ lórí kọ̀ǹpútà yìí?",
     workspace: "Ibi iṣẹ́: {{host}}",
     meaning:
-      "Tí o bá kọ̀wé sí Bot yìí láti inú áàpù yìí, ó lè mú àṣẹ ṣiṣẹ́ níbí, ó sì lè ka fáìlì rẹ, yí wọn padà tàbí pa wọ́n rẹ́. Ohun tó bá kà máa lọ sí ibi iṣẹ́ náà àti sọ́dọ̀ módẹ́lì AI tí Bot náà ń lò. Ẹ̀ẹ̀kan péré ni Helpovi máa béèrè fún Bot kọ̀ọ̀kan.",
+      "Tí o bá kọ̀wé sí Bot yìí láti áàpù yìí, ó lè mú àṣẹ ṣiṣẹ́ níbí, ó sì lè ka, yí padà àti pa àwọn fáìlì rẹ rẹ́. Ohun tó bá kà máa lọ sí ibi iṣẹ́ náà àti sí módẹ́lì AI tí Bot náà ń lò. Helpovi máa béèrè lẹ́ẹ̀kan fún Bot kọ̀ọ̀kan, tàbí kò ní béèrè mọ́ tí o bá gba gbogbo Bot láàyè.",
     first: "Àṣẹ àkọ́kọ́: {{command}}",
     allow: "Gbà á láàyè",
+    allowEvery: "Gba gbogbo Bot láàyè",
     refuse: "Má gbà á láàyè",
   },
   work: {
@@ -249,6 +250,7 @@ export const desktop: Translated = {
       "Àwọn Bot {{host}} kò lè ṣiṣẹ́ níbí, nítorí pé àdírẹ́sì rẹ̀ bẹ̀rẹ̀ pẹ̀lú http, èyí tí kì í jẹ́ kó dájú pé kọ̀ǹpútà tó yẹ ló ń dáhùn. Lo àdírẹ́sì tó bẹ̀rẹ̀ pẹ̀lú https láti fi ibi iṣẹ́ náà kún un.",
     away: "{{host}} kò dáhùn tàbí o ti jáde nínú àkáǹtì rẹ, nítorí náà àwọn Bot rẹ̀ kò lè ṣe nǹkan kan níbí báyìí.",
     unnamed: "Bot tí a kò mọ orúkọ rẹ̀",
+    every: "Gbogbo Bot yòókù",
     allowed: "{{name}} lè ṣiṣẹ́ lórí kọ̀ǹpútà yìí",
     ran: "Àṣẹ tó ti ṣiṣẹ́ láti ìgbà tí Helpovi ti ṣí",
     nothing: "Kò tíì sí Bot tó mú àṣẹ ṣiṣẹ́ níbí.",

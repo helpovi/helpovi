@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "Ei vielä viestejä",
     unreachable: "Bottiin ei saada yhteyttä",
     failed: "Viime vastaus jäi kesken",
+    topicReply: "Uusi vastaus aiheessa",
     carriesOn: "Raja saavutettu, jatkuu klo {{time}}",
   },
   doing: {

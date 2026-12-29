@@ -19,7 +19,8 @@ export const auth: Translated = {
     "Der Code vom Ende der Installation, in einem Container der Wert von HELPOVI_OWNER_CODE.",
   ownerCodeMissing: "Gib den Einrichtungscode ein",
   invitedTitle: "Du bist eingeladen",
-  invitedIntro: "Erstelle ein Konto, um mit den Bots in diesem Workspace zu arbeiten.",
+  invitedIntro:
+    "Erstelle ein Konto, um mit den Bots in diesem Workspace zu arbeiten. Die Admins können lesen, was du ihnen schreibst.",
   createAccount: "Konto erstellen",
   toSignIn: "Zur Anmeldung",
   unreachable: "Helpovi ist gerade nicht erreichbar.",

@@ -242,9 +242,10 @@ export const desktop: Translated = {
     ask: "Vai ļaut Botam {{name}} strādāt šajā datorā?",
     workspace: "Darbvieta: {{host}}",
     meaning:
-      "Kad rakstāt šim Botam no šīs lietotnes, tas var šeit izpildīt komandas un lasīt, mainīt un dzēst jūsu failus. Izlasītais nonāk darbvietā un pie MI modeļa, ko Bots izmanto. Par katru Botu Helpovi jautā vienreiz.",
+      "Kad rakstāt šim Botam no šīs lietotnes, tas var šeit izpildīt komandas un lasīt, mainīt un dzēst jūsu failus. Izlasītais nonāk darbvietā un pie MI modeļa, ko Bots izmanto. Helpovi jautā vienreiz par katru Botu vai vairs nekad, ja atļaujat visiem Botiem.",
     first: "Pirmā komanda: {{command}}",
     allow: "Atļaut",
+    allowEvery: "Atļaut visiem Botiem",
     refuse: "Neatļaut",
   },
   work: {
@@ -260,6 +261,7 @@ export const desktop: Translated = {
       "Darbvietas {{host}} Boti šeit nevar strādāt, jo tās adrese sākas ar http un nepierāda, kurš dators atbild. Pievienojiet darbvietu ar adresi, kas sākas ar https.",
     away: "{{host}} neatbild vai jūsu sesija tur ir beigusies, tāpēc šīs darbvietas Boti pašlaik šeit neko nevar darīt.",
     unnamed: "Bots ar nezināmu vārdu",
+    every: "Visi pārējie Boti",
     allowed: "{{name}} drīkst strādāt šajā datorā",
     ran: "Komandas kopš Helpovi atvēršanas",
     nothing: "Boti šeit neko nav palaiduši.",

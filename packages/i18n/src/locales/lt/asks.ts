@@ -144,7 +144,7 @@ export const asks: Translated = {
       "Jei sutiksite, kiekvienas Botas galės naudoti būtent šį sakinį, o visi čia matys jį bendroje atmintyje su jūsų vardu.",
     readersTeam:
       "Jei sutiksite, komandos, kuriai vadovauja {{name}}, Botai galės naudoti būtent šį sakinį, o kas gali atidaryti tos komandos atmintį, matys jį su jūsų vardu.",
-    rest: "Niekas daugiau iš šio pokalbio kartu neperduodama. Neatsakius faktas lieka tik jums.",
+    rest: "Daugiau niekas iš šio pokalbio kartu neperduodama. Neatsakius nebendrinama ir tai.",
     replaces: "Pakeičia: „{{text}}“",
     contradicts: "Prieštarauja: „{{text}}“. Tas galioja, kol savininkas pasirinks.",
     yes: "Taip, bendrinti",

@@ -144,7 +144,7 @@ export const asks: Translated = {
       "Če pritrdite, lahko vsak Bot uporablja natanko ta stavek, vsi tukaj pa ga lahko z vašim imenom preberejo v skupnem spominu.",
     readersTeam:
       "Če pritrdite, lahko Boti iz ekipe Bota {{name}} uporabljajo natanko ta stavek, kdor sme odpreti spomin te ekipe, pa ga prebere z vašim imenom.",
-    rest: "Iz tega klepeta se ne prenese nič drugega. Brez odgovora ostane samo vaš.",
+    rest: "Iz tega klepeta se zraven ne deli nič drugega. Brez odgovora se ne deli niti ta poved.",
     replaces: "Nadomesti »{{text}}«.",
     contradicts: "V nasprotju je z »{{text}}«. To velja, dokler lastnik ne izbere.",
     yes: "Da, deli",

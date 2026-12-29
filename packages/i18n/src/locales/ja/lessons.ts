@@ -93,6 +93,15 @@ export const lessons: Translated = {
       left: "録画はまだ「ファイル」のボットのアップロードに残っています。不要になったらそこで削除してください。",
     },
   },
+  gaps: {
+    title: "{{name}}が知らなかったこと",
+    hint: "自分の仕事中にボットが書き留めたものです。この一覧は自分だけに表示されます。",
+    times_other: "{{count}}回わからなかった",
+    teach: "教える",
+    drop: "不要: {{subject}}",
+    dropped: "一覧から外しました。",
+    failed: "一覧を変更できませんでした。もう一度お試しください。",
+  },
   difference: {
     title: "変更内容",
     files: "作成または削除したファイル: {{files}}",

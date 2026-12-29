@@ -143,7 +143,7 @@ export const asks: Translated = {
       "Met jouw ja kan elke Bot precies deze zin gebruiken, en kan iedereen hier hem met jouw naam in het gedeelde geheugen lezen.",
     readersTeam:
       "Met jouw ja kunnen de Bots van het team van {{name}} precies deze zin gebruiken, en wie het geheugen van dat team mag openen, leest hem met jouw naam.",
-    rest: "Verder gaat er niets uit deze chat mee. Zonder antwoord blijft het alleen van jou.",
+    rest: "Verder gaat er niets uit deze chat mee. Zonder antwoord wordt ook dit niet gedeeld.",
     replaces: "Het komt in de plaats van “{{text}}”.",
     contradicts: "Het spreekt “{{text}}” tegen. Dat blijft gelden tot een eigenaar kiest.",
     yes: "Ja, delen",

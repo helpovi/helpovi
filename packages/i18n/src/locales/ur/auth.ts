@@ -18,7 +18,8 @@ export const auth: Translated = {
   ownerCodeHint: "وہ کوڈ جو انسٹالیشن کے آخر میں ملا، یا کنٹینر پر HELPOVI_OWNER_CODE کی قدر۔",
   ownerCodeMissing: "سیٹ اپ کوڈ لکھیں",
   invitedTitle: "آپ کو دعوت ملی ہے",
-  invitedIntro: "اس ورک اسپیس کے بوٹس کے ساتھ کام کرنے کے لیے اکاؤنٹ بنائیں۔",
+  invitedIntro:
+    "اس ورک اسپیس کے بوٹس کے ساتھ کام کرنے کے لیے اکاؤنٹ بنائیں۔ اس کے مالکان وہ سب پڑھ سکتے ہیں جو آپ بوٹس کو لکھتے ہیں۔",
   createAccount: "اکاؤنٹ بنائیں",
   toSignIn: "سائن ان پر جائیں",
   unreachable: "ابھی Helpovi سے رابطہ نہیں ہو پا رہا۔",

@@ -148,11 +148,10 @@ export const abilities: Translated = {
       subtitle:
         "Hermeksen luettelon lisäosat. Kukin suorittaa omaa koodiaan palvelimella {{name}}-botin käyttöoikeuksilla.",
       search: "Hae lisäosista",
-      hint: "Hae sen mukaan, mitä haluat tehtävän, esimerkiksi ”kalenteri” tai ”laskut”.",
+      hint: "Luettelo on englanniksi, joten hae englanninkielisillä sanoilla, kuten ”calendar” tai ”invoice”.",
       searching: "Haetaan…",
       searchFailed: "Haku ei onnistu juuri nyt. Yritä uudelleen.",
       noMatch: "Ei tuloksia haulle ”{{query}}”.",
-      installed: "Jo asennettu",
       back: "Tulokset",
       by: "Tekijä: {{maintainer}}",
       version: "Versio {{version}}",
@@ -162,8 +161,6 @@ export const abilities: Translated = {
       hooks_one: "Vaikuttaa {{name}}-botin työhön {{count}} kohdassa",
       hooks_other: "Vaikuttaa {{name}}-botin työhön {{count}} kohdassa",
       keys: "Tarvitsee oman avaimen ({{keys}}). Voit lisätä sen täällä, kun lisäosa on asennettu.",
-      knownIssues_one: "Hermes mainitsee siitä {{count}} tunnetun ongelman.",
-      knownIssues_other: "Hermes mainitsee siitä {{count}} tunnettua ongelmaa.",
       docs: "Lue, mitä se tekee",
       consent:
         "Asennus lataa lisäosan koodin, lisää Hermekseen sen tarvitsemat paketit ja ottaa sen käyttöön {{name}}-botille. Hermes tarkistaa lisäosan ensin ja torjuu riskialttiin.",
@@ -172,6 +169,7 @@ export const abilities: Translated = {
       installedFor: "Asennettu. {{name}} voi käyttää sitä seuraavasta viestistään alkaen.",
       installFailed:
         "Asennus ei onnistunut. Hermes on voinut torjua lisäosan tarkistuksessa, tai lataus epäonnistui.",
+      refused: "Hermes ei asentanut sitä: {{reason}}",
       tooNew: "Se vaatii uudemman Hermeksen kuin tällä palvelimella on.",
       ownerOnly:
         "Vain Helpovin asentaja voi asentaa lisäosia, koska ne suorittavat muiden kirjoittamaa koodia.",
@@ -393,10 +391,6 @@ export const abilities: Translated = {
       name: "Apurit",
       description: "Antaa osan työstä apureille",
     },
-    kanban: {
-      name: "Taulu",
-      description: "Ottaa ja päivittää taulun tehtäviä",
-    },
     cronjob: {
       name: "Rutiinit",
       description: "Luo ja suorittaa rutiineja",
@@ -404,6 +398,11 @@ export const abilities: Translated = {
     connections: {
       name: "Yhteydet",
       description: "Käyttää yhdistämiäsi palveluja ja tilejä",
+    },
+    mobile_device: {
+      name: "Pariliitetty puhelin",
+      description:
+        "Käyttää pariliittämäsi puhelimen kalenteria, muistutuksia, yhteystietoja ja sijaintia",
     },
     x_search: {
       name: "X-haku",

@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "Chưa có tin nhắn nào",
     unreachable: "Không kết nối được với Bot này",
     failed: "Câu trả lời cuối chưa hoàn tất",
+    topicReply: "Có câu trả lời mới trong một chủ đề",
     carriesOn: "Đã chạm giới hạn, làm tiếp lúc {{time}}",
   },
   doing: {

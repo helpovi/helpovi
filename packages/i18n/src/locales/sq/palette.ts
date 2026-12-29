@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "tabela numra burime regjistrime",
       views: "grafikë dashboard panel ekran",
       apps: "aplikacione apps mjete programe",
+      plugins: "treg dyqan marketplace hermes plugin plugine shtesë shtesa instalo hiq",
       plan: "konfigurim ndërtim strukturë draft",
       templates: "të gatshme shembuj fillim",
       usage: "tokenë kosto sipas llojit të punës për t’u parë javë pas jave",

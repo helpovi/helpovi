@@ -313,6 +313,8 @@ export const routines: Translated = {
     ownZone: "봇 자체 시간대",
     resultsTo: "결과 받는 곳",
     alsoTo: "{{result}}, 그리고 {{channels}}",
+    follows: "따르는 노하우",
+    followsSkill: "“{{skill}}” 노하우: 실행할 때마다 이 단계를 따르고 결과도 이에 맞춰 확인해요",
     watches: "지켜보는 대상",
     watchesPage: "{{page}}. 이 페이지가 바뀌었을 때만 실행이 봇을 깨워요.",
     runsFirst: "먼저 실행되는 파일",

@@ -337,6 +337,9 @@ export const routines: Translated = {
     ownZone: "De eigen tijdzone van de Bot",
     resultsTo: "Resultaten gaan naar",
     alsoTo: "{{result}} en {{channels}}",
+    follows: "Volgt",
+    followsSkill:
+      "De vaardigheid “{{skill}}”: elke uitvoering volgt de stappen en controleert het resultaat daarmee",
     watches: "Houdt in de gaten",
     watchesPage: "{{page}}. Een uitvoering wekt de Bot alleen als deze pagina is veranderd.",
     runsFirst: "Wordt eerst uitgevoerd",

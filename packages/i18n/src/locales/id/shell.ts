@@ -14,6 +14,7 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Untuk Anda",
+    suggestions_other: "{{count}} saran",
     emptyTitle: "Tidak ada yang menunggu Anda",
     emptyBody: "Saat ada Bot yang perlu keputusan atau jawaban Anda, kabarnya muncul di sini.",
     count_other: "{{count}} hal menunggu Anda",

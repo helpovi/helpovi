@@ -57,7 +57,7 @@ export const groups: Translated = {
   readers: {
     title: "Kto czyta ten temat?",
     legend: "Kto go czyta",
-    onlyYou: "Czytasz to tylko ty",
+    onlyYou: "Czytasz to tylko ty i właściciele",
     keep: "Zachowaj dla mnie",
     short: {
       me: "Tylko ja",
@@ -70,9 +70,9 @@ export const groups: Translated = {
       everyone: "Każdy, kto może udostępniać tego Bota",
     },
     note: {
-      me: "Twoich tematów nie czyta nikt inny, także właściciel obszaru roboczego.",
+      me: "Twoje tematy nie są udostępniane innym. Właściciele obszaru roboczego mogą je czytać, tak jak każdy czat w tym obszarze.",
       everyone:
-        "Czyta i pisze tu każdy, kto może udostępniać tego Bota. Kto dostanie go później, też dołączy i przeczyta wszystko od pierwszej wiadomości.",
+        "Czyta i pisze tu każdy, kto może udostępniać tego Bota. Kto dostanie go później, też dołączy i przeczyta wszystko od pierwszej wiadomości. Właściciele obszaru roboczego też mogą to czytać.",
     },
   },
   people: {
@@ -88,9 +88,10 @@ export const groups: Translated = {
     readBy: "Czytają: {{names}}",
     host: "Osoba, która zaczęła rozmowę",
     readByEveryone: "Czytają: {{names}} i każdy, kto dołączy później",
-    footer: "Osoby może dodać ten, kto zaczął tę rozmowę. Przeczytają ją całą.",
+    footer:
+      "Osoby może dodawać ten, kto zaczął tę rozmowę. Przeczytają ją całą. Właściciele obszaru roboczego też mogą ją czytać.",
     footerEveryone:
-      "Otwarte dla każdego, kto może udostępniać tego Bota. Kto dostanie go później, też przeczyta wszystko.",
+      "Otwarte dla każdego, kto może udostępniać tego Bota. Kto dostanie go później, też przeczyta wszystko. Właściciele obszaru roboczego również.",
     addedBy: "Dodane przez: {{name}}, {{date}}",
     joined: "Dołączenie {{date}}, z dostępem do Bota",
     add: "Dodaj osoby",

@@ -14,6 +14,8 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Fyrir þig",
+    suggestions_one: "{{count}} tillaga",
+    suggestions_other: "{{count}} tillögur",
     emptyTitle: "Ekkert bíður þín",
     emptyBody: "Þegar Botti þarf ákvörðun eða svar frá þér birtist það hér.",
     count_one: "{{count}} atriði bíður þín",

@@ -511,6 +511,10 @@ export const company: Translated = {
     independentName: "Vendos gjithçka që zhbëhet",
     independentFooter:
       "Vendos gjithçka që zhbëhet dhe e regjistron. Te ti vijnë ende paratë mbi kufirin, angazhimet detyruese dhe ajo që nuk zhbëhet dot.",
+    full: "E plotë",
+    fullName: "Punon pa pyetur",
+    fullFooter:
+      "Ekzekuton çdo komandë, dërgon mesazhe dhe vendos pa pyetur, edhe për atë që nuk zhbëhet dot. Te ti vijnë vetëm shpenzimet mbi kufi, angazhimet ligjore, mbyllja e një llogarie dhe ajo që mund ta bëjë vetëm një pronar. Çdo vendim mbetet i regjistruar.",
     failed: "Kjo nuk u ruajt. Provo përsëri.",
   },
   teamPause: {
@@ -1804,6 +1808,7 @@ export const company: Translated = {
       ifMissed: "ekzekutimet e humbura",
       remembers: "e di raportin e fundit",
       startsFrom: "nis nga një rezultat tjetër",
+      skill: "aftësia që ndjek",
       check: "kontrolli para ekzekutimit",
       on: "aktive ose në pauzë",
     },

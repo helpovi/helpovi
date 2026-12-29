@@ -36,6 +36,7 @@ export const roster: Translated = {
     empty: "Zatím žádné zprávy",
     unreachable: "Tento Bot neodpovídá",
     failed: "Poslední odpověď se nedokončila",
+    topicReply: "Nová odpověď v tématu",
     carriesOn: "Limit je vyčerpaný, pokračuje v {{time}}",
   },
   doing: {

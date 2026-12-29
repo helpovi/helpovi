@@ -143,7 +143,7 @@ export const asks: Translated = {
       "Tí o bá ní bẹ́ẹ̀ ni, gbogbo Bot lè lo gbólóhùn yìí gan-an, gbogbo èèyàn níbí sì lè kà á nínú ìrántí àjọpín pẹ̀lú orúkọ rẹ.",
     readersTeam:
       "Tí o bá ní bẹ́ẹ̀ ni, àwọn Bot ikọ̀ {{name}} lè lo gbólóhùn yìí gan-an, ẹni tó bá sì lè ṣí ìrántí ikọ̀ náà máa kà á pẹ̀lú orúkọ rẹ.",
-    rest: "Kò sí ohun mìíràn láti inú ìtàkùrọ̀sọ yìí tó máa bá a lọ. Tí o kò bá dáhùn, tìrẹ nìkan ló máa jẹ́.",
+    rest: "Kò sí ohun mìíràn láti inú ìtàkùrọ̀sọ yìí tó máa bá a lọ. Tí o kò bá fèsì, a kò ní pín èyí náà.",
     replaces: "Ó gba ipò “{{text}}”.",
     contradicts: "Ó tako “{{text}}”. Ìyẹn ló ṣì wà títí olùdarí kan á fi yan ọ̀kan.",
     yes: "Bẹ́ẹ̀ ni, pín in",

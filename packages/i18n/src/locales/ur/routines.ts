@@ -331,6 +331,9 @@ export const routines: Translated = {
     ownZone: "بوٹ کا اپنا ٹائم زون",
     resultsTo: "نتائج کہاں جاتے ہیں",
     alsoTo: "{{result}}، اس کے علاوہ {{channels}}",
+    follows: "جس پر چلتی ہے",
+    followsSkill:
+      "اس کی مہارت “{{skill}}”: ہر بار اس کے مرحلے اپنائے جاتے ہیں اور نتیجہ اسی سے جانچا جاتا ہے",
     watches: "نظر رکھتی ہے",
     watchesPage: "{{page}}۔ بوٹ صرف تب جاگتا ہے جب یہ صفحہ بدلے۔",
     runsFirst: "پہلے چلنے والی فائل",

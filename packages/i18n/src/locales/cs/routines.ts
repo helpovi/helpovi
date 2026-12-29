@@ -380,6 +380,9 @@ export const routines: Translated = {
     ownZone: "Vlastní časové pásmo Bota",
     resultsTo: "Kam jdou výsledky",
     alsoTo: "{{result}}, navíc {{channels}}",
+    follows: "Řídí se",
+    followsSkill:
+      "Dovednost „{{skill}}“: každé spuštění postupuje podle jejích kroků a podle ní kontroluje výsledek",
     watches: "Sleduje",
     watchesPage: "{{page}}. Spuštění probudí Bota, jen když se tato stránka změnila.",
     runsFirst: "Spouští se nejdřív",

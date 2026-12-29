@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "tabeller siffror källor poster",
       views: "diagram kontrollpanel skärm",
       apps: "appar verktyg program",
+      plugins: "marknadsplats butik store hermes tillägg plugin insticksprogram installera ta bort",
       plan: "kom igång bygga upplägg utkast",
       templates: "mallar färdiga exempel börja",
       usage: "tokens kostnad per typ av arbete se över vecka för vecka",

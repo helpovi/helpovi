@@ -247,9 +247,10 @@ export const desktop: Translated = {
     ask: "Leisti Botui {{name}} dirbti šiame kompiuteryje?",
     workspace: "Darbo erdvė: {{host}}",
     meaning:
-      "Kai šiam Botui rašysite iš šios programos, jis galės čia vykdyti komandas ir skaityti, keisti bei trinti jūsų failus. Tai, ką jis perskaitys, pateks į darbo erdvę ir dirbtinio intelekto modeliui, kurį naudoja Botas. Dėl kiekvieno Boto „Helpovi“ klausia vieną kartą.",
+      "Kai šiam Botui rašysite iš šios programos, jis galės čia vykdyti komandas ir skaityti, keisti bei trinti jūsų failus. Tai, ką jis perskaitys, pateks į darbo erdvę ir dirbtinio intelekto modeliui, kurį naudoja Botas. „Helpovi“ klausia vieną kartą dėl kiekvieno Boto arba niekada, jei leisite visiems Botams.",
     first: "Pirmoji komanda: {{command}}",
     allow: "Leisti",
+    allowEvery: "Leisti visiems Botams",
     refuse: "Neleisti",
   },
   work: {
@@ -265,6 +266,7 @@ export const desktop: Translated = {
       "Darbo erdvės {{host}} Botai čia dirbti negali, nes jos adresas prasideda http ir neįrodo, kuris kompiuteris atsako. Pridėkite darbo erdvę adresu, kuris prasideda https.",
     away: "{{host}} neatsako arba esate atsijungę, todėl šios darbo erdvės Botai dabar čia nieko negali daryti.",
     unnamed: "Botas nežinomu vardu",
+    every: "Visi kiti Botai",
     allowed: "{{name}} gali dirbti šiame kompiuteryje",
     ran: "Komandos nuo „Helpovi“ atidarymo",
     nothing: "Botai čia nieko nevykdė.",

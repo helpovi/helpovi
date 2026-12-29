@@ -16,7 +16,7 @@ export const auth: Translated = {
   ownerCodeHint: "ጭነቱ ሲያልቅ የታየው ኮድ፣ ወይም በኮንቴይነር ላይ HELPOVI_OWNER_CODE።",
   ownerCodeMissing: "የማዋቀሪያ ኮዱን ያስገቡ",
   invitedTitle: "ተጋብዘዋል",
-  invitedIntro: "በዚህ የሥራ ቦታ ካሉት ቦቶች ጋር ለመሥራት መለያ ይፍጠሩ።",
+  invitedIntro: "በዚህ የሥራ ቦታ ካሉት ቦቶች ጋር ለመሥራት መለያ ይፍጠሩ። ለቦቶቹ የሚጽፉትን የሥራ ቦታው ባለቤቶች ማንበብ ይችላሉ።",
   createAccount: "መለያ ፍጠር",
   toSignIn: "ወደ መግቢያው ሂድ",
   unreachable: "አሁን ከHelpovi ጋር መገናኘት አልተቻለም።",

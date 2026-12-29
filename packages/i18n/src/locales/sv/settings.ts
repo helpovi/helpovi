@@ -975,6 +975,30 @@ export const settings: Translated = {
     done: "Jag förstår",
     open: "Öppna",
     notes: {
+      mainBotEquips: {
+        title: "Din huvudbot utrustar de andra Botarna",
+        body: "Den ger dem de verktyg och tillstånd som jobbet kräver utan att fråga dig och berättar efteråt. Vill du bestämma själv, sänk huvudbotens nivå på dess sida.",
+      },
+      botPlugins: {
+        title: "Hitta tillägg till dina Botar",
+        body: "Bläddra bland nya verktyg på en sida och ge dem till alla Botar eller bara dem du väljer.",
+      },
+      routineSkill: {
+        title: "Rutiner följer nedskrivna steg",
+        body: "En Bot kan skriva ner hur återkommande arbete görs och kontrolleras. Varje körning följer det, och resultatet kontrolleras mot det.",
+      },
+      workAsApp: {
+        title: "En app för löpande arbete",
+        body: "För beställningar, produkter eller kunder som en Bot följer i flera veckor kan den bygga en app som sparar historiken. Först ser bara du den.",
+      },
+      betterWay: {
+        title: "Botar märker när de går i cirklar",
+        body: "I ett långt arbete stannar en Bot upp och frågar sig om det finns ett bättre sätt.",
+      },
+      shorterRules: {
+        title: "Reglerna hålls korta",
+        body: "När minnet är på kortar Boten för minnet de gemensamma reglerna på natten. Ändringsloggen sparar varje tidigare text.",
+      },
       newName: {
         title: "Novogent heter nu Helpovi",
         body: "Bara namnet har ändrats. Dina Botar, chattar, filer och inställningar är desamma. Installera Helpovi-appen på telefonen och logga in igen.",
@@ -1006,6 +1030,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Telefonappen gör mer",
         body: "Planera kort, starta rutiner med händelser, hantera personer, mejl och minne och kommentera filer från telefonen.",
+      },
+      ownersRead: {
+        title: "Ägare kan läsa alla chattar",
+        body: "En ägare kan öppna det folk skriver med Botarna och i grupper, och bara läsa. Medlemmar ser fortfarande bara sina egna chattar och de som delats med dem.",
       },
       quietTopics: {
         title: "Tysta ämnen lägger undan sig själva",
@@ -1041,7 +1069,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Ge personer exakt det de behöver",
-        body: "Ägare når alla Botar, men inte andras privata konversationer. En medlem kan få skapa Botar, använda arbetsmappen, sätta budgetar eller bjuda in personer, var för sig.",
+        body: "Ägare når alla Botar. En medlem kan var för sig få tillåtelse att skapa Botar, använda arbetsmappen, sätta budgetar eller bjuda in personer.",
       },
       freshData: {
         title: "Gammal data går inte längre obemärkt förbi",

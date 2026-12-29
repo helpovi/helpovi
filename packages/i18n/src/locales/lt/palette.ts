@@ -41,6 +41,8 @@ export const palette: Translated = {
       data: "lentelės skaičiai šaltiniai įrašai",
       views: "diagramos grafikai skydelis ekranas",
       apps: "programėlės įrankiai programos",
+      plugins:
+        "turgavietė parduotuvė hermes papildinys plėtinys įskiepis plugin marketplace įdiegti pašalinti",
       plan: "sąranka kurti struktūra juodraštis",
       templates: "paruošti pavyzdžiai pradžia šablonai",
       usage: "tokenai kaina pagal darbo rūšį verta dėmesio savaitė po savaitės",

@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "tabulas skaitļi avoti ieraksti",
       views: "diagrammas informācijas panelis ekrāns",
       apps: "lietotnes rīki programmas",
+      plugins: "tirgus veikals hermes spraudnis paplašinājums plugin marketplace instalēt noņemt",
       plan: "iestatīšana veidot struktūra melnraksts",
       templates: "gatavi piemēri sākums",
       usage: "tokeni izmaksas pēc darba veida vērts apskatīt nedēļu pa nedēļai",

@@ -992,6 +992,30 @@ export const settings: Translated = {
     done: "Begrepen",
     open: "Openen",
     notes: {
+      mainBotEquips: {
+        title: "Je hoofdbot rust de andere Bots uit",
+        body: "Die geeft ze de tools en rechten die hun werk nodig heeft zonder het je te vragen, en laat het daarna weten. Wil je zelf beslissen, verlaag dan het niveau van de hoofdbot op zijn pagina.",
+      },
+      botPlugins: {
+        title: "Vind plugins voor je Bots",
+        body: "Bekijk nieuwe tools op één pagina en geef ze aan elke Bot of alleen aan de Bots die je kiest.",
+      },
+      routineSkill: {
+        title: "Routines volgen vaste stappen",
+        body: "Een Bot kan opschrijven hoe terugkerend werk wordt gedaan en gecontroleerd. Elke uitvoering volgt dat en het resultaat wordt eraan getoetst.",
+      },
+      workAsApp: {
+        title: "Een app voor doorlopend werk",
+        body: "Voor bestellingen, producten of klanten die een Bot wekenlang volgt, kan die een app maken die de geschiedenis bewaart. Eerst zie alleen jij die.",
+      },
+      betterWay: {
+        title: "Bots merken als ze in kringetjes draaien",
+        body: "Bij lang werk staat een Bot even stil en vraagt zich af of het beter kan.",
+      },
+      shorterRules: {
+        title: "Regels blijven kort",
+        body: "Staat het geheugen aan, dan kort de Bot voor het geheugen gedeelde regels ’s nachts in. Het logboek bewaart elke eerdere tekst.",
+      },
       newName: {
         title: "Novogent heet nu Helpovi",
         body: "Alleen de naam is veranderd. Je Bots, chats, bestanden en instellingen zijn hetzelfde. Installeer op een telefoon de Helpovi-app en log opnieuw in.",
@@ -1023,6 +1047,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "De telefoonapp kan meer",
         body: "Plan kaarten, start routines met gebeurtenissen, beheer mensen, e-mail en geheugen en reageer op bestanden vanaf je telefoon.",
+      },
+      ownersRead: {
+        title: "Eigenaren kunnen elke chat lezen",
+        body: "Een eigenaar kan openen wat mensen met de Bots en in groepen schrijven, en het alleen lezen. Leden zien nog steeds alleen hun eigen chats en wat met hen is gedeeld.",
       },
       quietTopics: {
         title: "Stille onderwerpen ruimen zichzelf op",
@@ -1058,7 +1086,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Geef mensen precies wat ze nodig hebben",
-        body: "Eigenaren bereiken elke Bot, maar niet de privégesprekken van anderen. Een lid kan apart worden toegestaan Bots te maken, de werkmap te gebruiken, budgetten in te stellen of mensen uit te nodigen.",
+        body: "Eigenaren kunnen elke Bot gebruiken. Een lid kun je apart toestaan Bots te maken, de werkmap te gebruiken, budgetten in te stellen of mensen uit te nodigen.",
       },
       freshData: {
         title: "Oude gegevens blijven niet meer onopgemerkt",

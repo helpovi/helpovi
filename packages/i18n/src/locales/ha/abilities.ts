@@ -149,11 +149,10 @@ export const abilities: Translated = {
       subtitle:
         "Plugins daga kundin Hermes. Kowannensu na gudanar da code nasa a server da damar shiga ta {{name}}.",
       search: "Bincika plugins",
-      hint: "Ku yi bincike da abin da kuke so a yi, kamar “kalanda” ko “invoice”.",
+      hint: "Kundin a Turanci yake, don haka ku nema da kalmomin Turanci, kamar “calendar” ko “invoice”.",
       searching: "Ana bincike…",
       searchFailed: "Yanzu ba za a iya bincike ba. Ku sake gwadawa.",
       noMatch: "Babu abin da ya dace da “{{query}}”.",
-      installed: "An riga an girka",
       back: "Sakamako",
       by: "Daga {{maintainer}}",
       version: "Siga {{version}}",
@@ -163,8 +162,6 @@ export const abilities: Translated = {
       hooks_one: "Yana shiga aikin {{name}} a wuri {{count}}",
       hooks_other: "Yana shiga aikin {{name}} a wurare {{count}}",
       keys: "Yana buƙatar mabuɗinsa ({{keys}}). A nan za ku ƙara shi bayan an girka.",
-      knownIssues_one: "Hermes ya lissafa matsala {{count}} da aka sani a kansa.",
-      knownIssues_other: "Hermes ya lissafa matsaloli {{count}} da aka sani a kansa.",
       docs: "Karanta abin da yake yi",
       consent:
         "Girkawa za ta sauke code ɗinsa, ta ƙara packages ɗin da yake buƙata a Hermes, sannan ta kunna shi don {{name}}. Hermes na fara bincika shi, ya ƙi mai haɗari.",
@@ -173,6 +170,7 @@ export const abilities: Translated = {
       installedFor: "An girka. Bot {{name}} zai iya amfani da shi daga saƙonsa na gaba.",
       installFailed:
         "An kasa girka shi. Wataƙila Hermes ya ƙi shi bayan bincike, ko saukewar ta kasa.",
+      refused: "Hermes bai girka shi ba: {{reason}}",
       tooNew: "Yana buƙatar Hermes da ya fi na wannan server sabunta.",
       ownerOnly:
         "Wanda ya kafa Helpovi ne kaɗai zai iya girka plugins, saboda suna gudanar da code da wasu suka rubuta.",
@@ -394,10 +392,6 @@ export const abilities: Translated = {
       name: "Mataimaka",
       description: "Yana miƙa wasu ɓangarorin aiki ga mataimaka",
     },
-    kanban: {
-      name: "Allo",
-      description: "Yana karɓar ayyuka a allo, yana sabunta su",
-    },
     cronjob: {
       name: "Ayyukan kullum",
       description: "Yana tsara ayyukan kullum, yana gudanar da su",
@@ -405,6 +399,10 @@ export const abilities: Translated = {
     connections: {
       name: "Haɗe-haɗe",
       description: "Yana amfani da sabis da asusai da kuka haɗa",
+    },
+    mobile_device: {
+      name: "Wayar da aka haɗa",
+      description: "Yana amfani da kalanda, tunatarwa, lambobin mutane da wurin wayar da kuka haɗa",
     },
     x_search: {
       name: "Bincike a X",

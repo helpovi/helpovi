@@ -144,7 +144,7 @@ export const asks: Translated = {
       "Mit deinem Ja kann jeder Bot genau diesen Satz nutzen, und alle hier können ihn mit deinem Namen im gemeinsamen Gedächtnis lesen.",
     readersTeam:
       "Mit deinem Ja können die Bots im Team von {{name}} genau diesen Satz nutzen, und wer das Gedächtnis dieses Teams öffnen darf, liest ihn mit deinem Namen.",
-    rest: "Sonst geht nichts aus diesem Chat mit. Ohne Antwort bleibt es nur bei dir.",
+    rest: "Sonst geht nichts aus diesem Chat mit. Ohne Antwort wird auch das nicht geteilt.",
     replaces: "Es ersetzt „{{text}}“.",
     contradicts: "Es widerspricht „{{text}}“. Das gilt, bis ein Admin entscheidet.",
     yes: "Ja, teilen",

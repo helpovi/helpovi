@@ -142,7 +142,7 @@ export const asks: Translated = {
       "Jika setuju, setiap Bot bisa memakai persis kalimat ini, dan semua orang di sini bisa membacanya di memori bersama beserta nama Anda.",
     readersTeam:
       "Jika setuju, Bot di tim {{name}} bisa memakai persis kalimat ini, dan siapa pun yang boleh membuka memori tim itu membacanya beserta nama Anda.",
-    rest: "Tidak ada hal lain dari chat ini yang ikut. Tanpa jawaban, kalimat ini tetap hanya milik Anda.",
+    rest: "Tidak ada hal lain dari chat ini yang ikut. Tanpa jawaban, kalimat ini juga tidak dibagikan.",
     replaces: "Kalimat ini menggantikan “{{text}}”.",
     contradicts:
       "Kalimat ini bertentangan dengan “{{text}}”. Yang lama tetap berlaku sampai seorang pemilik memilih.",

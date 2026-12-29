@@ -125,6 +125,7 @@ export const chat: Translated = {
   loadingEarlier: "Ältere Nachrichten werden geladen",
   latest: "Neueste",
   today: "Heute",
+  newMessages: "Neu",
   yesterday: "Gestern",
   you: "Du",
   sending: "Wird gesendet…",
@@ -185,7 +186,11 @@ export const chat: Translated = {
       model: "Dieses Modell lässt sich bei {{service}} nicht nutzen.",
       summarize:
         "Dieser Chat ist für das Modell zu lang geworden. Fass ihn zusammen und versuch es noch einmal.",
+      steps:
+        "Die Schritte, die für eine Antwort erlaubt sind, sind aufgebraucht. Was bisher getan wurde, bleibt erhalten.",
     },
+    carryOn: "Weitermachen",
+    carryOnAsk: "Mach dort weiter, wo du aufgehört hast, und erledige den Rest.",
     signIn: "Neu anmelden",
     changeKey: "Schlüssel ändern",
     owner: {
@@ -315,6 +320,7 @@ export const chat: Translated = {
     decision: "Eine Entscheidung wurde getroffen",
     answer: "Eine Antwort wurde zurückgenommen",
     carry: "Setzt die abgebrochene Antwort fort",
+    steps: "Schritte für eine Antwort aufgebraucht",
     announced: "Von selbst weitergemacht",
     wait: "Ein Warten in diesem Chat ist vorbei",
     mail: "Eine E-Mail ist da",
@@ -699,8 +705,7 @@ export const chat: Translated = {
     noBot: "Es gibt keinen anderen Bot, dem du schreiben kannst.",
     note: "Notiz hinzufügen",
     noteHint: "Was soll der Bot damit tun?",
-    onlyYou:
-      "Die Kopie geht in ein neues Thema, das nur du liest. In diesem Chat ändert sich nichts.",
+    onlyYou: "Die Kopie geht in ein neues eigenes Thema. In diesem Chat ändert sich nichts.",
     submit: "Senden",
     sending: "Wird gesendet…",
     sent: "Bei {{name}} angekommen",
@@ -811,6 +816,9 @@ export const chat: Translated = {
     opening: "Die Ansicht {{name}} wird geöffnet",
     unreadable: "Diese Ansicht konnte nicht angezeigt werden.",
     unread: "Die Ansicht kann gerade nicht geladen werden.",
+    blank: "Auf dieser Seite ist nichts erschienen.",
+    fix: "Korrektur anfordern",
+    fixAsked: "Korrektur angefordert",
   },
   widget: {
     of: "von {{target}}",

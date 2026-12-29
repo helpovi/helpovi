@@ -17,7 +17,8 @@ export const auth: Translated = {
   ownerCodeHint: "Asennuksen lopussa näkyvä koodi tai kontissa HELPOVI_OWNER_CODE.",
   ownerCodeMissing: "Anna käyttöönottokoodi",
   invitedTitle: "Sinut on kutsuttu",
-  invitedIntro: "Luo tili, niin voit työskennellä tämän työtilan Bottien kanssa.",
+  invitedIntro:
+    "Luo tili, niin voit työskennellä tämän työtilan Bottien kanssa. Omistajat voivat lukea, mitä kirjoitat niille.",
   createAccount: "Luo tili",
   toSignIn: "Siirry kirjautumiseen",
   unreachable: "Helpoviin ei saada yhteyttä juuri nyt.",

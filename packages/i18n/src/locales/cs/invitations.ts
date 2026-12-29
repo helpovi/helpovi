@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Nepovinné. Uvidíte to jen vy.",
   bots: "Boti pro tohoto člověka",
   botsHint:
-    "Uvidí jen Boty, které tu zpřístupníte. Každý má vlastní chaty: cizí se mu nezobrazují. Se sdílenými chaty čte také témata Bota otevřená všem, od první zprávy. Později to můžete změnit na stránce „Struktura týmu“.",
+    "Uvidí jen Boty, které tu zpřístupníte. Každý má vlastní chaty a cizí nevidí. Vlastníci si můžou přečíst chaty všech a pozvánka to uvádí. Se sdílenými chaty čte pozvaný člověk také témata Bota otevřená všem, od první zprávy. Později to můžete změnit na stránce „Struktura týmu“.",
   newPerson: "Nový člen",
   first: "Otevře se jako první",
   theyChoose: "Vlastní volba",

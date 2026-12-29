@@ -372,6 +372,9 @@ export const routines: Translated = {
     ownZone: "Celui du Bot",
     resultsTo: "Envoi des résultats",
     alsoTo: "{{result}}, et aussi {{channels}}",
+    follows: "Suit",
+    followsSkill:
+      "Sa compétence « {{skill}} » : chaque exécution en suit les étapes et vérifie le résultat d’après elle",
     watches: "Surveille",
     watchesPage: "{{page}}. Une exécution ne réveille le Bot que si cette page a changé.",
     runsFirst: "Exécuté d’abord",

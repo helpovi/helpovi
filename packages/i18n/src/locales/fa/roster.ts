@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "هنوز پیامی نیست",
     unreachable: "این ربات در دسترس نیست",
     failed: "آخرین پاسخ تمام نشد",
+    topicReply: "پاسخ تازه در یک موضوع",
     carriesOn: "به سقف رسید، ساعت {{time}} ادامه می‌دهد",
   },
   doing: {

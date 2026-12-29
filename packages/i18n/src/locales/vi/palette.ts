@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "bảng con số nguồn bản ghi",
       views: "biểu đồ bảng điều khiển màn hình",
       apps: "ứng dụng công cụ chương trình app",
+      plugins: "plugin chợ cửa hàng marketplace store hermes tiện ích mở rộng addon cài đặt gỡ",
       plan: "thiết lập dựng cấu trúc bản nháp",
       templates: "mẫu có sẵn ví dụ bắt đầu",
       usage: "token chi phí theo loại việc đáng xem theo tuần tokens usage",

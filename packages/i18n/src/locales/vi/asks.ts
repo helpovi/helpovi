@@ -144,7 +144,7 @@ export const asks: Translated = {
       "Nếu đồng ý, mọi Bot được dùng đúng câu này, và ai ở đây cũng đọc được trong bộ nhớ chung kèm tên bạn.",
     readersTeam:
       "Nếu đồng ý, các Bot trong đội của {{name}} được dùng đúng câu này, và ai được mở bộ nhớ của đội sẽ đọc được kèm tên bạn.",
-    rest: "Không có gì khác trong đoạn chat này đi kèm. Nếu bạn không trả lời, điều này chỉ thuộc về bạn.",
+    rest: "Không có gì khác trong đoạn chat này đi kèm. Nếu bạn không trả lời, câu này cũng không được chia sẻ.",
     replaces: "Câu này thay cho “{{text}}”.",
     contradicts: "Câu này trái với “{{text}}”. Câu cũ vẫn có hiệu lực cho đến khi chủ sở hữu chọn.",
     yes: "Đồng ý, chia sẻ",

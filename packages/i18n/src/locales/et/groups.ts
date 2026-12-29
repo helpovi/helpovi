@@ -51,7 +51,7 @@ export const groups: Translated = {
   readers: {
     title: "Kes seda teemat loeb?",
     legend: "Kes loeb",
-    onlyYou: "Seda loed ainult sina",
+    onlyYou: "Seda loevad ainult sina ja omanikud",
     keep: "Jäta endale",
     short: {
       me: "Ainult mina",
@@ -64,9 +64,9 @@ export const groups: Translated = {
       everyone: "Kõik, kes võivad seda Botti jagada",
     },
     note: {
-      me: "Sinu enda teemasid ei loe keegi teine, ka mitte tööruumi omanik.",
+      me: "Sinu enda teemasid teistega ei jagata. Tööruumi omanikud saavad neid lugeda nagu iga siinset vestlust.",
       everyone:
-        "Kõik, kes võivad seda Botti jagada, loevad ja kirjutavad siia. Kellele Bot hiljem antakse, liitub samuti ja loeb kõike alates esimesest sõnumist.",
+        "Siin loevad ja kirjutavad kõik, kellel on selle Botiga jagatud vestlused. Kellele see hiljem antakse, liitub samuti ja loeb kõike alates esimesest sõnumist. Ka tööruumi omanikud saavad seda lugeda.",
     },
   },
   people: {
@@ -81,9 +81,10 @@ export const groups: Translated = {
     readBy: "Loevad: {{names}}",
     host: "Alustas vestlust",
     readByEveryone: "Loevad {{names}} ja kõik, kes hiljem liituvad",
-    footer: "Selle vestluse alustaja saab inimesi lisada. Nad loevad kõike.",
+    footer:
+      "Selle vestluse alustaja saab inimesi lisada. Nad loevad kõike. Ka tööruumi omanikud saavad seda lugeda.",
     footerEveryone:
-      "Avatud kõigile, kes võivad seda Botti jagada. Kellele Bot hiljem antakse, loeb ka kõike.",
+      "Avatud kõigile, kellel on selle Botiga jagatud vestlused. Kellele see hiljem antakse, loeb ka kõike. Nii saavad ka tööruumi omanikud.",
     addedBy: "Lisas {{name}}: {{date}}",
     joined: "Liitus {{date}} koos juurdepääsuga Botile",
     add: "Lisa inimesi",

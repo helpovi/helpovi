@@ -514,6 +514,10 @@ export const company: Translated = {
     independentName: "Beslist alles wat ongedaan kan worden gemaakt",
     independentFooter:
       "Beslist alles wat ongedaan kan worden gemaakt en legt het vast. Geld boven de limiet, bindende toezeggingen en wat niet terug te draaien is, komen nog steeds bij jou.",
+    full: "Volledig",
+    fullName: "Werkt zonder te vragen",
+    fullFooter:
+      "Voert elk commando uit, verstuurt berichten en beslist zonder te vragen, ook over wat niet terug te draaien is. Alleen geld boven de limiet, juridische verplichtingen, een account opheffen en wat alleen een eigenaar mag doen, komen bij jou. Elke beslissing wordt vastgelegd.",
     failed: "Opslaan is niet gelukt. Probeer het opnieuw.",
   },
   teamPause: {
@@ -1834,6 +1838,7 @@ export const company: Translated = {
       ifMissed: "gemiste uitvoeringen",
       remembers: "kent het laatste rapport",
       startsFrom: "begint met een ander resultaat",
+      skill: "gevolgde vaardigheid",
       check: "controle vóór de uitvoering",
       on: "aan of gepauzeerd",
     },

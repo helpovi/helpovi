@@ -50,7 +50,7 @@ export const groups: Translated = {
   readers: {
     title: "Siapa yang membaca topik ini?",
     legend: "Yang membaca",
-    onlyYou: "Hanya Anda yang membaca ini",
+    onlyYou: "Hanya Anda dan pemilik yang membaca ini",
     keep: "Simpan untuk saya",
     short: {
       me: "Hanya saya",
@@ -63,9 +63,9 @@ export const groups: Translated = {
       everyone: "Semua yang boleh berbagi Bot ini",
     },
     note: {
-      me: "Tidak ada orang lain yang membaca topik Anda sendiri, termasuk pemilik ruang kerja.",
+      me: "Topik Anda sendiri tidak dibagikan kepada orang lain. Pemilik ruang kerja bisa membacanya, seperti semua chat di sini.",
       everyone:
-        "Semua yang boleh berbagi Bot ini membaca dan menulis di sini. Siapa pun yang diberi Bot ini nanti juga ikut dan membaca semuanya sejak pesan pertama.",
+        "Semua yang boleh chat bersama di Bot ini membaca dan menulis di sini. Siapa pun yang diberi izin nanti juga ikut dan membaca semuanya sejak pesan pertama. Pemilik ruang kerja juga bisa membacanya.",
     },
   },
   people: {
@@ -81,9 +81,10 @@ export const groups: Translated = {
     readBy: "Dibaca {{names}}",
     host: "Memulai percakapan",
     readByEveryone: "Dibaca oleh {{names}}, dan siapa pun yang bergabung nanti",
-    footer: "Siapa pun yang memulai percakapan ini bisa menambah orang. Mereka membaca seluruhnya.",
+    footer:
+      "Siapa pun yang memulai percakapan ini bisa menambah orang. Mereka membaca seluruhnya. Pemilik ruang kerja juga bisa membacanya.",
     footerEveryone:
-      "Terbuka untuk semua yang boleh berbagi Bot ini. Siapa pun yang diberi Bot ini nanti juga membaca semuanya.",
+      "Terbuka untuk semua yang boleh chat bersama di Bot ini. Siapa pun yang diberi izin nanti juga membaca semuanya. Begitu pula pemilik ruang kerja.",
     addedBy: "Ditambahkan oleh {{name}} pada {{date}}",
     joined: "Bergabung pada {{date}}, dengan akses ke Bot",
     add: "Tambah orang",

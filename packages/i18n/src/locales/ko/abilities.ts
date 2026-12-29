@@ -147,11 +147,10 @@ export const abilities: Translated = {
       subtitle:
         "Hermes 카탈로그의 플러그인이에요. 플러그인마다 {{name}} 봇의 권한으로 서버에서 자체 코드를 실행해요.",
       search: "플러그인 검색",
-      hint: "“캘린더”나 “청구서”처럼 맡기고 싶은 일로 검색하세요.",
+      hint: "카탈로그는 영어라서 “calendar”나 “invoice”처럼 영어 단어로 검색하세요.",
       searching: "검색 중…",
       searchFailed: "지금은 검색할 수 없어요. 다시 시도해 주세요.",
       noMatch: "“{{query}}” 검색 결과가 없어요.",
-      installed: "이미 설치됨",
       back: "검색 결과",
       by: "제작: {{maintainer}}",
       version: "버전 {{version}}",
@@ -159,7 +158,6 @@ export const abilities: Translated = {
       tools_other: "도구 {{count}}개: {{tools}}",
       hooks_other: "{{name}} 봇이 일하는 과정 중 {{count}}곳에 개입해요",
       keys: "별도의 키({{keys}})가 필요해요. 설치한 뒤 여기에서 추가하세요.",
-      knownIssues_other: "Hermes에 등록된 알려진 문제가 {{count}}개 있어요.",
       docs: "어떤 플러그인인지 읽어 보기",
       consent:
         "설치하면 코드를 다운로드하고 필요한 패키지를 Hermes에 추가한 뒤 {{name}} 봇에서 켜요. Hermes가 먼저 확인하고 위험하면 거부해요.",
@@ -168,6 +166,7 @@ export const abilities: Translated = {
       installedFor: "설치했어요. {{name}} 봇이 다음 메시지부터 쓸 수 있어요.",
       installFailed:
         "설치하지 못했어요. Hermes가 확인한 뒤 거부했거나 다운로드에 실패했을 수 있어요.",
+      refused: "Hermes가 설치하지 않았어요: {{reason}}",
       tooNew: "이 서버에 있는 것보다 새로운 버전의 Hermes가 필요해요.",
       ownerOnly:
         "다른 사람이 만든 코드를 실행하기 때문에 Helpovi를 설치한 사람만 플러그인을 설치할 수 있어요.",
@@ -381,10 +380,6 @@ export const abilities: Translated = {
       name: "도우미",
       description: "일의 일부를 도우미에게 맡겨요",
     },
-    kanban: {
-      name: "보드",
-      description: "보드의 작업을 맡고 업데이트해요",
-    },
     cronjob: {
       name: "루틴",
       description: "루틴을 설정하고 실행해요",
@@ -392,6 +387,10 @@ export const abilities: Translated = {
     connections: {
       name: "연결",
       description: "연결한 서비스와 계정을 써요",
+    },
+    mobile_device: {
+      name: "페어링한 휴대폰",
+      description: "페어링한 휴대폰의 캘린더, 리마인더, 연락처, 위치를 사용해요",
     },
     x_search: {
       name: "X 검색",

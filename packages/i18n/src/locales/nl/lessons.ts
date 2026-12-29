@@ -96,6 +96,16 @@ export const lessons: Translated = {
       left: "De opname staat nog in Bestanden, bij de uploads van de Bot. Verwijder die daar als je hem niet meer nodig hebt.",
     },
   },
+  gaps: {
+    title: "Wat {{name}} niet wist",
+    hint: "Genoteerd tijdens het werk voor jou. Alleen jij ziet deze lijst.",
+    times_one: "Eén keer gemist",
+    times_other: "{{count}} keer gemist",
+    teach: "Aanleren",
+    drop: "Niet nodig: {{subject}}",
+    dropped: "Van de lijst gehaald.",
+    failed: "De lijst wijzigen is niet gelukt. Probeer het opnieuw.",
+  },
   difference: {
     title: "Wat veranderde",
     files: "Bestanden die zijn geschreven of verwijderd: {{files}}",

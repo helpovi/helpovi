@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Valfritt. Bara du ser det.",
   bots: "Botar för personen",
   botsHint:
-    "De ser bara de Botar du öppnar här. Var och en har egna chattar: ingen annans visas för dem. Med Delade chattar läser de även de ämnen i en Bot som är öppna för alla, från första meddelandet. Du kan ändra det senare under Organisation.",
+    "Personen ser bara de Botar du öppnar här. Var och en har sina egna chattar och ser inte andras. Ägare kan läsa allas chattar, och det står i inbjudan. Med Delade chattar läser personen även de ämnen hos en Bot som är öppna för alla, från första meddelandet. Du kan ändra det senare i Organisation.",
   newPerson: "Den nya personen",
   first: "Öppnas först",
   theyChoose: "Personen väljer själv",

@@ -985,6 +985,30 @@ export const settings: Translated = {
     done: "Selvä",
     open: "Avaa",
     notes: {
+      mainBotEquips: {
+        title: "Pääbotti varustaa muut Botit",
+        body: "Se antaa niille työn vaatimat työkalut ja luvat kysymättä sinulta ja kertoo jälkikäteen. Jos haluat päättää itse, laske pääbotin tasoa sen sivulla.",
+      },
+      botPlugins: {
+        title: "Etsi lisäosia Boteillesi",
+        body: "Selaa uusia työkaluja yhdellä sivulla ja anna ne kaikille Boteille tai vain valitsemillesi.",
+      },
+      routineSkill: {
+        title: "Rutiinit noudattavat kirjattuja vaiheita",
+        body: "Botti voi kirjata, miten toistuva työ tehdään ja tarkistetaan. Jokainen suoritus noudattaa sitä, ja tulos tarkistetaan sen perusteella.",
+      },
+      workAsApp: {
+        title: "Sovellus jatkuvalle työlle",
+        body: "Viikkoja seurattaville tilauksille, tuotteille tai asiakkaille Botti voi rakentaa sovelluksen, joka säilyttää historian. Aluksi vain sinä näet sen.",
+      },
+      betterWay: {
+        title: "Botit huomaavat, kun ne kiertävät kehää",
+        body: "Pitkän työn aikana Botti pysähtyy kysymään itseltään, olisiko parempaa tapaa.",
+      },
+      shorterRules: {
+        title: "Säännöt pysyvät lyhyinä",
+        body: "Kun muisti on käytössä, muistibotti tiivistää yhteisiä sääntöjä öisin. Muutoshistoria säilyttää kaikki aiemmat tekstit.",
+      },
       newName: {
         title: "Novogent on nyt Helpovi",
         body: "Vain nimi muuttui. Bottisi, keskustelut, tiedostot ja asetukset ovat ennallaan. Asenna puhelimeen Helpovi-sovellus ja kirjaudu uudelleen.",
@@ -1016,6 +1040,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Puhelinsovellus tekee enemmän",
         body: "Suunnittele kortteja, käynnistä rutiineja tapahtumilla, hallitse ihmisiä, sähköpostia ja muistia ja kommentoi tiedostoja puhelimelta.",
+      },
+      ownersRead: {
+        title: "Omistajat voivat lukea kaikki keskustelut",
+        body: "Omistaja voi avata, mitä ihmiset kirjoittavat Boteille ja ryhmissä, mutta vain lukea. Jäsenet näkevät edelleen vain omat ja heille jaetut keskustelut.",
       },
       quietTopics: {
         title: "Hiljaiset aiheet siirtyvät syrjään",
@@ -1051,7 +1079,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Anna ihmisille juuri tarvittavat oikeudet",
-        body: "Omistajat pääsevät jokaiseen Bottiin, mutta eivät muiden yksityisiin keskusteluihin. Jäsenelle voi sallia erikseen Bottien luomisen, työkansion käytön, budjettien asettamisen ja ihmisten kutsumisen.",
+        body: "Omistajat pääsevät jokaiseen Bottiin. Jäsenelle voi sallia erikseen Bottien luomisen, työkansion käytön, budjettien asettamisen ja ihmisten kutsumisen.",
       },
       freshData: {
         title: "Vanhentuva tieto ei enää jää huomaamatta",

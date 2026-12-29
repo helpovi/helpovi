@@ -236,9 +236,10 @@ export const desktop: Translated = {
     ask: "Cho phép {{name}} làm việc trên máy tính này?",
     workspace: "Không gian làm việc: {{host}}",
     meaning:
-      "Khi bạn nhắn tin cho Bot này từ ứng dụng này, Bot có thể chạy lệnh ở đây, đọc, sửa và xóa tệp của bạn. Những gì Bot đọc sẽ được gửi đến không gian làm việc và mô hình AI mà Bot dùng. Helpovi hỏi một lần cho mỗi Bot.",
+      "Khi bạn nhắn tin cho Bot này từ ứng dụng này, Bot có thể chạy lệnh ở đây, đọc, sửa và xóa tệp của bạn. Những gì Bot đọc sẽ được gửi đến không gian làm việc và mô hình AI mà Bot dùng. Helpovi hỏi một lần cho mỗi Bot, hoặc không hỏi nữa nếu bạn cho phép mọi Bot.",
     first: "Lệnh đầu tiên: {{command}}",
     allow: "Cho phép",
+    allowEvery: "Cho phép mọi Bot",
     refuse: "Không cho phép",
   },
   work: {
@@ -254,6 +255,7 @@ export const desktop: Translated = {
       "Bot của {{host}} không làm việc được ở đây, vì địa chỉ này bắt đầu bằng http và không chứng minh được máy tính nào đang phản hồi. Hãy thêm không gian làm việc bằng địa chỉ bắt đầu bằng https.",
     away: "{{host}} không phản hồi hoặc bạn đã đăng xuất, nên hiện Bot ở đó không làm được gì trên máy tính này.",
     unnamed: "Bot không rõ tên",
+    every: "Mọi Bot khác",
     allowed: "Cho phép {{name}} làm việc trên máy tính này",
     ran: "Lệnh đã chạy từ khi mở Helpovi",
     nothing: "Chưa có Bot nào chạy gì ở đây.",

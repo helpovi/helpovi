@@ -477,6 +477,10 @@ export const company: Translated = {
     independentName: "되돌릴 수 있는 것은 모두 직접 결정",
     independentFooter:
       "되돌릴 수 있는 것은 모두 직접 결정하고 기록해요. 한도를 넘는 지출, 구속력 있는 약속, 되돌릴 수 없는 일은 여전히 물어봐요.",
+    full: "전체 권한",
+    fullName: "묻지 않고 진행",
+    fullFooter:
+      "되돌릴 수 없는 일까지 포함해, 묻지 않고 모든 명령을 실행하고 메시지를 보내고 결정해요. 한도를 넘는 지출, 법적 약속, 계정 해지, 소유자만 할 수 있는 일만 나에게 와요. 모든 결정은 기록에 남아요.",
     failed: "저장하지 못했어요. 다시 시도해 주세요.",
   },
   teamPause: {
@@ -1700,6 +1704,7 @@ export const company: Translated = {
       ifMissed: "놓친 실행",
       remembers: "지난 보고서 기억",
       startsFrom: "다른 결과에서 시작",
+      skill: "따르는 노하우",
       check: "실행 전 확인",
       on: "켜짐 또는 일시 중지",
     },

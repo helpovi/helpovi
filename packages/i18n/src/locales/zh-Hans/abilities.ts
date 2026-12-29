@@ -140,11 +140,10 @@ export const abilities: Translated = {
       title: "查找插件",
       subtitle: "来自 Hermes 插件目录。每个插件都会以 {{name}} 的权限在服务器上运行自己的代码。",
       search: "搜索插件",
-      hint: "按想做的事搜索，例如“日历”或“账单”。",
+      hint: "目录是英文的，请用英文词搜索，例如“calendar”或“invoice”。",
       searching: "正在搜索…",
       searchFailed: "暂时无法搜索，请重试。",
       noMatch: "没有找到与“{{query}}”匹配的内容。",
-      installed: "已安装",
       back: "搜索结果",
       by: "开发者：{{maintainer}}",
       version: "版本 {{version}}",
@@ -152,7 +151,6 @@ export const abilities: Translated = {
       tools_other: "{{count}} 个工具：{{tools}}",
       hooks_other: "在 {{name}} 工作的 {{count}} 个环节中介入",
       keys: "需要单独的密钥（{{keys}}），安装后在这里添加。",
-      knownIssues_other: "Hermes 列出了 {{count}} 个已知问题。",
       docs: "了解功能",
       consent:
         "安装时会下载插件代码，把所需的软件包添加到 Hermes，并为 {{name}} 开启。Hermes 会先检查，发现风险就不会安装。",
@@ -160,6 +158,7 @@ export const abilities: Translated = {
       installing: "正在安装…可能需要几分钟。",
       installedFor: "已安装，{{name}} 从下一条消息起就能使用。",
       installFailed: "安装失败。可能是 Hermes 检查后拒绝了它，也可能是下载失败。",
+      refused: "Hermes 没有安装它：{{reason}}",
       tooNew: "它需要比这台服务器上更新的 Hermes 版本。",
       ownerOnly: "只有安装 Helpovi 的人可以安装插件，因为插件会运行别人编写的代码。",
       tier: {
@@ -368,10 +367,6 @@ export const abilities: Translated = {
       name: "帮手",
       description: "把部分工作交给帮手",
     },
-    kanban: {
-      name: "看板",
-      description: "领取和更新看板上的任务",
-    },
     cronjob: {
       name: "定时任务",
       description: "设置和运行定时任务",
@@ -379,6 +374,10 @@ export const abilities: Translated = {
     connections: {
       name: "连接器",
       description: "使用你连接的服务和账号",
+    },
+    mobile_device: {
+      name: "已配对的手机",
+      description: "使用你配对手机的日历、提醒事项、通讯录和位置",
     },
     x_search: {
       name: "X 搜索",

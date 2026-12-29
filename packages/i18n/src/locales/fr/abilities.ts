@@ -153,11 +153,10 @@ export const abilities: Translated = {
       subtitle:
         "Les plugins du catalogue d’Hermes. Chacun exécute son propre code sur le serveur, avec les mêmes accès que ceux du Bot {{name}}.",
       search: "Rechercher un plugin",
-      hint: "Cherchez ce que vous voulez faire faire, par exemple « calendrier » ou « factures ».",
+      hint: "Le catalogue est en anglais : cherchez avec des mots anglais, par exemple « calendar » ou « invoice ».",
       searching: "Recherche…",
       searchFailed: "Recherche impossible pour le moment. Réessayez.",
       noMatch: "Aucun résultat pour « {{query}} ».",
-      installed: "Déjà installé",
       back: "Résultats",
       by: "Par {{maintainer}}",
       version: "Version {{version}}",
@@ -169,9 +168,6 @@ export const abilities: Translated = {
       hooks_many: "Intervient à {{count}} d’étapes quand {{name}} travaille",
       hooks_other: "Intervient à {{count}} étapes quand {{name}} travaille",
       keys: "Nécessite sa propre clé ({{keys}}). Vous pourrez l’ajouter ici après l’installation.",
-      knownIssues_one: "Hermes lui connaît {{count}} problème.",
-      knownIssues_many: "Hermes lui connaît {{count}} de problèmes.",
-      knownIssues_other: "Hermes lui connaît {{count}} problèmes.",
       docs: "Lire ce qu’il fait",
       consent:
         "L’installation télécharge son code, ajoute à Hermes les paquets nécessaires et l’active pour {{name}}. Hermes le vérifie d’abord et refuse un plugin à risque.",
@@ -180,6 +176,7 @@ export const abilities: Translated = {
       installedFor: "Plugin installé. {{name}} pourra s’en servir dès son prochain message.",
       installFailed:
         "Impossible de l’installer. Hermes l’a peut-être refusé après vérification, ou le téléchargement a échoué.",
+      refused: "Installation refusée par Hermes : {{reason}}",
       tooNew: "Il demande une version d’Hermes plus récente que celle de ce serveur.",
       ownerOnly:
         "Seule la personne qui a installé Helpovi peut installer des plugins, car ils exécutent du code écrit par d’autres.",
@@ -405,10 +402,6 @@ export const abilities: Translated = {
       name: "Assistants",
       description: "Confie des parties du travail à des assistants",
     },
-    kanban: {
-      name: "Tableau",
-      description: "Prend des tâches sur le tableau et les met à jour",
-    },
     cronjob: {
       name: "Routines",
       description: "Crée et exécute des routines",
@@ -416,6 +409,11 @@ export const abilities: Translated = {
     connections: {
       name: "Connecteurs",
       description: "Utilise les services et les comptes que vous connectez",
+    },
+    mobile_device: {
+      name: "Téléphone associé",
+      description:
+        "Utilise le calendrier, les rappels, les contacts et la position d’un téléphone que vous avez associé",
     },
     x_search: {
       name: "Recherche sur X",

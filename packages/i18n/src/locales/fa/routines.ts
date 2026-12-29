@@ -336,6 +336,8 @@ export const routines: Translated = {
     ownZone: "منطقهٔ زمانی خود ربات",
     resultsTo: "مقصد نتیجه‌ها",
     alsoTo: "{{result}} و همچنین {{channels}}",
+    follows: "مهارت دنبال‌شده",
+    followsSkill: "مهارت «{{skill}}»: هر اجرا مرحله‌های آن را دنبال می‌کند و نتیجه را با آن می‌سنجد",
     watches: "زیر نظر دارد",
     watchesPage: "{{page}}. اجرا فقط وقتی این صفحه تغییر کرده باشد ربات را بیدار می‌کند.",
     runsFirst: "اول اجرا می‌شود",

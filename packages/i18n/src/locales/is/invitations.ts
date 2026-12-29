@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Valfrjálst. Aðeins þú sérð þetta.",
   bots: "Bottar sem viðkomandi fær",
   botsHint:
-    "Viðkomandi sér aðeins Bottana sem þú opnar hér. Hver og einn á sín eigin samtöl og sér ekki annarra. Með sameiginlegu spjalli les viðkomandi líka þá þræði Botta sem eru opnir öllum, frá fyrstu skilaboðum. Þú getur breytt þessu síðar í skipuritinu.",
+    "Viðkomandi sér aðeins Bottana sem þú opnar hér. Hver manneskja á sín eigin samtöl og sér ekki samtöl annarra. Eigendur geta lesið samtöl allra og það kemur fram í boðinu. Með „Sameiginleg samtöl“ les viðkomandi líka þá þræði Botta sem eru opnir öllum, frá fyrstu skilaboðum. Þú getur breytt þessu síðar í „Skipurit“.",
   newPerson: "Nýja manneskjan",
   first: "Opnast fyrst",
   theyChoose: "Viðkomandi velur",

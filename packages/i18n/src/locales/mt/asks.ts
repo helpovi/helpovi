@@ -143,7 +143,7 @@ export const asks: Translated = {
       "Jekk tgħid iva, kull Bot ikun jista’ juża din is-sentenza eżatt, u kulħadd hawn ikun jista’ jaqraha b’ismek fil-memorja komuni.",
     readersTeam:
       "Jekk tgħid iva, il-Bots tat-tim ta’ {{name}} ikunu jistgħu jużaw din is-sentenza eżatt, u min jista’ jiftaħ il-memorja ta’ dak it-tim jaqraha b’ismek.",
-    rest: "Xejn iktar minn din iċ-chat ma jmur magħha. Mingħajr risposta tibqa’ tiegħek biss.",
+    rest: "Xejn iktar minn din iċ-chat ma jmur magħha. Mingħajr tweġiba, lanqas din ma tiġi kondiviża.",
     replaces: "Tieħu post “{{text}}”.",
     contradicts: "Ma taqbilx ma’ “{{text}}”. Dik tibqa’ tgħodd sakemm jagħżel wieħed mis-sidien.",
     yes: "Iva, ixxerjaha",

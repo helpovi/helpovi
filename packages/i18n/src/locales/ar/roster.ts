@@ -38,6 +38,7 @@ export const roster: Translated = {
     empty: "لا توجد رسائل بعد",
     unreachable: "يتعذّر الوصول إلى هذا البوت",
     failed: "لم يكتمل الرد الأخير",
+    topicReply: "رد جديد في موضوع",
     carriesOn: "تم بلوغ الحد، يتابع في الساعة {{time}}",
   },
   doing: {

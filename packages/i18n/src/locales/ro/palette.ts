@@ -41,6 +41,8 @@ export const palette: Translated = {
       data: "tabele numere surse înregistrări date",
       views: "grafice tablou de bord ecran dashboard",
       apps: "aplicații instrumente programe app",
+      plugins:
+        "marketplace magazin piață hermes plugin extensii suplimente instalare eliminare șterge",
       plan: "configurare construire structură ciornă plan",
       templates: "gata de folosit exemple început șabloane",
       usage: "tokenuri cost pe tip de muncă de văzut consum săptămână de săptămână",

@@ -252,9 +252,10 @@ export const desktop: Translated = {
     ask: "Trid tħalli lill-Bot {{name}} jaħdem fuq dan il-kompjuter?",
     workspace: "Spazju tax-xogħol: {{host}}",
     meaning:
-      "Meta tikteb lil dan il-Bot minn din l-app, jista’ jħaddem kmandi hawn, u jaqra, jibdel u jħassar il-fajls tiegħek. Dak li jaqra jintbagħat lill-ispazju tax-xogħol u lill-mudell tal-AI li juża l-Bot. Helpovi jistaqsik darba għal kull Bot.",
+      "Meta tikteb lil dan il-Bot minn din l-app, jista’ jħaddem kmandi hawn u jaqra, jibdel u jħassar il-fajls tiegħek. Dak li jaqra jmur fl-ispazju tax-xogħol u fil-mudell tal-AI li juża l-Bot. Helpovi jistaqsi darba għal kull Bot, jew qatt iktar jekk tħalli lil kull Bot.",
     first: "L-ewwel kmand: {{command}}",
     allow: "Ħalli",
+    allowEvery: "Ħalli lil kull Bot",
     refuse: "Tħallix",
   },
   work: {
@@ -270,6 +271,7 @@ export const desktop: Translated = {
       "Il-Bots ta’ {{host}} ma jistgħux jaħdmu hawn, għax l-indirizz tiegħu jibda b’http u ma jurix żgur liema kompjuter qed jirrispondi. Żid l-ispazju tax-xogħol b’indirizz li jibda b’https.",
     away: "{{host}} mhux qed jirrispondi, jew ħriġt mill-kont. Għalhekk, bħalissa l-Bots tiegħu ma jistgħu jagħmlu xejn hawn.",
     unnamed: "Bot b’isem mhux magħruf",
+    every: "Kull Bot ieħor",
     allowed: "Il-Bot {{name}} jista’ jaħdem fuq dan il-kompjuter",
     ran: "Kmandi minn mindu nfetaħ Helpovi",
     nothing: "L-ebda Bot ma ħaddem xejn hawn.",

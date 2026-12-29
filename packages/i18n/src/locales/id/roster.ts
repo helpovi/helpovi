@@ -33,6 +33,7 @@ export const roster: Translated = {
     empty: "Belum ada pesan",
     unreachable: "Tidak bisa terhubung ke Bot ini",
     failed: "Balasan terakhir tidak selesai",
+    topicReply: "Ada balasan baru di sebuah topik",
     carriesOn: "Mencapai batas, lanjut pukul {{time}}",
   },
   doing: {

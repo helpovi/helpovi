@@ -8,6 +8,7 @@ import { invitations } from "./invitations";
 import { errors } from "./errors";
 import { connections } from "./connections";
 import { apps } from "./apps";
+import { plugins } from "./plugins";
 import { passwords } from "./passwords";
 import { roster } from "./roster";
 import { shell } from "./shell";
@@ -75,6 +76,7 @@ export const nb = {
   errors,
   connections,
   apps,
+  plugins,
   passwords,
   roster,
   shell,

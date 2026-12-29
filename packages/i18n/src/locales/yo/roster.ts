@@ -33,6 +33,7 @@ export const roster: Translated = {
     empty: "Kò tíì sí àtẹ̀jíṣẹ́",
     unreachable: "Bot yìí kò ṣeé kàn sí",
     failed: "Èsì tó kẹ́yìn kò parí",
+    topicReply: "Èsì tuntun nínú àkòrí kan",
     carriesOn: "Ó ti dé ààlà, á tẹ̀síwájú ní {{time}}",
   },
   doing: {

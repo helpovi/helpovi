@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Nem kötelező. Csak te látod.",
   bots: "Botok ennek az embernek",
   botsHint:
-    "Csak azokat a Botokat látja, amelyeket itt megnyitsz. Mindenkinek saját csevegései vannak: másokét nem látja. A közös csevegés jogával a Bot mindenki számára nyitott témáit is olvassa, az első üzenettől. Ezt később a csapatfelépítés oldalon módosíthatod.",
+    "Csak azokat a Botokat látja, amelyeket itt megnyitsz. Mindenkinek saját csevegései vannak, és másokét nem látja. A tulajdonosok mindenki csevegéseit olvashatják, és ezt a meghívó is leírja. A közös csevegés jogával a Bot mindenki számára nyitott témáit is olvassa, az első üzenettől. Ezt később a csapatfelépítés oldalon módosíthatod.",
   newPerson: "Az új ember",
   first: "Ez nyílik meg először",
   theyChoose: "Ő választ",

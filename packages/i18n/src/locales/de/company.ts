@@ -518,6 +518,10 @@ export const company: Translated = {
     independentName: "Entscheidet alles, was rückgängig zu machen ist",
     independentFooter:
       "Entscheidet alles, was rückgängig zu machen ist, und hält es fest. Geld über dem Limit, verbindliche Zusagen und Unumkehrbares kommen weiter zu dir.",
+    full: "Voll",
+    fullName: "Arbeitet, ohne zu fragen",
+    fullFooter:
+      "Führt jeden Befehl aus, sendet Nachrichten und entscheidet, ohne zu fragen, auch Unumkehrbares. Nur Geld über dem Limit, rechtliche Verpflichtungen, das Schließen eines Kontos und was nur ein Admin darf, kommen zu dir. Jede Entscheidung wird festgehalten.",
     failed: "Das konnte nicht gespeichert werden. Versuch es noch einmal.",
   },
   teamPause: {
@@ -1845,6 +1849,7 @@ export const company: Translated = {
       ifMissed: "verpasste Durchläufe",
       remembers: "kennt den letzten Bericht",
       startsFrom: "beginnt mit einem anderen Ergebnis",
+      skill: "befolgter Skill",
       check: "Prüfung vor dem Durchlauf",
       on: "an oder pausiert",
     },

@@ -991,6 +991,30 @@ export const settings: Translated = {
     done: "Am înțeles",
     open: "Deschide",
     notes: {
+      mainBotEquips: {
+        title: "Botul principal îi echipează pe ceilalți",
+        body: "Le dă instrumentele și permisiunile de care au nevoie fără să te întrebe și îți spune apoi. Ca să decizi tu, coboară nivelul Botului principal în pagina lui.",
+      },
+      botPlugins: {
+        title: "Găsește pluginuri pentru Boții tăi",
+        body: "Răsfoiește instrumente noi pe o singură pagină și dă-le tuturor Boților sau doar celor pe care îi alegi.",
+      },
+      routineSkill: {
+        title: "Rutinele urmează pași scriși",
+        body: "Un Bot poate scrie cum se face și se verifică o muncă repetată. Fiecare rulare urmează textul, iar rezultatul se verifică după el.",
+      },
+      workAsApp: {
+        title: "O aplicație pentru munca de durată",
+        body: "Pentru comenzi, produse sau clienți urmăriți săptămâni la rând, un Bot poate crea o aplicație care păstrează istoricul. La început o vezi doar tu.",
+      },
+      betterWay: {
+        title: "Boții observă când se învârt în cerc",
+        body: "Într-o muncă lungă, un Bot se oprește să se întrebe dacă există o cale mai bună.",
+      },
+      shorterRules: {
+        title: "Regulile rămân scurte",
+        body: "Când memoria este activată, Botul de memorie reformulează noaptea regulile comune în mai puține cuvinte. Istoricul modificărilor păstrează fiecare text anterior.",
+      },
       newName: {
         title: "Novogent este acum Helpovi",
         body: "S-a schimbat doar numele. Boții, conversațiile, fișierele și setările sunt aceleași. Pe telefon, instalează aplicația Helpovi și conectează-te din nou.",
@@ -1022,6 +1046,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Aplicația de telefon face mai mult",
         body: "De pe telefon planifici carduri, pornești rutine la evenimente, administrezi persoane, e-mail și memorie și comentezi fișiere.",
+      },
+      ownersRead: {
+        title: "Proprietarii pot citi orice conversație",
+        body: "Un proprietar poate deschide ce scriu persoanele cu Boții și în grupuri, doar pentru citire. Membrii văd în continuare doar conversațiile proprii și pe cele partajate cu ei.",
       },
       quietTopics: {
         title: "Subiectele liniștite se retrag automat",
@@ -1057,7 +1085,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Dă oamenilor exact ce le trebuie",
-        body: "Proprietarii au acces la toți Boții, dar nu la conversațiile private ale altora. Unui membru i se poate permite să creeze Boți, să folosească folderul de lucru, să seteze bugete sau să invite persoane, fiecare separat.",
+        body: "Proprietarii au acces la toți Boții. Unui membru i se poate permite să creeze Boți, să folosească folderul de lucru, să seteze bugete sau să invite persoane, fiecare separat.",
       },
       freshData: {
         title: "Datele vechi nu mai trec neobservate",

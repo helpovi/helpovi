@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "Ende asnjë mesazh",
     unreachable: "Ky Bot nuk përgjigjet",
     failed: "Përgjigjja e fundit nuk mbaroi",
+    topicReply: "Përgjigje e re në një temë",
     carriesOn: "Kufiri u arrit, vazhdon në orën {{time}}",
   },
   doing: {

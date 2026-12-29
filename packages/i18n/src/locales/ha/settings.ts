@@ -976,6 +976,30 @@ export const settings: Translated = {
     done: "Na gane",
     open: "Buɗe",
     notes: {
+      mainBotEquips: {
+        title: "Babban Bot ɗinku yana ba sauran Bots kayan aiki",
+        body: "Yana ba su kayan aiki da izinin da aikinsu ke buƙata ba tare da tambayarku ba, sannan ya faɗa muku. Idan kuna son yanke shawara da kanku, ku rage matakin babban Bot a shafinsa.",
+      },
+      botPlugins: {
+        title: "Nemo plugins ga Bots ɗinku",
+        body: "Ku duba sababbin kayan aiki a shafi ɗaya, ku ba kowane Bot ko waɗanda kuka zaɓa kaɗai.",
+      },
+      routineSkill: {
+        title: "Ayyukan kullum na bin rubutattun matakai",
+        body: "Bot na iya rubuta yadda ake yin aikin da ake maimaitawa da yadda ake duba shi. Kowace gudanarwa na bin sa, kuma ana duba sakamako da shi.",
+      },
+      workAsApp: {
+        title: "Manhaja don aikin da ke ci gaba",
+        body: "Don odoji, kayayyaki ko kwastomomin da yake bibiya tsawon makonni, Bot na iya gina manhajar da ke ajiye tarihi. Da farko ku kaɗai ke ganin ta.",
+      },
+      betterWay: {
+        title: "Bots na lura idan suna zagaye wuri ɗaya",
+        body: "A cikin dogon aiki, Bot na tsayawa ya tambayi kansa ko akwai hanya mafi kyau.",
+      },
+      shorterRules: {
+        title: "Ƙa’idoji na zama gajeru",
+        body: "Idan ƙwaƙwalwa a kunne take, Bot ɗin ƙwaƙwalwa na gajarta ƙa’idojin tarayya da dare. Tarihin canje-canje na ajiye kowane rubutu na baya.",
+      },
       newName: {
         title: "Yanzu Novogent ya zama Helpovi",
         body: "Suna ne kawai ya canza. Bots ɗinku, hirarraki, fayiloli da saituna duk suna nan yadda suke. A waya, ku girka manhajar Helpovi ku sake shiga.",
@@ -1007,6 +1031,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Manhajar waya tana yin ƙari",
         body: "Daga wayarku ku tsara katuna, ku fara ayyukan kullum ta abubuwan da suka faru, ku kula da mutane, imel da ƙwaƙwalwa, ku kuma yi sharhi a kan fayiloli.",
+      },
+      ownersRead: {
+        title: "Masu mallaka na iya karanta kowace hira",
+        body: "Mai mallaka na iya buɗe abin da mutane ke rubutawa ga Bots da cikin rukunoni, amma karantawa kawai. Mambobi har yanzu suna ganin hirarrakinsu da waɗanda aka raba da su kaɗai.",
       },
       quietTopics: {
         title: "Batutuwan da suka yi shiru na adana kansu",
@@ -1042,7 +1070,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Ku ba mutane daidai abin da suke buƙata",
-        body: "Masu mallaka na isa ga kowane Bot, amma ba tattaunawar sirri ta wasu ba. Ana iya ba mamba izinin ƙirƙirar Bots, amfani da foldar aiki, saita kasafin kuɗi ko gayyatar mutane, kowanne shi kaɗai.",
+        body: "Masu mallaka na kaiwa ga kowane Bot. Ana iya barin mamba ya ƙirƙiri Bots, ya yi amfani da foldar aiki, ya saita kasafin kuɗi ko ya gayyaci mutane, kowanne shi kaɗai.",
       },
       freshData: {
         title: "Tsofaffin bayanai ba sa wucewa ba a gani ba",

@@ -988,6 +988,30 @@ export const settings: Translated = {
     done: "Nimeelewa",
     open: "Fungua",
     notes: {
+      mainBotEquips: {
+        title: "Bot wako mkuu anawapa Bot wengine vifaa",
+        body: "Huwapa zana na ruhusa ambazo kazi yao inahitaji bila kukuuliza, kisha hukuambia. Ili uamue mwenyewe, punguza kiwango cha Bot mkuu kwenye ukurasa wake.",
+      },
+      botPlugins: {
+        title: "Tafuta plugin kwa Bot wako",
+        body: "Vinjari zana mpya kwenye ukurasa mmoja na uwape Bot wote au wale tu unaowachagua.",
+      },
+      routineSkill: {
+        title: "Taratibu hufuata hatua zilizoandikwa",
+        body: "Bot anaweza kuandika jinsi kazi inayojirudia inavyofanywa na kukaguliwa. Kila mara ya kuiendesha huufuata, na matokeo hukaguliwa kulingana nao.",
+      },
+      workAsApp: {
+        title: "Programu kwa kazi inayoendelea",
+        body: "Kwa maagizo, bidhaa au wateja anaofuatilia kwa wiki nyingi, Bot anaweza kuunda programu inayotunza historia. Mwanzoni ni wewe tu unayeiona.",
+      },
+      betterWay: {
+        title: "Bot hutambua wanapozunguka bila kusonga",
+        body: "Katika kazi ndefu, Bot husimama na kujiuliza kama kuna njia bora.",
+      },
+      shorterRules: {
+        title: "Kanuni zinabaki fupi",
+        body: "Kumbukumbu ikiwa imewashwa, Bot wa kumbukumbu hufupisha kanuni za pamoja usiku. Historia ya mabadiliko hutunza kila maandishi ya awali.",
+      },
       newName: {
         title: "Novogent sasa ni Helpovi",
         body: "Ni jina tu lililobadilika. Bot wako, magumzo, faili na mipangilio ni vilevile. Kwenye simu, sakinisha programu ya Helpovi na uingie tena.",
@@ -1019,6 +1043,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Programu ya simu inafanya mengi zaidi",
         body: "Panga kadi, anzisha taratibu kwa matukio, dhibiti watu, barua pepe na kumbukumbu, na uandike maoni kwenye faili ukiwa kwenye simu yako.",
+      },
+      ownersRead: {
+        title: "Wamiliki wanaweza kusoma kila gumzo",
+        body: "Mmiliki anaweza kufungua wanachoandika watu kwa Bot na kwenye vikundi, na kusoma tu. Wanachama bado wanaona magumzo yao wenyewe na yale waliyoshirikiwa tu.",
       },
       quietTopics: {
         title: "Mada zilizo kimya hujiweka kwenye nyaraka",
@@ -1054,7 +1082,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Wape watu wanachohitaji hasa",
-        body: "Wamiliki hufikia kila Bot, lakini si mazungumzo ya faragha ya watu wengine. Mwanachama anaweza kuruhusiwa kuunda Bot, kutumia folda ya kazi, kuweka bajeti au kualika watu, kila moja peke yake.",
+        body: "Wamiliki wanawafikia Bot wote. Mwanachama anaweza kuruhusiwa kuunda Bot, kutumia folda ya kazi, kuweka bajeti au kualika watu, kila ruhusa peke yake.",
       },
       freshData: {
         title: "Data ya zamani haipiti tena bila kuonekana",

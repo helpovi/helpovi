@@ -319,6 +319,9 @@ export const routines: Translated = {
     ownZone: "Zona waktu Bot sendiri",
     resultsTo: "Hasil dikirim ke",
     alsoTo: "{{result}}, dan {{channels}}",
+    follows: "Mengikuti",
+    followsSkill:
+      "Keahlian “{{skill}}”: setiap kali berjalan, langkahnya diikuti dan hasilnya diperiksa dengannya",
     watches: "Memantau",
     watchesPage: "{{page}}. Bot hanya dibangunkan jika halaman ini berubah.",
     runsFirst: "Dijalankan lebih dulu",

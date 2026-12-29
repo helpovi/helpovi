@@ -542,6 +542,10 @@ export const company: Translated = {
     independentName: "Decide tot ce se poate anula",
     independentFooter:
       "Decide tot ce se poate anula și consemnează. Banii peste limită, angajamentele obligatorii și ce nu se poate anula ajung tot la tine.",
+    full: "Complet",
+    fullName: "Lucrează fără să întrebe",
+    fullFooter:
+      "Rulează orice comandă, trimite mesaje și decide fără să întrebe, inclusiv ce nu se poate anula. La tine ajung doar banii peste limită, angajamentele legale, închiderea unui cont și ce poate face numai un proprietar. Fiecare decizie rămâne consemnată.",
     failed: "Nu s-a putut salva. Încearcă din nou.",
   },
   teamPause: {
@@ -1895,6 +1899,7 @@ export const company: Translated = {
       ifMissed: "rulări ratate",
       remembers: "își știe ultimul raport",
       startsFrom: "pornește de la alt rezultat",
+      skill: "competența urmată",
       check: "verificare înainte de rulare",
       on: "pornită sau pe pauză",
     },

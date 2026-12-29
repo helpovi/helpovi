@@ -409,6 +409,9 @@ export const routines: Translated = {
     ownZone: "Crios ama an Bhot féin",
     resultsTo: "Téann na torthaí chuig",
     alsoTo: "{{result}}, agus {{channels}}",
+    follows: "Leanann sé",
+    followsSkill:
+      "An scil “{{skill}}”: leanann gach rith a céimeanna agus seiceálann sé an toradh dá réir",
     watches: "Ag faire ar",
     watchesPage: "{{page}}. Ní dhúisíonn rith an Bot ach nuair atá athrú ar an leathanach seo.",
     runsFirst: "Ritear ar dtús",

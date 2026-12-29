@@ -508,6 +508,10 @@ export const company: Translated = {
     independentName: "Bestemmer alt, der kan fortrydes",
     independentFooter:
       "Bestemmer alt, der kan fortrydes, og noterer det. Penge over grænsen, bindende løfter og det, der ikke kan fortrydes, kommer stadig til dig.",
+    full: "Fuld",
+    fullName: "Arbejder uden at spørge",
+    fullFooter:
+      "Kører alle kommandoer, sender beskeder og bestemmer uden at spørge, også det, der ikke kan fortrydes. Kun penge over grænsen, juridiske forpligtelser, lukning af en konto og det, kun en ejer må gøre, kommer til dig. Alle beslutninger bliver noteret.",
     failed: "Det kunne ikke gemmes. Prøv igen.",
   },
   teamPause: {
@@ -1796,6 +1800,7 @@ export const company: Translated = {
       ifMissed: "missede kørsler",
       remembers: "kender sin seneste rapport",
       startsFrom: "starter fra et andet resultat",
+      skill: "færdighed, der følges",
       check: "tjek før kørslen",
       on: "slået til eller på pause",
     },

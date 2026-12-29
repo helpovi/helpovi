@@ -107,6 +107,18 @@ export const lessons: Translated = {
       left: "Nahrávka je pořád v Souborech, mezi nahranými soubory Bota. Až ji nebudete potřebovat, smažte ji tam.",
     },
   },
+  gaps: {
+    title: "Co Botovi {{name}} chybělo",
+    hint: "Zapsáno během práce pro vás. Tento seznam vidíte jen vy.",
+    times_one: "Chybělo jednou",
+    times_few: "Chybělo {{count}}krát",
+    times_many: "Chybělo {{count}}krát",
+    times_other: "Chybělo {{count}}krát",
+    teach: "Naučit",
+    drop: "Není potřeba: {{subject}}",
+    dropped: "Odebráno ze seznamu.",
+    failed: "Seznam se nepodařilo změnit. Zkuste to znovu.",
+  },
   difference: {
     title: "Co se změnilo",
     files: "Zapsané nebo odebrané soubory: {{files}}",

@@ -334,6 +334,9 @@ export const routines: Translated = {
     ownZone: "A Bot saját időzónája",
     resultsTo: "Hová érkezik az eredmény",
     alsoTo: "{{result}}, továbbá {{channels}}",
+    follows: "Ezt követi",
+    followsSkill:
+      "A „{{skill}}” készség: minden futás ennek a lépéseit követi, és ez alapján ellenőrzi az eredményt",
     watches: "Figyelt oldal",
     watchesPage: "{{page}}. A futás csak akkor ébreszti a Botot, ha ez az oldal megváltozott.",
     runsFirst: "Előbb ez fut le",

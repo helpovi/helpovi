@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "töflur tölur heimildir færslur",
       views: "línurit mælaborð skjár",
       apps: "forrit verkfæri tölvuforrit",
+      plugins: "markaðstorg verslun búð hermes viðbætur plugin viðbót setja upp fjarlægja",
       plan: "uppsetning byggja skipulag drög",
       templates: "tilbúið sniðmát dæmi byrja",
       usage: "token kostnaður eftir tegund vinnu þarf að skoða viku fyrir viku",

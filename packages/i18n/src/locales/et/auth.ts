@@ -18,7 +18,8 @@ export const auth: Translated = {
     "Installimise lõpus näidatud kood või konteineri puhul HELPOVI_OWNER_CODE väärtus.",
   ownerCodeMissing: "Sisesta seadistuskood",
   invitedTitle: "Oled kutsutud",
-  invitedIntro: "Loo konto, et selle tööruumi Botidega koos töötada.",
+  invitedIntro:
+    "Loo konto, et selle tööruumi Botidega koos töötada. Omanikud saavad lugeda, mida sa neile kirjutad.",
   createAccount: "Loo konto",
   toSignIn: "Mine sisse logima",
   unreachable: "Helpoviga ei saa praegu ühendust.",

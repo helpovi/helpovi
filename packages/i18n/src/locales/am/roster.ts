@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "እስካሁን ምንም መልዕክት የለም",
     unreachable: "ከዚህ ቦት ጋር መገናኘት አልተቻለም",
     failed: "የመጨረሻው ምላሽ አልተጠናቀቀም",
+    topicReply: "በአንድ ርዕስ ውስጥ አዲስ ምላሽ",
     carriesOn: "ገደቡ ላይ ተደርሷል፣ በ{{time}} ይቀጥላል",
   },
   doing: {

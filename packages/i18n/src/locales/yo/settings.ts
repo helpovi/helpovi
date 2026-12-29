@@ -951,6 +951,30 @@ export const settings: Translated = {
     done: "Ó yé mi",
     open: "Ṣí i",
     notes: {
+      mainBotEquips: {
+        title: "Bot gbòógì rẹ ń pèsè irinṣẹ́ fún àwọn Bot yòókù",
+        body: "Ó ń fún wọn ní irinṣẹ́ àti ìyọ̀ǹda tí iṣẹ́ wọn nílò láìbéèrè lọ́wọ́ rẹ, á sì sọ fún ọ lẹ́yìn náà. Láti pinnu fúnra rẹ, dín ipele Bot gbòógì kù lórí ojú ìwé rẹ̀.",
+      },
+      botPlugins: {
+        title: "Wá plugin fún àwọn Bot rẹ",
+        body: "Wo irinṣẹ́ tuntun lórí ojú ìwé kan, kí o sì fún gbogbo Bot tàbí àwọn tí o yàn nìkan.",
+      },
+      routineSkill: {
+        title: "Iṣẹ́ déédéé ń tẹ̀lé ìgbésẹ̀ tí a kọ",
+        body: "Bot lè kọ bí a ṣe ń ṣe iṣẹ́ tó ń tún ara rẹ̀ ṣe àti bí a ṣe ń yẹ̀ ẹ́ wò sílẹ̀. Ìgbà kọ̀ọ̀kan tó bá ṣiṣẹ́ ló ń tẹ̀lé e, a sì fi ń yẹ àbájáde wò.",
+      },
+      workAsApp: {
+        title: "Áàpù fún iṣẹ́ tó ń bá a lọ",
+        body: "Fún ìbéèrè ọjà, ọjà tàbí oníbàárà tó ń tẹ̀lé fún ọ̀pọ̀ ọ̀sẹ̀, Bot lè kọ́ áàpù tó ń tọ́jú ìtàn náà. Ní ìbẹ̀rẹ̀, ìwọ nìkan lo máa rí i.",
+      },
+      betterWay: {
+        title: "Àwọn Bot ń mọ̀ tí wọ́n bá ń yí po lójú kan",
+        body: "Nínú iṣẹ́ gígùn, Bot máa dúró láti bi ara rẹ̀ bóyá ọ̀nà tó dára jù wà.",
+      },
+      shorterRules: {
+        title: "Àwọn òfin ń wà ní kúkurú",
+        body: "Tí ìrántí bá wà ní títàn, Bot ìrántí máa ń sọ àwọn òfin àjọpín di kúkurú ní alẹ́. Àkọsílẹ̀ àyípadà ń tọ́jú gbogbo ọ̀rọ̀ ti tẹ́lẹ̀.",
+      },
       newName: {
         title: "Novogent ti di Helpovi báyìí",
         body: "Orúkọ nìkan ló yí padà. Àwọn Bot, ìtàkùrọ̀sọ, fáìlì àti ààtò rẹ kò yí padà. Lórí fóònù, fi áàpù Helpovi sórí ẹ̀rọ kí o sì tún wọlé.",
@@ -982,6 +1006,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Áàpù fóònù ń ṣe púpọ̀ sí i",
         body: "Láti fóònù rẹ, ṣètò àkókò káàdì, bẹ̀rẹ̀ iṣẹ́ déédéé nípa ìṣẹ̀lẹ̀, ṣàkóso èèyàn, ímeèlì àti ìrántí, kí o sì kọ èrò rẹ lórí fáìlì.",
+      },
+      ownersRead: {
+        title: "Àwọn olùdarí lè ka gbogbo ìtàkùrọ̀sọ",
+        body: "Olùdarí lè ṣí ohun tí àwọn èèyàn ń kọ sí àwọn Bot àti nínú ẹgbẹ́, kó sì kà á nìkan. Àwọn ọmọ ẹgbẹ́ ṣì ń rí ìtàkùrọ̀sọ tiwọn àti èyí tí a pín pẹ̀lú wọn nìkan.",
       },
       quietTopics: {
         title: "Àkòrí tó dákẹ́ ń kó ara rẹ̀ sí àká",
@@ -1017,7 +1045,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Fún àwọn èèyàn ní ohun tí wọ́n nílò gan-an",
-        body: "Olùdarí lè dé ọ̀dọ̀ gbogbo Bot, àmọ́ kò lè ka ìtàkùrọ̀sọ ìkọ̀kọ̀ àwọn ẹlòmíràn. O lè gba ọmọ ẹgbẹ́ láàyè láti ṣẹ̀dá Bot, lo fódà iṣẹ́, ṣètò ìṣúná tàbí pe èèyàn wá, ọ̀kọ̀ọ̀kan lọ́tọ̀.",
+        body: "Àwọn olùdarí lè dé ọ̀dọ̀ gbogbo Bot. A lè gba ọmọ ẹgbẹ́ láàyè láti ṣẹ̀dá Bot, lo fódà iṣẹ́, ṣètò ìṣúná tàbí pe èèyàn wá, ọ̀kọ̀ọ̀kan lọ́tọ̀ọ̀tọ̀.",
       },
       freshData: {
         title: "Dátà àtijọ́ kì í kọjá láìsí ẹni tó rí i mọ́",

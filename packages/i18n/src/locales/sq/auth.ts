@@ -18,7 +18,8 @@ export const auth: Translated = {
   ownerCodeHint: "Kodi që u shfaq në fund të instalimit, ose HELPOVI_OWNER_CODE në një kontejner.",
   ownerCodeMissing: "Shkruaj kodin e konfigurimit",
   invitedTitle: "Ke një ftesë",
-  invitedIntro: "Krijo një llogari për të punuar me Botët e kësaj hapësire pune.",
+  invitedIntro:
+    "Krijo një llogari për të punuar me Botët e kësaj hapësire pune. Pronarët e saj mund të lexojnë atë që u shkruan.",
   createAccount: "Krijo llogarinë",
   toSignIn: "Shko te hyrja",
   unreachable: "Helpovi nuk përgjigjet tani.",

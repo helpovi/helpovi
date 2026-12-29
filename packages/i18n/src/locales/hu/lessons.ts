@@ -96,6 +96,16 @@ export const lessons: Translated = {
       left: "A felvétel még a „Fájlok” között van, a Bot uploads mappájában. Ha már nem kell, ott töröld.",
     },
   },
+  gaps: {
+    title: "Amit {{name}} nem tudott",
+    hint: "Akkor jegyezte fel, amikor neked dolgozott. Ezt a listát csak te látod.",
+    times_one: "Egyszer hiányzott",
+    times_other: "{{count}} alkalommal hiányzott",
+    teach: "Tanítás",
+    drop: "Nem szükséges: {{subject}}",
+    dropped: "Levéve a listáról.",
+    failed: "Nem sikerült módosítani a listát. Próbáld újra.",
+  },
   difference: {
     title: "Mi változott",
     files: "Ezeket a fájlokat írta vagy törölte: {{files}}",

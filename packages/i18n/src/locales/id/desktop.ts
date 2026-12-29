@@ -233,9 +233,10 @@ export const desktop: Translated = {
     ask: "Izinkan {{name}} bekerja di komputer ini?",
     workspace: "Ruang kerja: {{host}}",
     meaning:
-      "Saat Anda mengirim pesan ke Bot ini dari aplikasi ini, Bot bisa menjalankan perintah di sini serta membaca, mengubah, dan menghapus file Anda. Apa pun yang dibaca Bot dikirim ke ruang kerja dan ke model AI yang dipakainya. Helpovi menanyakannya sekali untuk setiap Bot.",
+      "Saat Anda mengirim pesan ke Bot ini dari aplikasi ini, Bot bisa menjalankan perintah di sini serta membaca, mengubah, dan menghapus file Anda. Apa pun yang dibaca Bot dikirim ke ruang kerja dan ke model AI yang dipakainya. Helpovi menanyakannya sekali untuk setiap Bot, atau tidak lagi jika Anda mengizinkan semua Bot.",
     first: "Perintah pertama: {{command}}",
     allow: "Izinkan",
+    allowEvery: "Izinkan semua Bot",
     refuse: "Jangan izinkan",
   },
   work: {
@@ -251,6 +252,7 @@ export const desktop: Translated = {
       "Bot dari {{host}} tidak bisa bekerja di sini karena alamatnya diawali http, sehingga tidak bisa dipastikan komputer mana yang merespons. Tambahkan ruang kerja itu dengan alamat yang diawali https.",
     away: "{{host}} tidak merespons atau Anda sudah keluar dari akun, jadi saat ini Bot-nya tidak bisa melakukan apa pun di sini.",
     unnamed: "Bot yang namanya tidak diketahui",
+    every: "Semua Bot lainnya",
     allowed: "{{name}} boleh bekerja di komputer ini",
     ran: "Perintah sejak Helpovi dibuka",
     nothing: "Belum ada Bot yang menjalankan apa pun di sini.",

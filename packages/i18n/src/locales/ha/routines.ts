@@ -334,6 +334,9 @@ export const routines: Translated = {
     ownZone: "Yankin lokacin Bot ɗin",
     resultsTo: "Inda sakamako ke zuwa",
     alsoTo: "{{result}}, da kuma {{channels}}",
+    follows: "Yana bin",
+    followsSkill:
+      "Ƙwarewar “{{skill}}”: kowace gudanarwa na bin matakanta kuma tana duba sakamako da ita",
     watches: "Abin da yake sa ido a kai",
     watchesPage: "{{page}}. Gudanarwa na tayar da Bot ne kawai idan wannan shafin ya canza.",
     runsFirst: "Abin da ke fara gudana",

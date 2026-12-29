@@ -148,11 +148,10 @@ export const abilities: Translated = {
       subtitle:
         "Hermesのカタログにあるプラグインです。それぞれが{{name}}と同じアクセス権で、サーバー上で独自のコードを実行します。",
       search: "プラグインを検索",
-      hint: "「カレンダー」や「請求書」など、してほしいことで検索してください。",
+      hint: "カタログは英語なので、「calendar」や「invoice」のように英語で検索してください。",
       searching: "検索中…",
       searchFailed: "現在、検索できません。もう一度お試しください。",
       noMatch: "「{{query}}」に一致するものはありません。",
-      installed: "インストール済み",
       back: "検索結果",
       by: "作成者: {{maintainer}}",
       version: "バージョン{{version}}",
@@ -160,7 +159,6 @@ export const abilities: Translated = {
       tools_other: "{{count}}個のツール: {{tools}}",
       hooks_other: "{{name}}の作業中、{{count}}か所で処理に加わります",
       keys: "専用のキー（{{keys}}）が必要です。インストール後にここで追加できます。",
-      knownIssues_other: "Hermesによると、既知の問題が{{count}}件あります。",
       docs: "説明を読む",
       consent:
         "インストールすると、コードをダウンロードし、必要なパッケージをHermesに追加して、{{name}}でオンにします。先にHermesがチェックし、危険なものは拒否します。",
@@ -169,6 +167,7 @@ export const abilities: Translated = {
       installedFor: "インストールしました。{{name}}は次のメッセージから使えます。",
       installFailed:
         "インストールできませんでした。Hermesがチェックで拒否したか、ダウンロードに失敗した可能性があります。",
+      refused: "Hermesがインストールしませんでした: {{reason}}",
       tooNew: "このサーバーのHermesより新しいバージョンが必要です。",
       ownerOnly:
         "プラグインはほかの人が書いたコードを実行します。そのため、インストールできるのはHelpoviをセットアップした人だけです。",
@@ -384,10 +383,6 @@ export const abilities: Translated = {
       name: "ヘルパー",
       description: "作業の一部をヘルパーに任せます",
     },
-    kanban: {
-      name: "ボード",
-      description: "ボードのタスクを引き受け、更新します",
-    },
     cronjob: {
       name: "ルーティン",
       description: "ルーティンを作成して実行します",
@@ -395,6 +390,11 @@ export const abilities: Translated = {
     connections: {
       name: "連携",
       description: "連携したサービスやアカウントを使います",
+    },
+    mobile_device: {
+      name: "ペアリングしたスマートフォン",
+      description:
+        "ペアリングしたスマートフォンのカレンダー、リマインダー、連絡先、位置情報を使います",
     },
     x_search: {
       name: "Xの検索",

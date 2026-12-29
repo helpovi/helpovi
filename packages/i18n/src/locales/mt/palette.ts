@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "tabelli numri sorsi rekords data tables records",
       views: "graffs dashboard skrin charts views",
       apps: "applikazzjonijiet għodod programmi apps tools programs",
+      plugins: "suq ħanut hermes plugins estensjonijiet add-ons installa neħħi marketplace store",
       plan: "issettjar ibni struttura abbozz plan setup draft",
       templates: "lesti eżempji ibda templates examples",
       usage: "tokens spiża tip ta’ xogħol agħti ħarsa usage cost ġimgħa b’ġimgħa",

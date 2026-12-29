@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Valikuline. Seda näed ainult sina.",
   bots: "Botid selle inimese jaoks",
   botsHint:
-    "Ta näeb ainult neid Botte, mille siin avad. Igal inimesel on oma vestlused: kellegi teise omi talle ei näidata. „Jagatud vestlustega“ loeb ta ka Boti kõigile avatud teemasid alates esimesest sõnumist. Saad seda hiljem lehel „Struktuur“ muuta.",
+    "Ta näeb ainult neid Botte, mille siin avad. Igal inimesel on oma vestlused ja teiste omi ta ei näe. Omanikud saavad lugeda kõigi vestlusi ja kutses on see kirjas. „Jagatud vestlustega“ loeb ta ka Boti kõigile avatud teemasid alates esimesest sõnumist. Saad seda hiljem lehel „Struktuur“ muuta.",
   newPerson: "Uus inimene",
   first: "Esimesena avaneb",
   theyChoose: "Valib ise",

@@ -383,6 +383,9 @@ export const routines: Translated = {
     ownZone: "Własna strefa czasowa Bota",
     resultsTo: "Dokąd trafiają wyniki",
     alsoTo: "{{result}} oraz {{channels}}",
+    follows: "Trzyma się",
+    followsSkill:
+      "Umiejętność „{{skill}}”: każde uruchomienie idzie jej krokami i według niej sprawdza wynik",
     watches: "Obserwuje",
     watchesPage: "{{page}}. Uruchomienie budzi Bota tylko, gdy ta strona się zmieniła.",
     runsFirst: "Najpierw uruchamia",

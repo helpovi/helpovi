@@ -54,7 +54,7 @@ export const groups: Translated = {
   readers: {
     title: "Hver les þennan þráð?",
     legend: "Hver les hann",
-    onlyYou: "Aðeins þú lest þetta",
+    onlyYou: "Aðeins þú og eigendurnir lesa þetta",
     keep: "Halda honum fyrir mig",
     short: {
       me: "Aðeins ég",
@@ -67,9 +67,9 @@ export const groups: Translated = {
       everyone: "Allir sem mega deila þessum Botta",
     },
     note: {
-      me: "Enginn annar les þína eigin þræði, ekki einu sinni eigandi vinnusvæðisins.",
+      me: "Þínum eigin þráðum er ekki deilt með hinum. Eigendur vinnusvæðisins geta lesið þá, eins og öll samtöl hér.",
       everyone:
-        "Allir sem mega deila þessum Botta lesa og skrifa hér. Þeir sem fá aðganginn síðar bætast líka við og lesa allt frá fyrstu skilaboðum.",
+        "Allir sem mega deila þessum Botta lesa og skrifa hér. Þeir sem fá hann síðar bætast líka við og lesa allt frá fyrstu skilaboðum. Eigendur vinnusvæðisins geta líka lesið þetta.",
     },
   },
   people: {
@@ -85,9 +85,10 @@ export const groups: Translated = {
     readBy: "Lesendur: {{names}}",
     host: "Hóf samtalið",
     readByEveryone: "Lesendur: {{names}} og þeir sem bætast við síðar",
-    footer: "Sá sem byrjaði samtalið getur bætt við fólki. Það les allt samtalið.",
+    footer:
+      "Sá sem hóf samtalið getur bætt fólki við. Það les allt. Eigendur vinnusvæðisins geta líka lesið það.",
     footerEveryone:
-      "Opið öllum sem mega deila þessum Botta. Þeir sem fá aðganginn síðar lesa líka allt.",
+      "Opið öllum sem mega deila þessum Botta. Þeir sem fá hann síðar lesa líka allt. Það geta eigendur vinnusvæðisins líka.",
     addedBy: "{{name}} bætti við, {{date}}",
     joined: "Bættist við {{date}} með aðgangi að Bottanum",
     add: "Bæta við fólki",

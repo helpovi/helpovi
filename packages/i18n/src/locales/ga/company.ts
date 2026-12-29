@@ -600,6 +600,10 @@ export const company: Translated = {
     independentName: "Déanann sé gach cinneadh is féidir a chur ar ceal",
     independentFooter:
       "Déanann sé gach cinneadh is féidir a chur ar ceal agus coinníonn sé taifead air. Tagann airgead os cionn na teorann, gealltanais cheangailteacha agus rudaí nach féidir a chur ar ceal chugat i gcónaí.",
+    full: "Iomlán",
+    fullName: "Oibríonn sé gan cheist a chur",
+    fullFooter:
+      "Ritheann sé gach ordú, seolann sé teachtaireachtaí agus déanann sé cinntí gan cheist a chur, rudaí nach féidir a chur ar ceal san áireamh. Ní thagann chugat ach airgead os cionn na teorann, gealltanais dhlíthiúla, dúnadh cuntais agus an méid nach féidir ach le húinéir a dhéanamh. Coinnítear taifead ar gach cinneadh.",
     failed: "Níorbh fhéidir é seo a shábháil. Bain triail eile as.",
   },
   teamPause: {
@@ -2050,6 +2054,7 @@ export const company: Translated = {
       ifMissed: "rití caillte",
       remembers: "a thuairisc dheireanach ar eolas aige",
       startsFrom: "tosú ó thoradh eile",
+      skill: "an scil a leanann sé",
       check: "seiceáil roimh an rith",
       on: "ar siúl nó ar sos",
     },

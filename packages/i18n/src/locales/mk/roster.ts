@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "Сѐ уште нема пораки",
     unreachable: "Нема врска со ботот",
     failed: "Последниот одговор не заврши",
+    topicReply: "Нов одговор во тема",
     carriesOn: "Достигнат лимит, продолжува во {{time}}",
   },
   doing: {

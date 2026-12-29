@@ -103,6 +103,17 @@ export const lessons: Translated = {
       left: "Înregistrarea este încă în Fișiere, în încărcările Botului. Șterge-o acolo când nu mai ai nevoie de ea.",
     },
   },
+  gaps: {
+    title: "Ce nu știa {{name}}",
+    hint: "Notat în timp ce lucra pentru tine. Doar tu vezi această listă.",
+    times_one: "A lipsit o dată",
+    times_few: "A lipsit de {{count}} ori",
+    times_other: "A lipsit de {{count}} de ori",
+    teach: "Învață-l",
+    drop: "Nu e nevoie: {{subject}}",
+    dropped: "Scos din listă.",
+    failed: "Nu s-a putut modifica lista. Încearcă din nou.",
+  },
   difference: {
     title: "Ce s-a schimbat",
     files: "Fișiere scrise sau eliminate: {{files}}",

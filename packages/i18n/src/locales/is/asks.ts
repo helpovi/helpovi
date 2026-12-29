@@ -143,7 +143,7 @@ export const asks: Translated = {
       "Ef þú segir já getur hver Botti notað nákvæmlega þessa setningu og allir hér lesið hana í sameiginlega minninu undir þínu nafni.",
     readersTeam:
       "Ef þú segir já geta Bottarnir í teyminu sem {{name}} leiðir notað nákvæmlega þessa setningu og allir sem mega opna minni teymisins lesa hana undir þínu nafni.",
-    rest: "Ekkert annað úr þessu spjalli fylgir með. Ef þú svarar ekki er þetta áfram aðeins þitt.",
+    rest: "Ekkert annað úr þessu spjalli fylgir með. Án svars er þessu ekki heldur deilt.",
     replaces: "Kemur í staðinn fyrir „{{text}}“.",
     contradicts: "Stangast á við „{{text}}“. Það gildir þar til eigandi velur.",
     yes: "Já, deila",

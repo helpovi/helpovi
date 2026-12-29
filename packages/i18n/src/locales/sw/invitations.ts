@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Si lazima. Ni wewe pekee unayeona.",
   bots: "Bot wa mtu huyu",
   botsHint:
-    "Ataona tu Bot unaomfungulia hapa. Kila mtu ana magumzo yake mwenyewe: haonyeshwi ya mtu mwingine yeyote. Akiwa na “Magumzo ya pamoja” husoma pia mada za Bot zilizo wazi kwa kila mtu, kuanzia ujumbe wa kwanza. Unaweza kubadilisha hili baadaye kwenye Muundo wa timu.",
+    "Wanaona tu Bot unaowafungulia hapa. Kila mtu ana magumzo yake mwenyewe na haoni ya mtu mwingine. Wamiliki wanaweza kusoma magumzo ya kila mtu, na mwaliko unasema hivyo. Kwa “Magumzo ya pamoja” wanasoma pia mada za Bot zilizo wazi kwa kila mtu, kuanzia ujumbe wa kwanza. Unaweza kubadilisha hili baadaye kwenye Muundo wa timu.",
   newPerson: "Mtu mpya",
   first: "Hufunguka kwanza",
   theyChoose: "Achague mwenyewe",

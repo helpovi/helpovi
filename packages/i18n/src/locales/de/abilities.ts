@@ -151,11 +151,10 @@ export const abilities: Translated = {
       subtitle:
         "Plugins aus dem Katalog von Hermes. Jedes führt auf dem Server eigenen Code aus, mit denselben Zugriffsrechten wie {{name}}.",
       search: "Plugins suchen",
-      hint: "Such nach dem, was erledigt werden soll, etwa „Kalender“ oder „Rechnungen“.",
+      hint: "Der Katalog ist auf Englisch, such also mit englischen Wörtern, etwa „calendar“ oder „invoice“.",
       searching: "Suche läuft…",
       searchFailed: "Die Suche funktioniert gerade nicht. Versuch es noch einmal.",
       noMatch: "Nichts gefunden für „{{query}}“.",
-      installed: "Schon installiert",
       back: "Ergebnisse",
       by: "Von {{maintainer}}",
       version: "Version {{version}}",
@@ -165,8 +164,6 @@ export const abilities: Translated = {
       hooks_one: "Greift an {{count}} Stelle in die Arbeit von {{name}} ein",
       hooks_other: "Greift an {{count}} Stellen in die Arbeit von {{name}} ein",
       keys: "Braucht einen eigenen Schlüssel ({{keys}}). Du fügst ihn nach der Installation hier hinzu.",
-      knownIssues_one: "Hermes führt dazu {{count}} bekanntes Problem auf.",
-      knownIssues_other: "Hermes führt dazu {{count}} bekannte Probleme auf.",
       docs: "Nachlesen, was es macht",
       consent:
         "Beim Installieren wird der Code heruntergeladen, Hermes bekommt die nötigen Pakete, und das Plugin wird für {{name}} eingeschaltet. Hermes prüft es vorher und lehnt riskante Plugins ab.",
@@ -175,6 +172,7 @@ export const abilities: Translated = {
       installedFor: "Installiert. {{name}} kann das Plugin ab der nächsten Nachricht nutzen.",
       installFailed:
         "Die Installation hat nicht geklappt. Vielleicht hat Hermes das Plugin nach der Prüfung abgelehnt, oder der Download ist fehlgeschlagen.",
+      refused: "Hermes hat es nicht installiert: {{reason}}",
       tooNew: "Das Plugin braucht eine neuere Version von Hermes als die auf diesem Server.",
       ownerOnly:
         "Plugins kann nur die Person installieren, die Helpovi eingerichtet hat, denn sie führen Code von anderen aus.",
@@ -400,10 +398,6 @@ export const abilities: Translated = {
       name: "Helfer",
       description: "Gibt Teile der Arbeit an Helfer ab",
     },
-    kanban: {
-      name: "Board",
-      description: "Übernimmt und aktualisiert Aufgaben auf dem Board",
-    },
     cronjob: {
       name: "Routinen",
       description: "Richtet Routinen ein und führt sie aus",
@@ -411,6 +405,11 @@ export const abilities: Translated = {
     connections: {
       name: "Verbindungen",
       description: "Nutzt die Dienste und Konten, die du verbindest",
+    },
+    mobile_device: {
+      name: "Gekoppeltes Handy",
+      description:
+        "Nutzt Kalender, Erinnerungen, Kontakte und Standort eines Handys, das du gekoppelt hast",
     },
     x_search: {
       name: "Suche auf X",

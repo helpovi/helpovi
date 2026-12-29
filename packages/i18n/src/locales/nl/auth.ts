@@ -18,7 +18,8 @@ export const auth: Translated = {
     "De code die je aan het eind van de installatie kreeg, of HELPOVI_OWNER_CODE bij een container.",
   ownerCodeMissing: "Vul de installatiecode in",
   invitedTitle: "Je bent uitgenodigd",
-  invitedIntro: "Maak een account aan om met de Bots in deze werkruimte te werken.",
+  invitedIntro:
+    "Maak een account om met de Bots in deze werkruimte te werken. De eigenaren kunnen lezen wat je met ze schrijft.",
   createAccount: "Account aanmaken",
   toSignIn: "Naar inloggen",
   unreachable: "Helpovi is nu niet bereikbaar.",

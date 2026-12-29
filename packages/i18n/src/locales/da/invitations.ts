@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Valgfrit. Kun du kan se det.",
   bots: "Bots til personen",
   botsHint:
-    "De ser kun de Bots, du åbner her. Hver person har sine egne chats: andres vises ikke for dem. Med Delte chats læser de også de emner hos en Bot, der er åbne for alle, fra første besked. Du kan ændre det senere i Teamoversigt.",
+    "Personen ser kun de Bots, du åbner her. Hver person har sine egne chats og ser ikke andres. Ejere kan læse alles chats, og det står i invitationen. Med Fælles chats læser personen også de emner hos en Bot, der er åbne for alle, fra første besked. Du kan ændre det senere i teamoversigten.",
   newPerson: "Den nye person",
   first: "Åbner først",
   theyChoose: "Vælger selv",

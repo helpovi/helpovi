@@ -19,7 +19,8 @@ export const auth: Translated = {
     "Msimbo ulioonyeshwa mwishoni mwa usakinishaji, au HELPOVI_OWNER_CODE kwenye container.",
   ownerCodeMissing: "Weka msimbo wa maandalizi",
   invitedTitle: "Umealikwa",
-  invitedIntro: "Fungua akaunti ili ufanye kazi na Bot wa eneo hili la kazi.",
+  invitedIntro:
+    "Fungua akaunti ili ufanye kazi na Bot walio kwenye eneo hili la kazi. Wamiliki wake wanaweza kusoma unachowaandikia.",
   createAccount: "Fungua akaunti",
   toSignIn: "Nenda kwenye ukurasa wa kuingia",
   unreachable: "Imeshindwa kufikia Helpovi kwa sasa.",

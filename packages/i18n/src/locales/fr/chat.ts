@@ -125,6 +125,7 @@ export const chat: Translated = {
   loadingEarlier: "Chargement des messages précédents",
   latest: "Derniers messages",
   today: "Aujourd’hui",
+  newMessages: "Nouveaux",
   yesterday: "Hier",
   you: "Vous",
   sending: "Envoi…",
@@ -183,7 +184,11 @@ export const chat: Translated = {
       model: "Ce modèle n’est pas utilisable chez {{service}}.",
       summarize:
         "Cette discussion est devenue trop longue pour le modèle. Résumez-la, puis réessayez.",
+      steps:
+        "Le nombre d’étapes permis pour une réponse est épuisé. Le travail déjà fait est conservé.",
     },
+    carryOn: "Continuer",
+    carryOnAsk: "Reprends là où tu t’es arrêté et termine ce qui reste.",
     signIn: "Se reconnecter",
     changeKey: "Changer la clé",
     owner: {
@@ -316,6 +321,7 @@ export const chat: Translated = {
     decision: "Une décision a été prise",
     answer: "Une réponse a été retirée",
     carry: "Reprise de la réponse interrompue",
+    steps: "A épuisé ses étapes pour une réponse",
     announced: "A repris tout seul",
     wait: "Une attente s’est terminée dans cette discussion",
     mail: "Un e-mail est arrivé",
@@ -708,8 +714,7 @@ export const chat: Translated = {
     noBot: "Vous ne pouvez écrire à aucun autre Bot.",
     note: "Ajouter une note",
     noteHint: "Que doit en faire le Bot ?",
-    onlyYou:
-      "La copie va dans un nouveau sujet que vous serez la seule personne à lire. Rien ne change dans cette discussion.",
+    onlyYou: "La copie va dans un nouveau sujet à vous. Rien ne change dans cette discussion.",
     submit: "Envoyer",
     sending: "Envoi…",
     sent: "Envoyé à {{name}}",
@@ -821,6 +826,9 @@ export const chat: Translated = {
     opening: "Ouverture de la vue {{name}}",
     unreadable: "Impossible d’afficher cette vue.",
     unread: "Impossible de lire la vue pour le moment.",
+    blank: "Rien ne s’est affiché sur cette page.",
+    fix: "Faire corriger",
+    fixAsked: "Correction demandée",
   },
   widget: {
     of: "sur {{target}}",

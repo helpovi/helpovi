@@ -96,6 +96,16 @@ export const lessons: Translated = {
       left: "Inspelningen ligger kvar i Filer, bland Botens uploads. Radera den där när du inte behöver den längre.",
     },
   },
+  gaps: {
+    title: "Det {{name}} inte visste",
+    hint: "Antecknat under arbetet åt dig. Bara du ser listan.",
+    times_one: "Saknades en gång",
+    times_other: "Saknades {{count}} gånger",
+    teach: "Lär ut",
+    drop: "Behövs inte: {{subject}}",
+    dropped: "Borttaget från listan.",
+    failed: "Det gick inte att ändra listan. Försök igen.",
+  },
   difference: {
     title: "Vad som ändrats",
     files: "Filer den skrev eller tog bort: {{files}}",

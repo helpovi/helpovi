@@ -143,7 +143,7 @@ export const asks: Translated = {
       "Ja piekritīsiet, visi Boti varēs izmantot tieši šo teikumu, un visi šeit to varēs izlasīt kopīgajā atmiņā ar jūsu vārdu.",
     readersTeam:
       "Ja piekritīsiet, tās komandas Boti, ko vada {{name}}, varēs izmantot tieši šo teikumu, un to ar jūsu vārdu izlasīs ikviens, kam atļauts atvērt komandas atmiņu.",
-    rest: "Nekas cits no šī čata netiek nodots. Ja neatbildēsiet, tas paliks tikai jums.",
+    rest: "Nekas cits no šī čata netiek nodots. Ja neatbildēsiet, netiks kopīgots arī tas.",
     replaces: "Aizstāj šo: „{{text}}”.",
     contradicts:
       "Tas ir pretrunā ar „{{text}}”. Spēkā paliek agrākais, līdz kāds īpašnieks izvēlēsies.",

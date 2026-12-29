@@ -54,7 +54,7 @@ export const groups: Translated = {
   readers: {
     title: "Kush e lexon këtë temë?",
     legend: "Kush e lexon",
-    onlyYou: "Këtë e lexon vetëm ti",
+    onlyYou: "Këtë e lexoni vetëm ti dhe pronarët",
     keep: "Mbaje për vete",
     short: {
       me: "Vetëm unë",
@@ -67,9 +67,9 @@ export const groups: Translated = {
       everyone: "Të gjithë që mund ta ndajnë këtë Bot",
     },
     note: {
-      me: "Temat e tua nuk i lexon askush tjetër, as pronari i hapësirës së punës.",
+      me: "Temat e tua nuk ndahen me të tjerët. Pronarët e hapësirës së punës mund t’i lexojnë, si çdo bisedë këtu.",
       everyone:
-        "Lexon dhe shkruan këtu kushdo që mund ta ndajë këtë Bot. Bashkohet edhe kush e merr më vonë, dhe lexon gjithçka që nga mesazhi i parë.",
+        "Lexon dhe shkruan këtu kushdo që mund ta ndajë këtë Bot. Bashkohet edhe kush e merr më vonë, dhe lexon gjithçka që nga mesazhi i parë. Edhe pronarët e hapësirës së punës mund ta lexojnë.",
     },
   },
   people: {
@@ -86,9 +86,10 @@ export const groups: Translated = {
     readBy: "E lexojnë: {{names}}",
     host: "E nisi bisedën",
     readByEveryone: "E lexojnë {{names}} dhe kushdo që bashkohet më vonë",
-    footer: "Kush e nisi këtë bisedë mund të shtojë njerëz. Ata e lexojnë të gjithën.",
+    footer:
+      "Kush e nisi këtë bisedë mund të shtojë njerëz. Ata e lexojnë të gjithën. Edhe pronarët e hapësirës së punës mund ta lexojnë.",
     footerEveryone:
-      "E hapur për të gjithë që mund ta ndajnë këtë Bot. Edhe kush e merr më vonë e lexon të gjithën.",
+      "E hapur për të gjithë që mund ta ndajnë këtë Bot. Edhe kush e merr më vonë e lexon të gjithën. Po ashtu pronarët e hapësirës së punës.",
     addedBy: "E shtoi {{name}} më {{date}}",
     joined: "U bashkua më {{date}}, me qasjen te Boti",
     add: "Shto njerëz",

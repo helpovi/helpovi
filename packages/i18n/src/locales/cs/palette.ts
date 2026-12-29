@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "tabulky čísla zdroje záznamy",
       views: "grafy panel obrazovka",
       apps: "aplikace nástroje programy",
+      plugins: "tržiště obchod hermes rozšíření doplňky pluginy nainstalovat odebrat marketplace",
       plan: "nastavit vytvořit struktura koncept",
       templates: "šablony hotové příklady začít",
       usage: "tokeny náklady podle druhu práce stojí za pozornost týden po týdnu",

@@ -16,7 +16,7 @@ export const auth: Translated = {
   ownerCodeHint: "安装结束时显示的设置码；在容器中则是 HELPOVI_OWNER_CODE 的值。",
   ownerCodeMissing: "请输入设置码",
   invitedTitle: "你收到了邀请",
-  invitedIntro: "注册账号，和这个工作区的 Bot 一起工作。",
+  invitedIntro: "注册账号，和这个工作区的 Bot 一起工作。你发给它们的内容，工作区所有者可以查看。",
   createAccount: "注册账号",
   toSignIn: "去登录",
   unreachable: "暂时无法连接到 Helpovi。",

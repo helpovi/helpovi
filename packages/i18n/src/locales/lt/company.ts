@@ -566,6 +566,10 @@ export const company: Translated = {
     independentName: "Sprendžia viską, ką galima anuliuoti",
     independentFooter:
       "Sprendžia viską, ką galima anuliuoti, ir užrašo. Pinigai virš limito, įpareigojantys įsipareigojimai ir tai, ko anuliuoti negalima, vis tiek ateina pas jus.",
+    full: "Visiškas",
+    fullName: "Dirba neklausdamas",
+    fullFooter:
+      "Vykdo kiekvieną komandą, siunčia žinutes ir sprendžia neklausdamas, taip pat ir tai, ko nebegalima anuliuoti. Jums patenka tik limitą viršijančios išlaidos, teisiniai įsipareigojimai, paskyros uždarymas ir tai, ką gali daryti tik savininkas. Kiekvienas sprendimas lieka įrašytas.",
     failed: "Išsaugoti nepavyko. Bandykite dar kartą.",
   },
   teamPause: {
@@ -1938,6 +1942,7 @@ export const company: Translated = {
       ifMissed: "praleisti paleidimai",
       remembers: "žino savo paskutinę ataskaitą",
       startsFrom: "prasideda nuo kito rezultato",
+      skill: "įgūdis, kuriuo remiasi",
       check: "patikrinimas prieš paleidimą",
       on: "įjungta ar pristabdyta",
     },

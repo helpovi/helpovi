@@ -481,6 +481,10 @@ export const company: Translated = {
     independentName: "Ó ń pinnu gbogbo ohun tó ṣeé dá padà",
     independentFooter:
       "Ó ń pinnu gbogbo ohun tó ṣeé dá padà, ó sì ń kọ ọ́ sílẹ̀. Owó tó kọjá ààlà, àdéhùn tó dè yín àti ohun tí kò ṣeé dá padà ṣì máa wá bá ọ.",
+    full: "Kíkún",
+    fullName: "Ó ń ṣiṣẹ́ láìbéèrè",
+    fullFooter:
+      "Ó ń mú gbogbo àṣẹ ṣiṣẹ́, ó ń fi àtẹ̀jíṣẹ́ ránṣẹ́, ó sì ń pinnu láìbéèrè, títí kan ohun tí kò ṣeé dá padà. Owó tó kọjá ààlà, àdéhùn lábẹ́ òfin, pípa àkáǹtì dé àti ohun tí olùdarí nìkan lè ṣe nìkan ló máa wá bá ọ. Gbogbo ìpinnu ló ń wà ní àkọsílẹ̀.",
     failed: "Èyí kò ṣeé fi pamọ́. Tún gbìyànjú.",
   },
   teamPause: {
@@ -1718,6 +1722,7 @@ export const company: Translated = {
       ifMissed: "ìgbà tó fò kọjá",
       remembers: "ó mọ ìjábọ̀ rẹ̀ tó kẹ́yìn",
       startsFrom: "ó ń bẹ̀rẹ̀ láti inú àbájáde mìíràn",
+      skill: "ìmọ̀ iṣẹ́ tó ń tẹ̀lé",
       check: "àyẹ̀wò kó tó ṣiṣẹ́",
       on: "títàn tàbí ìdúró ná",
     },

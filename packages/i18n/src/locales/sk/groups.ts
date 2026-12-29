@@ -60,7 +60,7 @@ export const groups: Translated = {
   readers: {
     title: "Kto číta túto tému?",
     legend: "Kto ju číta",
-    onlyYou: "Čítate ju len vy",
+    onlyYou: "Čítate to len vy a vlastníci",
     keep: "Nechať si ju pre seba",
     short: {
       me: "Iba ja",
@@ -73,9 +73,9 @@ export const groups: Translated = {
       everyone: "Všetci, ktorí smú zdieľať tohto Bota",
     },
     note: {
-      me: "Vaše vlastné témy nečíta nikto iný, ani vlastník pracovného priestoru.",
+      me: "Vlastné témy sa s ostatnými nezdieľajú. Vlastníci pracovného priestoru si ich však môžu prečítať, rovnako ako každý čet v ňom.",
       everyone:
-        "Číta a píše sem každý, kto smie zdieľať tohto Bota. Kto ho dostane neskôr, pridá sa tiež a prečíta si všetko od prvej správy.",
+        "Číta a píše sem každý, kto smie zdieľať tohto Bota. Kto ho dostane neskôr, pridá sa tiež a prečíta si všetko od prvej správy. Čítať to môžu aj vlastníci pracovného priestoru.",
     },
   },
   people: {
@@ -93,9 +93,10 @@ export const groups: Translated = {
     readBy: "Čítajú: {{names}}",
     host: "Zakladateľ konverzácie",
     readByEveryone: "Čítajú: {{names}} a tí, ktorí sa pridajú neskôr",
-    footer: "Kto začal konverzáciu, môže pridávať ľudí. Prečítajú si ju celú.",
+    footer:
+      "Kto začal konverzáciu, môže pridávať ľudí. Prečítajú si ju celú. Čítať ju môžu aj vlastníci pracovného priestoru.",
     footerEveryone:
-      "Otvorené pre každého, kto smie zdieľať tohto Bota. Kto ho dostane neskôr, prečíta si tiež všetko.",
+      "Otvorené pre každého, kto smie zdieľať tohto Bota. Kto ho dostane neskôr, prečíta si tiež všetko. Rovnako aj vlastníci pracovného priestoru.",
     addedBy: "Pridané: {{name}}, {{date}}",
     joined: "Pripojenie s prístupom k Botovi: {{date}}",
     add: "Pridať ľudí",

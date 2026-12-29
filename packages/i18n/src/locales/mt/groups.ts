@@ -63,7 +63,7 @@ export const groups: Translated = {
   readers: {
     title: "Min jaqra dan is-suġġett?",
     legend: "Min jaqrah",
-    onlyYou: "Dan taqrah int biss",
+    onlyYou: "Dan taqrah int u s-sidien biss",
     keep: "Żommu għalija",
     short: {
       me: "Jien biss",
@@ -76,9 +76,9 @@ export const groups: Translated = {
       everyone: "Kull min jista’ jixxerja dan il-Bot",
     },
     note: {
-      me: "Ħadd ieħor ma jaqra s-suġġetti tiegħek, lanqas sid l-ispazju tax-xogħol.",
+      me: "Is-suġġetti tiegħek mhumiex komuni mal-oħrajn. Is-sidien tal-ispazju tax-xogħol jistgħu jaqrawhom, bħal kull chat hawn.",
       everyone:
-        "Kull min jista’ jixxerja dan il-Bot jaqra u jikteb hawn. Min jingħata l-Bot iktar tard jidħol ukoll u jaqra kollox mill-ewwel messaġġ.",
+        "Kull min jista’ jikkondividi lil dan il-Bot jaqra u jikteb hawn. Min jingħata l-permess iktar tard jingħaqad ukoll u jaqra kollox mill-ewwel messaġġ. Is-sidien tal-ispazju tax-xogħol jistgħu jaqrawh ukoll.",
     },
   },
   people: {
@@ -98,9 +98,10 @@ export const groups: Translated = {
     readBy: "Moqri minn {{names}}",
     host: "Beda l-konversazzjoni",
     readByEveryone: "Jaqrawh {{names}}, u min jidħol iktar tard",
-    footer: "Min beda din il-konversazzjoni jista’ jżid nies. Dawn jaqrawha kollha.",
+    footer:
+      "Min beda din il-konversazzjoni jista’ jżid in-nies. Huma jaqrawha kollha. Is-sidien tal-ispazju tax-xogħol jistgħu jaqrawha wkoll.",
     footerEveryone:
-      "Miftuħ għal kull min jista’ jixxerja dan il-Bot. Min jingħata l-Bot iktar tard jaqra kollox ukoll.",
+      "Miftuħ għal kull min jista’ jikkondividi lil dan il-Bot. Min jingħata l-permess iktar tard jaqra kollox ukoll. Is-sidien tal-ispazju tax-xogħol jistgħu wkoll.",
     addedBy: "Miżjud minn {{name}}, {{date}}",
     joined: "Daħal bl-aċċess għall-Bot, {{date}}",
     add: "Żid nies",

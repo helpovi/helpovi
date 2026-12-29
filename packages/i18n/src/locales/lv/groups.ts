@@ -56,7 +56,7 @@ export const groups: Translated = {
   readers: {
     title: "Kas lasa šo tēmu?",
     legend: "Kas to lasa",
-    onlyYou: "To lasāt tikai jūs",
+    onlyYou: "To lasāt tikai jūs un īpašnieki",
     keep: "Paturēt sev",
     short: {
       me: "Tikai es",
@@ -69,9 +69,9 @@ export const groups: Translated = {
       everyone: "Visi, kas drīkst kopīgot šo Botu",
     },
     note: {
-      me: "Jūsu pašu tēmas neviens cits nelasa, arī darbvietas īpašnieks ne.",
+      me: "Jūsu pašu tēmas netiek kopīgotas ar citiem. Darbvietas īpašnieki tās var lasīt tāpat kā visus šejienes čatus.",
       everyone:
-        "Šeit lasa un raksta visi, kas drīkst kopīgot šo Botu. Kam to piešķirs vēlāk, arī pievienosies un lasīs visu no pirmās ziņas.",
+        "Šeit lasa un raksta visi, kam ar šo Botu ir kopīgi čati. Kam tos piešķirs vēlāk, arī pievienosies un lasīs visu no pirmās ziņas. Darbvietas īpašnieki to arī var lasīt.",
     },
   },
   people: {
@@ -89,9 +89,10 @@ export const groups: Translated = {
     readBy: "Lasa {{names}}",
     host: "Sāka sarunu",
     readByEveryone: "Lasa {{names}} un visi, kas pievienosies vēlāk",
-    footer: "Cilvēkus var pievienot tas, kurš sāka šo sarunu. Viņi izlasa visu.",
+    footer:
+      "Cilvēkus var pievienot tas, kurš sāka šo sarunu. Viņi izlasa visu. Darbvietas īpašnieki to arī var lasīt.",
     footerEveryone:
-      "Atvērta visiem, kas drīkst kopīgot šo Botu. Kam to piešķirs vēlāk, arī izlasīs visu.",
+      "Atvērta visiem, kam ar šo Botu ir kopīgi čati. Kam tos piešķirs vēlāk, arī izlasīs visu. To var arī darbvietas īpašnieki.",
     addedBy: "Pievienoja {{name}}, {{date}}",
     joined: "Pievienojās ar piekļuvi Botam, {{date}}",
     add: "Pievienot cilvēkus",

@@ -99,6 +99,16 @@ export const lessons: Translated = {
       left: "Opptaket er fortsatt i Filer, blant opplastingene til Boten. Slett det der når du ikke trenger det lenger.",
     },
   },
+  gaps: {
+    title: "Det {{name}} ikke visste",
+    hint: "Notert under arbeidet for deg. Bare du ser listen.",
+    times_one: "Manglet én gang",
+    times_other: "Manglet {{count}} ganger",
+    teach: "Lær bort",
+    drop: "Trengs ikke: {{subject}}",
+    dropped: "Fjernet fra listen.",
+    failed: "Kunne ikke endre listen. Prøv igjen.",
+  },
   difference: {
     title: "Hva som er endret",
     files: "Filer den skrev eller fjernet: {{files}}",

@@ -242,9 +242,10 @@ export const desktop: Translated = {
     ask: "A bar Bot {{name}} ya yi aiki a wannan kwamfutar?",
     workspace: "Wurin aiki: {{host}}",
     meaning:
-      "Idan kun rubuta wa wannan Bot saƙo daga wannan manhajar, zai iya gudanar da umarni a nan, ya karanta fayilolinku, ya canza su ko ya goge su. Abin da ya karanta na zuwa wurin aikin da kuma model na AI da Bot ɗin ke amfani da shi. Helpovi na tambaya sau ɗaya kan kowane Bot.",
+      "Idan kuka rubuta wa wannan Bot daga wannan manhajar, zai iya gudanar da umarni a nan kuma ya karanta, ya canza kuma ya goge fayilolinku. Abin da yake karantawa na zuwa wurin aiki da model ɗin AI da Bot ɗin ke amfani da shi. Helpovi na tambaya sau ɗaya ga kowane Bot, ko ba zai ƙara tambaya ba idan kun ba kowane Bot izini.",
     first: "Umarnin farko: {{command}}",
     allow: "Ba da izini",
+    allowEvery: "Ba kowane Bot izini",
     refuse: "Kar a ba da izini",
   },
   work: {
@@ -260,6 +261,7 @@ export const desktop: Translated = {
       "Bots na {{host}} ba za su iya aiki a nan ba, domin adireshinsa ya fara da http, kuma hakan ba ya tabbatar da kwamfutar da ke amsawa. Ku ƙara wurin aikin da adireshin da ya fara da https.",
     away: "{{host}} ba ya amsawa ko kun fita daga asusunku, don haka Bots ɗinsa ba za su iya yin komai a nan yanzu ba.",
     unnamed: "Bot da ba a san sunansa ba",
+    every: "Kowane sauran Bot",
     allowed: "{{name}} na iya aiki a wannan kwamfutar",
     ran: "Umarnai tun da aka buɗe Helpovi",
     nothing: "Babu Bot da ya gudanar da komai a nan.",

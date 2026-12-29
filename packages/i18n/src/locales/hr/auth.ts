@@ -18,7 +18,8 @@ export const auth: Translated = {
   ownerCodeHint: "Kod s kraja instalacije, a u spremniku HELPOVI_OWNER_CODE.",
   ownerCodeMissing: "Upišite kod za postavljanje",
   invitedTitle: "Pozvani ste",
-  invitedIntro: "Izradite račun za rad s Botovima u ovom radnom prostoru.",
+  invitedIntro:
+    "Izradite račun za rad s Botovima u ovom radnom prostoru. Njegovi vlasnici mogu čitati što im pišete.",
   createAccount: "Izradi račun",
   toSignIn: "Idi na prijavu",
   unreachable: "Helpovi trenutačno nije dostupan.",

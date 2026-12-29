@@ -146,11 +146,10 @@ export const abilities: Translated = {
       subtitle:
         "Plugin dari katalog Hermes. Masing-masing menjalankan kodenya sendiri di server dengan akses {{name}}.",
       search: "Cari plugin",
-      hint: "Cari menurut pekerjaan yang ingin diselesaikan, misalnya “kalender” atau “invoice”.",
+      hint: "Katalognya berbahasa Inggris, jadi cari dengan kata bahasa Inggris, seperti “calendar” atau “invoice”.",
       searching: "Mencari…",
       searchFailed: "Saat ini tidak bisa mencari. Coba lagi.",
       noMatch: "Tidak ada hasil untuk “{{query}}”.",
-      installed: "Sudah terinstal",
       back: "Hasil",
       by: "Oleh {{maintainer}}",
       version: "Versi {{version}}",
@@ -158,7 +157,6 @@ export const abilities: Translated = {
       tools_other: "{{count}} alat: {{tools}}",
       hooks_other: "Ikut berperan dalam pekerjaan {{name}} di {{count}} titik",
       keys: "Perlu kunci sendiri ({{keys}}). Tambahkan di sini setelah plugin terinstal.",
-      knownIssues_other: "Hermes mencatat {{count}} masalah yang sudah diketahui.",
       docs: "Baca kegunaannya",
       consent:
         "Saat diinstal, kodenya diunduh, paket yang diperlukan ditambahkan ke Hermes, dan plugin diaktifkan untuk {{name}}. Hermes memeriksanya dulu dan menolak yang berisiko.",
@@ -167,6 +165,7 @@ export const abilities: Translated = {
       installedFor: "Terinstal. {{name}} bisa memakainya mulai pesan berikutnya.",
       installFailed:
         "Gagal menginstal. Mungkin ditolak Hermes setelah diperiksa, atau unduhannya gagal.",
+      refused: "Hermes tidak menginstalnya: {{reason}}",
       tooNew: "Plugin ini perlu Hermes yang lebih baru daripada yang ada di server ini.",
       ownerOnly:
         "Hanya orang yang menyiapkan Helpovi yang bisa menginstal plugin, karena plugin menjalankan kode buatan orang lain.",
@@ -389,10 +388,6 @@ export const abilities: Translated = {
       name: "Asisten",
       description: "Menyerahkan sebagian pekerjaan kepada asisten",
     },
-    kanban: {
-      name: "Papan",
-      description: "Mengambil dan memperbarui tugas di papan",
-    },
     cronjob: {
       name: "Rutinitas",
       description: "Menyiapkan dan menjalankan rutinitas",
@@ -400,6 +395,10 @@ export const abilities: Translated = {
     connections: {
       name: "Koneksi",
       description: "Memakai layanan dan akun yang Anda hubungkan",
+    },
+    mobile_device: {
+      name: "Ponsel tertaut",
+      description: "Memakai kalender, pengingat, kontak, dan lokasi ponsel yang Anda tautkan",
     },
     x_search: {
       name: "Pencarian X",

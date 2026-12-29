@@ -57,7 +57,7 @@ export const groups: Translated = {
   readers: {
     title: "Kas skaitys šią temą?",
     legend: "Kas ją skaito",
-    onlyYou: "Tai skaitote tik jūs",
+    onlyYou: "Tai skaitote tik jūs ir savininkai",
     keep: "Pasilikti sau",
     short: {
       me: "Tik aš",
@@ -70,9 +70,9 @@ export const groups: Translated = {
       everyone: "Visi, kas gali dalytis šiuo Botu",
     },
     note: {
-      me: "Jūsų asmeninių temų neskaito niekas kitas, taip pat ir darbo erdvės savininkas.",
+      me: "Jūsų asmeninės temos nėra bendrinamos su kitais. Darbo erdvės savininkai gali jas skaityti, kaip ir visus čia esančius pokalbius.",
       everyone:
-        "Čia skaito ir rašo visi, kas gali dalytis šiuo Botu. Kas tai gaus vėliau, taip pat prisijungs ir perskaitys viską nuo pirmos žinutės.",
+        "Čia skaito ir rašo visi, kas su šiuo Botu turi bendrus pokalbius. Kas juos gaus vėliau, taip pat prisijungs ir perskaitys viską nuo pirmos žinutės. Darbo erdvės savininkai taip pat gali tai skaityti.",
     },
   },
   people: {
@@ -88,9 +88,10 @@ export const groups: Translated = {
     readBy: "Skaito {{names}}",
     host: "Pradėjo pokalbį",
     readByEveryone: "Skaito: {{names}} ir vėliau prisijungę",
-    footer: "Pokalbį pradėjęs žmogus gali pridėti kitų. Jie perskaito viską.",
+    footer:
+      "Pokalbį pradėjęs žmogus gali pridėti kitų. Jie perskaito viską. Darbo erdvės savininkai taip pat gali jį skaityti.",
     footerEveryone:
-      "Atvira visiems, kas gali dalytis šiuo Botu. Kas tai gaus vėliau, taip pat perskaitys viską.",
+      "Atvira visiems, kas su šiuo Botu turi bendrus pokalbius. Kas juos gaus vėliau, taip pat perskaitys viską. Tai gali ir darbo erdvės savininkai.",
     addedBy: "Pridėjo {{name}}, {{date}}",
     joined: "Prisijungė {{date}} su prieiga prie Boto",
     add: "Pridėti žmonių",

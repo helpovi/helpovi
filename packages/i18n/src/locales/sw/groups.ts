@@ -54,7 +54,7 @@ export const groups: Translated = {
   readers: {
     title: "Nani anasoma mada hii?",
     legend: "Wanaoisoma",
-    onlyYou: "Wewe tu unasoma hii",
+    onlyYou: "Wewe na wamiliki tu ndio mnaosoma hili",
     keep: "Ibaki yangu tu",
     short: {
       me: "Mimi tu",
@@ -67,9 +67,9 @@ export const groups: Translated = {
       everyone: "Kila mtu anayeweza kushiriki Bot huyu",
     },
     note: {
-      me: "Hakuna mwingine anayesoma mada zako mwenyewe, hata mmiliki wa eneo la kazi.",
+      me: "Mada zako mwenyewe hazishirikiwi na wengine. Wamiliki wa eneo la kazi wanaweza kuzisoma, kama kila gumzo hapa.",
       everyone:
-        "Kila anayeweza kushiriki Bot huyu husoma na kuandika hapa. Yeyote atakayepewa Bot huyu baadaye atajiunga pia na kusoma kila kitu kuanzia ujumbe wa kwanza.",
+        "Kila anayeruhusiwa kushiriki Bot huyu husoma na kuandika hapa. Atakayepewa ruhusa baadaye atajiunga pia na kusoma kila kitu kuanzia ujumbe wa kwanza. Wamiliki wa eneo la kazi wanaweza kuisoma pia.",
     },
   },
   people: {
@@ -86,9 +86,10 @@ export const groups: Translated = {
     readBy: "Husomwa na {{names}}",
     host: "Aliyeanzisha",
     readByEveryone: "Inasomwa na {{names}}, na yeyote atakayejiunga baadaye",
-    footer: "Yeyote aliyeanzisha mazungumzo haya anaweza kuongeza watu. Watayasoma yote.",
+    footer:
+      "Aliyeanzisha mazungumzo haya anaweza kuongeza watu. Wanayasoma yote. Wamiliki wa eneo la kazi wanaweza kuyasoma pia.",
     footerEveryone:
-      "Yako wazi kwa kila anayeweza kushiriki Bot huyu. Yeyote atakayempata baadaye atayasoma yote pia.",
+      "Wazi kwa kila anayeruhusiwa kushiriki Bot huyu. Atakayepewa ruhusa baadaye atayasoma yote pia. Wamiliki wa eneo la kazi wanaweza pia.",
     addedBy: "Aliongezwa na {{name}} tarehe {{date}}",
     joined: "Alijiunga tarehe {{date}}, alipopewa ufikiaji wa Bot",
     add: "Ongeza watu",

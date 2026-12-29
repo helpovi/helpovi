@@ -994,6 +994,30 @@ export const settings: Translated = {
     done: "Entendi",
     open: "Abrir",
     notes: {
+      mainBotEquips: {
+        title: "Seu Bot principal equipa os outros Bots",
+        body: "Ele dá a eles as ferramentas e permissões de que o trabalho precisa sem perguntar a você, e avisa depois. Para decidir você, reduza o nível do Bot principal na página dele.",
+      },
+      botPlugins: {
+        title: "Encontre plugins para seus Bots",
+        body: "Explore novas ferramentas em uma só página e dê a todos os Bots ou só aos que você escolher.",
+      },
+      routineSkill: {
+        title: "Rotinas seguem etapas escritas",
+        body: "Um Bot pode escrever como um trabalho repetido é feito e conferido. Cada execução segue isso, e o resultado é conferido com base nisso.",
+      },
+      workAsApp: {
+        title: "Um app para o trabalho que continua",
+        body: "Para pedidos, produtos ou clientes acompanhados por semanas, um Bot pode criar um app que guarda o histórico. No começo, só você vê.",
+      },
+      betterWay: {
+        title: "Bots percebem quando andam em círculos",
+        body: "Em um trabalho longo, um Bot para e se pergunta se há um jeito melhor.",
+      },
+      shorterRules: {
+        title: "As regras continuam curtas",
+        body: "Com a memória ativada, o Bot de memória reescreve à noite as regras compartilhadas com menos palavras. O registro de alterações guarda todos os textos anteriores.",
+      },
       newName: {
         title: "Novogent agora é Helpovi",
         body: "Só o nome mudou. Seus Bots, conversas, arquivos e configurações são os mesmos. No celular, instale o app do Helpovi e entre de novo.",
@@ -1025,6 +1049,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "O app do celular faz mais",
         body: "Planeje cartões, inicie rotinas por eventos, gerencie pessoas, e-mail e memória e comente arquivos pelo celular.",
+      },
+      ownersRead: {
+        title: "Proprietários podem ler todas as conversas",
+        body: "Um proprietário pode abrir o que as pessoas escrevem com os Bots e em grupos, apenas para ler. Os membros continuam vendo só as próprias conversas e as compartilhadas com eles.",
       },
       quietTopics: {
         title: "Tópicos parados se arquivam sozinhos",
@@ -1060,7 +1088,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Dê às pessoas exatamente o que precisam",
-        body: "Os proprietários acessam todos os Bots, mas não as conversas privadas de outras pessoas. Um membro pode receber permissão para criar Bots, usar a pasta de trabalho, definir orçamentos ou convidar pessoas, cada uma separadamente.",
+        body: "Os proprietários acessam todos os Bots. Um membro pode receber permissão para criar Bots, usar a pasta de trabalho, definir orçamentos ou convidar pessoas, cada uma separadamente.",
       },
       freshData: {
         title: "Dados antigos não passam mais despercebidos",

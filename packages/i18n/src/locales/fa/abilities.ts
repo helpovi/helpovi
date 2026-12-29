@@ -148,11 +148,10 @@ export const abilities: Translated = {
       subtitle:
         "افزونه‌های فهرست Hermes. هر کدام کد خودش را با همان دسترسی {{name}} روی سرور اجرا می‌کند.",
       search: "جستجوی افزونه‌ها",
-      hint: "کاری را که می‌خواهید انجام شود جستجو کنید، مثل «تقویم» یا «فاکتور».",
+      hint: "فهرست افزونه‌ها به انگلیسی است، پس با کلمه‌های انگلیسی جستجو کنید، مثل «calendar» یا «invoice».",
       searching: "در حال جستجو…",
       searchFailed: "جستجو فعلاً ممکن نیست. دوباره امتحان کنید.",
       noMatch: "چیزی با «{{query}}» پیدا نشد.",
-      installed: "از قبل نصب شده",
       back: "نتیجه‌ها",
       by: "سازنده: {{maintainer}}",
       version: "نسخهٔ {{version}}",
@@ -162,8 +161,6 @@ export const abilities: Translated = {
       hooks_one: "در {{count}} نقطه وارد کار {{name}} می‌شود",
       hooks_other: "در {{count}} نقطه وارد کار {{name}} می‌شود",
       keys: "کلید خودش را لازم دارد ({{keys}}). بعد از نصب، همین‌جا اضافه‌اش می‌کنید.",
-      knownIssues_one: "{{count}} مشکل شناخته‌شده در فهرست Hermes دارد.",
-      knownIssues_other: "{{count}} مشکل شناخته‌شده در فهرست Hermes دارد.",
       docs: "چه کار می‌کند؟",
       consent:
         "با نصب، کد افزونه دانلود می‌شود، بسته‌های لازم به Hermes اضافه می‌شود و افزونه برای {{name}} روشن می‌شود. پیش از آن بررسی می‌شود و اگر خطرناک باشد نصب نمی‌شود.",
@@ -171,6 +168,7 @@ export const abilities: Translated = {
       installing: "در حال نصب… شاید چند دقیقه طول بکشد.",
       installedFor: "نصب شد. {{name}} از پیام بعدی می‌تواند از آن استفاده کند.",
       installFailed: "نصب نشد. شاید در بررسی Hermes رد شده یا دانلودش ناموفق بوده.",
+      refused: "Hermes آن را نصب نکرد: {{reason}}",
       tooNew: "نسخهٔ تازه‌تری از Hermes نسبت به این سرور لازم دارد.",
       ownerOnly:
         "فقط کسی که Helpovi را راه‌اندازی کرده می‌تواند افزونه نصب کند، چون کد نوشتهٔ دیگران را اجرا می‌کند.",
@@ -390,10 +388,6 @@ export const abilities: Translated = {
       name: "دستیارها",
       description: "بخشی از کار را به دستیارها می‌سپارد",
     },
-    kanban: {
-      name: "تابلو",
-      description: "از تابلو کار برمی‌دارد و وضعیتش را به‌روز می‌کند",
-    },
     cronjob: {
       name: "روتین‌ها",
       description: "روتین می‌سازد و اجرا می‌کند",
@@ -401,6 +395,10 @@ export const abilities: Translated = {
     connections: {
       name: "سرویس‌های متصل",
       description: "از سرویس‌ها و حساب‌هایی که متصل می‌کنید استفاده می‌کند",
+    },
+    mobile_device: {
+      name: "گوشی جفت‌شده",
+      description: "از تقویم، یادآورها، مخاطبان و موقعیت گوشی جفت‌شده استفاده می‌کند",
     },
     x_search: {
       name: "جستجو در X",

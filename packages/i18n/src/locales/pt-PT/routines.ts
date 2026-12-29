@@ -360,6 +360,9 @@ export const routines: Translated = {
     ownZone: "O fuso horário do Bot",
     resultsTo: "Destino dos resultados",
     alsoTo: "{{result}} e também {{channels}}",
+    follows: "Segue",
+    followsSkill:
+      "A competência “{{skill}}”: cada execução segue os seus passos e verifica o resultado por ela",
     watches: "Acompanha",
     watchesPage: "{{page}}. Uma execução só acorda o Bot quando esta página muda.",
     runsFirst: "Executa primeiro",

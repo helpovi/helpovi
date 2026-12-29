@@ -14,6 +14,9 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Para ti",
+    suggestions_one: "Una sugerencia",
+    suggestions_many: "{{count}} de sugerencias",
+    suggestions_other: "{{count}} sugerencias",
     emptyTitle: "No tienes nada pendiente",
     emptyBody: "Cuando un Bot necesite una decisión o una respuesta tuya, la verás aquí.",
     count_one: "Tienes {{count}} pendiente",

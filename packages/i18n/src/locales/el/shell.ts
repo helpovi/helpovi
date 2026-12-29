@@ -14,6 +14,8 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Για εσάς",
+    suggestions_one: "{{count}} πρόταση",
+    suggestions_other: "{{count}} προτάσεις",
     emptyTitle: "Δεν εκκρεμεί κάτι από εσάς",
     emptyBody: "Όταν ένα Bot χρειάζεται μια απόφαση ή μια απάντησή σας, θα το βλέπετε εδώ.",
     count_one: "{{count}} εκκρεμότητα σάς περιμένει",

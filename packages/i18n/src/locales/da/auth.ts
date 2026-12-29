@@ -17,7 +17,8 @@ export const auth: Translated = {
   ownerCodeHint: "Koden fra slutningen af installationen, eller HELPOVI_OWNER_CODE i en container.",
   ownerCodeMissing: "Skriv opsætningskoden",
   invitedTitle: "Du er inviteret",
-  invitedIntro: "Opret en konto, og kom i gang med arbejdsområdets Bots.",
+  invitedIntro:
+    "Opret en konto for at arbejde med Bots i dette arbejdsområde. Ejerne kan læse det, du skriver med dem.",
   createAccount: "Opret konto",
   toSignIn: "Gå til login",
   unreachable: "Der er ingen forbindelse til Helpovi lige nu.",

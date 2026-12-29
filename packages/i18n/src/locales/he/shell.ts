@@ -14,6 +14,9 @@ export const shell: Translated = {
   },
   forYou: {
     title: "בשבילכם",
+    suggestions_one: "הצעה אחת",
+    suggestions_two: "שתי הצעות",
+    suggestions_other: "{{count}} הצעות",
     emptyTitle: "שום דבר לא ממתין לכם",
     emptyBody: "כשבוט יצטרך מכם החלטה או תשובה, זה יופיע כאן.",
     count_one: "דבר אחד ממתין לכם",

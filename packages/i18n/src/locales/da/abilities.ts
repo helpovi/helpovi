@@ -148,11 +148,10 @@ export const abilities: Translated = {
       subtitle:
         "Plugins fra Hermes’ katalog. De kører hver deres egen kode på serveren med samme adgang som {{name}}.",
       search: "Søg i plugins",
-      hint: "Søg efter det, du vil have gjort, for eksempel “kalender” eller “fakturaer”.",
+      hint: "Kataloget er på engelsk, så søg med engelske ord, fx “calendar” eller “invoice”.",
       searching: "Søger…",
       searchFailed: "Der kan ikke søges lige nu. Prøv igen.",
       noMatch: "Ingen resultater for “{{query}}”",
-      installed: "Allerede installeret",
       back: "Resultater",
       by: "Af {{maintainer}}",
       version: "Version {{version}}",
@@ -162,8 +161,6 @@ export const abilities: Translated = {
       hooks_one: "Griber ind {{count}} sted i arbejdet hos {{name}}",
       hooks_other: "Griber ind {{count}} steder i arbejdet hos {{name}}",
       keys: "Kræver sin egen nøgle ({{keys}}). Du tilføjer den her, når pluginet er installeret.",
-      knownIssues_one: "Hermes kender til {{count}} problem med det.",
-      knownIssues_other: "Hermes kender til {{count}} problemer med det.",
       docs: "Læs, hvad det gør",
       consent:
         "Når du installerer, bliver koden downloadet, de nødvendige pakker føjet til Hermes og pluginet slået til for {{name}}. Hermes tjekker det først og afviser det, hvis det er risikabelt.",
@@ -172,6 +169,7 @@ export const abilities: Translated = {
       installedFor: "Installeret. {{name}} kan bruge det fra næste besked.",
       installFailed:
         "Pluginet kunne ikke installeres. Måske afviste Hermes det efter sit tjek, eller også mislykkedes downloaden.",
+      refused: "Hermes installerede det ikke: {{reason}}",
       tooNew: "Det kræver en nyere Hermes end den, serveren kører.",
       ownerOnly:
         "Kun den, der har installeret Helpovi, kan installere plugins, fordi de kører kode, andre har skrevet.",
@@ -393,10 +391,6 @@ export const abilities: Translated = {
       name: "Hjælpere",
       description: "Giver dele af arbejdet videre til hjælpere",
     },
-    kanban: {
-      name: "Tavle",
-      description: "Tager og opdaterer opgaver på tavlen",
-    },
     cronjob: {
       name: "Rutiner",
       description: "Opretter og kører rutiner",
@@ -404,6 +398,11 @@ export const abilities: Translated = {
     connections: {
       name: "Forbindelser",
       description: "Bruger de tjenester og konti, du forbinder",
+    },
+    mobile_device: {
+      name: "Parret telefon",
+      description:
+        "Bruger kalender, påmindelser, kontakter og placering på en telefon, du har parret",
     },
     x_search: {
       name: "Søgning på X",

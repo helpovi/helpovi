@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Optioneel. Alleen jij ziet dit.",
   bots: "Bots voor deze persoon",
   botsHint:
-    "Die persoon ziet alleen de Bots die je hier openzet. Ieder heeft eigen chats: die van anderen worden niet getoond. Met Gedeelde chats leest die persoon ook de onderwerpen van een Bot die voor iedereen openstaan, vanaf het eerste bericht. Je kunt dit later wijzigen in het organogram.",
+    "Deze persoon ziet alleen de Bots die je hier openzet. Iedereen heeft eigen chats en ziet die van anderen niet. Eigenaren kunnen ieders chats lezen, en dat staat in de uitnodiging. Met Gedeelde chats leest deze persoon ook de onderwerpen van een Bot die voor iedereen openstaan, vanaf het eerste bericht. Je kunt dit later wijzigen in het organogram.",
   newPerson: "De nieuwe persoon",
   first: "Opent als eerste",
   theyChoose: "Zelf laten kiezen",

@@ -96,6 +96,16 @@ export const lessons: Translated = {
       left: "Optagelsen ligger stadig i Filer, i Bottens uploads. Slet den der, når du ikke længere har brug for den.",
     },
   },
+  gaps: {
+    title: "Det vidste {{name}} ikke",
+    hint: "Noteret under arbejdet for dig. Kun du ser listen.",
+    times_one: "Manglede én gang",
+    times_other: "Manglede {{count}} gange",
+    teach: "Lær den det",
+    drop: "Ikke nødvendigt: {{subject}}",
+    dropped: "Fjernet fra listen.",
+    failed: "Listen kunne ikke ændres. Prøv igen.",
+  },
   difference: {
     title: "Hvad der er ændret",
     files: "Filer, den har skrevet eller fjernet: {{files}}",

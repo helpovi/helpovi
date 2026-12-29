@@ -53,7 +53,7 @@ export const groups: Translated = {
   readers: {
     title: "Vem får läsa ämnet?",
     legend: "Vem som läser",
-    onlyYou: "Bara du läser det här",
+    onlyYou: "Bara du och ägarna läser detta",
     keep: "Behåll för mig själv",
     short: {
       me: "Bara jag",
@@ -66,9 +66,9 @@ export const groups: Translated = {
       everyone: "Alla som får dela den här Boten",
     },
     note: {
-      me: "Ingen annan läser dina egna ämnen, inte heller ägaren av arbetsytan.",
+      me: "Dina egna ämnen delas inte med de andra. Arbetsytans ägare kan läsa dem, liksom alla chattar här.",
       everyone:
-        "Alla som får dela den här Boten läser och skriver här. Den som får behörighet senare går också med och läser allt från första meddelandet.",
+        "Alla som får dela den här Boten läser och skriver här. Den som får den senare går också med och läser allt från första meddelandet. Arbetsytans ägare kan också läsa det.",
     },
   },
   people: {
@@ -83,9 +83,10 @@ export const groups: Translated = {
     readBy: "Läses av {{names}}",
     host: "Startade konversationen",
     readByEveryone: "Läses av {{names}} och av dem som går med senare",
-    footer: "Den som startade konversationen kan lägga till personer. De läser allt.",
+    footer:
+      "Den som startade konversationen kan lägga till personer. De läser allt. Arbetsytans ägare kan också läsa det.",
     footerEveryone:
-      "Öppet för alla som får dela den här Boten. Den som får behörighet senare läser också allt.",
+      "Öppet för alla som får dela den här Boten. Den som får den senare läser också allt. Det kan även arbetsytans ägare.",
     addedBy: "Tillagd av {{name}} den {{date}}",
     joined: "Gick med den {{date}}, med åtkomst till Boten",
     add: "Lägg till personer",

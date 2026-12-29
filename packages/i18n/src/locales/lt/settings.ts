@@ -997,6 +997,30 @@ export const settings: Translated = {
     done: "Supratau",
     open: "Atidaryti",
     notes: {
+      mainBotEquips: {
+        title: "Pagrindinis Botas aprūpina kitus Botus",
+        body: "Jis neklausdamas suteikia jiems darbui reikalingus įrankius ir leidimus, o paskui jums pasako. Jei norite spręsti patys, pagrindinio Boto puslapyje sumažinkite jo lygį.",
+      },
+      botPlugins: {
+        title: "Raskite papildinių savo Botams",
+        body: "Naršykite naujus įrankius viename puslapyje ir suteikite juos visiems Botams arba tik pasirinktiems.",
+      },
+      routineSkill: {
+        title: "Rutinos eina užrašytais žingsniais",
+        body: "Botas gali užsirašyti, kaip atliekamas ir tikrinamas pasikartojantis darbas. Kiekvienas paleidimas tuo remiasi, ir pagal tai tikrinamas rezultatas.",
+      },
+      workAsApp: {
+        title: "Programėlė tęstiniam darbui",
+        body: "Užsakymams, produktams ar klientams, kuriuos seka savaites, Botas gali sukurti programėlę, kuri saugo istoriją. Iš pradžių ją matote tik jūs.",
+      },
+      betterWay: {
+        title: "Botai pastebi, kai sukasi ratu",
+        body: "Ilgo darbo metu Botas stabteli ir paklausia savęs, ar nėra geresnio būdo.",
+      },
+      shorterRules: {
+        title: "Taisyklės lieka trumpos",
+        body: "Kai atmintis įjungta, atminties Botas naktį sutrumpina bendras taisykles. Pakeitimų istorija išsaugo kiekvieną ankstesnį tekstą.",
+      },
       newName: {
         title: "„Novogent“ dabar vadinasi „Helpovi“",
         body: "Pasikeitė tik pavadinimas. Jūsų Botai, pokalbiai, failai ir nustatymai tie patys. Telefone įdiekite „Helpovi“ programėlę ir prisijunkite iš naujo.",
@@ -1028,6 +1052,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Telefono programėlė gali daugiau",
         body: "Telefonu planuokite korteles, paleiskite rutinas pagal įvykius, tvarkykite žmones, paštą ir atmintį, komentuokite failus.",
+      },
+      ownersRead: {
+        title: "Savininkai gali skaityti visus pokalbius",
+        body: "Savininkas gali atidaryti, ką žmonės rašo su Botais ir grupėse, ir tik skaityti. Nariai, kaip ir anksčiau, mato tik savo ir su jais bendrinamus pokalbius.",
       },
       quietTopics: {
         title: "Tylios temos pačios pasitraukia",
@@ -1063,7 +1091,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Duokite žmonėms būtent tai, ko reikia",
-        body: "Savininkai pasiekia kiekvieną Botą, bet ne kitų žmonių asmeninius pokalbius. Nariui atskirai galima leisti kurti Botus, naudotis darbo aplanku, nustatyti biudžetus ar kviesti žmones.",
+        body: "Savininkai pasiekia kiekvieną Botą. Nariui atskirai galima leisti kurti Botus, naudotis darbo aplanku, nustatyti biudžetus ar kviesti žmones.",
       },
       freshData: {
         title: "Pasenę duomenys nebelieka nepastebėti",

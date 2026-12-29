@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Valinnainen. Vain sinä näet tämän.",
   bots: "Botit tälle henkilölle",
   botsHint:
-    "He näkevät vain tässä avaamasi Botit. Kullakin on omat keskustelunsa, eivätkä he näe muiden keskusteluja. ”Yhteiset keskustelut” antaa heidän lukea myös Botin kaikille avoimet aiheet ensimmäisestä viestistä alkaen. Voit muuttaa tätä myöhemmin sivulla ”Tiimikaavio”.",
+    "He näkevät vain tässä avaamasi Botit. Kullakin on omat keskustelunsa, eivätkä he näe muiden keskusteluja. Omistajat voivat lukea kaikkien keskustelut, ja tämä kerrotaan kutsussa. ”Yhteiset keskustelut” antaa heidän lukea myös Botin kaikille avoimet aiheet ensimmäisestä viestistä alkaen. Voit muuttaa tätä myöhemmin sivulla ”Tiimikaavio”.",
   newPerson: "Uusi henkilö",
   first: "Avautuu ensin",
   theyChoose: "Hän valitsee itse",

@@ -308,6 +308,8 @@ export const routines: Translated = {
     ownZone: "Bot 自己的时区",
     resultsTo: "结果发送到",
     alsoTo: "{{result}}，以及 {{channels}}",
+    follows: "遵循",
+    followsSkill: "它的技能“{{skill}}”：每次运行都按其步骤执行，并据此检查结果",
     watches: "监看",
     watchesPage: "{{page}}。只有这个网页变化时才叫醒 Bot。",
     runsFirst: "先运行的文件",

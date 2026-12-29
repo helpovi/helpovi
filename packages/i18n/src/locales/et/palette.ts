@@ -41,6 +41,8 @@ export const palette: Translated = {
       data: "tabel arv allikas kirje",
       views: "diagramm juhtpaneel ekraan",
       apps: "rakendus tööriist programm",
+      plugins:
+        "turg pood hermes lisandmoodul laiendus pistikprogramm plugin marketplace installi eemalda",
       plan: "seadistus ehitus struktuur mustand",
       templates: "valmis näide algus",
       usage: "token kulu töö liik tähelepanu nädalate kaupa",

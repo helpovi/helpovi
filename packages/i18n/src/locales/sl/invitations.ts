@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Neobvezno. To vidite samo vi.",
   bots: "Boti za to osebo",
   botsHint:
-    "Vidijo samo Bote, ki jih vklopite tukaj. Vsaka oseba ima svoje klepete: tujih ne vidi. S skupnimi klepeti berejo tudi teme Bota, ki so odprte za vse, od prvega sporočila naprej. To lahko pozneje spremenite v organigramu.",
+    "Vidijo samo Bote, ki jih vklopite tukaj. Vsaka oseba ima svoje klepete, tujih pa ne vidi. Lastniki lahko berejo klepete vseh in to piše tudi v vabilu. S skupnimi klepeti berejo tudi teme Bota, ki so odprte za vse, od prvega sporočila naprej. To lahko pozneje spremenite v organigramu.",
   newPerson: "Nova oseba",
   first: "Najprej se odpre",
   theyChoose: "Izbere oseba sama",

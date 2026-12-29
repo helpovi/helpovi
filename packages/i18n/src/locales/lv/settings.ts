@@ -981,6 +981,30 @@ export const settings: Translated = {
     done: "Skaidrs",
     open: "Atvērt",
     notes: {
+      mainBotEquips: {
+        title: "Galvenais Bots apgādā pārējos Botus",
+        body: "Tas bez jautāšanas piešķir tiem darbam vajadzīgos rīkus un atļaujas un pēc tam jums pasaka. Lai lemtu pats, galvenā Bota lapā pazeminiet tā līmeni.",
+      },
+      botPlugins: {
+        title: "Atrodiet spraudņus saviem Botiem",
+        body: "Pārlūkojiet jaunus rīkus vienā lapā un dodiet tos visiem Botiem vai tikai izvēlētajiem.",
+      },
+      routineSkill: {
+        title: "Rutīnas seko pierakstītiem soļiem",
+        body: "Bots var pierakstīt, kā atkārtots darbs jādara un jāpārbauda. Katra izpilde tam seko, un rezultātu pārbauda pēc tā.",
+      },
+      workAsApp: {
+        title: "Lietotne darbam, kas turpinās",
+        body: "Pasūtījumiem, produktiem vai klientiem, kam seko nedēļām ilgi, Bots var izveidot lietotni, kas glabā vēsturi. Sākumā to redzat tikai jūs.",
+      },
+      betterWay: {
+        title: "Boti pamana, kad iet pa apli",
+        body: "Ilga darba laikā Bots apstājas un pajautā sev, vai nav labāka veida.",
+      },
+      shorterRules: {
+        title: "Noteikumi paliek īsi",
+        body: "Kad atmiņa ir ieslēgta, atmiņas Bots naktī saīsina kopīgos noteikumus. Izmaiņu vēsture saglabā katru iepriekšējo tekstu.",
+      },
       newName: {
         title: "Novogent tagad sauc Helpovi",
         body: "Mainījies tikai nosaukums. Jūsu Boti, čati, faili un iestatījumi ir tie paši. Tālrunī instalējiet lietotni Helpovi un pierakstieties vēlreiz.",
@@ -1012,6 +1036,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Tālruņa lietotne prot vairāk",
         body: "No tālruņa plānojiet kartītes, palaidiet rutīnas pēc notikumiem, pārvaldiet cilvēkus, pastu un atmiņu un komentējiet failus.",
+      },
+      ownersRead: {
+        title: "Īpašnieki var lasīt visus čatus",
+        body: "Īpašnieks var atvērt to, ko cilvēki raksta ar Botiem un grupās, un tikai lasīt. Dalībnieki joprojām redz tikai savus un ar viņiem kopīgotos čatus.",
       },
       quietTopics: {
         title: "Klusās tēmas pašas noliekas malā",
@@ -1047,7 +1075,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Dodiet cilvēkiem tieši to, kas vajadzīgs",
-        body: "Īpašnieki piekļūst visiem Botiem, bet ne citu cilvēku privātajām sarunām. Dalībniekam var atsevišķi atļaut veidot Botus, izmantot darba mapi, noteikt budžetus vai aicināt cilvēkus.",
+        body: "Īpašnieki piekļūst visiem Botiem. Dalībniekam var atsevišķi atļaut veidot Botus, izmantot darba mapi, noteikt budžetus vai aicināt cilvēkus.",
       },
       freshData: {
         title: "Veci dati vairs nepaliek nepamanīti",

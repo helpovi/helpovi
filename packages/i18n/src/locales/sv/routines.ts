@@ -332,6 +332,9 @@ export const routines: Translated = {
     ownZone: "Botens egen tidszon",
     resultsTo: "Resultaten skickas till",
     alsoTo: "{{result}}, och {{channels}}",
+    follows: "Följer",
+    followsSkill:
+      "Färdigheten ”{{skill}}”: varje körning följer dess steg och kontrollerar resultatet mot den",
     watches: "Bevakar",
     watchesPage: "{{page}}. Boten väcks bara när sidan har ändrats.",
     runsFirst: "Körs först",

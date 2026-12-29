@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "Κανένα μήνυμα ακόμα",
     unreachable: "Αυτό το Bot δεν απαντά",
     failed: "Η τελευταία απάντηση δεν ολοκληρώθηκε",
+    topicReply: "Νέα απάντηση σε θέμα",
     carriesOn: "Εξαντλήθηκε το όριο, συνεχίζει ώρα {{time}}",
   },
   doing: {

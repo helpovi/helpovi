@@ -509,6 +509,10 @@ export const company: Translated = {
     independentName: "Otsustab kõik, mida saab tagasi võtta",
     independentFooter:
       "Otsustab kõik, mida saab tagasi võtta, ja paneb kirja. Limiidist suurem raha, siduvad kohustused ja see, mida tagasi võtta ei saa, tulevad ikka sinuni.",
+    full: "Täielik",
+    fullName: "Töötab küsimata",
+    fullFooter:
+      "Käivitab kõik käsud, saadab sõnumeid ja otsustab küsimata, ka seda, mida ei saa tagasi võtta. Sulle jõuavad ainult limiiti ületav kulu, õiguslikud kohustused, konto sulgemine ja see, mida tohib teha ainult omanik. Iga otsus jääb kirja.",
     failed: "Seda ei õnnestunud salvestada. Proovi uuesti.",
   },
   teamPause: {
@@ -1799,6 +1803,7 @@ export const company: Translated = {
       ifMissed: "vahele jäänud käivitused",
       remembers: "teab oma viimast aruannet",
       startsFrom: "alustab teisest tulemusest",
+      skill: "järgitav oskus",
       check: "kontroll enne käivitust",
       on: "sees või pausil",
     },

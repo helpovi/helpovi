@@ -33,6 +33,7 @@ export const roster: Translated = {
     empty: "아직 메시지가 없어요",
     unreachable: "이 봇에 연결할 수 없어요",
     failed: "마지막 답장이 끝나지 않음",
+    topicReply: "주제에 새 답장이 있어요",
     carriesOn: "한도 도달, {{time}}에 계속",
   },
   doing: {

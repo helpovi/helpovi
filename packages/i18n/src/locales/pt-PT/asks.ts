@@ -144,7 +144,7 @@ export const asks: Translated = {
       "Se aceitares, todos os Bots podem usar exatamente esta frase, e toda a gente aqui pode lê-la na memória partilhada com o teu nome.",
     readersTeam:
       "Se aceitares, os Bots da equipa de {{name}} podem usar exatamente esta frase, e quem puder abrir a memória dessa equipa lê-a com o teu nome.",
-    rest: "Mais nada desta conversa vai com ela. Sem resposta, fica só contigo.",
+    rest: "Mais nada desta conversa vai com ela. Sem resposta, também não é partilhada.",
     replaces: "Substitui “{{text}}”.",
     contradicts: "Contradiz “{{text}}”. Essa continua válida até um proprietário escolher.",
     yes: "Sim, partilhar",

@@ -145,7 +145,7 @@ export const asks: Translated = {
       "Idan kun ce eh, kowane Bot zai iya amfani da wannan jimlar kamar yadda take, kuma kowa a nan zai iya karanta ta a ƙwaƙwalwar tarayya tare da sunanku.",
     readersTeam:
       "Idan kun ce eh, Bots na tawagar {{name}} za su iya amfani da wannan jimlar kamar yadda take, kuma duk wanda ke iya buɗe ƙwaƙwalwar tawagar zai karanta ta tare da sunanku.",
-    rest: "Ba wani abu daga wannan hirar da zai tafi tare da ita. Idan ba ku amsa ba, za ta tsaya taku kaɗai.",
+    rest: "Babu wani abu daga wannan hirar da zai tafi tare da ita. Idan babu amsa, ita ma ba za a raba ta ba.",
     replaces: "Tana maye gurbin “{{text}}”.",
     contradicts: "Tana saɓa wa “{{text}}”. Waccan ce ke aiki sai mai mallaka ya zaɓa.",
     yes: "Eh, a raba",

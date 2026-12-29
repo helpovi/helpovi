@@ -143,7 +143,7 @@ export const asks: Translated = {
       "Sier du ja, kan alle Boter bruke nøyaktig denne setningen, og alle her kan lese den i det felles minnet med navnet ditt.",
     readersTeam:
       "Sier du ja, kan Botene i teamet til {{name}} bruke nøyaktig denne setningen, og den som kan åpne teamets minne, leser den med navnet ditt.",
-    rest: "Ingenting annet fra denne chatten blir med. Uten svar forblir den bare din.",
+    rest: "Ingenting annet fra denne chatten blir med. Uten svar deles heller ikke dette.",
     replaces: "Den erstatter «{{text}}».",
     contradicts: "Den strider mot «{{text}}». Den gjelder til en eier velger.",
     yes: "Ja, del den",

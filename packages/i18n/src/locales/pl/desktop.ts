@@ -247,9 +247,10 @@ export const desktop: Translated = {
     ask: "Zezwolić Botowi {{name}} na pracę na tym komputerze?",
     workspace: "Obszar roboczy: {{host}}",
     meaning:
-      "Gdy piszesz do tego Bota z tej aplikacji, może on uruchamiać tu polecenia oraz czytać, zmieniać i usuwać twoje pliki. To, co przeczyta, trafia do obszaru roboczego i do modelu AI, z którego korzysta. Helpovi pyta o to raz dla każdego Bota.",
+      "Gdy piszesz do tego Bota z tej aplikacji, może on uruchamiać tu polecenia oraz czytać, zmieniać i usuwać twoje pliki. To, co przeczyta, trafia do obszaru roboczego i do modelu AI, z którego korzysta Bot. Helpovi pyta raz dla każdego Bota, a po zezwoleniu wszystkim Botom nie pyta już wcale.",
     first: "Pierwsze polecenie: {{command}}",
     allow: "Zezwól",
+    allowEvery: "Zezwól wszystkim Botom",
     refuse: "Nie zezwalaj",
   },
   work: {
@@ -265,6 +266,7 @@ export const desktop: Translated = {
       "Boty z {{host}} nie mogą tu pracować, bo ten adres zaczyna się od http i nie potwierdza, który komputer odpowiada. Dodaj obszar roboczy z adresem, który zaczyna się od https.",
     away: "{{host}} nie odpowiada albo wylogowano cię, więc Boty stamtąd nic tu teraz nie zrobią.",
     unnamed: "Bot o nieznanej nazwie",
+    every: "Wszystkie pozostałe Boty",
     allowed: "{{name}} może pracować na tym komputerze",
     ran: "Polecenia od otwarcia aplikacji",
     nothing: "Żaden Bot niczego tu nie uruchomił.",

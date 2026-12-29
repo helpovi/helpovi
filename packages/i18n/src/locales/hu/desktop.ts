@@ -241,9 +241,10 @@ export const desktop: Translated = {
     ask: "Dolgozhat {{name}} ezen a számítógépen?",
     workspace: "Munkaterület: {{host}}",
     meaning:
-      "Ha ebből az alkalmazásból írsz ennek a Botnak, parancsokat futtathat itt, és olvashatja, módosíthatja és törölheti a fájljaidat. Amit elolvas, eljut a munkaterületre és ahhoz az AI-modellhez, amelyet a Bot használ. A Helpovi minden Botnál egyszer kérdez.",
+      "Ha ebből az alkalmazásból írsz ennek a Botnak, parancsokat futtathat itt, és olvashatja, módosíthatja és törölheti a fájljaidat. Amit elolvas, eljut a munkaterületre és ahhoz az AI-modellhez, amelyet a Bot használ. A Helpovi minden Botnál egyszer kérdez, vagy soha többé, ha minden Botnak engedélyt adsz.",
     first: "Az első parancs: {{command}}",
     allow: "Engedélyezem",
+    allowEvery: "Engedélyezés minden Botnak",
     refuse: "Nem engedélyezem",
   },
   work: {
@@ -260,6 +261,7 @@ export const desktop: Translated = {
       "{{host}} Botjai itt nem dolgozhatnak, mert a cím http-vel kezdődik, és így nem igazolható, melyik számítógép válaszol. Add hozzá a munkaterületet https kezdetű címmel.",
     away: "{{host}} nem válaszol, vagy ki vagy jelentkezve, ezért a Botjai most semmit sem tehetnek itt.",
     unnamed: "Ismeretlen nevű Bot",
+    every: "Minden más Bot",
     allowed: "{{name}} dolgozhat ezen a számítógépen",
     ran: "Parancsok a Helpovi megnyitása óta",
     nothing: "Itt még egyik Bot sem futtatott semmit.",

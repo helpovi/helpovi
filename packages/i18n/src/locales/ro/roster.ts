@@ -35,6 +35,7 @@ export const roster: Translated = {
     empty: "Niciun mesaj încă",
     unreachable: "Botul nu răspunde",
     failed: "Ultimul răspuns nu s-a terminat",
+    topicReply: "Răspuns nou într-un subiect",
     carriesOn: "Limită atinsă, continuă la {{time}}",
   },
   doing: {

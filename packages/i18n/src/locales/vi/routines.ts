@@ -331,6 +331,9 @@ export const routines: Translated = {
     ownZone: "Múi giờ riêng của Bot",
     resultsTo: "Kết quả gửi đến",
     alsoTo: "{{result}} và {{channels}}",
+    follows: "Làm theo",
+    followsSkill:
+      "Kỹ năng “{{skill}}”: mỗi lần chạy làm theo các bước và đối chiếu kết quả với kỹ năng này",
     watches: "Theo dõi",
     watchesPage: "{{page}}. Chỉ khi trang này đổi, lần chạy mới đánh thức Bot.",
     runsFirst: "Chạy trước",

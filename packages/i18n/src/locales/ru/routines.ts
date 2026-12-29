@@ -363,6 +363,9 @@ export const routines: Translated = {
     ownZone: "Часовой пояс бота",
     resultsTo: "Куда приходят результаты",
     alsoTo: "{{result}}, а также {{channels}}",
+    follows: "По навыку",
+    followsSkill:
+      "Навык «{{skill}}»: каждый запуск идёт по его шагам и проверяет по нему результат",
     watches: "Отслеживает",
     watchesPage: "{{page}}. Бот просыпается, только когда эта страница изменилась.",
     runsFirst: "Запускается первым",

@@ -143,7 +143,7 @@ export const asks: Translated = {
       "Jos vastaat kyllä, jokainen Botti voi käyttää juuri tätä lausetta, ja kaikki täällä voivat lukea sen yhteisestä muistista nimelläsi.",
     readersTeam:
       "Jos vastaat kyllä, tiimin Botit voivat käyttää juuri tätä lausetta, ja jokainen, joka saa avata tiimin muistin, lukee sen nimelläsi. Vetäjä: {{name}}",
-    rest: "Mitään muuta tästä keskustelusta ei jaeta. Ilman vastausta tieto jää vain sinulle.",
+    rest: "Mitään muuta tästä keskustelusta ei lähde mukaan. Ilman vastausta tätäkään ei jaeta.",
     replaces: "Korvaa tämän: ”{{text}}”.",
     contradicts: "On ristiriidassa tämän kanssa: ”{{text}}”. Se pätee, kunnes omistaja päättää.",
     yes: "Kyllä, jaa",

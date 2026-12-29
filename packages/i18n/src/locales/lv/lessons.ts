@@ -103,6 +103,17 @@ export const lessons: Translated = {
       left: "Ieraksts joprojām ir sadaļā „Faili”, Bota augšupielādēs. Izdzēsiet to tur, kad vairs nevajag.",
     },
   },
+  gaps: {
+    title: "Ko nezināja {{name}}",
+    hint: "Atzīmēts, kamēr tas strādāja jūsu labā. Šo sarakstu redzat tikai jūs.",
+    times_zero: "Pietrūka {{count}} reizes",
+    times_one: "Pietrūka {{count}} reizi",
+    times_other: "Pietrūka {{count}} reizes",
+    teach: "Iemācīt",
+    drop: "Nav vajadzīgs: {{subject}}",
+    dropped: "Noņemts no saraksta.",
+    failed: "Neizdevās mainīt sarakstu. Mēģiniet vēlreiz.",
+  },
   difference: {
     title: "Kas mainījās",
     files: "Uzrakstītie vai noņemtie faili: {{files}}",

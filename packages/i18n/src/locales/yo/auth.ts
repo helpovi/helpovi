@@ -18,7 +18,8 @@ export const auth: Translated = {
     "Kóòdù tó hàn nígbà tí ìfisórí-ẹ̀rọ parí, tàbí HELPOVI_OWNER_CODE tó bá jẹ́ container.",
   ownerCodeMissing: "Kọ kóòdù ìṣètò",
   invitedTitle: "A pè ọ́ wá",
-  invitedIntro: "Ṣẹ̀dá àkáǹtì láti bá àwọn Bot ibi iṣẹ́ yìí ṣiṣẹ́.",
+  invitedIntro:
+    "Forúkọ sílẹ̀ láti bá àwọn Bot inú ibi iṣẹ́ yìí ṣiṣẹ́. Àwọn olùdarí rẹ̀ lè ka ohun tí o bá kọ sí wọn.",
   createAccount: "Ṣẹ̀dá àkáǹtì",
   toSignIn: "Lọ sí ìwọlé",
   unreachable: "Helpovi kò ṣeé kàn sí báyìí.",

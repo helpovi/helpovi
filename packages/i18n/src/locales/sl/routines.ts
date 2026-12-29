@@ -366,6 +366,9 @@ export const routines: Translated = {
     ownZone: "Časovni pas Bota",
     resultsTo: "Kam gredo rezultati",
     alsoTo: "{{result}} in {{channels}}",
+    follows: "Sledi",
+    followsSkill:
+      "Veščina »{{skill}}«: vsak zagon sledi njenim korakom in po njej preveri rezultat",
     watches: "Spremlja",
     watchesPage: "{{page}}. Zagon zbudi Bota samo, ko se je ta stran spremenila.",
     runsFirst: "Najprej se zažene",

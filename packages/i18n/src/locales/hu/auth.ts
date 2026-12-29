@@ -17,7 +17,8 @@ export const auth: Translated = {
   ownerCodeHint: "A telepítés végén megjelenő kód, konténerben pedig a HELPOVI_OWNER_CODE értéke.",
   ownerCodeMissing: "Add meg a beállítási kódot",
   invitedTitle: "Meghívót kaptál",
-  invitedIntro: "Hozz létre egy fiókot, és dolgozz együtt a munkaterület Botjaival.",
+  invitedIntro:
+    "Hozz létre egy fiókot, és dolgozz együtt a munkaterület Botjaival. A tulajdonosok olvashatják, amit nekik írsz.",
   createAccount: "Fiók létrehozása",
   toSignIn: "Tovább a bejelentkezéshez",
   unreachable: "A Helpovi most nem érhető el.",

@@ -150,11 +150,10 @@ export const abilities: Translated = {
       subtitle:
         "Bővítmények a Hermes katalógusából. Mindegyik saját kódot futtat a szerveren, {{name}} hozzáférésével.",
       search: "Keresés a bővítmények között",
-      hint: "Arra keress, amit el szeretnél végeztetni, például „naptár” vagy „számlák”.",
+      hint: "A katalógus angol nyelvű, ezért angol szavakkal keress, például „calendar” vagy „invoice”.",
       searching: "Keresés…",
       searchFailed: "Most nem lehet keresni. Próbáld újra.",
       noMatch: "Nincs találat erre: „{{query}}”.",
-      installed: "Már telepítve",
       back: "Találatok",
       by: "Készítette: {{maintainer}}",
       version: "Verzió: {{version}}",
@@ -164,8 +163,6 @@ export const abilities: Translated = {
       hooks_one: "{{count}} ponton lép be {{name}} munkájába",
       hooks_other: "{{count}} ponton lép be {{name}} munkájába",
       keys: "Saját kulcs kell hozzá ({{keys}}). Telepítés után itt adhatod meg.",
-      knownIssues_one: "A Hermes {{count}} ismert hibát tart nyilván róla.",
-      knownIssues_other: "A Hermes {{count}} ismert hibát tart nyilván róla.",
       docs: "Mit csinál, részletesen",
       consent:
         "A telepítés letölti a kódját, hozzáadja a Hermeshez a szükséges csomagokat, és bekapcsolja {{name}} részére. A Hermes előbb ellenőrzi, és a kockázatosat elutasítja.",
@@ -174,6 +171,7 @@ export const abilities: Translated = {
       installedFor: "Telepítve. {{name}} a következő üzenetétől használhatja.",
       installFailed:
         "Nem sikerült telepíteni. Lehet, hogy a Hermes az ellenőrzés után elutasította, vagy megszakadt a letöltés.",
+      refused: "A Hermes nem telepítette: {{reason}}",
       tooNew: "Újabb Hermes kell hozzá, mint ami ezen a szerveren fut.",
       ownerOnly:
         "Bővítményt csak az telepíthet, aki a Helpovit telepítette, mert a bővítmények idegen kódot futtatnak.",
@@ -396,10 +394,6 @@ export const abilities: Translated = {
       name: "Segítők",
       description: "A munka egyes részeit segítőknek adja",
     },
-    kanban: {
-      name: "Tábla",
-      description: "Feladatokat vesz fel a tábláról, és frissíti őket",
-    },
     cronjob: {
       name: "Rutinok",
       description: "Rutinokat állít be és futtat",
@@ -407,6 +401,11 @@ export const abilities: Translated = {
     connections: {
       name: "Kapcsolatok",
       description: "A csatlakoztatott szolgáltatásaidat és fiókjaidat használja",
+    },
+    mobile_device: {
+      name: "Párosított telefon",
+      description:
+        "A párosított telefonod naptárát, emlékeztetőit, névjegyeit és helyadatait használja",
     },
     x_search: {
       name: "Keresés az X-en",

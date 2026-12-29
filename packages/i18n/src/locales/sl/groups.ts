@@ -61,7 +61,7 @@ export const groups: Translated = {
   readers: {
     title: "Kdo bere to temo?",
     legend: "Kdo jo bere",
-    onlyYou: "To berete samo vi",
+    onlyYou: "To berete samo vi in lastniki",
     keep: "Obdrži zase",
     short: {
       me: "Samo jaz",
@@ -74,9 +74,9 @@ export const groups: Translated = {
       everyone: "Vsi, ki smejo deliti tega Bota",
     },
     note: {
-      me: "Vaših tem ne bere nihče drug, tudi lastnik delovnega prostora ne.",
+      me: "Vaših tem ne delite z drugimi. Lastniki delovnega prostora jih lahko berejo, tako kot vsak klepet v njem.",
       everyone:
-        "Tukaj berejo in pišejo vsi, ki smejo deliti tega Bota. Kdor ga dobi pozneje, se prav tako pridruži in prebere vse od prvega sporočila.",
+        "Tukaj berejo in pišejo vsi, ki smejo deliti tega Bota. Kdor ga dobi pozneje, se prav tako pridruži in prebere vse od prvega sporočila. Berejo lahko tudi lastniki delovnega prostora.",
     },
   },
   people: {
@@ -95,9 +95,10 @@ export const groups: Translated = {
     readBy: "Berejo: {{names}}",
     host: "Pobudnik",
     readByEveryone: "Berejo: {{names}} in kdor se pridruži pozneje",
-    footer: "Kdor je začel ta pogovor, lahko dodaja ljudi. Ti preberejo vse.",
+    footer:
+      "Kdor je začel ta pogovor, lahko dodaja ljudi. Ti preberejo vse. Berejo ga lahko tudi lastniki delovnega prostora.",
     footerEveryone:
-      "Odprto vsem, ki smejo deliti tega Bota. Tudi kdor ga dobi pozneje, prebere vse.",
+      "Odprto vsem, ki smejo deliti tega Bota. Tudi kdor ga dobi pozneje, prebere vse. Enako velja za lastnike delovnega prostora.",
     addedBy: "Dodano: {{date}}, dodal: {{name}}",
     joined: "Pridružitev z dostopom do Bota: {{date}}",
     add: "Dodaj ljudi",

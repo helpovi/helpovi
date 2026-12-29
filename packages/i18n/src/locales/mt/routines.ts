@@ -399,6 +399,9 @@ export const routines: Translated = {
     ownZone: "Iż-żona tal-ħin tal-Bot",
     resultsTo: "Fejn imorru r-riżultati",
     alsoTo: "{{result}}, kif ukoll {{channels}}",
+    follows: "Issegwi",
+    followsSkill:
+      "Il-ħila “{{skill}}”: kull tħaddima ssegwi l-passi tagħha u tiċċekkja r-riżultat skontha",
     watches: "Tħares lejn",
     watchesPage: "{{page}}. Tħaddima tqajjem il-Bot biss meta tinbidel din il-paġna.",
     runsFirst: "Jaħdem l-ewwel",

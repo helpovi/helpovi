@@ -14,6 +14,8 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Voor jou",
+    suggestions_one: "{{count}} voorstel",
+    suggestions_other: "{{count}} voorstellen",
     emptyTitle: "Er wacht niets op je",
     emptyBody: "Als een Bot een beslissing of antwoord van je nodig heeft, zie je dat hier.",
     count_one: "{{count}} ding wacht op je",

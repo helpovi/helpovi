@@ -98,6 +98,17 @@ export const lessons: Translated = {
       left: "La registrazione è ancora in File, tra i caricamenti del Bot. Eliminala lì quando non ti serve più.",
     },
   },
+  gaps: {
+    title: "Cosa non sapeva {{name}}",
+    hint: "Annotato mentre lavorava per te. Solo tu vedi questo elenco.",
+    times_one: "Mancato una volta",
+    times_many: "Mancato {{count}} di volte",
+    times_other: "Mancato {{count}} volte",
+    teach: "Insegna",
+    drop: "Non serve: {{subject}}",
+    dropped: "Tolto dall’elenco.",
+    failed: "Impossibile modificare l’elenco. Riprova.",
+  },
   difference: {
     title: "Cosa è cambiato",
     files: "File scritti o rimossi: {{files}}",

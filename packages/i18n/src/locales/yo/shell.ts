@@ -14,6 +14,7 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Fún ọ",
+    suggestions_other: "Àbá {{count}}",
     emptyTitle: "Kò sí ohun tó ń dúró dè ọ́",
     emptyBody: "Tí Bot kan bá nílò ìpinnu tàbí ìdáhùn rẹ, ibí ni wàá ti rí i.",
     count_other: "Ohun {{count}} ń dúró dè ọ́",

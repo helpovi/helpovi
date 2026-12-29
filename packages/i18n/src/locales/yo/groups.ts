@@ -50,7 +50,7 @@ export const groups: Translated = {
   readers: {
     title: "Ta ló ń ka àkòrí yìí?",
     legend: "Ẹni tó ń kà á",
-    onlyYou: "Ìwọ nìkan lò ń ka èyí",
+    onlyYou: "Ìwọ àti àwọn olùdarí nìkan ló ń ka èyí",
     keep: "Jẹ́ kó jẹ́ tèmi nìkan",
     short: {
       me: "Èmi nìkan",
@@ -63,9 +63,9 @@ export const groups: Translated = {
       everyone: "Gbogbo ẹni tó lè lo Bot yìí ní àjọpín",
     },
     note: {
-      me: "Kò sí ẹlòmíràn tó ń ka àkòrí tìrẹ, títí kan olùdarí ibi iṣẹ́ yìí.",
+      me: "A kò pín àwọn àkòrí tìrẹ pẹ̀lú àwọn yòókù. Àwọn olùdarí ibi iṣẹ́ náà lè kà wọ́n, bí wọ́n ṣe lè ka gbogbo ìtàkùrọ̀sọ níbí.",
       everyone:
-        "Gbogbo ẹni tó lè lo Bot yìí ní àjọpín ló ń kà tó sì ń kọ̀wé níbí. Ẹni tó bá gba àyè rẹ̀ tó bá yá náà máa wọlé, á sì ka gbogbo rẹ̀ láti àtẹ̀jíṣẹ́ àkọ́kọ́.",
+        "Gbogbo ẹni tó ní ìyọ̀ǹda láti pín Bot yìí ló ń kà, tó sì ń kọ níbí. Ẹni tí a bá fún ní ìyọ̀ǹda lẹ́yìn náà máa darapọ̀ pẹ̀lú, á sì ka gbogbo rẹ̀ láti àtẹ̀jíṣẹ́ àkọ́kọ́. Àwọn olùdarí ibi iṣẹ́ náà lè kà á pẹ̀lú.",
     },
   },
   people: {
@@ -80,9 +80,10 @@ export const groups: Translated = {
     readBy: "Àwọn tó ń kà á: {{names}}",
     host: "Òun ló bẹ̀rẹ̀ rẹ̀",
     readByEveryone: "{{names}} ló ń kà á, àti ẹni yòówù tó bá wọlé tó bá yá",
-    footer: "Ẹni tó bẹ̀rẹ̀ ìtàkùrọ̀sọ yìí lè fi èèyàn kún un. Wọ́n máa ka gbogbo rẹ̀.",
+    footer:
+      "Ẹni tó bẹ̀rẹ̀ ìtàkùrọ̀sọ yìí lè fi àwọn èèyàn kún un. Wọ́n máa ka gbogbo rẹ̀. Àwọn olùdarí ibi iṣẹ́ náà lè kà á pẹ̀lú.",
     footerEveryone:
-      "Ó ṣí sílẹ̀ fún gbogbo ẹni tó lè lo Bot yìí ní àjọpín. Ẹni tó bá gba àyè rẹ̀ tó bá yá náà máa ka gbogbo rẹ̀.",
+      "Ó ṣí sílẹ̀ fún gbogbo ẹni tó ní ìyọ̀ǹda láti pín Bot yìí. Ẹni tí a bá fún ní ìyọ̀ǹda lẹ́yìn náà máa ka gbogbo rẹ̀ pẹ̀lú. Bẹ́ẹ̀ náà ni àwọn olùdarí ibi iṣẹ́ náà.",
     addedBy: "{{name}} ló fi kún un, {{date}}",
     joined: "Ó wọlé {{date}}, pẹ̀lú àyè sí Bot náà",
     add: "Fi èèyàn kún un",

@@ -96,6 +96,16 @@ export const lessons: Translated = {
       left: "Die Aufnahme liegt noch unter „Dateien“, in den Uploads des Bots. Lösche sie dort, wenn du sie nicht mehr brauchst.",
     },
   },
+  gaps: {
+    title: "Was {{name}} nicht wusste",
+    hint: "Notiert, während der Bot für dich gearbeitet hat. Nur du siehst diese Liste.",
+    times_one: "Einmal gefehlt",
+    times_other: "{{count}}-mal gefehlt",
+    teach: "Beibringen",
+    drop: "Nicht nötig: {{subject}}",
+    dropped: "Von der Liste entfernt.",
+    failed: "Die Liste konnte nicht geändert werden. Versuch es noch einmal.",
+  },
   difference: {
     title: "Was sich geändert hat",
     files: "Geschriebene oder entfernte Dateien: {{files}}",

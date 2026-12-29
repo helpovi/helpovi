@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Opcional. Só você vê.",
   bots: "Bots para esta pessoa",
   botsHint:
-    "A pessoa vê só os Bots que você liberar aqui. Cada pessoa tem as próprias conversas: as de outras não aparecem para ela. Com Conversas compartilhadas, ela também lê os tópicos de um Bot abertos a todos, desde a primeira mensagem. Você pode mudar isso depois no Organograma.",
+    "A pessoa só vê os Bots que você liberar aqui. Cada um tem as próprias conversas e não vê as de mais ninguém. Os proprietários podem ler as conversas de todos, e o convite informa isso. Com as conversas compartilhadas, ela também lê os tópicos de um Bot abertos a todos, desde a primeira mensagem. Você pode mudar isso depois no Organograma.",
   newPerson: "A nova pessoa",
   first: "Abre primeiro",
   theyChoose: "A pessoa escolhe",

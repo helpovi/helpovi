@@ -995,6 +995,30 @@ export const settings: Translated = {
     done: "Verstanden",
     open: "Öffnen",
     notes: {
+      mainBotEquips: {
+        title: "Dein Haupt-Bot stattet die anderen Bots aus",
+        body: "Er gibt ihnen die Tools und Berechtigungen, die ihre Arbeit braucht, ohne dich zu fragen, und sagt dir danach Bescheid. Willst du selbst entscheiden, senke die Stufe des Haupt-Bots auf seiner Seite.",
+      },
+      botPlugins: {
+        title: "Plugins für deine Bots finden",
+        body: "Sieh dir neue Tools auf einer Seite an und gib sie allen Bots oder nur ausgewählten.",
+      },
+      routineSkill: {
+        title: "Routinen folgen festen Schritten",
+        body: "Ein Bot kann aufschreiben, wie wiederkehrende Arbeit erledigt und geprüft wird. Jeder Durchlauf folgt dem, und das Ergebnis wird daran geprüft.",
+      },
+      workAsApp: {
+        title: "Eine App für laufende Arbeit",
+        body: "Für Bestellungen, Produkte oder Kunden, die er über Wochen verfolgt, kann ein Bot eine App bauen, die den Verlauf festhält. Zunächst siehst nur du sie.",
+      },
+      betterWay: {
+        title: "Bots merken, wenn sie sich im Kreis drehen",
+        body: "Bei längerer Arbeit hält ein Bot inne und fragt sich, ob es einen besseren Weg gibt.",
+      },
+      shorterRules: {
+        title: "Regeln bleiben kurz",
+        body: "Ist das Gedächtnis an, fasst der Gedächtnis-Bot gemeinsame Regeln nachts kürzer. Der Änderungsverlauf behält jeden früheren Text.",
+      },
       newName: {
         title: "Novogent heißt jetzt Helpovi",
         body: "Nur der Name hat sich geändert. Deine Bots, Chats, Dateien und Einstellungen sind dieselben. Installiere auf dem Handy die Helpovi-App und melde dich noch einmal an.",
@@ -1026,6 +1050,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Die Handy-App kann mehr",
         body: "Plane Karten, starte Routinen durch Ereignisse, verwalte Personen, E-Mail und Gedächtnis und kommentiere Dateien vom Handy aus.",
+      },
+      ownersRead: {
+        title: "Admins können jeden Chat lesen",
+        body: "Ein Admin kann öffnen, was Personen mit den Bots und in Gruppen schreiben, und es nur lesen. Mitglieder sehen weiterhin nur ihre eigenen und die mit ihnen geteilten Chats.",
       },
       quietTopics: {
         title: "Ruhige Themen räumen sich selbst weg",
@@ -1061,7 +1089,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Gib Personen genau das, was sie brauchen",
-        body: "Admins erreichen jeden Bot, aber nicht die privaten Unterhaltungen anderer. Einem Mitglied lässt sich einzeln erlauben, Bots zu erstellen, den Arbeitsordner zu nutzen, Budgets festzulegen oder Personen einzuladen.",
+        body: "Admins erreichen jeden Bot. Einem Mitglied lässt sich einzeln erlauben, Bots zu erstellen, den Arbeitsordner zu nutzen, Budgets festzulegen oder Personen einzuladen.",
       },
       freshData: {
         title: "Alte Daten bleiben nicht mehr unbemerkt",

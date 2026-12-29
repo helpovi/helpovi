@@ -98,6 +98,17 @@ export const lessons: Translated = {
       left: "A gravação continua em Arquivos, nos envios do Bot. Exclua lá quando não precisar mais.",
     },
   },
+  gaps: {
+    title: "O que {{name}} não sabia",
+    hint: "Anotado enquanto trabalhava para você. Só você vê esta lista.",
+    times_one: "Fez falta {{count}} vez",
+    times_many: "Fez falta {{count}} de vezes",
+    times_other: "Fez falta {{count}} vezes",
+    teach: "Ensinar",
+    drop: "Não precisa: {{subject}}",
+    dropped: "Fora da lista.",
+    failed: "Não foi possível alterar a lista. Tente de novo.",
+  },
   difference: {
     title: "O que mudou",
     files: "Arquivos que ele gravou ou removeu: {{files}}",

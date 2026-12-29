@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "Bado hakuna jumbe",
     unreachable: "Imeshindwa kumfikia Bot huyu",
     failed: "Jibu la mwisho halikukamilika",
+    topicReply: "Jibu jipya kwenye mada",
     carriesOn: "Kikomo kimefikiwa, ataendelea {{time}}",
   },
   doing: {

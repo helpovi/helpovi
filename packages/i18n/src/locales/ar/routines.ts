@@ -414,6 +414,8 @@ export const routines: Translated = {
     ownZone: "المنطقة الزمنية للبوت",
     resultsTo: "وجهة النتائج",
     alsoTo: "{{result}}، وأيضًا {{channels}}",
+    follows: "المهارة المتّبعة",
+    followsSkill: "مهارتها «{{skill}}»: كل تشغيل يتبع خطواتها ويراجع النتيجة وفقها",
     watches: "يراقب",
     watchesPage: "{{page}}. لا يوقظ التشغيل البوت إلا حين تتغير هذه الصفحة.",
     runsFirst: "يُشغَّل أولًا",

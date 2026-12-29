@@ -121,6 +121,7 @@ export const chat: Translated = {
   loadingEarlier: "Inapakia jumbe za awali",
   latest: "Za karibuni",
   today: "Leo",
+  newMessages: "Mpya",
   yesterday: "Jana",
   you: "Wewe",
   sending: "Inatuma…",
@@ -177,7 +178,11 @@ export const chat: Translated = {
         "Kikomo kimefikiwa kwenye {{service}}. Kitaanza upya {{when}}. Jaribu tena wakati huo au ubadilishe modeli.",
       model: "Modeli hii haiwezi kutumika kwenye {{service}}.",
       summarize: "Gumzo hili limekuwa refu mno kwa modeli. Lifupishe, kisha ujaribu tena.",
+      steps:
+        "Ametumia hatua zote anazoruhusiwa kwa jibu moja. Alichofanya hadi sasa kimehifadhiwa.",
     },
+    carryOn: "Endelea",
+    carryOnAsk: "Endelea kutoka ulipoishia na umalize yaliyobaki.",
     signIn: "Ingia tena",
     changeKey: "Badilisha ufunguo",
     owner: {
@@ -307,6 +312,7 @@ export const chat: Translated = {
     decision: "Uamuzi umefanywa",
     answer: "Jibu limebatilishwa",
     carry: "Anaendeleza jibu lililosimama",
+    steps: "Ametumia hatua zake zote za jibu moja",
     announced: "Iliendelea yenyewe",
     wait: "Kusubiri kwenye gumzo hili kumeisha",
     mail: "Barua pepe imeingia",
@@ -684,7 +690,7 @@ export const chat: Translated = {
     note: "Ongeza dokezo",
     noteHint: "Bot afanye nini nazo?",
     onlyYou:
-      "Nakala inaenda kwenye mada mpya unayoisoma wewe tu. Hakuna kinachobadilika kwenye gumzo hili.",
+      "Nakala inaingia kwenye mada mpya yako mwenyewe. Hakuna kinachobadilika kwenye gumzo hili.",
     submit: "Tuma",
     sending: "Inatuma…",
     sent: "{{name}} amezipata",
@@ -794,6 +800,9 @@ export const chat: Translated = {
     opening: "Inafungua mwonekano {{name}}",
     unreadable: "Imeshindwa kuonyesha mwonekano huu.",
     unread: "Imeshindwa kusoma mwonekano huu kwa sasa.",
+    blank: "Hakuna kilichotokea kwenye ukurasa huu.",
+    fix: "Omba marekebisho",
+    fixAsked: "Marekebisho yameombwa",
   },
   widget: {
     of: "kati ya {{target}}",

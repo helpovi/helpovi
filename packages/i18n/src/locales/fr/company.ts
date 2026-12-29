@@ -545,6 +545,10 @@ export const company: Translated = {
     independentName: "Décide tout ce qui peut s’annuler",
     independentFooter:
       "Décide tout ce qui peut s’annuler et le consigne. Les dépenses au-delà du plafond, les engagements fermes et ce qui ne peut pas s’annuler vous reviennent toujours.",
+    full: "Total",
+    fullName: "Travaille sans demander",
+    fullFooter:
+      "Exécute toutes les commandes, envoie les messages et décide sans demander, même ce qui ne peut pas s’annuler. Seuls vous reviennent les dépenses au-delà du plafond, les engagements juridiques, la fermeture d’un compte et ce que seul un propriétaire peut faire. Chaque décision reste consignée.",
     failed: "Impossible d’enregistrer. Réessayez.",
   },
   teamPause: {
@@ -1924,6 +1928,7 @@ export const company: Translated = {
       ifMissed: "exécutions manquées",
       remembers: "connaît son dernier rapport",
       startsFrom: "part d’un autre résultat",
+      skill: "compétence suivie",
       check: "vérification avant l’exécution",
       on: "activée ou en pause",
     },

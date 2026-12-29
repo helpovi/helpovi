@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "tabele številke viri zapisi",
       views: "grafikoni nadzorna plošča zaslon",
       apps: "aplikacije orodja programi",
+      plugins: "tržnica trgovina hermes razširitve dodatki vtičniki namesti odstrani marketplace",
       plan: "nastavitev zgradba osnutek",
       templates: "pripravljene predloge primeri začetek",
       usage: "žetoni strošek po vrsti dela vredno ogleda teden za tednom",

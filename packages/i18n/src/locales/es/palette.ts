@@ -41,6 +41,8 @@ export const palette: Translated = {
       data: "tablas números fuentes registros",
       views: "gráficas gráficos panel pantalla",
       apps: "aplicaciones herramientas programas",
+      plugins:
+        "marketplace tienda mercado hermes plugin extensiones complementos instalar eliminar quitar",
       plan: "configurar crear estructura borrador",
       templates: "predefinidas listas ejemplos empezar",
       usage: "tokens costo gasto coste por tipo de trabajo vale la pena revisar semana a semana",

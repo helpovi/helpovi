@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Opcjonalnie. Widzisz to tylko ty.",
   bots: "Boty dla tej osoby",
   botsHint:
-    "Te osoby widzą tylko Boty, które tu włączysz. Każda osoba ma własne czaty: cudzych nie widzi. Przy wspólnych czatach czyta też tematy Bota otwarte dla wszystkich, od pierwszej wiadomości. Możesz to później zmienić na stronie „Struktura zespołu”.",
+    "Te osoby widzą tylko Boty, które tu włączysz. Każda ma własne czaty, a cudzych nie widzi. Właściciele mogą czytać czaty wszystkich i zaproszenie o tym informuje. Przy wspólnych czatach czyta się też tematy Bota otwarte dla wszystkich, od pierwszej wiadomości. Możesz to później zmienić na stronie „Struktura zespołu”.",
   newPerson: "Nowa osoba",
   first: "Otwiera się pierwszy",
   theyChoose: "Wybierze ta osoba",

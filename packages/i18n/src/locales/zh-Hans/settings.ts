@@ -896,6 +896,30 @@ export const settings: Translated = {
     done: "知道了",
     open: "打开",
     notes: {
+      mainBotEquips: {
+        title: "主 Bot 为其他 Bot 配备工具",
+        body: "它会直接把工作所需的工具和权限交给它们，不先问你，事后告诉你。想自己决定的话，在主 Bot 的页面调低它的自主级别。",
+      },
+      botPlugins: {
+        title: "为你的 Bot 找插件",
+        body: "在一个页面浏览新工具，交给所有 Bot 或只给你挑选的 Bot。",
+      },
+      routineSkill: {
+        title: "定时任务按写好的步骤执行",
+        body: "Bot 可以把重复性工作的做法和检查方式写下来。每次运行都照此执行，结果也按它检查。",
+      },
+      workAsApp: {
+        title: "为持续的工作做一个应用",
+        body: "对跟进数周的订单、商品或客户，Bot 可以做一个保留历史记录的应用。起初只有你能看到。",
+      },
+      betterWay: {
+        title: "Bot 会发现自己在原地打转",
+        body: "做长时间的工作时，Bot 会停下来问自己有没有更好的办法。",
+      },
+      shorterRules: {
+        title: "规则保持简短",
+        body: "开启记忆后，记忆 Bot 会在夜间把共享规则改得更简洁。变更记录保留每个旧版本。",
+      },
       newName: {
         title: "Novogent 现在叫 Helpovi",
         body: "只改了名称。你的 Bot、聊天、文件和设置都没有变。在手机上请安装 Helpovi 应用并重新登录。",
@@ -927,6 +951,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "手机应用能做更多事了",
         body: "用手机就能安排卡片、用事件触发定时任务、管理成员、邮件和记忆，还能对文件发表评论。",
+      },
+      ownersRead: {
+        title: "所有者可以查看所有聊天",
+        body: "所有者可以打开大家与 Bot 和在群组中发的内容，但只能查看。成员仍然只能看到自己的聊天和分享给他们的聊天。",
       },
       quietTopics: {
         title: "沉寂的话题会自动归档",
@@ -962,7 +990,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "给每个人刚好需要的权限",
-        body: "所有者可以使用所有 Bot，但看不到别人的私密对话。可以分别允许成员新建 Bot、使用工作文件夹、设置预算或邀请成员。",
+        body: "所有者可以使用所有 Bot。可以分别允许成员新建 Bot、使用工作文件夹、设置预算或邀请成员。",
       },
       freshData: {
         title: "过期数据不再无人察觉",

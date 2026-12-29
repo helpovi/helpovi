@@ -17,7 +17,8 @@ export const auth: Translated = {
   ownerCodeHint: "Lambar da aka nuna a ƙarshen girkawa, ko HELPOVI_OWNER_CODE idan a container ne.",
   ownerCodeMissing: "Ku shigar da lambar kafawa",
   invitedTitle: "An gayyace ku",
-  invitedIntro: "Ku buɗe asusu don yin aiki da Bots na wannan wurin aiki.",
+  invitedIntro:
+    "Ku buɗe asusu don yin aiki da Bots da ke wannan wurin aiki. Masu mallakarsa na iya karanta abin da kuke rubuta musu.",
   createAccount: "Buɗe asusu",
   toSignIn: "Je wurin shiga",
   unreachable: "Yanzu ba za a iya haɗuwa da Helpovi ba.",

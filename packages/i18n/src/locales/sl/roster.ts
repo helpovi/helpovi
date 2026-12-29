@@ -36,6 +36,7 @@ export const roster: Translated = {
     empty: "Ni še sporočil",
     unreachable: "Ta Bot ni dosegljiv",
     failed: "Zadnji odgovor se ni dokončal",
+    topicReply: "Nov odgovor v temi",
     carriesOn: "Omejitev je dosežena, nadaljuje ob {{time}}",
   },
   doing: {

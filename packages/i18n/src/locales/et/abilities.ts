@@ -150,11 +150,10 @@ export const abilities: Translated = {
       subtitle:
         "Lisandmoodulid Hermese kataloogist. Igaüks käivitab serveris oma koodi samade õigustega, mis on Botil {{name}}.",
       search: "Otsi lisandmooduleid",
-      hint: "Otsi selle järgi, mida on vaja teha, näiteks „kalender“ või „arved“.",
+      hint: "Kataloog on inglise keeles, seega otsi ingliskeelsete sõnadega, näiteks „calendar“ või „invoice“.",
       searching: "Otsimine…",
       searchFailed: "Praegu ei saa otsida. Proovi uuesti.",
       noMatch: "Otsingule „{{query}}“ ei leitud vasteid.",
-      installed: "Juba installitud",
       back: "Tulemused",
       by: "Autor: {{maintainer}}",
       version: "Versioon {{version}}",
@@ -164,8 +163,6 @@ export const abilities: Translated = {
       hooks_one: "Sekkub {{count}} kohas, kui {{name}} töötab",
       hooks_other: "Sekkub {{count}} kohas, kui {{name}} töötab",
       keys: "Vajab oma võtit ({{keys}}). Saad selle siin lisada, kui lisandmoodul on installitud.",
-      knownIssues_one: "Hermesel on selle kohta kirjas {{count}} teadaolev probleem.",
-      knownIssues_other: "Hermesel on selle kohta kirjas {{count}} teadaolevat probleemi.",
       docs: "Loe, mida see teeb",
       consent:
         "Installimisel laaditakse alla lisandmooduli kood, lisatakse Hermesele vajalikud paketid ja lülitatakse moodul Botile {{name}} sisse. Hermes kontrollib selle enne üle ja riskantset ei installi.",
@@ -174,6 +171,7 @@ export const abilities: Translated = {
       installedFor: "Installitud. {{name}} saab seda kasutada alates järgmisest sõnumist.",
       installFailed:
         "Installida ei õnnestunud. Hermes võis selle pärast kontrolli tagasi lükata või jäi allalaadimine pooleli.",
+      refused: "Hermes ei installinud seda: {{reason}}",
       tooNew: "See vajab uuemat Hermest, kui selles serveris on.",
       ownerOnly:
         "Lisandmooduleid saab installida ainult Helpovi seadistaja, sest need käivitavad teiste kirjutatud koodi.",
@@ -392,10 +390,6 @@ export const abilities: Translated = {
       name: "Abilised",
       description: "Annab osa tööst abilistele",
     },
-    kanban: {
-      name: "Tahvel",
-      description: "Võtab tahvlilt ülesandeid ja uuendab neid",
-    },
     cronjob: {
       name: "Rutiinid",
       description: "Loob ja käivitab rutiine",
@@ -403,6 +397,10 @@ export const abilities: Translated = {
     connections: {
       name: "Ühendused",
       description: "Kasutab teenuseid ja kontosid, mille ühendad",
+    },
+    mobile_device: {
+      name: "Seotud telefon",
+      description: "Kasutab sinu seotud telefoni kalendrit, meeldetuletusi, kontakte ja asukohta",
     },
     x_search: {
       name: "X-i otsing",

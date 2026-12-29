@@ -144,7 +144,7 @@ export const asks: Translated = {
       "Ako pristanete, svaki Bot može koristiti točno ovu rečenicu, a svi ovdje mogu je pročitati u zajedničkoj memoriji uz vaše ime.",
     readersTeam:
       "Ako pristanete, Botovi iz tima koji vodi {{name}} mogu koristiti točno ovu rečenicu, a tko smije otvoriti memoriju tog tima, čita je uz vaše ime.",
-    rest: "Ništa drugo iz ovog razgovora ne ide s njom. Bez odgovora ostaje samo vaša.",
+    rest: "Ništa drugo iz ovog razgovora ne dijeli se uz to. Bez odgovora ne dijeli se ni ova rečenica.",
     replaces: "Zamjenjuje „{{text}}”.",
     contradicts: "Proturječi ovome: „{{text}}”. To vrijedi dok vlasnik ne odabere.",
     yes: "Da, podijeli",

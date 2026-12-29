@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "Engin skilaboð enn",
     unreachable: "Ekkert samband við þennan Botta",
     failed: "Síðasta svarið kláraðist ekki",
+    topicReply: "Nýtt svar í þræði",
     carriesOn: "Hámarkinu er náð, heldur áfram kl. {{time}}",
   },
   doing: {

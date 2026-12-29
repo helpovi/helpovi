@@ -565,6 +565,10 @@ export const company: Translated = {
     independentName: "Odloča o vsem, kar je mogoče razveljaviti",
     independentFooter:
       "Odloča o vsem, kar je mogoče razveljaviti, in to zapiše. Denar nad omejitvijo, zavezujoče obveznosti in vse, česar ni mogoče razveljaviti, še vedno pride k vam.",
+    full: "Polno",
+    fullName: "Dela brez spraševanja",
+    fullFooter:
+      "Zažene vsak ukaz, pošilja sporočila in odloča brez spraševanja, tudi o tem, česar ni mogoče razveljaviti. K vam pridejo le poraba nad omejitvijo, pravne obveznosti, zaprtje računa in to, kar sme samo lastnik. Vsaka odločitev ostane zapisana.",
     failed: "Tega ni bilo mogoče shraniti. Poskusite znova.",
   },
   teamPause: {
@@ -1939,6 +1943,7 @@ export const company: Translated = {
       ifMissed: "zamujeni zagoni",
       remembers: "pozna zadnje poročilo",
       startsFrom: "začne iz drugega rezultata",
+      skill: "veščina, ki ji sledi",
       check: "preverjanje pred zagonom",
       on: "vklopljena ali ustavljena",
     },

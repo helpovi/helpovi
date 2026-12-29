@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Valgfritt. Bare du ser det.",
   bots: "Boter for denne personen",
   botsHint:
-    "Personen ser bare Botene du åpner her. Alle har sine egne chatter: ingen andres vises. Med «Delte chatter» leser vedkommende også emnene i en Bot som er åpne for alle, fra første melding. Du kan endre dette senere under Teamoversikt.",
+    "Personen ser bare Botene du åpner her. Hver person har sine egne chatter og ser ingen andres. Eiere kan lese alles chatter, og det står i invitasjonen. Med Felles chatter leser personen også emnene til en Bot som er åpne for alle, fra første melding. Du kan endre dette senere i teamoversikten.",
   newPerson: "Den nye personen",
   first: "Åpnes først",
   theyChoose: "Personen velger selv",

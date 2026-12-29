@@ -14,6 +14,11 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Duitse",
+    suggestions_one: "Moladh amháin",
+    suggestions_two: "{{count}} mholadh",
+    suggestions_few: "{{count}} mholadh",
+    suggestions_many: "{{count}} moladh",
+    suggestions_other: "{{count}} moladh",
     emptyTitle: "Níl aon rud ag fanacht leat",
     emptyBody: "Nuair a theastaíonn cinneadh nó freagra uait ó Bhot, taispeántar anseo é.",
     count_one: "Tá rud amháin ag fanacht leat",

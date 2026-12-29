@@ -539,6 +539,10 @@ export const company: Translated = {
     independentName: "Odlučuje o svemu što se može opozvati",
     independentFooter:
       "Odlučuje o svemu što se može opozvati i to bilježi. Novac iznad limita, obavezujuće obaveze i ono što se ne može opozvati i dalje dolaze vama.",
+    full: "Potpuno",
+    fullName: "Radi bez pitanja",
+    fullFooter:
+      "Izvršava svaku komandu, šalje poruke i odlučuje bez pitanja, i o onome što se ne može opozvati. Vama dolaze samo potrošnja iznad limita, pravne obaveze, zatvaranje računa i ono što smije samo vlasnik. Svaka odluka ostaje zabilježena.",
     failed: "Ovo nije sačuvano. Pokušajte ponovo.",
   },
   teamPause: {
@@ -1865,6 +1869,7 @@ export const company: Translated = {
       ifMissed: "propuštena pokretanja",
       remembers: "pamćenje posljednjeg izvještaja",
       startsFrom: "polazak od drugog rezultata",
+      skill: "vještina koju slijedi",
       check: "provjera prije pokretanja",
       on: "uključena ili pauzirana",
     },

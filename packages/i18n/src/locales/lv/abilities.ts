@@ -150,11 +150,10 @@ export const abilities: Translated = {
       subtitle:
         "Spraudņi no Hermes kataloga. Katrs serverī palaiž savu kodu ar tādu pašu piekļuvi, kāda ir Botam {{name}}.",
       search: "Meklēt spraudņus",
-      hint: "Meklējiet pēc tā, ko vajag izdarīt, piemēram, „kalendārs” vai „rēķini”.",
+      hint: "Katalogs ir angļu valodā, tāpēc meklējiet ar angļu vārdiem, piemēram, „calendar” vai „invoice”.",
       searching: "Meklē…",
       searchFailed: "Pašlaik nevar meklēt. Mēģiniet vēlreiz.",
       noMatch: "Meklējot „{{query}}”, nekas nav atrasts.",
-      installed: "Jau instalēts",
       back: "Rezultāti",
       by: "Autors: {{maintainer}}",
       version: "Versija {{version}}",
@@ -166,9 +165,6 @@ export const abilities: Translated = {
       hooks_one: "Iesaistās {{count}} vietā, kamēr {{name}} strādā",
       hooks_other: "Iesaistās {{count}} vietās, kamēr {{name}} strādā",
       keys: "Tam vajadzīga sava atslēga ({{keys}}). Pēc instalēšanas to varēsiet pievienot šeit.",
-      knownIssues_zero: "Hermes tam norāda {{count}} zināmas problēmas.",
-      knownIssues_one: "Hermes tam norāda {{count}} zināmu problēmu.",
-      knownIssues_other: "Hermes tam norāda {{count}} zināmas problēmas.",
       docs: "Lasīt, ko tas dara",
       consent:
         "Ja instalēsiet, tiks lejupielādēts spraudņa kods, Hermes tiks pievienotas vajadzīgās pakotnes, un spraudni varēs izmantot {{name}}. Hermes to vispirms pārbauda un riskantu noraida.",
@@ -177,6 +173,7 @@ export const abilities: Translated = {
       installedFor: "Instalēts. {{name}} to varēs izmantot, sākot ar nākamo ziņu.",
       installFailed:
         "Neizdevās instalēt. Iespējams, Hermes to pēc pārbaudes noraidīja vai neizdevās lejupielāde.",
+      refused: "Hermes to neinstalēja: {{reason}}",
       tooNew: "Tam vajadzīga jaunāka Hermes versija nekā šajā serverī.",
       ownerOnly:
         "Spraudņus var instalēt tikai cilvēks, kurš instalēja Helpovi, jo tie palaiž citu rakstītu kodu.",
@@ -395,10 +392,6 @@ export const abilities: Translated = {
       name: "Palīgi",
       description: "Uztic daļu darba palīgiem",
     },
-    kanban: {
-      name: "Dēlis",
-      description: "Ņem un atjaunina uzdevumus uz dēļa",
-    },
     cronjob: {
       name: "Rutīnas",
       description: "Iestata un palaiž rutīnas",
@@ -406,6 +399,11 @@ export const abilities: Translated = {
     connections: {
       name: "Savienojumi",
       description: "Izmanto jūsu savienotos pakalpojumus un kontus",
+    },
+    mobile_device: {
+      name: "Pārī savienots tālrunis",
+      description:
+        "Izmanto pārī savienota tālruņa kalendāru, atgādinājumus, kontaktus un atrašanās vietu",
     },
     x_search: {
       name: "Meklēšana tīklā X",

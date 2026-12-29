@@ -240,9 +240,10 @@ export const desktop: Translated = {
     ask: "Dopustiti Botu {{name}} rad na ovom računalu?",
     workspace: "Radni prostor: {{host}}",
     meaning:
-      "Kad ovom Botu pišete iz ove aplikacije, on ovdje može izvršavati naredbe te čitati, mijenjati i brisati vaše datoteke. Ono što pročita odlazi u radni prostor i AI modelu koji Bot koristi. Helpovi to pita jednom za svakog Bota.",
+      "Kad ovom Botu pišete iz ove aplikacije, on ovdje može izvršavati naredbe te čitati, mijenjati i brisati vaše datoteke. Ono što pročita odlazi u radni prostor i AI modelu koji Bot koristi. Helpovi pita jednom za svakog Bota, a ako dopustite sve Botove, više ne pita.",
     first: "Prva naredba: {{command}}",
     allow: "Dopusti",
+    allowEvery: "Dopusti svim Botovima",
     refuse: "Nemoj dopustiti",
   },
   work: {
@@ -259,6 +260,7 @@ export const desktop: Translated = {
       "Botovi radnog prostora {{host}} ne mogu raditi ovdje jer njegova adresa počinje s http i ne dokazuje koje računalo odgovara. Dodajte radni prostor s adresom koja počinje s https.",
     away: "{{host}} ne odgovara ili ste odjavljeni pa Botovi tog radnog prostora ovdje sada ne mogu ništa raditi.",
     unnamed: "Bot nepoznatog imena",
+    every: "Svi ostali Botovi",
     allowed: "{{name}} smije raditi na ovom računalu",
     ran: "Naredbe otkad je Helpovi otvoren",
     nothing: "Nijedan Bot ovdje još ništa nije pokrenuo.",

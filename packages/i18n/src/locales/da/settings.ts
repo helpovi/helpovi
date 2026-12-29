@@ -974,6 +974,30 @@ export const settings: Translated = {
     done: "Forstået",
     open: "Åbn",
     notes: {
+      mainBotEquips: {
+        title: "Din hovedbot udstyrer de andre Bots",
+        body: "Den giver dem de værktøjer og tilladelser, arbejdet kræver, uden at spørge dig, og fortæller det bagefter. Vil du selv bestemme, så sænk hovedbottens niveau på dens side.",
+      },
+      botPlugins: {
+        title: "Find plugins til dine Bots",
+        body: "Se nye værktøjer på én side, og giv dem til alle Bots eller kun dem, du vælger.",
+      },
+      routineSkill: {
+        title: "Rutiner følger nedskrevne trin",
+        body: "En Bot kan skrive ned, hvordan gentaget arbejde udføres og tjekkes. Hver kørsel følger det, og resultatet tjekkes efter det.",
+      },
+      workAsApp: {
+        title: "En app til løbende arbejde",
+        body: "Til ordrer, produkter eller kunder, som en Bot følger i ugevis, kan den bygge en app, der gemmer historikken. I første omgang ser kun du den.",
+      },
+      betterWay: {
+        title: "Bots opdager, når de kører i ring",
+        body: "Under et langt stykke arbejde stopper en Bot op og spørger sig selv, om det kan gøres bedre.",
+      },
+      shorterRules: {
+        title: "Reglerne holdes korte",
+        body: "Når hukommelsen er slået til, forkorter Botten for hukommelsen de fælles regler om natten. Ændringsloggen gemmer alle tidligere tekster.",
+      },
       newName: {
         title: "Novogent hedder nu Helpovi",
         body: "Kun navnet er ændret. Dine Bots, chats, filer og indstillinger er de samme. Installer Helpovi-appen på telefonen, og log ind igen.",
@@ -1005,6 +1029,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Telefonappen kan mere",
         body: "Planlæg kort, start rutiner ved hændelser, administrer personer, mail og hukommelse, og kommenter filer fra telefonen.",
+      },
+      ownersRead: {
+        title: "Ejere kan læse alle chats",
+        body: "En ejer kan åbne det, folk skriver med Bots og i grupper, og kun læse det. Medlemmer ser stadig kun deres egne chats og dem, der er delt med dem.",
       },
       quietTopics: {
         title: "Stille emner lægger sig selv væk",
@@ -1040,7 +1068,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Giv folk præcis det, de har brug for",
-        body: "Ejere når alle Bots, men ikke andres private samtaler. Et medlem kan få lov til at oprette Bots, bruge arbejdsmappen, sætte budgetter eller invitere folk, hver for sig.",
+        body: "Ejere har adgang til alle Bots. Et medlem kan få lov til hver for sig at oprette Bots, bruge arbejdsmappen, sætte budgetter eller invitere personer.",
       },
       freshData: {
         title: "Gamle data går ikke længere ubemærket hen",

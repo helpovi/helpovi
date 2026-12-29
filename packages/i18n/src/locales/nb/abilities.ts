@@ -149,11 +149,10 @@ export const abilities: Translated = {
       subtitle:
         "Pluginer fra Hermes’ katalog. Hver av dem kjører sin egen kode på serveren med samme tilgang som {{name}}.",
       search: "Søk i pluginer",
-      hint: "Søk etter det du vil ha gjort, for eksempel «kalender» eller «fakturaer».",
+      hint: "Katalogen er på engelsk, så søk med engelske ord, som «calendar» eller «invoice».",
       searching: "Søker…",
       searchFailed: "Kan ikke søke akkurat nå. Prøv igjen.",
       noMatch: "Ingen treff på «{{query}}».",
-      installed: "Allerede installert",
       back: "Resultater",
       by: "Av {{maintainer}}",
       version: "Versjon {{version}}",
@@ -163,8 +162,6 @@ export const abilities: Translated = {
       hooks_one: "Griper inn i arbeidet til {{name}} på {{count}} punkt",
       hooks_other: "Griper inn i arbeidet til {{name}} på {{count}} punkter",
       keys: "Trenger sin egen nøkkel ({{keys}}). Den legger du til her når pluginen er installert.",
-      knownIssues_one: "Hermes har notert {{count}} kjent problem med den.",
-      knownIssues_other: "Hermes har notert {{count}} kjente problemer med den.",
       docs: "Les hva den gjør",
       consent:
         "Når du installerer, lastes koden ned, og pakkene som trengs, legges til i Hermes. Så slås pluginen på for {{name}}. Hermes sjekker den først og avviser den hvis den er risikabel.",
@@ -173,6 +170,7 @@ export const abilities: Translated = {
       installedFor: "Installert. {{name}} kan bruke den fra neste melding.",
       installFailed:
         "Kunne ikke installere den. Hermes kan ha avvist den etter sjekken, eller nedlastingen mislyktes.",
+      refused: "Hermes installerte den ikke: {{reason}}",
       tooNew: "Den trenger en nyere Hermes enn den som kjører på serveren.",
       ownerOnly:
         "Bare den som satte opp Helpovi, kan installere pluginer, fordi de kjører kode andre har skrevet.",
@@ -390,10 +388,6 @@ export const abilities: Translated = {
       name: "Hjelpere",
       description: "Gir deler av arbeidet til hjelpere",
     },
-    kanban: {
-      name: "Tavle",
-      description: "Tar og oppdaterer oppgaver på tavlen",
-    },
     cronjob: {
       name: "Rutiner",
       description: "Setter opp og kjører rutiner",
@@ -401,6 +395,11 @@ export const abilities: Translated = {
     connections: {
       name: "Tilkoblinger",
       description: "Bruker tjenestene og kontoene du kobler til",
+    },
+    mobile_device: {
+      name: "Sammenkoblet telefon",
+      description:
+        "Bruker kalenderen, påminnelsene, kontaktene og posisjonen til en telefon du har koblet sammen",
     },
     x_search: {
       name: "Søk på X",

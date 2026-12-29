@@ -8,7 +8,7 @@ export const invitations: Translated = {
   labelHint: "Optional. Nur du siehst das.",
   bots: "Bots für diese Person",
   botsHint:
-    "Die Person sieht nur die Bots, die du hier öffnest. Jede Person hat eigene Chats, die von anderen werden ihr nicht gezeigt. Mit „Gemeinsame Chats“ liest sie außerdem die Themen eines Bots, die allen offenstehen, ab der ersten Nachricht. Ändern kannst du das später im Organigramm.",
+    "Die Person sieht nur die Bots, die du hier öffnest. Jede Person hat eigene Chats und sieht die der anderen nicht. Admins können alle Chats lesen, und das steht auch in der Einladung. Mit „Gemeinsame Chats“ liest sie außerdem die Themen eines Bots, die allen offenstehen, ab der ersten Nachricht. Ändern kannst du das später im Organigramm.",
   newPerson: "Die neue Person",
   first: "Startet mit",
   theyChoose: "Freie Wahl",

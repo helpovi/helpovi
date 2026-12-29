@@ -37,6 +37,7 @@ export const roster: Translated = {
     empty: "Għad m’hemmx messaġġi",
     unreachable: "Dan il-Bot mhux qed jirrispondi",
     failed: "L-aħħar risposta ma tlestietx",
+    topicReply: "Risposta ġdida f’suġġett",
     carriesOn: "Intlaħaq il-limitu, ikompli: {{time}}",
   },
   doing: {

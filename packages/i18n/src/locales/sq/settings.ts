@@ -970,6 +970,30 @@ export const settings: Translated = {
     done: "E kuptova",
     open: "Hape",
     notes: {
+      mainBotEquips: {
+        title: "Boti kryesor pajis Botët e tjerë",
+        body: "U jep mjetet dhe lejet që u duhen për punën pa të pyetur, dhe të njofton më pas. Nëse do të vendosësh vetë, ule nivelin e Botit kryesor në faqen e tij.",
+      },
+      botPlugins: {
+        title: "Gjej plugine për Botët e tu",
+        body: "Shfleto mjete të reja në një faqe dhe jepua të gjithë Botëve ose vetëm atyre që zgjedh.",
+      },
+      routineSkill: {
+        title: "Rutinat ndjekin hapa të shkruar",
+        body: "Një Bot mund të shkruajë si bëhet dhe si kontrollohet një punë që përsëritet. Çdo ekzekutim e ndjek, dhe rezultati kontrollohet sipas saj.",
+      },
+      workAsApp: {
+        title: "Aplikacion për punë që vazhdon",
+        body: "Për porosi, produkte ose klientë që ndjek me javë, një Bot mund të ndërtojë një aplikacion që ruan historikun. Në fillim e sheh vetëm ti.",
+      },
+      betterWay: {
+        title: "Botët e vënë re kur sillen rreth e rrotull",
+        body: "Në një punë të gjatë, Boti ndalet të pyesë veten nëse ka një mënyrë më të mirë.",
+      },
+      shorterRules: {
+        title: "Rregullat mbeten të shkurtra",
+        body: "Kur kujtesa është aktive, Boti i kujtesës i shkurton natën rregullat e përbashkëta. Historiku i ndryshimeve ruan çdo tekst të mëparshëm.",
+      },
       newName: {
         title: "Novogent tani quhet Helpovi",
         body: "Ndryshoi vetëm emri. Botët, bisedat, skedarët dhe cilësimet e tua janë të njëjta. Në telefon instalo aplikacionin Helpovi dhe hyr përsëri.",
@@ -1001,6 +1025,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Aplikacioni i telefonit bën më shumë",
         body: "Nga telefoni planifiko karta, nis rutina nga ngjarje, menaxho njerëzit, postën dhe kujtesën dhe komento skedarët.",
+      },
+      ownersRead: {
+        title: "Pronarët mund të lexojnë çdo bisedë",
+        body: "Një pronar mund të hapë atë që njerëzit shkruajnë me Botët dhe në grupe, dhe vetëm ta lexojë. Anëtarët vazhdojnë të shohin vetëm bisedat e veta dhe ato të ndara me ta.",
       },
       quietTopics: {
         title: "Temat e qeta arkivohen vetë",
@@ -1036,7 +1064,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Jepu njerëzve pikërisht çfarë u duhet",
-        body: "Pronarët kanë qasje te çdo Bot, por jo te bisedat private të të tjerëve. Një anëtari mund t’i lejohet të krijojë Botë, të përdorë dosjen e punës, të vendosë buxhete ose të ftojë njerëz, secila më vete.",
+        body: "Pronarët kanë qasje te çdo Bot. Një anëtari mund t’i lejohet të krijojë Botë, të përdorë dosjen e punës, të vendosë buxhete ose të ftojë njerëz, secila më vete.",
       },
       freshData: {
         title: "Të dhënat e vjetra nuk kalojnë më pa u vënë re",

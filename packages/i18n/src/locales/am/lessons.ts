@@ -95,6 +95,16 @@ export const lessons: Translated = {
       left: "የተቀረጸው አሁንም በ«ፋይሎች» ውስጥ፣ በቦቱ uploads አቃፊ ውስጥ አለ። ከእንግዲህ ካላስፈለገዎ እዚያ ይሰርዙት።",
     },
   },
+  gaps: {
+    title: "{{name}} ያላወቀው",
+    hint: "ለእርስዎ ሲሠራ የተመዘገበ ነው። ይህን ዝርዝር የሚያዩት እርስዎ ብቻ ነዎት።",
+    times_one: "{{count}} ጊዜ ጎድሏል",
+    times_other: "{{count}} ጊዜ ጎድሏል",
+    teach: "አስተምር",
+    drop: "አያስፈልግም፦ {{subject}}",
+    dropped: "ከዝርዝሩ ተወግዷል።",
+    failed: "ዝርዝሩን መቀየር አልተቻለም። እንደገና ይሞክሩ።",
+  },
   difference: {
     title: "የተቀየረው",
     files: "የጻፋቸው ወይም ያስወገዳቸው ፋይሎች፦ {{files}}",

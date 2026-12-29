@@ -94,6 +94,15 @@ export const lessons: Translated = {
       left: "Rekaman masih ada di File, di unggahan Bot. Hapus di sana jika sudah tidak diperlukan.",
     },
   },
+  gaps: {
+    title: "Yang belum diketahui {{name}}",
+    hint: "Dicatat saat bekerja untuk Anda. Hanya Anda yang melihat daftar ini.",
+    times_other: "Tidak tahu {{count}} kali",
+    teach: "Ajari",
+    drop: "Tidak perlu: {{subject}}",
+    dropped: "Dikeluarkan dari daftar.",
+    failed: "Gagal mengubah daftar. Coba lagi.",
+  },
   difference: {
     title: "Yang berubah",
     files: "File yang ditulis atau dihapus: {{files}}",

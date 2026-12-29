@@ -993,6 +993,30 @@ export const settings: Translated = {
     done: "Razumem",
     open: "Odpri",
     notes: {
+      mainBotEquips: {
+        title: "Glavni Bot opremi druge Bote",
+        body: "Orodja in dovoljenja, ki jih potrebujejo za delo, jim da brez spraševanja in vam to nato sporoči. Če želite odločati sami, na strani glavnega Bota znižajte, koliko odloča sam.",
+      },
+      botPlugins: {
+        title: "Poiščite vtičnike za Bote",
+        body: "Brskajte po novih orodjih na eni strani in jih dajte vsem Botom ali samo izbranim.",
+      },
+      routineSkill: {
+        title: "Rutine sledijo zapisanim korakom",
+        body: "Bot lahko zapiše, kako se ponavljajoče delo opravi in preveri. Vsak zagon temu sledi in po tem se preveri rezultat.",
+      },
+      workAsApp: {
+        title: "Aplikacija za delo, ki traja",
+        body: "Za naročila, izdelke ali stranke, ki jih spremlja več tednov, lahko Bot sestavi aplikacijo z zgodovino. Na začetku jo vidite samo vi.",
+      },
+      betterWay: {
+        title: "Boti opazijo, da se vrtijo v krogu",
+        body: "Pri dolgem delu se Bot ustavi in se vpraša, ali obstaja boljša pot.",
+      },
+      shorterRules: {
+        title: "Pravila ostajajo kratka",
+        body: "Ko je spomin vklopljen, Bot za spomin ponoči skrajša skupna pravila. Zgodovina sprememb ohrani vsa prejšnja besedila.",
+      },
       newName: {
         title: "Novogent se zdaj imenuje Helpovi",
         body: "Spremenilo se je samo ime. Vaši Boti, klepeti, datoteke in nastavitve so enaki. Na telefon namestite aplikacijo Helpovi in se znova prijavite.",
@@ -1024,6 +1048,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Telefonska aplikacija zmore več",
         body: "S telefona načrtujte kartice, zaganjajte rutine ob dogodkih, upravljajte ljudi, pošto in spomin ter komentirajte datoteke.",
+      },
+      ownersRead: {
+        title: "Lastniki lahko berejo vsak klepet",
+        body: "Lastnik lahko odpre, kar ljudje pišejo Botom in v skupinah, a samo bere. Člani še naprej vidijo le svoje klepete in tiste, ki so deljeni z njimi.",
       },
       quietTopics: {
         title: "Mirne teme se pospravijo same",
@@ -1059,7 +1087,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Dajte ljudem natanko to, kar potrebujejo",
-        body: "Lastniki dosežejo vsakega Bota, ne pa tujih zasebnih pogovorov. Članu lahko posebej dovolite ustvarjati Bote, uporabljati delovno mapo, določati proračune ali vabiti ljudi.",
+        body: "Lastniki dosežejo vsakega Bota. Članu lahko posebej dovolite ustvarjati Bote, uporabljati delovno mapo, določati proračune ali vabiti ljudi.",
       },
       freshData: {
         title: "Stari podatki ne ostanejo več neopaženi",

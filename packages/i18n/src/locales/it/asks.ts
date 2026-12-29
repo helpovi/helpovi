@@ -144,7 +144,7 @@ export const asks: Translated = {
       "Con un sì, tutti i Bot possono usare esattamente questa frase, e chiunque qui può leggerla nella memoria condivisa con il tuo nome.",
     readersTeam:
       "Con un sì, i Bot del team di {{name}} possono usare esattamente questa frase, e chi può aprire la memoria di quel team la legge con il tuo nome.",
-    rest: "Nient’altro di questa chat la accompagna. Senza risposta resta solo tua.",
+    rest: "Nient’altro di questa chat la accompagna. Senza risposta non viene condivisa nemmeno questa.",
     replaces: "Prende il posto di “{{text}}”.",
     contradicts: "Contraddice “{{text}}”. Quella resta valida finché un proprietario non sceglie.",
     yes: "Sì, condividi",

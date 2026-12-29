@@ -18,7 +18,8 @@ export const auth: Translated = {
     "Kóðinn sem birtist í lok uppsetningar, eða HELPOVI_OWNER_CODE ef Helpovi er í gámi.",
   ownerCodeMissing: "Sláðu inn uppsetningarkóðann",
   invitedTitle: "Þér er boðið",
-  invitedIntro: "Stofnaðu reikning til að vinna með Bottunum á þessu vinnusvæði.",
+  invitedIntro:
+    "Stofnaðu reikning til að vinna með Bottunum á þessu vinnusvæði. Eigendur þess geta lesið það sem þú skrifar með þeim.",
   createAccount: "Stofna reikning",
   toSignIn: "Fara í innskráningu",
   unreachable: "Ekkert samband við Helpovi núna.",

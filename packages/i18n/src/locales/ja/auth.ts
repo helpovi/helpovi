@@ -18,7 +18,8 @@ export const auth: Translated = {
     "インストールの最後に表示されたコードです。コンテナの場合はHELPOVI_OWNER_CODEの値です。",
   ownerCodeMissing: "セットアップコードを入力してください",
   invitedTitle: "招待が届いています",
-  invitedIntro: "アカウントを作成すると、このワークスペースのボットと一緒に仕事ができます。",
+  invitedIntro:
+    "アカウントを作成すると、このワークスペースのボットと一緒に仕事ができます。ボットとのやり取りは、オーナーが読めます。",
   createAccount: "アカウントを作成",
   toSignIn: "ログイン画面へ",
   unreachable: "現在、Helpoviに接続できません。",

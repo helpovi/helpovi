@@ -967,6 +967,30 @@ export const settings: Translated = {
     done: "Đã hiểu",
     open: "Mở",
     notes: {
+      mainBotEquips: {
+        title: "Bot chính trang bị cho các Bot khác",
+        body: "Bot chính cấp công cụ và quyền cần cho công việc mà không hỏi bạn, rồi báo lại sau. Muốn tự quyết định, hãy hạ mức tự quyết trên trang của Bot chính.",
+      },
+      botPlugins: {
+        title: "Tìm plugin cho các Bot",
+        body: "Xem công cụ mới trên một trang và cấp cho mọi Bot hoặc chỉ những Bot bạn chọn.",
+      },
+      routineSkill: {
+        title: "Việc định kỳ làm theo các bước đã ghi",
+        body: "Bot có thể ghi lại cách làm và cách kiểm tra việc lặp lại. Mỗi lần chạy làm theo đó và kết quả được đối chiếu với đó.",
+      },
+      workAsApp: {
+        title: "Ứng dụng cho việc kéo dài",
+        body: "Với đơn hàng, sản phẩm hay khách hàng phải theo dõi nhiều tuần, Bot có thể tạo một ứng dụng lưu lịch sử. Lúc đầu chỉ bạn thấy.",
+      },
+      betterWay: {
+        title: "Bot nhận ra khi đang loanh quanh",
+        body: "Khi làm việc dài, Bot dừng lại tự hỏi có cách nào tốt hơn không.",
+      },
+      shorterRules: {
+        title: "Quy tắc luôn ngắn gọn",
+        body: "Khi bật bộ nhớ, ban đêm Bot bộ nhớ viết gọn lại các quy tắc chung. Nhật ký thay đổi giữ mọi bản cũ.",
+      },
       newName: {
         title: "Novogent nay là Helpovi",
         body: "Chỉ tên thay đổi. Bot, đoạn chat, tệp và cài đặt của bạn vẫn như cũ. Trên điện thoại, hãy cài ứng dụng Helpovi và đăng nhập lại.",
@@ -998,6 +1022,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Ứng dụng điện thoại làm được nhiều hơn",
         body: "Ngay trên điện thoại: lên lịch cho thẻ, khởi chạy việc định kỳ theo sự kiện, quản lý thành viên, thư và bộ nhớ, bình luận trên tệp.",
+      },
+      ownersRead: {
+        title: "Chủ sở hữu đọc được mọi đoạn chat",
+        body: "Chủ sở hữu có thể mở những gì mọi người viết với Bot và trong nhóm, nhưng chỉ đọc. Thành viên vẫn chỉ thấy đoạn chat của mình và đoạn chat được chia sẻ.",
       },
       quietTopics: {
         title: "Chủ đề im ắng tự cất đi",
@@ -1033,7 +1061,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Cấp cho mọi người đúng những gì họ cần",
-        body: "Chủ sở hữu vào được mọi Bot nhưng không vào cuộc trò chuyện riêng của người khác. Thành viên có thể được cho phép tạo Bot, dùng thư mục làm việc, đặt ngân sách hoặc mời người, từng quyền một.",
+        body: "Chủ sở hữu vào được mọi Bot. Thành viên có thể được cho phép tạo Bot, dùng thư mục làm việc, đặt ngân sách hoặc mời người, từng quyền một.",
       },
       freshData: {
         title: "Dữ liệu cũ không còn bị bỏ sót",

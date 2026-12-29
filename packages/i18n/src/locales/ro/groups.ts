@@ -56,7 +56,7 @@ export const groups: Translated = {
   readers: {
     title: "Cine citește acest subiect?",
     legend: "Cine îl citește",
-    onlyYou: "Doar tu citești",
+    onlyYou: "Vizibil doar pentru tine și proprietari",
     keep: "Păstrează-l pentru mine",
     short: {
       me: "Doar eu",
@@ -69,9 +69,9 @@ export const groups: Translated = {
       everyone: "Toți cei care pot avea acces la acest Bot",
     },
     note: {
-      me: "Nimeni altcineva nu citește subiectele tale, nici proprietarul spațiului de lucru.",
+      me: "Subiectele tale nu sunt distribuite celorlalți. Proprietarii spațiului de lucru le pot citi, ca pe toate conversațiile de aici.",
       everyone:
-        "Toți cei care au acces la acest Bot citesc și scriu aici. Cine primește accesul mai târziu intră și el și citește totul de la primul mesaj.",
+        "Oricine poate avea acces la acest Bot citește și scrie aici. Cine primește permisiunea mai târziu intră și el și citește totul de la primul mesaj. Pot citi și proprietarii spațiului de lucru.",
     },
   },
   people: {
@@ -87,9 +87,10 @@ export const groups: Translated = {
     readBy: "Citit de {{names}}",
     host: "A început conversația",
     readByEveryone: "Citește {{names}} și cine se alătură mai târziu",
-    footer: "Cine a început această conversație poate adăuga persoane. Ele citesc totul.",
+    footer:
+      "Cine a început conversația poate adăuga persoane. Ele citesc totul. O pot citi și proprietarii spațiului de lucru.",
     footerEveryone:
-      "Deschisă tuturor celor care au acces la acest Bot. Cine primește accesul mai târziu citește și el totul.",
+      "Deschisă pentru oricine poate avea acces la acest Bot. Cine primește permisiunea mai târziu citește și el totul, la fel și proprietarii spațiului de lucru.",
     addedBy: "Adăugare de {{name}} pe {{date}}",
     joined: "În conversație din {{date}}, cu acces la Bot",
     add: "Adaugă persoane",

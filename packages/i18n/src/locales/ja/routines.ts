@@ -320,6 +320,8 @@ export const routines: Translated = {
     ownZone: "ボットのタイムゾーン",
     resultsTo: "結果の送信先",
     alsoTo: "{{result}}、{{channels}}",
+    follows: "従うスキル",
+    followsSkill: "スキル「{{skill}}」: 毎回の実行はこの手順に沿い、結果もこれで確認します",
     watches: "監視対象",
     watchesPage: "{{page}}。このページが変わったときだけ、実行がボットを起こします。",
     runsFirst: "先に実行",

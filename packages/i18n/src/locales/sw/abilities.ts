@@ -148,11 +148,10 @@ export const abilities: Translated = {
       subtitle:
         "Plugin kutoka katalogi ya Hermes. Kila moja huendesha msimbo wake kwenye seva kwa ufikiaji wa {{name}}.",
       search: "Tafuta plugin",
-      hint: "Tafuta kwa kazi unayotaka ifanywe, kama “kalenda” au “ankara”.",
+      hint: "Katalogi iko kwa Kiingereza, kwa hiyo tafuta kwa maneno ya Kiingereza, kama “calendar” au “invoice”.",
       searching: "Inatafuta…",
       searchFailed: "Imeshindwa kutafuta. Jaribu tena.",
       noMatch: "Hakuna kilichopatikana kwa “{{query}}”.",
-      installed: "Tayari imesakinishwa",
       back: "Matokeo",
       by: "Na {{maintainer}}",
       version: "Toleo {{version}}",
@@ -162,8 +161,6 @@ export const abilities: Translated = {
       hooks_one: "Huingilia kazi ya {{name}} mahali {{count}}",
       hooks_other: "Huingilia kazi ya {{name}} mahali {{count}}",
       keys: "Inahitaji ufunguo wake ({{keys}}). Utauongeza hapa ikishasakinishwa.",
-      knownIssues_one: "Hermes imeorodhesha tatizo {{count}} linalojulikana.",
-      knownIssues_other: "Hermes imeorodhesha matatizo {{count}} yanayojulikana.",
       docs: "Soma inachofanya",
       consent:
         "Ukiisakinisha, msimbo wake unapakuliwa, vifurushi inavyohitaji vinaongezwa kwenye Hermes, na inawashwa kwa {{name}}. Hermes huikagua kwanza na huikataa ikiwa ya hatari.",
@@ -172,6 +169,7 @@ export const abilities: Translated = {
       installedFor: "Imesakinishwa. {{name}} anaweza kuitumia kuanzia ujumbe wake unaofuata.",
       installFailed:
         "Imeshindwa kuisakinisha. Huenda Hermes iliikataa baada ya kuikagua, au haikupakuliwa.",
+      refused: "Hermes haikuisakinisha: {{reason}}",
       tooNew: "Inahitaji toleo jipya zaidi la Hermes kuliko la seva hii.",
       ownerOnly:
         "Ni mtu aliyesakinisha Helpovi pekee anayeweza kusakinisha plugin, kwa sababu huendesha msimbo ulioandikwa na wengine.",
@@ -393,10 +391,6 @@ export const abilities: Translated = {
       name: "Wasaidizi",
       description: "Huwapa wasaidizi sehemu za kazi",
     },
-    kanban: {
-      name: "Ubao",
-      description: "Huchukua na kusasisha kazi kwenye ubao",
-    },
     cronjob: {
       name: "Taratibu",
       description: "Huweka na kuendesha taratibu",
@@ -404,6 +398,10 @@ export const abilities: Translated = {
     connections: {
       name: "Miunganisho",
       description: "Hutumia huduma na akaunti unazounganisha",
+    },
+    mobile_device: {
+      name: "Simu iliyooanishwa",
+      description: "Hutumia kalenda, vikumbusho, anwani na mahali pa simu uliyoioanisha",
     },
     x_search: {
       name: "Utafutaji wa X",

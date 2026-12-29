@@ -18,7 +18,8 @@ export const auth: Translated = {
   ownerCodeHint: "Kodas, parodytas diegimo pabaigoje, o konteineryje HELPOVI_OWNER_CODE.",
   ownerCodeMissing: "Įveskite sąrankos kodą",
   invitedTitle: "Jus pakvietė",
-  invitedIntro: "Susikurkite paskyrą ir dirbkite su šios darbo erdvės Botais.",
+  invitedIntro:
+    "Susikurkite paskyrą ir dirbkite su šios darbo erdvės Botais. Jos savininkai gali skaityti, ką jiems rašote.",
   createAccount: "Susikurti paskyrą",
   toSignIn: "Eiti į prisijungimo puslapį",
   unreachable: "Šiuo metu „Helpovi“ nepasiekiamas.",

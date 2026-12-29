@@ -100,6 +100,18 @@ export const lessons: Translated = {
       left: "Posnetek je še v »Datoteke«, med naloženim pri Botu. Ko ga ne potrebujete več, ga tam izbrišite.",
     },
   },
+  gaps: {
+    title: "Česa Bot {{name}} ni vedel",
+    hint: "Zapisano med delom za vas. Ta seznam vidite samo vi.",
+    times_one: "Manjkalo {{count}}-krat",
+    times_two: "Manjkalo {{count}}-krat",
+    times_few: "Manjkalo {{count}}-krat",
+    times_other: "Manjkalo {{count}}-krat",
+    teach: "Nauči",
+    drop: "Ni potrebno: {{subject}}",
+    dropped: "Odstranjeno s seznama.",
+    failed: "Seznama ni bilo mogoče spremeniti. Poskusite znova.",
+  },
   difference: {
     title: "Kaj se je spremenilo",
     files: "Zapisane ali odstranjene datoteke: {{files}}",

@@ -344,6 +344,9 @@ export const routines: Translated = {
     ownZone: "Saa za eneo za Bot mwenyewe",
     resultsTo: "Matokeo yanakoenda",
     alsoTo: "{{result}}, pamoja na {{channels}}",
+    follows: "Hufuata",
+    followsSkill:
+      "Ujuzi “{{skill}}”: kila mara hufuata hatua zake na kukagua matokeo kulingana nao",
     watches: "Hufuatilia",
     watchesPage: "{{page}}. Mara huendesha Bot tu ukurasa huu ukiwa umebadilika.",
     runsFirst: "Huendeshwa kwanza",

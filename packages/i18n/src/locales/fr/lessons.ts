@@ -98,6 +98,17 @@ export const lessons: Translated = {
       left: "L’enregistrement est toujours dans Fichiers, dans le dossier uploads du Bot. Supprimez-le là quand vous n’en avez plus besoin.",
     },
   },
+  gaps: {
+    title: "Ce qui a manqué à {{name}}",
+    hint: "Noté pendant son travail pour vous. Cette liste n’est visible que par vous.",
+    times_one: "Manqué {{count}} fois",
+    times_many: "Manqué {{count}} de fois",
+    times_other: "Manqué {{count}} fois",
+    teach: "Lui apprendre",
+    drop: "Inutile : {{subject}}",
+    dropped: "Retiré de la liste.",
+    failed: "Impossible de modifier la liste. Réessayez.",
+  },
   difference: {
     title: "Ce qui a changé",
     files: "Fichiers écrits ou retirés : {{files}}",

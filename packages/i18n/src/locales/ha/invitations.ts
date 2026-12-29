@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Ba dole ba. Ku kaɗai ke gani.",
   bots: "Bots na wannan mutumin",
   botsHint:
-    "Za su ga Bots da kuka buɗe a nan kawai. Kowane mutum na da nasa hirarraki: ba a nuna musu na wani. Da “Hirarrakin tarayya” kuma suna karanta batutuwan Bot da ke buɗe ga kowa, tun daga saƙon farko. Kuna iya canza wannan daga baya a Tsarin tawaga.",
+    "Suna ganin Bots da kuka buɗe musu a nan kaɗai. Kowane mutum na da hirarrakinsa kuma ba ya ganin na wani. Masu mallaka na iya karanta hirarrakin kowa, kuma gayyatar ta faɗi haka. Da “Hirarrakin tarayya” suna kuma karanta batutuwan Bot da ke buɗe ga kowa, tun daga saƙon farko. Za ku iya canza wannan daga baya a Tsarin tawaga.",
   newPerson: "Sabon mutum",
   first: "Wanda zai fara buɗewa",
   theyChoose: "Su zaɓa da kansu",

@@ -107,6 +107,18 @@ export const lessons: Translated = {
       left: "Nagranie nadal jest w Plikach, w przesłanych plikach Bota. Usuń je tam, gdy nie będzie już potrzebne.",
     },
   },
+  gaps: {
+    title: "Czego brakowało Botowi {{name}}",
+    hint: "Zanotowane podczas pracy dla ciebie. Tę listę widzisz tylko ty.",
+    times_one: "Zabrakło raz",
+    times_few: "Zabrakło {{count}} razy",
+    times_many: "Zabrakło {{count}} razy",
+    times_other: "Zabrakło {{count}} raza",
+    teach: "Naucz",
+    drop: "Niepotrzebne: {{subject}}",
+    dropped: "Usunięto z listy.",
+    failed: "Nie udało się zmienić listy. Spróbuj ponownie.",
+  },
   difference: {
     title: "Co się zmieniło",
     files: "Pliki zapisane lub usunięte: {{files}}",

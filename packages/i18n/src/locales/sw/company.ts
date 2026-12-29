@@ -508,6 +508,10 @@ export const company: Translated = {
     independentName: "Huamua yote yanayoweza kutenduliwa",
     independentFooter:
       "Huamua yote yanayoweza kutenduliwa na kuyaandika. Pesa zinazozidi kikomo, ahadi za lazima na yasiyoweza kutenduliwa bado hukufikia.",
+    full: "Kamili",
+    fullName: "Hufanya kazi bila kuuliza",
+    fullFooter:
+      "Huendesha kila amri, hutuma jumbe na huamua bila kuuliza, hata yasiyoweza kutenduliwa. Yanayokufikia ni pesa zinazozidi kikomo, ahadi za kisheria, kufunga akaunti na yale ambayo mmiliki pekee anaweza kufanya. Kila uamuzi hubaki kwenye rekodi.",
     failed: "Imeshindwa kuhifadhi hili. Jaribu tena.",
   },
   teamPause: {
@@ -1807,6 +1811,7 @@ export const company: Translated = {
       ifMissed: "mara zilizokosekana",
       remembers: "kujua ripoti yake ya mwisho",
       startsFrom: "kuanza na matokeo ya mwingine",
+      skill: "ujuzi unaofuata",
       check: "ukaguzi kabla ya kuendeshwa",
       on: "umewashwa au umesitishwa",
     },

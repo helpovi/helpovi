@@ -14,6 +14,7 @@ export const shell: Translated = {
   },
   forYou: {
     title: "待你处理",
+    suggestions_other: "{{count}} 条建议",
     emptyTitle: "没有事情等你处理",
     emptyBody: "Bot 需要你做决定或回答时，会显示在这里。",
     count_other: "有 {{count}} 件事等你处理",

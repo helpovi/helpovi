@@ -988,6 +988,30 @@ export const settings: Translated = {
     done: "Rozumím",
     open: "Otevřít",
     notes: {
+      mainBotEquips: {
+        title: "Hlavní Bot vybavuje ostatní Boty",
+        body: "Nástroje a oprávnění, které k práci potřebují, jim dává bez ptaní a pak vám to sdělí. Chcete-li rozhodovat sami, snižte na stránce hlavního Bota, jak moc rozhoduje sám.",
+      },
+      botPlugins: {
+        title: "Najděte Botům pluginy",
+        body: "Prohlédněte si nové nástroje na jedné stránce a dejte je všem Botům, nebo jen vybraným.",
+      },
+      routineSkill: {
+        title: "Rutiny se řídí sepsanými kroky",
+        body: "Bot si může sepsat, jak se opakovaná práce dělá a kontroluje. Každé spuštění se tím řídí a podle toho se kontroluje výsledek.",
+      },
+      workAsApp: {
+        title: "Aplikace pro práci, která pokračuje",
+        body: "Pro objednávky, produkty nebo zákazníky, které Bot sleduje týdny, může postavit aplikaci s jejich historií. Zpočátku ji vidíte jen vy.",
+      },
+      betterWay: {
+        title: "Boti si všimnou, že se točí v kruhu",
+        body: "Při dlouhé práci se Bot zastaví a zeptá se sám sebe, jestli to nejde lépe.",
+      },
+      shorterRules: {
+        title: "Pravidla zůstávají krátká",
+        body: "Když je zapnutá paměť, Bot pro paměť v noci zkracuje společná pravidla. Historie změn uchovává všechna dřívější znění.",
+      },
       newName: {
         title: "Novogent se teď jmenuje Helpovi",
         body: "Změnil se jen název. Vaši Boti, chaty, soubory i nastavení jsou stejné. V telefonu nainstalujte aplikaci Helpovi a znovu se přihlaste.",
@@ -1019,6 +1043,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Aplikace v telefonu umí víc",
         body: "Plánujte karty, spouštějte rutiny podle událostí, spravujte lidi, poštu a paměť a komentujte soubory z telefonu.",
+      },
+      ownersRead: {
+        title: "Vlastníci si můžou přečíst každý chat",
+        body: "Vlastník si může otevřít, co lidé píšou Botům a ve skupinách, ale jen číst. Členové dál vidí jen vlastní chaty a ty, které s nimi někdo sdílí.",
       },
       quietTopics: {
         title: "Tichá témata se sama uklidí",
@@ -1054,7 +1082,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Dejte lidem přesně to, co potřebují",
-        body: "Vlastníci dosáhnou na každého Bota, ale ne na soukromé konverzace ostatních. Členovi jde zvlášť povolit vytvářet Boty, používat pracovní složku, nastavovat rozpočty nebo zvát lidi.",
+        body: "Vlastníci dosáhnou na každého Bota. Členovi jde zvlášť povolit vytvářet Boty, používat pracovní složku, nastavovat rozpočty nebo zvát lidi.",
       },
       freshData: {
         title: "Stará data už neproklouznou",

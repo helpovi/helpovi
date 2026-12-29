@@ -60,7 +60,7 @@ export const groups: Translated = {
   readers: {
     title: "Kdo čte toto téma?",
     legend: "Kdo ho čte",
-    onlyYou: "Tohle čtete jen vy",
+    onlyYou: "Čtete to jen vy a vlastníci",
     keep: "Nechat jen pro sebe",
     short: {
       me: "Jen já",
@@ -73,9 +73,9 @@ export const groups: Translated = {
       everyone: "Všichni, kdo smějí tohoto Bota sdílet",
     },
     note: {
-      me: "Vaše vlastní témata nečte nikdo jiný, ani vlastník pracovního prostoru.",
+      me: "Vlastní témata se s ostatními nesdílejí. Vlastníci pracovního prostoru si je ale můžou přečíst, stejně jako každý chat v prostoru.",
       everyone:
-        "Čtou a píšou tu všichni, kdo smějí tohoto Bota sdílet. Kdo ho dostane později, taky se připojí a přečte si všechno od první zprávy.",
+        "Čtou a píšou tu všichni, kdo smějí tohoto Bota sdílet. Kdo ho dostane později, také se připojí a přečte si všechno od první zprávy. Číst to můžou i vlastníci pracovního prostoru.",
     },
   },
   people: {
@@ -93,9 +93,10 @@ export const groups: Translated = {
     readBy: "Kdo to čte: {{names}}",
     host: "Kdo konverzaci začal",
     readByEveryone: "Čtou: {{names}} a každý, kdo se připojí později",
-    footer: "Lidi může přidávat ten, kdo tuto konverzaci začal. Přečtou si ji celou.",
+    footer:
+      "Lidi může přidávat ten, kdo tuto konverzaci začal. Přečtou si ji celou. Číst ji můžou i vlastníci pracovního prostoru.",
     footerEveryone:
-      "Otevřené všem, kdo smějí tohoto Bota sdílet. Kdo ho dostane později, také si všechno přečte.",
+      "Otevřené všem, kdo smějí tohoto Bota sdílet. Kdo ho dostane později, také si všechno přečte. Stejně tak vlastníci pracovního prostoru.",
     addedBy: "Přidáno {{date}}, přidal člověk: {{name}}",
     joined: "Připojení {{date}} s přístupem k Botovi",
     add: "Přidat lidi",

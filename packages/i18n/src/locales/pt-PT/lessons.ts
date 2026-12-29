@@ -98,6 +98,17 @@ export const lessons: Translated = {
       left: "A gravação continua em Ficheiros, na pasta uploads do Bot. Elimina-a lá quando já não precisares.",
     },
   },
+  gaps: {
+    title: "O que {{name}} não sabia",
+    hint: "Anotado enquanto trabalhava para ti. Só tu vês esta lista.",
+    times_one: "Fez falta uma vez",
+    times_many: "Fez falta {{count}} de vezes",
+    times_other: "Fez falta {{count}} vezes",
+    teach: "Ensinar",
+    drop: "Não é preciso: {{subject}}",
+    dropped: "Saiu da lista.",
+    failed: "Não foi possível alterar a lista. Tenta novamente.",
+  },
   difference: {
     title: "O que mudou",
     files: "Ficheiros que escreveu ou removeu: {{files}}",

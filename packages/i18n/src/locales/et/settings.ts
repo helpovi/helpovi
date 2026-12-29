@@ -971,6 +971,30 @@ export const settings: Translated = {
     done: "Selge",
     open: "Ava",
     notes: {
+      mainBotEquips: {
+        title: "Põhibot varustab teisi Botte",
+        body: "Ta annab neile tööks vajalikud tööriistad ja load sinult küsimata ning teatab sellest pärast. Kui tahad ise otsustada, langeta põhiboti taset tema lehel.",
+      },
+      botPlugins: {
+        title: "Leia oma Botidele lisandmooduleid",
+        body: "Sirvi uusi tööriistu ühel lehel ja anna need kõigile Botidele või ainult valitutele.",
+      },
+      routineSkill: {
+        title: "Rutiinid järgivad kirja pandud samme",
+        body: "Bot saab kirja panna, kuidas korduvat tööd tehakse ja kontrollitakse. Iga käivitus järgib seda ja tulemust kontrollitakse selle järgi.",
+      },
+      workAsApp: {
+        title: "Rakendus jätkuvale tööle",
+        body: "Nädalaid jälgitavate tellimuste, toodete või klientide jaoks saab Bot luua rakenduse, mis hoiab ajalugu alles. Alguses näed seda ainult sina.",
+      },
+      betterWay: {
+        title: "Botid märkavad, kui nad ringi käivad",
+        body: "Pika töö käigus peatub Bot ja küsib endalt, kas on olemas parem viis.",
+      },
+      shorterRules: {
+        title: "Reeglid püsivad lühikesed",
+        body: "Kui mälu on sees, sõnastab mälubot öösiti ühised reeglid lühemalt. Muudatuste logi säilitab iga varasema teksti.",
+      },
       newName: {
         title: "Novogent on nüüd Helpovi",
         body: "Muutus ainult nimi. Sinu Botid, vestlused, failid ja seaded on samad. Installi telefoni Helpovi rakendus ja logi uuesti sisse.",
@@ -1002,6 +1026,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Telefonirakendus teeb rohkem",
         body: "Planeeri kaarte, käivita rutiine sündmustega, halda inimesi, e-posti ja mälu ning kommenteeri faile telefonist.",
+      },
+      ownersRead: {
+        title: "Omanikud saavad lugeda kõiki vestlusi",
+        body: "Omanik saab avada, mida inimesed Botidele ja gruppides kirjutavad, ja ainult lugeda. Liikmed näevad endiselt ainult oma ja nendega jagatud vestlusi.",
       },
       quietTopics: {
         title: "Vaiksed teemad panevad end ise ära",
@@ -1037,7 +1065,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Anna inimestele täpselt see, mida vaja",
-        body: "Omanikud pääsevad iga Botini, kuid mitte teiste privaatsete vestlusteni. Liikmele saab eraldi lubada Botte luua, töökausta kasutada, eelarveid määrata või inimesi kutsuda.",
+        body: "Omanikud pääsevad iga Botini. Liikmele saab eraldi lubada Botte luua, töökausta kasutada, eelarveid määrata või inimesi kutsuda.",
       },
       freshData: {
         title: "Vanad andmed ei jää enam märkamata",

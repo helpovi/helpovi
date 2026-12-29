@@ -511,6 +511,10 @@ export const company: Translated = {
     independentName: "Bestämmer allt som går att ångra",
     independentFooter:
       "Bestämmer allt som går att ångra och registrerar det. Utgifter över gränsen, bindande åtaganden och det som inte går att ångra kommer ändå till dig.",
+    full: "Full",
+    fullName: "Jobbar utan att fråga",
+    fullFooter:
+      "Kör alla kommandon, skickar meddelanden och bestämmer utan att fråga, även sådant som inte går att ångra. Bara utgifter över gränsen, juridiska åtaganden, att avsluta ett konto och sådant som bara en ägare får göra kommer till dig. Varje beslut registreras.",
     failed: "Det gick inte att spara. Försök igen.",
   },
   teamPause: {
@@ -1810,6 +1814,7 @@ export const company: Translated = {
       ifMissed: "missade körningar",
       remembers: "känner till sin senaste rapport",
       startsFrom: "utgår från ett annat resultat",
+      skill: "färdighet som följs",
       check: "kontroll före körningen",
       on: "på eller pausad",
     },

@@ -149,11 +149,10 @@ export const abilities: Translated = {
       subtitle:
         "Plugine nga katalogu i Hermes. Secili ekzekuton kodin e vet në server me qasjen që ka {{name}}.",
       search: "Kërko plugine",
-      hint: "Kërko sipas asaj që do të bësh, si “kalendar” ose “fatura”.",
+      hint: "Katalogu është në anglisht, prandaj kërko me fjalë angleze, si “calendar” ose “invoice”.",
       searching: "Po kërkohet…",
       searchFailed: "Kërkimi nuk punon tani. Provo përsëri.",
       noMatch: "Asnjë rezultat për “{{query}}”.",
-      installed: "I instaluar tashmë",
       back: "Rezultatet",
       by: "Nga {{maintainer}}",
       version: "Versioni {{version}}",
@@ -163,8 +162,6 @@ export const abilities: Translated = {
       hooks_one: "Ndërhyn në {{count}} pikë kur punon {{name}}",
       hooks_other: "Ndërhyn në {{count}} pika kur punon {{name}}",
       keys: "Kërkon çelësin e vet ({{keys}}). E shton këtu pasi ta instalosh.",
-      knownIssues_one: "Hermes shënon {{count}} problem të njohur me të.",
-      knownIssues_other: "Hermes shënon {{count}} probleme të njohura me të.",
       docs: "Lexo çfarë bën",
       consent:
         "Kur e instalon, shkarkohet kodi i tij, Hermes merr paketat që duhen dhe plugini aktivizohet për {{name}}. Hermes e kontrollon më parë dhe refuzon një plugin të rrezikshëm.",
@@ -173,6 +170,7 @@ export const abilities: Translated = {
       installedFor: "U instalua. {{name}} mund ta përdorë që nga mesazhi i radhës.",
       installFailed:
         "Nuk u instalua. Mund ta ketë refuzuar Hermes pas kontrollit, ose dështoi shkarkimi.",
+      refused: "Hermes nuk e instaloi: {{reason}}",
       tooNew: "Kërkon një Hermes më të ri se ai i këtij serveri.",
       ownerOnly:
         "Plugine mund të instalojë vetëm personi që instaloi Helpovi, sepse ato ekzekutojnë kod të shkruar nga të tjerë.",
@@ -390,10 +388,6 @@ export const abilities: Translated = {
       name: "Ndihmësit",
       description: "U dorëzon ndihmësve pjesë të punës",
     },
-    kanban: {
-      name: "Tabela",
-      description: "Merr dhe përditëson detyra në tabelë",
-    },
     cronjob: {
       name: "Rutinat",
       description: "Konfiguron dhe kryen rutina",
@@ -401,6 +395,11 @@ export const abilities: Translated = {
     connections: {
       name: "Lidhjet",
       description: "Përdor shërbimet dhe llogaritë që lidh ti",
+    },
+    mobile_device: {
+      name: "Telefon i çiftuar",
+      description:
+        "Përdor kalendarin, rikujtesat, kontaktet dhe vendndodhjen e një telefoni që çiftove",
     },
     x_search: {
       name: "Kërkimi në X",

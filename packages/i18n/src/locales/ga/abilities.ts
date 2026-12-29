@@ -157,11 +157,10 @@ export const abilities: Translated = {
       subtitle:
         "Breiseáin ó chatalóg Hermes. Ritheann gach ceann a chód féin ar an bhfreastalaí leis an rochtain atá ag {{name}}.",
       search: "Cuardaigh breiseáin",
-      hint: "Cuardaigh de réir an ruda atá le déanamh, mar shampla “féilire” nó “sonraisc”.",
+      hint: "Tá an chatalóg i mBéarla, mar sin cuardaigh le focail Bhéarla, mar shampla “calendar” nó “invoice”.",
       searching: "Ag cuardach…",
       searchFailed: "Ní féidir cuardach a dhéanamh faoi láthair. Bain triail eile as.",
       noMatch: "Níl aon toradh ar “{{query}}”.",
-      installed: "Suiteáilte cheana",
       back: "Torthaí",
       by: "Déanta ag {{maintainer}}",
       version: "Leagan {{version}}",
@@ -177,11 +176,6 @@ export const abilities: Translated = {
       hooks_many: "Tagann sé isteach in obair an Bhot {{name}} ag {{count}} bpointe",
       hooks_other: "Tagann sé isteach in obair an Bhot {{name}} ag {{count}} pointe",
       keys: "Teastaíonn a eochair féin uaidh ({{keys}}). Cuirfidh tú leis anseo í nuair a bheidh sé suiteáilte.",
-      knownIssues_one: "Tá fadhb amháin leis ar eolas ag Hermes.",
-      knownIssues_two: "Tá {{count}} fhadhb leis ar eolas ag Hermes.",
-      knownIssues_few: "Tá {{count}} fhadhb leis ar eolas ag Hermes.",
-      knownIssues_many: "Tá {{count}} bhfadhb leis ar eolas ag Hermes.",
-      knownIssues_other: "Tá {{count}} fadhb leis ar eolas ag Hermes.",
       docs: "Léigh cad a dhéanann sé",
       consent:
         "Nuair a shuiteálann tú é, íoslódáiltear a chód, cuirtear na pacáistí a theastaíonn uaidh le Hermes agus cuirtear ar siúl é don Bhot {{name}}. Seiceálann Hermes ar dtús é agus diúltaíonn sé do cheann baolach.",
@@ -190,6 +184,7 @@ export const abilities: Translated = {
       installedFor: "Suiteáladh é. Beidh {{name}} in ann é a úsáid ón gcéad teachtaireacht eile.",
       installFailed:
         "Níorbh fhéidir é a shuiteáil. B’fhéidir gur dhiúltaigh Hermes dó tar éis é a sheiceáil, nó gur theip ar an íoslódáil.",
+      refused: "Níor shuiteáil Hermes é: {{reason}}",
       tooNew: "Teastaíonn Hermes níos nuaí uaidh ná an ceann atá ag rith ar an bhfreastalaí seo.",
       ownerOnly:
         "Níl ach an duine a shuiteáil Helpovi in ann breiseáin a shuiteáil, mar ritheann siad cód a scríobh daoine eile.",
@@ -419,10 +414,6 @@ export const abilities: Translated = {
       name: "Cúntóirí",
       description: "Tugann sé codanna den obair do chúntóirí",
     },
-    kanban: {
-      name: "Clár",
-      description: "Glacann agus nuashonraíonn sé tascanna ar an gclár",
-    },
     cronjob: {
       name: "Gnáthaimh",
       description: "Socraíonn agus ritheann sé gnáthaimh",
@@ -430,6 +421,11 @@ export const abilities: Translated = {
     connections: {
       name: "Ceangail",
       description: "Úsáideann sé na seirbhísí agus na cuntais a cheanglaíonn tú",
+    },
+    mobile_device: {
+      name: "Guthán péireáilte",
+      description:
+        "Úsáideann sé an féilire, na meabhrúcháin, na teagmhálacha agus an suíomh ó ghuthán a phéireáil tú",
     },
     x_search: {
       name: "Cuardach ar X",

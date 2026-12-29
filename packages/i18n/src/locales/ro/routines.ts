@@ -364,6 +364,9 @@ export const routines: Translated = {
     ownZone: "Fusul orar al Botului",
     resultsTo: "Cum ajung rezultatele",
     alsoTo: "{{result}} și {{channels}}",
+    follows: "Urmează",
+    followsSkill:
+      "Competența „{{skill}}”: fiecare rulare îi urmează pașii și verifică rezultatul după ea",
     watches: "Urmărește",
     watchesPage: "{{page}}. O rulare trezește Botul doar când pagina s-a schimbat.",
     runsFirst: "Rulează întâi",

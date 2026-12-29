@@ -515,6 +515,10 @@ export const company: Translated = {
     independentName: "Päättää kaiken, minkä voi kumota",
     independentFooter:
       "Päättää kaiken, minkä voi kumota, ja kirjaa sen. Rajan ylittävät menot, sitovat lupaukset ja peruuttamattomat asiat tulevat yhä sinulle.",
+    full: "Täysi",
+    fullName: "Toimii kysymättä",
+    fullFooter:
+      "Suorittaa kaikki komennot, lähettää viestejä ja päättää kysymättä, myös sellaisesta, mitä ei voi kumota. Sinulle tulevat vain rajan ylittävät kulut, oikeudelliset sitoumukset, tilin sulkeminen ja se, mitä vain omistaja saa tehdä. Jokainen päätös jää näkyviin.",
     failed: "Tätä ei voitu tallentaa. Yritä uudelleen.",
   },
   teamPause: {
@@ -1814,6 +1818,7 @@ export const company: Translated = {
       ifMissed: "väliin jääneet suoritukset",
       remembers: "viime raportin muistaminen",
       startsFrom: "aloitus toisesta tuloksesta",
+      skill: "noudatettava taito",
       check: "tarkistus ennen suoritusta",
       on: "käytössä tai keskeytetty",
     },

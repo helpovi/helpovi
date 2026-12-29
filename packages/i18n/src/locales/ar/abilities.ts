@@ -154,11 +154,10 @@ export const abilities: Translated = {
       subtitle:
         "مكوّنات إضافية من كتالوج Hermes. يشغّل كل منها كودًا خاصًا به على الخادم بصلاحيات {{name}}.",
       search: "البحث في المكوّنات الإضافية",
-      hint: "ابحث بما تريد إنجازه، مثل «التقويم» أو «الفواتير».",
+      hint: "الفهرس بالإنجليزية، لذا ابحث بكلمات إنجليزية، مثل «calendar» أو «invoice».",
       searching: "جارٍ البحث…",
       searchFailed: "يتعذّر البحث حاليًا. حاول مرة أخرى.",
       noMatch: "لا توجد نتائج لـ «{{query}}».",
-      installed: "مثبّت بالفعل",
       back: "النتائج",
       by: "بواسطة {{maintainer}}",
       version: "الإصدار {{version}}",
@@ -176,12 +175,6 @@ export const abilities: Translated = {
       hooks_many: "يتدخل في عمل البوت {{name}} في {{count}} موضعًا",
       hooks_other: "يتدخل في عمل البوت {{name}} في {{count}} موضع",
       keys: "يحتاج إلى مفتاح خاص به ({{keys}}). يمكنك إضافته هنا بعد التثبيت.",
-      knownIssues_zero: "لا يذكر Hermes أي مشكلات معروفة فيه.",
-      knownIssues_one: "يذكر Hermes مشكلة معروفة واحدة فيه.",
-      knownIssues_two: "يذكر Hermes مشكلتين معروفتين فيه.",
-      knownIssues_few: "يذكر Hermes {{count}} مشكلات معروفة فيه.",
-      knownIssues_many: "يذكر Hermes {{count}} مشكلة معروفة فيه.",
-      knownIssues_other: "يذكر Hermes {{count}} مشكلة معروفة فيه.",
       docs: "تعرّف على ما يفعله",
       consent:
         "ينزّل التثبيت كود المكوّن الإضافي، ويضيف الحزم التي يحتاج إليها إلى Hermes، ويفعّله للبوت {{name}}. يفحصه Hermes أولًا ويرفض ما فيه خطر.",
@@ -189,6 +182,7 @@ export const abilities: Translated = {
       installing: "جارٍ التثبيت… قد يستغرق ذلك بضع دقائق.",
       installedFor: "تم التثبيت. يمكن للبوت {{name}} استخدامه من رسالته التالية.",
       installFailed: "تعذّر التثبيت. ربما رفضه Hermes بعد الفحص، أو تعذّر تنزيله.",
+      refused: "لم يثبّتها Hermes: {{reason}}",
       tooNew: "يحتاج إلى إصدار من Hermes أحدث مما على هذا الخادم.",
       ownerOnly: "لا يثبّت المكوّنات الإضافية إلا من أعدّ Helpovi، لأنها تشغّل كودًا كتبه آخرون.",
       tier: {
@@ -405,10 +399,6 @@ export const abilities: Translated = {
       name: "المساعدون",
       description: "يوزّع أجزاء من العمل على مساعدين",
     },
-    kanban: {
-      name: "اللوحة",
-      description: "يأخذ المهام من اللوحة ويحدّثها",
-    },
     cronjob: {
       name: "الروتينات",
       description: "يُعدّ الروتينات ويشغّلها",
@@ -416,6 +406,10 @@ export const abilities: Translated = {
     connections: {
       name: "الخدمات المرتبطة",
       description: "يستخدم الخدمات والحسابات التي تربطها",
+    },
+    mobile_device: {
+      name: "هاتف مقترن",
+      description: "يستخدم تقويم هاتف أقرنته وتذكيراته وجهات اتصاله وموقعه",
     },
     x_search: {
       name: "البحث في X",

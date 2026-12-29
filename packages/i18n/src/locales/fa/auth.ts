@@ -18,7 +18,8 @@ export const auth: Translated = {
   ownerCodeHint: "کدی که در پایان نصب نمایش داده شد. در کانتینر، مقدار HELPOVI_OWNER_CODE است.",
   ownerCodeMissing: "کد راه‌اندازی را وارد کنید",
   invitedTitle: "شما دعوت شده‌اید",
-  invitedIntro: "برای کار با ربات‌های این فضای کاری یک حساب بسازید.",
+  invitedIntro:
+    "برای کار با ربات‌های این فضای کاری یک حساب بسازید. مالکان آن می‌توانند هرچه به ربات‌ها می‌نویسید بخوانند.",
   createAccount: "ساخت حساب",
   toSignIn: "رفتن به صفحهٔ ورود",
   unreachable: "Helpovi الان در دسترس نیست.",

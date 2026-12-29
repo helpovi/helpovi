@@ -18,7 +18,8 @@ export const auth: Translated = {
   ownerCodeHint: "Kods, ko parādīja instalēšanas beigās, vai konteinera HELPOVI_OWNER_CODE.",
   ownerCodeMissing: "Ievadiet iestatīšanas kodu",
   invitedTitle: "Jums ir uzaicinājums",
-  invitedIntro: "Izveidojiet kontu, lai strādātu ar šīs darbvietas Botiem.",
+  invitedIntro:
+    "Izveidojiet kontu, lai strādātu ar šīs darbvietas Botiem. Tās īpašnieki var lasīt, ko tiem rakstāt.",
   createAccount: "Izveidot kontu",
   toSignIn: "Pāriet uz pierakstīšanos",
   unreachable: "Helpovi pašlaik nav sasniedzams.",

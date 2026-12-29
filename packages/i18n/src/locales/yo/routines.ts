@@ -318,6 +318,9 @@ export const routines: Translated = {
     ownZone: "Àgbègbè aago Bot fúnra rẹ̀",
     resultsTo: "Ibi tí àbájáde ń lọ",
     alsoTo: "{{result}}, àti {{channels}}",
+    follows: "Ó ń tẹ̀lé",
+    followsSkill:
+      "Ìmọ̀ iṣẹ́ “{{skill}}”: ìgbà kọ̀ọ̀kan tó bá ṣiṣẹ́, ó ń tẹ̀lé àwọn ìgbésẹ̀ rẹ̀, ó sì ń fi yẹ àbájáde wò",
     watches: "Ó ń ṣọ́",
     watchesPage: "{{page}}. Ó máa jí Bot kìkì tí ojú ìwé yìí bá yí padà.",
     runsFirst: "Ohun tó ń kọ́kọ́ ṣiṣẹ́",

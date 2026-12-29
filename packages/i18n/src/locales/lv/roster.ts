@@ -35,6 +35,7 @@ export const roster: Translated = {
     empty: "Ziņu vēl nav",
     unreachable: "Bots nav sasniedzams",
     failed: "Pēdējā atbilde netika pabeigta",
+    topicReply: "Jauna atbilde tēmā",
     carriesOn: "Limits sasniegts, turpinās plkst. {{time}}",
   },
   doing: {

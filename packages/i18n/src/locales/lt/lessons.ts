@@ -107,6 +107,18 @@ export const lessons: Translated = {
       left: "Įrašas tebėra skiltyje „Failai“, Boto aplanke uploads. Ištrinkite jį ten, kai jo nebereikės.",
     },
   },
+  gaps: {
+    title: "Ko nežinojo {{name}}",
+    hint: "Pažymėta, kol dirbo jums. Šį sąrašą matote tik jūs.",
+    times_one: "Pritrūko {{count}} kartą",
+    times_few: "Pritrūko {{count}} kartus",
+    times_many: "Pritrūko {{count}} karto",
+    times_other: "Pritrūko {{count}} kartų",
+    teach: "Išmokyti",
+    drop: "Nereikia: {{subject}}",
+    dropped: "Pašalinta iš sąrašo.",
+    failed: "Nepavyko pakeisti sąrašo. Bandykite dar kartą.",
+  },
   difference: {
     title: "Kas pasikeitė",
     files: "Failai, kuriuos įrašė ar pašalino: {{files}}",

@@ -566,6 +566,10 @@ export const company: Translated = {
     independentName: "Rozhoduje o všetkom, čo sa dá vrátiť späť",
     independentFooter:
       "Rozhoduje o všetkom, čo sa dá vrátiť späť, a zaznamenáva to. Výdavky nad limit, záväzné sľuby a to, čo sa vrátiť nedá, stále prídu k vám.",
+    full: "Plný",
+    fullName: "Pracuje bez pýtania",
+    fullFooter:
+      "Spúšťa všetky príkazy, posiela správy a rozhoduje bez pýtania, aj o tom, čo sa nedá vrátiť späť. K vám prídu len výdavky nad limit, právne záväzky, zrušenie účtu a to, čo smie len vlastník. Každé rozhodnutie ostáva zaznamenané.",
     failed: "Nepodarilo sa uložiť. Skúste to znova.",
   },
   teamPause: {
@@ -1923,6 +1927,7 @@ export const company: Translated = {
       ifMissed: "zmeškané spustenia",
       remembers: "pozná svoj posledný report",
       startsFrom: "začína z iného výsledku",
+      skill: "zručnosť, ktorou sa riadi",
       check: "kontrola pred spustením",
       on: "zapnutá alebo pozastavená",
     },

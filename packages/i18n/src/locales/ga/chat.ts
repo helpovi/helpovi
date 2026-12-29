@@ -128,6 +128,7 @@ export const chat: Translated = {
   loadingEarlier: "Teachtaireachtaí níos luaithe á lódáil",
   latest: "Is déanaí",
   today: "Inniu",
+  newMessages: "Nua",
   yesterday: "Inné",
   you: "Tusa",
   sending: "Á seoladh…",
@@ -188,7 +189,11 @@ export const chat: Translated = {
       model: "Deir {{service}} nach féidir an tsamhail seo a úsáid.",
       summarize:
         "Tá an comhrá seo rófhada don tsamhail anois. Déan achoimre air agus bain triail eile as.",
+      steps:
+        "Chaith sé na céimeanna ar fad a cheadaítear dó d’aon fhreagra amháin. Coinníodh an méid a rinne sé go dtí seo.",
     },
+    carryOn: "Lean ar aghaidh",
+    carryOnAsk: "Lean ar aghaidh ón áit ar stop tú agus críochnaigh a bhfuil fágtha.",
     signIn: "Logáil isteach arís",
     changeKey: "Athraigh an eochair",
     owner: {
@@ -338,6 +343,7 @@ export const chat: Translated = {
     decision: "Rinneadh cinneadh",
     answer: "Tarraingíodh freagra siar",
     carry: "Ag leanúint ar aghaidh leis an bhfreagra a stopadh",
+    steps: "Chaith sé a chéimeanna go léir d’aon fhreagra amháin",
     announced: "Lean sé ar aghaidh uaidh féin",
     wait: "Tháinig deireadh le fanacht sa chomhrá seo",
     mail: "Tháinig ríomhphost isteach",
@@ -776,7 +782,7 @@ export const chat: Translated = {
     note: "Cuir nóta leis",
     noteHint: "Cad ba cheart don Bhot a dhéanamh leis?",
     onlyYou:
-      "Téann an chóip isteach in ábhar nua nach léann aon duine ach tusa. Ní athraíonn aon rud sa chomhrá seo.",
+      "Téann an chóip isteach in ábhar nua de do chuid féin. Ní athraíonn aon rud sa chomhrá seo.",
     submit: "Seol",
     sending: "Á sheoladh…",
     sent: "Tá sé ag {{name}}",
@@ -890,6 +896,9 @@ export const chat: Translated = {
     opening: "An t-amharc “{{name}}” á oscailt",
     unreadable: "Níorbh fhéidir an t-amharc seo a thaispeáint.",
     unread: "Níorbh fhéidir an t-amharc a léamh faoi láthair.",
+    blank: "Níor tháinig aon rud aníos sa leathanach seo.",
+    fix: "Iarr deisiú",
+    fixAsked: "Iarradh deisiú",
   },
   widget: {
     of: "as {{target}}",

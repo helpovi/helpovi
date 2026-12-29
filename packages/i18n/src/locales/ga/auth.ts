@@ -18,7 +18,8 @@ export const auth: Translated = {
   ownerCodeHint: "An cód a tugadh ag deireadh na suiteála, nó HELPOVI_OWNER_CODE i gcoimeádán.",
   ownerCodeMissing: "Scríobh an cód socraithe",
   invitedTitle: "Tá cuireadh agat",
-  invitedIntro: "Cruthaigh cuntas chun obair leis na Botanna sa spás oibre seo.",
+  invitedIntro:
+    "Cruthaigh cuntas chun obair leis na Botanna sa spás oibre seo. Is féidir lena úinéirí an méid a scríobhann tú leo a léamh.",
   createAccount: "Cruthaigh cuntas",
   toSignIn: "Téigh chuig an logáil isteach",
   unreachable: "Níl Helpovi ag freagairt faoi láthair.",

@@ -33,6 +33,7 @@ export const roster: Translated = {
     empty: "还没有消息",
     unreachable: "无法连接这个 Bot",
     failed: "上一条回复没有完成",
+    topicReply: "话题中有新回复",
     carriesOn: "已达上限，{{time}} 继续",
   },
   doing: {

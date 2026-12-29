@@ -342,6 +342,9 @@ export const routines: Translated = {
     ownZone: "Botin oma aikavyöhyke",
     resultsTo: "Tulosten toimitus",
     alsoTo: "{{result}}, lisäksi {{channels}}",
+    follows: "Noudattaa",
+    followsSkill:
+      "Taito ”{{skill}}”: jokainen suoritus etenee sen vaiheiden mukaan ja tarkistaa tuloksen sen perusteella",
     watches: "Seuraa",
     watchesPage: "{{page}}. Suoritus herättää Botin vain, kun tämä sivu on muuttunut.",
     runsFirst: "Suoritetaan ensin",

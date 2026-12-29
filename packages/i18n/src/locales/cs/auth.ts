@@ -18,7 +18,8 @@ export const auth: Translated = {
   ownerCodeHint: "Kód, který se ukázal na konci instalace. V kontejneru je to HELPOVI_OWNER_CODE.",
   ownerCodeMissing: "Zadejte instalační kód",
   invitedTitle: "Máte pozvánku",
-  invitedIntro: "Vytvořte si účet a pracujte s Boty v tomto pracovním prostoru.",
+  invitedIntro:
+    "Vytvořte si účet a pracujte s Boty v tomto pracovním prostoru. Jeho vlastníci si mohou přečíst, co jim píšete.",
   createAccount: "Vytvořit účet",
   toSignIn: "Přejít na přihlášení",
   unreachable: "Helpovi teď neodpovídá.",

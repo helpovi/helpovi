@@ -16,7 +16,8 @@ export const auth: Translated = {
   ownerCodeHint: "הקוד שהופיע בסוף ההתקנה. בקונטיינר זה הערך של HELPOVI_OWNER_CODE.",
   ownerCodeMissing: "הזינו את קוד ההתקנה",
   invitedTitle: "הוזמנתם",
-  invitedIntro: "צרו חשבון כדי לעבוד עם הבוטים בסביבת העבודה הזאת.",
+  invitedIntro:
+    "צרו חשבון כדי לעבוד עם הבוטים בסביבת העבודה הזאת. הבעלים שלה יכולים לקרוא את מה שתכתבו להם.",
   createAccount: "יצירת חשבון",
   toSignIn: "לדף הכניסה",
   unreachable: "אין כרגע חיבור ל-Helpovi.",

@@ -14,6 +14,8 @@ export const shell: Translated = {
   },
   forYou: {
     title: "За вас",
+    suggestions_one: "{{count}} предлог",
+    suggestions_other: "{{count}} предлози",
     emptyTitle: "Ништо не ве чека",
     emptyBody: "Кога на бот ќе му треба ваша одлука или одговор, ќе се појави тука.",
     count_one: "{{count}} работа ве чека",

@@ -14,6 +14,9 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Pentru tine",
+    suggestions_one: "O sugestie",
+    suggestions_few: "{{count}} sugestii",
+    suggestions_other: "{{count}} de sugestii",
     emptyTitle: "Nu te așteaptă nimic",
     emptyBody: "Când un Bot are nevoie de o decizie sau de un răspuns de la tine, apare aici.",
     count_one: "Te așteaptă un lucru",

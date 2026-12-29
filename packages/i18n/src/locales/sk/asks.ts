@@ -144,7 +144,7 @@ export const asks: Translated = {
       "Po súhlase môže každý Bot použiť presne túto vetu a všetci tu si ju môžu prečítať v spoločnej pamäti s vaším menom.",
     readersTeam:
       "Po súhlase môžu Boty tímu, ktorý vedie {{name}}, použiť presne túto vetu a kto smie otvoriť pamäť tohto tímu, prečíta si ju s vaším menom.",
-    rest: "Nič iné z tohto četu sa nezdieľa. Bez odpovede to zostane len vaše.",
+    rest: "Nič iné z tohto četu sa spolu s tým nezdieľa. Bez odpovede sa nezdieľa ani táto veta.",
     replaces: "Nahrádza „{{text}}“.",
     contradicts: "Odporuje tvrdeniu „{{text}}“. To platí, kým si vlastník nevyberie.",
     yes: "Áno, zdieľať",

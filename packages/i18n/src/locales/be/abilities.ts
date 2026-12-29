@@ -152,11 +152,10 @@ export const abilities: Translated = {
       subtitle:
         "Плагіны з каталога Hermes. Кожны выконвае на серверы свой код з тым самым доступам, што і {{name}}.",
       search: "Пошук плагінаў",
-      hint: "Напішыце, што трэба зрабіць, напрыклад «каляндар» або «рахункі».",
+      hint: "Каталог па-англійску, таму шукайце англійскімі словамі, напрыклад «calendar» або «invoice».",
       searching: "Пошук…",
       searchFailed: "Зараз пошук не працуе. Паспрабуйце яшчэ раз.",
       noMatch: "Па запыце «{{query}}» нічога не знойдзена.",
-      installed: "Ужо ўсталяваны",
       back: "Вынікі",
       by: "Аўтар: {{maintainer}}",
       version: "Версія {{version}}",
@@ -170,10 +169,6 @@ export const abilities: Translated = {
       hooks_many: "Умешваецца ў працу Бота {{name}} у {{count}} месцах",
       hooks_other: "Умешваецца ў працу Бота {{name}} у {{count}} месца",
       keys: "Патрэбны ўласны ключ ({{keys}}). Яго можна дадаць тут пасля ўсталёўкі.",
-      knownIssues_one: "Hermes ведае пра {{count}} праблему з ім.",
-      knownIssues_few: "Hermes ведае пра {{count}} праблемы з ім.",
-      knownIssues_many: "Hermes ведае пра {{count}} праблем з ім.",
-      knownIssues_other: "Hermes ведае пра {{count}} праблемы з ім.",
       docs: "Пачытаць, што ён робіць",
       consent:
         "Усталёўка спампуе код плагіна, дадасць у Hermes патрэбныя пакеты і ўключыць яго для Бота {{name}}. Спачатку Hermes праверыць плагін і адмовіць, калі ён рызыкоўны.",
@@ -182,6 +177,7 @@ export const abilities: Translated = {
       installedFor: "Усталявана. {{name}} зможа карыстацца плагінам з наступнага паведамлення.",
       installFailed:
         "Не ўдалося ўсталяваць. Магчыма, Hermes адмовіў пасля праверкі або плагін не спампаваўся.",
+      refused: "Hermes не ўсталяваў плагін: {{reason}}",
       tooNew: "Плагіну патрэбны навейшы Hermes, чым на гэтым серверы.",
       ownerOnly:
         "Усталёўваць плагіны можа толькі чалавек, які ўсталяваў Helpovi, бо яны выконваюць чужы код.",
@@ -402,10 +398,6 @@ export const abilities: Translated = {
       name: "Памочнікі",
       description: "Перадае частку працы памочнікам",
     },
-    kanban: {
-      name: "Дошка",
-      description: "Бярэ і абнаўляе заданні на дошцы",
-    },
     cronjob: {
       name: "Сцэнарыі",
       description: "Стварае і запускае сцэнарыі",
@@ -413,6 +405,11 @@ export const abilities: Translated = {
     connections: {
       name: "Падключэнні",
       description: "Карыстаецца падключанымі сэрвісамі і ўліковымі запісамі",
+    },
+    mobile_device: {
+      name: "Спалучаны тэлефон",
+      description:
+        "Карыстаецца календаром, напамінамі, кантактамі і месцазнаходжаннем спалучанага вамі тэлефона",
     },
     x_search: {
       name: "Пошук у X",

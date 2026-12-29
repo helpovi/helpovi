@@ -52,7 +52,7 @@ export const groups: Translated = {
   readers: {
     title: "Ai đọc chủ đề này?",
     legend: "Người đọc",
-    onlyYou: "Chỉ bạn đọc nội dung này",
+    onlyYou: "Chỉ bạn và chủ sở hữu đọc được",
     keep: "Giữ cho riêng tôi",
     short: {
       me: "Chỉ mình tôi",
@@ -65,9 +65,9 @@ export const groups: Translated = {
       everyone: "Mọi người được chat chung với Bot này",
     },
     note: {
-      me: "Không ai khác đọc chủ đề của riêng bạn, kể cả chủ sở hữu không gian làm việc.",
+      me: "Chủ đề riêng của bạn không chia sẻ với người khác. Chủ sở hữu không gian làm việc đọc được, như mọi đoạn chat ở đây.",
       everyone:
-        "Mọi người được chat chung với Bot này đọc và viết ở đây. Ai được cấp quyền sau cũng tham gia và đọc mọi thứ từ tin đầu tiên.",
+        "Mọi người được chat chung với Bot này đọc và viết ở đây. Ai được cấp quyền sau cũng tham gia và đọc mọi thứ từ tin đầu tiên. Chủ sở hữu không gian làm việc cũng đọc được.",
     },
   },
   people: {
@@ -83,9 +83,10 @@ export const groups: Translated = {
     readBy: "Người đọc được: {{names}}",
     host: "Người bắt đầu",
     readByEveryone: "{{names}} đọc được, cùng những người tham gia sau",
-    footer: "Người bắt đầu cuộc trò chuyện này có thể thêm người. Họ đọc được toàn bộ.",
+    footer:
+      "Người bắt đầu cuộc trò chuyện này có thể thêm người. Họ đọc được toàn bộ. Chủ sở hữu không gian làm việc cũng đọc được.",
     footerEveryone:
-      "Mở cho mọi người được chat chung với Bot này. Ai được cấp quyền sau cũng đọc được toàn bộ.",
+      "Mở cho mọi người được chat chung với Bot này. Ai được cấp quyền sau cũng đọc được toàn bộ. Chủ sở hữu không gian làm việc cũng vậy.",
     addedBy: "{{name}} thêm ngày {{date}}",
     joined: "Tham gia ngày {{date}}, có quyền truy cập Bot",
     add: "Thêm người",

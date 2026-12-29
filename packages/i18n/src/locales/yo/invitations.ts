@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Kò pọndandan. Ìwọ nìkan ló ń rí i.",
   bots: "Bot fún ẹni yìí",
   botsHint:
-    "Àwọn Bot tí o bá ṣí fún un níbí nìkan ló máa rí. Ẹnì kọ̀ọ̀kan ní ìtàkùrọ̀sọ tirẹ̀, kò sì ní rí ti ẹlòmíràn. Pẹ̀lú “Ìtàkùrọ̀sọ àjọpín”, ó tún máa ka àkòrí Bot tó ṣí sílẹ̀ fún gbogbo èèyàn, láti àtẹ̀jíṣẹ́ àkọ́kọ́. O lè yí èyí padà tó bá yá ní Àtẹ ikọ̀.",
+    "Àwọn Bot tí o ṣí níbí nìkan ni wọ́n máa rí. Ẹnì kọ̀ọ̀kan ní ìtàkùrọ̀sọ tirẹ̀, kò sì rí ti ẹlòmíràn. Àwọn olùdarí lè ka ìtàkùrọ̀sọ gbogbo èèyàn, ìwé ìpè náà sì sọ bẹ́ẹ̀. Pẹ̀lú “Ìtàkùrọ̀sọ àjọpín”, wọ́n tún máa ka àwọn àkòrí Bot tó ṣí sílẹ̀ fún gbogbo èèyàn, láti àtẹ̀jíṣẹ́ àkọ́kọ́. O lè yí èyí padà tó bá yá nínú Àtẹ ikọ̀.",
   newPerson: "Ẹni tuntun náà",
   first: "Èyí tó máa kọ́kọ́ ṣí",
   theyChoose: "Kí òun fúnra rẹ̀ yàn",

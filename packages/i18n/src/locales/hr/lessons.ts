@@ -103,6 +103,17 @@ export const lessons: Translated = {
       left: "Snimka je još u datotekama, među prijenosima Bota. Izbrišite je ondje kad vam više ne treba.",
     },
   },
+  gaps: {
+    title: "Što Botu {{name}} nije bilo poznato",
+    hint: "Zabilježeno tijekom rada za vas. Ovaj popis vidite samo vi.",
+    times_one: "Nedostajalo {{count}} put",
+    times_few: "Nedostajalo {{count}} puta",
+    times_other: "Nedostajalo {{count}} puta",
+    teach: "Nauči",
+    drop: "Nije potrebno: {{subject}}",
+    dropped: "Uklonjeno s popisa.",
+    failed: "Popis nije promijenjen. Pokušajte ponovno.",
+  },
   difference: {
     title: "Što se promijenilo",
     files: "Datoteke koje je zapisao ili uklonio: {{files}}",

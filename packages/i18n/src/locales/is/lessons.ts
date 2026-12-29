@@ -99,6 +99,16 @@ export const lessons: Translated = {
       left: "Upptakan er enn í „Skrár“, í uploads möppu Bottans. Eyddu henni þar þegar þú þarft hana ekki lengur.",
     },
   },
+  gaps: {
+    title: "Það sem {{name}} vissi ekki",
+    hint: "Skráð á meðan unnið var fyrir þig. Aðeins þú sérð þennan lista.",
+    times_one: "Vantaði {{count}} sinni",
+    times_other: "Vantaði {{count}} sinnum",
+    teach: "Kenna",
+    drop: "Óþarfi: {{subject}}",
+    dropped: "Tekið af listanum.",
+    failed: "Ekki tókst að breyta listanum. Reyndu aftur.",
+  },
   difference: {
     title: "Það sem breyttist",
     files: "Skrár sem voru skrifaðar eða fjarlægðar: {{files}}",

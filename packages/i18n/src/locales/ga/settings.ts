@@ -1032,6 +1032,30 @@ export const settings: Translated = {
     done: "Tuigim",
     open: "Oscail",
     notes: {
+      mainBotEquips: {
+        title: "Cuireann do phríomh-Bhot trealamh ar na Botanna eile",
+        body: "Tugann sé dóibh na huirlisí agus na ceadanna a theastaíonn dá gcuid oibre gan cheist a chur ort, agus insíonn sé duit ina dhiaidh sin. Más mian leat cinneadh a dhéanamh tú féin, ísligh leibhéal an phríomh-Bhot ar a leathanach.",
+      },
+      botPlugins: {
+        title: "Aimsigh breiseáin do do chuid Botanna",
+        body: "Brabhsáil uirlisí nua ar leathanach amháin agus tabhair do gach Bot iad, nó dóibh siúd a roghnaíonn tú amháin.",
+      },
+      routineSkill: {
+        title: "Leanann gnáthaimh céimeanna scríofa",
+        body: "Is féidir le Bot a scríobh síos conas a dhéantar agus a sheiceáiltear obair a thagann arís is arís. Leanann gach rith é, agus seiceáiltear an toradh dá réir.",
+      },
+      workAsApp: {
+        title: "Aip d’obair a mhaireann",
+        body: "Do na horduithe, na táirgí nó na custaiméirí a leanann sé ar feadh seachtainí, is féidir le Bot aip a thógáil a choinníonn an stair. Ar dtús ní fheiceann ach tusa í.",
+      },
+      betterWay: {
+        title: "Tugann Botanna faoi deara nuair a bhíonn siad ag dul timpeall i gciorcail",
+        body: "In obair fhada stopann Bot chun a fhiafraí de féin an bhfuil bealach níos fearr ann.",
+      },
+      shorterRules: {
+        title: "Fanann rialacha gearr",
+        body: "Nuair atá an chuimhne ar siúl, cuireann an Bot cuimhne na rialacha comhroinnte i níos lú focal san oíche. Coinníonn stair na n-athruithe gach téacs a bhí ann roimhe.",
+      },
       newName: {
         title: "Is é Helpovi ainm nua Novogent",
         body: "Níor athraigh ach an t-ainm. Is iad na Botanna, na comhráite, na comhaid agus na socruithe céanna atá agat. Ar ghuthán, suiteáil aip Helpovi agus logáil isteach arís.",
@@ -1063,6 +1087,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Déanann aip an ghutháin níos mó",
         body: "Ón nguthán, pleanáil cártaí, tosaigh gnáthaimh le himeachtaí, bainistigh daoine, ríomhphost agus cuimhne, agus cuir nótaí tráchta ar chomhaid.",
+      },
+      ownersRead: {
+        title: "Is féidir le húinéirí gach comhrá a léamh",
+        body: "Is féidir le húinéir a bhfuil scríofa ag daoine leis na Botanna agus i ngrúpaí a oscailt, ach é a léamh amháin. Ní fheiceann baill fós ach a gcomhráite féin agus na cinn a roinneadh leo.",
       },
       quietTopics: {
         title: "Téann ábhair chiúine sa chartlann uathu féin",
@@ -1098,7 +1126,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Tabhair do dhaoine go díreach a bhfuil de dhíth orthu",
-        body: "Tá rochtain ag úinéirí ar gach Bot, ach níl rochtain acu ar chomhráite príobháideacha daoine eile. Is féidir cead a thabhairt do bhall Botanna a chruthú, an fillteán oibre a úsáid, buiséid a shocrú nó cuireadh a thabhairt do dhaoine, gach ceann leis féin.",
+        body: "Tá rochtain ag úinéirí ar gach Bot. Is féidir cead a thabhairt do bhall Botanna a chruthú, an fillteán oibre a úsáid, buiséid a shocrú nó cuireadh a thabhairt do dhaoine, gach ceann leis féin.",
       },
       freshData: {
         title: "Tugtar seansonraí faoi deara anois",

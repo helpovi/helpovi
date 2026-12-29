@@ -150,11 +150,10 @@ export const abilities: Translated = {
       subtitle:
         "Pluginuri din catalogul Hermes. Fiecare rulează pe server propriul cod, cu accesul Botului {{name}}.",
       search: "Caută pluginuri",
-      hint: "Caută după ce vrei să se facă, de exemplu „calendar” sau „facturi”.",
+      hint: "Catalogul este în engleză, așa că caută cu cuvinte în engleză, ca „calendar” sau „invoice”.",
       searching: "Se caută…",
       searchFailed: "Căutarea nu funcționează momentan. Încearcă din nou.",
       noMatch: "Niciun rezultat pentru „{{query}}”.",
-      installed: "Deja instalat",
       back: "Rezultate",
       by: "De {{maintainer}}",
       version: "Versiunea {{version}}",
@@ -166,9 +165,6 @@ export const abilities: Translated = {
       hooks_few: "Intervine în {{count}} puncte din munca Botului {{name}}",
       hooks_other: "Intervine în {{count}} de puncte din munca Botului {{name}}",
       keys: "Are nevoie de o cheie proprie ({{keys}}). O adaugi aici după instalare.",
-      knownIssues_one: "Hermes semnalează {{count}} problemă cunoscută.",
-      knownIssues_few: "Hermes semnalează {{count}} probleme cunoscute.",
-      knownIssues_other: "Hermes semnalează {{count}} de probleme cunoscute.",
       docs: "Citește ce face",
       consent:
         "La instalare se descarcă codul, se adaugă în Hermes pachetele necesare și pluginul se activează pentru {{name}}. Hermes îl verifică întâi și îl refuză dacă este riscant.",
@@ -177,6 +173,7 @@ export const abilities: Translated = {
       installedFor: "S-a instalat. {{name}} îl poate folosi de la următorul mesaj.",
       installFailed:
         "Nu s-a putut instala. Fie Hermes l-a refuzat după verificare, fie descărcarea a eșuat.",
+      refused: "Hermes nu a instalat pluginul: {{reason}}",
       tooNew: "Are nevoie de o versiune Hermes mai nouă decât cea de pe acest server.",
       ownerOnly:
         "Doar persoana care a instalat Helpovi poate instala pluginuri, pentru că acestea rulează cod scris de alții.",
@@ -397,10 +394,6 @@ export const abilities: Translated = {
       name: "Ajutoare",
       description: "Dă părți din muncă unor ajutoare",
     },
-    kanban: {
-      name: "Panou",
-      description: "Preia și actualizează sarcini de pe panou",
-    },
     cronjob: {
       name: "Rutine",
       description: "Configurează și rulează rutine",
@@ -408,6 +401,11 @@ export const abilities: Translated = {
     connections: {
       name: "Conexiuni",
       description: "Folosește serviciile și conturile conectate de tine",
+    },
+    mobile_device: {
+      name: "Telefon asociat",
+      description:
+        "Folosește calendarul, mementourile, contactele și locația unui telefon pe care l-ai asociat",
     },
     x_search: {
       name: "Căutare pe X",

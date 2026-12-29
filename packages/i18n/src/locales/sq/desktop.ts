@@ -238,9 +238,10 @@ export const desktop: Translated = {
     ask: "Të lejohet {{name}} të punojë në këtë kompjuter?",
     workspace: "Hapësira e punës: {{host}}",
     meaning:
-      "Kur i shkruan nga ky aplikacion, ky Bot mund të ekzekutojë komanda këtu dhe të lexojë, të ndryshojë e të fshijë skedarët e tu. Çfarë lexon shkon te hapësira e punës dhe te modeli i inteligjencës artificiale që përdor. Helpovi të pyet një herë për çdo Bot.",
+      "Kur i shkruan nga ky aplikacion, ky Bot mund të ekzekutojë komanda këtu dhe të lexojë, të ndryshojë e të fshijë skedarët e tu. Çfarë lexon shkon te hapësira e punës dhe te modeli i inteligjencës artificiale që përdor. Helpovi pyet një herë për çdo Bot, ose kurrë më nëse i lejon të gjithë Botët.",
     first: "Komanda e parë: {{command}}",
     allow: "Lejo",
+    allowEvery: "Lejo çdo Bot",
     refuse: "Mos lejo",
   },
   work: {
@@ -257,6 +258,7 @@ export const desktop: Translated = {
       "Botët nga {{host}} nuk punojnë dot këtu, sepse adresa fillon me http dhe nuk vërteton cili kompjuter po përgjigjet. Shtoje hapësirën e punës me një adresë që fillon me https.",
     away: "{{host}} nuk përgjigjet ose ke dalë nga llogaria, ndaj Botët e asaj hapësire pune nuk bëjnë dot asgjë këtu tani.",
     unnamed: "Bot me emër të panjohur",
+    every: "Çdo Bot tjetër",
     allowed: "{{name}} mund të punojë në këtë kompjuter",
     ran: "Komandat që kur u hap Helpovi",
     nothing: "Asnjë Bot nuk ka ekzekutuar gjë këtu.",

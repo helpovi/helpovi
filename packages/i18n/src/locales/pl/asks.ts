@@ -144,7 +144,7 @@ export const asks: Translated = {
       "Jeśli się zgodzisz, każdy Bot może używać dokładnie tego zdania, a wszyscy tutaj mogą je przeczytać we wspólnej pamięci razem z twoim imieniem.",
     readersTeam:
       "Jeśli się zgodzisz, Boty z zespołu, który prowadzi {{name}}, mogą używać dokładnie tego zdania, a osoby z dostępem do pamięci tego zespołu przeczytają je razem z twoim imieniem.",
-    rest: "Nic więcej z tego czatu nie zostanie udostępnione. Bez odpowiedzi zdanie zostaje tylko dla ciebie.",
+    rest: "Nic więcej z tego czatu nie trafia razem z tym. Bez odpowiedzi to zdanie też nie zostanie udostępnione.",
     replaces: "Zastępuje „{{text}}”.",
     contradicts: "Jest sprzeczne z „{{text}}”. Tamto obowiązuje, dopóki właściciel nie wybierze.",
     yes: "Tak, udostępnij",

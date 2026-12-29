@@ -967,6 +967,30 @@ export const settings: Translated = {
     done: "Ég skil",
     open: "Opna",
     notes: {
+      mainBotEquips: {
+        title: "Aðalbottinn útbýr hina Bottana",
+        body: "Hann gefur þeim þau verkfæri og heimildir sem vinnan þarf án þess að spyrja þig og lætur vita eftir á. Ef þú vilt ákveða þetta, lækkaðu stig aðalbottans á síðu hans.",
+      },
+      botPlugins: {
+        title: "Finndu viðbætur fyrir Bottana",
+        body: "Skoðaðu ný verkfæri á einni síðu og gefðu þau öllum Bottum eða bara þeim sem þú velur.",
+      },
+      routineSkill: {
+        title: "Rútínur fylgja skrifuðum skrefum",
+        body: "Botti getur skrifað niður hvernig endurtekin vinna er unnin og athuguð. Hver keyrsla fylgir því og niðurstaðan er athuguð út frá því.",
+      },
+      workAsApp: {
+        title: "Forrit fyrir vinnu sem heldur áfram",
+        body: "Fyrir pantanir, vörur eða viðskiptavini sem Botti fylgist með í margar vikur getur hann búið til forrit sem geymir söguna. Í fyrstu sérð aðeins þú það.",
+      },
+      betterWay: {
+        title: "Bottar taka eftir þegar þeir fara í hringi",
+        body: "Í löngu verki staldrar Botti við og spyr sig hvort til sé betri leið.",
+      },
+      shorterRules: {
+        title: "Reglur haldast stuttar",
+        body: "Þegar kveikt er á minni styttir minnisbottinn sameiginlegar reglur á nóttunni. Breytingasagan geymir alla fyrri texta.",
+      },
       newName: {
         title: "Novogent heitir nú Helpovi",
         body: "Aðeins nafnið breyttist. Bottar, samtöl, skrár og stillingar eru eins. Settu upp Helpovi-forritið í símanum og skráðu þig inn aftur.",
@@ -998,6 +1022,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Símaforritið gerir meira",
         body: "Skipuleggðu kort, ræstu rútínur með atburðum, stýrðu fólki, pósti og minni og skrifaðu athugasemdir við skrár úr símanum.",
+      },
+      ownersRead: {
+        title: "Eigendur geta lesið öll samtöl",
+        body: "Eigandi getur opnað það sem fólk skrifar með Bottunum og í hópum og aðeins lesið það. Meðlimir sjá áfram bara sín eigin samtöl og þau sem deilt er með þeim.",
       },
       quietTopics: {
         title: "Hljóðir þræðir fara sjálfir í geymslu",
@@ -1033,7 +1061,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Veittu fólki nákvæmlega það sem það þarf",
-        body: "Eigendur ná til allra Botta en ekki einkasamtala annarra. Leyfa má meðlim að búa til Botta, nota vinnumöppuna, setja fjárheimildir eða bjóða fólki, hvert fyrir sig.",
+        body: "Eigendur ná til allra Botta. Meðlimi má leyfa að búa til Botta, nota vinnumöppuna, setja fjárheimildir eða bjóða fólki, hvert fyrir sig.",
       },
       freshData: {
         title: "Gömul gögn fara ekki lengur fram hjá þér",

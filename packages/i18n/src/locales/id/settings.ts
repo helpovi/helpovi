@@ -966,6 +966,30 @@ export const settings: Translated = {
     done: "Mengerti",
     open: "Buka",
     notes: {
+      mainBotEquips: {
+        title: "Bot utama melengkapi Bot lainnya",
+        body: "Bot utama memberi alat dan izin yang diperlukan untuk kerja mereka tanpa bertanya, lalu memberi tahu Anda setelahnya. Jika ingin memutuskan sendiri, turunkan tingkat Bot utama di halamannya.",
+      },
+      botPlugins: {
+        title: "Cari plugin untuk Bot Anda",
+        body: "Jelajahi alat baru di satu halaman dan berikan ke semua Bot atau hanya yang Anda pilih.",
+      },
+      routineSkill: {
+        title: "Rutinitas mengikuti langkah tertulis",
+        body: "Bot bisa menuliskan cara mengerjakan dan memeriksa pekerjaan berulang. Setiap kali berjalan mengikutinya, dan hasilnya diperiksa dengannya.",
+      },
+      workAsApp: {
+        title: "Aplikasi untuk pekerjaan yang berlanjut",
+        body: "Untuk pesanan, produk, atau pelanggan yang dipantau berminggu-minggu, Bot bisa membuat aplikasi yang menyimpan riwayatnya. Awalnya hanya Anda yang melihatnya.",
+      },
+      betterWay: {
+        title: "Bot sadar saat berputar-putar",
+        body: "Dalam pekerjaan panjang, Bot berhenti sejenak dan bertanya apakah ada cara yang lebih baik.",
+      },
+      shorterRules: {
+        title: "Aturan tetap ringkas",
+        body: "Saat memori aktif, Bot memori meringkas aturan bersama pada malam hari. Riwayat perubahan menyimpan setiap teks sebelumnya.",
+      },
       newName: {
         title: "Novogent sekarang bernama Helpovi",
         body: "Hanya namanya yang berubah. Bot, chat, file, dan pengaturan Anda tetap sama. Di ponsel, instal aplikasi Helpovi lalu masuk lagi.",
@@ -997,6 +1021,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Aplikasi ponsel bisa lebih banyak",
         body: "Dari ponsel, rencanakan kartu, mulai rutinitas berdasarkan peristiwa, kelola orang, email, dan memori, serta komentari file.",
+      },
+      ownersRead: {
+        title: "Pemilik bisa membaca semua chat",
+        body: "Pemilik bisa membuka yang ditulis orang kepada Bot dan di grup, hanya untuk membaca. Anggota tetap hanya melihat chat sendiri dan yang dibagikan kepada mereka.",
       },
       quietTopics: {
         title: "Topik yang sepi tersimpan sendiri",
@@ -1032,7 +1060,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Beri orang persis yang mereka perlukan",
-        body: "Pemilik menjangkau setiap Bot, tetapi tidak percakapan pribadi orang lain. Anggota bisa diizinkan membuat Bot, memakai folder kerja, mengatur anggaran, atau mengundang orang, masing-masing tersendiri.",
+        body: "Pemilik menjangkau setiap Bot. Anggota bisa diizinkan membuat Bot, memakai folder kerja, mengatur anggaran, atau mengundang orang, masing-masing tersendiri.",
       },
       freshData: {
         title: "Data lama tidak lagi luput",

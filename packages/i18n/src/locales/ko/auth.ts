@@ -18,7 +18,8 @@ export const auth: Translated = {
   ownerCodeHint: "설치가 끝날 때 나온 코드예요. 컨테이너에서는 HELPOVI_OWNER_CODE 값을 쓰세요.",
   ownerCodeMissing: "설정 코드를 입력하세요",
   invitedTitle: "초대받았어요",
-  invitedIntro: "계정을 만들고 이 워크스페이스의 봇과 함께 일해 보세요.",
+  invitedIntro:
+    "계정을 만들고 이 워크스페이스의 봇과 함께 일해 보세요. 봇에게 쓴 내용은 워크스페이스 소유자가 읽을 수 있어요.",
   createAccount: "계정 만들기",
   toSignIn: "로그인하러 가기",
   unreachable: "지금은 Helpovi에 연결할 수 없어요.",

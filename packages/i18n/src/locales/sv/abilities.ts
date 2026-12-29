@@ -149,11 +149,10 @@ export const abilities: Translated = {
       subtitle:
         "Tillägg från Hermes katalog. Vart och ett kör egen kod på servern med samma åtkomst som {{name}}.",
       search: "Sök tillägg",
-      hint: "Sök på det du vill få gjort, till exempel ”kalender” eller ”fakturor”.",
+      hint: "Katalogen är på engelska, så sök med engelska ord, till exempel ”calendar” eller ”invoice”.",
       searching: "Söker…",
       searchFailed: "Det går inte att söka just nu. Försök igen.",
       noMatch: "Inga träffar på ”{{query}}”.",
-      installed: "Redan installerat",
       back: "Resultat",
       by: "Av {{maintainer}}",
       version: "Version {{version}}",
@@ -163,8 +162,6 @@ export const abilities: Translated = {
       hooks_one: "Går in i arbetet för {{name}} på {{count}} ställe",
       hooks_other: "Går in i arbetet för {{name}} på {{count}} ställen",
       keys: "Behöver en egen nyckel ({{keys}}). Du lägger till den här efter installationen.",
-      knownIssues_one: "Hermes listar {{count}} känt problem med tillägget.",
-      knownIssues_other: "Hermes listar {{count}} kända problem med tillägget.",
       docs: "Läs vad det gör",
       consent:
         "När du installerar laddas koden ner, paketen som behövs läggs till i Hermes och tillägget slås på för {{name}}. Hermes kontrollerar det först och nekar det som är riskabelt.",
@@ -173,6 +170,7 @@ export const abilities: Translated = {
       installedFor: "Installerat. {{name}} kan använda det från och med nästa meddelande.",
       installFailed:
         "Det gick inte att installera. Hermes kan ha nekat tillägget efter kontrollen, eller så misslyckades nedladdningen.",
+      refused: "Hermes installerade det inte: {{reason}}",
       tooNew: "Tillägget kräver en nyare version av Hermes än den på servern.",
       ownerOnly:
         "Bara den som installerade Helpovi kan installera tillägg, eftersom de kör kod som andra har skrivit.",
@@ -392,10 +390,6 @@ export const abilities: Translated = {
       name: "Hjälpare",
       description: "Lämnar delar av arbetet till hjälpare",
     },
-    kanban: {
-      name: "Tavla",
-      description: "Tar och uppdaterar uppgifter på tavlan",
-    },
     cronjob: {
       name: "Rutiner",
       description: "Skapar och kör rutiner",
@@ -403,6 +397,11 @@ export const abilities: Translated = {
     connections: {
       name: "Anslutningar",
       description: "Använder tjänster och konton som du ansluter",
+    },
+    mobile_device: {
+      name: "Parkopplad telefon",
+      description:
+        "Använder kalender, påminnelser, kontakter och plats från en telefon som du har parkopplat",
     },
     x_search: {
       name: "Sök på X",

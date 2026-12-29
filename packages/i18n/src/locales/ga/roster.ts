@@ -37,6 +37,7 @@ export const roster: Translated = {
     empty: "Níl aon teachtaireacht ann fós",
     unreachable: "Níl an Bot seo ag freagairt",
     failed: "Níor críochnaíodh an freagra deireanach",
+    topicReply: "Freagra nua in ábhar",
     carriesOn: "Teorainn sroichte, leanfaidh sé ar aghaidh ag {{time}}",
   },
   doing: {

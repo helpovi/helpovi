@@ -541,6 +541,10 @@ export const company: Translated = {
     independentName: "Decide todo lo que se puede deshacer",
     independentFooter:
       "Decide todo lo que se puede deshacer y lo registra. El dinero por encima del límite, los compromisos vinculantes y lo que no se puede deshacer siguen llegando a ti.",
+    full: "Total",
+    fullName: "Trabaja sin preguntar",
+    fullFooter:
+      "Ejecuta cualquier comando, envía mensajes y decide sin preguntar, también lo que no se puede deshacer. Solo te llegan el dinero por encima del límite, los compromisos legales, el cierre de una cuenta y lo que solo puede hacer un propietario. Cada decisión queda registrada.",
     failed: "No se pudo guardar. Inténtalo de nuevo.",
   },
   teamPause: {
@@ -1889,6 +1893,7 @@ export const company: Translated = {
       ifMissed: "ejecuciones perdidas",
       remembers: "conoce su último informe",
       startsFrom: "parte de otro resultado",
+      skill: "habilidad que sigue",
       check: "comprobación antes de ejecutarse",
       on: "activada o en pausa",
     },

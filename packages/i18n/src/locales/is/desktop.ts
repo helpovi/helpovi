@@ -237,9 +237,10 @@ export const desktop: Translated = {
     ask: "Má {{name}} vinna á þessari tölvu?",
     workspace: "Vinnusvæði: {{host}}",
     meaning:
-      "Þegar þú skrifar þessum Botta úr þessu forriti getur hann keyrt skipanir hér og lesið skrárnar þínar, breytt þeim og eytt þeim. Það sem hann les fer til vinnusvæðisins og gervigreindarlíkansins sem hann notar. Helpovi spyr einu sinni fyrir hvern Botta.",
+      "Þegar þú skrifar þessum Botta úr þessu forriti getur hann keyrt skipanir hér og lesið, breytt og eytt skránum þínum. Það sem hann les fer á vinnusvæðið og til gervigreindarlíkansins sem Bottinn notar. Helpovi spyr einu sinni fyrir hvern Botta, eða aldrei aftur ef þú leyfir alla Botta.",
     first: "Fyrsta skipun: {{command}}",
     allow: "Leyfa",
+    allowEvery: "Leyfa alla Botta",
     refuse: "Leyfa ekki",
   },
   work: {
@@ -255,6 +256,7 @@ export const desktop: Translated = {
       "Bottar á vinnusvæðinu {{host}} geta ekki unnið hér því að veffang þess byrjar á http og sannar ekki hvaða tölva svarar. Bættu vinnusvæðinu við með veffangi sem byrjar á https.",
     away: "{{host}} svarar ekki eða þú þarft að skrá þig aftur inn. Bottarnir þar geta því ekkert gert hér núna.",
     unnamed: "Botti með óþekkt nafn",
+    every: "Allir aðrir Bottar",
     allowed: "{{name}} má vinna á þessari tölvu",
     ran: "Skipanir síðan Helpovi var opnað",
     nothing: "Enginn Botti hefur keyrt neitt hér.",

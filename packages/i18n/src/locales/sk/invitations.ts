@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Nepovinné. Vidíte to iba vy.",
   bots: "Boty pre túto osobu",
   botsHint:
-    "Uvidí iba Boty, ktoré tu povolíte. Každý má vlastné čety a cudzie sa mu nezobrazujú. So spoločnými četmi číta aj témy Bota otvorené všetkým, od prvej správy. Neskôr to môžete zmeniť na stránke „Štruktúra tímu“.",
+    "Uvidí iba Boty, ktoré tu povolíte. Každý má vlastné čety a cudzie nevidí. Vlastníci si môžu prečítať čety všetkých a pozvánka to uvádza. So spoločnými četmi číta pozvaný človek aj témy Bota otvorené všetkým, od prvej správy. Neskôr to môžete zmeniť na stránke „Štruktúra tímu“.",
   newPerson: "Nová osoba",
   first: "Ako prvý sa otvorí",
   theyChoose: "Podľa vlastného výberu",

@@ -973,6 +973,30 @@ export const settings: Translated = {
     done: "Greit",
     open: "Åpne",
     notes: {
+      mainBotEquips: {
+        title: "Hovedboten din utstyrer de andre Botene",
+        body: "Den gir dem verktøyene og tillatelsene arbeidet krever uten å spørre deg, og sier fra etterpå. Vil du bestemme selv, kan du senke nivået til hovedboten på siden dens.",
+      },
+      botPlugins: {
+        title: "Finn plugins til Botene dine",
+        body: "Bla gjennom nye verktøy på én side, og gi dem til alle Boter eller bare dem du velger.",
+      },
+      routineSkill: {
+        title: "Rutiner følger nedskrevne trinn",
+        body: "En Bot kan skrive ned hvordan gjentatt arbeid gjøres og kontrolleres. Hver kjøring følger det, og resultatet sjekkes mot det.",
+      },
+      workAsApp: {
+        title: "En app for løpende arbeid",
+        body: "For bestillinger, produkter eller kunder som en Bot følger i flere uker, kan den bygge en app som tar vare på historikken. Til å begynne med ser bare du den.",
+      },
+      betterWay: {
+        title: "Botene merker når de går i ring",
+        body: "I et langt arbeid stopper en Bot opp og spør seg om det finnes en bedre måte.",
+      },
+      shorterRules: {
+        title: "Reglene holdes korte",
+        body: "Når minnet er på, korter Boten for minnet ned felles regler om natten. Endringsloggen tar vare på alle tidligere tekster.",
+      },
       newName: {
         title: "Novogent heter nå Helpovi",
         body: "Bare navnet er endret. Botene, chattene, filene og innstillingene dine er de samme. Installer Helpovi-appen på telefonen og logg inn igjen.",
@@ -1004,6 +1028,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Telefonappen gjør mer",
         body: "Planlegg kort, start rutiner ved hendelser, administrer personer, e-post og minne, og kommenter filer fra telefonen.",
+      },
+      ownersRead: {
+        title: "Eiere kan lese alle chatter",
+        body: "En eier kan åpne det folk skriver med Botene og i grupper, og bare lese det. Medlemmer ser fortsatt bare sine egne chatter og dem som er delt med dem.",
       },
       quietTopics: {
         title: "Stille emner rydder seg selv bort",
@@ -1039,7 +1067,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Gi folk akkurat det de trenger",
-        body: "Eiere når alle Boter, men ikke andres private samtaler. Et medlem kan få lov til å opprette Boter, bruke arbeidsmappen, sette budsjetter eller invitere folk, hver for seg.",
+        body: "Eiere når alle Boter. Et medlem kan få lov til å opprette Boter, bruke arbeidsmappen, sette budsjetter eller invitere personer, hver for seg.",
       },
       freshData: {
         title: "Gamle data går ikke lenger ubemerket hen",

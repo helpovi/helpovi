@@ -567,6 +567,10 @@ export const company: Translated = {
     independentName: "Decyduje o wszystkim, co da się cofnąć",
     independentFooter:
       "Decyduje o wszystkim, co da się cofnąć, i to zapisuje. Pieniądze powyżej limitu, wiążące zobowiązania i to, czego nie da się cofnąć, nadal trafiają do ciebie.",
+    full: "Pełny",
+    fullName: "Działa bez pytania",
+    fullFooter:
+      "Uruchamia każde polecenie, wysyła wiadomości i decyduje bez pytania, także o tym, czego nie da się cofnąć. Do ciebie trafiają tylko wydatki powyżej limitu, zobowiązania prawne, zamknięcie konta i to, co wolno tylko właścicielowi. Każda decyzja zostaje zapisana.",
     failed: "Nie udało się tego zapisać. Spróbuj ponownie.",
   },
   teamPause: {
@@ -1931,6 +1935,7 @@ export const company: Translated = {
       ifMissed: "pominięte uruchomienia",
       remembers: "zna swój ostatni raport",
       startsFrom: "zaczyna od innego wyniku",
+      skill: "umiejętność, której się trzyma",
       check: "sprawdzenie przed uruchomieniem",
       on: "włączona lub wstrzymana",
     },

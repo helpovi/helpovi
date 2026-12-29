@@ -14,6 +14,8 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Domin ku",
+    suggestions_one: "Abin da aka gabatar {{count}}",
+    suggestions_other: "Abubuwan da aka gabatar {{count}}",
     emptyTitle: "Babu abin da ke jiranku",
     emptyBody: "Idan akwai abin da Bot ke so ku yanke shawara a kai ko ku amsa, zai bayyana a nan.",
     count_one: "Abu {{count}} na jiranku",

@@ -96,6 +96,16 @@ export const lessons: Translated = {
       left: "Naɗin na nan a Fayiloli, a cikin abin da aka ɗora wa Bot. Ku goge shi a can idan ba ku buƙatarsa yanzu.",
     },
   },
+  gaps: {
+    title: "Abin da Bot {{name}} bai sani ba",
+    hint: "An lura da su yayin da yake muku aiki. Ku kaɗai ke ganin wannan jerin.",
+    times_one: "An rasa sau ɗaya",
+    times_other: "An rasa sau {{count}}",
+    teach: "Koyar",
+    drop: "Ba a buƙata: {{subject}}",
+    dropped: "An cire daga jerin.",
+    failed: "An kasa canza jerin. Ku sake gwadawa.",
+  },
   difference: {
     title: "Abin da ya canza",
     files: "Fayilolin da ya rubuta ko ya cire: {{files}}",

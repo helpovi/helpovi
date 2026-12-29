@@ -36,6 +36,7 @@ export const roster: Translated = {
     empty: "Zatiaľ žiadne správy",
     unreachable: "S týmto Botom sa nedá spojiť",
     failed: "Posledná odpoveď sa nedokončila",
+    topicReply: "Nová odpoveď v téme",
     carriesOn: "Limit vyčerpaný, pokračuje o {{time}}",
   },
   doing: {

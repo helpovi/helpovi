@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "tábìlì nọ́ńbà orísun àkọsílẹ̀ tables",
       views: "àtẹ ìṣirò ojú ìwé ìṣàkóso ojú ẹ̀rọ charts dashboard",
       apps: "áàpù irinṣẹ́ ètò programs",
+      plugins: "ọjà ilé ìtajà hermes plugin àfikún fi sórí ẹ̀rọ yọ kúrò marketplace store",
       plan: "ìṣètò kọ́ ètò àkọpamọ́ setup",
       templates: "tó ti wà nílẹ̀ àpẹẹrẹ bẹ̀rẹ̀ examples",
       usage: "token iye owó irú iṣẹ́ yẹ wò ọ̀sẹ̀ sí ọ̀sẹ̀ cost usage",

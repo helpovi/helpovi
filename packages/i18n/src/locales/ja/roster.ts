@@ -33,6 +33,7 @@ export const roster: Translated = {
     empty: "まだメッセージはありません",
     unreachable: "このボットに接続できません",
     failed: "最後の返信は完了しませんでした",
+    topicReply: "トピックに新しい返信があります",
     carriesOn: "上限に到達、{{time}}に再開",
   },
   doing: {

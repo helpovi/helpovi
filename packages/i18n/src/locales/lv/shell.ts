@@ -14,6 +14,9 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Jums",
+    suggestions_zero: "{{count}} ieteikumu",
+    suggestions_one: "{{count}} ieteikums",
+    suggestions_other: "{{count}} ieteikumi",
     emptyTitle: "Pašlaik no jums nekas nav vajadzīgs",
     emptyBody: "Kad Botam vajadzēs jūsu lēmumu vai atbildi, tas parādīsies šeit.",
     count_zero: "Jūs gaida {{count}} jautājumi",

@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "Inga meddelanden än",
     unreachable: "Boten går inte att nå",
     failed: "Det senaste svaret blev inte klart",
+    topicReply: "Nytt svar i ett ämne",
     carriesOn: "Gränsen är nådd, fortsätter kl. {{time}}",
   },
   doing: {

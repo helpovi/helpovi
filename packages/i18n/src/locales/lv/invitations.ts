@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Neobligāti. To redzat tikai jūs.",
   bots: "Boti šim cilvēkam",
   botsHint:
-    "Viņi redz tikai šeit atvērtos Botus. Katram cilvēkam ir savi čati: citu čatus viņiem nerāda. Ar kopīgajiem čatiem viņi lasa arī Bota visiem atvērtās tēmas no pirmās ziņas. Vēlāk to var mainīt lapā „Komandas struktūra”.",
+    "Viņi redz tikai šeit atvērtos Botus. Katram cilvēkam ir savi čati, un citu čatus viņš neredz. Īpašnieki var lasīt visu cilvēku čatus, un tas ir teikts uzaicinājumā. Ar kopīgajiem čatiem viņi lasa arī Bota visiem atvērtās tēmas no pirmās ziņas. Vēlāk to var mainīt lapā „Komandas struktūra”.",
   newPerson: "Jaunais dalībnieks",
   first: "Vispirms atvērsies",
   theyChoose: "Pēc dalībnieka izvēles",

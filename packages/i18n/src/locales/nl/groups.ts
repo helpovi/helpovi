@@ -55,7 +55,7 @@ export const groups: Translated = {
   readers: {
     title: "Wie leest dit onderwerp?",
     legend: "Wie het leest",
-    onlyYou: "Alleen jij leest dit",
+    onlyYou: "Alleen jij en de eigenaren lezen dit",
     keep: "Voor mezelf houden",
     short: {
       me: "Alleen ik",
@@ -68,9 +68,9 @@ export const groups: Translated = {
       everyone: "Iedereen die deze Bot mag delen",
     },
     note: {
-      me: "Niemand anders leest jouw eigen onderwerpen, ook de eigenaar van de werkruimte niet.",
+      me: "Je eigen onderwerpen worden niet met de anderen gedeeld. De eigenaren van de werkruimte kunnen ze lezen, net als elke chat hier.",
       everyone:
-        "Iedereen die deze Bot mag delen, leest en schrijft hier. Wie hem later krijgt, doet ook mee en leest alles vanaf het eerste bericht.",
+        "Iedereen die deze Bot mag delen, leest en schrijft hier. Wie de Bot later krijgt, komt er ook bij en leest alles vanaf het eerste bericht. De eigenaren van de werkruimte kunnen het ook lezen.",
     },
   },
   people: {
@@ -86,9 +86,10 @@ export const groups: Translated = {
     readBy: "Gelezen door {{names}}",
     host: "Heeft het gesprek gestart",
     readByEveryone: "Gelezen door {{names}}, en door wie later aansluit",
-    footer: "Wie dit gesprek is begonnen, kan mensen toevoegen. Zij lezen alles.",
+    footer:
+      "Wie dit gesprek is begonnen, kan mensen toevoegen. Zij lezen alles. De eigenaren van de werkruimte kunnen het ook lezen.",
     footerEveryone:
-      "Open voor iedereen die deze Bot mag delen. Wie hem later krijgt, leest ook alles.",
+      "Open voor iedereen die deze Bot mag delen. Wie de Bot later krijgt, leest ook alles. De eigenaren van de werkruimte kunnen dat ook.",
     addedBy: "Toegevoegd door {{name}} op {{date}}",
     joined: "Aangesloten op {{date}}, met toegang tot de Bot",
     add: "Mensen toevoegen",

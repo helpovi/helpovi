@@ -121,6 +121,7 @@ export const chat: Translated = {
   loadingEarlier: "Įkeliamos ankstesnės žinutės",
   latest: "Naujausios",
   today: "Šiandien",
+  newMessages: "Naujos",
   yesterday: "Vakar",
   you: "Jūs",
   sending: "Siunčiama…",
@@ -175,7 +176,11 @@ export const chat: Translated = {
         "Limitas išnaudotas: {{service}}. Jis atsinaujins: {{when}}. Tada bandykite dar kartą arba pakeiskite modelį.",
       model: "Šio modelio naudoti negalima: {{service}}.",
       summarize: "Šis pokalbis modeliui per ilgas. Apibendrinkite jį ir bandykite dar kartą.",
+      steps:
+        "Baigėsi žingsniai, kuriuos galima žengti vienam atsakymui. Tai, kas jau padaryta, išlieka.",
     },
+    carryOn: "Tęsti",
+    carryOnAsk: "Tęsk nuo ten, kur sustojai, ir užbaik tai, kas liko.",
     signIn: "Prisijungti iš naujo",
     changeKey: "Keisti raktą",
     owner: {
@@ -310,6 +315,7 @@ export const chat: Translated = {
     decision: "Priimtas sprendimas",
     answer: "Atsakymas atsiimtas",
     carry: "Tęsiamas nutrūkęs atsakymas",
+    steps: "Baigėsi vieno atsakymo žingsniai",
     announced: "Tęsė savarankiškai",
     wait: "Baigėsi laukimas šiame pokalbyje",
     mail: "Gautas laiškas",
@@ -716,8 +722,7 @@ export const chat: Translated = {
     noBot: "Nėra kito Boto, kuriam galėtumėte rašyti.",
     note: "Pridėti pastabą",
     noteHint: "Ką Botas turėtų su tuo daryti?",
-    onlyYou:
-      "Kopija patenka į naują temą, kurią skaitote tik jūs. Šiame pokalbyje niekas nesikeičia.",
+    onlyYou: "Kopija patenka į naują jūsų temą. Šiame pokalbyje niekas nesikeičia.",
     submit: "Siųsti",
     sending: "Siunčiama…",
     sent: "Išsiųsta Botui {{name}}",
@@ -830,6 +835,9 @@ export const chat: Translated = {
     opening: "Atidaromas rodinys „{{name}}“",
     unreadable: "Šio rodinio parodyti nepavyko.",
     unread: "Šiuo metu nepavyksta įkelti rodinio.",
+    blank: "Šiame puslapyje nieko neatsirado.",
+    fix: "Prašyti pataisyti",
+    fixAsked: "Paprašyta pataisyti",
   },
   widget: {
     of: "iš {{target}}",

@@ -17,7 +17,8 @@ export const auth: Translated = {
   ownerCodeHint: "Код, показаний наприкінці встановлення, або HELPOVI_OWNER_CODE у контейнері.",
   ownerCodeMissing: "Введіть код налаштування",
   invitedTitle: "Вас запрошено",
-  invitedIntro: "Створіть акаунт, щоб працювати з Ботами в цьому робочому просторі.",
+  invitedIntro:
+    "Створіть акаунт, щоб працювати з Ботами в цьому просторі. Його власники можуть читати те, що ви їм пишете.",
   createAccount: "Створити акаунт",
   toSignIn: "Перейти до входу",
   unreachable: "Helpovi зараз не відповідає.",

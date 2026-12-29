@@ -36,6 +36,7 @@ export const roster: Translated = {
     empty: "Žinučių dar nėra",
     unreachable: "Nepavyksta pasiekti Boto",
     failed: "Paskutinis atsakymas nebaigtas",
+    topicReply: "Naujas atsakymas temoje",
     carriesOn: "Pasiektas limitas, tęsis {{time}}",
   },
   doing: {

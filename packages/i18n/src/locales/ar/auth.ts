@@ -18,7 +18,7 @@ export const auth: Translated = {
     "الرمز الذي ظهر في نهاية التثبيت، أو قيمة HELPOVI_OWNER_CODE عند التشغيل في حاوية.",
   ownerCodeMissing: "أدخل رمز الإعداد",
   invitedTitle: "وصلتك دعوة",
-  invitedIntro: "أنشئ حسابًا للعمل مع البوتات في مساحة العمل هذه.",
+  invitedIntro: "أنشئ حسابًا للعمل مع البوتات في مساحة العمل هذه. يمكن لمالكيها قراءة ما تكتبه لها.",
   createAccount: "إنشاء الحساب",
   toSignIn: "الانتقال إلى تسجيل الدخول",
   unreachable: "يتعذّر الوصول إلى Helpovi حاليًا.",

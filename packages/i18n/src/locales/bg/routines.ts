@@ -342,6 +342,9 @@ export const routines: Translated = {
     ownZone: "Часовата зона на бота",
     resultsTo: "Къде отиват резултатите",
     alsoTo: "{{result}}, а също и: {{channels}}",
+    follows: "Следва",
+    followsSkill:
+      "Умението „{{skill}}“: всяко изпълнение минава през стъпките му и проверява резултата по него",
     watches: "Наблюдава",
     watchesPage: "{{page}}. Изпълнение събужда бота само когато тази страница се е променила.",
     runsFirst: "Изпълнява се първо",

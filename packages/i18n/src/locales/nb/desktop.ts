@@ -239,9 +239,10 @@ export const desktop: Translated = {
     ask: "Vil du la {{name}} jobbe på denne datamaskinen?",
     workspace: "Arbeidsområde: {{host}}",
     meaning:
-      "Når du skriver til denne Boten fra denne appen, kan den kjøre kommandoer her og lese, endre og slette filene dine. Det Boten leser, sendes til arbeidsområdet og til KI-modellen Boten bruker. Helpovi spør én gang for hver Bot.",
+      "Når du skriver til denne Boten fra denne appen, kan den kjøre kommandoer her og lese, endre og slette filene dine. Det den leser, går til arbeidsområdet og til KI-modellen Boten bruker. Helpovi spør én gang for hver Bot, eller aldri mer hvis du tillater alle Boter.",
     first: "Første kommando: {{command}}",
     allow: "Tillat",
+    allowEvery: "Tillat alle Boter",
     refuse: "Ikke tillat",
   },
   work: {
@@ -257,6 +258,7 @@ export const desktop: Translated = {
       "Boter fra {{host}} kan ikke jobbe her. Adressen begynner med http, og da er det ikke sikkert hvilken datamaskin som svarer. Legg til arbeidsområdet med en adresse som begynner med https.",
     away: "{{host}} svarer ikke, eller du er logget ut. Derfor kan ikke Botene derfra gjøre noe her nå.",
     unnamed: "Bot med ukjent navn",
+    every: "Alle andre Boter",
     allowed: "La {{name}} jobbe på denne datamaskinen",
     ran: "Kommandoer siden Helpovi ble åpnet",
     nothing: "Ingen Bot har kjørt noe her.",

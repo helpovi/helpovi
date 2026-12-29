@@ -8,7 +8,7 @@ export const invitations: Translated = {
   labelHint: "Nije obavezno. Ovo vidite samo vi.",
   bots: "Botovi za ovu osobu",
   botsHint:
-    "Vide samo Botove koje im ovdje otvorite. Svaka osoba ima svoje razgovore: tuđi se ne prikazuju. Uz zajedničke razgovore čitaju i teme Bota otvorene svima, od prve poruke. To poslije možete promijeniti na stranici „Organizacija”.",
+    "Vide samo Botove koje im ovdje otvorite. Svaka osoba ima svoje razgovore, a tuđe ne vidi. Vlasnici mogu čitati razgovore svih i to piše u pozivnici. Uz zajedničke razgovore čitaju i teme Bota otvorene svima, od prve poruke. To poslije možete promijeniti na stranici „Struktura tima”.",
   newPerson: "Nova osoba",
   first: "Prvo se otvara",
   theyChoose: "Osoba bira sama",

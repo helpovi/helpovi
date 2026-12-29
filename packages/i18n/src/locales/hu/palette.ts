@@ -41,6 +41,8 @@ export const palette: Translated = {
       data: "táblázat szám forrás bejegyzés",
       views: "grafikon irányítópult képernyő",
       apps: "alkalmazás eszköz program",
+      plugins:
+        "piactér áruház bolt hermes bővítmény kiegészítő plugin marketplace telepítés eltávolítás",
       plan: "beállítás felépítés szerkezet vázlat",
       templates: "előre elkészített példa kezdés",
       usage: "token költség munkatípus érdemes megnézni hétről hétre",

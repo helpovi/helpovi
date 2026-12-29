@@ -144,7 +144,7 @@ export const asks: Translated = {
       "Má deir tú go bhfuil, beidh gach Bot in ann an abairt seo go díreach a úsáid, agus beidh gach duine anseo in ann í a léamh sa chuimhne chomhroinnte le d’ainm.",
     readersTeam:
       "Má deir tú go bhfuil, beidh Botanna na foirne atá ag {{name}} in ann an abairt seo go díreach a úsáid, agus léifidh aon duine a bhfuil cead aige cuimhne na foirne sin a oscailt í le d’ainm.",
-    rest: "Ní rachaidh aon rud eile ón gcomhrá seo léi. Mura bhfreagraíonn tú, fanfaidh sí agatsa amháin.",
+    rest: "Ní théann aon rud eile ón gcomhrá seo in éineacht léi. Mura bhfreagraíonn tú, ní chomhroinnfear í ach oiread.",
     replaces: "Tagann sí in áit “{{text}}”.",
     contradicts:
       "Tagann sí salach ar “{{text}}”. Is é sin a sheasfaidh go dtí go roghnóidh úinéir.",

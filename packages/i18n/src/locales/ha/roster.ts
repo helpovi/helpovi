@@ -34,6 +34,7 @@ export const roster: Translated = {
     empty: "Babu saƙonni tukuna",
     unreachable: "An kasa haɗuwa da wannan Bot",
     failed: "Amsar ƙarshe ba ta ƙare ba",
+    topicReply: "Sabuwar amsa a wani batu",
     carriesOn: "An kai iyaka, za a ci gaba da ƙarfe {{time}}",
   },
   doing: {

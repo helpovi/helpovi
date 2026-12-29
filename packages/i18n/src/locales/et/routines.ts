@@ -341,6 +341,9 @@ export const routines: Translated = {
     ownZone: "Boti enda ajavöönd",
     resultsTo: "Tulemuste koht",
     alsoTo: "{{result}}, lisaks {{channels}}",
+    follows: "Järgib",
+    followsSkill:
+      "Oskus „{{skill}}“: iga käivitus teeb selle sammud läbi ja kontrollib tulemust selle järgi",
     watches: "Jälgib",
     watchesPage: "{{page}}. Käivitus äratab Boti ainult siis, kui see leht on muutunud.",
     runsFirst: "Enne käivitatakse",

@@ -122,6 +122,7 @@ export const chat: Translated = {
   loadingEarlier: "Eerdere berichten laden",
   latest: "Nieuwste",
   today: "Vandaag",
+  newMessages: "Nieuw",
   yesterday: "Gisteren",
   you: "Jij",
   sending: "Versturen…",
@@ -179,7 +180,10 @@ export const chat: Translated = {
       model: "Dit model is niet te gebruiken bij {{service}}.",
       summarize:
         "Deze chat is te lang geworden voor het model. Vat de chat samen en probeer het opnieuw.",
+      steps: "De stappen voor één antwoord zijn op. Wat tot nu toe is gedaan, blijft bewaard.",
     },
+    carryOn: "Doorgaan",
+    carryOnAsk: "Ga verder waar je bent gestopt en maak de rest af.",
     signIn: "Opnieuw inloggen",
     changeKey: "Sleutel wijzigen",
     owner: {
@@ -307,6 +311,7 @@ export const chat: Translated = {
     decision: "Er is een beslissing genomen",
     answer: "Er is een antwoord ingetrokken",
     carry: "Gaat verder met het gestopte antwoord",
+    steps: "Stappen voor één antwoord zijn op",
     announced: "Vanzelf verdergegaan",
     wait: "Een wachttijd in deze chat is voorbij",
     mail: "Er is een e-mail binnen",
@@ -685,8 +690,7 @@ export const chat: Translated = {
     noBot: "Er is geen andere Bot waaraan je kunt schrijven.",
     note: "Notitie toevoegen",
     noteHint: "Wat moet de Bot ermee doen?",
-    onlyYou:
-      "De kopie gaat naar een nieuw onderwerp dat alleen jij leest. In deze chat verandert niets.",
+    onlyYou: "De kopie gaat naar een nieuw eigen onderwerp. In deze chat verandert er niets.",
     submit: "Versturen",
     sending: "Versturen…",
     sent: "{{name}} heeft het",
@@ -797,6 +801,9 @@ export const chat: Translated = {
     opening: "Weergave “{{name}}” openen…",
     unreadable: "Deze weergave kan niet worden getoond.",
     unread: "De weergave laden lukt nu niet.",
+    blank: "Er is niets op deze pagina verschenen.",
+    fix: "Om herstel vragen",
+    fixAsked: "Om herstel gevraagd",
   },
   widget: {
     of: "van {{target}}",

@@ -152,11 +152,10 @@ export const abilities: Translated = {
       subtitle:
         "Vtičniki iz Hermesovega kataloga. Vsak na strežniku izvaja svojo kodo in ima enak dostop kot {{name}}.",
       search: "Iskanje vtičnikov",
-      hint: "Iščite po tem, kar želite opraviti, na primer »koledar« ali »izdani računi«.",
+      hint: "Katalog je v angleščini, zato iščite z angleškimi besedami, na primer »calendar« ali »invoice«.",
       searching: "Iskanje…",
       searchFailed: "Iskanje trenutno ni mogoče. Poskusite znova.",
       noMatch: "Ni zadetkov za »{{query}}«.",
-      installed: "Že nameščeno",
       back: "Zadetki",
       by: "Avtor: {{maintainer}}",
       version: "Različica {{version}}",
@@ -170,10 +169,6 @@ export const abilities: Translated = {
       hooks_few: "V delo Bota {{name}} poseže na {{count}} mestih",
       hooks_other: "V delo Bota {{name}} poseže na {{count}} mestih",
       keys: "Potrebuje svoj ključ ({{keys}}). Dodate ga tukaj, ko je vtičnik nameščen.",
-      knownIssues_one: "Hermes pri njem navaja {{count}} znano težavo.",
-      knownIssues_two: "Hermes pri njem navaja {{count}} znani težavi.",
-      knownIssues_few: "Hermes pri njem navaja {{count}} znane težave.",
-      knownIssues_other: "Hermes pri njem navaja {{count}} znanih težav.",
       docs: "Preberi, kaj dela",
       consent:
         "Ob namestitvi se prenese koda vtičnika, Hermesu se dodajo potrebni paketi, vtičnik pa se vklopi za Bota {{name}}. Hermes ga prej preveri in tveganega zavrne.",
@@ -182,6 +177,7 @@ export const abilities: Translated = {
       installedFor: "Nameščeno. {{name}} ga lahko uporablja od naslednjega sporočila.",
       installFailed:
         "Namestitev ni uspela. Morda ga je Hermes po preverjanju zavrnil ali pa prenos ni uspel.",
+      refused: "Hermes ga ni namestil: {{reason}}",
       tooNew: "Potrebuje novejši Hermes, kot je na tem strežniku.",
       ownerOnly:
         "Vtičnike lahko namesti samo oseba, ki je namestila Helpovi, ker izvajajo kodo, ki so jo napisali drugi.",
@@ -403,10 +399,6 @@ export const abilities: Translated = {
       name: "Pomočniki",
       description: "Dele nalog preda pomočnikom",
     },
-    kanban: {
-      name: "Tabla",
-      description: "Prevzema in posodablja naloge na tabli",
-    },
     cronjob: {
       name: "Rutine",
       description: "Nastavlja in zaganja rutine",
@@ -414,6 +406,10 @@ export const abilities: Translated = {
     connections: {
       name: "Povezave",
       description: "Uporablja storitve in račune, ki jih povežete",
+    },
+    mobile_device: {
+      name: "Seznanjen telefon",
+      description: "Uporablja koledar, opomnike, stike in lokacijo seznanjenega telefona",
     },
     x_search: {
       name: "Iskanje po X",

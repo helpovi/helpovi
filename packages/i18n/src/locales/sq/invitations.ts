@@ -8,7 +8,7 @@ export const invitations: Translated = {
   labelHint: "Opsionale. E sheh vetëm ti.",
   bots: "Botët për këtë person",
   botsHint:
-    "Ky person sheh vetëm Botët që i hap ti këtu. Secili ka bisedat e veta: ato të të tjerëve nuk i shfaqen. Me Bisedat e përbashkëta lexon edhe temat e një Boti që janë të hapura për të gjithë, që nga mesazhi i parë. Mund ta ndryshosh më vonë te Organigrama.",
+    "Ky person sheh vetëm Botët që i hap ti këtu. Secili ka bisedat e veta dhe nuk sheh ato të të tjerëve. Pronarët mund të lexojnë bisedat e të gjithëve, dhe ftesa e thotë këtë. Me Bisedat e përbashkëta lexon edhe temat e një Boti që janë të hapura për të gjithë, që nga mesazhi i parë. Mund ta ndryshosh më vonë te Organigrama.",
   newPerson: "Personi i ri",
   first: "Hapet i pari",
   theyChoose: "Le të zgjedhë vetë",

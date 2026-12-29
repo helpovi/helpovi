@@ -96,6 +96,16 @@ export const lessons: Translated = {
       left: "Bản ghi hình vẫn nằm trong Tệp, phần tải lên của Bot. Khi không cần nữa, hãy xóa ở đó.",
     },
   },
+  gaps: {
+    title: "Điều {{name}} chưa biết",
+    hint: "Bot ghi lại khi làm việc cho bạn. Chỉ bạn thấy danh sách này.",
+    times_one: "Thiếu {{count}} lần",
+    times_other: "Thiếu {{count}} lần",
+    teach: "Dạy",
+    drop: "Không cần: {{subject}}",
+    dropped: "Đã gỡ khỏi danh sách.",
+    failed: "Không đổi được danh sách. Hãy thử lại.",
+  },
   difference: {
     title: "Những gì đã đổi",
     files: "Tệp đã ghi hoặc xóa: {{files}}",

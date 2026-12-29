@@ -54,7 +54,7 @@ export const groups: Translated = {
   readers: {
     title: "Kuka lukee tätä aihetta?",
     legend: "Lukijat",
-    onlyYou: "Vain sinä luet tätä",
+    onlyYou: "Vain sinä ja omistajat lukevat tätä",
     keep: "Pidä itselläni",
     short: {
       me: "Vain minä",
@@ -67,9 +67,9 @@ export const groups: Translated = {
       everyone: "Kaikki, jotka saavat jakaa tämän Botin",
     },
     note: {
-      me: "Kukaan muu ei lue omia aiheitasi, ei edes työtilan omistaja.",
+      me: "Omia aiheitasi ei jaeta muille. Työtilan omistajat voivat lukea ne, kuten kaikki täkäläiset keskustelut.",
       everyone:
-        "Jokainen, joka saa jakaa tämän Botin, lukee ja kirjoittaa täällä. Myöhemmin oikeuden saavat liittyvät myös ja lukevat kaiken ensimmäisestä viestistä alkaen.",
+        "Täällä lukevat ja kirjoittavat kaikki, joilla on tähän Bottiin yhteiset keskustelut. Myöhemmin oikeuden saava liittyy myös ja lukee kaiken ensimmäisestä viestistä alkaen. Myös työtilan omistajat voivat lukea tätä.",
     },
   },
   people: {
@@ -84,9 +84,10 @@ export const groups: Translated = {
     readBy: "Lukeneet: {{names}}",
     host: "Aloitti keskustelun",
     readByEveryone: "Lukijat: {{names}} ja myöhemmin liittyvät",
-    footer: "Keskustelun aloittaja voi lisätä ihmisiä. He lukevat sen kokonaan.",
+    footer:
+      "Keskustelun aloittaja voi lisätä ihmisiä. He lukevat sen kokonaan. Myös työtilan omistajat voivat lukea sen.",
     footerEveryone:
-      "Avoin kaikille, jotka saavat jakaa tämän Botin. Myöhemmin oikeuden saavat lukevat myös kaiken.",
+      "Avoin kaikille, joilla on tähän Bottiin yhteiset keskustelut. Myöhemmin oikeuden saava lukee myös kaiken. Samoin työtilan omistajat.",
     addedBy: "Lisääjä: {{name}}, {{date}}",
     joined: "Liittyi Botin käyttöoikeudella, {{date}}",
     add: "Lisää ihmisiä",

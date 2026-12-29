@@ -144,7 +144,7 @@ export const asks: Translated = {
       "Ha igent mondasz, minden Bot pontosan ezt a mondatot használhatja, és itt mindenki elolvashatja a közös memóriában a neveddel együtt.",
     readersTeam:
       "Ha igent mondasz, {{name}} csapatának Botjai pontosan ezt a mondatot használhatják, és aki megnyithatja a csapat memóriáját, a neveddel együtt olvassa.",
-    rest: "Ebből a csevegésből más nem megy vele. Válasz nélkül csak a tiéd marad.",
+    rest: "Ebből a csevegésből más nem megy vele. Válasz nélkül ezt sem osztjuk meg.",
     replaces: "Ennek a helyébe lép: „{{text}}”",
     contradicts:
       "Ellentmond ennek: „{{text}}”. Amíg egy tulajdonos nem választ, az marad érvényben.",

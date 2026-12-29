@@ -514,6 +514,10 @@ export const company: Translated = {
     independentName: "Mindenben dönt, ami visszavonható",
     independentFooter:
       "Mindenben dönt, ami visszavonható, és fel is jegyzi. A limit feletti összeg, a kötelező vállalás és a visszavonhatatlan lépés továbbra is hozzád jön.",
+    full: "Teljes",
+    fullName: "Kérdés nélkül dolgozik",
+    fullFooter:
+      "Minden parancsot lefuttat, üzeneteket küld, és kérdés nélkül dönt, a visszavonhatatlan ügyekben is. Hozzád csak a limiten felüli költés, a jogi kötelezettségvállalás, a fiók bezárása és az jut el, amit csak tulajdonos tehet meg. Minden döntés megmarad a nyilvántartásban.",
     failed: "Ezt nem sikerült menteni. Próbáld újra.",
   },
   teamPause: {
@@ -1811,6 +1815,7 @@ export const company: Translated = {
       ifMissed: "kimaradt futások",
       remembers: "ismeri az utolsó jelentését",
       startsFrom: "más eredményből indul",
+      skill: "követett készség",
       check: "ellenőrzés futás előtt",
       on: "bekapcsolva vagy szüneteltetve",
     },

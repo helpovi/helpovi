@@ -484,6 +484,10 @@ export const company: Translated = {
     independentName: "Memutuskan semua yang bisa diurungkan",
     independentFooter:
       "Memutuskan semua yang bisa diurungkan dan mencatatnya. Uang di atas batas, komitmen mengikat, dan yang tidak bisa diurungkan tetap datang kepada Anda.",
+    full: "Penuh",
+    fullName: "Bekerja tanpa bertanya",
+    fullFooter:
+      "Menjalankan semua perintah, mengirim pesan, dan memutuskan tanpa bertanya, termasuk yang tidak bisa diurungkan. Hanya uang di atas batas, komitmen hukum, penutupan akun, dan yang hanya boleh dilakukan pemilik yang sampai ke Anda. Setiap keputusan tetap tercatat.",
     failed: "Gagal menyimpan. Coba lagi.",
   },
   teamPause: {
@@ -1740,6 +1744,7 @@ export const company: Translated = {
       ifMissed: "jalan terlewat",
       remembers: "tahu laporan terakhirnya",
       startsFrom: "mulai dari hasil lain",
+      skill: "keahlian yang diikuti",
       check: "pemeriksaan sebelum jalan",
       on: "aktif atau dijeda",
     },

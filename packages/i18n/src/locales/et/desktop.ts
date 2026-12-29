@@ -234,9 +234,10 @@ export const desktop: Translated = {
     ask: "Kas lubada Botil {{name}} selles arvutis töötada?",
     workspace: "Tööruum: {{host}}",
     meaning:
-      "Kui kirjutad sellele Botile sellest rakendusest, võib ta siin käske käivitada ning sinu faile lugeda, muuta ja kustutada. Kõik, mida ta loeb, läheb tööruumi ja tehisaru mudelile, mida Bot kasutab. Helpovi küsib luba iga Boti jaoks üks kord.",
+      "Kui kirjutad sellele Botile sellest rakendusest, võib ta siin käske käivitada ning sinu faile lugeda, muuta ja kustutada. Kõik, mida ta loeb, läheb tööruumi ja tehisaru mudelile, mida Bot kasutab. Helpovi küsib iga Boti kohta üks kord või enam mitte kunagi, kui lubad kõiki Botte.",
     first: "Esimene käsk: {{command}}",
     allow: "Luba",
+    allowEvery: "Luba kõik Botid",
     refuse: "Ära luba",
   },
   work: {
@@ -252,6 +253,7 @@ export const desktop: Translated = {
       "Tööruumi {{host}} Botid ei saa siin töötada, sest selle aadress algab http-ga ega tõenda, milline arvuti vastab. Lisa tööruum aadressiga, mille alguses on https.",
     away: "{{host}} ei vasta või oled sealt välja logitud, seega ei saa sealsed Botid siin praegu midagi teha.",
     unnamed: "Tundmatu nimega Bot",
+    every: "Kõik teised Botid",
     allowed: "{{name}} võib selles arvutis töötada",
     ran: "Käsud alates Helpovi avamisest",
     nothing: "Ükski Bot pole siin midagi käivitanud.",

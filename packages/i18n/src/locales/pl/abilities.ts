@@ -152,11 +152,10 @@ export const abilities: Translated = {
       subtitle:
         "Wtyczki z katalogu Hermesa. Każda uruchamia na serwerze własny kod z takim dostępem, jaki ma {{name}}.",
       search: "Szukaj wtyczek",
-      hint: "Szukaj według tego, co ma być zrobione, na przykład „kalendarz” albo „faktury”.",
+      hint: "Katalog jest po angielsku, więc szukaj angielskimi słowami, np. „calendar” lub „invoice”.",
       searching: "Wyszukiwanie…",
       searchFailed: "Teraz nie można wyszukiwać. Spróbuj ponownie.",
       noMatch: "Brak wyników dla „{{query}}”.",
-      installed: "Już zainstalowana",
       back: "Wyniki",
       by: "Autor: {{maintainer}}",
       version: "Wersja {{version}}",
@@ -170,10 +169,6 @@ export const abilities: Translated = {
       hooks_many: "Działa w {{count}} momentach pracy Bota {{name}}",
       hooks_other: "Działa w {{count}} momentu pracy Bota {{name}}",
       keys: "Wymaga własnego klucza ({{keys}}). Dodasz go tutaj po instalacji.",
-      knownIssues_one: "Hermes podaje {{count}} znany problem z tą wtyczką.",
-      knownIssues_few: "Hermes podaje {{count}} znane problemy z tą wtyczką.",
-      knownIssues_many: "Hermes podaje {{count}} znanych problemów z tą wtyczką.",
-      knownIssues_other: "Hermes podaje {{count}} znanego problemu z tą wtyczką.",
       docs: "Przeczytaj, co robi",
       consent:
         "Instalacja pobiera kod wtyczki, dodaje do Hermesa potrzebne pakiety i włącza ją dla Bota {{name}}. Hermes najpierw ją sprawdza i odrzuca, jeśli jest ryzykowna.",
@@ -182,6 +177,7 @@ export const abilities: Translated = {
       installedFor: "Zainstalowano. {{name}} może z niej korzystać od następnej wiadomości.",
       installFailed:
         "Nie udało się jej zainstalować. Możliwe, że Hermes odrzucił ją po sprawdzeniu albo nie powiodło się pobieranie.",
+      refused: "Hermes jej nie zainstalował: {{reason}}",
       tooNew: "Wymaga nowszego Hermesa niż ten na serwerze.",
       ownerOnly:
         "Wtyczki może instalować tylko osoba, która zainstalowała Helpovi, bo uruchamiają kod napisany przez innych.",
@@ -403,10 +399,6 @@ export const abilities: Translated = {
       name: "Pomocnicy",
       description: "Przekazuje części pracy pomocnikom",
     },
-    kanban: {
-      name: "Tablica",
-      description: "Bierze zadania z tablicy i je aktualizuje",
-    },
     cronjob: {
       name: "Rutyny",
       description: "Tworzy i uruchamia rutyny",
@@ -414,6 +406,11 @@ export const abilities: Translated = {
     connections: {
       name: "Połączenia",
       description: "Korzysta z usług i kont, które połączysz",
+    },
+    mobile_device: {
+      name: "Sparowany telefon",
+      description:
+        "Korzysta z kalendarza, przypomnień, kontaktów i lokalizacji sparowanego telefonu",
     },
     x_search: {
       name: "Wyszukiwanie w X",

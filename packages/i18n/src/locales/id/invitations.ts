@@ -8,7 +8,7 @@ export const invitations: Translated = {
   labelHint: "Opsional. Hanya Anda yang melihatnya.",
   bots: "Bot untuk orang ini",
   botsHint:
-    "Mereka hanya melihat Bot yang Anda buka di sini. Setiap orang punya chat sendiri: chat orang lain tidak diperlihatkan kepada mereka. Dengan Chat bersama, mereka juga membaca topik sebuah Bot yang terbuka untuk semua orang, sejak pesan pertama. Anda bisa mengubahnya nanti di Struktur tim.",
+    "Mereka hanya melihat Bot yang Anda buka di sini. Setiap orang punya chat sendiri dan tidak melihat chat orang lain. Pemilik bisa membaca chat semua orang, dan undangannya menyebutkan hal itu. Dengan Chat bersama, mereka juga membaca topik sebuah Bot yang terbuka untuk semua orang, sejak pesan pertama. Anda bisa mengubahnya nanti di Struktur tim.",
   newPerson: "Orang baru",
   first: "Yang pertama dibuka",
   theyChoose: "Dia yang memilih",

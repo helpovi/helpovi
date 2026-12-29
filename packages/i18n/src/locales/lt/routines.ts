@@ -380,6 +380,9 @@ export const routines: Translated = {
     ownZone: "Paties Boto laiko juosta",
     resultsTo: "Kur siunčiami rezultatai",
     alsoTo: "{{result}}, taip pat {{channels}}",
+    follows: "Remiasi",
+    followsSkill:
+      "Įgūdis „{{skill}}“: kiekvienas paleidimas eina jo žingsniais ir pagal jį patikrina rezultatą",
     watches: "Stebi",
     watchesPage: "{{page}}. Paleidimas pažadina Botą tik tada, kai šis puslapis pasikeitė.",
     runsFirst: "Pirma paleidžiama",

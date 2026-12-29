@@ -247,9 +247,10 @@ export const desktop: Translated = {
     ask: "Permitir que {{name}} trabalhe neste computador?",
     workspace: "Espaço de trabalho: {{host}}",
     meaning:
-      "Quando lhe escreves a partir desta app, este Bot pode executar comandos aqui e ler, alterar e eliminar os teus ficheiros. O que lê é enviado para o espaço de trabalho e para o modelo de IA que usa. O Helpovi pergunta uma vez por cada Bot.",
+      "Quando escreves a este Bot a partir desta app, ele pode executar comandos aqui e ler, alterar e eliminar os teus ficheiros. O que lê vai para o espaço de trabalho e para o modelo de IA que o Bot usa. O Helpovi pergunta uma vez por cada Bot, ou nunca mais se permitires todos os Bots.",
     first: "Primeiro comando: {{command}}",
     allow: "Permitir",
+    allowEvery: "Permitir todos os Bots",
     refuse: "Não permitir",
   },
   work: {
@@ -265,6 +266,7 @@ export const desktop: Translated = {
       "Os Bots de {{host}} não podem trabalhar aqui, porque o endereço começa por http e não prova que computador está a responder. Adiciona o espaço de trabalho com um endereço que comece por https.",
     away: "{{host}} não responde ou a tua sessão terminou, por isso, de momento, os seus Bots não podem fazer nada aqui.",
     unnamed: "Bot de nome desconhecido",
+    every: "Todos os outros Bots",
     allowed: "Permitir que {{name}} trabalhe neste computador",
     ran: "Comandos desde que abriste o Helpovi",
     nothing: "Nenhum Bot executou nada aqui.",

@@ -56,7 +56,7 @@ export const groups: Translated = {
   readers: {
     title: "Wer liest dieses Thema?",
     legend: "Wer es liest",
-    onlyYou: "Nur du liest das",
+    onlyYou: "Nur du und die Admins lesen das",
     keep: "Für mich behalten",
     short: {
       me: "Nur ich",
@@ -69,9 +69,9 @@ export const groups: Translated = {
       everyone: "Alle, die diesen Bot mitnutzen dürfen",
     },
     note: {
-      me: "Deine eigenen Themen liest sonst niemand, auch nicht der Admin des Workspace.",
+      me: "Deine eigenen Themen werden nicht mit den anderen geteilt. Die Admins des Workspace können sie lesen, so wie jeden Chat hier.",
       everyone:
-        "Alle, die diesen Bot mitnutzen dürfen, lesen und schreiben hier. Wer ihn später bekommt, kommt auch dazu und liest alles ab der ersten Nachricht.",
+        "Alle, die diesen Bot mitnutzen dürfen, lesen und schreiben hier. Wer ihn später bekommt, kommt auch dazu und liest alles ab der ersten Nachricht. Die Admins des Workspace können es auch lesen.",
     },
   },
   people: {
@@ -88,9 +88,10 @@ export const groups: Translated = {
     readBy: "Es lesen mit: {{names}}",
     host: "Hat die Unterhaltung gestartet",
     readByEveryone: "Gelesen von {{names}} und allen, die später dazukommen",
-    footer: "Wer diese Unterhaltung begonnen hat, kann Personen hinzufügen. Sie lesen alles.",
+    footer:
+      "Wer diese Unterhaltung begonnen hat, kann Personen hinzufügen. Sie lesen alles. Die Admins des Workspace können es auch lesen.",
     footerEveryone:
-      "Offen für alle, die diesen Bot mitnutzen dürfen. Wer ihn später bekommt, liest auch alles.",
+      "Offen für alle, die diesen Bot mitnutzen dürfen. Wer ihn später bekommt, liest auch alles. Die Admins des Workspace ebenfalls.",
     addedBy: "Von {{name}} hinzugefügt: {{date}}",
     joined: "Dabei seit {{date}}, mit Zugriff auf den Bot",
     add: "Personen hinzufügen",

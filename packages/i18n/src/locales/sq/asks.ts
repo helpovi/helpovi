@@ -144,7 +144,7 @@ export const asks: Translated = {
       "Nëse thua po, çdo Bot mund ta përdorë pikërisht këtë fjali, dhe të gjithë këtu e lexojnë me emrin tënd te kujtesa e përbashkët.",
     readersTeam:
       "Nëse thua po, Botët e ekipit që drejton {{name}} mund ta përdorin pikërisht këtë fjali, dhe kush ka leje ta hapë kujtesën e atij ekipi e lexon me emrin tënd.",
-    rest: "Nga kjo bisedë nuk ndahet asgjë tjetër. Pa përgjigje, mbetet vetëm për ty.",
+    rest: "Nga kjo bisedë nuk ndahet asgjë tjetër bashkë me të. Pa përgjigje, nuk ndahet as ajo.",
     replaces: "Zë vendin e: “{{text}}”.",
     contradicts: "Bie në kundërshtim me: “{{text}}”. Vlen ajo e para derisa të zgjedhë një pronar.",
     yes: "Po, ndaje",

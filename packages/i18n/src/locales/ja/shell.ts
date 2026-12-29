@@ -14,6 +14,7 @@ export const shell: Translated = {
   },
   forYou: {
     title: "自分宛て",
+    suggestions_other: "{{count}}件の提案",
     emptyTitle: "対応が必要なものはありません",
     emptyBody: "ボットが判断や回答を必要とすると、ここに表示されます。",
     count_other: "{{count}}件が対応待ちです",

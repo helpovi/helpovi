@@ -18,7 +18,8 @@ export const auth: Translated = {
   ownerCodeHint: "Kode yang muncul di akhir instalasi, atau HELPOVI_OWNER_CODE di container.",
   ownerCodeMissing: "Masukkan kode penyiapan",
   invitedTitle: "Anda diundang",
-  invitedIntro: "Buat akun untuk bekerja dengan Bot di ruang kerja ini.",
+  invitedIntro:
+    "Buat akun untuk bekerja dengan Bot di ruang kerja ini. Pemilik ruang kerja bisa membaca yang Anda tulis kepada Bot.",
   createAccount: "Buat akun",
   toSignIn: "Ke halaman login",
   unreachable: "Saat ini tidak bisa terhubung ke Helpovi.",

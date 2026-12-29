@@ -509,6 +509,10 @@ export const company: Translated = {
     independentName: "Quyết mọi việc có thể hoàn tác",
     independentFooter:
       "Quyết mọi việc có thể hoàn tác và ghi lại. Tiền vượt hạn mức, cam kết ràng buộc và việc không hoàn tác được vẫn đến bạn.",
+    full: "Toàn quyền",
+    fullName: "Làm mà không hỏi",
+    fullFooter:
+      "Chạy mọi lệnh, gửi tin nhắn và quyết định mà không hỏi, kể cả việc không hoàn tác được. Chỉ khoản tiền vượt hạn mức, cam kết pháp lý, việc đóng tài khoản và việc chỉ chủ sở hữu được làm mới đến bạn. Mọi quyết định đều được ghi lại.",
     failed: "Không lưu được. Hãy thử lại.",
   },
   teamPause: {
@@ -1797,6 +1801,7 @@ export const company: Translated = {
       ifMissed: "lần chạy bị lỡ",
       remembers: "nhớ báo cáo trước",
       startsFrom: "bắt đầu từ kết quả khác",
+      skill: "kỹ năng làm theo",
       check: "kiểm tra trước khi chạy",
       on: "bật hay tạm dừng",
     },

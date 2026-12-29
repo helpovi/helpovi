@@ -144,11 +144,10 @@ export const abilities: Translated = {
       subtitle:
         "Plugin láti inú àkójọ Hermes. Ọ̀kọ̀ọ̀kan ń mú kóòdù tirẹ̀ ṣiṣẹ́ lórí sáfà pẹ̀lú àyè tí {{name}} ní.",
       search: "Wá plugin",
-      hint: "Kọ ohun tí o fẹ́ ṣe, bíi “kàlẹ́ńdà” tàbí “ìwé owó”.",
+      hint: "Èdè Gẹ̀ẹ́sì ni àkójọ náà wà, torí náà fi ọ̀rọ̀ Gẹ̀ẹ́sì ṣàwárí, bíi “calendar” tàbí “invoice”.",
       searching: "Ń ṣàwárí…",
       searchFailed: "Àwárí kò ṣeé ṣe báyìí. Tún gbìyànjú.",
       noMatch: "Kò sí ohun tó bá “{{query}}” mu.",
-      installed: "Ó ti wà níbẹ̀",
       back: "Àbájáde",
       by: "{{maintainer}} ló ṣe é",
       version: "Ẹ̀yà {{version}}",
@@ -156,7 +155,6 @@ export const abilities: Translated = {
       tools_other: "Irinṣẹ́ {{count}}: {{tools}}",
       hooks_other: "Ó máa ń dá sí iṣẹ́ {{name}} ní ibi {{count}}",
       keys: "Ó nílò kọ́kọ́rọ́ tirẹ̀ ({{keys}}). Tó bá ti wà lórí ẹ̀rọ, ibí ni wàá ti fi kọ́kọ́rọ́ náà kún un.",
-      knownIssues_other: "Hermes mọ ìṣòro {{count}} tó ní.",
       docs: "Ka ohun tó ń ṣe",
       consent:
         "Tí o bá fi í sórí ẹ̀rọ, kóòdù rẹ̀ máa wọlé, àwọn package tó nílò máa wọ inú Hermes, á sì wà ní títàn fún {{name}}. Hermes máa kọ́kọ́ yẹ̀ ẹ́ wò, kò sì ní gba èyí tó bá léwu.",
@@ -164,6 +162,7 @@ export const abilities: Translated = {
       installing: "Ń fi sórí ẹ̀rọ… Èyí lè gba ìṣẹ́jú díẹ̀.",
       installedFor: "Ó ti wọlé. {{name}} lè lò ó láti àtẹ̀jíṣẹ́ rẹ̀ tó kàn.",
       installFailed: "Kò wọlé. Ó lè jẹ́ pé Hermes kọ̀ ọ́ lẹ́yìn àyẹ̀wò, tàbí pé kò ṣeé gbà sílẹ̀.",
+      refused: "Hermes kò fi í sórí ẹ̀rọ: {{reason}}",
       tooNew: "Ó nílò Hermes tó tuntun ju èyí tó wà lórí sáfà yìí lọ.",
       ownerOnly:
         "Ẹni tó ṣètò Helpovi nìkan ló lè fi plugin sórí ẹ̀rọ, nítorí kóòdù tí ẹlòmíràn kọ ló ń ṣiṣẹ́.",
@@ -377,10 +376,6 @@ export const abilities: Translated = {
       name: "Olùrànlọ́wọ́",
       description: "Ó ń fi apá kan iṣẹ́ lé olùrànlọ́wọ́ lọ́wọ́",
     },
-    kanban: {
-      name: "Pátákó",
-      description: "Ó ń gba iṣẹ́ lórí pátákó, ó sì ń yí ipò rẹ̀ padà",
-    },
     cronjob: {
       name: "Iṣẹ́ déédéé",
       description: "Ó ń ṣètò iṣẹ́ déédéé, ó sì ń ṣe é",
@@ -388,6 +383,10 @@ export const abilities: Translated = {
     connections: {
       name: "Ìsopọ̀",
       description: "Ó ń lo olùpèsè àti àkáǹtì tí o so pọ̀",
+    },
+    mobile_device: {
+      name: "Fóònù tí a so pọ̀",
+      description: "Ó ń lo kàlẹ́ńdà, ìránnilétí, àwọn olùbásọ̀rọ̀ àti ibi tí fóònù tí o so pọ̀ wà",
     },
     x_search: {
       name: "Àwárí lórí X",

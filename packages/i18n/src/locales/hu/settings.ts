@@ -982,6 +982,30 @@ export const settings: Translated = {
     done: "Értem",
     open: "Megnyitás",
     notes: {
+      mainBotEquips: {
+        title: "A fő Bot felszereli a többi Botot",
+        body: "Kérdés nélkül megadja nekik a munkájukhoz szükséges eszközöket és engedélyeket, és utólag szól róla. Ha magad akarsz dönteni, az oldalán vedd lejjebb a fő Bot szintjét.",
+      },
+      botPlugins: {
+        title: "Keress bővítményeket a Botjaidnak",
+        body: "Böngészd az új eszközöket egy oldalon, és add oda minden Botnak vagy csak a kiválasztottaknak.",
+      },
+      routineSkill: {
+        title: "A rutinok leírt lépéseket követnek",
+        body: "Egy Bot leírhatja, hogyan kell elvégezni és ellenőrizni egy ismétlődő munkát. Minden futás ezt követi, és az eredményt is ez alapján ellenőrzi.",
+      },
+      workAsApp: {
+        title: "Alkalmazás a folyamatos munkához",
+        body: "A hetekig követett rendelésekhez, termékekhez vagy ügyfelekhez egy Bot olyan alkalmazást készíthet, amely megőrzi az előzményeket. Eleinte csak te látod.",
+      },
+      betterWay: {
+        title: "A Botok észreveszik, ha körbe-körbe járnak",
+        body: "Hosszú munka közben a Bot megáll, és megkérdezi magától, nincs-e jobb megoldás.",
+      },
+      shorterRules: {
+        title: "A szabályok rövidek maradnak",
+        body: "Ha a memória be van kapcsolva, a memória Bot éjszaka tömörebben fogalmazza meg a közös szabályokat. A változásnapló minden korábbi szöveget megőriz.",
+      },
       newName: {
         title: "A Novogent új neve Helpovi",
         body: "Csak a név változott. A Botjaid, a csevegések, a fájlok és a beállítások ugyanazok. A telefonon telepítsd a Helpovi alkalmazást, és jelentkezz be újra.",
@@ -1013,6 +1037,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "A telefonos alkalmazás többet tud",
         body: "A telefonodról tervezhetsz kártyákat, indíthatsz rutinokat eseményekre, kezelheted az embereket, a leveleket és a memóriát, és megjegyzést fűzhetsz fájlokhoz.",
+      },
+      ownersRead: {
+        title: "A tulajdonosok minden csevegést olvashatnak",
+        body: "A tulajdonos megnyithatja, amit az emberek a Botoknak és a csoportokban írnak, de csak olvashatja. A tagok továbbra is csak a saját és a velük megosztott csevegéseket látják.",
       },
       quietTopics: {
         title: "A csendes témák maguktól archiválódnak",
@@ -1048,7 +1076,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Adj az embereknek pontosan annyit, amennyi kell",
-        body: "A tulajdonosok minden Botot elérnek, mások magánbeszélgetéseit viszont nem. Egy tagnak külön-külön engedheted meg, hogy Botot hozzon létre, használja a munkamappát, költségkeretet állítson be vagy embereket hívjon meg.",
+        body: "A tulajdonosok minden Botot elérnek. Egy tagnak külön-külön engedheted meg, hogy Botot hozzon létre, használja a munkamappát, költségkeretet állítson be vagy embereket hívjon meg.",
       },
       freshData: {
         title: "Az elavult adat nem marad észrevétlen",

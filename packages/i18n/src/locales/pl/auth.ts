@@ -19,7 +19,8 @@ export const auth: Translated = {
   ownerCodeHint: "Kod wyświetlony na końcu instalacji, a w kontenerze wartość HELPOVI_OWNER_CODE.",
   ownerCodeMissing: "Wpisz kod konfiguracji",
   invitedTitle: "Masz zaproszenie",
-  invitedIntro: "Utwórz konto, żeby pracować z Botami w tym obszarze roboczym.",
+  invitedIntro:
+    "Utwórz konto, żeby pracować z Botami w tym obszarze roboczym. Jego właściciele mogą czytać to, co do nich piszesz.",
   createAccount: "Utwórz konto",
   toSignIn: "Przejdź do logowania",
   unreachable: "Teraz nie można połączyć się z Helpovi.",

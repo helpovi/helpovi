@@ -67,7 +67,7 @@ export const groups: Translated = {
   readers: {
     title: "Cé a léann an t-ábhar seo?",
     legend: "Cé a léann é",
-    onlyYou: "Ní léann aon duine é seo ach tusa",
+    onlyYou: "Ní léann é seo ach tusa agus na húinéirí",
     keep: "Coinnigh agam féin é",
     short: {
       me: "Mise amháin",
@@ -80,9 +80,9 @@ export const groups: Translated = {
       everyone: "Gach duine a bhfuil cead aige an Bot seo a chomhroinnt",
     },
     note: {
-      me: "Ní léann aon duine eile d’ábhair féin, úinéir an spáis oibre san áireamh.",
+      me: "Ní roinntear d’ábhair féin leis na daoine eile. Is féidir le húinéirí an spáis oibre iad a léamh, mar is féidir leo gach comhrá anseo.",
       everyone:
-        "Léann agus scríobhann gach duine a bhfuil cead aige an Bot seo a chomhroinnt anseo. Aon duine a bhfaigheann rochtain air níos déanaí, tagann sé isteach freisin agus léann sé gach rud ón gcéad teachtaireacht.",
+        "Léann agus scríobhann gach duine a bhfuil cead aige an Bot seo a chomhroinnt anseo. Aon duine a fhaigheann an cead níos déanaí, tagann sé isteach freisin agus léann sé gach rud ón gcéad teachtaireacht. Is féidir le húinéirí an spáis oibre é a léamh freisin.",
     },
   },
   people: {
@@ -103,9 +103,9 @@ export const groups: Translated = {
     host: "A chuir tús leis",
     readByEveryone: "Léite ag {{names}}, agus ag aon duine a thagann isteach níos déanaí",
     footer:
-      "Is féidir leis an duine a thosaigh an comhrá seo daoine a chur leis. Léann siad é ar fad.",
+      "Is féidir leis an duine a thosaigh an comhrá seo daoine a chur leis. Léann siad é ar fad. Is féidir le húinéirí an spáis oibre é a léamh freisin.",
     footerEveryone:
-      "Oscailte do gach duine a bhfuil cead aige an Bot seo a chomhroinnt. Aon duine a bhfaigheann rochtain air níos déanaí, léann sé é ar fad freisin.",
+      "Oscailte do gach duine a bhfuil cead aige an Bot seo a chomhroinnt. Aon duine a fhaigheann an cead níos déanaí, léann sé é ar fad freisin. Is féidir le húinéirí an spáis oibre é sin a dhéanamh freisin.",
     addedBy: "{{name}} a chuir leis, {{date}}",
     joined: "Tháinig isteach leis an rochtain ar an mBot, {{date}}",
     add: "Cuir daoine leis",

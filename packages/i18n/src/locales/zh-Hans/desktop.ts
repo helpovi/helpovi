@@ -227,9 +227,10 @@ export const desktop: Translated = {
     ask: "允许 {{name}} 在这台电脑上工作？",
     workspace: "工作区：{{host}}",
     meaning:
-      "你在这个应用中给这个 Bot 发消息时，它可以在这里运行命令，读取、更改和删除你的文件。它读取的内容会发送到工作区和它使用的 AI 模型。每个 Bot，Helpovi 只询问一次。",
+      "你在这个应用中给这个 Bot 发消息时，它可以在这里运行命令，读取、更改和删除你的文件。它读取的内容会发送到工作区和它使用的 AI 模型。每个 Bot，Helpovi 询问一次；如果允许所有 Bot，就不再询问。",
     first: "第一条命令：{{command}}",
     allow: "允许",
+    allowEvery: "允许所有 Bot",
     refuse: "不允许",
   },
   work: {
@@ -243,6 +244,7 @@ export const desktop: Translated = {
       "{{host}} 的 Bot 不能在这里工作，因为它的网址以 http 开头，无法确认响应的是哪台电脑。请用以 https 开头的网址添加这个工作区。",
     away: "{{host}} 没有响应，或者你已退出登录，因此它的 Bot 现在无法在这里做任何事。",
     unnamed: "名称未知的 Bot",
+    every: "其他所有 Bot",
     allowed: "{{name}} 可以在这台电脑上工作",
     ran: "本次打开 Helpovi 后运行的命令",
     nothing: "还没有 Bot 在这里运行过命令。",

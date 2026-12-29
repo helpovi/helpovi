@@ -124,6 +124,7 @@ export const chat: Translated = {
   loadingEarlier: "Ana lodin saƙonnin baya",
   latest: "Na ƙarshe",
   today: "Yau",
+  newMessages: "Sababbi",
   yesterday: "Jiya",
   you: "Ku",
   sending: "Ana aikawa…",
@@ -181,7 +182,11 @@ export const chat: Translated = {
         "Iyakar amfani ta ƙare a {{service}}. Za a sabunta ta {{when}}. Ku sake gwadawa a lokacin, ko ku canza model.",
       model: "Ba za a iya amfani da wannan model a {{service}} ba.",
       summarize: "Hirar ta yi wa model ɗin tsawo da yawa. Ku taƙaita ta, sannan ku sake gwadawa.",
+      steps:
+        "Ya yi amfani da duk matakan da zai iya ɗauka don amsa ɗaya. An ajiye abin da ya yi zuwa yanzu.",
     },
+    carryOn: "Ci gaba",
+    carryOnAsk: "Ci gaba daga inda ka tsaya ka gama sauran.",
     signIn: "Sake shiga",
     changeKey: "Canza mabuɗi",
     owner: {
@@ -311,6 +316,7 @@ export const chat: Translated = {
     decision: "An yanke shawara",
     answer: "An janye wata amsa",
     carry: "Ana ci gaba da amsar da ta tsaya",
+    steps: "Ya gama matakansa na amsa ɗaya",
     announced: "An ci gaba da kansa",
     wait: "Wani jira a wannan hirar ya ƙare",
     mail: "Imel ya shigo",
@@ -686,8 +692,7 @@ export const chat: Translated = {
     noBot: "Babu wani Bot da za ku iya rubuta wa.",
     note: "Ƙara bayanin kula",
     noteHint: "Me Bot zai yi da shi?",
-    onlyYou:
-      "Kwafin zai shiga sabon batu da ku kaɗai kuke karantawa. Babu abin da zai canza a wannan hirar.",
+    onlyYou: "Kwafin zai shiga sabon batu naku. Babu abin da zai canza a wannan hirar.",
     submit: "Aika",
     sending: "Ana aikawa…",
     sent: "Ya isa ga {{name}}",
@@ -797,6 +802,9 @@ export const chat: Translated = {
     opening: "Ana buɗe nunin {{name}}",
     unreadable: "Ba za a iya buɗe wannan nunin ba.",
     unread: "Yanzu ba za a iya karanta nunin ba.",
+    blank: "Babu abin da ya bayyana a wannan shafin.",
+    fix: "Nemi gyara",
+    fixAsked: "An nemi gyara",
   },
   widget: {
     of: "cikin {{target}}",

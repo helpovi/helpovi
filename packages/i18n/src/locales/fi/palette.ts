@@ -41,6 +41,7 @@ export const palette: Translated = {
       data: "taulukko luku lähde tietue",
       views: "kaavio koontinäyttö näkymä",
       apps: "sovellus työkalu ohjelma",
+      plugins: "kauppa markkinapaikka hermes lisäosa laajennus plugin marketplace asenna poista",
       plan: "käyttöönotto rakenne luonnos",
       templates: "valmis mallipohja esimerkki aloitus",
       usage: "token kulut työlajeittain huomio viikko viikolta",

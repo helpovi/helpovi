@@ -336,6 +336,9 @@ export const routines: Translated = {
     ownZone: "Brezi orar i Botit",
     resultsTo: "Rezultatet shkojnë te",
     alsoTo: "{{result}} dhe {{channels}}",
+    follows: "Ndjek",
+    followsSkill:
+      "Aftësia “{{skill}}”: çdo ekzekutim ndjek hapat e saj dhe e kontrollon rezultatin sipas saj",
     watches: "Vëzhgon",
     watchesPage: "{{page}}. Një ekzekutim e zgjon Botin vetëm kur kjo faqe ka ndryshuar.",
     runsFirst: "Ekzekutohet më parë",

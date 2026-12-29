@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Không bắt buộc. Chỉ mình bạn thấy.",
   bots: "Bot cho người này",
   botsHint:
-    "Người này chỉ thấy những Bot bạn mở ở đây. Mỗi người có đoạn chat riêng: không ai thấy đoạn chat của người khác. Với quyền Chat chung, người này còn đọc các chủ đề mở cho mọi người của Bot, từ tin đầu tiên. Bạn có thể đổi sau trong Sơ đồ tổ chức.",
+    "Người này chỉ thấy những Bot bạn mở ở đây. Mỗi người có đoạn chat riêng và không thấy đoạn chat của người khác. Chủ sở hữu đọc được đoạn chat của mọi người, lời mời cũng nói rõ điều này. Với quyền Chat chung, người này còn đọc các chủ đề mở cho mọi người của Bot, từ tin đầu tiên. Bạn có thể đổi sau trong Sơ đồ tổ chức.",
   newPerson: "Người mới",
   first: "Bot mở đầu tiên",
   theyChoose: "Để người đó chọn",

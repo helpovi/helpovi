@@ -142,7 +142,7 @@ export const asks: Translated = {
       "Kui oled nõus, saavad kõik Botid kasutada täpselt seda lauset ja kõik siin saavad seda koos sinu nimega jagatud mälust lugeda.",
     readersTeam:
       "Kui oled nõus, saab Boti {{name}} tiim kasutada täpselt seda lauset ja igaüks, kes tohib selle tiimi mälu avada, loeb seda koos sinu nimega.",
-    rest: "Midagi muud sellest vestlusest kaasa ei lähe. Ilma vastuseta jääb see ainult sinu teada.",
+    rest: "Midagi muud sellest vestlusest kaasa ei lähe. Ilma vastuseta ei jagata ka seda.",
     replaces: "See asendab teksti „{{text}}“.",
     contradicts: "See on vastuolus tekstiga „{{text}}“. Varasem kehtib, kuni omanik on valinud.",
     yes: "Jah, jaga",

@@ -144,7 +144,7 @@ export const asks: Translated = {
       "Ukikubali, kila Bot anaweza kutumia sentensi hii hasa, na kila mtu hapa anaweza kuisoma kwenye kumbukumbu za pamoja ikiwa na jina lako.",
     readersTeam:
       "Ukikubali, Bot wa timu ya {{name}} wanaweza kutumia sentensi hii hasa, na yeyote anayeweza kufungua kumbukumbu za timu hiyo ataisoma ikiwa na jina lako.",
-    rest: "Hakuna kingine kutoka gumzo hili kinachoenda nayo. Usipojibu, inabaki yako peke yako.",
+    rest: "Hakuna kingine kutoka gumzo hili kinachoenda nayo. Usipojibu, sentensi hii nayo haishirikiwi.",
     replaces: "Inachukua nafasi ya “{{text}}”.",
     contradicts: "Inapingana na “{{text}}”. Hiyo ndiyo inayotumika hadi mmiliki achague.",
     yes: "Ndiyo, shiriki",

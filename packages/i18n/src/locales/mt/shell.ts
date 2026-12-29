@@ -14,6 +14,11 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Għalik",
+    suggestions_one: "Suġġeriment wieħed",
+    suggestions_two: "Żewġ suġġerimenti",
+    suggestions_few: "{{count}} suġġerimenti",
+    suggestions_many: "{{count}}-il suġġeriment",
+    suggestions_other: "{{count}} suġġeriment",
     emptyTitle: "Xejn ma qed jistenniek",
     emptyBody: "Meta Bot ikollu bżonn deċiżjoni jew risposta mingħandek, tidher hawn.",
     count_one: "Ħaġa waħda qed tistenniek",

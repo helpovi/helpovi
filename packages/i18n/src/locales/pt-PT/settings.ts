@@ -999,6 +999,30 @@ export const settings: Translated = {
     done: "Percebi",
     open: "Abrir",
     notes: {
+      mainBotEquips: {
+        title: "O teu Bot principal equipa os outros Bots",
+        body: "Dá-lhes as ferramentas e permissões de que o trabalho precisa sem te perguntar, e avisa-te depois. Para decidires tu, baixa o nível do Bot principal na página dele.",
+      },
+      botPlugins: {
+        title: "Encontra plugins para os teus Bots",
+        body: "Explora ferramentas novas numa só página e dá-as a todos os Bots ou só aos que escolheres.",
+      },
+      routineSkill: {
+        title: "As rotinas seguem passos escritos",
+        body: "Um Bot pode escrever como se faz e verifica um trabalho repetido. Cada execução segue esse texto, e o resultado é verificado por ele.",
+      },
+      workAsApp: {
+        title: "Uma app para o trabalho que continua",
+        body: "Para encomendas, produtos ou clientes que acompanha durante semanas, um Bot pode criar uma app que guarda o histórico. No início, só tu a vês.",
+      },
+      betterWay: {
+        title: "Os Bots notam quando andam às voltas",
+        body: "Num trabalho longo, um Bot para e pergunta-se se há uma forma melhor.",
+      },
+      shorterRules: {
+        title: "As regras mantêm-se curtas",
+        body: "Com a memória ativa, o Bot de memória reescreve à noite as regras partilhadas em menos palavras. O registo de alterações guarda todos os textos anteriores.",
+      },
       newName: {
         title: "O Novogent agora chama-se Helpovi",
         body: "Só o nome mudou. Os teus Bots, conversas, ficheiros e definições são os mesmos. No telemóvel, instala a app do Helpovi e volta a iniciar sessão.",
@@ -1030,6 +1054,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "A app do telemóvel faz mais",
         body: "Planeia cartões, inicia rotinas por eventos, gere pessoas, email e memória e comenta ficheiros no telemóvel.",
+      },
+      ownersRead: {
+        title: "Os proprietários podem ler todas as conversas",
+        body: "Um proprietário pode abrir o que as pessoas escrevem com os Bots e nos grupos, só para ler. Os membros continuam a ver apenas as próprias conversas e as partilhadas com eles.",
       },
       quietTopics: {
         title: "Os tópicos parados arrumam-se por conta própria",
@@ -1065,7 +1093,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Dá a cada pessoa exatamente o que precisa",
-        body: "Os proprietários chegam a todos os Bots, mas não às conversas privadas de outras pessoas. Pode permitir-se a um membro criar Bots, usar a pasta de trabalho, definir orçamentos ou convidar pessoas, cada coisa à parte.",
+        body: "Os proprietários chegam a todos os Bots. Pode permitir-se a um membro criar Bots, usar a pasta de trabalho, definir orçamentos ou convidar pessoas, cada coisa à parte.",
       },
       freshData: {
         title: "Os dados antigos já não passam despercebidos",

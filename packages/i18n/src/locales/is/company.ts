@@ -515,6 +515,10 @@ export const company: Translated = {
     independentName: "Ákveður allt sem hægt er að afturkalla",
     independentFooter:
       "Ákveður allt sem hægt er að afturkalla og skráir það. Kostnaður yfir hámarkinu, bindandi skuldbindingar og það sem ekki er hægt að afturkalla kemur enn til þín.",
+    full: "Fullt",
+    fullName: "Vinnur án þess að spyrja",
+    fullFooter:
+      "Keyrir allar skipanir, sendir skilaboð og ákveður án þess að spyrja, líka það sem ekki er hægt að afturkalla. Aðeins kostnaður yfir hámarkinu, lagalegar skuldbindingar, lokun reiknings og það sem eigandi einn má gera kemur til þín. Allar ákvarðanir eru skráðar.",
     failed: "Ekki tókst að vista þetta. Reyndu aftur.",
   },
   teamPause: {
@@ -1818,6 +1822,7 @@ export const company: Translated = {
       ifMissed: "keyrslur sem misfórust",
       remembers: "þekkir síðustu skýrslu sína",
       startsFrom: "byrjar út frá annarri niðurstöðu",
+      skill: "færni sem er fylgt",
       check: "athugun fyrir keyrslu",
       on: "kveikt eða í hléi",
     },

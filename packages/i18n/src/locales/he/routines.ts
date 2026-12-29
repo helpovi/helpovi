@@ -365,6 +365,8 @@ export const routines: Translated = {
     ownZone: "אזור הזמן של הבוט",
     resultsTo: "לאן נשלחות התוצאות",
     alsoTo: "{{result}}, וגם {{channels}}",
+    follows: "לפי המיומנות",
+    followsSkill: "המיומנות ״{{skill}}״: כל הרצה פועלת לפי השלבים שלה ובודקת לפיה את התוצאה",
     watches: "דף במעקב",
     watchesPage: "{{page}}. הרצה מעירה את הבוט רק כשהדף הזה השתנה.",
     runsFirst: "רץ קודם",

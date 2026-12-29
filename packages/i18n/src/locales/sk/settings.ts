@@ -991,6 +991,30 @@ export const settings: Translated = {
     done: "Rozumiem",
     open: "Otvoriť",
     notes: {
+      mainBotEquips: {
+        title: "Hlavný Bot vybavuje ostatné Boty",
+        body: "Nástroje a oprávnenia, ktoré na prácu potrebujú, im dáva bez pýtania a potom vám to oznámi. Ak chcete rozhodovať sami, znížte na stránke hlavného Bota, nakoľko rozhoduje sám.",
+      },
+      botPlugins: {
+        title: "Nájdite Botom doplnky",
+        body: "Prezrite si nové nástroje na jednej stránke a dajte ich všetkým Botom alebo len vybraným.",
+      },
+      routineSkill: {
+        title: "Rutiny sa riadia spísanými krokmi",
+        body: "Bot si môže spísať, ako sa opakovaná práca robí a kontroluje. Každé spustenie sa tým riadi a podľa toho sa skontroluje výsledok.",
+      },
+      workAsApp: {
+        title: "Aplikácia pre prácu, ktorá pokračuje",
+        body: "Pre objednávky, produkty alebo zákazníkov, ktorých sleduje týždne, môže Bot postaviť aplikáciu s ich históriou. Spočiatku ju vidíte len vy.",
+      },
+      betterWay: {
+        title: "Boty si všimnú, že sa točia v kruhu",
+        body: "Pri dlhej práci sa Bot zastaví a opýta sa sám seba, či to nejde lepšie.",
+      },
+      shorterRules: {
+        title: "Pravidlá ostávajú krátke",
+        body: "Keď je pamäť zapnutá, Bot pre pamäť v noci skracuje spoločné pravidlá. História zmien uchováva všetky skoršie znenia.",
+      },
       newName: {
         title: "Novogent sa teraz volá Helpovi",
         body: "Zmenil sa iba názov. Vaše Boty, čety, súbory aj nastavenia sú rovnaké. V telefóne nainštalujte aplikáciu Helpovi a znova sa prihláste.",
@@ -1022,6 +1046,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Aplikácia v telefóne dokáže viac",
         body: "Plánujte karty, spúšťajte rutiny podľa udalostí, spravujte ľudí, poštu a pamäť a komentujte súbory z telefónu.",
+      },
+      ownersRead: {
+        title: "Vlastníci si môžu prečítať každý čet",
+        body: "Vlastník si môže otvoriť, čo ľudia píšu Botom a v skupinách, ale len čítať. Členovia ďalej vidia iba vlastné čety a tie, ktoré s nimi niekto zdieľa.",
       },
       quietTopics: {
         title: "Tiché témy sa samy odkladajú",
@@ -1057,7 +1085,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Dajte ľuďom presne to, čo potrebujú",
-        body: "Vlastníci sa dostanú ku každému Botovi, ale nie k cudzím súkromným konverzáciám. Členovi možno osobitne povoliť vytvárať Boty, používať pracovný priečinok, nastavovať rozpočty alebo pozývať ľudí.",
+        body: "Vlastníci sa dostanú ku každému Botovi. Členovi možno osobitne povoliť vytvárať Boty, používať pracovný priečinok, nastavovať rozpočty alebo pozývať ľudí.",
       },
       freshData: {
         title: "Staré údaje už neujdú pozornosti",

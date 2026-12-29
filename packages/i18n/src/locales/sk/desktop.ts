@@ -248,9 +248,10 @@ export const desktop: Translated = {
     ask: "Povoliť Botovi {{name}} pracovať na tomto počítači?",
     workspace: "Pracovný priestor: {{host}}",
     meaning:
-      "Keď tomuto Botovi píšete z tejto aplikácie, môže tu spúšťať príkazy a čítať, meniť aj odstraňovať vaše súbory. Čo prečíta, odošle do pracovného priestoru a modelu umelej inteligencie, ktorý používa. Helpovi sa pri každom Botovi spýta iba raz.",
+      "Keď tomuto Botovi napíšete z tejto aplikácie, môže tu spúšťať príkazy a čítať, meniť aj odstraňovať vaše súbory. Čo prečíta, odíde do pracovného priestoru a do modelu umelej inteligencie, ktorý Bot používa. Helpovi sa pýta pri každom Botovi raz, a keď povolíte všetky Boty, už sa neopýta.",
     first: "Prvý príkaz: {{command}}",
     allow: "Povoliť",
+    allowEvery: "Povoliť všetky Boty",
     refuse: "Nepovoliť",
   },
   work: {
@@ -267,6 +268,7 @@ export const desktop: Translated = {
       "Boty z pracovného priestoru {{host}} tu nemôžu pracovať. Jeho adresa sa začína na http, takže sa nedá overiť, ktorý počítač odpovedá. Pridajte pracovný priestor s adresou, ktorá sa začína na https.",
     away: "{{host}} neodpovedá alebo sa tam treba znova prihlásiť, preto tu Boty odtiaľ teraz nemôžu nič robiť.",
     unnamed: "Bot s neznámym menom",
+    every: "Všetky ostatné Boty",
     allowed: "{{name}} môže pracovať na tomto počítači",
     ran: "Príkazy od otvorenia Helpovi",
     nothing: "Žiadny Bot tu nič nespustil.",

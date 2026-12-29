@@ -41,6 +41,8 @@ export const palette: Translated = {
       data: "表 数値 情報源 データ でーた 記録 data",
       views: "グラフ ダッシュボード 画面 views charts",
       apps: "アプリ ツール プログラム apps",
+      plugins:
+        "プラグイン ぷらぐいん マーケットプレイス ストア 拡張機能 かくちょうきのう アドオン インストール 削除 hermes plugins marketplace",
       plan: "セットアップ 構築 こうちく 構成案 下書き plan",
       templates: "テンプレート 例 れい 始め方 templates",
       usage: "トークン とーくん 費用 ひよう 仕事の種類 確認 週ごと しゅうごと tokens usage week",

@@ -147,11 +147,10 @@ export const abilities: Translated = {
       subtitle:
         "Plugin từ danh mục của Hermes. Mỗi plugin chạy mã riêng trên máy chủ với quyền truy cập của {{name}}.",
       search: "Tìm plugin",
-      hint: "Tìm theo việc bạn cần làm, ví dụ “lịch” hoặc “hóa đơn”.",
+      hint: "Danh mục bằng tiếng Anh, hãy tìm bằng từ tiếng Anh, như “calendar” hoặc “invoice”.",
       searching: "Đang tìm…",
       searchFailed: "Hiện không tìm được. Hãy thử lại.",
       noMatch: "Không tìm thấy gì cho “{{query}}”.",
-      installed: "Đã cài đặt",
       back: "Kết quả",
       by: "Tác giả: {{maintainer}}",
       version: "Phiên bản {{version}}",
@@ -161,8 +160,6 @@ export const abilities: Translated = {
       hooks_one: "Can thiệp vào công việc của {{name}} ở {{count}} điểm",
       hooks_other: "Can thiệp vào công việc của {{name}} ở {{count}} điểm",
       keys: "Cần khóa riêng ({{keys}}). Bạn thêm khóa tại đây sau khi cài đặt xong.",
-      knownIssues_one: "Hermes ghi nhận {{count}} lỗi đã biết của plugin này.",
-      knownIssues_other: "Hermes ghi nhận {{count}} lỗi đã biết của plugin này.",
       docs: "Xem plugin này làm được gì",
       consent:
         "Khi cài đặt, mã của plugin được tải xuống, các gói cần thiết được thêm vào Hermes và plugin được bật cho {{name}}. Hermes kiểm tra trước và từ chối plugin có rủi ro.",
@@ -171,6 +168,7 @@ export const abilities: Translated = {
       installedFor: "Đã cài đặt. {{name}} dùng được từ tin nhắn tiếp theo.",
       installFailed:
         "Không cài đặt được. Có thể Hermes đã từ chối sau khi kiểm tra, hoặc không tải xuống được.",
+      refused: "Hermes không cài đặt: {{reason}}",
       tooNew: "Plugin này cần Hermes mới hơn bản trên máy chủ.",
       ownerOnly:
         "Chỉ người thiết lập Helpovi mới cài đặt được plugin, vì plugin chạy mã do người khác viết.",
@@ -389,10 +387,6 @@ export const abilities: Translated = {
       name: "Phụ tá",
       description: "Giao một phần việc cho các phụ tá",
     },
-    kanban: {
-      name: "Bảng công việc",
-      description: "Nhận và cập nhật công việc trên bảng",
-    },
     cronjob: {
       name: "Việc định kỳ",
       description: "Thiết lập và chạy việc định kỳ",
@@ -400,6 +394,10 @@ export const abilities: Translated = {
     connections: {
       name: "Kết nối",
       description: "Dùng các dịch vụ và tài khoản bạn kết nối",
+    },
+    mobile_device: {
+      name: "Điện thoại đã ghép nối",
+      description: "Dùng lịch, lời nhắc, danh bạ và vị trí của điện thoại bạn đã ghép nối",
     },
     x_search: {
       name: "Tìm trên X",

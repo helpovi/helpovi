@@ -152,11 +152,10 @@ export const abilities: Translated = {
       subtitle:
         "Plugins do catálogo do Hermes. Cada um executa código próprio no servidor, com o acesso de {{name}}.",
       search: "Buscar plugins",
-      hint: "Busque pelo que você quer fazer, como “agenda” ou “faturas”.",
+      hint: "O catálogo está em inglês, então busque com palavras em inglês, como “calendar” ou “invoice”.",
       searching: "Buscando…",
       searchFailed: "Não é possível buscar agora. Tente de novo.",
       noMatch: "Nenhum resultado para “{{query}}”.",
-      installed: "Já instalado",
       back: "Resultados",
       by: "De {{maintainer}}",
       version: "Versão {{version}}",
@@ -168,9 +167,6 @@ export const abilities: Translated = {
       hooks_many: "Entra no trabalho de {{name}} em {{count}} de momentos",
       hooks_other: "Entra no trabalho de {{name}} em {{count}} momentos",
       keys: "Precisa de uma chave própria ({{keys}}). Você adiciona aqui depois de instalar.",
-      knownIssues_one: "O Hermes lista {{count}} problema conhecido neste plugin.",
-      knownIssues_many: "O Hermes lista {{count}} de problemas conhecidos neste plugin.",
-      knownIssues_other: "O Hermes lista {{count}} problemas conhecidos neste plugin.",
       docs: "Ler o que ele faz",
       consent:
         "A instalação baixa o código, adiciona ao Hermes os pacotes necessários e ativa o plugin para {{name}}. Antes, o Hermes verifica e recusa se for arriscado.",
@@ -179,6 +175,7 @@ export const abilities: Translated = {
       installedFor: "Plugin instalado. {{name}} pode usar a partir da próxima mensagem.",
       installFailed:
         "Não foi possível instalar. O Hermes pode ter recusado o plugin na verificação, ou o download falhou.",
+      refused: "O Hermes não instalou o plugin: {{reason}}",
       tooNew: "Precisa de um Hermes mais novo que o deste servidor.",
       ownerOnly:
         "Só quem instalou o Helpovi pode instalar plugins, porque eles executam código escrito por outras pessoas.",
@@ -400,10 +397,6 @@ export const abilities: Translated = {
       name: "Ajudantes",
       description: "Passa partes do trabalho para ajudantes",
     },
-    kanban: {
-      name: "Quadro",
-      description: "Pega e atualiza tarefas do quadro",
-    },
     cronjob: {
       name: "Rotinas",
       description: "Configura e executa rotinas",
@@ -411,6 +404,11 @@ export const abilities: Translated = {
     connections: {
       name: "Conexões",
       description: "Usa os serviços e as contas que você conecta",
+    },
+    mobile_device: {
+      name: "Celular pareado",
+      description:
+        "Usa o calendário, os lembretes, os contatos e a localização de um celular que você pareou",
     },
     x_search: {
       name: "Busca no X",

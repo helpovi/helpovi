@@ -514,6 +514,10 @@ export const company: Translated = {
     independentName: "Yana yanke duk abin da za a iya warwarewa",
     independentFooter:
       "Yana yanke duk abin da za a iya warwarewa, ya rubuta shi. Kuɗin da ya wuce iyaka, alkawuran da ke ɗaure ku da abin da ba za a iya warwarewa ba na zuwa gare ku har yanzu.",
+    full: "Cikakke",
+    fullName: "Yana aiki ba tare da tambaya ba",
+    fullFooter:
+      "Yana gudanar da kowane umarni, yana aika saƙonni kuma yana yanke shawara ba tare da tambaya ba, har da abin da ba za a iya warwarewa ba. Kuɗin da ya wuce iyaka, alkawuran doka, rufe asusu da abin da mai mallaka kaɗai zai iya yi ne kawai ke zuwa gare ku. Ana ajiye bayanin kowace shawara.",
     failed: "An kasa ajiye wannan. Ku sake gwadawa.",
   },
   teamPause: {
@@ -1808,6 +1812,7 @@ export const company: Translated = {
       ifMissed: "gudanarwar da aka rasa",
       remembers: "sanin rahotonsa na ƙarshe",
       startsFrom: "farawa daga wani sakamako",
+      skill: "ƙwarewar da yake bi",
       check: "dubawa kafin gudanarwa",
       on: "a kunne ko an dakatar",
     },

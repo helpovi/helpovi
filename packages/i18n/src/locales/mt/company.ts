@@ -589,6 +589,10 @@ export const company: Translated = {
     independentName: "Jiddeċiedi dak kollu li jista’ jitreġġa’ lura",
     independentFooter:
       "Jiddeċiedi dak kollu li jista’ jitreġġa’ lura u jniżżlu. Flus ’il fuq mil-limitu, impenji vinkolanti u dak li ma jistax jitreġġa’ lura xorta jiġu għandek.",
+    full: "Sħiħa",
+    fullName: "Jaħdem bla ma jistaqsi",
+    fullFooter:
+      "Iħaddem kull kmand, jibgħat messaġġi u jiddeċiedi bla ma jistaqsi, anki dak li ma jistax jitreġġa’ lura. Għandek jiġu biss flus ’il fuq mil-limitu, impenji legali, l-għeluq ta’ kont u dak li sid biss jista’ jagħmel. Kull deċiżjoni tibqa’ mniżżla.",
     failed: "Dan ma ġiex issejvjat. Erġa’ pprova.",
   },
   teamPause: {
@@ -2008,6 +2012,7 @@ export const company: Translated = {
       ifMissed: "tħaddimiet maqbuża",
       remembers: "taf l-aħħar rapport tagħha",
       startsFrom: "tibda minn riżultat ieħor",
+      skill: "il-ħila li ssegwi",
       check: "kontroll qabel it-tħaddima",
       on: "mixgħula jew ippawżata",
     },

@@ -150,11 +150,10 @@ export const abilities: Translated = {
       subtitle:
         "Plugins uit de catalogus van Hermes. Elke plugin voert eigen code uit op de server, met de toegang van {{name}}.",
       search: "Plugins zoeken",
-      hint: "Zoek op wat je gedaan wilt krijgen, zoals “agenda” of “facturen”.",
+      hint: "De catalogus is in het Engels, dus zoek met Engelse woorden, zoals “calendar” of “invoice”.",
       searching: "Zoeken…",
       searchFailed: "Zoeken lukt nu niet. Probeer het opnieuw.",
       noMatch: "Niets gevonden voor “{{query}}”.",
-      installed: "Al geïnstalleerd",
       back: "Resultaten",
       by: "Door {{maintainer}}",
       version: "Versie {{version}}",
@@ -164,8 +163,6 @@ export const abilities: Translated = {
       hooks_one: "Grijpt in het werk van {{name}} in, op {{count}} punt",
       hooks_other: "Grijpt in het werk van {{name}} in, op {{count}} punten",
       keys: "Heeft een eigen sleutel nodig ({{keys}}). Die voeg je hier toe zodra de plugin is geïnstalleerd.",
-      knownIssues_one: "Hermes meldt {{count}} bekend probleem.",
-      knownIssues_other: "Hermes meldt {{count}} bekende problemen.",
       docs: "Lezen wat de plugin doet",
       consent:
         "Bij het installeren wordt de code gedownload, krijgt Hermes de benodigde pakketten en gaat de plugin aan voor {{name}}. Hermes controleert de plugin eerst en weigert die als er iets riskants in zit.",
@@ -174,6 +171,7 @@ export const abilities: Translated = {
       installedFor: "Geïnstalleerd. {{name}} kan de plugin vanaf het volgende bericht gebruiken.",
       installFailed:
         "Installeren is niet gelukt. Misschien heeft Hermes de plugin na de controle geweigerd of is het downloaden mislukt.",
+      refused: "Hermes heeft het niet geïnstalleerd: {{reason}}",
       tooNew: "Deze plugin heeft een nieuwere Hermes nodig dan er op deze server draait.",
       ownerOnly:
         "Alleen degene die Helpovi heeft geïnstalleerd, kan plugins installeren. Ze voeren namelijk code uit die anderen hebben geschreven.",
@@ -395,10 +393,6 @@ export const abilities: Translated = {
       name: "Helpers",
       description: "Geeft delen van het werk aan helpers",
     },
-    kanban: {
-      name: "Bord",
-      description: "Pakt taken op het bord op en werkt ze bij",
-    },
     cronjob: {
       name: "Routines",
       description: "Stelt routines in en voert ze uit",
@@ -406,6 +400,11 @@ export const abilities: Translated = {
     connections: {
       name: "Koppelingen",
       description: "Gebruikt de diensten en accounts die je koppelt",
+    },
+    mobile_device: {
+      name: "Gekoppelde telefoon",
+      description:
+        "Gebruikt de agenda, herinneringen, contacten en locatie van een telefoon die je hebt gekoppeld",
     },
     x_search: {
       name: "Zoeken op X",

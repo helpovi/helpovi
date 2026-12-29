@@ -7,7 +7,7 @@ export const invitations: Translated = {
   labelHint: "Mhux obbligatorju. Tarah int biss.",
   bots: "Bots għal din il-persuna",
   botsHint:
-    "Il-persuna tara biss il-Bots li tiftħilha hawn. Kull persuna għandha ċ-chats tagħha: dawk ta’ ħaddieħor ma jidhrux. B’Chats komuni taqra wkoll is-suġġetti ta’ Bot li huma miftuħa għal kulħadd, mill-ewwel messaġġ. Dan tista’ tibdlu iktar tard fl-Organigramma.",
+    "Jaraw biss il-Bots li tiftaħ hawn. Kull persuna għandha ċ-chats tagħha u ma tara ta’ ħadd iktar. Is-sidien jistgħu jaqraw iċ-chats ta’ kulħadd, u l-istedina tgħid hekk. B’“Chats komuni” jaqraw ukoll is-suġġetti ta’ Bot li huma miftuħa għal kulħadd, mill-ewwel messaġġ. Tista’ tibdel dan iktar tard f’Organigramma.",
   newPerson: "Il-persuna l-ġdida",
   first: "Jinfetaħ l-ewwel",
   theyChoose: "Għażla tal-persuna",

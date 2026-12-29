@@ -35,6 +35,7 @@ export const roster: Translated = {
     empty: "Još nema poruka",
     unreachable: "Bot nije dostupan",
     failed: "Posljednji odgovor nije dovršen",
+    topicReply: "Novi odgovor u temi",
     carriesOn: "Limit je dostignut, nastavlja se u {{time}}",
   },
   doing: {

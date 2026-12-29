@@ -361,6 +361,9 @@ export const routines: Translated = {
     ownZone: "Vremenska zona Bota",
     resultsTo: "Kamo idu rezultati",
     alsoTo: "{{result}}, usto i {{channels}}",
+    follows: "Slijedi",
+    followsSkill:
+      "Vještina „{{skill}}”: svako pokretanje prati njezine korake i po njoj provjerava rezultat",
     watches: "Prati stranicu",
     watchesPage: "{{page}}. Pokretanje budi Bota samo kad se ova stranica promijeni.",
     runsFirst: "Najprije se izvršava",

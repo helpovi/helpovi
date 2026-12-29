@@ -152,11 +152,10 @@ export const abilities: Translated = {
       subtitle:
         "Pluginy z katalogu Hermesu. Každý spouští na serveru vlastní kód se stejným přístupem, jaký má {{name}}.",
       search: "Hledat pluginy",
-      hint: "Hledejte podle toho, co potřebujete, třeba „kalendář“ nebo „faktury“.",
+      hint: "Katalog je v angličtině, takže hledejte anglickými slovy, třeba „calendar“ nebo „invoice“.",
       searching: "Hledání…",
       searchFailed: "Hledat teď nejde. Zkuste to znovu.",
       noMatch: "Pro „{{query}}“ se nic nenašlo.",
-      installed: "Už nainstalováno",
       back: "Výsledky",
       by: "Autor: {{maintainer}}",
       version: "Verze {{version}}",
@@ -170,10 +169,6 @@ export const abilities: Translated = {
       hooks_many: "Vstupuje do práce Bota {{name}} na {{count}} místa",
       hooks_other: "Vstupuje do práce Bota {{name}} na {{count}} místech",
       keys: "Potřebuje vlastní klíč ({{keys}}). Přidáte ho tady po instalaci.",
-      knownIssues_one: "Hermes u něj uvádí {{count}} známý problém.",
-      knownIssues_few: "Hermes u něj uvádí {{count}} známé problémy.",
-      knownIssues_many: "Hermes u něj uvádí {{count}} známého problému.",
-      knownIssues_other: "Hermes u něj uvádí {{count}} známých problémů.",
       docs: "Přečíst si, co dělá",
       consent:
         "Instalace stáhne jeho kód, přidá do Hermesu potřebné balíčky a {{name}} ho bude mít zapnutý. Hermes ho nejdřív zkontroluje a rizikový odmítne.",
@@ -182,6 +177,7 @@ export const abilities: Translated = {
       installedFor: "Nainstalováno. {{name}} ho může používat od další zprávy.",
       installFailed:
         "Plugin se nepodařilo nainstalovat. Možná ho Hermes po kontrole odmítl, nebo selhalo stahování.",
+      refused: "Hermes ho nenainstaloval: {{reason}}",
       tooNew: "Potřebuje novější Hermes, než jaký běží na tomto serveru.",
       ownerOnly:
         "Pluginy může instalovat jen ten, kdo nainstaloval Helpovi, protože spouštějí kód od cizích autorů.",
@@ -400,10 +396,6 @@ export const abilities: Translated = {
       name: "Pomocníci",
       description: "Předává části práce pomocníkům",
     },
-    kanban: {
-      name: "Nástěnka",
-      description: "Bere si úkoly z nástěnky a aktualizuje je",
-    },
     cronjob: {
       name: "Rutiny",
       description: "Nastavuje a spouští rutiny",
@@ -411,6 +403,10 @@ export const abilities: Translated = {
     connections: {
       name: "Propojení",
       description: "Používá služby a účty, které propojíte",
+    },
+    mobile_device: {
+      name: "Spárovaný telefon",
+      description: "Používá kalendář, připomínky, kontakty a polohu spárovaného telefonu",
     },
     x_search: {
       name: "Hledání na X",

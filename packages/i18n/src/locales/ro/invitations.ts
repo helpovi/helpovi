@@ -8,7 +8,7 @@ export const invitations: Translated = {
   labelHint: "Opțional. Doar tu vezi asta.",
   bots: "Boți pentru această persoană",
   botsHint:
-    "Vede doar Boții pe care îi deschizi aici. Fiecare persoană are conversații proprii: ale altora nu îi sunt arătate. Cu Conversații comune citește și subiectele unui Bot deschise tuturor, de la primul mesaj. Poți modifica asta mai târziu în Organigramă.",
+    "Vede doar Boții pe care îi deschizi aici. Fiecare persoană are conversații proprii și nu le vede pe ale altora. Proprietarii pot citi conversațiile tuturor, iar invitația spune asta. Cu Conversații comune citește și subiectele unui Bot deschise tuturor, de la primul mesaj. Poți modifica asta mai târziu în Organigramă.",
   newPerson: "Persoana nouă",
   first: "Se deschide primul",
   theyChoose: "Alege persoana",

@@ -96,6 +96,16 @@ export const lessons: Translated = {
       left: "Regjistrimi është ende te Skedarët, te ngarkimet e Botit. Fshije atje kur nuk të duhet më.",
     },
   },
+  gaps: {
+    title: "Çfarë nuk dinte {{name}}",
+    hint: "U shënua gjatë punës për ty. Këtë listë e sheh vetëm ti.",
+    times_one: "Mungoi një herë",
+    times_other: "Mungoi {{count}} herë",
+    teach: "Mësoja",
+    drop: "Nuk nevojitet: {{subject}}",
+    dropped: "U hoq nga lista.",
+    failed: "Lista nuk u ndryshua. Provo përsëri.",
+  },
   difference: {
     title: "Çfarë ndryshoi",
     files: "Skedarët që shkroi a hoqi: {{files}}",

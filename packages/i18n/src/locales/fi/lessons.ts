@@ -99,6 +99,16 @@ export const lessons: Translated = {
       left: "Tallenne on yhä Tiedostoissa, Botin uploads-kansiossa. Poista se sieltä, kun et enää tarvitse sitä.",
     },
   },
+  gaps: {
+    title: "Mitä {{name}} ei tiennyt",
+    hint: "Merkitty muistiin, kun se työskenteli sinulle. Vain sinä näet tämän luettelon.",
+    times_one: "Puuttui kerran",
+    times_other: "Puuttui {{count}} kertaa",
+    teach: "Opeta",
+    drop: "Ei tarvita: {{subject}}",
+    dropped: "Poistettu luettelosta.",
+    failed: "Luetteloa ei voitu muuttaa. Yritä uudelleen.",
+  },
   difference: {
     title: "Mitä muuttui",
     files: "Sen kirjoittamat tai poistamat tiedostot: {{files}}",

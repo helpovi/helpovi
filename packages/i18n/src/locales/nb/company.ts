@@ -513,6 +513,10 @@ export const company: Translated = {
     independentName: "Bestemmer alt som kan angres",
     independentFooter:
       "Bestemmer alt som kan angres, og registrerer det. Penger over grensen, bindende forpliktelser og det som ikke kan angres, kommer fortsatt til deg.",
+    full: "Full",
+    fullName: "Jobber uten å spørre",
+    fullFooter:
+      "Kjører alle kommandoer, sender meldinger og bestemmer uten å spørre, også det som ikke kan angres. Bare penger over grensen, juridiske forpliktelser, å avslutte en konto og det bare en eier kan gjøre, kommer til deg. Alle beslutninger blir registrert.",
     failed: "Dette kunne ikke lagres. Prøv igjen.",
   },
   teamPause: {
@@ -1801,6 +1805,7 @@ export const company: Translated = {
       ifMissed: "tapte kjøringer",
       remembers: "kjenner forrige rapport",
       startsFrom: "starter fra et annet resultat",
+      skill: "ferdighet den følger",
       check: "sjekk før kjøring",
       on: "på eller på pause",
     },

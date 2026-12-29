@@ -94,6 +94,15 @@ export const lessons: Translated = {
       left: "녹화가 아직 파일의 봇 업로드에 있어요. 더 필요 없으면 거기에서 삭제하세요.",
     },
   },
+  gaps: {
+    title: "{{name}} 봇이 몰랐던 것",
+    hint: "나를 위해 일하면서 적어 둔 것이에요. 이 목록은 나만 볼 수 있어요.",
+    times_other: "{{count}}번 몰랐음",
+    teach: "가르치기",
+    drop: "필요 없음: {{subject}}",
+    dropped: "목록에서 뺐어요.",
+    failed: "목록을 바꾸지 못했어요. 다시 시도해 주세요.",
+  },
   difference: {
     title: "바뀐 내용",
     files: "작성하거나 제거한 파일: {{files}}",

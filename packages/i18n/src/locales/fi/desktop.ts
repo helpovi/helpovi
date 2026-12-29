@@ -238,9 +238,10 @@ export const desktop: Translated = {
     ask: "Saako {{name}} työskennellä tällä tietokoneella?",
     workspace: "Työtila: {{host}}",
     meaning:
-      "Kun kirjoitat tälle Botille tästä sovelluksesta, se voi suorittaa täällä komentoja ja lukea, muuttaa ja poistaa tiedostojasi. Kaikki, mitä se lukee, menee työtilaan ja Botin käyttämälle tekoälymallille. Helpovi kysyy lupaa kerran kullekin Botille.",
+      "Kun kirjoitat tälle Botille tästä sovelluksesta, se voi suorittaa täällä komentoja ja lukea, muuttaa ja poistaa tiedostojasi. Kaikki, mitä se lukee, menee työtilaan ja Botin käyttämälle tekoälymallille. Helpovi kysyy kerran kunkin Botin kohdalla, tai ei enää koskaan, jos sallit kaikki Botit.",
     first: "Ensimmäinen komento: {{command}}",
     allow: "Salli",
+    allowEvery: "Salli kaikki Botit",
     refuse: "Älä salli",
   },
   work: {
@@ -256,6 +257,7 @@ export const desktop: Translated = {
       "Työtilan {{host}} Botit eivät voi työskennellä täällä, koska http-osoitteesta ei voi varmistaa, mikä tietokone vastaa. Lisää työtila osoitteella, jonka alussa on https.",
     away: "{{host}} ei vastaa tai et ole kirjautunut sisään, joten sen Botit eivät voi nyt tehdä täällä mitään.",
     unnamed: "Botti, jonka nimeä ei tiedetä",
+    every: "Kaikki muut Botit",
     allowed: "{{name}} saa työskennellä tällä tietokoneella",
     ran: "Komennot Helpovin avaamisen jälkeen",
     nothing: "Yksikään Botti ei ole suorittanut täällä mitään.",

@@ -41,6 +41,8 @@ export const palette: Translated = {
       data: "táblaí uimhreacha foinsí taifid",
       views: "cairteacha deais scáileán dashboard",
       apps: "feidhmchláir uirlisí ríomhchláir",
+      plugins:
+        "margadh siopa stór hermes breiseáin eisínteachtaí suiteáil bain marketplace plugins",
       plan: "socrú tógáil struchtúr dréacht",
       templates: "réamhdhéanta samplaí tosaigh",
       usage: "tokens costas de réir cineál oibre is fiú féachaint seachtain i ndiaidh seachtaine",

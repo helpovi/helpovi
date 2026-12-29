@@ -333,6 +333,8 @@ export const routines: Translated = {
     ownZone: "የቦቱ የራሱ የሰዓት ሰቅ",
     resultsTo: "ውጤቶቹ የሚላኩት",
     alsoTo: "{{result}}፣ እንዲሁም {{channels}}",
+    follows: "የሚከተለው",
+    followsSkill: "«{{skill}}» የተባለው ክህሎት፦ እያንዳንዱ ጊዜ እርምጃዎቹን ይከተላል፤ ውጤቱንም በእሱ ይፈትሻል",
     watches: "የሚከታተለው",
     watchesPage: "{{page}}። ቦቱ የሚቀሰቀሰው ይህ ገጽ ሲቀየር ብቻ ነው።",
     runsFirst: "መጀመሪያ የሚሠራው",

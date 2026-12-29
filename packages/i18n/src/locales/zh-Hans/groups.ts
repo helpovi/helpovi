@@ -48,7 +48,7 @@ export const groups: Translated = {
   readers: {
     title: "谁可以看这个话题？",
     legend: "查看者",
-    onlyYou: "只有你能看",
+    onlyYou: "只有你和所有者能看",
     keep: "只留给自己",
     short: {
       me: "仅自己",
@@ -61,9 +61,9 @@ export const groups: Translated = {
       everyone: "能共享这个 Bot 的所有人",
     },
     note: {
-      me: "你自己的话题别人都看不到，包括工作区所有者。",
+      me: "你自己的话题不会分享给其他人。工作区所有者可以查看，和这里的每个聊天一样。",
       everyone:
-        "能共享这个 Bot 的人都能在这里查看和发言。之后获得权限的人也会加入，并能从第一条消息起看到全部内容。",
+        "有这个 Bot“共享聊天”权限的人都能在这里查看和发言。之后获得权限的人也会加入，并能从第一条消息起看到全部内容。工作区所有者也能查看。",
     },
   },
   people: {
@@ -78,8 +78,9 @@ export const groups: Translated = {
     readBy: "{{names}} 可以查看",
     host: "发起人",
     readByEveryone: "查看者：{{names}}，以及之后加入的人",
-    footer: "发起对话的人可以添加成员，被添加的人能看到全部内容。",
-    footerEveryone: "对能共享这个 Bot 的所有人开放。之后获得权限的人也能看到全部内容。",
+    footer: "发起对话的人可以添加成员，被添加的人能看到全部内容。工作区所有者也能查看。",
+    footerEveryone:
+      "对有这个 Bot“共享聊天”权限的所有人开放。之后获得权限的人也能看到全部内容。工作区所有者也能查看。",
     addedBy: "{{name}} 于 {{date}} 添加",
     joined: "{{date}} 加入（拥有该 Bot 的访问权限）",
     add: "添加成员",

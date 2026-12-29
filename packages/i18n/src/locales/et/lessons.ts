@@ -99,6 +99,16 @@ export const lessons: Translated = {
       left: "Salvestis on veel lehel „Failid“, Boti üleslaadimistes. Kustuta see seal, kui seda enam ei vaja.",
     },
   },
+  gaps: {
+    title: "Mida {{name}} ei teadnud",
+    hint: "Märgitud siis, kui ta sinu heaks töötas. Seda loendit näed ainult sina.",
+    times_one: "Puudu jäi ühel korral",
+    times_other: "Puudu jäi {{count}} korral",
+    teach: "Õpeta",
+    drop: "Pole vaja: {{subject}}",
+    dropped: "Loendist eemaldatud.",
+    failed: "Loendit ei õnnestunud muuta. Proovi uuesti.",
+  },
   difference: {
     title: "Mis muutus",
     files: "Failid, mille ta kirjutas või eemaldas: {{files}}",

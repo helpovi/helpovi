@@ -94,6 +94,15 @@ export const lessons: Translated = {
       left: "Ohun tí o ká sílẹ̀ ṣì wà ní Fáìlì, nínú fódà uploads ti Bot náà. Pa á rẹ́ níbẹ̀ tí o kò bá nílò rẹ̀ mọ́.",
     },
   },
+  gaps: {
+    title: "Ohun tí {{name}} kò mọ̀",
+    hint: "A kọ wọ́n sílẹ̀ nígbà tó ń ṣiṣẹ́ fún ọ. Ìwọ nìkan lo ń rí àtòjọ yìí.",
+    times_other: "Kò mọ̀ ọ́n ní ìgbà {{count}}",
+    teach: "Kọ́ ọ",
+    drop: "Kò pọndandan: {{subject}}",
+    dropped: "Ó ti kúrò nínú àtòjọ.",
+    failed: "Àtòjọ náà kò ṣeé yí padà. Tún gbìyànjú.",
+  },
   difference: {
     title: "Ohun tó yí padà",
     files: "Fáìlì tó kọ tàbí tó yọ kúrò: {{files}}",

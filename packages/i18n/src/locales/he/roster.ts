@@ -35,6 +35,7 @@ export const roster: Translated = {
     empty: "אין עדיין הודעות",
     unreachable: "אין חיבור לבוט הזה",
     failed: "התשובה האחרונה לא הסתיימה",
+    topicReply: "תשובה חדשה בנושא",
     carriesOn: "הגעה למגבלה, ממשיך ב-{{time}}",
   },
   doing: {

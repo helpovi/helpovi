@@ -538,6 +538,10 @@ export const company: Translated = {
     independentName: "Izlemj visu, ko var atsaukt",
     independentFooter:
       "Izlemj visu, ko var atsaukt, un to pieraksta. Nauda virs limita, saistošas apņemšanās un neatsaucamas darbības joprojām nonāk pie jums.",
+    full: "Pilna",
+    fullName: "Strādā bez jautāšanas",
+    fullFooter:
+      "Izpilda katru komandu, sūta ziņas un izlemj bez jautāšanas, arī to, ko nevar atsaukt. Pie jums nonāk tikai izdevumi virs limita, juridiskas saistības, konta slēgšana un tas, ko drīkst darīt tikai īpašnieks. Katrs lēmums paliek ierakstīts.",
     failed: "Neizdevās saglabāt. Mēģiniet vēlreiz.",
   },
   teamPause: {
@@ -1865,6 +1869,7 @@ export const company: Translated = {
       ifMissed: "nokavētās izpildes",
       remembers: "zina savu pēdējo pārskatu",
       startsFrom: "sākas no cita rezultāta",
+      skill: "prasme, ko tā izmanto",
       check: "pārbaude pirms izpildes",
       on: "ieslēgta vai pauzēta",
     },

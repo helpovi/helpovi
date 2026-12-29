@@ -153,11 +153,10 @@ export const abilities: Translated = {
       subtitle:
         "Papildiniai iš „Hermes“ katalogo. Kiekvienas serveryje vykdo savo kodą su tokia pačia prieiga, kokią turi {{name}}.",
       search: "Ieškoti papildinių",
-      hint: "Ieškokite pagal tai, ką norite atlikti, pvz., „kalendorius“ arba „sąskaitos“.",
+      hint: "Katalogas yra anglų kalba, todėl ieškokite angliškais žodžiais, pvz., „calendar“ arba „invoice“.",
       searching: "Ieškoma…",
       searchFailed: "Šiuo metu ieškoti nepavyksta. Bandykite dar kartą.",
       noMatch: "Pagal „{{query}}“ nieko nerasta.",
-      installed: "Jau įdiegta",
       back: "Rezultatai",
       by: "Kūrėjas: {{maintainer}}",
       version: "Versija {{version}}",
@@ -171,10 +170,6 @@ export const abilities: Translated = {
       hooks_many: "Į Boto {{name}} darbą įsiterpia {{count}} vietos",
       hooks_other: "Į Boto {{name}} darbą įsiterpia {{count}} vietų",
       keys: "Reikia atskiro rakto ({{keys}}). Pridėsite jį čia, kai papildinys bus įdiegtas.",
-      knownIssues_one: "„Hermes“ nurodo {{count}} žinomą šio papildinio problemą.",
-      knownIssues_few: "„Hermes“ nurodo {{count}} žinomas šio papildinio problemas.",
-      knownIssues_many: "„Hermes“ nurodo {{count}} žinomos šio papildinio problemos.",
-      knownIssues_other: "„Hermes“ nurodo {{count}} žinomų šio papildinio problemų.",
       docs: "Skaityti, ką jis daro",
       consent:
         "Diegiant atsisiunčiamas papildinio kodas, prie „Hermes“ pridedami jam reikalingi paketai ir jis įjungiamas Botui {{name}}. „Hermes“ jį pirma patikrina ir rizikingą atmeta.",
@@ -183,6 +178,7 @@ export const abilities: Translated = {
       installedFor: "Įdiegta. {{name}} galės tuo naudotis nuo kitos žinutės.",
       installFailed:
         "Nepavyko įdiegti. Gali būti, kad „Hermes“ patikrino ir jį atmetė arba nepavyko atsisiųsti.",
+      refused: "„Hermes“ jo neįdiegė: {{reason}}",
       tooNew: "Reikia naujesnės „Hermes“ versijos, nei veikia šiame serveryje.",
       ownerOnly:
         "Papildinius įdiegti gali tik „Helpovi“ įdiegęs žmogus, nes jie vykdo kitų parašytą kodą.",
@@ -403,10 +399,6 @@ export const abilities: Translated = {
       name: "Pagalbininkai",
       description: "Dalį darbo perduoda pagalbininkams",
     },
-    kanban: {
-      name: "Lenta",
-      description: "Imasi užduočių iš lentos ir jas atnaujina",
-    },
     cronjob: {
       name: "Rutinos",
       description: "Kuria ir vykdo rutinas",
@@ -414,6 +406,10 @@ export const abilities: Translated = {
     connections: {
       name: "Jungtys",
       description: "Naudojasi jūsų prijungtomis paslaugomis ir paskyromis",
+    },
+    mobile_device: {
+      name: "Susietas telefonas",
+      description: "Naudoja susieto telefono kalendorių, priminimus, kontaktus ir buvimo vietą",
     },
     x_search: {
       name: "„X“ paieška",

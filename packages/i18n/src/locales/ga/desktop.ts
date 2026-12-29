@@ -253,9 +253,10 @@ export const desktop: Translated = {
     ask: "An bhfuil cead ag {{name}} oibriú ar an ríomhaire seo?",
     workspace: "Spás oibre: {{host}}",
     meaning:
-      "Nuair a scríobhann tú chuig an mBot seo ón aip seo, is féidir leis orduithe a rith anseo agus do chuid comhad a léamh, a athrú agus a scriosadh. Téann gach rud a léann sé chuig an spás oibre agus chuig an tsamhail AI a úsáideann an Bot. Fiafraíonn Helpovi díot uair amháin faoi gach Bot.",
+      "Nuair a scríobhann tú chuig an mBot seo ón aip seo, is féidir leis orduithe a rith anseo agus do chuid comhad a léamh, a athrú agus a scriosadh. Téann gach rud a léann sé chuig an spás oibre agus chuig an tsamhail AI a úsáideann an Bot. Fiafraíonn Helpovi uair amháin faoi gach Bot, nó ní fhiafraíonn sé arís má cheadaíonn tú gach Bot.",
     first: "An chéad ordú: {{command}}",
     allow: "Ceadaigh",
+    allowEvery: "Ceadaigh gach Bot",
     refuse: "Ná ceadaigh",
   },
   work: {
@@ -272,6 +273,7 @@ export const desktop: Translated = {
       "Ní féidir leis na Botanna atá ag {{host}} oibriú anseo. Tosaíonn an seoladh le http, agus ní chruthaíonn sé sin cén ríomhaire atá ag freagairt. Cuir an spás oibre leis arís, ach úsáid seoladh a thosaíonn le https.",
     away: "Níl {{host}} ag freagairt nó tá tú logáilte amach, agus mar sin ní féidir lena chuid Botanna aon rud a dhéanamh anseo anois.",
     unnamed: "Bot anaithnid",
+    every: "Gach Bot eile",
     allowed: "Lig don Bhot {{name}} oibriú ar an ríomhaire seo",
     ran: "Orduithe a ritheadh ó osclaíodh Helpovi",
     nothing: "Níor rith aon Bhot aon rud anseo.",

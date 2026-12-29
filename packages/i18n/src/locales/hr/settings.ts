@@ -981,6 +981,30 @@ export const settings: Translated = {
     done: "Razumijem",
     open: "Otvori",
     notes: {
+      mainBotEquips: {
+        title: "Glavni Bot oprema ostale Botove",
+        body: "Alate i prava koja im trebaju za rad daje bez pitanja, a zatim vas obavijesti. Ako želite sami odlučivati, na stranici glavnog Bota smanjite koliko daleko odlučuje sam.",
+      },
+      botPlugins: {
+        title: "Pronađite dodatke za Botove",
+        body: "Pregledajte nove alate na jednoj stranici i dajte ih svim Botovima ili samo odabranima.",
+      },
+      routineSkill: {
+        title: "Rutine slijede zapisane korake",
+        body: "Bot može zapisati kako se ponavljajući posao radi i provjerava. Svako pokretanje to slijedi, a rezultat se prema tome provjerava.",
+      },
+      workAsApp: {
+        title: "Aplikacija za posao koji traje",
+        body: "Za narudžbe, proizvode ili kupce koje prati tjednima, Bot može izraditi aplikaciju s poviješću. U početku je vidite samo vi.",
+      },
+      betterWay: {
+        title: "Botovi primjećuju kad se vrte u krug",
+        body: "U dugom poslu Bot zastane i upita se postoji li bolji način.",
+      },
+      shorterRules: {
+        title: "Pravila ostaju kratka",
+        body: "Kad je memorija uključena, Bot za memoriju noću skraćuje zajednička pravila. Povijest promjena čuva svaki raniji tekst.",
+      },
       newName: {
         title: "Novogent se sada zove Helpovi",
         body: "Promijenio se samo naziv. Vaši Botovi, razgovori, datoteke i postavke isti su. Na mobitel instalirajte aplikaciju Helpovi i prijavite se ponovno.",
@@ -1012,6 +1036,10 @@ export const settings: Translated = {
       phoneCatchesUp: {
         title: "Aplikacija na mobitelu može više",
         body: "S mobitela planirajte kartice, pokrećite rutine na događaje, upravljajte ljudima, poštom i memorijom te komentirajte datoteke.",
+      },
+      ownersRead: {
+        title: "Vlasnici mogu čitati svaki razgovor",
+        body: "Vlasnik može otvoriti ono što ljudi pišu Botovima i u grupama, ali samo čitati. Članovi i dalje vide samo vlastite razgovore i one podijeljene s njima.",
       },
       quietTopics: {
         title: "Tihe teme sklanjaju se same",
@@ -1047,7 +1075,7 @@ export const settings: Translated = {
       },
       peopleRights: {
         title: "Dajte ljudima točno ono što im treba",
-        body: "Vlasnici dolaze do svakog Bota, ali ne i do tuđih privatnih razgovora. Članu se može posebno dopustiti izrada Botova, korištenje radne mape, postavljanje proračuna ili pozivanje ljudi.",
+        body: "Vlasnici dolaze do svakog Bota. Članu se može posebno dopustiti izrada Botova, korištenje radne mape, postavljanje proračuna ili pozivanje ljudi.",
       },
       freshData: {
         title: "Zastarjeli podaci više ne prolaze nezapaženo",

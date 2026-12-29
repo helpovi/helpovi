@@ -471,6 +471,10 @@ export const company: Translated = {
     independentName: "可撤销的事都自行决定",
     independentFooter:
       "一切可撤销的事都自行决定并记录。超过上限的花费、有约束力的承诺和无法撤销的事仍会交给你。",
+    full: "完全授权",
+    fullName: "不询问直接做",
+    fullFooter:
+      "运行任何命令、发送消息和做决定都不询问，包括无法撤销的事。只有超出上限的花费、法律承诺、注销账号以及只能由所有者做的事会交给你。每项决定都有记录。",
     failed: "保存失败，请重试。",
   },
   teamPause: {
@@ -1666,6 +1670,7 @@ export const company: Translated = {
       ifMissed: "错过的运行",
       remembers: "记得上次报告",
       startsFrom: "从另一个结果开始",
+      skill: "遵循的技能",
       check: "运行前检查",
       on: "开启或暂停",
     },

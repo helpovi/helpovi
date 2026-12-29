@@ -14,6 +14,8 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Dành cho bạn",
+    suggestions_one: "{{count}} đề xuất",
+    suggestions_other: "{{count}} đề xuất",
     emptyTitle: "Không có việc nào đang chờ bạn",
     emptyBody: "Khi có Bot cần bạn quyết định hoặc trả lời, bạn sẽ thấy ở đây.",
     count_one: "{{count}} việc đang chờ bạn",

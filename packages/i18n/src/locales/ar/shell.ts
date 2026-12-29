@@ -14,6 +14,12 @@ export const shell: Translated = {
   },
   forYou: {
     title: "لك",
+    suggestions_zero: "لا اقتراحات",
+    suggestions_one: "اقتراح واحد",
+    suggestions_two: "اقتراحان",
+    suggestions_few: "{{count}} اقتراحات",
+    suggestions_many: "{{count}} اقتراحًا",
+    suggestions_other: "{{count}} اقتراح",
     emptyTitle: "لا شيء بانتظارك",
     emptyBody: "عندما يحتاج بوت إلى قرار أو إجابة منك، يظهر ذلك هنا.",
     count_zero: "لا شيء بانتظارك",
