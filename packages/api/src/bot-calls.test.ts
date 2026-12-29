@@ -228,6 +228,9 @@ test("an action allowed from now on runs as its owner in a member's turn, and in
   assert.equal((await store.db.select().from(companyAppearance))[0]?.updatedBy, owner.id);
   const work = { userId: member.id };
   await runAction(server(), { profile: ada, person: null, work }, asks);
+  // A topic several people read is the Bot's work as well, so what an owner allowed holds there.
+  const topic = { profile: ada, person: null, work: { ...work, shared: true as const } };
+  assert.equal((await runAction(server(), topic, asks)).as, 'allowed from now on by "Owner"');
   const barred = async (caller: BotCaller) => {
     const listed = z
       .object({
@@ -246,7 +249,6 @@ test("an action allowed from now on runs as its owner in a member's turn, and in
   for (const caller of [
     { profile: bora, person: member },
     { profile: ada, person: null },
-    { profile: ada, person: null, work: { ...work, shared: true as const } },
     { profile: ada, person: null, work: { ...work, outside: true as const } },
   ])
     await assert.rejects(runAction(server(), caller, asks), refused);

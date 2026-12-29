@@ -153,14 +153,14 @@ export async function standingSend(
 
 /**
  * What the turn may do, when it may use what was allowed from now on; null when it may not. A
- * person, a routine or a card has to stand behind it, and nobody else may have written its words, as
- * in a conversation several people read or in work that started outside the company.
+ * person, a routine or a card has to stand behind it, in a chat, a topic or a conversation several
+ * people read, and nobody outside the company may have written its words.
  */
 export async function standingAccess(
   source: Pick<Context, "db">,
   caller: BotCaller,
 ): Promise<Access | null> {
-  if (caller.work?.shared || caller.work?.outside) return null;
+  if (caller.work?.outside) return null;
   try {
     const access = await accessOf({ db: source.db, session: null, bot: caller });
     return access?.unasked ? null : access;
