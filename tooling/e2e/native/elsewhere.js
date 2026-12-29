@@ -13,7 +13,7 @@
 // `count` says how many decisions and cards wait for a person; `say` writes TEXT to BOT;
 // `rest` deletes BOT's routines named TEXT, which an earlier run may have left behind;
 // `often` waits for BOT's routine TEXT and runs it every minute, which only a person may choose;
-// `handOver` has BOT give bora the task TEXT for the goal, `scan` has it bring a code to scan; `room` opens a conversation of ada
+// `handOver` has BOT give bora the task TEXT for the goal and `takeBack` archives it, `scan` has it bring a code to scan; `room` opens a conversation of ada
 // and bora with nobody else; `place` puts a file at PATH that holds TEXT, or media's file FROM, and
 // `found` says where the working folder has files named TEXT; `person` reads the owner's own settings
 // and `look` changes those that LOOK names; `level` sets which notes of BOT they hear to LEVEL;
@@ -172,6 +172,11 @@ const acts = {
   },
   handOver() {
     say(`Hand it over [[scenario: hand-off ${bot("bora")}|${TEXT}|${output.goal}]]`);
+  },
+  takeBack() {
+    for (const { cards } of call("board/list").columns)
+      for (const { id, title } of cards)
+        if (title === TEXT) call("board/move", { id, to: "archived" });
   },
   scan() {
     const input = JSON.stringify({ botId: bot("bora"), mode: "spare" });

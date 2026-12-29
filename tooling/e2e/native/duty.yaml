@@ -145,3 +145,9 @@ appId: com.helpovi.bot
       text: ".*isn.t possible from where.*|.*no longer on the board.*|.*yerinden bu yapılamıyor.*|.*artık panoda değil.*"
     timeout: 20000
 - takeScreenshot: duty-refused
+# A task bora still works on takes the place of its last words on the list, which other flows read.
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: takeBack
+      TEXT: List the harbours
