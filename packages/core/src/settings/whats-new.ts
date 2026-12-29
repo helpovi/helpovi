@@ -20,6 +20,53 @@ export interface Release {
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: "0.1.2",
+    notes: [
+      {
+        id: "main-bot-equips",
+        title: "settings.whatsNew.notes.mainBotEquips.title",
+        body: "settings.whatsNew.notes.mainBotEquips.body",
+        page: null,
+      },
+      {
+        id: "owners-read",
+        title: "settings.whatsNew.notes.ownersRead.title",
+        body: "settings.whatsNew.notes.ownersRead.body",
+        page: null,
+      },
+      {
+        id: "bot-plugins",
+        title: "settings.whatsNew.notes.botPlugins.title",
+        body: "settings.whatsNew.notes.botPlugins.body",
+        page: "/company/plugins",
+      },
+      {
+        id: "routine-skill",
+        title: "settings.whatsNew.notes.routineSkill.title",
+        body: "settings.whatsNew.notes.routineSkill.body",
+        page: "/routines",
+      },
+      {
+        id: "work-as-app",
+        title: "settings.whatsNew.notes.workAsApp.title",
+        body: "settings.whatsNew.notes.workAsApp.body",
+        page: null,
+      },
+      {
+        id: "better-way",
+        title: "settings.whatsNew.notes.betterWay.title",
+        body: "settings.whatsNew.notes.betterWay.body",
+        page: null,
+      },
+      {
+        id: "shorter-rules",
+        title: "settings.whatsNew.notes.shorterRules.title",
+        body: "settings.whatsNew.notes.shorterRules.body",
+        page: "/company/rules",
+      },
+    ],
+  },
+  {
     version: "0.1.1",
     notes: [
       {
@@ -68,12 +115,6 @@ export const RELEASES: readonly Release[] = [
         id: "phone-catches-up",
         title: "settings.whatsNew.notes.phoneCatchesUp.title",
         body: "settings.whatsNew.notes.phoneCatchesUp.body",
-        page: null,
-      },
-      {
-        id: "owners-read",
-        title: "settings.whatsNew.notes.ownersRead.title",
-        body: "settings.whatsNew.notes.ownersRead.body",
         page: null,
       },
     ],

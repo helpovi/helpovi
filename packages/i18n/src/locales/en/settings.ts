@@ -954,6 +954,30 @@ export const settings = {
     done: "Got it",
     open: "Open",
     notes: {
+      mainBotEquips: {
+        title: "Your main Bot equips the other Bots",
+        body: "It gives them the tools and permissions their work needs without asking you, and tells you afterwards. To decide yourself, lower the main Bot’s level on its page.",
+      },
+      botPlugins: {
+        title: "Find plugins for your Bots",
+        body: "Browse new tools on one page and give them to every Bot or only to those you pick.",
+      },
+      routineSkill: {
+        title: "Routines follow written steps",
+        body: "A Bot can write down how repeated work is done and checked. Each run follows it, and the result is checked against it.",
+      },
+      workAsApp: {
+        title: "An app for work that goes on",
+        body: "For orders, products or customers it follows for weeks, a Bot can build an app that keeps the history. At first only you see it.",
+      },
+      betterWay: {
+        title: "Bots notice when they go in circles",
+        body: "In a long piece of work a Bot stops to ask itself whether there is a better way.",
+      },
+      shorterRules: {
+        title: "Rules stay short",
+        body: "When memory is on, the memory Bot puts shared rules in fewer words at night. The change log keeps every earlier text.",
+      },
       newName: {
         title: "Novogent is now Helpovi",
         body: "Only the name changed. Your Bots, chats, files and settings are the same. On a phone, install the Helpovi app and sign in again.",

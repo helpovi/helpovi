@@ -958,6 +958,30 @@ export const settings: Catalog["settings"] = {
     done: "Tamam",
     open: "Aç",
     notes: {
+      mainBotEquips: {
+        title: "Ana Bot’un diğer Bot’ları donatıyor",
+        body: "İşleri için gereken araçları ve izinleri sana sormadan verir, sonra haber verir. Kendin karar vermek istersen ana Bot’un sayfasında yetkisini düşür.",
+      },
+      botPlugins: {
+        title: "Bot’larına eklenti bul",
+        body: "Yeni araçlara tek sayfada göz at, her Bot’a ya da yalnız seçtiklerine ver.",
+      },
+      routineSkill: {
+        title: "Rutinler yazılı adımları izliyor",
+        body: "Bot, tekrarlanan işin nasıl yapılıp denetleneceğini yazabilir. Her çalışma bunu izler, sonuç da buna göre denetlenir.",
+      },
+      workAsApp: {
+        title: "Süren işler için uygulama",
+        body: "Bot, haftalarca izlediği sipariş, ürün ya da müşteriler için geçmişi tutan bir uygulama kurabilir. Başta onu yalnız sen görürsün.",
+      },
+      betterWay: {
+        title: "Bot’lar boşa döndüğünü fark ediyor",
+        body: "Uzayan bir işte Bot durup daha iyi bir yol olup olmadığını düşünür.",
+      },
+      shorterRules: {
+        title: "Kurallar kısa kalıyor",
+        body: "Bellek açıksa bellek Bot’u ortak kuralları geceleri kısaltır. Değişiklik kaydı önceki metinleri saklar.",
+      },
       newName: {
         title: "Novogent’in yeni adı Helpovi",
         body: "Yalnızca adı değişti. Botların, sohbetlerin, dosyaların ve ayarların aynı. Telefonda Helpovi uygulamasını kurup yeniden giriş yap.",
