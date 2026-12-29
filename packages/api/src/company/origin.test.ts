@@ -508,6 +508,7 @@ test("silence settles a question only where somebody stands behind the turn that
     about: "none",
     silence_default: "Blue",
     deadline_minutes: 60,
+    person_decides: true,
   };
   const askedIn = async (at: At) => {
     const answer = await tool("escalate", ask, at);

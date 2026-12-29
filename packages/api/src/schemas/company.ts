@@ -163,7 +163,7 @@ export const budgetValuesSchema = z.object({
 export type BudgetValues = z.infer<typeof budgetValuesSchema>;
 
 /** How far Bots decide alone, from the least to the most. */
-export const AUTONOMY_LEVELS = ["guided", "standard", "independent"] as const;
+export const AUTONOMY_LEVELS = ["guided", "standard", "independent", "full"] as const;
 export const autonomyLevelSchema = z.enum(AUTONOMY_LEVELS);
 export type AutonomyLevel = z.infer<typeof autonomyLevelSchema>;
 /** A level as the change log records it; null where none was set. */

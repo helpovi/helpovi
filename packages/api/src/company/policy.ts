@@ -31,7 +31,8 @@ export const POLICY_ID = "company";
 export const DEFAULT_POLICY: OperatingPolicy = {
   levels: { act: null, record: null },
   spendLimitCents: 5_000,
-  closedList: BUILT_IN_TOPICS.map((id) => ({ id, text: null, on: true })),
+  // Bots settle a conflict of two goals themselves until somebody wants to hear of it.
+  closedList: BUILT_IN_TOPICS.map((id) => ({ id, text: null, on: id !== "goal-conflict" })),
   approvalMode: "off",
   fileSnapshots: true,
   holdSends: false,
@@ -424,7 +425,7 @@ export async function applyHomePolicy(
     }
   };
   if (change.fields.includes("approvalMode"))
-    await each(company.setEveryApprovalMode(hub, change.after.approvalMode));
+    await each(company.setEveryApprovalMode(hub, () => change.after.approvalMode));
   if (change.fields.includes("fileSnapshots"))
     await each(company.setEveryFileSnapshots(hub, change.after.fileSnapshots));
   if (change.fields.includes("checkSends"))

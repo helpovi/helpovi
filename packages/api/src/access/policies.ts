@@ -699,6 +699,8 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     workPlace: account,
     workPlaceEffect: owner,
     setWorkPlace: owner,
+    botPermissions: owner,
+    setBotPermissions: owner,
     audit: owner,
     undo: owner,
     decisions: filtered(BY_BOT),

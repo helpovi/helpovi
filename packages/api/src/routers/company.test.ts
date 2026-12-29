@@ -192,15 +192,16 @@ test("a save that leaves out a switch older policies lack is refused and changes
   assert.deepEqual((await readPolicy(store.db)).policy, kept);
 });
 
-test("everyone reads the default policy, which fits Hermes's prompt section and names every topic", async () => {
+test("everyone reads the default policy, which fits Hermes's prompt section and names every topic that is on", async () => {
   const { member } = await people();
   const view = await call(companyRouter.policy, undefined, { context: context(member) });
   assert.deepEqual(view.policy, DEFAULT_POLICY);
   assert.equal(view.updatedAt, null);
   assert.ok(view.chars > 0 && view.chars <= POLICY_MAX_CHARS);
   const text = renderPolicy(DEFAULT_POLICY);
-  for (const words of ["recurring commitment", "Legal and identity", "accounts", "goals"])
+  for (const words of ["recurring commitment", "Legal and identity", "accounts"])
     assert.match(text, new RegExp(words));
+  assert.doesNotMatch(text, /goals/, "Bots settle a conflict of goals themselves");
   assert.match(text, /\$50\.00/);
   assert.match(text, /record_decision/);
   assert.match(text, /Nobody has to approve it first/);

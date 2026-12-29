@@ -1100,9 +1100,13 @@ export const ACTION_LINES: {
       setPolicy:
         "Read company.policy first. Send the full policy with its unchanged updatedAt to lower the spending limit, add a closed-list topic, hold messages or change advice. Only a person raises the limit, rewords what Bots decide alone or loosens the rest, on the operating policy page. On conflict, read again and reconcile the changes.",
       autonomy:
-        "Read how far the company (botId and team null), a team (its lead) or a Bot decides alone: guided, standard or independent.",
+        "Read how far the company (botId and team null), a team (its lead) or a Bot decides alone: guided, standard, independent or full.",
       setAutonomy:
-        "Set how far the company, a team or a Bot decides alone, or null to go by what stands above it. You may only make it narrower; an owner widens it on the operating policy page, the Bot's page or the organization chart.",
+        "Set how far the company, a team or a Bot decides alone, or null to go by what stands above it. The main Bot sets any level an owner's own message asks for; every other Bot may only make it narrower.",
+      botPermissions:
+        "Read every Bot's permissions: its level, and what it was allowed from now on with the id that takes each back.",
+      setBotPermissions:
+        "The main Bot's, while an owner's own message asks: set the permissions of one Bot, several or all (bots null) in one call. A level, something to allow from now on (with the owner's actions it takes) and permissions to take back. Read company.botPermissions first, and tell the owner what each Bot may do afterwards.",
       initiative:
         "Read what a Bot brings up by itself: when it speaks up (asked, matters or always; null follows the company), the text whoever manages it wrote, and what it learned from the ratings of its cards.",
       setInitiative:

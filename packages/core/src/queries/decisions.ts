@@ -372,7 +372,8 @@ export function useDecisionText({ botName, me }: { botName: NameOfBot; me: strin
       const bot = view.bot ? botName(view.bot) : null;
       if (view.kind === "reversal" && bot) return t("company.decisions.reversalOf", { bot });
       // What an owner allowed on their own, without a question of the Bot, comes from nobody else.
-      if ((view.kind === "escalation" || view.kind === "draft") && bot && !view.data?.suggested)
+      const unasked = view.data?.suggested || view.data?.given;
+      if ((view.kind === "escalation" || view.kind === "draft") && bot && !unasked)
         return t("company.decisions.from", { bot });
       return state(view);
     };

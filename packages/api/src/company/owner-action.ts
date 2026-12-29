@@ -71,6 +71,16 @@ export const NOT_IN_INPUT: ReadonlySet<string> = new Set([
   "routines.setCheck",
 ]);
 
+/**
+ * What Bots may do is widened only while an owner asks for it, so nobody allows these from now on:
+ * a Bot that held one could give itself every other.
+ */
+const NEVER_STANDING: ReadonlySet<string> = new Set([
+  "company.setAutonomy",
+  "company.setBotPermissions",
+  "company.setPolicy",
+]);
+
 /** The call an escalation row holds; null for one that only asks for an answer. */
 export function ownerActionOf(row: { data?: unknown }): OwnerAction | null {
   const data = z.object({ action: ownerActionSchema }).safeParse(row.data);
@@ -123,7 +133,9 @@ export async function standingOwners(
 ): Promise<Map<string, string>> {
   const found = new Map<string, string>();
   for (const row of await standingRows(source.db, botId, "escalation")) {
-    const actions = standingActionsOf(row).filter((name) => !found.has(name));
+    const actions = standingActionsOf(row).filter(
+      (name) => !found.has(name) && !NEVER_STANDING.has(name),
+    );
     if (actions.length === 0 || !row.settledBy) continue;
     const access = await accessFor(source, row.settledBy);
     if (!access.owner || !access.may(botId, "talk")) continue;
@@ -173,12 +185,15 @@ export async function checkStandingActions(
   botId: string,
   names: readonly string[],
 ): Promise<void> {
-  for (const name of names)
+  for (const name of names) {
     if (!(await isOwnersOnly((await allowableAction(name)).action)))
       throw new ToolRefusal(`${name}: it needs no owner, so leave it out and run it yourself.`);
+    if (NEVER_STANDING.has(name))
+      throw new ToolRefusal(`${name}: an owner asks for this each time, so leave it out.`);
+  }
   if (names.length > 0 && !(await onOwnComputer(source, botId)))
     throw new ToolRefusal(
-      "You run on another computer, so no owner's action can be allowed to you. Leave the actions out.",
+      "A Bot on another computer cannot be allowed an owner's action. Leave the actions out.",
     );
 }
 
@@ -210,7 +225,7 @@ export async function checkOwnerAction(
     throw new ToolRefusal(
       `${name}: you run on another computer, so an owner does this in Helpovi themselves. Escalate without the action and say what to do.`,
     );
-  return { standing: ownersOnly };
+  return { standing: ownersOnly && !NEVER_STANDING.has(name) };
 }
 
 /** Runs the call as the owner who allowed it, and says in one line for the Bot how it went. */

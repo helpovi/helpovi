@@ -9,6 +9,7 @@ import { hermesPeer } from "@helpovi/db/schema/installations";
 import { and, eq, isNotNull } from "drizzle-orm";
 
 import type { PolicyApplied } from "../schemas/company";
+import { applyApprovalModes } from "./approval-mode";
 import { activeBinding, BindingError, type BoundProfile } from "./bindings";
 import { budgetDesk } from "./budget";
 import { cardDesk } from "./cards";
@@ -123,7 +124,10 @@ export async function publishCompany(source: CompanySource, change?: PolicyChang
   const run = previous.catch(() => undefined).then(() => deliver(source, change));
   publishing.set(db, run);
   try {
-    return await run;
+    const applied = await run;
+    // A home writes the policy's mode to all its Bots, also to those whose level asks nobody.
+    await applyApprovalModes(source, { full: true });
+    return applied;
   } finally {
     if (publishing.get(db) === run) publishing.delete(db);
   }

@@ -291,9 +291,12 @@ export function keepNoHermesSuggestions(hub: HermesHub): Promise<string[]> {
   return forEveryBot(hub, (profile) => noHermesSuggestions(hub.api, profile));
 }
 
-/** Writes one approval mode to every Bot's Hermes setting; returns the Bots it did not reach. */
-export function setEveryApprovalMode(hub: HermesHub, mode: ApprovalMode): Promise<string[]> {
-  return forEveryBot(hub, (profile) => setApprovalMode(hub.api, profile, mode));
+/** Writes each Bot's approval mode to its Hermes setting; returns the Bots it did not reach. */
+export function setEveryApprovalMode(
+  hub: HermesHub,
+  modeOf: (profile: string) => ApprovalMode,
+): Promise<string[]> {
+  return forEveryBot(hub, (profile) => setApprovalMode(hub.api, profile, modeOf(profile)));
 }
 
 /** Turns every Bot's file snapshots on or off; returns the Bots it did not reach. */

@@ -153,6 +153,8 @@ export const escalationArgs = z
       .max(60 * 24 * 30),
     card_id: z.string().trim().regex(kanban.CARD_ID).optional(),
     amount: decisionAmountSchema.optional(),
+    /** Somebody said that this one is theirs to decide, so no level leaves it to the Bot. */
+    person_decides: z.boolean().optional(),
     /** Only an owner of the installation answers it; the answer gives the Bot none of their rights. */
     for_owner: z.boolean().optional(),
     /** One of Helpovi's actions with its input, which runs once as the owner who allows it. */
@@ -1015,7 +1017,7 @@ function lastingText(row: Row): string {
 
 /** When a Bot may use what was allowed from now on (`standingAccess`). */
 const LASTS =
-  "This holds in turns a person, a routine or a card stands behind, until somebody takes it back; in a conversation several people read, or in work that started outside the company, ask as before.";
+  "This holds in turns a person, a routine or a card stands behind, until somebody takes it back; in work that started outside the company, ask as before.";
 
 /**
  * The turn that brings a settled decision to its Bot, in English as all Bot-facing text. What people
@@ -1097,6 +1099,8 @@ function turnText(
     return `${mark}\n${who} answered your escalation ${title} in their own words instead of picking one of your options: ${note}.\nCarry on with the work on that basis.`;
   if (row.data?.suggested)
     return `${mark}\n${who} took what you recommended on ${title} and on the questions like it before, so you now decide them, whether you would escalate them or ask them in a chat.${lastingText(row)} Nothing has to be done now.`;
+  if (row.data?.given)
+    return `${mark}\n${who} allowed you something from now on, without a question of yours.${lastingText(row)} Nothing has to be done now.`;
   const action = outcome && ownerActionOf(row);
   if (action && gaveStanding(row))
     return `${mark}\n${who} allowed your escalation ${title}, and Helpovi made the call ${action.name} once with the input you recorded.${said} ${outcome} Do not make that call again. They also allowed you the action ${action.name} from now on: run it yourself with run_helpovi_action, without escalating.${lastingText(row) || ` ${LASTS}`} Carry on with the work on that basis.`;
@@ -1754,6 +1758,40 @@ export class DecisionDesk extends CompanyDesk {
       .onConflictDoNothing({ target: [decision.botId, decision.sourceEvent] })
       .returning({ id: decision.id });
     if (given) this.afterSettled(given.id);
+  }
+
+  /** Leaves something to each of `botIds` from now on, as an owner asked; `reverse` ends each one. */
+  async allowLasting(
+    ownerId: string,
+    botIds: readonly string[],
+    {
+      covers,
+      actions,
+      each,
+      days,
+    }: Pick<Lasting, "covers" | "actions" | "days"> & { each?: Lasting["each"] | undefined },
+  ): Promise<void> {
+    const now = new Date(this.now());
+    const lasting: Lasting = { covers, actions, each: each ?? null, days };
+    const rows = botIds.map((botId): typeof decision.$inferInsert => ({
+      id: newId(),
+      kind: "escalation",
+      actorKind: "person",
+      actorId: ownerId,
+      botId,
+      title: covers.slice(0, 200),
+      options: [{ id: FROM_NOW_ON, label: covers }],
+      choice: FROM_NOW_ON,
+      status: "settled",
+      settledByKind: "person",
+      settledBy: ownerId,
+      settledAt: now,
+      createdAt: now,
+      data: { lasting, given: true, ...(actions.length > 0 ? { forOwner: true } : {}) },
+    }));
+    if (rows.length === 0) return;
+    await this.db.insert(decision).values(rows);
+    for (const { id } of rows) this.afterSettled(id);
   }
 
   /**

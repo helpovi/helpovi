@@ -509,6 +509,10 @@ export const company = {
     independentName: "Decides everything that can be undone",
     independentFooter:
       "Decides everything that can be undone and records it. Money above the limit, binding commitments and what can’t be undone still come to you.",
+    full: "Full",
+    fullName: "Works without asking",
+    fullFooter:
+      "Runs every command, sends messages and decides without asking, also what can’t be undone. Only money above the limit, legal commitments, closing an account and what only an owner may do come to you. Every decision stays on record.",
     failed: "This could not be saved. Try again.",
   },
   teamPause: {

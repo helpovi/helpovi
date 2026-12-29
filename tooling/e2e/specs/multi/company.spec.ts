@@ -305,6 +305,7 @@ test("namesakes share a goal, survive a lost connection and retire one installat
       recommendation: "1",
       cost_of_waiting: "Pause the test",
       silence_default: "2",
+      person_decides: true,
       deadline_minutes: 30,
     });
     await expect.poll(state, { timeout: 30_000 }).toBe("offline");

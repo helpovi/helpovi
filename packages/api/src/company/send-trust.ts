@@ -13,8 +13,7 @@ import {
   type SendSuggestion,
   type SendTrust,
 } from "../schemas/send-trust";
-import { autonomyOf } from "./autonomy";
-import { readPolicy } from "./policy";
+import { sendsAtOnce } from "./autonomy";
 import { standingSend } from "./standing-permissions";
 
 // What people did with held drafts, counted by Bot and way of sending, and the one change the
@@ -164,7 +163,6 @@ export async function readSendTrust(
   }
   const counts: SendCount[] = [];
   const suggestions: SendSuggestion[] = [];
-  const holding = (await readPolicy(db)).policy.holdSends;
   const left = await db
     .select()
     .from(sendTrustLeft)
@@ -187,8 +185,7 @@ export async function readSendTrust(
     if (left.some((each) => each.botId === botId && each.way === way)) continue;
     const suggestion = await suggestionFor(db, drafts, now);
     // Where nothing is held, there is nothing to let go.
-    if (suggestion?.kind === "allow" && !holding && (await autonomyOf(db, botId)) !== "guided")
-      continue;
+    if (suggestion?.kind === "allow" && (await sendsAtOnce(db, botId))) continue;
     if (suggestion) suggestions.push(suggestion);
   }
   const decided = (each: SendCount) => each.unchanged + each.changed + each.cancelled;

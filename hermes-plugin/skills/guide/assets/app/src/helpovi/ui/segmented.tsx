@@ -73,7 +73,7 @@ export function Segmented<T extends string>({
               aria-label={option.name}
               className="sr-only"
             />
-            <span aria-hidden className="truncate px-3">
+            <span aria-hidden className={cn("truncate", options.length > 3 ? "px-1" : "px-3")}>
               {option.label}
             </span>
           </label>

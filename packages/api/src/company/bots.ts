@@ -6,6 +6,7 @@ import { relinkPlugins } from "@helpovi/hermes/plugin-links";
 import { RemoteHome } from "./remote";
 import { discoverBots } from "./identity";
 import { joinMemory } from "../memory/setup";
+import { approvalModeOf } from "./approval-mode";
 import { BindingError, type BoundProfile } from "./bindings";
 import { budgetDesk, budgetHermes } from "./budget";
 import { acknowledgedBot, publishCompany } from "./delivery";
@@ -91,7 +92,7 @@ export async function joinCompany(
   const { result, binding } = await runProfile(source, bot.botId, {
     op: "join",
     reviewer: reviewer?.profile.name ?? null,
-    approvalMode: policy.approvalMode,
+    approvalMode: await approvalModeOf(db, bot.botId),
     fileSnapshots: policy.fileSnapshots,
     ...(original?.installationId === home.id
       ? { duplicateOf: { name: original.profile.name, proof: original.proof } }

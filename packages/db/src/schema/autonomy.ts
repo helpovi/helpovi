@@ -6,6 +6,6 @@ import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
  */
 export const autonomy = sqliteTable("autonomy", {
   id: text("id").primaryKey(),
-  level: text("level", { enum: ["guided", "standard", "independent"] }).notNull(),
+  level: text("level", { enum: ["guided", "standard", "independent", "full"] }).notNull(),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
 });

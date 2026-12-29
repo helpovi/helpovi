@@ -47,7 +47,15 @@ import { requireApart } from "../company/apart";
 import { joinCompany, joinFailed } from "../company/bots";
 import { budgetDesk } from "../company/budget";
 import { workLimitDesk } from "../company/work-limits";
+import { applyApprovalModes } from "../company/approval-mode";
 import { readAutonomy, setAutonomy } from "../company/autonomy";
+import {
+  MAIN_BOT_ONLY,
+  mayWiden,
+  readBotPermissions,
+  setBotPermissions,
+} from "../company/bot-permissions";
+import { ToolRefusal } from "../company/desk";
 import { readInitiative, setInitiative } from "../company/initiative";
 import {
   autonomySchema,
@@ -55,6 +63,7 @@ import {
   setAutonomyInputSchema,
   type AutonomyScope,
 } from "../schemas/autonomy";
+import { botPermissionsSchema, setBotPermissionsInputSchema } from "../schemas/bot-permissions";
 import { initiativeSchema, setInitiativeInputSchema } from "../schemas/initiative";
 import { datasetDesk } from "../company/data";
 import { goalDesk } from "../company/goals";
@@ -336,12 +345,38 @@ export const companyRouter = {
     .output(autonomySchema)
     .handler(async ({ context, input: { scope, level } }) => {
       requireScope(context.access, scope);
-      await setAutonomy(context.db, context.actor, scope, level).catch((error: unknown) => {
-        if (error instanceof ApprovalsNeedAPerson)
-          throw new ORPCError("FORBIDDEN", { message: error.message });
-        throw error;
-      });
+      const asked = await mayWiden(context, context.actor, context.access);
+      await setAutonomy(context.db, context.actor, scope, level, { asked }).catch(
+        (error: unknown) => {
+          if (error instanceof ApprovalsNeedAPerson)
+            throw new ORPCError("FORBIDDEN", { message: MAIN_BOT_ONLY });
+          throw error;
+        },
+      );
+      await applyApprovalModes(context);
       return readAutonomy(context.db, scope);
+    }),
+
+  /** What every Bot may do without asking: its level and what was allowed it from now on. */
+  botPermissions: superadminProcedure
+    .output(z.array(botPermissionsSchema))
+    .handler(({ context }) => readBotPermissions(context)),
+
+  /** Changes what one, several or all Bots may do without asking; answers as `botPermissions`. */
+  setBotPermissions: superadminProcedure
+    .input(setBotPermissionsInputSchema)
+    .output(z.array(botPermissionsSchema))
+    .handler(async ({ context, input }) => {
+      if (!(await mayWiden(context, context.actor, context.access)))
+        throw new ORPCError("FORBIDDEN", { message: MAIN_BOT_ONLY });
+      await setBotPermissions(context, context.actor, context.person.id, input).catch(
+        (error: unknown) => {
+          if (error instanceof ToolRefusal)
+            throw new ORPCError("BAD_REQUEST", { message: error.message });
+          throw error;
+        },
+      );
+      return readBotPermissions(context);
     }),
 
   /** What a Bot brings up by itself: its own setting and text, and what it learned from ratings. */
@@ -716,11 +751,11 @@ export const companyRouter = {
         await budgetDesk(context).applyTeamPauses();
         return { subject: undone.subject };
       }
-      if (
-        undone.subject === "autonomy" ||
-        undone.subject === "initiative" ||
-        undone.subject === "workKind"
-      )
+      if (undone.subject === "autonomy") {
+        await applyApprovalModes(context);
+        return { subject: undone.subject };
+      }
+      if (undone.subject === "initiative" || undone.subject === "workKind")
         return { subject: undone.subject };
       if (undone.subject === "dataset") {
         datasetDesk(context).settled();

@@ -11,13 +11,15 @@ import {
 } from "../schemas/autonomy";
 import { ruleIdOf, scopeOfRule } from "./budget";
 import { reportingLines, teamsOf } from "./organization";
-import { ApprovalsNeedAPerson } from "./policy";
+import { ApprovalsNeedAPerson, readPolicy } from "./policy";
 
 // How far Bots decide alone (ADR-004). The operating policy says it for everyone; a level narrows or
 // widens it for the company, a team or one Bot, and the nearest one holds.
 
 type Reader = Pick<Database, "select">;
 interface WriteOptions {
+  /** An owner asked for exactly this level in their own message, so a Bot may write a wider one. */
+  asked?: boolean;
   undoes?: string | null;
   partOf?: string | null;
   now?: number;
@@ -55,12 +57,17 @@ export async function writeAutonomyIn(
   actor: Actor,
   scope: AutonomyScope,
   level: AutonomyLevel | null,
-  { undoes = null, partOf = null, now }: WriteOptions = {},
+  { asked = false, undoes = null, partOf = null, now }: WriteOptions = {},
 ): Promise<void> {
   const { own, inherited } = await readAutonomy(tx, scope);
   if (own === level) return;
   // A Bot moves a team's level only with the team, which a person's hand-over does.
-  if (actor.kind === "bot" && !partOf && reach(level ?? inherited) > reach(own ?? inherited))
+  if (
+    actor.kind === "bot" &&
+    !asked &&
+    !partOf &&
+    reach(level ?? inherited) > reach(own ?? inherited)
+  )
     throw new ApprovalsNeedAPerson();
   const id = ruleIdOf(scope);
   const at = await entryMoment(tx, now);
@@ -87,8 +94,38 @@ export const setAutonomy = (
   actor: Actor,
   scope: AutonomyScope,
   level: AutonomyLevel | null,
+  options: Pick<WriteOptions, "asked"> = {},
 ): Promise<void> =>
-  db.transaction((tx) => writeAutonomyIn(tx, actor, scope, level), { behavior: "immediate" });
+  db.transaction((tx) => writeAutonomyIn(tx, actor, scope, level, options), {
+    behavior: "immediate",
+  });
+
+/**
+ * One level for many: for each Bot of `bots`, or with null for the whole company, where every level
+ * of a team or a Bot goes, so that none keeps a Bot on another one. All of it or nothing.
+ */
+export const setAutonomyOf = (
+  db: Database,
+  actor: Actor,
+  bots: readonly string[] | null,
+  level: AutonomyLevel | null,
+  options: Pick<WriteOptions, "asked"> = {},
+): Promise<void> =>
+  db.transaction(
+    async (tx) => {
+      if (bots) {
+        for (const botId of bots)
+          await writeAutonomyIn(tx, actor, { botId, team: null }, level, options);
+        return;
+      }
+      // The company's own first: a level taken away is then measured against the new one.
+      await writeAutonomyIn(tx, actor, COMPANY, level, options);
+      for (const { id } of await tx.select({ id: autonomy.id }).from(autonomy))
+        if (id !== ruleIdOf(COMPANY))
+          await writeAutonomyIn(tx, actor, scopeOfRule(id), null, options);
+    },
+    { behavior: "immediate" },
+  );
 
 /** Puts back what an entry replaced, as a change of its own that names it. */
 export const restoreAutonomyIn = (
@@ -104,10 +141,51 @@ export const restoreAutonomyIn = (
 export const STILL_A_PERSONS =
   "money above the limit or that recurs, a signature or a statement that binds, what could lock or close an account, and what cannot be taken back";
 
+/** Whether the Bot's messages to people outside go out without waiting as a draft. */
+export async function sendsAtOnce(db: Database, botId: string): Promise<boolean> {
+  const level = await autonomyOf(db, botId);
+  return level === "full" || (level !== "guided" && !(await readPolicy(db)).policy.holdSends);
+}
+
+/** What a person still decides for a Bot with full access. */
+export const NEVER_ALONE =
+  "money above the limit or that recurs, a signature or a statement that binds, and what could lock or close an account";
+
+/** What a level leaves to the Bot of what `escalate` can be about. The rest goes to a person. */
+const LEFT: Record<AutonomyLevel, readonly string[]> = {
+  guided: [],
+  standard: ["none"],
+  independent: ["none", "sending", "goal-conflict"],
+  full: ["none", "sending", "goal-conflict", "deleting", "access", "other"],
+};
+
+/**
+ * Whether the Bot decides this itself instead of asking, by its level. A question somebody kept for
+ * themselves, one with a sum and one about what only an owner may do always reach a person.
+ */
+export function leftToBot(
+  level: AutonomyLevel,
+  asked: {
+    about?: string | undefined;
+    amount?: { value: number } | undefined;
+    kept?: boolean | undefined;
+    forOwner: boolean;
+  },
+): boolean {
+  if (asked.kept || asked.forOwner || (asked.amount?.value ?? 0) > 0) return false;
+  // Left out, it may be about anything, which only full access covers.
+  return LEFT[level].includes(asked.about ?? "other");
+}
+
+/** What a Bot hears that brought a question its level leaves to it. */
+export const DECIDE_IT =
+  "Nobody was asked: this one is yours to decide at your level. Take what you recommend, record it with record_decision when others will notice it, and carry on. Only when somebody said that they want to decide this themselves, escalate it again with person_decides true.";
+
 /** What a Bot is told of its level. The policy it reads each session already says the usual one. */
 export const AUTONOMY_NOTE: Record<AutonomyLevel, string | null> = {
   guided:
     "How far you decide alone: you work guided, which narrows the operating policy. What can be undone inside your own work you do without asking. What other people or Bots will notice you first put to the Bot you report to, with `ask_teammate`, and it settles it at once; with no Bot above you, use `escalate`. Spend no money without a person. A message to someone outside waits as a draft until a person sends it. Go on with everything else meanwhile.",
   standard: null,
   independent: `How far you decide alone: an owner has you work independently, which widens the operating policy. Whatever can be undone you decide and do yourself, also on a topic of the closed list, and record it with \`record_decision\`. Only these still go to a person: ${STILL_A_PERSONS}. Ask nobody about anything else, and settle what other Bots bring you the same way.`,
+  full: `How far you decide alone: an owner gave you full access, which widens the operating policy. Decide and do everything the work takes yourself, also what cannot be taken back and what is on the closed list, and record what others will notice with \`record_decision\`. Before something that cannot be taken back, check that it is what the work asks for and keep a copy where one can be made. Only these still go to a person: ${NEVER_ALONE}. It changes nothing about whose rights a turn has: a call that is refused stays refused.`,
 };

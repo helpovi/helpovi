@@ -511,6 +511,8 @@ function scenario(
         recommendation: options[0],
         cost_of_waiting: cost || "The site goes down when the plan ends.",
         about: sum ? "spending" : "none",
+        // A Bot decides what is about nothing itself, unless somebody kept the question.
+        person_decides: true,
         ...(name === "escalate" ? { silence_default: options.at(-1) } : {}),
         deadline_minutes: Number(minutes) || 60,
         ...(card ? { card_id: card } : {}),

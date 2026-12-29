@@ -1,0 +1,104 @@
+import assert from "node:assert/strict";
+import { afterEach, beforeEach, test } from "node:test";
+
+import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
+import { HermesHub } from "@helpovi/hermes";
+
+import { accessFor } from "../access/access";
+import { testPerson } from "../access/access.fixtures";
+import { autonomyOf, leftToBot, readAutonomy, setAutonomy } from "./autonomy";
+import { mayWiden, readBotPermissions, setBotPermissions } from "./bot-permissions";
+import { ToolRefusal } from "./desk";
+import { botIdOf } from "./identity";
+import { bindTestProfiles } from "./identity.fixtures";
+import { checkStandingActions, standingOwner } from "./owner-action";
+
+let store: TestDatabase;
+let hub: HermesHub;
+let main: string;
+let ada: string;
+let bora: string;
+beforeEach(async () => {
+  store = createTestDatabase();
+  hub = new HermesHub({ install: { home: "unused", bin: "unused", agentDir: "unused" } });
+  await bindTestProfiles(store.db, hub, ["default", "ada", "bora"]);
+  [main, ada, bora] = ["default", "ada", "bora"].map((name) => botIdOf(hub, name)) as [
+    string,
+    string,
+    string,
+  ];
+  await testPerson(store.db, "boss", { owner: true, on: [main, ada, bora] });
+});
+afterEach(async () => {
+  await hub.close();
+  store.close();
+});
+
+const source = () => ({ db: store.db, hermes: async () => hub });
+const byMain = () => ({ kind: "bot", id: main }) as const;
+const levels = async () =>
+  Object.fromEntries(
+    (await readBotPermissions(source())).map((bot) => [bot.botId, bot.own ?? bot.inherited]),
+  );
+
+test("the main Bot sets every Bot at once and one by one, and takes a permission back", async () => {
+  await setAutonomy(store.db, { kind: "person", id: "boss" }, { botId: ada, team: null }, "guided");
+  await setBotPermissions(source(), byMain(), "boss", { bots: null, level: "full" });
+  assert.deepEqual(await levels(), { [main]: "full", [ada]: "full", [bora]: "full" });
+  assert.equal((await readAutonomy(store.db, { botId: ada, team: null })).own, null);
+
+  const action = "company.setAppearance";
+  await setBotPermissions(source(), byMain(), "boss", {
+    bots: [bora],
+    level: "standard",
+    allow: { covers: "Changing the company's colour", actions: [action], days: 365 },
+  });
+  assert.deepEqual(await levels(), { [main]: "full", [ada]: "full", [bora]: "standard" });
+  assert.equal(await standingOwner(source(), bora, action), "boss");
+  assert.equal(await standingOwner(source(), ada, action), null);
+
+  const given = (await readBotPermissions(source())).find(({ botId }) => botId === bora);
+  const [permission] = given?.standing ?? [];
+  assert.deepEqual(permission?.actions, [action]);
+  await setBotPermissions(source(), byMain(), "boss", {
+    bots: [bora],
+    takeBack: [permission?.id ?? ""],
+  });
+  assert.equal(await standingOwner(source(), bora, action), null);
+});
+
+test("nothing is written when one part cannot be, and no Bot is allowed to widen from now on", async () => {
+  const never = "company.setBotPermissions";
+  await assert.rejects(
+    setBotPermissions(source(), byMain(), "boss", {
+      bots: [ada],
+      level: "full",
+      allow: { covers: "Setting every permission", actions: [never], days: 1 },
+    }),
+    ToolRefusal,
+  );
+  assert.equal(await autonomyOf(store.db, ada), "standard");
+  await assert.rejects(checkStandingActions(source(), ada, ["company.setAutonomy"]), ToolRefusal);
+});
+
+test("only an owner or the main Bot in an owner's turn widens", async () => {
+  await testPerson(store.db, "member", { on: [main, ada] });
+  const owner = await accessFor(source(), "boss");
+  const member = await accessFor(source(), "member");
+  assert.equal(await mayWiden(source(), byMain(), owner), true);
+  assert.equal(await mayWiden(source(), { kind: "bot", id: ada }, owner), false);
+  assert.equal(await mayWiden(source(), byMain(), member), false);
+});
+
+test("a level leaves the Bot its questions, never one with a sum, an owner's or one a person kept", () => {
+  const plain = { forOwner: false };
+  assert.equal(leftToBot("guided", { ...plain, about: "none" }), false);
+  assert.equal(leftToBot("standard", { ...plain, about: "none" }), true);
+  assert.equal(leftToBot("standard", { ...plain, about: "sending" }), false);
+  assert.equal(leftToBot("full", { ...plain, about: "deleting" }), true);
+  for (const about of ["spending", "legal", "account-health"])
+    assert.equal(leftToBot("full", { ...plain, about }), false);
+  assert.equal(leftToBot("full", { ...plain, about: "none", kept: true }), false);
+  assert.equal(leftToBot("full", { ...plain, about: "none", amount: { value: 5 } }), false);
+  assert.equal(leftToBot("full", { about: "none", forOwner: true }), false);
+});

@@ -66,7 +66,7 @@ export function Segmented<T extends string>({
             accessibilityState={{ checked }}
             hitSlop={{ top: inset, bottom: inset }}
             onPress={() => onChange(option.value)}
-            className={`min-h-control-md items-center justify-center px-2 py-1 ${
+            className={`min-h-control-md items-center justify-center py-1 ${options.length > 3 ? "px-0.5" : "px-2"} ${
               !large
                 ? "flex-1"
                 : !checked

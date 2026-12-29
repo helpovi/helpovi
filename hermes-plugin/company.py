@@ -189,6 +189,10 @@ ESCALATE = {
                 "description": "The Kanban card the decision holds, when the work is a card; it waits, parked, until the answer.",
             },
             "amount": AMOUNT,
+            "person_decides": {
+                "type": "boolean",
+                "description": "True only when somebody said that they want to decide this one themselves. Helpovi hands back what your level leaves to you, but never such a question.",
+            },
             "for_owner": {
                 "type": "boolean",
                 "description": "True when only an owner of the installation may allow it, such as an install another person asked for. Only an owner answers, and the answer gives you none of their rights, so name the action and its input to have it run.",

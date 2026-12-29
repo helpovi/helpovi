@@ -1,8 +1,13 @@
 import type { Database } from "@helpovi/db";
+import { botBinding, hermesInstallation } from "@helpovi/db/schema/installations";
 import { company, groups, passedWhenOff, type HermesHub } from "@helpovi/hermes";
 
+import { and, eq, isNull } from "drizzle-orm";
+
 import type { Ask } from "../schemas/chat";
+import type { ApprovalMode } from "../schemas/company";
 import type { GroupApproval } from "../schemas/groups";
+import { autonomyOf } from "./autonomy";
 import { BindingError } from "./bindings";
 import { runChatAt } from "./chat-dispatch";
 import type { CompanySource } from "./installations";
@@ -12,8 +17,51 @@ import { inRoom } from "./rooms";
 
 const APPLY_EVERY_MS = 5 * 60_000;
 
+/** How the Bot's Hermes asks before a risky step: never with full access, else as the policy says. */
+export async function approvalModeOf(db: Database, botId: string): Promise<ApprovalMode> {
+  const { approvalMode } = (await readPolicy(db)).policy;
+  return approvalMode === "off" || (await autonomyOf(db, botId)) === "full" ? "off" : approvalMode;
+}
+
 /**
- * Keeps the policy's approval mode in every Bot of this computer. Hermes asks on its own where a
+ * Gives every Bot, on whichever computer, the approval mode of its level. For after a level changed
+ * or, with `full` for the Bots with full access alone, after the policy's mode was written to all. A
+ * Bot that cannot be reached gets it from `followApprovalMode` or at its next ask.
+ */
+export async function applyApprovalModes(
+  source: CompanySource,
+  { full = false }: { full?: boolean } = {},
+): Promise<void> {
+  const { db } = source;
+  // Every level asks nobody then, and the policy itself wrote that.
+  if (await asksNobody(db)) return;
+  const bots = await db
+    .select({ botId: botBinding.botId })
+    .from(botBinding)
+    .where(isNull(botBinding.retiredAt));
+  await Promise.allSettled(
+    bots.map(async ({ botId }) => {
+      const mode = await approvalModeOf(db, botId);
+      if (!full || mode === "off") await runProfile(source, botId, { op: "approvalMode", mode });
+    }),
+  );
+}
+
+/** The approval mode of each Bot of the company's own computer that is not the policy's, by profile. */
+async function ownModes(db: Database): Promise<ReadonlyMap<string, ApprovalMode>> {
+  if (await asksNobody(db)) return new Map();
+  const bots = await db
+    .select({ botId: botBinding.botId, profile: botBinding.profile })
+    .from(botBinding)
+    .innerJoin(hermesInstallation, eq(hermesInstallation.id, botBinding.installationId))
+    .where(and(isNull(botBinding.retiredAt), eq(hermesInstallation.primary, true)));
+  const modes = new Map<string, ApprovalMode>();
+  for (const { botId, profile } of bots) modes.set(profile, await approvalModeOf(db, botId));
+  return modes;
+}
+
+/**
+ * Keeps the policy's approval mode, or the one of its level, in every Bot of this computer. Hermes asks on its own where a
  * profile has none, and a Bot brought in with the plugin on, or changed in Hermes, has none or another.
  */
 export function followApprovalMode(
@@ -27,7 +75,10 @@ export function followApprovalMode(
     if (now() < next) return;
     next = now() + APPLY_EVERY_MS;
     const { policy } = await readPolicy(db);
-    const unreached = (await company.setEveryApprovalMode(hub, policy.approvalMode)).join(", ");
+    const modes = await ownModes(db);
+    const unreached = (
+      await company.setEveryApprovalMode(hub, (name) => modes.get(name) ?? policy.approvalMode)
+    ).join(", ");
     if (unreached && unreached !== told)
       log(`company: the approval mode did not reach ${unreached}`);
     told = unreached;
@@ -38,8 +89,8 @@ const asksNobody = async (db: Database): Promise<boolean> =>
   (await readPolicy(db)).policy.approvalMode === "off";
 
 /**
- * Lets an approval through that Hermes asked for although the policy asks nobody, and gives the Bot
- * the policy's mode again. False for an ask that stays with a person: Hermes asks for a saved card,
+ * Lets an approval through that Hermes asked for although the policy or the Bot's level asks nobody,
+ * and gives the Bot that mode again. False for an ask that stays with a person: Hermes asks for a saved card,
  * a connector's own question or a call past a spend limit whatever the mode is.
  */
 export async function settleByPolicy(
@@ -49,7 +100,7 @@ export async function settleByPolicy(
 ): Promise<boolean> {
   if (ask.kind !== "approval" || (ask.target !== "command" && ask.target !== "screen"))
     return false;
-  if (!(await asksNobody(source.db))) return false;
+  if ((await approvalModeOf(source.db, botId)) !== "off") return false;
   await runProfile(source, botId, { op: "approvalMode", mode: "off" }).catch(() => undefined);
   if (!passedWhenOff(ask)) return false;
   const target = await locateProfile(source, botId);
@@ -78,7 +129,8 @@ export async function settleGroupByPolicy(
   groupId: string,
   approval: GroupApproval,
 ): Promise<boolean> {
-  if (!passedWhenOff(approval) || !(await asksNobody(source.db))) return false;
+  if (!passedWhenOff(approval) || (await approvalModeOf(source.db, approval.botId)) !== "off")
+    return false;
   const hub = await source.hermes();
   const state = await inRoom(() => groups.roomState(hub, groupId));
   return answerGroupApproval(hub, state, approval.id, "once");

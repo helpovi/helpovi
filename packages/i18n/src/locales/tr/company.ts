@@ -507,6 +507,10 @@ export const company: Catalog["company"] = {
     independentName: "Geri alınabilen her şeye karar verir",
     independentFooter:
       "Geri alınabilen her şeye karar verir ve kaydeder. Limiti aşan harcama, bağlayıcı sözler ve geri alınamayan işler yine sana gelir.",
+    full: "Tam yetki",
+    fullName: "Sormadan çalışır",
+    fullFooter:
+      "Geri alınamayanlar dahil her komutu çalıştırır, mesajları gönderir ve sormadan karar verir. Sana yalnızca limiti aşan harcama, hukuki taahhütler, hesap kapatma ve yalnızca bir sahibin yapabileceği işler gelir. Her karar kayıtta kalır.",
     failed: "Kaydedilemedi. Yeniden dene.",
   },
   teamPause: {

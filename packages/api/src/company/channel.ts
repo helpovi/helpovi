@@ -98,8 +98,7 @@ import { goalDesk, reportArgs } from "./goals";
 import { assignCall, assignParts } from "./work-plans";
 import { directoryArgs, organizationDesk } from "./organization";
 import { pageProofs } from "./page-proofs";
-import { autonomyOf } from "./autonomy";
-import { readPolicy } from "./policy";
+import { autonomyOf, DECIDE_IT, leftToBot, sendsAtOnce } from "./autonomy";
 import {
   checkReply,
   replyArgs,
@@ -814,12 +813,26 @@ async function runTool(
       return desk.record(profile, { ...call.args, ...(await origin(call.args.card_id)) });
     }
     // The answer goes to the card as words its Bot works on.
-    case "escalate":
+    case "escalate": {
+      const from = await origin(call.args.card_id, "steer");
+      const { about, amount, person_decides: kept, from_now_on } = call.args;
+      // A question that somebody outside may have worded is a person's at every level.
+      if (
+        !(await wordsMayBeOutside()) &&
+        leftToBot(await autonomyOf(options.db, profile), {
+          about,
+          amount: amount ?? from_now_on?.each,
+          kept,
+          forOwner: Boolean(call.args.action || call.args.for_owner || from_now_on?.actions.length),
+        })
+      )
+        return { waiting: false, message: DECIDE_IT };
       return desk.escalate(profile, {
         ...call.args,
-        ...(await origin(call.args.card_id, "steer")),
+        ...from,
         outside: await wordsMayBeOutside(),
       });
+    }
     case "report_metric":
       await requireAsked(options, await caller());
       return goalDesk(options).report(profile, call.args);
@@ -853,10 +866,7 @@ async function runTool(
       // Words somebody outside may have written never send a message by themselves, and a turn
       // nobody is known to stand behind may hold such words.
       const asked = asking.person !== null || (asking.work && !asking.work.outside);
-      const open =
-        asked === true &&
-        !(await readPolicy(options.db)).policy.holdSends &&
-        (await autonomyOf(options.db, profile)) !== "guided";
+      const open = asked === true && (await sendsAtOnce(options.db, profile));
       return desk.holdSend(profile, call.args, {
         ...(await heldFor()),
         standing,
