@@ -1,7 +1,9 @@
 import { randomBytes } from "node:crypto";
 
 import { createBot, rpc } from "../../src/account.ts";
-import { expect, test } from "../../src/test.ts";
+import { useDevelopmentBots, expect, test } from "../../src/test.ts";
+
+const fixtures = useDevelopmentBots();
 
 // What a person finds again in a long chat: a conversation set back to unread keeps its dot on every
 // device until it is opened, and a message comes back under For you at the time they asked for. Their own messages and the
@@ -128,13 +130,14 @@ test("a reply that ends in a topic nobody looks at marks it, and the Bot's row o
   await page.locator("#composer").fill("[[scenario: long]]", { timeout: 60_000 });
   await page.keyboard.press("Enter");
   await expect(page.getByRole("log").locator("article").last()).toBeVisible({ timeout: 60_000 });
-  await page.goto("/bots");
-  const row = page.locator(`[data-roster-link="${botId}"]`).first();
+  // Another Bot's chat has the list of Bots beside it.
+  await page.goto(`/bots/${fixtures.bora}`);
+  const row = page.locator(`[data-roster-link="${botId}"]:visible`).first();
   await expect(row).toHaveAttribute("href", new RegExp(`topic=${topic}`), { timeout: 90_000 });
   await row.click();
   await expect(page).toHaveURL(new RegExp(`topic=${topic}`));
   await expect(page.locator("#composer")).toBeVisible({ timeout: 60_000 });
-  await page.goto("/bots");
+  await page.goto(`/bots/${fixtures.bora}`);
   await expect(row).toBeVisible({ timeout: 60_000 });
   await expect(row, "an opened topic no longer leads").not.toHaveAttribute(
     "href",

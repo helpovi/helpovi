@@ -22,6 +22,15 @@ const NAME = `smoke-clicks-${randomBytes(3).toString("hex")}`;
 const inside = (frame: Locator) => frame.contentFrame().locator("iframe").contentFrame();
 const log = (page: Page) => page.getByRole("log");
 
+/** The report of a page drawn with this problem; an earlier reply of the chat reports its own. */
+const drawnWith = (page: Page, problem: string) =>
+  page.waitForRequest(
+    (request) =>
+      request.url().endsWith("/rpc/pages/drawn") &&
+      (request.postData() ?? "").includes(`"kind":"${problem}"`),
+    { timeout: 120_000 },
+  );
+
 const view = {
   name: NAME,
   title: "Clicks",
@@ -54,9 +63,7 @@ test("a page that draws nothing says so in the chat, offers a fix and tells the 
     cookies,
   );
   await settleChat(page, fixtures.bora);
-  const measured = page.waitForRequest((request) => request.url().endsWith("/rpc/pages/drawn"), {
-    timeout: 120_000,
-  });
+  const measured = drawnWith(page, "empty");
   const asked = `blank ${name}`;
   await page.locator("#composer").fill(`${asked}\n\n\`\`\`view ${name}\n{"clicks": 1}\n\`\`\``);
   await page.locator("#composer").press("Enter");
@@ -91,9 +98,7 @@ test("a reply draws its data with a registered view, which the Views page shows 
     .fill(
       `${asked}\n\n\`\`\`view ${NAME}\n{"clicks": 4321}\n\`\`\`\n\n\`\`\`view ${NAME}\n{"clicks": "many"}\n\`\`\``,
     );
-  const measured = page.waitForRequest((request) => request.url().endsWith("/rpc/pages/drawn"), {
-    timeout: 120_000,
-  });
+  const measured = drawnWith(page, "icon");
   await page.locator("#composer").press("Enter");
   const reply = log(page).locator("article", { hasText: `Fake reply: ${asked}` });
   await expect(reply).toBeVisible({ timeout: 60_000 });
