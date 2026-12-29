@@ -686,7 +686,7 @@ export const chat = {
     noBot: "There is no other Bot you can write to.",
     note: "Add a note",
     noteHint: "What should the Bot do with it?",
-    onlyYou: "The copy goes into a new topic that only you read. Nothing changes in this chat.",
+    onlyYou: "The copy goes into a new topic of your own. Nothing changes in this chat.",
     submit: "Send",
     sending: "Sending…",
     sent: "{{name}} has it",

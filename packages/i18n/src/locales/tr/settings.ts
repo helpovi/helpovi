@@ -990,6 +990,10 @@ export const settings: Catalog["settings"] = {
         title: "Telefon uygulaması daha çok iş yapıyor",
         body: "Telefonundan kart planla, rutinleri olaylarla başlat, kişileri, e-postayı ve belleği yönet, dosyalara yorum yaz.",
       },
+      ownersRead: {
+        title: "Sahipler her sohbeti okuyabilir",
+        body: "Bir sahip, kişilerin Bot’larla ve gruplarda yazdıklarını açıp yalnızca okuyabilir. Üyeler yine yalnız kendi sohbetlerini ve onlarla paylaşılanları görür.",
+      },
       quietTopics: {
         title: "Sessiz konular kendiliğinden arşivleniyor",
         body: "30 gündür yazılmayan konu arşive taşınır. Sabitlediğin ve içinde açık iş olan konular kalır. Arşivdeki bir konuya yazarsan geri gelir.",
@@ -1024,7 +1028,7 @@ export const settings: Catalog["settings"] = {
       },
       peopleRights: {
         title: "Herkese tam gereken yetkiyi ver",
-        body: "Şirket sahipleri her Bot’a erişir, ama başkalarının özel konuşmalarını göremez. Bir üyeye Bot yapma, çalışma klasörünü kullanma, bütçe belirleme ve kişi davet etme izinlerini ayrı ayrı verebilirsin.",
+        body: "Şirket sahipleri her Bot’a erişir. Bir üyeye Bot yapma, çalışma klasörünü kullanma, bütçe belirleme ve kişi davet etme izinlerini ayrı ayrı verebilirsin.",
       },
       freshData: {
         title: "Eskiyen veri artık gözden kaçmaz",

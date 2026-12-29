@@ -340,6 +340,16 @@ export const ACTION_LINES: {
       search: "Search a Bot's conversations in messaging apps.",
     },
   },
+  ownerReads: {
+    about: "Everyone's conversations, for an owner to read; only an owner's own devices reach it.",
+    actions: {
+      list: "List the conversations everyone has with a Bot.",
+      groups: "List every group and who takes part in it.",
+      read: "Read one of the conversations somebody has with a Bot.",
+      readGroup: "Read what was said in a group.",
+      groupFile: "Open a file somebody sent in a group.",
+    },
+  },
   drafts: {
     about: "Messages a person wrote and has not sent; only their own devices reach them.",
     actions: {

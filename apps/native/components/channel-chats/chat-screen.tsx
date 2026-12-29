@@ -1,155 +1,89 @@
 import type { ChannelMessage } from "@helpovi/api/schemas/channel-chats";
-import { platformName, timeHeader } from "@helpovi/core";
+import { platformName } from "@helpovi/core";
 import { useChannelChat } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui-native/components/button";
-import { FillPage } from "@helpovi/ui-native/components/fill-page";
 import { Icon } from "@helpovi/ui-native/components/icon";
-import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
-import { RawText, Text } from "@helpovi/ui-native/components/text";
-import { FlashList, type FlashListRef } from "@shopify/flash-list";
+import { Text } from "@helpovi/ui-native/components/text";
 import { ArrowUpRight, Paperclip } from "lucide-react-native";
-import { useRef } from "react";
 import { View } from "react-native";
 
-import { BotFace } from "@/components/bot-face";
 import { botBubble } from "@/components/chat/bubbles";
-import { LatestButton } from "@/components/chat/latest-button";
 import { Markdown } from "@/components/chat/markdown";
 import { WithoutMentions } from "@/components/chat/mention";
-import { useFollowEnd } from "@/components/chat/use-follow-end";
 import { platformIcon } from "@/components/messaging/glyph";
 import { openLink } from "@/lib/browser";
-import { back } from "@/lib/go";
 import { useSession } from "@/lib/session";
 
-type ChannelRow = ReturnType<typeof useChannelChat>["rows"][number];
+import { ReadingScreen } from "./reading-screen";
 
 /**
  * One conversation a Bot has in a messaging app, drawn as a chat and only to read: the other side
  * at the end, the Bot at the start, and where the conversation runs in place of a message box.
  */
 export function ChannelChatScreen({ botId, chatId }: { botId: string; chatId: string }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { workspace } = useSession();
   const { query, name, words, chat, rows, over } = useChannelChat(botId, chatId);
-  const list = useRef<FlashListRef<ChannelRow>>(null);
-  const box = useRef<View>(null);
-  const { atEnd, toEnd, scroll, frame } = useFollowEnd(list, box);
   const shown = over ? null : chat;
   const title = shown ? words.name(shown) : t("messaging.chats.title");
-  const now = Date.now();
-  const days = { today: t("chat.today"), yesterday: t("chat.yesterday") };
   const link = shown?.link;
-
+  const gone = over === "gone";
   return (
-    <FillPage title={title} onBack={() => back(`/bots/${botId}/conversations`)}>
-      {shown ? (
-        <View className="flex-row items-center gap-2 px-4">
-          <Icon icon={platformIcon(shown.platform)} size={16} tone="ink-2" />
-          <Text size="footnote" tone="ink-2" className="flex-1">
-            {t("messaging.chats.with", { platform: platformName(shown.platform), name })}
-          </Text>
-        </View>
-      ) : null}
-      {!shown || query.isPending ? (
-        <View className="px-4">
-          {over ? (
-            <View testID={over === "gone" ? "conversation-gone" : "conversation-refused"}>
-              {over === "gone" ? (
-                <EmptyState
-                  title={t("messaging.chats.gone")}
-                  body={t("messaging.chats.goneBody")}
-                />
-              ) : (
-                <EmptyState title={t("messaging.chats.refused")} />
-              )}
-            </View>
-          ) : query.isPending ? (
-            <ListSkeleton rows={4} />
-          ) : (
-            <LoadError
-              art={<BotFace botId={botId} size={48} state="offline" />}
-              message={t("messaging.chats.readFailed", { name })}
-              onRetry={() => void query.refetch()}
-            />
-          )}
-        </View>
-      ) : (
-        <>
-          <View {...frame} className="flex-1">
-            <FlashList
-              ref={list}
-              testID="conversation"
-              accessibilityLabel={t("messaging.chats.messages")}
-              data={rows}
-              keyExtractor={(row) => row.id}
-              getItemType={(row) => row.kind}
-              maintainVisibleContentPosition={{ startRenderingFromBottom: true }}
-              contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 12 }}
-              {...scroll}
-              ListHeaderComponent={
-                query.hasNextPage ? (
-                  <View className="items-center pb-4">
-                    <Button
-                      testID="earlier-messages"
-                      onPress={() => void query.fetchNextPage()}
-                      busy={query.isFetchingNextPage}
-                    >
-                      {t(query.isFetchingNextPage ? "chat.loadingEarlier" : "chat.earlier")}
-                    </Button>
-                  </View>
-                ) : null
-              }
-              renderItem={({ item: row }) => {
-                if (row.kind === "message")
-                  return (
-                    <Message
-                      message={row.message}
-                      opens={row.opens}
-                      writer={row.message.from === "bot" ? name : (row.message.name ?? title)}
-                      group={shown.group}
-                    />
-                  );
-                const { day, time } = timeHeader(row.at, now, i18n.language, days);
-                return (
-                  <Text size="caption" tone="ink-2" className="py-3 text-center">
-                    <RawText className="font-strong">{day}</RawText> {time}
-                  </Text>
-                );
-              }}
-            />
-          </View>
-          <View className="px-4 pb-2">
-            {atEnd ? null : <LatestButton onClick={() => toEnd(true)} />}
-            <View
-              testID="conversation-where"
-              className="gap-3 rounded-3xl bg-elevated px-4 py-3 shadow-card"
-            >
-              <View>
-                <Text size="subhead">{words.where(shown)}</Text>
-                {shown.mine ? (
-                  <Text size="footnote" tone="ink-2">
-                    {t("messaging.chats.mine")}
-                  </Text>
-                ) : null}
-              </View>
-              {link ? (
-                <View className="flex-row">
-                  <Button
-                    testID="open-channel"
-                    icon={ArrowUpRight}
-                    onPress={() => void openLink(link, workspace.origin)}
-                  >
-                    {t("messaging.chats.open", { platform: platformName(shown.platform) })}
-                  </Button>
-                </View>
+    <ReadingScreen
+      back={`/bots/${botId}/conversations`}
+      icon={platformIcon(shown?.platform ?? "")}
+      title={title}
+      subtitle={
+        shown && t("messaging.chats.with", { platform: platformName(shown.platform), name })
+      }
+      label={t("messaging.chats.messages")}
+      query={query}
+      over={
+        over && {
+          id: gone ? "conversation-gone" : "conversation-refused",
+          title: t(gone ? "messaging.chats.gone" : "messaging.chats.refused"),
+          body: gone ? t("messaging.chats.goneBody") : undefined,
+        }
+      }
+      failed={t("messaging.chats.readFailed", { name })}
+      botId={botId}
+      ready={shown !== null}
+      rows={rows}
+      message={(message, opens) => (
+        <Message
+          message={message}
+          opens={opens}
+          writer={message.from === "bot" ? name : (message.name ?? title)}
+          group={shown?.group ?? false}
+        />
+      )}
+      foot={
+        shown ? (
+          <>
+            <View>
+              <Text size="subhead">{words.where(shown)}</Text>
+              {shown.mine ? (
+                <Text size="footnote" tone="ink-2">
+                  {t("messaging.chats.mine")}
+                </Text>
               ) : null}
             </View>
-          </View>
-        </>
-      )}
-    </FillPage>
+            {link ? (
+              <View className="flex-row">
+                <Button
+                  testID="open-channel"
+                  icon={ArrowUpRight}
+                  onPress={() => void openLink(link, workspace.origin)}
+                >
+                  {t("messaging.chats.open", { platform: platformName(shown.platform) })}
+                </Button>
+              </View>
+            ) : null}
+          </>
+        ) : null
+      }
+    />
   );
 }
 

@@ -51,7 +51,7 @@ export const groups: Catalog["groups"] = {
   readers: {
     title: "Bu konuyu kim okusun?",
     legend: "Okuyacaklar",
-    onlyYou: "Yalnızca sen okuyorsun",
+    onlyYou: "Yalnızca sen ve sahipler okur",
     keep: "Bende kalsın",
     short: { me: "Yalnızca ben", people: "Seçtiklerim", everyone: "Herkes" },
     name: {
@@ -60,9 +60,9 @@ export const groups: Catalog["groups"] = {
       everyone: "Bu Bot’u paylaşabilen herkes",
     },
     note: {
-      me: "Kendi konularını senden başka kimse okumaz, çalışma alanının sahibi de.",
+      me: "Kendi konuların başkalarıyla paylaşılmaz. Çalışma alanının sahipleri, buradaki her sohbet gibi onları da okuyabilir.",
       everyone:
-        "Bu Bot’ta ortak sohbet izni olan herkes burada okur ve yazar. İzni sonradan alan da katılır ve her şeyi ilk mesajdan başlayarak okur.",
+        "Bu Bot’ta ortak sohbet izni olan herkes burada okur ve yazar. İzni sonradan alan da katılır ve her şeyi ilk mesajdan başlayarak okur. Çalışma alanının sahipleri de okuyabilir.",
     },
   },
   people: {
@@ -78,9 +78,9 @@ export const groups: Catalog["groups"] = {
     host: "Sohbeti başlattı",
     readByEveryone: "Okuyanlar: {{names}} ve sonradan katılanlar",
     footer:
-      "Sohbeti başlatan kişi başkalarını ekleyebilir. Eklenenler konuşulanların tamamını okur.",
+      "Sohbeti başlatan kişi başkalarını ekleyebilir. Eklenenler konuşulanların tamamını okur. Çalışma alanının sahipleri de okuyabilir.",
     footerEveryone:
-      "Bu Bot’ta ortak sohbet izni olan herkese açık. İzni sonradan alan da konuşulanların tamamını okur.",
+      "Bu Bot’ta ortak sohbet izni olan herkese açık. İzni sonradan alan da konuşulanların tamamını okur. Çalışma alanının sahipleri de okuyabilir.",
     addedBy: "{{name}} ekledi, {{date}}",
     joined: "Bot’a erişimiyle katıldı, {{date}}",
     add: "Kişi ekle",

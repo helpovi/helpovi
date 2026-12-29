@@ -986,6 +986,10 @@ export const settings = {
         title: "The phone app does more",
         body: "Plan cards, start routines by events, manage people, mail and memory, and comment on files from your phone.",
       },
+      ownersRead: {
+        title: "Owners can read every chat",
+        body: "An owner can open what people write with the Bots and in groups, and only read it. Members still see only their own chats and those shared with them.",
+      },
       quietTopics: {
         title: "Quiet topics put themselves away",
         body: "A topic nobody has written in for 30 days moves to the archive. Pinned topics and those with open work stay. Write in an archived one and it is back.",
@@ -1020,7 +1024,7 @@ export const settings = {
       },
       peopleRights: {
         title: "Give people exactly what they need",
-        body: "Owners reach every Bot, but not other people’s private conversations. A member can be allowed to make Bots, use the working folder, set budgets or invite people, each on its own.",
+        body: "Owners reach every Bot. A member can be allowed to make Bots, use the working folder, set budgets or invite people, each on its own.",
       },
       freshData: {
         title: "Old data no longer goes unnoticed",

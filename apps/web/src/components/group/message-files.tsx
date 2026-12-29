@@ -5,15 +5,20 @@ import { FileCard } from "@/components/files/file-card";
 import { SentFileView } from "@/components/files/sent-file";
 import { client } from "@/utils/orpc";
 
+type ReadFile = typeof client.groups.file;
+
 /** The files a person sent with a message of the group, over its words as in a Bot's chat. */
 export function MessageFiles({
   groupId,
   messageId,
   files,
+  readFile = client.groups.file,
 }: {
   groupId: string;
   messageId: string;
   files: readonly GroupFile[];
+  /** The procedure that answers a file: the group's own, unless its reader is not in the group. */
+  readFile?: ReadFile;
 }) {
   return (
     <ul className="flex flex-wrap justify-end gap-2">
@@ -26,10 +31,7 @@ export function MessageFiles({
               picture: file.kind === "image",
               key: ["group-file", groupId, file.id],
               read: async (signal) => {
-                const got = await client.groups.file(
-                  { groupId, messageId, fileId: file.id },
-                  { signal },
-                );
+                const got = await readFile({ groupId, messageId, fileId: file.id }, { signal });
                 return new Blob([await got.arrayBuffer()], { type: got.type });
               },
             }}

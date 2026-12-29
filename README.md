@@ -35,7 +35,7 @@ The film follows a sample agency with twelve Bots through a working day, in 74 s
 
 Write or call, hand over files and follow the work step by step. A Bot asks when it is unsure.
 
-- **One chat per Bot.** Each person has their own chat with each Bot, and nobody else reads it.
+- **One chat per Bot.** Each person has their own chat with each Bot. Of the others, only the workspace's owners can read it.
 - **Change course midway.** A message sent while the Bot works can redirect it now, join at the next step or wait for the reply.
 - **Live pages.** A small page the Bot writes and shows in the chat. Press something in it and the Bot gets the request.
 - **Bots that call you.** Let chosen Bots ring your open app when you asked for it, when they wait or when something matters.

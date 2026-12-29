@@ -213,7 +213,8 @@ test("a file opens only for the people of the conversation that named it, while 
   const link = mine.path(path, Date.now());
 
   assert.equal(await (await read(ada, link)).text(), "ada's plan");
-  for (const other of [bora, owner]) await assert.rejects(read(other, link), gone);
+  await assert.rejects(read(bora, link), gone);
+  assert.equal(await (await read(owner, link)).text(), "ada's plan", "an owner reads every chat");
   await assert.rejects(
     call(appRouter.files.preview, { botId, path: link }, { context: contextOf(bora) }),
     gone,
@@ -244,6 +245,7 @@ test("a file opens only for the people of the conversation that named it, while 
   assert.deepEqual(await now(link), { state: "here", at: Math.round(mtimeMs), size: 10 });
   assert.deepEqual(await now(mine.path(join(folder, "none.txt"), Date.now())), { state: "gone" });
   await assert.rejects(now(link, bora), gone, "another person learns nothing of it");
+  assert.equal((await now(link, owner)).state, "here");
   const earlier = mine.path(path, Date.now() - 60_000);
   assert.deepEqual(await now(earlier), { state: "closed" });
   await assert.rejects(read(ada, earlier), gone, "written since");

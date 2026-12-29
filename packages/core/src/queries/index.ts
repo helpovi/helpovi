@@ -23,6 +23,7 @@ export * from "./card-note.ts";
 export * from "./earlier-sends.ts";
 export * from "./first-time.ts";
 export * from "./channel-chats.ts";
+export * from "./owner-reads.ts";
 export * from "./bot-access.ts";
 export * from "./bot-name.ts";
 export * from "./bots-edit.ts";

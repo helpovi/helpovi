@@ -49,7 +49,7 @@ export const groups = {
   readers: {
     title: "Who reads this topic?",
     legend: "Who reads it",
-    onlyYou: "Only you read this",
+    onlyYou: "Only you and the owners read this",
     keep: "Keep it to myself",
     short: { me: "Only me", people: "Picked", everyone: "Everyone" },
     name: {
@@ -58,9 +58,9 @@ export const groups = {
       everyone: "Everyone who may share this Bot",
     },
     note: {
-      me: "Nobody else reads your own topics, the workspace’s owner included.",
+      me: "Your own topics are not shared with the others. The workspace’s owners can read them, as they can every chat here.",
       everyone:
-        "Everyone who may share this Bot reads and writes here. Whoever is given it later joins too and reads everything from the first message on.",
+        "Everyone who may share this Bot reads and writes here. Whoever is given it later joins too and reads everything from the first message on. The workspace’s owners can read it too.",
     },
   },
   people: {
@@ -75,9 +75,10 @@ export const groups = {
     readBy: "Read by {{names}}",
     host: "Started it",
     readByEveryone: "Read by {{names}}, and whoever joins later",
-    footer: "Whoever started this conversation can add people. They read all of it.",
+    footer:
+      "Whoever started this conversation can add people. They read all of it. The workspace’s owners can read it too.",
     footerEveryone:
-      "Open to everyone who may share this Bot. Whoever is given it later reads all of it too.",
+      "Open to everyone who may share this Bot. Whoever is given it later reads all of it too. So can the workspace’s owners.",
     addedBy: "Added by {{name}} on {{date}}",
     joined: "Joined on {{date}}, with access to the Bot",
     add: "Add people",

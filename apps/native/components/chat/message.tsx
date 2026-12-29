@@ -96,7 +96,7 @@ function Reactions({
 const attached = "min-h-11 max-w-full flex-row items-center gap-2 rounded-xl bg-fill-1 px-3";
 
 /** A file the person sent with a message: it opens over the chat, or downloads where none can. */
-function AttachedFile({
+export function AttachedFile({
   botId,
   name,
   path,

@@ -682,7 +682,7 @@ export const chat: Catalog["chat"] = {
     noBot: "Yazabileceğin başka bir Bot yok.",
     note: "Not ekle",
     noteHint: "Bot bununla ne yapsın?",
-    onlyYou: "Kopya, yalnızca senin okuduğun yeni bir konuya gider. Bu sohbette bir şey değişmez.",
+    onlyYou: "Kopya, sana ait yeni bir konuya gider. Bu sohbette bir şey değişmez.",
     submit: "Gönder",
     sending: "Gönderiliyor…",
     sent: "Gönderildi: {{name}}",

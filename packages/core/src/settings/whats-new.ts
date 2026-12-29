@@ -70,6 +70,12 @@ export const RELEASES: readonly Release[] = [
         body: "settings.whatsNew.notes.phoneCatchesUp.body",
         page: null,
       },
+      {
+        id: "owners-read",
+        title: "settings.whatsNew.notes.ownersRead.title",
+        body: "settings.whatsNew.notes.ownersRead.body",
+        page: null,
+      },
     ],
   },
   {

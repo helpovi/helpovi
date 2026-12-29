@@ -18,21 +18,28 @@ export function closedByPlatform(pages: readonly ChannelChats[]): [platform: str
   return [...counts];
 }
 
-export type ChannelRow =
+/** What a conversation that is only read knows of each message's place in it. */
+type Said = Pick<ChannelMessage, "id" | "at" | "name"> & { from: string; botId?: string | null };
+
+export type ReadRow<M extends Said> =
   | { kind: "time"; id: string; at: number }
   /** `opens` starts a run of one writer's messages, where a group names them. */
-  | { kind: "message"; id: string; message: ChannelMessage; opens: boolean };
+  | { kind: "message"; id: string; message: M; opens: boolean };
 
 /** The messages, oldest first, with a time over each one that follows a pause or starts a day. */
-export function channelRows(messages: readonly ChannelMessage[]): ChannelRow[] {
-  const rows: ChannelRow[] = [];
-  let before: ChannelMessage | null = null;
+export function channelRows<M extends Said>(messages: readonly M[]): ReadRow<M>[] {
+  const rows: ReadRow<M>[] = [];
+  let before: M | null = null;
   let last: number | null = null;
   for (const message of messages) {
     const { at, id } = message;
     const pause = at !== null && needsTimeHeader(last, at);
     if (pause) rows.push({ kind: "time", id: `time-${id}`, at });
-    const opens = pause || before?.from !== message.from || before.name !== message.name;
+    const opens =
+      pause ||
+      before?.from !== message.from ||
+      before.name !== message.name ||
+      before.botId !== message.botId;
     rows.push({ kind: "message", id, message, opens });
     before = message;
     last = at ?? last;

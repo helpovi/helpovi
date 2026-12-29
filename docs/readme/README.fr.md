@@ -37,7 +37,7 @@ Le film suit une agence d’exemple de douze Bots pendant une journée de travai
 
 Écrivez ou appelez, remettez des fichiers et suivez le travail étape par étape. Un Bot demande quand il a un doute.
 
-- **Une discussion par Bot.** Chaque personne a sa propre discussion avec chaque Bot, et personne d’autre ne la lit.
+- **Une discussion par Bot.** Chaque personne a sa propre discussion avec chaque Bot, et, à part elle, seuls les propriétaires de l’espace de travail peuvent la lire.
 - **Réorienter en cours de route.** Un message envoyé pendant que le Bot travaille peut le réorienter aussitôt, s’ajouter à l’étape suivante ou attendre la réponse.
 - **Pages interactives.** Une petite page que le Bot écrit et affiche dans la discussion. Actionnez un élément et le Bot reçoit la demande.
 - **Des Bots qui vous appellent.** Laissez certains Bots faire sonner votre appli ouverte quand vous l’avez demandé, quand ils attendent ou en cas d’urgence réelle.

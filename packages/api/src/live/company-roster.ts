@@ -90,7 +90,7 @@ class CompanyRoster {
     };
   }
 
-  private current(): Roster {
+  current(): Roster {
     const all = [...this.parts.values()];
     const main = all.find((p) => p.reader.primary);
 

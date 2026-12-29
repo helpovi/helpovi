@@ -52,7 +52,8 @@ export class Access {
     readonly away: boolean = false,
     /**
      * An owner has every right on every Bot beyond their own grants. It opens nobody else's
-     * conversation, because a right never does (`company/conversations.ts`).
+     * conversation, because a right never does (`company/conversations.ts`); what an owner reads of
+     * them has procedures of its own (`company/owner-reads.ts`).
      */
     private readonly holdsAll: boolean = person?.superadmin === true,
     /** What the person was given in the company beside their Bots. */

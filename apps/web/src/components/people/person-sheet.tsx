@@ -19,6 +19,7 @@ import { Sheet } from "@/components/bot-page/sheet";
 import { PairCard } from "@/components/company/bot-access";
 import { MemberMark } from "@/components/company/organization";
 import { OpenBrowsersOf } from "@/components/computer/open-browser";
+import { OwnerReadsRow } from "@/components/owner-reads/row";
 import { ListGroup, NoteRow, Row } from "@/components/settings/list";
 import { useShell } from "@/components/shell/shell-context";
 import { ListSkeleton, LoadError } from "@/components/states";
@@ -65,6 +66,11 @@ export function PersonSheet({
             )}
           </>
         ) : null}
+        {own ? null : (
+          <ListGroup>
+            <OwnerReadsRow person={person.id} />
+          </ListGroup>
+        )}
         <Account person={person} own={own} last={last} />
       </div>
     </Sheet>

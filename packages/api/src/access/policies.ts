@@ -575,6 +575,7 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
   },
   // Which of the conversations a caller reads is asked in `company/channel-chats.ts`.
   channelChats: { list: see, read: see, search: see },
+  ownerReads: { list: owner, groups: owner, read: owner, readGroup: owner, groupFile: owner },
   mail: {
     address: see,
     setUp: owner,
@@ -694,13 +695,13 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     setPolicy: owner,
     autonomy: filtered(BY_BOT),
     setAutonomy: owner,
+    botPermissions: owner,
+    setBotPermissions: owner,
     initiative: manage,
     setInitiative: manage,
     workPlace: account,
     workPlaceEffect: owner,
     setWorkPlace: owner,
-    botPermissions: owner,
-    setBotPermissions: owner,
     audit: owner,
     undo: owner,
     decisions: filtered(BY_BOT),

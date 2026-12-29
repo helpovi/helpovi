@@ -18,6 +18,7 @@ import { useState } from "react";
 
 import { useBotNames } from "@/components/company/rule-change";
 import { PersonMark } from "@/components/marks";
+import { OwnerReadsRow } from "@/components/owner-reads/row";
 import { InvitationList, InviteSheet } from "@/components/people/invitations";
 import { PersonSheet } from "@/components/people/person-sheet";
 import { AccessUnread } from "@/components/settings/owner-only";
@@ -57,6 +58,11 @@ export default function PeopleScreen() {
             {t("invitations.open")}
           </Button>
           {owner ? <Accounts /> : null}
+          {owner ? (
+            <ListGroup>
+              <OwnerReadsRow />
+            </ListGroup>
+          ) : null}
           {owner ? <WebhooksLeft /> : null}
           <InvitationList />
           <InviteSheet open={inviting} onClose={() => setInviting(false)} />

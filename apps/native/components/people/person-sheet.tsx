@@ -22,6 +22,7 @@ import { View } from "react-native";
 import { PairCard } from "@/components/company/bot-access";
 import { MemberMark } from "@/components/company/organization";
 import { OpenBrowsersOf } from "@/components/computer/open-browser";
+import { OwnerReadsRow } from "@/components/owner-reads/row";
 import { Block } from "@/components/settings/server-parts";
 import { useShell } from "@/components/shell/shell-context";
 
@@ -63,6 +64,11 @@ export function PersonSheet({
             )}
           </>
         ) : null}
+        {own ? null : (
+          <ListGroup>
+            <OwnerReadsRow person={person.id} onOpen={onClose} />
+          </ListGroup>
+        )}
         <Account person={person} own={own} last={last} />
       </View>
     </Sheet>

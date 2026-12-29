@@ -1,22 +1,23 @@
 import type { ChannelPeer } from "@helpovi/api/schemas/channel-chats";
 import { platformName } from "@helpovi/core";
-import { useChannelChats, useWhen } from "@helpovi/core/queries";
+import { useChannelChats } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui-native/components/button";
 import { Icon } from "@helpovi/ui-native/components/icon";
-import { ListGroup, Tile } from "@helpovi/ui-native/components/list";
+import { ListGroup } from "@helpovi/ui-native/components/list";
 import { SearchField } from "@helpovi/ui-native/components/search-field";
 import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
 import { Text } from "@helpovi/ui-native/components/text";
 import { Lock } from "lucide-react-native";
 import type { ReactNode } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";
 import { BotSubpage } from "@/components/connections/bot-subpage";
 import { MarkedWords } from "@/components/marked-words";
 import { platformIcon } from "@/components/messaging/glyph";
-import { go } from "@/lib/go";
+
+import { ConversationRow } from "./conversation-row";
 
 type Chats = ReturnType<typeof useChannelChats>;
 
@@ -117,32 +118,17 @@ function ChatRow({
   /** Its last words, or the found passage; stands inside a `Text`. */
   line: ReactNode;
 }) {
-  const when = useWhen();
   return (
-    <Pressable
-      testID={`conversation-${chat.id}`}
-      accessibilityRole="button"
-      onPress={() => go(`/bots/${botId}/conversations/${encodeURIComponent(chat.id)}`)}
-      className="min-h-14 flex-row items-center gap-3 px-4 py-2 active:bg-fill-2"
+    <ConversationRow
+      id={chat.id}
+      path={`/bots/${botId}/conversations/${encodeURIComponent(chat.id)}`}
+      icon={platformIcon(chat.platform)}
+      title={title}
+      at={at}
     >
-      <Tile icon={platformIcon(chat.platform)} />
-      <View className="flex-1">
-        <View className="flex-row items-baseline gap-2">
-          <Text size="subhead" strong numberOfLines={1} className="flex-1">
-            {title}
-          </Text>
-          {at === null ? null : (
-            <Text size="caption" tone="ink-2">
-              {when.day(at)}
-            </Text>
-          )}
-        </View>
-        <Text size="footnote" tone="ink-2" numberOfLines={2}>
-          {platformName(chat.platform)}
-          {line ? <> · {line}</> : null}
-        </Text>
-      </View>
-    </Pressable>
+      {platformName(chat.platform)}
+      {line ? <> · {line}</> : null}
+    </ConversationRow>
   );
 }
 

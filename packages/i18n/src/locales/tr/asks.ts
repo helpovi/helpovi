@@ -130,7 +130,7 @@ export const asks: Catalog["asks"] = {
       "Evet dersen her Bot tam olarak bu cümleyi kullanabilir, buradaki herkes de onu ortak bellekte senin adınla okuyabilir.",
     readersTeam:
       "Evet dersen {{name}} ekibinin Bot’ları tam olarak bu cümleyi kullanabilir, o ekibin belleğini açabilenler de onu senin adınla okur.",
-    rest: "Bu sohbetten başka hiçbir şey paylaşılmaz. Cevap vermezsen yalnızca sende kalır.",
+    rest: "Bu sohbetten başka hiçbir şey paylaşılmaz. Cevap vermezsen bu cümle de paylaşılmaz.",
     replaces: "Şunun yerine geçer: “{{text}}”",
     contradicts: "Şununla çelişiyor: “{{text}}”. Bir sahip seçene kadar o geçerli kalır.",
     yes: "Evet, paylaş",

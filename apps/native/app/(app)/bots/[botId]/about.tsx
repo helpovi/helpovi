@@ -23,6 +23,7 @@ import { useBotRights } from "@/components/bot-page/rights";
 import { SettingsRow } from "@/components/bot-page/settings/row";
 import { BotTiles } from "@/components/bot-page/tiles";
 import { WeekCard } from "@/components/bot-page/week-card";
+import { OwnerReadsRow } from "@/components/owner-reads/row";
 import { ChannelChatsRow } from "@/components/channel-chats/row";
 import { AutonomyField } from "@/components/company/autonomy";
 import { RulesRow } from "@/components/company/rules-row";
@@ -135,6 +136,7 @@ function LoadedBotPage({
           <MailRow botId={bot.id} name={bot.name} />
           <MeetingsRow botId={bot.id} />
           <ChannelChatsRow botId={bot.id} />
+          {owner ? <OwnerReadsRow bot={bot.id} /> : null}
           <RulesRow botId={bot.id} name={bot.name} />
           <ActionsRow botId={bot.id} name={bot.name} />
           {owner ? <SettingsRow botId={bot.id} name={bot.name} /> : null}

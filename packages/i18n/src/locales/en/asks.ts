@@ -132,7 +132,7 @@ export const asks = {
       "With a yes, every Bot can use exactly this sentence, and everyone here can read it in the shared memory with your name.",
     readersTeam:
       "With a yes, the Bots of {{name}}’s team can use exactly this sentence, and whoever may open that team’s memory reads it with your name.",
-    rest: "Nothing else from this chat goes with it. Without an answer it stays yours alone.",
+    rest: "Nothing else from this chat goes with it. Without an answer it is not shared either.",
     replaces: "It takes the place of “{{text}}”.",
     contradicts: "It contradicts “{{text}}”. That one holds until an owner chooses.",
     yes: "Yes, share it",

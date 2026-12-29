@@ -28,7 +28,7 @@ A sentence a person lets others know follows it with `memory_share`, with one di
 
 | Routers | Read |
 | --- | --- |
-| `groups`, `shared` | [groups and shared conversations](procedures-groups.md) |
+| `groups`, `shared`, `ownerReads` | [groups and shared conversations](procedures-groups.md) |
 | `bots`, `topics`, `live`, `carryOn`, `waits`, `openQuestions`, `repairs`, `lookout`, `pins`, `drafts`, `seen`, `roster`, `botAdmin`, `templates`, `plans`, `abilities`, `capabilities`, `memory`, `checkpoints`, `cards`, `putOff`, `colleagues`, `reminders`, `later`, `saved`, `transfer`, `voice` | [Bots and their work](procedures-bots.md) |
 | `mail` | [a Bot's mail address](procedures-mail.md) |
 | `routines`, `looks`, `style`, `routineOffers` | [Routines, looks and suggested routines](procedures-routines.md) |

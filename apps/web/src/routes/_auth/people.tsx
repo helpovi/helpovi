@@ -15,6 +15,7 @@ import { UserPlus } from "lucide-react";
 import { useState } from "react";
 
 import { Page } from "@/components/page";
+import { OwnerReadsRow } from "@/components/owner-reads/row";
 import { InvitationList, InviteSheet } from "@/components/people/invitations";
 import { PersonSheet } from "@/components/people/person-sheet";
 import { PersonMark } from "@/components/person-mark";
@@ -66,6 +67,11 @@ function PeopleScreen() {
       ) : (
         <>
           {owner ? <Accounts /> : null}
+          {owner ? (
+            <ListGroup>
+              <OwnerReadsRow />
+            </ListGroup>
+          ) : null}
           {owner ? <WebhooksLeft /> : null}
           <InvitationList />
           <InviteSheet open={inviting} onOpenChange={setInviting} />

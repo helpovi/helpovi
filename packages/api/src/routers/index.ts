@@ -63,6 +63,7 @@ import { workPlansRouter } from "./work-plans";
 import { laterRouter } from "./later";
 import { mailRouter } from "./mail";
 import { meetingsRouter } from "./meetings";
+import { ownerReadsRouter } from "./owner-reads";
 import { savedRouter } from "./saved-messages";
 import { reportsRouter } from "./reports";
 import { liveRouter } from "./live";
@@ -145,6 +146,7 @@ const shared = {
   mail: mailRouter,
   meetings: meetingsRouter,
   channelChats: channelChatsRouter,
+  ownerReads: ownerReadsRouter,
   computer: computerRouter,
   devices: devicesRouter,
 };

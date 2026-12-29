@@ -37,7 +37,7 @@ Film, on iki Botu olan örnek bir ajansın bir iş gününü 74 saniyede anlatı
 
 Yazın ya da arayın, dosya verin, işi adım adım izleyin. Bot emin olmadığında sorar.
 
-- **Her Bot için bir sohbet.** Herkesin her Botla kendi sohbeti olur, başkası okuyamaz.
+- **Her Bot için bir sohbet.** Herkesin her Botla kendi sohbeti olur, onu kendisinden başka yalnızca çalışma alanının sahipleri okuyabilir.
 - **Yolda yön değiştirme.** Bot çalışırken yazdığınız mesaj işi hemen yönlendirir, sonraki adımda katılır ya da cevabı bekler.
 - **Canlı sayfalar.** Botun yazıp sohbette gösterdiği küçük bir sayfa. İçinde bir şeye bastığınızda istek Bota gider.
 - **Sizi arayan Botlar.** Seçtiğiniz Botlar siz istediğinizde, sizi beklediklerinde ya da önemli bir şey olduğunda açık uygulamanızı çaldırsın.

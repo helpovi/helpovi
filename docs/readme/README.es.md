@@ -37,7 +37,7 @@ El video sigue a una agencia de ejemplo con doce Bots durante un día de trabajo
 
 Escribe o llama, entrega archivos y sigue el trabajo paso a paso. Un Bot pregunta cuando tiene dudas.
 
-- **Un chat por Bot.** Cada persona tiene su propio chat con cada Bot, y nadie más lo lee.
+- **Un chat por Bot.** Cada persona tiene su propio chat con cada Bot, y, aparte de ella, solo los propietarios del espacio de trabajo pueden leerlo.
 - **Cambiar de rumbo a medio camino.** Un mensaje enviado mientras el Bot trabaja puede redirigirlo al momento, sumarse en el siguiente paso o esperar a la respuesta.
 - **Páginas interactivas.** Una pequeña página que el Bot escribe y muestra en el chat. Pulsa algo en ella y el Bot recibe la petición.
 - **Bots que te llaman.** Permite que los Bots que elijas hagan sonar tu app abierta cuando lo pediste, cuando te esperan o cuando algo importa.

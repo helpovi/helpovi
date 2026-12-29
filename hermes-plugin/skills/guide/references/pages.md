@@ -67,5 +67,6 @@ Send the person to a page with a Markdown link to its path, such as [Model setti
 - `/colleagues`: ask several people for something by a day, and their answers.
 - `/bring-over`: what another assistant knows about the person, brought over with one message to copy.
 - `/people`: everyone with an account, their role, permissions and Bots, closing an account, and invitations.
+- `/conversations`: everyone's chats with the Bots and in groups, for an owner to read only. You cannot read them yourself. `?bot=<id>` or `?person=<id>` narrows it. `/conversations/<bot>/<chat>`: one of them. `/conversations/groups/<id>`: a group.
 
-Only an owner can change what is under `/people`, where somebody an owner lets invite sees their own invitations, backups, remote access, the change log and the logs; everyone else sees whose page it is.
+Only an owner opens `/conversations`. Only an owner can change what is under `/people`, where somebody an owner lets invite sees their own invitations, backups, remote access, the change log and the logs; everyone else sees whose page it is.

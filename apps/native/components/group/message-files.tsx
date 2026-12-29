@@ -6,17 +6,23 @@ import { FileCard } from "@/components/files/file-card";
 import { SentFileView } from "@/components/files/sent-file";
 import { useSession } from "@/lib/session";
 
+type ReadFile = ReturnType<typeof useSession>["client"]["groups"]["file"];
+
 /** The files a person sent with a message of the group, over its words as in a Bot's chat. */
 export function MessageFiles({
   groupId,
   messageId,
   files,
+  readFile,
 }: {
   groupId: string;
   messageId: string;
   files: readonly GroupFile[];
+  /** The procedure that answers a file: the group's own, unless its reader is not in the group. */
+  readFile?: ReadFile;
 }) {
   const { client } = useSession();
+  const read = readFile ?? client.groups.file;
   return (
     <View className="flex-row flex-wrap justify-end gap-2">
       {files.map((file) => (
@@ -28,7 +34,7 @@ export function MessageFiles({
             picture: file.kind === "image",
             key: ["group-file", groupId, file.id],
             read: (signal) =>
-              client.groups.file({ groupId, messageId, fileId: file.id }, signal ? { signal } : {}),
+              read({ groupId, messageId, fileId: file.id }, signal ? { signal } : {}),
           }}
         />
       ))}

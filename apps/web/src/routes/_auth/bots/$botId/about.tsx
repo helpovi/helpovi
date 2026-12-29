@@ -12,6 +12,7 @@ import { useId, useMemo, useState, type ReactNode, type Ref } from "react";
 import { BotFace } from "@/components/bot-face";
 import { ActionsRow } from "@/components/actions/actions-row";
 import { ChannelChatsRow } from "@/components/channel-chats/row";
+import { OwnerReadsRow } from "@/components/owner-reads/row";
 import { FollowingRow } from "@/components/following/following-row";
 import { MailRow } from "@/components/mail/mail-row";
 import { MeetingsRow } from "@/components/meetings/row";
@@ -175,6 +176,7 @@ function LoadedBotPage({
           <MailRow botId={botId} name={bot.name} />
           <MeetingsRow botId={botId} />
           <ChannelChatsRow botId={botId} />
+          {owner ? <OwnerReadsRow bot={botId} /> : null}
           <RulesRow botId={botId} name={bot.name} />
           <ActionsRow botId={botId} name={bot.name} />
           {owner ? <SettingsRow botId={botId} name={bot.name} /> : null}

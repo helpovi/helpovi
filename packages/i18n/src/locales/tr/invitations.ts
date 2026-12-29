@@ -7,7 +7,7 @@ export const invitations: Catalog["invitations"] = {
   labelHint: "İsteğe bağlı. Yalnız sen görürsün.",
   bots: "Bu kişinin Bot’ları",
   botsHint:
-    "Yalnız burada açtığın Bot’ları görür. Kendi sohbetleri olur, başkalarınınkini görmez. Ortak sohbet izni verirsen Bot’un herkese açık konularını da ilk mesajdan başlayarak okur. Bunu sonra ekip şemasından değiştirebilirsin.",
+    "Yalnız burada açtığın Bot’ları görür. Kendi sohbetleri olur, başkalarınınkini görmez. Sahipler herkesin sohbetini okuyabilir, davette de bu yazar. Ortak sohbet izni verirsen Bot’un herkese açık konularını da ilk mesajdan başlayarak okur. Bunu sonra ekip şemasından değiştirebilirsin.",
   newPerson: "Yeni kişi",
   first: "İlk açılan",
   theyChoose: "Kendisi seçsin",

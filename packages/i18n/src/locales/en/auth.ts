@@ -15,7 +15,8 @@ export const auth = {
   ownerCodeHint: "The code at the end of the installation, or HELPOVI_OWNER_CODE on a container.",
   ownerCodeMissing: "Enter the setup code",
   invitedTitle: "You’re invited",
-  invitedIntro: "Create an account to work with the Bots in this workspace.",
+  invitedIntro:
+    "Create an account to work with the Bots in this workspace. Its owners can read what you write with them.",
   createAccount: "Create account",
   toSignIn: "Go to sign-in",
   unreachable: "Helpovi can’t be reached right now.",

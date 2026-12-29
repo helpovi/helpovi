@@ -37,7 +37,7 @@ Der Film begleitet eine Beispielagentur mit zwölf Bots durch einen Arbeitstag, 
 
 Schreib oder ruf an, übergib Dateien und folge der Arbeit Schritt für Schritt. Ist ein Bot unsicher, fragt er.
 
-- **Ein Chat pro Bot.** Jede Person hat mit jedem Bot einen eigenen Chat, den sonst niemand liest.
+- **Ein Chat pro Bot.** Jede Person hat mit jedem Bot einen eigenen Chat, den sonst nur die Admins des Workspace lesen können.
 - **Unterwegs umlenken.** Eine Nachricht während der Arbeit kann den Bot sofort umlenken, beim nächsten Schritt einfließen oder auf die Antwort warten.
 - **Live-Seiten.** Eine kleine Seite, die der Bot schreibt und im Chat zeigt. Drückst du darauf etwas, erhält der Bot die Anfrage.
 - **Bots, die anrufen.** Lass ausgewählte Bots deine offene App anklingeln, wenn du darum gebeten hast, sie warten oder etwas Wichtiges ansteht.

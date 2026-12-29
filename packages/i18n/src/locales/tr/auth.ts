@@ -18,7 +18,8 @@ export const auth: Catalog["auth"] = {
   ownerCodeHint: "Kurulumun sonunda verilen kod ya da konteynerde HELPOVI_OWNER_CODE.",
   ownerCodeMissing: "Kurulum kodunu gir",
   invitedTitle: "Davet edildin",
-  invitedIntro: "Bu çalışma alanındaki Bot’larla çalışmak için hesabını oluştur.",
+  invitedIntro:
+    "Bu çalışma alanındaki Bot’larla çalışmak için hesabını oluştur. Onlara yazdıklarını çalışma alanının sahipleri okuyabilir.",
   createAccount: "Hesabı oluştur",
   toSignIn: "Girişe git",
   unreachable: "Şu an Helpovi’ye ulaşılamıyor.",

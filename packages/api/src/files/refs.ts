@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { posix, win32 } from "node:path";
 
-import { solePerson } from "@helpovi/auth/conversations";
+import { deletedTopics, solePerson } from "@helpovi/auth/conversations";
 import { FULL_REACH, readReach } from "@helpovi/auth/bot-reach";
 import type { Database } from "@helpovi/db";
 import { fileVersion, handedFile } from "@helpovi/db/schema/file-versions";
@@ -185,6 +185,19 @@ export async function mayOpen(
   return inChat(db, access, { botId, topic: id || null, userId: person.id });
 }
 
+/**
+ * Whether an owner on their own device reads the conversation that named the file, whoever is in it
+ * (`company/owner-reads.ts`). Only opening a file asks this: what changes one asks `mayOpen`.
+ */
+async function ownerReads(
+  { access, db }: Reader,
+  { place }: Pick<FileRef, "place">,
+): Promise<boolean> {
+  if (!access.owner || access.actingBot !== null || access.away || access.unasked) return false;
+  if (!place.startsWith("chat:")) return false;
+  return !(await deletedTopics(db)).has(place.slice("chat:".length));
+}
+
 /** When the conversation last went back to an earlier version of the file (ms), which wrote it anew. */
 async function wentBackAt(db: Database, { botId, place, path }: FileRef): Promise<number> {
   if (!place.startsWith("chat:")) return 0;
@@ -213,7 +226,8 @@ export async function openFileRef(
   text: string,
 ): Promise<{ path: string; name: string; before?: number; folder?: false }> {
   const ref = signedBy(source, text, "named");
-  if (!ref || ref.botId !== botId || !(await mayOpen(source, ref))) throw noSuchFile();
+  if (!ref || ref.botId !== botId) throw noSuchFile();
+  if (!(await mayOpen(source, ref)) && !(await ownerReads(source, ref))) throw noSuchFile();
   const binding = await activeBinding(source.db, botId).catch((error: unknown) => {
     if (error instanceof BindingError) return null;
     throw error;

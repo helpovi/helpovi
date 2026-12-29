@@ -109,7 +109,7 @@ const attached =
  * A file the person sent with a message: in a Bot's chat it opens in the panel (the side panel when
  * wide, the drawer on a phone); where there is no panel it downloads.
  */
-function AttachedFile({
+export function AttachedFile({
   botId,
   name,
   path,

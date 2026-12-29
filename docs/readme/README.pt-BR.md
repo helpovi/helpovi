@@ -37,7 +37,7 @@ O vídeo acompanha uma agência de exemplo com doze Bots em um dia de trabalho, 
 
 Escreva ou ligue, entregue arquivos e acompanhe o trabalho passo a passo. Um Bot pergunta quando tem dúvida.
 
-- **Uma conversa por Bot.** Cada pessoa tem sua própria conversa com cada Bot, e ninguém mais a lê.
+- **Uma conversa por Bot.** Cada pessoa tem sua própria conversa com cada Bot, e, além dela, só os proprietários do espaço de trabalho podem lê-la.
 - **Mudar de rumo no meio.** Uma mensagem enviada enquanto o Bot trabalha pode redirecioná-lo na hora, entrar na próxima etapa ou esperar a resposta.
 - **Páginas interativas.** Uma pequena página que o Bot escreve e mostra na conversa. Toque em algo nela e o Bot recebe o pedido.
 - **Bots que ligam para você.** Deixe os Bots escolhidos tocarem no seu app aberto quando você pediu, quando esperam você ou quando algo importa.
