@@ -249,6 +249,31 @@ test("a routine that repeats reads its last report, and a deleted source leaves 
   assert.equal(await run({ ...update, name: "Renamed" }), undefined);
 });
 
+test("a routine names the skill it follows, and a ready job takes none", async (t) => {
+  const { second } = await enrollmentFixture(t);
+  const sent: unknown[] = [];
+  second.api.request = async (method, path, input) => {
+    if (method !== "GET") sent.push(input.body);
+    if (path === "/api/profiles") return input.schema.parse({ profiles: [] });
+    return input.schema.parse(method === "GET" ? [job] : job);
+  };
+  const run = async (action: RoutineAction) => {
+    sent.length = 0;
+    await executeRoutine(second, job.profile, action);
+    return /"skills":(\[[^\]]*\])/.exec(JSON.stringify(sent))?.[1];
+  };
+  assert.equal(await run(create), undefined);
+  assert.equal(await run({ ...create, skill: "order-check" }), '["order-check"]');
+  const update = { op: "update", routineId: job.id } as const;
+  assert.equal(await run({ ...update, skill: null }), "[]");
+  const refused = await executeRoutine(second, job.profile, {
+    ...create,
+    job: "mail-sort",
+    skill: "order-check",
+  });
+  assert.equal(refused.op, "error");
+});
+
 test("stopping a run cancels it in Hermes and says whether one was in flight", async (t) => {
   const { second } = await enrollmentFixture(t);
   let live = true;

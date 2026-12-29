@@ -430,6 +430,13 @@ function Details({
               ) : null}
             </Detail>
           ) : null}
+          {routine.skill ? (
+            <Detail term={t("routines.detail.follows")}>
+              <Text size="footnote" selectable>
+                {t("routines.detail.followsSkill", { skill: routine.skill })}
+              </Text>
+            </Detail>
+          ) : null}
           {routine.watch ? (
             <Detail term={t("routines.detail.watches")}>
               <Text size="footnote" selectable>

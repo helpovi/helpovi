@@ -1767,6 +1767,7 @@ export const company = {
       ifMissed: "missed runs",
       remembers: "knows its last report",
       startsFrom: "starts from another result",
+      skill: "know-how it follows",
       check: "check before the run",
       on: "on or paused",
     },

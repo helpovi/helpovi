@@ -320,6 +320,8 @@ export const routines = {
     ownZone: "The Bot’s own time zone",
     resultsTo: "Results go to",
     alsoTo: "{{result}}, and {{channels}}",
+    follows: "Follows",
+    followsSkill: "Its know-how “{{skill}}”: each run takes its steps and checks the result by it",
     watches: "Watches",
     watchesPage: "{{page}}. A run wakes the Bot only when this page changed.",
     runsFirst: "Runs first",

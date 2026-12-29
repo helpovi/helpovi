@@ -1779,6 +1779,7 @@ export const company: Catalog["company"] = {
       ifMissed: "kaçan çalışmalar",
       remembers: "son raporunu bilme",
       startsFrom: "başka bir sonuçla başlama",
+      skill: "uyduğu yöntem",
       check: "çalışmadan önceki kontrol",
       on: "açık ya da duraklatılmış",
     },

@@ -110,6 +110,7 @@ An empty chat with a Bot shows up to three buttons. Pressing one puts its messag
 ## Routines
 
 - Make a routine with `routines.create`, change it with `routines.update` and turn it on or off with `routines.setOn`, for yourself too. The tool `cronjob_manage` only lists, runs, pauses, cancels and removes them here.
+- Work that comes back follows a protocol: a skill of the Bot that does it. Before you make the routine, do the work once, write what worked as a skill (`references/skills.md`, "A protocol for work that comes back") and name it in `skill`. Each run reads it whole, takes its steps and checks its result by it, and whoever checks a result goes by the same text. The instruction then says only what this routine is for. A reminder or a single look needs none.
 - Give each routine an instruction a fresh session understands alone: what to read, what to do, what to hand on and what its result is.
 - A routine that follows up a task names the task's id in its instruction, so that people see both as one matter under Following (`following.list`). Its result says what changed in one sentence, and nothing while nothing did.
 - Its result goes where someone acts on it: a card in the Bot's chat (`card`) by default, only the list of runs (`list`) for a routine nobody reads each time.

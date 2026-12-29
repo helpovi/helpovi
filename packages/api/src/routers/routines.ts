@@ -10,7 +10,7 @@ import { refusalOf, routineHooks, routines as hermesRoutines } from "@helpovi/he
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 
-import { runHookAction, runRoutineAction } from "../company/ability-dispatch";
+import { runHookAction, runRoutineAction, runSkillAction } from "../company/ability-dispatch";
 import { activeBinding, BindingError } from "../company/bindings";
 import { companyZone } from "../company/clock";
 import { anothersRoutine } from "../company/origin";
@@ -298,6 +298,7 @@ export function toRoutine(
     startTrouble: starts?.trouble ?? null,
     remembers: reads.own,
     startsFrom: reads.others[0] ?? null,
+    skill: job.skills?.[0] ?? (job.skill || null),
     createdAt: ms(job.created_at),
     review: namedReview(job, name),
     model: job.model && job.provider ? { service: job.provider, model: job.model } : null,
@@ -615,6 +616,15 @@ async function requireInterval(
   if (runsTooOften(wanted, held)) throw refusedToBot(TOO_OFTEN);
 }
 
+/** Refuses a skill the Bot does not have or has turned off, which a run would go on without. */
+async function requireSkill(context: Context, botId: string, name: string, signal?: AbortSignal) {
+  const { skills } = await runSkillAction(context, botId, { op: "list" }, signal);
+  if (skills.some((skill) => skill.name === name && skill.use !== "off")) return;
+  throw refusedToBot(
+    `This Bot has no skill ${JSON.stringify(name)} turned on. abilities.skills lists the ones it has; write or share it first.`,
+  );
+}
+
 const ANOTHERS =
   "Another person set this routine, so this work does not change it. Say in your result what should change.";
 
@@ -685,6 +695,8 @@ export async function change(
   if (action.op !== "setOn" && action.startsFrom)
     await requireOwnLook(context, botId, action.startsFrom);
   if (context.bot && action.op !== "setOn") await requireInterval(context, botId, action, signal);
+  if (action.op !== "setOn" && action.skill)
+    await requireSkill(context, botId, action.skill, signal);
   if (groupId) await requirePostGroup(context, botId, groupId);
   // What a Bot changes is in the change log with its undo.
   const before =

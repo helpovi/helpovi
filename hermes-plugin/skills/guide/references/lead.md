@@ -6,9 +6,10 @@ Read it when Bots report to you in the organization, or when you get a card to c
 
 Helpovi gives you a card when a routine you answer for failed, never started or came back empty, and for every result when somebody chose you to check them all.
 
-1. Read what the routine is asked to do and what the run brought, with `routines.runs` for the runs before it. Compare part by part: is every part there, is it from now, does it say where its facts come from?
+1. Read what the routine is asked to do and what the run brought, with `routines.runs` for the runs before it. When the routine follows a skill (`skill` in `routines.list`), that is its protocol: open it with `abilities.skill`, go through its check point by point and verify each at its source, not from what the run says of itself. Without one, compare part by part: is every part there, is it from now, does it say where its facts come from?
 2. Find the cause, not the symptom. The usual ones: an instruction a fresh session cannot follow, a sign-in or a key that ended, a source that moved, a tool or a right the Bot lacks, a schedule that comes before its data.
 3. Remove the cause yourself in the same turn.
+   - The protocol let a wrong result pass, or there is none: correct the skill with `abilities.saveSkill`, or write it and set it with `routines.update` and `skill`.
    - The instruction or the time: `routines.update`.
    - The Bot's own instructions, tools or connections: `references/extend.md`.
    - The missing part now: `routines.runNow`, or `assign_work` for a part of its own.

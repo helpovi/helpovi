@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { skillNameSchema } from "./abilities.ts";
 import { botIdSchema } from "./bots.ts";
 import { claimSchema } from "./claims.ts";
 import { cronFields, isMonthDay } from "./cron-line.ts";
@@ -280,6 +281,8 @@ export const routineSchema = z.object({
   remembers: z.boolean().default(false),
   /** The Bot's other routine whose newest result each run reads first; it may be deleted by now. */
   startsFrom: z.string().nullable().default(null),
+  /** The Bot's skill each run follows and its result is checked by; null for an instruction alone. */
+  skill: z.string().nullable().optional(),
   createdAt: z.number().nullable(),
   /**
    * The company review this routine runs while it keeps the name Helpovi gave it, so a screen
@@ -463,6 +466,11 @@ export const createRoutineInputSchema = z.object({
   /** Another routine of the same Bot whose newest result each run reads first. */
   startsFrom: routineIdSchema.optional(),
   /**
+   * The Bot's skill that says how this work is done and how its result is checked. Each run reads it
+   * whole and follows it, and whoever checks a result goes by it. It goes with no ready job.
+   */
+  skill: skillNameSchema.optional(),
+  /**
    * The ready job this is, with its instruction in `from`. Its runs then read and do that job alone:
    * they send nothing, open no address and run no command. It stays so whoever edits it.
    */
@@ -503,6 +511,8 @@ export const updateRoutineInputSchema = routineRefSchema.extend({
   remembers: z.boolean().optional(),
   /** Another routine of the same Bot whose newest result each run reads first; null for none. */
   startsFrom: routineIdSchema.nullable().optional(),
+  /** The Bot's skill each run follows, as in `create`; null for none. */
+  skill: skillNameSchema.nullable().optional(),
   /** null removes the check, so every run wakes the Bot; `routines.setCheck` sets one. */
   check: z.null().optional(),
 });

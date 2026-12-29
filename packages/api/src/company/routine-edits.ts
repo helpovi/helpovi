@@ -37,6 +37,7 @@ export const routineEditSchema = z.object({
   ifMissed: routineIfMissedSchema,
   remembers: z.boolean(),
   startsFrom: z.string().nullable(),
+  skill: z.string().nullable().default(null),
   check: routineCheckSchema.nullable(),
   groupId: routineGroupSchema.nullable().default(null),
   on: z.boolean(),

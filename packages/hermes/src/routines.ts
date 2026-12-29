@@ -64,6 +64,9 @@ export const cronJobSchema = z.object({
   monitor_url: text,
   /** Jobs of the same profile whose newest result each run reads first; `self` is its own last one. */
   context_from: z.union([z.string(), z.array(z.string())]).nullish(),
+  /** The skills each run loads whole before the instruction; `skill` is the older form of one. */
+  skills: z.array(z.string()).nullish(),
+  skill: text,
   /**
    * Whether a time that passed while nothing ran is made up for with one run. Unset, Hermes makes up
    * for a repeating job without `grace_minutes`, and drops a one-off it finds two minutes late.
@@ -292,6 +295,8 @@ export interface CronJobFields {
   catch_up?: boolean;
   /** Jobs whose newest result each run reads first, `self` for its own; an empty list clears it. */
   context_from?: string[];
+  /** The skills each run loads whole; an empty list clears them. */
+  skills?: string[];
 }
 
 /** What Hermes takes on a change alone: its create route has no field for a page to watch. */

@@ -65,8 +65,12 @@ async function settingOf(source: ServerContext, botId: string, routineId: string
   const delivery = toDelivery(job.profile, job.deliver);
   const result = RESULT[resultOf(stored, { botId, id: routineId, delivery })];
   const schedule = job.schedule?.display ?? job.schedule_display;
+  const skill = job.skills?.[0] ?? job.skill;
   return {
     ready: jobOf(job.prompt) !== null,
+    protocol: skill
+      ? `It follows your skill ${shownName(skill)}, which this run loads. Take its steps in order. Before you end, go through what it says about checking the result, one point at a time, correct what does not hold, and name in the result what you could not do or check. When the work showed that a step is wrong or missing, correct the skill in this run.`
+      : null,
     text: [
       `The routine is ${shownName(routines.routineName(job))}`,
       schedule
@@ -118,6 +122,7 @@ async function requestOf(
     lines: [
       `This routine runs for ${who}.${set}`,
       ...(setting ? [setting.text] : []),
+      ...(setting?.protocol ? [setting.protocol] : []),
       ...(outside ? [notTheirWords] : []),
       ...(ready
         ? [

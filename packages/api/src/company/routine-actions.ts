@@ -386,6 +386,8 @@ const refuseGate = (words: string) => {
   throw new routineCheck.CheckRefused(words);
 };
 
+const READY_JOB = "It is a ready job, whose runs do that job alone, so it follows no skill.";
+
 /** What the job waits for at a connected app; null for any other. */
 async function startsOf(hub: HermesHub, job: Pick<CronJob, "profile" | "script">) {
   if (!routineEvents.isEventsScript(job.script)) return null;
@@ -629,6 +631,7 @@ async function applyRoutine(
           ? (await routines.blueprints(profile)).find((candidate) => candidate.key === from.key)
           : null;
       if (template === undefined) throw new RoutineNotFoundError();
+      if (input.skill && input.job) refuseGate(READY_JOB);
       const waiting = await waitFields(hub, profile, input, null);
       const fields = {
         ...waiting,
@@ -644,6 +647,7 @@ async function applyRoutine(
             : []),
           ...(input.startsFrom ? [input.startsFrom] : []),
         ],
+        ...(input.skill ? { skills: [input.skill] } : {}),
       };
       const make = async () => {
         if (from.kind === "own")
@@ -691,11 +695,12 @@ async function applyRoutine(
         input.onlyAfterChanges !== undefined ||
         input.startsWhen !== undefined ||
         Boolean(input.watch);
-      const rewording = input.instruction !== undefined;
+      const rewording = input.instruction !== undefined || Boolean(input.skill);
       const before =
         !gated && !delivering && !reading && !rewording && input.when?.kind !== "once"
           ? null
           : await routines.get(profile, input.routineId);
+      if (input.skill && before && jobOf(before.prompt)) refuseGate(READY_JOB);
       const waiting = await waitFields(
         hub,
         profile,
@@ -727,6 +732,7 @@ async function applyRoutine(
         ...(input.ifMissed ? { catch_up: input.ifMissed === "run" } : {}),
         ...(once && before?.catch_up == null ? { catch_up: true } : {}),
         ...(before && reading ? { context_from: await readsAfter(before) } : {}),
+        ...(input.skill !== undefined ? { skills: input.skill ? [input.skill] : [] } : {}),
         ...pinFields(input),
         ...watchField(input.watch),
         ...(await checkFields(hub, profile, input.check)),

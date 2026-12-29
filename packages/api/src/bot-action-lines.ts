@@ -410,8 +410,9 @@ export const ACTION_LINES: {
       recentRuns: "List the latest runs of all routines, or of one Bot's.",
       choices: "List the ready-made routines and where a routine's results can go.",
       create:
-        "Create a routine: work a Bot does on a schedule, such as every day, every morning or each week.",
-      update: "Change a routine: its instructions, schedule, time, model or where results go.",
+        "Create a routine: work a Bot does on a schedule, such as every day, every morning or each week. Write its steps and checks as a skill of that Bot first and name it in skill.",
+      update:
+        "Change a routine: its instructions, the skill it follows, schedule, time, model or where results go.",
       setCheck:
         "Set the check of a routine: a file of the working folder that runs before the Bot.",
       setReportsTo:

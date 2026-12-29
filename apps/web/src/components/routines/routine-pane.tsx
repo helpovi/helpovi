@@ -342,6 +342,13 @@ export function RoutinePane({
               ) : null}
             </Detail>
           ) : null}
+          {routine.skill ? (
+            <Detail term={t("routines.detail.follows")}>
+              <span data-routine-skill className="break-words">
+                {t("routines.detail.followsSkill", { skill: routine.skill })}
+              </span>
+            </Detail>
+          ) : null}
           {routine.watch ? (
             <Detail term={t("routines.detail.watches")}>
               <span data-routine-watch className="break-all">

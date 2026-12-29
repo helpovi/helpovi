@@ -14,6 +14,7 @@ export const ROUTINE_EDIT_FIELDS = [
   "ifMissed",
   "remembers",
   "startsFrom",
+  "skill",
   "check",
   "groupId",
   "on",

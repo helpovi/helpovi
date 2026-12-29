@@ -593,6 +593,48 @@ test("a routine's page runs it now and shows what it found, then edits it and de
   }
 });
 
+test("a routine follows one of its Bot's skills, which its page names, and none the Bot lacks", async ({
+  page,
+  owner,
+  stack,
+}) => {
+  const cookies = await cookiesOf(owner);
+  const skill = `smoke-protocol-${tag()}`;
+  const input = {
+    botId: fixtures.bora,
+    name: `Smoke protocol ${tag()}`,
+    when: { kind: "time", hour: 3, minute: 15, days: [1, 3, 5] },
+    timezone: "Europe/Istanbul",
+    from: { kind: "own", instruction: "Prepare the list in one line." },
+    skill,
+  };
+  await expect(rpc(stack, "routines/create", input, cookies, 60_000)).rejects.toThrow();
+  const { undo } = (await rpc(
+    stack,
+    "abilities/createSkill",
+    {
+      botId: fixtures.bora,
+      name: skill,
+      description: "Use it for the smoke list",
+      body: "1. Write the list.\n\nCheck: it has one line.",
+    },
+    cookies,
+    60_000,
+  )) as { undo: string };
+  try {
+    const made = (await rpc(stack, "routines/create", input, cookies, 60_000)) as Made;
+    await page.goto(`/bots/${fixtures.bora}/routines/${made.id}`);
+    await expect(page.locator("[data-routine-skill]")).toContainText(skill, { timeout: 60_000 });
+    await page.locator("[data-action=run]").click();
+    await expect(
+      page.locator('main section[aria-labelledby="routine-runs"] ol > li').first(),
+    ).toContainText("Fake reply", { timeout: 120_000 });
+  } finally {
+    await cleanUp(stack, cookies);
+    await rpc(stack, "company/undo", { id: undo }, cookies, 60_000);
+  }
+});
+
 test("a new routine takes the workspace's clock, one from another time zone names it, and one press moves it to the person's", async ({
   page,
   capture,

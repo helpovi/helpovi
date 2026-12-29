@@ -35,6 +35,18 @@ overdue-invoices/
 
 This is how Helpovi recommends writing a skill, not a rule: when the company works another way, follow it.
 
+## A protocol for work that comes back
+
+Work a person has you do again, on a routine or by asking, is done by one written protocol, so that it comes out the same each time and can be checked. It is an ordinary skill with these parts:
+
+- **When and for whom**: the request or the time that starts it, and who uses the result.
+- **Steps**: in order, each with where its facts come from. What is the same each time is a script.
+- **The result**: its form, where it goes and what it never leaves out.
+- **Check**: three to eight points somebody else can verify by looking, each with how: "The sum equals the shop's own report for the day: open it and compare", not "The numbers are right". Say what to do when a point fails.
+- **Learned**: what went wrong once and the step that prevents it now. Change the step itself, not only this list.
+
+Write it after the first time, without asking, and say so in one sentence. From then on open it before the work, take the steps in order and go through the check before you hand over. When a person corrects the result, correct the protocol in the same turn. A run or a result is judged against it: `references/lead.md`.
+
 ## When you did not know something
 
 You looked in your memory, your skills and the working folder, and a fact about this company or the way something is done here was still missing. Say so in your answer instead of guessing, and note it with `lessons.missed`: a `subject` of a few words ("Return period") and the `question` an answer would close. The person sees the list on your page under Abilities, the most often missed first, and teaches you from there.
