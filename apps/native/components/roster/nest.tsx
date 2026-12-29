@@ -8,11 +8,13 @@ import { Pressable, View } from "react-native";
 import { BotFace } from "@/components/bot-face";
 import { useShell } from "@/components/shell/shell-context";
 
-// A Bot's team under its row: a rail from the lead's face, an elbow to each Bot, and the line that
-// folds them. Faces shrink a step at each level, so the names keep their room.
+// A Bot's team under its row: a rail from the lead's face, an elbow to each Bot, and the button on
+// the rail that folds them. Faces shrink a step at each level, so the names keep their room.
 
 /** A row's face at each level under its team's first lead. */
 const FACES = [44, 36, 32] as const;
+/** The side of the button on the rail that folds a team. */
+const FOLD = 20;
 /** The most faces a folded team's line shows. */
 const SHOWN = 4;
 
@@ -58,8 +60,8 @@ export function NestElbow({ nest }: { nest: RosterNest }) {
 }
 
 /**
- * The line between a lead and its team: how many Bots are in it, and a press that folds them away
- * for the person. Folded, it shows who is in it and whether anything there is new.
+ * The button on a lead's rail that folds its team away for the person. Folded, the rail ends there
+ * and the team's faces stand beside it, with a dot while anything there is new.
  */
 export function TeamLine({
   line: { row, members, folded, unread, nest },
@@ -68,30 +70,41 @@ export function TeamLine({
 }) {
   const { t } = useTranslation();
   const { layout } = useShell();
-  const place = rowPlace(nest.level);
-  const count = t("company.botCount", { count: members.length });
+  const { rail } = rowPlace(nest.level - 1);
   return (
-    <View>
-      <NestRails nest={nest} />
-      <NestElbow nest={nest} />
+    // 28 px of the list, 44 to touch: Android gives a press outside its parent to nobody, so the
+    // line itself reaches over the rows beside it.
+    <View pointerEvents="box-none" className="z-1 -my-2 h-11 flex-row">
+      <View pointerEvents="none" className="absolute inset-x-0 inset-y-2">
+        <NestRails nest={nest} />
+        {nest.rails.at(-1) ? null : (
+          <View
+            className="absolute top-0 bottom-1/2 w-0.5 bg-line-strong"
+            style={{ start: rail - 1 }}
+          />
+        )}
+      </View>
       <Pressable
         testID={`team-${row.id}`}
         accessibilityRole="button"
         accessibilityState={{ expanded: !folded }}
         accessibilityLabel={[
           t("company.autonomy.teamOf", { name: row.bot.name }),
-          count,
+          folded ? t("company.botCount", { count: members.length }) : null,
           folded && unread > 0 ? t("sections.unread", { count: unread }) : null,
         ]
           .filter(Boolean)
           .join(", ")}
         onPress={() => layout.setFolded(teamFold(row.id), !folded)}
-        className="min-h-11 flex-row items-center gap-2 rounded-lg ps-2 pe-3 active:bg-fill-1"
-        style={{ marginStart: place.inset }}
+        className="h-11 flex-row items-center gap-2 px-3 active:opacity-60"
+        style={{ marginStart: rail - FOLD / 2 - 12 }}
       >
-        <Text size="caption" tone="ink-2" strong numberOfLines={1} className="flex-1 tabular-nums">
-          {count}
-        </Text>
+        <View
+          className="items-center justify-center rounded-full border border-line-strong bg-elevated"
+          style={{ width: FOLD, height: FOLD }}
+        >
+          <Icon icon={folded ? ChevronRight : ChevronDown} size={12} tone="ink-2" />
+        </View>
         {folded ? (
           <View className="flex-row items-center gap-1">
             {members.slice(0, SHOWN).map((each) => (
@@ -105,7 +118,6 @@ export function TeamLine({
             {unread > 0 ? <View className="ms-1 size-2.5 rounded-full bg-accent" /> : null}
           </View>
         ) : null}
-        <Icon icon={folded ? ChevronRight : ChevronDown} size={14} tone="ink-3" />
       </Pressable>
     </View>
   );
