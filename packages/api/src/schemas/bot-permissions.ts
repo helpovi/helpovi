@@ -63,6 +63,15 @@ export const setBotPermissionsInputSchema = z
       })
       .optional()
       .describe("Something they may do or decide themselves from now on."),
+    why: z
+      .string()
+      .trim()
+      .min(10)
+      .max(300)
+      .optional()
+      .describe(
+        "What you change and for which work, in one sentence in the owners' language. Needed when no owner's own message asks for it; the owners read it.",
+      ),
     takeBack: z
       .array(z.string().min(1).max(64))
       .max(100)

@@ -1127,7 +1127,7 @@ export const ACTION_LINES: {
       botPermissions:
         "Read every Bot's permissions: its level, and what it was allowed from now on with the id that takes each back.",
       setBotPermissions:
-        "The main Bot's, while an owner's own message asks: set the permissions of one Bot, several or all (bots null) in one call. A level, something to allow from now on (with the owner's actions it takes) and permissions to take back. Read company.botPermissions first, and tell the owner what each Bot may do afterwards.",
+        "The main Bot's: set the permissions of one Bot, several or all (bots null) in one call. A level, something to allow from now on (with the owner's actions it takes) and permissions to take back. Read company.botPermissions first. When an owner's own message asks, tell them what each Bot may do afterwards. When a Bot needs it for its work, name the Bots, say why, and give the narrowest thing for at most 90 days: no owner has to be asked, and they hear of it later.",
       initiative:
         "Read what a Bot brings up by itself: when it speaks up (asked, matters or always; null follows the company), the text whoever manages it wrote, and what it learned from the ratings of its cards.",
       setInitiative:

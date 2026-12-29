@@ -27,6 +27,8 @@ export interface BotCaller {
   session?: string | null;
   /** The routine or card whose run makes the call, as Hermes named it. */
   run?: Run | null;
+  /** The main Bot makes the call in `person`'s place, an owner who is not in the turn. */
+  inPlace?: true;
   /** The secret fields of this call's input the Bot filled from files with values it made itself. */
   handed?: readonly string[];
   /**

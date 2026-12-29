@@ -195,7 +195,8 @@ export function renderPolicy(policy: OperatingPolicy): string {
     [
       `1. Act: ${policy.levels.act ?? ACT_TEXT}`,
       `2. Act and record: ${policy.levels.record ?? RECORD_TEXT}`,
-      "3. A person decides items on the closed list. Do all you can, then use escalate with progress, options, your recommendation, cost of waiting, deadline and default if unanswered. Continue other work. The answer comes to your Bot Chat.",
+      "3. A permission, tool or plugin your work lacks: ask the main Bot. It gives what the work needs, or says that a person decides.",
+      "4. A person decides items on the closed list. Do all you can, then use escalate with progress, options, your recommendation, cost of waiting, deadline and default if unanswered. Continue other work. The answer comes to your Bot Chat.",
     ].join("\n"),
     `${spend} Before escalating, use find_precedent. Apply a matching human decision one level lower, within your rights, and decide yourself what a permission it lists covers. When you escalate a kind of decision that will come again, offer from_now_on, so one answer settles the later ones too.`,
     ...(policy.holdSends

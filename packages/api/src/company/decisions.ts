@@ -155,6 +155,8 @@ export const escalationArgs = z
     amount: decisionAmountSchema.optional(),
     /** Somebody said that this one is theirs to decide, so no level leaves it to the Bot. */
     person_decides: z.boolean().optional(),
+    /** The main Bot already said that a person has to decide this one. */
+    main_bot_said: z.boolean().optional(),
     /** Only an owner of the installation answers it; the answer gives the Bot none of their rights. */
     for_owner: z.boolean().optional(),
     /** One of Helpovi's actions with its input, which runs once as the owner who allows it. */
@@ -1760,7 +1762,10 @@ export class DecisionDesk extends CompanyDesk {
     if (given) this.afterSettled(given.id);
   }
 
-  /** Leaves something to each of `botIds` from now on, as an owner asked; `reverse` ends each one. */
+  /**
+   * Leaves something to each of `botIds` from now on, as an owner asked, or as the main Bot `by`
+   * decided in that owner's place; `reverse` ends each one.
+   */
   async allowLasting(
     ownerId: string,
     botIds: readonly string[],
@@ -1770,24 +1775,33 @@ export class DecisionDesk extends CompanyDesk {
       each,
       days,
     }: Pick<Lasting, "covers" | "actions" | "days"> & { each?: Lasting["each"] | undefined },
+    by: { botId: string; why: string } | null = null,
   ): Promise<void> {
     const now = new Date(this.now());
     const lasting: Lasting = { covers, actions, each: each ?? null, days };
     const rows = botIds.map((botId): typeof decision.$inferInsert => ({
       id: newId(),
       kind: "escalation",
-      actorKind: "person",
-      actorId: ownerId,
+      actorKind: by ? "bot" : "person",
+      actorId: by?.botId ?? ownerId,
       botId,
       title: covers.slice(0, 200),
+      detail: by?.why ?? null,
       options: [{ id: FROM_NOW_ON, label: covers }],
       choice: FROM_NOW_ON,
       status: "settled",
-      settledByKind: "person",
-      settledBy: ownerId,
+      settledByKind: by ? "bot" : "person",
+      settledBy: by?.botId ?? ownerId,
       settledAt: now,
       createdAt: now,
-      data: { lasting, given: true, ...(actions.length > 0 ? { forOwner: true } : {}) },
+      // The Bot that asked reads the main Bot's own answer, so no turn is spent on telling it again.
+      ...(by ? { deliveredAt: now } : {}),
+      data: {
+        lasting,
+        given: true,
+        ...(by ? { inPlaceOf: ownerId } : {}),
+        ...(actions.length > 0 ? { forOwner: true } : {}),
+      },
     }));
     if (rows.length === 0) return;
     await this.db.insert(decision).values(rows);
@@ -1816,8 +1830,14 @@ export class DecisionDesk extends CompanyDesk {
     this.changed();
   }
 
-  /** Records a decision a Bot made itself. */
-  async record(profile: string, args: RecordArgs & Origin): Promise<Record<string, unknown>> {
+  /**
+   * Records a decision a Bot made itself; the main Bot may make one `about` another Bot, in an
+   * owner's place.
+   */
+  async record(
+    profile: string,
+    args: RecordArgs & Origin & { about?: string; inPlaceOf?: string },
+  ): Promise<Record<string, unknown>> {
     const id = newId();
     const now = new Date(this.now());
     const receipt = await this.saveEvent({
@@ -1825,7 +1845,7 @@ export class DecisionDesk extends CompanyDesk {
       kind: "decision",
       actorKind: "bot",
       actorId: profile,
-      botId: profile,
+      botId: args.about ?? profile,
       cardId: args.card_id ?? null,
       topic: args.topic ?? null,
       forUser: args.forUser ?? null,
@@ -1835,6 +1855,7 @@ export class DecisionDesk extends CompanyDesk {
       level: args.level ?? null,
       amount: args.amount ?? null,
       ...(args.under ? { data: { under: args.under } } : {}),
+      ...(args.inPlaceOf ? { data: { inPlaceOf: args.inPlaceOf } } : {}),
       status: "settled",
       settledByKind: "bot",
       settledBy: profile,

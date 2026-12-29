@@ -17,6 +17,7 @@ import { ACTION_LINES, READ_FIRST } from "./bot-action-lines";
 import { actionSearch } from "./bot-action-search";
 import { scanMark, secretMark, type ScanMark, type SecretMark } from "./company/decision-mark";
 import { ToolRefusal } from "./company/desk";
+import { ownerInPlace } from "./company/main-bot";
 import { shownName } from "./company/organization";
 import {
   actionNameSchema,
@@ -427,39 +428,55 @@ export function findActions(
 }
 
 const OWNERS_ONLY =
-  "Only an owner of the installation changes this, while their own message asks you to. In any other turn, bring it to the owners once with escalate, for_owner true, and this action and its input. An owner can also allow you the action from now on.";
+  "Only an owner of the installation changes this, while their own message asks you to. In any other turn, ask the main Bot with ask_teammate when your work needs it: it takes most of what Bots are equipped with in the owners' place. What it leaves to a person, bring to the owners once with escalate, for_owner true, and this action and its input.";
 const A_PERSONS =
   "It belongs to a person, or removes what nobody can bring back: only a person's own message in this turn starts it.";
 const NO_RIGHT = "The person this turn acts for has no access that covers this on any Bot.";
 
-/**
- * The owner's actions this turn runs without an owner in it, each with the owner who allowed the Bot
- * that action from now on. None in an owner's own turn, which needs no permission, in one nobody
- * asked for, or on another computer.
- */
-async function allowedFromNowOn(
-  server: ServerContext,
-  caller: BotCaller,
-): Promise<ReadonlyMap<string, string>> {
-  const access = await standingAccess(server, caller);
-  return !access || access.owner || access.away
-    ? new Map()
-    : standingOwners(server, caller.profile);
+/** An owner's action that runs without an owner in the turn. */
+interface Allowed {
+  /** The owner it runs as. */
+  owner: string;
+  /** The main Bot runs it in their place; else they allowed the Bot this one from now on. */
+  inPlace: boolean;
 }
 
 /**
- * The owner as whom the call runs, when one allowed the Bot this action from now on; null when it
- * runs with the turn's own rights. The input still has to be one an owner could have allowed.
+ * The owner's actions this turn runs without an owner in it: those an owner allowed the Bot from now
+ * on, and those the main Bot takes in the owners' place. None in an owner's own turn, which needs no
+ * permission, in one nobody asked for or somebody outside may have worded, or on another computer.
+ */
+async function allowedHere(
+  server: ServerContext,
+  caller: BotCaller,
+): Promise<ReadonlyMap<string, Allowed>> {
+  const access = await standingAccess(server, caller);
+  if (!access || access.owner || access.away) return new Map();
+  const [inPlace, standing] = await Promise.all([
+    ownerInPlace(server, caller.profile),
+    standingOwners(server, caller.profile),
+  ]);
+  return new Map<string, Allowed>([
+    ...inPlace.actions.map((name) => [name, { owner: inPlace.owner, inPlace: true }] as const),
+    ...[...standing].map(([name, owner]) => [name, { owner, inPlace: false }] as const),
+  ]);
+}
+
+/**
+ * The owner as whom the call runs, when one allowed the Bot this action from now on or the main Bot
+ * takes it in their place; null when it runs with the turn's own rights. What an owner allowed still
+ * has to have an input they could have allowed.
  */
 async function ownerBehind(
   server: ServerContext,
   caller: BotCaller,
   { action: name, input = {} }: z.infer<typeof runActionArgs>,
-): Promise<Person | null> {
-  const ownerId = (await allowedFromNowOn(server, caller)).get(name);
-  if (!ownerId || !isJson(input)) return null;
-  await checkOwnerAction(server, caller.profile, { name, input });
-  return currentPerson(server, ownerId);
+): Promise<{ person: Person; inPlace: boolean } | null> {
+  const allowed = (await allowedHere(server, caller)).get(name);
+  if (!allowed || !isJson(input)) return null;
+  if (!allowed.inPlace) await checkOwnerAction(server, caller.profile, { name, input });
+  const person = await currentPerson(server, allowed.owner);
+  return person && { person, inPlace: allowed.inPlace };
 }
 
 /** The actions of `findActions` for the turn `caller` stands for, by the rule that runs them. */
@@ -476,7 +493,7 @@ export async function discoverActions(
       throw error;
     },
   );
-  const allowed = await allowedFromNowOn(server, caller);
+  const allowed = await allowedHere(server, caller);
   return findActions(args, ({ name, access: asks }) => {
     const policy = policyNamed(name);
     if (!access || !policy) return NO_RIGHT;
@@ -567,8 +584,15 @@ export async function runAction(
     );
   const { person } = caller;
   const ownersOnly = await isOwnersOnly(entry.action);
-  const owner = ownersOnly ? await ownerBehind(server, caller, args) : null;
-  const bot = owner ? { profile: caller.profile, person: owner } : caller;
+  const behind = ownersOnly ? await ownerBehind(server, caller, args) : null;
+  const owner = behind?.person ?? null;
+  const bot: BotCaller = behind
+    ? {
+        profile: caller.profile,
+        person: behind.person,
+        ...(behind.inPlace ? { inPlace: true as const } : {}),
+      }
+    : caller;
   const context: Context = { ...server, session: null, bot: { ...bot, handed } };
   const input =
     handed.length > 0 ? merged(isJson(args.input) ? args.input : {}, given) : args.input;
@@ -592,13 +616,15 @@ export async function runAction(
   const answer = clipped(await readable(shown));
   return {
     result: values.length > 0 ? JSON.parse(scrubbed(JSON.stringify(answer), values)) : answer,
-    as: owner
-      ? `allowed from now on by ${shownName(owner.name)}`
-      : person
-        ? `asked by ${shownName(person.name)}`
-        : caller.work
-          ? "for the person this work belongs to, who is not in this turn"
-          : "no person asked",
+    as: behind?.inPlace
+      ? "by you as the main Bot, in the owners' place"
+      : owner
+        ? `allowed from now on by ${shownName(owner.name)}`
+        : person
+          ? `asked by ${shownName(person.name)}`
+          : caller.work
+            ? "for the person this work belongs to, who is not in this turn"
+            : "no person asked",
   };
 }
 

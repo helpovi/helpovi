@@ -10,7 +10,7 @@ import { writtenOut } from "../schemas/written-out";
 import { activeBinding } from "./bindings";
 import { ToolRefusal } from "./desk";
 import { companyHomes, type CompanySource } from "./installations";
-import { standingRows } from "./standing-permissions";
+import { giverOf, standingRows } from "./standing-permissions";
 import { quoted } from "./turn";
 
 // One of Helpovi's actions a Bot asks the owners to allow (ADR-024). The escalation holds the exact
@@ -136,10 +136,11 @@ export async function standingOwners(
     const actions = standingActionsOf(row).filter(
       (name) => !found.has(name) && !NEVER_STANDING.has(name),
     );
-    if (actions.length === 0 || !row.settledBy) continue;
-    const access = await accessFor(source, row.settledBy);
+    const giver = giverOf(row);
+    if (actions.length === 0 || !giver) continue;
+    const access = await accessFor(source, giver);
     if (!access.owner || !access.may(botId, "talk")) continue;
-    for (const name of actions) found.set(name, row.settledBy);
+    for (const name of actions) found.set(name, giver);
   }
   return found;
 }

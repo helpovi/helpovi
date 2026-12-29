@@ -369,13 +369,13 @@ export const companyRouter = {
     .handler(async ({ context, input }) => {
       if (!(await mayWiden(context, context.actor, context.access)))
         throw new ORPCError("FORBIDDEN", { message: MAIN_BOT_ONLY });
-      await setBotPermissions(context, context.actor, context.person.id, input).catch(
-        (error: unknown) => {
-          if (error instanceof ToolRefusal)
-            throw new ORPCError("BAD_REQUEST", { message: error.message });
-          throw error;
-        },
-      );
+      await setBotPermissions(context, context.actor, context.person.id, input, {
+        inPlace: context.bot?.inPlace === true,
+      }).catch((error: unknown) => {
+        if (error instanceof ToolRefusal)
+          throw new ORPCError("BAD_REQUEST", { message: error.message });
+        throw error;
+      });
       return readBotPermissions(context);
     }),
 

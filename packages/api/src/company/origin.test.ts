@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeEach, afterEach, test } from "node:test";
 
+import { decision } from "@helpovi/db/schema/company";
 import { boardRoute, goal } from "@helpovi/db/schema/goals";
 import { botBinding } from "@helpovi/db/schema/installations";
 import { userAppearance } from "@helpovi/db/schema/appearance";
@@ -492,6 +493,48 @@ test("a person's words in somebody else's conversation give its turn none of the
   for (const at of [mine, chat]) await tool("check_authority", { revision: null, acts: true }, at);
   assert.equal(await write(mine), "");
   assert.equal(await write(chat), "", "her own Bot Chat");
+});
+
+test("a Bot's question goes to the main Bot before a person, unless it is a person's to settle", async () => {
+  await testConversation(store.db, "olga", ada);
+  hermesChats("s-chat");
+  running.set("s-chat", "person:olga/1");
+  const hers = { session: "s-chat", turn: "t1" };
+  await tool("check_authority", { revision: null, acts: true }, hers);
+  const ask = {
+    title: "May I turn on the browser?",
+    options: ["Yes", "No"],
+    recommendation: "Yes",
+    cost_of_waiting: "The check waits",
+    about: "access",
+    deadline_minutes: 60,
+    for_owner: true,
+    action: "abilities.setTool",
+    input: { botId: ada, name: "browser", on: true },
+  };
+  const asked = async (more: Record<string, unknown>) => {
+    const answer = await tool("escalate", { ...ask, ...more }, hers);
+    assert.ok(answer.ok, errorOf(answer));
+    return z
+      .object({ result: z.object({ waiting: z.boolean(), message: z.string().optional() }) })
+      .parse(answer.body).result;
+  };
+  const main = botIdOf(hub, "default");
+  await store.db.transaction((tx) =>
+    writeLinkIn(tx, { kind: "system", id: null }, { from: ada, to: main }, true),
+  );
+  await testGrant(store.db, "olga", main, "message");
+  const first = await asked({});
+  assert.equal(first.waiting, false);
+  assert.match(first.message ?? "", /main_bot_said/);
+  assert.equal((await store.db.select().from(decision)).length, 0);
+  assert.equal((await asked({ main_bot_said: true })).waiting, true);
+  assert.equal(
+    (await asked({ title: "Pay it?", amount: { value: 90, currency: "USD" } })).waiting,
+    true,
+  );
+  await decisionDesk(server()).idle();
+  decisionDesk(server()).stop();
 });
 
 test("silence settles a question only where somebody stands behind the turn that asked it", async () => {

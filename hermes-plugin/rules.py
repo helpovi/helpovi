@@ -44,6 +44,14 @@ def ask(session_id="", turn_id="") -> dict | None:
     return result
 
 
+def _with_news(told: dict | None, news) -> dict | None:
+    """The note's answer with ``news``, which holds for this turn alone and so has no version."""
+    if not isinstance(news, str) or not news:
+        return told
+    text = f"<helpovi-news>\n{news}\n</helpovi-news>"
+    return {"context": "\n\n".join([*([told["context"]] if told else []), text])}
+
+
 def _copy() -> Path:
     return company._root() / "helpovi" / COPIES / f"{company._profile()}.md"
 
@@ -99,7 +107,8 @@ def telling(in_child=lambda: False):
         if answer:
             keep_copy(answer["copy"])
             _hand_down(session_id, answer["helper"])
-            return notes.due(TAG, answer["text"], conversation_history, turn_id)
+            told = notes.due(TAG, answer["text"], conversation_history, turn_id)
+            return _with_news(told, answer.get("news"))
         if notes.held_version(TAG, conversation_history) is not None:
             return None
         text = read_copy()

@@ -6,11 +6,14 @@ import { HermesHub } from "@helpovi/hermes";
 
 import { accessFor } from "../access/access";
 import { testPerson } from "../access/access.fixtures";
+import { user } from "@helpovi/db/schema/auth";
+import { eq } from "drizzle-orm";
 import { autonomyOf, leftToBot, readAutonomy, setAutonomy } from "./autonomy";
 import { mayWiden, readBotPermissions, setBotPermissions } from "./bot-permissions";
 import { ToolRefusal } from "./desk";
 import { botIdOf } from "./identity";
 import { bindTestProfiles } from "./identity.fixtures";
+import { givenInPlace, ownerInPlace } from "./main-bot";
 import { checkStandingActions, standingOwner } from "./owner-action";
 
 let store: TestDatabase;
@@ -36,6 +39,8 @@ afterEach(async () => {
 
 const source = () => ({ db: store.db, hermes: async () => hub });
 const byMain = () => ({ kind: "bot", id: main }) as const;
+const inPlace = { inPlace: true };
+const why = "Ada needs the colour action for the new look.";
 const levels = async () =>
   Object.fromEntries(
     (await readBotPermissions(source())).map((bot) => [bot.botId, bot.own ?? bot.inherited]),
@@ -65,6 +70,44 @@ test("the main Bot sets every Bot at once and one by one, and takes a permission
     takeBack: [permission?.id ?? ""],
   });
   assert.equal(await standingOwner(source(), bora, action), null);
+});
+
+test("the main Bot gives a Bot what its work needs in an owner's place, and says so once", async () => {
+  const action = "abilities.setTool";
+  assert.equal((await ownerInPlace(source(), main)).owner, "boss");
+  assert.deepEqual((await ownerInPlace(source(), ada)).actions, []);
+  const allow = { covers: "Turning on tools for its work", actions: [action], days: 30 };
+  await setBotPermissions(source(), byMain(), "boss", { bots: [ada], allow, why }, inPlace);
+  assert.equal(await standingOwner(source(), ada, action), "boss");
+  const [owner] = await store.db.select().from(user).where(eq(user.id, "boss"));
+  const turn = { profile: main, person: owner ?? null };
+  assert.match(await givenInPlace(source(), turn), /Turning on tools for its work/);
+  assert.equal(await givenInPlace(source(), turn), "");
+});
+
+test("in an owner's place it gives no access, no more money than the policy and no level somebody set", async () => {
+  const give = (input: Partial<Parameters<typeof setBotPermissions>[3]>) =>
+    setBotPermissions(source(), byMain(), "boss", { bots: [ada], why, ...input }, inPlace);
+  const covers = "Something its work needs";
+  for (const action of ["people.setPermissions", "company.setPolicy", "company.setAppearance"])
+    await assert.rejects(give({ allow: { covers, actions: [action], days: 30 } }), ToolRefusal);
+  const each = { value: 51, currency: "USD" };
+  await assert.rejects(give({ allow: { covers, actions: [], days: 30, each } }), ToolRefusal);
+  await assert.rejects(give({ bots: null, level: "full" }), ToolRefusal);
+  await assert.rejects(give({ level: "full", why: undefined }), ToolRefusal);
+  await setAutonomy(store.db, { kind: "person", id: "boss" }, { botId: ada, team: null }, "guided");
+  await assert.rejects(give({ level: "full" }), ToolRefusal);
+  assert.equal((await readBotPermissions(source())).flatMap((bot) => bot.standing).length, 0);
+});
+
+test("a lower level of the main Bot ends what it does in an owner's place", async () => {
+  await setAutonomy(
+    store.db,
+    { kind: "person", id: "boss" },
+    { botId: main, team: null },
+    "standard",
+  );
+  assert.deepEqual((await ownerInPlace(source(), main)).actions, []);
 });
 
 test("nothing is written when one part cannot be, and no Bot is allowed to widen from now on", async () => {

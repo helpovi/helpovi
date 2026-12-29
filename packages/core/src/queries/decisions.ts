@@ -399,7 +399,11 @@ export function useDecisionText({ botName, me }: { botName: NameOfBot; me: strin
       if (view.settledBy?.kind === "system")
         return t("company.decisions.decidedBySilence", { when: settled });
       if (view.settledBy?.kind === "bot")
-        return t("company.decisions.decidedByBot", { bot, when: settled });
+        // The main Bot gives another Bot something in the owners' place.
+        return t("company.decisions.decidedByBot", {
+          bot: view.settledBy.id ? botName(view.settledBy.id) : bot,
+          when: settled,
+        });
       return t("company.decisions.decidedBy", {
         name: view.settledBy?.name ?? view.actor.name ?? "",
         when: settled,

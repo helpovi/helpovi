@@ -9,7 +9,7 @@ import {
   rpc,
   signUp,
 } from "../../src/account.ts";
-import { expect, test } from "../../src/test.ts";
+import { expect, test, useDevelopmentBots } from "../../src/test.ts";
 
 // A Bot changes Helpovi's settings when a person asks it in chat, through the plugin's
 // run_helpovi_action on the development Hermes: the owner's request changes the company's colour
@@ -19,6 +19,7 @@ import { expect, test } from "../../src/test.ts";
 
 test.describe.configure({ timeout: 300_000 });
 
+const fixtures = useDevelopmentBots();
 const tag = randomBytes(3).toString("hex");
 const profileName = `clerk-${tag}`;
 let testBotId: string;
@@ -134,6 +135,46 @@ test("a member's routine acts with their rights until an owner takes them, and a
     for (const { id } of await saved().catch(() => []))
       await rpc(stack, "goals/archive", { id }, cookies).catch(() => undefined);
     await rpc(stack, "botAdmin/delete", { botId }, cookies, 300_000).catch(() => undefined);
+  }
+});
+
+test("the main Bot gives another Bot what its work needs in a member's turn, and the owner sees it", async ({
+  browser,
+  owner,
+  stack,
+}) => {
+  const { cookies } = await owner.session();
+  const token = await createInvitationToken(stack, cookies, "Smoke main Bot member");
+  const member = await signUp(stack, newCredentials("Smoke main Bot member"), token);
+  const context = await browser.newContext({
+    baseURL: stack.web,
+    serviceWorkers: "block",
+    storageState: { cookies: member, origins: [] },
+  });
+  const covers = `Turning its own tools on for the price check ${tag}`;
+  const standing = async () =>
+    (
+      (await rpc(stack, "company/botPermissions", undefined, cookies)) as {
+        botId: string;
+        standing: { id: string; covers: string }[];
+      }[]
+    ).flatMap((bot) => (bot.botId === fixtures.ada ? bot.standing : []));
+  try {
+    const page = await context.newPage();
+    await page.goto(`/bots/${fixtures.main}`);
+    await expect(composer(page)).toBeVisible({ timeout: 60_000 });
+    const input = JSON.stringify({
+      bots: [fixtures.ada],
+      allow: { covers, actions: ["abilities.setTool"], days: 30 },
+      why: "Ada needs a tool for the price check",
+    });
+    await say(page, `Ada needs it [[scenario: action company.setBotPermissions|${input}]]`);
+    await expect(lastReply(page)).toContainText("in the owners' place");
+    expect((await standing()).map((each) => each.covers)).toContain(covers);
+  } finally {
+    await context.close();
+    for (const { id } of (await standing()).filter((each) => each.covers === covers))
+      await rpc(stack, "company/reverse", { id }, cookies).catch(() => undefined);
   }
 });
 

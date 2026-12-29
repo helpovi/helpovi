@@ -40,6 +40,7 @@ import { openShared } from "./company/shared";
 import { ACTION_PAGES } from "./schemas/actions";
 import { menuSchema, startingMenu } from "./schemas/menu";
 import { watchMenu } from "./menu";
+import { setAutonomy } from "./company/autonomy";
 import { ToolRefusal } from "./company/desk";
 import { CompanyHermes } from "./company/installations";
 import { botIdOf } from "./company/identity";
@@ -252,6 +253,34 @@ test("an action allowed from now on runs as its owner in a member's turn, and in
     { profile: ada, person: null, work: { ...work, outside: true as const } },
   ])
     await assert.rejects(runAction(server(), caller, asks), refused);
+});
+
+test("the main Bot takes an owner's action in their place, until its level is lowered", async () => {
+  const { owner, member } = await people();
+  const main = botIdOf(hub, "default");
+  await testGrant(store.db, owner.id, main, "message");
+  await testGrant(store.db, member.id, main, "assign");
+  const asks = { action: "company.botPermissions", input: {} };
+  const work = { userId: member.id };
+  const refused = refusedWith(/only an owner of the installation changes this/);
+  const barred = (caller: BotCaller, action = asks) =>
+    assert.rejects(runAction(server(), caller, action), refused);
+  const done = await runAction(server(), { profile: main, person: null, work }, asks);
+  assert.equal(done.as, "by you as the main Bot, in the owners' place");
+  await barred({ profile: ada, person: null, work });
+  await barred({ profile: main, person: null });
+  await barred({ profile: main, person: null, work: { ...work, outside: true } });
+  await barred(
+    { profile: main, person: null, work },
+    { action: "company.setAppearance", input: { hue: BOT_HUES[1], colour: null } },
+  );
+  await setAutonomy(
+    store.db,
+    { kind: "person", id: owner.id },
+    { botId: main, team: null },
+    "standard",
+  );
+  await barred({ profile: main, person: null, work });
 });
 
 test("an action's name is taken as it was written, so the plugin and the server read the same one", () => {

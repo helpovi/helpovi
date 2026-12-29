@@ -25,7 +25,7 @@ import {
   type RuleValues,
   type RuleView,
 } from "../schemas/rules";
-import { AUTONOMY_NOTE, autonomyOf } from "./autonomy";
+import { AUTONOMY_NOTE, autonomyOf, IN_PLACE_NOTE, mainBotDecides } from "./autonomy";
 import { savedRoster } from "./bindings";
 import { companyZone, personZone } from "./clock";
 import { CompanyDesk } from "./desk";
@@ -850,13 +850,18 @@ export async function rulesNote(db: Database, caller: BotCaller): Promise<RulesN
     await companyZone(db),
     reader.userId ? await personZone(db, reader.userId) : null,
   );
-  const level = AUTONOMY_NOTE[await autonomyOf(db, caller.profile)];
+  const level = [
+    AUTONOMY_NOTE[await autonomyOf(db, caller.profile)],
+    (await mainBotDecides(db)) === caller.profile ? IN_PLACE_NOTE : null,
+  ]
+    .filter((part) => part !== null)
+    .join("\n\n");
   const raises = await initiativeNote(db, caller);
   const withLevel = (
     { head, foot }: { head: string; foot: string },
     ...more: (string | null)[]
   ) => ({
-    head: [head, level, ...more].filter((part) => part !== null).join("\n\n"),
+    head: [head, level || null, ...more].filter((part) => part !== null).join("\n\n"),
     foot,
   });
   return {

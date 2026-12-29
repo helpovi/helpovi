@@ -1,7 +1,7 @@
 import type { Database } from "@helpovi/db";
 import { decision } from "@helpovi/db/schema/company";
 import { ORPCError } from "@orpc/server";
-import { and, desc, eq, notExists } from "drizzle-orm";
+import { and, desc, eq, notExists, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 
 import { accessFor, accessOf, type Access } from "../access/access";
@@ -28,9 +28,20 @@ export const notReversed = (db: Reader) =>
       .where(and(eq(back.botId, decision.botId), eq(back.reverses, decision.id))),
   );
 
+/**
+ * The person who stands behind a permission: whoever gave it, or the owner in whose place the main
+ * Bot did (`main-bot.ts`). Only the server writes `inPlaceOf`.
+ */
+export function giverOf(row: Pick<Row, "settledByKind" | "settledBy" | "data">): string | null {
+  if (row.settledByKind === "person") return row.settledBy;
+  const owner = row.data?.inPlaceOf;
+  return row.settledByKind === "bot" && typeof owner === "string" ? owner : null;
+}
+
 /** Whether the decision gave its Bot a permission that lasts until it is reversed. */
-export const gaveStanding = (row: Pick<Row, "status" | "choice" | "settledByKind">): boolean =>
-  row.status === "settled" && row.choice === FROM_NOW_ON && row.settledByKind === "person";
+export const gaveStanding = (
+  row: Pick<Row, "status" | "choice" | "settledByKind" | "settledBy" | "data">,
+): boolean => row.status === "settled" && row.choice === FROM_NOW_ON && giverOf(row) !== null;
 
 /** The Bot's permissions of one kind that nobody took back and that have not run out, the newest first. */
 export async function standingRows(
@@ -47,7 +58,10 @@ export async function standingRows(
         eq(decision.kind, kind),
         eq(decision.status, "settled"),
         eq(decision.choice, FROM_NOW_ON),
-        eq(decision.settledByKind, "person"),
+        or(
+          eq(decision.settledByKind, "person"),
+          sql`json_extract(${decision.data}, '$.inPlaceOf') is not null`,
+        ),
         notReversed(db),
       ),
     )
@@ -58,8 +72,9 @@ export async function standingRows(
 
 /** Whether whoever gave a permission over what the Bot decides or sends still manages it. */
 async function giverStands(db: Database, row: Row): Promise<boolean> {
-  if (!row.settledBy || !row.botId) return false;
-  const access = await accessFor({ db }, row.settledBy);
+  const giver = giverOf(row);
+  if (!giver || !row.botId) return false;
+  const access = await accessFor({ db }, giver);
   return worksWith(access, row.botId) && access.may(row.botId, "manage");
 }
 

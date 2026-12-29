@@ -99,6 +99,7 @@ import { assignCall, assignParts } from "./work-plans";
 import { directoryArgs, organizationDesk } from "./organization";
 import { pageProofs } from "./page-proofs";
 import { autonomyOf, DECIDE_IT, leftToBot, sendsAtOnce } from "./autonomy";
+import { givenInPlace, mainBotFirst } from "./main-bot";
 import {
   checkReply,
   replyArgs,
@@ -720,7 +721,9 @@ async function runTool(
       if (!writer || !input.session) return rulesNote(options.db, await caller());
       const turn = await personsTurn(options, profile, input.session, writer);
       await verify?.();
-      return rulesNote(options.db, turn);
+      const note = await rulesNote(options.db, turn);
+      const news = await givenInPlace(options, turn);
+      return news ? { ...note, news } : note;
     }
     case "onboarding_note": {
       if (input.run || !input.session) return { text: "" };
@@ -823,10 +826,15 @@ async function runTool(
           about,
           amount: amount ?? from_now_on?.each,
           kept,
-          forOwner: Boolean(call.args.action || call.args.for_owner || from_now_on?.actions.length),
-        })
-      )
-        return { waiting: false, message: DECIDE_IT };
+          forOwner: Boolean(call.args.for_owner || actions.length > 0),
+        };
+        if (leftToBot(await autonomyOf(options.db, profile), asked))
+          return { waiting: false, message: DECIDE_IT };
+        const first = call.args.main_bot_said
+          ? null
+          : await mainBotFirst(options, await caller(), { ...asked, actions });
+        if (first) return { waiting: false, message: first };
+      }
       return desk.escalate(profile, {
         ...call.args,
         ...from,
