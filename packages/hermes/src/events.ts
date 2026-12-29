@@ -719,12 +719,16 @@ export function clarifyFrom(result: unknown): ClarifyOutcome | undefined {
   };
 }
 
+/** A tool's JSON result, also with the bracketed notes Hermes writes to the model after it. */
 function safeJson(text: string): unknown {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return undefined;
-  }
+  const note = text.indexOf("\n\n[");
+  for (const json of note < 0 ? [text] : [text, text.slice(0, note)])
+    try {
+      return JSON.parse(json);
+    } catch {
+      // The next reading leaves the notes out.
+    }
+  return undefined;
 }
 
 const CHANGED: Record<string, Extract<HermesEvent, { type: "changed" }>["what"]> = {

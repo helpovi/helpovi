@@ -1489,7 +1489,8 @@ function correctionOf(messages, at) {
 function answersFrom(results) {
   for (const result of results) {
     try {
-      const parsed = JSON.parse(result);
+      // From the third identical question on, Hermes writes a note of its own after the result.
+      const parsed = JSON.parse(result.split("\n\n[")[0]);
       const responses = parsed?.responses;
       if (Array.isArray(responses)) {
         return responses

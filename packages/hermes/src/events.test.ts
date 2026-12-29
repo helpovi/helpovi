@@ -1,7 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { normalizeEvent, shortArgs } from "./events";
+import { clarifyFrom, normalizeEvent, shortArgs } from "./events";
+
+test("an answer is read also where Hermes wrote a note to the model after it", () => {
+  const result = JSON.stringify({
+    responses: [{ question: "Which colour?", status: "answered", user_response: "Oat" }],
+    outcome: "submitted",
+  });
+  const note = "[hermes note: this is the 3rd consecutive identical call to clarify.]";
+  for (const text of [result, `${result}\n\n${note}`])
+    assert.equal(clarifyFrom(text)?.answers[0]?.answer, "Oat");
+  assert.equal(clarifyFrom(`No answer.\n\n${note}`), undefined);
+});
 
 test("an ended lesson's step names the lesson, and another action's input stays out", () => {
   const lesson = "lesson-0123456789abcdef";
