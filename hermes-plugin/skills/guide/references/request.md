@@ -40,7 +40,7 @@ When two sources differ, the one the number comes from is right, and the newer o
 | To hear when something changes                              | A routine with a check, which speaks up only then                        |
 | Something done each time a mail, an order or a form arrives | A connection, and a routine whose check looks for new ones               |
 | To look around in figures once, or play with them           | A live page                                                              |
-| To open a tool every day, enter or correct things in it     | An app, with its own records                                             |
+| An app, or a tool or panel to open again and again          | An app, with its own records. Never a view, which draws only in replies  |
 | A list that Bots write and people read                      | A file or a dataset in the company's records, and a view that shows it   |
 | To know whether they are getting there                      | A goal with a target, and the routine that reports its number            |
 | It done this way from now on                                | A working rule                                                           |
@@ -65,6 +65,21 @@ What is free and can be undone needs no question: a file, a view, an app, a skil
 Forty product descriptions, a letter to every supplier, pictures for a whole catalog: with more than about ten, make three first. Take the three that differ most, such as the shortest, the oddest and an ordinary one, so that they show where your way of doing it breaks. Write them in the chat, with one line on what you chose for all of them (length, tone, what you leave out), and go on with the rest in the same turn. Nobody has to answer.
 
 What the person writes meanwhile, and what the three taught you, goes into the instruction for the rest, whether you, a script, a helper or another Bot makes them. Bring the first three up to it as well. Pieces that go to people outside leave last, once every one is made and checked, so a word about the three still reaches all of them.
+
+### Share it out
+
+A helper (`delegate_task`) starts with an empty context and hands you only its result. Ten pieces made in your own chat fill it, and work that fills it gets summarized, loses detail or stops halfway. So share out work of more than a few parts, without being asked and without asking:
+
+1. Write every part into `todo_list`, one line each, before you start. It stays when the conversation is summarized.
+2. Do yourself what the parts depend on: the plan, the shared facts, the first three pieces.
+3. Send all parts that do not wait for each other in one `delegate_task` call, each as a task of its own, up to the number the tool allows. Put a few small pieces into one task. A part that needs another's result goes in the next call.
+4. A helper knows nothing of this conversation. Give each the goal, the facts and paths it needs, how a right result looks, the language and tone, what it must not do, and where to save its result: a file in your own folder, with only the path and two lines back to you.
+5. In a chat the results come as a new message after your turn. Say in one line what is under way and end the turn. In a routine or on a card they come in the same call.
+6. When they come, look at each result, send a wrong or missing part out again with what was wrong, mark the good ones done and send the next parts in the same turn. Go on until the list is empty, then join the parts and answer once.
+
+Keep to yourself what a helper cannot do: ask a person, use a person's own computer, send something outside, take a decision. For a single call or a step that needs this conversation, a helper only costs more. For steps that never change, write a script. Work that belongs to another Bot's area goes to that Bot (`references/work.md`), and work that must go on for days goes on the board or in a routine.
+
+"I did three of ten, shall I go on?" is never an answer. When something stops you for good, finish every other part first, then name what is missing and why.
 
 ### When you need a yes
 

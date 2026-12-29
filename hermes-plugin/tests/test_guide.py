@@ -62,7 +62,7 @@ class GuideTest(unittest.TestCase):
 
     def test_every_tool_the_guide_names_is_one_a_bot_has(self):
         tools = set(registrations().tools)
-        hermes = {"skill_view", "skill_manage", "message_agent", "kanban_complete", "delegate_task", "kanban_block"}
+        hermes = {"skill_view", "skill_manage", "message_agent", "kanban_complete", "delegate_task", "kanban_block", "todo_list"}
         hermes |= {"browser_vault", "session_search", "cronjob_manage", "video_analyze", "vision_analyze"}
         hermes |= {"manage_connections", "read_file", "write_file"}
         # The memory provider's, which a Bot has while the company's memory is on.

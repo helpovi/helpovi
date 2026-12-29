@@ -4,7 +4,7 @@ An app is a web project you build for the company, such as a customer list, an o
 
 ## When to build one
 
-Build an app when people come back to the same tool again and again and its data has to stay between visits. When they asked for such a tool, build it, publish it and tell them where it is, without a question first. When it is your idea, say in one sentence what it will do and wait for the yes. Every publish is in the change log, where an owner undoes it, so nobody approves it first.
+Build an app when people come back to the same tool again and again and its data has to stay between visits, and whenever somebody asks for an app or for something to open from the menu. A view does not do for either: outside replies it shows only its sample. When they asked for such a tool, build it, publish it and tell them where it is, without a question first. When it is your idea, say in one sentence what it will do and wait for the yes. Every publish is in the change log, where an owner undoes it, so nobody approves it first.
 
 Build every new app from the template below, one of a single screen too: its controls and styles are Helpovi's own, so the app looks and works like the rest of Helpovi. Only a live page people already use becomes an app without it ("Keep a live page as an app").
 

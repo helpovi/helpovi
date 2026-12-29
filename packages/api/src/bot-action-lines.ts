@@ -1348,7 +1348,7 @@ export const ACTION_LINES: {
       history: "List a view's versions.",
       version: "Read one version of a view with its page.",
       drawn: "Read a view as a screen draws it.",
-      save: "Register a view, or change one: a page that draws a reply's data.",
+      save: "Register a view, or change one: a page that draws a reply's data. It is no app: one somebody asks for goes through apps.publish.",
       remove: "Remove a view.",
     },
   },
