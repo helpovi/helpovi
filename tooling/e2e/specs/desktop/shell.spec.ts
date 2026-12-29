@@ -247,6 +247,7 @@ test("the first run asks which Helpovi, refuses what is not one, and opens it si
       rowsReach: true,
       controlsKeepClear: true,
       controlsClick: true,
+      popoversLetDrag: true,
     });
   // With the buttons at the start, the frame over the island, the list's head and the home's
   // blank top are the title bar too; with them at the end the row over the island is.

@@ -111,9 +111,11 @@ html,
 /*
  * A title bar row moves the window wherever its box is, whatever stands over it, so a layer over
  * the page (a dialog, a menu, a popover, anything portaled to the body) takes its own box back to
- * keep its clicks. A row inside a layer can be a title bar again.
+ * keep its clicks. A row inside a layer can be a title bar again. An open popover hands that to its
+ * content: one that is itself `no-drag` stops the whole row from moving the window, even at 0 x 0 px
+ * as the toast layer, which is always open.
  */
-:root[data-titlebar] :is(dialog, body > :not(#app)) {
+:root[data-titlebar] :is(dialog, body > :not(#app, [popover]), [popover] > *) {
   -webkit-app-region: no-drag;
   app-region: no-drag;
 }

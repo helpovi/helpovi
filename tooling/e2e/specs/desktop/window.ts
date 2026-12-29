@@ -199,7 +199,8 @@ export const setTheme = (app: ElectronApplication, theme: Theme) =>
  * The title bar the page draws under the window's own buttons: the overlay's height, who draws
  * the row (`data-titlebar`), whether it moves the window, whether every row of it reaches the
  * buttons' bottom, so nothing under it slides beneath them, and whether its controls stay clear
- * of the buttons and keep their clicks.
+ * of the buttons and keep their clicks. `popoversLetDrag`: an open popover that is itself `no-drag`
+ * stops the whole row from moving the window, while the row's own style still says `drag`.
  */
 export const titleBar = (page: Page) =>
   page.evaluate(() => {
@@ -228,6 +229,9 @@ export const titleBar = (page: Page) =>
         ? boxes.every((box) => box.left >= area.x && box.right <= area.x + area.width)
         : false,
       controlsClick: controls.every((element) => region(element) === "no-drag"),
+      popoversLetDrag: [...document.querySelectorAll(":popover-open")].every(
+        (element) => region(element) !== "no-drag",
+      ),
     };
   });
 
