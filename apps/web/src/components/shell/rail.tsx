@@ -68,6 +68,7 @@ import {
   RAIL_LINK_ACTIVE,
   RailFolded,
   railCurrent,
+  railCurrentApp,
   railItem,
   railLabel,
   railName,
@@ -91,8 +92,8 @@ function Divider({ className, ...props }: { className?: string; "data-rail-room"
 
 /**
  * The page rail on the frame's black in the dark palette in both themes. In the wide frame it is
- * 288 px under the frame's first row (frame-nav.tsx): the workspace and account button,
- * search, Chats and as many pins as fit. The foot holds pending updates, a pause in effect, More and
+ * 288 px under the frame's first row (frame-nav.tsx): the workspace and account button on a card,
+ * search, and a card down to the island's foot with Chats and as many pins as fit. Its foot holds pending updates, a pause in effect, More and
  * Settings. More opens upward into a list of every other page, in the rail's own rows. Folded, it
  * keeps the same rows as icons with tooltips. The phone drawer shows every pin, scrolling between
  * its head and foot on short screens. Its page bar has search.
@@ -201,7 +202,7 @@ export function Rail({
           // On one of its pages the app stays the place, and the page is the current one.
           aria-current={lit ? (subHere ? "true" : "page") : undefined}
           title={tip(each.title)}
-          className={cn(railItem(at), lit && railCurrent)}
+          className={cn(railItem(at), lit && railCurrent, lit && subHere && railCurrentApp)}
         >
           <AppIcon mask={each.iconMask} className={RAIL_ICON} />
           <span className={railName(at, "min-w-0 flex-1 truncate")}>{each.title}</span>
@@ -259,200 +260,205 @@ export function Rail({
           "scheme-dark flex flex-none flex-col overflow-x-hidden overflow-y-auto text-ink [scrollbar-width:none]",
           drawer
             ? "h-full w-full px-3 pt-4 pb-6"
-            : // The frame's first row lies over the top; the workspace starts its focus ring's width below.
-              "w-(--ng-rail-w) scroll-pt-(--ng-nav-h) pt-[calc(var(--ng-nav-h)_+_0.25rem)] pb-3.5",
+            : // The frame's first row lies over the top; the workspace starts level with the list's first card.
+              "w-(--ng-rail-w) scroll-pt-(--ng-nav-h) pt-(--ng-rail-top) pb-2",
           !drawer && (iconOnly ? "px-1.5" : "px-2.5"),
         )}
       >
         {history ? <HistoryButtons folded /> : null}
         <CompanyHead drawer={drawer} />
-        <Divider className="my-2" />
         {/* A phone's page bar has its own search. */}
         {drawer ? null : <PaletteButton size="rail" />}
-        <MenuDrag
-          onActive={setDragging}
-          onMove={(moved, place) => {
-            setMoreOpen(false);
-            const next = dropOnMenu(layout, moved, place);
-            if (state && next !== layout) changes.save(state.revision, [...next]);
-          }}
+        <div
+          data-rail-card
+          className={cn(
+            "flex min-h-48 flex-1 flex-col overflow-x-hidden overflow-y-auto bg-elevated shadow-card [scrollbar-width:none] forced-colors:border",
+            // Folded, its circles fill the width up to the card's edge.
+            iconOnly ? "rounded-full py-0.75 pointer-coarse:py-0" : "rounded-3xl p-1.5",
+          )}
         >
-          <div
-            ref={pages}
-            data-rail-pages
-            data-rail-room=""
-            // The pages take the height the rail has left, which says how many of them fit; a page
-            // without room moves to More. Beside More's open list they keep their own height first.
-            className={cn(
-              "flex flex-col",
-              // Folded, the circles stand apart so a count never touches the next one.
-              gap,
-              "min-h-9.5 grow pointer-coarse:min-h-11",
-              expanded ? "basis-auto" : "basis-0",
-              (expanded || drawer) && SCROLLS,
-            )}
+          <MenuDrag
+            onActive={setDragging}
+            onMove={(moved, place) => {
+              setMoreOpen(false);
+              const next = dropOnMenu(layout, moved, place);
+              if (state && next !== layout) changes.save(state.revision, [...next]);
+            }}
           >
-            <div className="relative flex flex-none flex-col">
-              <Link
-                to={lastChat?.to ?? "/"}
-                params={lastChat?.params}
-                search={lastChat?.search}
-                activeOptions={RAIL_LINK_ACTIVE}
-                data-rail-link="chats"
-                aria-current={chats ? "page" : undefined}
-                title={tip(t("shell.rail.chats"))}
-                className={cn(railItem(at), chats && railCurrent)}
-              >
-                <span className="relative flex-none">
-                  <MessagesSquare className={RAIL_ICON} strokeWidth={1.8} aria-hidden />
-                  {/* What waits for the person is For you's count, so Chats marks only unread. */}
-                  {iconOnly ? <ChatsCount corner /> : null}
-                </span>
-                <span className={railName(at)}>{t("shell.rail.chats")}</span>
-                {iconOnly ? null : <ChatsCount />}
-                <ChatsBadgeWords waiting={false} />
-              </Link>
-              <FirstDrop id="chats" group={0} before={layout[0]?.items[0] ?? null} />
-            </div>
-            {groups.map(({ index, title, rows }, place) => (
-              <div key={index} className={cn("relative flex flex-none flex-col", gap)}>
-                {title ? (
-                  <GroupLabel
-                    index={index}
-                    title={title}
-                    at={at}
-                    still={still}
-                    first={rows[0]?.entry.id ?? null}
-                  />
-                ) : null}
-                {rows.map(({ entry, next }, row) => {
-                  return (
-                    <PageRow
-                      key={entry.id}
-                      id={entry.id}
-                      group={index}
-                      next={next}
-                      still={still}
-                      // On a full rail a page from More would land past the last row, back in More.
-                      only={
-                        full && place === groups.length - 1 && row === rows.length - 1
-                          ? onRail
-                          : undefined
-                      }
-                    >
-                      {link(entry)}
-                    </PageRow>
-                  );
-                })}
-                <GroupDrops index={index} />
-              </div>
-            ))}
-          </div>
-          {drawer ? (
-            <Divider className="my-2" />
-          ) : expanded ? (
-            <Divider data-rail-room="" className="my-2" />
-          ) : null}
-          <div className={cn("flex flex-none flex-col", iconOnly ? "gap-1" : "gap-px")}>
-            <SecurityUpdateRow place={at} />
-            {drawer ? null : <UpdateButton size="rail" />}
-            <PausedRow place={at} />
-            <ConnectionRow place={at} />
-          </div>
-          {expanded ? (
-            <MoreList
-              ref={list}
-              id={listId}
-              takes={onRail}
-              className={cn(SCROLLS, more.length > 3 ? "min-h-[min(12rem,30dvh)]" : "min-h-fit")}
+            <div
+              ref={pages}
+              data-rail-pages
+              data-rail-room=""
+              // The pages take the height the rail has left, which says how many of them fit; a page
+              // without room moves to More. Beside More's open list they keep their own height first.
+              className={cn(
+                "flex flex-col",
+                // Folded, the circles stand apart so a count never touches the next one.
+                gap,
+                "min-h-9.5 grow pointer-coarse:min-h-11",
+                expanded ? "basis-auto" : "basis-0",
+                (expanded || drawer) && SCROLLS,
+              )}
             >
-              {moreSections(more).map(({ id, entries }) => (
-                <div
-                  key={id}
-                  role="group"
-                  aria-labelledby={`${listId}-${id}`}
-                  data-more-section={id}
-                  className="flex flex-none flex-col gap-px"
+              <div className="relative flex flex-none flex-col">
+                <Link
+                  to={lastChat?.to ?? "/"}
+                  params={lastChat?.params}
+                  search={lastChat?.search}
+                  activeOptions={RAIL_LINK_ACTIVE}
+                  data-rail-link="chats"
+                  aria-current={chats ? "page" : undefined}
+                  title={tip(t("shell.rail.chats"))}
+                  className={cn(railItem(at), chats && railCurrent)}
                 >
-                  <span id={`${listId}-${id}`} className={railLabel(at)}>
-                    {t(MORE_TITLES[id])}
+                  <span className="relative flex-none">
+                    <MessagesSquare className={RAIL_ICON} strokeWidth={1.8} aria-hidden />
+                    {/* What waits for the person is For you's count, so Chats marks only unread. */}
+                    {iconOnly ? <ChatsCount corner /> : null}
                   </span>
-                  {entries.map((entry) => (
-                    <DragRow key={entry.id} id={entry.id} still={still}>
-                      {link(entry, true)}
-                    </DragRow>
-                  ))}
+                  <span className={railName(at)}>{t("shell.rail.chats")}</span>
+                  {iconOnly ? null : <ChatsCount />}
+                  <ChatsBadgeWords waiting={false} />
+                </Link>
+                <FirstDrop id="chats" group={0} before={layout[0]?.items[0] ?? null} />
+              </div>
+              {groups.map(({ index, title, rows }, place) => (
+                <div key={index} className={cn("relative flex flex-none flex-col", gap)}>
+                  {title ? (
+                    <GroupLabel
+                      index={index}
+                      title={title}
+                      at={at}
+                      still={still}
+                      first={rows[0]?.entry.id ?? null}
+                    />
+                  ) : null}
+                  {rows.map(({ entry, next }, row) => {
+                    return (
+                      <PageRow
+                        key={entry.id}
+                        id={entry.id}
+                        group={index}
+                        next={next}
+                        still={still}
+                        // On a full rail a page from More would land past the last row, back in More.
+                        only={
+                          full && place === groups.length - 1 && row === rows.length - 1
+                            ? onRail
+                            : undefined
+                        }
+                      >
+                        {link(entry)}
+                      </PageRow>
+                    );
+                  })}
+                  <GroupDrops index={index} />
                 </div>
               ))}
-              <button
-                type="button"
-                data-action="edit-menu"
-                onClick={() => {
-                  if (drawer) setMenuOpen(false);
-                  editMenu();
-                }}
-                className={railItem(at, "text-ink-2")}
+            </div>
+            {expanded ? <Divider data-rail-room="" className="my-2" /> : null}
+            <div className={cn("flex flex-none flex-col", iconOnly ? "gap-1" : "gap-px")}>
+              <SecurityUpdateRow place={at} />
+              {drawer ? null : <UpdateButton size="rail" />}
+              <PausedRow place={at} />
+              <ConnectionRow place={at} />
+            </div>
+            {expanded ? (
+              <MoreList
+                ref={list}
+                id={listId}
+                takes={onRail}
+                className={cn(SCROLLS, more.length > 3 ? "min-h-[min(12rem,30dvh)]" : "min-h-fit")}
               >
-                <ListTree className={RAIL_ICON} strokeWidth={1.8} aria-hidden />
-                <span className={railName(at)}>{t("menuEditor.title")}</span>
-              </button>
-            </MoreList>
-          ) : null}
-          <div className={cn("mt-px flex flex-none flex-col", iconOnly ? "mt-1 gap-1" : "gap-px")}>
-            <MoreRow takes={onRail}>
-              {iconOnly ? (
-                <MoreMenu
-                  more={more}
-                  current={here}
-                  page={subHere}
-                  waiting={waitingInMore}
-                  open={moreOpen}
-                  onOpenChange={setMoreOpen}
-                  still={still}
-                  dragging={dragging}
-                  onEdit={editMenu}
-                  trigger={{
-                    "data-menu": "rail-more",
-                    title: tip(t("shell.rail.more")),
-                    className: cn(railItem(at), moreHere && railCurrent),
-                    children: counted(null, waitingInMore),
-                  }}
-                />
-              ) : (
+                {moreSections(more).map(({ id, entries }) => (
+                  <div
+                    key={id}
+                    role="group"
+                    aria-labelledby={`${listId}-${id}`}
+                    data-more-section={id}
+                    className="flex flex-none flex-col gap-px"
+                  >
+                    <span id={`${listId}-${id}`} className={railLabel(at)}>
+                      {t(MORE_TITLES[id])}
+                    </span>
+                    {entries.map((entry) => (
+                      <DragRow key={entry.id} id={entry.id} still={still}>
+                        {link(entry, true)}
+                      </DragRow>
+                    ))}
+                  </div>
+                ))}
                 <button
                   type="button"
-                  data-menu="rail-more"
-                  aria-expanded={expanded}
-                  aria-controls={expanded ? listId : undefined}
-                  onClick={() => setListOpen(!listOpen)}
-                  // Open, the list marks the page itself.
-                  className={cn(railItem(at), moreHere && !expanded && railCurrent)}
+                  data-action="edit-menu"
+                  onClick={() => {
+                    if (drawer) setMenuOpen(false);
+                    editMenu();
+                  }}
+                  className={railItem(at, "text-ink-2")}
                 >
-                  {counted(null, expanded ? 0 : waitingInMore)}
-                  <ChevronUp
-                    aria-hidden
-                    strokeWidth={1.8}
-                    className={cn(
-                      "size-4 flex-none text-ink/60 transition-transform duration-150 motion-reduce:transition-none",
-                      expanded && "rotate-180",
-                    )}
-                  />
+                  <ListTree className={RAIL_ICON} strokeWidth={1.8} aria-hidden />
+                  <span className={railName(at)}>{t("menuEditor.title")}</span>
                 </button>
-              )}
-            </MoreRow>
-            {/* People and help live in Settings, so it stays lit on the people page. */}
-            <Link
-              to="/settings"
-              activeOptions={RAIL_LINK_ACTIVE}
-              aria-current={settings ? "page" : undefined}
-              title={tip(t("shell.settings"))}
-              className={cn(railItem(at), settings && railCurrent)}
-            >
-              <Settings className={RAIL_ICON} strokeWidth={1.8} aria-hidden />
-              <span className={railName(at)}>{t("shell.settings")}</span>
-            </Link>
-          </div>
-        </MenuDrag>
+              </MoreList>
+            ) : null}
+            <Divider className="my-1.5" />
+            <div className={cn("flex flex-none flex-col", iconOnly ? "gap-1" : "gap-px")}>
+              <MoreRow takes={onRail}>
+                {iconOnly ? (
+                  <MoreMenu
+                    more={more}
+                    current={here}
+                    page={subHere}
+                    waiting={waitingInMore}
+                    open={moreOpen}
+                    onOpenChange={setMoreOpen}
+                    still={still}
+                    dragging={dragging}
+                    onEdit={editMenu}
+                    trigger={{
+                      "data-menu": "rail-more",
+                      title: tip(t("shell.rail.more")),
+                      className: cn(railItem(at), moreHere && railCurrent),
+                      children: counted(null, waitingInMore),
+                    }}
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    data-menu="rail-more"
+                    aria-expanded={expanded}
+                    aria-controls={expanded ? listId : undefined}
+                    onClick={() => setListOpen(!listOpen)}
+                    // Open, the list marks the page itself.
+                    className={cn(railItem(at), moreHere && !expanded && railCurrent)}
+                  >
+                    {counted(null, expanded ? 0 : waitingInMore)}
+                    <ChevronUp
+                      aria-hidden
+                      strokeWidth={1.8}
+                      className={cn(
+                        "size-4 flex-none text-ink/60 transition-transform duration-150 motion-reduce:transition-none",
+                        expanded && "rotate-180",
+                      )}
+                    />
+                  </button>
+                )}
+              </MoreRow>
+              {/* People and help live in Settings, so it stays lit on the people page. */}
+              <Link
+                to="/settings"
+                activeOptions={RAIL_LINK_ACTIVE}
+                aria-current={settings ? "page" : undefined}
+                title={tip(t("shell.settings"))}
+                className={cn(railItem(at), settings && railCurrent)}
+              >
+                <Settings className={RAIL_ICON} strokeWidth={1.8} aria-hidden />
+                <span className={railName(at)}>{t("shell.settings")}</span>
+              </Link>
+            </div>
+          </MenuDrag>
+        </div>
       </nav>
     </RailFolded>
   );
@@ -460,7 +466,7 @@ export function Rail({
 
 // A list that scrolls between the rail's fixed rows, as wide as the rail so no outline is cut off.
 const SCROLLS =
-  "-mx-2.5 -mt-1 overflow-x-hidden overflow-y-auto overscroll-contain px-2.5 pt-1 [scrollbar-width:thin]";
+  "-mx-1.5 -mt-1 overflow-x-hidden overflow-y-auto overscroll-contain px-1.5 pt-1 [scrollbar-width:thin]";
 
 // A held finger drags a row, so the browser's own menu for a held link stays away.
 const DRAGGED = "flex-none select-none [-webkit-touch-callout:none]";

@@ -141,7 +141,7 @@ Each managed model or tool hook requests authority for that call only. The plugi
 | Hermes's projects (`projects_db`) for a goal's projects                       | Hermes owns them                                                                                                        | They are one profile's folder and Git workspaces for Hermes's desktop app; a company project has a goal and spans Bots       |
 | A Helpovi task table with its own locking                                     | Full control                                                                                                            | Duplicates Kanban's claim, dispatch and run history (AGENTS.md "Hermes first, for capabilities")                             |
 
-Consequences: the Helpovi plugin becomes required in every Bot's profile and is enabled when a Bot is made (plan S6 showed enabling is per profile and lasts); a profile without it has no company tools and no policy, which the Bot page shows. The server becomes long-running state for deadlines and budget polling, and it re-reads pending deadlines and stops at start.
+Consequences: the Helpovi plugin becomes required in every Bot's profile and is enabled when a Bot is made (plan S6 showed enabling is per profile and lasts), and nobody switches its tools off: the Bot's page lists no such switch, `abilities.setTool` refuses it and the server turns them on again at start; a profile without it has no company tools and no policy, which the Bot page shows. The server becomes long-running state for deadlines and budget polling, and it re-reads pending deadlines and stops at start.
 
 ## Implementation and evidence
 

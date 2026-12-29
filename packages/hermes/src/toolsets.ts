@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { HermesApiError, type HermesApi } from "./api";
+import { PLUGIN } from "./plugin-links";
 import { checkTools, switchInRoutines, toolInstall } from "./tool-check";
 
 /**
@@ -41,16 +42,27 @@ const toggleSchema = z.object({
   post_setup_started: z.string().nullish(),
 });
 
+/**
+ * Toolsets nobody switches, so no list shows them. Helpovi's own is on for every Bot. Hermes gives
+ * `kanban` to a Bot working on a card, and in a chat the Bot uses the board through Helpovi's tools.
+ */
+const NOT_SWITCHED = new Set([PLUGIN, "kanban"]);
+
+export const isSwitched = (name: string): boolean => !NOT_SWITCHED.has(name);
+
+/** The toolsets a person or a Bot can switch. */
 export async function listToolsets(api: HermesApi, profile: string): Promise<HermesToolset[]> {
   const [rows, { runs }] = await Promise.all([
     api.request("GET", "/api/tools/toolsets", { profile, schema: z.array(toolsetRowSchema) }),
     checkTools(api, profile),
   ]);
-  return rows.map((row) => ({
-    ...row,
-    description: row.description.trim(),
-    runs: runs[row.name] ?? null,
-  }));
+  return rows
+    .filter((row) => isSwitched(row.name))
+    .map((row) => ({
+      ...row,
+      description: row.description.trim(),
+      runs: runs[row.name] ?? null,
+    }));
 }
 
 const suppressedSchema = z.object({
@@ -58,12 +70,6 @@ const suppressedSchema = z.object({
     .object({ disabled_toolsets: z.union([z.string(), z.array(z.coerce.string())]).nullish() })
     .nullish(),
 });
-
-/**
- * Hermes gives `kanban` to a Bot working on a card and then takes away what the suppression list
- * names, so a Bot with it listed could not finish a card. Channels leave it off by default.
- */
-const NEVER_SUPPRESSED = new Set(["kanban"]);
 
 /** The names in `agent.disabled_toolsets`, which `hermes config set` may store as "['web']". */
 function suppressedNames(raw: string | string[] | null | undefined): string[] {
@@ -84,7 +90,6 @@ function suppressedNames(raw: string | string[] | null | undefined): string[] {
  * one with no tools of its own (`stt`) has nothing to take away.
  */
 async function suppressToolset(api: Api, profile: string, name: string): Promise<void> {
-  if (NEVER_SUPPRESSED.has(name)) return;
   const [rows, config] = await Promise.all([
     api.request("GET", "/api/tools/toolsets", { profile, schema: z.array(toolsetRowSchema) }),
     api.request("GET", "/api/config", { profile, schema: suppressedSchema }),
@@ -135,6 +140,17 @@ export async function setToolsetEnabled(
   const mine = (running.get(profile) ?? Promise.resolve()).then(run, run);
   running.set(profile, mine);
   return mine;
+}
+
+/** Turns Helpovi's own tools on again for a Bot that has the plugin and lost them. */
+export async function keepOwnToolset(api: Api, profile: string): Promise<void> {
+  const rows = await api.request("GET", "/api/tools/toolsets", {
+    profile,
+    schema: z.array(toolsetRowSchema),
+  });
+  // A Bot without the plugin has no such row.
+  if (rows.some((row) => row.name === PLUGIN && !row.enabled))
+    await setToolsetEnabled(api, profile, PLUGIN, true);
 }
 
 // A toolset whose tools call a service (web search, a cloud browser, video) needs one chosen and,
@@ -232,7 +248,7 @@ export async function readToolsetSetup(
     api.request("GET", "/api/env", { profile, schema: passwordsSchema }),
   ]);
   const row = rows.find((each) => each.name === name);
-  if (!row) throw new ToolsetUnknown();
+  if (!row || !isSwitched(name)) throw new ToolsetUnknown();
   const config = await api.request(
     "GET",
     `/api/tools/toolsets/${encodeURIComponent(name)}/config`,

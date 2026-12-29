@@ -31,7 +31,7 @@ export function CompanyHead({ drawer }: { drawer: boolean }) {
   const label = elsewhere
     ? t("shell.companies.buttonWaiting", { name: visible, count: elsewhere })
     : t("shell.companies.button", { name: visible });
-  const tile = drawer ? "size-10 rounded-lg" : "size-9 rounded-lg";
+  const tile = folded ? "size-9 rounded-lg" : "size-10 rounded-xl";
   const picture = mark ? (
     <CompanyLogoMark
       look={mark}
@@ -68,9 +68,11 @@ export function CompanyHead({ drawer }: { drawer: boolean }) {
         "data-menu": "company-switcher",
         title: folded ? label : undefined,
         className: cn(
-          "pressable flex w-full flex-none items-center rounded-xl px-2 text-start hover:bg-fill-2 data-popup-open:bg-fill-2",
-          drawer ? "h-14 gap-3" : "h-13 gap-2.5",
-          folded && "justify-center px-0",
+          "pressable flex w-full flex-none items-center text-start transition-colors duration-150 focus-visible:-outline-offset-2",
+          folded
+            ? "mb-1 h-13 justify-center rounded-xl hover:bg-fill-2 data-popup-open:bg-fill-2"
+            : "card h-16 gap-3 ps-3 pe-3.5 hover:bg-elevated-hover data-popup-open:bg-elevated-hover",
+          drawer ? "mb-2" : !folded && "mb-3.5",
         ),
         children: (
           <>
@@ -78,7 +80,7 @@ export function CompanyHead({ drawer }: { drawer: boolean }) {
             <span className="sr-only">{label}</span>
             <span aria-hidden className="relative flex-none">
               {picture}
-              {folded ? <RailCount count={elsewhere} corner /> : null}
+              {folded ? <RailCount count={elsewhere} corner ground="frame" /> : null}
             </span>
             {folded ? null : (
               <>

@@ -72,13 +72,22 @@ export function ChatsBadge({ waiting: counted = true }: { waiting?: boolean }) {
 export function RailCount({
   count,
   corner = false,
+  ground = "card",
   ...props
-}: Omit<ComponentProps<"span">, "className" | "children"> & { count: number; corner?: boolean }) {
+}: Omit<ComponentProps<"span">, "className" | "children"> & {
+  count: number;
+  corner?: boolean;
+  /** What a corner's ring cuts it out of. */
+  ground?: "card" | "frame";
+}) {
   if (count === 0) return null;
   return corner ? (
     <CountPill
       count={count}
-      className="absolute -end-2.5 -top-1.5 animate-pop ring-2 ring-frame"
+      className={cn(
+        "absolute -end-2.5 -top-1.5 animate-pop ring-2",
+        ground === "card" ? "ring-elevated" : "ring-frame",
+      )}
       {...props}
     />
   ) : (

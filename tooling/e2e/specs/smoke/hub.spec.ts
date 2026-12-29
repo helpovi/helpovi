@@ -109,14 +109,13 @@ test.beforeAll(async ({ stack, owner }) => {
     { profileName, name: `Steward ${tag}`, hue: 290, role: "", soul: "" },
     cookies,
   );
-  // Hermes serves the Kanban tools in a Bot's own chat only with its kanban toolset on.
-  await rpc(
-    stack,
-    "abilities/setTool",
-    { botId: testBotId, name: "kanban", on: true },
-    cookies,
-    120_000,
-  );
+  // The spec's Bot makes its cards with Hermes's Kanban tools, which its own chat has only with their
+  // toolset on, and Helpovi offers no switch for it.
+  execFileSync("hermes", ["-p", profileName, "tools", "enable", "kanban"], {
+    env: hermesEnv,
+    stdio: "ignore",
+    timeout: 60_000,
+  });
 });
 
 test.afterAll(async ({ stack, owner }) => {

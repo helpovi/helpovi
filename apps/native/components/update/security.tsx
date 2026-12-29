@@ -25,7 +25,7 @@ export function SecurityUpdateRow({
       accessibilityRole="button"
       accessibilityLabel={update.title}
       onPress={onOpen}
-      className={`min-h-11 flex-row items-center gap-3 rounded-full ${folded ? "size-11 justify-center self-center" : "px-3"}`}
+      className={`min-h-11 flex-row items-center gap-3 rounded-full ${folded ? "size-11 justify-center self-center" : "px-2.5"}`}
     >
       <Icon icon={ShieldAlert} size={19} tone="warning" />
       {folded ? null : (

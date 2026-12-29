@@ -34,7 +34,9 @@ export function PaletteButton({ size }: { size: "lg" | "sm" | "rail" }) {
         rail
           ? railItem(
               place,
-              folded ? "mb-1" : "mb-1.5 bg-fill-1 text-ink/60 ring-1 ring-line-strong ring-inset",
+              folded
+                ? "mb-2"
+                : "mb-2.5 h-8.5 bg-elevated px-4 text-ink/60 shadow-card hover:bg-elevated-hover",
             )
           : iconButtonVariants({ variant: size === "lg" ? "raised" : "quiet", size })
       }

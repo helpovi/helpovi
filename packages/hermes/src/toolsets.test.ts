@@ -10,6 +10,7 @@ import {
   ServiceElsewhere,
   ServiceValueRefused,
   ServiceValueUnknown,
+  keepOwnToolset,
   setToolsetEnabled,
   setUpToolset,
   toolsetStanding,
@@ -188,7 +189,7 @@ test("setting a service up writes its values, picks it and turns the toolset on 
 
 /** An API host whose switch and suppression list behave as Hermes 1.0.8's do; `down` fails the switch. */
 function switchHost(disabled: string | string[], down = false) {
-  const on = new Set(["web", "browser", "stt", "kanban", "alpha", "beta"]);
+  const on = new Set(["web", "browser", "stt", "helpovi", "alpha", "beta"]);
   const state = { disabled, writes: [] as string[] };
   const row = (name: string, tools: string[]) => ({
     name,
@@ -210,7 +211,7 @@ function switchHost(disabled: string | string[], down = false) {
           row("web", ["web_search"]),
           row("browser", ["browser_navigate"]),
           row("stt", []),
-          row("kanban", ["kanban_show"]),
+          row("helpovi", ["assign_work"]),
           row("alpha", ["shared", "alpha_run"]),
           row("beta", ["shared"]),
         ]);
@@ -248,10 +249,21 @@ test("a toolset turned off is suppressed on every platform, beside the names alr
 
 test("a toolset is not suppressed when that would take away more than its own tools", async () => {
   const { state, api } = switchHost([]);
-  // No tools of its own, needed for board cards, and one sharing a tool with another that is on.
-  for (const name of ["stt", "kanban", "alpha"]) await setToolsetEnabled(api, "ada", name, false);
+  // No tools of its own, and one sharing a tool with another that is on.
+  for (const name of ["stt", "alpha"]) await setToolsetEnabled(api, "ada", name, false);
   assert.deepEqual(state.disabled, []);
-  assert.equal(state.writes.length, 3);
+  assert.equal(state.writes.length, 2);
+});
+
+test("Helpovi's own tools come back where they were off, and a Bot that has them is left alone", async () => {
+  const { state, api } = switchHost([]);
+  await keepOwnToolset(api, "ada");
+  assert.deepEqual(state.writes, []);
+
+  await setToolsetEnabled(api, "ada", "helpovi", false);
+  state.writes.length = 0;
+  await keepOwnToolset(api, "ada");
+  assert.deepEqual(state.writes, ["/api/tools/toolsets/helpovi"]);
 });
 
 test("a switch that fails half way says so and leaves the toolset suppressed, never on", async () => {

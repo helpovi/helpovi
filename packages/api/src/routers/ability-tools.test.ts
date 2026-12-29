@@ -64,7 +64,7 @@ beforeEach(async () => {
             })),
           };
         case "/api/tools/toolsets":
-          return [family("computer_use"), family("web")];
+          return ["computer_use", "web", "helpovi", "kanban"].map(family);
         case "/api/env":
           return {};
         case "/api/actions/tools-post-setup/status":
@@ -164,6 +164,20 @@ test("a plugin's update that adds something waits for a person's yes, and Helpov
   assert.ok(!asked.some(({ action }) => action === "remove"));
   await call(abilities.removePlugin, { botId: ada, name: "notes" }, owner);
   assert.deepEqual(asked.at(-1), { action: "remove", name: "notes" });
+});
+
+test("Helpovi's own tools and the board's are neither listed nor switched", async () => {
+  place = "local";
+  const owner = as("owner");
+  const listed = await call(abilities.tools, { botId: ada }, owner);
+  assert.ok(listed.some(({ name }) => name === "web"));
+  assert.ok(!listed.some(({ name }) => name === "helpovi" || name === "kanban"));
+  for (const name of ["helpovi", "kanban"])
+    for (const on of [true, false])
+      await assert.rejects(call(abilities.setTool, { botId: ada, name, on }, owner), {
+        code: "NOT_FOUND",
+      });
+  assert.deepEqual(writes, []);
 });
 
 test("a Bot whose commands run in a container installs no plugin and no tool's program", async () => {

@@ -52,6 +52,7 @@ function Item({
   art,
   name,
   current = false,
+  filled = current,
   count = 0,
   folded,
   under = false,
@@ -65,6 +66,8 @@ function Item({
   art?: (color: string) => ReactNode;
   name: string;
   current?: boolean;
+  /** Has the selected fill; an app's row leaves it to the open page under it. */
+  filled?: boolean;
   count?: number;
   folded: boolean;
   /** A page of the app above it. */
@@ -81,7 +84,7 @@ function Item({
       accessibilityLabel={[name, count > 0 ? spoken : null].filter(Boolean).join(", ")}
       accessibilityState={{ selected: current }}
       onPress={onPress}
-      className={`min-h-11 flex-row items-center gap-3 rounded-full ${folded ? "size-11 justify-center self-center" : "px-3"} ${under ? "ps-11" : ""} ${under && current ? "bg-fill-2" : ""}`}
+      className={`min-h-11 flex-row items-center gap-3 rounded-full ${folded ? "size-11 justify-center self-center" : "px-2.5"} ${under ? "ps-10.5" : ""} ${filled ? "bg-fill-2" : ""}`}
     >
       {art ? (
         art(current ? "--color-highlight" : "--color-ink-2")
@@ -111,11 +114,11 @@ function Item({
   );
 }
 
-const Line = () => <View className="mx-2 my-2 h-px bg-line" />;
+const Line = () => <View className="mx-2 my-1.5 h-px bg-line" />;
 
 /**
- * The menu, on the frame's black: the workspace and the person, search, the chats, the pages in the
- * person's order, every other page under More, and Settings. The phone opens it over a page; an
+ * The menu, on the frame's black: the workspace and the person on a card, search, and a card with the
+ * chats, the pages in the person's order, every other page under More, and Settings at its foot. The phone opens it over a page; an
  * iPad keeps it beside the page, folded to its icons until there is room for their names.
  */
 export function MenuList({ folded = false, onLeave }: { folded?: boolean; onLeave?: () => void }) {
@@ -169,6 +172,7 @@ export function MenuList({ folded = false, onLeave }: { folded?: boolean; onLeav
           }
           name={name}
           current={here === entry.to}
+          filled={here === entry.to && (folded || !page)}
           count={entry.id === "waiting" ? waiting : 0}
           spoken={t("shell.badge.waiting", { count: waiting })}
           folded={folded}
@@ -196,8 +200,7 @@ export function MenuList({ folded = false, onLeave }: { folded?: boolean; onLeav
       className={`flex-1 ${folded ? "px-1.5" : "px-3"}`}
     >
       <Head folded={folded} onPress={() => setAccount(true)} />
-      <Line />
-      <ScrollView showsVerticalScrollIndicator={false} className="flex-1">
+      <View className={folded ? "mb-2" : "mb-2.5 rounded-full bg-elevated px-1.5 shadow-card"}>
         <Item
           testID="menu-search"
           icon={Search}
@@ -208,75 +211,81 @@ export function MenuList({ folded = false, onLeave }: { folded?: boolean; onLeav
             shell.search();
           }}
         />
-        <Item
-          testID="menu-chats"
-          icon={MessagesSquare}
-          name={t("shell.rail.chats")}
-          current={chats}
-          count={unread}
-          spoken={t("shell.badge.unread", { count: unread })}
-          folded={folded}
-          onPress={() => open("/", true)}
-        />
-        {shown.groups.map(({ index, title, rows }) => (
-          <View key={index}>
-            {title ? (
-              <Text size="footnote" tone="ink-2" strong className="px-3 pt-4 pb-1">
-                {title}
-              </Text>
-            ) : null}
-            {rows.map(({ entry }) => row(entry))}
-          </View>
-        ))}
-        <Item
-          testID="menu-more"
-          icon={Ellipsis}
-          name={t("shell.rail.more")}
-          count={!more && shown.more.some((entry) => entry.id === "waiting") ? waiting : 0}
-          spoken={t("shell.badge.waiting", { count: waiting })}
-          folded={folded}
-          end={<Icon icon={more ? ChevronUp : ChevronDown} size={16} tone="ink-3" />}
-          onPress={() => setMore((was) => !was)}
-        />
-        {more
-          ? moreSections(shown.more).map((section) => (
-              <View key={section.id}>
-                {folded ? (
-                  <Line />
-                ) : (
-                  <Text size="footnote" tone="ink-2" strong className="px-3 pt-3 pb-1">
-                    {t(MORE_TITLES[section.id])}
-                  </Text>
-                )}
-                {section.entries.map(row)}
-              </View>
-            ))
-          : null}
-        {more ? (
+      </View>
+      <View
+        className={`flex-1 overflow-hidden bg-elevated shadow-card ${folded ? "rounded-full" : "rounded-3xl p-1.5"}`}
+      >
+        <ScrollView showsVerticalScrollIndicator={false} className="flex-1">
           <Item
-            testID="edit-menu"
-            icon={ListTree}
-            name={t("menuEditor.title")}
+            testID="menu-chats"
+            icon={MessagesSquare}
+            name={t("shell.rail.chats")}
+            current={chats}
+            count={unread}
+            spoken={t("shell.badge.unread", { count: unread })}
             folded={folded}
-            onPress={() => {
-              onLeave?.();
-              shell.editMenu();
-            }}
+            onPress={() => open("/", true)}
           />
-        ) : null}
-      </ScrollView>
-      <Line />
-      <SecurityUpdateRow folded={folded} onOpen={() => open("/settings/server")} />
-      <PausedRow folded={folded} onOpen={() => open("/company/budget")} />
-      <ConnectionRow folded={folded} />
-      <Item
-        testID="menu-settings"
-        icon={Settings}
-        name={t("settings.title")}
-        current={path.startsWith("/settings") || path === "/people"}
-        folded={folded}
-        onPress={() => open("/settings")}
-      />
+          {shown.groups.map(({ index, title, rows }) => (
+            <View key={index}>
+              {title ? (
+                <Text size="footnote" tone="ink-2" strong className="px-2.5 pt-4 pb-1">
+                  {title}
+                </Text>
+              ) : null}
+              {rows.map(({ entry }) => row(entry))}
+            </View>
+          ))}
+          <Item
+            testID="menu-more"
+            icon={Ellipsis}
+            name={t("shell.rail.more")}
+            count={!more && shown.more.some((entry) => entry.id === "waiting") ? waiting : 0}
+            spoken={t("shell.badge.waiting", { count: waiting })}
+            folded={folded}
+            end={<Icon icon={more ? ChevronUp : ChevronDown} size={16} tone="ink-3" />}
+            onPress={() => setMore((was) => !was)}
+          />
+          {more
+            ? moreSections(shown.more).map((section) => (
+                <View key={section.id}>
+                  {folded ? (
+                    <Line />
+                  ) : (
+                    <Text size="footnote" tone="ink-2" strong className="px-2.5 pt-3 pb-1">
+                      {t(MORE_TITLES[section.id])}
+                    </Text>
+                  )}
+                  {section.entries.map(row)}
+                </View>
+              ))
+            : null}
+          {more ? (
+            <Item
+              testID="edit-menu"
+              icon={ListTree}
+              name={t("menuEditor.title")}
+              folded={folded}
+              onPress={() => {
+                onLeave?.();
+                shell.editMenu();
+              }}
+            />
+          ) : null}
+        </ScrollView>
+        <Line />
+        <SecurityUpdateRow folded={folded} onOpen={() => open("/settings/server")} />
+        <PausedRow folded={folded} onOpen={() => open("/company/budget")} />
+        <ConnectionRow folded={folded} />
+        <Item
+          testID="menu-settings"
+          icon={Settings}
+          name={t("settings.title")}
+          current={path.startsWith("/settings") || path === "/people"}
+          folded={folded}
+          onPress={() => open("/settings")}
+        />
+      </View>
       <AccountSheet
         open={account}
         onClose={() => setAccount(false)}
@@ -304,7 +313,7 @@ function StateRow({ icon, name, folded }: { icon: LucideIcon; name: string; fold
 }
 
 const stateRow = (folded: boolean) =>
-  `min-h-11 flex-row items-center gap-3 rounded-full ${folded ? "size-11 justify-center self-center" : "px-3"}`;
+  `min-h-11 flex-row items-center gap-3 rounded-full ${folded ? "size-11 justify-center self-center" : "px-2.5"}`;
 
 /** While the company is paused, "Work paused", which opens the Budget page, whose notice resumes. */
 function PausedRow({ folded, onOpen }: { folded: boolean; onOpen: () => void }) {
@@ -368,7 +377,7 @@ function Head({ folded, onPress }: { folded: boolean; onPress: () => void }) {
         name: [name, headcount].filter(Boolean).join(" "),
       })}
       onPress={onPress}
-      className={`min-h-14 flex-row items-center gap-3 rounded-xl ${folded ? "justify-center" : "px-2"}`}
+      className={`flex-row items-center gap-3 ${folded ? "mb-1 min-h-14 justify-center rounded-xl" : "mb-2.5 min-h-16 rounded-3xl bg-elevated ps-3 pe-3.5 shadow-card"}`}
     >
       <WorkspaceMark look={look ?? null} size={40} />
       {folded ? null : (

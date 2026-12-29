@@ -52,6 +52,7 @@ test("known toolsets get Helpovi's words in their group; unknown ones go under o
     family("mcp-github"),
     family("image_gen"),
     family("terminal"),
+    family("mobile_device"),
   ]);
   assert.deepEqual(
     groups.map((g) => [g.group, g.families.map((f) => f.name)]),
@@ -59,6 +60,7 @@ test("known toolsets get Helpovi's words in their group; unknown ones go under o
       ["work", ["web", "terminal"]],
       ["media", ["image_gen"]],
       ["thinking", ["memory"]],
+      ["company", ["mobile_device"]],
       ["outside", ["mcp-github"]],
     ],
   );

@@ -204,6 +204,7 @@ export async function executeTool(
       case "setUpTool":
         return { op, outcome: await configure(hub, profile, action) };
       case "setTool": {
+        if (!toolsets.isSwitched(action.name)) throw new toolsets.ToolsetUnknown();
         if (action.on) {
           const before = await toolsets.readToolsetSetup(hub.api, profile, action.name);
           const standing = await toolsets.toolsetStanding(hub.api, profile, before);

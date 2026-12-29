@@ -19,7 +19,7 @@ export function useRailPlace(): "frame" | "folded" {
 }
 
 /**
- * A row of the page rail on the frame's black: a round 38 px row (40 px in the phone's menu, 44 px
+ * A row of the page rail's card: a round 38 px row (40 px in the phone's menu, 44 px
  * under a finger) with its icon (`RAIL_ICON`) and its name in the rail's quieter ink; folded, a
  * 38 px circle with the icon at its centre.
  */
@@ -27,7 +27,7 @@ export function railItem(place: RailPlace = "frame", className?: string): string
   return cn(
     "pressable flex w-full flex-none items-center gap-3 rounded-full text-start text-ink/78 transition-colors duration-100 hover:bg-fill-2 hover:text-ink data-popup-open:bg-fill-2 pointer-coarse:h-11",
     place === "drawer" ? "h-10 text-subhead" : "h-9.5 text-body",
-    place === "folded" ? "size-9.5 self-center justify-center pointer-coarse:size-11" : "px-3",
+    place === "folded" ? "size-9.5 self-center justify-center pointer-coarse:size-11" : "px-2.5",
     className,
   );
 }
@@ -38,7 +38,7 @@ export function railItem(place: RailPlace = "frame", className?: string): string
  */
 export function railLabel(place: RailPlace): string {
   return cn(
-    "flex flex-none items-end px-3 pb-1 text-footnote font-medium text-ink-2",
+    "flex flex-none items-end px-2.5 pb-1 text-footnote font-medium text-ink-2",
     place === "drawer" ? "h-10" : "h-9.5",
   );
 }
@@ -48,7 +48,7 @@ export function railLabel(place: RailPlace): string {
  * fit stays true, with its name in line with the app's and in a list's quieter ink.
  */
 export function railSubItem(place: RailPlace): string {
-  return railItem(place, "ps-10.5 text-ink-2");
+  return railItem(place, "ps-10 text-ink-2");
 }
 
 /**
@@ -76,7 +76,10 @@ export const RAIL_COUNT =
   "ms-auto grid h-5 min-w-5 flex-none place-items-center rounded-full bg-highlight px-1.5 text-caption font-medium text-highlight-ink tabular-nums";
 
 /**
- * The rail's current page, with no fill of its own: its icon in the highlight's lime (darker on a
+ * The rail's current page: a list's selected fill, its icon in the highlight's lime (darker on a
  * light menu, `--ng-mark`) and its name in the full ink, medium.
  */
-export const railCurrent = "font-medium text-ink [&_svg]:text-(--ng-mark)";
+export const railCurrent = "bg-fill-2 font-medium text-ink [&_svg]:text-(--ng-mark)";
+
+/** An open app's row while one of its pages is the current one: that page has the fill. */
+export const railCurrentApp = "bg-transparent";

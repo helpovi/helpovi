@@ -14,6 +14,7 @@ import { PLUGIN } from "./plugin-links";
 import { readValues } from "./settings";
 import { companySkillsFolder, skillsForChosenBots } from "./skill-files";
 import { keepInUse } from "./skills";
+import { keepOwnToolset } from "./toolsets";
 
 // What the company layer puts in the company's Hermes (ADR-024): files in `helpovi/` under the
 // Hermes root that Helpovi's Hermes plugin reads in every profile, and each Bot's approval mode.
@@ -284,6 +285,11 @@ export async function keepGuide(hub: HermesHub, profile: string): Promise<void> 
 /** Keeps the guide with every Bot under the company; returns the Bots it did not reach. */
 export function keepEveryGuide(hub: HermesHub): Promise<string[]> {
   return forEveryBot(hub, (profile) => keepGuide(hub, profile));
+}
+
+/** Keeps Helpovi's own tools with every Bot that has its plugin; returns the Bots it did not reach. */
+export function keepEveryOwnToolset(hub: HermesHub): Promise<string[]> {
+  return forEveryBot(hub, (profile) => keepOwnToolset(hub.api, profile));
 }
 
 /** Keeps Hermes's own suggestions off for every Bot; returns the Bots it did not reach. */

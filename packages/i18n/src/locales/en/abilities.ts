@@ -328,11 +328,14 @@ export const abilities = {
     },
     clarify: { name: "Questions", description: "Asks you when something is unclear" },
     delegation: { name: "Helpers", description: "Hands parts of the work to helpers" },
-    kanban: { name: "Board", description: "Takes and updates tasks on the board" },
     cronjob: { name: "Routines", description: "Sets up and runs routines" },
     connections: {
       name: "Connections",
       description: "Uses the services and accounts you connect",
+    },
+    mobile_device: {
+      name: "Paired phone",
+      description: "Uses the calendar, reminders, contacts and location of a phone you paired",
     },
     x_search: { name: "X search", description: "Searches posts on X" },
     discord: { name: "Discord", description: "Reads and joins Discord channels" },

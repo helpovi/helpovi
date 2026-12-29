@@ -302,6 +302,15 @@ export function startCompany(
           },
           (error: unknown) => options.log(`company: no guide in sessions (${String(error)})`),
         );
+        // Hermes's own settings can still turn the tools of a plugin off.
+        await company.keepEveryOwnToolset(hub).then(
+          (unreached) => {
+            if (unreached.length > 0) {
+              options.log(`company: Helpovi's tools may be off for ${unreached.join(", ")}`);
+            }
+          },
+          (error: unknown) => options.log(`company: Helpovi's tools (${String(error)})`),
+        );
         // Hermes ships English for hearing and an English-only voice; a company speaks more.
         await audio.keepManyLanguagesEverywhere(hub).then(
           (unreached) => {

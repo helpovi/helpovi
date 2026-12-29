@@ -16,6 +16,7 @@ import {
   routines,
   skillWriting,
   terminalBackends,
+  toolsets,
   type HermesHub,
 } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
@@ -415,6 +416,8 @@ export async function atProfile(
       await company.widenSkillIndex(hub, profile);
       await company.makeRoomForLongWork(hub.api, profile, false);
       await company.keepGuide(hub, profile);
+      // A copy takes over what was off for the Bot it was made from.
+      await toolsets.keepOwnToolset(hub.api, profile);
       await profiles.refreshPromptsAfterSave(hub, profile);
       return { op, on: await helpoviPlugin.isEnabled(hub, profile) };
     }

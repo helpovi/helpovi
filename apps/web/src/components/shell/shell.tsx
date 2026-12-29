@@ -308,12 +308,12 @@ export function Shell({ children }: { children: ReactNode }) {
               hidden
                 ? "[--ng-frame-top:max(2.75rem,var(--ng-titlebar-h))] [--ng-nav-h:var(--ng-frame-top)]"
                 : trailing
-                  ? "[--ng-frame-top:var(--ng-titlebar-h)] [--ng-nav-h:max(3.25rem,var(--ng-titlebar-h))]"
+                  ? "[--ng-frame-top:var(--ng-titlebar-h)] [--ng-nav-h:max(3.25rem,var(--ng-titlebar-h))] [--ng-rail-top:calc(var(--ng-nav-h)_+_0.25rem)]"
                   : islandTop
                     ? // The first row is the system's title bar: every bar on it is that high, less the
                       // gaps over it, and its round buttons fit the lowest of them.
-                      "[--ng-frame-top:0.25rem] [--ng-nav-h:var(--ng-titlebar-h)] [--ng-bar-control:min(2.04rem,calc(var(--ng-titlebar-h)_-_1.25rem))]"
-                    : "[--ng-frame-top:0.5rem] [--ng-nav-h:4.25rem]",
+                      "[--ng-frame-top:0.25rem] [--ng-nav-h:var(--ng-titlebar-h)] [--ng-rail-top:calc(var(--ng-nav-h)_+_0.125rem)] [--ng-bar-control:min(2.04rem,calc(var(--ng-titlebar-h)_-_1.25rem))]"
+                    : "[--ng-frame-top:0.5rem] [--ng-nav-h:4.25rem] [--ng-rail-top:4.875rem]",
               hidden
                 ? "[--ng-rail-w:0px]"
                 : railFolded

@@ -332,9 +332,13 @@ export const abilities: Catalog["abilities"] = {
     },
     clarify: { name: "Sorular", description: "Bir şey belirsizse sana sorar" },
     delegation: { name: "Yardımcılar", description: "İşin bir kısmını yardımcılara verir" },
-    kanban: { name: "Pano", description: "Panodan görev alır, günceller" },
     cronjob: { name: "Rutinler", description: "Rutin kurar ve çalıştırır" },
     connections: { name: "Bağlantılar", description: "Bağladığın hizmet ve hesapları kullanır" },
+    mobile_device: {
+      name: "Eşlenmiş telefon",
+      description:
+        "Eşlediğin telefonun takvimini, anımsatıcılarını, kişilerini ve konumunu kullanır",
+    },
     x_search: { name: "X araması", description: "X’teki gönderilerde arar" },
     discord: { name: "Discord", description: "Discord kanallarını okur, katılır" },
     discord_admin: { name: "Discord yönetimi", description: "Bir Discord sunucusunu yönetir" },
