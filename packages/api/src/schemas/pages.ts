@@ -26,6 +26,21 @@ export const pageProblemSchema = z.discriminatedUnion("kind", [
   }),
   /** `count` icons name nothing in the icon set, so they draw nothing. */
   z.object({ kind: z.literal("icon"), count }),
+  /** Nothing of the page can be seen. */
+  z.object({ kind: z.literal("empty") }),
+  /** The page's script stopped `count` times, first with `error`; "unloaded" is one that never came. */
+  z.object({
+    kind: z.literal("script"),
+    error: z.enum([
+      "TypeError",
+      "ReferenceError",
+      "SyntaxError",
+      "RangeError",
+      "Error",
+      "unloaded",
+    ]),
+    count,
+  }),
 ]);
 export type PageProblem = z.infer<typeof pageProblemSchema>;
 

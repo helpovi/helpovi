@@ -36,6 +36,44 @@ document.querySelector("main").innerHTML = html\`<i data-icon="mouse-pointer-cli
   sample: { clicks: 1200 },
 };
 
+test("a page that draws nothing says so in the chat, offers a fix and tells the Bot", async ({
+  page,
+  stack,
+  owner,
+}) => {
+  const { cookies } = await owner.session();
+  const name = `${NAME}-blank`;
+  await rpc(
+    stack,
+    "views/save",
+    {
+      ...view,
+      name,
+      template: `<main></main><script>document.querySelector("main").textContent = window.helpovi.data.rows.length;</script>`,
+    },
+    cookies,
+  );
+  await settleChat(page, fixtures.bora);
+  const measured = page.waitForRequest((request) => request.url().endsWith("/rpc/pages/drawn"), {
+    timeout: 120_000,
+  });
+  const asked = `blank ${name}`;
+  await page.locator("#composer").fill(`${asked}\n\n\`\`\`view ${name}\n{"clicks": 1}\n\`\`\``);
+  await page.locator("#composer").press("Enter");
+  const reply = log(page).locator("article", { hasText: `Fake reply: ${asked}` });
+  const blank = reply.locator("[data-page-blank]");
+  await expect(blank).toBeVisible({ timeout: 60_000 });
+  await expect(blank.getByRole("button")).toBeEnabled();
+  await expect(
+    reply.locator("[data-preview-full]"),
+    "an empty page has no full screen",
+  ).toHaveCount(0);
+  const told = (await measured).postData();
+  expect(told).toContain('"empty"');
+  expect(told).toContain('"TypeError"');
+  await rpc(stack, "views/remove", { name }, cookies);
+});
+
 test("a reply draws its data with a registered view, which the Views page shows and removes", async ({
   page,
   stack,

@@ -2,13 +2,20 @@
  * The frame's look at its own page, as the source of a function that takes what to do with the
  * findings (`pageFindingsSchema`, without its scheme). It runs once, when the page has loaded and
  * settled, answers also when it found nothing, and in figures only: the page's script shares the
- * frame and could write words meant for the Bot. Text over a picture or a gradient is not judged,
+ * frame and could write words meant for the Bot. A page with nothing to see gets a second look,
+ * since one that reads the web draws late. Text over a picture or a gradient is not judged,
  * since its ground has no one colour.
  */
 export const CHECK_SCRIPT = `function(done){
-var D=document,R=D.documentElement,SETTLED=1500,TIGHT=8,MOST=800;
-addEventListener("load",function(){setTimeout(function(){try{look();}catch(x){}},SETTLED);});
-function look(){var b=D.body,W=innerWidth,out=[];if(!b||W<2)return;
+var D=document,R=D.documentElement,SETTLED=1500,LATE=2500,TIGHT=8,MOST=800,stops=0,stop="";
+function stopped(k){if(!stops++)stop=k;}
+function named(x){return x&&/^(Type|Reference|Syntax|Range)Error$/.test(x.name)?x.name:"Error";}
+addEventListener("error",function(e){if(e.target&&e.target.tagName==="SCRIPT")stopped("unloaded");
+else if(e.error)stopped(named(e.error));else if(/^Script error/.test(e.message||""))stopped("Error");},true);
+addEventListener("unhandledrejection",function(e){stopped(named(e.reason));});
+addEventListener("load",function(){soon(false,SETTLED);});
+function soon(late,ms){setTimeout(function(){try{look(late);}catch(x){}},ms);}
+function look(late){var b=D.body,W=innerWidth,out=[];if(!b||W<2)return;
 var by=Math.round(Math.max(R.scrollWidth,b.scrollWidth)-W);
 if(by>2)out.push({kind:"overflow",by:Math.min(by,20000)});
 var c=D.createElement("canvas");c.width=c.height=1;
@@ -17,6 +24,15 @@ function rgba(s){if(known[s])return known[s];x.clearRect(0,0,1,1);x.fillStyle="#
 var p=x.getImageData(0,0,1,1).data;return known[s]=[p[0],p[1],p[2],p[3]/255];}
 function over(t,u){var a=t[3]+u[3]*(1-t[3]);if(!a)return [0,0,0,0];
 return [0,1,2].map(function(i){return (t[i]*t[3]+u[i]*u[3]*(1-t[3]))/a;}).concat(a);}
+function blank(){var w=D.createTreeWalker(b,NodeFilter.SHOW_TEXT),n;
+while((n=w.nextNode())){var e=n.parentElement;if(!n.nodeValue.trim()||!e||/^(script|style|noscript|template)$/i.test(e.tagName)||getComputedStyle(e).visibility!=="visible")continue;
+var g=D.createRange();g.selectNodeContents(n);var r=g.getBoundingClientRect();if(r.width>=2&&r.height>=2)return false;}
+return ![].some.call(b.querySelectorAll("*"),function(e){var r=e.getBoundingClientRect();if(r.width<2||r.height<2)return false;
+if(/^(canvas|img|video|audio|iframe|input|textarea|select|button|progress|meter)$/i.test(e.tagName))return true;
+if(e.ownerSVGElement)return true;if(e.firstElementChild)return false;var s=getComputedStyle(e);
+return s.backgroundImage!=="none"||(rgba(s.backgroundColor)[3]>0.02&&(r.width<120||r.height<56));});}
+var bare=blank();if(bare&&!late){soon(true,LATE);return;}
+if(bare)out.push({kind:"empty"});if(stops)out.push({kind:"script",error:stop,count:Math.min(stops,1000)});
 function light(v){var l=[0,1,2].map(function(i){var n=v[i]/255;return n<=0.04045?n/12.92:Math.pow((n+0.055)/1.055,2.4);});
 return 0.2126*l[0]+0.7152*l[1]+0.0722*l[2];}
 function ratio(p,q){var m=light(p),n=light(q);return (Math.max(m,n)+0.05)/(Math.min(m,n)+0.05);}

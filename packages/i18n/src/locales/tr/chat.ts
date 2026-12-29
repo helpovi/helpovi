@@ -792,6 +792,9 @@ export const chat: Catalog["chat"] = {
     opening: "Görünüm açılıyor: {{name}}",
     unreadable: "Bu görünüm gösterilemedi.",
     unread: "Görünüm şu an okunamadı.",
+    blank: "Bu sayfada hiçbir şey görünmedi.",
+    fix: "Düzeltmesini iste",
+    fixAsked: "Düzeltmesi istendi",
   },
   widget: {
     of: "hedef {{target}}",

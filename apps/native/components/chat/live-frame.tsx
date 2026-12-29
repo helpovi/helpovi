@@ -2,6 +2,7 @@ import { useTextScale } from "@helpovi/ui-native/large-text";
 import { PREVIEW_PROMPT_MAX } from "@helpovi/api/schemas/chat";
 import type { DrawnPage, PageFindings } from "@helpovi/api/schemas/pages";
 import {
+  blankPagePrompt,
   deliverPrompt,
   frameAck,
   frameFonts,
@@ -432,6 +433,8 @@ export function LiveFrame({
 const MIN_HEIGHT = 64;
 const MAX_HEIGHT = 1200;
 const MAX_WIDTH = 960;
+/** Room for the words that stand where a page drew nothing. */
+const BLANK_HEIGHT = 128;
 
 /**
  * A Bot's page drawn live in a reply: a card that follows the app's theme and its content's
@@ -478,7 +481,14 @@ export function LiveFramePage({
   const offline = "data-view" in marker;
   const shared = { page, css, title, data, onSend, offline, surface: "card" } as const;
   const width = pageWidth(page);
+  const [blank, setBlank] = useState(false);
+  const onHeight = (measured: number) => {
+    setHeight(Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, measured)));
+    // It drew something after all.
+    setBlank(false);
+  };
   const onFindings = (findings: PageFindings) => {
+    setBlank(findings.problems.some(({ kind }) => kind === "empty"));
     if (!drawn || findings.problems.length === 0) return;
     // Nobody waits for the note; one the server could not take comes again with the next drawing.
     client.pages.drawn({ ...drawn, findings }).catch(() => undefined);
@@ -493,12 +503,13 @@ export function LiveFramePage({
         <View className="overflow-hidden rounded-3xl">
           <LiveFrame
             {...shared}
-            onHeight={(measured) => setHeight(Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, measured)))}
-            onFindings={drawn ? onFindings : undefined}
+            onHeight={onHeight}
+            onFindings={onFindings}
             pointing={marks ? pointing : null}
             scrolls={height === MAX_HEIGHT}
-            style={{ height }}
+            style={{ height: blank ? Math.max(height, BLANK_HEIGHT) : height }}
           />
+          {blank ? <BlankPage title={title} onSend={onSend} /> : null}
         </View>
         {marks ? <CornerPins marks={marks} list={marks.marks} /> : null}
       </View>
@@ -508,16 +519,18 @@ export function LiveFramePage({
           {caption}
         </Text>
         {actions}
-        {marks ? <PointButton pointing={pointing} look="row" /> : null}
-        <Button
-          testID="live-full"
-          variant="quiet"
-          size="sm"
-          icon={Maximize2}
-          onPress={() => setFull(true)}
-        >
-          {t("common.fullScreen")}
-        </Button>
+        {marks && !blank ? <PointButton pointing={pointing} look="row" /> : null}
+        {blank ? null : (
+          <Button
+            testID="live-full"
+            variant="quiet"
+            size="sm"
+            icon={Maximize2}
+            onPress={() => setFull(true)}
+          >
+            {t("common.fullScreen")}
+          </Button>
+        )}
       </View>
       <Lightbox open={full} onClose={() => setFull(false)} title={title} zooms={false}>
         <LiveFrame
@@ -525,6 +538,31 @@ export function LiveFramePage({
           style={{ flex: 1, width: "100%", maxWidth: width ?? undefined, alignSelf: "center" }}
         />
       </Lightbox>
+    </View>
+  );
+}
+
+/** Says that the page drew nothing, over its empty card, and has the Bot correct it. */
+function BlankPage({ title, onSend }: { title: string; onSend: FrameSend | null }) {
+  const { t } = useTranslation();
+  const [asked, setAsked] = useState(false);
+  const ask = () => {
+    setAsked(true);
+    onSend?.(blankPagePrompt(title)).catch(() => setAsked(false));
+  };
+  return (
+    <View
+      testID="page-blank"
+      className="absolute inset-0 items-center justify-center gap-3 rounded-3xl border border-dashed border-line-strong bg-elevated p-4"
+    >
+      <Text size="footnote" tone="ink-2" className="text-center">
+        {t("chat.view.blank")}
+      </Text>
+      {onSend ? (
+        <Button size="sm" disabled={asked} onPress={ask}>
+          {t(asked ? "chat.view.fixAsked" : "chat.view.fix")}
+        </Button>
+      ) : null}
     </View>
   );
 }

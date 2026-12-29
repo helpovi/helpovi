@@ -172,10 +172,19 @@ test("a page that showed with a fault comes back once, and again only when its f
   pageChecks(store.db).note(
     ada,
     { kind: "view", version: "view-1" },
-    { width: 343, scheme: "light", problems: [{ kind: "overflow", by: 80 }] },
+    {
+      width: 343,
+      scheme: "light",
+      problems: [
+        { kind: "overflow", by: 80 },
+        { kind: "empty" },
+        { kind: "script", error: "TypeError", count: 1 },
+      ],
+    },
   );
   const found = await notes(await check("…", reply));
   assert.equal(found.length, 2);
+  assert.match(found[1] ?? "", /nothing of it can be seen.*stopped with 1 error, the first a Type/);
   assert.match(
     found[0] ?? "",
     /^::preview\{file="board\.html"\} shows, but at 343 px wide in the dark theme 4 pieces of text are only 0 px from the card's edge/,

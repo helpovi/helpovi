@@ -38,6 +38,12 @@ function words(problem: PageProblem): string {
       return `${texts(problem.count)} hard to read, the worst ${problem.ink} on ${problem.ground} at ${problem.ratio.toFixed(1)}:1 (text needs 4.5:1)`;
     case "icon":
       return `${pieces(problem.count, "icon", "icons")} drew nothing (use a Lucide name, written in the page or among its schema's values)`;
+    case "empty":
+      return "nothing of it can be seen, so the person has a blank card (put what does not depend on the script into the HTML, and check that the script finds every value it reads in helpovi.data)";
+    case "script":
+      return problem.error === "unloaded"
+        ? "a script it loads from the web did not come (a view has no network: write the script into the page)"
+        : `its script stopped with ${pieces(problem.count, "error", "errors")}, the first a ${problem.error} (read a value only after checking that it is there)`;
   }
 }
 

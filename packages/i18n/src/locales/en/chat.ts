@@ -797,6 +797,9 @@ export const chat = {
     opening: "Opening the view {{name}}",
     unreadable: "This view could not be shown.",
     unread: "The view could not be read just now.",
+    blank: "Nothing appeared in this page.",
+    fix: "Ask for a fix",
+    fixAsked: "Asked for a fix",
   },
   widget: {
     of: "of {{target}}",

@@ -8,6 +8,10 @@ const SEND_GAP_MS = 1000;
 /** Hands a page's prompt to its Bot as a turn with no message of the person shown. */
 export type FrameSend = (prompt: string) => Promise<void>;
 
+/** Asks the Bot for a page again that shows its reader nothing. */
+export const blankPagePrompt = (title: string): string =>
+  `The page "${title}" in your reply is blank on my screen. Find out why, correct it, look at it with check_reply and send it again.`;
+
 /**
  * Hands on a prompt a page in a frame sent and answers the page how it went. Without `onSend`, or
  * without a press inside the frame just before it, the prompt answers undelivered.

@@ -1,5 +1,11 @@
 import type { DrawnPage, PageFindings } from "@helpovi/api/schemas/pages";
-import { pageWidth, usePointing, type FrameSend, useShownPart } from "@helpovi/core";
+import {
+  blankPagePrompt,
+  pageWidth,
+  usePointing,
+  type FrameSend,
+  useShownPart,
+} from "@helpovi/core";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui/components/button";
 import { Maximize2 } from "lucide-react";
@@ -15,6 +21,8 @@ import { client } from "@/utils/orpc";
 const MIN_HEIGHT = 64;
 const MAX_HEIGHT = 1200;
 const MAX_WIDTH = 960;
+/** Room for the words that stand where a page drew nothing. */
+const BLANK_HEIGHT = 128;
 
 /**
  * A Bot's page drawn live in a reply: a card that follows the chat's theme and its content's
@@ -60,11 +68,14 @@ export function LiveFramePage({
   const pointing = usePointing();
   const marks = useFileMarks(mark);
   useShownPart(pointing, marks);
-  const onHeight = useCallback(
-    (measured: number) => setHeight(Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, measured))),
-    [],
-  );
+  const [blank, setBlank] = useState(false);
+  const onHeight = useCallback((measured: number) => {
+    setHeight(Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, measured)));
+    // It drew something after all.
+    setBlank(false);
+  }, []);
   const onFindings = (findings: PageFindings) => {
+    setBlank(findings.problems.some(({ kind }) => kind === "empty"));
     // The person loses nothing when a note to the Bot is lost.
     if (drawn && findings.problems.length > 0)
       client.pages.drawn({ ...drawn, findings }).catch(() => {});
@@ -89,11 +100,12 @@ export function LiveFramePage({
             {...shared}
             theme={theme}
             onHeight={onHeight}
-            onFindings={drawn ? onFindings : undefined}
+            onFindings={onFindings}
             pointing={marks ? pointing : null}
-            style={{ height }}
+            style={{ height: blank ? Math.max(height, BLANK_HEIGHT) : height }}
             className="block w-full rounded-3xl border-0 bg-transparent"
           />
+          {blank ? <BlankPage title={title} onSend={onSend} /> : null}
           {marks ? <CornerPins marks={marks} list={marks.marks} /> : null}
         </div>
       ) : (
@@ -104,17 +116,19 @@ export function LiveFramePage({
         <span className="min-w-0 truncate">{caption}</span>
         <span className="flex-1" />
         {actions}
-        {marks ? <PointButton pointing={pointing} look="row" /> : null}
-        <Button
-          variant="quiet"
-          size="sm"
-          data-preview-full
-          onClick={() => setFull(true)}
-          icon={<Maximize2 aria-hidden />}
-          className="gap-1 px-2 [&_svg]:size-3.5"
-        >
-          {t("common.fullScreen")}
-        </Button>
+        {marks && !blank ? <PointButton pointing={pointing} look="row" /> : null}
+        {blank ? null : (
+          <Button
+            variant="quiet"
+            size="sm"
+            data-preview-full
+            onClick={() => setFull(true)}
+            icon={<Maximize2 aria-hidden />}
+            className="gap-1 px-2 [&_svg]:size-3.5"
+          >
+            {t("common.fullScreen")}
+          </Button>
+        )}
       </figcaption>
       {theme ? (
         <Lightbox
@@ -132,6 +146,30 @@ export function LiveFramePage({
         </Lightbox>
       ) : null}
     </figure>
+  );
+}
+
+/** Says that the page drew nothing, over its empty card, and has the Bot correct it. */
+function BlankPage({ title, onSend }: { title: string; onSend: FrameSend | null }) {
+  const { t } = useTranslation();
+  const [asked, setAsked] = useState(false);
+  const ask = () => {
+    setAsked(true);
+    onSend?.(blankPagePrompt(title)).catch(() => setAsked(false));
+  };
+  return (
+    <div
+      role="status"
+      data-page-blank
+      className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-line-strong bg-elevated p-4 text-center"
+    >
+      <span className="text-footnote text-ink-2">{t("chat.view.blank")}</span>
+      {onSend ? (
+        <Button variant="secondary" size="sm" disabled={asked} onClick={ask}>
+          {t(asked ? "chat.view.fixAsked" : "chat.view.fix")}
+        </Button>
+      ) : null}
+    </div>
   );
 }
 
