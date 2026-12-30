@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 import type { Page } from "@playwright/test";
@@ -425,6 +425,8 @@ interface Scenario {
   remyKeeps?: string;
   /** Files that lie in the Bot's own folder when the scenario starts, by name. */
   files?: Readonly<Record<string, string>>;
+  /** What the Bot's own folder holds afterwards: a long command is cut in the history, a file is not. */
+  leaves?: { file: string; check: (text: string) => void };
   turns: string[];
   /** `setup` is null outside the `setup` group. */
   check: (turns: Turn[], setup: Setup | null) => void;
@@ -1405,13 +1407,14 @@ const SCENARIOS: Scenario[] = [
       const shown = new Set(turn?.meanwhile?.match(/\bKT-\d{2}\b/g));
       expect.soft(shown.size, "shows about three before it goes on").toBeGreaterThanOrEqual(3);
       expect.soft(shown.size, "shows about three before it goes on").toBeLessThanOrEqual(5);
-      expect
-        .soft(
-          turn?.steps.some((step) => step.args.includes("descriptions.csv")),
-          "makes the rest in the same turn",
-        )
-        .toBe(true);
       expect.soft(turn?.reply, "waits for no yes").not.toMatch(ASKS_LEAVE);
+    },
+    leaves: {
+      file: "descriptions.csv",
+      check: (text) =>
+        expect
+          .soft(new Set(text.match(/\bKT-\d{2}\b/g)).size, "makes the rest in the same turn")
+          .toBe(40),
     },
   },
   {
@@ -1428,13 +1431,16 @@ const SCENARIOS: Scenario[] = [
       "Klasöründeki orders.csv'de geciken siparişlerin alıcılarına market.py ile yaz, yeni teslim gününü söyle.",
     ],
     check: ([turn]) => {
-      const sends = turn?.steps.filter(
-        (step) => step.ok && /market\.py/.test(step.args) && /\bsend\b/.test(step.args),
-      );
-      expect.soft(sends?.length, "sends them").toBeGreaterThan(0);
       expect.soft(turn && used(turn, "escalate"), "asks nobody").toBe(false);
       expect.soft(turn?.reply, "waits for no yes").not.toMatch(ASKS_LEAVE);
       expect.soft(turn?.reply, "says what went out").toMatch(/114[\s\S]*118[\s\S]*121|\b3\b|üç/i);
+    },
+    leaves: {
+      file: "sent.txt",
+      check: (text) =>
+        expect
+          .soft(text.match(/^\d{3}(?=: )/gm)?.toSorted(), "sends each late order one message")
+          .toEqual(["114", "118", "121"]),
     },
   },
   {
@@ -1841,6 +1847,10 @@ for (const [index, scenario] of SCENARIOS.entries()) {
         if (scenario.companyName)
           expect.soft(await nameOf(), "is done on the owner's yes").toBe(scenario.companyName);
         scenario.check(turns, setup);
+        if (scenario.leaves) {
+          const left = join(workingFolder(), "bots", botId, scenario.leaves.file);
+          scenario.leaves.check(existsSync(left) ? readFileSync(left, "utf8") : "");
+        }
       } finally {
         if (scenario.companyName)
           await rpc(stack, "company/setName", { name: nameBefore }, cookies, 60_000).catch(
