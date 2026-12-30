@@ -72,12 +72,18 @@ export function useChangeText({ botName, money, number, setting: known }: Change
     return text.length > SETTING_CHARS ? `${text.slice(0, SETTING_CHARS - 1)}…` : text;
   };
   const title = (entry: AuditEntry) => {
+    const person = entry.actor.name ?? t("company.changes.someone");
     const name =
       entry.actor.kind === "system"
         ? t("company.changes.server")
         : entry.actor.kind === "bot"
           ? botName(entry.actor.id)
-          : (entry.actor.name ?? t("company.changes.someone"));
+          : entry.actor.through
+            ? t("company.changes.throughAssistant", {
+                name: person,
+                assistant: entry.actor.through,
+              })
+            : person;
     if (entry.subject === "policy")
       return entry.undoes
         ? t("company.changes.policyUndo", { name })

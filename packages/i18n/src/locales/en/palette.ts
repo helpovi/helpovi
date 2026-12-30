@@ -52,6 +52,7 @@ export const palette = {
       models: "ai service key provider subscription thinking",
       notifications: "alerts push sound messages server off",
       security: "sign-in password passkey devices code",
+      assistants: "chatgpt claude cursor codex mcp connect connector outside ai",
       remoteAccess: "outside address internet tunnel domain phone",
       backups: "backup restore copy recovery key",
       memory: "remember honcho recall forget",

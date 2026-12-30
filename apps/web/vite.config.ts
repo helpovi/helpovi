@@ -125,6 +125,8 @@ const SERVER_PATHS = [
   "/bot-images/",
   "/plugin-images/",
   "/app-frame/",
+  "/mcp",
+  "/.well-known/",
 ];
 
 /**

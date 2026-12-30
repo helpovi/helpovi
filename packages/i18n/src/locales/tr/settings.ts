@@ -28,6 +28,7 @@ export const settings: Catalog["settings"] = {
     models: "Modeller",
     notifications: "Bildirimler",
     security: "Güvenlik",
+    assistants: "Yapay zekâ asistanları",
     remoteAccess: "Uzaktan erişim",
     backups: "Yedekler",
     memory: "Bellek",

@@ -7,6 +7,7 @@ export interface SettingsPlace {
     | "models"
     | "notifications"
     | "security"
+    | "assistants"
     | "remoteAccess"
     | "backups"
     | "memory"
@@ -20,6 +21,7 @@ export interface SettingsPlace {
     | "/settings/models"
     | "/settings/notifications"
     | "/settings/security"
+    | "/settings/assistants"
     | "/settings/remote-access"
     | "/settings/backups"
     | "/settings/memory"
@@ -40,6 +42,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   { id: "models", to: "/settings/models", under: ["/settings/local-models"] },
   { id: "notifications", to: "/settings/notifications" },
   { id: "security", to: "/settings/security" },
+  { id: "assistants", to: "/settings/assistants" },
   { id: "remoteAccess", to: "/settings/remote-access", owner: true },
   { id: "backups", to: "/settings/backups", owner: true },
   { id: "memory", to: "/settings/memory" },
