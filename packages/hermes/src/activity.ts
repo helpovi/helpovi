@@ -210,6 +210,14 @@ const recentSchema = z.object({
   ),
 });
 
+/** The chats of some sessions as Helpovi's plugin gives them (`dashboard/search_routes.py`). */
+const chatsSchema = z.object({
+  chats: z.record(
+    z.string(),
+    z.object({ id: z.string(), title: z.string().nullable(), archived: z.boolean() }),
+  ),
+});
+
 /** A passage as Helpovi's plugin gives it (`dashboard/search_routes.py`). */
 const passageSchema = z.object({
   id: z.string(),
@@ -321,16 +329,27 @@ async function searchTitles(api: Asks, profile: string, query: string): Promise<
       schema: recentSchema,
     }),
   ]);
+  const rows = [...sessions, ...results].flatMap((row) => {
+    const session = row.id ?? ("session_id" in row ? row.session_id : null);
+    return session ? [{ ...row, session }] : [];
+  });
+  if (!rows.length) return [];
+  // Hermes lists a chat started afresh by its newest session, under a title of that session's own.
+  const { chats } = await api.request("POST", "/api/plugins/helpovi/search/chats", {
+    body: { profile, sessions: [...new Set(rows.map(({ session }) => session))] },
+    schema: chatsSchema,
+  });
   const topics = new Map<string, TitledTopic>();
-  for (const row of [...sessions, ...results]) {
-    const id = row.id ?? ("session_id" in row ? row.session_id : null);
-    const title = row.title?.trim();
+  for (const row of rows) {
+    const chat = chats[row.session];
+    const id = chat?.id;
+    const title = chat?.title?.trim();
     if (!id || !title || topics.has(id) || PERSON_CHAT_TITLE.test(title)) continue;
     if (!isTopicRow({ id, title, source: row.source })) continue;
     const started = "started_at" in row ? row.started_at : null;
     topics.set(id, {
       topic: { id, title },
-      archived: Boolean(row.archived),
+      archived: chat.archived,
       at: row.last_active ?? started ?? null,
     });
   }

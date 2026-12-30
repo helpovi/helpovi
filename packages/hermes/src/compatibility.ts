@@ -49,7 +49,6 @@ export const HERMES_CALLS = {
     "session.control.read",
     "session.create",
     "session.detach",
-    "session.export",
     "session.info",
     "session.interrupt",
     "session.list",

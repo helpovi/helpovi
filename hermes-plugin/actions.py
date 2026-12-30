@@ -20,7 +20,7 @@ import time
 from urllib.parse import parse_qsl, urlsplit
 
 from . import sends, trial, turns
-from .channel import call_server
+from .channel import call_server, conversation_of
 
 ROUTE = "actions"
 NAME = "record"
@@ -295,7 +295,7 @@ def record(tool_name="", args=None, status=None, duration_ms=0, session_id="", t
             "reason": None if status in (None, "ok") or tool_name in UNTOLD else reason_of(error_message),
             "duration_ms": max(0, int(duration_ms or 0)),
             "at": int(time.time() * 1000),
-            "session": session_id or None,
+            "session": conversation_of(session_id) if session_id else None,
             "call": tool_call_id or None,
             "unattended": run is not None,
             "card": card,

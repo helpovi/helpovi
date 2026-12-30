@@ -6,10 +6,18 @@ decides who may read them.
 """
 
 import asyncio
+import importlib.util
 import json
+from pathlib import Path
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
+
+_spec = importlib.util.spec_from_file_location(
+    "helpovi_plugin_talk_conversation", Path(__file__).resolve().parent.parent / "conversation.py"
+)
+conversation = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(conversation)
 
 router = APIRouter()
 
@@ -117,19 +125,23 @@ def _asked(asked: Asked) -> list[dict]:
             if session not in read and store.sessions.get(session) is None:
                 read[session] = ()
             if session not in read:
-                read[session] = store.messages.read_transcript(
-                    session,
-                    # A summary puts earlier rows away, and this view keeps them.
-                    TranscriptRead(
-                        view=TranscriptView.DISPLAY, tool_preview_chars=PREVIEW_CHARS,
-                        extra_whole_tool_names=TOOLS | {"tool_call"},
-                    ),
+                parts = conversation.parts(store, session)
+                # A summary puts earlier rows away, and this view keeps them.
+                whole = TranscriptRead(
+                    view=TranscriptView.DISPLAY, tool_preview_chars=PREVIEW_CHARS,
+                    extra_whole_tool_names=TOOLS | {"tool_call"},
+                )
+                read[session] = tuple(
+                    row
+                    # The id a chat is known by stands for all of it, any other for its own part.
+                    for part in (parts if parts[0] == session else [session])
+                    for row in store.messages.read_transcript(part, whole)
                 )
             return read[session]
 
         def later(session: str, row_id: int):
             yield from (row for row in rows(session) if int(row.id) > row_id)
-            parts = [str(each) for each in store.lineage.resume_lineage_ids(session)]
+            parts = conversation.parts(store, session)
             after = parts[parts.index(session) + 1:] if session in parts else []
             for part in after[:LATER_PARTS]:
                 yield from rows(part)

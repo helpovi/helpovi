@@ -83,7 +83,9 @@ def _open_steps(asked: ReplyEnd) -> list[str]:
     try:
         store = _open_session_db_for_profile(asked.profile, read_only=True)
         try:
-            kept = store.messages.latest_todo_result(asked.sessions[0], max_chars=MAX_TODO_RESULT_CHARS)
+            # A plan from before the chat was started afresh is not what this reply worked on.
+            newest = claims.conversation.parts(store, asked.sessions[0])[-1]
+            kept = store.messages.latest_todo_result(newest, max_chars=MAX_TODO_RESULT_CHARS)
         finally:
             store.close()
         steps = json.loads(kept)["todos"] if kept else []

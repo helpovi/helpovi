@@ -475,12 +475,13 @@ export async function serviceNames(hub: {
   );
 }
 
-const sessionCostSchema = z.object({
+const partCostSchema = z.object({
   estimated_cost_usd: z.number().nullish(),
   actual_cost_usd: z.number().nullish(),
   /** Hermes's word for the figure: `actual`, `estimated`, `included` (a plan) or `unknown`. */
   cost_status: z.string().nullish(),
 });
+const sessionCostSchema = z.object({ parts: z.array(partCostSchema) });
 
 /** What a session cost in US dollars, and whether the plan it ran on includes it (at $0). */
 export interface SessionCost {
@@ -489,7 +490,8 @@ export interface SessionCost {
 }
 
 /**
- * What one stored session cost so far, from Hermes's session store: the provider's own figure when
+ * What one conversation cost so far, the parts before a fresh start included, from Hermes's session
+ * store: the provider's own figure when
  * it reported one, else Hermes's estimate, or included in the plan it ran on, which Hermes bills at
  * nothing; null when Hermes knows no price for it. `session.info` carries no cost.
  */
@@ -499,13 +501,15 @@ export async function sessionCost(
   sessionId: string,
 ): Promise<SessionCost | null> {
   assertProfileName(profile);
-  const row = await hub.api.request("GET", `/api/sessions/${encodeURIComponent(sessionId)}`, {
-    profile,
+  const { parts } = await hub.api.request("POST", "/api/plugins/helpovi/usage/chat", {
+    body: { profile, session: sessionId },
     schema: sessionCostSchema,
   });
-  const usd = row.actual_cost_usd ?? row.estimated_cost_usd ?? null;
-  // The status is the latest call's; a session that also ran priced keeps its dollars.
-  if (row.cost_status === "included" && !(usd && usd > 0)) return { usd: 0, included: true };
-  if (row.cost_status === "unknown" && !(usd && usd > 0)) return null;
+  const known = parts.flatMap((part) => part.actual_cost_usd ?? part.estimated_cost_usd ?? []);
+  const usd = known.length ? known.reduce((sum, each) => sum + each, 0) : null;
+  const status = parts.findLast((part) => part.cost_status)?.cost_status;
+  // The status is the latest call's; a conversation that also ran priced keeps its dollars.
+  if (status === "included" && !(usd && usd > 0)) return { usd: 0, included: true };
+  if (status === "unknown" && !(usd && usd > 0)) return null;
   return usd === null ? null : { usd, included: false };
 }

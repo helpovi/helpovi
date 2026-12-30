@@ -50,6 +50,7 @@ class ReplyEndRoutesTest(unittest.TestCase):
     def test_a_run_s_plan_is_read_from_its_session_and_a_long_text_without_one_asks_no_model(self):
         todos = [{"id": "1", "content": "Read", "status": "completed"}, {"id": "2", "content": "Write", "status": "pending"}]
         store = mock.Mock()
+        store.bindings.conversation_ids.side_effect = store.lineage.resume_lineage_ids.side_effect = lambda each: [each]
         store.messages.latest_todo_result.return_value = json.dumps({"todos": todos, "revision": 2})
         with (
             mock.patch("hermes_cli.web_server_sessions._open_session_db_for_profile", return_value=store),

@@ -79,6 +79,7 @@ import {
   typedWords,
   unsignedWords,
 } from "./words";
+import { readsEarlier, type EarlierRows, type WholeExport } from "./earlier";
 import { draftedGoal } from "./goal";
 import {
   admissionStatusSchema,
@@ -211,6 +212,10 @@ export interface BotConnectionOptions {
    * (a cache written after a delete) is no profile, and only Hermes's own list says so.
    */
   listed: (profile: string) => Promise<boolean>;
+  /** Reads a conversation's stored rows from before it was started afresh (`startFresh`). */
+  earlier: (asked: EarlierRows) => Promise<TranscriptPage>;
+  /** Renders a whole conversation as a file, what stands before a fresh start included. */
+  exportWhole: (asked: WholeExport) => Promise<{ content: string; tooLarge: boolean }>;
 }
 
 interface OpenAsk {
@@ -241,12 +246,6 @@ const GENERATION_FENCED = new Set([
   "workspace",
 ]);
 const rowRefusedSchema = z.object({ data: z.object({ reason: z.literal("invalid_params") }) });
-const exportSchema = z.object({ content: z.string() });
-const exportRefusedSchema = z.object({
-  data: z.object({ reason: z.enum(["export_too_large", "not_found"]) }),
-});
-/** Rendering a long chat as a file reads all of it; Hermes's own client gives it a minute. */
-const EXPORT_TIMEOUT_MS = 120_000;
 const busyRefusedSchema = z.object({
   data: z.object({ reason: z.enum(["session_busy", "unknown_execution"]) }),
 });
@@ -646,16 +645,45 @@ export class BotConnection {
     }
   }
 
-  /** A page of a chat's stored rows (the Bot Chat's by default), oldest first within the page. */
+  /**
+   * A page of a chat's stored rows (the Bot Chat's by default), oldest first within the page. It
+   * reads on past every fresh start (`startFresh`), which stands in it as a `fresh_start` row.
+   */
   async history(
     options: { limit?: number; cursor?: string; topic?: string | null } = {},
   ): Promise<TranscriptPage> {
     return this.onChat(options.topic ?? null, (chat) =>
-      this.transcript(chat.storedSessionId ?? chat.sessionId, options, chat.messages.length),
+      this.conversation(chat.storedSessionId ?? chat.sessionId, options, chat.messages.length),
     );
   }
 
-  /** A page of any stored session of this profile (a routine run, a messaging chat). */
+  /** `history` of a stored chat by its session, which attaches to nothing. */
+  async conversation(
+    session: string,
+    { limit = 100, cursor }: { limit?: number; cursor?: string } = {},
+    knownRows = 1,
+  ): Promise<TranscriptPage> {
+    if (readsEarlier(cursor)) return this.options.earlier({ session, limit, cursor });
+    const page = await this.transcript(
+      session,
+      { limit, ...(cursor ? { cursor } : {}) },
+      knownRows,
+    );
+    if (page.nextCursor) return page;
+    // The chat as it goes on now is worth more than nothing when what came before is not read.
+    const earlier = await this.options
+      .earlier({ session, limit: Math.max(1, limit - page.rows.length) })
+      .catch((error: unknown) => {
+        this.log(`reading a chat from before its fresh start failed: ${String(error)}`);
+        return { rows: [], nextCursor: null };
+      });
+    return { rows: [...earlier.rows, ...page.rows], nextCursor: earlier.nextCursor };
+  }
+
+  /**
+   * A page of any stored session of this profile (a routine run, a messaging chat), a chat since its
+   * last fresh start.
+   */
   async transcript(
     sessionId: string,
     options: { limit?: number; cursor?: string } = {},
@@ -1015,19 +1043,12 @@ export class BotConnection {
     redact: boolean,
   ): Promise<string> {
     const chat = await this.open(topic);
-    const exported = await this.request(
-      "session.export",
-      { session_id: chat.sessionId, format, redact },
-      exportSchema,
-      EXPORT_TIMEOUT_MS,
-    ).catch((error: unknown) => {
-      const refused = exportRefusedSchema.safeParse(error);
-      if (refused.success)
-        throw new ChatNotExported(
-          refused.data.data.reason === "export_too_large" ? "too_large" : "empty",
-        );
-      throw error;
+    const exported = await this.options.exportWhole({
+      session: chat.storedSessionId ?? chat.sessionId,
+      format,
+      redact,
     });
+    if (exported.tooLarge) throw new ChatNotExported("too_large");
     if (!exported.content.trim()) throw new ChatNotExported("empty");
     return exported.content;
   }
@@ -1064,6 +1085,25 @@ export class BotConnection {
       summaries.pending.delete(sessionId);
       if (!summaries.pending.size && this.summaries === summaries) this.closeSummaries();
     }
+  }
+
+  /**
+   * Starts a chat (the Bot Chat for `null`) afresh through Hermes's revision-fenced `reset`: the Bot
+   * reads none of the earlier messages any more, and the chat keeps its id, its title and, through
+   * `history`, all of them. The Bot's memory, rules and skills stay. A chat nobody wrote in since it
+   * began, or last began afresh, stands as it is. Hermes refuses a chat at work.
+   */
+  async startFresh(topic: string | null = null): Promise<void> {
+    await this.onChat(topic, async (chat) => {
+      const session = chat.storedSessionId ?? chat.sessionId;
+      const { rows } = await this.transcript(session, { limit: 1 }, chat.messages.length);
+      if (!rows.length) return;
+      await this.mutateSession(session, "reset", {}).catch((error: unknown) => {
+        if (busyRefusedSchema.safeParse(error).success) throw new ChatBusy(session);
+        throw error;
+      });
+      this.corrections.delete(session);
+    });
   }
 
   /**

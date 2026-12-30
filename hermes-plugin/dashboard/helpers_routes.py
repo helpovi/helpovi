@@ -10,9 +10,17 @@ nothing: the gateway proves that the helper belongs to the chat it is then asked
 """
 
 import asyncio
+import importlib.util
+from pathlib import Path
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
+
+_spec = importlib.util.spec_from_file_location(
+    "helpovi_plugin_helpers_conversation", Path(__file__).resolve().parent.parent / "conversation.py"
+)
+conversation = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(conversation)
 
 router = APIRouter()
 
@@ -61,12 +69,12 @@ def _in_profile(profile: str, read):
 
 
 def _segments(profile: str, session: str) -> set[str]:
-    """The chat's stored sessions: Hermes opens a new one each time it summarizes a long chat."""
+    """The chat's stored sessions, those from before it was started afresh among them."""
     from hermes_cli.web_server_sessions import _open_session_db_for_profile
 
     store = _open_session_db_for_profile(profile, read_only=True)
     try:
-        return {session, *(str(each) for each in store.lineage.resume_lineage_ids(session))}
+        return {session, *conversation.parts(store, session)}
     finally:
         store.close()
 

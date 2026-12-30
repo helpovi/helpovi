@@ -3,6 +3,7 @@ import { TelegramSetups, WhatsAppLinks } from "./messaging";
 import { AttachQueue } from "./attach-queue";
 import { BotConnection, NoSuchBot, type BotConnectionOptions } from "./connection";
 import { resolveHermesInstall, type HermesEnv, type HermesInstall } from "./install";
+import { earlierRows, exportWhole } from "./earlier";
 import { verifyHome, type DiscoveredHome, type DiscoveredProfile } from "./discovery";
 import { profilesListSchema, type HermesProfile } from "./schemas";
 
@@ -13,7 +14,7 @@ const RESTART_MS = 45_000;
 
 export interface HermesHubOptions extends Omit<
   BotConnectionOptions,
-  "profile" | "install" | "attaches" | "listed" | "confirmProof"
+  "profile" | "install" | "attaches" | "listed" | "earlier" | "exportWhole" | "confirmProof"
 > {
   install: HermesInstall;
 }
@@ -70,6 +71,8 @@ export class HermesHub {
           return true;
         },
         listed: async (name) => (await this.listBots()).some((row) => row.name === name),
+        earlier: (asked) => earlierRows(this.api, profile, asked),
+        exportWhole: (asked) => exportWhole(this.api, profile, asked),
       });
       this.connections.set(profile, connection);
     }

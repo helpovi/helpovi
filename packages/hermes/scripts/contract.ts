@@ -812,6 +812,21 @@ const topicExport = await bot.exportChat(topic.id, "md", true);
 if (!topicExport.includes("contract topic ping") || topicExport.includes("contract export"))
   fail("the topic's export is not the topic alone");
 console.log("export: Markdown, HTML and JSON, the secret hidden only when asked, a topic apart");
+// A chat started afresh keeps its id and title, and everything said before stays readable.
+const beforeFresh = (await talk.history({ limit: 20, topic: topic.id })).rows;
+await talk.startFresh(topic.id);
+const afterFresh = (await talk.history({ limit: 20, topic: topic.id })).rows;
+if (JSON.stringify(afterFresh.slice(0, -1)) !== JSON.stringify(beforeFresh))
+  fail("a topic started afresh reads its earlier messages differently");
+if (afterFresh.at(-1)?.row_kind !== "fresh_start")
+  fail("a fresh start leaves no line in the topic");
+if ((await talk.transcript(topic.id)).rows.length > 0)
+  fail("Hermes's own transcript still holds what stands before the fresh start");
+if (!(await talk.exportChat(topic.id, "md", true)).includes("contract topic ping"))
+  fail("the export of a topic started afresh lacks its earlier messages");
+console.log(
+  "fresh start: the topic is empty for the Bot, its earlier messages stay for the person",
+);
 
 // Health: the Bot's own log narrowed by a search, its settings problems and the last audit's state.
 // The audit itself is not run here: it sends the package list to OSV.dev.

@@ -28,6 +28,8 @@ _decision = ContextVar("helpovi_decision", default=None)
 # provider has its own copy of this module, so the variable lives where every copy finds the same one.
 _shared = sys.modules.setdefault("helpovi_shared", types.ModuleType("helpovi_shared"))
 CALL = vars(_shared).setdefault("CALL", ContextVar("helpovi_call", default=(None, None, None)))
+# The conversations of sessions that go on under another id, by that id.
+_conversations: dict[str, str] = vars(_shared).setdefault("CONVERSATIONS", {})
 
 UNREACHABLE = (
     "Helpovi's server cannot be reached right now, so nothing was recorded. Carry on with the "
@@ -108,6 +110,25 @@ def _event_id(profile: str, name: str, session: str | None) -> str:
         return str(uuid4())
     identity = json.dumps([profile, *call], separators=(",", ":")).encode("utf-8")
     return str(UUID(bytes=hashlib.sha256(identity).digest()[:16], version=4))
+
+
+def conversation_of(session: str) -> str:
+    """The id Helpovi knows the session's conversation by: Hermes gives a chat a new session when a
+    person starts it afresh, and who writes in it stays the same."""
+    if known := _conversations.get(session):
+        return known
+    try:
+        from persistence_assembly import open_persistence_reader, profile_scope
+
+        with open_persistence_reader(profile_scope().profile_dir / "state.db", record_init_error=False) as store:
+            known = str(store.bindings.conversation_ids(session)[0])
+    except Exception:
+        # The server gives a session it does not know no rights, so the raw id is the safe answer.
+        return session
+    # Hermes can still take a session it just made into a conversation, so only a found one is kept.
+    if known != session:
+        _conversations[session] = known
+    return known
 
 
 def current_sender() -> dict | None:
@@ -200,7 +221,7 @@ def call_server(
     elif session and (sender := current_sender()):
         body["sender"] = sender
     if session:
-        body["session"] = session
+        body["session"] = conversation_of(session)
     if route == "tools" and name in _DECISIONS:
         body["event_id"] = _event_id(profile, name, session)
     if session_title:

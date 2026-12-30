@@ -47,6 +47,8 @@ function gateway(hub: HermesHub, marker: string) {
               },
             ],
           };
+        if (path === "/api/plugins/helpovi/search/chats")
+          return { chats: { "equal-id": { id: "equal-id", title: "Bot Chat", archived: false } } };
         assert.equal(method, "GET");
         assert.equal(input.profile, "default");
         if (path === "/api/sessions") return { sessions: [] };

@@ -5,11 +5,19 @@ no session. The Helpovi server reads both here, so that every call of a Bot coun
 """
 
 import asyncio
+import importlib.util
 import json
 from collections import defaultdict
+from pathlib import Path
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
+
+_spec = importlib.util.spec_from_file_location(
+    "helpovi_plugin_usage_conversation", Path(__file__).resolve().parent.parent / "conversation.py"
+)
+conversation = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(conversation)
 
 router = APIRouter()
 
@@ -38,6 +46,11 @@ class Times(BaseModel):
     profile: str = Field(max_length=200)
     sessions: list[str] = Field(max_length=100)
     since: float = Field(ge=0)
+
+
+class Chat(BaseModel):
+    profile: str = Field(max_length=200)
+    session: str = Field(min_length=1, max_length=512)
 
 
 class Work(BaseModel):
@@ -125,6 +138,24 @@ def _own_counters(record) -> dict:
         "billing_provider": record.billing_provider,
         **{column: getattr(record, column) for column in COUNTERS.values()},
     })
+
+
+def _chat(asked: Chat) -> dict:
+    from hermes_cli.web_server_sessions import _open_session_db_for_profile
+
+    store = _open_session_db_for_profile(asked.profile, read_only=True)
+    try:
+        records = [store.sessions.get(each) for each in conversation.parts(store, asked.session)]
+    finally:
+        store.close()
+    costs = ("estimated_cost_usd", "actual_cost_usd", "cost_status")
+    return {"parts": [{name: getattr(each, name) for name in costs} for each in records if each is not None]}
+
+
+@router.post("/usage/chat")
+async def chat(asked: Chat) -> dict:
+    """What each part of a conversation cost, the oldest first."""
+    return await asyncio.to_thread(_chat, asked)
 
 
 def _page(asked: Work) -> dict:
@@ -218,11 +249,13 @@ def _times(asked: Times) -> list[dict]:
             # A person may have deleted the conversation since.
             if store.sessions.get(session) is None:
                 continue
-            rows = store.messages.read_transcript(
-                session,
-                TranscriptRead(view=TranscriptView.DISPLAY, latest=True, limit=TIMED_ROWS, tool_preview_chars=1),
-            )
-            found.append({"session": session, "spans": _replies(rows, asked.since)})
+            read = TranscriptRead(view=TranscriptView.DISPLAY, latest=True, limit=TIMED_ROWS, tool_preview_chars=1)
+            spans = [
+                span
+                for part in conversation.parts(store, session)
+                for span in _replies(store.messages.read_transcript(part, read), asked.since)
+            ]
+            found.append({"session": session, "spans": spans})
         return found
     finally:
         store.close()

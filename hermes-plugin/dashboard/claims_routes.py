@@ -6,11 +6,19 @@ sentence speaks of something done now and which call did it, never whether the w
 call ended is on record, and the server reads it there.
 """
 
+import importlib.util
 import json
+from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
+
+_spec = importlib.util.spec_from_file_location(
+    "helpovi_plugin_claims_conversation", Path(__file__).resolve().parent.parent / "conversation.py"
+)
+conversation = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(conversation)
 
 router = APIRouter()
 
@@ -53,7 +61,8 @@ def _terms(asked: Check) -> tuple[str, ...]:
     try:
         store = _open_session_db_for_profile(asked.profile, read_only=True)
         try:
-            for session in asked.sessions:
+            parts = [part for each in asked.sessions for part in conversation.parts(store, each)]
+            for session in dict.fromkeys(parts):
                 for row in store.messages.read_transcript(session, TranscriptRead(view=TranscriptView.ALL)):
                     held = (row.display_metadata or {}).get("data_use")
                     if isinstance(held, list):

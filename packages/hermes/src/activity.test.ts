@@ -54,6 +54,26 @@ test("a search finds the Bot Chat and the topics, and leaves routine runs and me
           }),
         );
       }
+      if (path === "/api/plugins/helpovi/search/chats")
+        return Promise.resolve(
+          request.schema.parse({
+            chats: {
+              "20261217_bc": { id: "20261217_bc", title: "Bot Chat", archived: false },
+              "20261217_p1": {
+                id: "20261217_p1",
+                title: "Private chat 0123456789abcdef",
+                archived: false,
+              },
+              "20261217_t1": { id: "20261217_t1", title: "Launch plan", archived: false },
+              // The newest part of the topic's chat, which was started afresh.
+              "20261220_n1": { id: "20261217_t1", title: "Launch plan", archived: false },
+              "20261217_t2": { id: "20261217_t2", title: null, archived: false },
+              "20261217_t3": { id: "20261217_t3", title: "İzin planı", archived: true },
+              "20250101_t4": { id: "20250101_t4", title: "Zebra list", archived: false },
+              tg_1: { id: "tg_1", title: "Ayşe", archived: false },
+            },
+          }),
+        );
       queries.push(request.query ?? {});
       if (path === "/api/sessions")
         return Promise.resolve(
@@ -69,6 +89,7 @@ test("a search finds the Bot Chat and the topics, and leaves routine runs and me
         request.schema.parse({
           results: [
             row("20261217_bc", "Bot Chat", "tui"),
+            row("20261220_n1", "Zebras at the launch", "tui"),
             row("20261217_t1", "Launch plan", "tui"),
             row("20261217_t2", null, "desktop"),
             row("20250101_t4", "Zebra list", "tui"),

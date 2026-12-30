@@ -6,11 +6,19 @@ passage is and who may read it.
 """
 
 import asyncio
+import importlib.util
 import re
+from pathlib import Path
 from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
+
+_spec = importlib.util.spec_from_file_location(
+    "helpovi_plugin_search_conversation", Path(__file__).resolve().parent.parent / "conversation.py"
+)
+conversation = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(conversation)
 
 router = APIRouter()
 
@@ -78,13 +86,12 @@ def _passages(asked: Search) -> list[dict]:
     )
     store = _open_session_db_for_profile(asked.profile, read_only=True)
     try:
-        # A chat Hermes summarized goes on under a new id; its passages belong to the one it has now.
+        # A chat goes on in new sessions; every passage belongs to the id the chat is opened by.
         chats: dict[str, tuple] = {}
 
         def chat_of(session: str) -> tuple:
             if session not in chats:
-                now = str(store.lineage.tip(session))
-                chats[session] = (now, store.sessions.get(now))
+                chats[session] = conversation.known_as(store, session)
             return chats[session]
 
         found: list[dict] = []
@@ -147,6 +154,32 @@ def _passages(asked: Search) -> list[dict]:
         return found
     finally:
         store.close()
+
+
+class Named(BaseModel):
+    profile: str = Field(max_length=200)
+    sessions: list[str] = Field(max_length=500)
+
+
+def _chats(asked: Named) -> dict[str, dict]:
+    from hermes_cli.web_server_sessions import _open_session_db_for_profile
+
+    store = _open_session_db_for_profile(asked.profile, read_only=True)
+    try:
+        found = {}
+        for session in asked.sessions:
+            known, record = conversation.known_as(store, session)
+            if record is not None:
+                found[session] = {"id": known, "title": record.title, "archived": bool(record.archived)}
+        return found
+    finally:
+        store.close()
+
+
+@router.post("/search/chats")
+async def chats(request: Named) -> dict:
+    """The chat each session belongs to, by the id and under the title a person opens it by."""
+    return {"chats": await asyncio.to_thread(_chats, request)}
 
 
 @router.post("/search/passages")
