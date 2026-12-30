@@ -33,6 +33,15 @@ Recommend one, with its link, the total, the arrival and why. Name a second one 
 4. `record_decision` with what, why and how much. Give the person the number, the total and the day it arrives.
 5. Keep it open until it arrived: `helpovi:follow-through`.
 
+## Book a table, a room or a trip
+
+1. What it has to fit: the meeting before it, the way there, who comes, what they eat, step-free access. Look in the calendar and earlier bookings, also for the name and number to book under.
+2. Look at what is free on that day for that many people. A place that is open can still be full.
+3. Read the terms of this one offer: the deposit, the last day to cancel for free, what is prepaid.
+4. Full: the nearest time that still fits, then a place like it. Join the waiting list, and call it a waiting list.
+5. To move a booking, hold the new one before you give up the old one.
+6. Read the confirmation, then put it into the calendar with the address, the number and the last day to cancel. Tell those who come when the request includes it.
+
 ## Where is it?
 
 The order's page gives the carrier and the number, the carrier's page the last scan with its time and place. "It was in Izmir this morning and should come on Friday" is the answer. When it is late, write to the shop in the same turn. When it says delivered and is not there, look for the photo or the place it was left.
