@@ -955,6 +955,34 @@ export const settings = {
     done: "Got it",
     open: "Open",
     notes: {
+      oneYes: {
+        title: "One yes for all the work",
+        body: "With full access for the workspace, Bots send messages, change records and buy within your limit without asking again. You give it once under Operating policy.",
+      },
+      findsAndSettles: {
+        title: "Your main Bot takes care of what it finds",
+        body: "With full access it looks through your connected accounts three times a day, settles what needs doing and tells you in your chat.",
+      },
+      untilDone: {
+        title: "Bots go on until the work is done",
+        body: "In work with several steps, a Bot goes on by itself until everything is finished. You no longer have to write “go on”.",
+      },
+      wholeLists: {
+        title: "Long lists in one go",
+        body: "A Bot can answer, change or write something for every row of a long list, and does no row twice.",
+      },
+      outsideAssistants: {
+        title: "Use Helpovi from ChatGPT or Claude",
+        body: "Connect an AI assistant you already use. It works here with your rights, and you can disconnect it at any time.",
+      },
+      freshChat: {
+        title: "Start a chat afresh",
+        body: "Write /new to leave the earlier messages behind. You can still read them, and the Bot keeps its memory, rules and skills.",
+      },
+      workspaceComputers: {
+        title: "Bots work only on the workspace’s computers",
+        body: "They have full use of the computers Helpovi runs on, and never work on your own phone or computer. You use those to write and to see results.",
+      },
       mainBotEquips: {
         title: "Your main Bot equips the other Bots",
         body: "It gives them the tools and permissions their work needs without asking you, and tells you afterwards. To decide yourself, lower the main Bot’s level on its page.",

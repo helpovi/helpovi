@@ -20,6 +20,53 @@ export interface Release {
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: "0.1.3",
+    notes: [
+      {
+        id: "one-yes",
+        title: "settings.whatsNew.notes.oneYes.title",
+        body: "settings.whatsNew.notes.oneYes.body",
+        page: "/company/policy",
+      },
+      {
+        id: "finds-and-settles",
+        title: "settings.whatsNew.notes.findsAndSettles.title",
+        body: "settings.whatsNew.notes.findsAndSettles.body",
+        page: null,
+      },
+      {
+        id: "until-done",
+        title: "settings.whatsNew.notes.untilDone.title",
+        body: "settings.whatsNew.notes.untilDone.body",
+        page: null,
+      },
+      {
+        id: "whole-lists",
+        title: "settings.whatsNew.notes.wholeLists.title",
+        body: "settings.whatsNew.notes.wholeLists.body",
+        page: null,
+      },
+      {
+        id: "outside-assistants",
+        title: "settings.whatsNew.notes.outsideAssistants.title",
+        body: "settings.whatsNew.notes.outsideAssistants.body",
+        page: "/settings/assistants",
+      },
+      {
+        id: "fresh-chat",
+        title: "settings.whatsNew.notes.freshChat.title",
+        body: "settings.whatsNew.notes.freshChat.body",
+        page: null,
+      },
+      {
+        id: "workspace-computers",
+        title: "settings.whatsNew.notes.workspaceComputers.title",
+        body: "settings.whatsNew.notes.workspaceComputers.body",
+        page: "/company/policy",
+      },
+    ],
+  },
+  {
     version: "0.1.2",
     notes: [
       {

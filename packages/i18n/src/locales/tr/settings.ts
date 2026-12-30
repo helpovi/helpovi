@@ -959,6 +959,34 @@ export const settings: Catalog["settings"] = {
     done: "Tamam",
     open: "Aç",
     notes: {
+      oneYes: {
+        title: "Bütün işler için tek onay",
+        body: "Çalışma alanına tam yetki verirsen Bot’lar bir daha sormadan mesaj gönderir, kayıtları değiştirir ve limitin içinde satın alır. Bunu Çalışma politikasında bir kez verirsin.",
+      },
+      findsAndSettles: {
+        title: "Ana Bot’un bulduğu işi hallediyor",
+        body: "Tam yetkiyle günde üç kez bağlı hesaplarına bakar, yapılması gerekeni halleder ve sohbetinizde anlatır.",
+      },
+      untilDone: {
+        title: "Bot’lar iş bitene kadar sürdürüyor",
+        body: "Birkaç adımlı bir işte Bot, her şey bitene kadar kendiliğinden devam eder. Artık “devam et” yazman gerekmez.",
+      },
+      wholeLists: {
+        title: "Uzun listeler tek seferde",
+        body: "Bot, uzun bir listenin her satırı için cevap yazabilir, değişiklik yapabilir ya da metin hazırlayabilir. Hiçbir satırı iki kez işlemez.",
+      },
+      outsideAssistants: {
+        title: "Helpovi’yi ChatGPT ya da Claude’dan kullan",
+        body: "Zaten kullandığın bir yapay zekâ asistanını bağla. Burada senin yetkilerinle çalışır, bağlantıyı istediğin an kesebilirsin.",
+      },
+      freshChat: {
+        title: "Sohbete sıfırdan başla",
+        body: "Eski mesajları geride bırakmak için /new yaz. Onları yine okuyabilirsin. Bot belleğini, kurallarını ve becerilerini korur.",
+      },
+      workspaceComputers: {
+        title: "Bot’lar yalnızca çalışma alanının bilgisayarlarında çalışıyor",
+        body: "Helpovi’nin kurulu olduğu bilgisayarları tam olarak kullanırlar, senin telefonunda ya da bilgisayarında hiç çalışmazlar. Kendi cihazından yazar ve sonuçları görürsün.",
+      },
       mainBotEquips: {
         title: "Ana Bot’un diğer Bot’ları donatıyor",
         body: "İşleri için gereken araçları ve izinleri sana sormadan verir, sonra haber verir. Kendin karar vermek istersen ana Bot’un sayfasında yetkisini düşür.",
