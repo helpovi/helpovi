@@ -961,7 +961,7 @@ export const settings: Catalog["settings"] = {
     notes: {
       oneYes: {
         title: "Bütün işler için tek onay",
-        body: "Çalışma alanına tam yetki verirsen Bot’lar bir daha sormadan mesaj gönderir, kayıtları değiştirir ve limitin içinde satın alır. Bunu Çalışma politikasında bir kez verirsin.",
+        body: "Çalışma alanına tam yetki verirsen Bot’lar bir daha sormadan mesaj gönderir, kayıtları değiştirir ve limitin içinde satın alır. Bunu Yetki sınırları sayfasında bir kez verirsin.",
       },
       findsAndSettles: {
         title: "Ana Bot’un bulduğu işi hallediyor",

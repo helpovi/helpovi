@@ -51,7 +51,7 @@ export const onboarding = {
   /** The owner's one yes to Bots that work without asking. */
   mandate: {
     title: "Shall your Bots work without asking?",
-    body: "One yes covers all their work. You can change it any time under Company, Operating policy.",
+    body: "One yes covers all their work. You can change it any time under Workspace, Operating policy.",
     works: {
       title: "They finish the work",
       body: "They write to customers and suppliers, change and delete records, accept terms and manage accounts.",
@@ -70,7 +70,7 @@ export const onboarding = {
     },
     yes: "Yes, work without asking",
     no: "No, bring me the important ones",
-    failed: "Couldn’t save your answer. Choose it under Company, Operating policy.",
+    failed: "Couldn’t save your answer. Choose it under Workspace, Operating policy.",
   },
   done: {
     title: "{{name}} is ready",

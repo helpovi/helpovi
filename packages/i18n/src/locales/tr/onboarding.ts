@@ -57,7 +57,7 @@ export const onboarding: Catalog["onboarding"] = {
   },
   mandate: {
     title: "Bot’ların sormadan çalışsın mı?",
-    body: "Tek bir evet bütün işleri kapsar. İstediğin an Şirket, Çalışma politikası sayfasından değiştirebilirsin.",
+    body: "Tek bir evet bütün işleri kapsar. İstediğin an Çalışma alanı, Yetki sınırları sayfasından değiştirebilirsin.",
     works: {
       title: "İşi bitirirler",
       body: "Müşterilere ve tedarikçilere yazar, kayıtları değiştirir ve siler, şartları kabul eder, hesapları yönetirler.",
@@ -76,7 +76,7 @@ export const onboarding: Catalog["onboarding"] = {
     },
     yes: "Evet, sormadan çalışsınlar",
     no: "Hayır, önemlileri bana getirsinler",
-    failed: "Cevabın kaydedilemedi. Şirket, Çalışma politikası sayfasından seçebilirsin.",
+    failed: "Cevabın kaydedilemedi. Çalışma alanı, Yetki sınırları sayfasından seçebilirsin.",
   },
   done: {
     title: "{{name}} hazır",
