@@ -30,7 +30,7 @@ import {
   writeState,
   type InstallState,
 } from "./state";
-import { activate, activeVersion, currentRoot, readPackage } from "./steps/app";
+import { activate, activeVersion, compareBuilds, currentRoot, readPackage } from "./steps/app";
 import { downloadCloudflared, findCloudflared, startQuickTunnel } from "./steps/cloudflare";
 import { isOwnHome, reloadHelpoviPlugin, stopOwnGateway } from "./steps/hermes";
 import { honchoAddress, honchoRunning, refreshHoncho, removeHoncho } from "./steps/honcho";
@@ -327,10 +327,20 @@ export async function rollback(ui: Ui, home: string): Promise<number> {
   if (!found) return 1;
   const { layout, state } = found;
   const active = activeVersion(layout);
+  const running = currentRoot(layout);
+  // A newer version beside this one is an update prepared for the owner's click, not the way back.
+  const before = (path: string) => {
+    try {
+      const build = readPackage(join(path, "node_modules", "helpovi"));
+      return !running || compareBuilds(build, readPackage(running)) < 0;
+    } catch {
+      return false;
+    }
+  };
   const older = readdirSync(layout.versions)
     .filter((name) => name !== active && !name.endsWith(".partial"))
     .map((name) => join(layout.versions, name))
-    .filter((path) => statSync(path).isDirectory())
+    .filter((path) => statSync(path).isDirectory() && before(path))
     .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0];
   if (!older) {
     ui.fail(ui.t("rollback.none"));

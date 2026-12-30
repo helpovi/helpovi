@@ -314,6 +314,8 @@ export const update = (
 export interface UpdateOptions {
   /** Never updates Hermes: a version that needs a newer one is refused, for a run nobody watches. */
   keepHermes?: boolean;
+  /** Leaves the version a trial installed in place when the trial passes. */
+  keepVersion?: boolean;
 }
 
 /**
@@ -324,6 +326,13 @@ export interface UpdateOptions {
  */
 export const checkUpdate = (ui: Ui, home: string, source: string, withHermes: boolean) =>
   withNewerBuild(ui, home, source, withHermes, rehearse);
+
+/**
+ * Tries the update as `checkUpdate` does and keeps the version it installed, so the update itself
+ * only has to switch. A version that needs a newer Hermes is refused. Backups go on meanwhile.
+ */
+export const prepareUpdate = (ui: Ui, home: string, source: string) =>
+  withNewerBuild(ui, home, source, false, rehearse, { keepHermes: true, keepVersion: true });
 
 interface NewerBuild {
   layout: Layout;
@@ -375,13 +384,13 @@ async function withNewerBuild(
   };
   try {
     releases.push(holdService(home));
-    lock(home);
+    if (!options.keepVersion) lock(home);
     const workspaces = installedWorkspaces(layout, state);
     if (workspaces.length && built.workspaces !== 1) {
       ui.fail(t("update.incompatible"));
       return 1;
     }
-    for (const workspace of workspaces) lock(workspace.layout.home);
+    if (!options.keepVersion) for (const workspace of workspaces) lock(workspace.layout.home);
     return await work(ui, {
       layout,
       saved: state,
@@ -450,12 +459,12 @@ async function bringHermesUp(
 
 async function rehearse(
   ui: Ui,
-  { layout, saved, source, built, withHermes, workspaces }: NewerBuild,
+  { layout, saved, source, built, withHermes, workspaces, options }: NewerBuild,
 ): Promise<number> {
   const { t } = ui;
   ui.intro(t("update.checkTitle", { version: built.version }));
   if (!(await hasRoom(ui, layout, workspaces))) return 1;
-  const hermes = await planHermes(ui, layout, saved.hermes, withHermes);
+  const hermes = await planHermes(ui, layout, saved.hermes, withHermes, options.keepHermes);
   if (!hermes) return 1;
   const choice = await findNode(saved.hermes.bin);
   if (!choice) {
@@ -475,6 +484,7 @@ async function rehearse(
   const undo = undoFiles(layout, `${built.folder}.check`);
   let trial: Trial = { ok: true, applied: 0, ms: 0 };
   let moved: Moved | undefined;
+  let tried = false;
   try {
     const root = await ui.task(
       t("app.installing"),
@@ -506,9 +516,11 @@ async function rehearse(
             : String(error),
       };
     }
+    tried = trial.ok;
   } finally {
     rmSync(undo.root, { recursive: true, force: true });
-    if (!installedBefore) rmSync(version, { recursive: true, force: true });
+    if (!installedBefore && !(tried && options.keepVersion))
+      rmSync(version, { recursive: true, force: true });
   }
   if (!trial.ok) {
     ui.note(trial.problem, t("update.stoppedBy"));

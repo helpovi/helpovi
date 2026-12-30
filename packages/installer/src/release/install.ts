@@ -17,7 +17,9 @@ import { installedWorkspaces } from "../workspaces";
 import { ChannelError, downloadPackage, type Fetch } from "./channel";
 import { RELEASE_KEYS } from "./keys";
 import { isNewer, openRelease, ReleaseRefused, type ReleaseManifest } from "./manifest";
+import { preparedRoot } from "./prepared";
 import {
+  readPreparation,
   readReleaseState,
   readRun,
   releaseFiles,
@@ -75,28 +77,36 @@ export async function startRelease(
     end: null,
   };
   writeRun(home, record);
+  await runApart(layout, "update", ["--release"]);
+  return record;
+}
+
+/** Runs the installed version's `helpovi update` in a process that outlives this one. */
+export async function runApart(layout: Layout, name: string, flags: string[]): Promise<void> {
   const args = [
     join(layout.current, "bin", "helpovi.mjs"),
     "update",
-    "--release",
+    ...flags,
     "--yes",
     "--home",
-    home,
+    layout.home,
   ];
-  if (process.platform === "win32") await runAsOneTask("update", [layout.node, ...args], layout);
-  else {
-    const env = { ...process.env };
-    for (const name of SECRETS) delete env[name];
-    await new Promise<void>((started, failed) => {
-      const child = spawn(process.execPath, args, { detached: true, stdio: "ignore", env });
-      child.once("error", failed);
-      child.once("spawn", () => {
-        child.unref();
-        started();
-      });
-    });
+  if (process.platform === "win32") {
+    await runAsOneTask(name, [layout.node, ...args], layout);
+    return;
   }
-  return record;
+  const env = { ...process.env };
+  for (const secret of SECRETS) delete env[secret];
+  // The desktop app starts these too, and its own program is not Node.
+  const node = process.versions.electron ? layout.node : process.execPath;
+  await new Promise<void>((started, failed) => {
+    const child = spawn(node, args, { detached: true, stdio: "ignore", env });
+    child.once("error", failed);
+    child.once("spawn", () => {
+      child.unref();
+      started();
+    });
+  });
 }
 
 /** What `installRelease` depends on beyond the installation; tests give their own. */
@@ -128,7 +138,7 @@ const lastLines = (file: string) => {
 };
 
 /** Whether a backup, a restore or another change of the installation runs right now. */
-function busy(layout: Layout, state: InstallState): boolean {
+export function busy(layout: Layout, state: InstallState): boolean {
   const homes = [
     layout.home,
     ...installedWorkspaces(layout, state).map((each) => each.layout.home),
@@ -136,23 +146,19 @@ function busy(layout: Layout, state: InstallState): boolean {
   return serviceHeld(layout.home) || homes.some((home) => isHeld(backupFiles(home).running));
 }
 
-/** Runs the release's own `helpovi update`, with its words in the log. */
-async function runUpdate(root: string, home: string, log: string): Promise<number> {
+/** Runs the release's own `helpovi update` with `flags`, with its words in the log. */
+export async function runUpdate(
+  root: string,
+  home: string,
+  log: string,
+  flags: string[],
+): Promise<number> {
   const out = openSync(log, "w", 0o600);
   try {
     return await new Promise<number>((done) => {
       const child = spawn(
         process.execPath,
-        [
-          packageParts(root).bin,
-          "update",
-          "--yes",
-          "--keep-hermes",
-          "--lang",
-          "en",
-          "--home",
-          home,
-        ],
+        [packageParts(root).bin, "update", "--yes", ...flags, "--lang", "en", "--home", home],
         { stdio: ["ignore", out, out], windowsHide: true },
       );
       child.once("error", () => done(127));
@@ -163,7 +169,7 @@ async function runUpdate(root: string, home: string, log: string): Promise<numbe
   }
 }
 
-const problemOf = (error: unknown): RunProblem =>
+export const problemOf = (error: unknown): RunProblem =>
   error instanceof ReleaseRefused
     ? "refused"
     : error instanceof ChannelError
@@ -172,10 +178,36 @@ const problemOf = (error: unknown): RunProblem =>
         : "refused"
       : "update";
 
+/** The release `to` names, of those the server and the preparation saved, its signature checked. */
+function askedRelease(home: string, to: ReleaseRun["to"], keys: readonly string[]) {
+  let refused: unknown = new ReleaseRefused("manifest");
+  for (const envelope of [readReleaseState(home).envelope, readPreparation(home)?.envelope]) {
+    if (!envelope) continue;
+    try {
+      const release = openRelease(envelope, keys);
+      if (release.version === to.version && release.builtAt === to.builtAt) return release;
+    } catch (error) {
+      refused = error;
+    }
+  }
+  throw refused;
+}
+
+/** A preparation that runs holds the installation; the update takes over what it made. */
+async function preparationEnds(home: string): Promise<void> {
+  const until = Date.now() + 30 * 60_000;
+  for (;;) {
+    const preparation = readPreparation(home);
+    if (!preparation || !runs(preparation) || Date.now() > until) return;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+}
+
 /**
- * The updating process (`helpovi update --release`): checks the release the server saved again,
- * from its signature on, downloads its package, checks that too, and only then runs anything of it.
- * It keeps its record until the end, which says what runs now rather than what a step reported.
+ * The updating process (`helpovi update --release`): checks the saved release again, from its
+ * signature on. A version prepared beside the running one is switched to at once; else it downloads
+ * the package, checks that too, and only then runs anything of it. It keeps its record until the
+ * end, which says what runs now rather than what a step reported.
  */
 export async function installRelease(
   home: string,
@@ -199,29 +231,20 @@ export async function installRelease(
   let touched = false;
   try {
     stage("downloading");
-    const saved = readReleaseState(home);
-    const release = openRelease(saved.envelope ?? "", trust.keys);
+    await preparationEnds(home);
+    const release = askedRelease(home, record.to, trust.keys);
     const from = installedBuild(layout);
-    if (
-      !from ||
-      !isNewer(release, from) ||
-      release.version !== record.to.version ||
-      release.builtAt !== record.to.builtAt
-    )
-      throw new ReleaseRefused("manifest");
+    if (!from || !isNewer(release, from)) throw new ReleaseRefused("manifest");
     const hermes = (await hermesVersion(state.hermes)) ?? state.hermes.version;
     if (hermes === null || compareVersions(hermes, release.minHermes) < 0) problem = "hermes";
     else if (busy(layout, state)) problem = "busy";
     else {
-      rmSync(files.incoming, { recursive: true, force: true });
-      mkdirSync(files.incoming, { recursive: true, mode: 0o700 });
-      const file = join(files.incoming, "package.tgz");
-      await downloadPackage(release.package, file, trust.fetcher);
-      stage("checking");
-      const root = await unpackRelease(file, join(files.incoming, "package"), release);
+      const root =
+        preparedRoot(layout, release) ??
+        (await fetchRelease(release, files.incoming, trust, () => stage("checking")));
       stage("installing");
       touched = true;
-      const code = await runUpdate(root, home, files.log);
+      const code = await runUpdate(root, home, files.log, ["--keep-hermes"]);
       if (code !== 0) {
         problem = busy(layout, state) ? "busy" : "update";
         detail = lastLines(files.log);
@@ -247,6 +270,21 @@ export async function installRelease(
     },
   });
   return problem ? 1 : 0;
+}
+
+/** Downloads a release's package into `folder`, checks it and answers where it is unpacked. */
+export async function fetchRelease(
+  release: ReleaseManifest,
+  folder: string,
+  trust: ReleaseTrust,
+  downloaded: () => void = () => undefined,
+): Promise<string> {
+  rmSync(folder, { recursive: true, force: true });
+  mkdirSync(folder, { recursive: true, mode: 0o700 });
+  const file = join(folder, "package.tgz");
+  await downloadPackage(release.package, file, trust.fetcher);
+  downloaded();
+  return unpackRelease(file, join(folder, "package"), release);
 }
 
 /**

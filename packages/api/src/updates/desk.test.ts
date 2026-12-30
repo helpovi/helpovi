@@ -40,6 +40,7 @@ let reachable: boolean;
 let channel: string;
 let working: boolean;
 let started: number;
+let prepared: string[];
 let key: { privateKey: KeyObject; publicKey: KeyObject };
 
 const seal = (version: string, fields: Partial<ReleaseManifest> = {}) =>
@@ -84,6 +85,7 @@ const desk = (parts: Partial<UpdateParts> = {}) =>
       fetcher: async () => new Response(channel),
       way: () => "here",
       readHermes: async () => ({ version: "1.0.5", shared: false }),
+      prepare: async (_home, release) => prepared.push(release.version) > 0,
       start: async (at, release, by) => {
         started += 1;
         const { version, builtAt } = release;
@@ -143,6 +145,7 @@ beforeEach(() => {
   reachable = true;
   working = false;
   started = 0;
+  prepared = [];
   key = generateKeyPairSync("ed25519");
   runNow(OLD);
   channel = seal("0.0.8");
@@ -150,6 +153,15 @@ beforeEach(() => {
 afterEach(() => {
   store.close();
   rmSync(home, { recursive: true, force: true });
+});
+
+test("a release is got ready before anyone installs it, but not for a Hermes it cannot use", async () => {
+  channel = seal("0.0.8", { securityVersion: null });
+  await desk().tick();
+  assert.deepEqual([prepared, started], [["0.0.8"], 0]);
+  await desk({ readHermes: async () => ({ version: "0.9.0", shared: false }) }).tick();
+  await desk({ way: () => "container" }).tick();
+  assert.deepEqual(prepared, ["0.0.8"]);
 });
 
 test("a security update is announced once, installs between turns and is reported once", async () => {

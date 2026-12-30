@@ -80,6 +80,7 @@ A Bot's reply can carry more than text:
 - **Your machines, your data.** The company server keeps the company records. Each enrolled Hermes keeps its own profiles, conversations and model credentials. Notifications travel encrypted.
 - **People.** Invite people with single-use links; they sign in with a passkey or a password. An owner chooses for each person which Bots they talk with, share, give work to or manage, and which Bots may write to each other. An owner can read everyone's chats and groups, and writes in none of them. Every time is shown on each reader's own clock.
 - **Reach it from anywhere.** Local network, Cloudflare Tunnel, Tailscale or your own domain.
+- **Updates.** Helpovi downloads and tries a new version in the background, so an update is one press and a restart. If the new version does not start, the earlier one and its data come back by themselves.
 - **Security updates.** Helpovi installs its own signed security updates and tells the owner, who can delay them or switch this off. In a container it shows what to do instead.
 - **Checked after an update.** When Hermes changes its version, Helpovi tries one short message and one routine that sends nothing, and Settings says whether both work. If one does not, you see why, and the work it stops waits instead of failing.
 - **Backups.** Each participating Hermes encrypts its recovery data for the owner. Settings lists any missing parts. Keep copies in a folder or on S3.

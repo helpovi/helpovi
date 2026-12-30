@@ -30,7 +30,7 @@ import { readInstallation, writeState, type InstallState } from "./state.ts";
 import { createTranslate } from "./strings.ts";
 import type { Ui } from "./ui.ts";
 import { honchoFiles } from "./steps/honcho.ts";
-import { checkUpdate, pendingUpdate, update } from "./update.ts";
+import { checkUpdate, pendingUpdate, prepareUpdate, update } from "./update.ts";
 
 async function recordingUi() {
   const said: string[] = [];
@@ -263,6 +263,21 @@ test("a check tries the database changes on a copy and leaves the installation a
   assert.equal(await checkUpdate(refused.ui, broken.home, broken.nextRoot, false), 1);
   assert.match(refused.said.join("\n"), /no such table: missing/);
   assert.equal(readInstallation(broken.layout)?.version, "0.0.1");
+});
+
+test("a version prepared beside the running one is not what a rollback goes back to", async (t) => {
+  const { home, layout, oldRoot, nextRoot } = installation(
+    t,
+    "console.log(JSON.stringify({ applied: [], problems: [] }));\n",
+  );
+  const { ui, said } = await recordingUi();
+  assert.equal(await prepareUpdate(ui, home, nextRoot), 0, said.join("\n"));
+  assert.ok(existsSync(nextRoot));
+  assert.equal(await rollback(ui, home), 1);
+  assert.equal(realpathSync(layout.current), realpathSync(oldRoot));
+  assert.equal(await update(ui, home, nextRoot, false), 0, said.join("\n"));
+  assert.equal(await rollback(ui, home), 0, said.join("\n"));
+  assert.equal(realpathSync(layout.current), realpathSync(oldRoot));
 });
 
 test(

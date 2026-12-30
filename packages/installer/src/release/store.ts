@@ -21,6 +21,10 @@ export function releaseFiles(home: string) {
     log: join(folder, "update.log"),
     /** The package while it is checked; removed when the update ends. */
     incoming: join(folder, "incoming"),
+    /** The same three of the preparation, which runs apart from an update. */
+    preparation: join(folder, "preparation.json"),
+    prepareLog: join(folder, "prepare.log"),
+    preparing: join(folder, "preparing"),
   };
 }
 
@@ -166,8 +170,40 @@ export function writeRun(home: string, run: ReleaseRun): void {
 /** How long an update has to name its process before it counts as one that never started. */
 const START_MS = 2 * 60_000;
 
-/** Whether the update still runs; a process id from before the computer started is somebody else's. */
-export function runs(run: ReleaseRun, now = Date.now()): boolean {
+const preparationSchema = z.object({
+  /** The release it prepares or prepared, as signed; null until the channel or the server gave it. */
+  envelope: z.string().nullable(),
+  to: buildSchema.nullable(),
+  startedAt: moment,
+  pid: z.number().int().positive().nullable(),
+  end: z.object({ at: moment, problem: runProblemSchema.nullable() }).nullable(),
+});
+export type Preparation = z.infer<typeof preparationSchema>;
+
+/** How the installation last got a release ready beside the running version, or null. */
+export function readPreparation(home: string): Preparation | null {
+  try {
+    return preparationSchema.parse(
+      JSON.parse(readFileSync(releaseFiles(home).preparation, "utf8")),
+    );
+  } catch {
+    return null;
+  }
+}
+
+export function writePreparation(home: string, preparation: Preparation): void {
+  writeAtomic(
+    releaseFiles(home).preparation,
+    JSON.stringify(preparationSchema.parse(preparation)),
+    0o600,
+  );
+}
+
+/** Whether it still runs; a process id from before the computer started is somebody else's. */
+export function runs(
+  run: Pick<ReleaseRun, "startedAt" | "pid"> & { end: unknown },
+  now = Date.now(),
+): boolean {
   if (run.end) return false;
   const started = Date.parse(run.startedAt);
   if (run.pid === null) return now - started < START_MS;

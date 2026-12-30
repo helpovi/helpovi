@@ -17,6 +17,7 @@ import {
   NeedsAnswer,
   pairCompanion,
   maintainCompanion,
+  prepareUpdate,
   quickTunnel,
   readPackage,
   repair,
@@ -30,7 +31,7 @@ import {
 } from "@helpovi/installer";
 import { trustSystemCertificates } from "@helpovi/installer/certificates";
 import { isStartRefused } from "@helpovi/installer/company-data";
-import { installRelease } from "@helpovi/installer/release";
+import { installRelease, prepareRelease } from "@helpovi/installer/release";
 
 import { onboard } from "./commands/onboard";
 import { serve } from "./commands/serve";
@@ -88,6 +89,7 @@ const options = {
   purge: { type: "boolean" },
   check: { type: "boolean" },
   release: { type: "boolean" },
+  prepare: { type: "boolean" },
   "keep-hermes": { type: "boolean" },
   "key-file": { type: "string" },
   stdin: { type: "boolean" },
@@ -247,7 +249,9 @@ async function main(argv: string[]): Promise<number> {
       case "update": {
         // The server starts an update from the release channel this way, apart from itself; the
         // update's own record is all it tells.
-        if (values.release) return await installRelease(home);
+        if (values.release)
+          return values.prepare ? await prepareRelease(home) : await installRelease(home);
+        if (values.prepare) return await prepareUpdate(ui, home, packageRoot());
         const withHermes = values.hermes === "update";
         if (values.check) return await checkUpdate(ui, home, packageRoot(), withHermes);
         return await update(ui, home, packageRoot(), withHermes, {

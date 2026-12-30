@@ -10,6 +10,7 @@ import {
   installedBuild,
   isDue,
   isNewer,
+  keepPrepared,
   MAX_ENVELOPE_BYTES,
   newReleaseState,
   noteRelease,
@@ -83,6 +84,7 @@ export interface UpdateParts {
   fetcher?: Fetch;
   now: () => number;
   start: typeof startRelease;
+  prepare: typeof keepPrepared;
   way: (home: string | undefined) => UpdateWay | "workspace";
   readHermes: typeof readHermes;
 }
@@ -114,6 +116,7 @@ export class UpdateDesk {
       keys: RELEASE_KEYS,
       now: Date.now,
       start: startRelease,
+      prepare: keepPrepared,
       way: updateWay,
       readHermes,
       ...parts,
@@ -202,7 +205,10 @@ export class UpdateDesk {
     );
   }
 
-  /** What the timer does each minute: the last run's end, a check, what people are told, an install. */
+  /**
+   * What the timer does each minute: the last run's end, a check, what people are told, getting the
+   * release ready and installing it.
+   */
   tick(): Promise<void> {
     return this.serial(async () => {
       const { home } = this.source;
@@ -221,6 +227,10 @@ export class UpdateDesk {
       const plan = release && (await this.plan(state, release));
       if (!release || !plan) return;
       state = await this.tellWaiting(state, release, plan);
+      // Ready beside the running version, it installs in seconds whoever starts it. One a person went
+      // back from is still there.
+      if (home && !["way", "hermes", "takenBack"].includes(plan.hold ?? ""))
+        await this.parts.prepare(home, release, now);
       if (!home || plan.from === null || now < plan.from || this.source.hermesUpdating()) return;
       const before = endedRun(home)?.end;
       if (before?.problem === "busy" && now - Date.parse(before.at) < BUSY_AGAIN_MS) return;

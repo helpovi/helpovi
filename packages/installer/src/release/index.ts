@@ -14,6 +14,14 @@ export {
 } from "./channel";
 export { endedRun, installedBuild, installRelease, startRelease } from "./install";
 export { readHermes, updateWay } from "./here";
+export {
+  keepPrepared,
+  prepareRelease,
+  preparedRelease,
+  startPreparing,
+  switchToPrepared,
+  untilPrepared,
+} from "./prepare";
 export { RELEASE_KEYS } from "./keys";
 export {
   compareReleases,
@@ -39,13 +47,16 @@ export {
 export { measure, openSignedPackage } from "./signed";
 export {
   newReleaseState,
+  readPreparation,
   readReleaseState,
   readRun,
   releaseFiles,
   runs,
+  writePreparation,
   writeReleaseState,
   writeRun,
   type CheckProblem,
+  type Preparation,
   type ReleaseRun,
   type ReleaseState,
 } from "./store";

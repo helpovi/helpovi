@@ -20,6 +20,11 @@ overrides:
   "react-native-svg>css-select": ^7.0.0
   "plist@<5.0.1": ^5.2.2
   "node-forge@<1.5.0": 1.5.0
+  # Metro (ws 7), Expo and libSQL (ws 8) and electron-builder (js-yaml 4) accept the patched
+  # release, but an update leaves them on the old one.
+  "ws@<7.5.15": ^7.5.16
+  "ws@>=8.0.0 <8.23.2": ^8.23.4
+  "js-yaml@<4.3.3": ^4.3.3
 catalog:
   i18next: 27.1.1
   react-i18next: 18.0.1
@@ -81,7 +86,7 @@ catalog:
   "@types/papaparse": 5.5.2
   "@tanstack/react-virtual": 3.14.31
   # The Bot screen's live view relay (packages/hermes, apps/server)
-  ws: 8.23.0
+  ws: 8.23.4
   "@types/ws": 8.18.2
   # A Bot exported to a file Hermes can bring back in (packages/hermes), and the installation's backups (packages/installer)
   tar: 8.1.5

@@ -36,6 +36,10 @@ const manifestSchema = z.object({
     .optional(),
 });
 
+/** The folder under `versions/`: two builds of one version (development) never share one. */
+export const versionFolder = ({ version, builtAt }: { version: string; builtAt: string | null }) =>
+  builtAt ? `${version}-${builtAt.replace(/\D/g, "").slice(0, 14)}` : version;
+
 /** The version and build a `helpovi` package carries in its manifest. */
 export function readPackage(root: string) {
   const manifest = manifestSchema.parse(
@@ -47,10 +51,7 @@ export function readPackage(root: string) {
     workspaces: manifest.helpovi?.workspaces ?? 0,
     commit: manifest.helpovi?.commit ?? null,
     builtAt,
-    /** The folder under `versions/`: two builds of one version (development) never share one. */
-    folder: builtAt
-      ? `${manifest.version}-${builtAt.replace(/\D/g, "").slice(0, 14)}`
-      : manifest.version,
+    folder: versionFolder({ version: manifest.version, builtAt }),
   };
 }
 
