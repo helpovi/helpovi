@@ -78,7 +78,7 @@ import { reloadPlugins } from "../src/control";
 import { correctionAuthor } from "../src/corrections";
 import { HERMES_TESTED_INSTALL, HERMES_TESTED_VERSION } from "../src/install";
 import { developmentHome, requireContractModel } from "@helpovi/scripts/src/dev-hermes.mjs";
-import { readerProblems } from "./readers";
+import { readerProblems, runHermes } from "./readers";
 
 const profile = process.argv[2] ?? "ada";
 const fixture = developmentHome("primary", profile);
@@ -622,10 +622,7 @@ const unknownRefused = await talk.branchTopic(null, 2_000_000_000).then(
 if (!unknownRefused) fail("a branch from a row the chat lacks was not refused");
 // Each branch copies the whole Bot Chat, which grows with every run, so none is left behind.
 for (const { id } of [branched, rebranched])
-  execFileSync(hub.install.bin, ["-p", talk.profile, "sessions", "delete", id, "--yes"], {
-    env: process.env,
-    stdio: "ignore",
-  });
+  await runHermes(hub.install, ["-p", talk.profile, "sessions", "delete", id, "--yes"]);
 console.log(
   `branch: ${branched.id} "${branched.title}" holds the chat through row ${pingRow}, "${rebranched.title}" beside it`,
 );
@@ -894,14 +891,14 @@ const fresh = await Promise.all([hub.bot(probe).openBotChat(), rival.bot(probe).
       return `a new Bot Chat is not found by its title before its first message: ${listed.join(", ") || "none"}`;
     // A Bot Chat deleted outside the server, here by Hermes's command line, sends no event; the
     // next read must open a new Bot Chat by its title rather than fail on the gone one for good.
-    execFileSync(
-      hub.install.bin,
-      ["-p", probe, "sessions", "delete", mine.storedSessionId, "--yes"],
-      {
-        env: process.env,
-        stdio: "ignore",
-      },
-    );
+    await runHermes(hub.install, [
+      "-p",
+      probe,
+      "sessions",
+      "delete",
+      mine.storedSessionId,
+      "--yes",
+    ]);
     await hub.bot(probe).queueState();
     const reopened = await hub.bot(probe).openBotChat();
     if (reopened.storedSessionId === mine.storedSessionId)

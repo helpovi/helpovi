@@ -2,9 +2,10 @@
 // readers, which they repeat: a Hermes that reads a new spelling must not read more than they do.
 // So are the sentence a run at its step limit is known by (`src/routines.ts`) and the line a card's
 // attempt prints when the provider refused it (`src/turn-failure.ts`).
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { devNull } from "node:os";
 import { join } from "node:path";
+import { promisify } from "node:util";
 
 import { z } from "zod";
 
@@ -14,6 +15,20 @@ import { refusalOf, stepsUsedUp } from "../src/turn-failure";
 import { namesFolderFiles, opensCommand, quotedWords, settled, unsignedWords } from "../src/words";
 
 type Install = HermesHub["install"];
+
+/**
+ * Runs Hermes's command line and gives what it printed. Never the blocking form: the API host closes
+ * a connection idle for 5 s, and a blocked process sends its next request on the closed one.
+ */
+export async function runHermes(
+  install: Install,
+  args: string[],
+  { env = process.env, input = "" }: { env?: NodeJS.ProcessEnv; input?: string } = {},
+): Promise<string> {
+  const run = promisify(execFile)(install.bin, args, { env, encoding: "utf8" });
+  run.child.stdin?.end(input);
+  return (await run).stdout;
+}
 
 // Hermes's launcher runs only modules on its interpreter, and the profiler is one that takes a file.
 const SCRIPT = join(import.meta.dirname, "hermes_readers.py");
@@ -88,10 +103,9 @@ export async function readerProblems(install: Install): Promise<string[]> {
   };
   const { texts, runs, picksUpLimits, stepLimit, stepsUsed, refusal } = answerSchema.parse(
     JSON.parse(
-      execFileSync(install.bin, RUN_READERS, {
+      await runHermes(install, RUN_READERS, {
         env: { ...hermesProcessEnv(install), PYTHONDONTWRITEBYTECODE: "1" },
         input: JSON.stringify(input),
-        encoding: "utf8",
       }),
     ),
   );
