@@ -48,7 +48,7 @@ import { joinCompany, joinFailed } from "../company/bots";
 import { budgetDesk } from "../company/budget";
 import { workLimitDesk } from "../company/work-limits";
 import { applyApprovalModes } from "../company/approval-mode";
-import { readAutonomy, setAutonomy } from "../company/autonomy";
+import { companyHasFullAccess, readAutonomy, setAutonomy } from "../company/autonomy";
 import {
   MAIN_BOT_ONLY,
   mayWiden,
@@ -56,6 +56,7 @@ import {
   setBotPermissions,
 } from "../company/bot-permissions";
 import { ToolRefusal } from "../company/desk";
+import { followFullAccess } from "../company/full-access";
 import { readInitiative, setInitiative } from "../company/initiative";
 import {
   autonomySchema,
@@ -346,6 +347,7 @@ export const companyRouter = {
     .handler(async ({ context, input: { scope, level } }) => {
       requireScope(context.access, scope);
       const asked = await mayWiden(context, context.actor, context.access);
+      const had = await companyHasFullAccess(context.db);
       await setAutonomy(context.db, context.actor, scope, level, { asked }).catch(
         (error: unknown) => {
           if (error instanceof ApprovalsNeedAPerson)
@@ -354,6 +356,7 @@ export const companyRouter = {
         },
       );
       await applyApprovalModes(context);
+      await followFullAccess(context, had);
       return readAutonomy(context.db, scope);
     }),
 
@@ -369,6 +372,7 @@ export const companyRouter = {
     .handler(async ({ context, input }) => {
       if (!(await mayWiden(context, context.actor, context.access)))
         throw new ORPCError("FORBIDDEN", { message: MAIN_BOT_ONLY });
+      const had = await companyHasFullAccess(context.db);
       await setBotPermissions(context, context.actor, context.person.id, input, {
         inPlace: context.bot?.inPlace === true,
       }).catch((error: unknown) => {
@@ -376,6 +380,7 @@ export const companyRouter = {
           throw new ORPCError("BAD_REQUEST", { message: error.message });
         throw error;
       });
+      await followFullAccess(context, had);
       // A Bot reads this answer, so it does not hold the Bots that stayed as they were.
       const all = await readBotPermissions(context);
       return all.filter(({ botId }) => input.bots?.includes(botId) ?? true);

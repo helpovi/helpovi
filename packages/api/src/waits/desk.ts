@@ -68,6 +68,8 @@ export class WaitTimeRefused extends Error {}
 
 /** Set by the server alone, for a teammate still at work when the turn that asked it went on. */
 export type TeammateWait = Extract<WaitCondition, { kind: "teammate" }>;
+/** Set by the server alone, for what the Bot's look for the person found. */
+export type FoundWait = Extract<WaitCondition, { kind: "time" }> & { found: true };
 /** Set by the server alone, once a person answered what the Bot no longer waited for. */
 export type QuestionWait = Extract<WaitCondition, { kind: "question" }>;
 
@@ -224,7 +226,12 @@ export class WaitDesk {
    */
   async set(
     turn: WaitPlace & { userId: string },
-    given: { condition: WaitGiven | TeammateWait; label: string; next: string; until?: number },
+    given: {
+      condition: WaitGiven | TeammateWait | FoundWait;
+      label: string;
+      next: string;
+      until?: number;
+    },
     after: string | null = null,
   ): Promise<WaitRow | null> {
     const { label, next } = given;
@@ -320,8 +327,11 @@ export class WaitDesk {
     return chain;
   }
 
-  private async kept(place: WaitPlace, given: WaitGiven | TeammateWait): Promise<WaitCondition> {
-    if (given.kind !== "time") return given;
+  private async kept(
+    place: WaitPlace,
+    given: WaitGiven | TeammateWait | FoundWait,
+  ): Promise<WaitCondition> {
+    if (given.kind !== "time" || "found" in given) return given;
     if (!given.unlessWritten) return { kind: "time" };
     const after = await this.sources.written(place).catch((error: unknown) => {
       throw new WaitUnread(given.kind, { cause: error });
@@ -352,9 +362,14 @@ export class WaitDesk {
 
   /** Has the Bot come back now, whoever wrote meanwhile; also for a return that did not happen. */
   async bringBack(id: string): Promise<WaitRow> {
+    const [was] = await this.db
+      .select({ condition: chatWait.condition })
+      .from(chatWait)
+      .where(eq(chatWait.id, id));
+    const found = was?.condition.kind === "time" && was.condition.found;
     const row = await this.put(
       {
-        condition: { kind: "time" },
+        condition: { kind: "time", ...(found ? { found } : {}) },
         until: new Date(this.now()),
         due: "met",
         attempts: 0,
@@ -462,7 +477,9 @@ export class WaitDesk {
   private async step(row: WaitRow): Promise<void> {
     const { id, botId, topic, condition } = row;
     if (condition.kind === "time") {
-      if (this.now() - row.until.getTime() > LATE_MAX_MS) return this.end(row, "missed");
+      // What a look found still needs doing after a pause; a time somebody set has passed.
+      if (!condition.found && this.now() - row.until.getTime() > LATE_MAX_MS)
+        return this.end(row, "missed");
       // A chat that cannot be read throws, and the next look tries again: nothing goes unasked.
       if (
         condition.after !== undefined &&

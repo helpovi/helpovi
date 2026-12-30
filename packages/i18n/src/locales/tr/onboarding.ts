@@ -55,6 +55,29 @@ export const onboarding: Catalog["onboarding"] = {
     company: { title: "Şirket ve ekip", body: "Ekip arkadaşlarıma ve Bot’lara iş dağıtmak." },
     custom: { title: "Kendim tanımlayacağım", body: "Aklımdakini Bot’uma anlatmak." },
   },
+  mandate: {
+    title: "Bot’ların sormadan çalışsın mı?",
+    body: "Tek bir evet bütün işleri kapsar. İstediğin an Şirket, Çalışma politikası sayfasından değiştirebilirsin.",
+    works: {
+      title: "İşi bitirirler",
+      body: "Müşterilere ve tedarikçilere yazar, kayıtları değiştirir ve siler, şartları kabul eder, hesapları yönetirler.",
+    },
+    looks: {
+      title: "Yapılması gerekeni görürler",
+      body: "Ana Bot günde üç kez bağlı hesaplarına bakar ve bulduğu işi halleder. Bu, yapay zeka hesabından biraz kullanır.",
+    },
+    learns: {
+      title: "Giderek iyileşirler",
+      body: "Her gece günün işinden öğrenirler: ne işe yaradı, sen neyi düzelttin.",
+    },
+    money: {
+      title: "Satın alma başına en çok 50 $",
+      body: "Daha pahalısı önce sana gelir. Her karar kayıtta kalır.",
+    },
+    yes: "Evet, sormadan çalışsınlar",
+    no: "Hayır, önemlileri bana getirsinler",
+    failed: "Cevabın kaydedilemedi. Şirket, Çalışma politikası sayfasından seçebilirsin.",
+  },
   done: {
     title: "{{name}} hazır",
     body: "Önce hangi işte yardım istediğini Bot’una anlat.",

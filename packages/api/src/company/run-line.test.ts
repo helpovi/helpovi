@@ -7,6 +7,7 @@ import { orgMember } from "@helpovi/db/schema/organization";
 import { testGrant, testPerson } from "../access/access.fixtures";
 import { recordAuthority } from "../access/authority";
 import { FROM_NOW_ON } from "../schemas/company";
+import { setAutonomy } from "./autonomy";
 import type { Run } from "./callbacks";
 import { executePlugin } from "./channel";
 import { createCompanyCard } from "./company-board";
@@ -109,4 +110,8 @@ test("a routine's run reads who set it, and one a webhook starts takes no yes fr
   assert.match(outside, /nobody's yes/);
   assert.doesNotMatch(outside, /the yes to all its instruction takes/);
   assert.match(outside, /waits as a draft/);
+  await setAutonomy(db, { kind: "person", id: "boss" }, { botId: ada, team: null }, "full");
+  const decided = await note(ada, run);
+  assert.match(decided, /the yes to all its instruction takes/);
+  assert.doesNotMatch(decided, /waits as a draft/);
 });

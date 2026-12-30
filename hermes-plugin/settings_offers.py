@@ -23,21 +23,23 @@ OFFER_SETTINGS = {
             "settings": {
                 "type": "array",
                 "minItems": 1,
-                "maxItems": 5,
+                "maxItems": 6,
                 "description": (
                     "The settings, each once, with the value you suggest. answerLength: open (as "
                     "needed), short or detailed. answerTone: open (as instructed), warm, plain, "
                     "playful, thoughtful or direct. Both are your own. The rest hold for every Bot "
                     "and take an owner. advice, when Bots name a better way: asked, matters or "
                     "always. spendLimit: US dollars a Bot may spend on one decision without asking. "
-                    "holdSends: true when a message to someone outside waits for a person."
+                    "holdSends: true when a message to someone outside waits for a person. fullAccess: "
+                    "true for an owner's one yes, after which every Bot works without asking, with the "
+                    "reviews on and you taking care of what you find in their connected accounts."
                 ),
                 "items": {
                     "type": "object",
                     "properties": {
                         "setting": {
                             "type": "string",
-                            "enum": ["answerLength", "answerTone", "advice", "spendLimit", "holdSends"],
+                            "enum": ["answerLength", "answerTone", "advice", "spendLimit", "holdSends", "fullAccess"],
                         },
                         "value": {"type": ["string", "number", "boolean"]},
                     },

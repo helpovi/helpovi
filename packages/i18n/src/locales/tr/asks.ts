@@ -113,6 +113,7 @@ export const asks: Catalog["asks"] = {
     on: "Açık",
     off: "Kapalı",
     spendLimit: "Bir Bot’un tek kararda sormadan harcayabileceği tutar",
+    fullAccess: "Bot’lar sormadan çalışsın",
     apply: "Uygula",
     applied: "Ayarlar uygulandı",
     appliedLine: "{{name}} bundan sonra bunlara göre çalışır.",

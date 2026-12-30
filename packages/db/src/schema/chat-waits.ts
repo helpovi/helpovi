@@ -29,8 +29,11 @@ export type WaitCondition =
       asked: { question: string; answer: string | null }[];
       from?: { questions: KeptQuestion[]; askedAt: number; until: number };
     }
-  /** With `after`, the chat's newest message of a person then, a newer one makes it needless. */
-  | { kind: "time"; after?: number };
+  /**
+   * With `after`, the chat's newest message of a person then, a newer one makes it needless. The
+   * server sets `found` for what the Bot's look found, which the turn takes up.
+   */
+  | { kind: "time"; after?: number; found?: true };
 
 /** One question a Bot asked in a chat, with its choices as the person saw them. */
 export interface KeptQuestion {

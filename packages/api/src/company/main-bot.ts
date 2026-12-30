@@ -11,6 +11,7 @@ import { leftToBot, mainBotDecides } from "./autonomy";
 import { companyDirectory, type CompanySource } from "./installations";
 import { shownName } from "./organization";
 import { messageReach } from "./origin";
+import { readPolicy } from "./policy";
 import { quoted } from "./turn";
 
 // The main Bot in the owners' place (ADR-004): while it has full access, it settles what other Bots
@@ -85,7 +86,7 @@ export async function mainBotFirst(
   caller: BotCaller,
   asked: {
     about?: string | undefined;
-    amount?: { value: number } | undefined;
+    amount?: { value: number; currency?: string | undefined } | undefined;
     kept?: boolean | undefined;
     forOwner: boolean;
     actions: readonly string[];
@@ -95,7 +96,8 @@ export async function mainBotFirst(
   if (main === null || main === caller.profile || asked.actions.some(NOT_ITS_TO_GIVE)) return null;
   // An action names what it needs of an owner; a request for an owner without one is their own word.
   if (asked.forOwner && asked.actions.length === 0) return null;
-  if (!leftToBot("full", { ...asked, forOwner: false })) return null;
+  const { policy } = await readPolicy(source.db);
+  if (!leftToBot("full", { ...asked, forOwner: false }, policy)) return null;
   if (!(await messageReach(source, caller).catch(() => new Set<string>())).has(main)) return null;
   const { bots } = await companyDirectory(source);
   const name = bots.find((bot) => bot.id === main)?.name ?? "the main Bot";

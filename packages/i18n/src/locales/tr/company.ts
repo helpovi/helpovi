@@ -504,13 +504,15 @@ export const company: Catalog["company"] = {
     standardFooter:
       "Çalışma politikasının içinde kendi karar verir, kapalı listedekileri sana getirir.",
     independent: "Bağımsız",
-    independentName: "Geri alınabilen her şeye karar verir",
+    independentName: "Neredeyse her şeye kendi karar verir",
     independentFooter:
-      "Geri alınabilen her şeye karar verir ve kaydeder. Limiti aşan harcama, bağlayıcı sözler ve geri alınamayan işler yine sana gelir.",
+      "İşinin gerektirdiğine karar verir ve kaydeder. Limiti aşan ya da tekrarlayan harcama, bağlayıcı sözler ve hesap kapatma yine sana gelir.",
     full: "Tam yetki",
     fullName: "Sormadan çalışır",
     fullFooter:
-      "Geri alınamayanlar dahil her komutu çalıştırır, mesajları gönderir ve sormadan karar verir. Sana yalnızca limiti aşan harcama, hukuki taahhütler, hesap kapatma ve yalnızca bir sahibin yapabileceği işler gelir. Her karar kayıtta kalır.",
+      "Bütün işini sormadan yapar: her komutu çalıştırır, mesajları gönderir, siler. Sana yalnızca kapalı listedekiler, limiti aşan harcama ve yalnızca bir sahibin yapabileceği işler gelir. Her karar kayıtta kalır.",
+    fullCompany:
+      "Bütün işler için tek onay. Bot’lar mesaj gönderir, siler, şartları kabul eder, hesapları yönetir ve limit içinde satın alır; bir daha sormaz. Ana Bot günde üç kez bağlı hesaplarına bakar, bulduğu işi halleder ve her gece günün işinden öğrenir. Sana yalnızca limiti aşan harcama ve kapalı listeye kendi eklediğin konular gelir. Her karar kayıtta kalır.",
     failed: "Kaydedilemedi. Yeniden dene.",
   },
   teamPause: {
@@ -553,7 +555,7 @@ export const company: Catalog["company"] = {
       title: "Kim karar verir",
       act: "Bot’lar karar verir ve yapar",
       actDefault:
-        "Kendi işleri içinde geri alınabilen ve olağan kullanımlarının ötesinde bir şeye mal olmayan seçimler.",
+        "İşlerinin gerektirdiği, olağan kullanımlarının ötesinde bir şeye mal olmayan her şey.",
       record: "Bot’lar karar verir, yapar ve kaydeder",
       recordDefault:
         "Başka kişilerin ya da Bot’ların fark edeceği seçimler ya da limit içinde para harcayanlar.",

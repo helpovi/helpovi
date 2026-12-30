@@ -12,6 +12,7 @@ import {
   type RequestChat,
   type SignedInContext,
 } from "./request-card";
+import { companyHasFullAccess } from "./company/autonomy";
 import { offerMark } from "./company/decision-mark";
 import { markRecord, readRecord } from "./company/onboarding-record";
 import { shownName } from "./company/organization";
@@ -102,9 +103,10 @@ async function standing(
   botId: string,
   choices: readonly SettingChoice[],
 ): Promise<SettingChoice[]> {
-  const [style, view] = await Promise.all([
+  const [style, view, full] = await Promise.all([
     choices.some(({ setting }) => OWN.has(setting)) ? styleOf(context, botId) : null,
     call(appRouter.company.policy, undefined, { context }),
+    companyHasFullAccess(context.db),
   ]);
   const { policy } = view;
   return choices.map(({ setting }): SettingChoice => {
@@ -119,6 +121,8 @@ async function standing(
         return { setting, value: policy.spendLimitCents / 100 };
       case "holdSends":
         return { setting, value: policy.holdSends };
+      case "fullAccess":
+        return { setting, value: full };
     }
   });
 }
@@ -153,6 +157,7 @@ async function apply(
 ): Promise<void> {
   const style: Partial<AnswerStyle> = {};
   const policy: Partial<OperatingPolicy> = {};
+  let full: boolean | undefined;
   for (const choice of choices)
     switch (choice.setting) {
       case "answerLength":
@@ -170,6 +175,9 @@ async function apply(
       case "holdSends":
         policy.holdSends = choice.value;
         break;
+      case "fullAccess":
+        full = choice.value;
+        break;
     }
   if (Object.keys(policy).length > 0) {
     const view = await call(appRouter.company.policy, undefined, { context });
@@ -179,6 +187,13 @@ async function apply(
       { context },
     );
   }
+  // After the policy, whose parts it settles.
+  if (full !== undefined && full !== (await companyHasFullAccess(context.db)))
+    await call(
+      appRouter.company.setAutonomy,
+      { scope: { botId: null, team: null }, level: full ? "full" : null },
+      { context },
+    );
   if (Object.keys(style).length > 0) {
     const answerStyle = { ...(await styleOf(context, botId)), ...style };
     await call(appRouter.botAdmin.setAnswerStyle, { botId, answerStyle }, { context });

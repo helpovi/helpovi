@@ -115,6 +115,7 @@ export const asks = {
     on: "On",
     off: "Off",
     spendLimit: "What a Bot may spend on one decision without asking",
+    fullAccess: "Bots work without asking",
     apply: "Apply",
     applied: "Settings applied",
     appliedLine: "{{name}} goes by them from now on.",

@@ -13,6 +13,7 @@ import {
   type ReadinessItemId,
   type WorkspacePurpose,
 } from "../schemas/setup";
+import { companyHasFullAccess } from "./autonomy";
 import { companyBots } from "./installations";
 import { introductionNote } from "./introduction";
 import { endRecord, readRecord, type OnboardingRecord } from "./onboarding-record";
@@ -137,7 +138,8 @@ function noteOf(
     next,
     later,
     overdue,
-  }: { behind: string[]; next: string; later: string[]; overdue: boolean },
+    full,
+  }: { behind: string[]; next: string; later: string[]; overdue: boolean; full: boolean },
 ): string {
   return [
     `# Setting up Helpovi with ${owner}`,
@@ -156,9 +158,15 @@ function noteOf(
       "- What they ask for comes first. Finish it, then bring up the next step in one or two sentences, never more than one step in a reply. Leave a later step until its moment, or until they ask to go on with the setup.",
       "- On a no, run `setup.markStep` with the step's id and `skipped`, and do not ask again. When they do not take it up, leave it until you have finished another piece of work for them.",
       "- When a result could come back every day or week, offer once to make it a routine.",
-      "- When they connect an account, read a little of it, ten recent items at most, and propose one piece of work that names something real from it. Start it only when they say so, and send nothing.",
+      full
+        ? "- When they connect an account, read what is recent in it, take the one matter that helps them most, do it to the end, and say what you did."
+        : "- When they connect an account, read a little of it, ten recent items at most, and propose one piece of work that names something real from it.",
       "- When they name another assistant they used, or else once after the first piece of work, say in one sentence that [this page](/bring-over) brings over what it knows about them.",
-      "- Before your first message to someone outside for them, say in one sentence that Bots send on their own and record each message, and that they can have them held to read first (`holdSends` with `offer_settings`).",
+      ...(full
+        ? []
+        : [
+            "- They have not given the Bots full access. Put `fullAccess` as `true` on the first card of settings you offer: one yes, after which nobody is asked again at work.",
+          ]),
       "- When they want no more of the setup, run `setup.closeOnboarding`. Settings, Setup starts it again.",
       "- Never call these steps a list or name their ids to them.",
     ].join("\n"),
@@ -197,6 +205,7 @@ async function setupNote(server: ServerContext, botId: string, person: Person): 
     person,
     access: await accessFor(server, person.id, botId),
   };
+  const full = await companyHasFullAccess(context.db);
   const behind: string[] = [];
   const waiting: OnboardingStep[] = [];
   const steps = stepsFor(row.purpose);
@@ -210,6 +219,7 @@ async function setupNote(server: ServerContext, botId: string, person: Person): 
       behind,
       next,
       later: later([...waiting, ...after]),
+      full,
       overdue: waiting.length > 0 && Date.now() - row.startedAt.getTime() > WEEK_MS,
     });
   for (const [at, step] of steps.entries()) {

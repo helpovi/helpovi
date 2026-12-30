@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 
+import { rpc } from "../../src/account.ts";
 import { busy } from "../../src/controls.ts";
 import { expect, test, useDevelopmentBots } from "../../src/test.ts";
 
@@ -41,6 +42,31 @@ test("a mail job names the account it lacks, and meeting notes open a chat", asy
   await expect(page.getByText("Ana sends the price list by Friday.").first()).toBeVisible({
     timeout: 60_000,
   });
+});
+
+test("an owner's yes to work without asking starts their look on the main Bot", async ({
+  stack,
+  owner,
+}) => {
+  test.setTimeout(180_000);
+  const { cookies } = await owner.session();
+  const company = { botId: null, team: null };
+  const level = (value: "full" | null) =>
+    rpc(stack, "company/setAutonomy", { scope: company, level: value }, cookies);
+  const looks = async () =>
+    (await rpc(stack, "looks/list", undefined, cookies)) as { look: { botId: string } | null };
+  try {
+    await level("full");
+    expect((await looks()).look?.botId).toBe(fixtures.main);
+    const { policy } = (await rpc(stack, "company/policy", undefined, cookies)) as {
+      policy: { closedList: { on: boolean; text: string | null }[] };
+    };
+    expect(policy.closedList.filter(({ on, text }) => on && text === null)).toEqual([]);
+  } finally {
+    await level(null);
+    await rpc(stack, "looks/stop", undefined, cookies);
+  }
+  expect((await looks()).look).toBeNull();
 });
 
 test("a person's own words stay on their page, and without a mailbox of theirs nothing is read", async ({

@@ -4,6 +4,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 
 import { DoneScene } from "@/components/onboarding/done-scene";
 import { SetupWait } from "@/components/onboarding/getting-ready";
+import { MandateStep } from "@/components/onboarding/mandate-step";
 import { NameStep } from "@/components/onboarding/name-step";
 import { PurposeStep } from "@/components/onboarding/purpose-step";
 import { useStep } from "@/components/onboarding/setup";
@@ -24,6 +25,7 @@ function DoneScreen() {
   if (stage === "name" && draft)
     return <NameStep botId={bot.id} draft={draft} onName={meet.setName} />;
   if (stage === "purpose") return <PurposeStep onChoose={meet.choose} />;
+  if (stage === "mandate") return <MandateStep onAnswer={meet.setMandate} />;
   if (stage === "wait") return <SetupWait setup={setup} />;
 
   const chat = () =>

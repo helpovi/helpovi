@@ -59,6 +59,8 @@ export function useAutonomy(scope: AutonomyScope, enabled = true) {
 export function useCompanyAutonomy(): PolicyChoice & { ready: boolean } {
   const { t } = useTranslation();
   const { ready, levels, effective, hint, choose } = useAutonomy(COMPANY);
+  // The company's own full access is an owner's yes to more than the level of one Bot.
+  const footer = effective === "full" ? t("company.autonomy.fullCompany") : hint;
   return {
     ready,
     id: "policy-autonomy",
@@ -67,6 +69,6 @@ export function useCompanyAutonomy(): PolicyChoice & { ready: boolean } {
     value: effective,
     options: levels,
     onChange: choose,
-    footer: hint,
+    footer,
   };
 }

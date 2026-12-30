@@ -91,17 +91,16 @@ export const readyJobs: Catalog["readyJobs"] = {
     dropFailed: "Denediğin rutin silinemedi. Kapalı olarak listede duruyor.",
   },
   look: {
-    question:
-      "Bu Bot ara sıra bağlı hesaplarına bakıp seni bekleyen bir şey olduğunda haber versin mi?",
-    does: "Bağlı e-postayı ve takvimi okur. Her bakışta en çok bir kart açar, onu da yalnızca sen görürsün.",
+    question: "Bu Bot ara sıra bağlı hesaplarına bakıp bulduğu işleri halletsin mi?",
+    does: "Bağlı e-postayı, takvimi ve diğer hizmetleri okur. Yapılması gerekeni sohbetinizde halleder: cevaplar, randevu alır, düzeltir ve ne yaptığını söyler.",
     never:
-      "Helpovi bakarken bunun dışındaki her şeyi engeller: hiçbir şey gönderemez, değiştiremez, site açamaz. E-posta kutuna taslak bırakabilir.",
+      "Bakarken yalnızca okur; bu yüzden bir yabancının e-postasında yazan ona iş yaptıramaz. İşi sonra sohbetinizde, her zamanki kurallarla yapar.",
     cost: "Her bakış yapay zeka hesabından biraz kullanır, her gün.",
     often: "Günde kaç kez?",
     times_one: "Bir kez",
     times_other: "{{count}} kez",
     yes: "Evet, benim için bak",
-    started: "İlk bakış başladı. Seni bekleyenler Çalışma alanı sayfasında görünür.",
+    started: "İlk bakış başladı. Sonucu sohbetinizde görürsün.",
     startFailed: "Başlatılamadı. Yeniden dene.",
     on: "{{bot}} senin için bağlı hesaplarına bakıyor.",
     stop: "Bakmayı bırak",

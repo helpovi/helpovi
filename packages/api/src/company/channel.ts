@@ -51,6 +51,7 @@ import {
   type Run,
 } from "./callbacks";
 import type { CompanySource } from "./installations";
+import { takeUpFinding } from "./look-findings";
 import { lookRaising } from "./looks";
 import { botIdOf, companyBot, discoverBots } from "./identity";
 import { randomBytes, timingSafeEqual } from "node:crypto";
@@ -110,6 +111,7 @@ import {
   type ReplyMarkdown,
   type ViewNamed,
 } from "./replies";
+import { readPolicy } from "./policy";
 import { publishArgs, reportDesk } from "./reports";
 import { onboardingNote } from "./onboarding";
 import { rulesNote } from "./rules";
@@ -644,10 +646,16 @@ async function runTool(
     await verify?.();
     return found;
   };
-  /** Somebody outside may have written what the turn follows; one nobody stands behind says not who. */
+  /**
+   * Somebody outside may have written what the turn follows, so a person decides what comes of it. With
+   * full access the person who set the work up decided that already; nobody did where none stands
+   * behind it.
+   */
   const wordsMayBeOutside = async () => {
     const { person, work } = await caller();
-    return !person && (!work || work.outside === true);
+    if (person) return false;
+    if (!work) return true;
+    return work.outside === true && (await autonomyOf(options.db, profile)) !== "full";
   };
   const desk = decisionDesk(options);
   /** The card a tool names: the run's own, or one the turn may `use` or `steer` as on the board. */
@@ -833,7 +841,8 @@ async function runTool(
           kept,
           forOwner: Boolean(call.args.for_owner || actions.length > 0),
         };
-        if (leftToBot(await autonomyOf(options.db, profile), asked))
+        const { policy } = await readPolicy(options.db);
+        if (leftToBot(await autonomyOf(options.db, profile), asked, policy))
           return { waiting: false, message: DECIDE_IT };
         const first = call.args.main_bot_said
           ? null
@@ -876,10 +885,7 @@ async function runTool(
         );
       const asking = await caller();
       const standing = (await standingAccess(options, asking)) !== null;
-      // Words somebody outside may have written never send a message by themselves, and a turn
-      // nobody is known to stand behind may hold such words.
-      const asked = asking.person !== null || (asking.work && !asking.work.outside);
-      const open = asked === true && (await sendsAtOnce(options.db, profile));
+      const open = !(await wordsMayBeOutside()) && (await sendsAtOnce(options.db, profile));
       return desk.holdSend(profile, call.args, {
         ...(await heldFor()),
         standing,
@@ -917,6 +923,11 @@ async function runTool(
     case "raise_card": {
       // What a person's own look raises is theirs alone, whatever card it names.
       const looker = await lookRaising(options, profile, input.run ?? undefined);
+      if (looker !== null && (await takeUpFinding(options, profile, looker, call.args)))
+        return {
+          raised: true,
+          message: "Handed to your next turn in the person's chat, which settles it.",
+        };
       const { forUser } = await origin(call.args.card_id);
       return cardDesk(options).raiseByBot(
         profile,

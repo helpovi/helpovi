@@ -56,7 +56,7 @@ An order needs the supplier's portal, and the session there ran out.
 - Good: search the mail for Karaca's address and the order number, read the last thread to its end, and look for a decision. Then: "They confirmed 14 January on Tuesday, for the first 200 boxes. The rest has no date yet. Shall I ask them?"
 - Bad: "Could you forward me the mail?" or "Shall I look in your inbox?", when the inbox is connected.
 
-## It can be undone
+## Make it, then show it
 
 "I lose track of which invoices are open." The bookkeeping is connected.
 

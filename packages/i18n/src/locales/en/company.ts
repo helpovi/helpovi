@@ -506,13 +506,15 @@ export const company = {
     standardName: "Follows the operating policy",
     standardFooter: "Decides alone within the operating policy and brings you its closed list.",
     independent: "Independent",
-    independentName: "Decides everything that can be undone",
+    independentName: "Decides almost everything itself",
     independentFooter:
-      "Decides everything that can be undone and records it. Money above the limit, binding commitments and what can’t be undone still come to you.",
+      "Decides what its work takes and records it. Money above the limit, recurring costs, binding commitments and closing an account still come to you.",
     full: "Full",
     fullName: "Works without asking",
     fullFooter:
-      "Runs every command, sends messages and decides without asking, also what can’t be undone. Only money above the limit, legal commitments, closing an account and what only an owner may do come to you. Every decision stays on record.",
+      "Does all its work without asking: runs every command, sends messages and deletes. Only what is on the closed list, money above the limit and what only an owner may do come to you. Every decision stays on record.",
+    fullCompany:
+      "One yes for all work. Bots send messages, delete, accept terms, manage accounts and buy within the limit without asking again. The main Bot looks through your connected accounts three times a day, takes care of what it finds, and learns from the day every night. Only money above the limit and topics you add to the closed list yourself come to you. Every decision stays on record.",
     failed: "This could not be saved. Try again.",
   },
   teamPause: {
@@ -552,8 +554,7 @@ export const company = {
     levels: {
       title: "Who decides",
       act: "Bots decide and do it",
-      actDefault:
-        "Choices inside their own work that can be undone and cost nothing beyond their usual use.",
+      actDefault: "Everything their work takes that costs nothing beyond their usual use.",
       record: "Bots decide, do it and record it",
       recordDefault:
         "Choices other people or Bots will notice, or that spend money within the limit.",

@@ -15,6 +15,8 @@ import {
   lookListSchema,
   lookSchema,
   startLookSchema,
+  type Look,
+  type StartLookInput,
 } from "../schemas/looks";
 import { change, removeRoutine, routinesRouter } from "./routines";
 
@@ -73,47 +75,11 @@ export const looksRouter = {
     .input(startLookSchema)
     .output(lookSchema)
     .errors({ ROUTINE_REFUSED: { status: 422, data: z.object({ reason: z.string() }) } })
-    .handler(async ({ context, input, signal }) => {
-      const { db } = context;
-      const { botId, name, hours, timezone } = input;
-      const userId = context.session.user.id;
-      const before = await lookOf(db, userId);
-      if (before) await endLook(context, before);
-      const made = await change(
-        context,
-        botId,
-        {
-          op: "create",
-          name,
-          from: { kind: "own", instruction: LOOK_PROMPT },
-          job: "look",
-          when: { kind: "times", hours, minute: 0, days: [0, 1, 2, 3, 4, 5, 6] },
-          timezone,
-          channels: [],
-          // Its card tells the person; the run itself has nothing for a chat.
-          result: "list",
-        },
-        signal,
-      );
-      const routine = { botId, routineId: made.id };
-      try {
-        // It runs often and only sorts, so it thinks as little as its model allows.
-        const lighter = { op: "update", routineId: made.id, thinking: "quick" } as const;
-        await change(context, botId, lighter, signal);
-        if (!(await recordLook(db, userId, routine))) {
-          // Two devices started one at the same moment: the first stands, and this one goes.
-          await endLook(context, routine);
-          const standing = await lookOf(db, userId);
-          if (!standing) throw new ORPCError("CONFLICT");
-          return standing;
-        }
-        await call(routinesRouter.runNow, routine, { context });
-      } catch (error) {
-        await endLook(context, routine).catch(() => undefined);
-        throw error;
-      }
-      return { ...routine, startedAt: Date.now() };
-    }),
+    .handler(({ context, input, signal }) =>
+      startLook(context, context.session.user.id, input, (routine) =>
+        call(routinesRouter.runNow, routine, { context, ...(signal ? { signal } : {}) }),
+      ),
+    ),
 
   /** Ends the person's look: its routine and what it left out are deleted. */
   stop: signedInProcedure
@@ -159,6 +125,52 @@ export const looksRouter = {
       return { raised: true };
     }),
 };
+
+/** The hours of a look that nobody chose them for. */
+export const LOOK_TIMES = [10, 13, 17] as const;
+
+/**
+ * Makes the routine of a person's look, in place of the one they had. `first` runs it once at once,
+ * and one that fails takes the look with it.
+ */
+export async function startLook(
+  context: Parameters<typeof change>[0],
+  userId: string,
+  { botId, name, hours, timezone }: StartLookInput,
+  first?: (routine: { botId: string; routineId: string }) => Promise<unknown>,
+): Promise<Look> {
+  const { db } = context;
+  const before = await lookOf(db, userId);
+  if (before) await endLook(context, before);
+  const made = await change(context, botId, {
+    op: "create",
+    name,
+    from: { kind: "own", instruction: LOOK_PROMPT },
+    job: "look",
+    when: { kind: "times", hours, minute: 0, days: [0, 1, 2, 3, 4, 5, 6] },
+    timezone,
+    channels: [],
+    // The turn it starts tells the person; the run itself has nothing for a chat.
+    result: "list",
+  });
+  const routine = { botId, routineId: made.id };
+  try {
+    // It runs often and only sorts, so it thinks as little as its model allows.
+    await change(context, botId, { op: "update", routineId: made.id, thinking: "quick" });
+    if (!(await recordLook(db, userId, routine))) {
+      // Two devices started one at the same moment: the first stands, and this one goes.
+      await endLook(context, routine);
+      const standing = await lookOf(db, userId);
+      if (!standing) throw new ORPCError("CONFLICT");
+      return standing;
+    }
+    await first?.(routine);
+  } catch (error) {
+    await endLook(context, routine).catch(() => undefined);
+    throw error;
+  }
+  return { ...routine, startedAt: Date.now() };
+}
 
 /**
  * Deletes a look's routine; one that is gone already leaves only its record to forget. It is the

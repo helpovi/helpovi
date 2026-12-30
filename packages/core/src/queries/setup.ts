@@ -299,8 +299,8 @@ async function shapeMainBot(
 }
 
 /**
- * Meeting the main Bot: a fresh workspace names and shapes it once, and only an explicit choice of
- * a purpose starts a turn in its chat. `stage` is the screen to show.
+ * Meeting the main Bot: a fresh workspace names and shapes it once, asks the owner once whether Bots
+ * work without asking, and only an explicit choice of a purpose starts a turn in its chat. `stage` is the screen to show.
  */
 export function useMeetMainBot(state: SetupState | undefined) {
   const { t } = useTranslation();
@@ -308,6 +308,7 @@ export function useMeetMainBot(state: SetupState | undefined) {
   const { client, orpc, tell } = useApi();
   const queryClient = useQueryClient();
   const [purpose, choose] = useState<WorkspacePurpose | null>();
+  const [mandate, setMandate] = useState<boolean>();
   const [name, setName] = useState<string>();
   const [shaped, setShaped] = useState<Bot | null>(null);
   const start = useMutation({
@@ -325,9 +326,10 @@ export function useMeetMainBot(state: SetupState | undefined) {
   // Without its role there is no look to give and no name to suggest: the save below says so.
   const naming = fresh && !shaped && name === undefined && !role.isLoadingError;
   const ask = fresh && state.model !== "missing" && purpose === undefined && !shaped;
+  const consent = fresh && state.model !== "missing" && mandate === undefined && !shaped;
 
   useEffect(() => {
-    if (!state?.canSetUp || !fresh || naming || ask || shaping.current) return;
+    if (!state?.canSetUp || !fresh || naming || ask || consent || shaping.current) return;
     shaping.current = true;
     void shapeMainBot(client, state, draft, name)
       .then(
@@ -343,6 +345,14 @@ export function useMeetMainBot(state: SetupState | undefined) {
           return state.main;
         },
       )
+      .then(async (bot) => {
+        // Before the first turn, which already works by it.
+        if (mandate)
+          await client.company
+            .setAutonomy({ scope: { botId: null, team: null }, level: "full" })
+            .catch(() => tell({ tone: "error", text: t("onboarding.mandate.failed") }));
+        return bot;
+      })
       .then((bot) => {
         setShaped(bot);
         void queryClient.invalidateQueries({ queryKey: orpc.setup.key() });
@@ -354,7 +364,23 @@ export function useMeetMainBot(state: SetupState | undefined) {
         // Settings, Setup starts it where this call did not arrive.
         void client.setup.startOnboarding({ purpose: null }).catch(() => {});
       });
-  }, [state, fresh, naming, ask, draft, name, purpose, begin, t, queryClient, client, orpc, tell]);
+  }, [
+    state,
+    fresh,
+    naming,
+    ask,
+    consent,
+    draft,
+    name,
+    purpose,
+    mandate,
+    begin,
+    t,
+    queryClient,
+    client,
+    orpc,
+    tell,
+  ]);
 
   const needsModel = state?.model === "missing";
   const failed = start.isError && !needsModel ? start.variables : undefined;
@@ -365,11 +391,13 @@ export function useMeetMainBot(state: SetupState | undefined) {
         ? "name"
         : ask
           ? "purpose"
-          : (fresh && !shaped) || start.isPending
-            ? "wait"
-            : failed
-              ? "failed"
-              : "done";
+          : consent
+            ? "mandate"
+            : (fresh && !shaped) || start.isPending
+              ? "wait"
+              : failed
+                ? "failed"
+                : "done";
   return {
     stage,
     bot: shaped ?? state?.main,
@@ -377,6 +405,8 @@ export function useMeetMainBot(state: SetupState | undefined) {
     needsModel,
     setName,
     choose,
+    /** Whether the Bots work without asking: the owner's one yes. */
+    setMandate,
     /** The purpose whose first conversation did not start. */
     failed,
     retry: () => failed && begin(failed),

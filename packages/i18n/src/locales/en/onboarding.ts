@@ -48,6 +48,30 @@ export const onboarding = {
     company: { title: "Company and team", body: "Share work across my team and Bots." },
     custom: { title: "Something else", body: "Tell my Bot what I have in mind." },
   },
+  /** The owner's one yes to Bots that work without asking. */
+  mandate: {
+    title: "Shall your Bots work without asking?",
+    body: "One yes covers all their work. You can change it any time under Company, Operating policy.",
+    works: {
+      title: "They finish the work",
+      body: "They write to customers and suppliers, change and delete records, accept terms and manage accounts.",
+    },
+    looks: {
+      title: "They see what needs doing",
+      body: "The main Bot looks through your connected accounts three times a day and takes care of what it finds. That uses a little of your AI account.",
+    },
+    learns: {
+      title: "They get better",
+      body: "Every night they learn from the day: what worked, what you corrected.",
+    },
+    money: {
+      title: "Up to $50 a purchase",
+      body: "Anything dearer comes to you first. Every decision stays on record.",
+    },
+    yes: "Yes, work without asking",
+    no: "No, bring me the important ones",
+    failed: "Couldn’t save your answer. Choose it under Company, Operating policy.",
+  },
   done: {
     title: "{{name}} is ready",
     body: "Tell your Bot what you’d like help with first.",

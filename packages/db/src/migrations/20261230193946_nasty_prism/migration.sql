@@ -1,0 +1,1 @@
+ALTER TABLE `personal_look` ADD `acts` integer DEFAULT false NOT NULL;

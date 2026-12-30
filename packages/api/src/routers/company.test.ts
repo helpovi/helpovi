@@ -1159,8 +1159,7 @@ test("the advice setting changes what Bots volunteer without changing how they c
     assert.match(conduct, /Missing access stops only the part that needs it/);
     assert.match(conduct, /A request is the yes to all it takes, new Bots included/);
     assert.match(conduct, /Only a company's first plan is shown for one yes/);
-    assert.match(conduct, /Only when 5 or 6 is your own idea, ask once/);
-    assert.match(conduct, /What is free and can be undone, do and tell/);
+    assert.match(conduct, /What you see your work needs, do and tell/);
     assert.match(
       conduct,
       /choose the best permitted method, do it to the end and check the result/,

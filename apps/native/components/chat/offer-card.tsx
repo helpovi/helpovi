@@ -159,6 +159,7 @@ function OfferedSetting({
       case "spendLimit":
         return cost(value);
       case "holdSends":
+      case "fullAccess":
         return t(value ? "asks.offer.on" : "asks.offer.off");
     }
   };
@@ -251,6 +252,23 @@ function OfferedSetting({
           onCheckedChange={(value) => onChange({ setting: "holdSends", value })}
         />,
         true,
+      );
+    case "fullAccess":
+      return (
+        <>
+          {row(
+            t("asks.offer.fullAccess"),
+            <Switch
+              checked={choice.value}
+              label={t("asks.offer.fullAccess")}
+              onCheckedChange={(value) => onChange({ setting: "fullAccess", value })}
+            />,
+            true,
+          )}
+          <Text size="footnote" tone="ink-2">
+            {t("company.autonomy.fullCompany")}
+          </Text>
+        </>
       );
   }
 }

@@ -62,6 +62,8 @@ export const personalLook = sqliteTable("personal_look", {
   botId: text("bot_id").notNull(),
   routineId: text("routine_id").notNull(),
   startedAt: integer("started_at", { mode: "timestamp_ms" }).default(now).notNull(),
+  /** Whether their yes covers that the Bot settles what it finds; without it a finding is a card. */
+  acts: integer("acts", { mode: "boolean" }).default(false).notNull(),
 });
 
 /**

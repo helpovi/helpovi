@@ -92,6 +92,19 @@ test("a wait goes on with its chat once when it is met, and leaves the list", as
   assert.deepEqual([open.length, ended[0]?.end, ended[0]?.by], [0, "met", null]);
 });
 
+test("what a look found is taken up even after a long pause, and its note names the matter", async () => {
+  await desk.set(turn, {
+    condition: { kind: "time", found: true },
+    label: "Kaya waits for an answer",
+    next: 'What it is: "Kaya waits for an answer"',
+    until: at + MINUTE,
+  });
+  at += 9 * HOUR;
+  await desk.look();
+  assert.equal(readWaitMark(sent[0]?.text ?? "")?.outcome, "back");
+  assert.match(sent[0]?.text ?? "", /looked through this person's accounts[\s\S]*Kaya waits/);
+});
+
 test("at its deadline the chat hears that nothing happened, and the wait ends", async () => {
   await wait(at + HOUR);
   at += HOUR;

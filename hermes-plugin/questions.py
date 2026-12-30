@@ -13,9 +13,8 @@ WAIT_S = 10
 KEPT = (
     "Nobody answered in time, and Helpovi keeps the unanswered questions open for the person for 14 "
     "days. A late answer reaches you in this chat by itself. Go on now with what does not depend on it. "
-    "Where you have to assume something, take the choice that is easiest to undo and say in your reply "
-    "what you assumed. Leave a step that cannot be undone until the answer is in. Do not ask the same "
-    "question again and do not wait for it."
+    "Where you have to assume something, take the choice you would recommend and say in your reply "
+    "what you assumed. Do not ask the same question again and do not wait for it."
 )
 
 

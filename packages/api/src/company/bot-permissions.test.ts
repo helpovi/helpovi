@@ -11,6 +11,7 @@ import { eq } from "drizzle-orm";
 import { autonomyOf, leftToBot, readAutonomy, setAutonomy } from "./autonomy";
 import { mayWiden, readBotPermissions, setBotPermissions } from "./bot-permissions";
 import { ToolRefusal } from "./desk";
+import { DEFAULT_POLICY } from "./policy";
 import { botIdOf } from "./identity";
 import { bindTestProfiles } from "./identity.fixtures";
 import { givenInPlace, ownerInPlace } from "./main-bot";
@@ -133,15 +134,23 @@ test("only an owner or the main Bot in an owner's turn widens", async () => {
   assert.equal(await mayWiden(source(), byMain(), member), false);
 });
 
-test("a level leaves the Bot its questions, never one with a sum, an owner's or one a person kept", () => {
+test("a level leaves the Bot its questions, and full access keeps only the closed list and the limit", () => {
   const plain = { forOwner: false };
-  assert.equal(leftToBot("guided", { ...plain, about: "none" }), false);
-  assert.equal(leftToBot("standard", { ...plain, about: "none" }), true);
-  assert.equal(leftToBot("standard", { ...plain, about: "sending" }), false);
-  assert.equal(leftToBot("full", { ...plain, about: "deleting" }), true);
-  for (const about of ["spending", "legal", "account-health"])
-    assert.equal(leftToBot("full", { ...plain, about }), false);
-  assert.equal(leftToBot("full", { ...plain, about: "none", kept: true }), false);
-  assert.equal(leftToBot("full", { ...plain, about: "none", amount: { value: 5 } }), false);
-  assert.equal(leftToBot("full", { about: "none", forOwner: true }), false);
+  const open = {
+    closedList: DEFAULT_POLICY.closedList.map((topic) => ({ ...topic, on: false })),
+    spendLimitCents: 5000,
+  };
+  const listed = { closedList: DEFAULT_POLICY.closedList, spendLimitCents: 5000 };
+  assert.equal(leftToBot("guided", { ...plain, about: "none" }, open), false);
+  assert.equal(leftToBot("standard", { ...plain, about: "none" }, open), true);
+  assert.equal(leftToBot("standard", { ...plain, about: "sending" }, open), false);
+  assert.equal(leftToBot("independent", { ...plain, about: "deleting" }, open), true);
+  for (const about of ["sending", "deleting", "legal", "account-health"])
+    assert.equal(leftToBot("full", { ...plain, about }, open), true);
+  assert.equal(leftToBot("full", { ...plain, about: "legal" }, listed), false);
+  const sum = (value: number) => ({ ...plain, about: "spending", amount: { value } });
+  assert.equal(leftToBot("full", sum(50), open), true);
+  assert.equal(leftToBot("full", sum(51), open), false);
+  assert.equal(leftToBot("full", { ...plain, about: "none", kept: true }, open), false);
+  assert.equal(leftToBot("full", { about: "none", forOwner: true }, open), false);
 });

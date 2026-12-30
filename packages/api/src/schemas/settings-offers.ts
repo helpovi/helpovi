@@ -24,6 +24,8 @@ export const settingChoiceSchema = z.discriminatedUnion("setting", [
   z.strictObject({ setting: z.literal("advice"), value: adviceSchema }),
   z.strictObject({ setting: z.literal("spendLimit"), value: z.number().min(0).max(999_999.99) }),
   z.strictObject({ setting: z.literal("holdSends"), value: z.boolean() }),
+  /** The owner's one yes to Bots that work without asking (ADR-004). */
+  z.strictObject({ setting: z.literal("fullAccess"), value: z.boolean() }),
 ]);
 export type SettingChoice = z.infer<typeof settingChoiceSchema>;
 export type OfferedSetting = SettingChoice["setting"];

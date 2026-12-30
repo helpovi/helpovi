@@ -37,6 +37,7 @@ A Bot's reply can carry more than text:
 
 ## Run the company
 
+- **Bots that work without asking.** The setup asks once whether they may. With a yes they finish what they are given, messages to customers included, the main Bot looks through your connected accounts three times a day and takes care of what it finds, and every night it learns from the day. Purchases above your limit and the topics you list yourself still come to you.
 - **For you.** The short list of what needs a person, each item with the Bot's reasons and options. Say why a card was no use, and write on a Bot's page what it should bring up.
 - **Ask colleagues.** Ask several people for something by a day. Each has their own Bot do it, with their own accounts, and sends you only what they choose. You see who answered and get all answers in one place.
 - **Company overview.** What waits for you, who works now, how the goals are going, and the latest reports and decisions.
@@ -47,7 +48,7 @@ A Bot's reply can carry more than text:
 - **Only plans.** One switch keeps Bots, backups and small jobs off services that bill each call. A plan's monthly price stands beside the spend.
 - **Worth a look.** Routines that find nothing, keep failing or go unread, and Bots nobody writes to, each with its cost. The Bot can fix it, and the change log undoes what it changed.
 - **Decisions.** Bots record their own and bring you the ones your operating policy reserves for a person. You answer, reverse or search them. After you took a Bot's advice five times in a row on one kind of question, For you offers to leave that kind to the Bot.
-- **Operating policy.** Who decides, the limit per decision, the topics that always come to you and how carefully Bots act. Bots act without approval steps; records and undo keep the company safe. A message that leaves the company waits for a person until you switch that off. You can also list what Bots never do, such as write to one address, and a call that breaks a rule is refused.
+- **Operating policy.** Who decides, the limit per decision, the topics that always come to you and how carefully Bots act. Bots act without approval steps; records and undo keep the company safe. Messages leave the company at once until you choose to read them first. You can also list what Bots never do, such as write to one address, and a call that breaks a rule is refused.
 - **Working rules.** Write down once how you want work done, for everyone, for a team or for yourself, and every Bot it concerns follows it.
 - **One brand record.** Your Bot writes down your voice, words, colors, type and logo from your website and documents, and every Bot reads it before work for people outside.
 - **Apps of your own.** Ask a Bot for a customer list or an order tracker. It builds a web app that opens from the menu like Helpovi's own pages. Point at the part that should change and say how.

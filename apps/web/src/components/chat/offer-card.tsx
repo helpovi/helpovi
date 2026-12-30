@@ -163,10 +163,19 @@ function OfferedSettingRow({
       case "spendLimit":
         return cost(value);
       case "holdSends":
+      case "fullAccess":
         return t(value ? "asks.offer.on" : "asks.offer.off");
     }
   };
-  const row = (title: string, control: ReactNode, { inline = false, field = false } = {}) => (
+  const row = (
+    title: string,
+    control: ReactNode,
+    {
+      inline = false,
+      field = false,
+      note,
+    }: { inline?: boolean; field?: boolean; note?: string } = {},
+  ) => (
     <li data-setting={choice.setting} data-value={String(choice.value)}>
       <div className={inline ? "flex items-center justify-between gap-3" : "space-y-2"}>
         <div className="min-w-0">
@@ -185,6 +194,7 @@ function OfferedSettingRow({
         </div>
         {control}
       </div>
+      {note ? <p className="mt-1 text-footnote text-pretty text-ink-2">{note}</p> : null}
     </li>
   );
   switch (choice.setting) {
@@ -257,6 +267,16 @@ function OfferedSettingRow({
           onCheckedChange={(value) => onChange({ setting: "holdSends", value })}
         />,
         { inline: true },
+      );
+    case "fullAccess":
+      return row(
+        t("asks.offer.fullAccess"),
+        <Switch
+          checked={choice.value}
+          label={t("asks.offer.fullAccess")}
+          onCheckedChange={(value) => onChange({ setting: "fullAccess", value })}
+        />,
+        { inline: true, note: t("company.autonomy.fullCompany") },
       );
   }
 }

@@ -25,6 +25,7 @@ const ADD_KEY = /\/rpc\/accounts\/addKey/;
 const UPDATE = /\/rpc\/botAdmin\/update/;
 const BEGIN = /\/rpc\/setup\/begin/;
 const START = /\/rpc\/setup\/startOnboarding/;
+const LEVEL = /\/rpc\/company\/setAutonomy/;
 const HELPERS = /\/rpc\/models\/helpers(?:\?|$)/;
 const MEMORY_KEY = "helpovi:welcome";
 const SLOW = { timeout: 60_000 };
@@ -83,6 +84,8 @@ const keyField = (page: Page) => page.locator('#welcome-way-key input[type="pass
 const keySubmit = (page: Page) => page.locator('#welcome-way-key button[type="submit"]');
 const startChat = (page: Page) => page.locator('main button[name="start-chat"]');
 const purposes = (page: Page) => page.locator('main button[id^="welcome-purpose-"]');
+const mandate = (page: Page, answer: "yes" | "no") =>
+  page.locator(`main button[name="mandate-${answer}"]`);
 const lookLanguage = (page: Page) => page.locator('main [data-name="language"]');
 const botName = (page: Page) => page.locator('main input[name="bot-name"]');
 const goOn = (page: Page) => page.locator('main button[name="continue"]');
@@ -337,8 +340,26 @@ test.describe("a new installation", () => {
         await openPurpose(each);
       });
       const started = page.waitForRequest(START);
+      const levels: unknown[] = [];
+      await page.route(LEVEL, (route) => {
+        levels.push(route.request().postDataJSON());
+        return answer(route, { own: "full", inherited: "standard" });
+      });
       await page.locator('main button[name="skip"]').click();
+      await expect(mandate(page, "yes"), "skipping the purpose still asks once").toBeVisible(SLOW);
+      await expect(heading(page)).toBeFocused();
+      expect(saves, "nothing is saved before the answer").toEqual([]);
+      await capture("mandate", async (each) => {
+        await openPurpose(each);
+        await each.locator('main button[name="skip"]').click();
+        await expect(mandate(each, "yes")).toBeVisible(SLOW);
+      });
+      await mandate(page, "yes").click();
       await expect(startChat(page)).toBeVisible(SLOW);
+      expect(levels, "one yes gives the whole company full access").toEqual([
+        { json: { scope: { botId: null, team: null }, level: "full" } },
+      ]);
+      await page.unroute(LEVEL);
       expect(saves).toHaveLength(1);
       expect((await started).postDataJSON(), "the Bot still leads the setup").toEqual({
         json: { purpose: null },
@@ -359,7 +380,10 @@ test.describe("a new installation", () => {
       await page.keyboard.press("Tab");
       await expect(page.locator("#welcome-purpose-personal")).toBeFocused();
       await page.keyboard.press("Enter");
+      await page.route(LEVEL, () => expect.soft(false, "a no changes no level").toBe(true));
+      await mandate(page, "no").click();
       await expect(page.locator('main [role="alert"]')).toBeVisible(SLOW);
+      await page.unroute(LEVEL);
       await page.locator('main [role="alert"] button').click();
       await expect(startChat(page)).toBeVisible(SLOW);
       expect(saves).toHaveLength(1);

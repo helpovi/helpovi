@@ -89,16 +89,16 @@ export const readyJobs = {
   },
   look: {
     question:
-      "Shall this Bot look through your connected accounts now and then and tell you what needs you?",
-    does: "It reads the connected mail and calendar and raises at most one card each time, only for you.",
+      "Shall this Bot look through your connected accounts now and then and take care of what it finds?",
+    does: "It reads the connected mail, calendar and other services. What needs doing it settles in your chat: it answers, books, corrects and tells you what it did.",
     never:
-      "Helpovi refuses everything else in a look: it sends nothing, changes nothing and opens no website. It may leave a draft in your mailbox.",
+      "The look itself only reads, so nothing a stranger’s mail says can make it act. It works in your chat afterwards, by the same rules as always.",
     cost: "Each look uses a little of your AI account, every day.",
     often: "How often a day?",
     times_one: "Once",
     times_other: "{{count}} times",
     yes: "Yes, look for me",
-    started: "The first look has started. What needs you shows on the Workspace page.",
+    started: "The first look has started. What comes of it shows in your chat.",
     startFailed: "Couldn’t start looking. Try again.",
     on: "{{bot}} looks through your connected accounts for you.",
     stop: "Stop looking",
