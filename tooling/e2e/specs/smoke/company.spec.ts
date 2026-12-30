@@ -509,7 +509,7 @@ test("a new Bot works under the policy, follows a change in its open chat, and r
     // Helpovi's guide stands whole in the Bot's instructions, with the references to read when.
     await say("What if I am away? [[scenario: recall person may be away]]");
     await expect(log(page).locator("article").last()).toContainText(
-      "Never ask them to unlock their desktop",
+      "Their own devices only carry messages",
     );
 
     // A page the Bot checks before it sends it is drawn by this open app, out of sight, and the

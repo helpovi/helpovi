@@ -222,7 +222,8 @@ export async function startStack(options: StackOptions): Promise<Stack> {
         HELPOVI_OWNER_CODE: ownerCode,
         BETTER_AUTH_URL: server,
         CORS_ORIGIN: web,
-        ...(options.alsoAt ? { TRUSTED_ORIGINS: options.alsoAt } : {}),
+        // Always set, or the addresses in the developer's own .env would reach the stack.
+        TRUSTED_ORIGINS: options.alsoAt ?? web,
         HERMES_HOME: devHermesHome,
         HERMES_GATEWAY_LOCK_DIR: devHermesLocks,
         HELPOVI_WORKSPACE: workspace,
