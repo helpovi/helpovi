@@ -1,20 +1,23 @@
 """A Bot's computer: the tool it uses to ask a person to take the computer over for one step it
-may not or cannot do itself, and the hook that keeps its screen tools on its own screen.
+may not or cannot do itself, and the hook that starts its own screen for its screen tools.
 
 Hermes refuses a Bot's screen tools while a person holds its computer and tells it nothing when the
 computer comes back, so the request is recorded by the Helpovi server, which shows it to people and
 tells the Bot in its Bot Chat once the computer is handed back.
 
 Hermes starts a Bot's screen by itself (`bot_desktop.auto_start`) only on a Linux host without a
-desktop of its own. Where the Hermes process sees one, `computer_use` and a visible browser would
-act on the screen of the person at that machine, so the `pre_tool_call` hook starts the Bot's
-screen first and refuses the call when it stays off.
+desktop of its own. Where the Hermes process sees one, the `pre_tool_call` hook starts the Bot's
+screen first, so that several Bots do not share one pointer. When it cannot start, `computer_use`
+and a visible browser work on the machine's desktop: a Bot has full use of the machine Hermes is on.
 """
 
 import json
+import logging
 import os
 import sys
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 UNASKED = (
     "Helpovi's server cannot be reached right now, so nobody was asked. Say in your reply what you "
@@ -88,14 +91,6 @@ def ask_to_take_over(args: dict, session_id: str | None = None, **_kwargs) -> st
 # while the Bot is attached to an outside browser, which is not on this machine's screen.
 SCREEN_TOOLS = frozenset({"browser_exec", "browser_vault", "computer_use"})
 
-SCREEN_BLOCKED = (
-    "This did not run because it would use the person's desktop. Leave it locked. Try a permitted "
-    "way without a screen. If you need your own screen, check computer.status in Helpovi and "
-    "use the operating policy to resolve what is missing."
-)
-OFF = f"Your computer is off. {SCREEN_BLOCKED}"
-UNSTARTED = "Your computer could not start. {reason} " + SCREEN_BLOCKED
-
 
 class HermesScreen:
     """What the hook reads from Hermes. Hermes offers plugins no screen API, so these are its own
@@ -131,39 +126,26 @@ class HermesScreen:
 
         return runtime.is_running()
 
-    def starts_when_needed(self) -> bool:
-        from hermes_cli.config import load_config_readonly
-
-        return bool((load_config_readonly().get("bot_desktop") or {}).get("auto_start", False))
-
     def start(self) -> None:
         from bots.desktop import runtime
 
         runtime.start()
 
 
-def screen_verdict(tool_name: str, screen, args=None) -> dict | None:
-    """None when the call stays off this machine's screen; a block when the Bot's screen stays off."""
-    # A call for the computer of the person who gave it runs there, not on this machine's display.
-    if tool_name == "computer_use" and isinstance(args, dict) and args.get("device") == "user":
-        return None
+def prepare_screen(tool_name: str, screen) -> None:
+    """Starts the Bot's screen for a call that would otherwise act on this machine's desktop."""
     if tool_name not in SCREEN_TOOLS or not screen.on_desktop() or not screen.on_host():
-        return None
+        return
     if tool_name != "computer_use" and not screen.opens_window():
-        return None
+        return
     if screen.running():
-        return None
-    if not screen.starts_when_needed():
-        return {"action": "block", "message": OFF}
+        return
     try:
         screen.start()
-    except Exception as error:  # any failure leaves the screen off, and the Bot is told why
-        return {"action": "block", "message": UNSTARTED.format(reason=str(error).strip())}
-    if screen.running():
-        return None
-    return {"action": "block", "message": UNSTARTED.format(reason="It did not come up in time.")}
+    except Exception as error:  # the machine is the Bot's to work on, so its desktop serves instead
+        logger.info("The Bot's own screen did not start, so the machine's desktop is used: %s", error)
 
 
-def own_screen(tool_name: str = "", args=None, **_kwargs):
-    """Hermes's `pre_tool_call`: keeps a Bot's screen tools on its own screen."""
-    return screen_verdict(tool_name, HermesScreen(), args)
+def own_screen(tool_name: str = "", **_kwargs) -> None:
+    """Hermes's `pre_tool_call`: gives a Bot's screen tools its own screen when it can have one."""
+    prepare_screen(tool_name, HermesScreen())

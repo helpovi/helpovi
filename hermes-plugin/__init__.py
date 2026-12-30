@@ -160,7 +160,7 @@ def register(ctx):
     # While the workspace keeps Bots on their own computer, nothing they call runs on another one.
     ctx.register_hook("pre_llm_call", work_place.tell)
     ctx.register_hook("pre_tool_call", work_place.gate)
-    # A Bot's browser and screen tools act on its own screen, never on the desktop of the machine.
+    # A Bot's browser and screen tools get its own screen, or the machine's desktop when it has none.
     ctx.register_hook("pre_tool_call", computer.own_screen)
     # A sign-out a person asked for while the browser was off is done before the Bot sees a page again.
     ctx.register_hook("pre_tool_call", sign_ins.gate)

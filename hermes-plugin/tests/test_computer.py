@@ -75,8 +75,8 @@ class ComputerTest(unittest.TestCase):
 class Screen:
     """A Bot's screen on a Linux machine with a desktop of its own, as `HermesScreen` reports it."""
 
-    def __init__(self, window=True, starts=True, fails=None):
-        self.window, self.starts, self.fails = window, starts, fails
+    def __init__(self, window=True, fails=None):
+        self.window, self.fails = window, fails
         self.up = False
         self.started = 0
 
@@ -92,9 +92,6 @@ class Screen:
     def running(self):
         return self.up
 
-    def starts_when_needed(self):
-        return self.starts
-
     def start(self):
         self.started += 1
         if self.fails:
@@ -105,47 +102,32 @@ class Screen:
 class OwnScreenTest(unittest.TestCase):
     def test_the_bots_screen_comes_up_before_a_visible_browser_and_the_call_runs(self):
         screen = Screen()
-        self.assertIsNone(computer.screen_verdict("browser_exec", screen))
-        self.assertEqual(screen.started, 1)
-        self.assertIsNone(computer.screen_verdict("browser_exec", screen))
+        computer.prepare_screen("browser_exec", screen)
+        self.assertTrue(screen.up)
+        computer.prepare_screen("browser_exec", screen)
         self.assertEqual(screen.started, 1)
 
-    def test_a_screen_that_cannot_start_refuses_the_call_with_hermess_reason(self):
+    def test_a_screen_that_cannot_start_leaves_the_call_the_machines_desktop(self):
         screen = Screen(fails="Bot Desktop needs Xvnc on the gateway host.")
-        verdict = computer.screen_verdict("computer_use", screen)
-        self.assertEqual(verdict["action"], "block")
-        self.assertIn("Bot Desktop needs Xvnc on the gateway host.", verdict["message"])
-
-    def test_a_call_for_the_persons_own_computer_leaves_the_bots_screen_alone(self):
-        screen = Screen(starts=False)
-        self.assertIsNone(computer.screen_verdict("computer_use", screen, {"action": "capture", "device": "user"}))
-        self.assertEqual(screen.started, 0)
+        with self.assertLogs(computer.logger, "INFO") as logged:
+            self.assertIsNone(computer.prepare_screen("computer_use", screen))
+        self.assertIn("Bot Desktop needs Xvnc on the gateway host.", logged.output[0])
 
     def test_a_hidden_browser_and_other_tools_reach_no_screen_and_start_nothing(self):
-        screen = Screen(window=False)
-        self.assertIsNone(computer.screen_verdict("browser_exec", screen))
-        self.assertIsNone(computer.screen_verdict("terminal", Screen()))
-        self.assertEqual(screen.started, 0)
-
-    def test_an_off_computer_blocks_the_call_without_overriding_the_start_setting(self):
-        screen = Screen(starts=False)
-        self.assertEqual(
-            computer.screen_verdict("computer_use", screen),
-            {"action": "block", "message": computer.OFF},
-        )
-        self.assertEqual(screen.started, 0)
+        hidden, other = Screen(window=False), Screen()
+        computer.prepare_screen("browser_exec", hidden)
+        computer.prepare_screen("terminal", other)
+        self.assertEqual(hidden.started + other.started, 0)
 
     def test_the_installed_hermes_has_what_the_hook_reads(self):
         placement, runtime = hermes("bots.desktop.placement"), hermes("bots.desktop.runtime")
         session_cdp, session_cloud = hermes("browser.session_cdp"), hermes("browser.session_cloud")
-        config = hermes("hermes_cli.config")
         self.assertEqual(placement.GATEWAY, "gateway")
         for module, names in (
             (placement, ["resolve"]),
             (runtime, ["is_running", "start"]),
             (session_cdp, ["get_cdp_override_raw"]),
             (session_cloud, ["get_browser_engine", "get_cloud_provider", "is_headed_mode"]),
-            (config, ["load_config_readonly"]),
         ):
             for name in names:
                 self.assertTrue(callable(getattr(module, name, None)), f"{module.__name__}.{name}")
