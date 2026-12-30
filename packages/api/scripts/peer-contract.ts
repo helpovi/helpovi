@@ -71,10 +71,12 @@ export async function checkPeer(
     try {
       const open = async () => {
         const events = await call(appRouter.bots.events, { botId }, { context, signal });
-        const first = await events.next();
-        assert.equal(first.done, false);
-        assert.equal(first.value?.type, "sync");
-        return events;
+        // What the server itself knows of the Bot comes first; `sync` is the home's own answer.
+        for (;;) {
+          const next = await events.next();
+          assert.ok(!next.done, "the Bot's events ended before its home answered");
+          if (next.value.type === "sync") return events;
+        }
       };
       const [one, two] = await Promise.all([open(), open()]);
       const [a, b] = await Promise.all(
