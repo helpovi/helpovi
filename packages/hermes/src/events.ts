@@ -315,6 +315,7 @@ export const waitsForYes = (result: unknown): boolean =>
 
 const nullishString = z.string().nullish();
 const textPayload = z.object({ text: z.string().nullish() });
+const interimPayload = textPayload.extend({ already_streamed: z.boolean().nullish() });
 const labelSchema = z.object({
   kind: z.string().nullish(),
   app: z.string().nullish(),
@@ -739,6 +740,19 @@ const CHANGED: Record<string, Extract<HermesEvent, { type: "changed" }>["what"]>
   "platforms.changed": "platforms",
   "skills.changed": "skills",
 };
+
+/**
+ * One gateway event as the events it stands for. Some models write what they say between their steps
+ * on a channel of its own, which Hermes sends as one whole `message.interim` instead of deltas.
+ */
+export function normalizeEvents(raw: RawGatewayEvent): HermesEvent[] {
+  const event = normalizeEvent(raw);
+  if (!event) return [];
+  if (raw.type !== "message.interim" || event.type !== "text.break") return [event];
+  const said = interimPayload.safeParse(raw.payload ?? {});
+  if (!said.success || said.data.already_streamed || !said.data.text?.trim()) return [event];
+  return [event, { type: "text.delta", sessionId: event.sessionId, text: said.data.text }, event];
+}
 
 export function normalizeEvent(raw: RawGatewayEvent): HermesEvent | null {
   const sessionId = raw.session_id ?? "";

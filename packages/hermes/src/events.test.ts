@@ -1,7 +1,23 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { clarifyFrom, normalizeEvent, shortArgs } from "./events";
+import { clarifyFrom, normalizeEvent, normalizeEvents, shortArgs } from "./events";
+
+test("words a model says between its steps reach the chat once, streamed before or not", () => {
+  const interim = (already_streamed: boolean) =>
+    normalizeEvents({
+      type: "message.interim",
+      session_id: "s1",
+      payload: { text: "Three first.", already_streamed },
+    });
+  const pause = { type: "text.break", sessionId: "s1" };
+  assert.deepEqual(interim(true), [pause]);
+  assert.deepEqual(interim(false), [
+    pause,
+    { type: "text.delta", sessionId: "s1", text: "Three first." },
+    pause,
+  ]);
+});
 
 test("an answer is read also where Hermes wrote a note to the model after it", () => {
   const result = JSON.stringify({

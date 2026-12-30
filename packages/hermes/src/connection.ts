@@ -47,7 +47,7 @@ import { readConnectionOperation, type ConnectionOperation } from "./connectors"
 import { correctionAuthor, type SaidIntoTurn } from "./corrections";
 import {
   controlSchema,
-  normalizeEvent,
+  normalizeEvents,
   toControl,
   toTodoItems,
   type ControlState,
@@ -2040,8 +2040,7 @@ export class BotConnection {
         }
         return;
       }
-      const event = normalizeEvent(raw);
-      if (event) this.onEvent(event);
+      for (const event of normalizeEvents(raw)) this.onEvent(event);
     });
     gw.on("request", (request) => {
       if (this.client === gw) this.onRequest(request);

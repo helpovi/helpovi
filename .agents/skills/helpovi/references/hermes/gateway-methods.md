@@ -144,6 +144,7 @@ Hermes 1.0.7 gives an approval a queue ID. A prompt carries it as `prompt_id` an
 | `message.start` | `turn.start` (`origin` from `display_kind`) | `turn.start` (`origin`: helpers, command, resume) | a new live turn; a turn Hermes started itself shows a wake line |
 | `message.delta` (text) | `text.delta` | `text` | appended to the current paragraph |
 | `message.delta` (null text), `message.interim` | `text.break` | `text.break` | the next text starts a new paragraph |
+| `message.interim` with `already_streamed: false` (what a model says between its steps on a channel of its own; `session.transcript` keeps it in `display_commentary`) | `text.break`, `text.delta`, `text.break` (`normalizeEvents`) | the same three | a paragraph of its own |
 | `reasoning.delta` (the model's own reasoning) | `reasoning.delta` | `reasoning` | a thinking part |
 | `thinking.delta` (spinner text; an hourglass line "… retrying in Ns (attempt n/m)" while Hermes waits on a limit or a busy provider) | `wait` for the wait line only | `status` `waiting` with `until` | the turn's waiting line, cleared when the turn moves |
 | `reasoning.available`, `tool.generating` | `reasoning.full`, `tool.generating` | none | none |

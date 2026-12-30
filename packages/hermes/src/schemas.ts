@@ -252,6 +252,11 @@ const transcriptRowSchema = z.object({
     .array(z.object({ text: z.string().nullish(), app: z.string().nullish() }).passthrough())
     .nullish(),
   reasoning: z.string().nullish(),
+  /** What the model said between its steps, where it writes that on a channel of its own. */
+  display_commentary: z.array(z.string()).nullish(),
+  /** The row's words and thinking without what `display_commentary` holds. */
+  display_content: z.string().nullish(),
+  display_reasoning: z.string().nullish(),
   display_kind: z.string().nullish(),
   display_metadata: z.unknown().optional(),
   compacted_messages: z.number().nullish(),
@@ -265,6 +270,19 @@ function signedRow(row: TranscriptRow): TranscriptRow {
   const read = <T>(text: T) =>
     typeof text === "string" ? labelSigned(text, signed.data.submission_id) : text;
   return { ...row, text: read(row.text), content: read(row.content) };
+}
+
+/** What a model said between its steps reads as the Bot's words, in front of the row's own. */
+function spokenRow(row: TranscriptRow): TranscriptRow {
+  if (row.role !== "assistant" || !row.display_commentary) return row;
+  const own = row.display_content ?? row.text ?? row.content;
+  if (own != null && typeof own !== "string") return row;
+  return {
+    ...row,
+    text: [...row.display_commentary, own ?? ""].filter((part) => part.trim()).join("\n\n"),
+    content: undefined,
+    reasoning: row.display_reasoning ?? row.reasoning,
+  };
 }
 
 /** A context engine's summary reads as the compaction marker Hermes writes for its own. */
@@ -289,7 +307,7 @@ function withoutEngineSummary(row: TranscriptRow): TranscriptRow[] {
 /** The rows of `session.transcript` in the one form every reader sees. */
 export const transcriptRowsSchema = z
   .array(transcriptRowSchema)
-  .transform((rows) => rows.flatMap(withoutEngineSummary).map(signedRow));
+  .transform((rows) => rows.flatMap(withoutEngineSummary).map(signedRow).map(spokenRow));
 
 export const transcriptSchema = z.object({
   rows: transcriptRowsSchema,

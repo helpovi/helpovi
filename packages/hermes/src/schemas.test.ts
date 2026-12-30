@@ -63,6 +63,18 @@ test("entries of two turns, or a turn no person started, name no one", () => {
   assert.equal(turnInput([entry("result", 4, { automation: true })]), null);
 });
 
+test("words a model said between its steps read as the Bot's, not as its thinking", () => {
+  const thinking = "Weigh it.\n\nThree first.";
+  const read = (more: object) =>
+    transcriptRowsSchema
+      .parse([{ role: "assistant", text: "", reasoning: thinking, ...more }])
+      .map(({ text, reasoning }) => [text, reasoning])[0];
+  const apart = { display_commentary: ["Three first."], display_reasoning: "Weigh it." };
+  assert.deepEqual(read(apart), ["Three first.", "Weigh it."]);
+  assert.deepEqual(read({ ...apart, text: "Done." }), ["Three first.\n\nDone.", "Weigh it."]);
+  assert.deepEqual(read({}), ["", thinking]);
+});
+
 test("a context engine's summary reads as a compaction, and a message joined onto it stays", () => {
   const block = (label: string, text: string) =>
     `[${label}]\n${text}\nExpand for details about: lamps\n[Expand for details: lcm_expand(5)]`;
