@@ -184,6 +184,43 @@ test("the owner seats only local profiles and registers the member's exact RoomL
   );
 });
 
+test("a gateway without an address lends no seat, and still owns a room of its own", async () => {
+  const hub = home();
+  const unreachable = { available: false, reason: "not_configured" };
+  hub.bot("ada").call = async (_method, _params, schema) =>
+    schema.parse({
+      ...capabilities,
+      room_link: {
+        enabled: true,
+        profile: "ada",
+        catalog: { ...catalog, link_modes: ["relay"], endpoint: unreachable },
+        endpoint: unreachable,
+      },
+    });
+  const { room_link, driver } = await roomLinkCapabilities(hub, "ada");
+  assert.equal(driver, true);
+  assert.deepEqual(room_link, { enabled: false, reason: "endpoint_required" });
+  await assert.rejects(
+    invitePeer(hub, "ada", scope),
+    (error: unknown) => error instanceof RoomRefusal && error.reason === "room_link_unavailable",
+  );
+});
+
+test("a member whose computer is off leaves the room's state readable", async () => {
+  const hub = home();
+  const route = { room_id: scope.room_id, member_id: scope.member_id, status: "offline" };
+  hub.bot("default").call = async (_method, _params, schema) =>
+    schema.parse({
+      room: { room_id: scope.room_id, name: "Review", created_at: 1, members: [] },
+      driver_status: {
+        working: false,
+        peer_routes: [{ ...route, reason: null, connection_id: null, since: 5, queued: 2 }],
+      },
+    });
+  const state = await roomState(hub, scope.room_id);
+  assert.deepEqual(state.driver_status?.peer_routes, [route]);
+});
+
 test("expired dispatch cannot join but status authority can still revoke this seat", async () => {
   const hub = home();
   const now = Date.now() / 1000;

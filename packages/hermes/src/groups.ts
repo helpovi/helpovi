@@ -121,6 +121,11 @@ export const peerCatalogSchema = z.strictObject({
 export type PeerCatalog = z.infer<typeof peerCatalogSchema>;
 
 const advertised = z.strictObject({ catalog: peerCatalogSchema, endpoint });
+// Since 1.1.2 a gateway with no address still offers its Bots over Hermes's own saved machines, with
+// an endpoint nobody can call. Helpovi joins by address only, so to it such a gateway lends no seat.
+const withoutAddress = z
+  .object({ enabled: z.literal(true), endpoint: z.object({ available: z.literal(false) }) })
+  .transform(() => ({ enabled: false as const, reason: "endpoint_required" as const }));
 const roomLink = z.discriminatedUnion("enabled", [
   advertised.extend({ enabled: z.literal(true), profile: profileName }),
   z.strictObject({
@@ -140,7 +145,7 @@ export const roomLinkCapabilitiesSchema = z
     driver: z.boolean(),
     persistent_process: z.boolean(),
     authority_gateway_id: gatewayId,
-    room_link: roomLink,
+    room_link: z.union([roomLink, withoutAddress]),
     methods: z.array(z.string()),
     features: z.array(z.string()),
     max_log_limit: z.int().positive(),
@@ -339,10 +344,11 @@ const stateSchema = z.object({
       member_activity: z.array(activitySchema).nullish(),
       peer_routes: z
         .array(
-          z.strictObject({
+          z.object({
             room_id: identifier,
             member_id: identifier,
-            status: z.enum(["ready", "unavailable", "needs_reauthorization"]),
+            /** `ready`, or why not: `offline`, `unavailable`, `needs_reauthorization`, … */
+            status: z.string(),
           }),
         )
         .optional(),

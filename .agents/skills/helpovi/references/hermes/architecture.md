@@ -104,7 +104,7 @@ From the installed `user-guide/bot-mode.md` and `user-guide/profiles.md`:
 - Creating or editing a Bot writes `ui_meta['hermes-bots']`, Bot Mode's marker, so from the first such Bot the install is Bot-Mode-managed and `message_agent` reaches its Bot Chats. The development home holds no such Bot unless one was made there and kept.
 - Filing a Bot on a roster section writes `sectionId` and `sectionName` into the same record, so filing alone also makes the install Bot-Mode-managed; taking the Bot off every section removes the record again when nothing else is in it.
 - `BotConnection.setConfig(key, value, "global")` sends no session, which the shared gateway refuses for `reasoning`; `botModels.setBotEffort` names the Bot Chat instead.
-- Cross-home groups use `groups.peer.invite`, `groups.peer.register` and `groups.peer.revoke` over a separately reachable Hermes room route. `groups.discard` drops a peer member's turn that never ran, when the deletion of a group waits for it to stop. Helpovi does not call `groups.attachment.upload` or `groups.attachment.download`.
+- Cross-home groups use `groups.peer.invite`, `groups.peer.register` and `groups.peer.revoke` over a separately reachable Hermes room route. Since 1.1.2 a gateway without such an address answers `groups.capabilities` with a `relay` catalog for Hermes's own saved machines (`groups.peer.seat`), which Helpovi does not use and reads as `endpoint_required`. `groups.discard` drops a peer member's turn that never ran, when the deletion of a group waits for it to stop. Helpovi does not call `groups.attachment.upload` or `groups.attachment.download`.
 
 ## Planned
 
