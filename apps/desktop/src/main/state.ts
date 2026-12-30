@@ -70,7 +70,7 @@ const companiesSchema = z
  * What the shell keeps between launches, in `desktop.json` in the app's data folder: every
  * company's Helpovi the person added, the one last in front, and that company's language for the
  * menus at the next start, whether the app restarts into an update that this computer's Helpovi
- * follows, and when the app locks. No message content is stored. A field that no longer reads is dropped alone.
+ * still has to follow, and when the app locks. No message content is stored. A field that no longer reads is dropped alone.
  */
 const settingsSchema = z.object({
   companies: companiesSchema,

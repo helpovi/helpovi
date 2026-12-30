@@ -26,23 +26,27 @@ export function updateOffer(status: UpdateStatus | null): UpdateOffer | null {
 }
 
 /**
- * What installing the offered update does, with "Update now" and "Later". Once the install starts
- * the page goes away (the app restarts, or the window turns to the installer page), so the button
- * stays busy; it comes back only when there was nothing to install or the install did not start.
+ * What installing the offered update does, with "Update now" and "Later". Once the install starts,
+ * from here or from the app's menu (`installing`), the sheet says that it runs until the page goes
+ * away with the restart; the buttons come back only when there was nothing to install or the
+ * install did not start.
  * It lives at the end of the body: inside the rail it would take the rail's dark palette in either
  * theme.
  */
 export function UpdateSheet({
   offer,
+  installing = false,
   open,
   onOpenChange,
 }: {
   offer: UpdateOffer;
+  installing?: boolean;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
   const { t } = useTranslation();
-  const [pending, setPending] = useState(false);
+  const [asked, setAsked] = useState(false);
+  const pending = asked || installing;
   const [problem, setProblem] = useState<"nothing" | "failed" | null>(null);
   // The server restarts on this update, so Helpovi is away for a while and What's new follows.
   const server = offer.kind === "local" || offer.server;
@@ -53,7 +57,7 @@ export function UpdateSheet({
   };
   const install = async () => {
     if (!installUpdate || pending) return;
-    setPending(true);
+    setAsked(true);
     setProblem(null);
     try {
       if (await installUpdate()) return;
@@ -61,7 +65,7 @@ export function UpdateSheet({
     } catch {
       setProblem("failed");
     }
-    setPending(false);
+    setAsked(false);
   };
 
   return createPortal(
@@ -89,17 +93,27 @@ export function UpdateSheet({
           >
             {t("desktop.updates.install")}
           </Button>
-          <Button variant="quiet" className="w-full" onClick={() => change(false)}>
-            {t("desktop.updates.later")}
-          </Button>
+          {pending ? null : (
+            <Button variant="quiet" className="w-full" onClick={() => change(false)}>
+              {t("desktop.updates.later")}
+            </Button>
+          )}
         </div>
       }
     >
       <div data-update-sheet={offer.to} className="space-y-3 text-subhead text-pretty">
-        <p>{offer.kind === "app" ? t("desktop.updates.restart") : t("desktop.updates.local")}</p>
-        {offer.kind === "app" && offer.server ? <p>{t("desktop.updates.server")}</p> : null}
-        {server ? <p>{t("desktop.updates.away")}</p> : null}
-        {server ? <p className="text-ink-2">{t("desktop.updates.whatsNew")}</p> : null}
+        {pending ? (
+          <p role="status" data-update-running="">
+            {t(offer.kind === "app" ? "desktop.updates.updating" : "desktop.updates.updatingLocal")}
+          </p>
+        ) : (
+          <>
+            <p>{t(offer.kind === "app" ? "desktop.updates.restart" : "desktop.updates.local")}</p>
+            {offer.kind === "app" && offer.server ? <p>{t("desktop.updates.server")}</p> : null}
+            {server ? <p>{t("desktop.updates.away")}</p> : null}
+            {server ? <p className="text-ink-2">{t("desktop.updates.whatsNew")}</p> : null}
+          </>
+        )}
         {problem === "failed" ? (
           <Notice tone="danger">{t("desktop.updates.startFailed")}</Notice>
         ) : problem === "nothing" ? (

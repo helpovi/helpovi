@@ -145,6 +145,7 @@ test("an update that waits stands at the rail's foot, before More, and installs 
   await install.click();
   await expect.poll(() => calls(page, "install")).toBe(1);
   await expect(install, "it waits while the app restarts").toHaveAttribute("aria-busy", "true");
+  await expect(sheet(page).locator("[data-update-running]")).toBeVisible();
 
   await capture("desktop-update-phone", async (each) => {
     await asDesktop(each, READY);

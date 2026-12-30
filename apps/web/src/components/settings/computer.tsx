@@ -280,7 +280,14 @@ function UpdateRow({ status }: { status: UpdateStatus }) {
           ) : null
         }
       />
-      {offer ? <UpdateSheet offer={offer} open={sheet} onOpenChange={setSheet} /> : null}
+      {offer ? (
+        <UpdateSheet
+          offer={offer}
+          installing={status.installing}
+          open={sheet}
+          onOpenChange={setSheet}
+        />
+      ) : null}
     </>
   );
 }

@@ -16,6 +16,7 @@ const idle: UpdateStatus = {
   checkedAt: null,
   installed: true,
   local: null,
+  installing: false,
 };
 
 const run = (events: UpdaterEvent[], from = idle) =>
@@ -61,14 +62,16 @@ function fakeUpdater() {
   return { updater: updater as unknown as AppUpdater, emitter, installs };
 }
 
-test("the one click restarts into a downloaded version, else updates this computer's Helpovi", () => {
+test("the one click restarts into a downloaded version, else updates this computer's Helpovi", async () => {
   const { updater, emitter, installs } = fakeUpdater();
   let local: { from: string; to: string } | null = null;
   const told: UpdateStatus[] = [];
+  const prepared = Promise.withResolvers<void>();
   const updates = new AppUpdates(updater, {
     version: "0.0.1",
     installed: () => true,
     local: () => local,
+    prepare: () => prepared.promise,
     changed: (status) => void told.push(status),
   });
   assert.equal(updater.autoInstallOnAppQuit, false, "nothing installs without the click");
@@ -80,6 +83,13 @@ test("the one click restarts into a downloaded version, else updates this comput
   assert.deepEqual(updates.action(false), { app: false, local: false }, "a company elsewhere");
 
   emitter.emit("update-downloaded", { version: "0.0.3" });
+  emitter.emit("error", new Error("offline"));
+  const waiting = updates.read();
+  assert.deepEqual([waiting.phase, waiting.next, waiting.percent], ["downloading", "0.0.3", null]);
+  assert.equal(updates.action(true).app, false, "this computer's Helpovi is not ready for it yet");
+  prepared.reject(new Error("no room"));
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(updates.read().phase, "ready", "the app updates also when the server could not");
   assert.deepEqual(updates.action(true), { app: true, local: true });
   assert.deepEqual(updates.action(false), { app: true, local: false }, "only the app");
   updates.quitAndInstall();
@@ -90,6 +100,7 @@ test("the one click restarts into a downloaded version, else updates this comput
     version: "0.0.1",
     installed: () => false,
     local: () => null,
+    prepare: () => Promise.resolve(),
     changed: () => undefined,
   });
   assert.equal(development.read().supported, false);

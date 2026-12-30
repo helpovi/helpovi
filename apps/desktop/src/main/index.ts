@@ -53,6 +53,7 @@ import {
   type InstallState,
 } from "@helpovi/installer";
 import { trustSystemCertificates } from "@helpovi/installer/certificates";
+import { startPreparing, switchToPrepared, untilPrepared } from "@helpovi/installer/release";
 
 import { autoUpdater, type AppUpdater } from "electron-updater";
 
@@ -149,7 +150,7 @@ import {
   type Origins,
 } from "./navigation.ts";
 import { appName, localHome, quickChatShortcut, showScreenShortcut } from "./identity.ts";
-import { InstallSession, runFlow } from "./installer.ts";
+import { asTerminal, InstallSession, runFlow } from "./installer.ts";
 import { NewWindows } from "./new-windows.ts";
 import { handOver } from "./newest-copy.ts";
 import { copiesRoot, openFile, removeOldCopies } from "./open-file.ts";
@@ -1362,23 +1363,55 @@ function tellUpdate(to?: Slot): void {
   }
 }
 
+/** Has this computer's Helpovi get the channel's newest version ready beside the running one. */
+async function prepareLocal(): Promise<void> {
+  const home = localHome(app.isPackaged);
+  await asTerminal();
+  await startPreparing(home);
+  await untilPrepared(home);
+}
+
+/** Switches this computer's Helpovi to the version that is ready, if one is. */
+async function switchLocal(): Promise<"switched" | "failed" | "unready"> {
+  try {
+    await asTerminal();
+    return await switchToPrepared(localHome(app.isPackaged));
+  } catch (error) {
+    console.error("Helpovi: this computer's Helpovi did not switch:", error);
+    return "unready";
+  }
+}
+
 /**
- * The person's one click. A downloaded version of the app restarts into itself, and the new app
- * updates this computer's Helpovi as it starts; with the app current, this computer's Helpovi
- * updates now, on its window's installer page. `from` is the page that asks, null for the menu: a
- * company elsewhere restarts the app and nothing more.
+ * The person's one click. This computer's Helpovi switches first, to the version it has ready, and
+ * then a downloaded version of the app restarts into itself. A Helpovi that had none ready, as one
+ * that needs a newer Hermes, updates on its window's installer page, from the package the app
+ * carries. `from` is the page that asks, null for the menu: a company elsewhere restarts the app
+ * and nothing more.
  */
 function installUpdate(from: Slot | null): boolean {
   const action = updates.action(from === null || onThisComputer(from.id));
+  if (!action.app && !action.local) return false;
+  if (!updates.read().installing) void carryOutUpdate(action);
+  return true;
+}
+
+async function carryOutUpdate(action: { app: boolean; local: boolean }): Promise<void> {
+  updates.setInstalling(true);
+  const end = action.local ? await switchLocal() : null;
   if (action.app) {
-    if (action.local) settings.update({ updateLocal: true });
+    // One that failed went back by itself; the new app offers it again rather than repeating it.
+    if (end === "unready") settings.update({ updateLocal: true });
     // Windows that hide on close would keep the app from quitting for the installer.
     quitting = true;
     updates.quitAndInstall();
-    return true;
+    return;
   }
-  if (action.local) runOnComputer("update");
-  return action.local;
+  updates.setInstalling(false);
+  updates.refreshLocal();
+  if (end !== "switched") return runOnComputer("update");
+  for (const slot of slots.values())
+    if (live(slot) && onThisComputer(slot.id)) slot.window.webContents.reload();
 }
 
 /** What Helpovi this is, and the way back to normal drawing while the slower one is on. */
@@ -2588,6 +2621,7 @@ async function start(): Promise<void> {
     version: app.getVersion(),
     installed: () => localInstall() !== null,
     local: () => pendingUpdate(localHome(app.isPackaged), bundledPackage()),
+    prepare: prepareLocal,
     changed: (status) => {
       tellUpdate();
       if (menuUpdateOf(status) !== menuUpdate) showMenus();
@@ -2639,7 +2673,8 @@ async function start(): Promise<void> {
   pendingLink = null;
   if (link) handleLink(link);
   else if (!front) addCompany();
-  // The app restarted into the update the person asked for: this computer's Helpovi follows it.
+  // The app restarted into the update the person asked for, and this computer's Helpovi had none
+  // ready to switch to before: it follows now.
   if (stored.updateLocal) {
     settings.update({ updateLocal: undefined });
     if (updates.read().local) runOnComputer("update");

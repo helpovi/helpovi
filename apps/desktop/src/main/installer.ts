@@ -237,6 +237,9 @@ export interface FlowContext {
 
 let loginShell: Promise<void> | null = null;
 
+/** Finds programs as a terminal would from here on; asks the login shell once. */
+export const asTerminal = (): Promise<void> => (loginShell ??= adoptLoginShell());
+
 /**
  * Runs `flow` on `session` and ends it: true when it finished, which for `onboard` means an
  * installation now answers and for `repair` that it reaches its Hermes.
@@ -252,7 +255,7 @@ export async function runFlow(
   let message: string | null = null;
   try {
     // Every flow finds programs as a terminal would, and writes that PATH for the server.
-    await (loginShell ??= adoptLoginShell());
+    await asTerminal();
     switch (flow) {
       case "onboard": {
         const done = await onboard(ui, {

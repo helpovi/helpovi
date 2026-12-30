@@ -57,9 +57,11 @@ export const desktop = {
     readyTitle: "Helpovi {{version}} is ready",
     localTitle: "Update this computer's Helpovi",
     versions: "From {{from}} to {{to}}",
-    restart: "The app closes, installs the new version and opens again.",
+    restart: "The new version is downloaded. The app closes and opens again with it.",
     server:
-      "Then it updates the Helpovi on this computer. It saves the data first, and if the new version does not start, it goes back to the current one by itself.",
+      "The Helpovi on this computer is updated too. The update saves the data first, and if the new version does not start, it goes back to the current one by itself.",
+    updating: "Updating Helpovi. The app closes and opens again by itself.",
+    updatingLocal: "Updating the Helpovi on this computer. This page comes back by itself.",
     local:
       "The Helpovi on this computer runs an older version than this app. The update saves the data first, and if the new version does not start, it goes back to the current one by itself.",
     away: "Helpovi is away for a minute or so while it restarts. Bots keep the work they are doing.",

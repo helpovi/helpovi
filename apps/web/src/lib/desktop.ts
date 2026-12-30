@@ -126,9 +126,11 @@ export interface UpdateStatus {
   percent: number | null;
   /** When the last check ended, in milliseconds since the epoch. */
   checkedAt: number | null;
-  /** A Helpovi server is installed on this computer; the app updates it right after it restarts. */
+  /** A Helpovi server is installed on this computer; the update of the app brings it along. */
   installed: boolean;
   local: { from: string; to: string } | null;
+  /** The click is being carried out, from whichever window. Absent in an app from before it. */
+  installing?: boolean;
 }
 
 /** `cancelled`: the person let it be, or the app has said what is in the way. */
@@ -223,9 +225,8 @@ export interface DesktopBridge {
   /** A picture that shortcut took for this page, once. Returns the stop. */
   onPicture?(listener: (png: Uint8Array) => void): () => void;
   /**
-   * Installs what waits: a `ready` update quits, installs and reopens the app; with only `local`
-   * the window turns to the installer page updating this computer's Helpovi. False when there
-   * was nothing to install.
+   * Installs what waits: this computer's Helpovi switches to the new version, and a `ready` update
+   * of the app quits, installs and reopens it. False when there was nothing to install.
    */
   installUpdate(): Promise<boolean>;
   /** Returns the stop. */

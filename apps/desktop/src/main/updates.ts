@@ -1,9 +1,10 @@
 /**
  * The app's own updates from the release channel (the GitHub releases `build.publish` names in
  * package.json, through electron-updater): it asks at start and every few hours, downloads a newer
- * version in the background, checked against the channel's checksum, and installs it only when the
- * person asks. The same status tells the pages when this computer's Helpovi runs an older build
- * than the one the app carries, which the app's installer page then updates.
+ * version in the background, checked against the channel's checksum, has this computer's Helpovi get
+ * the same version ready beside the running one, and installs only when the person asks. The same
+ * status tells the pages when this computer's Helpovi runs an older build than the one the app
+ * carries.
  */
 import type { AppUpdater } from "electron-updater";
 
@@ -64,6 +65,8 @@ interface AppUpdatesOptions {
   installed(): boolean;
   /** This computer's Helpovi when it runs an older build than the app carries. */
   local(): { from: string; to: string } | null;
+  /** Gets this computer's Helpovi ready for the version; ends also when it could not. */
+  prepare(): Promise<void>;
   changed(status: UpdateStatus): void;
 }
 
@@ -73,6 +76,8 @@ type CheckResult = "latest" | "found" | "failed" | "unsupported";
 export class AppUpdates {
   private status: UpdateStatus;
   private timer: NodeJS.Timeout | null = null;
+  /** The downloaded version this computer's Helpovi still gets ready for. */
+  private preparing: string | null = null;
 
   /** `updater` is null where this copy cannot update itself: a development run or an unsupported package. */
   constructor(
@@ -88,6 +93,7 @@ export class AppUpdates {
       checkedAt: null,
       installed: options.installed(),
       local: options.local(),
+      installing: false,
     };
     if (!updater) return;
     // Downloads in the background, checked against the channel's checksum; installs only on the
@@ -103,9 +109,7 @@ export class AppUpdates {
     updater.on("download-progress", (progress) =>
       this.apply({ type: "progress", percent: progress.percent }),
     );
-    updater.on("update-downloaded", (info) =>
-      this.apply({ type: "downloaded", version: info.version }),
-    );
+    updater.on("update-downloaded", (info) => void this.downloaded(info.version));
     updater.on("error", () => this.apply({ type: "error" }));
   }
 
@@ -142,7 +146,7 @@ export class AppUpdates {
 
   /**
    * What the person's one click does: `app` when the app's own update is downloaded (the caller
-   * quits and installs it), `local` when this computer's Helpovi updates, after the app or alone.
+   * quits and installs it), `local` when this computer's Helpovi updates, with the app or alone.
    * `here` is false for the page of a company elsewhere, which has no say over this computer's.
    */
   action(here: boolean): { app: boolean; local: boolean } {
@@ -151,12 +155,32 @@ export class AppUpdates {
     return { app, local: here && behind };
   }
 
+  /** Tells the pages that the person's click is being carried out, or no longer is. */
+  setInstalling(installing: boolean): void {
+    this.set({ ...this.status, installing });
+  }
+
   /** Quits, installs the downloaded version and starts it again. */
   quitAndInstall(): void {
     this.updater?.quitAndInstall(true, true);
   }
 
+  /** Offers the downloaded version once this computer's Helpovi can switch to it as well. */
+  private async downloaded(version: string): Promise<void> {
+    if (this.preparing) return;
+    const known = this.status.phase === "ready" && this.status.next === version;
+    if (!known && this.options.installed()) {
+      this.set({ ...this.status, phase: "downloading", next: version, percent: null });
+      this.preparing = version;
+      await this.options.prepare().catch(() => undefined);
+      this.preparing = null;
+    }
+    this.apply({ type: "downloaded", version });
+  }
+
   private apply(event: UpdaterEvent): void {
+    // A later check says nothing new of a version that is already here.
+    if (this.preparing) return;
     this.set(nextStatus(this.status, event, Date.now()));
   }
 

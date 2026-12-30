@@ -55,9 +55,11 @@ export const desktop: Catalog["desktop"] = {
     readyTitle: "Helpovi {{version}} hazır",
     localTitle: "Bu bilgisayardaki Helpovi’yi güncelle",
     versions: "{{from}} sürümünden {{to}} sürümüne",
-    restart: "Uygulama kapanır, yeni sürümü kurar ve yeniden açılır.",
+    restart: "Yeni sürüm indirildi. Uygulama kapanır ve yeni sürümle yeniden açılır.",
     server:
-      "Ardından bu bilgisayardaki Helpovi’yi günceller. Önce verileri yedekler; yeni sürüm açılmazsa kendiliğinden şimdiki sürüme döner.",
+      "Bu bilgisayardaki Helpovi de güncellenir. Güncelleme önce verileri yedekler; yeni sürüm açılmazsa kendiliğinden şimdiki sürüme döner.",
+    updating: "Helpovi güncelleniyor. Uygulama kendiliğinden kapanıp yeniden açılır.",
+    updatingLocal: "Bu bilgisayardaki Helpovi güncelleniyor. Bu sayfa kendiliğinden geri gelir.",
     local:
       "Bu bilgisayardaki Helpovi, bu uygulamadan daha eski bir sürümle çalışıyor. Güncelleme önce verileri yedekler; yeni sürüm açılmazsa kendiliğinden şimdiki sürüme döner.",
     away: "Helpovi yeniden başlarken bir dakika kadar kapalı kalır. Bot’lar ellerindeki işi sürdürür.",

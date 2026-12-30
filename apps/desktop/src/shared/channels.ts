@@ -175,7 +175,8 @@ export interface CompanyChoice {
 }
 
 /**
- * Where the app's own update stands: `checking` the channel, `downloading` the version it found,
+ * Where the app's own update stands: `checking` the channel, `downloading` the version it found
+ * (without a percentage while this computer's Helpovi gets it ready too),
  * `ready` to install it with the person's click, `failed` at the last check, else `idle`.
  */
 export type UpdatePhase = "idle" | "checking" | "downloading" | "ready" | "failed";
@@ -201,6 +202,8 @@ export interface UpdateStatus {
   /** Whether a Helpovi is installed on this computer, which an update of the app updates next. */
   installed: boolean;
   local: { from: string; to: string } | null;
+  /** The person's click is being carried out: this computer's Helpovi switches, or the app closes. */
+  installing: boolean;
 }
 
 const ROLES: ReadonlySet<unknown> = new Set(["app", "aside", "setup", "frame", "none"]);
@@ -227,6 +230,7 @@ export function isUpdateStatus(value: unknown): value is UpdateStatus {
     numberOrNull(status.percent) &&
     numberOrNull(status.checkedAt) &&
     typeof status.installed === "boolean" &&
+    typeof status.installing === "boolean" &&
     (local === null ||
       (typeof local === "object" && typeof local.from === "string" && typeof local.to === "string"))
   );
