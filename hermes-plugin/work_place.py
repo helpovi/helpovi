@@ -62,6 +62,9 @@ def rule(root: Path) -> str:
     except FileNotFoundError:
         return WORKSPACE
     value = record.get("value") if isinstance(record, dict) else None
+    # Servers up to 0.1.1 wrote `people` for no rule, and it stands until the updated one writes again.
+    if value == "people":
+        return WORKSPACE
     if value not in (WORKSPACE, OWN):
         raise ValueError("Unknown rule on where Bots work")
     return value

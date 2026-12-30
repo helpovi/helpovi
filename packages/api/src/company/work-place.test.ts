@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
+import { workPlace } from "@helpovi/db/schema/company";
 import { createTestDatabase } from "@helpovi/db/testing";
 import { HermesHub } from "@helpovi/hermes";
 import { HERMES_MIN_VERSION } from "@helpovi/hermes/install";
@@ -217,6 +218,27 @@ test("a server that starts ends no rule but its own, and an owner may end anothe
   const [change] = (await call(companyRouter.audit, {}, { context })).entries;
   assert.ok(change?.subject === "workPlace" && !change.undoable);
   assert.deepEqual([change.before, change.after], ["one", "workspace"]);
+});
+
+test("what a server up to 0.1.1 left is no rule, unless it was the strict one", async (t) => {
+  const { db, home, context, file, turnOn } = await workspace(t);
+  await turnOn();
+  await db.update(workPlace).set({ value: "people" as "workspace" });
+  const other = await another(t, home);
+  for (const left of [
+    { value: "people", by: {} },
+    { value: "workspace", by: { a: "workspace" } },
+  ]) {
+    writeFileSync(join(home, "helpovi", "work-place.json"), JSON.stringify(left));
+    const { value, onHermes, others } = await call(companyRouter.workPlace, undefined, { context });
+    assert.deepEqual([value, onHermes, others], ["workspace", true, null]);
+    await other.start();
+    assert.deepEqual(file(), { value: "workspace", by: {} });
+  }
+  const strict = { value: "one", by: { a: "one", b: "workspace" } };
+  writeFileSync(join(home, "helpovi", "work-place.json"), JSON.stringify(strict));
+  await other.start();
+  assert.deepEqual(file(), { value: "one", by: { a: "one" } });
 });
 
 test("a rule Hermes no longer has never reads as held, and the server with the channel puts it back", async (t) => {

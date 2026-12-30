@@ -55,7 +55,7 @@ class WorkPlaceTest(unittest.TestCase):
     def test_without_the_rule_only_a_persons_device_is_refused_and_what_cannot_be_read_is(self):
         from agent.delegation_context import delegated_child_context
 
-        for off in ('{"value": "workspace"}', None):
+        for off in ('{"value": "workspace"}', '{"value": "people", "by": {}}', None):
             self.rule(off) if off else (self.root / "helpovi" / work_place.RULE_FILE).unlink()
             for tool, args, place in (
                 ("terminal", {"command": "ls"}, "ssh"),

@@ -42,7 +42,8 @@ export async function readWorkPlace(db: Reader): Promise<Omit<WorkPlace, "others
     .where(eq(workPlace.id, ID))
     .limit(1);
   return {
-    value: row?.rule.value ?? "workspace",
+    // Releases up to 0.1.1 stored `people` for no rule.
+    value: row?.rule.value === "one" ? "one" : "workspace",
     updatedAt: row?.rule.updatedAt.getTime() ?? null,
     updatedBy: row?.by ?? null,
   };
@@ -70,9 +71,18 @@ const RULE_FILE = "work-place.json";
 /** Stands for a rule whose installation the file does not say, one that cannot be read included. */
 const UNTOLD = "unknown";
 type Holders = Record<string, "one">;
+// Every server up to 0.1.1 wrote `people` at its start for no rule, and could hold `workspace` for
+// itself. Read as unknown, such a file would keep every Bot of an updated installation on one computer.
 const ruleFile = z.object({
-  value: workPlaceValueSchema,
-  by: z.record(z.string().min(1), z.literal("one")).catch({}),
+  value: z.enum(["people", ...workPlaceValueSchema.options]),
+  by: z
+    .record(z.string().min(1), workPlaceValueSchema)
+    .transform((by): Holders =>
+      Object.fromEntries(
+        Object.entries(by).flatMap(([id, value]) => (value === "one" ? [[id, value]] : [])),
+      ),
+    )
+    .catch({}),
 });
 
 /** The rule that holds where all of `holders` have theirs. */
@@ -90,7 +100,7 @@ async function holdersOf(hub: HermesHub): Promise<Holders> {
   }
   try {
     const { value, by } = ruleFile.parse(JSON.parse(text));
-    if (value === "workspace") return {};
+    if (value !== "one") return {};
     // Whoever wrote the value by hand with no holder may have meant it, so the rule holds.
     return strictest(by) === value ? by : { [UNTOLD]: value };
   } catch {
