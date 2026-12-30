@@ -6,9 +6,12 @@ name: Desktop release
 # happens only there. One failing or cancelled build does not cancel the others. The publish job
 # uses the workflow's GITHUB_TOKEN with contents: write. The macOS jobs need the secrets of the
 # environment macos-signing, which only main may use: MAC_CSC_LINK, MAC_CSC_KEY_PASSWORD, APPLE_ID,
-# APPLE_APP_SPECIFIC_PASSWORD and APPLE_TEAM_ID. They fail without them. WIN_CSC_LINK and
-# WIN_CSC_KEY_PASSWORD are optional. Each action is named by its commit, because a tag can move to
-# other code while these jobs hold signing secrets and a writing token.
+# APPLE_APP_SPECIFIC_PASSWORD and APPLE_TEAM_ID. They fail without them. The Windows job signs with
+# Azure Artifact Signing once the environment windows-signing has the variables AZURE_CLIENT_ID,
+# AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID, AZURE_SIGNING_ENDPOINT, AZURE_SIGNING_ACCOUNT,
+# AZURE_SIGNING_PROFILE and WINDOWS_PUBLISHER, none of them a secret; until then its installer is
+# unsigned. Each action is named by its commit, because a tag can move to other code while these
+# jobs may sign and hold a writing token.
 #
 # The `helpovi` package that installed servers update to is not built here. `pnpm release:package`
 # builds and signs it on the maintainer's machine, and a draft release of the version holds both
@@ -100,9 +103,12 @@ jobs:
     name: Build ${{ matrix.name }}
     needs: check
     runs-on: ${{ matrix.os }}
-    # Empty for Windows and Linux, which run in no environment and never see the Mac's certificate.
+    # Each system signs in an environment of its own, so no other job sees the Mac's certificate.
     environment: ${{ matrix.environment }}
     timeout-minutes: 90
+    permissions:
+      contents: read
+      id-token: write
     strategy:
       fail-fast: false
       matrix:
@@ -120,6 +126,7 @@ jobs:
           - name: Windows x64
             os: windows-latest
             artifact: desktop-windows
+            environment: windows-signing
             builder: --win --x64
           - name: Linux x64
             os: ubuntu-latest
@@ -176,14 +183,53 @@ jobs:
           codesign --verify --deep --strict "$app"
           xcrun stapler validate "$app"
           spctl --assess --type execute --verbose=2 "$app"
-      - name: Build the Windows or Linux installers
-        if: runner.os != 'macOS'
+      # No key exists to steal: GitHub proves to Azure that this job runs in windows-signing, and
+      # Azure signs each file with a certificate of a few days.
+      - name: Sign in to the signing service
+        if: runner.os == 'Windows' && vars.AZURE_CLIENT_ID != ''
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Build and sign the Windows installer
+        if: runner.os == 'Windows'
         env:
-          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
-          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          CLIENT: ${{ vars.AZURE_CLIENT_ID }}
+          ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+          PUBLISHER: ${{ vars.WINDOWS_PUBLISHER }}
         run: |
-          [ -n "$WIN_CSC_LINK" ] || unset WIN_CSC_LINK WIN_CSC_KEY_PASSWORD
-          pnpm --filter desktop exec tsx scripts/builder.ts ${{ matrix.builder }} --publish never
+          args=(${{ matrix.builder }} --publish never)
+          if [ -n "$CLIENT" ]; then
+            # GitHub's proof lasts minutes, so the token for signing is taken before the build.
+            az account get-access-token --resource https://codesigning.azure.net --output none
+            args+=("--config.win.azureSignOptions.endpoint=${ENDPOINT:?}")
+            args+=("--config.win.azureSignOptions.codeSigningAccountName=${ACCOUNT:?}")
+            args+=("--config.win.azureSignOptions.certificateProfileName=${PROFILE:?}")
+            args+=("--config.win.azureSignOptions.publisherName=${PUBLISHER:?}")
+          else
+            echo "::warning::windows-signing names no signing account, so the Windows installer is unsigned"
+          fi
+          pnpm --filter desktop exec tsx scripts/builder.ts "${args[@]}"
+      - name: Check the Windows signatures
+        if: runner.os == 'Windows' && vars.AZURE_CLIENT_ID != ''
+        shell: pwsh
+        env:
+          PUBLISHER: ${{ vars.WINDOWS_PUBLISHER }}
+        run: |
+          $files = @(Get-Item apps/desktop/release/*Setup*.exe, apps/desktop/release/win-unpacked/Helpovi.exe)
+          if ($files.Count -ne 2) { throw "Expected the installer and the app, found $($files.Count)" }
+          foreach ($file in $files) {
+            $signature = Get-AuthenticodeSignature $file
+            $name = $signature.SignerCertificate.GetNameInfo("SimpleName", $false)
+            "$($file.Name): $($signature.Status), $name"
+            if ($signature.Status -ne "Valid" -or $name -ne $env:PUBLISHER) { throw "$($file.Name) is not signed by $env:PUBLISHER" }
+          }
+      - name: Build the Linux installers
+        if: runner.os == 'Linux'
+        run: pnpm --filter desktop exec tsx scripts/builder.ts ${{ matrix.builder }} --publish never
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ matrix.artifact }}
