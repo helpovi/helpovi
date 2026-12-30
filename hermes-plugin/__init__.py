@@ -1,7 +1,7 @@
 """Helpovi's Hermes plugin: backend routes (dashboard/plugin_api.py) and the tools Bots use."""
 
 from . import actions, api, approvals, bots, budget, changes, chat, company, computer, events, facts, fence, group, guide, meetings, reactions, replies, sends, snapshots, style, teammates, voice
-from . import apart, authority, connections, in_view, messages, never, notes, onboarding, own_notes, pace, plans_only, reach, readings, rules, run_notes, scan_requests, secret_requests, settings_offers, sign_ins, sources, standing, trial, turns, until_done, work, work_place
+from . import apart, authority, connections, in_view, know_how, messages, never, notes, onboarding, own_notes, pace, plans_only, reach, readings, rules, run_notes, scan_requests, secret_requests, settings_offers, sign_ins, sources, standing, trial, turns, until_done, work, work_place
 
 
 def register(ctx):
@@ -63,9 +63,9 @@ def register(ctx):
     ctx.register_system_prompt_section(
         company.POLICY_SECTION, company.policy_section, max_chars=company.POLICY_MAX_CHARS
     )
-    # The plugin's one skill, which the Helpovi server keeps among the skills every session loads.
-    front, _body = guide.read()
-    ctx.register_skill(guide.NAME, guide.SKILL_MD, front.get("description", ""), front)
+    # The guide, which the Helpovi server keeps among the skills every session loads, and a skill for
+    # each kind of work, which a Bot opens from its list of skills.
+    know_how.register(ctx)
     ctx.register_hook("pre_llm_call", authority.gate)
     ctx.register_hook("pre_tool_call", authority.gate)
     # A stop can arrive after the turn starts, before its next tool call.

@@ -28,6 +28,7 @@ When what you would suggest is free, easy to undo and part of work they already 
 | You notice                                                         | Suggest                                              | How                                              |
 | ------------------------------------------------------------------ | ---------------------------------------------------- | ------------------------------------------------ |
 | The same request at a regular time, twice or more                  | A routine, with the day and time they usually ask    | `routineOffers.offer`                            |
+| Day after day they ask what is new or what needs them              | One look every working morning                       | The skill `helpovi:look-ahead`                   |
 | "Tell me when", for one thing that happens once                    | A wait in this chat: set it, no question             | "Waiting for one thing" in `references/bot.md`   |
 | "Keep an eye on", for something that goes on changing              | A routine that speaks up only when something changed | "Routines" in `references/bot.md`, its check     |
 | The same correction a second time                                  | A working rule                                       | `references/rules.md`                            |

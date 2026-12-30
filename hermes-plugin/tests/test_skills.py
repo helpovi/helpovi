@@ -1,9 +1,9 @@
-"""The plugin's one skill reaches Hermes's skill index whole, and every text that sends a Bot to one
-of its references names a file that is there.
+"""The plugin's skills reach Hermes's skill index whole, and every text that sends a Bot to a skill or
+to one of the guide's references names one that is there.
 
 Helpovi widens a Bot's index lines to 200 characters (`SKILL_INDEX_WIDTH` in packages/hermes), and
 Hermes holds its own skills to the front matter its authoring standard lists
-(`tests/skills/test_authoring_standards.py`); Helpovi's skill meets the same rules.
+(`tests/skills/test_authoring_standards.py`); Helpovi's skills meet the same rules.
 """
 
 import re
@@ -17,17 +17,31 @@ FIELDS = ("name", "description", "version", "author", "license", "platforms")
 
 
 class PluginSkillsTest(unittest.TestCase):
-    def test_the_guide_is_the_one_skill_and_meets_hermes_skill_format(self):
+    def test_every_skill_is_registered_and_meets_hermes_skill_format(self):
         skills = registrations().skills
-        self.assertEqual(set(skills), {"guide"})
-        path, description, front = skills["guide"]
-        self.assertEqual(path, GUIDE / "SKILL.md")
-        self.assertEqual([field for field in FIELDS if field not in front], [])
-        self.assertEqual(front["name"], "guide")
-        self.assertTrue(front["metadata"]["hermes"]["tags"])
-        self.assertEqual(description, front["description"])
-        self.assertLessEqual(len(description), INDEX_LINE_MAX)
-        self.assertTrue(description.endswith("."))
+        self.assertEqual(set(skills), {path.name for path in GUIDE.parent.iterdir() if path.is_dir()})
+        self.assertIn("guide", skills)
+        for name, (path, description, front) in skills.items():
+            with self.subTest(name):
+                self.assertEqual(path, GUIDE.parent / name / "SKILL.md")
+                self.assertEqual([field for field in FIELDS if field not in front], [])
+                self.assertEqual(front["name"], name)
+                self.assertTrue(front["metadata"]["hermes"]["tags"])
+                self.assertEqual(description, front["description"])
+                self.assertLessEqual(len(description), INDEX_LINE_MAX)
+                self.assertTrue(description.endswith("."))
+
+    def test_the_guide_names_every_skill_and_a_skill_names_only_what_is_there(self):
+        skills = {name: path.read_text("utf-8") for name, (path, *_rest) in registrations().skills.items()}
+        known = {name: set(re.findall(r"`helpovi:([\w-]+)`", text)) for name, text in skills.items()}
+        self.assertEqual(known["guide"] | {"guide"}, set(skills))
+        for name in set(skills) - {"guide"}:
+            with self.subTest(name):
+                self.assertEqual(sorted(known[name] - set(skills)), [])
+                # A skill has no references of its own, so it says whose file it sends a Bot to.
+                for reference, owner in re.findall(r"`(references/[\w-]+\.md)`( of `helpovi:guide`)?", skills[name]):
+                    self.assertTrue(owner, reference)
+                    self.assertTrue((GUIDE / reference).is_file(), reference)
 
     def test_every_reference_a_text_names_is_there_and_the_guide_lists_each(self):
         # A Bot reads a reference or a widget with skill_view by the path the text gives; a renamed

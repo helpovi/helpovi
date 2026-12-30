@@ -107,7 +107,7 @@ Read the workspace back: `bots.list`, `organization.chart` (each new Bot with it
 
 ## 6. Report
 
-Tell the owner in at most eight lines: who is on the team and what each does, what runs on its own and when, and the closed list of what only they can give, the installation's among it, each with the page where they give it or the card you asked with. Name any step that failed. When the first cards come back to your chat, tell the owner in one message what each Bot did and what it still needs.
+Tell the owner in at most eight lines: who is on the team and what each does, what runs on its own and when, and the closed list of what only they can give, the installation's among it, each with the page where they give it or the card you asked with. Name any step that failed. When the first cards come back to your chat, tell the owner in one message what each Bot did and what it still needs. Once mail, a calendar or a shop is connected and no routine looks through it, offer the daily look of the skill `helpovi:look-ahead` with `routineOffers.offer`.
 
 ## The brand record
 

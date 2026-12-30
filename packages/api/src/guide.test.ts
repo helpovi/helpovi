@@ -8,14 +8,20 @@ import { READ_FIRST } from "./bot-action-lines";
 import { actionsOf, findActions } from "./bot-calls";
 import { appRouter } from "./routers";
 
-// What Helpovi's guide for Bots says, held to the app: a Bot acts on the names it reads there.
+// What Helpovi's guide and skills for Bots say, held to the app: a Bot acts on the names it reads.
 
 const GUIDE = new URL("../../../hermes-plugin/skills/guide/", import.meta.url);
 const ROUTES = new URL("../../../apps/web/src/routeTree.gen.ts", import.meta.url);
 
 const references = readdirSync(new URL("references/", GUIDE)).map((file) => `references/${file}`);
+const skills = readdirSync(new URL("../", GUIDE), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && entry.name !== "guide")
+  .map(({ name }) => `../${name}/SKILL.md`);
 const texts = new Map(
-  ["SKILL.md", ...references].map((path) => [path, readFileSync(new URL(path, GUIDE), "utf8")]),
+  ["SKILL.md", ...references, ...skills].map((path) => [
+    path,
+    readFileSync(new URL(path, GUIDE), "utf8"),
+  ]),
 );
 const catalog = actionsOf(appRouter);
 const runs = (name: string) => "action" in (catalog.get(name) ?? {});

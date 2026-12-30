@@ -1,4 +1,4 @@
-"""Helpovi's guide in every session: the plugin's one skill, which says how to work in Helpovi.
+"""Helpovi's guide in every session: the plugin's skill that says how to work in Helpovi.
 
 Hermes writes the skills a Bot's configuration names (`skills.auto_load`) into a session's system
 prompt, and the Helpovi server keeps `helpovi:guide` among them. A routine's session loads none of
@@ -7,15 +7,11 @@ the guide as it stands, its text is told as a note (notes.py). What a Bot needs 
 work is in the skill's references, which it reads with skill_view.
 """
 
-from pathlib import Path
-
-import hermes_yaml
-
-from . import notes
+from . import know_how, notes
 
 NAME = "guide"
 QUALIFIED = f"helpovi:{NAME}"
-SKILL_MD = Path(__file__).resolve().parent / "skills" / NAME / "SKILL.md"
+SKILL_MD = know_how.FOLDER / NAME / "SKILL.md"
 TAG = "helpovi-guide"
 # The room SKILL.md's text has in one note (notes.NOTE_MAX_CHARS) beside HEAD and the note's tag. The
 # `guide-length` validator reads this number.
@@ -28,10 +24,8 @@ HEAD = (
 
 
 def read() -> tuple[dict, str]:
-    """The skill's front matter, which Hermes shows in its list of skills, and its text."""
-    text = SKILL_MD.read_text(encoding="utf-8")
-    end = text.index("\n---\n", 3)
-    return hermes_yaml.safe_load(text[3:end]) or {}, text[end + len("\n---\n") :].strip()
+    """The guide's front matter and its text."""
+    return know_how.read(SKILL_MD)
 
 
 def telling(in_child=lambda: False):

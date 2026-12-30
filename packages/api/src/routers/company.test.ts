@@ -1165,7 +1165,10 @@ test("the advice setting changes what Bots volunteer without changing how they c
       conduct,
       /choose the best permitted method, do it to the end and check the result/,
     );
+    assert.match(conduct, /any missed opportunity, and act on it/);
     assert.equal(policy, renderPolicy(DEFAULT_POLICY));
+    // Hermes's own mail, meeting and planning skills stop at a draft and wait for an approval.
+    assert.match(policy, /when it stops at a draft or waits for an approval .* take the step/);
     assert.doesNotMatch(policy, /Always name errors/);
     if (advice === "asked") {
       assert.match(conduct, /add no tip, note or other way to do it unless they ask/);
