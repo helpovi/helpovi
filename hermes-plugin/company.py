@@ -119,7 +119,8 @@ ESCALATE = {
         "the card, when the work is a Kanban card). If nobody answers by the deadline, your silence "
         "default applies and you are told the same way, but only for a decision about 'none'. Any "
         "other stays open until a person answers, and until then you act on none of its options. Check find_precedent first: a similar case "
-        "a person already decided is decided and recorded, not escalated."
+        "a person already decided is decided and recorded, not escalated. Never for a step that the "
+        "request, your instruction or a permission already covers, a message to a customer included."
     ),
     "parameters": {
         "type": "object",

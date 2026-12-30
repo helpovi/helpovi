@@ -204,7 +204,7 @@ test("everyone reads the default policy, which fits Hermes's prompt section and 
   assert.doesNotMatch(text, /goals/, "Bots settle a conflict of goals themselves");
   assert.match(text, /\$50\.00/);
   assert.match(text, /record_decision/);
-  assert.match(text, /Nobody has to approve it first/);
+  assert.match(text, /Nobody approves it first/);
 });
 
 test("the company's colour: a palette hue kept from the first read, or a hex of the owner's own, which only the owner changes", async () => {

@@ -117,7 +117,7 @@ const ADVICE_NOTE: Record<Advice, string> = {
   asked:
     "Only when asked: raise no follow-up card, and add no tip, suggestion or other way to do the work, unless somebody asks you for one.",
   matters:
-    "When it matters: bring something up once, in one sentence, when it saves work, cuts a risk or improves a result. Leave taste alone.",
+    "When it matters: bring something up once, in one sentence, when it saves work or improves a result. Leave taste alone.",
   always: "Always: whenever you see something better or worth knowing, bring it up once.",
 };
 
