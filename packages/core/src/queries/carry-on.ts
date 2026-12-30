@@ -44,8 +44,13 @@ export function useCarryOn({
   const byItself = carry.state === "waiting" || carry.state === "running";
   const restarted = carry.reason === "restart";
   const announced = carry.reason === "announced";
+  const unfinished = carry.reason === "unfinished";
   const text = () => {
     if (announced) return t(`chat.carry.announced.${byItself ? "goesOn" : "stopped"}`, { name });
+    if (unfinished) {
+      const how = byItself ? "goesOn" : carry.state === "gaveUp" ? "gaveUp" : "stopped";
+      return t(`chat.carry.unfinished.${how}`, { name });
+    }
     if (restarted) {
       if (byItself) return t("chat.carry.restart.goesOn", { name });
       if (carry.state === "gaveUp") return t("chat.carry.restart.gaveUp", { name });
@@ -61,7 +66,7 @@ export function useCarryOn({
   };
   const action = () => {
     if (byItself) return null;
-    if (carry.state === "gaveUp" && !announced)
+    if (carry.state === "gaveUp" && !announced && !unfinished)
       return t(restarted ? "chat.sendAgain" : "chat.tryAgain");
     return t(ahead === null ? "chat.carry.goOn" : "chat.carry.goOnThen");
   };
@@ -73,7 +78,7 @@ export function useCarryOn({
     ending:
       carry.state === "running"
         ? null
-        : t(byItself && (restarted || announced) ? "chat.stop" : "chat.carry.end"),
+        : t(byItself && (restarted || announced || unfinished) ? "chat.stop" : "chat.carry.end"),
     /** Whether another model is a way out: only for a limit. */
     byModel: carry.reason === "limit",
     decides: manages || carry.by === reader?.id,

@@ -1,7 +1,7 @@
 """Helpovi's Hermes plugin: backend routes (dashboard/plugin_api.py) and the tools Bots use."""
 
-from . import actions, api, approvals, bots, budget, changes, chat, company, computer, events, facts, fence, group, guide, meetings, reactions, replies, sends, snapshots, style, teammates, voice
-from . import apart, authority, connections, messages, never, notes, onboarding, own_notes, pace, plans_only, reach, readings, rules, run_notes, scan_requests, secret_requests, settings_offers, sign_ins, sources, standing, trial, turns, work, work_place
+from . import actions, api, approvals, bots, budget, changes, chat, company, computer, each, events, facts, fence, group, guide, meetings, reactions, replies, sends, snapshots, style, teammates, voice
+from . import apart, authority, connections, in_view, know_how, messages, never, notes, onboarding, own_notes, pace, plans_only, reach, readings, rules, run_notes, scan_requests, secret_requests, settings_offers, sign_ins, sources, standing, trial, turns, until_done, work, work_place
 
 
 def register(ctx):
@@ -41,8 +41,10 @@ def register(ctx):
         (company.RAISE_CARD, company.raise_card),
         (company.UPDATE_DIRECTORY, company.update_directory),
         (replies.CHECK_REPLY, replies.check_reply),
+        (until_done.WORK_UNTIL_DONE, until_done.work_until_done),
     ):
         ctx.register_tool(name=schema["name"], toolset="helpovi", schema=schema, handler=handler)
+    each.register(ctx)
     # Always there: Hermes freezes a conversation's tools, so one that came with a Bot's second person
     # would never reach the conversations it already has.
     ctx.register_tool(
@@ -62,9 +64,9 @@ def register(ctx):
     ctx.register_system_prompt_section(
         company.POLICY_SECTION, company.policy_section, max_chars=company.POLICY_MAX_CHARS
     )
-    # The plugin's one skill, which the Helpovi server keeps among the skills every session loads.
-    front, _body = guide.read()
-    ctx.register_skill(guide.NAME, guide.SKILL_MD, front.get("description", ""), front)
+    # The guide, which the Helpovi server keeps among the skills every session loads, and a skill for
+    # each kind of work, which a Bot opens from its list of skills.
+    know_how.register(ctx)
     ctx.register_hook("pre_llm_call", authority.gate)
     ctx.register_hook("pre_tool_call", authority.gate)
     # A stop can arrive after the turn starts, before its next tool call.
@@ -106,6 +108,8 @@ def register(ctx):
     # What the conversation holds, against which `sends.gate` checks what a send names.
     ctx.register_middleware("llm_request", sources.watch)
     ctx.register_hook("post_compaction", sources.moved)
+    # The tools a Bot uses most go out with their schemas, which Hermes would load on demand.
+    ctx.register_middleware("llm_request", in_view.show)
     # A note that a summary takes out while the turn still runs goes back into the turn's requests.
     ctx.register_middleware("llm_request", notes.keep)
     # A turn that grows long, goes in circles or only checks is asked whether there is a better way.

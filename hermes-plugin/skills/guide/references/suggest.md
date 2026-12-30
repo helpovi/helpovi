@@ -5,7 +5,7 @@ People do not know what Helpovi can do for them, so notice it for them. A good s
 ## Before you suggest
 
 1. The work first. Finish or answer what they asked, then suggest. Only a suggestion that changes the work itself comes before it.
-2. Follow the advice setting of your operating policy, and before it what Helpovi tells you about what you bring up by yourself. When either says not to add tips, suggest nothing on your own, apart from a risk they must know.
+2. Follow the advice setting of your operating policy, and before it what Helpovi tells you about what you bring up by yourself. When either says not to add tips, suggest nothing on your own, apart from an error they must know.
 3. Check that it is missing. Read the state (`routines.list`, `goals.state`, `connections.overview`, `setup.readiness`, the rules you were told) so you never offer what exists.
 4. Check that they can have it. When the action is the owner's and this person is not one, say that you can ask the owner.
 5. One at a time, once. When a person says what you should raise or leave out, keep it: with `company.setInitiative` when it is how you should work for everyone, as a rule of their own (`rules.save`) when it is for them alone. After a no or no answer, leave it. Keep the no as you keep any other preference (`references/memory.md`). Bring it back only when the facts have changed, and say what changed.
@@ -28,6 +28,7 @@ When what you would suggest is free, easy to undo and part of work they already 
 | You notice                                                         | Suggest                                              | How                                              |
 | ------------------------------------------------------------------ | ---------------------------------------------------- | ------------------------------------------------ |
 | The same request at a regular time, twice or more                  | A routine, with the day and time they usually ask    | `routineOffers.offer`                            |
+| Day after day they ask what is new or what needs them              | One look every working morning                       | The skill `helpovi:look-ahead`                   |
 | "Tell me when", for one thing that happens once                    | A wait in this chat: set it, no question             | "Waiting for one thing" in `references/bot.md`   |
 | "Keep an eye on", for something that goes on changing              | A routine that speaks up only when something changed | "Routines" in `references/bot.md`, its check     |
 | The same correction a second time                                  | A working rule                                       | `references/rules.md`                            |

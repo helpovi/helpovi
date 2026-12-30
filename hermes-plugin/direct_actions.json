@@ -1,0 +1,42 @@
+[
+  {
+    "action": "routines.list",
+    "does": "List one Bot's routines (scheduled jobs).",
+    "input": "{botId: string}"
+  },
+  {
+    "action": "files.readText",
+    "does": "Read a text file of the working folder, with the version files.writeText takes.",
+    "input": "{path: string}"
+  },
+  {
+    "action": "organization.chart",
+    "does": "Read the organization chart: who reports to whom and what each Bot keeps.",
+    "input": "{}"
+  },
+  {
+    "action": "bots.list",
+    "does": "List the company's Bots with their names, titles and state.",
+    "input": "{}"
+  },
+  {
+    "action": "board.card",
+    "does": "Read one card (task) with its result, comments and history.",
+    "input": "{id: string}"
+  },
+  {
+    "action": "files.search",
+    "does": "Search the working folder's files by name, or text files by what they say.",
+    "input": "{query: string, inside?: boolean, under?: string}"
+  },
+  {
+    "action": "goals.state",
+    "does": "List the company's goals with their targets, progress, projects and work.",
+    "input": "{}"
+  },
+  {
+    "action": "files.writeText",
+    "does": "Save a text file's new content, with the version files.readText gave.",
+    "input": "{path: string, text: string, version: string}"
+  }
+]

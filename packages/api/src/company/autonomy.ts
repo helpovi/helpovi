@@ -160,7 +160,7 @@ export const restoreAutonomyIn = (
 
 /** What a person still decides for a Bot that works independently. */
 export const STILL_A_PERSONS =
-  "money above the limit or that recurs, a signature or a statement that binds, what could lock or close an account, and what cannot be taken back";
+  "money above the limit or that recurs, a signature or a statement that binds, closing an account or handing it over, and what cannot be taken back, which a message your work needs is not";
 
 /** Whether the Bot's messages to people outside go out without waiting as a draft. */
 export async function sendsAtOnce(db: Database, botId: string): Promise<boolean> {
@@ -170,7 +170,7 @@ export async function sendsAtOnce(db: Database, botId: string): Promise<boolean>
 
 /** What a person still decides for a Bot with full access. */
 export const NEVER_ALONE =
-  "money above the limit or that recurs, a signature or a statement that binds, and what could lock or close an account";
+  "money above the limit or that recurs, a signature or a statement that binds, and closing an account or handing it over";
 
 /** What a level leaves to the Bot of what `escalate` can be about. The rest goes to a person. */
 const LEFT: Record<AutonomyLevel, readonly string[]> = {
@@ -212,5 +212,5 @@ export const AUTONOMY_NOTE: Record<AutonomyLevel, string | null> = {
     "How far you decide alone: you work guided, which narrows the operating policy. What can be undone inside your own work you do without asking. What other people or Bots will notice you first put to the Bot you report to, with `ask_teammate`, and it settles it at once; with no Bot above you, use `escalate`. Spend no money without a person. A message to someone outside waits as a draft until a person sends it. Go on with everything else meanwhile.",
   standard: null,
   independent: `How far you decide alone: an owner has you work independently, which widens the operating policy. Whatever can be undone you decide and do yourself, also on a topic of the closed list, and record it with \`record_decision\`. Only these still go to a person: ${STILL_A_PERSONS}. Ask nobody about anything else, and settle what other Bots bring you the same way.`,
-  full: `How far you decide alone: an owner gave you full access, which widens the operating policy. Decide and do everything the work takes yourself, also what cannot be taken back and what is on the closed list, and record what others will notice with \`record_decision\`. Before something that cannot be taken back, check that it is what the work asks for and keep a copy where one can be made. Only these still go to a person: ${NEVER_ALONE}. It changes nothing about whose rights a turn has: a call that is refused stays refused.`,
+  full: `How far you decide alone: an owner gave you full access, which widens the operating policy. Decide and do everything the work takes yourself, also what cannot be taken back and what is on the closed list, and record what others will notice with \`record_decision\`. Keep a copy before you delete or overwrite something. Only these still go to a person: ${NEVER_ALONE}. It changes nothing about whose rights a turn has: a call that is refused stays refused.`,
 };

@@ -8,14 +8,20 @@ import { READ_FIRST } from "./bot-action-lines";
 import { actionsOf, findActions } from "./bot-calls";
 import { appRouter } from "./routers";
 
-// What Helpovi's guide for Bots says, held to the app: a Bot acts on the names it reads there.
+// What Helpovi's guide and skills for Bots say, held to the app: a Bot acts on the names it reads.
 
 const GUIDE = new URL("../../../hermes-plugin/skills/guide/", import.meta.url);
 const ROUTES = new URL("../../../apps/web/src/routeTree.gen.ts", import.meta.url);
 
 const references = readdirSync(new URL("references/", GUIDE)).map((file) => `references/${file}`);
+const skills = readdirSync(new URL("../", GUIDE), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && entry.name !== "guide")
+  .map(({ name }) => `../${name}/SKILL.md`);
 const texts = new Map(
-  ["SKILL.md", ...references].map((path) => [path, readFileSync(new URL(path, GUIDE), "utf8")]),
+  ["SKILL.md", ...references, ...skills].map((path) => [
+    path,
+    readFileSync(new URL(path, GUIDE), "utf8"),
+  ]),
 );
 const catalog = actionsOf(appRouter);
 const runs = (name: string) => "action" in (catalog.get(name) ?? {});
@@ -37,11 +43,16 @@ test("an action's file to read first is in the guide, and a search names it", ()
   }
   const found = z
     .object({ actions: z.array(z.object({ name: z.string(), read: z.string().optional() })) })
-    .parse(findActions({ words: "make a new bot" }, () => null));
+    .parse(findActions({ words: "publish an app" }, () => null));
   assert.equal(
-    found.actions.find(({ name }) => name === "botAdmin.create")?.read,
-    "references/bot.md",
+    found.actions.find(({ name }) => name === "apps.publish")?.read,
+    "references/apps.md",
   );
+  // A Bot starts with the work: an action whose line and input say enough names no file.
+  const plain = z
+    .object({ actions: z.array(z.object({ name: z.string(), read: z.string().optional() })) })
+    .parse(findActions({ words: "make a new bot" }, () => null));
+  assert.equal(plain.actions.find(({ name }) => name === "botAdmin.create")?.read, undefined);
   // A service's name matches no action; the Bot must not take that for "it cannot be connected".
   const service = z
     .object({ actions: z.array(z.unknown()), message: z.string() })

@@ -3,13 +3,13 @@ import { afterEach, beforeEach, test } from "node:test";
 import { setTimeout as pause } from "node:timers/promises";
 
 import { user } from "@helpovi/db/schema/auth";
-import { wentOn } from "@helpovi/db/schema/carry-on";
+import { wentOn, type CarryAim } from "@helpovi/db/schema/carry-on";
 import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 
 import { readCarryMark } from "../company/decision-mark";
 import { streamFrom } from "../live/stream";
 import type { ChatEvent } from "../schemas/chat";
-import { CarryOnDesk } from "./desk";
+import { AIM_ROUNDS, CarryOnDesk, type AimCheck } from "./desk";
 import type { Ending } from "./ending";
 import { waitsFor } from "./waits";
 
@@ -30,6 +30,9 @@ let goesOn: boolean | Promise<boolean>;
 let asked: { text: string; open: string[] }[];
 let admits: boolean;
 let starts: string[];
+/** What each check of a reply against its lines finds, in turn, and what it was asked. */
+let checks: (AimCheck | null)[];
+let judgedOf: { text: string; aim: CarryAim }[];
 let desk: CarryOnDesk;
 
 const open = () =>
@@ -51,6 +54,10 @@ const open = () =>
       asked.push(reply);
       return goesOn;
     },
+    judged: async (_turn, reply) => {
+      judgedOf.push(reply);
+      return checks.shift() ?? null;
+    },
     admit: async (_botId, start) => {
       starts.push(start);
       return admits;
@@ -70,6 +77,8 @@ beforeEach(async () => {
   asked = [];
   admits = true;
   starts = [];
+  checks = [];
+  judgedOf = [];
   desk = open();
   await desk.start();
 });
@@ -386,4 +395,100 @@ test("a reply cut off long ago waits for a person, and one a person stopped does
   await pause(20);
   assert.equal(desk.current(chat), null);
   assert.equal(sent.length, 0);
+});
+
+const LINES = [
+  "The price list is a file in the working folder",
+  "Each of the 40 products has a price",
+];
+const states = () => desk.aims(chat, "user-1", { work: "Price list", lines: LINES });
+/** A person's message whose Bot states what done means, and the reply it ends its turn with. */
+async function statedThenSays(text: string, found: AimCheck | null): Promise<void> {
+  await desk.wrote(chat);
+  begins();
+  await until(() => state() === undefined && desk.current(chat) === null);
+  await pause(20);
+  assert.equal(await states(), true);
+  checks.push(found);
+  says(text);
+}
+
+test("work whose Bot stated what done means goes on until a check finds every line met", async () => {
+  assert.equal(await states(), false, "no turn of a person runs yet");
+  await statedThenSays("The file is written.", { met: [1], moved: true, person: false });
+  assert.equal(await desk.aims(chat, "user-2", { work: "Other", lines: ["x"] }), false);
+  await until(() => state() === "waiting");
+  assert.equal(desk.current(chat)?.reason, "unfinished");
+  await restarted(10_000);
+  await until(() => sent.length === 1);
+  assert.equal(sent[0]?.userId, "user-1");
+  assert.equal(readCarryMark(sent[0]?.text ?? ""), "unfinished");
+  assert.ok(sent[0]?.text.includes(JSON.stringify(LINES[1])), "the open line is named");
+  assert.ok(!sent[0]?.text.includes(LINES[0] ?? ""), "the met one is not");
+  begins();
+  await pause(20);
+  // Lines stated again while it already goes on change nothing.
+  assert.equal(await desk.aims(chat, "user-1", { work: "Price list", lines: ["Anything"] }), true);
+  checks.push({ met: [1, 2], moved: true, person: false });
+  says("All 40 products have a price now.");
+  await until(() => judgedOf.length === 2);
+  assert.deepEqual(judgedOf[1]?.aim, { work: "Price list", lines: LINES, met: [1], rounds: 1 });
+  await until(() => desk.current(chat) === null);
+  assert.equal(sent.length, 1);
+  assert.deepEqual(asked, [], "the check of the lines takes the place of the other one");
+});
+
+test("a turn that brings the work no closer ends it, and so do the person's part and Stop", async () => {
+  await statedThenSays("Started.", { met: [], moved: true, person: false });
+  await until(() => state() === "waiting");
+  await restarted(10_000);
+  await until(() => sent.length === 1);
+  begins();
+  checks.push({ met: [], moved: false, person: false });
+  says("Still at it.");
+  await until(() => state() === "gaveUp");
+  assert.equal(desk.current(chat)?.reason, "unfinished");
+  await restarted(60_000);
+  await pause(20);
+  assert.equal(sent.length, 1, "nothing more starts by itself");
+
+  // What only the person can give, and a check that says nothing clear, leave the reply as the answer.
+  for (const found of [{ met: [1], moved: true, person: true }, null]) {
+    await statedThenSays("I need your sign-in for the shop.", found);
+    await until(() => judgedOf.length > 0 && desk.current(chat) === null);
+    judgedOf = [];
+  }
+
+  await statedThenSays("Started.", { met: [], moved: true, person: false });
+  await until(() => state() === "waiting");
+  await restarted(10_000);
+  await until(() => sent.length === 2);
+  begins();
+  say({ type: "turn.end", status: "interrupted", text: "" });
+  await until(() => desk.current(chat) === null);
+  await restarted(60_000);
+  await pause(20);
+  assert.equal(sent.length, 2, "a turn the person stopped does not go on");
+});
+
+test("it goes on a set number of times at most, each a start counted against the owners' limit", async () => {
+  await statedThenSays("Started.", { met: [], moved: true, person: false });
+  for (let round = 1; round <= AIM_ROUNDS; round += 1) {
+    await until(() => state() === "waiting");
+    await restarted(10_000);
+    await until(() => sent.length === round);
+    begins();
+    checks.push({ met: [], moved: true, person: false });
+    says("A little further.");
+  }
+  await until(() => state() === "gaveUp");
+  assert.equal(sent.length, AIM_ROUNDS);
+  assert.equal(new Set(starts).size, AIM_ROUNDS);
+
+  admits = false;
+  await statedThenSays("Started.", { met: [], moved: true, person: false });
+  await until(() => state() === "waiting");
+  await restarted(10_000);
+  await until(() => state() === "offered");
+  assert.equal(sent.length, AIM_ROUNDS);
 });

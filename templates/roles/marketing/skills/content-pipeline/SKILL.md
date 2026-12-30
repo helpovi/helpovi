@@ -18,6 +18,6 @@ A social post: `node company/bin/records.mjs add posts '{"id":"<short-name>","ne
 ## Rules
 
 - A brief names the reader, the one thing they should do after reading, the search term if there is one, and the length.
-- Check a health, finance or legal claim against its source. When the operating policy leaves such claims to a person, block the card on it with the exact sentences to check.
-- Whoever the company named approves: a person, the client or another Bot. When nobody is named, check the piece against its brief and the operating policy, approve it yourself and say so in the report.
+- Take a health, finance or legal claim from its source and name the source. When the operating policy leaves such claims to a person, block the card on it with the exact sentences to check.
+- Whoever the company named approves: a person, the client or another Bot. When nobody is named, compare the piece with its brief, approve it yourself and say so in the report.
 - A post without approval does not go out. Ask again the day before, then move the post.

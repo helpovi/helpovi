@@ -22,6 +22,7 @@ export type StepFamily =
   | "look"
   | "image"
   | "helpers"
+  | "list"
   | "plan"
   | "ask"
   | "memory"
@@ -68,7 +69,8 @@ const FAMILIES: [RegExp, StepFamily][] = [
   [/^vision_analyze$/, "look"],
   [/^image_generate$/, "image"],
   [/^delegate_task$/, "helpers"],
-  [/^todo(_list)?$/, "plan"],
+  [/^(run|ask)_for_each$/, "list"],
+  [/^(todo(_list)?|work_until_done)$/, "plan"],
   [/^clarify$/, "ask"],
   [/^(memory|keep_notes)$/, "memory"],
   [/^skill_manage$/, "skill"],
@@ -208,6 +210,9 @@ export function stepDetail(step: {
       case "scan":
       case "settings":
         return text(args, "reason");
+      // Its name is the Bot's own for the list, in the words of the work.
+      case "list":
+        return text(args, "list");
       case "plan":
       case "helpers":
       case "share":

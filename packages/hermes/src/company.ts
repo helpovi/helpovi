@@ -242,8 +242,8 @@ export function keepWideSkillIndex(hub: HermesHub): Promise<string[]> {
 }
 
 /**
- * Helpovi's guide, the plugin's one skill (`hermes-plugin/skills/guide`): how a Bot works in
- * Helpovi, and which of its references to read before which work.
+ * Helpovi's guide (`hermes-plugin/skills/guide`): how a Bot works in Helpovi, and which of its
+ * references to read before which work. The plugin's other skills a Bot opens from its list.
  */
 export const GUIDE_SKILL = `${PLUGIN}:guide`;
 

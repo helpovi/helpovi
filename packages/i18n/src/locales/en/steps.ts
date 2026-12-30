@@ -35,6 +35,11 @@ export const steps = {
     done: "Sent helpers off",
     failed: "Couldn’t send helpers",
   },
+  list: {
+    running: "Working through a list",
+    done: "Worked through a list",
+    failed: "The list didn’t finish",
+  },
   plan: { running: "Planning", done: "Updated the plan", failed: "Couldn’t update the plan" },
   ask: { running: "Asking you", done: "Asked you", failed: "Couldn’t ask you" },
   memory: { running: "Remembering", done: "Remembered", failed: "Couldn’t remember it" },

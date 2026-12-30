@@ -157,13 +157,12 @@ export async function standingOwner(
 /** The action an owner may be asked to allow by this name; refused with words the Bot can act on. */
 async function allowableAction(name: string) {
   // Both modules import the routers, which import the decision desk.
-  const [{ actionsOf }, { appRouter }] = await Promise.all([
+  const [{ actionsOf, unknownAction }, { appRouter }] = await Promise.all([
     import("../bot-calls"),
     import("../routers"),
   ]);
   const entry = actionsOf(appRouter).get(name);
-  if (!entry)
-    throw new ToolRefusal(`No action named ${name}. Find it with find_helpovi_action first.`);
+  if (!entry) throw new ToolRefusal(unknownAction(name));
   if (!("action" in entry)) throw new ToolRefusal(`${name}: ${entry.refusal}`);
   if (NOT_IN_INPUT.has(name) || SCAN_ACTIONS.some((each) => each === name))
     throw new ToolRefusal(

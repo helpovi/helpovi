@@ -59,7 +59,8 @@
 //              session_search|{"query":"news"}]]") and repeats what the tool answered
 //   say        says the sentence after the scenario and nothing else ("[[scenario: say I am
 //              starting the report now.]]"); the check of a turn's end takes "I am starting" for
-//              an announced step
+//              an announced step, and the check of work stated as done takes a plain "Fake reply:"
+//              for finished work
 //   claim      calls the tool after the sentence with the JSON after it, then says the sentence
 //              whatever the tool answered ("[[scenario: claim I sent it.|a2a_call|{"agent":"x"}]]")
 //   again      searches for the same file as many times as the number after the scenario
@@ -1215,6 +1216,15 @@ export function decide(body) {
     // Whether a turn only announced its next step (hermes-plugin/dashboard/reply_end_routes.py).
     if (system.includes("GO_ON, ASKS or DONE"))
       return { text: /The text:\nI am starting\b/.test(asked) ? "GO_ON" : "DONE" };
+    // What a reply shows of the lines its Bot stated as done (`/replies/checked` of the same file):
+    // the fake model's own plain reply counts as the finished work, anything else as a start.
+    if (system.includes("stated what done means as numbered lines")) {
+      const lines = asked.split("Met before:")[0]?.match(/^\d+\. /gm)?.length ?? 0;
+      const met = asked.includes("Fake reply:")
+        ? Array.from({ length: lines }, (_, at) => at + 1)
+        : [];
+      return { text: JSON.stringify({ met, moved: true, person: false }) };
+    }
     // The judge of a deleted Bot's handover card. Without a verdict Hermes keeps its worker going for
     // the whole turn budget, long after the spec that deleted the Bot.
     if (asked.startsWith("Goal:\nTake over the work of "))

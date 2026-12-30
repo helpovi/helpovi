@@ -612,7 +612,7 @@ export const company = {
         },
         "account-health": {
           title: "Account health",
-          detail: "Anything that could damage, lock or suspend an account used in this workspace.",
+          detail: "Closing an account used in this workspace, or handing it over to somebody else.",
         },
         "goal-conflict": {
           title: "Goal conflicts",

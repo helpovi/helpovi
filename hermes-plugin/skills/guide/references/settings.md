@@ -1,6 +1,6 @@
 # Settings and the installation
 
-What each setting does, what to advise and what goes wrong. Read the state first, change one thing, read it back. `setup.readiness` reads the whole installation; "Finishing the installation" in `references/company.md` works through it.
+What each setting does, what to advise and what goes wrong. For a setting that holds several values, read the state first, change one thing and read it back. `setup.readiness` reads the whole installation; "Finishing the installation" in `references/company.md` works through it.
 
 ## A person's own settings
 

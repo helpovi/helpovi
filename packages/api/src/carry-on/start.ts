@@ -1,5 +1,6 @@
 import type { Database } from "@helpovi/db";
 import { user } from "@helpovi/db/schema/auth";
+import type { CarryAim } from "@helpovi/db/schema/carry-on";
 import { chatWait, openQuestion } from "@helpovi/db/schema/chat-waits";
 import { and, eq, gt, isNull, type AnyColumn } from "drizzle-orm";
 
@@ -8,6 +9,7 @@ import { runReplyEndAction } from "../company/ability-dispatch";
 import { runChat } from "../company/chat-dispatch";
 import { requireApart } from "../company/apart";
 import { budgetDesk } from "../company/budget";
+import { ToolRefusal } from "../company/desk";
 import { companyBot } from "../company/identity";
 import type { CompanySource } from "../company/installations";
 import { locateProfile } from "../company/profile-dispatch";
@@ -16,11 +18,13 @@ import { workLimitDesk } from "../company/work-limits";
 import { connectionLive } from "../live/bot-live";
 import { streamFrom } from "../live/stream";
 import { sendToChat } from "../live/submit";
+import type { BotCaller } from "../context";
+import type { UntilDone } from "../schemas/carry-on";
 import type { ChatEvent } from "../schemas/chat";
 import { personId } from "../schemas/person";
 import { openForCheck, SHORT_MAX } from "./actions";
 import { lastWords, putsQuestion } from "./announced";
-import { CarryOnDesk, type ChatPlace, type OwedTurn } from "./desk";
+import { AIM_ROUNDS, CarryOnDesk, type AimCheck, type ChatPlace, type OwedTurn } from "./desk";
 import { endingOf, type Ending } from "./ending";
 
 /** The newest rows of a chat that tell how its last turn ended and what its last step was. */
@@ -131,7 +135,46 @@ async function announced(
   if (await waitsThere(source.db, turn)) return false;
   if (!(await budgetDesk(source).canStart(botId))) return false;
   const action = { op: "chat", topic, text: lastWords(text), open: openForCheck(open) } as const;
-  return (await runReplyEndAction(source, botId, action)).goesOn === true;
+  const found = await runReplyEndAction(source, botId, action);
+  return "goesOn" in found && found.goesOn === true;
+}
+
+/** What a reply shows of the lines its Bot stated as done; null leaves the next word to the person. */
+async function judged(
+  source: CompanySource,
+  turn: OwedTurn,
+  { text, aim }: { text: string; aim: CarryAim },
+): Promise<AimCheck | null> {
+  const { botId, topic } = turn;
+  if (putsQuestion(text) || (await waitsThere(source.db, turn))) return null;
+  if (!(await budgetDesk(source).canStart(botId))) return null;
+  const { work, lines, met } = aim;
+  const action = { op: "done", topic, text: lastWords(text), work, lines, met } as const;
+  const found = await runReplyEndAction(source, botId, action);
+  if (!("met" in found) || found.met === null) return null;
+  return { met: found.met, moved: found.moved, person: found.person };
+}
+
+const NOT_HERE =
+  "Nothing goes on by itself here: that is for a turn a person's own message started in their own chat with you. Finish what you can in this turn and say what is left.";
+
+/**
+ * A Bot states what done means for the work of the turn that runs. Only a person's own message in
+ * a conversation that is theirs alone starts such work, so a group, a shared topic, a routine and
+ * a card are refused with words the Bot can go on from.
+ */
+export async function stateDone(
+  source: CompanySource,
+  place: ChatPlace,
+  caller: BotCaller,
+  { work, done }: UntilDone,
+): Promise<{ message: string }> {
+  const { person } = caller;
+  if (!person || !(await carryOnDesk(source).aims(place, person.id, { work, lines: done })))
+    throw new ToolRefusal(NOT_HERE);
+  return {
+    message: `Noted. After each of your turns a check reads your reply against these lines. While one is open that you can close, your next turn starts by itself, at most ${AIM_ROUNDS} times. End each turn with what is done and what shows it.`,
+  };
 }
 
 const desks = new WeakMap<Database, CarryOnDesk>();
@@ -149,6 +192,7 @@ export function carryOnDesk(source: CompanySource): CarryOnDesk {
       ending: (chat) => ending(server, chat),
       send: (turn, text) => sendFor(server, turn, text),
       announced: (turn, reply) => announced(server, turn, reply),
+      judged: (turn, reply) => judged(server, turn, reply),
       admit: async (botId, start) =>
         (await workLimitDesk(server).admit(botId, {
           turn: `carry:${start}`,

@@ -5,9 +5,9 @@ import { user } from "./auth";
 
 /**
  * What stopped a reply halfway: the model's usage limit, Hermes restarting under it, or the Bot
- * itself, which only `announced` its next step.
+ * itself, which only `announced` its next step or left `unfinished` what it stated as done.
  */
-export const CARRY_REASONS = ["limit", "restart", "announced"] as const;
+export const CARRY_REASONS = ["limit", "restart", "announced", "unfinished"] as const;
 
 /**
  * Where a person's turn stands. `working`: the Bot writes it. `waiting`: it stopped and goes on by
@@ -21,6 +21,18 @@ export interface CarryStep {
   tool: string;
   label?: string;
   app?: string;
+}
+
+/** What a Bot stated as done for the work of a person's message, and how its checks went so far. */
+export interface CarryAim {
+  /** The work in one line. */
+  work: string;
+  /** What done means, each a line a check can verify. */
+  lines: string[];
+  /** The lines the last check found met, by their number from 1. */
+  met: number[];
+  /** The times the Bot went on by itself for these lines. */
+  rounds: number;
 }
 
 /**
@@ -51,6 +63,8 @@ export const carryOn = sqliteTable("carry_on", {
   /** When a waiting one goes on, or when the limit of an offered one ends. */
   dueAt: integer("due_at", { mode: "timestamp_ms" }),
   step: text("step", { mode: "json" }).$type<CarryStep>(),
+  /** Set once the Bot stated what done means: each reply is checked against it. */
+  aim: text("aim", { mode: "json" }).$type<CarryAim>(),
   /** The cut Hermes last reported of it, so a report heard twice counts once. */
   cut: text("cut"),
 });

@@ -369,6 +369,18 @@ export async function discoverActions(
   });
 }
 
+/** What a Bot reads for a name no action has: the nearest names, so one retry is enough. */
+export function unknownAction(name: string): string {
+  const near = matching(name.replace(/[^A-Za-z0-9]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2"))
+    .filter((each) => "action" in (catalog().get(each) ?? {}))
+    .slice(0, 3);
+  return (
+    `No action named ${name}.` +
+    (near.length > 0 ? ` The nearest are ${near.join(", ")}.` : "") +
+    " find_helpovi_action finds one by words."
+  );
+}
+
 export const runActionArgs = z.object({
   action: actionNameSchema,
   input: z.unknown().optional(),
@@ -411,10 +423,7 @@ export async function runAction(
   lifetime?: AbortSignal,
 ): Promise<Record<string, unknown>> {
   const entry = catalog().get(args.action);
-  if (!entry)
-    throw new ToolRefusal(
-      `No action named ${args.action}. Find it with find_helpovi_action first.`,
-    );
+  if (!entry) throw new ToolRefusal(unknownAction(args.action));
   if (!("action" in entry)) throw new ToolRefusal(`${args.action}: ${entry.refusal}`);
   const secrets = filledSecrets(entry.action.input, args.input);
   if (secrets.length > 0) {
@@ -468,7 +477,14 @@ export async function runAction(
   } catch (error) {
     // An owner stands behind a call allowed from now on, so its refusal is never for want of one.
     const asks = ownersOnly && !owner ? "owner" : "anyone";
-    throw new ToolRefusal(scrubbed(refusalOf(args.action, asks, owner ?? person, error), values));
+    const refusal = refusalOf(args.action, asks, owner ?? person, error);
+    // A Bot may run an action it never searched for, so a wrong input answers with the whole schema.
+    const misfit = error instanceof ORPCError && error.cause instanceof ValidationError;
+    const schema =
+      misfit && error.code === "BAD_REQUEST"
+        ? ` Its input follows this schema: ${JSON.stringify(entry.action.input)}`
+        : "";
+    throw new ToolRefusal(scrubbed(`${refusal}${schema}`, values));
   }
   if (told && behind) {
     const about = isJson(args.input) ? args.input.botId : null;
@@ -658,8 +674,7 @@ function askedAction(
   ask: SecretAsk,
 ): (Extract<Entry, { action: BotAction }> & { named: SecretAction }) | { problem: string } {
   const entry = actions.get(ask.action);
-  if (!entry)
-    return { problem: `No action named ${ask.action}. Find it with find_helpovi_action first.` };
+  if (!entry) return { problem: unknownAction(ask.action) };
   if (!("action" in entry)) return { problem: `${ask.action}: ${entry.refusal}` };
   const fields = secretFields(entry.action.input);
   const plain = ask.fields.map((field) => field.name).filter((name) => !askable(fields, name));

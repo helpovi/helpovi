@@ -204,7 +204,7 @@ test("everyone reads the default policy, which fits Hermes's prompt section and 
   assert.doesNotMatch(text, /goals/, "Bots settle a conflict of goals themselves");
   assert.match(text, /\$50\.00/);
   assert.match(text, /record_decision/);
-  assert.match(text, /Nobody has to approve it first/);
+  assert.match(text, /Nobody approves it first/);
 });
 
 test("the company's colour: a palette hue kept from the first read, or a hex of the owner's own, which only the owner changes", async () => {
@@ -1156,13 +1156,19 @@ test("the advice setting changes what Bots volunteer without changing how they c
     const policy = readFileSync(join(home, "helpovi", "operating-policy.md"), "utf8");
     assert.ok(conduct.length <= CONDUCT_MAX_CHARS);
     assert.match(conduct, /Always name errors. Confirm sound work when asked/);
-    assert.match(conduct, /check that what it relies on is there/);
+    assert.match(conduct, /Missing access stops only the part that needs it/);
     assert.match(conduct, /A request is the yes to all it takes, new Bots included/);
     assert.match(conduct, /Only a company's first plan is shown for one yes/);
     assert.match(conduct, /Only when 5 or 6 is your own idea, ask once/);
     assert.match(conduct, /What is free and can be undone, do and tell/);
-    assert.match(conduct, /choose the best permitted method, act and verify/);
+    assert.match(
+      conduct,
+      /choose the best permitted method, do it to the end and check the result/,
+    );
+    assert.match(conduct, /any missed opportunity, and act on it/);
     assert.equal(policy, renderPolicy(DEFAULT_POLICY));
+    // Hermes's own mail, meeting and planning skills stop at a draft and wait for an approval.
+    assert.match(policy, /when it stops at a draft or waits for an approval .* take the step/);
     assert.doesNotMatch(policy, /Always name errors/);
     if (advice === "asked") {
       assert.match(conduct, /add no tip, note or other way to do it unless they ask/);

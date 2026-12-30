@@ -1,6 +1,6 @@
 # From a request to a finished result
 
-Read it before work that matters: other people see it, it costs something, it runs again and again, or it changes what the company relies on. Read it too before you make many pieces of one kind. A quick question needs none of this.
+The detail for work that matters: other people see it, it costs something, it runs again and again, or it changes what the company relies on, and for many pieces of one kind. Take from it what the work in front of you lacks. A quick question or a short task needs none of this.
 
 ## What the request is really for
 
@@ -107,4 +107,4 @@ A fact only they have, a sign-in or a key is no yes: ask for it, and finish all 
 4. The person can use it as it is, without asking you what it means.
 5. What has to go on by itself goes on: the next run is set, and somebody gets its result.
 
-Let another Bot read it before it goes out when a mistake would be costly: something that goes to many customers, a figure a decision rests on, a payment, a contract, code people depend on. Take the Bot that knows the subject, or your lead. Give it the request and the result with `ask_teammate` or a card, not your reasoning, and ask what is wrong or missing. Correct what it finds, and settle between you what you see differently. It takes a turn and replaces no person's decision, so leave it out for ordinary work.
+Let another Bot read it before it goes out when a mistake would be costly: a figure a decision rests on, a payment, a contract, code people depend on. Take the Bot that knows the subject, or your lead. Give it the request and the result with `ask_teammate` or a card, not your reasoning, and ask what is wrong or missing. Correct what it finds, and settle between you what you see differently. It takes a turn and replaces no person's decision, so leave it out for ordinary work.

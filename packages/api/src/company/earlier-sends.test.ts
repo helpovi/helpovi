@@ -25,9 +25,14 @@ const DAY = 24 * 60 * 60 * 1000;
 const CARD: SendWork = { kind: "card", id: "t-1" };
 
 /** A send the desk let through in a run, as `holdSend` records it. */
-const send = (to: string, sentIn: Partial<SentIn> & { call: string }, released = true) =>
+const send = (
+  to: string,
+  sentIn: Partial<SentIn> & { call: string },
+  released = true,
+  id = `d-${sentIn.call}`,
+) =>
   store.db.insert(decision).values({
-    id: `d-${sentIn.call}`,
+    id,
     kind: "draft",
     actorKind: "bot",
     actorId: "ada",
@@ -36,7 +41,11 @@ const send = (to: string, sentIn: Partial<SentIn> & { call: string }, released =
     detail: "Our quote is $1,200.",
     status: "settled",
     createdAt: new Date(NOW),
-    data: { released, sentIn: { ...CARD, session: "first", at: NOW, ...sentIn } },
+    data: {
+      tool: "a2a_call",
+      released,
+      sentIn: { ...CARD, session: "first", at: NOW, ...sentIn },
+    },
   });
 
 const ended = (call: string, outcome: "ok" | "error" | "blocked") =>
@@ -93,6 +102,23 @@ test("a card that failed after a send tells the next run what went out and what 
     "",
     "its own sends are no news",
   );
+});
+
+test("the sends of one list count as sent only when each of them ended", async () => {
+  for (const to of ["acme", "globex"]) {
+    await send(to, { call: "list" }, true, to);
+    await send(`${to} later`, { call: "cut" }, true, `${to}-later`);
+  }
+  await ended("list", "ok");
+  await ended("list", "ok");
+  await ended("cut", "ok");
+  const crashed = { id: "t-1", detail: detail({ outcome: "crashed", endedAt: NOW }) };
+  const [sent = "", open = ""] = (await cardSendsNote(store.db, crashed, "second", NOW)).split(
+    "\n\n",
+  );
+  assert.match(sent, /acme[\s\S]*globex/);
+  assert.doesNotMatch(sent, /later/);
+  assert.match(open, /acme later[\s\S]*globex later/);
 });
 
 test("an attempt whose record is gone leaves its effects unknown, one that ended itself does not", async () => {

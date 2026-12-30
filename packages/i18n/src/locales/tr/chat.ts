@@ -247,6 +247,12 @@ export const chat: Catalog["chat"] = {
       goesOn: "{{name}} sıradaki adımı söyleyip durdu. Birazdan kendiliğinden devam edecek.",
       stopped: "Bitmeden durdu.",
     },
+    unfinished: {
+      goesOn: "Henüz her şey bitmedi. {{name}} kendiliğinden devam ediyor.",
+      stopped: "Henüz her şey bitmedi. Sen söyleyince {{name}} devam eder.",
+      gaveUp:
+        "{{name}} kendiliğinden devam etti ama ilerleyemedi. Neyin eksik olduğu son cevapta yazıyor.",
+    },
   },
   backup: {
     live: {
@@ -308,6 +314,7 @@ export const chat: Catalog["chat"] = {
     carry: "Yarım kalan cevaba devam ediyor",
     steps: "Bir cevap için atabileceği adımlar bitti",
     announced: "Kendiliğinden devam etti",
+    unfinished: "Eksik kalanla devam etti",
     wait: "Bu sohbetteki bir bekleme bitti",
     mail: "Bir e-posta geldi",
     plan: "Bir planın bütün parçaları durdu",

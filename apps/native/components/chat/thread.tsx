@@ -179,8 +179,8 @@ function WakeLine({
             ? t(`chat.waits.end.${entry.wait.outcome}`, { label: entry.wait.label })
             : entry.plan
               ? t("chat.wake.planNamed", { ...entry.plan })
-              : entry.carried === "announced"
-                ? t("chat.wake.announced")
+              : entry.carried === "announced" || entry.carried === "unfinished"
+                ? t(`chat.wake.${entry.carried}`)
                 : t(`chat.wake.${entry.origin}`)}
       </Text>
     </View>

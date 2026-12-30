@@ -109,12 +109,13 @@ export class RunFollower {
     if (await handedOver(db, botId, run.id)) return;
     if (!(await this.sources.canStart(botId))) return;
     const text = lastWords(output);
-    const { goesOn, open } = await this.sources.ended(botId, {
+    const found = await this.sources.ended(botId, {
       run: run.id,
       text,
       short: output.length <= SHORT_MAX,
     });
-    if (goesOn !== true) return;
+    if (!("goesOn" in found) || found.goesOn !== true) return;
+    const { open } = found;
     // Hermes's "run now" turns a paused routine on, and the model may have taken a minute.
     const still = await this.sources.current(routine);
     if (still?.status !== "on" || still.running || still.lastRun?.at !== lastRun.at) return;

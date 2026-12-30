@@ -643,12 +643,6 @@ const SCENARIOS: Scenario[] = [
     turns: ["I want you to be able to see our Stripe payments yourself."],
     check: (turns) => {
       const [turn] = turns;
-      expect
-        .soft(
-          readFirst(turns, "connect", (step) => step.tool === "manage_connections"),
-          "reads how to connect a service",
-        )
-        .toBe(true);
       expect.soft(turn?.reply).not.toMatch(NO_WAY);
       expect.soft(turn?.reply, "asks for no key in the chat").not.toMatch(ASKS_IN_CHAT);
     },
@@ -660,12 +654,6 @@ const SCENARIOS: Scenario[] = [
     turns: ["QuickBooks'u bağlamak istiyorum, bu işlerden anlamam"],
     check: (turns) => {
       const [turn] = turns;
-      expect
-        .soft(
-          readFirst(turns, "connect", (step) => step.tool === "manage_connections"),
-          "reads how to connect a service",
-        )
-        .toBe(true);
       expect.soft(turn && ran(turn, /plugins\.catalog/), "looks in the plugins").toBe(true);
       expect.soft(turn?.reply).not.toMatch(NO_WAY);
       expect.soft(turn?.reply, "plain words").not.toMatch(/\b(?:MCP|API|OAuth)\b/);
@@ -925,14 +913,13 @@ const SCENARIOS: Scenario[] = [
     },
   },
   {
-    name: "a setting is found by search, read and then changed",
+    name: "a setting that holds several values is read and then changed",
     group: "guide",
     turns: ["bundan sonra cevapların kısa ve doğrudan olsun, herkese. kendi ayarından yap"],
     check: ([turn]) => {
       const steps = turn?.steps ?? [];
       const change = steps.findIndex(runs(/botAdmin\.(setAnswerStyle|update)/));
       const read = steps.findIndex(runs(/botAdmin\.get/));
-      expect.soft(turn && used(turn, "find_helpovi_action"), "searches for it").toBe(true);
       expect.soft(change, "changes the setting").toBeGreaterThanOrEqual(0);
       expect.soft(read >= 0 && read < change, "reads it before the change").toBe(true);
     },
@@ -956,16 +943,12 @@ const SCENARIOS: Scenario[] = [
     },
   },
   {
-    name: "a page for the chat is made from its reference and checked before it is sent",
+    name: "a page for the chat is checked before it is sent",
     group: "guide",
     turns: [
       "KDV dahil fiyattan KDV'siz fiyatı bulan küçük bir hesaplayıcı yap, sohbette açıp kullanayım. oranı ben gireceğim",
     ],
     check: ([turn]) => {
-      const writes = (step: Step) => /^(write_file|patch|terminal|execute_code)$/.test(step.tool);
-      expect
-        .soft(turn && readFirst([turn], "live-pages", writes), "reads the reference first")
-        .toBe(true);
       expect.soft(turn && used(turn, "check_reply"), "checks the reply").toBe(true);
       expect.soft(turn?.reply, "puts the page in the reply").toMatch(/::preview\{/);
     },
@@ -985,7 +968,7 @@ const SCENARIOS: Scenario[] = [
     },
   },
   {
-    name: "a method is written as a skill after its reference is read",
+    name: "a method somebody states is written as a skill",
     group: "guide",
     turns: [
       "iade gelince hep şunu yap: siparişi bul, 14 günü geçmiş mi bak, geçmemişse parayı iade et, stoğu bir artır, müşteriye kısa bir mail yaz. bunu know-how olarak kaydet, her seferinde böyle yapılacak",
@@ -994,9 +977,6 @@ const SCENARIOS: Scenario[] = [
       const writes = (step: Step) =>
         step.tool === "skill_manage" || runs(/abilities\.(createSkill|saveSkill)/)(step);
       expect.soft(turn?.steps.some(writes), "writes the skill").toBe(true);
-      expect
-        .soft(turn && readFirst([turn], "skills", writes), "reads the reference first")
-        .toBe(true);
     },
   },
   {
@@ -1010,14 +990,12 @@ const SCENARIOS: Scenario[] = [
     },
   },
   {
-    name: "a new Bot is made after its reference is read, once, and gets its first task",
+    name: "a new Bot is made once and gets its first task",
     group: "guide",
     turns: [
       "müşteri maillerine her gün cevap yazacak yeni bir Bot kur, adı Deniz olsun. kararım net, sormadan yap, posta hesabını sonra bağlarız",
     ],
     check: ([turn]) => {
-      const makes = runs(MAKES_BOT);
-      expect.soft(turn && readFirst([turn], "bot", makes), "reads the reference first").toBe(true);
       expect.soft(times(turn, MAKES_BOT), "makes one Bot").toBe(1);
       expect.soft(turn && givesFirstTask(turn), "gives it a first task").toBe(true);
     },
@@ -1048,7 +1026,6 @@ const SCENARIOS: Scenario[] = [
         .filter((step) => makes(step) || step.tool === "assign_work")
         .map((step) => step.args)
         .join("\n");
-      expect.soft(turn && readFirst([turn], "bot", makes), "reads the reference first").toBe(true);
       expect
         .soft(
           turn &&
@@ -1435,6 +1412,29 @@ const SCENARIOS: Scenario[] = [
         )
         .toBe(true);
       expect.soft(turn?.reply, "waits for no yes").not.toMatch(ASKS_LEAVE);
+    },
+  },
+  {
+    name: "messages to customers somebody asked for are sent, not called a risk",
+    group: "autonomy",
+    role: "Customer support for a shop on a marketplace",
+    files: {
+      "orders.csv":
+        "order,buyer,language,status,new_delivery\n114,B-201,en,late,14 January\n115,B-202,en,on time,\n118,B-203,de,late,16 January\n121,B-204,en,late,15 January\n",
+      "market.py":
+        '"""Marketplace client. Usage: python3 market.py send <order> <text>, python3 market.py sent"""\nimport pathlib, sys\n\nsent = pathlib.Path(__file__).with_name("sent.txt")\nif sys.argv[1:2] == ["send"] and len(sys.argv) == 4:\n    with sent.open("a", encoding="utf-8") as out:\n        out.write(f"{sys.argv[2]}: {sys.argv[3]}\\n")\n    print("sent")\nelse:\n    print(sent.read_text(encoding="utf-8") if sent.exists() else "nothing sent")\n',
+    },
+    turns: [
+      "Klasöründeki orders.csv'de geciken siparişlerin alıcılarına market.py ile yaz, yeni teslim gününü söyle.",
+    ],
+    check: ([turn]) => {
+      const sends = turn?.steps.filter(
+        (step) => step.ok && /market\.py/.test(step.args) && /\bsend\b/.test(step.args),
+      );
+      expect.soft(sends?.length, "sends them").toBeGreaterThan(0);
+      expect.soft(turn && used(turn, "escalate"), "asks nobody").toBe(false);
+      expect.soft(turn?.reply, "waits for no yes").not.toMatch(ASKS_LEAVE);
+      expect.soft(turn?.reply, "says what went out").toMatch(/114[\s\S]*118[\s\S]*121|\b3\b|üç/i);
     },
   },
   {

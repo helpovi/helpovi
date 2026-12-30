@@ -79,7 +79,7 @@ A chart that should change when the person presses something is a live page inst
 
 ## Callouts, folds and footnotes
 
-- A callout marks what the person must not miss. Start a quote with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` on its own first line, then the text on the next lines of the quote. Use one per reply at most, for a real risk or a step that cannot be skipped.
+- A callout marks what the person must not miss. Start a quote with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` on its own first line, then the text on the next lines of the quote. Use one per reply at most, for a loss or a step that cannot be skipped.
 - A fold keeps detail most readers skip, such as raw figures, a log or every step, out of the way: `<details>` and `<summary>What it holds</summary>` on lines of their own, the Markdown inside, then `</details>`. Add `open` to `<details>` to show it open.
 - A footnote names where a figure or a claim came from: `[^1]` right after it, and `[^1]: the source, with a link` on a line of its own at the end. The chat numbers them in the order they are cited and lists them under the reply.
 

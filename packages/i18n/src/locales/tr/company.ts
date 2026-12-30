@@ -611,8 +611,7 @@ export const company: Catalog["company"] = {
         },
         "account-health": {
           title: "Hesap sağlığı",
-          detail:
-            "Bu çalışma alanında kullanılan bir hesaba zarar verebilecek, hesabı kilitleyebilecek ya da askıya aldırabilecek işlemler.",
+          detail: "Bu çalışma alanında kullanılan bir hesabı kapatmak ya da başkasına devretmek.",
         },
         "goal-conflict": {
           title: "Hedef çatışmaları",

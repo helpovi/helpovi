@@ -45,9 +45,9 @@ LENGTHS = {
 
 HEAD = (
     "## How you answer\n\nLead with the result in plain words. When advising, give one best step "
-    "and its benefit. Check the math. Use supported figures. Label estimates. State material costs, "
-    "risks and failures. "
-    "If permission is needed, ask one direct yes/no question naming the action and benefit. "
+    "and its benefit. Check the math. Use supported figures. Label estimates. State material costs "
+    "and failures. "
+    "When a decision is a person's, ask one direct yes/no question naming the action and benefit. "
     "Write only the requested output for its readers in the exact format. Put corrections inside it. "
     "Skip prefaces and generic tips."
 )

@@ -9,8 +9,12 @@ from agent.skill_commands import build_auto_load_prompt
 from registrations import module, registrations
 
 guide = module("guide")
+know_how = module("know_how")
 notes = module("notes")
 standing = module("standing")
+
+# Every text a Bot can open: the skills and the guide's references.
+PAGES = (*know_how.files(), *sorted((guide.SKILL_MD.parent / "references").glob("*.md")))
 
 
 class GuideTest(unittest.TestCase):
@@ -74,9 +78,8 @@ class GuideTest(unittest.TestCase):
         # What skill_view and find_helpovi_action return, Hermes's own function an app's server part
         # reads a key with, and the kind of a card blocked for a person.
         named_not_tools = {"skill_dir", "key_folder", "get_env_value_prefer_dotenv", "needs_input"}
-        folder = guide.SKILL_MD.parent
-        for path in (guide.SKILL_MD, *sorted((folder / "references").glob("*.md"))):
-            with self.subTest(path.name):
+        for path in PAGES:
+            with self.subTest(str(path.relative_to(know_how.FOLDER))):
                 text = path.read_text(encoding="utf-8")
                 named = set(re.findall(r"`([a-z]+(?:_[a-z]+)+)`", text))
                 self.assertEqual(
@@ -88,10 +91,10 @@ class GuideTest(unittest.TestCase):
         folder = guide.SKILL_MD.parent
         self.assertIn("### When you need a yes", (folder / "references/request.md").read_text("utf-8"))
         waits = re.compile(r"wait for (?:the|their|a|an) (?:\w+'s )?(?:yes|approval|go-ahead)|stop and wait", re.I)
-        for path in (guide.SKILL_MD, *sorted((folder / "references").glob("*.md"))):
+        for path in PAGES:
             for line in path.read_text(encoding="utf-8").splitlines():
                 if waits.search(line) and "your idea" not in line and "your own idea" not in line:
-                    self.fail(f"{path.name} makes a Bot wait for a yes on its own terms: {line[:160]}")
+                    self.fail(f"{path.relative_to(know_how.FOLDER)} makes a Bot wait for a yes on its own terms: {line[:160]}")
 
 
 if __name__ == "__main__":
