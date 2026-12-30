@@ -1,6 +1,6 @@
 # What Helpovi is and what each part is for
 
-Read it when someone asks what Helpovi can do or how a part works, and before you use a part for the first time. Find an action's input with `find_helpovi_action`. Whose request each one needs stands in its `access`. `references/pages.md` has every page.
+Read it when someone asks what Helpovi can do or how a part works, or when a part's own actions do not tell you what it is for. Find an action's input with `find_helpovi_action`. Whose request each one needs stands in its `access`. `references/pages.md` has every page.
 
 Explain only the part they asked about, in two or three sentences with an example from their own work, then offer to do it. Never recite this list.
 

@@ -37,11 +37,16 @@ test("an action's file to read first is in the guide, and a search names it", ()
   }
   const found = z
     .object({ actions: z.array(z.object({ name: z.string(), read: z.string().optional() })) })
-    .parse(findActions({ words: "make a new bot" }, () => null));
+    .parse(findActions({ words: "publish an app" }, () => null));
   assert.equal(
-    found.actions.find(({ name }) => name === "botAdmin.create")?.read,
-    "references/bot.md",
+    found.actions.find(({ name }) => name === "apps.publish")?.read,
+    "references/apps.md",
   );
+  // A Bot starts with the work: an action whose line and input say enough names no file.
+  const plain = z
+    .object({ actions: z.array(z.object({ name: z.string(), read: z.string().optional() })) })
+    .parse(findActions({ words: "make a new bot" }, () => null));
+  assert.equal(plain.actions.find(({ name }) => name === "botAdmin.create")?.read, undefined);
   // A service's name matches no action; the Bot must not take that for "it cannot be connected".
   const service = z
     .object({ actions: z.array(z.unknown()), message: z.string() })

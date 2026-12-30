@@ -46,7 +46,9 @@ class PluginSkillsTest(unittest.TestCase):
                 with self.subTest(text=name, reference=reference):
                     self.assertTrue((GUIDE / reference).is_file())
         files = {f"references/{path.name}" for path in (GUIDE / "references").iterdir()}
-        self.assertEqual(named["SKILL.md"], files)
+        # The guide's index names most references by the file's name alone, one to a line.
+        indexed = {f"references/{name}.md" for name in re.findall(r"^- `([\w-]+)`: ", texts["SKILL.md"], re.M)}
+        self.assertEqual(named["SKILL.md"] | indexed, files)
         widgets = {f"assets/widgets/{path.name}" for path in (GUIDE / "assets/widgets").iterdir()}
         self.assertEqual(named["references/live-pages.md"] & widgets, widgets)
 

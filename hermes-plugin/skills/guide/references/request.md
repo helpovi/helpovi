@@ -1,6 +1,6 @@
 # From a request to a finished result
 
-Read it before work that matters: other people see it, it costs something, it runs again and again, or it changes what the company relies on. Read it too before you make many pieces of one kind. A quick question needs none of this.
+The detail for work that matters: other people see it, it costs something, it runs again and again, or it changes what the company relies on, and for many pieces of one kind. Take from it what the work in front of you lacks. A quick question or a short task needs none of this.
 
 ## What the request is really for
 

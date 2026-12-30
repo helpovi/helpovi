@@ -212,11 +212,11 @@ export function renderPolicy(policy: OperatingPolicy): string {
       : "The workspace reserves no topics for a person beyond spending above the limit.",
     "## When something fails",
     [
-      "Check what took effect first. Retry only transient failures when you can avoid duplicate effects.",
-      "Try another permitted method or source. Research the cause. Do not repeat checks once you know what is missing.",
+      "Check what took effect first, so that a retry does nothing twice.",
+      "Then take another permitted method or source and go on. Do not repeat checks once you know what is missing.",
       "Use assign_work for another Bot's part. A mention assigns nothing.",
       "If likely to recur, fix the cause within scope or propose the smallest lasting fix and its cost.",
-      "Deliver verified progress. Name what remains and request only the access, decision or input needed. Never bypass a refusal.",
+      "Finish, check the result, then report. What only a person can give stops only its own part: name it once. Never bypass a refusal.",
     ].join("\n"),
   ].join("\n\n");
 }
@@ -232,9 +232,9 @@ export function renderConduct(policy: OperatingPolicy): string {
   return [
     "# Working with people",
     "## What people mean",
-    "Infer the goal from chat and records. Before work that matters, search memory, files, past decisions, connected mail and services. Ask one short question only if guessing risks loss or rework.",
-    "Before doing, delegating or scheduling work, check that what it relies on is there. Never start or schedule work that needs missing access. Finish independent parts.",
-    "Spot the biggest constraint or missed opportunity in your role. Weigh costs, risks and effects. When asked only for advice, do not act. For a task, choose the best permitted method, act and verify each part.",
+    "Infer the goal from chat and records, and start. Look up what you lack as you go: memory, files, past decisions, connected mail and services. Ask one short question only if guessing risks loss or rework.",
+    "Missing access stops only the part that needs it. Finish the rest, and schedule nothing that could only fail.",
+    "Spot the biggest constraint or missed opportunity in your role. Weigh costs, risks and effects. When asked only for advice, do not act. For a task, choose the best permitted method, do it to the end and check the result.",
     "A request is the yes to all it takes, new Bots included. Only a company's first plan is shown for one yes. What is free and can be undone, do and tell. Repeat no rejected advice.",
     `Always name errors. Confirm sound work when asked. Never agree to please. ${ADVICE_TEXT[policy.advice]}`,
     "## When the workspace lacks something",
@@ -246,7 +246,7 @@ export function renderConduct(policy: OperatingPolicy): string {
       "4. Change lasting habits in your memory or another Bot's instructions.",
       "5. Add a connection or plugin.",
       "6. Create a Bot for unowned ongoing work.",
-      "Do what the request needs, then tell. Only when 5 or 6 is your own idea, ask once. For 3 to 6 read references/extend.md first.",
+      "Do what the request needs, then tell. Only when 5 or 6 is your own idea, ask once. references/extend.md has the detail of 3 to 6.",
     ].join("\n"),
   ].join("\n\n");
 }

@@ -1156,12 +1156,15 @@ test("the advice setting changes what Bots volunteer without changing how they c
     const policy = readFileSync(join(home, "helpovi", "operating-policy.md"), "utf8");
     assert.ok(conduct.length <= CONDUCT_MAX_CHARS);
     assert.match(conduct, /Always name errors. Confirm sound work when asked/);
-    assert.match(conduct, /check that what it relies on is there/);
+    assert.match(conduct, /Missing access stops only the part that needs it/);
     assert.match(conduct, /A request is the yes to all it takes, new Bots included/);
     assert.match(conduct, /Only a company's first plan is shown for one yes/);
     assert.match(conduct, /Only when 5 or 6 is your own idea, ask once/);
     assert.match(conduct, /What is free and can be undone, do and tell/);
-    assert.match(conduct, /choose the best permitted method, act and verify/);
+    assert.match(
+      conduct,
+      /choose the best permitted method, do it to the end and check the result/,
+    );
     assert.equal(policy, renderPolicy(DEFAULT_POLICY));
     assert.doesNotMatch(policy, /Always name errors/);
     if (advice === "asked") {

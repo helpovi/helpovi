@@ -60,7 +60,8 @@ export const ACTION_LINES: {
       setS3: "Set the S3 storage each backup is also uploaded to.",
       run: "Back up now.",
       restorable: "List the backups that can be restored.",
-      restore: "Restore a backup over everything this installation holds.",
+      restore:
+        "Restore a backup over everything this installation holds: every change since is lost and everyone is signed out. Say how old the backup is and what will be lost, and run it only on a clear yes.",
       followRestore: "Read how a running restore is going, or how the last one ended.",
       upload: {
         start: "Begin sending a backup file to the server, to restore from it.",
@@ -108,7 +109,8 @@ export const ACTION_LINES: {
         "Turn one of a Bot's tools on for its chats and routines, or off everywhere it works. The answer says whether it works on that Bot's computer (ready), still installs (settingUp; ask again) or what is missing (why). A Bot whose commands run apart from the server leaves an install to an owner.",
       hubSearch: "Search the skills hub for skills to install.",
       hubScan: "Read the security scan of a hub skill before installing it.",
-      hubInstall: "Install a skill from the hub into a Bot.",
+      hubInstall:
+        "Install a skill from the hub into a Bot, once you read its security scan with abilities.hubScan.",
       hubInstallState: "Read how a skill's installation is going.",
       plugins: "List the plugins installed into a Bot.",
       setPlugin: "Turn an installed plugin on or off for a Bot.",
@@ -1421,56 +1423,13 @@ export const ACTION_LINES: {
   },
 };
 
-/** The guide's reference a Bot reads before it runs an action that needs more than its input. */
+/**
+ * The guide's reference a Bot reads before it runs an action whose result shows nothing or cannot be
+ * put right when it is made without the file: the layout of an app, a view's page and the plan's
+ * folder are in no input. Every other action says what it needs in its line, its input or its error.
+ */
 export const READ_FIRST: Readonly<Record<string, string>> = {
-  "documents.look": "references/helpovi.md",
-  "abilities.createSkill": "references/skills.md",
-  "abilities.saveSkill": "references/skills.md",
-  "abilities.shareSkill": "references/skills.md",
-  "lessons.open": "references/skills.md",
-  "lessons.keep": "references/skills.md",
-  "lessons.finish": "references/skills.md",
-  "abilities.hubInstall": "references/skills.md",
-  "plugins.catalog": "references/connect.md",
-  "abilities.pluginInstall": "references/connect.md",
-  "connections.overview": "references/connect.md",
-  "connections.apps": "references/connect.md",
-  "connections.connect": "references/connect.md",
-  "connections.addByAddress": "references/connect.md",
-  "botAdmin.create": "references/bot.md",
-  "botAdmin.createByChat": "references/extend.md",
-  "botAdmin.setInstructions": "references/extend.md",
-  "botAdmin.setAnswerStyle": "references/bot.md",
-  "botAdmin.setStarters": "references/bot.md",
-  "routines.create": "references/bot.md",
-  "company.setPolicy": "references/extend.md",
-  "hermesSettings.set": "references/extend.md",
-  "setup.readiness": "references/company.md",
   "plans.start": "references/plan.md",
-  "plans.placement": "references/plan.md",
-  "plans.apply": "references/plan.md",
-  "templates.addBot": "references/bot.md",
-  "data.save": "references/request.md",
-  "rules.save": "references/rules.md",
-  "rules.propose": "references/rules.md",
-  "rules.remove": "references/rules.md",
   "views.save": "references/views.md",
   "apps.publish": "references/apps.md",
-  "settings.setMenu": "references/settings.md",
-  "models.set": "references/settings.md",
-  "accounts.addKey": "references/settings.md",
-  "accounts.setBackups": "references/settings.md",
-  "budget.set": "references/settings.md",
-  "budget.setLimit": "references/settings.md",
-  "messaging.telegramStart": "references/settings.md",
-  "messaging.whatsAppStart": "references/settings.md",
-  "backups.turnOn": "references/settings.md",
-  "backups.restore": "references/settings.md",
-  "settings.updateHermes": "references/settings.md",
-  "computer.setCommandPlace": "references/settings.md",
-  "memory.saveFact": "references/memory.md",
-  "memory.setUpHere": "references/memory.md",
-  "memory.connect": "references/memory.md",
-  "passwords.add": "references/trouble.md",
-  "goals.save": "references/helpovi.md",
 };

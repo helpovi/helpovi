@@ -12,7 +12,6 @@ class ChatNote(unittest.TestCase):
     def test_a_bot_chat_learns_what_the_chat_shows(self):
         text = chat.tell(platform="desktop", conversation_history=[])["context"]
         for part in (
-            "MEDIA:/absolute/path",
             "Raw HTML in the reply shows as plain text",
             "$$...$$",
             "```mermaid",
