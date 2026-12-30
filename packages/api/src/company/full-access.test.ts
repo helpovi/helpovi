@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 
 import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
@@ -21,15 +24,19 @@ import { readPolicy } from "./policy";
 let store: TestDatabase;
 let hub: HermesHub;
 let main: string;
+// The policy is written into the Hermes home.
+let home: string;
 beforeEach(async () => {
   store = createTestDatabase();
-  hub = new HermesHub({ install: { home: "unused", bin: "unused", agentDir: "unused" } });
+  home = mkdtempSync(join(tmpdir(), "helpovi-full-access-"));
+  hub = new HermesHub({ install: { home, bin: "unused", agentDir: "unused" } });
   await bindTestProfiles(store.db, hub, ["default", "ada"]);
   main = botIdOf(hub, "default");
 });
 afterEach(async () => {
   await hub.close();
   store.close();
+  rmSync(home, { recursive: true, force: true });
 });
 
 const server = () => ({ db: store.db, hermes: async () => hub, trustedOrigins: [] });
