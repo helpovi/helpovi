@@ -4,12 +4,12 @@
  */
 import { directionOf } from "@helpovi/i18n/languages";
 
-import type { ComputerRun, ComputerState, ComputerWorkspace } from "../shared/computer.ts";
+import type { Access, ComputerRun, ComputerState, ComputerWorkspace } from "../shared/computer.ts";
 import { element, keepingFocus, make } from "../shared/page.ts";
 
 interface ComputerBridge {
   state(): Promise<ComputerState | null>;
-  allow(workspace: string, bot: string, allowed: boolean): void;
+  access(workspace: string, bot: string, access: Access): void;
   stop(): void;
   onChanged(next: () => void): void;
 }
@@ -61,6 +61,56 @@ function switchOf(label: string, on: boolean, change: () => void): HTMLButtonEle
   return button;
 }
 
+const CHOICES: readonly Access[] = ["off", "limited", "full"];
+/** The words of each choice and of what it lets a Bot do, by their keys in `desktop.work`. */
+const CHOICE = { off: "choiceOff", limited: "choiceLimited", full: "choiceFull" } as const;
+const MEANS = { off: "meansOff", limited: "meansLimited", full: "meansFull" } as const;
+let groups = 0;
+
+/** The round track of `packages/ui` for a value the person picks, drawn without React. */
+function choiceOf(
+  legend: string,
+  value: Access,
+  label: (choice: Access) => string,
+  usable: (choice: Access) => boolean,
+  change: (choice: Access) => void,
+): HTMLFieldSetElement {
+  const name = `access-${(groups += 1)}`;
+  const pill = make(
+    "span",
+    "absolute inset-y-0 start-0 w-[calc(100%/var(--count))] translate-x-[calc(var(--index)*100%*var(--dir))] rounded-full bg-accent transition-transform duration-280 ease-sheet",
+  );
+  pill.setAttribute("aria-hidden", "true");
+  const track = make(
+    "div",
+    "relative grid auto-cols-fr grid-flow-col rounded-full bg-fill-1 [--dir:1] rtl:[--dir:-1]",
+    pill,
+  );
+  track.style.setProperty("--count", String(CHOICES.length));
+  track.style.setProperty("--index", String(CHOICES.indexOf(value)));
+  for (const choice of CHOICES) {
+    const input = make("input", "sr-only");
+    input.type = "radio";
+    input.name = name;
+    input.value = choice;
+    input.checked = choice === value;
+    input.disabled = !usable(choice);
+    input.dataset.key = `${legend}:${choice}`;
+    input.addEventListener("change", () => change(choice));
+    const words = make("span", "truncate px-3", label(choice));
+    track.append(
+      make(
+        "label",
+        "relative flex h-11 min-w-0 cursor-pointer items-center justify-center rounded-full text-footnote font-medium text-ink-2 transition-colors duration-150 select-none has-checked:text-accent-ink has-disabled:cursor-default has-disabled:opacity-50 has-focus-visible:outline-2 hover:not-has-checked:text-ink compact:h-9",
+        input,
+        words,
+      ),
+    );
+  }
+  const words = make("legend", "sr-only", legend);
+  return make("fieldset", "min-w-0", words, track);
+}
+
 async function start(bridge: ComputerBridge): Promise<void> {
   const page = element("page", HTMLElement);
   const workspaces = element("workspaces", HTMLDivElement);
@@ -78,18 +128,51 @@ async function start(bridge: ComputerBridge): Promise<void> {
       (_match, name: string) => values[name] ?? "",
     );
 
+  /** What the Bot's present choice lets it do, and what this computer cannot do for it. */
+  const meaning = (access: Access): string[] => {
+    if (access !== "full" || !state) return [t(MEANS[access])];
+    if (!state.keeps) return [t(MEANS.full), t("meansNoKeeping")];
+    return [t(MEANS.full), ...(state.screen ? [] : [t("meansNoScreen")])];
+  };
+
   const botRow = (workspace: ComputerWorkspace, bot: ComputerWorkspace["bots"][number]) => {
     const name = bot.name ?? t("unnamed");
-    const button = switchOf(t("allowed", { name }), bot.allowed, () => {
-      said.textContent = "";
-      bridge.allow(workspace.id, bot.id, !bot.allowed);
-    });
-    button.dataset.key = `${workspace.id}:${bot.id}`;
-    // Without the workspace nobody can say yes for this sign-in; taking a yes back always works.
-    button.disabled = !bot.allowed && workspace.standing !== "open";
-    button.classList.toggle("opacity-50", button.disabled);
     const words = make("bdi", "min-w-0 flex-1 text-subhead break-words", name);
-    return make("li", ITEM, make("div", ROW, words, button));
+    const open = workspace.standing === "open";
+    // Every other Bot is asked about or not; full access is given to one Bot by name.
+    if (bot.id === "*") {
+      const on = bot.access !== "off";
+      const button = switchOf(t("allowed", { name }), on, () => {
+        said.textContent = "";
+        bridge.access(workspace.id, bot.id, on ? "off" : "limited");
+      });
+      button.dataset.key = `${workspace.id}:${bot.id}`;
+      button.disabled = !on && !open;
+      button.classList.toggle("opacity-50", button.disabled);
+      return make("li", ITEM, make("div", ROW, words, button));
+    }
+    const rank = (access: Access) => CHOICES.indexOf(access);
+    const choice = choiceOf(
+      t("access", { name }),
+      bot.access,
+      (each) => t(CHOICE[each]),
+      // Without the workspace nobody can give more for this sign-in; taking it back always works.
+      (each) => open || rank(each) <= rank(bot.access),
+      (each) => {
+        said.textContent = "";
+        bridge.access(workspace.id, bot.id, each);
+      },
+    );
+    const notes = meaning(bot.access).map((line) =>
+      make("p", "text-footnote text-pretty text-ink-2", line),
+    );
+    return make(
+      "li",
+      `${ITEM} space-y-2 px-4 py-3`,
+      words,
+      choice,
+      make("div", "space-y-1", ...notes),
+    );
   };
 
   const section = (workspace: ComputerWorkspace) => {
@@ -126,7 +209,12 @@ async function start(bridge: ComputerBridge): Promise<void> {
       "font-mono text-footnote break-all",
       make("summary", "min-h-6 cursor-pointer", make("code", "select-text", run.command)),
       make("code", "mt-1.5 block whitespace-pre-wrap text-ink-2 select-text", run.script),
+      ...(run.output
+        ? [make("code", "mt-1.5 block whitespace-pre-wrap select-text", run.output)]
+        : []),
     );
+    // What a command writes is in view while it runs, without a press.
+    if (run.result === null && run.output) opened.add(run.id);
     if (command.firstElementChild instanceof HTMLElement)
       command.firstElementChild.dataset.key = `run:${run.id}`;
     command.open = opened.has(run.id);

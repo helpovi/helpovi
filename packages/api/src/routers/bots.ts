@@ -154,19 +154,22 @@ const stagedIn = (
   ...(input.files ? { files: input.files.map((each) => stagedPath(context, input, each)) } : {}),
 });
 
-/** The computer a message was sent from, when its desktop app proves it (ADR-031). */
-const computerOf = (
+/**
+ * The computer a message was sent from, when its desktop app proves it, or else a computer on which
+ * its person gave the Bot full access, when that computer's own app says so (ADR-031). Only a
+ * message the person wrote themselves (`written`) is offered to such a computer.
+ */
+const computerOf = async (
   context: CompanySource & { session: { user: { id: string }; session: { id: string } } },
   { botId, topic, from }: Pick<z.infer<typeof sendInput>, "botId" | "topic" | "from">,
-) =>
-  from
-    ? deviceDesk(context.db).sentFrom(
-        { userId: context.session.user.id, sessionId: context.session.session.id },
-        { botId, topic: topic ?? null },
-        from,
-        context.hermes,
-      )
-    : null;
+  written = true,
+) => {
+  const desk = deviceDesk(context.db);
+  const by = { userId: context.session.user.id, sessionId: context.session.session.id };
+  const at = { botId, topic: topic ?? null };
+  const sent = from ? await desk.sentFrom(by, at, from, context.hermes) : null;
+  return sent ?? (written ? desk.offered(by, at, context.hermes) : null);
+};
 
 /** How Hermes names the person writing a turn (ADR-026). */
 const authorOf = (user: { id: string; name: string }) => ({
@@ -458,7 +461,9 @@ export const botsRouter = {
       const body = input.hidden
         ? text
         : await carryNote(context, sender, botId, input.topic ?? null, note, text);
-      const computer = await computerOf(context, input);
+      // What the page sends by itself and what a call hears is not a message the person wrote.
+      const written = !input.hidden && input.voice === undefined;
+      const computer = await computerOf(context, input, written);
       await replacesWait(context, input, { call: input.voice !== undefined });
       const result = await runMessage(
         context,

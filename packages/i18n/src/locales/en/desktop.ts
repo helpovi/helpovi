@@ -249,7 +249,7 @@ export const desktop = {
   work: {
     title: "Bots on this computer",
     intro:
-      "A Bot you allowed can run commands here when you write to it from this app. Turn it off to take that back.",
+      "Choose what each Bot may do on this computer. You can change it here at any time, and one press below stops everything Bots run here.",
     shell:
       "Bots need Git for Windows to work on this computer. Install it, then open Helpovi again.",
     none: "Helpovi asks you the first time a Bot of {{host}} needs this computer. The Bot is listed here after that.",
@@ -261,6 +261,18 @@ export const desktop = {
     unnamed: "Bot with an unknown name",
     every: "Every other Bot",
     allowed: "{{name}} may work on this computer",
+    access: "What {{name}} may do on this computer",
+    choiceOff: "Off",
+    choiceLimited: "Commands",
+    choiceFull: "Full access",
+    meansOff: "Does nothing on this computer.",
+    meansLimited:
+      "Runs commands and reads and writes files here while it answers a message you sent from this app. What it starts ends with the command.",
+    meansFull:
+      "Also works here when you write to it from your phone or a browser, as long as this app is open. It can keep programs running, let its helpers work here, and see and use your screen. This stays on until you change it here.",
+    meansNoKeeping: "On Windows a Bot cannot yet keep a program running or use the screen.",
+    meansNoScreen:
+      "To see and use the screen, a Bot needs the program cua-driver on this computer. Ask the Bot to set it up.",
     ran: "Commands since Helpovi opened",
     nothing: "No Bot has run anything here.",
     running: "Running",

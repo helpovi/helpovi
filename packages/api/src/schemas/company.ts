@@ -1,4 +1,5 @@
 import { botIdSchema } from "@helpovi/api/schemas/bots";
+import { personComputerKind } from "@helpovi/api/schemas/devices";
 import { kindValuesSchema } from "@helpovi/api/schemas/kind-values";
 import { workLimitValuesSchema } from "@helpovi/api/schemas/limit-values";
 import { neverRuleValuesSchema } from "@helpovi/api/schemas/never-rules";
@@ -445,14 +446,14 @@ export const auditEntrySchema = z.discriminatedUnion("subject", [
     after: workPlaceValueSchema,
   }),
   /**
-   * A person allowed or turned off a Bot on their own computer, or a turn of theirs used it
-   * (ADR-031). What ran there is not in the log.
+   * A person allowed a Bot on their own computer, gave it full access or turned it off, or a turn of
+   * theirs used it (ADR-031). What ran there is not in the log.
    */
   z.object({
     ...auditEntryBase,
     subject: z.literal("personComputer"),
     botId: botIdSchema,
-    kind: z.enum(["allowed", "turnedOff", "used"]),
+    kind: personComputerKind,
   }),
   /** Helpovi's own version: what an owner decided about its updates and how each one ended. */
   z.object({

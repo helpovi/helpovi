@@ -6,8 +6,9 @@ there is no rule. `workspace` refuses a call for a person's own computer. `one` 
 would run on another computer than the Bot's: another place for commands, a container whose daemon is
 elsewhere, a saved machine, a cloud browser, a page reader that fetches from its own servers and an
 agent outside the workspace. What cannot be read or told is refused too. The rule judges the place a
-call resolves to, not what a command then does. With no rule, only a background command and a helper's call
-on a person's computer are refused.
+call resolves to, not what a command then does. With no rule, a background command and a helper's call
+on a person's computer are refused unless that computer's own app said its person gave the Bot full
+access there, which the gate asks the server.
 
 dashboard/work_place_routes.py loads this file by its path to say what the rule would stop, so nothing
 here imports a neighbour at the top.
@@ -44,15 +45,22 @@ UNREADABLE = (
     "another computer runs. Tell the person an owner needs to look at it."
 )
 UNKNOWN = "Helpovi could not tell where this would run, so it did not run."
-# The desktop app ends everything a command started once that command is over.
+# Without full access the desktop app ends everything a command started once that command is over.
 NO_BACKGROUND = (
-    "Nothing keeps running in the background on a person's computer, so this did not run. Run it "
+    "Nothing keeps running in the background on this person's computer, so this did not run. Run it "
+    "without `background`, or on your own computer. It can keep running there once the person gives "
+    "you full access in their Helpovi desktop app."
+)
+# Full access on a system where the app cannot find again what a command leaves running.
+NO_KEEPING = (
+    "This person's computer keeps nothing running after its command, so this did not run. Run it "
     "without `background`, or on your own computer."
 )
 # Hermes lets a helper run on after the turn that started it, and only that turn may use the computer.
 NO_HELPER = (
-    "A helper gets no person's computer, so this did not run. Say in your result what has to run "
-    "there: the Bot that started you can do it in its own turn."
+    "A helper gets this person's computer only when the person gave the Bot full access in their "
+    "Helpovi desktop app, so this did not run. Say in your result what has to run there: the Bot "
+    "that started you can do it in its own turn."
 )
 STAY = " Do not look for a way around it: say what could not be done."
 
@@ -184,6 +192,21 @@ def _helper() -> bool:
         return True
 
 
+def beyond(root: Path) -> dict:
+    """What the person's computer that works for this Bot now does beyond single commands.
+
+    The server passes on what that computer's own app said. Unreachable or unclear counts as nothing,
+    and the computer itself ends what its person did not allow whatever is said here.
+    """
+    try:
+        from . import company
+
+        said = company.call_server(root, "computer_access", company._profile(), {})
+    except Exception:
+        return {}
+    return said if isinstance(said, dict) and said.get("ok") is True else {}
+
+
 def _gated(tool_name: str, args) -> bool:
     return (
         tool_name in COMMANDS
@@ -193,7 +216,7 @@ def _gated(tool_name: str, args) -> bool:
     )
 
 
-def check(root: Path, tool_name: str, args, task_id=None) -> dict | None:
+def check(root: Path, tool_name: str, args, task_id=None, access=beyond) -> dict | None:
     """The `pre_tool_call` verdict. Hermes lets a call through when a hook raises, so nothing raises."""
     if not _gated(tool_name, args):
         return None
@@ -210,9 +233,16 @@ def check(root: Path, tool_name: str, args, task_id=None) -> dict | None:
         if value == ANYWHERE:
             if not person:
                 return None
-            if _helper():
+            helper, background = _helper(), bool(given.get("background"))
+            if not helper and not background:
+                return None
+            said = access(root)
+            if helper and said.get("full") is not True:
                 return {"action": "block", "message": NO_HELPER}
-            return {"action": "block", "message": NO_BACKGROUND} if given.get("background") else None
+            if background and said.get("background") is not True:
+                full = said.get("full") is True
+                return {"action": "block", "message": NO_KEEPING if full else NO_BACKGROUND}
+            return None
         if own:
             why = reason(tool_name, given, task_id)
         else:

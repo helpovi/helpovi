@@ -20,6 +20,8 @@ const FAILED = 4500;
 const id = z.string().min(1).max(200);
 const place = { botId: z.string().min(1).max(200), topic: z.string().max(200).nullable() };
 const confirmSchema = z.object({ type: z.literal("confirm"), id, mark: z.string(), ...place });
+/** A message the person sent from another device, for a Bot that may have full access here. */
+const offerSchema = z.object({ type: z.literal("offer"), id, ...place });
 const requestSchema = z.object({
   type: z.literal("request"),
   id,
@@ -37,10 +39,20 @@ const messageSchema = z.discriminatedUnion("type", [
     home: z.string().max(64).optional(),
   }),
   confirmSchema,
+  offerSchema,
   requestSchema,
   z.object({ type: z.literal("over"), turn: z.string() }),
 ]);
 export type DeviceConfirm = z.infer<typeof confirmSchema>;
+export type DeviceOffer = z.infer<typeof offerSchema>;
+/** What this computer does for a Bot with full access, as the app itself reads its person's choice. */
+export type FullAccess = {
+  full: boolean;
+  /** A program the Bot starts may run on after its command. */
+  background: boolean;
+  /** The Bot may see and use the screen. */
+  screen: boolean;
+};
 export type DeviceRequest = z.infer<typeof requestSchema>;
 interface Rule {
   value: string;
@@ -56,7 +68,9 @@ export type DeviceAnswer =
 export class Refusal extends Error {}
 
 export interface DeviceWork {
-  confirm: (asked: DeviceConfirm) => boolean;
+  confirm: (asked: DeviceConfirm) => { confirmed: false } | ({ confirmed: true } & FullAccess);
+  /** A mark of this computer's own making when the person gave the Bot full access; else none. */
+  offer: (asked: DeviceOffer) => { mark: null } | ({ mark: string; idle: number } & FullAccess);
   /** `permit` ends with the stream and with the rule; what the request started ends with it. */
   request: (asked: DeviceRequest, permit: AbortSignal) => Promise<Record<string, unknown>>;
   /** The turn that a marked message started is over, by the digest of its mark. */
@@ -228,11 +242,15 @@ export class DeviceLink {
   }
 
   /** Not awaited by the stream, since a command may run for hours while the rule is repeated. */
-  private async reply(message: DeviceConfirm | DeviceRequest): Promise<void> {
+  private async reply(message: DeviceConfirm | DeviceOffer | DeviceRequest): Promise<void> {
     const why = this.refusal();
     if (message.type === "confirm") {
-      const confirmed = why === null && this.options.work.confirm(message);
-      return this.send({ id: message.id, result: { confirmed } });
+      const result = why === null ? this.options.work.confirm(message) : { confirmed: false };
+      return this.send({ id: message.id, result });
+    }
+    if (message.type === "offer") {
+      const result = why === null ? this.options.work.offer(message) : { mark: null };
+      return this.send({ id: message.id, result });
     }
     try {
       const { permit } = this;

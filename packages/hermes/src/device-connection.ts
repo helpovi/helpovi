@@ -21,12 +21,17 @@ export interface Computer {
   id: string;
   os: "macos" | "windows" | "linux";
   arch: "arm64" | "x64";
+  /**
+   * Whether the computer's own app said that its person gave this Bot the screen and that the
+   * driver Hermes's `computer_use` speaks to is there. Hermes then offers that tool for it.
+   */
+  screen: boolean;
 }
 
 const OS_NAMES = { macos: "macOS", windows: "Windows", linux: "Linux" } as const;
 
 /** Hermes writes this into the Bot's instructions, and builds its tools from it. */
-export const describeComputer = ({ id, os, arch }: Computer) => ({
+export const describeComputer = ({ id, os, arch, screen }: Computer) => ({
   device_id: id,
   mode: "ask",
   os,
@@ -40,7 +45,7 @@ export const describeComputer = ({ id, os, arch }: Computer) => ({
   shell: os === "windows" ? "Git Bash" : "bash",
   shell_available: true,
   temp_dir: "/tmp",
-  computer_use: false,
+  computer_use: screen,
 });
 
 const addressed = z.object({

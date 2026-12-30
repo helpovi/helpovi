@@ -10,8 +10,8 @@ contextBridge.exposeInMainWorld(
   "helpoviComputer",
   Object.freeze({
     state: () => ipcRenderer.invoke(COMPUTER_CHANNELS.state),
-    allow: (workspace: string, bot: string, allowed: boolean) =>
-      ipcRenderer.send(COMPUTER_CHANNELS.allow, { workspace, bot, allowed }),
+    access: (workspace: string, bot: string, access: string) =>
+      ipcRenderer.send(COMPUTER_CHANNELS.access, { workspace, bot, access }),
     stop: () => ipcRenderer.send(COMPUTER_CHANNELS.stop),
     onChanged: (next: () => void) => {
       ipcRenderer.on(COMPUTER_CHANNELS.changed, () => next());

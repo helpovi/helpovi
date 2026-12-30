@@ -42,9 +42,9 @@ export const devicesRouter = {
     }),
 
   /**
-   * Puts into the change log that the caller allowed or turned off a Bot on this computer. The switch
-   * itself is on the computer, and nothing here turns it. `recorded` is false without the computer's
-   * open link, or for a Bot the caller does not see.
+   * Puts into the change log what the caller chose for a Bot on this computer: allowed, full access
+   * or turned off. The choice itself is on the computer, and nothing here makes it. `recorded` is
+   * false without the computer's open link, or for a Bot the caller does not see.
    */
   allowed: signedInProcedure
     .input(botAllowedInput)

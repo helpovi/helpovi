@@ -43,6 +43,16 @@ export const deviceMessageSchema = z.discriminatedUnion("type", [
     botId: botIdSchema,
     topic: z.string().nullable(),
   }),
+  /**
+   * A message its person sent from another device. The app answers with a mark of its own making
+   * only when that person gave the Bot full access on this computer.
+   */
+  z.object({
+    type: z.literal("offer"),
+    id: asked,
+    botId: botIdSchema,
+    topic: z.string().nullable(),
+  }),
   z.object({
     type: z.literal("request"),
     id: asked,
@@ -59,10 +69,24 @@ export const deviceMessageSchema = z.discriminatedUnion("type", [
 export type DeviceMessage = z.infer<typeof deviceMessageSchema>;
 
 /** The person's switch for a Bot on one of their computers, which only that computer's app says. */
+/**
+ * What the change log says of a person's computer: `used` is a turn that ran commands or touched
+ * files there, `usedScreen` one that used the screen.
+ */
+export const personComputerKind = z.enum([
+  "allowed",
+  "allowedFull",
+  "turnedOff",
+  "used",
+  "usedScreen",
+]);
+
 export const botAllowedInput = z.strictObject({
   computer: computerIdSchema,
   botId: botIdSchema,
   allowed: z.boolean(),
+  /** The person gave the Bot full access there, in the app's own window. */
+  full: z.boolean().default(false),
 });
 
 /** The app's answer to a `confirm` or a `request`; the method decides what `result` must hold. */

@@ -54,7 +54,8 @@ function linked(
     },
     runsHere: (home) => home === here,
     work: {
-      confirm: () => true,
+      confirm: () => ({ confirmed: true, full: false, background: false, screen: false }),
+      offer: () => ({ mark: "made-here", idle: 0, full: true, background: true, screen: false }),
       request: async ({ id }, permit) => {
         if (id === "not-allowed") throw new Refusal("not allowed");
         if (id === "broken") throw new Error("ENOENT /secret/path");
@@ -94,6 +95,8 @@ test("nothing is handed on without a rule, or under any rule but `people`", asyn
     assert.match(message() ?? "", /keeps Bots off this computer/);
     await stream.send({ type: "confirm", id: "c", mark: "m", botId: "ada", topic: null });
     assert.deepEqual(answers.at(-1), { id: "c", result: { confirmed: false } });
+    await stream.send({ type: "offer", id: "o", botId: "ada", topic: null });
+    assert.deepEqual(answers.at(-1), { id: "o", result: { mark: null } });
   }
   assert.equal(seen.forbidden, 3);
   // Without the Hermes its Bots live in, nobody can tell whether that one is this computer's.

@@ -53,8 +53,27 @@ const MARKS_KEPT = 10_000;
 const digest = (value: string) => createHash("sha256").update(value).digest("hex");
 const unknown = () => new DeviceRefused("This turn did not start on that computer");
 
+/** What a computer's app says it does for a Bot its person gave full access; it alone decides that. */
+const beyond = {
+  full: z.boolean().default(false),
+  background: z.boolean().default(false),
+  screen: z.boolean().default(false),
+};
+type Beyond = z.infer<z.ZodObject<typeof beyond>>;
+/** Hermes's name for its tool that sees and uses a screen. */
+const SCREEN_TOOL = "computer_use";
+
 const results = {
-  confirm: z.object({ confirmed: z.boolean() }),
+  confirm: z.object({ confirmed: z.boolean(), ...beyond }),
+  offer: z.object({
+    mark: z
+      .string()
+      .regex(/^[0-9a-f]{64}$/)
+      .nullable(),
+    /** The seconds since its person last used that computer. */
+    idle: z.number().nonnegative().default(0),
+    ...beyond,
+  }),
   authorize: z.object({
     grant: z.string().min(1).max(200).nullish(),
     scope: z.enum(["once", "session"]).nullish(),
@@ -82,16 +101,16 @@ function lastOutput({ output, exit_code, truncated }: z.infer<typeof results.exe
 
 type SignIn = Pick<LinkOwner, "userId" | "sessionId">;
 
-/** One message sent from a computer. */
-interface Mark {
+/** One message sent from a computer, or taken by one whose person gave the Bot full access. */
+interface Mark extends Beyond {
   link: DeviceLink;
   /** `person:<user id>/<operation>`, how the submission Hermes names begins. */
   submission: string;
   digest: string;
   sentAt: number;
   started: boolean;
-  /** The change log names the turn once; commands that start together wait for the same entry. */
-  recorded: Promise<void> | null;
+  /** The change log names each kind of step once a turn; calls that start together wait for one entry. */
+  recorded: Partial<Record<"used" | "usedScreen", Promise<void>>>;
 }
 
 /** Tells the mark's computer that its turn is over, so a question it still shows closes. */
@@ -111,7 +130,7 @@ export interface TurnComputer {
 /** A computer on a conversation, until anything it stands on ends. */
 class Route {
   private readonly ended = new AbortController();
-  private readonly grants = new Map<string, Mark>();
+  private readonly grants = new Map<string, { mark: Mark; screen: boolean }>();
   private readonly commands = new Set<string>();
   /** The marks this route asked its computer about. */
   private readonly asked = new Set<Mark>();
@@ -122,6 +141,8 @@ class Route {
     private readonly db: Database,
     private readonly chat: Chat,
     readonly link: DeviceLink,
+    /** Whether Hermes is told that this computer's screen can be used. */
+    readonly screen: boolean,
   ) {}
 
   get over(): boolean {
@@ -132,7 +153,7 @@ class Route {
     const { os, arch } = this.link.owner;
     // A fresh ID for this opening alone: Hermes takes a computer from every chat that has its ID.
     this.connection = bot.openComputer(
-      { id: randomBytes(16).toString("hex"), os, arch },
+      { id: randomBytes(16).toString("hex"), os, arch, screen: this.screen },
       this.chat.at.topic,
       (request, signal) => this.answer(request, signal),
     );
@@ -186,7 +207,7 @@ class Route {
     }
     if (method === "device.release") {
       const key = digest(params.grant);
-      const mark = this.grants.get(key);
+      const mark = this.grants.get(key)?.mark;
       if (!mark) throw unknown();
       this.grants.delete(key);
       return results.release.parse(await this.ask(method, params, mark.digest, SHORT_MS, until));
@@ -197,26 +218,33 @@ class Route {
     this.asked.add(mark);
     const age = Date.now() - mark.sentAt;
     if (method === "device.authorize") {
-      if (age >= MARK_MS) throw new DeviceRefused("The message was sent too long ago");
+      // A Bot with full access asks for as long as its turn may last.
+      if (age >= (mark.full ? GRANT_MS : MARK_MS))
+        throw new DeviceRefused("The message was sent too long ago");
+      const screen = params.tool === SCREEN_TOOL;
+      if (screen && !mark.screen)
+        throw new DeviceRefused("That computer does not give this Bot its screen");
       const given = results.authorize.parse(
         await this.ask(method, params, mark.digest, AUTHORIZE_MS, until),
       );
-      if (given.grant && !given.denied) this.grants.set(digest(given.grant), mark);
+      if (given.grant && !given.denied) this.grants.set(digest(given.grant), { mark, screen });
       return given;
     }
-    if (this.grants.get(digest(params.grant)) !== mark || age >= GRANT_MS)
+    const granted = this.grants.get(digest(params.grant));
+    if (granted?.mark !== mark || age >= GRANT_MS)
       throw new DeviceRefused("The computer has not allowed this in this turn");
     // Before the command, which does not run when nobody could read later that it did.
-    mark.recorded ??= recordComputer(
+    const kind = granted.screen ? "usedScreen" : "used";
+    mark.recorded[kind] ??= recordComputer(
       this.db,
       this.link.owner.userId,
       this.chat.at.botId,
-      "used",
+      kind,
     ).catch((error: unknown) => {
-      mark.recorded = null;
+      delete mark.recorded[kind];
       throw error;
     });
-    await mark.recorded;
+    await mark.recorded[kind];
     until.throwIfAborted();
     this.commands.add(params.exec_id);
     let finished = false;
@@ -302,7 +330,7 @@ class Chat {
         const running = await this.running(bot);
         // Behind a running turn the first message that waits is next; else this one is.
         if (running !== null) next = this.waiting(running) ?? mark;
-        await this.connect(bot, next.link);
+        await this.connect(bot, next);
       } catch {
         this.drop(next);
       }
@@ -312,6 +340,11 @@ class Chat {
   /** Whether a person's computer is on this conversation now. */
   get inUse(): boolean {
     return this.routes.some((route) => !route.over);
+  }
+
+  /** The messages whose computer is still linked, answered now or next. */
+  get held(): readonly Mark[] {
+    return this.marks.filter((mark) => !mark.link.closed.aborted);
   }
 
   drop(mark: Mark): void {
@@ -368,17 +401,18 @@ class Chat {
         return kept;
       });
       const next = this.waiting(running);
-      if (next) await this.connect(bot, next.link).catch(() => this.drop(next));
+      if (next) await this.connect(bot, next).catch(() => this.drop(next));
       this.wake(this.marks.length > 0 ? MARK_MS : IDLE_MS);
     });
   }
 
-  private async connect(bot: BotConnection, link: DeviceLink): Promise<void> {
+  private async connect(bot: BotConnection, { link, screen }: Mark): Promise<void> {
     const latest = this.routes.at(-1);
-    if (latest && !latest.over && latest.link === link) return;
+    // Hermes builds the Bot's tools from what the computer was declared with, the screen among it.
+    if (latest && !latest.over && latest.link === link && latest.screen === screen) return;
     const why = await denial(this.db, link, this.at);
     if (why) throw new DeviceRefused(why);
-    const route = new Route(this.db, this, link);
+    const route = new Route(this.db, this, link, screen);
     this.routes.push(route);
     await route.open(bot);
   }
@@ -471,11 +505,26 @@ export class DeviceDesk {
    */
   async allowed(
     by: SignIn,
-    { computer, botId, allowed }: z.infer<typeof botAllowedInput>,
+    { computer, botId, allowed, full }: z.infer<typeof botAllowedInput>,
   ): Promise<boolean> {
     if (!this.find(by, computer)) return false;
-    await recordComputer(this.db, by.userId, botId, allowed ? "allowed" : "turnedOff");
+    const kind = !allowed ? "turnedOff" : full ? "allowedFull" : "allowed";
+    await recordComputer(this.db, by.userId, botId, kind);
     return true;
+  }
+
+  /**
+   * What the computers that work for a Bot's conversations now do beyond single commands, as their
+   * own apps said. The plugin words a refusal by it; the computer itself is what enforces it.
+   */
+  beyond(botId: string): Pick<Beyond, "full" | "background"> {
+    const marks = [...this.chats.values()]
+      .filter(({ at }) => at.botId === botId)
+      .flatMap((chat) => chat.held);
+    return {
+      full: marks.some((mark) => mark.full),
+      background: marks.some((mark) => mark.background),
+    };
   }
 
   /** Takes a computer's answer; only a link of the same sign-in can have been asked. */
@@ -508,6 +557,71 @@ export class DeviceDesk {
   ): Promise<TurnComputer | null> {
     const link = this.find(by, computer);
     if (!link) return null;
+    const key = this.use(mark);
+    if (key === null) return null;
+    let topic: string | null;
+    let said: z.infer<typeof results.confirm>;
+    try {
+      // The gateway client of a paired machine runs beside that Hermes (ADR-031, slice 6).
+      if (!(await activeBinding(this.db, at.botId)).primary) return null;
+      if (await denial(this.db, link, at)) return null;
+      const { main } = await readConversationsWith(this.db, by.userId, at.botId);
+      topic = at.topic === main ? null : at.topic;
+      const [answer, answersElsewhere] = await Promise.all([
+        link.ask({ type: "confirm", mark, botId: at.botId, topic }, { within: CONFIRM_MS }),
+        // A slow Hermes does not hold the message back.
+        Promise.race([answersOnApps(hermes, at.botId), sleep(CONFIRM_MS, true, { ref: false })]),
+      ]);
+      said = results.confirm.parse(answer);
+      if (answersElsewhere || !said.confirmed) return null;
+    } catch {
+      return null;
+    }
+    return this.turn(link, at, topic, key, said);
+  }
+
+  /**
+   * The computer for a message its person sent from a phone or a browser: one of their linked
+   * computers whose own app answers that they gave this Bot full access there, the one they used
+   * last when several do. Null when none does, and the message then goes without a computer.
+   */
+  async offered(
+    by: Pick<SignIn, "userId">,
+    at: Place,
+    hermes: Context["hermes"],
+  ): Promise<TurnComputer | null> {
+    const links = [...this.links].filter(({ owner }) => owner.userId === by.userId);
+    if (links.length === 0) return null;
+    try {
+      if (!(await activeBinding(this.db, at.botId)).primary) return null;
+      const { main } = await readConversationsWith(this.db, by.userId, at.botId);
+      const topic = at.topic === main ? null : at.topic;
+      const ask = async (link: DeviceLink) => {
+        if (await denial(this.db, link, at)) return null;
+        const said = results.offer.parse(
+          await link.ask({ type: "offer", botId: at.botId, topic }, { within: CONFIRM_MS }),
+        );
+        const key = said.mark === null || !said.full ? null : this.use(said.mark);
+        return key === null ? null : { link, key, said };
+      };
+      const [answers, answersElsewhere] = await Promise.all([
+        Promise.all(links.map((link) => ask(link).catch(() => null))),
+        Promise.race([answersOnApps(hermes, at.botId), sleep(CONFIRM_MS, true, { ref: false })]),
+      ]);
+      const [chosen, ...others] = answers
+        .filter((each) => each !== null)
+        .sort((one, other) => one.said.idle - other.said.idle);
+      for (const other of answersElsewhere && chosen ? [chosen, ...others] : others)
+        other.link.over(other.key);
+      if (!chosen || answersElsewhere) return null;
+      return this.turn(chosen.link, at, topic, chosen.key, chosen.said);
+    } catch {
+      return null;
+    }
+  }
+
+  /** Takes a mark for one message; null when it served one already. */
+  private use(mark: string): string | null {
     const key = digest(mark);
     if (this.used.has(key)) return null;
     this.used.add(key);
@@ -515,22 +629,16 @@ export class DeviceDesk {
       if (this.used.size <= MARKS_KEPT) break;
       this.used.delete(oldest);
     }
-    let topic: string | null;
-    try {
-      // The gateway client of a paired machine runs beside that Hermes (ADR-031, slice 6).
-      if (!(await activeBinding(this.db, at.botId)).primary) return null;
-      if (await denial(this.db, link, at)) return null;
-      const { main } = await readConversationsWith(this.db, by.userId, at.botId);
-      topic = at.topic === main ? null : at.topic;
-      const [said, answersElsewhere] = await Promise.all([
-        link.ask({ type: "confirm", mark, botId: at.botId, topic }, { within: CONFIRM_MS }),
-        // A slow Hermes does not hold the message back.
-        Promise.race([answersOnApps(hermes, at.botId), sleep(CONFIRM_MS, true, { ref: false })]),
-      ]);
-      if (answersElsewhere || !results.confirm.parse(said).confirmed) return null;
-    } catch {
-      return null;
-    }
+    return key;
+  }
+
+  private turn(
+    link: DeviceLink,
+    at: Place,
+    topic: string | null,
+    key: string,
+    { full, background, screen }: Beyond,
+  ): TurnComputer {
     let held: Mark | null = null;
     const chat = this.chatAt(at, topic);
     return {
@@ -543,7 +651,11 @@ export class DeviceDesk {
           digest: key,
           sentAt: Date.now(),
           started: false,
-          recorded: null,
+          recorded: {},
+          full,
+          // Only a computer whose person chose full access does more than single commands.
+          background: full && background,
+          screen: full && screen,
         };
         // A slow Hermes does not hold the message back; its turn then has no computer.
         await Promise.race([chat.attach(bot, held), sleep(ATTACH_MS, undefined, { ref: false })]);

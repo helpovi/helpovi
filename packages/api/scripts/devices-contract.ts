@@ -89,6 +89,11 @@ class PretendComputer {
         await this.say(message.id, { confirmed: true });
         continue;
       }
+      // No person of this run gave a Bot full access.
+      if (message.type === "offer") {
+        await this.say(message.id, { mark: null });
+        continue;
+      }
       this.got.push(message);
       void this.reply(message)
         .then((result) => this.say(message.id, result))

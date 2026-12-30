@@ -126,6 +126,19 @@ export function killGroup(shell: number, now = false): void {
   kill(-shell);
 }
 
+/** Whether a process group, or else the one process, still runs. Never true on Windows, which has no groups. */
+export function lives(id: number): boolean {
+  if (process.platform === "win32") return false;
+  for (const target of [-id, id])
+    try {
+      process.kill(target, 0);
+      return true;
+    } catch {
+      // No such group; the process itself may still be there.
+    }
+  return false;
+}
+
 export function kill(pid: number): void {
   try {
     process.kill(pid, "SIGKILL");

@@ -75,6 +75,29 @@ class WorkPlaceTest(unittest.TestCase):
                 self.assertIsNone(self.refusal(tool, {"device": "agent"}), tool)
         self.assertIsNone(self.refusal("terminal", {"command": "ls", "device": "user"}))
 
+    def test_full_access_on_the_persons_computer_lets_a_helper_and_a_background_command_through(self):
+        from agent.delegation_context import delegated_child_context
+
+        self.rule('{"value": "people"}')
+        kept = {"command": "serve", "device": "user", "background": True}
+
+        def refusal(args, said):
+            verdict = work_place.check(self.root, "terminal", args, "task", access=lambda _root: said)
+            return verdict and verdict["message"]
+
+        self.assertIsNone(refusal(kept, {"ok": True, "full": True, "background": True}))
+        # Full access on a computer that cannot end what a command leaves running.
+        self.assertEqual(refusal(kept, {"ok": True, "full": True, "background": False}), work_place.NO_KEEPING)
+        self.assertEqual(refusal(kept, {}), work_place.NO_BACKGROUND)
+        with delegated_child_context("child"):
+            self.assertIsNone(refusal({"command": "ls", "device": "user"}, {"full": True, "background": True}))
+            self.assertEqual(refusal({"command": "ls", "device": "user"}, {"full": False}), work_place.NO_HELPER)
+        # An unreachable server says nothing, which refuses as before.
+        self.assertEqual(work_place.beyond(self.root), {})
+        for rule in ("workspace", "one"):
+            self.rule(json.dumps({"value": rule}))
+            self.assertIn("rule", refusal(kept, {"full": True, "background": True}))
+
     def test_the_workspaces_computers_only_refuses_a_persons_own_and_nothing_else(self):
         self.rule('{"value": "workspace"}')
         for tool in ("terminal", "read_file", "write_file", "patch", "search_files", "computer_use"):

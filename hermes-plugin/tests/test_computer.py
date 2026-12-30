@@ -116,6 +116,11 @@ class OwnScreenTest(unittest.TestCase):
         self.assertEqual(verdict["action"], "block")
         self.assertIn("Bot Desktop needs Xvnc on the gateway host.", verdict["message"])
 
+    def test_a_call_for_the_persons_own_computer_leaves_the_bots_screen_alone(self):
+        screen = Screen(starts=False)
+        self.assertIsNone(computer.screen_verdict("computer_use", screen, {"action": "capture", "device": "user"}))
+        self.assertEqual(screen.started, 0)
+
     def test_a_hidden_browser_and_other_tools_reach_no_screen_and_start_nothing(self):
         screen = Screen(window=False)
         self.assertIsNone(computer.screen_verdict("browser_exec", screen))

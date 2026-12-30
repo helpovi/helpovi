@@ -10,12 +10,17 @@ export interface Run {
   scripts: string[];
   /** The exit code of the last one; null while one runs. */
   result: number | null;
+  /** The end of what the scripts wrote so far. */
+  output: string;
 }
 
 const KEPT = 200;
 const COMMAND_MOST = 2_000;
 const SCRIPT_MOST = 8_000;
 const SCRIPTS_KEPT = 20;
+const OUTPUT_MOST = 4_000;
+/** The window is told of new output this often at most. */
+const OUTPUT_EVERY_MS = 250;
 
 export class Runs {
   /** How many run now, also those the list no longer keeps. */
@@ -25,6 +30,7 @@ export class Runs {
   /** The entry of a call, and how many of its scripts run. */
   private readonly calls = new WeakMap<object, { entry: Run; running: number }>();
   private readonly listeners = new Set<() => void>();
+  private telling: NodeJS.Timeout | null = null;
 
   /** Newest first. */
   read(): readonly Readonly<Run>[] {
@@ -63,10 +69,21 @@ export class Runs {
     };
   }
 
+  /** Notes what a script of `call` wrote, for the person who watches it run. */
+  wrote(call: object, chunk: Buffer): void {
+    const held = this.calls.get(call);
+    if (!held) return;
+    held.entry.output = (held.entry.output + chunk.toString("utf8")).slice(-OUTPUT_MOST);
+    this.telling ??= setTimeout(() => {
+      this.telling = null;
+      this.tell();
+    }, OUTPUT_EVERY_MS).unref();
+  }
+
   private add(run: Pick<Run, "at" | "server" | "bot" | "command">): Run {
     this.count += 1;
     const command = run.command.slice(0, COMMAND_MOST);
-    const entry: Run = { ...run, id: this.count, command, scripts: [], result: null };
+    const entry: Run = { ...run, id: this.count, command, scripts: [], result: null, output: "" };
     this.list = [entry, ...this.list].slice(0, KEPT);
     return entry;
   }

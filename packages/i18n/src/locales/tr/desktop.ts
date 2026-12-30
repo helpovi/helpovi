@@ -246,7 +246,7 @@ export const desktop: Catalog["desktop"] = {
   work: {
     title: "Bu bilgisayardaki Bot’lar",
     intro:
-      "İzin verdiğin bir Bot, ona bu uygulamadan yazdığında burada komut çalıştırabilir. İzni geri almak için kapat.",
+      "Her Bot’un bu bilgisayarda ne yapabileceğini seç. Buradan istediğin zaman değiştirebilirsin; aşağıdaki tek düğme Bot’ların burada çalıştırdığı her şeyi durdurur.",
     shell:
       "Bot’ların bu bilgisayarda çalışması için Git for Windows gerekir. Kur, sonra Helpovi’yi yeniden aç.",
     none: "{{host}} adresindeki bir Bot’un bu bilgisayara ilk ihtiyacı olduğunda Helpovi sana sorar. Bot ondan sonra burada görünür.",
@@ -258,6 +258,18 @@ export const desktop: Catalog["desktop"] = {
     unnamed: "Adı bilinmeyen Bot",
     every: "Diğer bütün Bot’lar",
     allowed: "{{name}} bu bilgisayarda çalışabilir",
+    access: "{{name}} bu bilgisayarda ne yapabilir",
+    choiceOff: "Kapalı",
+    choiceLimited: "Komutlar",
+    choiceFull: "Tam erişim",
+    meansOff: "Bu bilgisayarda hiçbir şey yapmaz.",
+    meansLimited:
+      "Bu uygulamadan gönderdiğin bir mesajı cevaplarken burada komut çalıştırır, dosya okur ve yazar. Başlattığı şey komutla birlikte biter.",
+    meansFull:
+      "Bu uygulama açık olduğu sürece, ona telefonundan ya da bir tarayıcıdan yazdığında da burada çalışır. Programları açık tutabilir, yardımcılarını burada çalıştırabilir, ekranını görüp kullanabilir. Sen buradan değiştirene kadar açık kalır.",
+    meansNoKeeping: "Windows’ta bir Bot henüz bir programı açık tutamaz ve ekranı kullanamaz.",
+    meansNoScreen:
+      "Bir Bot’un ekranı görüp kullanması için bu bilgisayarda cua-driver programı gerekir. Kurmasını Bot’tan iste.",
     ran: "Helpovi açıldığından beri çalışan komutlar",
     nothing: "Burada hiçbir Bot bir şey çalıştırmadı.",
     running: "Çalışıyor",

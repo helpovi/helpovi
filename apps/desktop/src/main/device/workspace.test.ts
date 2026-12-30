@@ -34,12 +34,14 @@ async function computer(
     takes: true,
     boxes: [] as { bot: string; command: string; window: object }[],
     during: () => undefined as void | Promise<void>,
+    /** Whether the screen driver is on this computer. */
+    screen: false,
   };
   const now = () => state.now;
   const answers = new Map<string, DeviceAnswer>();
   const heard = new Map<string, (answer: DeviceAnswer) => void>();
   const lines: string[] = [];
-  const reports: { botId: string; allowed: boolean }[] = [];
+  const reports: { botId: string; allowed: boolean; full?: true }[] = [];
   const file = join(folder, "device.json");
   const consents = new Consents(file, "machine", () => undefined);
   const runs = new Runs();
@@ -68,9 +70,9 @@ async function computer(
       answers.set(answer.id, answer);
       heard.get(answer.id)?.(answer);
     },
-    report: async ({ botId, allowed }) => {
+    report: async ({ botId, allowed, full }) => {
       if (!state.takes) throw new Error("offline");
-      reports.push({ botId, allowed });
+      reports.push({ botId, allowed, ...(full ? { full } : {}) });
     },
     changed: () => undefined,
     botName: async (id) => (id === "ghost" ? null : id),
@@ -85,6 +87,9 @@ async function computer(
       shell: "/bin/bash",
       home,
       env: () => ({ HOME: home, PATH: "/usr/bin:/bin", TMPDIR: home }),
+      keeps: true,
+      screen: () => state.screen,
+      idle: () => 7,
     },
     consents,
     questions: new Questions(now),
@@ -118,7 +123,7 @@ async function computer(
     const given = workspace.mark(place, window);
     assert.ok(given);
     const said = await say({ type: "confirm", mark: given.mark, ...place });
-    assert.deepEqual("result" in said && said.result, { confirmed: true });
+    assert.equal("result" in said && said.result.confirmed, true);
     return { ...place, turn: markDigest(given.mark) };
   };
   const request = (method: string, at: object, params: object) =>
@@ -181,14 +186,14 @@ test("what the person allowed or took back is told to the workspace, once it ans
   assert.deepEqual(reports, [{ botId: "ada", allowed: true }]);
 
   state.takes = false;
-  workspace.setAllowed("ada", false);
+  workspace.setAccess("ada", "off");
   await settled();
-  assert.deepEqual(workspace.answers(), [{ bot: "ada", allowed: false }]);
+  assert.deepEqual(workspace.answers(), [{ bot: "ada", access: "off" }]);
   state.takes = true;
   await rule();
   assert.equal(reports.length, 1, "the same stream says nothing twice");
   workspace.signInChanged();
-  workspace.setAllowed("ada", true);
+  workspace.setAccess("ada", "limited");
   assert.equal(consents.answer(asked), false, "allowed while the workspace is away");
   await wait(1_100);
   await rule();
@@ -196,7 +201,7 @@ test("what the person allowed or took back is told to the workspace, once it ans
 
   // Another person's sign-in hears nothing of it and sees none of the answers.
   state.takes = false;
-  workspace.setAllowed("ada", true);
+  workspace.setAccess("ada", "limited");
   assert.equal(consents.answer(asked), true);
   state.takes = true;
   state.account = "u2";
@@ -246,14 +251,14 @@ test("a yes for every Bot asks about none, and leaves a Bot turned off alone", a
     ["ada", "bora"].map((botId) => ({ botId, allowed: true })),
     "each Bot is recorded as it first works here",
   );
-  workspace.setAllowed("bora", false);
+  workspace.setAccess("bora", "off");
   const bora = { botId: "bora", topic: null };
   const mark = workspace.mark(bora, window)?.mark;
   const said = await say({ type: "confirm", mark, ...bora });
   assert.deepEqual("result" in said && said.result, { confirmed: false });
 
   // Turned off, it stands for no new Bot, and a Bot already recorded keeps its own yes.
-  workspace.setAllowed(EVERY_BOT, false);
+  workspace.setAccess(EVERY_BOT, "off");
   assert.ok(await grant(await turn()));
   assert.equal(state.boxes.length, 1);
   state.button = 0;
@@ -307,7 +312,7 @@ test("nothing runs when one thing it stands on is missing", async (t) => {
       return c.exec(at, given);
     },
     "a yes that was not turned off": async (c, at, given) => {
-      c.workspace.setAllowed("ada", false);
+      c.workspace.setAccess("ada", "off");
       return c.exec(at, given);
     },
     "a turn nobody stopped": async (c, at, given) => {
@@ -518,7 +523,7 @@ test("a running command ends with whatever it stands on", async (t) => {
   const ends: Record<string, (c: Computer, at: object) => unknown> = {
     "the server's cancel": (c, at) => c.request("cancel", { ...at, turn: "" }, { exec_id: "long" }),
     "another rule": (c) => c.rule("one"),
-    "the Bot turned off": (c) => c.workspace.setAllowed("ada", false),
+    "the Bot turned off": (c) => c.workspace.setAccess("ada", "off"),
     "a stop of everything": (c) => c.workspace.stopEverything(),
     "another sign-in": (c) => c.workspace.signInChanged(),
     "a removed workspace": (c) => c.workspace.stop(),
@@ -624,3 +629,78 @@ function alive(pid: number): boolean {
     return false;
   }
 }
+
+test("full access is the person's own choice here, and what it started ends when they take it back", async (t) => {
+  const c = await computer(t);
+  await c.rule();
+  const offer = async () => refused(await c.say({ type: "offer", ...ada }));
+  const leaves = (file: string) => `sleep 30 & echo $! > ${file}`;
+  const pidIn = (file: string) => Number(readFileSync(join(c.home, file), "utf8"));
+  const gone = async (pid: number) => {
+    for (const from = Date.now(); alive(pid) && Date.now() - from < 3_000;) await wait(20);
+    return !alive(pid);
+  };
+
+  // A message from another device gets no mark from a workspace's word alone.
+  assert.deepEqual(await offer(), { mark: null });
+  const limited = await c.turn();
+  await c.exec(limited, await c.grant(limited), leaves("limited"));
+  assert.deepEqual(await offer(), { mark: null }, "a yes in the box is not full access");
+  assert.ok(await gone(pidIn("limited")), "without full access nothing outlives its command");
+  const screen = { tool: "computer_use", summary: "Use your screen: capture" };
+  const noScreen = await c.request("authorize", limited, screen);
+  assert.equal("result" in noScreen && noScreen.result.denied, true);
+  c.workspace.setAccess(EVERY_BOT, "full");
+  assert.deepEqual(await offer(), { mark: null }, "full access is given to one Bot by name");
+
+  c.workspace.setAccess("ada", "full");
+  assert.deepEqual(c.reports.at(-1), { botId: "ada", allowed: true, full: true });
+  c.state.screen = true;
+  const said = await offer();
+  assert.ok(typeof said === "object" && typeof said.mark === "string");
+  const { mark, ...rest } = said;
+  assert.deepEqual(rest, { idle: 7, full: true, background: true, screen: true });
+  const at = { ...ada, turn: markDigest(mark) };
+  // It asks for the length of its turn, and a box is never shown for it.
+  await c.rule();
+  for (let passed = 0; passed < 31 * MINUTE; passed += 25_000) {
+    c.state.now += 25_000;
+    await c.rule();
+  }
+  const seen = await c.request("authorize", at, screen);
+  assert.ok("result" in seen && typeof seen.result.grant === "string");
+  assert.equal(c.state.boxes.length, 1, "nobody is asked for a message from elsewhere");
+  await c.exec(at, await c.grant(at), leaves("plain"));
+  const own = `{ set -m; ( nohup bash -c "sleep 30" >/dev/null 2>&1 ) </dev/null >/dev/null 2>&1 & echo $! > grouped; }`;
+  await c.exec(at, await c.grant(at), own);
+  const [plain, grouped] = [pidIn("plain"), pidIn("grouped")];
+  assert.ok(alive(plain) && alive(grouped), "what the command left running stays");
+  assert.equal(c.runs.running, 2, "and counts as running for the sign in the tray");
+
+  // Back to commands only: the turn from the other device and everything left running end.
+  void c.exec(at, await c.grant(at), "sleep 30", { exec_id: "long" });
+  await wait(100);
+  c.workspace.setAccess("ada", "limited");
+  assert.ok((await gone(plain)) && (await gone(grouped)));
+  for (const from = Date.now(); c.runs.running > 0 && Date.now() - from < 3_000;) await wait(20);
+  assert.equal(c.runs.running, 0);
+  assert.equal(refused(await c.request("authorize", at, screen)), 4403);
+  assert.deepEqual(await offer(), { mark: null });
+  assert.deepEqual(c.reports.at(-1), { botId: "ada", allowed: true });
+});
+
+test("one press ends what Bots with full access left running", async (t) => {
+  const c = await computer(t);
+  await c.rule();
+  await c.grant(await c.turn());
+  c.workspace.setAccess("ada", "full");
+  const at = await c.turn();
+  await c.exec(at, await c.grant(at), "sleep 30 & echo $! > pid");
+  const pid = Number(readFileSync(join(c.home, "pid"), "utf8"));
+  assert.ok(alive(pid));
+  c.workspace.stopEverything();
+  for (const from = Date.now(); alive(pid) && Date.now() - from < 3_000;) await wait(20);
+  assert.equal(alive(pid), false);
+  assert.equal(c.runs.read()[0]?.result, 130);
+  assert.deepEqual(c.workspace.answers(), [{ bot: "ada", access: "full" }], "the choice stays");
+});

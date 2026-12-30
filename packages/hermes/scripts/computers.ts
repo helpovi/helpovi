@@ -99,7 +99,7 @@ export async function computerProblems(profile: string): Promise<string[]> {
   };
   const put = async (id: string, computer: PretendComputer) => {
     computer.connection = await bot.openComputer(
-      { id: computer.id, os: "linux", arch: "x64" },
+      { id: computer.id, os: "linux", arch: "x64", screen: false },
       id,
       computer.answer,
     );

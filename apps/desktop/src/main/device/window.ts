@@ -7,13 +7,13 @@ import {
 } from "electron";
 import { z } from "zod";
 
-import { COMPUTER_CHANNELS, type ComputerState } from "../../shared/computer.ts";
+import { COMPUTER_CHANNELS, type Access, type ComputerState } from "../../shared/computer.ts";
 import { ShellPage } from "../shell-page.ts";
 
-const allowSchema = z.strictObject({
+const accessSchema = z.strictObject({
   workspace: z.string().max(200),
   bot: z.string().max(200),
-  allowed: z.boolean(),
+  access: z.enum(["off", "limited", "full"]),
 });
 
 export interface ComputerWindowOptions {
@@ -22,7 +22,8 @@ export interface ComputerWindowOptions {
   title: () => string;
   look: () => Pick<BrowserWindowConstructorOptions, "backgroundColor" | "icon">;
   state: () => ComputerState;
-  allow: (workspace: string, bot: string, allowed: boolean) => void;
+  /** The person's choice for a Bot, which this window's own page alone can send. */
+  access: (workspace: string, bot: string, access: Access) => void;
   stop: () => void;
 }
 
@@ -36,10 +37,10 @@ export class ComputerWindow {
     this.options = options;
     this.page = new ShellPage(options.directory, "computer");
     ipcMain.handle(COMPUTER_CHANNELS.state, (event) => (this.own(event) ? options.state() : null));
-    ipcMain.on(COMPUTER_CHANNELS.allow, (event, raw: unknown) => {
-      const asked = allowSchema.safeParse(raw);
+    ipcMain.on(COMPUTER_CHANNELS.access, (event, raw: unknown) => {
+      const asked = accessSchema.safeParse(raw);
       if (!this.own(event) || !asked.success) return;
-      options.allow(asked.data.workspace, asked.data.bot, asked.data.allowed);
+      options.access(asked.data.workspace, asked.data.bot, asked.data.access);
     });
     ipcMain.on(COMPUTER_CHANNELS.stop, (event) => {
       if (this.own(event)) options.stop();
@@ -55,7 +56,7 @@ export class ComputerWindow {
     }
     const window = new BrowserWindow({
       width: 480,
-      height: 640,
+      height: 720,
       minWidth: 360,
       minHeight: 420,
       title: this.options.title(),

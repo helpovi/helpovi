@@ -9,6 +9,8 @@ const answerSchema = z.strictObject({
   account: z.string(),
   bot: z.string(),
   allowed: z.boolean(),
+  /** The person chose full access for this Bot in the app's own window; no box and no server sets it. */
+  full: z.literal(true).optional(),
 });
 const fileSchema = z.strictObject({
   /** The computer the file was written on, as a digest. */
@@ -73,22 +75,38 @@ export class Consents {
     return said?.allowed ?? null;
   }
 
+  /** Whether the person gave this one Bot full access here. A yes for every Bot never is one. */
+  full({ server, account, bot, computer }: Asked): boolean {
+    if (bot === EVERY_BOT) return false;
+    const known = this.kept.workspaces.find(
+      (each) => each.server === server && each.computer === computer,
+    );
+    const said = known?.answers.find((each) => each.account === account && each.bot === bot);
+    return said?.allowed === true && said.full === true;
+  }
+
   /** Every Bot this person answered about, in the order of their last answers. */
   answers({ server, account }: Pick<Asked, "server" | "account">): {
     bot: string;
     allowed: boolean;
+    full: boolean;
   }[] {
     const known = this.kept.workspaces.find((each) => each.server === server);
     return (known?.answers ?? [])
       .filter((each) => each.account === account)
-      .map(({ bot, allowed }) => ({ bot, allowed }));
+      .map(({ bot, allowed, full }) => ({ bot, allowed, full: allowed && full === true }));
   }
 
-  set({ server, account, bot, computer }: Asked, allowed: boolean): void {
+  set({ server, account, bot, computer }: Asked, allowed: boolean, full = false): void {
     const known = this.workspace(server);
     if (known.computer !== computer) return;
     known.answers = known.answers.filter((each) => each.account !== account || each.bot !== bot);
-    known.answers.push({ account, bot, allowed });
+    known.answers.push({
+      account,
+      bot,
+      allowed,
+      ...(allowed && full && bot !== EVERY_BOT ? { full: true as const } : {}),
+    });
     this.write();
   }
 

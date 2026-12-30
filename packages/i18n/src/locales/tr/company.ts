@@ -1809,8 +1809,10 @@ export const company: Catalog["company"] = {
       "{{name}}, Bot’ların yalnızca çalışma alanının bilgisayarlarında çalışmasını istedi",
     personComputer: {
       allowed: "{{name}}, kendi bilgisayarında çalışması için {{bot}} adlı Bot’a izin verdi",
+      allowedFull: "{{name}}, {{bot}} adlı Bot’a kendi bilgisayarında tam erişim verdi",
       turnedOff: "{{name}}, kendi bilgisayarında çalışma iznini {{bot}} adlı Bot’tan geri aldı",
       used: "{{bot}}, bir mesaj için {{name}} adlı kişinin bilgisayarını kullandı",
+      usedScreen: "{{bot}}, bir mesaj için {{name}} adlı kişinin bilgisayarının ekranını kullandı",
     },
     helpoviUpdate: {
       automaticOn: "{{name}}, Helpovi’nin otomatik güvenlik güncellemelerini açtı",

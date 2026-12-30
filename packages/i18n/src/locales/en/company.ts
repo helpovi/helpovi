@@ -1794,8 +1794,10 @@ export const company = {
     ownComputerWorkspace: "{{name}} set Bots to work only on the workspace’s computers",
     personComputer: {
       allowed: "{{name}} let {{bot}} work on their own computer",
+      allowedFull: "{{name}} gave {{bot}} full access to their own computer",
       turnedOff: "{{name}} stopped {{bot}} from working on their own computer",
       used: "{{bot}} used the computer of {{name}} for a message",
+      usedScreen: "{{bot}} used the screen of {{name}}'s computer for a message",
     },
     helpoviUpdate: {
       automaticOn: "{{name}} turned on automatic security updates of Helpovi",

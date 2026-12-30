@@ -142,8 +142,11 @@ class HermesScreen:
         runtime.start()
 
 
-def screen_verdict(tool_name: str, screen) -> dict | None:
-    """None when the call stays off a person's screen; a block when the Bot's screen stays off."""
+def screen_verdict(tool_name: str, screen, args=None) -> dict | None:
+    """None when the call stays off this machine's screen; a block when the Bot's screen stays off."""
+    # A call for the computer of the person who gave it runs there, not on this machine's display.
+    if isinstance(args, dict) and args.get("device") == "user":
+        return None
     if tool_name not in SCREEN_TOOLS or not screen.on_desktop() or not screen.on_host():
         return None
     if tool_name != "computer_use" and not screen.opens_window():
@@ -161,6 +164,6 @@ def screen_verdict(tool_name: str, screen) -> dict | None:
     return {"action": "block", "message": UNSTARTED.format(reason="It did not come up in time.")}
 
 
-def own_screen(tool_name: str = "", **_kwargs):
+def own_screen(tool_name: str = "", args=None, **_kwargs):
     """Hermes's `pre_tool_call`: keeps a Bot's screen tools on its own screen."""
-    return screen_verdict(tool_name, HermesScreen())
+    return screen_verdict(tool_name, HermesScreen(), args)

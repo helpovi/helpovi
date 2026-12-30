@@ -9,6 +9,7 @@ import {
   app,
   dialog,
   ipcMain,
+  powerMonitor,
   webContents,
   type BrowserWindow,
   type Cookie,
@@ -31,6 +32,7 @@ import { killAllNow } from "./executor.ts";
 import { hermesHomes, runsHere } from "./homes.ts";
 import { Questions, questionBox, shown } from "./question.ts";
 import { Runs } from "./runs.ts";
+import { screenDriverFolder, withScreenDriver } from "./screen.ts";
 import { findShell } from "./shell.ts";
 import { ComputerWindow, type ComputerWindowOptions } from "./window.ts";
 import { DeviceWorkspace } from "./workspace.ts";
@@ -74,6 +76,9 @@ const signedInSchema = z.object({ user: z.object({ id: z.string().min(1) }) }).n
 const NAME_MOST = 60;
 const COMMAND_MOST = 400;
 const SCRIPT_MOST = 8_000;
+const OUTPUT_MOST = 4_000;
+/** What a command left running can be found again and ended wherever the system has process groups. */
+const KEEPS = process.platform !== "win32";
 
 interface Followed {
   server: string;
@@ -112,7 +117,7 @@ class Devices {
       title: () => shell.strings().t("work.title"),
       look: shell.look,
       state: () => this.state(),
-      allow: (id, bot, allowed) => this.followed.get(id)?.workspace.setAllowed(bot, allowed),
+      access: (id, bot, access) => this.followed.get(id)?.workspace.setAccess(bot, access),
       stop: () => this.stopEverything(),
     });
     this.runs.follow(() => this.tell());
@@ -182,18 +187,20 @@ class Devices {
       language,
       strings: computerStrings(),
       shell: this.bash !== null,
+      keeps: KEEPS,
+      screen: KEEPS && hasScreenDriver(),
       workspaces: followed.map(([id, { server, names, workspace }]) => ({
         id,
         host: hostOf(server),
         standing: workspace.standing(),
-        bots: workspace.answers().map(({ bot, allowed }) => ({
+        bots: workspace.answers().map(({ bot, access }) => ({
           id: bot,
           name: bot === EVERY_BOT ? t("work.every") : nameIn(names, bot),
-          allowed,
+          access,
         })),
       })),
       running: this.runs.running,
-      runs: this.runs.read().map(({ id, at, server, bot, command, scripts, result }) => ({
+      runs: this.runs.read().map(({ id, at, server, bot, command, scripts, result, output }) => ({
         id,
         at,
         host: followed.length > 1 ? hostOf(server) : null,
@@ -201,6 +208,7 @@ class Devices {
         command: shown(command, COMMAND_MOST),
         script: scripts.map((each) => shown(each, SCRIPT_MOST)).join("\n\n"),
         result,
+        output: shown(output, OUTPUT_MOST),
       })),
     };
   }
@@ -247,7 +255,11 @@ class Devices {
       machine: {
         shell: shell ?? "",
         home: homedir(),
-        env: () => commandEnvironment(process.env, appFolders()),
+        env: () => withScreenDriver(commandEnvironment(process.env, appFolders())),
+        keeps: KEEPS,
+        // The driver's own daemon has to run on after the command that starts it.
+        screen: () => KEEPS && hasScreenDriver(),
+        idle: () => powerMonitor.getSystemIdleTime(),
       },
       consents: this.consents,
       questions: this.questions,
@@ -334,6 +346,9 @@ const SYSTEM = {
         : ("linux" as const),
   arch: process.arch === "arm64" ? ("arm64" as const) : ("x64" as const),
 };
+
+const hasScreenDriver = () =>
+  screenDriverFolder(commandEnvironment(process.env, appFolders()).PATH ?? "") !== null;
 
 /** Where the app itself lies, whose folders a command's `PATH` leaves out. */
 const appFolders = (): string[] => [

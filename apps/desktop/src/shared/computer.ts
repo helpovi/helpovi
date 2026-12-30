@@ -5,7 +5,7 @@
 export const COMPUTER_CHANNELS = {
   state: "helpovi-computer:state",
   changed: "helpovi-computer:changed",
-  allow: "helpovi-computer:allow",
+  access: "helpovi-computer:access",
   stop: "helpovi-computer:stop",
 } as const;
 
@@ -16,12 +16,18 @@ export const COMPUTER_CHANNELS = {
  */
 export type Standing = "open" | "closed" | "here" | "plain" | "away";
 
+/**
+ * What the person chose for a Bot on this computer: nothing, commands while it answers a message
+ * sent from this app, or full access, which only the app's own window gives.
+ */
+export type Access = "off" | "limited" | "full";
+
 export interface ComputerWorkspace {
   id: string;
   host: string;
   standing: Standing;
   /** The Bots this person answered about. */
-  bots: { id: string; name: string | null; allowed: boolean }[];
+  bots: { id: string; name: string | null; access: Access }[];
 }
 
 export interface ComputerRun {
@@ -35,6 +41,8 @@ export interface ComputerRun {
   script: string;
   /** The exit code; null while it runs. */
   result: number | null;
+  /** The end of what it wrote so far. */
+  output: string;
 }
 
 export interface ComputerState {
@@ -43,6 +51,10 @@ export interface ComputerState {
   strings: Record<string, string>;
   /** Whether this computer has the shell a Bot's commands need. */
   shell: boolean;
+  /** Whether a Bot with full access can keep a program running here. */
+  keeps: boolean;
+  /** Whether the program a Bot sees and uses the screen with is on this computer. */
+  screen: boolean;
   workspaces: ComputerWorkspace[];
   running: number;
   /** Newest first. */

@@ -8,7 +8,7 @@ import { DeviceConnection, DeviceRefused, type DeviceRequest } from "./device-co
 import type { RawServerRequest } from "./gateway-module";
 import { REQUEST_CHANNEL_PATH } from "./install";
 
-const COMPUTER = { id: "computer-0001", os: "macos", arch: "arm64" } as const;
+const COMPUTER = { id: "computer-0001", os: "macos", arch: "arm64", screen: false } as const;
 
 interface FakeChannel {
   sent: [string, Record<string, unknown>][];

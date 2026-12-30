@@ -80,7 +80,7 @@ async function asks(page: Page, command: string): Promise<void> {
 const answered = (page: Page, count: number) =>
   expect(log(page).getByText("The tool says:")).toHaveCount(count, { timeout: 120_000 });
 
-test("a message from the app works on this computer, one from a browser does not", async ({
+test("a message from the app works on this computer, one from a browser only with full access", async ({
   stack,
   owner,
   page: browser,
@@ -133,8 +133,13 @@ test("a message from the app works on this computer, one from a browser does not
     shell.waitForEvent("window"),
     page.locator("#your-computer").click({ timeout: 60_000 }),
   ]);
-  const allowed = ours.locator('[role="switch"]');
-  await expect(allowed).toHaveAttribute("aria-checked", "true");
+  const choice = (access: "off" | "limited" | "full") =>
+    ours.locator(`input[type="radio"][value="${access}"]`);
+  const pick = async (access: "off" | "limited" | "full") => {
+    await ours.locator("label", { has: choice(access) }).click();
+    await expect(choice(access)).toBeChecked();
+  };
+  await expect(choice("limited"), "a yes in the box is not full access").toBeChecked();
   await expect(ours.locator("#runs li")).toHaveCount(1);
   for (const colorScheme of ["light", "dark"] as const) {
     await ours.emulateMedia({ colorScheme });
@@ -145,20 +150,43 @@ test("a message from the app works on this computer, one from a browser does not
     });
     expect(found, describeViolations(found)).toEqual([]);
   }
-  await allowed.click();
-  await expect(allowed).toHaveAttribute("aria-checked", "false");
+  await pick("off");
   await openChat(page, stack.web);
   await asks(page, "echo reached > off.txt");
   await answered(page, 3);
   expect(readdirSync(home)).not.toContain("off.txt");
 
-  await allowed.click();
-  await expect(allowed).toHaveAttribute("aria-checked", "true");
+  await pick("limited");
   await asks(page, "echo started > started.txt; sleep 60; echo late > late.txt");
   await expect.poll(() => existsSync(join(home, "started.txt")), { timeout: 60_000 }).toBe(true);
   await ours.locator("#stop").click();
   await answered(page, 4);
   expect(readdirSync(home)).not.toContain("late.txt");
+
+  // Full access, given in the app's own window: a message from the browser works here without a
+  // question, and what a command leaves running stays until one press ends it.
+  const alive = (file: string) => {
+    try {
+      return process.kill(Number(readFileSync(join(home, file), "utf8")), 0);
+    } catch {
+      return false;
+    }
+  };
+  await pick("full");
+  await openChat(browser, stack.web);
+  await asks(browser, "sleep 120 >/dev/null 2>&1 & echo $! > job.txt");
+  await answered(browser, 5);
+  expect(alive("job.txt"), "the job outlives its command").toBe(true);
+  expect(await asked(), "nobody is asked for it").toHaveLength(1);
+  await ours.locator("#stop").click();
+  await expect.poll(() => alive("job.txt"), { timeout: 10_000 }).toBe(false);
+  await pick("limited");
+  await asks(browser, "echo reached > back.txt");
+  await answered(browser, 6);
+  expect(readdirSync(home), "taken back, a browser's message works nowhere").not.toContain(
+    "back.txt",
+  );
+  await openChat(page, stack.web);
 
   // Once somebody else works with the Bot, the yes given before opens nothing.
   const rights = { message: true, share: false, assign: false, manage: false };
@@ -167,7 +195,7 @@ test("a message from the app works on this computer, one from a browser does not
   ]);
   await signUp(stack, newCredentials("Device member"), token);
   await asks(page, "echo reached > shared.txt");
-  await answered(page, 5);
+  await answered(page, 7);
   expect(readdirSync(home)).not.toContain("shared.txt");
   await page.goto(`${stack.web}/bots/${bot}/computer`);
   await expect(page.getByText("can’t work on this computer")).toBeVisible({ timeout: 60_000 });

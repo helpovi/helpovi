@@ -1,10 +1,11 @@
 import type { Database } from "@helpovi/db";
 import { entryMoment, recordChange } from "@helpovi/db/audit";
-import { z } from "zod";
+import type { z } from "zod";
+
+import type { personComputerKind } from "../schemas/devices";
 
 /** What the change log says about people's computers (ADR-031). It never holds a command or a path. */
 export const PERSON_COMPUTER = "personComputer";
-export const personComputerKind = z.enum(["allowed", "turnedOff", "used"]);
 
 /** Records what `userId` or a turn of theirs did; the Bot is the record. */
 export async function recordComputer(

@@ -199,6 +199,12 @@ class PretendComputer {
   readonly id = hex(16);
   readonly got: Asked[] = [];
   readonly confirmed: Extract<DeviceMessage, { type: "confirm" }>[] = [];
+  readonly offers: Extract<DeviceMessage, { type: "offer" }>[] = [];
+  /** Whether its person gave the Bot full access here, and what the app then says of it. */
+  full = false;
+  saysFull = true;
+  screen = false;
+  idle = 0;
   readonly rules: string[] = [];
   /** The digests of the marks whose turns the server said are over. */
   readonly over: string[] = [];
@@ -234,6 +240,11 @@ class PretendComputer {
         else if (message.type === "confirm") {
           this.confirmed.push(message);
           await this.say({ id: message.id, result: { confirmed: this.confirms } });
+        } else if (message.type === "offer") {
+          this.offers.push(message);
+          const said = { full: this.saysFull, background: true, screen: this.screen };
+          const result = this.full ? { mark: hex(32), idle: this.idle, ...said } : { mark: null };
+          await this.say({ id: message.id, result });
         } else {
           this.got.push(message);
           // An answer to a cancel may come once the test, and with it the database, is over.
@@ -519,12 +530,13 @@ test("the change log names each turn that used a computer once, and never what r
 });
 
 test("only the computer's own link says that its person allowed a Bot, for that person", async () => {
-  const say = (by: PretendComputer, computer: string, allowed = true) =>
+  const say = (by: PretendComputer, computer: string, allowed = true, full = false) =>
     call(
       appRouter.devices.allowed,
-      { computer, botId: botOf(by.person), allowed },
+      { computer, botId: botOf(by.person), allowed, full },
       { context: by.context },
     );
+  assert.deepEqual(await say(deniz.desk, deniz.desk.id, true, true), { recorded: true });
   assert.deepEqual(await say(deniz.desk, deniz.desk.id), { recorded: true });
   assert.deepEqual(await say(mert.desk, deniz.desk.id), { recorded: false });
   assert.deepEqual(await say(deniz.desk, deniz.laptop.id), { recorded: false });
@@ -534,9 +546,110 @@ test("only the computer's own link says that its person allowed a Bot, for that 
     [
       ["mert", "turnedOff"],
       ["deniz", "allowed"],
+      ["deniz", "allowedFull"],
     ],
   );
   onlyReached(null);
+});
+
+test("a message from a phone gets the computer its person gave the Bot full access on, the one used last", async () => {
+  Object.assign(deniz.desk, { full: true, idle: 50 });
+  Object.assign(deniz.laptop, { full: true, idle: 5, screen: true });
+  await send(deniz.desk.person);
+  await work("bot-chat", "from-the-phone");
+  assert.deepEqual(deniz.laptop.commands(), ["from-the-phone"]);
+  assert.deepEqual(deniz.desk.got, []);
+  assert.equal(
+    deniz.desk.over.length,
+    1,
+    "the computer that was not chosen hears its mark is over",
+  );
+  assert.deepEqual(
+    [...mert.desk.offers, ...mert.laptop.offers],
+    [],
+    "another person's is not asked",
+  );
+  assert.equal(hermes.opened.at(-1)?.computer.screen, true);
+  assert.deepEqual(deviceDesk(store.db).beyond(ada), { full: true, background: true });
+  assert.deepEqual(deviceDesk(store.db).beyond(bora), { full: false, background: false });
+
+  // The screen is a step of its own in the change log, and only where the computer gave it.
+  const screen: DeviceRequest = {
+    method: "device.authorize",
+    params: { tool: "computer_use", summary: "Use your screen: capture" },
+  };
+  const { grant } = (await hermes.ask("bot-chat", screen)) as { grant: string };
+  await execute("bot-chat", grant, "cua-driver call");
+  assert.deepEqual(
+    (await logged()).map((each) => each.subject === "personComputer" && each.kind),
+    ["usedScreen", "used"],
+  );
+  hermes.finish("bot-chat");
+
+  // A turn nobody wrote, another person's and what the page sends by itself get none.
+  for (const start of [
+    () => hermes.start("bot-chat", randomUUID(), null),
+    () => hermes.start("bot-chat", `person:mert/${randomUUID()}`),
+    () => send(deniz.desk.person, undefined, { hidden: true }),
+    () => send(deniz.desk.person, undefined, { voice: {} }),
+  ]) {
+    const before = deniz.laptop.got.length;
+    await start();
+    await assert.rejects(authorize("bot-chat"));
+    assert.equal(deniz.laptop.got.length, before);
+    hermes.finish("bot-chat");
+  }
+  assert.equal(deniz.laptop.offers.length, 1, "only the written message was offered");
+});
+
+test("full access is the computer's own word, and the rule and a shared conversation still win", async () => {
+  // A computer that names a mark without saying its person chose full access gets no turn.
+  Object.assign(deniz.desk, { full: true, saysFull: false });
+  await send(deniz.desk.person);
+  await reachesNobody("bot-chat", "a mark without full access");
+  hermes.finish("bot-chat");
+  assert.equal(hermes.opened.length, 0);
+
+  Object.assign(deniz.desk, { saysFull: true });
+  await store.db.transaction((tx) =>
+    openSharedIn(
+      tx,
+      { kind: "person", id: "deniz" },
+      { id: "shared", kind: "topic", createdBy: "deniz", botIds: [ada], people: ["deniz", "mert"] },
+    ),
+  );
+  await send(deniz.desk.person, undefined, {
+    topic: "shared",
+    audience: audienceOf(["deniz", "mert"]),
+  });
+  await reachesNobody("shared", "a shared topic");
+
+  for (const value of ["workspace", "one"] as const) {
+    await store.db
+      .insert(workPlace)
+      .values({ id: "company", value, updatedAt: new Date() })
+      .onConflictDoUpdate({ target: workPlace.id, set: { value } });
+    const offers = deniz.desk.offers.length;
+    await send(deniz.desk.person);
+    await assert.rejects(authorize("bot-chat"), value);
+    assert.equal(deniz.desk.offers.length, offers, `${value}: the computer is not even asked`);
+    hermes.finish("bot-chat");
+  }
+  assert.equal(hermes.opened.length, 0);
+
+  // Without the screen given, Hermes's screen tool is refused before the computer hears of it.
+  await store.db.delete(workPlace);
+  Object.assign(deniz.desk, { screen: false });
+  await send(deniz.desk.person);
+  const asked = deniz.desk.got.length;
+  await assert.rejects(
+    hermes.ask("bot-chat", {
+      method: "device.authorize",
+      params: { tool: "computer_use", summary: "Use your screen" },
+    }),
+    refused(/screen/),
+  );
+  assert.equal(deniz.desk.got.length, asked);
 });
 
 test("no turn but one started from the app gets a computer", async () => {
