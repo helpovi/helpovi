@@ -66,7 +66,7 @@ export const models = {
     title: "Helpers’ model",
     description: "Helpers are copies of the Bot that work on parts of a big task at the same time.",
     note: "With a model of their own, helpers don’t switch to a backup model when it can’t answer.",
-    automatic: "Helpers of {{name}} use {{model}}, because it costs less.",
+    automatic: "For parts of a big task, helpers of {{name}} use {{model}}, because it costs less.",
     change: "Change",
     saved: "New helpers will use {{model}}",
     savedOwn: "New helpers will use the Bot’s own model",

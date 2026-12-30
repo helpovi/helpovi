@@ -1,5 +1,5 @@
 import type { Bot } from "@helpovi/api/schemas/bots";
-import { useHelpersNote } from "@helpovi/core/queries";
+import { useSetupModels } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { type BotFaceState, hueForBot } from "@helpovi/tokens";
 import { Button } from "@helpovi/ui-native/components/button";
@@ -30,7 +30,7 @@ export function DoneScene({
   onStart: () => void;
 }) {
   const { t } = useTranslation();
-  const helpers = useHelpersNote(bot, !needsModel);
+  const models = useSetupModels(bot, !needsModel);
   const [changing, setChanging] = useState(false);
   const [state, setState] = useState<BotFaceState>("done");
   useEffect(() => {
@@ -63,10 +63,20 @@ export function DoneScene({
           {t(needsModel ? "onboarding.done.needsModel" : "onboarding.done.body")}
         </Text>
       </Moment>
-      {helpers ? (
-        <View testID="helpers-automatic" className="mt-6 max-w-88 items-center gap-2">
+      {models ? (
+        <Text
+          testID="setup-model"
+          size="footnote"
+          tone="ink-2"
+          className="mt-6 max-w-88 text-center"
+        >
+          {models.own}
+        </Text>
+      ) : null}
+      {models?.helpers ? (
+        <View testID="helpers-automatic" className="mt-2 max-w-88 items-center gap-2">
           <Text size="footnote" tone="ink-2" className="text-center">
-            {helpers}
+            {models.helpers}
           </Text>
           <Button testID="change-helpers" size="sm" onPress={() => setChanging(true)}>
             {t("models.helpers.change")}

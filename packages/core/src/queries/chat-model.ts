@@ -242,6 +242,26 @@ export function useHelpersNote(bot: { id: string; name: string }, enabled = true
     : null;
 }
 
+/**
+ * What the end of the setup says of the models: the Bot's own, then its helpers' when that is
+ * another one. Null until the Bot's own is read, so that the helpers' never passes for it.
+ */
+export function useSetupModels(bot: { id: string; name: string }, enabled: boolean) {
+  const { t } = useTranslation();
+  const { orpc } = useApi();
+  const helpers = useHelpersNote(bot, enabled);
+  const { data } = useQuery({
+    ...orpc.models.options.queryOptions({ input: { botId: bot.id } }),
+    enabled,
+    meta: { ownErrorState: true },
+  });
+  if (!enabled || !data?.current) return null;
+  return {
+    own: t("onboarding.done.model", { name: bot.name, model: prettyModel(data.current.model) }),
+    helpers,
+  };
+}
+
 /** Saves the model of a Bot's helpers; `onDone` runs once it is saved or was already chosen. */
 export function useHelpersChoice(botId: string, current: ModelPick | null, onDone: () => void) {
   const { t } = useTranslation();

@@ -75,6 +75,7 @@ export const onboarding = {
   done: {
     title: "{{name}} is ready",
     body: "Tell your Bot what you’d like help with first.",
+    model: "{{name}} thinks with {{model}}.",
     meet: "Meet {{name}}",
     needsModel: "Connect a model in Settings so your Bot can reply.",
     start: "Start chatting",

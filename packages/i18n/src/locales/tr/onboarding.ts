@@ -81,6 +81,7 @@ export const onboarding: Catalog["onboarding"] = {
   done: {
     title: "{{name}} hazır",
     body: "Önce hangi işte yardım istediğini Bot’una anlat.",
+    model: "{{name}} {{model}} modeliyle düşünür.",
     meet: "{{name}} ile tanış",
     needsModel: "Bot’unun yanıt verebilmesi için Ayarlar’dan bir model bağla.",
     start: "Sohbete başla",

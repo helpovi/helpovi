@@ -364,6 +364,7 @@ test.describe("a new installation", () => {
       expect((await started).postDataJSON(), "the Bot still leads the setup").toEqual({
         json: { purpose: null },
       });
+      await expect(page.locator("#setup-model"), "the Bot's own model is named, too").toBeVisible();
       await page.locator('#helpers-automatic [data-action="change-helpers"]').click();
       await expect(page.getByRole("dialog"), "the helpers' model can be changed").toBeVisible(SLOW);
       await page.keyboard.press("Escape");

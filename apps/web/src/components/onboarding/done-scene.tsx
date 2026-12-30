@@ -1,5 +1,5 @@
 import type { Bot } from "@helpovi/api/schemas/bots";
-import { useHelpersNote } from "@helpovi/core/queries";
+import { useSetupModels } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { hueForBot, type BotFaceState } from "@helpovi/tokens";
 import { Button } from "@helpovi/ui/components/button";
@@ -36,7 +36,7 @@ export function DoneScene({
   const { t } = useTranslation();
   const hue = hueForBot(bot);
   const devices = useDevices();
-  const helpers = useHelpersNote(bot, !needsModel);
+  const models = useSetupModels(bot, !needsModel);
   const [changing, setChanging] = useState(false);
   const [state, setState] = useState<BotFaceState>("done");
   const heading = useRef<HTMLHeadingElement>(null);
@@ -71,18 +71,23 @@ export function DoneScene({
         >
           {t(needsModel ? "onboarding.done.needsModel" : "onboarding.done.body")}
         </p>
-        {helpers ? (
-          <p id="helpers-automatic" className="mt-6 max-w-88 text-footnote text-pretty text-ink-2">
-            {helpers}{" "}
-            <Button
-              variant="accent"
-              size="sm"
-              data-action="change-helpers"
-              onClick={() => setChanging(true)}
-            >
-              {t("models.helpers.change")}
-            </Button>
-          </p>
+        {models ? (
+          <div className="mt-6 max-w-88 space-y-2 text-footnote text-pretty text-ink-2">
+            <p id="setup-model">{models.own}</p>
+            {models.helpers ? (
+              <p id="helpers-automatic">
+                {models.helpers}{" "}
+                <Button
+                  variant="accent"
+                  size="sm"
+                  data-action="change-helpers"
+                  onClick={() => setChanging(true)}
+                >
+                  {t("models.helpers.change")}
+                </Button>
+              </p>
+            ) : null}
+          </div>
         ) : null}
         {changing ? (
           <Suspense fallback={null}>
