@@ -36,6 +36,7 @@
   "devDependencies": {
     "@helpovi/config": "workspace:*",
     "@helpovi/scripts": "workspace:*",
+    "@modelcontextprotocol/client": "catalog:",
     "@types/node": "catalog:",
     "@types/ws": "catalog:",
     "tsdown": "^0.23.7",

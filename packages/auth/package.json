@@ -11,9 +11,12 @@
     "test": "heavy-lock node --test src/*.test.ts"
   },
   "dependencies": {
+    "@better-auth/cimd": "catalog:",
     "@better-auth/core": "1.7.22",
     "@better-auth/drizzle-adapter": "1.7.22",
     "@better-auth/expo": "catalog:",
+    "@better-auth/mcp": "catalog:",
+    "@better-auth/oauth-provider": "catalog:",
     "@better-auth/passkey": "catalog:",
     "@helpovi/db": "workspace:*",
     "better-auth": "catalog:",

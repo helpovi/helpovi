@@ -22,6 +22,7 @@
     "@helpovi/memory": "workspace:*",
     "@helpovi/tokens": "workspace:*",
     "@iconify-json/lucide": "catalog:",
+    "@modelcontextprotocol/server": "catalog:",
     "@orpc/client": "catalog:",
     "@orpc/server": "catalog:",
     "@orpc/standard-server-peer": "catalog:",

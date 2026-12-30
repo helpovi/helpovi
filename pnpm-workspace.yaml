@@ -42,6 +42,15 @@ catalog:
   tailwindcss: ^4.3.5
   "@better-auth/expo": 1.7.22
   "@better-auth/passkey": 1.7.22
+  # An outside assistant's way in (ADR-034): the OAuth authorization server, the clients that name
+  # themselves by an address, and the protected resource of the MCP endpoint (packages/auth
+  # assistants.ts)
+  "@better-auth/mcp": 1.7.22
+  "@better-auth/oauth-provider": 1.7.22
+  "@better-auth/cimd": 1.7.22
+  # The MCP endpoint itself (packages/api mcp/) and the client its test drives it with (apps/server)
+  "@modelcontextprotocol/server": 2.6.0
+  "@modelcontextprotocol/client": 2.6.0
   drizzle-orm: 1.0.0-rc.5
   # SQLite through libSQL: the database (packages/db), a direct dependency of the installed server so
   # its native binding is installed for the machine it runs on

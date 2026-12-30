@@ -1,4 +1,5 @@
 export * from "./auth";
+export * from "./assistants";
 export * from "./invitations";
 export * from "./access";
 export * from "./notifications";

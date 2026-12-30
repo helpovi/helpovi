@@ -8,8 +8,14 @@ import { auditEntry } from "./schema/company";
 // The one writer of the company's audit log. Accounts and access are written by packages/auth and
 // everything else by packages/api, so the log's owner sits below both.
 
-/** Who made a company-layer change: a person (user id), a Bot (company ID) or the server. */
-export type Actor = { kind: "person" | "bot"; id: string } | { kind: "system"; id: null };
+/**
+ * Who made a company-layer change: a person (user id), a Bot (company ID) or the server. `through`
+ * names the outside assistant a person's change came through (ADR-034), as they read its name when
+ * they connected it; absent for a change made in the app.
+ */
+export type Actor =
+  | { kind: "person" | "bot"; id: string; through?: string }
+  | { kind: "system"; id: null };
 
 export type Tx = Parameters<Parameters<Database["transaction"]>[0]>[0];
 
@@ -52,6 +58,7 @@ export async function recordChange(
     at: change.at,
     actorKind: change.actor.kind,
     actorId: change.actor.id,
+    through: change.actor.kind === "system" ? null : (change.actor.through ?? null),
     subject: change.subject,
     subjectId: change.subjectId,
     before: change.before,

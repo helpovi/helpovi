@@ -46,6 +46,32 @@ export function signInOriginsFor(env: AuthConfig): string[] {
 const LOOPBACK = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 /**
+ * The sign-in address a request's `Host` names, or null for any other host. A proxy that ends TLS
+ * hands the request on as plain http, so the address's own scheme is the one a browser used; https
+ * wins where a host is listed both ways.
+ */
+export function originNamedBy(env: AuthConfig): (host: string | null) => string | null {
+  const byHost = new Map<string, string>();
+  for (const origin of signInOriginsFor(env)) {
+    const { host } = new URL(origin);
+    if (!byHost.has(host) || origin.startsWith("https:")) byHost.set(host, origin);
+  }
+  return (host) => byHost.get(host?.toLowerCase() ?? "") ?? null;
+}
+
+/**
+ * The addresses an outside assistant may connect at (ADR-034): the https sign-in addresses, and
+ * this computer's own loopback ones, where an assistant on the same machine needs no TLS. A plain
+ * http address on the local network offers none, because the token would cross it in the clear.
+ */
+export function assistantOriginsFor(env: AuthConfig): string[] {
+  return signInOriginsFor(env).filter((origin) => {
+    const url = new URL(origin);
+    return url.protocol === "https:" || LOOPBACK.has(url.hostname);
+  });
+}
+
+/**
  * The addresses a pairing code tells a phone, https first. This computer's own loopback names mean
  * the phone itself there, so they count only in development, where a simulator shares them.
  */
