@@ -367,11 +367,12 @@ const send = (
     hidden?: true;
     voice?: object;
   } = {},
+  assistant?: Context["assistant"],
 ) =>
   call(
     appRouter.bots.send,
     { botId: botOf(person), text: "Do it", ...given, ...(from ? { from } : {}) },
-    { context: contextOf(person) },
+    { context: { ...contextOf(person), ...(assistant ? { assistant } : {}) } },
   );
 
 const permission: DeviceRequest = {
@@ -586,12 +587,14 @@ test("a message from a phone gets the computer its person gave the Bot full acce
   );
   hermes.finish("bot-chat");
 
-  // A turn nobody wrote, another person's and what the page sends by itself get none.
+  // A turn nobody wrote, another person's, what the page sends by itself and what an outside assistant
+  // sends for the person get none.
   for (const start of [
     () => hermes.start("bot-chat", randomUUID(), null),
     () => hermes.start("bot-chat", `person:mert/${randomUUID()}`),
     () => send(deniz.desk.person, undefined, { hidden: true }),
     () => send(deniz.desk.person, undefined, { voice: {} }),
+    () => send(deniz.desk.person, undefined, {}, { clientId: "c-1", name: "Test assistant" }),
   ]) {
     const before = deniz.laptop.got.length;
     await start();

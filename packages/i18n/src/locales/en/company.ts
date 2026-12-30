@@ -1821,6 +1821,7 @@ export const company = {
     undoneHandoverLeft_other:
       "{{count}} parts changed since or couldn’t be reached, so they stayed as they are.",
     someone: "Someone",
+    throughAssistant: "{{name}} (through {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "who decides",

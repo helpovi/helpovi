@@ -377,6 +377,8 @@ const auditEntryBase = {
     id: z.string().nullable(),
     /** A person's name or a Bot's company ID; empty for the server itself. */
     name: z.string().nullable(),
+    /** The outside assistant the person made the change through (ADR-034); absent for their own app. */
+    through: z.string().optional(),
   }),
   /** The change this one undid. */
   undoes: z.string().nullable(),

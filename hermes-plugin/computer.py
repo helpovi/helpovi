@@ -145,7 +145,7 @@ class HermesScreen:
 def screen_verdict(tool_name: str, screen, args=None) -> dict | None:
     """None when the call stays off this machine's screen; a block when the Bot's screen stays off."""
     # A call for the computer of the person who gave it runs there, not on this machine's display.
-    if isinstance(args, dict) and args.get("device") == "user":
+    if tool_name == "computer_use" and isinstance(args, dict) and args.get("device") == "user":
         return None
     if tool_name not in SCREEN_TOOLS or not screen.on_desktop() or not screen.on_host():
         return None

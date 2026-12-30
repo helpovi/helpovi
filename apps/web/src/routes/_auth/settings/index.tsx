@@ -15,6 +15,7 @@ import {
   Archive,
   Bell,
   Building2,
+  Cable,
   Contrast,
   Globe,
   Info,
@@ -65,6 +66,11 @@ function SettingsScreen() {
       </ListGroup>
       <ListGroup title={t("settings.index.access")}>
         <SecurityRow />
+        <SectionRow
+          to="/settings/assistants"
+          icon={<Cable />}
+          title={t("settings.sections.assistants")}
+        />
         {owner ? <RemoteAccessRow /> : null}
         {owner ? <BackupsRow /> : null}
         <ServerRow />
@@ -139,6 +145,7 @@ function SectionRow({
     | "/settings/notifications"
     | "/settings/memory"
     | "/settings/security"
+    | "/settings/assistants"
     | "/settings/remote-access"
     | "/settings/backups"
     | "/settings/server"

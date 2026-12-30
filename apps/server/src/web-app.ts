@@ -13,6 +13,8 @@ const SERVER_PATHS = [
   "/rpc",
   "/api",
   "/api-reference",
+  "/mcp",
+  "/.well-known/",
   "/hooks/",
   FOLDER_FILE_ROUTE,
   "/bot-images/",

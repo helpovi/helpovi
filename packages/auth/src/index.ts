@@ -5,8 +5,16 @@ import * as schema from "@helpovi/db/schema/auth";
 import { betterAuth } from "better-auth";
 
 import { accessRules } from "./access";
+import type { AssistantGrant } from "./assistant-grants";
+import {
+  assistantAccess,
+  assistantGate,
+  isAssistantDiscovery,
+  UNUSED_ASSISTANT_PATHS,
+} from "./assistants";
 import { desktopSignIn } from "./desktop";
 import {
+  originNamedBy,
   phoneAddressesFor,
   plainHostsFor,
   signInOriginsFor,
@@ -65,7 +73,7 @@ export function createAuth(
     trustedOrigins: trustedOriginsFor(env),
     rateLimit: { enabled: env.NODE_ENV === "production", customStorage: signInLimits(database) },
     emailAndPassword: { enabled: true },
-    disabledPaths: [...UNUSED_PATHS, ...UNUSED_TWO_FACTOR_PATHS],
+    disabledPaths: [...UNUSED_PATHS, ...UNUSED_TWO_FACTOR_PATHS, ...UNUSED_ASSISTANT_PATHS],
     user: {
       additionalFields: {
         // Set on the installation's owners: its first account, and each person an owner made one
@@ -109,6 +117,8 @@ export function createAuth(
         caller: CLIENT_ADDRESS,
         reached: REACHED_ADDRESS,
       }),
+      // A token must never cross a plain http address, so only the Secure sign-in grants one.
+      ...(cookies === "secure" ? assistantAccess(env) : []),
     ],
   });
 }
@@ -125,6 +135,13 @@ export interface SignIn {
   handler(request: Request, address: string, reached?: string): Promise<Response>;
   /** The session the request's cookies carry, or null. */
   getSession(headers: Headers): Promise<Session | null>;
+  /** Whether a path outside `/api/auth` is one sign-in answers: an assistant's discovery documents. */
+  answers(pathname: string): boolean;
+  /**
+   * The grant a request to the MCP endpoint carries (ADR-034), or the answer that refuses it. A
+   * grant is read here and nowhere else: no other route takes an assistant's token for a sign-in.
+   */
+  assistant(request: Request): Promise<AssistantGrant | Response>;
 }
 
 /**
@@ -138,12 +155,25 @@ export function createSignIn(env: AuthConfig, database: Database): SignIn {
   const plain = hosts.size > 0 ? createAuth(env, database, "plain") : secure;
   const authFor = (headers: Headers) =>
     hosts.has(headers.get("host")?.toLowerCase() ?? "") ? plain : secure;
+  const named = originNamedBy(env);
+  // A proxy that ends TLS hands the request on as http. An assistant reads the server's own address
+  // from its answers (the issuer, the token endpoint), so they name the scheme the address has.
+  const atItsAddress = (request: Request) => {
+    const origin = named(request.headers.get("host"));
+    const url = new URL(request.url);
+    return origin && url.origin !== origin
+      ? new Request(new URL(url.pathname + url.search, origin), request)
+      : request;
+  };
   return {
     handler: (request, address, reached = "") => {
-      request.headers.set(CLIENT_ADDRESS, address);
-      request.headers.set(REACHED_ADDRESS, reached);
-      return authFor(request.headers).handler(request);
+      const asked = atItsAddress(request);
+      asked.headers.set(CLIENT_ADDRESS, address);
+      asked.headers.set(REACHED_ADDRESS, reached);
+      return authFor(asked.headers).handler(asked);
     },
     getSession: (headers) => authFor(headers).api.getSession({ headers }),
+    answers: isAssistantDiscovery,
+    assistant: assistantGate(env, database, async () => secure.api.getJwks()),
   };
 }

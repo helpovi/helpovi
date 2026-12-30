@@ -76,6 +76,7 @@ const RULES = "everyone's rules, the person's teams', their own and those of the
 
 export const ACCESS_POLICIES: Policies<typeof appRouter> = {
   access: { status: anyone },
+  assistants: { list: account, disconnect: account },
   botAccess: {
     state: owner,
     set: owner,

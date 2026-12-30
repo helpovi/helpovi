@@ -78,7 +78,10 @@ function callerOf(context: Context): { person: Person | null; actor: CallerActor
   if (context.bot)
     return { person: context.bot.person, actor: { kind: "bot", id: context.bot.profile } };
   const user = context.session?.user;
-  return user ? { person: user, actor: { kind: "person", id: user.id } } : null;
+  if (!user) return null;
+  // The one place a change learns it came through an outside assistant (ADR-034).
+  const through = context.assistant ? { through: context.assistant.name } : {};
+  return { person: user, actor: { kind: "person", id: user.id, ...through } };
 }
 
 /** What an authenticated call carries; named so the emitted type of every procedure stays short. */
@@ -135,11 +138,15 @@ const requireSignedIn = o.middleware(async ({ context, next }) => {
 /** For what decides who may do what: an owner on their own device, never a Bot acting for one. */
 export const signedInOwnerProcedure = superadminProcedure.use(requireSignedIn);
 
-/** The name a change is signed with where Hermes keeps a name: the person's, or the Bot's profile. */
+/**
+ * The name a change is signed with where Hermes keeps a name: the person's, or the Bot's profile.
+ * A person's change through an outside assistant names the assistant after them (ADR-034).
+ */
 export function signature(context: { person: Person | null; actor: CallerActor }): string {
-  return context.actor.kind === "bot"
-    ? context.actor.id
-    : (context.person?.name ?? context.actor.id);
+  const { actor } = context;
+  if (actor.kind === "bot") return actor.id;
+  const name = context.person?.name ?? actor.id;
+  return actor.through ? `${name} · ${actor.through}` : name;
 }
 
 /** For what holds a person's own sign-in (a device, a live stream of their screen); never a Bot. */

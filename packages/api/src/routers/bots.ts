@@ -24,6 +24,7 @@ import { firstWorkOf, readyStarters, startersOf } from "../company/starters";
 import { visibleBots, type CompanySource } from "../company/installations";
 import { NotKeptApart, requireApart } from "../company/apart";
 import { budgetDesk, PAUSED_ERROR } from "../company/budget";
+import type { Context } from "../context";
 import { deviceDesk } from "../devices/desk";
 import { chatHistoryRouter } from "./chat-history";
 import { chatAnswersRouter } from "./chat-answers";
@@ -157,10 +158,12 @@ const stagedIn = (
 /**
  * The computer a message was sent from, when its desktop app proves it, or else a computer on which
  * its person gave the Bot full access, when that computer's own app says so (ADR-031). Only a
- * message the person wrote themselves (`written`) is offered to such a computer.
+ * message the person wrote themselves (`written`) is offered to such a computer, never one an outside
+ * assistant sent for them (ADR-034).
  */
 const computerOf = async (
-  context: CompanySource & { session: { user: { id: string }; session: { id: string } } },
+  context: CompanySource &
+    Pick<Context, "assistant"> & { session: { user: { id: string }; session: { id: string } } },
   { botId, topic, from }: Pick<z.infer<typeof sendInput>, "botId" | "topic" | "from">,
   written = true,
 ) => {
@@ -168,7 +171,7 @@ const computerOf = async (
   const by = { userId: context.session.user.id, sessionId: context.session.session.id };
   const at = { botId, topic: topic ?? null };
   const sent = from ? await desk.sentFrom(by, at, from, context.hermes) : null;
-  return sent ?? (written ? desk.offered(by, at, context.hermes) : null);
+  return sent ?? (written && !context.assistant ? desk.offered(by, at, context.hermes) : null);
 };
 
 /** How Hermes names the person writing a turn (ADR-026). */

@@ -68,7 +68,6 @@ export const deviceMessageSchema = z.discriminatedUnion("type", [
 ]);
 export type DeviceMessage = z.infer<typeof deviceMessageSchema>;
 
-/** The person's switch for a Bot on one of their computers, which only that computer's app says. */
 /**
  * What the change log says of a person's computer: `used` is a turn that ran commands or touched
  * files there, `usedScreen` one that used the screen.
@@ -81,6 +80,7 @@ export const personComputerKind = z.enum([
   "usedScreen",
 ]);
 
+/** The person's choice for a Bot on one of their computers, which only that computer's app says. */
 export const botAllowedInput = z.strictObject({
   computer: computerIdSchema,
   botId: botIdSchema,

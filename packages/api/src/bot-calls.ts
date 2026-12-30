@@ -3,18 +3,39 @@ import { BotConnection } from "@helpovi/hermes";
 import {
   call,
   DecoratedProcedure,
-  isProcedure,
-  isStartWithMiddlewares,
   ORPCError,
   ValidationError,
-  type AnyMiddleware,
   type AnyProcedure,
   type AnyRouter,
 } from "@orpc/server";
 import { z } from "zod";
 
-import { ACTION_LINES, READ_FIRST } from "./bot-action-lines";
-import { actionSearch } from "./bot-action-search";
+import {
+  areaAbout,
+  branchesOf,
+  catalogSearch,
+  clipped,
+  drain,
+  filled,
+  filledSecrets,
+  hiddenAt,
+  inputOf,
+  isAsyncIterable,
+  isJson,
+  misfitOf,
+  nodeOf,
+  otherBranch,
+  outputSecretsOf,
+  problemOf,
+  proceduresOf,
+  RESULT_MAX,
+  SCHEMA_DEPTH,
+  secretFields,
+  type ActionAccess,
+  type Json,
+  type SecretFields,
+} from "./action-catalog";
+import { READ_FIRST } from "./bot-action-lines";
 import { scanMark, secretMark, type ScanMark, type SecretMark } from "./company/decision-mark";
 import { ToolRefusal } from "./company/desk";
 import { decisionDesk } from "./company/decisions";
@@ -32,12 +53,6 @@ import { accessOf as callerAccess, currentPerson, type Access } from "./access/a
 import { FROM_AWAY, NOBODY_ASKED } from "./access/enforce";
 import { UNASKED_READS } from "./access/unasked";
 import type { BotCaller, Context, Person, ServerContext } from "./context";
-import {
-  personProcedure,
-  signedInOwnerProcedure,
-  signedInProcedure,
-  superadminProcedure,
-} from "./index";
 import { scanEndOf, secretAnswerOf } from "./live/mapping";
 import {
   cardRevision,
@@ -61,7 +76,7 @@ import {
   type ScanRequest,
   type ScanStart,
 } from "./schemas/scan-requests";
-import { OWN_KEY_MARK, SECRET_MARK, secretRefusal, SOME_SECRETS } from "./schemas/secret";
+import { secretRefusal } from "./schemas/secret";
 import {
   SECRET_FIELDS_MAX,
   secretActionSchema,
@@ -80,8 +95,7 @@ import {
 // code only a person's phone scans is the same: the Bot asks with `request_scan`, and the person's
 // own device starts the link and shows the code.
 
-/** What a Bot needs to run an action: who must have asked for it. */
-export type ActionAccess = "anyone" | "person" | "owner";
+export type { ActionAccess };
 
 /** One action a Bot can find: the procedure's dotted name, what it does and its input. */
 export interface BotAction {
@@ -114,164 +128,18 @@ const TAKES_A_FILE = "It takes a file from a person's device.";
 
 /** How long a run waits for an action that streams its progress, under Hermes's tool deadline. */
 const RUN_MS = 300_000;
-/** The most of a result a Bot reads back, in characters of JSON. */
-const RESULT_MAX = 24_000;
-/** How many of a stream's last events the result keeps. */
-const EVENTS_KEPT = 20;
 
 /** An action a Bot runs, with the output's secret fields its result shows hidden; or why it cannot. */
 type Entry =
   | { action: BotAction; procedure: AnyProcedure; hides: readonly string[] }
   | { name: string; does: string; refusal: string };
 
-/** Who must ask for a procedure, from the builder it starts with; a public one is anyone's. */
-const accessOf = (procedure: AnyProcedure): ActionAccess | "signed-in" => {
-  const has = (builder: { "~orpc": { middlewares: readonly AnyMiddleware[] } }) =>
-    isStartWithMiddlewares(procedure["~orpc"].middlewares, builder["~orpc"].middlewares);
-  if (has(signedInProcedure) || has(signedInOwnerProcedure)) return "signed-in";
-  if (has(superadminProcedure)) return "owner";
-  return has(personProcedure) ? "person" : "anyone";
-};
-
-const areas: Readonly<Record<string, { about: string; actions: unknown }>> = ACTION_LINES;
-
-/** The line of the procedure at `path`; empty for a router that is not the app's. */
-function lineOf([area = "", ...rest]: readonly string[]): string {
-  const line = rest.reduce<unknown>(
-    (at, key) => (isJson(at) ? at[key] : undefined),
-    areas[area]?.actions,
-  );
-  return typeof line === "string" ? line : "";
-}
-
-/** The input as JSON Schema, null for none; throws for an input JSON cannot carry (a file). */
-function inputOf(procedure: AnyProcedure): unknown {
-  const schema = procedure["~orpc"].inputSchema;
-  if (!schema) return null;
-  if (!(schema instanceof z.ZodType)) throw new Error("not a zod schema");
-  // zod writes a file as a binary string, which a Bot's JSON cannot carry; dates and custom types throw.
-  const json = z.toJSONSchema(schema, {
-    io: "input",
-    override: (ctx) => {
-      if (ctx.zodSchema._zod.def.type === "file") throw new Error("a file input");
-    },
-  });
-  delete json.$schema;
-  return json;
-}
-
-type Json = Record<string, unknown>;
-
 /** What a Bot's result shows in place of a secret the action returns to the person who asked. */
 const HIDDEN_SECRET = "[hidden: a person sees it in the app]";
 
-/** The output's fields marked secret, by dotted path, which a Bot's result shows hidden. */
-function outputSecretsOf(procedure: AnyProcedure): string[] {
-  const schema = procedure["~orpc"].outputSchema;
-  if (!(schema instanceof z.ZodType)) return [];
-  // An output may hold what JSON Schema cannot (a file, a date); those parts carry no mark.
-  return secretFields(z.toJSONSchema(schema, { io: "output", unrepresentable: "any" })).fixed;
-}
-
-/** `value` with the secret at `keys` replaced, copying only the objects on the way to it. */
-function hiddenAt(value: unknown, keys: readonly string[]): unknown {
-  const [key, ...rest] = keys;
-  if (key === undefined || !isJson(value) || !Object.hasOwn(value, key)) return value;
-  const inner = value[key];
-  return {
-    ...value,
-    [key]: rest.length > 0 ? hiddenAt(inner, rest) : filled(inner) ? HIDDEN_SECRET : inner,
-  };
-}
-
-const isJson = (value: unknown): value is Json =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
-
-/** How deep a schema is followed; a schema that refers to itself ends here. */
-const SCHEMA_DEPTH = 16;
-const BRANCHES = ["anyOf", "oneOf", "allOf"] as const;
-
-/** A JSON Schema node, with a reference into the schema's own definitions followed. */
-function nodeOf(schema: unknown, root: unknown): Json | null {
-  if (!isJson(schema)) return null;
-  const ref = typeof schema.$ref === "string" ? /^#\/\$defs\/(.+)$/.exec(schema.$ref) : null;
-  if (!ref?.[1]) return schema;
-  const defs = isJson(root) ? root.$defs : null;
-  const named = isJson(defs) ? defs[ref[1]] : null;
-  return isJson(named) ? named : null;
-}
-
-const branchesOf = (node: Json): unknown[] =>
-  BRANCHES.flatMap((key) => (Array.isArray(node[key]) ? node[key] : []));
-
-/** The secret fields of an input: those marked outright, and the records marked per key. */
-interface SecretFields {
-  fixed: string[];
-  open: string[];
-  /** Those a Bot may hand over itself, as the catalog writes them (`values.*` for a record). */
-  own: string[];
-}
-
-function secretFields(schema: unknown): SecretFields {
-  const fixed = new Set<string>();
-  const open = new Set<string>();
-  const own = new Set<string>();
-  const walk = (inner: unknown, path: string[], depth: number) => {
-    const node = nodeOf(inner, schema);
-    if (!node || depth > SCHEMA_DEPTH) return;
-    if (node[OWN_KEY_MARK] === true)
-      own.add([...path, ...(node[SECRET_MARK] === SOME_SECRETS ? ["*"] : [])].join("."));
-    if (node[SECRET_MARK] === true) fixed.add(path.join("."));
-    else if (node[SECRET_MARK] === SOME_SECRETS) open.add(path.join("."));
-    else {
-      for (const branch of branchesOf(node)) walk(branch, path, depth + 1);
-      if (isJson(node.properties))
-        for (const [key, next] of Object.entries(node.properties))
-          walk(next, [...path, key], depth + 1);
-    }
-  };
-  walk(schema, [], 0);
-  // A secret that is the whole input, or sits in a list, has no path a card could name.
-  return {
-    fixed: [...fixed].filter(Boolean),
-    open: [...open].filter(Boolean),
-    own: [...own].filter(Boolean),
-  };
-}
-
-const filled = (value: unknown) => value !== undefined && value !== null && value !== "";
-
-/** Whether a union's branch is another kind than the value's: its constant field differs. */
-function otherBranch(node: Json, value: unknown): boolean {
-  if (!isJson(value) || !isJson(node.properties)) return false;
-  return Object.entries(node.properties).some(
-    ([key, inner]) => isJson(inner) && "const" in inner && value[key] !== inner.const,
-  );
-}
-
-/** The marked fields `value` fills, by dotted path. An empty value fills none: it keeps what is saved. */
-function filledSecrets(schema: unknown, value: unknown): string[] {
-  const found = new Set<string>();
-  const walk = (inner: unknown, at: unknown, path: string[], depth: number) => {
-    const node = nodeOf(inner, schema);
-    if (!node || depth > SCHEMA_DEPTH || !filled(at)) return;
-    if (node[SECRET_MARK] === true) {
-      found.add(path.join(".") || "input");
-      return;
-    }
-    for (const branch of branchesOf(node)) {
-      const next = nodeOf(branch, schema);
-      if (next && !otherBranch(next, at)) walk(next, at, path, depth + 1);
-    }
-    if (isJson(at) && isJson(node.properties))
-      for (const [key, next] of Object.entries(node.properties))
-        if (Object.hasOwn(at, key)) walk(next, at[key], [...path, key], depth + 1);
-    if (Array.isArray(at) && node.items)
-      for (const item of at) walk(node.items, item, path, depth + 1);
-  };
-  walk(schema, value, [], 0);
-  return [...found];
-}
+/** A result with the output's secret fields hidden from the Bot. */
+const withoutSecrets = (result: unknown, hides: readonly string[]) =>
+  hides.reduce((at, path) => hiddenAt(at, path.split("."), HIDDEN_SECRET), result);
 
 /** Whether a card may ask for `name`: a field marked secret, or a key of a record marked per key. */
 function askable(fields: SecretFields, name: string): boolean {
@@ -283,38 +151,31 @@ function askable(fields: SecretFields, name: string): boolean {
 /** Every procedure of a router by its dotted name: an action a Bot runs, or why it cannot. */
 export function actionsOf(router: AnyRouter): Map<string, Entry> {
   const found = new Map<string, Entry>();
-  const walk = (inner: AnyRouter, path: string[]) => {
-    if (isProcedure(inner)) {
-      const name = path.join(".");
-      const does = lineOf(path);
-      const access = accessOf(inner);
-      if (NOT_FOR_BOTS[name]) found.set(name, { name, does, refusal: NOT_FOR_BOTS[name] });
-      else if (access === "signed-in") found.set(name, { name, does, refusal: SIGNED_IN_ONLY });
-      else {
-        try {
-          const input = inputOf(inner);
-          const { fixed, open, own } = secretFields(input);
-          const secrets = [...fixed, ...open.map((path) => `${path}.*`)];
-          const read = READ_FIRST[name];
-          const action = {
-            name,
-            does,
-            access,
-            ...(read ? { read } : {}),
-            input,
-            ...(secrets.length ? { secrets } : {}),
-            ...(own.length ? { ownKeys: own } : {}),
-          };
-          found.set(name, { action, procedure: inner, hides: outputSecretsOf(inner) });
-        } catch {
-          found.set(name, { name, does, refusal: TAKES_A_FILE });
-        }
+  for (const { name, does, access, signedIn, procedure } of proceduresOf(router)) {
+    if (NOT_FOR_BOTS[name]) found.set(name, { name, does, refusal: NOT_FOR_BOTS[name] });
+    else if (signedIn) found.set(name, { name, does, refusal: SIGNED_IN_ONLY });
+    else {
+      try {
+        // A Bot's JSON carries no file, so an input with one throws here.
+        const input = inputOf(procedure);
+        const { fixed, open, own } = secretFields(input);
+        const secrets = [...fixed, ...open.map((path) => `${path}.*`)];
+        const read = READ_FIRST[name];
+        const action = {
+          name,
+          does,
+          access,
+          ...(read ? { read } : {}),
+          input,
+          ...(secrets.length ? { secrets } : {}),
+          ...(own.length ? { ownKeys: own } : {}),
+        };
+        found.set(name, { action, procedure, hides: outputSecretsOf(procedure) });
+      } catch {
+        found.set(name, { name, does, refusal: TAKES_A_FILE });
       }
-      return;
     }
-    for (const [key, next] of Object.entries(inner)) walk(next as AnyRouter, [...path, key]);
-  };
-  walk(router, []);
+  }
   return found;
 }
 
@@ -329,18 +190,8 @@ function catalog(): Map<string, Entry> {
 /** The names a Bot cannot run, with why; a test keeps the list to procedures that exist. */
 export const notForBots = (): readonly string[] => Object.keys(NOT_FOR_BOTS);
 
-let search: ((words: string) => string[]) | null = null;
-
 /** The names of the actions `words` ask for, the best match first. */
-function matching(words: string): string[] {
-  search ??= actionSearch(
-    [...catalog()].map(([name, entry]) => {
-      const { does, input } = "action" in entry ? entry.action : { does: entry.does, input: null };
-      return { name, does, area: areas[name.split(".")[0] ?? ""]?.about ?? "", input };
-    }),
-  );
-  return search(words);
-}
+const matching = catalogSearch(catalog);
 
 export const findActionArgs = z.object({
   words: z.string().trim().max(200).default(""),
@@ -360,7 +211,7 @@ export function findActions(
     for (const [name, entry] of catalog()) {
       if (!("action" in entry) || barred(entry.action)) continue;
       const area = name.split(".")[0] ?? "";
-      listed[area] ??= { about: areas[area]?.about ?? "", actions: [] };
+      listed[area] ??= { about: areaAbout(area), actions: [] };
       listed[area].actions.push(name);
     }
     return {
@@ -644,8 +495,7 @@ export async function runAction(
       ...(typeof about === "string" ? { about } : {}),
     });
   }
-  const shown = entry.hides.reduce((at, path) => hiddenAt(at, path.split(".")), result);
-  const answer = clipped(await readable(shown));
+  const answer = clipped(await readable(withoutSecrets(result, entry.hides)));
   return {
     result: values.length > 0 ? JSON.parse(scrubbed(JSON.stringify(answer), values)) : answer,
     as: behind?.inPlace
@@ -725,7 +575,7 @@ export async function runPageAction(
     path: name.split("."),
   });
   if (isAsyncIterable(result)) result = await drain(result, signal);
-  return readable(entry.hides.reduce((at, path) => hiddenAt(at, path.split(".")), result));
+  return readable(withoutSecrets(result, entry.hides));
 }
 
 /** The result with each file in it as its text when it is short text, else as what it is. */
@@ -752,34 +602,6 @@ async function readable(value: unknown): Promise<unknown> {
   return value;
 }
 
-function isAsyncIterable(value: unknown): value is AsyncIterable<unknown> {
-  return typeof value === "object" && value !== null && Symbol.asyncIterator in value;
-}
-
-/** Reads a stream of progress to its end, or until the run's time is up, keeping its last events. */
-async function drain(stream: AsyncIterable<unknown>, signal: AbortSignal) {
-  const events: unknown[] = [];
-  try {
-    for await (const event of stream) {
-      events.push(event);
-      if (events.length > EVENTS_KEPT) events.shift();
-      if (signal.aborted) break;
-    }
-  } catch (error) {
-    if (!signal.aborted) throw error;
-  }
-  return { events, finished: !signal.aborted };
-}
-
-function clipped(result: unknown): unknown {
-  const json = JSON.stringify(result ?? null);
-  if (json.length <= RESULT_MAX) return result ?? null;
-  return {
-    clipped: `${json.slice(0, RESULT_MAX)}…`,
-    note: "The result was longer; ask for less (a page, a filter) to read the rest.",
-  };
-}
-
 /** The refusal a Bot reads: who must ask for the action, or what the procedure answered. */
 function refusalOf(
   name: string,
@@ -799,29 +621,6 @@ function refusalOf(
     return `${name}: ${problemOf(error)}`;
   }
   return `${name} failed on the server; nothing more is known.`;
-}
-
-/** What a procedure answered when it refused: where its input does not fit, or its own error. */
-function problemOf(error: ORPCError<string, unknown>): string {
-  if (error.cause instanceof ValidationError) return misfitOf(error.cause.issues);
-  return `${error.code}${error.message ? `: ${error.message}` : ""}`;
-}
-
-/** Where an input does not fit its schema, field by field. */
-function misfitOf(
-  issues: readonly {
-    message: string;
-    path?: readonly (PropertyKey | { key: PropertyKey })[] | undefined;
-  }[],
-): string {
-  return `the input does not fit: ${issues
-    .map((issue) => {
-      const path = (issue.path ?? []).map((step) =>
-        typeof step === "object" ? String(step.key) : String(step),
-      );
-      return `${path.join(".") || "input"}: ${issue.message}`;
-    })
-    .join("; ")}`;
 }
 
 export const requestSecretArgs = z.object({

@@ -44,17 +44,28 @@ export interface BotCaller {
   line?: readonly string[];
 }
 
+/** An outside assistant a person connected, as their agreement names it. */
+export interface AssistantCaller {
+  clientId: string;
+  /** The name the person read when they agreed, which the record of a change shows. */
+  name: string;
+}
+
 export type Context = {
   session: Session | null;
   /** Only a direct request to the installation's first workspace may provision another. */
   workspaces?: WorkspaceManager;
   /** Set only for a Bot's call; `session` is then null. */
   bot?: BotCaller;
+  /** Set only for a call an outside assistant makes for the person in `session` (ADR-034). */
+  assistant?: AssistantCaller;
   db: Database;
   /** Present on the company server. Offline template tools only have the local hub. */
   installations?: CompanyHermes;
   /** Resolve the target Bot's verified home, or the primary for installation operations. */
   hermes: (botId?: string) => Promise<HermesHub>;
+  /** The MCP address of each address outside assistants may connect at (ADR-034); absent means none. */
+  assistantAddresses?: readonly string[];
   /** The web origins this installation serves people on (its own address, the tunnel domain). */
   trustedOrigins: readonly string[];
   /** Whether the first account's sign-up needs the installation's owner code; absent means no. */
@@ -79,4 +90,4 @@ export type Context = {
 };
 
 /** Everything a procedure's context holds besides who calls it, as the server builds it. */
-export type ServerContext = Omit<Context, "session" | "bot">;
+export type ServerContext = Omit<Context, "session" | "bot" | "assistant">;

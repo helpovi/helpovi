@@ -26,6 +26,7 @@ import { plan } from "./plan";
 import { models } from "./models";
 import { settings } from "./settings";
 import { accounts } from "./accounts";
+import { assistants } from "./assistants";
 import { localModels } from "./local-models";
 import { routines } from "./routines";
 import { steps } from "./steps";
@@ -96,6 +97,7 @@ export const en = {
   models,
   settings,
   accounts,
+  assistants,
   localModels,
   routines,
   steps,

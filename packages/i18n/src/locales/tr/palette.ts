@@ -54,6 +54,7 @@ export const palette: Catalog["palette"] = {
       models: "yapay zeka servis anahtar sağlayıcı abonelik düşünme",
       notifications: "uyarılar bildirim ses mesajlar sunucu kapalı",
       security: "oturum parola şifre geçiş anahtarı cihazlar kod",
+      assistants: "chatgpt claude cursor codex mcp bağla bağlayıcı dış yapay zeka",
       remoteAccess: "dışarıdan adres internet tünel alan adı telefon",
       backups: "yedek yedekleme geri yükle kopya kurtarma anahtarı",
       memory: "hafıza hatırla honcho unut",

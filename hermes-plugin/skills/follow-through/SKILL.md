@@ -14,6 +14,10 @@ metadata:
 
 Work ends when the person has what they wanted. A request you sent, a form you filed, a draft and a card on the board are steps on the way there.
 
+## Work of several steps
+
+A person gives it to you in their chat: call `work_until_done` before the first step, with what is true when it is done. You then go on by yourself until each line is met.
+
 ## Keep what stays open
 
 When a turn ends and something is still to come, put it where you will find it again. One matter has one place, so read `following.list` and `board.list` first and update what is there.

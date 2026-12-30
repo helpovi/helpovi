@@ -1837,6 +1837,7 @@ export const company: Catalog["company"] = {
     undoneHandoverLeft_other:
       "{{count}} parça o zamandan beri değişti ya da ulaşılamadı, bu yüzden olduğu gibi kaldı.",
     someone: "Biri",
+    throughAssistant: "{{name}} ({{assistant}} üzerinden)",
     server: "Helpovi",
     fields: {
       levels: "kim karar verir",

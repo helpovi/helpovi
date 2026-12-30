@@ -26,6 +26,7 @@ export const settings = {
     models: "Models",
     notifications: "Notifications",
     security: "Security",
+    assistants: "AI assistants",
     remoteAccess: "Remote access",
     backups: "Backups",
     memory: "Memory",

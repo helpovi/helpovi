@@ -199,6 +199,8 @@ export const auditEntry = sqliteTable(
     at: integer("at", { mode: "timestamp_ms" }).default(now).notNull(),
     actorKind: text("actor_kind", { enum: ACTOR_KINDS }).notNull(),
     actorId: text("actor_id"),
+    /** The outside assistant a person's change came through, by its name (ADR-034); else null. */
+    through: text("through"),
     /** The kind of record, such as `policy`, and its id. */
     subject: text("subject").notNull(),
     subjectId: text("subject_id").notNull(),
