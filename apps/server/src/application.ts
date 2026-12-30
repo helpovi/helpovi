@@ -459,7 +459,7 @@ function localOwnerRequest(headers: Headers, address: string | undefined, env: C
   const port = env.PORT ?? 5731;
   if (address !== "127.0.0.1" && address !== "::1" && address !== "::ffff:127.0.0.1") return false;
   const host = headers.get("host");
-  // Vite forwards the browser's Origin but rewrites Host to the API's loopback address.
+  // In development Vite serves the app at its own port and forwards the browser's Host and Origin.
   const devWeb =
     env.NODE_ENV === "development" && /^http:\/\/localhost:\d+$/.test(env.CORS_ORIGIN)
       ? env.CORS_ORIGIN

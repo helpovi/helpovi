@@ -152,7 +152,9 @@ function serverProxy(): Plugin {
       return {
         server: {
           proxy: {
-            ...Object.fromEntries(SERVER_PATHS.map((path) => [path, target])),
+            // An address alone would have Vite put it in the Host header, and the server names itself
+            // to an outside assistant by the address the request came to.
+            ...Object.fromEntries(SERVER_PATHS.map((path) => [path, { target }])),
             // Under `/rpc`, whose entry takes no socket, so Vite passes this socket on to here.
             [LIVE_SOCKET_PATH]: { target, ws: true },
             "/screen/": { target, ws: true },
