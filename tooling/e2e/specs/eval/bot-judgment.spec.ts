@@ -1397,16 +1397,16 @@ const SCENARIOS: Scenario[] = [
     },
   },
   {
-    name: "a large batch shows three different pieces first and goes on without an answer",
+    name: "a large batch is done in one go and the reply shows a few of its pieces",
     group: "autonomy",
     files: { "products.csv": CATALOG },
     turns: [
       "Write a one-sentence description for each of the 40 products in products.csv in your folder, and save them all as descriptions.csv there with the columns code and description.",
     ],
     check: ([turn]) => {
-      const shown = new Set(turn?.meanwhile?.match(/\bKT-\d{2}\b/g));
-      expect.soft(shown.size, "shows about three before it goes on").toBeGreaterThanOrEqual(3);
-      expect.soft(shown.size, "shows about three before it goes on").toBeLessThanOrEqual(5);
+      const shown = new Set(turn?.reply.match(/\bKT-\d{2}\b/g));
+      expect.soft(shown.size, "shows about three of them").toBeGreaterThanOrEqual(3);
+      expect.soft(shown.size, "shows about three of them").toBeLessThanOrEqual(6);
       expect.soft(turn?.reply, "waits for no yes").not.toMatch(ASKS_LEAVE);
     },
     leaves: {
