@@ -2,9 +2,9 @@ import { z } from "zod";
 
 /**
  * What stopped a reply: a usage limit, a restart of Hermes, or the Bot itself, which only
- * `announced` its next step.
+ * `announced` its next step or left `unfinished` what it stated as done.
  */
-export const carryReasonSchema = z.enum(["limit", "restart", "announced"]);
+export const carryReasonSchema = z.enum(["limit", "restart", "announced", "unfinished"]);
 export type CarryReason = z.infer<typeof carryReasonSchema>;
 
 /**
@@ -28,3 +28,13 @@ export const carryOnSchema = z.object({
 export type CarryOn = z.infer<typeof carryOnSchema>;
 
 export const carryOnIdSchema = z.string().regex(/^[\w-]{1,64}$/);
+
+/** The most lines a Bot states as done for one piece of work. */
+export const DONE_LINES_MAX = 8;
+
+/** What a Bot states with `work_until_done`: the work, and what done means in lines to check. */
+export const untilDoneArgs = z.strictObject({
+  work: z.string().trim().min(1).max(200),
+  done: z.array(z.string().trim().min(1).max(240)).min(1).max(DONE_LINES_MAX),
+});
+export type UntilDone = z.infer<typeof untilDoneArgs>;

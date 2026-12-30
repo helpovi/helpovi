@@ -1,7 +1,7 @@
 """Helpovi's Hermes plugin: backend routes (dashboard/plugin_api.py) and the tools Bots use."""
 
 from . import actions, api, approvals, bots, budget, changes, chat, company, computer, events, facts, fence, group, guide, meetings, reactions, replies, sends, snapshots, style, teammates, voice
-from . import apart, authority, connections, in_view, messages, never, notes, onboarding, own_notes, pace, plans_only, reach, readings, rules, run_notes, scan_requests, secret_requests, settings_offers, sign_ins, sources, standing, trial, turns, work, work_place
+from . import apart, authority, connections, in_view, messages, never, notes, onboarding, own_notes, pace, plans_only, reach, readings, rules, run_notes, scan_requests, secret_requests, settings_offers, sign_ins, sources, standing, trial, turns, until_done, work, work_place
 
 
 def register(ctx):
@@ -41,6 +41,7 @@ def register(ctx):
         (company.RAISE_CARD, company.raise_card),
         (company.UPDATE_DIRECTORY, company.update_directory),
         (replies.CHECK_REPLY, replies.check_reply),
+        (until_done.WORK_UNTIL_DONE, until_done.work_until_done),
     ):
         ctx.register_tool(name=schema["name"], toolset="helpovi", schema=schema, handler=handler)
     # Always there: Hermes freezes a conversation's tools, so one that came with a Bot's second person

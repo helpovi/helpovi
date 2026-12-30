@@ -68,7 +68,7 @@ const FAMILIES: [RegExp, StepFamily][] = [
   [/^vision_analyze$/, "look"],
   [/^image_generate$/, "image"],
   [/^delegate_task$/, "helpers"],
-  [/^todo(_list)?$/, "plan"],
+  [/^(todo(_list)?|work_until_done)$/, "plan"],
   [/^clarify$/, "ask"],
   [/^(memory|keep_notes)$/, "memory"],
   [/^skill_manage$/, "skill"],

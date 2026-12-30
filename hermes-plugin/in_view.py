@@ -15,7 +15,7 @@ import re
 
 # The most used first, by the recorded evaluation turns: the order is part of the cached prompt.
 # A tool used in fewer than one turn of twenty stays behind the bridge: its schema would cost every
-# request more than the one describe call it saves.
+# request more than the one describe call it saves. The last one starts work of several steps.
 NAMES = (
     "run_helpovi_action",
     "find_helpovi_action",
@@ -23,13 +23,14 @@ NAMES = (
     "assign_work",
     "check_reply",
     "record_decision",
+    "work_until_done",
 )
 BRIDGE = "tool_search"
 
 
 def schemas() -> list[dict]:
     """The schemas as the plugin registers them, in the order of `NAMES`."""
-    from . import api, company, replies
+    from . import api, company, replies, until_done
 
     known = {
         schema["name"]: schema
@@ -40,6 +41,7 @@ def schemas() -> list[dict]:
             company.ASSIGN_WORK,
             replies.CHECK_REPLY,
             company.RECORD_DECISION,
+            until_done.WORK_UNTIL_DONE,
         )
     }
     return [known[name] for name in NAMES]

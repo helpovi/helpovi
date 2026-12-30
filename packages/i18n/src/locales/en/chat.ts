@@ -251,6 +251,12 @@ export const chat = {
       goesOn: "{{name}} named the next step and stopped. It goes on by itself in a moment.",
       stopped: "Stopped before it was finished.",
     },
+    /** A check found the work short of what the Bot stated as done. */
+    unfinished: {
+      goesOn: "Not everything is done yet. {{name}} goes on by itself.",
+      stopped: "Not everything is done yet. {{name}} can go on when you say so.",
+      gaveUp: "{{name}} went on by itself and got no further. The last reply says what is missing.",
+    },
   },
   /** Under a reply a backup model writes or wrote; both names are models. */
   backup: {
@@ -313,6 +319,7 @@ export const chat = {
     carry: "Carrying on with the reply that stopped",
     steps: "Used up its steps for one reply",
     announced: "Went on by itself",
+    unfinished: "Went on with what was missing",
     wait: "A wait in this chat ended",
     mail: "A mail came in",
     plan: "Every part of a plan has stopped",

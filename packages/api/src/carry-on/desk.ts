@@ -2,7 +2,7 @@ import { randomBytes, randomInt } from "node:crypto";
 import { setTimeout as pause } from "node:timers/promises";
 
 import type { Database } from "@helpovi/db";
-import { carryOn, wentOn } from "@helpovi/db/schema/carry-on";
+import { carryOn, wentOn, type CarryAim } from "@helpovi/db/schema/carry-on";
 import { eq, lt } from "drizzle-orm";
 
 import { keepBackupReply } from "../company/backup-replies";
@@ -12,13 +12,14 @@ import { personId } from "../schemas/person";
 import { failureFix } from "../schemas/turn-failure";
 import { handsOver } from "./announced";
 import { carryStep, type Ending } from "./ending";
-import { carryNote } from "./note";
+import { carryNote, openLines } from "./note";
 import { mayReachOutside } from "./reach";
 import { setWait } from "./waits";
 
 // A reply a person asked for that a usage limit stops goes on by itself once the limit ends, one that
 // a restart of Hermes cut off goes on as soon as Hermes is back, and one that only announced its next
-// step is taken further at once. The desk follows a chat from the person's message until its turn
+// step is taken further at once. Work whose Bot stated what done means goes on until a check of each
+// reply finds every line met. The desk follows a chat from the person's message until its turn
 // ended, keeps the turn as one row of `carry_on`, and at the due time starts a turn in the person's
 // name that finishes the work.
 
@@ -29,6 +30,12 @@ const LIMIT_ATTEMPTS = 3;
 const RESTART_ATTEMPTS = 2;
 /** The times one message's reply goes on by itself after it only announced its next step. */
 const FOLLOW_UPS = 2;
+/**
+ * The times a reply goes on by itself toward what its Bot stated as done. A statement holds eight
+ * lines at most and a round that brings none closer ends it, so eight rounds close every line; each
+ * is a whole turn on the person's budget, and work that needs more belongs on a card.
+ */
+export const AIM_ROUNDS = 8;
 /** How long it is kept that a Bot had to go on. */
 export const WENT_ON_MS = 90 * DAY_MS;
 /** A reply cut off longer ago than this goes on only when a person says so. */
@@ -95,9 +102,24 @@ export interface CarryOnSources {
    * plan that are not done. The desk itself has ruled out helpers, asks and work handed over.
    */
   announced(turn: OwedTurn, reply: { text: string; open: string[] }): Promise<boolean>;
+  /**
+   * What a turn that ended well shows of the lines its Bot stated as done. Null when the reply
+   * leaves the next word to the person, a budget holds the Bot, or no model gave a clear answer.
+   */
+  judged(turn: OwedTurn, reply: { text: string; aim: CarryAim }): Promise<AimCheck | null>;
   /** Counts a turn nobody asked for, named by `start`; false when an owners' limit holds it. */
   admit(botId: string, start: string): Promise<boolean>;
   now?: () => number;
+}
+
+/** A check of a reply against what the Bot stated as done. */
+export interface AimCheck {
+  /** The lines the reply shows as done, by their number from 1. */
+  met: number[];
+  /** Whether it shows new work on a line that is still open. */
+  moved: boolean;
+  /** Whether what is missing is something only the person can give. */
+  person: boolean;
 }
 
 interface Chat extends ChatPlace {
@@ -260,6 +282,25 @@ export class CarryOnDesk {
     return true;
   }
 
+  /**
+   * The Bot stated what done means for the work of the turn that runs. False unless that turn is
+   * one `userId`'s own message started, or the desk sent in their name. Lines stated again while
+   * the Bot already goes on for earlier ones change nothing, so no restatement wins more rounds.
+   */
+  async aims(
+    place: ChatPlace,
+    userId: string,
+    stated: Pick<CarryAim, "work" | "lines">,
+  ): Promise<boolean> {
+    const chat = this.chats.get(chatKey(place));
+    const row = chat?.row;
+    if (!chat || !row || row.userId !== userId) return false;
+    if (chat.turn !== "kept" || row.state !== "working") return false;
+    if (!row.aim || row.aim.rounds === 0)
+      await this.note(chat, { aim: { ...stated, met: [], rounds: 0 } });
+    return true;
+  }
+
   /** Ends the wait; the message stays as it is. False when `id` waits there no more. */
   async end(place: ChatPlace, id: string): Promise<boolean> {
     const chat = this.chats.get(chatKey(place));
@@ -364,6 +405,7 @@ export class CarryOnDesk {
       movedAt: new Date(this.now()),
       dueAt: null,
       step: null,
+      aim: null,
       cut: null,
     };
     const before = chat.row;
@@ -449,13 +491,15 @@ export class CarryOnDesk {
       return false;
     }
     const announced = chat.row.reason === "announced";
+    const unfinished = chat.row.reason === "unfinished";
     const followUps = asked ? 0 : chat.row.followUps + (announced ? 1 : 0);
-    if (announced && !asked) {
+    if ((announced || unfinished) && !asked) {
       const due = chat.row.dueAt?.getTime() ?? this.now();
+      const start = unfinished ? `${id}:aim:${chat.row.aim?.rounds ?? 0}` : `${id}:${followUps}`;
       // After a long pause of the server or the computer the person may have moved on.
       const goes =
         this.now() - due < RECENT_MS &&
-        (await this.sources.admit(chat.botId, `${id}:${followUps}`).catch(() => false));
+        (await this.sources.admit(chat.botId, start).catch(() => false));
       if (!waits() || chat.turn !== null) return false;
       if (!goes) {
         await this.change(chat, { state: "offered", dueAt: null });
@@ -463,19 +507,22 @@ export class CarryOnDesk {
         return false;
       }
     }
-    const attempts = asked ? 0 : chat.row.attempts + (announced ? 0 : 1);
+    const attempts = asked ? 0 : chat.row.attempts + (announced || unfinished ? 0 : 1);
     chat.again = 0;
     chat.sent = true;
     const movedAt = new Date(this.now());
     const { step } = chat.row;
     const started = { state: "working", attempts, followUps, dueAt: null, movedAt } as const;
-    await this.change(chat, { ...started, step: null });
+    // A person who has it go on gives the work its rounds back, and the first still has to bring it closer.
+    const aim = asked && chat.row.aim ? { ...chat.row.aim, rounds: 1 } : chat.row.aim;
+    await this.change(chat, { ...started, step: null, aim });
     const { row } = chat;
     // A message the person sent meanwhile took this turn's place.
     if (!row || row.id !== id || !chat.sent) return false;
     this.after(chat, START_MS, () => this.unsent(chat, id));
     try {
-      await this.sources.send(row, carryNote(row.reason ?? "limit", step, chat.plan));
+      const open = unfinished && row.aim ? openLines(row.aim) : chat.plan;
+      await this.sources.send(row, carryNote(row.reason ?? "limit", step, open));
       if (announced && !asked) await this.count(row).catch(() => undefined);
       return true;
     } catch {
@@ -661,7 +708,8 @@ export class CarryOnDesk {
     if (replay && chat.turn !== null) return;
     chat.step = null;
     // Another turn began before it was settled whether the last one goes on, so that one is over.
-    const pending = chat.row?.reason === "announced" && chat.row.state === "waiting";
+    const byItself = chat.row?.reason === "announced" || chat.row?.reason === "unfinished";
+    const pending = byItself && chat.row?.state === "waiting";
     if (chat.checking || pending) await this.drop(chat);
     if (event.origin) {
       chat.turn = "other";
@@ -719,6 +767,54 @@ export class CarryOnDesk {
     this.linger(chat);
   }
 
+  /**
+   * Reads the reply of a turn that ended well against what its Bot stated as done. As with
+   * `check`, a model is asked, and whatever the chat hears first ends the question.
+   */
+  private async judge(chat: Chat, text: string): Promise<void> {
+    const { row } = chat;
+    if (!row?.aim) return;
+    const checking = Symbol(row.id);
+    chat.checking = checking;
+    void this.sources
+      .judged(row, { text, aim: row.aim })
+      .catch(() => null)
+      .then((found) => this.judgedAs(chat, checking, found))
+      .catch(() => undefined);
+    await this.change(chat, { reason: null, step: null });
+  }
+
+  private async judgedAs(chat: Chat, checking: symbol, found: AimCheck | null): Promise<void> {
+    const aim = chat.row?.aim;
+    if (!chat.row || !aim || chat.checking !== checking) return;
+    chat.checking = null;
+    const met = found
+      ? aim.lines.flatMap((_line, at) => (found.met.includes(at + 1) ? [at + 1] : []))
+      : [];
+    // Done, the person's part, or nothing clear: the reply stands as the answer.
+    if (!found || found.person || met.length === aim.lines.length || chat.busy.size > 0) {
+      await this.drop(chat);
+      this.linger(chat);
+      return;
+    }
+    const closer = found.moved || met.length > aim.met.length;
+    // The first reply has nothing before it to compare with; each later one has to bring the work closer.
+    if ((aim.rounds > 0 && !closer) || aim.rounds >= AIM_ROUNDS) {
+      await this.change(chat, {
+        state: "gaveUp",
+        reason: "unfinished",
+        dueAt: null,
+        aim: { ...aim, met },
+      });
+      this.linger(chat);
+      return;
+    }
+    const dueAt = new Date(this.now() + RESUME_MS);
+    const next = { ...aim, met, rounds: aim.rounds + 1 };
+    await this.change(chat, { state: "waiting", reason: "unfinished", dueAt, aim: next });
+    this.arm(chat);
+  }
+
   private async ended(chat: Chat, event: Extract<ChatEvent, { type: "turn.end" }>): Promise<void> {
     // The Bot's reply may have had no reader whose stream keeps which model wrote it.
     void keepBackupReply(this.sources.db, chat, event).catch(() => undefined);
@@ -730,7 +826,7 @@ export class CarryOnDesk {
     if (event.status === "interrupted" || unseen)
       return this.look(chat, event.status === "interrupted");
     if (event.status === "complete" && event.text.trim() && !chat.busy.size && !chat.handed.size)
-      return this.check(chat, event.text);
+      return row.aim ? this.judge(chat, event.text) : this.check(chat, event.text);
     const ends = failureFix(event.failure) === "limit" ? event.failure?.resetsAt : undefined;
     if (event.status !== "error" || ends === undefined || ends <= this.now()) {
       await this.drop(chat);

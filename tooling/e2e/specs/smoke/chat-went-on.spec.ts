@@ -9,8 +9,9 @@ import { expect, test, useDevelopmentBots } from "../../src/test.ts";
 const fixtures = useDevelopmentBots();
 
 // A Bot that says "I am starting the report now." and stops is sent on by the server, once, and the
-// chat says so. A reply that ends in a question is left to the person. How the chat looks after two
-// tries is played at the network level.
+// chat says so. A reply that ends in a question is left to the person. Work whose Bot stated what
+// done means goes on until the check finds it done. How the chat looks after two tries is played at
+// the network level.
 
 test.describe.configure({ timeout: 300_000 });
 
@@ -52,6 +53,45 @@ test("a reply that only announced its next step goes on by itself, a question do
     await expect(card.locator('[data-action="end"]')).toBeVisible();
     await expect(wentOn).toHaveCount(1, { timeout: 60_000 });
     await expect(page.getByText("Fake reply:").last()).toBeVisible({ timeout: 120_000 });
+    await expect(page.locator("[data-carry]")).toHaveCount(0);
+    await expect(wentOn).toHaveCount(1);
+  } finally {
+    await rpc(
+      stack,
+      "topics/archive",
+      { botId: fixtures.ada, topic, archived: true },
+      cookies,
+    ).catch(() => undefined);
+  }
+});
+
+test("work a Bot stated as done goes on by itself until the check finds it done", async ({
+  page,
+  owner,
+  stack,
+}) => {
+  const { cookies } = await owner.session();
+  const { id: topic } = (await rpc(
+    stack,
+    "topics/create",
+    { botId: fixtures.ada, title: `Until done ${randomBytes(3).toString("hex")}` },
+    cookies,
+  )) as { id: string };
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/bots/${fixtures.ada}?topic=${topic}`);
+    const stated = JSON.stringify({ work: "Price list", done: ["The price list is a file"] });
+    await say(page, `The price list, please [[scenario: call work_until_done|${stated}]]`);
+    // The first reply only repeats the tool's answer, so the check finds the line open.
+    const card = page.locator('[data-carry="waiting"]');
+    await expect(card).toBeVisible({ timeout: 120_000 });
+    await expect(card.locator('[data-action="end"]')).toBeVisible();
+    const wentOn = page.locator('[data-wake="carry"]');
+    await expect(wentOn).toHaveCount(1, { timeout: 60_000 });
+    await expect(wentOn).toHaveText(/Went on with what was missing|Eksik kalanla devam etti/);
+    // The fake model's check takes its own plain reply for finished work.
+    await expect(page.getByText("Fake reply:").last()).toBeVisible({ timeout: 120_000 });
+    await page.waitForTimeout(10_000);
     await expect(page.locator("[data-carry]")).toHaveCount(0);
     await expect(wentOn).toHaveCount(1);
   } finally {

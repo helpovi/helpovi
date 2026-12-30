@@ -1,0 +1,1 @@
+ALTER TABLE `carry_on` ADD `aim` text;

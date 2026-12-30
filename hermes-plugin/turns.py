@@ -16,6 +16,7 @@ ACTING = frozenset({
     "request_secret",
     "request_scan",
     "offer_settings",
+    "work_until_done",
     "assign_work",
     "ask_teammate",
     "message_agent",

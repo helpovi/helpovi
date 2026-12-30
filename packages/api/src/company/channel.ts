@@ -4,6 +4,8 @@ import { checkNote, endCard, endCardArgs } from "./card-checks";
 import { returnNote } from "./card-returns";
 import { claimsDesk } from "../claims/desk";
 import { runBefore } from "../carry-on/run-note";
+import { stateDone } from "../carry-on/start";
+import { untilDoneArgs } from "../schemas/carry-on";
 import { claimsNote } from "../claims/note";
 import { cardSendsNote, routineSendsNote, type SendWork } from "./earlier-sends";
 import { requireApart } from "./apart";
@@ -190,6 +192,7 @@ const toolCall = z.discriminatedUnion("name", [
   z.object({ name: z.literal("request_secret"), args: requestSecretArgs }),
   z.object({ name: z.literal("request_scan"), args: requestScanArgs }),
   z.object({ name: z.literal("offer_settings"), args: offerSettingsArgs }),
+  z.object({ name: z.literal("work_until_done"), args: untilDoneArgs }),
   ...memoryToolCalls,
 ]);
 type ToolCall = z.infer<typeof toolCall>;
@@ -939,6 +942,12 @@ async function runTool(
       return requestScan(await caller(), call.args);
     case "offer_settings":
       return offerSettings(await caller(), call.args);
+    case "work_until_done": {
+      const asking = await caller();
+      // A turn no person's own message started is refused before its conversation is looked up.
+      const topic = asking.person ? (await origin()).topic : null;
+      return stateDone(options, { botId: profile, topic }, asking, call.args);
+    }
     case "find_precedent": {
       const asking = await caller();
       const access = await turnAccess(options, asking);

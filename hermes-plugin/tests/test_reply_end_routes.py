@@ -62,6 +62,29 @@ class ReplyEndRoutesTest(unittest.TestCase):
         self.assertEqual(answer, {"goes_on": False, "open": []})
         call.assert_not_called()
 
+    def check(self, said: str, **fields):
+        reply = SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=said))])
+        body = {
+            "profile": "default", "text": "Fiyat listesi dosyada: prices.csv, 40 satır.", "work": "Fiyat listesi",
+            "lines": ["The price list is a file", "Each product has a price"], "met": [1], "sessions": [], **fields,
+        }
+        with mock.patch("agent.auxiliary_client.call_llm", return_value=reply) as call:
+            answer = self.client.post("/replies/checked", json=body)
+        self.assertEqual(answer.status_code, 200, answer.text)
+        return answer.json(), call
+
+    def test_a_reply_is_read_against_the_lines_stated_as_done(self):
+        answer, call = self.check('Here: {"met":[2,1,2],"moved":true,"person":false}')
+        self.assertEqual(answer, {"met": [1, 2], "moved": True, "person": False})
+        asked = call.call_args.kwargs["messages"][1]["content"]
+        self.assertIn("1. The price list is a file\n2. Each product has a price", asked)
+        self.assertIn("Met before: 1", asked)
+        self.assertEqual(call.call_args.kwargs["data_use"], ("no_training", "zero_retention"))
+
+    def test_an_answer_that_is_not_the_three_parts_says_nothing_clear(self):
+        for said in ("", "All done.", '{"met":[3],"moved":true,"person":false}', '{"met":[1],"moved":"yes","person":false}'):
+            self.assertEqual(self.check(said)[0], {"met": None, "moved": False, "person": False}, said)
+
 
 if __name__ == "__main__":
     unittest.main()

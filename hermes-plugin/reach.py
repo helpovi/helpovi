@@ -55,7 +55,7 @@ FREE = frozenset({
     "set_up_bot", "record_decision", "escalate", "ask_review", "find_precedent", "report_metric",
     "publish_report", "ask_to_take_over", "ask_teammate", "raise_card",
     "update_directory", "find_helpovi_action", "request_secret", "request_scan", "offer_settings",
-    "react_with_emoji", "check_reply", "keep_notes",
+    "react_with_emoji", "check_reply", "keep_notes", "work_until_done",
     "memory_search", "memory_save", "memory_share", "memory_update", "memory_forget", "memory_ask",
     "memory_sessions", "memory_read_session", "memory_consolidate",
     "memory_rules", "memory_tidy_rule",

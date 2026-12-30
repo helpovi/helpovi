@@ -57,6 +57,7 @@ ADVISOR = (
 # Tools that neither make nor look: they plan, wait or load a tool.
 _NEITHER = frozenset({
     "todo", "todo_list", "tool_search", "tool_describe", "clarify", "process", "process_manage", "kanban_heartbeat",
+    "work_until_done",
 })
 _LOOK_NAMES = frozenset({
     "browser_console", "browser_get_images", "browser_snapshot", "browser_vision", "check_reply",

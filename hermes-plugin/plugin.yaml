@@ -29,6 +29,7 @@ provides_tools:
   - offer_settings
   - react_with_emoji
   - check_reply
+  - work_until_done
   - keep_notes
 provides_hooks:
   - pre_llm_call
