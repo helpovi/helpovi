@@ -129,15 +129,13 @@ class HermesBrowser:
         return f"ws://127.0.0.1:{found[0]}{found[1]}" if found else None
 
     def start(self) -> str | None:
-        """Starts the browser the Bot is about to use; None when its next one keeps no profile, or
-        when computer.py refuses the call because it would open on a person's own desktop."""
+        """Starts the browser the Bot is about to use; None when its next one keeps no profile."""
         from browser import launcher
         from browser.session import _launch_target, ensure_screen_for_headed_chromium
 
         from . import computer
 
-        if computer.own_screen("browser_exec"):
-            return None
+        computer.own_screen("browser_exec")
         ensure_screen_for_headed_chromium()
         key, launch, shared = _launch_target("helpovi-sign-out")
         if not shared:

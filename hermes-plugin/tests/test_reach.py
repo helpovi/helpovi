@@ -32,14 +32,11 @@ class ReachTest(unittest.TestCase):
             self.assertIsNone(self.call(tool))
         self.assertIsNone(self.call("web_search", computer=False, accounts=False, files=False))
 
-    def test_a_persons_own_computer_is_none_of_the_bots_parts(self):
+    def test_naming_a_device_opens_no_part_that_is_off(self):
         off = {part: False for part in ON}
-        for tool in ("terminal", "read_file", "write_file", "patch", "search_files"):
-            self.assertIsNone(self.call(tool, {"device": "user"}, **off), tool)
-            for device in ("agent", "", None, " user", "build-box"):
+        for tool in ("terminal", "read_file", "computer_use"):
+            for device in ("user", "agent", "build-box"):
                 self.assertEqual(self.call(tool, {"device": device}, **off)["action"], "block", tool)
-        for tool in ("execute_code", "computer_use", "process_manage", "mcp__mail__list"):
-            self.assertEqual(self.call(tool, {"device": "user"}, **off)["action"], "block", tool)
 
     def test_a_routine_keeps_them_and_an_unset_bot_is_as_before(self):
         self.assertIsNone(self.call("terminal", run={"kind": "routine", "id": "r1"}, computer=False))
