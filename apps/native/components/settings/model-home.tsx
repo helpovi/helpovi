@@ -4,7 +4,7 @@ import { useToast } from "@helpovi/ui-native/components/toast";
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef } from "react";
 
 import { HomeChoice, homeOf, useHomeChoice } from "@/components/roster/home-choice";
-import { ShellContext, useShell } from "@/components/shell/shell-context";
+import { useShell } from "@/components/shell/shell-context";
 
 /** An absent target opens the primary. An invalid target must never send a write there. */
 export function modelSearch(search: { home?: unknown }): { home?: string } {
@@ -16,11 +16,9 @@ export function homeSearch(home: string): { home?: string } {
   return home === "primary" ? {} : { home };
 }
 
-/** The search of the models page for a Bot. The setup shows its models before the app's shell exists. */
 export function useBotModelSearch(botId: string) {
-  const shell = useContext(ShellContext);
-  if (!shell) return homeSearch("primary");
-  const bot = shell.roster.rows.find((row) => row.id === botId)?.bot;
+  const { roster } = useShell();
+  const bot = roster.rows.find((row) => row.id === botId)?.bot;
   return bot ? homeSearch(homeOf(bot)) : null;
 }
 
