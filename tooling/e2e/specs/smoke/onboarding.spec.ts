@@ -367,6 +367,10 @@ test.describe("a new installation", () => {
       await expect(page.locator("#setup-model"), "the Bot's own model is named, too").toBeVisible();
       await page.locator('#helpers-automatic [data-action="change-helpers"]').click();
       await expect(page.getByRole("dialog"), "the helpers' model can be changed").toBeVisible(SLOW);
+      await expect(
+        page.getByRole("dialog").locator("[data-model-option]").first(),
+        "its models are listed before the app frame exists",
+      ).toBeVisible(SLOW);
       await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog")).toBeHidden();
       await page.unroute(HELPERS);

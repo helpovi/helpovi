@@ -4,7 +4,7 @@ import { createContext, useContext, useLayoutEffect, useMemo, useRef, type React
 import { toast } from "sonner";
 
 import { HomeChoice, homeOf, useHomeChoice } from "@/components/roster/home-choice";
-import { useShell } from "@/components/shell/shell-context";
+import { ShellContext, useShell } from "@/components/shell/shell-context";
 
 /** An absent target opens the primary. An invalid target must never send a write there. */
 export function modelSearch(search: Record<string, unknown>): { home?: string } {
@@ -16,9 +16,11 @@ export function homeSearch(home: string) {
   return home === "primary" ? {} : { home };
 }
 
+/** The search of the models page for a Bot. The setup shows its models before the app frame exists. */
 export function useBotModelSearch(botId: string) {
-  const { roster } = useShell();
-  const bot = roster.rows.find((row) => row.id === botId)?.bot;
+  const shell = useContext(ShellContext);
+  if (!shell) return homeSearch("primary");
+  const bot = shell.roster.rows.find((row) => row.id === botId)?.bot;
   return bot ? homeSearch(homeOf(bot)) : null;
 }
 
