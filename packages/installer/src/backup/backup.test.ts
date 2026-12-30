@@ -573,7 +573,9 @@ test("a disk that fills while Hermes or Honcho writes its dump ends that dump an
   chmodSync(join(root, "docker"), 0o755);
   const { env } = honchoFiles(home);
   mkdirSync(dirname(env), { recursive: true });
-  writeFileSync(env, "", { mode: 0o600 });
+  writeFileSync(env, "HELPOVI_MODEL_ADDRESS=http://127.0.0.1:1/v1\nHELPOVI_MODEL_KEY=test\n", {
+    mode: 0o600,
+  });
   const backups = join(home, "backups");
   const staged = () =>
     join(

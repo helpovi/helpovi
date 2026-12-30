@@ -43,7 +43,7 @@ import {
   type Build,
 } from "./steps/app";
 import { updateHermes } from "./steps/hermes";
-import { dumpHoncho, honchoBytes, honchoInstalled, honchoRunning } from "./steps/honcho";
+import { dumpHoncho, honchoBytes, honchoRunning, honchoStarted } from "./steps/honcho";
 import { describeNode, findNode, nodeIn, settleNode } from "./steps/node";
 import { serverService, servicesFor, type Services } from "./steps/service";
 import type { Ui } from "./ui";
@@ -593,7 +593,7 @@ async function switchVersion(
       );
       chmodSync(undo.database, 0o600);
     }
-    if (trial.ok && honchoInstalled(layout.home) && (await honchoRunning(layout.home)) === true) {
+    if (trial.ok && (await honchoRunning(layout.home)) === true) {
       try {
         await ui.task(
           t("update.savingMemory"),
@@ -618,7 +618,7 @@ async function switchVersion(
         break;
       }
       trial.ms += result.ms;
-      if (honchoInstalled(child.layout.home) && (await honchoRunning(child.layout.home)) === true) {
+      if ((await honchoRunning(child.layout.home)) === true) {
         try {
           await saveMemory(child.layout.home, child.undo.memory);
           child.memorySaved = true;
@@ -752,11 +752,11 @@ async function switchVersion(
     await reloadPlugin(ui, next);
     for (const child of siblings) {
       await reloadPlugin(ui, child.next);
-      if (child.memorySaved || !honchoInstalled(child.layout.home))
+      if (child.memorySaved || !honchoStarted(child.layout.home))
         await refreshMemory(ui, child.layout, child.next);
       else ui.warn(t("update.memoryKept"));
     }
-    if (memorySaved || !honchoInstalled(layout.home)) await refreshMemory(ui, layout, next);
+    if (memorySaved || !honchoStarted(layout.home)) await refreshMemory(ui, layout, next);
     else ui.warn(t("update.memoryKept"));
   }
   if (moved) for (const note of transferNotes(ui, moved)) ui.warn(note);

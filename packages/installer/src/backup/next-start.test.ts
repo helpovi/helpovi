@@ -13,13 +13,14 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { test, type TestContext } from "node:test";
 
 import { createTestDatabase } from "@helpovi/db/testing";
 
 import { layoutOf } from "../layout.ts";
+import { honchoFiles } from "../steps/honcho.ts";
 import { BackupError } from "./errors.ts";
 import { makeRecoveryKey } from "./keys.ts";
 import { canBackUp, makeBackup } from "./make.ts";
@@ -233,6 +234,17 @@ test("memory on a service Helpovi does not run is named as missing, and the back
   assert.ok(!made.name.includes("-partial"));
   const opened = await openBackup(company.home, made.file, key);
   rmSync(opened.folder, { recursive: true });
+});
+
+test("memory that was only prepared is not missing from a backup, and one that ran is", async (t) => {
+  const company = container(t, "first");
+  const { recipient } = await makeRecoveryKey();
+  const { env } = honchoFiles(company.home);
+  mkdirSync(dirname(env), { recursive: true });
+  writeFileSync(env, "HONCHO_JWT_SECRET=test\n");
+  assert.deepEqual((await makeBackup(company.home, { recipient })).manifest.missing, []);
+  writeFileSync(env, "HELPOVI_MODEL_ADDRESS=http://127.0.0.1:1/v1\nHELPOVI_MODEL_KEY=test\n");
+  assert.deepEqual((await makeBackup(company.home, { recipient })).manifest.missing, ["memory"]);
 });
 
 test("a backup with migrations this version does not ship is refused before anything changes", async (t) => {

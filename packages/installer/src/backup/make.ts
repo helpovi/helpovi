@@ -28,7 +28,7 @@ import {
 } from "../layout";
 import { readEnvFile, readInstallation, type InstallState } from "../state";
 import { readPackage } from "../steps/app";
-import { dumpHoncho, honchoFiles, honchoInstalled, honchoRunning } from "../steps/honcho";
+import { dumpHoncho, honchoFiles, honchoRunning, honchoStarted } from "../steps/honcho";
 import { dumpLeavingRoom, freeBytes, requireRoom, sealArchive } from "./archive";
 import { BackupError } from "./errors";
 import { holdRunning } from "./running";
@@ -426,7 +426,7 @@ async function makeOnce(home: string, options: MakeOptions): Promise<MadeBackup>
     }
 
     let honcho = false;
-    if (honchoInstalled(home)) {
+    if (honchoStarted(home)) {
       options.step?.("memory");
       mkdirSync(join(staging, PARTS.honcho), { mode: 0o700 });
       cpSync(honchoFiles(home).env, join(staging, PARTS.honchoEnv));

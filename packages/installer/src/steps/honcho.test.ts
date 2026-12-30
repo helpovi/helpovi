@@ -23,6 +23,7 @@ import {
   honchoCompose,
   honchoFiles,
   honchoProject,
+  honchoStarted,
   honchoSupported,
   prepareHonchoRestore,
   recoverHonchoRestore,
@@ -105,6 +106,13 @@ test("preparing Honcho keeps its secrets owner-only and the same on every run, a
 
   await setUpHoncho(home, { serverPort: 15831, model: null });
   assert.equal(readEnvFile(files.env).HONCHO_JWT_SECRET, first.HONCHO_JWT_SECRET);
+  assert.equal(honchoStarted(home), false, "prepared, with nothing to save yet");
+  writeEnvFile(files.env, {
+    ...readEnvFile(files.env),
+    HELPOVI_MODEL_ADDRESS: "http://127.0.0.1:15831/memory-model/v1",
+    HELPOVI_MODEL_KEY: "test",
+  });
+  assert.equal(honchoStarted(home), true);
 
   // A Mac is also searched where Docker Desktop and Homebrew put Docker.
   const platform = Object.getOwnPropertyDescriptor(process, "platform");

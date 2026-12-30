@@ -306,6 +306,19 @@ export const honchoFiles = (home: string) => project(home).files;
 export const honchoInstalled = (home: string): boolean => existsSync(honchoFiles(home).env);
 
 /**
+ * Whether the Honcho here was ever given models, without which nothing starts it. Setup prepares
+ * one before a person turns memory on; until then it has no database to save.
+ */
+export const honchoStarted = (home: string): boolean =>
+  modelIn(readEnvFile(honchoFiles(home).env)) !== null;
+
+/** The models' address and key in Honcho's settings. */
+const modelIn = (settings: Partial<Record<string, string>>) =>
+  settings.HELPOVI_MODEL_ADDRESS && settings.HELPOVI_MODEL_KEY
+    ? { address: settings.HELPOVI_MODEL_ADDRESS, key: settings.HELPOVI_MODEL_KEY }
+    : null;
+
+/**
  * The Compose project: `helpovi-honcho` for the default installation, with the same suffix as the
  * services for another one, so two installations on one machine never share containers.
  */
@@ -453,11 +466,7 @@ export async function refreshHoncho(
   serverPort: number,
 ): Promise<"absent" | "updated" | "failed"> {
   if (!honchoInstalled(home)) return "absent";
-  const kept = readEnvFile(honchoFiles(home).env);
-  const model =
-    kept.HELPOVI_MODEL_ADDRESS && kept.HELPOVI_MODEL_KEY
-      ? { address: kept.HELPOVI_MODEL_ADDRESS, key: kept.HELPOVI_MODEL_KEY }
-      : null;
+  const model = modelIn(readEnvFile(honchoFiles(home).env));
   try {
     await setUpHoncho(home, { serverPort, model });
     return "updated";
