@@ -706,10 +706,6 @@ export const company: Translated = {
       question: "Su quali computer possono lavorare i Bot?",
       saved: "Questa scelta viene salvata subito, a parte rispetto al resto della pagina.",
       choice: {
-        people: "Ovunque",
-        peopleName: "Ovunque, anche sui computer delle persone",
-        peopleFooter:
-          "Nell’app desktop, una persona può far lavorare un Bot sul proprio computer. Helpovi glielo chiede una sola volta per ogni Bot.",
         workspace: "Spazio",
         workspaceName: "Solo sui computer dello spazio di lavoro",
         workspaceFooter:
@@ -729,7 +725,6 @@ export const company: Translated = {
       notMoved:
         "Non viene spostato nulla. Quello che si ferma resta fermo finché non lo modifichi o disattivi la regola.",
       place: "I comandi si fermano: vengono eseguiti altrove ({{place}}).",
-      person: "Smette di lavorare sul computer di una persona.",
       browser: "Il browser si ferma: è in esecuzione su un altro computer.",
       paired: "Non riceve lavoro: è su un computer abbinato.",
       pairedUnknown:
@@ -748,7 +743,6 @@ export const company: Translated = {
       proxy: "Quello che esce da questo computer passa da un proxy. La regola non lo cambia.",
       turnOn: "Attiva",
       on: "Ora i Bot lavorano solo sul proprio computer.",
-      onWorkspace: "Ora i Bot non lavorano più sui computer delle persone.",
       off: "Regola disattivata. Non è stato spostato né riavviato nulla.",
       offLater:
         "Regola disattivata, ma Hermes non ha ricevuto la modifica. I Bot continueranno a rifiutare finché Helpovi non riuscirà a raggiungerlo.",
@@ -758,8 +752,6 @@ export const company: Translated = {
       inForce: "In questo spazio di lavoro i Bot lavorano solo sul proprio computer.",
       open: "Vedi la regola",
       held: "I tuoi Bot lavorano ancora solo sul proprio computer. La regola di questo spazio di lavoro permette di più, ma nel loro Hermes ne resta una impostata da un altro Helpovi o di origine sconosciuta.",
-      heldWorkspace:
-        "I tuoi Bot continuano a non poter lavorare sui computer delle persone. La regola di questo spazio di lavoro è disattivata, ma nel loro Hermes ne resta una impostata da un altro Helpovi o di origine sconosciuta.",
       heldAdvice:
         "Rimuovila solo se non serve a nessun altro spazio di lavoro. Se un altro Helpovi usa ancora questo Hermes, al prossimo avvio imposterà di nuovo la sua regola.",
       lift: "Rimuovi quella regola",
@@ -1944,13 +1936,6 @@ export const company: Translated = {
       "{{name}} ha annullato una modifica al permesso di {{id}} di decidere per {{bot}} su {{platform}}",
     ownComputerOn: "{{name}} ha stabilito che i Bot lavorino solo sul proprio computer",
     ownComputerOff: "{{name}} ha permesso di nuovo ai Bot di lavorare su altri computer",
-    ownComputerWorkspace:
-      "{{name}} ha stabilito che i Bot lavorino solo sui computer dello spazio di lavoro",
-    personComputer: {
-      allowed: "{{name}} ha dato a {{bot}} l’accesso al proprio computer",
-      turnedOff: "{{name}} ha tolto a {{bot}} l’accesso al proprio computer",
-      used: "{{bot}} ha usato il computer di {{name}} per rispondere a un messaggio",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} ha attivato gli aggiornamenti di sicurezza automatici di Helpovi",
       automaticOff: "{{name}} ha disattivato gli aggiornamenti di sicurezza automatici di Helpovi",

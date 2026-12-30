@@ -674,10 +674,6 @@ export const company: Translated = {
       question: "Á hvaða tölvum mega Bottar vinna?",
       saved: "Þetta vistast strax, óháð öðru á síðunni.",
       choice: {
-        people: "Hvar sem er",
-        peopleName: "Hvar sem er, líka á tölvum fólks",
-        peopleFooter:
-          "Í tölvuforritinu getur hver og einn hleypt Botta í tölvuna sína til að vinna þar. Helpovi spyr einu sinni fyrir hvern Botta.",
         workspace: "Vinnusvæðið",
         workspaceName: "Aðeins á tölvum vinnusvæðisins",
         workspaceFooter:
@@ -697,7 +693,6 @@ export const company: Translated = {
       notMoved:
         "Ekkert er flutt. Það sem stöðvast liggur niðri þar til þú breytir því eða slekkur á reglunni.",
       place: "Skipanir stöðvast: þær keyra annars staðar ({{place}}).",
-      person: "Hættir að vinna á tölvum fólks.",
       browser: "Vafrinn stöðvast: hann keyrir á annarri tölvu.",
       paired: "Tekur ekki við verkefnum: er á paraðri tölvu.",
       pairedUnknown: "Sú tölva svaraði ekki og því var ekki hægt að telja alla vinnu þar.",
@@ -713,7 +708,6 @@ export const company: Translated = {
       proxy: "Það sem fer út af þessari tölvu fer um proxy-þjón. Reglan breytir því ekki.",
       turnOn: "Kveikja",
       on: "Bottar vinna nú aðeins á sinni eigin tölvu.",
-      onWorkspace: "Bottar vinna ekki lengur á tölvum fólks.",
       off: "Slökkt er á reglunni. Ekkert var flutt eða endurræst.",
       offLater:
         "Slökkt er á reglunni, en Hermes tók ekki við breytingunni. Bottarnir fylgja reglunni áfram þar til Helpovi nær aftur sambandi við Hermes.",
@@ -724,8 +718,6 @@ export const company: Translated = {
       inForce: "Á þessu vinnusvæði vinna Bottar aðeins á sinni eigin tölvu.",
       open: "Skoða regluna",
       held: "Bottarnir þínir vinna enn aðeins á sinni eigin tölvu. Regla þessa vinnusvæðis leyfir meira, en í Hermes hjá þeim er enn regla frá öðru Helpovi eða regla af óþekktum uppruna.",
-      heldWorkspace:
-        "Bottarnir þínir geta enn ekki unnið á tölvum fólks. Slökkt er á reglu þessa vinnusvæðis, en í Hermes hjá þeim er enn regla frá öðru Helpovi eða regla af óþekktum uppruna.",
       heldAdvice:
         "Fjarlægðu hana aðeins ef ekkert annað vinnusvæði þarf á henni að halda. Ef annað Helpovi notar þetta Hermes enn setur það regluna sína aftur inn næst þegar það ræsist.",
       lift: "Fjarlægja þessa reglu",
@@ -1847,12 +1839,6 @@ export const company: Translated = {
       "{{name}} afturkallaði breytingu á ákvörðunarrétti á {{platform}}: {{id}}, {{bot}}",
     ownComputerOn: "{{name}} lét Botta vinna aðeins á sinni eigin tölvu",
     ownComputerOff: "{{name}} leyfði Bottum aftur að vinna á öðrum tölvum",
-    ownComputerWorkspace: "{{name}} lét Botta vinna aðeins á tölvum vinnusvæðisins",
-    personComputer: {
-      allowed: "{{name}} gaf Botta aðgang að tölvunni sinni: {{bot}}",
-      turnedOff: "{{name}} lokaði fyrir aðgang Botta að tölvunni sinni: {{bot}}",
-      used: "Vegna skilaboða notaði {{bot}} tölvuna sem {{name}} á",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} kveikti á sjálfvirkum öryggisuppfærslum fyrir Helpovi",
       automaticOff: "{{name}} slökkti á sjálfvirkum öryggisuppfærslum fyrir Helpovi",

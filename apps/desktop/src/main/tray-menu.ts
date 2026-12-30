@@ -20,10 +20,6 @@ export interface TrayActions {
   /** Brings a company's window forward; null is the one in front (or the address page). */
   open(companyId: string | null): void;
   quickChat(): void;
-  /** Opens the app's own window about Bots on this computer; null where none can work here. */
-  computer: (() => void) | null;
-  /** Ends everything Bots run on this computer. */
-  stopWork(): void;
   unlock(): void;
   quit(): void;
 }
@@ -46,27 +42,17 @@ function listedBots<C extends TrayCompany>(
   });
 }
 
-/** The tray's hover text: what Bots run here and what waits, or the app's name for neither. */
-export function trayTooltip(
-  companies: readonly TrayCompany[],
-  t: Translate,
-  name: string,
-  working = 0,
-): string {
+/** The tray's hover text: what waits, or the app's name when nothing does. */
+export function trayTooltip(companies: readonly TrayCompany[], t: Translate, name: string): string {
   const count = trayCount(companies);
-  const parts = [
-    ...(working > 0 ? [t("tray.working", { count: working })] : []),
-    ...(count > 0 ? [t("tray.count", { count })] : []),
-  ];
-  return parts.length > 0 ? parts.join("\n") : name;
+  return count > 0 ? t("tray.count", { count }) : name;
 }
 
 /**
  * The tray menu: how many Bots need the person, each of them with what it needs or its last
  * line (a click opens its chat), then opening Helpovi, quick chat with the main Bot of the
  * company in front and quit. With several companies each company's Bots sit under its name and
- * each company gets its own "Open" item. Locked, it names nobody and offers to unlock. While a Bot
- * runs a command on this computer the menu says so first and ends it, locked or not.
+ * each company gets its own "Open" item. Locked, it names nobody and offers to unlock.
  */
 export function trayTemplate(options: {
   companies: readonly TrayCompany[];
@@ -75,11 +61,9 @@ export function trayTemplate(options: {
   t: Translate;
   quickChatAccelerator: string;
   locked: boolean;
-  /** How many commands Bots run on this computer now. */
-  working?: number;
   actions: TrayActions;
 }): Item[] {
-  const { companies, front, t, quickChatAccelerator, locked, working = 0, actions } = options;
+  const { companies, front, t, quickChatAccelerator, locked, actions } = options;
   const several = companies.length > 1;
   const count = trayCount(companies);
   const attention: Item = {
@@ -87,18 +71,9 @@ export function trayTemplate(options: {
     label: count > 0 ? t("tray.count", { count }) : t("tray.nothing"),
     enabled: false,
   };
-  const work: Item[] =
-    working > 0
-      ? [
-          { id: "working", label: t("tray.working", { count: working }), enabled: false },
-          { id: "stop-work", label: t("work.stop"), click: actions.stopWork },
-          { type: "separator" },
-        ]
-      : [];
   const quit: Item = { id: "quit", label: t("menu.quit"), click: actions.quit };
   if (locked)
     return [
-      ...work,
       attention,
       { type: "separator" },
       { id: "unlock", label: t("lock.unlock"), click: actions.unlock },
@@ -136,7 +111,6 @@ export function trayTemplate(options: {
     : [{ id: "open", label: t("tray.open"), click: () => actions.open(front) }];
 
   return [
-    ...work,
     attention,
     ...bots,
     { type: "separator" },
@@ -149,9 +123,6 @@ export function trayTemplate(options: {
       enabled: front !== null,
       click: actions.quickChat,
     },
-    ...(actions.computer
-      ? [{ id: "computer", label: t("tray.computer"), click: actions.computer }]
-      : []),
     { type: "separator" },
     quit,
   ];
@@ -175,25 +146,18 @@ export function trayPanelState(options: {
   strings: Strings;
   quickChatAccelerator: string;
   locked: boolean;
-  working: number;
-  computer: boolean;
   /** A Bot's picture as a data URL, once it is read. */
   picture: (company: string, image: string | null | undefined) => string | null;
 }): TrayPanelState {
-  const { companies, front, strings, locked, working } = options;
+  const { companies, front, strings, locked } = options;
   const { t } = strings;
   const count = trayCount(companies);
   const words: Record<string, string> = {
     ...strings.trayStrings(),
     title: count > 0 ? t("tray.count", { count }) : t("tray.nothing"),
   };
-  const shared = {
-    language: strings.language,
-    strings: words,
-    locked,
-    working: working > 0 ? t("tray.working", { count: working }) : null,
-  };
-  if (locked) return { ...shared, workspaces: [], quickChat: null, computer: false };
+  const shared = { language: strings.language, strings: words, locked };
+  if (locked) return { ...shared, workspaces: [], quickChat: null };
   const quickBot = companies.find((company) => company.id === front)?.attention.quickChat;
   const workspaces = listedBots(companies).map(({ company, bots, more }): TrayWorkspace => {
     if (more > 0) words[`more:${company.id}`] = t("tray.more", { count: more });
@@ -228,6 +192,5 @@ export function trayPanelState(options: {
             label: quickBot ? t("tray.quickChat", { name: quickBot.name }) : t("menu.quickChat"),
             keys: macKeys(options.quickChatAccelerator),
           },
-    computer: options.computer,
   };
 }

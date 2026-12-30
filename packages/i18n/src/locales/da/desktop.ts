@@ -129,9 +129,6 @@ export const desktop: Translated = {
     line: "{{name}}: {{line}}",
     more_one: "{{count}} til",
     more_other: "{{count}} til",
-    computer: "Bots på denne computer…",
-    working_one: "{{count}} kommando fra en Bot kører på denne computer",
-    working_other: "{{count}} kommandoer fra Bots kører på denne computer",
   },
   setup: {
     title: "Hvilken Helpovi?",
@@ -231,38 +228,5 @@ export const desktop: Translated = {
     detail: "Siger du ja, husker Helpovi det for dette arbejdsområde på denne computer.",
     allow: "Tillad",
     refuse: "Ikke nu",
-  },
-  device: {
-    ask: "Må {{name}} arbejde på denne computer?",
-    workspace: "Arbejdsområde: {{host}}",
-    meaning:
-      "Når du skriver til denne Bot fra denne app, kan den køre kommandoer her og læse, ændre og slette dine filer. Det, den læser, går til arbejdsområdet og til den AI-model, Botten bruger. Helpovi spørger én gang for hver Bot, eller aldrig igen, hvis du tillader alle Bots.",
-    first: "Første kommando: {{command}}",
-    allow: "Tillad",
-    allowEvery: "Tillad alle Bots",
-    refuse: "Tillad ikke",
-  },
-  work: {
-    title: "Bots på denne computer",
-    intro:
-      "En Bot, du har givet lov, kan køre kommandoer her, når du skriver til den fra denne app. Slå den fra for at trække tilladelsen tilbage.",
-    shell:
-      "Bots skal bruge Git for Windows for at arbejde på denne computer. Installer det, og åbn Helpovi igen.",
-    none: "Helpovi spørger dig, første gang en Bot fra {{host}} har brug for denne computer. Så kommer Botten på listen her.",
-    closed: "Reglen for {{host}} er, at Bots ikke må arbejde på folks egne computere.",
-    here: "Botterne fra {{host}} kører allerede på denne computer.",
-    plain:
-      "Bots fra {{host}} kan ikke arbejde her. Adressen begynder med http, og så er det ikke til at vide, hvilken computer der svarer. Tilføj arbejdsområdet med en adresse, der begynder med https.",
-    away: "{{host}} svarer ikke, eller også er du logget ud. Derfor kan Botterne derfra ikke gøre noget her lige nu.",
-    unnamed: "Bot med ukendt navn",
-    every: "Alle andre Bots",
-    allowed: "{{name}} må arbejde på denne computer",
-    ran: "Kommandoer, siden Helpovi blev åbnet",
-    nothing: "Ingen Bot har kørt noget her.",
-    running: "Kører",
-    done: "Færdig",
-    ended: "Sluttede med kode {{code}}",
-    stop: "Stop alt på denne computer",
-    stopped: "Alt, hvad Bots kørte her, er stoppet.",
   },
 };

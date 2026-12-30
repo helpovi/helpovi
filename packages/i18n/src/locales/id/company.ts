@@ -640,10 +640,6 @@ export const company: Translated = {
       question: "Di komputer mana Bot boleh bekerja?",
       saved: "Perubahannya langsung disimpan, terpisah dari bagian lain di halaman ini.",
       choice: {
-        people: "Di mana saja",
-        peopleName: "Di mana saja, termasuk di komputer pribadi orang",
-        peopleFooter:
-          "Di aplikasi desktop, seseorang bisa mengizinkan Bot bekerja di komputer pribadinya. Helpovi menanyakannya sekali untuk setiap Bot.",
         workspace: "Ruang kerja",
         workspaceName: "Hanya di komputer ruang kerja",
         workspaceFooter:
@@ -663,7 +659,6 @@ export const company: Translated = {
       notMoved:
         "Tidak ada yang dipindahkan. Yang berhenti tetap berhenti sampai Anda mengubahnya atau menonaktifkan aturan ini.",
       place: "Perintahnya berhenti karena berjalan di tempat lain ({{place}}).",
-      person: "Berhenti bekerja di komputer pribadi seseorang.",
       browser: "Browsernya berhenti karena berjalan di komputer lain.",
       paired: "Tidak menerima pekerjaan karena ada di komputer yang ditautkan.",
       pairedUnknown:
@@ -678,7 +673,6 @@ export const company: Translated = {
       proxy: "Koneksi keluar dari komputer ini melewati proxy. Aturan ini tidak mengubahnya.",
       turnOn: "Aktifkan",
       on: "Bot sekarang hanya bekerja di komputernya sendiri.",
-      onWorkspace: "Bot tidak lagi bekerja di komputer pribadi siapa pun.",
       off: "Aturan dinonaktifkan. Tidak ada yang dipindahkan atau dimulai ulang.",
       offLater:
         "Aturan dinonaktifkan, tetapi Hermes belum menerima perubahannya. Bot Anda tetap menolak sampai Helpovi terhubung lagi ke Hermes.",
@@ -688,8 +682,6 @@ export const company: Translated = {
       inForce: "Di ruang kerja ini, Bot hanya bekerja di komputernya sendiri.",
       open: "Lihat aturannya",
       held: "Bot Anda masih hanya bekerja di komputernya sendiri. Aturan ruang kerja ini sebenarnya lebih longgar, tetapi di Hermes masih ada aturan dari Helpovi lain atau aturan yang asalnya tidak diketahui.",
-      heldWorkspace:
-        "Bot Anda masih tidak bisa bekerja di komputer pribadi siapa pun. Aturan ruang kerja ini nonaktif, tetapi di Hermes masih ada aturan dari Helpovi lain atau aturan yang asalnya tidak diketahui.",
       heldAdvice:
         "Hapus aturan itu hanya jika tidak ada ruang kerja lain yang memerlukannya. Helpovi yang masih memakai Hermes ini akan menerapkan aturannya lagi begitu dijalankan kembali.",
       lift: "Hapus aturan itu",
@@ -1766,12 +1758,6 @@ export const company: Translated = {
       "{{name}} mengurungkan perubahan izin {{id}} untuk memutuskan bagi {{bot}} di {{platform}}",
     ownComputerOn: "{{name}} mengatur agar Bot hanya bekerja di komputernya sendiri",
     ownComputerOff: "{{name}} mengizinkan lagi Bot bekerja di komputer lain",
-    ownComputerWorkspace: "{{name}} mengatur agar Bot hanya bekerja di komputer ruang kerja",
-    personComputer: {
-      allowed: "{{name}} mengizinkan {{bot}} bekerja di komputer pribadinya",
-      turnedOff: "{{name}} mencabut izin {{bot}} untuk bekerja di komputer pribadinya",
-      used: "{{bot}} memakai komputer {{name}} untuk menanggapi satu pesan",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} mengaktifkan pembaruan keamanan otomatis Helpovi",
       automaticOff: "{{name}} menonaktifkan pembaruan keamanan otomatis Helpovi",

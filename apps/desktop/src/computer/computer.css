@@ -1,5 +1,0 @@
-/* The window about Bots on this computer draws from the web app's tokens (packages/tokens). */
-@import "tailwindcss" source(none);
-@import "@helpovi/tokens/tokens.css";
-@source "./index.html";
-@source "./computer.ts";

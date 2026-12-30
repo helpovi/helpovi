@@ -697,10 +697,6 @@ export const company: Translated = {
       question: "Kuros datoros Boti drīkst strādāt?",
       saved: "Šī izvēle tiek saglabāta uzreiz, atsevišķi no pārējās lapas.",
       choice: {
-        people: "Jebkur",
-        peopleName: "Jebkur, arī cilvēku pašu datoros",
-        peopleFooter:
-          "Cilvēks, kurš lieto datora lietotni, var ļaut Botam strādāt arī tajā datorā. Par katru Botu Helpovi jautā vienreiz.",
         workspace: "Darbvietā",
         workspaceName: "Tikai darbvietas datoros",
         workspaceFooter:
@@ -720,7 +716,6 @@ export const company: Translated = {
       notMoved:
         "Nekas netiek pārcelts. Apturētais nedarbosies, līdz to mainīsiet vai izslēgsiet šo noteikumu.",
       place: "Komandas apstāsies, jo tās tiek izpildītas citur ({{place}}).",
-      person: "Vairs nestrādās cilvēka paša datorā.",
       browser: "Pārlūks apstāsies, jo tas darbojas citā datorā.",
       paired: "Vairs nesaņems darbu, jo atrodas pārī savienotā datorā.",
       pairedUnknown: "Šis dators neatbildēja, tāpēc visu tā darbu saskaitīt neizdevās.",
@@ -738,7 +733,6 @@ export const company: Translated = {
       proxy: "Viss, ko šis dators sūta uz āru, iet caur starpniekserveri. Noteikums to nemaina.",
       turnOn: "Ieslēgt",
       on: "Tagad Boti strādā tikai savā datorā.",
-      onWorkspace: "Boti vairs nestrādā cilvēku pašu datoros.",
       off: "Noteikums izslēgts. Nekas netika pārcelts vai restartēts.",
       offLater:
         "Noteikums ir izslēgts, bet Hermes izmaiņas nesaņēma. Boti to turpinās ievērot, līdz Helpovi atkal sasniegs Hermes.",
@@ -748,8 +742,6 @@ export const company: Translated = {
       inForce: "Šajā darbvietā Boti strādā tikai savā datorā.",
       open: "Skatīt noteikumu",
       held: "Boti joprojām strādā tikai savā datorā. Šīs darbvietas noteikums atļauj vairāk, bet jūsu Botu Hermes iestatījumos vēl ir cita Helpovi noteikums vai noteikums, kura izcelsmi nevar noteikt.",
-      heldWorkspace:
-        "Boti joprojām nevar strādāt cilvēku pašu datoros. Šīs darbvietas noteikums ir izslēgts, bet jūsu Botu Hermes iestatījumos vēl ir cita Helpovi noteikums vai noteikums, kura izcelsmi nevar noteikt.",
       heldAdvice:
         "Noņemiet to tikai tad, ja tas nav vajadzīgs nevienai citai darbvietai. Ja šo Hermes joprojām izmanto cits Helpovi, tas nākamajā palaišanas reizē savu noteikumu iestatīs vēlreiz.",
       lift: "Noņemt šo noteikumu",
@@ -1902,12 +1894,6 @@ export const company: Translated = {
       "{{name}} atsauca izmaiņas tajā, vai konts {{id}} lietotnē {{platform}} drīkst pieņemt lēmumus par Botu {{bot}}",
     ownComputerOn: "{{name}} noteica, ka Boti strādā tikai savā datorā",
     ownComputerOff: "{{name}} atkal atļāva Botiem strādāt citos datoros",
-    ownComputerWorkspace: "{{name}} noteica, ka Boti strādā tikai darbvietas datoros",
-    personComputer: {
-      allowed: "{{name}} deva Botam {{bot}} piekļuvi savam datoram",
-      turnedOff: "{{name}} atņēma Botam {{bot}} piekļuvi savam datoram",
-      used: "{{bot}} izmantoja lietotāja {{name}} datoru, lai atbildētu uz ziņu",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} ieslēdza automātiskos Helpovi drošības atjauninājumus",
       automaticOff: "{{name}} izslēdza automātiskos Helpovi drošības atjauninājumus",

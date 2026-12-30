@@ -677,10 +677,6 @@ export const company: Translated = {
       question: "Auf welchen Computern dürfen Bots arbeiten?",
       saved: "Das wird sofort gespeichert, unabhängig vom Rest dieser Seite.",
       choice: {
-        people: "Überall",
-        peopleName: "Überall, auch auf persönlichen Computern",
-        peopleFooter:
-          "In der Desktop-App kann jede Person einen Bot auf ihrem persönlichen Computer arbeiten lassen. Helpovi fragt sie für jeden Bot einmal.",
         workspace: "Workspace",
         workspaceName: "Nur auf Computern des Workspace",
         workspaceFooter:
@@ -700,7 +696,6 @@ export const company: Translated = {
       notMoved:
         "Nichts wird verschoben. Was stoppt, bleibt gestoppt, bis du es änderst oder die Regel ausschaltest.",
       place: "Befehle stoppen: Sie laufen woanders ({{place}}).",
-      person: "Arbeitet nicht mehr auf dem persönlichen Computer einer Person.",
       browser: "Der Browser stoppt: Er läuft auf einem anderen Computer.",
       paired: "Übernimmt keine Arbeit mehr: Der Bot läuft auf einem gekoppelten Computer.",
       pairedUnknown:
@@ -717,7 +712,6 @@ export const company: Translated = {
       proxy: "Was diesen Computer verlässt, geht über einen Proxy. Daran ändert die Regel nichts.",
       turnOn: "Einschalten",
       on: "Bots arbeiten jetzt nur noch auf ihrem eigenen Computer.",
-      onWorkspace: "Bots arbeiten nicht mehr auf persönlichen Computern.",
       off: "Die Regel ist aus. Nichts wurde verschoben oder neu gestartet.",
       offLater:
         "Die Regel ist aus, aber Hermes hat die Änderung nicht übernommen. Deine Bots lehnen weiter ab, bis Helpovi Hermes wieder erreicht.",
@@ -729,8 +723,6 @@ export const company: Translated = {
       inForce: "In diesem Workspace arbeiten Bots nur auf ihrem eigenen Computer.",
       open: "Regel ansehen",
       held: "Deine Bots arbeiten weiterhin nur auf ihrem eigenen Computer. Die Regel dieses Workspace erlaubt mehr, aber in ihrem Hermes gilt noch eine Regel, die von einem anderen Helpovi stammt oder deren Herkunft sich nicht feststellen lässt.",
-      heldWorkspace:
-        "Deine Bots können weiterhin nicht auf persönlichen Computern arbeiten. Die Regel dieses Workspace ist aus, aber in ihrem Hermes gilt noch eine Regel, die von einem anderen Helpovi stammt oder deren Herkunft sich nicht feststellen lässt.",
       heldAdvice:
         "Entferne sie nur, wenn kein anderer Workspace sie braucht. Ein Helpovi, das dieses Hermes noch nutzt, setzt seine Regel beim nächsten Start wieder.",
       lift: "Diese Regel entfernen",
@@ -1875,14 +1867,6 @@ export const company: Translated = {
       "{{name}} hat eine Änderung daran rückgängig gemacht, ob {{id}} auf {{platform}} für {{bot}} entscheiden darf",
     ownComputerOn: "{{name}} hat festgelegt, dass Bots nur auf ihrem eigenen Computer arbeiten",
     ownComputerOff: "{{name}} hat Bots wieder erlaubt, auf anderen Computern zu arbeiten",
-    ownComputerWorkspace:
-      "{{name}} hat festgelegt, dass Bots nur auf Computern des Workspace arbeiten",
-    personComputer: {
-      allowed: "{{name}} hat {{bot}} erlaubt, auf dem persönlichen Computer zu arbeiten",
-      turnedOff:
-        "{{name}} hat {{bot}} die Erlaubnis entzogen, auf dem persönlichen Computer zu arbeiten",
-      used: "{{bot}} hat für eine Nachricht den Computer von {{name}} benutzt",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} hat automatische Sicherheitsupdates für Helpovi eingeschaltet",
       automaticOff: "{{name}} hat automatische Sicherheitsupdates für Helpovi ausgeschaltet",

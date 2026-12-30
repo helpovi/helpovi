@@ -638,7 +638,7 @@ export const companyRouter = {
       });
       if (ownComputer) {
         if (context.actor.kind === "bot") throw ownDevice(WORK_PLACE_PAGE);
-        await changeWorkPlace(context, context.actor, { value: "people" }, { undoes: input.id });
+        await changeWorkPlace(context, context.actor, { value: "workspace" }, { undoes: input.id });
         return { subject: "workPlace" as const };
       }
       const decider = await replacedChannelOwner(context.db, input.id).catch((error: unknown) => {

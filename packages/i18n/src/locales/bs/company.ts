@@ -698,10 +698,6 @@ export const company: Translated = {
       question: "Na kojim računarima Botovi mogu raditi?",
       saved: "Ovo se čuva odmah, odvojeno od ostatka stranice.",
       choice: {
-        people: "Svuda",
-        peopleName: "Svuda, i na računarima ljudi",
-        peopleFooter:
-          "Osoba u aplikaciji za računar može dozvoliti Botu da radi na njenom računaru. Helpovi je pita jednom za svakog Bota.",
         workspace: "Prostor",
         workspaceName: "Samo na računarima radnog prostora",
         workspaceFooter:
@@ -721,7 +717,6 @@ export const company: Translated = {
       notMoved:
         "Ništa se ne premješta. Ono što stane ostaje zaustavljeno dok to ne promijenite ili ne isključite pravilo.",
       place: "Komande staju jer se izvršavaju drugdje ({{place}}).",
-      person: "Prestaje raditi na računaru neke osobe.",
       browser: "Preglednik staje jer radi na drugom računaru.",
       paired: "Ne prima posao jer je na uparenom računaru.",
       pairedUnknown: "Taj računar nije odgovorio, pa se ne zna koliko tačno posla ima.",
@@ -739,7 +734,6 @@ export const company: Translated = {
       proxy: "Sve što izlazi s ovog računara ide kroz proxy. Pravilo to ne mijenja.",
       turnOn: "Uključi",
       on: "Botovi sada rade samo na svom računaru.",
-      onWorkspace: "Botovi više ne rade na računarima ljudi.",
       off: "Pravilo je isključeno. Ništa nije premješteno ni ponovo pokrenuto.",
       offLater:
         "Pravilo je isključeno, ali promjena nije stigla do Hermesa. Dok mu Helpovi ponovo ne pristupi, Botovi će i dalje odbijati takav posao.",
@@ -750,8 +744,6 @@ export const company: Translated = {
       inForce: "Botovi u ovom radnom prostoru rade samo na svom računaru.",
       open: "Pogledaj pravilo",
       held: "Vaši Botovi i dalje rade samo na svom računaru. Pravilo ovog radnog prostora dozvoljava više, ali u njihovom Hermesu još postoji pravilo koje je postavio drugi Helpovi ili kojem se ne zna porijeklo.",
-      heldWorkspace:
-        "Vaši Botovi i dalje ne mogu raditi na računarima ljudi. Pravilo ovog radnog prostora je isključeno, ali u njihovom Hermesu još postoji pravilo koje je postavio drugi Helpovi ili kojem se ne zna porijeklo.",
       heldAdvice:
         "Izbrišite ga samo ako nije potrebno nijednom drugom radnom prostoru. Helpovi koji još koristi ovaj Hermes ponovo će postaviti svoje pravilo kad se sljedeći put pokrene.",
       lift: "Izbriši to pravilo",
@@ -1902,12 +1894,6 @@ export const company: Translated = {
       "{{name}} opoziva promjenu toga odlučuje li račun {{id}} za Bota {{bot}} na platformi {{platform}}",
     ownComputerOn: "{{name}} određuje da Botovi rade samo na svom računaru",
     ownComputerOff: "{{name}} opet dozvoljava Botovima da rade na drugim računarima",
-    ownComputerWorkspace: "{{name}} određuje da Botovi rade samo na računarima radnog prostora",
-    personComputer: {
-      allowed: "{{name}} dozvoljava Botu {{bot}} rad na svom računaru",
-      turnedOff: "{{name}} više ne dozvoljava Botu {{bot}} rad na svom računaru",
-      used: "{{bot}} za jednu poruku koristi računar osobe {{name}}",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} uključuje automatska sigurnosna ažuriranja Helpovija",
       automaticOff: "{{name}} isključuje automatska sigurnosna ažuriranja Helpovija",

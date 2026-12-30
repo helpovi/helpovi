@@ -10,7 +10,6 @@ import { useId, useState, type ReactNode } from "react";
 import { Sheet } from "@/components/bot-page/sheet";
 import { Markdown } from "@/components/chat/markdown";
 import { Notice } from "@/components/states";
-import { useSentFrom } from "@/lib/sent-from";
 import { useBotNames } from "@/lib/use-bot-names";
 import { useMainBot } from "@/lib/use-main-bot";
 
@@ -305,7 +304,6 @@ function NotesSheet({ bots, onClose }: { bots: readonly string[]; onClose: () =>
   const { botId, pick } = useBotPick(bots);
   const [notes, setNotes] = useState("");
   const { busy, send } = useStartedTopic({
-    mark: useSentFrom(),
     open: ({ botId: at, topic }) =>
       void navigate({ to: "/bots/$botId", params: { botId: at }, search: { topic } }),
   });

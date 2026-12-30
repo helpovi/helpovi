@@ -4,8 +4,6 @@ import { IconButton } from "@helpovi/ui/components/button";
 import { Input } from "@helpovi/ui/components/field";
 import { ArrowUp, Check, CircleAlert } from "lucide-react";
 
-import { useSentFrom } from "@/lib/sent-from";
-
 /**
  * "Tell {name} something to remember": the words go to the Bot Chat as a request, and the Bot
  * saves them with its own memory tool. `onSent` lets the list watch for the new entry.
@@ -20,7 +18,7 @@ export function RememberField({
   onSent: () => void;
 }) {
   const { t } = useTranslation();
-  const { text, setText, state, ready, send } = useRemember(botId, onSent, useSentFrom());
+  const { text, setText, state, ready, send } = useRemember(botId, onSent);
 
   const placeholder = t("memory.remember.placeholder", { name });
   return (

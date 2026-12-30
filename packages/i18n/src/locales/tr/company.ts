@@ -662,14 +662,10 @@ export const company: Catalog["company"] = {
       question: "Bot’lar hangi bilgisayarlarda çalışabilir?",
       saved: "Bu, sayfanın geri kalanından ayrı, hemen kaydedilir.",
       choice: {
-        people: "Her yerde",
-        peopleName: "Her yerde, kişilerin kendi bilgisayarlarında da",
-        peopleFooter:
-          "Masaüstü uygulamasında bir kişi, bir Bot’un kendi bilgisayarında çalışmasına izin verebilir. Helpovi her Bot için bir kez sorar.",
         workspace: "Çalışma alanı",
-        workspaceName: "Yalnızca çalışma alanının bilgisayarlarında",
+        workspaceName: "Çalışma alanının bütün bilgisayarlarında",
         workspaceFooter:
-          "Hiçbir Bot bir kişinin kendi bilgisayarında çalışmaz. Eşleştirilmiş bilgisayarlar ve komutların diğer yerleri kalır.",
+          "Bot’lar Helpovi’nin kurulu olduğu bilgisayarda, eşleştirilmiş bilgisayarlarda ve komutların diğer yerlerinde çalışır. Bir kişinin kendi cihazında hiçbir zaman çalışmazlar.",
         one: "Kendi",
         oneName: "Yalnızca kendi bilgisayarında",
         oneFooter:
@@ -684,7 +680,6 @@ export const company: Catalog["company"] = {
       nothing: "Bot’larının bugün kullandığı hiçbir şey durmaz.",
       notMoved: "Hiçbir şey taşınmaz. Duranlar, sen değiştirene ya da kuralı kapatana kadar durur.",
       place: "Komutları durur: başka yerde çalışıyor ({{place}}).",
-      person: "Bir kişinin kendi bilgisayarında çalışmayı bırakır.",
       browser: "Tarayıcısı durur: başka bir bilgisayarda çalışıyor.",
       paired: "İş almaz: eşleştirilmiş bir bilgisayarda.",
       pairedUnknown: "O bilgisayar yanıt vermedi, bu yüzden işleri tam sayılamadı.",
@@ -700,7 +695,6 @@ export const company: Catalog["company"] = {
       proxy: "Bu bilgisayardan çıkanlar bir vekil sunucudan geçiyor. Kural bunu değiştirmez.",
       turnOn: "Aç",
       on: "Bot’lar artık yalnızca kendi bilgisayarında çalışıyor.",
-      onWorkspace: "Bot’lar artık kişilerin kendi bilgisayarlarında çalışmıyor.",
       off: "Kural kapandı. Hiçbir şey taşınmadı ya da yeniden başlatılmadı.",
       offLater:
         "Kural kapandı ama Hermes değişikliği almadı. Helpovi ona yeniden ulaşana kadar Bot’ların reddetmeyi sürdürür.",
@@ -709,9 +703,7 @@ export const company: Catalog["company"] = {
       loadFailed: "Nelerin duracağı okunamadı.",
       inForce: "Bu çalışma alanında Bot’lar yalnızca kendi bilgisayarında çalışır.",
       open: "Kurala bak",
-      held: "Bot’ların yine yalnızca kendi bilgisayarında çalışıyor. Bu çalışma alanının kuralı daha fazlasına izin veriyor, ama Hermes’te başka bir Helpovi’nin koyduğu ya da nereden geldiği anlaşılamayan bir kural var.",
-      heldWorkspace:
-        "Bot’ların yine kişilerin kendi bilgisayarlarında çalışamıyor. Bu çalışma alanının kuralı kapalı, ama Hermes’te başka bir Helpovi’nin koyduğu ya da nereden geldiği anlaşılamayan bir kural var.",
+      held: "Bot’ların yine yalnızca kendi bilgisayarında çalışıyor. Bu çalışma alanının kuralı kapalı, ama Hermes’te başka bir Helpovi’nin koyduğu ya da nereden geldiği anlaşılamayan bir kural var.",
       heldAdvice:
         "Yalnızca başka bir çalışma alanının ihtiyacı yoksa kaldır. Bu Hermes’i kullanmayı sürdüren bir Helpovi, yeniden başladığında kuralını tekrar koyar.",
       lift: "O kuralı kaldır",
@@ -1805,15 +1797,6 @@ export const company: Catalog["company"] = {
       "{{name}}, {{platform}} üzerinde {{bot}} için karar verenlerdeki bir değişikliği geri aldı: {{id}}",
     ownComputerOn: "{{name}}, Bot’ların yalnızca kendi bilgisayarında çalışmasını istedi",
     ownComputerOff: "{{name}}, Bot’ların başka bilgisayarlarda da çalışmasına yeniden izin verdi",
-    ownComputerWorkspace:
-      "{{name}}, Bot’ların yalnızca çalışma alanının bilgisayarlarında çalışmasını istedi",
-    personComputer: {
-      allowed: "{{name}}, kendi bilgisayarında çalışması için {{bot}} adlı Bot’a izin verdi",
-      allowedFull: "{{name}}, {{bot}} adlı Bot’a kendi bilgisayarında tam erişim verdi",
-      turnedOff: "{{name}}, kendi bilgisayarında çalışma iznini {{bot}} adlı Bot’tan geri aldı",
-      used: "{{bot}}, bir mesaj için {{name}} adlı kişinin bilgisayarını kullandı",
-      usedScreen: "{{bot}}, bir mesaj için {{name}} adlı kişinin bilgisayarının ekranını kullandı",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}}, Helpovi’nin otomatik güvenlik güncellemelerini açtı",
       automaticOff: "{{name}}, Helpovi’nin otomatik güvenlik güncellemelerini kapattı",

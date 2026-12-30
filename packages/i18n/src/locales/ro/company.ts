@@ -704,10 +704,6 @@ export const company: Translated = {
       question: "Pe ce computere pot lucra Boții?",
       saved: "Alegerea se salvează imediat, separat de restul paginii.",
       choice: {
-        people: "Oriunde",
-        peopleName: "Oriunde, inclusiv pe computerele personale",
-        peopleFooter:
-          "Din aplicația desktop, oricine îi poate permite unui Bot să lucreze pe computerul personal. Helpovi întreabă o singură dată pentru fiecare Bot.",
         workspace: "Spațiu",
         workspaceName: "Doar pe computerele spațiului de lucru",
         workspaceFooter:
@@ -727,7 +723,6 @@ export const company: Translated = {
       notMoved:
         "Nu se mută nimic. Ce se oprește rămâne oprit până modifici setarea respectivă sau dezactivezi regula.",
       place: "Comenzile se opresc: rulează în altă parte ({{place}}).",
-      person: "Nu mai lucrează pe computerul personal al cuiva.",
       browser: "Browserul se oprește: rulează pe alt computer.",
       paired: "Nu mai primește de lucru: este pe un computer asociat.",
       pairedUnknown:
@@ -746,7 +741,6 @@ export const company: Translated = {
       proxy: "Ce iese de pe acest computer trece printr-un proxy. Regula nu schimbă asta.",
       turnOn: "Activează",
       on: "Boții lucrează acum doar pe computerul lor.",
-      onWorkspace: "Boții nu mai lucrează pe computerele personale.",
       off: "Regula este dezactivată. Nu s-a mutat și nu s-a repornit nimic.",
       offLater:
         "Regula este dezactivată, dar Hermes nu a preluat modificarea. Boții tăi refuză în continuare până când Helpovi ajunge din nou la el.",
@@ -756,8 +750,6 @@ export const company: Translated = {
       inForce: "În acest spațiu de lucru, Boții lucrează doar pe computerul lor.",
       open: "Vezi regula",
       held: "Boții tăi lucrează în continuare doar pe computerul lor. Regula acestui spațiu de lucru permite mai mult, dar în Hermes a rămas o regulă de la alt Helpovi sau de proveniență necunoscută.",
-      heldWorkspace:
-        "Boții tăi tot nu pot lucra pe computerele personale. Regula acestui spațiu de lucru este dezactivată, dar în Hermes a rămas o regulă de la alt Helpovi sau de proveniență necunoscută.",
       heldAdvice:
         "Elimin-o doar dacă niciun alt spațiu de lucru nu are nevoie de ea. Un Helpovi care încă folosește acest Hermes își pune regula la loc la următoarea pornire.",
       lift: "Elimină regula respectivă",
@@ -1931,13 +1923,6 @@ export const company: Translated = {
       "{{name}} a anulat o modificare a dreptului contului {{id}} de pe {{platform}} de a decide pentru {{bot}}",
     ownComputerOn: "{{name}} a stabilit ca Boții să lucreze doar pe computerul lor",
     ownComputerOff: "{{name}} le-a permis din nou Boților să lucreze și pe alte computere",
-    ownComputerWorkspace:
-      "{{name}} a stabilit ca Boții să lucreze doar pe computerele spațiului de lucru",
-    personComputer: {
-      allowed: "{{name}} i-a permis Botului {{bot}} să lucreze pe computerul personal",
-      turnedOff: "{{name}} nu îi mai permite Botului {{bot}} să lucreze pe computerul personal",
-      used: "{{bot}} a folosit computerul de la care {{name}} a trimis un mesaj",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} a activat actualizările automate de securitate Helpovi",
       automaticOff: "{{name}} a dezactivat actualizările automate de securitate Helpovi",

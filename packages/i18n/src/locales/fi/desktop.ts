@@ -131,9 +131,6 @@ export const desktop: Translated = {
     line: "{{name}}: {{line}}",
     more_one: "vielä {{count}}",
     more_other: "vielä {{count}}",
-    computer: "Botit tällä tietokoneella…",
-    working_one: "Botti suorittaa tällä tietokoneella yhtä komentoa",
-    working_other: "Botit suorittavat tällä tietokoneella {{count}} komentoa",
   },
   setup: {
     title: "Mikä Helpovi avataan?",
@@ -233,38 +230,5 @@ export const desktop: Translated = {
     detail: "Jos sallit, Helpovi muistaa sen tälle työtilalle tällä tietokoneella.",
     allow: "Salli",
     refuse: "Ei nyt",
-  },
-  device: {
-    ask: "Saako {{name}} työskennellä tällä tietokoneella?",
-    workspace: "Työtila: {{host}}",
-    meaning:
-      "Kun kirjoitat tälle Botille tästä sovelluksesta, se voi suorittaa täällä komentoja ja lukea, muuttaa ja poistaa tiedostojasi. Kaikki, mitä se lukee, menee työtilaan ja Botin käyttämälle tekoälymallille. Helpovi kysyy kerran kunkin Botin kohdalla, tai ei enää koskaan, jos sallit kaikki Botit.",
-    first: "Ensimmäinen komento: {{command}}",
-    allow: "Salli",
-    allowEvery: "Salli kaikki Botit",
-    refuse: "Älä salli",
-  },
-  work: {
-    title: "Botit tällä tietokoneella",
-    intro:
-      "Botti, jolle olet antanut luvan, voi suorittaa täällä komentoja, kun kirjoitat sille tästä sovelluksesta. Voit perua luvan poistamalla sen käytöstä.",
-    shell:
-      "Jotta Botit voivat työskennellä tällä tietokoneella, siinä pitää olla Git for Windows. Asenna se ja avaa Helpovi sitten uudelleen.",
-    none: "Kun jokin työtilan {{host}} Boteista tarvitsee tätä tietokonetta ensimmäisen kerran, Helpovi kysyy sinulta lupaa. Sen jälkeen Botti näkyy tässä.",
-    closed: "Työtilan {{host}} sääntö estää sen Botteja työskentelemästä ihmisten tietokoneilla.",
-    here: "Työtilan {{host}} Botit toimivat jo tällä tietokoneella.",
-    plain:
-      "Työtilan {{host}} Botit eivät voi työskennellä täällä, koska http-osoitteesta ei voi varmistaa, mikä tietokone vastaa. Lisää työtila osoitteella, jonka alussa on https.",
-    away: "{{host}} ei vastaa tai et ole kirjautunut sisään, joten sen Botit eivät voi nyt tehdä täällä mitään.",
-    unnamed: "Botti, jonka nimeä ei tiedetä",
-    every: "Kaikki muut Botit",
-    allowed: "{{name}} saa työskennellä tällä tietokoneella",
-    ran: "Komennot Helpovin avaamisen jälkeen",
-    nothing: "Yksikään Botti ei ole suorittanut täällä mitään.",
-    running: "Käynnissä",
-    done: "Valmis",
-    ended: "Päättyi koodiin {{code}}",
-    stop: "Pysäytä kaikki tällä tietokoneella",
-    stopped: "Kaikki, mitä Botit suorittivat täällä, pysäytettiin.",
   },
 };

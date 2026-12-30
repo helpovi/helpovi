@@ -132,9 +132,6 @@ export const desktop: Translated = {
     line: "{{name}}: {{line}}",
     more_one: "még {{count}}",
     more_other: "még {{count}}",
-    computer: "Botok ezen a számítógépen…",
-    working_one: "Egy Bot {{count}} parancsa fut ezen a számítógépen",
-    working_other: "A Botok {{count}} parancsa fut ezen a számítógépen",
   },
   setup: {
     title: "Melyik Helpovi?",
@@ -236,39 +233,5 @@ export const desktop: Translated = {
     detail: "Ha engedélyezed, a Helpovi ezen a számítógépen megjegyzi ehhez a munkaterülethez.",
     allow: "Engedélyezem",
     refuse: "Most nem",
-  },
-  device: {
-    ask: "Dolgozhat {{name}} ezen a számítógépen?",
-    workspace: "Munkaterület: {{host}}",
-    meaning:
-      "Ha ebből az alkalmazásból írsz ennek a Botnak, parancsokat futtathat itt, és olvashatja, módosíthatja és törölheti a fájljaidat. Amit elolvas, eljut a munkaterületre és ahhoz az AI-modellhez, amelyet a Bot használ. A Helpovi minden Botnál egyszer kérdez, vagy soha többé, ha minden Botnak engedélyt adsz.",
-    first: "Az első parancs: {{command}}",
-    allow: "Engedélyezem",
-    allowEvery: "Engedélyezés minden Botnak",
-    refuse: "Nem engedélyezem",
-  },
-  work: {
-    title: "Botok ezen a számítógépen",
-    intro:
-      "Az a Bot, akinek engedélyt adtál, parancsokat futtathat itt, amikor ebből az alkalmazásból írsz neki. Az engedély visszavonásához kapcsold ki.",
-    shell:
-      "A Botok csak akkor tudnak ezen a számítógépen dolgozni, ha van rajta Git for Windows. Telepítsd, majd nyisd meg újra a Helpovit.",
-    none: "A Helpovi megkérdez, amikor {{host}} egyik Botjának először lesz szüksége erre a számítógépre. A Bot utána itt jelenik meg.",
-    closed:
-      "{{host}} szabálya nem engedi, hogy a Botjai az emberek saját számítógépén dolgozzanak.",
-    here: "{{host}} Botjai eleve ezen a számítógépen futnak.",
-    plain:
-      "{{host}} Botjai itt nem dolgozhatnak, mert a cím http-vel kezdődik, és így nem igazolható, melyik számítógép válaszol. Add hozzá a munkaterületet https kezdetű címmel.",
-    away: "{{host}} nem válaszol, vagy ki vagy jelentkezve, ezért a Botjai most semmit sem tehetnek itt.",
-    unnamed: "Ismeretlen nevű Bot",
-    every: "Minden más Bot",
-    allowed: "{{name}} dolgozhat ezen a számítógépen",
-    ran: "Parancsok a Helpovi megnyitása óta",
-    nothing: "Itt még egyik Bot sem futtatott semmit.",
-    running: "Fut",
-    done: "Kész",
-    ended: "Véget ért, kilépési kód: {{code}}",
-    stop: "Minden leállítása ezen a számítógépen",
-    stopped: "Minden leállt, amit a Botok itt futtattak.",
   },
 };

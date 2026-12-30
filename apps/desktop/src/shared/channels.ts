@@ -58,10 +58,6 @@ export const CHANNELS = {
   update: "helpovi:update",
   updateCheck: "helpovi:update-check",
   updateInstall: "helpovi:update-install",
-  /** Asks for the mark of one message to one Bot and conversation (`main/device/index.ts`). */
-  deviceMark: "helpovi:device-mark",
-  /** Asks for the app's own window about Bots on this computer, whose answers no page can read. */
-  openComputer: "helpovi:open-computer",
   /** "Show the screen" from the page's button; the shell answers with the finished picture. */
   showScreen: "helpovi:show-screen",
   /** A picture the system shortcut took waits for this page, which asks for it with the second. */

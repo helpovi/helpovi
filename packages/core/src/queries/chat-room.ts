@@ -17,7 +17,6 @@ import {
   type BotState,
   type BudgetStopper,
   type Helper,
-  type MarkMessage,
   type Reader,
   type Receipt,
   type Step,
@@ -43,7 +42,6 @@ export function useChatRoom({
   name,
   reader,
   manages,
-  sentFrom,
   onNotice,
 }: {
   botId: string;
@@ -51,7 +49,6 @@ export function useChatRoom({
   name: string;
   reader: Reader | null;
   manages: boolean;
-  sentFrom?: MarkMessage;
   onNotice: (notice: ChatNotice) => void;
 }) {
   const { t } = useTranslation();
@@ -92,7 +89,6 @@ export function useChatRoom({
     audience: audience?.revision ?? null,
     readAudience: async () => (await readAudience())?.revision ?? null,
     onAudienceChanged: () => void refreshTopics(botId),
-    ...(sentFrom ? { sentFrom } : {}),
   });
 
   // The pause and the budgets as the server keeps them win over a refused send, so a company or a

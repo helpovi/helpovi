@@ -2,7 +2,6 @@ import type { Actor } from "@helpovi/db/audit";
 import { helpoviPlugin } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 
-import { deviceDesk } from "../devices/desk";
 import { digest } from "../files/attachments";
 import type {
   SetWorkPlaceInput,
@@ -58,7 +57,6 @@ async function stops(source: CompanySource, signal?: AbortSignal): Promise<WorkP
     places: [],
     browsers: [],
     paired: [],
-    people: [],
     machines: [...(survey?.machines ?? [])].sort(),
     unguarded: [],
     unchecked: [],
@@ -66,10 +64,8 @@ async function stops(source: CompanySource, signal?: AbortSignal): Promise<WorkP
   };
   const inOrder = <T extends { id: string }>(bots: T[]) =>
     bots.toSorted((a, b) => (a.id < b.id ? -1 : 1));
-  const inUse = deviceDesk(source.db).botsInUse();
   for (const { id: botId, name, profileName } of inOrder(own)) {
     const bot: Named = { botId, name };
-    if (inUse.has(botId)) found.people.push(bot);
     const at = survey?.bots[profileName];
     if (at?.commands) found.places.push({ ...bot, place: at.place ?? "" });
     if (at?.browser) found.browsers.push(bot);
@@ -119,9 +115,8 @@ export function changeWorkPlace(
         throw new ORPCError("CONFLICT", {
           message: "What the rule would stop has changed. Read it again before turning it on.",
         });
-      await turnOnWorkPlace(source, actor, "one", shown);
-    } else if (input.value === "workspace") await turnOnWorkPlace(source, actor, "workspace");
-    else if (input.others) await liftWorkPlace(source, actor);
+      await turnOnWorkPlace(source, actor, shown);
+    } else if (input.others) await liftWorkPlace(source, actor);
     else delivered = await turnOffWorkPlace(source, actor, undoes);
     return { rule: await standingWorkPlace(source), delivered };
   });

@@ -45,7 +45,6 @@ import {
 } from "./authors";
 import { readConnectionOperation, type ConnectionOperation } from "./connectors";
 import { correctionAuthor, type SaidIntoTurn } from "./corrections";
-import { DeviceConnection, type DeviceConnectionOptions } from "./device-connection";
 import {
   controlSchema,
   normalizeEvent,
@@ -1491,32 +1490,6 @@ export class BotConnection {
         z.unknown(),
       );
     }
-  }
-
-  /**
-   * Puts a person's own computer on one chat, on a connection of its own (ADR-031); this shared one
-   * never declares a computer. A turn works on the last one opened before it began, and keeps it when
-   * another is opened for the turn after it; so the caller closes each, and decides on every request.
-   */
-  async openComputer(
-    computer: DeviceConnectionOptions["computer"],
-    topic: string | null,
-    answer: DeviceConnectionOptions["answer"],
-  ): Promise<DeviceConnection> {
-    const { sessionId } = await this.open(topic);
-    this.requireActive();
-    return DeviceConnection.open({
-      agentDir: this.options.install.agentDir,
-      profile: this.profile,
-      session: sessionId,
-      computer,
-      // The chat was just opened, so the gateway runs already.
-      connect: () => this.attach(false, false),
-      client: this.options.client,
-      answer,
-      log: (line) => this.log(line),
-      signal: this.lifetime.signal,
-    });
   }
 
   /**

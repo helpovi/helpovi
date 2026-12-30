@@ -133,10 +133,6 @@ export const desktop: Translated = {
     more_zero: "Vēl {{count}}",
     more_one: "Vēl {{count}}",
     more_other: "Vēl {{count}}",
-    computer: "Boti šajā datorā…",
-    working_zero: "Boti šajā datorā izpilda {{count}} komandas",
-    working_one: "Boti šajā datorā izpilda {{count}} komandu",
-    working_other: "Boti šajā datorā izpilda {{count}} komandas",
   },
   setup: {
     title: "Kurš Helpovi?",
@@ -237,38 +233,5 @@ export const desktop: Translated = {
     detail: "Ja atļausiet, Helpovi to atcerēsies šai darbvietai šajā datorā.",
     allow: "Atļaut",
     refuse: "Ne tagad",
-  },
-  device: {
-    ask: "Vai ļaut Botam {{name}} strādāt šajā datorā?",
-    workspace: "Darbvieta: {{host}}",
-    meaning:
-      "Kad rakstāt šim Botam no šīs lietotnes, tas var šeit izpildīt komandas un lasīt, mainīt un dzēst jūsu failus. Izlasītais nonāk darbvietā un pie MI modeļa, ko Bots izmanto. Helpovi jautā vienreiz par katru Botu vai vairs nekad, ja atļaujat visiem Botiem.",
-    first: "Pirmā komanda: {{command}}",
-    allow: "Atļaut",
-    allowEvery: "Atļaut visiem Botiem",
-    refuse: "Neatļaut",
-  },
-  work: {
-    title: "Boti šajā datorā",
-    intro:
-      "Bots, kuram to atļāvāt, var šeit izpildīt komandas, kad rakstāt tam no šīs lietotnes. Atļauju varat jebkurā brīdī izslēgt.",
-    shell:
-      "Lai Boti varētu strādāt šajā datorā, vajadzīgs Git for Windows. Instalējiet to un tad atveriet Helpovi vēlreiz.",
-    none: "Kad kādam darbvietas {{host}} Botam pirmoreiz vajadzēs šo datoru, Helpovi jums pajautās. Pēc tam Bots būs redzams šeit.",
-    closed: "Darbvietas {{host}} noteikums neļauj tās Botiem strādāt cilvēku datoros.",
-    here: "Darbvietas {{host}} Boti jau darbojas šajā datorā.",
-    plain:
-      "Darbvietas {{host}} Boti šeit nevar strādāt, jo tās adrese sākas ar http un nepierāda, kurš dators atbild. Pievienojiet darbvietu ar adresi, kas sākas ar https.",
-    away: "{{host}} neatbild vai jūsu sesija tur ir beigusies, tāpēc šīs darbvietas Boti pašlaik šeit neko nevar darīt.",
-    unnamed: "Bots ar nezināmu vārdu",
-    every: "Visi pārējie Boti",
-    allowed: "{{name}} drīkst strādāt šajā datorā",
-    ran: "Komandas kopš Helpovi atvēršanas",
-    nothing: "Boti šeit neko nav palaiduši.",
-    running: "Darbojas",
-    done: "Pabeigta",
-    ended: "Beidzās ar kodu {{code}}",
-    stop: "Apturēt visu šajā datorā",
-    stopped: "Viss, ko Boti šeit bija palaiduši, ir apturēts.",
   },
 };

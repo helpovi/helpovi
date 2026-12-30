@@ -1,5 +1,4 @@
 import type { BotCard } from "@helpovi/api/schemas/cards";
-import type { MarkMessage } from "@helpovi/core";
 import { sourceList, useCardReply } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui-native/components/button";
@@ -11,9 +10,6 @@ import { View } from "react-native";
 
 import { Markdown } from "@/components/chat/markdown";
 import { go } from "@/lib/go";
-
-/** A message sent from a phone names no computer a Bot could work on. */
-export const fromPhone: MarkMessage = () => Promise.resolve({});
 
 /** Why the Bot raised the card and where it comes from, folded under the title. */
 export function CardWhy({ card }: { card: Pick<BotCard, "why" | "sources"> }) {
@@ -60,7 +56,6 @@ export function CardReplies({ card, author }: { card: BotCard; author: string })
   const { t } = useTranslation();
   const [words, setWords] = useState<string | null>(null);
   const reply = useCardReply(card, {
-    mark: fromPhone,
     open: (topic) => go(`/bots/${card.botId}?topic=${encodeURIComponent(topic)}`),
     // A press on an offered answer leaves the words somebody began to write in the box.
     back: (refused) => setWords((was) => (was?.trim() ? was : refused)),

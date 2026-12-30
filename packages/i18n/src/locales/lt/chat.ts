@@ -392,8 +392,6 @@ export const chat: Translated = {
     waitingLimit: "Pasiektas modelio limitas · laukia iki {{time}}",
     waitingBusy: "Modelis užimtas · bandys dar kartą {{time}}",
   },
-  withoutComputer:
-    "Žinutė išsiųsta be šio kompiuterio, nes programa neužfiksavo nei klavišo, nei spustelėjimo. Jei norite siųsti su juo, žinutės laukelyje paspauskite Enter.",
   work: {
     thinking: "Mąsto",
     thoughtFor: "Mąstė {{duration}}",
@@ -405,7 +403,6 @@ export const chat: Translated = {
     steps_other: "{{count}} žingsnių",
     showSteps: "Rodyti žingsnius",
     hideSteps: "Slėpti žingsnius",
-    yourComputer: "Jūsų kompiuteryje",
     didntFinish: "Nebaigta",
     thought: "Mąstymas",
     looksAgain: "Dar neišsiųsta. {{name}} ieško to, ko dar neskaitė.",

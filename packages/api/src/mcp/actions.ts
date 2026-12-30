@@ -64,9 +64,6 @@ export const NOT_FOR_ASSISTANTS: Readonly<Record<string, string>> = {
   "groups.events": "It follows a group chat live and never ends. Read it with groups.history.",
   "live.watch":
     "It follows an open app live and never ends. Read what you need with its own action, such as hub.board or board.list.",
-  "devices.link": "It is the desktop app's standing link, on the person's own computer.",
-  "devices.answer": "It answers on the desktop app's link, on the person's own computer.",
-  "devices.allowed": "The desktop app records it on the person's own computer.",
   "notifications.register": OWN_DEVICE,
   "notifications.setProgress": OWN_DEVICE,
   "notifications.presence": OWN_DEVICE,

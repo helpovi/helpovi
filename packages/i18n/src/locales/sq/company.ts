@@ -670,10 +670,6 @@ export const company: Translated = {
       question: "Në cilët kompjuterë mund të punojnë Botët?",
       saved: "Kjo ruhet menjëherë, më vete nga pjesa tjetër e faqes.",
       choice: {
-        people: "Kudo",
-        peopleName: "Kudo, edhe në kompjuterët personalë të njerëzve",
-        peopleFooter:
-          "Në aplikacionin për kompjuter, çdo njeri mund të lejojë një Bot të punojë në kompjuterin e tij personal. Helpovi e pyet një herë për çdo Bot.",
         workspace: "Hapësira",
         workspaceName: "Vetëm në kompjuterët e hapësirës së punës",
         workspaceFooter:
@@ -693,7 +689,6 @@ export const company: Translated = {
       notMoved:
         "Asgjë nuk zhvendoset. Çfarë ndalet mbetet ashtu derisa ta ndryshosh vetë ose ta çaktivizosh rregullin.",
       place: "Komandat ndalen: ekzekutohen diku tjetër ({{place}}).",
-      person: "Ndalet puna në kompjuterin personal të një njeriu.",
       browser: "Shfletuesi ndalet: punon në një kompjuter tjetër.",
       paired: "Nuk merr punë: ndodhet në një kompjuter të çiftuar.",
       pairedUnknown: "Ai kompjuter nuk u përgjigj, ndaj puna atje nuk u numërua dot e gjitha.",
@@ -709,7 +704,6 @@ export const company: Translated = {
       proxy: "Çdo gjë që del nga ky kompjuter kalon nga një proxy. Rregulli nuk e ndryshon këtë.",
       turnOn: "Aktivizoje",
       on: "Tani Botët punojnë vetëm në kompjuterin e vet.",
-      onWorkspace: "Botët nuk punojnë më në kompjuterët personalë të njerëzve.",
       off: "Rregulli u çaktivizua. Asgjë nuk u zhvendos dhe asgjë nuk u rinis.",
       offLater:
         "Rregulli u çaktivizua, por Hermes nuk e mori ndryshimin. Botët vazhdojnë ta zbatojnë derisa Helpovi të lidhet përsëri me Hermes.",
@@ -719,8 +713,6 @@ export const company: Translated = {
       inForce: "Në këtë hapësirë pune, Botët punojnë vetëm në kompjuterin e vet.",
       open: "Shiko rregullin",
       held: "Botët e tu punojnë ende vetëm në kompjuterin e vet. Rregulli i kësaj hapësire pune lejon më shumë, por te Hermes i tyre ka ende një rregull nga një Helpovi tjetër ose me origjinë të panjohur.",
-      heldWorkspace:
-        "Botët e tu ende nuk punojnë dot në kompjuterët personalë të njerëzve. Rregulli i kësaj hapësire pune është joaktiv, por te Hermes i tyre ka ende një rregull nga një Helpovi tjetër ose me origjinë të panjohur.",
       heldAdvice:
         "Hiqe vetëm nëse nuk i duhet asnjë hapësire tjetër pune. Një Helpovi që e përdor ende këtë Hermes e vendos përsëri rregullin e vet herën tjetër që niset.",
       lift: "Hiq atë rregull",
@@ -1834,13 +1826,6 @@ export const company: Translated = {
       "{{name}} zhbëri një ndryshim te e drejta e llogarisë {{id}} për të vendosur për {{bot}} në {{platform}}",
     ownComputerOn: "{{name}} vendosi që Botët të punojnë vetëm në kompjuterin e vet",
     ownComputerOff: "{{name}} i lejoi përsëri Botët të punojnë në kompjuterë të tjerë",
-    ownComputerWorkspace:
-      "{{name}} vendosi që Botët të punojnë vetëm në kompjuterët e hapësirës së punës",
-    personComputer: {
-      allowed: "{{name}} lejoi Botin {{bot}} në kompjuterin e vet personal",
-      turnedOff: "{{name}} nuk e lejon më Botin {{bot}} në kompjuterin e vet personal",
-      used: "Për një mesazh, {{bot}} përdori kompjuterin personal që ka {{name}}",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} aktivizoi përditësimet automatike të sigurisë për Helpovi",
       automaticOff: "{{name}} çaktivizoi përditësimet automatike të sigurisë për Helpovi",

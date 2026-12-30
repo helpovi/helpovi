@@ -81,8 +81,6 @@ const trayActions: TrayActions = {
   openBot: noop,
   open: noop,
   quickChat: noop,
-  computer: null,
-  stopWork: noop,
   unlock: noop,
   quit: noop,
 };
@@ -254,28 +252,6 @@ test("a locked app's tray says how many wait and names nobody", async () => {
   assert.equal(unlocked, 1);
 });
 
-test("a command of a Bot on this computer can be ended from the tray, also behind the lock", async () => {
-  const { t } = await createStrings("en");
-  let stopped = 0;
-  for (const locked of [false, true]) {
-    const template = trayTemplate({
-      companies: [],
-      front: null,
-      t,
-      quickChatAccelerator: "x",
-      locked,
-      working: 2,
-      actions: { ...trayActions, stopWork: () => (stopped += 1) },
-    });
-    assert.equal(template[0]?.label, "2 commands of Bots are running on this computer");
-    press(template.find((entry) => entry.id === "stop-work"));
-  }
-  assert.equal(stopped, 2);
-  assert.match(trayTooltip([], t, "Helpovi", 1), /^1 command/);
-  assert.notDeepEqual(templateIcon(18, 0, true).data, templateIcon(18).data);
-  assert.notDeepEqual(trayIcon(16, 0, true).data, trayIcon(16, 0).data);
-});
-
 test("the menu bar's panel lists the same Bots with their faces, and nobody while locked", async () => {
   const strings = await createStrings("en");
   const { avatar: _unknown, ...ada } = attentionSchema.parse({
@@ -306,8 +282,6 @@ test("the menu bar's panel lists the same Bots with their faces, and nobody whil
       strings,
       quickChatAccelerator: "CommandOrControl+Shift+Space",
       locked,
-      working: 1,
-      computer: true,
       picture: () => null,
     });
   const open = panel(false);
@@ -322,7 +296,6 @@ test("the menu bar's panel lists the same Bots with their faces, and nobody whil
   );
   const locked = JSON.stringify(panel(true));
   for (const name of ["Ada", "Bora", "Acme", "Neo"]) assert.ok(!locked.includes(name), name);
-  assert.match(locked, /1 command/, "what runs here can be ended behind the lock");
   assert.equal(macKeys("CommandOrControl+Alt+Shift+Space"), "⌥⇧⌘Space");
 });
 

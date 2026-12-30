@@ -57,7 +57,7 @@ A full run normally selects the companions below except cloud, memory safety and
 | [Protocols, RPC and messaging](protocols-rpc-and-messaging.md) | The oRPC procedures and event streams, the gateway websocket and its attach ticket, `hermes` child processes, push messages. |
 | [Resource exhaustion and availability](resource-exhaustion-and-availability.md) | Bot turns and spend, event streams and long-lived sockets, request body sizes, sign-in attempts (`signInLimits` in `packages/auth`), the single SQLite file. |
 | [Data isolation and lifecycle](data-isolation-and-lifecycle.md) | Per-member access to Bots and records inside one installation, audit and undo records, deletion of Bots and profiles, backups and the working folder. |
-| [Desktop, mobile and local IPC](desktop-mobile-and-local-ipc.md) | The Expo app (the `helpovi://` scheme, secure storage, push, pairing) and the Electron shell, which can run a Bot's commands on the person's computer (ADR-031); the local control socket of the gateway for same-user processes. |
+| [Desktop, mobile and local IPC](desktop-mobile-and-local-ipc.md) | The Expo app (the `helpovi://` scheme, secure storage, push, pairing) and the Electron shell, which runs the installer for the Helpovi on its own computer and nothing for a Bot (ADR-031); the local control socket of the gateway for same-user processes. |
 | [Cloud and deployment](cloud-and-deployment.md) | The installer, the tunnel setup and the containers in `deploy/`; what a given installation runs ends as `needs_validation`. |
 | [Memory safety and binary](memory-safety-and-binary.md) | Excluded by default: Helpovi has no first-party native code. |
 

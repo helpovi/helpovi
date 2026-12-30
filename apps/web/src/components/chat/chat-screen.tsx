@@ -88,7 +88,6 @@ import {
   useTopic,
 } from "@/components/topics/use-topics";
 import { authClient } from "@/lib/auth-client";
-import { useSentFrom } from "@/lib/sent-from";
 import { moveDraft, movedFiles, useDraft } from "@/lib/use-draft";
 import { client, orpc } from "@/utils/orpc";
 
@@ -288,7 +287,6 @@ export function ChatScreen({
   );
   const { may } = useBotRights(botId);
   const manages = may("manage");
-  const sentFrom = useSentFrom();
   const {
     chat,
     audience,
@@ -310,7 +308,7 @@ export function ChatScreen({
     commands,
     respond,
     helpers,
-  } = useChatRoom({ botId, topic, name, reader, manages, sentFrom, onNotice: showNotice });
+  } = useChatRoom({ botId, topic, name, reader, manages, onNotice: showNotice });
   // Offline nothing brings a chat never opened before, so it is told rather than shown as loading.
   const unopened = !chat.loaded && !online;
   // The thread draws from deferred copies, in slices between other work: a long chat opening, or a

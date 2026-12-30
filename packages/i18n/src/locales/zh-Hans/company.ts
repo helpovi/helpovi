@@ -618,10 +618,6 @@ export const company: Translated = {
       question: "Bot 可以在哪些电脑上工作？",
       saved: "这一项会立即保存，和本页的其他设置分开。",
       choice: {
-        people: "不限",
-        peopleName: "不限，包括成员自己的电脑",
-        peopleFooter:
-          "成员可以在桌面应用中把自己的电脑开放给 Bot 使用。每个 Bot，Helpovi 只询问一次。",
         workspace: "工作区",
         workspaceName: "只在工作区的电脑上",
         workspaceFooter:
@@ -638,7 +634,6 @@ export const company: Translated = {
       nothing: "你的 Bot 目前使用的功能都不受影响。",
       notMoved: "不会迁移任何内容。停止的工作会一直停着，直到你做出调整或关闭这条规则。",
       place: "命令会停止：它们在别处运行（{{place}}）。",
-      person: "不再使用成员自己的电脑工作。",
       browser: "浏览器会停止：它在另一台电脑上运行。",
       paired: "不再接受工作：它在一台已配对的电脑上。",
       pairedUnknown: "那台电脑没有响应，因此无法统计它的全部工作。",
@@ -651,7 +646,6 @@ export const company: Translated = {
       proxy: "这台电脑的对外连接会经过代理，这条规则不会改变这一点。",
       turnOn: "开启",
       on: "Bot 现在只在自己的电脑上工作。",
-      onWorkspace: "Bot 不再使用成员自己的电脑工作。",
       off: "规则已关闭，没有迁移或重启任何内容。",
       offLater:
         "规则已关闭，但 Hermes 还没有收到更改。在 Helpovi 重新连接到它之前，Bot 仍会拒绝这些操作。",
@@ -661,8 +655,6 @@ export const company: Translated = {
       inForce: "这个工作区的 Bot 只在自己的电脑上工作。",
       open: "查看规则",
       held: "你的 Bot 仍然只在自己的电脑上工作。这个工作区的规则允许更大的范围，但它们的 Hermes 中还留有一条规则，来自另一个 Helpovi，或者来源不明。",
-      heldWorkspace:
-        "你的 Bot 仍然不能在成员自己的电脑上工作。这个工作区的规则已关闭，但它们的 Hermes 中还留有一条规则，来自另一个 Helpovi，或者来源不明。",
       heldAdvice:
         "确定其他工作区都不需要它，再移除。如果还有别的 Helpovi 在使用这个 Hermes，它下次启动时会重新加上自己的规则。",
       lift: "移除那条规则",
@@ -1688,12 +1680,6 @@ export const company: Translated = {
     channelOwnerUndo: "{{name}} 撤销了对 {{id}} 能否在 {{platform}} 上为 {{bot}} 做决定的更改",
     ownComputerOn: "{{name}} 设定 Bot 只在自己的电脑上工作",
     ownComputerOff: "{{name}} 重新允许 Bot 在其他电脑上工作",
-    ownComputerWorkspace: "{{name}} 设定 Bot 只在工作区的电脑上工作",
-    personComputer: {
-      allowed: "{{name}} 把自己的电脑开放给 {{bot}} 使用",
-      turnedOff: "{{name}} 不再把自己的电脑开放给 {{bot}} 使用",
-      used: "{{bot}} 为处理一条消息使用了 {{name}} 的电脑",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} 开启了 Helpovi 安全更新的自动安装",
       automaticOff: "{{name}} 关闭了 Helpovi 安全更新的自动安装",

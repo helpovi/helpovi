@@ -42,7 +42,6 @@ The context carries the assistant once (`Context.assistant`). `callerOf` puts it
 - A stream that ends is read to its end within the call's limit. One that never ends is refused with the action to read instead.
 - A field marked secret is accepted as input, because the caller acts as the person. A secret in a result is hidden, with the page where the person reads it.
 - A call that depends on a device, a screen or a phone at hand is listed as unreachable with its reason (`NOT_FOR_ASSISTANTS`). A test fails when a procedure is in neither list.
-- A message an assistant sends starts a turn without the person's own computer, also where they gave the Bot full access there (ADR-031): that choice covers what they write themselves, and no undo restores a computer.
 
 The tools are `find_helpovi_action`, `read_helpovi_action` (marked read-only) and `run_helpovi_action`, plus a few for the daily loop, each a thin call to existing procedures: `list_bots`, `message_bot`, `read_bot_reply`, `create_task`, `list_tasks`, `read_task`, `list_waiting` and `post_note`. Which actions only read comes from an owned list ([mcp/reads.ts](../../../../packages/api/src/mcp/reads.ts)); an action not on it counts as a write. A call ends within 45 s, a wait for a Bot's reply within 40 s, and a result is cut at 60,000 characters. The server's instructions explain Helpovi's words and say that work goes straight to the Bot responsible for it.
 

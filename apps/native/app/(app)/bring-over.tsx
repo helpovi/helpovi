@@ -13,9 +13,6 @@ import { ReviewLines } from "@/components/bring-over/review-lines";
 import { useShell } from "@/components/shell/shell-context";
 import { back, go } from "@/lib/go";
 
-/** A message from the phone names no computer: a Bot works only on the desktop app's. */
-const unmarked = async () => ({});
-
 /**
  * What another assistant knows about the person, brought over: a question to copy, its answer
  * pasted or added as a file, each line read before it is kept, and one undo for all of it.
@@ -25,7 +22,6 @@ export default function BringOverScreen() {
   const { roster } = useShell();
   const [picked, setPicked] = useState<string | null>(null);
   const over = useBringOver({
-    mark: unmarked,
     open: (botId, topic) => go(`/bots/${botId}?topic=${encodeURIComponent(topic)}`),
   });
   const { state, review, needsBot } = over;

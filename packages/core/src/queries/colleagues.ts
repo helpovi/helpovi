@@ -20,7 +20,6 @@ import {
   requestSummary,
   toAnswer,
 } from "../company/colleagues.ts";
-import type { MarkMessage } from "../react/use-bot-chat.ts";
 import { useApi } from "./api.ts";
 import { errorCodeOf } from "./error-key.ts";
 import { toggled } from "./group-people.ts";
@@ -152,10 +151,7 @@ export function useAskColleagues(onAsked: (request: SentRequest) => void) {
 }
 
 /** Withdraws a request, with Undo, and has a Bot write its answers up in a new topic. */
-export function useSentRequest(
-  request: SentRequest,
-  { mark, open }: { mark: MarkMessage; open: OpenTopic },
-) {
+export function useSentRequest(request: SentRequest, { open }: { open: OpenTopic }) {
   const { t } = useTranslation();
   const { client, tell } = useApi();
   const refresh = useRefreshRequests();
@@ -191,7 +187,6 @@ export function useSentRequest(
       await client.bots.send({
         ...place,
         text: words,
-        ...(await mark(place)),
       });
       return place;
     },
@@ -216,10 +211,7 @@ export function useSentRequest(
  * Hands a colleague's request to the Bot the person picked: a new topic of their own starts with
  * the words as they left them. A next try uses the topic already made and never sends twice.
  */
-export function useAcceptRequest(
-  request: ReceivedRequest,
-  { mark, open }: { mark: MarkMessage; open: OpenTopic },
-) {
+export function useAcceptRequest(request: ReceivedRequest, { open }: { open: OpenTopic }) {
   const { t } = useTranslation();
   const { client } = useApi();
   const refresh = useRefreshRequests();
@@ -239,7 +231,6 @@ export function useAcceptRequest(
         await client.bots.send({
           ...place,
           text: requestMessage(request, prompt, (key, values) => t(key, values ?? {})),
-          ...(await mark(place)),
         });
         kept.sent = true;
       }

@@ -24,7 +24,6 @@ import { BotFace } from "@/components/bot-face";
 import { Sheet } from "@/components/bot-page/sheet";
 import { useShell } from "@/components/shell/shell-context";
 import { Notice } from "@/components/states";
-import { useSentFrom } from "@/lib/sent-from";
 
 type Opened = "accept" | "answer" | "decline" | null;
 
@@ -155,7 +154,7 @@ interface SheetProps {
 function AcceptSheet({ request, open, close }: SheetProps) {
   const { t } = useTranslation();
   // Kept outside the sheet, so one closed on the way and opened again starts no second chat.
-  const accept = useAcceptRequest(request, { mark: useSentFrom(), open: close });
+  const accept = useAcceptRequest(request, { open: close });
   return (
     <Sheet
       open={open}

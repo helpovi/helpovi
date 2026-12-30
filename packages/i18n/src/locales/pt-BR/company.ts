@@ -706,10 +706,6 @@ export const company: Translated = {
       question: "Em quais computadores os Bots podem trabalhar?",
       saved: "Esta opção é salva na hora, separada do resto da página.",
       choice: {
-        people: "Qualquer um",
-        peopleName: "Qualquer um, inclusive os das pessoas",
-        peopleFooter:
-          "No app para computador, cada pessoa pode liberar o próprio computador para um Bot. O Helpovi pergunta uma vez para cada Bot.",
         workspace: "Do espaço",
         workspaceName: "Só os do espaço de trabalho",
         workspaceFooter:
@@ -728,7 +724,6 @@ export const company: Translated = {
       nothing: "Nada do que seus Bots usam hoje vai parar.",
       notMoved: "Nada é movido. O que parar continua parado até você alterar ou desativar a regra.",
       place: "Os comandos param: são executados em outro lugar ({{place}}).",
-      person: "Deixa de trabalhar no computador de uma pessoa.",
       browser: "O navegador para: ele funciona em outro computador.",
       paired: "Não recebe trabalho: fica em um computador pareado.",
       pairedUnknown:
@@ -747,7 +742,6 @@ export const company: Translated = {
       proxy: "O que sai deste computador passa por um proxy. A regra não muda isso.",
       turnOn: "Ativar",
       on: "Agora os Bots só trabalham no próprio computador.",
-      onWorkspace: "Os Bots não trabalham mais no computador das pessoas.",
       off: "Regra desativada. Nada foi movido nem reiniciado.",
       offLater:
         "A regra foi desativada, mas o Hermes não recebeu a alteração. Seus Bots continuam recusando até o Helpovi conseguir se conectar a ele de novo.",
@@ -757,8 +751,6 @@ export const company: Translated = {
       inForce: "Neste espaço de trabalho, os Bots só trabalham no próprio computador.",
       open: "Ver a regra",
       held: "Seus Bots continuam trabalhando só no próprio computador. A regra deste espaço de trabalho permite mais, mas o Hermes deles ainda tem uma regra de outro Helpovi ou de origem desconhecida.",
-      heldWorkspace:
-        "Seus Bots continuam sem poder trabalhar no computador das pessoas. A regra deste espaço de trabalho está desativada, mas o Hermes deles ainda tem uma regra de outro Helpovi ou de origem desconhecida.",
       heldAdvice:
         "Só remova essa regra se nenhum outro espaço de trabalho precisar dela. Se outro Helpovi ainda usa este Hermes, ele coloca a regra de volta na próxima vez que iniciar.",
       lift: "Remover essa regra",
@@ -1928,12 +1920,6 @@ export const company: Translated = {
       "{{name}} desfez uma alteração em quem toma decisões para {{bot}} no {{platform}}: {{id}}",
     ownComputerOn: "{{name}} limitou os Bots ao próprio computador",
     ownComputerOff: "{{name}} voltou a permitir que os Bots trabalhem em outros computadores",
-    ownComputerWorkspace: "{{name}} limitou os Bots aos computadores do espaço de trabalho",
-    personComputer: {
-      allowed: "{{name}} liberou o próprio computador para {{bot}}",
-      turnedOff: "{{name}} deixou de liberar o próprio computador para {{bot}}",
-      used: "{{bot}} usou o computador de {{name}} para responder a uma mensagem",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} ativou as atualizações de segurança automáticas do Helpovi",
       automaticOff: "{{name}} desativou as atualizações de segurança automáticas do Helpovi",

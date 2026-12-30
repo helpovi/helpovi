@@ -8,7 +8,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { CARRY_ON_MESSAGE, computerTileNote } from "../computer/state.ts";
-import type { MarkMessage } from "../react/use-bot-chat.ts";
 import { errorCode } from "../voice/problems.ts";
 import { useApi } from "./api.ts";
 import { changeCached } from "./change-cached.ts";
@@ -42,14 +41,9 @@ export function useComputerTile(botId: string, viewer: string) {
 /**
  * One Bot's computer as this app sees it, read again every few seconds while the page is open
  * (every second while a setup runs), with every action on it. Each action's answer is the new
- * status, so the screen moves at once. `viewer` is the app's key for its live views, and `sentFrom`
- * names the computer a message leaves from.
+ * status, so the screen moves at once. `viewer` is the app's key for its live views.
  */
-export function useComputer(
-  botId: string,
-  name: string,
-  { viewer, sentFrom }: { viewer: string; sentFrom?: MarkMessage },
-) {
+export function useComputer(botId: string, name: string, { viewer }: { viewer: string }) {
   const { t } = useTranslation();
   const { client, orpc, tell } = useApi();
   const queryClient = useQueryClient();
@@ -88,8 +82,7 @@ export function useComputer(
   const carryOn = async () => {
     setCarrying(true);
     try {
-      const from = await sentFrom?.({ botId, topic: null });
-      await client.bots.send({ botId, text: CARRY_ON_MESSAGE, ...from });
+      await client.bots.send({ botId, text: CARRY_ON_MESSAGE });
       tell({ text: t("computer.toast.carriedOn", { name }) });
     } catch {
       tell({ tone: "error", text: t("computer.toast.changeFailed") });

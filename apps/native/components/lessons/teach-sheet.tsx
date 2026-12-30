@@ -1,5 +1,5 @@
 import { LESSON_NOTE_MAX, type LessonGap } from "@helpovi/api/schemas/lessons";
-import { MAX_ATTACHMENTS, type MarkMessage, mainRosterRow } from "@helpovi/core";
+import { MAX_ATTACHMENTS, mainRosterRow } from "@helpovi/core";
 import { type TeachingChat, useTeach } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button, IconButton } from "@helpovi/ui-native/components/button";
@@ -19,9 +19,6 @@ import { FileSourcesMenu } from "@/components/files/picked-files";
 import { useShell } from "@/components/shell/shell-context";
 import { go } from "@/lib/go";
 import { useFileSources } from "@/lib/upload";
-
-/** A phone is no computer a Bot can work on, so its messages carry no mark of one. */
-export const noMark: MarkMessage = () => Promise.resolve({});
 
 /** Opens the chat a lesson went to. */
 export const openChat = (botId: string, topic: string | null) =>
@@ -114,7 +111,7 @@ function TeachForm({
 }) {
   const { t } = useTranslation();
   const [adding, setAdding] = useState(false);
-  const teach = useTeach({ botId, chat, gap, mark: noMark, open: onDone });
+  const teach = useTeach({ botId, chat, gap, open: onDone });
   const sources = useFileSources(teach.add);
   return (
     <View testID="teach-form" className="gap-4.5">

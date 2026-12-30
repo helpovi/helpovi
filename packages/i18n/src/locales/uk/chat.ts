@@ -388,8 +388,6 @@ export const chat: Translated = {
     waitingLimit: "Ліміт моделі вичерпано · чекає до {{time}}",
     waitingBusy: "Модель зайнята · нова спроба: {{time}}",
   },
-  withoutComputer:
-    "Повідомлення надіслано без доступу до цього комп’ютера, бо застосунок не помітив, що ви натиснули клавішу чи кнопку. Щоб надіслати з доступом, натисніть Enter у полі повідомлення.",
   work: {
     thinking: "Думає",
     thoughtFor: "Обдумано за {{duration}}",
@@ -401,7 +399,6 @@ export const chat: Translated = {
     steps_other: "{{count}} кроку",
     showSteps: "Показати кроки",
     hideSteps: "Сховати кроки",
-    yourComputer: "На вашому комп’ютері",
     didntFinish: "Не завершено",
     thought: "Міркування",
     looksAgain: "Ще не надіслано. {{name}} переглядає те, чого ще не читав.",

@@ -1,7 +1,6 @@
 import { digest } from "../files/attachments";
 import { randomUUID } from "node:crypto";
 import {
-  authoredSubmission,
   profiles,
   submissionAuthor,
   type BotConnection,
@@ -11,7 +10,6 @@ import {
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 
-import type { TurnComputer } from "../devices/desk";
 import { connectionLive, endHelper, type BotLive } from "../live/bot-live";
 import { BUSY, submitWhenFree } from "../live/submit";
 import { topicIdSchema } from "../schemas/topics";
@@ -27,12 +25,9 @@ import {
 import { rowSubmissions, runningAuthor } from "./turn";
 
 const topic = topicIdSchema.nullish();
-const queued = queuedInput
-  .omit({ botId: true, from: true })
-  .strict()
-  .extend({ author: chatAuthor });
+const queued = queuedInput.omit({ botId: true }).strict().extend({ author: chatAuthor });
 const delivery = sendInput
-  .omit({ botId: true, note: true, from: true })
+  .omit({ botId: true, note: true })
   .strict()
   .extend({ ...stagedFiles, author: chatAuthor });
 type Delivery = z.infer<typeof delivery>;
@@ -90,19 +85,6 @@ export function promptOf(input: MessageAction) {
   return null;
 }
 
-/** The computers of messages that wait in Hermes's queue, by its admission ID. */
-const waitingComputers = new Map<string, TurnComputer>();
-function keepWaiting(admission: string, computer: TurnComputer): void {
-  waitingComputers.set(admission, computer);
-  const [oldest] = waitingComputers.size > 4096 ? waitingComputers.keys() : [];
-  if (oldest !== undefined) waitingComputers.delete(oldest);
-}
-/** A message taken out of the queue has no turn, so its computer must not wait for one. */
-function forgetWaiting(admission: string): void {
-  waitingComputers.get(admission)?.drop();
-  waitingComputers.delete(admission);
-}
-
 type Receipt = { hash: string; result: Promise<MessageResult> };
 const submissions = new WeakMap<HermesHub, Map<string, Receipt>>();
 
@@ -116,10 +98,9 @@ export async function executeMessage(
   profile: string,
   input: MessageAction,
   operation: string,
-  computer?: TurnComputer | null,
 ): Promise<MessageResult> {
   const prompt = promptOf(input);
-  if (!prompt?.clientId) return performMessage(hub, profile, input, operation, computer);
+  if (!prompt?.clientId) return performMessage(hub, profile, input, operation);
   const key = JSON.stringify([profile, operation]);
   const hash = digest(Buffer.from(JSON.stringify(input)));
   let receipts = submissions.get(hub);
@@ -132,7 +113,7 @@ export async function executeMessage(
     if (existing.hash !== hash) throw new ORPCError("CONFLICT");
     return existing.result;
   }
-  const result = performMessage(hub, profile, input, operation, computer);
+  const result = performMessage(hub, profile, input, operation);
   const receipt = { hash, result };
   receipts.set(key, receipt);
   const kept = receipts;
@@ -210,7 +191,6 @@ async function deliver(
   input: Delivery,
   text: string,
   operation: string,
-  computer?: TurnComputer | null,
 ): Promise<Sent> {
   const files = input.files ?? [];
   const topic = input.topic ?? null;
@@ -257,18 +237,14 @@ async function deliver(
       });
     return { mode };
   };
-  // Words said on a call come from a call, wherever it was started, so they bring no computer.
-  const own = input.voice ? null : computer;
   // The next turn is this person's when nothing runs; a failed send leaves it to no one.
   const send = async (queued: boolean) => {
-    await own?.attach(bot, authoredSubmission(author, operation));
     const idle = !live.running;
     if (idle) live.expectTurn(author ?? null);
     try {
       return await bot.send(text, queued ? { ...options, queued: true } : options);
     } catch (error) {
       if (idle) live.expectTurn(null);
-      own?.drop();
       throw error;
     }
   };
@@ -277,7 +253,6 @@ async function deliver(
   const sendInstead = async () => {
     const running = live.running ? await bot.runningAdmission(topic) : null;
     if (!running) return submitWhenFree(() => send(false));
-    await own?.attach(bot, authoredSubmission(author, operation));
     const sent = await bot.send(text, { ...options, interrupt: running });
     if (sent.admissionId) live.runsNext(sent.admissionId, author ?? null);
   };
@@ -304,7 +279,6 @@ async function deliver(
         ...(author ? { author: { name: author.name, id: author.id } } : {}),
       };
       if (author) live.queuedBy(sent.admissionId, author);
-      if (own) keepWaiting(sent.admissionId, own);
       if (live.addQueued(item)) return { mode: "queued" as const, id: sent.admissionId };
     }
     return shown("sent");
@@ -344,7 +318,6 @@ async function sendAgain(
   input: Extract<MessageAction, { op: "requeue" }>,
   how: "queue" | "steer",
   text?: string,
-  computer?: TurnComputer | null,
 ): Promise<z.infer<typeof requeuedSchema>> {
   const topic = input.topic ?? null;
   const live = connectionLive(hub, hub.bot(profile), topic);
@@ -355,7 +328,6 @@ async function sendAgain(
   const item = live.queuedItem(input.id);
   if (!item || !(await hub.bot(profile).cancelQueued(input.id, topic))) return { taken: false };
   live.forgetQueued(input.id);
-  forgetWaiting(input.id);
   const words = text ?? item.text;
   const delivery = {
     topic,
@@ -364,7 +336,7 @@ async function sendAgain(
     how,
     author,
   };
-  return { taken: true, sent: await deliver(hub, profile, delivery, words, operation, computer) };
+  return { taken: true, sent: await deliver(hub, profile, delivery, words, operation) };
 }
 
 async function performMessage(
@@ -372,11 +344,10 @@ async function performMessage(
   profile: string,
   input: MessageAction,
   operation: string,
-  computer?: TurnComputer | null,
 ): Promise<MessageResult> {
   const { op } = input;
   if (op === "send")
-    return { op, sent: await deliver(hub, profile, input.input, input.body, operation, computer) };
+    return { op, sent: await deliver(hub, profile, input.input, input.body, operation) };
   const topic = input.topic ?? null;
   const bot = hub.bot(profile);
   const live = connectionLive(hub, bot, topic);
@@ -384,16 +355,13 @@ async function performMessage(
     case "requeue":
       return {
         op,
-        result: await sendAgain(hub, profile, operation, input, input.how, input.text, computer),
+        result: await sendAgain(hub, profile, operation, input, input.how, input.text),
       };
     case "unqueue": {
       const sender = live.queuedAuthor(input.id);
       if (sender !== undefined && sender !== input.author.id) throw new ORPCError("FORBIDDEN");
       const removed = await bot.cancelQueued(input.id, topic);
-      if (removed) {
-        live.forgetQueued(input.id);
-        forgetWaiting(input.id);
-      }
+      if (removed) live.forgetQueued(input.id);
       return { op, removed };
     }
     case "resend": {
@@ -402,7 +370,6 @@ async function performMessage(
       await requireOwnTail(bot, topic, input.rowId, author.id);
       for (let attempt = 0; ; attempt += 1) {
         try {
-          await computer?.attach(bot, authoredSubmission(author, operation));
           live.expectTurn(author);
           await bot.send(input.text, { rewindToRowId: input.rowId, topic, author, operation });
           // Hermes stores the message only as its turn ends: every app shows it until then, and
@@ -419,13 +386,10 @@ async function performMessage(
           live.refreshed();
           return { op, accepted: true };
         } catch (error) {
-          if (!BUSY.test(error instanceof Error ? error.message : String(error)) || attempt >= 10) {
-            computer?.drop();
+          if (!BUSY.test(error instanceof Error ? error.message : String(error)) || attempt >= 10)
             throw error;
-          }
           if (await answersSomeoneElse(bot, live, topic, author.id)) {
             live.expectTurn(null);
-            computer?.drop();
             throw new ORPCError("CONFLICT", {
               message: "The Bot is answering someone else. Edit the message once it is done.",
             });
@@ -460,7 +424,6 @@ async function performMessage(
         if (sender === undefined ? !input.own : sender !== input.author) continue;
         if (!(await bot.cancelQueued(id, topic))) continue;
         live.forgetQueued(id);
-        forgetWaiting(id);
         taken += 1;
       }
       if (input.own || (await runningAuthor(bot, topic)) === input.author) {

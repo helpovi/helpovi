@@ -7,7 +7,6 @@ import {
   chatMarkdown,
   durationParts,
   messageClock,
-  onPersonsComputer,
   stepLabel,
   timeHeader,
   type Helper,
@@ -31,8 +30,7 @@ export function useChatWords() {
   const step = useCallback(
     (each: Pick<Step, "tool" | "args" | "context" | "label">, phase: StepPhase) => {
       const { key, detail } = stepLabel(each, phase);
-      const parts = onPersonsComputer(each) ? [t("chat.work.yourComputer"), detail] : [detail];
-      return { words: t(key), detail: parts.filter(Boolean).join(" · ") };
+      return { words: t(key), detail: detail ?? "" };
     },
     [t],
   );

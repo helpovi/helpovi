@@ -78,7 +78,6 @@ import { reloadPlugins } from "../src/control";
 import { correctionAuthor } from "../src/corrections";
 import { HERMES_TESTED_INSTALL, HERMES_TESTED_VERSION } from "../src/install";
 import { developmentHome, requireContractModel } from "@helpovi/scripts/src/dev-hermes.mjs";
-import { computerProblems } from "./computers";
 import { readerProblems } from "./readers";
 
 const profile = process.argv[2] ?? "ada";
@@ -1774,9 +1773,5 @@ if ((await backendAsked()).status !== 404) fail("app backend: still answering af
 console.log(`app backend: ${backendApp} placed, called, refused when broken, reloaded and removed`);
 
 await hub.close();
-// The main Bot, whose profile holds Helpovi's plugin and with it the workspace's rule.
-const astray = await computerProblems("default");
-if (astray.length > 0) fail(`computers: ${astray.join("; ")}`);
-console.log("computers: each chat reaches its own computer, and none under the workspace's rule");
 console.log(`contract: ok (admission ${sent.admissionId ?? "-"})`);
 process.exit(0);

@@ -77,7 +77,7 @@ A helper (`delegate_task`) starts with an empty context and hands you only its r
 5. In a chat the results come as a new message after your turn. Say in one line what is under way and end the turn. In a routine or on a card they come in the same call.
 6. When they come, look at each result, send a wrong or missing part out again with what was wrong, mark the good ones done and send the next parts in the same turn. Go on until the list is empty, then join the parts and answer once.
 
-Keep to yourself what a helper cannot do: ask a person, use a person's own computer, send something outside, take a decision. For a single call or a step that needs this conversation, a helper only costs more. For steps that never change, write a script. Work that belongs to another Bot's area goes to that Bot (`references/work.md`), and work that must go on for days goes on the board or in a routine.
+Keep to yourself what a helper cannot do: ask a person, send something outside, take a decision. For a single call or a step that needs this conversation, a helper only costs more. For steps that never change, write a script. Work that belongs to another Bot's area goes to that Bot (`references/work.md`), and work that must go on for days goes on the board or in a routine.
 
 "I did three of ten, shall I go on?" is never an answer. When something stops you for good, finish every other part first, then name what is missing and why.
 

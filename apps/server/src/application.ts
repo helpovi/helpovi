@@ -11,7 +11,6 @@ import { limitEverySender } from "@helpovi/api/company/sender-limits";
 import { type CompanyLayer, startCompany } from "@helpovi/api/company/start";
 import { teamModels } from "@helpovi/api/company/team-models";
 import { viewDesk } from "@helpovi/api/company/views";
-import { deviceDesk } from "@helpovi/api/devices/desk";
 import { laterDesk } from "@helpovi/api/later/send";
 import { mailDesk } from "@helpovi/api/mail/start";
 import { keepAwakeDesk } from "@helpovi/api/keep-awake";
@@ -430,7 +429,6 @@ export async function workspaceApplication(
       },
       async close() {
         installations.drain();
-        deviceDesk(db).close();
         void assistants.close().catch(() => undefined);
         carryOn.stop();
         later.stop();

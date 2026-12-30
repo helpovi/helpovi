@@ -8,7 +8,6 @@ const run = promisify(execFile);
 
 /** Hermes ships its own Node gateway client; Helpovi loads it from the installed Hermes. */
 export const GATEWAY_CLIENT_PATH = "apps/shared/src/node/gateway-client.ts";
-export const REQUEST_CHANNEL_PATH = "apps/shared/src/json-rpc-channel.ts";
 
 export interface HermesInstall {
   /** The `hermes` executable. */

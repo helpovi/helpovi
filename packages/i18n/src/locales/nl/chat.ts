@@ -384,8 +384,6 @@ export const chat: Translated = {
     waitingLimit: "Limiet van het model bereikt · wacht tot {{time}}",
     waitingBusy: "Het model is overbelast · nieuwe poging om {{time}}",
   },
-  withoutComputer:
-    "Je bericht is zonder deze computer verstuurd, omdat de app geen toetsaanslag of klik zag. Wil je de computer er wel bij, druk dan in het berichtveld op Enter om te versturen.",
   work: {
     thinking: "Denkt na",
     thoughtFor: "{{duration}} nagedacht",
@@ -395,7 +393,6 @@ export const chat: Translated = {
     steps_other: "{{count}} stappen",
     showSteps: "Stappen tonen",
     hideSteps: "Stappen verbergen",
-    yourComputer: "Op jouw computer",
     didntFinish: "Niet afgemaakt",
     thought: "Gedachten",
     looksAgain: "Nog niet verstuurd. {{name}} zoekt op wat nog niet was gelezen.",

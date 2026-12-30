@@ -110,10 +110,6 @@ On Linux with `mutter`, `gjs`, `gdbus` and `dbus-daemon`, [session.ts](specs/des
 
 Each file under [specs/desktop/](specs/desktop/) runs alone: its tests take the app and a signed-in data folder from the fixtures in [window.ts](specs/desktop/window.ts). Every launch gets an XDG config folder of its own whose entries link to the person's, so GTK, fonts and settings read as they do for the person while a Linux run's autostart entry lands in the spec's own `autostart` folder and never in this computer's. The captures go to `evidence/desktop/<state>/` with the same stamp and sidecar as browser captures; the address page is scanned with axe, the app page is not, because the browser specs cover it.
 
-## Trial of the finished app
-
-[trial/](trial/) has a Bot work on a person's computer with the finished desktop app, which the specs above cannot: they run the app from its source. [desktop-trial.yml](../../.github/workflows/desktop-trial.yml) runs it on GitHub's Windows, macOS and Linux machines when a branch `trial/<name>` is pushed, with the apps of the release run that `.github/desktop-trial.json` names. It installs the app, starts a workspace with a new development Hermes and the fake model behind `https` on the same machine, and checks the one question, a command, the stop of a running command and the refusal of a Bot several people work with. The test answers the question itself, so a person's own press on "Allow" is not covered. Delete the branch afterwards.
-
 ## Browser
 
 [src/browser.ts](src/browser.ts) picks the Chromium to launch: `E2E_CHROMIUM` when set, else the build the installed Playwright pins (in `~/.cache/ms-playwright`), else a system Chromium (`/usr/bin/chromium` first). A cached browser of another Playwright revision is not used, because its protocol may not match the client.

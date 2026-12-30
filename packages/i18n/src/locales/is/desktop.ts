@@ -130,9 +130,6 @@ export const desktop: Translated = {
     line: "{{name}}: {{line}}",
     more_one: "{{count}} í viðbót",
     more_other: "{{count}} í viðbót",
-    computer: "Bottar á þessari tölvu…",
-    working_one: "{{count}} skipun frá Botta er í gangi á þessari tölvu",
-    working_other: "{{count}} skipanir frá Bottum eru í gangi á þessari tölvu",
   },
   setup: {
     title: "Hvaða Helpovi?",
@@ -232,38 +229,5 @@ export const desktop: Translated = {
     detail: "Ef þú leyfir þetta man Helpovi það fyrir vinnusvæðið á þessari tölvu.",
     allow: "Leyfa",
     refuse: "Ekki núna",
-  },
-  device: {
-    ask: "Má {{name}} vinna á þessari tölvu?",
-    workspace: "Vinnusvæði: {{host}}",
-    meaning:
-      "Þegar þú skrifar þessum Botta úr þessu forriti getur hann keyrt skipanir hér og lesið, breytt og eytt skránum þínum. Það sem hann les fer á vinnusvæðið og til gervigreindarlíkansins sem Bottinn notar. Helpovi spyr einu sinni fyrir hvern Botta, eða aldrei aftur ef þú leyfir alla Botta.",
-    first: "Fyrsta skipun: {{command}}",
-    allow: "Leyfa",
-    allowEvery: "Leyfa alla Botta",
-    refuse: "Leyfa ekki",
-  },
-  work: {
-    title: "Bottar á þessari tölvu",
-    intro:
-      "Botti sem hefur fengið leyfi hjá þér getur keyrt skipanir hér þegar þú skrifar honum úr þessu forriti. Slökktu á leyfinu til að taka það til baka.",
-    shell:
-      "Bottar þurfa Git for Windows til að vinna á þessari tölvu. Settu það upp og opnaðu Helpovi aftur.",
-    none: "Helpovi spyr þig í fyrsta skipti sem Botti á vinnusvæðinu {{host}} þarf á þessari tölvu að halda. Eftir það birtist Bottinn hér.",
-    closed: "Regla vinnusvæðisins {{host}} leyfir Bottum þess ekki að vinna á tölvum fólks.",
-    here: "Bottarnir á vinnusvæðinu {{host}} keyra nú þegar á þessari tölvu.",
-    plain:
-      "Bottar á vinnusvæðinu {{host}} geta ekki unnið hér því að veffang þess byrjar á http og sannar ekki hvaða tölva svarar. Bættu vinnusvæðinu við með veffangi sem byrjar á https.",
-    away: "{{host}} svarar ekki eða þú þarft að skrá þig aftur inn. Bottarnir þar geta því ekkert gert hér núna.",
-    unnamed: "Botti með óþekkt nafn",
-    every: "Allir aðrir Bottar",
-    allowed: "{{name}} má vinna á þessari tölvu",
-    ran: "Skipanir síðan Helpovi var opnað",
-    nothing: "Enginn Botti hefur keyrt neitt hér.",
-    running: "Í gangi",
-    done: "Lokið",
-    ended: "Lauk með kóðanum {{code}}",
-    stop: "Stöðva allt á þessari tölvu",
-    stopped: "Allt sem Bottar voru að keyra hér var stöðvað.",
   },
 };

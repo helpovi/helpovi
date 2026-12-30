@@ -15,7 +15,7 @@ export const TRAY_CHANNELS = {
 export type TrayPress =
   | { kind: "bot"; workspace: string; bot: string }
   | { kind: "open"; workspace: string | null }
-  | { kind: "quick-chat" | "computer" | "stop-work" | "unlock" | "quit" | "close" };
+  | { kind: "quick-chat" | "unlock" | "quit" | "close" };
 
 export interface TrayBot {
   id: string;
@@ -50,9 +50,6 @@ export interface TrayPanelState {
   strings: Record<string, string>;
   /** Locked, it names nobody and lists no workspace. */
   locked: boolean;
-  /** Null while no Bot runs a command on this computer. */
-  working: string | null;
   workspaces: TrayWorkspace[];
   quickChat: { label: string; keys: string } | null;
-  computer: boolean;
 }

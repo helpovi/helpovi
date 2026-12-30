@@ -728,10 +728,6 @@ export const company: Translated = {
       question: "Na kterých počítačích můžou Boti pracovat?",
       saved: "Ukládá se hned, nezávisle na zbytku stránky.",
       choice: {
-        people: "Kdekoli",
-        peopleName: "Kdekoli, i na vlastních počítačích lidí",
-        peopleFooter:
-          "V aplikaci pro počítač můžou lidé Botovi povolit práci na svém vlastním počítači. Helpovi se jich u každého Bota zeptá jednou.",
         workspace: "Prostor",
         workspaceName: "Jen na počítačích pracovního prostoru",
         workspaceFooter:
@@ -751,7 +747,6 @@ export const company: Translated = {
       notMoved:
         "Nic se nikam nepřesune. Co se zastaví, bude stát, dokud to nezměníte nebo pravidlo nevypnete.",
       place: "Příkazy se zastaví: běží jinde ({{place}}).",
-      person: "Přestane pracovat na vlastních počítačích lidí.",
       browser: "Prohlížeč se zastaví: běží na jiném počítači.",
       paired: "Nedostane žádnou práci: je na připojeném počítači.",
       pairedUnknown: "Ten počítač neodpověděl, takže práce na něm nemusí být spočítaná celá.",
@@ -771,7 +766,6 @@ export const company: Translated = {
       proxy: "Všechno, co z tohoto počítače odchází, jde přes proxy. Pravidlo na tom nic nemění.",
       turnOn: "Zapnout",
       on: "Boti teď pracují jen na svém počítači.",
-      onWorkspace: "Boti už na vlastních počítačích lidí nepracují.",
       off: "Pravidlo je vypnuté. Nic se nepřesunulo ani nerestartovalo.",
       offLater:
         "Pravidlo je vypnuté, ale Hermes změnu nepřevzal. Boti budou takovou práci dál odmítat, dokud se s ním Helpovi znovu nespojí.",
@@ -781,8 +775,6 @@ export const company: Translated = {
       inForce: "V tomto pracovním prostoru pracují Boti jen na svém počítači.",
       open: "Zobrazit pravidlo",
       held: "Boti dál pracují jen na svém počítači. Pravidlo tohoto pracovního prostoru dovoluje víc, ale v jejich Hermesu zůstalo pravidlo z jiného Helpovi nebo pravidlo, u kterého nejde zjistit původ.",
-      heldWorkspace:
-        "Boti dál nemůžou pracovat na vlastních počítačích lidí. Pravidlo tohoto pracovního prostoru je vypnuté, ale v jejich Hermesu zůstalo pravidlo z jiného Helpovi nebo pravidlo, u kterého nejde zjistit původ.",
       heldAdvice:
         "Odeberte ho, jen když ho nepotřebuje žádný jiný pracovní prostor. Pokud tento Hermes dál používá jiný Helpovi, při příštím spuštění si pravidlo zase nastaví.",
       lift: "Odebrat toto pravidlo",
@@ -1953,12 +1945,6 @@ export const company: Translated = {
       "Vrácení změny, jestli {{id}} může přes {{platform}} rozhodovat u Bota {{bot}}: {{name}}",
     ownComputerOn: "Boti teď pracují jen na svém počítači. Změna: {{name}}",
     ownComputerOff: "Boti zase můžou pracovat i na jiných počítačích. Změna: {{name}}",
-    ownComputerWorkspace: "Boti teď pracují jen na počítačích pracovního prostoru. Změna: {{name}}",
-    personComputer: {
-      allowed: "{{name}} pouští Bota {{bot}} na svůj počítač",
-      turnedOff: "{{name}} už nepouští Bota {{bot}} na svůj počítač",
-      used: "Bot {{bot}} kvůli zprávě použil počítač, na kterém pracuje {{name}}",
-    },
     helpoviUpdate: {
       automaticOn: "Zapnutí automatických bezpečnostních aktualizací Helpovi: {{name}}",
       automaticOff: "Vypnutí automatických bezpečnostních aktualizací Helpovi: {{name}}",

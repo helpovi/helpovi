@@ -9,7 +9,6 @@ import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 
 import { Markdown } from "@/components/chat/markdown";
-import { useSentFrom } from "@/lib/sent-from";
 
 /** Why the Bot raised the card and where it comes from, folded under the title. */
 export function CardWhy({ card }: { card: Pick<BotCard, "why" | "sources"> }) {
@@ -54,7 +53,6 @@ export function CardReplies({ card, author }: { card: BotCard; author: string })
   const navigate = useNavigate();
   const [words, setWords] = useState<string | null>(null);
   const reply = useCardReply(card, {
-    mark: useSentFrom(),
     open: (topic) =>
       void navigate({ to: "/bots/$botId", params: { botId: card.botId }, search: { topic } }),
     // A press on an offered answer leaves the words somebody began to write in the box.

@@ -633,10 +633,6 @@ export const company: Translated = {
       question: "Orí kọ̀ǹpútà wo ni Bot ti lè máa ṣiṣẹ́?",
       saved: "Èyí máa ń wọ ìpamọ́ lójú ẹsẹ̀, lọ́tọ̀ sí ìyókù ojú ìwé yìí.",
       choice: {
-        people: "Níbikíbi",
-        peopleName: "Níbikíbi, títí kan orí kọ̀ǹpútà àdáni èèyàn",
-        peopleFooter:
-          "Nínú áàpù kọ̀ǹpútà, ẹnì kọ̀ọ̀kan lè gba Bot láàyè láti máa ṣiṣẹ́ lórí kọ̀ǹpútà àdáni rẹ̀. Ẹ̀ẹ̀kan péré ni Helpovi máa béèrè lọ́wọ́ ẹni náà fún Bot kọ̀ọ̀kan.",
         workspace: "Ibi iṣẹ́",
         workspaceName: "Orí kọ̀ǹpútà ibi iṣẹ́ nìkan",
         workspaceFooter:
@@ -656,7 +652,6 @@ export const company: Translated = {
       notMoved:
         "Kò sí ohun tó máa kúrò níbi tó wà. Ohun tó bá dúró kò ní ṣiṣẹ́ títí o fi máa yí i padà tàbí títí o fi máa pa òfin yìí.",
       place: "Àṣẹ rẹ̀ máa dúró: ibòmíràn ló ti ń ṣiṣẹ́ ({{place}}).",
-      person: "Kò ní ṣiṣẹ́ lórí kọ̀ǹpútà àdáni èèyàn mọ́.",
       browser: "Aṣàwákiri rẹ̀ máa dúró: orí kọ̀ǹpútà mìíràn ló ti ń ṣiṣẹ́.",
       paired: "Kò ní gba iṣẹ́: orí kọ̀ǹpútà mìíràn tó so pọ̀ ló wà.",
       pairedUnknown: "Kọ̀ǹpútà yẹn kò dáhùn, nítorí náà iye iṣẹ́ rẹ̀ lè má pé.",
@@ -670,7 +665,6 @@ export const company: Translated = {
       proxy: "Ohun tó ń jáde láti orí kọ̀ǹpútà yìí ń gba inú proxy kọjá. Òfin yìí kò yí ìyẹn padà.",
       turnOn: "Tan án",
       on: "Orí kọ̀ǹpútà tiwọn nìkan ni àwọn Bot ti ń ṣiṣẹ́ báyìí.",
-      onWorkspace: "Àwọn Bot kì í ṣiṣẹ́ lórí kọ̀ǹpútà àdáni èèyàn mọ́.",
       off: "Òfin náà ti wà ní pípa. Kò sí ohun tó kúrò níbi tó wà tàbí tó tún bẹ̀rẹ̀.",
       offLater:
         "Òfin náà ti wà ní pípa, àmọ́ àyípadà náà kò tíì dé ọ̀dọ̀ Hermes. Àwọn Bot rẹ kò ní gba irú iṣẹ́ bẹ́ẹ̀ títí Helpovi á fi tún kàn sí i.",
@@ -680,8 +674,6 @@ export const company: Translated = {
       inForce: "Ní ibi iṣẹ́ yìí, orí kọ̀ǹpútà tiwọn nìkan ni Bot ti ń ṣiṣẹ́.",
       open: "Wo òfin náà",
       held: "Orí kọ̀ǹpútà tiwọn nìkan ni àwọn Bot rẹ ṣì ti ń ṣiṣẹ́. Òfin ibi iṣẹ́ yìí gbà wọ́n láàyè ju bẹ́ẹ̀ lọ, àmọ́ Hermes wọn ṣì ní òfin kan tó wá láti Helpovi mìíràn, tàbí tí a kò mọ ibi tó ti wá.",
-      heldWorkspace:
-        "Àwọn Bot rẹ kò tíì lè ṣiṣẹ́ lórí kọ̀ǹpútà àdáni èèyàn. Òfin ibi iṣẹ́ yìí wà ní pípa, àmọ́ Hermes wọn ṣì ní òfin kan tó wá láti Helpovi mìíràn, tàbí tí a kò mọ ibi tó ti wá.",
       heldAdvice:
         "Má yọ ọ́ kúrò àfi tí kò bá sí ibi iṣẹ́ mìíràn tó nílò rẹ̀. Tí Helpovi mìíràn bá ṣì ń lo Hermes yìí, ó máa tún fi òfin tirẹ̀ síbẹ̀ nígbà tó bá tún bẹ̀rẹ̀.",
       lift: "Yọ òfin yẹn kúrò",
@@ -1742,12 +1734,6 @@ export const company: Translated = {
       "{{name}} dá àyè {{id}} láti máa pinnu fún {{bot}} lórí {{platform}} padà sí bó ṣe wà",
     ownComputerOn: "{{name}} ní kí Bot máa ṣiṣẹ́ lórí kọ̀ǹpútà tiwọn nìkan",
     ownComputerOff: "{{name}} tún gba Bot láàyè láti máa ṣiṣẹ́ lórí kọ̀ǹpútà mìíràn",
-    ownComputerWorkspace: "{{name}} ní kí Bot máa ṣiṣẹ́ lórí kọ̀ǹpútà ibi iṣẹ́ nìkan",
-    personComputer: {
-      allowed: "{{name}} gba {{bot}} láàyè láti máa ṣiṣẹ́ lórí kọ̀ǹpútà àdáni rẹ̀",
-      turnedOff: "{{name}} kò jẹ́ kí {{bot}} máa ṣiṣẹ́ lórí kọ̀ǹpútà àdáni rẹ̀ mọ́",
-      used: "{{bot}} lo kọ̀ǹpútà {{name}} fún àtẹ̀jíṣẹ́ kan",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} ní kí ìmúdójúìwọ̀n ààbò Helpovi máa wọ ẹ̀rọ fúnra rẹ̀",
       automaticOff: "{{name}} kò jẹ́ kí ìmúdójúìwọ̀n ààbò Helpovi máa wọ ẹ̀rọ fúnra rẹ̀ mọ́",

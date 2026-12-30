@@ -176,16 +176,6 @@ async function start(bridge: TrayBridge): Promise<void> {
     document.documentElement.dir = directionOf(state.language);
     title.textContent = t("title");
     const cards: HTMLElement[] = [];
-    if (state.working) {
-      const stop = button(
-        "stop-work",
-        "pressable min-h-8 w-full rounded-full bg-danger-soft px-3 py-1.5 text-footnote font-medium text-ink",
-        { kind: "stop-work" },
-        t("stop"),
-      );
-      const said = make("p", "text-footnote text-pretty", state.working);
-      cards.push(make("section", "card space-y-2.5 p-3", said, stop));
-    }
     for (const workspace of state.workspaces) {
       if (workspace.bots.length + workspace.more === 0) continue;
       const bots = make("ul", "", ...workspace.bots.map((bot) => botRow(workspace.id, bot)));
@@ -231,8 +221,6 @@ async function start(bridge: TrayBridge): Promise<void> {
       actions.push(button("quick-chat", main, { kind: "quick-chat" }, words, keys));
     }
     const ends = make("div", "flex flex-wrap items-center justify-between gap-1");
-    if (state.computer && !state.locked)
-      ends.append(button("computer", QUIET, { kind: "computer" }, t("computer")));
     ends.append(button("quit", `${QUIET} ms-auto`, { kind: "quit" }, t("quit")));
     actions.push(ends);
     foot.replaceChildren(...actions);

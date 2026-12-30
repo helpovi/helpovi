@@ -366,8 +366,6 @@ export const chat: Translated = {
     waitingLimit: "የሞዴሉን ገደብ በመጠበቅ ላይ · እስከ {{time}}",
     waitingBusy: "ሞዴሉ ሥራ በዝቶበታል · በ{{time}} እንደገና ይሞክራል",
   },
-  withoutComputer:
-    "መልዕክትዎ የተላከው ይህን ኮምፒውተር ሳይጨምር ነው፤ መተግበሪያው ቁልፍ ሲጫኑ ወይም ጠቅ ሲያደርጉ አላየም። ኮምፒውተሩን ጨምረው ለመላክ በመጻፊያው ውስጥ Enter ይጫኑ።",
   work: {
     thinking: "በማሰብ ላይ",
     thoughtFor: "ለ{{duration}} አስቧል",
@@ -377,7 +375,6 @@ export const chat: Translated = {
     steps_other: "{{count}} እርምጃዎች",
     showSteps: "እርምጃዎችን አሳይ",
     hideSteps: "እርምጃዎችን ደብቅ",
-    yourComputer: "በእርስዎ ኮምፒውተር ላይ",
     didntFinish: "አልተጠናቀቀም",
     thought: "ሐሳብ",
     looksAgain: "ገና አልተላከም። {{name}} ያላነበበውን እየተመለከተ ነው።",

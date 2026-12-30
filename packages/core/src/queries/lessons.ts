@@ -15,7 +15,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 
 import { asQuote, checkAttachments, fileSize, readableName, type StagedFile } from "../index.ts";
-import { stagedInput, type MarkMessage } from "../react/use-bot-chat.ts";
+import { stagedInput } from "../react/use-bot-chat.ts";
 import { useApi } from "./api.ts";
 import { errorCodeOf } from "./error-key.ts";
 import { useRefreshTopics } from "./topics.ts";
@@ -64,14 +64,12 @@ export function useTeach({
   botId,
   chat,
   gap,
-  mark,
   open,
 }: {
   botId: string | null;
   chat?: TeachingChat | undefined;
   /** What the Bot did not know and this answers. */
   gap?: LessonGap | undefined;
-  mark: MarkMessage;
   open: (botId: string, topic: string | null) => void;
 }) {
   const { t, i18n } = useTranslation();
@@ -158,7 +156,6 @@ export function useTeach({
           ...place,
           text: words,
           ...stagedInput(staged),
-          ...(await mark(place)),
         });
       return place;
     },
@@ -358,12 +355,10 @@ export function useLessonDifference(item: string, open: boolean) {
 export function useTaught({
   of,
   enabled = true,
-  mark,
   open,
 }: {
   of: { botId: string; skill: string } | { rule: string };
   enabled?: boolean;
-  mark: MarkMessage;
   open: (botId: string, topic: string | null) => void;
 }) {
   const { t } = useTranslation();
@@ -382,7 +377,6 @@ export function useTaught({
       await client.bots.send({
         ...place,
         text: t("lessons.message.again"),
-        ...(await mark(place)),
       });
       return place;
     },

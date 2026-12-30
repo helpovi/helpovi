@@ -666,10 +666,6 @@ export const company: Translated = {
       question: "Bot được làm việc trên những máy tính nào?",
       saved: "Mục này được lưu ngay, tách riêng với phần còn lại của trang.",
       choice: {
-        people: "Mọi nơi",
-        peopleName: "Mọi nơi, cả trên máy tính cá nhân của mọi người",
-        peopleFooter:
-          "Trong ứng dụng máy tính, mỗi người có thể cho Bot làm việc trên máy tính cá nhân của mình. Helpovi hỏi người đó một lần cho mỗi Bot.",
         workspace: "Không gian",
         workspaceName: "Chỉ trên máy tính của không gian làm việc",
         workspaceFooter:
@@ -689,7 +685,6 @@ export const company: Translated = {
       notMoved:
         "Không có gì được chuyển đi. Những gì đã dừng sẽ không chạy lại cho đến khi bạn thay đổi hoặc tắt quy tắc này.",
       place: "Lệnh sẽ dừng vì đang chạy ở nơi khác ({{place}}).",
-      person: "Không còn làm việc trên máy tính cá nhân của ai nữa.",
       browser: "Trình duyệt sẽ dừng vì đang chạy trên một máy tính khác.",
       paired: "Không nhận việc nữa vì ở trên một máy tính đã ghép nối.",
       pairedUnknown: "Máy tính đó không phản hồi nên chưa đếm được hết công việc.",
@@ -706,7 +701,6 @@ export const company: Translated = {
         "Kết nối ra ngoài từ máy tính này đi qua một proxy. Quy tắc này không thay đổi điều đó.",
       turnOn: "Bật",
       on: "Giờ Bot chỉ làm việc trên máy tính của mình.",
-      onWorkspace: "Giờ Bot không còn làm việc trên máy tính cá nhân của mọi người.",
       off: "Đã tắt quy tắc. Không có gì được chuyển đi hay khởi động lại.",
       offLater:
         "Đã tắt quy tắc nhưng Hermes chưa nhận thay đổi. Các Bot vẫn từ chối cho đến khi Helpovi kết nối lại được với Hermes.",
@@ -716,8 +710,6 @@ export const company: Translated = {
       inForce: "Trong không gian làm việc này, Bot chỉ làm việc trên máy tính của mình.",
       open: "Xem quy tắc",
       held: "Bot vẫn chỉ làm việc trên máy tính của mình. Quy tắc của không gian làm việc này cho phép nhiều hơn, nhưng Hermes của các Bot vẫn còn một quy tắc do một Helpovi khác đặt hoặc không rõ nguồn gốc.",
-      heldWorkspace:
-        "Bot vẫn không làm việc được trên máy tính cá nhân của mọi người. Quy tắc của không gian làm việc này đang tắt, nhưng Hermes của các Bot vẫn còn một quy tắc do một Helpovi khác đặt hoặc không rõ nguồn gốc.",
       heldAdvice:
         "Chỉ gỡ nếu không có không gian làm việc nào khác cần quy tắc đó. Helpovi nào còn dùng Hermes này sẽ đặt lại quy tắc của mình vào lần khởi động tới.",
       lift: "Gỡ quy tắc đó",
@@ -1828,13 +1820,6 @@ export const company: Translated = {
       "{{name}} đã hoàn tác thay đổi về việc {{id}} quyết định thay cho {{bot}} trên {{platform}}",
     ownComputerOn: "{{name}} đã đặt quy tắc mỗi Bot chỉ làm việc trên máy tính của chính Bot đó",
     ownComputerOff: "{{name}} đã cho phép Bot làm việc trên máy tính khác trở lại",
-    ownComputerWorkspace:
-      "{{name}} đã đặt quy tắc Bot chỉ làm việc trên máy tính của không gian làm việc",
-    personComputer: {
-      allowed: "{{name}} đã cho phép {{bot}} làm việc trên máy tính cá nhân của mình",
-      turnedOff: "{{name}} đã ngừng cho {{bot}} làm việc trên máy tính cá nhân của mình",
-      used: "{{bot}} đã dùng máy tính cá nhân của {{name}} để xử lý một tin nhắn",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} đã bật tự động cập nhật bảo mật cho Helpovi",
       automaticOff: "{{name}} đã tắt tự động cập nhật bảo mật cho Helpovi",

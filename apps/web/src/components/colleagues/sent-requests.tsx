@@ -18,7 +18,6 @@ import { Section } from "@/components/page";
 import { PersonMark } from "@/components/person-mark";
 import { useShell } from "@/components/shell/shell-context";
 import { Notice } from "@/components/states";
-import { useSentFrom } from "@/lib/sent-from";
 
 /** The person's own requests, the newest first; `open` stands open, else the newest does. */
 export function SentRequests({
@@ -65,7 +64,6 @@ function SentCard({
   const bodyId = useId();
   const { id, title, prompt, due, withdrawn, answers } = request;
   const { summary, tooLong, withdraw, writeUp, busy } = useSentRequest(request, {
-    mark: useSentFrom(),
     open: ({ botId, topic }) =>
       void navigate({ to: "/bots/$botId", params: { botId }, search: { topic } }),
   });

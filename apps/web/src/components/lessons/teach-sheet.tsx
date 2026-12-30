@@ -13,7 +13,6 @@ import { useId, useRef, useState } from "react";
 import { Sheet } from "@/components/bot-page/sheet";
 import { useShell } from "@/components/shell/shell-context";
 import { Notice } from "@/components/states";
-import { useSentFrom } from "@/lib/sent-from";
 
 /**
  * Hands a Bot something to learn from. In a chat it goes into that chat; elsewhere into a new topic
@@ -101,7 +100,6 @@ function TeachForm({
     botId,
     chat,
     gap,
-    mark: useSentFrom(),
     open: (to, topic) => {
       onDone();
       if (!chat)

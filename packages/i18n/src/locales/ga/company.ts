@@ -769,10 +769,6 @@ export const company: Translated = {
       question: "Cé na ríomhairí a bhfuil cead ag Botanna oibriú orthu?",
       saved: "Sábháiltear é seo láithreach, ar leithligh ón gcuid eile den leathanach.",
       choice: {
-        people: "Áit ar bith",
-        peopleName: "Áit ar bith, ríomhairí na ndaoine féin san áireamh",
-        peopleFooter:
-          "San aip deisce, is féidir le duine cead a thabhairt do Bhot oibriú ar ríomhaire an duine féin. Fiafraíonn Helpovi uair amháin faoi gach Bot.",
         workspace: "Spás oibre",
         workspaceName: "Ar ríomhairí an spáis oibre amháin",
         workspaceFooter:
@@ -792,7 +788,6 @@ export const company: Translated = {
       notMoved:
         "Ní bhogtar aon rud. An rud a stopann, fanann sé stoptha go dtí go n-athraíonn tú é nó go múchann tú an riail.",
       place: "Stopfaidh a chuid orduithe: ritheann siad in áit eile ({{place}}).",
-      person: "Ní oibreoidh sé ar ríomhaire duine a thuilleadh.",
       browser: "Stopfaidh a bhrabhsálaí: tá sé ag rith ar ríomhaire eile.",
       paired: "Ní ghlacfaidh sé le hobair: tá sé ar ríomhaire péireáilte.",
       pairedUnknown:
@@ -816,7 +811,6 @@ export const company: Translated = {
         "Téann gach rud a fhágann an ríomhaire seo trí sheachfhreastalaí. Ní athraíonn an riail é sin.",
       turnOn: "Cuir ar siúl",
       on: "Ní oibríonn Botanna ach ar a ríomhaire féin anois.",
-      onWorkspace: "Ní oibríonn Botanna ar ríomhairí na ndaoine féin a thuilleadh.",
       off: "Tá an riail múchta. Níor bogadh ná níor atosaíodh aon rud.",
       offLater:
         "Tá an riail múchta, ach níor ghlac Hermes leis an athrú. Leanfaidh do chuid Botanna de bheith ag diúltú go dtí go mbeidh Helpovi in ann teacht air arís.",
@@ -826,8 +820,6 @@ export const company: Translated = {
       inForce: "Ní oibríonn Botanna sa spás oibre seo ach ar a ríomhaire féin.",
       open: "Féach ar an riail",
       held: "Is ar a ríomhaire féin amháin a oibríonn do chuid Botanna fós. Ceadaíonn riail an spáis oibre seo níos mó, ach tá riail eile in Hermes na mBotanna. Tháinig sí ó Helpovi eile, nó ní fios cad as di.",
-      heldWorkspace:
-        "Ní féidir le do chuid Botanna oibriú ar ríomhairí na ndaoine féin fós. Tá riail an spáis oibre seo múchta, ach tá riail eile in Hermes na mBotanna. Tháinig sí ó Helpovi eile, nó ní fios cad as di.",
       heldAdvice:
         "Ná bain í má tá sí ag teastáil ó spás oibre eile. Má tá Helpovi eile fós ag úsáid an Hermes seo, cuirfidh sé a riail féin ar ais an chéad uair eile a thosóidh sé.",
       lift: "Bain an riail sin",
@@ -2096,14 +2088,6 @@ export const company: Translated = {
       "Chuir {{name}} ar ceal athrú ar an gcead atá ag {{id}} cinntí a dhéanamh don Bhot {{bot}} ar {{platform}}",
     ownComputerOn: "Shocraigh {{name}} nach n-oibríonn Botanna ach ar a ríomhaire féin",
     ownComputerOff: "Lig {{name}} do Bhotanna oibriú ar ríomhairí eile arís",
-    ownComputerWorkspace:
-      "Shocraigh {{name}} nach n-oibríonn Botanna ach ar ríomhairí an spáis oibre",
-    personComputer: {
-      allowed: "Thug {{name}} cead don Bhot {{bot}} oibriú ar an ríomhaire atá ag {{name}}",
-      turnedOff:
-        "Tharraing {{name}} siar an cead a bhí ag {{bot}} oibriú ar an ríomhaire atá ag {{name}}",
-      used: "D’úsáid {{bot}} an ríomhaire atá ag {{name}} chun teachtaireacht a fhreagairt",
-    },
     helpoviUpdate: {
       automaticOn: "Chuir {{name}} nuashonruithe slándála uathoibríocha Helpovi ar siúl",
       automaticOff: "Mhúch {{name}} nuashonruithe slándála uathoibríocha Helpovi",

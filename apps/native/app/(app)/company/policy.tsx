@@ -663,7 +663,7 @@ function Toggle({
   );
 }
 
-/** Whether Bots may work on people's own computers; it saves by itself, apart from the draft. */
+/** Which computers Bots may work on; it saves by itself, apart from the draft. */
 function OwnComputer({ canEdit }: { canEdit: boolean }) {
   const { t } = useTranslation();
   const rule = useOwnComputerRule();

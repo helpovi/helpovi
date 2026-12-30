@@ -136,11 +136,6 @@ export const desktop: Translated = {
     more_few: "{{count}} ďalšie",
     more_many: "{{count}} ďalšieho",
     more_other: "{{count}} ďalších",
-    computer: "Boty na tomto počítači…",
-    working_one: "Na tomto počítači beží {{count}} príkaz Bota",
-    working_few: "Na tomto počítači bežia {{count}} príkazy Botov",
-    working_many: "Na tomto počítači beží {{count}} príkazu Botov",
-    working_other: "Na tomto počítači beží {{count}} príkazov Botov",
   },
   setup: {
     title: "Ktorý Helpovi?",
@@ -243,39 +238,5 @@ export const desktop: Translated = {
     detail: "Ak to povolíte, Helpovi si to na tomto počítači pre tento pracovný priestor zapamätá.",
     allow: "Povoliť",
     refuse: "Teraz nie",
-  },
-  device: {
-    ask: "Povoliť Botovi {{name}} pracovať na tomto počítači?",
-    workspace: "Pracovný priestor: {{host}}",
-    meaning:
-      "Keď tomuto Botovi napíšete z tejto aplikácie, môže tu spúšťať príkazy a čítať, meniť aj odstraňovať vaše súbory. Čo prečíta, odíde do pracovného priestoru a do modelu umelej inteligencie, ktorý Bot používa. Helpovi sa pýta pri každom Botovi raz, a keď povolíte všetky Boty, už sa neopýta.",
-    first: "Prvý príkaz: {{command}}",
-    allow: "Povoliť",
-    allowEvery: "Povoliť všetky Boty",
-    refuse: "Nepovoliť",
-  },
-  work: {
-    title: "Boty na tomto počítači",
-    intro:
-      "Bot, ktorému ste to povolili, tu môže spúšťať príkazy, keď mu píšete z tejto aplikácie. Povolenie odvoláte vypnutím.",
-    shell:
-      "Aby mohli Boty pracovať na tomto počítači, potrebujú Git for Windows. Nainštalujte ho a potom Helpovi znova otvorte.",
-    none: "Keď bude Bot z pracovného priestoru {{host}} prvýkrát potrebovať tento počítač, Helpovi sa vás spýta. Potom sa Bot zobrazí tu.",
-    closed:
-      "Pravidlo pracovného priestoru {{host}} nedovoľuje jeho Botom pracovať na počítačoch ľudí.",
-    here: "Boty z pracovného priestoru {{host}} už na tomto počítači bežia.",
-    plain:
-      "Boty z pracovného priestoru {{host}} tu nemôžu pracovať. Jeho adresa sa začína na http, takže sa nedá overiť, ktorý počítač odpovedá. Pridajte pracovný priestor s adresou, ktorá sa začína na https.",
-    away: "{{host}} neodpovedá alebo sa tam treba znova prihlásiť, preto tu Boty odtiaľ teraz nemôžu nič robiť.",
-    unnamed: "Bot s neznámym menom",
-    every: "Všetky ostatné Boty",
-    allowed: "{{name}} môže pracovať na tomto počítači",
-    ran: "Príkazy od otvorenia Helpovi",
-    nothing: "Žiadny Bot tu nič nespustil.",
-    running: "Beží",
-    done: "Hotovo",
-    ended: "Skončilo sa s kódom {{code}}",
-    stop: "Zastaviť všetko na tomto počítači",
-    stopped: "Všetko, čo tu Boty spustili, je zastavené.",
   },
 };

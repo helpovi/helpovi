@@ -757,10 +757,6 @@ export const company: Translated = {
       question: "Fuq liema kompjuters jistgħu jaħdmu l-Bots?",
       saved: "Din l-għażla tiġi ssejvjata mill-ewwel, separata mill-bqija tal-paġna.",
       choice: {
-        people: "Kullimkien",
-        peopleName: "Kullimkien, anki fuq il-kompjuters tan-nies stess",
-        peopleFooter:
-          "Fl-app tad-desktop, persuna tista’ tħalli Bot jaħdem fuq il-kompjuter tagħha stess. Helpovi jistaqsiha darba għal kull Bot.",
         workspace: "Spazju",
         workspaceName: "Fuq il-kompjuters tal-ispazju tax-xogħol biss",
         workspaceFooter:
@@ -779,7 +775,6 @@ export const company: Translated = {
       nothing: "Ma jieqaf xejn minn dak li l-Bots tiegħek jużaw illum.",
       notMoved: "Ma jitmexxa xejn. Dak li jieqaf jibqa’ wieqaf sakemm tibdlu jew titfi r-regola.",
       place: "Il-kmandi tiegħu jieqfu: jitħaddmu x’imkien ieħor ({{place}}).",
-      person: "Ma jibqax jaħdem fuq il-kompjuter ta’ persuna.",
       browser: "Il-browser tiegħu jieqaf: jaħdem fuq kompjuter ieħor.",
       paired: "Ma jieħu l-ebda xogħol: qiegħed fuq kompjuter imqabbad.",
       pairedUnknown:
@@ -802,7 +797,6 @@ export const company: Translated = {
       proxy: "Dak li joħroġ minn dan il-kompjuter jgħaddi minn proxy. Ir-regola ma tibdilx dan.",
       turnOn: "Ixgħel",
       on: "Issa l-Bots jaħdmu biss fuq il-kompjuter tagħhom.",
-      onWorkspace: "Il-Bots ma jaħdmux iktar fuq il-kompjuters tan-nies.",
       off: "Ir-regola ntfiet. Ma tmexxa u ma rristartja xejn.",
       offLater:
         "Ir-regola ntfiet, imma l-bidla ma waslitx għand Hermes. Il-Bots tiegħek jibqgħu jirrifjutaw sakemm Helpovi jerġa’ jaqbad miegħu.",
@@ -812,8 +806,6 @@ export const company: Translated = {
       inForce: "F’dan l-ispazju tax-xogħol, il-Bots jaħdmu biss fuq il-kompjuter tagħhom.",
       open: "Ara r-regola",
       held: "Il-Bots tiegħek għadhom jaħdmu biss fuq il-kompjuter tagħhom. Ir-regola ta’ dan l-ispazju tax-xogħol tħallihom jaħdmu f’iktar postijiet, imma f’Hermes tagħhom għad hemm regola ta’ Helpovi ieħor, jew waħda li mhux magħruf minn fejn ġiet.",
-      heldWorkspace:
-        "Il-Bots tiegħek għadhom ma jistgħux jaħdmu fuq il-kompjuters tan-nies. Ir-regola ta’ dan l-ispazju tax-xogħol hija mitfija, imma f’Hermes tagħhom għad hemm regola ta’ Helpovi ieħor, jew waħda li mhux magħruf minn fejn ġiet.",
       heldAdvice:
         "Neħħiha biss jekk l-ebda spazju tax-xogħol ieħor ma għandu bżonnha. Jekk Helpovi ieħor għadu juża din l-installazzjoni ta’ Hermes, jerġa’ jpoġġi r-regola d-darba li jmiss li jibda.",
       lift: "Neħħi dik ir-regola",
@@ -2053,13 +2045,6 @@ export const company: Translated = {
       "{{name}}: bidla mreġġgħa lura f’jekk {{id}} jiddeċidix għal {{bot}} fuq {{platform}}",
     ownComputerOn: "{{name}}: il-Bots jaħdmu biss fuq il-kompjuter tagħhom",
     ownComputerOff: "{{name}}: il-Bots jistgħu jerġgħu jaħdmu fuq kompjuters oħra",
-    ownComputerWorkspace: "{{name}}: il-Bots jaħdmu biss fuq il-kompjuters tal-ispazju tax-xogħol",
-    personComputer: {
-      allowed: "{{name}}: permess lill-Bot {{bot}} biex jaħdem fuq il-kompjuter personali",
-      turnedOff:
-        "{{name}}: permess irtirat, il-Bot {{bot}} ma jistax jaħdem iktar fuq il-kompjuter personali",
-      used: "Il-Bot {{bot}} uża l-kompjuter ta’ {{name}} għal messaġġ",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}}: aġġornamenti awtomatiċi tas-sigurtà ta’ Helpovi mixgħulin",
       automaticOff: "{{name}}: aġġornamenti awtomatiċi tas-sigurtà ta’ Helpovi mitfijin",

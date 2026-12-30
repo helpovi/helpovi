@@ -10,7 +10,6 @@ import { claimsNote } from "../claims/note";
 import { cardSendsNote, routineSendsNote, type SendWork } from "./earlier-sends";
 import { requireApart } from "./apart";
 import { splitBody } from "./done-when";
-import { deviceDesk } from "../devices/desk";
 import { withOwnCheck } from "./own-check";
 import { runLine, type LineOf } from "./run-line";
 import { currentAuthority, publicationPending } from "./delivery";
@@ -194,8 +193,6 @@ const toolCall = z.discriminatedUnion("name", [
   z.object({ name: z.literal("request_scan"), args: requestScanArgs }),
   z.object({ name: z.literal("offer_settings"), args: offerSettingsArgs }),
   z.object({ name: z.literal("work_until_done"), args: untilDoneArgs }),
-  /** What the person's computer that works for the Bot now does beyond single commands. */
-  z.object({ name: z.literal("computer_access"), args: z.strictObject({}) }),
   ...memoryToolCalls,
 ]);
 type ToolCall = z.infer<typeof toolCall>;
@@ -945,8 +942,6 @@ async function runTool(
       return requestScan(await caller(), call.args);
     case "offer_settings":
       return offerSettings(await caller(), call.args);
-    case "computer_access":
-      return { ok: true, ...deviceDesk(options.db).beyond(profile) };
     case "work_until_done": {
       const asking = await caller();
       // A turn no person's own message started is refused before its conversation is looked up.

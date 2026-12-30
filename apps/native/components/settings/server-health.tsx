@@ -23,9 +23,6 @@ import { RepairProgress, useRepair } from "./hermes-offline";
 import { homeSearch } from "./model-home";
 import { Block, Folded, NoteRow, ToolText } from "./server-parts";
 
-/** A message from the phone names no computer: a Bot works only on the desktop app's. */
-const unmarked = async () => ({});
-
 /** The primary's repair and Helpovi log still work when its Hermes cannot supply a roster. */
 export const useServerHome = (home: string): ServerHome =>
   useServerHomeOf(home, useShell().roster, useHomeChoice(home));
@@ -129,7 +126,6 @@ function Problems({
     bots: useShell().roster.rows.map(({ bot }) => bot),
     issues,
     nameOf,
-    mark: unmarked,
     open: ({ botId, topic }) => go(`/bots/${botId}?topic=${encodeURIComponent(topic)}`),
   });
   const busy = fixing !== null || asking !== null || repair.running;

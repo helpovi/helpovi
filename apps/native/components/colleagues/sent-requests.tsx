@@ -16,7 +16,6 @@ import { View } from "react-native";
 
 import { Markdown } from "@/components/chat/markdown";
 import { useCopy } from "@/components/chat/use-copy";
-import { fromPhone } from "@/components/company/card-reply";
 import { PersonMark } from "@/components/marks";
 import { useShell } from "@/components/shell/shell-context";
 import { go } from "@/lib/go";
@@ -65,7 +64,6 @@ function SentCard({
   const { copied, copy } = useCopy();
   const { id, title, prompt, due, withdrawn, answers } = request;
   const { summary, tooLong, withdraw, writeUp, busy } = useSentRequest(request, {
-    mark: fromPhone,
     open: ({ botId, topic }) => {
       setWriting(false);
       go(`/bots/${botId}?topic=${encodeURIComponent(topic)}`);

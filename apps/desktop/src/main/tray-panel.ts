@@ -20,9 +20,7 @@ const workspace = z.string().max(200);
 const pressSchema: z.ZodType<TrayPress> = z.union([
   z.strictObject({ kind: z.literal("bot"), workspace, bot: botIdSchema }),
   z.strictObject({ kind: z.literal("open"), workspace: workspace.nullable() }),
-  z.strictObject({
-    kind: z.enum(["quick-chat", "computer", "stop-work", "unlock", "quit", "close"]),
-  }),
+  z.strictObject({ kind: z.enum(["quick-chat", "unlock", "quit", "close"]) }),
 ]);
 const heightSchema = z.number().int().min(1).max(20_000);
 
@@ -61,8 +59,7 @@ export class TrayPanel {
     ipcMain.on(TRAY_CHANNELS.press, (event, raw: unknown) => {
       const press = pressSchema.safeParse(raw);
       if (!this.own(event) || !press.success) return;
-      // Ending Bots' work leaves the panel open, which then shows that it ended.
-      if (press.data.kind !== "stop-work") this.close();
+      this.close();
       if (press.data.kind !== "close") options.press(press.data);
     });
   }

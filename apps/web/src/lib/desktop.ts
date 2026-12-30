@@ -31,7 +31,6 @@ import {
   type RosterState,
 } from "@helpovi/core";
 import type { RingingCall } from "@helpovi/api/schemas/calls";
-import type { SentFrom } from "@helpovi/api/schemas/devices";
 import { useTranslation } from "@helpovi/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
@@ -214,20 +213,6 @@ export interface DesktopBridge {
   onUpdate(listener: (status: UpdateStatus) => void): () => void;
   /** Asks the release channel now. */
   checkForUpdates(): Promise<void>;
-  /**
-   * What names this computer in one message to exactly this Bot and conversation (`from` of
-   * `bots.send`), given once for each press the app itself saw; null when a Bot can do nothing on
-   * this computer for it, and `missed` when only the press was missing.
-   */
-  markMessage?(place: {
-    botId: string;
-    topic: string | null;
-  }): Promise<SentFrom | { missed: true } | null>;
-  /**
-   * Opens the app's own window about Bots on this computer; the page learns nothing of it. Null on
-   * this computer's own Helpovi, whose Bots run here already.
-   */
-  readonly openComputer?: (() => void) | null;
   /**
    * Holds the screen still and has the person take and mark a part of it; the page learns only the
    * finished picture. Absent in an app from before it.

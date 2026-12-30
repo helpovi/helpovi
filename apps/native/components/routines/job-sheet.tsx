@@ -12,7 +12,6 @@ import { type ReactNode, useRef, useState } from "react";
 import { View } from "react-native";
 
 import { Markdown } from "@/components/chat/markdown";
-import { fromPhone } from "@/components/company/card-reply";
 import { useMainBot } from "@/components/company/company-plan";
 import { useBotNames } from "@/components/company/rule-change";
 import { go, type Path } from "@/lib/go";
@@ -345,7 +344,6 @@ function NotesSheet({ bots, onClose }: { bots: readonly string[]; onClose: () =>
   const [notes, setNotes] = useState("");
   const leave = useRef<((path: Path) => void) | null>(null);
   const { busy, send } = useStartedTopic({
-    mark: fromPhone,
     open: ({ botId: at, topic }) =>
       leave.current?.(`/bots/${at}?topic=${encodeURIComponent(topic)}`),
   });

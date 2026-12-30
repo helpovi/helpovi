@@ -377,8 +377,6 @@ export const chat: Translated = {
     waitingLimit: "Mudeli limiit on täis · ootab kuni {{time}}",
     waitingBusy: "Mudel on hõivatud · uus katse {{time}}",
   },
-  withoutComputer:
-    "Sõnum läks teele ilma selle arvutita, sest rakendus ei märganud klahvivajutust ega klõpsu. Et Bot saaks seda arvutit kasutada, vajuta saatmiseks sõnumiväljal klahvi Enter.",
   work: {
     thinking: "Mõtleb",
     thoughtFor: "Mõtles {{duration}}",
@@ -388,7 +386,6 @@ export const chat: Translated = {
     steps_other: "{{count}} sammu",
     showSteps: "Näita samme",
     hideSteps: "Peida sammud",
-    yourComputer: "Sinu arvutis",
     didntFinish: "Jäi pooleli",
     thought: "Mõttekäik",
     looksAgain: "Veel saatmata. {{name}} otsib, mida ta polnud lugenud.",

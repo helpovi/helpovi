@@ -383,8 +383,6 @@ export const chat: Translated = {
     waitingLimit: "Mallin käyttöraja on täynnä · jatkuu: {{time}}",
     waitingBusy: "Malli on ruuhkautunut · uusi yritys: {{time}}",
   },
-  withoutComputer:
-    "Viestisi lähti ilman tätä tietokonetta, koska sovellus ei havainnut näppäimen painallusta eikä klikkausta. Kun haluat tietokoneen mukaan, lähetä viesti painamalla viestikentässä Enter.",
   work: {
     thinking: "Miettii",
     thoughtFor: "Mietti {{duration}}",
@@ -394,7 +392,6 @@ export const chat: Translated = {
     steps_other: "{{count}} vaihetta",
     showSteps: "Näytä vaiheet",
     hideSteps: "Piilota vaiheet",
-    yourComputer: "Sinun tietokoneellasi",
     didntFinish: "Jäi kesken",
     thought: "Ajattelu",
     looksAgain: "Ei vielä lähetetty. {{name}} katsoo uudelleen sen, mitä ei ollut lukenut.",

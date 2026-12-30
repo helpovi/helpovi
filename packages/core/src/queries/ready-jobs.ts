@@ -13,7 +13,6 @@ import {
   type ReadyJob,
   type SetUpJob,
 } from "../index.ts";
-import type { MarkMessage } from "../react/use-bot-chat.ts";
 import { useApi } from "./api.ts";
 import { useCompanyZone } from "./clock.ts";
 import { useRoutineTrial } from "./routine-trials.ts";
@@ -206,10 +205,8 @@ export function useLook() {
 
 /** Opens a new topic with a Bot that starts with a message; `quoted` is material the person handed in. */
 export function useStartedTopic({
-  mark,
   open,
 }: {
-  mark: MarkMessage;
   open: (place: { botId: string; topic: string }) => void;
 }) {
   const { t } = useTranslation();
@@ -222,7 +219,6 @@ export function useStartedTopic({
       await client.bots.send({
         ...place,
         text: quoted ? [text, asQuote(quoted)].join("\n\n") : text,
-        ...(await mark(place)),
       });
       return place;
     },

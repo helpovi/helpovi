@@ -385,8 +385,6 @@ export const chat: Translated = {
     waitingLimit: "Elérte a modell limitjét · folytatás: {{time}}",
     waitingBusy: "A modell túlterhelt · újabb próba: {{time}}",
   },
-  withoutComputer:
-    "Az üzeneted elment, de a Bot most nem dolgozhat ezen a számítógépen, mert az alkalmazás nem érzékelt billentyűleütést vagy kattintást a küldéshez. Ha ezt is engednéd, nyomd meg az Enter billentyűt az üzenetmezőben.",
   work: {
     thinking: "Gondolkodik",
     thoughtFor: "Gondolkodott ({{duration}})",
@@ -396,7 +394,6 @@ export const chat: Translated = {
     steps_other: "{{count}} lépés",
     showSteps: "Lépések megjelenítése",
     hideSteps: "Lépések elrejtése",
-    yourComputer: "A számítógépeden",
     didntFinish: "Nem fejeződött be",
     thought: "Gondolatmenet",
     looksAgain: "Még nincs elküldve. {{name}} utánanéz annak, amit nem olvasott.",

@@ -72,7 +72,6 @@ A Bot's reply can carry more than text:
 - **Mail.** Give a Bot a mail address and forward it what should become work. The answer comes back in the thread, to you alone. Only mail from an address you confirmed starts anything.
 - **Meeting notes.** Send a Bot to one Google Meet call. It tells the people in the call first, and afterwards you have a summary, the decisions and tasks you can put on the board. What was said is deleted after 30 days.
 - **A computer of its own.** A desktop on the server that you can watch and take over.
-- **Your computer, if you allow it.** Through the desktop app, a Bot that only you use can work with commands and files on the computer you sit at. It asks once, you see each command and you can stop it.
 
 ## Keep it yours
 

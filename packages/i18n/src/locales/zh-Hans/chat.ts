@@ -357,8 +357,6 @@ export const chat: Translated = {
     waitingLimit: "模型已达用量上限 · {{time}} 恢复",
     waitingBusy: "模型繁忙 · {{time}} 重试",
   },
-  withoutComputer:
-    "应用没有检测到按键或点击，所以这条消息没有让 Bot 使用这台电脑。如果要使用，请在消息框中按回车键发送。",
   work: {
     thinking: "思考中",
     thoughtFor: "思考了 {{duration}}",
@@ -367,7 +365,6 @@ export const chat: Translated = {
     steps_other: "{{count}} 个步骤",
     showSteps: "显示步骤",
     hideSteps: "隐藏步骤",
-    yourComputer: "在你的电脑上",
     didntFinish: "未完成",
     thought: "思考",
     looksAgain: "还没有发送。{{name}} 正在补读之前没看过的内容。",

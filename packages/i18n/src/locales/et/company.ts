@@ -669,10 +669,6 @@ export const company: Translated = {
       question: "Millistes arvutites võivad Botid töötada?",
       saved: "See salvestatakse kohe, selle lehe muudest seadetest eraldi.",
       choice: {
-        people: "Kõikjal",
-        peopleName: "Kõikjal, ka inimeste enda arvutites",
-        peopleFooter:
-          "Töölauarakenduses saab inimene lubada Boti enda arvutisse tööle. Helpovi küsib luba iga Boti jaoks üks kord.",
         workspace: "Tööruumis",
         workspaceName: "Ainult tööruumi arvutites",
         workspaceFooter:
@@ -692,7 +688,6 @@ export const company: Translated = {
       notMoved:
         "Midagi ei kolita. Mis jääb seisma, seisab seni, kuni sa seda muudad või reegli välja lülitad.",
       place: "Käsud jäävad seisma: need töötavad mujal ({{place}}).",
-      person: "Ei tööta enam inimese enda arvutis.",
       browser: "Brauser jääb seisma: see töötab teises arvutis.",
       paired: "Ei võta tööd vastu: asub seotud arvutis.",
       pairedUnknown: "See arvuti ei vastanud, seega ei õnnestunud kogu tööd kokku lugeda.",
@@ -708,7 +703,6 @@ export const company: Translated = {
       proxy: "Sellest arvutist väljuv liiklus käib puhverserveri kaudu. Reegel seda ei muuda.",
       turnOn: "Lülita sisse",
       on: "Botid töötavad nüüd ainult oma arvutis.",
-      onWorkspace: "Botid ei tööta enam inimeste enda arvutites.",
       off: "Reegel on väljas. Midagi ei kolitud ega taaskäivitatud.",
       offLater:
         "Reegel on väljas, aga Hermes ei võtnud muudatust vastu. Kuni Helpovi saab Hermesega uuesti ühendust, järgivad Botid reeglit edasi.",
@@ -719,8 +713,6 @@ export const company: Translated = {
       inForce: "Selles tööruumis töötavad Botid ainult oma arvutis.",
       open: "Vaata reeglit",
       held: "Sinu Botid töötavad endiselt ainult oma arvutis. Selle tööruumi reegel lubab rohkem, aga Hermeses kehtib veel mõne teise Helpovi reegel või reegel, mille päritolu pole teada.",
-      heldWorkspace:
-        "Sinu Botid ei saa ikka veel inimeste enda arvutites töötada. Selle tööruumi reegel on väljas, aga Hermeses kehtib veel mõne teise Helpovi reegel või reegel, mille päritolu pole teada.",
       heldAdvice:
         "Eemalda see ainult siis, kui ükski teine tööruum seda ei vaja. Helpovi, mis seda Hermest veel kasutab, lisab oma reegli järgmisel käivitumisel uuesti.",
       lift: "Eemalda see reegel",
@@ -1829,12 +1821,6 @@ export const company: Translated = {
       "{{name}} võttis tagasi muudatuse selles, kas konto {{id}} ({{platform}}) otsustab Boti {{bot}} küsimusi",
     ownComputerOn: "{{name}} määras, et Botid töötavad ainult oma arvutis",
     ownComputerOff: "{{name}} lubas Bottidel jälle teistes arvutites töötada",
-    ownComputerWorkspace: "{{name}} määras, et Botid töötavad ainult tööruumi arvutites",
-    personComputer: {
-      allowed: "{{name}} lubas Boti {{bot}} enda arvutisse tööle",
-      turnedOff: "{{name}} võttis Botilt {{bot}} juurdepääsu enda arvutile",
-      used: "{{bot}} kasutas ühe sõnumi jaoks kasutaja {{name}} arvutit",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} lülitas sisse Helpovi automaatsed turvauuendused",
       automaticOff: "{{name}} lülitas välja Helpovi automaatsed turvauuendused",

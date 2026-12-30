@@ -25,7 +25,6 @@ import { type ReactNode, useState } from "react";
 import { View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";
-import { fromPhone } from "@/components/company/card-reply";
 import { useShell } from "@/components/shell/shell-context";
 import { go } from "@/lib/go";
 
@@ -164,7 +163,7 @@ function SheetForm({ about, children }: { about?: string; children: ReactNode })
 function AcceptSheet({ request, open, close }: SheetProps) {
   const { t } = useTranslation();
   // Kept outside the sheet, so one closed on the way and opened again starts no second chat.
-  const accept = useAcceptRequest(request, { mark: fromPhone, open: close });
+  const accept = useAcceptRequest(request, { open: close });
   return (
     <Sheet open={open} onClose={close} title={t("colleagues.accept.title")}>
       <SheetForm about={t("colleagues.accept.detail", { name: request.from.name })}>

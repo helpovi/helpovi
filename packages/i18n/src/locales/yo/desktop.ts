@@ -128,8 +128,6 @@ export const desktop: Translated = {
     count_other: "Bot {{count}} ń dúró dè ọ́",
     line: "{{name}}: {{line}}",
     more_other: "{{count}} sí i",
-    computer: "Àwọn Bot lórí kọ̀ǹpútà yìí…",
-    working_other: "Àṣẹ {{count}} láti ọ̀dọ̀ Bot ń ṣiṣẹ́ lórí kọ̀ǹpútà yìí",
   },
   setup: {
     title: "Helpovi wo?",
@@ -226,38 +224,5 @@ export const desktop: Translated = {
     detail: "Tí o bá gbà, Helpovi máa rántí rẹ̀ fún ibi iṣẹ́ yìí lórí kọ̀ǹpútà yìí.",
     allow: "Gbà á láàyè",
     refuse: "Kì í ṣe báyìí",
-  },
-  device: {
-    ask: "Ṣé kí {{name}} máa ṣiṣẹ́ lórí kọ̀ǹpútà yìí?",
-    workspace: "Ibi iṣẹ́: {{host}}",
-    meaning:
-      "Tí o bá kọ̀wé sí Bot yìí láti áàpù yìí, ó lè mú àṣẹ ṣiṣẹ́ níbí, ó sì lè ka, yí padà àti pa àwọn fáìlì rẹ rẹ́. Ohun tó bá kà máa lọ sí ibi iṣẹ́ náà àti sí módẹ́lì AI tí Bot náà ń lò. Helpovi máa béèrè lẹ́ẹ̀kan fún Bot kọ̀ọ̀kan, tàbí kò ní béèrè mọ́ tí o bá gba gbogbo Bot láàyè.",
-    first: "Àṣẹ àkọ́kọ́: {{command}}",
-    allow: "Gbà á láàyè",
-    allowEvery: "Gba gbogbo Bot láàyè",
-    refuse: "Má gbà á láàyè",
-  },
-  work: {
-    title: "Àwọn Bot lórí kọ̀ǹpútà yìí",
-    intro:
-      "Bot tí o bá gbà láàyè lè mú àṣẹ ṣiṣẹ́ níbí nígbà tí o bá kọ̀wé sí i láti inú áàpù yìí. Láti gba àyè náà padà, pa bọ́tìnì rẹ̀.",
-    shell:
-      "Bot nílò Git for Windows láti ṣiṣẹ́ lórí kọ̀ǹpútà yìí. Fi í sórí ẹ̀rọ, kí o sì tún Helpovi ṣí.",
-    none: "Helpovi máa béèrè lọ́wọ́ rẹ nígbà àkọ́kọ́ tí Bot {{host}} kan bá nílò kọ̀ǹpútà yìí. Lẹ́yìn náà, Bot náà máa hàn níbí.",
-    closed: "Òfin {{host}} kò gba àwọn Bot rẹ̀ láàyè láti ṣiṣẹ́ lórí kọ̀ǹpútà àdáni èèyàn.",
-    here: "Orí kọ̀ǹpútà yìí gan-an ni àwọn Bot {{host}} ti ń ṣiṣẹ́.",
-    plain:
-      "Àwọn Bot {{host}} kò lè ṣiṣẹ́ níbí, nítorí pé àdírẹ́sì rẹ̀ bẹ̀rẹ̀ pẹ̀lú http, èyí tí kì í jẹ́ kó dájú pé kọ̀ǹpútà tó yẹ ló ń dáhùn. Lo àdírẹ́sì tó bẹ̀rẹ̀ pẹ̀lú https láti fi ibi iṣẹ́ náà kún un.",
-    away: "{{host}} kò dáhùn tàbí o ti jáde nínú àkáǹtì rẹ, nítorí náà àwọn Bot rẹ̀ kò lè ṣe nǹkan kan níbí báyìí.",
-    unnamed: "Bot tí a kò mọ orúkọ rẹ̀",
-    every: "Gbogbo Bot yòókù",
-    allowed: "{{name}} lè ṣiṣẹ́ lórí kọ̀ǹpútà yìí",
-    ran: "Àṣẹ tó ti ṣiṣẹ́ láti ìgbà tí Helpovi ti ṣí",
-    nothing: "Kò tíì sí Bot tó mú àṣẹ ṣiṣẹ́ níbí.",
-    running: "Ń ṣiṣẹ́",
-    done: "Ó ti parí",
-    ended: "Ó parí pẹ̀lú kóòdù {{code}}",
-    stop: "Dá gbogbo àṣẹ Bot dúró lórí kọ̀ǹpútà yìí",
-    stopped: "Gbogbo ohun tí Bot ń ṣe níbí ti dúró.",
   },
 };

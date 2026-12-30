@@ -132,9 +132,6 @@ export const desktop = {
     line: "{{name}}: {{line}}",
     more_one: "{{count}} more",
     more_other: "{{count}} more",
-    computer: "Bots on this computer…",
-    working_one: "{{count}} command of a Bot is running on this computer",
-    working_other: "{{count}} commands of Bots are running on this computer",
   },
   setup: {
     title: "Which Helpovi?",
@@ -234,51 +231,5 @@ export const desktop = {
     detail: "Helpovi remembers a yes for this workspace on this computer.",
     allow: "Allow",
     refuse: "Not now",
-  },
-  /** The question before a Bot may work on this computer. */
-  device: {
-    ask: "Let {{name}} work on this computer?",
-    workspace: "Workspace: {{host}}",
-    meaning:
-      "When you write to this Bot from this app, it can run commands here and read, change and delete your files. What it reads goes to the workspace and to the AI model the Bot uses. Helpovi asks once for each Bot, or never again if you allow every Bot.",
-    first: "First command: {{command}}",
-    allow: "Allow",
-    allowEvery: "Allow every Bot",
-    refuse: "Don't allow",
-  },
-  work: {
-    title: "Bots on this computer",
-    intro:
-      "Choose what each Bot may do on this computer. You can change it here at any time, and one press below stops everything Bots run here.",
-    shell:
-      "Bots need Git for Windows to work on this computer. Install it, then open Helpovi again.",
-    none: "Helpovi asks you the first time a Bot of {{host}} needs this computer. The Bot is listed here after that.",
-    closed: "The rule of {{host}} keeps its Bots off people's computers.",
-    here: "The Bots of {{host}} already run on this computer.",
-    plain:
-      "Bots of {{host}} can't work here, because its address starts with http and does not prove which computer answers. Add the workspace with an address that starts with https.",
-    away: "{{host}} does not answer or you are signed out, so its Bots can do nothing here now.",
-    unnamed: "Bot with an unknown name",
-    every: "Every other Bot",
-    allowed: "{{name}} may work on this computer",
-    access: "What {{name}} may do on this computer",
-    choiceOff: "Off",
-    choiceLimited: "Commands",
-    choiceFull: "Full access",
-    meansOff: "Does nothing on this computer.",
-    meansLimited:
-      "Runs commands and reads and writes files here while it answers a message you sent from this app. What it starts ends with the command.",
-    meansFull:
-      "Also works here when you write to it from your phone or a browser, as long as this app is open. It can keep programs running, let its helpers work here, and see and use your screen. This stays on until you change it here.",
-    meansNoKeeping: "On Windows a Bot cannot yet keep a program running or use the screen.",
-    meansNoScreen:
-      "To see and use the screen, a Bot needs the program cua-driver on this computer. Ask the Bot to set it up.",
-    ran: "Commands since Helpovi opened",
-    nothing: "No Bot has run anything here.",
-    running: "Running",
-    done: "Done",
-    ended: "Ended with code {{code}}",
-    stop: "Stop everything on this computer",
-    stopped: "Everything Bots were running here was stopped.",
   },
 } as const;

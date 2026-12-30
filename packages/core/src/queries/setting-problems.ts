@@ -5,7 +5,6 @@ import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
-import type { MarkMessage } from "../react/use-bot-chat.ts";
 import { useApi } from "./api.ts";
 import { useStartedTopic } from "./ready-jobs.ts";
 
@@ -57,7 +56,6 @@ export function useProblemActions({
   bots,
   issues,
   nameOf,
-  mark,
   open,
 }: {
   home: string;
@@ -65,7 +63,6 @@ export function useProblemActions({
   bots: readonly Bot[];
   issues: readonly Problem[];
   nameOf: (botId: string) => string;
-  mark: MarkMessage;
   open: (place: { botId: string; topic: string }) => void;
 }) {
   const { t } = useTranslation();
@@ -103,7 +100,7 @@ export function useProblemActions({
     },
   });
 
-  const chat = useStartedTopic({ mark, open });
+  const chat = useStartedTopic({ open });
   const [asked, setAsked] = useState<Problem | null>(null);
   const ask = (problem: Problem) => {
     if (!main) return;

@@ -665,10 +665,6 @@ export const company: Translated = {
       question: "Bot wanaweza kufanya kazi kwenye kompyuta zipi?",
       saved: "Chaguo hili huhifadhiwa papo hapo, bila kusubiri sehemu nyingine za ukurasa.",
       choice: {
-        people: "Popote",
-        peopleName: "Popote, hata kwenye kompyuta binafsi za watu",
-        peopleFooter:
-          "Kwenye programu ya kompyuta, mtu anaweza kumruhusu Bot afanye kazi kwenye kompyuta yake binafsi. Helpovi humuuliza mara moja tu kwa kila Bot.",
         workspace: "Eneo la kazi",
         workspaceName: "Kwenye kompyuta za eneo la kazi tu",
         workspaceFooter:
@@ -688,7 +684,6 @@ export const company: Translated = {
       notMoved:
         "Hakuna kinachohamishwa. Kilichosimama hubaki hivyo hadi ukibadilishe au uzime kanuni hii.",
       place: "Amri zake zitasimama: zinaendeshwa kwingine ({{place}}).",
-      person: "Hatafanya kazi tena kwenye kompyuta binafsi ya mtu.",
       browser: "Kivinjari chake kitasimama: kiko kwenye kompyuta nyingine.",
       paired: "Hatapokea kazi: yuko kwenye kompyuta iliyooanishwa.",
       pairedUnknown: "Kompyuta hiyo haikujibu, kwa hiyo kazi zake hazikuhesabiwa zote.",
@@ -704,7 +699,6 @@ export const company: Translated = {
       proxy: "Kinachotoka kwenye kompyuta hii hupitia proxy. Kanuni hii haibadilishi hilo.",
       turnOn: "Washa",
       on: "Sasa kila Bot anafanya kazi kwenye kompyuta yake tu.",
-      onWorkspace: "Bot hawafanyi kazi tena kwenye kompyuta binafsi za watu.",
       off: "Kanuni imezimwa. Hakuna kilichohamishwa wala kuanzishwa upya.",
       offLater:
         "Kanuni imezimwa, lakini Hermes haikupokea badiliko. Bot wako wataendelea kukataa hadi Helpovi iifikie tena.",
@@ -714,8 +708,6 @@ export const company: Translated = {
       inForce: "Kwenye eneo hili la kazi, kila Bot hufanya kazi kwenye kompyuta yake tu.",
       open: "Angalia kanuni",
       held: "Bot wako bado wanafanya kazi kwenye kompyuta zao tu. Kanuni ya eneo hili la kazi inaruhusu zaidi ya hapo, lakini Hermes ya Bot wako bado ina kanuni ya Helpovi nyingine, au isiyojulikana ilikotoka.",
-      heldWorkspace:
-        "Bot wako bado hawawezi kufanya kazi kwenye kompyuta binafsi za watu. Kanuni ya eneo hili la kazi imezimwa, lakini Hermes ya Bot wako bado ina kanuni ya Helpovi nyingine, au isiyojulikana ilikotoka.",
       heldAdvice:
         "Iondoe tu ikiwa hakuna eneo lingine la kazi linaloihitaji. Kama kuna Helpovi nyingine inayoendelea kutumia Hermes hii, itaweka kanuni yake tena itakapoanzishwa upya.",
       lift: "Ondoa kanuni hiyo",
@@ -1837,13 +1829,6 @@ export const company: Translated = {
       "{{name}} alitendua badiliko la ruhusa ya {{id}} kuamua kwa niaba ya {{bot}} kwenye {{platform}}",
     ownComputerOn: "{{name}} aliweka kanuni kuwa kila Bot afanye kazi kwenye kompyuta yake tu",
     ownComputerOff: "{{name}} aliwaruhusu tena Bot kufanya kazi kwenye kompyuta nyingine",
-    ownComputerWorkspace:
-      "{{name}} aliweka kanuni kuwa Bot wafanye kazi kwenye kompyuta za eneo la kazi tu",
-    personComputer: {
-      allowed: "{{name}} alimruhusu {{bot}} kufanya kazi kwenye kompyuta yake binafsi",
-      turnedOff: "{{name}} alimzuia {{bot}} kufanya kazi kwenye kompyuta yake binafsi",
-      used: "{{bot}} alitumia kompyuta ya {{name}} kwa ajili ya ujumbe",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} aliwasha masasisho ya usalama ya kiotomatiki ya Helpovi",
       automaticOff: "{{name}} alizima masasisho ya usalama ya kiotomatiki ya Helpovi",

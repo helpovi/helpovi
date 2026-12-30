@@ -52,62 +52,35 @@ class WorkPlaceTest(unittest.TestCase):
 
         return profile_config_scope(self.root, launch_home=self.root.parent)
 
-    def test_without_the_rule_nothing_is_refused_and_what_cannot_be_read_is(self):
-        for off in ('{"value": "people"}', None):
+    def test_without_the_rule_only_a_persons_device_is_refused_and_what_cannot_be_read_is(self):
+        from agent.delegation_context import delegated_child_context
+
+        for off in ('{"value": "workspace"}', None):
             self.rule(off) if off else (self.root / "helpovi" / work_place.RULE_FILE).unlink()
-            self.assertIsNone(self.refusal("terminal", {"command": "ls", "device": "build-box"}, "ssh"))
-            self.assertIsNone(self.refusal("terminal", {"command": "ls", "device": "user"}))
-            kept = {"command": "serve", "device": "user", "background": True}
-            self.assertEqual(self.refusal("terminal", kept), work_place.NO_BACKGROUND)
-            self.assertIsNone(self.refusal("terminal", {**kept, "device": "agent"}))
+            for tool, args, place in (
+                ("terminal", {"command": "ls"}, "ssh"),
+                ("terminal", {"command": "ls", "device": "build-box"}, "ssh"),
+                ("terminal", {"command": "serve", "device": "agent", "background": True}, "local"),
+                ("web_extract", {}, "local"),
+            ):
+                self.assertIsNone(self.refusal(tool, args, place), tool)
+            # A helper another turn started has the Bot's own computer as the Bot has it.
+            with delegated_child_context("child"):
+                self.assertIsNone(self.refusal("terminal", {"command": "serve", "background": True}))
         for broken in ("", "[]", '{"value": "elsewhere"}'):
             self.rule(broken)
             self.assertEqual(self.refusal("read_file", {"path": "a"}), work_place.UNREADABLE)
             self.assertIsNone(self.refusal("web_search", {"query": "a"}))
 
-    def test_a_helper_gets_no_persons_computer_and_keeps_the_bots_own(self):
-        from agent.delegation_context import delegated_child_context
-
-        self.rule('{"value": "people"}')
-        with delegated_child_context("child"):
-            for tool in ("terminal", "read_file", "write_file", "patch", "search_files"):
-                self.assertEqual(self.refusal(tool, {"device": "user"}), work_place.NO_HELPER, tool)
-                self.assertIsNone(self.refusal(tool, {"device": "agent"}), tool)
-        self.assertIsNone(self.refusal("terminal", {"command": "ls", "device": "user"}))
-
-    def test_full_access_on_the_persons_computer_lets_a_helper_and_a_background_command_through(self):
-        from agent.delegation_context import delegated_child_context
-
-        self.rule('{"value": "people"}')
-        kept = {"command": "serve", "device": "user", "background": True}
-
-        def refusal(args, said):
-            verdict = work_place.check(self.root, "terminal", args, "task", access=lambda _root: said)
-            return verdict and verdict["message"]
-
-        self.assertIsNone(refusal(kept, {"ok": True, "full": True, "background": True}))
-        # Full access on a computer that cannot end what a command leaves running.
-        self.assertEqual(refusal(kept, {"ok": True, "full": True, "background": False}), work_place.NO_KEEPING)
-        self.assertEqual(refusal(kept, {}), work_place.NO_BACKGROUND)
-        with delegated_child_context("child"):
-            self.assertIsNone(refusal({"command": "ls", "device": "user"}, {"full": True, "background": True}))
-            self.assertEqual(refusal({"command": "ls", "device": "user"}, {"full": False}), work_place.NO_HELPER)
-        # An unreachable server says nothing, which refuses as before.
-        self.assertEqual(work_place.beyond(self.root), {})
-        for rule in ("workspace", "one"):
-            self.rule(json.dumps({"value": rule}))
-            self.assertIn("rule", refusal(kept, {"full": True, "background": True}))
-
-    def test_the_workspaces_computers_only_refuses_a_persons_own_and_nothing_else(self):
+    def test_a_persons_own_device_is_refused_whatever_the_rule_is(self):
+        for rule in ('{"value": "workspace"}', '{"value": "one"}', "", None):
+            self.rule(rule) if rule is not None else (self.root / "helpovi" / work_place.RULE_FILE).unlink()
+            for tool in ("terminal", "read_file", "write_file", "patch", "search_files", "computer_use"):
+                self.assertEqual(self.refusal(tool, {"device": "user"}), work_place.NO_DEVICE, tool)
         self.rule('{"value": "workspace"}')
-        for tool in ("terminal", "read_file", "write_file", "patch", "search_files", "computer_use"):
-            self.assertIn("person's computer", self.refusal(tool, {"device": "user"}) or "", tool)
-        for tool, args, place in (
-            ("terminal", {"command": "ls"}, "ssh"),
-            ("terminal", {"command": "ls", "device": "build-box"}, "local"),
-            ("web_extract", {}, "local"),
-        ):
-            self.assertIsNone(self.refusal(tool, args, place), tool)
+        with mock.patch.object(module("arguments"), "as_run", side_effect=RuntimeError("moved")):
+            self.assertEqual(self.refusal("terminal", {"device": "user"}), work_place.NO_DEVICE)
+            self.assertIsNone(self.refusal("terminal", {"command": "ls"}))
 
     def test_the_bots_own_computer_stays_open(self):
         for tool, args in (
@@ -122,8 +95,7 @@ class WorkPlaceTest(unittest.TestCase):
 
     def test_another_computer_named_in_the_call_is_refused(self):
         for tool in ("terminal", "read_file", "write_file", "patch", "search_files", "computer_use"):
-            for device in ("user", "build-box"):
-                self.assertIn("names another computer", self.refusal(tool, {"device": device}) or "", tool)
+            self.assertIn("names another computer", self.refusal(tool, {"device": "build-box"}) or "", tool)
 
     def test_another_place_for_commands_is_refused_except_to_end_what_runs_there(self):
         for place in ("ssh", "modal", "daytona", "vercel_sandbox", "a-plugins-own"):
@@ -201,8 +173,6 @@ class WorkPlaceTest(unittest.TestCase):
             self.assertIn(work_place.TOLD, first["context"])
             self.assertIsNone(work_place.tell(conversation_history=held))
             self.rule('{"value": "workspace"}')
-            self.assertIn(work_place.TOLD_WORKSPACE, work_place.tell(conversation_history=held)["context"])
-            self.rule('{"value": "people"}')
             self.assertIn(work_place.LIFTED, work_place.tell(conversation_history=held)["context"])
             self.assertIsNone(work_place.tell(conversation_history=[]))
 

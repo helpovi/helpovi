@@ -19,7 +19,6 @@ import {
   type Brought,
   type Unticked,
 } from "../index.ts";
-import type { MarkMessage } from "../react/use-bot-chat.ts";
 import { useApi } from "./api.ts";
 import { useRefreshTopics } from "./topics.ts";
 
@@ -82,16 +81,10 @@ export function useBroughtWords() {
 /**
  * Bringing over what another assistant knows: its answer is read into lines, each line is ticked,
  * edited or left out, and one press keeps the ticked ones or takes the last import back. Nothing
- * leaves the page before that. `mark` names the device in a message, and `open` gets the topic in
- * which a Bot sorts what could not be read here.
+ * leaves the page before that. `open` gets the topic in which a Bot sorts what could not be read
+ * here.
  */
-export function useBringOver({
-  mark,
-  open,
-}: {
-  mark: MarkMessage;
-  open: (botId: string, topic: string) => void;
-}) {
+export function useBringOver({ open }: { open: (botId: string, topic: string) => void }) {
   const { t } = useTranslation();
   const { client, orpc, tell } = useApi();
   const queryClient = useQueryClient();
@@ -322,7 +315,6 @@ export function useBringOver({
         ...place,
         // The quote keeps the other assistant's words apart from the person's own.
         text: [t("bringOver.sortMessage"), asQuote(maskSecrets(given))].join("\n\n"),
-        ...(await mark(place)),
       });
       return place;
     },

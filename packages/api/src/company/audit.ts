@@ -74,8 +74,6 @@ import { restoreViewIn, ViewNotFound } from "./views";
 import { ruleValuesSchema } from "../schemas/rules";
 import { restoreRuleIn, RULE_SUBJECT, RuleNotFound, type RuleEffects } from "./rules";
 import { entryMoment, recordChange, type Actor } from "@helpovi/db/audit";
-import { PERSON_COMPUTER } from "../devices/record";
-import { personComputerKind } from "../schemas/devices";
 import { editedFields, ROUTINE_EDIT, routineEditSchema } from "./routine-edits";
 import { archivedCardsValue, CARDS_ARCHIVED } from "./finished-cards";
 import { NEVER_RULE, neverValues } from "./never-file";
@@ -142,7 +140,7 @@ const accountOpen = (value: unknown) => accountValuesSchema.catch({ open: true }
 const linkValues = z.object({ allowed: z.boolean() });
 const settingValue = (value: unknown) => settingRecordSchema.safeParse(value).data?.value ?? null;
 const workPlaceOf = (value: unknown): WorkPlaceValue =>
-  z.object({ value: workPlaceValueSchema }).catch({ value: "people" }).parse(value).value;
+  z.object({ value: workPlaceValueSchema }).catch({ value: "workspace" }).parse(value).value;
 export const channelOwnerValues = (value: unknown) =>
   channelOwnerValuesSchema.catch({ named: false, account: null }).parse(value);
 
@@ -571,7 +569,7 @@ export async function listAudit(
       }
       case WORK_PLACE: {
         const [before, after] = [workPlaceOf(entry.before), workPlaceOf(entry.after)];
-        // Every step to a stricter rule has its own page; undo only turns one off that was turned on.
+        // Undo only turns off a rule that was turned on.
         return {
           ...base,
           undoable: base.undoable && turnedOn(before, after),
@@ -587,15 +585,6 @@ export async function listAudit(
           undoable: false,
           subject: HELPOVI_UPDATE,
           change: updateChangeSchema.parse(entry.after),
-        };
-      case PERSON_COMPUTER:
-        // Only the person changes this, on that computer.
-        return {
-          ...base,
-          undoable: false,
-          subject: PERSON_COMPUTER,
-          botId: entry.subjectId,
-          kind: personComputerKind.parse(z.object({ kind: z.unknown() }).parse(entry.after).kind),
         };
       case "instructions":
         return {
@@ -909,7 +898,6 @@ export async function undoChange(db: Database, actor: Actor, id: string): Promis
           RESTORED_SENDERS,
           ANSWER_SUBJECT,
           WORK_PLACE,
-          PERSON_COMPUTER,
           HELPOVI_UPDATE,
         ].includes(entry.subject)
       )
@@ -1302,9 +1290,8 @@ export async function pausedRoutine(
   return { ...routineOf(entry.subjectId), name };
 }
 
-/** Undoing one strict rule set over another would set the other without the look at what it stops. */
 const turnedOn = (before: WorkPlaceValue, after: WorkPlaceValue) =>
-  before === "people" && after !== "people";
+  before === "workspace" && after === "one";
 
 /** Whether `id` turned on a rule on where Bots work, which its undo turns off. */
 export async function turnedOnWorkPlace(

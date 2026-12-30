@@ -379,8 +379,6 @@ export const chat: Translated = {
     waitingLimit: "Modellens grænse er nået · venter til {{time}}",
     waitingBusy: "Modellen har travlt · næste forsøg: {{time}}",
   },
-  withoutComputer:
-    "Beskeden blev sendt uden adgang til denne computer, fordi appen ikke registrerede et tastetryk eller klik. Tryk på Enter i skrivefeltet for at sende med adgang.",
   work: {
     thinking: "Tænker",
     thoughtFor: "Tænkte i {{duration}}",
@@ -390,7 +388,6 @@ export const chat: Translated = {
     steps_other: "{{count}} trin",
     showSteps: "Vis trin",
     hideSteps: "Skjul trin",
-    yourComputer: "På din computer",
     didntFinish: "Blev ikke færdig",
     thought: "Tænkning",
     looksAgain: "Ikke sendt endnu. {{name}} slår det op, der ikke var læst.",

@@ -727,10 +727,6 @@ export const company: Translated = {
       question: "Na jakich komputerach mogą pracować Boty?",
       saved: "Ten wybór zapisuje się od razu, niezależnie od reszty tej strony.",
       choice: {
-        people: "Wszędzie",
-        peopleName: "Wszędzie, także na komputerach ludzi",
-        peopleFooter:
-          "W aplikacji na komputer każda osoba może udostępnić Botowi swój komputer do pracy. Helpovi pyta ją o zgodę raz dla każdego Bota.",
         workspace: "Obszar",
         workspaceName: "Tylko na komputerach obszaru roboczego",
         workspaceFooter:
@@ -750,7 +746,6 @@ export const company: Translated = {
       notMoved:
         "Nic nie zostanie przeniesione. To, co przestanie działać, nie ruszy, dopóki tego nie zmienisz albo nie wyłączysz tej zasady.",
       place: "Polecenia przestaną działać, bo uruchamiają się gdzie indziej ({{place}}).",
-      person: "Przestanie pracować na komputerze człowieka.",
       browser: "Przeglądarka przestanie działać, bo jest na innym komputerze.",
       paired: "Nie przyjmie pracy, bo działa na sparowanym komputerze.",
       pairedUnknown:
@@ -771,7 +766,6 @@ export const company: Translated = {
       proxy: "Ruch wychodzący z tego komputera przechodzi przez proxy. Ta zasada tego nie zmienia.",
       turnOn: "Włącz",
       on: "Boty pracują teraz tylko na swoim komputerze.",
-      onWorkspace: "Boty nie pracują już na komputerach ludzi.",
       off: "Zasada jest wyłączona. Niczego nie przeniesiono ani nie uruchomiono ponownie.",
       offLater:
         "Zasada jest wyłączona, ale Hermes nie przyjął zmiany. Twoje Boty będą nadal odmawiać, dopóki Helpovi znów się z nim nie połączy.",
@@ -782,8 +776,6 @@ export const company: Translated = {
       inForce: "W tym obszarze roboczym Boty pracują tylko na swoim komputerze.",
       open: "Zobacz zasadę",
       held: "Twoje Boty nadal pracują tylko na swoim komputerze. Zasada tego obszaru roboczego pozwala na więcej, ale w ich Hermesie wciąż jest zasada z innej instalacji Helpovi albo taka, której pochodzenia nie da się ustalić.",
-      heldWorkspace:
-        "Twoje Boty nadal nie mogą pracować na komputerach ludzi. Zasada tego obszaru roboczego jest wyłączona, ale w ich Hermesie wciąż jest zasada z innej instalacji Helpovi albo taka, której pochodzenia nie da się ustalić.",
       heldAdvice:
         "Usuń ją tylko wtedy, gdy nie potrzebuje jej żaden inny obszar roboczy. Jeśli inna instalacja Helpovi nadal korzysta z tego Hermesa, przy następnym uruchomieniu przywróci swoją zasadę.",
       lift: "Usuń tę zasadę",
@@ -1971,12 +1963,6 @@ export const company: Translated = {
       "{{name}} cofa zmianę tego, kto decyduje w sprawach Bota {{bot}} przez {{platform}}: {{id}}",
     ownComputerOn: "{{name}} ogranicza pracę Botów do ich własnego komputera",
     ownComputerOff: "{{name}} znów pozwala Botom pracować na innych komputerach",
-    ownComputerWorkspace: "{{name}} ogranicza pracę Botów do komputerów obszaru roboczego",
-    personComputer: {
-      allowed: "{{name}} udostępnia swój komputer Botowi {{bot}}",
-      turnedOff: "{{name}} nie udostępnia już swojego komputera Botowi {{bot}}",
-      used: "{{bot}} pracuje nad wiadomością na komputerze, który udostępnia {{name}}",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} włącza automatyczne aktualizacje zabezpieczeń Helpovi",
       automaticOff: "{{name}} wyłącza automatyczne aktualizacje zabezpieczeń Helpovi",

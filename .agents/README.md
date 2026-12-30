@@ -79,7 +79,7 @@ Each record appears once, with the area whose reference owns it. `pnpm ctx adr <
 | [ADR-028](skills/helpovi/decisions/028-company-apps-in-isolated-frames.md) | Company apps in isolated frames | Accepted | [security](skills/helpovi/references/security.md) |
 | [ADR-029](skills/helpovi/decisions/029-access-to-each-bot-per-person.md) | Each person is given each Bot by an owner | Accepted | [security](skills/helpovi/references/security.md) |
 | [ADR-030](skills/helpovi/decisions/030-working-rules-for-everyone-a-team-or-a-person.md) | Working rules for everyone, a team or a person | Accepted | [architecture](skills/helpovi/references/architecture.md) |
-| [ADR-031](skills/helpovi/decisions/031-a-bot-on-the-persons-computer.md) | A Bot works on a person's computer through the desktop app | Accepted | [security](skills/helpovi/references/security.md) |
+| [ADR-031](skills/helpovi/decisions/031-bots-work-only-on-the-workspaces-computers.md) | Bots work only on the workspace's computers | Accepted | [security](skills/helpovi/references/security.md) |
 | [ADR-032](skills/helpovi/decisions/032-the-browser-runs-where-the-person-chose.md) | The browser runs where the person chose | Proposed | [desktop](skills/helpovi/references/desktop.md) |
 | [ADR-033](skills/helpovi/decisions/033-the-phone-app-takes-its-code-from-the-server.md) | The phone app takes its code from the company's server | Accepted | [mobile](skills/helpovi/references/mobile.md) |
 | [ADR-034](skills/helpovi/decisions/034-outside-assistants-act-as-the-person-who-agreed.md) | Outside assistants act through MCP as the person who agreed | Accepted | [security](skills/helpovi/references/security.md) |
@@ -111,14 +111,14 @@ A domain decision adds to the shared Hermes, client and verification constraints
 | Database schema and company records | ADR-004; ADR-005; ADR-011; ADR-024 |
 | Sign-in, sign-up, invitations, sessions, devices and pairing | ADR-012; ADR-013; ADR-023 |
 | Outside assistants: the MCP endpoint, its authorization, its tools and the consent page | ADR-010; ADR-012; ADR-029; ADR-034 |
-| Where Bots may work: this computer, paired machines, a person's computer | ADR-005; ADR-029; ADR-031; ADR-032 |
+| Where Bots may work: this computer, paired machines, never a person's own device | ADR-005; ADR-029; ADR-031; ADR-032 |
 | Remote access, the tunnel and exposed ports | ADR-005; ADR-013 |
 | Web routes, tokens, the Bot face and copy | ADR-014; ADR-015; ADR-016; ADR-050 |
 | Bot output: Markdown, maths, diagrams, previews, views | ADR-025 |
 | Company apps: publishing, the app frame and its bridge, app records | ADR-004; ADR-025; ADR-028 |
 | Accessibility of web, native and desktop surfaces | ADR-050 |
 | Native screens, push and on-device storage | ADR-017; ADR-018; ADR-019; ADR-033 |
-| Desktop shell | ADR-005; ADR-014; ADR-020; ADR-031; ADR-032 |
+| Desktop shell | ADR-005; ADR-014; ADR-020; ADR-032 |
 | Installer, release, npm name, license and telemetry | ADR-005; ADR-021; ADR-022; ADR-033 |
 | Agent instructions, procedures, decisions and work records | ADR-040 |
 | Proof, tests, validators and dead-code removal | ADR-041 |

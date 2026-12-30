@@ -18,7 +18,6 @@ import { invitationsRouter } from "./invitations";
 import { peopleRouter } from "./people";
 import { memoryRouter } from "./memory";
 import { passwordsRouter } from "./passwords";
-import { devicesRouter } from "./devices";
 import { documentsRouter } from "./documents";
 import { draftsRouter } from "./drafts";
 import { putOffRouter } from "./put-off";
@@ -152,7 +151,6 @@ const shared = {
   channelChats: channelChatsRouter,
   ownerReads: ownerReadsRouter,
   computer: computerRouter,
-  devices: devicesRouter,
 };
 const work = {
   notifications: notificationsRouter,

@@ -148,7 +148,6 @@ import {
   windowOpen,
   type Origins,
 } from "./navigation.ts";
-import { followDevices, type Devices } from "./device/index.ts";
 import { appName, localHome, quickChatShortcut, showScreenShortcut } from "./identity.ts";
 import { InstallSession, runFlow } from "./installer.ts";
 import { NewWindows } from "./new-windows.ts";
@@ -258,11 +257,8 @@ let loginItem: LoginItem | null = null;
 let tray: Tray | null = null;
 /** The count the tray's image shows. Linux's tray logs a GTK warning for every new image. */
 let trayShows = 0;
-let trayWorks = false;
 /** What the menu bar icon opens on a Mac; elsewhere the tray has its menu. */
 let trayPanel: TrayPanel | null = null;
-/** Bots' work on this computer, once the menus stand. */
-let devices: Devices | null = null;
 let quitting = false;
 let ready = false;
 let pendingLink: string | null = null;
@@ -772,8 +768,6 @@ async function verifyPerson(): Promise<boolean> {
 
 /** Signs this app out of every company and closes what shows one, leaving the companies in the app. */
 async function forgetSignIns(): Promise<void> {
-  // First, so that no Bot's command runs on while the sessions are cleared.
-  devices?.stopEverything();
   settings.update({
     companies: companies().map((company) => {
       const left = { ...company };
@@ -792,7 +786,6 @@ async function forgetSignIns(): Promise<void> {
       await session.fromPartition(partitionOf(id)).clearData();
     }),
   );
-  devices?.forget();
 }
 
 const lock = new AppLock({
@@ -1405,7 +1398,6 @@ async function showAbout(): Promise<void> {
   quitting = true;
   for (const slot of slots.values()) if (live(slot)) keepFollow(slot);
   for (const install of installs.values()) install.cancel();
-  devices?.stopEverything();
   graphics.drawNormally();
 }
 
@@ -2004,11 +1996,6 @@ function listen(): void {
     if (actor) openChatWindow(actor.id, raw);
   });
 
-  // The page may ask for the app's own window about Bots on this computer, and learns nothing of it.
-  ipcMain.on(CHANNELS.openComputer, (event) => {
-    if (anyActorOf(event)) devices?.open();
-  });
-
   // The page gets the finished picture alone, for a press of the person this process saw itself.
   ipcMain.handle(CHANNELS.showScreen, (event): ScreenAnswer | Promise<ScreenAnswer> =>
     anyActorOf(event) && takePress(event.sender, OPEN_WITHIN_MS) ? screens.take() : CANCELLED,
@@ -2340,22 +2327,6 @@ function listen(): void {
 
 function showMenus(): void {
   const front = frontCompany(settings.read());
-  devices = followDevices(companies(), {
-    session: (id) => session.fromPartition(partitionOf(id)),
-    pageOf: anyActorOf,
-    windowOf: (contents) => {
-      const holder = holderOf(contents);
-      return holder && inView(holder) && !lock.locked ? holder.window : null;
-    },
-    strings: () => strings,
-    directory: __dirname,
-    look: () => ({
-      backgroundColor: windowBackground(nativeTheme.shouldUseDarkColors),
-      ...(isMac ? {} : { icon: windowIcon() }),
-    }),
-    changed: showAttention,
-    helpoviHomes: [localHome(true), localHome(false)],
-  });
   menuUpdate = menuUpdateOf(updates.read());
   Menu.setApplicationMenu(
     Menu.buildFromTemplate(
@@ -2401,13 +2372,13 @@ function showMenus(): void {
   showAttention();
 }
 
-function trayImage(count: number, working: boolean): NativeImage {
+function trayImage(count: number): NativeImage {
   if (isMac) {
-    const template = image((size) => templateIcon(size, count, working), MENU_BAR_SIZE);
+    const template = image((size) => templateIcon(size, count), MENU_BAR_SIZE);
     template.setTemplateImage(true);
     return template;
   }
-  return image((size) => trayIcon(size, count, working), isWindows ? 16 : 32);
+  return image((size) => trayIcon(size, count), isWindows ? 16 : 32);
 }
 
 /** Every company in the app with what its page last reported waits there. */
@@ -2429,8 +2400,6 @@ const trayActions = (): TrayActions => ({
     if (company) present(slots.get(companyId) ?? openCompany(company, false));
   },
   quickChat,
-  computer: devices?.any ? () => devices?.open() : null,
-  stopWork: () => devices?.stopEverything(),
   unlock: behindLock(() => present(frontSlot())),
   quit: () => app.quit(),
 });
@@ -2445,7 +2414,6 @@ function trayMenu(): Menu {
       t: strings.t,
       quickChatAccelerator: QUICK_CHAT,
       locked: lock.locked,
-      working: devices?.working ?? 0,
       actions: {
         ...actions,
         openBot: (companyId, botId, topic) => {
@@ -2494,19 +2462,15 @@ const createTrayPanel = (icon: Tray): TrayPanel =>
         strings,
         quickChatAccelerator: QUICK_CHAT,
         locked: lock.locked,
-        working: devices?.working ?? 0,
-        computer: devices?.any === true,
         picture: (id, image) => trayPictures.of(id, image),
       }),
     press: (press) => {
       const actions = trayActions();
-      if (press.kind === "stop-work") return actions.stopWork();
       if (press.kind === "quit") return actions.quit();
       if (press.kind === "unlock") return actions.unlock();
       if (lock.locked) return;
       if (press.kind === "open") return actions.open(press.workspace);
       if (press.kind === "quick-chat") return actions.quickChat();
-      if (press.kind === "computer") return actions.computer?.();
       if (press.kind !== "bot") return;
       const { waiting, unread } = attentionOf(press.workspace);
       const item = [...waiting, ...unread].find(({ id }) => id === press.bot);
@@ -2519,12 +2483,9 @@ function showAttention(): void {
   const list = trayCompanies();
   const count = trayCount(list);
   if (tray && !tray.isDestroyed()) {
-    const working = devices?.working ?? 0;
-    if (count !== trayShows || working > 0 !== trayWorks)
-      tray.setImage(trayImage(count, working > 0));
+    if (count !== trayShows) tray.setImage(trayImage(count));
     trayShows = count;
-    trayWorks = working > 0;
-    tray.setToolTip(trayTooltip(list, strings.t, APP_NAME, working));
+    tray.setToolTip(trayTooltip(list, strings.t, APP_NAME));
     // A menu of its own would open on a Mac's click in place of the panel.
     if (trayPanel) trayPanel.tell();
     else tray.setContextMenu(trayMenu());
@@ -2570,7 +2531,7 @@ function tellCompanies(to?: Slot): void {
 }
 
 function createTray(): void {
-  tray = new Tray(trayImage(0, false));
+  tray = new Tray(trayImage(0));
   trayShows = 0;
   if (isMac) {
     const icon = tray;

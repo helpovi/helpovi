@@ -132,9 +132,6 @@ export const desktop: Translated = {
     line: "{{name}}: {{line}}",
     more_one: "Ƙarin {{count}}",
     more_other: "Ƙarin {{count}}",
-    computer: "Bots a wannan kwamfutar…",
-    working_one: "Umarni {{count}} na wani Bot na gudana a wannan kwamfutar",
-    working_other: "Umarnai {{count}} na Bots na gudana a wannan kwamfutar",
   },
   setup: {
     title: "Wane Helpovi?",
@@ -237,38 +234,5 @@ export const desktop: Translated = {
       "Idan kun ba da izini, Helpovi zai tuna da shi ga wannan wurin aiki a wannan kwamfutar.",
     allow: "Ba da izini",
     refuse: "Ba yanzu ba",
-  },
-  device: {
-    ask: "A bar Bot {{name}} ya yi aiki a wannan kwamfutar?",
-    workspace: "Wurin aiki: {{host}}",
-    meaning:
-      "Idan kuka rubuta wa wannan Bot daga wannan manhajar, zai iya gudanar da umarni a nan kuma ya karanta, ya canza kuma ya goge fayilolinku. Abin da yake karantawa na zuwa wurin aiki da model ɗin AI da Bot ɗin ke amfani da shi. Helpovi na tambaya sau ɗaya ga kowane Bot, ko ba zai ƙara tambaya ba idan kun ba kowane Bot izini.",
-    first: "Umarnin farko: {{command}}",
-    allow: "Ba da izini",
-    allowEvery: "Ba kowane Bot izini",
-    refuse: "Kar a ba da izini",
-  },
-  work: {
-    title: "Bots a wannan kwamfutar",
-    intro:
-      "Bot da kuka ba izini zai iya gudanar da umarni a nan idan kun rubuta masa saƙo daga wannan manhajar. Ku kashe shi don janye izinin.",
-    shell:
-      "Bots na buƙatar Git for Windows don yin aiki a wannan kwamfutar. Ku girka shi, sannan ku sake buɗe Helpovi.",
-    none: "Helpovi zai tambaye ku a karon farko da wani Bot na {{host}} ya buƙaci wannan kwamfutar. Bayan haka, Bot ɗin zai bayyana a nan.",
-    closed: "Ƙa’idar {{host}} ta hana Bots ɗinsa aiki a kwamfutocin mutane.",
-    here: "Dama Bots na {{host}} a wannan kwamfutar suke aiki.",
-    plain:
-      "Bots na {{host}} ba za su iya aiki a nan ba, domin adireshinsa ya fara da http, kuma hakan ba ya tabbatar da kwamfutar da ke amsawa. Ku ƙara wurin aikin da adireshin da ya fara da https.",
-    away: "{{host}} ba ya amsawa ko kun fita daga asusunku, don haka Bots ɗinsa ba za su iya yin komai a nan yanzu ba.",
-    unnamed: "Bot da ba a san sunansa ba",
-    every: "Kowane sauran Bot",
-    allowed: "{{name}} na iya aiki a wannan kwamfutar",
-    ran: "Umarnai tun da aka buɗe Helpovi",
-    nothing: "Babu Bot da ya gudanar da komai a nan.",
-    running: "Yana gudana",
-    done: "An gama",
-    ended: "Ya ƙare da lamba {{code}}",
-    stop: "Tsayar da komai a wannan kwamfutar",
-    stopped: "An tsayar da duk abin da Bots ke gudanarwa a nan.",
   },
 };

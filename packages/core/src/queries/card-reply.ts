@@ -3,7 +3,6 @@ import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef } from "react";
 
-import type { MarkMessage } from "../react/use-bot-chat.ts";
 import { useApi } from "./api.ts";
 import { cardReplyMessage } from "./card-reply-text.ts";
 import { useRefreshTopics } from "./topics.ts";
@@ -11,15 +10,11 @@ import { useRefreshTopics } from "./topics.ts";
 /**
  * Answers a card a Bot raised: a new topic with that Bot starts with the card and the reply, the
  * card closes with Undo, and `open` gets the topic. A reply that did not go goes to `back`, and the
- * next try uses the topic already made. `mark` names the device, as in the chat.
+ * next try uses the topic already made.
  */
 export function useCardReply(
   card: BotCard,
-  {
-    mark,
-    open,
-    back,
-  }: { mark: MarkMessage; open: (topic: string) => void; back: (reply: string) => void },
+  { open, back }: { open: (topic: string) => void; back: (reply: string) => void },
 ) {
   const { t } = useTranslation();
   const { client, orpc, tell } = useApi();
@@ -36,7 +31,6 @@ export function useCardReply(
       await client.bots.send({
         ...place,
         text: cardReplyMessage(card, reply, t("company.cards.reply.about")),
-        ...(await mark(place)),
       });
       return place.topic;
     },

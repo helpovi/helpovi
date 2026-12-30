@@ -25,11 +25,8 @@ function exception(rule: WorkPlace) {
       ? "company.policy.ownComputer.missingOthers"
       : "company.policy.ownComputer.missing";
   }
-  if (rule.others === "one") return "company.policy.ownComputer.held";
-  if (rule.others && rule.value === "people") return "company.policy.ownComputer.heldWorkspace";
-  return rule.value === "people" && rule.onHermes === false
-    ? "company.policy.ownComputer.offLater"
-    : null;
+  if (rule.others) return "company.policy.ownComputer.held";
+  return rule.onHermes === false ? "company.policy.ownComputer.offLater" : null;
 }
 
 /** Whether Bots work only on their own computer; undefined until it is known. */
@@ -48,8 +45,7 @@ export function useWorkPlaceNotice(): { warns: boolean; text: string } | null {
 }
 
 const DONE = {
-  people: "company.policy.ownComputer.off",
-  workspace: "company.policy.ownComputer.onWorkspace",
+  workspace: "company.policy.ownComputer.off",
   one: "company.policy.ownComputer.on",
 } as const;
 
@@ -74,7 +70,7 @@ export function useWorkPlaceRule(
         void queryClient.invalidateQueries({ queryKey: orpc.company.audit.key() });
         setLooking(false);
         const held = exception(next);
-        if (input.value === "people" && input.others)
+        if (input.value === "workspace" && input.others)
           say("success", t("company.policy.ownComputer.lifted"));
         else if (delivered && next.value !== "one" && held) say("warning", t(held));
         else if (delivered) say("success", t(DONE[next.value]));
@@ -89,7 +85,7 @@ export function useWorkPlaceRule(
   );
   return {
     known: rule !== undefined,
-    value: rule?.value ?? ("people" as const),
+    value: rule?.value ?? ("workspace" as const),
     busy: change.isPending,
     looking,
     setLooking,
@@ -100,7 +96,7 @@ export function useWorkPlaceRule(
     },
     turnOn: (digest: string) => change.mutate({ value: "one", digest }),
     /** Ends another installation's rule on a workspace whose own is off. */
-    lift: () => change.mutate({ value: "people", others: true }),
+    lift: () => change.mutate({ value: "workspace", others: true }),
     /** Why the last try to turn it on failed: something `changed` since the preview, or it `failed`. */
     failure:
       change.isPending || !change.error
@@ -120,10 +116,10 @@ export function useWorkPlaceRule(
                     ? "company.policy.ownComputer.unseenAdvice"
                     : "company.policy.ownComputer.missingAdvice",
                 )
-              : rule?.others && rule.value === "people"
+              : rule?.others
                 ? t("company.policy.ownComputer.heldAdvice")
                 : null,
-          liftable: rule?.value === "people" && Boolean(rule.others),
+          liftable: rule?.value === "workspace" && Boolean(rule.others),
         }
       : null,
   };
@@ -153,7 +149,6 @@ export function useWorkPlaceStops(stops: WorkPlaceStops) {
   };
   for (const bot of stops.places)
     add(bot, t("company.policy.ownComputer.place", { place: bot.place }));
-  for (const bot of stops.people) add(bot, t("company.policy.ownComputer.person"));
   for (const bot of stops.browsers) add(bot, t("company.policy.ownComputer.browser"));
   for (const bot of stops.paired) {
     add(bot, t("company.policy.ownComputer.paired"));

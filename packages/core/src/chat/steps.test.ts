@@ -1,22 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import {
-  doneLabel,
-  durationParts,
-  onPersonsComputer,
-  stepDetail,
-  stepEvent,
-  stepFamily,
-  stepLabel,
-} from "./steps.ts";
-
-test("a step is on the person's computer only when a tool that takes a device names theirs", () => {
-  assert.equal(onPersonsComputer({ tool: "terminal", args: { device: "user" } }), true);
-  assert.equal(onPersonsComputer({ tool: "terminal", args: { device: "agent" } }), false);
-  assert.equal(onPersonsComputer({ tool: "terminal" }), false);
-  assert.equal(onPersonsComputer({ tool: "web_search", args: { device: "user" } }), false);
-});
+import { doneLabel, durationParts, stepDetail, stepEvent, stepFamily, stepLabel } from "./steps.ts";
 
 test("a Helpovi action that changed a company page shows as a line opening that page", () => {
   const action = (name: string, status = "done") =>

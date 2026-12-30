@@ -5,7 +5,6 @@ import { useNavigate } from "@tanstack/react-router";
 import { RefreshCw } from "lucide-react";
 
 import { useFormat } from "@/components/settings/format";
-import { useSentFrom } from "@/lib/sent-from";
 
 /**
  * Where a skill or a rule comes from: the file or the page, the day and its sentence, with the way
@@ -18,7 +17,6 @@ export function TaughtNote({ of }: { of: Parameters<typeof useTaught>[0]["of"] }
   const words = useSourceWords();
   const { taught, again, starting } = useTaught({
     of,
-    mark: useSentFrom(),
     open: (botId, topic) =>
       void navigate({ to: "/bots/$botId", params: { botId }, search: topic ? { topic } : {} }),
   });

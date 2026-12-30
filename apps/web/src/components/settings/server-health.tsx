@@ -18,7 +18,6 @@ import { LinkRow, ListGroup, NoteRow, Row, Tile } from "@/components/settings/li
 import { homeSearch } from "@/components/settings/model-home";
 import { useShell } from "@/components/shell/shell-context";
 import { LoadError } from "@/components/states";
-import { useSentFrom } from "@/lib/sent-from";
 
 /** The primary's repair and Helpovi log still work when its Hermes cannot supply a roster. */
 export const useServerHome = (home: string) =>
@@ -137,7 +136,6 @@ function Problems({
     bots: useShell().roster.rows.map(({ bot }) => bot),
     issues,
     nameOf,
-    mark: useSentFrom(),
     open: ({ botId, topic }) =>
       void navigate({ to: "/bots/$botId", params: { botId }, search: { topic } }),
   });

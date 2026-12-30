@@ -79,13 +79,6 @@ export {
   type TodoItem,
   type ToolArgs,
 } from "./events";
-export {
-  DEVICE_REFUSED,
-  DeviceRefused,
-  type Computer,
-  type DeviceConnection,
-  type DeviceRequest,
-} from "./device-connection";
 export { readHelperReports, splitUnread, type HelperReport } from "./delegations";
 export * as helpers from "./helpers";
 export {

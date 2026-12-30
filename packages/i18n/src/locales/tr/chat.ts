@@ -386,8 +386,6 @@ export const chat: Catalog["chat"] = {
     waitingLimit: "Modelin sınırı bekleniyor · {{time}} saatine kadar",
     waitingBusy: "Model meşgul · {{time}} saatinde yeniden deneyecek",
   },
-  withoutComputer:
-    "Uygulama bir tuş ya da tıklama görmediği için mesajın bu bilgisayar olmadan gitti. Onunla göndermek için mesaj kutusunda Enter’a bas.",
   work: {
     thinking: "Düşünüyor",
     thoughtFor: "{{duration}} düşündü",
@@ -397,7 +395,6 @@ export const chat: Catalog["chat"] = {
     steps_other: "{{count}} adım",
     showSteps: "Adımları göster",
     hideSteps: "Adımları gizle",
-    yourComputer: "Senin bilgisayarında",
     didntFinish: "Tamamlanmadı",
     thought: "Düşünce",
     looksAgain: "Henüz gönderilmedi. {{name}} okumadığı bilgilere yeniden bakıyor.",

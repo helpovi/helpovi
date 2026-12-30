@@ -2,7 +2,7 @@
 
 > Status: Proposed
 > Date: 2026-12-23
-> Basis: Some services link accounts by network address, device or browser, so a person needs to know which computer and which connection a site sees ([ADR-013](013-remote-access-through-the-apps.md), [ADR-031](031-a-bot-on-the-persons-computer.md))
+> Basis: Some services link accounts by network address, device or browser, so a person needs to know which computer and which connection a site sees ([ADR-013](013-remote-access-through-the-apps.md), [ADR-031](031-bots-work-only-on-the-workspaces-computers.md))
 > Evidence: Two prototypes on one Mac with made-up pages, apart from the product. Nothing is implemented
 
 ## Context

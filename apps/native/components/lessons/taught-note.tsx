@@ -8,7 +8,7 @@ import { View } from "react-native";
 
 import { useFormat } from "@/components/settings/format";
 
-import { noMark, openChat } from "./teach-sheet";
+import { openChat } from "./teach-sheet";
 
 /**
  * Where a skill or a rule comes from: the file or the page, the day and its sentence, with the way
@@ -18,7 +18,7 @@ export function TaughtNote({ of }: { of: Parameters<typeof useTaught>[0]["of"] }
   const { t } = useTranslation();
   const format = useFormat();
   const words = useSourceWords();
-  const { taught, again, starting } = useTaught({ of, mark: noMark, open: openChat });
+  const { taught, again, starting } = useTaught({ of, open: openChat });
   if (!taught) return null;
   return (
     <View testID={taught.changedSince ? "taught-changed" : "taught-same"}>

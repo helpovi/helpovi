@@ -672,10 +672,6 @@ export const company: Translated = {
       question: "A waɗanne kwamfutoci Bots za su iya aiki?",
       saved: "Ana ajiye wannan nan take, dabam da sauran shafin.",
       choice: {
-        people: "Ko’ina",
-        peopleName: "Ko’ina, har da kwamfutocin mutane",
-        peopleFooter:
-          "A manhajar kwamfuta, mutum na iya barin Bot ya yi aiki a tasa kwamfutar. Helpovi na tambayarsa sau ɗaya kan kowane Bot.",
         workspace: "Wurin aiki",
         workspaceName: "A kwamfutocin wurin aiki kaɗai",
         workspaceFooter:
@@ -695,7 +691,6 @@ export const company: Translated = {
       notMoved:
         "Ba za a matsar da komai ba. Abin da ya tsaya ba zai koma aiki ba sai kun canza shi ko kun kashe ƙa’idar.",
       place: "Umarnansa za su tsaya: suna gudana a wani wuri ({{place}}).",
-      person: "Zai daina aiki a kwamfutar mutum.",
       browser: "Burauzarsa za ta tsaya: tana aiki a wata kwamfuta.",
       paired: "Ba zai karɓi aiki ba: yana kan wata kwamfuta da aka haɗa.",
       pairedUnknown: "Kwamfutar ba ta amsa ba, don haka ba a iya ƙirga duk ayyukanta ba.",
@@ -712,7 +707,6 @@ export const company: Translated = {
         "Abin da ke fita daga wannan kwamfutar na bi ta wani proxy. Ƙa’idar ba ta canza hakan.",
       turnOn: "Kunna",
       on: "Yanzu kowane Bot na aiki a kwamfutarsa kaɗai.",
-      onWorkspace: "Yanzu Bots ba sa aiki a kwamfutocin mutane.",
       off: "An kashe ƙa’idar. Ba a matsar ko sake kunna komai ba.",
       offLater:
         "An kashe ƙa’idar, amma Hermes bai karɓi canjin ba. Bots ɗinku za su ci gaba da ƙi har sai Helpovi ya sake haɗuwa da shi.",
@@ -722,8 +716,6 @@ export const company: Translated = {
       inForce: "A wannan wurin aiki, kowane Bot na aiki a kwamfutarsa kaɗai.",
       open: "Duba ƙa’idar",
       held: "Har yanzu kowane Bot na aiki a kwamfutarsa kaɗai. Ƙa’idar wannan wurin aiki ta ba da dama fiye da haka, amma akwai wata a Hermes na Bots ɗinku, wadda wani Helpovi ya saka ko ba a san inda ta fito ba.",
-      heldWorkspace:
-        "Har yanzu Bots ɗinku ba za su iya aiki a kwamfutocin mutane ba. Ƙa’idar wannan wurin aiki a kashe take, amma akwai wata a Hermes na Bots ɗinku, wadda wani Helpovi ya saka ko ba a san inda ta fito ba.",
       heldAdvice:
         "Ku cire ta ne kawai idan babu wani wurin aiki da ke buƙatarta. Duk Helpovi da ke amfani da wannan Hermes har yanzu zai mayar da tasa ƙa’idar idan aka sake kunna shi.",
       lift: "Cire waccan ƙa’idar",
@@ -1836,12 +1828,6 @@ export const company: Translated = {
       "{{name}}: an warware canjin damar {{id}} ta yanke shawara a madadin {{bot}} a {{platform}}",
     ownComputerOn: "{{name}}: an saita kowane Bot ya yi aiki a kwamfutarsa kaɗai",
     ownComputerOff: "{{name}}: an sake barin Bots su yi aiki a wasu kwamfutoci",
-    ownComputerWorkspace: "{{name}}: an saita Bots su yi aiki a kwamfutocin wurin aiki kaɗai",
-    personComputer: {
-      allowed: "{{name}}: an ba {{bot}} izinin aiki a kwamfutarsu",
-      turnedOff: "{{name}}: an janye izinin {{bot}} na aiki a kwamfutarsu",
-      used: "{{bot}}: an yi amfani da kwamfutar {{name}} don wani saƙo",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}}: an kunna sabuntawar tsaro ta atomatik ta Helpovi",
       automaticOff: "{{name}}: an kashe sabuntawar tsaro ta atomatik ta Helpovi",

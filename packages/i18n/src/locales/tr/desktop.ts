@@ -130,9 +130,6 @@ export const desktop: Catalog["desktop"] = {
     line: "{{name}}: {{line}}",
     more_one: "{{count}} tane daha",
     more_other: "{{count}} tane daha",
-    computer: "Bu bilgisayardaki Bot’lar…",
-    working_one: "Bu bilgisayarda bir Bot’un {{count}} komutu çalışıyor",
-    working_other: "Bu bilgisayarda Bot’ların {{count}} komutu çalışıyor",
   },
   setup: {
     title: "Hangi Helpovi?",
@@ -232,50 +229,5 @@ export const desktop: Catalog["desktop"] = {
     detail: "Helpovi, izin verirsen bunu bu bilgisayarda bu çalışma alanı için hatırlar.",
     allow: "İzin ver",
     refuse: "Şimdi değil",
-  },
-  device: {
-    ask: "{{name}} bu bilgisayarda çalışsın mı?",
-    workspace: "Çalışma alanı: {{host}}",
-    meaning:
-      "Bu Bot’a bu uygulamadan yazdığında burada komut çalıştırabilir, dosyalarını okuyabilir, değiştirebilir ve silebilir. Okudukları çalışma alanına ve Bot’un kullandığı yapay zeka modeline gider. Helpovi her Bot için bir kez sorar. Bütün Bot’lara izin verirsen bir daha sormaz.",
-    first: "İlk komut: {{command}}",
-    allow: "İzin ver",
-    allowEvery: "Bütün Bot’lara izin ver",
-    refuse: "İzin verme",
-  },
-  work: {
-    title: "Bu bilgisayardaki Bot’lar",
-    intro:
-      "Her Bot’un bu bilgisayarda ne yapabileceğini seç. Buradan istediğin zaman değiştirebilirsin; aşağıdaki tek düğme Bot’ların burada çalıştırdığı her şeyi durdurur.",
-    shell:
-      "Bot’ların bu bilgisayarda çalışması için Git for Windows gerekir. Kur, sonra Helpovi’yi yeniden aç.",
-    none: "{{host}} adresindeki bir Bot’un bu bilgisayara ilk ihtiyacı olduğunda Helpovi sana sorar. Bot ondan sonra burada görünür.",
-    closed: "{{host}} adresinin kuralı, Bot’larını kişilerin bilgisayarlarından uzak tutuyor.",
-    here: "{{host}} adresinin Bot’ları zaten bu bilgisayarda çalışıyor.",
-    plain:
-      "{{host}} adresinin Bot’ları burada çalışamaz, çünkü adres http ile başlıyor ve hangi bilgisayarın yanıt verdiğini kanıtlamıyor. Çalışma alanını https ile başlayan bir adresle ekle.",
-    away: "{{host}} yanıt vermiyor ya da oturumun kapalı, bu yüzden Bot’ları şu anda burada bir şey yapamaz.",
-    unnamed: "Adı bilinmeyen Bot",
-    every: "Diğer bütün Bot’lar",
-    allowed: "{{name}} bu bilgisayarda çalışabilir",
-    access: "{{name}} bu bilgisayarda ne yapabilir",
-    choiceOff: "Kapalı",
-    choiceLimited: "Komutlar",
-    choiceFull: "Tam erişim",
-    meansOff: "Bu bilgisayarda hiçbir şey yapmaz.",
-    meansLimited:
-      "Bu uygulamadan gönderdiğin bir mesajı cevaplarken burada komut çalıştırır, dosya okur ve yazar. Başlattığı şey komutla birlikte biter.",
-    meansFull:
-      "Bu uygulama açık olduğu sürece, ona telefonundan ya da bir tarayıcıdan yazdığında da burada çalışır. Programları açık tutabilir, yardımcılarını burada çalıştırabilir, ekranını görüp kullanabilir. Sen buradan değiştirene kadar açık kalır.",
-    meansNoKeeping: "Windows’ta bir Bot henüz bir programı açık tutamaz ve ekranı kullanamaz.",
-    meansNoScreen:
-      "Bir Bot’un ekranı görüp kullanması için bu bilgisayarda cua-driver programı gerekir. Kurmasını Bot’tan iste.",
-    ran: "Helpovi açıldığından beri çalışan komutlar",
-    nothing: "Burada hiçbir Bot bir şey çalıştırmadı.",
-    running: "Çalışıyor",
-    done: "Bitti",
-    ended: "{{code}} koduyla bitti",
-    stop: "Bu bilgisayardaki her şeyi durdur",
-    stopped: "Bot’ların burada çalıştırdığı her şey durduruldu.",
   },
 };

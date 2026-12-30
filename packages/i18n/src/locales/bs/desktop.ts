@@ -133,10 +133,6 @@ export const desktop: Translated = {
     more_one: "Još {{count}}",
     more_few: "Još {{count}}",
     more_other: "Još {{count}}",
-    computer: "Botovi na ovom računaru…",
-    working_one: "Na ovom računaru se izvršava {{count}} komanda Bota",
-    working_few: "Na ovom računaru se izvršavaju {{count}} komande Botova",
-    working_other: "Na ovom računaru se izvršava {{count}} komandi Botova",
   },
   setup: {
     title: "Koji Helpovi?",
@@ -238,39 +234,5 @@ export const desktop: Translated = {
     detail: "Ako dozvolite, Helpovi to pamti za ovaj radni prostor na ovom računaru.",
     allow: "Dozvoli",
     refuse: "Ne sada",
-  },
-  device: {
-    ask: "Dozvoliti da {{name}} radi na ovom računaru?",
-    workspace: "Radni prostor: {{host}}",
-    meaning:
-      "Kad ovom Botu pišete iz ove aplikacije, on ovdje može izvršavati komande te čitati, mijenjati i brisati vaše fajlove. Ono što pročita ide u radni prostor i AI modelu koji Bot koristi. Helpovi pita jednom za svakog Bota, a ako dozvolite sve Botove, više ne pita.",
-    first: "Prva komanda: {{command}}",
-    allow: "Dozvoli",
-    allowEvery: "Dozvoli svim Botovima",
-    refuse: "Nemoj dozvoliti",
-  },
-  work: {
-    title: "Botovi na ovom računaru",
-    intro:
-      "Bot kojem ste to dozvolili može ovdje izvršavati komande kad mu pišete iz ove aplikacije. Isključite ga da povučete dozvolu.",
-    shell:
-      "Botovima za rad na ovom računaru treba Git for Windows. Instalirajte ga pa ponovo otvorite Helpovi.",
-    none: "Helpovi će vas pitati kad nekom Botu iz radnog prostora {{host}} prvi put zatreba ovaj računar. Taj Bot će se zatim pojaviti ovdje.",
-    closed:
-      "Pravilo radnog prostora {{host}} ne dozvoljava njegovim Botovima rad na računarima ljudi.",
-    here: "Botovi radnog prostora {{host}} već rade na ovom računaru.",
-    plain:
-      "Botovi radnog prostora {{host}} ne mogu raditi ovdje jer njegova adresa počinje s http i ne potvrđuje koji računar odgovara. Dodajte radni prostor s adresom koja počinje s https.",
-    away: "{{host}} ne odgovara ili ste odjavljeni, pa njegovi Botovi trenutno ne mogu ništa raditi ovdje.",
-    unnamed: "Bot nepoznatog imena",
-    every: "Svi ostali Botovi",
-    allowed: "{{name}} može raditi na ovom računaru",
-    ran: "Komande otkako je Helpovi otvoren",
-    nothing: "Nijedan Bot ovdje nije ništa pokrenuo.",
-    running: "Izvršava se",
-    done: "Završeno",
-    ended: "Završeno s kodom {{code}}",
-    stop: "Zaustavi sve na ovom računaru",
-    stopped: "Zaustavljeno je sve što su Botovi ovdje pokrenuli.",
   },
 };

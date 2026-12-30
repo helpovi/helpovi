@@ -188,21 +188,9 @@ export function macIcon(size: number): Bitmap {
 /** The menu bar icon's height in points. */
 export const MENU_BAR_SIZE = 18;
 
-/** Where the tray's mark for a Bot at work on this computer stands, and the gap around it. */
-const WORK = { cx: 0.79, cy: 0.79, r: 0.17 };
-const WORK_GAP = 0.07;
-
-/**
- * The tray icon on Windows and Linux: the app icon, with a count badge when anything waits and a
- * white dot in a black ring while a Bot runs a command on this computer.
- */
-export function trayIcon(size: number, count: number, working = false): Bitmap {
+/** The tray icon on Windows and Linux: the app icon, with a count badge when anything waits. */
+export function trayIcon(size: number, count: number): Bitmap {
   const layers = onTile(0, 1, 0.12);
-  if (working)
-    layers.push(
-      { color: BLACK, shapes: [{ kind: "circle", ...WORK, r: WORK.r + WORK_GAP }] },
-      { color: WHITE, shapes: [{ kind: "circle", ...WORK }] },
-    );
   if (count > 0) layers.push(...badge(countLabel(count), 0.7, 0.3, 0.3));
   return rasterize(size, layers);
 }
@@ -210,29 +198,13 @@ export function trayIcon(size: number, count: number, working = false): Bitmap {
 /** The menu bar's pill beside the mark, in units of the icon's height. */
 const PILL = { top: 0.17, height: 0.72, gap: 0.12 };
 
-/** The rings around the antenna's ball while a Bot is at work on this computer. */
-const SIGNAL = { cx: 0.5, cy: 0.105, r: 0.2, turn: 22, stroke: 0.08 };
-
-const capsules = (stroke: Stroke, width: number): RasterShape[] =>
-  stroke.slice(1).map(([bx, by], at) => {
-    const [ax, ay] = stroke[at]!;
-    return { kind: "capsule", ax, ay, bx, by, r: width / 2 };
-  });
-
 /**
- * The macOS menu bar icon, all of it one template image the system tints: the mark, a pill beside
- * it with the count cut out while something waits, and signals from its antenna while a Bot runs
- * a command on this computer.
+ * The macOS menu bar icon, all of it one template image the system tints: the mark, and a pill
+ * beside it with the count cut out while something waits.
  */
-export function templateIcon(size: number, count = 0, working = false): Bitmap {
+export function templateIcon(size: number, count = 0): Bitmap {
   const { ink, ball } = markShapes(0, 1);
-  const { cx, cy, r, turn, stroke } = SIGNAL;
-  const signals = working
-    ? [arc(cx, cy, r, -turn, turn), arc(cx, cy, r, 180 - turn, 180 + turn)].flatMap((side) =>
-        capsules(side, stroke),
-      )
-    : [];
-  const layers: RasterLayer[] = [{ color: BLACK, shapes: [...ink, ...ball, ...signals] }];
+  const layers: RasterLayer[] = [{ color: BLACK, shapes: [...ink, ...ball] }];
   if (count <= 0) return rasterize(size, layers);
   const label = countLabel(count);
   const digits = PILL.height * 0.6;

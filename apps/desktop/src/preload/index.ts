@@ -203,14 +203,6 @@ if (answer && inApp) {
         };
       },
       checkForUpdates: (): Promise<void> => ipcRenderer.invoke(CHANNELS.updateCheck),
-      // What `bots.send` takes as `from` when a Bot may work on this computer, once for each press
-      // the main process itself saw. Nothing here tells the page what the person allowed.
-      markMessage: (place: unknown): Promise<unknown> =>
-        ipcRenderer.invoke(CHANNELS.deviceMark, place).catch(() => null),
-      // Bots of this computer's own Helpovi run here already.
-      openComputer: answer.pictures
-        ? null
-        : () => gate.once(() => ipcRenderer.send(CHANNELS.openComputer), undefined),
       showScreen: async (): Promise<ScreenAnswer> =>
         gate.once(() => ipcRenderer.invoke(CHANNELS.showScreen), {
           ok: false,

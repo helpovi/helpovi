@@ -85,7 +85,7 @@ test("an owner turns the rule on from the preview they saw, and undoing that tur
   survey.bots.default.browser = true;
   const stale = { value: "one" as const, digest: seen.digest };
   await assert.rejects(call(companyRouter.setWorkPlace, stale, { context }), code("CONFLICT"));
-  assert.equal((await call(companyRouter.workPlace, undefined, { context })).value, "people");
+  assert.equal((await call(companyRouter.workPlace, undefined, { context })).value, "workspace");
 
   const { rule, delivered } = await turnOn();
   assert.deepEqual([rule.value, rule.updatedBy, delivered], ["one", "Owner", true]);
@@ -93,9 +93,9 @@ test("an owner turns the rule on from the preview they saw, and undoing that tur
 
   const [change] = (await call(companyRouter.audit, {}, { context })).entries;
   assert.ok(change?.subject === "workPlace" && change.undoable);
-  assert.deepEqual([change.before, change.after], ["people", "one"]);
+  assert.deepEqual([change.before, change.after], ["workspace", "one"]);
   await call(companyRouter.undo, { id: change.id }, { context });
-  assert.deepEqual(file(), { value: "people", by: {} });
+  assert.deepEqual(file(), { value: "workspace", by: {} });
   const [undone] = (await call(companyRouter.audit, {}, { context })).entries;
   assert.ok(undone && !undone.undoable, "turning it on again needs the preview");
   await assert.rejects(
@@ -104,26 +104,14 @@ test("an owner turns the rule on from the preview they saw, and undoing that tur
   );
 });
 
-test("keeping Bots off people's computers needs no preview, and stops nothing else", async (t) => {
+test("ending the rule needs no preview and opens the other places again", async (t) => {
   const { db, context, file, turnOn } = await workspace(t);
-  const set = (value: "workspace" | "people") =>
-    call(companyRouter.setWorkPlace, { value }, { context });
-  const latest = async () => {
-    const [entry] = (await call(companyRouter.audit, {}, { context })).entries;
-    assert.ok(entry?.subject === "workPlace");
-    return entry;
-  };
-  const { rule } = await set("workspace");
-  assert.deepEqual([rule.value, rule.onHermes, file().value], ["workspace", true, "workspace"]);
   await requireOwnPlace(db, "ssh");
-  assert.ok((await latest()).undoable);
   await turnOn();
   await assert.rejects(requireOwnPlace(db, "ssh"), code("OWN_COMPUTER_ONLY"));
-  assert.ok(!(await latest()).undoable, "an undo would set the other rule");
-  await set("workspace");
-  assert.equal(file().value, "workspace");
-  await call(companyRouter.setWorkPlace, { value: "people" }, { context });
-  assert.equal(file().value, "people");
+  const { rule } = await call(companyRouter.setWorkPlace, { value: "workspace" }, { context });
+  assert.deepEqual([rule.value, rule.onHermes, file().value], ["workspace", true, "workspace"]);
+  await requireOwnPlace(db, "ssh");
 });
 
 test("no Bot reads the preview, changes the rule or undoes a change of it", async (t) => {
@@ -132,7 +120,7 @@ test("no Bot reads the preview, changes the rule or undoes a change of it", asyn
   await assert.rejects(call(companyRouter.workPlaceEffect, undefined, { context: asBot }), own);
   await turnOn();
   await assert.rejects(
-    call(companyRouter.setWorkPlace, { value: "people" }, { context: asBot }),
+    call(companyRouter.setWorkPlace, { value: "workspace" }, { context: asBot }),
     own,
   );
   const [change] = (await call(companyRouter.audit, {}, { context })).entries;
@@ -145,7 +133,7 @@ test("a Hermes another server holds leaves the rule as it was", async (t) => {
   const { context, hub, turnOn } = await workspace(t);
   tiePromptFiles(hub, () => false);
   await assert.rejects(turnOn(), code("NOT_DELIVERED"));
-  assert.equal((await call(companyRouter.workPlace, undefined, { context })).value, "people");
+  assert.equal((await call(companyRouter.workPlace, undefined, { context })).value, "workspace");
 });
 
 /** Another Helpovi on the same Hermes home, with a database of its own, that takes the channel. */
@@ -195,7 +183,7 @@ test("a server that starts ends no rule but its own, and an owner may end anothe
   const system = { kind: "system", id: null } as const;
   const theirs = { db: other.db, hermes: async () => other.hub };
   const { stops: none } = await call(companyRouter.workPlaceEffect, undefined, { context });
-  await turnOnWorkPlace(theirs, system, "one", none);
+  await turnOnWorkPlace(theirs, system, none);
   assert.equal(Object.keys(file().by).length, 2);
   assert.equal(await turnOffWorkPlace(theirs, system), true);
   assert.deepEqual(file(), { value: "one", by: { [first]: "one" } });
@@ -203,15 +191,8 @@ test("a server that starts ends no rule but its own, and an owner may end anothe
   const ours = { db, hermes: async () => hub };
   assert.equal((await standingWorkPlace(ours)).others, null);
 
-  // The strictest of them holds, whichever came last.
-  await turnOnWorkPlace(theirs, system, "workspace");
-  assert.equal(file().value, "one");
-  assert.deepEqual(Object.values(file().by).toSorted(), ["one", "workspace"]);
-  assert.equal((await standingWorkPlace(ours)).others, "workspace");
-  await turnOffWorkPlace(theirs, system);
-
   // An end that never reached Hermes still gets through when its server takes the channel.
-  await turnOnWorkPlace(theirs, system, "one", none);
+  await turnOnWorkPlace(theirs, system, none);
   const gone = { db: other.db, hermes: () => Promise.reject(new Error("away")) };
   assert.equal(await turnOffWorkPlace(gone, system), false);
   assert.equal(Object.keys(file().by).length, 2);
@@ -225,17 +206,17 @@ test("a server that starts ends no rule but its own, and an owner may end anothe
     await other.start();
     assert.equal(file().value, "one");
     const seen = await call(companyRouter.workPlace, undefined, { context });
-    assert.deepEqual([seen.value, seen.others], ["people", "one"]);
+    assert.deepEqual([seen.value, seen.others], ["workspace", "one"]);
   }
-  const lift = { value: "people", others: true } as const;
+  const lift = { value: "workspace", others: true } as const;
   const { rule } = await call(companyRouter.setWorkPlace, lift, { context });
   assert.deepEqual(
     [rule.value, rule.others, file()],
-    ["people", null, { value: "people", by: {} }],
+    ["workspace", null, { value: "workspace", by: {} }],
   );
   const [change] = (await call(companyRouter.audit, {}, { context })).entries;
   assert.ok(change?.subject === "workPlace" && !change.undoable);
-  assert.deepEqual([change.before, change.after], ["one", "people"]);
+  assert.deepEqual([change.before, change.after], ["one", "workspace"]);
 });
 
 test("a rule Hermes no longer has never reads as held, and the server with the channel puts it back", async (t) => {
@@ -244,7 +225,7 @@ test("a rule Hermes no longer has never reads as held, and the server with the c
   await other.start();
   const theirs = { db: other.db, hermes: async () => other.hub };
   const { stops: none } = await call(companyRouter.workPlaceEffect, undefined, { context });
-  await turnOnWorkPlace(theirs, { kind: "system", id: null }, "one", none);
+  await turnOnWorkPlace(theirs, { kind: "system", id: null }, none);
   const seen = async (from = theirs) => {
     const { value, onHermes, others } = await standingWorkPlace(from);
     return [value, onHermes, others];
@@ -253,11 +234,15 @@ test("a rule Hermes no longer has never reads as held, and the server with the c
 
   // The first installation holds the channel, and its owner removes every rule.
   tiePromptFiles(other.hub, () => false);
-  const lift = { value: "people", others: true } as const;
+  const lift = { value: "workspace", others: true } as const;
   await call(companyRouter.setWorkPlace, lift, { context });
   assert.deepEqual(await seen(), ["one", false, null]);
   assert.equal(await keepWorkPlace(other.db, other.hub), false);
-  assert.deepEqual(file(), { value: "people", by: {} }, "only the server with the channel writes");
+  assert.deepEqual(
+    file(),
+    { value: "workspace", by: {} },
+    "only the server with the channel writes",
+  );
   const away = { db: other.db, hermes: () => Promise.reject(new Error("away")) };
   assert.deepEqual(await seen(away), ["one", null, null]);
 

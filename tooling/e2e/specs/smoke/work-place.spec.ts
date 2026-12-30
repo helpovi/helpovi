@@ -21,8 +21,9 @@ import { expect, test } from "../../src/test.ts";
 // that a key alone chooses, a saved SSH machine and a place over SSH are each refused in a chat, a
 // move there is refused by the server, and an invited member reads the choice and cannot change it.
 // Before it, For you, the Bot's access sheet and its Computer page say that people reach the server
-// through the browser of the Bot over SSH. Undoing the change turns the rule off. The choice between saves at once and leaves the other
-// places open. The keys and addresses are made up. Elements are found by id and data attributes,
+// through the browser of the Bot over SSH. Undoing the change turns the rule off. Without the rule
+// a call for a person's own device is refused and the other places stay open. The keys and
+// addresses are made up. Elements are found by id and data attributes,
 // never by translated text.
 
 test.describe.configure({ mode: "serial", timeout: 300_000 });
@@ -48,9 +49,9 @@ const hermes = (...args: string[]) =>
 const ruleFile = (): unknown => JSON.parse(readFileSync(RULE_FILE, "utf8"));
 const log = (page: Page) => page.getByRole("log");
 const rule = (page: Page) => page.locator('form#policy [data-section="work-place"]');
-const ruleValue = (page: Page, value: "people" | "workspace" | "one") =>
+const ruleValue = (page: Page, value: "workspace" | "one") =>
   rule(page).locator(`input[value="${value}"]`);
-const chooseRule = (page: Page, value: "people" | "workspace" | "one") =>
+const chooseRule = (page: Page, value: "workspace" | "one") =>
   rule(page)
     .locator("label", { has: page.locator(`input[value="${value}"]`) })
     .click();
@@ -111,7 +112,7 @@ test.afterAll(async ({ stack, owner }) => {
   if (savedMachine) rmSync(MACHINES_FILE, { force: true });
   const { cookies } = await owner.session();
   // Every Bot of the development Hermes reads this file, so the rule never outlives the run.
-  await rpc(stack, "company/setWorkPlace", { value: "people" }, cookies, 120_000);
+  await rpc(stack, "company/setWorkPlace", { value: "workspace" }, cookies, 120_000);
   for (const botId of Object.values(ids).filter(Boolean))
     await rpc(stack, "botAdmin/delete", { botId }, cookies, 300_000).catch(() => undefined);
 });
@@ -156,7 +157,7 @@ test("the owner sees what stops, turns the rule on, and a member cannot change i
   stack,
 }) => {
   await openPolicy(page);
-  await expect(ruleValue(page, "people")).toBeChecked();
+  await expect(ruleValue(page, "workspace")).toBeChecked();
   await chooseRule(page, "one");
   const preview = page.locator("[data-own-computer-preview]");
   await expect(preview.locator(`[id="stops-${ids.remote}"]`)).toContainText("ssh", {
@@ -164,7 +165,7 @@ test("the owner sees what stops, turns the rule on, and a member cannot change i
   });
   await expect(preview.locator(`[id="stops-${ids.cloud}"]`)).toBeVisible();
   await expect(preview).toContainText(MACHINE);
-  await expect(ruleValue(page, "people"), "looking changes nothing").toBeChecked();
+  await expect(ruleValue(page, "workspace"), "looking changes nothing").toBeChecked();
   await page.locator('[data-action="turn-on-own-computer"]').click();
   await expect(preview).toHaveCount(0, { timeout: 60_000 });
   await expect(ruleValue(page, "one")).toBeChecked();
@@ -179,7 +180,7 @@ test("the owner sees what stops, turns the rule on, and a member cannot change i
     const view = await context.newPage();
     await openPolicy(view);
     await expect(ruleValue(view, "one")).toBeChecked();
-    await expect(ruleValue(view, "people")).toBeDisabled();
+    await expect(ruleValue(view, "workspace")).toBeDisabled();
   } finally {
     await context.close();
   }
@@ -218,33 +219,26 @@ test("a cloud browser, a saved machine and a place over SSH are each refused", a
 });
 
 test("a rule Hermes lost comes back by itself", async () => {
-  writeFileSync(RULE_FILE, JSON.stringify({ value: "people" }));
+  writeFileSync(RULE_FILE, JSON.stringify({ value: "workspace" }));
   await expect.poll(ruleFile, { timeout: 60_000 }).toMatchObject({ value: "one" });
 });
 
 test("undoing the change turns the rule off", async ({ page }) => {
   await page.goto("/settings/changes");
   await page.locator('li[id^="change-"] [data-action="undo"]').first().click({ timeout: 60_000 });
-  await expect.poll(ruleFile, { timeout: 30_000 }).toEqual({ value: "people", by: {} });
+  await expect.poll(ruleFile, { timeout: 30_000 }).toEqual({ value: "workspace", by: {} });
   await openPolicy(page);
-  await expect(ruleValue(page, "people")).toBeChecked();
+  await expect(ruleValue(page, "workspace")).toBeChecked();
 });
 
-test("only the workspace's computers keeps a person's out and the other places open", async ({
+test("without the rule a person's own device is refused and the other places stay open", async ({
   page,
 }) => {
-  await openPolicy(page);
-  await chooseRule(page, "workspace");
-  await expect(ruleValue(page, "workspace")).toBeChecked();
-  await expect.poll(ruleFile, { timeout: 30_000 }).toMatchObject({ value: "workspace" });
   const answer = log(page).locator("article").last();
   await calls(page, ids.cloud, "terminal", { command: "echo reached", device: "user" });
-  await expect(answer).toContainText("never on a person's own");
+  await expect(answer).toContainText("Nothing runs on a person's own device");
   await calls(page, ids.cloud, "terminal", { command: "echo reached-$((40 + 2))" });
   await expect(answer).toContainText("reached-42");
-  await openPolicy(page);
-  await chooseRule(page, "people");
-  await expect.poll(ruleFile, { timeout: 30_000 }).toEqual({ value: "people", by: {} });
 });
 
 test("a rule of another installation holds the Bots until the owner removes it", async ({
@@ -253,8 +247,8 @@ test("a rule of another installation holds the Bots until the owner removes it",
   // The stack's own rule is off, so the file is as a second installation on this Hermes leaves it.
   writeFileSync(RULE_FILE, JSON.stringify({ value: "one", by: { "another-installation": "one" } }));
   await openPolicy(page);
-  await expect(ruleValue(page, "people")).toBeChecked();
+  await expect(ruleValue(page, "workspace")).toBeChecked();
   await page.locator('[data-other-rule] [data-action="lift-other-rule"]').click();
   await expect(page.locator("[data-other-rule]")).toHaveCount(0, { timeout: 30_000 });
-  expect(ruleFile()).toEqual({ value: "people", by: {} });
+  expect(ruleFile()).toEqual({ value: "workspace", by: {} });
 });

@@ -665,10 +665,6 @@ export const company: Translated = {
       question: "Hvilke computere må Bots arbejde på?",
       saved: "Valget gemmes med det samme, uafhængigt af resten af siden.",
       choice: {
-        people: "Alle",
-        peopleName: "Alle, også folks egne computere",
-        peopleFooter:
-          "I desktopappen kan man lade en Bot arbejde på sin egen computer. Helpovi spørger én gang for hver Bot.",
         workspace: "Fælles",
         workspaceName: "Kun arbejdsområdets fælles computere",
         workspaceFooter:
@@ -688,7 +684,6 @@ export const company: Translated = {
       notMoved:
         "Intet bliver flyttet. Det, der stopper, står stille, til du ændrer det eller slår reglen fra.",
       place: "Kommandoerne stopper: De kører et andet sted ({{place}}).",
-      person: "Arbejder ikke længere på folks egne computere.",
       browser: "Browseren stopper: Den kører på en anden computer.",
       paired: "Tager ikke imod arbejde: Botten er på en parret computer.",
       pairedUnknown: "Den computer svarede ikke, så arbejdet på den kunne ikke tælles helt op.",
@@ -704,7 +699,6 @@ export const company: Translated = {
       proxy: "Trafikken fra denne computer går gennem en proxy. Det ændrer reglen ikke på.",
       turnOn: "Slå til",
       on: "Bots arbejder nu kun på deres egen computer.",
-      onWorkspace: "Bots arbejder ikke længere på folks egne computere.",
       off: "Reglen er slået fra. Intet er flyttet eller genstartet.",
       offLater:
         "Reglen er slået fra, men Hermes tog ikke imod ændringen. Dine Bots bliver ved med at afvise, til Helpovi får forbindelse til Hermes igen.",
@@ -714,8 +708,6 @@ export const company: Translated = {
       inForce: "I dette arbejdsområde arbejder Bots kun på deres egen computer.",
       open: "Se reglen",
       held: "Dine Bots arbejder stadig kun på deres egen computer. Reglen for dette arbejdsområde tillader mere, men i deres Hermes ligger der stadig en regel, som kommer fra en anden Helpovi eller har ukendt oprindelse.",
-      heldWorkspace:
-        "Dine Bots kan stadig ikke arbejde på folks egne computere. Reglen for dette arbejdsområde er slået fra, men i deres Hermes ligger der stadig en regel, som kommer fra en anden Helpovi eller har ukendt oprindelse.",
       heldAdvice:
         "Slet den kun, hvis ingen andre arbejdsområder har brug for den. En Helpovi, der stadig bruger denne Hermes, lægger sin regel ind igen, næste gang den starter.",
       lift: "Slet den regel",
@@ -1826,12 +1818,6 @@ export const company: Translated = {
       "{{name}} fortrød en ændring af, om {{id}} træffer beslutninger for {{bot}} på {{platform}}",
     ownComputerOn: "{{name}} begrænsede Bots til deres egen computer",
     ownComputerOff: "{{name}} lod igen Bots arbejde på andre computere",
-    ownComputerWorkspace: "{{name}} begrænsede Bots til arbejdsområdets computere",
-    personComputer: {
-      allowed: "{{name}} gav {{bot}} adgang til sin computer",
-      turnedOff: "{{name}} fjernede adgangen til sin computer for {{bot}}",
-      used: "{{bot}} brugte computeren hos {{name}} i forbindelse med en besked",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} slog automatiske sikkerhedsopdateringer af Helpovi til",
       automaticOff: "{{name}} slog automatiske sikkerhedsopdateringer af Helpovi fra",

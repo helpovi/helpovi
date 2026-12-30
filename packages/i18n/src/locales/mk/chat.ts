@@ -385,8 +385,6 @@ export const chat: Translated = {
     waitingLimit: "Лимитот на моделот е достигнат · чека до {{time}}",
     waitingBusy: "Моделот е преоптоварен · нов обид во {{time}}",
   },
-  withoutComputer:
-    "Пораката се испрати без пристап до овој компјутер, бидејќи апликацијата не забележа притиснато копче или клик. За да испратите со пристап, притиснете Enter во полето за порака.",
   work: {
     thinking: "Размислува",
     thoughtFor: "Размислување: {{duration}}",
@@ -396,7 +394,6 @@ export const chat: Translated = {
     steps_other: "{{count}} чекори",
     showSteps: "Прикажи чекори",
     hideSteps: "Сокриј чекори",
-    yourComputer: "На вашиот компјутер",
     didntFinish: "Не заврши",
     thought: "Размислување",
     looksAgain: "Сѐ уште не е испратено. {{name}} го проверува тоа што не го прочитал.",

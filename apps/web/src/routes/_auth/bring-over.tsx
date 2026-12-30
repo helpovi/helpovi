@@ -11,7 +11,6 @@ import { LastImport } from "@/components/bring-over/last-import";
 import { Page } from "@/components/page";
 import { useShell } from "@/components/shell/shell-context";
 import { ListSkeleton, LoadError } from "@/components/states";
-import { useSentFrom } from "@/lib/sent-from";
 
 export const Route = createFileRoute("/_auth/bring-over")({
   component: BringOverScreen,
@@ -27,7 +26,6 @@ function BringOverScreen() {
   const { roster } = useShell();
   const [picked, setPicked] = useState<string | null>(null);
   const over = useBringOver({
-    mark: useSentFrom(),
     open: (botId, topic) =>
       void navigate({ to: "/bots/$botId", params: { botId }, search: { topic } }),
   });

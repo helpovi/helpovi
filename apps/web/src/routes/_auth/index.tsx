@@ -29,7 +29,6 @@ import { TitleSpace } from "@/components/shell/title-bar";
 import { UpdateButton } from "@/components/update/button";
 import { SecurityUpdateNotice } from "@/components/update/security";
 import { DictationButton } from "@/components/voice/dictation";
-import { useSentFrom } from "@/lib/sent-from";
 import { useScrolled } from "@/lib/use-scrolled";
 import { client } from "@/utils/orpc";
 
@@ -191,7 +190,6 @@ function HomeComposer({ bot }: { bot: Bot }) {
   draftRef.current = draft;
   const connections = useConnectionsNote(bot.id);
   const at = { botId: bot.id, topic: null };
-  const sentFrom = useSentFrom();
 
   const submit = (text: string, files: StagedFile[], how?: SendWay) => {
     const trimmed = text.trim();
@@ -199,9 +197,7 @@ function HomeComposer({ bot }: { bot: Bot }) {
     const sent =
       how === "background"
         ? client.bots.background({ ...at, text: trimmed, ...stagedInput(files) })
-        : sentFrom(at).then((from) =>
-            client.bots.send({ ...at, text: trimmed, ...stagedInput(files), ...from }),
-          );
+        : client.bots.send({ ...at, text: trimmed, ...stagedInput(files) });
     sent.then(
       () => void navigate({ to: "/bots/$botId", params: { botId: bot.id } }),
       () => {

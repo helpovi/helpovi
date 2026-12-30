@@ -380,8 +380,6 @@ export const chat: Translated = {
     waitingLimit: "Modeli e ka arritur kufirin · pret deri: {{time}}",
     waitingBusy: "Modeli është i zënë · prova tjetër: {{time}}",
   },
-  withoutComputer:
-    "Mesazhi u dërgua pa këtë kompjuter, sepse aplikacioni nuk dalloi as tast të shtypur, as klikim. Për ta dërguar me këtë kompjuter, shtyp Enter te fusha e mesazhit.",
   work: {
     thinking: "Po mendon",
     thoughtFor: "Mendoi {{duration}}",
@@ -391,7 +389,6 @@ export const chat: Translated = {
     steps_other: "{{count}} hapa",
     showSteps: "Shfaq hapat",
     hideSteps: "Fshih hapat",
-    yourComputer: "Në kompjuterin tënd",
     didntFinish: "Nuk mbaroi",
     thought: "Të menduarit",
     looksAgain: "Ende pa dërguar. {{name}} po shikon atë që nuk e kishte lexuar.",

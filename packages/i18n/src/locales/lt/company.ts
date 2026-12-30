@@ -728,10 +728,6 @@ export const company: Translated = {
       question: "Kuriuose kompiuteriuose gali dirbti Botai?",
       saved: "Šis pasirinkimas išsaugomas iškart, atskirai nuo likusio puslapio.",
       choice: {
-        people: "Bet kur",
-        peopleName: "Bet kur, taip pat ir žmonių kompiuteriuose",
-        peopleFooter:
-          "Darbalaukio programoje žmogus gali įsileisti Botą į savo kompiuterį. Dėl kiekvieno Boto „Helpovi“ jo paklausia vieną kartą.",
         workspace: "Darbo erdvės",
         workspaceName: "Tik darbo erdvės kompiuteriuose",
         workspaceFooter:
@@ -751,7 +747,6 @@ export const company: Translated = {
       notMoved:
         "Niekas neperkeliama. Kas sustos, neveiks tol, kol to nepakeisite arba neišjungsite taisyklės.",
       place: "Komandos sustos: jos vykdomos kitur ({{place}}).",
-      person: "Nebedirbs žmogaus kompiuteryje.",
       browser: "Naršyklė sustos: ji veikia kitame kompiuteryje.",
       paired: "Darbo negaus: yra susietame kompiuteryje.",
       pairedUnknown: "Tas kompiuteris neatsakė, todėl nepavyko suskaičiuoti visų darbų.",
@@ -772,7 +767,6 @@ export const company: Translated = {
         "Viskas, kas siunčiama iš šio kompiuterio, eina per proxy serverį. Taisyklė to nekeičia.",
       turnOn: "Įjungti",
       on: "Nuo šiol Botai dirba tik savo kompiuteryje.",
-      onWorkspace: "Nuo šiol Botai nebedirba žmonių kompiuteriuose.",
       off: "Taisyklė išjungta. Niekas neperkelta ir nepaleista iš naujo.",
       offLater:
         "Taisyklė išjungta, bet „Hermes“ pakeitimo negavo. Kol „Helpovi“ jo vėl nepasieks, Botai ir toliau atsisakys dirbti kitur.",
@@ -782,8 +776,6 @@ export const company: Translated = {
       inForce: "Šioje darbo erdvėje Botai dirba tik savo kompiuteryje.",
       open: "Žiūrėti taisyklę",
       held: "Jūsų Botai vis dar dirba tik savo kompiuteryje. Šios darbo erdvės taisyklė leidžia daugiau, bet jų „Hermes“ tebeturi taisyklę, kurią nustatė kitas „Helpovi“ arba kurios kilmė neaiški.",
-      heldWorkspace:
-        "Jūsų Botai vis dar negali dirbti žmonių kompiuteriuose. Šios darbo erdvės taisyklė išjungta, bet jų „Hermes“ tebeturi taisyklę, kurią nustatė kitas „Helpovi“ arba kurios kilmė neaiški.",
       heldAdvice:
         "Pašalinkite ją tik tada, jei jos nereikia jokiai kitai darbo erdvei. Jei šį „Hermes“ tebenaudoja kitas „Helpovi“, kitą kartą paleistas jis vėl nustatys savo taisyklę.",
       lift: "Pašalinti tą taisyklę",
@@ -1978,12 +1970,6 @@ export const company: Translated = {
       "{{name}} anuliavo pakeitimą, ar paskyra {{id}} per „{{platform}}“ sprendžia dėl Boto {{bot}}",
     ownComputerOn: "{{name}} nustatė, kad Botai dirbtų tik savo kompiuteryje",
     ownComputerOff: "{{name}} vėl leido Botams dirbti kituose kompiuteriuose",
-    ownComputerWorkspace: "{{name}} nustatė, kad Botai dirbtų tik darbo erdvės kompiuteriuose",
-    personComputer: {
-      allowed: "{{name}} suteikė Botui {{bot}} prieigą prie savo kompiuterio",
-      turnedOff: "{{name}} atšaukė Boto {{bot}} prieigą prie savo kompiuterio",
-      used: "{{bot}} naudojosi žmogaus {{name}} kompiuteriu, kad atsakytų į žinutę",
-    },
     helpoviUpdate: {
       automaticOn: "{{name}} įjungė automatinius „Helpovi“ saugos naujinius",
       automaticOff: "{{name}} išjungė automatinius „Helpovi“ saugos naujinius",

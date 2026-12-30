@@ -422,8 +422,6 @@ export const chat: Translated = {
     waitingLimit: "Ag fanacht le teorainn na samhla · go dtí {{time}}",
     waitingBusy: "Tá an tsamhail gnóthach · an chéad iarracht eile: {{time}}",
   },
-  withoutComputer:
-    "Seoladh do theachtaireacht gan an ríomhaire seo, mar níor bhraith an aip gur bhrúigh tú eochair ná gur chliceáil tú. Brúigh Enter i réimse na teachtaireachta chun teachtaireacht a sheoladh in éineacht leis.",
   work: {
     thinking: "Ag smaoineamh",
     thoughtFor: "Caitheadh {{duration}} ag smaoineamh",
@@ -436,7 +434,6 @@ export const chat: Translated = {
     steps_other: "{{count}} céim",
     showSteps: "Taispeáin na céimeanna",
     hideSteps: "Folaigh na céimeanna",
-    yourComputer: "Ar do ríomhaire",
     didntFinish: "Níor críochnaíodh é",
     thought: "Smaointeoireacht",
     looksAgain: "Níor seoladh é fós. Tá {{name}} ag cuardach an méid nach raibh léite aige.",

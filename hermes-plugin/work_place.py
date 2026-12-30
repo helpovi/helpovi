@@ -1,14 +1,13 @@
-"""Bots work only where the workspace's rule says (ADR-031).
+"""Bots work only on the workspace's computers, and on their own where the rule says so (ADR-031).
 
-The Helpovi server writes the rule to `helpovi/work-place.json` in the Hermes root every profile
-shares, with the installations that have one (`by`), which only the servers read. Without that file
-there is no rule. `workspace` refuses a call for a person's own computer. `one` refuses every call that
-would run on another computer than the Bot's: another place for commands, a container whose daemon is
-elsewhere, a saved machine, a cloud browser, a page reader that fetches from its own servers and an
-agent outside the workspace. What cannot be read or told is refused too. The rule judges the place a
-call resolves to, not what a command then does. With no rule, a background command and a helper's call
-on a person's computer are refused unless that computer's own app said its person gave the Bot full
-access there, which the gate asks the server.
+A call that names a person's own device (`device="user"`) is refused whatever the rule is. The
+Helpovi server writes the rule to `helpovi/work-place.json` in the Hermes root every profile shares,
+with the installations that have it on (`by`), which only the servers read. Without that file, or
+with `workspace` in it, there is no rule. `one` refuses every call that would run on another computer
+than the Bot's: another place for commands, a container whose daemon is elsewhere, a saved machine, a
+cloud browser, a page reader that fetches from its own servers and an agent outside the workspace.
+What cannot be read or told is refused too. The rule judges the place a call resolves to, not what a
+command then does.
 
 dashboard/work_place_routes.py loads this file by its path to say what the rule would stop, so nothing
 here imports a neighbour at the top.
@@ -20,9 +19,9 @@ import sys
 from pathlib import Path
 
 RULE_FILE = "work-place.json"
-ANYWHERE = "people"
 WORKSPACE = "workspace"
 OWN = "one"
+PERSON = "user"
 
 # The places for commands that are on this computer; a container only when its daemon is (`_container`).
 HERE = "local"
@@ -39,29 +38,12 @@ PAGE_READER = "web_extract"
 
 # Another installation on this Hermes may have set it, so the text names no workspace.
 RULE = "The rule here is that Bots work only on their own computer. "
-WORKSPACE_RULE = "The rule here is that Bots work only on the workspace's computers, never on a person's own. "
+NO_DEVICE = "Nothing runs on a person's own device. Do it on your own computer: leave `device` out."
 UNREADABLE = (
     "Helpovi could not read this workspace's rule on where Bots work, so nothing that could reach "
     "another computer runs. Tell the person an owner needs to look at it."
 )
 UNKNOWN = "Helpovi could not tell where this would run, so it did not run."
-# Without full access the desktop app ends everything a command started once that command is over.
-NO_BACKGROUND = (
-    "Nothing keeps running in the background on this person's computer, so this did not run. Run it "
-    "without `background`, or on your own computer. It can keep running there once the person gives "
-    "you full access in their Helpovi desktop app."
-)
-# Full access on a system where the app cannot find again what a command leaves running.
-NO_KEEPING = (
-    "This person's computer keeps nothing running after its command, so this did not run. Run it "
-    "without `background`, or on your own computer."
-)
-# Hermes lets a helper run on after the turn that started it, and only that turn may use the computer.
-NO_HELPER = (
-    "A helper gets this person's computer only when the person gave the Bot full access in their "
-    "Helpovi desktop app, so this did not run. Say in your result what has to run there: the Bot "
-    "that started you can do it in its own turn."
-)
 STAY = " Do not look for a way around it: say what could not be done."
 
 TAG = "helpovi-work-place"
@@ -69,11 +51,6 @@ TOLD = (
     "The rule here is that you work only on your own computer, in the place your commands "
     "already run. Do not use, set up or propose another computer, a cloud browser or a remote "
     "sandbox. A call that would run elsewhere is refused. Only an owner changes this, on their own device."
-)
-TOLD_WORKSPACE = (
-    "The rule here is that you work only on the workspace's computers. Do not use or ask for a "
-    "person's own computer. A call that would run there is refused. Only an owner changes this, on "
-    "their own device."
 )
 LIFTED = "The rule on which computers you work no longer applies."
 
@@ -83,9 +60,9 @@ def rule(root: Path) -> str:
     try:
         record = json.loads((root / "helpovi" / RULE_FILE).read_text(encoding="utf-8"))
     except FileNotFoundError:
-        return ANYWHERE
+        return WORKSPACE
     value = record.get("value") if isinstance(record, dict) else None
-    if value not in (ANYWHERE, WORKSPACE, OWN):
+    if value not in (WORKSPACE, OWN):
         raise ValueError("Unknown rule on where Bots work")
     return value
 
@@ -182,31 +159,6 @@ def reason(tool_name: str, args: dict, task_id=None) -> str | None:
     return away or (outside_browser() if browses else None)
 
 
-def _helper() -> bool:
-    """Whether a helper another turn started makes this call; one that cannot be told counts as one."""
-    try:
-        from agent.delegation_context import is_delegated_child_process_context
-
-        return is_delegated_child_process_context()
-    except Exception:
-        return True
-
-
-def beyond(root: Path) -> dict:
-    """What the person's computer that works for this Bot now does beyond single commands.
-
-    The server passes on what that computer's own app said. Unreachable or unclear counts as nothing,
-    and the computer itself ends what its person did not allow whatever is said here.
-    """
-    try:
-        from . import company
-
-        said = company.call_server(root, "computer_access", company._profile(), {})
-    except Exception:
-        return {}
-    return said if isinstance(said, dict) and said.get("ok") is True else {}
-
-
 def _gated(tool_name: str, args) -> bool:
     return (
         tool_name in COMMANDS
@@ -216,42 +168,32 @@ def _gated(tool_name: str, args) -> bool:
     )
 
 
-def check(root: Path, tool_name: str, args, task_id=None, access=beyond) -> dict | None:
+def check(root: Path, tool_name: str, args, task_id=None) -> dict | None:
     """The `pre_tool_call` verdict. Hermes lets a call through when a hook raises, so nothing raises."""
     if not _gated(tool_name, args):
         return None
     try:
-        value = rule(root)
-    except Exception:
-        return {"action": "block", "message": UNREADABLE}
-    own = value == OWN
-    try:
         from . import arguments
 
         given = arguments.as_run(tool_name, args)
-        person = given.get("device") == "user" and _on_device(tool_name, given)
-        if value == ANYWHERE:
-            if not person:
-                return None
-            helper, background = _helper(), bool(given.get("background"))
-            if not helper and not background:
-                return None
-            said = access(root)
-            if helper and said.get("full") is not True:
-                return {"action": "block", "message": NO_HELPER}
-            if background and said.get("background") is not True:
-                full = said.get("full") is True
-                return {"action": "block", "message": NO_KEEPING if full else NO_BACKGROUND}
-            return None
-        if own:
-            why = reason(tool_name, given, task_id)
-        else:
-            why = "It names a person's computer. Leave `device` out." if person else None
+        person = given.get("device") == PERSON and _on_device(tool_name, given)
     except Exception:
-        if value == ANYWHERE:
-            return {"action": "block", "message": UNKNOWN} if _helper() else None
+        # The call as written decides when Hermes's own reading of it cannot be had.
+        given = None
+        person = tool_name in COMMANDS and isinstance(args, dict) and args.get("device") == PERSON
+    if person:
+        return {"action": "block", "message": NO_DEVICE}
+    try:
+        value = rule(root)
+    except Exception:
+        return {"action": "block", "message": UNREADABLE}
+    if value != OWN:
+        return None
+    try:
+        why = UNKNOWN if given is None else reason(tool_name, given, task_id)
+    except Exception:
         why = UNKNOWN
-    return {"action": "block", "message": f"{RULE if own else WORKSPACE_RULE}{why}{STAY}"} if why else None
+    return {"action": "block", "message": f"{RULE}{why}{STAY}"} if why else None
 
 
 def gate(tool_name="", args=None, task_id="", **_kwargs):
@@ -274,10 +216,9 @@ def tell(conversation_history=None, turn_id="", **_kwargs):
     except Exception:
         # The gate refuses while the rule cannot be read, and says so at the call.
         return None
-    if value == ANYWHERE and notes.held_version(TAG, conversation_history) is None:
+    if value != OWN and notes.held_version(TAG, conversation_history) is None:
         return None
-    text = {OWN: TOLD, WORKSPACE: TOLD_WORKSPACE}.get(value, LIFTED)
-    return notes.due(TAG, text, conversation_history, turn_id)
+    return notes.due(TAG, TOLD if value == OWN else LIFTED, conversation_history, turn_id)
 
 
 def survey(read_place) -> dict:

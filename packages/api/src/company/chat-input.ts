@@ -2,7 +2,6 @@ import { z } from "zod";
 import { botIdSchema, busyInputSchema } from "../schemas/bots";
 import { fileRefSchema } from "../schemas/file-ref";
 import { topicIdSchema } from "../schemas/topics";
-import { sentFromSchema } from "../schemas/devices";
 import { lookoutNoteIdSchema } from "../schemas/lookout";
 import { audienceRevisionSchema } from "../schemas/shared";
 
@@ -70,8 +69,6 @@ export const sendInput = outgoingInput.extend({
   hidden: z.boolean().optional(),
   /** A lookout note of the sender's in this chat, which the Bot reads as background. */
   note: lookoutNoteIdSchema.optional(),
-  /** The desktop app it was sent from, whose computer this message's turn may then use (ADR-031). */
-  from: sentFromSchema.optional(),
 });
 export const sentSchema = z.object({
   mode: z.enum(["sent", "redirected", "steered", "instead", "queued"]),
@@ -83,8 +80,6 @@ export type Sent = z.infer<typeof sentSchema>;
 export const queuedInput = outgoingInput.extend({
   id: z.string().min(1).max(200),
   clientId: z.string().min(1).max(100).optional(),
-  /** As with a message: what is sent again is a message of its own, with a computer of its own. */
-  from: sentFromSchema.optional(),
 });
 /** `taken` is false when the message already began its turn, and stands as it was sent. */
 export const requeuedSchema = z.object({ taken: z.boolean(), sent: sentSchema.optional() });

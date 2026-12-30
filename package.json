@@ -39,7 +39,7 @@
     "dev:company": "node scripts/dev/company.mjs",
     "dev:multi": "turbo run dev dev:company",
     "hermes:contract": "HERMES_HOME=\"$PWD/.dev/hermes\" HERMES_GATEWAY_LOCK_DIR=\"$PWD/.dev/locks\" HELPOVI_WORKSPACE=\"$PWD/.dev/workspace\" pnpm --filter @helpovi/hermes contract",
-    "hermes:contract:multi": "pnpm --filter @helpovi/hermes contract:multi && pnpm --filter @helpovi/api contract:bindings && pnpm --filter @helpovi/api contract:devices",
+    "hermes:contract:multi": "pnpm --filter @helpovi/hermes contract:multi && pnpm --filter @helpovi/api contract:bindings",
     "hermes:plugin": "HERMES_HOME=\"$PWD/.dev/hermes\" HERMES_GATEWAY_LOCK_DIR=\"$PWD/.dev/locks\" pnpm --filter @helpovi/hermes plugin-check",
     "test": "turbo run test",
     "ci": "heavy-lock node tooling/scripts/src/ci.mjs",

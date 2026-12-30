@@ -42,7 +42,7 @@ export async function readWorkPlace(db: Reader): Promise<Omit<WorkPlace, "others
     .where(eq(workPlace.id, ID))
     .limit(1);
   return {
-    value: row?.rule.value ?? "people",
+    value: row?.rule.value ?? "workspace",
     updatedAt: row?.rule.updatedAt.getTime() ?? null,
     updatedBy: row?.by ?? null,
   };
@@ -64,23 +64,20 @@ export async function onlyOwnComputer(db: Reader): Promise<boolean> {
 }
 
 // Several Helpovi installations can use one Hermes, each with a database of its own. The file lists
-// every one that has a rule on, with its rule, and the strictest of them holds. A server adds or
-// removes only itself, so none ends the rule of another by starting or by turning its own off.
+// every one that has the rule on, and it holds while there is one. A server adds or removes only
+// itself, so none ends the rule of another by starting or by turning its own off.
 const RULE_FILE = "work-place.json";
 /** Stands for a rule whose installation the file does not say, one that cannot be read included. */
 const UNTOLD = "unknown";
-const strictSchema = workPlaceValueSchema.exclude(["people"]);
-type Holders = Record<string, z.infer<typeof strictSchema>>;
+type Holders = Record<string, "one">;
 const ruleFile = z.object({
   value: workPlaceValueSchema,
-  by: z.record(z.string().min(1), strictSchema).catch({}),
+  by: z.record(z.string().min(1), z.literal("one")).catch({}),
 });
 
 /** The rule that holds where all of `holders` have theirs. */
-function strictest(holders: Holders): WorkPlaceValue {
-  const values = Object.values(holders);
-  return values.includes("one") ? "one" : values.length > 0 ? "workspace" : "people";
-}
+const strictest = (holders: Holders): WorkPlaceValue =>
+  Object.keys(holders).length > 0 ? "one" : "workspace";
 
 /** The installations whose rule this Hermes holds; the plugin refuses while there is one. */
 async function holdersOf(hub: HermesHub): Promise<Holders> {
@@ -93,9 +90,9 @@ async function holdersOf(hub: HermesHub): Promise<Holders> {
   }
   try {
     const { value, by } = ruleFile.parse(JSON.parse(text));
-    if (value === "people") return {};
-    // Whoever changed the value by hand may have meant it, so the stricter of the two holds.
-    return strictest(by) === value ? by : { ...by, [UNTOLD]: value };
+    if (value === "workspace") return {};
+    // Whoever wrote the value by hand with no holder may have meant it, so the rule holds.
+    return strictest(by) === value ? by : { [UNTOLD]: value };
   } catch {
     return { [UNTOLD]: "one" };
   }
@@ -119,7 +116,7 @@ async function ownName(db: Reader): Promise<string | null> {
 
 /** Whether Hermes has this installation's rule as its database has it. */
 const matches = (holders: Holders, value: WorkPlaceValue, own: string | null) =>
-  value === ((own !== null && holders[own]) || "people");
+  value === ((own !== null && holders[own]) || "workspace");
 
 /** One change of the rule at a time, so that putting it back never crosses an owner's change. */
 export const oneChange = <T>(change: () => Promise<T>): Promise<T> =>
@@ -144,7 +141,7 @@ export async function standingWorkPlace({
   return {
     ...rule,
     onHermes: holders && matches(holders, rule.value, own),
-    others: others === "people" ? null : others,
+    others: others === "one" ? others : null,
   };
 }
 
@@ -180,9 +177,9 @@ export class RuleNotDelivered extends Error {
 async function deliver(db: Reader, hub: HermesHub, value: WorkPlaceValue) {
   if (!holdsPromptFiles(hub)) throw new RuleNotDelivered("Another server holds this Hermes.");
   const own = await ownName(db);
-  if (value !== "people" && !own) throw new RuleNotDelivered("This Hermes is not known yet.");
+  if (value === "one" && !own) throw new RuleNotDelivered("This Hermes is not known yet.");
   const others = without(await holdersOf(hub), own);
-  await writeHolders(hub, value !== "people" && own ? { ...others, [own]: value } : others);
+  await writeHolders(hub, value === "one" && own ? { ...others, [own]: value } : others);
   return Object.keys(others).length > 0;
 }
 
@@ -216,7 +213,7 @@ async function store(
   {
     shown,
     undoes = null,
-    lifted = "people",
+    lifted = "workspace",
   }: {
     shown?: WorkPlaceStops | undefined;
     undoes?: string | null;
@@ -227,7 +224,7 @@ async function store(
   await db.transaction(
     async (tx) => {
       const { value: own } = await readWorkPlace(tx);
-      const all = lifted !== "people";
+      const all = lifted === "one";
       if (own === value && !all) return;
       const before = all ? lifted : own;
       const at = await entryMoment(tx);
@@ -252,16 +249,16 @@ async function store(
 }
 
 /**
- * Sets a rule. Hermes gets it first, so nobody reads "on" while its plugin has no rule to keep; when
- * the record cannot be written, Hermes gets the earlier rule back. `shown` is what an owner was shown
- * that it stops.
+ * Turns the rule on. Hermes gets it first, so nobody reads "on" while its plugin has no rule to
+ * keep; when the record cannot be written, Hermes gets the earlier rule back. `shown` is what an
+ * owner was shown that it stops.
  */
 export async function turnOnWorkPlace(
   { db, hermes }: { db: Database; hermes: () => Promise<HermesHub> },
   actor: Actor,
-  value: Exclude<WorkPlaceValue, "people">,
-  shown?: WorkPlaceStops,
+  shown: WorkPlaceStops,
 ): Promise<void> {
+  const value = "one";
   const hub = await hermes().catch((cause: unknown) => {
     throw new RuleNotDelivered("Hermes does not answer.", { cause });
   });
@@ -284,9 +281,9 @@ export async function turnOffWorkPlace(
   actor: Actor,
   undoes: string | null = null,
 ): Promise<boolean> {
-  await store(db, actor, "people", { undoes });
+  await store(db, actor, "workspace", { undoes });
   return hermes()
-    .then((hub) => deliver(db, hub, "people"))
+    .then((hub) => deliver(db, hub, "workspace"))
     .then(
       () => true,
       () => false,
@@ -308,7 +305,7 @@ export async function liftWorkPlace(
   const holders = await holdersOf(hub);
   await writeHolders(hub, {});
   try {
-    await store(db, actor, "people", { lifted: strictest(holders) });
+    await store(db, actor, "workspace", { lifted: strictest(holders) });
   } catch (error) {
     await writeHolders(hub, holders);
     throw error;

@@ -381,8 +381,6 @@ export const chat: Translated = {
     waitingLimit: "Menunggu batas model direset · sampai {{time}}",
     waitingBusy: "Model sedang sibuk · dicoba lagi {{time}}",
   },
-  withoutComputer:
-    "Pesan Anda terkirim tanpa akses ke komputer ini karena aplikasi tidak mendeteksi tombol yang ditekan atau klik. Agar komputer ini ikut dipakai, kirim dengan menekan Enter di kotak pesan.",
   work: {
     thinking: "Berpikir",
     thoughtFor: "Berpikir selama {{duration}}",
@@ -391,7 +389,6 @@ export const chat: Translated = {
     steps_other: "{{count}} langkah",
     showSteps: "Tampilkan langkah",
     hideSteps: "Sembunyikan langkah",
-    yourComputer: "Di komputer Anda",
     didntFinish: "Tidak selesai",
     thought: "Pemikiran",
     looksAgain: "Belum terkirim. {{name}} sedang melihat yang belum dibacanya.",

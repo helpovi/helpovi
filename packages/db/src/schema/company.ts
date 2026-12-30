@@ -66,13 +66,14 @@ export const operatingPolicy = sqliteTable("operating_policy", {
 });
 
 /**
- * Where Bots may work (ADR-031), one row with the id `company`; a missing row means `people`, no
- * rule. `one` keeps every Bot on its own computer. Apart from the operating policy, so that no
- * draft, template, plan or settings file that carries a policy can turn it on or off.
+ * Where Bots may work (ADR-031), one row with the id `company`; a missing row means `workspace`, no
+ * rule: every computer of the workspace. `one` keeps every Bot on its own computer. Apart from the
+ * operating policy, so that no draft, template, plan or settings file that carries a policy can turn
+ * it on or off.
  */
 export const workPlace = sqliteTable("work_place", {
   id: text("id").primaryKey(),
-  value: text("value", { enum: ["people", "workspace", "one"] }).notNull(),
+  value: text("value", { enum: ["workspace", "one"] }).notNull(),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
   updatedBy: text("updated_by"),
 });

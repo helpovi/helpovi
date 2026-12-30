@@ -22,7 +22,6 @@ import {
   roomLevel,
   roomShare,
 } from "../knowledge/index.ts";
-import type { MarkMessage } from "../react/use-bot-chat.ts";
 import { dateFormat } from "../reader-clock.ts";
 import { errorCode } from "../voice/problems.ts";
 import { type Api, useApi } from "./api.ts";
@@ -351,10 +350,9 @@ export function useMemoryEntryEdit({
 
 /**
  * "Tell {name} something to remember": the words go to the Bot Chat as a request, and the Bot saves
- * them with its own memory tool. `onSent` lets the list watch for the new entry; `sentFrom` names
- * the computer the message left from, where there is one.
+ * them with its own memory tool. `onSent` lets the list watch for the new entry.
  */
-export function useRemember(botId: string, onSent: () => void, sentFrom?: MarkMessage) {
+export function useRemember(botId: string, onSent: () => void) {
   const { client } = useApi();
   const [text, setText] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
@@ -367,8 +365,7 @@ export function useRemember(botId: string, onSent: () => void, sentFrom?: MarkMe
     if (!ready) return;
     setState("sending");
     try {
-      const from = sentFrom ? await sentFrom({ botId, topic: null }) : {};
-      await client.bots.send({ botId, text: rememberRequest(text), ...from });
+      await client.bots.send({ botId, text: rememberRequest(text) });
       setText("");
       setState("sent");
       onSent();
