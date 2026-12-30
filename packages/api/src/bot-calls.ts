@@ -4,6 +4,7 @@ import {
   call,
   DecoratedProcedure,
   ORPCError,
+  ValidationError,
   type AnyProcedure,
   type AnyRouter,
 } from "@orpc/server";
