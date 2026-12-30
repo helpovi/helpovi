@@ -1,6 +1,7 @@
 import { frameKeyOf } from "@helpovi/api/apps/frame";
 import type { Context as ApiContext, ServerContext, WorkspaceManager } from "@helpovi/api/context";
 import { trustedOriginsFor } from "@helpovi/auth";
+import { assistantAddressesFor } from "@helpovi/auth/assistants";
 import type { Context as HonoContext } from "hono";
 
 import { firstCompanyData } from "@helpovi/installer/company-data";
@@ -25,6 +26,7 @@ export function workspaceContext({
     recentLog,
     hermes,
     installations,
+    assistantAddresses: assistantAddressesFor(ENV),
     trustedOrigins: webOrigins,
     ownerCodeRequired: Boolean(ENV.HELPOVI_OWNER_CODE),
     hookPort: ENV.HELPOVI_HOOK_PORT,

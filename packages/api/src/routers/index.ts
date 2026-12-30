@@ -7,6 +7,7 @@ import { backupsRouter } from "./backups";
 import { actionsRouter } from "./actions";
 import { abilitiesRouter } from "./abilities";
 import { appsRouter } from "./apps";
+import { assistantsRouter } from "./assistants";
 import { botsRouter } from "./bots";
 import { capabilitiesRouter } from "./capabilities";
 import { carryOnRouter } from "./carry-on";
@@ -89,6 +90,7 @@ import { workspacesRouter } from "./workspaces";
 
 const company = {
   access: accessRouter,
+  assistants: assistantsRouter,
   botAccess: botAccessRouter,
   backups: backupsRouter,
   actions: actionsRouter,

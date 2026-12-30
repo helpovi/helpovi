@@ -82,6 +82,7 @@ Each record appears once, with the area whose reference owns it. `pnpm ctx adr <
 | [ADR-031](skills/helpovi/decisions/031-a-bot-on-the-persons-computer.md) | A Bot works on a person's computer through the desktop app | Accepted | [security](skills/helpovi/references/security.md) |
 | [ADR-032](skills/helpovi/decisions/032-the-browser-runs-where-the-person-chose.md) | The browser runs where the person chose | Proposed | [desktop](skills/helpovi/references/desktop.md) |
 | [ADR-033](skills/helpovi/decisions/033-the-phone-app-takes-its-code-from-the-server.md) | The phone app takes its code from the company's server | Accepted | [mobile](skills/helpovi/references/mobile.md) |
+| [ADR-034](skills/helpovi/decisions/034-outside-assistants-act-as-the-person-who-agreed.md) | Outside assistants act through MCP as the person who agreed | Accepted | [security](skills/helpovi/references/security.md) |
 | [ADR-040](skills/helpovi/decisions/040-agent-operated-repository.md) | One agent contract and one Helpovi skill | Accepted | [work](skills/helpovi/references/work.md) |
 | [ADR-041](skills/helpovi/decisions/041-reachability-over-structure.md) | Consumer-level verification and evidence boundaries | Accepted | [verification](skills/helpovi/references/verification.md) |
 | [ADR-042](skills/helpovi/decisions/042-orchestrated-delegation.md) | Orchestrated delegation | Accepted | [delegation](skills/helpovi/references/delegation.md) |
@@ -109,6 +110,7 @@ A domain decision adds to the shared Hermes, client and verification constraints
 | Workspace provisioning, routing and isolation | ADR-003; ADR-005; ADR-011; ADR-023 |
 | Database schema and company records | ADR-004; ADR-005; ADR-011; ADR-024 |
 | Sign-in, sign-up, invitations, sessions, devices and pairing | ADR-012; ADR-013; ADR-023 |
+| Outside assistants: the MCP endpoint, its authorization, its tools and the consent page | ADR-010; ADR-012; ADR-029; ADR-034 |
 | Where Bots may work: this computer, paired machines, a person's computer | ADR-005; ADR-029; ADR-031; ADR-032 |
 | Remote access, the tunnel and exposed ports | ADR-005; ADR-013 |
 | Web routes, tokens, the Bot face and copy | ADR-014; ADR-015; ADR-016; ADR-050 |

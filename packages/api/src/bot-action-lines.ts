@@ -36,6 +36,14 @@ export const ACTION_LINES: {
       status: "Read whether new people can sign up and whether the owner code is needed.",
     },
   },
+  assistants: {
+    about:
+      "The outside AI assistants a person connected to Helpovi through MCP, such as a chat assistant or a coding tool.",
+    actions: {
+      list: "List the MCP addresses an outside assistant connects at and the assistants the person connected, with their last use.",
+      disconnect: "Disconnect an outside assistant of the person; its next call is refused.",
+    },
+  },
   workspaces: {
     about: "Local workspaces on the same server, each with its own accounts and Bots.",
     actions: {

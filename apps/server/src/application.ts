@@ -26,6 +26,7 @@ import {
   MEMORY_CHAT_ROUTE,
   MEMORY_EMBEDDINGS_ROUTE,
 } from "@helpovi/api/memory/model";
+import { assistantEndpoint } from "@helpovi/api/mcp/server";
 import { PLUGIN_IMAGE_ROUTE, servePluginImage } from "@helpovi/api/plugin-image";
 import { appRouter } from "@helpovi/api/routers/index";
 import { forwardHook, HOOK_ROUTE } from "@helpovi/api/routines/hook-route";
@@ -37,6 +38,8 @@ import { followOldGateway } from "@helpovi/api/hermes-outlived";
 import { followReleases } from "@helpovi/api/updates/start";
 import { HELPOVI_VERSION } from "@helpovi/api/version";
 import { trustedOriginsFor } from "@helpovi/auth";
+import { noteAssistantUse } from "@helpovi/auth/assistant-grants";
+import { ASSISTANT_PATH } from "@helpovi/auth/assistants";
 import { APP_BRIDGE } from "@helpovi/core/app-bridge";
 import { markdownReport } from "@helpovi/core/markdown";
 import { hasAccount } from "@helpovi/auth/access";
@@ -58,6 +61,7 @@ import { workspaceContext } from "./context";
 import { liveSocketRoute } from "./live-socket";
 import {
   bodyMaximum,
+  failureText,
   logFailure,
   requestFailure,
   fromOwnPage,
@@ -181,6 +185,33 @@ export async function workspaceApplication(
       // The account exists by now, so a mark that fails must not turn its answer into an error.
       await markStarted().catch((error: unknown) => log(`company mark: ${String(error)}`));
       return answer;
+    });
+
+    // Where an outside assistant learns how to ask for a token (ADR-034): the documents its
+    // standards put at the root of the address, which the authorization server writes.
+    app.on(["GET", "HEAD"], "/.well-known/*", (c, next) =>
+      signIn.answers(new URL(c.req.raw.url).pathname)
+        ? signIn.handler(
+            c.req.raw,
+            clientAddress(c.req.raw.headers, getConnInfo(c).remote.address, proxies),
+            reachedAddress(c.env),
+          )
+        : next(),
+    );
+
+    // An outside assistant's MCP endpoint. Its token is read here and at no other route, and each
+    // call runs as the person who agreed, by their account as it stands now.
+    const assistants = assistantEndpoint(serverContext, {
+      failed: (name, error) => log(`assistant ${name}: ${failureText(error)}`),
+    });
+    app.all(ASSISTANT_PATH, async (c) => {
+      const grant = await signIn.assistant(c.req.raw);
+      if (grant instanceof Response) return grant;
+      void noteAssistantUse(db, grant).catch(() => undefined);
+      const direct =
+        manager && localOwnerRequest(c.req.raw.headers, getConnInfo(c).remote.address, ENV);
+      const answer = await assistants.answer(c.req.raw, grant, direct ? manager : undefined);
+      return answer ?? c.body(null, 401);
     });
 
     // What an installer, a container's health check or a proxy asks to learn the server is up.
@@ -400,6 +431,7 @@ export async function workspaceApplication(
       async close() {
         installations.drain();
         deviceDesk(db).close();
+        void assistants.close().catch(() => undefined);
         carryOn.stop();
         later.stop();
         void mail.stop();

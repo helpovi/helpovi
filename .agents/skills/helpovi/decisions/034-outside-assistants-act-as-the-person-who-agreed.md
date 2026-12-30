@@ -1,0 +1,81 @@
+# ADR-034: Outside assistants act through MCP as the person who agreed
+
+> Status: Accepted
+> Date: 2026-12-30
+> Basis: A person who works in an AI assistant outside Helpovi should be able to run their workspace from it: hand work to Bots, follow it and post what matters back. Every client uses one API ([ADR-010](010-one-orpc-api-for-every-client.md)), each person's reach is decided per Bot ([ADR-029](029-access-to-each-bot-per-person.md)), and sign-in belongs to better-auth ([ADR-012](012-better-auth-sessions-with-passkeys.md)).
+> Evidence: Source review of better-auth 1.7.22 with its `@better-auth/mcp`, `@better-auth/oauth-provider` and `@better-auth/cimd` packages and of `@modelcontextprotocol/server` 2.6.0, and a test that drives the real server with the official MCP client over HTTP. No run against a hosted assistant has been observed
+
+## Context
+
+Assistants such as ChatGPT, Claude, Cursor and Codex connect to a remote service through the Model Context Protocol (MCP). The hosted ones need a public https address, Streamable HTTP and OAuth 2.1 with PKCE. They take no pasted key, find the authorization server from the resource's metadata, name themselves by a client ID metadata document (CIMD) or register themselves, and ask for a token for one `resource`.
+
+Helpovi already describes every procedure to Bots as a catalog of actions ([bot-calls.ts](../../../../packages/api/src/bot-calls.ts)). The same catalog can serve an assistant, which differs from a Bot in two ways: it acts as one signed-in person with no Bot between, and it holds no place on the server.
+
+Included: the endpoint, authorization, consent, what an assistant reaches, the record of what it changed and the place a person ends it. Excluded: an assistant that acts as the company without a person, sharing one grant between people, and screens on iOS and Android.
+
+## Decision
+
+### One endpoint per address, authorized by better-auth
+
+The server answers MCP at `/mcp` on every sign-in address that is https, and on this computer's own loopback names, where an assistant app on the same machine needs no TLS ([origins.ts](../../../../packages/auth/src/origins.ts), `assistantOriginsFor`). A plain http address on the local network offers none, because the token would cross it in the clear. Each workspace has its own addresses, so its own endpoint and grants.
+
+better-auth is the authorization server ([assistants.ts](../../../../packages/auth/src/assistants.ts)): authorization code with PKCE S256, rotating refresh tokens under `offline_access`, clients named by CIMD or registered by themselves as public clients. Nothing here is hand-written OAuth. Each address describes its own resource at `/.well-known/oauth-protected-resource`, so an assistant given the tunnel's address never learns the local one, and a refused call names that document in `WWW-Authenticate`. The issuer is the address the request came to. On an installed server the package's own rule limits registration to five a minute for each caller. CIMD documents are fetched with the package's Node fetcher, which resolves the name once, refuses an address that is not public and follows no redirect.
+
+A new client always meets the consent page (`/assistant` in the web app). It shows the name the client gave itself, the site the person returns to, and that the assistant will be able to do everything the person can. A signed-out person signs in there first. The Allow button takes no press in the first second the window is in front, as on the page that approves the desktop app.
+
+### A token is read at the endpoint and nowhere else
+
+A token is a JWT for one address's `/mcp`. `assistantGate` verifies it in process against the server's own keys, for the issuer and audience of the address the call came to, and honours DPoP. No bearer plugin is installed and the OAuth endpoints no assistant needs are disabled, so the token is no session at `/rpc`, a file route, a socket or `/api/auth`. The sign-in endpoints (passkeys, two-factor, new devices) are not reachable through MCP.
+
+### Every call runs as the person, checked against their present account
+
+The gate reads the grant on every call ([assistant-grants.ts](../../../../packages/auth/src/assistant-grants.ts), `standingGrant`): the consent still stands, the account is open and the client was not turned off. Disconnecting an assistant deletes its consent and tokens, so its next call is refused whatever its token's lifetime. The call then goes through `enforceAccess` like any other, which reads the person's rights at that moment. There is one scope, `helpovi`, and no second permission system, approval step or reduced default: an owner's assistant has an owner's reach, a member's has theirs.
+
+The context carries the assistant once (`Context.assistant`). `callerOf` puts its name on the person's actor as `through`, which the audit log stores and the change log shows as "name (through assistant)"; `signature` adds it where Hermes keeps a name of its own. No procedure does this for itself.
+
+### Everything a person can do, through one catalog
+
+[action-catalog.ts](../../../../packages/api/src/action-catalog.ts) owns the catalog both channels read. The Bots' channel keeps its own wording and refusals; the assistants' ([mcp/actions.ts](../../../../packages/api/src/mcp/actions.ts)) differs where an assistant differs:
+
+- The procedures only a signed-in person may call are included, with a session that names the grant.
+- A file goes in and comes out as base64, up to 5 MB each way.
+- A stream that ends is read to its end within the call's limit. One that never ends is refused with the action to read instead.
+- A field marked secret is accepted as input, because the caller acts as the person. A secret in a result is hidden, with the page where the person reads it.
+- A call that depends on a device, a screen or a phone at hand is listed as unreachable with its reason (`NOT_FOR_ASSISTANTS`). A test fails when a procedure is in neither list.
+
+The tools are `find_helpovi_action`, `read_helpovi_action` (marked read-only) and `run_helpovi_action`, plus a few for the daily loop, each a thin call to existing procedures: `list_bots`, `message_bot`, `read_bot_reply`, `create_task`, `list_tasks`, `read_task`, `list_waiting` and `post_note`. Which actions only read comes from an owned list ([mcp/reads.ts](../../../../packages/api/src/mcp/reads.ts)); an action not on it counts as a write. A call ends within 45 s, a wait for a Bot's reply within 40 s, and a result is cut at 60,000 characters. The server's instructions explain Helpovi's words and say that work goes straight to the Bot responsible for it.
+
+### Where a person sees and ends it
+
+Settings, AI assistants gives the address to copy, short steps, and the connected assistants with their last use and a Disconnect that acts at once (`assistants.list`, `assistants.disconnect`). Without an https address the page says so and leads an owner to remote access.
+
+## Alternatives and consequences
+
+| Alternative                                | Why not                                                                                                     |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| A key the person pastes into the assistant | Hosted assistants take no static key, and a key in a chat is a secret in a transcript.                      |
+| OAuth written in Helpovi                   | better-auth's packages cover the protocol, and sign-in already belongs to it.                               |
+| Scopes that narrow an assistant's reach    | A second permission system beside ADR-029. A person who wants less reach is given less reach.               |
+| One tool per procedure                     | About 800 tools exceed what an assistant can hold; find, read and run cover them with one description each. |
+| An approval step for each write            | Against [ADR-004](004-minimum-verification-with-audit-and-undo.md): the record and undo are the safety.     |
+
+An assistant with an owner's grant can do what the owner can, including what no undo restores. The consent page says so in plain words, and the grant ends with one press.
+
+## Implementation and evidence
+
+- Authorization, gate and grants: [packages/auth/src/assistants.ts](../../../../packages/auth/src/assistants.ts), [assistant-grants.ts](../../../../packages/auth/src/assistant-grants.ts); tables in [packages/db/src/schema/auth.ts](../../../../packages/db/src/schema/auth.ts) and [assistants.ts](../../../../packages/db/src/schema/assistants.ts).
+- Endpoint and tools: [packages/api/src/mcp/](../../../../packages/api/src/mcp/), mounted in [application.ts](../../../../apps/server/src/application.ts).
+- Screens: [assistant.tsx](../../../../apps/web/src/routes/assistant.tsx), [settings/assistants.tsx](../../../../apps/web/src/routes/_auth/settings/assistants.tsx).
+- [assistant.test.ts](../../../../apps/server/src/assistant.test.ts) drives the server with the official MCP client: the refusal with discovery, registration, consent, a token for the address, the tools, a read, a write recorded under the person and the assistant, and the refusals below.
+
+Not built: screens on iOS and Android, pruning of registered clients nobody agreed to, and an audit entry for a disconnect. A restored backup keeps the grants it held.
+
+Not verified: a hosted assistant's own flow (its redirect, its CIMD document, its protocol version), which needs an account there and a public address.
+
+## Verification
+
+`pnpm --filter server test` runs the test above. The failures that expose a broken contract are a member's token reaching an owner's action, a disconnected assistant still answered, a token accepted at `/rpc` or as a session, and a token for another address accepted. `pnpm --filter @helpovi/api test` holds the catalog's coverage and the Bots' channel unchanged.
+
+## Revisit conditions
+
+A hosted assistant that needs a flow these packages lack, a requirement for an assistant with less reach than its person, or an MCP version that changes how a server is authorized.

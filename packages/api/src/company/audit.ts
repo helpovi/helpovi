@@ -359,6 +359,7 @@ export async function listAudit(
         kind: entry.actorKind,
         id: entry.actorId,
         name: entry.actorKind === "bot" ? entry.actorId : (name ?? null),
+        ...(entry.through ? { through: entry.through } : {}),
       },
       undoes: entry.undoes,
       undone: entry.undoneBy !== null,

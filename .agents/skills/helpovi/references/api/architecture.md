@@ -33,7 +33,7 @@ A sentence a person lets others know follows it with `memory_share`, with one di
 | `mail` | [a Bot's mail address](procedures-mail.md) |
 | `routines`, `looks`, `style`, `routineOffers` | [Routines, looks and suggested routines](procedures-routines.md) |
 | `company`, `actions`, `rules`, `views`, `pages`, `apps`, `goals`, `budget`, `board`, `organization`, `botAccess`, `hub`, `reports`, `files`, `computer`, `messaging`, `channelChats`, `connections`, and the shared memory of `memory` | [the company and its tools](procedures-company.md) |
-| `healthCheck`, `workspaces`, `setup`, `access`, `invitations`, `accounts`, `settings`, `hermesSettings`, `secrets`, `scans`, `offers`, `backups`, `updates`, `passwords`, `models`, `localModels`, `remoteAccess`, `notifications`, `devices` | [accounts, settings and the installation](procedures-installation.md) |
+| `healthCheck`, `workspaces`, `setup`, `access`, `invitations`, `accounts`, `settings`, `hermesSettings`, `secrets`, `scans`, `offers`, `backups`, `updates`, `passwords`, `models`, `localModels`, `remoteAccess`, `notifications`, `devices`, `assistants` | [accounts, settings and the installation](procedures-installation.md) |
 
 ## Server mount
 
