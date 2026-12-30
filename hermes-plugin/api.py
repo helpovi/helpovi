@@ -40,28 +40,38 @@ FIND_HELPOVI_ACTION = {
     },
 }
 
+def _most_used() -> str:
+    """The actions named with their input, from the file the server's router writes."""
+    file = Path(__file__).with_name("direct_actions.json")
+    return "\n".join(
+        f"- {each['action']} {each['input']}: {each['does']}"
+        for each in json.loads(file.read_text(encoding="utf-8"))
+    )
+
+
 RUN_HELPOVI_ACTION = {
     "name": "run_helpovi_action",
     "description": (
-        "Run an action find_helpovi_action gave you, to read or change a setting. "
-        "Take its name and input from there, and read a setting before you "
-        "change it. You act with the rights of the person whose message started this turn: the "
+        "Run a Helpovi action by its name, to read or change what the apps hold. "
+        "Name it when you know it: find_helpovi_action gives a name or an input you lack, and a "
+        "wrong input answers with the action's schema. You act with the rights of the person "
+        "whose message started this turn: the "
         "owner's settings change only when the owner asks, and a person's own (notifications, "
         "appearance) only when that person asks. A change is yours in the change log, where "
         "people see and undo it. Do what you were asked without asking for confirmation, and say "
-        "in your reply what you changed."
+        "in your reply what you changed.\n\nUsed most, with their input:\n" + _most_used()
     ),
     "parameters": {
         "type": "object",
         "properties": {
             "action": {
                 "type": "string",
-                "description": "The action's name as find_helpovi_action gives it, such as backups.setSchedule.",
+                "description": "The action's name, such as backups.setSchedule.",
                 "maxLength": 100,
             },
             "input": {
                 "type": "object",
-                "description": "The action's input, following the schema find_helpovi_action gives; leave it out when it takes none.",
+                "description": "The action's input; leave it out when it takes none.",
             },
             "why": {
                 "type": "string",

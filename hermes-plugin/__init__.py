@@ -1,7 +1,7 @@
 """Helpovi's Hermes plugin: backend routes (dashboard/plugin_api.py) and the tools Bots use."""
 
 from . import actions, api, approvals, bots, budget, changes, chat, company, computer, events, facts, fence, group, guide, meetings, reactions, replies, sends, snapshots, style, teammates, voice
-from . import apart, authority, connections, messages, never, notes, onboarding, own_notes, pace, plans_only, reach, readings, rules, run_notes, scan_requests, secret_requests, settings_offers, sign_ins, sources, standing, trial, turns, work, work_place
+from . import apart, authority, connections, in_view, messages, never, notes, onboarding, own_notes, pace, plans_only, reach, readings, rules, run_notes, scan_requests, secret_requests, settings_offers, sign_ins, sources, standing, trial, turns, work, work_place
 
 
 def register(ctx):
@@ -106,6 +106,8 @@ def register(ctx):
     # What the conversation holds, against which `sends.gate` checks what a send names.
     ctx.register_middleware("llm_request", sources.watch)
     ctx.register_hook("post_compaction", sources.moved)
+    # The tools a Bot uses most go out with their schemas, which Hermes would load on demand.
+    ctx.register_middleware("llm_request", in_view.show)
     # A note that a summary takes out while the turn still runs goes back into the turn's requests.
     ctx.register_middleware("llm_request", notes.keep)
     # A turn that grows long, goes in circles or only checks is asked whether there is a better way.

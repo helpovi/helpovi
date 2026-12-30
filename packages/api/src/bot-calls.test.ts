@@ -33,6 +33,7 @@ import {
   startScan,
   type ScanLook,
 } from "./bot-calls";
+import { directActions } from "./bot-direct";
 import { type RequestChat } from "./request-card";
 import { testGrant, testRouter } from "./access/access.fixtures";
 import { enrollmentFixture } from "./company/enrollment.fixtures";
@@ -1357,4 +1358,40 @@ test("every action that shows a code to scan is one a scan card starts, and its 
     showing.filter((name) => name !== "messaging.setups").toSorted(),
     [...SCAN_ACTIONS].toSorted(),
   );
+});
+
+test("an action runs by its name with no search before it, and a wrong input or name answers with what to send", async () => {
+  const { owner } = await people();
+  const turn = { profile: ada, person: owner };
+  const goals = await runAction(server(), turn, { action: "goals.state" });
+  assert.equal(goals.as, 'asked by "Owner"');
+
+  await assert.rejects(
+    runAction(server(), turn, { action: "files.search", input: {} }),
+    refusedWith(
+      /^files\.search: the input does not fit: query: .* Its input follows this schema: \{"type":"object","properties":\{"query":/,
+    ),
+  );
+  await assert.rejects(
+    runAction(server(), turn, { action: "files.read", input: { path: "notes.md" } }),
+    refusedWith(/^No action named files\.read\. The nearest are [\w., ]*files\.readText/),
+  );
+});
+
+test("an action named with its input is refused in a turn where a search marks it unavailable", async () => {
+  await people();
+  // Nobody's message started this turn, so it only reads, however the Bot came by the name.
+  const unasked = { profile: ada, person: null };
+  const write = { path: "notes.md", text: "x", version: "0".repeat(32) };
+  assert.ok(directActions().some(({ action }) => action === "files.writeText"));
+  await assert.rejects(
+    runAction(server(), unasked, { action: "files.writeText", input: write }),
+    refusedWith(/^files\.writeText: /),
+  );
+  const found = z
+    .object({
+      actions: z.array(z.object({ name: z.string(), unavailable: z.string().optional() })),
+    })
+    .parse(await discoverActions(server(), unasked, { words: "files writeText" }));
+  assert.ok(found.actions.find(({ name }) => name === "files.writeText")?.unavailable);
 });
