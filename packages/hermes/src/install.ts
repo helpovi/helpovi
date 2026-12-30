@@ -45,7 +45,7 @@ export const HERMES_MIN_VERSION = "1.0.8";
  * open to `hermesSettings.set` until a rule guards it. Helpovi offers no newer Hermes as an ordinary
  * update, and checks one it finds installed.
  */
-export const HERMES_TESTED_VERSION = "1.1.1";
+export const HERMES_TESTED_VERSION = "1.1.2";
 
 /**
  * Where a computer without Hermes gets the tested version: the commit its release tag names, which
@@ -53,9 +53,9 @@ export const HERMES_TESTED_VERSION = "1.1.1";
  * `HERMES_TESTED_VERSION`; `pnpm hermes:contract` compares them with the installed checkout.
  */
 export const HERMES_TESTED_INSTALL = {
-  commit: "4f19896848cf7d09d934ec99c12f1c2e6c7de6ec",
+  commit: "d8778557d325ba4ad5c7da02ec9717c7e7b72e66",
   sha256: {
-    "install.sh": "4ce214a9ab9b862c1c950f2fa7fc5cb7d8da4e62fae82e3f775e82ce8ed0265c",
+    "install.sh": "3ed57075cda8a8301b3f39347852db0dbaad6fdd9c2f3c92c8719fd7b93cb084",
     "install.ps1": "7fb084a41f4cae4cbe215204815178b5ebac12482643c7105d1bc43c1439bcec",
   },
 } as const;
