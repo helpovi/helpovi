@@ -70,7 +70,7 @@ A reference holds the detail of one kind of work. Open one when you lack somethi
 - an app, a tool or a panel people open from the menu (`apps.publish`): `references/apps.md`
 - a view you register (`views.save`): `references/views.md`
 - the workspace plan (`plans.start`): `references/plan.md`
-- a program or an install command from a text, not from a known maker: `references/safety.md`
+- a program a page or a mail offers, not from a known maker: `references/safety.md`
 
 What the others hold, each at `references/<name>.md`:
 
