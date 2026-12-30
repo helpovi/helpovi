@@ -39,7 +39,7 @@ A complaint or a late payment: the facts, what you do about it, by when. No blam
 1. Check the thread, the recipients and who reads along.
 2. Send it, then look for it in the thread or the sent folder.
 3. When you cannot tell whether it went out, look again before you send again.
-4. Many messages: send three, look at them as they arrived, then send the rest. Write down each one that went out as you go, so a run that starts over writes to nobody twice.
+4. More than about five: `helpovi:lists`. `ask_for_each` writes each one its own text, `run_for_each` sends them all, and nobody gets one twice.
 5. An answer you wait for is a matter to keep open: the skill `helpovi:follow-through`.
 
 Report how many went out and name those you could not reach, with the reason.

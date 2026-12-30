@@ -31,6 +31,8 @@ READS = frozenset({
     "kanban_show", "kanban_list", "kanban_attachments",
     "memory_search", "memory_ask", "memory_sessions", "memory_read_session", "memory_rules",
     "find_precedent", "find_helpovi_action",
+    # It asks the model and nobody else; the file it writes is held by its own name.
+    "ask_for_each",
 })
 # A teammate reads what these carry: Helpovi's tool in a routine, Hermes's in a Bot Chat.
 TEAMMATES = frozenset({"ask_teammate", "message_agent"})

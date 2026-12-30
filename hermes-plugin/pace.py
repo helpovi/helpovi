@@ -16,7 +16,7 @@ import re
 import threading
 from collections import Counter, OrderedDict, deque
 
-from . import actions, sends
+from . import actions, each, sends
 
 # The calls after which a turn is asked to think again, the calls in a row that only looked, and the
 # characters of results it read (about four to a token).
@@ -219,7 +219,8 @@ def looking(llm, in_child=lambda: False):
     """`transform_tool_result`: the result with a note after it, or None when there is nothing to say."""
 
     def look(tool_name="", args=None, result=None, turn_id="", status=None, **_kwargs):
-        if not turn_id or not isinstance(result, str):
+        # The calls of a list are one step of the turn, and their results are read by code.
+        if not turn_id or not isinstance(result, str) or each.INSIDE.get():
             return None
         added = []
         ask = False

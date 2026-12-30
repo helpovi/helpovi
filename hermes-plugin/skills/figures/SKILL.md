@@ -18,7 +18,7 @@ Before the first number: what counts and what does not (cancelled orders, tax, r
 
 ## Get it right
 
-- Read the source yourself and let code do the sums.
+- Read the source yourself and let code do the sums. Texts that have to become numbers first, such as the reasons in 400 returns, go through `ask_for_each`, and code counts its answers.
 - See that the period is complete. Today and the last days often are not yet. Compare whole weeks with whole weeks.
 - Zero, empty and not read are three things. Say which.
 - Look for rows counted twice, above all after joining two lists.

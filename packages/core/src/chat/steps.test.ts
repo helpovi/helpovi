@@ -68,6 +68,7 @@ test("tools map to families the person reads, never to the tool's own name", () 
   assert.equal(stepFamily("browser_exec"), "browser");
   assert.equal(stepFamily("todo_list"), "plan");
   assert.equal(stepFamily("delegate_task"), "helpers");
+  assert.equal(stepFamily("run_for_each"), "list");
   assert.equal(stepFamily("ask_teammate"), "message");
   assert.equal(stepFamily("run_helpovi_action"), "workspace");
   assert.equal(stepFamily("mcp_github_create_issue"), "other");

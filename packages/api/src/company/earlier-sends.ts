@@ -34,6 +34,8 @@ export interface EarlierSend {
   ended: "sent" | "open";
 }
 
+type Sent = { botId: string | null; call: string | null; tool: string | null };
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 const field = (name: string) => sql`json_extract(${decision.data}, ${"$.sentIn." + name})`;
 
@@ -51,6 +53,7 @@ export async function earlierSends(
       at: sql<number>`${field("at")}`,
       session: sql<string | null>`${field("session")}`,
       call: sql<string | null>`${field("call")}`,
+      tool: sql<string | null>`json_extract(${decision.data}, '$.tool')`,
     })
     .from(decision)
     .where(
@@ -67,15 +70,27 @@ export async function earlierSends(
   const calls = earlier.flatMap(({ call }) => (call ? [call] : []));
   const ends = calls.length
     ? await db
-        .select({ botId: botAction.botId, call: botAction.call, outcome: botAction.outcome })
+        .select({
+          botId: botAction.botId,
+          call: botAction.call,
+          tool: botAction.tool,
+          outcome: botAction.outcome,
+        })
         .from(botAction)
         .where(inArray(botAction.call, calls))
     : [];
-  return earlier.flatMap(({ botId, to, words, at, call }) => {
-    const outcome = ends.find((end) => end.call === call && end.botId === botId)?.outcome;
+  // `run_for_each` makes every send of a list under one call, so a send is known to have ended only
+  // when all of that call's sends ended alike.
+  const sameCall = (a: Sent, b: Sent) =>
+    a.call === b.call && a.botId === b.botId && a.tool === b.tool;
+  return earlier.flatMap((row) => {
+    const outcomes = row.call ? ends.filter((end) => sameCall(end, row)) : [];
+    const whole = outcomes.length >= earlier.filter((other) => sameCall(other, row)).length;
+    const all = (outcome: string) => whole && outcomes.every((end) => end.outcome === outcome);
     // Something else refused the call after it was let through, so nothing went out.
-    if (outcome === "blocked") return [];
-    return [{ to: to ?? "", words: words ?? "", at, ended: outcome === "ok" ? "sent" : "open" }];
+    if (all("blocked")) return [];
+    const { to, words, at } = row;
+    return [{ to: to ?? "", words: words ?? "", at, ended: all("ok") ? "sent" : "open" }];
   });
 }
 

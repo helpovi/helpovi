@@ -32,6 +32,11 @@ export const steps: Catalog["steps"] = {
     done: "Yardımcı gönderdi",
     failed: "Yardımcı gönderemedi",
   },
+  list: {
+    running: "Bir listeyi işliyor",
+    done: "Bir listeyi işledi",
+    failed: "Listeyi bitiremedi",
+  },
   plan: { running: "Plan yapıyor", done: "Planı güncelledi", failed: "Planı güncelleyemedi" },
   ask: { running: "Sana soruyor", done: "Sana sordu", failed: "Sana soramadı" },
   memory: { running: "Aklına yazıyor", done: "Aklına yazdı", failed: "Aklına yazamadı" },

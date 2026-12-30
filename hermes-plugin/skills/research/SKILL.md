@@ -27,6 +27,8 @@ One fact needs one good source and an answer in the same turn. The rest of this 
 5. Search in the language of the place as well.
 6. Look at prices, stock, dates and people in office on the day you report them, and write that day beside them.
 
+The same few facts from many pages: `run_for_each` reads them, `ask_for_each` takes the facts out, and the table is there.
+
 A page that does not open: another source for the same fact, or the skill `blocked-page-recovery`.
 
 Stop when another source no longer changes the answer. When the parts come back with a gap that matters, close that gap, once.

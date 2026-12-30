@@ -46,7 +46,7 @@ A sign-in, a code or a captcha: "A service or a website fails" in `references/tr
 
 ## Many of one kind
 
-Do three, look at the result where others see it, then do the rest. Write each finished one into a file as you go, so that a run that starts over goes on where this one stopped. Ask nobody whether to go on.
+When a connection, an API or an import can do it, use `helpovi:lists`. When only the pages can: do three, look at the result where others see it, then do the rest. Write each finished one into a file as you go, so that a run that starts over goes on where this one stopped. Ask nobody whether to go on.
 
 ## The second time
 
