@@ -66,6 +66,29 @@ export const onboarding: Translated = {
       body: "T’i tregoj Botit çfarë kam në mendje.",
     },
   },
+  mandate: {
+    title: "Të punojnë Botët e tu pa pyetur?",
+    body: "Një po mbulon gjithë punën e tyre. Mund ta ndryshosh në çdo kohë te Hapësira e punës, Politika operative.",
+    works: {
+      title: "E çojnë punën deri në fund",
+      body: "U shkruajnë klientëve dhe furnitorëve, ndryshojnë dhe fshijnë regjistrime, pranojnë kushte dhe menaxhojnë llogari.",
+    },
+    looks: {
+      title: "Shohin çfarë duhet bërë",
+      body: "Boti kryesor i kontrollon llogaritë e tua të lidhura tri herë në ditë dhe merret me atë që gjen. Kjo përdor pak nga llogaria jote e IA-së.",
+    },
+    learns: {
+      title: "Bëhen më të mirë",
+      body: "Çdo natë mësojnë nga dita: çfarë funksionoi, çfarë korrigjove.",
+    },
+    money: {
+      title: "Deri në 50 USD për blerje",
+      body: "Çdo gjë më e shtrenjtë vjen së pari te ti. Çdo vendim mbetet i regjistruar.",
+    },
+    yes: "Po, të punojnë pa pyetur",
+    no: "Jo, të më sjellin të rëndësishmet",
+    failed: "Përgjigja jote nuk u ruajt. Zgjidhe te Hapësira e punës, Politika operative.",
+  },
   done: {
     title: "{{name}} është gati",
     body: "Tregoji Botit për çfarë do ndihmë së pari.",

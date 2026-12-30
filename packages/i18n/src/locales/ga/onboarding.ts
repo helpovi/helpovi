@@ -67,6 +67,30 @@ export const onboarding: Translated = {
       body: "Inseoidh mé do mo Bhot cad atá i gceist agam.",
     },
   },
+  mandate: {
+    title: "An oibreoidh do chuid Botanna gan cheist a chur?",
+    body: "Clúdaíonn toil amháin a gcuid oibre ar fad. Is féidir leat é a athrú am ar bith faoi Spás oibre, Polasaí oibriúcháin.",
+    works: {
+      title: "Críochnaíonn siad an obair",
+      body: "Scríobhann siad chuig custaiméirí agus soláthraithe, athraíonn agus scriosann siad taifid, glacann siad le téarmaí agus bainistíonn siad cuntais.",
+    },
+    looks: {
+      title: "Feiceann siad cad atá le déanamh",
+      body: "Breathnaíonn an príomh-Bhot ar do chuntais cheangailte trí huaire sa lá agus tugann sé aire don mhéid a aimsíonn sé. Úsáideann sé sin beagán de do chuntas AI.",
+    },
+    learns: {
+      title: "Éiríonn siad níos fearr",
+      body: "Gach oíche foghlaimíonn siad ón lá: cad a d’oibrigh, cad a cheartaigh tú.",
+    },
+    money: {
+      title: "Suas le $50 an ceannach",
+      body: "Tagann aon rud níos daoire chugat ar dtús. Coinnítear taifead ar gach cinneadh.",
+    },
+    yes: "Sea, oibrídís gan fiafraí",
+    no: "Ní hea, tugadh siad na cinn thábhachtacha chugam",
+    failed:
+      "Níorbh fhéidir do fhreagra a shábháil. Roghnaigh é faoi Spás oibre, Polasaí oibriúcháin.",
+  },
   done: {
     title: "Tá {{name}} réidh",
     body: "Inis do do Bhot cén cúnamh atá uait ar dtús.",

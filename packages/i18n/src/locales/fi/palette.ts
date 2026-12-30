@@ -54,6 +54,7 @@ export const palette: Translated = {
       models: "tekoäly palvelu avain tarjoaja tilaus ajattelu",
       notifications: "ilmoitus push ääni viesti palvelin pois päältä",
       security: "kirjautuminen salasana pääsyavain laite koodi",
+      assistants: "chatgpt claude cursor codex mcp yhdistä liitin ulkoinen tekoäly avustaja",
       remoteAccess: "ulkoinen osoite internet tunneli verkkotunnus puhelin",
       backups: "varmuuskopio palautus kopio palautusavain",
       memory: "muistaa honcho muisti unohtaa",

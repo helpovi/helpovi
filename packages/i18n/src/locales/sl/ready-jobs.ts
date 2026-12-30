@@ -96,10 +96,10 @@ export const readyJobs: Translated = {
     dropFailed: "Preizkušene rutine ni bilo mogoče izbrisati. Izklopljena je in je na seznamu.",
   },
   look: {
-    question: "Naj ta Bot občasno pregleda vaše povezane račune in vam pove, kaj vas čaka?",
-    does: "Bere povezano pošto in koledar ter vsakič predlaga največ eno kartico, samo za vas.",
+    question: "Naj ta Bot občasno pregleda vaše povezane račune in poskrbi za to, kar najde?",
+    does: "Bere povezano pošto, koledar in druge storitve. Kar je treba narediti, uredi v vašem klepetu: odgovarja, rezervira termine, popravlja in vam pove, kaj je naredil.",
     never:
-      "Helpovi pri pregledu zavrne vse drugo: nič ne pošlje, ničesar ne spremeni in ne odpre nobene spletne strani. V vašem nabiralniku lahko pusti osnutek.",
+      "Sam pregled samo bere, zato Bota nič iz tujega e-sporočila ne more pripraviti do dejanja. Dela šele potem v vašem klepetu, po istih pravilih kot vedno.",
     cost: "Vsak pregled vsak dan porabi nekaj vašega računa umetne inteligence.",
     often: "Kako pogosto na dan?",
     times_one: "{{count}}-krat",
@@ -107,7 +107,7 @@ export const readyJobs: Translated = {
     times_few: "{{count}}-krat",
     times_other: "{{count}}-krat",
     yes: "Da, poglej namesto mene",
-    started: "Prvi pregled se je začel. Kar vas čaka, se prikaže na strani »Delovni prostor«.",
+    started: "Prvi pregled se je začel. Kar bo iz njega, se pokaže v vašem klepetu.",
     startFailed: "Pregledovanja ni bilo mogoče začeti. Poskusite znova.",
     on: "{{bot}} za vas pregleduje vaše povezane račune.",
     stop: "Nehaj pregledovati",

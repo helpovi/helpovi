@@ -92,16 +92,16 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Haluatko, että tämä Botti käy silloin tällöin läpi yhdistetyt tilisi ja kertoo, mikä odottaa sinua?",
-    does: "Se lukee yhdistetyn sähköpostin ja kalenterin ja nostaa kerralla enintään yhden kortin, vain sinulle.",
+      "Haluatko, että tämä Botti käy silloin tällöin läpi yhdistetyt tilisi ja hoitaa, mitä löytää?",
+    does: "Se lukee yhdistetyn sähköpostin, kalenterin ja muut palvelut. Tehtävät asiat se hoitaa keskustelussanne: vastaa, varaa, korjaa ja kertoo, mitä teki.",
     never:
-      "Helpovi estää tarkastelussa kaiken muun: se ei lähetä eikä muuta mitään eikä avaa yhtään sivustoa. Se voi jättää postilaatikkoosi luonnoksen.",
+      "Itse läpikäynti vain lukee, joten mikään vieraan sähköpostissa ei voi saada sitä toimimaan. Se työskentelee jälkeenpäin keskustelussanne samojen sääntöjen mukaan kuin aina.",
     cost: "Jokainen tarkastelu kuluttaa hieman tekoälytiliäsi, joka päivä.",
     often: "Kuinka usein päivässä?",
     times_one: "Kerran",
     times_other: "{{count}} kertaa",
     yes: "Kyllä, katso puolestani",
-    started: "Ensimmäinen tarkastelu on alkanut. Se, mikä odottaa sinua, näkyy Työtila-sivulla.",
+    started: "Ensimmäinen läpikäynti on alkanut. Sen tulos näkyy keskustelussanne.",
     startFailed: "Tarkastelua ei voitu aloittaa. Yritä uudelleen.",
     on: "{{bot}} käy läpi yhdistetyt tilisi puolestasi.",
     stop: "Lopeta tarkastelu",

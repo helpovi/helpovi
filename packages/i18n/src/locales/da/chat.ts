@@ -247,6 +247,12 @@ export const chat: Translated = {
       goesOn: "{{name}} nævnte det næste trin og stoppede. Det fortsætter af sig selv om lidt.",
       stopped: "Stoppede, før det var færdigt.",
     },
+    unfinished: {
+      goesOn: "Alt er ikke færdigt endnu. {{name}} fortsætter af sig selv.",
+      stopped: "Alt er ikke færdigt endnu. {{name}} kan fortsætte, når du siger til.",
+      gaveUp:
+        "{{name}} fortsatte af sig selv, men kom ikke videre. Det seneste svar siger, hvad der mangler.",
+    },
   },
   backup: {
     live: {
@@ -297,6 +303,12 @@ export const chat: Translated = {
   compaction: "Tidligere beskeder er sammenfattet for at give plads",
   compactionCount_one: "{{count}} tidligere besked er sammenfattet for at give plads",
   compactionCount_other: "{{count}} tidligere beskeder er sammenfattet for at give plads",
+  fresh: {
+    start: "Start forfra",
+    line: "Startet forfra. {{name}} beholder sin hukommelse, sine regler og sine færdigheder.",
+    busy: "Du kan starte forfra, når svaret er færdigt.",
+    failed: "Chatten kunne ikke starte forfra. Prøv igen om lidt.",
+  },
   wake: {
     helpers: "Hjælperne er tilbage",
     command: "En kommando blev færdig",
@@ -308,6 +320,7 @@ export const chat: Translated = {
     carry: "Fortsætter det svar, der stoppede",
     steps: "Har brugt trinene til ét svar",
     announced: "Fortsatte af sig selv",
+    unfinished: "Fortsatte med det, der manglede",
     wait: "En ventetid i denne chat sluttede",
     mail: "Der kom en mail",
     plan: "Alle dele af en plan er stoppet",
@@ -634,6 +647,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Kommandoer",
+    new: "Start forfra",
+    newHint: "Lad de tidligere beskeder ligge; hukommelse, regler og færdigheder bliver",
     goal: "Sæt et mål",
     goalHint: "Bliv ved, til det er nået",
     btw: "Hurtigt spørgsmål",
@@ -1165,10 +1180,11 @@ export const chat: Translated = {
     thinking: "Tænkning",
     full: "Så fyldt er chatten",
     fullValue: "{{percent}} % fyldt",
-    fullHint: "Når den er fyldt, sammenfatter {{name}} de ældste beskeder for at give plads.",
+    fullHint:
+      "Når den er fyldt, sammenfatter {{name}} de ældste beskeder for at give plads. Start forfra for at lægge dem bag dig; hukommelse, regler og færdigheder bliver.",
     summarize: "Sammenfat nu",
     summarizing: "Sammenfatter…",
-    summarizeBusy: "Du kan sammenfatte, når {{name}} er færdig med svaret.",
+    makeRoomBusy: "Du kan gøre det, når {{name}} er færdig med svaret.",
     summarizeFailed: "Chatten kunne ikke sammenfattes. Prøv igen om lidt.",
     cost: "Pris indtil nu",
     costUnknown: "Oplyses ikke af modellens tjeneste",

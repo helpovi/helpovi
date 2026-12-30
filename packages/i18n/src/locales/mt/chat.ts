@@ -254,6 +254,12 @@ export const chat: Translated = {
       goesOn: "Il-Bot {{name}} semma l-pass li jmiss u waqaf. Ikompli waħdu fi ftit.",
       stopped: "Waqaf qabel ma tlesta.",
     },
+    unfinished: {
+      goesOn: "Għadu mhux kollox lest. Il-Bot {{name}} qed ikompli waħdu.",
+      stopped: "Għadu mhux kollox lest. Il-Bot {{name}} jista’ jkompli meta tgħidlu.",
+      gaveUp:
+        "Il-Bot {{name}} kompla waħdu u ma mexiex iktar. L-aħħar risposta tgħid x’inhu nieqes.",
+    },
   },
   backup: {
     live: {
@@ -320,6 +326,12 @@ export const chat: Translated = {
   compactionCount_few: "Tqassru {{count}} messaġġi ta’ qabel biex ikun hemm iktar spazju",
   compactionCount_many: "Tqassru {{count}}-il messaġġ ta’ qabel biex ikun hemm iktar spazju",
   compactionCount_other: "Tqassru {{count}} messaġġ ta’ qabel biex ikun hemm iktar spazju",
+  fresh: {
+    start: "Ibda mill-ġdid",
+    line: "Bdejna mill-ġdid. Il-Bot {{name}} iżomm il-memorja, ir-regoli u l-ħiliet tiegħu.",
+    busy: "Tista’ tibda mill-ġdid meta din ir-risposta tkun lesta.",
+    failed: "Iċ-chat ma setgħetx tibda mill-ġdid. Erġa’ pprova ftit ieħor.",
+  },
   wake: {
     helpers: "L-ajjutanti lesti",
     command: "Spiċċa kmand",
@@ -331,6 +343,7 @@ export const chat: Translated = {
     carry: "Qed tkompli r-risposta li waqfet",
     steps: "Uża l-passi kollha għal tweġiba waħda",
     announced: "Kompla waħdu",
+    unfinished: "Kompla b’dak li kien nieqes",
     wait: "Spiċċat stennija f’din iċ-chat",
     mail: "Waslet email",
     plan: "Il-partijiet kollha ta’ pjan waqfu",
@@ -700,6 +713,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Kmandi",
+    new: "Ibda mill-ġdid",
+    newHint: "Ħalli warajk il-messaġġi ta’ qabel; il-memorja, ir-regoli u l-ħiliet jibqgħu",
     goal: "Iffissa għan",
     goalHint: "Kompli aħdem sakemm jintlaħaq",
     btw: "Mistoqsija ħafifa",
@@ -1281,10 +1296,11 @@ export const chat: Translated = {
     thinking: "Ħsieb",
     full: "Kemm hi mimlija ċ-chat",
     fullValue: "Mimlija {{percent}}%",
-    fullHint: "Meta timtela, il-Bot {{name}} iqassar l-eqdem messaġġi biex jagħmel spazju.",
+    fullHint:
+      "Meta timtela, il-Bot {{name}} jiġbor fil-qosor l-ewwel messaġġi biex jagħmel spazju. Ibda mill-ġdid biex tħallihom warajk; il-memorja, ir-regoli u l-ħiliet tiegħu jibqgħu.",
     summarize: "Qassar issa",
     summarizing: "Qed titqassar…",
-    summarizeBusy: "Tista’ tqassar meta tispiċċa din ir-risposta ta’ {{name}}.",
+    makeRoomBusy: "Tista’ tagħmel dan meta l-Bot {{name}} itemm din ir-risposta.",
     summarizeFailed: "Iċ-chat ma tqassritx. Erġa’ pprova ftit ieħor.",
     cost: "Spiża s’issa",
     costUnknown: "Is-servizz tal-mudell ma jgħidhiex",

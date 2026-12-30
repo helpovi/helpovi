@@ -98,10 +98,10 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Czy ten Bot ma co pewien czas przeglądać połączone konta i mówić ci, co wymaga twojej uwagi?",
-    does: "Czyta połączoną pocztę i kalendarz i za każdym razem zgłasza najwyżej jedną kartę, tylko dla ciebie.",
+      "Czy ten Bot ma co jakiś czas przeglądać twoje połączone konta i zajmować się tym, co znajdzie?",
+    does: "Czyta połączoną pocztę, kalendarz i inne usługi. To, co trzeba zrobić, załatwia w twoim czacie: odpowiada, rezerwuje, poprawia i mówi, co zrobił.",
     never:
-      "Podczas przeglądu Helpovi odmawia wszystkiego innego: niczego nie wysyła, niczego nie zmienia i nie otwiera żadnej strony. Może zostawić wersję roboczą w twojej skrzynce.",
+      "Samo przeglądanie tylko czyta, więc nic z e-maila od obcej osoby nie skłoni Bota do działania. Bot pracuje potem w twoim czacie, według tych samych zasad co zawsze.",
     cost: "Każdy przegląd codziennie trochę zużywa twoje konto AI.",
     often: "Ile razy dziennie?",
     times_one: "Raz",
@@ -109,8 +109,7 @@ export const readyJobs: Translated = {
     times_many: "{{count}} razy",
     times_other: "{{count}} raza",
     yes: "Tak, zaglądaj za mnie",
-    started:
-      "Ruszył pierwszy przegląd. To, co wymaga twojej uwagi, pojawi się na stronie obszaru roboczego.",
+    started: "Pierwsze przeglądanie się zaczęło. Co z niego wyniknie, pojawi się w twoim czacie.",
     startFailed: "Nie udało się zacząć przeglądu. Spróbuj ponownie.",
     on: "{{bot}} przegląda za ciebie połączone konta.",
     stop: "Przestań zaglądać",

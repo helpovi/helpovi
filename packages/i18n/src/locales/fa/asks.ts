@@ -128,6 +128,7 @@ export const asks: Translated = {
     on: "روشن",
     off: "خاموش",
     spendLimit: "سقف خرج یک ربات برای هر تصمیم، بدون پرسیدن",
+    fullAccess: "ربات‌ها بدون پرسیدن کار کنند",
     apply: "اعمال",
     applied: "تنظیمات اعمال شد",
     appliedLine: "{{name}} از این به بعد طبق همین تنظیمات کار می‌کند.",

@@ -56,6 +56,7 @@ export const palette: Translated = {
       notifications:
         "الرٹ اطلاع اطلاعات پش آواز پیغام پیغامات سرور بند notifications alerts server off",
       security: "سائن ان پاس ورڈ پاس کی ڈیوائس کوڈ security passkey",
+      assistants: "chatgpt claude cursor codex mcp کنیکٹ کنیکٹر باہر کا AI اسسٹنٹ مصنوعی ذہانت",
       remoteAccess: "باہر کا پتہ انٹرنیٹ ٹنل ڈومین فون remote access",
       backups: "بیک اپ بحال کاپی ریکوری کلید backup restore",
       memory: "یاد ہونچو بھولنا honcho memory",

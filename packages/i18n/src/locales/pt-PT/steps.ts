@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "Chamou ajudantes",
     failed: "Não conseguiu chamar ajudantes",
   },
+  list: {
+    running: "A percorrer uma lista",
+    done: "Percorreu uma lista",
+    failed: "A lista não terminou",
+  },
   plan: {
     running: "A planear…",
     done: "Atualizou o plano",

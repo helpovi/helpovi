@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "Modele",
     notifications: "Notificări",
     security: "Securitate",
+    assistants: "Asistenți AI",
     remoteAccess: "Acces la distanță",
     backups: "Backupuri",
     memory: "Memorie",
@@ -991,6 +992,34 @@ export const settings: Translated = {
     done: "Am înțeles",
     open: "Deschide",
     notes: {
+      oneYes: {
+        title: "Un singur da pentru toată munca",
+        body: "Cu acces complet pentru spațiul de lucru, Boții trimit mesaje, modifică înregistrări și cumpără în limita stabilită de tine fără să mai întrebe. Îl acorzi o dată în Politica operațională.",
+      },
+      findsAndSettles: {
+        title: "Botul principal se ocupă de ce găsește",
+        body: "Cu acces complet, se uită prin conturile tale conectate de trei ori pe zi, rezolvă ce este de făcut și îți spune în conversație.",
+      },
+      untilDone: {
+        title: "Boții continuă până se termină munca",
+        body: "La o muncă în mai mulți pași, un Bot continuă pe cont propriu până e totul gata. Nu mai trebuie să scrii „continuă”.",
+      },
+      wholeLists: {
+        title: "Liste lungi dintr-o singură trecere",
+        body: "Un Bot poate răspunde, modifica sau scrie ceva pentru fiecare rând dintr-o listă lungă, fără să ia vreun rând de două ori.",
+      },
+      outsideAssistants: {
+        title: "Folosește Helpovi din ChatGPT sau Claude",
+        body: "Conectează un asistent AI pe care îl folosești deja. Lucrează aici cu permisiunile tale și îl poți deconecta oricând.",
+      },
+      freshChat: {
+        title: "Începe o conversație de la zero",
+        body: "Scrie /new ca să lași în urmă mesajele de dinainte. Le poți citi în continuare, iar Botul își păstrează memoria, regulile și competențele.",
+      },
+      workspaceComputers: {
+        title: "Boții lucrează doar pe computerele spațiului de lucru",
+        body: "Folosesc pe deplin computerele pe care rulează Helpovi și nu lucrează niciodată pe telefonul sau computerul tău. De pe ale tale scrii și vezi rezultatele.",
+      },
       mainBotEquips: {
         title: "Botul principal îi echipează pe ceilalți",
         body: "Le dă instrumentele și permisiunile de care au nevoie fără să te întrebe și îți spune apoi. Ca să decizi tu, coboară nivelul Botului principal în pagina lui.",

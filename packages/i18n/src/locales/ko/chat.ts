@@ -240,6 +240,12 @@ export const chat: Translated = {
       goesOn: "{{name}} 봇이 다음 단계를 알리고 멈췄어요. 잠시 후 알아서 이어가요.",
       stopped: "끝나기 전에 중지되었어요.",
     },
+    unfinished: {
+      goesOn: "아직 다 끝나지 않았어요. {{name}} 봇이 알아서 이어서 해요.",
+      stopped: "아직 다 끝나지 않았어요. 지시하면 {{name}} 봇이 이어서 할 수 있어요.",
+      gaveUp:
+        "{{name}} 봇이 알아서 이어서 했지만 더 진전이 없었어요. 무엇이 빠졌는지는 마지막 답장에 있어요.",
+    },
   },
   backup: {
     live: {
@@ -286,6 +292,12 @@ export const chat: Translated = {
   },
   compaction: "공간을 확보하려고 이전 메시지를 요약했어요",
   compactionCount_other: "공간을 확보하려고 이전 메시지 {{count}}개를 요약했어요",
+  fresh: {
+    start: "새로 시작",
+    line: "새로 시작했어요. {{name}} 봇의 기억, 규칙, 스킬은 그대로예요.",
+    busy: "이 답장이 끝나면 새로 시작할 수 있어요.",
+    failed: "채팅을 새로 시작하지 못했어요. 잠시 후 다시 시도해 주세요.",
+  },
   wake: {
     helpers: "도우미가 돌아왔어요",
     command: "명령어 실행이 끝났어요",
@@ -297,6 +309,7 @@ export const chat: Translated = {
     carry: "멈췄던 답장을 이어서 하는 중",
     steps: "답장 한 번의 단계를 모두 썼어요",
     announced: "알아서 이어감",
+    unfinished: "빠진 부분을 이어서 함",
     wait: "이 채팅의 대기가 끝남",
     mail: "메일이 도착함",
     plan: "계획의 모든 부분이 멈춤",
@@ -608,6 +621,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "명령어",
+    new: "새로 시작",
+    newHint: "이전 메시지는 두고 새로 시작해요. 기억, 규칙, 스킬은 남아요",
     goal: "목표 정하기",
     goalHint: "끝날 때까지 계속 일해요",
     btw: "간단한 질문",
@@ -1123,10 +1138,11 @@ export const chat: Translated = {
     thinking: "생각 수준",
     full: "채팅 공간",
     fullValue: "{{percent}}% 사용",
-    fullHint: "가득 차면 {{name}} 봇이 가장 오래된 메시지부터 요약해 공간을 확보해요.",
+    fullHint:
+      "가득 차면 {{name}} 봇이 가장 오래된 메시지부터 요약해 공간을 확보해요. 이전 메시지를 두고 가려면 새로 시작하세요. 기억, 규칙, 스킬은 남아요.",
     summarize: "지금 요약",
     summarizing: "요약 중…",
-    summarizeBusy: "{{name}} 봇이 이 답장을 끝내면 요약할 수 있어요.",
+    makeRoomBusy: "{{name}} 봇의 답장이 끝나면 할 수 있어요.",
     summarizeFailed: "채팅을 요약하지 못했어요. 잠시 후 다시 시도해 주세요.",
     cost: "지금까지의 비용",
     costUnknown: "모델 서비스에서 알려 주지 않아요",

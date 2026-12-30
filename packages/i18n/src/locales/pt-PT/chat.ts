@@ -252,6 +252,12 @@ export const chat: Translated = {
       goesOn: "{{name}} indicou o próximo passo e parou. Daqui a pouco continua por conta própria.",
       stopped: "Parou antes de terminar.",
     },
+    unfinished: {
+      goesOn: "Ainda não está tudo feito. {{name}} continua por conta própria.",
+      stopped: "Ainda não está tudo feito. {{name}} pode continuar quando disseres.",
+      gaveUp:
+        "{{name}} continuou por conta própria e não avançou mais. A última resposta diz o que falta.",
+    },
   },
   backup: {
     live: {
@@ -309,6 +315,12 @@ export const chat: Translated = {
   compactionCount_one: "{{count}} mensagem anterior resumida para libertar espaço",
   compactionCount_many: "{{count}} de mensagens anteriores resumidas para libertar espaço",
   compactionCount_other: "{{count}} mensagens anteriores resumidas para libertar espaço",
+  fresh: {
+    start: "Começar do zero",
+    line: "A conversa começou do zero. {{name}} mantém a memória, as regras e as competências.",
+    busy: "Podes começar do zero quando esta resposta terminar.",
+    failed: "Não foi possível começar a conversa do zero. Tenta novamente daqui a pouco.",
+  },
   wake: {
     helpers: "Os ajudantes voltaram",
     command: "Um comando terminou",
@@ -320,6 +332,7 @@ export const chat: Translated = {
     carry: "A continuar a resposta que parou",
     steps: "Esgotou os passos de uma resposta",
     announced: "Continuou por conta própria",
+    unfinished: "Continuou com o que faltava",
     wait: "Terminou uma espera nesta conversa",
     mail: "Chegou um email",
     plan: "Todas as partes de um plano pararam",
@@ -661,6 +674,9 @@ export const chat: Translated = {
   },
   commands: {
     label: "Comandos",
+    new: "Começar do zero",
+    newHint:
+      "Deixar para trás as mensagens anteriores; a memória, as regras e as competências ficam",
     goal: "Definir objetivo",
     goalHint: "Continuar a trabalhar até estar feito",
     btw: "Pergunta rápida",
@@ -1209,10 +1225,10 @@ export const chat: Translated = {
     full: "Espaço ocupado na conversa",
     fullValue: "{{percent}}% ocupado",
     fullHint:
-      "Quando a conversa ficar cheia, {{name}} resume as mensagens mais antigas para libertar espaço.",
+      "Quando a conversa ficar cheia, {{name}} resume as mensagens mais antigas para libertar espaço. Começa do zero para as deixar para trás: a memória, as regras e as competências ficam.",
     summarize: "Resumir agora",
     summarizing: "A resumir…",
-    summarizeBusy: "Podes resumir quando {{name}} terminar esta resposta.",
+    makeRoomBusy: "Podes fazê-lo quando {{name}} terminar esta resposta.",
     summarizeFailed: "Não foi possível resumir a conversa. Tenta novamente daqui a pouco.",
     cost: "Custo até agora",
     costUnknown: "O serviço do modelo não o indica",

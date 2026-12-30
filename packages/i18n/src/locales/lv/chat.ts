@@ -247,6 +247,12 @@ export const chat: Translated = {
       goesOn: "{{name}} nosauca nākamo soli un apstājās. Pēc brīža turpinās patstāvīgi.",
       stopped: "Apturēts, pirms bija pabeigts.",
     },
+    unfinished: {
+      goesOn: "Vēl ne viss ir paveikts. {{name}} turpina patstāvīgi.",
+      stopped: "Vēl ne viss ir paveikts. {{name}} var turpināt, kad pateiksiet.",
+      gaveUp:
+        "{{name}} turpināja patstāvīgi, bet tālāk netika. Pēdējā atbildē ir teikts, kā trūkst.",
+    },
   },
   backup: {
     live: {
@@ -301,6 +307,12 @@ export const chat: Translated = {
   compactionCount_zero: "Lai atbrīvotu vietu, apkopotas {{count}} vecākas ziņas",
   compactionCount_one: "Lai atbrīvotu vietu, apkopota {{count}} vecāka ziņa",
   compactionCount_other: "Lai atbrīvotu vietu, apkopotas {{count}} vecākas ziņas",
+  fresh: {
+    start: "Sākt no jauna",
+    line: "Sākts no jauna. {{name}} saglabā savu atmiņu, noteikumus un prasmes.",
+    busy: "No jauna varēsiet sākt, kad šī atbilde būs pabeigta.",
+    failed: "Čatu neizdevās sākt no jauna. Mēģiniet vēlreiz pēc brīža.",
+  },
   wake: {
     helpers: "Palīgi ir atgriezušies",
     command: "Sistēmas komanda pabeigta",
@@ -312,6 +324,7 @@ export const chat: Translated = {
     carry: "Turpina apstājušos atbildi",
     steps: "Beigušies vienas atbildes soļi",
     announced: "Turpināja patstāvīgi",
+    unfinished: "Turpināja ar to, kā trūka",
     wait: "Šajā čatā beidzās gaidīšana",
     mail: "Pienāca e-pasta ziņa",
     plan: "Visas kāda plāna daļas apstājušās",
@@ -650,6 +663,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Komandas",
+    new: "Sākt no jauna",
+    newHint: "Atstāt agrākās ziņas aiz muguras; atmiņa, noteikumi un prasmes paliek",
     goal: "Izvirzīt mērķi",
     goalHint: "Strādāt, līdz tas ir sasniegts",
     btw: "Ātrs jautājums",
@@ -1200,10 +1215,11 @@ export const chat: Translated = {
     thinking: "Domāšana",
     full: "Čata aizpildījums",
     fullValue: "Aizpildīts: {{percent}}%",
-    fullHint: "Kad čats būs pilns, {{name}} apkopos vecākās ziņas, lai atbrīvotu vietu.",
+    fullHint:
+      "Kad čats piepildās, {{name}} apkopo vecākās ziņas, lai atbrīvotu vietu. Lai tās atstātu aiz muguras, sāciet no jauna; atmiņa, noteikumi un prasmes paliek.",
     summarize: "Apkopot tagad",
     summarizing: "Apkopo…",
-    summarizeBusy: "Čatu varēs apkopot, kad {{name}} pabeigs šo atbildi.",
+    makeRoomBusy: "To varēsiet izdarīt, kad {{name}} pabeigs šo atbildi.",
     summarizeFailed: "Neizdevās apkopot čatu. Pēc brīža mēģiniet vēlreiz.",
     cost: "Izmaksas līdz šim",
     costUnknown: "Modeļa pakalpojums tās neziņo",

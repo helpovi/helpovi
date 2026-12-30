@@ -27,6 +27,7 @@ export const settings: Translated = {
     models: "模型",
     notifications: "通知",
     security: "安全",
+    assistants: "AI 助手",
     remoteAccess: "远程访问",
     backups: "备份",
     memory: "记忆",
@@ -896,6 +897,34 @@ export const settings: Translated = {
     done: "知道了",
     open: "打开",
     notes: {
+      oneYes: {
+        title: "同意一次，涵盖所有工作",
+        body: "给工作区完全授权后，Bot 发送消息、修改记录、在上限内购买都不再询问。只需在“授权范围”中授权一次。",
+      },
+      findsAndSettles: {
+        title: "主 Bot 处理它发现的事",
+        body: "完全授权后，它每天三次查看已连接的账号，处理需要做的事，并在你们的聊天里告诉你。",
+      },
+      untilDone: {
+        title: "Bot 会一直做到完成",
+        body: "分多步的工作，Bot 会自己继续，直到全部完成。你不用再发“继续”了。",
+      },
+      wholeLists: {
+        title: "长清单一次处理完",
+        body: "Bot 可以为长清单的每一行回答、修改或撰写内容，同一行不会做两次。",
+      },
+      outsideAssistants: {
+        title: "在 ChatGPT 或 Claude 中使用 Helpovi",
+        body: "连接你已经在用的 AI 助手。它以你的权限在这里做事，你可以随时断开连接。",
+      },
+      freshChat: {
+        title: "重新开始聊天",
+        body: "发送 /new，就不再带上之前的消息。这些消息仍可阅读，Bot 保留记忆、规则和技能。",
+      },
+      workspaceComputers: {
+        title: "Bot 只在工作区的电脑上工作",
+        body: "它们可以充分使用运行 Helpovi 的电脑，绝不在你自己的手机或电脑上工作。你用自己的设备发消息、看结果。",
+      },
       mainBotEquips: {
         title: "主 Bot 为其他 Bot 配备工具",
         body: "它会直接把工作所需的工具和权限交给它们，不先问你，事后告诉你。想自己决定的话，在主 Bot 的页面调低它的自主级别。",

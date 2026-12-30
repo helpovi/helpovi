@@ -474,13 +474,15 @@ export const company: Translated = {
     standardName: "운영 정책 따르기",
     standardFooter: "운영 정책 안에서 혼자 결정하고, 정해진 항목만 가져와요.",
     independent: "자율",
-    independentName: "되돌릴 수 있는 것은 모두 직접 결정",
+    independentName: "거의 모든 일을 직접 결정",
     independentFooter:
-      "되돌릴 수 있는 것은 모두 직접 결정하고 기록해요. 한도를 넘는 지출, 구속력 있는 약속, 되돌릴 수 없는 일은 여전히 물어봐요.",
+      "일에 필요한 것은 직접 결정하고 기록해요. 한도를 넘는 지출, 반복되는 비용, 구속력 있는 약속, 계정 해지는 여전히 나에게 와요.",
     full: "전체 권한",
     fullName: "묻지 않고 진행",
     fullFooter:
-      "되돌릴 수 없는 일까지 포함해, 묻지 않고 모든 명령을 실행하고 메시지를 보내고 결정해요. 한도를 넘는 지출, 법적 약속, 계정 해지, 소유자만 할 수 있는 일만 나에게 와요. 모든 결정은 기록에 남아요.",
+      "묻지 않고 모든 일을 해요. 모든 명령을 실행하고 메시지를 보내고 삭제해요. “항상 사람이 결정하는 항목”, 한도를 넘는 지출, 소유자만 할 수 있는 일만 나에게 와요. 모든 결정은 기록에 남아요.",
+    fullCompany:
+      "한 번 동의하면 모든 일에 적용돼요. 봇이 다시 묻지 않고 메시지를 보내고, 삭제하고, 약관에 동의하고, 계정을 관리하고, 한도 안에서 구매해요. 메인 봇은 연결된 계정을 하루 세 번 살펴보고, 발견한 일을 처리하고, 매일 밤 그날의 일에서 배워요. 한도를 넘는 지출과 “항상 사람이 결정하는 항목”에 직접 추가한 것만 나에게 와요. 모든 결정은 기록에 남아요.",
     failed: "저장하지 못했어요. 다시 시도해 주세요.",
   },
   teamPause: {
@@ -519,8 +521,7 @@ export const company: Translated = {
     levels: {
       title: "결정 권한",
       act: "봇이 결정하고 실행",
-      actDefault:
-        "봇이 맡은 일 안에서, 되돌릴 수 있고 평소 사용량 외에 추가 비용이 들지 않는 선택이에요.",
+      actDefault: "일에 필요한 것 중에서 평소 사용량 외에 비용이 들지 않는 모든 것.",
       record: "봇이 결정하고 실행한 뒤 기록",
       recordDefault: "다른 사람이나 봇이 알아챌 만한 선택이나 한도 안에서 돈을 쓰는 선택이에요.",
       person: "사람이 결정",
@@ -576,8 +577,7 @@ export const company: Translated = {
         },
         "account-health": {
           title: "계정 안전",
-          detail:
-            "이 워크스페이스에서 쓰는 계정에 문제가 생기거나 계정이 잠기거나 정지될 수 있는 일이에요.",
+          detail: "이 워크스페이스에서 쓰는 계정을 해지하거나 다른 사람에게 넘기는 일.",
         },
         "goal-conflict": {
           title: "목표 충돌",
@@ -628,9 +628,9 @@ export const company: Translated = {
       saved: "이 설정은 페이지의 다른 설정과 달리 바로 저장돼요.",
       choice: {
         workspace: "워크스페이스",
-        workspaceName: "워크스페이스의 컴퓨터에서만",
+        workspaceName: "워크스페이스의 모든 컴퓨터에서",
         workspaceFooter:
-          "어떤 봇도 사람의 개인 컴퓨터에서 일하지 않아요. 페어링된 컴퓨터와 명령어를 실행하는 다른 곳은 그대로 쓸 수 있어요.",
+          "봇은 Helpovi가 설치된 컴퓨터, 페어링한 컴퓨터, 그 밖에 명령을 실행하는 곳에서 일해요. 개인 기기에서는 절대 일하지 않아요.",
         one: "자기 컴퓨터",
         oneName: "자기 컴퓨터에서만",
         oneFooter:
@@ -665,7 +665,7 @@ export const company: Translated = {
       loadFailed: "무엇이 멈추는지 불러오지 못했어요.",
       inForce: "이 워크스페이스의 봇은 자기 컴퓨터에서만 일해요.",
       open: "규칙 보기",
-      held: "봇이 아직 자기 컴퓨터에서만 일해요. 이 워크스페이스의 규칙은 더 많은 곳을 허용하지만, 다른 Helpovi가 설정했거나 출처를 알 수 없는 규칙이 봇의 Hermes에 남아 있어요.",
+      held: "봇은 여전히 자기 컴퓨터에서만 일해요. 이 워크스페이스의 규칙은 꺼져 있지만, 봇의 Hermes에 다른 Helpovi의 규칙이나 출처를 알 수 없는 규칙이 남아 있어요.",
       heldAdvice:
         "이 규칙이 필요한 다른 워크스페이스가 없을 때만 제거하세요. 이 Hermes를 계속 쓰는 Helpovi가 있으면 다음에 시작할 때 규칙을 다시 설정해요.",
       lift: "남아 있는 규칙 제거",
@@ -1733,6 +1733,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}}개 항목은 그 뒤로 바뀌었거나 접근할 수 없어서 그대로 뒀어요.",
     someone: "다른 멤버",
+    throughAssistant: "{{name}} ({{assistant}} 경유)",
     server: "Helpovi",
     fields: {
       levels: "결정 권한",

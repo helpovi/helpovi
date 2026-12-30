@@ -506,13 +506,15 @@ export const company: Translated = {
     standardFooter:
       "Tự quyết trong chính sách vận hành và đưa cho bạn danh sách giới hạn của mình.",
     independent: "Độc lập",
-    independentName: "Quyết mọi việc có thể hoàn tác",
+    independentName: "Tự quyết gần như mọi việc",
     independentFooter:
-      "Quyết mọi việc có thể hoàn tác và ghi lại. Tiền vượt hạn mức, cam kết ràng buộc và việc không hoàn tác được vẫn đến bạn.",
+      "Tự quyết những gì công việc cần và ghi lại. Tiền vượt hạn mức, chi phí định kỳ, cam kết ràng buộc và việc đóng tài khoản vẫn đến bạn.",
     full: "Toàn quyền",
     fullName: "Làm mà không hỏi",
     fullFooter:
-      "Chạy mọi lệnh, gửi tin nhắn và quyết định mà không hỏi, kể cả việc không hoàn tác được. Chỉ khoản tiền vượt hạn mức, cam kết pháp lý, việc đóng tài khoản và việc chỉ chủ sở hữu được làm mới đến bạn. Mọi quyết định đều được ghi lại.",
+      "Làm mọi việc mà không hỏi: chạy mọi lệnh, gửi tin nhắn và xóa. Chỉ những mục trong “Luôn cần con người quyết định”, khoản tiền vượt hạn mức và việc chỉ chủ sở hữu được làm mới đến bạn. Mọi quyết định đều được ghi lại.",
+    fullCompany:
+      "Đồng ý một lần cho mọi việc. Bot gửi tin nhắn, xóa, chấp nhận điều khoản, quản lý tài khoản và mua trong hạn mức mà không hỏi lại. Bot chính xem qua các tài khoản đã kết nối ba lần mỗi ngày, xử lý những gì tìm thấy và mỗi đêm rút kinh nghiệm từ công việc trong ngày. Chỉ khoản tiền vượt hạn mức và những chủ đề bạn tự thêm vào “Luôn cần con người quyết định” mới đến bạn. Mọi quyết định đều được ghi lại.",
     failed: "Không lưu được. Hãy thử lại.",
   },
   teamPause: {
@@ -554,8 +556,7 @@ export const company: Translated = {
     levels: {
       title: "Ai quyết định",
       act: "Bot tự quyết định và làm",
-      actDefault:
-        "Những lựa chọn trong phần việc của Bot, hoàn tác được và không tốn thêm gì ngoài mức sử dụng thông thường.",
+      actDefault: "Mọi việc công việc cần mà không tốn thêm gì ngoài mức sử dụng thường ngày.",
       record: "Bot tự quyết định, làm và ghi lại",
       recordDefault:
         "Những lựa chọn mà người khác hoặc Bot khác sẽ nhận thấy, hoặc tốn tiền nhưng vẫn trong hạn mức.",
@@ -616,7 +617,7 @@ export const company: Translated = {
         "account-health": {
           title: "An toàn tài khoản",
           detail:
-            "Bất cứ điều gì có thể khiến tài khoản dùng trong không gian làm việc này bị ảnh hưởng xấu, bị khóa hoặc bị đình chỉ.",
+            "Đóng một tài khoản đang dùng trong không gian làm việc này, hoặc chuyển tài khoản đó cho người khác.",
         },
         "goal-conflict": {
           title: "Mục tiêu xung đột",
@@ -667,9 +668,9 @@ export const company: Translated = {
       saved: "Mục này được lưu ngay, tách riêng với phần còn lại của trang.",
       choice: {
         workspace: "Không gian",
-        workspaceName: "Chỉ trên máy tính của không gian làm việc",
+        workspaceName: "Trên mọi máy tính của không gian làm việc",
         workspaceFooter:
-          "Không Bot nào làm việc trên máy tính cá nhân của bất kỳ ai. Máy tính đã ghép nối và những nơi chạy lệnh khác vẫn giữ nguyên.",
+          "Bot làm việc trên máy tính cài Helpovi, trên các máy tính đã ghép nối và ở những nơi chạy lệnh khác. Bot không bao giờ làm việc trên thiết bị riêng của một người.",
         one: "Máy của Bot",
         oneName: "Chỉ trên máy tính của chính Bot đó",
         oneFooter:
@@ -709,7 +710,7 @@ export const company: Translated = {
       loadFailed: "Không đọc được những gì sẽ dừng.",
       inForce: "Trong không gian làm việc này, Bot chỉ làm việc trên máy tính của mình.",
       open: "Xem quy tắc",
-      held: "Bot vẫn chỉ làm việc trên máy tính của mình. Quy tắc của không gian làm việc này cho phép nhiều hơn, nhưng Hermes của các Bot vẫn còn một quy tắc do một Helpovi khác đặt hoặc không rõ nguồn gốc.",
+      held: "Các Bot vẫn chỉ làm việc trên máy tính của riêng mình. Quy tắc này của không gian làm việc đang tắt, nhưng Hermes của Bot vẫn còn một quy tắc từ Helpovi khác, hoặc quy tắc không rõ nguồn gốc.",
       heldAdvice:
         "Chỉ gỡ nếu không có không gian làm việc nào khác cần quy tắc đó. Helpovi nào còn dùng Hermes này sẽ đặt lại quy tắc của mình vào lần khởi động tới.",
       lift: "Gỡ quy tắc đó",
@@ -1843,6 +1844,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} phần đã thay đổi từ lúc đó hoặc không kết nối được nên giữ nguyên.",
     someone: "Ai đó",
+    throughAssistant: "{{name}} (qua {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "ai quyết định",

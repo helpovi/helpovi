@@ -92,17 +92,16 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Ungependa Bot huyu aangalie akaunti zako zilizounganishwa mara kwa mara na kukuambia kinachokuhitaji?",
-    does: "Husoma barua pepe na kalenda zilizounganishwa na kuleta kadi isiyozidi moja kila mara, kwa ajili yako tu.",
+      "Ungependa Bot huyu apitie akaunti zako zilizounganishwa mara kwa mara na kushughulikia anachokipata?",
+    does: "Husoma barua pepe, kalenda na huduma nyingine zilizounganishwa. Yanayohitaji kufanywa huyamaliza kwenye gumzo lako: hujibu, huweka miadi, hurekebisha na kukueleza alichofanya.",
     never:
-      "Helpovi hukataa kingine chochote wakati wa kuangalia: hatumi chochote, habadilishi chochote na hafungui tovuti yoyote. Anaweza kuacha rasimu kwenye kisanduku chako cha barua.",
+      "Wakati wa kupitia, husoma tu, kwa hiyo hakuna kilicho kwenye barua pepe ya mtu usiyemjua kinachoweza kumfanya atende. Baadaye hufanya kazi kwenye gumzo lako, kwa kanuni zilezile za siku zote.",
     cost: "Kila mara anapoangalia hutumia kiasi kidogo cha akaunti yako ya akili bandia, kila siku.",
     often: "Mara ngapi kwa siku?",
     times_one: "Mara moja",
     times_other: "Mara {{count}}",
     yes: "Ndiyo, niangalizie",
-    started:
-      "Ameanza kuangalia kwa mara ya kwanza. Kinachokuhitaji kitaonekana kwenye ukurasa wa Eneo la kazi.",
+    started: "Upitiaji wa kwanza umeanza. Matokeo yake yataonekana kwenye gumzo lako.",
     startFailed: "Imeshindwa kuanza kuangalia. Jaribu tena.",
     on: "{{bot}} hukuangalizia akaunti zako zilizounganishwa.",
     stop: "Aache kuangalia",

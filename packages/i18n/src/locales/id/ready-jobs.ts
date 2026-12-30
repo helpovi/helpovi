@@ -91,15 +91,15 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Perlukah Bot ini sesekali memeriksa akun Anda yang terhubung dan memberi tahu apa yang perlu Anda?",
-    does: "Bot membaca email dan kalender yang terhubung dan mengangkat maksimal satu kartu tiap kali, hanya untuk Anda.",
+      "Biarkan Bot ini sesekali memeriksa akun yang terhubung dan menangani yang ditemukannya?",
+    does: "Bot membaca email, kalender, dan layanan lain yang terhubung. Yang perlu dikerjakan diselesaikan di chat Anda: Bot membalas, memesan jadwal, mengoreksi, dan memberi tahu apa yang dilakukannya.",
     never:
-      "Helpovi menolak hal lain dalam pemeriksaan: tidak mengirim, tidak mengubah, dan tidak membuka situs web apa pun. Bot mungkin meninggalkan draf di kotak surat Anda.",
+      "Saat memeriksa, Bot hanya membaca, jadi isi email dari orang asing tidak bisa membuatnya bertindak. Sesudahnya Bot bekerja di chat Anda, dengan aturan yang sama seperti biasa.",
     cost: "Setiap pemeriksaan memakai sedikit akun AI Anda, setiap hari.",
     often: "Berapa kali sehari?",
     times_other: "{{count}} kali",
     yes: "Ya, periksa untuk saya",
-    started: "Pemeriksaan pertama sudah dimulai. Yang perlu Anda muncul di halaman Ruang kerja.",
+    started: "Pemeriksaan pertama sudah dimulai. Hasilnya muncul di chat Anda.",
     startFailed: "Gagal mulai memeriksa. Coba lagi.",
     on: "{{bot}} memeriksa akun Anda yang terhubung untuk Anda.",
     stop: "Berhenti memeriksa",

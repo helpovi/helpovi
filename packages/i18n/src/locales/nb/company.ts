@@ -510,13 +510,15 @@ export const company: Translated = {
     standardFooter:
       "Bestemmer alene innenfor retningslinjene og tar med seg den lukkede listen til deg.",
     independent: "Selvstendig",
-    independentName: "Bestemmer alt som kan angres",
+    independentName: "Bestemmer nesten alt selv",
     independentFooter:
-      "Bestemmer alt som kan angres, og registrerer det. Penger over grensen, bindende forpliktelser og det som ikke kan angres, kommer fortsatt til deg.",
+      "Bestemmer det arbeidet krever, og registrerer det. Penger over grensen, gjentakende kostnader, bindende forpliktelser og å avslutte en konto kommer fortsatt til deg.",
     full: "Full",
     fullName: "Jobber uten å spørre",
     fullFooter:
-      "Kjører alle kommandoer, sender meldinger og bestemmer uten å spørre, også det som ikke kan angres. Bare penger over grensen, juridiske forpliktelser, å avslutte en konto og det bare en eier kan gjøre, kommer til deg. Alle beslutninger blir registrert.",
+      "Gjør alt arbeidet sitt uten å spørre: kjører alle kommandoer, sender meldinger og sletter. Bare det som står på den lukkede listen, penger over grensen og det bare en eier kan gjøre, kommer til deg. Alle beslutninger blir registrert.",
+    fullCompany:
+      "Ett ja for alt arbeid. Boter sender meldinger, sletter, godtar vilkår, administrerer kontoer og kjøper innenfor grensen uten å spørre igjen. Hovedboten ser gjennom de tilkoblede kontoene dine tre ganger om dagen, tar seg av det den finner, og lærer av dagen hver natt. Bare penger over grensen og emner du selv legger til på den lukkede listen, kommer til deg. Alle beslutninger blir registrert.",
     failed: "Dette kunne ikke lagres. Prøv igjen.",
   },
   teamPause: {
@@ -557,7 +559,7 @@ export const company: Translated = {
     levels: {
       title: "Hvem bestemmer",
       act: "Botene bestemmer og gjør det",
-      actDefault: "Valg i deres eget arbeid som kan angres og ikke koster noe utover det vanlige.",
+      actDefault: "Alt arbeidet krever, og som ikke koster noe utover vanlig forbruk.",
       record: "Botene bestemmer, gjør det og noterer det",
       recordDefault:
         "Valg som andre mennesker eller Boter vil merke, eller som bruker penger innenfor grensen.",
@@ -619,7 +621,8 @@ export const company: Translated = {
         },
         "account-health": {
           title: "Risiko for kontoer",
-          detail: "Alt som kan skade, låse eller stenge en konto som brukes i arbeidsområdet.",
+          detail:
+            "Å avslutte en konto som brukes i arbeidsområdet, eller overføre den til noen andre.",
         },
         "goal-conflict": {
           title: "Mål i konflikt",
@@ -671,9 +674,9 @@ export const company: Translated = {
       saved: "Valget lagres med en gang, uavhengig av resten av siden.",
       choice: {
         workspace: "Arbeidsområde",
-        workspaceName: "Bare på datamaskinene i arbeidsområdet",
+        workspaceName: "På alle datamaskinene i arbeidsområdet",
         workspaceFooter:
-          "Ingen Bot jobber på folks egne datamaskiner. Sammenkoblede datamaskiner og andre steder der kommandoer kjører, kan brukes som før.",
+          "Boter jobber på datamaskinen Helpovi ligger på, på sammenkoblede datamaskiner og de andre stedene for kommandoer. De jobber aldri på en persons egen enhet.",
         one: "Sin egen",
         oneName: "Bare på sin egen datamaskin",
         oneFooter:
@@ -713,7 +716,7 @@ export const company: Translated = {
       loadFailed: "Kunne ikke lese hva som kommer til å stoppe.",
       inForce: "I dette arbeidsområdet jobber Botene bare på sin egen datamaskin.",
       open: "Se regelen",
-      held: "Botene dine jobber fortsatt bare på sin egen datamaskin. Regelen for dette arbeidsområdet tillater mer, men i Hermes ligger det fortsatt en regel fra en annen Helpovi eller av ukjent opphav.",
+      held: "Botene dine jobber fortsatt bare på sin egen datamaskin. Regelen i arbeidsområdet er slått av, men deres Hermes har fortsatt en fra en annen Helpovi, eller en det ikke går an å si hvor kommer fra.",
       heldAdvice:
         "Fjern den bare hvis ingen andre arbeidsområder trenger den. En Helpovi som fortsatt bruker denne Hermes, legger inn regelen sin igjen neste gang den starter.",
       lift: "Fjern den regelen",
@@ -1845,6 +1848,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} deler er endret siden eller kunne ikke nås, så de ble stående slik de er.",
     someone: "Noen",
+    throughAssistant: "{{name}} (via {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "hvem som bestemmer",

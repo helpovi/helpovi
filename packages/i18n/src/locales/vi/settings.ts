@@ -30,6 +30,7 @@ export const settings: Translated = {
     models: "Mô hình",
     notifications: "Thông báo",
     security: "Bảo mật",
+    assistants: "Trợ lý AI",
     remoteAccess: "Truy cập từ xa",
     backups: "Sao lưu",
     memory: "Bộ nhớ",
@@ -967,6 +968,34 @@ export const settings: Translated = {
     done: "Đã hiểu",
     open: "Mở",
     notes: {
+      oneYes: {
+        title: "Đồng ý một lần cho mọi việc",
+        body: "Khi không gian làm việc được cấp toàn quyền, Bot gửi tin nhắn, sửa bản ghi và mua trong hạn mức mà không hỏi lại. Bạn chỉ cấp một lần trong Chính sách vận hành.",
+      },
+      findsAndSettles: {
+        title: "Bot chính xử lý những gì tìm thấy",
+        body: "Với toàn quyền, Bot chính xem qua các tài khoản đã kết nối ba lần mỗi ngày, giải quyết việc cần làm và báo cho bạn trong đoạn chat.",
+      },
+      untilDone: {
+        title: "Bot làm đến khi xong việc",
+        body: "Với việc nhiều bước, Bot tự làm tiếp cho đến khi xong hết. Bạn không còn phải viết “làm tiếp đi”.",
+      },
+      wholeLists: {
+        title: "Danh sách dài trong một lượt",
+        body: "Bot có thể trả lời, sửa hoặc viết nội dung cho từng dòng của một danh sách dài, và không dòng nào bị làm hai lần.",
+      },
+      outsideAssistants: {
+        title: "Dùng Helpovi từ ChatGPT hoặc Claude",
+        body: "Kết nối trợ lý AI bạn đang dùng. Trợ lý làm việc ở đây với quyền của bạn, và bạn có thể ngắt kết nối bất cứ lúc nào.",
+      },
+      freshChat: {
+        title: "Bắt đầu lại đoạn chat",
+        body: "Viết /new để bỏ lại các tin nhắn cũ. Bạn vẫn đọc được các tin nhắn đó, còn Bot giữ nguyên bộ nhớ, quy tắc và kỹ năng.",
+      },
+      workspaceComputers: {
+        title: "Bot chỉ làm việc trên máy tính của không gian làm việc",
+        body: "Bot được dùng toàn bộ những máy tính đang chạy Helpovi, và không bao giờ làm việc trên điện thoại hay máy tính riêng của bạn. Bạn dùng các thiết bị đó để nhắn và xem kết quả.",
+      },
       mainBotEquips: {
         title: "Bot chính trang bị cho các Bot khác",
         body: "Bot chính cấp công cụ và quyền cần cho công việc mà không hỏi bạn, rồi báo lại sau. Muốn tự quyết định, hãy hạ mức tự quyết trên trang của Bot chính.",

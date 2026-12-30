@@ -266,6 +266,12 @@ export const chat: Translated = {
         "D’ainmnigh {{name}} an chéad chéim eile agus stop. Leanfar ar aghaidh uaidh féin i gceann nóiméid.",
       stopped: "Stopadh é sula raibh sé críochnaithe.",
     },
+    unfinished: {
+      goesOn: "Níl gach rud déanta fós. Tá {{name}} ag leanúint ar aghaidh gan spreagadh.",
+      stopped: "Níl gach rud déanta fós. Tá {{name}} in ann leanúint ar aghaidh nuair a deir tú é.",
+      gaveUp:
+        "Lean {{name}} ar aghaidh gan spreagadh ach ní dhearnadh aon dul chun cinn eile. Deir an freagra deireanach cad atá ar iarraidh.",
+    },
   },
   backup: {
     live: {
@@ -334,6 +340,12 @@ export const chat: Translated = {
     "Rinneadh achoimre ar {{count}} dteachtaireacht níos luaithe chun spás a dhéanamh",
   compactionCount_other:
     "Rinneadh achoimre ar {{count}} teachtaireacht níos luaithe chun spás a dhéanamh",
+  fresh: {
+    start: "Tosaigh as an nua",
+    line: "Tosaíodh as an nua. Coinníonn {{name}} an chuimhne, na rialacha agus na scileanna.",
+    busy: "Is féidir leat tosú as an nua nuair a bheidh an freagra seo críochnaithe.",
+    failed: "Níorbh fhéidir an comhrá a thosú as an nua. Bain triail eile as ar ball.",
+  },
   wake: {
     helpers: "Tá na cúntóirí ar ais",
     command: "Críochnaíodh ordú",
@@ -345,6 +357,7 @@ export const chat: Translated = {
     carry: "Ag leanúint ar aghaidh leis an bhfreagra a stopadh",
     steps: "Chaith sé a chéimeanna go léir d’aon fhreagra amháin",
     announced: "Lean sé ar aghaidh uaidh féin",
+    unfinished: "Leanadh ar aghaidh leis an méid a bhí ar iarraidh",
     wait: "Tháinig deireadh le fanacht sa chomhrá seo",
     mail: "Tháinig ríomhphost isteach",
     plan: "Tá gach cuid de phlean stoptha",
@@ -720,6 +733,9 @@ export const chat: Translated = {
   },
   commands: {
     label: "Orduithe",
+    new: "Tosaigh as an nua",
+    newHint:
+      "Fág na teachtaireachtaí níos luaithe i do dhiaidh; fanann an chuimhne, na rialacha agus na scileanna",
     goal: "Socraigh sprioc",
     goalHint: "Lean den obair go dtí go mbeidh sí déanta",
     btw: "Ceist thapa",
@@ -1321,11 +1337,10 @@ export const chat: Translated = {
     full: "Cé chomh lán is atá an comhrá",
     fullValue: "{{percent}}% lán",
     fullHint:
-      "Nuair a bhíonn sé lán, déanann {{name}} achoimre ar na teachtaireachtaí is luaithe chun spás a dhéanamh.",
+      "Nuair a líonann sé, déanann {{name}} achoimre ar na teachtaireachtaí is luaithe chun spás a dhéanamh. Tosaigh as an nua chun iad a fhágáil i do dhiaidh; fanann an chuimhne, na rialacha agus na scileanna.",
     summarize: "Déan achoimre anois",
     summarizing: "Achoimre á déanamh…",
-    summarizeBusy:
-      "Is féidir achoimre a dhéanamh nuair a bheidh an freagra seo críochnaithe ag {{name}}.",
+    makeRoomBusy: "Is féidir leat é seo a dhéanamh nuair a chríochnaíonn {{name}} an freagra seo.",
     summarizeFailed:
       "Níorbh fhéidir achoimre a dhéanamh ar an gcomhrá. Bain triail eile as i gceann nóiméid.",
     cost: "Costas go dtí seo",

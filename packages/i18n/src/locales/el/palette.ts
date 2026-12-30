@@ -55,6 +55,8 @@ export const palette: Translated = {
       models: "υπηρεσία ai κλειδί πάροχος συνδρομή σκέψη μοντέλο",
       notifications: "ειδοποιήσεις push ήχος μηνύματα διακομιστής κλειστός alerts",
       security: "είσοδος κωδικός πρόσβασης κλειδί πρόσβασης συσκευές κωδικός password passkey",
+      assistants:
+        "chatgpt claude cursor codex mcp σύνδεση connector εξωτερικός τεχνητή νοημοσύνη ai βοηθός",
       remoteAccess: "εξωτερική διεύθυνση διαδίκτυο τούνελ domain τηλέφωνο",
       backups: "αντίγραφο ασφαλείας επαναφορά αντιγραφή κλειδί ανάκτησης backup",
       memory: "θυμάται honcho ανάκληση ξεχνάει μνήμη",

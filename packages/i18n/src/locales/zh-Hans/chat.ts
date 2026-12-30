@@ -231,6 +231,11 @@ export const chat: Translated = {
       goesOn: "{{name}} 说明了下一步后停下了。稍后它会自动继续。",
       stopped: "尚未完成就停止了。",
     },
+    unfinished: {
+      goesOn: "还没有全部完成。{{name}} 会自己继续。",
+      stopped: "还没有全部完成。你可以让 {{name}} 继续。",
+      gaveUp: "{{name}} 自己继续做过，但没有更多进展。还缺什么，见最后一条回复。",
+    },
   },
   backup: {
     live: {
@@ -277,6 +282,12 @@ export const chat: Translated = {
   },
   compaction: "为腾出空间，较早的消息已整理为摘要",
   compactionCount_other: "为腾出空间，{{count}} 条较早的消息已整理为摘要",
+  fresh: {
+    start: "重新开始",
+    line: "已重新开始。{{name}} 保留记忆、规则和技能。",
+    busy: "这条回复完成后就可以重新开始。",
+    failed: "聊天无法重新开始，请稍后重试。",
+  },
   wake: {
     helpers: "帮手回来了",
     command: "一条命令已完成",
@@ -288,6 +299,7 @@ export const chat: Translated = {
     carry: "正在继续中断的回复",
     steps: "一次回复的步骤已用完",
     announced: "已自动继续",
+    unfinished: "已继续处理缺少的部分",
     wait: "这个聊天里的一项等待结束了",
     mail: "收到一封邮件",
     plan: "一个计划的所有部分都停止了",
@@ -598,6 +610,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "命令",
+    new: "重新开始",
+    newHint: "不再带上之前的消息；记忆、规则和技能保留",
     goal: "设定目标",
     goalHint: "一直工作，直到完成",
     btw: "顺便问",
@@ -1112,10 +1126,11 @@ export const chat: Translated = {
     thinking: "思考深度",
     full: "聊天已用空间",
     fullValue: "已用 {{percent}}%",
-    fullHint: "空间用满后，{{name}} 会把最早的消息整理成摘要，腾出空间。",
+    fullHint:
+      "空间用满后，{{name}} 会把最早的消息整理成摘要，腾出空间。重新开始则不再带上这些消息；记忆、规则和技能保留。",
     summarize: "立即整理摘要",
     summarizing: "正在整理摘要…",
-    summarizeBusy: "{{name}} 完成这条回复后即可整理摘要。",
+    makeRoomBusy: "{{name}} 完成这条回复后即可操作。",
     summarizeFailed: "聊天摘要整理失败，请稍后重试。",
     cost: "目前费用",
     costUnknown: "模型服务未提供",

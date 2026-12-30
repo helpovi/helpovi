@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "Iesaistīja palīgus",
     failed: "Neizdevās iesaistīt palīgus",
   },
+  list: {
+    running: "Strādā ar sarakstu",
+    done: "Izstrādāja sarakstu",
+    failed: "Saraksts palika nepabeigts",
+  },
   plan: {
     running: "Plāno",
     done: "Mainīja plānu",

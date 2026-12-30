@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "Cuireadh cúntóirí i mbun oibre",
     failed: "Níorbh fhéidir cúntóirí a chur i mbun oibre",
   },
+  list: {
+    running: "Ag obair trí liosta",
+    done: "Oibríodh trí liosta",
+    failed: "Níor críochnaíodh an liosta",
+  },
   plan: {
     running: "Ag pleanáil",
     done: "Nuashonraíodh an plean",

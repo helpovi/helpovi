@@ -127,6 +127,7 @@ export const asks: Translated = {
     on: "Ar siúl",
     off: "Múchta",
     spendLimit: "An méid is féidir le Bot a chaitheamh ar chinneadh amháin gan fiafraí",
+    fullAccess: "Oibríonn na Botanna gan cheist a chur",
     apply: "Cuir i bhfeidhm",
     applied: "Cuireadh na socruithe i bhfeidhm",
     appliedLine: "Cloífidh {{name}} leo as seo amach.",

@@ -125,6 +125,7 @@ export const asks: Translated = {
     on: "Sees",
     off: "Väljas",
     spendLimit: "Kui palju võib Bot ühe otsusega küsimata kulutada",
+    fullAccess: "Botid töötavad küsimata",
     apply: "Rakenda",
     applied: "Seaded rakendatud",
     appliedLine: "Edaspidi lähtub {{name}} neist seadetest.",

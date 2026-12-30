@@ -29,6 +29,7 @@ export const settings: Translated = {
     models: "Modele",
     notifications: "Powiadomienia",
     security: "Bezpieczeństwo",
+    assistants: "Asystenci AI",
     remoteAccess: "Dostęp zdalny",
     backups: "Kopie zapasowe",
     memory: "Pamięć",
@@ -1004,6 +1005,34 @@ export const settings: Translated = {
     done: "Rozumiem",
     open: "Otwórz",
     notes: {
+      oneYes: {
+        title: "Jedna zgoda na całą pracę",
+        body: "Z pełnym dostępem w obszarze roboczym Boty wysyłają wiadomości, zmieniają rekordy i kupują w ramach twojego limitu bez ponownego pytania. Dajesz go raz w polityce działania.",
+      },
+      findsAndSettles: {
+        title: "Główny Bot zajmuje się tym, co znajdzie",
+        body: "Z pełnym dostępem trzy razy dziennie przegląda twoje połączone konta, załatwia, co trzeba, i mówi ci o tym w czacie.",
+      },
+      untilDone: {
+        title: "Boty pracują, aż skończą",
+        body: "Przy pracy w kilku krokach Bot sam idzie dalej, aż wszystko będzie gotowe. Nie musisz już pisać „dalej”.",
+      },
+      wholeLists: {
+        title: "Długie listy za jednym razem",
+        body: "Bot może odpowiedzieć, coś zmienić albo napisać dla każdego wiersza długiej listy i żadnego nie robi dwa razy.",
+      },
+      outsideAssistants: {
+        title: "Helpovi z ChatGPT lub Claude",
+        body: "Połącz asystenta AI, z którego już korzystasz. Działa tu z twoimi uprawnieniami i możesz go w każdej chwili odłączyć.",
+      },
+      freshChat: {
+        title: "Zacznij czat od nowa",
+        body: "Napisz /new, żeby zostawić wcześniejsze wiadomości za sobą. Nadal możesz je czytać, a Bot zachowuje pamięć, zasady i umiejętności.",
+      },
+      workspaceComputers: {
+        title: "Boty pracują tylko na komputerach obszaru roboczego",
+        body: "W pełni korzystają z komputerów, na których działa Helpovi, i nigdy nie pracują na twoim telefonie ani komputerze. Z nich piszesz i oglądasz wyniki.",
+      },
       mainBotEquips: {
         title: "Główny Bot wyposaża pozostałe Boty",
         body: "Narzędzia i uprawnienia potrzebne im do pracy przyznaje bez pytania, a potem daje ci znać. Jeśli chcesz decydować samodzielnie, obniż na stronie głównego Bota to, jak dużo decyduje.",

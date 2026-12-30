@@ -89,16 +89,16 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Bot này có nên thỉnh thoảng xem qua các tài khoản đã kết nối và cho bạn biết điều gì cần bạn không?",
-    does: "Bot đọc email và lịch đã kết nối và mỗi lần nêu tối đa một thẻ, chỉ cho bạn.",
+      "Cho Bot này thỉnh thoảng xem qua các tài khoản đã kết nối và xử lý những gì tìm thấy?",
+    does: "Bot đọc email, lịch và các dịch vụ khác đã kết nối. Việc cần làm được giải quyết trong đoạn chat với bạn: Bot trả lời, đặt lịch, sửa lỗi và cho bạn biết đã làm gì.",
     never:
-      "Helpovi từ chối mọi việc khác trong lần xem: không gửi gì, không đổi gì và không mở trang web nào. Bot có thể để một bản nháp trong hộp thư.",
+      "Trong lúc xem, Bot chỉ đọc, nên nội dung email của người lạ không thể khiến Bot hành động. Sau đó Bot làm việc trong đoạn chat với bạn, theo đúng các quy tắc như mọi khi.",
     cost: "Mỗi lần xem dùng một ít tài khoản AI của bạn, hằng ngày.",
     often: "Mỗi ngày mấy lần?",
     times_one: "{{count}} lần",
     times_other: "{{count}} lần",
     yes: "Đồng ý, xem giúp tôi",
-    started: "Lần xem đầu tiên đã bắt đầu. Những gì cần bạn hiện ở trang Không gian làm việc.",
+    started: "Lần xem đầu tiên đã bắt đầu. Kết quả sẽ hiện trong đoạn chat với bạn.",
     startFailed: "Không bắt đầu xem được. Hãy thử lại.",
     on: "{{bot}} xem các tài khoản đã kết nối của bạn.",
     stop: "Ngừng xem",

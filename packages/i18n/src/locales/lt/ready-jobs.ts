@@ -100,10 +100,10 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Ar šiam Botui retkarčiais peržiūrėti jūsų prijungtas paskyras ir pasakyti, kas jūsų laukia?",
-    does: "Jis skaito prijungtą paštą bei kalendorių ir kiekvieną kartą iškelia daugiausia vieną kortelę, matomą tik jums.",
+      "Ar šiam Botui retkarčiais peržiūrėti jūsų prijungtas paskyras ir sutvarkyti, ką randa?",
+    does: "Jis skaito prijungtą paštą, kalendorių ir kitas paslaugas. Tai, ką reikia padaryti, sutvarko jūsų pokalbyje: atsako, rezervuoja, pataiso ir pasako, ką padarė.",
     never:
-      "Peržiūros metu „Helpovi“ atmeta visa kita: jis nieko nesiunčia, nieko nekeičia ir neatidaro jokios svetainės. Jis gali palikti juodraštį jūsų pašto dėžutėje.",
+      "Pati peržiūra tik skaito, todėl niekas, kas parašyta svetimo žmogaus laiške, negali priversti jo veikti. Paskui jis dirba jūsų pokalbyje pagal tas pačias taisykles kaip visada.",
     cost: "Kiekviena peržiūra kasdien sunaudoja šiek tiek jūsų DI paskyros.",
     often: "Kiek kartų per dieną?",
     times_one: "{{count}} kartą",
@@ -111,7 +111,7 @@ export const readyJobs: Translated = {
     times_many: "{{count}} karto",
     times_other: "{{count}} kartų",
     yes: "Taip, peržiūrėti už mane",
-    started: "Pirma peržiūra pradėta. Kas jūsų laukia, matysite puslapyje „Darbo erdvė“.",
+    started: "Pirma peržiūra pradėta. Jos rezultatas pasirodys jūsų pokalbyje.",
     startFailed: "Nepavyko pradėti peržiūros. Bandykite dar kartą.",
     on: "{{bot}} už jus peržiūri prijungtas paskyras.",
     stop: "Nebeperžiūrėti",

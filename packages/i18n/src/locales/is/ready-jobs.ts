@@ -95,16 +95,16 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Á þessi Botti að líta yfir tengdu reikningana þína öðru hverju og segja þér hvað bíður þín?",
-    does: "Tengdi pósturinn og dagatalið eru lesin og í hvert sinn er mest eitt kort búið til, aðeins fyrir þig.",
+      "Á þessi Botti að líta yfir tengdu reikningana þína öðru hverju og sinna því sem hann finnur?",
+    does: "Hann les tengda póstinn, dagatalið og aðrar þjónustur. Það sem þarf að gera afgreiðir hann í spjalli ykkar: hann svarar, bókar, leiðréttir og segir þér hvað hann gerði.",
     never:
-      "Helpovi hafnar öllu öðru við slíka athugun: ekkert er sent, engu breytt og engin vefsíða opnuð. Drög geta verið skilin eftir í pósthólfinu þínu.",
+      "Athugunin sjálf les aðeins, svo ekkert í pósti frá ókunnugum getur fengið hann til að gera neitt. Á eftir vinnur hann í spjalli ykkar, eftir sömu reglum og alltaf.",
     cost: "Hver athugun notar svolítið af gervigreindarreikningnum þínum, daglega.",
     often: "Hve oft á dag?",
     times_one: "{{count}} sinni",
     times_other: "{{count}} sinnum",
     yes: "Já, athugaðu fyrir mig",
-    started: "Fyrsta athugunin er hafin. Það sem bíður þín birtist á síðu vinnusvæðisins.",
+    started: "Fyrsta athugunin er hafin. Það sem kemur út úr henni birtist í spjalli ykkar.",
     startFailed: "Ekki tókst að byrja. Reyndu aftur.",
     on: "{{bot}} lítur yfir tengdu reikningana þína fyrir þig.",
     stop: "Hætta að athuga",

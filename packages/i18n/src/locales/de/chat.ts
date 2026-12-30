@@ -260,6 +260,12 @@ export const chat: Translated = {
         "{{name}} hat den nächsten Schritt genannt und dann angehalten. Gleich geht es von selbst weiter.",
       stopped: "Angehalten, bevor es fertig war.",
     },
+    unfinished: {
+      goesOn: "Noch ist nicht alles erledigt. {{name}} macht von selbst weiter.",
+      stopped: "Noch ist nicht alles erledigt. {{name}} macht weiter, wenn du es sagst.",
+      gaveUp:
+        "{{name}} hat von selbst weitergemacht und kam nicht weiter. Die letzte Antwort sagt, was fehlt.",
+    },
   },
   backup: {
     live: {
@@ -311,6 +317,12 @@ export const chat: Translated = {
   compactionCount_one: "{{count}} ältere Nachricht wurde zusammengefasst, um Platz zu schaffen",
   compactionCount_other:
     "{{count}} ältere Nachrichten wurden zusammengefasst, um Platz zu schaffen",
+  fresh: {
+    start: "Neu anfangen",
+    line: "Neu angefangen. Gedächtnis, Regeln und Skills von {{name}} bleiben erhalten.",
+    busy: "Du kannst neu anfangen, sobald diese Antwort fertig ist.",
+    failed: "Der Chat konnte nicht neu anfangen. Versuch es gleich noch einmal.",
+  },
   wake: {
     helpers: "Die Helfer sind zurück",
     command: "Ein Befehl ist durchgelaufen",
@@ -322,6 +334,7 @@ export const chat: Translated = {
     carry: "Setzt die abgebrochene Antwort fort",
     steps: "Schritte für eine Antwort aufgebraucht",
     announced: "Von selbst weitergemacht",
+    unfinished: "Beim Fehlenden weitergemacht",
     wait: "Ein Warten in diesem Chat ist vorbei",
     mail: "Eine E-Mail ist da",
     plan: "Alle Teile eines Plans sind angehalten",
@@ -656,6 +669,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Befehle",
+    new: "Neu anfangen",
+    newHint: "Frühere Nachrichten zurücklassen; Gedächtnis, Regeln und Skills bleiben",
     goal: "Ziel setzen",
     goalHint: "Arbeitet weiter, bis es erreicht ist",
     btw: "Kurze Frage",
@@ -1197,10 +1212,10 @@ export const chat: Translated = {
     full: "Wie voll der Chat ist",
     fullValue: "Zu {{percent}} % voll",
     fullHint:
-      "Wird es eng, fasst {{name}} die ältesten Nachrichten zusammen, um Platz zu schaffen.",
+      "Wird es eng, fasst {{name}} die ältesten Nachrichten zusammen, um Platz zu schaffen. Fang neu an, um sie zurückzulassen; Gedächtnis, Regeln und Skills bleiben.",
     summarize: "Jetzt zusammenfassen",
     summarizing: "Wird zusammengefasst…",
-    summarizeBusy: "Zusammenfassen geht, sobald {{name}} mit dieser Antwort fertig ist.",
+    makeRoomBusy: "Das geht, sobald {{name}} diese Antwort fertig hat.",
     summarizeFailed: "Der Chat konnte nicht zusammengefasst werden. Versuch es gleich noch einmal.",
     cost: "Kosten bisher",
     costUnknown: "Der Dienst des Modells meldet keine Kosten",

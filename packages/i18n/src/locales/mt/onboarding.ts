@@ -66,6 +66,30 @@ export const onboarding: Translated = {
       body: "Ngħid lill-Bot x’għandi f’moħħi.",
     },
   },
+  mandate: {
+    title: "Il-Bots tiegħek għandhom jaħdmu bla ma jistaqsu?",
+    body: "Iva waħda tkopri xogħolhom kollu. Tista’ tbiddilha meta trid taħt Spazju tax-xogħol, Politika operattiva.",
+    works: {
+      title: "Itemmu x-xogħol",
+      body: "Jiktbu lill-klijenti u lill-fornituri, jibdlu u jħassru rekords, jaċċettaw termini u jimmaniġġjaw kontijiet.",
+    },
+    looks: {
+      title: "Jaraw x’hemm bżonn isir",
+      body: "Il-Bot prinċipali jħares lejn il-kontijiet konnessi tiegħek tliet darbiet kuljum u jieħu ħsieb dak li jsib. Dan juża ftit mill-kont tal-AI tiegħek.",
+    },
+    learns: {
+      title: "Jitjiebu",
+      body: "Kull lejl jitgħallmu mill-ġurnata: x’ħadem, x’ikkoreġejt.",
+    },
+    money: {
+      title: "Sa $50 għal kull xirja",
+      body: "Kull ħaġa ogħla tiġi għandek l-ewwel. Kull deċiżjoni tibqa’ mniżżla.",
+    },
+    yes: "Iva, aħdmu bla ma tistaqsu",
+    no: "Le, ġibuli l-importanti",
+    failed:
+      "It-tweġiba tiegħek ma ġietx issejvjata. Agħżilha taħt Spazju tax-xogħol, Politika operattiva.",
+  },
   done: {
     title: "Il-Bot {{name}} lest",
     body: "Għid lill-Bot b’xiex tixtieq li jgħinek l-ewwel.",

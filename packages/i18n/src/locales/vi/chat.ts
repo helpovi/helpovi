@@ -247,6 +247,12 @@ export const chat: Translated = {
       goesOn: "{{name}} đã nêu bước tiếp theo rồi dừng. Lát nữa Bot sẽ tự làm tiếp.",
       stopped: "Đã dừng trước khi xong.",
     },
+    unfinished: {
+      goesOn: "Vẫn còn việc chưa xong. {{name}} đang tự làm tiếp.",
+      stopped: "Vẫn còn việc chưa xong. {{name}} có thể làm tiếp khi bạn bảo.",
+      gaveUp:
+        "{{name}} đã tự làm tiếp nhưng không tiến thêm được. Câu trả lời cuối cho biết còn thiếu gì.",
+    },
   },
   backup: {
     live: {
@@ -297,6 +303,12 @@ export const chat: Translated = {
   compaction: "Các tin nhắn cũ đã được tóm tắt để có thêm chỗ",
   compactionCount_one: "{{count}} tin nhắn cũ đã được tóm tắt để có thêm chỗ",
   compactionCount_other: "{{count}} tin nhắn cũ đã được tóm tắt để có thêm chỗ",
+  fresh: {
+    start: "Bắt đầu lại",
+    line: "Đã bắt đầu lại. {{name}} vẫn giữ bộ nhớ, quy tắc và kỹ năng.",
+    busy: "Bạn có thể bắt đầu lại khi câu trả lời này xong.",
+    failed: "Chưa bắt đầu lại được đoạn chat. Hãy thử lại sau giây lát.",
+  },
   wake: {
     helpers: "Các phụ tá đã xong việc",
     command: "Một lệnh đã chạy xong",
@@ -308,6 +320,7 @@ export const chat: Translated = {
     carry: "Đang làm tiếp câu trả lời đã dừng",
     steps: "Đã hết số bước cho một câu trả lời",
     announced: "Đã tự làm tiếp",
+    unfinished: "Đã làm tiếp phần còn thiếu",
     wait: "Một lượt chờ trong đoạn chat này đã kết thúc",
     mail: "Có email đến",
     plan: "Mọi phần của một kế hoạch đã dừng",
@@ -633,6 +646,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Lệnh",
+    new: "Bắt đầu lại",
+    newHint: "Bỏ lại tin nhắn cũ; bộ nhớ, quy tắc và kỹ năng vẫn giữ nguyên",
     goal: "Đặt mục tiêu",
     goalHint: "Làm việc cho đến khi hoàn thành",
     btw: "Hỏi nhanh",
@@ -1161,10 +1176,11 @@ export const chat: Translated = {
     thinking: "Mức suy nghĩ",
     full: "Độ đầy của đoạn chat",
     fullValue: "Đã đầy {{percent}}%",
-    fullHint: "Khi đầy, {{name}} sẽ tóm tắt những tin nhắn cũ nhất để có thêm chỗ.",
+    fullHint:
+      "Khi đầy, {{name}} sẽ tóm tắt những tin nhắn cũ nhất để có thêm chỗ. Bắt đầu lại để bỏ các tin nhắn đó lại; bộ nhớ, quy tắc và kỹ năng vẫn giữ nguyên.",
     summarize: "Tóm tắt ngay",
     summarizing: "Đang tóm tắt…",
-    summarizeBusy: "Bạn có thể tóm tắt khi {{name}} trả lời xong.",
+    makeRoomBusy: "Bạn có thể làm việc này khi {{name}} trả lời xong.",
     summarizeFailed: "Không tóm tắt được đoạn chat. Hãy thử lại sau giây lát.",
     cost: "Chi phí đến nay",
     costUnknown: "Dịch vụ của mô hình không báo",

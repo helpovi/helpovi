@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "모델",
     notifications: "알림",
     security: "보안",
+    assistants: "AI 어시스턴트",
     remoteAccess: "원격 접속",
     backups: "백업",
     memory: "메모리",
@@ -951,6 +952,34 @@ export const settings: Translated = {
     done: "확인",
     open: "열기",
     notes: {
+      oneYes: {
+        title: "한 번의 동의로 모든 일",
+        body: "워크스페이스에 전체 권한을 주면 봇이 다시 묻지 않고 메시지를 보내고, 기록을 바꾸고, 한도 안에서 구매해요. “운영 정책”에서 한 번만 주면 돼요.",
+      },
+      findsAndSettles: {
+        title: "메인 봇이 발견한 일을 처리해요",
+        body: "전체 권한이 있으면 연결된 계정을 하루 세 번 살펴보고, 해야 할 일을 처리한 뒤 채팅으로 알려 줘요.",
+      },
+      untilDone: {
+        title: "봇이 일이 끝날 때까지 계속해요",
+        body: "여러 단계로 된 일은 모두 끝날 때까지 봇이 알아서 이어서 해요. 이제 “계속해”라고 쓰지 않아도 돼요.",
+      },
+      wholeLists: {
+        title: "긴 목록도 한 번에",
+        body: "봇이 긴 목록의 모든 행에 대해 답하고, 바꾸고, 글을 쓸 수 있어요. 같은 행을 두 번 처리하지 않아요.",
+      },
+      outsideAssistants: {
+        title: "ChatGPT나 Claude에서 Helpovi 쓰기",
+        body: "이미 쓰는 AI 어시스턴트를 연결하세요. 여기서 내 권한으로 일하며, 연결은 언제든지 해제할 수 있어요.",
+      },
+      freshChat: {
+        title: "채팅 새로 시작하기",
+        body: "/new를 입력하면 이전 메시지를 두고 새로 시작해요. 이전 메시지는 계속 읽을 수 있고, 봇의 기억, 규칙, 스킬은 그대로예요.",
+      },
+      workspaceComputers: {
+        title: "봇은 워크스페이스의 컴퓨터에서만 일해요",
+        body: "봇은 Helpovi가 실행되는 컴퓨터를 마음껏 쓰고, 내 휴대폰이나 컴퓨터에서는 절대 일하지 않아요. 내 기기는 글을 쓰고 결과를 볼 때 써요.",
+      },
       mainBotEquips: {
         title: "메인 봇이 다른 봇에게 도구를 갖춰 줘요",
         body: "일에 필요한 도구와 권한을 묻지 않고 주고, 나중에 알려 줘요. 직접 결정하려면 메인 봇의 페이지에서 결정 범위를 낮추세요.",

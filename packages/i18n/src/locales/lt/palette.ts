@@ -55,6 +55,8 @@ export const palette: Translated = {
       models: "di paslauga raktas teikėjas prenumerata mąstymas",
       notifications: "įspėjimai pranešimai garsas žinutės serveris išjungtas",
       security: "prisijungimas slaptažodis prieigos raktas įrenginiai kodas",
+      assistants:
+        "chatgpt claude cursor codex mcp prijungti jungtis išorinis dirbtinis intelektas di asistentas",
       remoteAccess: "išorinis adresas internetas tunelis domenas telefonas",
       backups: "atsarginė kopija atkurti atkūrimo raktas",
       memory: "atmintis prisiminti honcho pamiršti",

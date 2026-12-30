@@ -30,6 +30,7 @@ export const settings: Translated = {
     models: "Modeliai",
     notifications: "Pranešimai",
     security: "Sauga",
+    assistants: "Dirbtinio intelekto asistentai",
     remoteAccess: "Nuotolinė prieiga",
     backups: "Atsarginės kopijos",
     memory: "Atmintis",
@@ -997,6 +998,34 @@ export const settings: Translated = {
     done: "Supratau",
     open: "Atidaryti",
     notes: {
+      oneYes: {
+        title: "Vienas „taip“ visiems darbams",
+        body: "Kai darbo erdvei suteikta visa prieiga, Botai siunčia žinutes, keičia įrašus ir perka neviršydami jūsų limito, daugiau neklausdami. Ją suteikiate vieną kartą skiltyje Veiklos politika.",
+      },
+      findsAndSettles: {
+        title: "Pagrindinis Botas sutvarko, ką randa",
+        body: "Turėdamas visą prieigą jis tris kartus per dieną peržiūri jūsų prijungtas paskyras, sutvarko, ką reikia, ir praneša jums pokalbyje.",
+      },
+      untilDone: {
+        title: "Botai tęsia, kol darbas baigtas",
+        body: "Atlikdamas kelių žingsnių darbą Botas tęsia savarankiškai, kol viskas baigta. Nebereikia rašyti „tęsk“.",
+      },
+      wholeLists: {
+        title: "Ilgi sąrašai vienu ypu",
+        body: "Botas gali atsakyti, ką nors pakeisti ar parašyti kiekvienai ilgo sąrašo eilutei ir nė vienos neapdoroja dukart.",
+      },
+      outsideAssistants: {
+        title: "Naudokite „Helpovi“ iš „ChatGPT“ ar „Claude“",
+        body: "Prijunkite jau naudojamą dirbtinio intelekto asistentą. Jis čia dirba su jūsų teisėmis, ir jį galite bet kada atjungti.",
+      },
+      freshChat: {
+        title: "Pradėkite pokalbį iš naujo",
+        body: "Parašykite /new, kad paliktumėte ankstesnes žinutes. Jas vis dar galite skaityti, o Botas išsaugo savo atmintį, taisykles ir įgūdžius.",
+      },
+      workspaceComputers: {
+        title: "Botai dirba tik darbo erdvės kompiuteriuose",
+        body: "Jie visiškai naudojasi kompiuteriais, kuriuose veikia „Helpovi“, ir niekada nedirba jūsų telefone ar kompiuteryje. Juose rašote ir matote rezultatus.",
+      },
       mainBotEquips: {
         title: "Pagrindinis Botas aprūpina kitus Botus",
         body: "Jis neklausdamas suteikia jiems darbui reikalingus įrankius ir leidimus, o paskui jums pasako. Jei norite spręsti patys, pagrindinio Boto puslapyje sumažinkite jo lygį.",

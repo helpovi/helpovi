@@ -96,17 +96,16 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Soll dieser Bot ab und zu deine verbundenen Konten durchsehen und dir sagen, was dich braucht?",
-    does: "Er liest die verbundene Post und den Kalender und legt höchstens eine Karte pro Mal an, nur für dich.",
+      "Soll dieser Bot ab und zu deine verbundenen Konten durchsehen und sich um das kümmern, was er findet?",
+    does: "Er liest die verbundene E-Mail, den Kalender und andere Dienste. Was zu tun ist, erledigt er in eurem Chat: Er antwortet, bucht, korrigiert und sagt dir, was er getan hat.",
     never:
-      "Helpovi verweigert bei diesem Nachsehen alles andere: Nichts wird gesendet, nichts geändert und keine Website geöffnet. Ein Entwurf kann in deinem Postfach liegen bleiben.",
+      "Beim Nachsehen selbst wird nur gelesen, daher kann nichts in der Mail eines Fremden ihn zum Handeln bringen. Danach arbeitet er in eurem Chat, nach denselben Regeln wie immer.",
     cost: "Jedes Nachsehen nutzt ein wenig von deinem KI-Konto, jeden Tag.",
     often: "Wie oft am Tag?",
     times_one: "Einmal",
     times_other: "{{count}}-mal",
     yes: "Ja, sieh für mich nach",
-    started:
-      "Das erste Nachsehen hat begonnen. Was dich braucht, erscheint auf der Workspace-Seite.",
+    started: "Das erste Nachsehen hat begonnen. Was dabei herauskommt, erscheint in eurem Chat.",
     startFailed: "Das Nachsehen konnte nicht gestartet werden. Versuch es noch einmal.",
     on: "{{bot}} sieht für dich deine verbundenen Konten durch.",
     stop: "Nachsehen beenden",

@@ -511,13 +511,15 @@ export const company: Translated = {
     standardFooter:
       "A működési szabályzaton belül egyedül dönt, és elé teszi a zárt listán szereplő ügyeket.",
     independent: "Önálló",
-    independentName: "Mindenben dönt, ami visszavonható",
+    independentName: "Szinte mindenben maga dönt",
     independentFooter:
-      "Mindenben dönt, ami visszavonható, és fel is jegyzi. A limit feletti összeg, a kötelező vállalás és a visszavonhatatlan lépés továbbra is hozzád jön.",
+      "Eldönti, amit a munkája megkíván, és feljegyzi. A limit feletti összeg, az ismétlődő költség, a kötelező vállalás és a fiók bezárása továbbra is hozzád jön.",
     full: "Teljes",
     fullName: "Kérdés nélkül dolgozik",
     fullFooter:
-      "Minden parancsot lefuttat, üzeneteket küld, és kérdés nélkül dönt, a visszavonhatatlan ügyekben is. Hozzád csak a limiten felüli költés, a jogi kötelezettségvállalás, a fiók bezárása és az jut el, amit csak tulajdonos tehet meg. Minden döntés megmarad a nyilvántartásban.",
+      "Minden munkáját kérdés nélkül elvégzi: lefuttat minden parancsot, üzeneteket küld és töröl. Hozzád csak a zárt listán szereplő ügy, a limit feletti összeg és az jut el, amit csak tulajdonos tehet meg. Minden döntés megmarad a nyilvántartásban.",
+    fullCompany:
+      "Egyetlen igen minden munkára. A Botok üzeneteket küldenek, törölnek, feltételeket fogadnak el, fiókokat kezelnek és a limiten belül vásárolnak, újabb kérdés nélkül. A fő Bot naponta háromszor átnézi a csatlakoztatott fiókjaidat, elintézi, amit talál, és minden éjjel tanul a napból. Hozzád csak a limit feletti összeg és az a téma jut el, amelyet te magad veszel fel a zárt listára. Minden döntés megmarad a nyilvántartásban.",
     failed: "Ezt nem sikerült menteni. Próbáld újra.",
   },
   teamPause: {
@@ -560,7 +562,7 @@ export const company: Translated = {
       title: "Ki dönt",
       act: "A Bot dönt, és meg is teszi",
       actDefault:
-        "Olyan döntések a saját munkáján belül, amelyek visszacsinálhatók, és a szokásos használaton felül nem kerülnek semmibe.",
+        "Minden, amit a munkájuk megkíván, és a szokásos használaton felül nem kerül semmibe.",
       record: "A Bot dönt, megteszi és feljegyzi",
       recordDefault:
         "Olyan döntések, amelyeket mások vagy más Botok is észrevesznek, vagy amelyek a limiten belül pénzbe kerülnek.",
@@ -622,8 +624,7 @@ export const company: Translated = {
         },
         "account-health": {
           title: "A fiókok épsége",
-          detail:
-            "Bármi, ami miatt egy itt használt fiók megsérülhet, zárolhatják vagy felfüggeszthetik.",
+          detail: "Egy ezen a munkaterületen használt fiók bezárása vagy átadása másnak.",
         },
         "goal-conflict": {
           title: "Ütköző célok",
@@ -675,9 +676,9 @@ export const company: Translated = {
       saved: "Ez azonnal mentve lesz, az oldal többi részétől függetlenül.",
       choice: {
         workspace: "Munkaterület",
-        workspaceName: "Csak a munkaterület számítógépein",
+        workspaceName: "A munkaterület minden számítógépén",
         workspaceFooter:
-          "Egyik Bot sem dolgozik az emberek saját számítógépén. A párosított számítógépek megmaradnak, és a parancsok a többi helyen továbbra is futhatnak.",
+          "A Botok azon a számítógépen, amelyen a Helpovi fut, a párosított számítógépeken és a parancsok többi helyén dolgoznak. Emberek saját készülékén soha.",
         one: "A sajátjuk",
         oneName: "Csak a saját számítógépükön",
         oneFooter:
@@ -718,7 +719,7 @@ export const company: Translated = {
       loadFailed: "Nem sikerült beolvasni, mi állna le.",
       inForce: "Ezen a munkaterületen a Botok csak a saját számítógépükön dolgoznak.",
       open: "Szabály megtekintése",
-      held: "A Botjaid továbbra is csak a saját számítógépükön dolgoznak. Ennek a munkaterületnek a szabálya többet is megengedne, de a Hermesükben még érvényben van egy olyan szabály, amely egy másik Helpovitól vagy ismeretlen helyről származik.",
+      held: "A Botjaid továbbra is csak a saját számítógépükön dolgoznak. Ennek a munkaterületnek a szabálya ki van kapcsolva, de a Hermesükben még van egy, amely egy másik Helpovitól vagy ismeretlen helyről származik.",
       heldAdvice:
         "Csak akkor távolítsd el, ha egyetlen másik munkaterületnek sincs rá szüksége. Ha egy másik Helpovi még használja ezt a Hermest, a következő indulásakor újra beállítja a szabályát.",
       lift: "Szabály eltávolítása",
@@ -1858,6 +1859,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} rész azóta megváltozott vagy nem volt elérhető, ezért úgy maradt, ahogy van.",
     someone: "Valaki",
+    throughAssistant: "{{name}} ({{assistant}} útján)",
     server: "Helpovi",
     fields: {
       levels: "ki dönt",

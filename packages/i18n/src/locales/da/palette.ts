@@ -54,6 +54,7 @@ export const palette: Translated = {
       models: "ai tjeneste nøgle udbyder abonnement tænkning",
       notifications: "notifikationer push lyd beskeder server slukket",
       security: "login adgangskode adgangsnøgle enheder kode",
+      assistants: "chatgpt claude cursor codex mcp forbind forbindelse ekstern ai",
       remoteAccess: "udefra adresse internet tunnel domæne telefon",
       backups: "backup gendan kopi gendannelsesnøgle",
       memory: "husk honcho genkald glem",

@@ -125,6 +125,7 @@ export const asks: Translated = {
     on: "Уключана",
     off: "Выключана",
     spendLimit: "Колькі Бот можа патраціць на адно рашэнне без пытання",
+    fullAccess: "Боты працуюць без пытанняў",
     apply: "Ужыць",
     applied: "Налады ўжыты",
     appliedLine: "Цяпер {{name}} будзе імі кіравацца.",

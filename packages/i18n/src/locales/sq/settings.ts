@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "Modelet",
     notifications: "Njoftimet",
     security: "Siguria",
+    assistants: "Asistentët e IA-së",
     remoteAccess: "Qasja në distancë",
     backups: "Kopjet rezervë",
     memory: "Kujtesa",
@@ -970,6 +971,34 @@ export const settings: Translated = {
     done: "E kuptova",
     open: "Hape",
     notes: {
+      oneYes: {
+        title: "Një po për gjithë punën",
+        body: "Me qasje të plotë për hapësirën e punës, Botët dërgojnë mesazhe, ndryshojnë regjistrime dhe blejnë brenda kufirit tënd pa pyetur më. E jep një herë te Politika operative.",
+      },
+      findsAndSettles: {
+        title: "Boti kryesor merret me atë që gjen",
+        body: "Me qasje të plotë i kontrollon llogaritë e tua të lidhura tri herë në ditë, zgjidh atë që duhet bërë dhe të tregon në bisedën tënde.",
+      },
+      untilDone: {
+        title: "Botët vazhdojnë derisa puna të mbarojë",
+        body: "Në punë me disa hapa, një Bot vazhdon vetë derisa të kryhet gjithçka. Nuk ke më nevojë të shkruash “vazhdo”.",
+      },
+      wholeLists: {
+        title: "Lista të gjata me një herë",
+        body: "Një Bot mund të përgjigjet, të ndryshojë ose të shkruajë diçka për çdo rresht të një liste të gjatë, dhe asnjë rresht nuk e bën dy herë.",
+      },
+      outsideAssistants: {
+        title: "Përdor Helpovi nga ChatGPT ose Claude",
+        body: "Lidh një asistent të IA-së që e përdor tashmë. Punon këtu me të drejtat e tua dhe mund ta shkëputësh në çdo kohë.",
+      },
+      freshChat: {
+        title: "Fillo një bisedë nga e para",
+        body: "Shkruaj /new për t’i lënë pas mesazhet e mëparshme. Mund t’i lexosh ende, dhe Boti e ruan kujtesën, rregullat dhe aftësitë.",
+      },
+      workspaceComputers: {
+        title: "Botët punojnë vetëm në kompjuterët e hapësirës së punës",
+        body: "I përdorin plotësisht kompjuterët ku punon Helpovi dhe nuk punojnë kurrë në telefonin ose kompjuterin tënd. Ata i përdor ti për të shkruar dhe për të parë rezultatet.",
+      },
       mainBotEquips: {
         title: "Boti kryesor pajis Botët e tjerë",
         body: "U jep mjetet dhe lejet që u duhen për punën pa të pyetur, dhe të njofton më pas. Nëse do të vendosësh vetë, ule nivelin e Botit kryesor në faqen e tij.",

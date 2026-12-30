@@ -126,6 +126,7 @@ export const asks: Translated = {
     on: "Títàn",
     off: "Pípa",
     spendLimit: "Iye tí Bot lè ná lórí ìpinnu kan láìbéèrè",
+    fullAccess: "Bot ń ṣiṣẹ́ láìbéèrè",
     apply: "Lò ó",
     applied: "Ààtò náà ti ń ṣiṣẹ́",
     appliedLine: "{{name}} máa tẹ̀ lé wọn láti ìsinsìnyí lọ.",

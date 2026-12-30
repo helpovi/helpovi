@@ -66,6 +66,29 @@ export const onboarding: Translated = {
       body: "Segja Bottanum mínum hvað ég er með í huga.",
     },
   },
+  mandate: {
+    title: "Eiga Bottarnir þínir að vinna án þess að spyrja?",
+    body: "Eitt já gildir um alla þeirra vinnu. Þú getur breytt því hvenær sem er undir Vinnusvæði > Starfsstefna.",
+    works: {
+      title: "Þeir ljúka verkinu",
+      body: "Þeir skrifa viðskiptavinum og birgjum, breyta og eyða færslum, samþykkja skilmála og sjá um reikninga.",
+    },
+    looks: {
+      title: "Þeir sjá hvað þarf að gera",
+      body: "Aðalbottinn lítur yfir tengdu reikningana þína þrisvar á dag og sinnir því sem hann finnur. Það notar svolítið af gervigreindarreikningnum þínum.",
+    },
+    learns: {
+      title: "Þeir verða betri",
+      body: "Á hverri nóttu læra þeir af deginum: hvað virkaði og hvað þú leiðréttir.",
+    },
+    money: {
+      title: "Allt að 50 USD fyrir hver kaup",
+      body: "Allt dýrara kemur fyrst til þín. Allar ákvarðanir eru skráðar.",
+    },
+    yes: "Já, vinna án þess að spyrja",
+    no: "Nei, ég fæ mikilvægu málin",
+    failed: "Ekki tókst að vista svarið þitt. Veldu það undir Vinnusvæði > Starfsstefna.",
+  },
   done: {
     title: "{{name}} getur byrjað",
     body: "Segðu Bottanum þínum hvað þú vilt fá hjálp með fyrst.",

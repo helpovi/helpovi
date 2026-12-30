@@ -241,6 +241,12 @@ export const chat: Translated = {
       goesOn: "{{name}}が次の手順を伝えて停止しました。まもなく自動で続きます。",
       stopped: "完了前に停止しました。",
     },
+    unfinished: {
+      goesOn: "まだ終わっていない部分があります。{{name}}は自分で作業を続けます。",
+      stopped: "まだ終わっていない部分があります。指示があれば{{name}}は続けられます。",
+      gaveUp:
+        "{{name}}は自分で作業を続けましたが、それ以上進みませんでした。何が足りないかは最後の返信にあります。",
+    },
   },
   backup: {
     live: {
@@ -287,6 +293,12 @@ export const chat: Translated = {
   },
   compaction: "会話を続けるため、以前のメッセージを要約しました",
   compactionCount_other: "会話を続けるため、以前のメッセージ{{count}}件を要約しました",
+  fresh: {
+    start: "新しく始める",
+    line: "新しく始めました。{{name}}の記憶、ルール、スキルはそのままです。",
+    busy: "この返信が終わると、新しく始められます。",
+    failed: "チャットを新しく始められませんでした。しばらくしてもう一度お試しください。",
+  },
   wake: {
     helpers: "ヘルパーの作業が終わりました",
     command: "コマンドが終了しました",
@@ -298,6 +310,7 @@ export const chat: Translated = {
     carry: "停止した返信を続けています",
     steps: "1回の返信の手順を使い切りました",
     announced: "自動で続行しました",
+    unfinished: "足りなかった部分の作業を続けました",
     wait: "このチャットの待機が終わりました",
     mail: "メールが届きました",
     plan: "計画のすべての部分が停止しました",
@@ -611,6 +624,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "コマンド",
+    new: "新しく始める",
+    newHint: "これまでのメッセージを引き継がずに始めます。記憶、ルール、スキルは残ります",
     goal: "目標を設定",
     goalHint: "達成するまで作業を続けます",
     btw: "ちょっと質問",
@@ -1130,10 +1145,11 @@ export const chat: Translated = {
     thinking: "思考の深さ",
     full: "チャットの使用量",
     fullValue: "{{percent}}%使用中",
-    fullHint: "いっぱいになると、{{name}}が古いメッセージを要約して空きを作ります。",
+    fullHint:
+      "いっぱいになると、{{name}}が古いメッセージを要約して空きを作ります。新しく始めると以前のメッセージは引き継がれませんが、記憶、ルール、スキルは残ります。",
     summarize: "今すぐ要約",
     summarizing: "要約中…",
-    summarizeBusy: "{{name}}がこの返信を終えると要約できます。",
+    makeRoomBusy: "{{name}}の返信が終わると実行できます。",
     summarizeFailed: "チャットを要約できませんでした。少し待ってから、もう一度お試しください。",
     cost: "これまでの費用",
     costUnknown: "モデルのサービスから情報がありません",

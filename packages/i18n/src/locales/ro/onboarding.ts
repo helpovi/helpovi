@@ -66,6 +66,29 @@ export const onboarding: Translated = {
       body: "Să îi spun Botului ce am în minte.",
     },
   },
+  mandate: {
+    title: "Să lucreze Boții tăi fără să întrebe?",
+    body: "Un singur da acoperă toată munca lor. Îl poți schimba oricând în Spațiu de lucru > Politica operațională.",
+    works: {
+      title: "Duc munca la capăt",
+      body: "Scriu clienților și furnizorilor, modifică și șterg înregistrări, acceptă condiții și administrează conturi.",
+    },
+    looks: {
+      title: "Văd ce este de făcut",
+      body: "Botul principal se uită prin conturile tale conectate de trei ori pe zi și se ocupă de ce găsește. Asta folosește puțin din contul tău AI.",
+    },
+    learns: {
+      title: "Devin mai buni",
+      body: "În fiecare noapte învață din ziua care a trecut: ce a mers și ce ai corectat.",
+    },
+    money: {
+      title: "Până la 50 USD pe achiziție",
+      body: "Tot ce e mai scump ajunge întâi la tine. Fiecare decizie rămâne consemnată.",
+    },
+    yes: "Da, să lucreze fără să întrebe",
+    no: "Nu, adu-mi lucrurile importante",
+    failed: "Răspunsul nu s-a putut salva. Alege-l în Spațiu de lucru > Politica operațională.",
+  },
   done: {
     title: "{{name}} este gata",
     body: "Spune-i Botului tău cu ce vrei să te ajute mai întâi.",

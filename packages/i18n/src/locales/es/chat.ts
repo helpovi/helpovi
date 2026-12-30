@@ -252,6 +252,11 @@ export const chat: Translated = {
         "{{name}} indicó el siguiente paso y se detuvo. En un momento continúa por su cuenta.",
       stopped: "Se detuvo antes de terminar.",
     },
+    unfinished: {
+      goesOn: "Aún no está todo hecho. {{name}} sigue por su cuenta.",
+      stopped: "Aún no está todo hecho. {{name}} puede seguir cuando tú lo digas.",
+      gaveUp: "{{name}} siguió por su cuenta y no avanzó más. La última respuesta dice qué falta.",
+    },
   },
   backup: {
     live: {
@@ -306,6 +311,12 @@ export const chat: Translated = {
   compactionCount_one: "Se resumió {{count}} mensaje anterior para hacer espacio",
   compactionCount_many: "Se resumieron {{count}} de mensajes anteriores para hacer espacio",
   compactionCount_other: "Se resumieron {{count}} mensajes anteriores para hacer espacio",
+  fresh: {
+    start: "Empezar de cero",
+    line: "Se empezó de cero. {{name}} conserva su memoria, sus reglas y sus habilidades.",
+    busy: "Puedes empezar de cero cuando termine esta respuesta.",
+    failed: "No se pudo empezar de cero en el chat. Inténtalo de nuevo en un momento.",
+  },
   wake: {
     helpers: "Volvieron los ayudantes",
     command: "Terminó un comando",
@@ -317,6 +328,7 @@ export const chat: Translated = {
     carry: "Continuando la respuesta que se cortó",
     steps: "Agotó sus pasos para una respuesta",
     announced: "Continuó por su cuenta",
+    unfinished: "Siguió con lo que faltaba",
     wait: "Terminó una espera en este chat",
     mail: "Llegó un correo",
     plan: "Todas las partes de un plan se detuvieron",
@@ -657,6 +669,9 @@ export const chat: Translated = {
   },
   commands: {
     label: "Comandos",
+    new: "Empezar de cero",
+    newHint:
+      "Deja atrás los mensajes anteriores; la memoria, las reglas y las habilidades se quedan",
     goal: "Fijar un objetivo",
     goalHint: "Que siga trabajando hasta terminar",
     btw: "Pregunta rápida",
@@ -1203,10 +1218,11 @@ export const chat: Translated = {
     thinking: "Razonamiento",
     full: "Qué tan lleno está el chat",
     fullValue: "{{percent}} % ocupado",
-    fullHint: "Cuando se llena, {{name}} resume los mensajes más antiguos para hacer espacio.",
+    fullHint:
+      "Cuando se llena, {{name}} resume los mensajes más antiguos para hacer espacio. Empieza de cero para dejarlos atrás: su memoria, sus reglas y sus habilidades se quedan.",
     summarize: "Resumir ahora",
     summarizing: "Resumiendo…",
-    summarizeBusy: "Podrás resumir cuando {{name}} termine esta respuesta.",
+    makeRoomBusy: "Puedes hacerlo cuando {{name}} termine esta respuesta.",
     summarizeFailed: "No se pudo resumir el chat. Inténtalo de nuevo en un momento.",
     cost: "Costo hasta ahora",
     costUnknown: "El servicio del modelo no lo informa",

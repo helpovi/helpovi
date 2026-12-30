@@ -67,6 +67,30 @@ export const onboarding: Translated = {
       body: "Papasakoti Botui, ką turiu galvoje.",
     },
   },
+  mandate: {
+    title: "Ar leisti Botams dirbti neklausiant?",
+    body: "Vienas „taip“ apima visą jų darbą. Galite bet kada tai pakeisti skiltyje Darbo erdvė > Veiklos politika.",
+    works: {
+      title: "Jie užbaigia darbą",
+      body: "Jie rašo klientams ir tiekėjams, keičia ir ištrina įrašus, priima sąlygas ir tvarko paskyras.",
+    },
+    looks: {
+      title: "Jie mato, ką reikia padaryti",
+      body: "Pagrindinis Botas tris kartus per dieną peržiūri jūsų prijungtas paskyras ir sutvarko, ką randa. Tam šiek tiek naudojama jūsų dirbtinio intelekto paskyra.",
+    },
+    learns: {
+      title: "Jie tobulėja",
+      body: "Kiekvieną naktį jie mokosi iš dienos: kas pavyko ir ką pataisėte.",
+    },
+    money: {
+      title: "Iki 50 USD už pirkinį",
+      body: "Brangesni pirkiniai pirmiausia ateina pas jus. Kiekvienas sprendimas lieka įrašytas.",
+    },
+    yes: "Taip, dirbti neklausiant",
+    no: "Ne, svarbius atnešti man",
+    failed:
+      "Nepavyko išsaugoti jūsų atsakymo. Pasirinkite jį skiltyje Darbo erdvė > Veiklos politika.",
+  },
   done: {
     title: "Botas {{name}} paruoštas",
     body: "Papasakokite Botui, kuo pirmiausia padėti.",

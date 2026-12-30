@@ -29,6 +29,7 @@ export const settings: Translated = {
     models: "Mudelid",
     notifications: "Teavitused",
     security: "Turvalisus",
+    assistants: "Tehisaruassistendid",
     remoteAccess: "Kaugjuurdepääs",
     backups: "Varundamine",
     memory: "Mälu",
@@ -971,6 +972,34 @@ export const settings: Translated = {
     done: "Selge",
     open: "Ava",
     notes: {
+      oneYes: {
+        title: "Üks jah kogu töö jaoks",
+        body: "Kui tööruumil on täielik juurdepääs, saadavad Botid sõnumeid, muudavad kirjeid ja ostavad sinu limiidi piires uuesti küsimata. Annad selle üks kord jaotises „Tegevuspõhimõtted“.",
+      },
+      findsAndSettles: {
+        title: "Põhibot hoolitseb leitu eest",
+        body: "Täieliku juurdepääsuga vaatab ta sinu ühendatud kontod üle kolm korda päevas, ajab vajaliku korda ja ütleb sulle teie vestluses.",
+      },
+      untilDone: {
+        title: "Botid jätkavad, kuni töö on tehtud",
+        body: "Mitmeastmelise töö puhul jätkab Bot ise, kuni kõik on valmis. Enam pole vaja kirjutada „jätka“.",
+      },
+      wholeLists: {
+        title: "Pikad loendid ühe korraga",
+        body: "Bot saab pika loendi igale reale vastata, seda muuta või midagi selle kohta kirjutada ega tee ühtegi rida kaks korda.",
+      },
+      outsideAssistants: {
+        title: "Kasuta Helpovit ChatGPT-st või Claude’ist",
+        body: "Ühenda juba kasutatav tehisaruassistent. Ta töötab siin sinu õigustega ja saad ühenduse igal ajal katkestada.",
+      },
+      freshChat: {
+        title: "Alusta vestlust otsast",
+        body: "Kirjuta /new, et jätta varasemad sõnumid seljataha. Saad neid endiselt lugeda ja Bot säilitab oma mälu, reeglid ja oskused.",
+      },
+      workspaceComputers: {
+        title: "Botid töötavad ainult tööruumi arvutites",
+        body: "Nad saavad täiel määral kasutada arvuteid, kus Helpovi töötab, ja ei tööta kunagi sinu enda telefonis ega arvutis. Nendest kirjutad ja näed tulemusi.",
+      },
       mainBotEquips: {
         title: "Põhibot varustab teisi Botte",
         body: "Ta annab neile tööks vajalikud tööriistad ja load sinult küsimata ning teatab sellest pärast. Kui tahad ise otsustada, langeta põhiboti taset tema lehel.",

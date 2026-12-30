@@ -92,16 +92,16 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Ska den här Boten då och då titta igenom dina anslutna konton och berätta vad som väntar på dig?",
-    does: "Den läser den anslutna e-posten och kalendern och tar upp högst ett kort varje gång, bara för dig.",
+      "Ska den här Boten då och då titta igenom dina anslutna konton och ta hand om det den hittar?",
+    does: "Den läser den anslutna e-posten, kalendern och andra tjänster. Det som behöver göras ordnar den i er chatt: den svarar, bokar, rättar och berättar vad den gjorde.",
     never:
-      "Helpovi nekar allt annat under en titt: den skickar inget, ändrar inget och öppnar ingen webbplats. Den kan lägga ett utkast i din brevlåda.",
+      "Själva titten läser bara, så inget i ett mejl från en främling kan få den att agera. Efteråt jobbar den i er chatt, efter samma regler som alltid.",
     cost: "Varje titt använder lite av ditt AI-konto, varje dag.",
     often: "Hur ofta om dagen?",
     times_one: "En gång",
     times_other: "{{count}} gånger",
     yes: "Ja, titta åt mig",
-    started: "Den första titten har startat. Det som väntar på dig visas på sidan Arbetsyta.",
+    started: "Den första titten har börjat. Det som kommer ut av den syns i er chatt.",
     startFailed: "Det gick inte att börja titta. Försök igen.",
     on: "{{bot}} tittar igenom dina anslutna konton åt dig.",
     stop: "Sluta titta",

@@ -252,6 +252,12 @@ export const chat: Translated = {
         "{{name}} alitaja hatua inayofuata kisha akasimama. Ataendelea mwenyewe baada ya muda mfupi.",
       stopped: "Ilisimama kabla ya kukamilika.",
     },
+    unfinished: {
+      goesOn: "Bado si kila kitu kimekamilika. {{name}} anaendelea mwenyewe.",
+      stopped: "Bado si kila kitu kimekamilika. {{name}} anaweza kuendelea ukimwambia.",
+      gaveUp:
+        "{{name}} aliendelea mwenyewe lakini hakupiga hatua zaidi. Jibu la mwisho linaeleza kinachokosekana.",
+    },
   },
   backup: {
     live: {
@@ -303,6 +309,12 @@ export const chat: Translated = {
   compaction: "Jumbe za awali zimefupishwa ili kupata nafasi",
   compactionCount_one: "Ujumbe {{count}} wa awali umefupishwa ili kupata nafasi",
   compactionCount_other: "Jumbe {{count}} za awali zimefupishwa ili kupata nafasi",
+  fresh: {
+    start: "Anza upya",
+    line: "Gumzo limeanza upya. {{name}} anabaki na kumbukumbu, kanuni na ujuzi wake.",
+    busy: "Unaweza kuanza upya jibu hili likikamilika.",
+    failed: "Gumzo limeshindwa kuanza upya. Jaribu tena baada ya muda mfupi.",
+  },
   wake: {
     helpers: "Wasaidizi wamerudi",
     command: "Amri imekamilika",
@@ -314,6 +326,7 @@ export const chat: Translated = {
     carry: "Anaendeleza jibu lililosimama",
     steps: "Ametumia hatua zake zote za jibu moja",
     announced: "Iliendelea yenyewe",
+    unfinished: "Ameendelea na kilichokuwa kikikosekana",
     wait: "Kusubiri kwenye gumzo hili kumeisha",
     mail: "Barua pepe imeingia",
     plan: "Kila sehemu ya mpango imesimama",
@@ -643,6 +656,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Amri",
+    new: "Anza upya",
+    newHint: "Acha jumbe za awali nyuma; kumbukumbu, kanuni na ujuzi hubaki",
     goal: "Weka lengo",
     goalHint: "Endelea na kazi hadi ikamilike",
     btw: "Swali fupi",
@@ -1179,10 +1194,11 @@ export const chat: Translated = {
     thinking: "Kiwango cha kufikiria",
     full: "Gumzo limejaa kiasi gani",
     fullValue: "Limejaa {{percent}}%",
-    fullHint: "Likijaa, {{name}} hufupisha jumbe za mwanzo ili kupata nafasi.",
+    fullHint:
+      "Likijaa, {{name}} hufupisha jumbe za mwanzo ili kupata nafasi. Anza upya ili uziache nyuma; kumbukumbu, kanuni na ujuzi wake hubaki.",
     summarize: "Fupisha sasa",
     summarizing: "Inafupisha…",
-    summarizeBusy: "Unaweza kufupisha {{name}} akimaliza jibu hili.",
+    makeRoomBusy: "Unaweza kufanya hivi {{name}} akimaliza jibu hili.",
     summarizeFailed: "Imeshindwa kufupisha gumzo. Jaribu tena baada ya muda mfupi.",
     cost: "Gharama hadi sasa",
     costUnknown: "Huduma ya modeli haitoi taarifa hii",

@@ -125,6 +125,7 @@ export const asks: Translated = {
     on: "פעיל",
     off: "כבוי",
     spendLimit: "כמה בוט יכול להוציא על החלטה אחת בלי לשאול",
+    fullAccess: "בוטים עובדים בלי לשאול",
     apply: "החלה",
     applied: "ההגדרות הוחלו",
     appliedLine: "מעכשיו הבוט {{name}} יעבוד לפיהן.",

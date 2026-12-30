@@ -564,13 +564,15 @@ export const company: Translated = {
     standardFooter:
       "Decyduje samodzielnie w ramach polityki działania i przynosi ci jej zamkniętą listę.",
     independent: "Niezależny",
-    independentName: "Decyduje o wszystkim, co da się cofnąć",
+    independentName: "Prawie o wszystkim decyduje samodzielnie",
     independentFooter:
-      "Decyduje o wszystkim, co da się cofnąć, i to zapisuje. Pieniądze powyżej limitu, wiążące zobowiązania i to, czego nie da się cofnąć, nadal trafiają do ciebie.",
+      "Decyduje o tym, czego wymaga praca, i to zapisuje. Wydatki ponad limit, koszty cykliczne, wiążące obietnice i zamknięcie konta nadal trafiają do ciebie.",
     full: "Pełny",
     fullName: "Działa bez pytania",
     fullFooter:
-      "Uruchamia każde polecenie, wysyła wiadomości i decyduje bez pytania, także o tym, czego nie da się cofnąć. Do ciebie trafiają tylko wydatki powyżej limitu, zobowiązania prawne, zamknięcie konta i to, co wolno tylko właścicielowi. Każda decyzja zostaje zapisana.",
+      "Wykonuje całą pracę bez pytania: uruchamia każde polecenie, wysyła wiadomości i usuwa. Do ciebie trafia tylko to, co jest na zamkniętej liście, wydatki ponad limit i to, co może tylko właściciel. Każda decyzja zostaje w historii.",
+    fullCompany:
+      "Jedna zgoda na całą pracę. Boty wysyłają wiadomości, usuwają, akceptują warunki, zarządzają kontami i kupują w ramach limitu bez ponownego pytania. Główny Bot trzy razy dziennie przegląda twoje połączone konta, zajmuje się tym, co znajdzie, i co noc uczy się z minionego dnia. Do ciebie trafiają tylko wydatki ponad limit i tematy, które samodzielnie dodasz do zamkniętej listy. Każda decyzja zostaje w historii.",
     failed: "Nie udało się tego zapisać. Spróbuj ponownie.",
   },
   teamPause: {
@@ -612,8 +614,7 @@ export const company: Translated = {
     levels: {
       title: "Kto decyduje",
       act: "Boty decydują i działają",
-      actDefault:
-        "Wybory w ramach ich własnej pracy, które można cofnąć i które nie kosztują nic ponad zwykłe zużycie.",
+      actDefault: "Wszystko, czego wymaga ich praca i co nie kosztuje nic ponad zwykłe zużycie.",
       record: "Boty decydują, działają i zapisują decyzję",
       recordDefault: "Wybory, które zauważą inne osoby lub Boty, albo wydatki w ramach limitu.",
       person: "Decyduje człowiek",
@@ -677,7 +678,7 @@ export const company: Translated = {
         "account-health": {
           title: "Bezpieczeństwo kont",
           detail:
-            "Wszystko, co może zaszkodzić kontu używanemu w tym obszarze roboczym albo doprowadzić do jego zablokowania lub zawieszenia.",
+            "Zamknięcie konta używanego w tym obszarze roboczym albo przekazanie go komuś innemu.",
         },
         "goal-conflict": {
           title: "Sprzeczne cele",
@@ -728,9 +729,9 @@ export const company: Translated = {
       saved: "Ten wybór zapisuje się od razu, niezależnie od reszty tej strony.",
       choice: {
         workspace: "Obszar",
-        workspaceName: "Tylko na komputerach obszaru roboczego",
+        workspaceName: "Na wszystkich komputerach obszaru roboczego",
         workspaceFooter:
-          "Żaden Bot nie pracuje na komputerach ludzi. Sparowane komputery i inne miejsca, w których działają polecenia, pozostają bez zmian.",
+          "Boty pracują na komputerze z Helpovi, na sparowanych komputerach i w innych miejscach dla poleceń. Nigdy nie pracują na własnym urządzeniu człowieka.",
         one: "Własny",
         oneName: "Tylko na swoim komputerze",
         oneFooter:
@@ -775,7 +776,7 @@ export const company: Translated = {
       loadFailed: "Nie udało się sprawdzić, co przestanie działać.",
       inForce: "W tym obszarze roboczym Boty pracują tylko na swoim komputerze.",
       open: "Zobacz zasadę",
-      held: "Twoje Boty nadal pracują tylko na swoim komputerze. Zasada tego obszaru roboczego pozwala na więcej, ale w ich Hermesie wciąż jest zasada z innej instalacji Helpovi albo taka, której pochodzenia nie da się ustalić.",
+      held: "Twoje Boty nadal pracują tylko na swoim komputerze. Zasada tego obszaru roboczego jest wyłączona, ale w ich Hermesie została zasada z innego Helpovi albo taka, której pochodzenia nie da się ustalić.",
       heldAdvice:
         "Usuń ją tylko wtedy, gdy nie potrzebuje jej żaden inny obszar roboczy. Jeśli inna instalacja Helpovi nadal korzysta z tego Hermesa, przy następnym uruchomieniu przywróci swoją zasadę.",
       lift: "Usuń tę zasadę",
@@ -1994,6 +1995,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} części zmieniło się w międzyczasie albo było niedostępne, więc pozostaje bez zmian.",
     someone: "Ktoś",
+    throughAssistant: "{{name}} (przez {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "kto decyduje",

@@ -54,6 +54,7 @@ export const palette: Translated = {
       models: "ai sabis mabuɗi mabudi tsarin biya tunani",
       notifications: "sanarwa sauti saƙonni sakonni server a kashe notifications",
       security: "shiga kalmar sirri mabuɗin shiga mabudi na’urori lamba",
+      assistants: "chatgpt claude cursor codex mcp haɗa haɗawa mahaɗi mahadi na waje ai",
       remoteAccess: "waje adireshi intanet tunnel domain waya",
       backups: "kwafin ajiya dawo da kwafi mabuɗin dawo da bayanai mabudi",
       memory: "tuna honcho manta",

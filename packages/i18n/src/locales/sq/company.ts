@@ -508,13 +508,15 @@ export const company: Translated = {
     standardName: "Ndjek politikën operative",
     standardFooter: "Vendos vetë brenda politikës operative dhe të sjell listën e mbyllur të saj.",
     independent: "I pavarur",
-    independentName: "Vendos gjithçka që zhbëhet",
+    independentName: "Vendos pothuajse gjithçka vetë",
     independentFooter:
-      "Vendos gjithçka që zhbëhet dhe e regjistron. Te ti vijnë ende paratë mbi kufirin, angazhimet detyruese dhe ajo që nuk zhbëhet dot.",
+      "Vendos atë që kërkon puna dhe e regjistron. Paratë mbi kufirin, kostot e përsëritura, angazhimet detyruese dhe mbyllja e një llogarie vijnë ende te ti.",
     full: "E plotë",
     fullName: "Punon pa pyetur",
     fullFooter:
-      "Ekzekuton çdo komandë, dërgon mesazhe dhe vendos pa pyetur, edhe për atë që nuk zhbëhet dot. Te ti vijnë vetëm shpenzimet mbi kufi, angazhimet ligjore, mbyllja e një llogarie dhe ajo që mund ta bëjë vetëm një pronar. Çdo vendim mbetet i regjistruar.",
+      "Bën gjithë punën pa pyetur: ekzekuton çdo komandë, dërgon mesazhe dhe fshin. Te ti vijnë vetëm ato që janë në listën e mbyllur, paratë mbi kufirin dhe ajo që mund ta bëjë vetëm një pronar. Çdo vendim mbetet i regjistruar.",
+    fullCompany:
+      "Një po për gjithë punën. Botët dërgojnë mesazhe, fshijnë, pranojnë kushte, menaxhojnë llogari dhe blejnë brenda kufirit pa pyetur më. Boti kryesor i kontrollon llogaritë e tua të lidhura tri herë në ditë, merret me atë që gjen dhe mëson nga dita çdo natë. Te ti vijnë vetëm paratë mbi kufirin dhe temat që i shton vetë në listën e mbyllur. Çdo vendim mbetet i regjistruar.",
     failed: "Kjo nuk u ruajt. Provo përsëri.",
   },
   teamPause: {
@@ -557,7 +559,7 @@ export const company: Translated = {
       title: "Kush vendos",
       act: "Botët vendosin dhe veprojnë",
       actDefault:
-        "Zgjedhje brenda punës së tyre, që mund të zhbëhen dhe nuk kushtojnë gjë përtej përdorimit të zakonshëm.",
+        "Gjithçka që kërkon puna e tyre dhe që nuk kushton më shumë se përdorimi i tyre i zakonshëm.",
       record: "Botët vendosin, veprojnë dhe e regjistrojnë",
       recordDefault:
         "Zgjedhje që do t’i vënë re njerëz ose Botë të tjerë, ose që shpenzojnë para brenda kufirit.",
@@ -620,7 +622,7 @@ export const company: Translated = {
         "account-health": {
           title: "Gjendja e llogarive",
           detail:
-            "Çdo gjë që mund të dëmtojë, bllokojë ose pezullojë një llogari që përdoret në këtë hapësirë pune.",
+            "Mbyllja e një llogarie që përdoret në këtë hapësirë pune, ose dorëzimi i saj te dikush tjetër.",
         },
         "goal-conflict": {
           title: "Objektiva në konflikt",
@@ -671,9 +673,9 @@ export const company: Translated = {
       saved: "Kjo ruhet menjëherë, më vete nga pjesa tjetër e faqes.",
       choice: {
         workspace: "Hapësira",
-        workspaceName: "Vetëm në kompjuterët e hapësirës së punës",
+        workspaceName: "Në çdo kompjuter të hapësirës së punës",
         workspaceFooter:
-          "Asnjë Bot nuk punon në kompjuterin personal të një njeriu. Kompjuterët e çiftuar dhe vendet e tjera ku ekzekutohen komandat mbeten.",
+          "Botët punojnë në kompjuterin ku është Helpovi, në kompjuterët e çiftuar dhe në vendet e tjera ku ekzekutohen komandat. Nuk punojnë kurrë në pajisjen e vetë një njeriu.",
         one: "I veti",
         oneName: "Vetëm në kompjuterin e vet",
         oneFooter:
@@ -712,7 +714,7 @@ export const company: Translated = {
       loadFailed: "Nuk u lexua dot çfarë do të ndalej.",
       inForce: "Në këtë hapësirë pune, Botët punojnë vetëm në kompjuterin e vet.",
       open: "Shiko rregullin",
-      held: "Botët e tu punojnë ende vetëm në kompjuterin e vet. Rregulli i kësaj hapësire pune lejon më shumë, por te Hermes i tyre ka ende një rregull nga një Helpovi tjetër ose me origjinë të panjohur.",
+      held: "Botët e tu ende punojnë vetëm në kompjuterin e vet. Rregulli i kësaj hapësire pune është joaktiv, por Hermes i tyre ka ende një rregull nga një Helpovi tjetër, ose një me origjinë të panjohur.",
       heldAdvice:
         "Hiqe vetëm nëse nuk i duhet asnjë hapësire tjetër pune. Një Helpovi që e përdor ende këtë Hermes e vendos përsëri rregullin e vet herën tjetër që niset.",
       lift: "Hiq atë rregull",
@@ -1849,6 +1851,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} pjesë kanë ndryshuar ndërkohë ose nuk u arritën, ndaj mbetën siç janë.",
     someone: "Dikush",
+    throughAssistant: "{{name}} (përmes {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "kush vendos",

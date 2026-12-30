@@ -126,6 +126,7 @@ export const asks: Translated = {
     on: "Käytössä",
     off: "Pois käytöstä",
     spendLimit: "Summa, jonka Botti voi käyttää yhteen päätökseen kysymättä",
+    fullAccess: "Botit toimivat kysymättä",
     apply: "Ota käyttöön",
     applied: "Asetukset otettu käyttöön",
     appliedLine: "{{name}} noudattaa niitä tästä lähtien.",

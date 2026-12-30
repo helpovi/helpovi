@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "A trimis ajutoare",
     failed: "Ajutoarele nu s-au putut trimite",
   },
+  list: {
+    running: "Parcurge o listă",
+    done: "A parcurs o listă",
+    failed: "Lista nu s-a terminat",
+  },
   plan: {
     running: "Își face planul",
     done: "A actualizat planul",

@@ -515,13 +515,15 @@ export const company: Translated = {
     standardFooter:
       "Entscheidet innerhalb der Richtlinien allein und bringt dir die geschlossene Liste.",
     independent: "Selbstständig",
-    independentName: "Entscheidet alles, was rückgängig zu machen ist",
+    independentName: "Entscheidet fast alles selbst",
     independentFooter:
-      "Entscheidet alles, was rückgängig zu machen ist, und hält es fest. Geld über dem Limit, verbindliche Zusagen und Unumkehrbares kommen weiter zu dir.",
+      "Entscheidet, was die Arbeit verlangt, und hält es fest. Geld über dem Limit, wiederkehrende Kosten, verbindliche Zusagen und das Schließen eines Kontos kommen weiter zu dir.",
     full: "Voll",
     fullName: "Arbeitet, ohne zu fragen",
     fullFooter:
-      "Führt jeden Befehl aus, sendet Nachrichten und entscheidet, ohne zu fragen, auch Unumkehrbares. Nur Geld über dem Limit, rechtliche Verpflichtungen, das Schließen eines Kontos und was nur ein Admin darf, kommen zu dir. Jede Entscheidung wird festgehalten.",
+      "Erledigt die ganze Arbeit, ohne zu fragen: führt jeden Befehl aus, sendet Nachrichten und löscht. Nur was auf der geschlossenen Liste steht, Geld über dem Limit und was nur ein Admin darf, kommt zu dir. Jede Entscheidung wird festgehalten.",
+    fullCompany:
+      "Ein Ja für die ganze Arbeit. Bots senden Nachrichten, löschen, akzeptieren Bedingungen, verwalten Konten und kaufen im Rahmen des Limits, ohne erneut zu fragen. Der Haupt-Bot sieht dreimal am Tag deine verbundenen Konten durch, kümmert sich um das, was er findet, und lernt jede Nacht aus dem Tag. Nur Geld über dem Limit und Themen, die du selbst auf die geschlossene Liste setzt, kommen zu dir. Jede Entscheidung wird festgehalten.",
     failed: "Das konnte nicht gespeichert werden. Versuch es noch einmal.",
   },
   teamPause: {
@@ -563,7 +565,7 @@ export const company: Translated = {
       title: "Wer entscheidet",
       act: "Bots entscheiden und handeln",
       actDefault:
-        "Entscheidungen in der eigenen Arbeit, die sich rückgängig machen lassen und nichts über die übliche Nutzung hinaus kosten.",
+        "Alles, was die Arbeit verlangt und nichts über die übliche Nutzung hinaus kostet.",
       record: "Bots entscheiden, handeln und halten es fest",
       recordDefault:
         "Entscheidungen, die anderen Personen oder Bots auffallen oder innerhalb des Limits Geld kosten.",
@@ -626,7 +628,7 @@ export const company: Translated = {
         "account-health": {
           title: "Schutz der Konten",
           detail:
-            "Alles, was einem in diesem Workspace genutzten Konto schaden oder es sperren könnte.",
+            "Ein in diesem Workspace genutztes Konto schließen oder an jemand anderen übergeben.",
         },
         "goal-conflict": {
           title: "Zielkonflikte",
@@ -678,9 +680,9 @@ export const company: Translated = {
       saved: "Das wird sofort gespeichert, unabhängig vom Rest dieser Seite.",
       choice: {
         workspace: "Workspace",
-        workspaceName: "Nur auf Computern des Workspace",
+        workspaceName: "Auf allen Computern des Workspace",
         workspaceFooter:
-          "Kein Bot arbeitet auf einem persönlichen Computer. Gekoppelte Computer und andere Orte für Befehle bleiben erlaubt.",
+          "Bots arbeiten auf dem Computer, auf dem Helpovi läuft, auf gekoppelten Computern und an den anderen Orten für Befehle. Auf dem eigenen Gerät einer Person arbeiten sie nie.",
         one: "Eigener",
         oneName: "Nur auf ihrem eigenen Computer",
         oneFooter:
@@ -722,7 +724,7 @@ export const company: Translated = {
       loadFailed: "Was stoppen würde, konnte nicht geladen werden.",
       inForce: "In diesem Workspace arbeiten Bots nur auf ihrem eigenen Computer.",
       open: "Regel ansehen",
-      held: "Deine Bots arbeiten weiterhin nur auf ihrem eigenen Computer. Die Regel dieses Workspace erlaubt mehr, aber in ihrem Hermes gilt noch eine Regel, die von einem anderen Helpovi stammt oder deren Herkunft sich nicht feststellen lässt.",
+      held: "Deine Bots arbeiten weiterhin nur auf ihrem eigenen Computer. Die Regel dieses Workspace ist aus, aber in ihrem Hermes gilt noch eine Regel, die von einem anderen Helpovi stammt oder deren Herkunft sich nicht feststellen lässt.",
       heldAdvice:
         "Entferne sie nur, wenn kein anderer Workspace sie braucht. Ein Helpovi, das dieses Hermes noch nutzt, setzt seine Regel beim nächsten Start wieder.",
       lift: "Diese Regel entfernen",
@@ -1892,6 +1894,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} Teile wurden seitdem geändert oder waren nicht erreichbar und wurden deshalb nicht zurückgesetzt.",
     someone: "Jemand",
+    throughAssistant: "{{name}} (über {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "wer entscheidet",

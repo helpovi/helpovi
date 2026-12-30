@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "Modeli",
     notifications: "Obaveštenja",
     security: "Bezbednost",
+    assistants: "AI asistenti",
     remoteAccess: "Daljinski pristup",
     backups: "Rezervne kopije",
     memory: "Memorija",
@@ -980,6 +981,34 @@ export const settings: Translated = {
     done: "Važi",
     open: "Otvori",
     notes: {
+      oneYes: {
+        title: "Jedno „da“ za sav posao",
+        body: "Uz potpun pristup za radni prostor, Botovi šalju poruke, menjaju zapise i kupuju u okviru vašeg limita, bez novog pitanja. Dajete ga jednom u ovlašćenjima Botova.",
+      },
+      findsAndSettles: {
+        title: "Glavni Bot preuzima ono što nađe",
+        body: "Uz potpun pristup tri puta dnevno pregleda vaše povezane naloge, rešava ono što treba i javlja vam u ćaskanju.",
+      },
+      untilDone: {
+        title: "Botovi nastavljaju dok ne završe",
+        body: "U poslu sa više koraka Bot sam nastavlja dok sve ne bude gotovo. Više ne morate da pišete „nastavi“.",
+      },
+      wholeLists: {
+        title: "Duge liste odjednom",
+        body: "Bot može da odgovori, izmeni ili napiše nešto za svaki red duge liste i nijedan red ne radi dvaput.",
+      },
+      outsideAssistants: {
+        title: "Helpovi iz ChatGPT-a ili Claude-a",
+        body: "Povežite AI asistenta koji već koristite. Radi ovde sa vašim pravima, a vezu možete da prekinete bilo kada.",
+      },
+      freshChat: {
+        title: "Počnite ćaskanje ispočetka",
+        body: "Napišite /new da ostavite ranije poruke iza sebe. I dalje možete da ih čitate, a Bot zadržava memoriju, pravila i veštine.",
+      },
+      workspaceComputers: {
+        title: "Botovi rade samo na računarima radnog prostora",
+        body: "Potpuno koriste računare na kojima radi Helpovi i nikada ne rade na vašem telefonu ili računaru. Sa njih pišete i vidite rezultate.",
+      },
       mainBotEquips: {
         title: "Glavni Bot oprema ostale Botove",
         body: "Daje im alatke i dozvole koje im trebaju za rad a da vas ne pita, a posle vam javi. Ako želite sami da odlučujete, snizite nivo glavnog Bota na njegovoj stranici.",

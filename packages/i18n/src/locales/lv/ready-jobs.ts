@@ -94,17 +94,17 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Vai šim Botam laiku pa laikam pārskatīt savienotos kontus un pateikt, kas gaida jūs?",
-    does: "Tas lasa savienoto e-pastu un kalendāru un katru reizi izveido ne vairāk kā vienu kartīti, tikai jums.",
+      "Vai šim Botam laiku pa laikam pārskatīt savienotos kontus un parūpēties par to, ko atrod?",
+    does: "Tas lasa savienoto e-pastu, kalendāru un citus pakalpojumus. Darāmo tas nokārto jūsu čatā: atbild, rezervē, izlabo un pasaka, ko izdarīja.",
     never:
-      "Apskates laikā Helpovi atsaka visu pārējo: tas neko nesūta, nemaina un neatver vietnes. Tas var atstāt melnrakstu pastkastē.",
+      "Pati apskate tikai lasa, tāpēc nekas svešinieka vēstulē nevar likt tai rīkoties. Pēc tam Bots strādā jūsu čatā pēc tiem pašiem noteikumiem kā vienmēr.",
     cost: "Katra apskate katru dienu mazliet izmanto jūsu MI kontu.",
     often: "Cik reižu dienā?",
     times_zero: "{{count}} reižu",
     times_one: "{{count}} reizi",
     times_other: "{{count}} reizes",
     yes: "Jā, skatīties manā vietā",
-    started: "Pirmā apskate ir sākta. Tas, kas gaida jūs, parādās darbvietas lapā.",
+    started: "Pirmā apskate ir sākta. Tās rezultāts parādās jūsu čatā.",
     startFailed: "Neizdevās sākt. Mēģiniet vēlreiz.",
     on: "{{bot}} jūsu vietā pārskata savienotos kontus.",
     stop: "Beigt skatīties",

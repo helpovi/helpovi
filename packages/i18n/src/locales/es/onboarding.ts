@@ -66,6 +66,29 @@ export const onboarding: Translated = {
       body: "Contarle a mi Bot lo que tengo en mente.",
     },
   },
+  mandate: {
+    title: "¿Quieres que tus Bots trabajen sin preguntar?",
+    body: "Un solo sí cubre todo su trabajo. Puedes cambiarlo cuando quieras en Espacio de trabajo > Política operativa.",
+    works: {
+      title: "Terminan el trabajo",
+      body: "Escriben a clientes y proveedores, cambian y eliminan registros, aceptan condiciones y gestionan cuentas.",
+    },
+    looks: {
+      title: "Ven lo que hay que hacer",
+      body: "El Bot principal revisa tus cuentas conectadas tres veces al día y se ocupa de lo que encuentra. Eso usa un poco de tu cuenta de IA.",
+    },
+    learns: {
+      title: "Mejoran",
+      body: "Cada noche aprenden del día: lo que funcionó y lo que corregiste.",
+    },
+    money: {
+      title: "Hasta 50 USD por compra",
+      body: "Todo lo que cueste más llega primero a ti. Cada decisión queda registrada.",
+    },
+    yes: "Sí, que trabajen sin preguntar",
+    no: "No, que me traigan lo importante",
+    failed: "No se pudo guardar tu respuesta. Elígela en Espacio de trabajo > Política operativa.",
+  },
   done: {
     title: "{{name}} ya puede empezar",
     body: "Cuéntale a tu Bot con qué quieres que te ayude primero.",

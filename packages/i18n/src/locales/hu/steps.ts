@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "Segítőket küldött",
     failed: "Nem tudott segítőket küldeni",
   },
+  list: {
+    running: "Egy listán halad végig",
+    done: "Végigment egy listán",
+    failed: "A lista nem készült el",
+  },
   plan: {
     running: "Tervez",
     done: "Módosította a tervet",

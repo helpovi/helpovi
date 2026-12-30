@@ -54,6 +54,7 @@ export const palette: Translated = {
       models: "gervigreind þjónusta lykill veitandi áskrift hugsun",
       notifications: "tilkynningar push hljóð skilaboð netþjónn slökkt",
       security: "innskráning lykilorð aðgangslykill tæki kóði",
+      assistants: "chatgpt claude cursor codex mcp tengja tenging ytri gervigreind",
       remoteAccess: "utanaðkomandi veffang internet göng lén sími",
       backups: "öryggisafrit endurheimta afrit endurheimtarlykill",
       memory: "muna honcho rifja upp gleyma",

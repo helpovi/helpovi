@@ -127,6 +127,7 @@ export const asks: Translated = {
     on: "Bật",
     off: "Tắt",
     spendLimit: "Số tiền Bot được tự chi cho một quyết định mà không cần hỏi",
+    fullAccess: "Bot làm việc mà không hỏi",
     apply: "Áp dụng",
     applied: "Đã áp dụng cài đặt",
     appliedLine: "Từ giờ {{name}} sẽ làm việc theo các cài đặt này.",

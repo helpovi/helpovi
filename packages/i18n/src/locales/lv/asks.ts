@@ -126,6 +126,7 @@ export const asks: Translated = {
     on: "Ieslēgts",
     off: "Izslēgts",
     spendLimit: "Cik Bots drīkst iztērēt vienam lēmumam bez jautāšanas",
+    fullAccess: "Ļaut Botiem strādāt bez jautāšanas",
     apply: "Piemērot",
     applied: "Iestatījumi piemēroti",
     appliedLine: "Turpmāk {{name}} strādās atbilstoši tiem.",

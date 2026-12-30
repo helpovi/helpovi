@@ -245,6 +245,12 @@ export const chat: Translated = {
       goesOn: "{{name}} nimetas järgmise sammu ja peatus. Hetke pärast jätkub töö iseenesest.",
       stopped: "Peatus enne valmimist.",
     },
+    unfinished: {
+      goesOn: "Kõik pole veel tehtud. {{name}} jätkab ise.",
+      stopped: "Kõik pole veel tehtud. {{name}} saab jätkata, kui ütled.",
+      gaveUp:
+        "{{name}} jätkas ise, aga kaugemale ei jõudnud. Viimases vastuses on kirjas, mis on puudu.",
+    },
   },
   backup: {
     live: {
@@ -295,6 +301,12 @@ export const chat: Translated = {
   compaction: "Ruumi tegemiseks võeti varasemad sõnumid kokku",
   compactionCount_one: "Ruumi tegemiseks võeti kokku {{count}} varasem sõnum",
   compactionCount_other: "Ruumi tegemiseks võeti kokku {{count}} varasemat sõnumit",
+  fresh: {
+    start: "Alusta otsast",
+    line: "Alustatud otsast. {{name}} säilitab oma mälu, reeglid ja oskused.",
+    busy: "Saad otsast alustada, kui see vastus on valmis.",
+    failed: "Vestlust ei õnnestunud otsast alustada. Proovi natukese aja pärast uuesti.",
+  },
   wake: {
     helpers: "Abilised on tagasi",
     command: "Käsk sai valmis",
@@ -306,6 +318,7 @@ export const chat: Translated = {
     carry: "Jätkan pooleli jäänud vastust",
     steps: "Ühe vastuse sammud said otsa",
     announced: "Jätkas iseenesest",
+    unfinished: "Jätkas puuduolevaga",
     wait: "Ootamine selles vestluses lõppes",
     mail: "Saabus e-kiri",
     plan: "Plaani kõik osad on peatunud",
@@ -633,6 +646,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Käsud",
+    new: "Alusta otsast",
+    newHint: "Jäta varasemad sõnumid seljataha; mälu, reeglid ja oskused jäävad",
     goal: "Sea eesmärk",
     goalHint: "Bot töötab, kuni see on saavutatud",
     btw: "Kiire küsimus",
@@ -1167,10 +1182,11 @@ export const chat: Translated = {
     thinking: "Mõtlemine",
     full: "Kui täis vestlus on",
     fullValue: "{{percent}}% täis",
-    fullHint: "Kui vestlus saab täis, teeb {{name}} ruumi ja võtab kõige varasemad sõnumid kokku.",
+    fullHint:
+      "Kui vestlus saab täis, teeb {{name}} ruumi ja võtab kõige varasemad sõnumid kokku. Kui tahad need seljataha jätta, alusta otsast; mälu, reeglid ja oskused jäävad.",
     summarize: "Tee kokkuvõte kohe",
     summarizing: "Kokkuvõtte tegemine…",
-    summarizeBusy: "Kokkuvõtte saab teha, kui {{name}} on selle vastuse lõpetanud.",
+    makeRoomBusy: "Seda saad teha, kui {{name}} on selle vastuse lõpetanud.",
     summarizeFailed: "Vestlusest ei õnnestunud kokkuvõtet teha. Proovi hetke pärast uuesti.",
     cost: "Kulud seni",
     costUnknown: "Mudeli teenus ei teata seda",

@@ -66,6 +66,29 @@ export const onboarding: Translated = {
       body: "Jeg fortæller min Bot, hvad jeg har i tankerne.",
     },
   },
+  mandate: {
+    title: "Skal dine Bots arbejde uden at spørge?",
+    body: "Ét ja gælder alt deres arbejde. Du kan altid ændre det under Arbejdsområde > Retningslinjer.",
+    works: {
+      title: "De gør arbejdet færdigt",
+      body: "De skriver til kunder og leverandører, ændrer og sletter poster, accepterer vilkår og administrerer konti.",
+    },
+    looks: {
+      title: "De ser, hvad der skal gøres",
+      body: "Hovedbotten ser dine forbundne konti igennem tre gange om dagen og tager sig af det, den finder. Det bruger lidt af din AI-konto.",
+    },
+    learns: {
+      title: "De bliver bedre",
+      body: "Hver nat lærer de af dagen: hvad der virkede, og hvad du rettede.",
+    },
+    money: {
+      title: "Op til 50 $ pr. køb",
+      body: "Alt dyrere kommer til dig først. Alle beslutninger bliver noteret.",
+    },
+    yes: "Ja, arbejd uden at spørge",
+    no: "Nej, giv mig det vigtige",
+    failed: "Dit svar kunne ikke gemmes. Vælg det under Arbejdsområde > Retningslinjer.",
+  },
   done: {
     title: "{{name}} er klar",
     body: "Fortæl din Bot, hvad du gerne vil have hjælp til først.",

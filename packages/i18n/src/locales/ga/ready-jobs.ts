@@ -107,10 +107,10 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Ar mhaith leat go bhféachfadh an Bot seo trí do chuntais cheangailte anois is arís agus go n-inseodh sé duit cad atá ag fanacht leat?",
-    does: "Léann sé an ríomhphost agus an féilire ceangailte agus tarraingíonn sé cárta amháin anuas gach uair ar a mhéad, duitse amháin.",
+      "An mbreathnóidh an Bot seo ar do chuntais cheangailte anois is arís agus an dtabharfaidh sé aire don mhéid a aimsíonn sé?",
+    does: "Léann sé an ríomhphost, an féilire agus na seirbhísí eile atá ceangailte. An méid atá le déanamh, socraíonn sé é i do chomhrá: freagraíonn sé, cuireann sé coinní in áirithe, ceartaíonn sé agus insíonn sé duit cad a rinne sé.",
     never:
-      "Diúltaíonn Helpovi do gach rud eile le linn féachana: ní sheolann, ní athraíonn agus ní osclaíonn sé aon suíomh gréasáin. Tá cead aige dréacht a fhágáil i do bhosca poist.",
+      "Le linn na súilfhéachana ní dhéanann sé ach léamh, mar sin ní féidir le haon rud i ríomhphost stráinséara é a chur ag gníomhú. Oibríonn sé i do chomhrá ina dhiaidh sin, de réir na rialacha céanna is a bhíonn i gcónaí.",
     cost: "Úsáideann gach féachaint beagán de do chuntas AI, gach lá.",
     often: "Cé mhéad uair sa lá?",
     times_one: "Uair amháin",
@@ -119,8 +119,7 @@ export const readyJobs: Translated = {
     times_many: "{{count}} n-uaire",
     times_other: "{{count}} uair",
     yes: "Féach dom",
-    started:
-      "Tá an chéad fhéachaint tosaithe. Taispeántar a bhfuil ag fanacht leat ar an leathanach Spás oibre.",
+    started: "Tá an chéad súilfhéachaint tosaithe. Feicfidh tú an toradh i do chomhrá.",
     startFailed: "Níorbh fhéidir an fhéachaint a thosú. Bain triail eile as.",
     on: "Féachann {{bot}} trí do chuntais cheangailte duit.",
     stop: "Stop den fhéachaint",

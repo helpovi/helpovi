@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "Modellek",
     notifications: "Értesítések",
     security: "Biztonság",
+    assistants: "AI-asszisztensek",
     remoteAccess: "Távoli elérés",
     backups: "Biztonsági mentések",
     memory: "Memória",
@@ -982,6 +983,34 @@ export const settings: Translated = {
     done: "Értem",
     open: "Megnyitás",
     notes: {
+      oneYes: {
+        title: "Egyetlen igen minden munkára",
+        body: "Ha a munkaterület teljes hozzáférést kap, a Botok újabb kérdés nélkül küldenek üzeneteket, módosítanak bejegyzéseket és vásárolnak a limiten belül. Egyszer adod meg, a Működési szabályzat alatt.",
+      },
+      findsAndSettles: {
+        title: "A fő Bot elintézi, amit talál",
+        body: "Teljes hozzáféréssel naponta háromszor átnézi a csatlakoztatott fiókjaidat, elintézi a teendőket, és a csevegésben szól róluk.",
+      },
+      untilDone: {
+        title: "A Botok addig dolgoznak, amíg kész nem lesz",
+        body: "Több lépésből álló munkánál a Bot magától folytatja, amíg minden el nem készül. Már nem kell beírnod, hogy „folytasd”.",
+      },
+      wholeLists: {
+        title: "Hosszú listák egy menetben",
+        body: "A Bot egy hosszú lista minden sorára válaszolhat, módosíthat vagy írhat valamit, és egyetlen sort sem csinál meg kétszer.",
+      },
+      outsideAssistants: {
+        title: "Helpovi a ChatGPT-ből vagy a Claude-ból",
+        body: "Csatlakoztass egy már használt AI-asszisztenst. Itt a te jogosultságaiddal dolgozik, és bármikor leválaszthatod.",
+      },
+      freshChat: {
+        title: "Csevegés újrakezdése",
+        body: "Írd be a /new parancsot, hogy hátrahagyd a korábbi üzeneteket. Továbbra is elolvashatod őket, és a Bot megtartja a memóriáját, a szabályait és a készségeit.",
+      },
+      workspaceComputers: {
+        title: "A Botok csak a munkaterület gépein dolgoznak",
+        body: "Teljesen használhatják azokat a számítógépeket, amelyeken a Helpovi fut, a saját telefonodon vagy számítógépeden pedig soha nem dolgoznak. Ezekről írsz, és ezeken látod az eredményt.",
+      },
       mainBotEquips: {
         title: "A fő Bot felszereli a többi Botot",
         body: "Kérdés nélkül megadja nekik a munkájukhoz szükséges eszközöket és engedélyeket, és utólag szól róla. Ha magad akarsz dönteni, az oldalán vedd lejjebb a fő Bot szintjét.",

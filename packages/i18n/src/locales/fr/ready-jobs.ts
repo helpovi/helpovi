@@ -97,18 +97,17 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Ce Bot doit-il regarder de temps en temps vos comptes connectés et vous dire ce qui vous attend ?",
-    does: "Il lit les e-mails et l’agenda connectés et crée au maximum une carte à chaque fois, pour vous seulement.",
+      "Ce Bot doit-il parcourir de temps en temps vos comptes connectés et s’occuper de ce qu’il trouve ?",
+    does: "Il lit les e-mails, l’agenda et les autres services connectés. Ce qu’il faut faire, il le règle dans votre discussion : il répond, réserve, corrige et vous dit ce qu’il a fait.",
     never:
-      "Helpovi refuse tout le reste pendant cette vérification : il n’envoie rien, ne change rien et n’ouvre aucun site. Il peut laisser un brouillon dans votre boîte mail.",
+      "La vérification elle-même ne fait que lire : rien de ce qu’écrit l’e-mail d’un inconnu ne peut le faire agir. Ensuite, il travaille dans votre discussion, avec les mêmes règles que d’habitude.",
     cost: "Chaque vérification utilise un peu de votre compte d’IA, chaque jour.",
     often: "Combien de fois par jour ?",
     times_one: "{{count}} fois",
     times_many: "{{count}} de fois",
     times_other: "{{count}} fois",
     yes: "Oui, regarde pour moi",
-    started:
-      "La première vérification a commencé. Ce qui vous attend s’affiche sur la page Espace de travail.",
+    started: "La première vérification a commencé. Son résultat s’affiche dans votre discussion.",
     startFailed: "Impossible de commencer. Réessayez.",
     on: "{{bot}} regarde vos comptes connectés pour vous.",
     stop: "Arrêter de regarder",

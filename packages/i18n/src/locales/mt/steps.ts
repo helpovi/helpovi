@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "Bagħat ajjutanti",
     failed: "Ma setax jibgħat ajjutanti",
   },
+  list: {
+    running: "Qed jaħdem fuq lista",
+    done: "Ħadem fuq lista",
+    failed: "Il-lista ma tlestietx",
+  },
   plan: {
     running: "Qed jippjana",
     done: "Aġġorna l-pjan",

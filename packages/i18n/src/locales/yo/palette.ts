@@ -54,6 +54,7 @@ export const palette: Translated = {
       models: "AI olùpèsè kọ́kọ́rọ́ ìṣàlábàápín ìrònú provider",
       notifications: "ìkìlọ̀ ìfitónilétí ohùn àtẹ̀jíṣẹ́ sáfà pípa push notifications",
       security: "ìwọlé ọ̀rọ̀ aṣínà kọ́kọ́rọ́ ìwọlé ẹ̀rọ kóòdù password",
+      assistants: "chatgpt claude cursor codex mcp so pọ̀ asopọ̀ olùrànlọ́wọ́ ìta ai",
       remoteAccess: "òkèèrè àdírẹ́sì ayélujára tunnel domain fóònù remote",
       backups: "ẹ̀dà ìpamọ́ mú padà ẹ̀dà kọ́kọ́rọ́ ìmúpadà backup restore",
       memory: "rántí honcho gbàgbé memory",

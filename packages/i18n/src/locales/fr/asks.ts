@@ -128,6 +128,7 @@ export const asks: Translated = {
     on: "Activé",
     off: "Désactivé",
     spendLimit: "Ce qu’un Bot peut dépenser par décision sans demander",
+    fullAccess: "Les Bots travaillent sans demander",
     apply: "Appliquer",
     applied: "Paramètres appliqués",
     appliedLine: "{{name}} en tient compte dès maintenant.",

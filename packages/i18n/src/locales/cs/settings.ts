@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "Modely",
     notifications: "Oznámení",
     security: "Zabezpečení",
+    assistants: "AI asistenti",
     remoteAccess: "Vzdálený přístup",
     backups: "Zálohy",
     memory: "Paměť",
@@ -988,6 +989,34 @@ export const settings: Translated = {
     done: "Rozumím",
     open: "Otevřít",
     notes: {
+      oneYes: {
+        title: "Jeden souhlas pro veškerou práci",
+        body: "S plným přístupem pro pracovní prostor posílají Boti zprávy, mění záznamy a nakupují do vašeho limitu bez dalšího ptaní. Udělíte ho jednou v provozních zásadách.",
+      },
+      findsAndSettles: {
+        title: "Hlavní Bot se postará o to, co najde",
+        body: "S plným přístupem třikrát denně projde vaše propojené účty, vyřídí, co je potřeba, a řekne vám to v chatu.",
+      },
+      untilDone: {
+        title: "Boti pokračují, dokud není hotovo",
+        body: "U práce o více krocích Bot sám pokračuje, dokud není všechno hotové. Už nemusíte psát „pokračuj“.",
+      },
+      wholeLists: {
+        title: "Dlouhé seznamy najednou",
+        body: "Bot umí pro každý řádek dlouhého seznamu něco zodpovědět, změnit nebo napsat a žádný řádek nedělá dvakrát.",
+      },
+      outsideAssistants: {
+        title: "Helpovi z ChatGPT nebo Claude",
+        body: "Připojte AI asistenta, kterého už používáte. Pracuje tu s vašimi oprávněními a kdykoli ho můžete odpojit.",
+      },
+      freshChat: {
+        title: "Chat načisto",
+        body: "Napište /new a dřívější zprávy necháte za sebou. Pořád je můžete číst a Bot si nechá paměť, pravidla a dovednosti.",
+      },
+      workspaceComputers: {
+        title: "Boti pracují jen na počítačích pracovního prostoru",
+        body: "Počítače, na kterých běží Helpovi, využívají naplno a na vašem telefonu ani počítači nikdy nepracují. Z nich píšete a sledujete výsledky.",
+      },
       mainBotEquips: {
         title: "Hlavní Bot vybavuje ostatní Boty",
         body: "Nástroje a oprávnění, které k práci potřebují, jim dává bez ptaní a pak vám to sdělí. Chcete-li rozhodovat sami, snižte na stránce hlavního Bota, jak moc rozhoduje sám.",

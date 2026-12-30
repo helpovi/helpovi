@@ -248,6 +248,12 @@ export const chat: Translated = {
       goesOn: "{{name}} a numit pasul următor și s-a oprit. Continuă automat într-o clipă.",
       stopped: "S-a oprit înainte să se termine.",
     },
+    unfinished: {
+      goesOn: "Încă nu este totul gata. {{name}} continuă pe cont propriu.",
+      stopped: "Încă nu este totul gata. {{name}} poate continua când spui tu.",
+      gaveUp:
+        "{{name}} a continuat pe cont propriu și nu a mai avansat. Ultimul răspuns spune ce lipsește.",
+    },
   },
   backup: {
     live: {
@@ -302,6 +308,12 @@ export const chat: Translated = {
   compactionCount_one: "Un mesaj mai vechi a fost rezumat ca să se facă loc",
   compactionCount_few: "{{count}} mesaje mai vechi au fost rezumate ca să se facă loc",
   compactionCount_other: "{{count}} de mesaje mai vechi au fost rezumate ca să se facă loc",
+  fresh: {
+    start: "Începe de la zero",
+    line: "S-a început de la zero. {{name}} își păstrează memoria, regulile și competențele.",
+    busy: "Poți începe de la zero după ce se termină acest răspuns.",
+    failed: "Conversația nu a putut începe de la zero. Încearcă din nou peste puțin timp.",
+  },
   wake: {
     helpers: "Ajutoarele s-au întors",
     command: "S-a terminat o comandă",
@@ -313,6 +325,7 @@ export const chat: Translated = {
     carry: "Continuă răspunsul care s-a oprit",
     steps: "Și-a consumat pașii pentru un răspuns",
     announced: "A continuat pe cont propriu",
+    unfinished: "A continuat cu ce lipsea",
     wait: "S-a încheiat o așteptare din această conversație",
     mail: "A sosit un e-mail",
     plan: "Toate părțile unui plan s-au oprit",
@@ -656,6 +669,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Comenzi",
+    new: "Începe de la zero",
+    newHint: "Lasă în urmă mesajele de dinainte; memoria, regulile și competențele rămân",
     goal: "Stabilește un obiectiv",
     goalHint: "Lucrează fără oprire până este gata",
     btw: "Întrebare rapidă",
@@ -1212,10 +1227,11 @@ export const chat: Translated = {
     thinking: "Gândire",
     full: "Cât de plină este conversația",
     fullValue: "{{percent}} % ocupat",
-    fullHint: "Când se umple, {{name}} rezumă cele mai vechi mesaje ca să facă loc.",
+    fullHint:
+      "Când se umple, {{name}} rezumă cele mai vechi mesaje ca să facă loc. Începe de la zero ca să le lași în urmă: memoria, regulile și competențele rămân.",
     summarize: "Rezumă acum",
     summarizing: "Se rezumă…",
-    summarizeBusy: "Poți rezuma după ce {{name}} termină acest răspuns.",
+    makeRoomBusy: "Poți face asta după ce {{name}} termină acest răspuns.",
     summarizeFailed: "Conversația nu s-a putut rezuma. Încearcă din nou peste puțin timp.",
     cost: "Cost până acum",
     costUnknown: "Serviciul modelului nu îl comunică",

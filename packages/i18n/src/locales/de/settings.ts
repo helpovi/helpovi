@@ -31,6 +31,7 @@ export const settings: Translated = {
     models: "Modelle",
     notifications: "Benachrichtigungen",
     security: "Sicherheit",
+    assistants: "KI-Assistenten",
     remoteAccess: "Fernzugriff",
     backups: "Backups",
     memory: "Gedächtnis",
@@ -995,6 +996,34 @@ export const settings: Translated = {
     done: "Verstanden",
     open: "Öffnen",
     notes: {
+      oneYes: {
+        title: "Ein Ja für die ganze Arbeit",
+        body: "Mit vollem Zugriff für den Workspace senden Bots Nachrichten, ändern Einträge und kaufen im Rahmen deines Limits, ohne erneut zu fragen. Du erteilst ihn einmal unter „Richtlinien“.",
+      },
+      findsAndSettles: {
+        title: "Dein Haupt-Bot kümmert sich um das, was er findet",
+        body: "Mit vollem Zugriff sieht er dreimal am Tag deine verbundenen Konten durch, erledigt, was zu tun ist, und sagt es dir in eurem Chat.",
+      },
+      untilDone: {
+        title: "Bots machen weiter, bis die Arbeit fertig ist",
+        body: "Bei Arbeit mit mehreren Schritten macht ein Bot von selbst weiter, bis alles erledigt ist. Du musst nicht mehr „weiter“ schreiben.",
+      },
+      wholeLists: {
+        title: "Lange Listen in einem Durchgang",
+        body: "Ein Bot kann für jede Zeile einer langen Liste antworten, etwas ändern oder schreiben, und bearbeitet keine Zeile zweimal.",
+      },
+      outsideAssistants: {
+        title: "Helpovi aus ChatGPT oder Claude nutzen",
+        body: "Verbinde einen KI-Assistenten, den du schon nutzt. Er arbeitet hier mit deinen Rechten, und du kannst ihn jederzeit trennen.",
+      },
+      freshChat: {
+        title: "Einen Chat neu anfangen",
+        body: "Schreib /new, um die früheren Nachrichten zurückzulassen. Du kannst sie weiter lesen, und der Bot behält Gedächtnis, Regeln und Skills.",
+      },
+      workspaceComputers: {
+        title: "Bots arbeiten nur auf den Computern des Workspace",
+        body: "Sie nutzen die Computer, auf denen Helpovi läuft, voll und arbeiten nie auf deinem eigenen Handy oder Computer. Damit schreibst du und siehst Ergebnisse.",
+      },
       mainBotEquips: {
         title: "Dein Haupt-Bot stattet die anderen Bots aus",
         body: "Er gibt ihnen die Tools und Berechtigungen, die ihre Arbeit braucht, ohne dich zu fragen, und sagt dir danach Bescheid. Willst du selbst entscheiden, senke die Stufe des Haupt-Bots auf seiner Seite.",

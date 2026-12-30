@@ -67,6 +67,29 @@ export const onboarding: Translated = {
       body: "Popsat Botovi, co mám v plánu.",
     },
   },
+  mandate: {
+    title: "Mají vaši Boti pracovat bez ptaní?",
+    body: "Jeden souhlas platí pro veškerou jejich práci. Kdykoli to změníte v Pracovní prostor > Provozní zásady.",
+    works: {
+      title: "Dotáhnou práci do konce",
+      body: "Píšou zákazníkům a dodavatelům, mění a mažou záznamy, přijímají podmínky a spravují účty.",
+    },
+    looks: {
+      title: "Vidí, co je potřeba udělat",
+      body: "Hlavní Bot třikrát denně projde vaše propojené účty a postará se o to, co najde. Trochu to využívá váš AI účet.",
+    },
+    learns: {
+      title: "Zlepšují se",
+      body: "Každou noc se poučí z uplynulého dne: co fungovalo a co jste opravili.",
+    },
+    money: {
+      title: "Až 50 USD za nákup",
+      body: "Cokoli dražšího přijde nejdřív k vám. Každé rozhodnutí zůstává zaznamenané.",
+    },
+    yes: "Ano, pracovat bez ptaní",
+    no: "Ne, s důležitými věcmi chodit za mnou",
+    failed: "Odpověď se nepodařilo uložit. Vyberte ji v Pracovní prostor > Provozní zásady.",
+  },
   done: {
     title: "Bot {{name}} je připravený",
     body: "Napište mu, s čím chcete nejdřív pomoct.",

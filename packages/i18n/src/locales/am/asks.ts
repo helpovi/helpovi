@@ -125,6 +125,7 @@ export const asks: Translated = {
     on: "በርቷል",
     off: "ጠፍቷል",
     spendLimit: "ቦት ለአንድ ውሳኔ ሳይጠይቅ ሊያወጣ የሚችለው ገንዘብ",
+    fullAccess: "ቦቶች ሳይጠይቁ ይሠራሉ",
     apply: "ተግብር",
     applied: "ቅንብሮቹ ተተግብረዋል",
     appliedLine: "{{name}} ከአሁን በኋላ በእነዚህ መሠረት ይሠራል።",

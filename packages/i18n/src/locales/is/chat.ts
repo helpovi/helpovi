@@ -254,6 +254,12 @@ export const chat: Translated = {
         "{{name}} nefndi næsta skref og stoppaði. Haldið er áfram af sjálfu sér eftir smástund.",
       stopped: "Stöðvaðist áður en því var lokið.",
     },
+    unfinished: {
+      goesOn: "Ekki er allt búið enn. {{name}} heldur áfram af sjálfsdáðum.",
+      stopped: "Ekki er allt búið enn. {{name}} getur haldið áfram þegar þú segir til.",
+      gaveUp:
+        "{{name}} hélt áfram af sjálfsdáðum en komst ekki lengra. Síðasta svarið segir hvað vantar.",
+    },
   },
   backup: {
     live: {
@@ -304,6 +310,12 @@ export const chat: Translated = {
   compaction: "Eldri skilaboð voru dregin saman til að rýma til",
   compactionCount_one: "{{count}} eldri skilaboð voru dregin saman til að rýma til",
   compactionCount_other: "{{count}} eldri skilaboð voru dregin saman til að rýma til",
+  fresh: {
+    start: "Byrja upp á nýtt",
+    line: "Byrjað upp á nýtt. {{name}} heldur minni sínu, reglum og færni.",
+    busy: "Þú getur byrjað upp á nýtt þegar þessu svari er lokið.",
+    failed: "Ekki tókst að byrja spjallið upp á nýtt. Reyndu aftur eftir smástund.",
+  },
   wake: {
     helpers: "Hjálparar komnir til baka",
     command: "Skipun lokið",
@@ -315,6 +327,7 @@ export const chat: Translated = {
     carry: "Heldur áfram með svarið sem stöðvaðist",
     steps: "Skrefin fyrir eitt svar uppurin",
     announced: "Hélt áfram af sjálfu sér",
+    unfinished: "Hélt áfram með það sem vantaði",
     wait: "Bið í þessu spjalli lauk",
     mail: "Tölvupóstur barst",
     plan: "Allir hlutar áætlunar hafa stöðvast",
@@ -644,6 +657,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Skipanir",
+    new: "Byrja upp á nýtt",
+    newHint: "Skilja eldri skilaboð eftir; minni, reglur og færni haldast",
     goal: "Setja markmið",
     goalHint: "Vinna áfram þar til því er náð",
     btw: "Stutt spurning",
@@ -1180,10 +1195,11 @@ export const chat: Translated = {
     thinking: "Hugsun",
     full: "Hve fullt spjallið er",
     fullValue: "{{percent}}% fullt",
-    fullHint: "Þegar spjallið fyllist dregur {{name}} saman elstu skilaboðin til að rýma til.",
+    fullHint:
+      "Þegar spjallið fyllist dregur {{name}} saman elstu skilaboðin til að rýma til. Byrjaðu upp á nýtt til að skilja þau eftir; minni, reglur og færni haldast.",
     summarize: "Draga saman núna",
     summarizing: "Dregur saman…",
-    summarizeBusy: "Þú getur dregið spjallið saman þegar {{name}} hefur lokið þessu svari.",
+    makeRoomBusy: "Þú getur gert þetta þegar {{name}} hefur lokið þessu svari.",
     summarizeFailed: "Ekki tókst að draga spjallið saman. Reyndu aftur eftir smástund.",
     cost: "Kostnaður hingað til",
     costUnknown: "Þjónusta líkansins gefur það ekki upp",

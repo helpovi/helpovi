@@ -54,6 +54,7 @@ export const palette: Translated = {
       models: "сервіс ші ключ підписка міркування",
       notifications: "сповіщення пуш звук повідомлення сервер вимкнений",
       security: "вхід пароль ключ доступу пристрої код",
+      assistants: "chatgpt claude cursor codex mcp підключити конектор зовнішній ші",
       remoteAccess: "зовнішня адреса інтернет тунель домен телефон",
       backups: "резервна копія відновлення ключ відновлення",
       memory: "пам’ять honcho пригадати забути",

@@ -125,6 +125,7 @@ export const asks: Translated = {
     on: "آن",
     off: "آف",
     spendLimit: "بوٹ ایک فیصلے پر پوچھے بغیر کتنا خرچ کر سکتا ہے",
+    fullAccess: "بوٹس پوچھے بغیر کام کریں",
     apply: "لاگو کریں",
     applied: "سیٹنگز لاگو ہو گئیں",
     appliedLine: "آئندہ {{name}} کا کام انہی کے مطابق ہو گا۔",

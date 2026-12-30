@@ -30,6 +30,7 @@ export const settings: Translated = {
     models: "Modellen",
     notifications: "Meldingen",
     security: "Beveiliging",
+    assistants: "AI-assistenten",
     remoteAccess: "Toegang op afstand",
     backups: "Back-ups",
     memory: "Geheugen",
@@ -992,6 +993,34 @@ export const settings: Translated = {
     done: "Begrepen",
     open: "Openen",
     notes: {
+      oneYes: {
+        title: "Eén ja voor al het werk",
+        body: "Met volledige toegang voor de werkruimte versturen Bots berichten, wijzigen ze items en kopen ze binnen je limiet zonder opnieuw te vragen. Je geeft die één keer onder Beleid.",
+      },
+      findsAndSettles: {
+        title: "Je hoofdbot pakt op wat daar ligt",
+        body: "Met volledige toegang kijkt die drie keer per dag door je gekoppelde accounts, regelt wat moet gebeuren en vertelt het je in jullie chat.",
+      },
+      untilDone: {
+        title: "Bots gaan door tot het werk klaar is",
+        body: "Bij werk met meerdere stappen gaat een Bot vanzelf door tot alles af is. Je hoeft niet meer “ga door” te schrijven.",
+      },
+      wholeLists: {
+        title: "Lange lijsten in één keer",
+        body: "Een Bot kan voor elke rij van een lange lijst iets beantwoorden, wijzigen of schrijven, en doet geen rij twee keer.",
+      },
+      outsideAssistants: {
+        title: "Gebruik Helpovi vanuit ChatGPT of Claude",
+        body: "Koppel een AI-assistent die je al gebruikt. Die werkt hier met jouw rechten, en je kunt hem altijd ontkoppelen.",
+      },
+      freshChat: {
+        title: "Een chat opnieuw beginnen",
+        body: "Typ /new om de eerdere berichten achter te laten. Je kunt ze nog lezen, en de Bot houdt geheugen, regels en vaardigheden.",
+      },
+      workspaceComputers: {
+        title: "Bots werken alleen op de computers van de werkruimte",
+        body: "Ze gebruiken de computers waarop Helpovi draait volledig en werken nooit op je eigen telefoon of computer. Daarmee schrijf je en bekijk je de resultaten.",
+      },
       mainBotEquips: {
         title: "Je hoofdbot rust de andere Bots uit",
         body: "Die geeft ze de tools en rechten die hun werk nodig heeft zonder het je te vragen, en laat het daarna weten. Wil je zelf beslissen, verlaag dan het niveau van de hoofdbot op zijn pagina.",

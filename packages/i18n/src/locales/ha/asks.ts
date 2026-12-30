@@ -128,6 +128,7 @@ export const asks: Translated = {
     on: "A kunne",
     off: "A kashe",
     spendLimit: "Kuɗin da Bot zai iya kashewa a shawara ɗaya ba tare da tambaya ba",
+    fullAccess: "Bots suna aiki ba tare da tambaya ba",
     apply: "Yi amfani da su",
     applied: "An fara amfani da saitunan",
     appliedLine: "Bot {{name}} zai bi su daga yanzu.",

@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "Modelos",
     notifications: "Notificaciones",
     security: "Seguridad",
+    assistants: "Asistentes de IA",
     remoteAccess: "Acceso remoto",
     backups: "Copias de seguridad",
     memory: "Memoria",
@@ -995,6 +996,34 @@ export const settings: Translated = {
     done: "Entendido",
     open: "Abrir",
     notes: {
+      oneYes: {
+        title: "Un solo sí para todo el trabajo",
+        body: "Con acceso total para el espacio de trabajo, los Bots envían mensajes, cambian registros y compran dentro de tu límite sin volver a preguntar. Lo das una sola vez en Política operativa.",
+      },
+      findsAndSettles: {
+        title: "Tu Bot principal se ocupa de lo que encuentra",
+        body: "Con acceso total revisa tus cuentas conectadas tres veces al día, resuelve lo que hay que hacer y te lo cuenta en tu chat.",
+      },
+      untilDone: {
+        title: "Los Bots siguen hasta terminar el trabajo",
+        body: "En un trabajo de varios pasos, un Bot sigue por su cuenta hasta terminarlo todo. Ya no hace falta escribir “sigue”.",
+      },
+      wholeLists: {
+        title: "Listas largas de una sola vez",
+        body: "Un Bot puede responder, cambiar o escribir algo para cada fila de una lista larga, sin repetir ninguna.",
+      },
+      outsideAssistants: {
+        title: "Usa Helpovi desde ChatGPT o Claude",
+        body: "Conecta un asistente de IA que ya usas. Trabaja aquí con tus permisos y puedes desconectarlo cuando quieras.",
+      },
+      freshChat: {
+        title: "Empieza un chat de cero",
+        body: "Escribe /new para dejar atrás los mensajes anteriores. Aún puedes leerlos, y el Bot conserva su memoria, sus reglas y sus habilidades.",
+      },
+      workspaceComputers: {
+        title: "Los Bots solo trabajan en las computadoras del espacio de trabajo",
+        body: "Usan por completo las computadoras donde funciona Helpovi y nunca trabajan en tu teléfono o computadora. Tú los usas para escribir y ver los resultados.",
+      },
       mainBotEquips: {
         title: "Tu Bot principal equipa a los demás Bots",
         body: "Les da las herramientas y los permisos que su trabajo necesita sin preguntarte, y después te avisa. Si quieres decidir tú, baja el nivel del Bot principal en su página.",

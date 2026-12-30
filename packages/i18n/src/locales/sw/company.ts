@@ -505,13 +505,15 @@ export const company: Translated = {
     standardFooter:
       "Huamua peke yake ndani ya sera ya uendeshaji na kukuletea yale tu yaliyoorodheshwa humo.",
     independent: "Huru",
-    independentName: "Huamua yote yanayoweza kutenduliwa",
+    independentName: "Anaamua karibu kila kitu mwenyewe",
     independentFooter:
-      "Huamua yote yanayoweza kutenduliwa na kuyaandika. Pesa zinazozidi kikomo, ahadi za lazima na yasiyoweza kutenduliwa bado hukufikia.",
+      "Anaamua kile ambacho kazi yake inahitaji na kukiandika. Pesa zinazozidi kikomo, gharama zinazojirudia, ahadi za lazima na kufunga akaunti bado hukufikia.",
     full: "Kamili",
     fullName: "Hufanya kazi bila kuuliza",
     fullFooter:
-      "Huendesha kila amri, hutuma jumbe na huamua bila kuuliza, hata yasiyoweza kutenduliwa. Yanayokufikia ni pesa zinazozidi kikomo, ahadi za kisheria, kufunga akaunti na yale ambayo mmiliki pekee anaweza kufanya. Kila uamuzi hubaki kwenye rekodi.",
+      "Hufanya kazi yake yote bila kuuliza: huendesha kila amri, hutuma jumbe na kufuta. Yanayokufikia ni yaliyo kwenye orodha iliyofungwa tu, pesa zinazozidi kikomo na yale ambayo mmiliki pekee anaweza kufanya. Kila uamuzi hubaki kwenye rekodi.",
+    fullCompany:
+      "Ukubali mmoja kwa kazi zote. Bot hutuma jumbe, hufuta, hukubali masharti, husimamia akaunti na kununua ndani ya kikomo bila kuuliza tena. Bot mkuu hupitia akaunti zako zilizounganishwa mara tatu kwa siku, hushughulikia anachokipata, na hujifunza kutokana na siku kila usiku. Kinachokufikia ni pesa zinazozidi kikomo na mada unazoongeza mwenyewe kwenye orodha iliyofungwa tu. Kila uamuzi hubaki kwenye rekodi.",
     failed: "Imeshindwa kuhifadhi hili. Jaribu tena.",
   },
   teamPause: {
@@ -553,7 +555,7 @@ export const company: Translated = {
       title: "Nani anaamua",
       act: "Bot huamua na kufanya",
       actDefault:
-        "Machaguo ndani ya kazi yao wenyewe yanayoweza kutenduliwa na yasiyo na gharama zaidi ya matumizi yao ya kawaida.",
+        "Kila kitu ambacho kazi yao inahitaji kisicho na gharama zaidi ya matumizi yao ya kawaida.",
       record: "Bot huamua, hufanya na kuweka rekodi",
       recordDefault:
         "Machaguo watakayoyaona watu au Bot wengine, au yanayotumia pesa ndani ya kikomo.",
@@ -615,7 +617,7 @@ export const company: Translated = {
         "account-health": {
           title: "Usalama wa akaunti",
           detail:
-            "Chochote kinachoweza kuharibu, kufunga au kusimamisha akaunti inayotumika kwenye eneo hili la kazi.",
+            "Kufunga akaunti inayotumika kwenye eneo hili la kazi, au kumkabidhi mtu mwingine.",
         },
         "goal-conflict": {
           title: "Malengo yanayogongana",
@@ -666,9 +668,9 @@ export const company: Translated = {
       saved: "Chaguo hili huhifadhiwa papo hapo, bila kusubiri sehemu nyingine za ukurasa.",
       choice: {
         workspace: "Eneo la kazi",
-        workspaceName: "Kwenye kompyuta za eneo la kazi tu",
+        workspaceName: "Kwenye kila kompyuta ya eneo la kazi",
         workspaceFooter:
-          "Hakuna Bot anayefanya kazi kwenye kompyuta binafsi ya mtu. Kompyuta zilizooanishwa na mahali pengine pa kuendesha amri hubaki vilevile.",
+          "Bot hufanya kazi kwenye kompyuta ambayo Helpovi imo, kwenye kompyuta zilizooanishwa na kwenye mahali pengine pa kuendesha amri. Kamwe hawafanyi kazi kwenye kifaa binafsi cha mtu.",
         one: "Zao tu",
         oneName: "Kwenye kompyuta zao tu",
         oneFooter:
@@ -707,7 +709,7 @@ export const company: Translated = {
       loadFailed: "Imeshindwa kusoma kitakachosimama.",
       inForce: "Kwenye eneo hili la kazi, kila Bot hufanya kazi kwenye kompyuta yake tu.",
       open: "Angalia kanuni",
-      held: "Bot wako bado wanafanya kazi kwenye kompyuta zao tu. Kanuni ya eneo hili la kazi inaruhusu zaidi ya hapo, lakini Hermes ya Bot wako bado ina kanuni ya Helpovi nyingine, au isiyojulikana ilikotoka.",
+      held: "Bot wako bado wanafanya kazi kwenye kompyuta zao tu. Kanuni ya eneo hili la kazi imezimwa, lakini Hermes yao bado ina kanuni ya Helpovi nyingine, au isiyojulikana ilikotoka.",
       heldAdvice:
         "Iondoe tu ikiwa hakuna eneo lingine la kazi linaloihitaji. Kama kuna Helpovi nyingine inayoendelea kutumia Hermes hii, itaweka kanuni yake tena itakapoanzishwa upya.",
       lift: "Ondoa kanuni hiyo",
@@ -1852,6 +1854,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "Sehemu {{count}} zilikuwa zimebadilika au hazikupatikana, kwa hiyo zimebaki zilivyo.",
     someone: "Mtu fulani",
+    throughAssistant: "{{name}} (kupitia {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "nani anaamua",

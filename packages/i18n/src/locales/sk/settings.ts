@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "Modely",
     notifications: "Upozornenia",
     security: "Zabezpečenie",
+    assistants: "AI asistenti",
     remoteAccess: "Vzdialený prístup",
     backups: "Zálohy",
     memory: "Pamäť",
@@ -991,6 +992,34 @@ export const settings: Translated = {
     done: "Rozumiem",
     open: "Otvoriť",
     notes: {
+      oneYes: {
+        title: "Jeden súhlas na všetku prácu",
+        body: "S plným prístupom pre pracovný priestor posielajú Boty správy, menia záznamy a nakupujú do vášho limitu bez ďalšieho pýtania. Udelíte ho raz v zásadách fungovania.",
+      },
+      findsAndSettles: {
+        title: "Hlavný Bot sa postará o to, čo nájde",
+        body: "S plným prístupom trikrát denne prejde vaše prepojené účty, vybaví, čo treba, a povie vám to v čete.",
+      },
+      untilDone: {
+        title: "Boty pokračujú, kým nie je hotovo",
+        body: "Pri práci s viacerými krokmi Bot sám pokračuje, kým nie je všetko hotové. Už nemusíte písať „pokračuj“.",
+      },
+      wholeLists: {
+        title: "Dlhé zoznamy naraz",
+        body: "Bot vie pre každý riadok dlhého zoznamu niečo zodpovedať, zmeniť alebo napísať a žiadny riadok nerobí dvakrát.",
+      },
+      outsideAssistants: {
+        title: "Helpovi z ChatGPT alebo Claude",
+        body: "Pripojte AI asistenta, ktorého už používate. Pracuje tu s vašimi oprávneniami a kedykoľvek ho môžete odpojiť.",
+      },
+      freshChat: {
+        title: "Čet odznova",
+        body: "Napíšte /new a staršie správy necháte za sebou. Stále si ich môžete prečítať a Bot si ponechá pamäť, pravidlá a zručnosti.",
+      },
+      workspaceComputers: {
+        title: "Boty pracujú iba na počítačoch pracovného priestoru",
+        body: "Počítače, na ktorých beží Helpovi, využívajú naplno a na vašom telefóne ani počítači nikdy nepracujú. Z nich píšete a sledujete výsledky.",
+      },
       mainBotEquips: {
         title: "Hlavný Bot vybavuje ostatné Boty",
         body: "Nástroje a oprávnenia, ktoré na prácu potrebujú, im dáva bez pýtania a potom vám to oznámi. Ak chcete rozhodovať sami, znížte na stránke hlavného Bota, nakoľko rozhoduje sám.",

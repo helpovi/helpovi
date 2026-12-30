@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "Ametuma wasaidizi",
     failed: "Ameshindwa kutuma wasaidizi",
   },
+  list: {
+    running: "Anashughulikia orodha",
+    done: "Ameshughulikia orodha",
+    failed: "Hakumaliza orodha",
+  },
   plan: {
     running: "Anapanga",
     done: "Amesasisha mpango",

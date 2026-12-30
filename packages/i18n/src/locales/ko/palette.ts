@@ -54,6 +54,8 @@ export const palette: Translated = {
       models: "AI 서비스 키 제공업체 구독 생각",
       notifications: "알림 푸시 소리 메시지 서버 꺼짐 notifications",
       security: "로그인 비밀번호 패스키 기기 코드",
+      assistants:
+        "chatgpt claude cursor codex mcp 연결 커넥터 외부 AI 인공지능 어시스턴트 assistant",
       remoteAccess: "외부 주소 인터넷 터널 도메인 휴대폰",
       backups: "백업 복원 사본 복구 키",
       memory: "기억 honcho 떠올리기 지우기",

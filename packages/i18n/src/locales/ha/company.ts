@@ -511,13 +511,15 @@ export const company: Translated = {
     standardFooter:
       "Yana yanke shawara shi kaɗai cikin manufar aiki, ya kawo muku jerin abubuwan da ta keɓe.",
     independent: "Mai ’yanci",
-    independentName: "Yana yanke duk abin da za a iya warwarewa",
+    independentName: "Yana yanke kusan komai da kansa",
     independentFooter:
-      "Yana yanke duk abin da za a iya warwarewa, ya rubuta shi. Kuɗin da ya wuce iyaka, alkawuran da ke ɗaure ku da abin da ba za a iya warwarewa ba na zuwa gare ku har yanzu.",
+      "Yana yanke abin da aikinsa ke buƙata ya rubuta shi. Kuɗin da ya wuce iyaka, kuɗin da ke maimaituwa, alkawuran da ke ɗaure ku da rufe asusu har yanzu na zuwa gare ku.",
     full: "Cikakke",
     fullName: "Yana aiki ba tare da tambaya ba",
     fullFooter:
-      "Yana gudanar da kowane umarni, yana aika saƙonni kuma yana yanke shawara ba tare da tambaya ba, har da abin da ba za a iya warwarewa ba. Kuɗin da ya wuce iyaka, alkawuran doka, rufe asusu da abin da mai mallaka kaɗai zai iya yi ne kawai ke zuwa gare ku. Ana ajiye bayanin kowace shawara.",
+      "Yana yin duk aikinsa ba tare da tambaya ba: yana gudanar da kowane umarni, yana aika saƙonni kuma yana gogewa. Abin da ke cikin jerin da aka rufe, kuɗin da ya wuce iyaka da abin da mai mallaka kaɗai zai iya yi ne kawai ke zuwa gare ku. Ana ajiye bayanin kowace shawara.",
+    fullCompany:
+      "Eh guda ɗaya ga duk aiki. Bots na aika saƙonni, suna gogewa, suna karɓar sharuɗɗa, suna kula da asusai kuma suna saye cikin iyaka ba tare da sake tambaya ba. Babban Bot yana duba asusanku da aka haɗa sau uku a rana, yana kula da abin da ya samu, kuma yana koyo daga ranar kowane dare. Kuɗin da ya wuce iyaka da batutuwan da ku da kanku kuka ƙara a jerin da aka rufe ne kawai ke zuwa gare ku. Ana ajiye bayanin kowace shawara.",
     failed: "An kasa ajiye wannan. Ku sake gwadawa.",
   },
   teamPause: {
@@ -559,7 +561,7 @@ export const company: Translated = {
       title: "Wa ke yanke shawara",
       act: "Bots na yankewa, su yi",
       actDefault:
-        "Zaɓuɓɓuka a cikin aikinsu da za a iya warwarewa, waɗanda ba sa jawo kashe kuɗi fiye da yadda suka saba.",
+        "Duk abin da aikinsu ke buƙata wanda ba ya cin kuɗi fiye da amfaninsu na yau da kullum.",
       record: "Bots na yankewa, su yi, su rubuta",
       recordDefault:
         "Zaɓuɓɓukan da wasu mutane ko Bots za su lura da su, ko waɗanda ke kashe kuɗi cikin iyaka.",
@@ -621,8 +623,7 @@ export const company: Translated = {
         },
         "account-health": {
           title: "Lafiyar asusu",
-          detail:
-            "Duk abin da zai iya lalata, kulle ko dakatar da asusun da ake amfani da shi a wannan wurin aiki.",
+          detail: "Rufe asusun da ake amfani da shi a wannan wurin aiki, ko miƙa shi ga wani.",
         },
         "goal-conflict": {
           title: "Burika masu karo da juna",
@@ -673,9 +674,9 @@ export const company: Translated = {
       saved: "Ana ajiye wannan nan take, dabam da sauran shafin.",
       choice: {
         workspace: "Wurin aiki",
-        workspaceName: "A kwamfutocin wurin aiki kaɗai",
+        workspaceName: "A kowace kwamfutar wurin aiki",
         workspaceFooter:
-          "Babu Bot da zai yi aiki a kwamfutar wani mutum. Kwamfutocin da aka haɗa da sauran wuraren gudanar da umarni ba za su canza ba.",
+          "Bots na aiki a kwamfutar da Helpovi yake, a kwamfutocin da aka haɗa da sauran wuraren gudanar da umarni. Ba sa taɓa aiki a na’urar wani mutum.",
         one: "Tasu kaɗai",
         oneName: "A kwamfutarsu kaɗai",
         oneFooter:
@@ -715,7 +716,7 @@ export const company: Translated = {
       loadFailed: "An kasa karanta abin da zai tsaya.",
       inForce: "A wannan wurin aiki, kowane Bot na aiki a kwamfutarsa kaɗai.",
       open: "Duba ƙa’idar",
-      held: "Har yanzu kowane Bot na aiki a kwamfutarsa kaɗai. Ƙa’idar wannan wurin aiki ta ba da dama fiye da haka, amma akwai wata a Hermes na Bots ɗinku, wadda wani Helpovi ya saka ko ba a san inda ta fito ba.",
+      held: "Har yanzu Bots ɗinku na aiki a kwamfutarsu kaɗai. Ƙa’idar wannan wurin aiki a kashe take, amma Hermes ɗinsu har yanzu yana da ƙa’ida daga wani Helpovi, ko wadda ba a san asalinta ba.",
       heldAdvice:
         "Ku cire ta ne kawai idan babu wani wurin aiki da ke buƙatarta. Duk Helpovi da ke amfani da wannan Hermes har yanzu zai mayar da tasa ƙa’idar idan aka sake kunna shi.",
       lift: "Cire waccan ƙa’idar",
@@ -1851,6 +1852,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "Ɓangarori {{count}} sun canza tun lokacin ko an kasa haɗuwa da su, don haka sun zauna yadda suke.",
     someone: "Wani",
+    throughAssistant: "{{name}} (ta hanyar {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "wa ke yanke shawara",

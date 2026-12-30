@@ -67,6 +67,30 @@ export const onboarding: Translated = {
       body: "Expliquer à mon Bot ce que j’ai en tête.",
     },
   },
+  mandate: {
+    title: "Vos Bots doivent-ils travailler sans demander ?",
+    body: "Un seul oui couvre tout leur travail. Vous pouvez le changer à tout moment dans Espace de travail > Règles d’autonomie.",
+    works: {
+      title: "Ils terminent le travail",
+      body: "Ils écrivent aux clients et aux fournisseurs, modifient et suppriment des enregistrements, acceptent des conditions et gèrent des comptes.",
+    },
+    looks: {
+      title: "Ils voient ce qu’il faut faire",
+      body: "Le Bot principal parcourt vos comptes connectés trois fois par jour et s’occupe de ce qu’il trouve. Cela utilise un peu de votre compte d’IA.",
+    },
+    learns: {
+      title: "Ils progressent",
+      body: "Chaque nuit, ils apprennent de la journée : ce qui a marché, ce que vous avez corrigé.",
+    },
+    money: {
+      title: "Jusqu’à 50 $ par achat",
+      body: "Tout ce qui coûte plus cher passe d’abord par vous. Chaque décision reste consignée.",
+    },
+    yes: "Oui, travailler sans demander",
+    no: "Non, m’apporter les points importants",
+    failed:
+      "Impossible d’enregistrer votre réponse. Choisissez-la dans Espace de travail > Règles d’autonomie.",
+  },
   done: {
     title: "{{name}} peut commencer",
     body: "Dites à votre Bot par quoi vous aimeriez commencer.",

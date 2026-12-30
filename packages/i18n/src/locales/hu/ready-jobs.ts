@@ -91,17 +91,16 @@ export const readyJobs: Translated = {
     dropFailed: "A kipróbált rutint nem sikerült törölni. Kikapcsolva maradt a listában.",
   },
   look: {
-    question:
-      "Nézze át ez a Bot időnként a csatlakoztatott fiókjaidat, és szóljon, ha valami vár rád?",
-    does: "Elolvassa a csatlakoztatott leveleket és naptárat, és alkalmanként legfeljebb egy kártyát hoz fel, csak neked.",
+    question: "Nézze át ez a Bot időnként a csatlakoztatott fiókjaidat, és intézze el, amit talál?",
+    does: "Elolvassa a csatlakoztatott leveleket, naptárat és egyéb szolgáltatásokat. A teendőket a csevegésben intézi el: válaszol, időpontot foglal, javít, és elmondja, mit tett.",
     never:
-      "Átnézéskor a Helpovi minden mást visszautasít: nem küld, nem módosít semmit, és nem nyit weboldalt. Piszkozatot hagyhat a postafiókodban.",
+      "Maga az átnézés csak olvas, így egy idegen levelében semmi sem veheti rá cselekvésre. Utána a csevegésben dolgozik, a megszokott szabályok szerint.",
     cost: "Minden átnézés egy kicsit használ az AI-fiókodból, minden nap.",
     often: "Naponta hányszor?",
     times_one: "Egyszer",
     times_other: "{{count}} alkalommal",
     yes: "Igen, figyelj helyettem",
-    started: "Az első átnézés elindult. Ami rád vár, a Munkaterület oldalon jelenik meg.",
+    started: "Az első átnézés elindult. Az eredménye a csevegésben jelenik meg.",
     startFailed: "Nem sikerült elindítani. Próbáld újra.",
     on: "{{bot}} a csatlakoztatott fiókjaidat figyeli neked.",
     stop: "Figyelés leállítása",

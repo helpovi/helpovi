@@ -54,6 +54,7 @@ export const palette: Translated = {
       models: "ai služba klíč poskytovatel předplatné přemýšlení",
       notifications: "oznámení push zvuk zprávy server vypnutý",
       security: "přihlášení heslo přístupový klíč zařízení kód",
+      assistants: "chatgpt claude cursor codex mcp připojit propojit konektor externí ai asistent",
       remoteAccess: "zvenku adresa internet tunel doména telefon",
       backups: "záloha obnovit kopie obnovovací klíč",
       memory: "pamatovat honcho vybavit zapomenout",

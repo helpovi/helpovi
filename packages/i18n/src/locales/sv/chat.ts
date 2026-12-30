@@ -249,6 +249,12 @@ export const chat: Translated = {
       goesOn: "{{name}} nämnde nästa steg och stannade. Snart fortsätter det av sig självt.",
       stopped: "Stoppades innan det blev klart.",
     },
+    unfinished: {
+      goesOn: "Allt är inte klart än. {{name}} fortsätter av sig själv.",
+      stopped: "Allt är inte klart än. {{name}} kan fortsätta när du säger till.",
+      gaveUp:
+        "{{name}} fortsatte av sig själv men kom inte längre. I det senaste svaret står det vad som saknas.",
+    },
   },
   backup: {
     live: {
@@ -299,6 +305,12 @@ export const chat: Translated = {
   compaction: "Tidigare meddelanden sammanfattades för att göra plats",
   compactionCount_one: "{{count}} tidigare meddelande sammanfattades för att göra plats",
   compactionCount_other: "{{count}} tidigare meddelanden sammanfattades för att göra plats",
+  fresh: {
+    start: "Börja om",
+    line: "Började om. {{name}} behåller sitt minne, sina regler och sina färdigheter.",
+    busy: "Du kan börja om när det här svaret är klart.",
+    failed: "Det gick inte att börja om. Försök igen om en stund.",
+  },
   wake: {
     helpers: "Hjälparna är tillbaka",
     command: "Ett kommando blev klart",
@@ -310,6 +322,7 @@ export const chat: Translated = {
     carry: "Fortsätter med svaret som avbröts",
     steps: "Stegen för ett svar tog slut",
     announced: "Fortsatte av sig självt",
+    unfinished: "Fortsatte med det som saknades",
     wait: "En väntan i chatten tog slut",
     mail: "Ett mejl kom in",
     plan: "Alla delar i en plan har stannat",
@@ -637,6 +650,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Kommandon",
+    new: "Börja om",
+    newHint: "Lämna tidigare meddelanden bakom dig; minne, regler och färdigheter finns kvar",
     goal: "Sätt ett mål",
     goalHint: "Jobba vidare tills det är klart",
     btw: "Snabb fråga",
@@ -1170,10 +1185,10 @@ export const chat: Translated = {
     full: "Hur full chatten är",
     fullValue: "{{percent}} % full",
     fullHint:
-      "När chatten blir full sammanfattar {{name}} de äldsta meddelandena för att göra plats.",
+      "När det blir fullt sammanfattar {{name}} de äldsta meddelandena för att få plats. Börja om för att lämna dem; minne, regler och färdigheter finns kvar.",
     summarize: "Sammanfatta nu",
     summarizing: "Sammanfattar…",
-    summarizeBusy: "Du kan sammanfatta när {{name}} är klar med svaret.",
+    makeRoomBusy: "Du kan göra det när {{name}} har svarat klart.",
     summarizeFailed: "Det gick inte att sammanfatta chatten. Försök igen om en stund.",
     cost: "Kostnad hittills",
     costUnknown: "Uppges inte av modellens tjänst",

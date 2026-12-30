@@ -535,13 +535,15 @@ export const company: Translated = {
     standardFooter:
       "Izlemj pats darbības politikas robežās un jums atnes tikai tās noslēgtā saraksta lietas.",
     independent: "Patstāvīgs",
-    independentName: "Izlemj visu, ko var atsaukt",
+    independentName: "Gandrīz visu izlemj pats",
     independentFooter:
-      "Izlemj visu, ko var atsaukt, un to pieraksta. Nauda virs limita, saistošas apņemšanās un neatsaucamas darbības joprojām nonāk pie jums.",
+      "Izlemj, ko prasa darbs, un to pieraksta. Nauda virs limita, regulāri izdevumi, saistošas apņemšanās un konta slēgšana joprojām nonāk pie jums.",
     full: "Pilna",
     fullName: "Strādā bez jautāšanas",
     fullFooter:
-      "Izpilda katru komandu, sūta ziņas un izlemj bez jautāšanas, arī to, ko nevar atsaukt. Pie jums nonāk tikai izdevumi virs limita, juridiskas saistības, konta slēgšana un tas, ko drīkst darīt tikai īpašnieks. Katrs lēmums paliek ierakstīts.",
+      "Visu savu darbu dara bez jautāšanas: izpilda katru komandu, sūta ziņas un dzēš. Pie jums nonāk tikai noslēgtā saraksta lietas, nauda virs limita un tas, ko drīkst darīt tikai īpašnieks. Katrs lēmums paliek ierakstīts.",
+    fullCompany:
+      "Viens „jā” visam darbam. Boti sūta ziņas, dzēš, pieņem noteikumus, pārvalda kontus un pērk limita robežās, vairs nejautājot. Galvenais Bots trīs reizes dienā pārskata jūsu savienotos kontus, parūpējas par to, ko atrod, un katru nakti mācās no dienas. Pie jums nonāk tikai nauda virs limita un tēmas, ko paši pievienojat noslēgtajam sarakstam. Katrs lēmums paliek ierakstīts.",
     failed: "Neizdevās saglabāt. Mēģiniet vēlreiz.",
   },
   teamPause: {
@@ -583,8 +585,7 @@ export const company: Translated = {
     levels: {
       title: "Kas izlemj",
       act: "Boti izlemj un dara",
-      actDefault:
-        "Izvēles savā darbā, kuras var atsaukt un kuras nemaksā vairāk par ierasto lietojumu.",
+      actDefault: "Viss, ko prasa Botu darbs un kas nemaksā neko vairāk par ierasto lietojumu.",
       record: "Boti izlemj, dara un pieraksta",
       recordDefault: "Izvēles, ko pamanīs citi cilvēki vai Boti vai kas tērē naudu limita robežās.",
       person: "Izlemj cilvēks",
@@ -647,7 +648,7 @@ export const company: Translated = {
         },
         "account-health": {
           title: "Kontu drošība",
-          detail: "Viss, kas var kaitēt darbvietā izmantotam kontam, to bloķēt vai apturēt.",
+          detail: "Šajā darbvietā izmantota konta slēgšana vai nodošana kādam citam.",
         },
         "goal-conflict": {
           title: "Pretrunas starp mērķiem",
@@ -698,9 +699,9 @@ export const company: Translated = {
       saved: "Šī izvēle tiek saglabāta uzreiz, atsevišķi no pārējās lapas.",
       choice: {
         workspace: "Darbvietā",
-        workspaceName: "Tikai darbvietas datoros",
+        workspaceName: "Visos darbvietas datoros",
         workspaceFooter:
-          "Neviens Bots nestrādā cilvēku pašu datoros. Pārī savienotie datori un citas komandu izpildes vietas paliek.",
+          "Boti strādā datorā, kurā ir Helpovi, pārī savienotos datoros un citās komandu izpildes vietās. Cilvēka paša ierīcē tie nestrādā nekad.",
         one: "Savā datorā",
         oneName: "Tikai savā datorā",
         oneFooter:
@@ -741,7 +742,7 @@ export const company: Translated = {
       loadFailed: "Neizdevās noskaidrot, kas apstāsies.",
       inForce: "Šajā darbvietā Boti strādā tikai savā datorā.",
       open: "Skatīt noteikumu",
-      held: "Boti joprojām strādā tikai savā datorā. Šīs darbvietas noteikums atļauj vairāk, bet jūsu Botu Hermes iestatījumos vēl ir cita Helpovi noteikums vai noteikums, kura izcelsmi nevar noteikt.",
+      held: "Jūsu Boti joprojām strādā tikai savā datorā. Šīs darbvietas noteikums ir izslēgts, bet to Hermes vēl ir cita Helpovi noteikums vai noteikums, kura izcelsmi nevar noteikt.",
       heldAdvice:
         "Noņemiet to tikai tad, ja tas nav vajadzīgs nevienai citai darbvietai. Ja šo Hermes joprojām izmanto cits Helpovi, tas nākamajā palaišanas reizē savu noteikumu iestatīs vēlreiz.",
       lift: "Noņemt šo noteikumu",
@@ -1921,6 +1922,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} daļas pa to laiku mainījās vai nebija sasniedzamas, tāpēc palika, kā bija.",
     someone: "Kāds",
+    throughAssistant: "{{name}} (ar asistentu {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "kas izlemj",

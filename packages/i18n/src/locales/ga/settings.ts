@@ -30,6 +30,7 @@ export const settings: Translated = {
     models: "Samhlacha",
     notifications: "Fógraí",
     security: "Slándáil",
+    assistants: "Cúntóirí AI",
     remoteAccess: "Cianrochtain",
     backups: "Cúltacaí",
     memory: "Cuimhne",
@@ -1032,6 +1033,34 @@ export const settings: Translated = {
     done: "Tuigim",
     open: "Oscail",
     notes: {
+      oneYes: {
+        title: "Toil amháin don obair ar fad",
+        body: "Le rochtain iomlán don spás oibre, seolann na Botanna teachtaireachtaí, athraíonn siad taifid agus ceannaíonn siad laistigh de do theorainn gan fiafraí arís. Tugann tú uair amháin í faoi Polasaí oibriúcháin.",
+      },
+      findsAndSettles: {
+        title: "Tugann do phríomh-Bhot aire don mhéid a aimsíonn sé",
+        body: "Le rochtain iomlán breathnaíonn sé ar do chuntais cheangailte trí huaire sa lá, socraíonn sé a bhfuil le déanamh agus insíonn sé duit i do chomhrá é.",
+      },
+      untilDone: {
+        title: "Leanann na Botanna orthu go dtí go mbíonn an obair déanta",
+        body: "In obair ina bhfuil roinnt céimeanna, leanann Bot air gan spreagadh go dtí go mbíonn gach rud críochnaithe. Ní gá duit “lean ort” a scríobh níos mó.",
+      },
+      wholeLists: {
+        title: "Liostaí fada d’aon iarraidh",
+        body: "Is féidir le Bot freagra, athrú nó téacs a dhéanamh do gach ró de liosta fada, agus ní dhéanann sé aon ró faoi dhó.",
+      },
+      outsideAssistants: {
+        title: "Úsáid Helpovi ó ChatGPT nó Claude",
+        body: "Ceangail cúntóir AI a úsáideann tú cheana. Oibríonn sé anseo le do chearta, agus is féidir leat é a dhícheangal am ar bith.",
+      },
+      freshChat: {
+        title: "Tosaigh comhrá as an nua",
+        body: "Scríobh /new chun na teachtaireachtaí níos luaithe a fhágáil i do dhiaidh. Is féidir leat iad a léamh fós, agus coinníonn an Bot an chuimhne, na rialacha agus na scileanna.",
+      },
+      workspaceComputers: {
+        title: "Ní oibríonn na Botanna ach ar ríomhairí an spáis oibre",
+        body: "Tá úsáid iomlán acu ar na ríomhairí a ritheann Helpovi orthu, agus ní oibríonn siad choíche ar do ghuthán ná ar do ríomhaire féin. Úsáideann tusa iad sin chun scríobh agus chun torthaí a fheiceáil.",
+      },
       mainBotEquips: {
         title: "Cuireann do phríomh-Bhot trealamh ar na Botanna eile",
         body: "Tugann sé dóibh na huirlisí agus na ceadanna a theastaíonn dá gcuid oibre gan cheist a chur ort, agus insíonn sé duit ina dhiaidh sin. Más mian leat cinneadh a dhéanamh tú féin, ísligh leibhéal an phríomh-Bhot ar a leathanach.",

@@ -66,6 +66,30 @@ export const onboarding: Translated = {
       body: "Botu povem, kaj imam v mislih.",
     },
   },
+  mandate: {
+    title: "Naj vaši Boti delajo brez spraševanja?",
+    body: "Ena odobritev velja za vse njihovo delo. Kadar koli jo lahko spremenite v Delovni prostor > Pravilnik delovanja.",
+    works: {
+      title: "Delo dokončajo",
+      body: "Pišejo strankam in dobaviteljem, spreminjajo in brišejo zapise, sprejemajo pogoje in upravljajo račune.",
+    },
+    looks: {
+      title: "Vidijo, kaj je treba narediti",
+      body: "Glavni Bot trikrat na dan pregleda vaše povezane račune in poskrbi za to, kar najde. Pri tem porabi nekaj zmogljivosti vašega računa UI.",
+    },
+    learns: {
+      title: "Postajajo boljši",
+      body: "Vsako noč se učijo iz preteklega dne: kaj je delovalo in kaj ste popravili.",
+    },
+    money: {
+      title: "Do 50 USD na nakup",
+      body: "Vse dražje pride najprej k vam. Vsaka odločitev ostane zabeležena.",
+    },
+    yes: "Da, delajte brez spraševanja",
+    no: "Ne, pomembne zadeve prinesite meni",
+    failed:
+      "Odgovora ni bilo mogoče shraniti. Izberite ga v Delovni prostor > Pravilnik delovanja.",
+  },
   done: {
     title: "Bot {{name}} je pripravljen",
     body: "Povejte svojemu Botu, pri čem naj vam najprej pomaga.",

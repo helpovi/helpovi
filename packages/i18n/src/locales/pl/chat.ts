@@ -247,6 +247,12 @@ export const chat: Translated = {
       goesOn: "{{name}} podaje następny krok i się zatrzymuje. Za chwilę ruszy dalej samodzielnie.",
       stopped: "Zatrzymano przed ukończeniem.",
     },
+    unfinished: {
+      goesOn: "Jeszcze nie wszystko jest gotowe. {{name}} pracuje dalej bez ponaglania.",
+      stopped: "Jeszcze nie wszystko jest gotowe. {{name}} może pracować dalej, gdy powiesz.",
+      gaveUp:
+        "{{name}}: samodzielna kontynuacja nic więcej nie dała. Czego brakuje, mówi ostatnia odpowiedź.",
+    },
   },
   backup: {
     live: {
@@ -305,6 +311,12 @@ export const chat: Translated = {
   compactionCount_few: "Streszczono {{count}} wcześniejsze wiadomości, żeby zrobić miejsce",
   compactionCount_many: "Streszczono {{count}} wcześniejszych wiadomości, żeby zrobić miejsce",
   compactionCount_other: "Streszczono {{count}} wcześniejszej wiadomości, żeby zrobić miejsce",
+  fresh: {
+    start: "Zacznij od nowa",
+    line: "Czat zaczęty od nowa. {{name}} zachowuje pamięć, zasady i umiejętności.",
+    busy: "Zacząć od nowa można po zakończeniu tej odpowiedzi.",
+    failed: "Nie udało się zacząć czatu od nowa. Spróbuj za chwilę.",
+  },
   wake: {
     helpers: "Pomocnicy wrócili z wynikami",
     command: "Polecenie się zakończyło",
@@ -316,6 +328,7 @@ export const chat: Translated = {
     carry: "Kontynuuje przerwaną odpowiedź",
     steps: "Wyczerpane kroki na jedną odpowiedź",
     announced: "Ruszono dalej samodzielnie",
+    unfinished: "Praca nad tym, czego brakowało",
     wait: "Skończyło się oczekiwanie w tym czacie",
     mail: "Przyszedł e-mail",
     plan: "Wszystkie części planu się zatrzymały",
@@ -671,6 +684,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Polecenia",
+    new: "Zacznij od nowa",
+    newHint: "Zostaw wcześniejsze wiadomości za sobą; pamięć, zasady i umiejętności zostają",
     goal: "Wyznacz cel",
     goalHint: "Bot będzie pracować, aż go osiągnie",
     btw: "Szybkie pytanie",
@@ -1243,10 +1258,10 @@ export const chat: Translated = {
     full: "Zapełnienie czatu",
     fullValue: "Zapełniony w {{percent}}%",
     fullHint:
-      "Gdy miejsce się skończy, {{name}} streści najwcześniejsze wiadomości, żeby zrobić nowe.",
+      "Gdy czat się zapełni, {{name}} streszcza najstarsze wiadomości, żeby zrobić miejsce. Zacznij od nowa, żeby zostawić je za sobą; pamięć, zasady i umiejętności Bota zostają.",
     summarize: "Streść teraz",
     summarizing: "Streszczanie…",
-    summarizeBusy: "Czat możesz streścić, gdy {{name}} skończy tę odpowiedź.",
+    makeRoomBusy: "Można to zrobić, gdy {{name}} skończy tę odpowiedź.",
     summarizeFailed: "Nie udało się streścić czatu. Spróbuj ponownie za chwilę.",
     cost: "Dotychczasowy koszt",
     costUnknown: "Usługa modelu go nie podaje",

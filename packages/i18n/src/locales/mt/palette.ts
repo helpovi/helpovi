@@ -54,6 +54,8 @@ export const palette: Translated = {
       models: "ai servizz ċavetta fornitur abbonament ħsieb models key provider",
       notifications: "twissijiet push ħoss messaġġi notifications alerts sound server mitfi",
       security: "dħul password passkey apparati kodiċi security sign-in devices",
+      assistants:
+        "chatgpt claude cursor codex mcp qabbad ikkonnettja konnettur assistent estern ai",
       remoteAccess: "barra indirizz internet tunnel dominju mowbajl remote access phone",
       backups: "backup irkupra kopja ċavetta tal-irkupru restore recovery key",
       memory: "ftakar honcho fakkar insa memory remember forget",

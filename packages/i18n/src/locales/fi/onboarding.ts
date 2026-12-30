@@ -66,6 +66,29 @@ export const onboarding: Translated = {
       body: "Kerron Botilleni, mitä minulla on mielessä.",
     },
   },
+  mandate: {
+    title: "Saavatko Bottisi työskennellä kysymättä?",
+    body: "Yksi kyllä kattaa kaiken niiden työn. Voit muuttaa sen milloin tahansa kohdassa Työtila > Toimintaperiaatteet.",
+    works: {
+      title: "Ne tekevät työt loppuun",
+      body: "Ne kirjoittavat asiakkaille ja toimittajille, muuttavat ja poistavat tietueita, hyväksyvät ehtoja ja hallitsevat tilejä.",
+    },
+    looks: {
+      title: "Ne näkevät, mitä pitää tehdä",
+      body: "Pääbotti käy yhdistetyt tilisi läpi kolmesti päivässä ja hoitaa, mitä löytää. Tämä käyttää hieman tekoälytiliäsi.",
+    },
+    learns: {
+      title: "Ne kehittyvät",
+      body: "Joka yö ne oppivat päivästä: mikä toimi ja mitä korjasit.",
+    },
+    money: {
+      title: "Enintään 50 USD ostosta kohden",
+      body: "Kalliimmat tulevat ensin sinulle. Jokainen päätös jää näkyviin.",
+    },
+    yes: "Kyllä, työskennelkää kysymättä",
+    no: "Ei, tuokaa tärkeät minulle",
+    failed: "Vastaustasi ei voitu tallentaa. Valitse se kohdassa Työtila > Toimintaperiaatteet.",
+  },
   done: {
     title: "{{name}} on valmis",
     body: "Kerro Botillesi, missä haluat ensimmäiseksi apua.",

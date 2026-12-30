@@ -54,6 +54,7 @@ export const palette: Translated = {
       models: "ai shërbim çelës ofrues abonim të menduarit",
       notifications: "sinjalizime push tingull mesazhe server i fikur",
       security: "hyrje fjalëkalim passkey çelës kalimi pajisje kod",
+      assistants: "chatgpt claude cursor codex mcp lidh lidhës asistent i jashtëm ia ai",
       remoteAccess: "jashtë adresë internet tunel domen telefon",
       backups: "kopje rezervë backup restauroj kopje çelës rikuperimi",
       memory: "mbaj mend honcho kujtoj harroj",

@@ -252,6 +252,12 @@ export const chat: Translated = {
       goesOn: "{{name}} noemde de volgende stap en stopte. Zo meteen gaat het vanzelf verder.",
       stopped: "Gestopt voordat het klaar was.",
     },
+    unfinished: {
+      goesOn: "Nog niet alles is klaar. {{name}} gaat vanzelf door.",
+      stopped: "Nog niet alles is klaar. {{name}} kan doorgaan als jij het zegt.",
+      gaveUp:
+        "{{name}} is vanzelf doorgegaan en kwam niet verder. In het laatste antwoord staat wat er ontbreekt.",
+    },
   },
   backup: {
     live: {
@@ -302,6 +308,12 @@ export const chat: Translated = {
   compaction: "Eerdere berichten zijn samengevat om ruimte te maken",
   compactionCount_one: "{{count}} eerder bericht is samengevat om ruimte te maken",
   compactionCount_other: "{{count}} eerdere berichten zijn samengevat om ruimte te maken",
+  fresh: {
+    start: "Opnieuw beginnen",
+    line: "Opnieuw begonnen. {{name}} houdt het eigen geheugen, de regels en de vaardigheden.",
+    busy: "Je kunt opnieuw beginnen als dit antwoord klaar is.",
+    failed: "Opnieuw beginnen is niet gelukt. Probeer het zo nog eens.",
+  },
   wake: {
     helpers: "De helpers zijn terug",
     command: "Een commando is klaar",
@@ -313,6 +325,7 @@ export const chat: Translated = {
     carry: "Gaat verder met het gestopte antwoord",
     steps: "Stappen voor één antwoord zijn op",
     announced: "Vanzelf verdergegaan",
+    unfinished: "Verdergegaan met wat ontbrak",
     wait: "Een wachttijd in deze chat is voorbij",
     mail: "Er is een e-mail binnen",
     plan: "Alle delen van een plan zijn gestopt",
@@ -643,6 +656,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Commando’s",
+    new: "Opnieuw beginnen",
+    newHint: "Laat eerdere berichten achter; geheugen, regels en vaardigheden blijven",
     goal: "Doel stellen",
     goalHint: "Doorwerken tot het klaar is",
     btw: "Vraag tussendoor",
@@ -1179,10 +1194,11 @@ export const chat: Translated = {
     thinking: "Nadenken",
     full: "Hoe vol de chat is",
     fullValue: "{{percent}}% vol",
-    fullHint: "Als de chat vol raakt, vat {{name}} de oudste berichten samen om ruimte te maken.",
+    fullHint:
+      "Als het vol raakt, vat {{name}} de oudste berichten samen om ruimte te maken. Begin opnieuw om ze achter te laten; geheugen, regels en vaardigheden blijven.",
     summarize: "Nu samenvatten",
     summarizing: "Samenvatten…",
-    summarizeBusy: "Je kunt samenvatten zodra {{name}} klaar is met dit antwoord.",
+    makeRoomBusy: "Dit kan zodra {{name}} dit antwoord heeft afgerond.",
     summarizeFailed: "De chat samenvatten is niet gelukt. Probeer het zo opnieuw.",
     cost: "Kosten tot nu toe",
     costUnknown: "Niet doorgegeven door de dienst van het model",

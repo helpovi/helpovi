@@ -253,6 +253,12 @@ export const chat: Translated = {
       goesOn: "{{name}} megnevezte a következő lépést, és megállt. Mindjárt magától folytatja.",
       stopped: "Leállt, mielőtt elkészült volna.",
     },
+    unfinished: {
+      goesOn: "Még nincs kész minden. {{name}} magától folytatja.",
+      stopped: "Még nincs kész minden. {{name}} folytatja, amint szólsz.",
+      gaveUp:
+        "{{name}} magától folytatta, de nem jutott tovább. Az utolsó válaszban olvasható, mi hiányzik.",
+    },
   },
   backup: {
     live: {
@@ -303,6 +309,12 @@ export const chat: Translated = {
   compaction: "A korábbi üzenetekből összefoglaló készült, hogy legyen hely",
   compactionCount_one: "{{count}} korábbi üzenetből összefoglaló készült, hogy legyen hely",
   compactionCount_other: "{{count}} korábbi üzenetből összefoglaló készült, hogy legyen hely",
+  fresh: {
+    start: "Újrakezdés",
+    line: "Újrakezdve. {{name}} megtartja a memóriáját, a szabályait és a készségeit.",
+    busy: "Amint ez a válasz elkészült, újrakezdheted.",
+    failed: "Nem sikerült újrakezdeni a csevegést. Próbáld újra egy kicsit később.",
+  },
   wake: {
     helpers: "Visszatértek a segítők",
     command: "Lefutott egy parancs",
@@ -314,6 +326,7 @@ export const chat: Translated = {
     carry: "Folytatja a megszakadt választ",
     steps: "Elfogytak az egy válaszhoz tartozó lépései",
     announced: "Magától folytatta",
+    unfinished: "A hiányzó résszel folytatta",
     wait: "Véget ért egy várakozás ebben a csevegésben",
     mail: "E-mail érkezett",
     plan: "Egy terv minden része leállt",
@@ -644,6 +657,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Parancsok",
+    new: "Újrakezdés",
+    newHint: "A korábbi üzenetek hátrahagyása; a memória, a szabályok és a készségek megmaradnak",
     goal: "Cél megadása",
     goalHint: "Addig dolgozik, amíg el nem készül",
     btw: "Gyors kérdés",
@@ -1176,10 +1191,10 @@ export const chat: Translated = {
     full: "Mennyire telt meg a csevegés",
     fullValue: "{{percent}}% megtelt",
     fullHint:
-      "Ha megtelik, {{name}} összefoglalja a legrégebbi üzeneteket, hogy helyet szabadítson fel.",
+      "Ha megtelik, {{name}} a legrégebbi üzeneteket összefoglalja, hogy helyet szabadítson fel. Ha hátra akarod hagyni őket, kezdj újra; a memóriája, a szabályai és a készségei megmaradnak.",
     summarize: "Összefoglalás most",
     summarizing: "Összefoglalás…",
-    summarizeBusy: "Akkor foglalható össze, ha {{name}} befejezte ezt a választ.",
+    makeRoomBusy: "Ezt akkor teheted meg, ha {{name}} befejezte ezt a választ.",
     summarizeFailed: "Nem sikerült összefoglalni a csevegést. Próbáld újra egy kicsit később.",
     cost: "Eddigi költség",
     costUnknown: "A modell szolgáltatása nem közli",

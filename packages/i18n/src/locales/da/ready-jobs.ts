@@ -92,16 +92,16 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Skal denne Bot en gang imellem se dine forbundne konti igennem og sige, hvad der venter på dig?",
-    does: "Den læser de forbundne mails og kalender og laver højst ét kort hver gang, kun til dig.",
+      "Skal denne Bot en gang imellem se dine forbundne konti igennem og tage sig af det, den finder?",
+    does: "Den læser de forbundne mails, kalender og andre tjenester. Det, der skal gøres, klarer den i jeres chat: den svarer, booker, retter og fortæller, hvad den har gjort.",
     never:
-      "Helpovi afviser alt andet under et kig: den sender intet, ændrer intet og åbner ingen hjemmeside. Den kan efterlade en kladde i din postkasse.",
+      "Selve kigget læser kun, så intet i en mail fra en fremmed kan få den til at handle. Bagefter arbejder den i jeres chat efter de samme regler som altid.",
     cost: "Hvert kig bruger lidt af din AI-konto, hver dag.",
     often: "Hvor tit om dagen?",
     times_one: "Én gang",
     times_other: "{{count}} gange",
     yes: "Ja, kig for mig",
-    started: "Det første kig er begyndt. Det, der venter på dig, vises på siden Arbejdsområde.",
+    started: "Det første kig er startet. Det, der kommer ud af det, vises i jeres chat.",
     startFailed: "Kunne ikke begynde at kigge. Prøv igen.",
     on: "{{bot}} ser dine forbundne konti igennem for dig.",
     stop: "Stop med at kigge",

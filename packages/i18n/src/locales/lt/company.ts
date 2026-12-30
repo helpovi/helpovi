@@ -563,13 +563,15 @@ export const company: Translated = {
     standardName: "Laikosi veiklos politikos",
     standardFooter: "Sprendžia pats pagal veiklos politiką ir atneša jums tik uždarą sąrašą.",
     independent: "Savarankiškas",
-    independentName: "Sprendžia viską, ką galima anuliuoti",
+    independentName: "Beveik viską sprendžia pats",
     independentFooter:
-      "Sprendžia viską, ką galima anuliuoti, ir užrašo. Pinigai virš limito, įpareigojantys įsipareigojimai ir tai, ko anuliuoti negalima, vis tiek ateina pas jus.",
+      "Nusprendžia, ko reikia darbui, ir užrašo. Limitą viršijantys pinigai, pasikartojančios išlaidos, įpareigojantys įsipareigojimai ir paskyros uždarymas vis tiek ateina pas jus.",
     full: "Visiškas",
     fullName: "Dirba neklausdamas",
     fullFooter:
-      "Vykdo kiekvieną komandą, siunčia žinutes ir sprendžia neklausdamas, taip pat ir tai, ko nebegalima anuliuoti. Jums patenka tik limitą viršijančios išlaidos, teisiniai įsipareigojimai, paskyros uždarymas ir tai, ką gali daryti tik savininkas. Kiekvienas sprendimas lieka įrašytas.",
+      "Visą savo darbą atlieka neklausdamas: vykdo kiekvieną komandą, siunčia žinutes ir ištrina. Jums patenka tik tai, kas yra uždarame sąraše, limitą viršijantys pinigai ir tai, ką gali daryti tik savininkas. Kiekvienas sprendimas lieka įrašytas.",
+    fullCompany:
+      "Vienas „taip“ visiems darbams. Botai siunčia žinutes, ištrina, priima sąlygas, tvarko paskyras ir perka neviršydami limito, daugiau neklausdami. Pagrindinis Botas tris kartus per dieną peržiūri jūsų prijungtas paskyras, sutvarko, ką randa, ir kiekvieną naktį mokosi iš dienos. Jums patenka tik limitą viršijantys pinigai ir temos, kurias patys pridedate prie uždaro sąrašo. Kiekvienas sprendimas lieka įrašytas.",
     failed: "Išsaugoti nepavyko. Bandykite dar kartą.",
   },
   teamPause: {
@@ -613,7 +615,7 @@ export const company: Translated = {
       title: "Kas sprendžia",
       act: "Botai nusprendžia ir padaro",
       actDefault:
-        "Pasirinkimai jų pačių darbe, kuriuos galima atšaukti ir kurie nekainuoja daugiau nei įprastas naudojimas.",
+        "Viskas, ko reikia jų darbui ir kas nekainuoja nieko daugiau nei įprastas naudojimas.",
       record: "Botai nusprendžia, padaro ir užrašo",
       recordDefault:
         "Pasirinkimai, kuriuos pastebės kiti žmonės ar Botai arba kuriems išleidžiama pinigų neviršijant limito.",
@@ -677,7 +679,7 @@ export const company: Translated = {
         "account-health": {
           title: "Paskyrų saugumas",
           detail:
-            "Viskas, dėl ko šioje darbo erdvėje naudojama paskyra galėtų nukentėti, būti užrakinta ar sustabdyta.",
+            "Šioje darbo erdvėje naudojamos paskyros uždarymas arba perdavimas kam nors kitam.",
         },
         "goal-conflict": {
           title: "Nesuderinami tikslai",
@@ -729,9 +731,9 @@ export const company: Translated = {
       saved: "Šis pasirinkimas išsaugomas iškart, atskirai nuo likusio puslapio.",
       choice: {
         workspace: "Darbo erdvės",
-        workspaceName: "Tik darbo erdvės kompiuteriuose",
+        workspaceName: "Visuose darbo erdvės kompiuteriuose",
         workspaceFooter:
-          "Žmonių kompiuteriuose nedirba nė vienas Botas. Susieti kompiuteriai ir kitos vietos, kur vykdomos komandos, lieka.",
+          "Botai dirba kompiuteryje, kuriame įdiegtas „Helpovi“, susietuose kompiuteriuose ir kitose komandų vykdymo vietose. Paties žmogaus įrenginyje jie niekada nedirba.",
         one: "Tik savo",
         oneName: "Tik savo kompiuteryje",
         oneFooter:
@@ -775,7 +777,7 @@ export const company: Translated = {
       loadFailed: "Nepavyko įkelti, kas sustos.",
       inForce: "Šioje darbo erdvėje Botai dirba tik savo kompiuteryje.",
       open: "Žiūrėti taisyklę",
-      held: "Jūsų Botai vis dar dirba tik savo kompiuteryje. Šios darbo erdvės taisyklė leidžia daugiau, bet jų „Hermes“ tebeturi taisyklę, kurią nustatė kitas „Helpovi“ arba kurios kilmė neaiški.",
+      held: "Jūsų Botai vis dar dirba tik savo kompiuteryje. Šios darbo erdvės taisyklė išjungta, bet jų „Hermes“ tebeturi taisyklę, kurią nustatė kitas „Helpovi“ arba kurios kilmės nustatyti negalima.",
       heldAdvice:
         "Pašalinkite ją tik tada, jei jos nereikia jokiai kitai darbo erdvei. Jei šį „Hermes“ tebenaudoja kitas „Helpovi“, kitą kartą paleistas jis vėl nustatys savo taisyklę.",
       lift: "Pašalinti tą taisyklę",
@@ -2001,6 +2003,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} dalių nuo to laiko pasikeitė arba buvo nepasiekiamos, todėl liko, kaip yra.",
     someone: "Kažkas",
+    throughAssistant: "{{name}} (naudojant asistentą {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "kas sprendžia",

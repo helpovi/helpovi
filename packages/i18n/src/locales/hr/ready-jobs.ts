@@ -94,17 +94,17 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Treba li ovaj Bot povremeno pregledati vaše povezane račune i javiti vam što vas čeka?",
-    does: "Čita povezanu poštu i kalendar i svaki put otvara najviše jednu karticu, samo za vas.",
+      "Treba li ovaj Bot povremeno pregledati vaše povezane račune i pobrinuti se za ono što nađe?",
+    does: "Čita povezanu poštu, kalendar i druge usluge. Što treba napraviti, rješava u vašem razgovoru: odgovara, rezervira termine, ispravlja i kaže vam što je napravio.",
     never:
-      "Helpovi pri pregledu odbija sve ostalo: ništa ne šalje, ništa ne mijenja i ne otvara web-stranice. Može ostaviti skicu u vašem sandučiću.",
+      "Sam pregled samo čita, pa Bota ništa iz tuđe e-poruke ne može navesti da djeluje. Radi tek potom u vašem razgovoru, po istim pravilima kao i uvijek.",
     cost: "Svaki pregled troši malo vašeg AI računa, svaki dan.",
     often: "Koliko puta dnevno?",
     times_one: "{{count}} put",
     times_few: "{{count}} puta",
     times_other: "{{count}} puta",
     yes: "Da, pregledaj umjesto mene",
-    started: "Prvi pregled je počeo. Ono što vas čeka vidi se na stranici radnog prostora.",
+    started: "Prvi pregled je počeo. Što iz njega proizađe, vidjet ćete u svom razgovoru.",
     startFailed: "Pregled nije pokrenut. Pokušajte ponovno.",
     on: "{{bot}} pregledava vaše povezane račune umjesto vas.",
     stop: "Prestani pregledavati",

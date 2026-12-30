@@ -29,6 +29,7 @@ export const settings: Translated = {
     models: "Modelos",
     notifications: "Notificações",
     security: "Segurança",
+    assistants: "Assistentes de IA",
     remoteAccess: "Acesso remoto",
     backups: "Backups",
     memory: "Memória",
@@ -994,6 +995,34 @@ export const settings: Translated = {
     done: "Entendi",
     open: "Abrir",
     notes: {
+      oneYes: {
+        title: "Um único sim para todo o trabalho",
+        body: "Com acesso total para o espaço de trabalho, os Bots enviam mensagens, alteram registros e compram dentro do seu limite sem perguntar de novo. Você concede isso uma vez em Política operacional.",
+      },
+      findsAndSettles: {
+        title: "Seu Bot principal cuida do que encontra",
+        body: "Com acesso total, ele olha suas contas conectadas três vezes por dia, resolve o que precisa ser feito e conta a você na conversa.",
+      },
+      untilDone: {
+        title: "Os Bots continuam até o trabalho terminar",
+        body: "Em um trabalho com várias etapas, um Bot continua por conta própria até tudo ficar pronto. Não é mais preciso escrever “continue”.",
+      },
+      wholeLists: {
+        title: "Listas longas de uma só vez",
+        body: "Um Bot pode responder, alterar ou escrever algo para cada linha de uma lista longa, sem repetir nenhuma.",
+      },
+      outsideAssistants: {
+        title: "Use o Helpovi pelo ChatGPT ou Claude",
+        body: "Conecte um assistente de IA que você já usa. Ele trabalha aqui com as suas permissões, e você pode desconectar quando quiser.",
+      },
+      freshChat: {
+        title: "Comece uma conversa do zero",
+        body: "Escreva /new para deixar as mensagens antigas para trás. Você ainda pode lê-las, e o Bot mantém a memória, as regras e as habilidades.",
+      },
+      workspaceComputers: {
+        title: "Os Bots só trabalham nos computadores do espaço de trabalho",
+        body: "Eles usam por completo os computadores em que o Helpovi roda e nunca trabalham no seu celular ou computador. Você usa os seus para escrever e ver os resultados.",
+      },
       mainBotEquips: {
         title: "Seu Bot principal equipa os outros Bots",
         body: "Ele dá a eles as ferramentas e permissões de que o trabalho precisa sem perguntar a você, e avisa depois. Para decidir você, reduza o nível do Bot principal na página dele.",

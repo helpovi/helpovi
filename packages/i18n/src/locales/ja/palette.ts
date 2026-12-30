@@ -55,6 +55,8 @@ export const palette: Translated = {
       models: "AI サービス キー 提供元 サブスクリプション 思考の深さ models",
       notifications: "通知 つうち アラート プッシュ 音 メッセージ サーバー停止 notifications",
       security: "ログイン パスワード パスキー デバイス コード security",
+      assistants:
+        "chatgpt claude cursor codex mcp 接続 せつぞく コネクタ 外部 AI アシスタント assistant",
       remoteAccess: "外出先 アドレス インターネット トンネル ドメイン スマホ remote",
       backups: "バックアップ 復元 ふくげん コピー 復旧キー backup",
       memory: "記憶 きおく 覚える 忘れる honcho memory",

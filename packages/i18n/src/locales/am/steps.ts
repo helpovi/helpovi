@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "ረዳቶች ተሰማርተዋል",
     failed: "ረዳቶችን ማሰማራት አልተቻለም",
   },
+  list: {
+    running: "በዝርዝር ላይ በመሥራት ላይ",
+    done: "በዝርዝር ላይ ተሠርቷል",
+    failed: "ዝርዝሩ አልተጠናቀቀም",
+  },
   plan: {
     running: "በማቀድ ላይ",
     done: "ዕቅዱ ተዘምኗል",

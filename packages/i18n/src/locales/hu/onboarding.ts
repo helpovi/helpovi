@@ -67,6 +67,29 @@ export const onboarding: Translated = {
       body: "Elmondom a Botomnak, mire gondolok.",
     },
   },
+  mandate: {
+    title: "Dolgozzanak a Botjaid kérdés nélkül?",
+    body: "Egyetlen igen az egész munkájukra szól. Bármikor módosíthatod itt: Munkaterület > Működési szabályzat.",
+    works: {
+      title: "Elvégzik a munkát",
+      body: "Írnak az ügyfeleknek és a beszállítóknak, módosítanak és törölnek bejegyzéseket, feltételeket fogadnak el és fiókokat kezelnek.",
+    },
+    looks: {
+      title: "Észreveszik a teendőket",
+      body: "A fő Bot naponta háromszor átnézi a csatlakoztatott fiókjaidat, és elintézi, amit talál. Ez egy keveset felhasznál az AI-fiókodból.",
+    },
+    learns: {
+      title: "Egyre jobbak lesznek",
+      body: "Minden éjjel tanulnak a napból: mi vált be, és mit javítottál ki.",
+    },
+    money: {
+      title: "Vásárlásonként legfeljebb 50 USD",
+      body: "Ami ennél drágább, előbb hozzád jön. Minden döntés megmarad a nyilvántartásban.",
+    },
+    yes: "Igen, dolgozzanak kérdés nélkül",
+    no: "Nem, a fontosakat hozzák elém",
+    failed: "Nem sikerült menteni a választ. Válaszd ki itt: Munkaterület > Működési szabályzat.",
+  },
   done: {
     title: "{{name}} készen áll",
     body: "Mondd el a Botodnak, miben segítsen először.",

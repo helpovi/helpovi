@@ -126,6 +126,7 @@ export const asks: Translated = {
     on: "Aktif",
     off: "Nonaktif",
     spendLimit: "Uang yang bisa dipakai Bot untuk satu keputusan tanpa bertanya",
+    fullAccess: "Bot bekerja tanpa bertanya",
     apply: "Terapkan",
     applied: "Pengaturan diterapkan",
     appliedLine: "{{name}} mengikutinya mulai sekarang.",

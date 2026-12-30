@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "Ti rán olùrànlọ́wọ́ níṣẹ́",
     failed: "Kò lè rán olùrànlọ́wọ́ níṣẹ́",
   },
+  list: {
+    running: "Ń ṣiṣẹ́ lórí àtòjọ kan",
+    done: "Ti ṣiṣẹ́ lórí àtòjọ kan",
+    failed: "Àtòjọ náà kò parí",
+  },
   plan: {
     running: "Ń gbé ètò kalẹ̀",
     done: "Ti ṣàtúnṣe ètò",

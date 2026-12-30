@@ -67,6 +67,29 @@ export const onboarding: Translated = {
       body: "Menceritakan rencana saya kepada Bot.",
     },
   },
+  mandate: {
+    title: "Biarkan Bot Anda bekerja tanpa bertanya?",
+    body: "Satu persetujuan mencakup semua pekerjaan mereka. Anda bisa mengubahnya kapan saja di Ruang kerja > Kebijakan operasional.",
+    works: {
+      title: "Menuntaskan pekerjaan",
+      body: "Bot menulis ke pelanggan dan pemasok, mengubah dan menghapus data, menerima ketentuan, dan mengelola akun.",
+    },
+    looks: {
+      title: "Melihat yang perlu dikerjakan",
+      body: "Bot utama memeriksa akun yang terhubung tiga kali sehari dan menangani yang ditemukannya. Ini memakai sedikit kuota akun AI Anda.",
+    },
+    learns: {
+      title: "Makin lama makin baik",
+      body: "Setiap malam mereka belajar dari pekerjaan hari itu: apa yang berhasil, apa yang Anda koreksi.",
+    },
+    money: {
+      title: "Hingga US$50 per pembelian",
+      body: "Yang lebih mahal ditanyakan dulu kepada Anda. Setiap keputusan tetap tercatat.",
+    },
+    yes: "Ya, bekerja tanpa bertanya",
+    no: "Tidak, tanyakan hal penting",
+    failed: "Gagal menyimpan jawaban Anda. Pilih di Ruang kerja > Kebijakan operasional.",
+  },
   done: {
     title: "{{name}} sudah siap",
     body: "Beri tahu Bot Anda apa yang ingin dibantu lebih dulu.",

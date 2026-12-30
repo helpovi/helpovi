@@ -246,6 +246,11 @@ export const chat: Translated = {
       goesOn: "{{name}} dárúkọ ìgbésẹ̀ tó kàn, ó sì dúró. Á tẹ̀síwájú fúnra rẹ̀ láìpẹ́.",
       stopped: "Ó dúró kó tó parí.",
     },
+    unfinished: {
+      goesOn: "Kì í ṣe gbogbo rẹ̀ ló tíì parí. {{name}} ń bá a lọ fúnra rẹ̀.",
+      stopped: "Kì í ṣe gbogbo rẹ̀ ló tíì parí. {{name}} lè tẹ̀síwájú tí o bá sọ bẹ́ẹ̀.",
+      gaveUp: "{{name}} bá a lọ fúnra rẹ̀ ṣùgbọ́n kò tẹ̀síwájú ju bẹ́ẹ̀ lọ. Èsì tó kẹ́yìn sọ ohun tó kù.",
+    },
   },
   backup: {
     live: {
@@ -292,6 +297,12 @@ export const chat: Translated = {
   },
   compaction: "A ṣe àkópọ̀ àtẹ̀jíṣẹ́ tó ṣáájú kí àyè lè wà",
   compactionCount_other: "A ṣe àkópọ̀ àtẹ̀jíṣẹ́ {{count}} tó ṣáájú kí àyè lè wà",
+  fresh: {
+    start: "Bẹ̀rẹ̀ lákọ̀tun",
+    line: "A ti bẹ̀rẹ̀ lákọ̀tun. {{name}} ṣì ní ìrántí, òfin àti ìmọ̀ iṣẹ́ rẹ̀.",
+    busy: "O lè bẹ̀rẹ̀ lákọ̀tun nígbà tí èsì yìí bá ti parí.",
+    failed: "Ìtàkùrọ̀sọ náà kò ṣeé bẹ̀rẹ̀ lákọ̀tun. Tún gbìyànjú láìpẹ́.",
+  },
   wake: {
     helpers: "Àwọn olùrànlọ́wọ́ ti padà dé",
     command: "Àṣẹ kan ti parí",
@@ -303,6 +314,7 @@ export const chat: Translated = {
     carry: "Ó ń tẹ̀síwájú pẹ̀lú èsì tó dúró",
     steps: "Ó ti lo gbogbo ìgbésẹ̀ rẹ̀ fún èsì kan",
     announced: "Ó tẹ̀síwájú fúnra rẹ̀",
+    unfinished: "Ó tẹ̀síwájú pẹ̀lú ohun tó kù",
     wait: "Ìdúró kan nínú ìtàkùrọ̀sọ yìí ti parí",
     mail: "Ímeèlì kan dé",
     plan: "Gbogbo apá ètò kan ti dúró",
@@ -616,6 +628,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Àṣẹ",
+    new: "Bẹ̀rẹ̀ lákọ̀tun",
+    newHint: "Fi àwọn àtẹ̀jíṣẹ́ àtijọ́ sílẹ̀ sẹ́yìn; ìrántí, òfin àti ìmọ̀ iṣẹ́ dúró",
     goal: "Yan àfojúsùn",
     goalHint: "Kó máa ṣiṣẹ́ títí á fi parí",
     btw: "Ìbéèrè ẹ̀gbẹ́",
@@ -1136,10 +1150,11 @@ export const chat: Translated = {
     thinking: "Ìwọ̀n ìrònú",
     full: "Bí ìtàkùrọ̀sọ ṣe kún tó",
     fullValue: "Ó ti kún dé {{percent}}%",
-    fullHint: "Tó bá kún, {{name}} máa ṣe àkópọ̀ àwọn àtẹ̀jíṣẹ́ àkọ́kọ́ kí àyè lè wà.",
+    fullHint:
+      "Tí ó bá kún, {{name}} máa ṣe àkópọ̀ àwọn àtẹ̀jíṣẹ́ àkọ́kọ́ láti wá àyè. Bẹ̀rẹ̀ lákọ̀tun láti fi wọ́n sílẹ̀ sẹ́yìn; ìrántí, òfin àti ìmọ̀ iṣẹ́ rẹ̀ dúró.",
     summarize: "Ṣe àkópọ̀ báyìí",
     summarizing: "Ń ṣe àkópọ̀…",
-    summarizeBusy: "O lè ṣe àkópọ̀ tí {{name}} bá ti parí èsì yìí.",
+    makeRoomBusy: "O lè ṣe èyí nígbà tí {{name}} bá ti parí èsì yìí.",
     summarizeFailed: "Àkópọ̀ ìtàkùrọ̀sọ náà kò ṣeé ṣe. Tún gbìyànjú láìpẹ́.",
     cost: "Iye owó títí di báyìí",
     costUnknown: "Olùpèsè módẹ́lì náà kò sọ",

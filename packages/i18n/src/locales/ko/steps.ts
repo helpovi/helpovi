@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "도우미 보냄",
     failed: "도우미 보내기 실패",
   },
+  list: {
+    running: "목록 처리 중",
+    done: "목록 처리함",
+    failed: "목록 처리 실패",
+  },
   plan: {
     running: "계획 세우는 중",
     done: "계획 업데이트함",

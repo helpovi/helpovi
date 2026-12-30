@@ -246,6 +246,12 @@ export const chat: Translated = {
       goesOn: "{{name}} najavljuje sljedeći korak i staje. Za koji trenutak nastavlja samostalno.",
       stopped: "Zaustavljeno prije kraja.",
     },
+    unfinished: {
+      goesOn: "Još nije sve gotovo. {{name}} nastavlja bez poticaja.",
+      stopped: "Još nije sve gotovo. {{name}} može nastaviti kad kažete.",
+      gaveUp:
+        "{{name}}: samostalni nastavak nije donio napredak. Šta nedostaje, piše u posljednjem odgovoru.",
+    },
   },
   backup: {
     live: {
@@ -300,6 +306,12 @@ export const chat: Translated = {
   compactionCount_one: "{{count}} ranija poruka je sažeta da se oslobodi prostor",
   compactionCount_few: "{{count}} ranije poruke su sažete da se oslobodi prostor",
   compactionCount_other: "{{count}} ranijih poruka je sažeto da se oslobodi prostor",
+  fresh: {
+    start: "Kreni ispočetka",
+    line: "Razgovor kreće ispočetka. {{name}} zadržava memoriju, pravila i vještine.",
+    busy: "Ispočetka možete krenuti kad ovaj odgovor završi.",
+    failed: "Razgovor nije krenuo ispočetka. Pokušajte ponovo za koji trenutak.",
+  },
   wake: {
     helpers: "Pomoćnici su se vratili",
     command: "Komanda je završena",
@@ -311,6 +323,7 @@ export const chat: Translated = {
     carry: "Nastavlja se prekinuti odgovor",
     steps: "Potrošeni koraci za jedan odgovor",
     announced: "Nastavak bez poticaja",
+    unfinished: "Nastavak s onim što je nedostajalo",
     wait: "Završeno je čekanje u ovom razgovoru",
     mail: "Stigao je e-mail",
     plan: "Svi dijelovi plana su stali",
@@ -653,6 +666,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Komande",
+    new: "Kreni ispočetka",
+    newHint: "Ostavi ranije poruke iza sebe; memorija, pravila i vještine ostaju",
     goal: "Postavi cilj",
     goalHint: "Bot radi dok se cilj ne ispuni",
     btw: "Kratko pitanje",
@@ -1207,10 +1222,11 @@ export const chat: Translated = {
     thinking: "Razmišljanje",
     full: "Popunjenost razgovora",
     fullValue: "{{percent}}% popunjeno",
-    fullHint: "Kad se razgovor popuni, {{name}} sažima najranije poruke da oslobodi prostor.",
+    fullHint:
+      "Kad se razgovor popuni, {{name}} sažima najstarije poruke da oslobodi prostor. Krenite ispočetka da ih ostavite iza sebe; memorija, pravila i vještine Bota ostaju.",
     summarize: "Sažmi sada",
     summarizing: "Sažimanje…",
-    summarizeBusy: "Sažeti možete kad {{name}} završi ovaj odgovor.",
+    makeRoomBusy: "To možete kad {{name}} završi ovaj odgovor.",
     summarizeFailed: "Razgovor nije sažet. Pokušajte ponovo za koji trenutak.",
     cost: "Dosadašnji trošak",
     costUnknown: "Usluga ovog modela ne navodi trošak",

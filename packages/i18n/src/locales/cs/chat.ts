@@ -243,6 +243,11 @@ export const chat: Translated = {
       goesOn: "{{name}} uvádí další krok a zastavuje se. Za chvíli bude samostatně pokračovat.",
       stopped: "Zastaveno před dokončením.",
     },
+    unfinished: {
+      goesOn: "Ještě není všechno hotové. {{name}} pokračuje bez pobídky.",
+      stopped: "Ještě není všechno hotové. {{name}} může pokračovat, až řeknete.",
+      gaveUp: "{{name}}: samostatné pokračování už dál nevedlo. Co chybí, je v poslední odpovědi.",
+    },
   },
   backup: {
     live: {
@@ -301,6 +306,12 @@ export const chat: Translated = {
   compactionCount_few: "{{count}} starší zprávy shrnuty, aby se uvolnilo místo",
   compactionCount_many: "{{count}} starší zprávy shrnuto, aby se uvolnilo místo",
   compactionCount_other: "{{count}} starších zpráv shrnuto, aby se uvolnilo místo",
+  fresh: {
+    start: "Začít načisto",
+    line: "Chat začíná načisto. {{name}} si nechává paměť, pravidla a dovednosti.",
+    busy: "Začít načisto můžete, až tato odpověď skončí.",
+    failed: "Chat se nepodařilo začít načisto. Zkuste to za chvíli znovu.",
+  },
   wake: {
     helpers: "Pomocníci jsou zpět",
     command: "Příkaz doběhl",
@@ -312,6 +323,7 @@ export const chat: Translated = {
     carry: "Pokračuje v přerušené odpovědi",
     steps: "Vyčerpané kroky na jednu odpověď",
     announced: "Samostatné pokračování",
+    unfinished: "Pokračuje v tom, co chybělo",
     wait: "Skončilo čekání v tomto chatu",
     mail: "Přišel e-mail",
     plan: "Všechny části plánu se zastavily",
@@ -666,6 +678,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Příkazy",
+    new: "Začít načisto",
+    newHint: "Nechat dřívější zprávy za sebou; paměť, pravidla a dovednosti zůstanou",
     goal: "Stanovit cíl",
     goalHint: "Bot bude pracovat, dokud nebude hotovo",
     btw: "Rychlá otázka",
@@ -1236,10 +1250,11 @@ export const chat: Translated = {
     thinking: "Přemýšlení",
     full: "Zaplnění chatu",
     fullValue: "Zaplněno: {{percent}} %",
-    fullHint: "Až se chat zaplní, {{name}} shrne nejstarší zprávy, aby se uvolnilo místo.",
+    fullHint:
+      "Až se chat zaplní, {{name}} shrne nejstarší zprávy, aby se uvolnilo místo. Když začnete načisto, zůstanou za vámi; paměť, pravidla a dovednosti Bota zůstanou.",
     summarize: "Shrnout teď",
     summarizing: "Shrnování…",
-    summarizeBusy: "Shrnout chat půjde, až {{name}} dokončí tuto odpověď.",
+    makeRoomBusy: "Půjde to, až {{name}} dokončí tuto odpověď.",
     summarizeFailed: "Chat se nepodařilo shrnout. Zkuste to za chvíli znovu.",
     cost: "Dosavadní náklady",
     costUnknown: "Služba modelu je neuvádí",

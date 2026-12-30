@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "Modeller",
     notifications: "Varsler",
     security: "Sikkerhet",
+    assistants: "KI-assistenter",
     remoteAccess: "Fjerntilgang",
     backups: "Sikkerhetskopiering",
     memory: "Minne",
@@ -973,6 +974,34 @@ export const settings: Translated = {
     done: "Greit",
     open: "Åpne",
     notes: {
+      oneYes: {
+        title: "Ett ja for alt arbeidet",
+        body: "Med full tilgang for arbeidsområdet sender Boter meldinger, endrer oppføringer og kjøper innenfor grensen din uten å spørre igjen. Du gir den én gang under Retningslinjer.",
+      },
+      findsAndSettles: {
+        title: "Hovedboten din tar seg av det den finner",
+        body: "Med full tilgang ser den gjennom de tilkoblede kontoene dine tre ganger om dagen, ordner det som må gjøres, og forteller det i chatten deres.",
+      },
+      untilDone: {
+        title: "Boter fortsetter til arbeidet er ferdig",
+        body: "I arbeid med flere trinn fortsetter en Bot av seg selv til alt er ferdig. Du trenger ikke lenger å skrive «fortsett».",
+      },
+      wholeLists: {
+        title: "Lange lister i én omgang",
+        body: "En Bot kan svare på, endre eller skrive noe for hver rad i en lang liste, og tar ingen rad to ganger.",
+      },
+      outsideAssistants: {
+        title: "Bruk Helpovi fra ChatGPT eller Claude",
+        body: "Koble til en KI-assistent du allerede bruker. Den jobber her med rettighetene dine, og du kan koble den fra når som helst.",
+      },
+      freshChat: {
+        title: "Start en chat på nytt",
+        body: "Skriv /new for å legge de tidligere meldingene bak deg. Du kan fortsatt lese dem, og Boten beholder minnet, reglene og ferdighetene sine.",
+      },
+      workspaceComputers: {
+        title: "Boter jobber bare på datamaskinene i arbeidsområdet",
+        body: "De har full bruk av datamaskinene Helpovi kjører på, og jobber aldri på din egen telefon eller datamaskin. Dem bruker du til å skrive og se resultater.",
+      },
       mainBotEquips: {
         title: "Hovedboten din utstyrer de andre Botene",
         body: "Den gir dem verktøyene og tillatelsene arbeidet krever uten å spørre deg, og sier fra etterpå. Vil du bestemme selv, kan du senke nivået til hovedboten på siden dens.",

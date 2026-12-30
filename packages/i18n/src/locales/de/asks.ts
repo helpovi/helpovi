@@ -127,6 +127,7 @@ export const asks: Translated = {
     on: "An",
     off: "Aus",
     spendLimit: "Was ein Bot pro Entscheidung ohne Rückfrage ausgeben darf",
+    fullAccess: "Bots arbeiten, ohne zu fragen",
     apply: "Übernehmen",
     applied: "Einstellungen übernommen",
     appliedLine: "{{name}} richtet sich ab jetzt danach.",

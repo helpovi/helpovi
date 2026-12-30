@@ -65,6 +65,29 @@ export const onboarding: Translated = {
       body: "Berätta för min Bot vad jag har i tankarna.",
     },
   },
+  mandate: {
+    title: "Ska dina Botar jobba utan att fråga?",
+    body: "Ett ja gäller allt deras arbete. Du kan ändra det när som helst under Arbetsyta > Policy.",
+    works: {
+      title: "De gör klart jobbet",
+      body: "De skriver till kunder och leverantörer, ändrar och raderar poster, godkänner villkor och hanterar konton.",
+    },
+    looks: {
+      title: "De ser vad som behöver göras",
+      body: "Huvudboten går igenom dina anslutna konton tre gånger om dagen och tar hand om det den hittar. Det använder lite av ditt AI-konto.",
+    },
+    learns: {
+      title: "De blir bättre",
+      body: "Varje natt lär de sig av dagen: vad som fungerade och vad du rättade.",
+    },
+    money: {
+      title: "Upp till 50 USD per köp",
+      body: "Allt dyrare kommer till dig först. Varje beslut registreras.",
+    },
+    yes: "Ja, jobba utan att fråga",
+    no: "Nej, ta det viktiga till mig",
+    failed: "Det gick inte att spara ditt svar. Välj det under Arbetsyta > Policy.",
+  },
   done: {
     title: "{{name}} är redo",
     body: "Berätta för din Bot vad du vill ha hjälp med först.",

@@ -512,13 +512,15 @@ export const company: Translated = {
     standardFooter:
       "Päättää itse toimintaperiaatteiden rajoissa ja tuo sinulle niiden suljetun luettelon asiat.",
     independent: "Itsenäinen",
-    independentName: "Päättää kaiken, minkä voi kumota",
+    independentName: "Päättää lähes kaiken itse",
     independentFooter:
-      "Päättää kaiken, minkä voi kumota, ja kirjaa sen. Rajan ylittävät menot, sitovat lupaukset ja peruuttamattomat asiat tulevat yhä sinulle.",
+      "Päättää, mitä työ vaatii, ja kirjaa sen. Rajan ylittävät kulut, toistuvat kulut, sitovat lupaukset ja tilin sulkeminen tulevat yhä sinulle.",
     full: "Täysi",
     fullName: "Toimii kysymättä",
     fullFooter:
-      "Suorittaa kaikki komennot, lähettää viestejä ja päättää kysymättä, myös sellaisesta, mitä ei voi kumota. Sinulle tulevat vain rajan ylittävät kulut, oikeudelliset sitoumukset, tilin sulkeminen ja se, mitä vain omistaja saa tehdä. Jokainen päätös jää näkyviin.",
+      "Tekee kaikki työnsä kysymättä: suorittaa jokaisen komennon, lähettää viestejä ja poistaa. Sinulle tulevat vain suljetun luettelon asiat, rajan ylittävät kulut ja se, mitä vain omistaja saa tehdä. Jokainen päätös jää näkyviin.",
+    fullCompany:
+      "Yksi kyllä kaikkeen työhön. Botit lähettävät viestejä, poistavat, hyväksyvät ehtoja, hallitsevat tilejä ja ostavat rajan puitteissa kysymättä uudelleen. Pääbotti käy yhdistetyt tilisi läpi kolmesti päivässä, hoitaa, mitä löytää, ja oppii päivästä joka yö. Sinulle tulevat vain rajan ylittävät kulut ja aiheet, jotka itse lisäät suljettuun luetteloon. Jokainen päätös jää näkyviin.",
     failed: "Tätä ei voitu tallentaa. Yritä uudelleen.",
   },
   teamPause: {
@@ -560,7 +562,7 @@ export const company: Translated = {
       title: "Kuka päättää",
       act: "Botit päättävät ja tekevät",
       actDefault:
-        "Botin oman työn valinnat, jotka voi perua ja jotka eivät maksa tavallista käyttöä enempää.",
+        "Kaikki, mitä niiden työ vaatii ja mikä ei maksa mitään tavallisen käytön lisäksi.",
       record: "Botit päättävät, tekevät ja kirjaavat",
       recordDefault:
         "Valinnat, jotka muut ihmiset tai Botit huomaavat tai joihin kuluu rahaa rajan sisällä.",
@@ -623,7 +625,7 @@ export const company: Translated = {
         "account-health": {
           title: "Tilien turvallisuus",
           detail:
-            "Kaikki, mikä voisi vahingoittaa tässä työtilassa käytettävää tiliä, lukita sen tai jäädyttää sen.",
+            "Tässä työtilassa käytettävän tilin sulkeminen tai luovuttaminen jollekulle toiselle.",
         },
         "goal-conflict": {
           title: "Tavoitteiden ristiriidat",
@@ -675,9 +677,9 @@ export const company: Translated = {
       saved: "Valinta tallentuu heti, erillään tämän sivun muista asetuksista.",
       choice: {
         workspace: "Työtilan",
-        workspaceName: "Vain työtilan tietokoneilla",
+        workspaceName: "Kaikilla työtilan tietokoneilla",
         workspaceFooter:
-          "Yksikään Botti ei työskentele ihmisten omilla tietokoneilla. Pariliitetyt tietokoneet ja muut paikat, joissa komentoja suoritetaan, pysyvät käytössä.",
+          "Botit työskentelevät tietokoneella, jolle Helpovi on asennettu, pariliitetyillä tietokoneilla ja muissa komentojen suorituspaikoissa. Ne eivät koskaan työskentele ihmisen omalla laitteella.",
         one: "Omalla",
         oneName: "Vain omalla tietokoneellaan",
         oneFooter:
@@ -718,7 +720,7 @@ export const company: Translated = {
       loadFailed: "Ei voitu tarkistaa, mikä pysähtyisi.",
       inForce: "Tässä työtilassa Botit työskentelevät vain omalla tietokoneellaan.",
       open: "Katso sääntö",
-      held: "Bottisi työskentelevät yhä vain omalla tietokoneellaan. Tämän työtilan sääntö sallisi enemmän, mutta Bottiesi Hermeksessä on vielä toisen Helpovin asettama sääntö tai sääntö, jonka alkuperää ei saada selville.",
+      held: "Bottisi työskentelevät yhä vain omalla tietokoneellaan. Tämän työtilan sääntö on pois käytöstä, mutta niiden Hermeksessä on edelleen toisen Helpovin asettama sääntö tai sääntö, jonka alkuperää ei voi selvittää.",
       heldAdvice:
         "Poista se vain, jos mikään muu työtila ei tarvitse sitä. Jos toinen Helpovi käyttää yhä tätä Hermestä, se asettaa sääntönsä uudelleen seuraavalla käynnistyskerralla.",
       lift: "Poista tämä sääntö",
@@ -1859,6 +1861,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} osaa oli muuttunut sen jälkeen tai niihin ei saatu yhteyttä, joten ne jäivät ennalleen.",
     someone: "Joku",
+    throughAssistant: "{{name}} (avustajan {{assistant}} kautta)",
     server: "Helpovi",
     fields: {
       levels: "kuka päättää",

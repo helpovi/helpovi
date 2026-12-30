@@ -258,6 +258,12 @@ export const chat: Translated = {
         "{{name}} a indiqué la prochaine étape puis s’est arrêté. Le travail reprend tout seul dans un instant.",
       stopped: "Arrêt avant la fin.",
     },
+    unfinished: {
+      goesOn: "Tout n’est pas encore fait. {{name}} continue sans qu’on le demande.",
+      stopped: "Tout n’est pas encore fait. {{name}} peut continuer dès que vous le dites.",
+      gaveUp:
+        "{{name}} a continué sans qu’on le demande, mais n’a pas avancé davantage. La dernière réponse dit ce qui manque.",
+    },
   },
   backup: {
     live: {
@@ -312,6 +318,12 @@ export const chat: Translated = {
   compactionCount_one: "{{count}} message précédent a été résumé pour libérer de la place",
   compactionCount_many: "{{count}} de messages précédents ont été résumés pour libérer de la place",
   compactionCount_other: "{{count}} messages précédents ont été résumés pour libérer de la place",
+  fresh: {
+    start: "Repartir de zéro",
+    line: "Nouveau départ. {{name}} garde sa mémoire, ses règles et ses compétences.",
+    busy: "Vous pourrez repartir de zéro une fois cette réponse terminée.",
+    failed: "Impossible de repartir de zéro dans la discussion. Réessayez dans un instant.",
+  },
   wake: {
     helpers: "Les assistants ont terminé",
     command: "Une commande est terminée",
@@ -323,6 +335,7 @@ export const chat: Translated = {
     carry: "Reprise de la réponse interrompue",
     steps: "A épuisé ses étapes pour une réponse",
     announced: "A repris tout seul",
+    unfinished: "A continué avec ce qui manquait",
     wait: "Une attente s’est terminée dans cette discussion",
     mail: "Un e-mail est arrivé",
     plan: "Toutes les parties d’un plan se sont arrêtées",
@@ -665,6 +678,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Commandes",
+    new: "Repartir de zéro",
+    newHint: "Laisser de côté les anciens messages ; mémoire, règles et compétences restent",
     goal: "Fixer un objectif",
     goalHint: "Travailler jusqu’à ce qu’il soit atteint",
     btw: "Question rapide",
@@ -1216,10 +1231,10 @@ export const chat: Translated = {
     full: "Remplissage de la discussion",
     fullValue: "{{percent}} %",
     fullHint:
-      "Quand elle est pleine, {{name}} résume les messages les plus anciens pour libérer de la place.",
+      "Quand elle est pleine, {{name}} résume les messages les plus anciens pour libérer de la place. Repartez de zéro pour les laisser de côté : sa mémoire, ses règles et ses compétences restent.",
     summarize: "Résumer maintenant",
     summarizing: "Résumé en cours…",
-    summarizeBusy: "Vous pourrez résumer quand {{name}} aura fini cette réponse.",
+    makeRoomBusy: "Vous pourrez le faire quand {{name}} aura terminé cette réponse.",
     summarizeFailed: "Impossible de résumer la discussion. Réessayez dans un instant.",
     cost: "Coût actuel",
     costUnknown: "Non communiqué par le service du modèle",

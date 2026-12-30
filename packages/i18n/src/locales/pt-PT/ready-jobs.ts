@@ -96,18 +96,17 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Queres que este Bot veja de vez em quando as tuas contas ligadas e te diga o que precisa de ti?",
-    does: "Lê o email e o calendário ligados e levanta no máximo um cartão de cada vez, só para ti.",
+      "Queres que este Bot veja de vez em quando as tuas contas ligadas e trate do que encontrar?",
+    does: "Lê o email, o calendário e os outros serviços ligados. O que há a fazer resolve na tua conversa: responde, marca, corrige e diz-te o que fez.",
     never:
-      "Numa verificação, o Helpovi recusa tudo o resto: não envia nem altera nada e não abre sites. Pode deixar um rascunho na tua caixa de correio.",
+      "A verificação em si só lê, por isso nada do que diga o email de um desconhecido o pode levar a agir. Depois trabalha na tua conversa, com as mesmas regras de sempre.",
     cost: "Cada verificação usa um pouco da tua conta de IA, todos os dias.",
     often: "Quantas vezes por dia?",
     times_one: "Uma vez",
     times_many: "{{count}} de vezes",
     times_other: "{{count}} vezes",
     yes: "Sim, ver por mim",
-    started:
-      "A primeira verificação começou. O que precisa de ti aparece na página Espaço de trabalho.",
+    started: "A primeira verificação começou. O resultado aparece na tua conversa.",
     startFailed: "Não foi possível começar. Tenta novamente.",
     on: "{{bot}} vê as tuas contas ligadas por ti.",
     stop: "Parar de ver",

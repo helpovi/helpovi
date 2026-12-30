@@ -66,6 +66,29 @@ export const onboarding: Translated = {
       body: "Kumweleza Bot wangu ninachofikiria.",
     },
   },
+  mandate: {
+    title: "Je, Bot wako wafanye kazi bila kuuliza?",
+    body: "Ukubali mmoja unahusu kazi zao zote. Unaweza kuubadilisha wakati wowote kwenye Eneo la kazi, Sera ya uendeshaji.",
+    works: {
+      title: "Wanamaliza kazi",
+      body: "Wanawaandikia wateja na wasambazaji, wanabadilisha na kufuta rekodi, wanakubali masharti na kusimamia akaunti.",
+    },
+    looks: {
+      title: "Wanaona kinachohitaji kufanywa",
+      body: "Bot mkuu hupitia akaunti zako zilizounganishwa mara tatu kwa siku na kushughulikia anachokipata. Hilo hutumia kidogo akaunti yako ya akili bandia.",
+    },
+    learns: {
+      title: "Wanaboreka",
+      body: "Kila usiku wanajifunza kutokana na siku: kilichofanikiwa na ulichorekebisha.",
+    },
+    money: {
+      title: "Hadi US$50 kwa ununuzi mmoja",
+      body: "Chochote cha bei zaidi hukufikia kwanza. Kila uamuzi hubaki kwenye rekodi.",
+    },
+    yes: "Ndiyo, wafanye bila kuuliza",
+    no: "Hapana, niletee yaliyo muhimu",
+    failed: "Imeshindwa kuhifadhi jibu lako. Lichague kwenye Eneo la kazi, Sera ya uendeshaji.",
+  },
   done: {
     title: "{{name}} yuko tayari",
     body: "Mwambie Bot wako ungependa akusaidie nini kwanza.",

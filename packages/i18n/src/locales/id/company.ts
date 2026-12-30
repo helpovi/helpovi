@@ -481,13 +481,15 @@ export const company: Translated = {
     standardFooter:
       "Memutuskan sendiri dalam kebijakan operasional dan membawa daftar tertutupnya kepada Anda.",
     independent: "Mandiri",
-    independentName: "Memutuskan semua yang bisa diurungkan",
+    independentName: "Memutuskan hampir semuanya sendiri",
     independentFooter:
-      "Memutuskan semua yang bisa diurungkan dan mencatatnya. Uang di atas batas, komitmen mengikat, dan yang tidak bisa diurungkan tetap datang kepada Anda.",
+      "Memutuskan yang diperlukan pekerjaannya dan mencatatnya. Uang di atas batas, biaya berulang, komitmen mengikat, dan penutupan akun tetap datang kepada Anda.",
     full: "Penuh",
     fullName: "Bekerja tanpa bertanya",
     fullFooter:
-      "Menjalankan semua perintah, mengirim pesan, dan memutuskan tanpa bertanya, termasuk yang tidak bisa diurungkan. Hanya uang di atas batas, komitmen hukum, penutupan akun, dan yang hanya boleh dilakukan pemilik yang sampai ke Anda. Setiap keputusan tetap tercatat.",
+      "Mengerjakan semua tugasnya tanpa bertanya: menjalankan semua perintah, mengirim pesan, dan menghapus. Hanya isi daftar “Selalu diputuskan orang”, uang di atas batas, dan yang hanya boleh dilakukan pemilik yang sampai ke Anda. Setiap keputusan tetap tercatat.",
+    fullCompany:
+      "Satu persetujuan untuk semua pekerjaan. Bot mengirim pesan, menghapus, menerima ketentuan, mengelola akun, dan membeli dalam batas tanpa bertanya lagi. Bot utama memeriksa akun yang terhubung tiga kali sehari, menangani yang ditemukannya, dan setiap malam belajar dari pekerjaan hari itu. Hanya uang di atas batas dan topik yang Anda tambahkan sendiri ke “Selalu diputuskan orang” yang sampai ke Anda. Setiap keputusan tetap tercatat.",
     failed: "Gagal menyimpan. Coba lagi.",
   },
   teamPause: {
@@ -527,7 +529,7 @@ export const company: Translated = {
       title: "Siapa yang memutuskan",
       act: "Bot memutuskan dan mengerjakannya",
       actDefault:
-        "Pilihan dalam pekerjaan Bot sendiri yang bisa diurungkan dan tidak menambah biaya di luar penggunaan biasa.",
+        "Semua yang diperlukan pekerjaannya dan tidak menambah biaya di luar pemakaian biasa.",
       record: "Bot memutuskan, mengerjakan, dan mencatatnya",
       recordDefault:
         "Pilihan yang dampaknya terasa oleh orang atau Bot lain, atau yang memakai uang dalam batas.",
@@ -589,7 +591,7 @@ export const company: Translated = {
         "account-health": {
           title: "Kondisi akun",
           detail:
-            "Apa pun yang bisa merugikan, mengunci, atau menangguhkan akun yang dipakai di ruang kerja ini.",
+            "Menutup akun yang dipakai di ruang kerja ini, atau menyerahkannya kepada orang lain.",
         },
         "goal-conflict": {
           title: "Tujuan yang bertentangan",
@@ -641,9 +643,9 @@ export const company: Translated = {
       saved: "Perubahannya langsung disimpan, terpisah dari bagian lain di halaman ini.",
       choice: {
         workspace: "Ruang kerja",
-        workspaceName: "Hanya di komputer ruang kerja",
+        workspaceName: "Di semua komputer ruang kerja",
         workspaceFooter:
-          "Tidak ada Bot yang bekerja di komputer pribadi siapa pun. Komputer yang ditautkan dan tempat lain untuk menjalankan perintah tetap bisa dipakai.",
+          "Bot bekerja di komputer tempat Helpovi berada, di komputer yang sudah ditautkan, dan di tempat lain untuk menjalankan perintah. Bot tidak pernah bekerja di perangkat pribadi seseorang.",
         one: "Milik Bot",
         oneName: "Hanya di komputer milik Bot sendiri",
         oneFooter:
@@ -681,7 +683,7 @@ export const company: Translated = {
       loadFailed: "Gagal memuat apa saja yang akan berhenti.",
       inForce: "Di ruang kerja ini, Bot hanya bekerja di komputernya sendiri.",
       open: "Lihat aturannya",
-      held: "Bot Anda masih hanya bekerja di komputernya sendiri. Aturan ruang kerja ini sebenarnya lebih longgar, tetapi di Hermes masih ada aturan dari Helpovi lain atau aturan yang asalnya tidak diketahui.",
+      held: "Bot Anda masih hanya bekerja di komputernya sendiri. Aturan ruang kerja ini nonaktif, tetapi Hermes mereka masih menyimpan aturan dari Helpovi lain, atau aturan yang asalnya tidak diketahui.",
       heldAdvice:
         "Hapus aturan itu hanya jika tidak ada ruang kerja lain yang memerlukannya. Helpovi yang masih memakai Hermes ini akan menerapkan aturannya lagi begitu dijalankan kembali.",
       lift: "Hapus aturan itu",
@@ -1778,6 +1780,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} bagian sudah berubah lagi atau tidak bisa dijangkau, jadi dibiarkan apa adanya.",
     someone: "Seseorang",
+    throughAssistant: "{{name}} (lewat {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "siapa yang memutuskan",

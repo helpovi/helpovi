@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "Sudah menugaskan asisten",
     failed: "Gagal menugaskan asisten",
   },
+  list: {
+    running: "Mengerjakan daftar",
+    done: "Sudah mengerjakan daftar",
+    failed: "Daftar belum selesai dikerjakan",
+  },
   plan: {
     running: "Menyusun rencana",
     done: "Sudah memperbarui rencana",

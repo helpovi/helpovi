@@ -253,6 +253,12 @@ export const chat: Translated = {
         "{{name}} ha indicato il passo successivo e si è fermato. Tra poco va avanti in autonomia.",
       stopped: "Interrotto prima di finire.",
     },
+    unfinished: {
+      goesOn: "Non è ancora tutto fatto. {{name}} continua in autonomia.",
+      stopped: "Non è ancora tutto fatto. {{name}} può continuare quando lo dici tu.",
+      gaveUp:
+        "{{name}} ha continuato in autonomia ma non è andato oltre. L’ultima risposta dice cosa manca.",
+    },
   },
   backup: {
     live: {
@@ -307,6 +313,12 @@ export const chat: Translated = {
   compactionCount_one: "{{count}} messaggio precedente è stato riassunto per fare spazio",
   compactionCount_many: "{{count}} di messaggi precedenti sono stati riassunti per fare spazio",
   compactionCount_other: "{{count}} messaggi precedenti sono stati riassunti per fare spazio",
+  fresh: {
+    start: "Ricomincia da zero",
+    line: "Si riparte da zero. {{name}} conserva memoria, regole e competenze.",
+    busy: "Puoi ricominciare da zero quando questa risposta è finita.",
+    failed: "Impossibile ricominciare la chat da zero. Riprova tra poco.",
+  },
   wake: {
     helpers: "Gli aiutanti hanno finito",
     command: "Un comando è terminato",
@@ -318,6 +330,7 @@ export const chat: Translated = {
     carry: "Riprende la risposta interrotta",
     steps: "Ha esaurito i passaggi per una risposta",
     announced: "Ha ripreso in autonomia",
+    unfinished: "Ha continuato con ciò che mancava",
     wait: "Un’attesa in questa chat è terminata",
     mail: "È arrivata un’email",
     plan: "Tutte le parti di un piano si sono fermate",
@@ -664,6 +677,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Comandi",
+    new: "Ricomincia da zero",
+    newHint: "Lascia indietro i messaggi precedenti; memoria, regole e competenze restano",
     goal: "Imposta un obiettivo",
     goalHint: "Continua a lavorare finché non è raggiunto",
     btw: "Domanda al volo",
@@ -1214,10 +1229,11 @@ export const chat: Translated = {
     thinking: "Ragionamento",
     full: "Quanto è piena la chat",
     fullValue: "Piena al {{percent}}%",
-    fullHint: "Quando si riempie, {{name}} riassume i messaggi più vecchi per fare spazio.",
+    fullHint:
+      "Quando si riempie, {{name}} riassume i messaggi più vecchi per fare spazio. Ricomincia da zero per lasciarli indietro: memoria, regole e competenze restano.",
     summarize: "Riassumi ora",
     summarizing: "Riassunto in corso…",
-    summarizeBusy: "Potrai riassumere quando {{name}} finisce questa risposta.",
+    makeRoomBusy: "Puoi farlo quando {{name}} ha finito questa risposta.",
     summarizeFailed: "Impossibile riassumere la chat. Riprova tra poco.",
     cost: "Costo finora",
     costUnknown: "Non comunicato dal servizio del modello",

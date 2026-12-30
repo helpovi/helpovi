@@ -126,6 +126,7 @@ export const asks: Translated = {
     on: "Til",
     off: "Fra",
     spendLimit: "Så meget må en Bot bruge på én beslutning uden at spørge",
+    fullAccess: "Bots arbejder uden at spørge",
     apply: "Anvend",
     applied: "Indstillingerne er anvendt",
     appliedLine: "{{name}} retter sig efter dem fra nu af.",

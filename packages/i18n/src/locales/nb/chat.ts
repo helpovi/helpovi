@@ -245,6 +245,12 @@ export const chat: Translated = {
       goesOn: "{{name}} nevnte neste trinn og stoppet. Det fortsetter av seg selv om litt.",
       stopped: "Stoppet før det var ferdig.",
     },
+    unfinished: {
+      goesOn: "Alt er ikke ferdig ennå. {{name}} fortsetter av seg selv.",
+      stopped: "Alt er ikke ferdig ennå. {{name}} kan fortsette når du sier fra.",
+      gaveUp:
+        "{{name}} fortsatte av seg selv, men kom ikke lenger. Det siste svaret sier hva som mangler.",
+    },
   },
   backup: {
     live: {
@@ -295,6 +301,12 @@ export const chat: Translated = {
   compaction: "Tidligere meldinger ble oppsummert for å få plass til mer",
   compactionCount_one: "{{count}} tidligere melding ble oppsummert for å få plass til mer",
   compactionCount_other: "{{count}} tidligere meldinger ble oppsummert for å få plass til mer",
+  fresh: {
+    start: "Start på nytt",
+    line: "Startet på nytt. {{name}} beholder minnet, reglene og ferdighetene sine.",
+    busy: "Du kan starte på nytt når dette svaret er ferdig.",
+    failed: "Kunne ikke starte chatten på nytt. Prøv igjen om litt.",
+  },
   wake: {
     helpers: "Hjelperne er tilbake",
     command: "En kommando er ferdig",
@@ -306,6 +318,7 @@ export const chat: Translated = {
     carry: "Fortsetter med svaret som stoppet",
     steps: "Har brukt opp trinnene for ett svar",
     announced: "Fortsatte av seg selv",
+    unfinished: "Fortsatte med det som manglet",
     wait: "En venting i denne chatten ble avsluttet",
     mail: "Det kom en e-post",
     plan: "Alle deler av en plan har stoppet",
@@ -635,6 +648,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Kommandoer",
+    new: "Start på nytt",
+    newHint: "Legg de tidligere meldingene bak deg; minne, regler og ferdigheter blir",
     goal: "Sett et mål",
     goalHint: "Jobb videre til det er nådd",
     btw: "Raskt spørsmål",
@@ -1170,10 +1185,10 @@ export const chat: Translated = {
     full: "Hvor full chatten er",
     fullValue: "{{percent}} % full",
     fullHint:
-      "Når den blir full, oppsummerer {{name}} de eldste meldingene for å få plass til mer.",
+      "Når det blir fullt, oppsummerer {{name}} de eldste meldingene for å gi plass. Start på nytt for å legge dem bak deg; minne, regler og ferdigheter blir.",
     summarize: "Oppsummer nå",
     summarizing: "Oppsummerer…",
-    summarizeBusy: "Du kan oppsummere når {{name}} er ferdig med dette svaret.",
+    makeRoomBusy: "Du kan gjøre dette når {{name}} er ferdig med svaret.",
     summarizeFailed: "Kunne ikke oppsummere chatten. Prøv igjen om litt.",
     cost: "Kostnad så langt",
     costUnknown: "Oppgis ikke av modelltjenesten",

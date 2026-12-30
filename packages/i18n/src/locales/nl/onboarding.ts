@@ -67,6 +67,29 @@ export const onboarding: Translated = {
       body: "Mijn Bot vertellen wat ik in gedachten heb.",
     },
   },
+  mandate: {
+    title: "Mogen je Bots werken zonder te vragen?",
+    body: "Eén ja geldt voor al hun werk. Je kunt het altijd wijzigen onder Werkruimte > Beleid.",
+    works: {
+      title: "Ze maken het werk af",
+      body: "Ze schrijven klanten en leveranciers, wijzigen en verwijderen items, accepteren voorwaarden en beheren accounts.",
+    },
+    looks: {
+      title: "Ze zien wat er moet gebeuren",
+      body: "De hoofdbot kijkt drie keer per dag door je gekoppelde accounts en pakt op wat daar ligt. Dat gebruikt een beetje van je AI-account.",
+    },
+    learns: {
+      title: "Ze worden beter",
+      body: "Elke nacht leren ze van de dag: wat werkte en wat jij hebt verbeterd.",
+    },
+    money: {
+      title: "Tot US$ 50 per aankoop",
+      body: "Alles wat duurder is, komt eerst bij jou. Elke beslissing wordt vastgelegd.",
+    },
+    yes: "Ja, werk zonder te vragen",
+    no: "Nee, leg me het belangrijke voor",
+    failed: "Je antwoord opslaan is niet gelukt. Kies het onder Werkruimte > Beleid.",
+  },
   done: {
     title: "{{name}} staat klaar",
     body: "Vertel je Bot waar je als eerste hulp bij wilt.",

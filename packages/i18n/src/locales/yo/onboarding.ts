@@ -66,6 +66,29 @@ export const onboarding: Translated = {
       body: "Màá sọ ohun tó wà lọ́kàn mi fún Bot mi.",
     },
   },
+  mandate: {
+    title: "Ṣé kí àwọn Bot rẹ máa ṣiṣẹ́ láìbéèrè?",
+    body: "Bẹ́ẹ̀ ni kan kárí gbogbo iṣẹ́ wọn. O lè yí i padà nígbàkígbà ní Ibi iṣẹ́, Ìlànà ìṣàkóso.",
+    works: {
+      title: "Wọ́n ń parí iṣẹ́ náà",
+      body: "Wọ́n ń kọ̀wé sí àwọn oníbàárà àti olùpèsè ọjà, wọ́n ń yí àkọsílẹ̀ padà tí wọ́n sì ń pa wọ́n rẹ́, wọ́n ń gba òfin àdéhùn, wọ́n sì ń bójú tó àkáǹtì.",
+    },
+    looks: {
+      title: "Wọ́n ń rí ohun tó yẹ ní ṣíṣe",
+      body: "Bot gbòógì máa ń wo àwọn àkáǹtì rẹ tó so pọ̀ ní ìgbà mẹ́ta lójúmọ́, ó sì ń bójú tó ohun tó bá rí. Èyí máa ń lo díẹ̀ nínú àkáǹtì AI rẹ.",
+    },
+    learns: {
+      title: "Wọ́n ń dára sí i",
+      body: "Ní gbogbo alẹ́ wọ́n ń kọ́ nínú ọjọ́ náà: ohun tó ṣiṣẹ́, ohun tí o ṣàtúnṣe.",
+    },
+    money: {
+      title: "Tó $50 fún ríra kọ̀ọ̀kan",
+      body: "Ohunkóhun tó wọ́n ju bẹ́ẹ̀ lọ máa kọ́kọ́ wá bá ọ. Gbogbo ìpinnu ló ń wà ní àkọsílẹ̀.",
+    },
+    yes: "Bẹ́ẹ̀ ni, ṣiṣẹ́ láìbéèrè",
+    no: "Rárá, mú àwọn pàtàkì wá bá mi",
+    failed: "Ìdáhùn rẹ kò ṣeé fi pamọ́. Yan án ní Ibi iṣẹ́, Ìlànà ìṣàkóso.",
+  },
   done: {
     title: "{{name}} ti ṣe tán",
     body: "Sọ fún Bot rẹ ohun tí o fẹ́ kó kọ́kọ́ bá ọ ṣe.",

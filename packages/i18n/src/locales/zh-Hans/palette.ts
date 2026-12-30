@@ -54,6 +54,7 @@ export const palette: Translated = {
       models: "AI 服务 密钥 提供商 订阅 思考",
       notifications: "通知 提醒 推送 声音 消息 服务器 关闭 notifications",
       security: "登录 密码 通行密钥 设备 验证码",
+      assistants: "chatgpt claude cursor codex mcp 连接 连接器 外部 AI 人工智能 助手 assistant",
       remoteAccess: "外部 网址 网络 隧道 域名 手机",
       backups: "备份 恢复 副本 恢复密钥",
       memory: "记住 honcho 调用记忆 忘记",

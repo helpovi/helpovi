@@ -66,6 +66,29 @@ export const onboarding: Translated = {
       body: "Räägin oma Botile, mis mul mõttes on.",
     },
   },
+  mandate: {
+    title: "Kas sinu Botid võivad töötada küsimata?",
+    body: "Üks jah katab kogu nende töö. Saad seda igal ajal muuta: Tööruum > Tegevuspõhimõtted.",
+    works: {
+      title: "Nad viivad töö lõpuni",
+      body: "Nad kirjutavad klientidele ja tarnijatele, muudavad ja kustutavad kirjeid, nõustuvad tingimustega ja haldavad kontosid.",
+    },
+    looks: {
+      title: "Nad näevad, mida on vaja teha",
+      body: "Põhibot vaatab sinu ühendatud kontod üle kolm korda päevas ja hoolitseb leitu eest. See kasutab veidi sinu tehisaru kontot.",
+    },
+    learns: {
+      title: "Nad lähevad paremaks",
+      body: "Igal ööl õpivad nad päevast: mis töötas ja mida sa parandasid.",
+    },
+    money: {
+      title: "Kuni 50 USD ostu kohta",
+      body: "Kallim jõuab esmalt sinuni. Iga otsus jääb kirja.",
+    },
+    yes: "Jah, töötage küsimata",
+    no: "Ei, tooge olulised minu ette",
+    failed: "Sinu vastust ei õnnestunud salvestada. Vali see: Tööruum > Tegevuspõhimõtted.",
+  },
   done: {
     title: "{{name}} on valmis",
     body: "Räägi oma Botile, milles kõigepealt abi vajad.",

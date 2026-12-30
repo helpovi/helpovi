@@ -96,17 +96,17 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Să se uite acest Bot din când în când prin conturile conectate și să îți spună ce cere atenția ta?",
-    does: "Citește e-mailul și calendarul conectate și ridică cel mult un card de fiecare dată, doar pentru tine.",
+      "Să se uite acest Bot din când în când prin conturile conectate și să se ocupe de ce găsește?",
+    does: "Citește e-mailul, calendarul și celelalte servicii conectate. Ce este de făcut rezolvă în conversația voastră: răspunde, programează, corectează și îți spune ce a făcut.",
     never:
-      "Helpovi refuză orice altceva la o verificare: nu trimite nimic, nu schimbă nimic și nu deschide niciun site. Poate lăsa o ciornă în căsuța ta poștală.",
+      "Verificarea în sine doar citește, așa că nimic din e-mailul unui necunoscut nu îl poate face să acționeze. Apoi lucrează în conversația voastră, după aceleași reguli ca de obicei.",
     cost: "Fiecare verificare folosește puțin din contul tău AI, în fiecare zi.",
     often: "De câte ori pe zi?",
     times_one: "O dată",
     times_few: "de {{count}} ori",
     times_other: "de {{count}} de ori",
     yes: "Da, uită-te pentru mine",
-    started: "Prima verificare a început. Ce cere atenția ta apare pe pagina Spațiu de lucru.",
+    started: "Prima verificare a început. Rezultatul apare în conversație.",
     startFailed: "Nu s-a putut porni verificarea. Încearcă din nou.",
     on: "{{bot}} se uită prin conturile tale conectate pentru tine.",
     stop: "Oprește verificarea",

@@ -512,13 +512,15 @@ export const company: Translated = {
     standardFooter:
       "Ákveður á eigin spýtur innan starfsstefnunnar og kemur með lokaða listann til þín.",
     independent: "Sjálfstætt",
-    independentName: "Ákveður allt sem hægt er að afturkalla",
+    independentName: "Ákveður næstum allt sjálfur",
     independentFooter:
-      "Ákveður allt sem hægt er að afturkalla og skráir það. Kostnaður yfir hámarkinu, bindandi skuldbindingar og það sem ekki er hægt að afturkalla kemur enn til þín.",
+      "Ákveður það sem vinnan krefst og skráir það. Kostnaður yfir hámarkinu, endurtekinn kostnaður, bindandi skuldbindingar og lokun reiknings kemur enn til þín.",
     full: "Fullt",
     fullName: "Vinnur án þess að spyrja",
     fullFooter:
-      "Keyrir allar skipanir, sendir skilaboð og ákveður án þess að spyrja, líka það sem ekki er hægt að afturkalla. Aðeins kostnaður yfir hámarkinu, lagalegar skuldbindingar, lokun reiknings og það sem eigandi einn má gera kemur til þín. Allar ákvarðanir eru skráðar.",
+      "Vinnur alla sína vinnu án þess að spyrja: keyrir allar skipanir, sendir skilaboð og eyðir. Aðeins það sem er á lokaða listanum, kostnaður yfir hámarkinu og það sem eigandi einn má gera kemur til þín. Allar ákvarðanir eru skráðar.",
+    fullCompany:
+      "Eitt já fyrir alla vinnu. Bottar senda skilaboð, eyða, samþykkja skilmála, sjá um reikninga og kaupa innan hámarksins án þess að spyrja aftur. Aðalbottinn lítur yfir tengdu reikningana þína þrisvar á dag, sinnir því sem hann finnur og lærir af deginum á hverri nóttu. Aðeins kostnaður yfir hámarkinu og atriði sem þú bætir á lokaða listann koma til þín. Allar ákvarðanir eru skráðar.",
     failed: "Ekki tókst að vista þetta. Reyndu aftur.",
   },
   teamPause: {
@@ -560,8 +562,7 @@ export const company: Translated = {
     levels: {
       title: "Hver ákveður",
       act: "Bottar ákveða og framkvæma",
-      actDefault:
-        "Ákvarðanir í þeirra eigin vinnu sem má afturkalla og kosta ekkert umfram venjulega notkun.",
+      actDefault: "Allt sem vinnan krefst og kostar ekkert umfram venjulega notkun.",
       record: "Bottar ákveða, framkvæma og skrá",
       recordDefault:
         "Ákvarðanir sem annað fólk eða aðrir Bottar taka eftir eða sem kosta peninga innan hámarksins.",
@@ -623,7 +624,7 @@ export const company: Translated = {
         },
         "account-health": {
           title: "Öryggi reikninga",
-          detail: "Allt sem gæti skaðað, læst eða lokað reikningi sem er notaður á vinnusvæðinu.",
+          detail: "Að loka reikningi sem er notaður á þessu vinnusvæði eða afhenda hann öðrum.",
         },
         "goal-conflict": {
           title: "Árekstrar markmiða",
@@ -675,9 +676,9 @@ export const company: Translated = {
       saved: "Þetta vistast strax, óháð öðru á síðunni.",
       choice: {
         workspace: "Vinnusvæðið",
-        workspaceName: "Aðeins á tölvum vinnusvæðisins",
+        workspaceName: "Í öllum tölvum vinnusvæðisins",
         workspaceFooter:
-          "Enginn Botti vinnur á tölvum fólks. Paraðar tölvur og aðrir staðir þar sem skipanir keyra verða áfram í notkun.",
+          "Bottar vinna í tölvunni sem Helpovi er í, í pöruðum tölvum og á hinum stöðunum fyrir skipanir. Þeir vinna aldrei í eigin tæki manneskju.",
         one: "Eigin tölva",
         oneName: "Aðeins á sinni eigin tölvu",
         oneFooter:
@@ -717,7 +718,7 @@ export const company: Translated = {
       loadFailed: "Ekki tókst að athuga hvað myndi stöðvast.",
       inForce: "Á þessu vinnusvæði vinna Bottar aðeins á sinni eigin tölvu.",
       open: "Skoða regluna",
-      held: "Bottarnir þínir vinna enn aðeins á sinni eigin tölvu. Regla þessa vinnusvæðis leyfir meira, en í Hermes hjá þeim er enn regla frá öðru Helpovi eða regla af óþekktum uppruna.",
+      held: "Bottarnir þínir vinna enn aðeins í sinni eigin tölvu. Slökkt er á reglu þessa vinnusvæðis, en Hermes þeirra hefur enn reglu frá öðru Helpovi, eða reglu sem ekki er vitað hvaðan kemur.",
       heldAdvice:
         "Fjarlægðu hana aðeins ef ekkert annað vinnusvæði þarf á henni að halda. Ef annað Helpovi notar þetta Hermes enn setur það regluna sína aftur inn næst þegar það ræsist.",
       lift: "Fjarlægja þessa reglu",
@@ -1862,6 +1863,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} hlutar standa eins og þeir eru núna, því þeir breyttust eftir afhendinguna eða náðust ekki.",
     someone: "Einhver",
+    throughAssistant: "{{name}} (aðstoðarmaður: {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "hver ákveður",

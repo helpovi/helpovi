@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "معاون بھیجے",
     failed: "معاون نہیں بھیجے جا سکے",
   },
+  list: {
+    running: "فہرست پر کام جاری ہے",
+    done: "فہرست پر کام مکمل کیا",
+    failed: "فہرست مکمل نہیں ہوئی",
+  },
   plan: {
     running: "منصوبہ بن رہا ہے",
     done: "منصوبہ اپ ڈیٹ کیا",

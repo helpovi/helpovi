@@ -54,6 +54,8 @@ export const palette: Translated = {
       models: "AI አገልግሎት ቁልፍ አቅራቢ ደንበኝነት ማሰብ models",
       notifications: "ማንቂያዎች ማሳወቂያ ፑሽ ድምፅ መልዕክቶች ሰርቨር ጠፍቷል ኖቲፊኬሽን notifications server off",
       security: "መግቢያ የይለፍ ቃል ፓስወርድ የይለፍ ቁልፍ መሣሪያዎች ኮድ security",
+      assistants:
+        "chatgpt claude cursor codex mcp ማገናኘት አገናኝ ማገናኛ የውጭ AI ሰው ሰራሽ አስተውሎት ረዳት connect connector",
       remoteAccess: "የውጭ አድራሻ ኢንተርኔት ተነል ዶሜይን ስልክ remote",
       backups: "ምትኬ መመለስ ቅጂ የመልሶ ማግኛ ቁልፍ backup",
       memory: "ማስታወስ honcho መርሳት memory",

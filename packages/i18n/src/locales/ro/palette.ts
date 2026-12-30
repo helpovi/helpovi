@@ -55,6 +55,8 @@ export const palette: Translated = {
       models: "serviciu ai cheie furnizor abonament gândire model",
       notifications: "alerte push sunet mesaje notificări server oprit",
       security: "conectare parolă cheie de acces dispozitive cod securitate",
+      assistants:
+        "chatgpt claude cursor codex mcp conectare conector extern ai asistent inteligență artificială",
       remoteAccess: "adresă externă internet tunel domeniu telefon acces la distanță",
       backups: "backup restaurare copie cheie de recuperare",
       memory: "ține minte honcho amintire uitare memorie",

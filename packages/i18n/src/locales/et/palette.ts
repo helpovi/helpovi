@@ -55,6 +55,7 @@ export const palette: Translated = {
       models: "tehisaru teenus võti pakkuja tellimus mõtlemine",
       notifications: "teavitus push heli sõnum server väljas",
       security: "sisselogimine parool pääsuvõti seade kood",
+      assistants: "chatgpt claude cursor codex mcp ühenda konnektor väline tehisaru assistent",
       remoteAccess: "väline aadress internet tunnel domeen telefon",
       backups: "varukoopia taastamine koopia taastevõti",
       memory: "mäletamine honcho meelde unustamine",

@@ -511,13 +511,15 @@ export const company: Translated = {
     standardName: "Volgt het beleid",
     standardFooter: "Beslist zelf binnen het beleid en legt je de gesloten lijst voor.",
     independent: "Zelfstandig",
-    independentName: "Beslist alles wat ongedaan kan worden gemaakt",
+    independentName: "Beslist bijna alles zelf",
     independentFooter:
-      "Beslist alles wat ongedaan kan worden gemaakt en legt het vast. Geld boven de limiet, bindende toezeggingen en wat niet terug te draaien is, komen nog steeds bij jou.",
+      "Beslist wat het werk vraagt en legt het vast. Geld boven de limiet, terugkerende kosten, bindende toezeggingen en een account opheffen komen nog steeds bij jou.",
     full: "Volledig",
     fullName: "Werkt zonder te vragen",
     fullFooter:
-      "Voert elk commando uit, verstuurt berichten en beslist zonder te vragen, ook over wat niet terug te draaien is. Alleen geld boven de limiet, juridische verplichtingen, een account opheffen en wat alleen een eigenaar mag doen, komen bij jou. Elke beslissing wordt vastgelegd.",
+      "Doet al het werk zonder te vragen: voert elk commando uit, verstuurt berichten en verwijdert. Alleen wat op de gesloten lijst staat, geld boven de limiet en wat alleen een eigenaar mag doen, komen bij jou. Elke beslissing wordt vastgelegd.",
+    fullCompany:
+      "Eén ja voor al het werk. Bots versturen berichten, verwijderen, accepteren voorwaarden, beheren accounts en kopen binnen de limiet zonder opnieuw te vragen. De hoofdbot kijkt drie keer per dag door je gekoppelde accounts, pakt op wat daar ligt en leert elke nacht van de dag. Alleen geld boven de limiet en onderwerpen die je zelf op de gesloten lijst zet, komen bij jou. Elke beslissing wordt vastgelegd.",
     failed: "Opslaan is niet gelukt. Probeer het opnieuw.",
   },
   teamPause: {
@@ -559,8 +561,7 @@ export const company: Translated = {
     levels: {
       title: "Wie beslist",
       act: "Bots beslissen en doen het",
-      actDefault:
-        "Keuzes binnen hun eigen werk die terug te draaien zijn en niet meer kosten dan hun normale gebruik.",
+      actDefault: "Alles wat hun werk vraagt en niets kost boven het gewone gebruik.",
       record: "Bots beslissen, doen het en leggen het vast",
       recordDefault:
         "Keuzes waar andere mensen of Bots iets van merken, of die binnen de limiet geld kosten.",
@@ -624,7 +625,7 @@ export const company: Translated = {
         "account-health": {
           title: "Veiligheid van accounts",
           detail:
-            "Alles waardoor een account dat in deze werkruimte wordt gebruikt, schade oploopt of wordt geblokkeerd of opgeschort.",
+            "Een account dat in deze werkruimte wordt gebruikt opheffen of aan iemand anders overdragen.",
         },
         "goal-conflict": {
           title: "Botsende doelen",
@@ -676,9 +677,9 @@ export const company: Translated = {
       saved: "Dit wordt meteen opgeslagen, los van de rest van deze pagina.",
       choice: {
         workspace: "Werkruimte",
-        workspaceName: "Alleen op de computers van de werkruimte",
+        workspaceName: "Op alle computers van de werkruimte",
         workspaceFooter:
-          "Geen enkele Bot werkt op de eigen computer van een persoon. Gekoppelde computers en andere plekken voor commando’s blijven werken.",
+          "Bots werken op de computer waarop Helpovi staat, op gekoppelde computers en op de andere plekken voor commando’s. Ze werken nooit op iemands eigen apparaat.",
         one: "Eigen",
         oneName: "Alleen op hun eigen computer",
         oneFooter:
@@ -717,7 +718,7 @@ export const company: Translated = {
       loadFailed: "Het is niet gelukt om te laden wat er zou stoppen.",
       inForce: "In deze werkruimte werken Bots alleen op hun eigen computer.",
       open: "Regel bekijken",
-      held: "Je Bots werken nog steeds alleen op hun eigen computer. De regel van deze werkruimte staat meer toe, maar in hun Hermes staat nog een regel van een andere Helpovi of van onbekende herkomst.",
+      held: "Je Bots werken nog steeds alleen op hun eigen computer. De regel van deze werkruimte staat uit, maar hun Hermes heeft er nog een van een andere Helpovi, of een waarvan de herkomst niet te achterhalen is.",
       heldAdvice:
         "Verwijder die regel alleen als geen andere werkruimte hem nodig heeft. Een Helpovi die deze Hermes nog gebruikt, zet de eigen regel terug bij de volgende start.",
       lift: "Die regel verwijderen",
@@ -1881,6 +1882,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} onderdelen zijn sindsdien gewijzigd of waren niet bereikbaar en zijn gebleven zoals ze zijn.",
     someone: "Iemand",
+    throughAssistant: "{{name}} (via {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "wie beslist",

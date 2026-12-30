@@ -126,6 +126,7 @@ export const asks: Translated = {
     on: "Kveikt",
     off: "Slökkt",
     spendLimit: "Upphæð sem Botti má nota í eina ákvörðun án þess að spyrja",
+    fullAccess: "Bottar vinna án þess að spyrja",
     apply: "Vista",
     applied: "Stillingar vistaðar",
     appliedLine: "{{name}} fer eftir þeim héðan í frá.",

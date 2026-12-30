@@ -91,16 +91,16 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "T’i shikojë ky Bot herë pas here llogaritë e tua të lidhura dhe të të thotë çfarë të pret?",
-    does: "I lexon emailet dhe kalendarin e lidhur dhe çdo herë ngre e shumta një kartë, vetëm për ty.",
+      "Të kontrollojë ky Bot herë pas here llogaritë e tua të lidhura dhe të merret me atë që gjen?",
+    does: "Lexon emailet, kalendarin dhe shërbimet e tjera të lidhura. Atë që duhet bërë e zgjidh në bisedën tënde: përgjigjet, rezervon, korrigjon dhe të tregon çfarë bëri.",
     never:
-      "Gjatë një kontrolli Helpovi refuzon gjithçka tjetër: nuk dërgon asgjë, nuk ndryshon asgjë dhe nuk hap asnjë sajt. Mund të lërë një draft në kutinë tënde postare.",
+      "Gjatë kontrollit vetëm lexon, prandaj asgjë që thotë emaili i një të panjohuri nuk mund ta bëjë të veprojë. Pastaj punon në bisedën tënde, me të njëjtat rregulla si gjithmonë.",
     cost: "Çdo kontroll përdor pak nga llogaria jote AI, çdo ditë.",
     often: "Sa herë në ditë?",
     times_one: "Një herë",
     times_other: "{{count}} herë",
     yes: "Po, shiko për mua",
-    started: "Kontrolli i parë nisi. Çfarë të pret shfaqet te faqja Hapësira e punës.",
+    started: "Kontrolli i parë filloi. Rezultati shfaqet në bisedën tënde.",
     startFailed: "Kontrolli nuk nisi. Provo përsëri.",
     on: "{{bot}} i shikon për ty llogaritë e lidhura.",
     stop: "Mos shiko më",

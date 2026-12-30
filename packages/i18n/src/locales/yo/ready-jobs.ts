@@ -89,15 +89,15 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Ṣé kí Bot yìí máa wo àwọn àkáǹtì rẹ tó so pọ̀ lẹ́ẹ̀kọ̀ọ̀kan, kó sì máa sọ ohun tó nílò rẹ fún ọ?",
-    does: "Ó ń ka ímeèlì àti kàlẹ́ńdà tó so pọ̀, ó sì ń gbé káàdì kan dìde, ó pọ̀ jù, nígbà kọ̀ọ̀kan, fún ìwọ nìkan.",
+      "Ṣé kí Bot yìí máa wo àwọn àkáǹtì rẹ tó so pọ̀ lóòrèkóòrè, kó sì bójú tó ohun tó bá rí?",
+    does: "Ó ń ka ímeèlì, kàlẹ́ńdà àti àwọn olùpèsè mìíràn tó so pọ̀. Ohun tó yẹ ní ṣíṣe ló ń yanjú nínú ìtàkùrọ̀sọ rẹ: ó ń fèsì, ó ń gba àkókò ìpàdé, ó ń ṣàtúnṣe, ó sì ń sọ ohun tó ṣe fún ọ.",
     never:
-      "Helpovi kì í gba ohun mìíràn láàyè nígbà tó bá ń wò ó: kì í fi nǹkan kan ránṣẹ́, kì í yí nǹkan kan padà, kì í sì ṣí wẹ́ẹ̀bùsáìtì kankan. Ó lè fi àkọpamọ́ sínú àpótí ímeèlì rẹ.",
+      "Nígbà tó bá ń wò ó, kíkà nìkan ló ń ṣe, nítorí náà kò sí ohun tí ímeèlì àjèjì kan sọ tó lè mú un ṣe ohunkóhun. Lẹ́yìn náà ló ń ṣiṣẹ́ nínú ìtàkùrọ̀sọ rẹ, pẹ̀lú àwọn òfin kan náà bíi ti tẹ́lẹ̀.",
     cost: "Ìgbà kọ̀ọ̀kan tó bá wò ó ń lo díẹ̀ nínú àkáǹtì AI rẹ, lójoojúmọ́.",
     often: "Ẹ̀ẹ̀melòó lójúmọ́?",
     times_other: "Ìgbà {{count}}",
     yes: "Bẹ́ẹ̀ ni, máa wò ó fún mi",
-    started: "Ó ti bẹ̀rẹ̀ sí í wò ó fún ìgbà àkọ́kọ́. Ohun tó nílò rẹ máa hàn ní ojú ìwé Ibi iṣẹ́.",
+    started: "Ìwò àkọ́kọ́ ti bẹ̀rẹ̀. Ohun tó bá jáde nínú rẹ̀ máa hàn nínú ìtàkùrọ̀sọ rẹ.",
     startFailed: "Kò ṣeé bẹ̀rẹ̀. Tún gbìyànjú.",
     on: "{{bot}} ń wo àwọn àkáǹtì rẹ tó so pọ̀ fún ọ.",
     stop: "Dá wíwò dúró",

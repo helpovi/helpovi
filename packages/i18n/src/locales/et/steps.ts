@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "Saatis abilised tööle",
     failed: "Abilisi ei õnnestunud tööle saata",
   },
+  list: {
+    running: "Töötab loendit läbi",
+    done: "Töötas loendi läbi",
+    failed: "Loend jäi pooleli",
+  },
   plan: {
     running: "Plaanib",
     done: "Muutis plaani",

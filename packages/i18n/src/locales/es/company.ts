@@ -538,13 +538,15 @@ export const company: Translated = {
     standardFooter:
       "Decide por su cuenta dentro de la política operativa y te trae su lista cerrada.",
     independent: "Independiente",
-    independentName: "Decide todo lo que se puede deshacer",
+    independentName: "Decide casi todo por su cuenta",
     independentFooter:
-      "Decide todo lo que se puede deshacer y lo registra. El dinero por encima del límite, los compromisos vinculantes y lo que no se puede deshacer siguen llegando a ti.",
+      "Decide lo que su trabajo requiere y lo registra. El dinero por encima del límite, los costos recurrentes, los compromisos vinculantes y el cierre de una cuenta siguen llegando a ti.",
     full: "Total",
     fullName: "Trabaja sin preguntar",
     fullFooter:
-      "Ejecuta cualquier comando, envía mensajes y decide sin preguntar, también lo que no se puede deshacer. Solo te llegan el dinero por encima del límite, los compromisos legales, el cierre de una cuenta y lo que solo puede hacer un propietario. Cada decisión queda registrada.",
+      "Hace todo su trabajo sin preguntar: ejecuta cualquier comando, envía mensajes y elimina. Solo te llegan lo que está en la lista cerrada, el dinero por encima del límite y lo que solo puede hacer un propietario. Cada decisión queda registrada.",
+    fullCompany:
+      "Un solo sí para todo el trabajo. Los Bots envían mensajes, eliminan, aceptan condiciones, gestionan cuentas y compran dentro del límite sin volver a preguntar. El Bot principal revisa tus cuentas conectadas tres veces al día, se ocupa de lo que encuentra y cada noche aprende del día. Solo te llegan el dinero por encima del límite y los temas que tú agregues a la lista cerrada. Cada decisión queda registrada.",
     failed: "No se pudo guardar. Inténtalo de nuevo.",
   },
   teamPause: {
@@ -587,8 +589,7 @@ export const company: Translated = {
     levels: {
       title: "Quién decide",
       act: "Los Bots deciden y lo hacen",
-      actDefault:
-        "Lo que forma parte de su propio trabajo, se puede deshacer y no cuesta más que su uso habitual.",
+      actDefault: "Todo lo que su trabajo requiere y no cuesta más que su uso habitual.",
       record: "Los Bots deciden, lo hacen y lo registran",
       recordDefault:
         "Lo que otras personas o Bots van a notar, o lo que gasta dinero dentro del límite.",
@@ -654,7 +655,7 @@ export const company: Translated = {
         "account-health": {
           title: "Estado de las cuentas",
           detail:
-            "Todo lo que pueda dañar, bloquear o suspender una cuenta que se use en este espacio de trabajo.",
+            "Cerrar una cuenta usada en este espacio de trabajo o traspasarla a otra persona.",
         },
         "goal-conflict": {
           title: "Conflictos entre objetivos",
@@ -705,9 +706,9 @@ export const company: Translated = {
       saved: "Esta elección se guarda al momento, aparte del resto de la página.",
       choice: {
         workspace: "Espacio",
-        workspaceName: "Solo las computadoras del espacio de trabajo",
+        workspaceName: "En todas las computadoras del espacio de trabajo",
         workspaceFooter:
-          "Ningún Bot trabaja en la computadora de una persona. Las computadoras vinculadas y los demás lugares para ejecutar comandos siguen disponibles.",
+          "Los Bots trabajan en la computadora donde está Helpovi, en las computadoras vinculadas y en los demás lugares para ejecutar comandos. Nunca en el dispositivo de una persona.",
         one: "La suya",
         oneName: "Solo la suya propia",
         oneFooter:
@@ -748,7 +749,7 @@ export const company: Translated = {
       loadFailed: "No se pudo consultar qué se detendría.",
       inForce: "En este espacio de trabajo, los Bots solo trabajan en su propia computadora.",
       open: "Ver la regla",
-      held: "Tus Bots siguen trabajando solo en su propia computadora. La regla de este espacio de trabajo permite más, pero su Hermes aún tiene otra, puesta por otro Helpovi o de origen desconocido.",
+      held: "Tus Bots siguen trabajando solo en su propia computadora. La regla de este espacio de trabajo está desactivada, pero su Hermes aún tiene una, puesta por otro Helpovi o de origen desconocido.",
       heldAdvice:
         "Quítala solo si ningún otro espacio de trabajo la necesita. Si otro Helpovi todavía usa este Hermes, volverá a poner su regla la próxima vez que se inicie.",
       lift: "Quitar esa regla",
@@ -1944,6 +1945,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} partes cambiaron después o no estaban disponibles, así que quedaron como están.",
     someone: "Alguien",
+    throughAssistant: "{{name}} (a través de {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "quién decide",

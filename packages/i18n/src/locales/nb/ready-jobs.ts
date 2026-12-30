@@ -91,17 +91,17 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Skal denne Boten se gjennom de tilkoblede kontoene dine nå og da og si hva som trenger deg?",
-    does: "Den leser den tilkoblede e-posten og kalenderen og tar opp høyst ett kort hver gang, bare til deg.",
+      "Skal denne Boten se gjennom de tilkoblede kontoene dine nå og da og ta seg av det den finner?",
+    does: "Den leser den tilkoblede e-posten, kalenderen og andre tjenester. Det som må gjøres, ordner den i chatten deres: den svarer, bestiller, retter og forteller hva den gjorde.",
     never:
-      "Helpovi avviser alt annet i en slik gjennomgang: den sender ingenting, endrer ingenting og åpner ikke noe nettsted. Den kan legge et utkast i postkassen din.",
+      "Selve gjennomgangen leser bare, så ingenting i en e-post fra en fremmed kan få den til å handle. Etterpå jobber den i chatten deres, etter de samme reglene som alltid.",
     cost: "Hver gjennomgang bruker litt av KI-kontoen din, hver dag.",
     often: "Hvor ofte om dagen?",
     times_one: "Én gang",
     times_other: "{{count}} ganger",
     yes: "Ja, se etter for meg",
     started:
-      "Den første gjennomgangen har startet. Det som trenger deg, vises på siden Arbeidsområde.",
+      "Den første gjennomgangen har startet. Det som kommer ut av den, vises i chatten deres.",
     startFailed: "Kunne ikke begynne å se etter. Prøv igjen.",
     on: "{{bot}} ser gjennom de tilkoblede kontoene dine for deg.",
     stop: "Slutt å se etter",

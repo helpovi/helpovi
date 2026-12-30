@@ -54,6 +54,7 @@ export const palette: Translated = {
       models: "ai dienst sleutel aanbieder abonnement nadenken",
       notifications: "meldingen push geluiden berichten server uit",
       security: "inloggen wachtwoord toegangssleutel apparaten code",
+      assistants: "chatgpt claude cursor codex mcp koppelen connector extern ai",
       remoteAccess: "buiten adres internet tunnel domein telefoon",
       backups: "back-up terugzetten kopie herstel sleutel",
       memory: "onthouden honcho herinneren vergeten",

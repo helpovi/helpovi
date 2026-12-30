@@ -55,6 +55,7 @@ export const palette: Translated = {
       models: "ia service clé fournisseur abonnement réflexion",
       notifications: "alertes push son messages serveur éteint",
       security: "connexion mot de passe clé d’accès appareils code",
+      assistants: "chatgpt claude cursor codex mcp connecter connecteur externe ia assistant",
       remoteAccess: "extérieur adresse internet tunnel domaine téléphone",
       backups: "sauvegarde restaurer copie clé de récupération",
       memory: "retenir honcho se souvenir oublier",

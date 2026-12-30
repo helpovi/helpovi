@@ -93,16 +93,16 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Kas see Bot võiks aeg-ajalt sinu ühendatud kontod üle vaadata ja öelda, mis sind ootab?",
-    does: "Ta loeb ühendatud posti ja kalendrit ning tõstatab korraga kõige rohkem ühe kaardi, ainult sulle.",
+      "Kas see Bot võiks aeg-ajalt sinu ühendatud kontod üle vaadata ja leitu eest hoolitseda?",
+    does: "Ta loeb ühendatud posti, kalendrit ja muid teenuseid. Vajaliku ajab ta teie vestluses korda: vastab, broneerib, parandab ja ütleb, mida tegi.",
     never:
-      "Vaatamise ajal keeldub Helpovi kõigest muust: ta ei saada midagi, ei muuda midagi ega ava ühtegi veebilehte. Ta võib jätta sinu postkasti mustandi.",
+      "Ülevaatamine ise ainult loeb, nii et miski võõra e-kirjas ei saa teda tegutsema panna. Pärast töötab ta teie vestluses samade reeglite järgi nagu alati.",
     cost: "Iga vaatamine kasutab veidi sinu tehisaru kontot, iga päev.",
     often: "Mitu korda päevas?",
     times_one: "Üks kord",
     times_other: "{{count}} korda",
     yes: "Jah, vaata minu eest",
-    started: "Esimene vaatamine on alanud. Mis sind ootab, on näha lehel „Tööruum“.",
+    started: "Esimene ülevaatamine on alanud. Selle tulemus ilmub teie vestluses.",
     startFailed: "Vaatamist ei õnnestunud alustada. Proovi uuesti.",
     on: "{{bot}} vaatab sinu eest sinu ühendatud kontod üle.",
     stop: "Lõpeta vaatamine",

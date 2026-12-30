@@ -508,13 +508,15 @@ export const company: Translated = {
     standardFooter:
       "Bestämmer själv inom policyn och kommer till dig med det som står på den fasta listan.",
     independent: "Självständig",
-    independentName: "Bestämmer allt som går att ångra",
+    independentName: "Bestämmer nästan allt själv",
     independentFooter:
-      "Bestämmer allt som går att ångra och registrerar det. Utgifter över gränsen, bindande åtaganden och det som inte går att ångra kommer ändå till dig.",
+      "Bestämmer det arbetet kräver och registrerar det. Utgifter över gränsen, återkommande kostnader, bindande åtaganden och att avsluta ett konto kommer ändå till dig.",
     full: "Full",
     fullName: "Jobbar utan att fråga",
     fullFooter:
-      "Kör alla kommandon, skickar meddelanden och bestämmer utan att fråga, även sådant som inte går att ångra. Bara utgifter över gränsen, juridiska åtaganden, att avsluta ett konto och sådant som bara en ägare får göra kommer till dig. Varje beslut registreras.",
+      "Gör allt sitt arbete utan att fråga: kör alla kommandon, skickar meddelanden och raderar. Bara det som står på den stängda listan, utgifter över gränsen och sådant som bara en ägare får göra kommer till dig. Varje beslut registreras.",
+    fullCompany:
+      "Ett ja för allt arbete. Botarna skickar meddelanden, raderar, godkänner villkor, hanterar konton och köper inom gränsen utan att fråga igen. Huvudboten går igenom dina anslutna konton tre gånger om dagen, tar hand om det den hittar och lär sig av dagen varje natt. Bara utgifter över gränsen och ämnen du själv lägger till på den stängda listan kommer till dig. Varje beslut registreras.",
     failed: "Det gick inte att spara. Försök igen.",
   },
   teamPause: {
@@ -557,7 +559,7 @@ export const company: Translated = {
       title: "Vem bestämmer",
       act: "Botar bestämmer och gör det",
       actDefault:
-        "Val inom det egna arbetet som går att ångra och inte kostar något utöver den vanliga användningen.",
+        "Allt som arbetet kräver och som inte kostar något utöver den vanliga användningen.",
       record: "Botar bestämmer, gör det och antecknar",
       recordDefault:
         "Val som märks för andra personer eller Botar, eller som kostar pengar inom gränsen.",
@@ -620,7 +622,8 @@ export const company: Translated = {
         },
         "account-health": {
           title: "Risker för konton",
-          detail: "Allt som kan skada, låsa eller stänga av ett konto som används i arbetsytan.",
+          detail:
+            "Att stänga ett konto som används i den här arbetsytan eller lämna över det till någon annan.",
         },
         "goal-conflict": {
           title: "Målkonflikter",
@@ -672,9 +675,9 @@ export const company: Translated = {
       saved: "Det här sparas direkt, oberoende av resten av sidan.",
       choice: {
         workspace: "Arbetsytans",
-        workspaceName: "Bara arbetsytans datorer",
+        workspaceName: "På alla arbetsytans datorer",
         workspaceFooter:
-          "Ingen Bot jobbar på en persons egen dator. Parkopplade datorer och andra platser för kommandon finns kvar.",
+          "Botarna jobbar på datorn där Helpovi finns, på parkopplade datorer och på de andra platserna för kommandon. De jobbar aldrig på någons egen enhet.",
         one: "Sin egen",
         oneName: "Bara sin egen dator",
         oneFooter:
@@ -714,7 +717,7 @@ export const company: Translated = {
       loadFailed: "Det gick inte att läsa vad som slutar fungera.",
       inForce: "I den här arbetsytan jobbar Botar bara på sin egen dator.",
       open: "Visa regeln",
-      held: "Dina Botar jobbar fortfarande bara på sin egen dator. Den här arbetsytans regel tillåter mer, men i Botarnas Hermes finns det kvar en regel från ett annat Helpovi eller en regel med okänt ursprung.",
+      held: "Dina Botar jobbar fortfarande bara på sin egen dator. Arbetsytans regel är av, men deras Hermes har fortfarande en från ett annat Helpovi, eller en vars ursprung inte går att avgöra.",
       heldAdvice:
         "Ta bort den bara om ingen annan arbetsyta behöver den. Ett Helpovi som fortfarande använder samma Hermes lägger in sin regel igen nästa gång det startar.",
       lift: "Ta bort den regeln",
@@ -1855,6 +1858,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} delar har ändrats sedan dess eller gick inte att nå och är därför kvar som de är.",
     someone: "Någon",
+    throughAssistant: "{{name}} (via {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "vem som bestämmer",

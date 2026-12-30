@@ -248,6 +248,12 @@ export const chat: Translated = {
       goesOn: "{{name}} įvardijo kitą žingsnį ir sustojo. Netrukus tęs savarankiškai.",
       stopped: "Sustabdyta nebaigus.",
     },
+    unfinished: {
+      goesOn: "Dar ne viskas atlikta. {{name}} tęsia savarankiškai.",
+      stopped: "Dar ne viskas atlikta. {{name}} gali tęsti, kai pasakysite.",
+      gaveUp:
+        "{{name}} tęsė savarankiškai, bet toliau nepasistūmėjo. Paskutiniame atsakyme parašyta, ko trūksta.",
+    },
   },
   backup: {
     live: {
@@ -306,6 +312,12 @@ export const chat: Translated = {
   compactionCount_few: "Kad atsirastų vietos, apibendrintos {{count}} ankstesnės žinutės",
   compactionCount_many: "Kad atsirastų vietos, apibendrinta {{count}} ankstesnės žinutės",
   compactionCount_other: "Kad atsirastų vietos, apibendrinta {{count}} ankstesnių žinučių",
+  fresh: {
+    start: "Pradėti iš naujo",
+    line: "Pradėta iš naujo. {{name}} išsaugo savo atmintį, taisykles ir įgūdžius.",
+    busy: "Pradėti iš naujo galėsite, kai šis atsakymas bus baigtas.",
+    failed: "Nepavyko pradėti pokalbio iš naujo. Po akimirkos bandykite dar kartą.",
+  },
   wake: {
     helpers: "Pagalbininkai grįžo",
     command: "Terminalo komanda įvykdyta",
@@ -317,6 +329,7 @@ export const chat: Translated = {
     carry: "Tęsiamas nutrūkęs atsakymas",
     steps: "Baigėsi vieno atsakymo žingsniai",
     announced: "Tęsė savarankiškai",
+    unfinished: "Tęsė tai, ko trūko",
     wait: "Baigėsi laukimas šiame pokalbyje",
     mail: "Gautas laiškas",
     plan: "Sustojo visos plano dalys",
@@ -670,6 +683,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Pokalbio komandos",
+    new: "Pradėti iš naujo",
+    newHint: "Palikti ankstesnes žinutes; atmintis, taisyklės ir įgūdžiai lieka",
     goal: "Iškelti tikslą",
     goalHint: "Botas dirbs, kol bus pasiektas rezultatas",
     btw: "Trumpas klausimas",
@@ -1240,10 +1255,10 @@ export const chat: Translated = {
     full: "Kiek užpildytas pokalbis",
     fullValue: "Užpildyta {{percent}} %",
     fullHint:
-      "Kai pokalbis prisipildys, {{name}} apibendrins seniausias žinutes, kad atsirastų vietos.",
+      "Kai pokalbis prisipildo, {{name}} apibendrina seniausias žinutes, kad atsirastų vietos. Jei norite jas palikti, pradėkite iš naujo; atmintis, taisyklės ir įgūdžiai lieka.",
     summarize: "Apibendrinti dabar",
     summarizing: "Apibendrinama…",
-    summarizeBusy: "Apibendrinti galėsite, kai {{name}} baigs šį atsakymą.",
+    makeRoomBusy: "Tai galėsite padaryti, kai {{name}} baigs šį atsakymą.",
     summarizeFailed: "Nepavyko apibendrinti pokalbio. Netrukus bandykite dar kartą.",
     cost: "Išleista iki šiol",
     costUnknown: "Modelio paslauga nepraneša",

@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "Pomoćnici poslani",
     failed: "Pomoćnici nisu poslani",
   },
+  list: {
+    running: "Obrađuje listu",
+    done: "Lista obrađena",
+    failed: "Lista nije dovršena",
+  },
   plan: {
     running: "Planira",
     done: "Plan ažuriran",

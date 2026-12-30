@@ -234,6 +234,11 @@ export const chat: Translated = {
       goesOn: "{{name}} ቀጣዩን እርምጃ ጠቅሶ ቆሟል። ከትንሽ ጊዜ በኋላ በራሱ ይቀጥላል።",
       stopped: "ሳይጠናቀቅ ቆሟል።",
     },
+    unfinished: {
+      goesOn: "ሁሉም ገና አልተጠናቀቀም። {{name}} በራሱ ይቀጥላል።",
+      stopped: "ሁሉም ገና አልተጠናቀቀም። እርስዎ ሲሉ {{name}} መቀጠል ይችላል።",
+      gaveUp: "{{name}} በራሱ ቢቀጥልም ከዚያ በላይ አልተራመደም። የቀረው ነገር በመጨረሻው ምላሽ ላይ ተገልጿል።",
+    },
   },
   backup: {
     live: {
@@ -284,6 +289,12 @@ export const chat: Translated = {
   compaction: "ቦታ ለማስለቀቅ የቀደሙ መልዕክቶች ተጠቃለዋል",
   compactionCount_one: "ቦታ ለማስለቀቅ {{count}} የቀደመ መልዕክት ተጠቃሏል",
   compactionCount_other: "ቦታ ለማስለቀቅ {{count}} የቀደሙ መልዕክቶች ተጠቃለዋል",
+  fresh: {
+    start: "ከመጀመሪያ ጀምር",
+    line: "ከመጀመሪያ ተጀምሯል። የ{{name}} ትውስታ፣ ደንቦች እና ክህሎቶች እንዳሉ ይቆያሉ።",
+    busy: "ይህ ምላሽ ሲጠናቀቅ ከመጀመሪያ መጀመር ይችላሉ።",
+    failed: "ውይይቱን ከመጀመሪያ መጀመር አልተቻለም። ከትንሽ ጊዜ በኋላ እንደገና ይሞክሩ።",
+  },
   wake: {
     helpers: "ረዳቶቹ ተመልሰዋል",
     command: "አንድ ትዕዛዝ ተጠናቋል",
@@ -295,6 +306,7 @@ export const chat: Translated = {
     carry: "የቆመውን ምላሽ በመቀጠል ላይ",
     steps: "ለአንድ ምላሽ የተፈቀዱትን እርምጃዎች ጨርሷል",
     announced: "በራሱ ቀጥሏል",
+    unfinished: "የቀረውን ቀጥሏል",
     wait: "በዚህ ውይይት ውስጥ ያለ መጠበቅ አብቅቷል",
     mail: "ኢሜይል ደርሷል",
     plan: "ሁሉም የዕቅዱ ክፍሎች ቆመዋል",
@@ -619,6 +631,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "ትዕዛዞች",
+    new: "ከመጀመሪያ ጀምር",
+    newHint: "ቀደም ያሉ መልዕክቶችን ተው፤ ትውስታ፣ ደንቦች እና ክህሎቶች ይቆያሉ",
     goal: "ግብ አውጣ",
     goalHint: "እስኪጠናቀቅ ድረስ መሥራቱን ይቀጥላል",
     btw: "አጭር ጥያቄ",
@@ -1149,10 +1163,11 @@ export const chat: Translated = {
     thinking: "የማሰብ ደረጃ",
     full: "ውይይቱ የሞላው መጠን",
     fullValue: "{{percent}}% ሞልቷል",
-    fullHint: "ሲሞላ {{name}} ቦታ ለማስለቀቅ የመጀመሪያዎቹን መልዕክቶች ያጠቃልላል።",
+    fullHint:
+      "ሲሞላ {{name}} ቦታ ለማስለቀቅ የመጀመሪያዎቹን መልዕክቶች ያጠቃልላል። እነሱን ለመተው ከመጀመሪያ ይጀምሩ፤ የቦቱ ትውስታ፣ ደንቦች እና ክህሎቶች ይቆያሉ።",
     summarize: "አሁን አጠቃልል",
     summarizing: "በማጠቃለል ላይ…",
-    summarizeBusy: "{{name}} ይህን ምላሽ ሲጨርስ ማጠቃለል ይችላሉ።",
+    makeRoomBusy: "{{name}} ይህን ምላሽ ሲጨርስ ይህን ማድረግ ይችላሉ።",
     summarizeFailed: "ውይይቱን ማጠቃለል አልተቻለም። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።",
     cost: "እስካሁን ያለው ወጪ",
     costUnknown: "የሞዴሉ አገልግሎት አያሳውቅም",

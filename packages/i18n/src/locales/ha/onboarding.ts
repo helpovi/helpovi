@@ -67,6 +67,29 @@ export const onboarding: Translated = {
       body: "Zan faɗa wa Bot ɗina abin da nake so.",
     },
   },
+  mandate: {
+    title: "Shin Bots ɗinku su yi aiki ba tare da tambaya ba?",
+    body: "Eh guda ɗaya ya shafi duk aikinsu. Za ku iya canza shi a kowane lokaci a Wurin aiki, Manufar aiki.",
+    works: {
+      title: "Suna kammala aikin",
+      body: "Suna rubuta wa kwastomomi da masu kawo kaya, suna canzawa da goge bayanai, suna karɓar sharuɗɗa kuma suna kula da asusai.",
+    },
+    looks: {
+      title: "Suna ganin abin da ake buƙatar yi",
+      body: "Babban Bot yana duba asusanku da aka haɗa sau uku a rana kuma yana kula da abin da ya samu. Wannan yana amfani da kaɗan daga asusun AI ɗinku.",
+    },
+    learns: {
+      title: "Suna ƙara ƙwarewa",
+      body: "Kowane dare suna koyo daga ranar: abin da ya yi aiki, abin da kuka gyara.",
+    },
+    money: {
+      title: "Har zuwa $50 a kowane saye",
+      body: "Duk abin da ya fi tsada zai fara zuwa gare ku. Ana ajiye bayanin kowace shawara.",
+    },
+    yes: "Eh, su yi aiki ba tare da tambaya ba",
+    no: "A’a, a kawo mini masu muhimmanci",
+    failed: "An kasa ajiye amsarku. Ku zaɓa a Wurin aiki, Manufar aiki.",
+  },
   done: {
     title: "{{name}} na shirye",
     body: "Ku faɗa wa Bot ɗinku abin da kuke so ya fara taimaka muku da shi.",

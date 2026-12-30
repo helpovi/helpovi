@@ -30,6 +30,7 @@ export const settings: Translated = {
     models: "Modèles",
     notifications: "Notifications",
     security: "Sécurité",
+    assistants: "Assistants IA",
     remoteAccess: "Accès à distance",
     backups: "Sauvegardes",
     memory: "Mémoire",
@@ -1008,6 +1009,34 @@ export const settings: Translated = {
     done: "Compris",
     open: "Ouvrir",
     notes: {
+      oneYes: {
+        title: "Un seul oui pour tout le travail",
+        body: "Avec l’accès total pour l’espace de travail, les Bots envoient des messages, modifient des enregistrements et achètent dans votre plafond sans redemander. Vous l’accordez une fois dans Règles d’autonomie.",
+      },
+      findsAndSettles: {
+        title: "Votre Bot principal s’occupe de ce qu’il trouve",
+        body: "Avec l’accès total, il parcourt vos comptes connectés trois fois par jour, règle ce qui doit l’être et vous le dit dans votre discussion.",
+      },
+      untilDone: {
+        title: "Les Bots continuent jusqu’au bout",
+        body: "Pour un travail en plusieurs étapes, un Bot continue sans qu’on le demande jusqu’à ce que tout soit fini. Plus besoin d’écrire « continue ».",
+      },
+      wholeLists: {
+        title: "De longues listes en une fois",
+        body: "Un Bot peut répondre, modifier ou rédiger pour chaque ligne d’une longue liste, sans traiter deux fois la même.",
+      },
+      outsideAssistants: {
+        title: "Utilisez Helpovi depuis ChatGPT ou Claude",
+        body: "Connectez un assistant IA que vous utilisez déjà. Il travaille ici avec vos droits, et vous pouvez le déconnecter à tout moment.",
+      },
+      freshChat: {
+        title: "Repartir de zéro dans une discussion",
+        body: "Écrivez /new pour laisser de côté les anciens messages. Vous pouvez toujours les lire, et le Bot garde sa mémoire, ses règles et ses compétences.",
+      },
+      workspaceComputers: {
+        title: "Les Bots travaillent uniquement sur les ordinateurs de l’espace de travail",
+        body: "Ils utilisent pleinement les ordinateurs sur lesquels Helpovi fonctionne et ne travaillent jamais sur votre propre téléphone ou ordinateur. Vous vous en servez pour écrire et voir les résultats.",
+      },
       mainBotEquips: {
         title: "Votre Bot principal équipe les autres Bots",
         body: "Il leur donne les outils et les autorisations dont leur travail a besoin sans vous demander, puis vous prévient. Pour décider vous-même, baissez le niveau du Bot principal sur sa page.",

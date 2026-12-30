@@ -55,6 +55,7 @@ export const palette: Translated = {
       models: "ai intleacht shaorga seirbhís eochair soláthraí síntiús smaointeoireacht",
       notifications: "fógraí foláirimh push fuaim teachtaireachtaí freastalaí múchta",
       security: "logáil isteach pasfhocal paseochair gléasanna cód",
+      assistants: "chatgpt claude cursor codex mcp ceangail ceangal nascóir cúntóir seachtrach ai",
       remoteAccess: "lasmuigh seoladh idirlíon tollán fearann guthán",
       backups: "cúltaca athchóirigh cóip eochair athshlánaithe",
       memory: "cuimhnigh honcho meabhraigh dearmad",

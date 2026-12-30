@@ -101,10 +101,10 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Trid li dan il-Bot jara minn żmien għal żmien il-kontijiet konnessi tiegħek u jgħidlek x’għandu bżonnok?",
-    does: "Jaqra l-emails u l-kalendarju konnessi u kull darba joħroġ mhux iktar minn karta waħda, għalik biss.",
+      "Trid li dan il-Bot iħares kultant lejn il-kontijiet konnessi tiegħek u jieħu ħsieb dak li jsib?",
+    does: "Jaqra l-email, il-kalendarju u servizzi konnessi oħra. Dak li hemm x’isir isolvih fiċ-chat tiegħek: jirrispondi, jibbukkja, jikkoreġi u jgħidlek x’għamel.",
     never:
-      "F’din il-ħarsa Helpovi jirrifjuta kull ħaġa oħra: ma jintbagħat xejn, ma jinbidel xejn u ma jinfetaħ l-ebda sit web. Jista’ jħalli abbozz fil-kaxxa tal-email tiegħek.",
+      "Waqt li jħares jaqra biss, u għalhekk xejn li tgħid il-posta ta’ persuna li ma tafhiex ma jista’ jġiegħlu jaġixxi. Wara jaħdem fiċ-chat tiegħek, bl-istess regoli ta’ dejjem.",
     cost: "Kull ħarsa tuża ftit mill-kont tal-AI tiegħek, kuljum.",
     often: "Kemm-il darba kuljum?",
     times_one: "Darba",
@@ -113,7 +113,7 @@ export const readyJobs: Translated = {
     times_many: "{{count}}-il darba",
     times_other: "{{count}} darba",
     yes: "Iva, ara għalija",
-    started: "Bdiet l-ewwel ħarsa. Dak li għandu bżonnok jidher fil-paġna Spazju tax-xogħol.",
+    started: "L-ewwel ħarsa bdiet. Dak li joħroġ minnha jidher fiċ-chat tiegħek.",
     startFailed: "Ma bdiex. Erġa’ pprova.",
     on: "Il-Bot {{bot}} jara l-kontijiet konnessi tiegħek għalik.",
     stop: "Waqqaf il-ħarsiet",

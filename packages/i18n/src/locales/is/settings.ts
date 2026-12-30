@@ -29,6 +29,7 @@ export const settings: Translated = {
     models: "Líkön",
     notifications: "Tilkynningar",
     security: "Öryggi",
+    assistants: "Gervigreindaraðstoðarmenn",
     remoteAccess: "Fjaraðgangur",
     backups: "Öryggisafrit",
     memory: "Minni",
@@ -967,6 +968,34 @@ export const settings: Translated = {
     done: "Ég skil",
     open: "Opna",
     notes: {
+      oneYes: {
+        title: "Eitt já fyrir alla vinnuna",
+        body: "Með fullum aðgangi fyrir vinnusvæðið senda Bottar skilaboð, breyta færslum og kaupa innan hámarksins án þess að spyrja aftur. Þú veitir hann einu sinni undir „Starfsstefna“.",
+      },
+      findsAndSettles: {
+        title: "Aðalbottinn þinn sinnir því sem hann finnur",
+        body: "Með fullum aðgangi lítur hann yfir tengdu reikningana þína þrisvar á dag, afgreiðir það sem þarf að gera og segir þér frá því í spjalli ykkar.",
+      },
+      untilDone: {
+        title: "Bottar halda áfram þar til verkinu er lokið",
+        body: "Í vinnu með mörgum skrefum heldur Botti áfram af sjálfsdáðum þar til allt er búið. Þú þarft ekki lengur að skrifa „haltu áfram“.",
+      },
+      wholeLists: {
+        title: "Langir listar í einni lotu",
+        body: "Botti getur svarað, breytt eða skrifað eitthvað fyrir hverja línu í löngum lista og tekur enga línu tvisvar.",
+      },
+      outsideAssistants: {
+        title: "Notaðu Helpovi úr ChatGPT eða Claude",
+        body: "Tengdu gervigreindaraðstoðarmann sem þú notar nú þegar. Hann vinnur hér með þínum réttindum og þú getur aftengt hann hvenær sem er.",
+      },
+      freshChat: {
+        title: "Byrjaðu spjall upp á nýtt",
+        body: "Skrifaðu /new til að skilja eldri skilaboðin eftir. Þú getur enn lesið þau og Bottinn heldur minni sínu, reglum og færni.",
+      },
+      workspaceComputers: {
+        title: "Bottar vinna aðeins í tölvum vinnusvæðisins",
+        body: "Þeir hafa fullan aðgang að tölvunum sem Helpovi keyrir á og vinna aldrei í þínum eigin síma eða tölvu. Þau notarðu til að skrifa og sjá niðurstöður.",
+      },
       mainBotEquips: {
         title: "Aðalbottinn útbýr hina Bottana",
         body: "Hann gefur þeim þau verkfæri og heimildir sem vinnan þarf án þess að spyrja þig og lætur vita eftir á. Ef þú vilt ákveða þetta, lækkaðu stig aðalbottans á síðu hans.",

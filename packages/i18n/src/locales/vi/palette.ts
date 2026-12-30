@@ -54,6 +54,8 @@ export const palette: Translated = {
       models: "dịch vụ ai khóa nhà cung cấp gói đăng ký suy nghĩ",
       notifications: "cảnh báo thông báo đẩy âm thanh tin nhắn máy chủ tắt",
       security: "đăng nhập mật khẩu khóa truy cập thiết bị mã",
+      assistants:
+        "chatgpt claude cursor codex mcp kết nối trình kết nối bên ngoài AI trí tuệ nhân tạo trợ lý assistant",
       remoteAccess: "bên ngoài địa chỉ internet tunnel tên miền điện thoại",
       backups: "sao lưu khôi phục sao chép khóa khôi phục",
       memory: "nhớ honcho nhớ lại quên",

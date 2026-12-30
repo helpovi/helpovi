@@ -96,18 +96,17 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Vuoi che questo Bot guardi ogni tanto i tuoi account collegati e ti dica cosa richiede la tua attenzione?",
-    does: "Legge l’email e il calendario collegati e propone al massimo una scheda per volta, solo per te.",
+      "Vuoi che questo Bot controlli ogni tanto i tuoi account collegati e si occupi di ciò che trova?",
+    does: "Legge l’email, il calendario e gli altri servizi collegati. Ciò che va fatto lo sistema nella tua chat: risponde, prenota, corregge e ti dice cosa ha fatto.",
     never:
-      "In un controllo Helpovi rifiuta tutto il resto: non invia nulla, non cambia nulla e non apre siti web. Può lasciare una bozza nella tua casella.",
+      "Il controllo in sé legge soltanto, quindi nulla di ciò che scrive un’email di uno sconosciuto può farlo agire. Poi lavora nella tua chat, con le solite regole.",
     cost: "Ogni controllo usa un po’ del tuo account IA, ogni giorno.",
     often: "Quante volte al giorno?",
     times_one: "Una volta",
     times_many: "{{count}} di volte",
     times_other: "{{count}} volte",
     yes: "Sì, guarda per me",
-    started:
-      "Il primo controllo è iniziato. Ciò che richiede la tua attenzione compare nella pagina Spazio di lavoro.",
+    started: "Il primo controllo è iniziato. Il risultato compare nella tua chat.",
     startFailed: "Impossibile iniziare a guardare. Riprova.",
     on: "{{bot}} guarda i tuoi account collegati per te.",
     stop: "Smetti di guardare",

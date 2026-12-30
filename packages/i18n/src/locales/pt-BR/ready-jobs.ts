@@ -96,18 +96,17 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Este Bot deve olhar suas contas conectadas de vez em quando e dizer o que precisa de você?",
-    does: "Ele lê os e-mails e a agenda conectados e traz no máximo um cartão por vez, só para você.",
+      "Este Bot deve olhar suas contas conectadas de vez em quando e cuidar do que encontrar?",
+    does: "Ele lê os e-mails, a agenda e os outros serviços conectados. O que precisa ser feito ele resolve na sua conversa: responde, marca, corrige e conta a você o que fez.",
     never:
-      "O Helpovi recusa todo o resto em uma olhada: nada é enviado, nada é alterado e nenhum site é aberto. Ele pode deixar um rascunho na sua caixa de correio.",
+      "A olhada em si só lê, então nada que o e-mail de um estranho diga pode fazer o Bot agir. Depois ele trabalha na sua conversa, com as mesmas regras de sempre.",
     cost: "Cada olhada usa um pouco da sua conta de IA, todos os dias.",
     often: "Quantas vezes por dia?",
     times_one: "{{count}} vez",
     times_many: "{{count}} de vezes",
     times_other: "{{count}} vezes",
     yes: "Sim, olhe para mim",
-    started:
-      "A primeira olhada começou. O que precisa de você aparece na página Espaço de trabalho.",
+    started: "A primeira olhada começou. O resultado aparece na sua conversa.",
     startFailed: "Não foi possível começar a olhar. Tente de novo.",
     on: "{{bot}} olha suas contas conectadas para você.",
     stop: "Parar de olhar",

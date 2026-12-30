@@ -55,6 +55,7 @@ export const palette: Translated = {
       models: "ai szolgáltatás kulcs szolgáltató előfizetés gondolkodás",
       notifications: "riasztás push hang üzenet szerver kikapcsolva",
       security: "bejelentkezés jelszó azonosítókulcs készülék kód",
+      assistants: "chatgpt claude cursor codex mcp csatlakoztatás összekötő külső ai asszisztens",
       remoteAccess: "külső cím internet alagút domain telefon",
       backups: "biztonsági mentés visszaállítás másolat helyreállítási kulcs",
       memory: "emlékezés honcho felidézés elfelejtés",

@@ -29,6 +29,7 @@ export const settings: Translated = {
     models: "Modeli",
     notifications: "Obavijesti",
     security: "Sigurnost",
+    assistants: "AI asistenti",
     remoteAccess: "Udaljeni pristup",
     backups: "Sigurnosne kopije",
     memory: "Memorija",
@@ -981,6 +982,34 @@ export const settings: Translated = {
     done: "Razumijem",
     open: "Otvori",
     notes: {
+      oneYes: {
+        title: "Jedno odobrenje za sav posao",
+        body: "Uz puni pristup za radni prostor Botovi šalju poruke, mijenjaju zapise i kupuju unutar vašeg limita bez ponovnog pitanja. Dajete ga jednom na stranici Ovlasti Botova.",
+      },
+      findsAndSettles: {
+        title: "Glavni Bot pobrine se za ono što nađe",
+        body: "Uz puni pristup triput dnevno pregleda vaše povezane račune, riješi što treba i javi vam u razgovoru.",
+      },
+      untilDone: {
+        title: "Botovi rade dok posao nije gotov",
+        body: "U poslu s više koraka Bot sam nastavlja dok sve nije gotovo. Više ne morate pisati „nastavi”.",
+      },
+      wholeLists: {
+        title: "Dugi popisi odjednom",
+        body: "Bot može za svaki redak dugog popisa odgovoriti, nešto promijeniti ili napisati, i nijedan redak ne radi dvaput.",
+      },
+      outsideAssistants: {
+        title: "Helpovi iz ChatGPT-ja ili Claudea",
+        body: "Povežite AI asistenta kojeg već koristite. Ovdje radi s vašim pravima, a vezu možete prekinuti kad god želite.",
+      },
+      freshChat: {
+        title: "Razgovor ispočetka",
+        body: "Napišite /new i ostavite ranije poruke iza sebe. I dalje ih možete čitati, a Bot zadržava memoriju, pravila i vještine.",
+      },
+      workspaceComputers: {
+        title: "Botovi rade samo na računalima radnog prostora",
+        body: "Računala na kojima radi Helpovi koriste u potpunosti, a na vašem mobitelu ili računalu nikad ne rade. S njih pišete i gledate rezultate.",
+      },
       mainBotEquips: {
         title: "Glavni Bot oprema ostale Botove",
         body: "Alate i prava koja im trebaju za rad daje bez pitanja, a zatim vas obavijesti. Ako želite sami odlučivati, na stranici glavnog Bota smanjite koliko daleko odlučuje sam.",

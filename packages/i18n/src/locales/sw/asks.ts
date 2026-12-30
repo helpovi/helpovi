@@ -127,6 +127,7 @@ export const asks: Translated = {
     on: "Imewashwa",
     off: "Imezimwa",
     spendLimit: "Kiasi cha pesa anachoweza kutumia Bot kwa uamuzi mmoja bila kuuliza",
+    fullAccess: "Bot wafanye kazi bila kuuliza",
     apply: "Weka mipangilio",
     applied: "Mipangilio imewekwa",
     appliedLine: "{{name}} ataifuata kuanzia sasa.",

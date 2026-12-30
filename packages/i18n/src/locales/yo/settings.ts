@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "Módẹ́lì",
     notifications: "Ìfitónilétí",
     security: "Ààbò",
+    assistants: "Àwọn olùrànlọ́wọ́ AI",
     remoteAccess: "Ìwọlé láti òkèèrè",
     backups: "Ẹ̀dà ìpamọ́",
     memory: "Ìrántí",
@@ -951,6 +952,34 @@ export const settings: Translated = {
     done: "Ó yé mi",
     open: "Ṣí i",
     notes: {
+      oneYes: {
+        title: "Bẹ́ẹ̀ ni kan fún gbogbo iṣẹ́",
+        body: "Pẹ̀lú àyè kíkún fún ibi iṣẹ́, àwọn Bot ń fi àtẹ̀jíṣẹ́ ránṣẹ́, ń yí àkọsílẹ̀ padà, wọ́n sì ń rà nǹkan láàárín ààlà rẹ láìbéèrè mọ́. O máa fúnni ní i lẹ́ẹ̀kan ní Ìlànà ìṣàkóso.",
+      },
+      findsAndSettles: {
+        title: "Bot gbòógì rẹ ń bójú tó ohun tó rí",
+        body: "Pẹ̀lú àyè kíkún, ó ń wo àwọn àkáǹtì rẹ tó so pọ̀ ní ìgbà mẹ́ta lójúmọ́, ó ń yanjú ohun tó yẹ ní ṣíṣe, ó sì ń sọ fún ọ nínú ìtàkùrọ̀sọ rẹ.",
+      },
+      untilDone: {
+        title: "Bot ń bá a lọ títí iṣẹ́ á fi parí",
+        body: "Nínú iṣẹ́ tó ní ìgbésẹ̀ púpọ̀, Bot máa ń bá a lọ fúnra rẹ̀ títí gbogbo rẹ̀ á fi parí. O kò nílò láti kọ “tẹ̀síwájú” mọ́.",
+      },
+      wholeLists: {
+        title: "Àtòjọ gígùn lẹ́ẹ̀kan ṣoṣo",
+        body: "Bot lè dáhùn, yí padà tàbí kọ ohun kan fún gbogbo ìlà àtòjọ gígùn, kì í sì í ṣe ìlà kankan lẹ́ẹ̀mejì.",
+      },
+      outsideAssistants: {
+        title: "Lo Helpovi láti inú ChatGPT tàbí Claude",
+        body: "So olùrànlọ́wọ́ AI tí o ti ń lò pọ̀. Ó ń ṣiṣẹ́ níbí pẹ̀lú ẹ̀tọ́ rẹ, o sì lè já ìsopọ̀ rẹ̀ nígbàkígbà.",
+      },
+      freshChat: {
+        title: "Bẹ̀rẹ̀ ìtàkùrọ̀sọ lákọ̀tun",
+        body: "Kọ /new láti fi àwọn àtẹ̀jíṣẹ́ àtijọ́ sílẹ̀ sẹ́yìn. O ṣì lè kà wọ́n, Bot náà sì ṣì ní ìrántí, òfin àti ìmọ̀ iṣẹ́ rẹ̀.",
+      },
+      workspaceComputers: {
+        title: "Bot ń ṣiṣẹ́ lórí àwọn kọ̀ǹpútà ibi iṣẹ́ nìkan",
+        body: "Wọ́n ní ìlò kíkún lórí àwọn kọ̀ǹpútà tí Helpovi ń ṣiṣẹ́ lé, wọn kì í sì ṣiṣẹ́ lórí fóònù tàbí kọ̀ǹpútà tìrẹ rárá. Ìwọ ń lo àwọn yẹn láti kọ̀wé àti láti rí àbájáde.",
+      },
       mainBotEquips: {
         title: "Bot gbòógì rẹ ń pèsè irinṣẹ́ fún àwọn Bot yòókù",
         body: "Ó ń fún wọn ní irinṣẹ́ àti ìyọ̀ǹda tí iṣẹ́ wọn nílò láìbéèrè lọ́wọ́ rẹ, á sì sọ fún ọ lẹ́yìn náà. Láti pinnu fúnra rẹ, dín ipele Bot gbòógì kù lórí ojú ìwé rẹ̀.",

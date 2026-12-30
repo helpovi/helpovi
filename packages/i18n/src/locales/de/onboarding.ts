@@ -68,6 +68,30 @@ export const onboarding: Translated = {
       body: "Meinem Bot erzählen, was ich vorhabe.",
     },
   },
+  mandate: {
+    title: "Sollen deine Bots arbeiten, ohne zu fragen?",
+    body: "Ein Ja gilt für ihre ganze Arbeit. Du kannst es jederzeit unter Workspace > Richtlinien ändern.",
+    works: {
+      title: "Sie bringen die Arbeit zu Ende",
+      body: "Sie schreiben an Kunden und Lieferanten, ändern und löschen Einträge, akzeptieren Bedingungen und verwalten Konten.",
+    },
+    looks: {
+      title: "Sie sehen, was zu tun ist",
+      body: "Der Haupt-Bot sieht dreimal am Tag deine verbundenen Konten durch und kümmert sich um das, was er findet. Das nutzt ein wenig von deinem KI-Konto.",
+    },
+    learns: {
+      title: "Sie werden besser",
+      body: "Jede Nacht lernen sie aus dem Tag: was geklappt hat und was du korrigiert hast.",
+    },
+    money: {
+      title: "Bis 50 $ pro Kauf",
+      body: "Alles Teurere kommt zuerst zu dir. Jede Entscheidung wird festgehalten.",
+    },
+    yes: "Ja, ohne zu fragen arbeiten",
+    no: "Nein, bring mir das Wichtige",
+    failed:
+      "Deine Antwort konnte nicht gespeichert werden. Wähle sie unter Workspace > Richtlinien.",
+  },
   done: {
     title: "{{name}} ist bereit",
     body: "Erzähl deinem Bot, wobei du zuerst Hilfe möchtest.",

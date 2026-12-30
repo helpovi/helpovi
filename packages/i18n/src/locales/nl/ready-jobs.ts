@@ -96,17 +96,16 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Moet deze Bot af en toe door je gekoppelde accounts kijken en zeggen wat je aandacht vraagt?",
-    does: "Leest de gekoppelde e-mail en agenda en kaart hooguit één ding per keer aan, alleen voor jou.",
+      "Moet deze Bot af en toe door je gekoppelde accounts kijken en oppakken wat daar ligt?",
+    does: "Leest de gekoppelde e-mail, agenda en andere diensten. Wat moet gebeuren, regelt de Bot in jullie chat: antwoorden, boeken, corrigeren en je vertellen wat er is gedaan.",
     never:
-      "Helpovi weigert al het andere bij een controle: er wordt niets verstuurd, niets gewijzigd en geen website geopend. Er kan wel een concept in je postvak worden gezet.",
+      "Bij de controle zelf wordt alleen gelezen, dus niets in een e-mail van een onbekende kan de Bot tot actie aanzetten. Daarna werkt die in jullie chat, volgens dezelfde regels als altijd.",
     cost: "Elke controle gebruikt elke dag een beetje van je AI-account.",
     often: "Hoe vaak per dag?",
     times_one: "Eén keer",
     times_other: "{{count}} keer",
     yes: "Ja, kijk voor me",
-    started:
-      "De eerste controle is begonnen. Wat je aandacht vraagt staat op de pagina Werkruimte.",
+    started: "De eerste controle is begonnen. Wat eruit komt, zie je in jullie chat.",
     startFailed: "Beginnen met kijken is niet gelukt. Probeer het opnieuw.",
     on: "{{bot}} kijkt voor je door je gekoppelde accounts.",
     stop: "Stoppen met kijken",

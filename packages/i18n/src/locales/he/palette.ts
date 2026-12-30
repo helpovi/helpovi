@@ -54,6 +54,7 @@ export const palette: Translated = {
       models: "בינה מלאכותית ai שירות מפתח ספק מינוי חשיבה מודל",
       notifications: "התראה התראות דחיפה צליל הודעה הודעות שרת כבוי",
       security: "כניסה סיסמה מפתח גישה מכשיר קוד אבטחה",
+      assistants: "chatgpt claude cursor codex mcp חיבור לחבר מחבר חיצוני בינה מלאכותית עוזר AI",
       remoteAccess: "חוץ כתובת אינטרנט מנהרה דומיין טלפון",
       backups: "גיבוי שחזור עותק מפתח",
       memory: "זיכרון honcho שליפה שכחה",

@@ -125,6 +125,7 @@ export const asks: Translated = {
     on: "Zapnuto",
     off: "Vypnuto",
     spendLimit: "Kolik může Bot utratit za jedno rozhodnutí bez ptaní",
+    fullAccess: "Boti pracují bez ptaní",
     apply: "Použít",
     applied: "Nastavení použito",
     appliedLine: "{{name}} se jím bude od teď řídit.",

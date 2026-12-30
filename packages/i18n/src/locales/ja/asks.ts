@@ -127,6 +127,7 @@ export const asks: Translated = {
     on: "オン",
     off: "オフ",
     spendLimit: "ボットが1件の決定につき確認なしで使える金額",
+    fullAccess: "ボットが確認せずに作業する",
     apply: "適用",
     applied: "設定を適用しました",
     appliedLine: "{{name}}は今後、この設定に沿って仕事をします。",

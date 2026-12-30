@@ -57,6 +57,8 @@ export const palette: Translated = {
       models: "AI सेवा कुंजी प्रोवाइडर सब्सक्रिप्शन सोचना ai service key provider subscription thinking",
       notifications: "अलर्ट पुश आवाज़ मैसेज सर्वर बंद alerts push sound messages server off",
       security: "साइन इन पासवर्ड पासकी डिवाइस कोड sign-in password passkey devices code",
+      assistants:
+        "chatgpt claude cursor codex mcp कनेक्ट जोड़ें कनेक्टर बाहरी AI असिस्टेंट सहायक connect connector",
       remoteAccess: "बाहर पता इंटरनेट टनल डोमेन फ़ोन outside address internet tunnel domain phone",
       backups: "बैकअप रीस्टोर कॉपी रिकवरी कुंजी backup restore copy recovery key",
       memory: "याद honcho याद करना भूलना remember honcho recall forget",

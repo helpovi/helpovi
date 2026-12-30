@@ -67,6 +67,29 @@ export const onboarding: Translated = {
       body: "Reći ću Botu šta imam na umu.",
     },
   },
+  mandate: {
+    title: "Trebaju li vaši Botovi raditi bez pitanja?",
+    body: "Jedno odobrenje važi za sav njihov posao. Možete ga promijeniti kad god želite na stranici Radni prostor > Ovlaštenja Botova.",
+    works: {
+      title: "Završe posao",
+      body: "Pišu kupcima i dobavljačima, mijenjaju i brišu zapise, prihvataju uslove i upravljaju računima.",
+    },
+    looks: {
+      title: "Vide šta treba uraditi",
+      body: "Glavni Bot tri puta dnevno pregleda vaše povezane račune i pobrine se za ono što nađe. Pritom troši malo vašeg AI računa.",
+    },
+    learns: {
+      title: "Postaju bolji",
+      body: "Svake noći uče iz proteklog dana: šta je uspjelo i šta ste ispravili.",
+    },
+    money: {
+      title: "Do 50 USD po kupovini",
+      body: "Sve skuplje prvo dolazi vama. Svaka odluka ostaje zabilježena.",
+    },
+    yes: "Da, radite bez pitanja",
+    no: "Ne, važne stvari donesite meni",
+    failed: "Odgovor nije sačuvan. Odaberite ga na stranici Radni prostor > Ovlaštenja Botova.",
+  },
   done: {
     title: "Bot {{name}} je spreman",
     body: "Recite Botu u čemu vam prvo treba pomoć.",

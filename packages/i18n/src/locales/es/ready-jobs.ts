@@ -96,18 +96,17 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "¿Quieres que este Bot revise de vez en cuando tus cuentas conectadas y te diga qué te necesita?",
-    does: "Lee el correo y el calendario conectados y abre como máximo una tarjeta cada vez, solo para ti.",
+      "¿Quieres que este Bot revise de vez en cuando tus cuentas conectadas y se ocupe de lo que encuentre?",
+    does: "Lee el correo, el calendario y los demás servicios conectados. Lo que hay que hacer lo resuelve en tu chat: responde, reserva, corrige y te cuenta lo que hizo.",
     never:
-      "Helpovi rechaza todo lo demás durante una revisión: no envía nada, no cambia nada ni abre ningún sitio web. Puede dejar un borrador en tu buzón.",
+      "La revisión en sí solo lee, así que nada de lo que diga el correo de un desconocido puede hacer que actúe. Después trabaja en tu chat, con las mismas reglas de siempre.",
     cost: "Cada revisión usa un poco de tu cuenta de IA, todos los días.",
     often: "¿Cuántas veces al día?",
     times_one: "Una vez",
     times_many: "{{count}} de veces",
     times_other: "{{count}} veces",
     yes: "Sí, revisa por mí",
-    started:
-      "Empezó la primera revisión. Lo que te necesita aparece en la página Espacio de trabajo.",
+    started: "Empezó la primera revisión. Lo que resulte aparece en tu chat.",
     startFailed: "No se pudo empezar a revisar. Inténtalo de nuevo.",
     on: "{{bot}} revisa tus cuentas conectadas para ti.",
     stop: "Dejar de revisar",

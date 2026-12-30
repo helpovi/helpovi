@@ -54,6 +54,8 @@ export const palette: Translated = {
       models: "huduma ya akili bandia ufunguo usajili kufikiria ai",
       notifications: "arifa tahadhari sauti jumbe push seva imezimwa notifications",
       security: "kuingia nenosiri password ufunguo wa siri vifaa msimbo",
+      assistants:
+        "chatgpt claude cursor codex mcp unganisha kiunganishi msaidizi wa nje akili bandia ai",
       remoteAccess: "nje anwani intaneti tunnel kikoa simu",
       backups: "nakala rudufu rejesha backup ufunguo wa kurejesha",
       memory: "kumbuka honcho kumbukumbu sahau",

@@ -563,13 +563,15 @@ export const company: Translated = {
     standardName: "Riadi sa zásadami fungovania",
     standardFooter: "Rozhoduje sám v rámci zásad fungovania a vám prináša svoj uzavretý zoznam.",
     independent: "Samostatný",
-    independentName: "Rozhoduje o všetkom, čo sa dá vrátiť späť",
+    independentName: "Takmer o všetkom rozhoduje sám",
     independentFooter:
-      "Rozhoduje o všetkom, čo sa dá vrátiť späť, a zaznamenáva to. Výdavky nad limit, záväzné sľuby a to, čo sa vrátiť nedá, stále prídu k vám.",
+      "Rozhoduje o tom, čo práca vyžaduje, a zapisuje to. Peniaze nad limit, opakované náklady, záväzné sľuby a zrušenie účtu stále prídu k vám.",
     full: "Plný",
     fullName: "Pracuje bez pýtania",
     fullFooter:
-      "Spúšťa všetky príkazy, posiela správy a rozhoduje bez pýtania, aj o tom, čo sa nedá vrátiť späť. K vám prídu len výdavky nad limit, právne záväzky, zrušenie účtu a to, čo smie len vlastník. Každé rozhodnutie ostáva zaznamenané.",
+      "Robí všetku prácu bez pýtania: spúšťa všetky príkazy, posiela správy a odstraňuje. K vám príde len to, čo je na uzavretom zozname, peniaze nad limit a to, čo smie iba vlastník. Každé rozhodnutie ostáva zaznamenané.",
+    fullCompany:
+      "Jeden súhlas na všetku prácu. Boty posielajú správy, odstraňujú, prijímajú podmienky, spravujú účty a nakupujú do limitu bez ďalšieho pýtania. Hlavný Bot trikrát denne prejde vaše prepojené účty, postará sa o to, čo nájde, a každú noc sa z dňa poučí. K vám prídu len peniaze nad limit a témy, ktoré na uzavretý zoznam pridáte sami. Každé rozhodnutie ostáva zaznamenané.",
     failed: "Nepodarilo sa uložiť. Skúste to znova.",
   },
   teamPause: {
@@ -611,8 +613,7 @@ export const company: Translated = {
     levels: {
       title: "Kto rozhoduje",
       act: "Boty rozhodnú a urobia to",
-      actDefault:
-        "Voľby v rámci vlastnej práce, ktoré sa dajú vrátiť späť a nestoja nič nad rámec bežného využitia.",
+      actDefault: "Všetko, čo ich práca vyžaduje a čo nestojí nič nad bežné využitie.",
       record: "Boty rozhodnú, urobia to a zaznamenajú",
       recordDefault:
         "Voľby, ktoré si všimnú iní ľudia alebo Boty, alebo ktoré míňajú peniaze v rámci limitu.",
@@ -679,7 +680,7 @@ export const company: Translated = {
         "account-health": {
           title: "Stav účtov",
           detail:
-            "Čokoľvek, čo by mohlo poškodiť, zablokovať alebo pozastaviť účet používaný v tomto pracovnom priestore.",
+            "Zrušenie účtu používaného v tomto pracovnom priestore alebo jeho odovzdanie niekomu inému.",
         },
         "goal-conflict": {
           title: "Konflikty cieľov",
@@ -731,9 +732,9 @@ export const company: Translated = {
       saved: "Ukladá sa to hneď, nezávisle od zvyšku stránky.",
       choice: {
         workspace: "Priestor",
-        workspaceName: "Iba na počítačoch pracovného priestoru",
+        workspaceName: "Na všetkých počítačoch pracovného priestoru",
         workspaceFooter:
-          "Žiadny Bot nebude pracovať na počítačoch ľudí. Spárované počítače a ďalšie miesta na spúšťanie príkazov ostávajú.",
+          "Boty pracujú na počítači, kde beží Helpovi, na spárovaných počítačoch a na ďalších miestach na spúšťanie príkazov. Na vlastnom zariadení človeka nepracujú nikdy.",
         one: "Iba vlastný",
         oneName: "Iba na vlastnom počítači Bota",
         oneFooter:
@@ -777,7 +778,7 @@ export const company: Translated = {
       loadFailed: "Nepodarilo sa zistiť, čo by sa zastavilo.",
       inForce: "V tomto pracovnom priestore pracujú Boty iba na vlastnom počítači.",
       open: "Zobraziť pravidlo",
-      held: "Vaše Boty ďalej pracujú iba na vlastnom počítači. Pravidlo tohto pracovného priestoru povoľuje viac, ale v ich Hermese ešte platí pravidlo z iného Helpovi alebo pravidlo neznámeho pôvodu.",
+      held: "Vaše Boty stále pracujú iba na vlastnom počítači. Pravidlo tohto pracovného priestoru je vypnuté, ale v ich Hermese ostalo pravidlo z iného Helpovi alebo pravidlo, ktorého pôvod sa nedá zistiť.",
       heldAdvice:
         "Odstráňte ho, iba ak ho nepotrebuje žiadny iný pracovný priestor. Ak tento Hermes ešte používa iný Helpovi, pri najbližšom spustení si svoje pravidlo znova nastaví.",
       lift: "Odstrániť toto pravidlo",
@@ -1986,6 +1987,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} častí sa medzitým zmenilo alebo bolo nedostupných, preto zostali tak, ako sú.",
     someone: "Niekto",
+    throughAssistant: "{{name}} (cez {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "kto rozhoduje",

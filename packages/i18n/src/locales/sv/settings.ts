@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "Modeller",
     notifications: "Notiser",
     security: "Säkerhet",
+    assistants: "AI-assistenter",
     remoteAccess: "Fjärråtkomst",
     backups: "Säkerhetskopior",
     memory: "Minne",
@@ -975,6 +976,34 @@ export const settings: Translated = {
     done: "Jag förstår",
     open: "Öppna",
     notes: {
+      oneYes: {
+        title: "Ett ja för allt arbete",
+        body: "Med full åtkomst för arbetsytan skickar Botarna meddelanden, ändrar poster och köper inom din gräns utan att fråga igen. Du ger den en gång under Policy.",
+      },
+      findsAndSettles: {
+        title: "Din huvudbot tar hand om det den hittar",
+        body: "Med full åtkomst går den igenom dina anslutna konton tre gånger om dagen, ordnar det som behöver göras och berättar det i er chatt.",
+      },
+      untilDone: {
+        title: "Botarna fortsätter tills jobbet är klart",
+        body: "I arbete med flera steg fortsätter en Bot av sig själv tills allt är klart. Du behöver inte längre skriva ”fortsätt”.",
+      },
+      wholeLists: {
+        title: "Långa listor på en gång",
+        body: "En Bot kan svara på, ändra eller skriva något för varje rad i en lång lista och gör ingen rad två gånger.",
+      },
+      outsideAssistants: {
+        title: "Använd Helpovi från ChatGPT eller Claude",
+        body: "Anslut en AI-assistent som du redan använder. Den jobbar här med dina rättigheter och du kan koppla från den när som helst.",
+      },
+      freshChat: {
+        title: "Börja om en chatt",
+        body: "Skriv /new för att lämna tidigare meddelanden. Du kan fortfarande läsa dem, och Boten behåller sitt minne, sina regler och sina färdigheter.",
+      },
+      workspaceComputers: {
+        title: "Botarna jobbar bara på arbetsytans datorer",
+        body: "De har full användning av datorerna som Helpovi körs på och jobbar aldrig på din egen telefon eller dator. Dem använder du för att skriva och se resultat.",
+      },
       mainBotEquips: {
         title: "Din huvudbot utrustar de andra Botarna",
         body: "Den ger dem de verktyg och tillstånd som jobbet kräver utan att fråga dig och berättar efteråt. Vill du bestämma själv, sänk huvudbotens nivå på dess sida.",

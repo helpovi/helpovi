@@ -30,6 +30,7 @@ export const settings: Translated = {
     models: "Mallit",
     notifications: "Ilmoitukset",
     security: "Tietoturva",
+    assistants: "Tekoälyavustajat",
     remoteAccess: "Etäkäyttö",
     backups: "Varmuuskopiointi",
     memory: "Muisti",
@@ -985,6 +986,34 @@ export const settings: Translated = {
     done: "Selvä",
     open: "Avaa",
     notes: {
+      oneYes: {
+        title: "Yksi kyllä kaikkeen työhön",
+        body: "Kun työtilalla on täydet oikeudet, Botit lähettävät viestejä, muuttavat tietueita ja ostavat rajasi puitteissa kysymättä uudelleen. Annat ne kerran kohdassa Toimintaperiaatteet.",
+      },
+      findsAndSettles: {
+        title: "Pääbotti hoitaa, mitä löytää",
+        body: "Täysin oikeuksin se käy yhdistetyt tilisi läpi kolmesti päivässä, hoitaa tarvittavat asiat ja kertoo niistä keskustelussanne.",
+      },
+      untilDone: {
+        title: "Botit jatkavat, kunnes työ on valmis",
+        body: "Monivaiheisessa työssä Botti jatkaa itsestään, kunnes kaikki on valmista. Sinun ei enää tarvitse kirjoittaa ”jatka”.",
+      },
+      wholeLists: {
+        title: "Pitkät luettelot yhdellä kertaa",
+        body: "Botti voi vastata, muuttaa tai kirjoittaa jotain pitkän luettelon jokaiselle riville, eikä se tee yhtään riviä kahdesti.",
+      },
+      outsideAssistants: {
+        title: "Käytä Helpovia ChatGPT:stä tai Claudesta",
+        body: "Yhdistä jo käyttämäsi tekoälyavustaja. Se työskentelee täällä sinun oikeuksillasi, ja voit katkaista yhteyden milloin tahansa.",
+      },
+      freshChat: {
+        title: "Aloita keskustelu alusta",
+        body: "Kirjoita /new jättääksesi aiemmat viestit taakse. Voit yhä lukea ne, ja Botti säilyttää muistinsa, sääntönsä ja taitonsa.",
+      },
+      workspaceComputers: {
+        title: "Botit toimivat vain työtilan tietokoneilla",
+        body: "Niillä on täysi käyttö tietokoneisiin, joilla Helpovi toimii, eivätkä ne koskaan työskentele omalla puhelimellasi tai tietokoneellasi. Niillä kirjoitat ja näet tulokset.",
+      },
       mainBotEquips: {
         title: "Pääbotti varustaa muut Botit",
         body: "Se antaa niille työn vaatimat työkalut ja luvat kysymättä sinulta ja kertoo jälkikäteen. Jos haluat päättää itse, laske pääbotin tasoa sen sivulla.",

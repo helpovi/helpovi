@@ -31,6 +31,7 @@ export const settings: Translated = {
     models: "Models",
     notifications: "Sanarwa",
     security: "Tsaro",
+    assistants: "Mataimakan AI",
     remoteAccess: "Shiga daga nesa",
     backups: "Kwafin ajiya",
     memory: "Ƙwaƙwalwa",
@@ -976,6 +977,34 @@ export const settings: Translated = {
     done: "Na gane",
     open: "Buɗe",
     notes: {
+      oneYes: {
+        title: "Eh guda ɗaya ga duk aikin",
+        body: "Idan an ba wurin aiki cikakken izini, Bots na aika saƙonni, suna canza bayanai kuma suna saye cikin iyakarku ba tare da sake tambaya ba. Kuna ba da shi sau ɗaya a Manufar aiki.",
+      },
+      findsAndSettles: {
+        title: "Babban Bot yana kula da abin da ya samu",
+        body: "Da cikakken izini yana duba asusanku da aka haɗa sau uku a rana, yana gama abin da ake buƙatar yi kuma yana faɗa muku a hirarku.",
+      },
+      untilDone: {
+        title: "Bots na ci gaba har aiki ya ƙare",
+        body: "A aikin da ke da matakai da yawa, Bot na ci gaba da kansa har an gama komai. Ba sai kun sake rubuta “ci gaba” ba.",
+      },
+      wholeLists: {
+        title: "Dogayen jerin abubuwa a lokaci ɗaya",
+        body: "Bot na iya amsawa, canzawa ko rubuta wani abu ga kowane layi na dogon jeri, kuma ba ya yin wani layi sau biyu.",
+      },
+      outsideAssistants: {
+        title: "Yi amfani da Helpovi daga ChatGPT ko Claude",
+        body: "Ku haɗa mataimakin AI da kuke amfani da shi tuni. Yana aiki a nan da ikonku, kuma za ku iya katse haɗinsa a kowane lokaci.",
+      },
+      freshChat: {
+        title: "Fara hira daga farko",
+        body: "Ku rubuta /new don barin saƙonnin baya. Har yanzu za ku iya karanta su, kuma Bot ɗin na riƙe da ƙwaƙwalwa, ƙa’idoji da ƙwarewa.",
+      },
+      workspaceComputers: {
+        title: "Bots na aiki a kwamfutocin wurin aiki kaɗai",
+        body: "Suna da cikakken amfani da kwamfutocin da Helpovi ke aiki a kansu, kuma ba sa taɓa aiki a wayarku ko kwamfutarku. Kuna amfani da su don rubutawa da ganin sakamako.",
+      },
       mainBotEquips: {
         title: "Babban Bot ɗinku yana ba sauran Bots kayan aiki",
         body: "Yana ba su kayan aiki da izinin da aikinsu ke buƙata ba tare da tambayarku ba, sannan ya faɗa muku. Idan kuna son yanke shawara da kanku, ku rage matakin babban Bot a shafinsa.",

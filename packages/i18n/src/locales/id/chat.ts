@@ -255,6 +255,12 @@ export const chat: Translated = {
         "{{name}} menyebut langkah berikutnya lalu berhenti. Sebentar lagi berlanjut sendiri.",
       stopped: "Berhenti sebelum selesai.",
     },
+    unfinished: {
+      goesOn: "Belum semuanya selesai. {{name}} melanjutkan sendiri.",
+      stopped: "Belum semuanya selesai. {{name}} bisa melanjutkan saat Anda memintanya.",
+      gaveUp:
+        "{{name}} sudah melanjutkan sendiri tetapi tidak ada kemajuan lagi. Balasan terakhir menjelaskan yang masih kurang.",
+    },
   },
   backup: {
     live: {
@@ -301,6 +307,12 @@ export const chat: Translated = {
   },
   compaction: "Pesan sebelumnya diringkas untuk memberi ruang",
   compactionCount_other: "{{count}} pesan sebelumnya diringkas untuk memberi ruang",
+  fresh: {
+    start: "Mulai dari awal",
+    line: "Dimulai dari awal. {{name}} tetap menyimpan memori, aturan, dan keahliannya.",
+    busy: "Anda bisa mulai dari awal setelah balasan ini selesai.",
+    failed: "Gagal memulai chat dari awal. Coba lagi sebentar lagi.",
+  },
   wake: {
     helpers: "Asisten sudah kembali",
     command: "Perintah selesai",
@@ -312,6 +324,7 @@ export const chat: Translated = {
     carry: "Melanjutkan balasan yang terhenti",
     steps: "Langkah untuk satu balasan sudah habis",
     announced: "Berlanjut sendiri",
+    unfinished: "Melanjutkan bagian yang kurang",
     wait: "Penantian di chat ini berakhir",
     mail: "Ada email masuk",
     plan: "Semua bagian dari sebuah rencana sudah berhenti",
@@ -626,6 +639,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Perintah",
+    new: "Mulai dari awal",
+    newHint: "Tinggalkan pesan sebelumnya; memori, aturan, dan keahlian tetap ada",
     goal: "Tetapkan tujuan",
     goalHint: "Terus bekerja sampai selesai",
     btw: "Pertanyaan singkat",
@@ -1145,10 +1160,11 @@ export const chat: Translated = {
     thinking: "Tingkat berpikir",
     full: "Seberapa penuh chat ini",
     fullValue: "{{percent}}% terisi",
-    fullHint: "Saat penuh, {{name}} meringkas pesan paling awal untuk memberi ruang.",
+    fullHint:
+      "Saat penuh, {{name}} meringkas pesan paling awal untuk memberi ruang. Mulai dari awal untuk meninggalkan pesan itu; memori, aturan, dan keahliannya tetap ada.",
     summarize: "Ringkas sekarang",
     summarizing: "Meringkas…",
-    summarizeBusy: "Chat bisa diringkas setelah {{name}} menyelesaikan balasan ini.",
+    makeRoomBusy: "Anda bisa melakukannya setelah {{name}} menyelesaikan balasan ini.",
     summarizeFailed: "Gagal meringkas chat. Tunggu sebentar, lalu coba lagi.",
     cost: "Biaya sejauh ini",
     costUnknown: "Tidak dilaporkan oleh layanan model",

@@ -30,6 +30,7 @@ export const settings: Translated = {
     models: "Model",
     notifications: "Notifikasi",
     security: "Keamanan",
+    assistants: "Asisten AI",
     remoteAccess: "Akses jarak jauh",
     backups: "Cadangan",
     memory: "Memori",
@@ -966,6 +967,34 @@ export const settings: Translated = {
     done: "Mengerti",
     open: "Buka",
     notes: {
+      oneYes: {
+        title: "Satu persetujuan untuk semua pekerjaan",
+        body: "Dengan akses penuh untuk ruang kerja, Bot mengirim pesan, mengubah data, dan membeli dalam batas tanpa bertanya lagi. Cukup berikan sekali di Kebijakan operasional.",
+      },
+      findsAndSettles: {
+        title: "Bot utama menangani temuannya",
+        body: "Dengan akses penuh, Bot utama memeriksa akun yang terhubung tiga kali sehari, menyelesaikan yang perlu dikerjakan, dan memberi tahu Anda di chat.",
+      },
+      untilDone: {
+        title: "Bot terus bekerja sampai tuntas",
+        body: "Dalam pekerjaan bertahap, Bot melanjutkan sendiri sampai semuanya selesai. Anda tidak perlu lagi menulis “lanjutkan”.",
+      },
+      wholeLists: {
+        title: "Daftar panjang sekaligus",
+        body: "Bot bisa menjawab, mengubah, atau menulis sesuatu untuk setiap baris daftar yang panjang, tanpa mengerjakan satu baris dua kali.",
+      },
+      outsideAssistants: {
+        title: "Pakai Helpovi dari ChatGPT atau Claude",
+        body: "Hubungkan asisten AI yang sudah Anda pakai. Asisten bekerja di sini dengan hak Anda, dan Anda bisa memutuskannya kapan saja.",
+      },
+      freshChat: {
+        title: "Mulai chat dari awal",
+        body: "Ketik /new untuk meninggalkan pesan sebelumnya. Pesan itu masih bisa dibaca, dan Bot tetap menyimpan memori, aturan, dan keahliannya.",
+      },
+      workspaceComputers: {
+        title: "Bot hanya bekerja di komputer ruang kerja",
+        body: "Bot memakai penuh komputer tempat Helpovi berjalan, dan tidak pernah bekerja di ponsel atau komputer Anda sendiri. Perangkat itu Anda pakai untuk menulis dan melihat hasil.",
+      },
       mainBotEquips: {
         title: "Bot utama melengkapi Bot lainnya",
         body: "Bot utama memberi alat dan izin yang diperlukan untuk kerja mereka tanpa bertanya, lalu memberi tahu Anda setelahnya. Jika ingin memutuskan sendiri, turunkan tingkat Bot utama di halamannya.",

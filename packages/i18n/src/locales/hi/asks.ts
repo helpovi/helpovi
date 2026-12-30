@@ -125,6 +125,7 @@ export const asks: Translated = {
     on: "चालू",
     off: "बंद",
     spendLimit: "एक फ़ैसले पर बॉट बिना पूछे कितना खर्च कर सकता है",
+    fullAccess: "बॉट बिना पूछे काम करें",
     apply: "लागू करें",
     applied: "सेटिंग लागू हो गईं",
     appliedLine: "अब से {{name}} का काम इन्हीं के हिसाब से होगा।",

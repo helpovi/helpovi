@@ -251,6 +251,12 @@ export const chat: Translated = {
         "{{name}} kertoi seuraavan vaiheen ja pysähtyi. Työ jatkuu hetken kuluttua itsestään.",
       stopped: "Pysähtyi ennen kuin valmistui.",
     },
+    unfinished: {
+      goesOn: "Kaikki ei ole vielä valmista. {{name}} jatkaa itsestään.",
+      stopped: "Kaikki ei ole vielä valmista. {{name}} voi jatkaa, kun sanot.",
+      gaveUp:
+        "{{name}} jatkoi itsestään, mutta ei päässyt pidemmälle. Viimeisestä vastauksesta näkee, mitä puuttuu.",
+    },
   },
   backup: {
     live: {
@@ -301,6 +307,12 @@ export const chat: Translated = {
   compaction: "Aiemmat viestit tiivistettiin, jotta tilaa riittää",
   compactionCount_one: "{{count}} aiempi viesti tiivistettiin, jotta tilaa riittää",
   compactionCount_other: "{{count}} aiempaa viestiä tiivistettiin, jotta tilaa riittää",
+  fresh: {
+    start: "Aloita alusta",
+    line: "Aloitettiin alusta. {{name}} säilyttää muistinsa, sääntönsä ja taitonsa.",
+    busy: "Voit aloittaa alusta, kun tämä vastaus on valmis.",
+    failed: "Keskustelua ei voitu aloittaa alusta. Yritä hetken kuluttua uudelleen.",
+  },
   wake: {
     helpers: "Apurit palasivat",
     command: "Komento valmistui",
@@ -312,6 +324,7 @@ export const chat: Translated = {
     carry: "Jatkaa keskeytynyttä vastausta",
     steps: "Yhden vastauksen vaiheet loppuivat",
     announced: "Jatkoi itsestään",
+    unfinished: "Jatkoi puuttuvista kohdista",
     wait: "Odotus tässä keskustelussa päättyi",
     mail: "Tuli sähköposti",
     plan: "Suunnitelman kaikki osat ovat pysähtyneet",
@@ -639,6 +652,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Komennot",
+    new: "Aloita alusta",
+    newHint: "Jätä aiemmat viestit taakse; muisti, säännöt ja taidot säilyvät",
     goal: "Aseta tavoite",
     goalHint: "Botti jatkaa, kunnes se on valmis",
     btw: "Nopea kysymys",
@@ -1174,10 +1189,11 @@ export const chat: Translated = {
     thinking: "Ajattelu",
     full: "Kuinka täynnä keskustelu on",
     fullValue: "{{percent}} % täynnä",
-    fullHint: "Kun tila täyttyy, {{name}} tiivistää vanhimmat viestit.",
+    fullHint:
+      "Kun tila täyttyy, {{name}} tiivistää vanhimmat viestit saadakseen tilaa. Jätä ne taakse aloittamalla alusta; muisti, säännöt ja taidot säilyvät.",
     summarize: "Tiivistä nyt",
     summarizing: "Tiivistetään…",
-    summarizeBusy: "Voit tiivistää, kun {{name}} on saanut tämän vastauksen valmiiksi.",
+    makeRoomBusy: "Voit tehdä tämän, kun {{name}} on saanut tämän vastauksen valmiiksi.",
     summarizeFailed: "Keskustelua ei voitu tiivistää. Yritä hetken päästä uudelleen.",
     cost: "Kulut tähän asti",
     costUnknown: "Mallin palvelu ei ilmoita kuluja",

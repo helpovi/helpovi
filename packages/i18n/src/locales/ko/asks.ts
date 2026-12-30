@@ -125,6 +125,7 @@ export const asks: Translated = {
     on: "켜짐",
     off: "꺼짐",
     spendLimit: "봇이 결정 한 건에 묻지 않고 쓸 수 있는 금액",
+    fullAccess: "봇이 묻지 않고 일하기",
     apply: "적용",
     applied: "설정 적용됨",
     appliedLine: "이제부터 {{name}} 봇이 이 설정에 따라 일해요.",

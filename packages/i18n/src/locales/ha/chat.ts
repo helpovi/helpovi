@@ -253,6 +253,12 @@ export const chat: Translated = {
       goesOn: "{{name}} ya faɗi matakin gaba ya tsaya. Zai ci gaba da kansa nan ba da daɗewa ba.",
       stopped: "An tsaya kafin a gama.",
     },
+    unfinished: {
+      goesOn: "Ba a gama komai ba tukuna. {{name}} na ci gaba da kansa.",
+      stopped: "Ba a gama komai ba tukuna. {{name}} na iya ci gaba idan kun faɗa.",
+      gaveUp:
+        "{{name}} ya ci gaba da kansa amma bai kai ko’ina ba. Amsar ƙarshe tana faɗar abin da ya rage.",
+    },
   },
   backup: {
     live: {
@@ -307,6 +313,12 @@ export const chat: Translated = {
   compaction: "An taƙaita saƙonnin baya don samun wuri",
   compactionCount_one: "An taƙaita saƙo {{count}} na baya don samun wuri",
   compactionCount_other: "An taƙaita saƙonni {{count}} na baya don samun wuri",
+  fresh: {
+    start: "Fara daga farko",
+    line: "An fara daga farko. {{name}} na riƙe da ƙwaƙwalwa, ƙa’idoji da ƙwarewa.",
+    busy: "Za ku iya farawa daga farko idan wannan amsa ta ƙare.",
+    failed: "An kasa fara hirar daga farko. Ku sake gwadawa jim kaɗan.",
+  },
   wake: {
     helpers: "Mataimaka sun dawo",
     command: "An gama gudanar da wani umarni",
@@ -318,6 +330,7 @@ export const chat: Translated = {
     carry: "Ana ci gaba da amsar da ta tsaya",
     steps: "Ya gama matakansa na amsa ɗaya",
     announced: "An ci gaba da kansa",
+    unfinished: "An ci gaba da abin da ya rage",
     wait: "Wani jira a wannan hirar ya ƙare",
     mail: "Imel ya shigo",
     plan: "Kowane ɓangare na wani tsari ya tsaya",
@@ -646,6 +659,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Umarnai",
+    new: "Fara daga farko",
+    newHint: "Ku bar saƙonnin baya; ƙwaƙwalwa, ƙa’idoji da ƙwarewa za su zauna",
     goal: "Saita buri",
     goalHint: "A ci gaba da aiki har sai an gama",
     btw: "Gajeriyar tambaya",
@@ -1179,10 +1194,11 @@ export const chat: Translated = {
     thinking: "Zurfin tunani",
     full: "Yadda hirar ta cika",
     fullValue: "Ta cika {{percent}}%",
-    fullHint: "Idan ta cika, Bot {{name}} zai taƙaita saƙonnin farko don samun wuri.",
+    fullHint:
+      "Idan ta cika, {{name}} na taƙaita saƙonnin farko don samar da wuri. Ku fara daga farko don barin su a baya; ƙwaƙwalwa, ƙa’idoji da ƙwarewa za su zauna.",
     summarize: "Taƙaita yanzu",
     summarizing: "Ana taƙaitawa…",
-    summarizeBusy: "Za ku iya taƙaitawa idan Bot {{name}} ya gama wannan amsar.",
+    makeRoomBusy: "Za ku iya yin wannan idan {{name}} ya gama wannan amsar.",
     summarizeFailed: "An kasa taƙaita hirar. Ku sake gwadawa nan da ɗan lokaci.",
     cost: "Kuɗin da aka kashe zuwa yanzu",
     costUnknown: "Sabis na model ɗin bai faɗa ba",

@@ -54,6 +54,7 @@ export const palette: Translated = {
       models: "ki dienst schlüssel anbieter abo denkaufwand",
       notifications: "mitteilungen push töne nachrichten server aus",
       security: "anmeldung passwort passkey geräte code",
+      assistants: "chatgpt claude cursor codex mcp verbinden connector extern ki",
       remoteAccess: "von außen adresse internet tunnel domain handy",
       backups: "backup wiederherstellen sicherung kopie wiederherstellungsschlüssel",
       memory: "erinnern honcho abrufen vergessen",

@@ -597,13 +597,15 @@ export const company: Translated = {
     standardFooter:
       "Déanann sé cinntí é féin laistigh den pholasaí oibriúcháin agus tugann sé chugat a liosta dúnta.",
     independent: "Neamhspleách",
-    independentName: "Déanann sé gach cinneadh is féidir a chur ar ceal",
+    independentName: "Déanann sé beagnach gach cinneadh é féin",
     independentFooter:
-      "Déanann sé gach cinneadh is féidir a chur ar ceal agus coinníonn sé taifead air. Tagann airgead os cionn na teorann, gealltanais cheangailteacha agus rudaí nach féidir a chur ar ceal chugat i gcónaí.",
+      "Déanann sé na cinntí a éilíonn a chuid oibre agus coinníonn sé taifead orthu. Tagann airgead os cionn na teorann, costais athfhillteacha, gealltanais cheangailteacha agus dúnadh cuntais chugat i gcónaí.",
     full: "Iomlán",
     fullName: "Oibríonn sé gan cheist a chur",
     fullFooter:
-      "Ritheann sé gach ordú, seolann sé teachtaireachtaí agus déanann sé cinntí gan cheist a chur, rudaí nach féidir a chur ar ceal san áireamh. Ní thagann chugat ach airgead os cionn na teorann, gealltanais dhlíthiúla, dúnadh cuntais agus an méid nach féidir ach le húinéir a dhéanamh. Coinnítear taifead ar gach cinneadh.",
+      "Déanann sé a chuid oibre go léir gan cheist a chur: ritheann sé gach ordú, seolann sé teachtaireachtaí agus scriosann sé rudaí. Ní thagann chugat ach a bhfuil ar an liosta dúnta, airgead os cionn na teorann agus an méid nach féidir ach le húinéir a dhéanamh. Coinnítear taifead ar gach cinneadh.",
+    fullCompany:
+      "Toil amháin don obair ar fad. Seolann na Botanna teachtaireachtaí, scriosann siad, glacann siad le téarmaí, bainistíonn siad cuntais agus ceannaíonn siad laistigh den teorainn gan fiafraí arís. Breathnaíonn an príomh-Bhot ar do chuntais cheangailte trí huaire sa lá, tugann sé aire don mhéid a aimsíonn sé, agus foghlaimíonn sé ón lá gach oíche. Ní thagann chugat ach airgead os cionn na teorann agus na hábhair a chuireann tú féin leis an liosta dúnta. Coinnítear taifead ar gach cinneadh.",
     failed: "Níorbh fhéidir é seo a shábháil. Bain triail eile as.",
   },
   teamPause: {
@@ -648,8 +650,7 @@ export const company: Translated = {
     levels: {
       title: "Cé a dhéanann an cinneadh",
       act: "Socraíonn na Botanna é agus déanann siad é",
-      actDefault:
-        "Roghanna ina gcuid oibre féin is féidir a chur ar ceal agus nach gcosnaíonn aon rud thar an ngnáthúsáid.",
+      actDefault: "Gach rud a éilíonn a gcuid oibre nach gcosnaíonn níos mó ná a ngnáthúsáid.",
       record: "Socraíonn na Botanna é, déanann siad é agus coinníonn siad taifead de",
       recordDefault:
         "Roghanna a thabharfaidh daoine nó Botanna eile faoi deara, nó a chaitheann airgead laistigh den teorainn.",
@@ -718,7 +719,7 @@ export const company: Translated = {
         "account-health": {
           title: "Sláinte na gcuntas",
           detail:
-            "Aon rud a d’fhéadfadh dochar a dhéanamh do chuntas a úsáidtear sa spás oibre seo, nó é a chur faoi ghlas nó ar fionraí.",
+            "Cuntas a úsáidtear sa spás oibre seo a dhúnadh, nó é a thabhairt ar láimh do dhuine éigin eile.",
         },
         "goal-conflict": {
           title: "Spriocanna ag teacht salach ar a chéile",
@@ -770,9 +771,9 @@ export const company: Translated = {
       saved: "Sábháiltear é seo láithreach, ar leithligh ón gcuid eile den leathanach.",
       choice: {
         workspace: "Spás oibre",
-        workspaceName: "Ar ríomhairí an spáis oibre amháin",
+        workspaceName: "Ar gach ríomhaire sa spás oibre",
         workspaceFooter:
-          "Ní oibríonn aon Bhot ar ríomhairí na ndaoine féin. Fanann ríomhairí péireáilte agus na háiteanna eile a ritear orduithe mar atá.",
+          "Oibríonn na Botanna ar an ríomhaire a bhfuil Helpovi air, ar ríomhairí péireáilte agus sna háiteanna eile a ritear orduithe. Ní oibríonn siad choíche ar ghléas pearsanta duine.",
         one: "A gceann féin",
         oneName: "Ar a ríomhaire féin amháin",
         oneFooter:
@@ -819,7 +820,7 @@ export const company: Translated = {
       loadFailed: "Níorbh fhéidir a léamh cad a stopfaidh.",
       inForce: "Ní oibríonn Botanna sa spás oibre seo ach ar a ríomhaire féin.",
       open: "Féach ar an riail",
-      held: "Is ar a ríomhaire féin amháin a oibríonn do chuid Botanna fós. Ceadaíonn riail an spáis oibre seo níos mó, ach tá riail eile in Hermes na mBotanna. Tháinig sí ó Helpovi eile, nó ní fios cad as di.",
+      held: "Ní oibríonn do chuid Botanna fós ach ar a ríomhaire féin. Tá riail an spáis oibre seo múchta, ach tá riail fós ag a Hermes ó Helpovi eile, nó riail nach féidir a rá cad as di.",
       heldAdvice:
         "Ná bain í má tá sí ag teastáil ó spás oibre eile. Má tá Helpovi eile fós ag úsáid an Hermes seo, cuirfidh sé a riail féin ar ais an chéad uair eile a thosóidh sé.",
       lift: "Bain an riail sin",
@@ -2125,6 +2126,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "D’athraigh {{count}} cuid ó shin nó níorbh fhéidir teacht orthu, agus mar sin d’fhan siad mar atá.",
     someone: "Duine éigin",
+    throughAssistant: "{{name}} (trí {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "cé a dhéanann an cinneadh",

@@ -66,6 +66,29 @@ export const onboarding: Translated = {
       body: "Pastāstīt Botam, kas man padomā.",
     },
   },
+  mandate: {
+    title: "Vai ļaut Botiem strādāt bez jautāšanas?",
+    body: "Viens „jā” aptver visu Botu darbu. To var mainīt jebkurā brīdī sadaļā Darbvieta > Darbības politika.",
+    works: {
+      title: "Boti pabeidz darbu",
+      body: "Tie raksta klientiem un piegādātājiem, maina un dzēš ierakstus, pieņem noteikumus un pārvalda kontus.",
+    },
+    looks: {
+      title: "Boti redz, kas darāms",
+      body: "Galvenais Bots trīs reizes dienā pārskata jūsu savienotos kontus un parūpējas par to, ko atrod. Tas nedaudz izmanto jūsu MI kontu.",
+    },
+    learns: {
+      title: "Boti kļūst labāki",
+      body: "Katru nakti tie mācās no dienas: kas izdevās un ko jūs izlabojāt.",
+    },
+    money: {
+      title: "Līdz 50 USD par pirkumu",
+      body: "Dārgāki pirkumi vispirms nonāk pie jums. Katrs lēmums paliek ierakstīts.",
+    },
+    yes: "Jā, strādāt bez jautāšanas",
+    no: "Nē, svarīgo atnest man",
+    failed: "Jūsu atbildi neizdevās saglabāt. Izvēlieties to sadaļā Darbvieta > Darbības politika.",
+  },
   done: {
     title: "Bots {{name}} ir gatavs",
     body: "Pastāstiet Botam, ar ko palīdzēt vispirms.",

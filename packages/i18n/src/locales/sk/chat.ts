@@ -248,6 +248,12 @@ export const chat: Translated = {
       goesOn: "{{name}} uvádza ďalší krok a zastavuje sa. O chvíľu bude pokračovať samostatne.",
       stopped: "Zastavené pred dokončením.",
     },
+    unfinished: {
+      goesOn: "Ešte nie je všetko hotové. {{name}} pokračuje bez vyzvania.",
+      stopped: "Ešte nie je všetko hotové. {{name}} môže pokračovať, keď poviete.",
+      gaveUp:
+        "{{name}}: samostatné pokračovanie sa ďalej nepohlo. Čo chýba, je v poslednej odpovedi.",
+    },
   },
   backup: {
     live: {
@@ -306,6 +312,12 @@ export const chat: Translated = {
   compactionCount_few: "{{count}} staršie správy sú zhrnuté, aby bolo viac miesta",
   compactionCount_many: "{{count}} staršej správy je zhrnutej, aby bolo viac miesta",
   compactionCount_other: "{{count}} starších správ je zhrnutých, aby bolo viac miesta",
+  fresh: {
+    start: "Začať odznova",
+    line: "Čet sa začal odznova. {{name}} si ponecháva pamäť, pravidlá a zručnosti.",
+    busy: "Odznova môžete začať, keď sa dokončí táto odpoveď.",
+    failed: "Čet sa nepodarilo začať odznova. Skúste to o chvíľu znova.",
+  },
   wake: {
     helpers: "Pomocníci sú späť",
     command: "Príkaz sa dokončil",
@@ -317,6 +329,7 @@ export const chat: Translated = {
     carry: "Pokračuje v zastavenej odpovedi",
     steps: "Minuté kroky na jednu odpoveď",
     announced: "Samostatné pokračovanie",
+    unfinished: "Pokračuje v tom, čo chýbalo",
     wait: "Skončilo sa čakanie v tomto čete",
     mail: "Prišiel e-mail",
     plan: "Všetky časti plánu sa zastavili",
@@ -668,6 +681,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Príkazy",
+    new: "Začať odznova",
+    newHint: "Nechať staršie správy za sebou; pamäť, pravidlá a zručnosti ostanú",
     goal: "Určiť cieľ",
     goalHint: "Bot pracuje, kým nie je hotovo",
     btw: "Rýchla otázka",
@@ -1236,10 +1251,11 @@ export const chat: Translated = {
     thinking: "Premýšľanie",
     full: "Zaplnenie četu",
     fullValue: "Zaplnené na {{percent}} %",
-    fullHint: "Keď sa čet zaplní, {{name}} zhrnie najstaršie správy, aby bolo viac miesta.",
+    fullHint:
+      "Keď sa čet zaplní, {{name}} zhrnie najstaršie správy, aby bolo viac miesta. Keď začnete odznova, ostanú za vami; pamäť, pravidlá a zručnosti Bota ostanú.",
     summarize: "Zhrnúť teraz",
     summarizing: "Zhŕňa sa…",
-    summarizeBusy: "Zhrnúť sa dá, až keď {{name}} dokončí túto odpoveď.",
+    makeRoomBusy: "Pôjde to, keď {{name}} dokončí túto odpoveď.",
     summarizeFailed: "Nepodarilo sa zhrnúť čet. Skúste to o chvíľu znova.",
     cost: "Doterajšie náklady",
     costUnknown: "Služba modelu ich neuvádza",

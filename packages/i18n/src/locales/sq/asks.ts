@@ -127,6 +127,7 @@ export const asks: Translated = {
     on: "Aktiv",
     off: "Joaktiv",
     spendLimit: "Sa mund të shpenzojë një Bot për një vendim pa pyetur",
+    fullAccess: "Botët punojnë pa pyetur",
     apply: "Zbato",
     applied: "Cilësimet u zbatuan",
     appliedLine: "Tani e tutje {{name}} punon sipas tyre.",

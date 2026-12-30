@@ -127,6 +127,7 @@ export const asks: Translated = {
     on: "Įjungta",
     off: "Išjungta",
     spendLimit: "Kiek Botas gali išleisti vienam sprendimui neklausdamas",
+    fullAccess: "Leisti Botams dirbti neklausiant",
     apply: "Pritaikyti",
     applied: "Nustatymai pritaikyti",
     appliedLine: "Nuo šiol {{name}} jų laikysis.",

@@ -66,6 +66,29 @@ export const onboarding: Translated = {
       body: "Opowiem Botowi, o co mi chodzi.",
     },
   },
+  mandate: {
+    title: "Czy twoje Boty mają działać bez pytania?",
+    body: "Jedna zgoda obejmuje całą ich pracę. Możesz to w każdej chwili zmienić w Obszar roboczy > Polityka działania.",
+    works: {
+      title: "Doprowadzają pracę do końca",
+      body: "Piszą do klientów i dostawców, zmieniają i usuwają rekordy, akceptują warunki i zarządzają kontami.",
+    },
+    looks: {
+      title: "Widzą, co jest do zrobienia",
+      body: "Główny Bot trzy razy dziennie przegląda twoje połączone konta i zajmuje się tym, co znajdzie. Zużywa to trochę twojego konta AI.",
+    },
+    learns: {
+      title: "Są coraz lepsze",
+      body: "Co noc uczą się z minionego dnia: co się sprawdziło, co wymagało twojej poprawki.",
+    },
+    money: {
+      title: "Do 50 USD za zakup",
+      body: "Wszystko droższe trafia najpierw do ciebie. Każda decyzja zostaje w historii.",
+    },
+    yes: "Tak, działajcie bez pytania",
+    no: "Nie, ważne sprawy przynoście mnie",
+    failed: "Nie udało się zapisać odpowiedzi. Wybierz ją w Obszar roboczy > Polityka działania.",
+  },
   done: {
     title: "Bot {{name}} jest gotowy",
     body: "Napisz Botowi, w czym ma ci pomóc na początek.",

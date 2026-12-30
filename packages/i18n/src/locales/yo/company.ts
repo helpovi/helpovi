@@ -478,13 +478,15 @@ export const company: Translated = {
     standardFooter:
       "Ó ń dá pinnu láàárín ìlànà ìṣàkóso, ó sì ń gbé ohun tó wà nínú àtòjọ pàtó rẹ̀ wá bá ọ.",
     independent: "Òmìnira",
-    independentName: "Ó ń pinnu gbogbo ohun tó ṣeé dá padà",
+    independentName: "Ó ń pinnu fẹ́rẹ̀ẹ́ jẹ́ gbogbo ohun fúnra rẹ̀",
     independentFooter:
-      "Ó ń pinnu gbogbo ohun tó ṣeé dá padà, ó sì ń kọ ọ́ sílẹ̀. Owó tó kọjá ààlà, àdéhùn tó dè yín àti ohun tí kò ṣeé dá padà ṣì máa wá bá ọ.",
+      "Ó ń pinnu ohun tí iṣẹ́ rẹ̀ nílò, ó sì ń kọ ọ́ sílẹ̀. Owó tó kọjá ààlà, ìnáwó tó ń tún ara rẹ̀ ṣe, àdéhùn tó dè ọ́ àti pípa àkáǹtì dé ṣì máa wá bá ọ.",
     full: "Kíkún",
     fullName: "Ó ń ṣiṣẹ́ láìbéèrè",
     fullFooter:
-      "Ó ń mú gbogbo àṣẹ ṣiṣẹ́, ó ń fi àtẹ̀jíṣẹ́ ránṣẹ́, ó sì ń pinnu láìbéèrè, títí kan ohun tí kò ṣeé dá padà. Owó tó kọjá ààlà, àdéhùn lábẹ́ òfin, pípa àkáǹtì dé àti ohun tí olùdarí nìkan lè ṣe nìkan ló máa wá bá ọ. Gbogbo ìpinnu ló ń wà ní àkọsílẹ̀.",
+      "Ó ń ṣe gbogbo iṣẹ́ rẹ̀ láìbéèrè: ó ń mú gbogbo àṣẹ ṣiṣẹ́, ó ń fi àtẹ̀jíṣẹ́ ránṣẹ́, ó sì ń pa nǹkan rẹ́. Ohun tó wà nínú àtòjọ pàtó, owó tó kọjá ààlà àti ohun tí olùdarí nìkan lè ṣe nìkan ló máa wá bá ọ. Gbogbo ìpinnu ló ń wà ní àkọsílẹ̀.",
+    fullCompany:
+      "Bẹ́ẹ̀ ni kan fún gbogbo iṣẹ́. Àwọn Bot ń fi àtẹ̀jíṣẹ́ ránṣẹ́, ń pa nǹkan rẹ́, ń gba òfin àdéhùn, ń bójú tó àkáǹtì, wọ́n sì ń rà nǹkan láàárín ààlà láìbéèrè mọ́. Bot gbòógì máa ń wo àwọn àkáǹtì rẹ tó so pọ̀ ní ìgbà mẹ́ta lójúmọ́, ó ń bójú tó ohun tó bá rí, ó sì ń kọ́ nínú ọjọ́ náà ní gbogbo alẹ́. Owó tó kọjá ààlà àti àwọn àkòrí tí ìwọ fúnra rẹ fi kún àtòjọ pàtó nìkan ló máa wá bá ọ. Gbogbo ìpinnu ló ń wà ní àkọsílẹ̀.",
     failed: "Èyí kò ṣeé fi pamọ́. Tún gbìyànjú.",
   },
   teamPause: {
@@ -523,8 +525,7 @@ export const company: Translated = {
     levels: {
       title: "Ẹni tó ń ṣe ìpinnu",
       act: "Bot pinnu, ó sì ṣe é",
-      actDefault:
-        "Ìpinnu nínú iṣẹ́ tirẹ̀ tó ṣeé dá padà, tí kò sì ná nǹkan kan ju ìlò rẹ̀ ojoojúmọ́ lọ.",
+      actDefault: "Gbogbo ohun tí iṣẹ́ wọn nílò tí kò ná ohunkóhun ju ìlò wọn déédéé lọ.",
       record: "Bot pinnu, ó ṣe é, ó sì kọ ọ́ sílẹ̀",
       recordDefault: "Ìpinnu tí èèyàn tàbí Bot mìíràn máa ṣàkíyèsí, tàbí tó ná owó láàárín ààlà.",
       person: "Èèyàn ló ń pinnu",
@@ -581,8 +582,7 @@ export const company: Translated = {
         },
         "account-health": {
           title: "Ààbò àkáǹtì",
-          detail:
-            "Ohunkóhun tó lè ba àkáǹtì tí ibi iṣẹ́ yìí ń lò jẹ́, tó lè tì í pa tàbí tó lè dá a dúró.",
+          detail: "Pípa àkáǹtì tí a ń lò ní ibi iṣẹ́ yìí dé, tàbí fífi í lé ẹlòmíràn lọ́wọ́.",
         },
         "goal-conflict": {
           title: "Àfojúsùn tó takora",
@@ -634,9 +634,9 @@ export const company: Translated = {
       saved: "Èyí máa ń wọ ìpamọ́ lójú ẹsẹ̀, lọ́tọ̀ sí ìyókù ojú ìwé yìí.",
       choice: {
         workspace: "Ibi iṣẹ́",
-        workspaceName: "Orí kọ̀ǹpútà ibi iṣẹ́ nìkan",
+        workspaceName: "Lórí gbogbo kọ̀ǹpútà ibi iṣẹ́",
         workspaceFooter:
-          "Kò sí Bot tó máa ṣiṣẹ́ lórí kọ̀ǹpútà àdáni èèyàn. Kọ̀ǹpútà tó so pọ̀ àti ibòmíràn tí àṣẹ ti ń ṣiṣẹ́ máa wà bí wọ́n ṣe wà.",
+          "Bot ń ṣiṣẹ́ lórí kọ̀ǹpútà tí Helpovi wà, lórí àwọn kọ̀ǹpútà tó so pọ̀ àti ní àwọn ibòmíràn tí àṣẹ ti ń ṣiṣẹ́. Wọn kì í ṣiṣẹ́ lórí ẹ̀rọ àdáni èèyàn rárá.",
         one: "Tiwọn",
         oneName: "Orí kọ̀ǹpútà tiwọn nìkan",
         oneFooter:
@@ -673,7 +673,7 @@ export const company: Translated = {
       loadFailed: "Ohun tó máa dúró kò ṣeé kà.",
       inForce: "Ní ibi iṣẹ́ yìí, orí kọ̀ǹpútà tiwọn nìkan ni Bot ti ń ṣiṣẹ́.",
       open: "Wo òfin náà",
-      held: "Orí kọ̀ǹpútà tiwọn nìkan ni àwọn Bot rẹ ṣì ti ń ṣiṣẹ́. Òfin ibi iṣẹ́ yìí gbà wọ́n láàyè ju bẹ́ẹ̀ lọ, àmọ́ Hermes wọn ṣì ní òfin kan tó wá láti Helpovi mìíràn, tàbí tí a kò mọ ibi tó ti wá.",
+      held: "Àwọn Bot rẹ ṣì ń ṣiṣẹ́ lórí kọ̀ǹpútà tiwọn nìkan. Òfin ibi iṣẹ́ yìí wà ní pípa, àmọ́ Hermes wọn ṣì ní òfin kan láti Helpovi mìíràn, tàbí èyí tí a kò mọ ibi tó ti wá.",
       heldAdvice:
         "Má yọ ọ́ kúrò àfi tí kò bá sí ibi iṣẹ́ mìíràn tó nílò rẹ̀. Tí Helpovi mìíràn bá ṣì ń lo Hermes yìí, ó máa tún fi òfin tirẹ̀ síbẹ̀ nígbà tó bá tún bẹ̀rẹ̀.",
       lift: "Yọ òfin yẹn kúrò",
@@ -1753,6 +1753,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "Apá {{count}} ti yí padà lẹ́yìn ìgbà náà tàbí kò ṣeé kàn sí, nítorí náà ó wà bó ṣe wà.",
     someone: "Ẹnì kan",
+    throughAssistant: "{{name}} (nípasẹ̀ {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "ẹni tó ń ṣe ìpinnu",

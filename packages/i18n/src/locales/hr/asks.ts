@@ -127,6 +127,7 @@ export const asks: Translated = {
     on: "Uključeno",
     off: "Isključeno",
     spendLimit: "Koliko Bot smije bez pitanja potrošiti na jednu odluku",
+    fullAccess: "Botovi rade bez pitanja",
     apply: "Primijeni",
     applied: "Postavke su primijenjene",
     appliedLine: "{{name}} će se odsad ravnati po njima.",

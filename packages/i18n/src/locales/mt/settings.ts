@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "Mudelli",
     notifications: "Notifiki",
     security: "Sigurtà",
+    assistants: "Assistenti tal-AI",
     remoteAccess: "Aċċess mill-bogħod",
     backups: "Backups",
     memory: "Memorja",
@@ -1002,6 +1003,34 @@ export const settings: Translated = {
     done: "Fhimt",
     open: "Iftaħ",
     notes: {
+      oneYes: {
+        title: "Iva waħda għax-xogħol kollu",
+        body: "B’aċċess sħiħ għall-ispazju tax-xogħol, il-Bots jibagħtu messaġġi, jibdlu rekords u jixtru sal-limitu tiegħek bla ma jerġgħu jistaqsu. Tagħtih darba fil-Politika operattiva.",
+      },
+      findsAndSettles: {
+        title: "Il-Bot prinċipali jieħu ħsieb dak li jsib",
+        body: "B’aċċess sħiħ iħares lejn il-kontijiet konnessi tiegħek tliet darbiet kuljum, isolvi dak li hemm x’isir u jgħidlek fiċ-chat tiegħek.",
+      },
+      untilDone: {
+        title: "Il-Bots ikomplu sakemm ix-xogħol ikun lest",
+        body: "F’xogħol b’diversi passi, Bot ikompli waħdu sakemm ikun lest kollox. M’għadx għandek bżonn tikteb “kompli”.",
+      },
+      wholeLists: {
+        title: "Listi twal f’daqqa",
+        body: "Bot jista’ jirrispondi, jibdel jew jikteb xi ħaġa għal kull ringiela ta’ lista twila, u l-ebda ringiela ma jagħmilha darbtejn.",
+      },
+      outsideAssistants: {
+        title: "Uża Helpovi minn ChatGPT jew Claude",
+        body: "Qabbad assistent tal-AI li diġà tuża. Jaħdem hawn bid-drittijiet tiegħek, u tista’ tiskonnettjah meta trid.",
+      },
+      freshChat: {
+        title: "Ibda chat mill-ġdid",
+        body: "Ikteb /new biex tħalli warajk il-messaġġi ta’ qabel. Xorta tista’ taqrahom, u l-Bot iżomm il-memorja, ir-regoli u l-ħiliet tiegħu.",
+      },
+      workspaceComputers: {
+        title: "Il-Bots jaħdmu biss fuq il-kompjuters tal-ispazju tax-xogħol",
+        body: "Għandhom użu sħiħ tal-kompjuters li fuqhom jaħdem Helpovi, u qatt ma jaħdmu fuq il-mowbajl jew il-kompjuter tiegħek. Int tużahom biex tikteb u tara r-riżultati.",
+      },
       mainBotEquips: {
         title: "Il-Bot prinċipali tiegħek jgħammar lill-Bots l-oħra",
         body: "Jagħtihom l-għodda u l-permessi li jeħtieġ xogħolhom bla ma jistaqsik, u jgħidlek wara. Biex tiddeċiedi int, baxxi l-livell tal-Bot prinċipali fil-paġna tiegħu.",

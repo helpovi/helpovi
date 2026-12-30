@@ -468,13 +468,15 @@ export const company: Translated = {
     standardName: "按授权范围执行",
     standardFooter: "在授权范围内自行决定，清单上列明的事项才交给你。",
     independent: "自主",
-    independentName: "可撤销的事都自行决定",
+    independentName: "几乎所有事都自行决定",
     independentFooter:
-      "一切可撤销的事都自行决定并记录。超过上限的花费、有约束力的承诺和无法撤销的事仍会交给你。",
+      "工作需要什么就自行决定并记录。超过上限的花费、周期性费用、有约束力的承诺和注销账号仍会交给你。",
     full: "完全授权",
     fullName: "不询问直接做",
     fullFooter:
-      "运行任何命令、发送消息和做决定都不询问，包括无法撤销的事。只有超出上限的花费、法律承诺、注销账号以及只能由所有者做的事会交给你。每项决定都有记录。",
+      "所有工作都不再询问：运行任何命令、发送消息、删除内容。只有“必须由人决定”清单上的事项、超出上限的花费，以及只能由所有者做的事会交给你。每项决定都有记录。",
+    fullCompany:
+      "同意一次，涵盖所有工作。Bot 发送消息、删除内容、接受条款、管理账号、在上限内购买，都不会再次询问。主 Bot 每天三次查看已连接的账号，处理发现的事，并在每晚从当天的工作中学习。只有超出上限的花费，以及你自己加入“必须由人决定”清单的事项会交给你。每项决定都有记录。",
     failed: "保存失败，请重试。",
   },
   teamPause: {
@@ -513,7 +515,7 @@ export const company: Translated = {
     levels: {
       title: "由谁决定",
       act: "Bot 自行决定并执行",
-      actDefault: "Bot 本职工作中的选择，可以撤销，并且除日常用量外不产生费用。",
+      actDefault: "工作需要且不产生日常用量以外费用的一切。",
       record: "Bot 决定、执行并留下记录",
       recordDefault: "会影响到其他成员或 Bot 的选择，或者在上限内花钱的选择。",
       person: "由人决定",
@@ -568,7 +570,7 @@ export const company: Translated = {
         },
         "account-health": {
           title: "账号安全",
-          detail: "任何可能导致工作区所用账号受损、被锁定或被停用的操作。",
+          detail: "注销本工作区使用的账号，或将它移交给别人。",
         },
         "goal-conflict": {
           title: "目标冲突",
@@ -619,9 +621,9 @@ export const company: Translated = {
       saved: "这一项会立即保存，和本页的其他设置分开。",
       choice: {
         workspace: "工作区",
-        workspaceName: "只在工作区的电脑上",
+        workspaceName: "在工作区的所有电脑上",
         workspaceFooter:
-          "Bot 不会在成员自己的电脑上工作。已配对的电脑和其他运行命令的地方不受影响。",
+          "Bot 在安装 Helpovi 的电脑、已配对的电脑以及其他执行命令的位置上工作，绝不在个人的设备上工作。",
         one: "Bot 自己的",
         oneName: "只在 Bot 自己的电脑上",
         oneFooter: "不给 Bot 提供其他电脑、远程沙盒和云端浏览器。开启前会先列出哪些工作会停止。",
@@ -654,7 +656,7 @@ export const company: Translated = {
       loadFailed: "无法读取哪些工作会停止。",
       inForce: "这个工作区的 Bot 只在自己的电脑上工作。",
       open: "查看规则",
-      held: "你的 Bot 仍然只在自己的电脑上工作。这个工作区的规则允许更大的范围，但它们的 Hermes 中还留有一条规则，来自另一个 Helpovi，或者来源不明。",
+      held: "Bot 仍然只在自己的电脑上工作。本工作区的这条规则已关闭，但它们的 Hermes 中还有一条来自另一个 Helpovi 或来源不明的规则。",
       heldAdvice:
         "确定其他工作区都不需要它，再移除。如果还有别的 Helpovi 在使用这个 Hermes，它下次启动时会重新加上自己的规则。",
       lift: "移除那条规则",
@@ -1698,6 +1700,7 @@ export const company: Translated = {
     undoneHandoverToast: "已撤销，团队及其预算和记忆已回到原处。",
     undoneHandoverLeft_other: "{{count}} 项内容后来有更改或无法访问，因此保持现状。",
     someone: "有人",
+    throughAssistant: "{{name}}（通过 {{assistant}}）",
     server: "Helpovi",
     fields: {
       levels: "由谁决定",

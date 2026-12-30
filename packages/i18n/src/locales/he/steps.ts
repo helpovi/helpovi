@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "הפעיל עוזרים",
     failed: "לא הצליח להפעיל עוזרים",
   },
+  list: {
+    running: "עובר על רשימה",
+    done: "עבר על רשימה",
+    failed: "הרשימה לא הושלמה",
+  },
   plan: {
     running: "מתכנן",
     done: "עדכן את התוכנית",

@@ -66,6 +66,29 @@ export const onboarding: Translated = {
       body: "Nói cho Bot biết tôi đang cần gì.",
     },
   },
+  mandate: {
+    title: "Cho các Bot làm việc mà không hỏi?",
+    body: "Đồng ý một lần cho tất cả công việc của Bot. Bạn có thể thay đổi bất cứ lúc nào trong Không gian làm việc > Chính sách vận hành.",
+    works: {
+      title: "Làm cho xong việc",
+      body: "Bot nhắn cho khách hàng và nhà cung cấp, sửa và xóa bản ghi, chấp nhận điều khoản và quản lý tài khoản.",
+    },
+    looks: {
+      title: "Nhìn ra việc cần làm",
+      body: "Bot chính xem qua các tài khoản đã kết nối ba lần mỗi ngày và xử lý những gì tìm thấy. Việc này dùng một phần nhỏ tài khoản AI của bạn.",
+    },
+    learns: {
+      title: "Ngày càng giỏi hơn",
+      body: "Mỗi đêm Bot rút kinh nghiệm từ công việc trong ngày: điều gì hiệu quả, bạn đã sửa điều gì.",
+    },
+    money: {
+      title: "Tối đa 50 US$ mỗi lần mua",
+      body: "Khoản nào đắt hơn sẽ hỏi bạn trước. Mọi quyết định đều được ghi lại.",
+    },
+    yes: "Đồng ý, làm mà không hỏi",
+    no: "Không, việc quan trọng thì hỏi tôi",
+    failed: "Không lưu được câu trả lời. Hãy chọn trong Không gian làm việc > Chính sách vận hành.",
+  },
   done: {
     title: "{{name}} đã sẵn sàng",
     body: "Hãy cho Bot biết bạn cần giúp gì trước tiên.",

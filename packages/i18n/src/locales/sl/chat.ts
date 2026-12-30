@@ -249,6 +249,12 @@ export const chat: Translated = {
       goesOn: "{{name}} napove naslednji korak in se ustavi. Čez trenutek nadaljuje samodejno.",
       stopped: "Ustavljeno, preden je bilo končano.",
     },
+    unfinished: {
+      goesOn: "Vse še ni narejeno. {{name}} nadaljuje brez spodbude.",
+      stopped: "Vse še ni narejeno. {{name}} lahko nadaljuje, ko rečete.",
+      gaveUp:
+        "{{name}}: samostojno nadaljevanje ni prineslo napredka. Kaj manjka, piše v zadnjem odgovoru.",
+    },
   },
   backup: {
     live: {
@@ -308,6 +314,12 @@ export const chat: Translated = {
   compactionCount_two: "{{count}} starejši sporočili sta povzeti, da je več prostora",
   compactionCount_few: "{{count}} starejša sporočila so povzeta, da je več prostora",
   compactionCount_other: "{{count}} starejših sporočil je povzetih, da je več prostora",
+  fresh: {
+    start: "Začni na čisto",
+    line: "Klepet se je začel na čisto. {{name}} ohrani spomin, pravila in veščine.",
+    busy: "Na čisto lahko začnete, ko je ta odgovor končan.",
+    failed: "Klepeta ni bilo mogoče začeti na čisto. Poskusite znova čez trenutek.",
+  },
   wake: {
     helpers: "Pomočniki so končali",
     command: "Ukaz se je končal",
@@ -319,6 +331,7 @@ export const chat: Translated = {
     carry: "Nadaljuje ustavljeni odgovor",
     steps: "Porabljeni koraki za en odgovor",
     announced: "Samodejno nadaljevanje",
+    unfinished: "Nadaljevanje s tem, kar je manjkalo",
     wait: "Čakanje v tem klepetu se je končalo",
     mail: "Prišla je e-pošta",
     plan: "Vsi deli načrta so se ustavili",
@@ -669,6 +682,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Ukazi",
+    new: "Začni na čisto",
+    newHint: "Pusti prejšnja sporočila za sabo; spomin, pravila in veščine ostanejo",
     goal: "Nastavi cilj",
     goalHint: "Bot dela, dokler cilj ni dosežen",
     btw: "Hitro vprašanje",
@@ -1231,10 +1246,11 @@ export const chat: Translated = {
     thinking: "Razmišljanje",
     full: "Zasedenost klepeta",
     fullValue: "Zasedeno: {{percent}} %",
-    fullHint: "Ko se klepet napolni, {{name}} povzame najstarejša sporočila, da sprosti prostor.",
+    fullHint:
+      "Ko se klepet napolni, {{name}} povzame najstarejša sporočila, da sprosti prostor. Začnite na čisto, da jih pustite za sabo; spomin, pravila in veščine Bota ostanejo.",
     summarize: "Povzemi zdaj",
     summarizing: "Povzemanje…",
-    summarizeBusy: "Klepet lahko povzamete, ko {{name}} konča ta odgovor.",
+    makeRoomBusy: "To lahko naredite, ko {{name}} konča ta odgovor.",
     summarizeFailed: "Klepeta ni bilo mogoče povzeti. Poskusite znova čez trenutek.",
     cost: "Dosedanji strošek",
     costUnknown: "Storitev modela ga ne sporoča",

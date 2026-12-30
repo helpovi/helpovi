@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "ヘルパーに依頼しました",
     failed: "ヘルパーに依頼できませんでした",
   },
+  list: {
+    running: "リストを処理中",
+    done: "リストを処理しました",
+    failed: "リストの処理が完了しませんでした",
+  },
   plan: {
     running: "計画を作成中",
     done: "計画を更新しました",

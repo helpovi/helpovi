@@ -253,6 +253,12 @@ export const chat: Translated = {
         "{{name}} disse qual é a próxima etapa e parou. Daqui a pouco continua por conta própria.",
       stopped: "Parou antes de terminar.",
     },
+    unfinished: {
+      goesOn: "Ainda não está tudo feito. {{name}} continua por conta própria.",
+      stopped: "Ainda não está tudo feito. {{name}} pode continuar quando você disser.",
+      gaveUp:
+        "{{name}} continuou por conta própria e não avançou mais. A última resposta diz o que falta.",
+    },
   },
   backup: {
     live: {
@@ -307,6 +313,12 @@ export const chat: Translated = {
   compactionCount_one: "{{count}} mensagem antiga foi resumida para liberar espaço",
   compactionCount_many: "{{count}} de mensagens antigas foram resumidas para liberar espaço",
   compactionCount_other: "{{count}} mensagens antigas foram resumidas para liberar espaço",
+  fresh: {
+    start: "Começar do zero",
+    line: "A conversa começou do zero. {{name}} mantém a própria memória, as regras e as habilidades.",
+    busy: "Você pode começar do zero quando esta resposta terminar.",
+    failed: "Não foi possível começar a conversa do zero. Tente de novo daqui a pouco.",
+  },
   wake: {
     helpers: "Os ajudantes terminaram",
     command: "Um comando terminou",
@@ -318,6 +330,7 @@ export const chat: Translated = {
     carry: "Continuando a resposta que parou",
     steps: "Usou todas as etapas de uma resposta",
     announced: "Continuou por conta própria",
+    unfinished: "Continuou com o que faltava",
     wait: "Uma espera nesta conversa terminou",
     mail: "Chegou um e-mail",
     plan: "Todas as partes de um plano pararam",
@@ -656,6 +669,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Comandos",
+    new: "Começar do zero",
+    newHint: "Deixa as mensagens antigas para trás; memória, regras e habilidades ficam",
     goal: "Definir um objetivo",
     goalHint: "O Bot trabalha até concluir",
     btw: "Pergunta rápida",
@@ -1201,10 +1216,11 @@ export const chat: Translated = {
     thinking: "Raciocínio",
     full: "Espaço ocupado na conversa",
     fullValue: "{{percent}}% ocupado",
-    fullHint: "Quando o espaço acaba, {{name}} resume as mensagens mais antigas para liberar mais.",
+    fullHint:
+      "Quando o espaço acaba, {{name}} resume as mensagens mais antigas para liberar mais. Comece do zero para deixá-las para trás: memória, regras e habilidades ficam.",
     summarize: "Resumir agora",
     summarizing: "Resumindo…",
-    summarizeBusy: "Você pode resumir quando {{name}} terminar esta resposta.",
+    makeRoomBusy: "Você pode fazer isso quando {{name}} terminar esta resposta.",
     summarizeFailed: "Não foi possível resumir a conversa. Tente de novo daqui a pouco.",
     cost: "Custo até agora",
     costUnknown: "Não informado pelo serviço do modelo",

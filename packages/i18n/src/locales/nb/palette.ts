@@ -54,6 +54,7 @@ export const palette: Translated = {
       models: "ki tjeneste nøkkel leverandør abonnement tenkning",
       notifications: "varsler push lyd meldinger server av",
       security: "innlogging passord passnøkkel enheter kode",
+      assistants: "chatgpt claude cursor codex mcp koble til tilkobling ekstern ki",
       remoteAccess: "utvendig adresse internett tunnel domene telefon",
       backups: "sikkerhetskopi gjenopprette kopi gjenopprettingsnøkkel",
       memory: "huske honcho hente fram glemme",

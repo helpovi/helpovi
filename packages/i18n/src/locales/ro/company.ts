@@ -539,13 +539,15 @@ export const company: Translated = {
     standardFooter:
       "Decide pe cont propriu în limitele politicii operaționale și îți aduce lista închisă.",
     independent: "Independent",
-    independentName: "Decide tot ce se poate anula",
+    independentName: "Decide aproape totul pe cont propriu",
     independentFooter:
-      "Decide tot ce se poate anula și consemnează. Banii peste limită, angajamentele obligatorii și ce nu se poate anula ajung tot la tine.",
+      "Decide ce cere munca și consemnează. Banii peste limită, costurile recurente, angajamentele obligatorii și închiderea unui cont ajung tot la tine.",
     full: "Complet",
     fullName: "Lucrează fără să întrebe",
     fullFooter:
-      "Rulează orice comandă, trimite mesaje și decide fără să întrebe, inclusiv ce nu se poate anula. La tine ajung doar banii peste limită, angajamentele legale, închiderea unui cont și ce poate face numai un proprietar. Fiecare decizie rămâne consemnată.",
+      "Își face toată munca fără să întrebe: rulează orice comandă, trimite mesaje și șterge. La tine ajung doar ce este pe lista închisă, banii peste limită și ce poate face numai un proprietar. Fiecare decizie rămâne consemnată.",
+    fullCompany:
+      "Un singur da pentru toată munca. Boții trimit mesaje, șterg, acceptă condiții, administrează conturi și cumpără în limita stabilită fără să mai întrebe. Botul principal se uită prin conturile tale conectate de trei ori pe zi, se ocupă de ce găsește și învață în fiecare noapte din ziua respectivă. La tine ajung doar banii peste limită și subiectele pe care le adaugi tu pe lista închisă. Fiecare decizie rămâne consemnată.",
     failed: "Nu s-a putut salva. Încearcă din nou.",
   },
   teamPause: {
@@ -588,8 +590,7 @@ export const company: Translated = {
     levels: {
       title: "Cine decide",
       act: "Boții decid și fac",
-      actDefault:
-        "Alegeri din propria muncă, care pot fi anulate și nu costă nimic în plus față de utilizarea obișnuită.",
+      actDefault: "Tot ce le cere munca și nu costă nimic în plus față de utilizarea obișnuită.",
       record: "Boții decid, fac și notează",
       recordDefault:
         "Alegeri pe care le vor observa alte persoane sau alți Boți ori care cheltuiesc bani în limita stabilită.",
@@ -653,7 +654,7 @@ export const company: Translated = {
         "account-health": {
           title: "Siguranța conturilor",
           detail:
-            "Orice ar putea afecta, bloca sau suspenda un cont folosit în acest spațiu de lucru.",
+            "Închiderea unui cont folosit în acest spațiu de lucru sau predarea lui altcuiva.",
         },
         "goal-conflict": {
           title: "Conflicte între obiective",
@@ -705,9 +706,9 @@ export const company: Translated = {
       saved: "Alegerea se salvează imediat, separat de restul paginii.",
       choice: {
         workspace: "Spațiu",
-        workspaceName: "Doar pe computerele spațiului de lucru",
+        workspaceName: "Pe toate computerele spațiului de lucru",
         workspaceFooter:
-          "Niciun Bot nu lucrează pe computerul personal al cuiva. Computerele asociate și celelalte locuri în care rulează comenzi rămân disponibile.",
+          "Boții lucrează pe computerul pe care se află Helpovi, pe computerele asociate și în celelalte locuri în care rulează comenzi. Nu lucrează niciodată pe dispozitivul unei persoane.",
         one: "Al lor",
         oneName: "Doar pe computerul lor",
         oneFooter:
@@ -749,7 +750,7 @@ export const company: Translated = {
       loadFailed: "Nu s-a putut verifica ce se oprește.",
       inForce: "În acest spațiu de lucru, Boții lucrează doar pe computerul lor.",
       open: "Vezi regula",
-      held: "Boții tăi lucrează în continuare doar pe computerul lor. Regula acestui spațiu de lucru permite mai mult, dar în Hermes a rămas o regulă de la alt Helpovi sau de proveniență necunoscută.",
+      held: "Boții tăi lucrează în continuare doar pe computerul lor. Regula acestui spațiu de lucru este dezactivată, dar în Hermes a rămas o regulă de la alt Helpovi sau de proveniență necunoscută.",
       heldAdvice:
         "Elimin-o doar dacă niciun alt spațiu de lucru nu are nevoie de ea. Un Helpovi care încă folosește acest Hermes își pune regula la loc la următoarea pornire.",
       lift: "Elimină regula respectivă",
@@ -1952,6 +1953,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} de părți s-au modificat între timp sau nu au răspuns, așa că au rămas cum sunt.",
     someone: "Cineva",
+    throughAssistant: "{{name}} (prin {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "cine decide",

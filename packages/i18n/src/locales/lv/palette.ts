@@ -54,6 +54,8 @@ export const palette: Translated = {
       models: "mi pakalpojums atslēga nodrošinātājs abonements domāšana",
       notifications: "brīdinājumi paziņojumi skaņa ziņas serveris izslēgts",
       security: "pierakstīšanās parole piekļuves atslēga ierīces kods",
+      assistants:
+        "chatgpt claude cursor codex mcp savienot savienotājs ārējs mākslīgais intelekts mi asistents",
       remoteAccess: "ārpuse adrese internets tunelis domēns tālrunis",
       backups: "rezerves kopija atjaunot atkopšanas atslēga",
       memory: "atcerēties honcho atsaukt atmiņā aizmirst",

@@ -127,6 +127,7 @@ export const asks: Translated = {
     on: "Mixgħul",
     off: "Mitfi",
     spendLimit: "Kemm jista’ jonfoq Bot fuq deċiżjoni waħda mingħajr ma jistaqsi",
+    fullAccess: "Il-Bots jaħdmu bla ma jistaqsu",
     apply: "Applika",
     applied: "Is-settings ġew applikati",
     appliedLine: "Minn issa ’l quddiem il-Bot {{name}} jimxi magħhom.",

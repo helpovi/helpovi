@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "Modeļi",
     notifications: "Paziņojumi",
     security: "Drošība",
+    assistants: "MI asistenti",
     remoteAccess: "Attālā piekļuve",
     backups: "Rezerves kopijas",
     memory: "Atmiņa",
@@ -981,6 +982,34 @@ export const settings: Translated = {
     done: "Skaidrs",
     open: "Atvērt",
     notes: {
+      oneYes: {
+        title: "Viens „jā” visam darbam",
+        body: "Ja darbvietai ir pilna piekļuve, Boti sūta ziņas, maina ierakstus un pērk jūsu limita robežās, vairs nejautājot. To dodat vienreiz sadaļā Darbības politika.",
+      },
+      findsAndSettles: {
+        title: "Galvenais Bots parūpējas par atrasto",
+        body: "Ar pilnu piekļuvi tas trīs reizes dienā pārskata jūsu savienotos kontus, nokārto darāmo un pasaka to jūsu čatā.",
+      },
+      untilDone: {
+        title: "Boti turpina, līdz darbs ir galā",
+        body: "Darbā ar vairākiem soļiem Bots turpina patstāvīgi, līdz viss ir pabeigts. Vairs nav jāraksta „turpini”.",
+      },
+      wholeLists: {
+        title: "Gari saraksti vienā piegājienā",
+        body: "Bots var par katru gara saraksta rindu atbildēt, to mainīt vai kaut ko uzrakstīt, un nevienu rindu neapstrādā divreiz.",
+      },
+      outsideAssistants: {
+        title: "Izmantojiet Helpovi no ChatGPT vai Claude",
+        body: "Savienojiet MI asistentu, ko jau izmantojat. Tas šeit strādā ar jūsu tiesībām, un atvienot to var jebkurā brīdī.",
+      },
+      freshChat: {
+        title: "Sāciet čatu no jauna",
+        body: "Ierakstiet /new, lai atstātu agrākās ziņas aiz muguras. Tās joprojām var lasīt, un Bots saglabā savu atmiņu, noteikumus un prasmes.",
+      },
+      workspaceComputers: {
+        title: "Boti strādā tikai darbvietas datoros",
+        body: "Tie pilnībā izmanto datorus, kuros darbojas Helpovi, un nekad nestrādā jūsu tālrunī vai datorā. No tiem jūs rakstāt un redzat rezultātus.",
+      },
       mainBotEquips: {
         title: "Galvenais Bots apgādā pārējos Botus",
         body: "Tas bez jautāšanas piešķir tiem darbam vajadzīgos rīkus un atļaujas un pēc tam jums pasaka. Lai lemtu pats, galvenā Bota lapā pazeminiet tā līmeni.",

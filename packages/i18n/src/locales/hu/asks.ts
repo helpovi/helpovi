@@ -127,6 +127,7 @@ export const asks: Translated = {
     on: "Bekapcsolva",
     off: "Kikapcsolva",
     spendLimit: "Mennyit költhet egy Bot kérdés nélkül egy döntésre",
+    fullAccess: "A Botok kérdés nélkül dolgozzanak",
     apply: "Alkalmazás",
     applied: "Beállítások alkalmazva",
     appliedLine: "{{name}} mostantól ezek szerint dolgozik.",

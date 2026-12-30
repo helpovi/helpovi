@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "Modeli",
     notifications: "Obvestila",
     security: "Varnost",
+    assistants: "Asistenti UI",
     remoteAccess: "Oddaljeni dostop",
     backups: "Varnostne kopije",
     memory: "Spomin",
@@ -993,6 +994,34 @@ export const settings: Translated = {
     done: "Razumem",
     open: "Odpri",
     notes: {
+      oneYes: {
+        title: "Ena odobritev za vse delo",
+        body: "S polnim dostopom za delovni prostor Boti pošiljajo sporočila, spreminjajo zapise in kupujejo znotraj vaše omejitve, ne da bi znova vprašali. Daste ga enkrat v pravilniku delovanja.",
+      },
+      findsAndSettles: {
+        title: "Glavni Bot poskrbi za to, kar najde",
+        body: "S polnim dostopom trikrat na dan pregleda vaše povezane račune, uredi, kar je treba, in vam to pove v klepetu.",
+      },
+      untilDone: {
+        title: "Boti nadaljujejo, dokler delo ni končano",
+        body: "Pri delu z več koraki Bot sam nadaljuje, dokler ni vse končano. Ni vam več treba pisati »nadaljuj«.",
+      },
+      wholeLists: {
+        title: "Dolgi seznami naenkrat",
+        body: "Bot lahko za vsako vrstico dolgega seznama odgovori, kaj spremeni ali napiše in nobene vrstice ne dela dvakrat.",
+      },
+      outsideAssistants: {
+        title: "Helpovi iz ChatGPT ali Claude",
+        body: "Povežite asistenta UI, ki ga že uporabljate. Tukaj dela z vašimi pravicami, povezavo pa lahko kadar koli prekinete.",
+      },
+      freshChat: {
+        title: "Klepet na čisto",
+        body: "Napišite /new in prejšnja sporočila pustite za sabo. Še vedno jih lahko berete, Bot pa ohrani spomin, pravila in veščine.",
+      },
+      workspaceComputers: {
+        title: "Boti delajo samo na računalnikih delovnega prostora",
+        body: "Računalnike, na katerih teče Helpovi, uporabljajo v celoti, na vašem telefonu ali računalniku pa nikoli ne delajo. Z njiju pišete in gledate rezultate.",
+      },
       mainBotEquips: {
         title: "Glavni Bot opremi druge Bote",
         body: "Orodja in dovoljenja, ki jih potrebujejo za delo, jim da brez spraševanja in vam to nato sporoči. Če želite odločati sami, na strani glavnega Bota znižajte, koliko odloča sam.",

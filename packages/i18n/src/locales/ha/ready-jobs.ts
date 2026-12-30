@@ -93,16 +93,16 @@ export const readyJobs: Translated = {
   },
   look: {
     question:
-      "Wannan Bot ya riƙa duba asusunku da aka haɗa lokaci zuwa lokaci, ya gaya muku abin da ke buƙatarku?",
-    does: "Yana karanta imel da kalandar da aka haɗa, yana kawo kati ɗaya ne iyaka kowane lokaci, ku kaɗai.",
+      "Shin wannan Bot ya riƙa duba asusanku da aka haɗa lokaci zuwa lokaci, ya kula da abin da ya samu?",
+    does: "Yana karanta imel, kalanda da sauran sabis da aka haɗa. Abin da ake buƙatar yi yana gama shi a hirarku: yana amsawa, yana tsara lokaci, yana gyara kuma yana faɗa muku abin da ya yi.",
     never:
-      "Helpovi na ƙin duk wani abu dabam yayin dubawa: ba ya aika komai, ba ya canza komai kuma ba ya buɗe shafin intanet. Yana iya barin daftari a akwatin imel ɗinku.",
+      "Yayin dubawa karatu kawai yake yi, don haka babu abin da ke cikin imel ɗin baƙo da zai sa shi ya yi wani abu. Daga baya yana aiki a hirarku, da ƙa’idojin da aka saba.",
     cost: "Kowace dubawa na ɗan amfani da asusun AI ɗinku, kowace rana.",
     often: "Sau nawa a rana?",
     times_one: "Sau ɗaya",
     times_other: "Sau {{count}}",
     yes: "Eh, duba mini",
-    started: "An fara dubawa ta farko. Abin da ke buƙatarku na bayyana a shafin Wurin aiki.",
+    started: "An fara dubawa ta farko. Abin da ya fito zai bayyana a hirarku.",
     startFailed: "An kasa fara dubawa. Ku sake gwadawa.",
     on: "{{bot}} na duba muku asusunku da aka haɗa.",
     stop: "Daina dubawa",

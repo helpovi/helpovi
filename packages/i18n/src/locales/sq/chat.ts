@@ -248,6 +248,12 @@ export const chat: Translated = {
       goesOn: "{{name}} tha hapin tjetër dhe u ndal. Pas pak vazhdon vetë.",
       stopped: "U ndal para se të mbaronte.",
     },
+    unfinished: {
+      goesOn: "Ende nuk është kryer gjithçka. {{name}} vazhdon vetë.",
+      stopped: "Ende nuk është kryer gjithçka. {{name}} mund të vazhdojë kur t’i thuash.",
+      gaveUp:
+        "{{name}} vazhdoi vetë, por nuk përparoi më tej. Përgjigja e fundit thotë çfarë mungon.",
+    },
   },
   backup: {
     live: {
@@ -298,6 +304,12 @@ export const chat: Translated = {
   compaction: "Mesazhet e mëparshme u përmblodhën për të liruar vend",
   compactionCount_one: "{{count}} mesazh i mëparshëm u përmblodh për të liruar vend",
   compactionCount_other: "{{count}} mesazhe të mëparshme u përmblodhën për të liruar vend",
+  fresh: {
+    start: "Fillo nga e para",
+    line: "U fillua nga e para. {{name}} e ruan kujtesën, rregullat dhe aftësitë.",
+    busy: "Mund të fillosh nga e para kur të mbarojë kjo përgjigje.",
+    failed: "Biseda nuk filloi dot nga e para. Provo përsëri pas pak.",
+  },
   wake: {
     helpers: "Ndihmësit u kthyen",
     command: "Mbaroi një komandë",
@@ -309,6 +321,7 @@ export const chat: Translated = {
     carry: "Po vazhdon përgjigjen e ndalur",
     steps: "Përdori të gjithë hapat për një përgjigje",
     announced: "Vazhdoi vetë",
+    unfinished: "Vazhdoi me atë që mungonte",
     wait: "Mbaroi një pritje në këtë bisedë",
     mail: "Erdhi një email",
     plan: "U ndalën të gjitha pjesët e një plani",
@@ -635,6 +648,8 @@ export const chat: Translated = {
   },
   commands: {
     label: "Komandat",
+    new: "Fillo nga e para",
+    newHint: "Lëri pas mesazhet e mëparshme; kujtesa, rregullat dhe aftësitë mbeten",
     goal: "Vendos një objektiv",
     goalHint: "Vazhdo punën derisa të arrihet",
     btw: "Pyetje e shpejtë",
@@ -1168,10 +1183,11 @@ export const chat: Translated = {
     thinking: "Të menduarit",
     full: "Sa është mbushur biseda",
     fullValue: "{{percent}}% e mbushur",
-    fullHint: "Kur mbushet, {{name}} përmbledh mesazhet më të vjetra për të liruar vend.",
+    fullHint:
+      "Kur mbushet, {{name}} përmbledh mesazhet më të hershme për të bërë vend. Fillo nga e para që t’i lësh pas; kujtesa, rregullat dhe aftësitë mbeten.",
     summarize: "Përmblidhe tani",
     summarizing: "Po përmblidhet…",
-    summarizeBusy: "Mund ta përmbledhësh sapo {{name}} të mbarojë këtë përgjigje.",
+    makeRoomBusy: "Këtë mund ta bësh kur {{name}} të mbarojë këtë përgjigje.",
     summarizeFailed: "Biseda nuk u përmblodh. Provo përsëri pas pak.",
     cost: "Kostoja deri tani",
     costUnknown: "Shërbimi i modelit nuk e tregon",

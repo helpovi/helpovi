@@ -506,13 +506,15 @@ export const company: Translated = {
     standardName: "Järgib tegevuspõhimõtteid",
     standardFooter: "Otsustab tegevuspõhimõtete piires üksi ja toob sulle kindla loendi.",
     independent: "Iseseisev",
-    independentName: "Otsustab kõik, mida saab tagasi võtta",
+    independentName: "Otsustab peaaegu kõik ise",
     independentFooter:
-      "Otsustab kõik, mida saab tagasi võtta, ja paneb kirja. Limiidist suurem raha, siduvad kohustused ja see, mida tagasi võtta ei saa, tulevad ikka sinuni.",
+      "Otsustab, mida töö nõuab, ja paneb selle kirja. Limiiti ületav raha, korduvad kulud, siduvad kohustused ja konto sulgemine jõuavad ikka sinuni.",
     full: "Täielik",
     fullName: "Töötab küsimata",
     fullFooter:
-      "Käivitab kõik käsud, saadab sõnumeid ja otsustab küsimata, ka seda, mida ei saa tagasi võtta. Sulle jõuavad ainult limiiti ületav kulu, õiguslikud kohustused, konto sulgemine ja see, mida tohib teha ainult omanik. Iga otsus jääb kirja.",
+      "Teeb kogu oma töö küsimata: käivitab iga käsu, saadab sõnumeid ja kustutab. Sinuni jõuavad ainult kindlas loendis olev, limiiti ületav raha ja see, mida tohib teha ainult omanik. Iga otsus jääb kirja.",
+    fullCompany:
+      "Üks jah kogu töö jaoks. Botid saadavad sõnumeid, kustutavad, nõustuvad tingimustega, haldavad kontosid ja ostavad limiidi piires uuesti küsimata. Põhibot vaatab sinu ühendatud kontod üle kolm korda päevas, hoolitseb leitu eest ja õpib igal ööl päevast. Sinuni jõuavad ainult limiiti ületav raha ja teemad, mille lisad ise kindlasse loendisse. Iga otsus jääb kirja.",
     failed: "Seda ei õnnestunud salvestada. Proovi uuesti.",
   },
   teamPause: {
@@ -554,8 +556,7 @@ export const company: Translated = {
     levels: {
       title: "Kes otsustab",
       act: "Botid otsustavad ja teevad",
-      actDefault:
-        "Valikud oma töö piires, mida saab tagasi võtta ja mis ei too tavapärasest suuremaid kulusid.",
+      actDefault: "Kõik, mida nende töö nõuab ja mis ei maksa midagi peale tavapärase kasutuse.",
       record: "Botid otsustavad, teevad ja panevad kirja",
       recordDefault:
         "Valikud, mida teised inimesed või Botid märkavad või mis kulutavad limiidi piires raha.",
@@ -617,8 +618,7 @@ export const company: Translated = {
         },
         "account-health": {
           title: "Kontode seisund",
-          detail:
-            "Kõik, mis võib mõnda selle tööruumi kontot kahjustada, selle lukustada või peatada.",
+          detail: "Selles tööruumis kasutatava konto sulgemine või kellelegi teisele üleandmine.",
         },
         "goal-conflict": {
           title: "Eesmärkide vastuolu",
@@ -670,9 +670,9 @@ export const company: Translated = {
       saved: "See salvestatakse kohe, selle lehe muudest seadetest eraldi.",
       choice: {
         workspace: "Tööruumis",
-        workspaceName: "Ainult tööruumi arvutites",
+        workspaceName: "Tööruumi igas arvutis",
         workspaceFooter:
-          "Ükski Bot ei tööta inimeste enda arvutites. Seotud arvutid ja muud kohad, kus käske käivitatakse, jäävad alles.",
+          "Botid töötavad arvutis, kus on Helpovi, seotud arvutites ja teistes käskude käivitamise kohtades. Inimese enda seadmes ei tööta nad kunagi.",
         one: "Oma arvutis",
         oneName: "Ainult oma arvutis",
         oneFooter:
@@ -712,7 +712,7 @@ export const company: Translated = {
       loadFailed: "Ei õnnestunud laadida, mis jääks seisma.",
       inForce: "Selles tööruumis töötavad Botid ainult oma arvutis.",
       open: "Vaata reeglit",
-      held: "Sinu Botid töötavad endiselt ainult oma arvutis. Selle tööruumi reegel lubab rohkem, aga Hermeses kehtib veel mõne teise Helpovi reegel või reegel, mille päritolu pole teada.",
+      held: "Sinu Botid töötavad endiselt ainult oma arvutis. Selle tööruumi reegel on väljas, aga nende Hermeses on veel teise Helpovi reegel või reegel, mille päritolu ei saa kindlaks teha.",
       heldAdvice:
         "Eemalda see ainult siis, kui ükski teine tööruum seda ei vaja. Helpovi, mis seda Hermest veel kasutab, lisab oma reegli järgmisel käivitumisel uuesti.",
       lift: "Eemalda see reegel",
@@ -1844,6 +1844,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} osa oli vahepeal muutunud või polnud kättesaadav, seega jäid need nii, nagu on.",
     someone: "Keegi",
+    throughAssistant: "{{name}} (assistendi {{assistant}} kaudu)",
     server: "Helpovi",
     fields: {
       levels: "kes otsustab",

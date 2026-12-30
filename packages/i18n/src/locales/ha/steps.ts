@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "An tura mataimaka",
     failed: "An kasa tura mataimaka",
   },
+  list: {
+    running: "Ana aiki a kan jeri",
+    done: "An yi aiki a kan jeri",
+    failed: "An kasa gama jerin",
+  },
   plan: {
     running: "Ana tsara aiki",
     done: "An sabunta tsari",

@@ -586,13 +586,15 @@ export const company: Translated = {
     standardFooter:
       "Jiddeċiedi waħdu fi ħdan il-politika operattiva u jġiblek biss dak li hemm fil-lista magħluqa tagħha.",
     independent: "Indipendenti",
-    independentName: "Jiddeċiedi dak kollu li jista’ jitreġġa’ lura",
+    independentName: "Jiddeċiedi kważi kollox waħdu",
     independentFooter:
-      "Jiddeċiedi dak kollu li jista’ jitreġġa’ lura u jniżżlu. Flus ’il fuq mil-limitu, impenji vinkolanti u dak li ma jistax jitreġġa’ lura xorta jiġu għandek.",
+      "Jiddeċiedi dak li jeħtieġ xogħlu u jniżżlu. Flus ’il fuq mil-limitu, spejjeż rikorrenti, impenji vinkolanti u l-għeluq ta’ kont xorta jiġu għandek.",
     full: "Sħiħa",
     fullName: "Jaħdem bla ma jistaqsi",
     fullFooter:
-      "Iħaddem kull kmand, jibgħat messaġġi u jiddeċiedi bla ma jistaqsi, anki dak li ma jistax jitreġġa’ lura. Għandek jiġu biss flus ’il fuq mil-limitu, impenji legali, l-għeluq ta’ kont u dak li sid biss jista’ jagħmel. Kull deċiżjoni tibqa’ mniżżla.",
+      "Jagħmel xogħlu kollu bla ma jistaqsi: iħaddem kull kmand, jibgħat messaġġi u jħassar. Għandek jiġu biss dak li hemm fil-lista magħluqa, flus ’il fuq mil-limitu u dak li sid biss jista’ jagħmel. Kull deċiżjoni tibqa’ mniżżla.",
+    fullCompany:
+      "Iva waħda għax-xogħol kollu. Il-Bots jibagħtu messaġġi, iħassru, jaċċettaw termini, jimmaniġġjaw kontijiet u jixtru sal-limitu bla ma jerġgħu jistaqsu. Il-Bot prinċipali jħares lejn il-kontijiet konnessi tiegħek tliet darbiet kuljum, jieħu ħsieb dak li jsib, u jitgħallem mill-ġurnata kull lejl. Għandek jiġu biss flus ’il fuq mil-limitu u s-suġġetti li żżid int stess mal-lista magħluqa. Kull deċiżjoni tibqa’ mniżżla.",
     failed: "Dan ma ġiex issejvjat. Erġa’ pprova.",
   },
   teamPause: {
@@ -636,8 +638,7 @@ export const company: Translated = {
     levels: {
       title: "Min jiddeċiedi",
       act: "Il-Bots jiddeċiedu u jagħmlu",
-      actDefault:
-        "Għażliet fix-xogħol tagħhom stess li jistgħu jitreġġgħu lura u ma jiswew xejn iktar mill-użu tas-soltu.",
+      actDefault: "Kull ma jeħtieġ xogħolhom u li ma jiswiex iktar mill-użu tas-soltu tagħhom.",
       record: "Il-Bots jiddeċiedu, jagħmlu u jżommu rekord",
       recordDefault:
         "Għażliet li nies jew Bots oħra jindunaw bihom, jew li jonfqu flus sal-limitu.",
@@ -706,7 +707,7 @@ export const company: Translated = {
         "account-health": {
           title: "Sigurtà tal-kontijiet",
           detail:
-            "Kull ma jista’ jagħmel ħsara lil kont li jintuża f’dan l-ispazju tax-xogħol, isakkru jew jissospendih.",
+            "L-għeluq ta’ kont użat f’dan l-ispazju tax-xogħol, jew li jingħata lil ħaddieħor.",
         },
         "goal-conflict": {
           title: "Għanijiet li jaħbtu",
@@ -758,9 +759,9 @@ export const company: Translated = {
       saved: "Din l-għażla tiġi ssejvjata mill-ewwel, separata mill-bqija tal-paġna.",
       choice: {
         workspace: "Spazju",
-        workspaceName: "Fuq il-kompjuters tal-ispazju tax-xogħol biss",
+        workspaceName: "Fuq kull kompjuter tal-ispazju tax-xogħol",
         workspaceFooter:
-          "L-ebda Bot ma jaħdem fuq il-kompjuter ta’ persuna. Il-kompjuters imqabbdin u l-postijiet l-oħra fejn jitħaddmu l-kmandi jibqgħu.",
+          "Il-Bots jaħdmu fuq il-kompjuter li fuqu jinsab Helpovi, fuq kompjuters imqabbdin u fil-postijiet l-oħra fejn jitħaddmu l-kmandi. Qatt ma jaħdmu fuq l-apparat ta’ persuna.",
         one: "Tagħhom",
         oneName: "Fuq il-kompjuter tagħhom biss",
         oneFooter:
@@ -805,7 +806,7 @@ export const company: Translated = {
       loadFailed: "Ma nqarax x’se jieqaf.",
       inForce: "F’dan l-ispazju tax-xogħol, il-Bots jaħdmu biss fuq il-kompjuter tagħhom.",
       open: "Ara r-regola",
-      held: "Il-Bots tiegħek għadhom jaħdmu biss fuq il-kompjuter tagħhom. Ir-regola ta’ dan l-ispazju tax-xogħol tħallihom jaħdmu f’iktar postijiet, imma f’Hermes tagħhom għad hemm regola ta’ Helpovi ieħor, jew waħda li mhux magħruf minn fejn ġiet.",
+      held: "Il-Bots tiegħek għadhom jaħdmu biss fuq il-kompjuter tagħhom. Ir-regola ta’ dan l-ispazju tax-xogħol hija mitfija, imma Hermes tagħhom għad għandu waħda minn Helpovi ieħor, jew waħda li ma jistax jingħad minn fejn ġiet.",
       heldAdvice:
         "Neħħiha biss jekk l-ebda spazju tax-xogħol ieħor ma għandu bżonnha. Jekk Helpovi ieħor għadu juża din l-installazzjoni ta’ Hermes, jerġa’ jpoġġi r-regola d-darba li jmiss li jibda.",
       lift: "Neħħi dik ir-regola",
@@ -2082,6 +2083,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} parti nbidlu minn dakinhar jew ma rrispondewx, għalhekk baqgħu kif inhuma.",
     someone: "Xi ħadd",
+    throughAssistant: "{{name}} (permezz ta’ {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "min jiddeċiedi",

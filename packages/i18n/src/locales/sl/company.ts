@@ -562,13 +562,15 @@ export const company: Translated = {
     standardFooter:
       "V okviru pravilnika delovanja odloča sam, vam pa prinese le zadeve z njegovega zaprtega seznama.",
     independent: "Samostojno",
-    independentName: "Odloča o vsem, kar je mogoče razveljaviti",
+    independentName: "O skoraj vsem odloča sam",
     independentFooter:
-      "Odloča o vsem, kar je mogoče razveljaviti, in to zapiše. Denar nad omejitvijo, zavezujoče obveznosti in vse, česar ni mogoče razveljaviti, še vedno pride k vam.",
+      "Odloča o tem, kar zahteva delo, in to zapiše. Denar nad omejitvijo, ponavljajoči se stroški, zavezujoče obljube in zaprtje računa še vedno pridejo k vam.",
     full: "Polno",
     fullName: "Dela brez spraševanja",
     fullFooter:
-      "Zažene vsak ukaz, pošilja sporočila in odloča brez spraševanja, tudi o tem, česar ni mogoče razveljaviti. K vam pridejo le poraba nad omejitvijo, pravne obveznosti, zaprtje računa in to, kar sme samo lastnik. Vsaka odločitev ostane zapisana.",
+      "Vse delo opravi brez spraševanja: izvede vsak ukaz, pošilja sporočila in briše. K vam pride le to, kar je na zaprtem seznamu, denar nad omejitvijo in to, kar sme le lastnik. Vsaka odločitev ostane zabeležena.",
+    fullCompany:
+      "Ena odobritev za vse delo. Boti pošiljajo sporočila, brišejo, sprejemajo pogoje, upravljajo račune in kupujejo znotraj omejitve, ne da bi znova vprašali. Glavni Bot trikrat na dan pregleda vaše povezane račune, poskrbi za to, kar najde, in se vsako noč uči iz preteklega dne. K vam pridejo le denar nad omejitvijo in področja, ki jih na zaprti seznam dodate sami. Vsaka odločitev ostane zabeležena.",
     failed: "Tega ni bilo mogoče shraniti. Poskusite znova.",
   },
   teamPause: {
@@ -612,8 +614,7 @@ export const company: Translated = {
     levels: {
       title: "Kdo odloča",
       act: "Bot odloči in naredi",
-      actDefault:
-        "Odločitve pri lastnem delu, ki jih je mogoče razveljaviti in poleg običajne uporabe nič ne stanejo.",
+      actDefault: "Vse, kar zahteva njihovo delo in ne stane nič več od običajne uporabe.",
       record: "Bot odloči, naredi in zabeleži",
       recordDefault:
         "Odločitve, ki jih bodo opazili drugi ljudje ali Boti ali pri katerih se porabi denar v okviru omejitve.",
@@ -679,7 +680,7 @@ export const company: Translated = {
         "account-health": {
           title: "Stanje računov",
           detail:
-            "Vse, kar bi lahko škodovalo računu v tem delovnem prostoru, ga zaklenilo ali začasno blokiralo.",
+            "Zaprtje računa, ki se uporablja v tem delovnem prostoru, ali njegova predaja komu drugemu.",
         },
         "goal-conflict": {
           title: "Nasprotja med cilji",
@@ -730,9 +731,9 @@ export const company: Translated = {
       saved: "Ta nastavitev se shrani takoj, ločeno od drugih na tej strani.",
       choice: {
         workspace: "Prostor",
-        workspaceName: "Samo na računalnikih delovnega prostora",
+        workspaceName: "Na vseh računalnikih delovnega prostora",
         workspaceFooter:
-          "Noben Bot ne dela na računalnikih ljudi. Seznanjeni računalniki in druga mesta za ukaze ostanejo.",
+          "Boti delajo na računalniku, na katerem je Helpovi, na seznanjenih računalnikih in na drugih mestih za ukaze. Na lastni napravi osebe ne delajo nikoli.",
         one: "Samo svoj",
         oneName: "Samo na svojem računalniku",
         oneFooter:
@@ -777,7 +778,7 @@ export const company: Translated = {
       loadFailed: "Ni bilo mogoče prebrati, kaj bi se ustavilo.",
       inForce: "V tem delovnem prostoru Boti delajo samo na svojem računalniku.",
       open: "Pokaži pravilo",
-      held: "Vaši Boti še vedno delajo samo na svojem računalniku. Pravilo tega delovnega prostora dovoljuje več, vendar je v njihovem Hermesu še pravilo drugega Helpovija ali pravilo neznanega izvora.",
+      held: "Vaši Boti še vedno delajo samo na svojem računalniku. Pravilo tega delovnega prostora je izklopljeno, v njihovem Hermesu pa je še pravilo iz drugega Helpovija ali pravilo, katerega izvora ni mogoče ugotoviti.",
       heldAdvice:
         "Odstranite ga samo, če ga ne potrebuje noben drug delovni prostor. Helpovi, ki še uporablja ta Hermes, ob naslednjem zagonu znova nastavi svoje pravilo.",
       lift: "Odstrani to pravilo",
@@ -2003,6 +2004,7 @@ export const company: Translated = {
     undoneHandoverLeft_other:
       "{{count}} delov se je medtem spremenilo ali ni bilo dosegljivih, zato ostajajo, kot so.",
     someone: "Nekdo",
+    throughAssistant: "{{name}} (prek aplikacije {{assistant}})",
     server: "Helpovi",
     fields: {
       levels: "kdo odloča",

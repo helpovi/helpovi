@@ -28,6 +28,7 @@ export const settings: Translated = {
     models: "Modeli",
     notifications: "Arifa",
     security: "Usalama",
+    assistants: "Wasaidizi wa akili bandia",
     remoteAccess: "Ufikiaji wa mbali",
     backups: "Nakala rudufu",
     memory: "Kumbukumbu",
@@ -988,6 +989,34 @@ export const settings: Translated = {
     done: "Nimeelewa",
     open: "Fungua",
     notes: {
+      oneYes: {
+        title: "Ukubali mmoja kwa kazi zote",
+        body: "Ukilipa eneo la kazi ruhusa kamili, Bot hutuma jumbe, hubadilisha rekodi na kununua ndani ya kikomo chako bila kuuliza tena. Unaitoa mara moja kwenye Sera ya uendeshaji.",
+      },
+      findsAndSettles: {
+        title: "Bot mkuu hushughulikia anachokipata",
+        body: "Akiwa na ruhusa kamili, hupitia akaunti zako zilizounganishwa mara tatu kwa siku, humaliza kinachohitaji kufanywa na kukueleza kwenye gumzo lako.",
+      },
+      untilDone: {
+        title: "Bot huendelea hadi kazi ikamilike",
+        body: "Kwenye kazi yenye hatua kadhaa, Bot huendelea mwenyewe hadi kila kitu kikamilike. Huhitaji tena kuandika “endelea”.",
+      },
+      wholeLists: {
+        title: "Orodha ndefu kwa mkupuo mmoja",
+        body: "Bot anaweza kujibu, kubadilisha au kuandika kitu kwa kila mstari wa orodha ndefu, na hashughulikii mstari wowote mara mbili.",
+      },
+      outsideAssistants: {
+        title: "Tumia Helpovi kutoka ChatGPT au Claude",
+        body: "Unganisha msaidizi wa akili bandia unayemtumia tayari. Anafanya kazi hapa kwa haki zako, na unaweza kumtenganisha wakati wowote.",
+      },
+      freshChat: {
+        title: "Anza gumzo upya",
+        body: "Andika /new ili uache jumbe za awali nyuma. Bado unaweza kuzisoma, na Bot anabaki na kumbukumbu, kanuni na ujuzi wake.",
+      },
+      workspaceComputers: {
+        title: "Bot hufanya kazi kwenye kompyuta za eneo la kazi tu",
+        body: "Wanazitumia kikamilifu kompyuta ambazo Helpovi inaendeshwa, na kamwe hawafanyi kazi kwenye simu au kompyuta yako mwenyewe. Unazitumia kuandika na kuona matokeo.",
+      },
       mainBotEquips: {
         title: "Bot wako mkuu anawapa Bot wengine vifaa",
         body: "Huwapa zana na ruhusa ambazo kazi yao inahitaji bila kukuuliza, kisha hukuambia. Ili uamue mwenyewe, punguza kiwango cha Bot mkuu kwenye ukurasa wake.",

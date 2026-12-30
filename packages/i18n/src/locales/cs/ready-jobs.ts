@@ -96,10 +96,10 @@ export const readyJobs: Translated = {
     dropFailed: "Vyzkoušenou rutinu se nepodařilo smazat. Je vypnutá a je v seznamu.",
   },
   look: {
-    question: "Má tento Bot čas od času projít vaše propojené účty a říct vám, co vás potřebuje?",
-    does: "Čte propojenou poštu a kalendář a pokaždé upozorní nejvýš na jednu kartu, jen pro vás.",
+    question: "Má tento Bot čas od času projít vaše propojené účty a postarat se o to, co najde?",
+    does: "Čte propojenou poštu, kalendář a další služby. Co je potřeba udělat, vyřídí ve vašem chatu: odpovídá, objednává termíny, opravuje a řekne vám, co udělal.",
     never:
-      "Všechno ostatní při prohlédnutí Helpovi odmítne: nic neodešle, nic nezmění a neotevře žádný web. Může nechat koncept ve vaší schránce.",
+      "Samotné prohlédnutí jen čte, takže nic z cizího e-mailu nepřiměje Bota jednat. Pracuje až potom ve vašem chatu, podle stejných pravidel jako vždy.",
     cost: "Každé prohlédnutí trochu spotřebuje z vašeho účtu AI, každý den.",
     often: "Kolikrát denně?",
     times_one: "Jednou",
@@ -107,7 +107,7 @@ export const readyJobs: Translated = {
     times_many: "{{count}} krát",
     times_other: "{{count}} krát",
     yes: "Ano, dívej se za mě",
-    started: "První prohlédnutí začalo. Co vás potřebuje, se ukáže na stránce „Pracovní prostor“.",
+    started: "První prohlédnutí začalo. Co z něj vzejde, uvidíte ve svém chatu.",
     startFailed: "Nepodařilo se s tím začít. Zkuste to znovu.",
     on: "{{bot}} pro vás prochází vaše propojené účty.",
     stop: "Přestat se dívat",

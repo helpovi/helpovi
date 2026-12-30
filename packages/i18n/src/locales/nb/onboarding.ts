@@ -67,6 +67,29 @@ export const onboarding: Translated = {
       body: "Fortelle Boten hva jeg har i tankene.",
     },
   },
+  mandate: {
+    title: "Skal Botene dine jobbe uten å spørre?",
+    body: "Ett ja gjelder alt arbeidet deres. Du kan endre det når som helst under Arbeidsområde > Retningslinjer.",
+    works: {
+      title: "De gjør arbeidet ferdig",
+      body: "De skriver til kunder og leverandører, endrer og sletter oppføringer, godtar vilkår og administrerer kontoer.",
+    },
+    looks: {
+      title: "De ser hva som må gjøres",
+      body: "Hovedboten ser gjennom de tilkoblede kontoene dine tre ganger om dagen og tar seg av det den finner. Det bruker litt av KI-kontoen din.",
+    },
+    learns: {
+      title: "De blir bedre",
+      body: "Hver natt lærer de av dagen: hva som virket, og hva du rettet.",
+    },
+    money: {
+      title: "Opptil 50 dollar per kjøp",
+      body: "Alt som er dyrere, kommer til deg først. Alle beslutninger blir registrert.",
+    },
+    yes: "Ja, jobb uten å spørre",
+    no: "Nei, ta det viktige til meg",
+    failed: "Kunne ikke lagre svaret ditt. Velg det under Arbeidsområde > Retningslinjer.",
+  },
   done: {
     title: "{{name}} er klar",
     body: "Fortell Boten din hva du vil ha hjelp til først.",

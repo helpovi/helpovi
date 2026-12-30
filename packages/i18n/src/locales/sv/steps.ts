@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "Skickade i väg hjälpare",
     failed: "Kunde inte skicka i väg hjälpare",
   },
+  list: {
+    running: "Går igenom en lista",
+    done: "Gick igenom en lista",
+    failed: "Listan blev inte klar",
+  },
   plan: {
     running: "Planerar",
     done: "Uppdaterade planen",

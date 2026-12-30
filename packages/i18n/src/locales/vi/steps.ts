@@ -56,6 +56,11 @@ export const steps: Translated = {
     done: "Đã cử phụ tá đi làm",
     failed: "Không cử được phụ tá",
   },
+  list: {
+    running: "Đang xử lý danh sách",
+    done: "Đã xử lý danh sách",
+    failed: "Chưa xử lý xong danh sách",
+  },
   plan: {
     running: "Đang lên kế hoạch",
     done: "Đã cập nhật kế hoạch",

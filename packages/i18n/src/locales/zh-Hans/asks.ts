@@ -125,6 +125,7 @@ export const asks: Translated = {
     on: "已开启",
     off: "已关闭",
     spendLimit: "每项决策中，Bot 不用先问就能花费的金额",
+    fullAccess: "Bot 无需询问直接做事",
     apply: "应用",
     applied: "已应用设置",
     appliedLine: "{{name}} 从现在起会按这些设置工作。",
