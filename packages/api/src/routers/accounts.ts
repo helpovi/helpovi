@@ -4,7 +4,7 @@ import { accountActions } from "../company/account-actions";
 import type { CompanySource } from "../company/installations";
 import { helpersDesk } from "../company/helpers-setup";
 import { runModelCommand } from "../company/model-dispatch";
-import { teamModels } from "../company/team-models";
+import { ModelForNobody, teamModels } from "../company/team-models";
 import { repairDesk } from "../waiting/start";
 
 /** An owner put an account right: what waited for it is checked and goes on. */
@@ -23,13 +23,24 @@ function helpersFollow(context: CompanySource, { home }: { home: string }): void
 }
 
 export const accountsRouter = {
-  /** The services Bots think with and the main Bot's model; members read it, too. */
+  /** The services Bots think with and the model of Bots without their own; members read it, too. */
   overview: protectedProcedure
     .input(accountActions.overview.input)
     .output(accountActions.overview.output)
     .handler(async ({ context, input, signal }) => {
-      const state = await runModelCommand(context, accountActions.overview, input, signal);
-      return { ...state, canChange: context.person?.superadmin === true };
+      const [state, apart] = await Promise.all([
+        runModelCommand(context, accountActions.overview, input, signal),
+        input.home === "primary" ? teamModels(context).apart() : null,
+      ]);
+      const offered = state.services.some(
+        ({ id, models, expiredSignIn }) =>
+          id === apart?.service && (expiredSignIn || models.includes(apart.model)),
+      );
+      return {
+        ...state,
+        ...(apart ? { defaultModel: offered ? apart : null } : {}),
+        canChange: context.person?.superadmin === true,
+      };
     }),
 
   /** The ways to connect another service. */
@@ -41,8 +52,8 @@ export const accountsRouter = {
     }),
 
   /**
-   * Makes a connected model the main Bot's model, which new Bots start with. On the primary computer
-   * it is the workspace's, so the Bots that follow the workspace take it too.
+   * Makes a connected model the one Bots without a model of their own work with, new Bots included.
+   * On another computer it is the model of that computer's default Bot.
    */
   setDefault: superadminProcedure
     .input(accountActions.setDefault.input)
@@ -52,7 +63,16 @@ export const accountsRouter = {
       const change = () =>
         runModelCommand(context, accountActions.setDefault, input, signal, errors);
       const set = await (input.home === "primary"
-        ? teamModels(context).changeWorkspace(change)
+        ? teamModels(context)
+            .changeWorkspace(
+              { service: input.service, model: input.model },
+              input.confirmed,
+              change,
+            )
+            .catch((error: unknown) => {
+              if (error instanceof ModelForNobody) throw errors.SERVICE_UNKNOWN();
+              throw error;
+            })
         : change());
       helpersFollow(context, input);
       return set;

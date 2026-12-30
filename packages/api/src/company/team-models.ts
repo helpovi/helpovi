@@ -16,12 +16,13 @@ import { companyDirectory, type CompanySource } from "./installations";
 import { reportingLines, teamsOf } from "./organization";
 
 // The model Bots work with when nobody chose one for them: the nearest team's that has one, else the
-// workspace's, which is the main Bot's. Hermes keeps one model in each profile and knows no team, so
+// workspace's. Hermes keeps one model in each profile and knows no team, so
 // the server writes a follower's profile whenever what it follows changes. A Bot whose profile holds
 // another model than it was last given was changed by somebody, and nothing here changes it again.
 //
-// Only an owner decides for the other Bots. When somebody else who manages the main Bot changes its
-// model, the workspace keeps the one it had, in a row of its own, until an owner chooses again.
+// The workspace's model is the one the main Bot's profile holds, until somebody chooses a model for
+// the main Bot alone. From then on it is in a row of its own, and the main Bot keeps its choice like
+// any other Bot, until somebody has it follow the workspace again.
 
 /** The audit subject of a team's model; the record is the member who leads the team. */
 export const TEAM_MODEL = "teamModel";
@@ -39,11 +40,6 @@ export const teamModelValues = (value: unknown): ModelPick | null =>
 /** No Bot that would follow the team can use the model. */
 export class ModelForNobody extends Error {
   override name = "ModelForNobody";
-}
-
-/** The main Bot's model is the workspace's own, so it follows nothing. */
-export class MainFollowsNothing extends Error {
-  override name = "MainFollowsNothing";
 }
 
 type Row = typeof modelChoice.$inferSelect;
@@ -100,6 +96,8 @@ export interface ModelHands {
   current(botId: string): Promise<ModelPick | null>;
   /** Null when no service of the Bot offers the model or its computer does not answer. */
   give(botId: string, pick: ModelPick, confirmed: boolean): Promise<SetModelResult | null>;
+  /** Whether a service the Bot can use offers the model. */
+  offers(botId: string, pick: ModelPick): Promise<boolean>;
 }
 
 interface Follower {
@@ -252,37 +250,68 @@ export class TeamModels {
   }
 
   /**
-   * Changes the workspace's model with `change`, then gives it to the Bots that follow it. They
-   * take it after the answer, since each is a write to Hermes of its own.
+   * Makes `next` the workspace's model, then gives it to the Bots that follow it. They take it after
+   * the answer, since each is a write to Hermes of its own. `change` writes it to the main Bot,
+   * which a main Bot with a model of its own is spared.
    */
-  async changeWorkspace(change: () => Promise<SetModelResult>): Promise<SetModelResult> {
-    const { main } = await this.hands.bots();
-    const before = await this.workspaceModel(main).catch(() => null);
-    const result = await change();
-    if (result.outcome === "saved")
-      await this.db.delete(modelChoice).where(eq(modelChoice.id, WORKSPACE_ROW));
-    if (result.outcome === "saved" && before)
-      void this.exclusive(async () => {
-        const followers = await this.followers(before);
-        await this.give(followers, await this.workspaceModel(main));
-      }).catch((error: unknown) =>
-        this.log?.(`models: followers were not changed (${String(error)})`),
-      );
-    return result;
+  changeWorkspace(
+    next: ModelPick,
+    confirmed: boolean,
+    change: () => Promise<SetModelResult>,
+  ): Promise<SetModelResult> {
+    return this.exclusive(async () => {
+      const { main } = await this.hands.bots();
+      const apart = await this.apart();
+      const before = apart ?? (await this.workspaceModel(main).catch(() => null));
+      const result = apart ? await this.changeApart(main, apart, next, confirmed) : await change();
+      if (result.outcome === "saved" && before)
+        void this.exclusive(async () => {
+          const followers = await this.followers(before);
+          await this.give(followers, await this.workspaceModel(main));
+        }).catch((error: unknown) =>
+          this.log?.(`models: followers were not changed (${String(error)})`),
+        );
+      return result;
+    });
   }
 
-  /**
-   * Gives a Bot a model of its own, which its team no longer changes. The main Bot's becomes the
-   * workspace's when an owner chooses it.
-   */
+  /** The workspace's model while the main Bot has another one of its own; null while it is the main Bot's. */
+  async apart(): Promise<ModelPick | null> {
+    return pickOf((await rowsOf(this.db)).get(WORKSPACE_ROW));
+  }
+
+  private async changeApart(
+    main: string | null,
+    before: ModelPick,
+    next: ModelPick,
+    confirmed: boolean,
+  ): Promise<SetModelResult> {
+    if (!main || !(await this.hands.offers(main, next))) throw new ModelForNobody(WORKSPACE_ROW);
+    const [rows, lines] = [await rowsOf(this.db), await reportingLines(this.db)];
+    // Hermes warns of a model only when a Bot is given it, so the first follower asks for all.
+    const first = (await this.followers(before)).find(
+      ({ id, current }) =>
+        !same(current, next) && !this.follows(rows, lines, botRow(id), before).team,
+    );
+    if (first) {
+      const given = await this.hands.give(first.id, next, confirmed).catch(() => null);
+      if (given?.outcome === "confirm") return given;
+      if (given) await this.keep(first.id, next, false);
+    }
+    await this.db
+      .update(modelChoice)
+      .set({ ...next, updatedAt: new Date() })
+      .where(eq(modelChoice.id, WORKSPACE_ROW));
+    return { outcome: "saved", warnings: [] };
+  }
+
+  /** Gives a Bot a model of its own, which neither its team nor the workspace changes any more. */
   async choose(
     botId: string,
     pick: ModelPick,
-    owner: boolean,
     change: () => Promise<SetModelResult>,
   ): Promise<SetModelResult> {
     const { main } = await this.hands.bots();
-    if (botId === main && owner) return this.changeWorkspace(change);
     return this.exclusive(async () => {
       const workspace = botId === main ? await this.workspaceModel(main).catch(() => null) : null;
       const result = await change();
@@ -297,24 +326,36 @@ export class TeamModels {
     });
   }
 
+  /**
+   * Starts a Bot just made with the model it follows, since Hermes starts it with the main Bot's. A
+   * copy of a Bot with a model of its own keeps that one.
+   */
+  async made(botId: string, original: string | null): Promise<void> {
+    const own = original && (await this.read({ botId: original })).own;
+    if (own) await this.exclusive(() => this.keep(botId, own, true));
+    else await this.follow(botId, true);
+  }
+
   /** Has a Bot follow its team, or the workspace, again. */
   follow(botId: string, confirmed: boolean): Promise<SetModelResult> {
     return this.exclusive(async () => {
       const { main } = await this.hands.bots();
-      if (botId === main) throw new MainFollowsNothing(botId);
       const [workspace, rows, lines, current] = await Promise.all([
         this.workspaceModel(main),
         rowsOf(this.db),
         reportingLines(this.db),
         this.hands.current(botId),
       ]);
-      const { pick } = this.follows(rows, lines, botRow(botId), workspace);
+      const { pick } =
+        botId === main ? { pick: workspace } : this.follows(rows, lines, botRow(botId), workspace);
       if (!current || !same(current, pick)) {
         const given = await this.hands.give(botId, pick, confirmed);
         if (!given) throw new ModelForNobody(botId);
         if (given.outcome === "confirm") return given;
       }
-      await this.keep(botId, pick, false);
+      if (botId === main)
+        await this.db.delete(modelChoice).where(eq(modelChoice.id, WORKSPACE_ROW));
+      else await this.keep(botId, pick, false);
       return { outcome: "saved", warnings: [] };
     });
   }
@@ -333,7 +374,8 @@ export class TeamModels {
     }
     const { botId } = member;
     const current = await this.hands.current(botId);
-    if (botId === main) return { own: current, team: null, pick: null };
+    if (botId === main)
+      return { own: rows.has(WORKSPACE_ROW) ? current : null, team: null, pick: workspace };
     const { team, pick } = this.follows(rows, lines, botRow(botId), workspace);
     const row = rows.get(botRow(botId));
     const follows = !row?.own && (!current || same(current, pickOf(row) ?? workspace));
@@ -356,6 +398,18 @@ function modelHands(context: CompanySource): ModelHands {
     give: async (botId, pick, confirmed) => {
       const result = await pickOnHome(context, botId, { op: "set", ...pick, confirmed });
       return result.op === "set" ? { outcome: result.outcome, warnings: result.warnings } : null;
+    },
+    offers: async (botId, pick) => {
+      const result = await pickOnHome(context, botId, { op: "options", refresh: false });
+      return (
+        result.op === "options" &&
+        result.options.groups.some(
+          ({ service, signInExpired, models }) =>
+            service === pick.service &&
+            !signInExpired &&
+            models.some(({ id }) => id === pick.model),
+        )
+      );
     },
   };
 }

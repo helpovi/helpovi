@@ -10,8 +10,6 @@ export const accounts: Translated = {
   readOnly: "Chỉ người thiết lập Helpovi mới đổi được mô hình và dịch vụ.",
   defaultTitle: "Mô hình mặc định",
   defaultNone: "Chưa có",
-  defaultFooter:
-    "{{name}} dùng mô hình này. Bot mới trên máy tính này cũng bắt đầu với mô hình này, và Bot chưa có mô hình riêng hay của đội sẽ dùng theo. Mỗi Bot có thể tự đổi trên trang của Bot.",
   pickTitle: "Mô hình mặc định",
   cancel: "Hủy",
   saved: "Mô hình mặc định giờ là {{model}}",
@@ -38,7 +36,6 @@ export const accounts: Translated = {
     rowAnonymous: "Phiên đăng nhập đã hết hạn",
     until: "Đã đăng nhập đến {{date}}",
     soon: "Lần đăng nhập này hết hạn ngày {{date}}. Hãy đăng nhập lại trước đó để không Bot nào phải dừng.",
-    card: "Phiên đăng nhập {{service}} đã hết hạn. {{name}} chưa dùng được dịch vụ này cho đến khi có người đăng nhập lại.",
     sheet:
       "Phiên đăng nhập của {{account}} đã hết hạn. Bot chưa dùng được {{name}} cho đến khi có người đăng nhập lại.",
     sheetAnonymous:

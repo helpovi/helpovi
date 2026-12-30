@@ -11,8 +11,6 @@ export const accounts: Translated = {
   readOnly: "Modele i usluge može da menja samo osoba koja je podesila Helpovi.",
   defaultTitle: "Podrazumevani model",
   defaultNone: "Još nema",
-  defaultFooter:
-    "Ovaj model koristi {{name}}. Sa njim počinju i novi Botovi na ovom računaru, a prati ga i Bot koji nema svoj model ni model tima. Svaki Bot može da pređe na drugi model na svojoj stranici.",
   pickTitle: "Podrazumevani model",
   cancel: "Otkaži",
   saved: "Podrazumevani model je sada {{model}}",
@@ -40,7 +38,6 @@ export const accounts: Translated = {
     rowAnonymous: "Prijava je istekla",
     until: "Prijava važi do: {{date}}",
     soon: "Ova prijava ističe {{date}} Prijavite se ponovo pre toga, da nijedan Bot ne bi morao da stane.",
-    card: "Prijava na uslugu {{service}} je istekla. {{name}} ne može da je koristi dok se neko ponovo ne prijavi.",
     sheet:
       "Prijava za {{account}} je istekla. Botovi ne mogu da koriste uslugu {{name}} dok se neko ponovo ne prijavi.",
     sheetAnonymous:

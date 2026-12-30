@@ -11,8 +11,6 @@ export const accounts: Translated = {
   readOnly: "モデルとサービスを変更できるのは、Helpoviをセットアップした人だけです。",
   defaultTitle: "デフォルトのモデル",
   defaultNone: "まだありません",
-  defaultFooter:
-    "{{name}}はこのモデルを使います。このコンピューターの新しいボットもこのモデルで始まり、自分やチームのモデルがないボットもこのモデルを使います。各ボットは自分のページで切り替えられます。",
   pickTitle: "デフォルトのモデル",
   cancel: "キャンセル",
   saved: "デフォルトのモデルを{{model}}に変更しました",
@@ -38,7 +36,6 @@ export const accounts: Translated = {
     rowAnonymous: "ログインの有効期限が切れました",
     until: "ログインの有効期限: {{date}}",
     soon: "このログインの有効期限は{{date}}です。ボットが止まらないように、その前にもう一度ログインしてください。",
-    card: "{{service}}へのログインの有効期限が切れました。もう一度ログインするまで、{{name}}はこのサービスを使えません。",
     sheet:
       "{{account}}のログインの有効期限が切れました。もう一度ログインするまで、ボットは{{name}}を使えません。",
     sheetAnonymous:

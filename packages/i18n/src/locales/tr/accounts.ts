@@ -5,13 +5,14 @@ export const accounts: Catalog["accounts"] = {
   intro: "Bot’larının düşünürken kullandığı servisler.",
   machine: {
     defaultBot: "Varsayılan Bot",
+    defaultFooter: "{{name}} bu modelle düşünür, bu bilgisayardaki yeni Bot’lar da bununla başlar.",
   },
   loadError: "Modeller şu an yüklenemiyor. Hermes’in çalıştığından emin ol, sonra tekrar dene.",
   readOnly: "Modelleri ve servisleri yalnız Helpovi’yi kuran kişi değiştirebilir.",
   defaultTitle: "Varsayılan model",
   defaultNone: "Henüz yok",
   defaultFooter:
-    "{{name}} bu modelle düşünür. Bu bilgisayardaki yeni Bot’lar da bu modelle başlar; ne kendisinin ne ekibinin modeli olan Bot’lar da bunu kullanır. Her Bot kendi sayfasında başka bir modele geçebilir.",
+    "Yeni Bot’lar bu modelle başlar; ne kendisinin ne ekibinin modeli olan her Bot bunu kullanır. Kendi sayfasında model seçilmiş bir Bot seçilen modelde kalır.",
   pickTitle: "Varsayılan model",
   cancel: "Vazgeç",
   saved: "Varsayılan model artık {{model}}",
@@ -38,7 +39,7 @@ export const accounts: Catalog["accounts"] = {
     rowAnonymous: "Oturum kapandı",
     until: "Oturumun bitiş günü: {{date}}",
     soon: "Bu oturumun bitiş günü {{date}}. Hiçbir Bot durmasın diye ondan önce yeniden giriş yap.",
-    card: "{{service}} oturumu kapandı. Biri yeniden giriş yapana kadar {{name}} onu kullanamaz.",
+    card: "{{service}} oturumu kapandı. Biri yeniden giriş yapana kadar Bot’lar onu kullanamaz.",
     sheet:
       "{{account}} oturumu kapandı. Biri yeniden giriş yapana kadar Bot’lar {{name}} servisini kullanamaz.",
     sheetAnonymous:

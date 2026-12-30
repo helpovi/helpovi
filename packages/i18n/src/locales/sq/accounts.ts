@@ -11,8 +11,6 @@ export const accounts: Translated = {
   readOnly: "Modelet dhe shërbimet i ndryshon vetëm personi që instaloi Helpovi.",
   defaultTitle: "Modeli i parazgjedhur",
   defaultNone: "Ende asnjë",
-  defaultFooter:
-    "{{name}} përdor këtë model. Me të nisin edhe Botët e rinj në këtë kompjuter, dhe e ndjek çdo Bot që nuk ka model të vetin a të ekipit. Secilit Bot mund t’ia ndryshosh modelin në faqen e vet.",
   pickTitle: "Modeli i parazgjedhur",
   cancel: "Anulo",
   saved: "Modeli i parazgjedhur tani është {{model}}",
@@ -39,7 +37,6 @@ export const accounts: Translated = {
     rowAnonymous: "Hyrja skadoi",
     until: "Hyrja vlen deri: {{date}}",
     soon: "Kjo hyrje mbaron më {{date}}. Hyr përsëri para asaj date, që të mos ndalet asnjë Bot.",
-    card: "Hyrja në {{service}} skadoi. {{name}} nuk e përdor dot derisa dikush të hyjë përsëri.",
     sheet:
       "Hyrja për {{account}} skadoi. Botët nuk e përdorin dot shërbimin {{name}} derisa dikush të hyjë përsëri.",
     sheetAnonymous:

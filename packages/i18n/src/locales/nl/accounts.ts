@@ -10,8 +10,6 @@ export const accounts: Translated = {
   readOnly: "Alleen degene die Helpovi heeft geïnstalleerd, kan modellen en diensten wijzigen.",
   defaultTitle: "Standaardmodel",
   defaultNone: "Nog geen",
-  defaultFooter:
-    "{{name}} gebruikt dit model. Nieuwe Bots op deze computer beginnen er ook mee, en een Bot zonder eigen model of dat van het team volgt het. Elke Bot kan op de eigen pagina overstappen.",
   pickTitle: "Standaardmodel",
   cancel: "Annuleren",
   saved: "{{model}} is nu het standaardmodel",
@@ -38,7 +36,6 @@ export const accounts: Translated = {
     rowAnonymous: "Inlog verlopen",
     until: "Ingelogd tot {{date}}",
     soon: "Deze inlog eindigt op {{date}}. Log vóór die tijd opnieuw in, zodat geen Bot hoeft te stoppen.",
-    card: "De inlog bij {{service}} is verlopen. {{name}} kan de dienst pas weer gebruiken als er iemand opnieuw inlogt.",
     sheet:
       "De inlog van {{account}} is verlopen. Bots kunnen {{name}} pas weer gebruiken als er iemand opnieuw inlogt.",
     sheetAnonymous:

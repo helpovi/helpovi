@@ -11,8 +11,6 @@ export const accounts: Translated = {
   readOnly: "Wanda ya kafa Helpovi ne kaɗai zai iya canza models da sabis.",
   defaultTitle: "Model na asali",
   defaultNone: "Babu tukuna",
-  defaultFooter:
-    "{{name}} na amfani da wannan model ɗin. Da shi ne sababbin Bots na wannan kwamfutar ma ke farawa, kuma Bot da ba shi da model na kansa ko na tawagarsa na amfani da shi. Ana iya canza wa kowane Bot model a shafinsa.",
   pickTitle: "Model na asali",
   cancel: "Soke",
   saved: "Model na asali yanzu: {{model}}",
@@ -39,7 +37,6 @@ export const accounts: Translated = {
     rowAnonymous: "Lokacin shiga ya ƙare",
     until: "Shigar za ta ƙare ran {{date}}",
     soon: "Wannan shigar za ta ƙare ran {{date}}. Ku sake shiga kafin lokacin, don kada wani Bot ya tsaya.",
-    card: "Lokacin shiga {{service}} ya ƙare. {{name}} na buƙatar wani ya sake shiga kafin a ci gaba da amfani da sabis ɗin.",
     sheet:
       "Lokacin shiga da {{account}} ya ƙare. Bots ba za su iya amfani da {{name}} ba sai wani ya sake shiga.",
     sheetAnonymous:

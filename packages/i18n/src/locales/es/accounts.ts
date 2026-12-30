@@ -11,8 +11,6 @@ export const accounts: Translated = {
   readOnly: "Solo la persona que instaló Helpovi puede cambiar los modelos y los servicios.",
   defaultTitle: "Modelo predeterminado",
   defaultNone: "Aún no hay",
-  defaultFooter:
-    "{{name}} usa este modelo. Los Bots nuevos de esta computadora también empiezan con él, y lo sigue todo Bot que no tenga modelo propio ni de su equipo. El de cada Bot se cambia en su página.",
   pickTitle: "Modelo predeterminado",
   cancel: "Cancelar",
   saved: "{{model}} es ahora el modelo predeterminado",
@@ -40,7 +38,6 @@ export const accounts: Translated = {
     rowAnonymous: "La sesión venció",
     until: "Sesión iniciada hasta el {{date}}",
     soon: "Este inicio de sesión vence el {{date}}. Vuelve a iniciar sesión antes, para que ningún Bot tenga que detenerse.",
-    card: "La sesión de {{service}} venció. {{name}} no puede usarlo hasta que alguien vuelva a iniciar sesión.",
     sheet:
       "La sesión de {{account}} venció. Los Bots no pueden usar {{name}} hasta que alguien vuelva a iniciar sesión.",
     sheetAnonymous:

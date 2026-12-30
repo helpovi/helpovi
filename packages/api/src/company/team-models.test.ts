@@ -48,6 +48,7 @@ function fakeBots() {
       models.set(botId, pick);
       return { outcome: "saved", warnings: [] };
     },
+    offers: async (_, pick) => pick.model !== "absent",
   };
   const names = () => [MAIN, ADA, BORA, CEM].map((id) => models.get(id)?.model);
   const desk = new TeamModels(store.db, hands, (line) => {
@@ -96,21 +97,47 @@ test("a warning or a model no Bot can use changes nothing", async () => {
   assert.equal((await listAudit(store.db, { limit: 10 })).entries.length, 0);
 });
 
-test("a changed workspace model reaches whoever follows the workspace, not a team with its own", async () => {
+test("a changed workspace model reaches whoever follows the workspace, not a team or a Bot with its own", async () => {
   const { desk, models, names } = fakeBots();
   await desk.setTeam(owner, TEAM, model("team"), false);
-  const choose = (name: string, byOwner: boolean) =>
-    desk.choose(MAIN, model(name), byOwner, async () => {
-      models.set(MAIN, model(name));
-      return { outcome: "saved", warnings: [] };
-    });
-  await choose("managers", false);
-  await desk.settle();
-  assert.deepEqual(names(), ["managers", "team", "chosen", "base"], "only an owner moves others");
-  await choose("next", true);
+  const write = (name: string) => async () => {
+    models.set(MAIN, model(name));
+    return { outcome: "saved" as const, warnings: [] };
+  };
+  const change = (name: string, confirmed = false) =>
+    desk.changeWorkspace(model(name), confirmed, write(name));
+  await change("next");
   // The followers take it after the answer; the next call waits for them.
   await desk.settle();
   assert.deepEqual(names(), ["next", "team", "chosen", "next"]);
+
+  // The main Bot's own choice moves nobody, and the workspace's no longer moves it.
+  await desk.choose(MAIN, model("main"), write("main"));
+  await desk.settle();
+  assert.deepEqual(names(), ["main", "team", "chosen", "next"]);
+  assert.equal((await change("costly")).outcome, "confirm");
+  await assert.rejects(change("absent"), ModelForNobody);
+  assert.deepEqual(await desk.apart(), model("next"), "a refusal changes nothing");
+  await change("later");
+  await desk.settle();
+  assert.deepEqual(names(), ["main", "team", "chosen", "later"]);
+  assert.deepEqual(await desk.read({ botId: MAIN }), {
+    own: model("main"),
+    team: null,
+    pick: model("later"),
+  });
+
+  // Hermes starts a new Bot with the main Bot's model.
+  const [made, copy] = [`b~${"e".repeat(32)}`, `b~${"f".repeat(32)}`];
+  models.set(made, model("main"));
+  await desk.made(made, null);
+  models.set(copy, model("chosen"));
+  await desk.made(copy, BORA);
+  assert.deepEqual([models.get(made), models.get(copy)], [model("later"), model("chosen")]);
+
+  await desk.follow(MAIN, false);
+  assert.equal(await desk.apart(), null);
+  assert.deepEqual(names(), ["later", "team", "chosen", "later"]);
 });
 
 test("a Bot follows its team again, and one that leaves the team takes the workspace's model", async () => {
@@ -125,5 +152,6 @@ test("a Bot follows its team again, and one that leaves the team takes the works
     .where(eq(orgMember.id, `bot:${ADA}`));
   await desk.settle();
   assert.deepEqual(names(), ["base", "base", "team", "base"]);
-  await assert.rejects(desk.follow(MAIN, false));
+  assert.equal((await desk.follow(MAIN, false)).outcome, "saved");
+  assert.deepEqual(names(), ["base", "base", "team", "base"], "it holds the workspace's already");
 });

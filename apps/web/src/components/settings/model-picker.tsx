@@ -75,7 +75,6 @@ function Picker({
   const options = usePickerOptions(botId);
   const { asking, confirm, confirming, saving, pick, lead } = useModelPick({
     scope,
-    botId,
     current,
     task,
     onPick,

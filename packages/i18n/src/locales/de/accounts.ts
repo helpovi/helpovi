@@ -11,8 +11,6 @@ export const accounts: Translated = {
   readOnly: "Nur die Person, die Helpovi eingerichtet hat, kann Modelle und Dienste ändern.",
   defaultTitle: "Standardmodell",
   defaultNone: "Noch keins",
-  defaultFooter:
-    "{{name}} nutzt dieses Modell. Auch neue Bots auf diesem Computer starten damit, und ein Bot ohne eigenes Modell oder eines seines Teams folgt ihm. Jeder Bot kann auf seiner eigenen Seite wechseln.",
   pickTitle: "Standardmodell",
   cancel: "Abbrechen",
   saved: "{{model}} ist jetzt das Standardmodell",
@@ -39,7 +37,6 @@ export const accounts: Translated = {
     rowAnonymous: "Anmeldung abgelaufen",
     until: "Angemeldet bis {{date}}",
     soon: "Diese Anmeldung endet: {{date}}. Melde dich vorher neu an, damit kein Bot aufhören muss.",
-    card: "Die Anmeldung bei {{service}} ist abgelaufen. {{name}} kann den Dienst erst wieder nutzen, wenn sich jemand neu anmeldet.",
     sheet:
       "Die Anmeldung von {{account}} ist abgelaufen. Bots können {{name}} erst wieder nutzen, wenn sich jemand neu anmeldet.",
     sheetAnonymous:

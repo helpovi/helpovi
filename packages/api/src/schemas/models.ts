@@ -113,8 +113,7 @@ export type SetModelResult = z.infer<typeof setModelResultSchema>;
 
 /**
  * The model a team or a Bot works with. `own` was chosen for it; without one it takes `pick`, from
- * the team `team` leads or, with none, from the workspace, whose model is the main Bot's. The main
- * Bot follows nothing, so its `pick` is null.
+ * the team `team` leads or, with none, from the workspace. The main Bot follows the workspace only.
  */
 export const followedModelSchema = z.object({
   own: modelPickSchema.nullable(),

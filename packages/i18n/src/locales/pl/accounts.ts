@@ -10,8 +10,6 @@ export const accounts: Translated = {
   readOnly: "Modele i usługi może zmieniać tylko osoba, która zainstalowała Helpovi.",
   defaultTitle: "Model domyślny",
   defaultNone: "Jeszcze brak",
-  defaultFooter:
-    "{{name}} używa tego modelu. Zaczynają z nim też nowe Boty na tym komputerze, a korzysta z niego Bot bez modelu własnego i bez modelu zespołu. Każdemu Botowi możesz go zmienić na jego stronie.",
   pickTitle: "Model domyślny",
   cancel: "Anuluj",
   saved: "{{model}} to teraz model domyślny",
@@ -40,7 +38,6 @@ export const accounts: Translated = {
     rowAnonymous: "Logowanie wygasło",
     until: "Zalogowano do {{date}}",
     soon: "To logowanie wygaśnie {{date}}. Zaloguj się wcześniej ponownie, żeby żaden Bot nie musiał przerywać pracy.",
-    card: "Logowanie do usługi {{service}} wygasło. {{name}} nie może z niej korzystać, dopóki ktoś nie zaloguje się ponownie.",
     sheet:
       "Logowanie na konto {{account}} wygasło. Boty nie mogą korzystać z usługi {{name}}, dopóki ktoś nie zaloguje się ponownie.",
     sheetAnonymous:

@@ -10,8 +10,6 @@ export const accounts: Translated = {
   readOnly: "只有安装 Helpovi 的人可以更改模型和服务。",
   defaultTitle: "默认模型",
   defaultNone: "暂无",
-  defaultFooter:
-    "{{name}} 使用这个模型。这台电脑上新建的 Bot 也会先用它，自己和所在团队都没有指定模型的 Bot 也跟着用它。每个 Bot 都可以在自己的页面上切换。",
   pickTitle: "默认模型",
   cancel: "取消",
   saved: "{{model}} 现在是默认模型",
@@ -37,7 +35,6 @@ export const accounts: Translated = {
     rowAnonymous: "登录已过期",
     until: "登录有效期至 {{date}}",
     soon: "本次登录将于 {{date}} 到期。请在那之前重新登录，以免 Bot 停工。",
-    card: "{{service}} 的登录已过期。重新登录之前，{{name}} 无法使用它。",
     sheet: "{{account}} 的登录已过期。重新登录之前，Bot 无法使用 {{name}}。",
     sheetAnonymous: "登录已过期。重新登录之前，Bot 无法使用 {{name}}。",
   },

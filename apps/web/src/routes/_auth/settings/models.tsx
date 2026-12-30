@@ -306,7 +306,7 @@ function DefaultModelCard({
 }) {
   const { t } = useTranslation();
   const heading = useId();
-  const card = useDefaultModel(overview, mainName);
+  const card = useDefaultModel(overview, useModelHome().home, mainName);
   const { service, expired } = card;
   return (
     <section
@@ -334,7 +334,7 @@ function DefaultModelCard({
         ) : null}
       </div>
       <p className="mt-1 max-w-130 text-footnote text-pretty text-ink-2 compact:text-subhead">
-        {t("accounts.defaultFooter", { name: mainName })}
+        {card.footer}
       </p>
       {expired ? (
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">

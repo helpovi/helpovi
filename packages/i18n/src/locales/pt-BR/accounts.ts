@@ -11,8 +11,6 @@ export const accounts: Translated = {
   readOnly: "Só quem instalou o Helpovi pode alterar os modelos e os serviços.",
   defaultTitle: "Modelo padrão",
   defaultNone: "Nenhum ainda",
-  defaultFooter:
-    "{{name}} usa este modelo. Novos Bots neste computador também começam com ele, e um Bot sem modelo próprio nem da equipe o segue. Cada Bot pode trocar na própria página.",
   pickTitle: "Modelo padrão",
   cancel: "Cancelar",
   saved: "{{model}} agora é o modelo padrão",
@@ -40,7 +38,6 @@ export const accounts: Translated = {
     rowAnonymous: "O login expirou",
     until: "Login válido até {{date}}",
     soon: "Este login termina em {{date}}. Entre de novo antes disso, para que nenhum Bot precise parar.",
-    card: "O login em {{service}} expirou. {{name}} não pode usar o serviço até alguém entrar de novo.",
     sheet:
       "O login de {{account}} expirou. Os Bots não podem usar {{name}} até alguém entrar de novo.",
     sheetAnonymous: "O login expirou. Os Bots não podem usar {{name}} até alguém entrar de novo.",

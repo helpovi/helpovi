@@ -11,8 +11,6 @@ export const accounts: Translated = {
   readOnly: "Bara den som installerade Helpovi kan ändra modeller och tjänster.",
   defaultTitle: "Standardmodell",
   defaultNone: "Ingen än",
-  defaultFooter:
-    "{{name}} använder den här modellen. Nya Botar på datorn börjar också med den, och en Bot utan egen modell eller teammodell följer den. Du kan byta för varje Bot på Botens egen sida.",
   pickTitle: "Standardmodell",
   cancel: "Avbryt",
   saved: "{{model}} är nu standardmodell",
@@ -39,7 +37,6 @@ export const accounts: Translated = {
     rowAnonymous: "Inloggningen har gått ut",
     until: "Inloggad till den {{date}}",
     soon: "Den här inloggningen går ut den {{date}}. Logga in igen innan dess, så att ingen Bot behöver stanna.",
-    card: "Inloggningen till {{service}} har gått ut. {{name}} kan inte använda tjänsten förrän någon loggar in igen.",
     sheet:
       "Inloggningen för {{account}} har gått ut. Botarna kan inte använda {{name}} förrän någon loggar in igen.",
     sheetAnonymous:

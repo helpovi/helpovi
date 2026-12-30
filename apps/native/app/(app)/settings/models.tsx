@@ -265,7 +265,7 @@ function DefaultModelCard({
   onOpen: (service: Service) => void;
 }) {
   const { t } = useTranslation();
-  const card = useDefaultModel(overview, mainName);
+  const card = useDefaultModel(overview, useModelHome().home, mainName);
   const { service, expired } = card;
   return (
     <ScopedTheme theme="dark">
@@ -287,7 +287,7 @@ function DefaultModelCard({
           </Text>
         ) : null}
         <Text size="footnote" tone="ink-2">
-          {t("accounts.defaultFooter", { name: mainName })}
+          {card.footer}
         </Text>
         {expired ? (
           <View className="items-start gap-2 pt-2">

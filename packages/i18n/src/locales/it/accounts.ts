@@ -11,8 +11,6 @@ export const accounts: Translated = {
   readOnly: "Può modificare modelli e servizi solo chi ha installato Helpovi.",
   defaultTitle: "Modello predefinito",
   defaultNone: "Ancora nessuno",
-  defaultFooter:
-    "{{name}} usa questo modello. Anche i nuovi Bot su questo computer iniziano con questo, e lo segue un Bot senza un modello proprio o del suo team. Ogni Bot può cambiarlo nella propria pagina.",
   pickTitle: "Modello predefinito",
   cancel: "Annulla",
   saved: "Ora il modello predefinito è {{model}}",
@@ -40,7 +38,6 @@ export const accounts: Translated = {
     rowAnonymous: "Accesso scaduto",
     until: "Accesso valido fino al {{date}}",
     soon: "Questo accesso termina il {{date}}. Accedi di nuovo prima di allora, così nessun Bot deve fermarsi.",
-    card: "L’accesso a {{service}} è scaduto. {{name}} non può usarlo finché qualcuno non accede di nuovo.",
     sheet:
       "L’accesso di {{account}} è scaduto. I Bot non possono usare {{name}} finché qualcuno non accede di nuovo.",
     sheetAnonymous:

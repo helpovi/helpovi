@@ -11,8 +11,6 @@ export const accounts: Translated = {
   readOnly: "Aðeins sá sem setti Helpovi upp getur breytt líkönum og þjónustum.",
   defaultTitle: "Sjálfgefið líkan",
   defaultNone: "Ekkert enn",
-  defaultFooter:
-    "{{name}} hugsar með þessu líkani. Nýir Bottar á þessari tölvu byrja líka á því og Botti sem hefur ekki eigið líkan eða líkan teymisins fylgir því. Hver Botti getur skipt á sinni síðu.",
   pickTitle: "Sjálfgefið líkan",
   cancel: "Hætta við",
   saved: "Sjálfgefið líkan er nú {{model}}",
@@ -39,7 +37,6 @@ export const accounts: Translated = {
     rowAnonymous: "Innskráning útrunnin",
     until: "Innskráningin gildir til {{date}}",
     soon: "Þessi innskráning rennur út {{date}}. Skráðu þig inn aftur fyrir þann tíma, svo enginn Botti þurfi að stöðvast.",
-    card: "Innskráningin hjá {{service}} er útrunnin. {{name}} getur ekki notað þjónustuna fyrr en einhver skráir sig aftur inn.",
     sheet:
       "Innskráningin er útrunnin: {{account}}. Bottar geta ekki notað {{name}} fyrr en einhver skráir sig aftur inn.",
     sheetAnonymous:

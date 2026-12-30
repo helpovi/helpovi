@@ -5,7 +5,7 @@ import { pickOnHome as picker } from "../company/bot-model";
 import { hasBudget } from "../company/budget";
 import { helpersDesk } from "../company/helpers-setup";
 import { organizationDesk } from "../company/organization";
-import { MainFollowsNothing, ModelForNobody, teamModels } from "../company/team-models";
+import { ModelForNobody, teamModels } from "../company/team-models";
 import { protectedProcedure, superadminProcedure } from "../index";
 import { botIdSchema } from "../schemas/bots";
 import { memberKeySchema } from "../schemas/company";
@@ -28,10 +28,9 @@ import {
 // A Bot's model and thinking level. Connecting a model service (a sign-in or an API key) is the
 // accounts router's; this router only picks among what is connected.
 
-/** No connected service of the Bots offers the model, or the main Bot was asked to follow one. */
+/** No connected service of the Bots offers the model. */
 function refused(error: unknown): never {
-  if (error instanceof ModelForNobody || error instanceof MainFollowsNothing)
-    throw new ORPCError("CONFLICT");
+  if (error instanceof ModelForNobody) throw new ORPCError("CONFLICT");
   throw error;
 }
 
@@ -52,14 +51,14 @@ export const modelsRouter = {
     }),
 
   /**
-   * Gives the Bot a model of its own; its Bot Chat uses it from the next reply on. The main Bot's is
-   * the workspace's when an owner sets it, so the Bots that follow the workspace take it too.
+   * Gives the Bot a model of its own; its Bot Chat uses it from the next reply on. No other Bot
+   * changes, and `accounts.setDefault` leaves this one alone from then on.
    */
   set: protectedProcedure
     .input(setModelInputSchema)
     .output(setModelResultSchema)
     .handler(({ context, input: { botId, confirmed, ...pick }, signal }) =>
-      teamModels(context).choose(botId, pick, context.access.owner, async () => {
+      teamModels(context).choose(botId, pick, async () => {
         const result = await picker(context, botId, { op: "set", ...pick, confirmed }, signal);
         if (result.op !== "set") throw new ORPCError("CONFLICT");
         return { outcome: result.outcome, warnings: result.warnings };

@@ -42,7 +42,7 @@ function useModelSource(botId: string, enabled: boolean) {
   });
 }
 
-/** Which model a Bot follows, in a line; null for the main Bot, undefined while it is read. */
+/** Which model a Bot follows, in a line; null when it was not read, undefined while it is. */
 export function useModelSourceLine(botId: string): string | null | undefined {
   const { t } = useTranslation();
   const nameOf = useSourceName();
@@ -54,8 +54,8 @@ export function useModelSourceLine(botId: string): string | null | undefined {
 }
 
 /**
- * Having a Bot follow its team or the workspace again. Null for the main Bot, for a routine
- * (`enabled` false) and until it is read. A model Hermes warns of waits in `asking`.
+ * Having a Bot follow its team or the workspace again. Null for a routine (`enabled` false) and
+ * until it is read. A model Hermes warns of waits in `asking`.
  */
 export function useFollowModel(
   bot: { id: string; name: string },

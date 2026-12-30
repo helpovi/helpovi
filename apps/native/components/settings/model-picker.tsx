@@ -79,7 +79,6 @@ function Picker({
   const onDone = () => onOpenChange(false);
   const { asking, confirm, confirming, saving, pick, lead } = useModelPick({
     scope,
-    botId,
     current,
     task,
     onPick,

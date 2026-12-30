@@ -10,8 +10,6 @@ export const accounts: Translated = {
   readOnly: "Hanya orang yang menyiapkan Helpovi yang bisa mengubah model dan layanan.",
   defaultTitle: "Model default",
   defaultNone: "Belum ada",
-  defaultFooter:
-    "{{name}} memakai model ini. Bot baru di komputer ini juga memakainya sejak awal, dan Bot tanpa model sendiri atau model timnya ikut memakainya. Setiap Bot bisa diganti di halamannya sendiri.",
   pickTitle: "Model default",
   cancel: "Batal",
   saved: "Model default sekarang {{model}}",
@@ -37,7 +35,6 @@ export const accounts: Translated = {
     rowAnonymous: "Login kedaluwarsa",
     until: "Login berlaku sampai {{date}}",
     soon: "Login ini berakhir {{date}}. Masuk lagi sebelum itu agar tidak ada Bot yang harus berhenti.",
-    card: "Login ke {{service}} kedaluwarsa. {{name}} tidak bisa memakainya sampai ada yang masuk lagi.",
     sheet:
       "Login {{account}} kedaluwarsa. Bot tidak bisa memakai {{name}} sampai ada yang masuk lagi.",
     sheetAnonymous:

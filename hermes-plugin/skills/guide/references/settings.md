@@ -26,7 +26,7 @@ When an owner says that no Bot, or one of them, may ever do something or write t
 
 ## Models
 
-- `accounts.overview` lists the services and the default model, `models.options` what one Bot can use, `models.set` changes it, `models.setThinking` sets how hard it thinks.
+- `accounts.overview` lists the services and the default model, `models.options` what one Bot can use, `models.set` gives one Bot a model of its own and `models.follow` takes it away again, `accounts.setDefault` changes every Bot without its own, `models.setThinking` sets how hard it thinks.
 - Match the model to the work: a strong one for judgment, planning and code, a cheaper one for sorting, short texts and routines. Say what the change does to cost and quality. A routine can have its own model.
 - Services connect with an API key (`accounts.addKey`, with a key you make or one from a `request_secret` card) or a plan's sign-in (`accounts.ways` says which). A plan has a quota that a key does not have. A key is billed for use.
 - `accounts.setBackups` names the models that step in when the first cannot answer. Advise one from another service. An owner who wants no bill beyond a subscription sets `plansOnly` with `company.setPolicy`; `accounts.billed` names the Bots that need another model first.

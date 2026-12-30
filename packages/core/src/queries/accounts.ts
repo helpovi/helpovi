@@ -204,7 +204,6 @@ export function useSignInFailure() {
  */
 export function useModelPick({
   scope: { home, toast },
-  botId,
   current,
   task,
   onPick,
@@ -212,7 +211,6 @@ export function useModelPick({
   onDone,
 }: {
   scope: ModelScope;
-  botId: string;
   current: ModelChoice | null;
   task?: HelperTask | undefined;
   onPick?: ((choice: ModelChoice) => void) | undefined;
@@ -238,9 +236,7 @@ export function useModelPick({
           return;
         }
         await refresh();
-        await queryClient.invalidateQueries({
-          queryKey: orpc.models.options.key({ input: { botId } }),
-        });
+        await queryClient.invalidateQueries({ queryKey: orpc.models.key() });
         toast.success(t("accounts.saved", { model: prettyModel(input.model) }));
         onDone();
       },
@@ -362,7 +358,7 @@ export function useServiceWords() {
 }
 
 /** What the card of the default model says: the model, its service, and an expired sign-in. */
-export function useDefaultModel(overview: AccountsOverview, mainName: string) {
+export function useDefaultModel(overview: AccountsOverview, home: string, mainName: string) {
   const { t } = useTranslation();
   const backAt = useBackAt();
   const chosen = overview.defaultModel;
@@ -374,9 +370,12 @@ export function useDefaultModel(overview: AccountsOverview, mainName: string) {
     service,
     via: service ? t("accounts.hero.via", { service: service.name }) : null,
     expired,
-    expiredWords: expired
-      ? t("accounts.expired.card", { service: expired.name, name: mainName })
-      : null,
+    expiredWords: expired ? t("accounts.expired.card", { service: expired.name }) : null,
+    /** Who works with it: on another computer than the workspace's, that computer's default Bot. */
+    footer:
+      home === "primary"
+        ? t("accounts.defaultFooter")
+        : t("accounts.machine.defaultFooter", { name: mainName }),
     /** The service at its limit, named under the count of services. */
     resting: resting?.restingUntil
       ? t("accounts.hero.resting", { name: resting.name, time: backAt(resting.restingUntil) })

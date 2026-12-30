@@ -11,8 +11,6 @@ export const accounts: Translated = {
   readOnly: "Modelius ir paslaugas keisti gali tik „Helpovi“ įdiegęs žmogus.",
   defaultTitle: "Numatytasis modelis",
   defaultNone: "Dar nėra",
-  defaultFooter:
-    "Modelis, kurį naudoja {{name}}. Su juo pradeda ir nauji šio kompiuterio Botai, o Botas, neturintis savo ar savo komandos modelio, naudoja jį. Kiekvienam Botui modelį galima pakeisti jo puslapyje.",
   pickTitle: "Numatytasis modelis",
   cancel: "Atšaukti",
   saved: "Dabar numatytasis modelis yra {{model}}",
@@ -41,7 +39,6 @@ export const accounts: Translated = {
     rowAnonymous: "Prisijungimas nebegalioja",
     until: "Prisijungimas galioja iki {{date}}",
     soon: "Šis prisijungimas galioja iki {{date}}. Prisijunkite iš naujo anksčiau, kad nė vienam Botui nereikėtų sustoti.",
-    card: "Prisijungimas prie „{{service}}“ nebegalioja. {{name}} negalės naudotis šia paslauga, kol kas nors neprisijungs iš naujo.",
     sheet:
       "Prisijungimas prie {{account}} nebegalioja. Botai negalės naudotis „{{name}}“, kol kas nors neprisijungs iš naujo.",
     sheetAnonymous:

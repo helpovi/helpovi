@@ -32,6 +32,7 @@ import { giveNewBotPlugins } from "./new-bot-plugins";
 import { beginProfile, type editDraft } from "./profile-actions";
 import { locateProfile, profileChanged, runProfile, showProfile } from "./profile-dispatch";
 import { limitSendersOf } from "./sender-limits";
+import { teamModels } from "./team-models";
 import { requireNoOtherComputer, requireOwnPlace } from "./work-place";
 
 /** The company and the call that makes the Bot, whose person receives every right on it. */
@@ -315,6 +316,11 @@ async function create(
   // The settings a copy or a file brings may let anyone the app reaches run everything.
   if (creation.mode === "duplicate" || creation.mode === "import")
     void limitSendersOf(source, id).catch(() => undefined);
+  // Awaited, so that it never overwrites a model somebody chooses for the finished Bot.
+  if (target.kind === "local" && creation.mode !== "import")
+    await teamModels(source)
+      .made(id, creation.mode === "duplicate" ? creation.draft.botId : null)
+      .catch(() => undefined);
   if (target.kind === "local") void rosterWatch(target.hub).created(id);
   // A copy and a file bring the settings of the Bot they were made from.
   if (target.kind === "local" && (creation.mode === "editor" || chat))

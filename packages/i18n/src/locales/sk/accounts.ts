@@ -10,8 +10,6 @@ export const accounts: Translated = {
   readOnly: "Modely a služby môže zmeniť iba ten, kto nainštaloval Helpovi.",
   defaultTitle: "Predvolený model",
   defaultNone: "Zatiaľ žiadny",
-  defaultFooter:
-    "Tento model používa {{name}}. Začínajú s ním aj nové Boty na tomto počítači a riadi sa ním Bot, ktorý nemá vlastný model ani model svojho tímu. Každý Bot ho môže zmeniť na svojej stránke.",
   pickTitle: "Predvolený model",
   cancel: "Zrušiť",
   saved: "Predvolený model je teraz {{model}}",
@@ -40,7 +38,6 @@ export const accounts: Translated = {
     rowAnonymous: "Prihlásenie vypršalo",
     until: "Prihlásenie platí do: {{date}}",
     soon: "Posledný deň tohto prihlásenia: {{date}} Prihláste sa znova skôr, aby sa žiaden Bot nemusel zastaviť.",
-    card: "Prihlásenie do služby {{service}} vypršalo. Kým sa niekto znova neprihlási, {{name}} ju nemôže používať.",
     sheet:
       "Prihlásenie účtu {{account}} vypršalo. Kým sa niekto znova neprihlási, Boty nemôžu používať službu {{name}}.",
     sheetAnonymous:

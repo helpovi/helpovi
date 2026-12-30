@@ -11,8 +11,6 @@ export const accounts: Translated = {
   readOnly: "Ní féidir ach leis an duine a shuiteáil Helpovi samhlacha agus seirbhísí a athrú.",
   defaultTitle: "Samhail réamhshocraithe",
   defaultNone: "Níl aon cheann ann fós",
-  defaultFooter:
-    "Úsáideann {{name}} an tsamhail seo. Is léi a thosaíonn Botanna nua ar an ríomhaire seo freisin, agus úsáideann Bot í mura bhfuil samhail dá chuid féin aige ná ag a fhoireann. Is féidir samhail eile a roghnú ar leathanach gach Bot.",
   pickTitle: "Samhail réamhshocraithe",
   cancel: "Cealaigh",
   saved: "Is í {{model}} an tsamhail réamhshocraithe anois",
@@ -42,7 +40,6 @@ export const accounts: Translated = {
     rowAnonymous: "Chuaigh an logáil isteach as feidhm",
     until: "Logáilte isteach go dtí an {{date}}",
     soon: "Críochnaíonn an logáil isteach seo ar an {{date}}. Logáil isteach arís roimhe sin, ionas nach mbeidh ar aon Bhot stopadh.",
-    card: "Chuaigh an logáil isteach ar {{service}} as feidhm. Ní bheidh {{name}} in ann an tseirbhís a úsáid go dtí go logálfaidh duine éigin isteach arís.",
     sheet:
       "Chuaigh logáil isteach an chuntais {{account}} as feidhm. Ní bheidh Botanna in ann {{name}} a úsáid go dtí go logálfaidh duine éigin isteach arís.",
     sheetAnonymous:

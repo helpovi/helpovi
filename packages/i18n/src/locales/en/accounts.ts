@@ -3,13 +3,14 @@ export const accounts = {
   intro: "The services your Bots think with.",
   machine: {
     defaultBot: "The default Bot",
+    defaultFooter: "{{name}} uses this model, and new Bots on this computer start with it.",
   },
   loadError: "Can’t load models right now. Check that Hermes is running, then try again.",
   readOnly: "Only the person who set up Helpovi can change models and services.",
   defaultTitle: "Default model",
   defaultNone: "None yet",
   defaultFooter:
-    "{{name}} uses this model. New Bots on this computer start with it too, and a Bot without a model of its own or of its team follows it. Each Bot can switch on its own page.",
+    "New Bots start with this model, and every Bot without a model of its own or of its team uses it. A Bot whose model was chosen on its own page keeps that one.",
   pickTitle: "Default model",
   cancel: "Cancel",
   saved: "{{model}} is the default model now",
@@ -36,7 +37,7 @@ export const accounts = {
     rowAnonymous: "Sign-in expired",
     until: "Signed in until {{date}}",
     soon: "This sign-in ends on {{date}}. Sign in again before then, so that no Bot has to stop.",
-    card: "The sign-in to {{service}} expired. {{name}} can’t use it until someone signs in again.",
+    card: "The sign-in to {{service}} expired. Bots can’t use it until someone signs in again.",
     sheet:
       "The sign-in for {{account}} expired. Bots can’t use {{name}} until someone signs in again.",
     sheetAnonymous: "The sign-in expired. Bots can’t use {{name}} until someone signs in again.",
