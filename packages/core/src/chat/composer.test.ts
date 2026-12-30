@@ -26,7 +26,7 @@ test("the palette lists the chat's own commands first, then matches by name", ()
   const hermes = [{ name: "compress", description: "Compress", takesArgument: false }];
   assert.deepEqual(
     paletteItems("", hermes).map((item) => item.name),
-    ["goal", "btw", "background", "stop", "model", "compress"],
+    ["new", "goal", "btw", "background", "stop", "model", "compress"],
   );
   assert.deepEqual(
     paletteItems("o", hermes).map((item) => item.name),

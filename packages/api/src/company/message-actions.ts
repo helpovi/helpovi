@@ -1,6 +1,7 @@
 import { digest } from "../files/attachments";
 import { randomUUID } from "node:crypto";
 import {
+  ChatBusy,
   profiles,
   submissionAuthor,
   type BotConnection,
@@ -52,6 +53,7 @@ export const messageAction = z.discriminatedUnion("op", [
     own: z.boolean(),
   }),
   z.strictObject({ op: z.literal("summarize"), topic }),
+  z.strictObject({ op: z.literal("startFresh"), topic }),
   z.strictObject({
     op: z.literal("background"),
     author: chatAuthor,
@@ -72,6 +74,7 @@ export const messageResult = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("stop"), stopped: z.boolean() }),
   z.strictObject({ op: z.literal("withdraw"), taken: z.number().int().nonnegative() }),
   z.strictObject({ op: z.literal("summarize"), summarized: z.boolean() }),
+  z.strictObject({ op: z.literal("startFresh"), started: z.boolean() }),
   z.strictObject({ op: z.literal("background"), id: z.string() }),
   z.strictObject({ op: z.literal("dismissBackground"), dismissed: z.boolean() }),
   z.strictObject({ op: z.literal("aside"), id: z.string() }),
@@ -448,6 +451,15 @@ async function performMessage(
           .then(() => true)
           .catch(() => false),
       };
+    case "startFresh":
+      try {
+        await bot.startFresh(topic);
+      } catch (error) {
+        if (error instanceof ChatBusy) return { op, started: false };
+        throw error;
+      }
+      await live.startedFresh();
+      return { op, started: true };
     case "background": {
       const at = Date.now();
       const text = [input.text, ...(input.files ?? [])].join("\n\n");

@@ -9,6 +9,7 @@ import {
   Hourglass,
   ListTree,
   Play,
+  SquarePen,
   SquareTerminal,
   Undo2,
   Users,
@@ -85,6 +86,19 @@ function NoteLine({ note }: { note: PanelNote["note"] }) {
           {words}
         </span>
       )}
+    </p>
+  );
+}
+
+/** Where a person started the chat afresh: the Bot reads on from here. */
+function FreshLine({ name }: { name: string }) {
+  const { t } = useTranslation();
+  return (
+    <p data-fresh className="flex justify-center">
+      <span className={NOTE_LINE}>
+        <SquarePen aria-hidden className="size-3.5 flex-none" />
+        <span className="min-w-0 text-pretty">{t("chat.fresh.line", { name })}</span>
+      </span>
     </p>
   );
 }
@@ -311,6 +325,8 @@ export const Thread = memo(function Thread({
           case "learned":
           case "compaction":
             return <NoteLine key={entry.id} note={entry} />;
+          case "fresh":
+            return <FreshLine key={entry.id} name={ctx.botName} />;
           case "stopped":
             return <StoppedLine key={entry.id} />;
           case "failed":

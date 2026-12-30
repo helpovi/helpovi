@@ -308,6 +308,13 @@ export const chat = {
   compaction: "Earlier messages were summarized to make room",
   compactionCount_one: "{{count}} earlier message was summarized to make room",
   compactionCount_other: "{{count}} earlier messages were summarized to make room",
+  /** Starting the chat from an empty page, while the Bot keeps what it learned. */
+  fresh: {
+    start: "Start afresh",
+    line: "Started afresh. {{name}} keeps its memory, rules and skills.",
+    busy: "You can start afresh once this reply is finished.",
+    failed: "The chat couldn’t start afresh. Try again in a moment.",
+  },
   wake: {
     helpers: "Helpers are back",
     command: "A command finished",
@@ -644,6 +651,8 @@ export const chat = {
   },
   commands: {
     label: "Commands",
+    new: "Start afresh",
+    newHint: "Leave the earlier messages behind; memory, rules and skills stay",
     goal: "Set a goal",
     goalHint: "Keep working until it’s done",
     btw: "Quick question",
@@ -1176,10 +1185,11 @@ export const chat = {
     thinking: "Thinking",
     full: "How full the chat is",
     fullValue: "{{percent}} % full",
-    fullHint: "When it fills up, {{name}} summarizes the earliest messages to make room.",
+    fullHint:
+      "When it fills up, {{name}} summarizes the earliest messages to make room. Start afresh to leave them behind; its memory, rules and skills stay.",
     summarize: "Summarize now",
     summarizing: "Summarizing…",
-    summarizeBusy: "You can summarize once {{name}} finishes this reply.",
+    makeRoomBusy: "You can do this once {{name}} finishes this reply.",
     summarizeFailed: "The chat couldn’t be summarized. Try again in a moment.",
     cost: "Cost so far",
     costUnknown: "Not reported by the model’s service",

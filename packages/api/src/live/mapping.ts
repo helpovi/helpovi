@@ -590,6 +590,7 @@ export function toHistoryItem(stored: TranscriptRow, index: number): HistoryItem
       ...(summary ? { summary } : {}),
     };
   }
+  if (row.row_kind === "fresh_start") return { kind: "fresh", id: `fresh-${at}`, at };
   const routine = routineRow(row);
   if (routine) {
     // A routine's result Hermes wrote into the chat as a note is the Bot's; a result handed to the

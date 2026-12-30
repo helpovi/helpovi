@@ -39,6 +39,8 @@ export const carryStep = ({
 /** Reads the ending from the newest items of the history, oldest first. */
 export function endingOf(items: readonly HistoryItem[]): Ending {
   const last = items.at(-1);
+  // The Bot reads nothing from before a fresh start, so nothing there is left to finish.
+  if (last?.kind === "fresh") return { kind: "ended" };
   if (last?.kind !== "message" || last.role !== "assistant") return { kind: "open" };
   const { failed } = last;
   const restarted = failed?.restarted === true;

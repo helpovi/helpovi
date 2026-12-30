@@ -1,7 +1,8 @@
-import { useSummarize } from "@helpovi/core/queries";
+import { useStartFresh, useSummarize } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui-native/components/button";
 import { Text } from "@helpovi/ui-native/components/text";
+import { SquarePen } from "lucide-react-native";
 import { View } from "react-native";
 
 /** From this share the chat is close to summarizing its earliest messages. */
@@ -25,8 +26,11 @@ export function FullnessBar({ full, label }: { full: number; label: string }) {
   );
 }
 
-/** Summarizes the chat's earlier messages now, once the Bot is free, and says when it could not. */
-export function SummarizeNow({
+/**
+ * Starts the chat afresh or summarizes its earlier messages, once the Bot is free, and says when it
+ * could not.
+ */
+export function MakeRoom({
   botId,
   topic,
   busy,
@@ -38,19 +42,38 @@ export function SummarizeNow({
   name: string;
 }) {
   const { t } = useTranslation();
-  const { run, pending, failed } = useSummarize(botId, topic);
+  const fresh = useStartFresh(botId, topic);
+  const summary = useSummarize(botId, topic);
+  const pending = fresh.pending || summary.pending;
   return (
     <View className="items-start gap-1">
-      <Button testID="summarize" disabled={busy} busy={pending} onPress={run}>
-        {t(pending ? "chat.info.summarizing" : "chat.info.summarize")}
-      </Button>
+      <View className="flex-row flex-wrap gap-2">
+        <Button
+          testID="start-fresh"
+          icon={SquarePen}
+          disabled={busy || summary.pending}
+          busy={fresh.pending}
+          onPress={fresh.run}
+        >
+          {t("chat.fresh.start")}
+        </Button>
+        <Button
+          testID="summarize"
+          variant="quiet"
+          disabled={busy || fresh.pending}
+          busy={summary.pending}
+          onPress={summary.run}
+        >
+          {t(summary.pending ? "chat.info.summarizing" : "chat.info.summarize")}
+        </Button>
+      </View>
       {busy && !pending ? (
         <Text size="footnote" tone="ink-2">
-          {t("chat.info.summarizeBusy", { name })}
+          {t("chat.info.makeRoomBusy", { name })}
         </Text>
-      ) : failed ? (
+      ) : fresh.failed || summary.failed ? (
         <Text size="footnote" tone="danger" accessibilityRole="alert">
-          {t("chat.info.summarizeFailed")}
+          {t(fresh.failed ? "chat.fresh.failed" : "chat.info.summarizeFailed")}
         </Text>
       ) : null}
     </View>

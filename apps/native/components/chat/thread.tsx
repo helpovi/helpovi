@@ -21,6 +21,7 @@ import {
   Hourglass,
   ListTree,
   Play,
+  SquarePen,
   SquareTerminal,
   Undo2,
   Users,
@@ -109,6 +110,22 @@ function NoteLine({ note }: { note: PanelNote["note"] }) {
     </Pressable>
   ) : (
     <View className={line}>{words}</View>
+  );
+}
+
+/** Where a person started the chat afresh: the Bot reads on from here. */
+function FreshLine({ name }: { name: string }) {
+  const { t } = useTranslation();
+  return (
+    <View
+      testID="fresh"
+      className="min-h-11 max-w-full flex-row items-center gap-2 self-center px-3"
+    >
+      <Icon icon={SquarePen} size={14} />
+      <Text size="footnote" tone="ink-2" className="shrink">
+        {t("chat.fresh.line", { name })}
+      </Text>
+    </View>
   );
 }
 
@@ -487,6 +504,8 @@ export function Thread({
       case "learned":
       case "compaction":
         return <NoteLine note={entry} />;
+      case "fresh":
+        return <FreshLine name={ctx.botName} />;
       case "stopped":
         return <StoppedLine />;
       case "failed":

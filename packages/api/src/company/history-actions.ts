@@ -45,7 +45,7 @@ export const historyAction = z.discriminatedUnion("op", [
 ]);
 
 // Only the company can resolve historical profile names and match steps to its decisions.
-const [message, step, compaction] = historyItemSchema.options;
+const [message, step, compaction, fresh] = historyItemSchema.options;
 const boardEvent = boardEventSchema.strict().extend({ bot: profileNameSchema.optional() });
 const storedStep = step.strict().omit({ decision: true });
 const storedItem = z.discriminatedUnion("kind", [
@@ -55,6 +55,7 @@ const storedItem = z.discriminatedUnion("kind", [
   }),
   storedStep,
   compaction.strict(),
+  fresh.strict(),
 ]);
 export const historyResult = z.discriminatedUnion("op", [
   z.strictObject({

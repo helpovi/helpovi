@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { useNow } from "@/components/messaging/parts";
 import { useFormat } from "@/components/settings/format";
 
-import { FullnessBar, SummarizeNow } from "./context-meter";
+import { FullnessBar, MakeRoom } from "./context-meter";
 
 interface InfoProps {
   botId: string;
@@ -65,7 +65,7 @@ export function ChatInfoList({
           </span>
         )}
         <span className="mt-2 flex">
-          <SummarizeNow botId={botId} topic={topic} busy={busy} name={name} />
+          <MakeRoom botId={botId} topic={topic} busy={busy} name={name} />
         </span>
       </Row>
       <Row label={t("chat.info.cost")}>

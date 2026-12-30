@@ -116,6 +116,8 @@ export type TimelineEntry =
       author?: Author;
       /** The lookout note quote it opened with (Markdown); `text` holds the words after it. */
       note?: string;
+      /** Written before the chat last started afresh, so the Bot no longer reads it. */
+      past?: true;
     }
   /** Another Bot (`bot`, by its id) wrote to this one; its reply is the turn that follows. */
   | {
@@ -188,6 +190,8 @@ export type TimelineEntry =
       without?: MissingPart[];
       /** What its words say was done, and whether a call stands behind it. */
       claims?: Claim[];
+      /** Written before the chat last started afresh, so the Bot no longer reads it. */
+      past?: true;
     }
   /**
    * A routine's result: the run's words (`text`), as Hermes wrote them into the chat or as the list
@@ -204,6 +208,8 @@ export type TimelineEntry =
       run?: ListedRun;
     }
   | { kind: "compaction"; id: string; at: number | null; count?: number; summary?: string }
+  /** A person started the chat afresh here. */
+  | { kind: "fresh"; id: string; at: number | null }
   /** A turn that did not finish, after whatever it did; `error` is Hermes's own words for why. */
   | { kind: "failed"; id: string; at: number | null; error?: string; failure?: TurnFailure }
   | { kind: "stopped"; id: string; at: number | null }
@@ -309,6 +315,12 @@ function fromHistory(items: HistoryItem[]): TimelineEntry[] {
           ...(item.count !== undefined ? { count: item.count } : {}),
           ...(item.summary !== undefined ? { summary: item.summary } : {}),
         });
+        break;
+      case "fresh":
+        flush();
+        for (const entry of out)
+          if (entry.kind === "user" || entry.kind === "turn") entry.past = true;
+        out.push({ kind: "fresh", id: item.id, at: ms(item.at) });
         break;
       case "step": {
         const entry = current(item);
@@ -980,7 +992,10 @@ export function timeline(
       entry.kind !== "stopped" &&
       (entry.kind !== "turn" || !opensExchange(previous));
     const quiet =
-      entry.kind === "compaction" || entry.kind === "learned" || entry.kind === "restore";
+      entry.kind === "compaction" ||
+      entry.kind === "fresh" ||
+      entry.kind === "learned" ||
+      entry.kind === "restore";
     if (starts && !quiet && at !== null && needsTimeHeader(lastEnd, at)) {
       out.push({ kind: "time", id: `time-${entry.id}`, at });
     }
@@ -1057,6 +1072,8 @@ export function splitFailure(
   const beside = (entry: TimelineEntry) => entry.kind === "learned" || entry.kind === "restore";
   const last = entries.findLastIndex((entry) => !beside(entry));
   const stored = entries[last];
+  // A fresh start leaves nothing to try again.
+  if (stored?.kind === "fresh") return { entries, failure: null };
   const ended = state.ended?.status === "error" ? state.ended : null;
   if (stored?.kind !== "failed" && !ended) return { entries, failure: null };
   // A reply that went on after it stopped still answers the message before both.
@@ -1162,9 +1179,11 @@ export function firstNewEntry(
   return (before?.kind === "routine" && before.reviewed ? before : entries[at])?.id ?? null;
 }
 
+/** The row of the newest stored message, the one its writer may still edit; none before a fresh start. */
 export function lastUserRow(entries: TimelineEntry[]): number | null {
   for (let i = entries.length - 1; i >= 0; i--) {
     const entry = entries[i];
+    if (entry?.kind === "fresh") return null;
     if (entry?.kind === "user" && !entry.pending) return entry.rowId;
   }
   return null;

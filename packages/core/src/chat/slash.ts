@@ -5,7 +5,7 @@ import type { Command } from "@helpovi/api/schemas/chat";
  * opens the model sheet, which changes the Bot's model; Hermes's own `/model` would change only
  * this session's.
  */
-export const OWN_COMMANDS = ["goal", "btw", "background", "stop", "model"] as const;
+export const OWN_COMMANDS = ["new", "goal", "btw", "background", "stop", "model"] as const;
 export type OwnCommand = (typeof OWN_COMMANDS)[number];
 
 /**

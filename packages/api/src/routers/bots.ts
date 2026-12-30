@@ -612,6 +612,21 @@ export const botsRouter = {
     }),
 
   /**
+   * Starts the chat afresh: the Bot reads none of its earlier messages any more, and keeps its
+   * memory, rules and skills. The messages stay in the chat, before a line that says so. `false`
+   * while a reply is running.
+   */
+  startFresh: protectedProcedure
+    .input(chatInput)
+    .output(z.object({ started: z.boolean() }))
+    .handler(async ({ context, input }) => {
+      const { botId, ...fields } = input;
+      const reply = await runMessage(context, botId, { op: "startFresh", ...fields });
+      if (reply.op !== "startFresh") throw new BindingError("mismatch");
+      return { started: reply.started };
+    }),
+
+  /**
    * Edits the person's own message waiting in the queue: the edit waits at the back of the queue in
    * its place, or starts the next turn when the reply ended meanwhile. `taken` is false when the
    * message already began its turn, and stands as it was sent.

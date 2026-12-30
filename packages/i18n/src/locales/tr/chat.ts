@@ -303,6 +303,12 @@ export const chat: Catalog["chat"] = {
   compaction: "Yer açmak için eski mesajlar özetlendi",
   compactionCount_one: "Yer açmak için {{count}} eski mesaj özetlendi",
   compactionCount_other: "Yer açmak için {{count}} eski mesaj özetlendi",
+  fresh: {
+    start: "Sıfırdan başla",
+    line: "Sıfırdan başlandı. {{name}} belleğini, kurallarını ve becerilerini korur.",
+    busy: "Bu cevap bitince sıfırdan başlayabilirsin.",
+    failed: "Sohbet sıfırdan başlatılamadı. Biraz sonra yeniden dene.",
+  },
   wake: {
     helpers: "Yardımcılar döndü",
     command: "Bir komut bitti",
@@ -642,6 +648,8 @@ export const chat: Catalog["chat"] = {
   },
   commands: {
     label: "Komutlar",
+    new: "Sıfırdan başla",
+    newHint: "Eski mesajları geride bırak; bellek, kurallar ve beceriler kalır",
     goal: "Hedef koy",
     goalHint: "Bitene kadar çalışmaya devam etsin",
     btw: "Kısa soru",
@@ -1172,10 +1180,11 @@ export const chat: Catalog["chat"] = {
     thinking: "Düşünme",
     full: "Sohbet ne kadar dolu",
     fullValue: "%{{percent}} dolu",
-    fullHint: "Dolunca {{name}} en eski mesajları özetleyip yer açar.",
+    fullHint:
+      "Dolunca {{name}} en eski mesajları özetleyip yer açar. Onları geride bırakmak için sıfırdan başla; belleği, kuralları ve becerileri kalır.",
     summarize: "Şimdi özetle",
     summarizing: "Özetleniyor…",
-    summarizeBusy: "{{name}} bu cevabı bitirince özetleyebilirsin.",
+    makeRoomBusy: "Bunu {{name}} bu cevabı bitirince yapabilirsin.",
     summarizeFailed: "Sohbet özetlenemedi. Biraz sonra yeniden dene.",
     cost: "Şimdiye kadarki maliyet",
     costUnknown: "Modelin hizmeti bildirmiyor",

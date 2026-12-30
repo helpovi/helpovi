@@ -272,6 +272,7 @@ export const TurnView = memo(function TurnView({
           botName={ctx.botName}
           rowId={lastText.rowId}
           reactions={lastText.reactions}
+          past={turn.past ?? false}
           at={turn.endedAt}
           onReact={ctx.onReact}
           {...(ctx.onQuote ? { onQuote: () => ctx.onQuote?.(replyText) } : {})}

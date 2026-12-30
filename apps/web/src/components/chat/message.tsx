@@ -329,7 +329,9 @@ export const UserMessage = memo(function UserMessage({
               target={{ rowId: entry.rowId, role: "user", text: entry.text, at: entry.at }}
             />
           ) : null}
-          {entry.rowId !== null && entry.text ? <BranchAction rowId={entry.rowId} /> : null}
+          {entry.rowId !== null && entry.text && !entry.past ? (
+            <BranchAction rowId={entry.rowId} />
+          ) : null}
           <IconButton
             label={copied ? t("chat.actions.copied") : t("chat.actions.copy")}
             size="sm"
@@ -435,6 +437,7 @@ export function ReplyActions({
   botName,
   rowId,
   reactions,
+  past,
   at,
   latest,
   onReact,
@@ -445,6 +448,8 @@ export function ReplyActions({
   botName: string;
   rowId: number | null;
   reactions?: { emoji: string; author: string }[];
+  /** From before the chat last started afresh: nothing goes on from it, and it takes no reaction. */
+  past: boolean;
   at: number | null;
   latest: boolean;
   onReact: (reaction: string | null, rowId: number) => Promise<void>;
@@ -467,7 +472,7 @@ export function ReplyActions({
       <Reactions
         reactions={reactions}
         botName={botName}
-        {...(rowId !== null ? { onToggle: react } : {})}
+        {...(rowId !== null && !past ? { onToggle: react } : {})}
       />
       <div
         className={cn(
@@ -491,8 +496,8 @@ export function ReplyActions({
         {rowId !== null && text ? (
           <PinAction target={{ rowId, role: "assistant", text, at }} />
         ) : null}
-        {rowId !== null && text ? <BranchAction rowId={rowId} /> : null}
-        {rowId !== null ? <ReactionPicker mine={mine} onPick={react} /> : null}
+        {rowId !== null && text && !past ? <BranchAction rowId={rowId} /> : null}
+        {rowId !== null && !past ? <ReactionPicker mine={mine} onPick={react} /> : null}
         {extra}
         {text ? <MessageMenu message={{ rowId, role: "assistant", text }} /> : null}
         {at !== null ? (

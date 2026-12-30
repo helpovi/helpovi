@@ -700,6 +700,8 @@ export const historyItemSchema = z.discriminatedUnion("kind", [
     /** The summary that stands in for them, as Hermes or its context engine wrote it. */
     summary: z.string().optional(),
   }),
+  /** A person started the chat afresh here: the Bot reads nothing of what stands before it. */
+  z.object({ kind: z.literal("fresh"), id: z.string(), at: z.number().nullable() }),
 ]);
 export type HistoryItem = z.infer<typeof historyItemSchema>;
 
@@ -758,7 +760,8 @@ export type Command = z.infer<typeof commandSchema>;
 /**
  * Hermes commands a Bot Chat never runs: they would start another session in place of the one Bot
  * Chat, or switch the model for this session only (the model sheet changes the Bot's). Hermes runs
- * a command it receives as a message too, so the server refuses these at send as well.
+ * a command it receives as a message too, so the server refuses these at send as well. The message
+ * box answers `new`, `reset` and `clear` itself, with `bots.startFresh`.
  */
 export const UNAVAILABLE_COMMANDS: ReadonlySet<string> = new Set([
   "new",

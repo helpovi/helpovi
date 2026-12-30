@@ -346,6 +346,15 @@ export class BotLive {
     this.apply({ type: "refresh" });
   }
 
+  /** Shows the chat as a fresh start leaves it: empty for the Bot, without its goal and loop. */
+  async startedFresh(): Promise<void> {
+    const control = await this.bot.readControl(this.topic).catch(() => null);
+    if (control) this.apply({ type: "control", ...control });
+    // Hermes gives no use for a chat until its next reply, and the old one would stay on screen.
+    this.apply({ type: "info", contextPercent: 0, contextUsed: 0, cacheWarmUntil: 0 });
+    this.refreshed();
+  }
+
   /** The open asks, oldest first. */
   openAsks(): Ask[] {
     return [...this.asks.values()];

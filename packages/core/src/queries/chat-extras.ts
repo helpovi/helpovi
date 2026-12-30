@@ -75,6 +75,17 @@ export function useSummarize(botId: string, topic: string | null) {
   };
 }
 
+/** Starts the chat afresh; `failed` when a reply was running or Hermes did not do it. */
+export function useStartFresh(botId: string, topic: string | null) {
+  const { orpc } = useApi();
+  const start = useMutation(orpc.bots.startFresh.mutationOptions());
+  return {
+    run: () => start.mutate(topic ? { botId, topic } : { botId }),
+    pending: start.isPending,
+    failed: start.data?.started === false || start.isError,
+  };
+}
+
 /**
  * The chat's name for its export: the main chat, or the topic's title, archived ones too. The topic
  * lists are read only while `enabled`.

@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { test, type TestContext } from "node:test";
 
-import { HermesHub, type TranscriptRow } from "@helpovi/hermes";
+import { ChatBusy, HermesHub, type TranscriptRow } from "@helpovi/hermes";
 import { ORPCError } from "@orpc/server";
 
+import { connectionLive } from "../live/bot-live";
+import type { ChatEvent } from "../schemas/chat";
 import { executeMessage } from "./message-actions";
 
 const deniz = { id: "person:u1", name: "Deniz" };
@@ -102,6 +104,23 @@ test("a lost conversation of one's own stops whole; a shared one only for its ow
   const shared = chat(t, [], "person:u1/a");
   await withdraw(shared.hub, false);
   assert.deepEqual(shared.did, ["interrupt"]);
+});
+
+test("a chat started afresh is empty in every app, and one at work stands as it is", async (t) => {
+  const { hub } = chat(t, []);
+  const bot = hub.bot("ada");
+  const heard: ChatEvent[] = [];
+  connectionLive(hub, bot, "t1").subscribe((event) => heard.push(event));
+  const start = () => executeMessage(hub, "ada", { op: "startFresh", topic: "t1" }, randomUUID());
+  bot.startFresh = async () => undefined;
+  assert.deepEqual(await start(), { op: "startFresh", started: true });
+  assert.ok(heard.some((event) => event.type === "info" && event.contextPercent === 0));
+  assert.ok(heard.some((event) => event.type === "control" && event.goal === null));
+  assert.equal(heard.at(-1)?.type, "refresh");
+  heard.length = 0;
+  bot.startFresh = async () => Promise.reject(new ChatBusy("t1"));
+  assert.deepEqual(await start(), { op: "startFresh", started: false });
+  assert.ok(!heard.some((event) => event.type === "refresh"));
 });
 
 test("a stop ends the reply being written, and the helpers still out once no reply is", async (t) => {

@@ -178,6 +178,8 @@ export const ACTION_LINES: {
       command: "Run a slash command in a Bot's chat, in a person's name.",
       stop: "Stop the reply a Bot is writing.",
       summarize: "Summarize a Bot's chat now to make room (compact the conversation).",
+      startFresh:
+        "Start a Bot's chat afresh (/new, reset): it reads none of the earlier messages, and keeps its memory, rules and skills.",
       export: "Export a Bot's chat as a file: Markdown, HTML or JSON.",
       stopHelper: "Stop one helper (subagent) a Bot sent off.",
       tellHelper: "Say something to a helper (subagent) that is still at work.",

@@ -104,7 +104,7 @@ export class FileSeal {
       );
     };
     return items.map((item): HistoryItem => {
-      if (item.kind === "compaction") return item;
+      if (item.kind === "compaction" || item.kind === "fresh") return item;
       const at = (item.at ?? 0) * 1000;
       if (item.kind === "step")
         return item.image ? { ...item, image: this.path(item.image, held(item.image, at)) } : item;

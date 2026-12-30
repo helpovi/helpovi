@@ -289,7 +289,7 @@ export const UserMessage = memo(function UserMessage({
               <PinAction
                 target={{ rowId: entry.rowId, role: "user", text: entry.text, at: entry.at }}
               />
-              <BranchAction rowId={entry.rowId} />
+              {entry.past ? null : <BranchAction rowId={entry.rowId} />}
             </>
           ) : null}
           <IconButton
@@ -387,6 +387,7 @@ export function ReplyActions({
   botName,
   rowId,
   reactions,
+  past,
   at,
   onReact,
   onQuote,
@@ -396,6 +397,8 @@ export function ReplyActions({
   botName: string;
   rowId: number | null;
   reactions?: { emoji: string; author: string }[];
+  /** From before the chat last started afresh: nothing goes on from it, and it takes no reaction. */
+  past: boolean;
   at: number | null;
   onReact: (reaction: string | null, rowId: number) => Promise<void>;
   onQuote?: () => void;
@@ -418,7 +421,7 @@ export function ReplyActions({
       <Reactions
         reactions={reactions}
         botName={botName}
-        {...(rowId !== null ? { onToggle: react } : {})}
+        {...(rowId !== null && !past ? { onToggle: react } : {})}
       />
       <View className="-ms-3 flex-row flex-wrap items-center">
         <IconButton
@@ -438,10 +441,10 @@ export function ReplyActions({
         {rowId !== null && text ? (
           <>
             <PinAction target={{ rowId, role: "assistant", text, at }} />
-            <BranchAction rowId={rowId} />
+            {past ? null : <BranchAction rowId={rowId} />}
           </>
         ) : null}
-        {rowId !== null ? <ReactionPicker mine={mine} onPick={react} /> : null}
+        {rowId !== null && !past ? <ReactionPicker mine={mine} onPick={react} /> : null}
         {extra}
         {text ? <MessageMenu message={{ rowId, role: "assistant", text }} /> : null}
         {at !== null ? (

@@ -60,8 +60,8 @@ test("typing / opens the command palette, which the keyboard walks and completes
   for (let step = 0; step < last; step += 1) await composer(page).press("ArrowDown");
   await expect(palette.getByRole("option").nth(last)).toHaveAttribute("aria-selected", "true");
   await expect(palette.getByRole("option").nth(last)).toBeInViewport({ ratio: 0.9 });
-  for (let step = last; step > 1; step -= 1) await composer(page).press("ArrowUp");
-  await expect(palette.getByRole("option").nth(1)).toHaveAttribute("aria-selected", "true");
+  for (let step = last; step > 2; step -= 1) await composer(page).press("ArrowUp");
+  await expect(palette.getByRole("option").nth(2)).toHaveAttribute("aria-selected", "true");
   await composer(page).press("Tab");
   await expectWritten(composer(page), "/btw ");
   await capture("chat-commands", async (each) => {
@@ -152,11 +152,11 @@ test("/model opens the Bot's model sheet, and a command that would leave the Bot
   await expect(sheet.locator('input[type="search"]')).toHaveValue("fake");
   await page.keyboard.press("Escape");
 
-  // Hermes runs a command it receives as a message; /new would put a new session in its place.
+  // Hermes runs a command it receives as a message; /resume would put another session in its place.
   const before = await log(page).locator("article").count();
-  await say(page, "/new");
-  await expect(page.locator("[data-sonner-toast]").filter({ hasText: "/new" })).toBeVisible();
-  await expectWritten(composer(page), "/new", { message: "the draft stays" });
+  await say(page, "/resume");
+  await expect(page.locator("[data-sonner-toast]").filter({ hasText: "/resume" })).toBeVisible();
+  await expectWritten(composer(page), "/resume", { message: "the draft stays" });
   expect(await log(page).locator("article").count(), "nothing is sent").toBe(before);
   await composer(page).fill("");
 
@@ -168,6 +168,76 @@ test("/model opens the Bot's model sheet, and a command that would leave the Bot
   await expect(
     rpc(stack, "bots/send", { botId: fixtures.bora, text: "/reset now" }, cookies),
   ).rejects.toMatchObject({ status: 400 });
+});
+
+test("/new starts the chat afresh: what was said stays above a line, and the next words open the new one", async ({
+  page,
+  owner,
+  stack,
+  capture,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await settleChat(page, fixtures.bora);
+  const tag = randomBytes(4).toString("hex");
+  const answered = (words: string) =>
+    log(page)
+      .locator("article")
+      .filter({ hasText: `Fake reply: ${words}` });
+  await say(page, `before ${tag}`);
+  await expect(answered(`before ${tag}`)).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator("#chat-stop")).toBeHidden({ timeout: 30_000 });
+
+  await say(page, `/new after ${tag}`);
+  await expect(answered(`after ${tag}`)).toBeVisible({ timeout: 60_000 });
+  await expect(log(page).locator("[data-fresh]").last()).toBeVisible();
+  await expectWritten(composer(page), "");
+  await page.reload();
+  await expect(answered(`before ${tag}`), "the earlier messages stay").toBeVisible({
+    timeout: 60_000,
+  });
+  const order = await log(page).evaluate((node, words) => {
+    const line = [...node.querySelectorAll("[data-fresh]")].at(-1);
+    const articles = [...node.querySelectorAll("article")];
+    const at = (word: string) => articles.findLast((each) => each.textContent?.includes(word));
+    const follows = (one?: Element, other?: Element) =>
+      Boolean(
+        one && other && one.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+    return [follows(at(`before ${words}`), line), follows(line, at(`after ${words}`))];
+  }, tag);
+  expect(order).toEqual([true, true]);
+  await expect(
+    answered(`before ${tag}`).locator("[data-branch]"),
+    "nothing goes on from before the line",
+  ).toHaveCount(0);
+  await expect(answered(`after ${tag}`).locator("[data-branch]")).toHaveCount(1);
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme });
+    const found = await scanAccessibility(page);
+    expect(found, describeViolations(found)).toEqual([]);
+  }
+  // Hermes runs the new chat in a session of its own; the Bot still acts with its person's rights.
+  const { cookies } = await owner.session();
+  const goal = JSON.stringify({
+    title: `Afresh ${tag}`,
+    target: 3,
+    unit: "shops",
+    sourceFile: null,
+  });
+  await say(page, `Save it [[scenario: action goals.save|${goal}]]`);
+  await expect(log(page).locator("article").last()).toContainText("Helpovi says:", {
+    timeout: 60_000,
+  });
+  const { goals } = (await rpc(stack, "goals/state", undefined, cookies)) as {
+    goals: { id: string; title: string }[];
+  };
+  const saved = goals.find((each) => each.title === `Afresh ${tag}`);
+  expect(saved, "the goal is saved from the chat started afresh").toBeDefined();
+  if (saved) await rpc(stack, "goals/archive", { id: saved.id }, cookies);
+  await capture("chat-started-afresh", async (each) => {
+    await openChat(each);
+    await expect(each.locator("[data-fresh]").last()).toBeVisible({ timeout: 60_000 });
+  });
 });
 
 test("/btw asks on the side; the answer shows in its own card", async ({ page }) => {

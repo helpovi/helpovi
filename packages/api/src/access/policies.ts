@@ -191,6 +191,7 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     resend: chat,
     stop: chat,
     summarize: chat,
+    startFresh: chat,
     editQueued: chat,
     sendQueuedNow: chat,
     background: chat,

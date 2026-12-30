@@ -28,8 +28,10 @@ type OwnMessage = Extract<TimelineEntry, { kind: "user" }>;
 
 /** The commands that need words after them. */
 const TAKES_TEXT = new Set(["goal", "btw", "background", "bg"]);
+/** The names by which the chat is started afresh; words after one are the new chat's first message. */
+const AFRESH = new Set(["new", "reset", "clear"]);
 /** Every command the chat runs itself. */
-const OWN = new Set([...TAKES_TEXT, "stop", "model"]);
+const OWN = new Set([...TAKES_TEXT, ...AFRESH, "stop", "model"]);
 
 /**
  * What the message box of a Bot's chat does: sends its words with what they quote, runs a slash
@@ -189,6 +191,30 @@ export function useChatCompose({
         restore();
       });
     };
+    const startFresh = (first: string) => {
+      if (first) clear();
+      else setText("");
+      chat.startFresh().then(
+        (started) => {
+          if (!started) {
+            tell({ text: t("chat.fresh.busy") });
+            restore();
+          } else if (first) {
+            const message = withQuotes(quotes, first, sending);
+            if (onHold) {
+              void onHold(message, []).then((kept) => (kept ? undefined : restore()));
+              return;
+            }
+            onSent();
+            void chat.send(message);
+          }
+        },
+        () => {
+          failed(t("chat.fresh.failed"));
+          restore();
+        },
+      );
+    };
     if (how === "background") {
       background(words, files);
       return;
@@ -231,6 +257,7 @@ export function useChatCompose({
       setText("");
       if (slash.name === "stop") void chat.stop();
       else if (slash.name === "model") onModel(slash.arg);
+      else if (AFRESH.has(slash.name)) startFresh(slash.arg);
       else if (slash.name === "background" || slash.name === "bg") background(slash.arg);
       else if (slash.name === "btw") {
         clear();

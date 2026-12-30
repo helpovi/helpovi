@@ -1,6 +1,6 @@
 import type { ChatInfo } from "@helpovi/api/schemas/chat";
 import { fullness } from "@helpovi/core";
-import { useSummarize } from "@helpovi/core/queries";
+import { useStartFresh, useSummarize } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button, iconButtonVariants } from "@helpovi/ui/components/button";
 import {
@@ -10,7 +10,7 @@ import {
   PopoverTrigger,
 } from "@helpovi/ui/components/popover";
 import { cn } from "@helpovi/ui/lib/utils";
-import { MessageSquarePlus } from "lucide-react";
+import { MessageSquarePlus, SquarePen } from "lucide-react";
 
 /** From this share the chat is close to summarizing its earliest messages. */
 const NEARLY_FULL = 85;
@@ -40,8 +40,11 @@ export function FullnessBar({ full, label }: { full: number; label: string }) {
   );
 }
 
-/** Summarizes the chat's earlier messages now, once the Bot is free, and says when it could not. */
-export function SummarizeNow({
+/**
+ * Starts the chat afresh or summarizes its earlier messages, once the Bot is free, and says when it
+ * could not.
+ */
+export function MakeRoom({
   botId,
   topic,
   busy,
@@ -53,17 +56,36 @@ export function SummarizeNow({
   name: string;
 }) {
   const { t } = useTranslation();
-  const { run, pending, failed } = useSummarize(botId, topic);
+  const fresh = useStartFresh(botId, topic);
+  const summary = useSummarize(botId, topic);
+  const pending = fresh.pending || summary.pending;
   return (
     <span className="flex flex-col items-start gap-1">
-      <Button data-summarize disabled={busy} busy={pending} onClick={run}>
-        {pending ? t("chat.info.summarizing") : t("chat.info.summarize")}
-      </Button>
+      <span className="flex flex-wrap gap-2">
+        <Button
+          data-start-fresh
+          disabled={busy || summary.pending}
+          busy={fresh.pending}
+          onClick={fresh.run}
+          icon={<SquarePen aria-hidden strokeWidth={1.85} />}
+        >
+          {t("chat.fresh.start")}
+        </Button>
+        <Button
+          variant="quiet"
+          data-summarize
+          disabled={busy || fresh.pending}
+          busy={summary.pending}
+          onClick={summary.run}
+        >
+          {t(summary.pending ? "chat.info.summarizing" : "chat.info.summarize")}
+        </Button>
+      </span>
       {busy && !pending ? (
-        <span className="text-footnote text-ink-2">{t("chat.info.summarizeBusy", { name })}</span>
-      ) : failed ? (
+        <span className="text-footnote text-ink-2">{t("chat.info.makeRoomBusy", { name })}</span>
+      ) : fresh.failed || summary.failed ? (
         <span role="alert" className="text-footnote text-danger">
-          {t("chat.info.summarizeFailed")}
+          {t(fresh.failed ? "chat.fresh.failed" : "chat.info.summarizeFailed")}
         </span>
       ) : null}
     </span>
@@ -72,7 +94,8 @@ export function SummarizeNow({
 
 /**
  * How full the chat is, as a ring in the composer from 900 px, opening what it holds with a way to
- * summarize it now or start a new topic. Nothing shows until Hermes says how full it is.
+ * start it afresh, summarize it now or start a new topic. Nothing shows until Hermes says how full
+ * it is.
  */
 export function ContextMeter({
   botId,
@@ -144,7 +167,7 @@ export function ContextMeter({
         ) : null}
         <p className="text-footnote text-pretty text-ink-2">{t("chat.info.fullHint", { name })}</p>
         <div className="flex flex-wrap items-start gap-2">
-          <SummarizeNow botId={botId} topic={topic} busy={busy} name={name} />
+          <MakeRoom botId={botId} topic={topic} busy={busy} name={name} />
           <Button
             variant="quiet"
             data-context-new-topic

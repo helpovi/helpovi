@@ -10,7 +10,7 @@ import { View } from "react-native";
 
 import { useShell } from "@/components/shell/shell-context";
 
-import { FullnessBar, SummarizeNow } from "./context-meter";
+import { FullnessBar, MakeRoom } from "./context-meter";
 
 /**
  * What the chat runs on and how full it is, with its cost when the model's service reports it and
@@ -80,7 +80,7 @@ export function ChatInfoList({
           </View>
         )}
         <View className="mt-2 flex-row flex-wrap items-start gap-2">
-          <SummarizeNow botId={botId} topic={topic} busy={busy} name={name} />
+          <MakeRoom botId={botId} topic={topic} busy={busy} name={name} />
           {onNewTopic ? (
             <Button variant="quiet" icon={MessageSquarePlus} onPress={onNewTopic}>
               {t("topics.new")}

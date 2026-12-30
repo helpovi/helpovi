@@ -28,6 +28,9 @@ test("a turn a restart cut off is told from one that failed or finished", () => 
   assert.deepEqual([lost.restarted, lost.step], [false, null]);
   assert.equal(endingOf([closed("It failed.", { error: "No credit" })]).kind, "ended");
   assert.equal(endingOf([step("read_file")]).kind, "open");
+  const fresh = toHistoryItem({ role: "system", row_kind: "fresh_start", timestamp: at }, 0);
+  assert.ok(fresh);
+  assert.equal(endingOf([step("read_file"), restart, fresh]).kind, "ended");
 });
 
 test("a step that sends, or that nobody can read, may have reached somebody; one that looks has not", () => {

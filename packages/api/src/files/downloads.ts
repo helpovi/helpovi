@@ -68,7 +68,7 @@ export async function offers(hub: HermesHub, bot: BotConnection, topic: string |
   const chat = topic === null ? (await readRosterProfile(bot))?.canonical_session : null;
   const session = topic ?? chat?.resolved_id ?? chat?.id;
   if (!session) return [];
-  const page = await bot.transcript(session, { limit: 300 });
+  const page = await bot.conversation(session, { limit: 300 });
   const found = new Map<string, deliverables.Deliverable & { at: number | null }>();
   for (const item of page.rows.flatMap(toHistoryItems)) {
     if (item.kind !== "message" || item.role !== "assistant") continue;

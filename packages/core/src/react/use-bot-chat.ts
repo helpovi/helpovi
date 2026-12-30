@@ -129,6 +129,11 @@ export interface BotChat extends ChatState {
   /** Edits one of the person's stored messages and runs the conversation again from there. */
   resend: (rowId: number, text: string) => Promise<void>;
   stop: () => Promise<void>;
+  /**
+   * Starts the chat afresh: the Bot reads nothing of what stands in it, and keeps its memory, rules
+   * and skills. False while a reply is written.
+   */
+  startFresh: () => Promise<boolean>;
   respond: (ask: Ask, answer: AskAnswer, receipt: Receipt) => Promise<boolean>;
   aside: (question: string) => Promise<void>;
   /**
@@ -502,6 +507,11 @@ export function useBotChat({
     await client.bots.stop({ botId, topic }).catch(() => undefined);
   }, [client, botId, topic]);
 
+  const startFresh = useCallback(
+    async () => (await client.bots.startFresh({ botId, topic })).started,
+    [client, botId, topic],
+  );
+
   const respond = useCallback(
     async (ask: Ask, answer: AskAnswer, receipt: Receipt) => {
       dispatch({ type: "answered", askId: ask.id, receipt });
@@ -723,6 +733,7 @@ export function useBotChat({
     upload,
     resend,
     stop,
+    startFresh,
     respond,
     aside,
     background,

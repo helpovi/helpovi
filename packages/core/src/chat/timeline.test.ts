@@ -327,6 +327,29 @@ test("pending messages and the live turn come last, and a live turn always shows
   assert.equal(lastUserRow(entries), 1, "only a stored message can be edited");
 });
 
+test("a fresh start is a line, and nothing before it is edited, tried again or gone on from", () => {
+  const items: HistoryItem[] = [
+    user("1", 1000),
+    reply("2", 1001),
+    { kind: "fresh", id: "fresh-1002", at: 1002 },
+  ];
+  const failed: ChatState = {
+    ...withItems(items),
+    ended: { status: "error", error: "No credit", at: 1 },
+  };
+  const entries = timeline(failed);
+  assert.deepEqual(
+    entries.map((entry) => entry.kind),
+    ["time", "user", "turn", "fresh"],
+  );
+  assert.equal(lastUserRow(entries), null);
+  assert.equal(splitFailure(failed, entries).failure, null);
+  const later = timeline(withItems([...items, user("5", 1003), reply("6", 1004)]));
+  const past = later.map((entry) => (entry.kind === "user" || entry.kind === "turn") && entry.past);
+  assert.deepEqual(past, [false, true, true, false, undefined, undefined]);
+  assert.equal(lastUserRow(later), 5);
+});
+
 test("a stored row is found in its message or in the reply it is a paragraph of", () => {
   const entries = timeline(withItems([user("1", 0), reply("2", 1), user("3", 2), reply("4", 3)]));
   assert.equal(entries[entryOfRow(entries, 3)]?.kind, "user");
