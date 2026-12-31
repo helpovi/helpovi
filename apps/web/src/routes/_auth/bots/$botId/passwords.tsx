@@ -1,24 +1,30 @@
 import { useBotPasswords } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
-import { MainAction } from "@helpovi/ui/components/button";
+import { Button, MainAction } from "@helpovi/ui/components/button";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Plus, ShieldCheck } from "lucide-react";
+import { FileUp, Plus, ShieldCheck } from "lucide-react";
 
 import { BotGate } from "@/components/bot-page/rights";
 import { BotSubpage, useBotOf } from "@/components/connections/bot-subpage";
 import { useShell } from "@/components/shell/shell-context";
 import { AddPasswordForm } from "@/components/passwords/add-form";
 import { BotKeys } from "@/components/passwords/keys";
+import { LoginFile } from "@/components/passwords/login-file";
 import { PasswordList } from "@/components/passwords/password-list";
 import { BotSignIns } from "@/components/passwords/sign-ins";
 import { PasswordSources } from "@/components/passwords/sources";
 import { EmptyState, ListSkeleton, LoadError, Notice } from "@/components/states";
 
-type Search = { add?: true };
+type Search = { add?: true | "file" };
 
 export const Route = createFileRoute("/_auth/bots/$botId/passwords")({
   validateSearch: (search: Record<string, unknown>): Search => ({
-    add: search.add === true || search.add === "true" ? true : undefined,
+    add:
+      search.add === "file"
+        ? "file"
+        : search.add === true || search.add === "true"
+          ? true
+          : undefined,
   }),
   component: PasswordsRoute,
 });
@@ -63,9 +69,29 @@ function PasswordsScreen() {
     if (!overview.data.available) return <Notice>{t("passwords.unavailable")}</Notice>;
     const { items, sources } = overview.data;
 
+    if (add === "file") {
+      return (
+        <LoginFile
+          botId={botId}
+          name={name}
+          items={items}
+          onClose={() => void navigate({ search: {} })}
+        />
+      );
+    }
+
     if (add) {
       return (
         <>
+          <div className="mb-4">
+            <Button
+              data-action="logins-from-file"
+              icon={<FileUp aria-hidden />}
+              onClick={() => void navigate({ search: { add: "file" } })}
+            >
+              {t("passwords.file.open")}
+            </Button>
+          </div>
           {failure ? (
             <div className="mb-4">
               <Notice tone="danger">{failure}</Notice>

@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import type { Page } from "@playwright/test";
 
+import { describeViolations, scanAccessibility } from "../../src/accessibility.ts";
 import { rpc } from "../../src/account.ts";
 import { unreached } from "../../src/capture.ts";
 import { busy, choose } from "../../src/controls.ts";
@@ -212,6 +213,50 @@ test("the sign-in return page says an unknown sign-in has ended and removes the 
     await each.goto("/connection-return/notion?code=made-up&state=made-up");
     await expect(each.locator("main a")).toBeVisible({ timeout: 60_000 });
   });
+});
+
+test("logins picked from an exported file are saved, and the rest of the file is not", async ({
+  page,
+}) => {
+  const tag = randomBytes(3).toString("hex");
+  const password = randomBytes(12).toString("base64url");
+  await openPasswords(page, "?add=true");
+  await page.locator("[data-action='logins-from-file']").click();
+  await page.locator("[data-login-file-input]").setInputFiles({
+    name: "passwords.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(
+      [
+        "name,url,username,password",
+        `Smoke file ${tag},https://file-${tag}.example/login,ada@example.com,${password}`,
+        `Smoke other ${tag},https://other-${tag}.example,ada@example.com,${password}`,
+        `Smoke plain ${tag},http://plain-${tag}.example,ada@example.com,${password}`,
+      ].join("\n"),
+    ),
+  });
+  const file = page.locator("[data-login-file]");
+  await expect(file).toHaveAttribute("data-login-file", "pick");
+  await expect(file.locator("input[type='checkbox']")).toHaveCount(2);
+  await expect(file).toContainText(`Smoke plain ${tag}`);
+  await expect(file, "no password is shown").not.toContainText(password);
+  await expect(file.locator("[data-action='save-logins']")).toBeDisabled();
+  const found = await scanAccessibility(page);
+  expect(found, describeViolations(found)).toEqual([]);
+
+  await file
+    .locator("li")
+    .filter({ hasText: `Smoke file ${tag}` })
+    .locator("input")
+    .check();
+  await file.locator("[data-action='save-logins']").click();
+  await expect(file).toHaveAttribute("data-login-file", "done", { timeout: 60_000 });
+  await file.locator("[data-action='close-login-file']").click();
+  const login = page.locator("main li").filter({ hasText: `Smoke file ${tag}` });
+  await expect(login).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator("main")).not.toContainText(`Smoke other ${tag}`);
+  await login.locator("button").last().click();
+  await login.locator("[role='group'] button").first().click();
+  await expect(login).toHaveCount(0, { timeout: 60_000 });
 });
 
 test("ada's Passwords page saves a login and a card, lists them without their secrets and removes them", async ({

@@ -1,6 +1,7 @@
 export * from "./catalog";
 export * from "./connection";
 export * from "./hosted";
+export * from "./login-file.ts";
 export * from "./mail-address.ts";
 export * from "./passwords";
 export * from "./sign-in-return";
