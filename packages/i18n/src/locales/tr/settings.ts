@@ -959,6 +959,26 @@ export const settings: Catalog["settings"] = {
     done: "Tamam",
     open: "Aç",
     notes: {
+      assistantsDoAll: {
+        title: "Kendi yapay zekâ asistanın senin yaptığın her şeyi yapabiliyor",
+        body: "Bağladığın ChatGPT, Claude ve diğerleri artık burada işlerin nasıl yürüdüğünü biliyor. Dosyalar ve ayarlar dahil, senin yapabildiklerini yapabiliyorlar.",
+      },
+      loginsFile: {
+        title: "Birçok girişi bir kerede ekle",
+        body: "Parolalarını tarayıcından dışa aktar, dosyayı Bot’un Parolalar sayfasında seç. Bot’un hangi girişleri alacağına sen karar verirsin.",
+      },
+      fasterChat: {
+        title: "Sohbette daha hızlısın",
+        body: "Bot’un sorusunu numarasıyla cevapla, önceki mesajlarını yukarı okla geri getir, “dur” yazarak yanıtı durdur.",
+      },
+      lastDay: {
+        title: "Rutinler kendiliğinden bitebiliyor",
+        body: "Rutine bir son gün ver, o günden sonra çalışmasın.",
+      },
+      safeReturn: {
+        title: "Eski yedekler çalışıyor, geri dönmek daha güvenli",
+        body: "Helpovi artık önceki sürümlerin aldığı yedekleri de geri yüklüyor. Önceki sürüme dönerken saklanan verilerini de geri getirebiliyor.",
+      },
       updateReady: {
         title: "Güncellemeler arka planda hazırlanıyor",
         body: "Bir sonraki güncellemeden itibaren Helpovi, yeni sürümü sen kurmadan önce indirip denetler. Böylece daha az beklersin.",

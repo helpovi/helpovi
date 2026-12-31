@@ -955,6 +955,26 @@ export const settings = {
     done: "Got it",
     open: "Open",
     notes: {
+      assistantsDoAll: {
+        title: "Your own AI assistant can do all you can",
+        body: "ChatGPT, Claude and others you connect now know how work is done here and can do what you can do, files and settings included.",
+      },
+      loginsFile: {
+        title: "Add many logins at once",
+        body: "Export your passwords from your browser and choose the file on a Bot’s Passwords page. You pick which logins the Bot gets.",
+      },
+      fasterChat: {
+        title: "Quicker in the chat",
+        body: "Answer a Bot’s question by its number, bring back your earlier messages with the up arrow, and write “stop” to end a reply.",
+      },
+      lastDay: {
+        title: "Routines can end by themselves",
+        body: "Give a routine a last day, and it stops after it.",
+      },
+      safeReturn: {
+        title: "Older backups work, and going back is safer",
+        body: "Helpovi now restores backups made by an earlier version, and going back to the version before can bring your saved data back too.",
+      },
       updateReady: {
         title: "Updates get ready in the background",
         body: "From the next update on, Helpovi downloads and checks a new version before you install it, so you have less to wait for.",

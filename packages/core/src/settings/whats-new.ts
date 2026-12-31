@@ -20,6 +20,41 @@ export interface Release {
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: "0.1.5",
+    notes: [
+      {
+        id: "assistants",
+        title: "settings.whatsNew.notes.assistantsDoAll.title",
+        body: "settings.whatsNew.notes.assistantsDoAll.body",
+        page: "/settings/assistants",
+      },
+      {
+        id: "logins-file",
+        title: "settings.whatsNew.notes.loginsFile.title",
+        body: "settings.whatsNew.notes.loginsFile.body",
+        page: null,
+      },
+      {
+        id: "faster-chat",
+        title: "settings.whatsNew.notes.fasterChat.title",
+        body: "settings.whatsNew.notes.fasterChat.body",
+        page: null,
+      },
+      {
+        id: "last-day",
+        title: "settings.whatsNew.notes.lastDay.title",
+        body: "settings.whatsNew.notes.lastDay.body",
+        page: "/routines",
+      },
+      {
+        id: "safe-return",
+        title: "settings.whatsNew.notes.safeReturn.title",
+        body: "settings.whatsNew.notes.safeReturn.body",
+        page: null,
+      },
+    ],
+  },
+  {
     version: "0.1.4",
     notes: [
       {
