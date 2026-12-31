@@ -185,6 +185,9 @@ test("a voice note goes to the Bot with its words, and a voice note the Bot reco
   });
   await theirs.locator("button").click();
   await expect(theirs).toHaveAttribute("data-voice-note", "playing", { timeout: 30_000 });
+  const speed = theirs.locator("[data-note-speed]");
+  await speed.click();
+  await expect(speed, "the note plays faster").toHaveAttribute("data-note-speed", "1.5");
   await capture("voice-notes", async (each) => {
     await openChat(each);
     await expect(each.locator("[data-voice-note]").last()).toBeVisible({ timeout: 60_000 });

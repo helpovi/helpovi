@@ -107,6 +107,17 @@ export function leaveSpeaker(note: NotePlayer | null): void {
 /** Bars a voice note draws; how many have played shows how far it is. */
 export const NOTE_BARS = 26;
 
+/** How fast a voice note can play; the button goes round them. */
+export const NOTE_SPEEDS = [1, 1.5, 2] as const;
+export type NoteSpeed = (typeof NOTE_SPEEDS)[number];
+
+export const nextNoteSpeed = (speed: NoteSpeed): NoteSpeed =>
+  NOTE_SPEEDS[(NOTE_SPEEDS.indexOf(speed) + 1) % NOTE_SPEEDS.length] ?? 1;
+
+/** "1.5×", with the number as `language` writes it. */
+export const noteSpeedLabel = (speed: NoteSpeed, language: string): string =>
+  `${new Intl.NumberFormat(language).format(speed)}×`;
+
 /** The same bar heights, 0 to 1, for the same recording on every render and every device. */
 export function voiceNoteBars(path: string): number[] {
   let seed = 0;

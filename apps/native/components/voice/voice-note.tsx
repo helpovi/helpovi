@@ -3,7 +3,10 @@ import {
   claimSpeaker,
   leaveSpeaker,
   nameOf,
+  nextNoteSpeed,
   NOTE_BARS,
+  type NoteSpeed,
+  noteSpeedLabel,
   voiceNoteBars,
 } from "@helpovi/core";
 import { useApi } from "@helpovi/core/queries";
@@ -22,7 +25,6 @@ import { openedFile, removeTemporary } from "@/lib/temporary-files";
 
 type Phase = "idle" | "loading" | "playing" | "paused";
 
-const SPEEDS = [1, 1.5, 2] as const;
 /** How often the bars and the time move on. */
 const TICK_MS = 200;
 
@@ -47,7 +49,7 @@ export function VoiceNote({
   const gone = useRef(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [time, setTime] = useState({ at: 0, length: 0 });
-  const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
+  const [speed, setSpeed] = useState<NoteSpeed>(1);
 
   useEffect(() => {
     gone.current = false;
@@ -111,14 +113,14 @@ export function VoiceNote({
     if (playing) play(playing, speed);
   };
   const faster = () => {
-    const next = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length] ?? 1;
+    const next = nextNoteSpeed(speed);
     setSpeed(next);
     if (phase === "playing" && note.current) play(note.current, next);
   };
 
   const played = time.length > 0 ? time.at / time.length : 0;
   const shown = callClock((time.at > 0 ? time.at : time.length) * 1000);
-  const rate = `${new Intl.NumberFormat(i18n.language).format(speed)}×`;
+  const rate = noteSpeedLabel(speed, i18n.language);
   return (
     <View
       testID="voice-note"
