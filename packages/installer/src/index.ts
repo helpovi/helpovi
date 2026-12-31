@@ -53,6 +53,7 @@ export { planOf, trustedOrigins } from "./server-env";
 export {
   ensureOwnerCode,
   ensureSecret,
+  installStateSchema,
   readEnvFile,
   readOwnerCode,
   readInstallation,

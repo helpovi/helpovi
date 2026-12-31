@@ -72,4 +72,5 @@ export {
   MAX_KEEP,
   readBackupSettings,
   type BackupSettings,
+  backupSettingsSchema,
 } from "./settings";

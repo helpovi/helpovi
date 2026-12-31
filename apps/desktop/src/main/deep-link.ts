@@ -5,7 +5,7 @@ import { topicIdSchema } from "@helpovi/api/schemas/topics";
 
 import { isServerPath, plainPath } from "./navigation.ts";
 import { isAllowedOrigin } from "@helpovi/core/server-address";
-import type { Company } from "./state.ts";
+import type { DesktopCompany as Company } from "@helpovi/core/kept-forms";
 
 /**
  * The scheme the operating system hands to Helpovi: `helpovi://bots/<id>` (with `?text=` the chat

@@ -41,6 +41,7 @@ export const steps = [
   { id: "app-kit", title: "app template kit", script: "app-kit:check" },
   { id: "native", title: "native version of the phone app", script: "native:check" },
   { id: "migrations", title: "migrations reach the schema", script: "db:check" },
+  { id: "forms", title: "forms still fit the last release", script: "forms:check" },
   { id: "ctx", title: "knowledge index and memory", script: "ctx:check" },
   { id: "validate", title: "architecture validators", script: "validate" },
   { id: "dupes", title: "exact clones", script: "dupes:check" },

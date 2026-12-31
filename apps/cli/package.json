@@ -11,18 +11,22 @@
     "release:key": "tsx scripts/release-key.ts",
     "release:package": "tsx scripts/release-package.ts",
     "release:verify": "tsx scripts/release-verify.ts",
+    "forms": "tsx scripts/forms.ts",
     "check-types": "heavy-lock tsc --noEmit",
-    "test": "heavy-lock tsx --test 'src/**/*.test.ts'"
+    "test": "heavy-lock tsx --test '{src,scripts}/**/*.test.ts'"
   },
   "devDependencies": {
     "@clack/prompts": "catalog:",
+    "@helpovi/api": "workspace:*",
     "@helpovi/config": "workspace:*",
+    "@helpovi/core": "workspace:*",
     "@helpovi/hermes": "workspace:*",
     "@helpovi/installer": "workspace:*",
     "@types/node": "catalog:",
     "toqr": "catalog:",
     "tsdown": "catalog:",
     "tsx": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "zod": "catalog:"
   }
 }

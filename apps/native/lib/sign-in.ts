@@ -1,3 +1,4 @@
+import { phonePersonSchema } from "@helpovi/core/kept-forms";
 import { PHONE_CLIENT_ID } from "@helpovi/api/schemas/access";
 import { APP_ORIGIN } from "@helpovi/api/schemas/live-socket";
 import { HELPOVI_VERSION } from "@helpovi/api/version";
@@ -16,7 +17,6 @@ import {
   keepSession,
   openWorkspace,
   type Person,
-  personSchema,
   sessionOf,
   startSession,
   type Workspace,
@@ -73,7 +73,7 @@ export async function ask(
   };
 }
 
-const signedInSchema = z.object({ user: personSchema, session: z.object({ id: z.string() }) });
+const signedInSchema = z.object({ user: phonePersonSchema, session: z.object({ id: z.string() }) });
 const addressesSchema = z.object({ addresses: z.array(z.string()), end: z.string() });
 
 /**

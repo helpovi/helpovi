@@ -28,6 +28,8 @@
     "release:key": "pnpm --filter @helpovi/cli release:key",
     "release:phone-key": "pnpm --filter native phone:key",
     "release:package": "pnpm --filter @helpovi/cli release:package",
+    "forms:check": "pnpm --filter @helpovi/cli forms",
+    "forms:write": "pnpm --filter @helpovi/cli forms --write",
     "release:verify": "pnpm --filter @helpovi/cli release:verify",
     "env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./packages/db/",
     "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./packages/db/",

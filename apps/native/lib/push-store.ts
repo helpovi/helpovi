@@ -1,9 +1,9 @@
 import { asideKey, readKept } from "@helpovi/core";
+import { phonePushSchema, type PhonePush as KeptPush } from "@helpovi/core/kept-forms";
 import * as Notifications from "expo-notifications";
 import * as SecureStore from "expo-secure-store";
 import { useSyncExternalStore } from "react";
 import { Platform } from "react-native";
-import { z } from "zod";
 
 import { carrier } from "./push-carrier";
 
@@ -11,21 +11,13 @@ import { carrier } from "./push-carrier";
 
 const keyOf = (workspace: string) => `helpovi.push.${workspace}`;
 
-const keptSchema = z.object({
-  /** Undefined until the person chose. */
-  choice: z.enum(["on", "off"]).optional(),
-  /** The id the workspace's server gave this phone; an iPhone has none while only the open app writes its notes. */
-  device: z.string().optional(),
-});
-export type KeptPush = z.infer<typeof keptSchema>;
-
 const known = new Map<string, KeptPush>();
 const listeners = new Set<() => void>();
 /** Counts the changes of mind, so that a sign-up under way sees that it is no longer wanted. */
 let turn = 0;
 
 const read = (workspace: string): KeptPush =>
-  readKept(SecureStore, keyOf(workspace), keptSchema, { orAside: true }) ?? {};
+  readKept(SecureStore, keyOf(workspace), phonePushSchema, { orAside: true }) ?? {};
 
 export function keptPush(workspace: string): KeptPush {
   const kept = known.get(workspace) ?? read(workspace);

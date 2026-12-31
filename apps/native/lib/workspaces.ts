@@ -3,8 +3,13 @@ import { isAllowedOrigin } from "@helpovi/core/server-address";
 import * as SecureStore from "expo-secure-store";
 import { useSyncExternalStore } from "react";
 import { Platform } from "react-native";
-import { z } from "zod";
 
+import {
+  phoneWorkspacesSchema,
+  type PhonePerson as Person,
+  type PhoneWorkspace as Workspace,
+  type PhoneWorkspaces,
+} from "@helpovi/core/kept-forms";
 import { forgetPush } from "@/lib/push-store";
 import { forgetList, hasStorage, removeStorage } from "@/lib/storage";
 
@@ -14,37 +19,14 @@ import { forgetList, hasStorage, removeStorage } from "@/lib/storage";
 const LIST_KEY = "helpovi.workspaces";
 const sessionKey = (id: string) => `helpovi.session.${id}`;
 
-export const personSchema = z.object({
-  id: z.string(),
-  name: z.string(),
-  email: z.string(),
-  /** Their picture, a data address the size of a mark. */
-  image: z.string().nullish(),
-});
-export type Person = z.infer<typeof personSchema>;
+export type { Person, Workspace };
 
-const workspaceSchema = z.object({
-  id: z.string().regex(/^[a-z0-9]+$/),
-  /** The address in use. */
-  origin: z.string().refine(isAllowedOrigin),
-  /** Every address it answers at, as its pairing code told; `origin` among them. */
-  addresses: z.array(z.string().refine(isAllowedOrigin)).min(1),
-  /** The sign-in's id, by which its server proves a home address; none until it was read once. */
-  session: z.string().optional(),
-  /** The key by which its server proves that this sign-in is over. */
-  end: z.string().optional(),
-  /** Who signed in last, to open the app before the server answers. */
-  person: personSchema.optional(),
-});
-export type Workspace = z.infer<typeof workspaceSchema>;
-
-const listSchema = z.object({ open: z.string().nullable(), all: z.array(workspaceSchema) });
-type List = z.infer<typeof listSchema>;
+type List = PhoneWorkspaces;
 
 const EMPTY: List = { open: null, all: [] };
 
 function read(): List {
-  const kept = readKept(SecureStore, LIST_KEY, listSchema, { orAside: true });
+  const kept = readKept(SecureStore, LIST_KEY, phoneWorkspacesSchema, { orAside: true });
   if (!kept) return EMPTY;
   if (!outlived(kept)) return kept;
   try {

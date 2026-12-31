@@ -51,6 +51,7 @@ export {
   readReleaseState,
   readRun,
   releaseFiles,
+  releaseStateSchema,
   runs,
   writePreparation,
   writeReleaseState,

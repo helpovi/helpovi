@@ -180,6 +180,8 @@ async function signNew(out: string): Promise<void> {
     execFileSync("tar", ["-x", "-C", build], { input: archive.stdout });
     const inherit: ExecFileSyncOptions = { cwd: build, stdio: "inherit" };
     execFileSync("pnpm", ["install", "--frozen-lockfile"], inherit);
+    // The next release is compared with the forms this one records.
+    execFileSync("pnpm", ["--filter", "@helpovi/cli", "forms", "--release"], inherit);
     const phone = phoneCode(build, inherit);
     const bundle = ["--filter", "@helpovi/cli", "bundle", `--commit=${commit}`, ...phone];
     execFileSync("pnpm", bundle, inherit);

@@ -1,4 +1,4 @@
-import type { Capture } from "./state.ts";
+import type { Capture } from "@helpovi/core/kept-forms";
 
 /** The devices a `media` request names; an empty list is some other capture, which is refused. */
 export function capturesOf(mediaTypes: readonly string[] | undefined): Capture[] {

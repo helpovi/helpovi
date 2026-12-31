@@ -160,16 +160,13 @@ import { hostOf, parseServerAddress } from "@helpovi/core/server-address";
 import { Screens } from "./screen/index.ts";
 import { CANCELLED } from "./screen/step.ts";
 import { serveSetupPage, SETUP_PRIVILEGES } from "./setup-page.ts";
-import {
-  besideBounds,
-  onScreen,
-  settingsStore,
-  type Capture,
-  type Company,
-  type Follow,
-  type SettingsStore,
-  type WindowBounds,
-} from "./state.ts";
+import { besideBounds, onScreen, settingsStore, type SettingsStore } from "./state.ts";
+import type {
+  Capture,
+  DesktopCompany as Company,
+  DesktopFollow as Follow,
+  WindowBounds,
+} from "@helpovi/core/kept-forms";
 import { spellingLanguages } from "./spelling.ts";
 import { createStrings, isLanguage, startLanguage, type Strings } from "./strings.ts";
 import { menuPointSchema, titleBarOptions } from "./title-bar.ts";

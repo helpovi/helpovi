@@ -42,7 +42,7 @@ export const checkProblemSchema = z.enum([
 ]);
 export type CheckProblem = z.infer<typeof checkProblemSchema>;
 
-const releaseStateSchema = z.object({
+export const releaseStateSchema = z.object({
   schema: z.literal(1),
   /** Security updates install themselves; an owner turns it off in Settings. */
   automatic: z.boolean(),

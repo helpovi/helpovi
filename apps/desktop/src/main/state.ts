@@ -9,87 +9,12 @@ import {
 } from "node:fs";
 import { dirname } from "node:path";
 
-import { languages } from "@helpovi/i18n";
-import { z } from "zod";
-
-import { isLockAfter, type LockAfter } from "../shared/channels.ts";
-import { isAllowedOrigin } from "@helpovi/core/server-address";
-
-const boundsSchema = z.object({
-  x: z.number().int(),
-  y: z.number().int(),
-  width: z.number().int().min(200).max(20_000),
-  height: z.number().int().min(200).max(20_000),
-  maximized: z.boolean(),
-});
-export type WindowBounds = z.infer<typeof boundsSchema>;
-
-/** A company's id names its session partition, so each company's sign-in and storage stay apart. */
-const companyIdSchema = z.uuid();
-
-/**
- * What following a company without its page needs: when the person last read each Bot Chat on this
- * device, by Bot id, and the language of the company's page.
- */
-const followSchema = z.object({
-  seen: z.record(z.string().max(200), z.number()),
-  language: z.enum(languages).optional().catch(undefined),
-});
-export type Follow = z.infer<typeof followSchema>;
-
-/** What a company's page may record with once the person allows it. */
-export const CAPTURES = ["microphone", "camera"] as const;
-export type Capture = (typeof CAPTURES)[number];
-
-/**
- * One company's Helpovi in the app: its address, where its window was, and whether it is the
- * Helpovi installed on this computer, whose address follows the installation (`followLocal`).
- */
-const companySchema = z.object({
-  id: companyIdSchema,
-  server: z.string().refine(isAllowedOrigin),
-  window: boundsSchema.optional().catch(undefined),
-  local: z.literal(true).optional().catch(undefined),
-  /** Absent until its page first reports it, so the page loads at start as it did before. */
-  follow: followSchema.optional().catch(undefined),
-  /** The capture devices the person allowed this address; a refusal is never kept. */
-  capture: z.array(z.enum(CAPTURES)).optional().catch(undefined),
-});
-export type Company = z.infer<typeof companySchema>;
-
-/** A company that no longer reads is dropped alone; an id or an address counts once. */
-const companiesSchema = z
-  .array(z.unknown())
-  .catch([])
-  .transform((entries) => {
-    const kept: Company[] = [];
-    for (const entry of entries) {
-      const company = companySchema.safeParse(entry);
-      if (!company.success) continue;
-      const { id, server } = company.data;
-      if (kept.some((other) => other.id === id || other.server === server)) continue;
-      kept.push(company.data);
-    }
-    return kept;
-  });
-
-/**
- * What the shell keeps between launches, in `desktop.json` in the app's data folder: every
- * company's Helpovi the person added, the one last in front, and that company's language for the
- * menus at the next start, whether the app restarts into an update that this computer's Helpovi
- * still has to follow, and when the app locks. No message content is stored. A field that no longer reads is dropped alone.
- */
-const settingsSchema = z.object({
-  companies: companiesSchema,
-  front: companyIdSchema.optional().catch(undefined),
-  language: z.enum(languages).optional().catch(undefined),
-  updateLocal: z.literal(true).optional().catch(undefined),
-  /** Absent while the app does not lock. */
-  lockAfter: z.custom<LockAfter>(isLockAfter).optional().catch(undefined),
-  /** A Mac asked for the screen once, after the app said what for. */
-  screenAsked: z.literal(true).optional().catch(undefined),
-});
-export type Settings = z.infer<typeof settingsSchema>;
+import {
+  desktopCompanySchema,
+  desktopSettingsSchema,
+  type DesktopSettings as Settings,
+  type WindowBounds,
+} from "@helpovi/core/kept-forms";
 
 type Fields = Record<string, unknown>;
 const isFields = (value: unknown): value is Fields =>
@@ -117,7 +42,7 @@ function unreadOf(raw: Fields, read: Settings): Unread {
   const ofCompany = new Map<string, Fields>();
   const companies: unknown[] = [];
   for (const entry of entries) {
-    const company = companySchema.safeParse(entry);
+    const company = desktopCompanySchema.safeParse(entry);
     if (!company.success || !isFields(entry)) companies.push(entry);
     else if (!ofCompany.has(company.data.id))
       ofCompany.set(company.data.id, unread(entry, company.data));
@@ -140,12 +65,12 @@ export function settingsStore(file: string, warn: (message: string) => void): Se
   let other = NOTHING_UNREAD;
   const read = (): Settings => {
     if (current) return current;
-    current = settingsSchema.parse({});
+    current = desktopSettingsSchema.parse({});
     if (!existsSync(file)) return current;
     try {
       const raw: unknown = JSON.parse(readFileSync(file, "utf8"));
       if (!isFields(raw)) throw new Error("not an object");
-      current = settingsSchema.parse(raw);
+      current = desktopSettingsSchema.parse(raw);
       other = unreadOf(raw, current);
       const names = [
         ...Object.keys(other.fields),
@@ -167,7 +92,7 @@ export function settingsStore(file: string, warn: (message: string) => void): Se
   return {
     read,
     update(patch) {
-      const next = settingsSchema.parse({ ...read(), ...patch });
+      const next = desktopSettingsSchema.parse({ ...read(), ...patch });
       current = next;
       // What was set or cleared here is no longer the other version's.
       const fields = Object.fromEntries(

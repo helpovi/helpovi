@@ -14,6 +14,16 @@ Compare the stored form with the one in the newest public release (`git diff v<r
 | A stricter schema over stored values (a shorter limit, a removed choice) | A conversion of the values it would now refuse, because a failed parse reads as missing data |
 | A removed feature | A decision on what becomes of its data, named in the release notes. People's own words are exported or kept unless their deletion is authorized. |
 
+## Let the check find it
+
+`pnpm forms:check`, a step of `pnpm run ci`, compares this checkout with the newest `v*` tag's record ([forms.ts](../../../../../apps/cli/scripts/forms.ts), [forms-compare.ts](../../../../../apps/cli/scripts/forms-compare.ts)):
+
+- **API.** A request the released app sends must still be taken whole, and an answer must still hold what that app shows. New optional fields, new choices and new kinds of event pass. Raising `OLDEST_APP` above the last release lets the API break, because that server then refuses the older apps. Open pages, connected assistants and companies' own apps still meet the change.
+- **Stored forms.** What the last release wrote must still be read whole. Add each new form a person would miss to `STORED`.
+- **Migrations.** One that a release ran must keep its SQL.
+
+Fix a refusal by keeping the old form readable or by converting it. When a conversion or a wider pattern already carries it, name the form in `apps/cli/released/carried.json` with how. An entry that no longer matches a break is refused too.
+
 ## Convert at the owner
 
 | Where it is stored | Where the conversion belongs |
@@ -55,4 +65,5 @@ The updater saves each database, the server's `helpovi/` files in the Hermes hom
 ## Known gaps
 
 - A device value in a form nobody converted is not used, though it is no longer lost: `readKept` puts it aside before the next write takes its place, and `desktop.json` keeps the fields and companies the app cannot read ([state.ts](../../../../../apps/desktop/src/main/state.ts)). Copies of what the server holds (the Bot list, the appearance) and short histories (recent reactions, pages opened, the welcome's steps) start again instead.
-- No check compares stored forms or the API with the last release, so the review of each change does ([task 6k6ap4ec](../../../../../docs/work/tasks/2026-12-23-keep-released-apps-working-across-server-updates-6k6ap4ec.md) covers the API).
+- `pnpm forms:check` does not see JSON inside database columns, files a Bot's profile or the working folder holds, single words under a device key, or a form that kept its shape and changed its meaning. The review of the change does.
+- Nothing compares a newer phone app with an older server beyond `OLDEST_SERVER`, and no released app has run its main journey against a newer server ([task 6k6ap4ec](../../../../../docs/work/tasks/2026-12-23-keep-released-apps-working-across-server-updates-6k6ap4ec.md)).

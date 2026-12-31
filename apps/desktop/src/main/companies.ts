@@ -7,7 +7,11 @@ import { BOT_HUES } from "@helpovi/tokens";
 
 import type { CompanyLook } from "../shared/channels.ts";
 import { hostOf } from "@helpovi/core/server-address";
-import type { Capture, Company, Settings } from "./state.ts";
+import type {
+  Capture,
+  DesktopCompany as Company,
+  DesktopSettings as Settings,
+} from "@helpovi/core/kept-forms";
 
 /*
  * Each workspace keeps its own session partition. Cookies alone would mix across ports.

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { PressGate } from "../preload/gate.ts";
 import { CaptureGrants, capturesOf } from "./capture.ts";
 import { NewWindows } from "./new-windows.ts";
-import type { Capture } from "./state.ts";
+import type { Capture } from "@helpovi/core/kept-forms";
 
 const event = (type: string, timeStamp: number, over = {}) => ({
   type,
