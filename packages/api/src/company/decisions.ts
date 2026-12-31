@@ -923,7 +923,7 @@ export async function waitingTakeover(
 const PRECEDENTS_READ = 1000;
 
 /**
- * Earlier settled decisions of `bots` like `query`, for a Bot to follow one level lower (plan 5.4).
+ * Earlier settled decisions of `bots` like `query`, for a Bot to follow one level lower.
  * A case is like it when it holds most of the words in any form; the closest come first.
  */
 export async function findPrecedents(

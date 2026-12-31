@@ -18,7 +18,7 @@ import { CompanyDesk } from "./desk";
 import { EVERY_DAY, executeRoutine } from "./routine-actions";
 
 // Reports (ADR-024): what Bots publish with `publish_report`, and the two reviews Helpovi sets up
-// as Hermes cron jobs on the Bot the company picks (plan 5.4's learning loop). The weekly
+// as Hermes cron jobs on the Bot the company picks. The weekly
 // scorecard is the goal desk's, composed from measurements when read.
 
 const newId = () => randomBytes(12).toString("base64url");

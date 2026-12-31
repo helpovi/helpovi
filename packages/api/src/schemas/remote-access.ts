@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { secret } from "./secret.ts";
 
-/** The ways people reach an installation, as the installer sets them up (plan 6.4). */
+/** The ways people reach an installation, as the installer sets them up. */
 export const accessKindSchema = z.enum([
   "local",
   "lan",

@@ -28,7 +28,7 @@ export const Route = createFileRoute("/_auth/settings/backups")({
 });
 
 /**
- * Backups (plan 6.6): the owner turns backups on with a recovery key they keep, sets when they run
+ * Backups: the owner turns backups on with a recovery key they keep, sets when they run
  * (a cron pattern) and how many each place keeps, sees the last and the next one, downloads one,
  * sets the folder and the S3 storage each is copied to, and restores one: a backup the server lists
  * or a file from their device, with the recovery key.

@@ -33,7 +33,7 @@ const APPROVAL_MODES = ["off", "smart", "manual"] as const;
 const ADVICE_LEVELS = ["asked", "matters", "always"] as const;
 
 /**
- * The company's operating policy (plan 5.4), one row with the id `company`; a missing row means the
+ * The company's operating policy, one row with the id `company`; a missing row means the
  * defaults. Every Bot reads it in its system prompt through Helpovi's Hermes plugin.
  */
 export const operatingPolicy = sqliteTable("operating_policy", {
@@ -56,7 +56,7 @@ export const operatingPolicy = sqliteTable("operating_policy", {
   fileSnapshots: integer("file_snapshots", { mode: "boolean" }).notNull().default(true),
   /** When a Bot says, unasked, that a person's approach has a better form; an error it always names. */
   advice: text("advice", { enum: ADVICE_LEVELS }).notNull().default("matters"),
-  /** The Bot that runs the weekly and nightly reviews (plan 5.4's learning loop); none when null. */
+  /** The Bot that runs the weekly and nightly reviews; none when null. */
   reviewBot: text("review_bot"),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" })
     .default(now)
@@ -149,7 +149,7 @@ export const decision = sqliteTable(
     /** The Bot's own words; empty when the server words it from `data` in each language. */
     title: text("title"),
     detail: text("detail"),
-    /** Decision rights level 1 to 3 (plan 5.4), when a Bot classified it. */
+    /** Decision rights level 1 to 3, when a Bot classified it. */
     level: integer("level"),
     options: text("options", { mode: "json" }).$type<DecisionOption[]>(),
     recommendation: text("recommendation"),

@@ -27,7 +27,7 @@ import { syncReviews } from "./reports";
 /** The id of the policy's one row; the audit log names the policy by it. */
 export const POLICY_ID = "company";
 
-/** The policy a company starts with (plan 5.4): Bots decide and send, and these topics go to a person. */
+/** The policy a company starts with: Bots decide and send, and these topics go to a person. */
 export const DEFAULT_POLICY: OperatingPolicy = {
   levels: { act: null, record: null },
   spendLimitCents: 5_000,

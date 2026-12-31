@@ -25,7 +25,7 @@ export const Route = createFileRoute("/_auth/settings/remote-access")({
 });
 
 /**
- * Remote access (plan 6.4, ADR-013): the owner sees how people reach this Helpovi and switches it
+ * Remote access (ADR-013): the owner sees how people reach this Helpovi and switches it
  * to another way, as the installer's `helpovi connect` does, without a terminal. The server sets
  * the way up step by step, saves it and restarts with it.
  */

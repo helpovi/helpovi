@@ -85,4 +85,4 @@ Test the content before building a screen. On the company's own Hermes, the owne
 2. Should reactions flow back into a Bot's memory? If they do, the Bot learns, and the drift risk appears.
 3. Where does the feed sit: as its own tab, or as a section of the Company overview (Merkez)? Starting as a section is the leading proposal.
 4. What is it called? In Turkish, "Akış" clashes with flow control in chat. "Kulis" (backstage) is one candidate, and the English name is open.
-5. Which phase? Posts link to Tasks and Decisions, so the company layer (plan phase 2) has to come first.
+5. When? Posts link to Tasks and Decisions, which the company layer already has.

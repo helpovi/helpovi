@@ -12,7 +12,7 @@ import { workPlaceValueSchema } from "@helpovi/api/schemas/work-place";
 import { BOT_HUES } from "@helpovi/tokens";
 import { z } from "zod";
 
-/** The closed-list topics every company starts with (plan 5.4); each is worded by its id. */
+/** The closed-list topics every company starts with; each is worded by its id. */
 export const BUILT_IN_TOPICS = ["spending", "legal", "account-health", "goal-conflict"] as const;
 export type BuiltInTopic = (typeof BUILT_IN_TOPICS)[number];
 
@@ -46,7 +46,7 @@ const closedListItemSchema = z.union([
 export const PLAN_RESERVES = [0, 10, 25, 50] as const;
 
 /**
- * The company's operating policy (plan 5.4) as people edit it. Every built-in topic appears once,
+ * The company's operating policy as people edit it. Every built-in topic appears once,
  * switched on or off; the company's own topics follow it.
  */
 export const operatingPolicySchema = z.object({

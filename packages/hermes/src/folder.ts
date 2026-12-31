@@ -22,7 +22,7 @@ type TextApi = Pick<HermesApi, "request" | "filesRoot">;
 
 const PLUGIN = "/api/plugins/helpovi/files";
 
-/** The largest file the resumable upload takes (plan section 7). */
+/** The largest file the resumable upload takes. */
 export const MAX_UPLOAD_BYTES = 300 * 1024 * 1024;
 /** The most one upload chunk may carry. */
 export const MAX_CHUNK_BYTES = 16 * 1024 * 1024;

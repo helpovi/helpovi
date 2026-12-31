@@ -42,7 +42,7 @@ import { useRoomy } from "@/lib/device";
 import { back, go } from "@/lib/go";
 
 /**
- * The operating policy every Bot works under (plan 5.4): who decides what, the spending limit,
+ * The operating policy every Bot works under: who decides what, the spending limit,
  * what always goes to a person, how Bots work together and the safety settings. The superadmin
  * edits it; everyone reads it.
  */

@@ -58,7 +58,7 @@ export const previewSchema = z.discriminatedUnion("kind", [
 ]);
 export type Preview = z.infer<typeof previewSchema>;
 
-/** The largest file a person uploads to the working folder (plan section 7). */
+/** The largest file a person uploads to the working folder. */
 export const UPLOAD_MAX_BYTES = 300 * 1024 * 1024;
 /** What one upload call carries; a dropped connection costs at most this much again. */
 export const UPLOAD_CHUNK_BYTES = 8 * 1024 * 1024;

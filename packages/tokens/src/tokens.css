@@ -26,7 +26,7 @@
   --ng-scrim: oklch(0.179 0.006 286 / 0.34);
   --ng-field: oklch(1 0 0);
   --ng-field-hover: oklch(0.975 0.002 286);
-  /* A field's own edge, 3:1 on its ground; a button's edge is `line`, its label identifies it. */
+  /* A field's own edge, about 1.5:1 on its ground in light and 3:1 in dark; a button's edge is `line`, its label identifies it. */
   --ng-field-line: oklch(0.86 0.004 286);
   --ng-accent-ink: oklch(1 0 0);
   /* Keyboard focus and the text selection: the one blue, in both themes the frame and the page. */
@@ -417,7 +417,7 @@
   --color-code-name: var(--ng-code-name);
   --color-code-type: var(--ng-code-type);
   --color-accent: var(--ng-accent);
-  /* A filled button's hover: the accent 12 % toward the ground, so its label keeps 4.5:1. */
+  /* A filled button's hover: the accent 14 % toward the ground, so its label keeps 4.5:1. */
   --color-accent-hover: color-mix(in oklab, var(--ng-accent) 86%, var(--ng-bg));
   --color-accent-soft: var(--ng-accent-soft);
   --color-accent-ink: var(--ng-accent-ink);
