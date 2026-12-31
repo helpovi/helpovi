@@ -1,7 +1,7 @@
 """Helpovi's Hermes plugin: backend routes (dashboard/plugin_api.py) and the tools Bots use."""
 
 from . import actions, api, approvals, bots, budget, changes, chat, company, computer, each, events, facts, fence, group, guide, meetings, reactions, replies, sends, snapshots, style, teammates, voice
-from . import apart, authority, connections, in_view, know_how, messages, never, notes, onboarding, own_notes, pace, plans_only, reach, readings, rules, run_notes, scan_requests, secret_requests, settings_offers, sign_ins, sources, standing, trial, turns, until_done, work, work_place
+from . import apart, authority, connections, in_view, know_how, messages, never, notes, onboarding, own_notes, pace, plans_only, question_shape, reach, readings, rules, run_notes, scan_requests, secret_requests, settings_offers, sign_ins, sources, standing, trial, turns, until_done, work, work_place
 
 
 def register(ctx):
@@ -140,6 +140,8 @@ def register(ctx):
     # A routine or card made with Hermes's own tools runs for the person behind the turn.
     ctx.register_hook("pre_tool_call", work.gate)
     ctx.register_hook("post_tool_call", work.record)
+    # A question whose options nobody could press goes back once, before a person sees it.
+    ctx.register_hook("pre_tool_call", question_shape.gate)
     # A message to another Bot needs the owner's link and a person who may talk with that Bot.
     ctx.register_hook("pre_tool_call", messages.gate)
     ctx.register_hook("post_tool_call", messages.record)
