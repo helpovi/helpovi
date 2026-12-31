@@ -1,8 +1,9 @@
 name: Desktop release
 
-# Builds the desktop installers for Windows x64, Linux x64, macOS arm64 and macOS Intel x64 in
-# independent jobs on GitHub's runners and publishes them as one release on the same repository
-# (helpovi/helpovi). Start it from the Actions tab on main with workflow_dispatch; publishing
+# Builds the desktop installers for Windows x64 and Linux x64 in independent jobs on GitHub's
+# runners. The macOS ones are built and signed on the maintainer's machine, which publishes all of
+# them as one release. With the input `macos` this builds macOS arm64 and Intel x64 too and
+# publishes the release on the same repository (helpovi/helpovi) itself. Start it from the Actions tab on main with workflow_dispatch; publishing
 # happens only there. One failing or cancelled build does not cancel the others. The publish job
 # uses the workflow's GITHUB_TOKEN with contents: write. The macOS jobs need the secrets of the
 # environment macos-signing, which only main may use: MAC_CSC_LINK, MAC_CSC_KEY_PASSWORD, APPLE_ID,
@@ -25,6 +26,10 @@ on:
     inputs:
       dry_run:
         description: Build every installer and list what would be published without publishing
+        type: boolean
+        default: false
+      macos:
+        description: Build the macOS installers here too and publish; without it a Mac builds them and publishes
         type: boolean
         default: false
 
@@ -112,26 +117,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - name: macOS arm64
-            os: macos-15
-            artifact: desktop-macos-arm64
-            environment: macos-signing
-            builder: --mac --arm64 --config.publish.channel=latest-arm64
-          - name: macOS Intel
-            os: macos-15-intel
-            artifact: desktop-macos-x64
-            environment: macos-signing
-            builder: --mac --x64 --config.publish.channel=latest-x64
-          - name: Windows x64
-            os: windows-latest
-            artifact: desktop-windows
-            environment: windows-signing
-            builder: --win --x64
-          - name: Linux x64
-            os: ubuntu-latest
-            artifact: desktop-linux
-            builder: --linux --x64
+        include: >-
+          ${{ fromJSON(inputs.macos && '[
+          {"name":"macOS arm64","os":"macos-15","artifact":"desktop-macos-arm64","environment":"macos-signing","builder":"--mac --arm64 --config.publish.channel=latest-arm64"},
+          {"name":"macOS Intel","os":"macos-15-intel","artifact":"desktop-macos-x64","environment":"macos-signing","builder":"--mac --x64 --config.publish.channel=latest-x64"},
+          {"name":"Windows x64","os":"windows-latest","artifact":"desktop-windows","environment":"windows-signing","builder":"--win --x64"},
+          {"name":"Linux x64","os":"ubuntu-latest","artifact":"desktop-linux","builder":"--linux --x64"}
+          ]' || '[
+          {"name":"Windows x64","os":"windows-latest","artifact":"desktop-windows","environment":"windows-signing","builder":"--win --x64"},
+          {"name":"Linux x64","os":"ubuntu-latest","artifact":"desktop-linux","builder":"--linux --x64"}
+          ]') }}
     defaults:
       run:
         shell: bash
@@ -247,6 +242,7 @@ jobs:
   publish:
     name: Publish release
     needs: [check, build]
+    if: inputs.macos || inputs.dry_run
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
