@@ -36,6 +36,7 @@ import { colleagueDesk } from "./colleagues";
 import { reminderDesk } from "./reminders";
 import { waitDesk } from "../waits/start";
 import { followGroupPosts } from "../routines/group-posts";
+import { followLastDays } from "../routines/until";
 import { followRoutineReports } from "./routine-reports";
 import { followStandingWork } from "./standing-work";
 import type { TurnMoment } from "./turn";
@@ -184,6 +185,7 @@ export function startCompany(
       const lookAtTopics = followQuietTopics(options, options.log);
       const lookAtRoutines = followRoutineReports(options, options.log);
       const postToGroups = followGroupPosts(options, options.log);
+      const lookAtLastDays = followLastDays(options, options.log);
       const waiting = repairDesk(options);
       const openBrowsers = openBrowserDesk(options);
       const hermesTrial = hermesTrialDesk(options);
@@ -360,6 +362,7 @@ export function startCompany(
           });
           await lookAtRoutines();
           await postToGroups();
+          await lookAtLastDays();
           await lookAtData();
           await lookForOverdue();
           await lookForFinished();

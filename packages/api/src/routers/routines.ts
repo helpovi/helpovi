@@ -46,6 +46,7 @@ import { forgetHookSecret, recordHookSecret } from "../routines/hook-secrets";
 import { runsTooOften, TOO_OFTEN } from "../routines/least-interval";
 import { postGroups, requirePostGroup, saveGroup } from "../routines/group-posts";
 import { toTrial } from "../routines/trials";
+import { ranOut, untilEnd } from "../routines/until";
 import { routineTrialSchema } from "../schemas/routine-trials";
 import {
   forgetResult,
@@ -57,6 +58,8 @@ import {
   resultOf,
   saveReportsTo,
   saveResult,
+  saveUntil,
+  untilOf,
   waitOf,
   withDecisions,
   type StoredResults,
@@ -262,6 +265,7 @@ export function toRoutine(
   const name = hermesRoutines.routineName(job);
   const delivery = toDelivery(job.profile, job.deliver);
   const group = groupOf(stored, botId, job.id);
+  const until = untilOf(stored, botId, job.id);
   const ready = jobOf(job.prompt);
   return {
     id: job.id,
@@ -285,6 +289,7 @@ export function toRoutine(
     failing,
     delivery,
     ...(group ? { group } : {}),
+    ...(until ? { until } : {}),
     result: resultOf(stored, { botId, id: job.id, delivery }),
     ...reportOf(stored, botId, job.id),
     check,
@@ -649,11 +654,12 @@ export async function undoRoutineEdit(
   const { botId, routineId } = replaced;
   const now = await current(context, botId, routineId, signal);
   const { fields: all, on } = changeBack(id, replaced, editOf(now));
-  const { groupId, ...fields } = all;
+  const { groupId, until, ...fields } = all;
   if (groupId) await requirePostGroup(context, botId, groupId);
   if (Object.keys(fields).length > 0)
     await request(context, botId, { op: "update", routineId, ...fields }, signal);
   if (groupId !== undefined) await saveGroup(context.db, botId, routineId, groupId);
+  if (until !== undefined) await saveUntil(context.db, botId, routineId, until);
   if (on !== null)
     await request(
       context,
@@ -671,14 +677,40 @@ async function requireOwnLook(context: Context, botId: string, routineId: string
   if (looker !== null && looker !== askerId(standingOf(context))) throw new ORPCError("FORBIDDEN");
 }
 
+/** What Helpovi keeps of a routine besides its Hermes job; undefined leaves it as it is. */
+interface Kept {
+  /** The group its results go to too. */
+  groupId?: string | null;
+  /** The last day it runs. */
+  until?: string | null;
+  /** Lets a routine that ran out go on without a last day, for one turned on again. */
+  renew?: true;
+}
+
+/** Refuses a last day that is over already, by which the routine would never run. */
+async function requireAhead(
+  context: CompanySource,
+  botId: string,
+  action: Extract<RoutineAction, { op: "create" | "update" }>,
+  until: string,
+  signal?: AbortSignal,
+) {
+  const timezone =
+    action.timezone ??
+    (action.op === "update"
+      ? (await current(context, botId, action.routineId, signal)).timezone
+      : null);
+  if ((await untilEnd(context.db, { until, timezone })) <= Date.now())
+    throw refusedToBot(`The last day ${until} has passed. Give a later one, or none.`);
+}
+
 /** Makes or changes a routine, which from then on runs with the rights of whoever asked for it. */
 export async function change(
   context: Context & Caller,
   botId: string,
   action: Extract<RoutineAction, { op: "create" | "update" | "setOn" }>,
   signal?: AbortSignal,
-  /** The group its results go to too; undefined leaves it as it is. */
-  groupId?: string | null,
+  { groupId, until: wanted, renew }: Kept = {},
 ) {
   const standing = standingOf(context);
   const asker = askerId(standing);
@@ -698,6 +730,9 @@ export async function change(
   if (action.op !== "setOn" && action.skill)
     await requireSkill(context, botId, action.skill, signal);
   if (groupId) await requirePostGroup(context, botId, groupId);
+  const once = action.op !== "setOn" && action.when?.kind === "once";
+  const until = once ? (action.op === "create" ? undefined : null) : wanted;
+  if (until && action.op !== "setOn") await requireAhead(context, botId, action, until, signal);
   // What a Bot changes is in the change log with its undo.
   const before =
     context.bot && action.op !== "create"
@@ -729,7 +764,16 @@ export async function change(
   if (mode !== undefined && (action.op === "update" || mode === "list"))
     await saveResult(context.db, botId, job.id, mode);
   if (groupId !== undefined) await saveGroup(context.db, botId, job.id, groupId);
-  const after = toRoutine(botId, job, value, await readResults(context.db));
+  if (until !== undefined) await saveUntil(context.db, botId, job.id, until);
+  let after = toRoutine(botId, job, value, await readResults(context.db));
+  if (
+    renew &&
+    after.until &&
+    ranOut(after, await untilEnd(context.db, { ...after, until: after.until }), Date.now())
+  ) {
+    await saveUntil(context.db, botId, job.id, null);
+    after = toRoutine(botId, job, value, await readResults(context.db));
+  }
   if (before) await recordEdit(context.db, context.actor, before, after);
   return after;
 }
@@ -966,11 +1010,11 @@ export const routinesRouter = {
     .output(routineSchema)
     .errors(errors)
     .handler(async ({ context, input, signal }) => {
-      const { botId, notify, groupId, ...fields } = input;
+      const { botId, notify, groupId, until, ...fields } = input;
       // Work runs on the company's clock, wherever the Bot's Hermes or the asking person is.
       const timezone = fields.timezone ?? (await companyZone(context.db));
       const action = { op: "create" as const, ...fields, timezone };
-      const made = await change(context, botId, action, signal, groupId);
+      const made = await change(context, botId, action, signal, { groupId, until });
       if (context.person && notify === "needs") {
         await notifierFor(context.db).setRoutine(context.person.id, botId, made.id, true);
       }
@@ -983,8 +1027,8 @@ export const routinesRouter = {
     .output(routineSchema)
     .errors(errors)
     .handler(({ context, input, signal }) => {
-      const { botId, groupId, ...fields } = input;
-      return change(context, botId, { op: "update", ...fields }, signal, groupId);
+      const { botId, groupId, until, ...fields } = input;
+      return change(context, botId, { op: "update", ...fields }, signal, { groupId, until });
     }),
 
   /**
@@ -1077,7 +1121,7 @@ export const routinesRouter = {
       return worthOf(context.db, input.botId, input.routineId);
     }),
 
-  /** Turns a routine on (from now on) or pauses it. */
+  /** Turns a routine on (from now on) or pauses it. One whose last day passed goes on without one. */
   setOn: protectedProcedure
     .input(routineRefSchema.extend({ on: z.boolean() }))
     .output(routineSchema)
@@ -1090,6 +1134,7 @@ export const routinesRouter = {
           botId,
           { op: "setOn", ...fields, ...(held && fields.on ? { skipMissed: true as const } : {}) },
           signal,
+          fields.on ? { renew: true } : {},
         ),
       );
     }),

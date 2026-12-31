@@ -1,6 +1,8 @@
 import type { Routine, RoutineChoices } from "@helpovi/api/schemas/routines";
 import {
+  addDays,
   dayKey,
+  type DraftProblem,
   draftZone,
   looksAtApp,
   type RoutineDraft,
@@ -46,7 +48,7 @@ export function WhenFields({
   channels,
   groups,
   review,
-  past,
+  problem,
   notify = false,
 }: {
   draft: RoutineDraft;
@@ -61,7 +63,8 @@ export function WhenFields({
   channels: RoutineChoices["channels"];
   groups: RoutineChoices["groups"];
   review: boolean;
-  past: boolean;
+  /** What stops the draft from being saved; a time or a last day that cannot be says so here. */
+  problem: DraftProblem | null;
   notify?: boolean;
 }) {
   const { t } = useTranslation();
@@ -77,6 +80,7 @@ export function WhenFields({
     cron: t("routines.form.custom"),
     keep: t("routines.form.keep"),
   };
+  const today = dayKey(Date.now(), draftZone(draft));
   const daysLabel = singleDay ? t("routines.form.day") : t("routines.form.days");
 
   return (
@@ -135,7 +139,7 @@ export function WhenFields({
               testID="once-date"
               label={t("routines.form.date")}
               value={draft.onceDate}
-              min={dayKey(Date.now(), draftZone(draft))}
+              min={today}
               onChange={(onceDate) => set({ onceDate })}
             />
           </View>
@@ -148,7 +152,7 @@ export function WhenFields({
       draft.kind === "year" ? (
         <Field
           label={t("routines.form.time")}
-          hint={draft.kind === "once" && past ? t("routines.form.problem.past") : null}
+          hint={problem === "past" ? t("routines.form.problem.past") : null}
         >
           <View className="items-start">
             <TimeField
@@ -174,6 +178,36 @@ export function WhenFields({
             single={singleDay}
             onChange={(picked) => set({ days: picked })}
           />
+        </Field>
+      ) : null}
+
+      {draft.kind === "once" ? null : (
+        <Select
+          testID="routine-ends"
+          label={t("routines.form.ends")}
+          value={draft.until ? "on" : "never"}
+          options={[
+            { value: "never", label: t("routines.form.endsNever") },
+            { value: "on", label: t("routines.form.endsOn") },
+          ]}
+          onChange={(end) => set({ until: end === "on" ? draft.until || addDays(today, 30) : "" })}
+        />
+      )}
+
+      {draft.kind !== "once" && draft.until ? (
+        <Field
+          label={t("routines.form.endsDay")}
+          hint={problem === "until" ? t("routines.form.problem.until") : null}
+        >
+          <View className="items-start">
+            <DateField
+              testID="last-day"
+              label={t("routines.form.endsDay")}
+              value={draft.until}
+              min={today}
+              onChange={(until) => set({ until })}
+            />
+          </View>
         </Field>
       ) : null}
 

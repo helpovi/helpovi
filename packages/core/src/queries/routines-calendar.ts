@@ -69,7 +69,9 @@ export function useCalendarView(routines: readonly Routine[], span: CalendarSpan
     runsOn: (target: CalendarDay): CalendarRun[] => byDay.get(target.key) ?? [],
     repeatsOn: (target: CalendarDay): CalendarRepeat[] => {
       const end = dayStart(addDays(target.key, 1));
-      return target.key < today ? [] : repeats.filter((repeat) => repeat.from < end);
+      return target.key < today
+        ? []
+        : repeats.filter((repeat) => repeat.from < end && repeat.to > target.start);
     },
     routineOf: (entry: { botId: string; routineId: string }): Routine | undefined =>
       known.get(routineKey(entry.botId, entry.routineId)),

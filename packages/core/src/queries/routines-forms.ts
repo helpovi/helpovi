@@ -41,6 +41,7 @@ import {
   startValues,
   updateInput,
   WHEN_KINDS,
+  withUntil,
   type WhenKind,
   type Wording,
 } from "../index.ts";
@@ -86,6 +87,9 @@ const startWords = ({ starts }: RoutineDraft, { say, locale }: Wording): string 
   const fields = starts && startFields(starts);
   return fields ? describeStart(fields, say, (items) => eitherOf(items, locale)) : null;
 };
+
+/** The last day a draft names; one that runs once has none. */
+const lastDay = ({ kind, until }: RoutineDraft) => (kind !== "once" && until) || undefined;
 
 /**
  * What a routine's own page does with it: run it now, change how its results arrive and delete it,
@@ -402,7 +406,11 @@ export function useNewRoutine({
               ? t(`routines.form.footnote.${draft.result}`, {
                   schedule:
                     startWords(draft, words.words) ??
-                    describeWhen(when, words.words, draftClock(draft, words.now)),
+                    withUntil(
+                      describeWhen(when, words.words, draftClock(draft, words.now)),
+                      lastDay(draft),
+                      words.words,
+                    ),
                   name: botName,
                 })
               : null,
@@ -481,7 +489,11 @@ export function useEditRoutine({
           ? t(`routines.form.footnote.${draft.result}`, {
               schedule:
                 startWords(draft, words.words) ??
-                describeWhen(when, words.words, draftClock(draft, words.now, routine)),
+                withUntil(
+                  describeWhen(when, words.words, draftClock(draft, words.now, routine)),
+                  lastDay(draft),
+                  words.words,
+                ),
               name: botName,
             })
           : null,

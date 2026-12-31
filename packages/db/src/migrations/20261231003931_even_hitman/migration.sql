@@ -1,0 +1,1 @@
+ALTER TABLE `routine_setting` ADD `until` text;

@@ -11,6 +11,7 @@ import {
   routineCheckSchema,
   routineGroupSchema,
   routineIfMissedSchema,
+  routineUntilSchema,
   whenSchema,
   type Routine,
 } from "../schemas/routines";
@@ -40,18 +41,20 @@ export const routineEditSchema = z.object({
   skill: z.string().nullable().default(null),
   check: routineCheckSchema.nullable(),
   groupId: routineGroupSchema.nullable().default(null),
+  until: routineUntilSchema.nullable().default(null),
   on: z.boolean(),
 });
 type RoutineEdit = z.infer<typeof routineEditSchema>;
 
 export function editOf(routine: Routine): RoutineEdit {
-  const { schedule, status, check, group, ...rest } = routine;
+  const { schedule, status, check, group, until, ...rest } = routine;
   return routineEditSchema.parse({
     ...rest,
     when: whenSchema.safeParse(schedule).data ?? null,
     // A check set outside the working folder is not Helpovi's to write back.
     check: check?.managed ? (routineCheckSchema.safeParse(check).data ?? null) : null,
     groupId: group?.id ?? null,
+    until: until ?? null,
     on: status !== "paused",
   });
 }
@@ -96,6 +99,7 @@ export async function replacedRoutine(db: Pick<Database, "select">, id: string) 
 
 type Fields = Omit<Extract<RoutineAction, { op: "update" }>, "op" | "routineId"> & {
   groupId?: string | null;
+  until?: string | null;
 };
 
 /**

@@ -1763,6 +1763,7 @@ export const company = {
       skill: "know-how it follows",
       check: "check before the run",
       groupId: "group that gets the results",
+      until: "last day",
       on: "on or paused",
     },
     cardsArchived_one: "{{name}} put one finished task into the archive",

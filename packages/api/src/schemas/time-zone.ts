@@ -117,6 +117,9 @@ export function dayStart(day: string, zone: string, hour = 0): number {
   return zonedInstant(y, mo, d, hour, 0, zone);
 }
 
+/** The instant `day` ends on `zone`'s clock. */
+export const dayEnd = (day: string, zone: string): number => dayStart(addDays(day, 1), zone);
+
 /** When the week of `now` began on `zone`'s clock: Monday at midnight. */
 export function weekStart(now: number, zone: string): number {
   const today = dayKey(now, zone);

@@ -4,6 +4,7 @@ import {
   IDEAS,
   looksAtApp,
   WHEN_KINDS,
+  type DraftProblem,
   type GalleryKey,
   type RoutineDraft,
 } from "@helpovi/core";
@@ -129,7 +130,7 @@ export function NewRoutineSheet({
           groups={form.groups}
           review={form.review}
           checks={form.owner}
-          past={problem === "past"}
+          problem={problem}
           onBack={() => form.pick({ page: "pick" })}
           onSubmit={form.submit}
         />
@@ -216,7 +217,7 @@ function PageForm({
   groups,
   review,
   checks,
-  past,
+  problem,
   onBack,
   onSubmit,
 }: {
@@ -232,7 +233,7 @@ function PageForm({
   review: boolean;
   /** Only an owner sets a check, which runs on the server itself. */
   checks: boolean;
-  past: boolean;
+  problem: DraftProblem | null;
   onBack: () => void;
   onSubmit: () => void;
 }) {
@@ -327,7 +328,7 @@ function PageForm({
             channels={channels}
             groups={groups}
             review={review}
-            past={past}
+            problem={problem}
             notify
           />
           {checks && !looksAtApp(draft) ? (

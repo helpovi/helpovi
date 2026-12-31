@@ -32,6 +32,8 @@ export interface CalendarRepeat {
   minutes: number;
   /** Its next run; days before this one do not show it. */
   from: number;
+  /** When its last day ends; Infinity for one that goes on. */
+  to: number;
 }
 
 export interface CalendarDay {
@@ -91,16 +93,33 @@ export function spanDays(
   return days;
 }
 
+/** When a routine's last day ends; Infinity for one that goes on. */
+export const untilEnd = ({ until, timezone }: Partial<Pick<Routine, "until" | "timezone">>) =>
+  until
+    ? dayStart(addDays(until, 1), isZone(timezone) ? timezone : undefined)
+    : Number.POSITIVE_INFINITY;
+
+/** Whether a routine that is off has had its last day. */
+export const hasEnded = (
+  routine: Pick<Routine, "status" | "timezone"> & Partial<Pick<Routine, "until">>,
+  now: number,
+): boolean => routine.status === "paused" && untilEnd(routine) <= now;
+
 /** The runs ahead of a routine between `from` and `to`, and its line when it runs too often to list. */
 export function routineRuns(
-  routine: Pick<Routine, "id" | "botId" | "schedule" | "timezone" | "status" | "nextRunAt">,
+  routine: Pick<
+    Routine,
+    "id" | "botId" | "schedule" | "timezone" | "status" | "nextRunAt" | "until"
+  >,
   from: number,
-  to: number,
+  spanEnd: number,
   now: number,
 ): { runs: number[]; repeat: CalendarRepeat | null } {
   const none = { runs: [], repeat: null };
   if (routine.status !== "on") return none;
   const start = Math.max(from, now);
+  const end = untilEnd(routine);
+  const to = Math.min(spanEnd, end);
   const { schedule, nextRunAt } = routine;
   const within = (at: number) => at >= start && at < to;
   switch (schedule.kind) {
@@ -120,6 +139,7 @@ export function routineRuns(
                 botId: routine.botId,
                 minutes: schedule.minutes,
                 from: nextRunAt,
+                to: end,
               },
             }
           : none;
@@ -218,7 +238,7 @@ function offsetFrom(time: number, nextRunAt: number | null): number | null {
 export function calendarOf(
   routines: readonly Pick<
     Routine,
-    "id" | "botId" | "schedule" | "timezone" | "status" | "nextRunAt"
+    "id" | "botId" | "schedule" | "timezone" | "status" | "nextRunAt" | "until"
   >[],
   from: number,
   to: number,

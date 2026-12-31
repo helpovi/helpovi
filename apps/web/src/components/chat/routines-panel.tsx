@@ -146,7 +146,7 @@ function RoutineRow({ routine }: { routine: Routine }) {
     : routine.waits
       ? waits.line(routine.waits)
       : routine.status === "paused"
-        ? t("routines.card.paused")
+        ? words.off(routine)
         : routine.status === "done"
           ? t("routines.card.done")
           : next

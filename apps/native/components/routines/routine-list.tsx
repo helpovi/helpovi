@@ -124,7 +124,7 @@ function RoutineRow({
     : waits
       ? says.line(waits)
       : routine.status === "paused"
-        ? t("routines.card.paused")
+        ? words.off(routine)
         : routine.status === "done"
           ? t("routines.card.done")
           : failing

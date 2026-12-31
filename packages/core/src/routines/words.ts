@@ -26,6 +26,7 @@ export type RoutineWordKey =
   | "routines.when.custom"
   | "routines.when.other"
   | "routines.when.inZone"
+  | "routines.when.until"
   | "routines.when.onBotClock"
   | "routines.moment.today"
   | "routines.moment.tomorrow"
@@ -180,15 +181,33 @@ const showsTime = (at: number, schedule: Clocked) => {
  */
 export const describeSchedule = (
   routine: Pick<Routine, "schedule" | "timezone" | "nextRunAt"> &
-    Partial<Pick<Routine, "startsWhen" | "watch">>,
+    Partial<Pick<Routine, "startsWhen" | "watch" | "until">>,
   words: Wording,
 ): string =>
-  describeStart(routine, words.say, (items) => eitherOf(items, words.locale)) ??
-  describeWhen(routine.schedule, words, routineClock(routine, words.now ?? Date.now()));
+  withUntil(
+    describeStart(routine, words.say, (items) => eitherOf(items, words.locale)) ??
+      describeWhen(routine.schedule, words, routineClock(routine, words.now ?? Date.now())),
+    routine.until,
+    words,
+  );
 
 // A longer list of times names its first few and counts the rest.
 const TIMES_SHOWN = 6;
 const TIMES_BEFORE_REST = 3;
+
+/** A schedule with the last day it runs, for one that has one. */
+export function withUntil(schedule: string, until: string | undefined, words: Wording): string {
+  if (!until) return schedule;
+  const at = Date.parse(`${until}T00:00:00Z`);
+  const sameYear = until.slice(0, 4) === dayKey(words.now ?? Date.now()).slice(0, 4);
+  const day = dateFormat(words.locale, {
+    day: "numeric",
+    month: "short",
+    ...(sameYear ? {} : { year: "numeric" }),
+    timeZone: "UTC",
+  }).format(at);
+  return words.say("routines.when.until", { schedule, day });
+}
 
 /** Chosen days of the week with the time or times said for them. */
 function onDays(picked: readonly number[], time: string, { say, locale }: Wording): string {

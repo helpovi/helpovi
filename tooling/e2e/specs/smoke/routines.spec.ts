@@ -270,10 +270,16 @@ test("something else: a time already past keeps Add off, and an hourly routine i
     await sheet(page).locator('[data-field="every"]').fill("0");
     await expect(sheet(page).locator("[data-routine-submit]")).toBeDisabled();
     await sheet(page).locator('[data-field="every"]').fill("6");
+    // It ends in a month unless another day is picked.
+    await choose(page, selectNamed(sheet(page), "routine-ends"), "on");
     await expect(sheet(page).locator("[data-routine-submit]")).toBeEnabled();
     await sheet(page).locator("[data-routine-submit]").click();
     await expect(sheet(page)).toHaveCount(0, { timeout: 60_000 });
     await expect(cardNamed(page, name)).toBeVisible({ timeout: 60_000 });
+    const kept = (await rpc(stack, "routines/list", { botId: fixtures.bora }, cookies, 60_000)) as {
+      routines: { name: string; until?: string }[];
+    };
+    expect(kept.routines.find((one) => one.name === name)?.until).toMatch(/^\d{4}-\d\d-\d\d$/);
 
     // Something that happens starts it: mail asks for a connection, a changed page needs none.
     const watching = `Smoke page ${tag()}`;

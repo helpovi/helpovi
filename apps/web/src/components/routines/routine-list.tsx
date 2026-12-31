@@ -129,7 +129,7 @@ function Row({
     if (attention) tone = "text-ink";
     line = lead(says.line(waits));
   } else if (routine.status === "paused" || routine.status === "done") {
-    line = lead(routine.status === "paused" ? t("routines.card.paused") : t("routines.card.done"));
+    line = lead(routine.status === "paused" ? words.off(routine) : t("routines.card.done"));
   } else if (failing) {
     tone = "text-ink";
     line = lead(failingLine(failing, t));

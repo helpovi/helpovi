@@ -11,6 +11,7 @@ import {
   describeNext,
   describeOwnMoment,
   describeSchedule,
+  hasEnded,
   messageClock,
   readerZone,
   routineClock,
@@ -54,6 +55,9 @@ export function useRoutineWords() {
         ? t("routines.when.inZone", { schedule: time, zone: zoneCity(readerZone()) })
         : time;
     },
+    /** A routine that is off: its last day passed, or somebody paused it. */
+    off: (routine: Pick<Routine, "status" | "timezone" | "until">) =>
+      hasEnded(routine, now) ? t("routines.card.done") : t("routines.card.paused"),
     moment: (at: number, withTime = true) => describeMoment(at, words, withTime),
     /** The routine's name; a company review keeping Helpovi's name reads in the person's language. */
     name: (routine: Pick<Routine, "name" | "review">) =>

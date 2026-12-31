@@ -1,5 +1,13 @@
 import type { Routine, RoutineChoices } from "@helpovi/api/schemas/routines";
-import { dayKey, draftZone, withKind, type RoutineDraft, type WhenKind } from "@helpovi/core";
+import {
+  addDays,
+  dayKey,
+  draftZone,
+  withKind,
+  type DraftProblem,
+  type RoutineDraft,
+  type WhenKind,
+} from "@helpovi/core";
 import { useTranslation } from "@helpovi/i18n";
 import { Select } from "@helpovi/ui/components/select";
 import { useId } from "react";
@@ -35,7 +43,7 @@ export function WhenFields({
   channels,
   groups,
   review,
-  past,
+  problem,
   notify = false,
 }: {
   draft: RoutineDraft;
@@ -50,7 +58,8 @@ export function WhenFields({
   channels: RoutineChoices["channels"];
   groups: RoutineChoices["groups"];
   review: boolean;
-  past: boolean;
+  /** What stops the draft from being saved; a time or a last day that cannot be says so here. */
+  problem: DraftProblem | null;
   notify?: boolean;
 }) {
   const { t } = useTranslation();
@@ -60,6 +69,9 @@ export function WhenFields({
   const date = useId();
   const dateLabel = useId();
   const group = useId();
+  const ends = useId();
+  const lastDay = useId();
+  const lastDayLabel = useId();
   const set = (change: Partial<RoutineDraft>) => onChange({ ...draft, ...change });
   const kindLabel: Record<WhenKind, string> = {
     time: t("routines.form.atTime"),
@@ -71,9 +83,11 @@ export function WhenFields({
     cron: t("routines.form.custom"),
     keep: t("routines.form.keep"),
   };
-  const pastHint = past ? (
-    <span className="text-footnote text-danger">{t("routines.form.problem.past")}</span>
-  ) : null;
+  const today = dayKey(Date.now(), draftZone(draft));
+  const pastHint =
+    problem === "past" ? (
+      <span className="text-footnote text-danger">{t("routines.form.problem.past")}</span>
+    ) : null;
 
   const looks = draft.starts !== null && draft.starts.kind !== "call";
 
@@ -132,7 +146,7 @@ export function WhenFields({
             id={date}
             labelledBy={dateLabel}
             value={draft.onceDate}
-            min={dayKey(Date.now(), draftZone(draft))}
+            min={today}
             onChange={(onceDate) => set({ onceDate })}
           />
         </Field>
@@ -173,6 +187,45 @@ export function WhenFields({
             days={draft.days}
             single={singleDay}
             onChange={(picked) => set({ days: picked })}
+          />
+        </Field>
+      ) : null}
+
+      {draft.kind === "once" ? null : (
+        <Field label={t("routines.form.ends")} labelId={ends}>
+          <Select
+            name="routine-ends"
+            aria-labelledby={ends}
+            value={draft.until ? "on" : "never"}
+            onValueChange={(end) =>
+              set({ until: end === "on" ? draft.until || addDays(today, 30) : "" })
+            }
+            options={[
+              { value: "never", label: t("routines.form.endsNever") },
+              { value: "on", label: t("routines.form.endsOn") },
+            ]}
+            className="h-12"
+          />
+        </Field>
+      )}
+
+      {draft.kind !== "once" && draft.until ? (
+        <Field
+          label={t("routines.form.endsDay")}
+          labelFor={lastDay}
+          labelId={lastDayLabel}
+          hint={
+            problem === "until" ? (
+              <span className="text-footnote text-danger">{t("routines.form.problem.until")}</span>
+            ) : null
+          }
+        >
+          <DateField
+            id={lastDay}
+            labelledBy={lastDayLabel}
+            value={draft.until}
+            min={today}
+            onChange={(until) => set({ until })}
           />
         </Field>
       ) : null}

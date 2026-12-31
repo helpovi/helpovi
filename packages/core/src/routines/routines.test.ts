@@ -316,6 +316,20 @@ test("editing sends only what changed, and keeps a schedule the form cannot say"
   assert.equal(asCard.result, "card");
 });
 
+test("a routine's last day is saved, said and refused when it leaves no run", () => {
+  const draft = { ...ownDraft(now, "UTC"), instruction: "Read the news.", until: "2026-12-31" };
+  const problem = (change: Partial<typeof draft>) =>
+    draftProblem({ ...draft, ...change }, { now, needsInstruction: true });
+  assert.equal(problem({}), null);
+  assert.equal(problem({ until: "2026-01-01" }), "until");
+  assert.equal(problem({ kind: "year", month: 11, monthDay: 1 }), "until");
+  assert.equal(createInput(draft, { botId: "ada", name: "News" })?.until, "2026-12-31");
+  const ends = routine({ until: "2026-12-31" });
+  assert.match(describeSchedule(ends, en), /^until\(/);
+  const forever = { ...editDraft(ends, now), until: "" };
+  assert.equal(updateInput(forever, ends, ends.name).until, null);
+});
+
 test("a new routine with a check does not ask to know its last report", () => {
   const draft = { ...ownDraft(now, "UTC"), instruction: "Check the orders." };
   const made = (check: string) =>

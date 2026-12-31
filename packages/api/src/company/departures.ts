@@ -21,7 +21,7 @@ import { companyDirectory, type CompanySource } from "./installations";
 import { botsAbove } from "./leads";
 import { runProfile } from "./profile-dispatch";
 import { holdsBotChat } from "./routine-results";
-import { readResults, saveReportsTo, saveResult } from "../routines/results";
+import { readResults, saveReportsTo, saveResult, saveUntil } from "../routines/results";
 
 // What a Bot that leaves was doing (ADR-024). The server knows for certain which routines, cards and
 // texts depended on it, so no model looks for them. It moves the work itself when the Bot that takes
@@ -210,6 +210,7 @@ async function remake(source: CompanySource, to: string, { routine, asker }: Kep
   const { id } = made.value.job;
   await recordAuthority(source.db, { kind: "routine", botId: to, routineId: id }, asker);
   if (routine.result === "list") await saveResult(source.db, to, id, "list");
+  if (routine.until) await saveUntil(source.db, to, id, routine.until);
   if (routine.reportsTo && routine.reportsTo !== to)
     await saveReportsTo(source.db, to, id, routine.reportsTo);
   const left: string[] = [];

@@ -24,6 +24,8 @@ export const routineSetting = sqliteTable(
     groupSeenAt: integer("group_seen_at", { mode: "timestamp_ms" }),
     /** Why its newest result stayed out of the group: who had left it, or that the group is gone. */
     groupMiss: text("group_miss", { enum: ["person", "bot", "gone"] }),
+    /** The last day it runs, `YYYY-MM-DD` on its own clock; the server turns it off after that. */
+    until: text("until"),
     updatedAt: integer("updated_at", { mode: "timestamp_ms" })
       .default(now)
       .$onUpdate(() => /* @__PURE__ */ new Date())

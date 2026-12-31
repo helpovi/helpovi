@@ -12,6 +12,7 @@ import type {
 } from "@helpovi/api/schemas/routines";
 
 import { dayKey, isZone, readerZone, wallClock, zonedInstant } from "../reader-clock.ts";
+import { nextRun, untilEnd } from "./calendar.ts";
 import {
   blankStart,
   startDraft,
@@ -66,6 +67,8 @@ export interface RoutineDraft {
   line: string;
   /** For `once`: the day, `YYYY-MM-DD` on the draft's clock. */
   onceDate: string;
+  /** The last day it runs, `YYYY-MM-DD` on the draft's clock; empty for one that goes on. */
+  until: string;
   /** The time zone the time is on; null for a routine that keeps its Bot's own. */
   zone: string | null;
   /** Messaging platforms that receive the result besides the Bot's chat. */
@@ -214,6 +217,7 @@ const blank = (now: number, zone: string = readerZone()): RoutineDraft => {
     line: "",
     // The day of that next hour, so a draft opened after 23:00 starts tomorrow, not in the past.
     onceDate: dayKey(next, zone),
+    until: "",
     zone,
     channels: [],
     groupId: null,
@@ -258,6 +262,7 @@ export function editDraft(routine: Routine, now: number): RoutineDraft {
     instruction: routine.instruction,
     channels: [...routine.delivery.channels],
     groupId: routine.group?.id ?? null,
+    until: routine.until ?? "",
     check: checkLine(routine.check),
     result: routine.result,
   };
@@ -368,7 +373,8 @@ export type DraftProblem =
   | "hours"
   | "every"
   | "line"
-  | "past";
+  | "past"
+  | "until";
 
 /** A one-off must be at least this far ahead, so it does not land in the past before it is saved. */
 const ONCE_LEAD_MS = 60_000;
@@ -388,8 +394,17 @@ export function draftProblem(
   if (draft.kind === "once") {
     const at = draftOnce(draft);
     if (Number.isNaN(at) || at < options.now + ONCE_LEAD_MS) return "past";
-  }
+  } else if (draft.until && endsBeforeRun(draft, options.now)) return "until";
   return null;
+}
+
+/** Whether a draft's last day leaves it no run, so far as its form can tell. */
+function endsBeforeRun(draft: RoutineDraft, now: number): boolean {
+  const timezone = draftZone(draft);
+  const end = untilEnd({ until: draft.until, timezone });
+  const schedule = draftWhen(draft);
+  const first = schedule && nextRun({ schedule, timezone, status: "paused", nextRunAt: null }, now);
+  return end <= now || (first !== null && first >= end);
 }
 
 /** A short name from the person's own words: their first sentence, at most 60 characters. */
@@ -414,6 +429,7 @@ export function createInput(
     timezone: draftZone(draft),
     channels: draft.channels,
     ...(draft.groupId ? { groupId: draft.groupId } : {}),
+    ...(draft.until && draft.kind !== "once" ? { until: draft.until } : {}),
     result: draft.result,
     notify: draft.notify,
     // A check already compares what is there now with what was there before.
@@ -470,6 +486,7 @@ export function updateInput(
     draft.channels.length === routine.delivery.channels.length &&
     draft.channels.every((c) => routine.delivery.channels.includes(c));
   const trimmedName = name.trim().slice(0, 80);
+  const until = (draft.kind !== "once" && draft.until) || null;
   const { startsWhen, watch } = (draft.starts &&
     startFields(draft.starts, routine.startsWhen?.perHour)) ?? { startsWhen: null, watch: null };
   return {
@@ -484,6 +501,7 @@ export function updateInput(
       : {}),
     ...(sameChannels ? {} : { channels: draft.channels }),
     ...(draft.groupId === (routine.group?.id ?? null) ? {} : { groupId: draft.groupId }),
+    ...(until === (routine.until ?? null) ? {} : { until }),
     ...(draft.result === routine.result ? {} : { result: draft.result }),
     ...(startKey(startsWhen) === startKey(routine.startsWhen) ? {} : { startsWhen }),
     ...(watch === routine.watch ? {} : { watch }),

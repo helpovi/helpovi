@@ -107,7 +107,7 @@ export function RoutinePane({
       ? t("routines.card.done")
       : on
         ? t("routines.card.on")
-        : t("routines.card.paused");
+        : words.off(routine);
   const next = routine.running
     ? t("routines.card.running")
     : on && routine.nextRunAt !== null

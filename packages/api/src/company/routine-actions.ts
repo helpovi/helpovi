@@ -119,7 +119,7 @@ export const routineAction = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("stop"), routineId }),
   z.strictObject({ op: z.literal("remove"), routineId }),
   createRoutineInputSchema
-    .omit({ botId: true, notify: true, groupId: true })
+    .omit({ botId: true, notify: true, groupId: true, until: true })
     .strict()
     .extend({
       op: z.literal("create"),
@@ -128,7 +128,7 @@ export const routineAction = z.discriminatedUnion("op", [
       when,
     }),
   updateRoutineInputSchema
-    .omit({ botId: true, groupId: true })
+    .omit({ botId: true, groupId: true, until: true })
     .strict()
     .extend({
       op: z.literal("update"),

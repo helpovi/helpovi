@@ -1,7 +1,7 @@
 import type { Routine } from "@helpovi/api/schemas/routines";
 
 import { addDays, dateFormat, dayKey } from "../reader-clock.ts";
-import { nextRun, spanDays } from "./calendar.ts";
+import { hasEnded, nextRun, spanDays } from "./calendar.ts";
 
 /** A routine ID belongs to one Bot. Lists across computers need both IDs. */
 export function routineKey(botId: string, routineId: string) {
@@ -41,6 +41,7 @@ export function groupRoutines(
   const keyOf = (routine: Routine, at: number | null): RoutineGroupKey => {
     if (routine.status === "done") return "done";
     if (routine.running) return "today";
+    if (hasEnded(routine, now)) return "done";
     if (at === null) return "later";
     if (routine.status === "paused" && routine.schedule.kind === "once" && at <= now) return "done";
     const day = dayKey(at);

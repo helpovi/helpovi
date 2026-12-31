@@ -9,7 +9,7 @@ import type { Routine, RoutineResult, RoutineRun, RunDecision } from "../schemas
 import { routineWaits } from "../waiting/holds";
 
 /** What Helpovi keeps of a routine: how its results show, who checks them and why it waits. */
-interface Stored extends Pick<Routine, "reportsTo" | "report" | "waits" | "group"> {
+interface Stored extends Pick<Routine, "reportsTo" | "report" | "waits" | "group" | "until"> {
   result: "card" | "list";
   /** When a run of it last had a send kept as a draft for a person (ms). */
   heldAt?: number;
@@ -38,12 +38,13 @@ export async function readResults(db: Database): Promise<StoredResults> {
       .groupBy(decision.botId, workId),
   ]);
   const stored = new Map<string, Stored>();
-  for (const { botId, routineId, result, reportsTo, groupId, groupMiss } of settings)
+  for (const { botId, routineId, result, reportsTo, groupId, groupMiss, until } of settings)
     stored.set(key(botId, routineId), {
       ...DEFAULTS,
       result,
       reportsTo,
       ...(groupId ? { group: { id: groupId, miss: groupMiss } } : {}),
+      ...(until ? { until } : {}),
     });
   for (const { botId, routineId, status, reviewer, note } of reports) {
     const at = key(botId, routineId);
@@ -95,6 +96,10 @@ export function reportOf(
 export const groupOf = (stored: StoredResults, botId: string, routineId: string) =>
   stored.get(key(botId, routineId))?.group;
 
+/** The last day a routine runs, if it has one. */
+export const untilOf = (stored: StoredResults, botId: string, routineId: string) =>
+  stored.get(key(botId, routineId))?.until;
+
 /**
  * A routine's result mode: `review` when Hermes hands each result to the Bot (its delivery names
  * the Bot Chat), else what was stored for it, a card by default.
@@ -111,7 +116,7 @@ async function store(
   db: Database,
   botId: string,
   routineId: string,
-  set: { result?: "card" | "list"; reportsTo?: string | null },
+  set: { result?: "card" | "list"; reportsTo?: string | null; until?: string | null },
 ) {
   await db
     .insert(routineSetting)
@@ -137,6 +142,16 @@ export async function saveReportsTo(
   reportsTo: string | null,
 ): Promise<void> {
   await store(db, botId, routineId, { reportsTo });
+}
+
+/** Sets the last day a routine runs; null lets it go on. */
+export async function saveUntil(
+  db: Database,
+  botId: string,
+  routineId: string,
+  until: string | null,
+): Promise<void> {
+  await store(db, botId, routineId, { until });
 }
 
 /** Drops what is kept of a deleted routine. */

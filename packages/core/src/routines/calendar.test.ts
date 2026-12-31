@@ -51,6 +51,11 @@ test("an hourly routine lists each run; one more often than hourly is one line",
     schedule: { kind: "every", minutes: 15 },
     nextRunAt: Date.UTC(2026, 11, 2, 9, 15),
   });
+  const ended = routineRuns({ ...every3h, until: dayKey(now, "UTC") }, weekStart, weekEnd, now);
+  assert.ok(
+    ended.runs.every((at) => dayKey(at, "UTC") === dayKey(now, "UTC")),
+    "none after it",
+  );
   const { runs, repeats } = calendarOf([every15, every3h], weekStart, weekEnd, now);
   const shared = calendarOf([every3h, { ...every3h, botId: "bora" }], weekStart, weekEnd, now);
   assert.equal(shared.runs.length, runs.length * 2);

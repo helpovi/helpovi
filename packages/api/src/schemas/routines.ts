@@ -102,6 +102,9 @@ export const routineIdSchema = z
 /** A messaging platform a routine also sends its result to, as Hermes names it (`telegram`). */
 export const channelIdSchema = z.string().regex(/^[a-z][a-z0-9_]{0,31}$/);
 
+/** A day a routine runs last, `YYYY-MM-DD` on its own clock. */
+export const routineUntilSchema = z.iso.date();
+
 export const routineNameSchema = z.string().trim().min(1).max(80);
 export const instructionSchema = z.string().trim().min(1).max(8000);
 
@@ -229,6 +232,8 @@ export const routineSchema = z.object({
   group: z
     .object({ id: routineGroupSchema, miss: z.enum(["person", "bot", "gone"]).nullable() })
     .optional(),
+  /** The last day it runs, on its own clock; absent for one that goes on. */
+  until: routineUntilSchema.optional(),
   /**
    * The Bot that checks every result; null when only what goes wrong is checked, by the nearest Bot
    * above this one in the chart, else the main Bot.
@@ -440,6 +445,11 @@ export const createRoutineInputSchema = z.object({
    * mentions there answer it. A failure never goes there.
    */
   groupId: routineGroupSchema.optional(),
+  /**
+   * The last day it runs, such as `2027-03-31` on its own clock; it is turned off after that. For work
+   * that ends, such as a daily look until a fair. One that runs once has none.
+   */
+  until: routineUntilSchema.optional(),
   result: routineResultSchema.default("card"),
   /** Read this page first, and wake the Bot only when it changed since the last run. */
   watch: routineWatchSchema.optional(),
@@ -496,6 +506,8 @@ export const updateRoutineInputSchema = routineRefSchema.extend({
   channels: z.array(channelIdSchema).max(8).optional(),
   /** The group that gets each result too, as in `create`; null for none. */
   groupId: routineGroupSchema.nullable().optional(),
+  /** The last day it runs, as in `create`; null lets it go on. Turn one that ended on again after. */
+  until: routineUntilSchema.nullable().optional(),
   result: routineResultSchema.optional(),
   /** null runs it on the Bot's own model again. */
   model: modelPickSchema.nullable().optional(),

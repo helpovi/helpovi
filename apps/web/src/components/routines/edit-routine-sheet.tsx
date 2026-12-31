@@ -101,7 +101,7 @@ export function EditRoutineSheet({
           channels={form.channels}
           groups={form.groups}
           review={form.review}
-          past={problem === "past"}
+          problem={problem}
         />
         {form.owner && !looksAtApp(draft) ? (
           <CheckField
