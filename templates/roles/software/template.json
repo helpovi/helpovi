@@ -3,7 +3,7 @@
   "kind": "role",
   "publisher": "helpovi",
   "id": "software",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "needs": "0.0.8",
   "title": "t:title",
   "promise": "t:promise",
@@ -33,7 +33,7 @@
     "on": ["terminal", "file"],
     "off": ["image_gen"]
   },
-  "skills": ["coding-agents", "software-delivery"],
+  "skills": ["coding-agents", "software-delivery", "software-upkeep", "software-release"],
   "views": ["delivery-status"],
   "accounts": [
     {
@@ -59,6 +59,19 @@
         "args": ["report", "milestones-due", "--check"]
       },
       "why": "A date that slips is bad; a date that slips without a word is worse."
+    },
+    {
+      "id": "weekly-upkeep",
+      "name": "t:routines.weekly-upkeep",
+      "when": {
+        "kind": "time",
+        "hour": 10,
+        "minute": 0,
+        "days": [2]
+      },
+      "result": "card",
+      "instruction": "For each project under `projects/`, go through the `software-upkeep` skill: what it depends on, the checks that failed this week, what was merged. Put each piece of work on the board as its own card, a security hole first, and do the small updates now. Finish with one line per project, and with one line in all when nothing needs doing.",
+      "why": "An update put off for a year is a project of its own, and a known security hole is found by others first."
     }
   ],
   "firstTask": {

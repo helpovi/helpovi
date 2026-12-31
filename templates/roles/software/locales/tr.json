@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Riskli aşamalar"
+    "milestones-due": "Riskli aşamalar",
+    "weekly-upkeep": "Haftalık yazılım bakımı"
   },
   "firstTask": "Her projeyi çalıştır ve durumunu yaz",
   "records": {

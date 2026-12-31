@@ -12,7 +12,7 @@ description: "Taking a software project through its stages with milestones, the 
 | discovery | Goals, pages or features and open questions are written, and whoever ordered it agrees |
 | design    | Flows and screens are agreed                                                           |
 | build     | Every card of the milestone is done and its tests pass                                 |
-| qa        | The release checklist passes on the version that will go out                           |
+| qa        | "Is it ready?" in the `software-release` skill has no obstacle left                    |
 | release   | It is live and someone saw it work                                                     |
 | care      | Regular updates and fixes                                                              |
 

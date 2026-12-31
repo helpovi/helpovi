@@ -8,12 +8,12 @@ A lead becomes an offer, the offer a client, the client a stream of work with da
 
 Start with two or three Bots. The services decide which lead starts:
 
-| They sell                           | Start with                  | Leave out                                                                                |
-| ----------------------------------- | --------------------------- | ---------------------------------------------------------------------------------------- |
-| Marketing                           | `ops`, `sales`, `growth`    | `delivery`, `design`, `dev`, `qa`, `milestones-due`, `nightly-tests`, the goal `on-time` |
-| Software or websites                | `ops`, `sales`, `delivery`  | `growth` and its team, their routines, `seo-runbook`, the goal `ad-return`               |
-| Both                                | `ops`, `growth`, `delivery` | `sales` until leads pile up; you follow the few there are                                |
-| One person, fewer than four clients | `ops`                       | Both leads; you run the clients yourself with their skills turned on for you             |
+| They sell                           | Start with                  | Leave out                                                                                                 |
+| ----------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Marketing                           | `ops`, `sales`, `growth`    | `delivery`, `design`, `dev`, `qa`, `milestones-due`, `nightly-tests`, `weekly-upkeep`, the goal `on-time` |
+| Software or websites                | `ops`, `sales`, `delivery`  | `growth` and its team, their routines, `seo-runbook`, the goal `ad-return`                                |
+| Both                                | `ops`, `growth`, `delivery` | `sales` until leads pile up; you follow the few there are                                                 |
+| One person, fewer than four clients | `ops`                       | Both leads; you run the clients yourself with their skills turned on for you                              |
 
 A Bot under a lead starts only when its `when` line is already true today. Move it to `now` and say which fact made it true.
 

@@ -3,7 +3,7 @@
   "kind": "company",
   "publisher": "helpovi",
   "id": "agency",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "needs": "0.0.8",
   "title": "t:title",
   "promise": "t:promise",
@@ -94,7 +94,7 @@
     },
     {
       "id": "delivery",
-      "role": "software@1.1.0",
+      "role": "software@1.2.0",
       "start": "later",
       "when": "t:bots.delivery.when",
       "mark": "optional",
@@ -108,7 +108,7 @@
         "tone": "thoughtful"
       },
       "keeps": ["t:bots.delivery.keeps.projects", "t:bots.delivery.keeps.queue"],
-      "skills": ["software-delivery"],
+      "skills": ["software-delivery", "software-release"],
       "accounts": [],
       "firstTask": {
         "title": "t:bots.delivery.firstTask",
@@ -324,7 +324,7 @@
     },
     {
       "id": "dev",
-      "role": "software@1.1.0",
+      "role": "software@1.2.0",
       "start": "later",
       "when": "t:bots.dev.when",
       "mark": "optional",
@@ -343,7 +343,7 @@
     },
     {
       "id": "qa",
-      "role": "software@1.1.0",
+      "role": "software@1.2.0",
       "start": "later",
       "when": "t:bots.qa.when",
       "mark": "optional",
@@ -372,7 +372,7 @@
       },
       "reportsTo": "delivery",
       "keeps": ["t:bots.qa.keeps.tests"],
-      "skills": ["software-delivery"],
+      "skills": ["software-delivery", "software-release"],
       "accounts": [],
       "firstTask": {
         "title": "t:bots.qa.firstTask",
@@ -722,6 +722,22 @@
       "instruction": "Run the tests of every project under `projects/` that has any. Open a card for each failure with its output and the steps to see it, and say nothing when all pass.",
       "mark": "optional",
       "why": "A test that broke today is cheaper to fix than one that broke last month.",
+      "by": ["services"]
+    },
+    {
+      "id": "weekly-upkeep",
+      "bot": "dev",
+      "name": "t:routines.upkeep",
+      "when": {
+        "kind": "time",
+        "hour": 10,
+        "minute": 0,
+        "days": [2]
+      },
+      "result": "card",
+      "instruction": "For each project under `projects/`, go through the `software-upkeep` skill: what it depends on, the checks that failed this week, what was merged. Put each piece of work on the board as its own card, a security hole first, and do the small updates now. Finish with one line per project, and with one line in all when nothing needs doing.",
+      "mark": "optional",
+      "why": "A client's site with a known security hole is found by others first.",
       "by": ["services"]
     }
   ],

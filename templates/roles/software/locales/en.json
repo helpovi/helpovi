@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Milestones at risk"
+    "milestones-due": "Milestones at risk",
+    "weekly-upkeep": "Weekly software upkeep"
   },
   "firstTask": "Get each project running and note its state",
   "records": {

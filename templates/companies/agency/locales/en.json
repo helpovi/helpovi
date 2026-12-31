@@ -222,6 +222,7 @@
     "ranks": "Search terms that fell",
     "milestones": "Milestones at risk",
     "tests": "Nightly tests",
+    "upkeep": "Weekly software upkeep",
     "review": "Monthly team review"
   },
   "groups": {
