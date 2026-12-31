@@ -391,6 +391,21 @@ test("an app published from the working folder opens in its frame, keeps records
   await expect(appRow).toHaveAttribute("aria-current", "page", { timeout: 60_000 });
   const frame = page.locator(`[data-app-frame="${NAME}"] iframe`).contentFrame();
   await expect(frame.locator("#page")).toHaveText("home", { timeout: 60_000 });
+  // While it is open, the browser installs the app itself, with its name and its own start.
+  const browserSide = await page.context().newCDPSession(page);
+  const installs = async () => {
+    const { data } = await browserSide.send("Page.getAppManifest");
+    const { name, start_url } = JSON.parse(data || "{}") as { name?: string; start_url?: string };
+    const { installabilityErrors } = await browserSide.send("Page.getInstallabilityErrors");
+    // Every test's window is a private one, which installs nothing whatever its page offers.
+    const problems = installabilityErrors
+      .map((each) => each.errorId)
+      .filter((id) => id !== "in-incognito");
+    return { name, start: start_url && new URL(start_url).pathname, problems };
+  };
+  await expect
+    .poll(installs)
+    .toEqual({ name: "Smoke notes", start: `/apps/${NAME}`, problems: [] });
   const load = await frame.locator("body").getAttribute("data-load");
   const archive = page.locator(
     `nav[data-rail] [data-rail-app-pages="${NAME}"] a[data-rail-link="/apps/${NAME}/archive"]`,

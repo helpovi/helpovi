@@ -15,6 +15,7 @@ export const apps: Catalog["apps"] = {
   openFailed: "Uygulama açılamadı.",
   opening: "{{app}} açılıyor",
   about: "{{app}} hakkında",
+  install: "{{app}} uygulamasını ayrı uygulama olarak kur",
   pages: "{{app}} sayfaları",
   missing: {
     title: "Bu uygulama burada değil",

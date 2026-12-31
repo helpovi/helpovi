@@ -9,6 +9,7 @@ import { Info } from "lucide-react";
 import { AppComments } from "@/components/apps/app-comments";
 import { AppFrame } from "@/components/apps/app-frame";
 import { AppPages } from "@/components/apps/app-pages";
+import { InstallApp } from "@/components/apps/install";
 import { AppVersions, EarlierVersion, useShownVersion } from "@/components/apps/versions";
 import { PointButton } from "@/components/marks/pointing";
 import { Page } from "@/components/page";
@@ -54,6 +55,7 @@ function AppScreen() {
                 {app.access.opens ? (
                   <>
                     <PointButton pointing={pointing} look="bar" />
+                    <InstallApp app={app} />
                     <AppVersions app={app} earlier={earlier} onShow={show} size="lg" />
                   </>
                 ) : null}
