@@ -1774,6 +1774,7 @@ export const company: Catalog["company"] = {
       startsFrom: "başka bir sonuçla başlama",
       skill: "uyduğu yöntem",
       check: "çalışmadan önceki kontrol",
+      groupId: "sonuçların gittiği grup",
       on: "açık ya da duraklatılmış",
     },
     cardsArchived_one: "{{name}}, biten bir görevi arşive kaldırdı",

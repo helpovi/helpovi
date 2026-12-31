@@ -1762,6 +1762,7 @@ export const company = {
       startsFrom: "starts from another result",
       skill: "know-how it follows",
       check: "check before the run",
+      groupId: "group that gets the results",
       on: "on or paused",
     },
     cardsArchived_one: "{{name}} put one finished task into the archive",
