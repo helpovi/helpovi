@@ -858,6 +858,11 @@ test("reading back while a reply streams keeps the reader's place, and Latest br
   await expect.poll(fromEnd).toBeLessThan(80);
   await stop(page).click();
   await expect(log(page).locator('article[aria-busy="true"]')).toHaveCount(0, { timeout: 30_000 });
+  await log(page).locator("article [data-message-menu]").last().click();
+  await expect(page.locator("[data-reply-took]"), "its menu says how long it took").toHaveText(
+    /\d/,
+  );
+  await page.keyboard.press("Escape");
 });
 
 test.describe("on a phone", () => {

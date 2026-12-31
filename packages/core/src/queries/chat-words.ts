@@ -6,8 +6,11 @@ import { readableLine } from "../chat/markdown.ts";
 import {
   chatMarkdown,
   durationParts,
+  groupSeconds,
   messageClock,
+  replySeconds,
   stepLabel,
+  stepSeconds,
   timeHeader,
   type Helper,
   type Step,
@@ -39,21 +42,6 @@ export function useChatWords() {
 
 type ChatWords = ReturnType<typeof useChatWords>;
 
-/** Seconds a step took: Hermes's own count, else from when it started to when it ended. */
-export function stepSeconds(step: Step): number | undefined {
-  if (step.seconds !== undefined) return step.seconds;
-  if (step.endedAt !== undefined && step.at) return (step.endedAt - step.at) / 1000;
-  return undefined;
-}
-
-function groupSeconds(steps: Step[]): number | undefined {
-  const starts = steps.map((each) => each.at).filter((at) => at > 0);
-  const ends = steps.map((each) => each.endedAt).filter((at): at is number => at !== undefined);
-  if (starts.length && ends.length) return (Math.max(...ends) - Math.min(...starts)) / 1000;
-  const total = steps.reduce((sum, each) => sum + (each.seconds ?? 0), 0);
-  return total > 0 ? total : undefined;
-}
-
 /** A finished run of steps in one line: its one step, or how long it took and how many there were. */
 export function workSummary(
   group: WorkGroup,
@@ -75,6 +63,18 @@ export function workSummary(
       ? t("chat.work.workedFor", { duration: duration(seconds) })
       : t("chat.work.worked");
   return `${lead} · ${t("chat.work.steps", { count: steps.length })}`;
+}
+
+/** How long a finished reply took, with its steps' part where that is known; null when nobody can say. */
+export function replyTook(
+  turn: Parameters<typeof replySeconds>[0],
+  { t, duration }: Pick<ChatWords, "t" | "duration">,
+): string | null {
+  const took = replySeconds(turn);
+  if (!took) return null;
+  return took.steps === null
+    ? t("chat.took.reply", { duration: duration(took.whole) })
+    : t("chat.took.withSteps", { duration: duration(took.whole), steps: duration(took.steps) });
 }
 
 /** What a helper does now, or what it came back with. */

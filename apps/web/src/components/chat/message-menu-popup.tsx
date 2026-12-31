@@ -165,6 +165,13 @@ export function MessageMenuPopup({
               </MenuItem>
             </MenuSubContent>
           </MenuSub>
+          {message.took ? (
+            <MenuGroup>
+              <MenuLabel data-reply-took className="max-w-64 whitespace-normal">
+                {message.took}
+              </MenuLabel>
+            </MenuGroup>
+          ) : null}
         </MenuContent>
       </Menu>
       {picking ? (

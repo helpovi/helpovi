@@ -408,6 +408,10 @@ export const chat: Catalog["chat"] = {
     risky:
       "{{name}} dışarıdan gelen bir içerik okudu. İçinde talimat vermeye çalışabilecek bir metin var.",
   },
+  took: {
+    reply: "{{duration}} içinde yanıtladı",
+    withSteps: "{{duration}} içinde yanıtladı. Bunun {{steps}} kadarını adımları aldı.",
+  },
   duration: {
     s: "{{count}} sn",
     m: "{{count}} dk",

@@ -414,6 +414,10 @@ export const chat = {
     looksAgain: "Not sent yet. {{name}} is looking up what it had not read.",
     risky: "{{name}} read content from outside with text in it that may try to give orders.",
   },
+  took: {
+    reply: "Answered in {{duration}}",
+    withSteps: "Answered in {{duration}}. Its steps took {{steps}} of it.",
+  },
   duration: {
     s: "{{count}} s",
     m: "{{count}} min",

@@ -40,6 +40,8 @@ export interface MenuMessage {
   rowId: number | null;
   role: "user" | "assistant";
   text: string;
+  /** How long the reply took, in words; none for a person's message or where nobody can say. */
+  took?: string | null;
 }
 
 /** The "…" at the end of a message's actions, with what is done less often. */
@@ -90,7 +92,7 @@ function Popup({
   const [picking, setPicking] = useState(false);
   const remind = useRemind();
   const { keep } = useSaveMessages();
-  const { rowId, role, text } = message;
+  const { rowId, role, text, took } = message;
   const taking = useContext(TakingContext);
   const takeId = useContext(TakeIdContext);
   const notes = useContext(ReplyNotesContext);
@@ -154,6 +156,8 @@ function Popup({
       ? [{ label: t("chat.take.toHere"), icon: ListEnd, onPress: () => taking.to?.(takeId) }]
       : []),
     { label: t("chat.remind.label"), icon: AlarmClock, onPress: () => setReminding(true) },
+    // A line of the menu that only tells.
+    ...(took ? [{ label: took, disabled: true, onPress: () => undefined }] : []),
   ];
   return (
     <>

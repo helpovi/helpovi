@@ -184,6 +184,8 @@ export type TimelineEntry =
       status: TurnStatus | null;
       startedAt: number | null;
       endedAt: number | null;
+      /** When the Bot was given what it answers, where that is known. */
+      askedAt?: number | null;
       /** The backup model that wrote it, because the Bot's own did not answer. */
       backup?: BackupReply;
       /** The Bot's own parts that did not answer while it wrote it. */
@@ -274,6 +276,7 @@ function fromHistory(items: HistoryItem[]): TimelineEntry[] {
     replyTo = null;
   };
   const current = (item: HistoryItem): TurnEntry => {
+    const before = out.at(-1);
     turn ??= {
       kind: "turn",
       id: `turn-${item.id}`,
@@ -285,6 +288,10 @@ function fromHistory(items: HistoryItem[]): TimelineEntry[] {
       status: null,
       startedAt: ms(item.at),
       endedAt: null,
+      askedAt:
+        before?.kind === "user" || before?.kind === "teammate" || before?.kind === "wake"
+          ? before.at
+          : null,
     };
     if (item.at !== null) turn.endedAt = item.at * 1000;
     return turn;
@@ -663,6 +670,7 @@ function fromLive(
     status: live ? turn.status : null,
     startedAt: turn.startedAt,
     endedAt: turn.endedAt ?? null,
+    ...(before.length ? {} : { askedAt: turn.startedAt }),
     ...(turn.backup ? { backup: turn.backup } : {}),
     ...(turn.without ? { without: turn.without } : {}),
   };
@@ -712,15 +720,14 @@ interface HandedTurn {
  * open, a page a Bot drew keeps running and focus stays where it was when the history takes a reply
  * over. One stored turn holds several live ones when a page's button or another unseen prompt began
  * the later ones. A live turn's groups give their keys only to stored groups of the same kinds in
- * the same order, around the reply that holds it. A step keeps the files its live step changed and
- * its risk mark, which Hermes's stored rows do not hold.
+ * the same order, around the reply that holds it. A step keeps the files its live step changed, its
+ * risk mark and how long it took, which Hermes's stored rows do not hold.
  */
 function keptKeys(stored: TurnEntry, turns: readonly HandedTurn[]): TurnEntry {
   const known = new Map<string, Step>();
   for (const { live } of turns)
     for (const group of live.groups)
-      if (group.kind === "work")
-        for (const step of group.steps) if (step.changes || step.risky) known.set(step.id, step);
+      if (group.kind === "work") for (const step of group.steps) known.set(step.id, step);
   const withLive = (group: TurnGroup): TurnGroup =>
     group.kind === "work" && known.size
       ? {
@@ -728,8 +735,14 @@ function keptKeys(stored: TurnEntry, turns: readonly HandedTurn[]): TurnEntry {
           steps: group.steps.map((step) => {
             const live = known.get(step.id);
             const changes = step.changes ?? live?.changes;
+            const took = live && stepSeconds(live);
             return live
-              ? { ...step, ...(changes ? { changes } : {}), ...(live.risky ? { risky: true } : {}) }
+              ? {
+                  ...step,
+                  ...(changes ? { changes } : {}),
+                  ...(live.risky ? { risky: true } : {}),
+                  ...(took !== undefined ? { seconds: took } : {}),
+                }
               : step;
           }),
         }
@@ -1095,6 +1108,39 @@ export function splitFailure(
       ...(before?.kind === "user" ? { asked: before } : {}),
     },
   };
+}
+
+/** Seconds a step took: Hermes's own count, else from when it started to when it ended. */
+export function stepSeconds(step: Step): number | undefined {
+  if (step.seconds !== undefined) return step.seconds;
+  if (step.endedAt !== undefined && step.at) return (step.endedAt - step.at) / 1000;
+  return undefined;
+}
+
+/** Seconds a run of steps took, from its first start to its last end where those are known. */
+export function groupSeconds(steps: Step[]): number | undefined {
+  const starts = steps.map((each) => each.at).filter((at) => at > 0);
+  const ends = steps.map((each) => each.endedAt).filter((at): at is number => at !== undefined);
+  if (starts.length && ends.length) return (Math.max(...ends) - Math.min(...starts)) / 1000;
+  const total = steps.reduce((sum, each) => sum + (each.seconds ?? 0), 0);
+  return total > 0 ? total : undefined;
+}
+
+/**
+ * Seconds a finished reply took from the message it answers, and what its steps took of it where it
+ * was watched here: Hermes's history keeps no step's time. Null when nobody can say.
+ */
+export function replySeconds(
+  turn: Pick<Extract<TimelineEntry, { kind: "turn" }>, "live" | "askedAt" | "endedAt" | "groups">,
+): { whole: number; steps: number | null } | null {
+  if (turn.live || turn.askedAt == null || turn.endedAt === null) return null;
+  const whole = (turn.endedAt - turn.askedAt) / 1000;
+  if (whole < 1) return null;
+  const steps = turn.groups.reduce(
+    (sum, each) => sum + (each.kind === "work" ? (groupSeconds(each.steps) ?? 0) : 0),
+    0,
+  );
+  return { whole, steps: steps >= 1 && steps <= whole ? steps : null };
 }
 
 /** Whether the reply just stopped is still to be told of; the stored thread tells it from then on. */

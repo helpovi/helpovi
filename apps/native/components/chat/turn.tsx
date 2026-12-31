@@ -8,6 +8,7 @@ import {
   turnChanges,
   untilTime,
 } from "@helpovi/core";
+import { replyTook, useChatWords } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Icon } from "@helpovi/ui-native/components/icon";
 import { Pressable } from "@helpovi/ui-native/components/pressable";
@@ -130,6 +131,7 @@ export const TurnView = memo(function TurnView({
   latest: boolean;
 }) {
   const { t, i18n } = useTranslation();
+  const words = useChatWords();
   const { workspace } = useSession();
   const lastText = turn.groups.findLast((group) => group.kind === "text");
   const replyText = turn.groups
@@ -275,6 +277,7 @@ export const TurnView = memo(function TurnView({
           reactions={lastText.reactions}
           past={turn.past ?? false}
           at={turn.endedAt}
+          took={replyTook(turn, words)}
           onReact={ctx.onReact}
           {...(ctx.onQuote ? { onQuote: () => ctx.onQuote?.(replyText) } : {})}
           extra={ctx.replyActions?.({ id: turn.id, text: replyText })}

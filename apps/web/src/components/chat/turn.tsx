@@ -1,5 +1,6 @@
 import type { AskAnswer } from "@helpovi/api/schemas/chat";
 import { siteOf, turnChanges, untilTime, type Receipt, type TimelineEntry } from "@helpovi/core";
+import { replyTook, useChatWords } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { cn } from "@helpovi/ui/lib/utils";
 import { ExternalLink, Moon } from "lucide-react";
@@ -67,6 +68,7 @@ export const TurnView = memo(function TurnView({
   latest: boolean;
 }) {
   const { t, i18n } = useTranslation();
+  const words = useChatWords();
   const lastText = turn.groups.findLast((group) => group.kind === "text");
   const replyText = turn.groups
     .flatMap((group) => (group.kind === "text" ? [group.text] : []))
@@ -239,6 +241,7 @@ export const TurnView = memo(function TurnView({
           past={turn.past ?? false}
           at={turn.endedAt}
           latest={latest}
+          took={replyTook(turn, words)}
           onReact={ctx.onReact}
           {...(ctx.onQuote ? { onQuote: () => ctx.onQuote?.(replyText) } : {})}
           extra={ctx.replyActions?.({ id: turn.id, text: replyText })}

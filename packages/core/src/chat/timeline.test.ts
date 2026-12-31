@@ -9,6 +9,7 @@ import {
   entryOfRow,
   firstNewEntry,
   lastUserRow,
+  replySeconds,
   splitFailure,
   tellsStop,
   timeline,
@@ -448,14 +449,14 @@ test("while a reply streams, its MEDIA line is not shown as words", () => {
   assert.equal(text?.kind === "text" && text.text, "Here is the chart.\n\nAsk for more.");
 });
 
-test("a reply the stored history takes over keeps the files and risk marks of its live steps", () => {
+test("a reply the stored history takes over keeps the files, risk marks and times of its live steps", () => {
   const at = 2_000_000;
   const changes = { files: [{ path: "notes.md", added: 2, removed: 1 }], more: false };
   let state = chatReducer(withItems([]), { type: "sent", id: "p", text: "tidy", at });
   for (const event of [
     { type: "turn.start", at },
     { type: "step.start", id: "call_1", tool: "write_file", at, args: {} },
-    { type: "step.end", id: "call_1", ok: true, changes },
+    { type: "step.end", id: "call_1", ok: true, changes, seconds: 3 },
     { type: "step.start", id: "call_2", tool: "web_extract", at, args: {} },
     { type: "step.end", id: "call_2", ok: true },
     { type: "step.risk", id: "call_2" },
@@ -473,10 +474,17 @@ test("a reply the stored history takes over keeps the files and risk marks of it
     ],
     cursor: null,
   });
-  const steps = timeline(held)
-    .findLast((entry) => entry.kind === "turn")
-    ?.groups.flatMap((group) => (group.kind === "work" ? group.steps : []));
+  const turn = timeline(held).findLast((entry) => entry.kind === "turn");
+  const steps = turn?.groups.flatMap((group) => (group.kind === "work" ? group.steps : []));
   const kept = (id: string) => steps?.find((each) => each.id === id);
+  assert.equal(kept("call_1")?.seconds, 3);
+  assert.ok(turn);
+  assert.deepEqual([turn.askedAt, turn.endedAt], [2_000_000, 2_002_000]);
+  // Steps that took longer than the reply were timed on another clock, so only the whole is told.
+  assert.deepEqual(replySeconds(turn), { whole: 2, steps: null });
+  assert.deepEqual(replySeconds({ ...turn, endedAt: 2_009_000 }), { whole: 9, steps: 3 });
+  assert.equal(replySeconds({ ...turn, askedAt: null }), null);
+  assert.equal(replySeconds({ ...turn, live: true }), null);
   assert.deepEqual([kept("call_1")?.changes, kept("call_1")?.risky], [changes, undefined]);
   assert.deepEqual([kept("call_2")?.changes, kept("call_2")?.risky], [undefined, true]);
 });

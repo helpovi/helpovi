@@ -389,6 +389,7 @@ export function ReplyActions({
   reactions,
   past,
   at,
+  took = null,
   onReact,
   onQuote,
   extra,
@@ -400,6 +401,8 @@ export function ReplyActions({
   /** From before the chat last started afresh: nothing goes on from it, and it takes no reaction. */
   past: boolean;
   at: number | null;
+  /** How long the reply took, in words, for its menu. */
+  took?: string | null;
   onReact: (reaction: string | null, rowId: number) => Promise<void>;
   onQuote?: () => void;
   /** More actions after the reactions: Read aloud. */
@@ -446,7 +449,7 @@ export function ReplyActions({
         ) : null}
         {rowId !== null && !past ? <ReactionPicker mine={mine} onPick={react} /> : null}
         {extra}
-        {text ? <MessageMenu message={{ rowId, role: "assistant", text }} /> : null}
+        {text ? <MessageMenu message={{ rowId, role: "assistant", text, took }} /> : null}
         {at !== null ? (
           <Text size="caption" tone="ink-2" className="px-1 tabular-nums">
             {messageClock(at, i18n.language)}

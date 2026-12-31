@@ -24,6 +24,8 @@ export interface MenuMessage {
   rowId: number | null;
   role: "user" | "assistant";
   text: string;
+  /** How long the reply took, in words; none for a person's message or where nobody can say. */
+  took?: string | null;
 }
 
 const Menu = deferPopup("menu", () =>

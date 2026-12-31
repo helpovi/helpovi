@@ -440,6 +440,7 @@ export function ReplyActions({
   past,
   at,
   latest,
+  took = null,
   onReact,
   onQuote,
   extra,
@@ -452,6 +453,8 @@ export function ReplyActions({
   past: boolean;
   at: number | null;
   latest: boolean;
+  /** How long the reply took, in words, for its menu. */
+  took?: string | null;
   onReact: (reaction: string | null, rowId: number) => Promise<void>;
   onQuote?: () => void;
   /** More actions after the reactions: Read aloud. */
@@ -499,7 +502,7 @@ export function ReplyActions({
         {rowId !== null && text && !past ? <BranchAction rowId={rowId} /> : null}
         {rowId !== null && !past ? <ReactionPicker mine={mine} onPick={react} /> : null}
         {extra}
-        {text ? <MessageMenu message={{ rowId, role: "assistant", text }} /> : null}
+        {text ? <MessageMenu message={{ rowId, role: "assistant", text, took }} /> : null}
         {at !== null ? (
           <span className="px-1 text-caption text-ink-2 tabular-nums">
             {messageClock(at, i18n.language)}
