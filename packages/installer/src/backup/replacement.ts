@@ -6,7 +6,7 @@ import { replacementProofSchema, type ReplacementProof } from "../companion-conf
 import type { Layout } from "../layout";
 import type { HermesChoice } from "../state";
 import { PARTS } from "./make";
-import { activateLinks, openBackup, stageImport } from "./restore";
+import { activateLinks, openBackup, reads, stageImport } from "./restore";
 import { closeEndedSenders } from "./restored-senders";
 import { directoryProofs, invalidBackup } from "./snapshot";
 import { recoverSwitch, switchGeneration } from "./switch";
@@ -48,7 +48,7 @@ export async function restoreCompanion(input: {
       !work ||
       choice.home !== layout.hermesHome ||
       !choice.version ||
-      choice.version !== archive.data.request.home.version
+      !reads(choice.version, archive.data.request.home.version)
     )
       return invalidBackup();
     const { source, workspace: from, links, request } = archive.data;

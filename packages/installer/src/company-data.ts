@@ -234,21 +234,35 @@ export const firstCompanyData = (home: string): DataFolder | null =>
 export const DATA_LOST_WARNING =
   "WARNING: the company's data is not in a named volume or a folder of the host, so it is lost when this container is replaced. Connect one at /opt/data before you use Helpovi.";
 
-/** The migrations the database at `file` has that `folder`, an earlier version's, does not ship. */
-export function newerMigrations(file: string, folder: string): string[] {
-  if (!existsSync(file) || !existsSync(folder)) return [];
+/** The migrations the database at `file` ran, by name; null when Drizzle's tooling never migrated it. */
+export function appliedMigrations(file: string): string[] | null {
   const database = new DatabaseSync(file, { readOnly: true, timeout: 5_000 });
   try {
     const table = database
       .prepare("SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = '__drizzle_migrations'")
       .get();
-    if (!table) return [];
+    if (!table) return null;
     const rows = database.prepare("SELECT name FROM __drizzle_migrations ORDER BY id").all();
     return rows
       .map(({ name }) => name)
-      .filter((name): name is string => typeof name === "string" && name !== "")
-      .filter((name) => !existsSync(join(folder, name)));
+      .filter((name): name is string => typeof name === "string" && name !== "");
   } finally {
     database.close();
   }
+}
+
+/** The migrations the database at `file` has that `folder`, an earlier version's, does not ship. */
+export function newerMigrations(file: string, folder: string): string[] {
+  if (!existsSync(file) || !existsSync(folder)) return [];
+  return (appliedMigrations(file) ?? []).filter((name) => !existsSync(join(folder, name)));
+}
+
+/** The migrations in `folder` that the database at `file`, an earlier version's, has not run. */
+export function pendingMigrations(file: string, folder: string): string[] {
+  if (!existsSync(file) || !existsSync(folder)) return [];
+  const applied = appliedMigrations(file);
+  if (!applied) return [];
+  return readdirSync(folder, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !applied.includes(entry.name))
+    .map(({ name }) => name);
 }

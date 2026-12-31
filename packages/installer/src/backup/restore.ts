@@ -1,4 +1,4 @@
-import { recoveryLedger, resetRestoredTrust, checkLiveTrust } from "./ledger";
+import { checkLiveTrust, checkSavedDatabase, recoveryLedger, resetRestoredTrust } from "./ledger";
 import { closeEndedAccess, recordClosedSenders } from "./restored-access";
 import { closeEndedSenders } from "./restored-senders";
 import {
@@ -24,8 +24,10 @@ import { basename, dirname, join, isAbsolute, relative, sep } from "node:path";
 import { profileDirectory } from "@helpovi/hermes";
 import { PLUGIN, linkPlugin } from "@helpovi/hermes/plugin-links";
 
-import { newerMigrations } from "../company-data";
+import { newerMigrations, pendingMigrations } from "../company-data";
+import { compareVersions } from "../detect/system";
 import { layoutOf, packageOf, type Layout } from "../layout";
+import { copyClosed, migrateCopy, nodeOf } from "../migrations";
 import { parseEnv, type HermesChoice, writeAtomic } from "../state";
 import { importHermes } from "../steps/hermes";
 import { prepareHonchoRestore, recoverHonchoRestore, type HonchoProblem } from "../steps/honcho";
@@ -95,18 +97,18 @@ export async function openBackup(
       JSON.parse(readFileSync(join(folder, PARTS.manifest), "utf8")),
     );
     if ((await recoveryRecipient(key)) !== manifest.recipient) invalidBackup();
-    const target = only ? null : recoveryState(layoutOf(home));
-    // Before its parts are read: a database of another version lacks tables this one looks into.
-    if (target) await requireSameVersions({ folder, manifest }, target, layoutOf(home));
-    await verifySet(folder, manifest, only);
+    const layout = layoutOf(home, only ? "companion" : "company");
+    const target = only ? null : recoveryState(layout);
+    await requireNoLaterVersion(manifest, folder, target, layout);
+    const database = await verifySet(folder, manifest, layout, only);
     if (target) {
-      requireSameAccess(databaseOf(layoutOf(home)), join(folder, PARTS.database));
+      requireSameAccess(databaseOf(layout), database);
       const hermesHome = hermesHomeOf(target);
       checkCapacity(
         ownVolume(home, hermesHome) ? home : dirname(hermesHome),
         join(folder, PARTS.hermes),
       );
-      checkCapacity(dirname(databaseOf(layoutOf(home))), join(folder, PARTS.database));
+      checkCapacity(dirname(databaseOf(layout)), database);
     }
     if (!only) return { folder, manifest, machine: null };
     const entry = manifest.machines.find(({ home: machine }) => machine.id === only);
@@ -122,7 +124,7 @@ export async function openBackup(
     rmSync(folder, { recursive: true, force: true });
     if (
       error instanceof BackupError &&
-      (error.problem === "otherVersion" || error.problem === "otherAccess")
+      ["otherVersion", "otherAccess", "database"].includes(error.problem)
     )
       throw error;
     throw new BackupError(
@@ -144,22 +146,32 @@ function requireSameAccess(live: string, saved: string): void {
   }
 }
 
-/** A backup goes back only under the versions that wrote it; an update comes after the restore. */
-async function requireSameVersions(
-  { folder, manifest }: Pick<OpenedBackup, "folder" | "manifest">,
-  target: RecoveryState,
+/**
+ * Whether `now` reads what `then` wrote: the same version or a later one, and an unknown one only
+ * when both are. Hermes brings an earlier home's settings and sessions up itself, as after its update.
+ */
+export const reads = (now: string | null, then: string | null): boolean =>
+  now === then || (now !== null && then !== null && compareVersions(now, then) >= 0);
+
+/** A backup of an earlier version goes back into this one; what a later one wrote does not. */
+async function requireNoLaterVersion(
+  manifest: BackupManifest,
+  folder: string,
+  target: RecoveryState | null,
   layout: Layout,
 ) {
-  const hermes = await hermesVersionOf(target);
   // Two builds can carry one version number; a start refuses a database with unknown migrations.
   const migrations = join(packageOf(layout), "migrations");
   const newer = newerMigrations(join(folder, PARTS.database), migrations).length > 0;
-  if (manifest.helpovi === target.version && manifest.hermes.version === hermes && !newer) return;
+  const hermes = target ? await hermesVersionOf(target) : null;
+  const fits =
+    !target || (reads(target.version, manifest.helpovi) && reads(hermes, manifest.hermes.version));
+  if (fits && !newer) return;
   const named = (helpovi: string, version: string | null) =>
     `Helpovi ${helpovi} with Hermes ${version ?? "?"}`;
   throw new BackupError(
     "otherVersion",
-    `The backup was made by ${named(manifest.helpovi, manifest.hermes.version)}${newer ? ", a later build" : ""}. This is ${named(target.version, hermes)}.`,
+    `The backup was made by ${named(manifest.helpovi, manifest.hermes.version)}${newer ? ", a later build" : ""}.${target ? ` This is ${named(target.version, hermes)}.` : ""}`,
   );
 }
 
@@ -215,21 +227,43 @@ function checkCapacity(parent: string, source: string) {
   if (space.bavail * space.bsize < lstatSync(source, { bigint: true }).size) invalidBackup();
 }
 
-async function verifySet(folder: string, manifest: BackupManifest, only?: string) {
+/** Beside the backup's parts, its database with the migrations of this version run on it. */
+const CARRIED = "carried.db";
+
+/**
+ * A copy of the backup's database in this version's form, for a backup an earlier version made. The
+ * part itself keeps the bytes the manifest vouches for.
+ */
+async function carryDatabase(folder: string, layout: Layout): Promise<string> {
+  const saved = join(folder, PARTS.database);
+  const carried = join(folder, CARRIED);
+  checkSavedDatabase(saved);
+  checkCapacity(folder, saved);
+  copyClosed(saved, carried);
+  chmodSync(carried, 0o600);
+  const root = packageOf(layout);
+  if (pendingMigrations(carried, join(root, "migrations")).length === 0) return carried;
+  const trial = await migrateCopy(nodeOf(layout), root, carried);
+  if (!trial.ok)
+    throw new BackupError(
+      "database",
+      `The backup's database could not be brought to this version: ${trial.problem}`,
+    );
+  return carried;
+}
+
+/** Checks every part against the manifest, and returns the database to put in place. */
+async function verifySet(
+  folder: string,
+  manifest: BackupManifest,
+  layout: Layout,
+  only?: string,
+): Promise<string> {
   const part = (name: string) => join(folder, name);
   if (
     !lstatSync(part(PARTS.helpovi)).isDirectory() ||
     !lstatSync(part(PARTS.secret)).isFile() ||
     !readFileSync(part(PARTS.secret), "utf8").trim()
-  )
-    invalidBackup();
-  const ledger = recoveryLedger(part(PARTS.database));
-  if (
-    !isDeepStrictEqual(ledger.find((home) => home.primary) ?? null, manifest.primary) ||
-    !isDeepStrictEqual(
-      ledger.filter((home) => !home.primary),
-      manifest.machines.map((item) => item.home),
-    )
   )
     invalidBackup();
   if (!only && (isIncomplete(manifest.missing) || !manifest.integrity.workspace)) invalidBackup();
@@ -254,6 +288,18 @@ async function verifySet(folder: string, manifest: BackupManifest, only?: string
     if (!entry.digest || entry.digest !== (await fileDigest(part(companionFile(entry.home.id)))))
       invalidBackup();
   }
+  // After the migrations: an earlier version's database lacks tables the ledger looks into.
+  const database = await carryDatabase(folder, layout);
+  const ledger = recoveryLedger(database);
+  if (
+    !isDeepStrictEqual(ledger.find((home) => home.primary) ?? null, manifest.primary) ||
+    !isDeepStrictEqual(
+      ledger.filter((home) => !home.primary),
+      manifest.machines.map((item) => item.home),
+    )
+  )
+    invalidBackup();
+  return database;
 }
 
 export async function stageImport(
@@ -358,10 +404,10 @@ export async function restoreOpened(
   let memory: Awaited<ReturnType<typeof prepareHonchoRestore>> | undefined;
   let decided = false;
   try {
-    await requireSameVersions(opened, state, layout);
-    await verifySet(folder, manifest);
+    await requireNoLaterVersion(manifest, folder, state, layout);
+    const saved = await verifySet(folder, manifest, layout);
     const database = databaseOf(layout);
-    checkLiveTrust(database, part(PARTS.database));
+    checkLiveTrust(database, saved);
     const inside = relative(hermesHome, state.hermes.agentDir);
     if (
       state.hermes.agentDir &&
@@ -399,7 +445,7 @@ export async function restoreOpened(
     }
     options.step?.("database");
     const next = target(database);
-    copyFileSync(part(PARTS.database), next);
+    copyFileSync(saved, next);
     chmodSync(next, 0o600);
     resetRestoredTrust(next, manifest.primary, proofs);
     const known = closeEndedAccess(next, database);

@@ -201,7 +201,7 @@ Then run `docker compose start` there. Keep Honcho's own `.env` as well, because
    docker image tag helpovi:local helpovi:previous && git pull --ff-only && docker compose build
    ```
 
-2. [Save the whole volume](#save-the-whole-volume). Go on only when it printed `Saved`. A backup from the app is no substitute here, because only the version that made it restores it.
+2. [Save the whole volume](#save-the-whole-volume). Go on only when it printed `Saved`. A backup from the app is no substitute here, because it no longer goes back once an account, a sign-in or a Bot has changed.
 3. Start the new version and watch its first start:
 
    ```bash
@@ -247,13 +247,13 @@ If the update changed nothing in the database, there is no copy from its time. T
 
 ### Restore
 
-A backup from **Settings > Backups** ends in `.age` and goes back only under the Helpovi and Hermes versions that made it, so update afterwards. Helpovi checks the versions before it changes anything and says so when they differ. It also refuses a backup from before an account, a sign-in or a Bot was added, changed or removed here, so that nobody gets back access they lost. Such a backup goes into a new, empty Helpovi, as below.
+A backup from **Settings > Backups** ends in `.age` and goes back into the Helpovi and Hermes versions that made it or later ones, which bring its data up to their own form. Helpovi checks the versions before it changes anything and says so when the backup is from a later one. It also refuses a backup from before an account, a sign-in or a Bot was added, changed or removed here, so that nobody gets back access they lost. Such a backup goes into a new, empty Helpovi, as below.
 
 **In the company you have.** Choose the backup in **Settings > Backups** and enter the recovery key. Helpovi opens and checks it, backs up what is there now, and stops. The container starts again and puts the backup in place before Helpovi opens. If the container is stopped or killed meanwhile, the next start goes back to the data as it was and tries again, three times at most. If the restore fails, the company stays as it was and the page says why. The data it replaced stays in the volume until the next restore.
 
 The container has to start again for this. `restart: unless-stopped` in the compose file does that. With `restart: "no"` it stays stopped, and the restore happens when you run `docker compose up -d`.
 
-**In a new, empty container.** Stop the old server first, so the company never runs twice. Set up the new container with the version that made the backup and wait until its page opens. Do not create an account. If you set `BETTER_AUTH_SECRET` yourself, give the new container the same value. Then run this in `deploy/docker` with the backup's name:
+**In a new, empty container.** Stop the old server first, so the company never runs twice. Set up the new container with the version that made the backup or a later one and wait until its page opens. Do not create an account. If you set `BETTER_AUTH_SECRET` yourself, give the new container the same value. Then run this in `deploy/docker` with the backup's name:
 
 ```bash
 docker compose exec -T --user hermes helpovi sh -c 'umask 077; cat > /tmp/restore.age' < helpovi-backup-PUT-THE-TIME-HERE.age &&

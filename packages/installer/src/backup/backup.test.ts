@@ -17,6 +17,7 @@ import {
   realpathSync,
   createWriteStream,
   copyFileSync,
+  cpSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -35,7 +36,9 @@ import { tmpdir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { test, type TestContext } from "node:test";
+import { fileURLToPath } from "node:url";
 
+import { trialMigrations } from "@helpovi/db/migrate";
 import { createTestDatabase } from "@helpovi/db/testing";
 
 import { layoutOf } from "../layout.ts";
@@ -49,7 +52,7 @@ import { lastRestore } from "./restore-record.ts";
 import { restorableBackups, runRestore, startRestore } from "./restore-run.ts";
 import { beyondKeep, runBackup } from "./run-backup.ts";
 import { checkS3, downloadFromS3, listS3, S3Error, uploadToS3, deleteFromS3 } from "./s3.ts";
-import { writeState } from "../state.ts";
+import { readInstallation, writeState } from "../state.ts";
 import { honchoFiles } from "../steps/honcho.ts";
 
 // A stand-in for `hermes`: its backup is the home's config.yaml, which its import puts back, so a
@@ -501,6 +504,106 @@ test("a backup opens only with its recovery key and restores on another computer
   assert.ok(!existsSync(opened.folder));
 });
 
+/** The last migration of 0.1.1, the first public release. */
+const FIRST_RELEASE = "20261227004448_white_punisher";
+const MIGRATIONS = fileURLToPath(new URL("../../../db/src/migrations", import.meta.url));
+
+/** Gives an installation the committed migrations and the program a package runs them with. */
+function shipMigrations({ layout }: ReturnType<typeof installation>) {
+  symlinkSync(MIGRATIONS, join(layout.current, "migrations"));
+  mkdirSync(join(layout.current, "server"));
+  writeFileSync(
+    join(layout.current, "server", "check-migrations.mjs"),
+    `import { tsImport } from ${JSON.stringify(import.meta.resolve("tsx/esm/api"))};
+     const { trialMigrations } = await tsImport(${JSON.stringify(new URL("../../../db/src/migrate.ts", import.meta.url).href)}, import.meta.url);
+     console.log(JSON.stringify(await trialMigrations(...process.argv.slice(2))));`,
+  );
+}
+
+const asVersion = (
+  { layout }: ReturnType<typeof installation>,
+  version: string,
+  hermes: string,
+) => {
+  const state = readInstallation(layout);
+  assert.ok(state);
+  writeState(layout, { ...state, version, hermes: { ...state.hermes, version: hermes } });
+};
+
+test("a backup of the first public release restores into this version, and a later one's does not", async (t) => {
+  const source = installation(t, "first");
+  const target = installation(t, "second");
+  asVersion(source, "0.1.1", "0.23.5");
+  asVersion(target, "0.1.4", "0.23.6");
+  shipMigrations(target);
+  // The database as 0.1.1 left it: its migrations alone, with a person's own row in it.
+  const earlier = join(source.root, "earlier-migrations");
+  for (const name of readdirSync(MIGRATIONS))
+    if (name <= FIRST_RELEASE)
+      cpSync(join(MIGRATIONS, name), join(earlier, name), { recursive: true });
+  rmSync(source.layout.database);
+  await trialMigrations(source.layout.database, earlier);
+  const old = new DatabaseSync(source.layout.database);
+  old.exec(`create table company (name text); insert into company values ('first');
+    insert into user (id, name, email, email_verified, created_at, updated_at)
+      values ('ada', 'Ada', 'ada@example.test', 1, 1, 1)`);
+  const tables = (db: DatabaseSync) =>
+    db.prepare("select count(*) n from sqlite_schema where type = 'table'").get()?.n;
+  const before = tables(old);
+  old.close();
+
+  const { key, recipient } = await makeRecoveryKey();
+  const made = await makeBackup(source.home, { recipient });
+  const opened = await openBackup(target.home, made.file, key);
+  await restoreOpened(target.home, opened);
+
+  assert.equal(companyIn(target.layout.database), "first");
+  const now = new DatabaseSync(target.layout.database, { readOnly: true });
+  t.after(() => now.close());
+  assert.equal(now.prepare("select name from user where id = 'ada'").get()?.name, "Ada");
+  assert.ok(Number(tables(now)) > Number(before), "the later releases' tables are there");
+  assert.equal(
+    now.prepare("select max(name) name from __drizzle_migrations").get()?.name,
+    readdirSync(MIGRATIONS)
+      .filter((name) => !name.includes("."))
+      .sort()
+      .at(-1),
+  );
+
+  // The way round: neither a later Helpovi's nor a later Hermes's data goes into an earlier one.
+  for (const [version, hermes] of [
+    ["0.1.0", "0.23.5"],
+    ["0.1.1", "0.23.4"],
+  ] as const) {
+    const earlierOne = installation(t, "earlier");
+    asVersion(earlierOne, version, hermes);
+    await assert.rejects(
+      openBackup(earlierOne.home, made.file, key),
+      (error) => error instanceof BackupError && error.problem === "otherVersion",
+    );
+  }
+});
+
+test("a backup whose data cannot be brought to this version changes nothing and says why", async (t) => {
+  const source = installation(t, "first");
+  const target = installation(t, "second");
+  shipMigrations(target);
+  writeFileSync(
+    join(target.layout.current, "server", "check-migrations.mjs"),
+    'console.error("no such table: missing"); process.exit(1);',
+  );
+  const old = new DatabaseSync(source.layout.database);
+  old.exec("create table __drizzle_migrations (id integer primary key, name text)");
+  old.close();
+  const { key, recipient } = await makeRecoveryKey();
+  const made = await makeBackup(source.home, { recipient });
+  const end = await runRestore(target.home, { place: "file", file: made.file }, key);
+  assert.ok(end?.outcome === "failed");
+  assert.deepEqual([end.problem, end.changed, end.undo], ["failed", false, null]);
+  assert.match(end.detail ?? "", /no such table: missing/);
+  assert.equal(companyIn(target.layout.database), "second");
+});
+
 test("a backup the disk has no room for stops before the part that does not fit is written", async (t) => {
   const { root, home, hermes, layout } = installation(t, "full");
   const { recipient } = await makeRecoveryKey();
@@ -773,7 +876,7 @@ test("unbound Bot records prevent sealing a backup and applying a changed snapsh
   const before = readFileSync(company.layout.database);
   await assert.rejects(
     restoreOpened(company.home, opened, { step: (step) => steps.push(step) }),
-    /unbound Bot references/,
+    /recovery point/,
   );
   assert.equal(steps.length, 0);
   assert.ok(!existsSync(opened.folder));

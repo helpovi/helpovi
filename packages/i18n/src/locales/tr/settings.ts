@@ -362,7 +362,7 @@ export const settings: Catalog["settings"] = {
         wrongKey: "Bu kurtarma anahtarı yedeği açmıyor.",
         notABackup: "Helpovi bu yedeği doğrulayamadı. Başka bir tam yedek seç.",
         otherVersion:
-          "Bu yedeği Helpovi’nin ya da Hermes’in başka bir sürümü almış, bu yüzden hiçbir şey değiştirilmedi. Yedeği onu alan sürümle geri yükle, sonra güncelle.",
+          "Bu yedeği Helpovi’nin ya da Hermes’in daha yeni bir sürümü almış, bu yüzden hiçbir şey değiştirilmedi. Önce buradaki Helpovi’yi güncelle, sonra yedeği geri yükle.",
         otherAccess:
           "Buradaki hesaplar ya da izinler bu yedekten sonra değişmiş ya da yedek başka bir çalışma alanından; bu yüzden hiçbir şey değiştirilmedi. Yedeği yeni ve boş bir Helpovi’ye, orada kimse hesap oluşturmadan geri yükle.",
         undoPoint: "Buradakiler önce yedeklenemedi, bu yüzden hiçbir şey geri yüklenmedi.",

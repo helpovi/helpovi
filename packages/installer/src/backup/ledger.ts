@@ -35,12 +35,30 @@ function invalid(): never {
   throw new Error("Inconsistent Hermes recovery ledger");
 }
 
-function checkSnapshot(db: DatabaseSync) {
+function checkFile(db: DatabaseSync) {
   if (
     db.prepare("PRAGMA quick_check").get()?.quick_check !== "ok" ||
     db.prepare("PRAGMA foreign_key_check").get()
   )
     throw new Error("The backup database failed its integrity checks");
+  // The shipped database has no triggers. A snapshot cannot supply code for what runs on it.
+  if (db.prepare("SELECT 1 FROM sqlite_schema WHERE type = 'trigger' LIMIT 1").get()) invalid();
+}
+
+/** What holds for a saved database of any version, before this one's migrations run on it. */
+export function checkSavedDatabase(databaseFile: string): void {
+  if (!lstatSync(databaseFile).isFile()) invalid();
+  const db = new DatabaseSync(databaseFile, { readOnly: true });
+  try {
+    db.exec("PRAGMA trusted_schema = OFF");
+    checkFile(db);
+  } finally {
+    db.close();
+  }
+}
+
+function checkSnapshot(db: DatabaseSync) {
+  checkFile(db);
   if (db.prepare(unboundBot()).get()) throw new Error("The backup contains unbound Bot references");
   // Resolve the columns needed to invalidate grants before any restore can start.
   db.prepare(`
@@ -51,8 +69,6 @@ function checkSnapshot(db: DatabaseSync) {
     FROM user, person_permission, account, passkey, session, device_code, verification, invitation,
          template_share, hermes_peer, hermes_directory LIMIT 0
   `);
-  // The shipped database has no triggers. A snapshot cannot supply code for the reset.
-  if (db.prepare("SELECT 1 FROM sqlite_schema WHERE type = 'trigger' LIMIT 1").get()) invalid();
 }
 
 /** Read the registry itself. A lost pairing or an offline peer still needs recovery coverage. */

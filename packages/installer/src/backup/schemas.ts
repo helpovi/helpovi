@@ -97,7 +97,7 @@ export type RestoreStage = z.infer<typeof restoreStageSchema>;
 /**
  * Why a restore did not happen. `noService` and `updating` are the server's own refusals: nothing
  * restarts it, or Hermes is being updated. `undoPoint`: this installation could not be backed up
- * first. `otherVersion`: another Helpovi or Hermes made the backup. `otherAccess`: the people here
+ * first. `otherVersion`: a later Helpovi or Hermes made the backup. `otherAccess`: the people here
  * are not those of the backup. `lost`: the restore's process ended without saying how.
  */
 export const restoreProblemSchema = z.enum([

@@ -362,7 +362,7 @@ export const settings = {
         wrongKey: "This recovery key doesn’t open the backup.",
         notABackup: "Helpovi couldn’t verify this backup. Choose another complete backup.",
         otherVersion:
-          "Another version of Helpovi or Hermes made this backup, so nothing was changed. Restore it with the version that made it, and update after that.",
+          "A newer version of Helpovi or Hermes made this backup, so nothing was changed. Update Helpovi here first, then restore it.",
         otherAccess:
           "The accounts or permissions here have changed since this backup, or it’s from another workspace, so nothing was changed. Restore it into a new, empty Helpovi before anyone creates an account there.",
         undoPoint: "What’s here now couldn’t be backed up first, so nothing was restored.",
