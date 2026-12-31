@@ -40,13 +40,13 @@ export {
   logs,
   quickTunnel,
   restore,
-  rollback,
   status,
   uninstall,
 } from "./manage";
 export { restoreAsked } from "./backup";
 export { onboard, type OnboardFlags, type OnboardResult } from "./onboard";
 export { repair, type RepairResult } from "./repair";
+export { rollback } from "./rollback";
 export { relayLines } from "./run";
 export { checkUpdate, pendingUpdate, prepareUpdate, update } from "./update";
 export { planOf, trustedOrigins } from "./server-env";

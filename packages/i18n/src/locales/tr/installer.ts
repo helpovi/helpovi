@@ -76,7 +76,8 @@ export const installer: Catalog["installer"] = {
       "Bu sürümü kurar ve yeniden başlatır; bu sürüm istiyorsa ya da --hermes ile önce Hermes’i günceller",
     updateCheck:
       "Güncellemeyi verilerin bir kopyasında dener ve ne yapacağını söyler; çalışan sürüm olduğu gibi kalır",
-    rollback: "Bundan önce kurulan sürüme geri döner",
+    rollback:
+      "Bundan önce kurulan sürüme döner; --data güncellemeden önce saklanan verileri de geri getirir",
     connect: "İnsanların Helpovi’ye nasıl ulaşacağını değiştirir",
     quick: "Cloudflare hesabı olmadan, Ctrl+C’ye kadar geçici bir genel adres açar",
     serve: "Sunucuyu bu terminalde çalıştırır (servis bunu çalıştırır)",
@@ -573,7 +574,7 @@ export const installer: Catalog["installer"] = {
     wrongKey: "Bu kurtarma anahtarı yedeği açmıyor.",
     notABackup: "Bu dosya bir Helpovi yedeği değil ya da bozuk.",
     otherVersion:
-      "Bu yedeği Helpovi’nin ya da Hermes’in başka bir sürümü almış, bu yüzden hiçbir şey değiştirilmedi. Yedeği onu alan sürümle geri yükle, sonra güncelle.",
+      "Bu yedeği Helpovi’nin ya da Hermes’in daha yeni bir sürümü almış, bu yüzden hiçbir şey değiştirilmedi. Önce buradaki Helpovi’yi güncelle, sonra yedeği geri yükle.",
     otherAccess:
       "Bu Helpovi’de yedektekilerden farklı hesaplar var, bu yüzden hiçbir şey değiştirilmedi. Yedeği yeni ve boş bir Helpovi’ye, orada kimse hesap oluşturmadan geri yükle.",
     nextStart:
@@ -608,9 +609,23 @@ export const installer: Catalog["installer"] = {
     incompatible:
       "Bu sürüm çalışma alanının Bot kimliklerini okuyamaz. Önceki sürüm kendi veritabanı ve çalışma klasörleriyle birlikte geri yüklenmelidir.",
     newerData:
-      "Hiçbir şey değiştirilmedi. Şu an çalışan sürüm veritabanını değiştirdi, bu yüzden önceki sürüm onu açamaz.",
-    savedData:
-      "Veritabanının o güncellemeden önceki hâli {{saved}} yolunda duruyor. Ona dönmek için helpovi stop çalıştır, {{file}} dosyasını ve yanındaki -wal, -shm ve -journal ile biten dosyaları başka bir klasöre taşı, saklanan veritabanını {{file}} yoluna kopyala ve helpovi rollback komutunu yeniden çalıştır. Güncellemeden sonra Helpovi’ye kaydedilenler o zaman eksik kalır.",
+      "Hiçbir şey değiştirilmedi. Şu an çalışan sürüm verileri değiştirdi, bu yüzden önceki sürüm onları olduğu gibi kullanamaz.",
+    askData:
+      "Bu sürüm verileri değiştirdi, bu yüzden geri dönünce veriler de {{at}} anındaki hâline döner. O zamandan beri Helpovi’ye kaydedilenler eksik kalır. Bugünkü veritabanının bir kopyası saklanır. Geri dönülsün mü?",
+    askMemory:
+      "Bu sürüm Bot’ların belleğini değiştirdi, bu yüzden geri dönünce bellek de {{at}} anındaki hâline döner. Bot’ların o zamandan beri öğrendikleri eksik kalır. Geri dönülsün mü?",
+    askBoth:
+      "Bu sürüm verileri ve Bot’ların belleğini değiştirdi, bu yüzden geri dönünce ikisi de {{at}} anındaki hâline döner. O zamandan beri Helpovi’ye kaydedilenler ve Bot’ların öğrendikleri eksik kalır. Bugünkü veritabanının bir kopyası saklanır. Geri dönülsün mü?",
+    withData:
+      "Verilerin {{at}} anındaki hâliyle yine de geri dönmek için helpovi rollback --data çalıştır. O zamandan beri kaydedilenler eksik kalır; bugün kullanılan veriler kenarda saklanır.",
+    stopFirst: "Hiçbir şey değiştirilmedi. Önce Helpovi’yi durdur, sonra bunu yeniden çalıştır.",
+    dataBack:
+      "Güncellemeden önceki veriler geri geldi. Kullanımdaki veritabanı {{kept}} yolunda saklanıyor",
+    dataFailed: "Güncellemeden önceki veriler geri konamadı, bu yüzden bu sürüm kalıyor.",
+    memory: "Güncellemeden önceki bellek geri getiriliyor",
+    memoryBack: "Bellek güncellemeden önceki hâlinde",
+    memoryFailed:
+      "Bellek önceki sürümüne dönemedi. Bot’lar onsuz da çalışır; güncellemeden önceki verisi {{file}} yolunda",
     none: "Geri dönülecek daha eski bir sürüm yok.",
     done: "{{folder}} sürümüne dönüldü.",
   },

@@ -547,6 +547,8 @@ export interface HonchoRestore {
   settings: Record<string, string>;
   /** The database, as `dumpHoncho` wrote it. */
   dump: string;
+  /** The compose file of the version that wrote the dump, for a way back; else this version's. */
+  compose?: string;
   /** This installation's server port, which memory's model address names. */
   serverPort: number;
   step?: (step: HonchoStep) => void;
@@ -692,7 +694,7 @@ export async function prepareHonchoRestore(home: string, restore: HonchoRestore)
   record(home, journal);
   const rollback = () => finishRestore(home, "rollback", next);
   try {
-    writeFileSync(files.compose, honchoCompose(), { mode: 0o644 });
+    writeFileSync(files.compose, restore.compose ?? honchoCompose(), { mode: 0o644 });
     writeEnvFile(files.env, settings, SETTINGS_HEADER);
     restore.step?.("download");
     const pulled = await compose(candidate, ["pull", "--quiet"], 30 * 60_000);

@@ -18,8 +18,10 @@ import { delimiter, dirname, join } from "node:path";
 import { test, type TestContext } from "node:test";
 
 import { trialMigrations } from "@helpovi/db/migrate";
+import { savedCopies } from "@helpovi/db/saved-copies";
 
-import { rollback, uninstall } from "./manage.ts";
+import { uninstall } from "./manage.ts";
+import { rollback } from "./rollback.ts";
 import { changeAccess, AccessError } from "./access-change.ts";
 import { workspaceAddress, workspaceOrigin } from "./workspaces.ts";
 import { transferSingleHome, promoteTransfer } from "./single-home/transfer.ts";
@@ -115,7 +117,7 @@ function installation(t: TestContext, trial: string) {
       mode: "separate",
       bin: join(home, "no-hermes"),
       agentDir: home,
-      home: null,
+      home: join(home, "hermes"),
       lockDir: null,
       version: null,
     },
@@ -218,22 +220,50 @@ test("a clean trial switches to the new version and keeps the database as it was
   );
 });
 
-test("going back stops while the older version could not open the database, and names the saved one", async (t) => {
-  const { home, layout, nextRoot } = installation(
+test("going back over changed data needs a yes, and then brings the saved data with it", async (t) => {
+  const { home, layout, oldRoot, nextRoot } = installation(
     t,
     'console.log(JSON.stringify({ applied: ["20261210000000_note"], problems: [] }));\n',
   );
+  const policy = join(home, "hermes", "helpovi", "never.json");
+  mkdirSync(dirname(policy), { recursive: true });
+  writeFileSync(policy, "earlier form");
+  writeFileSync(join(dirname(policy), "server.json"), "of the first start");
   const { ui, said } = await recordingUi();
   assert.equal(await update(ui, home, nextRoot, false), 0, said.join("\n"));
+  writeFileSync(policy, "newer form");
+  writeFileSync(join(dirname(policy), "server.json"), "of this start");
   const database = new DatabaseSync(layout.database);
   database.exec(
-    "CREATE TABLE __drizzle_migrations (id INTEGER PRIMARY KEY, name TEXT); INSERT INTO __drizzle_migrations (name) VALUES ('20261210000000_note');",
+    "INSERT INTO note VALUES ('since the update'); CREATE TABLE __drizzle_migrations (id INTEGER PRIMARY KEY, name TEXT); INSERT INTO __drizzle_migrations (name) VALUES ('20261210000000_note');",
   );
   database.close();
   assert.equal(await rollback(ui, home), 1);
   assert.equal(realpathSync(layout.current), realpathSync(nextRoot));
+  assert.match(said.at(-1) ?? "", /helpovi rollback --data/);
+  assert.deepEqual(rowsOf(layout), ["kept", "since the update"]);
+
+  // The saved database cannot be read: the newer version stays with the data it has.
   const saved = join(home, "updates", folderOf("0.0.2", "2026-12-10T00:00:00.000Z"), "helpovi.db");
-  assert.ok(said.at(-1)?.includes(saved), said.join("\n"));
+  renameSync(saved, `${saved}.away`);
+  mkdirSync(saved);
+  assert.equal(await rollback(ui, home, true), 1);
+  assert.equal(realpathSync(layout.current), realpathSync(nextRoot));
+  assert.deepEqual(rowsOf(layout), ["kept", "since the update"]);
+  assert.deepEqual(savedCopies(layout.database), []);
+  rmSync(saved, { recursive: true });
+  renameSync(`${saved}.away`, saved);
+
+  assert.equal(await rollback(ui, home, true), 0, said.join("\n"));
+  assert.equal(realpathSync(layout.current), realpathSync(oldRoot));
+  assert.equal(readInstallation(layout)?.version, "0.0.1");
+  assert.deepEqual(rowsOf(layout), ["kept"]);
+  assert.equal(readFileSync(policy, "utf8"), "earlier form");
+  assert.equal(readFileSync(join(dirname(policy), "server.json"), "utf8"), "of this start");
+  const [kept] = savedCopies(layout.database);
+  assert.ok(kept);
+  assert.equal(kept.lastMigration, "20261210000000_note");
+  assert.deepEqual(rowsOf({ ...layout, database: kept.path }), ["kept", "since the update"]);
 });
 
 /** Every file and link under the installation with its content, to show that nothing changed. */

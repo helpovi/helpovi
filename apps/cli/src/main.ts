@@ -88,6 +88,7 @@ const options = {
   quick: { type: "boolean" },
   purge: { type: "boolean" },
   check: { type: "boolean" },
+  data: { type: "boolean" },
   release: { type: "boolean" },
   prepare: { type: "boolean" },
   "keep-hermes": { type: "boolean" },
@@ -109,7 +110,7 @@ function help(t: Translate): string {
     ["logs [-f] [--tunnel]", t("help.logs")],
     ["update [--hermes | --name <name>]", t("help.update")],
     ["update --check [--hermes]", t("help.updateCheck")],
-    ["rollback [--name <name>]", t("help.rollback")],
+    ["rollback [--data | --name <name>]", t("help.rollback")],
     ["backup", t("help.backup")],
     ["restore <file> [--key-file <path>]", t("help.restore")],
     ["connect [--access <kind>]", t("help.connect")],
@@ -259,7 +260,7 @@ async function main(argv: string[]): Promise<number> {
         });
       }
       case "rollback":
-        return await rollback(ui, home);
+        return await rollback(ui, home, values.data ?? false);
       case "backup":
         return await backupNow(ui, home);
       case "restore": {

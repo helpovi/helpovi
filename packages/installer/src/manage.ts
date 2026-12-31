@@ -13,8 +13,7 @@ import {
   backupProblemSchema,
   type RestoreStage,
 } from "./backup";
-import { databaseOf, recoveryState, type RecoveryState } from "./backup/make";
-import { newerMigrations } from "./company-data";
+import { recoveryState, type RecoveryState } from "./backup/make";
 import { commitAccess } from "./access-change";
 import { defaultHermesHome, detectHermes, hermesHomeRoot, inspectHome } from "./detect/hermes";
 import { detectSystem } from "./detect/system";
@@ -27,10 +26,9 @@ import {
   readOwnerCode,
   readInstallation,
   writeEnvFile,
-  writeState,
   type InstallState,
 } from "./state";
-import { activate, activeVersion, compareBuilds, currentRoot, readPackage } from "./steps/app";
+import { currentRoot } from "./steps/app";
 import { downloadCloudflared, findCloudflared, startQuickTunnel } from "./steps/cloudflare";
 import { isOwnHome, reloadHelpoviPlugin, stopOwnGateway } from "./steps/hermes";
 import { honchoAddress, honchoRunning, refreshHoncho, removeHoncho } from "./steps/honcho";
@@ -177,7 +175,7 @@ export async function logs(ui: Ui, home: string, follow: boolean, part: Part): P
  * Restarts the server and waits for it to answer, then runs `then`, so a step that needs the new
  * server (the plugin reload) finds it up.
  */
-async function restartAndWait(
+export async function restartAndWait(
   ui: Ui,
   layout: Layout,
   state: InstallState,
@@ -319,69 +317,6 @@ export async function quickTunnel(ui: Ui, home: string, until: Promise<void>): P
   }
   ui.outro(t("quick.closed"));
   return 0;
-}
-
-/** `helpovi rollback`: back to the version installed before the current one. */
-export async function rollback(ui: Ui, home: string): Promise<number> {
-  const found = installed(ui, home);
-  if (!found) return 1;
-  const { layout, state } = found;
-  const active = activeVersion(layout);
-  const running = currentRoot(layout);
-  // A newer version beside this one is an update prepared for the owner's click, not the way back.
-  const before = (path: string) => {
-    try {
-      const build = readPackage(join(path, "node_modules", "helpovi"));
-      return !running || compareBuilds(build, readPackage(running)) < 0;
-    } catch {
-      return false;
-    }
-  };
-  const older = readdirSync(layout.versions)
-    .filter((name) => name !== active && !name.endsWith(".partial"))
-    .map((name) => join(layout.versions, name))
-    .filter((path) => statSync(path).isDirectory() && before(path))
-    .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0];
-  if (!older) {
-    ui.fail(ui.t("rollback.none"));
-    return 1;
-  }
-  const root = join(older, "node_modules", "helpovi");
-  const registry = "20261221001404_hermes_installations";
-  if (
-    existsSync(join(layout.current, "migrations", registry)) &&
-    !existsSync(join(root, "migrations", registry))
-  ) {
-    ui.fail(ui.t("rollback.incompatible"));
-    return 1;
-  }
-  const children = installedWorkspaces(layout, state);
-  // The older version refuses a database a newer one changed, so say it while this one still runs.
-  const undo = join(layout.home, "updates", active ?? "");
-  const changed = [
-    { file: databaseOf(layout), saved: join(undo, "helpovi.db") },
-    ...children.map((child) => ({
-      file: child.layout.database,
-      saved: join(undo, "workspaces", child.record.id, "helpovi.db"),
-    })),
-  ].filter(({ file }) => newerMigrations(file, join(root, "migrations")).length > 0);
-  if (changed.length > 0) {
-    ui.fail(ui.t("rollback.newerData"));
-    for (const paths of changed.filter(({ saved }) => existsSync(saved)))
-      ui.info(ui.t("rollback.savedData", paths));
-    return 1;
-  }
-  const { version, folder, workspaces } = readPackage(root);
-  if (children.length && workspaces !== 1) {
-    ui.fail(ui.t("update.incompatible"));
-    return 1;
-  }
-  activate(layout, root);
-  for (const target of [found, ...children])
-    writeState(target.layout, { ...target.state, version, updatedAt: new Date().toISOString() });
-  return restartAndWait(ui, layout, state, ui.t("rollback.done", { folder }), async () => {
-    for (const target of [found, ...children]) await reloadPlugin(ui, target.state);
-  });
 }
 
 /**

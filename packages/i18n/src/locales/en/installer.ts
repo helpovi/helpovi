@@ -77,7 +77,8 @@ export const installer = {
       "Install this version and restart; updates Hermes first when this version needs it, or with --hermes",
     updateCheck:
       "Try the update on a copy of the data and say what it would do; the running version stays as it is",
-    rollback: "Go back to the version installed before this one",
+    rollback:
+      "Go back to the version installed before this one; --data also brings back the data saved before the update",
     connect: "Change how people reach Helpovi",
     quick: "Open a temporary public address with no Cloudflare account, until Ctrl+C",
     serve: "Run the server in this terminal (the service runs this)",
@@ -572,7 +573,7 @@ export const installer = {
     wrongKey: "This recovery key doesn't open the backup.",
     notABackup: "This file isn't a Helpovi backup, or it is damaged.",
     otherVersion:
-      "Another version of Helpovi or Hermes made this backup, so nothing was changed. Restore it with the version that made it, and update after that.",
+      "A newer version of Helpovi or Hermes made this backup, so nothing was changed. Update Helpovi here first, then restore it.",
     otherAccess:
       "This Helpovi already has accounts, and they differ from the ones in the backup, so nothing was changed. Restore the backup into a new, empty Helpovi before anyone creates an account there.",
     nextStart:
@@ -607,9 +608,23 @@ export const installer = {
     incompatible:
       "This version cannot read workspace Bot IDs. Restore the earlier version with its own database and workspace folders.",
     newerData:
-      "Nothing was changed. The version you run now has changed the database, so the earlier version cannot open it.",
-    savedData:
-      "The database as it was before that update is at {{saved}}. To go back to it, run helpovi stop, move {{file}} and the files beside it that end in -wal, -shm and -journal to another folder, copy the saved database to {{file}}, and run helpovi rollback again. What was recorded in Helpovi since the update is then missing.",
+      "Nothing was changed. The version you run now has changed the data, so the earlier version cannot use it as it is.",
+    askData:
+      "This version changed the data, so going back also brings back the data as it was at {{at}}. What was recorded in Helpovi since then will be missing. A copy of today's database is kept. Go back?",
+    askMemory:
+      "This version changed Bots' memory, so going back also brings back memory as it was at {{at}}. What Bots learned since then will be missing. Go back?",
+    askBoth:
+      "This version changed the data and Bots' memory, so going back also brings back both as they were at {{at}}. What was recorded in Helpovi and what Bots learned since then will be missing. A copy of today's database is kept. Go back?",
+    withData:
+      "To go back anyway with the data as it was at {{at}}, run helpovi rollback --data. What was recorded since then is then missing; what is in use today is kept aside.",
+    stopFirst: "Nothing was changed. Stop Helpovi first, then run this again.",
+    dataBack:
+      "The data from before the update is back. The database that was in use is kept at {{kept}}",
+    dataFailed: "The data from before the update could not be put back, so this version stays.",
+    memory: "Bringing back memory from before the update",
+    memoryBack: "Memory is as it was before the update",
+    memoryFailed:
+      "Memory could not go back to its earlier version. Bots work without it; its data from before the update is at {{file}}",
     none: "There is no earlier version to go back to.",
     done: "Back on {{folder}}.",
   },
