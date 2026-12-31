@@ -122,6 +122,7 @@ echo "Install directory: ${home}"
     render: () => {
       throw new Error("No service renderer expected");
     },
+    installed: () => null,
     install: async (service) => {
       assert.deepEqual(service.layout, layout);
       assert.equal(service.workingDirectory, workspace);

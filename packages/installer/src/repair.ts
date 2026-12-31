@@ -2,7 +2,7 @@ import { mkdirSync } from "node:fs";
 
 import { waitForServer } from "./finish";
 import { sharedHermesWarning } from "./impact";
-import { restartServer } from "./listening";
+import { keepTunnels, restartServer } from "./listening";
 import { installed } from "./manage";
 import { settleHermes } from "./onboard";
 import { writeHermesEnv } from "./server-env";
@@ -26,7 +26,7 @@ export interface RepairResult {
  * `helpovi repair`: finds this installation's Hermes again and puts back what the server needs to
  * reach it: a usable Hermes (Hermes's own update or installer when there is none), the Node
  * launcher, the Hermes home, Helpovi's plugin, an existing gateway service brought up to date
- * with the installed Hermes, and the server's settings. Every step is one `onboard` runs and leaves
+ * with the installed Hermes, the server's settings, and a tunnel that stopped. Every step is one `onboard` runs and leaves
  * what is already right as it is; the company's data, address and Hermes home stay. With `restart`
  * the server restarts here when its settings changed, Hermes answers or it does not run; without it
  * (the server repairing itself) the result says whether it must.
@@ -94,6 +94,8 @@ export async function repair(
     writeState(layout, next);
     const changed = writeHermesEnv(layout, next);
     const reachable = await reportGateway(ui, choice);
+    // The company's address can be dead while the server and Hermes are well.
+    await keepTunnels(layout, (line) => ui.warn(line));
 
     // A server that attached while Hermes was out keeps its failed connection, so it starts afresh
     // once Hermes answers; new settings need a start as well.

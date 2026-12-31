@@ -193,6 +193,36 @@ async function prove(signal: AbortSignal): Promise<Listening["proof"]> {
   return { port: address.port, key };
 }
 
+/**
+ * Starts the tunnel that reaches the server by its private socket when it does not run, and
+ * defines its service again when an earlier version wrote it. One that needs the server's port is
+ * the server's alone to start.
+ */
+async function keepTunnel({ layout, state }: Installed, changed = false): Promise<void> {
+  const { access } = state;
+  const services = servicesFor(state.service);
+  if (!services || access.kind !== "cloudflare" || tunnelNeedsPort(layout, access)) return;
+  const bin = findCloudflared(layout);
+  const command = bin && connectorCommand(bin, layout, "config");
+  const defined = services.installed("tunnel", layout);
+  const outdated =
+    command && defined !== null && defined !== services.render({ part: "tunnel", command, layout });
+  if (outdated) await installTunnel(services, layout, access, command);
+  if (outdated || changed || !(await services.status("tunnel", layout)).running)
+    await services.restart("tunnel", layout);
+}
+
+/** {@link keepTunnel} for the installation and its workspaces; one that fails holds no other back. */
+export async function keepTunnels(layout: Layout, log: Log): Promise<void> {
+  for (const target of installedAt(layout, log)) {
+    try {
+      await keepTunnel(target);
+    } catch (error) {
+      log(`The tunnel of ${target.layout.home} did not start: ${words(error)}`);
+    }
+  }
+}
+
 const RETRY_MS = 30_000;
 
 interface Running {
@@ -229,7 +259,7 @@ async function openWay(target: Installed, running: Running): Promise<void> {
     access.kind === "cloudflare" &&
     writeTunnelConfig(layout, access.tunnelId, new URL(access.url).hostname, state.port);
   if (!tunnelNeedsPort(layout, access)) {
-    if (changed) await services.restart("tunnel", layout);
+    await keepTunnel(target, changed);
     return;
   }
   // Defined again each time: an earlier version let this service start by itself.

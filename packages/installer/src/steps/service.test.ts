@@ -23,6 +23,15 @@ test("the systemd unit runs the command with its paths quoted", () => {
   assert.match(unit, /^KillMode=process$/m);
 });
 
+test("a tunnel ended from outside starts again, and a server that ended well does not", () => {
+  const spec = { command: ["/usr/bin/program"], layout: layoutOf("/home/ada/.helpovi") };
+  const [systemd, launchd] = [servicesFor("systemd"), servicesFor("launchd")];
+  assert.match(systemd!.render({ ...spec, part: "tunnel" }), /^Restart=always$/m);
+  assert.match(systemd!.render({ ...spec, part: "server" }), /^Restart=on-failure$/m);
+  assert.match(launchd!.render({ ...spec, part: "tunnel" }), /<key>KeepAlive<\/key><true\/>/);
+  assert.match(launchd!.render({ ...spec, part: "server" }), /<key>SuccessfulExit<\/key><false\/>/);
+});
+
 test("a log file's last lines are read whole, the newest last, and none before it exists", async () => {
   const launchd = servicesFor("launchd");
   assert.ok(launchd);

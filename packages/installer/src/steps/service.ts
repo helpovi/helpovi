@@ -5,6 +5,7 @@ import {
   existsSync,
   mkdirSync,
   openSync,
+  readFileSync,
   readSync,
   rmSync,
   statSync,
@@ -43,6 +44,8 @@ export interface Services {
   readonly manager: ServiceManager;
   /** The definition this manager writes, for review and for tests. */
   render(spec: ServiceSpec): string;
+  /** The definition installed now; null without one, or where the manager keeps it to itself. */
+  installed(part: Part, layout: Layout): string | null;
   install(spec: ServiceSpec): Promise<void>;
   start(part: Part, layout: Layout): Promise<void>;
   stop(part: Part, layout: Layout): Promise<void>;
@@ -94,6 +97,10 @@ const quoteSystemd = (arg: string) =>
 const systemdUnitDir = () =>
   join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "systemd", "user");
 
+const readDefinition = (file: string) => (existsSync(file) ? readFileSync(file, "utf8") : null);
+
+// cloudflared told to end by anybody ends well, so "on failure" would leave the company's address
+// dead. A stop through the service manager still holds under "always".
 const systemd: Services = {
   manager: "systemd",
   render: ({ part, command, layout, workingDirectory = layout.home }) =>
@@ -107,7 +114,7 @@ const systemd: Services = {
       "Type=simple",
       `ExecStart=${command.map(quoteSystemd).join(" ")}`,
       `WorkingDirectory=${quoteSystemd(workingDirectory)}`,
-      "Restart=on-failure",
+      `Restart=${part === "tunnel" ? "always" : "on-failure"}`,
       "RestartSec=3",
       // A stop signals the server alone. Hermes's gateway, which the server's Hermes client starts
       // detached so that it outlives the client, keeps its turns through a restart or an update;
@@ -119,6 +126,8 @@ const systemd: Services = {
       "WantedBy=default.target",
       "",
     ].join("\n"),
+  installed: (part, layout) =>
+    readDefinition(join(systemdUnitDir(), `${serviceName(part, layout)}.service`)),
   async install(spec) {
     mkdirSync(systemdUnitDir(), { recursive: true });
     writeFileSync(
@@ -221,7 +230,9 @@ const launchd: Services = {
       "  </array>",
       `  <key>WorkingDirectory</key><string>${escapeXml(workingDirectory)}</string>`,
       "  <key>RunAtLoad</key><true/>",
-      "  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>",
+      part === "tunnel"
+        ? "  <key>KeepAlive</key><true/>"
+        : "  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>",
       "  <key>ThrottleInterval</key><integer>5</integer>",
       `  <key>StandardOutPath</key><string>${escapeXml(logFile(part, layout))}</string>`,
       `  <key>StandardErrorPath</key><string>${escapeXml(logFile(part, layout))}</string>`,
@@ -229,6 +240,7 @@ const launchd: Services = {
       "</plist>",
       "",
     ].join("\n"),
+  installed: (part, layout) => readDefinition(launchdPlist(part, layout)),
   async install(spec) {
     const { part, layout } = spec;
     mkdirSync(join(homedir(), "Library", "LaunchAgents"), { recursive: true });
@@ -285,6 +297,7 @@ const schtasks: Services = {
     withLogFile(spec)
       .map((arg) => (/\s/.test(arg) ? `"${arg}"` : arg))
       .join(" "),
+  installed: () => null,
   async install(spec) {
     mkdirSync(spec.layout.logs, { recursive: true, mode: 0o700 });
     await must("schtasks", [

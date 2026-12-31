@@ -17,7 +17,13 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 import { listeningFile, waitForServer } from "./finish.ts";
 import { layoutOf, serverSocket, type Layout } from "./layout.ts";
-import { announceServer, borrowedPort, closeWays, restartServer } from "./listening.ts";
+import {
+  announceServer,
+  borrowedPort,
+  closeWays,
+  keepTunnels,
+  restartServer,
+} from "./listening.ts";
 import { securePrivate, writeState, type InstallState } from "./state.ts";
 import { serviceName, type Services } from "./steps/service.ts";
 
@@ -171,6 +177,7 @@ test(
     const services: Services = {
       manager: "systemd",
       render: () => "",
+      installed: () => null,
       install: refuse,
       restart: refuse,
       logs: refuse,
@@ -190,16 +197,61 @@ test(
   },
 );
 
-test("a tunnel that needs the port runs only while the server holds it", posix, async (t) => {
-  const { port } = await answering(t);
-  const access = { kind: "cloudflare-token", url: "https://a.example.com" } as const;
-  const layout = installation(t, port, access, "systemd");
+/** Has systemd's units written into `home` for the test. */
+function unitsIn(t: TestContext, home: string) {
   const units = process.env.XDG_CONFIG_HOME;
-  process.env.XDG_CONFIG_HOME = layout.home;
+  process.env.XDG_CONFIG_HOME = home;
   t.after(() => {
     if (units === undefined) delete process.env.XDG_CONFIG_HOME;
     else process.env.XDG_CONFIG_HOME = units;
   });
+}
+
+test(
+  "a tunnel that stopped starts again, defined anew when its service is an old one",
+  posix,
+  async (t) => {
+    const access = {
+      kind: "cloudflare",
+      url: "https://a.example.com",
+      tunnelId: "00000000-0000-4000-8000-000000000000",
+      tunnelName: "a",
+    } as const;
+    const layout = installation(t, 5831, access, "systemd");
+    unitsIn(t, layout.home);
+    const { calls } = programs(t, layout.home, ["systemctl", "cloudflared"]);
+    const name = `${serviceName("tunnel", layout)}.service`;
+    const unit = join(layout.home, "systemd", "user", name);
+    mkdirSync(join(layout.home, "systemd", "user"), { recursive: true });
+    writeFileSync(unit, "Restart=on-failure\n");
+    const keep = () => keepTunnels(layout, (line) => assert.fail(line));
+
+    await keep();
+    assert.match(readFileSync(unit, "utf8"), /^Restart=always$/m);
+    assert.deepEqual(calls().splice(0), [
+      "systemctl --user daemon-reload",
+      `systemctl --user enable ${name}`,
+      `systemctl --user restart ${name}`,
+    ]);
+
+    await keep();
+    assert.deepEqual(calls().slice(3), [
+      `systemctl --user is-active ${name}`,
+      `systemctl --user restart ${name}`,
+    ]);
+
+    // One that runs as defined is left alone: a restart would cut everybody who is connected.
+    writeFileSync(join(layout.home, "systemctl"), "#!/bin/sh\necho active\n", { mode: 0o755 });
+    await keep();
+    assert.equal(calls().length, 5);
+  },
+);
+
+test("a tunnel that needs the port runs only while the server holds it", posix, async (t) => {
+  const { port } = await answering(t);
+  const access = { kind: "cloudflare-token", url: "https://a.example.com" } as const;
+  const layout = installation(t, port, access, "systemd");
+  unitsIn(t, layout.home);
   const { calls } = programs(t, layout.home, ["systemctl", "cloudflared"]);
   const end = await announceServer(layout, port, (line) => assert.fail(line));
   end();
