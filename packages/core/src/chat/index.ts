@@ -28,6 +28,7 @@ export * from "./shares.ts";
 export * from "./page-titles.ts";
 export * from "./pages.ts";
 export * from "./reactions.ts";
+export * from "./recall.ts";
 export * from "./reply-cost.ts";
 export * from "./reply-notes.ts";
 export * from "./scans.ts";

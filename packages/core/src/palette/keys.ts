@@ -17,6 +17,8 @@ export type ShortcutAction =
   | "close"
   | "send"
   | "newLine"
+  | "recall"
+  | "answer"
   | "slash"
   | "find"
   | "findPrevious"
@@ -55,6 +57,8 @@ export const SHORTCUT_GROUPS: readonly ShortcutGroup[] = [
     items: [
       { action: "send", keys: ["enter"] },
       { action: "newLine", keys: ["shift+enter"] },
+      { action: "recall", keys: ["up down"] },
+      { action: "answer", keys: ["1…9 enter"] },
       { action: "slash", keys: ["/"] },
       { action: "find", keys: ["mod+f"] },
       { action: "findPrevious", keys: ["enter", "mod+g"] },

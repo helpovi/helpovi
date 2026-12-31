@@ -257,6 +257,8 @@ export const palette = {
       close: "Close",
       send: "Send",
       newLine: "New line",
+      recall: "In an empty box: your earlier messages",
+      answer: "Answer a question by number",
       slash: "Commands",
       find: "Find in chat",
       findPrevious: "Previous match",

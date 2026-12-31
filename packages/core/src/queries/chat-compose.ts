@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   checkAttachments,
   isImageType,
+  numberedAnswer,
   parseSlash,
   saysStop,
   withQuotes,
@@ -293,6 +294,24 @@ export function useChatCompose({
     ) {
       setText("");
       void chat.stop();
+      return;
+    }
+    // The number a choice carries on the card answers the question instead of taking its place.
+    const numbered = files.length || quotes.length || how ? null : numberedAnswer(chat.asks, words);
+    if (numbered) {
+      const { ask, question, answer } = numbered;
+      const refused = () => {
+        failed(t("chat.sendFailed"));
+        restore();
+      };
+      setText("");
+      chat
+        .respond(
+          ask,
+          { kind: "question", answers: { [question.id]: answer } },
+          { kind: "question", answers: [answer] },
+        )
+        .then((taken) => (taken === false ? refused() : undefined), refused);
       return;
     }
     if (onHold) {

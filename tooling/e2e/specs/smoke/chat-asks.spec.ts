@@ -115,6 +115,27 @@ test("a question offers its choices with the Bot's suggestion; one choice answer
   });
 });
 
+test("the number a choice carries, sent as a message, answers the question; Up brings that message back", async ({
+  page,
+}) => {
+  await settleChat(page, fixtures.bora);
+  const asked = `Pick a cover by number ${Date.now()} [[scenario: question]]`;
+  await say(page, asked);
+  const choices = card(page).getByRole("radio");
+  await expect(choices).toHaveCount(3, { timeout: 60_000 });
+  await expect(choices.nth(2)).toContainText("3");
+  await say(page, "3");
+  await expect(
+    log(page).locator("article").filter({ hasText: "You picked: Moss." }).last(),
+  ).toBeVisible({ timeout: 60_000 });
+
+  // The number was an answer, so the question's own message is the last one sent.
+  await composer(page).press("ArrowUp");
+  await expect(composer(page)).toContainText(asked);
+  await composer(page).press("ArrowDown");
+  await expect(composer(page)).toHaveText("");
+});
+
 test("several questions arrive one after another, multiple choice and free text included", async ({
   page,
   capture,

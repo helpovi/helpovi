@@ -60,6 +60,34 @@ export function questionsReady(questions: AskQuestion[], answers: Record<string,
   return questions.every((question) => (answers[question.id] ?? "").trim().length > 0);
 }
 
+/**
+ * The one question of a card whose choices a person can answer by number from the message box; null
+ * where a number could mean something else: several questions, none to pick, or choices with figures.
+ */
+export function numberedQuestion(ask: Ask): AskQuestion | null {
+  const [question, another] = ask.kind === "question" ? ask.questions : [];
+  if (!question || another || question.choices.length === 0) return null;
+  return question.choices.some((choice) => /\p{N}/u.test(choice)) ? null : question;
+}
+
+/** The answer a message such as "2", or "1, 3" where several may be picked, gives the open question. */
+export function numberedAnswer(
+  asks: readonly Ask[],
+  message: string,
+): { ask: Ask; question: AskQuestion; answer: string } | null {
+  const [ask, another] = asks.filter(({ kind }) => kind === "question");
+  const question = ask && !another ? numberedQuestion(ask) : null;
+  if (!ask || !question || !/^\d+(?:[\s,]+\d+)*$/.test(message.trim())) return null;
+  const picked = new Set((message.match(/\d+/g) ?? []).map((digits) => Number(digits) - 1));
+  if (picked.size > 1 && !question.multiple) return null;
+  if ([...picked].some((index) => question.choices[index] === undefined)) return null;
+  return {
+    ask,
+    question,
+    answer: question.choices.filter((_, index) => picked.has(index)).join(", "),
+  };
+}
+
 /** Toggles one choice of a multiple-choice question; the answer is the picked choices in order. */
 export function toggleChoice(question: AskQuestion, answer: string, choice: string): string {
   const picked = new Set(answer ? answer.split(", ") : []);

@@ -155,6 +155,7 @@ export const TurnView = memo(function TurnView({
                   hue={ctx.hue}
                   botName={ctx.botName}
                   topic={ctx.topic}
+                  numbered
                   onRespond={(answer, given) => ctx.onRespond(group.id, answer, given)}
                   {...(ctx.onStopAsking ? { onStopAsking: ctx.onStopAsking } : {})}
                 />

@@ -181,6 +181,11 @@ test("naming nobody asks all three, each as itself; @ asks one, and its steps st
     "data-speaker",
     fixtures.ada,
   );
+  // Up in the empty box brings the message back with the Bot it names, and Down clears it.
+  await composer(page).press("ArrowUp");
+  await expectWritten(composer(page), /^@\S+ tidy the notes/);
+  await composer(page).press("ArrowDown");
+  await expect(composer(page)).toHaveText("");
   const steps = adaSection.locator("button[aria-expanded]").last();
   await expect(steps).toBeVisible({ timeout: 30_000 });
   // The stored reply replaces the live one once it is saved, and with it the button in focus.

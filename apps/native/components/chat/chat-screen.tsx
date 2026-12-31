@@ -661,6 +661,7 @@ export function ChatScreen({
           hue={hue}
           botName={name}
           topic={topic}
+          numbered
           onRespond={(answer, receipt) => respond(ask.id, answer, receipt)}
         />
       ))}

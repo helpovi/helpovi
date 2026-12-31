@@ -51,6 +51,7 @@ import { Keys } from "@/components/palette/keys";
 import { useFinePointer } from "@/components/palette/state";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@/components/shell/menu";
 import { RichField, type RichFieldHandle } from "@/components/rich-field/rich-field";
+import { useRecall } from "@/components/rich-field/use-recall";
 import { usePageHold } from "@/lib/page-hold";
 
 import { useAtList } from "./at-list";
@@ -120,6 +121,8 @@ export interface ComposerProps {
   suggestion?: string | null;
   draft: string;
   onDraft: (value: string) => void;
+  /** What the person sent here before, newest first: Up in the empty field brings it back. */
+  sent?: readonly string[];
   /** The passages the message quotes, over the field; with any, an empty field can be sent. */
   quotes?: ReactNode;
   busy: boolean;
@@ -303,6 +306,8 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
     onThing: (thing) => onThing?.(thing),
   });
 
+  const recall = useRecall({ sent: props.sent, text: draft, off: editing, onRecall: setText });
+
   const takeFiles = () => {
     for (const { key } of files) remove(key);
     return files.map(({ file }) => file);
@@ -334,7 +339,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.nativeEvent.isComposing || naming.onKey(event)) return;
+    if (event.nativeEvent.isComposing || recall.onKey(event) || naming.onKey(event)) return;
     if (paletteOpen) {
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
@@ -394,9 +399,13 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
       value={draft}
       onChange={(text, caret) => {
         onDraft(text);
+        recall.onCaret(caret);
         naming.onType(caret);
       }}
-      onCaret={naming.onCaret}
+      onCaret={(caret) => {
+        recall.onCaret(caret);
+        naming.onCaret(caret);
+      }}
       onBlur={naming.onBlur}
       onKeyDown={onKeyDown}
       onPaste={({ files: pasted, text }) => {

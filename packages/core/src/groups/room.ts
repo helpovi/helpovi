@@ -18,6 +18,7 @@ import {
 } from "../chat.ts";
 import { timeline, type TimelineEntry, type TurnGroup } from "../chat/timeline.ts";
 import { needsTimeHeader } from "../chat/times.ts";
+import { sentWords } from "../chat/recall.ts";
 import type { MemberLive } from "./lines.ts";
 import { visibleText } from "./lines.ts";
 import { toNames, type Mentionable } from "./mentions.ts";
@@ -373,6 +374,14 @@ function liveTurns(chat: ChatState, members: readonly Mentionable[]): TurnEntry[
     return [{ ...entry, groups }];
   });
 }
+
+/** The words the reader (`me`, by id) sent in a group, newest first. */
+export const sentInRoom = (entries: readonly RoomEntry[], me: string | null): string[] =>
+  sentWords(
+    entries.flatMap((entry) =>
+      entry.kind === "person" && (entry.from === null || entry.from.id === me) ? [entry.text] : [],
+    ),
+  );
 
 /**
  * What a group screen shows, top to bottom: time headers, the person's messages, routine posts,

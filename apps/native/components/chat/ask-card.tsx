@@ -6,6 +6,7 @@ import {
   approvalReason,
   askNeed,
   foldedReason,
+  numberedQuestion,
   PREVIEW_LINES,
   questionsReady,
   readableAnswer,
@@ -92,6 +93,7 @@ export function AskCard({
   meta,
   topic,
   reopened,
+  numbered = false,
   onRespond,
   onStopAsking,
 }: {
@@ -105,6 +107,8 @@ export function AskCard({
   topic?: string | null | undefined;
   /** The Bot went on without the answer, which it still takes. */
   reopened?: boolean;
+  /** Stands over a message box, which takes a choice by the number it then carries. */
+  numbered?: boolean;
   onRespond: RespondToAsk;
   /** Offered on an approval when this chat's ask-first state is known and can be switched. */
   onStopAsking?: () => void;
@@ -135,6 +139,7 @@ export function AskCard({
             ask={ask}
             botName={botName}
             place={topic === undefined ? undefined : askPlace(ask, botId, topic, reopened)}
+            numbered={numbered && numberedQuestion(ask) !== null}
             onRespond={onRespond}
             onStopAsking={onStopAsking}
           />
@@ -153,6 +158,7 @@ export function AskBody({
   ask,
   botName,
   place,
+  numbered = false,
   onRespond,
   onStopAsking,
 }: {
@@ -160,6 +166,7 @@ export function AskBody({
   botName: string;
   /** Where an answer begun here is kept until it is sent. */
   place?: AnswerPlace | undefined;
+  numbered?: boolean;
   onRespond: RespondToAsk;
   onStopAsking?: () => void;
 }) {
@@ -182,6 +189,7 @@ export function AskBody({
         botName={botName}
         busy={busy}
         place={place}
+        numbered={numbered}
         onSend={(values) =>
           answer(
             "send",
@@ -371,6 +379,8 @@ interface QuestionsFormProps {
   busy: string | null;
   /** Where an answer begun here is kept until it is sent. */
   place: AnswerPlace | undefined;
+  /** The choices carry the numbers a message can answer with. */
+  numbered?: boolean;
   onSend: (values: string[]) => Promise<boolean>;
   onSkip?: () => Promise<boolean>;
 }
@@ -390,6 +400,7 @@ export function QuestionsForm({
   botName,
   busy,
   place,
+  numbered = false,
   onSend,
   onSkip,
 }: QuestionsFormProps) {
@@ -460,6 +471,7 @@ export function QuestionsForm({
             value={answers[question.id] ?? ""}
             other={other[question.id] ?? question.choices.length === 0}
             disabled={busy !== null}
+            numbered={numbered}
             files={given.of(question.id)}
             onOther={(value) => {
               setOther((all) => ({ ...all, [question.id]: value }));
@@ -504,6 +516,7 @@ function QuestionField({
   value,
   other,
   disabled,
+  numbered = false,
   answered = false,
   files,
   onOther,
@@ -515,6 +528,7 @@ function QuestionField({
   value: string;
   other: boolean;
   disabled: boolean;
+  numbered?: boolean;
   /** Shown on an answered card: the picked choice stays, and nothing more can be written. */
   answered?: boolean;
   /** The files given with the person's own words; an answered card takes none. */
@@ -561,6 +575,11 @@ function QuestionField({
                   on ? "border-ink bg-elevated" : "border-transparent bg-fill-2"
                 }`}
               >
+                {numbered ? (
+                  <Text size="footnote" tone="ink-2" className="min-w-4">
+                    {String(index + 1)}
+                  </Text>
+                ) : null}
                 <View className="flex-1 items-start gap-1 py-3">
                   <Text>{choice}</Text>
                   {suggested ? <AskTag label={suggests} /> : null}

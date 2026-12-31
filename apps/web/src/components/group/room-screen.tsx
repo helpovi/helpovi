@@ -4,6 +4,7 @@ import { GROUP_MAX_FILES } from "@helpovi/api/schemas/group-limits";
 import {
   checkGroupFiles,
   firstNewRow,
+  sentInRoom,
   groupDraftKey,
   outgoingText,
   roomReplies,
@@ -132,6 +133,7 @@ export function RoomScreen({
   });
   const { room, name, audience, members, labelled, entries, working, submit, onStop } = view;
   const { rows } = view;
+  const sent = useMemo(() => sentInRoom(entries, self.id), [entries, self.id]);
   const since = useNewSince(client, groupView(groupId));
   const firstNew = useMemo(
     () => (since === null ? null : firstNewRow(rows, room.items, since, self.id)),
@@ -450,6 +452,7 @@ export function RoomScreen({
             machines={machines}
             draft={draft}
             onDraft={setDraft}
+            sent={sent}
             quotes={quoting.strip}
             working={working}
             {...(view.sendTo ? { sendTo: view.sendTo } : {})}

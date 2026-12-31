@@ -9,6 +9,7 @@ import {
   findIn,
   lastSentHere,
   lastUserRow,
+  sentInChat,
   looseAsks,
   looseConnections,
   MAX_ATTACHMENTS,
@@ -402,6 +403,7 @@ export function ChatScreen({
   const memorySaid = memoryLine !== null && chat.memory.since !== null;
 
   const editableRow = useMemo(() => lastUserRow(entries), [entries]);
+  const sent = useMemo(() => sentInChat(entries, reader), [entries, reader]);
 
   // Long chats draw a window near the end; "Earlier" widens it, then reads older pages. The window
   // keeps the entry it starts at, so a message arriving at the end never drops one above the reader.
@@ -1007,6 +1009,7 @@ export function ChatScreen({
                   hue={hue}
                   botName={name}
                   topic={topic}
+                  numbered
                   onRespond={(answer, receipt) => respond(ask.id, answer, receipt)}
                 />
               ))}
@@ -1137,6 +1140,7 @@ export function ChatScreen({
               suggestion={chat.asks.length > 0 || !suggestNext.on ? null : chat.suggestion}
               draft={draft}
               onDraft={setDraft}
+              sent={sent}
               quotes={quoting.strip}
               topic={topic}
               onThing={quoting.name}

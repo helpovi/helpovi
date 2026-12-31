@@ -64,6 +64,7 @@ import { useShownScreen } from "@/components/chat/shown-screen";
 import { Menu, MenuContent, MenuTrigger } from "@/components/shell/menu";
 
 import { RichField, type RichFieldHandle } from "@/components/rich-field/rich-field";
+import { useRecall } from "@/components/rich-field/use-recall";
 
 /** The reserved word Hermes reads as the whole group, in every language. */
 
@@ -94,6 +95,8 @@ export const RoomComposer = forwardRef<
     machines: ReadonlyMap<string, MachineText>;
     draft: string;
     onDraft: (value: string) => void;
+    /** What the person sent here before, newest first: Up in the empty field brings it back. */
+    sent: readonly string[];
     /** The passages the message quotes, over the field; with any, an empty field can be sent. */
     quotes?: ReactNode;
     /** The group works: the rim light runs and an empty field offers Stop. */
@@ -121,6 +124,7 @@ export const RoomComposer = forwardRef<
     machines,
     draft,
     onDraft,
+    sent,
     quotes,
     working,
     sendTo,
@@ -181,6 +185,8 @@ export const RoomComposer = forwardRef<
     });
   };
 
+  const recall = useRecall({ sent, text: draft, onRecall: (text) => place(text, text.length) });
+
   const addFiles = (files: readonly File[]) => {
     if (preparing) return;
     picked.add(
@@ -221,7 +227,7 @@ export const RoomComposer = forwardRef<
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.nativeEvent.isComposing) return;
+    if (event.nativeEvent.isComposing || recall.onKey(event)) return;
     if (open) {
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
@@ -267,10 +273,14 @@ export const RoomComposer = forwardRef<
       value={draft}
       onChange={(text, at) => {
         onDraft(text);
+        recall.onCaret(at);
         setCaret(at);
         setClosedAt(null);
       }}
-      onCaret={setCaret}
+      onCaret={(at) => {
+        recall.onCaret(at);
+        setCaret(at);
+      }}
       onKeyDown={onKeyDown}
       onPaste={({ files, text }) => {
         if (files.length) addFiles(files);

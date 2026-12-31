@@ -258,6 +258,8 @@ export const palette: Catalog["palette"] = {
       close: "Kapat",
       send: "Gönder",
       newLine: "Yeni satır",
+      recall: "Kutu boşken: önceki mesajların",
+      answer: "Soruyu numarayla cevapla",
       slash: "Komutlar",
       find: "Sohbette bul",
       findPrevious: "Önceki eşleşme",
