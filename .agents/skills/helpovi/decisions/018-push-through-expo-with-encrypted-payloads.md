@@ -12,7 +12,6 @@ A notification to an app distributed through the stores can only be sent with th
 ## Decision
 
 - Device registration belongs to a company session. Resolve the company Bot and conversation before checking presence or grouping alerts. A second Hermes home shares the employer's device policy and never receives device credentials.
-
 - Browsers, the PWA and Android receive Web Push (VAPID, RFC 8291) directly from the Helpovi server, signed with the installation's own key. On Android the message travels through Google Play services with no Firebase project and no relay. Whether that holds is proven before the rest of the phone's notifications are built. If it does not, choose between a connection an Android foreground service keeps open and a Firebase project, and amend this record.
 - The desktop shell uses Electron's native notifications.
 - An iPhone or iPad gets the same Web Push through **Helpovi's relay** ([apps/relay](../../../../apps/relay)), because only Apple's service (APNs) wakes a closed app and its key belongs to the publisher and cannot be given to installations. To a company's server the relay is one more Web Push service: the phone makes the keys, signs up at the relay for one server's public key and gives its server the address it gets. The server encrypts and signs as for a browser. The relay checks the signature, puts the encrypted note into an APNs message with a general text around it and forgets it.
@@ -43,9 +42,7 @@ A notification to an app distributed through the stores can only be sent with th
 
 Calls are built in [push/calls.ts](../../../../packages/api/src/push/calls.ts), with their rules in [push/call-rules.ts](../../../../packages/api/src/push/call-rules.ts). Hermes and its plugin catalog offer only calls to phone numbers.
 
-The existing push path still needs distinct Bot bindings for same-named profiles.
-
-Web Push exists for browsers, the installed web app and Android: [the sender](../../../../packages/api/src/push/web-push.ts), [its rules](../../../../packages/api/src/push/notifier.ts) and [the device records](../../../../packages/db/src/schema/notifications.ts). An Android phone is a device record like a browser's.
+Web Push exists for browsers, the installed web app and Android: [the sender](../../../../packages/api/src/push/web-push.ts), [its rules](../../../../packages/api/src/push/notifier.ts) and [the device records](../../../../packages/db/src/schema/notifications.ts). Presence, grouping and links use the company Bot ID, so two Bots whose profiles share a name stay apart. An Android phone is a device record like a browser's.
 
 On Android the module [modules/push](../../../../apps/native/modules/push/index.ts) signs up with Google Play services through UnifiedPush's embedded distributor (Apache-2.0). Its source sends the installation's public VAPID key as the sender and no project id, app id or API key, so the source needs no Firebase project. No real push has been delivered to a phone, so the decision's proof is still open. The module decrypts and shows a note in Kotlin while the app is closed. A button starts the app's JavaScript without a screen, which answers with the person's session, and the payload carries no token. A config plugin takes the Firebase receivers of `expo-notifications` out of the manifest, because they would hear the same pushes.
 
@@ -59,7 +56,7 @@ The alarm is [alarms.ts](../../../../apps/relay/src/alarms.ts) at the relay and 
 
 Verify that presence in one chat cannot suppress a namesake's alert. A stale notification must not open another Bot or company.
 
-An encrypted notification shows readable text on a locked iPhone and Android phone, and its action button works while the app is closed (plan section 7). The payload a push service receives carries no readable content. A removed device stops receiving. Sending a real notification needs explicit authorization.
+An encrypted notification shows readable text on a locked iPhone and Android phone, and its action button works while the app is closed. The payload a push service receives carries no readable content. A removed device stops receiving. Sending a real notification needs explicit authorization.
 
 ## Revisit conditions
 

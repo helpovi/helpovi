@@ -7,7 +7,7 @@
 
 ## Context
 
-A Bot's browser runs on the computer that serves Helpovi. A person who wants to work in a browser beside a Bot can do it there, over a stream, or in a browser on their own computer. The two differ in delay and in what a site sees. People connect from other countries, so the delay counts.
+A Bot's browser runs on the workspace's computer that runs the Bot: the one that serves Helpovi, or a paired one ([ADR-031](031-bots-work-only-on-the-workspaces-computers.md)). A person who wants to work in a browser beside a Bot can do it there, over a stream, or in a browser on their own computer. The two differ in delay and in what a site sees. People connect from other countries, so the delay counts.
 
 Baseline: a Bot's computer screen on a Linux host is shown to a person and can be taken over. No browser of Helpovi runs on a person's computer.
 

@@ -13,7 +13,6 @@ Owners and team members who work at a computer want Helpovi as an app: visible i
 
 - A local installation can serve several workspaces. Keep a window and session per workspace address. The local installation shortcut opens the first workspace over loopback. Keep its saved HTTPS address for the next launch. Store only an origin when opening a workspace, never its first owner code.
 - A window, session partition, and sign-in belong to a company. Enrolled Hermes roots are resources inside that company. The shell selects a company first and resolves a notification target within it.
-
 - The desktop app is an Electron shell in `apps/desktop` that wraps the Helpovi web app. Pages stay in `apps/web`; the shell adds the tray icon with the waiting count, a global shortcut for quick chat, native notifications and automatic updates. It runs nothing for a Bot: Bots work only on the workspace's computers ([ADR-031](031-bots-work-only-on-the-workspaces-computers.md)).
 - Its windows are clients of the Helpovi API like web and native; they never talk to Hermes, and the app never embeds a Hermes interface.
 - Its main process installs and manages the Helpovi on its own computer through the installer package (`packages/installer`), the same flows the `helpovi` command runs, with the `helpovi` package the app carries. It reaches Hermes only through the installer, which runs Hermes's own commands (its installer, `hermes pm`, `hermes plugins`, `hermes gateway install`); it never opens a gateway connection.
@@ -31,9 +30,7 @@ Owners and team members who work at a computer want Helpovi as an app: visible i
 
 ## Implementation and evidence
 
-The company switcher exists. Cross-home navigation through it remains unverified.
-
-Implemented in `apps/desktop` (Electron 45, electron-builder for packaging): the shell opens each company's Helpovi the person added, one window and one session partition per company ([ADR-005](005-self-hosted-installation-per-company.md)), with the tray, badge, notes, quick chat and `helpovi://` links across them; its main process runs the installer for the Helpovi on its own computer; it updates itself through electron-updater from the public GitHub repository `helpovi/helpovi` and, on the person's one click, restarts into the new version and updates the Helpovi on its own computer with it. Evidence on Linux is unit tests and `pnpm smoke --config desktop.config.ts` on a headless compositor; on macOS (Apple silicon) the installed app has installed the Helpovi on its own computer and opens it. Windows has no run. The window loads the web app's own origin. The [desktop architecture](../references/desktop/architecture.md) records the Linux findings for plan S18 and what is open.
+Implemented in `apps/desktop` (Electron 45, electron-builder for packaging): the shell opens each company's Helpovi the person added, one window and one session partition per company ([ADR-005](005-self-hosted-installation-per-company.md)), with the tray, badge, notes, quick chat and `helpovi://` links across them; its main process runs the installer for the Helpovi on its own computer; it updates itself through electron-updater from the public GitHub repository `helpovi/helpovi` and, on the person's one click, switches the Helpovi on its own computer to the new version and then restarts into it. Evidence on Linux is unit tests and `pnpm smoke --config desktop.config.ts` on a headless compositor; on macOS (Apple silicon) the installed app has installed the Helpovi on its own computer and opens it. Windows has no run. Navigation between Bots of different Hermes homes after switching companies is unverified. The window loads the web app's own origin. The [desktop architecture](../references/desktop/architecture.md) records the Linux findings and what is open.
 
 ## Verification
 
@@ -43,4 +40,4 @@ On Linux, macOS and Windows the installed shell shows the signed-in web app, upd
 
 ## Revisit conditions
 
-Revisit if S18 shows Electron cannot provide notifications, tray or updates on Linux acceptably, or if the PWA gains the missing system features on all three systems.
+Revisit if Electron proves unable to provide notifications, tray or updates on Linux acceptably, or if the PWA gains the missing system features on all three systems.

@@ -32,7 +32,7 @@ Owners talk to their Bots mostly from a phone, and a feature is done only when i
 
 ## Implementation and evidence
 
-[apps/native](../../../../apps/native/package.json) is the Expo app with Uniwind ([metro.config.js](../../../../apps/native/metro.config.js)), expo-router and the oRPC client. Its first screen finds a workspace on core, i18n and tokens; `packages/ui-native`, Expo UI use and every Swift target are missing. The [native architecture](../references/mobile/architecture.md) lists the gaps and open questions S15 to S17.
+[apps/native](../../../../apps/native/package.json) is the Expo app with Uniwind ([metro.config.js](../../../../apps/native/metro.config.js)), expo-router and the oRPC client, and its pages stand at the addresses they have on the web. [packages/ui-native](../../../../packages/ui-native) holds its controls. Expo UI draws the date and time fields. The notification service extension is the one Swift target; [push-plugin.ts](../../../../apps/native/scripts/push-plugin.ts) adds it to the generated iOS project. The watch app, the share extension, App Intents and widgets are not built. The [native architecture](../references/mobile/architecture.md) lists the known limits and what is planned.
 
 ## Verification
 
