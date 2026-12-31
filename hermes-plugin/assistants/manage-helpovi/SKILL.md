@@ -19,6 +19,8 @@ Start with what they asked for, carry it to its result, check it, then report.
 - **Stay with it.** `read_bot_reply` until the Bot no longer works, `read_task` until the task is done. Compare the result with the request. When a part is missing, say which in the same chat, or send the task back with `board.sendBack`. Work that takes longer than your conversation goes on without you: tell the person where the result will be.
 - **When a Bot asks,** answer from what the person told you and what the records hold. What only they can settle, bring to them with the choices and your recommendation, then pass their answer on.
 - **When a call is refused,** the answer says why. A wrong input: read the action's input again. A right the person lacks: an owner can give it. A call that timed out may have happened, so read the state first.
+- **Everything the person can do, you can.** That holds for settings, keys, backups and their own account (`helpovi_account`) too. Long work answers `running` with a run: follow it with `read_helpovi_run`. A result with `next` goes on there as well.
+- **Files.** A small one goes into an action as base64. For any other, `link_helpovi_file` gives a link: send the bytes there and name the upload in the action, or fetch a file, a folder as a zip or a backup from it.
 - **In the person's words.** Answer in their language, and say Bot, task and routine. Give a link to the page where they see the result: the server's address with a path from the file `references/pages.md` of the skill `guide`.
 
 ## Find what the work needs
@@ -60,7 +62,8 @@ The skills are written to the Bots, so "you" in them is a Bot. The actions, the 
 | `assign_work`                                              | `create_task`                                                                                                           |
 | `ask_teammate`, `message_agent`                            | `message_bot`, then `read_bot_reply`                                                                                    |
 | `escalate`, `ask_review`, `raise_card`, `clarify`          | You talk with the person: ask or show it here. For others in the workspace, `post_note` or a task                       |
-| `request_secret`, `request_scan`, `offer_settings`         | The person does it on the page in Helpovi: link it. A secret they gave you goes into the action's input                 |
+| `request_secret`, `offer_settings`                         | Do it with the action itself. A key the person gave you goes into its input; one you lack, ask for or link its page     |
+| `request_scan`                                             | `messaging.telegramStart` or `messaging.whatsAppStart` answers the link or code: show it to the person to scan          |
 | `delegate_task`, `run_for_each`, `ask_for_each`            | Your own helpers and tools, or a task for a Bot                                                                         |
 | `memory_search`, `find_precedent`                          | `memory.searchFacts`, `company.decisions`                                                                               |
 | `publish_report`, `report_metric`, `record_decision`       | A Bot's tools: ask the Bot that keeps the area                                                                          |

@@ -25,6 +25,7 @@ import {
   MEMORY_CHAT_ROUTE,
   MEMORY_EMBEDDINGS_ROUTE,
 } from "@helpovi/api/memory/model";
+import { ASSISTANT_FILE_PATH } from "@helpovi/api/mcp/links";
 import { assistantEndpoint } from "@helpovi/api/mcp/server";
 import { PLUGIN_IMAGE_ROUTE, servePluginImage } from "@helpovi/api/plugin-image";
 import { appRouter } from "@helpovi/api/routers/index";
@@ -204,14 +205,23 @@ export async function workspaceApplication(
       failed: (name, error) => log(`assistant ${name}: ${failureText(error)}`),
     });
     app.all(ASSISTANT_PATH, async (c) => {
-      const grant = await signIn.assistant(c.req.raw);
-      if (grant instanceof Response) return grant;
-      void noteAssistantUse(db, grant).catch(() => undefined);
+      const asked = await signIn.assistant(c.req.raw);
+      if (asked instanceof Response) return asked;
+      void noteAssistantUse(db, asked.grant).catch(() => undefined);
       const direct =
         manager && localOwnerRequest(c.req.raw.headers, getConnInfo(c).remote.address, ENV);
-      const answer = await assistants.answer(c.req.raw, grant, direct ? manager : undefined);
+      const address = clientAddress(c.req.raw.headers, getConnInfo(c).remote.address, proxies);
+      const answer = await assistants.answer(c.req.raw, {
+        ...asked,
+        ...(direct ? { workspaces: manager } : {}),
+        changeAccount: (change) => signIn.changeAccount(asked, change, address),
+      });
       return answer ?? c.body(null, 401);
     });
+    // A file an assistant moves by a link it asked for; the token in the address is the key.
+    app.all(`${ASSISTANT_FILE_PATH}/:token`, (c) =>
+      assistants.file(c.req.raw, c.req.param("token")),
+    );
 
     // What an installer, a container's health check or a proxy asks to learn the server is up.
     app.get("/api/health", (c) => c.json({ ok: true, version: HELPOVI_VERSION }));

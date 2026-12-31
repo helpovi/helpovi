@@ -5,11 +5,12 @@ import * as schema from "@helpovi/db/schema/auth";
 import { betterAuth } from "better-auth";
 
 import { accessRules } from "./access";
-import type { AssistantGrant } from "./assistant-grants";
+import { changeAccount, type AccountAnswer, type AccountChange } from "./assistant-account";
 import {
   assistantAccess,
   assistantGate,
   isAssistantDiscovery,
+  type AssistantCall,
   UNUSED_ASSISTANT_PATHS,
 } from "./assistants";
 import { desktopSignIn } from "./desktop";
@@ -144,7 +145,13 @@ export interface SignIn {
    * The grant a request to the MCP endpoint carries (ADR-034), or the answer that refuses it. A
    * grant is read here and nowhere else: no other route takes an assistant's token for a sign-in.
    */
-  assistant(request: Request): Promise<AssistantGrant | Response>;
+  assistant(request: Request): Promise<AssistantCall | Response>;
+  /** Changes the account of the person a call acts for, from the caller's `address`. */
+  changeAccount(
+    call: AssistantCall,
+    change: AccountChange,
+    address: string,
+  ): Promise<AccountAnswer>;
 }
 
 /**
@@ -168,15 +175,20 @@ export function createSignIn(env: AuthConfig, database: Database): SignIn {
       ? new Request(new URL(url.pathname + url.search, origin), request)
       : request;
   };
+  const handler: SignIn["handler"] = (request, address, reached = "") => {
+    const asked = atItsAddress(request);
+    asked.headers.set(CLIENT_ADDRESS, address);
+    asked.headers.set(REACHED_ADDRESS, reached);
+    return authFor(asked.headers).handler(asked);
+  };
   return {
-    handler: (request, address, reached = "") => {
-      const asked = atItsAddress(request);
-      asked.headers.set(CLIENT_ADDRESS, address);
-      asked.headers.set(REACHED_ADDRESS, reached);
-      return authFor(asked.headers).handler(asked);
-    },
+    handler,
     getSession: (headers) => authFor(headers).api.getSession({ headers }),
     answers: isAssistantDiscovery,
     assistant: assistantGate(env, database, async () => secure.api.getJwks()),
+    changeAccount: (call, change, address) =>
+      changeAccount(database, env.BETTER_AUTH_SECRET, call, change, (request) =>
+        handler(request, address),
+      ),
   };
 }

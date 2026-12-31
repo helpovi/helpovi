@@ -249,13 +249,20 @@ export function isAsyncIterable(value: unknown): value is AsyncIterable<unknown>
   return typeof value === "object" && value !== null && Symbol.asyncIterator in value;
 }
 
-/** Reads a stream of progress to its end, or until the run's time is up, keeping its last events. */
-export async function drain(stream: AsyncIterable<unknown>, signal: AbortSignal) {
-  const events: unknown[] = [];
+/**
+ * Reads a stream of progress to its end, or until the run's time is up, keeping its last events.
+ * They gather in `events`, which a caller may read meanwhile.
+ */
+export async function drain(
+  stream: AsyncIterable<unknown>,
+  signal: AbortSignal,
+  events: unknown[] = [],
+  kept = EVENTS_KEPT,
+) {
   try {
     for await (const event of stream) {
       events.push(event);
-      if (events.length > EVENTS_KEPT) events.shift();
+      if (events.length > kept) events.shift();
       if (signal.aborted) break;
     }
   } catch (error) {

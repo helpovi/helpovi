@@ -32,6 +32,7 @@ test("the log keeps no key an address carries", () => {
     loggedAddress("--> GET /api/templates/k3y 200 2ms"),
     "--> GET /api/templates/* 200 2ms",
   );
+  assert.equal(loggedAddress("<-- PUT /assistant-files/k3y"), "<-- PUT /assistant-files/*");
   assert.equal(
     loggedAddress("<-- GET /app-frame/v1/k3y/a.js?t=k3y"),
     "<-- GET /app-frame/v1/*/a.js",

@@ -1,37 +1,51 @@
 import { randomUUID } from "node:crypto";
 
 import type { Session } from "@helpovi/auth";
-import type { AssistantGrant } from "@helpovi/auth/assistant-grants";
+import {
+  accountChangeSchema,
+  accountOf,
+  type AccountAnswer,
+  type AccountChange,
+} from "@helpovi/auth/assistant-account";
+import { standingGrant, type AssistantGrant } from "@helpovi/auth/assistant-grants";
+import type { AssistantCall } from "@helpovi/auth/assistants";
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { call } from "@orpc/server";
 import { z } from "zod";
 
-import { currentPerson } from "../access/access";
-import { clipped } from "../action-catalog";
+import { accessFor, currentPerson } from "../access/access";
+import { serveBackup } from "../backups/files";
+import { serveFolderArchive } from "../files/archive";
+import { serveFolderFile } from "../files/raw";
 import type { Context, Person, ServerContext, WorkspaceManager } from "../context";
 import { appRouter } from "../routers";
 import { boardColumnSchema, createCardInputSchema } from "../schemas/board";
-import { botIdSchema } from "../schemas/bots";
+import { archiveInputSchema, folderPathSchema } from "../schemas/files";
+import { BOT_FILE_MAX_BYTES, botIdSchema } from "../schemas/bots";
 import { cardIdSchema } from "../schemas/hub";
 import { topicIdSchema } from "../schemas/topics";
 import { HELPOVI_VERSION } from "../version";
 import {
-  FILE_MAX,
   findAssistantActions,
   problemFor,
-  RESULT_MAX,
   RUN_MS,
   runAssistantAction,
-  type AssistantRun,
+  type RunPlace,
 } from "./actions";
+import { ASSISTANT_FILE_PATH, AssistantLinks, LINK_MINUTES, servedBlob } from "./links";
+import { AssistantRuns, type AssistantRun } from "./runs";
 import { ENTRY_SKILL, GUIDE_SKILL, skillLibrary, type SkillLibrary } from "./skills";
 
 // Helpovi's MCP server for outside assistants (ADR-034; rung 5: Hermes is an MCP client for its
 // Bots and serves no MCP for a company's records). Every tool is a thin call of the procedures the
 // apps use, as the person who agreed, so the procedures' own policies decide each call.
 
-/** The most a request to the endpoint may carry: one file of `FILE_MAX` as base64, and its call. */
-export const ASSISTANT_BODY = Math.ceil((FILE_MAX * 4) / 3) + 1024 * 1024;
+/** The largest file a person sends in the apps, by whether they are an owner. */
+const fileMost = (owner: boolean) => (owner ? BOT_FILE_MAX_BYTES : 32 * 1024 * 1024);
+/** The most a request to the endpoint may carry: that file as base64, and its call. */
+const bodyMost = (owner: boolean) => Math.ceil((fileMost(owner) * 4) / 3) + 1024 * 1024;
+/** The most of one text of a skill, in characters. */
+const TEXT_MAX = 120_000;
 
 /** How long `read_bot_reply` waits at most, under the time a call may take. */
 const REPLY_WAIT_MAX = 40;
@@ -48,7 +62,8 @@ How to work:
 2. list_bots shows every Bot with what it keeps. Give work straight to the Bot that is responsible for it, with no other Bot between: message_bot for a question or a short request, create_task for work that should be followed to a result.
 3. message_bot answers at once with an id. read_bot_reply waits a short while for the reply. While it says the Bot still works, call it again; do not send the message again.
 4. list_tasks and read_task follow tasks. list_waiting shows what waits for the person. post_note writes a comment on a task or a note on the board.
-5. Everything else is an action: find_helpovi_action finds it by words and shows its input, read_helpovi_action runs one that only reads, run_helpovi_action runs any.
+5. Everything else is an action: find_helpovi_action finds it by words and shows its input, read_helpovi_action runs one that only reads, run_helpovi_action runs any. You can do all the person can. A field that holds a key or a code comes as it is: show it only where the work needs it.
+6. An answer with running true goes on in Helpovi, and one with next is longer: read_helpovi_run reads both. link_helpovi_file moves a file in or out by a link. helpovi_account reads and changes the person's name, password, devices and sign-in codes.
 
 Words: a task is a card on the board, given to one Bot. A routine is work a Bot does on a schedule or when something happens. A decision or request is what a Bot brought to a person and waits for.
 
@@ -73,8 +88,7 @@ const refused = (problem: string): ToolAnswer => ({
 const told = (...texts: string[]): ToolAnswer => ({
   content: texts.map((text) => ({
     type: "text",
-    text:
-      text.length > RESULT_MAX ? `${text.slice(0, RESULT_MAX)}\n[cut here: it is longer]` : text,
+    text: text.length > TEXT_MAX ? `${text.slice(0, TEXT_MAX)}\n[cut here: it is longer]` : text,
   })),
 });
 
@@ -136,11 +150,25 @@ interface Options {
 
 type Reach = (name: string) => { context: Context; signal: AbortSignal; path: string[] };
 
+/** One call to the endpoint: who makes it, and what it needs besides the procedures. */
+interface Caller {
+  context: Context;
+  place: RunPlace;
+  /** Whether the person is an owner, whose files may be larger. */
+  owner: boolean;
+  /** The address of a new link that answers `serve`, or takes a file without it. */
+  link: (serve?: (request: Request) => Promise<Response>) => { url: string; token: string };
+  /** The person's rights at the moment a link is opened. */
+  access: () => ReturnType<typeof accessFor>;
+  changeAccount: (change: AccountChange) => Promise<AccountAnswer>;
+}
+
 /**
  * The tools of one request, each running as the person in `context`, and Helpovi's skills; null
  * when the server cannot read them, which stops no other tool.
  */
-function serverFor(context: Context, { failed }: Options, library: SkillLibrary | null): McpServer {
+function serverFor(caller: Caller, { failed }: Options, library: SkillLibrary | null): McpServer {
+  const { context, place } = caller;
   const server = new McpServer(
     { name: "helpovi", title: "Helpovi", version: HELPOVI_VERSION },
     { instructions: INSTRUCTIONS, extensions: library ? [library.extension] : [] },
@@ -169,7 +197,10 @@ function serverFor(context: Context, { failed }: Options, library: SkillLibrary 
   };
   /** The same for work whose result is answered as JSON. */
   const within = (asked: AbortSignal, work: (to: Reach, signal: AbortSignal) => Promise<unknown>) =>
-    answering(asked, async (to, signal) => said(clipped(await work(to, signal), RESULT_MAX)));
+    answering(asked, async (to, signal) => long(await work(to, signal)));
+  /** A result as JSON, its rest kept when it is longer than an answer. */
+  const long = (result: unknown) =>
+    answered(place.runs.whole(place.owner, { ok: true, result, files: [] }));
 
   server.registerTool(
     "open_helpovi_skill",
@@ -207,12 +238,7 @@ function serverFor(context: Context, { failed }: Options, library: SkillLibrary 
               { botId },
               to("abilities.skills"),
             );
-            return said(
-              clipped(
-                listed.map(({ name, description, use }) => ({ name, description, use })),
-                RESULT_MAX,
-              ),
-            );
+            return long(listed.map(({ name, description, use }) => ({ name, description, use })));
           }
           const detail = await call(
             appRouter.abilities.skill,
@@ -296,7 +322,7 @@ function serverFor(context: Context, { failed }: Options, library: SkillLibrary 
     },
     async ({ name, input }, ctx) =>
       answered(
-        await runAssistantAction(context, name, input, {
+        await runAssistantAction(context, name, input, place, {
           reads: true,
           signal: ctx.mcpReq.signal,
           failed,
@@ -315,8 +341,91 @@ function serverFor(context: Context, { failed }: Options, library: SkillLibrary 
     },
     async ({ name, input }, ctx) =>
       answered(
-        await runAssistantAction(context, name, input, { signal: ctx.mcpReq.signal, failed }),
+        await runAssistantAction(context, name, input, place, {
+          signal: ctx.mcpReq.signal,
+          failed,
+        }),
       ),
+  );
+
+  server.registerTool(
+    "read_helpovi_run",
+    {
+      title: "Read a run",
+      description:
+        "Read what an earlier action came to: one that answered running true, waiting a while for its end, or the rest of a long result, from its next on. With stop true it ends work that still runs.",
+      inputSchema: z.object({
+        run: z.string().max(100).describe("The run an answer named."),
+        from: z.number().int().min(0).default(0).describe("Where to read on: the answer's next."),
+        waitSeconds: z.number().int().min(0).max(REPLY_WAIT_MAX).default(REPLY_WAIT),
+        stop: z.boolean().default(false),
+      }),
+      annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+    },
+    async ({ run, from, waitSeconds, stop }) =>
+      answered(await place.runs.read(place.owner, run, { from, ms: waitSeconds * 1000, stop })),
+  );
+
+  server.registerTool(
+    "link_helpovi_file",
+    {
+      title: "Move a file by a link",
+      description: `Get a link that holds ${LINK_MINUTES} minutes and needs no sign-in, so treat it like the file itself. path gives a file of the working folder, paths several entries as one zip, backup a backup kept on the server by its name. With none of them the link takes a file: send its bytes there with PUT, then give upload in place of base64 in an action's file.`,
+      inputSchema: z.object({
+        path: folderPathSchema.min(1).optional(),
+        paths: archiveInputSchema.shape.paths.optional(),
+        backup: z.string().min(1).max(200).optional(),
+      }),
+      annotations: ADDS,
+    },
+    async ({ path, paths, backup }) => {
+      const { hermes, installation } = context;
+      if (path === undefined && !paths && backup === undefined) {
+        const { url, token } = caller.link();
+        return said({
+          url,
+          upload: token,
+          maxBytes: fileMost(caller.owner),
+          minutes: LINK_MINUTES,
+        });
+      }
+      const { url } = caller.link(async (request) => {
+        const access = await caller.access();
+        if (backup !== undefined)
+          return serveBackup(backup, { superadmin: access?.owner === true, installation });
+        const { signal } = request;
+        if (paths)
+          return serveFolderArchive(
+            new Request(request.url, { method: "POST", body: JSON.stringify({ paths }), signal }),
+            { access, hermes },
+          );
+        const address = new URL(request.url);
+        address.search = new URLSearchParams({ path: path ?? "" }).toString();
+        return serveFolderFile(new Request(address, { headers: request.headers, signal }), {
+          access,
+          hermes,
+        });
+      });
+      return said({ url, minutes: LINK_MINUTES });
+    },
+  );
+
+  server.registerTool(
+    "helpovi_account",
+    {
+      title: "The person's own account",
+      description:
+        "Read or change the account of the person you act for. Without change it answers their name, email, signed-in devices, passkeys and whether an authenticator app is asked for. A change sets the name, changes the password with the current one, signs a device out, removes a passkey, or turns the authenticator app's codes on (startCodes, then finishCodes with a code) or off. A new password and signOutOthers end every connected assistant too, you included.",
+      inputSchema: z.object({ change: accountChangeSchema.optional() }),
+      annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+    },
+    ({ change }, ctx) =>
+      answering(ctx.mcpReq.signal, async (to) => {
+        const { session } = to("helpovi_account").context;
+        if (!change) return said(session ? await accountOf(context.db, session.user.id) : null);
+        const answer = await caller.changeAccount(change);
+        return answer.ok ? said(answer.result) : refused(answer.problem);
+      }),
   );
 
   server.registerTool(
@@ -613,51 +722,95 @@ function sessionFor(person: Person, grant: AssistantGrant): Session {
   };
 }
 
+/** What the server gives the endpoint for one call. */
+export interface AssistantRequest extends AssistantCall {
+  workspaces?: WorkspaceManager;
+  changeAccount: (change: AccountChange) => Promise<AccountAnswer>;
+}
+
 /**
  * Answers MCP requests of outside assistants. `answer` serves one request the server already read
- * a standing grant for; null when the person's account is no longer open.
+ * a standing grant for; null when the person's account is no longer open. `file` serves the links
+ * its tools give.
  */
 export function assistantEndpoint(server: ServerContext, options: Options = {}) {
-  const calls = new Map<string, Context>();
-  const handler = createMcpHandler(
-    async ({ authInfo }) => {
-      const key = authInfo?.extra?.call;
-      const context = typeof key === "string" ? calls.get(key) : undefined;
-      if (!context) throw new Error("An MCP request without its caller.");
-      const library = await skillLibrary(server.pluginDir, (problem) =>
-        options.failed?.("skills", new Error(problem)),
-      ).catch((error: unknown) => {
-        options.failed?.("skills", error);
-        return null;
-      });
-      return serverFor(context, options, library);
-    },
-    { maxRequestBodySize: ASSISTANT_BODY, onerror: (error) => options.failed?.("mcp", error) },
-  );
-  return {
-    async answer(
-      request: Request,
-      grant: AssistantGrant,
-      workspaces?: WorkspaceManager,
-    ): Promise<Response | null> {
-      const person = await currentPerson(server, grant.userId);
-      if (!person) return null;
-      const key = randomUUID();
-      calls.set(key, {
+  const calls = new Map<string, Caller>();
+  const runs = new AssistantRuns();
+  const links = new AssistantLinks();
+  const handlerFor = (owner: boolean) =>
+    createMcpHandler(
+      async ({ authInfo }) => {
+        const key = authInfo?.extra?.call;
+        const caller = typeof key === "string" ? calls.get(key) : undefined;
+        if (!caller) throw new Error("An MCP request without its caller.");
+        const library = await skillLibrary(server.pluginDir, (problem) =>
+          options.failed?.("skills", new Error(problem)),
+        ).catch((error: unknown) => {
+          options.failed?.("skills", error);
+          return null;
+        });
+        return serverFor(caller, options, library);
+      },
+      {
+        maxRequestBodySize: bodyMost(owner),
+        onerror: (error) => options.failed?.("mcp", error),
+      },
+    );
+  const handlers = { owner: handlerFor(true), member: handlerFor(false) };
+
+  const callerFor = (person: Person, asked: AssistantRequest): Caller => {
+    const { grant, origin, workspaces, changeAccount } = asked;
+    const { userId, clientId } = grant;
+    const owner = person.superadmin === true;
+    const holder = `${userId}\n${clientId}`;
+    const stands = async () => (await standingGrant(server.db, userId, clientId)) !== null;
+    const link: Caller["link"] = (serve) => {
+      const token = serve
+        ? links.download(holder, stands, serve)
+        : links.upload(holder, stands, fileMost(owner));
+      return { token, url: `${origin}${ASSISTANT_FILE_PATH}/${token}` };
+    };
+    return {
+      context: {
         ...server,
         workspaces,
         session: sessionFor(person, grant),
-        assistant: { clientId: grant.clientId, name: grant.name },
-      });
+        assistant: { clientId, name: grant.name },
+      },
+      place: {
+        runs,
+        owner: holder,
+        sent: (upload) => links.sent(holder, upload),
+        linkTo: (file) => link(servedBlob(file)).url,
+      },
+      owner,
+      link,
+      access: () => accessFor(server, userId),
+      changeAccount,
+    };
+  };
+
+  return {
+    async answer(request: Request, asked: AssistantRequest): Promise<Response | null> {
+      const { grant } = asked;
+      const person = await currentPerson(server, grant.userId);
+      if (!person) return null;
+      const caller = callerFor(person, asked);
+      const key = randomUUID();
+      calls.set(key, caller);
       try {
         // The token stays with the gate that read it; the tools get the caller and nothing else.
-        return await handler.fetch(request, {
+        return await handlers[caller.owner ? "owner" : "member"].fetch(request, {
           authInfo: { token: "", clientId: grant.clientId, scopes: [], extra: { call: key } },
         });
       } finally {
         calls.delete(key);
       }
     },
-    close: () => handler.close(),
+    file: (request: Request, token: string) => links.answer(request, token),
+    async close() {
+      runs.close();
+      await Promise.all([links.close(), handlers.owner.close(), handlers.member.close()]);
+    },
   };
 }

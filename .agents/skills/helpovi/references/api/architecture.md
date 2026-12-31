@@ -48,7 +48,7 @@ A new procedure that takes a secret marks the field and adds its name to `SECRET
 
 ## Outside assistants' calls
 
-An assistant a person connected finds and runs the same procedures through MCP at `/mcp` ([ADR-034](../../decisions/034-outside-assistants-act-as-the-person-who-agreed.md)). [mcp/actions.ts](../../../../../packages/api/src/mcp/actions.ts) builds its catalog and lists the actions it cannot run, each with the reason; [mcp/reads.ts](../../../../../packages/api/src/mcp/reads.ts) lists the ones that only read. A new procedure reaches assistants by itself, as an action that may change something; add it to the reads when it only reads, and to the refusals when it needs a screen, a phone or the person's own device. A call waits 45 seconds, a result is clipped at 60,000 characters and a file is at most 5 MB in base64.
+An assistant a person connected finds and runs the same procedures through MCP at `/mcp` ([ADR-034](../../decisions/034-outside-assistants-act-as-the-person-who-agreed.md)). [mcp/actions.ts](../../../../../packages/api/src/mcp/actions.ts) builds its catalog and lists the two actions that mean nothing without the calling device; [mcp/reads.ts](../../../../../packages/api/src/mcp/reads.ts) lists the ones that only read. A new procedure reaches assistants by itself, as an action that may change something; add it to the reads when it only reads, and to `LIVE` when it is a stream that never ends. A call answers within 45 seconds; longer work goes on and a longer result is read in parts ([mcp/runs.ts](../../../../../packages/api/src/mcp/runs.ts)), and large files move by a link ([mcp/links.ts](../../../../../packages/api/src/mcp/links.ts)). Nothing in a result is hidden from an assistant, fields marked secret included.
 
 ## Procedures
 

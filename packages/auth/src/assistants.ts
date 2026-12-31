@@ -162,6 +162,12 @@ function challenge(error: unknown, resource: string, request: Request): Response
   );
 }
 
+/** What the gate read of a call: the grant and the address of this server it came to. */
+export interface AssistantCall {
+  grant: AssistantGrant;
+  origin: string;
+}
+
 /** Reads the keys access tokens are signed with, as the authorization server publishes them. */
 type SigningKeys = Exclude<Parameters<typeof verifyJwsAccessToken>[1]["jwksFetch"], string>;
 
@@ -177,7 +183,7 @@ export function assistantGate(
   env: AuthConfig,
   database: Database,
   keys: SigningKeys,
-): (request: Request) => Promise<AssistantGrant | Response> {
+): (request: Request) => Promise<AssistantCall | Response> {
   const named = originNamedBy(env);
   const offered = new Set(assistantOriginsFor(env));
   const replays = createInMemoryDpopReplayStore();
@@ -228,7 +234,7 @@ export function assistantGate(
           : null;
       // A grant that ended in Settings, or a closed account, ends here before its token expires.
       if (!grant) throw invalidToken("this assistant is no longer connected");
-      return grant;
+      return { grant, origin };
     } catch (error) {
       return challenge(error, resource, request);
     }

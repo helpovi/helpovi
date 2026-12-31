@@ -25,7 +25,7 @@ A new client always meets the consent page (`/assistant` in the web app). It sho
 
 ### A token is read at the endpoint and nowhere else
 
-A token is a JWT for one address's `/mcp`. `assistantGate` verifies it in process against the server's own keys, for the issuer and audience of the address the call came to, and honours DPoP. No bearer plugin is installed and the OAuth endpoints no assistant needs are disabled, so the token is no session at `/rpc`, a file route, a socket or `/api/auth`. The sign-in endpoints (passkeys, two-factor, new devices) are not reachable through MCP.
+A token is a JWT for one address's `/mcp`. `assistantGate` verifies it in process against the server's own keys, for the issuer and audience of the address the call came to, and honours DPoP. No bearer plugin is installed and the OAuth endpoints no assistant needs are disabled, so the token is no session at `/rpc`, a file route, a socket or `/api/auth`.
 
 ### Every call runs as the person, checked against their present account
 
@@ -38,12 +38,20 @@ The context carries the assistant once (`Context.assistant`). `callerOf` puts it
 [action-catalog.ts](../../../../packages/api/src/action-catalog.ts) owns the catalog both channels read. The Bots' channel keeps its own wording and refusals; the assistants' ([mcp/actions.ts](../../../../packages/api/src/mcp/actions.ts)) differs where an assistant differs:
 
 - The procedures only a signed-in person may call are included, with a session that names the grant.
-- A file goes in and comes out as base64, up to 5 MB each way.
-- A stream that ends is read to its end within the call's limit. One that never ends is refused with the action to read instead.
-- A field marked secret is accepted as input, because the caller acts as the person. A secret in a result is hidden, with the page where the person reads it.
-- A call that depends on a device, a screen or a phone at hand is listed as unreachable with its reason (`NOT_FOR_ASSISTANTS`). A test fails when a procedure is in neither list.
+- A file goes in as base64 or by an upload link, up to what the procedure itself takes. A file in a result is base64 up to 5 MB and a download link above it.
+- A stream that ends is read to its end. One that never ends (`bots.events`, `groups.events`, `live.watch`) is followed for 10 s and answers what came.
+- A field marked secret is accepted as input and shown in a result, the backups' recovery key and a messaging app's code included, because the caller acts as the person who may read it.
+- Two actions stay out, `notifications.register` and `notifications.setProgress` (`NOT_FOR_ASSISTANTS`): they sign up the device that calls, with keys its system made. A test fails when any other procedure is refused.
 
-The tools are `find_helpovi_action`, `read_helpovi_action` (marked read-only) and `run_helpovi_action`, plus a few for the daily loop, each a thin call to existing procedures: `list_bots`, `message_bot`, `read_bot_reply`, `create_task`, `list_tasks`, `read_task`, `list_waiting` and `post_note`. Which actions only read comes from an owned list ([mcp/reads.ts](../../../../packages/api/src/mcp/reads.ts)); an action not on it counts as a write. A call ends within 45 s, a wait for a Bot's reply within 40 s, and a result is cut at 60,000 characters. The server's instructions explain Helpovi's words and say that work goes straight to the Bot responsible for it.
+The tools are `find_helpovi_action`, `read_helpovi_action` (marked read-only) and `run_helpovi_action`, plus a few for the daily loop, each a thin call to existing procedures: `list_bots`, `message_bot`, `read_bot_reply`, `create_task`, `list_tasks`, `read_task`, `list_waiting` and `post_note`. Which actions only read comes from an owned list ([mcp/reads.ts](../../../../packages/api/src/mcp/reads.ts)); an action not on it counts as a write. A call answers within 45 s and a wait for a Bot's reply within 40 s, because clients give up after about a minute. No action is cut off by that. The server's instructions explain Helpovi's words and say that work goes straight to the Bot responsible for it.
+
+### What a call cannot hold goes on beside it
+
+- **Long work.** An action that takes longer than 45 s goes on in the server and answers a run ([mcp/runs.ts](../../../../packages/api/src/mcp/runs.ts)). `read_helpovi_run` waits for its end, shows its progress and can stop it. A result over 60,000 characters is read on in parts the same way. Runs are kept in memory for the grant that started them, 30 minutes after they end, and a restart of the server loses them.
+- **Files by a link.** `link_helpovi_file` gives a file of the working folder, several entries as one zip, or a backup, which the apps load outside the API, and takes a file to use in any action ([mcp/links.ts](../../../../packages/api/src/mcp/links.ts), served at `/assistant-files/<token>`). The token is 256 random bits and holds 15 minutes. Each use checks that the grant stands, and a folder or backup link also reads the person's rights again.
+- **The person's own account.** `helpovi_account` reads the name, devices and passkeys, and changes the name, the password with the current one, devices, passkeys and the authenticator app's codes ([assistant-account.ts](../../../../packages/auth/src/assistant-account.ts)). better-auth makes each change under a session that lives for that one call, is never shown and is as old as the person's agreement, so what needs a recent sign-in needs a recent agreement.
+
+An assistant makes no new way for the person to sign in: no passkey, no first password, no approval of a new device or phone. Such a sign-in would outlive Disconnect, which the consent page promises ends the assistant's reach.
 
 ### An assistant works by the same skills as the Bots
 
@@ -71,16 +79,16 @@ Settings, AI assistants gives the address to copy, short steps, and the connecte
 | A second set of texts for assistants       | Two texts for one behavior drift apart. Only what differs for an assistant is written for it.               |
 | An approval step for each write            | Against [ADR-004](004-minimum-verification-with-audit-and-undo.md): the record and undo are the safety.     |
 
-An assistant with an owner's grant can do what the owner can, including what no undo restores. The consent page says so in plain words, and the grant ends with one press.
+An assistant with an owner's grant can do what the owner can, including what no undo restores. The keys and codes it reads stand in its conversation, at the service that runs it, and disconnecting does not take them back: a key it read is replaced where it was made. The consent page says that it can do everything the person can, and the grant ends with one press.
 
 ## Implementation and evidence
 
 - Authorization, gate and grants: [packages/auth/src/assistants.ts](../../../../packages/auth/src/assistants.ts), [assistant-grants.ts](../../../../packages/auth/src/assistant-grants.ts); tables in [packages/db/src/schema/auth.ts](../../../../packages/db/src/schema/auth.ts) and [assistants.ts](../../../../packages/db/src/schema/assistants.ts).
 - Endpoint and tools: [packages/api/src/mcp/](../../../../packages/api/src/mcp/), mounted in [application.ts](../../../../apps/server/src/application.ts).
 - Screens: [assistant.tsx](../../../../apps/web/src/routes/assistant.tsx), [settings/assistants.tsx](../../../../apps/web/src/routes/_auth/settings/assistants.tsx).
-- [assistant.test.ts](../../../../apps/server/src/assistant.test.ts) drives the server with the official MCP client: the refusal with discovery, registration, consent, a token for the address, the tools, the guide and a reference by the tool and as a resource, a read, a write recorded under the person and the assistant, and the refusals below.
+- [assistant.test.ts](../../../../apps/server/src/assistant.test.ts) drives the server with the official MCP client: the refusal with discovery, registration, consent, a token for the address, the tools, the guide and a reference by the tool and as a resource, a read, a write recorded under the person and the assistant, a file by a link, a change of the person's account that leaves no session, and the refusals below. [runs.test.ts](../../../../packages/api/src/mcp/runs.test.ts) covers long work and long results.
 
-Not built: screens on iOS and Android, pruning of registered clients nobody agreed to, and an audit entry for a disconnect. A restored backup keeps the grants it held.
+Not built: moving the pointer and typing on a Bot's screen and speaking in a live call, which run over sockets beside the API (an assistant can take the screen over and give it back), screens on iOS and Android, pruning of registered clients nobody agreed to, and an audit entry for a disconnect. A restored backup keeps the grants it held.
 
 Not verified: whether a hosted assistant's model opens the skills by itself, and its own flow (its redirect, its CIMD document, its protocol version), which needs an account there and a public address.
 

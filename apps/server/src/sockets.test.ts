@@ -33,6 +33,7 @@ test("machines behind a proxy the server trusts are counted apart, and behind an
           getSession: async () => null,
           answers: () => false,
           assistant: async () => new Response(null, { status: 404 }),
+          changeAccount: async () => ({ ok: false, problem: "" }),
         },
         `https://${HOST}`,
         trustedProxies(configured),

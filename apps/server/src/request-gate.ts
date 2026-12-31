@@ -77,7 +77,7 @@ export function fromOwnPage(headers: Headers, origins: ReadonlySet<string>): boo
 export const loggedAddress = (line: string): string =>
   line
     .replace(/\?\S*/, "")
-    .replace(/(\/api\/templates\/)[^\s/]+/, "$1*")
+    .replace(/(\/(?:api\/templates|assistant-files)\/)[^\s/]+/, "$1*")
     .replace(/(\/app-frame\/[^\s/]+\/)[^\s/]+/, "$1*");
 
 /**

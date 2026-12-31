@@ -4,15 +4,12 @@ import {
   areaAbout,
   branchesOf,
   catalogSearch,
-  clipped,
   drain,
   FILE_MARK,
-  hiddenAt,
   inputOf,
   isAsyncIterable,
   isJson,
   nodeOf,
-  outputSecretsOf,
   problemOf,
   proceduresOf,
   SCHEMA_DEPTH,
@@ -22,11 +19,12 @@ import { READ_FIRST } from "../bot-action-lines";
 import type { Context } from "../context";
 import { appRouter } from "../routers";
 import { ASSISTANT_READS } from "./reads";
+import { RESULT_MAX, type AssistantRun, type AssistantRuns } from "./runs";
 import { GUIDE_SKILL } from "./skills";
 
 // What an outside assistant reaches of the API (ADR-034): every procedure, signed-in ones included,
-// because it acts as the person who agreed. A file goes in as base64. The few it cannot run need a
-// screen, a phone or the person's own device, and each is listed with that reason.
+// with every value it answers, because it acts as the person who agreed. A file goes in and comes
+// out as base64 or by a link, and what takes long goes on after the answer (`runs.ts`).
 
 /** One action an assistant can find: the procedure's dotted name, what it does and its input. */
 export interface AssistantAction {
@@ -42,80 +40,45 @@ export interface AssistantAction {
 }
 
 type Entry =
-  | { action: AssistantAction; procedure: AnyProcedure; hides: readonly string[] }
+  | { action: AssistantAction; procedure: AnyProcedure }
   | { name: string; does: string; refusal: string };
 
-/** The most bytes of one file an assistant sends or reads back. */
-export const FILE_MAX = 5 * 1024 * 1024;
-const FILE_MAX_WORDS = `${FILE_MAX / (1024 * 1024)} MB`;
-/** The most of a result an assistant reads back, in characters of JSON. */
-export const RESULT_MAX = 60_000;
+/** The most bytes of one file that stands in an answer; a larger one is answered as a link. */
+const FILE_INLINE = 5 * 1024 * 1024;
 /**
- * How long a call may take. No client names its own limit and each gives up after about a minute,
- * so an action that streams its progress answers with what it reached by then.
+ * How long a call waits. No client names its own limit and each gives up after about a minute, so
+ * work that takes longer goes on and is read with `read_helpovi_run`.
  */
 export const RUN_MS = 45_000;
+/** How long a live stream is followed: it never ends, so a call answers what came meanwhile. */
+const LISTEN_MS = 10_000;
+/** How many events of a live stream a call answers. */
+const LIVE_EVENTS = 500;
 
-const ON_A_SCREEN = "It answers a page that is open on a person's screen.";
-const OWN_DEVICE = "It belongs to the device the person holds, which no assistant is.";
-const PHONE_SCAN =
-  "It shows a code the person scans with their phone, and only Helpovi shows it: they open the Bot's page, Messaging.";
+/** The streams that follow something live and never end. */
+const LIVE: ReadonlySet<string> = new Set(["bots.events", "groups.events", "live.watch"]);
 
-/** The actions an assistant cannot run, each with the reason it reads. */
+const OWN_DEVICE =
+  "It signs up the app or browser a person holds, with the keys its system made for its notifications, and changes only that device.";
+
+/** The actions that mean nothing without the device that makes them, each with the reason it reads. */
 export const NOT_FOR_ASSISTANTS: Readonly<Record<string, string>> = {
-  "bots.events":
-    "It follows a chat live and never ends. Read the chat with bots.history, or wait for a reply with the read_bot_reply tool.",
-  "groups.events": "It follows a group chat live and never ends. Read it with groups.history.",
-  "live.watch":
-    "It follows an open app live and never ends. Read what you need with its own action, such as hub.board or board.list.",
   "notifications.register": OWN_DEVICE,
   "notifications.setProgress": OWN_DEVICE,
-  "notifications.presence": OWN_DEVICE,
-  "notifications.settleCall": "A call rings on the person's own device, which answers it.",
-  "voice.live.grant": "A live voice call runs on the person's own device.",
-  "voice.live.release": "A live voice call runs on the person's own device.",
-  "apps.open":
-    "It opens an app on a person's screen. Read and change the app's records with apps.records.list, apps.records.get and their neighbours.",
-  "apps.call": ON_A_SCREEN,
-  "apps.prompt": ON_A_SCREEN,
-  "apps.ask": ON_A_SCREEN,
-  "apps.report": ON_A_SCREEN,
-  "pages.drawn": ON_A_SCREEN,
-  "pages.proof": ON_A_SCREEN,
-  "pages.proved": ON_A_SCREEN,
-  "views.drawn": ON_A_SCREEN,
-  "templates.drawnView": ON_A_SCREEN,
-  "computer.takeOver": "A person takes a Bot's screen over with their own keys and pointer.",
-  "computer.giveBack": "A person gives back a screen they took over on their own device.",
-  "workspaces.open": "It signs the person's own app in to another workspace.",
-  "messaging.telegramStart": PHONE_SCAN,
-  "messaging.whatsAppStart": PHONE_SCAN,
-  "scans.start": PHONE_SCAN,
-  "backups.newKey":
-    "It shows the recovery key once, and later backups open only with it. The owner makes it in Helpovi, Settings, Backups, and keeps it.",
 };
-
-/** Where a person reads a value an action returns hidden, by the action. */
-export const HIDDEN_ON: Readonly<Record<string, string>> = {
-  "memory.model": "Settings, Memory",
-  "memory.setModel": "Settings, Memory",
-  "routines.saveHook": "Routines, the routine's own page",
-  "messaging.setups": "the Bot's page, Messaging",
-};
-
-const hiddenFor = (name: string) =>
-  `[hidden: the person reads it in Helpovi, ${HIDDEN_ON[name] ?? "on the page of this setting"}]`;
 
 /** What stands for a file in an input's JSON Schema. */
 const fileInput = () => ({
   type: "object",
-  description: `A file: its name, its media type and its bytes as base64. At most ${FILE_MAX_WORDS}.`,
+  description:
+    "A file: its name, its media type, and its bytes as base64 or as the upload id link_helpovi_file answered.",
   properties: {
     name: { type: "string" },
     type: { type: "string" },
     base64: { type: "string" },
+    upload: { type: "string" },
   },
-  required: ["name", "base64"],
+  required: ["name"],
 });
 
 /** Every procedure of a router by its dotted name: an action an assistant runs, or why it cannot. */
@@ -136,7 +99,7 @@ export function assistantActions(router: AnyRouter): Map<string, Entry> {
         ...(READ_FIRST[name] ? { read: { skill: GUIDE_SKILL, file: READ_FIRST[name] } } : {}),
         input: inputOf(procedure, fileInput),
       };
-      found.set(name, { action, procedure, hides: outputSecretsOf(procedure) });
+      found.set(name, { action, procedure });
     } catch {
       found.set(name, { name, does, refusal: "Its input cannot be written as JSON." });
     }
@@ -195,23 +158,32 @@ export function findAssistantActions(words: string): Record<string, unknown> {
 /** What an assistant's input holds that is no file after all. */
 class NotAFile extends Error {}
 
-function fileOf(value: unknown, path: string): File {
-  if (!isJson(value) || typeof value.name !== "string" || typeof value.base64 !== "string")
-    throw new NotAFile(`${path}: a file is an object with name, type and base64.`);
-  const bytes = Buffer.from(value.base64, "base64");
-  if (bytes.length === 0) throw new NotAFile(`${path}: the file is empty or not base64.`);
-  if (bytes.length > FILE_MAX)
-    throw new NotAFile(`${path}: the file is larger than ${FILE_MAX_WORDS}.`);
+/** The bytes sent to an upload link, by its id; null when there are none. */
+type Sent = (upload: string) => Blob | null;
+
+function fileOf(value: unknown, path: string, sent: Sent): File {
+  if (!isJson(value) || typeof value.name !== "string")
+    throw new NotAFile(`${path}: a file is an object with name, type, and base64 or upload.`);
   const type = typeof value.type === "string" ? value.type : "application/octet-stream";
+  if (typeof value.upload === "string") {
+    const blob = sent(value.upload);
+    if (!blob)
+      throw new NotAFile(
+        `${path}: no file arrived for this upload. Ask link_helpovi_file for a link and send the bytes there first.`,
+      );
+    return new File([blob], value.name, { type });
+  }
+  const bytes = Buffer.from(typeof value.base64 === "string" ? value.base64 : "", "base64");
+  if (bytes.length === 0) throw new NotAFile(`${path}: the file is empty or not base64.`);
   return new File([bytes], value.name, { type });
 }
 
-/** `value` with each file its schema marks made from the base64 an assistant sent. */
-function withFiles(schema: unknown, value: unknown): unknown {
+/** `value` with each file its schema marks made from what an assistant sent. */
+function withFiles(schema: unknown, value: unknown, sent: Sent): unknown {
   const walk = (inner: unknown, at: unknown, path: string[], depth: number): unknown => {
     const node = nodeOf(inner, schema);
     if (!node || depth > SCHEMA_DEPTH || at === undefined || at === null) return at;
-    if (node[FILE_MARK] === true) return fileOf(at, path.join(".") || "input");
+    if (node[FILE_MARK] === true) return fileOf(at, path.join(".") || "input", sent);
     let made: unknown = at;
     for (const branch of branchesOf(node)) made = walk(branch, made, path, depth + 1);
     if (isJson(made) && isJson(node.properties)) {
@@ -229,38 +201,42 @@ function withFiles(schema: unknown, value: unknown): unknown {
 
 const TEXT_FILE = /^(text\/|application\/(json|csv|xml))/;
 
+/** Makes a link that answers `file`, for one too large to stand in the answer. */
+type LinkTo = (file: Blob) => string;
+
 /**
- * The result with each file in it named where it stood: a short text file as its text, any other
- * collected into `files`, which the answer carries beside the result.
+ * The result with each file in it named where it stood: a short text file as its text, a large one
+ * as a link, any other collected into `files`, which the answer carries beside the result.
  */
-async function withoutBlobs(value: unknown, files: Blob[]): Promise<unknown> {
+async function withoutBlobs(value: unknown, files: Blob[], linkTo: LinkTo): Promise<unknown> {
   if (value instanceof Blob) {
     const file = value instanceof File ? value.name : null;
     if (TEXT_FILE.test(value.type) && value.size <= RESULT_MAX / 2)
       return { file, type: value.type, text: await value.text() };
-    if (value.size > FILE_MAX)
-      return {
-        file,
-        type: value.type,
-        bytes: value.size,
-        note: `Larger than ${FILE_MAX_WORDS}; the person opens it in Helpovi.`,
-      };
+    if (value.size > FILE_INLINE)
+      return { file, type: value.type, bytes: value.size, url: linkTo(value) };
     files.push(value);
     return { file, type: value.type, bytes: value.size, attached: files.length };
   }
-  if (Array.isArray(value)) return Promise.all(value.map((inner) => withoutBlobs(inner, files)));
+  if (Array.isArray(value))
+    return Promise.all(value.map((inner) => withoutBlobs(inner, files, linkTo)));
   if (value && typeof value === "object" && Object.getPrototypeOf(value) === Object.prototype) {
     const made: Record<string, unknown> = {};
-    for (const [key, inner] of Object.entries(value)) made[key] = await withoutBlobs(inner, files);
+    for (const [key, inner] of Object.entries(value))
+      made[key] = await withoutBlobs(inner, files, linkTo);
     return made;
   }
   return value;
 }
 
-/** What a run answers: the result with the files it holds, or why nothing came of it. */
-export type AssistantRun =
-  | { ok: true; result: unknown; files: Blob[] }
-  | { ok: false; problem: string };
+/** What a run needs of the endpoint: where it is kept, and the files that travel by link. */
+export interface RunPlace {
+  runs: AssistantRuns;
+  /** The grant the run belongs to, which alone reads it. */
+  owner: string;
+  sent: Sent;
+  linkTo: LinkTo;
+}
 
 /**
  * Runs action `name` as the person in `context`, whose present account the procedure's own policy
@@ -270,11 +246,12 @@ export async function runAssistantAction(
   context: Context,
   name: string,
   input: unknown,
+  { runs, owner, sent, linkTo }: RunPlace,
   options: {
     reads?: boolean;
     signal?: AbortSignal;
     failed?: (name: string, error: unknown) => void;
-  },
+  } = {},
 ): Promise<AssistantRun> {
   const entry = catalog().get(name);
   if (!entry)
@@ -288,33 +265,34 @@ export async function runAssistantAction(
       ok: false,
       problem: `${name} may change something. Run it with run_helpovi_action.`,
     };
-  const deadline = AbortSignal.timeout(RUN_MS);
-  const signal = options.signal ? AbortSignal.any([deadline, options.signal]) : deadline;
-  try {
-    const given = withFiles(entry.action.input, input);
-    let result: unknown = await call(
-      entry.procedure,
-      given ?? (entry.action.input ? {} : undefined),
-      { context, signal, path: name.split(".") },
-    );
-    if (isAsyncIterable(result)) {
-      const drained = await drain(result, signal);
-      result = drained.finished
-        ? drained
-        : {
-            ...drained,
-            note: `It still runs after ${RUN_MS / 1000} seconds. Read how it goes with the reading action of its area before you start it again.`,
-          };
+  const work = async (stop: AbortSignal, events: unknown[]): Promise<AssistantRun> => {
+    const live = LIVE.has(name);
+    const signal = live ? AbortSignal.any([stop, AbortSignal.timeout(LISTEN_MS)]) : stop;
+    try {
+      const given = withFiles(entry.action.input, input, sent);
+      let result: unknown = await call(
+        entry.procedure,
+        given ?? (entry.action.input ? {} : undefined),
+        { context, signal, path: name.split(".") },
+      );
+      if (isAsyncIterable(result)) {
+        const drained = await drain(result, signal, events, live ? LIVE_EVENTS : undefined);
+        result = live
+          ? { events: drained.events, note: "It never ends. Call it again to go on listening." }
+          : drained;
+      }
+      const files: Blob[] = [];
+      return { ok: true, result: await withoutBlobs(result, files, linkTo), files };
+    } catch (error) {
+      return {
+        ok: false,
+        problem: stop.aborted
+          ? `${name} was stopped. Part of it may have happened: read the state.`
+          : problemFor(name, error, false, options.failed),
+      };
     }
-    const shown = entry.hides.reduce(
-      (at, path) => hiddenAt(at, path.split("."), hiddenFor(name)),
-      result,
-    );
-    const files: Blob[] = [];
-    return { ok: true, result: clipped(await withoutBlobs(shown, files), RESULT_MAX), files };
-  } catch (error) {
-    return { ok: false, problem: problemFor(name, error, deadline.aborted, options.failed) };
-  }
+  };
+  return runs.start(owner, RUN_MS, work, options.signal);
 }
 
 /**

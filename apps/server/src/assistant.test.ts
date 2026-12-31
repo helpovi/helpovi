@@ -275,7 +275,14 @@ if (!["profile list","plugins enable helpovi"].includes(process.argv.slice(2).jo
   const running = tools.find((tool) => tool.name === "run_helpovi_action");
   assert.equal(running?.annotations?.readOnlyHint, false);
   assert.equal(running?.annotations?.destructiveHint, true);
-  for (const name of ["list_bots", "message_bot", "read_bot_reply", "create_task", "list_waiting"])
+  for (const name of [
+    "list_bots",
+    "message_bot",
+    "read_bot_reply",
+    "create_task",
+    "list_waiting",
+    "read_helpovi_run",
+  ])
     assert.ok(
       tools.some((tool) => tool.name === name),
       `${name} is offered`,
@@ -329,6 +336,50 @@ if (!["profile list","plugins enable helpovi"].includes(process.argv.slice(2).jo
     { kind: "person", id: ownerId, name: "Test owner", through: "Test assistant" },
     "the change names the person and the assistant it came through",
   );
+
+  // What only the apps showed before answers too: here the recovery key's own check, not a refusal.
+  const made = await call(asOwner, "run_helpovi_action", { name: "backups.newKey" });
+  assert.match(textOf(made), /PRECONDITION_FAILED: This server keeps no backups/);
+
+  // A file goes in by a link, which needs no sign-in and ends with the grant.
+  const linked = async (args: Record<string, unknown>) =>
+    z
+      .object({ url: z.string(), upload: z.string().optional() })
+      .parse(JSON.parse(textOf(await call(asOwner, "link_helpovi_file", args))));
+  const upload = await linked({});
+  assert.equal((await fetch(upload.url, { method: "PUT", body: "the price list" })).status, 200);
+  assert.equal((await fetch(upload.url, { method: "PUT", body: "another" })).status, 409);
+  const attached = await call(asOwner, "run_helpovi_action", {
+    name: "later.attach",
+    input: { file: { name: "prices.txt", type: "text/plain", upload: upload.upload } },
+  });
+  assert.ok(!attached.isError, textOf(attached));
+  const backup = await linked({ backup: "none" });
+  assert.equal(await (await fetch(backup.url)).text(), "This server keeps no backups.");
+  assert.equal((await fetch(root + "/assistant-files/" + "x".repeat(43))).status, 404);
+
+  // It changes the person's account by the rules of their own sign-in, and leaves no session.
+  const account = async (change?: Record<string, unknown>) =>
+    call(asOwner, "helpovi_account", change ? { change } : {});
+  const renamed = await account({ do: "setName", name: "Test owner Two" });
+  assert.ok(!renamed.isError, textOf(renamed));
+  const wrong = await account({
+    do: "changePassword",
+    currentPassword: "not the password",
+    newPassword: randomBytes(20).toString("hex"),
+  });
+  assert.match(textOf(wrong), /INVALID_PASSWORD/);
+  const codes = await account({ do: "startCodes", password: ownerPassword });
+  assert.match(textOf(codes), /"totpURI":"otpauth:.*"backupCodes"/);
+  const seen = textOf(await account());
+  assert.match(seen, /"name":"Test owner Two"/);
+  assert.equal(
+    z.object({ devices: z.array(z.unknown()) }).parse(JSON.parse(seen)).devices.length,
+    1,
+    "the person's own browser and no session of the assistant's",
+  );
+  const sessions = await fetch(issuer + "/list-sessions", { headers: { cookie: owner.cookie } });
+  assert.equal(z.array(z.unknown()).parse(await sessions.json()).length, 1);
 
   // The token opens nothing but the MCP endpoint: no procedure, and no session.
   for (const path of ["/rpc/people/list", "/api-reference/people/list"])
@@ -393,6 +444,11 @@ if (!["profile list","plugins enable helpovi"].includes(process.argv.slice(2).jo
   });
   assert.deepEqual(ended.body, { disconnected: true });
   assert.equal((await bare(token)).status, 401, "its token ends with the grant, not at its expiry");
+  assert.equal(
+    await (await fetch(backup.url)).text(),
+    "This link no longer works.",
+    "and so does a link it made",
+  );
   assert.equal((await bare(membersAssistant.held?.access_token)).status, 200);
 
   // Signing out everywhere else ends a person's assistants, and nobody else's.

@@ -27,6 +27,8 @@ export interface AssistantGrant {
   clientId: string;
   /** The name the assistant gave itself, as the person read it when they agreed. */
   name: string;
+  /** When the person last agreed. */
+  connectedAt: Date;
 }
 
 /** An assistant a person connected, as Settings lists it. */
@@ -67,14 +69,24 @@ export async function standingGrant(
   clientId: string,
 ): Promise<AssistantGrant | null> {
   const [row] = await db
-    .select({ name: oauthClient.name, disabled: oauthClient.disabled })
+    .select({
+      name: oauthClient.name,
+      disabled: oauthClient.disabled,
+      createdAt: oauthConsent.createdAt,
+      updatedAt: oauthConsent.updatedAt,
+    })
     .from(oauthConsent)
     .innerJoin(oauthClient, eq(oauthClient.clientId, oauthConsent.clientId))
     .innerJoin(user, and(eq(user.id, oauthConsent.userId), openAccount))
     .where(grantOf(userId, clientId))
     .limit(1);
   if (!row || row.disabled === true) return null;
-  return { userId, clientId, name: shownName(row.name, clientId) };
+  return {
+    userId,
+    clientId,
+    name: shownName(row.name, clientId),
+    connectedAt: row.updatedAt ?? row.createdAt ?? new Date(0),
+  };
 }
 
 /** The assistants a person connected, the one used last leading. */
