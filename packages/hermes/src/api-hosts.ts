@@ -16,7 +16,8 @@ const recordSchema = z.object({ owner: z.number().int() });
 const folder = (install: Pick<HermesInstall, "home">) =>
   join(hermesRoot(install), "helpovi", "api-hosts");
 
-function alive(pid: number): boolean {
+/** Whether a process runs under `pid`; one of another OS user's still runs. */
+export function alive(pid: number): boolean {
   try {
     process.kill(pid, 0);
     return true;

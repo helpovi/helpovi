@@ -74,6 +74,7 @@ import {
   type BotEvent,
   type TranscriptRow,
 } from "../src/index";
+import { alive } from "../src/api-hosts";
 import { reloadPlugins } from "../src/control";
 import { correctionAuthor } from "../src/corrections";
 import { HERMES_TESTED_INSTALL, HERMES_TESTED_VERSION } from "../src/install";
@@ -92,6 +93,18 @@ if (
   process.exit(2);
 }
 await requireContractModel(fixture.port);
+// A development server that was killed leaves its channel file, and the plugin then refuses every
+// routine because nobody answers for the company. A running server keeps its own.
+const channelFile = join(devHome, "helpovi", "server.json");
+if (existsSync(channelFile)) {
+  const { pid } = z
+    .object({ pid: z.int().positive() })
+    .parse(JSON.parse(readFileSync(channelFile, "utf8")));
+  if (!alive(pid)) {
+    rmSync(channelFile);
+    console.log(`channel: removed the file of Helpovi server pid ${pid}, which no longer runs`);
+  }
+}
 const hub = await HermesHub.fromEnv(process.env, {
   client: { name: "helpovi", version: "0.0.1" },
   cwd: process.env.HELPOVI_WORKSPACE,
