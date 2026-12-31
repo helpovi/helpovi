@@ -3,7 +3,7 @@
 > Status: Accepted
 > Date: 2026-12-20
 > Basis: Bots run on Hermes Bot Mode, each with one main chat and the topics a person opens beside it.
-> Evidence: Source review; contract check against Hermes 0.23.4
+> Evidence: Source review; contract check against Hermes 1.1.2
 
 ## Context
 
@@ -27,12 +27,12 @@ Helpovi's main object is the Bot, not the session. Hermes Bot Mode already makes
 
 ## Alternatives and consequences
 
-| Option                                    | Benefit                                                                   | Cost or reason not selected                                                |
-| ----------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Profile plus Bot Chat by title (selected) | Same Bot and chat as every Hermes client; survives restarts and archives. | A lookup on every open; a race with other clients before the title is set. |
-| Helpovi stores the session id per Bot     | One request fewer.                                                        | Breaks when Hermes retires or compacts the chat; diverges from Bot Mode.   |
-| One Helpovi session per conversation      | Familiar chat lists.                                                      | Contradicts "Bots, not sessions"; Bot-to-Bot messages go to the Bot Chat.  |
-| Topics as Helpovi records                 | A topic list Helpovi controls.                                            | A second copy of what Hermes's session list, titles and archive hold.      |
+| Option                                    | Benefit                                                                   | Cost or reason not selected                                               |
+| ----------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Profile plus Bot Chat by title (selected) | Same Bot and chat as every Hermes client; survives restarts and archives. | A lookup on every open.                                                   |
+| Helpovi stores the session id per Bot     | One request fewer.                                                        | Breaks when Hermes retires or compacts the chat; diverges from Bot Mode.  |
+| One Helpovi session per conversation      | Familiar chat lists.                                                      | Contradicts "Bots, not sessions"; Bot-to-Bot messages go to the Bot Chat. |
+| Topics as Helpovi records                 | A topic list Helpovi controls.                                            | A second copy of what Hermes's session list, titles and archive hold.     |
 
 ## Implementation and evidence
 

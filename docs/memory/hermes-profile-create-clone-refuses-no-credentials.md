@@ -4,7 +4,7 @@ type: trap
 scope:
   - scripts/dev/setup-hermes.mjs
 created: 2026-11-28
-verified: 2026-11-28
+verified: 2026-12-31
 links:
   - scripts/dev/setup-hermes.mjs
 tags:

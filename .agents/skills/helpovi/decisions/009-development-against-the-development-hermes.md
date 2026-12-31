@@ -7,7 +7,7 @@
 
 ## Context
 
-The maintainer's machine also runs Hermes homes for real work, and the Hermes installation is shared between homes. A development turn against a real home would run a real Bot with real tools, memory and credentials and could spend money on a paid model. Tests and screenshots also need predictable replies.
+A development machine can also run Hermes homes for real work, and the Hermes installation is shared between homes. A development turn against a real home would run a real Bot with real tools, memory and credentials and could spend money on a paid model. Tests and screenshots also need predictable replies.
 
 ## Decision
 

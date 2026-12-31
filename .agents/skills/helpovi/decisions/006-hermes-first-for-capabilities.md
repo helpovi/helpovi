@@ -23,7 +23,7 @@ Before building a capability, check the rungs in this order and use the first th
 - Helpovi never reimplements what Hermes does. When Hermes later ships something Helpovi wrote, Helpovi's copy is deleted with its callers.
 - The commit message names the rung that was checked and its evidence.
 - The rule is for capabilities. Every screen stays Helpovi's ([ADR-001](001-helpovi-is-the-only-interface.md)).
-- Plugins and dependencies follow the selection rule in plan section 2: read the code and what it accesses, check maintenance and license, pin the version or commit, commit with the reason.
+- Before taking a plugin or dependency, read the code and what it accesses, check maintenance and license, pin the version or commit, and commit with the reason.
 
 ## Alternatives and consequences
 
@@ -33,7 +33,7 @@ Before building a capability, check the rungs in this order and use the first th
 | An engine-neutral layer over several agents | Could switch engines.                                    | Lowest common denominator; loses Hermes-specific features, which is the product's difference. |
 | Build capabilities in Helpovi               | Full control.                                            | Duplicates Hermes and drifts from it.                                                         |
 
-The single-engine dependency is a named risk in plan section 14; its mitigations are Hermes's own client ([ADR-007](007-server-only-connection-through-the-installed-gateway-client.md)), the contract check and the weekly radar.
+Depending on a single engine is an accepted risk. Its mitigations are Hermes's own client ([ADR-007](007-server-only-connection-through-the-installed-gateway-client.md)) and the contract check and review at every Hermes update ([development and updates](../references/hermes/development-and-updates.md)).
 
 ## Implementation and evidence
 

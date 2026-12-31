@@ -6,7 +6,7 @@ scope:
   - apps/server/src/services.ts
   - scripts/dev/setup-hermes.mjs
 created: 2026-11-28
-verified: 2026-11-28
+verified: 2026-12-31
 links:
   - apps/server/src/services.ts
   - scripts/dev/setup-hermes.mjs

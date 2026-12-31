@@ -4,7 +4,7 @@ type: trap
 scope:
   - tooling/e2e/**
 created: 2026-11-30
-verified: 2026-11-30
+verified: 2026-12-31
 links:
   - apps/web/src/components/shell/menu.tsx
   - tooling/e2e/specs/smoke/groups.spec.ts
