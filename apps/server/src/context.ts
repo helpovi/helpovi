@@ -34,6 +34,7 @@ export function workspaceContext({
     ...(ENV.HELPOVI_HOME ? { installation: ENV.HELPOVI_HOME } : {}),
     ...(dataFolder ? { dataFolder } : {}),
     ...(ENV.HELPOVI_TEMPLATES_DIR ? { templatesDir: ENV.HELPOVI_TEMPLATES_DIR } : {}),
+    ...(ENV.HELPOVI_PLUGIN_DIR ? { pluginDir: ENV.HELPOVI_PLUGIN_DIR } : {}),
     frameKey: frameKeyOf(ENV.BETTER_AUTH_SECRET),
   };
 

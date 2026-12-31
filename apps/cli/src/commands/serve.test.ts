@@ -23,6 +23,7 @@ test("an installation's settings fill the server's environment, loopback trusted
   assert.equal(env.HELPOVI_WEB_DIR, pkg.web);
   assert.equal(env.HELPOVI_MIGRATIONS_DIR, pkg.migrations);
   assert.equal(env.HELPOVI_TEMPLATES_DIR, pkg.templates);
+  assert.equal(env.HELPOVI_PLUGIN_DIR, pkg.plugin);
 });
 
 test("the process's own variables win over the file (a container's settings)", () => {

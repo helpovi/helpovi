@@ -24,6 +24,7 @@ import {
   runAssistantAction,
   type AssistantRun,
 } from "./actions";
+import { ENTRY_SKILL, GUIDE_SKILL, skillLibrary, type SkillLibrary } from "./skills";
 
 // Helpovi's MCP server for outside assistants (ADR-034; rung 5: Hermes is an MCP client for its
 // Bots and serves no MCP for a company's records). Every tool is a thin call of the procedures the
@@ -40,22 +41,18 @@ const REPLY_MESSAGES = 30;
 
 const INSTRUCTIONS = `Helpovi is a workspace where a person or a team works with AI assistants called Bots. You act in it as the person who connected you, with exactly their rights, which Helpovi checks on every call. Answer that person in the language they write in.
 
-Words Helpovi uses:
-- Bot: an AI assistant of the workspace with a role of its own, such as a department's manager. It has a chat, tools, memory and work of its own, and it may take minutes over a piece of work.
-- Task (a card on the board): a piece of work given to one Bot, with what done means. Its result, comments and history stand on the task.
-- Routine: work a Bot does on a schedule or when something happens.
-- Goal, project, budget, report: how the workspace plans, limits and reviews the Bots' work.
-- Decision or request: what a Bot brought to a person and waits for.
+Start with open_helpovi_skill, without input, once in a conversation. It gives you Helpovi's guide for assistants, the list of the skills every Bot here works by (setting up Bots and routines, handing work over, apps, settings, troubleshooting, mail, lists, research and more), and the working rules people set. Open the skill or reference that fits the work in the same way. A client that reads MCP skills finds the same files at skill://helpovi/${ENTRY_SKILL}/SKILL.md.
 
 How to work:
-1. list_bots shows every Bot with its role, the Bot or person it reports to, and its state.
-2. Give work straight to the Bot that is responsible for it. Do not pass it through another Bot or the main Bot: no Bot has to hand it on. Use message_bot for a question or a request in the Bot's chat, and create_task for work that should be followed to a result.
-3. message_bot answers at once with an id. read_bot_reply waits a short while for the reply and returns what the Bot wrote and did so far. While it says the Bot still works, call it again; do not send the message again.
-4. list_tasks and read_task follow tasks to their results. list_waiting shows what waits for the person.
-5. post_note writes into Helpovi what its people should find there: a comment on a task, or a note of its own on the board.
-6. Everything else Helpovi does is an action. find_helpovi_action finds actions by words and shows their input. read_helpovi_action runs one that only reads, run_helpovi_action runs any.
+1. A request is the yes to every step it takes. Do it to the end, check the result, then tell.
+2. list_bots shows every Bot with what it keeps. Give work straight to the Bot that is responsible for it, with no other Bot between: message_bot for a question or a short request, create_task for work that should be followed to a result.
+3. message_bot answers at once with an id. read_bot_reply waits a short while for the reply. While it says the Bot still works, call it again; do not send the message again.
+4. list_tasks and read_task follow tasks. list_waiting shows what waits for the person. post_note writes a comment on a task or a note on the board.
+5. Everything else is an action: find_helpovi_action finds it by words and shows its input, read_helpovi_action runs one that only reads, run_helpovi_action runs any.
 
-A refusal says why. Do not repeat a refused call unchanged, and read the state again before you repeat a call that timed out, because it may have happened. Ids of Bots start with b~ and times are milliseconds since 1970.`;
+Words: a task is a card on the board, given to one Bot. A routine is work a Bot does on a schedule or when something happens. A decision or request is what a Bot brought to a person and waits for.
+
+A refusal says why, and the same call gets the same answer. Read the state again before you repeat a call that timed out, because it may have happened. Ids of Bots start with b~ and times are milliseconds since 1970.`;
 
 type Content =
   | { type: "text"; text: string }
@@ -73,9 +70,27 @@ const refused = (problem: string): ToolAnswer => ({
   isError: true,
 });
 
+const told = (...texts: string[]): ToolAnswer => ({
+  content: texts.map((text) => ({
+    type: "text",
+    text:
+      text.length > RESULT_MAX ? `${text.slice(0, RESULT_MAX)}\n[cut here: it is longer]` : text,
+  })),
+});
+
 const said = (result: unknown): ToolAnswer => ({
   content: [{ type: "text", text: JSON.stringify(result ?? null) }],
 });
+
+/** Every skill in a line with its files, for an assistant that chooses what to open. */
+const skillIndex = ({ entries }: SkillLibrary) =>
+  [
+    "# The skills",
+    ...entries.map(({ name, description, files }) => {
+      const texts = files.filter((file) => file.endsWith(".md"));
+      return `- ${name}: ${description}${texts.length ? ` Files: ${texts.join(", ")}` : ""}`;
+    }),
+  ].join("\n");
 
 async function fileBlock(file: Blob, index: number): Promise<Content> {
   const data = Buffer.from(await file.arrayBuffer()).toString("base64");
@@ -119,37 +134,136 @@ interface Options {
   failed?: (name: string, error: unknown) => void;
 }
 
-/** The tools of one request, each running as the person in `context`. */
-function serverFor(context: Context, { failed }: Options): McpServer {
+type Reach = (name: string) => { context: Context; signal: AbortSignal; path: string[] };
+
+/**
+ * The tools of one request, each running as the person in `context`, and Helpovi's skills; null
+ * when the server cannot read them, which stops no other tool.
+ */
+function serverFor(context: Context, { failed }: Options, library: SkillLibrary | null): McpServer {
   const server = new McpServer(
     { name: "helpovi", title: "Helpovi", version: HELPOVI_VERSION },
-    { instructions: INSTRUCTIONS },
+    { instructions: INSTRUCTIONS, extensions: library ? [library.extension] : [] },
   );
 
   /**
    * Runs a tool's work, which calls procedures directly with what `to` gives for each. `to` notes
    * the procedure a call is in, so a refusal says which one refused.
    */
-  const within = async (
+  const answering = async (
     asked: AbortSignal,
-    work: (
-      to: (name: string) => { context: Context; signal: AbortSignal; path: string[] },
-      signal: AbortSignal,
-    ) => Promise<unknown>,
+    work: (to: Reach, signal: AbortSignal) => Promise<ToolAnswer>,
   ) => {
     const deadline = AbortSignal.timeout(RUN_MS);
     const signal = AbortSignal.any([deadline, asked]);
     let at = "helpovi";
-    const to = (name: string) => {
+    const to: Reach = (name) => {
       at = name;
       return { context, signal, path: name.split(".") };
     };
     try {
-      return said(clipped(await work(to, signal), RESULT_MAX));
+      return await work(to, signal);
     } catch (error) {
       return refused(problemFor(at, error, deadline.aborted, failed));
     }
   };
+  /** The same for work whose result is answered as JSON. */
+  const within = (asked: AbortSignal, work: (to: Reach, signal: AbortSignal) => Promise<unknown>) =>
+    answering(asked, async (to, signal) => said(clipped(await work(to, signal), RESULT_MAX)));
+
+  server.registerTool(
+    "open_helpovi_skill",
+    {
+      title: "Open Helpovi's skills",
+      description:
+        "Read how work is done in Helpovi. Call it without input first, once in a conversation: it answers the guide for assistants, the list of every skill with its files, and the working rules people set. With skill, and file for one of its references, it answers that text: open the one that fits before you set up a Bot, a routine, a connection, an app or a rule, hand over larger work, or look into something that fails. With botId it reads that Bot's own know-how, where a company keeps how it does its work: alone the list, with skill one of them.",
+      inputSchema: z.object({
+        skill: z
+          .string()
+          .trim()
+          .min(1)
+          .max(200)
+          .optional()
+          .describe(`The skill's name, such as ${GUIDE_SKILL} or messages.`),
+        file: z
+          .string()
+          .trim()
+          .min(1)
+          .max(400)
+          .optional()
+          .describe(
+            "A file of the skill, such as references/routines.md. Without it, its main text.",
+          ),
+        botId: botIdSchema.optional().describe("Read this Bot's own know-how instead."),
+      }),
+      annotations: READS,
+    },
+    ({ skill, file, botId }, ctx) =>
+      answering(ctx.mcpReq.signal, async (to) => {
+        if (botId) {
+          if (!skill) {
+            const listed = await call(
+              appRouter.abilities.skills,
+              { botId },
+              to("abilities.skills"),
+            );
+            return said(
+              clipped(
+                listed.map(({ name, description, use }) => ({ name, description, use })),
+                RESULT_MAX,
+              ),
+            );
+          }
+          const detail = await call(
+            appRouter.abilities.skill,
+            { botId, name: skill },
+            to("abilities.skill"),
+          );
+          if (file && file !== "SKILL.md") {
+            const { content } = await call(
+              appRouter.abilities.skillFile,
+              { botId, name: skill, version: detail.version, path: file },
+              to("abilities.skillFile"),
+            );
+            return told(content);
+          }
+          const beside = detail.files.map(({ path }) => path);
+          return told(detail.content, ...(beside.length ? [`Files: ${beside.join(", ")}`] : []));
+        }
+        if (!library)
+          return refused(
+            "Helpovi's skills cannot be read on this server now. Go on with find_helpovi_action, whose answers name each action's input.",
+          );
+        // A text names a Bot's skill as `helpovi:<name>`, and an assistant copies what it reads.
+        const name = skill?.replace(/^helpovi:/, "") ?? (file ? GUIDE_SKILL : ENTRY_SKILL);
+        const text = await library.read(name, file);
+        if (text === null)
+          return refused(
+            `Helpovi has no text ${file ?? "SKILL.md"} in a skill ${name}.\n${skillIndex(library)}`,
+          );
+        if (skill || file) return told(text);
+        const { rules } = await call(appRouter.rules.list, undefined, to("rules.list"));
+        return told(
+          text,
+          skillIndex(library),
+          `# The working rules that hold for this person\n${
+            rules.length
+              ? `Follow them in what you do and write here. One with text null is longer: read it with rules.get when its readWhen fits the work.\n${JSON.stringify(
+                  rules.map(({ id, title, scope, bot, readWhen, text: says, binding }) => ({
+                    id,
+                    title,
+                    scope,
+                    ...(bot ? { bot } : {}),
+                    ...(readWhen ? { readWhen } : {}),
+                    text: says,
+                    binding,
+                  })),
+                )}`
+              : "None yet."
+          }`,
+        );
+      }),
+  );
 
   server.registerTool(
     "find_helpovi_action",
@@ -506,11 +620,17 @@ function sessionFor(person: Person, grant: AssistantGrant): Session {
 export function assistantEndpoint(server: ServerContext, options: Options = {}) {
   const calls = new Map<string, Context>();
   const handler = createMcpHandler(
-    ({ authInfo }) => {
+    async ({ authInfo }) => {
       const key = authInfo?.extra?.call;
       const context = typeof key === "string" ? calls.get(key) : undefined;
       if (!context) throw new Error("An MCP request without its caller.");
-      return serverFor(context, options);
+      const library = await skillLibrary(server.pluginDir, (problem) =>
+        options.failed?.("skills", new Error(problem)),
+      ).catch((error: unknown) => {
+        options.failed?.("skills", error);
+        return null;
+      });
+      return serverFor(context, options, library);
     },
     { maxRequestBodySize: ASSISTANT_BODY, onerror: (error) => options.failed?.("mcp", error) },
   );

@@ -85,6 +85,8 @@ export type Context = {
   recentLog?: () => string[] | undefined;
   /** The folder of ready-made templates; absent means the repository's own (`templates/`). */
   templatesDir?: string;
+  /** The folder of Helpovi's Hermes plugin; absent means the repository's own (`hermes-plugin/`). */
+  pluginDir?: string;
   /** The key an app's frame address is signed with (ADR-028); otherwise made per database. */
   frameKey?: Buffer;
 };

@@ -280,10 +280,30 @@ if (!["profile list","plugins enable helpovi"].includes(process.argv.slice(2).jo
       tools.some((tool) => tool.name === name),
       `${name} is offered`,
     );
-  assert.match(asOwner.getInstructions() ?? "", /straight to the Bot/);
+  assert.match(asOwner.getInstructions() ?? "", /Start with open_helpovi_skill/);
 
   const call = (client: Client, name: string, args: Record<string, unknown>) =>
     client.callTool({ name, arguments: args });
+
+  // It learns how to work here from the skills the Bots have, by the tool or as MCP resources.
+  const opened = await call(asOwner, "open_helpovi_skill", {});
+  assert.ok(!opened.isError, textOf(opened));
+  assert.match(textOf(opened), /^---\nname: manage-helpovi\n/);
+  assert.match(JSON.stringify(opened.content), /references\/routines\.md[\s\S]*working rules/);
+  const reference = { skill: "guide", file: "references/routines.md" };
+  const routines = textOf(await call(asOwner, "open_helpovi_skill", reference));
+  assert.match(routines, /^# Work that starts by itself/);
+  const missing = await call(asOwner, "open_helpovi_skill", { skill: "guide", file: "../x.md" });
+  assert.ok(missing.isError, "a path outside the skill opens nothing");
+  assert.ok(asOwner.getServerCapabilities()?.resources, "the skills are resources too");
+  const resource = await asOwner.readResource({
+    uri: "skill://helpovi/guide/references/routines.md",
+  });
+  assert.deepEqual(
+    resource.contents.map((each) => "text" in each && each.text),
+    [routines],
+  );
+
   const read = await call(asOwner, "read_helpovi_action", { name: "people.list" });
   assert.ok(!read.isError, textOf(read));
   assert.match(textOf(read), /Test owner/);

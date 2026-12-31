@@ -187,6 +187,7 @@ export async function startWorkspaceServer(env: CoercedEnvSchema) {
       HELPOVI_WEB_DIR: env.HELPOVI_WEB_DIR,
       HELPOVI_PHONE_DIR: env.HELPOVI_PHONE_DIR,
       HELPOVI_TEMPLATES_DIR: env.HELPOVI_TEMPLATES_DIR,
+      HELPOVI_PLUGIN_DIR: env.HELPOVI_PLUGIN_DIR,
       HELPOVI_MIGRATIONS_DIR: env.HELPOVI_MIGRATIONS_DIR,
     };
     const external = browserHosts(config);

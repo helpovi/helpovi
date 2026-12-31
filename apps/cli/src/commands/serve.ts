@@ -68,6 +68,7 @@ export function serverEnvironment(
   if (existsSync(pkg.phone)) env.HELPOVI_PHONE_DIR ||= pkg.phone;
   env.HELPOVI_MIGRATIONS_DIR ||= pkg.migrations;
   env.HELPOVI_TEMPLATES_DIR ||= pkg.templates;
+  env.HELPOVI_PLUGIN_DIR ||= pkg.plugin;
   env.HELPOVI_WORKSPACE ||= join(layout.home, "workspace");
   env.HELPOVI_HOME = layout.home;
   return env;

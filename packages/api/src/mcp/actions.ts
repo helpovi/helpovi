@@ -18,9 +18,11 @@ import {
   SCHEMA_DEPTH,
   type ActionAccess,
 } from "../action-catalog";
+import { READ_FIRST } from "../bot-action-lines";
 import type { Context } from "../context";
 import { appRouter } from "../routers";
 import { ASSISTANT_READS } from "./reads";
+import { GUIDE_SKILL } from "./skills";
 
 // What an outside assistant reaches of the API (ADR-034): every procedure, signed-in ones included,
 // because it acts as the person who agreed. A file goes in as base64. The few it cannot run need a
@@ -33,6 +35,8 @@ export interface AssistantAction {
   access: ActionAccess;
   /** Whether it only reads, by `ASSISTANT_READS`. */
   reads: boolean;
+  /** The file `open_helpovi_skill` opens before this action, for one whose input cannot say enough. */
+  read?: { skill: string; file: string };
   /** The input as JSON Schema; null for an action that takes none. */
   input: unknown;
 }
@@ -129,6 +133,7 @@ export function assistantActions(router: AnyRouter): Map<string, Entry> {
         does,
         access,
         reads: ASSISTANT_READS.has(name),
+        ...(READ_FIRST[name] ? { read: { skill: GUIDE_SKILL, file: READ_FIRST[name] } } : {}),
         input: inputOf(procedure, fileInput),
       };
       found.set(name, { action, procedure, hides: outputSecretsOf(procedure) });
@@ -177,12 +182,13 @@ export function findAssistantActions(words: string): Record<string, unknown> {
   if (actions.length === 0)
     return {
       actions,
-      message: "Nothing matches. Call with no words to see every area and its actions.",
+      message:
+        "Nothing matches. Call with no words to see every area and its actions. A service's name matches no action: open_helpovi_skill with file references/connect.md says how one is connected.",
     };
   return {
     actions,
     message:
-      "An action with reads true runs with read_helpovi_action, any action with run_helpovi_action. Access owner needs an owner; the person you act for may not be one.",
+      "An action with reads true runs with read_helpovi_action, any action with run_helpovi_action. Where an action has read, open that file with open_helpovi_skill first. Access owner needs an owner; the person you act for may not be one.",
   };
 }
 

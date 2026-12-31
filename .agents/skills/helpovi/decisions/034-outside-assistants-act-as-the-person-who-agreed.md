@@ -45,6 +45,17 @@ The context carries the assistant once (`Context.assistant`). `callerOf` puts it
 
 The tools are `find_helpovi_action`, `read_helpovi_action` (marked read-only) and `run_helpovi_action`, plus a few for the daily loop, each a thin call to existing procedures: `list_bots`, `message_bot`, `read_bot_reply`, `create_task`, `list_tasks`, `read_task`, `list_waiting` and `post_note`. Which actions only read comes from an owned list ([mcp/reads.ts](../../../../packages/api/src/mcp/reads.ts)); an action not on it counts as a write. A call ends within 45 s, a wait for a Bot's reply within 40 s, and a result is cut at 60,000 characters. The server's instructions explain Helpovi's words and say that work goes straight to the Bot responsible for it.
 
+### An assistant works by the same skills as the Bots
+
+An assistant that knows only the action names sets a routine without its check or gives a Bot a task it cannot understand. So it reads what the Bots read: the guide with its references and the skills for kinds of work, from the one folder the Hermes plugin ships ([mcp/skills.ts](../../../../packages/api/src/mcp/skills.ts), `HELPOVI_PLUGIN_DIR`). No text is copied.
+
+- **An entry guide of its own.** [manage-helpovi](../../../../hermes-plugin/assistants/manage-helpovi/SKILL.md) says how an assistant works in Helpovi, which file fits which work, and what stands in for a tool only a Bot has. It lies outside the plugin's `skills/`, so no Bot is told of it.
+- **One tool, `open_helpovi_skill`.** Every client has tools, and few read resources. Without input it answers the entry guide, the list of all skills with their files, and the working rules that hold for the person (`rules.list`). With a name it answers one text. With `botId` it reads that Bot's own know-how through `abilities.skills`, `abilities.skill` and `abilities.skillFile`, with the person's rights.
+- **The same files as resources.** The MCP Skills extension (`skills/list`, `skills/get`, `skill://helpovi/<skill>/<file>`) comes from the SDK. Hermes's own front matter is left out there, because the extension refuses nested values.
+- **Led to, never held back.** The server's instructions and the tool's description send an assistant there first, and an action whose input cannot say enough names its file in `read`. No call is refused because a file was not read: a client cannot be made to load a text, and a refusal would stop work that is right.
+
+The skills hold nothing about the company, so any connected person reads them. What is the company's own goes through procedures and their policies.
+
 ### Where a person sees and ends it
 
 Settings, AI assistants gives the address to copy, short steps, and the connected assistants with their last use and a Disconnect that acts at once (`assistants.list`, `assistants.disconnect`). Without an https address the page says so and leads an owner to remote access.
@@ -57,6 +68,7 @@ Settings, AI assistants gives the address to copy, short steps, and the connecte
 | OAuth written in Helpovi                   | better-auth's packages cover the protocol, and sign-in already belongs to it.                               |
 | Scopes that narrow an assistant's reach    | A second permission system beside ADR-029. A person who wants less reach is given less reach.               |
 | One tool per procedure                     | About 800 tools exceed what an assistant can hold; find, read and run cover them with one description each. |
+| A second set of texts for assistants       | Two texts for one behavior drift apart. Only what differs for an assistant is written for it.               |
 | An approval step for each write            | Against [ADR-004](004-minimum-verification-with-audit-and-undo.md): the record and undo are the safety.     |
 
 An assistant with an owner's grant can do what the owner can, including what no undo restores. The consent page says so in plain words, and the grant ends with one press.
@@ -66,15 +78,15 @@ An assistant with an owner's grant can do what the owner can, including what no 
 - Authorization, gate and grants: [packages/auth/src/assistants.ts](../../../../packages/auth/src/assistants.ts), [assistant-grants.ts](../../../../packages/auth/src/assistant-grants.ts); tables in [packages/db/src/schema/auth.ts](../../../../packages/db/src/schema/auth.ts) and [assistants.ts](../../../../packages/db/src/schema/assistants.ts).
 - Endpoint and tools: [packages/api/src/mcp/](../../../../packages/api/src/mcp/), mounted in [application.ts](../../../../apps/server/src/application.ts).
 - Screens: [assistant.tsx](../../../../apps/web/src/routes/assistant.tsx), [settings/assistants.tsx](../../../../apps/web/src/routes/_auth/settings/assistants.tsx).
-- [assistant.test.ts](../../../../apps/server/src/assistant.test.ts) drives the server with the official MCP client: the refusal with discovery, registration, consent, a token for the address, the tools, a read, a write recorded under the person and the assistant, and the refusals below.
+- [assistant.test.ts](../../../../apps/server/src/assistant.test.ts) drives the server with the official MCP client: the refusal with discovery, registration, consent, a token for the address, the tools, the guide and a reference by the tool and as a resource, a read, a write recorded under the person and the assistant, and the refusals below.
 
 Not built: screens on iOS and Android, pruning of registered clients nobody agreed to, and an audit entry for a disconnect. A restored backup keeps the grants it held.
 
-Not verified: a hosted assistant's own flow (its redirect, its CIMD document, its protocol version), which needs an account there and a public address.
+Not verified: whether a hosted assistant's model opens the skills by itself, and its own flow (its redirect, its CIMD document, its protocol version), which needs an account there and a public address.
 
 ## Verification
 
-`pnpm --filter server test` runs the test above. The failures that expose a broken contract are a member's token reaching an owner's action, a disconnected assistant still answered, a token accepted at `/rpc` or as a session, and a token for another address accepted. `pnpm --filter @helpovi/api test` holds the catalog's coverage and the Bots' channel unchanged.
+`pnpm --filter server test` runs the test above. The failures that expose a broken contract are a member's token reaching an owner's action, a disconnected assistant still answered, a token accepted at `/rpc` or as a session, and a token for another address accepted. `pnpm --filter @helpovi/api test` holds the catalog's coverage, the Bots' channel unchanged, and every action and file the entry guide names to what an assistant reaches.
 
 ## Revisit conditions
 
