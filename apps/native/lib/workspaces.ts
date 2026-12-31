@@ -1,3 +1,4 @@
+import { asideKey, readKept } from "@helpovi/core";
 import { isAllowedOrigin } from "@helpovi/core/server-address";
 import * as SecureStore from "expo-secure-store";
 import { useSyncExternalStore } from "react";
@@ -43,16 +44,15 @@ type List = z.infer<typeof listSchema>;
 const EMPTY: List = { open: null, all: [] };
 
 function read(): List {
-  const text = SecureStore.getItem(LIST_KEY);
-  if (text === null) return EMPTY;
+  const kept = readKept(SecureStore, LIST_KEY, listSchema, { orAside: true });
+  if (!kept) return EMPTY;
+  if (!outlived(kept)) return kept;
   try {
-    const kept = listSchema.parse(JSON.parse(text));
-    if (!outlived(kept)) return kept;
     SecureStore.setItem(LIST_KEY, JSON.stringify(EMPTY));
-    for (const { id } of kept.all) void forgetSession(id).catch(() => undefined);
   } catch {
-    // A list that cannot be read is no list.
+    // Asked again at the next start.
   }
+  for (const { id } of kept.all) void forgetSession(id).catch(() => undefined);
   return EMPTY;
 }
 
@@ -196,6 +196,8 @@ export async function startSession(id: string, cookie: string): Promise<void> {
 /** Forgets a sign-in, and with it the chat list and the notifications it got. */
 export async function forgetSession(id: string): Promise<void> {
   await SecureStore.deleteItemAsync(sessionKey(id));
+  // An earlier form of the list names the person too.
+  await SecureStore.deleteItemAsync(asideKey(LIST_KEY));
   forgetList(id);
   await forgetPush(id);
 }

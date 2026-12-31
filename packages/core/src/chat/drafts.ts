@@ -1,5 +1,7 @@
 import { keptDraftSchema, type DraftQuote } from "@helpovi/api/schemas/drafts";
 
+import { readKept } from "../kept.ts";
+
 /** What stands unsent in a message box: the words, and the passages quoted above them. */
 export interface DraftContent {
   text: string;
@@ -34,12 +36,17 @@ export const groupDraftKey = (groupId: string) => `group/${groupId}`;
 export function draftStore(storage: DraftStorage | null) {
   return {
     read(botId: string): DraftContent {
+      return readKept(storage, key(botId), keptDraftSchema) ?? NO_DRAFT;
+    },
+    /** Whether something stands here that this version cannot read, which is not an empty draft. */
+    unreadable(botId: string): boolean {
       try {
-        const kept: unknown = JSON.parse(storage?.getItem(key(botId)) ?? "null");
-        const read = keptDraftSchema.safeParse(kept);
-        return read.success ? read.data : NO_DRAFT;
+        return (
+          (storage?.getItem(key(botId)) ?? null) !== null &&
+          readKept(storage, key(botId), keptDraftSchema) === null
+        );
       } catch {
-        return NO_DRAFT;
+        return false;
       }
     },
     write(botId: string, draft: DraftContent): void {
@@ -106,7 +113,7 @@ export function syncedDrafts(
   const save = async (chat: string, through: DraftAccount): Promise<void> => {
     clearTimeout(timers.get(chat));
     timers.delete(chat);
-    if (saving.has(chat)) return;
+    if (saving.has(chat) || local.unreadable(chat)) return;
     const draft = local.read(chat);
     // Neither copy may stand in for the other here, so the longer text waits on this device.
     if (draft.text.length > maxChars) return;
@@ -145,7 +152,9 @@ export function syncedDrafts(
     },
     /** What another device left in `chat`, or null while what stands here holds. */
     async pull(chat: string): Promise<DraftContent | null> {
-      if (known(chat).unsaved) {
+      // The account's copy stands in for a draft that cannot be read here, whatever its version.
+      const unreadable = local.unreadable(chat);
+      if (known(chat).unsaved && !unreadable) {
         await save(chat, account);
         return null;
       }
@@ -156,7 +165,7 @@ export function syncedDrafts(
       if (found === undefined || (writes.get(chat) ?? 0) !== at || pulls.get(chat) !== asked)
         return null;
       const here = local.read(chat);
-      const { version } = known(chat);
+      const version = unreadable ? null : known(chat).version;
       if (found ? found.version === version : version === null) {
         // A draft from before the account kept any goes up as it is.
         if (!found && !same(here, NO_DRAFT)) {

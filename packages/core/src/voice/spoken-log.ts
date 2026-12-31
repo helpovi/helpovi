@@ -1,4 +1,5 @@
 import type { TimelineEntry } from "../chat/timeline.ts";
+import { readKept, type KeptForm } from "../kept.ts";
 
 /** The part of a key-value store the log needs: the web's localStorage fits it. */
 export interface SpokenLogStorage {
@@ -20,25 +21,23 @@ const NEAR_MS = 10 * 60_000;
 const same = (a: string, b: string) =>
   a.trim().replace(/\s+/g, " ") === b.trim().replace(/\s+/g, " ");
 
-function read(storage: SpokenLogStorage | null, botId: string): Said[] {
-  try {
-    const raw = storage?.getItem(key(botId));
-    const parsed: unknown = raw ? JSON.parse(raw) : [];
-    if (!Array.isArray(parsed)) return [];
-    return parsed.flatMap((each: unknown) =>
-      each &&
-      typeof each === "object" &&
-      "text" in each &&
-      "at" in each &&
-      typeof each.text === "string" &&
-      typeof each.at === "number"
-        ? [{ text: each.text, at: each.at }]
-        : [],
-    );
-  } catch {
-    return [];
-  }
-}
+const isSaid = (each: unknown): each is Said =>
+  typeof each === "object" &&
+  each !== null &&
+  "text" in each &&
+  "at" in each &&
+  typeof each.text === "string" &&
+  typeof each.at === "number";
+
+const saidForm: KeptForm<Said[]> = {
+  safeParse: (value) =>
+    Array.isArray(value) && value.every(isSaid)
+      ? { success: true, data: value }
+      : { success: false },
+};
+
+const read = (storage: SpokenLogStorage | null, botId: string): Said[] =>
+  readKept(storage, key(botId), saidForm) ?? [];
 
 /**
  * The messages the person said on a call rather than typed, kept on this device: Hermes stores a

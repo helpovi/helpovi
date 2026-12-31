@@ -1,3 +1,4 @@
+import { asideKey, readKept } from "@helpovi/core";
 import * as Notifications from "expo-notifications";
 import * as SecureStore from "expo-secure-store";
 import { useSyncExternalStore } from "react";
@@ -23,13 +24,8 @@ const listeners = new Set<() => void>();
 /** Counts the changes of mind, so that a sign-up under way sees that it is no longer wanted. */
 let turn = 0;
 
-function read(workspace: string): KeptPush {
-  try {
-    return keptSchema.parse(JSON.parse(SecureStore.getItem(keyOf(workspace)) ?? "{}"));
-  } catch {
-    return {};
-  }
-}
+const read = (workspace: string): KeptPush =>
+  readKept(SecureStore, keyOf(workspace), keptSchema, { orAside: true }) ?? {};
 
 export function keptPush(workspace: string): KeptPush {
   const kept = known.get(workspace) ?? read(workspace);
@@ -71,6 +67,7 @@ export async function silencePush(workspace: string): Promise<void> {
 export async function forgetPush(workspace: string): Promise<void> {
   known.set(workspace, {});
   await SecureStore.deleteItemAsync(keyOf(workspace));
+  await SecureStore.deleteItemAsync(asideKey(keyOf(workspace)));
   for (const listener of listeners) listener();
   await silencePush(workspace).catch(() => undefined);
 }

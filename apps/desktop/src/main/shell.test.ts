@@ -556,6 +556,44 @@ test("the shell starts in the stored language, else the system's", () => {
   assert.equal(startLanguage(undefined, ["xx-XX"]), "en");
 });
 
+test("what another version wrote in the settings stays in the file, and an unreadable file is kept", () => {
+  const directory = mkdtempSync(join(tmpdir(), "helpovi-desktop-settings-"));
+  try {
+    const file = join(directory, "desktop.json");
+    const other = { id: "not-an-id", server: "https://other.example.com" };
+    const written = {
+      companies: [{ id: ACME, server: "https://helpovi.example.com", window: "left half" }, other],
+      lockAfter: { minutes: 5 },
+      language: "tr",
+      later: [1],
+    };
+    writeFileSync(file, JSON.stringify(written));
+    const warned: string[] = [];
+    const store = settingsStore(file, (message) => warned.push(message));
+    store.update({ language: "en", front: ACME });
+    assert.deepEqual(JSON.parse(readFileSync(file, "utf8")), {
+      ...written,
+      language: "en",
+      front: ACME,
+    });
+    assert.match(warned[0] ?? "", /lockAfter, later, window, companies/);
+    // What the person sets or clears here replaces the other version's value.
+    store.update({ lockAfter: undefined, companies: [] });
+    assert.deepEqual(JSON.parse(readFileSync(file, "utf8")), {
+      companies: [other],
+      language: "en",
+      front: ACME,
+      later: [1],
+    });
+
+    writeFileSync(file, "{ not json");
+    settingsStore(file, noop).update({ language: "en" });
+    assert.equal(readFileSync(`${file}.unreadable`, "utf8"), "{ not json");
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test("settings survive a restart, and a field that no longer reads is dropped alone", () => {
   const directory = mkdtempSync(join(tmpdir(), "helpovi-desktop-settings-"));
   try {

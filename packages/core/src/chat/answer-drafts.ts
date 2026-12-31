@@ -1,5 +1,6 @@
 import { keptAnswersSchema, type AnswerFile, type KeptAnswer } from "@helpovi/api/schemas/drafts";
 
+import { readKept } from "../kept.ts";
 import type { DraftStorage } from "./drafts.ts";
 
 export type { AnswerFile, KeptAnswer };
@@ -46,12 +47,8 @@ export function answerDrafts(
         refused = true;
       }
     if (raw === last.raw) return last.all;
-    let all: readonly KeptAnswer[] = [];
-    try {
-      all = keptAnswersSchema.safeParse(JSON.parse(raw ?? "[]")).data ?? [];
-    } catch {
-      // What is not a list of answers holds none.
-    }
+    const place = refused ? { getItem: () => raw, setItem: () => undefined } : storage;
+    const all: readonly KeptAnswer[] = readKept(place, KEY, keptAnswersSchema) ?? [];
     last = { raw, all };
     shown = all.filter(({ key }) => !sending.has(key));
     return all;

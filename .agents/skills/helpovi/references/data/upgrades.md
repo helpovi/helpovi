@@ -24,7 +24,7 @@ Compare the stored form with the one in the newest public release (`git diff v<r
 | JSON inside a database column | The migration where SQLite's JSON functions can say it, else the owner's code once at the server's start |
 | A conversation, a routine, a card, a session | None. Hermes owns them. A client keeps drawing every form of mark, block, card and file link that a release wrote into them. |
 | Company apps and their records | The bridge keeps answering the calls published apps make, because their pages are the company's own |
-| The browser, `desktop.json`, the phone's secure store and files | The module that reads the key, before its schema refuses the value. It writes the new form back at once. |
+| The browser, `desktop.json`, the phone's secure store and files | The module that reads the key. A JSON value on the web or the phone goes through `readKept` ([kept.ts](../../../../../packages/core/src/kept.ts)): give it the turn from the earlier form as `earlier`, and it writes the new form back at once and keeps the original aside. A single word under a key (a theme, on or off) gets a new key when its meaning changes. |
 | A backup | None of its own: the restore runs the migrations on its database, and its files are converted at the next start like an installation's. A new backup format needs a reader for the earlier one. |
 
 A conversion outside the database follows the same steps everywhere: read the old form with a schema of its own, write the new one beside it, put it in place with a rename, and only then remove the old one. Run again after a cut, it finds either form and ends in the same place. Log a value that cannot be converted, without its content, and keep the original.
@@ -50,9 +50,9 @@ An update runs all pending migrations in order, so a migration may rely on every
 
 ## Way back
 
-The updater saves each database, the server's `helpovi/` files in the Hermes homes and Honcho's database when it runs, before it switches. A start that fails puts them back, and `helpovi rollback` does so later, after a yes. It does not save the working folder, Bots' profiles or what devices keep. A conversion there therefore leaves a copy of the original that the earlier version can read, or a form the earlier version reads too, until a later release removes it.
+The updater saves each database, the server's `helpovi/` files in the Hermes homes and Honcho's database when it runs, before it switches. A start that fails puts them back, and `helpovi rollback` does so later, after a yes. It does not save the working folder, Bots' profiles or what devices keep (`readKept` leaves a device its original). A conversion there therefore leaves a copy of the original that the earlier version can read, or a form the earlier version reads too, until a later release removes it.
 
 ## Known gaps
 
-- A device value whose schema refuses it reads as absent: the kept Bot list ([use-roster.ts](../../../../../packages/core/src/react/use-roster.ts)) and drafts in the browser, single fields of `desktop.json` ([state.ts](../../../../../apps/desktop/src/main/state.ts)). Nothing shipped since 0.1.1 changed those two forms or the drafts'. The first change to one adds its conversion.
+- A device value in a form nobody converted is not used, though it is no longer lost: `readKept` puts it aside before the next write takes its place, and `desktop.json` keeps the fields and companies the app cannot read ([state.ts](../../../../../apps/desktop/src/main/state.ts)). Copies of what the server holds (the Bot list, the appearance) and short histories (recent reactions, pages opened, the welcome's steps) start again instead.
 - No check compares stored forms or the API with the last release, so the review of each change does ([task 6k6ap4ec](../../../../../docs/work/tasks/2026-12-23-keep-released-apps-working-across-server-updates-6k6ap4ec.md) covers the API).

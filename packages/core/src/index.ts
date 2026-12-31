@@ -10,6 +10,7 @@ export * from "./meetings.ts";
 export * from "./menu-pages.ts";
 export * from "./roster-words.ts";
 export * from "./person-storage.ts";
+export * from "./kept.ts";
 export * from "./react/use-roster";
 export * from "./react/use-seen.ts";
 export * from "./react/use-roster-layout.ts";
