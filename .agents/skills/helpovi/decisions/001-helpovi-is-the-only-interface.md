@@ -28,7 +28,7 @@ Every screen a person sees is Helpovi's own, built in `apps/web`, `apps/native` 
 
 ## Implementation and evidence
 
-The [server](../../../../apps/server/src/index.ts) exposes only Helpovi routes. [packages/hermes](../../../../packages/hermes/src/connection.ts) talks to the gateway over the attach socket, and [its API host](../../../../packages/hermes/src/api.ts) starts its own headless `hermes serve` on 127.0.0.1 (a port the OS picks, `--isolated`) with a session token minted per server run, so only the Helpovi server can call the Hermes HTTP API and no Hermes page is ever served to a person. The [web routes](../../../../apps/web/src/routes/) render Helpovi screens only. No code links a Hermes interface. Running the API host as a service on an installation, rather than as the server's child, is installer work ([operations](../references/operations.md)) and is not implemented.
+The [server](../../../../apps/server/src/index.ts) exposes only Helpovi routes. [packages/hermes](../../../../packages/hermes/src/connection.ts) talks to the gateway over the attach socket, and [its API host](../../../../packages/hermes/src/api.ts) starts its own headless `hermes serve` on 127.0.0.1 (a port the OS picks, `--isolated`) as its child, with a new token for each one it starts, so only the Helpovi server can call the Hermes HTTP API and no Hermes page is ever served to a person. The [web routes](../../../../apps/web/src/routes/) render Helpovi screens only. No code links a Hermes interface.
 
 ## Verification
 

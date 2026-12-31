@@ -27,13 +27,13 @@ Code, comments, documentation, commit messages and file names are written in Hel
 | Keyed name check       | Enforced on every commit without naming, even in a public repository. | Each machine that commits and the release workflow need the key; a machine without it cannot commit. |
 | Plain SHA-256 hashes   | No key to keep.                                                       | Hashing likely names finds them, so the public source would name the products.                       |
 | A plain-text deny list | Readable.                                                             | The list itself names the products.                                                                  |
-| No copying at all      | No notices to keep.                                                   | Rewriting working, permissively licensed code costs time for no gain; the maintainer lifted it.      |
+| No copying at all      | No notices to keep.                                                   | Rewriting working, permissively licensed code costs time for no gain.                                |
 
 The cost is that every borrowed idea must be described in Helpovi's terms, a name is caught only by review, and the notices file must be kept with every copy.
 
 ## Implementation and evidence
 
-The first copied code is the security audit procedure and validators in [security-audit](../references/security-audit.md). The vendor skills in `.agents/skills/` have their entries too; a skill whose source states no license is not kept. The license listing in release packages is planned ([operations](../references/operations.md)).
+[THIRD_PARTY_NOTICES.md](../../../../THIRD_PARTY_NOTICES.md) lists every copy, the vendor skills in `.agents/skills/` included; a skill whose source states no license is not kept. A license listing of the dependencies in release packages is not built.
 
 ## Verification
 

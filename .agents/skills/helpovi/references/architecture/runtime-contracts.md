@@ -14,7 +14,7 @@ Read the [root manifest](../../../../../package.json), the [workspace catalog](.
 | Client state and logic shared by web, native and desktop | `packages/core`, which receives transports as parameters |
 | User-facing text | `packages/i18n` |
 | Colour, type, space, radius, motion and the Bot hue | `packages/tokens` |
-| Web primitives / native primitives | `packages/ui` / `packages/ui-native` (planned) |
+| Web primitives / native primitives | `packages/ui` / `packages/ui-native` |
 | Routes, screens, providers and device integrations | `apps/web`, `apps/native`, `apps/desktop` |
 | Company-layer work Hermes lacks that Bots or Hermes call | Helpovi's Hermes plugin `hermes-plugin/` |
 | Installation, user service and updates | `packages/installer` ([operations](../operations.md)) |
@@ -23,7 +23,7 @@ Read the [root manifest](../../../../../package.json), the [workspace catalog](.
 
 ## Review a contract by consumer
 
-For each changed field, procedure, event, default or permission, record the producer, every consumer, its storage lifetime and the change it needs. Before launch, AGENTS.md "No legacy before launch" settles each row: callers, generated consumers and persisted rows move to the new shape in one change, without a compatibility layer. Only the installer may transfer data from an existing single-home company under [ADR-011](../../decisions/011-sqlite-through-libsql-and-drizzle.md).
+For each changed field, procedure, event, default or permission, record the producer, every consumer, its storage lifetime and the change it needs. Callers and generated consumers move to the new shape in one change, without a compatibility layer (AGENTS.md "Keep old code to a minimum"). What an earlier release stored is converted ("Carry every installation forward", [upgrades](../data/upgrades.md)).
 
 | Consumer | Required question |
 | --- | --- |
@@ -31,10 +31,13 @@ For each changed field, procedure, event, default or permission, record the prod
 | Web, native and desktop clients | Does every client's screen and `packages/core` reducer handle the new shape, on each platform? |
 | Event-stream subscriber | What does a client that reconnects mid-turn see, and does the history reload still agree with live events? |
 | Hermes payload | Is the method served and the field present at the installed Hermes version, and is it validated with zod? |
-| Persisted SQLite row | Which schema change and generated migration carry it, applied to the development database only? |
+| Persisted SQLite row | Which migration carries the rows earlier releases wrote, and which test shows it with their data? |
+| File, setting or device storage | Who reads the earlier form, when is it converted, and what does a cut-off conversion leave? |
+| Stored conversation | Does every client still show what earlier releases left in Hermes's history? |
+| Installed desktop or phone app, open page | Does an app of an earlier release still work with this server, or does it say that it must update? |
 | Generated output | Which generator input changes, and which runtime loads the output? |
 | Bot-facing text | Is it English, and does a Bot still answer the person in the person's language? |
 
-After the first release, installed phone apps and other companies' Hermes versions become independent consumers; the maintainer amends "No legacy before launch" then, and this table gains release-compatibility questions.
+Installed apps and other companies' Hermes versions change on their own schedule, so they are consumers this repository cannot migrate.
 
 When a change needs a new decision, compare alternatives against the same required combinations and describe the chosen owner and its costs in the record. Do not turn an implementation default, a test fixture or the requester's own installation into a commitment for every company.

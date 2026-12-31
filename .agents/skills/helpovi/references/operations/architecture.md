@@ -206,7 +206,7 @@ How a change is made and kept safe:
 - **From the app.** The server finds its installation through `HELPOVI_HOME`, which `helpovi serve` sets, and `remoteAccess.change` streams the steps. Cloudflare's browser sign-in runs `cloudflared tunnel login` without a terminal and hands its link to the page, which the person opens on any device. Once saved, the server has `helpovi restart` run apart from itself, since the service manager stops the server that asks. Without a service the change applies at the next start, and a server without an installation (a container, development) shows its addresses read only.
 - **The port while the server is down.** The installer's own connector reaches the server through `<home>/server.sock`, which only the installation's owner opens. Tailscale, a dashboard tunnel and Windows need the TCP port, so they are open only while the server holds it ([listening.ts](../../../../../packages/installer/src/listening.ts)): the server opens them once it listens (`announceServer`), and a stop closes them first (`closeWays`). Restart an installed server through `restartServer`, because a service manager's own restart leaves them open.
 
-Open: whether Cloudflare's current terms allow this use, and address switching in the apps. The phone app already picks between a workspace's home and https addresses ([native architecture](../mobile/architecture.md#sign-in)).
+Open: whether Cloudflare's current terms allow this use. The phone app picks between a workspace's home and https addresses ([native architecture](../mobile/architecture.md#sign-in)).
 
 ## Hermes versions
 

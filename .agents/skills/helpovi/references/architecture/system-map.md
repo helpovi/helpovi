@@ -11,6 +11,8 @@ Company owner, team members                                       Bots
   apps/web         apps/native               apps/desktop           |
         \______________ oRPC over HTTP(S), /rpc ______/             |
                                |                                    |
+                               |<-- outside assistants, MCP, /mcp   |
+                               |                                    |
             Helpovi server: apps/server (Hono on Node)              |
    better-auth (packages/auth)    oRPC routers (packages/api)       |
    SQLite via Drizzle (packages/db)    Hermes hub (packages/hermes) |
@@ -24,7 +26,7 @@ Company owner, team members                                       Bots
             the company's working folder (HELPOVI_WORKSPACE)
 ```
 
-This is a logical map. The diagram shows the initial local home. A server hosts one or more workspaces. Each can enroll several homes with independent gateways. Only the server authenticates and routes to them ([ADR-005](../../decisions/005-self-hosted-installation-per-company.md)); a person reaches it only through the apps ([ADR-013](../../decisions/013-remote-access-through-the-apps.md)). Every client shares `packages/core`, `packages/i18n` and `packages/tokens`; web primitives live in `packages/ui`, native primitives in the planned `packages/ui-native`.
+This is a logical map. The diagram shows the initial local home. A server hosts one or more workspaces. Each can enroll several homes with independent gateways. Only the server authenticates and routes to them ([ADR-005](../../decisions/005-self-hosted-installation-per-company.md)); a person reaches it only through the apps ([ADR-013](../../decisions/013-remote-access-through-the-apps.md)), and an outside assistant they connected calls it as them ([ADR-034](../../decisions/034-outside-assistants-act-as-the-person-who-agreed.md)). Every client shares `packages/core`, `packages/i18n` and `packages/tokens`; web primitives live in `packages/ui`, native primitives in `packages/ui-native`.
 
 ## Domain architecture references
 
@@ -36,36 +38,33 @@ This is a logical map. The diagram shows the initial local home. A server hosts 
 | [Data](../data/architecture.md) | SQLite through libSQL and Drizzle, better-auth tables, migrations, the company records |
 | [Security](../security/architecture.md) | Trust boundaries, sessions, secrets, tickets, Bot authority on the host, remote access |
 | [Web interface](../web-ui/architecture.md) | Web composition, routes, tokens, the Bot face, translations, packages/ui and the PWA |
-| [Native apps](../mobile/architecture.md) | The Expo app, Uniwind, native transport and session storage, planned push and extensions |
+| [Native apps](../mobile/architecture.md) | The Expo app, Uniwind, native transport and session storage, push |
 | [Desktop](../desktop/architecture.md) | The Electron shell around the web app |
 | [Operations](../operations/architecture.md) | The installer, updates, signed releases and remote access setup; the Hermes versions Helpovi works with; license |
 
-## Current and planned owners
+## Owners
 
-| Path | State | Owner |
+| Path | Owner | Notes |
 | --- | --- | --- |
-| `apps/server` | Current | [api](../api.md), [hermes](../hermes.md) |
-| `apps/web` | Current | [web-ui](../web-ui.md) |
-| `apps/native` | Current; scaffold screens only | [mobile](../mobile.md) |
-| `apps/desktop` | Current; Linux, macOS verified | [desktop](../desktop.md) |
-| `apps/relay` | Current; run by the publisher, not by installations | [mobile](../mobile.md), ADR-018 |
-| `apps/cli` | Current; Linux, macOS verified | [operations](../operations.md) |
-| `packages/installer` | Current; Linux, macOS verified | [operations](../operations.md) |
-| `packages/api` | Current | [api](../api.md) |
-| `packages/auth` | Current | [security](../security.md) |
-| `packages/db` | Current | [data](../data.md) |
-| `packages/hermes` | Current | [hermes](../hermes.md) |
-| `packages/memory` | Current | [hermes](../hermes.md), ADR-026 |
-| `packages/core` | Current | [api](../api.md) for its contract use, [web-ui](../web-ui.md) and [mobile](../mobile.md) for its consumers |
-| `packages/i18n`, `packages/tokens`, `packages/ui` | Current | [web-ui](../web-ui.md) |
-| `packages/avatar` | Current | [web-ui](../web-ui.md) |
-| `packages/ui-native` | Planned | [mobile](../mobile.md) |
-| `hermes-plugin/` | Current (Python) | [hermes](../hermes.md) |
-| `templates/` (ready-made companies, Bots and views) | Current | [its README](../../../../../templates/README.md), [ADR-027](../../decisions/027-templates-as-files-adapted-by-the-main-bot.md) |
-| `packages/config` | Current | [architecture](../architecture.md) |
-| `helpovi` on npm (`npx helpovi onboard`) | Planned, phase 7; the installer itself is `packages/installer` | [operations](../operations.md) |
+| `apps/server` | [api](../api.md), [hermes](../hermes.md) |  |
+| `apps/web` | [web-ui](../web-ui.md) |  |
+| `apps/native` | [mobile](../mobile.md) |  |
+| `apps/desktop` | [desktop](../desktop.md) | Verified on Linux and macOS |
+| `apps/relay` | [mobile](../mobile.md), [ADR-018](../../decisions/018-push-through-expo-with-encrypted-payloads.md) | Run by the publisher, not by installations |
+| `apps/cli`, `packages/installer` | [operations](../operations.md) | Verified on Linux and macOS |
+| `packages/api` | [api](../api.md) |  |
+| `packages/auth` | [security](../security.md) |  |
+| `packages/db` | [data](../data.md) |  |
+| `packages/hermes` | [hermes](../hermes.md) |  |
+| `packages/memory` | [hermes](../hermes.md), [ADR-026](../../decisions/026-memory-on-honcho.md) |  |
+| `packages/core` | [api](../api.md) for its contract use, [web-ui](../web-ui.md) and [mobile](../mobile.md) for its consumers |  |
+| `packages/i18n`, `packages/tokens`, `packages/ui`, `packages/avatar` | [web-ui](../web-ui.md) |  |
+| `packages/ui-native` | [mobile](../mobile.md) |  |
+| `packages/config` | [architecture](../architecture.md) |  |
+| `hermes-plugin/` | [hermes](../hermes.md) | Python |
+| `templates/` | [its README](../../../../../templates/README.md), [ADR-027](../../decisions/027-templates-as-files-adapted-by-the-main-bot.md) | Ready-made companies, Bots and views |
 
-The [workspace reference](../../../../../docs/reference/workspace.md) lists each package with its manifest. Plan section 6.1 names the planned additions; a name in the plan is not proof that the owner exists.
+The [workspace reference](../../../../../docs/reference/workspace.md) lists each package with its manifest. `helpovi` is not published on npm, so `npx helpovi onboard` does not work yet ([ADR-022](../../decisions/022-distribution-through-the-installer.md)).
 
 ## Ownership rules and current behavior
 
