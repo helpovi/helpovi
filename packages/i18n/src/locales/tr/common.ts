@@ -14,6 +14,7 @@ export const common: Catalog["common"] = {
   pictureOf: "{{at}} / {{count}}",
   close: "Kapat",
   fullScreen: "Tam ekran",
+  print: "Yazdır ya da PDF olarak kaydet",
   search: "Ara",
   noMatch: "“{{query}}” ile eşleşen bir şey yok",
   serverDays: "Buradaki günler sunucunun saatine göredir ({{zone}}).",

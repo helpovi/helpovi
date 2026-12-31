@@ -205,6 +205,16 @@ export const frameFonts = (token: string, fonts: PageFontFace[]) => ({
   fonts,
 });
 
+/**
+ * Has the frame with `token` print its page, which the browser's own window also saves as a PDF.
+ * Paper is light: `colors` are the light theme's, whatever the page shows on screen.
+ */
+export const framePrint = (token: string, colors: FrameTheme["colors"]) => ({
+  type: "helpovi:print" as const,
+  token,
+  colors,
+});
+
 /** The host's `command` for the picker of the frame with `token`. */
 export const framePoint = (token: string, command: PointCommand) => ({ ...command, token });
 
@@ -230,6 +240,7 @@ interface FrameHost {
  * the page `window.helpovi`: the reply's `data`, the person's `locale` and `timeZone` with formats in them,
  * and `html`, a template tag that escapes every value but another template's markup. While the
  * person points at a part of the page (./point.ts), the picker holds their presses back from it.
+ * Asked to print, it wears the light colours it is handed until the browser is done.
  * A web frame posts to its parent and a phone's web view through `ReactNativeWebView`, which
  * carries strings only. A page whose height follows its frame's (`100vh` beside padding) would grow
  * without end, so the height from before it did holds.
@@ -259,11 +270,17 @@ D.addEventListener("DOMContentLoaded",function(){size();if(D.body)new ResizeObse
 addEventListener("load",size);
 ${POINT_SCRIPT}
 var point=pointer(post);
+function print(c){var s=D.createElement("style");
+s.textContent=":root{color-scheme:light;"+Object.keys(c).map(function(n){return n+":"+c[n]+";";}).join("")+"print-color-adjust:exact;-webkit-print-color-adjust:exact;}html{background:white;}";
+function back(){s.remove();R.setAttribute("data-scheme",S);}
+D.head.appendChild(s);R.setAttribute("data-scheme","light");addEventListener("afterprint",back,{once:true});
+try{window.print();}catch(x){back();}}
 function receive(e){var d=e.data;if(typeof d==="string"){try{d=JSON.parse(d);}catch(x){return;}}
 if(!d||d.token!==T)return;
 if(d.type==="helpovi:fonts"){d.fonts.forEach(function(f){try{D.fonts.add(new FontFace(f.family,f.bytes,{weight:f.weight,unicodeRange:f.unicodeRange}));}catch(x){}});
 D.fonts.ready.then(size);return;}
 if(d.type==="helpovi:point"){point(d);return;}
+if(d.type==="helpovi:print"){print(d.colors);return;}
 if(d.type!=="helpovi:ack")return;var w=waiting[d.id];if(w){delete waiting[d.id];w(d.ack);}}
 addEventListener("message",receive);D.addEventListener("message",receive);
 function send(p){return new Promise(function(r){var id=++seq;waiting[id]=r;

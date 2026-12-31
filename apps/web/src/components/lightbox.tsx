@@ -2,7 +2,7 @@ import { useTranslation } from "@helpovi/i18n";
 import { IconButton, iconButtonVariants } from "@helpovi/ui/components/button";
 import { Spinner } from "@helpovi/ui/components/spinner";
 import { cn } from "@helpovi/ui/lib/utils";
-import { ArrowDownToLine, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowDownToLine, ChevronLeft, ChevronRight, Printer, X } from "lucide-react";
 import { useId, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
@@ -35,6 +35,16 @@ export function LightboxDownload({
     >
       {busy ? <Spinner /> : <ArrowDownToLine aria-hidden strokeWidth={1.85} />}
     </button>
+  );
+}
+
+/** Prints the page in the lightbox or saves it as a PDF, for its `actions`. */
+export function LightboxPrint({ onPrint }: { onPrint: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <IconButton data-lightbox-print onClick={onPrint} label={t("common.print")}>
+      <Printer aria-hidden strokeWidth={1.85} />
+    </IconButton>
   );
 }
 

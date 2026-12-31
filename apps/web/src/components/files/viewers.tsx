@@ -32,7 +32,7 @@ import {
 } from "react";
 
 import { CodeBlock, Markdown } from "@/components/chat/markdown";
-import { Lightbox } from "@/components/lightbox";
+import { Lightbox, LightboxPrint } from "@/components/lightbox";
 import {
   CommentButton,
   CornerPins,
@@ -45,7 +45,7 @@ import { usePictureMarks } from "@/components/marks/picture";
 import { PointBar, PointButton } from "@/components/marks/pointing";
 import { TimeMarks } from "@/components/marks/time";
 import { MarkedText } from "@/components/marks/words";
-import { PageFrame } from "@/components/page-frame";
+import { PageFrame, type PrintPage } from "@/components/page-frame";
 import { EmptyState, ListSkeleton, LoadError } from "@/components/states";
 import { useFrameTheme } from "@/lib/page-frame";
 import { useBlobUrl } from "@/lib/use-blob-url";
@@ -291,6 +291,7 @@ function HtmlView({
     page && { page: page.text, css: page.css, theme, title: name, surface: "page" as const };
   const { shown, setShown, pointing } = usePageOrCode(marks);
   const [full, setFull] = useState(false);
+  const printer = useRef<PrintPage>(null);
   return (
     <div ref={box} className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
@@ -349,9 +350,10 @@ function HtmlView({
           open={full}
           onClose={() => setFull(false)}
           title={name}
+          actions={<LightboxPrint onPrint={() => printer.current?.()} />}
           className="place-items-stretch px-0 pb-0"
         >
-          <PageFrame {...drawn} className="size-full border-0 bg-transparent" />
+          <PageFrame {...drawn} printer={printer} className="size-full border-0 bg-transparent" />
         </Lightbox>
       ) : null}
     </div>

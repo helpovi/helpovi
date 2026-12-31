@@ -11,10 +11,10 @@ import { Button } from "@helpovi/ui/components/button";
 import { Maximize2 } from "lucide-react";
 import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 
-import { Lightbox } from "@/components/lightbox";
+import { Lightbox, LightboxPrint } from "@/components/lightbox";
 import { CornerPins, useFileMarks, type MarkableFile } from "@/components/marks/marking";
 import { PointBar, PointButton } from "@/components/marks/pointing";
-import { PageFrame } from "@/components/page-frame";
+import { PageFrame, type PrintPage } from "@/components/page-frame";
 import { useFrameTheme } from "@/lib/page-frame";
 import { client } from "@/utils/orpc";
 
@@ -65,6 +65,7 @@ export function LiveFramePage({
   const theme = useFrameTheme(box);
   const [height, setHeight] = useState(start);
   const [full, setFull] = useState(false);
+  const printer = useRef<PrintPage>(null);
   const pointing = usePointing();
   const marks = useFileMarks(mark);
   useShownPart(pointing, marks);
@@ -135,11 +136,13 @@ export function LiveFramePage({
           open={full}
           onClose={() => setFull(false)}
           title={title}
+          actions={<LightboxPrint onPrint={() => printer.current?.()} />}
           className="place-items-stretch px-0 pb-0"
         >
           <PageFrame
             {...shared}
             theme={theme}
+            printer={printer}
             style={width ? { maxWidth: width } : undefined}
             className="size-full justify-self-center border-0 bg-transparent"
           />

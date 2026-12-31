@@ -1017,7 +1017,25 @@ test("a reply draws maths, a diagram and a live page whose button prompts the Bo
   const full = reply.locator('[data-preview="smoke-card.html"] [data-preview-full]');
   await full.click();
   const lightbox = page.locator("dialog[data-lightbox]");
-  await expect(lightbox.locator("iframe").contentFrame().locator("#probe")).toHaveText("blocked");
+  const large = lightbox.locator("iframe").contentFrame();
+  await expect(large.locator("#probe")).toHaveText("blocked");
+  // It prints from there, on light paper. The browser's own print window cannot be read, so the
+  // page's print is the one that notes what it was asked with.
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(large.locator("html")).toHaveAttribute("data-scheme", "dark");
+  await large.locator("html").evaluate((root) => {
+    window.print = () => {
+      root.dataset.printed = `${root.dataset.scheme} ${getComputedStyle(root).colorScheme}`;
+      window.dispatchEvent(new Event("afterprint"));
+    };
+  });
+  await lightbox.locator("[data-lightbox-print]").click();
+  await expect(large.locator("html")).toHaveAttribute("data-printed", "light light");
+  await expect(large.locator("html"), "and then it is as it was").toHaveAttribute(
+    "data-scheme",
+    "dark",
+  );
+  await page.emulateMedia({ colorScheme: null });
   await page.keyboard.press("Escape");
   await expect(lightbox).toHaveCount(0);
   await expect(full).toBeFocused();

@@ -12,6 +12,7 @@ export const common = {
   pictureOf: "{{at}} of {{count}}",
   close: "Close",
   fullScreen: "Full screen",
+  print: "Print or save as PDF",
   search: "Search",
   noMatch: "Nothing matches “{{query}}”",
   serverDays: "Days here follow the server’s clock ({{zone}}).",

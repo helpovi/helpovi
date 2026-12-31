@@ -5,6 +5,7 @@ import {
   frameAck,
   frameFonts,
   framePoint,
+  framePrint,
   pageDocument,
   readFrameMessage,
   type FrameAck,
@@ -13,12 +14,24 @@ import {
   type Pointing,
 } from "@helpovi/core";
 import { pageFonts } from "@helpovi/tokens/page";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type RefObject,
+} from "react";
 
 import { isPressedIn } from "@/components/apps/pressed";
 import { pageFontFaces } from "@/lib/page-fonts";
-import { useFrameLocale } from "@/lib/page-frame";
+import { schemeTheme, useFrameLocale } from "@/lib/page-frame";
 import { randomId } from "@/lib/random-id";
+
+/** Prints the page a frame draws, as it stands. */
+export type PrintPage = () => void;
 
 /** Everything a Bot's page may do: run scripts, load from the web, submit, open links, save files. */
 const PAGE_SANDBOX =
@@ -72,6 +85,7 @@ export function PageFrame({
   pointing = null,
   unseen = false,
   offline = false,
+  printer,
   className,
   style,
   marker,
@@ -93,6 +107,8 @@ export function PageFrame({
   unseen?: boolean;
   /** The page gets no network: it draws somebody's data and was not written by who reads it. */
   offline?: boolean;
+  /** Takes what prints the page. */
+  printer?: RefObject<PrintPage | null>;
   className: string;
   style?: CSSProperties;
   marker?: { "data-html": boolean };
@@ -161,6 +177,16 @@ export function PageFrame({
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, [token, page, onSend, onHeight, onFindings, link, hear]);
+
+  useImperativeHandle(
+    printer,
+    () => () =>
+      frame.current?.contentWindow?.postMessage(
+        framePrint(token, schemeTheme("light").colors),
+        "*",
+      ),
+    [token],
+  );
 
   const sandbox = unseen ? UNSEEN_SANDBOX : PAGE_SANDBOX;
   const srcDoc = useMemo(() => {
