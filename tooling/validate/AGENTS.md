@@ -36,10 +36,7 @@ A one-file run takes about half a second, almost all of it `tsx` start-up and lo
 
 ## Baselines
 
-A check with `baseline: true` compares each file's finding count with `baselines/<id>.json`, an object of repository-relative path to count. At its entry a file passes; above it every finding is reported with the count and the entry; below it one error asks for the entry to be lowered, and in an `--all` run an entry for a file the check no longer reads is an error. The baseline therefore only shrinks: fix findings, then run `pnpm validate --shrink-baselines` or edit the entry down in the same change. Never raise an entry or add one for new code; a malformed baseline is reported as an error, not treated as empty. Current baselines:
-
-- [hardcoded-user-text.json](baselines/hardcoded-user-text.json): the scaffold native screens.
-- [tsconfig-test-coverage.json](baselines/tsconfig-test-coverage.json): `packages/core` and `packages/tokens` exclude their `src/*.test.ts` from the composite tsconfig, so their tests are never type-checked.
+A check with `baseline: true` compares each file's finding count with `baselines/<id>.json`, an object of repository-relative path to count. At its entry a file passes; above it every finding is reported with the count and the entry; below it one error asks for the entry to be lowered, and in an `--all` run an entry for a file the check no longer reads is an error. The baseline therefore only shrinks: fix findings, then run `pnpm validate --shrink-baselines` or edit the entry down in the same change. Never raise an entry or add one for new code; a malformed baseline is reported as an error, not treated as empty. Both baselines, [hardcoded-user-text.json](baselines/hardcoded-user-text.json) and [tsconfig-test-coverage.json](baselines/tsconfig-test-coverage.json), are empty, so every finding fails.
 
 ## Checks
 

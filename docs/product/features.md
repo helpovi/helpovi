@@ -81,6 +81,7 @@ A Bot's reply can carry more than text:
 
 - **Your machines, your data.** The company server keeps the company records. Each enrolled Hermes keeps its own profiles, conversations and model credentials. Owners hear when the server's disk is nearly full, before Bots stop over it. Notifications travel encrypted.
 - **People.** Invite people with single-use links; they sign in with a passkey or a password. An owner chooses for each person which Bots they talk with, share, give work to or manage, and which Bots may write to each other. An owner can read everyone's chats and groups, and writes in none of them. Every time is shown on each reader's own clock.
+- **AI assistants you use elsewhere.** ChatGPT, Claude and other assistants that connect over MCP can work in Helpovi for you, once you agree on Helpovi's own page. They can do what you can do, the change log names the assistant beside you, and Settings disconnects one at once.
 - **Reach it from anywhere.** Local network, Cloudflare Tunnel, Tailscale or your own domain.
 - **Updates.** Helpovi downloads and tries a new version in the background, so an update is one press and a restart. If the new version does not start, the earlier one and its data come back by themselves.
 - **Security updates.** Helpovi installs its own signed security updates and tells the owner, who can delay them or switch this off. In a container it shows what to do instead.

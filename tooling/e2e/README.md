@@ -48,7 +48,7 @@ The `owner` fixture in [src/test.ts](src/test.ts) is the run's superadmin: the f
 
 ## Evidence
 
-`capture(state, reach, options?)` checks one named state of the page. An ordinary `pnpm smoke` run checks it once, at 390 x 844 in Turkish and in both themes, and writes no file. `pnpm smoke --evidence` goes through every language and width below and writes the screenshots and sidecars; [src/smoke.ts](src/smoke.ts) turns the flag, which Playwright would refuse, into `HELPOVI_SMOKE_EVIDENCE=1` for the workers. A visual change runs it once for the specs of the pages it changed (AGENTS.md "UI completion").
+`capture(state, reach, options?)` checks one named state of the page. An ordinary `pnpm smoke` run checks it once, at 390 x 844 in Turkish and in both themes, and writes no file. `pnpm smoke --evidence` goes through every language and width below and writes the screenshots and sidecars; [src/smoke.ts](src/smoke.ts) turns the flag, which Playwright would refuse, into `HELPOVI_SMOKE_EVIDENCE=1` for the workers. It runs only when the maintainer asks for visual evidence, once, for the specs of the pages in question (AGENTS.md "Ship fast, verify once").
 
 - For each language it opens a browser context with locale `tr-TR` or `en-US`; the web app picks its language from `navigator.languages`, and the capture checks `<html lang>`.
 - At each width (1280 x 800, 768 x 1024, 390 x 844) it opens a new page and runs `reach(page)`, which must navigate through the real route and wait for the state, so the page lays out as it first renders on such a screen.
@@ -77,9 +77,9 @@ Outputs, all under the ignored `.cache/smoke/`:
 1. Create `specs/smoke/<page>.spec.ts` and import `test` and `expect` from [src/test.ts](src/test.ts), never from `@playwright/test`.
 2. Reach the page through its real route (`page.goto("/bots/ada")`), and drive it the way a person does: click, type, press Enter, move focus with the keyboard.
 3. Locate elements by role, id or control type rather than by translated text, so the spec holds in both languages. Pick in a `Select` with `choose` and `selectNamed` from [src/controls.ts](src/controls.ts), and set a `TimeField` with `chooseTime`; read the choice from the trigger's `data-value`.
-4. Call `capture` once per state: success, and each loading, empty, error, partial, disabled and overflow state the page has. Reach a loading or failing state with `page.route` holding or refusing the request the page makes, never by changing app code.
-5. Name every state the stack cannot reach with `unreached` and the reason.
-6. Run `pnpm smoke:list`, then `pnpm smoke <page>`, and read the report; for a visual change run `pnpm smoke --evidence <page>` once and read the sidecars.
+4. Call `capture` for the states the change is about: one success and one failure for each behavior, not every state the page can have (AGENTS.md "Ship fast, verify once"). Reach a loading or failing state with `page.route` holding or refusing the request the page makes, never by changing app code.
+5. Name a state the change is about and the stack cannot reach with `unreached` and the reason.
+6. Run `pnpm --filter @helpovi/e2e check-types` and `pnpm smoke:list`. The spec itself runs in the request's one smoke run, after every unit is finished; a worker reports it as not run.
 
 ```ts
 import { unreached } from "../../src/capture.ts";
