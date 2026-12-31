@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Clocha míle i mbaol"
+    "milestones-due": "Clocha míle i mbaol",
+    "weekly-upkeep": "Cothabháil sheachtainiúil bogearraí"
   },
   "firstTask": "Cuir gach tionscadal ag rith agus scríobh nóta faoina staid",
   "records": {

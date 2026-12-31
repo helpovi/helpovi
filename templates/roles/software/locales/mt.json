@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Tragwardi f’riskju"
+    "milestones-due": "Tragwardi f’riskju",
+    "weekly-upkeep": "Manutenzjoni tas-software ta’ kull ġimgħa"
   },
   "firstTask": "Ħaddem kull proġett u nnota f’liema stat jinsab",
   "records": {

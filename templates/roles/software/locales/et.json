@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Ohus olevad vahe-eesmärgid"
+    "milestones-due": "Ohus olevad vahe-eesmärgid",
+    "weekly-upkeep": "Iganädalane tarkvarahooldus"
   },
   "firstTask": "Käivita iga projekt ja pane kirja selle seis",
   "records": {

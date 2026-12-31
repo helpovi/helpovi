@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "ሊዘገዩ የሚችሉ ምዕራፎች"
+    "milestones-due": "ሊዘገዩ የሚችሉ ምዕራፎች",
+    "weekly-upkeep": "ሳምንታዊ የሶፍትዌር ጥገና"
   },
   "firstTask": "እያንዳንዱን ፕሮጀክት አስጀምርና ያለበትን ሁኔታ ጻፍ",
   "records": {

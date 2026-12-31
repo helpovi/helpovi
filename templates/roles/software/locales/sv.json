@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Milstolpar i riskzonen"
+    "milestones-due": "Milstolpar i riskzonen",
+    "weekly-upkeep": "Veckounderhåll av programvaran"
   },
   "firstTask": "Få igång varje projekt och notera hur det ligger till",
   "records": {

@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Apdraudētie starpmērķi"
+    "milestones-due": "Apdraudētie starpmērķi",
+    "weekly-upkeep": "Iknedēļas programmatūras apkope"
   },
   "firstTask": "Palaid katru projektu un pieraksti, kādā stāvoklī tas ir",
   "records": {

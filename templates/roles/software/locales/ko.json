@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "지연 위험이 있는 마일스톤"
+    "milestones-due": "지연 위험이 있는 마일스톤",
+    "weekly-upkeep": "주간 소프트웨어 유지 관리"
   },
   "firstTask": "프로젝트를 하나씩 실행해 보고 상태를 기록해 줘",
   "records": {

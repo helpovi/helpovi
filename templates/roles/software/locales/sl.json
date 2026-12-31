@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Ogroženi mejniki"
+    "milestones-due": "Ogroženi mejniki",
+    "weekly-upkeep": "Tedensko vzdrževanje programske opreme"
   },
   "firstTask": "Zaženi vsak projekt in zapiši njegovo stanje",
   "records": {

@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Hitos en riesgo"
+    "milestones-due": "Hitos en riesgo",
+    "weekly-upkeep": "Mantenimiento semanal del software"
   },
   "firstTask": "Pon en marcha cada proyecto y anota su estado",
   "records": {

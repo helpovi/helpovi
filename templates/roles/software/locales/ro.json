@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Etape cu risc de întârziere"
+    "milestones-due": "Etape cu risc de întârziere",
+    "weekly-upkeep": "Întreținere software săptămânală"
   },
   "firstTask": "Pornește fiecare proiect și notează în ce stare este",
   "records": {

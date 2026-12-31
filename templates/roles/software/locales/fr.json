@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Jalons à risque"
+    "milestones-due": "Jalons à risque",
+    "weekly-upkeep": "Entretien hebdomadaire des logiciels"
   },
   "firstTask": "Faire fonctionner chaque projet et noter son état",
   "records": {

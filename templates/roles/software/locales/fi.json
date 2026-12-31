@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Vaarassa olevat välitavoitteet"
+    "milestones-due": "Vaarassa olevat välitavoitteet",
+    "weekly-upkeep": "Ohjelmistojen viikoittainen ylläpito"
   },
   "firstTask": "Käynnistä jokainen projekti ja kirjaa sen tila",
   "records": {

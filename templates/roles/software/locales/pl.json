@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Zagrożone kamienie milowe"
+    "milestones-due": "Zagrożone kamienie milowe",
+    "weekly-upkeep": "Cotygodniowa konserwacja oprogramowania"
   },
   "firstTask": "Uruchom każdy projekt i zapisz jego stan",
   "records": {

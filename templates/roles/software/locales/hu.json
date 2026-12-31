@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Veszélyben lévő mérföldkövek"
+    "milestones-due": "Veszélyben lévő mérföldkövek",
+    "weekly-upkeep": "Heti szoftverkarbantartás"
   },
   "firstTask": "Indíts el minden projektet, és jegyezd fel, milyen állapotban van",
   "records": {

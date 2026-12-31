@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Tahap penting yang berisiko"
+    "milestones-due": "Tahap penting yang berisiko",
+    "weekly-upkeep": "Pemeliharaan perangkat lunak mingguan"
   },
   "firstTask": "Jalankan setiap proyek dan catat kondisinya",
   "records": {

@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "مراحل معرّضة للتأخر"
+    "milestones-due": "مراحل معرّضة للتأخر",
+    "weekly-upkeep": "الصيانة الأسبوعية للبرمجيات"
   },
   "firstTask": "شغّل كل مشروع ودوّن حالته",
   "records": {

@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Gefährdete Meilensteine"
+    "milestones-due": "Gefährdete Meilensteine",
+    "weekly-upkeep": "Wöchentliche Softwarepflege"
   },
   "firstTask": "Bring jedes Projekt zum Laufen und notiere seinen Stand",
   "records": {

@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Etapai, kurie gali vėluoti"
+    "milestones-due": "Etapai, kurie gali vėluoti",
+    "weekly-upkeep": "Savaitės programinės įrangos priežiūra"
   },
   "firstTask": "Paleisk kiekvieną projektą ir užrašyk jo būklę",
   "records": {

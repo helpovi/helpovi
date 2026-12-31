@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Etapat në rrezik"
+    "milestones-due": "Etapat në rrezik",
+    "weekly-upkeep": "Mirëmbajtja javore e softuerit"
   },
   "firstTask": "Vëre në punë çdo projekt dhe shëno gjendjen e tij",
   "records": {

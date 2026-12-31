@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Mijlpalen in gevaar"
+    "milestones-due": "Mijlpalen in gevaar",
+    "weekly-upkeep": "Wekelijks softwareonderhoud"
   },
   "firstTask": "Krijg elk project aan de praat en noteer hoe het ervoor staat",
   "records": {

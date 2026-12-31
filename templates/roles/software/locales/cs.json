@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Ohrožené milníky"
+    "milestones-due": "Ohrožené milníky",
+    "weekly-upkeep": "Týdenní údržba softwaru"
   },
   "firstTask": "Spusť každý projekt a zapiš, v jakém je stavu",
   "records": {

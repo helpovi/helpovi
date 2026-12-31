@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Ugrožene prekretnice"
+    "milestones-due": "Ugrožene prekretnice",
+    "weekly-upkeep": "Tjedno održavanje softvera"
   },
   "firstTask": "Pokreni svaki projekt i zapiši u kakvom je stanju",
   "records": {

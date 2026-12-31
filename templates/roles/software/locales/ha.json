@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Matakan da ke cikin haɗari"
+    "milestones-due": "Matakan da ke cikin haɗari",
+    "weekly-upkeep": "Kula da software na mako-mako"
   },
   "firstTask": "Sa kowane shiri ya yi aiki, ka rubuta halin da yake ciki",
   "records": {

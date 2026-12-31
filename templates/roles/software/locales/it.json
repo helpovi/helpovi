@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Tappe a rischio"
+    "milestones-due": "Tappe a rischio",
+    "weekly-upkeep": "Manutenzione settimanale del software"
   },
   "firstTask": "Avvia ogni progetto e annota in che stato è",
   "records": {

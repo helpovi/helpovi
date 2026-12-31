@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Milepæler i faresonen"
+    "milestones-due": "Milepæler i faresonen",
+    "weekly-upkeep": "Ukentlig vedlikehold av programvare"
   },
   "firstTask": "Få hvert prosjekt til å kjøre og noter tilstanden",
   "records": {

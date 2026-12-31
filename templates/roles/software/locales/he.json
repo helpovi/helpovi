@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "אבני דרך בסיכון"
+    "milestones-due": "אבני דרך בסיכון",
+    "weekly-upkeep": "תחזוקת תוכנה שבועית"
   },
   "firstTask": "הפעל כל פרויקט ורשום מה מצבו",
   "records": {

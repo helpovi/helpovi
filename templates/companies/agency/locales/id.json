@@ -222,6 +222,7 @@
     "ranks": "Kata kunci yang turun peringkat",
     "milestones": "Tahap penting yang berisiko",
     "tests": "Pengujian malam",
+    "upkeep": "Pemeliharaan perangkat lunak mingguan",
     "review": "Tinjauan tim bulanan"
   },
   "groups": {

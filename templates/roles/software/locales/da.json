@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Milepæle i fare"
+    "milestones-due": "Milepæle i fare",
+    "weekly-upkeep": "Ugentlig vedligeholdelse af software"
   },
   "firstTask": "Få hvert projekt til at køre, og noter, hvordan det står til",
   "records": {

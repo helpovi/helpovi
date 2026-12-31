@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "有风险的里程碑"
+    "milestones-due": "有风险的里程碑",
+    "weekly-upkeep": "每周软件维护"
   },
   "firstTask": "把每个项目都运行起来，并记录现状",
   "records": {

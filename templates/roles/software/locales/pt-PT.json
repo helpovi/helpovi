@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Marcos em risco"
+    "milestones-due": "Marcos em risco",
+    "weekly-upkeep": "Manutenção semanal do software"
   },
   "firstTask": "Pôr cada projeto a funcionar e anotar o seu estado",
   "records": {

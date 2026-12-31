@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Áfangar í hættu"
+    "milestones-due": "Áfangar í hættu",
+    "weekly-upkeep": "Vikulegt viðhald hugbúnaðar"
   },
   "firstTask": "Koma hverju verkefni í gang og skrá stöðu þess",
   "records": {

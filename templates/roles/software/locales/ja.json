@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "遅れそうなマイルストーン"
+    "milestones-due": "遅れそうなマイルストーン",
+    "weekly-upkeep": "週次のソフトウェアメンテナンス"
   },
   "firstTask": "各プロジェクトを動かしてみて、状態を記録して",
   "records": {

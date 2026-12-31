@@ -27,7 +27,8 @@
     }
   },
   "routines": {
-    "milestones-due": "Hatua muhimu zinazoweza kuchelewa"
+    "milestones-due": "Hatua muhimu zinazoweza kuchelewa",
+    "weekly-upkeep": "Matengenezo ya programu ya kila wiki"
   },
   "firstTask": "Hakikisha kila mradi unafanya kazi na uandike hali yake",
   "records": {
