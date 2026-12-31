@@ -153,6 +153,13 @@ function internalRoute(path: string) {
   );
 }
 
+/**
+ * How a Honcho in Docker on a Mac names this computer when it calls the memory model
+ * (`fromContainer` in the installer's `steps/honcho.ts`). No other route answers to the name.
+ */
+const fromHoncho = (host: string, path: string, port: number) =>
+  host === `host.docker.internal:${port}` && path.startsWith("/memory-model/");
+
 /** One public listener selects a workspace before any route, session lookup or socket upgrade. */
 export async function startWorkspaceServer(env: CoercedEnvSchema) {
   const port = env.PORT ?? 5731;
@@ -203,10 +210,11 @@ export async function startWorkspaceServer(env: CoercedEnvSchema) {
     let callback: ServerType;
     try {
       if (fresh) await readAppearance(app.db, record.name);
-      // Hermes and Honcho use loopback without a custom Host header. Their port belongs to one workspace.
+      // Hermes and Honcho call the port itself, which belongs to one workspace.
       const bound = await listen(record.port, settings.HOST, (host, path) => {
         if (mounted.get(record.id) !== app) return;
         if (host === `127.0.0.1:${record.port}` && internalRoute(path)) return app;
+        if (fromHoncho(host, path, record.port)) return app;
         return external.has(host) ? app : undefined;
       });
       callback = bound.server;
@@ -279,7 +287,11 @@ export async function startWorkspaceServer(env: CoercedEnvSchema) {
   mounted.set("main", primary);
   const bind = env.HOST || (env.NODE_ENV === "development" ? undefined : "127.0.0.1");
   const dispatch: Resolve = (host, path) =>
-    ready || (internalRoute(path) && path !== "/api/health") ? targets.get(host) : undefined;
+    fromHoncho(host, path, port)
+      ? primary
+      : ready || (internalRoute(path) && path !== "/api/health")
+        ? targets.get(host)
+        : undefined;
   const main = await listen(port, bind, dispatch);
   listeners.add(main.server);
   if (bind === "127.0.0.1" || bind === "0.0.0.0") {

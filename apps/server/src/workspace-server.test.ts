@@ -279,6 +279,13 @@ if (!["profile list","plugins enable helpovi"].includes(process.argv.slice(2).jo
   const record = readWorkspaces(home, port)[0];
   assert.ok(record);
   const internal = "http://127.0.0.1:" + record.port;
+  // Honcho in Docker on a Mac calls the model by this name, and it opens nothing else.
+  const model = "/memory-model/v1/embeddings";
+  for (const at of [port, record.port]) {
+    const docker = "host.docker.internal:" + at;
+    assert.equal((await post(at, docker, model)).status, 401);
+    assert.equal((await post(at, docker, status, primary.cookie)).status, 421);
+  }
   assert.equal((await fetch(internal + "/api/health")).status, 200);
   assert.equal((await fetch(internal + "/api/auth/get-session")).status, 421);
   assert.equal(
