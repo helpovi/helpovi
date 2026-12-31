@@ -20,6 +20,29 @@ export interface Release {
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: "0.1.4",
+    notes: [
+      {
+        id: "update-ready",
+        title: "settings.whatsNew.notes.updateReady.title",
+        body: "settings.whatsNew.notes.updateReady.body",
+        page: null,
+      },
+      {
+        id: "own-model",
+        title: "settings.whatsNew.notes.ownModel.title",
+        body: "settings.whatsNew.notes.ownModel.body",
+        page: "/settings/models",
+      },
+      {
+        id: "safer-connections",
+        title: "settings.whatsNew.notes.saferConnections.title",
+        body: "settings.whatsNew.notes.saferConnections.body",
+        page: null,
+      },
+    ],
+  },
+  {
     version: "0.1.3",
     notes: [
       {

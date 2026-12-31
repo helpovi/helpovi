@@ -959,6 +959,18 @@ export const settings: Catalog["settings"] = {
     done: "Tamam",
     open: "Aç",
     notes: {
+      updateReady: {
+        title: "Güncellemeler arka planda hazırlanıyor",
+        body: "Bir sonraki güncellemeden itibaren Helpovi, yeni sürümü sen kurmadan önce indirip denetler. Böylece daha az beklersin.",
+      },
+      ownModel: {
+        title: "Ana Bot’un kendi modelinde kalıyor",
+        body: "Ana Bot’un için bir model seçtiğinde, diğer Bot’ların varsayılan modelini değiştirsen de o modelde kalır.",
+      },
+      saferConnections: {
+        title: "Bir güvenlik açığı kapandı",
+        body: "İnternetten biri Helpovi’nin çalışmasını durdurabilirdi. Bu sürüm o açığı kapatıyor, senin bir şey yapman gerekmiyor.",
+      },
       oneYes: {
         title: "Bütün işler için tek onay",
         body: "Çalışma alanına tam yetki verirsen Bot’lar bir daha sormadan mesaj gönderir, kayıtları değiştirir ve limitin içinde satın alır. Bunu Yetki sınırları sayfasında bir kez verirsin.",

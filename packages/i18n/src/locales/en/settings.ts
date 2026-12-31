@@ -955,6 +955,18 @@ export const settings = {
     done: "Got it",
     open: "Open",
     notes: {
+      updateReady: {
+        title: "Updates get ready in the background",
+        body: "From the next update on, Helpovi downloads and checks a new version before you install it, so you have less to wait for.",
+      },
+      ownModel: {
+        title: "Your main Bot keeps its own model",
+        body: "When you choose a model for your main Bot, it stays with that one, even if you change the default for the other Bots.",
+      },
+      saferConnections: {
+        title: "A security fault is closed",
+        body: "Someone on the internet could have made Helpovi stop working. This version closes that gap, and you have nothing to do.",
+      },
       oneYes: {
         title: "One yes for all the work",
         body: "With full access for the workspace, Bots send messages, change records and buy within your limit without asking again. You give it once under Operating policy.",
