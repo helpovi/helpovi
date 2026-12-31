@@ -1,6 +1,6 @@
 import type { PasswordItem } from "@helpovi/api/schemas/passwords";
-import { LOGIN_FILE_BYTES, siteName } from "@helpovi/core";
-import { type LoginFileProblem, useLoginFile } from "@helpovi/core/queries";
+import { LOGIN_FILE_BYTES, type LoginItem } from "@helpovi/core";
+import { type LoginFileProblem, useLoginFile, usePasswordDetails } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui/components/button";
 import { FileUp } from "lucide-react";
@@ -87,7 +87,14 @@ export function LoginFile({
                   {t(file.all ? "passwords.file.pickNone" : "passwords.file.pickAll")}
                 </Button>
               }
-              footer={t("passwords.file.pickNote", { name })}
+              footer={[
+                t("passwords.file.pickNote", { name }),
+                step.logins.some(({ item }) => item.codeKey)
+                  ? t("passwords.file.codeNote", { name })
+                  : null,
+              ]
+                .filter(Boolean)
+                .join(" ")}
             >
               {step.logins.map(({ row, item }) => (
                 <li key={row} className="not-first:separator-t">
@@ -98,12 +105,7 @@ export function LoginFile({
                       onChange={() => file.toggle(row)}
                       className="size-5 shrink-0 accent-[var(--ng-accent)]"
                     />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-subhead">{item.label}</span>
-                      <span className="block truncate text-footnote text-ink-2">
-                        {[siteName(item.site), item.identifier].filter(Boolean).join(" · ")}
-                      </span>
-                    </span>
+                    <LoginWords item={item} />
                   </label>
                 </li>
               ))}
@@ -163,6 +165,21 @@ export function LoginFile({
         </>
       ) : null}
     </section>
+  );
+}
+
+/** A login of the file; its details wrap, so that what the Bot gets is never cut off. */
+function LoginWords({ item }: { item: LoginItem }) {
+  const details = usePasswordDetails({
+    site: item.site ?? null,
+    identifier: item.identifier,
+    hasCode: Boolean(item.codeKey),
+  });
+  return (
+    <span className="min-w-0 flex-1">
+      <span className="block truncate text-subhead">{item.label}</span>
+      <span className="block text-footnote wrap-anywhere text-ink-2">{details}</span>
+    </span>
   );
 }
 

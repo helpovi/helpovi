@@ -80,6 +80,8 @@ export const passwords: Catalog["passwords"] = {
     pickAll: "Hepsini seç",
     pickNone: "Seçimi kaldır",
     pickNote: "Yalnız {{name}} Bot’unun işi için gerekenleri seç. Sonra yenilerini ekleyebilirsin.",
+    codeNote:
+      "“Giriş kodlarıyla” yazan girişlerde dosya doğrulayıcı anahtarını da içeriyor. {{name}} kodları kendisi üretir ve telefonuna gerek kalmadan oturum açar.",
     nothingNew: "Bu dosyada eklenebilecek bir giriş yok.",
     leftOut_one: "{{count}} satır alınmadı",
     leftOut_other: "{{count}} satır alınmadı",

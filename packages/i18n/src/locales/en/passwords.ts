@@ -77,6 +77,8 @@ export const passwords = {
     pickAll: "Pick all",
     pickNone: "Pick none",
     pickNote: "Pick only what {{name}} needs for its work. You can add more later.",
+    codeNote:
+      "Where it says “with sign-in codes”, the file also holds the authenticator key. {{name}} then makes the codes itself and signs in without your phone.",
     nothingNew: "This file has no login that can be added.",
     leftOut_one: "{{count}} row left out",
     leftOut_other: "{{count}} rows left out",

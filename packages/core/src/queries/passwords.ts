@@ -182,7 +182,9 @@ export function usePasswordGroups(items: PasswordItem[], sourceNames: Record<str
 }
 
 /** What a saved item opens, in one line. */
-export function usePasswordDetails(item: PasswordItem): string {
+export function usePasswordDetails(
+  item: Pick<PasswordItem, "site" | "identifier" | "hasCode">,
+): string {
   const { t } = useTranslation();
   return [siteName(item.site), item.identifier, item.hasCode ? t("passwords.withCode") : null]
     .filter(Boolean)

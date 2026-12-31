@@ -220,6 +220,7 @@ test("logins picked from an exported file are saved, and the rest of the file is
 }) => {
   const tag = randomBytes(3).toString("hex");
   const password = randomBytes(12).toString("base64url");
+  const codeKey = "ABCDEFGHIJKLMNOP";
   await openPasswords(page, "?add=true");
   await page.locator("[data-action='logins-from-file']").click();
   await page.locator("[data-login-file-input]").setInputFiles({
@@ -227,10 +228,10 @@ test("logins picked from an exported file are saved, and the rest of the file is
     mimeType: "text/csv",
     buffer: Buffer.from(
       [
-        "name,url,username,password",
-        `Smoke file ${tag},https://file-${tag}.example/login,ada@example.com,${password}`,
-        `Smoke other ${tag},https://other-${tag}.example,ada@example.com,${password}`,
-        `Smoke plain ${tag},http://plain-${tag}.example,ada@example.com,${password}`,
+        "name,url,username,password,totp",
+        `Smoke file ${tag},https://file-${tag}.example/login,ada@example.com,${password},`,
+        `Smoke other ${tag},https://other-${tag}.example,ada@example.com,${password},${codeKey}`,
+        `Smoke plain ${tag},http://plain-${tag}.example,ada@example.com,${password},`,
       ].join("\n"),
     ),
   });
@@ -239,6 +240,15 @@ test("logins picked from an exported file are saved, and the rest of the file is
   await expect(file.locator("input[type='checkbox']")).toHaveCount(2);
   await expect(file).toContainText(`Smoke plain ${tag}`);
   await expect(file, "no password is shown").not.toContainText(password);
+  await expect(file).not.toContainText(codeKey);
+  const codes = /with sign-in codes|giriş kodlarıyla/;
+  await expect(
+    file.locator("li").filter({ hasText: `Smoke other ${tag}` }),
+    "a login that brings its authenticator key says so before it is picked",
+  ).toContainText(codes);
+  await expect(file.locator("li").filter({ hasText: `Smoke file ${tag}` })).not.toContainText(
+    codes,
+  );
   await expect(file.locator("[data-action='save-logins']")).toBeDisabled();
   const found = await scanAccessibility(page);
   expect(found, describeViolations(found)).toEqual([]);
